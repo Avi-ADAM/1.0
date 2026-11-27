@@ -11,8 +11,9 @@
  * the rikma is open, the panel only reads it. While held it:
  *   - hydrates the replica from IndexedDB and runs startAutoSync (the existing
  *     polling + socket wake-up; no new interval here);
- *   - once synced, signs the settings that matured unsigned (A2b P3) — once
- *     per page session, signMaturedSettings keeps that;
+ *   - once synced, signs the settings that matured unsigned (A2b P3) and the
+ *     profit splits the server applied unsigned (F3 batch 1) — once per page
+ *     session, signMaturedSettings / signMaturedSplits keep that;
  *   - whenever the synced log grows, re-reads Strapi's side (balances in this
  *     rikma, fresh timers, settings) and compares ($lib/consent/shadowCompare);
  *   - reports each distinct comparison to /api/consent/telemetry (A3) — only
@@ -32,6 +33,7 @@ import { spaceIdForProject } from '$lib/space/protocol';
 import { fetchGenesisExport } from '$lib/space/genesis';
 import { sendShadowReport } from './shadowTelemetry';
 import { signMaturedSettings } from './settingsLazySign';
+import { signMaturedSplits } from './splitsLazySign';
 import { freshTimerIds } from '$lib/consent/timerShadow';
 import { compareShadow, exportBalancesToAgorot, type StrapiSide } from '$lib/consent/shadowCompare';
 import type { AmendPath, AmendValue } from '$lib/consent/specs/projectAmend';
@@ -90,10 +92,14 @@ export class SpaceShadowSession {
     this.#stop = $effect.root(() => {
       $effect(() => untrack(() => startAutoSync(replica)));
 
-      // A2b P3: once the chain is in, sign what matured unsigned.
+      // A2b P3 + F3: once the chain is in, sign what matured unsigned.
       $effect(() => {
         if (replica.state.status !== 'synced') return;
-        untrack(() => void signMaturedSettings(projectId, replica.state.eventsById.values()));
+        untrack(() => {
+          void signMaturedSettings(projectId, replica.state.eventsById.values());
+          // F3 batch 1: splits the server applied without a signature.
+          void signMaturedSplits(projectId, replica.state.eventsById.values());
+        });
       });
 
       // Re-read Strapi whenever the synced log grows.

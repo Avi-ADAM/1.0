@@ -117,7 +117,7 @@
 | 16 | F0 | אימות סביבה: vps2 מריץ את קוד 6.11, env, לוגים ל-Axiom | S | — | ⬜ 🧑 |
 | 17 | F1 | סנכרון ה-Space בכל דפי הרקמה (לא רק split) | M | — | ✔ |
 | 18 | F2 | התמדת היומן הגלוי ב-relay (`spaceId` ב-`consent-event`) | M | — | ⬜ (🧑 deploy 1.0b) |
-| 19 | F3 | חתימה על מה שהשרת מבשיל לבד — באצוות | L | F1 | ⬜ |
+| 19 | F3 | חתימה על מה שהשרת מבשיל לבד — באצוות | L | F1 | ◐ אצווה 1 ✔ |
 | 20 | F6 | היפוך הכתיבה + אכיפת חתימות | L+ | A5; תכנון מאושר | ⬜ 🧑 לא להתחיל |
 | — | D1 | Tauri R1 | L | PLAN_TAURI_MOBILE שלבים 1–2 | ⬜ חסום |
 | — | E1 | R2 ליבת Rust | L+ | שער S3 + HANDOFF §8.3 | ⬜ לא להתחיל |
@@ -793,3 +793,4 @@ projection, עם fallback ל-Strapi כשה-Space ריק או לא מסונכרן
 - 2026-11-06 · C0 (חלק הסוכן) + A4 runbook · `pqCapabilities.ts` (ניסיון generateKey, memo) + טסט שמדלג ב-22; ה-`Dockerfile` נשאר על 22 בכוונה (deploy נפרד). `RUNBOOK_SPACE_PILOT.md`: env בשני המקומות (Vercel ל-load, VPS ל-`deviceCosign`), genesis, דוח, אי-התאמות צפויות, כיבוי · הבא: 🧑 Node 24 מקומית → C2/C1; 🧑 בחירת רקמה ל-A4
 - 2026-11-10 · F (תכנון) · נפתח מסלול F ב-[PLAN_S2_SUPPORTED_SERVER](./PLAN_S2_SUPPORTED_SERVER.md): F0–F6, הדרך המהירה ל-S2. F4 = A4 ו-F5 = A5 (אותן משימות, לא שורות חדשות). **ממצא**: ב-Axiom 10 דגימות `[space-shadow-telemetry]`, כולן מ-30.10 — ה-Space מסתנכרן רק בדף split ואיש לא נכנס, ולכן F1 קודם לפיילוט. **תיקון**: ה-`Dockerfile` כבר על `node:24-alpine` (כרטיס C0 מתאר 22); לא נבדק אם vps2 נבנה ממנו · מסמכים בלבד · לא בוצע commit · הבא: F1 (ו-F0 🧑)
 - 2026-11-27 · F1 · ראו היומן ב-[PLAN_S2_SUPPORTED_SERVER](./PLAN_S2_SUPPORTED_SERVER.md) §6 · 631→638 בשכבה, vectors ללא diff, check ‏1218 · הבא: F3 אצווה 1 (ו-F0/F2 🧑)
+- 2026-11-27 · F3 אצווה 1 · חלוקה שהבשילה בשתיקה נחתמת בעצלות (`consensus.timeout` + `haluka.approve`), פירוט ב-PLAN_S2_SUPPORTED_SERVER §6 · 638→650 בשכבה, vectors ללא diff, check ‏1218 · **🧑 deploy ל-VPS ול-Vercel** · הבא: F3 אצווה 2
