@@ -22,7 +22,7 @@ S1  אירועי הסכמה חתומים (shadow)       ✔ בנוי     src/lib
 S2a Space + relay + סנכרון heads/diff  ✔ בנוי     src/lib/space, src/lib/server/relay
 S3a הצפנה קבוצתית (epoch keys, E2E)    ✔ ליבה     src/lib/space/e2e
 S2b reducers לקטגוריה א' (T4)          ✔ בנוי     src/lib/consent/reducers (יולי 2026)
-S2b UI קורא מ-projection (T2, shadow)  ✔ בנוי     SpaceProjectionShadow בדף split (יולי 2026)
+S2b UI קורא מ-projection (T2, shadow)  ✔ בנוי     SpaceProjectionShadow בדף split (יולי 2026); הסנכרון מה-layout בכל דפי הרקמה (F1, 27.11)
 T1  socket wake (space:changed)        ✔ בנוי     socket-server + relay notify + spaceStore
 T3  התמדת מעטפות sealed (מראה)         ✔ בנוי     sealedMirror.ts + קולקציה ב-1.0b
 T5  אכיפת הרשאות rotate                ✔ בנוי     src/lib/space/rotateGuard.ts

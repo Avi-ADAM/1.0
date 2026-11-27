@@ -56,7 +56,7 @@ KEM היברידי ו-`cosig` (C1/C2), מתג `emitFormat` (B4/B5), Tauri, "קו
 | ID | משימה | גודל | תלוי ב- |
 |---|---|---|---|
 | F0 | אימות סביבה: vps2 מריץ את קוד 6.11, env, לוגים ל-Axiom | S | — 🧑 |
-| F1 | סנכרון ה-Space בכל דפי הרקמה | M | — |
+| F1 | סנכרון ה-Space בכל דפי הרקמה ✔ (27.11) | M | — |
 | F2 | התמדת היומן הגלוי ב-relay | M | — (🧑 deploy 1.0b) |
 | F3 | חתימה על מה שהשרת מבשיל לבד — באצוות | L | F1 |
 | F4 | פיילוט על רקמה אמיתית = A4 | — | F0, F1 🧑 |
@@ -145,3 +145,4 @@ diff בקיים; עדכון הטבלה כאן.
 ## 6. יומן
 
 - 2026-11-10 · תכנון · המסמך נכתב אחרי מעבר על התכניות והקוד; ממצא Axiom (10 דגימות, כולן 30.10) · בלי שינוי קוד · הבא: F1
+- 2026-11-27 · F1 · `$lib/client/spaceShadow.svelte.ts`: סשן אחד לכל רקמה לכל טאב (ספירת הפניות, `SvelteMap` כדי שהפאנל יראה אותו גם אם ה-effect של ה-layout רץ אחריו). הוא מריץ hydrate, `startAutoSync` (בלי interval חדש), חתימה עצלה של ההגדרות, קריאה מחדש של Strapi כשהיומן המסונכרן גדל (תשובה מאוחרת של יומן ישן לא דורסת), וטלמטריה רק כש-`strapiForEvents === eventCount`. ההשוואה עברה כמו שהיא ל-`$lib/consent/shadowCompare.ts`. ה-layout של `moach/[projectId]` מחזיק את הסשן (`acquireSpaceShadow` ב-untrack, כדי שניווט לא ישחרר וייצור אותו מחדש), ומציג הודעה קטנה (`moach.space.*`, 5 שפות) כשהשרשרת `synced` ואין genesis, חוץ מבדף split. `SpaceProjectionShadow` הוא עכשיו תצוגה בלבד של אותו סשן (עם `id="space-genesis"`) · +4 ב-`spaceShadow.svelte.test.ts`, +3 ב-`shadowCompare.test.ts`; ‏638 בשכבה (היו 631), vectors ללא diff, check ‏1218 (ללא שינוי), check:i18n ו-check:dir ירוקים · **בדפדפן (5173, רקמה 51, override מקומי)**: בדף `main` יש `GET /api/relay/project:51?since=0` ו-`/api/consent/settings/51`, והודעת ה-genesis מופיעה; ב-split הפאנל מראה `synced` בלי הודעה; בלי ה-override אין אף בקשת relay ואין הודעה. ההשוואה עצמה לא נבדקה בדפדפן, כי היומן המקומי ריק · הבא: F3 אצווה 1 (אישור חלוקה בשתיקה). 🧑 כדי שזה ימדוד בפרודקשן: deploy ל-Vercel, ו-F0

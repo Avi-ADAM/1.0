@@ -1,0 +1,207 @@
+/**
+ * The rikma's Space session in the browser — F1 of PLAN_S2_SUPPORTED_SERVER.
+ *
+ * Until F1 all of this lived inside SpaceProjectionShadow.svelte, so the
+ * chain synced only while someone sat on /moach/<id>/split — and nobody did
+ * (10 telemetry lines in Axiom, all from 30.10). Now the moach layout acquires
+ * a session for its rikma, so every page of the rikma syncs, and the split
+ * panel is a view of the same session, never a second one.
+ *
+ * One session per rikma per tab, reference-counted: the layout holds it while
+ * the rikma is open, the panel only reads it. While held it:
+ *   - hydrates the replica from IndexedDB and runs startAutoSync (the existing
+ *     polling + socket wake-up; no new interval here);
+ *   - once synced, signs the settings that matured unsigned (A2b P3) — once
+ *     per page session, signMaturedSettings keeps that;
+ *   - whenever the synced log grows, re-reads Strapi's side (balances in this
+ *     rikma, fresh timers, settings) and compares ($lib/consent/shadowCompare);
+ *   - reports each distinct comparison to /api/consent/telemetry (A3) — only
+ *     when Strapi's numbers were read for the current log size, since a gap
+ *     that is only lag is not a mismatch. sendShadowReport dedupes.
+ *
+ * Nothing happens unless the Space is on for this rikma (spaceSyncEnabled:
+ * the server's SPACE_SYNC_PROJECTS, or the localStorage dev override) — then
+ * acquire returns null and no request is made.
+ */
+
+import { browser } from '$app/environment';
+import { untrack } from 'svelte';
+import { SvelteMap } from 'svelte/reactivity';
+import { openSpace, startAutoSync, spaceSyncEnabled, type SpaceReplica } from '$lib/space/spaceStore.svelte';
+import { spaceIdForProject } from '$lib/space/protocol';
+import { fetchGenesisExport } from '$lib/space/genesis';
+import { sendShadowReport } from './shadowTelemetry';
+import { signMaturedSettings } from './settingsLazySign';
+import { freshTimerIds } from '$lib/consent/timerShadow';
+import { compareShadow, exportBalancesToAgorot, type StrapiSide } from '$lib/consent/shadowCompare';
+import type { AmendPath, AmendValue } from '$lib/consent/specs/projectAmend';
+
+/** Strapi's totals for the given timers; empty on any failure (nothing compared). */
+async function fetchTimerTotals(projectId: string, ids: string[]): Promise<Map<string, number>> {
+  const m = new Map<string, number>();
+  if (ids.length === 0) return m;
+  try {
+    const res = await fetch(`/api/consent/timers/${projectId}?ids=${ids.join(',')}`, {
+      credentials: 'include'
+    });
+    if (!res.ok) return m;
+    const body = await res.json();
+    for (const t of body.timers ?? []) if (typeof t?.ms === 'number') m.set(String(t.id), t.ms);
+  } catch {
+    // the balance half still compares
+  }
+  return m;
+}
+
+/** Strapi's settings in the chain's vocabulary; null on any failure (nothing compared). */
+async function fetchSettings(projectId: string): Promise<Map<AmendPath, AmendValue> | null> {
+  try {
+    const res = await fetch(`/api/consent/settings/${projectId}`, { credentials: 'include' });
+    if (!res.ok) return null;
+    const body = await res.json();
+    return body?.current ? new Map(Object.entries(body.current) as [AmendPath, AmendValue][]) : null;
+  } catch {
+    return null;
+  }
+}
+
+export class SpaceShadowSession {
+  readonly projectId: string;
+  readonly replica: SpaceReplica;
+
+  /** Strapi's side of the comparison; null until first read */
+  strapi = $state<StrapiSide | null>(null);
+  /** the log size `strapi` was read for; -1 = never */
+  strapiForEvents = $state(-1);
+
+  readonly projection = $derived.by(() => this.replica.projectFor(this.projectId));
+  readonly eventCount = $derived.by(() => this.replica.state.eventsById.size);
+  readonly comparison = $derived.by(() =>
+    compareShadow(this.projection, this.replica.state.eventsById.values(), this.strapi)
+  );
+
+  #readingFor = -1;
+  #stop: () => void;
+
+  constructor(projectId: string, replica: SpaceReplica) {
+    this.projectId = projectId;
+    this.replica = replica;
+    void replica.hydrate();
+    this.#stop = $effect.root(() => {
+      $effect(() => untrack(() => startAutoSync(replica)));
+
+      // A2b P3: once the chain is in, sign what matured unsigned.
+      $effect(() => {
+        if (replica.state.status !== 'synced') return;
+        untrack(() => void signMaturedSettings(projectId, replica.state.eventsById.values()));
+      });
+
+      // Re-read Strapi whenever the synced log grows.
+      $effect(() => {
+        if (replica.state.status !== 'synced') return;
+        const at = this.eventCount;
+        untrack(() => this.#readStrapi(at));
+      });
+
+      // A3 telemetry — one line per distinct snapshot.
+      $effect(() => {
+        if (replica.state.status !== 'synced') return;
+        const c = this.comparison;
+        if (c.status === 'unsigned') return;
+        if (this.strapiForEvents !== this.eventCount) return;
+        const report = {
+          v: 1 as const,
+          pid: projectId,
+          events: this.eventCount,
+          compared: c.compared,
+          mismatches: c.mismatches
+        };
+        untrack(() => sendShadowReport(report));
+      });
+    });
+  }
+
+  #readStrapi(at: number): void {
+    if (at === 0 || at === this.strapiForEvents || at === this.#readingFor) return;
+    this.#readingFor = at;
+    const fresh = [...freshTimerIds(this.replica.state.eventsById.values())];
+    void Promise.all([
+      fetchGenesisExport(this.projectId),
+      fetchTimerTotals(this.projectId, fresh),
+      fetchSettings(this.projectId)
+    ]).then(([exp, timers, settings]) => {
+      if (this.#readingFor === at) this.#readingFor = -1;
+      if (!exp.ok) return;
+      // A late answer for an older log must not overwrite a newer one.
+      if (at < this.strapiForEvents) return;
+      this.strapi = { balances: exportBalancesToAgorot(exp.members), timers, settings };
+      this.strapiForEvents = at;
+    });
+  }
+
+  /** Tests and release only. */
+  destroy(): void {
+    this.#stop();
+  }
+}
+
+type Held = { session: SpaceShadowSession; refs: number };
+// Reactive, so a view that looks its rikma up before the layout's effect has
+// acquired it picks the session up as soon as it exists.
+const held = new SvelteMap<string, Held>();
+
+/**
+ * Start (or join) the rikma's session. Returns null — and makes no request —
+ * when the Space is off for this rikma. Call the returned release when the
+ * rikma closes; the last release stops the sync.
+ */
+export function acquireSpaceShadow(
+  projectId: string | number | null | undefined
+): { session: SpaceShadowSession; release: () => void } | null {
+  // Untracked: called from an effect, and neither page.data (read by
+  // spaceSyncEnabled) nor the registry may become that effect's dependency —
+  // a navigation would release and recreate the session.
+  return untrack(() => acquire(projectId));
+}
+
+function acquire(
+  projectId: string | number | null | undefined
+): { session: SpaceShadowSession; release: () => void } | null {
+  if (!browser || projectId == null || projectId === '') return null;
+  const pid = String(projectId);
+  if (!spaceSyncEnabled(pid)) return null;
+  let h = held.get(pid);
+  if (!h) {
+    h = { session: new SpaceShadowSession(pid, openSpace(spaceIdForProject(pid))), refs: 0 };
+    held.set(pid, h);
+  }
+  h.refs++;
+  let released = false;
+  const entry = h;
+  return {
+    session: entry.session,
+    release: () => {
+      if (released) return;
+      released = true;
+      entry.refs--;
+      untrack(() => {
+        if (entry.refs <= 0 && held.get(pid) === entry) {
+          held.delete(pid);
+          entry.session.destroy();
+        }
+      });
+    }
+  };
+}
+
+/** The running session of a rikma, for views (the split panel). Never starts one. */
+export function spaceShadowFor(projectId: string | number | null | undefined): SpaceShadowSession | null {
+  if (projectId == null) return null;
+  return held.get(String(projectId))?.session ?? null;
+}
+
+/** Tests only. */
+export function _resetSpaceShadows(): void {
+  for (const h of held.values()) h.session.destroy();
+  held.clear();
+}

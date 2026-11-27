@@ -1,0 +1,145 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { flushSync } from 'svelte';
+
+/**
+ * F1 (PLAN_S2_SUPPORTED_SERVER): the rikma's Space session lives in one module
+ * that the moach layout starts, so every page of the rikma syncs. Off for a
+ * rikma ⇒ no replica and no request; on ⇒ one session per rikma per tab, the
+ * comparison against Strapi re-read as the log grows, one telemetry line per
+ * distinct snapshot.
+ */
+
+const h = vi.hoisted(() => ({
+  enabled: true,
+  stop: vi.fn(),
+  startAutoSync: vi.fn(),
+  openSpace: vi.fn(),
+  replicas: new Map<string, any>(),
+  exportCalls: 0,
+  balance: 10, // shekels in Strapi's export
+  report: vi.fn(),
+  signSettings: vi.fn(async () => 0)
+}));
+
+vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$lib/space/spaceStore.svelte', () => ({
+  spaceSyncEnabled: () => h.enabled,
+  openSpace: (id: string) => {
+    h.openSpace(id);
+    return h.replicas.get(id);
+  },
+  startAutoSync: (r: unknown) => {
+    h.startAutoSync(r);
+    return h.stop;
+  }
+}));
+vi.mock('$lib/space/genesis', () => ({
+  fetchGenesisExport: async () => {
+    h.exportCalls++;
+    return { ok: true, members: [{ id: 7, hervachti: h.balance }] };
+  }
+}));
+vi.mock('./shadowTelemetry', () => ({ sendShadowReport: h.report }));
+vi.mock('./settingsLazySign', () => ({ signMaturedSettings: h.signSettings }));
+
+const { fakeReplica } = await import('./spaceShadow.fixture.svelte');
+const { acquireSpaceShadow, spaceShadowFor, _resetSpaceShadows } = await import('./spaceShadow.svelte');
+
+const fetchMock = vi.fn(async () => ({ ok: false, json: async () => ({}) }));
+vi.stubGlobal('fetch', fetchMock);
+
+async function settle() {
+  flushSync();
+  for (let i = 0; i < 5; i++) await Promise.resolve();
+  await new Promise((r) => setTimeout(r, 0));
+  flushSync();
+}
+
+beforeEach(() => {
+  _resetSpaceShadows();
+  h.enabled = true;
+  h.balance = 10;
+  h.exportCalls = 0;
+  h.replicas.clear();
+  h.replicas.set('project:5', fakeReplica('project:5', 1000n));
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, fetchMock]) f.mockClear();
+});
+
+describe('acquireSpaceShadow', () => {
+  it('is off for a rikma outside the list: no replica, no request', async () => {
+    h.enabled = false;
+    expect(acquireSpaceShadow('5')).toBeNull();
+    await settle();
+    expect(h.openSpace).not.toHaveBeenCalled();
+    expect(h.startAutoSync).not.toHaveBeenCalled();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(h.exportCalls).toBe(0);
+    expect(spaceShadowFor('5')).toBeNull();
+  });
+
+  it('starts one session per rikma, shared, stopped by the last release', async () => {
+    const a = acquireSpaceShadow('5')!;
+    const b = acquireSpaceShadow(5)!;
+    await settle();
+    expect(a.session).toBe(b.session);
+    expect(h.openSpace).toHaveBeenCalledTimes(1);
+    expect(h.startAutoSync).toHaveBeenCalledTimes(1);
+    expect(a.session.replica.hydrate).toHaveBeenCalledTimes(1);
+    expect(spaceShadowFor('5')).toBe(a.session);
+
+    a.release();
+    a.release(); // idempotent
+    expect(h.stop).not.toHaveBeenCalled();
+    b.release();
+    expect(h.stop).toHaveBeenCalledTimes(1);
+    expect(spaceShadowFor('5')).toBeNull();
+  });
+
+  it('compares only once synced, and reports each snapshot once', async () => {
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    await settle();
+    expect(h.exportCalls).toBe(0); // 'local' — a half-pulled log is not compared
+    expect(h.report).not.toHaveBeenCalled();
+
+    r.state.status = 'synced';
+    await settle();
+    expect(h.exportCalls).toBe(1);
+    expect(h.signSettings).toHaveBeenCalledWith('5', expect.anything());
+    expect(session.comparison.status).toBe('signed');
+    expect(h.report).toHaveBeenCalledTimes(1);
+    expect(h.report.mock.calls[0][0]).toMatchObject({ v: 1, pid: '5', events: 1, compared: 1, mismatches: [] });
+
+    // Nothing changed: no second read, no second line.
+    await settle();
+    expect(h.exportCalls).toBe(1);
+    expect(h.report).toHaveBeenCalledTimes(1);
+
+    // The log grows and Strapi now disagrees: re-read, report the mismatch.
+    h.balance = 11;
+    r.addEvent();
+    await settle();
+    expect(h.exportCalls).toBe(2);
+    expect(session.comparison.status).toBe('unverified');
+    expect(h.report).toHaveBeenCalledTimes(2);
+    expect(h.report.mock.calls[1][0]).toMatchObject({
+      events: 2,
+      mismatches: [{ kind: 'balance', member: '7', chain: '1000', strapi: '1100' }]
+    });
+  });
+
+  it('never reports Strapi numbers read for an older log', async () => {
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    r.state.status = 'synced';
+    flushSync();
+    // The read for 1 event is in flight; the log grows before it lands.
+    r.addEvent();
+    flushSync();
+    await settle();
+    for (const [rep] of h.report.mock.calls) expect(rep.events).toBe(session.strapiForEvents);
+    expect(session.strapiForEvents).toBe(2);
+  });
+});

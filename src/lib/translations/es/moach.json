@@ -657,5 +657,9 @@
     "countered": "hizo contraoferta",
     "pending": "aún sin responder",
     "empty": "Aún no hay votos"
+  },
+  "space": {
+    "genesisNotice": "Esta rikma ya se sincroniza en la cadena firmada y todavía no tiene un estado inicial firmado.",
+    "genesisCta": "Firmar el estado inicial"
   }
 }

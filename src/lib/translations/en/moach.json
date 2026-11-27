@@ -657,5 +657,9 @@
     "countered": "countered",
     "pending": "not answered yet",
     "empty": "No votes yet"
+  },
+  "space": {
+    "genesisNotice": "This rikma now syncs on the signed chain, and it has no signed opening state yet.",
+    "genesisCta": "Sign the opening state"
   }
 }
