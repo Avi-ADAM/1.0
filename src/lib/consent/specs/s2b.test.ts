@@ -352,6 +352,35 @@ describe('closeFiniapruval shadow jobs (A2 batch 3)', () => {
   });
 });
 
+describe('counterFiniapruval shadow job (F3 batch 2)', () => {
+  const params = { finiapruvalId: 'F9', projectId: '45', hours: 6, note: 'two sessions overlap' };
+  const result = { success: true, data: { finiapruvalId: 'F9', hours: 6, from: 8, order: 3 } };
+
+  it("signs the proposer's yes on the new round, with the why Strapi stored", () => {
+    const [ev] = derive(s2bShadowJobs.counterFiniapruval(params, result));
+    expect(ev?.action).toBe('mission.approve.vote');
+    expect(ev?.subject).toEqual({ type: 'finiapruval', id: 'F9' });
+    expect(ev?.predicate).toEqual({ what: true, why: '⇄ 8→6 | two sessions overlap', order: 3 });
+  });
+
+  it('reads the bare handler result too, and signs nothing when the counter failed', () => {
+    expect(s2bShadowJobs.counterFiniapruval(params, result.data)).toHaveLength(1);
+    expect(s2bShadowJobs.counterFiniapruval(params, { success: false })).toEqual([]);
+    expect(s2bShadowJobs.counterFiniapruval(params, { success: true, data: { finiapruvalId: 'F9' } })).toEqual([]);
+    expect(s2bShadowJobs.counterFiniapruval({ ...params, note: undefined }, result)).toEqual([]);
+  });
+
+  it("through the reducers: the counter is the proposer's vote on the tally, beside the earlier round", () => {
+    const [first] = derive(s2bShadowJobs.closeFiniapruval(
+      { finiapruvalId: 'F9', projectId: '45', vote: true }, { success: true, closed: false, round: 2 }
+    ));
+    const [counter] = derive(s2bShadowJobs.counterFiniapruval(params, result));
+    const state = project([asEvent(first, '258', 1), asEvent(counter, '261', 2)], '45');
+    const tally = [...state.stageVotes.values()].find((v) => v.subjectType === 'finiapruval');
+    expect([...tally!.votes.keys()].sort()).toEqual(['258', '261']);
+  });
+});
+
 describe('vote shadow jobs (A2 batch 4)', () => {
   it('voteOnPendm signs pendm.vote in the exact addVote shape, on the server round', () => {
     const [ev] = derive(s2bShadowJobs.voteOnPendm(

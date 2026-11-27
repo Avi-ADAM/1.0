@@ -12,8 +12,8 @@
  *   - hydrates the replica from IndexedDB and runs startAutoSync (the existing
  *     polling + socket wake-up; no new interval here);
  *   - once synced, signs the settings that matured unsigned (A2b P3) and the
- *     profit splits the server applied unsigned (F3 batch 1) — once per page
- *     session, signMaturedSettings / signMaturedSplits keep that;
+ *     profit splits and finish approvals the server closed unsigned (F3) —
+ *     once per page session, the lazy signers keep that;
  *   - whenever the synced log grows, re-reads Strapi's side (balances in this
  *     rikma, fresh timers, settings) and compares ($lib/consent/shadowCompare);
  *   - reports each distinct comparison to /api/consent/telemetry (A3) — only
@@ -33,7 +33,7 @@ import { spaceIdForProject } from '$lib/space/protocol';
 import { fetchGenesisExport } from '$lib/space/genesis';
 import { sendShadowReport } from './shadowTelemetry';
 import { signMaturedSettings } from './settingsLazySign';
-import { signMaturedSplits } from './splitsLazySign';
+import { signMaturedSplits, signMaturedApprovals } from './splitsLazySign';
 import { freshTimerIds } from '$lib/consent/timerShadow';
 import { compareShadow, exportBalancesToAgorot, type StrapiSide } from '$lib/consent/shadowCompare';
 import type { AmendPath, AmendValue } from '$lib/consent/specs/projectAmend';
@@ -99,6 +99,8 @@ export class SpaceShadowSession {
           void signMaturedSettings(projectId, replica.state.eventsById.values());
           // F3 batch 1: splits the server applied without a signature.
           void signMaturedSplits(projectId, replica.state.eventsById.values());
+          // F3 batch 2: finish/hours approvals closed without a signature.
+          void signMaturedApprovals(projectId, replica.state.eventsById.values());
         });
       });
 

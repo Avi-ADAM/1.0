@@ -49,7 +49,7 @@ export function splitsMaturedQuery(projectId: string): string {
   return `/api/tosplits?${q.join('&')}`;
 }
 
-export function splitsProjectQuery(projectId: string): string {
+export function projectMembersQuery(projectId: string): string {
   return `/api/projects/${projectId}?fields[0]=projectName&populate[user_1s][fields][0]=username`;
 }
 

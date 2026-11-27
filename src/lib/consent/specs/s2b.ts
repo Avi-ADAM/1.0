@@ -13,6 +13,7 @@
 
 import type { ConsentSpec } from '$lib/server/actions/types';
 import { addVoteConsentSpec } from './addVote';
+import { encodeCounter } from '$lib/finiapruval/rounds';
 import {
   isAmendPath,
   projectAmendConsentSpec,
@@ -484,6 +485,28 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
       });
     }
     return jobs;
+  },
+
+  counterFiniapruval: (params, result) => {
+    // F3 batch 2: a counter is the proposer's YES on the next round — proposing
+    // a version is agreeing to it ($lib/finiapruval/rounds). Same event, same
+    // dedupe, as a vote cast through closeFiniapruval; its `why` is the very
+    // string Strapi stored (encodeCounter of from → to + the note).
+    const data = ((result as any)?.data ?? result) as Record<string, unknown>;
+    const finiapruvalId = str(data.finiapruvalId) ?? str(params.finiapruvalId);
+    const round = typeof data.order === 'number' ? data.order : null;
+    if (!finiapruvalId || (result as any)?.success === false || round === null) return [];
+    if (typeof data.from !== 'number' || typeof data.hours !== 'number' || typeof params.note !== 'string') return [];
+    return [{
+      spec: finiapruvalVoteConsentSpec,
+      params: {
+        projectId: params.projectId,
+        finiapruvalId,
+        vote: true,
+        why: encodeCounter({ from: data.from, to: data.hours, note: params.note }),
+        round
+      }
+    }];
   },
 
   timerStop: (params) => {

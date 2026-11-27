@@ -9,7 +9,7 @@ import {
   maturedSplitsFromRest,
   membersFromProject,
   splitsMaturedQuery,
-  splitsProjectQuery
+  projectMembersQuery
 } from '$lib/server/consent/splitsMatured';
 
 export const GET: RequestHandler = async ({ params, locals }) => {
@@ -20,7 +20,7 @@ export const GET: RequestHandler = async ({ params, locals }) => {
 
   const [splits, project] = await Promise.all([
     strapiGet(splitsMaturedQuery(projectId)),
-    strapiGet(splitsProjectQuery(projectId))
+    strapiGet(projectMembersQuery(projectId))
   ]);
   // Only a member signs for a rikma — and only a member needs the list.
   const members = membersFromProject(project);

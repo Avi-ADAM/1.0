@@ -273,23 +273,26 @@
     counterBusy = true;
     counterError = '';
     try {
+      const params = {
+        finiapruvalId: String(askId),
+        projectId: String(projectId),
+        hours: Number(counterHours),
+        note: disputeNote(counterNote, sessions, disputed, locale)
+      };
       const res = await fetch('/api/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          actionKey: 'counterFiniapruval',
-          params: {
-            finiapruvalId: String(askId),
-            projectId: String(projectId),
-            hours: Number(counterHours),
-            note: disputeNote(counterNote, sessions, disputed, locale)
-          }
-        })
+        body: JSON.stringify({ actionKey: 'counterFiniapruval', params })
       });
       const data = await res.json();
       if (!data?.success) {
         throw new Error(data?.error?.message || $t('lev.fiappru.counterError'));
       }
+      // Like the vote above: this card posts itself, so the shadow-sign hook is
+      // wired here (F3 batch 2 — the counter is a yes on the next round).
+      import('$lib/client/shadowSignRegistry')
+        .then(({ shadowSignForAction }) => shadowSignForAction('counterFiniapruval', params, data.data))
+        .catch(() => {});
       already = true;
       isOpen = false;
       toast.success($t('lev.fiappru.counterSent'));

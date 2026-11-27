@@ -19,7 +19,8 @@ const h = vi.hoisted(() => ({
   balance: 10, // shekels in Strapi's export
   report: vi.fn(),
   signSettings: vi.fn(async () => 0),
-  signSplits: vi.fn(async () => 0)
+  signSplits: vi.fn(async () => 0),
+  signApprovals: vi.fn(async () => 0)
 }));
 
 vi.mock('$app/environment', () => ({ browser: true }));
@@ -42,7 +43,7 @@ vi.mock('$lib/space/genesis', () => ({
 }));
 vi.mock('./shadowTelemetry', () => ({ sendShadowReport: h.report }));
 vi.mock('./settingsLazySign', () => ({ signMaturedSettings: h.signSettings }));
-vi.mock('./splitsLazySign', () => ({ signMaturedSplits: h.signSplits }));
+vi.mock('./splitsLazySign', () => ({ signMaturedSplits: h.signSplits, signMaturedApprovals: h.signApprovals }));
 
 const { fakeReplica } = await import('./spaceShadow.fixture.svelte');
 const { acquireSpaceShadow, spaceShadowFor, _resetSpaceShadows } = await import('./spaceShadow.svelte');
@@ -64,7 +65,7 @@ beforeEach(() => {
   h.exportCalls = 0;
   h.replicas.clear();
   h.replicas.set('project:5', fakeReplica('project:5', 1000n));
-  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, fetchMock]) f.mockClear();
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, fetchMock]) f.mockClear();
 });
 
 describe('acquireSpaceShadow', () => {
@@ -110,6 +111,7 @@ describe('acquireSpaceShadow', () => {
     expect(h.exportCalls).toBe(1);
     expect(h.signSettings).toHaveBeenCalledWith('5', expect.anything());
     expect(h.signSplits).toHaveBeenCalledWith('5', expect.anything());
+    expect(h.signApprovals).toHaveBeenCalledWith('5', expect.anything());
     expect(session.comparison.status).toBe('signed');
     expect(h.report).toHaveBeenCalledTimes(1);
     expect(h.report.mock.calls[0][0]).toMatchObject({ v: 1, pid: '5', events: 1, compared: 1, mismatches: [] });
