@@ -14,11 +14,16 @@
 //
 // C2 (PLAN_DISTRIBUTED_EXECUTION, SPEC §13.2, O-9) — the hybrid wrap, v2.
 // A device that has ML-KEM-768 in WebCrypto also holds an ML-KEM keypair,
-// and a wrap for it combines both secrets:
-//   kek = HKDF-SHA256(ikm = ss_ecdh ‖ ss_mlkem, salt = 32×0,
+// and a wrap for it combines both secrets, bound to this very wrap:
+//   transcript = lp(epk) ‖ lp(recipient.ecdh) ‖ lp(kemCt) ‖ lp(recipient.mlkem)
+//   kek = HKDF-SHA256(ikm = ss_ecdh ‖ ss_mlkem, salt = SHA-256(transcript),
 //                     info = "freemates-epoch-wrap-v2")
-// so the epoch key stays secret unless BOTH ECDH and ML-KEM are broken —
-// "harvest now, decrypt later" no longer reads a stored envelope.
+// (lp = 4-byte big-endian length, then the bytes; keys as SPKI). The epoch
+// key stays secret unless BOTH ECDH and ML-KEM are broken — "harvest now,
+// decrypt later" no longer reads a stored envelope — and the KEK belongs to
+// one wrap and one recipient: the transcript is the generic hybrid-KEM
+// combiner of draft-irtf-cfrg-hybrid-kems (X-Wing binds the classical half
+// the same way). Bound on 2026-11-27, before any v2 wrap existed.
 // WrappedKey v2 = {v:2, epk, kemCt, iv, ct}; v1 (no `v`) stays readable
 // forever. Nothing here keeps a private key in JS memory: without ML-KEM in
 // WebCrypto (browsers today) a device simply has no ML-KEM key and takes v1
@@ -77,18 +82,50 @@ export type WrappedKey = WrappedKeyV1 | WrappedKeyV2;
 /** A recipient's published KEM keys (the key registry's view of one device). */
 export type KemRecipient = { kemPubSpkiB64: string; mlkemPubSpkiB64?: string | null };
 
-/** What a device opens wraps with. A bare CryptoKey = ECDH only (v1). */
-export type KemPrivate = CryptoKey | { ecdh: CryptoKey; mlkem?: CryptoKey | null };
+/**
+ * What a device opens wraps with. A bare CryptoKey = ECDH only (v1). A v2
+ * wrap also needs the device's two PUBLIC keys — they are in its transcript,
+ * and a non-extractable private key cannot give them back.
+ */
+export type KemPrivate =
+  | CryptoKey
+  | {
+      ecdh: CryptoKey;
+      mlkem?: CryptoKey | null;
+      kemPubSpkiB64?: string | null;
+      mlkemPubSpkiB64?: string | null;
+    };
 
 function toBuf(u8: Uint8Array): ArrayBuffer {
   return u8.buffer.slice(u8.byteOffset, u8.byteOffset + u8.byteLength) as ArrayBuffer;
 }
 
-function concatBytes(a: Uint8Array, b: Uint8Array): Uint8Array {
-  const out = new Uint8Array(a.length + b.length);
-  out.set(a, 0);
-  out.set(b, a.length);
+function concatBytes(...parts: Uint8Array[]): Uint8Array {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.length;
+  }
   return out;
+}
+
+/** 4-byte big-endian length, then the bytes. */
+function lp(bytes: Uint8Array): Uint8Array {
+  const len = new Uint8Array(4);
+  new DataView(len.buffer).setUint32(0, bytes.length, false);
+  return concatBytes(len, bytes);
+}
+
+/** SHA-256 of the v2 transcript — the HKDF salt that binds a KEK to one wrap. */
+export async function wrapTranscriptSalt(
+  epkSpki: Uint8Array,
+  recipientEcdhSpki: Uint8Array,
+  kemCt: Uint8Array,
+  recipientMlkemSpki: Uint8Array
+): Promise<Uint8Array> {
+  const t = concatBytes(lp(epkSpki), lp(recipientEcdhSpki), lp(kemCt), lp(recipientMlkemSpki));
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', toBuf(t)));
 }
 
 /** The ML-KEM pair a record gets when the runtime has ML-KEM; null otherwise. */
@@ -141,8 +178,15 @@ export async function ensureKemKeypair(): Promise<KemRecord> {
 }
 
 /** The private half a record opens wraps with (v1 and, if it has one, v2). */
-export function kemPrivateOf(record: Pick<KemRecord, 'privateKey' | 'mlkemPrivateKey'>): KemPrivate {
-  return { ecdh: record.privateKey, mlkem: record.mlkemPrivateKey ?? null };
+export function kemPrivateOf(
+  record: Pick<KemRecord, 'privateKey' | 'mlkemPrivateKey' | 'kemPubSpkiB64' | 'mlkemPubSpkiB64'>
+): KemPrivate {
+  return {
+    ecdh: record.privateKey,
+    mlkem: record.mlkemPrivateKey ?? null,
+    kemPubSpkiB64: record.kemPubSpkiB64,
+    mlkemPubSpkiB64: record.mlkemPubSpkiB64 ?? null
+  };
 }
 
 export async function importKemPub(kemPubSpkiB64: string): Promise<CryptoKey> {
@@ -163,10 +207,10 @@ async function ecdhSecret(privateKey: CryptoKey, publicKey: CryptoKey): Promise<
   return new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: publicKey }, privateKey, 256));
 }
 
-async function kekFrom(ikm: Uint8Array, info: Uint8Array): Promise<CryptoKey> {
+async function kekFrom(ikm: Uint8Array, info: Uint8Array, salt: Uint8Array = new Uint8Array(32)): Promise<CryptoKey> {
   const hkdfKey = await crypto.subtle.importKey('raw', toBuf(ikm), 'HKDF', false, ['deriveKey']);
   return crypto.subtle.deriveKey(
-    { name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: toBuf(info) },
+    { name: 'HKDF', hash: 'SHA-256', salt: toBuf(salt), info: toBuf(info) },
     hkdfKey,
     { name: 'AES-GCM', length: 256 },
     false,
@@ -205,10 +249,16 @@ export async function kemWrapV2(
   const eph = (await crypto.subtle.generateKey(KEM_ALGO, true, ['deriveBits'])) as CryptoKeyPair;
   const ssEcdh = await ecdhSecret(eph.privateKey, recipientPub);
   const { sharedKey, ciphertext } = await subtleKem().encapsulateBits(MLKEM_ALGO, recipientMlkem);
-  const kek = await kekFrom(concatBytes(ssEcdh, new Uint8Array(sharedKey)), HKDF_INFO_V2);
+  const ephSpki = await crypto.subtle.exportKey('spki', eph.publicKey);
+  const salt = await wrapTranscriptSalt(
+    new Uint8Array(ephSpki),
+    b64urlDecode(recipientKemPubSpkiB64),
+    new Uint8Array(ciphertext),
+    b64urlDecode(recipientMlkemPubSpkiB64)
+  );
+  const kek = await kekFrom(concatBytes(ssEcdh, new Uint8Array(sharedKey)), HKDF_INFO_V2, salt);
   const iv = crypto.getRandomValues(new Uint8Array(WRAP_IV_BYTES));
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, kek, toBuf(payload));
-  const ephSpki = await crypto.subtle.exportKey('spki', eph.publicKey);
   return {
     v: 2,
     epk: b64urlEncode(ephSpki),
@@ -246,6 +296,8 @@ export async function kemUnwrap(
   const pair = myKem && typeof myKem === 'object' && 'ecdh' in myKem ? myKem : null;
   const ecdh = pair ? pair.ecdh : (myKem as CryptoKey);
   const mlkem = pair ? (pair.mlkem ?? null) : null;
+  const myEcdhSpki = pair?.kemPubSpkiB64 ?? null;
+  const myMlkemSpki = pair?.mlkemPubSpkiB64 ?? null;
   const v = (wrapped as { v?: unknown }).v;
   if (v !== undefined && v !== 2) return null; // a version this code does not know
   try {
@@ -254,11 +306,18 @@ export async function kemUnwrap(
     let kek: CryptoKey;
     if (wrapVersion(wrapped) === 2) {
       const w = wrapped as WrappedKeyV2;
-      if (!mlkem) return null; // a v2 wrap needs this device's ML-KEM key
+      // a v2 wrap needs this device's ML-KEM key, and both its public keys for the transcript
+      if (!mlkem || !myEcdhSpki || !myMlkemSpki) return null;
       const kemCt = b64urlDecode(w.kemCt);
       if (kemCt.length !== MLKEM768_CT_BYTES) return null;
       const ssMlkem = new Uint8Array(await subtleKem().decapsulateBits(MLKEM_ALGO, mlkem, toBuf(kemCt)));
-      kek = await kekFrom(concatBytes(ssEcdh, ssMlkem), HKDF_INFO_V2);
+      const salt = await wrapTranscriptSalt(
+        b64urlDecode(w.epk),
+        b64urlDecode(myEcdhSpki),
+        kemCt,
+        b64urlDecode(myMlkemSpki)
+      );
+      kek = await kekFrom(concatBytes(ssEcdh, ssMlkem), HKDF_INFO_V2, salt);
     } else {
       kek = await kekFrom(ssEcdh, HKDF_INFO);
     }

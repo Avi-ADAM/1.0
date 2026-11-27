@@ -37,7 +37,7 @@ import { project } from '$lib/consent/projection';
 import { computeStateRoot, normalizeState } from '$lib/consent/stateRoot';
 import { verifyCommitments } from '$lib/consent/commitment';
 import { openSealed, type SealedEnvelope } from '$lib/space/e2e/seal';
-import { kemUnwrap } from '$lib/space/e2e/kem';
+import { kemUnwrap, wrapTranscriptSalt } from '$lib/space/e2e/kem';
 import { pqCapabilities } from '$lib/crypto/pqCapabilities';
 
 const { mlkem768: HAS_MLKEM } = await pqCapabilities();
@@ -336,7 +336,12 @@ describe('consent vectors — e2e.json', () => {
         false,
         ['deriveBits']
       );
-      const raw = await kemUnwrap(k.wrapped, { ecdh, mlkem });
+      const mine = { ecdh, mlkem, kemPubSpkiB64: k.recipient.ecdh.spki, mlkemPubSpkiB64: k.recipient.mlkem.spki };
+      expect(Array.from(await wrapTranscriptSalt(
+        b64urlDecode(k.wrapped.epk), b64urlDecode(k.recipient.ecdh.spki),
+        b64urlDecode(k.wrapped.kemCt), b64urlDecode(k.recipient.mlkem.spki)
+      ))).toEqual(Array.from(unhex(k.transcript.sha256Hex)));
+      const raw = await kemUnwrap(k.wrapped, mine);
       expect(raw && Array.from(raw)).toEqual(Array.from(unhex(k.payloadHex)));
       expect(await kemUnwrap(k.wrapped, ecdh)).toBeNull(); // ECDH alone cannot
     }

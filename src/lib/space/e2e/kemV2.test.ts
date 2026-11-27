@@ -29,6 +29,10 @@ async function mlkemPair() {
   return { priv: kp.privateKey, spki: b64urlEncode(await crypto.subtle.exportKey('spki', kp.publicKey)) };
 }
 const payload = crypto.getRandomValues(new Uint8Array(32));
+/** What a v2 recipient opens with: both private keys and both public keys (the transcript). */
+const me = (e: { priv: CryptoKey; spki: string }, m: { priv: CryptoKey; spki: string }) => ({
+  ecdh: e.priv, mlkem: m.priv, kemPubSpkiB64: e.spki, mlkemPubSpkiB64: m.spki
+});
 const flip = (b64: string, at = 0) => {
   const u = b64urlDecode(b64);
   u[at] ^= 1;
@@ -61,37 +65,47 @@ describe.skipIf(!HAS_MLKEM)('v2 — ECDH P-256 + ML-KEM-768', () => {
     expect(w.v).toBe(2);
     expect(Object.keys(w).sort()).toEqual(['ct', 'epk', 'iv', 'kemCt', 'v']);
     expect(b64urlDecode(w.kemCt).length).toBe(MLKEM768_CT_BYTES);
-    expect(await kemUnwrap(w, { ecdh: e.priv, mlkem: m.priv })).toEqual(payload);
+    expect(await kemUnwrap(w, me(e, m))).toEqual(payload);
   });
 
   it('needs BOTH private keys: ECDH alone, or the wrong ML-KEM key, opens nothing', async () => {
     const [e, m, other] = [await ecdhPair(), await mlkemPair(), await mlkemPair()];
     const w = await kemWrapV2(payload, e.spki, m.spki);
     expect(await kemUnwrap(w, e.priv)).toBeNull();
-    expect(await kemUnwrap(w, { ecdh: e.priv, mlkem: null })).toBeNull();
-    expect(await kemUnwrap(w, { ecdh: e.priv, mlkem: other.priv })).toBeNull();
+    expect(await kemUnwrap(w, { ...me(e, m), mlkem: null })).toBeNull();
+    expect(await kemUnwrap(w, { ...me(e, m), mlkem: other.priv })).toBeNull();
     const wrongEcdh = await ecdhPair();
-    expect(await kemUnwrap(w, { ecdh: wrongEcdh.priv, mlkem: m.priv })).toBeNull();
+    expect(await kemUnwrap(w, { ...me(e, m), ecdh: wrongEcdh.priv })).toBeNull();
+  });
+
+  it('the KEK is bound to the transcript: the right private keys with a wrong public key open nothing', async () => {
+    const [e, m, other, otherE] = [await ecdhPair(), await mlkemPair(), await mlkemPair(), await ecdhPair()];
+    const w = await kemWrapV2(payload, e.spki, m.spki);
+    expect(await kemUnwrap(w, me(e, m))).toEqual(payload);
+    expect(await kemUnwrap(w, { ...me(e, m), mlkemPubSpkiB64: other.spki })).toBeNull();
+    expect(await kemUnwrap(w, { ...me(e, m), kemPubSpkiB64: otherE.spki })).toBeNull();
+    // without the public keys there is no transcript, so no v2 opening at all
+    expect(await kemUnwrap(w, { ecdh: e.priv, mlkem: m.priv })).toBeNull();
   });
 
   it('any tampered field opens nothing (ML-KEM implicit rejection lands in AES-GCM)', async () => {
     const [e, m] = [await ecdhPair(), await mlkemPair()];
     const w = await kemWrapV2(payload, e.spki, m.spki);
-    const me = { ecdh: e.priv, mlkem: m.priv };
-    expect(await kemUnwrap({ ...w, kemCt: flip(w.kemCt, 100) }, me)).toBeNull();
-    expect(await kemUnwrap({ ...w, kemCt: b64urlEncode(new Uint8Array(10).buffer) }, me)).toBeNull();
-    expect(await kemUnwrap({ ...w, epk: flip(w.epk, 40) }, me)).toBeNull();
-    expect(await kemUnwrap({ ...w, ct: flip(w.ct) }, me)).toBeNull();
+    const mine = me(e, m);
+    expect(await kemUnwrap({ ...w, kemCt: flip(w.kemCt, 100) }, mine)).toBeNull();
+    expect(await kemUnwrap({ ...w, kemCt: b64urlEncode(new Uint8Array(10).buffer) }, mine)).toBeNull();
+    expect(await kemUnwrap({ ...w, epk: flip(w.epk, 40) }, mine)).toBeNull();
+    expect(await kemUnwrap({ ...w, ct: flip(w.ct) }, mine)).toBeNull();
     // Dropping `v` makes it a v1 wrap: the v1 KEK cannot open a v2 ciphertext.
     const { v: _v, kemCt: _k, ...asV1 } = w;
-    expect(await kemUnwrap(asV1, me)).toBeNull();
+    expect(await kemUnwrap(asV1, mine)).toBeNull();
   });
 
   it('kemWrapFor picks v2 for a recipient that published an ML-KEM key', async () => {
     const [e, m] = [await ecdhPair(), await mlkemPair()];
     const w = await kemWrapFor(payload, { kemPubSpkiB64: e.spki, mlkemPubSpkiB64: m.spki });
     expect(wrapVersion(w)).toBe(2);
-    expect(await kemUnwrap(w, { ecdh: e.priv, mlkem: m.priv })).toEqual(payload);
+    expect(await kemUnwrap(w, me(e, m))).toEqual(payload);
   });
 
   it('ensureKemKeypair gives a new device both pairs, and extends a v1 record without touching its ECDH key', async () => {
@@ -122,7 +136,7 @@ describe.skipIf(!HAS_MLKEM)('v2 — ECDH P-256 + ML-KEM-768', () => {
     expect(wrapVersion(pred.wraps.A)).toBe(2);
     expect(wrapVersion(pred.wraps.B)).toBe(1);
     const ev = { id: 'r1', action: 'epoch.rotate', predicate: pred } as any;
-    expect(await unwrapEpochKey(ev, 'A', { ecdh: a.priv, mlkem: am.priv })).toEqual(raw);
+    expect(await unwrapEpochKey(ev, 'A', me(a, am))).toEqual(raw);
     expect(await unwrapEpochKey(ev, 'B', b.priv)).toEqual(raw);
     expect(await unwrapEpochKey(ev, 'A', a.priv)).toBeNull(); // v2 without the ML-KEM key
   });

@@ -327,13 +327,19 @@ meetings, away, settings`.
 - **עטיפה היברידית, v2** (C2, O-9; ‏`src/lib/space/e2e/kem.ts`) — למכשיר שיש לו
   ML-KEM-768 ב-WebCrypto יש גם זוג ML-KEM (פרטי non-extractable):
   `ss_ecdh = ECDH(eph, recipient.ecdh)`, ‏`(ss_mlkem, kemCt) = ML-KEM-768.Encaps(recipient.mlkem)` →
-  `kek = HKDF-SHA256(ikm = ss_ecdh ‖ ss_mlkem, salt = 32 בייט אפס, info = "freemates-epoch-wrap-v2", 256)` →
+  `transcript = lp(epk) ‖ lp(recipient.ecdh) ‖ lp(kemCt) ‖ lp(recipient.mlkem)` (מפתחות כ-SPKI;
+  `lp(x) = u32be(len(x)) ‖ x`) →
+  `kek = HKDF-SHA256(ikm = ss_ecdh ‖ ss_mlkem, salt = SHA-256(transcript), info = "freemates-epoch-wrap-v2", 256)` →
   `ct = AES-GCM(kek, iv[12], payload)` בלי AAD. נשלח `{v:2, epk, kemCt, iv, ct}`;
   ‏`kemCt` באורך 1,088 בייט בדיוק (אחר ⇒ נדחה). עטיפה **בלי `v`** היא v1 וקריאה
-  לנצח; `v` אחר מ-2 נדחה. לפתיחת v2 צריך **את שני** המפתחות הפרטיים.
+  לנצח; `v` אחר מ-2 נדחה. לפתיחת v2 צריך **את שני** המפתחות הפרטיים, וגם את שני
+  המפתחות הציבוריים של הנמען עצמו (הם ב-transcript, ומפתח פרטי non-extractable לא מחזיר אותם).
+  ה-transcript קושר את ה-KEK לעטיפה אחת ולנמען אחד, כמו ה-combiner הכללי של
+  draft-irtf-cfrg-hybrid-kems (X-Wing קושר כך את החלק הקלאסי). הקשירה נוספה ב-2026-11-27,
+  לפני שהייתה בעולם אף עטיפת v2, ולכן בתוך v2 עצמה ובלי v3.
   שולח שהנמען שלו פרסם מפתח ML-KEM עוטף v2; אם בסביבת הריצה שלו אין ML-KEM
   הוא עוטף v1 **ורושם את זה** (`[kem-downgrade]`), לא בשקט.
-  ה-vector (`e2e.json › kemWrapV2`) כולל `ss_ecdh`, ‏`ss_mlkem` ו-`kek`. ‏Encaps
+  ה-vector (`e2e.json › kemWrapV2`) כולל `ss_ecdh`, ‏`ss_mlkem`, את ה-SHA-256 של ה-transcript ואת `kek`. ‏Encaps
   אקראי, ולכן רק `kemCt` קפוא; מפתח ה-ML-KEM של הנמען נגזר מ-seed קבוע של 64 בייט
   (FIPS 203, ‏d ‖ z), וכל השאר מחושב מחדש בכל build. בונים אותו ב-Node ≥ 24.7.
 
@@ -409,11 +415,10 @@ meetings, away, settings`.
 Workers; בדפדפנים — Chrome דיווח על כוונה לשלב, Safari/Firefox עוד לא.
 בלי WebCrypto, מפתח ה-ML-KEM הפרטי חי בזיכרון JS/WASM — זה trade-off
 (סודיות-עתיד מול הגנת-מפתח-היום) שדורש החלטה במסגרת שער S3, לא ברירת מחדל.
-**לסגירת O-9 — קשירה**: המימוש משתמש בנוסחה כפי שהוצעה (`ss_ecdh ‖ ss_mlkem`).
-combiners מתוקננים (X-Wing, ‏draft-irtf-cfrg-hybrid-kems) מכניסים ל-KDF גם את ה-ciphertexts
-והמפתחות הציבוריים של החלק הקלאסי (`epk`, מפתח ה-ECDH של הנמען), כדי שה-KEK
-יהיה קשור לעטיפה מסוימת. כאן ההשפעה המעשית קטנה (עטיפה אחת למכשיר, ואחריה AES-GCM),
-אבל אם מחליטים לקשור, זה `info` אחר, ולכן v3 — ועדיף לפני שיש מעטפות v2 אמיתיות.
+**קשירה — הוכרע 2026-11-27**: ה-KDF מקבל, מעבר לשני הסודות, גם את ה-ciphertexts ואת
+המפתחות הציבוריים של שני החלקים (ה-transcript ב-§9, כ-salt של HKDF). זה ה-combiner הכללי
+של draft-irtf-cfrg-hybrid-kems, שקושר גם את חלק ה-ML-KEM ולא רק את הקלאסי כמו X-Wing.
+העלות זניחה (hash אחד על ~2.5KB לעטיפה). הוחלט לפני שהייתה עטיפת v2 אמיתית, ולכן בתוך v2.
 
 ### 13.3 חתימות — לא על כל אירוע, על נקודות העיגון
 ML-DSA-65: מפתח 1,952 בייט, חתימה 3,309 בייט (Ed25519: 32 / 64). חתימת PQ

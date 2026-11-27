@@ -1047,16 +1047,25 @@ async function buildKemWrapV2(
   const recipientPub = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: recipient.x, y: recipient.y }, ecdhParams, true, []);
   const ssEcdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: recipientPub }, ephPriv, 256));
 
+  // The transcript binds the KEK to this wrap and this recipient (bound
+  // 2026-11-27, before any v2 wrap existed): lp = 4-byte big-endian length.
+  const lp = (b: Uint8Array) => {
+    const len = new Uint8Array(4);
+    new DataView(len.buffer).setUint32(0, b.length, false);
+    return concat(len, b);
+  };
+  const transcript = concat(lp(b64urlDecode(eph.spki)), lp(b64urlDecode(recipient.spki)), lp(kemCt), lp(b64urlDecode(mlkemSpki)));
+  const salt = await sha256(transcript);
   const hkdfKey = await crypto.subtle.importKey('raw', toBuf(concat(ssEcdh, ssMlkem)), 'HKDF', false, ['deriveBits']);
   const kek = new Uint8Array(
-    await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode(HKDF_INFO_V2) }, hkdfKey, 256)
+    await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: toBuf(salt), info: enc.encode(HKDF_INFO_V2) }, hkdfKey, 256)
   );
   const iv = (await derive('kem-iv-v2/kem-recipient')).slice(0, 12);
   const kekKey = await crypto.subtle.importKey('raw', toBuf(kek), { name: 'AES-GCM' }, false, ['encrypt']);
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: toBuf(iv) }, kekKey, toBuf(epochKey));
 
   return {
-    note: 'C2 / O-9 (SPEC §13.2). kemCt is frozen (ML-KEM encapsulation is randomized); every other value is derived. Open with ECDH(recipient.ecdh, epk) and ML-KEM-768.Decaps(recipient.mlkem, kemCt).',
+    note: 'C2 / O-9 (SPEC §9, §13.2). kemCt is frozen (ML-KEM encapsulation is randomized); every other value is derived. Open with ECDH(recipient.ecdh, epk) and ML-KEM-768.Decaps(recipient.mlkem, kemCt); the HKDF salt is SHA-256 of the transcript, which needs both recipient public keys.',
     recipient: {
       ecdh: { dHex: recipient.dHex, x: recipient.x, y: recipient.y, spki: recipient.spki },
       mlkem: { seedHex: hex(seed), seedFormat: 'FIPS 203 (d ‖ z), 64 bytes', spki: mlkemSpki }
@@ -1064,7 +1073,12 @@ async function buildKemWrapV2(
     ephemeral: { dHex: eph.dHex, spki: eph.spki },
     ssEcdhHex: hex(ssEcdh),
     ssMlkemHex: hex(ssMlkem),
-    hkdf: { hash: 'SHA-256', ikm: 'ss_ecdh ‖ ss_mlkem', saltHex: hex(new Uint8Array(32)), info: HKDF_INFO_V2, lengthBits: 256 },
+    transcript: {
+      formula: 'lp(epk) ‖ lp(recipient.ecdh.spki) ‖ lp(kemCt) ‖ lp(recipient.mlkem.spki), lp(x) = u32be(len(x)) ‖ x',
+      lengthBytes: transcript.length,
+      sha256Hex: hex(salt)
+    },
+    hkdf: { hash: 'SHA-256', ikm: 'ss_ecdh ‖ ss_mlkem', salt: 'SHA-256(transcript)', saltHex: hex(salt), info: HKDF_INFO_V2, lengthBits: 256 },
     kekHex: hex(kek),
     payloadHex: hex(epochKey),
     wrapped: { v: 2, epk: eph.spki, kemCt: b64urlEncode(toBuf(kemCt)), iv: b64urlEncode(toBuf(iv)), ct: b64urlEncode(ct) }
