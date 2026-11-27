@@ -127,7 +127,7 @@
   // request at all) unless the Space is on for this rikma.
   let spaceShadow = $state(null);
   $effect(() => {
-    const held = acquireSpaceShadow(projectId);
+    const held = acquireSpaceShadow(projectId, { memberIds: () => data?.memberIds });
     spaceShadow = held?.session ?? null;
     return () => held?.release();
   });

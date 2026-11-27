@@ -14,6 +14,8 @@
  *   - once synced, signs the settings that matured unsigned (A2b P3) and the
  *     profit splits and finish approvals the server closed unsigned (F3) —
  *     once per page session, the lazy signers keep that;
+ *   - once synced and the genesis matured, signs the member's own project.join
+ *     if the chain does not count them yet (F3 batch 4, option B);
  *   - whenever the synced log grows, re-reads Strapi's side (balances in this
  *     rikma, fresh timers, settings) and compares ($lib/consent/shadowCompare);
  *   - reports each distinct comparison to /api/consent/telemetry (A3) — only
@@ -30,7 +32,9 @@ import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
 import { openSpace, startAutoSync, spaceSyncEnabled, type SpaceReplica } from '$lib/space/spaceStore.svelte';
 import { spaceIdForProject } from '$lib/space/protocol';
-import { fetchGenesisExport } from '$lib/space/genesis';
+import { fetchGenesisExport, genesisStatus } from '$lib/space/genesis';
+import { planLazyJoin } from '$lib/consent/specs/joinLazy';
+import { shadowSignFromCookie } from './shadowSign';
 import { sendShadowReport } from './shadowTelemetry';
 import { signMaturedSettings } from './settingsLazySign';
 import { signMaturedSplits, signMaturedApprovals } from './splitsLazySign';
@@ -67,6 +71,17 @@ async function fetchSettings(projectId: string): Promise<Map<AmendPath, AmendVal
   }
 }
 
+/** The signed-in member, same convention as shadowSignFromCookie. */
+function cookieUserId(): string | null {
+  if (!browser) return null;
+  return document.cookie.split('; ').find((r) => r.startsWith('id='))?.split('=')[1] ?? null;
+}
+
+export type SpaceShadowOptions = {
+  /** the rikma's members as the server holds them (the moach layout's memberIds) */
+  memberIds?: () => readonly string[] | null | undefined;
+};
+
 export class SpaceShadowSession {
   readonly projectId: string;
   readonly replica: SpaceReplica;
@@ -83,9 +98,10 @@ export class SpaceShadowSession {
   );
 
   #readingFor = -1;
+  #joinTried = false;
   #stop: () => void;
 
-  constructor(projectId: string, replica: SpaceReplica) {
+  constructor(projectId: string, replica: SpaceReplica, opts: SpaceShadowOptions = {}) {
     this.projectId = projectId;
     this.replica = replica;
     void replica.hydrate();
@@ -101,6 +117,29 @@ export class SpaceShadowSession {
           void signMaturedSplits(projectId, replica.state.eventsById.values());
           // F3 batch 2: finish/hours approvals closed without a signature.
           void signMaturedApprovals(projectId, replica.state.eventsById.values());
+        });
+      });
+
+      // F3 batch 4 (option B): the joiner signs their own project.join.
+      // Once per session; re-checked as the log grows until it has run.
+      $effect(() => {
+        if (replica.state.status !== 'synced') return;
+        void this.eventCount;
+        untrack(() => {
+          if (this.#joinTried) return;
+          const projection = this.projection;
+          const genesis = projection ? genesisStatus(projection) : null;
+          if (!genesis?.matured) return; // wait: a later sync may bring the genesis
+          this.#joinTried = true;
+          const job = planLazyJoin({
+            projectId,
+            myId: cookieUserId(),
+            memberIds: opts.memberIds?.() ?? [],
+            chainMembers: projection.members,
+            genesisMatured: true,
+            events: replica.state.eventsById.values()
+          });
+          if (job) void shadowSignFromCookie(job.spec, job.params);
         });
       });
 
@@ -164,23 +203,25 @@ const held = new SvelteMap<string, Held>();
  * rikma closes; the last release stops the sync.
  */
 export function acquireSpaceShadow(
-  projectId: string | number | null | undefined
+  projectId: string | number | null | undefined,
+  opts: SpaceShadowOptions = {}
 ): { session: SpaceShadowSession; release: () => void } | null {
   // Untracked: called from an effect, and neither page.data (read by
   // spaceSyncEnabled) nor the registry may become that effect's dependency —
   // a navigation would release and recreate the session.
-  return untrack(() => acquire(projectId));
+  return untrack(() => acquire(projectId, opts));
 }
 
 function acquire(
-  projectId: string | number | null | undefined
+  projectId: string | number | null | undefined,
+  opts: SpaceShadowOptions
 ): { session: SpaceShadowSession; release: () => void } | null {
   if (!browser || projectId == null || projectId === '') return null;
   const pid = String(projectId);
   if (!spaceSyncEnabled(pid)) return null;
   let h = held.get(pid);
   if (!h) {
-    h = { session: new SpaceShadowSession(pid, openSpace(spaceIdForProject(pid))), refs: 0 };
+    h = { session: new SpaceShadowSession(pid, openSpace(spaceIdForProject(pid)), opts), refs: 0 };
     held.set(pid, h);
   }
   h.refs++;

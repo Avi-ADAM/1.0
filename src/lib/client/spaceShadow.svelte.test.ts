@@ -20,7 +20,9 @@ const h = vi.hoisted(() => ({
   report: vi.fn(),
   signSettings: vi.fn(async () => 0),
   signSplits: vi.fn(async () => 0),
-  signApprovals: vi.fn(async () => 0)
+  signApprovals: vi.fn(async () => 0),
+  genesisMatured: false,
+  signJoin: vi.fn(async (_spec: any, _params: any) => ({ ok: true }))
 }));
 
 vi.mock('$app/environment', () => ({ browser: true }));
@@ -39,8 +41,10 @@ vi.mock('$lib/space/genesis', () => ({
   fetchGenesisExport: async () => {
     h.exportCalls++;
     return { ok: true, members: [{ id: 7, hervachti: h.balance }] };
-  }
+  },
+  genesisStatus: () => (h.genesisMatured ? { matured: true } : null)
 }));
+vi.mock('./shadowSign', () => ({ shadowSignFromCookie: h.signJoin }));
 vi.mock('./shadowTelemetry', () => ({ sendShadowReport: h.report }));
 vi.mock('./settingsLazySign', () => ({ signMaturedSettings: h.signSettings }));
 vi.mock('./splitsLazySign', () => ({ signMaturedSplits: h.signSplits, signMaturedApprovals: h.signApprovals }));
@@ -62,10 +66,11 @@ beforeEach(() => {
   _resetSpaceShadows();
   h.enabled = true;
   h.balance = 10;
+  h.genesisMatured = false;
   h.exportCalls = 0;
   h.replicas.clear();
   h.replicas.set('project:5', fakeReplica('project:5', 1000n));
-  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, fetchMock]) f.mockClear();
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signJoin, fetchMock]) f.mockClear();
 });
 
 describe('acquireSpaceShadow', () => {
@@ -146,5 +151,37 @@ describe('acquireSpaceShadow', () => {
     await settle();
     for (const [rep] of h.report.mock.calls) expect(rep.events).toBe(session.strapiForEvents);
     expect(session.strapiForEvents).toBe(2);
+  });
+
+  it("signs the member's own project.join once the genesis matured, if the chain does not count them", async () => {
+    document.cookie = 'id=9';
+    const { session } = acquireSpaceShadow('5', { memberIds: () => ['7', '9'] })!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    r.state.status = 'synced';
+    await settle();
+    expect(h.signJoin).not.toHaveBeenCalled(); // no genesis yet: it will import them
+
+    h.genesisMatured = true;
+    r.addEvent();
+    await settle();
+    expect(h.signJoin).toHaveBeenCalledTimes(1);
+    expect(h.signJoin.mock.calls[0][0]).toMatchObject({ action: 'project.join' });
+    expect(h.signJoin.mock.calls[0][1]).toEqual({ projectId: '5' });
+
+    r.addEvent();
+    await settle();
+    expect(h.signJoin).toHaveBeenCalledTimes(1); // once per session
+  });
+
+  it('never signs a join for someone the server does not list', async () => {
+    document.cookie = 'id=9';
+    h.genesisMatured = true;
+    const { session } = acquireSpaceShadow('5', { memberIds: () => ['7'] })!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    r.state.status = 'synced';
+    await settle();
+    expect(h.signJoin).not.toHaveBeenCalled();
   });
 });

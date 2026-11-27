@@ -18,6 +18,8 @@ export function fakeReplica(spaceId: string, chainAgorot: bigint) {
         balances: new Map([['7', chainAgorot]]),
         timers: new Map(),
         settings: new Map(),
+        snapshots: [],
+        stageVotes: new Map(),
         events: state.eventsById.size
       } as any;
     },
