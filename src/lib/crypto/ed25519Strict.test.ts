@@ -91,20 +91,38 @@ describe('verifySignedObject applies the rule', () => {
 });
 
 describe('what this runtime\'s WebCrypto does with the edge vectors on its own', () => {
-  // Node 22 / OpenSSL, observed 2026-11-06 — SPEC §3. Every "reject" case except
-  // s-plus-l passes raw WebCrypto: that is why rules 1 and 3 run before it.
-  const OBSERVED: Record<string, boolean> = {
-    honest: true,
-    's-plus-l': false,
-    'identity-key': true,
-    'order-2-key': true,
-    'non-canonical-identity-key': true,
-    'mixed-order-key': true,
-    'identity-r': true
+  // A record of the runtime, not a test of our rule — SPEC §3. The runtimes
+  // DISAGREE, which is the whole reason rules 1–3 run before WebCrypto: with
+  // them, every runtime gives the same answer (the suites above).
+  //   Node 22 / OpenSSL, observed 2026-11-06: every "reject" case except
+  //   s-plus-l passes raw WebCrypto.
+  //   Node 24.22 / OpenSSL 3.5, observed 2026-11-27: also rejects the identity
+  //   and order-2 keys and the identity R; mixed-order-key still passes.
+  // A major not recorded yet is skipped, not failed.
+  const OBSERVED: Record<number, Record<string, boolean>> = {
+    22: {
+      honest: true,
+      's-plus-l': false,
+      'identity-key': true,
+      'order-2-key': true,
+      'non-canonical-identity-key': true,
+      'mixed-order-key': true,
+      'identity-r': true
+    },
+    24: {
+      honest: true,
+      's-plus-l': false,
+      'identity-key': false,
+      'order-2-key': false,
+      'non-canonical-identity-key': false,
+      'mixed-order-key': true,
+      'identity-r': false
+    }
   };
-  it.each(edges.map((e) => [e.name, e] as const))('%s', async (_name, e) => {
+  const observed = OBSERVED[Number(process.versions.node.split('.')[0])];
+  it.skipIf(!observed).each(edges.map((e) => [e.name, e] as const))('%s', async (_name, e) => {
     const key = await crypto.subtle.importKey('raw', buf(unhex(e.publicKeyHex)), { name: 'Ed25519' }, false, ['verify']);
     const ok = await crypto.subtle.verify({ name: 'Ed25519' }, key, buf(unhex(e.signatureHex)), buf(unhex(e.messageHex)));
-    expect(ok).toBe(OBSERVED[e.name]);
+    expect(ok).toBe(observed![e.name]);
   });
 });
