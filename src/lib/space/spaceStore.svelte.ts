@@ -59,7 +59,7 @@ import { ACTIONS, type ConsentEvent } from '$lib/consent/event';
 import { computeHeads, computeDiff, sameHeads, isValidSpaceId } from './protocol';
 import { pullEvents, pullHeads, pushEvents, pushSealed } from './relayClient';
 import { resolvePeerKey } from './peerKeys';
-import { ensureKemKeypair } from './e2e/kem';
+import { ensureKemKeypair, kemPrivateOf } from './e2e/kem';
 import {
   epochCandidates,
   unwrapEpochKeyWithGrants,
@@ -182,7 +182,7 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
     // T9a: the rotate's own wraps, else any epoch.grant that shared it with
     // this device. Only hits are cached — a grant can arrive later.
     const raw = await unwrapEpochKeyWithGrants(
-      state.eventsById.values(), rotateEv, identity.devicePubB64, kem.privateKey
+      state.eventsById.values(), rotateEv, identity.devicePubB64, kemPrivateOf(kem)
     );
     if (raw) keysByRotateId.set(rotateEv.id, raw);
     return raw;

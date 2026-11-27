@@ -23,13 +23,15 @@ import type { ConsentEvent } from '$lib/consent/event';
 import { ACTIONS } from '$lib/consent/event';
 import { b64urlEncode } from '$lib/crypto/b64';
 import { compareIds } from '$lib/consent/ids';
-import { kemWrap, kemUnwrap, type WrappedKey } from './kem';
+import { kemWrapFor, kemUnwrap, type WrappedKey, type KemPrivate } from './kem';
 
 export const EPOCH_KEY_BYTES = 32;
 
 export type EpochRecipient = {
   device: string;          // signing-device id (devicePubB64) — the stable name
   kemPubSpkiB64: string;   // that device's KEM public key
+  /** C2: that device's ML-KEM-768 key, when it has one — then it gets a v2 (hybrid) wrap */
+  mlkemPubSpkiB64?: string | null;
 };
 
 export type EpochRotatePredicate = {
@@ -81,7 +83,7 @@ export async function buildEpochPredicate(
 ): Promise<EpochRotatePredicate> {
   const wraps: Record<string, WrappedKey> = {};
   for (const r of recipients) {
-    wraps[r.device] = await kemWrap(rawKey, r.kemPubSpkiB64);
+    wraps[r.device] = await kemWrapFor(rawKey, r);
   }
   return { epoch, reason, wraps, kc: await keyCommitment(rawKey) };
 }
@@ -171,7 +173,7 @@ export async function epochKeysForOpen(
   events: Iterable<ConsentEvent>,
   epoch: number,
   myDevice: string,
-  myKemPrivateKey: CryptoKey
+  myKemPrivateKey: KemPrivate
 ): Promise<Uint8Array[]> {
   const all = [...events];
   const candidates = epochCandidates(all).get(epoch) ?? [];
@@ -192,7 +194,7 @@ export async function epochKeysForOpen(
 export async function unwrapEpochKey(
   rotateEvent: ConsentEvent,
   myDevice: string,
-  myKemPrivateKey: CryptoKey
+  myKemPrivateKey: KemPrivate
 ): Promise<Uint8Array | null> {
   const pred = rotateEvent.predicate as unknown as EpochRotatePredicate | undefined;
   const wrapped = pred?.wraps?.[myDevice];
@@ -259,7 +261,7 @@ export async function buildEpochGrantPredicate(
   }
   const wraps: Record<string, WrappedKey> = {};
   for (const r of recipients) {
-    wraps[r.device] = await kemWrap(rawKey, r.kemPubSpkiB64);
+    wraps[r.device] = await kemWrapFor(rawKey, r);
   }
   const epoch = (rotateEvent.predicate as unknown as EpochRotatePredicate).epoch;
   return { rotateId: rotateEvent.id, epoch, wraps };
@@ -285,7 +287,7 @@ export async function unwrapEpochKeyWithGrants(
   events: Iterable<ConsentEvent>,
   rotateEvent: ConsentEvent,
   myDevice: string,
-  myKemPrivateKey: CryptoKey
+  myKemPrivateKey: KemPrivate
 ): Promise<Uint8Array | null> {
   const direct = await unwrapEpochKey(rotateEvent, myDevice, myKemPrivateKey);
   if (direct) return direct;

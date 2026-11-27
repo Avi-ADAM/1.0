@@ -33,6 +33,7 @@ import { computeStateRoot, normalizeState, stateVersionForEvent } from '$lib/con
 import { isConsentEventShape } from '$lib/consent/event';
 import { computeHeads } from '$lib/space/protocol';
 import { keyCommitment } from '$lib/space/e2e/epoch';
+import { pqCapabilities } from '$lib/crypto/pqCapabilities';
 
 export const VECTOR_FILES = ['canonical', 'signatures', 'events', 'e2e', 'quorum'] as const;
 export type VectorFile = (typeof VECTOR_FILES)[number];
@@ -1002,9 +1003,76 @@ async function buildScenario(sc: Scenario, keys: Record<string, EdKey>): Promise
 // ── e2e.json ────────────────────────────────────────────────────────────────
 
 const HKDF_INFO = 'freemates-epoch-wrap-v1';
+const HKDF_INFO_V2 = 'freemates-epoch-wrap-v2';
+
+type SubtleKem = {
+  encapsulateBits(alg: unknown, key: CryptoKey): Promise<{ sharedKey: ArrayBuffer; ciphertext: ArrayBuffer }>;
+  decapsulateBits(alg: unknown, key: CryptoKey, ciphertext: ArrayBuffer): Promise<ArrayBuffer>;
+};
+
+/**
+ * C2 (O-9) — the hybrid wrap, v2. ML-KEM encapsulation is randomized, so the
+ * one value that cannot be derived — the ML-KEM ciphertext `kemCt` — is
+ * frozen: reused from `previous` while the recipient's ML-KEM seed is the
+ * same. Everything else is recomputed on every build: the recipient's ML-KEM
+ * key from its fixed 64-byte seed, ss_mlkem by decapsulating kemCt, ss_ecdh,
+ * the KEK and the ciphertext from fixed keys and IV. A runtime without ML-KEM
+ * (Node 22) cannot rebuild it and keeps `previous` as it is; the first build
+ * needs Node ≥ 24.7.
+ */
+async function buildKemWrapV2(
+  epochKey: Uint8Array,
+  recipient: P256Material,
+  previous: Obj | undefined
+): Promise<Obj | undefined> {
+  if (!(await pqCapabilities()).mlkem768) return previous;
+  const subtle = crypto.subtle as unknown as SubtleKem & SubtleCrypto;
+  const alg = { name: 'ML-KEM-768' };
+
+  const seed = concat(await derive('mlkem-768/kem-recipient/d'), await derive('mlkem-768/kem-recipient/z'));
+  const mlkemPriv = await crypto.subtle.importKey('raw-seed' as any, toBuf(seed), alg as any, true, ['decapsulateBits'] as any);
+  const pubB64 = ((await crypto.subtle.exportKey('jwk', mlkemPriv)) as { pub?: string }).pub;
+  if (!pubB64) throw new Error('vectors: ML-KEM jwk export has no pub');
+  const mlkemPub = await crypto.subtle.importKey('raw-public' as any, toBuf(b64urlDecode(pubB64)), alg as any, true, ['encapsulateBits'] as any);
+  const mlkemSpki = b64urlEncode(await crypto.subtle.exportKey('spki', mlkemPub));
+
+  const prevRecipient = (previous?.recipient as Obj | undefined)?.mlkem as Obj | undefined;
+  const prevCt = prevRecipient?.seedHex === hex(seed) ? ((previous?.wrapped as Obj | undefined)?.kemCt as string | undefined) : undefined;
+  const kemCt = prevCt ? b64urlDecode(prevCt) : new Uint8Array((await subtle.encapsulateBits(alg, mlkemPub)).ciphertext);
+  const ssMlkem = new Uint8Array(await subtle.decapsulateBits(alg, mlkemPriv, toBuf(kemCt)));
+
+  const eph = await p256Material('kem-ephemeral-v2');
+  const ecdhParams = { name: 'ECDH', namedCurve: 'P-256' };
+  const ephPriv = await crypto.subtle.importKey('jwk', p256Jwk(eph), ecdhParams, false, ['deriveBits']);
+  const recipientPub = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: recipient.x, y: recipient.y }, ecdhParams, true, []);
+  const ssEcdh = new Uint8Array(await crypto.subtle.deriveBits({ name: 'ECDH', public: recipientPub }, ephPriv, 256));
+
+  const hkdfKey = await crypto.subtle.importKey('raw', toBuf(concat(ssEcdh, ssMlkem)), 'HKDF', false, ['deriveBits']);
+  const kek = new Uint8Array(
+    await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode(HKDF_INFO_V2) }, hkdfKey, 256)
+  );
+  const iv = (await derive('kem-iv-v2/kem-recipient')).slice(0, 12);
+  const kekKey = await crypto.subtle.importKey('raw', toBuf(kek), { name: 'AES-GCM' }, false, ['encrypt']);
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: toBuf(iv) }, kekKey, toBuf(epochKey));
+
+  return {
+    note: 'C2 / O-9 (SPEC §13.2). kemCt is frozen (ML-KEM encapsulation is randomized); every other value is derived. Open with ECDH(recipient.ecdh, epk) and ML-KEM-768.Decaps(recipient.mlkem, kemCt).',
+    recipient: {
+      ecdh: { dHex: recipient.dHex, x: recipient.x, y: recipient.y, spki: recipient.spki },
+      mlkem: { seedHex: hex(seed), seedFormat: 'FIPS 203 (d ‖ z), 64 bytes', spki: mlkemSpki }
+    },
+    ephemeral: { dHex: eph.dHex, spki: eph.spki },
+    ssEcdhHex: hex(ssEcdh),
+    ssMlkemHex: hex(ssMlkem),
+    hkdf: { hash: 'SHA-256', ikm: 'ss_ecdh ‖ ss_mlkem', saltHex: hex(new Uint8Array(32)), info: HKDF_INFO_V2, lengthBits: 256 },
+    kekHex: hex(kek),
+    payloadHex: hex(epochKey),
+    wrapped: { v: 2, epk: eph.spki, kemCt: b64urlEncode(toBuf(kemCt)), iv: b64urlEncode(toBuf(iv)), ct: b64urlEncode(ct) }
+  };
+}
 const KC_TAG = 'freemates-epoch-kc-v1';
 
-async function buildE2e(keys: Record<string, EdKey>, inner: Obj): Promise<Record<string, unknown>> {
+async function buildE2e(keys: Record<string, EdKey>, inner: Obj, previous?: Obj): Promise<Record<string, unknown>> {
   const epochKey = await derive('epoch-key/project:p-1/0');
 
   // Key commitment, recomputed independently of keyCommitment().
@@ -1049,6 +1117,7 @@ async function buildE2e(keys: Record<string, EdKey>, inner: Obj): Promise<Record
   const wrapIv = (await derive('kem-iv/kem-recipient')).slice(0, 12);
   const kekKey = await crypto.subtle.importKey('raw', toBuf(kek), { name: 'AES-GCM' }, false, ['encrypt']);
   const wrapCt = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: toBuf(wrapIv) }, kekKey, toBuf(epochKey));
+  const kemWrapV2 = await buildKemWrapV2(epochKey, recipient, previous?.kemWrapV2 as Obj | undefined);
 
   return {
     about: 'Group encryption (SPEC_CONSENT_FORMAT §9). All binary fields b64url unless suffixed Hex.',
@@ -1072,7 +1141,8 @@ async function buildE2e(keys: Record<string, EdKey>, inner: Obj): Promise<Record
       kekHex: hex(kek),
       payloadHex: hex(epochKey),
       wrapped: { epk: eph.spki, iv: b64urlEncode(toBuf(wrapIv)), ct: b64urlEncode(wrapCt) }
-    }
+    },
+    ...(kemWrapV2 ? { kemWrapV2 } : {})
   };
 }
 
@@ -1111,7 +1181,7 @@ export async function buildVectors(previous?: Partial<VectorSet>): Promise<Vecto
       scenarios,
       shapeRejects: await buildShapeRejects(keys)
     },
-    e2e: { ...header('e2e'), ...(await buildE2e(keys, firstEvent)) },
+    e2e: { ...header('e2e'), ...(await buildE2e(keys, firstEvent, previous?.e2e as Obj | undefined)) },
     quorum: { ...header('quorum'), ...(await buildQuorum(keys)) }
   };
 }

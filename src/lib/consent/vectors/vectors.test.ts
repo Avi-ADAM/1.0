@@ -38,6 +38,9 @@ import { computeStateRoot, normalizeState } from '$lib/consent/stateRoot';
 import { verifyCommitments } from '$lib/consent/commitment';
 import { openSealed, type SealedEnvelope } from '$lib/space/e2e/seal';
 import { kemUnwrap } from '$lib/space/e2e/kem';
+import { pqCapabilities } from '$lib/crypto/pqCapabilities';
+
+const { mlkem768: HAS_MLKEM } = await pqCapabilities();
 import { keyCommitment } from '$lib/space/e2e/epoch';
 
 const DIR = resolve(process.cwd(), 'spec/consent-v1');
@@ -304,6 +307,40 @@ describe('consent vectors — e2e.json', () => {
     const raw = await kemUnwrap(k.wrapped, priv);
     expect(raw && Array.from(raw)).toEqual(Array.from(unhex(k.payloadHex)));
   });
+
+  // C2 (O-9): the hybrid wrap. Its shape is checked everywhere; opening it
+  // needs ML-KEM in WebCrypto (Node ≥ 24.7), so that half skips elsewhere.
+  it('the v2 (hybrid) wrap has its frozen shape', () => {
+    const k = vectors.e2e.kemWrapV2 as Obj;
+    expect(k, 'e2e.kemWrapV2 — built under Node ≥ 24.7').toBeTruthy();
+    expect(Object.keys(k.wrapped).sort()).toEqual(['ct', 'epk', 'iv', 'kemCt', 'v']);
+    expect(k.wrapped.v).toBe(2);
+    expect(b64urlDecode(k.wrapped.kemCt).length).toBe(1088);
+    expect(k.hkdf.info).toBe('freemates-epoch-wrap-v2');
+    expect(k.payloadHex).toBe((vectors.e2e.kemWrap as Obj).payloadHex);
+  });
+
+  it.skipIf(!HAS_MLKEM)(
+    'the v2 wrap opens with both recipient keys, through the intermediate values',
+    async () => {
+      const k = vectors.e2e.kemWrapV2 as Obj;
+      const alg = { name: 'ML-KEM-768' } as any;
+      const mlkem = await crypto.subtle.importKey('raw-seed' as any, unhex(k.recipient.mlkem.seedHex), alg, false, ['decapsulateBits'] as any);
+      const ss = new Uint8Array(await (crypto.subtle as any).decapsulateBits(alg, mlkem, b64urlDecode(k.wrapped.kemCt)));
+      expect(Array.from(ss)).toEqual(Array.from(unhex(k.ssMlkemHex)));
+      const r = k.recipient.ecdh;
+      const ecdh = await crypto.subtle.importKey(
+        'jwk',
+        { kty: 'EC', crv: 'P-256', x: r.x, y: r.y, d: b64urlEncode(unhex(r.dHex)) },
+        { name: 'ECDH', namedCurve: 'P-256' },
+        false,
+        ['deriveBits']
+      );
+      const raw = await kemUnwrap(k.wrapped, { ecdh, mlkem });
+      expect(raw && Array.from(raw)).toEqual(Array.from(unhex(k.payloadHex)));
+      expect(await kemUnwrap(k.wrapped, ecdh)).toBeNull(); // ECDH alone cannot
+    }
+  );
 });
 
 describe('consent vectors — quorum.json (O-4)', () => {
