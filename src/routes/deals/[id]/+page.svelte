@@ -243,7 +243,14 @@
    */
   async function confirmTransfer(tr: SplitTransfer, kind: 'send' | 'receive'): Promise<boolean> {
     try {
-      await runAction('confirmHaluka', { halukaId: tr.id, projectId: String(tr.projectId ?? ''), kind });
+      const params = { halukaId: tr.id, projectId: String(tr.projectId ?? ''), kind };
+      const data = await runAction('confirmHaluka', params);
+      // This page posts to /api/action itself, so it misses actionClient's
+      // shadow-sign hook (F3 batch 3, PLAN_S2_SUPPORTED_SERVER): the receiver's
+      // confirmation is the chain's haluka.confirm. Fire-and-forget.
+      import('$lib/client/shadowSignRegistry')
+        .then(({ shadowSignForAction }) => shadowSignForAction('confirmHaluka', params, data))
+        .catch(() => {});
       toast.success($t(kind === 'receive' ? 'deals.parts.transferConfirmedToast' : 'deals.parts.transferSentToast'));
       await invalidateAll();
       return true;

@@ -117,7 +117,7 @@
 | 16 | F0 | אימות סביבה: vps2 מריץ את קוד 6.11, env, לוגים ל-Axiom | S | — | ⬜ 🧑 |
 | 17 | F1 | סנכרון ה-Space בכל דפי הרקמה (לא רק split) | M | — | ✔ |
 | 18 | F2 | התמדת היומן הגלוי ב-relay (`spaceId` ב-`consent-event`) | M | — | ⬜ (🧑 deploy 1.0b) |
-| 19 | F3 | חתימה על מה שהשרת מבשיל לבד — באצוות | L | F1 | ◐ אצוות 1–2 ✔ |
+| 19 | F3 | חתימה על מה שהשרת מבשיל לבד — באצוות | L | F1 | ◐ אצוות 1–3 ✔; 4 ממתינה להחלטה (שינוי פורמט) |
 | 20 | F6 | היפוך הכתיבה + אכיפת חתימות | L+ | A5; תכנון מאושר | ⬜ 🧑 לא להתחיל |
 | — | D1 | Tauri R1 | L | PLAN_TAURI_MOBILE שלבים 1–2 | ⬜ חסום |
 | — | E1 | R2 ליבת Rust | L+ | שער S3 + HANDOFF §8.3 | ⬜ לא להתחיל |
@@ -795,3 +795,4 @@ projection, עם fallback ל-Strapi כשה-Space ריק או לא מסונכרן
 - 2026-11-27 · F1 · ראו היומן ב-[PLAN_S2_SUPPORTED_SERVER](./PLAN_S2_SUPPORTED_SERVER.md) §6 · 631→638 בשכבה, vectors ללא diff, check ‏1218 · הבא: F3 אצווה 1 (ו-F0/F2 🧑)
 - 2026-11-27 · F3 אצווה 1 · חלוקה שהבשילה בשתיקה נחתמת בעצלות (`consensus.timeout` + `haluka.approve`), פירוט ב-PLAN_S2_SUPPORTED_SERVER §6 · 638→650 בשכבה, vectors ללא diff, check ‏1218 · **🧑 deploy ל-VPS ול-Vercel** · הבא: F3 אצווה 2
 - 2026-11-27 · F3 אצווה 2 · הצעת נגד על אישור סיום נחתמת כ-yes בסבב הבא; אישור שנסגר בשתיקה נחתם בעצלות (`consensus.timeout`, ולסיום גם `mission.approve` בלי סכום), פירוט ב-PLAN_S2_SUPPORTED_SERVER §6 · 650→663 בשכבה, vectors ללא diff, check ‏1218 · **🧑 deploy ל-VPS ול-Vercel** · הבא: F3 אצווה 3
+- 2026-11-27 · F3 אצווה 3 · אישור קבלת כסף מ-`/deals` נחתם (`haluka.confirm`), חיבור ה-hook בלבד · check ‏1218 · **🧑 deploy ל-Vercel** · הבא: F3 אצווה 4 — שינוי פורמט, ממתין להחלטה
