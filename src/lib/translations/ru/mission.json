@@ -211,7 +211,17 @@
     "urgencyGreen": "Зелёный (низкий)",
     "urgencyYellow": "Жёлтый (средний)",
     "urgencyRed": "Красный (высокий)",
-    "assignmentLevel": "Уровень привязки"
+    "assignmentLevel": "Уровень привязки",
+    "kind": "Вид задачи",
+    "kindTask": "Задача",
+    "kindBug": "Ошибка",
+    "bugHappened": "Что произошло",
+    "bugHappenedHint": "Что вы увидели, шаг за шагом",
+    "bugHappenedRequired": "Опишите, что произошло",
+    "bugExpected": "Что должно было произойти",
+    "bugWhere": "Где",
+    "bugWhereHint": "Страница, устройство, браузер",
+    "bugScreenshotHint": "Есть скриншот? Ссылку на него укажите в поле «Релевантная ссылка»."
   },
   "taskModal": {
     "statusLabels": {

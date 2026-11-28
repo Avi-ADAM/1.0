@@ -212,6 +212,8 @@
   }
 
   let previewJson = $derived(JSON.stringify(data.preview ?? null, null, 2));
+  /** "2026-11" → the month's name in the reader's language. */
+  const monthLabel = (ym) => new Date(`${ym}-01T12:00:00Z`).toLocaleDateString($locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   let unavailable = $derived(data.preview?.unavailable ?? []);
 </script>
 
@@ -418,6 +420,37 @@
         </details>
       {/if}
     </section>
+
+    <!-- ── the shift: how much of the work goes through agents (AW6) ── -->
+    {#if data.shift}
+      <section class="block">
+        <h3>{$t('rikmaContext.shift.heading')}</h3>
+        <p class="muted">{$t('rikmaContext.shift.explain')}</p>
+        <div class="shift-table" role="table" aria-label={$t('rikmaContext.shift.heading')}>
+          <div class="shift-row head-row" role="row">
+            <span role="columnheader"></span>
+            {#each data.shift as m (m.month)}
+              <span role="columnheader">{monthLabel(m.month)}</span>
+            {/each}
+          </div>
+          {#each [
+            [$t('rikmaContext.shift.done'), (m) => m.done],
+            [$t('rikmaContext.shift.throughAgent'), (m) => m.doneThroughAgent],
+            [$t('rikmaContext.shift.validated'), (m) => m.validated],
+            [$t('rikmaContext.shift.returned'), (m) => m.returned],
+            [$t('rikmaContext.shift.median'), (m) => (m.medianHoursToValidation == null ? '—' : $t('rikmaContext.shift.hours', { count: m.medianHoursToValidation }))]
+          ] as [label, value]}
+            <div class="shift-row" role="row">
+              <span role="rowheader">{label}</span>
+              {#each data.shift as m (m.month)}
+                <span role="cell">{value(m)}</span>
+              {/each}
+            </div>
+          {/each}
+        </div>
+        <p class="muted small">{$t('rikmaContext.shift.note')}</p>
+      </section>
+    {/if}
   </div>
 </section>
 
@@ -458,6 +491,31 @@
   }
   .small {
     font-size: 0.8rem;
+  }
+  .shift-table {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--surface-line);
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+  .shift-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 2fr) repeat(2, minmax(4rem, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid var(--surface-line);
+    font-size: 0.9rem;
+  }
+  .shift-row:first-child {
+    border-top: none;
+  }
+  .shift-row.head-row {
+    background: var(--surface-2);
+    font-weight: 700;
+  }
+  .shift-row [role='cell'] {
+    font-variant-numeric: tabular-nums;
   }
   .roles {
     display: flex;

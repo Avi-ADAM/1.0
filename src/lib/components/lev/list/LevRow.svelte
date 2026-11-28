@@ -40,6 +40,7 @@
     rowIsActionable
   } from '../cards/cardKinds.js';
   import When from '../When.svelte';
+  import { levTranslations, translateRowText } from '../levTranslations';
 
   /**
    * @typedef {Object} Props
@@ -57,16 +58,22 @@
   let deadline = $derived(rowTimegrama(item));
   let actionable = $derived(rowIsActionable(item));
 
+  // UGC translation (§7.2): the lev page's one lookup, by context. Only the
+  // strings `levGroups` sent have rows, so a name or chrome passes through.
+  const levTr = levTranslations();
+  let titleText = $derived(translateRowText(content.title, levTr));
+  let subtitleText = $derived(translateRowText(content.subtitle, levTr));
+
   // `{ text }` is data the processor already produced; `{ key, params }` is a
   // lookup this module could not do (cardKinds.js is pure and has no store).
   let title = $derived(
-    content.title?.text ??
-      (content.title?.key ? $t(content.title.key, content.title.params) : '')
+    titleText?.text ??
+      (titleText?.key ? $t(titleText.key, titleText.params) : '')
   );
   let subtitle = $derived(
-    content.subtitle?.text ??
-      (content.subtitle?.key
-        ? $t(content.subtitle.key, content.subtitle.params)
+    subtitleText?.text ??
+      (subtitleText?.key
+        ? $t(subtitleText.key, subtitleText.params)
         : '')
   );
 

@@ -36,6 +36,8 @@ import {
   type TaskRow,
   type ViewerMission
 } from '../../lib/acts/agentTasks';
+import { parseBug } from '../../lib/acts/bugReport';
+import { beforeAndAfter, handoffsOf, relatedActOf, repoKeyOf, type Handoff, type RelatedAct } from '../../lib/acts/handoffs';
 
 const SITE = 'https://www.1lev1.com';
 
@@ -194,7 +196,9 @@ export const getTaskContextTool = createTool({
     'Everything one task needs, in one call: what it asks and what done looks like, who handed it out and who ' +
     'validates it, its state and what it waits on from the user, the reports and messages in its thread, the ' +
     "rikma's code (connected repositories, GitHub/Drive links), the user's own missions there (hours count only on " +
-    'one of them), and the tasks finished there lately with their last report. Read it before working on a task, ' +
+    'one of them), the tasks finished there lately, the task\'s own work log, what came before it (finished tasks in ' +
+    'the same mission, role or repository, with what their last done report said changed and how to check it) and ' +
+    'what comes after (tasks still open there, and what this one left for later). Read it before working on a task, ' +
     'and show it to the user before acting.',
   inputSchema: z.object({
     taskId: z.string().describe('Task (act) id, from listMyTasksTool.')
@@ -223,11 +227,24 @@ export const getTaskContextTool = createTool({
       const pid = t.project.id;
       const pa = node.attributes.project.data.attributes ?? {};
 
-      const [missions, thread, recent, repos] = await Promise.all([
+      const ownMissionIds = t.missions.map((m) => m.id);
+      const ownRoleIds = t.roles.map((r) => r.id);
+      const [missions, thread, recent, repos, ownLog, relatedRes] = await Promise.all([
         myMissionsIn(pid, uid).catch(() => [] as ViewerMission[]),
         t.forumIds[0] ? q('agentActForumMessages', { fid: t.forumIds[0], limit: 40 }).catch(() => null) : null,
         q('agentRecentDoneTasks', { pid, limit: 6 }).catch(() => null),
-        q('githubProjectRepos', { pid }).catch(() => null)
+        q('githubProjectRepos', { pid }).catch(() => null),
+        // The work log (AW3). Before 1.0b carries Act.handoffs both fail, and the
+        // answer says so instead of an empty log.
+        q('agentActHandoffs', { id: t.id }).catch(() => null),
+        q('agentRelatedActs', {
+          pid,
+          // An empty `in` must match nothing, never everything.
+          missionIds: ownMissionIds.length ? ownMissionIds : ['0'],
+          roleIds: ownRoleIds.length ? ownRoleIds : ['0'],
+          repo: repoKeyOf(t.externalId) ?? '__no_repo__',
+          limit: 40
+        }).catch(() => null)
       ]);
 
       const roleIds = missions.flatMap((m) => m.roleIds);
@@ -255,6 +272,30 @@ export const getTaskContextTool = createTool({
         isPrivate: r.attributes?.isPrivate === true
       }));
       const link = (v: unknown) => (typeof v === 'string' && /^https?:\/\//i.test(v.trim()) ? v.trim() : null);
+
+      // ── The work log, and what came before / comes after (AW3).
+      const logReadable = !!(ownLog as any)?.data?.act && !(ownLog as any)?.errors;
+      const log: Handoff[] = logReadable ? handoffsOf((ownLog as any).data.act.data?.attributes?.handoffs) : [];
+      const people = new Map<string, string>(
+        [...t.assignees, ...(t.validator ? [t.validator] : [])].map((p) => [p.id, memberName(p.node, lang)])
+      );
+      const shapeLog = (h: Handoff) => ({
+        phase: h.phase,
+        at: h.at,
+        byId: h.byId,
+        by: h.byId ? (people.get(h.byId) ?? null) : null,
+        throughAgent: h.via === 'agent',
+        memberWritten: { summary: h.summary, changes: h.changes, verifySteps: h.verifySteps, remaining: h.remaining },
+        links: h.links
+      });
+      const relatedReadable = Array.isArray((relatedRes as any)?.data?.acts?.data) && !(relatedRes as any)?.errors;
+      const candidates: RelatedAct[] = relatedReadable
+        ? (relatedRes as any).data.acts.data.map(relatedActOf).filter((r: RelatedAct | null): r is RelatedAct => !!r)
+        : [];
+      const around = beforeAndAfter(
+        { id: t.id, missionIds: ownMissionIds, roleIds: ownRoleIds, externalId: t.externalId, log },
+        candidates
+      );
 
       const hoursNote =
         onMyMission.length > 0
@@ -288,6 +329,8 @@ export const getTaskContextTool = createTool({
           memberWritten: {
             name: t.name,
             description: t.description,
+            // A bug written with the template (AW4): what happened, what should have, where.
+            ...(parseBug(t.description) ? { bug: parseBug(t.description) } : {}),
             link: t.link,
             missionNames: t.missions.map((m) => m.name),
             roleNames: t.roles.map((r) => r.name)
@@ -312,9 +355,36 @@ export const getTaskContextTool = createTool({
         yourMissions: missions.map((m) => ({ id: m.id, name: m.name })),
         hours: hoursNote,
         recentDone,
+        // What machines read: the same reports as the thread, as structure, oldest first.
+        workLog: logReadable ? log.map(shapeLog) : { status: 'unavailable', message: 'The work log is not live on this server yet; the thread above has the same reports.' },
+        before: relatedReadable
+          ? around.before.map((r) => ({
+              taskId: r.taskId,
+              why: r.why,
+              updatedAt: r.updatedAt,
+              validated: r.validated,
+              url: `${SITE}/moach/${pid}/acts/${r.taskId}`,
+              lastDone: r.lastDone ? shapeLog(r.lastDone) : null,
+              memberWritten: { name: r.name }
+            }))
+          : { status: 'unavailable' },
+        after: relatedReadable
+          ? {
+              openTasks: around.after.openTasks.map((r) => ({
+                taskId: r.taskId,
+                why: r.why,
+                url: `${SITE}/moach/${pid}/acts/${r.taskId}`,
+                memberWritten: { name: r.name }
+              })),
+              // What this task's own done report left for later. Each can become a task -
+              // createTaskTool, with this task's url as its link - only on the user's yes.
+              memberWritten: { leftForLater: around.after.leftForLater }
+            }
+          : { status: 'unavailable' },
         howToReport:
           `reportTaskTool with phase ${REPORT_PHASES.join(' | ')}. "done" marks the task done and hands it to its ` +
-          'validator: give verifySteps they can follow without you (they may not be technical), and links to the change.'
+          'validator: give verifySteps they can follow without you (they may not be technical), links to the change, ' +
+          'changes (what changed and where) for the next agent, and remaining for what is left.'
       };
     } catch (error) {
       console.error('[getTaskContext] failed:', error);
@@ -408,9 +478,14 @@ export const reportTaskTool = createTool({
     summary: z.string().min(1).max(2000).describe('What was done, planned or is in the way. Plain text.'),
     links: z.array(z.string()).max(12).optional().describe('http(s) links: the PR, the commit, a preview.'),
     verifySteps: z.array(z.string()).max(12).optional().describe('How the validator checks it, one step per item.'),
-    remaining: z.array(z.string()).max(12).optional().describe('What is left for a later task.')
+    remaining: z.array(z.string()).max(12).optional().describe('What is left for a later task - each item can become its own task.'),
+    changes: z
+      .array(z.string())
+      .max(12)
+      .optional()
+      .describe('What changed and where - files, pages, settings - one per item. Kept in the task work log, for the next agent.')
   }),
-  execute: async ({ taskId, phase, summary, links, verifySteps, remaining }) => {
+  execute: async ({ taskId, phase, summary, links, verifySteps, remaining, changes }) => {
     const ctx = getMcpContext();
     if (!ctx?.userId || !ctx.fetchInstance) return { success: false, message: 'Not authenticated.' };
     try {
@@ -426,6 +501,7 @@ export const reportTaskTool = createTool({
         links: links ?? [],
         verifySteps: verifySteps ?? [],
         remaining: remaining ?? [],
+        changes: changes ?? [],
         via: 'agent'
       });
       if (!out.success) {

@@ -26,3 +26,16 @@ node promo/render.mjs code-infinity --stills --at=3.6,5.2,10.3,15.8
 
 - [ ] "3 ערבים", "שבוע 48" ומיכל הם המחשה
 - [ ] קישור בתיאור: עמוד שמסביר איך מפרסמים משימה פתוחה ברקמה, לא סתם עמוד הבית
+
+## English (`index.en.html`)
+
+```bash
+node promo/render.mjs code-infinity --lang en      # -> out/promo/code-infinity-en.mp4
+../../OpenMontage/.venv/Scripts/python.exe promo/code-infinity/narrate.py --lang en --engine gemini   # -> assets/narration/en/
+```
+
+- **The name on screen is 1💗1, not 1lev1**; only the address button keeps `1lev1.com`. Spoken: "one love one".
+- **Voice: Gemini TTS, Charon**, like the rest of the English series (see `drill/README.md`). `vol: 1.25` as in drill.
+- **The layout is mirrored, not just translated:** labels and bars anchor left, and the marketing bar runs off the *right* edge with ∞ on the right.
+- n3 is longer in English (5.3s), so S3 and n4 start at 11.0 instead of 10.6; the video stays 16.5s. Scene times follow the pauses (silencedetect), noted in the comments in `seek`.
+- "3 evenings", "week 48" and Michal are illustration, as in Hebrew.

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "1💗1 · How it all connects: from a request to a rikma, income and split",
-    "description": "An animated map of 1💗1: customer and request, founder and dream, rikma, missions and resources, product, income and a split by contribution. See how it connects and where you come in."
+    "description": "An animated map of 1💗1: customer and request, founder and dream, rikma, the missions and resources a product is built from, income, and a split by each partner's share of the rikma. See how it connects and where you come in."
   },
   "hero": {
     "eyebrow": "◈ The map of a rikma ◈",
@@ -17,7 +17,8 @@
     "a": "Partner A",
     "aShort": "A",
     "b": "Partner B",
-    "bShort": "B"
+    "bShort": "B",
+    "share": "Share of the rikma"
   },
   "story": {
     "choose": "Where to start",
@@ -47,7 +48,7 @@
     },
     "partners": {
       "label": "Partner A, partner B",
-      "desc": "Partner A took a mission and partner B brought a resource. Neither is the other's boss or employee: both are partners in the rikma, and each gets a share of the profit by what they gave."
+      "desc": "Partner A took a mission and partner B brought a resource. Neither is the other's boss or employee: both are partners in the rikma, and each gets a part of the income by their share of the rikma."
     },
     "mission": {
       "label": "Mission",
@@ -59,11 +60,7 @@
     },
     "product": {
       "label": "Product",
-      "desc": "What the rikma gives its customers: a product, a service or an experience."
-    },
-    "contribution": {
-      "label": "Contribution",
-      "desc": "Everything each partner gave: time, money, equipment and knowledge. Their share of the profit comes from it."
+      "desc": "What the rikma gives its customers: a product, a service or an experience. It is built from the partners' missions and resources, like a recipe, so it is clear who built each part of it."
     },
     "sale": {
       "label": "Income",
@@ -71,7 +68,19 @@
     },
     "split": {
       "label": "Split",
-      "desc": "The profit is divided between the partners by what each one contributed, not half and half. The split closes by consent too."
+      "desc": "The money that comes in is divided between the partners by each one's share of the rikma, not half and half. The split closes by consent too."
+    },
+    "partnerA": {
+      "label": "Partner A",
+      "desc": "Took the mission. The hours the rikma approved are recorded as their value in the rikma, and their percentage in every split comes from that value."
+    },
+    "partnerB": {
+      "label": "Partner B",
+      "desc": "Brought the resource. What the resource is worth is recorded as their value in the rikma, and their percentage in every split comes from that value."
+    },
+    "share": {
+      "label": "Share of the rikma",
+      "desc": "Everything a partner gives, approved work hours, money, equipment or knowledge, is recorded as their value in the rikma. That value as a part of everyone's value is their percentage, and every income is split by it."
     },
     "consent": {
       "label": "Consent",
@@ -84,9 +93,9 @@
     "dream1": "A founder wakes up with a dream.",
     "dream2": "They open a rikma and writes down what is missing to make it real.",
     "s3": "Each part is a mission (work) or a resource (equipment, money, a service, a space). Partner A takes the mission, partner B brings the resource, and both become partners in the rikma.",
-    "s4": "Partner A's approved hours and the resource partner B gave are recorded as each one's contribution.",
-    "s5": "What gets built is a product. A customer co-signs the deal and pays, and that is the income.",
-    "s6": "The income is split between partner A and partner B by what each one contributed, not half and half.",
+    "s4": "The product is built from the mission and the resource: it is made of exactly partner A's work and partner B's resource. What each one gave is recorded as their value in the rikma.",
+    "s5": "A customer buys the product, co-signs the deal and pays. The money comes into the rikma, and that is the income.",
+    "s6": "The income goes to the split, and from there it lands with partner A and partner B, each by their share of the rikma, not half and half.",
     "s7": "Every step on the way closes by consent, the customer's included. From there the rikma goes on to the next request."
   },
   "controls": {

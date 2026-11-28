@@ -20,6 +20,7 @@
  */
 
 import { stripHtml } from '../utils/stripHtml';
+import { calcDeadlineMs, restimeLabel } from '../server/actions/configs/actionUtils';
 import { excerptOf, pickPlaybooks, type Playbook } from '../playbooks/playbook';
 
 export const FOCUS_KINDS = ['lead', 'role', 'process', 'task', 'mission', 'product', 'topic'] as const;
@@ -119,6 +120,9 @@ export function shapeGeneral(details: any) {
     values: arr(details.values),
     links: details.links ?? {},
     restime: details.restime ?? null,
+    // The code alone ("feh") means nothing to an agent; say it the way getTaskContextTool does.
+    silenceWindow: restimeLabel(details.restime, 'en'),
+    silenceWindowHours: calcDeadlineMs(details.restime ?? 'feh') / 3_600_000,
     members: capList(details.members, 30),
     // With ids when the details carry them — an agent needs the id to focus on a role.
     roles: arr(details.roleIds).length ? arr(details.roleIds) : arr(details.roles),

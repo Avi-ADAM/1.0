@@ -15,6 +15,7 @@ export const GET: RequestHandler = async ({ params, cookies }) => {
       pubSpkiB64: k.pubSpkiB64,
       label: k.label,
       kemPubSpkiB64: k.kemPubSpkiB64 ?? null,
+      mlkemPubSpkiB64: k.mlkemPubSpkiB64 ?? null,
       revokedAt: k.revokedAt ?? null,
       revokedReason: k.revokedReason ?? null,
       // T7: cert PRESENCE is public; the cert payload itself stays stripped.

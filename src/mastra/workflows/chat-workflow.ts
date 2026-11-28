@@ -18,6 +18,8 @@ import {
   getProjectContext,
   summarizeProjectContext
 } from '../../lib/server/ai/projectContext.js';
+import { rikmaContextFor } from '../../lib/server/rikmaContext/asMember';
+import { botPreambleText } from '../../lib/rikmaContext/botPreamble';
 
 /**
  * When the user is chatting from inside a project page (`/moach/[id]/*`),
@@ -33,6 +35,17 @@ async function buildProjectContextPreamble(
 ): Promise<string> {
   const projectId = extractProjectId(currentPath);
   if (!projectId || !userId || !fetchInstance) return '';
+  // The rikma context every agent gets (PLAN_AGENT_WORK AW2), read as a guarded
+  // member: its playbooks are service queries the bot's JWT path cannot read.
+  try {
+    const context = await rikmaContextFor({ userId: String(userId), fetchInstance, lang: language }, projectId);
+    const text = botPreambleText(context);
+    if (text) return text;
+  } catch (err) {
+    console.error('⚠️ rikma context for the bot failed, using the project snapshot:', err);
+  }
+  // Not a member (a refusal) or a failure: the older snapshot, which also
+  // answers the public identity of a rikma the user does not belong to.
   try {
     // Internal JWT bot → cookie/JWT path (isServerRequest=false).
     const ctx = await getProjectContext(projectId, String(userId), fetchInstance, {
@@ -306,6 +319,7 @@ const routeToAgent = createStep({
       fetchInstance: fetchInstance,
       userId: userId,
       isInternalBot: true, // JWT-authenticated — ownership checks are relaxed
+      lang: language,
       fullHistory: history,
       currentMessage: message,
       intent

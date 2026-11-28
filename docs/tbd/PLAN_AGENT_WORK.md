@@ -1,6 +1,6 @@
 # PLAN — רקמה שסוכנים עובדים בה: 1lev1 כמכונת קונטקסט
 
-נוצר: 2026-11-21 · סטטוס: **בבנייה** · AW0 הורץ · AW1 בפרודקשן · AW2 גלים 1–3 בקוד (2026-11-26)
+נוצר: 2026-11-21 · סטטוס: **בבנייה** · AW0 הורץ · AW1 בפרודקשן · AW2 גלים 1–4 בקוד · AW3 בקוד, ממתין ל-1.0b (2026-11-26)
 
 מסמכים קשורים — התכנית הזאת **נשענת** עליהם ולא מחליפה אותם:
 [`PLAN_AI_ERA.md`](../inprogress/PLAN_AI_ERA.md) (תשתית ה-AI, קונטקסט פרויקט לבוט הפנימי) ·
@@ -305,7 +305,7 @@
 | F9 + `waiting` אצל מאיה | ✅ `you:["validator"]`, `silenceApproves: true`, מועד `2026-11-24T00:42Z` |
 | שיחת המטלה | ✅ תגיות `[1lev1:report phase=…]`, קישור וצעדי בדיקה |
 
-**עוד פתוח:** לוודא אחרי 2026-11-24 00:42 UTC שהשתיקה באמת אימתה את 142 (`actValidatedBySilence`).
+**✅ נבדק 2026-11-26:** השתיקה אימתה את 142 (`status: completed`, בלי לחיצה של המאמתת). אפשר לארכב את 141 ואת 142.
 הערות קטנות: `rikma.restime` חוזר כקוד גולמי (`"feh"`) ב-`getTaskContextTool`, ו-`readConversationTool`
 מחזיר `kind: "project"` לשיחת מטלה (כך היא בנויה, §שיחת מטלה).
 
@@ -565,15 +565,48 @@ getRikmaContextTool({ projectId, focus })
     `unavailable:[]`. העורך נפתח עם הכותרות בעברית.
   - **לא נלחץ באתר:** "שליחה לרקמה" ו"יצירת מפתח", כי שניהם כותבים ל-Strapi של פרודקשן.
 
+#### גל רביעי (2026-11-26) — הבוט שבאתר על אותו קונטקסט
+
+**הבעיה:** הבוט רץ עם `isInternalBot` ושולח את שאילתות הספרים עם ה-jwt של המשתמש. אבל השאילתות
+האלה הן `serviceAdmin`, ולכן אצלו `playbook` יצא `unavailable`.
+
+**ההחלטה:** לא פותחים את השאילתות לנתיב ה-jwt. הבוט קורא את הקונטקסט כמו שסוכן חיצוני של אותו
+חבר קורא אותו: דרך הכלי **העטוף** (guard: חברות, rate limit), בהקשר נפרד (`channel:'bot'`, בלי
+scope של מפתח), שמשוחזר כשהקריאה נגמרת. כך שאילתת שירות נקראת רק אחרי אותה בדיקת חברות שמפתח
+עובר, והבוט לא יכול לקבל יותר ממה שהסוכן של אותו חבר מקבל.
+
+- `runWithMcpContext` (`mcpContext.ts`, `AsyncLocalStorage.run`): ההקשר של הבוט לא נדרס.
+- `src/lib/server/rikmaContext/asMember.ts`: `runAsMember`, וגם `rikmaContextFor` עם cache של דקה
+  לכל חבר ורקמה. סירוב לא נשמר ב-cache.
+- **הקדמה למודל:** ב-`/moach/<pid>` ה-system message של הבוט הוא עכשיו `getRikmaContextTool`
+  (`botPreambleText`, JSON מגודר עם הערת `memberWritten`). אם הקריאה נכשלת או שהמשתמש לא חבר,
+  נשארת תמונת המצב הישנה (`summarizeProjectContext`).
+- **כלים:** `getRikmaContextTool` ו-`getPlaybookTool` ב-`help-agent` וב-`reg-bot`
+  (`src/mastra/tools/botRikmaTools.ts`). אורח מקבל "לא מחובר".
+- `lang` עובר עכשיו בהקשר של הבוט, כך שהכלים מנסחים בשפה של המשתמש ולא תמיד בעברית.
+- **בדיקות:** 6 חדשות. **באתר** (dev מקומי, רקמה 1, `/api/chat`): הבוט ענה `status: notYet` מתוך
+  ההקדמה, ו-`general: null` עם שלד לכתיבה מתוך הכלי.
+
 **עוד לא נבנה ב-AW2:**
-- הבוט שבאתר על `buildRikmaContext`. הבוט רץ עם `isInternalBot` ושולח את שאילתות הספרים עם
-  ה-jwt של המשתמש, והן `serviceAdmin`, ולכן אצלו `playbook` יוצא `unavailable`. צריך להחליט
-  איך הבוט קורא שאילתות שירות.
 - מפתח מוגבל לרקמה דרך claude.ai (OAuth): היום ה-connector שם תמיד מקבל את המפתח האישי, ומפתח
   מוגבל אפשר רק להעתיק ידנית.
 
-**לא נבדק מקצה לקצה:** הקוד לא בפריסה. אחרי Vercel יש להריץ את §2א דרך `1lev1-maya` על רקמה 103
-(עם lead), ולוודא שהכלים המורכבים באמת נקראים זה מתוך זה עם ההקשר של ה-MCP.
+#### בדיקה בפרודקשן (2026-11-26, דרך `1lev1-maya`, רקמה 103)
+
+| בדיקה | תוצאה |
+|---|---|
+| שעון השתיקה על מטלה 142 | ✅ `status: completed`. מאיה לא לחצה, כלומר השתיקה אימתה |
+| `getPlaybookTool` | ✅ `general:null` ו-`outline` עם שעון ההסכמה. **1.0b בפריסה**: שאילתות הספרים עוברות |
+| `getRikmaContextTool` בכל המוקדים: `topic`, `actId`, `processId`, `missionId`, `productId` | ✅ `success:true`, `unavailable:[]`, `playbook.status:'notYet'`, ו-`more` נכון בכל מוקד |
+| מוקד `productId` (88) | ✅ מחיר של היום ו-`shipping.configured:false` עם קישור |
+| גבולות | ✅ lead שלא ברקמה ו-lead שלא קיים מחזירים בדיוק את אותה הודעה, וכך גם מטלה מרקמה אחרת ומטלה שלא קיימת. רקמה שהיא לא חברה בה: `denied` בשני הכלים |
+| מוקד `leadId` | ⏳ **לא נבדק.** אין lead ברקמות 103, 1 ו-94, ופתיחת lead בפרודקשן היא כתיבה. §2א המלא מחכה ל-lead אמיתי, או לפניית דמו דרך טופס הקשר של רקמה 103 |
+
+**נמצא ותוקן בקוד (ממתין ל-Vercel):**
+- `general.restime` חזר כקוד גולמי (`"feh"`). עכשיו יש לידו גם `silenceWindow` ו-`silenceWindowHours`, כמו ב-`getTaskContextTool`.
+- מוקד `missionId` ו-`getMissionDetailsTool` החזירו `assignedUsers:[]` גם למשימה שיש לה מחזיק. הכלי קרא `users`, אבל במשימה בתהליך יש רק `users_permissions_user`. עכשיו הוא קורא את המחזיק, והשם מגיע דרך `memberName`.
+
+**הערה קטנה שלא תוקנה:** במוקד `processId` כל `stageCounts` הם 0, ו-`items` מכיל רק את התהליך עצמו, עם `stage:""`. ברקמה 103 באמת לא נוצר כלום מהתהליך, אבל שורה שהיא התהליך עצמו לא צריכה להופיע ב-`items`.
 
 ### AW3 — יומן עבודה מובנה + "מה לפני, מה אחרי" (שבוע–שבועיים)
 
@@ -590,6 +623,46 @@ getRikmaContextTool({ projectId, focus })
   `PLAN_AI_ERA` שלב 1.5 (namespace `project-content`).
 - **תצוגה באתר:** ציר זמן של היומן בכרטיס המטלה (`taskModal.svelte`), עם צעדי
   הבדיקה בולטים למאמת.
+
+#### מה נבנה ב-AW3 (2026-11-26)
+
+- **סכמה (1.0b):** רכיב `projects.handoff` עם השדות `phase` (plan · progress · blocked · done ·
+  return), `summary`, `changes` / `links` / `verifySteps` / `remaining` (json), `by` → user,
+  `via` (site · agent), `at` ו-`messageId`. נוסף כ-`Act.handoffs`, repeatable ולא localized. אין
+  collection חדש, ולכן אין הרשאות לסמן.
+- **טהור:** `src/lib/acts/handoffs.ts`, עם 13 בדיקות.
+  - `handoffInput` / `appendHandoff`: כל רשומה קיימת נשלחת עם ה-id שלה, כי Strapi מחליף רכיב
+    repeatable בשלמותו. היומן נשמר עד 60 רשומות.
+  - `handoffsOf` / `lastDone`: "עוד לא" שבא אחרי done מבטל אותו.
+  - `beforeAndAfter`: הקשר הוא אותה משימה, אותו תפקיד, או אותו repo (`gh:<repoId>#`).
+- **כתיבה:** `reportTask` (כולל "בוצע" מהאתר, בלי מילים) ו-`returnTask` מוסיפים רשומה ליומן. ההודעה
+  בשיחה נשארת כמו ב-AW1. הכתיבה ליומן סלחנית: לפני ש-1.0b בפריסה היא נכשלת, הכישלון נרשם בלוג,
+  והדיווח עצמו לא נכשל (`logged` בתשובה). `reportTask` / `reportTaskTool` מקבלים עכשיו גם `changes`.
+- **`getTaskContextTool`:** הכלי מחזיר עכשיו גם:
+  - `workLog`.
+  - `before`: עד 5 מטלות שהסתיימו באותה משימה, תפקיד או repo, עם ה-done האחרון של כל אחת.
+  - `after`: המטלות שעדיין פתוחות שם, וגם `leftForLater` מתוך ה-done של המטלה עצמה.
+
+  לפני 1.0b כל אחד מאלה חוזר כ-`status:'unavailable'`. qids חדשות: `agentActHandoffs`,
+  `agentActHandoffsSet` ו-`agentRelatedActs` (`serviceAdmin`), ו-`actHandoffs` לדף, באותו טווח של
+  `getAct`.
+- **דף המטלה:** `ActWorkLog.svelte`.
+  - ציר זמן של היומן.
+  - למאמת שהמטלה מחכה לו: צעדי הבדיקה של ה-done העומד, בראש.
+  - כל פריט "נשאר להמשך" נפתח בלחיצה כמטלה חדשה (`createTask`), באותם תפקידים, עם קישור למטלה
+    הקודמת.
+  - לפני 1.0b החלק מוסתר.
+  - מחרוזות `moach.acts.log.*` בחמש השפות.
+- **בדיקות:** check:i18n / dir / script / ui-hebrew / proxy נקיים. svelte-check: אין שגיאות חדשות.
+- **לא נבנה:**
+  - דיווחי done ב-`searchContentTool` וב-RAG.
+  - "מה אחרי" לפי שרשרת תהליך. למטלה אין קשר לתהליך, ולכן החיבור היחיד הוא משימה, תפקיד או repo.
+
+**פריסה:** קודם 1.0b (`release.ps1`), אחר כך `npm run types:update` ו-`validate:qids`, ורק אז Vercel.
+עד אז `validate:qids` לא מכיר את `ComponentProjectsHandoffInput`, והכתיבה ליומן נכשלת בשקט.
+**לא נבדק מקצה לקצה:** הסכמה לא בפריסה, ולכן גם הדף לא נבדק עם יומן אמיתי. אחרי 1.0b יש להריץ
+דרך `1lev1-dan` את התרחיש plan → done על מטלה חדשה ברקמה 103, ולבדוק ש-`workLog` ו-`before` (מטלות
+141 ו-142, אותה משימה 222) חוזרים מלאים.
 
 ### AW4 — דרכי כניסה של בעיות (שבוע)
 
@@ -702,10 +775,10 @@ AW7 — שער החלטה
 | שלב | סטטוס |
 |---|---|
 | AW0 — הרצה יבשה + פסקה ב-skill | 🟡 2026-11-21 — הורץ, ממצאים F1–F9; F1 תוקן בקוד (ממתין ל-Vercel); הפסקה ב-skill פתוחה (המקור לא ב-repo) |
-| AW1 — `listMyTasks` / `getTaskContext` / `claimTask` / `reportTask`, "עוד לא עובד", שעון שתיקה, `actId` בטיימר | 🟡 2026-11-21 — כל AW1 בקוד: ארבעת הכלים, `claimTask`/`reportTask`/`returnTask`, שעון שתיקה, `actId`, F2, F3, התראות שיחת מטלה, הצגת צ'אט כטקסט. 2026-11-22: בדיקות היחידה של AW1 עוברות, אין שגיאות טיפוס בקבצים של AW1, check:i18n / ui-hebrew / script / proxy נקיים. 2026-11-22: פרוס (Vercel + API), התרחיש עבר בפרודקשן על מטלה 142; נשאר לוודא שהשתיקה מאמתת (24.11) |
-| AW2 — קונטקסט רקמתי: `getRikmaContextTool` לפי מוקד, ספרי עבודה לתפקיד (`space-doc: playbook`), חיבור סוכן לרקמה | 🟡 2026-11-23 — גל 1: `getRikmaContextTool` (השכבה הנגזרת, 7 מוקדים), F7. גל 2: ספרי עבודה — סכמה ב-1.0b (`space-doc: playbook`, `decision: playbook`), `proposePlaybookUpdate` + מבשיל אחד להצבעה ולשתיקה, כרטיס ב-lev, `getPlaybookTool` / `proposePlaybookUpdateTool`, הספר בתוך הקונטקסט. לא בפריסה (1.0b קודם). גל 3 (2026-11-26): לשונית "עבודה עם AI" במוח (ספרים, הצעה, "טיוטה עם AI", "מה הסוכן רואה"), חיבור אישי לכל הרקמות + מפתח מוגבל לרקמה כאופציה, prompt `work-in-rikma` + resources, `roleIds` בקונטקסט. פתוח: הבוט שבאתר |
-| AW3 — `Act.handoffs` + מה לפני / מה אחרי | ⏳ (דורש 1.0b) |
-| AW4 — תבנית באג, "דיווח על בעיה" לכל רקמה, מטלה → issue | ⏳ |
+| AW1 — `listMyTasks` / `getTaskContext` / `claimTask` / `reportTask`, "עוד לא עובד", שעון שתיקה, `actId` בטיימר | 🟡 2026-11-21 — כל AW1 בקוד: ארבעת הכלים, `claimTask`/`reportTask`/`returnTask`, שעון שתיקה, `actId`, F2, F3, התראות שיחת מטלה, הצגת צ'אט כטקסט. 2026-11-22: בדיקות היחידה של AW1 עוברות, אין שגיאות טיפוס בקבצים של AW1, check:i18n / ui-hebrew / script / proxy נקיים. 2026-11-22: פרוס (Vercel + API), התרחיש עבר בפרודקשן על מטלה 142. 2026-11-26: גם השתיקה אימתה אותה, ו-AW1 נבדק במלואו |
+| AW2 — קונטקסט רקמתי: `getRikmaContextTool` לפי מוקד, ספרי עבודה לתפקיד (`space-doc: playbook`), חיבור סוכן לרקמה | 🟡 2026-11-23 — גל 1: `getRikmaContextTool` (השכבה הנגזרת, 7 מוקדים), F7. גל 2: ספרי עבודה — סכמה ב-1.0b (`space-doc: playbook`, `decision: playbook`), `proposePlaybookUpdate` + מבשיל אחד להצבעה ולשתיקה, כרטיס ב-lev, `getPlaybookTool` / `proposePlaybookUpdateTool`, הספר בתוך הקונטקסט. לא בפריסה (1.0b קודם). גל 3 (2026-11-26): לשונית "עבודה עם AI" במוח (ספרים, הצעה, "טיוטה עם AI", "מה הסוכן רואה"), חיבור אישי לכל הרקמות + מפתח מוגבל לרקמה כאופציה, prompt `work-in-rikma` + resources, `roleIds` בקונטקסט. 2026-11-26: נבדק בפרודקשן, כולל ספרים וגבולות. לא נבדק מוקד `leadId` (אין lead). גל 4 (2026-11-26): הבוט שבאתר על אותו קונטקסט, דרך ה-guard כחבר. פתוח: מפתח מוגבל דרך OAuth |
+| AW3 — `Act.handoffs` + מה לפני / מה אחרי | 🟡 2026-11-26 — בקוד: רכיב `projects.handoff` ב-1.0b, כתיבה מ-`reportTask` / `returnTask`, `workLog` / `before` / `after` ב-`getTaskContextTool`, ציר זמן ופתיחת "נשאר" כמטלה בדף המטלה. לא בפריסה (1.0b קודם). פתוח: חיפוש ו-RAG |
+| AW4 — תבנית באג, "דיווח על בעיה" לכל רקמה, מטלה → issue | 🟡 2026-11-26 — בקוד: תבנית באג (`bugReport.ts`, `crtask.svelte`, דף המטלה, `memberWritten.bug` ב-getTaskContext), מטלה → issue (`taskIssueRepos` / `openIssueFromTask`, `ActIssueCard`; issue נפתח בלי תווית, `externalId` נכתב, ורק אז התווית `1lev1`). לא נבדק מול GitHub. פתוח: "דיווח על בעיה" ציבורי לכל רקמה |
 | AW5 — AI כמשאב | ⏳ |
-| AW6 — מדדים + הערכת משימה בעידן סוכנים | ⏳ |
+| AW6 — מדדים + הערכת משימה בעידן סוכנים | 🟡 2026-11-26 — מדדים בלשונית "עבודה עם AI" (`agentShift.ts`, qid `agentShiftActs`), חודש מול חודש: בוצעו, מתוכן דרך סוכן, אומתו, "עוד לא", זמן חציוני לאימות. לא נבדק בדפדפן. פתוח: הערכת משימה ב-Mission AI |
 | AW7 — 1lev1 מריצה סוכן | שער החלטה |

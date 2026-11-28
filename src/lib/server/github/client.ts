@@ -187,6 +187,53 @@ export async function commentOnIssue(
   );
 }
 
+/**
+ * Open an issue (PLAN_AGENT_WORK AW4, task → issue). Opened without labels on
+ * purpose: the `1lev1` label is what makes the webhook mirror an issue into a
+ * task, and the task already exists — `addIssueLabels` runs once the task
+ * carries the issue's id, so the delivery finds it instead of creating a twin.
+ * Needs Issues: write.
+ */
+export async function createIssue(
+  cfg: GithubAppConfig,
+  installationId: string,
+  repo: { owner: string; name: string },
+  issue: { title: string; body: string },
+  fetchFn: Fetch
+): Promise<{ number: number; url: string }> {
+  const token = await installationToken(cfg, installationId, fetchFn);
+  const body = await ghJson(
+    await fetchFn(`${repoPath(repo)}/issues`, {
+      method: 'POST',
+      headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: issue.title, body: issue.body })
+    }),
+    'issue creation'
+  );
+  const number = Number(body?.number);
+  if (!Number.isInteger(number) || number <= 0) throw new Error('GitHub returned no issue number');
+  return { number, url: String(body?.html_url ?? '') };
+}
+
+export async function addIssueLabels(
+  cfg: GithubAppConfig,
+  installationId: string,
+  repo: { owner: string; name: string },
+  number: number,
+  labels: string[],
+  fetchFn: Fetch
+): Promise<void> {
+  const token = await installationToken(cfg, installationId, fetchFn);
+  await ghJson(
+    await fetchFn(`${repoPath(repo)}/issues/${number}/labels`, {
+      method: 'POST',
+      headers: { ...ghHeaders(token), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ labels })
+    }),
+    'issue labels'
+  );
+}
+
 // ── S4: merged pull requests and their reviews ────────────────────────────
 
 /**

@@ -45,6 +45,7 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
       label: certObj.deviceLabel || p.label,
       cert: certObj,
       kemPubSpkiB64: p.kemPubSpkiB64,
+      mlkemPubSpkiB64: p.mlkemPubSpkiB64,
       addedAt: Date.now()
     };
     await consentStore.putKey(stored);

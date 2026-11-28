@@ -1,0 +1,46 @@
+/* C4 "המחיר הוא המחיר" */
+.site { background: radial-gradient(90% 60% at 50% 40%, #4b3a1a, #150f05); }
+.pro, .her { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.pro { width: 520px; height: 520px; background: #facc15; font-size: 340px; }
+.her { width: 380px; height: 380px; background: #f9a8d4; font-size: 250px; }
+.pro .pencil { position: absolute; top: 40px; inset-inline-end: 10px; font-size: 130px; transform: rotate(30deg); }
+.pro .arms { position: absolute; bottom: -20px; font-size: 170px; }
+#pro1 { top: 620px; left: 50%; margin-left: -260px; }
+#sQ .pro { top: 380px; inset-inline-end: 60px; width: 420px; height: 420px; font-size: 270px; }
+#sQ .her { top: 700px; inset-inline-start: 60px; }
+#sQ .sub { top: 1240px; }
+.spk { display: block; font-size: 40px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+#plan { position: absolute; top: 1110px; inset-inline-end: 110px; font-size: 140px; }
+#cal { position: absolute; top: 1110px; inset-inline-end: 110px; font-size: 140px; }
+
+/* the proposal */
+#sApp { background: #f4ecdd; }
+#inC { position: absolute; top: 120px; width: 100%; text-align: center; font: 900 96px 'Heebo', 'Inter', sans-serif; color: #1f1620; }
+.prop { position: absolute; top: 330px; left: 90px; right: 90px; padding: 54px 54px 46px; border-radius: 48px; background: #fffdf8; color: #1f1620;
+  box-shadow: 0 60px 120px -30px rgba(31,22,32,.35); font-family: 'Assistant', 'Heebo', sans-serif; }
+.prop h3 { font-size: 50px; font-weight: 700; padding-inline-end: 230px; line-height: 1.2; }
+.prop .from { font-size: 32px; color: #5b4d57; margin-top: 4px; }
+.prop .ver { position: absolute; top: 46px; inset-inline-end: 46px; padding: 10px 26px; border-radius: 20px; background: #fbf3df; color: #6d5213; font-size: 32px; font-weight: 700; }
+.prop .row { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; border-bottom: 2px solid rgba(176,134,43,.2); font-size: 42px; position: relative; }
+.prop .row b { font-weight: 700; }
+.prop .row .strike { position: absolute; top: 50%; inset-inline-start: 0; height: 5px; background: #b3124f; width: 0; }
+.prop .row.tot { border: 0; font-size: 48px; }
+.prop .row.tot b { font: 800 64px 'Inter', sans-serif; color: #b3124f; direction: ltr; }
+.prop .btns { display: flex; gap: 22px; margin-top: 30px; }
+.prop .btns span { flex: 1; text-align: center; padding: 26px 10px; border-radius: 26px; font-size: 38px; font-weight: 700; }
+.prop .btns .c { border: 4px solid #2563eb; color: #2563eb; }
+.prop .btns .a { background: #b3124f; color: #fff; }
+.prop .btns .hit { transform: scale(.94); filter: brightness(1.2); }
+.flash { animation: none; }
+#both { position: absolute; top: 1330px; left: 90px; right: 90px; padding: 30px; border-radius: 34px; background: #d1fae5; color: #065f46; display: flex;
+  align-items: center; justify-content: center; gap: 26px; font: 800 44px 'Assistant', 'Heebo', sans-serif; opacity: 0; }
+#both .av { width: 90px; height: 90px; border-radius: 50%; font-size: 60px; display: flex; align-items: center; justify-content: center; position: relative; }
+#both .av::after { content: '✓'; position: absolute; bottom: -6px; inset-inline-end: -6px; width: 40px; height: 40px; border-radius: 50%; background: #059669;
+  color: #fff; font-size: 28px; display: flex; align-items: center; justify-content: center; }
+#cursor { position: absolute; font-size: 90px; opacity: 0; z-index: 9; }
+#sApp .vo { background: rgba(31,22,32,.9); }
+
+/* the end */
+#sHuh .pro { top: 560px; left: 50%; margin-left: -260px; }
+#sHuh .phone2 { position: absolute; top: 1000px; inset-inline-start: 640px; font-size: 180px; }
+#sHuh .sub { top: 1330px; }

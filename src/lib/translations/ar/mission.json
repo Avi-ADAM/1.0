@@ -211,7 +211,17 @@
     "urgencyGreen": "أخضر (منخفض)",
     "urgencyYellow": "أصفر (متوسط)",
     "urgencyRed": "أحمر (مرتفع)",
-    "assignmentLevel": "مستوى التعيين"
+    "assignmentLevel": "مستوى التعيين",
+    "kind": "نوع المهمة",
+    "kindTask": "مهمة",
+    "kindBug": "خلل",
+    "bugHappened": "ماذا حدث",
+    "bugHappenedHint": "ما رأيته، خطوة بخطوة",
+    "bugHappenedRequired": "اكتب ماذا حدث",
+    "bugExpected": "ما الذي كان يجب أن يحدث",
+    "bugWhere": "أين",
+    "bugWhereHint": "الصفحة، الجهاز، المتصفح",
+    "bugScreenshotHint": "هل لديك لقطة شاشة؟ ضع رابطها في حقل \"رابط ذو صلة\"."
   },
   "taskModal": {
     "statusLabels": {

@@ -428,6 +428,9 @@
           {$t('demo.button')}
         </button>
         <a href="#demo" class="hm-textlink">{$t('home.split.ctaSecondary')} ↓</a>
+        <a href="/structure" class="hm-textlink" data-sveltekit-prefetch>
+          {$t('home.nav.structure')} <span aria-hidden="true">{arrow}</span>
+        </a>
         {#if ideaVideo}
           <button type="button" class="hm-textlink hm-watch" onclick={watchIdea}>
             <span aria-hidden="true">▶</span>
@@ -491,6 +494,9 @@
         <button type="button" data-cta="demo" class="hm-btn hm-btn-soft" onclick={() => (demoOpen = true)}>
           {$t('home.audience.a4')} · {$t('demo.button')}
         </button>
+        <a href="/structure" class="hm-textlink" data-sveltekit-prefetch>
+          {$t('home.audience.structureCta')} <span aria-hidden="true">{arrow}</span>
+        </a>
       </div>
     </div>
     <div class="hm-doors-grid">

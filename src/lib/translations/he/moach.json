@@ -127,7 +127,24 @@
     "openThread": "פתיחת השיחה",
     "noThread": "עוד לא נכתב כלום על המטלה הזאת.",
     "notFound": "המטלה לא נמצאה.",
-    "silenceValidates": "אם לא תהיה תשובה עד {{date}}, המטלה תאומת בשתיקה."
+    "silenceValidates": "אם לא תהיה תשובה עד {{date}}, המטלה תאומת בשתיקה.",
+    "log": {
+      "title": "יומן העבודה",
+      "empty": "עוד אין דיווחים ביומן של המטלה הזאת.",
+      "checkThese": "המטלה מחכה לבדיקה שלך. אלה הצעדים:",
+      "changes": "מה השתנה:",
+      "throughAgent": "דרך סוכן",
+      "openAsTask": "לפתוח כמטלה",
+      "openedAsTask": "נפתחה מטלה"
+    },
+    "issue": {
+      "hint": "אפשר לפתוח את המטלה כ-issue ב-repo של הרקמה. מאותו רגע הם מסונכרנים: \"בוצע\" כאן נכתב שם, ו-PR שסוגר את ה-issue מציע את השעות.",
+      "chooseRepo": "לאיזה repo",
+      "open": "פתיחה כ-issue ב-GitHub",
+      "opened": "נפתח issue #{{number}}",
+      "linked": "מקושרת ל-issue #{{number}}",
+      "otherSystem": "המטלה הזאת כבר מקושרת למערכת אחרת."
+    }
   },
   "vote": {
     "proposal": "הצעה",
@@ -182,8 +199,9 @@
     "resources": "לוח משאבים",
     "archive": "ארכיון",
     "api": "API",
-    "code": "קוד",
+    "code": "קוד",
     "stipend": "מלגות קיום",
+    "stakes": "שותפויות",
     "docs": "מידע משותף",
     "events": "אירועים",
     "services": "שירותים",

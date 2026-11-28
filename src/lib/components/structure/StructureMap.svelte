@@ -1,7 +1,7 @@
 <!--
   The animated map on /structure: boxes for what a member meets on the site
   (customer, request, founder, dream, rikma, mission, resource, product,
-  contribution, income, split), arrows between them, and the consent frame
+  income, split, and the two partners the split lands in), arrows between them, and the consent frame
   around all of it.
 
   It plays one of two stories - from a request (the default, the direction the
@@ -115,6 +115,7 @@
 
   <figure
     class="sm-figure"
+    style:aspect-ratio="100 / {VIEW_H}"
     class:seen
     class:animated={$sceneAnimates}
     bind:this={figureEl}
@@ -173,6 +174,9 @@
         class="sm-node"
         class:lit={litNodes.has(node.key)}
         class:picked={selected === node.key}
+        class:sm-holder={!!node.holder}
+        class:sm-who-a={node.holder === 'a'}
+        class:sm-who-b={node.holder === 'b'}
         style:inset-inline-start="{node.x - node.w / 2}%"
         style:top={pctY(node.y - HALF_H)}
         style:width="{node.w}%"
@@ -188,7 +192,11 @@
           <EntityIcon kind={node.icon} size={15} />
           <span class="sm-label">{$t(`structure.nodes.${node.key}.label`)}</span>
         </span>
-        {#if node.people}
+        {#if node.holder}
+          <span class="sm-people">
+            <span class="sm-who sm-who-{node.holder}">{$t('structure.partners.share')}</span>
+          </span>
+        {:else if node.people}
           <span class="sm-people">
             {#each node.people as who (who)}
               <span class="sm-who sm-who-{who}"
@@ -242,6 +250,13 @@
     --sm-gold: var(--gold);
     --sm-box: var(--surface-2);
     --sm-box-lit: color-mix(in srgb, var(--gold) 18%, var(--surface));
+    /* Ultraviolet light for the boxes: violet into magenta into electric blue. */
+    --uv-violet: #8b5cf6;
+    --uv-magenta: #d946ef;
+    --uv-blue: #3b82f6;
+    --uv-glow: rgb(139 92 246 / 0.55);
+    --uv-box: color-mix(in srgb, #1a0b3d 14%, var(--surface));
+    --uv-box-lit: color-mix(in srgb, #4c1d95 26%, var(--surface));
     width: 100%;
     max-width: 34rem;
     margin-inline: auto;
@@ -271,7 +286,6 @@
   .sm-figure {
     position: relative;
     width: 100%;
-    aspect-ratio: 100 / 122;
     margin: 0;
   }
   .sm-lines {
@@ -347,38 +361,107 @@
     justify-content: center;
     gap: 0.1rem;
     padding-inline: 0.3rem;
-    border: 2px solid color-mix(in srgb, var(--sm-gold) 70%, transparent);
-    border-radius: 0.75rem;
-    background: var(--sm-box);
+    border: 0;
+    border-radius: 0.85rem;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgb(167 139 250 / 0.22), transparent 70%),
+      var(--uv-box);
     color: var(--sm-ink);
     font-weight: 700;
     font-size: clamp(0.72rem, 2.9vw, 0.95rem);
     line-height: 1.1;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+    box-shadow:
+      0 0 0 1px rgb(139 92 246 / 0.18),
+      0 0 12px -2px var(--uv-glow);
     cursor: pointer;
+    isolation: isolate;
     transition:
       transform 0.35s,
       opacity 0.35s,
-      border-color 0.35s,
       background-color 0.35s,
       box-shadow 0.35s;
   }
+  /* The light ring: a gradient border that turns around the box. */
+  .sm-node::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--sm-ang, 0deg),
+      var(--uv-violet),
+      var(--uv-magenta),
+      var(--uv-blue),
+      #c4b5fd,
+      var(--uv-violet)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.75;
+    transition: opacity 0.35s, padding 0.35s;
+    pointer-events: none;
+  }
+  /* The shimmer: a soft streak of light that sweeps across now and then. */
+  .sm-node::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+        105deg,
+        transparent 35%,
+        rgb(255 255 255 / 0.32) 48%,
+        rgb(216 180 254 / 0.25) 52%,
+        transparent 65%
+      )
+      -150% 0 / 250% 100% no-repeat;
+    pointer-events: none;
+  }
+  .animated .sm-node::before {
+    animation: sm-spin 6s linear infinite;
+  }
+  /* Only the boxes the current step lights get the sweep. */
+  .animated .sm-node.lit::after {
+    animation: sm-shimmer 3s ease-in-out infinite;
+  }
   .sm-node:not(.lit) {
-    opacity: 0.72;
+    opacity: 0.78;
+  }
+  .sm-node:hover {
+    box-shadow:
+      0 0 0 1px rgb(139 92 246 / 0.35),
+      0 0 18px 0 var(--uv-glow);
   }
   .sm-node.lit {
-    border-color: var(--sm-accent);
-    background: var(--sm-box-lit);
+    background:
+      radial-gradient(120% 100% at 50% 0%, rgb(217 70 239 / 0.28), transparent 70%),
+      var(--uv-box-lit);
     transform: scale(1.06);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--sm-accent) 30%, transparent);
+    box-shadow:
+      0 0 0 1px rgb(217 70 239 / 0.45),
+      0 0 16px 2px rgb(139 92 246 / 0.6),
+      0 0 38px 6px rgb(217 70 239 / 0.28);
+  }
+  .sm-node.lit::before {
+    opacity: 1;
+    padding: 2px;
+  }
+  .animated .sm-node.lit::before {
+    animation-duration: 2.8s;
   }
   .sm-node.picked {
-    outline: 3px solid var(--sm-gold);
-    outline-offset: 2px;
+    outline: 2px solid var(--uv-magenta);
+    outline-offset: 3px;
   }
   .sm-node:focus-visible {
-    outline: 3px solid var(--sm-accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--uv-violet);
+    outline-offset: 3px;
   }
   .sm-title {
     display: inline-flex;
@@ -387,7 +470,8 @@
     max-width: 100%;
   }
   /* Partner A and partner B: one colour each, so the eye follows them from
-     the mission and the resource into the contribution and the split. */
+     the mission and the resource into the product they built, and down to
+     the box where each one's part of the income lands. */
   .sm-people {
     display: inline-flex;
     gap: 0.2rem;
@@ -417,6 +501,17 @@
   .sm-who-b {
     --who: #0d9488;
   }
+  /* A partner box at the foot wears its partner's colour. */
+  .sm-node.sm-holder::before {
+    background: conic-gradient(
+      from var(--sm-ang, 0deg),
+      var(--who),
+      var(--uv-violet),
+      var(--who),
+      var(--uv-magenta),
+      var(--who)
+    );
+  }
   .sm-label {
     white-space: nowrap;
     overflow: hidden;
@@ -429,13 +524,57 @@
     margin-inline: auto;
     width: max-content;
     transform: translateY(-60%);
-    padding: 0 0.4rem;
+    padding: 0.05rem 0.5rem;
     border-radius: 999px;
-    font-size: 0.6rem;
-    font-weight: 700;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    color: #fff;
+    background: linear-gradient(90deg, #5b21b6, #86198f);
+    border: 1px solid rgb(232 121 249 / 0.7);
+    box-shadow: 0 0 8px rgb(217 70 239 / 0.45);
+    text-shadow: 0 1px 1px rgb(0 0 0 / 0.35);
+    white-space: nowrap;
+    z-index: 1;
+  }
+  /* Business (professional) theme: the plain boxes it had before - no light
+     ring, no glow, no sweep. */
+  :global(.business) .sm-node {
+    border: 2px solid color-mix(in srgb, var(--sm-gold) 70%, transparent);
+    border-radius: 0.75rem;
+    background: var(--sm-box);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  }
+  :global(.business) .sm-node:not(.lit) {
+    opacity: 0.72;
+  }
+  :global(.business) .sm-node::before,
+  :global(.business) .sm-node::after {
+    display: none;
+  }
+  :global(.business) .sm-node.lit {
+    border-color: var(--sm-accent);
+    background: var(--sm-box-lit);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--sm-accent) 30%, transparent);
+  }
+  :global(.business) .sm-node.sm-holder {
+    border-color: var(--who);
+  }
+  :global(.business) .sm-node.picked {
+    outline: 3px solid var(--sm-gold);
+    outline-offset: 2px;
+  }
+  :global(.business) .sm-node:focus-visible {
+    outline: 3px solid var(--sm-accent);
+    outline-offset: 2px;
+  }
+  :global(.business) .sm-entry {
     color: var(--surface);
     background: var(--sm-accent);
-    white-space: nowrap;
+    border: 0;
+    box-shadow: none;
+    text-shadow: none;
   }
   /* The entrance: boxes and arrows appear one after another the first time
      the map scrolls into view - only when animation is on. */
@@ -500,6 +639,25 @@
     color: var(--sm-muted);
   }
 
+  @property --sm-ang {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  @keyframes sm-spin {
+    to {
+      --sm-ang: 360deg;
+    }
+  }
+  @keyframes sm-shimmer {
+    0%,
+    55% {
+      background-position: -150% 0;
+    }
+    100% {
+      background-position: 250% 0;
+    }
+  }
   @keyframes sm-flow {
     to {
       stroke-dashoffset: -2.7;
@@ -519,6 +677,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .sm-node,
+    .sm-node::before,
+    .sm-node::after,
     .sm-edge,
     .sm-frame,
     .sm-frame-label {

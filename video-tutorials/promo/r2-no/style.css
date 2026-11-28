@@ -1,0 +1,56 @@
+/* R2 "איפה הכפתור של הלא" */
+.meet { background: radial-gradient(90% 60% at 50% 45%, #33415c, #0b1020); }
+#table { position: absolute; top: 880px; left: 80px; right: 80px; height: 260px; border-radius: 130px; background: linear-gradient(#8b5e34, #5c3b1e);
+  box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.pp { position: absolute; width: 270px; height: 270px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 180px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+#pa { top: 560px; left: 90px; background: #f9a8d4; }
+#pb { top: 500px; left: 405px; background: #93c5fd; }
+#pc { top: 560px; left: 720px; background: #a7f3d0; }
+#pn { top: 1080px; left: 50%; margin-left: -200px; width: 400px; height: 400px; font-size: 270px; background: #fca5a5; }
+#pn .arms { position: absolute; bottom: -40px; font-size: 170px; }
+#meet .sub { top: 1560px; }
+.spk { display: block; font-size: 40px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+#noBig { position: absolute; top: 300px; width: 100%; text-align: center; font: 900 160px 'Heebo', 'Inter', sans-serif; color: #fca5a5; opacity: 0; }
+
+/* his phone and the real card */
+#sPhone { background: radial-gradient(90% 60% at 50% 40%, #3b1e2e, #0f0a14); }
+#ph { top: 250px; }
+#face { position: absolute; top: 60px; inset-inline-start: 60px; width: 230px; height: 230px; border-radius: 50%; background: #fca5a5;
+  display: flex; align-items: center; justify-content: center; font-size: 150px; z-index: 6; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.scr .top { padding: 90px 50px 34px; background: linear-gradient(135deg, var(--barbi), #a21caf); color: #fff; font-size: 44px; font-weight: 900; }
+.pcard { margin: 34px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(30,20,70,.1); overflow: hidden; }
+.pcard .in { padding: 34px; }
+.pcard .k { display: inline-block; padding: 6px 22px; border-radius: 30px; background: #fff3d6; color: #8a5a00; font-size: 28px; font-weight: 800; }
+.pcard h3 { font-size: 48px; font-weight: 900; margin-top: 16px; line-height: 1.2; }
+.pcard .pz { font-size: 150px; text-align: center; margin: 14px 0; }
+.pcard .by { font-size: 30px; color: #6b6490; }
+.pcard .amt { font-size: 38px; font-weight: 800; margin-top: 10px; }
+.pcard .v2 { margin-top: 18px; padding: 18px 24px; border-radius: 22px; background: #fff7ed; border: 3px dashed #fb923c; font-size: 36px; font-weight: 800; color: #9a3412; opacity: 0; }
+.pcard .v2 small { display: block; font-size: 26px; font-weight: 600; color: #c2410c; }
+.foot { display: flex; gap: 16px; padding: 24px; background: #f6f4fb; border-top: 2px solid #ece8f7; }
+.foot .b { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 6px; border-radius: 22px; background: #fff; font-size: 26px; font-weight: 800; }
+.foot .b .emo { font-size: 54px; }
+.foot .chat { border: 4px solid #60a5fa; color: #2563eb; }
+.foot .nego { border: 4px solid #fb923c; color: #ea580c; }
+.foot .ok { flex: 2; background: linear-gradient(90deg, #34d399, #22c55e); color: #fff; }
+.foot .b.lit { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(251,191,36,.6); }
+#typer { position: absolute; bottom: 300px; left: 60px; right: 60px; padding: 30px 36px; border-radius: 30px; background: #fff; color: #1a1333;
+  font-size: 48px; font-weight: 700; opacity: 0; box-shadow: 0 20px 50px rgba(0,0,0,.45); border: 5px solid #fb923c; min-height: 130px; }
+#typer .caret { display: inline-block; width: 5px; height: 50px; background: #fb923c; vertical-align: -8px; }
+#finger { position: absolute; font-size: 110px; opacity: 0; z-index: 9; }
+
+/* everyone approves */
+#sYes { background: radial-gradient(90% 60% at 50% 45%, #134e4a, #031614); }
+#phones { position: absolute; top: 380px; left: 0; right: 0; display: flex; justify-content: center; gap: 70px; }
+#phones div { position: relative; font-size: 200px; }
+#phones div b { position: absolute; top: -10px; inset-inline-end: -20px; width: 90px; height: 90px; border-radius: 50%; background: #22c55e; color: #fff;
+  font-size: 58px; display: flex; align-items: center; justify-content: center; opacity: 0; }
+#yesTag { position: absolute; top: 760px; width: 100%; text-align: center; font: 900 90px 'Heebo', 'Inter', sans-serif; color: #6ee7b7; opacity: 0; }
+#clap { position: absolute; top: 1000px; width: 100%; text-align: center; font-size: 200px; letter-spacing: 20px; }
+
+/* pizza */
+#sPizza { background: radial-gradient(90% 60% at 50% 45%, #7c2d12, #1c0a04); }
+#sPizza .pp { top: 520px; left: 50%; margin-left: -220px; width: 440px; height: 440px; font-size: 300px; background: #fca5a5; }
+#slice { position: absolute; top: 880px; inset-inline-end: 150px; font-size: 230px; }
+#sPizza .sub { top: 1300px; }

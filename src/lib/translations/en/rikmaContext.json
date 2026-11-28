@@ -99,5 +99,16 @@
     "rateLimited": "You've reached the number of drafts for this hour. Try again later.",
     "denied": "A draft can't be prepared for this rikma.",
     "failed": "The draft wasn't written. Try again."
+  },
+  "shift": {
+    "heading": "Working with agents, month on month",
+    "explain": "How much of the rikma's tasks go through an agent, and whether it costs quality.",
+    "done": "Tasks reported done",
+    "throughAgent": "of them through an agent",
+    "validated": "Tasks validated",
+    "returned": "\"Not yet\" answers",
+    "median": "Median time from opening to validation",
+    "hours": "{{count}} hours",
+    "note": "Only tasks with a work log are counted, that is reports from 26 Nov 2026 on."
   }
 }

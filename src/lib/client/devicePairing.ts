@@ -42,15 +42,18 @@ export async function openPairingAsNewDevice(): Promise<PairingResult<{ code: st
   if (!userId) return { ok: false, reason: 'no_session' };
   try {
     const identity = await ensureIdentity(userId);
-    const kemPubSpkiB64 = await ensureKemKeypair()
-      .then((k) => k.kemPubSpkiB64)
-      .catch(() => undefined);
+    // C2: the ML-KEM-768 key (when this runtime has one) rides with the ECDH
+    // key, so peers can give this device a v2 (hybrid) wrap.
+    const kem = await ensureKemKeypair().catch(() => undefined);
+    const kemPubSpkiB64 = kem?.kemPubSpkiB64;
+    const mlkemPubSpkiB64 = kem?.mlkemPubSpkiB64;
     const res = await post('/api/consent/devices/pair', {
       devicePubB64: identity.devicePubB64,
       algo: identity.algo,
       pubSpkiB64: b64urlEncode(identity.pubSpki),
       label: navigator.userAgent.slice(0, 40),
-      kemPubSpkiB64
+      kemPubSpkiB64,
+      mlkemPubSpkiB64
     });
     const data = await res.json();
     if (!res.ok || !data.ok) return { ok: false, reason: data.reason ?? `http_${res.status}` };

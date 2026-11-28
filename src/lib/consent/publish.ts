@@ -30,9 +30,11 @@ async function publishPubkey(identity: IdentityRecord) {
   if (!browser) return;
   try {
     const pubSpkiB64 = b64urlEncode(identity.pubSpki);
-    const kemPubSpkiB64 = await ensureKemKeypair()
-      .then((k) => k.kemPubSpkiB64)
-      .catch(() => undefined);
+    // C2: the ML-KEM-768 key (when this runtime has one) rides with the ECDH
+    // key, so peers can give this device a v2 (hybrid) wrap.
+    const kem = await ensureKemKeypair().catch(() => undefined);
+    const kemPubSpkiB64 = kem?.kemPubSpkiB64;
+    const mlkemPubSpkiB64 = kem?.mlkemPubSpkiB64;
     const res = await fetch('/api/consent/keys/register', {
       method: 'POST',
       credentials: 'include',
@@ -43,6 +45,7 @@ async function publishPubkey(identity: IdentityRecord) {
         algo: identity.algo,
         pubSpkiB64,
         kemPubSpkiB64,
+        mlkemPubSpkiB64,
         label: navigator.userAgent.slice(0, 40)
       })
     });

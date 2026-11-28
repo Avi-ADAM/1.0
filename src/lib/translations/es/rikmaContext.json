@@ -99,5 +99,16 @@
     "rateLimited": "Llegaste al número de borradores de esta hora. Inténtalo más tarde.",
     "denied": "No se puede preparar un borrador para esta rikma.",
     "failed": "El borrador no se escribió. Inténtalo de nuevo."
+  },
+  "shift": {
+    "heading": "Trabajar con agentes, mes a mes",
+    "explain": "Cuántas de las tareas de la rikma se hacen a través de un agente, y si eso cuesta calidad.",
+    "done": "Tareas reportadas como hechas",
+    "throughAgent": "de ellas a través de un agente",
+    "validated": "Tareas validadas",
+    "returned": "Respuestas «todavía no»",
+    "median": "Tiempo mediano de apertura a validación",
+    "hours": "{{count}} horas",
+    "note": "Solo cuentan las tareas con registro de trabajo, es decir informes desde el 26/11/2026."
   }
 }

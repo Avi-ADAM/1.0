@@ -15,10 +15,23 @@
     type MapLayer,
     type MapLayerId
   } from '$lib/map/discoveryTypes';
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
+  import Translated from '$lib/components/ui/Translated.svelte';
+  import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
+  import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
   import { askedLang, canonicalFor } from '$lib/seo/shareMeta.js';
 
   let { data } = $props();
+
+  // UGC translation (PLAN_UGC_TRANSLATION §17.4) — every item's title and the
+  // rikma name badge. A personal seller is a person, transliterated rather than
+  // translated (§4.3): the loader does not look it up, so it renders as written.
+  const tr = pageTranslations(() => data, () => $locale);
+  const rikmaBadge = (item: MapItem): string | null => {
+    const m = item.meta as Record<string, any>;
+    if (item.kind === 'product') return m.personal ? null : (m.sellerName ?? null);
+    return m.projectName ?? null;
+  };
 
   const ALL_LAYER_IDS: MapLayerId[] = [
     'wishes',
@@ -182,21 +195,29 @@
     } else if (item.kind === 'offer') {
       badges.push({ text: `${m.signed ?? 0}/${m.min ?? '?'} ${$t('demand.signed')}` });
     } else if (item.kind === 'mission') {
-      if (m.projectName) badges.push({ text: String(m.projectName) });
+      if (m.projectName) badges.push({ text: tr.textFor(String(m.projectName)) });
       if (m.hours) badges.push({ text: `${m.hours} ${$t('demand.hours')}` });
       for (const s of (m.skills ?? []).slice(0, 2)) badges.push({ text: String(s) });
     } else if (item.kind === 'resource') {
-      if (m.projectName) badges.push({ text: String(m.projectName) });
+      if (m.projectName) badges.push({ text: tr.textFor(String(m.projectName)) });
       if (m.kindOf) badges.push({ text: String(m.kindOf) });
     } else if (item.kind === 'product') {
       if (m.price != null) badges.push({ text: String(m.price), icon: 'money' });
-      if (m.sellerName) badges.push({ text: String(m.sellerName) });
+      if (m.sellerName) badges.push({ text: m.personal ? String(m.sellerName) : tr.textFor(String(m.sellerName)) });
       if (m.personal) badges.push({ text: $t('demand.product_personal') });
     }
     if (item.concierge) badges.push({ text: $t('demand.concierge_badge') });
     return badges;
   }
 </script>
+
+{#snippet itemTitle(item: MapItem)}
+  {#if item.title}
+    <Translated text={item.title} hit={tr.hitFor(item.title)} showNote={false} />
+  {:else}
+    {$t('demand.untitled')}
+  {/if}
+{/snippet}
 
 <svelte:head>
   <title>{$t('demand.title')} · 1💗1</title>
@@ -274,7 +295,7 @@
         <aside class="selected-card" aria-live="polite">
           <div class="card-head">
             <span class="kind-icon"><EntityIcon kind={kindIcon[selected.kind]} size={17} /></span>
-            <strong>{selected.title || $t('demand.untitled')}</strong>
+            <strong>{@render itemTitle(selected)}</strong>
             <button class="close" onclick={() => (selected = null)} aria-label="✕">✕</button>
           </div>
           {#if selected.hint}
@@ -288,6 +309,7 @@
               </span>
             {/each}
           </div>
+          <TranslatedNote hit={tr.firstReal(selected.title, rikmaBadge(selected))} />
           {#if selected.href}
             <a class="cta" href={selected.href}>
               {lens === 'join' ? $t('demand.cta_join') : $t('demand.cta_offer')}
@@ -306,6 +328,8 @@
 
     <aside class="side">
       <h2>{$t('demand.list_in_view')} <span class="count">{listItems.length}</span></h2>
+      <!-- One provenance line per list, not per row (§9.1): it speaks for the first translated title in it. -->
+      <TranslatedNote hit={tr.firstReal(...listItems.map((i) => i.title))} />
       {#if listItems.length === 0}
         <p class="empty">{$t('demand.empty')}</p>
       {/if}
@@ -315,7 +339,7 @@
             <button class="row" onclick={() => pick(item)}>
               <span class="dot" style:--chip-color={LAYER_COLORS[item.kind === 'wish' ? 'wishes' : item.kind === 'maagad' ? 'maagadim' : item.kind === 'offer' ? 'offers' : item.kind === 'mission' ? 'missions' : item.kind === 'product' ? 'products' : 'resources']}></span>
               <span class="row-main">
-                <span class="row-title"><EntityIcon kind={kindIcon[item.kind]} size={13} /> {item.title || $t('demand.untitled')}</span>
+                <span class="row-title"><EntityIcon kind={kindIcon[item.kind]} size={13} /> {@render itemTitle(item)}</span>
                 {#if item.hint}<span class="row-hint">{item.hint}</span>{/if}
               </span>
             </button>
@@ -328,19 +352,20 @@
           <EntityIcon kind="online" size={15} />
           {$t('demand.online_section')} <span class="count">{onlineItems.length}</span>
         </h2>
+        <TranslatedNote hit={tr.firstReal(...onlineItems.map((i) => i.title))} />
         <ul>
           {#each onlineItems as item (item.kind + item.id)}
             <li>
               {#if item.href}
                 <a class="row" href={item.href}>
                   <span class="row-main">
-                    <span class="row-title"><EntityIcon kind={kindIcon[item.kind]} size={13} /> {item.title || $t('demand.untitled')}</span>
+                    <span class="row-title"><EntityIcon kind={kindIcon[item.kind]} size={13} /> {@render itemTitle(item)}</span>
                   </span>
                 </a>
               {:else}
                 <span class="row static">
                   <span class="row-main">
-                    <span class="row-title"><EntityIcon kind={kindIcon[item.kind]} size={13} /> {item.title || $t('demand.untitled')}</span>
+                    <span class="row-title"><EntityIcon kind={kindIcon[item.kind]} size={13} /> {@render itemTitle(item)}</span>
                   </span>
                 </span>
               {/if}

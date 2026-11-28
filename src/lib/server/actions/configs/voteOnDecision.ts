@@ -25,6 +25,7 @@ import { execFromContext } from '$lib/server/archive/exec.js';
 import { signObjectChange } from '$lib/server/archive/vote.js';
 import { dealSignersFor } from '$lib/server/sheirut/dealEdit.js';
 import { signStipend } from '$lib/server/stipend/vote.js';
+import { signRikmaStakeConfig } from './rikmaStake.js';
 import { signPromoDecision } from '$lib/server/promotions/decision';
 import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
 import { decisionToAmend, amendToStrapiWrite, type Amend } from '$lib/consent/specs/projectAmend';
@@ -400,6 +401,17 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
   // whether the terms dilute anyone but the two parties.
   if (kind === 'stipendProgram' || kind === 'stipendPledge') {
     return handleStipendVote(params, context, notifier);
+  }
+
+  // A rikma entering as a partner is signed by both rikmas' members, not only
+  // this one's (PLAN_RIKMA_AS_PARTNER §2.2) — its own signer, never the
+  // member-count consensus below.
+  if (kind === 'rikmaStake') {
+    return (signRikmaStakeConfig.graphqlOperation as ActionExecutionHandler)(
+      { decisionId, expectRound: params.expectRound },
+      context,
+      { strapi, notifier }
+    );
   }
 
   // Shop promotions and their envelope vote per round too (PLAN_SHOP_PROMOTIONS §3.3);

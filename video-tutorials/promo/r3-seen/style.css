@@ -1,0 +1,80 @@
+/* R3 "נראה 14:02" */
+.chat { position: absolute; inset: 0; background: #ece5dd; }
+.chat .bar { position: absolute; top: 0; left: 0; right: 0; height: 200px; padding: 80px 40px 0; background: #1f2c34; color: #fff; display: flex; align-items: center; gap: 24px; }
+.chat .bar .av { width: 90px; height: 90px; border-radius: 50%; background: #60a5fa; font-size: 60px; display: flex; align-items: center; justify-content: center; }
+.chat .bar b { font-size: 40px; display: block; }
+.chat .bar small { font-size: 26px; color: #b9c4ca; }
+.chat .me { position: absolute; top: 300px; inset-inline-end: 40px; max-width: 560px; padding: 24px 30px 50px; border-radius: 26px; background: #d9fdd3;
+  font-size: 40px; color: #111; box-shadow: 0 2px 4px rgba(0,0,0,.12); }
+.chat .me .logo { margin-top: 18px; }
+.chat .me .tick { position: absolute; bottom: 12px; inset-inline-end: 22px; font-size: 26px; color: #8696a0; direction: ltr; }
+.chat .me .tick b { color: #53bdeb; font-size: 32px; letter-spacing: -8px; margin-inline-start: 8px; }
+
+.logo { width: 300px; height: 300px; border-radius: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #ff0092, #fbbf24); color: #fff; font-weight: 900; font-size: 44px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.logo .emo { font-size: 130px; }
+
+/* waiting montage */
+#wait { background: linear-gradient(#2b2350, #140f2c); }
+#win { position: absolute; top: 230px; inset-inline-end: 90px; width: 380px; height: 460px; border-radius: 20px; border: 14px solid #5b4a2e;
+  background: linear-gradient(#7dd3fc, #e0f2fe); overflow: hidden; }
+#win .sky { position: absolute; inset: 0; background: linear-gradient(#475569, #94a3b8); opacity: 0; }
+#rain { position: absolute; inset: 0; opacity: 0;
+  background: repeating-linear-gradient(105deg, transparent 0 22px, rgba(255,255,255,.55) 22px 25px); }
+#sun { position: absolute; top: 40px; left: 40px; font-size: 120px; }
+#table { position: absolute; top: 1330px; left: 0; right: 0; height: 600px; background: #4a3420; }
+#plant { position: absolute; top: 1080px; inset-inline-end: 120px; font-size: 260px; transform-origin: 50% 100%; }
+#her { position: absolute; top: 760px; inset-inline-start: 120px; width: 520px; height: 520px; border-radius: 50%; background: #f472b6;
+  display: flex; align-items: center; justify-content: center; font-size: 330px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#her .scarf { position: absolute; bottom: -10px; font-size: 200px; opacity: 0; }
+#myphone { position: absolute; top: 1180px; inset-inline-start: 520px; font-size: 200px; transform: rotate(-14deg); }
+#day { position: absolute; top: 160px; inset-inline-start: 80px; padding: 18px 40px; border-radius: 20px; background: #fff; color: #160f30;
+  font: 900 72px 'Heebo', 'Inter', sans-serif; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+#cob { position: absolute; top: 560px; inset-inline-start: 60px; font-size: 150px; opacity: 0; }
+
+/* the partner's story */
+#story { background: linear-gradient(#38bdf8 0 55%, #fde68a 55%); }
+#story .bars { position: absolute; top: 50px; left: 40px; right: 40px; display: flex; gap: 10px; }
+#story .bars i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.5); }
+#story .bars i b { display: block; height: 100%; width: 0; background: #fff; border-radius: 4px; }
+#story .who { position: absolute; top: 90px; inset-inline-start: 40px; display: flex; align-items: center; gap: 20px; font-size: 38px; font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0,0,0,.4); }
+#story .who .av { width: 90px; height: 90px; border-radius: 50%; background: #60a5fa; border: 5px solid #fff; font-size: 56px; display: flex; align-items: center; justify-content: center; }
+#feet { position: absolute; top: 1050px; left: 50%; margin-left: -260px; font-size: 260px; letter-spacing: -40px; transform: rotate(-8deg); }
+#coco { position: absolute; top: 780px; inset-inline-end: 140px; font-size: 230px; }
+#palm { position: absolute; top: 300px; inset-inline-start: 60px; font-size: 380px; }
+#sunS { position: absolute; top: 260px; inset-inline-end: 130px; font-size: 200px; }
+#act { position: absolute; top: 1560px; left: 50%; transform: translateX(-50%); padding: 20px 46px; border-radius: 40px; background: rgba(0,0,0,.55);
+  font-size: 50px; font-weight: 800; white-space: nowrap; }
+
+/* the rikma vote card */
+#ph { top: 150px; }
+.scr .top { padding: 90px 50px 34px; background: linear-gradient(135deg, var(--barbi), #a21caf); color: #fff; font-size: 44px; font-weight: 900; }
+.vcard { margin: 34px; padding: 34px; border-radius: 40px; background: #fff; box-shadow: 0 10px 30px rgba(30,20,70,.1); }
+.vcard h3 { font-size: 46px; font-weight: 900; }
+.vcard .by { font-size: 30px; color: #6b6490; margin-top: 6px; }
+.vcard .logo { margin: 28px auto 0; }
+.clock { display: flex; align-items: center; gap: 28px; margin-top: 34px; padding: 24px; border-radius: 30px; background: #f3effd; }
+.clock svg { width: 150px; height: 150px; flex: none; transform: rotate(-90deg); }
+.clock .k { font-size: 30px; color: #6b6490; }
+.clock .v { font: 900 58px 'JetBrains Mono', monospace; direction: ltr; color: #1a1333; }
+.votes { margin-top: 26px; font-size: 32px; color: #3b3460; display: flex; flex-direction: column; gap: 10px; }
+.votes .ok { color: #059669; font-weight: 800; }
+#done { margin-top: 26px; padding: 22px; border-radius: 26px; background: #d1fae5; color: #065f46; font-size: 50px; font-weight: 900; text-align: center; opacity: 0; }
+#done small { display: block; font-size: 28px; font-weight: 600; margin-top: 6px; }
+#calm { position: absolute; top: 1470px; width: 100%; text-align: center; font-size: 140px; opacity: 0; }
+
+/* back from vacation */
+#office { background: linear-gradient(#3b2f6b, #1a1438); }
+#wall { position: absolute; top: 200px; left: 50%; margin-left: -230px; padding: 30px; border-radius: 30px; background: #fff7ed; border: 16px solid #92400e;
+  box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+#wall .logo { width: 400px; height: 400px; font-size: 54px; }
+#wall .logo .emo { font-size: 170px; }
+#dan { position: absolute; top: 880px; inset-inline-start: 90px; width: 440px; height: 440px; border-radius: 50%; background: #d97706;
+  display: flex; align-items: center; justify-content: center; font-size: 290px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#bag { position: absolute; top: 1120px; inset-inline-start: 450px; font-size: 200px; }
+#noa { position: absolute; top: 960px; inset-inline-end: 80px; width: 330px; height: 330px; border-radius: 50%; background: #f472b6;
+  display: flex; align-items: center; justify-content: center; font-size: 220px; }
+#lap { position: absolute; top: 1210px; inset-inline-end: 130px; font-size: 180px; }
+.sub.sm { top: 1460px; }
+.spk { display: block; font-size: 40px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }

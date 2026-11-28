@@ -34,14 +34,18 @@
   );
 
   /** @type {{ key: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind }[]} */
-  // The map's boxes in order, with the two partners after the rikma they
-  // belong to, and the consent frame last.
+  // The map's boxes in order. The two partner boxes at the foot read as one
+  // entry right after the rikma they belong to, the share of the rikma that
+  // decides each one's part comes after the split, and the consent frame last.
   const GLOSSARY = [
-    ...NODES.flatMap((n) =>
-      n.key === 'rikma'
-        ? [{ key: n.key, icon: n.icon }, { key: 'partners', icon: /** @type {const} */ ('members') }]
-        : [{ key: n.key, icon: n.icon }]
-    ),
+    ...NODES.flatMap((n) => {
+      if (n.holder) return [];
+      if (n.key === 'rikma')
+        return [{ key: n.key, icon: n.icon }, { key: 'partners', icon: /** @type {const} */ ('members') }];
+      if (n.key === 'split')
+        return [{ key: n.key, icon: n.icon }, { key: 'share', icon: /** @type {const} */ ('offerings') }];
+      return [{ key: n.key, icon: n.icon }];
+    }),
     { key: 'consent', icon: /** @type {const} */ ('signed') }
   ];
 

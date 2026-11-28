@@ -42,6 +42,16 @@ describe('structure map', () => {
     }
   });
 
+  it('builds the product from the mission and the resource, and pays both partners from the split', () => {
+    const has = (from: string, to: string) => EDGES.some((e) => e.from === from && e.to === to);
+    expect(has('mission', 'product')).toBe(true);
+    expect(has('resource', 'product')).toBe(true);
+    expect(has('product', 'sale')).toBe(true);
+    expect(has('sale', 'split')).toBe(true);
+    expect(has('split', 'partnerA')).toBe(true);
+    expect(has('split', 'partnerB')).toBe(true);
+  });
+
   it('starts each story from its own way in', () => {
     expect(STORIES.request[0].nodes).toContain('customer');
     expect(STORIES.dream[0].nodes).toContain('founder');
@@ -49,7 +59,7 @@ describe('structure map', () => {
 
   it.each(LOCALES)('has every string in %s', (l) => {
     const d = load(l);
-    for (const k of [...nodeKeys, 'partners', 'consent']) {
+    for (const k of [...nodeKeys, 'partners', 'share', 'consent']) {
       expect(d.nodes[k]?.label, `${l} nodes.${k}.label`).toBeTruthy();
       expect(d.nodes[k]?.desc, `${l} nodes.${k}.desc`).toBeTruthy();
     }
@@ -61,6 +71,8 @@ describe('structure map', () => {
     for (const n of NODES)
       for (const who of n.people ?? [])
         expect(d.partners[n.people!.length === 1 ? who : `${who}Short`], `${l} partners.${who}`).toBeTruthy();
+    if (NODES.some((n) => n.holder)) expect(d.partners.share, `${l} partners.share`).toBeTruthy();
+    expect(d.nodes.contribution, `${l} nodes.contribution is retired`).toBeUndefined();
     expect(d.controls.step).toContain('{{current}}');
     expect(d.controls.step).toContain('{{total}}');
   });

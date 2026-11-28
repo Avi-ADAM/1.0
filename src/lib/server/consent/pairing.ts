@@ -19,6 +19,7 @@ export type PendingPairing = {
   pubSpkiB64: string;
   label: string;
   kemPubSpkiB64?: string;
+  mlkemPubSpkiB64?: string;
   createdAt: number;
 };
 

@@ -1,0 +1,56 @@
+/* R1 "240 אחוז" */
+.bg1 { background: radial-gradient(90% 60% at 50% 35%, #7c4a0a, #1c1206); }
+.bg2 { background: radial-gradient(90% 60% at 50% 35%, #4c2a86, #140b2c); }
+.bg3 { background: radial-gradient(90% 60% at 50% 35%, #0f5a45, #06180f); }
+.bg4 { background: radial-gradient(90% 60% at 50% 35%, #1d4f8f, #08142a); }
+.ring1 { background: #f59e0b; } .ring2 { background: #a78bfa; } .ring3 { background: #34d399; } .ring4 { background: #60a5fa; }
+
+.rec { position: absolute; top: 60px; inset-inline-end: 60px; font: 700 36px 'JetBrains Mono', monospace; color: #ff4d4d; direction: ltr; }
+.rec i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #ff4d4d; margin-inline-end: 12px; vertical-align: -2px; }
+.num { position: absolute; top: 380px; inset-inline-end: 80px; font: 900 150px 'Inter', sans-serif; color: var(--gold); direction: ltr;
+  text-shadow: 0 8px 0 rgba(0,0,0,.35); opacity: 0; }
+
+/* hook: four small faces around a mic */
+#grid { position: absolute; top: 640px; left: 140px; width: 800px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+#grid .mini { width: 340px; height: 340px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 200px; opacity: 0; }
+#mic { position: absolute; top: 1520px; width: 100%; text-align: center; font-size: 200px; }
+
+/* calculator */
+#calc { position: absolute; top: 260px; left: 190px; width: 700px; height: 1000px; border-radius: 60px; background: #2a2a35;
+  box-shadow: 0 40px 100px rgba(0,0,0,.6), inset 0 -10px 0 rgba(0,0,0,.3); padding: 50px; }
+#disp { height: 300px; border-radius: 30px; background: #c8d6b9; color: #1d2a12; direction: ltr; text-align: right; padding: 26px 36px;
+  font-family: 'JetBrains Mono', monospace; box-shadow: inset 0 6px 14px rgba(0,0,0,.35); }
+#expr { font-size: 64px; font-weight: 700; min-height: 80px; }
+#res { font-size: 150px; font-weight: 700; line-height: 1.1; }
+#keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 50px; direction: ltr; }
+#keys b { height: 120px; border-radius: 26px; background: #44444f; display: flex; align-items: center; justify-content: center;
+  font: 700 54px 'Inter', sans-serif; color: #eee; box-shadow: 0 8px 0 #1c1c24; }
+#keys b.op { background: #f59e0b; color: #2a1600; box-shadow: 0 8px 0 #92400e; }
+#keys b.hit { transform: translateY(6px); box-shadow: 0 2px 0 #1c1c24; filter: brightness(1.4); }
+#row { position: absolute; top: 1380px; left: 60px; right: 60px; display: flex; justify-content: space-between; direction: ltr; }
+#row .mini, #row2 .mini { width: 220px; height: 220px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 140px; position: relative; }
+#row2 { position: absolute; top: 1050px; left: 60px; right: 60px; display: flex; justify-content: space-between; direction: ltr; }
+#cup { position: absolute; font-size: 100px; bottom: -10px; right: -20px; }
+#dots { position: absolute; top: 560px; width: 100%; text-align: center; font: 900 160px 'Inter', sans-serif; letter-spacing: 30px; color: #fff; }
+#mini240 { position: absolute; top: 260px; width: 100%; text-align: center; font: 900 170px 'Inter', sans-serif; color: #ff4d6d; direction: ltr; }
+
+/* the rikma screen */
+#ph { top: 170px; }
+.scr .top { padding: 90px 50px 30px; background: linear-gradient(135deg, var(--barbi), #a21caf); color: #fff; }
+.scr .top b { display: block; font-size: 50px; font-weight: 900; }
+.scr .top small { font-size: 32px; opacity: .9; }
+.mrow { display: flex; align-items: center; gap: 22px; margin: 26px 34px 0; padding: 24px 26px; border-radius: 30px; background: #fff;
+  box-shadow: 0 8px 24px rgba(30,20,70,.08); opacity: 0; }
+.mrow .av { width: 96px; height: 96px; border-radius: 50%; font-size: 62px; display: flex; align-items: center; justify-content: center; flex: none; }
+.mrow .nm { flex: 1; font-size: 38px; font-weight: 800; }
+.mrow .nm small { display: block; font-size: 28px; font-weight: 600; color: #6b6490; margin-top: 4px; }
+.mrow .nm small .ok { color: #059669; opacity: 0; }
+.mrow .pc { font: 900 56px 'Inter', sans-serif; color: var(--barbi); direction: ltr; min-width: 150px; text-align: end; }
+.bar { height: 12px; border-radius: 6px; background: #ece8f7; margin-top: 12px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--barbi), #f472b6); }
+#sum { margin: 34px 34px 0; padding: 26px 30px; border-radius: 30px; background: #1a1333; color: #fff; display: flex; justify-content: space-between;
+  align-items: center; font-size: 44px; font-weight: 800; opacity: 0; }
+#sum b { font: 900 80px 'Inter', sans-serif; color: var(--green); direction: ltr; }
+
+/* punchline */
+#phone2 { position: absolute; font-size: 210px; top: 760px; inset-inline-start: 120px; }

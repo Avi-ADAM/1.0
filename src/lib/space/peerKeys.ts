@@ -9,6 +9,7 @@ import { findDevice, isDeviceFingerprint } from '$lib/crypto/deviceId';
 import { algoParams, type SigAlgo } from '$lib/crypto/algorithm';
 import { b64urlDecode } from '$lib/crypto/b64';
 import type { PubKeyResolver } from '$lib/crypto/verify';
+import type { EpochRecipient } from './e2e/epoch';
 
 type CachedPeerKey = {
   devicePubKey: string;   // IDB keyPath ('peerKeys' store)
@@ -16,6 +17,7 @@ type CachedPeerKey = {
   algo: SigAlgo;
   pubSpkiB64: string;
   kemPubSpkiB64: string | null;   // S3a: peer's key-agreement key
+  mlkemPubSpkiB64?: string | null; // C2: peer's ML-KEM-768 key (v2 wraps)
   revokedAt: number | null;
   fetchedAt: number;
 };
@@ -50,6 +52,7 @@ async function fetchAndCache(userId: string): Promise<void> {
       algo: k.algo,
       pubSpkiB64: k.pubSpkiB64,
       kemPubSpkiB64: k.kemPubSpkiB64 ?? null,
+      mlkemPubSpkiB64: k.mlkemPubSpkiB64 ?? null,
       revokedAt: k.revokedAt ?? null,
       fetchedAt: Date.now()
     } satisfies CachedPeerKey);
@@ -118,6 +121,22 @@ export const resolvePeerKey: PubKeyResolver = async (actor, device) => {
   return entry;
 };
 
+type RegistryKemRow = {
+  devicePubB64: string;
+  revokedAt: number | null;
+  kemPubSpkiB64: string | null;
+  mlkemPubSpkiB64?: string | null;
+};
+
+/** C2: a device that published an ML-KEM key gets a v2 (hybrid) wrap; else v1. */
+function toRecipient(k: RegistryKemRow): EpochRecipient {
+  return {
+    device: k.devicePubB64,
+    kemPubSpkiB64: k.kemPubSpkiB64 as string,
+    mlkemPubSpkiB64: typeof k.mlkemPubSpkiB64 === 'string' && k.mlkemPubSpkiB64 ? k.mlkemPubSpkiB64 : null
+  };
+}
+
 /**
  * Assemble the recipient list for an epoch rotation: every active device of
  * every listed member that has published a KEM key. Devices without one
@@ -126,10 +145,10 @@ export const resolvePeerKey: PubKeyResolver = async (actor, device) => {
  * member re-wraps for them).
  */
 export async function fetchKemRecipients(userIds: string[]): Promise<{
-  recipients: Array<{ device: string; kemPubSpkiB64: string }>;
+  recipients: EpochRecipient[];
   missing: Array<{ userId: string; device: string }>;
 }> {
-  const recipients: Array<{ device: string; kemPubSpkiB64: string }> = [];
+  const recipients: EpochRecipient[] = [];
   const missing: Array<{ userId: string; device: string }> = [];
   for (const userId of userIds) {
     const res = await fetch(`/api/consent/keys/${encodeURIComponent(userId)}`, {
@@ -140,7 +159,7 @@ export async function fetchKemRecipients(userIds: string[]): Promise<{
     for (const k of body?.keys ?? []) {
       if (k.revokedAt) continue;
       if (typeof k.kemPubSpkiB64 === 'string' && k.kemPubSpkiB64) {
-        recipients.push({ device: k.devicePubB64, kemPubSpkiB64: k.kemPubSpkiB64 });
+        recipients.push(toRecipient(k));
       } else {
         missing.push({ userId, device: k.devicePubB64 });
       }
@@ -160,20 +179,20 @@ export async function fetchKemRecipients(userIds: string[]): Promise<{
  */
 export async function fetchHealMembers(
   userIds: string[]
-): Promise<Array<{ userId: string; devices: string[]; recipients: Array<{ device: string; kemPubSpkiB64: string }> }>> {
-  const out: Array<{ userId: string; devices: string[]; recipients: Array<{ device: string; kemPubSpkiB64: string }> }> = [];
+): Promise<Array<{ userId: string; devices: string[]; recipients: EpochRecipient[] }>> {
+  const out: Array<{ userId: string; devices: string[]; recipients: EpochRecipient[] }> = [];
   for (const userId of userIds) {
     const res = await fetch(`/api/consent/keys/${encodeURIComponent(userId)}`, { credentials: 'include' });
     if (!res.ok) continue;
     const body = await res.json();
-    const keys: Array<{ devicePubB64: string; revokedAt: number | null; kemPubSpkiB64: string | null }> =
+    const keys: RegistryKemRow[] =
       body?.keys ?? [];
     out.push({
       userId,
       devices: keys.map((k) => k.devicePubB64),
       recipients: keys
         .filter((k) => !k.revokedAt && typeof k.kemPubSpkiB64 === 'string' && k.kemPubSpkiB64)
-        .map((k) => ({ device: k.devicePubB64, kemPubSpkiB64: k.kemPubSpkiB64 as string }))
+        .map(toRecipient)
     });
   }
   return out;

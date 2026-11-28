@@ -62,9 +62,11 @@ async function publishPubkey(identity: IdentityRecord): Promise<boolean> {
     // S3a: the KEM (key-agreement) pubkey rides along so peers can wrap
     // epoch keys to this device. Best-effort — registration must not fail
     // on browsers where ECDH generation misbehaves.
-    const kemPubSpkiB64 = await ensureKemKeypair()
-      .then((k) => k.kemPubSpkiB64)
-      .catch(() => undefined);
+    // C2: the ML-KEM-768 key (when this runtime has one) rides with the ECDH
+    // key, so peers can give this device a v2 (hybrid) wrap.
+    const kem = await ensureKemKeypair().catch(() => undefined);
+    const kemPubSpkiB64 = kem?.kemPubSpkiB64;
+    const mlkemPubSpkiB64 = kem?.mlkemPubSpkiB64;
     const res = await fetch('/api/consent/keys/register', {
       method: 'POST',
       credentials: 'include',
@@ -75,6 +77,7 @@ async function publishPubkey(identity: IdentityRecord): Promise<boolean> {
         algo: identity.algo,
         pubSpkiB64,
         kemPubSpkiB64,
+        mlkemPubSpkiB64,
         label: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 40) : 'unknown'
       })
     });

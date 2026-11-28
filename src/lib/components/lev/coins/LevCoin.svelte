@@ -35,6 +35,7 @@
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   import { msLeft, clock } from '$lib/stores/clock.svelte';
+  import { levTranslations, translateRowText } from '../levTranslations';
   import {
     kindAccent,
     rowContent,
@@ -110,11 +111,16 @@
   let deadline = $derived(rowTimegrama(item));
   let actionable = $derived(rowIsActionable(item));
 
+  // UGC translation (§7.2) — see LevRow; the field's one provenance line is
+  // drawn by the coin host, not on a 12px coin.
+  const levTr = levTranslations();
+  let titleText = $derived(translateRowText(content.title, levTr));
+
   // `{ text }` is data the processor already produced; `{ key, params }` is a
   // lookup `cardKinds` could not do (it is pure and has no store).
   let title = $derived(
-    content.title?.text ??
-      (content.title?.key ? $t(content.title.key, content.title.params) : '')
+    titleText?.text ??
+      (titleText?.key ? $t(titleText.key, titleText.params) : '')
   );
   let kindLabel = $derived($t(content.kindKey));
 

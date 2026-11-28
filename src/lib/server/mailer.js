@@ -22,13 +22,24 @@ const FROM = 'notifications@1lev1.com';
 
 let transporter;
 
+/** The SMTP password, read at runtime (never `$env/static` — it was baked stale once). */
+export function zohoPassword() {
+  return env.ZOHO || process.env.ZOHO || '';
+}
+
 export function getTransporter() {
   if (!transporter) {
+    const pass = zohoPassword();
+    if (!pass) {
+      // Loud, once per process: without it every send fails, and each failure
+      // alone reads like one bad recipient. Mail went silent for days that way.
+      console.error('CRITICAL: ZOHO env var not set - no email will be sent');
+    }
     transporter = nodemailer.createTransport({
       host: 'smtp.zoho.com',
       secure: true,
       port: 465,
-      auth: { user: FROM, pass: env.ZOHO || process.env.ZOHO },
+      auth: { user: FROM, pass },
       pool: true,
       maxConnections: 1,
       maxMessages: 50,
@@ -72,6 +83,10 @@ export function safeDisplayName(value) {
  */
 export async function sendMailSafe({ to, subject, html, text, fromName, replyTo, attachments }) {
   if (!to) return { ok: false, error: 'missing recipient' };
+  if (!zohoPassword()) {
+    getTransporter(); // logs the CRITICAL line once
+    return { ok: false, error: 'ZOHO not configured' };
+  }
   try {
     const name = safeDisplayName(fromName);
     await getTransporter().sendMail({

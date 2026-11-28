@@ -49,6 +49,14 @@ import {
 } from '$lib/server/discovery/normalizeCards.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import {
+    normalizeJoinableRatson,
+    normalizeMaagadim,
+    normalizeOpenMashaabim,
+    normalizeOpenMission,
+    normalizeProduct
+} from '$lib/server/map/normalizeMapItems.js';
+import {
+    demandMapGroups,
     missionCardGroups,
     missionDetailGroups,
     productCardGroups,
@@ -117,6 +125,31 @@ function cardList(card: unknown): unknown[] {
 }
 
 /**
+ * The heart page (§7.2, §20) builds its strings in the browser from
+ * DisplayItems (`levGroups`), so there is no server builder to share. What it
+ * shares with the corpus is the raw name: every lev item carries its rikma's
+ * `projectName` and a mission's `name` as Strapi holds them, and
+ * `collect()` normalizes both sides the same way. Descriptions are not walked
+ * for the lev — a row's flattened subtitle is not any directory's string, and
+ * the demand log (fed by the lookup's misses) is what catches those.
+ */
+function levNames(entityKey: 'project' | 'openMission', node: Node): Record<string, unknown[]> {
+    const a = node.attributes ?? {};
+    return entityKey === 'project'
+        ? { project: [{ id: node.id, projectName: a.projectName }] }
+        : { openMission: [{ id: node.id, name: a.name }] };
+}
+
+/**
+ * The `/demand` map's strings for one node: the map's own normalizer makes the
+ * `MapItem` the page would render, and `demandMapGroups` — the builder the
+ * loader calls — picks its strings. `layer` is the `DiscoveryMapData` key.
+ */
+function mapGroup(layer: string, item: unknown): SourceGroup {
+    return group('demandMap', demandMapGroups({ [layer]: cardList(item) }));
+}
+
+/**
  * `/availableMission` and `/availableMission/[id]`.
  *
  * Two shapes out of one node, because they are two different strings: a card
@@ -129,7 +162,7 @@ const openMissionSource: BackfillSource = {
     key: 'openMission',
     label: 'open missions — the public directory and each mission page',
     qid: '315backfillMissions',
-    surfaces: ['availableMission', 'missionDetail'],
+    surfaces: ['availableMission', 'missionDetail', 'demandMap', 'levCards'],
     tier: 1,
     rowsOf: pagedRows('openMissions'),
     totalOf: pagedTotal('openMissions'),
@@ -140,7 +173,9 @@ const openMissionSource: BackfillSource = {
 
         return [
             group('availableMission', missionCardGroups(cardList(normalizeMissionCard(n as never)))),
-            group('missionDetail', missionDetailGroups(n))
+            group('missionDetail', missionDetailGroups(n)),
+            mapGroup('missions', normalizeOpenMission(n as never)),
+            group('levCards', levNames('openMission', n))
         ];
     }
 };
@@ -155,7 +190,7 @@ const openMashaabimSource: BackfillSource = {
     key: 'openMashaabim',
     label: 'requested resources — the public directory and each resource page',
     qid: '317backfillResources',
-    surfaces: ['availableResource', 'resourceDetail'],
+    surfaces: ['availableResource', 'resourceDetail', 'demandMap'],
     tier: 1,
     rowsOf: pagedRows('openMashaabims'),
     totalOf: pagedTotal('openMashaabims'),
@@ -166,7 +201,8 @@ const openMashaabimSource: BackfillSource = {
 
         return [
             group('availableResource', resourceCardGroups(cardList(normalizeResourceCard(n as never)))),
-            group('resourceDetail', resourceDetailGroups(n))
+            group('resourceDetail', resourceDetailGroups(n)),
+            mapGroup('resources', normalizeOpenMashaabim(n as never))
         ];
     }
 };
@@ -180,7 +216,7 @@ const projectSource: BackfillSource = {
     key: 'project',
     label: 'rikmot — the public directory and each rikma page',
     qid: '318backfillProjects',
-    surfaces: ['projectDirectory', 'projectDetail'],
+    surfaces: ['projectDirectory', 'projectDetail', 'levCards'],
     tier: 1,
     rowsOf: pagedRows('projects'),
     totalOf: pagedTotal('projects'),
@@ -191,17 +227,23 @@ const projectSource: BackfillSource = {
 
         return [
             group('projectDirectory', projectCardGroups(cardList(normalizeProjectCard(n as never)))),
-            group('projectDetail', projectDetailGroups(n))
+            group('projectDetail', projectDetailGroups(n)),
+            group('levCards', levNames('project', n))
         ];
     }
 };
 
-/** `/gift` — the products directory. One shape; the product page is not a surface yet. */
+/**
+ * `/gift` — the products directory, and the product pins on `/demand` (the
+ * map shows only a product with a place or an online mode, which is why 319
+ * selects the location the map normalizer reads). The product page is not a
+ * surface yet.
+ */
 const matanotSource: BackfillSource = {
     key: 'matanot',
-    label: 'products — the public directory',
+    label: 'products — the public directory and the map',
     qid: '319backfillProducts',
-    surfaces: ['productDirectory'],
+    surfaces: ['productDirectory', 'demandMap'],
     tier: 1,
     rowsOf: pagedRows('matanots'),
     totalOf: pagedTotal('matanots'),
@@ -210,7 +252,10 @@ const matanotSource: BackfillSource = {
         const n = node as Node;
         if (!n?.attributes || isHiddenProject(n.attributes.projectcreates?.data?.[0]?.id)) return [];
 
-        return [group('productDirectory', productCardGroups(cardList(normalizeProductCard(n as never))))];
+        return [
+            group('productDirectory', productCardGroups(cardList(normalizeProductCard(n as never)))),
+            mapGroup('products', normalizeProduct(n as never))
+        ];
     }
 };
 
@@ -235,6 +280,44 @@ const rikmaEventSource: BackfillSource = {
         const view = toEventView(n);
         if (!view || view.archived || view.status !== 'published') return [];
         return [group('eventPage', eventPageGroups(view, n.attributes.project?.data?.attributes?.projectName))];
+    }
+};
+
+/**
+ * `/demand` — a joinable wish's pin. Wishes have no directory of their own, so
+ * this walk feeds the map alone; `486backfillRatsons` is the map layer's 220
+ * with pagination.
+ */
+const ratsonSource: BackfillSource = {
+    key: 'ratson',
+    label: 'joinable wishes — the discovery map',
+    qid: '486backfillRatsons',
+    surfaces: ['demandMap'],
+    tier: 1,
+    rowsOf: pagedRows('ratsons'),
+    totalOf: pagedTotal('ratsons'),
+
+    strings(node: unknown): SourceGroup[] {
+        return [mapGroup('wishes', normalizeJoinableRatson(node as never))];
+    }
+};
+
+/**
+ * `/demand` — a demand pool's pin and its open offers' pins, both out of
+ * `normalizeMaagadim`, which makes the two layers from one node.
+ */
+const maagadSource: BackfillSource = {
+    key: 'maagad',
+    label: 'demand pools and their open offers — the discovery map',
+    qid: '487backfillMaagadim',
+    surfaces: ['demandMap'],
+    tier: 1,
+    rowsOf: pagedRows('maagads'),
+    totalOf: pagedTotal('maagads'),
+
+    strings(node: unknown): SourceGroup[] {
+        const [maagadim, offers] = normalizeMaagadim([node as never]);
+        return [group('demandMap', demandMapGroups({ maagadim, offers }))];
     }
 };
 
@@ -271,6 +354,8 @@ export const BACKFILL_SOURCES: BackfillSource[] = [
     projectSource,
     matanotSource,
     rikmaEventSource,
+    ratsonSource,
+    maagadSource,
     ...VOCAB_SOURCES
 ];
 

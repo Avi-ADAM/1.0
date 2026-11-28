@@ -856,6 +856,16 @@ export const qidsAccess = {
   'agentRecentDoneTasks': { allow: ['serviceAdmin'] },
   'agentActForumCreate': { allow: ['serviceAdmin'] },
   'agentActForumMessages': { allow: ['serviceAdmin'] },
+  // AW3 — the act's work log. agentAct* only inside reportTask/returnTask and the
+  // MCP task tools; actHandoffs is the act page's read, same reach as getAct.
+  'agentActHandoffs': { allow: ['serviceAdmin'] },
+  'agentActHandoffsSet': { allow: ['serviceAdmin'] },
+  'agentRelatedActs': { allow: ['serviceAdmin'] },
+  'actHandoffs': { allow: ['user', 'serviceAdmin'] },
+  // AW6 — the context tab's metrics, server-side after the layout's membership check.
+  'agentShiftActs': { allow: ['serviceAdmin'] },
+  // AW4 — only openIssueFromTask, after it opened the issue.
+  'actSetExternalId': { allow: ['serviceAdmin'] },
   'agentActValidationState': { allow: ['serviceAdmin'] },
   'agentActOpenClocks': { allow: ['serviceAdmin'] },
   'agentActClockCreate': { allow: ['serviceAdmin'] },
@@ -1056,6 +1066,8 @@ export const qidsAccess = {
   '483vocabRoles': { allow: ['serviceAdmin'] },
   '484vocabWorkWays': { allow: ['serviceAdmin'] },
   '485vocabValues': { allow: ['serviceAdmin'] },
+  '486backfillRatsons': { allow: ['serviceAdmin'] },
+  '487backfillMaagadim': { allow: ['serviceAdmin'] },
   'mcpMyApplications': { allow: ['serviceAdmin'] }, // MCP listMyApplicationsTool; the tool passes the key owner
   'findableByAgentsFor': { allow: ['serviceAdmin'] }, // /me/settings/mcp loader, with locals.uid
   'nameScriptsFor': { allow: ['serviceAdmin'] }, // /me/settings loader, with locals.uid

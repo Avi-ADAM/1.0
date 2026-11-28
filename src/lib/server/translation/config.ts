@@ -37,7 +37,13 @@ export type SurfaceKey =
     | 'projectDetail'
     | 'productDirectory'
     // A rikma event's landing page (PLAN_EVENTS_WEBINARS W4).
-    | 'eventPage';
+    | 'eventPage'
+    // The discovery map's list and pin card (§17.4).
+    | 'demandMap'
+    // The shared catalog for ar/ru/es (§19), read by /api/translate/vocab.
+    | 'vocabulary'
+    // The heart page (§7.2, §20) — read from the browser through /api/translate/lookup.
+    | 'levCards';
 
 /** Every key, for `--status` and for validating what an operator typed. */
 export const SURFACE_KEYS: SurfaceKey[] = [
@@ -48,8 +54,19 @@ export const SURFACE_KEYS: SurfaceKey[] = [
     'projectDirectory',
     'projectDetail',
     'productDirectory',
-    'eventPage'
+    'eventPage',
+    'demandMap',
+    'vocabulary',
+    'levCards'
 ];
+
+/**
+ * The surfaces a page may look up from the browser (`/api/translate/lookup`),
+ * because it has no loader to do it (§20). Every other key is read by its own
+ * loader only, and the endpoint refuses it — a public surface asked for from a
+ * script would be the crawler path §15.2 closes, with extra steps.
+ */
+export const CLIENT_SURFACES: SurfaceKey[] = ['levCards'];
 
 function num(raw: string | undefined, fallback: number): number {
     const n = Number(raw);

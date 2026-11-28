@@ -188,8 +188,11 @@ with its own machinery in `src/lib/translation/` (pure) and
 `src/lib/server/translation/` (the cache read, the engine, the governor, the
 backfill). See `docs/inprogress/PLAN_UGC_TRANSLATION.md`; P0–P3 are in and P4 covers
 the public directories and their entity pages (missions, resources, rikmot,
-products). A page reads its loader's payload through `pageTranslations`
+products) and the `/demand` map. A page reads its loader's payload through `pageTranslations`
 (`src/lib/translation/pageTranslations.svelte.ts`) — never by hand.
+A page with no loader (the lev feed) gets the same payload from
+`clientSurface` → `/api/translate/lookup` (§20), and its policy of what to look
+up lives in one builder (`levGroups`).
 
 **The whole thing is off unless the env says otherwise**, so the default
 behaviour is still "every string renders as the author wrote it". Three

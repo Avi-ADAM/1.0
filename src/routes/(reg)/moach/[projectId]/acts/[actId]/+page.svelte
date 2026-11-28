@@ -10,6 +10,9 @@
   import { useRealtime } from '$lib/realtime/bus.svelte';
   import { getActStatus } from '$lib/acts/actStatus';
   import ActQuickActions from '$lib/components/prPr/tasks/ActQuickActions.svelte';
+  import ActWorkLog from '$lib/components/prPr/tasks/ActWorkLog.svelte';
+  import { parseBug } from '$lib/acts/bugReport';
+  import ActIssueCard from '$lib/components/prPr/tasks/ActIssueCard.svelte';
 
   /**
    * One task (act) — the page every task link lands on: the MCP task tools,
@@ -57,6 +60,8 @@
     completed: 'mission.actsTable.statusCompleted'
   };
 
+  /** A bug report (AW4), read back from its fixed shape. */
+  let bug = $derived(parseBug(act?.attributes?.des));
   let assignees = $derived(act?.attributes?.my?.data ?? []);
   let validator = $derived(act?.attributes?.vali?.data ?? null);
   let forumId = $derived(act?.attributes?.forums?.data?.[0]?.id ?? null);
@@ -123,13 +128,36 @@
       <div class="lg:col-span-2 space-y-6">
         <section id="description" class="bg-surface p-6 rounded-xl shadow-sm">
           <h2 class="text-lg font-bold mb-4 border-b border-surfaceLine pb-2 text-surfaceInk">{$t('moach.acts.description')}</h2>
-          <p dir="auto" class="whitespace-pre-line text-surfaceInk">{act.attributes.des || $t('moach.acts.noDescription')}</p>
+          {#if bug}
+            <p class="mb-3 inline-block rounded-full border border-surfaceLine px-3 py-1 text-xs font-semibold text-surfaceInk">🐞 {$t('mission.crtask.kindBug')}</p>
+            <dl class="space-y-3">
+              {#each [[$t('mission.crtask.bugHappened'), bug.happened], [$t('mission.crtask.bugExpected'), bug.expected], [$t('mission.crtask.bugWhere'), bug.where]] as [label, value]}
+                {#if value}
+                  <div>
+                    <dt class="text-sm font-semibold text-surfaceMuted">{label}</dt>
+                    <dd dir="auto" class="whitespace-pre-line text-surfaceInk">{value}</dd>
+                  </div>
+                {/if}
+              {/each}
+            </dl>
+          {:else}
+            <p dir="auto" class="whitespace-pre-line text-surfaceInk">{act.attributes.des || $t('moach.acts.noDescription')}</p>
+          {/if}
           {#if act.attributes.link}
             <a href={act.attributes.link} target="_blank" rel="noopener noreferrer" class="mt-4 text-blue-600 hover:underline block">
               {$t('moach.acts.relatedLink')}
             </a>
           {/if}
         </section>
+
+        <ActWorkLog
+          {actId}
+          {projectId}
+          actName={act.attributes.shem}
+          roleIds={(act.attributes.tafkidims?.data ?? []).map((r) => String(r.id))}
+          waitingForMe={lane === 'pendingValidation' && viewerId != null && String(validator?.id) === String(viewerId)}
+          refreshKey={act.attributes.naasa}
+        />
 
         <section id="thread" class="bg-surface p-6 rounded-xl shadow-sm">
           <h2 class="text-lg font-bold mb-2 border-b border-surfaceLine pb-2 text-surfaceInk">{$t('moach.acts.thread')}</h2>
@@ -168,6 +196,8 @@
             </p>
           {/if}
         </section>
+
+        <ActIssueCard {actId} {projectId} externalId={act.attributes.externalId ?? null} onLinked={() => loadAct()} />
 
         <aside id="actions" aria-label={$t('moach.acts.actions')} class="bg-surface p-6 rounded-xl shadow-sm">
           <h2 class="text-lg font-bold mb-4 border-b border-surfaceLine pb-2 text-surfaceInk">{$t('moach.acts.actions')}</h2>

@@ -1,0 +1,42 @@
+/* C6 "לאבא שלי יש הכול" */
+.home { background: radial-gradient(90% 60% at 50% 40%, #5b3a1e, #160c04); }
+.kid { position: absolute; width: 280px; height: 280px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 190px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+.kid .bag { position: absolute; bottom: -30px; inset-inline-end: -30px; font-size: 110px; }
+#k1 { top: 720px; left: 70px; background: #93c5fd; }
+#k2 { top: 640px; left: 400px; background: #a7f3d0; }
+#k3 { top: 760px; left: 730px; width: 240px; height: 240px; font-size: 160px; background: #fbcfe8; }
+#couch { position: absolute; top: 1100px; left: 60px; right: 60px; height: 260px; border-radius: 60px 60px 30px 30px; background: linear-gradient(#7c2d12, #431407); }
+
+#dad { position: absolute; top: 380px; left: 50%; margin-left: -250px; width: 500px; height: 500px; border-radius: 50%; background: #fcd34d;
+  display: flex; align-items: center; justify-content: center; font-size: 330px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#gift { position: absolute; top: 960px; left: 50%; margin-left: -160px; width: 320px; text-align: center; font-size: 260px; }
+#gname { position: absolute; top: 1290px; width: 100%; text-align: center; font: 900 76px 'Heebo', 'Inter', sans-serif; color: #fde68a; }
+#pile { position: absolute; top: 1430px; left: 0; right: 0; text-align: center; font-size: 110px; letter-spacing: 10px; }
+#sGifts .sub { top: 1600px; }
+.spk { display: block; font-size: 40px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+
+#sis { position: absolute; top: 470px; left: 50%; margin-left: -230px; width: 460px; height: 460px; border-radius: 50%; background: #fbcfe8;
+  display: flex; align-items: center; justify-content: center; font-size: 300px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#sisPh { position: absolute; top: 820px; inset-inline-end: 220px; font-size: 180px; transform: rotate(10deg); }
+#memory { position: absolute; top: 160px; inset-inline-start: 80px; padding: 24px; border-radius: 16px; background: #f5f5f4; transform: rotate(-6deg);
+  font-size: 120px; box-shadow: 0 16px 40px rgba(0,0,0,.4); filter: sepia(.6); opacity: 0; }
+#sSis .sub { top: 1150px; }
+
+#sApp { background: #f4ecdd; }
+.mfy { top: 320px; }
+.mfy .txt { min-height: 360px; font-size: 56px; }
+
+/* the stage */
+#sStage { background: #07040f; }
+#spot { position: absolute; top: -200px; left: 50%; width: 900px; height: 1500px; margin-left: -450px;
+  background: radial-gradient(ellipse at 50% 70%, rgba(253,230,138,.42), transparent 60%); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+#stageFloor { position: absolute; top: 1080px; left: 0; right: 0; height: 120px; background: linear-gradient(#78350f, #451a03); }
+#dad2 { position: absolute; top: 560px; left: 50%; margin-left: -210px; width: 420px; height: 420px; border-radius: 50%; background: #fcd34d;
+  display: flex; align-items: center; justify-content: center; font-size: 280px; }
+#guitar { position: absolute; top: 820px; left: 50%; margin-left: -40px; font-size: 220px; transform: rotate(-25deg); }
+#mic { position: absolute; top: 700px; left: 50%; margin-left: -300px; font-size: 160px; }
+.mnote { position: absolute; font-size: 100px; opacity: 0; }
+#crowd { position: absolute; top: 1230px; left: 0; right: 0; display: flex; justify-content: center; gap: 50px; }
+#crowd div { width: 220px; height: 220px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 150px; }
+#sStage .sub { top: 1540px; }

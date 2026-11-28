@@ -15,7 +15,9 @@
   import { t, isRtl } from '$lib/translations';
   import LevRow from './LevRow.svelte';
   import LevSheet from '../LevSheet.svelte';
-  import { isCardVisible } from '../cards/cardKinds.js';
+  import { isCardVisible, rowContent } from '../cards/cardKinds.js';
+  import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
+  import { levTranslations, rowTextSources } from '../levTranslations';
   import { deckPosition, rememberCard } from '../cards/deckPosition.svelte.js';
   import Filter from '../cards/filter.svelte';
   import FilterIcon from '$lib/celim/icons/filterIcon.svelte';
@@ -68,6 +70,18 @@
   } = $props();
 
   let rows = $derived(arr1.filter((item) => isCardVisible(item, milon)));
+
+  // UGC translation (§7.2, §9.1): one provenance line for the whole field,
+  // about its first real translation — a note per item would drown it.
+  const levTr = levTranslations();
+  let listNoteHit = $derived.by(() => {
+    if (!levTr) return undefined;
+    const sources = rows.flatMap((it) => {
+      const c = rowContent(it);
+      return rowTextSources(c.title, c.subtitle);
+    });
+    return levTr.firstReal(...sources);
+  });
 
   // ── the notices variant ──────────────────────────────────────────────────
   // What she hid or restored in this visit, by key — kept apart from the
@@ -256,6 +270,8 @@
   {:else if rows.length === 0}
     <p class="empty">{$t('lev.cards.nav.nothing')}</p>
   {:else}
+    <!-- One provenance line for the list, not one per row (§9.1). -->
+    <TranslatedNote hit={listNoteHit} />
     <div class="scroller" bind:this={scroller}>
       {#each rows as item (item.coinlapach)}
         <div class="cell">

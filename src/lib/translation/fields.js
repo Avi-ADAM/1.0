@@ -118,6 +118,27 @@ export const TRANSLATABLE = {
         }
     },
 
+    // ── The discovery map (`/demand`, §17.4) ──
+    //
+    // A joinable wish and a demand pool are public pins on the map; their name
+    // is the only member-written string the map renders for them. A wish's
+    // `description` and a pool's `canonical_desc` are not shown there, so they
+    // are not here — a row no page looks up is spend with no reader.
+    ratson: {
+        entity: 'Ratson',
+        fields: { name: { mode: 'translate', max: 160 } }
+    },
+
+    maagad: {
+        entity: 'Maagad',
+        fields: { name: { mode: 'translate', max: 160 } }
+    },
+
+    maagadOffer: {
+        entity: 'MaagadOffer',
+        fields: { title: { mode: 'translate', max: 160 } }
+    },
+
     // ── The shared catalog (T2), for the three locales Strapi has no row for ──
     //
     // Skills, roles, work-ways and values live in Strapi's default locale

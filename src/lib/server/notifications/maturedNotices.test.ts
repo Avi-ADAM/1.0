@@ -24,6 +24,7 @@ const ALL: Array<[string, MaturedNotice[]]> = [
   ['overrunHeldForProvider', [N.overrunHeldForProvider({ projectId: 7, sheirutId: 3, missionName: 'M', hours: 2.5, providerId: 9 })]],
   ['stipendAwaitsFunder', [N.stipendAwaitsFunder({ projectId: 7, decisionName: 'D', funderId: 5 })]],
   ['stipendApplied', [N.stipendApplied({ projectId: 7, decisionName: 'D' })]],
+  ['stakeApplied', [N.stakeApplied({ projectId: 7, decisionId: 9, decisionName: 'D', signerIds: [4, 5] })]],
   ['rikmaDecisionApplied', [N.rikmaDecisionApplied({ projectId: 7, decisionId: 9, decisionName: null })]],
   ['saleClaimMatured', [N.saleClaimMatured({ projectId: 7, holderId: 4, reporterId: 5 })]],
   ['tosplitMatured', [N.tosplitMatured({ projectId: 7 })]],

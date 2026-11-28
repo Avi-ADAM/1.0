@@ -15,6 +15,8 @@
 
   // New architecture imports
   import { finalSwiperArray, mergedFeed } from '$lib/stores/levDerived';
+  import { clientSurface } from '$lib/translation/clientSurface.svelte';
+  import { levGroups, provideLevTranslations } from '$lib/components/lev/levTranslations';
   import { isCardsView, projectFilter, levView, milon } from '$lib/stores/levStores';
   import { initializeLevData, hasValidSnapshot } from '$lib/utils/levDataLoader';
   import { realtimeBus } from '$lib/realtime/bus.svelte';
@@ -83,6 +85,12 @@
 
   // Subscribe to finalSwiperArray from new architecture
   let displayItems = $state([]);
+
+  // UGC translation (PLAN_UGC_TRANSLATION §7.2, §20): one cache lookup for the
+  // whole feed, shared by every view — rows, coins and cards read it by context.
+  provideLevTranslations(
+    clientSurface('levCards', () => levGroups($finalSwiperArray), () => $locale)
+  );
 
   // Subscribe to view mode
   let cards = $state(true);

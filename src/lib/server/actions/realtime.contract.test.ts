@@ -36,6 +36,7 @@ const READ_ONLY = new Set([
   'getPendmShiftPlan',
   'getPlatformProject',
   'getRikmaSplitsArchive',
+  'getRikmaStakes',
   'getSheirutpendQuote',
   'getShiftWork',
   'getFulfillmentWork',
@@ -53,6 +54,7 @@ const READ_ONLY = new Set([
   'notifyEventRegistrations',
   'loadCatalog',
   'previewArchiveMembership',
+  'taskIssueRepos',
 ]);
 
 const all = [...actionRegistry.values()];

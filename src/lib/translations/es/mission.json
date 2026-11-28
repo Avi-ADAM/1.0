@@ -212,7 +212,17 @@
     "urgencyGreen": "Verde (Baja)",
     "urgencyYellow": "Amarillo (Media)",
     "urgencyRed": "Rojo (Alta)",
-    "assignmentLevel": "nivel de asignación"
+    "assignmentLevel": "nivel de asignación",
+    "kind": "Tipo de tarea",
+    "kindTask": "Tarea",
+    "kindBug": "Error",
+    "bugHappened": "Qué pasó",
+    "bugHappenedHint": "Lo que viste, paso a paso",
+    "bugHappenedRequired": "Escribe qué pasó",
+    "bugExpected": "Qué debería haber pasado",
+    "bugWhere": "Dónde",
+    "bugWhereHint": "La página, el dispositivo, el navegador",
+    "bugScreenshotHint": "¿Tienes una captura? Su enlace va en el campo «enlace relevante»."
   },
   "taskModal": {
     "statusLabels": {

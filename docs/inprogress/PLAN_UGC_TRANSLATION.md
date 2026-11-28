@@ -3,8 +3,10 @@
 Status: **P0 complete (app *and* backend); P1 shipped; P2 shipped, off by
 default; P3 shipped, off by default; P4 — §7.1's public surfaces are in
 (missions, resources, rikmot, products: every directory and every entity page
-except `/gift/[id]`), each with its backfill walker; `/demand` and §7.2–7.6 are
-not; P5 and P6 not started. §18 — a member's own spelling of their name in
+except `/gift/[id]`, and the `/demand` map since 2026-11-26), each with its
+backfill walker; §7.2 — the lev feed — has its first slice (§20: the
+browser-side lookup, list rows, coins and the shared card header); §7.3–7.6
+are not; P5 and P6 not started. §18 — a member's own spelling of their name in
 each script — S1+S2 built 2026-11-17, waiting on a 1.0b deploy; S3–S5 not
 started.**
 
@@ -652,7 +654,7 @@ Each phase is shippable and reversible on its own.
 | **P1** ✅ | Read path only: batched cache read, `<Translated>`, `translated` namespace ×5, the `/me` preference. **No Gemini adapter at all** — every string is a miss and renders source, exactly as today | zero | zero API spend by construction; the component is provably correct before a single request is bought |
 | **P2** ✅ | Write path: `gemini.ts`, `governor.ts`, `validate.ts`, `/api/translate/warm`, `cacheTranslations`. Enable on **one** surface (`/availableMission`) behind an env flag | bounded by `TRANSLATE_RPD` | measurable on one route before it is everywhere |
 | **P3 — guests read translations** ✅ | The whole point of the feature, and the one class of reader it did not serve. The backfill worker + cursor file + priority queue, driven **public-surface-first**, plus the guest demand log that makes its priority queue work at all, plus the daily scheduler job. See §15 | free quota only | budget-bounded and idempotent; identity rows cost nothing at all |
-| **P4** ◐ | Surface rollout in the order of §7 (chat last, on-demand only). **§7.1 is in except `/demand` and `/gift/[id]`** — seven surfaces, each fed by a backfill walker; `missionDetail` was the first to translate a *rich-text* field (§12), `projectDetail` the second. §7.2–7.6 are not. See §17 | cache hits, mostly | |
+| **P4** ◐ | Surface rollout in the order of §7 (chat last, on-demand only). **§7.1 is in except `/gift/[id]`** — eight surfaces (`/demand` since 2026-11-26), each fed by a backfill walker; `missionDetail` was the first to translate a *rich-text* field (§12), `projectDetail` the second. §7.2–7.6 are not. See §17 | cache hits, mostly | |
 | **P5** | Human loop: review queue, `reviewTranslation`, wire the `Translate` volunteers in; revisit the SEO decision in §9.2 | human time | |
 | **P6** | Block-by-block rich text: keep bold, links and lists through a translation instead of flattening them. See §16 | one row per block instead of one per field | contained — the flat path stays the fallback |
 
@@ -712,6 +714,8 @@ component and one collection undoes it completely.
 | `src/routes/(regandnon)/{availiableResorce,project,gift}/` and the `[id]` pages of the first two | the surfaces themselves (§17.1) |
 | `src/lib/server/translation/backfillSources.ts` | three more walkers — `openMashaabim`, `project`, `matanot` — each built from the directory's own card normalizer and the loader's own builder; hidden rikmot dropped from all four (§17.3) |
 | `src/routes/api/send/qids.js` | `317backfillResources`, `318backfillProjects`, `319backfillProducts` — serviceAdmin-only, each filtered exactly as its public directory is |
+| `src/routes/(regandnon)/demand/` | the map (§17.4): `demandMapGroups` over the loader's `MapItem` layers; titles through `<Translated>`, the rikma badge through `textFor`, one provenance line per list and one on the pin card |
+| `src/routes/api/send/qids.js` | `486backfillRatsons`, `487backfillMaagadim` — the map's own wish and pool corpora; `319backfillProducts` also selects the location the map normalizer reads |
 
 ### What P3 added
 
@@ -1230,14 +1234,12 @@ never be translated at all.
 
 ### 17.4 What is left of P4
 
-- **`/demand`** — the map. Its strings are `MapItem.title` in popups, built by
-  `loadDiscoveryMapData` from several qids (wishes, missions, resources,
-  maagadim, products). Missions', resources' and products' names are already
-  rows (same string, same hash), so the surface is mostly a matter of handing
-  the map layer a hit map; wishes and maagadim need manifest entries first.
-- **§7.2 Lev cards**, **§7.3 moach pages**, **§7.4 profiles**, **§7.5 chat
-  (on-demand button only)**, **§7.6 mail (cache read only)** — unchanged from
-  §7. Everything a signed-in reader sees is tier 2 and waits behind the public
+- ~~**`/demand`**~~ — **shipped 2026-11-26 as the `demandMap` surface**, see
+  §17.6.
+- **§7.2 Lev cards** — first slice shipped 2026-11-26, see §20.
+- **§7.3 moach pages**, **§7.4 profiles**, **§7.5 chat (on-demand button
+  only)**, **§7.6 mail (cache read only)** — unchanged from §7. §7.3 and §7.5
+  are client-assembled too, so they ride §20's lookup. Everything a signed-in reader sees is tier 2 and waits behind the public
   corpus, as §15 intends.
 
 ### 17.5 Turning it on
@@ -1246,6 +1248,41 @@ Nothing changed in §13's order. Add the new keys to `TRANSLATE_SURFACES` one
 at a time (or `*`), run `--status` to see the new sources go active, and let
 the identity pass run before any key is set — on a Hebrew-majority corpus it
 turns most of these pages' misses into free hits too.
+
+### 17.6 `/demand` — the map *(shipped 2026-11-26, off by default)*
+
+Surface key `demandMap`. The map itself draws no text — every member-written
+string is in the list beside it and in the card of the selected pin:
+
+| layer | string | manifest |
+|---|---|---|
+| missions, resources | `title` (= `name`), rikma name badge | existing rows — the directories already buy them |
+| products | `title`, rikma name badge on a rikma product | existing rows; a personal seller is a person (§4.3) and is not looked up |
+| wishes | `title` (= `Ratson.name`) | **new** `ratson.name` |
+| demand pools | `title` (= `Maagad.name`) | **new** `maagad.name` |
+| open offers | `title` (falls back to the pool's name — the same row) | **new** `maagadOffer.title` |
+
+`demandMapGroups` reads the same `DiscoveryMapData` the page renders, so the
+loader and the walker cannot pick different strings. A wish's `description`
+and a pool's `canonical_desc` are not on the map and are not in the manifest.
+
+**Labelling (§9.1).** List rows are one line each, so a note per row would
+drown the list: each list gets one provenance line (about its first real
+translation), and the pin card gets its own.
+
+**Walkers.** `openMission`, `openMashaabim` and `matanot` also feed
+`demandMap`, each running the map's own normalizer (`normalizeOpenMission`,
+`…OpenMashaabim`, `…Product`) on its node — for a product that means a node
+the map would not pin (no place, not online) yields nothing, which is why
+`319backfillProducts` now selects the product's and its rikma's location. Two
+new sources walk what only the map shows: `ratson` (`486backfillRatsons`)
+and `maagad` (`487backfillMaagadim`, both layers from one node through
+`normalizeMaagadim`). Both qids are 220 / 223 with pagination.
+
+**Not covered.** `/api/map-data` — the same layers on the lev page's demand
+panel — is a signed-in surface (§7.2) and still returns source. The map
+loader does not drop `hiddenProjects` the way the directories do; the walkers
+do, so a hidden rikma's mission on the map stays in its author's words.
 
 ---
 
@@ -1468,8 +1505,99 @@ from the cache, while `he` / `en` keep their Strapi rows.
   is tried when the primary model answers 429/5xx (`geminiChain`), and a run
   skips a busy batch instead of stopping, up to three in a row.
 
+**Fixed 2026-11-26:** `vocabulary` was never added to `SurfaceKey` /
+`SURFACE_KEYS`. It worked at runtime (`readsCache` checks a set of strings) but
+was untyped and missing from `--status`; it is in both now.
+
 ### 19.4 Turning it on
+
 
 Add `vocabulary` to `TRANSLATE_SURFACES` on the VPS (the backfill) **and** on
 Vercel (the endpoint the pages call). The first run after that buys the
 catalog in a handful of requests; `?status=1` shows the `vocab:*` cursors.
+
+## 20. Pages with no loader — the browser-side lookup, and the lev feed *(first slice 2026-11-26, off by default)*
+
+Every surface up to §17 is read in its loader. The heart page, the moach
+screens and the chat are not built on the server at all — the lev feed is
+assembled in the browser from slices and a realtime socket — so §4.1's "one
+batched cache read in the loader" had nowhere to run. §20 gives it one.
+
+### 20.1 The lookup
+
+`POST /api/translate/lookup` takes `{ surface, groups, locale }` — `groups`
+in the shape every surface builder returns — and answers exactly what a loader
+gets from `translateSurface`, because it *is* `translateSurface`. It reads,
+never buys; warming a miss is still `/api/translate/warm`'s job.
+
+| gate | why |
+|---|---|
+| signed-in caller | every client surface is a signed-in screen; a guest's surfaces are loader-read |
+| `CLIENT_SURFACES` (`config.ts`) | a loader-read key asked for from a script is refused — that would be the crawler path §15.2 closed |
+| `sanitizeGroups` (`lookup.ts`) | manifest entities only, flat string/number fields, 500 rows per entity; `collect()` then drops every field the manifest does not name |
+| per-caller limiter | 30 lookups a minute |
+| `TRANSLATE_SURFACES` + the reader's preference | inside `translateSurface`, as for every surface |
+
+The client half is `clientSurface(surface, groups, locale)`
+(`src/lib/translation/clientSurface.svelte.ts`): it sends a lookup only when
+the **set** of hashes changes (a socket re-emitting the same feed costs
+nothing), debounced 400 ms so a feed loading in slices sends one request, and
+hands the payload to `pageTranslations` — so identity rows, `off`, "show
+originals" and warming for an `always` reader behave exactly as on an SSR page.
+
+The lookup goes through `translateSurface`, so its misses reach the demand
+log too. That is a signed-in reader's demand in what was a guest log; it is
+still real demand, and the backfill's priority queue is better for it.
+
+### 20.2 The lev feed — surface `levCards`
+
+`levGroups(items)` (`src/lib/components/lev/levTranslations.ts`) is the whole
+policy of what on a lev card is looked up:
+
+| kinds | strings | entity |
+|---|---|---|
+| every item | `projectName` | `project.projectName` |
+| `pends`, `meData`, `mtaha`, `fiapp` | the item's name fields, and `rowSubtitle(item)` | `openMission.name` / `.descrip` |
+| `pmashes`, `huca`, `wegets` | name fields, `rowSubtitle(item)` | `openMashaabim.name` / `.descrip` |
+| `sale`, `buy`, `sheirutp` | name fields | `matanot.name` |
+| `askedcoin` / `askedm` | `openName` (the opening a candidacy is for) | `openMission` / `openMashaabim` `.name` |
+| `wishoffer` | `missionName` | `openMission.name` |
+
+Never `username`, `useraplyname`, `volunteerName` or any other person (§4.3),
+and nothing of a kind whose name is not in the manifest (a profit split's name,
+a decision's title).
+
+**Safe by construction.** The page provides the result by context
+(`provideLevTranslations`); consumers call `textFor` on whatever they render.
+Only what `levGroups` sent can have a row, so a consumer may pass a card title
+that is `$t()` chrome, a member's name, or a template parameter, and they
+come back unchanged. That is what let one change cover most of the feed:
+
+- **List rows** (`LevRow`) and **coins** (`LevCoin`) — `translateRowText` over
+  `rowContent`'s title and subtitle, including the string params of a
+  template (`offered on {{name}}`).
+- **The card header** (`CardHeader`, shared by most cards) — the title. The
+  rikma name stays as written: it is drawn on the seal, as on `/project/[id]`.
+- **§9.1:** one provenance line per list and per coin field (about its first
+  real translation), one under a translated card title.
+
+**Walkers.** `project` and `openMission` feed `levCards` with the raw names —
+the strings a lev item carries. Descriptions are not walked for the lev: a
+row's flattened subtitle is not any directory's string, so those are left to
+`always` readers' warms and to the demand log.
+
+### 20.3 Not yet
+
+- **Card bodies.** Each card renders its own description, BOM lines, chat
+  previews; they still show source. The pattern for each is the same
+  `textFor` call — plus an entry in `levGroups` if the string is new.
+- **§7.3 moach screens and §7.5 chat** — the lookup is their read path too;
+  each needs its own `CLIENT_SURFACES` key and builder.
+- **The expanded hub/notices views** that render `LevCard` outside the lev
+  page get no provider, so they show source (`levTranslations()` is null).
+
+### 20.4 Turning it on
+
+Add `levCards` to `TRANSLATE_SURFACES` on **Vercel** (the page and the lookup
+endpoint) and on the **VPS** (the backfill, so the `project` / `openMission`
+walkers fill the names). Nothing on 1.0b.

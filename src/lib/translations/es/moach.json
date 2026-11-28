@@ -127,7 +127,24 @@
     "openThread": "Abrir la conversación",
     "noThread": "Aún no se ha escrito nada sobre esta tarea.",
     "notFound": "Tarea no encontrada.",
-    "silenceValidates": "Sin respuesta antes del {{date}}, la tarea queda validada por silencio."
+    "silenceValidates": "Sin respuesta antes del {{date}}, la tarea queda validada por silencio.",
+    "log": {
+      "title": "Registro de trabajo",
+      "empty": "Todavía no hay informes sobre esta tarea.",
+      "checkThese": "Esta tarea espera tu revisión. Los pasos:",
+      "changes": "Qué cambió:",
+      "throughAgent": "a través de un agente",
+      "openAsTask": "Abrir como tarea",
+      "openedAsTask": "Tarea abierta"
+    },
+    "issue": {
+      "hint": "Esta tarea se puede abrir como issue en el repositorio de la rikma. Desde entonces quedan sincronizados: lo hecho aquí se escribe allí, y el PR que cierra el issue ofrece las horas.",
+      "chooseRepo": "En qué repositorio",
+      "open": "Abrir como issue en GitHub",
+      "opened": "Se abrió el issue #{{number}}",
+      "linked": "Vinculada al issue #{{number}}",
+      "otherSystem": "Esta tarea ya está vinculada a otro sistema."
+    }
   },
   "vote": {
     "proposal": "Propuesta",
@@ -182,8 +199,9 @@
     "resources": "Calendario de recursos",
     "archive": "Archivo",
     "api": "API",
-    "code": "Código",
+    "code": "Código",
     "stipend": "Becas",
+    "stakes": "Asociaciones",
     "docs": "Info compartida",
     "events": "Eventos",
     "services": "Servicios",

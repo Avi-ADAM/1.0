@@ -51,6 +51,7 @@ import { completeMissionConfig } from './completeMission.js';
 import { chatActions } from './chat.js';
 import { agentTaskActions } from './agentTasks.js';
 import { playbookActions } from './playbooks.js';
+import { taskIssueActions } from './taskIssue.js';
 import { assistantActions } from './assistantSessions.js';
 import { maagadActions } from './maagad.js';
 import { departurePricingActions } from './departurePricing.js';
@@ -270,6 +271,8 @@ import { setMatanotDiscoveryConfig } from './setMatanotDiscovery.js';
 import { proposeStipendPledgeConfig } from './proposeStipendPledge.js';
 import { proposeStipendProgramConfig } from './proposeStipendProgram.js';
 import { counterStipendTermsConfig } from './counterStipendTerms.js';
+import { proposeRikmaStakeConfig, signRikmaStakeConfig, counterRikmaStakeConfig } from './rikmaStake.js';
+import { getRikmaStakesConfig } from './getRikmaStakes.js';
 import { settleStipendCycleConfig } from './settleStipendCycle.js';
 import { resolveStipendOverCapConfig } from './resolveStipendOverCap.js';
 import { confirmStipendPaymentConfig } from './confirmStipendPayment.js';
@@ -353,6 +356,7 @@ export function registerAllActions(): void {
 
   // Rikma playbooks, changed only by consent (PLAN_AGENT_WORK AW2)
   playbookActions.forEach(registerAction);
+  taskIssueActions.forEach(registerAction);
 
   // Assistant sessions — rikma import, living lists (PLAN_AI_SIGNUP_CONCIERGE)
   assistantActions.forEach(registerAction);
@@ -687,6 +691,10 @@ export function registerAllActions(): void {
   registerAction(proposeStipendPledgeConfig);
   registerAction(proposeStipendProgramConfig);
   registerAction(counterStipendTermsConfig);
+  registerAction(proposeRikmaStakeConfig);
+  registerAction(signRikmaStakeConfig);
+  registerAction(counterRikmaStakeConfig);
+  registerAction(getRikmaStakesConfig);
   registerAction(settleStipendCycleConfig);
   registerAction(resolveStipendOverCapConfig);
   registerAction(confirmStipendPaymentConfig);
@@ -744,6 +752,7 @@ export {
   chatActions,
   agentTaskActions,
   playbookActions,
+  taskIssueActions,
   maagadActions,
   departurePricingActions,
   forumReadActions,

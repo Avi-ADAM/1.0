@@ -29,6 +29,11 @@ export type StoredPubKey = {
   /** S3a: the device's ECDH P-256 public key (b64url SPKI) for receiving
    *  wrapped epoch keys. Absent on devices that predate the E2E layer. */
   kemPubSpkiB64?: string;
+  /** C2: the device's ML-KEM-768 public key (b64url SPKI). Lives in the row's
+   *  JSON payload like `recovery`, so it needs no Strapi column. Absent ⇒
+   *  peers wrap v1 (ECDH only). Paired with `kemPubSpkiB64`: kept across a
+   *  re-register only while the ECDH key is unchanged. */
+  mlkemPubSpkiB64?: string;
   revokedAt?: number;
   /** T7 — 'manual' = user revoked one device; 'reset' = chain reset revoked
    *  everything (cancellable during the cooldown, see devicePolicy.ts). */

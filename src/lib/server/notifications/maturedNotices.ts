@@ -359,6 +359,22 @@ export function stipendApplied(p: { projectId: Id; decisionName: string }): Matu
   };
 }
 
+/**
+ * A rikma's partnership in another one matured on silence
+ * (docs/inprogress/PLAN_RIKMA_AS_PARTNER.md §2.2). It reaches every signer —
+ * members of both rikmas, not only the host's.
+ */
+export function stakeApplied(p: { projectId: Id; decisionId: Id; decisionName: string; signerIds: Id[] }): MaturedNotice {
+  return {
+    kind: 'decision',
+    intent: 'outcome',
+    to: { userIds: p.signerIds },
+    title: L(`"${p.decisionName}" אושרה בשתיקה`, `"${p.decisionName}" was approved by silence`, `تمت الموافقة على «${p.decisionName}» بالصمت`),
+    body: after(SILENT, L('ולכן הרקמה נכנסה כשותפה.', 'so the rikma is now a partner.', 'لذلك أصبحت الريكما شريكة.')),
+    url: voteUrl(p.projectId, 'decision', p.decisionId)
+  };
+}
+
 /** A change to the rikma itself — name, picture, links, values, response time, look… */
 export function rikmaDecisionApplied(p: { projectId: Id; decisionId: Id; decisionName?: string | null }): MaturedNotice {
   const name = p.decisionName?.trim();

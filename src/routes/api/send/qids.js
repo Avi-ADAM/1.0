@@ -11422,7 +11422,7 @@ export const moachQids = {
       data {
         id
         attributes {
-          shem des status naasa dateS dateF link
+          shem des status naasa dateS dateF link externalId
           # The task page's lane and actions (getActStatus / ActQuickActions).
           myIshur valiIshur isAssigned hashivut
           tafkidims { data { id attributes { roleDescription } } }
@@ -18132,8 +18132,9 @@ ${PROMO_DECISION_FIELDS}
       sort: "createdAt:desc"
     ) {
       data { id attributes {
-        name origin updatedAt
-        projectcreates { data { id attributes { projectName } } }
+        name origin updatedAt lat lng radius
+        location { lat lng radius location_hint location_mode }
+        projectcreates { data { id attributes { projectName location { lat lng radius location_hint location_mode } } } }
       } }
       meta { pagination { page pageSize pageCount total } }
     }
@@ -18178,6 +18179,39 @@ ${PROMO_DECISION_FIELDS}
   '485vocabValues': `query VocabValues($page: Int = 1, $pageSize: Int = 200) {
     vallues(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
       data { id attributes { valueName } }
+      meta { pagination { page pageSize pageCount total } }
+    }
+  }`,
+
+  // The discovery map's own corpus (PLAN_UGC_TRANSLATION §17.4) — 220 and 223
+  // with pagination, filtered exactly as the map layer is, so the walker runs
+  // the map's own normalizers on them. serviceAdmin only.
+  '486backfillRatsons': `query BackfillRatsons($page: Int = 1, $pageSize: Int = 200) {
+    ratsons(
+      filters: {
+        and: [
+          { status_ratson: { in: ["open", "matching"] } }
+          { access_mode: { ne: "personal" } }
+          { or: [{ allowJoin: { eq: true } }, { joinKind: { notIn: ["solo"] } }] }
+        ]
+      }
+      pagination: { page: $page, pageSize: $pageSize }
+      sort: "createdAt:desc"
+    ) {
+      data { id attributes { name isOnline lat lng radius location_hint } }
+      meta { pagination { page pageSize pageCount total } }
+    }
+  }`,
+  '487backfillMaagadim': `query BackfillMaagadim($page: Int = 1, $pageSize: Int = 200) {
+    maagads(
+      filters: { status_maagad: { in: ["forming", "visible", "offered"] } }
+      pagination: { page: $page, pageSize: $pageSize }
+      sort: "id:asc"
+    ) {
+      data { id attributes {
+        name scope lat lng radius
+        offers(filters: { status_offer: { eq: "open" } }) { data { id attributes { title } } }
+      } }
       meta { pagination { page pageSize pageCount total } }
     }
   }`,

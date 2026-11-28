@@ -18,55 +18,48 @@ export interface JWTPayload {
   [key: string]: any;
 }
 
+function isProduction(): boolean {
+  return process.env.NODE_ENV === 'production';
+}
+
 /**
  * Verify JWT token and extract user ID
- * 
- * Note: If JWT_SECRET is not configured, verification is skipped.
- * This is acceptable for development but NOT for production!
+ *
+ * Without a real JWT_SECRET, development still decodes the token unverified
+ * (so a local socket server works with no setup) — but production refuses
+ * every connection. An unverified token is a claim anyone can write, so
+ * accepting it would let any client listen as any user.
  */
 export function verifyToken(token: string): { valid: boolean; userId?: string; error?: string } {
   const JWT_SECRET = getJwtSecret();
-  
-  // Skip verification if JWT_SECRET is not configured
+
   if (shouldSkipVerification()) {
-    console.warn('[Auth] JWT verification is DISABLED - JWT_SECRET not configured');
-    
-    // Try to decode without verification to get userId
-    try {
-      const decoded = jwt.decode(token) as JWTPayload;
-      if (decoded && (decoded.id || decoded.userId)) {
-        return {
-          valid: true,
-          userId: decoded.id || decoded.userId
-        };
-      }
-    } catch (error) {
-      // If decode fails, we can't extract userId
+    if (isProduction()) {
+      console.error('[Auth] JWT_SECRET not configured in production - refusing connection');
+      return { valid: false, error: 'Server misconfigured: JWT_SECRET missing' };
     }
-    
-    // If we can't decode, just accept it (insecure but allows development)
-    return {
-      valid: true,
-      userId: undefined
-    };
+
+    console.warn('[Auth] JWT verification is DISABLED (development) - JWT_SECRET not configured');
+    try {
+      const decoded = jwt.decode(token) as JWTPayload | null;
+      const userId = decoded?.id || decoded?.userId;
+      if (userId) return { valid: true, userId: String(userId) };
+    } catch {
+      // fall through
+    }
+    return { valid: false, error: 'Token carries no user id' };
   }
-  
-  // Normal JWT verification when JWT_SECRET is configured
+
   try {
     const decoded = jwt.verify(token, JWT_SECRET!) as JWTPayload;
-    
-    // Debug: log the decoded JWT to see what fields it has
-    console.log('[Auth] Decoded JWT:', JSON.stringify(decoded, null, 2));
-    
-    // Strapi JWT typically has 'id' field
+
+    // Strapi JWT carries 'id'
     const userId = decoded.id || decoded.userId || decoded.sub;
-    
-    return {
-      valid: true,
-      userId: String(userId) // Ensure it's a string
-    };
+    if (!userId) return { valid: false, error: 'Token carries no user id' };
+
+    return { valid: true, userId: String(userId) };
   } catch (error) {
-    console.error('[Auth] JWT verification failed:', error);
+    console.error('[Auth] JWT verification failed:', error instanceof Error ? error.message : error);
     return {
       valid: false,
       error: error instanceof Error ? error.message : 'Invalid token'

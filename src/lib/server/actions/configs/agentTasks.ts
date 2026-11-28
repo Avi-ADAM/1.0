@@ -40,6 +40,7 @@ import {
   type TaskRow,
   type ViewerMission
 } from '$lib/acts/agentTasks';
+import { appendHandoff, handoffInput } from '$lib/acts/handoffs';
 
 type Strapi = { execute: (qid: string, vars: any, jwt?: any, fetchFn?: any) => Promise<any> };
 
@@ -92,6 +93,30 @@ async function postToThread(strapi: Strapi, context: ActionContext, forumId: str
   if (msg?.errors) throw new ActionError('MESSAGE_FAILED', `Could not save the message: ${msg.errors[0]?.message ?? ''}`);
   const id = msg?.data?.createMessage?.data?.id;
   return id != null ? String(id) : null;
+}
+
+/**
+ * Append one entry to the act's work log (AW3). Best effort: the thread message
+ * is the record people read, and before 1.0b carries `Act.handoffs` this write
+ * fails — so a failure is logged and never fails the report.
+ */
+async function appendToLog(
+  strapi: Strapi,
+  context: ActionContext,
+  actId: string,
+  entry: Parameters<typeof handoffInput>[0]
+): Promise<boolean> {
+  try {
+    const cur = await run(strapi, context)('agentActHandoffs', { id: actId });
+    if (cur?.errors) throw new Error(cur.errors[0]?.message ?? 'read failed');
+    const existing = cur?.data?.act?.data?.attributes?.handoffs ?? [];
+    const res = await run(strapi, context)('agentActHandoffsSet', { id: actId, handoffs: appendHandoff(existing, handoffInput(entry)) });
+    if (res?.errors) throw new Error(res.errors[0]?.message ?? 'write failed');
+    return true;
+  } catch (e) {
+    console.warn(`[agentTasks] work log not written for act ${actId}:`, (e as Error)?.message ?? e);
+    return false;
+  }
 }
 
 async function usernameOf(strapi: Strapi, context: ActionContext, userId: string): Promise<string> {
@@ -199,17 +224,27 @@ const reportTask: ActionExecutionHandler = async (params, context, { strapi }) =
   let forumId: string | null = task.forumIds[0] ?? null;
   let created = false;
   let messageId: string | null = null;
+  const report = {
+    phase,
+    summary,
+    links: Array.isArray(params.links) ? params.links : [],
+    verifySteps: Array.isArray(params.verifySteps) ? params.verifySteps : [],
+    remaining: Array.isArray(params.remaining) ? params.remaining : []
+  };
   if (summary) {
-    const text = formatReport({
-      phase,
-      summary,
-      links: Array.isArray(params.links) ? params.links : [],
-      verifySteps: Array.isArray(params.verifySteps) ? params.verifySteps : [],
-      remaining: Array.isArray(params.remaining) ? params.remaining : []
-    });
+    // `changes` is for the log only; the thread keeps its AW1 shape.
+    const text = formatReport(report);
     ({ forumId, created } = await ensureActForum(s, context, task, projectId));
     messageId = await postToThread(s, context, forumId, text, params.via === 'agent');
   }
+  const logged = await appendToLog(s, context, task.id, {
+    phase,
+    report: { ...report, changes: Array.isArray(params.changes) ? params.changes : [] },
+    byId: me,
+    viaAgent: params.via === 'agent',
+    at: new Date().toISOString(),
+    messageId
+  });
 
   let validationDueAt: string | null = null;
   if (phase === 'done') {
@@ -233,6 +268,7 @@ const reportTask: ActionExecutionHandler = async (params, context, { strapi }) =
     forumId,
     forumCreated: created,
     messageId,
+    logged,
     status: phase === 'done' ? 'pendingValidation' : task.accepted ? task.status : 'inProgress',
     validatorId,
     validationDueAt,
@@ -262,6 +298,15 @@ const returnTask: ActionExecutionHandler = async (params, context, { strapi }) =
   const messageId = await postToThread(s, context, forumId, formatReturn(note), params.via === 'agent');
   await updateTask(context, { id: task.id, projectId, naasa: false, status: 90 });
   await closeValidationClocks(run(s, context), task.id);
+  // The not-yet goes into the log too: it voids the done before it (lastDone).
+  await appendToLog(s, context, task.id, {
+    phase: 'return',
+    note,
+    byId: me,
+    viaAgent: params.via === 'agent',
+    at: new Date().toISOString(),
+    messageId
+  });
 
   return {
     id: task.id,
@@ -326,6 +371,7 @@ export const agentTaskActions: ActionConfig[] = [
       links: { type: 'array', required: false, description: 'http(s) links: PR, commit, preview' },
       verifySteps: { type: 'array', required: false, description: 'How the validator checks it, step by step' },
       remaining: { type: 'array', required: false, description: 'What is left for later' },
+      changes: { type: 'array', required: false, description: 'What changed and where (files, pages, settings), for the work log' },
       via: { type: 'string', required: false, description: "'agent' when an agent wrote it for the member" }
     },
     authRules: [

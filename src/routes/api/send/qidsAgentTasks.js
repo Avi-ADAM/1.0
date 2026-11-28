@@ -132,11 +132,81 @@ export const agentTaskQids = {
       data { id attributes {
         name descrip
         project { data { id attributes { projectName user_1s(pagination: { limit: 200 }) { data { id } } } } }
-        users_permissions_user { data { id } }
+        users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
         activeTimer { data { id attributes { isActive } } }
         acts(pagination: { limit: 50 }) { data { id attributes { shem naasa valiIshur } } }
       } }
     }
+  }`,
+
+  // ── The work log, Act.handoffs (AW3). Separate from ACT_FIELDS on purpose:
+  // before 1.0b carries the field, these fail on their own and every other read
+  // of an act keeps working.
+  agentActHandoffs: `query AgentActHandoffs($id: ID!) {
+    act(id: $id) { data { id attributes {
+      handoffs(pagination: { limit: 100 }) {
+        id phase summary changes links verifySteps remaining via at messageId
+        by { data { id } }
+      }
+    } } }
+  }`,
+
+  agentActHandoffsSet: `mutation AgentActHandoffsSet($id: ID!, $handoffs: [ComponentProjectsHandoffInput]) {
+    updateAct(id: $id, data: { handoffs: $handoffs }) { data { id } }
+  }`,
+
+  // The rikma's acts in the same missions or roles as one act, or from the same
+  // connected repository — "what came before / what comes after" (AW3).
+  agentRelatedActs: `query AgentRelatedActs($pid: ID!, $missionIds: [ID], $roleIds: [ID], $repo: String, $limit: Int = 40) {
+    acts(
+      filters: { and: [
+        { project: { id: { eq: $pid } } },
+        { or: [
+          { mesimabetahaliches: { id: { in: $missionIds } } },
+          { tafkidims: { id: { in: $roleIds } } },
+          { externalId: { startsWith: $repo } }
+        ] }
+      ] }
+      sort: ["updatedAt:desc"]
+      pagination: { limit: $limit }
+    ) { data { id attributes {
+      shem naasa valiIshur externalId updatedAt
+      mesimabetahaliches(pagination: { limit: 10 }) { data { id } }
+      tafkidims(pagination: { limit: 10 }) { data { id } }
+      handoffs(pagination: { limit: 100 }) {
+        id phase summary changes links verifySteps remaining via at messageId
+        by { data { id } }
+      }
+    } } }
+  }`,
+
+  // AW6 — the rikma's acts touched since a date, with their logs: how much of
+  // the work goes through agents, and how much came back with "not yet".
+  agentShiftActs: `query AgentShiftActs($pid: ID!, $since: DateTime!) {
+    acts(
+      filters: { and: [ { project: { id: { eq: $pid } } }, { updatedAt: { gte: $since } } ] }
+      sort: ["updatedAt:desc"]
+      pagination: { limit: 500 }
+    ) { data { id attributes {
+      createdAt updatedAt valiIshur
+      handoffs(pagination: { limit: 100 }) { phase via at }
+    } } }
+  }`,
+
+  // AW4 — a task opened as a GitHub issue carries the issue's id from then on,
+  // so the S3 webhook finds it instead of mirroring the issue into a twin.
+  actSetExternalId: `mutation ActSetExternalId($id: ID!, $externalId: String) {
+    updateAct(id: $id, data: { externalId: $externalId }) { data { id attributes { externalId } } }
+  }`,
+
+  // The log for the act's own page — read with the member's JWT like getAct.
+  actHandoffs: `query ActHandoffs($id: ID!) {
+    act(id: $id) { data { id attributes {
+      handoffs(pagination: { limit: 100 }) {
+        id phase summary changes links verifySteps remaining via at
+        by { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
+      }
+    } } }
   }`,
 
   // The last messages of an act's thread, to read its reports back.

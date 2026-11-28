@@ -208,7 +208,7 @@
     // 'code' = the rikma's connected repositories (PLAN_CODE_RIKMA) — another
     // way work reaches it from outside, so it sits next to 'api'.
     { id: 'flows', label: 'flows', tabs: ['processes', 'chains', 'api', 'code'] },
-    { id: 'money', label: 'money', tabs: ['sales', 'split', 'stipend'] },
+    { id: 'money', label: 'money', tabs: ['sales', 'split', 'stipend', 'stakes'] },
     // 'open' = the rikma's own open missions/resources looking for partners.
     // It sits after 'wishes' so the group keeps its landing page (and its
     // incoming-wishes badge) unchanged.

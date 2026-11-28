@@ -5,6 +5,7 @@ import { sendToSer } from '../../lib/send/sendToSer.js';
 import { startTimer, stopTimer } from '../../lib/func/timers.js';
 import { fuzzyMissionMatch, sortMissionsByRelevance } from '../../lib/utils/fuzzyMatch.js';
 import { getMcpContext, setMcpContext } from '../../lib/server/mcpContext.js';
+import { memberName } from '../../lib/translation/displayName.js';
 
 // Enhanced schema definitions
 const MissionDetailSchema = z.object({
@@ -110,10 +111,14 @@ export const getMissionDetailsTool = createTool({
           name: task.attributes.shem,
           completed: task.attributes.naasa === true
         })) || [],
-        assignedUsers: missionData.attributes.users?.data?.map(user => ({
-          id: user.id,
-          name: user.attributes.username || user.attributes.email
-        })) || [],
+        // A running mission has one holder (users_permissions_user); there is no
+        // `users` relation, so reading that always answered "nobody holds it".
+        assignedUsers: missionData.attributes.users_permissions_user?.data
+          ? [{
+              id: missionData.attributes.users_permissions_user.data.id,
+              name: memberName(missionData.attributes.users_permissions_user.data, globalContext.lang ?? 'he')
+            }]
+          : [],
         tags: missionData.attributes.tags || []
       };
 

@@ -14,8 +14,15 @@ const {
     resourceDetailGroups,
     projectCardGroups,
     projectDetailGroups,
-    productCardGroups
+    productCardGroups,
+    demandMapGroups
 } = await import('./surfaces.js');
+const {
+    normalizeJoinableRatson,
+    normalizeMaagadim,
+    normalizeOpenMission,
+    normalizeProduct
+} = await import('$lib/server/map/normalizeMapItems.js');
 const {
     normalizeMissionCard,
     normalizeResourceCard,
@@ -361,5 +368,73 @@ describe('activeSources', () => {
     it('returns them in tier order — public and anonymous first', () => {
         const tiers = activeSources(all).map((s) => s.tier);
         expect([...tiers].sort((a, b) => a - b)).toEqual(tiers);
+    });
+});
+
+describe('the discovery map — /demand', () => {
+    const located = { lat: 32.08, lng: 34.78, radius: 5, location_hint: null, location_mode: 'local' };
+
+    it('gives a mission pin exactly the strings the map loader looks up', () => {
+        const item = normalizeOpenMission(NODE as never);
+        const fromWalker = walkerHashes('openMission', NODE, 'demandMap');
+        expect(fromWalker).toEqual(loaderHashes(demandMapGroups({ missions: [item] })));
+        // The name and the rikma badge — both already rows of the directory.
+        const directory = new Set(walkerHashes('openMission', NODE, 'availableMission'));
+        expect(fromWalker).toHaveLength(2);
+        for (const h of fromWalker) expect(directory.has(h)).toBe(true);
+    });
+
+    it('walks a product only when the map would pin it', () => {
+        const base = {
+            name: 'ערכת עזרה ראשונה',
+            origin: 'project',
+            projectcreates: { data: [{ id: '9', attributes: { projectName: 'רקמת הבריאות' } }] }
+        };
+        const unplaced = { id: '3', attributes: base };
+        const placed = { id: '3', attributes: { ...base, location: located } };
+        expect(walkerHashes('matanot', unplaced, 'demandMap')).toEqual([]);
+        expect(walkerHashes('matanot', placed, 'demandMap')).toEqual(
+            loaderHashes(demandMapGroups({ products: [normalizeProduct(placed as never)] }))
+        );
+        expect(walkerHashes('matanot', placed, 'demandMap')).toHaveLength(2);
+    });
+
+    it('walks a joinable wish with a place, and nothing for one the map drops', () => {
+        const wish = { id: '11', attributes: { name: 'הסעה משותפת לגן', lat: 32.1, lng: 34.8, isOnline: false } };
+        const nowhere = { id: '12', attributes: { name: 'משאלה בלי מקום', isOnline: false } };
+        const strings = stringsForNode(sourceByKey('ratson')!, wish, all);
+        expect(strings.map((s) => s.path)).toEqual(['ratson.name']);
+        expect(walkerHashes('ratson', wish, 'demandMap')).toEqual(
+            loaderHashes(demandMapGroups({ wishes: [normalizeJoinableRatson(wish as never)] }))
+        );
+        expect(stringsForNode(sourceByKey('ratson')!, nowhere, all)).toEqual([]);
+    });
+
+    it("walks a pool's name and its open offers' titles", () => {
+        const pool = {
+            id: '21',
+            attributes: {
+                name: 'קנייה משותפת של ירקות',
+                scope: 'global',
+                offers: { data: [{ id: '1', attributes: { title: 'סל ירקות שבועי' } }, { id: '2', attributes: { title: null } }] }
+            }
+        };
+        const [maagadim, offers] = normalizeMaagadim([pool as never]);
+        const strings = stringsForNode(sourceByKey('maagad')!, pool, all);
+        // The untitled offer shows the pool's name — the same row, not a second one.
+        expect(strings.map((s) => s.path).sort()).toEqual(['maagad.name', 'maagadOffer.title']);
+        expect(walkerHashes('maagad', pool, 'demandMap')).toEqual(loaderHashes(demandMapGroups({ maagadim, offers })));
+    });
+});
+
+describe('the heart page — levCards', () => {
+    it("walks a rikma's name and a mission's name, nothing more", () => {
+        const project = { id: '9', attributes: { projectName: 'רקמת הבריאות', publicDescription: '<p>טקסט ארוך</p>' } };
+        expect(stringsForNode(sourceByKey('project')!, project, (s) => s === 'levCards').map((s) => s.path)).toEqual([
+            'project.projectName'
+        ]);
+        expect(stringsForNode(sourceByKey('openMission')!, NODE, (s) => s === 'levCards').map((s) => s.path)).toEqual([
+            'openMission.name'
+        ]);
     });
 });

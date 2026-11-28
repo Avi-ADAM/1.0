@@ -35,6 +35,7 @@ const {
     projectCardGroups,
     projectDetailGroups,
     productCardGroups,
+    demandMapGroups,
     MAX_PENDING
 } = await import('./surfaces.js');
 const { collect } = await import('$lib/translation/collect.js');
@@ -235,5 +236,43 @@ describe('what the client is handed for warming', () => {
         const out = await translateSurface('availableMission', missionCardGroups(CARDS), 'en', fetch);
         expect(out.pending).toEqual([]);
         expect(Object.keys(out.translations!.hits).length).toBe(4);
+    });
+});
+
+describe('demandMapGroups — /demand', () => {
+    const item = (kind: string, title: string, meta: Record<string, unknown> = {}) => ({ id: '1', kind, title, meta });
+
+    it('looks up every title and the rikma badge, and never a personal seller', () => {
+        const strings = collect(
+            demandMapGroups({
+                missions: [item('mission', 'בניית אתר', { projectId: '9', projectName: 'רקמת הבריאות' })],
+                resources: [item('resource', 'מקרן', { projectId: '9', projectName: 'רקמת הבריאות' })],
+                products: [
+                    item('product', 'ערכת עזרה ראשונה', { personal: false, projectId: '9', sellerName: 'רקמת הבריאות' }),
+                    item('product', 'שיעור גיטרה', { personal: true, sellerName: 'ברוך' })
+                ],
+                wishes: [item('wish', 'הסעה משותפת לגן')],
+                maagadim: [item('maagad', 'קנייה משותפת של ירקות')],
+                offers: [item('offer', 'סל ירקות שבועי')]
+            }) as never
+        );
+        const sources = strings.map((s) => s.source);
+        expect(sources).toContain('רקמת הבריאות');
+        expect(sources).not.toContain('ברוך');
+        expect(strings.map((s) => s.path).sort()).toEqual([
+            'maagad.name',
+            'maagadOffer.title',
+            'matanot.name',
+            'matanot.name',
+            'openMashaabim.name',
+            'openMission.name',
+            'project.projectName',
+            'ratson.name'
+        ]);
+    });
+
+    it('survives an empty or missing payload', () => {
+        expect(collect(demandMapGroups(null) as never)).toEqual([]);
+        expect(collect(demandMapGroups({ missions: 'nope' }) as never)).toEqual([]);
     });
 });

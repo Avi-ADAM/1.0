@@ -7,14 +7,16 @@
 
 ## 🔴 קריטי — אבטחה ויציבות
 
-### 1. Token חשוף ב-sendToSer ישן
+### 1. Token חשוף ב-sendToSer ישן — 🟡 חלקי
+**מצב (2026-11-26):** `sendToSer.js` כבר עובר דרך `/api/send` ולא פונה ל-Strapi ישירות, כך שהסיכון הקריטי ירד. עדיין ~175 קבצים משתמשים בו — המיגרציה ל-Action System לא הושלמה.  
 **בעיה:** `sendToSer.js` שולח JWT token מה-client ישירות ל-Strapi  
 **סיכון:** מישהו יכול ליירט token ולהתחזות למשתמש  
 **פתרון:** מיגרציה מלאה ל-Action System (שמחזיק token בשרת בלבד)  
 **עדיפות:** 🔴 קריטי  
 **מאמץ:** גדול (זה כל ה-MIGRATION_TRACKING)
 
-### 2. Email ZOHO credentials בקוד בלבד
+### 2. Email ZOHO credentials בקוד בלבד ✅ הושלם
+**בוצע (2026-11-26):** `src/lib/server/mailer.js` — `zohoPassword()`; בלי `ZOHO` נרשם `CRITICAL` פעם אחת לתהליך ו-`sendMailSafe` מחזיר `{ ok:false, error:'ZOHO not configured' }` בלי לנסות SMTP.  
 **בעיה:** אם `ZOHO` env var לא מוגדר, שליחת mail נפולת ב-silent  
 **פתרון:**
 ```typescript
@@ -26,7 +28,7 @@ if (!process.env.ZOHO) {
 **עדיפות:** 🔴 קריטי  
 **מאמץ:** קטן (שורות ספורות)
 
-### 3. אין Rate Limiting על `/api/action`
+### 3. אין Rate Limiting על `/api/action` — ❌ פתוח
 **בעיה:** `/api/action` אין הגבלת קריאות — DoS פוטנציאלי  
 **פתרון:** הוסף rate limiting ב-SvelteKit hooks:
 ```typescript
@@ -42,7 +44,8 @@ if (event.url.pathname.startsWith('/api/action')) {
 **עדיפות:** 🔴 קריטי  
 **מאמץ:** בינוני (1 יום)
 
-### 4. Socket Server auth חלש
+### 4. Socket Server auth חלש ✅ הושלם
+**בוצע (2026-11-26):** `socket-server/src/auth.ts` — בפרודקשן בלי `JWT_SECRET` (או עם ה-placeholder) כל חיבור נדחה; טוקן בלי user id נדחה גם בפיתוח; הוסר ה-dump של ה-JWT ללוג. בדיקות: `socket-server/src/auth.test.ts`. דורש פריסת socket-server (`deploy-socket.ps1`, שכבר מחייב `JWT_SECRET`).  
 **בעיה:** Socket server מקבל userId ללא אימות חזק  
 **פתרון:** ב-socket auth, אמת JWT במלואו (לא רק שה-userId קיים)  
 **עדיפות:** 🔴 קריטי  
@@ -80,7 +83,8 @@ async executeAction(key, params, context) {
 **עדיפות:** 🟠 גבוה  
 **מאמץ:** בינוני (2-3 ימים)
 
-### 6. Email batch sending חסר
+### 6. Email batch sending חסר ✅ הושלם
+**מצב:** ה-transport ב-`mailer.js` הוא pool יחיד (`maxConnections:1`, `rateLimit:20` לדקה) — הודעות נכנסות לתור ולא נשלחות בבת אחת.  
 **בעיה:** 100 recipients = 100 בקשות SMTP מיידיות → crash/throttle  
 **פתרון:** ראה `SPEC_CUSTOM_EMAIL.md` סעיף 6.2  
 **עדיפות:** 🟠 גבוה  
@@ -103,7 +107,7 @@ await strapi.create('notification-logs', {
 **עדיפות:** 🟠 גבוה  
 **מאמץ:** בינוני (2 ימים)
 
-### 8. actionClient.ts — 815 שורות בקובץ אחד
+### 8. actionClient.ts — 815 שורות בקובץ אחד — ❌ פתוח (גדל ל-1311 שורות)
 **בעיה:** קובץ ענק, קשה לתחזוקה  
 **פתרון:** פרוס ל-modules:
 ```
@@ -124,7 +128,8 @@ lib/client/
 
 ## 🟡 בינוני — נסיון משתמש ותחזוקה
 
-### 9. Error Messages לא ידידותיות
+### 9. Error Messages לא ידידותיות ✅ הושלם
+**מצב:** `src/lib/server/actions/actionErrors.ts` — `actionTranslator(context.lang)` מחזיר הודעות מה-namespace `server` בחמש השפות.  
 **בעיה:** ActionService מחזיר שגיאות טכניות ישירות ל-client  
 **פתרון:** mapper של שגיאות לטקסטים ידידותיים:
 ```typescript
@@ -137,13 +142,14 @@ const errorMessages = {
 **עדיפות:** 🟡 בינוני  
 **מאמץ:** קטן
 
-### 10. weFinnish — TODO לא ממומש
+### 10. weFinnish — TODO לא ממומש ✅ הושלם
+**מצב:** ממומש ב-`addVote.ts` (qid `122addWeFinnishVote`), אין TODO.  
 **בעיה:** vote type `weFinnish` מוגדר אבל לא ממומש (TODO בקוד)  
 **פתרון:** ראה `SPEC_VOTING_SYSTEM.md` סעיף 9  
 **עדיפות:** 🟡 בינוני  
 **מאמץ:** בינוני (3 ימים)
 
-### 11. addVote.ts — 413 שורות, קשה לקרוא
+### 11. addVote.ts — 413 שורות, קשה לקרוא — ❌ פתוח (גדל ל-641 שורות)
 **בעיה:** קוד שפגטי עם switch ענק  
 **פתרון:** ראה `SPEC_VOTING_SYSTEM.md` שלב 2 מיגרציה  
 **עדיפות:** 🟡 בינוני  
@@ -155,7 +161,8 @@ const errorMessages = {
 **עדיפות:** 🟡 בינוני  
 **מאמץ:** קטן (לכל קובץ)
 
-### 13. אין logging מרכזי
+### 13. אין logging מרכזי — 🟡 חלקי
+**מצב:** `src/lib/server/log.js` (JSON לשורה → Axiom) קיים, אבל רק ~3 קבצים משתמשים בו מול ~300 קריאות `console.*` ב-`src/lib/server`.  
 **בעיה:** כל קובץ עושה `console.log` שלו, אין structured logging  
 **פתרון:** הוסף logger אחיד:
 ```typescript
@@ -217,7 +224,8 @@ export const ACTION_REGISTRY = Object.fromEntries(
 **עדיפות:** 🟢 נמוך  
 **מאמץ:** גדול
 
-### 19. MCP Bot — whitelist רק createTask
+### 19. MCP Bot — whitelist רק createTask ✅ הושלם
+**מצב:** הרשימה הקבועה הוחלפה ב-`ActionConfig.access` (`'apiKey'`) דרך שכבת ה-authz הסטטית.  
 **בעיה:** `/api/v1/actions` (MCP endpoint) רק מרשה `createTask`  
 **פתרון:** הרחב whitelist כשיש מחשבה על אבטחה:
 ```typescript
@@ -232,7 +240,8 @@ const MCP_ALLOWED_ACTIONS = [
 **עדיפות:** 🟢 נמוך (תלוי בצורך)  
 **מאמץ:** קטן
 
-### 20. updateProjectDetails — חסר validation
+### 20. updateProjectDetails — חסר validation ✅ כנראה הושלם
+**מצב:** ה-handler מפרק רק שדות בשם מ-params, ושינוי שדות מפתח פותח Decision. נבדק בקריאה שטחית.  
 **בעיה:** `updateProjectDetails` action מקבל כל שדה ללא validation  
 **פתרון:** הוסף whitelist של שדות מותרים לעדכון  
 **עדיפות:** 🟢 נמוך  
@@ -242,21 +251,27 @@ const MCP_ALLOWED_ACTIONS = [
 
 ## סיכום עדיפויות
 
-| # | שיפור | עדיפות | מאמץ |
-|---|-------|---------|------|
-| 1 | Token security (מיגרציה) | 🔴 קריטי | גדול |
-| 2 | Email credentials validation | 🔴 קריטי | קטן |
-| 3 | Rate limiting על /api/action | 🔴 קריטי | בינוני |
-| 4 | Socket auth חיזוק | 🔴 קריטי | בינוני |
-| 5 | Action caching | 🟠 גבוה | בינוני |
-| 6 | Email batch sending | 🟠 גבוה | קטן |
-| 7 | Notification error logging | 🟠 גבוה | בינוני |
-| 8 | פיצול actionClient.ts | 🟠 גבוה | בינוני |
-| 9 | Error messages UX | 🟡 בינוני | קטן |
-| 10 | weFinnish ממוש | 🟡 בינוני | בינוני |
-| 11 | Refactor addVote.ts | 🟡 בינוני | בינוני |
-| 12 | המרה ל-TypeScript | 🟡 בינוני | קטן |
-| 13 | Structured logging | 🟡 בינוני | בינוני |
-| 14 | Membership cache | 🟡 בינוני | קטן |
-| 17 | Auto-discovery registry | 🟢 נמוך | קטן |
-| 19 | MCP whitelist הרחבה | 🟢 נמוך | קטן |
+> עודכן 2026-11-26 מול הקוד.
+
+| # | שיפור | עדיפות | מאמץ | מצב |
+|---|-------|---------|------|-----|
+| 1 | Token security (מיגרציה) | 🔴 קריטי | גדול | 🟡 חלקי |
+| 2 | Email credentials validation | 🔴 קריטי | קטן | ✅ |
+| 3 | Rate limiting על /api/action | 🔴 קריטי | בינוני | ❌ |
+| 4 | Socket auth חיזוק | 🔴 קריטי | בינוני | ✅ (ממתין לפריסה) |
+| 5 | Action caching | 🟠 גבוה | בינוני | ❌ |
+| 6 | Email batch sending | 🟠 גבוה | קטן | ✅ |
+| 7 | Notification error logging | 🟠 גבוה | בינוני | ❌ |
+| 8 | פיצול actionClient.ts | 🟠 גבוה | בינוני | ❌ |
+| 9 | Error messages UX | 🟡 בינוני | קטן | ✅ |
+| 10 | weFinnish ממוש | 🟡 בינוני | בינוני | ✅ |
+| 11 | Refactor addVote.ts | 🟡 בינוני | בינוני | ❌ |
+| 12 | המרה ל-TypeScript | 🟡 בינוני | קטן | ❌ |
+| 13 | Structured logging | 🟡 בינוני | בינוני | 🟡 חלקי |
+| 14 | Membership cache | 🟡 בינוני | קטן | ❌ |
+| 15 | ADMINMONTHER לשרת | 🟢 נמוך | קטן | ✅ |
+| 16 | Socket health monitoring | 🟢 נמוך | קטן | ❌ |
+| 17 | Auto-discovery registry | 🟢 נמוך | קטן | ❌ |
+| 18 | Optimistic rollback | 🟢 נמוך | גדול | ❌ |
+| 19 | MCP whitelist הרחבה | 🟢 נמוך | קטן | ✅ |
+| 20 | updateProjectDetails validation | 🟢 נמוך | קטן | ✅ |

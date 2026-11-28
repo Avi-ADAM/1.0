@@ -8,12 +8,20 @@ import { nameFieldsOf } from '$lib/translation/displayName.js';
  * the funder and debit the recipient (PLAN_STIPEND §5 — only `confirmed` rows
  * ever reach here, the qid filters them). `splitPreview` and the split page
  * both read it, so the share a partner sees is the share the split will use.
+ *
+ * A resource can belong to a partner rikma instead of a person
+ * (`owner_project`, docs/inprogress/PLAN_RIKMA_AS_PARTNER.md §1.2). Its value is then
+ * credited to that rikma's row in `partnerRows` — never also to the member who
+ * happens to be recorded on it.
  */
 
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 
 export type ShareUser = { id: string | number; attributes: { username: string } };
-export type ShareContribution = { attributes: { total?: number | null; users_permissions_user?: Rel } };
+export type ShareContribution = {
+  attributes: { total?: number | null; users_permissions_user?: Rel; owner_project?: Rel };
+};
+export type SharePartner = { id: string | number; attributes: { projectName?: string | null } };
 export type ShareStipend = {
   attributes?: { funder?: Rel; recipient?: Rel; equityCredit?: number | string | null; equityDebit?: number | string | null };
 };
@@ -27,15 +35,27 @@ export type MemberShare = {
   p: number;
 };
 
+export type PartnerShare = {
+  pid: string | number;
+  projectName: string;
+  /** The value this partner rikma brought, in the host's currency. */
+  total: number;
+  /** Percent of the host's value. */
+  p: number;
+};
+
 export type MemberSharesResult = {
   /** The rikma's whole value — every contribution, members' or not. */
   net: number;
   /** One row per current member, in the order of `users`. */
   rows: MemberShare[];
+  /** One row per partner rikma passed in `partners`, in that order. */
+  partnerRows: PartnerShare[];
   /**
    * Value whose owner is not a current member (someone who left, a stipend
-   * funder from outside). It still counts in `net`, so the members' shares sum
-   * to less than 100% by exactly this much.
+   * funder from outside, a partner rikma not passed in `partners`). It still
+   * counts in `net`, so members' and partners' shares sum to less than 100% by
+   * exactly this much.
    */
   others: number;
 };
@@ -47,15 +67,23 @@ export function memberShares(input: {
   fmiData?: readonly ShareContribution[];
   rikmashes?: readonly ShareContribution[];
   stipendPayments?: readonly ShareStipend[];
+  /** Rikmas holding a stake in this one (active or ended — an ended stake keeps its value). */
+  partners?: readonly SharePartner[];
 }): MemberSharesResult {
-  const { users, fmiData = [], rikmashes = [], stipendPayments = [] } = input;
+  const { users, fmiData = [], rikmashes = [], stipendPayments = [], partners = [] } = input;
 
   const dictid: Record<string, number> = {};
+  const byProject: Record<string, number> = {};
+  for (const r of rikmashes) {
+    const owner = idOf(r.attributes.owner_project);
+    if (owner != null) byProject[String(owner)] = (byProject[String(owner)] ?? 0) + (r.attributes.total ?? 0);
+  }
   for (const u of users) {
     for (const f of fmiData) {
       if (idOf(f.attributes.users_permissions_user) === u.id) dictid[u.id] = (dictid[u.id] ?? 0) + (f.attributes.total ?? 0);
     }
     for (const r of rikmashes) {
+      if (idOf(r.attributes.owner_project) != null) continue;
       if (idOf(r.attributes.users_permissions_user) === u.id) dictid[u.id] = (dictid[u.id] ?? 0) + (r.attributes.total ?? 0);
     }
   }
@@ -82,8 +110,14 @@ export function memberShares(input: {
     const p = net > 0 ? (100 * total) / net : 0;
     return { uid: u.id, ...nameFieldsOf(u.attributes), username: u.attributes.username, total, p };
   });
+  const partnerRows = partners.map((pr) => {
+    const total = byProject[String(pr.id)] || 0;
+    const p = net > 0 ? (100 * total) / net : 0;
+    return { pid: pr.id, projectName: pr.attributes.projectName ?? '', total, p };
+  });
   const membersTotal = rows.reduce((t, r) => t + r.total, 0);
-  const others = net > 0 ? Math.max(0, net - membersTotal) : 0;
+  const partnersTotal = partnerRows.reduce((t, r) => t + r.total, 0);
+  const others = net > 0 ? Math.max(0, net - membersTotal - partnersTotal) : 0;
 
-  return { net, rows, others };
+  return { net, rows, partnerRows, others };
 }

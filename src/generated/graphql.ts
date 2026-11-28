@@ -29,6 +29,7 @@ export type Act = {
   externalId?: Maybe<Scalars['String']['output']>;
   forums?: Maybe<ForumRelationResponseCollection>;
   fulfillment_step?: Maybe<FulfillmentStepEntityResponse>;
+  handoffs?: Maybe<Array<Maybe<ComponentProjectsHandoff>>>;
   hashivut?: Maybe<Enum_Act_Hashivut>;
   isAssigned?: Maybe<Scalars['Boolean']['output']>;
   link?: Maybe<Scalars['String']['output']>;
@@ -64,6 +65,13 @@ export type ActForumsArgs = {
   filters?: InputMaybe<ForumFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ActHandoffsArgs = {
+  filters?: InputMaybe<ComponentProjectsHandoffFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
@@ -160,6 +168,7 @@ export type ActFiltersInput = {
   externalId?: InputMaybe<StringFilterInput>;
   forums?: InputMaybe<ForumFiltersInput>;
   fulfillment_step?: InputMaybe<FulfillmentStepFiltersInput>;
+  handoffs?: InputMaybe<ComponentProjectsHandoffFiltersInput>;
   hashivut?: InputMaybe<StringFilterInput>;
   id?: InputMaybe<IdFilterInput>;
   isAssigned?: InputMaybe<BooleanFilterInput>;
@@ -200,6 +209,7 @@ export type ActInput = {
   externalId?: InputMaybe<Scalars['String']['input']>;
   forums?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   fulfillment_step?: InputMaybe<Scalars['ID']['input']>;
+  handoffs?: InputMaybe<Array<InputMaybe<ComponentProjectsHandoffInput>>>;
   hashivut?: InputMaybe<Enum_Act_Hashivut>;
   isAssigned?: InputMaybe<Scalars['Boolean']['input']>;
   link?: InputMaybe<Scalars['String']['input']>;
@@ -570,6 +580,7 @@ export type AskRelationResponseCollection = {
 export type Askm = {
   __typename?: 'Askm';
   archived: Scalars['Boolean']['output'];
+  as_project?: Maybe<ProjectEntityResponse>;
   chat?: Maybe<Array<Maybe<ComponentProjectsVots>>>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   forum?: Maybe<ForumEntityResponse>;
@@ -637,6 +648,7 @@ export type AskmEntityResponseCollection = {
 export type AskmFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<AskmFiltersInput>>>;
   archived?: InputMaybe<BooleanFilterInput>;
+  as_project?: InputMaybe<ProjectFiltersInput>;
   chat?: InputMaybe<ComponentProjectsVotsFiltersInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   forum?: InputMaybe<ForumFiltersInput>;
@@ -660,6 +672,7 @@ export type AskmFiltersInput = {
 
 export type AskmInput = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  as_project?: InputMaybe<Scalars['ID']['input']>;
   chat?: InputMaybe<Array<InputMaybe<ComponentProjectsVotsInput>>>;
   forum?: InputMaybe<Scalars['ID']['input']>;
   isSelfProposal?: InputMaybe<Scalars['Boolean']['input']>;
@@ -2173,6 +2186,51 @@ export type ComponentProjectsDeliveriesInput = {
   sheirut_fulfillment?: InputMaybe<Scalars['ID']['input']>;
 };
 
+export type ComponentProjectsHandoff = {
+  __typename?: 'ComponentProjectsHandoff';
+  at?: Maybe<Scalars['DateTime']['output']>;
+  by?: Maybe<UsersPermissionsUserEntityResponse>;
+  changes?: Maybe<Scalars['JSON']['output']>;
+  id: Scalars['ID']['output'];
+  links?: Maybe<Scalars['JSON']['output']>;
+  messageId?: Maybe<Scalars['String']['output']>;
+  phase?: Maybe<Enum_Componentprojectshandoff_Phase>;
+  remaining?: Maybe<Scalars['JSON']['output']>;
+  summary?: Maybe<Scalars['String']['output']>;
+  verifySteps?: Maybe<Scalars['JSON']['output']>;
+  via?: Maybe<Enum_Componentprojectshandoff_Via>;
+};
+
+export type ComponentProjectsHandoffFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentProjectsHandoffFiltersInput>>>;
+  at?: InputMaybe<DateTimeFilterInput>;
+  by?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  changes?: InputMaybe<JsonFilterInput>;
+  links?: InputMaybe<JsonFilterInput>;
+  messageId?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentProjectsHandoffFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentProjectsHandoffFiltersInput>>>;
+  phase?: InputMaybe<StringFilterInput>;
+  remaining?: InputMaybe<JsonFilterInput>;
+  summary?: InputMaybe<StringFilterInput>;
+  verifySteps?: InputMaybe<JsonFilterInput>;
+  via?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentProjectsHandoffInput = {
+  at?: InputMaybe<Scalars['DateTime']['input']>;
+  by?: InputMaybe<Scalars['ID']['input']>;
+  changes?: InputMaybe<Scalars['JSON']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  links?: InputMaybe<Scalars['JSON']['input']>;
+  messageId?: InputMaybe<Scalars['String']['input']>;
+  phase?: InputMaybe<Enum_Componentprojectshandoff_Phase>;
+  remaining?: InputMaybe<Scalars['JSON']['input']>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  verifySteps?: InputMaybe<Scalars['JSON']['input']>;
+  via?: InputMaybe<Enum_Componentprojectshandoff_Via>;
+};
+
 export type ComponentProjectsHervachti = {
   __typename?: 'ComponentProjectsHervachti';
   amount?: Maybe<Scalars['Float']['output']>;
@@ -2423,6 +2481,7 @@ export type ComponentProjectsVots = {
   ide?: Maybe<Scalars['Int']['output']>;
   order?: Maybe<Scalars['Int']['output']>;
   users_permissions_user?: Maybe<UsersPermissionsUserEntityResponse>;
+  via_project?: Maybe<ProjectEntityResponse>;
   what?: Maybe<Scalars['Boolean']['output']>;
   why?: Maybe<Scalars['String']['output']>;
   zman?: Maybe<Scalars['DateTime']['output']>;
@@ -2435,6 +2494,7 @@ export type ComponentProjectsVotsFiltersInput = {
   or?: InputMaybe<Array<InputMaybe<ComponentProjectsVotsFiltersInput>>>;
   order?: InputMaybe<IntFilterInput>;
   users_permissions_user?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  via_project?: InputMaybe<ProjectFiltersInput>;
   what?: InputMaybe<BooleanFilterInput>;
   why?: InputMaybe<StringFilterInput>;
   zman?: InputMaybe<DateTimeFilterInput>;
@@ -2445,6 +2505,7 @@ export type ComponentProjectsVotsInput = {
   ide?: InputMaybe<Scalars['Int']['input']>;
   order?: InputMaybe<Scalars['Int']['input']>;
   users_permissions_user?: InputMaybe<Scalars['ID']['input']>;
+  via_project?: InputMaybe<Scalars['ID']['input']>;
   what?: InputMaybe<Scalars['Boolean']['input']>;
   why?: InputMaybe<Scalars['String']['input']>;
   zman?: InputMaybe<Scalars['DateTime']['input']>;
@@ -2963,6 +3024,7 @@ export type Decision = {
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
   receiptDeal?: Maybe<SheirutEntityResponse>;
   rikma_event?: Maybe<RikmaEventEntityResponse>;
+  rikma_stake?: Maybe<RikmaStakeEntityResponse>;
   sale?: Maybe<SaleEntityResponse>;
   stipFunder?: Maybe<UsersPermissionsUserEntityResponse>;
   stipRecipient?: Maybe<UsersPermissionsUserEntityResponse>;
@@ -3146,6 +3208,7 @@ export type DecisionFiltersInput = {
   publishedAt?: InputMaybe<DateTimeFilterInput>;
   receiptDeal?: InputMaybe<SheirutFiltersInput>;
   rikma_event?: InputMaybe<RikmaEventFiltersInput>;
+  rikma_stake?: InputMaybe<RikmaStakeFiltersInput>;
   sale?: InputMaybe<SaleFiltersInput>;
   stipFunder?: InputMaybe<UsersPermissionsUserFiltersInput>;
   stipRecipient?: InputMaybe<UsersPermissionsUserFiltersInput>;
@@ -3219,6 +3282,7 @@ export type DecisionInput = {
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
   receiptDeal?: InputMaybe<Scalars['ID']['input']>;
   rikma_event?: InputMaybe<Scalars['ID']['input']>;
+  rikma_stake?: InputMaybe<Scalars['ID']['input']>;
   sale?: InputMaybe<Scalars['ID']['input']>;
   stipFunder?: InputMaybe<Scalars['ID']['input']>;
   stipRecipient?: InputMaybe<Scalars['ID']['input']>;
@@ -3603,6 +3667,19 @@ export enum Enum_Componentprojectsatcostentry_Status {
   Reported = 'reported'
 }
 
+export enum Enum_Componentprojectshandoff_Phase {
+  Blocked = 'blocked',
+  Done = 'done',
+  Plan = 'plan',
+  Progress = 'progress',
+  Return = 'return'
+}
+
+export enum Enum_Componentprojectshandoff_Via {
+  Agent = 'agent',
+  Site = 'site'
+}
+
 export enum Enum_Componentprojectsnegom_Kindof {
   Monthly = 'monthly',
   PerUnit = 'perUnit',
@@ -3644,6 +3721,7 @@ export enum Enum_Decision_Kind {
   PromoPolicy = 'promoPolicy',
   Promotion = 'promotion',
   Pubdes = 'pubdes',
+  RikmaStake = 'rikmaStake',
   SaleClaim = 'saleClaim',
   ShiftSwap = 'shiftSwap',
   StipendPledge = 'stipendPledge',
@@ -4530,6 +4608,12 @@ export enum Enum_Rikmash_Kindof {
   Rent = 'rent',
   Total = 'total',
   Yearly = 'yearly'
+}
+
+export enum Enum_Rikmastake_Status {
+  Active = 'active',
+  Ended = 'ended',
+  Proposed = 'proposed'
 }
 
 export enum Enum_Rosterperiod_State {
@@ -5762,7 +5846,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Order | OrderLine | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Order | OrderLine | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -7545,6 +7629,7 @@ export type Mashabetahalich = {
   mashaabim?: Maybe<MashaabimEntityResponse>;
   matanot_recipe_resources?: Maybe<MatanotRecipeResourceRelationResponseCollection>;
   name?: Maybe<Scalars['String']['output']>;
+  owner_project?: Maybe<ProjectEntityResponse>;
   partofs?: Maybe<PartofRelationResponseCollection>;
   perhour?: Maybe<Scalars['Float']['output']>;
   pmash?: Maybe<PmashEntityResponse>;
@@ -7663,6 +7748,7 @@ export type MashabetahalichFiltersInput = {
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<MashabetahalichFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<MashabetahalichFiltersInput>>>;
+  owner_project?: InputMaybe<ProjectFiltersInput>;
   partofs?: InputMaybe<PartofFiltersInput>;
   perhour?: InputMaybe<FloatFilterInput>;
   pmash?: InputMaybe<PmashFiltersInput>;
@@ -7713,6 +7799,7 @@ export type MashabetahalichInput = {
   mashaabim?: InputMaybe<Scalars['ID']['input']>;
   matanot_recipe_resources?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   name?: InputMaybe<Scalars['String']['input']>;
+  owner_project?: InputMaybe<Scalars['ID']['input']>;
   partofs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   perhour?: InputMaybe<Scalars['Float']['input']>;
   pmash?: InputMaybe<Scalars['ID']['input']>;
@@ -9637,6 +9724,7 @@ export type Mutation = {
   createRichtext?: Maybe<RichtextEntityResponse>;
   createRichtextLocalization?: Maybe<RichtextEntityResponse>;
   createRikmaEvent?: Maybe<RikmaEventEntityResponse>;
+  createRikmaStake?: Maybe<RikmaStakeEntityResponse>;
   createRikmash?: Maybe<RikmashEntityResponse>;
   createRosterPeriod?: Maybe<RosterPeriodEntityResponse>;
   createSale?: Maybe<SaleEntityResponse>;
@@ -9783,6 +9871,7 @@ export type Mutation = {
   deleteResourceBooking?: Maybe<ResourceBookingEntityResponse>;
   deleteRichtext?: Maybe<RichtextEntityResponse>;
   deleteRikmaEvent?: Maybe<RikmaEventEntityResponse>;
+  deleteRikmaStake?: Maybe<RikmaStakeEntityResponse>;
   deleteRikmash?: Maybe<RikmashEntityResponse>;
   deleteRosterPeriod?: Maybe<RosterPeriodEntityResponse>;
   deleteSale?: Maybe<SaleEntityResponse>;
@@ -9930,6 +10019,7 @@ export type Mutation = {
   updateResourceBooking?: Maybe<ResourceBookingEntityResponse>;
   updateRichtext?: Maybe<RichtextEntityResponse>;
   updateRikmaEvent?: Maybe<RikmaEventEntityResponse>;
+  updateRikmaStake?: Maybe<RikmaStakeEntityResponse>;
   updateRikmash?: Maybe<RikmashEntityResponse>;
   updateRosterPeriod?: Maybe<RosterPeriodEntityResponse>;
   updateSale?: Maybe<SaleEntityResponse>;
@@ -10601,6 +10691,11 @@ export type MutationCreateRichtextLocalizationArgs = {
 
 export type MutationCreateRikmaEventArgs = {
   data: RikmaEventInput;
+};
+
+
+export type MutationCreateRikmaStakeArgs = {
+  data: RikmaStakeInput;
 };
 
 
@@ -11376,6 +11471,11 @@ export type MutationDeleteRichtextArgs = {
 
 
 export type MutationDeleteRikmaEventArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteRikmaStakeArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -12209,6 +12309,12 @@ export type MutationUpdateRichtextArgs = {
 
 export type MutationUpdateRikmaEventArgs = {
   data: RikmaEventInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateRikmaStakeArgs = {
+  data: RikmaStakeInput;
   id: Scalars['ID']['input'];
 };
 
@@ -14928,6 +15034,7 @@ export type PledgeRelationResponseCollection = {
 export type Pmash = {
   __typename?: 'Pmash';
   archived: Scalars['Boolean']['output'];
+  as_project?: Maybe<ProjectEntityResponse>;
   askm?: Maybe<AskmEntityResponse>;
   backfill?: Maybe<Scalars['JSON']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
@@ -15059,6 +15166,7 @@ export type PmashEntityResponseCollection = {
 export type PmashFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<PmashFiltersInput>>>;
   archived?: InputMaybe<BooleanFilterInput>;
+  as_project?: InputMaybe<ProjectFiltersInput>;
   askm?: InputMaybe<AskmFiltersInput>;
   backfill?: InputMaybe<JsonFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
@@ -15107,6 +15215,7 @@ export type PmashFiltersInput = {
 
 export type PmashInput = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  as_project?: InputMaybe<Scalars['ID']['input']>;
   askm?: InputMaybe<Scalars['ID']['input']>;
   backfill?: InputMaybe<Scalars['JSON']['input']>;
   cycleSize?: InputMaybe<Scalars['Int']['input']>;
@@ -15532,6 +15641,7 @@ export type Project = {
   addHoursManualy?: Maybe<Scalars['Boolean']['output']>;
   api_keys?: Maybe<ApiKeyRelationResponseCollection>;
   askms?: Maybe<AskmRelationResponseCollection>;
+  askms_as?: Maybe<AskmRelationResponseCollection>;
   asks?: Maybe<AskRelationResponseCollection>;
   askwants?: Maybe<AskwantRelationResponseCollection>;
   assistant_sessions?: Maybe<AssistantSessionRelationResponseCollection>;
@@ -15577,6 +15687,7 @@ export type Project = {
   machshirs?: Maybe<MachshirRelationResponseCollection>;
   mashaabims?: Maybe<MashaabimRelationResponseCollection>;
   mashabetahaliches?: Maybe<MashabetahalichRelationResponseCollection>;
+  mashabetahaliches_owned?: Maybe<MashabetahalichRelationResponseCollection>;
   matanotofs?: Maybe<MatanotRelationResponseCollection>;
   mesimabetahaliches?: Maybe<MesimabetahalichRelationResponseCollection>;
   missions?: Maybe<MissionRelationResponseCollection>;
@@ -15590,6 +15701,7 @@ export type Project = {
   pics?: Maybe<UploadFileRelationResponseCollection>;
   pledges?: Maybe<PledgeRelationResponseCollection>;
   pmashes?: Maybe<PmashRelationResponseCollection>;
+  pmashes_as?: Maybe<PmashRelationResponseCollection>;
   profilePic?: Maybe<UploadFileEntityResponse>;
   projectName: Scalars['String']['output'];
   project_plan_boards?: Maybe<ProjectPlanBoardRelationResponseCollection>;
@@ -15604,6 +15716,7 @@ export type Project = {
   restime?: Maybe<Enum_Project_Restime>;
   rikma_events?: Maybe<RikmaEventRelationResponseCollection>;
   rikmashes?: Maybe<RikmashRelationResponseCollection>;
+  rikmashes_owned?: Maybe<RikmashRelationResponseCollection>;
   sales?: Maybe<SaleRelationResponseCollection>;
   sales_source?: Maybe<SaleRelationResponseCollection>;
   sheirutpends?: Maybe<SheirutpendRelationResponseCollection>;
@@ -15619,6 +15732,8 @@ export type Project = {
   space_docs?: Maybe<SpaceDocRelationResponseCollection>;
   spirit?: Maybe<Enum_Project_Spirit>;
   sps?: Maybe<SpRelationResponseCollection>;
+  stakes_held?: Maybe<RikmaStakeRelationResponseCollection>;
+  stakes_hosted?: Maybe<RikmaStakeRelationResponseCollection>;
   stipendDefaultCostShare?: Maybe<Scalars['Float']['output']>;
   stipendDefaultRate?: Maybe<Scalars['Float']['output']>;
   stipendPolicy?: Maybe<Enum_Project_Stipendpolicy>;
@@ -15665,6 +15780,14 @@ export type ProjectApi_KeysArgs = {
 
 
 export type ProjectAskmsArgs = {
+  filters?: InputMaybe<AskmFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProjectAskms_AsArgs = {
   filters?: InputMaybe<AskmFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
@@ -15829,6 +15952,14 @@ export type ProjectMashabetahalichesArgs = {
 };
 
 
+export type ProjectMashabetahaliches_OwnedArgs = {
+  filters?: InputMaybe<MashabetahalichFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
 export type ProjectMatanotofsArgs = {
   filters?: InputMaybe<MatanotFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
@@ -15900,6 +16031,14 @@ export type ProjectPmashesArgs = {
 };
 
 
+export type ProjectPmashes_AsArgs = {
+  filters?: InputMaybe<PmashFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
 export type ProjectProject_Plan_BoardsArgs = {
   filters?: InputMaybe<ProjectPlanBoardFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
@@ -15953,6 +16092,14 @@ export type ProjectRikma_EventsArgs = {
 
 
 export type ProjectRikmashesArgs = {
+  filters?: InputMaybe<RikmashFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProjectRikmashes_OwnedArgs = {
   filters?: InputMaybe<RikmashFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
@@ -16021,6 +16168,22 @@ export type ProjectSpace_DocsArgs = {
 
 export type ProjectSpsArgs = {
   filters?: InputMaybe<SpFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProjectStakes_HeldArgs = {
+  filters?: InputMaybe<RikmaStakeFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProjectStakes_HostedArgs = {
+  filters?: InputMaybe<RikmaStakeFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -16142,6 +16305,7 @@ export type ProjectFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<ProjectFiltersInput>>>;
   api_keys?: InputMaybe<ApiKeyFiltersInput>;
   askms?: InputMaybe<AskmFiltersInput>;
+  askms_as?: InputMaybe<AskmFiltersInput>;
   asks?: InputMaybe<AskFiltersInput>;
   askwants?: InputMaybe<AskwantFiltersInput>;
   assistant_sessions?: InputMaybe<AssistantSessionFiltersInput>;
@@ -16188,6 +16352,7 @@ export type ProjectFiltersInput = {
   machshirs?: InputMaybe<MachshirFiltersInput>;
   mashaabims?: InputMaybe<MashaabimFiltersInput>;
   mashabetahaliches?: InputMaybe<MashabetahalichFiltersInput>;
+  mashabetahaliches_owned?: InputMaybe<MashabetahalichFiltersInput>;
   matanotofs?: InputMaybe<MatanotFiltersInput>;
   mesimabetahaliches?: InputMaybe<MesimabetahalichFiltersInput>;
   missions?: InputMaybe<MissionFiltersInput>;
@@ -16202,6 +16367,7 @@ export type ProjectFiltersInput = {
   pendms?: InputMaybe<PendmFiltersInput>;
   pledges?: InputMaybe<PledgeFiltersInput>;
   pmashes?: InputMaybe<PmashFiltersInput>;
+  pmashes_as?: InputMaybe<PmashFiltersInput>;
   projectName?: InputMaybe<StringFilterInput>;
   project_plan_boards?: InputMaybe<ProjectPlanBoardFiltersInput>;
   project_repos?: InputMaybe<ProjectRepoFiltersInput>;
@@ -16215,6 +16381,7 @@ export type ProjectFiltersInput = {
   restime?: InputMaybe<StringFilterInput>;
   rikma_events?: InputMaybe<RikmaEventFiltersInput>;
   rikmashes?: InputMaybe<RikmashFiltersInput>;
+  rikmashes_owned?: InputMaybe<RikmashFiltersInput>;
   sales?: InputMaybe<SaleFiltersInput>;
   sales_source?: InputMaybe<SaleFiltersInput>;
   sheirutpends?: InputMaybe<SheirutpendFiltersInput>;
@@ -16230,6 +16397,8 @@ export type ProjectFiltersInput = {
   space_docs?: InputMaybe<SpaceDocFiltersInput>;
   spirit?: InputMaybe<StringFilterInput>;
   sps?: InputMaybe<SpFiltersInput>;
+  stakes_held?: InputMaybe<RikmaStakeFiltersInput>;
+  stakes_hosted?: InputMaybe<RikmaStakeFiltersInput>;
   stipendDefaultCostShare?: InputMaybe<FloatFilterInput>;
   stipendDefaultRate?: InputMaybe<FloatFilterInput>;
   stipendPolicy?: InputMaybe<StringFilterInput>;
@@ -16264,6 +16433,7 @@ export type ProjectInput = {
   addHoursManualy?: InputMaybe<Scalars['Boolean']['input']>;
   api_keys?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   askms?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  askms_as?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   asks?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   askwants?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   assistant_sessions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -16306,6 +16476,7 @@ export type ProjectInput = {
   machshirs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   mashaabims?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   mashabetahaliches?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  mashabetahaliches_owned?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   matanotofs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   mesimabetahaliches?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   missions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -16319,6 +16490,7 @@ export type ProjectInput = {
   pics?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   pledges?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   pmashes?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  pmashes_as?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   profilePic?: InputMaybe<Scalars['ID']['input']>;
   projectName?: InputMaybe<Scalars['String']['input']>;
   project_plan_boards?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -16333,6 +16505,7 @@ export type ProjectInput = {
   restime?: InputMaybe<Enum_Project_Restime>;
   rikma_events?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   rikmashes?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  rikmashes_owned?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   sales?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   sales_source?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   sheirutpends?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -16348,6 +16521,8 @@ export type ProjectInput = {
   space_docs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   spirit?: InputMaybe<Enum_Project_Spirit>;
   sps?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  stakes_held?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  stakes_hosted?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   stipendDefaultCostShare?: InputMaybe<Scalars['Float']['input']>;
   stipendDefaultRate?: InputMaybe<Scalars['Float']['input']>;
   stipendPolicy?: InputMaybe<Enum_Project_Stipendpolicy>;
@@ -17015,6 +17190,8 @@ export type Query = {
   richtexts?: Maybe<RichtextEntityResponseCollection>;
   rikmaEvent?: Maybe<RikmaEventEntityResponse>;
   rikmaEvents?: Maybe<RikmaEventEntityResponseCollection>;
+  rikmaStake?: Maybe<RikmaStakeEntityResponse>;
+  rikmaStakes?: Maybe<RikmaStakeEntityResponseCollection>;
   rikmash?: Maybe<RikmashEntityResponse>;
   rikmashes?: Maybe<RikmashEntityResponseCollection>;
   rosterPeriod?: Maybe<RosterPeriodEntityResponse>;
@@ -18296,6 +18473,19 @@ export type QueryRikmaEventArgs = {
 export type QueryRikmaEventsArgs = {
   filters?: InputMaybe<RikmaEventFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryRikmaStakeArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryRikmaStakesArgs = {
+  filters?: InputMaybe<RikmaStakeFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
@@ -19891,6 +20081,67 @@ export type RikmaEventRelationResponseCollection = {
   data: Array<RikmaEventEntity>;
 };
 
+export type RikmaStake = {
+  __typename?: 'RikmaStake';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  decision?: Maybe<DecisionEntityResponse>;
+  endedAt?: Maybe<Scalars['DateTime']['output']>;
+  host?: Maybe<ProjectEntityResponse>;
+  partner?: Maybe<ProjectEntityResponse>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  startedAt?: Maybe<Scalars['DateTime']['output']>;
+  status?: Maybe<Enum_Rikmastake_Status>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type RikmaStakeEntity = {
+  __typename?: 'RikmaStakeEntity';
+  attributes?: Maybe<RikmaStake>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type RikmaStakeEntityResponse = {
+  __typename?: 'RikmaStakeEntityResponse';
+  data?: Maybe<RikmaStakeEntity>;
+};
+
+export type RikmaStakeEntityResponseCollection = {
+  __typename?: 'RikmaStakeEntityResponseCollection';
+  data: Array<RikmaStakeEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type RikmaStakeFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<RikmaStakeFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  decision?: InputMaybe<DecisionFiltersInput>;
+  endedAt?: InputMaybe<DateTimeFilterInput>;
+  host?: InputMaybe<ProjectFiltersInput>;
+  id?: InputMaybe<IdFilterInput>;
+  not?: InputMaybe<RikmaStakeFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<RikmaStakeFiltersInput>>>;
+  partner?: InputMaybe<ProjectFiltersInput>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
+  startedAt?: InputMaybe<DateTimeFilterInput>;
+  status?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type RikmaStakeInput = {
+  decision?: InputMaybe<Scalars['ID']['input']>;
+  endedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  host?: InputMaybe<Scalars['ID']['input']>;
+  partner?: InputMaybe<Scalars['ID']['input']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  startedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  status?: InputMaybe<Enum_Rikmastake_Status>;
+};
+
+export type RikmaStakeRelationResponseCollection = {
+  __typename?: 'RikmaStakeRelationResponseCollection';
+  data: Array<RikmaStakeEntity>;
+};
+
 export type Rikmash = {
   __typename?: 'Rikmash';
   agprice?: Maybe<Scalars['Float']['output']>;
@@ -19908,6 +20159,7 @@ export type Rikmash = {
   mashabetahalich?: Maybe<MashabetahalichEntityResponse>;
   name?: Maybe<Scalars['String']['output']>;
   open_mashaabim?: Maybe<OpenMashaabimEntityResponse>;
+  owner_project?: Maybe<ProjectEntityResponse>;
   price?: Maybe<Scalars['Float']['output']>;
   project?: Maybe<ProjectEntityResponse>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -19982,6 +20234,7 @@ export type RikmashFiltersInput = {
   not?: InputMaybe<RikmashFiltersInput>;
   open_mashaabim?: InputMaybe<OpenMashaabimFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<RikmashFiltersInput>>>;
+  owner_project?: InputMaybe<ProjectFiltersInput>;
   price?: InputMaybe<FloatFilterInput>;
   project?: InputMaybe<ProjectFiltersInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
@@ -20011,6 +20264,7 @@ export type RikmashInput = {
   mashabetahalich?: InputMaybe<Scalars['ID']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   open_mashaabim?: InputMaybe<Scalars['ID']['input']>;
+  owner_project?: InputMaybe<Scalars['ID']['input']>;
   price?: InputMaybe<Scalars['Float']['input']>;
   project?: InputMaybe<Scalars['ID']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
@@ -20149,6 +20403,7 @@ export type Sale = {
   isDonation?: Maybe<Scalars['Boolean']['output']>;
   isMonterActive?: Maybe<Scalars['Boolean']['output']>;
   isSiteShareIncome?: Maybe<Scalars['Boolean']['output']>;
+  isStakeIncome?: Maybe<Scalars['Boolean']['output']>;
   listPrice?: Maybe<Scalars['Float']['output']>;
   matanot?: Maybe<MatanotEntityResponse>;
   monters?: Maybe<MonterRelationResponseCollection>;
@@ -20244,6 +20499,7 @@ export type SaleFiltersInput = {
   isDonation?: InputMaybe<BooleanFilterInput>;
   isMonterActive?: InputMaybe<BooleanFilterInput>;
   isSiteShareIncome?: InputMaybe<BooleanFilterInput>;
+  isStakeIncome?: InputMaybe<BooleanFilterInput>;
   listPrice?: InputMaybe<FloatFilterInput>;
   matanot?: InputMaybe<MatanotFiltersInput>;
   monters?: InputMaybe<MonterFiltersInput>;
@@ -20291,6 +20547,7 @@ export type SaleInput = {
   isDonation?: InputMaybe<Scalars['Boolean']['input']>;
   isMonterActive?: InputMaybe<Scalars['Boolean']['input']>;
   isSiteShareIncome?: InputMaybe<Scalars['Boolean']['input']>;
+  isStakeIncome?: InputMaybe<Scalars['Boolean']['input']>;
   listPrice?: InputMaybe<Scalars['Float']['input']>;
   matanot?: InputMaybe<Scalars['ID']['input']>;
   monters?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;

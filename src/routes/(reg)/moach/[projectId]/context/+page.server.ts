@@ -5,6 +5,8 @@ import { cleanHeadings } from '$lib/playbooks/draftPrompt';
 import { agentView } from '$lib/server/rikmaContext/agentView';
 import { rtKey } from '$lib/realtime/scopes.js';
 import { MCP_ENDPOINT } from '$lib/server/mcp/keyDiagnosis';
+import { sendToSer } from '$lib/send/sendToSer.js';
+import { lastTwoMonths, shiftActOf, shiftByMonth } from '$lib/acts/agentShift';
 
 /**
  * The rikma's context tab (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3): the
@@ -24,13 +26,22 @@ export const load: PageServerLoad = async ({ params, fetch, parent, url, locals,
   const raw = url.searchParams.get('role') ?? '';
   const roleId = /^[0-9]{1,12}$/.test(raw) ? raw : null;
 
-  const view = await agentView({
-    userId: String(locals.uid),
-    projectId: params.projectId,
-    roleId,
-    lang: locals.lang ?? 'he',
-    fetch
-  });
+  const months = lastTwoMonths(new Date());
+  const [view, shift] = await Promise.all([
+    agentView({
+      userId: String(locals.uid),
+      projectId: params.projectId,
+      roleId,
+      lang: locals.lang ?? 'he',
+      fetch
+    }),
+    // AW6: how much of this rikma's work goes through agents. Missing is not zero.
+    sendToSer({ pid: params.projectId, since: `${months[0]}-01T00:00:00.000Z` }, 'agentShiftActs', 0, 0, true, fetch)
+      .then((res: any) =>
+        Array.isArray(res?.data?.acts?.data) && !res?.errors ? shiftByMonth(res.data.acts.data.map(shiftActOf), months) : null
+      )
+      .catch(() => null)
+  ]);
 
   const roles: Array<{ id: string; name: string }> = (view.context?.general?.roles ?? []).filter(
     (r: any) => r && typeof r === 'object' && r.id
@@ -42,6 +53,7 @@ export const load: PageServerLoad = async ({ params, fetch, parent, url, locals,
     playbook: view.playbook?.success ? view.playbook : null,
     preview: view.context ?? null,
     previewFailed: view.context?.success === false,
+    shift,
     mcpEndpoint: MCP_ENDPOINT
   };
 };

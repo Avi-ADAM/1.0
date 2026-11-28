@@ -11,9 +11,10 @@ import {
 import { notifyRecovery } from '$lib/server/consent/recoveryNotify';
 import { ed25519SpkiAcceptable } from '$lib/crypto/ed25519Strict';
 import { deviceFingerprint, type RecoveryCheck } from '$lib/consent/recovery';
+import { acceptMlkemSpki, mlkemFor } from '$lib/server/consent/mlkemKey';
 
 // POST /api/consent/keys/register
-// body: { userId, devicePubB64, algo, pubSpkiB64, label, cert?, kemPubSpkiB64?, recovery? }
+// body: { userId, devicePubB64, algo, pubSpkiB64, label, cert?, kemPubSpkiB64?, mlkemPubSpkiB64?, recovery? }
 //
 // T7 (Phase 2): the DeviceCert chain is now VERIFIED. Policy lives in
 // devicePolicy.ts — first device is TOFU, a subsequent device needs a cert
@@ -37,10 +38,11 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
   if (!body || body.userId !== userId) {
     throw error(403, 'userId in body must match session');
   }
-  const { devicePubB64, algo, pubSpkiB64, label, cert, kemPubSpkiB64, recovery } = body as {
+  const { devicePubB64, algo, pubSpkiB64, label, cert, kemPubSpkiB64, mlkemPubSpkiB64, recovery } = body as {
     devicePubB64?: unknown; algo?: unknown; pubSpkiB64?: unknown;
-    label?: unknown; cert?: unknown; kemPubSpkiB64?: unknown; recovery?: unknown;
+    label?: unknown; cert?: unknown; kemPubSpkiB64?: unknown; mlkemPubSpkiB64?: unknown; recovery?: unknown;
   };
+  const mlkem = acceptMlkemSpki(mlkemPubSpkiB64);
   if (typeof devicePubB64 !== 'string' ||
       (algo !== 'Ed25519' && algo !== 'ECDSA-P256') ||
       typeof pubSpkiB64 !== 'string' ||
@@ -116,6 +118,7 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
     // Keep a previously attached cert when the re-register body has none.
     cert: (cert as StoredPubKey['cert']) ?? prior?.cert,
     kemPubSpkiB64: typeof kemPubSpkiB64 === 'string' ? kemPubSpkiB64 : prior?.kemPubSpkiB64,
+    mlkemPubSpkiB64: mlkemFor(mlkem, kemPubSpkiB64, prior),
     recovery: prior?.recovery,
     addedAt: prior?.addedAt ?? Date.now()
   };

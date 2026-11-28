@@ -2,6 +2,7 @@ import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
 import { openPairing, findPairing, PAIRING_TTL_MS } from '$lib/server/consent/pairing';
 import { ed25519SpkiAcceptable } from '$lib/crypto/ed25519Strict';
+import { acceptMlkemSpki } from '$lib/server/consent/mlkemKey';
 
 // T7 pairing — step 1 of the QR/code flow (PLAN_user_sovereign_consent
 // §Multi-device; a typable code instead of a camera for v1).
@@ -16,9 +17,9 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
   if (!userId) throw error(401, 'no user id in session');
 
   const body = await request.json().catch(() => null);
-  const { devicePubB64, algo, pubSpkiB64, label, kemPubSpkiB64 } = (body ?? {}) as {
+  const { devicePubB64, algo, pubSpkiB64, label, kemPubSpkiB64, mlkemPubSpkiB64 } = (body ?? {}) as {
     devicePubB64?: unknown; algo?: unknown; pubSpkiB64?: unknown;
-    label?: unknown; kemPubSpkiB64?: unknown;
+    label?: unknown; kemPubSpkiB64?: unknown; mlkemPubSpkiB64?: unknown;
   };
   if (typeof devicePubB64 !== 'string' ||
       (algo !== 'Ed25519' && algo !== 'ECDSA-P256') ||
@@ -38,7 +39,9 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
     algo,
     pubSpkiB64,
     label,
-    kemPubSpkiB64: typeof kemPubSpkiB64 === 'string' ? kemPubSpkiB64 : undefined
+    kemPubSpkiB64: typeof kemPubSpkiB64 === 'string' ? kemPubSpkiB64 : undefined,
+    // C2: only alongside an ECDH key — a v2 wrap needs both halves.
+    mlkemPubSpkiB64: typeof kemPubSpkiB64 === 'string' ? acceptMlkemSpki(mlkemPubSpkiB64) : undefined
   });
   return json({ ok: true, code: session.code, ttlMs: PAIRING_TTL_MS });
 };

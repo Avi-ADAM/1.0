@@ -36,7 +36,7 @@ export interface McpContext {
    * agent calling the tools the open page registered (PLAN_WEBMCP). Logged in
    * the audit line; the guard treats it exactly like an external key.
    */
-  channel?: 'webmcp';
+  channel?: 'webmcp' | 'bot';
   /**
    * Rate-limit identity when there is no key: a browser agent gets its own
    * bucket (`webmcp:user:<id>` / `webmcp:ip:<addr>`), so it cannot drain the
@@ -88,6 +88,16 @@ const contextStore = new AsyncLocalStorage<McpContext>();
  */
 export function setMcpContext(ctx: McpContext): void {
   contextStore.enterWith(ctx);
+}
+
+/**
+ * Run `fn` under `ctx` and restore whatever context was there before when it
+ * settles — for a call that needs a different identity than the surrounding
+ * request (the in-app bot reading the rikma context as a guarded member,
+ * docs/tbd/PLAN_AGENT_WORK.md AW2) without clobbering the bot's own context.
+ */
+export function runWithMcpContext<T>(ctx: McpContext, fn: () => Promise<T>): Promise<T> {
+  return contextStore.run(ctx, fn);
 }
 
 /**

@@ -1,0 +1,57 @@
+/* Shared look of the comic reels (R1-R3, C1-C7 in VIDEOS_TO_PREPARE.md). Same palette as the promo series. */
+@font-face { font-family: 'Sababa'; src: url('../../../static/fonts/NbmSababaHL1-Bold.otf'); }
+:root {
+  --barbi: #ff0092; --gold: #fbbf24; --green: #34d399; --sky: #60a5fa;
+  --night: #0f0b24; --night2: #1d1442; --panel: #171233; --line: #2f2760; --muted: #9b93c9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+body { font-family: 'Heebo', 'Inter', 'Segoe UI Emoji', sans-serif; color: #fff; }
+html[lang="en"] body { font-family: 'Inter', 'Heebo', 'Segoe UI Emoji', sans-serif; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+.shot { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+.center { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.mono { font-family: 'JetBrains Mono', monospace; direction: ltr; unicode-bidi: isolate; }
+.emo { font-family: 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; line-height: 1; display: inline-block; }
+
+/* hook caption at the top of a shot (the burned-in "כיתוב") */
+.hook { position: absolute; top: 130px; left: 70px; right: 70px; text-align: center; font-size: 66px; font-weight: 900; line-height: 1.22;
+  padding: 26px 34px; border-radius: 28px; background: rgba(255,255,255,.96); color: #160f30; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.card-cap { position: absolute; left: 70px; right: 70px; text-align: center; font-size: 60px; font-weight: 900; line-height: 1.25; }
+
+/* a talking head: big face in a ring, a lower-third name tag, and the line as a burned caption */
+.head { position: absolute; left: 50%; top: 430px; width: 640px; height: 640px; margin-left: -320px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 30px 90px rgba(0,0,0,.5), inset 0 0 0 10px rgba(255,255,255,.12); }
+.head .face { font-size: 380px; }
+.head .prop { position: absolute; font-size: 190px; }
+.tag3 { position: absolute; top: 1110px; inset-inline-start: 90px; padding: 14px 34px; border-radius: 18px; background: var(--barbi);
+  font-size: 44px; font-weight: 800; box-shadow: 0 10px 30px rgba(255,0,146,.4); }
+.tag3 small { display: block; font-size: 30px; font-weight: 500; opacity: .9; }
+.sub { position: absolute; top: 1290px; left: 70px; right: 70px; text-align: center; font-size: 74px; font-weight: 900; line-height: 1.25;
+  text-shadow: 0 4px 0 rgba(0,0,0,.35); }
+.sub .w { display: inline-block; opacity: 0; white-space: pre; }
+
+/* speech bubble */
+.bubble { position: absolute; padding: 28px 40px; border-radius: 44px; background: #fff; color: #160f30; font-size: 56px; font-weight: 800;
+  line-height: 1.25; box-shadow: 0 18px 50px rgba(0,0,0,.4); opacity: 0; text-align: center; }
+.bubble::after { content: ''; position: absolute; bottom: -26px; inset-inline-start: 80px; border: 26px solid transparent; border-top-color: #fff; border-bottom: 0; }
+
+/* the phone, for the "in the rikma" moment */
+.phone { position: absolute; left: 50%; width: 760px; height: 1300px; margin-left: -380px; border-radius: 90px; background: #0b0820;
+  border: 14px solid #2b2452; box-shadow: 0 40px 120px rgba(0,0,0,.6); overflow: hidden; }
+.phone .scr { position: absolute; inset: 0; background: #f6f4fb; color: #1a1333; }
+.phone .notch { position: absolute; top: 18px; left: 50%; width: 200px; height: 40px; margin-left: -100px; border-radius: 30px; background: #0b0820; z-index: 5; }
+
+/* narrator caption at the bottom */
+.vo { position: absolute; bottom: 90px; left: 60px; right: 60px; text-align: center; font-size: 50px; font-weight: 700; line-height: 1.3;
+  padding: 22px 30px; border-radius: 24px; background: rgba(15,11,36,.86); color: #fff; opacity: 0; }
+
+/* end card */
+.end { background: radial-gradient(110% 70% at 50% 40%, #3a1257, var(--night)); }
+.end .l1 { font-size: 84px; font-weight: 900; line-height: 1.2; padding: 0 70px; }
+.end .l2 { font-size: 84px; font-weight: 900; color: var(--barbi); margin-top: 16px; line-height: 1.2; padding: 0 70px; }
+.mark { font-family: 'Sababa', 'Heebo', 'Segoe UI Emoji', 'Noto Color Emoji'; font-size: 220px; direction: ltr; letter-spacing: 4px; margin-top: 70px; opacity: 0; }
+.mark .h { color: var(--barbi); display: inline-block; }
+.cta { margin-top: 50px; padding: 30px 70px; border-radius: 90px; background: var(--barbi); font-size: 56px; font-weight: 800; direction: ltr;
+  box-shadow: 0 0 60px rgba(255,0,146,.55); opacity: 0; }
+.note { margin-top: 34px; font-size: 36px; color: #d7cff9; opacity: 0; padding: 0 80px; }

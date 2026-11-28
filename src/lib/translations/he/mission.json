@@ -211,7 +211,17 @@
     "urgencyGreen": "ירוק (נמוך)",
     "urgencyYellow": "צהוב (בינוני)",
     "urgencyRed": "אדום (גבוה)",
-    "assignmentLevel": "רמת השיוך"
+    "assignmentLevel": "רמת השיוך",
+    "kind": "סוג המטלה",
+    "kindTask": "מטלה",
+    "kindBug": "באג",
+    "bugHappened": "מה קרה",
+    "bugHappenedHint": "מה ראית, צעד אחרי צעד",
+    "bugHappenedRequired": "כדאי לכתוב מה קרה",
+    "bugExpected": "מה היה צריך לקרות",
+    "bugWhere": "איפה",
+    "bugWhereHint": "הדף, המכשיר, הדפדפן",
+    "bugScreenshotHint": "יש צילום מסך? הקישור אליו נכנס בשדה \"לינק רלוונטי\"."
   },
   "taskModal": {
     "statusLabels": {

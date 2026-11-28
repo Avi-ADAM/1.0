@@ -127,7 +127,24 @@
     "openThread": "Open the thread",
     "noThread": "Nothing has been written about this task yet.",
     "notFound": "Task not found.",
-    "silenceValidates": "With no answer by {{date}}, the task is validated by silence."
+    "silenceValidates": "With no answer by {{date}}, the task is validated by silence.",
+    "log": {
+      "title": "Work log",
+      "empty": "Nothing has been reported on this task yet.",
+      "checkThese": "This task is waiting for you to check it. The steps:",
+      "changes": "What changed:",
+      "throughAgent": "through an agent",
+      "openAsTask": "Open as a task",
+      "openedAsTask": "Task opened"
+    },
+    "issue": {
+      "hint": "This task can be opened as an issue in the rikma's repository. From then on they stay in sync: done here is written there, and the PR that closes the issue offers the hours.",
+      "chooseRepo": "Which repository",
+      "open": "Open as a GitHub issue",
+      "opened": "Issue #{{number}} opened",
+      "linked": "Linked to issue #{{number}}",
+      "otherSystem": "This task is already linked to another system."
+    }
   },
   "vote": {
     "proposal": "Proposal",
@@ -182,8 +199,9 @@
     "resources": "Resource calendar",
     "archive": "Archive",
     "api": "API",
-    "code": "Code",
+    "code": "Code",
     "stipend": "Stipends",
+    "stakes": "Partnerships",
     "docs": "Shared info",
     "events": "Events",
     "services": "Services",

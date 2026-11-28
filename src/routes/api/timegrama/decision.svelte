@@ -32,9 +32,12 @@
     objectChangeApplied,
     rikmaDecisionApplied,
     saleClaimMatured,
+    stakeApplied,
     stipendApplied,
     stipendAwaitsFunder
   } from '$lib/server/notifications/maturedNotices';
+  import { fetchStakeDecision, stakeParties } from '$lib/server/stake/decision';
+  import { applyStandingStake, StakeCycleError } from '$lib/server/stake/apply';
 
   // GraphQL string-literal escaping for values interpolated into an inline
   // (non-parameterized) query — SendToAdmin takes a raw query string, no
@@ -372,6 +375,50 @@
             '[timegrama/decision] stipend maturation failed — clock left OPEN for retry:',
             { decisionId: id, kind: a.kind, error: e }
           );
+          return;
+        }
+        return markDone();
+      }
+
+      // A rikma entering another as a partner (PLAN_RIKMA_AS_PARTNER §2.2)
+      // matures on silence into exactly what the last signature would have
+      // produced — the same applyStandingStake. The proposer always signed
+      // round 1 and a counter-proposer signs their own round, so the standing
+      // round always carries at least one explicit yes.
+      if (a.kind === 'rikmaStake') {
+        const exec = execFromAdmin(SendToAdmin, env.ADMINMONTHER);
+        const decision = await fetchStakeDecision(exec, String(id));
+        if (!decision) {
+          console.warn(`[timegrama/decision] stake decision ${id} could not be read`);
+          return markDone();
+        }
+        try {
+          const applied = await applyStandingStake(exec, decision);
+          console.log('[timegrama/decision] rikma stake matured on silence', { decisionId: id, ...applied });
+          const parties = await stakeParties(exec, decision.hostId, decision.partnerId).catch(() => null);
+          if (parties) {
+            await tellMatured(
+              stakeApplied({
+                projectId: decision.hostId,
+                decisionId: id,
+                decisionName: decision.decisionName,
+                signerIds: parties.signers.map((s) => s.userId)
+              }),
+              fetch
+            );
+          }
+        } catch (e) {
+          if (e instanceof StakeCycleError) {
+            // The reverse stake matured first; this one can never apply. Close it.
+            console.warn('[timegrama/decision] rikma stake would close a cycle — closed without applying', { decisionId: id });
+            await SendToAdmin(
+              `mutation { updateDecision(id: ${id}, data: { archived: true }) { data { id } } }`,
+              env.ADMINMONTHER
+            ).catch(() => {});
+            return markDone();
+          }
+          // Left open for the next hourly run, like a failed stipend maturation.
+          console.error('[timegrama/decision] rikma stake maturation failed — clock left OPEN for retry:', { decisionId: id, error: e });
           return;
         }
         return markDone();

@@ -1,0 +1,46 @@
+/* C2 "רק פרפרים" */
+.kid { position: absolute; width: 460px; height: 460px; border-radius: 50%; background: #fda4af; display: flex; align-items: center; justify-content: center;
+  font-size: 300px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#sHook { background: radial-gradient(90% 60% at 50% 55%, #134e6f, #06141f); }
+#kid1 { top: 600px; inset-inline-start: 70px; }
+#draw { position: absolute; top: 760px; inset-inline-end: 60px; width: 470px; height: 560px; background: #fff; border-radius: 10px; transform: rotate(6deg);
+  box-shadow: 0 20px 50px rgba(0,0,0,.45); padding: 30px; text-align: center; color: #0369a1; }
+#draw .c { font-size: 250px; margin-top: 30px; }
+#draw .o { font-size: 160px; position: absolute; top: 40px; left: 50%; margin-left: -80px; }
+#draw .w { position: absolute; bottom: 40px; left: 0; right: 0; font-size: 70px; letter-spacing: 6px; }
+#waves { position: absolute; bottom: 0; left: 0; right: 0; height: 300px; background: repeating-radial-gradient(circle at 50% 160%, #0ea5e9 0 30px, #0284c7 30px 60px); opacity: .35; }
+
+/* the calls */
+.call { background: radial-gradient(90% 60% at 50% 40%, #5b2a3c, #1a0c12); }
+.mom { position: absolute; top: 300px; inset-inline-start: 80px; width: 380px; height: 380px; border-radius: 50%; background: #c084fc;
+  display: flex; align-items: center; justify-content: center; font-size: 250px; }
+.mom .ph { position: absolute; font-size: 150px; bottom: 10px; inset-inline-end: -40px; }
+.baker { position: absolute; top: 300px; inset-inline-end: 80px; width: 380px; height: 380px; border-radius: 50%; background: #fde68a;
+  display: flex; align-items: center; justify-content: center; font-size: 250px; }
+.shop { position: absolute; top: 700px; inset-inline-end: 80px; width: 380px; text-align: center; font-size: 40px; font-weight: 800; color: #fde68a; }
+.boxes { position: absolute; top: 820px; left: 0; right: 0; text-align: center; font-size: 190px; letter-spacing: 20px; }
+.call .sub { top: 1250px; }
+.call .spk { display: block; font-size: 40px; font-weight: 700; color: var(--gold); margin-bottom: 6px; }
+.wire { position: absolute; top: 470px; left: 470px; width: 140px; height: 8px; background: repeating-linear-gradient(90deg, #fff 0 14px, transparent 14px 26px); }
+
+/* mom paints her own octopus */
+#sDiy { background: radial-gradient(90% 60% at 50% 45%, #3f3f46, #111114); }
+#cake { position: absolute; top: 560px; left: 50%; margin-left: -300px; width: 600px; height: 600px; font-size: 520px; text-align: center; line-height: 600px; }
+#brocc { position: absolute; top: 470px; left: 50%; margin-left: -110px; font-size: 220px; opacity: 0; }
+#brush { position: absolute; top: 420px; left: 50%; font-size: 200px; }
+#q2 { position: absolute; top: 1290px; width: 100%; text-align: center; font: 900 120px 'Inter', sans-serif; opacity: 0; }
+
+/* the real /made-for-you card */
+#sApp { background: #f4ecdd; }
+#orTag { position: absolute; top: 170px; width: 100%; text-align: center; font: 900 110px 'Heebo', 'Inter', sans-serif; color: #1f1620; }
+#sApp .vo { background: rgba(31,22,32,.9); }
+
+/* the party */
+#sParty { background: radial-gradient(90% 60% at 50% 45%, #7c2d5b, #1c0a16); }
+#conf { position: absolute; inset: 0; }
+#conf i { position: absolute; width: 18px; height: 34px; border-radius: 4px; }
+#cake2 { position: absolute; top: 300px; left: 50%; margin-left: -260px; width: 520px; text-align: center; font-size: 440px; line-height: 1; }
+#octo { position: absolute; top: 160px; left: 50%; margin-left: -110px; font-size: 220px; }
+#kid2 { top: 930px; inset-inline-start: 50%; margin-inline-start: -230px; }
+#mono { position: absolute; top: 960px; inset-inline-end: 230px; font-size: 140px; }
+#sParty .sub { top: 1450px; }

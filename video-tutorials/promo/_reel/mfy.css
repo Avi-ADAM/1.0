@@ -1,0 +1,19 @@
+/* The real /made-for-you request card (src/routes/made-for-you/+page.svelte .mfy-card), at 1080-wide video scale. */
+@import url('https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Bellefair&display=swap');
+.mfy { position: absolute; top: 420px; left: 110px; right: 110px; padding: 64px 58px 70px; border-radius: 48px; background: #fffdf8; color: #1f1620;
+  box-shadow: 0 2px 0 rgba(255,255,255,.9) inset, 0 60px 120px -30px rgba(31,22,32,.35); transform: rotate(-1.5deg); }
+.mfy::before { content: ''; position: absolute; inset: 30px -30px -30px 30px; border-radius: 48px; border: 2px solid rgba(176,134,43,.28); z-index: -1; }
+.mfy .mhead { display: flex; align-items: center; gap: 16px; font: 700 30px 'Assistant', 'Inter', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #b0862b; }
+.mfy .mhead i { width: 16px; height: 16px; border-radius: 50%; background: #b3124f; }
+.mfy .txt { margin-top: 30px; font: 400 60px/1.45 'Bellefair', 'Frank Ruhl Libre', Georgia, serif; min-height: 270px; }
+.mfy .txt .caret { display: inline-block; width: 4px; height: 60px; background: #b3124f; vertical-align: -8px; margin-inline-start: 4px; }
+.mfy .tags { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; }
+.mfy .tag { padding: 10px 30px; border-radius: 999px; border: 2px solid rgba(176,134,43,.28); background: #fbf3df; font: 600 36px 'Assistant', 'Heebo', sans-serif;
+  color: #6d5213; opacity: 0; }
+.mfy .found { margin-top: 40px; display: flex; align-items: center; gap: 22px; font: 600 38px 'Assistant', 'Heebo', sans-serif; color: #5b4d57; opacity: 0; }
+.mfy .found .av { display: inline-flex; }
+.mfy .found .av i { width: 56px; height: 56px; border-radius: 50%; border: 4px solid #fffdf8; background: linear-gradient(135deg, #e9d7a6, #b0862b); }
+.mfy .found .av i + i { margin-inline-start: -16px; background: linear-gradient(135deg, #f2c1d3, #b3124f); }
+.mfy .found .av i + i + i { background: linear-gradient(135deg, #cfe3dc, #3f7d6b); }
+.mfy .seal { position: absolute; inset-inline-end: -26px; bottom: -44px; padding: 22px 40px; border-radius: 26px; background: #b3124f; color: #fff;
+  font: 700 42px 'Assistant', 'Heebo', sans-serif; box-shadow: 0 20px 48px rgba(179,18,79,.35); opacity: 0; }

@@ -13,6 +13,13 @@
       mimatai = editdata.dateS;
       adMatai = editdata.dateF;
       hashivut = editdata.hashivut || 'white';
+      const bug = parseBug(editdata.des);
+      if (bug) {
+        kind = 'bug';
+        bugHappened = bug.happened;
+        bugExpected = bug.expected;
+        bugWhere = bug.where;
+      }
     }
     if (id > 0) {
       const bmi = bmiData.filter((t) => t.id == id);
@@ -36,6 +43,18 @@
   import { t, isRtl } from '$lib/translations';
   import Button from '$lib/celim/ui/button.svelte';
   import { page } from '$app/state';
+  import { formatBug, parseBug } from '$lib/acts/bugReport';
+
+  /**
+   * "Bug" (PLAN_AGENT_WORK AW4): what happened · what should have happened ·
+   * where — so whoever fixes it, often through an agent, does not have to
+   * guess. Written into the description in a fixed shape (bugReport.ts).
+   */
+  let kind = $state(/** @type {'task' | 'bug'} */ ('task'));
+  let bugHappened = $state('');
+  let bugExpected = $state('');
+  let bugWhere = $state('');
+  let bugEr = $state(false);
 
   /**
    * @typedef {Object} Props
@@ -119,6 +138,16 @@
 
   async function sub() {
     loading = true;
+    if (kind === 'bug') {
+      if (!bugHappened.trim()) {
+        bugEr = true;
+        error = true;
+        loading = false;
+        return;
+      }
+      bugEr = false;
+      teur = formatBug({ happened: bugHappened, expected: bugExpected, where: bugWhere });
+    }
     if (fromMis == false) {
       if (selected.length < 1) {
         seEr = true;
@@ -220,6 +249,26 @@
     </h2>
   {/if}
 
+  <!-- task or bug -->
+  <div class="p-1 bg-surface2 rounded-xl border border-surfaceLine grid grid-cols-2 gap-1 w-full max-w-md mx-auto" role="group" aria-label={$t('mission.crtask.kind')}>
+    <button
+      type="button"
+      aria-pressed={kind === 'task'}
+      onclick={() => (kind = 'task')}
+      class="py-2 px-3 text-xs sm:text-sm font-medium rounded-lg transition-all {kind === 'task' ? 'bg-barbi text-gold shadow-sm font-bold' : 'text-surfaceMuted hover:text-surfaceInk'}"
+    >
+      {$t('mission.crtask.kindTask')}
+    </button>
+    <button
+      type="button"
+      aria-pressed={kind === 'bug'}
+      onclick={() => (kind = 'bug')}
+      class="py-2 px-3 text-xs sm:text-sm font-medium rounded-lg transition-all {kind === 'bug' ? 'bg-barbi text-gold shadow-sm font-bold' : 'text-surfaceMuted hover:text-surfaceInk'}"
+    >
+      🐞 {$t('mission.crtask.kindBug')}
+    </button>
+  </div>
+
   <!-- שם המטלה -->
   <div class="flex flex-col">
     <label for="task-name-input" class="text-sm font-semibold text-surfaceInk mb-1.5 flex items-center justify-between">
@@ -286,6 +335,26 @@
     />
   </div>
 
+  {#if kind === 'bug'}
+    <div class="flex flex-col">
+      <label for="bug-happened-input" class="text-sm font-semibold text-surfaceInk mb-1.5 flex items-center justify-between">
+        <span>{$t('mission.crtask.bugHappened')} <span class="text-red-500">*</span></span>
+        {#if bugEr}
+          <span class="text-xs text-red-500 font-medium">{$t('mission.crtask.bugHappenedRequired')}</span>
+        {/if}
+      </label>
+      <textarea id="bug-happened-input" bind:value={bugHappened} rows="3" dir="auto" placeholder={$t('mission.crtask.bugHappenedHint')} class="task-input resize-y"></textarea>
+    </div>
+    <div class="flex flex-col">
+      <label for="bug-expected-input" class="text-sm font-semibold text-surfaceInk mb-1.5">{$t('mission.crtask.bugExpected')}</label>
+      <textarea id="bug-expected-input" bind:value={bugExpected} rows="2" dir="auto" class="task-input resize-y"></textarea>
+    </div>
+    <div class="flex flex-col">
+      <label for="bug-where-input" class="text-sm font-semibold text-surfaceInk mb-1.5">{$t('mission.crtask.bugWhere')}</label>
+      <input id="bug-where-input" bind:value={bugWhere} type="text" dir="auto" placeholder={$t('mission.crtask.bugWhereHint')} class="task-input" />
+    </div>
+    <p class="text-xs text-surfaceMuted -mt-2">{$t('mission.crtask.bugScreenshotHint')}</p>
+  {:else}
   <!-- תיאור המטלה -->
   <div class="flex flex-col">
     <label for="task-desc-input" class="text-sm font-semibold text-surfaceInk mb-1.5">
@@ -300,6 +369,7 @@
       class="task-input resize-y"
     ></textarea>
   </div>
+  {/if}
 
   <!-- רמת דחיפות -->
   <div class="flex flex-col items-center gap-3 p-4 bg-surface2/60 dark:bg-zinc-800/60 rounded-xl w-full border border-surfaceLine dark:border-zinc-700 shadow-sm">

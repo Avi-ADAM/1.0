@@ -5,6 +5,8 @@
   import type { Snippet } from 'svelte';
   import When from '../When.svelte';
   import { getLevItem } from '../levItemContext.js';
+  import { levTranslations } from '../levTranslations';
+  import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
 
   interface Props {
     logoSrc?: string;
@@ -34,6 +36,14 @@
   // "sent 12 min ago" line under the title. Outside a LevCard it is null.
   const levItem = getLevItem();
   let item = $derived(levItem?.item ?? null);
+
+  // UGC translation (§7.2). Most cards pass their object's name as the title,
+  // some pass `$t()` chrome — either is safe here, because only what
+  // `levGroups` looked up has a row. The rikma name stays as written: it is
+  // drawn on the seal (AuthorityBadge), an identity mark, as on /project/[id].
+  const levTr = levTranslations();
+  let shownTitle = $derived(levTr ? levTr.textFor(cardTitle) : cardTitle);
+  let titleHit = $derived(levTr?.firstReal(cardTitle));
 
   // ניווט לפרויקט בלחיצה על הלוגו/שם הפרויקט (במקום כפתור נפרד)
   function goToProject(e: Event) {
@@ -89,8 +99,9 @@
         style="text-shadow: 1px 1px white;"
         class="font-bold text-barbi dark:text-barbi sm:text-3xl text-xl"
       >
-        {cardTitle}
+        <span dir="auto">{shownTitle}</span>
       </div>
+      <TranslatedNote hit={titleHit} class="text-xs" />
       {#if item}
         <When
           {item}

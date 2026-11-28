@@ -26,7 +26,9 @@
    * knows any kind's name.
    */
   import { rankCoins, placeIndex, fieldExtent } from './coins/coinLayout.js';
-  import { isCardVisible, kindAccent } from './cards/cardKinds.js';
+  import { isCardVisible, kindAccent, rowContent } from './cards/cardKinds.js';
+  import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
+  import { levTranslations, rowTextSources } from './levTranslations';
   import LevCoin from './coins/LevCoin.svelte';
   import LevSheet from './LevSheet.svelte';
   import Mid from './midi.svelte';
@@ -392,6 +394,18 @@
   );
   let flipMs = $derived(reduceMotion ? 0 : 420);
 
+  // UGC translation (§7.2, §9.1): one provenance line for the whole field,
+  // about its first real translation — a note per item would drown it.
+  const levTr = levTranslations();
+  let listNoteHit = $derived.by(() => {
+    if (!levTr) return undefined;
+    const sources = placed.map((p) => p.item).flatMap((it) => {
+      const c = rowContent(it);
+      return rowTextSources(c.title, c.subtitle);
+    });
+    return levTr.firstReal(...sources);
+  });
+
   // ── opening a coin ────────────────────────────────────────────────────────
   // Exactly one heavy card is mounted for the whole field, and it is tracked by
   // id rather than by object: the feed hands out a fresh array on every socket
@@ -646,6 +660,7 @@
     </defs>
   </svg>
 
+  <TranslatedNote hit={listNoteHit} />
   <div
     id="content-area"
     dir="ltr"

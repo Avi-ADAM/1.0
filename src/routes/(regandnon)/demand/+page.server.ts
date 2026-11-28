@@ -1,8 +1,9 @@
 import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
+import { translateSurface, demandMapGroups } from '$lib/server/translation/surfaces.js';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes.js';
 
-export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
+export const load: PageServerLoad = async ({ locals, fetch, cookies, depends }) => {
   depends(rtKey('mission:*'));
   depends(rtKey('resource:*'));
   // Public page: anonymous visitors have no JWT cookie, so — like the other
@@ -14,8 +15,20 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
 
   const mapData = await loadDiscoveryMapData(fetch, !isReg);
 
+  // UGC translation (PLAN_UGC_TRANSLATION §17.4): every item's title and the
+  // rikma name badge, exactly as the list and the pin card render them.
+  const { translations, pending } = await translateSurface(
+    'demandMap',
+    demandMapGroups(mapData),
+    (locals as any)?.lang,
+    fetch,
+    cookies.get('autoTranslate')
+  );
+
   return {
     isLoggedIn: isReg,
-    mapData
+    mapData,
+    translations,
+    pending
   };
 };

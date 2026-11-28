@@ -290,6 +290,48 @@ export function productCardGroups(cards: unknown[]): Record<string, unknown[]> {
 }
 
 /**
+ * `/demand` — the discovery map (§17.4). Built from the `MapItem` layers
+ * `loadDiscoveryMapData` returns, i.e. from exactly what the page renders:
+ * every item's `title` (the list rows and the pin card), plus the rikma name
+ * badge on a mission, a resource and a rikma product.
+ *
+ * A mission's, resource's or product's title is its raw `name`, so on a warm
+ * cache those rows are the directories' own and arrive here for nothing. A
+ * wish, a demand pool and a pool's open offer are the map's alone.
+ *
+ * A **personal** product's seller is a person (`meta.sellerName` is their
+ * username) and is left out, as on `/gift` (§4.3). An offer with no title of
+ * its own shows its pool's name; that is the same string as the pool's row.
+ *
+ * @param data `DiscoveryMapData` — `{ wishes, maagadim, offers, missions, resources, products }`
+ */
+export function demandMapGroups(data: unknown): Record<string, unknown[]> {
+    const d = (data ?? {}) as Record<string, unknown>;
+    type Item = { id?: unknown; title?: unknown; meta?: Record<string, any> };
+    const layer = (key: string): Item[] => (Array.isArray(d[key]) ? (d[key] as Item[]) : []);
+    const titled = (key: string, field: string) =>
+        layer(key).map((i) => ({ id: i.id, [field]: i.title }));
+
+    const rikmaNames = [...layer('missions'), ...layer('resources')].map((i) => ({
+        id: i.meta?.projectId,
+        projectName: i.meta?.projectName
+    }));
+    const sellers = layer('products')
+        .filter((i) => !i.meta?.personal)
+        .map((i) => ({ id: i.meta?.projectId, projectName: i.meta?.sellerName }));
+
+    return {
+        openMission: titled('missions', 'name'),
+        openMashaabim: titled('resources', 'name'),
+        matanot: titled('products', 'name'),
+        ratson: titled('wishes', 'name'),
+        maagad: titled('maagadim', 'name'),
+        maagadOffer: titled('offers', 'title'),
+        project: [...rikmaNames, ...sellers]
+    };
+}
+
+/**
  * `/r/<rikma>/e/<event>` — a rikma event's landing page (PLAN_EVENTS_WEBINARS
  * W4). Built from the same `EventView` the page renders, so the strings are
  * the page's own: each description paragraph, each outcome and audience line,

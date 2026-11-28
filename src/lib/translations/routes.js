@@ -176,5 +176,8 @@ export const ROUTED = {
         // The public offer page for a single open mission, where the stipend
         // block states the split and the partnership disclaimer.
         '/availableMission'
-    )
+    ),
+    // Rikma as a partner in another rikma (docs/inprogress/PLAN_RIKMA_AS_PARTNER.md):
+    // the moach partnerships tab and its nav link.
+    stake: at(/\/moach\/[^/]+/)
 };

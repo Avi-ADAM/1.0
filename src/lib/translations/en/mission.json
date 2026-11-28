@@ -211,7 +211,17 @@
     "urgencyGreen": "Green (Low)",
     "urgencyYellow": "Yellow (Medium)",
     "urgencyRed": "Red (High)",
-    "assignmentLevel": "assignment level"
+    "assignmentLevel": "assignment level",
+    "kind": "Kind of task",
+    "kindTask": "Task",
+    "kindBug": "Bug",
+    "bugHappened": "What happened",
+    "bugHappenedHint": "What you saw, step by step",
+    "bugHappenedRequired": "Say what happened",
+    "bugExpected": "What should have happened",
+    "bugWhere": "Where",
+    "bugWhereHint": "The page, the device, the browser",
+    "bugScreenshotHint": "Have a screenshot? Its link goes in the \"relevant link\" field."
   },
   "taskModal": {
     "statusLabels": {
