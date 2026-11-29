@@ -36,6 +36,7 @@ const READ_ONLY = new Set([
   'getPendmShiftPlan',
   'getPlatformProject',
   'getRikmaSplitsArchive',
+  'getSplitCalendar',
   'getRikmaStakes',
   'getSheirutpendQuote',
   'getShiftWork',

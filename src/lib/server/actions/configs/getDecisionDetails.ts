@@ -16,6 +16,7 @@ import { readIdentity, type Run } from '$lib/server/rikmaIdentity/identity.js';
 import { displayAddress, rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { eventPath } from '$lib/events/model';
 import { parseLook } from '$lib/rikmaLook/look.js';
+import { ruleOf } from '$lib/haluka/splitRule';
 
 const RESTIME_LABELS: Record<string, { he: string; en: string }> = {
   feh:    { he: '48 שעות', en: '48 hours' },
@@ -74,6 +75,27 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const kind: string = decAttrs.kind ?? 'unknown';
   const fieldLabel = KIND_LABELS[kind] ?? { he: kind, en: kind };
+
+  // PLAN_SPLIT_SCHEDULE — the rule as data; the card words it in the reader's
+  // language (splitRuleText). Read apart from 161, which predates the field.
+  if (kind === 'splitRule') {
+    const res = await strapi
+      .execute('splitRuleDecisionRead', { id: String(decisionId) }, undefined, context.fetch)
+      .catch(() => null);
+    const d = res?.data?.decision?.data?.attributes;
+    const project = (d?.projects?.data ?? []).find((p: any) => String(p.id) === String(projectId));
+    return {
+      data: {
+        kind: 'splitRule',
+        fieldLabel: { he: 'מתי מחלקים רווחים', en: 'When profits are split' },
+        currentValue: '',
+        newValue: '',
+        currentRule: project ? ruleOf(project.attributes?.splitRule) : null,
+        newRule: d ? ruleOf(d.newSplitRule) : null,
+      },
+      updateStrategy: { type: 'none' },
+    };
+  }
 
   // PLAN_RIKMA_SUBDOMAINS — read apart from 161, which does not select the
   // new fields (and must keep working on a backend that lacks them).

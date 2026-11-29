@@ -10,6 +10,7 @@
   import { moveStock } from '$lib/shop/stock.js';
   import { readStockFlags, writeStock } from '$lib/server/shop/stockFlags.js';
   import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
+  import { applySplitRuleDecision } from '$lib/server/haluka/splitSchedule';
   import { applyEventDecision } from '$lib/server/events/publish';
   import { dealSignersFor } from '$lib/server/sheirut/dealEdit.js';
   import { clientsPendingOn } from '$lib/sheirut/dealEdit.js';
@@ -79,6 +80,13 @@
         if (!out.applied) console.warn('[timegrama/decision] playbook proposal matured but was not applied:', { decisionId, reason: out.reason });
       } catch (e) {
         console.error('[timegrama/decision] playbook proposal matured but was not applied:', { decisionId, error: e });
+      }
+    } else if (a.kind === 'splitRule') {
+      // PLAN_SPLIT_SCHEDULE §2.1 — the same applier as the unanimous-vote path.
+      try {
+        await applySplitRuleDecision((qid, vars) => strapiClient.execute(qid, vars), String(decisionId), String(projectId));
+      } catch (e) {
+        console.error('[timegrama/decision] split rule matured but was not applied:', { decisionId, error: e });
       }
     } else if (a.kind === 'event') {
       // PLAN_EVENTS_WEBINARS — the same applier as the unanimous-vote path.

@@ -935,7 +935,9 @@ export function extractHalukas(userData: any): HalukaData[] {
         ...(siteShare ? { siteShare } : {}),
 
         // Additional metadata that might be useful
-        createdAt: attrs.createdAt
+        createdAt: attrs.createdAt,
+        // When the proposal's amounts close (PLAN_SPLIT_SCHEDULE §4); null = when proposed.
+        closesAt: attrs.closesAt ?? null
       });
     }
   }
@@ -1080,6 +1082,11 @@ export function extractTransfers(userData: any): TransferData[] {
           // Nested tosplit data if available
           shear: attrs.tosplit?.data?.attributes?.halukas?.data || [],
           hervachti: attrs.tosplit?.data?.attributes?.hervachti || [],
+          // The split this transfer came from — a scheduled or agreed-date one ran by
+          // itself, with nothing to approve (PLAN_SPLIT_SCHEDULE §3.1).
+          splitId: attrs.tosplit?.data?.id ?? null,
+          splitTrigger: attrs.tosplit?.data?.attributes?.trigger ?? null,
+          splitClosesAt: attrs.tosplit?.data?.attributes?.closesAt ?? null,
 
           // Processor metadata
           ani: 'vidu',

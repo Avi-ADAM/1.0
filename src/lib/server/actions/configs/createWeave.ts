@@ -15,6 +15,8 @@ import { normalizeCode } from '$lib/money/currencies.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { actionTranslator, moderationReasons } from '../actionErrors.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { normalizeSplitRule } from '$lib/haluka/splitRule';
+import { applySplitRule, runAs } from '$lib/server/haluka/splitSchedule';
 
 const handler: ActionExecutionHandler = async (params, context, util) => {
   const { strapi } = util;
@@ -29,6 +31,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     imageId,
     isOt,
     currency,
+    splitRule,
     vallueIds = [],
     newVallueNames = []
   } = params as {
@@ -41,6 +44,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     imageId?: string | number | null;
     isOt?: boolean;
     currency?: string | null;
+    splitRule?: unknown;
     vallueIds?: (string | number)[];
     newVallueNames?: string[];
   };
@@ -96,6 +100,19 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   const project = pRes?.data?.createProject?.data;
   if (!project?.id) throw new Error(t('server.error.rikmaCreateFailed'));
 
+  // When the rikma splits its profits, chosen at birth (PLAN_SPLIT_SCHEDULE). The
+  // founder is the only member, so there is nobody to ask: the rule is written and
+  // its first run opened. A failure (1.0b not deployed) leaves the rikma on the
+  // legacy rule — a member proposes — and never fails the creation itself.
+  const rule = splitRule == null ? null : normalizeSplitRule(splitRule);
+  if (rule && rule.freq !== 'onPropose') {
+    try {
+      await applySplitRule(runAs(strapi, context.fetch), String(project.id), rule, new Date());
+    } catch (e) {
+      console.warn('[createWeave] split rule not set (left on proposal):', (e as Error)?.message);
+    }
+  }
+
   return {
     data: {
       projectId: String(project.id),
@@ -120,6 +137,7 @@ export const createWeaveConfig: ActionConfig = {
     imageId: { type: 'string', required: false },
     isOt: { type: 'boolean', required: false },
     currency: { type: 'string', required: false, description: 'ISO-4217 code the rikma keeps its books in (PLAN_MULTI_CURRENCY)' },
+    splitRule: { type: 'object', required: false, description: 'When the rikma splits its profits (PLAN_SPLIT_SCHEDULE): { freq: onPropose|daily|weekly|monthly|yearly, weekday?, day?, month? }' },
     vallueIds: { type: 'array', required: false },
     newVallueNames: { type: 'array', required: false }
   },

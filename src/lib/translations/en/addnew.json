@@ -92,7 +92,16 @@
     "ckDesc": "Public description",
     "ckLogo": "Logo (optional)",
     "ckValue": "At least one value",
-    "back": "Back to profile"
+    "back": "Back to profile",
+    "splitLegend": "When profits are split",
+    "splitHint": "Each rikma decides when the money that comes in is split between the partners. You can change it later through a rikma vote.",
+    "cycleAria": "The rikma's life cycle",
+    "cycle1": "Partners take missions and bring resources.",
+    "cycle2": "Approved hours and received resources become each partner's share of the rikma.",
+    "cycle3": "Sales and income are recorded in the rikma.",
+    "cycle4": "The split: {{rule}} — everyone receives by their share.",
+    "cycle5": "Whoever holds more than their share transfers to the others, and each one confirms their own transfer.",
+    "pvSplit": "Profit split"
   },
   "addNewNeed": {
     "hekind": "Kind of value",

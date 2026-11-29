@@ -92,7 +92,16 @@
     "ckDesc": "Descripción pública",
     "ckLogo": "Logo (opcional)",
     "ckValue": "Al menos un valor",
-    "back": "Volver al perfil"
+    "back": "Volver al perfil",
+    "splitLegend": "Cuándo se dividen las ganancias",
+    "splitHint": "Cada rikma decide cuándo el dinero que entra se divide entre los socios. Se puede cambiar después con una votación de la rikma.",
+    "cycleAria": "El ciclo de vida de la rikma",
+    "cycle1": "Los socios toman misiones y aportan recursos.",
+    "cycle2": "Las horas aprobadas y los recursos recibidos se convierten en la parte de cada uno en la rikma.",
+    "cycle3": "Las ventas e ingresos se registran en la rikma.",
+    "cycle4": "La división: {{rule}} — cada uno recibe según su parte.",
+    "cycle5": "Quien tiene más que su parte transfiere a los demás, y cada uno confirma su propia transferencia.",
+    "pvSplit": "División de ganancias"
   },
   "addNewNeed": {
     "hekind": "Tipo de valor",

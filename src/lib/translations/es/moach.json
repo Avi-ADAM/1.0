@@ -679,5 +679,72 @@
   "space": {
     "genesisNotice": "Esta rikma ya se sincroniza en la cadena firmada y todavía no tiene un estado inicial firmado.",
     "genesisCta": "Firmar el estado inicial"
+  },
+  "splitRule": {
+    "title": "Cuándo dividimos",
+    "sub": "La regla de la rikma para cuándo se dividen las ganancias, la próxima división y las anteriores.",
+    "onTable": "Sobre la mesa: {{rule}}",
+    "silenceBy": "El silencio hasta el {{date}} es consentimiento",
+    "round": "Ronda {{count}}",
+    "approve": "Estoy de acuerdo",
+    "youSigned": "Ya aceptaste esta versión",
+    "counter": "Proponer otro momento",
+    "propose": "Proponer otra regla a la rikma",
+    "set": "Definir cuándo dividir",
+    "whenLegend": "¿Cuándo divide la rikma sus ganancias?",
+    "freq": {
+      "onPropose": "Cuando un miembro propone una división y la rikma acepta (sin fecha fija)",
+      "daily": "Una vez al día",
+      "weekly": "Una vez por semana",
+      "monthly": "Una vez al mes",
+      "yearly": "Una vez al año"
+    },
+    "onWeekday": "El día",
+    "onMonthDay": "El día del mes",
+    "onMonth": "En",
+    "shortMonth": "En un mes sin esa fecha — el último día del mes.",
+    "onProposeHint": "Cualquier miembro puede pedir una división, y la fecha en que se cierran los montos se puede negociar.",
+    "preview": "La división será: {{rule}}",
+    "consentHint": "La regla entra en vigor cuando todos los miembros están de acuerdo, o cuando el tiempo de respuesta de la rikma pasa en silencio. Cualquiera puede proponer otra versión.",
+    "sendCounter": "Enviar la contrapropuesta",
+    "send": "Someterla a votación",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "next": "Próxima división",
+    "noneNext": "No hay división planificada. Cualquier miembro puede pedirla desde la pantalla de ventas.",
+    "waiting": "Esperando su fecha",
+    "openVote": "Una propuesta abierta",
+    "projected": "Según la regla",
+    "past": "Divisiones anteriores",
+    "nonePast": "Todavía no hubo ninguna división.",
+    "emptyRun": "No había nada que dividir",
+    "noTransfers": "Sin transferencias: cada uno tenía su parte",
+    "transfers": "{{confirmed}} de {{total}} transferencias confirmadas",
+    "trigger": {
+      "scheduled": "Automática, según la regla",
+      "agreedDate": "En la fecha acordada",
+      "manual": "Por propuesta"
+    },
+    "unchanged": "Esta ya es la regla de la rikma",
+    "applied": "La regla se guardó",
+    "proposed": "La propuesta se envió a la rikma",
+    "signed": "Se registró tu acuerdo",
+    "voteTitle": "Cuándo se dividen las ganancias",
+    "settingsTitle": "Cuándo se dividen las ganancias",
+    "settingsBody": "Definir una regla para dividir — cada día, semana, mes o año — y someterla a votación",
+    "text": {
+      "onPropose": "Cuando un miembro propone y la rikma acepta",
+      "daily": "Cada día",
+      "weekly": "Cada semana, el {{day}}",
+      "monthly": "Cada mes, el día {{day}}",
+      "yearly": "Cada año, el {{date}}"
+    },
+    "freqShort": {
+      "onPropose": "Al proponerse",
+      "daily": "Cada día",
+      "weekly": "Cada semana",
+      "monthly": "Cada mes",
+      "yearly": "Cada año"
+    }
   }
 }

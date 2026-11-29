@@ -403,7 +403,9 @@ const FIELD_DECISIONS = new Set([
   // PLAN_EVENTS_WEBINARS
   'event',
   // PLAN_AGENT_WORK AW2
-  'playbook'
+  'playbook',
+  // PLAN_SPLIT_SCHEDULE
+  'splitRule'
 ]);
 
 /**

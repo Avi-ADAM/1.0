@@ -976,7 +976,8 @@
       "address": "A new address for the rikma",
       "look": "A new look for the public page",
       "event": "Publishing a rikma event",
-      "playbook": "Updating the rikma's playbook"
+      "playbook": "Updating the rikma's playbook",
+      "splitRule": "When profits are split"
     },
     "sub": {
       "stipendFrom": "Funded by {{name}}",
@@ -1357,5 +1358,26 @@
     "joinMission": "Vote on a request to take a mission and join the rikma",
     "resourceReceived": "Request to confirm resource receipt",
     "negoSoonHint": "Negotiation here is coming soon — for now, please share your reason and create a new resource with the desired terms."
+  },
+  "splitDate": {
+    "closesOn": "The amounts close on {{date}}",
+    "closesNow": "The amounts close when approved",
+    "counter": "Propose closing the amounts later",
+    "hint": "The proposal goes back to everyone with the new date, and the rikma's clock starts again. Once agreed, the split runs by itself on that date, on that day's amounts.",
+    "week": "In a week",
+    "twoWeeks": "In two weeks",
+    "month": "In a month",
+    "pick": "Closing date for the amounts",
+    "send": "Send the counter-proposal",
+    "cancel": "Cancel",
+    "sent": "Your proposal for another date was sent to the rikma"
+  },
+  "autoSplit": {
+    "scheduled": "Automatic split by the rikma's rule",
+    "agreedDate": "Split on the agreed date",
+    "onlyTransfer": "The split itself has nothing left to approve — the rikma already agreed. Only the transfer is left to confirm.",
+    "details": "Split details",
+    "giveLine": "Your profit in this split: {{share}}. We recommend giving {{percent}}% of it to 1💗1 — {{amount}}.",
+    "giveCta": "Give to 1💗1"
   }
 }

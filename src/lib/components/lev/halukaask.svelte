@@ -375,6 +375,11 @@
     onHover?.({ id: u });
   }
   import Cards from './cards/haluka.svelte';
+  import SplitCloseDate from './SplitCloseDate.svelte';
+  import { getLevItem } from './levItemContext.js';
+  // The item this card renders — carries the proposal's `closesAt` (PLAN_SPLIT_SCHEDULE §4).
+  const levItem = getLevItem();
+  let closesAt = $derived(levItem?.item?.closesAt ?? null);
 
   function claf(event) {
     let o = event.alr;
@@ -477,6 +482,9 @@
   {hervach}
   tosplitId={pendId}
 />
+{#if levItem}
+  <SplitCloseDate tosplitId={pendId} {projectId} {closesAt} />
+{/if}
 
 <style>
   input[type='text'] {

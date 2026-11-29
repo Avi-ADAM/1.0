@@ -28,6 +28,8 @@ const ALL: Array<[string, MaturedNotice[]]> = [
   ['rikmaDecisionApplied', [N.rikmaDecisionApplied({ projectId: 7, decisionId: 9, decisionName: null })]],
   ['saleClaimMatured', [N.saleClaimMatured({ projectId: 7, holderId: 4, reporterId: 5 })]],
   ['tosplitMatured', [N.tosplitMatured({ projectId: 7 })]],
+  ['scheduledSplitRan', [N.scheduledSplitRan({ projectId: 7, transfers: 2 }), N.scheduledSplitRan({ projectId: 7, transfers: 0 })]],
+  ['agreedSplitDeferred', [N.agreedSplitDeferred({ projectId: 7, closesAt: '2026-12-06T23:59:00.000Z' })]],
   ['maapSettled', [N.maapSettled({ projectId: 7, name: 'R' })]],
   ['maapAwaitsResponsible', [N.maapAwaitsResponsible({ projectId: 7, name: 'R', cycleIndex: 2, responsibleId: 4 })]],
   ['askwantLapsed', [N.askwantLapsed({ requesterId: 5, askwantId: 90, name: 'S', projectName: 'P' })]],

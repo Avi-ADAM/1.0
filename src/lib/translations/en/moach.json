@@ -679,5 +679,72 @@
   "space": {
     "genesisNotice": "This rikma now syncs on the signed chain, and it has no signed opening state yet.",
     "genesisCta": "Sign the opening state"
+  },
+  "splitRule": {
+    "title": "When we split",
+    "sub": "The rikma's rule for when profits are split, the next split and the past ones.",
+    "onTable": "On the table: {{rule}}",
+    "silenceBy": "Silence until {{date}} is consent",
+    "round": "Round {{count}}",
+    "approve": "I agree",
+    "youSigned": "You already agreed to this version",
+    "counter": "Propose another time",
+    "propose": "Propose another rule to the rikma",
+    "set": "Set when to split",
+    "whenLegend": "When does the rikma split its profits?",
+    "freq": {
+      "onPropose": "When a member proposes a split and the rikma agrees (no fixed time)",
+      "daily": "Once a day",
+      "weekly": "Once a week",
+      "monthly": "Once a month",
+      "yearly": "Once a year"
+    },
+    "onWeekday": "On",
+    "onMonthDay": "On day",
+    "onMonth": "In",
+    "shortMonth": "In a month without this date — on that month's last day.",
+    "onProposeHint": "Any member can ask for a split, and the date the amounts close on can be negotiated.",
+    "preview": "The split will be: {{rule}}",
+    "consentHint": "The rule takes effect when every member agrees, or when the rikma's response time passes in silence. Anyone can propose another version.",
+    "sendCounter": "Send the counter-proposal",
+    "send": "Put it to a vote",
+    "save": "Save",
+    "cancel": "Cancel",
+    "next": "Next split",
+    "noneNext": "No split is planned. Any member can ask for one from the sales screen.",
+    "waiting": "Waiting for its date",
+    "openVote": "An open proposal",
+    "projected": "By the rule",
+    "past": "Past splits",
+    "nonePast": "There has been no split yet.",
+    "emptyRun": "There was nothing to split",
+    "noTransfers": "No transfers — everyone held their share",
+    "transfers": "{{confirmed}} of {{total}} transfers confirmed",
+    "trigger": {
+      "scheduled": "Automatic, by the rule",
+      "agreedDate": "On the agreed date",
+      "manual": "By proposal"
+    },
+    "unchanged": "This is already the rikma's rule",
+    "applied": "The rule was saved",
+    "proposed": "The proposal was sent to the rikma",
+    "signed": "Your agreement was recorded",
+    "voteTitle": "When profits are split",
+    "settingsTitle": "When profits are split",
+    "settingsBody": "Set a rule for splitting — every day, week, month or year — and put it to a vote",
+    "text": {
+      "onPropose": "When a member proposes and the rikma agrees",
+      "daily": "Every day",
+      "weekly": "Every week on {{day}}",
+      "monthly": "Every month on day {{day}}",
+      "yearly": "Every year on {{date}}"
+    },
+    "freqShort": {
+      "onPropose": "When proposed",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    }
   }
 }

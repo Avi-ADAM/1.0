@@ -2,6 +2,7 @@
   import Diun from './diun.svelte';
   import { toast } from 'svelte-sonner';
   import DidigetCard from './cards/didigetCard.svelte';
+  import AutoSplitNote from './AutoSplitNote.svelte';
   import { executeAction } from '$lib/client/actionClient';
 
   import { lang } from '$lib/stores/lang.js';
@@ -486,6 +487,7 @@ id: ${pendId}
   {confirmed}
   {low}
 />
+<AutoSplitNote />
 
 <style>
 

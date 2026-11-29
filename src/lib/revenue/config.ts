@@ -38,10 +38,12 @@ export const SITE_SHARE_TREASURY_USER_ID = '';
 
 /**
  * Suggested percentages. Placeholder defaults — the exact numbers are a config
- * parameter, not hard policy (PLAN §3.1).
+ * parameter, not hard policy (PLAN §3.1). `pctProvider` is the suggestion to
+ * each partner on their own share of a split — 1% since 2026-11-29
+ * (PLAN_SPLIT_SCHEDULE §3.2); a suggestion the partner can raise, lower or skip.
  */
 export const DEFAULT_SITE_SHARE_CONFIG: SiteShareConfig = {
-  pctProvider: 0.03,
+  pctProvider: 0.01,
   pctCustomer: 0.02,
   min: null,
   max: null

@@ -7,6 +7,7 @@ import { playbookQids } from './qidsPlaybooks.js';
 import { shippingQids } from './qidsShipping.js';
 import { eventsQids } from './qidsEvents.js';
 import { growthQids } from './qidsGrowth.js';
+import { splitScheduleQids } from './qidsSplitSchedule.js';
 
 /**
  * "Not archived by a rikma decision" (PLAN_OBJECT_ARCHIVAL).
@@ -5051,11 +5052,11 @@ ${PROMO_DECISION_FIELDS}
                   }
                 }
               }
-              tosplits(filters: { finished: { eq: false } }) {
+              tosplits(filters: { finished: { eq: false }, planState: { null: true } }) {
                 data {
                   id
                   attributes {
-                    name
+                    name closesAt
                     halukas {
                       data {
                         id
@@ -5153,7 +5154,7 @@ ${PROMO_DECISION_FIELDS}
                     tosplit {
                       data {
                         id
-                        attributes {
+                        attributes { trigger closesAt
                           halukas {
                             data {
                               id
@@ -10809,7 +10810,7 @@ export const moachQids = {
     project(id: $pid) {
       data {
         attributes {
-          tosplits(filters: { finished: { eq: false } }) {
+          tosplits(filters: { finished: { eq: false }, planState: { null: true } }) {
             data {
               id
               attributes {
@@ -10961,7 +10962,7 @@ export const moachQids = {
     project(id: $pid) {
       data {
         attributes {
-          tosplits(filters: { finished: { eq: false } }) {
+          tosplits(filters: { finished: { eq: false }, planState: { null: true } }) {
             data { id attributes { name vots { what why users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } } } } }
           }
           decisions(filters: { archived: { eq: false } }) {
@@ -11009,7 +11010,7 @@ export const moachQids = {
         attributes {
           pmashes(filters: { archived: { eq: false } }) { data { id } }
           pendms(filters: { archived: { eq: false } }) { data { id } }
-          tosplits(filters: { finished: { eq: false } }) { data { id } }
+          tosplits(filters: { finished: { eq: false }, planState: { null: true } }) { data { id } }
           decisions(filters: { archived: { eq: false } }) { data { id } }
           askms(filters: { archived: { eq: false } }) { data { id } }
           finiapruvals(filters: { archived: { eq: false } }) { data { id } }
@@ -12487,7 +12488,7 @@ export const qids = {
                 }
               }
               # Split proposals - members vote via tosplits.vots (ordered)
-              tosplits(filters: { finished: { eq: false } }) {
+              tosplits(filters: { finished: { eq: false }, planState: { null: true } }) {
                 data {
                   id
                   attributes {
@@ -13773,11 +13774,11 @@ ${PROMO_DECISION_FIELDS}
                   }
                 }
               }
-              tosplits(filters: { finished: { eq: false } }) {
+              tosplits(filters: { finished: { eq: false }, planState: { null: true } }) {
                 data {
                   id
                   attributes {
-                    name
+                    name closesAt
                     halukas {
                       data {
                         id
@@ -18977,7 +18978,8 @@ ${PROMO_DECISION_FIELDS}
   ...playbookQids,
   ...shippingQids,
   ...eventsQids,
-  ...growthQids
+  ...growthQids,
+  ...splitScheduleQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for

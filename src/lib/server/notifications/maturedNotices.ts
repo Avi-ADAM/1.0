@@ -419,6 +419,50 @@ export function tosplitMatured(p: { projectId: Id }): MaturedNotice {
   };
 }
 
+/**
+ * A scheduled (or agreed-date) split ran by itself (PLAN_SPLIT_SCHEDULE §3).
+ * Nothing to approve — the rikma agreed on the rule — but every member may owe
+ * or be owed a transfer, and the heart now shows it.
+ */
+export function scheduledSplitRan(p: { projectId: Id; transfers: number }): MaturedNotice {
+  return {
+    kind: 'tosplit',
+    intent: p.transfers > 0 ? 'outcome' : 'ambient',
+    to: { projectId: p.projectId },
+    title: L('החלוקה האוטומטית בוצעה', 'The scheduled profit split ran', 'تم تنفيذ تقسيم الأرباح المجدول'),
+    body:
+      p.transfers > 0
+        ? L(
+            'הרקמה הסכימה מראש מתי מחלקים, ולכן החלוקה נכנסה לתוקף. אם יש העברה שעליך לעשות או לקבל — היא מחכה לאישורך בלב.',
+            'The rikma agreed in advance when to split, so the split took effect. If you have a transfer to make or receive, it is waiting for you in your heart.',
+            'اتفقت الريكما مسبقًا على موعد التقسيم، لذلك أصبح التقسيم ساريًا. إن كان لديك تحويل لتقوم به أو تستلمه، فهو بانتظارك في القلب.'
+          )
+        : L(
+            'הרקמה הסכימה מראש מתי מחלקים, ולכן החלוקה נכנסה לתוקף. כל אחד כבר מחזיק את חלקו — אין העברות.',
+            'The rikma agreed in advance when to split, so the split took effect. Everyone already holds their share — no transfers.',
+            'اتفقت الريكما مسبقًا على موعد التقسيم، لذلك أصبح التقسيم ساريًا. كلٌّ يحتفظ بحصته — لا تحويلات.'
+          ),
+    url: moach(p.projectId, 'split')
+  };
+}
+
+/** An agreed split whose closing date is still ahead — it waits for that date. */
+export function agreedSplitDeferred(p: { projectId: Id; closesAt: string }): MaturedNotice {
+  const day = p.closesAt.slice(0, 10);
+  return {
+    kind: 'tosplit',
+    intent: 'outcome',
+    to: { projectId: p.projectId },
+    title: L('מועד החלוקה סוכם', 'The split date was agreed', 'تم الاتفاق على موعد التقسيم'),
+    body: L(
+      `הסכומים ייסגרו ב-${day} והחלוקה תתבצע אז מעצמה.`,
+      `The amounts close on ${day}, and the split will run by itself then.`,
+      `ستُغلق المبالغ في ${day} وسيُنفَّذ التقسيم تلقائيًا حينها.`
+    ),
+    url: moach(p.projectId, 'split')
+  };
+}
+
 export function maapSettled(p: { projectId: Id; name: string }): MaturedNotice {
   return {
     kind: 'maap',

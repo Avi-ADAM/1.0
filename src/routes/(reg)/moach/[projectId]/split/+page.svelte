@@ -13,6 +13,7 @@
   import ShareCalculator from '$lib/components/split/ShareCalculator.svelte';
   import ValueBreakdown from '$lib/components/split/ValueBreakdown.svelte';
   import SplitsArchive from '$lib/components/prPr/SplitsArchive.svelte';
+  import SplitCalendar from '$lib/components/split/SplitCalendar.svelte';
   import SpaceProjectionShadow from '$lib/components/consent/SpaceProjectionShadow.svelte';
 
   const moachStore = getMoachStore();
@@ -138,6 +139,11 @@
         <a href="/moach/{projectId}/open" class="empty-cta">{$t('moach.split.emptyCta')}</a>
       </section>
     {/if}
+
+    <!-- When the rikma splits: its rule, the next split, the past ones (PLAN_SPLIT_SCHEDULE §5). -->
+    {#key projectId}
+      <SplitCalendar {projectId} myId={page.data.uid ?? null} />
+    {/key}
 
     <SplitsArchive {projectId} />
   {/if}

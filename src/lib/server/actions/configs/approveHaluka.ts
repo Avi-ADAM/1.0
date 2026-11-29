@@ -13,6 +13,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { applyTosplitApproval } from '$lib/server/haluka/applyTosplitApproval';
+import { readPlan, shouldDefer, deferAgreedSplit, runAs } from '$lib/server/haluka/splitSchedule';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 const approveHalukaHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -24,6 +25,22 @@ const approveHalukaHandler: ActionExecutionHandler = async (params, context, { s
     users_permissions_user: String(u.users_permissions_user?.data?.id || u.id || u)
   }));
   vots.push({ what: true, users_permissions_user: String(userId) });
+
+  // Everyone agreed — on amounts that close later (PLAN_SPLIT_SCHEDULE §4).
+  // The split waits for that date and runs on the numbers of that day, exactly
+  // as the silence path in /api/timegrama/tosplit does. Before 1.0b the plan
+  // cannot be read and this is the ordinary approval below.
+  const plan = await readPlan(runAs(strapi, context.fetch), String(tosplitId));
+  if (shouldDefer(plan, new Date())) {
+    await deferAgreedSplit(runAs(strapi, context.fetch), plan, vots);
+    return {
+      data: { deferred: true, closesAt: plan.closesAt.toISOString() },
+      updateStrategy: {
+        type: 'refetchScope',
+        config: { dataKeys: ['halukas'], projectId: String(params.projectId) }
+      }
+    };
+  }
 
   // Steps 1-4 live in the shared helper so that this path and the restime
   // maturation in the timegrama finalizer cannot drift apart.
@@ -117,6 +134,18 @@ export const approveHalukaConfig: ActionConfig = {
       title: { he: 'חלוקה אושרה!', en: 'Division Approved!', ar: 'تمت الموافقة على التقسيم!' },
       body: { he: 'החלוקה אושרה על ידי כל המשתתפים', en: 'The division has been approved by all participants', ar: 'تمت الموافقة على التقسيم من قبل جميع المشاركين' }
     },
+    // Agreed on a later closing date: the split has not happened yet — say so.
+    templatesFor: (_p, r) =>
+      r?.data?.deferred
+        ? {
+            title: { he: 'מועד החלוקה סוכם', en: 'The split date was agreed', ar: 'تم الاتفاق على موعد التقسيم' },
+            body: {
+              he: `הסכומים ייסגרו ב-${String(r.data.closesAt).slice(0, 10)} והחלוקה תתבצע אז מעצמה`,
+              en: `The amounts close on ${String(r.data.closesAt).slice(0, 10)}, and the split will run by itself then`,
+              ar: `ستُغلق المبالغ في ${String(r.data.closesAt).slice(0, 10)} وسيُنفَّذ التقسيم تلقائيًا حينها`
+            }
+          }
+        : undefined,
     // A rikma-wide result on money: shares changed, nothing awaited from anyone.
     intent: 'outcome',
     emailTemplate: 'HalukaApproved',

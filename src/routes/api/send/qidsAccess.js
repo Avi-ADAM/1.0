@@ -1074,4 +1074,14 @@ export const qidsAccess = {
   'mcpPartnerTerms': { allow: ['serviceAdmin'] }, // MCP findPartnersTool step 1; catalogue ids only, no people
   'mcpFindPartners': { allow: ['serviceAdmin'] }, // MCP findPartnersTool; names only of the opted-in
   'mcpCountPartners': { allow: ['serviceAdmin'] }, // MCP findPartnersTool fallback; a count, no people
+  // PLAN_SPLIT_SCHEDULE — server-only: the split-rule actions and the TIMEGRAMA run.
+  'splitRunFinancials': { allow: ['serviceAdmin'] },
+  'splitPlanRead': { allow: ['serviceAdmin'] },
+  'splitPlanUpdate': { allow: ['serviceAdmin'] },
+  'splitWaitingOfProject': { allow: ['serviceAdmin'] },
+  'splitRuleWrite': { allow: ['serviceAdmin'] },
+  'splitRuleDecisionCreate': { allow: ['serviceAdmin'] },
+  'splitRuleDecisionRead': { allow: ['serviceAdmin'] },
+  'splitRuleDecisionCounter': { allow: ['serviceAdmin'] },
+  'splitCalendarRead': { allow: ['serviceAdmin'] },
 };

@@ -28,6 +28,7 @@ import { signStipend } from '$lib/server/stipend/vote.js';
 import { signRikmaStakeConfig } from './rikmaStake.js';
 import { signPromoDecision } from '$lib/server/promotions/decision';
 import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
+import { applySplitRuleDecision } from '$lib/server/haluka/splitSchedule';
 import { decisionToAmend, amendToStrapiWrite, type Amend } from '$lib/consent/specs/projectAmend';
 import { applyEventDecision } from '$lib/server/events/publish';
 import { applyPlaybookDecision } from '$lib/server/playbooks/store';
@@ -531,6 +532,18 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
         if (!out.applied) console.warn('[voteOnDecision:playbook] approved but not applied:', { decisionId, reason: 'reason' in out ? out.reason : null });
       } catch (e) {
         console.error('[voteOnDecision:playbook] approved but not applied:', { decisionId, error: e });
+      }
+    } else if (kind === 'splitRule') {
+      // PLAN_SPLIT_SCHEDULE §2.1 — the same applier the restime-silence path
+      // uses: the rule, then the waiting run that matches it.
+      try {
+        await applySplitRuleDecision(
+          (qid, vars) => strapi.execute(qid, vars as Record<string, any>, undefined, context.fetch),
+          String(decisionId),
+          String(projectId),
+        );
+      } catch (e) {
+        console.error('[voteOnDecision:splitRule] approved but not applied:', { decisionId, error: e });
       }
     } else if (kind === 'event') {
       // PLAN_EVENTS_WEBINARS — the same applier the restime-silence path uses.

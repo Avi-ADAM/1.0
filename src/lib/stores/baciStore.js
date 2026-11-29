@@ -9,7 +9,9 @@ const getInitialState = () => ({
     selected: [],
     restime: "feh",
     timeToP: "already",
-    ont: false
+    ont: false,
+    // When the rikma splits its profits (PLAN_SPLIT_SCHEDULE): a cycle the founder sees from day one.
+    splitRule: { freq: 'monthly', day: 1 }
 });
 
 export const baciStore = writable(getInitialState());

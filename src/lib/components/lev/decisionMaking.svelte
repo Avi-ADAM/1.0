@@ -1,6 +1,7 @@
 <script>
   import Money from '$lib/components/money/Money.svelte';
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
+  import { splitRuleText } from '$lib/haluka/splitRuleText';
   import { get } from 'svelte/store';
   import { Portal } from 'bits-ui';
   import { executeAction } from '$lib/client/actionClient';
@@ -151,6 +152,13 @@
             openmissionName = $t(`rikmaLook.card.${kind}Title`);
             decisionLook = result.data.look ?? null;
             decisionPreviewHref = result.data.previewHref ?? '';
+          }
+          // PLAN_SPLIT_SCHEDULE: when the rikma splits its profits, in words.
+          // Countering it (another time) happens on the split screen's calendar.
+          if (kind === 'splitRule') {
+            openmissionName = $t('moach.splitRule.voteTitle');
+            decisionCurrentValue = result.data.currentRule ? splitRuleText($t, result.data.currentRule, $locale) : '';
+            decisionNewValue = result.data.newRule ? splitRuleText($t, result.data.newRule, $locale) : '';
           }
           // PLAN_EVENTS_WEBINARS: an event page about to go public.
           if (kind === 'event') {

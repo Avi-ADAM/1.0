@@ -977,7 +977,8 @@
       "address": "Nueva dirección para la rikma",
       "look": "Nuevo aspecto para la página pública",
       "event": "Publicar un evento de la rikma",
-      "playbook": "Actualizar el manual de trabajo de la rikma"
+      "playbook": "Actualizar el manual de trabajo de la rikma",
+      "splitRule": "Cuándo se dividen las ganancias"
     },
     "sub": {
       "stipendFrom": "Financiado por {{name}}",
@@ -1358,5 +1359,26 @@
     "joinMission": "Votación sobre una solicitud para realizar una misión y unirse a la rikma",
     "resourceReceived": "Solicitud para confirmar la recepción del recurso",
     "negoSoonHint": "La negociación aquí estará disponible pronto; por ahora indica el motivo y crea un nuevo recurso con las condiciones deseadas."
+  },
+  "splitDate": {
+    "closesOn": "Los montos se cierran el {{date}}",
+    "closesNow": "Los montos se cierran al aprobarse",
+    "counter": "Proponer cerrar los montos más tarde",
+    "hint": "La propuesta vuelve a todos con la nueva fecha y el reloj de la rikma empieza de nuevo. Una vez acordada, la división se hace sola en esa fecha, con los montos de ese día.",
+    "week": "En una semana",
+    "twoWeeks": "En dos semanas",
+    "month": "En un mes",
+    "pick": "Fecha de cierre de los montos",
+    "send": "Enviar la contrapropuesta",
+    "cancel": "Cancelar",
+    "sent": "Tu propuesta de otra fecha se envió a la rikma"
+  },
+  "autoSplit": {
+    "scheduled": "División automática según la regla de la rikma",
+    "agreedDate": "División en la fecha acordada",
+    "onlyTransfer": "La división en sí no tiene nada que aprobar: la rikma ya estuvo de acuerdo. Solo queda confirmar la transferencia.",
+    "details": "Detalles de la división",
+    "giveLine": "Tu ganancia en esta división: {{share}}. Te recomendamos dar el {{percent}}% a 1💗1: {{amount}}.",
+    "giveCta": "Dar a 1💗1"
   }
 }

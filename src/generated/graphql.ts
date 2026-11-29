@@ -3012,6 +3012,7 @@ export type Decision = {
   newPlaybook?: Maybe<Scalars['String']['output']>;
   newPromoPolicy?: Maybe<Scalars['JSON']['output']>;
   newSlug?: Maybe<Scalars['String']['output']>;
+  newSplitRule?: Maybe<Scalars['JSON']['output']>;
   newWlink?: Maybe<Scalars['String']['output']>;
   newname?: Maybe<Scalars['String']['output']>;
   newpic?: Maybe<UploadFileEntityResponse>;
@@ -3195,6 +3196,7 @@ export type DecisionFiltersInput = {
   newPlaybook?: InputMaybe<StringFilterInput>;
   newPromoPolicy?: InputMaybe<JsonFilterInput>;
   newSlug?: InputMaybe<StringFilterInput>;
+  newSplitRule?: InputMaybe<JsonFilterInput>;
   newWlink?: InputMaybe<StringFilterInput>;
   newname?: InputMaybe<StringFilterInput>;
   newprides?: InputMaybe<StringFilterInput>;
@@ -3270,6 +3272,7 @@ export type DecisionInput = {
   newPlaybook?: InputMaybe<Scalars['String']['input']>;
   newPromoPolicy?: InputMaybe<Scalars['JSON']['input']>;
   newSlug?: InputMaybe<Scalars['String']['input']>;
+  newSplitRule?: InputMaybe<Scalars['JSON']['input']>;
   newWlink?: InputMaybe<Scalars['String']['input']>;
   newname?: InputMaybe<Scalars['String']['input']>;
   newpic?: InputMaybe<Scalars['ID']['input']>;
@@ -3724,6 +3727,7 @@ export enum Enum_Decision_Kind {
   RikmaStake = 'rikmaStake',
   SaleClaim = 'saleClaim',
   ShiftSwap = 'shiftSwap',
+  SplitRule = 'splitRule',
   StipendPledge = 'stipendPledge',
   StipendProgram = 'stipendProgram',
   TimtoM = 'timtoM',
@@ -4861,12 +4865,25 @@ export enum Enum_Texttranslation_Tgtlang {
   Ru = 'ru'
 }
 
+export enum Enum_Tosplit_Planstate {
+  Cancelled = 'cancelled',
+  Empty = 'empty',
+  Ran = 'ran',
+  Waiting = 'waiting'
+}
+
 export enum Enum_Tosplit_Split_Origin {
   Equal = 'equal',
   Manual = 'manual',
   WillingnessPareto = 'willingness_pareto',
   WillingnessProportional = 'willingness_proportional',
   WillingnessVickrey = 'willingness_vickrey'
+}
+
+export enum Enum_Tosplit_Trigger {
+  AgreedDate = 'agreedDate',
+  Manual = 'manual',
+  Scheduled = 'scheduled'
 }
 
 export enum Enum_Userspermissionsuser_Autotranslate {
@@ -15731,6 +15748,7 @@ export type Project = {
   slug?: Maybe<Scalars['String']['output']>;
   space_docs?: Maybe<SpaceDocRelationResponseCollection>;
   spirit?: Maybe<Enum_Project_Spirit>;
+  splitRule?: Maybe<Scalars['JSON']['output']>;
   sps?: Maybe<SpRelationResponseCollection>;
   stakes_held?: Maybe<RikmaStakeRelationResponseCollection>;
   stakes_hosted?: Maybe<RikmaStakeRelationResponseCollection>;
@@ -16396,6 +16414,7 @@ export type ProjectFiltersInput = {
   slug?: InputMaybe<StringFilterInput>;
   space_docs?: InputMaybe<SpaceDocFiltersInput>;
   spirit?: InputMaybe<StringFilterInput>;
+  splitRule?: InputMaybe<JsonFilterInput>;
   sps?: InputMaybe<SpFiltersInput>;
   stakes_held?: InputMaybe<RikmaStakeFiltersInput>;
   stakes_hosted?: InputMaybe<RikmaStakeFiltersInput>;
@@ -16520,6 +16539,7 @@ export type ProjectInput = {
   slug?: InputMaybe<Scalars['String']['input']>;
   space_docs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   spirit?: InputMaybe<Enum_Project_Spirit>;
+  splitRule?: InputMaybe<Scalars['JSON']['input']>;
   sps?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   stakes_held?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   stakes_hosted?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -23343,6 +23363,7 @@ export type TimerRelationResponseCollection = {
 
 export type Tosplit = {
   __typename?: 'Tosplit';
+  closesAt?: Maybe<Scalars['DateTime']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   finished?: Maybe<Scalars['Boolean']['output']>;
   halukas?: Maybe<HalukaRelationResponseCollection>;
@@ -23350,6 +23371,7 @@ export type Tosplit = {
   locale?: Maybe<Scalars['String']['output']>;
   localizations?: Maybe<TosplitRelationResponseCollection>;
   name?: Maybe<Scalars['String']['output']>;
+  planState?: Maybe<Enum_Tosplit_Planstate>;
   prectentage?: Maybe<Scalars['Float']['output']>;
   project?: Maybe<ProjectEntityResponse>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -23360,6 +23382,7 @@ export type Tosplit = {
   site_share_contributions?: Maybe<SiteShareContributionRelationResponseCollection>;
   split_origin?: Maybe<Enum_Tosplit_Split_Origin>;
   timegrama?: Maybe<TimegramaEntityResponse>;
+  trigger?: Maybe<Enum_Tosplit_Trigger>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   vots?: Maybe<Array<Maybe<ComponentProjectsVots>>>;
   whynow?: Maybe<Scalars['String']['output']>;
@@ -23445,6 +23468,7 @@ export type TosplitEntityResponseCollection = {
 
 export type TosplitFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<TosplitFiltersInput>>>;
+  closesAt?: InputMaybe<DateTimeFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   finished?: InputMaybe<BooleanFilterInput>;
   halukas?: InputMaybe<HalukaFiltersInput>;
@@ -23455,6 +23479,7 @@ export type TosplitFiltersInput = {
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<TosplitFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<TosplitFiltersInput>>>;
+  planState?: InputMaybe<StringFilterInput>;
   prectentage?: InputMaybe<FloatFilterInput>;
   project?: InputMaybe<ProjectFiltersInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
@@ -23465,16 +23490,19 @@ export type TosplitFiltersInput = {
   site_share_contributions?: InputMaybe<SiteShareContributionFiltersInput>;
   split_origin?: InputMaybe<StringFilterInput>;
   timegrama?: InputMaybe<TimegramaFiltersInput>;
+  trigger?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   vots?: InputMaybe<ComponentProjectsVotsFiltersInput>;
   whynow?: InputMaybe<StringFilterInput>;
 };
 
 export type TosplitInput = {
+  closesAt?: InputMaybe<Scalars['DateTime']['input']>;
   finished?: InputMaybe<Scalars['Boolean']['input']>;
   halukas?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   hervachti?: InputMaybe<Array<InputMaybe<ComponentProjectsHervachtiInput>>>;
   name?: InputMaybe<Scalars['String']['input']>;
+  planState?: InputMaybe<Enum_Tosplit_Planstate>;
   prectentage?: InputMaybe<Scalars['Float']['input']>;
   project?: InputMaybe<Scalars['ID']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
@@ -23485,6 +23513,7 @@ export type TosplitInput = {
   site_share_contributions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   split_origin?: InputMaybe<Enum_Tosplit_Split_Origin>;
   timegrama?: InputMaybe<Scalars['ID']['input']>;
+  trigger?: InputMaybe<Enum_Tosplit_Trigger>;
   vots?: InputMaybe<Array<InputMaybe<ComponentProjectsVotsInput>>>;
   whynow?: InputMaybe<Scalars['String']['input']>;
 };

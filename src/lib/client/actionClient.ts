@@ -396,6 +396,11 @@ export type ActionKey =
   | 'ensureStageForum'
   | 'updateProjectDetails'
   | 'proposeRikmaIdentity'
+  // When the rikma splits its profits (PLAN_SPLIT_SCHEDULE)
+  | 'proposeSplitRule'
+  | 'counterSplitRule'
+  | 'counterTosplitDate'
+  | 'getSplitCalendar'
   | 'checkRikmaSlug'
   | 'createResource'
   | 'setRikmaCurrency'

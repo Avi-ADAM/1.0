@@ -45,6 +45,7 @@ import { closeFiniapruvalConfig } from './closeFiniapruval.js';
 import { counterFiniapruvalConfig } from './counterFiniapruval.js';
 import { updateProjectDetailsConfig } from './updateProjectDetails.js';
 import { proposeRikmaIdentityConfig } from './proposeRikmaIdentity.js';
+import { proposeSplitRuleConfig, counterSplitRuleConfig, counterTosplitDateConfig, getSplitCalendarConfig } from './splitSchedule.js';
 import { checkRikmaSlugConfig } from './checkRikmaSlug.js';
 import { setRikmaCurrencyConfig } from './setRikmaCurrency.js';
 import { completeMissionConfig } from './completeMission.js';
@@ -345,6 +346,11 @@ export function registerAllActions(): void {
   registerAction(counterFiniapruvalConfig);
   registerAction(updateProjectDetailsConfig);
   registerAction(proposeRikmaIdentityConfig);
+  // When the rikma splits its profits (PLAN_SPLIT_SCHEDULE)
+  registerAction(proposeSplitRuleConfig);
+  registerAction(counterSplitRuleConfig);
+  registerAction(counterTosplitDateConfig);
+  registerAction(getSplitCalendarConfig);
   registerAction(checkRikmaSlugConfig);
   registerAction(setRikmaCurrencyConfig);
 
@@ -737,6 +743,10 @@ export {
   counterFiniapruvalConfig,
   updateProjectDetailsConfig,
   proposeRikmaIdentityConfig,
+  proposeSplitRuleConfig,
+  counterSplitRuleConfig,
+  counterTosplitDateConfig,
+  getSplitCalendarConfig,
   checkRikmaSlugConfig,
   setRikmaCurrencyConfig,
   createProcessConfig,

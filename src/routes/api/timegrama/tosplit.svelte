@@ -36,7 +36,8 @@
   // Server-only secret — this module is imported only by timegrama/+server.js.
   import { env } from '$env/dynamic/private';
   import { tellMatured } from '$lib/server/notifications/matured';
-  import { tosplitMatured } from '$lib/server/notifications/maturedNotices';
+  import { tosplitMatured, scheduledSplitRan, agreedSplitDeferred } from '$lib/server/notifications/maturedNotices';
+  import { readPlan, isWaitingRun, shouldDefer, deferAgreedSplit, runPlannedSplit, runAs } from '$lib/server/haluka/splitSchedule';
 
   /** Close the clock. Every path that decides not to act ends here. */
   async function markDone(taid, why) {
@@ -57,6 +58,27 @@
   };
 
   export async function Tosplit(id, taid, fetch) {
+    // A waiting run (PLAN_SPLIT_SCHEDULE §3): its clock is the run itself, not
+    // a silence window. `readPlan` is null before 1.0b — then this is the
+    // ordinary maturation below, exactly as before.
+    const run = runAs(strapi);
+    const plan = await readPlan(run, String(id));
+    if (isWaitingRun(plan)) {
+      try {
+        const out = await runPlannedSplit(run, strapi, String(id));
+        if (out.outcome === 'notYet') return; // fired early — the next pass runs it
+        console.log('[timegrama/tosplit] planned split', { tosplitId: id, outcome: out.outcome });
+        if (out.outcome === 'ran') {
+          await tellMatured(scheduledSplitRan({ projectId: out.projectId, transfers: out.plan.transfers.length }), fetch);
+        }
+        return markDone(taid, `planned split ${id}: ${out.outcome}`);
+      } catch (e) {
+        // Nothing was written (runPlannedSplit throws only before the first
+        // write) — leave the clock open for the next pass.
+        console.error(`[timegrama/tosplit] planned split ${id} failed, will retry:`, e);
+        return;
+      }
+    }
     try {
       const res = await strapi.execute('173getTosplitForFinalize', { id: String(id) });
       const tosplit = res?.data?.tosplit?.data;
@@ -86,15 +108,25 @@
         return markDone(taid, `tosplit ${id} has an objection`);
       }
 
+      const realVots = vots
+        .filter((v) => v.users_permissions_user)
+        .map((v) => ({ what: v.what === true, users_permissions_user: v.users_permissions_user }));
+
+      // Agreed — but on amounts that close later (PLAN_SPLIT_SCHEDULE §4).
+      // It waits for that date instead of settling on today's numbers.
+      if (shouldDefer(plan, new Date())) {
+        await deferAgreedSplit(run, plan, realVots);
+        await tellMatured(agreedSplitDeferred({ projectId: a.project?.data?.id, closesAt: plan.closesAt.toISOString() }), fetch);
+        return markDone(taid, `tosplit ${id} agreed, waits for ${plan.closesAt.toISOString()}`);
+      }
+
       await applyTosplitApproval(
         strapi,
         {},
         {
           tosplitId: String(id),
           // Only real signatures — see the header note.
-          vots: vots
-            .filter((v) => v.users_permissions_user)
-            .map((v) => ({ what: v.what === true, users_permissions_user: v.users_permissions_user })),
+          vots: realVots,
           halukot: (a.halukas?.data || []).map((h) => ({ id: h.id })),
           sales: (a.sales?.data || []).map((s) => ({ id: s.id })),
           // Recomputed here from the Tosplit itself. On the card the client

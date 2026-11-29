@@ -20,6 +20,8 @@
   import { onMount, onDestroy, untrack, tick } from 'svelte';
   import Uplad from '../userPr/uploadPic.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
+  import SplitRulePicker from '$lib/components/split/SplitRulePicker.svelte';
+  import { splitRuleText } from '$lib/haluka/splitRuleText';
   import RichText from '$lib/celim/ui/richText.svelte';
 
   /**
@@ -101,6 +103,8 @@
         timeToP: $baciStore.timeToP,
         imageId: $baciStore.imageId ? String($baciStore.imageId) : undefined,
         isOt: $baciStore.ont,
+        // When the rikma splits its profits — the founder sets it here (PLAN_SPLIT_SCHEDULE).
+        splitRule: $baciStore.splitRule ?? undefined,
         // A new rikma keeps its books in its founder's currency by default
         // (PLAN_MULTI_CURRENCY); changeable in its settings while no money exists.
         currency: money.currency,
@@ -195,6 +199,8 @@
   let pendingItems = $state(0);
   onMount(() => {
     pendingItems = countStashedItems(peekSeedPlan());
+    // A draft saved before the split rule existed carries none — start it at the default.
+    if (!$baciStore.splitRule) $baciStore.splitRule = { freq: 'monthly', day: 1 };
   });
 
   onMount(async () => {
@@ -726,6 +732,22 @@
               {/each}
             </div>
           </fieldset>
+
+          <!-- When the rikma splits its profits (PLAN_SPLIT_SCHEDULE): set at birth, so
+               the founder sees the whole cycle — from work to a transfer — before the
+               first hour is logged. Changing it later is a rikma vote. -->
+          <fieldset class="bc-fieldset">
+            <legend class="bc-legend">{$t('addnew.baci.splitLegend')}</legend>
+            <small class="bc-hint bc-legend-hint">{$t('addnew.baci.splitHint')}</small>
+            <SplitRulePicker bind:rule={$baciStore.splitRule} name="baci-split" />
+            <ol class="bc-cycle" aria-label={$t('addnew.baci.cycleAria')}>
+              <li>{$t('addnew.baci.cycle1')}</li>
+              <li>{$t('addnew.baci.cycle2')}</li>
+              <li>{$t('addnew.baci.cycle3')}</li>
+              <li>{$t('addnew.baci.cycle4', { rule: splitRuleText($t, $baciStore.splitRule, $lang) })}</li>
+              <li>{$t('addnew.baci.cycle5')}</li>
+            </ol>
+          </fieldset>
         </section>
 
         <!-- submit -->
@@ -794,6 +816,7 @@
                 <dd>{$baciStore.ont ? $t('addnew.baci.typeOngoing') : $t('addnew.baci.typeOnce')}</dd>
               </div>
               <div><dt>{$t('addnew.baci.pvProfit')}</dt><dd>{profitLabel}</dd></div>
+              <div><dt>{$t('addnew.baci.pvSplit')}</dt><dd>{splitRuleText($t, $baciStore.splitRule, $lang)}</dd></div>
               <div><dt>{$t('addnew.baci.pvPartners')}</dt><dd>{$t('addnew.baci.pvPartnersVal')}</dd></div>
             </dl>
           </div>
@@ -1471,6 +1494,18 @@
     color: #2e2106;
     border-color: var(--bc-gold);
     box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.7), 0 0 18px rgba(238, 232, 170, 0.25);
+  }
+  .bc-cycle {
+    margin: 4px 0 0;
+    padding: 12px 16px;
+    padding-inline-start: 32px;
+    border-radius: 14px;
+    border: 1px solid rgba(2, 255, 187, 0.22);
+    background: rgba(2, 255, 187, 0.06);
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    list-style: decimal;
   }
   .bc-silence {
     display: flex;
