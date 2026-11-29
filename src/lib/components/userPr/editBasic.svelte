@@ -671,6 +671,21 @@
       {#if changePassword}
         <div class="space-y-3 rounded-xl border border-surfaceLine bg-surface2 p-4">
           {#if beforePasswordChange}
+            <!-- The account this password belongs to, for the browser's
+                 password manager. Without it the manager pairs the new
+                 password with the nearest text field above — the display
+                 name — and later fills that name into the login's email
+                 field (act 42). -->
+            <input
+              type="email"
+              name="username"
+              autocomplete="username"
+              value={mail ?? ''}
+              readonly
+              hidden
+              tabindex="-1"
+              aria-hidden="true"
+            />
             <div>
               <label for="old-pass" class={fieldLabel}>{$t('pages.editBasic.oldPass')}</label>
               <input

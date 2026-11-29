@@ -737,6 +737,7 @@
             </li>
           {/each}
         </ul>
+        <a href="/structure" class="hm-textlink hm-ring-more">{$t('home.circle.structureCta')}</a>
       </div>
 
       <div id="concierge" class="hm-concierge">
@@ -2149,6 +2150,11 @@
   }
   .hm-ring li.entry {
     border: 2px solid var(--hm-accent);
+  }
+  .hm .hm-ring-more {
+    display: flex;
+    width: fit-content;
+    margin: 14px auto 0;
   }
   .hm-ring-legend {
     display: flex;

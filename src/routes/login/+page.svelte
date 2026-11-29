@@ -132,7 +132,7 @@
         use:validate={email}
         placeholder={$t('auth.login.emailPlaceholder')}
         aria-required="true"
-        autocomplete="email"
+        autocomplete="username"
         dir="ltr"
       />
     </div>

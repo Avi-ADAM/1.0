@@ -105,7 +105,7 @@
             name="email"
             bind:value={email}
             placeholder="you@email.com"
-            autocomplete="email"
+            autocomplete="username"
             class="input"
             class:prefilled={emailPrefilled}
             readonly={emailPrefilled}
