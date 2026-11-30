@@ -70,6 +70,34 @@ export function sanitize(name, props = {}) {
 }
 
 /**
+ * Events fired before the tracker script finished loading. An event sent from
+ * `onMount` of a page reached by a full load — `agreement_back`, the return
+ * from agreement.1lev1.com — runs before the deferred script has defined
+ * `window.umami`, and used to be dropped without a trace. They wait here and
+ * go out from the script's `load` handler. Capped: a script that never loads
+ * (blocked) must not grow this forever.
+ * @type {Array<[string, Record<string, string | number | boolean>]>}
+ */
+const pending = [];
+const MAX_PENDING = 20;
+
+function umamiTracker() {
+  const umami = /** @type {any} */ (window).umami;
+  return umami && typeof umami.track === 'function' ? umami : null;
+}
+
+/** Send what waited for the tracker. Called from the script's `load`. */
+export function flushPulse() {
+  try {
+    const umami = umamiTracker();
+    if (!umami) return;
+    for (const [name, data] of pending.splice(0)) umami.track(name, data)?.catch?.(() => {});
+  } catch {
+    // swallowed on purpose: see the header
+  }
+}
+
+/**
  * @param {keyof typeof EVENTS} name
  * @param {Record<string, unknown>} [props]
  */
@@ -78,9 +106,11 @@ export function track(name, props) {
     const data = sanitize(name, props);
     if (!data) return;
     if (typeof window === 'undefined') return;
-    const umami = /** @type {any} */ (window).umami;
-    if (umami && typeof umami.track === 'function') {
-      umami.track(name, data).catch?.(() => {});
+    const umami = umamiTracker();
+    if (umami) {
+      umami.track(name, data)?.catch?.(() => {});
+    } else if (document.querySelector('script[data-pulse]') && pending.length < MAX_PENDING) {
+      pending.push([name, data]);
     }
     vercelTrack(name, data);
   } catch {
@@ -135,5 +165,6 @@ export function loadPulse({ websiteId, src = 'https://pulse.1lev1.com/p.js' }) {
   s.dataset.excludeHash = 'true';
   s.dataset.doNotTrack = 'true';
   s.dataset.beforeSend = BEFORE_SEND_GLOBAL;
+  s.addEventListener('load', flushPulse);
   document.head.appendChild(s);
 }

@@ -35,8 +35,10 @@
   let isMember = $derived(
     Boolean(
       !lookFrame.active &&
-        data.uid &&
-        (attrs?.user_1s?.data || []).some((u) => String(u.id) === String(data.uid))
+      data.uid &&
+      (attrs?.user_1s?.data || []).some(
+        (u) => String(u.id) === String(data.uid)
+      )
     )
   );
 
@@ -51,9 +53,7 @@
       })
       .filter(Boolean);
   });
-  let restimeLabel = $derived(
-    $t(`pages.restime.${attrs?.restime ?? 'feh'}`)
-  );
+  let restimeLabel = $derived($t(`pages.restime.${attrs?.restime ?? 'feh'}`));
 
   /**
    * sveltekit-i18n *flattens* a JSON array into `key.0`, `key.1`, … (the same
@@ -149,7 +149,9 @@
   }
 
   let pageTitle = $derived(
-    attrs?.projectName ? $t('common.joinPage.title', { name: attrs.projectName }) : '1💗1'
+    attrs?.projectName
+      ? $t('common.joinPage.title', { name: attrs.projectName })
+      : '1💗1'
   );
 </script>
 
@@ -157,7 +159,9 @@
   <title>{pageTitle}</title>
   <meta
     name="description"
-    content={$t('common.joinPage.description', { name: attrs?.projectName ?? '' })}
+    content={$t('common.joinPage.description', {
+      name: attrs?.projectName ?? ''
+    })}
   />
 </svelte:head>
 
@@ -166,300 +170,442 @@
 {/if}
 
 <RikmaSkin {look}>
-{#if project}
-  <div class="join-page min-h-screen text-white font-sans overflow-x-hidden">
-    <div {dir} class="max-w-3xl mx-auto px-4 pb-24 pt-12">
-      <!-- Hero -->
-      <div class="text-center mb-8">
-        {#if logoSrc}
-          <img
-            src={logoSrc}
-            alt={attrs.projectName}
-            class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-2 ring-gold/70 shadow-[0_0_25px_rgba(255,215,0,0.25)]"
-          />
-        {/if}
-        <p class="text-white/50 text-sm mb-1">{attrs.projectName}</p>
-        <h1
-          class="text-3xl sm:text-5xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-l from-gold via-white to-barbi leading-tight"
-        >
-          {$t('pages.projectJoin.title')}
-        </h1>
-        <p class="text-white/75 max-w-xl mx-auto">{$t('pages.projectJoin.sub')}</p>
-        {#if hasSupportPage}
-          <p class="mt-3">
-            <a
-              href="/project/{projectId}/support"
-              class="inline-block px-5 py-2 rounded-full border border-gold/50 text-gold text-sm font-semibold hover:bg-gold/10 transition-colors"
+  {#if project}
+    <div class="join-page min-h-screen text-white font-sans overflow-x-hidden">
+      <div {dir} class="max-w-3xl mx-auto px-4 pb-24 pt-6 sm:pt-8">
+        <!-- Top back navigation -->
+        <div class="flex items-center justify-between mb-6">
+          <a
+            href="/project/{projectId}"
+            class="btn-back inline-flex items-center gap-2 text-sm"
+          >
+            <svg
+              class="w-4 h-4 {dir === 'rtl' ? '' : 'rotate-180'}"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-              {$t('pages.projectJoin.supportInstead')}
-            </a>
-          </p>
-        {/if}
-      </div>
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+            <span>{$t('pages.projectJoin.backToProject')}</span>
+          </a>
+        </div>
 
-      <!-- Values as context -->
-      {#if vallues.length > 0}
+        <!-- Hero -->
         <div class="text-center mb-8">
-          <p class="text-xs uppercase tracking-widest text-white/40 mb-2">
-            {$t('pages.projectJoin.valuesTitle')}
+          {#if logoSrc}
+            <img
+              src={logoSrc}
+              alt={attrs.projectName}
+              class="w-20 h-20 rounded-full object-cover mx-auto mb-4 ring-2 ring-gold/70 shadow-[0_0_25px_rgba(255,215,0,0.25)]"
+            />
+          {/if}
+          <p class="text-white/50 text-sm mb-1">{attrs.projectName}</p>
+          <h1
+            class="text-3xl sm:text-5xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-l from-gold via-white to-barbi leading-tight"
+          >
+            {$t('pages.projectJoin.title')}
+          </h1>
+          <p class="text-white/75 max-w-xl mx-auto">
+            {$t('pages.projectJoin.sub')}
           </p>
-          <div class="flex flex-wrap justify-center gap-2">
-            {#each vallues as v (v)}
-              <span class="chip chip-gold">{v}</span>
-            {/each}
-          </div>
-        </div>
-      {/if}
-
-      {#if sent}
-        <!-- Success -->
-        <div class="glass rounded-3xl p-8 text-center">
-          <h2 class="text-2xl font-bold text-gold mb-2">{$t('pages.projectJoin.sentTitle')}</h2>
-          <p class="text-white/70 mb-6 max-w-lg mx-auto">
-            {$t('pages.projectJoin.sentBody').replace('{restime}', restimeLabel)}
-          </p>
-          <div class="flex flex-wrap justify-center gap-3">
-            <a href="/lev" class="btn-primary">{$t('pages.projectJoin.toLev')}</a>
-            <a href="/project/{projectId}" class="btn-ghost">{$t('pages.projectJoin.backToProject')}</a>
-          </div>
-        </div>
-      {:else}
-        {#if isMember}
-          <!-- A member is already inside; the board below is still the useful
-               part of this page for them, so the card sits above it instead of
-               replacing everything. -->
-          <div class="glass rounded-3xl p-6 sm:p-8 mb-6 text-center">
-            <h2 class="text-2xl font-bold text-gold mb-2">{$t('pages.projectJoin.memberTitle')}</h2>
-            <p class="text-white/70 mb-6">{$t('pages.projectJoin.memberBody')}</p>
-            <a href="/moach/{projectId}" class="btn-primary">{$t('pages.projectJoin.toMoach')}</a>
-          </div>
-        {/if}
-
-        <!-- What the rikma is already looking for: take an open mission /
-             resource instead of only inventing an offer of your own. -->
-        {#if hasBoard}
-          <div class="glass rounded-3xl p-6 sm:p-8 mb-6">
-            <h2 class="text-xl font-bold text-gold mb-1">{$t('pages.projectJoin.boardTitle')}</h2>
-            <p class="text-white/60 text-sm mb-5">{$t('pages.projectJoin.boardSub')}</p>
-
-            {#if openMissions.length > 0}
-              <p class="text-xs uppercase tracking-widest text-white/40 mb-2">
-                {$t('pages.projectJoin.boardMissions')}
-              </p>
-              <div class="grid gap-2 sm:grid-cols-2 mb-5">
-                {#each openMissions as om (om.id)}
-                  <a href="/availableMission/{om.id}" class="open-item">
-                    <span class="open-name">{om.attributes.name}</span>
-                    {#if om.attributes.descrip}
-                      <span class="open-desc">{om.attributes.descrip}</span>
-                    {/if}
-                    <span class="open-meta">
-                      {#if om.attributes.noofhours}
-                        <span class="chip">{om.attributes.noofhours} {$t('pages.projectJoin.hoursUnit')}</span>
-                      {/if}
-                      {#each (om.attributes.skills?.data || []).slice(0, 3) as sk (sk.id)}
-                        <span class="chip">{skillName(sk)}</span>
-                      {/each}
-                    </span>
-                  </a>
-                {/each}
-              </div>
-            {/if}
-
-            {#if openResources.length > 0}
-              <p class="text-xs uppercase tracking-widest text-white/40 mb-2">
-                {$t('pages.projectJoin.boardResources')}
-              </p>
-              <div class="grid gap-2 sm:grid-cols-2">
-                {#each openResources as omr (omr.id)}
-                  <a href="/availiableResorce/{omr.id}" class="open-item">
-                    <span class="open-name">{omr.attributes.name}</span>
-                    {#if omr.attributes.descrip}
-                      <span class="open-desc">{omr.attributes.descrip}</span>
-                    {/if}
-                    <span class="open-meta">
-                      {#if omr.attributes.price}
-                        <span class="chip">
-                          <Money amount={omr.attributes.price} entry={omr.attributes} />
-                          {#if omr.attributes.kindOf}
-                            · {$t(`pages.projectJoin.kinds.${omr.attributes.kindOf}`)}
-                          {/if}
-                        </span>
-                      {/if}
-                      {#if omr.attributes.recurring}
-                        <span class="chip">{$t('pages.projectJoin.rRecurring')}</span>
-                      {/if}
-                    </span>
-                  </a>
-                {/each}
-              </div>
-            {/if}
-
-            <p class="text-white/50 text-sm mt-5">
-              {isMember
-                ? $t('pages.projectJoin.boardOrOwnMember')
-                : $t('pages.projectJoin.boardOrOwn')}
+          {#if hasSupportPage}
+            <p class="mt-3">
+              <a
+                href="/project/{projectId}/support"
+                class="inline-block px-5 py-2 rounded-full border border-gold/50 text-gold text-sm font-semibold hover:bg-gold/10 transition-colors"
+              >
+                {$t('pages.projectJoin.supportInstead')}
+              </a>
             </p>
+          {/if}
+        </div>
+
+        <!-- Values as context -->
+        {#if vallues.length > 0}
+          <div class="text-center mb-8">
+            <p class="text-xs uppercase tracking-widest text-white/40 mb-2">
+              {$t('pages.projectJoin.valuesTitle')}
+            </p>
+            <div class="flex flex-wrap justify-center gap-2">
+              {#each vallues as v (v)}
+                <span class="chip chip-gold">{v}</span>
+              {/each}
+            </div>
           </div>
         {/if}
 
-        {#if isMember}
-          <!-- A member does not self-nominate — creating a mission/resource is
-               a moach action. The same two choices, pointed at the create page
-               with the matching form already open (?action=…). -->
-          <div class="glass rounded-3xl p-6 sm:p-8 mb-6">
-            <h2 class="text-xl font-bold text-gold mb-1">
-              {$t('pages.projectJoin.memberCreateTitle')}
+        {#if sent}
+          <!-- Success -->
+          <div class="glass rounded-3xl p-8 text-center">
+            <h2 class="text-2xl font-bold text-gold mb-2">
+              {$t('pages.projectJoin.sentTitle')}
             </h2>
-            <p class="text-white/60 text-sm mb-5">{$t('pages.projectJoin.memberCreateBody')}</p>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <a
-                href="/moach/{projectId}/create?action=createmission"
-                class="kind-tab kind-link kind-active"
+            <p class="text-white/70 mb-6 max-w-lg mx-auto">
+              {$t('pages.projectJoin.sentBody').replace(
+                '{restime}',
+                restimeLabel
+              )}
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <a href="/lev" class="btn-primary"
+                >{$t('pages.projectJoin.toLev')}</a
               >
-                {$t('pages.projectJoin.memberCreateMission')}
-              </a>
-              <a
-                href="/moach/{projectId}/create?action=createresource"
-                class="kind-tab kind-link"
+              <a href="/project/{projectId}" class="btn-ghost"
+                >{$t('pages.projectJoin.backToProject')}</a
               >
-                {$t('pages.projectJoin.memberCreateResource')}
-              </a>
             </div>
           </div>
         {:else}
-        <!-- The offer form -->
-        <div class="glass rounded-3xl p-6 sm:p-8 mb-6">
-          <!-- kind switch -->
-          <div class="flex gap-2 mb-6" role="tablist">
-            <button
-              role="tab"
-              aria-selected={kind === 'mission'}
-              class="kind-tab"
-              class:kind-active={kind === 'mission'}
-              onclick={() => (kind = 'mission')}
-            >
-              {$t('pages.projectJoin.kindMission')}
-            </button>
-            <button
-              role="tab"
-              aria-selected={kind === 'resource'}
-              class="kind-tab"
-              class:kind-active={kind === 'resource'}
-              onclick={() => (kind = 'resource')}
-            >
-              {$t('pages.projectJoin.kindResource')}
-            </button>
-          </div>
-
-          {#if kind === 'mission'}
-            <label class="field">
-              <span>{$t('pages.projectJoin.mName')}</span>
-              <input type="text" bind:value={mName} maxlength="120" disabled={!isRegisteredUser} />
-            </label>
-            <label class="field">
-              <span>{$t('pages.projectJoin.mDescrip')}</span>
-              <textarea rows="4" bind:value={mDescrip} disabled={!isRegisteredUser}></textarea>
-            </label>
-            <div class="grid grid-cols-2 gap-4">
-              <label class="field">
-                <span>{$t('pages.projectJoin.mHours')}</span>
-                <input type="number" min="0" step="0.5" bind:value={mHours} disabled={!isRegisteredUser} />
-              </label>
-              <label class="field">
-                <span>{$t('pages.projectJoin.mPerhour')} (<CurrencySymbol />)</span>
-                <input type="number" min="0" step="1" bind:value={mPerhour} disabled={!isRegisteredUser} />
-              </label>
+          {#if isMember}
+            <!-- A member is already inside; the board below is still the useful
+               part of this page for them, so the card sits above it instead of
+               replacing everything. -->
+            <div class="glass rounded-3xl p-6 sm:p-8 mb-6 text-center">
+              <h2 class="text-2xl font-bold text-gold mb-2">
+                {$t('pages.projectJoin.memberTitle')}
+              </h2>
+              <p class="text-white/70 mb-6">
+                {$t('pages.projectJoin.memberBody')}
+              </p>
+              <a href="/moach/{projectId}" class="btn-primary"
+                >{$t('pages.projectJoin.toMoach')}</a
+              >
             </div>
-            <p class="text-xs text-white/50 leading-relaxed mt-1">{$t('pages.projectJoin.perhourHint')}</p>
-          {:else}
-            <label class="field">
-              <span>{$t('pages.projectJoin.rName')}</span>
-              <input type="text" bind:value={rName} maxlength="120" disabled={!isRegisteredUser} />
-            </label>
-            <label class="field">
-              <span>{$t('pages.projectJoin.rDescrip')}</span>
-              <textarea rows="4" bind:value={rDescrip} disabled={!isRegisteredUser}></textarea>
-            </label>
-            <div class="grid grid-cols-3 gap-4">
-              <label class="field">
-                <span>{$t('pages.projectJoin.rPrice')} (<CurrencySymbol />)</span>
-                <input type="number" min="0" step="1" bind:value={rPrice} disabled={!isRegisteredUser} />
-              </label>
-              <label class="field">
-                <span>{$t('pages.projectJoin.rKindOf')}</span>
-                <select bind:value={rKindOf} disabled={!isRegisteredUser}>
-                  {#each ['total', 'monthly', 'perUnit', 'rent', 'yearly'] as k (k)}
-                    <option value={k}>{$t(`pages.projectJoin.kinds.${k}`)}</option>
+          {/if}
+
+          <!-- What the rikma is already looking for: take an open mission /
+             resource instead of only inventing an offer of your own. -->
+          {#if hasBoard}
+            <div class="glass rounded-3xl p-6 sm:p-8 mb-6">
+              <h2 class="text-xl font-bold text-gold mb-1">
+                {$t('pages.projectJoin.boardTitle')}
+              </h2>
+              <p class="text-white/60 text-sm mb-5">
+                {$t('pages.projectJoin.boardSub')}
+              </p>
+
+              {#if openMissions.length > 0}
+                <p class="text-xs uppercase tracking-widest text-white/40 mb-2">
+                  {$t('pages.projectJoin.boardMissions')}
+                </p>
+                <div class="grid gap-2 sm:grid-cols-2 mb-5">
+                  {#each openMissions as om (om.id)}
+                    <a href="/availableMission/{om.id}" class="open-item">
+                      <span class="open-name">{om.attributes.name}</span>
+                      {#if om.attributes.descrip}
+                        <span class="open-desc">{om.attributes.descrip}</span>
+                      {/if}
+                      <span class="open-meta">
+                        {#if om.attributes.noofhours}
+                          <span class="chip"
+                            >{om.attributes.noofhours}
+                            {$t('pages.projectJoin.hoursUnit')}</span
+                          >
+                        {/if}
+                        {#each (om.attributes.skills?.data || []).slice(0, 3) as sk (sk.id)}
+                          <span class="chip">{skillName(sk)}</span>
+                        {/each}
+                      </span>
+                    </a>
                   {/each}
-                </select>
-              </label>
-              <label class="field">
-                <span>{$t('pages.projectJoin.rHm')}</span>
-                <input type="number" min="1" step="1" bind:value={rHm} disabled={!isRegisteredUser} />
-              </label>
+                </div>
+              {/if}
+
+              {#if openResources.length > 0}
+                <p class="text-xs uppercase tracking-widest text-white/40 mb-2">
+                  {$t('pages.projectJoin.boardResources')}
+                </p>
+                <div class="grid gap-2 sm:grid-cols-2">
+                  {#each openResources as omr (omr.id)}
+                    <a href="/availiableResorce/{omr.id}" class="open-item">
+                      <span class="open-name">{omr.attributes.name}</span>
+                      {#if omr.attributes.descrip}
+                        <span class="open-desc">{omr.attributes.descrip}</span>
+                      {/if}
+                      <span class="open-meta">
+                        {#if omr.attributes.price}
+                          <span class="chip">
+                            <Money
+                              amount={omr.attributes.price}
+                              entry={omr.attributes}
+                            />
+                            {#if omr.attributes.kindOf}
+                              · {$t(
+                                `pages.projectJoin.kinds.${omr.attributes.kindOf}`
+                              )}
+                            {/if}
+                          </span>
+                        {/if}
+                        {#if omr.attributes.recurring}
+                          <span class="chip"
+                            >{$t('pages.projectJoin.rRecurring')}</span
+                          >
+                        {/if}
+                      </span>
+                    </a>
+                  {/each}
+                </div>
+              {/if}
+
+              <p class="text-white/50 text-sm mt-5">
+                {isMember
+                  ? $t('pages.projectJoin.boardOrOwnMember')
+                  : $t('pages.projectJoin.boardOrOwn')}
+              </p>
             </div>
-            <label class="flex items-center gap-2 mt-3 text-sm text-white/70">
-              <input type="checkbox" bind:checked={rRecurring} disabled={!isRegisteredUser} />
-              {$t('pages.projectJoin.rRecurring')}
-            </label>
           {/if}
 
-          {#if errorMsg}
-            <p class="text-red-300 text-sm mt-4">{errorMsg}</p>
-          {/if}
-
-          {#if isRegisteredUser}
-            <button
-              class="btn-primary w-full mt-6 disabled:opacity-50"
-              disabled={sending || (kind === 'mission' ? !mName.trim() : !rName.trim())}
-              onclick={submit}
-            >
-              {sending ? $t('pages.projectJoin.sending') : $t('pages.projectJoin.send')}
-            </button>
+          {#if isMember}
+            <!-- A member does not self-nominate — creating a mission/resource is
+               a moach action. The same two choices, pointed at the create page
+               with the matching form already open (?action=…). -->
+            <div class="glass rounded-3xl p-6 sm:p-8 mb-6">
+              <h2 class="text-xl font-bold text-gold mb-1">
+                {$t('pages.projectJoin.memberCreateTitle')}
+              </h2>
+              <p class="text-white/60 text-sm mb-5">
+                {$t('pages.projectJoin.memberCreateBody')}
+              </p>
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="/moach/{projectId}/create?action=createmission"
+                  class="kind-tab kind-link kind-active"
+                >
+                  {$t('pages.projectJoin.memberCreateMission')}
+                </a>
+                <a
+                  href="/moach/{projectId}/create?action=createresource"
+                  class="kind-tab kind-link"
+                >
+                  {$t('pages.projectJoin.memberCreateResource')}
+                </a>
+              </div>
+            </div>
           {:else}
-            <div class="mt-6 text-center border-t border-white/10 pt-6">
-              <h3 class="font-bold text-gold mb-1">{$t('pages.projectJoin.guestTitle')}</h3>
-              <p class="text-white/60 text-sm mb-4 max-w-md mx-auto">{$t('pages.projectJoin.guestBody')}</p>
-              <a href="/" class="btn-primary">{$t('pages.projectJoin.login')}</a>
+            <!-- The offer form -->
+            <div class="glass rounded-3xl p-6 sm:p-8 mb-6">
+              <!-- kind switch -->
+              <div class="flex gap-2 mb-6" role="tablist">
+                <button
+                  role="tab"
+                  aria-selected={kind === 'mission'}
+                  class="kind-tab"
+                  class:kind-active={kind === 'mission'}
+                  onclick={() => (kind = 'mission')}
+                >
+                  {$t('pages.projectJoin.kindMission')}
+                </button>
+                <button
+                  role="tab"
+                  aria-selected={kind === 'resource'}
+                  class="kind-tab"
+                  class:kind-active={kind === 'resource'}
+                  onclick={() => (kind = 'resource')}
+                >
+                  {$t('pages.projectJoin.kindResource')}
+                </button>
+              </div>
+
+              {#if kind === 'mission'}
+                <label class="field">
+                  <span>{$t('pages.projectJoin.mName')}</span>
+                  <input
+                    type="text"
+                    bind:value={mName}
+                    maxlength="120"
+                    disabled={!isRegisteredUser}
+                  />
+                </label>
+                <label class="field">
+                  <span>{$t('pages.projectJoin.mDescrip')}</span>
+                  <textarea
+                    rows="4"
+                    bind:value={mDescrip}
+                    disabled={!isRegisteredUser}></textarea>
+                </label>
+                <div class="grid grid-cols-2 gap-4">
+                  <label class="field">
+                    <span>{$t('pages.projectJoin.mHours')}</span>
+                    <input
+                      type="number"
+                      min="0"
+                      step="0.5"
+                      bind:value={mHours}
+                      disabled={!isRegisteredUser}
+                    />
+                  </label>
+                  <label class="field">
+                    <span
+                      >{$t('pages.projectJoin.mPerhour')} (<CurrencySymbol
+                      />)</span
+                    >
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      bind:value={mPerhour}
+                      disabled={!isRegisteredUser}
+                    />
+                  </label>
+                </div>
+                <p class="text-xs text-white/50 leading-relaxed mt-1">
+                  {$t('pages.projectJoin.perhourHint')}
+                </p>
+              {:else}
+                <label class="field">
+                  <span>{$t('pages.projectJoin.rName')}</span>
+                  <input
+                    type="text"
+                    bind:value={rName}
+                    maxlength="120"
+                    disabled={!isRegisteredUser}
+                  />
+                </label>
+                <label class="field">
+                  <span>{$t('pages.projectJoin.rDescrip')}</span>
+                  <textarea
+                    rows="4"
+                    bind:value={rDescrip}
+                    disabled={!isRegisteredUser}></textarea>
+                </label>
+                <div class="grid grid-cols-3 gap-4">
+                  <label class="field">
+                    <span
+                      >{$t('pages.projectJoin.rPrice')} (<CurrencySymbol
+                      />)</span
+                    >
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      bind:value={rPrice}
+                      disabled={!isRegisteredUser}
+                    />
+                  </label>
+                  <label class="field">
+                    <span>{$t('pages.projectJoin.rKindOf')}</span>
+                    <select bind:value={rKindOf} disabled={!isRegisteredUser}>
+                      {#each ['total', 'monthly', 'perUnit', 'rent', 'yearly'] as k (k)}
+                        <option value={k}
+                          >{$t(`pages.projectJoin.kinds.${k}`)}</option
+                        >
+                      {/each}
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>{$t('pages.projectJoin.rHm')}</span>
+                    <input
+                      type="number"
+                      min="1"
+                      step="1"
+                      bind:value={rHm}
+                      disabled={!isRegisteredUser}
+                    />
+                  </label>
+                </div>
+                <label
+                  class="flex items-center gap-2 mt-3 text-sm text-white/70"
+                >
+                  <input
+                    type="checkbox"
+                    bind:checked={rRecurring}
+                    disabled={!isRegisteredUser}
+                  />
+                  {$t('pages.projectJoin.rRecurring')}
+                </label>
+              {/if}
+
+              {#if errorMsg}
+                <p class="text-red-300 text-sm mt-4">{errorMsg}</p>
+              {/if}
+
+              {#if isRegisteredUser}
+                <button
+                  class="btn-primary w-full mt-6 disabled:opacity-50"
+                  disabled={sending ||
+                    (kind === 'mission' ? !mName.trim() : !rName.trim())}
+                  onclick={submit}
+                >
+                  {sending
+                    ? $t('pages.projectJoin.sending')
+                    : $t('pages.projectJoin.send')}
+                </button>
+              {:else}
+                <div class="mt-6 text-center border-t border-white/10 pt-6">
+                  <h3 class="font-bold text-gold mb-1">
+                    {$t('pages.projectJoin.guestTitle')}
+                  </h3>
+                  <p class="text-white/60 text-sm mb-4 max-w-md mx-auto">
+                    {$t('pages.projectJoin.guestBody')}
+                  </p>
+                  <a href="/" class="btn-primary"
+                    >{$t('pages.projectJoin.login')}</a
+                  >
+                </div>
+              {/if}
+            </div>
+
+            <!-- How it works -->
+            <div class="glass rounded-2xl p-6 mb-6">
+              <h3 class="font-bold text-white/80 mb-3">
+                {$t('pages.projectJoin.how')}
+              </h3>
+              <ol class="space-y-2 text-sm text-white/60 list-decimal ps-5">
+                {#each howSteps as step, i (i)}
+                  <li>{step.replace('{restime}', restimeLabel)}</li>
+                {/each}
+              </ol>
             </div>
           {/if}
-        </div>
 
-        <!-- How it works -->
-        <div class="glass rounded-2xl p-6 mb-6">
-          <h3 class="font-bold text-white/80 mb-3">{$t('pages.projectJoin.how')}</h3>
-          <ol class="space-y-2 text-sm text-white/60 list-decimal ps-5">
-            {#each howSteps as step, i (i)}
-              <li>{step.replace('{restime}', restimeLabel)}</li>
-            {/each}
-          </ol>
-        </div>
-        {/if}
-
-        {#if hasSupportPage}
-          <p class="text-center text-sm">
-            <a href="/project/{projectId}/support" class="text-gold underline hover:text-white">
-              {$t('pages.projectJoin.supportInstead')}
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href="/project/{projectId}" class="btn-ghost">
+              {$t('pages.projectJoin.backToProject')}
             </a>
-          </p>
+            {#if hasSupportPage}
+              <a
+                href="/project/{projectId}/support"
+                class="text-gold text-sm underline hover:text-white"
+              >
+                {$t('pages.projectJoin.supportInstead')}
+              </a>
+            {/if}
+          </div>
         {/if}
-      {/if}
+      </div>
     </div>
-  </div>
-{:else}
-  <div class="join-page h-screen w-screen flex items-center justify-center">
-    <Spinner size="lg" />
-  </div>
-{/if}
+  {:else}
+    <div class="join-page h-screen w-screen flex items-center justify-center">
+      <Spinner size="lg" />
+    </div>
+  {/if}
 </RikmaSkin>
 
 <style>
   .join-page {
     background:
-      radial-gradient(1000px 400px at 85% -5%, rgb(var(--pp-barbi) / 0.09), transparent 60%),
-      radial-gradient(900px 500px at 5% 15%, rgb(var(--pp-gold) / 0.07), transparent 55%),
-      linear-gradient(160deg, var(--pp-bg1) 0%, var(--pp-bg2) 45%, var(--pp-bg3) 100%);
+      radial-gradient(
+        1000px 400px at 85% -5%,
+        rgb(var(--pp-barbi) / 0.09),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at 5% 15%,
+        rgb(var(--pp-gold) / 0.07),
+        transparent 55%
+      ),
+      linear-gradient(
+        160deg,
+        var(--pp-bg1) 0%,
+        var(--pp-bg2) 45%,
+        var(--pp-bg3) 100%
+      );
   }
 
   .glass {
@@ -469,8 +615,12 @@
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
   }
 
-  .text-gold { color: rgb(var(--pp-gold)); }
-  .ring-gold\/70 { --tw-ring-color: rgb(var(--pp-gold) / 0.7); }
+  .text-gold {
+    color: rgb(var(--pp-gold));
+  }
+  .ring-gold\/70 {
+    --tw-ring-color: rgb(var(--pp-gold) / 0.7);
+  }
 
   .chip {
     display: inline-flex;
@@ -489,7 +639,10 @@
     border-radius: 1rem;
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      transform 0.2s;
   }
   .open-item:hover {
     border-color: rgb(var(--pp-gold) / 0.5);
@@ -532,15 +685,42 @@
     font-weight: 700;
     color: rgb(var(--pp-on-gold));
     text-align: center;
-    background: linear-gradient(120deg, rgb(var(--pp-gold)), rgb(var(--pp-gold-2)) 55%, rgb(var(--pp-gold-3)));
+    background: linear-gradient(
+      120deg,
+      rgb(var(--pp-gold)),
+      rgb(var(--pp-gold-2)) 55%,
+      rgb(var(--pp-gold-3))
+    );
     box-shadow: 0 4px 20px rgb(var(--pp-gold) / 0.35);
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
     border: none;
     cursor: pointer;
   }
   .btn-primary:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 6px 26px rgb(var(--pp-gold) / 0.5);
+  }
+
+  .btn-back {
+    padding: 0.45rem 1rem;
+    border-radius: 9999px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      color 0.2s;
+    text-decoration: none;
+  }
+  .btn-back:hover {
+    border-color: rgb(var(--pp-gold) / 0.7);
+    background: rgb(var(--pp-gold) / 0.12);
+    color: rgb(var(--pp-gold-soft));
   }
 
   .btn-ghost {
@@ -551,7 +731,9 @@
     color: rgba(255, 255, 255, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.2);
     background: rgba(255, 255, 255, 0.05);
-    transition: border-color 0.2s, background 0.2s;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
   }
   .btn-ghost:hover {
     border-color: rgb(var(--pp-gold));
@@ -577,7 +759,11 @@
   }
   .kind-active {
     color: rgb(var(--pp-on-gold));
-    background: linear-gradient(120deg, rgb(var(--pp-gold)), rgb(var(--pp-gold-2)));
+    background: linear-gradient(
+      120deg,
+      rgb(var(--pp-gold)),
+      rgb(var(--pp-gold-2))
+    );
     border-color: transparent;
     box-shadow: 0 4px 16px rgb(var(--pp-gold) / 0.3);
   }

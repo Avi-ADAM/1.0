@@ -264,6 +264,26 @@
     "seed_plan": {
       "label": "Draft a starter plan for the rikma too",
       "help": "We will propose products, missions and resources from what we read here. Nothing is created - you approve each row yourself."
+    },
+    "goal": {
+      "label": "What are you looking for here?",
+      "help": "So we know whether to open work for others or record what you already do.",
+      "partners": "Partners who bring customers",
+      "partnersHint": "Agencies, resellers, distributors, referrers",
+      "team": "People to work with me",
+      "teamHint": "Work I do not do alone",
+      "customers": "Customers",
+      "customersHint": "Let the concierge find me",
+      "unsure": "Not sure yet",
+      "unsureHint": "We will suggest from what the site says"
+    },
+    "ai_note": {
+      "line": "The draft is written by Google {{model}}",
+      "more": "What's the difference?",
+      "free": "We use the free {{model}} model; when it is busy, {{fallback}} answers. Fast and always there, but it only reads what the site or your description says.",
+      "privacy": "On the free tier, Google may use the text sent to improve its models.",
+      "mcp": "For a more accurate result, build the rikma straight from Claude or any AI agent that supports MCP. It knows you, can ask questions, and runs on your own account.",
+      "mcpLink": "How to connect →"
     }
   },
   "trackFork": {

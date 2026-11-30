@@ -3,6 +3,7 @@
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t, isRtl} from '$lib/translations';
+  import { track } from '$lib/analytics/track.js';
 
   import { LayerCake, Svg, Html } from 'layercake';
   import { feature } from 'topojson-client';
@@ -234,6 +235,20 @@
             <span>{$t('love.cta.btn2')}</span>
           </a>
         </div>
+
+        <a
+          href="https://agreement.1lev1.com"
+          target="_blank"
+          rel="noopener"
+          class="agreement-site"
+          onclick={() => track('agreement_out', { from: 'love' })}
+        >
+          <span class="agreement-site-text">
+            <strong>{$t('love.cta.siteTitle')}</strong>
+            <span>{$t('love.cta.siteSub')}</span>
+          </span>
+          <span class="agreement-site-url" dir="ltr">agreement.1lev1.com ↗</span>
+        </a>
 
         <div class="cta-footer">
           <p class="small-text" style="color: rgba(255,255,255,0.7)">
@@ -471,6 +486,57 @@
     background: rgba(255, 255, 255, 0.25);
     transform: translateY(-3px) scale(1.02);
     border-color: white;
+  }
+
+  /* The agreement itself lives on its own site — set apart from the buttons. */
+  .agreement-site {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 0 auto 25px;
+    padding: 18px 24px;
+    max-width: 560px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid #fde68a;
+    box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.18), 0 6px 20px rgba(0, 0, 0, 0.2);
+    color: white;
+    text-decoration: none;
+    text-align: start;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .agreement-site:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  .agreement-site-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .agreement-site-text strong {
+    font-size: 18px;
+    color: #fde68a;
+  }
+
+  .agreement-site-text span {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+
+  .agreement-site-url {
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: #fde68a;
+    color: #4c1d95;
+    font-weight: bold;
+    font-size: 15px;
+    white-space: nowrap;
   }
 
   .cta-footer .small-text {

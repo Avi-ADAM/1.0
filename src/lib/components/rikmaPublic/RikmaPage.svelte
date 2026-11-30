@@ -51,6 +51,7 @@
   let project = $derived(data.projectData);
   let projectUsers = $derived(project?.attributes?.user_1s?.data || []);
   let projecto = $derived(project?.attributes?.open_missions?.data || []);
+  let openResources = $derived(project?.attributes?.open_mashaabims?.data || []);
 
   // תמונה - בדיקת תקינות
   let srcP = $derived(
@@ -110,7 +111,9 @@
   const tr = pageTranslations(() => data, () => $lang);
   let descripPlain = $derived(plainForTranslation(project?.attributes?.publicDescription));
   let products = $derived(project?.attributes?.matanotofs?.data ?? []);
-  let missionsHit = $derived(tr.firstReal(...projecto.map((om) => om.attributes?.name)));
+  let missionsHit = $derived(
+    tr.firstReal(...projecto.map((om) => om.attributes?.name), ...openResources.map((r) => r.attributes?.name))
+  );
   let productsHit = $derived(tr.firstReal(...products.map((m) => m.attributes?.name)));
 
   // ── The look's layer ─────────────────────────────────────────────────
@@ -289,17 +292,31 @@
   {:else if key === 'missions'}
     <div class="glass-panel flex flex-col items-center border-t-4 border-t-barbi" class:mb-10={!inGrid}>
       <h3 class="text-xl font-bold text-barbi mb-4 drop-shadow-md">{missionsHeading}</h3>
-      <div class="flex flex-wrap justify-center gap-2 w-full">
-        {#if projecto.length > 0}
+      {#if projecto.length > 0}
+        <h4 class="text-base font-semibold text-barbi mb-3">{$t('pages.projectPublic.missionsSub')}</h4>
+        <div class="flex flex-wrap justify-center gap-2 w-full">
           {#each projecto as om (om.id)}
             <button onclick={() => mesima(om.id)} class="transform hover:scale-105 transition-transform">
               <Tile bg="wow" sm={true} big={true} word={tr.textFor(om.attributes.name)} />
             </button>
           {/each}
-        {:else}
-          <p class="text-gray-400 text-sm">{$t('rikmaLook.page.missionsEmpty')}</p>
-        {/if}
-      </div>
+        </div>
+      {:else if openResources.length === 0}
+        <p class="text-gray-400 text-sm">{$t('rikmaLook.page.missionsEmpty')}</p>
+      {/if}
+      {#if openResources.length > 0}
+        <!-- Open resources (open_mashaabims) the rikma still needs someone to bring. -->
+        <h4 class="text-base font-semibold text-gold mb-3" class:mt-5={projecto.length > 0}>
+          {$t('pages.projectPublic.resources')}
+        </h4>
+        <div class="flex flex-wrap justify-center gap-2 w-full">
+          {#each openResources as r (r.id)}
+            <a href="/availiableResorce/{r.id}" class="transform hover:scale-105 transition-transform">
+              <Tile bg="gold" sm={true} big={true} word={tr.textFor(r.attributes.name)} />
+            </a>
+          {/each}
+        </div>
+      {/if}
       <TranslatedNote hit={missionsHit} class="mt-2" />
       <!-- Self-nomination entry (PLAN_SELF_NOMINATION §4.1): even with no
            open missions, anyone who connects to the direction can offer

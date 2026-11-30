@@ -228,9 +228,150 @@ export async function fetchSiteSummary(
     maxChars?: number;
   } = {}
 ): Promise<SiteAnalysis> {
+  const page = await fetchSiteHtml(rawUrl, options);
+  if (!page.ok) return { url: page.url, ok: false, title: '', text: '', error: page.error };
+  const text = htmlToText(page.html, options.maxChars ?? SITE_MAX_CHARS);
+  if (!text) return { url: page.url, ok: false, title: '', text: '', error: 'empty' };
+  return { url: page.url, ok: true, title: text.split('\n')[0]?.slice(0, 200) ?? '', text };
+}
+
+/**
+ * The pages of a business site that say what a landing page only links to:
+ * prices, the partner / reseller offer, what it sells, who it is. Ordered by
+ * how much a planner loses without them — a home page almost never carries
+ * prices or partner terms, and that is exactly what the import used to miss.
+ */
+const KEY_PAGE_PATTERNS: { kind: string; re: RegExp }[] = [
+  { kind: 'pricing', re: /pric|plans?\b|tarif|מחיר|תמחור|מסלול|precio|цен|тариф|أسعار|سعر/i },
+  { kind: 'partners', re: /partner|affiliate|reseller|resell|agenc|referr|שותפ|משווק|socio|afiliad|партн|شريك|شركاء/i },
+  { kind: 'offer', re: /product|service|solution|feature|catalog|menu|shop|store|מוצר|שירות|תפריט|חנות|producto|servicio|продукт|услуг|منتج|خدم/i },
+  { kind: 'about', re: /about|who-we-are|our-story|team|אודות|מי-אנחנו|quienes|sobre|о-нас|من-نحن/i }
+];
+
+/** How many pages beyond the home page the import reads. */
+export const MAX_KEY_PAGES = 3;
+
+/**
+ * Same-host links worth reading next, best first, at most one per kind.
+ * Pure — exported for tests. Only links whose URL passes `normalizeSiteUrl`
+ * and stays on the home page's host are returned, so a link cannot walk the
+ * reader off the business's own site.
+ */
+export function pickKeyLinks(html: string, base: string, max: number = MAX_KEY_PAGES): string[] {
+  let baseUrl: URL;
+  try {
+    baseUrl = new URL(base);
+  } catch {
+    return [];
+  }
+  const host = baseUrl.hostname.replace(/^www\./, '');
+  const basePath = baseUrl.pathname.replace(/\/+$/, '') || '/';
+
+  const best = new Map<string, { href: string; score: number }>();
+  const anchorRe = /<a\b[^>]*\bhref\s*=\s*["']([^"'#]+)[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m: RegExpExecArray | null;
+  let seen = 0;
+  while ((m = anchorRe.exec(html)) !== null && seen++ < 600) {
+    let url: URL | null;
+    try {
+      url = normalizeSiteUrl(new URL(decodeEntities(m[1]), baseUrl).href);
+    } catch {
+      url = null;
+    }
+    if (!url || url.hostname.replace(/^www\./, '') !== host) continue;
+    url.hash = '';
+    url.search = '';
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    if (path === basePath || /\.(pdf|jpe?g|png|gif|webp|svg|zip|mp4)$/i.test(path)) continue;
+
+    const label = decodeEntities(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+    const haystack = `${decodeURIComponent(path).replace(/[-_/]/g, ' ')} ${label}`;
+    KEY_PAGE_PATTERNS.forEach(({ kind, re }, rank) => {
+      if (!re.test(haystack)) return;
+      // A short path is the section itself ("/pricing"), a long one an article about it.
+      const depth = path.split('/').filter(Boolean).length;
+      const score = rank * 10 + depth;
+      const prev = best.get(kind);
+      if (!prev || score < prev.score) best.set(kind, { href: url!.href, score });
+    });
+  }
+
+  const out: string[] = [];
+  for (const { href } of [...best.values()].sort((a, b) => a.score - b.score)) {
+    if (!out.includes(href)) out.push(href);
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+/**
+ * The home page plus the few pages it links to that a planner needs (prices,
+ * partner offer, products, about). Each part is labelled with its path so the
+ * model knows a price list from a homepage. Never throws; a sub-page that
+ * fails is simply left out — only the home page is required.
+ */
+export async function fetchSiteWithKeyPages(
+  rawUrl: string | null | undefined,
+  options: {
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+    homeChars?: number;
+    pageChars?: number;
+    maxPages?: number;
+  } = {}
+): Promise<SiteAnalysis & { pages: string[] }> {
+  const home = await fetchSiteHtml(rawUrl, { fetchImpl: options.fetchImpl, timeoutMs: options.timeoutMs });
+  if (!home.ok) return { url: home.url, ok: false, title: '', text: '', error: home.error, pages: [] };
+  const homeText = htmlToText(home.html, options.homeChars ?? 6000);
+  if (!homeText) return { url: home.url, ok: false, title: '', text: '', error: 'empty', pages: [] };
+
+  const links = pickKeyLinks(home.html, home.url, options.maxPages ?? MAX_KEY_PAGES);
+  // Every page repeats the site's menu and footer; a line the reader has
+  // already seen is budget the page's own content never gets.
+  const seen = new Set(homeText.split('\n').map((l) => l.trim().toLowerCase()));
+  const fresh = (text: string, max: number) => {
+    const lines = text.split('\n').filter((l) => {
+      const key = l.trim().toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+    const joined = lines.join('\n');
+    return joined.length > max ? joined.slice(0, max - 1).trimEnd() + '…' : joined;
+  };
+  const subs = await Promise.all(
+    links.map(async (href) => {
+      const page = await fetchSiteHtml(href, { fetchImpl: options.fetchImpl, timeoutMs: options.timeoutMs ?? 5000 });
+      // A redirect off the site (a login wall, another domain) is not this business's page.
+      if (!page.ok || new URL(page.url).hostname.replace(/^www\./, '') !== new URL(home.url).hostname.replace(/^www\./, '')) {
+        return null;
+      }
+      return { path: new URL(page.url).pathname, raw: htmlToText(page.html, 4 * (options.pageChars ?? 3000)) };
+    })
+  );
+
+  // Deduplicated in link order, after all fetches: the parallel reads must not race on `seen`.
+  const read = subs
+    .map((s) => (s ? { path: s.path, text: fresh(s.raw, options.pageChars ?? 3000) } : null))
+    .filter((s): s is { path: string; text: string } => !!s && !!s.text);
+  const text = [homeText, ...read.map((s) => `## Page ${s.path}\n${s.text}`)].join('\n\n');
+  return {
+    url: home.url,
+    ok: true,
+    title: homeText.split('\n')[0]?.slice(0, 200) ?? '',
+    text,
+    pages: read.map((s) => s.path)
+  };
+}
+
+/** One page's HTML, with every safety rule of the module header. Never throws. */
+async function fetchSiteHtml(
+  rawUrl: string | null | undefined,
+  options: { fetchImpl?: typeof fetch; timeoutMs?: number; maxBytes?: number } = {}
+): Promise<{ ok: boolean; url: string; html: string; error?: string }> {
   const url = normalizeSiteUrl(rawUrl);
   if (!url) {
-    return { url: String(rawUrl ?? ''), ok: false, title: '', text: '', error: 'unusable-url' };
+    return { url: String(rawUrl ?? ''), ok: false, html: '', error: 'unusable-url' };
   }
 
   const doFetch = options.fetchImpl ?? globalThis.fetch;
@@ -267,39 +408,29 @@ export async function fetchSiteSummary(
       // A redirect into a private address is exactly the SSRF case the host
       // check exists for - re-check every hop, never trust the first one.
       if (!next) {
-        return { url: current.href, ok: false, title: '', text: '', error: 'unsafe-redirect' };
+        return { url: current.href, ok: false, html: '', error: 'unsafe-redirect' };
       }
       current = next;
       res = null;
     }
 
     if (!res) {
-      return { url: current.href, ok: false, title: '', text: '', error: 'too-many-redirects' };
+      return { url: current.href, ok: false, html: '', error: 'too-many-redirects' };
     }
     if (!res.ok) {
-      return { url: current.href, ok: false, title: '', text: '', error: `http-${res.status}` };
+      return { url: current.href, ok: false, html: '', error: `http-${res.status}` };
     }
 
     const contentType = res.headers.get('content-type') ?? '';
     if (contentType && !/text\/html|application\/xhtml|text\/plain/i.test(contentType)) {
-      return { url: current.href, ok: false, title: '', text: '', error: 'not-html' };
+      return { url: current.href, ok: false, html: '', error: 'not-html' };
     }
 
     const html = await readCapped(res, options.maxBytes ?? SITE_MAX_BYTES);
-    const text = htmlToText(html, options.maxChars ?? SITE_MAX_CHARS);
-    if (!text) {
-      return { url: current.href, ok: false, title: '', text: '', error: 'empty' };
-    }
-
-    return {
-      url: current.href,
-      ok: true,
-      title: text.split('\n')[0]?.slice(0, 200) ?? '',
-      text
-    };
+    return { url: current.href, ok: true, html };
   } catch (err) {
     const error = (err as Error)?.name === 'AbortError' ? 'timeout' : 'fetch-failed';
-    return { url: url.href, ok: false, title: '', text: '', error };
+    return { url: url.href, ok: false, html: '', error };
   } finally {
     clearTimeout(timer);
   }

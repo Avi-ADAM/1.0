@@ -169,11 +169,13 @@ describe('the P4 builders hash what their pages render', () => {
                 projectName: 'רקמת הבריאות',
                 publicDescription: '<p>כלים <strong>דיגיטליים</strong></p><p>למרפאות</p>',
                 open_missions: { data: [{ id: '7', attributes: { name: 'פיתוח אתר' } }] },
+                open_mashaabims: { data: [{ id: '5', attributes: { name: 'מצלמה' } }] },
                 matanotofs: { data: [{ id: '3', attributes: { name: 'ערכת עזרה ראשונה' } }] }
             }
         };
         const out = sources(projectDetailGroups(project));
         expect(out).toContain('openMission.name=פיתוח אתר');
+        expect(out).toContain('openMashaabim.name=מצלמה');
         expect(out).toContain('matanot.name=ערכת עזרה ראשונה');
         expect(out.some((s) => s.startsWith('project.projectName'))).toBe(false);
         const descrip = out.find((s) => s.startsWith('project.publicDescription='))!;

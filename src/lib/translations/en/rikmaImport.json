@@ -83,7 +83,9 @@
     "email": "Email",
     "brings": "Brings: {{names}}",
     "invalid": "This value is not valid",
-    "tooLong": "Too long"
+    "tooLong": "Too long",
+    "noRateMine": "No hourly rate - your hours will not count in the split",
+    "noRateOpen": "No hourly rate - whoever takes it will not know what it is worth"
   },
   "partner": {
     "noEmail": "No email"

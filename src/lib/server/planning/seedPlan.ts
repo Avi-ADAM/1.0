@@ -31,6 +31,7 @@ import {
 } from './domain.js';
 import { normalizePlannedRow, type PlannedRow } from './expandAgent.js';
 import { coerceJson } from '../ai/extractWish.js';
+import type { ImportGoal } from '$lib/onboard/importGoal.js';
 
 export interface SeedBoard {
   title: string;
@@ -65,6 +66,7 @@ Return ONLY valid JSON - no markdown, no code fences, no commentary. Start with
       "items": [
         {
           "kind": "mission" | "act" | "resource" | "product" | "note",
+          "holder": "me" | "open",
           "name": "...",
           "descrip": "...",
           "imp": "must" | "nice",
@@ -101,12 +103,53 @@ Rules for this first plan:
   platform's concierge finds the business, so be concrete.
 - Include at least a few "resource" rows if the business obviously needs
   equipment, a space, or money to operate. Do not invent amounts.
+- "holder" (mission and resource rows): "me" when the source shows the owner
+  already does this work or already has this thing - it is recorded as their
+  contribution. "open" when the rikma needs SOMEONE ELSE for it - it is
+  published, and people who fit are invited to take it. An open row is the
+  only way a stranger can join, so every row the owner cannot or would rather
+  not carry alone is "open".
 - "act" rows are for the small first steps that need no hour accounting
   ("photograph the three best dishes"). They have no assignee yet - this rikma
   has no members and no running missions, so never name a person or a mission.
 - Everything else follows the row rules above.`;
 
-function buildSystemPrompt(): string {
+/**
+ * What the owner said they came for (`importGoal.js`). Without it the planner
+ * answers "what does this business need", which for a running company is its
+ * own backlog - work the owner does anyway and nobody else can take.
+ */
+const GOAL_GUIDANCE: Record<ImportGoal, string> = {
+  partners: `## What the owner came for: PARTNERS
+
+They want partners who bring their own customers or sales channels -
+agencies, resellers, distributors, referrers, people who sell it in another
+region or market. The FIRST board is the partner offer itself:
+- open "mission" rows, one per kind of partner the source suggests (by channel,
+  market or region - "Agency partner, UK", "Reseller for real-estate offices"),
+  each saying in descrip who fits, what they do, and what they get - only
+  terms the source states (a revenue share, a commission); never invent one.
+- a "product" row for the partner programme when the source describes one.
+Do not fill the plan with the company's internal engineering work: the owner
+already does it, and no partner can take it.`,
+  team: `## What the owner came for: PEOPLE TO WORK WITH
+
+They want people to take on work with them. Prefer "open" missions for the
+work the source shows is missing or that the owner cannot do alone, each with
+the skills it needs. Keep the owner's own existing work out, or as "me".`,
+  customers: `## What the owner came for: CUSTOMERS
+
+They want the platform's concierge to bring them customers. The FIRST board is
+what they sell: "product" rows with concrete keywords and categories, and a
+price whenever the source states one. Missions and resources are mostly the
+owner's own ("me"); open only what clearly needs another person.`,
+  unsure: `## What the owner came for: not stated
+
+Open the fronts the source makes obvious. Mark "open" any work or resource the
+owner plainly needs someone else for, and say so in its rationale.`
+};
+
+function buildSystemPrompt(goal: ImportGoal = 'unsure', lang?: string): string {
   return [
     `You draft the FIRST planning boards for a rikma that is about to be created
 on the 1Lev1 platform, from a description of the business behind it (its
@@ -121,11 +164,18 @@ You are writing the starting point its founder will review row by row.`,
     '',
     stageGuidance('new'),
     '',
+    GOAL_GUIDANCE[goal],
+    '',
     OUTPUT_CONTRACT,
     '',
     UNTRUSTED_DATA_RULE,
     '',
-    LANGUAGE_RULE
+    // The owner reviews this in their own language, beside the name and
+    // description extracted in it - an English site must not hand a Hebrew
+    // speaker an English plan.
+    lang
+      ? `Write every name, descrip and rationale in ${lang}, translating from the source when it is in another language. Field names in the JSON stay in English.`
+      : LANGUAGE_RULE
   ].join('\n');
 }
 
@@ -239,13 +289,21 @@ export function buildSeedPrompt(businessText: string, projectName?: string): str
 export async function generateSeedPlan(
   businessText: string,
   generate: (system: string, user: string) => Promise<string>,
-  options: { projectName?: string; siteUsed?: string | null; minLength?: number } = {}
+  options: {
+    projectName?: string;
+    siteUsed?: string | null;
+    minLength?: number;
+    /** What the owner came for; steers the fronts and the holders. */
+    goal?: ImportGoal;
+    /** The reviewer's language, by name ("Hebrew (עברית)"). Omitted = follow the source. */
+    lang?: string;
+  } = {}
 ): Promise<SeedPlan> {
   const text = (businessText ?? '').trim();
   if (text.length < (options.minLength ?? 50)) return { ...EMPTY_SEED_PLAN, siteUsed: options.siteUsed ?? null };
 
   try {
-    const reply = await generate(buildSystemPrompt(), buildSeedPrompt(text, options.projectName));
+    const reply = await generate(buildSystemPrompt(options.goal, options.lang), buildSeedPrompt(text, options.projectName));
     return { boards: normalizeSeedPlan(reply), siteUsed: options.siteUsed ?? null };
   } catch (err) {
     console.error('[seedPlan] draft failed:', err);

@@ -3,6 +3,7 @@
   import DidigetCard from './cards/didigetCard.svelte';
   import AutoSplitNote from './AutoSplitNote.svelte';
   import { executeAction } from '$lib/client/actionClient';
+  import { onMount } from 'svelte';
 
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
@@ -137,6 +138,54 @@
   }
 
   let ser = $state(xyz());
+
+  // The transfer clock (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md T2). Until the server says it is
+  // on, `transfer` stays null and the card keeps its two old buttons.
+  /** @type {any} */
+  let transfer = $state(null);
+  /** @type {string | null} */
+  let transferCurrency = $state(null);
+  let transferBusy = $state(false);
+
+  onMount(async () => {
+    if (!pendId || !projectId) return;
+    try {
+      const res = await executeAction('getTransfer', { halukaId: String(pendId), projectId: String(projectId) });
+      if (res?.success && res.data?.enabled) {
+        transfer = res.data.view;
+        transferCurrency = res.data.currency ?? null;
+      }
+    } catch (e) {
+      console.warn('[didiget] transfer state unavailable — keeping the old buttons', e);
+    }
+  });
+
+  /** @param {string} act @param {{ amount?: number, evidence?: string[] }} [input] */
+  async function transferAct(act, input = {}) {
+    if (transferBusy) return;
+    transferBusy = true;
+    try {
+      const res = await executeAction('transferAct', {
+        halukaId: String(pendId),
+        projectId: String(projectId),
+        act,
+        ...input
+      });
+      if (res?.success && res.data?.view) {
+        transfer = res.data.view;
+        toast.success($t('lev.didiget.success'));
+        // Nothing left for this side to do: the coin leaves the deck, as before.
+        if (!res.data.view.acts?.length) coinLapach();
+      } else {
+        toast.warning($t('lev.cards.didiget.transfer.refused'));
+      }
+    } catch (e) {
+      console.log(e);
+      toast.warning($t('lev.cards.didiget.transfer.refused'));
+    } finally {
+      transferBusy = false;
+    }
+  }
 
   function coinLapach() {
     onCoinLapach?.({
@@ -281,6 +330,10 @@
   {sendcon}
   {confirmed}
   {low}
+  {transfer}
+  {transferCurrency}
+  {transferBusy}
+  onTransferAct={transferAct}
 />
 <AutoSplitNote />
 

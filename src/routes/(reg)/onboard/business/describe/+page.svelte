@@ -12,6 +12,8 @@
   import { openBusinessImport } from '$lib/onboard/businessImport.js';
   import { track } from '$lib/analytics/track.js';
   import { downscaleImage } from '$lib/media/downscaleImage.js';
+  import ImportGoalPicker from '$lib/components/onboard/ImportGoalPicker.svelte';
+  import ImportAiNote from '$lib/components/onboard/ImportAiNote.svelte';
 
   onMount(() => showFoot.set(false));
   onDestroy(() => showFoot.set(true));
@@ -23,6 +25,9 @@
    * unticking asks the analysis for the project fields only.
    */
   let withPlan = $state(true);
+  /** What the owner came for (importGoal.js) — steers who the draft's work is for. */
+  /** @type {import('$lib/onboard/importGoal.js').ImportGoal} */
+  let goal = $state('unsure');
 
   /**
    * A catalog, a price list or photos to draft from (PLAN_SUPPLIER_GROWTH SG1).
@@ -54,7 +59,7 @@
       return {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text.trim(), lang: $locale, withPlan })
+        body: JSON.stringify({ text: text.trim(), lang: $locale, withPlan, goal })
       };
     }
     const form = new FormData();
@@ -62,6 +67,7 @@
     if (text.trim()) form.append('text', text.trim());
     form.append('lang', $locale ?? 'he');
     form.append('withPlan', String(withPlan));
+    form.append('goal', goal);
     return { method: 'POST', body: form };
   }
 
@@ -81,7 +87,7 @@
     submitting = true;
     error = '';
     try {
-      track('business_analyze', { entry: 'onboard', source: files.length ? 'files' : 'text' });
+      track('business_analyze', { entry: 'onboard', source: files.length ? 'files' : 'text', goal });
       const res = await fetch('/api/analyze-business', request());
       const body = await res.json().catch(() => ({}));
       track('business_analyzed', {
@@ -187,6 +193,9 @@
         </div>
       {/each}
     </div>
+
+    <ImportGoalPicker bind:goal />
+    <ImportAiNote />
 
     <label class="plan-opt">
       <input type="checkbox" bind:checked={withPlan} />

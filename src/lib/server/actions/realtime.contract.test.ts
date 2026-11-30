@@ -46,6 +46,7 @@ const READ_ONLY = new Set([
   'getSiteShareDecision',
   'getSiteSharePayables',
   'getStipendOverview',
+  'getTransfer',
   'getStipendWork',
   'getMyApplications',
   'getUserForums',

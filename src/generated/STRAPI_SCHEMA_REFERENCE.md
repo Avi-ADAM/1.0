@@ -694,6 +694,7 @@ These are the main content types in the Strapi backend.
 | `chatre` | `Maybe<Array<Maybe<ComponentProjectsChatre>>>` |
 | `confirmed` | `Scalars['Boolean']['output']` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `dueAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `entryCurrency` | `Maybe<Scalars['String']['output']>` |
 | `entryRate` | `Maybe<Scalars['Float']['output']>` |
 | `forum` | `Maybe<ForumEntityResponse>` |
@@ -701,17 +702,25 @@ These are the main content types in the Strapi backend.
 | `locale` | `Maybe<Scalars['String']['output']>` |
 | `localizations` | `Maybe<HalukaRelationResponseCollection>` |
 | `matbea` | `Maybe<MatbeaEntityResponse>` |
+| `overdueAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `project` | `Maybe<ProjectEntityResponse>` |
 | `proposedAmount` | `Maybe<Scalars['Float']['output']>` |
 | `publishedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `ratson_share` | `Maybe<RatsonShareEntityResponse>` |
 | `recive_project` | `Maybe<ProjectEntityResponse>` |
 | `senderconf` | `Maybe<Scalars['Boolean']['output']>` |
+| `settledAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `settledBy` | `Maybe<Enum_Haluka_Settledby>` |
 | `sheirut` | `Maybe<SheirutEntityResponse>` |
 | `site_share_contribution` | `Maybe<SiteShareContributionEntityResponse>` |
 | `source_tosplit` | `Maybe<TosplitEntityResponse>` |
 | `stipend_payment` | `Maybe<StipendPaymentEntityResponse>` |
+| `timegrama` | `Maybe<TimegramaEntityResponse>` |
+| `topUpOf` | `Maybe<HalukaEntityResponse>` |
+| `topUps` | `Maybe<HalukaRelationResponseCollection>` |
 | `tosplit` | `Maybe<TosplitEntityResponse>` |
+| `transfer` | `Maybe<Scalars['JSON']['output']>` |
+| `transferStatus` | `Maybe<Enum_Haluka_Transferstatus>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `userrecive` | `Maybe<UsersPermissionsUserEntityResponse>` |
 | `usersend` | `Maybe<UsersPermissionsUserEntityResponse>` |
@@ -3764,6 +3773,7 @@ These are the main content types in the Strapi backend.
 | `decision` | `Maybe<DecisionEntityResponse>` |
 | `done` | `Maybe<Scalars['Boolean']['output']>` |
 | `finiapruval` | `Maybe<FiniapruvalEntityResponse>` |
+| `haluka` | `Maybe<HalukaEntityResponse>` |
 | `maap` | `Maybe<MaapEntityResponse>` |
 | `mashabetahalich` | `Maybe<MashabetahalichEntityResponse>` |
 | `matanot` | `Maybe<MatanotEntityResponse>` |
@@ -6310,22 +6320,31 @@ Used for creating/updating content.
 | `autoApproved` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `chatre` | `InputMaybe<Array<InputMaybe<ComponentProjectsChatreInput>>>` |
 | `confirmed` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `dueAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `entryCurrency` | `InputMaybe<Scalars['String']['input']>` |
 | `entryRate` | `InputMaybe<Scalars['Float']['input']>` |
 | `forum` | `InputMaybe<Scalars['ID']['input']>` |
 | `isSiteShare` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `matbea` | `InputMaybe<Scalars['ID']['input']>` |
+| `overdueAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `project` | `InputMaybe<Scalars['ID']['input']>` |
 | `proposedAmount` | `InputMaybe<Scalars['Float']['input']>` |
 | `publishedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `ratson_share` | `InputMaybe<Scalars['ID']['input']>` |
 | `recive_project` | `InputMaybe<Scalars['ID']['input']>` |
 | `senderconf` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `settledAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `settledBy` | `InputMaybe<Enum_Haluka_Settledby>` |
 | `sheirut` | `InputMaybe<Scalars['ID']['input']>` |
 | `site_share_contribution` | `InputMaybe<Scalars['ID']['input']>` |
 | `source_tosplit` | `InputMaybe<Scalars['ID']['input']>` |
 | `stipend_payment` | `InputMaybe<Scalars['ID']['input']>` |
+| `timegrama` | `InputMaybe<Scalars['ID']['input']>` |
+| `topUpOf` | `InputMaybe<Scalars['ID']['input']>` |
+| `topUps` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `tosplit` | `InputMaybe<Scalars['ID']['input']>` |
+| `transfer` | `InputMaybe<Scalars['JSON']['input']>` |
+| `transferStatus` | `InputMaybe<Enum_Haluka_Transferstatus>` |
 | `userrecive` | `InputMaybe<Scalars['ID']['input']>` |
 | `usersend` | `InputMaybe<Scalars['ID']['input']>` |
 | `ushar` | `InputMaybe<Scalars['Boolean']['input']>` |
@@ -8550,6 +8569,7 @@ Used for creating/updating content.
 | `decision` | `InputMaybe<Scalars['ID']['input']>` |
 | `done` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `finiapruval` | `InputMaybe<Scalars['ID']['input']>` |
+| `haluka` | `InputMaybe<Scalars['ID']['input']>` |
 | `maap` | `InputMaybe<Scalars['ID']['input']>` |
 | `mashabetahalich` | `InputMaybe<Scalars['ID']['input']>` |
 | `matanot` | `InputMaybe<Scalars['ID']['input']>` |
@@ -9039,7 +9059,7 @@ Fields: `amount`, `and`, `comition`, `createdAt`, `haamadapruv`, `id`, `isReturn
 Fields: `and`, `archived`, `createdAt`, `haamada`, `id`, `not`, `open_mashaabim`, `or`, `project`, `publishedAt`, `updatedAt`, `vots`
 
 #### HalukaFiltersInput
-Fields: `adjustDirection`, `adjustReason`, `amount`, `and`, `autoApproved`, `chatre`, `confirmed`, `createdAt`, `entryCurrency`, `entryRate`, `forum`, `id`, `isSiteShare`, `locale`, `localizations`, `matbea`, `not`, `or`, `project`, `proposedAmount`, `publishedAt`, `ratson_share`, `recive_project`, `senderconf`, `sheirut`, `site_share_contribution`, `source_tosplit`, `stipend_payment`, `tosplit`, `updatedAt`, `userrecive`, `usersend`, `ushar`, `want`
+Fields: `adjustDirection`, `adjustReason`, `amount`, `and`, `autoApproved`, `chatre`, `confirmed`, `createdAt`, `dueAt`, `entryCurrency`, `entryRate`, `forum`, `id`, `isSiteShare`, `locale`, `localizations`, `matbea`, `not`, `or`, `overdueAt`, `project`, `proposedAmount`, `publishedAt`, `ratson_share`, `recive_project`, `senderconf`, `settledAt`, `settledBy`, `sheirut`, `site_share_contribution`, `source_tosplit`, `stipend_payment`, `timegrama`, `topUpOf`, `topUps`, `tosplit`, `transfer`, `transferStatus`, `updatedAt`, `userrecive`, `usersend`, `ushar`, `want`
 
 #### HatzaaFiltersInput
 Fields: `and`, `createdAt`, `id`, `noofhours`, `not`, `open_mission`, `or`, `perhoure`, `publishedAt`, `untilwhen`, `updatedAt`, `users_permissions_user`, `vots`
@@ -9300,7 +9320,7 @@ Fields: `and`, `createdAt`, `engine`, `firstSeenOn`, `hash`, `hits`, `id`, `key`
 Fields: `amort`, `amortf`, `amorth`, `amorts`, `amortt`, `and`, `createdAt`, `email`, `id`, `locale`, `localizations`, `more`, `name`, `not`, `notes`, `or`, `publishedAt`, `updatedAt`
 
 #### TimegramaFiltersInput
-Fields: `act`, `actt`, `and`, `ask`, `askm`, `askwant`, `createdAt`, `date`, `decision`, `done`, `finiapruval`, `id`, `maap`, `mashabetahalich`, `matanot`, `matanotpend`, `mesimabetahalich`, `not`, `open_mashaabim`, `open_mission`, `or`, `pendm`, `pmash`, `ratson_proposal`, `roster_period`, `sheirutpend`, `stipend_payment`, `timer`, `tosplit`, `updatedAt`, `whatami`
+Fields: `act`, `actt`, `and`, `ask`, `askm`, `askwant`, `createdAt`, `date`, `decision`, `done`, `finiapruval`, `haluka`, `id`, `maap`, `mashabetahalich`, `matanot`, `matanotpend`, `mesimabetahalich`, `not`, `open_mashaabim`, `open_mission`, `or`, `pendm`, `pmash`, `ratson_proposal`, `roster_period`, `sheirutpend`, `stipend_payment`, `timer`, `tosplit`, `updatedAt`, `whatami`
 
 #### TimerFiltersInput
 Fields: `activeMesimabetahalich`, `acts`, `and`, `appruved`, `createdAt`, `finiapruvals`, `finnish`, `forApruve`, `id`, `isActive`, `locale`, `localizations`, `mashabetahalich`, `mesimabetahalich`, `not`, `or`, `project`, `rate`, `saveLinks`, `saveText`, `saved`, `start`, `timegrama`, `timers`, `totalHours`, `updatedAt`, `users_permissions_user`, `votes`
@@ -9884,10 +9904,10 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (207)
+## 🔢 Enum Types (209)
 
 <details>
-<summary>Click to expand all 207 enum types</summary>
+<summary>Click to expand all 209 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
@@ -9941,6 +9961,8 @@ Wrapper types for GraphQL responses.
 - **Enum_Growthprospect_Lang**: 
 - **Enum_Growthprospect_Stage**: 
 - **Enum_Haluka_Adjustdirection**: 
+- **Enum_Haluka_Settledby**: 
+- **Enum_Haluka_Transferstatus**: 
 - **Enum_Issue_Origin**: 
 - **Enum_Leadactivity_Direction**: 
 - **Enum_Leadactivity_Kind**: 
@@ -10111,7 +10133,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 25729 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 25781 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

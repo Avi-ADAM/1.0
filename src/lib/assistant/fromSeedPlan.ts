@@ -39,6 +39,8 @@ export interface SeedRowLike {
   quantity?: number | null;
   keywords?: string[];
   categories?: string[];
+  /** Mission / resource rows: the owner's own, or published for someone else. */
+  holder?: string | null;
 }
 
 export interface SeedBoardLike {
@@ -50,6 +52,8 @@ export interface ExtractedBusinessLike {
   name: string;
   desc?: string;
   vals?: string[];
+  /** Plain text: who the rikma is for / who it looks for. */
+  forWhom?: string;
 }
 
 const positive = (v: unknown): number | undefined =>
@@ -86,6 +90,10 @@ function websiteOf(raw: unknown): string | undefined {
 
 
 type Holder = 'me' | 'open';
+
+/** The row's own holder when the model gave one, else the caller's default. */
+const holderOf = (row: SeedRowLike, fallback: Holder): Holder =>
+  row.holder === 'me' || row.holder === 'open' ? row.holder : fallback;
 
 /** Blueprint rows by group, each with the tag of the source row it came from. */
 interface Collected<T> {
@@ -134,7 +142,7 @@ function collectRows<T>(rows: readonly { row: SeedRowLike; tag: T }[], holder: H
         workways: words(row.workways, 6),
         hours: positive(row.nhours),
         ratePerHour: positive(row.valph),
-        holder,
+        holder: holderOf(row, holder),
         why
       });
       out.tags.missions.push(tag);
@@ -145,7 +153,7 @@ function collectRows<T>(rows: readonly { row: SeedRowLike; tag: T }[], holder: H
         kindOf: oneOf(RESOURCE_KINDOF, row.kindOf),
         price: positive(row.price),
         quantity: positive(row.quantity),
-        holder,
+        holder: holderOf(row, holder),
         why
       });
       out.tags.resources.push(tag);
@@ -162,21 +170,28 @@ function collectRows<T>(rows: readonly { row: SeedRowLike; tag: T }[], holder: H
  * no product / mission / resource row) — the caller then keeps the old
  * prefill-the-form path.
  *
- * Holders default to `me`: this track is an existing business importing
- * itself, so the work and the equipment it describes are already the owner's.
- * An `open` row would email every matching member on creation; the review
- * screen lets the owner flip a row to "looking for someone" deliberately.
+ * Each row's holder is the one the planner chose (`me` = the owner's own work
+ * or equipment, `open` = published for someone else). A row without one
+ * falls back by what the owner came for: `open` when they came for partners
+ * or people to work with, otherwise `me` — an existing business importing
+ * itself mostly describes what it already does. The review screen lets the
+ * owner flip any row before anything is created.
+ *
+ * Rikma 107 (2026-11-30) is why: every row defaulted to `me`, so a company
+ * that came to recruit reseller agencies got five internal tasks assigned to
+ * its founder and not one opening a partner could take.
  */
 export function seedPlanToBlueprint(
   extracted: ExtractedBusinessLike,
   boards: readonly SeedBoardLike[],
-  options: { sourceUrl?: string | null } = {}
+  options: { sourceUrl?: string | null; goal?: string } = {}
 ): BlueprintInput | null {
   const name = clip(extracted?.name, 120);
   if (!name) return null;
 
+  const fallback: Holder = options.goal === 'partners' || options.goal === 'team' ? 'open' : 'me';
   const rows = (boards ?? []).flatMap((b) => (b?.items ?? []).map((row) => ({ row, tag: null })));
-  const { products, missions, resources } = collectRows(rows, 'me');
+  const { products, missions, resources } = collectRows(rows, fallback);
   if (!products.length && !missions.length && !resources.length) return null;
 
   const parsed = BlueprintInputSchema.safeParse({
@@ -184,6 +199,7 @@ export function seedPlanToBlueprint(
       track: 'business',
       name,
       publicDescription: clip(extracted.desc, 2000),
+      descripFor: clip(extracted.forWhom, 2000),
       ...(websiteOf(options.sourceUrl) ? { linkToWebsite: websiteOf(options.sourceUrl) } : {}),
       vals: words(extracted.vals, 8)
     },
@@ -242,7 +258,8 @@ export function boardItemsToBlueprint(
         price: s.price,
         quantity: s.quantity,
         keywords: s.keywords,
-        categories: s.categories
+        categories: s.categories,
+        holder: s.holder
       };
       return { row, tag: String(it.id) };
     });

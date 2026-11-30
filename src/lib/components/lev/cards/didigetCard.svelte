@@ -5,6 +5,7 @@
   import Lev from '../../../celim/lev.svelte';
   import Lowbtn from '$lib/celim/lowbtn.svelte';
   import Chaticon from '../../../celim/chaticon.svelte';
+  import TransferActions from './TransferActions.svelte';
 
   /**
    * @typedef {Object} Props
@@ -31,6 +32,10 @@
    * @property {(payload: { alr: any, y: string }) => void} [onAgree]
    * @property {() => void} [onTochat]
    * @property {(payload: { id: any }) => void} [onProj]
+   * @property {any} [transfer] - TransferView once the transfer clock is on; null keeps the two old buttons
+   * @property {string | null} [transferCurrency]
+   * @property {boolean} [transferBusy]
+   * @property {(act: string, input?: any) => void} [onTransferAct]
    */
 
   /** @type {Props} */
@@ -55,7 +60,11 @@
     onHover,
     onAgree,
     onTochat,
-    onProj
+    onProj,
+    transfer = null,
+    transferCurrency = null,
+    transferBusy = false,
+    onTransferAct
   } = $props();
 
   function hover(x) {
@@ -288,7 +297,15 @@
   <div
     class="p-4 bg-gray-50 dark:bg-gray-900/50 flex gap-3 border-t border-gray-100 dark:border-gray-700"
   >
-    {#if low == false}
+    {#if low == false && transfer}
+      <TransferActions
+        view={transfer}
+        currency={transferCurrency}
+        busy={transferBusy}
+        onAct={(act, input) => onTransferAct?.(act, input)}
+        onChat={tochat}
+      />
+    {:else if low == false}
       {#if !sendcon && !confirmed}
         <!-- מצב התחלתי - כפתורים לשני הצדדים -->
         <button

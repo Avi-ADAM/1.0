@@ -178,7 +178,27 @@
       "senderConfirmedBadge": "אישר העברה",
       "senderPendingBadge": "טרם אישר העברה",
       "receiverConfirmedBadge": "אישר קבלה",
-      "receiverPendingBadge": "טרם אישר קבלה"
+      "receiverPendingBadge": "טרם אישר קבלה",
+      "transfer": {
+        "statusSettled": "✓ ההעברה נסגרה",
+        "statusDisputed": "יש מחלוקת על ההעברה. הסכום שבמחלוקת לא נספר עד שתהיה גרסה משותפת. כדאי לפתוח את השיחה ולהשוות פרטים.",
+        "statusShortMine": "דיווחת שהגיעו {{got}} מתוך {{total}}. מחכים לתשובה עד {{date}}.",
+        "statusShortTheirs": "דווח שהגיעו {{got}} מתוך {{total}}. בלי תשובה עד {{date}}, היתרה נפתחת שוב כחוב.",
+        "statusSentToMe": "סומן שנשלחו אליך {{amount}}. בלי תשובה עד {{date}}, הסכום יירשם כהתקבל.",
+        "statusSentByMe": "סימנת שנשלחו {{amount}}. בלי תשובה עד {{date}}, הסכום יירשם כהתקבל.",
+        "statusOverdue": "המועד להעברה עבר",
+        "statusDue": "ממתין להעברה עד {{date}}",
+        "partialPlaceholder": "כמה הגיע? (מתוך {{total}})",
+        "report": "לדווח",
+        "back": "חזרה",
+        "referencePlaceholder": "אסמכתא: מספר העברה או קישור",
+        "willTopUp": "נכון, אשלים {{amount}}",
+        "notYet": "עוד לא נראה אצלי",
+        "partial": "הגיע רק חלק",
+        "none": "לא הגיע כלום",
+        "reaffirm": "שלחתי את הכול",
+        "refused": "הפעולה לא אפשרית כרגע. אולי מישהו כבר ענה, כדאי לרענן."
+      }
     },
     "customerSale": {
       "seller": "מוכר:",

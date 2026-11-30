@@ -179,7 +179,27 @@
       "senderConfirmedBadge": "Confirmó la transferencia",
       "senderPendingBadge": "Aún no ha confirmado la transferencia",
       "receiverConfirmedBadge": "Confirmó la recepción",
-      "receiverPendingBadge": "Aún no ha confirmado la recepción"
+      "receiverPendingBadge": "Aún no ha confirmado la recepción",
+      "transfer": {
+        "statusSettled": "✓ La transferencia está cerrada",
+        "statusDisputed": "Hay un desacuerdo sobre esta transferencia. La suma en disputa no cuenta hasta que haya una versión que firméis los dos. Abrid la conversación y comparad los detalles.",
+        "statusShortMine": "Informaste que llegaron {{got}} de {{total}}. Esperando respuesta hasta {{date}}.",
+        "statusShortTheirs": "Se informó que llegaron {{got}} de {{total}}. Sin respuesta antes de {{date}}, el resto vuelve a quedar como deuda.",
+        "statusSentToMe": "Se marcó que te enviaron {{amount}}. Sin respuesta antes de {{date}}, se registra como recibido.",
+        "statusSentByMe": "Marcaste {{amount}} como enviado. Sin respuesta antes de {{date}}, se registra como recibido.",
+        "statusOverdue": "La fecha de esta transferencia ya pasó",
+        "statusDue": "Esperando la transferencia hasta {{date}}",
+        "partialPlaceholder": "¿Cuánto llegó? (de {{total}})",
+        "report": "Informar",
+        "back": "Volver",
+        "referencePlaceholder": "Comprobante: número de transferencia o enlace",
+        "willTopUp": "Cierto, completaré {{amount}}",
+        "notYet": "Todavía no lo veo",
+        "partial": "Solo llegó una parte",
+        "none": "No llegó nada",
+        "reaffirm": "Lo envié todo",
+        "refused": "Eso no es posible ahora. Puede que alguien ya haya respondido; prueba a actualizar."
+      }
     },
     "customerSale": {
       "seller": "Vendedor:",

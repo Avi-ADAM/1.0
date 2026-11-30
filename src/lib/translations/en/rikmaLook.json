@@ -2,8 +2,8 @@
   "focus": {
     "product": "Developing a product to sell",
     "business": "Running a business",
-    "publicService": "A social service to the public",
-    "community": "A community around an idea",
+    "publicService": "Volunteering, missions and resources",
+    "community": "Open missions & resources",
     "creative": "Creating together"
   },
   "reg": {
@@ -44,7 +44,7 @@
     "reports": "Reports & transparency",
     "accessibility": "Accessibility statement",
     "founded": "Since {{year}}",
-    "missionsEmpty": "No open missions right now — you can still offer yourself.",
+    "missionsEmpty": "No open missions or resources right now — you can still offer yourself.",
     "productDetails": "Details & purchase",
     "productHidden": "Hidden from discovery — only the rikma's members see it here",
     "contact": {
@@ -233,7 +233,7 @@
       "about": "Who we are",
       "team": "The team",
       "values": "Values",
-      "missions": "Open missions",
+      "missions": "Open missions & resources",
       "products": "Products",
       "partners": "Partners & supporters",
       "contact": "Contact"

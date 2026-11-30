@@ -265,6 +265,26 @@
     "seed_plan": {
       "label": "Prepárame también un plan inicial para la rikma",
       "help": "Propondremos productos, misiones y recursos a partir de lo que leamos aquí. No se crea nada: tú apruebas cada fila."
+    },
+    "goal": {
+      "label": "¿Qué buscas aquí?",
+      "help": "Así sabremos si abrir trabajo para otros o registrar lo que ya haces.",
+      "partners": "Socios que traigan clientes",
+      "partnersHint": "Agencias, revendedores, distribuidores, referidores",
+      "team": "Personas que trabajen conmigo",
+      "teamHint": "Trabajo que no hago solo/a",
+      "customers": "Clientes",
+      "customersHint": "Que el conserje me encuentre",
+      "unsure": "Aún no lo sé",
+      "unsureHint": "Propondremos según lo que dice el sitio"
+    },
+    "ai_note": {
+      "line": "El borrador lo escribe Google {{model}}",
+      "more": "¿Cuál es la diferencia?",
+      "free": "Usamos el modelo gratuito {{model}}; cuando está saturado, responde {{fallback}}. Rápido y siempre disponible, pero solo lee lo que dice el sitio o tu descripción.",
+      "privacy": "En el nivel gratuito, Google puede usar el texto enviado para mejorar sus modelos.",
+      "mcp": "Para un resultado más preciso, crea la rikma directamente desde Claude o cualquier agente de IA compatible con MCP. Te conoce, puede hacer preguntas y funciona con tu propia cuenta.",
+      "mcpLink": "Cómo conectarlo →"
     }
   },
   "trackFork": {

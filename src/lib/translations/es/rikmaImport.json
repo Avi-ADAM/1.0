@@ -83,7 +83,9 @@
     "email": "Correo",
     "brings": "Aporta: {{names}}",
     "invalid": "Este valor no es válido",
-    "tooLong": "Demasiado largo"
+    "tooLong": "Demasiado largo",
+    "noRateMine": "Sin tarifa por hora: tus horas no contarán en el reparto",
+    "noRateOpen": "Sin tarifa por hora: quien la tome no sabrá cuánto vale"
   },
   "partner": {
     "noEmail": "Sin correo"

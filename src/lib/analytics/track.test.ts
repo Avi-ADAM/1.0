@@ -3,7 +3,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 const vercelTrack = vi.fn();
 vi.mock('@vercel/analytics', () => ({ track: (...a: unknown[]) => vercelTrack(...a) }));
 
-import { sanitize, track, beforeSend, loadPulse, BEFORE_SEND_GLOBAL } from './track.js';
+import { sanitize, track, beforeSend, loadPulse, flushPulse, BEFORE_SEND_GLOBAL } from './track.js';
 
 describe('sanitize', () => {
   it('drops an event that is not on the list', () => {
@@ -67,6 +67,23 @@ describe('track', () => {
     track('nope' as any);
     expect(umamiTrack).not.toHaveBeenCalled();
     expect(vercelTrack).not.toHaveBeenCalled();
+  });
+
+  it('holds an event fired before the script loaded and sends it on load', () => {
+    const tag = document.createElement('script');
+    tag.dataset.pulse = '';
+    document.head.appendChild(tag);
+    try {
+      track('agreement_back');
+      const umamiTrack = vi.fn(() => Promise.resolve());
+      (window as any).umami = { track: umamiTrack };
+      flushPulse();
+      expect(umamiTrack).toHaveBeenCalledWith('agreement_back', {});
+      flushPulse();
+      expect(umamiTrack).toHaveBeenCalledTimes(1);
+    } finally {
+      tag.remove();
+    }
   });
 
   it('survives a throwing tracker', () => {

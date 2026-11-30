@@ -178,7 +178,27 @@
       "senderConfirmedBadge": "Confirmed the transfer",
       "senderPendingBadge": "Has not confirmed the transfer yet",
       "receiverConfirmedBadge": "Confirmed receipt",
-      "receiverPendingBadge": "Has not confirmed receipt yet"
+      "receiverPendingBadge": "Has not confirmed receipt yet",
+      "transfer": {
+        "statusSettled": "✓ The transfer is closed",
+        "statusDisputed": "This transfer is in dispute. The disputed sum is not counted until there is a version you both sign. Open the conversation and compare details.",
+        "statusShortMine": "You reported {{got}} of {{total}} arrived. Waiting for an answer until {{date}}.",
+        "statusShortTheirs": "{{got}} of {{total}} was reported as arrived. With no answer by {{date}}, the rest reopens as owed.",
+        "statusSentToMe": "{{amount}} was marked as sent to you. With no answer by {{date}}, it is recorded as received.",
+        "statusSentByMe": "You marked {{amount}} as sent. With no answer by {{date}}, it is recorded as received.",
+        "statusOverdue": "The due date for this transfer has passed",
+        "statusDue": "Waiting for the transfer until {{date}}",
+        "partialPlaceholder": "How much arrived? (of {{total}})",
+        "report": "Report",
+        "back": "Back",
+        "referencePlaceholder": "Reference: transfer number or link",
+        "willTopUp": "Right, I'll send {{amount}}",
+        "notYet": "I can't see it yet",
+        "partial": "Only part arrived",
+        "none": "Nothing arrived",
+        "reaffirm": "I sent all of it",
+        "refused": "That is not possible right now. Someone may have answered already — try refreshing."
+      }
     },
     "customerSale": {
       "seller": "Seller:",

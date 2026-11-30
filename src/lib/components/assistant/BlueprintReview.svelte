@@ -711,6 +711,18 @@
                     </span>
                   {/if}
 
+                  {#if group === 'rikmaMissions' && !done && !result && !(Number(spec.ratePerHour) > 0)}
+                    <!-- Without a rate the hours are worth nothing in the split (rikma 107 was
+                         born with five such missions); the chip opens the row where it is set. -->
+                    <button
+                      type="button"
+                      class="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-800 dark:text-amber-200 hover:bg-amber-500/25"
+                      data-testid="no-rate-{row.key}"
+                      onclick={() => (open[row.key] = true)}
+                    >
+                      {holderOf(row) === 'me' ? $t('rikmaImport.row.noRateMine') : $t('rikmaImport.row.noRateOpen')}
+                    </button>
+                  {/if}
                   {#if group === 'rikmaMissions' && spec.recurring === true}
                     <span class="px-2 py-0.5 rounded-full bg-surface2 border border-surfaceLine">{$t('rikmaImport.row.recurring')}</span>
                   {/if}

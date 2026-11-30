@@ -54,6 +54,11 @@ export interface PlannedRow {
   assigneeKind: 'person' | 'role' | null;
   assigneeName: string | null;
   missionName: string | null;
+  /**
+   * `mission` / `resource` rows of a starter plan only: the owner's own
+   * ("me") or published for someone else ("open"). Absent = not said.
+   */
+  holder?: 'me' | 'open';
   /** `resource` / `product` rows only. */
   kindOf: string | null;
   price: number | null;
@@ -262,6 +267,9 @@ export function normalizePlannedRow(raw: unknown): PlannedRow | null {
     quantity: isSupply ? asPositive(o.quantity) : null,
     ...(kind === 'product'
       ? { keywords: asStrings(o.keywords, 12), categories: asStrings(o.categories, 3) }
+      : {}),
+    ...((isMission || kind === 'resource') && (o.holder === 'me' || o.holder === 'open')
+      ? { holder: o.holder as 'me' | 'open' }
       : {})
   };
 }

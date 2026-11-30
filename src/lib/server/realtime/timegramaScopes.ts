@@ -31,6 +31,7 @@ export const PROJECT_FIELD: Readonly<Record<string, string>> = {
   stipend_payment: 'project',
   roster_period: 'project',
   ratson_proposal: 'project',
+  haluka: 'project',
   act: 'project'
 };
 
@@ -77,6 +78,9 @@ export function maturedScopes(kind: string, target: { id: string | number; attri
         return [scope('deal', id)];
       case 'stipend_payment':
         return [scope('stipend', id)];
+      case 'haluka':
+        // A money transfer — the same scope its actions publish.
+        return [scope('split', id)];
       case 'roster_period':
         return [scope('shift', id)];
       case 'ratson_proposal':

@@ -26,6 +26,7 @@ import { Maap } from './maap.svelte';
 import { Sheirutpend } from './sheirutpend.svelte';
 import { Askwant } from './askwant.svelte';
 import { WishProposal } from './wishProposal';
+import { HalukaClock } from './haluka';
 import { wishClockEnabled } from '$lib/server/wish/mode.js';
 import { matureRosterPeriod } from '$lib/server/shifts/engine.js';
 import { asService } from '$lib/server/shifts/exec.js';
@@ -71,6 +72,8 @@ const HANDLED_KINDS = new Set([
   // A wish proposal's terms nobody answered within the wish's pace (QA C-9). Like
   // roster_period, the relation only exists once 1.0b is deployed — see wishClockEnabled.
   'ratson_proposal',
+  // A money transfer's clock — pay, receipt, short report (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md).
+  'haluka',
   // A reminder before an automatic act is due (PLAN_SHOP_OPERATIONS A2,
   // $lib/server/fulfillment/reminder.ts). A reminder, not a consent clock.
   'act'
@@ -109,7 +112,8 @@ const RELATION_FIELDS = [
   'sheirutpend',
   'stipend_payment',
   'mashabetahalich',
-  'matanot'
+  'matanot',
+  'haluka'
 ];
 
 /**
@@ -219,6 +223,10 @@ async function x(id, kind, taid, fetch, scopes = []) {
     // happened — silence moves two people's percentages, and it used to move
     // them without a word (docs/inprogress/FIXES.md §8).
     await StipendPayment(id, taid, fetch);
+  } else if (kind == 'haluka') {
+    // A money transfer's clock: late, received by silence, or a short report standing
+    // (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md §3). The state machine decides which.
+    await HalukaClock(id, taid, fetch);
   } else if (kind == 'tosplit') {
     // A profit split nobody objected to within restime settles itself
     // (PLAN_TIMEGRAMA D5).

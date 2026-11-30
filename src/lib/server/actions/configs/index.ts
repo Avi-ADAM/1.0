@@ -151,6 +151,7 @@ import { voteOnMaapConfig } from './voteOnMaap.js';
 import { updateMissionStatusConfig } from './updateMissionStatus.js';
 import { updateMissionTimerStateConfig } from './updateMissionTimerState.js';
 import { confirmHalukaConfig } from './confirmHaluka.js';
+import { transferActConfig, getTransferConfig } from './transferAct.js';
 import { addHalukaChatEntryConfig } from './addHalukaChatEntry.js';
 import { voteOnDecisionConfig } from './voteOnDecision.js';
 import { getDecisionDetailsConfig } from './getDecisionDetails.js';
@@ -439,6 +440,8 @@ export function registerAllActions(): void {
 
   // Haluka (money transfer) confirmation + chat
   registerAction(confirmHalukaConfig);
+  registerAction(transferActConfig);
+  registerAction(getTransferConfig);
   registerAction(addHalukaChatEntryConfig);
 
   // Askm chat entry

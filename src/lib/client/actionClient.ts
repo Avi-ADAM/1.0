@@ -540,6 +540,10 @@ export type ActionKey =
   | 'resolveStipendOverCap'
   | 'confirmStipendPayment'
   | 'markStipendTransferSent'
+  // Money transfer clock (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md T2)
+  | 'confirmHaluka'
+  | 'transferAct'
+  | 'getTransfer'
   | 'publishStipendFundingRequest'
   | 'getStipendWork'
   | 'getStipendOverview'

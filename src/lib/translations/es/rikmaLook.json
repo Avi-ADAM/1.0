@@ -2,8 +2,8 @@
   "focus": {
     "product": "Desarrollamos un producto para vender",
     "business": "Gestionamos un negocio",
-    "publicService": "Damos un servicio social al público",
-    "community": "Una comunidad en torno a una idea",
+    "publicService": "Voluntariado, misiones y recursos",
+    "community": "Misiones y recursos abiertos",
     "creative": "Creamos juntos"
   },
   "reg": {
@@ -44,7 +44,7 @@
     "reports": "Informes y transparencia",
     "accessibility": "Declaración de accesibilidad",
     "founded": "Desde {{year}}",
-    "missionsEmpty": "No hay misiones abiertas ahora — igual puedes ofrecerte.",
+    "missionsEmpty": "No hay misiones ni recursos abiertos ahora — igual puedes ofrecerte.",
     "productDetails": "Detalles y compra",
     "productHidden": "Oculto del descubrimiento: aquí solo lo ven los miembros de la rikma",
     "contact": {
@@ -233,7 +233,7 @@
       "about": "Quiénes somos",
       "team": "El equipo",
       "values": "Valores",
-      "missions": "Misiones abiertas",
+      "missions": "Misiones y recursos abiertos",
       "products": "Productos",
       "partners": "Socios y apoyos",
       "contact": "Contacto"

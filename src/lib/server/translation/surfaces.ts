@@ -239,6 +239,7 @@ export function projectCardGroups(cards: unknown[]): Record<string, unknown[]> {
  * - the open missions' names — the same filtered list `49GetProjectById`
  *   returns. The directory and the mission pages already buy these strings, so
  *   on a warm cache they arrive here for nothing.
+ * - the open resources' (open_mashaabims) names, same filtered list.
  * - the products' names.
  *
  * **Not the rikma's name.** The page shows it inside `AuthorityBadge`, a seal
@@ -254,10 +255,12 @@ export function projectDetailGroups(project: unknown): Record<string, unknown[]>
 
     const missions = Array.isArray(a.open_missions?.data) ? a.open_missions.data : [];
     const products = Array.isArray(a.matanotofs?.data) ? a.matanotofs.data : [];
+    const resources = Array.isArray(a.open_mashaabims?.data) ? a.open_mashaabims.data : [];
 
     return {
         project: [{ id: node?.id, publicDescription: plainForTranslation(a.publicDescription) }],
         openMission: missions.map((m: any) => ({ id: m?.id, name: m?.attributes?.name })),
+        openMashaabim: resources.map((r: any) => ({ id: r?.id, name: r?.attributes?.name })),
         matanot: products.map((p: any) => ({ id: p?.id, name: p?.attributes?.name }))
     };
 }

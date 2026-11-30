@@ -3879,6 +3879,20 @@ export enum Enum_Haluka_Adjustdirection {
   More = 'more'
 }
 
+export enum Enum_Haluka_Settledby {
+  Mediator = 'mediator',
+  Receiver = 'receiver',
+  Silence = 'silence'
+}
+
+export enum Enum_Haluka_Transferstatus {
+  Disputed = 'disputed',
+  Due = 'due',
+  Sent = 'sent',
+  Settled = 'settled',
+  Short = 'short'
+}
+
 export enum Enum_Issue_Origin {
   Ai = 'ai',
   Human = 'human'
@@ -6147,6 +6161,7 @@ export type Haluka = {
   chatre?: Maybe<Array<Maybe<ComponentProjectsChatre>>>;
   confirmed: Scalars['Boolean']['output'];
   createdAt?: Maybe<Scalars['DateTime']['output']>;
+  dueAt?: Maybe<Scalars['DateTime']['output']>;
   entryCurrency?: Maybe<Scalars['String']['output']>;
   entryRate?: Maybe<Scalars['Float']['output']>;
   forum?: Maybe<ForumEntityResponse>;
@@ -6154,17 +6169,25 @@ export type Haluka = {
   locale?: Maybe<Scalars['String']['output']>;
   localizations?: Maybe<HalukaRelationResponseCollection>;
   matbea?: Maybe<MatbeaEntityResponse>;
+  overdueAt?: Maybe<Scalars['DateTime']['output']>;
   project?: Maybe<ProjectEntityResponse>;
   proposedAmount?: Maybe<Scalars['Float']['output']>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
   ratson_share?: Maybe<RatsonShareEntityResponse>;
   recive_project?: Maybe<ProjectEntityResponse>;
   senderconf?: Maybe<Scalars['Boolean']['output']>;
+  settledAt?: Maybe<Scalars['DateTime']['output']>;
+  settledBy?: Maybe<Enum_Haluka_Settledby>;
   sheirut?: Maybe<SheirutEntityResponse>;
   site_share_contribution?: Maybe<SiteShareContributionEntityResponse>;
   source_tosplit?: Maybe<TosplitEntityResponse>;
   stipend_payment?: Maybe<StipendPaymentEntityResponse>;
+  timegrama?: Maybe<TimegramaEntityResponse>;
+  topUpOf?: Maybe<HalukaEntityResponse>;
+  topUps?: Maybe<HalukaRelationResponseCollection>;
   tosplit?: Maybe<TosplitEntityResponse>;
+  transfer?: Maybe<Scalars['JSON']['output']>;
+  transferStatus?: Maybe<Enum_Haluka_Transferstatus>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   userrecive?: Maybe<UsersPermissionsUserEntityResponse>;
   usersend?: Maybe<UsersPermissionsUserEntityResponse>;
@@ -6181,6 +6204,14 @@ export type HalukaChatreArgs = {
 
 
 export type HalukaLocalizationsArgs = {
+  filters?: InputMaybe<HalukaFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type HalukaTopUpsArgs = {
   filters?: InputMaybe<HalukaFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
@@ -6213,6 +6244,7 @@ export type HalukaFiltersInput = {
   chatre?: InputMaybe<ComponentProjectsChatreFiltersInput>;
   confirmed?: InputMaybe<BooleanFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
+  dueAt?: InputMaybe<DateTimeFilterInput>;
   entryCurrency?: InputMaybe<StringFilterInput>;
   entryRate?: InputMaybe<FloatFilterInput>;
   forum?: InputMaybe<ForumFiltersInput>;
@@ -6223,17 +6255,25 @@ export type HalukaFiltersInput = {
   matbea?: InputMaybe<MatbeaFiltersInput>;
   not?: InputMaybe<HalukaFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<HalukaFiltersInput>>>;
+  overdueAt?: InputMaybe<DateTimeFilterInput>;
   project?: InputMaybe<ProjectFiltersInput>;
   proposedAmount?: InputMaybe<FloatFilterInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
   ratson_share?: InputMaybe<RatsonShareFiltersInput>;
   recive_project?: InputMaybe<ProjectFiltersInput>;
   senderconf?: InputMaybe<BooleanFilterInput>;
+  settledAt?: InputMaybe<DateTimeFilterInput>;
+  settledBy?: InputMaybe<StringFilterInput>;
   sheirut?: InputMaybe<SheirutFiltersInput>;
   site_share_contribution?: InputMaybe<SiteShareContributionFiltersInput>;
   source_tosplit?: InputMaybe<TosplitFiltersInput>;
   stipend_payment?: InputMaybe<StipendPaymentFiltersInput>;
+  timegrama?: InputMaybe<TimegramaFiltersInput>;
+  topUpOf?: InputMaybe<HalukaFiltersInput>;
+  topUps?: InputMaybe<HalukaFiltersInput>;
   tosplit?: InputMaybe<TosplitFiltersInput>;
+  transfer?: InputMaybe<JsonFilterInput>;
+  transferStatus?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   userrecive?: InputMaybe<UsersPermissionsUserFiltersInput>;
   usersend?: InputMaybe<UsersPermissionsUserFiltersInput>;
@@ -6248,22 +6288,31 @@ export type HalukaInput = {
   autoApproved?: InputMaybe<Scalars['Boolean']['input']>;
   chatre?: InputMaybe<Array<InputMaybe<ComponentProjectsChatreInput>>>;
   confirmed?: InputMaybe<Scalars['Boolean']['input']>;
+  dueAt?: InputMaybe<Scalars['DateTime']['input']>;
   entryCurrency?: InputMaybe<Scalars['String']['input']>;
   entryRate?: InputMaybe<Scalars['Float']['input']>;
   forum?: InputMaybe<Scalars['ID']['input']>;
   isSiteShare?: InputMaybe<Scalars['Boolean']['input']>;
   matbea?: InputMaybe<Scalars['ID']['input']>;
+  overdueAt?: InputMaybe<Scalars['DateTime']['input']>;
   project?: InputMaybe<Scalars['ID']['input']>;
   proposedAmount?: InputMaybe<Scalars['Float']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
   ratson_share?: InputMaybe<Scalars['ID']['input']>;
   recive_project?: InputMaybe<Scalars['ID']['input']>;
   senderconf?: InputMaybe<Scalars['Boolean']['input']>;
+  settledAt?: InputMaybe<Scalars['DateTime']['input']>;
+  settledBy?: InputMaybe<Enum_Haluka_Settledby>;
   sheirut?: InputMaybe<Scalars['ID']['input']>;
   site_share_contribution?: InputMaybe<Scalars['ID']['input']>;
   source_tosplit?: InputMaybe<Scalars['ID']['input']>;
   stipend_payment?: InputMaybe<Scalars['ID']['input']>;
+  timegrama?: InputMaybe<Scalars['ID']['input']>;
+  topUpOf?: InputMaybe<Scalars['ID']['input']>;
+  topUps?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   tosplit?: InputMaybe<Scalars['ID']['input']>;
+  transfer?: InputMaybe<Scalars['JSON']['input']>;
+  transferStatus?: InputMaybe<Enum_Haluka_Transferstatus>;
   userrecive?: InputMaybe<Scalars['ID']['input']>;
   usersend?: InputMaybe<Scalars['ID']['input']>;
   ushar?: InputMaybe<Scalars['Boolean']['input']>;
@@ -23111,6 +23160,7 @@ export type Timegrama = {
   decision?: Maybe<DecisionEntityResponse>;
   done?: Maybe<Scalars['Boolean']['output']>;
   finiapruval?: Maybe<FiniapruvalEntityResponse>;
+  haluka?: Maybe<HalukaEntityResponse>;
   maap?: Maybe<MaapEntityResponse>;
   mashabetahalich?: Maybe<MashabetahalichEntityResponse>;
   matanot?: Maybe<MatanotEntityResponse>;
@@ -23159,6 +23209,7 @@ export type TimegramaFiltersInput = {
   decision?: InputMaybe<DecisionFiltersInput>;
   done?: InputMaybe<BooleanFilterInput>;
   finiapruval?: InputMaybe<FiniapruvalFiltersInput>;
+  haluka?: InputMaybe<HalukaFiltersInput>;
   id?: InputMaybe<IdFilterInput>;
   maap?: InputMaybe<MaapFiltersInput>;
   mashabetahalich?: InputMaybe<MashabetahalichFiltersInput>;
@@ -23191,6 +23242,7 @@ export type TimegramaInput = {
   decision?: InputMaybe<Scalars['ID']['input']>;
   done?: InputMaybe<Scalars['Boolean']['input']>;
   finiapruval?: InputMaybe<Scalars['ID']['input']>;
+  haluka?: InputMaybe<Scalars['ID']['input']>;
   maap?: InputMaybe<Scalars['ID']['input']>;
   mashabetahalich?: InputMaybe<Scalars['ID']['input']>;
   matanot?: InputMaybe<Scalars['ID']['input']>;

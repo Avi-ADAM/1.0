@@ -178,7 +178,27 @@
       "senderConfirmedBadge": "أكد التحويل",
       "senderPendingBadge": "لم يؤكد التحويل بعد",
       "receiverConfirmedBadge": "أكد الاستلام",
-      "receiverPendingBadge": "لم يؤكد الاستلام بعد"
+      "receiverPendingBadge": "لم يؤكد الاستلام بعد",
+      "transfer": {
+        "statusSettled": "✓ أُغلق التحويل",
+        "statusDisputed": "هناك خلاف على هذا التحويل. لا يُحتسب المبلغ المختلف عليه حتى تتفقا على صيغة واحدة. افتحا المحادثة وقارنا التفاصيل.",
+        "statusShortMine": "أبلغتَ أنه وصل {{got}} من {{total}}. بانتظار الرد حتى {{date}}.",
+        "statusShortTheirs": "أُبلغ أنه وصل {{got}} من {{total}}. دون رد حتى {{date}}، يُفتح الباقي من جديد كدَين.",
+        "statusSentToMe": "سُجّل أنه أُرسل إليك {{amount}}. دون رد حتى {{date}}، يُسجَّل المبلغ كمستلَم.",
+        "statusSentByMe": "سجّلتَ أنك أرسلت {{amount}}. دون رد حتى {{date}}، يُسجَّل المبلغ كمستلَم.",
+        "statusOverdue": "انقضى موعد هذا التحويل",
+        "statusDue": "بانتظار التحويل حتى {{date}}",
+        "partialPlaceholder": "كم وصل؟ (من {{total}})",
+        "report": "إبلاغ",
+        "back": "رجوع",
+        "referencePlaceholder": "مرجع: رقم التحويل أو رابط",
+        "willTopUp": "صحيح، سأستكمل {{amount}}",
+        "notYet": "لا أراه بعد",
+        "partial": "وصل جزء فقط",
+        "none": "لم يصل شيء",
+        "reaffirm": "أرسلت المبلغ كاملًا",
+        "refused": "هذا غير ممكن الآن. ربما أجاب أحد بالفعل — جرّب التحديث."
+      }
     },
     "customerSale": {
       "seller": "البائع:",

@@ -7,14 +7,14 @@ vi.mock('@mastra/core/agent', () => ({
     generate = (...a: unknown[]) => generate(...a);
   }
 }));
-vi.mock('../../../mastra/lib/createModel', () => ({ createModelChain: () => [] }));
+vi.mock('../../../mastra/lib/createModel', () => ({ createImportModelChain: () => [] }));
 const generateSeedPlan = vi.fn(async () => ({ boards: [] }));
 vi.mock('$lib/server/planning/seedPlan.js', () => ({
   generateSeedPlan: (...a: unknown[]) => generateSeedPlan(...(a as [])),
   countSeedItems: () => 0
 }));
-const fetchSiteSummary = vi.fn();
-vi.mock('$lib/server/planning/siteContext.js', () => ({ fetchSiteSummary: (...a: unknown[]) => fetchSiteSummary(...a) }));
+const fetchSiteWithKeyPages = vi.fn();
+vi.mock('$lib/server/planning/siteContext.js', () => ({ fetchSiteWithKeyPages: (...a: unknown[]) => fetchSiteWithKeyPages(...a) }));
 const readDocuments = vi.fn();
 vi.mock('$lib/server/planning/readDocuments', () => ({
   readDocuments: (...a: unknown[]) => readDocuments(...a),
@@ -52,7 +52,7 @@ describe('POST /api/analyze-business — uploaded documents', () => {
     generate.mockReset();
     generate.mockResolvedValue({ text: JSON.stringify({ name: 'צילום דנה', desc: 'צלמת אירועים', details: '<p>x</p>', vals: [] }) });
     readDocuments.mockReset();
-    fetchSiteSummary.mockReset();
+    fetchSiteWithKeyPages.mockReset();
   });
 
   it('a guest drafts from a catalog and photos; the files reach the reader, the text reaches the model', async () => {
@@ -74,7 +74,7 @@ describe('POST /api/analyze-business — uploaded documents', () => {
 
   it('an unreadable site beside the documents does not cost them', async () => {
     readDocuments.mockResolvedValue({ text: 'מחירון: צילום חתונה 6,000 ₪, צילום בר מצווה 3,500 ₪, מגנטים 15 ₪', read: 1, problems: [], modelCalls: 0 });
-    fetchSiteSummary.mockResolvedValue({ ok: false, error: 'timeout' });
+    fetchSiteWithKeyPages.mockResolvedValue({ ok: false, error: 'timeout' });
     const res = await POST(event(catalogForm({ url: 'https://dana.example' })));
     expect(res.status).toBe(200);
   });
@@ -91,5 +91,28 @@ describe('POST /api/analyze-business — uploaded documents', () => {
     const res = await POST(event({ text: 'צלמת אירועים בצפון, חתונות ובר מצוות, חבילה מ-4,500 שקל כולל אלבום' }));
     expect(res.status).toBe(200);
     expect(readDocuments).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/analyze-business — what the owner came for', () => {
+  beforeEach(() => {
+    generate.mockReset();
+    generate.mockResolvedValue({
+      text: JSON.stringify({ name: 'Heyy', desc: 'AI Employees', details: '<p>x</p>', forWhom: '<b>Agencies</b> and   resellers', vals: [] })
+    });
+    generateSeedPlan.mockClear();
+  });
+
+  it('the goal steers the extraction and the plan, and comes back', async () => {
+    const res = await POST(event({ text: 'Heyy gives your business AI Employees. Partners earn 50% every month.', goal: 'partners', lang: 'en' }));
+    const body = await res.json();
+    expect(body).toMatchObject({ ok: true, goal: 'partners', forWhom: 'Agencies and resellers' });
+    expect(generate.mock.calls[0][0][0].content).toContain('PARTNERS who bring their own customers');
+    expect((generateSeedPlan.mock.calls[0] as unknown[])[2]).toMatchObject({ goal: 'partners', lang: 'English' });
+  });
+
+  it('an unknown goal is treated as not stated', async () => {
+    const res = await POST(event({ text: 'Heyy gives your business AI Employees. Partners earn 50% every month.', goal: 'root' }));
+    expect((await res.json()).goal).toBe('unsure');
   });
 });

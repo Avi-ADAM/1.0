@@ -134,6 +134,20 @@
 | סבב נגדי של הנותן | "הגיע הכול" + ראיה | קבלה מלאה (המקבל צריך לענות כדי לעצור) |
 | `disputed` | אין, עד שמגשר מציע | כלום, עד שיש הצעת גישור. אחריה: הצעת הגישור |
 
+### 3.3 הכרעות שנקבעו במימוש של T0
+
+- **העברת השלמה יורשת את המועד המקורי** כשהפער הוא כסף שהנותן טען ששלח ולא הגיע (שתיקת הנותן ב-`short`,
+  או גרסת גישור נמוכה מהסכום). אם המועד כבר עבר, היא נולדת באיחור. זה מתאר את הכוונה של "כבר באיחור" שב-§3
+  בצורה מדויקת יותר, ועונה על שאלה 6. השלמה שהנותן הכריז עליה בעצמו ("שלחתי 600", "נכון, אשלים") מקבלת שעון
+  תשלום חדש, כי אף אחד לא הסתיר כלום.
+- **"קיבלתי 0" לפני "שלחתי"** מותר: המקבל ריבון על המצב שלו, וזה פותח `short` רגיל.
+- **"עומד על שלו פעמיים"** = הנותן חזר על "שלחתי הכול" (`reaffirm`), והמקבל ענה שוב בסכום חלקי. אז `disputed`,
+  בלי שעון ובלי גרסה עומדת, עד שמוצעת גרסת גישור.
+- **כשיש גרסת גישור על השולחן** אף צד לא יכול לעקוף אותה בדיווח חדש. אפשר רק לחתום או לחכות. (התנגדות
+  מנומקת למגשר עם מגבלת סבבים עוד לא ממומשת. היא תגיע עם T7 ו-`PLAN_DEADLOCK_PREVENTION`.)
+- **ברירות המחדל לשעונים** (`defaultClocks`): תשלום `max(restime, 3 ימים)`, ו"עוד לא נראה" מאריך ב-3 ימים.
+  כל השאר לפי `restime`. זה עדיין מחכה להחלטה בשאלה 1.
+
 ---
 
 ## 4. איחור: מה הוא אומר, ולמי
@@ -214,20 +228,23 @@
 וקשרים לכל המקורות. כל השדות החדשים nullable, ו-**null = legacy = ההתנהגות של היום** (בלי שעון, בלי איחור),
 כמו `lifecycle` ו-`stipendPolicy`.
 
+**כפי שנבנה ב-T2** (1.0b, נפרס). מקור האמת הוא ה-`TransferState` כולו, בשדה JSON אחד. השדות
+שלצידו הם העתק לשאילתות, ושדות ה-legacy ממשיכים להיכתב בשביל מי שקורא אותם:
+
 | שדה (1.0b) | סוג | משמעות |
 |---|---|---|
-| `transferStatus` | enum `due \| sent \| short \| disputed \| settled` | null = legacy. `overdue` **לא** נשמר, הוא נגזר (`due` + `dueAt < now`) |
-| `dueAt` | datetime | סוף T1. מתעדכן בבקשת דחייה שאושרה |
+| `transfer` | JSON | **מקור האמת**: ה-`TransferState` של `$lib/money/transfer/state`, כולל `rounds` (מי אמר מה ומתי, סכום, נימוק, אסמכתאות) |
+| `transferStatus` | enum `due | sent | short | disputed | settled` | העתק לשאילתות. null = legacy. `overdue` **לא** נשמר, הוא נגזר (`due` + `dueAt < now`) |
+| `dueAt` | datetime | סוף שעון התשלום. זז רק בדחייה שהוסכמה |
 | `overdueAt` | datetime | נחתם בפעם הראשונה שעבר המועד. לא נמחק, זו ההיסטוריה |
-| `sentAt`, `sentAmount`, `sentMethod`, `sentRef` | | הדיווח של הנותן. `senderconf` נשאר ונכתב גם הוא (תאימות) |
-| `receivedAmount`, `receivedAt` | | הדיווח של המקבל. `confirmed` נכתב כש-`settled` (תאימות ל-spCheck) |
-| `settledBy` | enum `receiver \| silence \| mediator \| rail` | כמו `StipendPayment.confirmedBy` |
-| `rounds` | JSON | `{order, by, at, claim:'sent'\|'received'\|'delay'\|'mediation', amount?, dueAt?, why?, evidence?[]}`. אותו מבנה כמו `Decision.rounds` ב-PLAN_NEGOTIATION_EVERYWHERE §3.3 |
-| `topUpOf` | relation → Haluka | העברת השלמה מצביעה על המקור |
-| `mediator` | relation → user | המגשר המוסכם, אם יש |
-| `timegrama` | relation | השעון הפעיל (T1/T2/T3) |
+| `settledAt`, `settledBy` | datetime, enum `receiver | silence | mediator` | כמו `StipendPayment.confirmedBy`. (`rail` יתווסף עם PLAN_MONEY_RAILS) |
+| `topUpOf` / `topUps` | relation → Haluka | העברת השלמה מצביעה על המקור, ויושבת באותו `tosplit` |
+| `timegrama` | relation (↔ `Timegrama.haluka`) | השעון הפעיל. שורה אחת לכל העברה, שמוזזת, נפתחת מחדש או נסגרת |
+| `senderconf`, `confirmed` | (קיימים) | `senderconf` נכתב ב-`sent`. `confirmed` נכתב **רק** ב-`finishReceipt`, כי הוא מה שמגן על חלוקת ה-hervachti |
+| `mediator` | relation → user | **עוד לא**. T7 |
 
 `timegrama.whatami` חדש: `haluka` (handler אחד שקורא `transferStatus` ומחליט מה ההבשלה אומרת).
+ב-1.0b ל-`Timegrama` יש relation נפרד לכל kind (`stipend_payment`, `tosplit`, …). `haluka` נוסף ב-T2.
 `StipendPayment` נשאר עם המודל שלו, אבל מעבר שלו לאותו מודול טהור (§7) הוא שלב מאוחר.
 
 ---
@@ -235,25 +252,30 @@
 ## 7. קוד
 
 ```
-src/lib/money/transfer/state.ts        // טהור: deriveStatus, isOverdue, remaining, standingVersion, nextClock
-src/lib/money/transfer/state.test.ts   // + pbt: X נסגר מיד, settled אף פעם לא חוזר, overdue רק בלי פעילות
-src/lib/money/transfer/lateness.ts     // טהור: מי מאחר, כמה, ומה רואה מי
-src/lib/server/actions/configs/
-  markTransferSent.ts                  // נותן: סכום, אמצעי, אסמכתא → sent + T2
-  answerTransferReceipt.ts             // מקבל: full | partial(X) | none | notYet
-  respondTransferShort.ts              // נותן: willTopUp | reaffirm(+evidence)
-  proposeTransferDelay.ts              // נותן: dueAt חדש. מקבל: approve | counter | שתיקה
-  requestTransferMediation.ts          // ai | human(mediatorId). AI רק אחרי הסכמת שניהם
-src/routes/api/timegrama/haluka.svelte // הבשלה לפי transferStatus
-src/lib/server/money/mediate.ts        // פרומפט, קריאת forum+chatre+rounds, פלט מובנה
+src/lib/money/transfer/state.ts          // טהור: מכונת המצבים (T0)
+src/lib/money/transfer/lateness.ts       // טהור: מי מאחר, כמה, ומה רואה מי (T0)
+src/lib/money/transfer/view.ts           // טהור: מה כל צד רואה ויכול לעשות (acts), ומיפוי act → אירוע (T2)
+src/lib/server/money/transfer.ts         // readTransfer / stateOf (כולל legacy) / transact: טעינה, החלה, כתיבה, שעון, השלמה, קבלה (T2)
+src/lib/server/money/transferNotices.ts  // טהור: מה כל צעד אומר ולמי, he/en/ar (T2)
+src/lib/server/haluka/finishReceipt.ts   // spCheck + hervachti + deal parts, הוצא מ-confirmHaluka ונעשה אידמפוטנטי (T2)
+src/lib/server/actions/configs/transferAct.ts  // transferAct (כל ה-acts) + getTransfer (T2)
+src/routes/api/timegrama/haluka.ts       // הבשלה: המכונה מחליטה מה השתיקה אומרת (T2)
+src/lib/components/lev/cards/TransferActions.svelte  // תחתית הכרטיס כשהשעון דולק (T2)
+src/lib/server/money/mediate.ts          // T6: פרומפט, קריאת forum+chatre+rounds, פלט מובנה
 ```
 
-- `confirmHaluka` נשאר כ-wrapper: `kind:'send'` → `markTransferSent`, `kind:'receive'` → `answerTransferReceipt(full)`.
-- **`didiget.svelte`**: הכרטיס מקבל את ארבע התשובות של §3 ליד "אישרתי". זה גם סוגר את N4 ב-
-  PLAN_NEGOTIATION_EVERYWHERE, ומעביר את הקובץ ל-Action System.
-- שכבת תצוגה: רכיב `TransferRing` (עיגול סביב אווטאר: אדום = באיחור, כתום = במחלוקת), qid אחד שמחזיר
-  "העברות פתוחות שלי ושל מי שמולי", וכרטיס לב אחד להעברה בכל מצב.
-- התראות דרך `NotificationConfig` עם `subject`/`subjectText`, כמו הצבעות.
+- **action אחד, `transferAct`, במקום ארבעה.** הוא מקבל `act` (`sent | receivedFull | receivedPartial | receivedNone |
+  notYet | willTopUp | reaffirm`), והצד **נקרא מה-Haluka** (`usersend`/`userrecive` מול המשתמש המחובר), ולא מגיע
+  כפרמטר. הכרטיס מציג בדיוק את `view.acts` שהשרת מחשב, כך שאין כפתור שהמכונה תסרב לו.
+- `confirmHaluka` נשאר. כשהשעון דולק, `send` → `sent` ו-`receive` → `receivedFull`. כשהוא כבוי, ההתנהגות הישנה.
+  הקבלה עצמה עברה ל-`finishReceipt`, ש**לא מחלקת פעמיים**: לפני כן, לחיצה כפולה על "קיבלתי" בהעברה האחרונה
+  של חלוקה הריצה את חלוקת ה-hervachti פעמיים.
+- **`TRANSFER_CLOCK` הוסר (2026-12-01)** אחרי ה-deploy של 1.0b: השעון דולק תמיד, וה-relation `haluka` תמיד בשאילתת ה-timegrama.
+- **העברה ישנה (legacy)** נקראת כפי שהיא: `confirmed` → `settled`, `senderconf` → `sent`, שעון הקבלה **מתחיל
+  ברגע הנגיעה הראשונה**, אחרת `due`. שתיקה מאשרת רק מהרגע שהשעון היה גלוי. העברות ישנות שסומנו "נשלח" ואף
+  אחד לא נוגע בהן לא מקבלות שעון. backfill הוא החלטה נפרדת (שאלה 8).
+- שכבת תצוגה (T4): רכיב `TransferRing` (עיגול סביב אווטאר: אדום = באיחור, כתום = במחלוקת), qid אחד שמחזיר
+  "העברות פתוחות שלי ושל מי שמולי".
 - כלי MCP: `getMyUpdatesTool` מדווח גם על העברות באיחור/במחלוקת. שום כלי לא מסמן "קיבלתי" בשם משתמש.
 
 ---
@@ -262,17 +284,17 @@ src/lib/server/money/mediate.ts        // פרומפט, קריאת forum+chatre+
 
 | שלב | מה | 1.0b? | הערה |
 |---|---|---|---|
-| **T0** | `state.ts` + `lateness.ts` טהורים, עם בדיקות ו-pbt | לא | המודל כקוד, לפני כל סכמה |
+| **T0** ✅ | `src/lib/money/transfer/state.ts` (`createTransfer`, `applyEvent` → `{state, effects}`, `isOverdue`, `remaining`, `standingVersion`, `defaultClocks`) + `lateness.ts` (`ringOf`, `visibleRing`, `canSee`, `latenessOf`). 36 בדיקות, מהן 6 pbt: שימור כסף (הרגל + ההשלמות = החוב), `settled` סופי, שתיקה לא מאשרת כסף שאף אחד לא אמר שנשלח, `overdueAt` לא נמחק. 2026-11-30 | לא | המודל כקוד, לפני כל סכמה. ראו §3.3 |
 | **T1** ✅ | `didiget`: מחיקת מסלול הווטו הישן (`what:false` גולמי על `updateTosplit`, הדיאלוג, `decline`/`nego`). התברר שהוא היה **קוד מת**: הכרטיס מעולם לא קרא לו. נמחק כדי שלא יחזור. 2026-11-30 | לא | אין היום וטו על העברה, אבל גם אין "לא קיבלתי". זה T2 |
-| **T2** | שדות §6 ב-1.0b, `markTransferSent` + `answerTransferReceipt` (ארבע תשובות), timegrama `haluka` לשעון הקבלה | **כן** | הדפוס של המלגה, לכל העברה |
-| **T3** | שעון תשלום T1, `overdue`, `proposeTransferDelay`, תזכורות | אחרי T2 | |
+| **T2** ✅ | נבנה 2026-11-30, דולק מ-2026-12-01 (1.0b עלה, הדגל הוסר): שדות §6 ב-1.0b, `transferAct` + `getTransfer`, `timegrama/haluka.ts`, `finishReceipt`, `TransferActions.svelte` + i18n ב-5 שפות. כולל כבר את התשובות של הנותן ל-`short` (`willTopUp`, `reaffirm`) ואת ההשלמות, כלומר רוב T5. 12 בדיקות שרת | **כן** | 1.0b עלה; הדגל הוסר 2026-12-01 |
+| **T3** | שעון תשלום **ביצירת** כל `Haluka` (היום הוא נפתח רק בהשלמות), כפתור דחייה בכרטיס (המכונה כבר תומכת), תזכורות | אחרי T2 | |
 | **T4** | `TransferRing` + התראה בפרופיל + כרטיס לב "עברה את המועד" | לא | "העיגול האדום" |
-| **T5** | `short`: חלקי, השלמה (`topUpOf`), סבב נגדי עם ראיות, שלב 1 של הסולם | אחרי T2 | |
+| **T5** | מה שנשאר מ-`short`: העלאת ראיות כקובץ (היום זו מחרוזת), ורשימת הבדיקה המודרכת (שלב 1 של הסולם) | אחרי T2 | |
 | **T6** | גישור AI (שלב 2), בהסכמת שני הצדדים | לא | `mediate.ts` |
 | **T7** | מגשר אנושי מוסכם (שלב 3), סטטוס "במחלוקת" בספרים | `mediator` | |
 | **T8** | משמעות לאיחור: חסימה רכה / מוניטין | החלטה נפרדת | §4.2 |
 
-**סדר מומלץ:** T1 בוצע. עכשיו T0 ו-T2 יחד, כ-pilot על חלוקת רווחים בלבד. אחר כך T3+T4, כי
+**סדר מומלץ:** T0, T1 ו-T2 בוצעו. T2 הוא pilot על העברות של חלוקת רווחים (`didiget`). העברות של עסקה ודמי אתר (`confirmSheirutHaluka`) ומלגה עדיין במודל הישן. אחר כך T3+T4, כי
 "העיגול האדום" הוא מה שנותן לשעון משמעות. T5–T7 לפי מה שיתגלה בשימוש.
 
 ---
@@ -291,3 +313,4 @@ src/lib/server/money/mediate.ts        // פרומפט, קריאת forum+chatre+
 6. **העברת השלמה שנולדה משתיקת הנותן ב-`short`:** האם היא נולדת כבר באיחור (כמו שמוצע ב-§3), או מקבלת T1 חדש?
 7. **לקוחה מול רקמה (`sheirut`):** אותו מודל בדיוק, או שהלקוחה, שאינה חברה, מקבלת סימון שונה? (ההמלצה: אותו
    מודל, אבל העיגול גלוי רק לרקמה שמולה.)
+8. **backfill להעברות ישנות** שסומנו "נשלח" ומחכות בלי שעון: לפתוח להן שעון קבלה בבת אחת (עם הודעה), או להשאיר עד שמישהו נוגע?

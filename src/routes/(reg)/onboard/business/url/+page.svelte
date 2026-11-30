@@ -11,6 +11,8 @@
   import { stashSeedPlan } from '$lib/onboard/seedPlanHandoff.js';
   import { openBusinessImport } from '$lib/onboard/businessImport.js';
   import { track } from '$lib/analytics/track.js';
+  import ImportGoalPicker from '$lib/components/onboard/ImportGoalPicker.svelte';
+  import ImportAiNote from '$lib/components/onboard/ImportAiNote.svelte';
 
   onMount(() => showFoot.set(false));
   onDestroy(() => showFoot.set(true));
@@ -22,6 +24,9 @@
    * On by default; unticking asks the analysis for the project fields only.
    */
   let withPlan = $state(true);
+  /** What the owner came for (importGoal.js) — steers who the draft's work is for. */
+  /** @type {import('$lib/onboard/importGoal.js').ImportGoal} */
+  let goal = $state('unsure');
 
   // Light validation: must look like an http(s) URL with a dot
   let valid = $derived(/^https?:\/\/.+\..+/i.test(url.trim()));
@@ -43,11 +48,11 @@
     submitting = true;
     error = '';
     try {
-      track('business_analyze', { entry: 'onboard', source: 'url' });
+      track('business_analyze', { entry: 'onboard', source: 'url', goal });
       const res = await fetch('/api/analyze-business', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url: url.trim(), lang: $locale, withPlan })
+        body: JSON.stringify({ url: url.trim(), lang: $locale, withPlan, goal })
       });
       const body = await res.json().catch(() => ({}));
       track('business_analyzed', {
@@ -127,6 +132,9 @@
           : $t('onboard.business.url_page.hint_err')}
       </div>
     </div>
+
+    <ImportGoalPicker bind:goal />
+    <ImportAiNote />
 
     <label class="plan-opt">
       <input type="checkbox" bind:checked={withPlan} />

@@ -2,6 +2,14 @@ import { config as loadDotenv } from 'dotenv';
 import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createGroq } from '@ai-sdk/groq';
 import { createOpenAI } from '@ai-sdk/openai';
+import { IMPORT_MODELS } from '../../lib/ai/importModels.js';
+
+/**
+ * Per-call deadline for the import-only models (see createGoogleModel): long
+ * enough for the starter plan, the larger of the two calls; short enough that a
+ * hung model still leaves the fallback time to answer.
+ */
+export const IMPORT_MODEL_TIMEOUT_MS = 25_000;
 
 loadDotenv();
 
@@ -95,7 +103,7 @@ export function hasGoogleModelConfig(apiKey?: string) {
 export function createGoogleModel(
   apiKey?: string,
   modelId: string = 'gemini-flash-lite-latest',
-  options?: { thinkingBudget?: number }
+  options?: { thinkingBudget?: number; timeoutMs?: number }
 ) {
   const resolvedApiKey = resolveGoogleApiKey(apiKey);
 
@@ -105,7 +113,23 @@ export function createGoogleModel(
     );
   }
 
-  const google = createGoogleGenerativeAI({ apiKey: resolvedApiKey });
+  // A busy free-tier model does not always answer 503 quickly — measured
+  // 2026-12-01, gemini-4-hydrogen / 3.8-flash sometimes held the request for
+  // 60-160s before failing. A per-call deadline turns that hang into an error
+  // the fallback chain can move past.
+  const timeoutMs = options?.timeoutMs;
+  const google = createGoogleGenerativeAI({
+    apiKey: resolvedApiKey,
+    ...(timeoutMs
+      ? {
+          fetch: (input: RequestInfo | URL, init?: RequestInit) => {
+            const deadline = AbortSignal.timeout(timeoutMs);
+            const signal = init?.signal ? AbortSignal.any([init.signal, deadline]) : deadline;
+            return globalThis.fetch(input, { ...init, signal });
+          }
+        }
+      : {})
+  });
 
   // Pass providerOptions to disable thinking (thinkingBudget=0) to avoid
   // errors when the model returns thinking tokens alongside tool calls
@@ -164,6 +188,29 @@ export function createModelChain(
     throw new Error('No AI model provider configured. Set GEMINI_API_KEY, GROQ_API_KEY or NVIDIA_API_KEY.');
   }
   return chain;
+}
+
+/**
+ * The chain for drafting a rikma from a business (`/api/analyze-business`):
+ * the strongest free models first (`IMPORT_MODELS`), then the whole chat chain.
+ * Kept apart from `createModelChain` on purpose — the import is a one-off the
+ * owner waits on and is worth ~20s for a better draft; a chat reply is not.
+ * No retries on the import models: a 503 / 429 there means "busy" or "today's
+ * free quota is spent", and the next model is the better retry.
+ */
+export function createImportModelChain(apiKey?: string): ModelChain {
+  const override = (getEnvValue('IMPORT_GEMINI_MODELS') ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  // The chat chain already starts with the fallback the screens name, so only
+  // the import-only head is added here.
+  const chat = new Set<string>(CHAT_GEMINI_MODELS);
+  const ids = (override.length ? override : IMPORT_MODELS.map((m) => m.id)).filter((id) => !chat.has(id));
+  const head: ModelChain = hasGoogleModelConfig(apiKey)
+    ? ids.map((id) => ({ model: createGoogleModel(apiKey, id, { timeoutMs: IMPORT_MODEL_TIMEOUT_MS }), maxRetries: 0 }))
+    : [];
+  return [...head, ...createModelChain(apiKey)];
 }
 
 export function createGroqModel(

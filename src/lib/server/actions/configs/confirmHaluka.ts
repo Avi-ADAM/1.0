@@ -15,6 +15,11 @@
  * Client sends: { halukaId, projectId, kind }
  *   kind = 'send' | 'receive'
  *
+ * Both kinds go through the transfer state machine (transferAct):
+ * "send" starts the receiver's clock, "receive" settles in full. The receipt itself
+ * (spCheck, hervachti, deal parts) lives in $lib/server/haluka/finishReceipt and is
+ * idempotent — a second "received" no longer distributes the split twice.
+ *
  * Returns: { consensus: boolean } — true when the receiver confirmed and all
  *   sibling Halukas were already confirmed (hervachti was distributed).
  *
@@ -26,122 +31,25 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
-import { settlePartsFromSplit } from '$lib/server/deal/partsReceived.js';
+import { transferActHandler } from './transferAct.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
-const confirmHalukaHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+const confirmHalukaHandler: ActionExecutionHandler = async (params, context, deps) => {
   const { halukaId, projectId, kind } = params;
-  const { userId } = context;
+  if (kind !== 'send' && kind !== 'receive') throw new Error('Invalid kind: must be "send" or "receive"');
 
-  if (kind === 'send') {
-    // ── SENDER: verify + set senderconf ──────────────────────────────────────
-    const getRes = await strapi.execute(
-      '71.5getHaluka',
-      { id: halukaId },
-      context.jwt,
-      context.fetch,
-    );
-    const halukaData = getRes?.data?.haluka?.data;
-    if (!halukaData) throw new Error('Haluka not found');
-
-    const senderId = String(halukaData.attributes.usersend?.data?.id);
-    if (String(userId) !== senderId) {
-      throw new Error('Only the sender can confirm sending');
-    }
-
-    const updateRes = await strapi.execute(
-      '71.6confirmHaluka',
-      { id: halukaId, senderconf: true },
-      context.jwt,
-      context.fetch,
-    );
-    if (updateRes?.errors) throw new Error(`Failed to confirm: ${JSON.stringify(updateRes.errors)}`);
-
-    return {
-      data: { consensus: false, halukaId },
-      updateStrategy: { type: 'none' },
-    };
-  } else if (kind === 'receive') {
-    // ── RECEIVER: spCheck + optional hervachti distribution + confirmed ───────
-    const getRes = await strapi.execute(
-      '155getHalukaForReceive',
-      { id: halukaId },
-      context.jwt,
-      context.fetch,
-    );
-    const halukaData = getRes?.data?.haluka?.data;
-    if (!halukaData) throw new Error('Haluka not found');
-
-    const receiverId = String(halukaData.attributes.userrecive?.data?.id);
-    if (String(userId) !== receiverId) {
-      throw new Error('Only the receiver can confirm receiving');
-    }
-
-    // Server-side spCheck: all OTHER Halukas in the same Tosplit must be confirmed
-    const tosplit = halukaData.attributes.tosplit?.data;
-    let allSP = true;
-    if (tosplit) {
-      const siblings: any[] = tosplit.attributes.halukas?.data ?? [];
-      for (const sibling of siblings) {
-        if (String(sibling.id) !== String(halukaId) && !sibling.attributes.confirmed) {
-          allSP = false;
-          break;
-        }
-      }
-    }
-
-    // If all siblings confirmed: distribute hervachti earnings to each participant
-    if (allSP && tosplit) {
-      const hervachtiEntries: any[] = tosplit.attributes.hervachti ?? [];
-      for (const entry of hervachtiEntries) {
-        if (entry.noten === true || entry.mekabel === true) {
-          const userNode = entry.users_permissions_user?.data;
-          if (!userNode) continue;
-          const uid = String(userNode.id);
-          const currentHervachti = Number(userNode.attributes.hervachti ?? 0);
-          const newHervachti = currentHervachti + Number(entry.amount ?? 0);
-          await strapi.execute(
-            '158updateUserHervachti',
-            { id: uid, hervachti: newHervachti },
-            context.jwt,
-            context.fetch,
-          );
-        }
-      }
-    }
-
-    // Mark this Haluka as confirmed by the receiver — and as sent: money that arrived was
-    // sent, so a reader that waits for both flags never waits on the sender after this.
-    const updateRes = await strapi.execute(
-      '71.6confirmHaluka',
-      { id: halukaId, confirmed: true, senderconf: true },
-      context.jwt,
-      context.fetch,
-    );
-    if (updateRes?.errors) throw new Error(`Failed to confirm: ${JSON.stringify(updateRes.errors)}`);
-
-    // The same fact on the deals this split carries. Best-effort: the money arrived either way.
-    let dealParts: { sheirutId: string; paid: boolean; becamePaid: boolean }[] = [];
-    if (tosplit?.id) {
-      try {
-        const settled = await settlePartsFromSplit(
-          (qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch),
-          String(tosplit.id),
-          String(userId)
-        );
-        dealParts = settled.map((d) => ({ sheirutId: d.sheirutId, paid: d.state.allConfirmed, becamePaid: d.becamePaid }));
-      } catch (err) {
-        console.error('[confirmHaluka] the transfer is confirmed but the deal parts it carries did not follow:', err);
-      }
-    }
-
-    return {
-      data: { consensus: allSP, halukaId, dealParts },
-      updateStrategy: { type: 'none' },
-    };
-  } else {
-    throw new Error('Invalid kind: must be "send" or "receive"');
-  }
+  // The two old buttons are two acts of the transfer state machine:
+  // "sent" starts the receiver's clock, "received" settles in full (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md).
+  // The side is checked there, against usersend / userrecive.
+  const res = await transferActHandler(
+    { halukaId, projectId, act: kind === 'send' ? 'sent' : 'receivedFull' },
+    context,
+    deps
+  );
+  return {
+    data: { consensus: !!res?.data?.consensus, halukaId, dealParts: res?.data?.dealParts ?? [] },
+    updateStrategy: { type: 'none' },
+  };
 };
 
 export const confirmHalukaConfig: ActionConfig = {

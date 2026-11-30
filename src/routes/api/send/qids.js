@@ -2042,6 +2042,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           publicDescription
           profilePic { data { attributes { url formats } } }
           open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }) { data { id attributes { name } } }
+          # ne:true, not eq:false — OpenMashaabim.archived is nullable (same filter as the moach open board).
+          open_mashaabims(filters: { and: [{ archived: { ne: true } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 60 }) { data { id attributes { name } } }
         }
       }
     }
@@ -18120,6 +18122,7 @@ ${PROMO_DECISION_FIELDS}
       data { id attributes {
         projectName publicDescription updatedAt
         open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name } } }
+        open_mashaabims(filters: { and: [{ archived: { ne: true } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 60 }) { data { id attributes { name } } }
         matanotofs(pagination: { limit: 100 }) { data { id attributes { name } } }
       } }
       meta { pagination { page pageSize pageCount total } }
