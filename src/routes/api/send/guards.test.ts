@@ -592,7 +592,9 @@ for (const [queId, variable] of [
   ['processLifecycleData', 'pid'],
   ['chainDetailProjectData', 'pid'],
   ['306moachChainsExtra', 'id'],
-  ['102projectProcessesQuery', 'projectId']
+  ['102projectProcessesQuery', 'projectId'],
+  ['getProjectBaseInfo', 'pid'],
+  ['getProjectBaseInfoWithAuth', 'pid']
 ] as const) {
   describe(`runSendGuards — ${queId} (members only)`, () => {
     const q = { ...base, queId, bearer1: 'Bearer user-jwt' };

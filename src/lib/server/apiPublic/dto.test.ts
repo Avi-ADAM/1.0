@@ -501,6 +501,16 @@ describe('toApiRikma', () => {
     expect(dto.about).toContain('אוכל טוב');
   });
 
+  it('never falls back to the members-only description when the public one is empty', () => {
+    const dto = toApiRikma(
+      { projectName: 'רקמה', publicDescription: '', descripFor: 'סוד פנימי' },
+      { id: '58', slug: null },
+      { productsCount: 0 }
+    );
+    expect(dto.about).toBeNull();
+    expect(JSON.stringify(dto)).not.toContain('סוד פנימי');
+  });
+
   it('answers a look of null when none was stored', () => {
     expect(
       toApiRikma({ projectName: 'x' }, { id: '5', slug: null }).look

@@ -408,6 +408,18 @@ const PRE_GUARDS = {
     'projectId'
   ),
 
+  // The moach base: the private description (`descripFor`), members' emails,
+  // the acts. Every caller today is a server load or action on the service
+  // path; a browser JWT call from a non-member must not read it either.
+  'getProjectBaseInfo': membersOnly(
+    'getProjectBaseInfo',
+    'Forbidden: Only members can read the rikma’s internal details'
+  ),
+  'getProjectBaseInfoWithAuth': membersOnly(
+    'getProjectBaseInfoWithAuth',
+    'Forbidden: Only members can read the rikma’s internal details'
+  ),
+
   // UpdateClause ownership — every edit is the clause author's, on both paths:
   //   • body/issueId: registered (JWT) owner only — block the service path.
   //   • service path (stanceValue/confirmedByAuthor): matched via

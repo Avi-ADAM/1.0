@@ -18477,7 +18477,7 @@ ${PROMO_DECISION_FIELDS}
   'rikmaApiProject': `query RikmaApiProject($pid: ID!) {
     project(id: $pid) {
       data { id attributes {
-        projectName publicDescription descripFor city currencyCode supportPage
+        projectName publicDescription city currencyCode supportPage
         location { lat lng radius location_hint location_mode }
         look
       } }

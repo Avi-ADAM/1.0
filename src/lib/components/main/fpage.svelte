@@ -378,6 +378,8 @@
       <a href="#pricing">{$t('home.pricing.nav')}</a>
       <a href="#faq">{$t('home.sections.navFaq')}</a>
       <a href="/why" data-sveltekit-prefetch>{$t('home.nav.why')}</a>
+      <!-- Rikma 1 is the rikma that builds this site: its page is the "about us". -->
+      <a href="/project/1" data-sveltekit-prefetch>{$t('home.nav.whoBuilt')}</a>
     </nav>
     <div class="hm-header-actions">
       <AppearanceMenu compact drop="down" />
@@ -918,6 +920,9 @@
     <a href="/love" class="hm-textlink" data-sveltekit-prefetch>
       {$t('home.sections.proofTitle')} · {$t('home.sections.mapCta')}
     </a>
+    <a href="/project/1" class="hm-textlink" data-sveltekit-prefetch>
+      {$t('home.nav.whoBuiltCta')} <span aria-hidden="true">{arrow}</span>
+    </a>
   </section>
 
   <!-- ============ FOOTER ============ -->
@@ -931,6 +936,7 @@
       <a href="/its-yours" data-sveltekit-prefetch>{$t('home.nav.itsYours')}</a>
       <a href="/why" data-sveltekit-prefetch>{$t('home.nav.why')}</a>
       <a href="/structure" data-sveltekit-prefetch>{$t('home.nav.structure')}</a>
+      <a href="/project/1" data-sveltekit-prefetch>{$t('home.nav.whoBuilt')}</a>
       {#if $lang == 'he'}
         <a href="https://agreement.1lev1.com" target="_blank" rel="noopener">{$t('home.nav.about')}</a>
       {/if}

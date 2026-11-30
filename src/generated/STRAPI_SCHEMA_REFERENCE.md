@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-11-29
+> Last updated: 2026-11-30
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -233,6 +233,7 @@ These are the main content types in the Strapi backend.
 | `deffinitions` | `Maybe<DeffinitionRelationResponseCollection>` |
 | `email` | `Scalars['String']['output']` |
 | `fullAgreement` | `Maybe<Scalars['Boolean']['output']>` |
+| `invitedBy` | `Maybe<Scalars['String']['output']>` |
 | `locale` | `Maybe<Scalars['String']['output']>` |
 | `localizations` | `Maybe<ChezinRelationResponseCollection>` |
 | `myQuotes` | `Maybe<Scalars['String']['output']>` |
@@ -5817,6 +5818,7 @@ Used for creating/updating content.
 | `deffinitions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `email` | `InputMaybe<Scalars['String']['input']>` |
 | `fullAgreement` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `invitedBy` | `InputMaybe<Scalars['String']['input']>` |
 | `myQuotes` | `InputMaybe<Scalars['String']['input']>` |
 | `name` | `InputMaybe<Scalars['String']['input']>` |
 | `noMail` | `InputMaybe<Scalars['Boolean']['input']>` |
@@ -8974,7 +8976,7 @@ Fields: `and`, `createdAt`, `furfiled`, `id`, `mashaabim`, `matanot`, `name`, `n
 Fields: `active`, `and`, `createdAt`, `description`, `id`, `locale`, `localizations`, `matanots`, `name`, `not`, `or`, `parent`, `position`, `project`, `publishedAt`, `ratsons`, `sheiruts`, `slug`, `updatedAt`
 
 #### ChezinFiltersInput
-Fields: `and`, `assistant_sessions`, `countries`, `createdAt`, `deffinitions`, `email`, `fullAgreement`, `id`, `locale`, `localizations`, `myQuotes`, `name`, `noMail`, `noOpHours`, `not`, `or`, `phoneNumber`, `publishedAt`, `shekelsPerHoure`, `signupLang`, `signupNudgeAt`, `source`, `updatedAt`, `users_permissions_user`
+Fields: `and`, `assistant_sessions`, `countries`, `createdAt`, `deffinitions`, `email`, `fullAgreement`, `id`, `invitedBy`, `locale`, `localizations`, `myQuotes`, `name`, `noMail`, `noOpHours`, `not`, `or`, `phoneNumber`, `publishedAt`, `shekelsPerHoure`, `signupLang`, `signupNudgeAt`, `source`, `updatedAt`, `users_permissions_user`
 
 #### ClauseFiltersInput
 Fields: `and`, `authorExternalId`, `authorType`, `body`, `confirmedByAuthor`, `createdAt`, `id`, `issue`, `negotiation`, `not`, `or`, `origin`, `position`, `publishedAt`, `stanceValue`, `updatedAt`
@@ -10109,7 +10111,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 25726 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 25729 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

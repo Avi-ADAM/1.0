@@ -532,7 +532,9 @@ export function toApiRikma(
   const supportPage = str(a.supportPage);
   return {
     ...ref,
-    about: excerptOf(a.publicDescription, 600) ?? str(a.descripFor),
+    // Only the public description. `descripFor` is the members-only one —
+    // never a fallback here, even when the public one is empty.
+    about: excerptOf(a.publicDescription, 600),
     url: abs(rikmaPath({ id: rikma.id, slug: rikma.slug })),
     city: str(a.city),
     location: loc

@@ -63,7 +63,9 @@
     "pageNav": "Навигация по странице",
     "footer": "Ссылки",
     "itsYours": "Это твоё",
-    "structure": "Как всё связано"
+    "structure": "Как всё связано",
+    "whoBuilt": "Кто создал сайт",
+    "whoBuiltCta": "Кто строит 1💗1 и зачем"
   },
   "languages": {
     "en": "English",

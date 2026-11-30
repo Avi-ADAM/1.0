@@ -16,6 +16,7 @@
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
   import VersionHistory from '$lib/components/conf/VersionHistory.svelte';
   import { getProjectData } from '$lib/stores/projectStore.js';
+  import RichText from '$lib/celim/ui/richText.svelte';
 
   /**
    * @typedef {Object} Props
@@ -90,6 +91,11 @@
     previewHref = '',
   } = $props();
   const fmtMoney = useFormatMoney();
+  // A field like the rikma's description is stored as rich-text HTML: render
+  // it, don't print its tags.
+  const looksLikeHtml = (/** @type {unknown} */ v) => typeof v === 'string' && /<[a-z][^>]*>/i.test(v);
+  let isRichValue = $derived(looksLikeHtml(currentValue) || looksLikeHtml(newValue));
+
   let user_1s = $derived.by(() => {
     return getProjectData(projectId, 'us') || [];
   });
@@ -570,6 +576,31 @@
               {newValue}
             </p>
           </div>
+        {:else if isRichValue}
+          <!-- Rich-text fields (e.g. the rikma's description): rendered, not struck through -->
+          {#if currentValue}
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide flex items-center gap-1">
+                <span>📌</span>
+                {$t('lev.hachlata.current')}
+              </span>
+              <div class="text-gray-600 dark:text-gray-400 text-sm bg-white dark:bg-gray-800 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 opacity-70 max-h-48 overflow-y-auto">
+                <RichText outpot={currentValue} editable={false} sml={true} />
+              </div>
+            </div>
+          {/if}
+          {#if newValue}
+            <div class="flex items-center justify-center text-barbi dark:text-mpink text-lg my-1">↓</div>
+            <div class="flex flex-col gap-1">
+              <span class="text-xs font-semibold text-barbi dark:text-mpink uppercase tracking-wide flex items-center gap-1">
+                <span>✨</span>
+                {$t('lev.hachlata.proposed')}
+              </span>
+              <div class="text-gray-800 dark:text-gray-100 text-sm bg-barbi/5 dark:bg-mpink/10 px-3 py-2 rounded-lg border border-barbi/30 dark:border-mpink/30 max-h-72 overflow-y-auto">
+                <RichText outpot={newValue} editable={false} sml={true} />
+              </div>
+            </div>
+          {/if}
         {:else}
           <!-- Before → After display for all other kinds -->
           {#if currentValue}

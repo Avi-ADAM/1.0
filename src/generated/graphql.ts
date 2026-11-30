@@ -1059,6 +1059,7 @@ export type Chezin = {
   deffinitions?: Maybe<DeffinitionRelationResponseCollection>;
   email: Scalars['String']['output'];
   fullAgreement?: Maybe<Scalars['Boolean']['output']>;
+  invitedBy?: Maybe<Scalars['String']['output']>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations?: Maybe<ChezinRelationResponseCollection>;
   myQuotes?: Maybe<Scalars['String']['output']>;
@@ -1132,6 +1133,7 @@ export type ChezinFiltersInput = {
   email?: InputMaybe<StringFilterInput>;
   fullAgreement?: InputMaybe<BooleanFilterInput>;
   id?: InputMaybe<IdFilterInput>;
+  invitedBy?: InputMaybe<StringFilterInput>;
   locale?: InputMaybe<StringFilterInput>;
   localizations?: InputMaybe<ChezinFiltersInput>;
   myQuotes?: InputMaybe<StringFilterInput>;
@@ -1156,6 +1158,7 @@ export type ChezinInput = {
   deffinitions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   email?: InputMaybe<Scalars['String']['input']>;
   fullAgreement?: InputMaybe<Scalars['Boolean']['input']>;
+  invitedBy?: InputMaybe<Scalars['String']['input']>;
   myQuotes?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   noMail?: InputMaybe<Scalars['Boolean']['input']>;
