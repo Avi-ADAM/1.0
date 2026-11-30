@@ -42,6 +42,14 @@ COPY . .
 RUN --mount=type=secret,id=envfile,target=/app/.env \
     NODE_OPTIONS=--max-old-space-size=8192 npm run build
 
+# adapter-node copies static/ (~75MB: the 3d/*.glb models, logos, og images)
+# into build/client with fresh mtimes, so it rode inside the ./build layer and
+# was re-pushed on EVERY deploy (~100MB compressed — the .glb barely compress).
+# Strip those copies here; the runtime stage takes static/ straight from the
+# build context in its own layer, keyed on content, so it stays
+# "Layer already exists" until a file in static/ actually changes.
+RUN cd static && find . -type f -exec rm -f "../build/client/{}" \;
+
 # ---- Stage 2: runtime ----
 FROM node:24-alpine
 
@@ -55,6 +63,9 @@ ENV NODE_ENV=production \
 # node_modules FIRST and from prod-deps: big + rarely changing, so it stays a
 # cached/already-pushed layer while the small ./build layer churns above it.
 COPY --from=prod-deps /app/node_modules ./node_modules
+# static/ from the context (see the strip step in the build stage): unchanged
+# files → cache hit → the same layer digest → nothing to upload.
+COPY static ./build/client
 COPY --from=build /app/build ./build
 COPY --from=build /app/package.json ./
 
