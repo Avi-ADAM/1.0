@@ -114,7 +114,7 @@ async function understandUserIntent(userText, history = [], uid, lang, fetchInst
 - specific mission availiable for apply: /availableMission/[id]
 - all the availiable missions to apply for: /availableMission
 - all my timers (registered users only): /timers
-- my calendar that shows all my done timers: /myCalendar
+- my calendar that shows all my done timers: /myCalander
 - create new project: /me?action=createproject
 - edit basic profile and register for telegram/device notification: /me/settings
 `;

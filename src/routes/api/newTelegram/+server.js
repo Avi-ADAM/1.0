@@ -10,7 +10,7 @@ import {
     saveLinkLabel,
     SAVE_LINKS_MAX
 } from '$lib/timers/saveLinks';
-import { createGeminiClient } from '$lib/bot/context.js';
+import { createGeminiClient, SITE_FACTS } from '$lib/bot/context.js';
 import { actionService } from '$lib/server/actions/index.js';
 import { normalizeAdminToken } from '$lib/server/adminToken.js';
 import { checkTelegramWebhook } from '$lib/server/telegramWebhookAuth.js';
@@ -26,16 +26,8 @@ import {
 // createServer is likely not needed when using SvelteKit endpoint for webhook
 // import { createServer } from 'https';
 
-// --- הקשר האתר למשתמשים לא רשומים ---
-const SITE_CONTEXT = `
-שם האתר: 1💗1 (1lev1.com)
-תיאור: פלטפורמה דיגיטלית חדשנית ליצירה, ניהול והגשמה של פרויקטים בשיתוף פעולה ובהסכמה מלאה. מאפשרת ניהול קבוצות ("רקמות") מבוזר תוך שמירה על עצמאות.
-מטרות: שותפויות מבוססות הסכמה, ניהול משאבים ומשימות מבוזר, חלוקת רווחים דינמית, חיבור בין אנשים.
-תכונות: קבלת החלטות פה-אחד, פנקס דיגיטלי מבוזר, כלי ניהול (גרפים, גאנט), מערכת הצבעות, שיתוף חפצים, חלוקת רווחים דינמית.
-יתרונות: חיבור לרקמות מתאימות, עצמאות אישית בעבודה משותפת, הקמת שותפות קלה, השתתפות במערכת מבוססת הסכמה.
-דרישות הרשמה: הסכמה ל"אמנת החירות העולמית" שתוצג באתר.
-חזון: יצירת עולם טוב יותר באמצעות שיתוף פעולה מבוסס ערכים, כישורים והסכמה.
-`;
+// --- הקשר האתר: מקור אחד לכל הבוטים, src/lib/bot/context.js ---
+const SITE_CONTEXT = SITE_FACTS;
 
 // --- תרגומים: src/lib/server/telegram/botTexts.js (he/en/ar/ru/es) ---
 

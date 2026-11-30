@@ -53,12 +53,114 @@ export const getSitePagesTool = createTool({
           {
             "name": "Convention",
             "path": "/convention",
-            "description": "Convention / terms of use",
+            "description": "The agreement every member signs: acting by consent, resolving disagreements only by mutual agreement",
             "authRequired": false,
             "aliases": {
               "he": "/hascama",
               "ar": "/aitifaqia"
             }
+          },
+          {
+            "name": "Personal concierge (Made for you)",
+            "path": "/made-for-you",
+            "description": "The concierge for customers: describe in your own words what you need (a gift, a renovation, an event, a trip, a regular service) and get one plan made for you. Starting to write needs no account",
+            "authRequired": false
+          },
+          {
+            "name": "New request (wish)",
+            "path": "/wish/new",
+            "description": "Write a new concierge request; can be started without signing up and is saved as a draft",
+            "authRequired": false
+          },
+          {
+            "name": "How it all connects",
+            "path": "/structure",
+            "description": "An animated map: request or dream, rikma, missions and resources, product, income and the split by each partner's share",
+            "authRequired": false
+          },
+          {
+            "name": "Who it is for",
+            "path": "/uses",
+            "description": "The use cases: a sales partner programme, a team for a project, an idea looking for people, a customer's request, working the land, group buying",
+            "authRequired": false
+          },
+          {
+            "name": "Why 1lev1",
+            "path": "/why",
+            "description": "The reasoning: consent that is checked again at every step instead of given once",
+            "authRequired": false
+          },
+          {
+            "name": "Vision - turn an idea into a rikma",
+            "path": "/vision",
+            "description": "For founders: the people who build your idea become partners by what they contribute, instead of chasing investors",
+            "authRequired": false
+          },
+          {
+            "name": "Partnership and fair split",
+            "path": "/partnership",
+            "description": "How each partner's contribution (time, money, equipment) is measured and the split derived from it, with a calculator",
+            "authRequired": false
+          },
+          {
+            "name": "Join a venture as a partner",
+            "path": "/join",
+            "description": "Find a rikma to join with your skills and time, and earn a share of the profit by what you gave",
+            "authRequired": false
+          },
+          {
+            "name": "Join as a supplier",
+            "path": "/join/supplier",
+            "description": "Suppliers and professionals join in about a minute (the card can be drafted from a catalog, price list or photos) and receive matching customer requests",
+            "authRequired": false
+          },
+          {
+            "name": "Demand pools",
+            "path": "/demand",
+            "description": "What people around you are looking for and offering: join a group demand or offer a service",
+            "authRequired": false
+          },
+          {
+            "name": "Build a shop",
+            "path": "/shop",
+            "description": "A rikma's online shop: a ready storefront in one click or an existing site via API, with variants, stock, orders and shipping",
+            "authRequired": false
+          },
+          {
+            "name": "Grow together",
+            "path": "/grow",
+            "description": "Farming and produce: sell directly to customers, or put land, seedlings, hands and time together",
+            "authRequired": false
+          },
+          {
+            "name": "No boss / Freelance / Flexible work",
+            "path": "/no-boss",
+            "description": "Working with partners instead of for a boss. Related pages: /freelance (income that grows with partners) and /flexible-work (work on your own terms)",
+            "authRequired": false
+          },
+          {
+            "name": "Open resources",
+            "path": "/availiableResorce",
+            "description": "Browse resources (equipment, money, services, space) that rikmas are looking for",
+            "authRequired": false
+          },
+          {
+            "name": "Products",
+            "path": "/gift",
+            "description": "Browse products that rikmas offer",
+            "authRequired": false
+          },
+          {
+            "name": "MCP for agents",
+            "path": "/mcp",
+            "description": "How outside AI agents (Claude and others) connect to 1lev1 and work in a rikma on a member's behalf",
+            "authRequired": false
+          },
+          {
+            "name": "Sign up",
+            "path": "/signup",
+            "description": "Create an account: sign the agreement, email and password",
+            "authRequired": false
           },
           {
             "name": "User Profile (public)",
@@ -107,7 +209,7 @@ export const getSitePagesTool = createTool({
           },
           {
             "name": "My Calendar",
-            "path": "/myCalendar",
+            "path": "/myCalander",
             "description": "Calendar showing all completed timers (registered users only)",
             "authRequired": true
           },

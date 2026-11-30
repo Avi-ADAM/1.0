@@ -92,7 +92,7 @@ const systemPrompt =
 - פרופיל/פרופיל שלי = /me
 - פרויקטים/ניהול פרויקטים = /moach
 - טיימרים = /timers
-- לוח שנה = /myCalendar
+- לוח שנה = /myCalander
 - עמוד ראשי/דף ראשי = /lev
 - בית/עמוד הבית = /
 
