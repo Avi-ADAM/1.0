@@ -77,6 +77,26 @@ describe('POST /api/chezin create', () => {
     expect(body).toEqual(CREATED);
   });
 
+  it('credits the signatory whose link brought this one', async () => {
+    sendToSer.mockResolvedValue(CREATED);
+    await call({ invitedBy: '77' });
+    expect(sendToSer.mock.calls[1][0]).toEqual({ id: '900', invitedBy: '77' });
+    expect(sendToSer.mock.calls[1][1]).toBe('chezinSetInvitedBy');
+  });
+
+  it('ignores an invitedBy that is not an id, or is the signatory themself', async () => {
+    sendToSer.mockResolvedValue(CREATED);
+    await call({ invitedBy: 'x;drop' });
+    await call({ invitedBy: '900' });
+    expect(sendToSer).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the signature when invitedBy cannot be written', async () => {
+    sendToSer.mockResolvedValueOnce(CREATED).mockRejectedValueOnce(new Error('unknown field'));
+    const { body } = await call({ invitedBy: '77' });
+    expect(body).toEqual(CREATED);
+  });
+
   it('carries on with the earlier signature this browser holds', async () => {
     sendToSer.mockResolvedValueOnce(UNIQUE).mockResolvedValueOnce(row());
     const { body, set } = await call({}, { fpval: '838' });

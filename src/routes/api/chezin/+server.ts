@@ -85,6 +85,20 @@ export const POST: RequestHandler = async ({ request, fetch, cookies, url }) => 
       ).catch(() => null);
     }
 
+    // Credit the signatory whose personal link brought this one (growth K).
+    // Best effort like the source: it must never cost anyone their signature.
+    const invitedBy = normalizeInvitedBy(body.invitedBy, signedId);
+    if (signedId && invitedBy && !resumed) {
+      await sendToSer(
+        { id: String(signedId), invitedBy },
+        'chezinSetInvitedBy',
+        0,
+        0,
+        true,
+        fetch
+      ).catch(() => null);
+    }
+
     // Seat the /signup handshake from the server. A Set-Cookie survives where
     // the page's own document.cookie write does not (iOS Safari, in-app
     // browsers), and /signup's load redirects back to /hascama without
@@ -104,6 +118,13 @@ export const POST: RequestHandler = async ({ request, fetch, cookies, url }) => 
 
   return json({ errors: [{ message: 'Unknown action' }] }, { status: 400, headers: corsHeaders });
 };
+
+/** A chezin id (Strapi ids are numeric), and never the signatory themself. */
+function normalizeInvitedBy(value: unknown, selfId: unknown): string | null {
+  const id = typeof value === 'number' ? String(value) : value;
+  if (typeof id !== 'string' || !/^\d{1,12}$/.test(id)) return null;
+  return id === String(selfId) ? null : id;
+}
 
 export async function OPTIONS() {
   return new Response(null, { status: 204, headers: corsHeaders });

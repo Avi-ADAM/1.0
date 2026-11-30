@@ -277,6 +277,7 @@ export const qidsAccess = {
   '280createChezin': { allow: ['serviceAdmin'] }, // server-only callers
   // The "continue your signup" mail: /api/chezin, its continue route and the cron.
   'chezinSetSource': { allow: ['serviceAdmin'] },
+  'chezinSetInvitedBy': { allow: ['serviceAdmin'] }, // /api/chezin only
   'chezinsAwaitingNudge': { allow: ['serviceAdmin'] },
   'chezinClaimNudge': { allow: ['serviceAdmin'] },
   'chezinEmailHasAccount': { allow: ['serviceAdmin'] },

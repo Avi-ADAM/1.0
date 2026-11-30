@@ -2627,6 +2627,13 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
 
   // The signature's origin and language. Written apart from 280createChezin so
   // that signing keeps working on a Strapi that does not have these fields yet.
+  // Who invited this signatory: the id of the chezin whose personal link they
+  // came through (agreement.1lev1.com, `?by=`). Its own mutation, so that a
+  // Strapi without the field fails only this write, never the source above.
+  "chezinSetInvitedBy": `mutation ChezinSetInvitedBy($id: ID!, $invitedBy: String!) {
+    updateChezin(id: $id, data: { invitedBy: $invitedBy }) { data { id } }
+  }`,
+
   "chezinSetSource": `mutation ChezinSetSource($id: ID!, $source: String, $signupLang: String) {
     updateChezin(id: $id, data: { source: $source, signupLang: $signupLang }) { data { id } }
   }`,
