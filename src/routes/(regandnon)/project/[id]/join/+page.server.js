@@ -33,6 +33,17 @@ export const load = async ({ locals, params, fetch, depends }) => {
       ? (boardRes.value?.data?.project?.data?.attributes ?? null)
       : null;
 
+  const projectAttrs =
+    projectRes.status === 'fulfilled'
+      ? (projectRes.value?.data?.project?.data?.attributes ?? null)
+      : null;
+
+  // The support page exists only when the rikma has enabled it (`supportPage`
+  // is 'members' or 'public'). Links to it are hidden when it is 'off' (or
+  // absent for older records) so visitors never land on a blank page.
+  const hasSupportPage =
+    projectAttrs?.supportPage === 'members' || projectAttrs?.supportPage === 'public';
+
   return {
     projectId,
     lang: locals.lang,
@@ -44,6 +55,7 @@ export const load = async ({ locals, params, fetch, depends }) => {
     // form off the page.
     openMissions: boardAttrs?.open_missions?.data ?? [],
     openResources: boardAttrs?.open_mashaabims?.data ?? [],
+    hasSupportPage,
     // The rikma's look (PLAN_RIKMA_SUBDOMAINS S1) colours this page too.
     look: identityRes.status === 'fulfilled' ? identityRes.value.look : null
   };

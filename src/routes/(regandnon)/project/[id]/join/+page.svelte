@@ -81,6 +81,7 @@
   let openMissions = $derived(data.openMissions ?? []);
   let openResources = $derived(data.openResources ?? []);
   let hasBoard = $derived(openMissions.length > 0 || openResources.length > 0);
+  let hasSupportPage = $derived(data.hasSupportPage === true);
 
   /** @param {any} sk */
   function skillName(sk) {
@@ -184,6 +185,16 @@
           {$t('pages.projectJoin.title')}
         </h1>
         <p class="text-white/75 max-w-xl mx-auto">{$t('pages.projectJoin.sub')}</p>
+        {#if hasSupportPage}
+          <p class="mt-3">
+            <a
+              href="/project/{projectId}/support"
+              class="inline-block px-5 py-2 rounded-full border border-gold/50 text-gold text-sm font-semibold hover:bg-gold/10 transition-colors"
+            >
+              {$t('pages.projectJoin.supportInstead')}
+            </a>
+          </p>
+        {/if}
       </div>
 
       <!-- Values as context -->
@@ -426,11 +437,13 @@
         </div>
         {/if}
 
-        <p class="text-center text-sm">
-          <a href="/project/{projectId}/support" class="text-gold underline hover:text-white">
-            {$t('pages.projectJoin.supportInstead')}
-          </a>
-        </p>
+        {#if hasSupportPage}
+          <p class="text-center text-sm">
+            <a href="/project/{projectId}/support" class="text-gold underline hover:text-white">
+              {$t('pages.projectJoin.supportInstead')}
+            </a>
+          </p>
+        {/if}
       {/if}
     </div>
   </div>

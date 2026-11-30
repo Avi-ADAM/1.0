@@ -114,7 +114,22 @@
   let productsHit = $derived(tr.firstReal(...products.map((m) => m.attributes?.name)));
 
   // ── The look's layer ─────────────────────────────────────────────────
-  let doors = $derived(look ? look.cta : CLASSIC_DOORS);
+  // Whether the rikma's support page is live (PLAN_VOLUNTEER_RIKMA §3).
+  // When it isn't, hide the "support" door so visitors never land on a blank
+  // page — the classic layout falls back to the join door alone.
+  let hasSupportPage = $derived(data.hasSupportPage === true);
+
+  let doors = $derived.by(() => {
+    const raw = look ? look.cta : CLASSIC_DOORS;
+    if (hasSupportPage) return raw;
+    // Strip any support/donate door that would lead to the support page.
+    /** @param {any} c */
+    const filter = (c) => (c && c.kind !== 'support' && c.kind !== 'donate' ? c : null);
+    return {
+      primary: filter(raw.primary) ?? filter(raw.secondary) ?? raw.primary,
+      secondary: filter(raw.primary) ? filter(raw.secondary) : null
+    };
+  });
   let cover = $derived(look?.media.cover?.url ?? null);
   let hasContact = $derived(
     !!look &&
@@ -127,7 +142,9 @@
       )
   );
   let asksForDonation = $derived(
-    !!look && (look.cta.primary.kind === 'donate' || look.cta.secondary?.kind === 'donate')
+    !!look &&
+      hasSupportPage &&
+      (look.cta.primary.kind === 'donate' || look.cta.secondary?.kind === 'donate')
   );
 
   /** Which panels have something to show — an empty panel is skipped, not drawn empty. */

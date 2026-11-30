@@ -119,6 +119,12 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
     slug: ident.slug,
     look: preview !== undefined ? preview : ident.look,
     lookPreview: preview !== undefined,
-    canonicalPath: rikmaPath({ id: projectId, slug: ident.slug })
+    canonicalPath: rikmaPath({ id: projectId, slug: ident.slug }),
+    // Whether the rikma's support page is live (PLAN_VOLUNTEER_RIKMA §3 gate).
+    // The main public page uses this to decide whether to show a "support" door
+    // — a link to /project/<id>/support — so visitors never land on a blank page.
+    hasSupportPage:
+      projectData?.attributes?.supportPage === 'members' ||
+      projectData?.attributes?.supportPage === 'public'
   };
 }
