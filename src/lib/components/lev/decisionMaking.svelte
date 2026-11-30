@@ -115,6 +115,9 @@
   let decisionNewValue = $state('');
   let decisionLook = $state(null);
   let decisionPreviewHref = $state('');
+  /** PLAN_NEGOTIATION_EVERYWHERE N2: the versions of a settings proposal, when it can be countered. */
+  let decisionRounds = $state(null);
+  let counterOpen = $state(false);
 
   onMount(async () => {
     console.log('HACHLATA!!!');
@@ -147,6 +150,7 @@
           }
           decisionCurrentValue = currentValue ?? '';
           decisionNewValue = newValue ?? '';
+          decisionRounds = result.data.rounds ?? null;
           // PLAN_RIKMA_SUBDOMAINS: the rikma's address / public look.
           if (kind === 'address' || kind === 'look') {
             openmissionName = $t(`rikmaLook.card.${kind}Title`);
@@ -308,6 +312,12 @@
   }
 
   function openNego() {
+    // A settings proposal is answered with another version (or "keep it"),
+    // never a no (PLAN_NEGOTIATION_EVERYWHERE N2).
+    if (decisionRounds) {
+      counterOpen = true;
+      return;
+    }
     nqty = saleClaim?.standing?.hm ?? saleClaim?.current?.unit ?? 1;
     nprice = saleClaim?.standing?.price ?? 0;
     nstart = toDateInput(saleClaim?.standing?.sqadualed ?? saleClaim?.current?.startDate);
@@ -359,6 +369,30 @@
       negoBusy = false;
     }
   }
+  // A counter-proposal opened the next round with my yes on it: the card now
+  // counts that round, and shows the version I put on the table.
+  async function onCounterDone() {
+    counterOpen = false;
+    already = true;
+    noofusersOk = 1;
+    noofusersNo = 0;
+    noofusersWaiting = Math.max(0, (noofpu || 1) - 1);
+    ser = xyz();
+    try {
+      const result = await executeAction('getDecisionDetails', {
+        decisionId: String(askId),
+        projectId: String(projectId),
+      });
+      if (result.success && result.data) {
+        decisionCurrentValue = result.data.currentValue ?? '';
+        decisionNewValue = result.data.newValue ?? '';
+        decisionRounds = result.data.rounds ?? null;
+      }
+    } catch (e) {
+      console.warn('getDecisionDetails after counter failed:', e);
+    }
+  }
+
   async function decline() {
     already = true;
     noofusersNo += 1;
@@ -412,6 +446,7 @@
     onHover?.({ id: u });
   }
   import Card from './cards/hachlata.svelte';
+  import DecisionCounter from './DecisionCounter.svelte';
   import { idPr } from '$lib/stores/idPr';
     
   let dialogOpen = $state(false);
@@ -451,6 +486,7 @@
   onAgree={() => agree()}
   onDecline={() => decline()}
   onNegotiate={openNego}
+  counterable={!!decisionRounds}
   onChat={openSaleClaimChat}
   onHover={hoverc}
   {already}
@@ -480,6 +516,18 @@
   lookProposal={decisionLook}
   previewHref={decisionPreviewHref}
 />
+
+{#if counterOpen && decisionRounds}
+  <DecisionCounter
+    {kind}
+    rounds={decisionRounds}
+    decisionId={askId}
+    {projectId}
+    title={openmissionName}
+    onClose={() => (counterOpen = false)}
+    onDone={onCounterDone}
+  />
+{/if}
 
 {#if negoModal}
   <!-- Portal to <body>: the card lives inside Swiper's transformed subtree,

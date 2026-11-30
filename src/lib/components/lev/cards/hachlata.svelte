@@ -44,6 +44,7 @@
    * @property {(payload: { alr: any }) => void} [onDecline]
    * @property {{ focus: string, hue: string | null, hue2: string | null, cover: string | null } | null} [lookProposal]
    * @property {string} [previewHref]
+   * @property {boolean} [counterable]
    * @property {{ requesterId: any, requesterName: string, sheirutName: string, sheirutDescrip: string } | null} [askwant]
    */
 
@@ -89,6 +90,8 @@
     lookProposal = null,
     /** @type {string} kind 'look': the public page rendered in the proposed look (members only) */
     previewHref = '',
+    /** @type {boolean} a settings proposal answered with another version, never a no (PLAN_NEGOTIATION_EVERYWHERE N2) */
+    counterable = false,
   } = $props();
   const fmtMoney = useFormatMoney();
   // A field like the rikma's description is stored as rich-text HTML: render
@@ -1108,8 +1111,8 @@
   >
     {#if low == false}
       {#if already === false}
-        {#if kind === 'saleClaim'}
-          <!-- Clarify / deep-discuss with the other party (opens the decision forum). -->
+        {#if kind === 'saleClaim' || counterable}
+          <!-- Clarify / deep-discuss (opens the decision forum). -->
           <button
             class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-bold rounded-xl transition-all flex justify-center items-center"
             onmouseenter={() => hover($t('lev.hachlata.chatClarify'))}
@@ -1123,10 +1126,12 @@
               />
             </svg>
           </button>
-          <!-- No absolute "no": a saleClaim is refined via negotiation, never rejected. -->
+          <!-- No absolute "no": a saleClaim — or a settings proposal — is refined via
+               negotiation, never rejected. -->
           <button
             class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 font-bold rounded-xl transition-all flex justify-center items-center gap-2"
-            onmouseenter={() => hover($t('lev.hachlata.negotiateRefine'))}
+            onmouseenter={() => hover(counterable ? $t('lev.decisionCounter.button') : $t('lev.hachlata.negotiateRefine'))}
+            aria-label={counterable ? $t('lev.decisionCounter.button') : $t('lev.hachlata.negotiateRefine')}
             onmouseleave={() => hover('0')}
             onclick={negotiate}
           >

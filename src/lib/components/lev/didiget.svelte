@@ -1,5 +1,4 @@
 <script>
-  import Diun from './diun.svelte';
   import { toast } from 'svelte-sonner';
   import DidigetCard from './cards/didigetCard.svelte';
   import AutoSplitNote from './AutoSplitNote.svelte';
@@ -9,7 +8,6 @@
   import { t } from '$lib/translations';
   import Lowbtni from '$lib/celim/lowbtn.svelte';
   //how to recive? discution or build in payments to add
-  import { fly } from 'svelte/transition';
   import { goto } from '$app/navigation';
   import { idPr } from '../../stores/idPr.js';
   import {
@@ -94,8 +92,6 @@
     onModal
   } = $props();
   let error1;
-  let no = $state(false);
-  let masa = $state(false);
   function percentage(partialValue, totalValue) {
     return (100 * partialValue) / totalValue;
   }
@@ -143,8 +139,6 @@
   let ser = $state(xyz());
 
   function coinLapach() {
-    isOpen = false;
-    console.log('here');
     onCoinLapach?.({
       ani: 'vidu',
       coinlapach: coinlapach
@@ -179,107 +173,6 @@
       }
     }
   }
-  import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
-  async function nego(alr) {
-    /*
-  already = true;
-        console.log("nego")   
-        no = false;
-         masa = true;
-            isOpen = true;*/
-    console.log(no);
-  }
-  function decline(alr) {
-    /*
-      if  (alr == "alr"){*/
-    alert('soon');
-    /*  } else{
-
-      already = true;
-
-      no = true;
-            isOpen = true;
-        //create why alert (from smui) add validation for minimum 
-        // send why with userss, create way to show why for all agreed users and for them to response.
-	}*/
-  }
-  let why = $state();
-  let isOpen = $state(false);
-
-  async function afterwhy() {
-    /*
-        if (why.length > 20) {
-          
-    isOpen = false;
-  already = true;
-   noofusersNo += 1;
-  noofusersWaiting -= 1;
-  ser = xyz();      
-    const userss = objToString(users);
-    const diunim = objToString(diun);  
- 
-  const cookieValueId = document.cookie
-  .split('; ')
-  .find(row => row.startsWith('id='))
-  .split('=')[1];
-  idL = cookieValueId;
-    token  = cookieValue; 
-     bearer1 = 'bearer' + ' ' + token;
-        try {
-             await fetch(linkg, {
-              method: 'POST',
-        headers: {
-            'Authorization': bearer1,
-            'Content-Type': 'application/json'
-                  },
-        body: 
-        JSON.stringify({query:
-          `mutation {  updateTosplit(
-id: ${pendId}
-      data: { vots:[  ${userss},      
-     {
-      what: false
-      why: "${why}"
-      users_permissions_user: "${idL}"
-    }
-  ],
- }
-  ){data { vots { users_permissions_user {data{ id}}}}}
-} `   
-// make coin desapire
-} )})
-  .then(r => r.json())
-  .then(data => miDatan = data);
-         console.log(miDatan)
-                 coinLapach()
-        } catch (e) {
-            error1 = e
-            console.log(error1)
-        }
-    } else{
-          console.log("decline",why)
-            alert("מינימום 20 תווים")
-            already = false;
-        }
-           
-*/
-  }
-  const close = () => {
-    isOpen = false;
-    no = false;
-    masa = false;
-    already = false;
-    allr = false;
-    rect = false;
-  };
-
-  function afternego(event) {
-    isOpen = false;
-    no = false;
-    masa = false;
-    //dispach or update  coin to negotiable state
-  }
-
   let pmcli = $state(0);
 
   function project(id) {
@@ -289,8 +182,6 @@ id: ${pendId}
       goto('/moach');
     }
   }
-  let rect = $state(false);
-  let allr = false;
   async function react() {
     // אם יש forumId קיים - פותחים את הצ'אט הקיים
     if (forumId) {
@@ -353,33 +244,6 @@ id: ${pendId}
       isChatOpen.set(true);
     }
   }
-  async function afreact(event) {
-    why = event.why;
-    try {
-      const result = await executeAction('addHalukaChatEntry', {
-        halukaId: String(pendId),
-        projectId: String(projectId),
-        text: why,
-      });
-      if (result.success && result.data?.chatre) {
-        const chati = result.data.chatre;
-        messege = chati.map((c) => ({
-          message: c.freetext,
-          when: c.when,
-          pic: c.send?.data?.attributes?.profilePic?.data?.attributes?.url,
-          sentByMe: c.send?.data?.id === String(myid),
-          seen: c.seen,
-        }));
-        toast.success($t('lev.didiget.messageSent'));
-        setTimeout(() => { isOpen = false; }, 15000);
-      }
-    } catch (e) {
-      error1 = e;
-      console.log(error1);
-    }
-  }
-
-
   const headline = $derived(
     kind == 'send' ? $t('lev.didiget.approveSend') : $t('lev.didiget.approveReceive')
   );
@@ -398,77 +262,8 @@ id: ${pendId}
   }
 </script>
 
-<DialogOverlay class="overlay" {isOpen} onDismiss={close}>
-  <div transition:fly|local={{ y: 450, opacity: 0.5, duration: 2000 }}>
-    <DialogContent class="chat d surface-dialog" aria-label="form">
-      <div class="grid items-center justify-center aling-center">
-        <button
-          onclick={close}
-          style="margin: 0 auto;"
-          class="hover:bg-barbi text-barbi hover:text-gold font-bold rounded-full"
-          title={$t('lev.missionInProgress.cancel')}
-          ><svg style="width:24px;height:24px" viewBox="0 0 24 24">
-            <path
-              fill="currentColor"
-              d="M8.27,3L3,8.27V15.73L8.27,21H15.73L21,15.73V8.27L15.73,3M8.41,7L12,10.59L15.59,7L17,8.41L13.41,12L17,15.59L15.59,17L12,13.41L8.41,17L7,15.59L10.59,12L7,8.41"
-            />
-          </svg></button
-        >
-        {#if no === true}
-          <input
-            minlength="26"
-            type="text"
-            bind:value={why}
-            placeholder={$t('lev.halukaask.offerRejected')}
-          />
-          <button onclick={afterwhy}>{$t('lev.cards.confirmApprove')}</button>
-        {:else if rect === true}
-          <Diun
-            onRect={afreact}
-            onNo={afterwhy}
-            money={true}
-            {no}
-            rect={true}
-            smalldes={projectName}
-            nameChatPartner={$t('common.chat.moneyTransfer')}
-            mypos={true}
-            profilePicChatPartner={src}
-            messages={messege}
-          />
-        {:else if masa === true}
-          <h2 class="bg-gold text-barbi text-center">
-            {$t('lev.hoverDefault.negoSoonHint')}
-          </h2>
-          <!--
-<Nego
-        on:close={afternego}
-  descrip ={descrip}
-  projectName ={projectName}
-  name1 ={name}
-  hearotMeyuchadot = {hearotMeyuchadot}
-  kindOf ={kindOf}
-  hm = {hm}
-  projectId = {projectId}
-  total ={total}
-  noofusers={noofusers}
-  price={price}
-  easy = {easy}
-  linkto = {linkto}
-  pendId ={pendId}
-  mshaabId={mshaabId}
-  sqadualedf={sqadualedf}
-  sqadualed={sqadualed}
-  users={users}
-/>-->
-        {/if}
-      </div>
-    </DialogContent>
-  </div>
-</DialogOverlay>
 <DidigetCard
   onAgree={(e) => agree(e.alr)}
-  onDecline={(e) => decline(e.alr)}
-  onNego={(e) => nego(e.alr)}
   onTochat={react}
   onHover={hoverc}
   onProj={project}
@@ -490,35 +285,6 @@ id: ${pendId}
 <AutoSplitNote />
 
 <style>
-
-  input[type='text'] {
-    -webkit-border-radius: 20px;
-    -moz-border-radius: 20px;
-    border-radius: 20px;
-    border: 1px solid var(--lturk);
-    width: 250px;
-    height: 30px;
-    padding-inline-end: 10px;
-    padding-inline-start: 10px;
-  }
-
-  input[type='text']:focus {
-    outline: none;
-    border: 2px solid var(--lturk);
-    color: #2d9fd9;
-  }
-
-  input[type='text']:invalid {
-    -webkit-border-radius: 20px;
-    -moz-border-radius: 20px;
-    border-radius: 20px;
-    border: 2px dashed var(--lturk);
-    width: 250px;
-    height: 30px;
-    color: red;
-    padding-inline-end: 10px;
-    padding-inline-start: 10px;
-  }
 
   /* חיווי: אישור (✓ ירוק) */
 

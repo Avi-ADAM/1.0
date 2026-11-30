@@ -20,6 +20,7 @@
     funderHasSigned
   } from '$lib/server/stipend/apply.js';
   import { decisionToAmend, amendToStrapiWrite } from '$lib/consent/specs/projectAmend';
+  import { standingVerdict } from '$lib/decision/rounds';
   import { tellMatured } from '$lib/server/notifications/matured';
   import { matureRuleDecision } from '$lib/server/fulfillment/consent';
   import { matureDealReceipt } from '$lib/server/deal/receipt';
@@ -142,7 +143,7 @@
             matanot { data { id attributes { quant } } }
           } } }
           projects { data { id } }
-          vots { what ide order }
+          vots { what ide order users_permissions_user { data { id } } }
           newpic { data { id } }
           newname
           newpubdes
@@ -432,16 +433,15 @@
         return markDone();
       }
 
-      // Non-saleClaim kinds mature the same way sheirutpends/pmash decisions
-      // do elsewhere: an explicit "ok" with no explicit "no" is enough — the
-      // rest of the rikma is treated as silently consenting once restime runs
-      // out. A "no" vote (or nobody voting at all) closes the timegrama
-      // without applying anything, same as before.
+      // Non-saleClaim kinds: the *standing round* matures ($lib/decision/rounds).
+      // A yes on it and no objection to it is enough — the rest of the rikma
+      // is silently consenting once restime runs out. An objection on the
+      // standing round is an answer, not a veto: the clock closes but the
+      // Decision stays open, and a counter-proposal (counterDecision) opens the
+      // next round with a fresh clock. An objection to an earlier version
+      // does not hold against the one on the table now.
       if (a.kind !== 'saleClaim') {
-        const vots = a.vots || [];
-        const hasOk = vots.some((v) => v.what === true);
-        const hasNo = vots.some((v) => v.what === false);
-        if (hasOk && !hasNo) {
+        if (standingVerdict(a.vots || []) === 'apply') {
           await applyDecisionKind(id, a);
           await tellMatured(
             rikmaDecisionApplied({ projectId: a.projects?.data?.[0]?.id, decisionId: id, decisionName: a.decisionName }),

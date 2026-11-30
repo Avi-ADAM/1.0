@@ -1,3 +1,4 @@
+import { standingVotes as decisionStandingVotes } from '$lib/decision/rounds';
 import { resolveRate } from '$lib/timers/rate.js';
 import type {
   PendMissionData,
@@ -2132,36 +2133,24 @@ export function processDecisions(
     let noofusersNo = 0;
     let cv = 0;
 
-    // Check my vote
+    // My answer and the counts are on the *standing round* ($lib/decision/rounds):
+    // a counter-proposal opens a new one, and a yes to the version it replaced
+    // is not a yes to this one. A decision nobody countered is round 0, which
+    // leaves out the legacy order-1 ("changed") votes exactly as before.
+    const standing = decisionStandingVotes(users as any[]);
     if (myid) {
-      // Iterate users to find if I voted
-      // hachla logic: loops uids then loops users again. Simplifiable.
-      const myVote = users.find((u: any) => u?.users_permissions_user?.data?.id === myid);
+      const myVote = standing.find((u: any) => String(u?.users_permissions_user?.data?.id ?? u?.ide ?? '') === String(myid));
       if (myVote) {
         already = true;
-        // hachla check: if order !== 1, but extracting 'users' usually implies current votes?
-        // The old code check: if (hachlatot[t].users[l].order !== 1) { mypos = ... }
-        // But wait, hachla loop:
-        // "if (hachlatot[t].users[l].order !== 1) { hachlatot[t].mypos = hachlatot[t].users[l].what; }"
-        // Note: 'order' logic seems specific here. assuming current votes have valid order or we ignore it.
-        // If we assume extractDecisions pulls current votes, let's trust them.
-        // But let's keep the order check if possible, though 'order' isn't explicitly in 'DecisionData' votes usually?
-        // In `extractDecisions`, `vots` typically has `order`.
-        // We'll assume if it's in the list, it's valid for now, or check != 1 if that was the "active" condition.
-        if (myVote.order !== 1) {
-          mypos = myVote.what;
-        }
+        mypos = myVote.what;
       }
     }
 
     // Count votes
-    for (const u of users) {
-      // hachla check: if (users[r].order !== 1)
-      if (u.order !== 1) {
-        cv++;
-        if (u.what === true) noofusersOk++;
-        else if (u.what === false) noofusersNo++;
-      }
+    for (const u of standing) {
+      cv++;
+      if (u.what === true) noofusersOk++;
+      else if (u.what === false) noofusersNo++;
     }
 
     const memberCount = projectInfo.noof || 0;

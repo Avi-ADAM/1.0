@@ -1084,5 +1084,7 @@ export const qidsAccess = {
   'splitRuleDecisionCreate': { allow: ['serviceAdmin'] },
   'splitRuleDecisionRead': { allow: ['serviceAdmin'] },
   'splitRuleDecisionCounter': { allow: ['serviceAdmin'] },
+  'decisionRoundRead': { allow: ['serviceAdmin'] },
+  'decisionRoundCounter': { allow: ['serviceAdmin'] },
   'splitCalendarRead': { allow: ['serviceAdmin'] },
 };

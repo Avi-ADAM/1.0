@@ -1380,5 +1380,46 @@
     "details": "Detalles de la división",
     "giveLine": "Tu ganancia en esta división: {{share}}. Te recomendamos dar el {{percent}}% a 1💗1: {{amount}}.",
     "giveCta": "Dar a 1💗1"
+  },
+  "decisionCounter": {
+    "button": "Proponer otra versión",
+    "title": "Otra versión en lugar de \"no\"",
+    "intro": "Aquí no hay \"no\". Propón otra redacción o deja lo que la rikma tiene hoy. Eso también es una versión, y la rikma la firma como cualquier otra.",
+    "previousVersions": "Versiones ya reemplazadas ({{count}})",
+    "empty": "(vacío)",
+    "noValues": "Sin valores",
+    "logoVersion": "Logo anterior",
+    "years": "{{count}} años",
+    "yourVersion": "Tu versión",
+    "openAfter": "Se abre después de (años)",
+    "idsAdd": "¿Cuáles de estos valores agregar?",
+    "idsRemove": "¿Cuáles de estos valores quitar?",
+    "picOnlyKeep": "Otro logo se propone desde la configuración de la rikma. Aquí puedes proponer mantener el actual.",
+    "why": "¿Por qué esta versión? (opcional)",
+    "whyPlaceholder": "Unas palabras para los demás miembros",
+    "clockNote": "Al enviarla, el reloj de la rikma vuelve a empezar y tu firma ya está en la nueva versión. Sin respuesta, se aprueba al terminar el tiempo de respuesta.",
+    "cancel": "Cancelar",
+    "keep": "Dejarlo como está hoy",
+    "send": "Enviar mi versión",
+    "sending": "Enviando...",
+    "sent": "Tu versión está sobre la mesa",
+    "sentKeep": "La propuesta de dejarlo como está hoy está sobre la mesa",
+    "failed": "No se pudo enviar, inténtalo de nuevo",
+    "sameVersion": "Es exactamente la versión que ya está sobre la mesa. Si te sirve, apruébala.",
+    "restime": {
+      "feh": "2 días (48 horas)",
+      "sth": "3 días (72 horas)",
+      "nsh": "4 días (96 horas)",
+      "sevend": "1 semana"
+    },
+    "license": {
+      "none": "Sin definir",
+      "mit": "MIT (código abierto)",
+      "apache": "Apache 2.0 (código abierto)",
+      "rikma": "Licencia de rikma",
+      "rikmaDelayed": "Licencia de rikma que se abre después",
+      "rikmaShared": "Rikma compartida, crea con nosotros",
+      "rikmaSharedDelayed": "Rikma compartida que se abre después"
+    }
   }
 }

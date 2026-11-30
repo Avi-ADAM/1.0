@@ -17,6 +17,8 @@ import { displayAddress, rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { eventPath } from '$lib/events/model';
 import { parseLook } from '$lib/rikmaLook/look.js';
 import { ruleOf } from '$lib/haluka/splitRule';
+import { standingOrder } from '$lib/decision/rounds';
+import { decodeRounds, isCounterable, keepTerms, shapeOf, termsFromDecision, type CounterableKind } from '$lib/decision/terms';
 
 const RESTIME_LABELS: Record<string, { he: string; en: string }> = {
   feh:    { he: '48 שעות', en: '48 hours' },
@@ -251,11 +253,51 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
       newValue = '';
   }
 
+  // PLAN_NEGOTIATION_EVERYWHERE N2 — what the card needs to answer with
+  // another version instead of a no: the version on the table as data, what
+  // "keep it as it is today" would be, and the versions it already replaced.
+  const rounds = isCounterable(kind) ? await readRounds(strapi, context, String(decisionId), String(projectId), kind, decAttrs, projAttrs) : null;
+
   return {
-    data: { kind, fieldLabel, currentValue, newValue },
+    data: { kind, fieldLabel, currentValue, newValue, rounds },
     updateStrategy: { type: 'none' },
   };
 };
+
+async function readRounds(
+  strapi: any,
+  context: any,
+  decisionId: string,
+  projectId: string,
+  kind: CounterableKind,
+  decAttrs: any,
+  projAttrs: any,
+) {
+  const res = await strapi
+    .execute('decisionRoundRead', { id: decisionId }, undefined, context.fetch)
+    .catch(() => null);
+  const d = res?.data?.decision?.data?.attributes;
+  const project = (d?.projects?.data ?? []).find((p: any) => String(p.id) === projectId);
+  if (!d || !project) return null;
+  // Names for every value id a version may mention: the proposal's own and
+  // the rikma's current ones.
+  const valueNames: Record<string, string> = {};
+  for (const v of [
+    ...(decAttrs?.valluesadd?.data ?? []),
+    ...(decAttrs?.valluesles?.data ?? []),
+    ...(projAttrs?.vallues?.data ?? []),
+  ]) {
+    if (v?.id) valueNames[String(v.id)] = v.attributes?.valueName ?? String(v.id);
+  }
+  return {
+    shape: shapeOf(kind),
+    standingOrder: standingOrder(d.vots ?? []),
+    terms: termsFromDecision(kind, d),
+    keep: keepTerms(kind, project.attributes ?? {}),
+    history: decodeRounds(d.negodes),
+    valueNames,
+  };
+}
 
 export const getDecisionDetailsConfig: ActionConfig = {
   key: 'getDecisionDetails',

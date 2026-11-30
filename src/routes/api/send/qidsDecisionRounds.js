@@ -1,0 +1,60 @@
+// Rounds on a rikma-settings Decision (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N2):
+// a counter-proposal rewrites the version on the table (the Decision's `new*`
+// fields) and keeps the one it replaced in `negodes`. Every field here already
+// exists in 1.0b. Server-only (serviceAdmin in qidsAccess.js): counterDecision
+// checks membership first, then reads and writes as the service.
+
+export const decisionRoundQids = {
+  decisionRoundRead: `query DecisionRoundRead($id: ID!) {
+    decision(id: $id) { data { id attributes {
+      kind archived decisionName
+      newname newpubdes newprides newFlink newWlink timtoM
+      newCodeLicense newCodeLicenseYears
+      newpic { data { id } }
+      valluesadd { data { id } }
+      valluesles { data { id } }
+      vots { what why ide order zman users_permissions_user { data { id } } }
+      negodes { name des rechdes newHours pic { data { id } } }
+      timegrama { data { id attributes { done } } }
+      projects { data { id attributes {
+        restime projectName publicDescription descripFor fblink linkToWebsite
+        codeLicense codeLicenseOpenYears
+        profilePic { data { id } }
+        user_1s(pagination: { limit: -1 }) { data { id } }
+      } } }
+    } } }
+  }`,
+
+  decisionRoundCounter: `mutation DecisionRoundCounter(
+    $id: ID!
+    $newname: String
+    $newpubdes: String
+    $newprides: String
+    $newFlink: String
+    $newWlink: String
+    $timtoM: String
+    $newCodeLicense: String
+    $newCodeLicenseYears: Int
+    $newpic: ID
+    $valluesadd: [ID]
+    $valluesles: [ID]
+    $vots: [ComponentProjectsVotsInput]
+    $negodes: [ComponentProjectsNegodesInput]
+  ) {
+    updateDecision(id: $id, data: {
+      newname: $newname
+      newpubdes: $newpubdes
+      newprides: $newprides
+      newFlink: $newFlink
+      newWlink: $newWlink
+      timtoM: $timtoM
+      newCodeLicense: $newCodeLicense
+      newCodeLicenseYears: $newCodeLicenseYears
+      newpic: $newpic
+      valluesadd: $valluesadd
+      valluesles: $valluesles
+      vots: $vots
+      negodes: $negodes
+    }) { data { id } }
+  }`
+};

@@ -1379,5 +1379,46 @@
     "details": "Split details",
     "giveLine": "Your profit in this split: {{share}}. We recommend giving {{percent}}% of it to 1💗1 — {{amount}}.",
     "giveCta": "Give to 1💗1"
+  },
+  "decisionCounter": {
+    "button": "Propose another version",
+    "title": "Another version instead of \"no\"",
+    "intro": "There is no \"no\" here. Propose different wording, or keep what the rikma has today. That is a version too, and the rikma signs it like any other.",
+    "previousVersions": "Versions already replaced ({{count}})",
+    "empty": "(empty)",
+    "noValues": "No values",
+    "logoVersion": "Previous logo",
+    "years": "{{count}} years",
+    "yourVersion": "Your version",
+    "openAfter": "Opens after (years)",
+    "idsAdd": "Which of these values to add?",
+    "idsRemove": "Which of these values to remove?",
+    "picOnlyKeep": "Another logo is proposed from the rikma settings. Here you can propose keeping the current one.",
+    "why": "Why this version? (optional)",
+    "whyPlaceholder": "A few words for the other members",
+    "clockNote": "Once sent, the rikma’s clock starts over and your signature is already on the new version. Without an answer it is approved when the response time ends.",
+    "cancel": "Cancel",
+    "keep": "Keep it as it is today",
+    "send": "Send my version",
+    "sending": "Sending...",
+    "sent": "Your version is on the table",
+    "sentKeep": "Keeping it as it is today is now on the table",
+    "failed": "Sending failed, please try again",
+    "sameVersion": "That is exactly the version already on the table. If it works for you, approve it.",
+    "restime": {
+      "feh": "2 days (48 hours)",
+      "sth": "3 days (72 hours)",
+      "nsh": "4 days (96 hours)",
+      "sevend": "1 week"
+    },
+    "license": {
+      "none": "Not set",
+      "mit": "MIT (open source)",
+      "apache": "Apache 2.0 (open source)",
+      "rikma": "Rikma license",
+      "rikmaDelayed": "Rikma license that opens later",
+      "rikmaShared": "Shared rikma, create with us",
+      "rikmaSharedDelayed": "Shared rikma that opens later"
+    }
   }
 }

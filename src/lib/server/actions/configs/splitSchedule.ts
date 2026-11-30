@@ -21,6 +21,7 @@ import { calcDeadlineMs } from './actionUtils.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { normalizeSplitRule, ruleOf, sameRule, upcomingSplits, isPeriodic, type SplitRule } from '$lib/haluka/splitRule';
 import { applySplitRule, readPlan, runAs, type Run } from '$lib/server/haluka/splitSchedule';
+import { nextOrder, standingOrder } from '$lib/decision/rounds';
 
 const unavailable = (what: string, e?: unknown) => {
   console.warn(`[splitSchedule] ${what} — 1.0b not deployed?`, (e as Error)?.message ?? '');
@@ -189,7 +190,9 @@ const counterRuleHandler: ActionExecutionHandler = async (params, context, { str
 
   // A counter is a new round: the version on the table changes, everyone's
   // earlier yes was to the old version, so the round starts from this one.
-  const round = Math.max(0, ...(d.vots ?? []).map((v: any) => Number(v?.order) || 0)) + 1;
+  // nextOrder: a counter round starts at 2 — order 1 is the legacy "changed"
+  // marker the card leaves out ($lib/decision/rounds).
+  const round = nextOrder(d.vots ?? []);
   await run('splitRuleDecisionCounter', { id: decisionId, rule, vots: [voteOf(String(context.userId), round, now)] });
   const deadline = new Date(now.getTime() + calcDeadlineMs(String(project.attributes?.restime ?? 'feh')));
   await restartClock(run, d.timegrama?.data?.id, { whatami: 'decision', id: decisionId }, deadline);
@@ -374,7 +377,7 @@ const calendarHandler: ActionExecutionHandler = async (params, context, { strapi
     ? {
         decisionId: String(open.id),
         rule: ruleOf(open.attributes?.newSplitRule),
-        round: Math.max(0, ...(open.attributes?.vots ?? []).map((v: any) => Number(v?.order) || 0)),
+        round: standingOrder(open.attributes?.vots ?? []),
         yes: (open.attributes?.vots ?? []).filter((v: any) => v?.what === true).map((v: any) =>
           String(v?.users_permissions_user?.data?.id ?? v?.ide ?? '')
         ),

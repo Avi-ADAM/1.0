@@ -46,6 +46,7 @@ import { rateFlushScopes } from '$lib/server/timers/flushRateChange.js';
 import { moveStock } from '$lib/shop/stock.js';
 import { readStockFlags, writeStock } from '$lib/server/shop/stockFlags.js';
 import type { ProbeRun } from '$lib/server/apiPublic/schemaProbe.js';
+import { standingConsensus, standingOrder as decisionStandingOrder, voterOf, withStandingVote } from '$lib/decision/rounds';
 
 /** Kinds whose branch notifies its own audience. */
 const INLINE_NOTICE_KINDS = new Set(['saleClaim', 'archiveObject', 'editObject', 'stipendProgram', 'stipendPledge', 'promotion', 'promoPolicy']);
@@ -446,44 +447,36 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
   const totalMembers = members.length;
   const memberIds = members.map((m: any) => String(m.id));
 
-  // 3. Build normalized vots array — strip prior vote by this user (dedup)
-  const existingVots: any[] = decisionData.attributes.vots ?? [];
-  const filteredVots = existingVots
-    .filter((v: any) => {
-      const vid = String(v.users_permissions_user?.data?.id ?? v.ide ?? '');
-      return vid !== String(userId);
-    })
-    .map((v: any) => {
-      // The voter is the relation; `ide` mirrors it. Falling back to the
-      // *current* voter's id stamped someone else's id onto old votes.
-      const voter = String(v.users_permissions_user?.data?.id ?? v.ide ?? '');
-      return {
-        what: v.what ?? true,
-        users_permissions_user: voter,
-        ide: parseInt(voter, 10),
-        zman: v.zman ?? now.toISOString(),
-        order: v.order ?? 0,
-      };
-    });
+  // 3. Normalize vots. A vote belongs to a round ($lib/decision/rounds): a
+  //    counter-proposal opens a new one, and only the standing round counts.
+  //    Earlier rounds stay as the record of who stood behind which version.
+  const existingVots: any[] = (decisionData.attributes.vots ?? []).map((v: any) => {
+    // The voter is the relation; `ide` mirrors it. Falling back to the
+    // *current* voter's id stamped someone else's id onto old votes.
+    const voter = voterOf(v);
+    return {
+      what: v.what ?? true,
+      why: v.why ?? null,
+      users_permissions_user: voter,
+      ide: parseInt(voter, 10),
+      zman: v.zman ?? now.toISOString(),
+      order: v.order ?? 0,
+    };
+  });
 
-  // 4. Append this user's YES vote
-  const newVote = {
+  // 4. This user's YES replaces their answer on the standing round.
+  const order = decisionStandingOrder(existingVots);
+  const allVots = withStandingVote(existingVots, String(userId), {
     what: true,
+    why: null,
     users_permissions_user: String(userId),
     ide: parseInt(String(userId), 10),
     zman: now.toISOString(),
-    order: 0,
-  };
-  const allVots = [...filteredVots, newVote];
+    order,
+  });
 
-  // 5. Consensus check: all project members have a YES vote in allVots
-  const yesVoterIds = new Set(
-    allVots
-      .filter((v) => v.what === true)
-      .map((v) => String(v.users_permissions_user)),
-  );
-  const allMembersVoted =
-    totalMembers > 0 && memberIds.every((mid) => yesVoterIds.has(mid));
+  // 5. Consensus: every member has a YES on the standing round.
+  const allMembersVoted = totalMembers > 0 && standingConsensus(allVots, memberIds);
 
   if (allMembersVoted) {
     // ── CONSENSUS ────────────────────────────────────────────────────────────
@@ -569,7 +562,9 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
           String(v.id),
         );
       }
-      amend = decisionToAmend(kind, da, { currentValueIds, newPicId: newpicid ?? null });
+      // The logo on the table is the Decision's own — a counter-proposal may have
+      // replaced the one the card was opened with.
+      amend = decisionToAmend(kind, da, { currentValueIds, newPicId: da.newpic?.data?.id ?? newpicid ?? null });
       const write = amend ? amendToStrapiWrite(String(projectId), amend, now.toISOString()) : null;
       if (write) await strapi.execute(write.qid, write.vars, context.jwt, context.fetch);
     }
@@ -636,11 +631,11 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
       users_permissions_user: { data: { id: String(userId) } },
       ide: parseInt(String(userId), 10),
       zman: now.toISOString(),
-      order: 0,
+      order,
     };
 
     return {
-      data: { id: decisionId, newVote: strapiVote, consensus: false, kind },
+      data: { id: decisionId, newVote: strapiVote, consensus: false, kind, order },
       updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['decisions'] } },
     };
   }

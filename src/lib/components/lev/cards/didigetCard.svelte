@@ -29,8 +29,6 @@
    * @property {number} [activeOrder]
    * @property {(payload: { x: any }) => void} [onHover]
    * @property {(payload: { alr: any, y: string }) => void} [onAgree]
-   * @property {(payload: { alr: any, y: string }) => void} [onDecline]
-   * @property {(payload: { alr: any, y: string }) => void} [onNego]
    * @property {() => void} [onTochat]
    * @property {(payload: { id: any }) => void} [onProj]
    */
@@ -56,8 +54,6 @@
 
     onHover,
     onAgree,
-    onDecline,
-    onNego,
     onTochat,
     onProj
   } = $props();
@@ -71,15 +67,6 @@
     already = true;
     onAgree?.({ alr: alr, y: 'a' });
     console.log('onAgree callback called');
-  }
-
-  function decline(alr) {
-    already = true;
-    onDecline?.({ alr: alr, y: 'd' });
-  }
-
-  function nego(alr) {
-    onNego?.({ alr: alr, y: 'n' });
   }
 
   function tochat() {

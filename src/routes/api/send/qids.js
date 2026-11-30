@@ -8,6 +8,7 @@ import { shippingQids } from './qidsShipping.js';
 import { eventsQids } from './qidsEvents.js';
 import { growthQids } from './qidsGrowth.js';
 import { splitScheduleQids } from './qidsSplitSchedule.js';
+import { decisionRoundQids } from './qidsDecisionRounds.js';
 
 /**
  * "Not archived by a rikma decision" (PLAN_OBJECT_ARCHIVAL).
@@ -3660,6 +3661,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           vots {
             id
             what
+            why
             ide
             zman
             order
@@ -18986,7 +18988,8 @@ ${PROMO_DECISION_FIELDS}
   ...shippingQids,
   ...eventsQids,
   ...growthQids,
-  ...splitScheduleQids
+  ...splitScheduleQids,
+  ...decisionRoundQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for
