@@ -7,6 +7,7 @@ import { getMemberMissionsTool } from '../tools/getMemberMissionsTool';
 import { createTaskTool } from '../tools/createTaskTool';
 import { SITE_CONTEXT } from '../../lib/bot/context.js';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 /**
  * Task agent — creates tasks (Acts) in a project, optionally assigned to a
@@ -50,6 +51,8 @@ Rules:
 `;
 
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: 'TaskAgent',
     name: 'TaskAgent',
     instructions: instructions + agentLanguageDirective(language) + workingMemoryInstructions(language),

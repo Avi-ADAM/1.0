@@ -23,6 +23,7 @@ import { botRikmaContextTool, botPlaybookTool } from '../tools/botRikmaTools';
 import { planProjectWorkTool, scanProjectDirectionsTool } from '../tools/planningTools';
 import { SITE_CONTEXT } from '../../lib/bot/context.js';
 import { createModelChain } from '../lib/createModel';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 export const createEnhancedBotAgent = (
   apiKey: string,
@@ -30,6 +31,8 @@ export const createEnhancedBotAgent = (
   userId: string
 ) => {
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: '1lev1-enhanced-assistant',
     name: '1lev1-enhanced-assistant',
     instructions: `

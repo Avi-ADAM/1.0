@@ -13,6 +13,7 @@ import { timerActionTool } from '../tools/timerActionTool';
 import { findUserProjectsTool } from '../tools/findUserProjectsTool';
 import { getChatHistoryTool } from '../tools/getChatHistoryTool';
 import { getWorkedHoursTool } from '../tools/timerAnalytics';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 function buildSystemPrompt(language: string, userId: string) {
   if (language === 'he') {
@@ -142,6 +143,8 @@ export function createTimerAgent(
   userId: string
 ) {
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: 'AdvancedTimerAgent',
     name: 'AdvancedTimerAgent',
     instructions: buildSystemPrompt(language, userId) + agentLanguageDirective(language) + workingMemoryInstructions(language),

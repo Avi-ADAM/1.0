@@ -6,6 +6,7 @@ import { findUserProjectsTool } from '../tools/findUserProjectsTool';
 import { getSitePagesTool } from '../tools/siteNavigationTool';
 import { getChatHistoryTool } from '../tools/getChatHistoryTool';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 export function createNavigationAgent(
   apiKey: string,
@@ -184,6 +185,8 @@ Your tools:
 `;
 
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: 'NavigationAgent',
     name: 'NavigationAgent',
     instructions: systemPrompt + agentLanguageDirective(language) + workingMemoryInstructions(language),

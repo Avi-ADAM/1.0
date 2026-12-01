@@ -14,9 +14,10 @@
  *
  * Fails open: a detector error, timeout or missing model lets the message through.
  *
- * Scope: this screens what the *user* typed. It does not screen tool results
- * (text other members wrote — forum posts, playbooks, leads), which is the
- * indirect-injection path; that needs a step-level processor of its own.
+ * Two entry points share it: `screenUserMessage` (what the user typed, run by
+ * the chat route) and the tool-result guard on the chat agents
+ * (src/mastra/lib/toolResultGuard.ts), which screens text other members wrote
+ * — forum posts, playbooks, leads — on its way into the model.
  */
 import { PromptInjectionDetector } from '@mastra/core/processors';
 import type { MastraModelConfig } from '@mastra/core/llm';
@@ -50,45 +51,74 @@ export type DetectFn = (text: string) => Promise<{
   categories?: { type: string; score: number }[] | null;
 } | null>;
 
-/** The real detector, on the given model. Strategy is always `warn` so it never throws; blocking is decided here. */
-export function mastraDetector(model: MastraModelConfig, threshold = 0.8): DetectFn {
+/**
+ * The real detector, falling through `models` in order. Strategy is always
+ * `warn` so it never throws; blocking is decided here.
+ *
+ * A model error (quota, 503) does not throw either: Mastra reports it as a
+ * result with `categories: null`. That is not an answer, so the next model is
+ * tried — with one model, a spent quota would silently let everything through.
+ */
+export function mastraDetector(models: MastraModelConfig | MastraModelConfig[], threshold = 0.8): DetectFn {
+  const list = Array.isArray(models) ? models : [models];
   return async (text) => {
-    let seen: Awaited<ReturnType<DetectFn>> = null;
-    const detector = new PromptInjectionDetector({
-      model,
-      threshold,
-      strategy: 'warn',
-      lastMessageOnly: true,
-      onDetection: (e) => {
-        seen = {
-          flagged: e.flagged,
-          reason: e.detectionResult.reason,
-          categories: e.detectionResult.categories
-        };
-      }
-    });
-    await detector.processInput({
-      messages: [
-        {
-          id: 'prompt-guard',
-          role: 'user',
-          createdAt: new Date(),
-          content: { format: 2, parts: [{ type: 'text', text }] }
-        } as any
-      ],
-      abort: ((reason?: string) => {
-        throw new Error(reason || 'aborted');
-      }) as (reason?: string) => never
-    });
-    return seen;
+    for (const model of list) {
+      let seen: Awaited<ReturnType<DetectFn>> = null;
+      const detector = new PromptInjectionDetector({
+        model,
+        threshold,
+        strategy: 'warn',
+        lastMessageOnly: true,
+        onDetection: (e) => {
+          seen = {
+            flagged: e.flagged,
+            reason: e.detectionResult.reason,
+            categories: e.detectionResult.categories
+          };
+        }
+      });
+      await detector.processInput({
+        messages: [
+          {
+            id: 'prompt-guard',
+            role: 'user',
+            createdAt: new Date(),
+            content: { format: 2, parts: [{ type: 'text', text }] }
+          } as any
+        ],
+        abort: ((reason?: string) => {
+          throw new Error(reason || 'aborted');
+        }) as (reason?: string) => never
+      });
+      if (isAnswer(seen)) return seen;
+    }
+    return null;
   };
 }
 
-export async function screenUserMessage(
+/** A detector result that came from a model, not a swallowed model error. */
+export function isAnswer(r: Awaited<ReturnType<DetectFn>>): r is NonNullable<Awaited<ReturnType<DetectFn>>> {
+  return !!r && Array.isArray(r.categories);
+}
+
+export function screenUserMessage(
   text: unknown,
   mode: PromptGuardMode,
   detect: DetectFn | null,
   meta: { userId?: string | null; path?: string } = {}
+): Promise<PromptGuardVerdict> {
+  return screenText(text, mode, detect, { ...meta, source: 'user' });
+}
+
+/**
+ * The screen itself, for any text: the user's message (`source: 'user'`) or
+ * member-written text inside a tool result (`source: 'tool:<name>'`).
+ */
+export async function screenText(
+  text: unknown,
+  mode: PromptGuardMode,
+  detect: DetectFn | null,
+  meta: { userId?: string | null; path?: string; source?: string } = {}
 ): Promise<PromptGuardVerdict> {
   if (mode === 'off' || !detect) return PASS;
   if (typeof text !== 'string' || !text.trim()) return PASS;
@@ -106,7 +136,7 @@ export async function screenUserMessage(
   if (!result?.flagged) return PASS;
 
   console.warn(
-    `[promptGuard] flagged mode=${mode} user=${meta.userId || 'anonymous'} path=${meta.path || ''}`,
+    `[promptGuard] flagged source=${meta.source || 'user'} mode=${mode} user=${meta.userId || 'anonymous'} path=${meta.path || ''}`,
     JSON.stringify({ reason: result.reason, categories: result.categories })
   );
   return {

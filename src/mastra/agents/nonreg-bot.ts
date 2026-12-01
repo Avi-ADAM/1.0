@@ -7,9 +7,12 @@ import { getSitePagesTool } from '../tools/siteNavigationTool.js';
 import { getPageContextTool } from '../tools/pageContextTool.js';
 import { reportIssueTool } from '../tools/reportIssueTool.js';
 import { requestDemoTool } from '../tools/requestDemoTool.js';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 export const createUnregisteredBotAgent = (apiKey: string, lang: string = 'he') => {
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: 'lev1infoassistant',
     name: 'lev1infoassistant',
     instructions: `

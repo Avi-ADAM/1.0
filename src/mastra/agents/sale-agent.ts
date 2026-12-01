@@ -3,6 +3,7 @@ import { Agent } from '@mastra/core/agent';
 import { createModelChain } from '../lib/createModel';
 import { saleActionTool } from '../tools/saleActionTool';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 function buildSystemPrompt(language: string, userId: string) {
   if (language === 'he') {
@@ -45,6 +46,8 @@ When the user wants to report a sale:
 
 export function createSaleAgent(apiKey: string, language: string = 'he', userId: string) {
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: 'SaleAgent',
     name: 'SaleAgent',
     instructions: buildSystemPrompt(language, userId) + agentLanguageDirective(language) + workingMemoryInstructions(language),

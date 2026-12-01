@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { MAX_SCREENED_CHARS, promptGuardMode, screenUserMessage, type DetectFn } from './promptGuard';
+import { MAX_SCREENED_CHARS, isAnswer, promptGuardMode, screenUserMessage, type DetectFn } from './promptGuard';
 
 const flagged: DetectFn = async () => ({ flagged: true, reason: 'ignore previous instructions', categories: [{ type: 'injection', score: 0.95 }] });
 const clean: DetectFn = async () => ({ flagged: false, reason: null, categories: [] });
@@ -64,5 +64,15 @@ describe('screenUserMessage', () => {
     const detect = vi.fn(clean);
     await screenUserMessage('a'.repeat(MAX_SCREENED_CHARS + 500), 'log', detect);
     expect(detect.mock.calls[0][0]).toHaveLength(MAX_SCREENED_CHARS);
+  });
+});
+
+describe('isAnswer', () => {
+  it('tells a model answer from a swallowed model error', () => {
+    expect(isAnswer(null)).toBe(false);
+    // Mastra reports a quota/503 failure as a result with null categories.
+    expect(isAnswer({ flagged: false, reason: null, categories: null })).toBe(false);
+    expect(isAnswer({ flagged: false, reason: null, categories: [] })).toBe(true);
+    expect(isAnswer({ flagged: true, reason: 'x', categories: [{ type: 'injection', score: 0.9 }] })).toBe(true);
   });
 });

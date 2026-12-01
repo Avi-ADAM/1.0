@@ -11,7 +11,7 @@ import {
   DEFAULT_AGENT_MAX_STEPS,
   getAgentReply
 } from '../lib/agent-response';
-import { setMcpContext, clearMcpContext } from '../../lib/server/mcpContext.js';
+import { setMcpContext, clearMcpContext, getMcpContext } from '../../lib/server/mcpContext.js';
 import { buildChatMemoryScope } from '../lib/chatMemory';
 import {
   extractProjectId,
@@ -322,7 +322,9 @@ const routeToAgent = createStep({
       lang: language,
       fullHistory: history,
       currentMessage: message,
-      intent
+      intent,
+      // The route's PROMPT_GUARD mode, read by the agents' tool-result guard.
+      promptGuard: getMcpContext()?.promptGuard
     });
 
     let agent: any;

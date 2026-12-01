@@ -62,6 +62,13 @@ export interface McpContext {
   currentPath?: string;
   /** Optional: user language (he/en/ar/ru) */
   lang?: string;
+  /**
+   * Prompt-injection screen for this request (`PROMPT_GUARD`), set by the chat
+   * route only. Read by the tool-result guard on the chat agents
+   * (src/mastra/lib/toolResultGuard.ts); absent ⇒ off, so MCP/API-key traffic
+   * is never screened here.
+   */
+  promptGuard?: 'off' | 'log' | 'block';
 }
 
 import { AsyncLocalStorage } from 'node:async_hooks';

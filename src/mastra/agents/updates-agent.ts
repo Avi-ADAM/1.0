@@ -5,6 +5,7 @@ import { getMyUpdatesTool } from '../tools/myUpdatesTool';
 import { findUserProjectsTool } from '../tools/findUserProjectsTool';
 import { SITE_CONTEXT } from '../../lib/bot/context.js';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 /**
  * Updates agent — "what's new today", "what is waiting for me", "what is
@@ -51,6 +52,8 @@ Rules:
 `;
 
   return new Agent({
+    // Screens member-written text in tool results (PROMPT_GUARD).
+    outputProcessors: [toolResultGuard(apiKey)],
     id: 'UpdatesAgent',
     name: 'UpdatesAgent',
     instructions: instructions + agentLanguageDirective(language) + workingMemoryInstructions(language),

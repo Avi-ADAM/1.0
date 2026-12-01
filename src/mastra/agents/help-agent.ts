@@ -11,6 +11,7 @@ import { createProjectTool } from '../tools/createProjectTool';
 import { reportIssueTool } from '../tools/reportIssueTool';
 import { SITE_CONTEXT } from '../../lib/bot/context.js';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
+import { toolResultGuard } from '../lib/toolResultGuard';
 
 export function createGeneralHelpAgent(apiKey: string, language: string = 'he') {
   const model = createModelChain(apiKey);
@@ -98,6 +99,8 @@ Always be helpful and friendly, and provide comprehensive answers based on the a
 `;
 
 	return new Agent({
+		// Screens member-written text in tool results (PROMPT_GUARD).
+		outputProcessors: [toolResultGuard(apiKey)],
 		id: 'GeneralHelpAgent',
 		name: 'GeneralHelpAgent',
 		instructions: systemPrompt + agentLanguageDirective(language) + workingMemoryInstructions(language),

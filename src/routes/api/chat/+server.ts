@@ -7,8 +7,8 @@ import { t } from '$lib/translations';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { setMcpContext, clearMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
-import { promptGuardMode, screenUserMessage, mastraDetector } from '$lib/server/ai/promptGuard';
-import { createModelChain } from '../../../mastra/lib/createModel';
+import { promptGuardMode, screenUserMessage } from '$lib/server/ai/promptGuard';
+import { guardDetector } from '../../../mastra/lib/toolResultGuard';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': 'https://www.1lev1.com',
@@ -70,12 +70,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
   // default off). Fails open — see $lib/server/ai/promptGuard.ts.
   const guardMode = promptGuardMode(env.PROMPT_GUARD);
   if (guardMode !== 'off') {
-    let detect = null;
-    try {
-      detect = mastraDetector(createModelChain(env.GEMINI_API_KEY)[0].model as any);
-    } catch {
-      /* no model configured — the screen is skipped */
-    }
+    // Lite models first, falling through the chain on quota/503; null = no provider.
+    const detect = guardDetector(env.GEMINI_API_KEY);
     const screening = screenUserMessage(lastUserMessage.content, guardMode, detect, {
       userId: userId ? String(userId) : null,
       path: currentPath
@@ -104,6 +100,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
         isInternalBot: false,
         currentPath,
         lang,
+        promptGuard: guardMode,
       });
       const nonregAgent = createUnregisteredBotAgent(env.GEMINI_API_KEY, lang);
 
@@ -176,6 +173,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
       isInternalBot: true, // JWT-authenticated session
       currentPath,
       lang,
+      promptGuard: guardMode,
     });
 
     console.log('🚀 Executing Mastra workflow for rich chat');
