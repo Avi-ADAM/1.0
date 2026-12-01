@@ -27,6 +27,7 @@
   "startTimerCommand": "Iniciar temporizador para la misión \"{{missionName}}\" (ID: {{missionId}})",
   "stopTimerCommand": "Detener temporizador de la misión \"{{missionName}}\" (ID: {{missionId}})",
   "noMessageReceived": "No se recibió ningún mensaje. Inténtalo de nuevo.",
+  "promptGuardBlocked": "No puedo procesar este mensaje tal como está escrito. ¿Puedes reformularlo e intentarlo de nuevo?",
   "responseProcessingError": "Error al procesar la respuesta",
   "timerActionSuccess": "Acción de temporizador ejecutada correctamente: {{message}}",
   "timerActionError": "Error en la acción del temporizador: {{error}}",

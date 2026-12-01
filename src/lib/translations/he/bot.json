@@ -26,6 +26,7 @@
   "startTimerCommand": "הפעלת טיימר עבור המשימה \"{{missionName}}\" (מזהה: {{missionId}})",
   "stopTimerCommand": "עצירת טיימר עבור המשימה \"{{missionName}}\" (מזהה: {{missionId}})",
   "noMessageReceived": "לא התקבלה הודעה. יש לנסות שנית.",
+  "promptGuardBlocked": "לא אוכל לעבד את ההודעה הזו כפי שנכתבה. אפשר לנסח אותה מחדש ולנסות שוב?",
   "responseProcessingError": "שגיאה בעיבוד התשובה",
   "timerActionSuccess": "פעולת הטיימר בוצעה בהצלחה: {{message}}",
   "timerActionError": "שגיאה בפעולת הטיימר: {{error}}",

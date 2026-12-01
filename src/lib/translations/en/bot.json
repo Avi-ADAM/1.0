@@ -26,6 +26,7 @@
   "startTimerCommand": "Start timer for mission \"{{missionName}}\" (ID: {{missionId}})",
   "stopTimerCommand": "Stop timer for mission \"{{missionName}}\" (ID: {{missionId}})",
   "noMessageReceived": "No message received. Please try again.",
+  "promptGuardBlocked": "I can't process this message as written. Could you rephrase it and try again?",
   "responseProcessingError": "Error processing the response",
   "timerActionSuccess": "Timer action executed successfully: {{message}}",
   "timerActionError": "Error in timer action: {{error}}",

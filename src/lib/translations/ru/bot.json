@@ -26,6 +26,7 @@
   "startTimerCommand": "Запуск таймера для задачи \"{{missionName}}\" (ID: {{missionId}})",
   "stopTimerCommand": "Остановка таймера для задачи \"{{missionName}}\" (ID: {{missionId}})",
   "noMessageReceived": "Сообщение не получено. Попробуйте снова.",
+  "promptGuardBlocked": "Я не могу обработать это сообщение в таком виде. Попробуйте сформулировать его иначе.",
   "responseProcessingError": "Ошибка обработки ответа",
   "timerActionSuccess": "Действие с таймером выполнено успешно: {{message}}",
   "timerActionError": "Ошибка действия с таймером: {{error}}",

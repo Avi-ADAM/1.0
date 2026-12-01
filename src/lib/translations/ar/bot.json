@@ -26,6 +26,7 @@
   "startTimerCommand": "بدء المؤقت للمهمة \"{{missionName}}\" (المعرف: {{missionId}})",
   "stopTimerCommand": "إيقاف المؤقت للمهمة \"{{missionName}}\" (المعرف: {{missionId}})",
   "noMessageReceived": "لم يتم استلام أي رسالة. يرجى المحاولة مرة أخرى.",
+  "promptGuardBlocked": "لا يمكنني معالجة هذه الرسالة كما كُتبت. هل يمكنك إعادة صياغتها والمحاولة مرة أخرى؟",
   "responseProcessingError": "خطأ في معالجة الاستجابة",
   "timerActionSuccess": "تم تنفيذ إجراء المؤقت بنجاح: {{message}}",
   "timerActionError": "خطأ في إجراء المؤقت: {{error}}",

@@ -50,7 +50,7 @@ export const CvWorkflowOutputSchema = z.object({
   newItems: MatchGroupSchema,
   tasks: z.array(z.string()),
   proposed_sps: z.array(ProposedSpSchema),
-  sourceLang: z.enum(['he', 'en', 'mixed', 'other']).optional(),
+  sourceLang: z.enum(['he', 'en', 'ar', 'mixed', 'other']).optional(),
 });
 
 export type CvWorkflowOutput = z.infer<typeof CvWorkflowOutputSchema>;

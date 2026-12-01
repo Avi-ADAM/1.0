@@ -7,6 +7,8 @@ import { t } from '$lib/translations';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { setMcpContext, clearMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
+import { promptGuardMode, screenUserMessage, mastraDetector } from '$lib/server/ai/promptGuard';
+import { createModelChain } from '../../../mastra/lib/createModel';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': 'https://www.1lev1.com',
@@ -64,8 +66,35 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
     }, { headers: corsHeaders });
   }
 
+  // Prompt-injection screen on the newest user message (PROMPT_GUARD=off|log|block,
+  // default off). Fails open — see $lib/server/ai/promptGuard.ts.
+  const guardMode = promptGuardMode(env.PROMPT_GUARD);
+  if (guardMode !== 'off') {
+    let detect = null;
+    try {
+      detect = mastraDetector(createModelChain(env.GEMINI_API_KEY)[0].model as any);
+    } catch {
+      /* no model configured — the screen is skipped */
+    }
+    const screening = screenUserMessage(lastUserMessage.content, guardMode, detect, {
+      userId: userId ? String(userId) : null,
+      path: currentPath
+    });
+    // `log` only records, so the reader does not wait ~2.5s for the detector;
+    // `block` has to know before the agents run.
+    const verdict = guardMode === 'block' ? await screening : { block: false };
+    if (verdict.block) {
+      return json({
+        content: t.get('bot.promptGuardBlocked'),
+        reply: t.get('bot.promptGuardBlocked'),
+        components: [],
+        agentType: 'promptGuard'
+      }, { headers: corsHeaders });
+    }
+  }
+
   try {
-    
+
     if (!userId) {
       // ── Unregistered user → direct agent ──
       console.log('🔓 Unregistered user detected, using nonreg-bot');

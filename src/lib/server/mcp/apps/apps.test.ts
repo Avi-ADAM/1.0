@@ -1,13 +1,16 @@
 /**
  * MCP Apps (SEP-1865): the timer view is offered, linked from its tools, and
  * reaches the client the way a host reads it — over the real protocol, through
- * an SDK client on an in-memory transport.
+ * an SDK client speaking Streamable HTTP to `startHTTP`, the same entry point
+ * /api/mcp uses. Run twice: once as a 2025-era client (opens with `initialize`,
+ * which is what the claude.ai connector and Claude Code still send) and once as
+ * a 2026-07-28 client.
  */
 import { describe, expect, it } from 'vitest';
 import { MCPServer } from '@mastra/mcp';
 import { createTool } from '@mastra/core/tools';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { toReqRes, toFetchResponse } from 'fetch-to-node';
 import { z } from 'zod';
 
 import { MCP_APP_URIS, TIMER_APP_URI, mcpAppResources, mcpUiMeta } from './index';
@@ -80,7 +83,26 @@ describe('manifest ↔ views', () => {
   });
 });
 
-describe('over the MCP protocol', () => {
+const ENDPOINT = 'http://localhost/api/mcp';
+
+/** Answers a fetch the way /api/mcp does: Request → node req/res → startHTTP → Response. */
+function serverFetch(server: MCPServer): typeof fetch {
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const request = new Request(input, init);
+    const { req, res } = toReqRes(request);
+    await server.startHTTP({ url: new URL(request.url), httpPath: '/api/mcp', req: req as any, res: res as any });
+    const out = await toFetchResponse(res);
+    if (out.headers.get('content-type')?.includes('text/event-stream')) return out;
+    return new Response(await out.arrayBuffer(), { status: out.status, headers: out.headers });
+  }) as typeof fetch;
+}
+
+const ERAS = [
+  ['2025 client (initialize)', undefined],
+  ['2026-07-28 client', { mode: { pin: '2026-07-28' } }]
+] as const;
+
+describe.each(ERAS)('over the MCP protocol — %s', (_era, versionNegotiation) => {
   async function connect() {
     const inner = createTool({
       id: 'getActiveTimers',
@@ -96,13 +118,17 @@ describe('over the MCP protocol', () => {
       id: 'apps-test',
       name: 'apps-test',
       version: '0.0.0',
+      // As in /api/mcp: without it a 2025-era client is refused.
+      legacy: 'stateless',
       tools: { getActiveTimersTool: wrapped },
       appResources: mcpAppResources('he')
     });
-    const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-    await server.getServer().connect(serverSide);
-    const client = new Client({ name: 'host', version: '0.0.0' });
-    await client.connect(clientSide);
+    const transport = new StreamableHTTPClientTransport(new URL(ENDPOINT), { fetch: serverFetch(server) });
+    const client = new Client(
+      { name: 'host', version: '0.0.0' },
+      versionNegotiation ? { versionNegotiation: versionNegotiation as any } : {}
+    );
+    await client.connect(transport);
     return client;
   }
 
@@ -133,6 +159,14 @@ describe('over the MCP protocol', () => {
     const client = await connect();
     const res: any = await client.callTool({ name: 'getActiveTimersTool', arguments: {} });
     expect(JSON.parse(res.content[0].text)).toMatchObject({ success: true, timers: [] });
+  });
+});
+
+describe('a 2025 client without legacy mode', () => {
+  it('is refused — which is why /api/mcp sets legacy: stateless', async () => {
+    const server = new MCPServer({ id: 'strict', name: 'strict', version: '0.0.0', tools: {} });
+    const transport = new StreamableHTTPClientTransport(new URL(ENDPOINT), { fetch: serverFetch(server) });
+    await expect(new Client({ name: 'host', version: '0.0.0' }).connect(transport)).rejects.toThrow();
   });
 });
 

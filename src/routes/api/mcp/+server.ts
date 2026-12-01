@@ -374,6 +374,12 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
                     : lazy
                         ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), publicSignup: assistantMcpEnabled(), lazySignIn: true })
                         : mcpInstructions({ rikmaImport: false, publicSignup: assistantMcpEnabled() }),
+            // Clients still on the 2025 protocol (they open with `initialize`:
+            // the claude.ai connector, Claude Desktop, Claude Code, Cursor…) are
+            // most of our traffic. @mastra/mcp 2.x rejects them unless told to
+            // answer each request statelessly — which is all this endpoint ever
+            // did: a fresh server per request, no session kept.
+            legacy: 'stateless',
             agents: agentsToExpose,
             workflows: workflowsToExpose,
             tools: toolsToExpose,
@@ -399,15 +405,13 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     // 4. Start HTTP Transport (serverless mode since this is an Edge/SvelteKit +server function context)
     try {
         console.log(`[MCP] Starting HTTP transport for ${request.method} ${url.pathname}`);
+        // 2.x has no `serverless` switch: every request is self-contained.
         await mcpServer.startHTTP({
             url,
             // Our path matches this endpoint exactly
             httpPath: `/api/mcp`,
             req: nodeReq as any,
-            res: nodeRes as any,
-            options: {
-                serverless: true 
-            }
+            res: nodeRes as any
         });
     } catch (e: any) {
         console.error("[MCP] MCPServer startHTTP Error:", e);
@@ -433,8 +437,26 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     // passed through untouched. In serverless mode MCP answers with plain JSON.
     // toFetchResponse resolves to the Response — it is a promise, not the object.
     const fetchRes = await toFetchResponse(nodeRes);
-    if (fetchRes.headers.get('content-type')?.includes('text/event-stream')) {
-        return fetchRes;
+    if (fetchRes.headers.get('content-type')?.includes('text/event-stream') && fetchRes.body) {
+        // @mastra/mcp 2.x answers every POST as SSE (1.x's serverless mode
+        // answered JSON), so this is now the common path, not the rare one. The
+        // stream is relayed rather than handed over: the runtime then closes and
+        // cancels only OUR stream, and the source stays open until fetch-to-node
+        // closes it itself — the late close above never meets a closed stream.
+        const source = fetchRes.body.getReader();
+        const relay = new ReadableStream<Uint8Array>({
+            async pull(controller) {
+                const { done, value } = await source.read();
+                if (done) controller.close();
+                else controller.enqueue(value);
+            }
+            // No cancel(): a client that disconnects must not cancel the source.
+        });
+        return new Response(relay, {
+            status: fetchRes.status,
+            statusText: fetchRes.statusText,
+            headers: fetchRes.headers
+        });
     }
     const body = await fetchRes.arrayBuffer();
     return new Response(body, {
