@@ -73,7 +73,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const decAttrs = combined?.data?.decision?.data?.attributes;
   const projAttrs = combined?.data?.project?.data?.attributes;
 
-  if (!decAttrs) throw new Error(`Decision ${decisionId} not found`);
+  // The project rides along so a miss in the logs says which card asked.
+  if (!decAttrs) throw new Error(`Decision ${decisionId} not found (project ${projectId})`);
 
   const kind: string = decAttrs.kind ?? 'unknown';
   const fieldLabel = KIND_LABELS[kind] ?? { he: kind, en: kind };

@@ -139,10 +139,12 @@
     } else if (askId && projectId) {
       // Fetch current vs. proposed values for all other decision kinds
       try {
+        // Display details only: the card already renders without them, so a
+        // miss stays in the console instead of popping an error at the member.
         const result = await executeAction('getDecisionDetails', {
           decisionId: String(askId),
           projectId: String(projectId),
-        });
+        }, { showErrorToast: false });
         if (result.success && result.data) {
           const { fieldLabel, currentValue, newValue } = result.data;
           if (fieldLabel) {
@@ -382,7 +384,7 @@
       const result = await executeAction('getDecisionDetails', {
         decisionId: String(askId),
         projectId: String(projectId),
-      });
+      }, { showErrorToast: false });
       if (result.success && result.data) {
         decisionCurrentValue = result.data.currentValue ?? '';
         decisionNewValue = result.data.newValue ?? '';
