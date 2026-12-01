@@ -23,13 +23,22 @@ export const load = async ({ url, cookies }) => {
   const key = url.searchParams.get('key');
   if (key !== null) {
     if (keyOpensPass(key)) {
+      // The page is served from www, but the browser's /api calls go to the
+      // api subdomain (installApiBasePatch), so a host-only cookie would never
+      // reach /api/vision-preview or /api/exhibit/draft — scope it to the site,
+      // as the jwt cookie is. Off 1lev1.com (a preview) it stays host-only.
+      const host = url.hostname;
+      const onOwnDomain = host === '1lev1.com' || host.endsWith('.1lev1.com');
       cookies.set(EXHIBIT_COOKIE, /** @type {string} */ (expectedPass()), {
         path: '/',
+        domain: onOwnDomain ? '.1lev1.com' : undefined,
         httpOnly: true,
         sameSite: 'strict',
         secure: url.protocol === 'https:',
         maxAge: PASS_DAYS * 24 * 60 * 60
       });
+    } else {
+      console.warn(`[exhibit] ?key= did not open the pass (${expectedPass() ? 'key mismatch' : 'EXHIBIT_KEY not set or shorter than 12'})`);
     }
     const clean = new URL(url);
     clean.searchParams.delete('key');
