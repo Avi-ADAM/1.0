@@ -3,6 +3,7 @@ import { Mastra } from '@mastra/core/mastra';
 import { PinoLogger } from '@mastra/loggers';
 import { Agent } from '@mastra/core/agent';
 import { mastraStorage } from './lib/storage';
+import { buildObservability, setTracingMastra } from './lib/observability';
 import { chatWorkflow } from './workflows/chat-workflow';
 import { analyzeCvWorkflow } from './workflows/analyze-cv';
 import { createUnregisteredBotAgent } from './agents/nonreg-bot';
@@ -21,7 +22,11 @@ const REGISTRY_LANG = 'he';
 
 // The store lives in ./lib/storage so chat Memory (agents) and the Mastra
 // instance share one pool — see docs/done/PLAN_MASTRA_STORAGE.md.
+// Tracing to Axiom — MASTRA_TRACING=off|meta|full, see ./lib/observability.ts.
+const observability = buildObservability();
+
 export const mastra = new Mastra({
+  ...(observability ? { observability } : {}),
   workflows: { chatWorkflow, 'analyze-cv': analyzeCvWorkflow },
   agents: {
     IntentAgent: createIntentAgent(REGISTRY_API_KEY, REGISTRY_LANG),
@@ -35,3 +40,5 @@ export const mastra = new Mastra({
     level: 'info'
   })
 });
+
+setTracingMastra(mastra, !!observability);

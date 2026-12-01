@@ -9,6 +9,7 @@ import { setMcpContext, clearMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
 import { promptGuardMode, screenUserMessage } from '$lib/server/ai/promptGuard';
 import { guardDetector } from '../../../mastra/lib/toolResultGuard';
+import { traced } from '../../../mastra/lib/observability';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': 'https://www.1lev1.com',
@@ -102,7 +103,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
         lang,
         promptGuard: guardMode,
       });
-      const nonregAgent = createUnregisteredBotAgent(env.GEMINI_API_KEY, lang);
+      const nonregAgent = traced(createUnregisteredBotAgent(env.GEMINI_API_KEY, lang));
 
       const agentMessages = [];
       // Include recent history for context (last 10 messages)

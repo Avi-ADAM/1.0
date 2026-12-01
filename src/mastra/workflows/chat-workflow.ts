@@ -12,6 +12,7 @@ import {
   getAgentReply
 } from '../lib/agent-response';
 import { setMcpContext, clearMcpContext, getMcpContext } from '../../lib/server/mcpContext.js';
+import { traced } from '../lib/observability';
 import { buildChatMemoryScope } from '../lib/chatMemory';
 import {
   extractProjectId,
@@ -187,7 +188,7 @@ const analyzeIntent = createStep({
     });
 
     let result: any;
-    result = await intentAgent.generate(contextMessages as any);
+    result = await traced(intentAgent).generate(contextMessages as any);
 
     let intent: IntentResult;
     try {
@@ -457,7 +458,7 @@ const routeToAgent = createStep({
 
     console.log('📤 Routing input intent details:', JSON.stringify(intent.details, null, 2));
 
-    const result = await agent.generate(messages, {
+    const result = await traced(agent).generate(messages, {
       fetchInstance: fetchInstance,
       userId: userId,
       intent: intent,
