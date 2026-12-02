@@ -36,6 +36,8 @@
   const THINK_MS = 1700;
   const MIN_TEXT = 3;
   let alive = true;
+  /** Each own-idea request; a late answer to an older one is dropped. */
+  let asked = 0;
   onDestroy(() => (alive = false));
 
   const wait = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms));
@@ -55,12 +57,18 @@
     if (words.length < MIN_TEXT) return;
     phase = 'thinking';
     const round = sandbox.round;
+    const ask = ++asked;
+    // The full draft may land after the quick one is already on screen: it
+    // replaces it only while the visitor is still looking at this idea.
+    const onUpgrade = (/** @type {import('$lib/vision/preview').VisionPreview} */ full) => {
+      if (alive && ask === asked && round === sandbox.round && phase === 'sprout' && !nearestOnly) sandbox.chooseCustomDraft(words, full);
+    };
     const [draft] = await Promise.all([
-      aiPass && words.length >= 8 ? draftIdea(words, $locale) : Promise.resolve(null),
+      aiPass && words.length >= 8 ? draftIdea(words, $locale, { onUpgrade }) : Promise.resolve(null),
       wait(THINK_MS)
     ]);
     // The visitor may have gone home while the assistant was thinking.
-    if (!alive || round !== sandbox.round) return;
+    if (!alive || ask !== asked || round !== sandbox.round) return;
     if (draft) sandbox.chooseCustomDraft(words, draft);
     else sandbox.chooseCustomLocal(words);
     nearestOnly = !draft;

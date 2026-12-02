@@ -30,9 +30,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { generateSeedPlan } from '$lib/server/planning/seedPlan.js';
-import { boardsToVisionPreview, isEmptyPreview } from '$lib/vision/preview';
+import { boardsToVisionPreview, isEmptyPreview, type VisionPreview } from '$lib/vision/preview';
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
 import { EXHIBIT_COOKIE, isExhibitPass } from '$lib/server/exhibit/pass';
+import type { createModelChain as CreateModelChain } from '../../../mastra/lib/createModel';
 
 // Not exported: a +server module may export only its handlers.
 const MIN_TEXT = 60;
@@ -114,19 +115,95 @@ export const POST: RequestHandler = async ({ request, getClientAddress, cookies 
     import('../../../mastra/lib/createModel')
   ]);
 
-  const seed = await generateSeedPlan(text, async (system, user) => {
-    const agent = new Agent({
-      id: 'VisionPreviewPlanner',
-      name: 'VisionPreviewPlanner',
-      instructions: `${system}\n\n${PREVIEW_RULE}${isExhibit ? `\n\n${EXHIBIT_RULE}` : ''}`,
-      model: createModelChain()
-    });
-    const result = await agent.generate([{ role: 'user', content: user }]);
-    return result.text ?? '';
-  }, { minLength: isExhibit ? EXHIBIT_MIN_TEXT : MIN_TEXT });
+  const draft = async (chain: ReturnType<typeof createModelChain>): Promise<VisionPreview> => {
+    const seed = await generateSeedPlan(text, async (system, user) => {
+      const agent = new Agent({
+        id: 'VisionPreviewPlanner',
+        name: 'VisionPreviewPlanner',
+        instructions: `${system}\n\n${PREVIEW_RULE}${isExhibit ? `\n\n${EXHIBIT_RULE}` : ''}`,
+        model: chain
+      });
+      const result = await agent.generate([{ role: 'user', content: user }]);
+      return result.text ?? '';
+    }, { minLength: isExhibit ? EXHIBIT_MIN_TEXT : MIN_TEXT });
+    return boardsToVisionPreview(seed.boards);
+  };
 
-  const preview = boardsToVisionPreview(seed.boards);
+  if (isExhibit) return exhibitStream(draft, createModelChain);
+
+  const preview = await draft(createModelChain());
   if (isEmptyPreview(preview)) return refuse('empty', 422);
 
   return json({ ok: true, preview }, { headers: HEADERS });
 };
+
+/*
+ * The kiosk cannot hold a visitor for the 20+ seconds a full draft may take
+ * (a busy Gemini model sometimes hangs for a minute before failing). So two
+ * drafts start together: a quick one on the lite models only, with a short
+ * deadline, and the full one on the whole chain, each model with its own
+ * deadline. The answer is NDJSON — one `{ ok, stage, preview }` line per
+ * draft as it lands, then `{ ok:false, stage:'done' }` if neither did — so the
+ * kiosk shows the quick draft at once and swaps in the full one when it comes.
+ * `X-Accel-Buffering: no` keeps nginx from holding the first line back.
+ */
+const QUICK_MODELS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest'] as const;
+const QUICK_TIMEOUT_MS = 7_000;
+const FULL_MODEL_TIMEOUT_MS = 15_000;
+
+type ChainFactory = typeof CreateModelChain;
+
+function exhibitStream(
+  draft: (chain: ReturnType<ChainFactory>) => Promise<VisionPreview>,
+  createModelChain: ChainFactory
+): Response {
+  const enc = new TextEncoder();
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      let fullSent = false;
+      let anySent = false;
+      const send = (line: object) => {
+        try {
+          controller.enqueue(enc.encode(JSON.stringify(line) + '\n'));
+        } catch {
+          /* the kiosk went away */
+        }
+      };
+      const settle = (p: Promise<VisionPreview>) =>
+        p.then(
+          (preview) => (isEmptyPreview(preview) ? null : preview),
+          (e) => {
+            console.warn('[vision-preview] exhibit draft failed:', e instanceof Error ? e.message : e);
+            return null;
+          }
+        );
+
+      const quick = settle(
+        draft(createModelChain(undefined, { geminiModels: QUICK_MODELS, timeoutMs: QUICK_TIMEOUT_MS, maxRetries: 0, geminiOnly: true }))
+      ).then((preview) => {
+        // A full draft that beat the quick one is the better answer; say nothing.
+        if (preview && !fullSent) {
+          anySent = true;
+          send({ ok: true, stage: 'quick', preview });
+        }
+      });
+      const full = settle(draft(createModelChain(undefined, { timeoutMs: FULL_MODEL_TIMEOUT_MS }))).then((preview) => {
+        if (preview) {
+          fullSent = anySent = true;
+          send({ ok: true, stage: 'full', preview });
+        }
+      });
+
+      await Promise.all([quick, full]);
+      if (!anySent) send({ ok: false, stage: 'done', reason: 'empty' });
+      try {
+        controller.close();
+      } catch {
+        /* already closed */
+      }
+    }
+  });
+  return new Response(body, {
+    headers: { ...HEADERS, 'Content-Type': 'application/x-ndjson; charset=utf-8', 'X-Accel-Buffering': 'no' }
+  });
+}

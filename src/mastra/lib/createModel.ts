@@ -169,15 +169,29 @@ type ModelChain = Array<{ model: ReturnType<typeof createGoogleModel>; maxRetrie
  */
 export function createModelChain(
   apiKey?: string,
-  options: { nvidiaModel?: string } = {}
+  options: {
+    nvidiaModel?: string;
+    /** Gemini ids to walk instead of CHAT_GEMINI_MODELS (e.g. only the fast lite models). */
+    geminiModels?: readonly string[];
+    /** Per-call deadline on each Gemini model, so a hung model falls through instead of holding the answer. */
+    timeoutMs?: number;
+    /** Retries per Gemini model (default 1). */
+    maxRetries?: number;
+    /** Leave out the Groq / NVIDIA tail — for a caller that must answer fast or not at all. */
+    geminiOnly?: boolean;
+  } = {}
 ): ModelChain {
   const chain: ModelChain = [];
   if (hasGoogleModelConfig(apiKey)) {
     // One retry each: a 503 comes back fast, and the next model is the better retry.
-    for (const id of CHAT_GEMINI_MODELS) {
-      chain.push({ model: createGoogleModel(apiKey, id, { thinkingBudget: 0 }), maxRetries: 1 });
+    for (const id of options.geminiModels ?? CHAT_GEMINI_MODELS) {
+      chain.push({
+        model: createGoogleModel(apiKey, id, { thinkingBudget: 0, timeoutMs: options.timeoutMs }),
+        maxRetries: options.maxRetries ?? 1
+      });
     }
   }
+  if (options.geminiOnly && chain.length) return chain;
   if (hasGroqModelConfig()) {
     chain.push({ model: createGroqModel() as any, maxRetries: 1 });
   }

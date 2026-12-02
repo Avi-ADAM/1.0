@@ -69,4 +69,35 @@ describe('POST /api/vision-preview', () => {
     // Still too short even for the kiosk.
     expect((await call({ text: 'café', mode: 'exhibit' }, ip, pass)).status).toBe(400);
   });
+
+  it('streams the kiosk a quick draft and then the full one, as NDJSON', async () => {
+    const pass = expectedPass('fair-stand-key-2026');
+    let n = 0;
+    generate.mockImplementation(async () => {
+      // The first call is the quick (lite) draft, the second the full one, which lands later.
+      const which = n++;
+      if (which === 1) await new Promise((r) => setTimeout(r, 20));
+      return {
+        boards: [{ title: 'b', descrip: '', rationale: '', items: [{ kind: 'mission', name: which ? 'Full' : 'Quick', nhours: 10, valph: 100 }] }],
+        siteUsed: null
+      };
+    });
+    const res = await call({ text: 'A repair café', mode: 'exhibit' }, '10.0.0.7', pass);
+    expect(res.headers.get('content-type')).toContain('application/x-ndjson');
+    expect(res.headers.get('x-accel-buffering')).toBe('no');
+    const lines = (await res.text()).trim().split('\n').map((l) => JSON.parse(l));
+    expect(lines.map((l) => [l.stage, l.preview.missions[0].name])).toEqual([
+      ['quick', 'Quick'],
+      ['full', 'Full']
+    ]);
+  });
+
+  it('tells the kiosk when neither draft came out', async () => {
+    const pass = expectedPass('fair-stand-key-2026');
+    generate.mockImplementation(async () => {
+      throw new Error('busy');
+    });
+    const res = await call({ text: 'A repair café', mode: 'exhibit' }, '10.0.0.8', pass);
+    expect((await res.text()).trim()).toBe(JSON.stringify({ ok: false, stage: 'done', reason: 'empty' }));
+  });
 });
