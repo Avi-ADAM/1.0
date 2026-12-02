@@ -58,13 +58,9 @@
     phase = 'thinking';
     const round = sandbox.round;
     const ask = ++asked;
-    // The full draft may land after the quick one is already on screen: it
-    // replaces it only while the visitor is still looking at this idea.
-    const onUpgrade = (/** @type {import('$lib/vision/preview').VisionPreview} */ full) => {
-      if (alive && ask === asked && round === sandbox.round && phase === 'sprout' && !nearestOnly) sandbox.chooseCustomDraft(words, full);
-    };
+    // One draft, shown once: nothing replaces it while the visitor reads it.
     const [draft] = await Promise.all([
-      aiPass && words.length >= 8 ? draftIdea(words, $locale, { onUpgrade }) : Promise.resolve(null),
+      aiPass && words.length >= 8 ? draftIdea(words, $locale) : Promise.resolve(null),
       wait(THINK_MS)
     ]);
     // The visitor may have gone home while the assistant was thinking.
@@ -92,6 +88,7 @@
 
   /** @param {import('$lib/exhibit/types').ExhibitTask} task */
   const label = (task) => (task.i18n ? $t(task.label) : task.label);
+  const money = (/** @type {number} */ n) => `₪${Math.round(n).toLocaleString($locale)}`;
   let ideaTitle = $derived(sandbox.idea ? (sandbox.idea.i18n ? $t(sandbox.idea.title) : sandbox.idea.title) : '');
 
   // ── The sprout scene's geometry ──────────────────────────────────────
@@ -231,6 +228,9 @@
                 <div class="part-inner" style="animation-delay:{450 + i * 140}ms">
                   <span class="kind">{$t(`exhibit.idea.legend.${p.task.kind}`)}</span>
                   <span class="part-label" dir="auto">{label(p.task)}</span>
+                  {#if p.task.kind === 'product' && p.task.value}
+                    <span class="facts">{$t('exhibit.idea.price', { amount: money(p.task.value) })}</span>
+                  {/if}
                   {#if p.task.kind === 'mission' && p.task.hours}
                     <span class="facts">
                       {$t('exhibit.idea.hours', { count: p.task.hours })}

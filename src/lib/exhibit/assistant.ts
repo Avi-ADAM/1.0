@@ -3,37 +3,24 @@
  * `/api/vision-preview` the /vision page calls, in its `exhibit` mode (a kiosk
  * pass cookie, its own quota, short texts allowed).
  *
- * The exhibit answer is a stream (NDJSON): a quick draft from the lite models
- * within seconds, then the full one when it lands. `draftIdea` resolves with
- * the first usable draft, never later than `timeoutMs`; a better draft that
- * arrives afterwards (until `upgradeMs`) goes to `onUpgrade`. Anything other
+ * The exhibit answer is NDJSON carrying ONE draft: the server runs a single
+ * call (lite models first, the flash model only as their fallback) so the
+ * visitor never sees a draft replaced by a different one. `draftIdea` resolves
+ * with the first usable draft, never later than `timeoutMs`. Anything other
  * than a usable draft — no pass, a refusal, a slow model, no network —
  * resolves to null, which the caller answers with the nearest ready template.
  */
 import { isEmptyPreview, type VisionPreview } from '$lib/vision/preview';
 
-export const DRAFT_TIMEOUT_MS = 12_000;
-/** How long the full draft may still replace the quick one. */
-export const UPGRADE_TIMEOUT_MS = 45_000;
+/** Two lite models at 6s each, with room for the network. */
+export const DRAFT_TIMEOUT_MS = 14_000;
 
 export async function draftIdea(
   text: string,
   lang: string,
-  {
-    timeoutMs = DRAFT_TIMEOUT_MS,
-    upgradeMs = UPGRADE_TIMEOUT_MS,
-    fetchImpl = fetch,
-    onUpgrade
-  }: {
-    timeoutMs?: number;
-    upgradeMs?: number;
-    fetchImpl?: typeof fetch;
-    /** The full draft, when it comes after the first one was already returned. */
-    onUpgrade?: (preview: VisionPreview) => void;
-  } = {}
+  { timeoutMs = DRAFT_TIMEOUT_MS, fetchImpl = fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}
 ): Promise<VisionPreview | null> {
   const ctrl = new AbortController();
-  const hardStop = setTimeout(() => ctrl.abort(), Math.max(timeoutMs, upgradeMs));
 
   let settle!: (p: VisionPreview | null) => void;
   const first = new Promise<VisionPreview | null>((r) => (settle = r));
@@ -42,8 +29,9 @@ export async function draftIdea(
     if (returned) return;
     returned = true;
     settle(p);
+    ctrl.abort();
   };
-  const firstDeadline = setTimeout(() => give(null), timeoutMs);
+  const deadline = setTimeout(() => give(null), timeoutMs);
 
   const usable = (line: unknown): VisionPreview | null => {
     const d = line as { ok?: boolean; preview?: VisionPreview } | null;
@@ -60,17 +48,13 @@ export async function draftIdea(
       });
       if (!res.ok) return;
       const onLine = (raw: string) => {
-        if (!raw.trim()) return;
-        let line: unknown;
+        if (!raw.trim() || returned) return;
         try {
-          line = JSON.parse(raw);
+          const preview = usable(JSON.parse(raw));
+          if (preview) give(preview);
         } catch {
-          return;
+          /* not a line we know */
         }
-        const preview = usable(line);
-        if (!preview) return;
-        if (!returned) give(preview);
-        else if ((line as { stage?: string }).stage === 'full') onUpgrade?.(preview);
       };
 
       // A body that cannot be streamed (tests, old browsers) is read whole.
@@ -81,7 +65,7 @@ export async function draftIdea(
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       let buf = '';
-      for (;;) {
+      while (!returned) {
         const { done, value } = await reader.read();
         if (done) break;
         buf += dec.decode(value, { stream: true });
@@ -95,8 +79,7 @@ export async function draftIdea(
     } catch {
       /* offline, aborted, refused — the caller answers with a template */
     } finally {
-      clearTimeout(hardStop);
-      clearTimeout(firstDeadline);
+      clearTimeout(deadline);
       give(null);
     }
   })();

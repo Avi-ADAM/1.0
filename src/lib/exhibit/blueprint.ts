@@ -52,7 +52,9 @@ export function sandboxToBlueprint(
       ...(sb.valueOf(r) ? { price: sb.valueOf(r) } : {}),
       holder: holder(r)
     })),
-    products: idea.products.map((p) => ({ name: name(p), pricingMode: 'quote' as const })),
+    products: idea.products.map((p) =>
+      p.value ? { name: name(p), price: p.value, pricingMode: 'fixed' as const } : { name: name(p), pricingMode: 'quote' as const }
+    ),
     partners: []
   };
 }

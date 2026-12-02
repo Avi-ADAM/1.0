@@ -23,10 +23,15 @@ interface ResourceRow {
   value: number;
   skills: SkillKey[];
 }
+interface ProductRow {
+  id: string;
+  /** What one sells for, ₪ — the kiosk always says what the rikma offers and for how much. */
+  price: number;
+}
 interface Template {
   missions: MissionRow[];
   resources: ResourceRow[];
-  products: string[];
+  products: ProductRow[];
 }
 
 export const TEMPLATES: Record<IdeaKey, Template> = {
@@ -41,7 +46,7 @@ export const TEMPLATES: Record<IdeaKey, Template> = {
       { id: 'r1', value: 2500, skills: ['carpentry'] },
       { id: 'r2', value: 1800, skills: ['painting'] }
     ],
-    products: ['p1']
+    products: [{ id: 'p1', price: 60 }]
   },
   book: {
     missions: [
@@ -54,7 +59,7 @@ export const TEMPLATES: Record<IdeaKey, Template> = {
       { id: 'r1', value: 6000, skills: ['design'] },
       { id: 'r2', value: 1200, skills: ['events'] }
     ],
-    products: ['p1']
+    products: [{ id: 'p1', price: 89 }]
   },
   repair: {
     missions: [
@@ -67,7 +72,7 @@ export const TEMPLATES: Record<IdeaKey, Template> = {
       { id: 'r1', value: 3000, skills: ['carpentry'] },
       { id: 'r2', value: 4000, skills: ['community'] }
     ],
-    products: ['p1']
+    products: [{ id: 'p1', price: 49 }]
   },
   fashion: {
     missions: [
@@ -80,7 +85,7 @@ export const TEMPLATES: Record<IdeaKey, Template> = {
       { id: 'r1', value: 3500, skills: ['sewing'] },
       { id: 'r2', value: 800, skills: ['sewing'] }
     ],
-    products: ['p1']
+    products: [{ id: 'p1', price: 280 }]
   },
   festival: {
     missions: [
@@ -93,7 +98,7 @@ export const TEMPLATES: Record<IdeaKey, Template> = {
       { id: 'r1', value: 4000, skills: ['music'] },
       { id: 'r2', value: 2000, skills: ['community'] }
     ],
-    products: ['p1']
+    products: [{ id: 'p1', price: 120 }]
   },
   ceramics: {
     missions: [
@@ -106,7 +111,7 @@ export const TEMPLATES: Record<IdeaKey, Template> = {
       { id: 'r1', value: 8000, skills: ['ceramics'] },
       { id: 'r2', value: 1500, skills: ['ceramics'] }
     ],
-    products: ['p1']
+    products: [{ id: 'p1', price: 450 }]
   }
 };
 
@@ -127,7 +132,7 @@ export function ideaFromTemplate(key: IdeaKey): ExhibitIdea {
       items: [
         ...t.missions.map((m) => ({ kind: 'mission', name: ns(key, m.id), nhours: m.hours, valph: m.rate })),
         ...t.resources.map((r) => ({ kind: 'resource', name: ns(key, r.id) })),
-        ...t.products.map((p) => ({ kind: 'product', name: ns(key, p) }))
+        ...t.products.map((p) => ({ kind: 'product', name: ns(key, p.id), price: p.price }))
       ]
     }
   ]);
@@ -149,7 +154,10 @@ export function ideaFromTemplate(key: IdeaKey): ExhibitIdea {
       const row = resourceRow.get(name)!;
       return { ...blank('resource', row.id, name, true), value: row.value, skills: row.skills };
     }),
-    products: preview.products.map((name, i) => blank('product', `p${i + 1}`, name, true))
+    products: preview.products.map((name, i) => ({
+      ...blank('product', `p${i + 1}`, name, true),
+      value: preview.productPrices?.[i] ?? null
+    }))
   };
 }
 
@@ -182,7 +190,10 @@ export function ideaFromPreview(preview: VisionPreview, text: string): ExhibitId
       value: DEFAULT_RESOURCE_VALUE,
       skills: skillsOf(name)
     })),
-    products: preview.products.map((name, i) => blank('product', `p${i + 1}`, name, false))
+    products: preview.products.map((name, i) => ({
+      ...blank('product', `p${i + 1}`, name, false),
+      value: preview.productPrices?.[i] ?? null
+    }))
   };
 }
 

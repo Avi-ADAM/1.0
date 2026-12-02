@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-const generate = vi.fn(async () => ({
+const generate = vi.fn(async (): Promise<{ boards: { title: string; descrip: string; rationale: string; items: Record<string, unknown>[] }[]; siteUsed: unknown }> => ({
   boards: [{ title: 'b', descrip: '', rationale: '', items: [{ kind: 'mission', name: 'Build it', nhours: 10, valph: 100 }] }],
   siteUsed: null
 }));
@@ -70,26 +70,32 @@ describe('POST /api/vision-preview', () => {
     expect((await call({ text: 'café', mode: 'exhibit' }, ip, pass)).status).toBe(400);
   });
 
-  it('streams the kiosk a quick draft and then the full one, as NDJSON', async () => {
+  it('streams the kiosk one draft from one call, with a priced product', async () => {
     const pass = expectedPass('fair-stand-key-2026');
-    let n = 0;
-    generate.mockImplementation(async () => {
-      // The first call is the quick (lite) draft, the second the full one, which lands later.
-      const which = n++;
-      if (which === 1) await new Promise((r) => setTimeout(r, 20));
-      return {
-        boards: [{ title: 'b', descrip: '', rationale: '', items: [{ kind: 'mission', name: which ? 'Full' : 'Quick', nhours: 10, valph: 100 }] }],
-        siteUsed: null
-      };
-    });
+    generate.mockClear();
+    generate.mockImplementation(async () => ({
+      boards: [
+        {
+          title: 'b',
+          descrip: '',
+          rationale: '',
+          items: [
+            { kind: 'mission', name: 'Fix things', nhours: 10, valph: 100 },
+            { kind: 'product', name: 'Monthly repairs', price: 49 }
+          ]
+        }
+      ],
+      siteUsed: null
+    }));
     const res = await call({ text: 'A repair café', mode: 'exhibit' }, '10.0.0.7', pass);
     expect(res.headers.get('content-type')).toContain('application/x-ndjson');
     expect(res.headers.get('x-accel-buffering')).toBe('no');
     const lines = (await res.text()).trim().split('\n').map((l) => JSON.parse(l));
-    expect(lines.map((l) => [l.stage, l.preview.missions[0].name])).toEqual([
-      ['quick', 'Quick'],
-      ['full', 'Full']
-    ]);
+    expect(generate).toHaveBeenCalledTimes(1);
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatchObject({ ok: true, stage: 'draft' });
+    expect(lines[0].preview.products).toEqual(['Monthly repairs']);
+    expect(lines[0].preview.productPrices).toEqual([49]);
   });
 
   it('tells the kiosk when neither draft came out', async () => {

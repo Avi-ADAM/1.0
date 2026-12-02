@@ -142,34 +142,17 @@ describe('draftIdea', () => {
     expect(await draftIdea('t', 'en', { fetchImpl: slow as never, timeoutMs: 10 })).toBeNull();
   });
 
-  it('returns the quick draft at once and hands the full one to onUpgrade', async () => {
-    const full = { ...preview, missions: [{ ...preview.missions[0], name: 'full' }] };
+  it('reads the one draft off a streamed NDJSON line, even split across chunks', async () => {
     const enc = new TextEncoder();
-    let push!: (s: string) => void;
-    let end!: () => void;
+    const line = JSON.stringify({ ok: true, stage: 'draft', preview }) + '\n';
     const body = new ReadableStream<Uint8Array>({
       start(c) {
-        push = (s) => c.enqueue(enc.encode(s));
-        end = () => c.close();
+        c.enqueue(enc.encode(line.slice(0, 10)));
+        c.enqueue(enc.encode(line.slice(10)));
+        c.close();
       }
     });
-    const onUpgrade = vi.fn();
-    const pending = draftIdea('a repair café', 'en', { fetchImpl: vi.fn(async () => new Response(body)), onUpgrade });
-    push(JSON.stringify({ ok: true, stage: 'quick', preview }) + '\n');
-    expect(await pending).toEqual(preview);
-    // A line split across chunks still parses.
-    const line = JSON.stringify({ ok: true, stage: 'full', preview: full }) + '\n';
-    push(line.slice(0, 10));
-    push(line.slice(10));
-    end();
-    await vi.waitFor(() => expect(onUpgrade).toHaveBeenCalledWith(full));
-  });
-
-  it('takes a full draft that comes first as the answer, with no upgrade', async () => {
-    const onUpgrade = vi.fn();
-    const ndjson = JSON.stringify({ ok: true, stage: 'full', preview }) + '\n';
-    expect(await draftIdea('t', 'en', { fetchImpl: vi.fn(async () => new Response(ndjson)), onUpgrade })).toEqual(preview);
-    expect(onUpgrade).not.toHaveBeenCalled();
+    expect(await draftIdea('a repair café', 'en', { fetchImpl: vi.fn(async () => new Response(body)) })).toEqual(preview);
   });
 });
 

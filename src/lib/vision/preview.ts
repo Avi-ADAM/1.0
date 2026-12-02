@@ -22,6 +22,8 @@ export interface PreviewRowLike {
   name: string;
   nhours?: number | null;
   valph?: number | null;
+  /** Products: what one sells for. */
+  price?: number | null;
 }
 
 export interface PreviewBoardLike {
@@ -42,6 +44,8 @@ export interface VisionPreview {
   missions: PreviewMission[];
   resources: string[];
   products: string[];
+  /** Each product's price, index-aligned with `products`; null when the planner gave none. */
+  productPrices?: (number | null)[];
   /** Rows the planner drafted that the preview left out — "the full version has N more". */
   more: number;
 }
@@ -57,6 +61,7 @@ export function boardsToVisionPreview(boards: readonly PreviewBoardLike[]): Visi
   const missions: PreviewMission[] = [];
   const resources: string[] = [];
   const products: string[] = [];
+  const productPrices: (number | null)[] = [];
   let considered = 0;
 
   for (const row of rows) {
@@ -73,6 +78,7 @@ export function boardsToVisionPreview(boards: readonly PreviewBoardLike[]): Visi
       resources.push(name);
     } else if (row.kind === 'product' && products.length < MAX_PREVIEW_PRODUCTS) {
       products.push(name);
+      productPrices.push(positive(row.price));
     }
   }
 
@@ -82,7 +88,7 @@ export function boardsToVisionPreview(boards: readonly PreviewBoardLike[]): Visi
   }
 
   const shown = missions.length + resources.length + products.length;
-  return { missions, resources, products, more: Math.max(0, considered - shown) };
+  return { missions, resources, products, productPrices, more: Math.max(0, considered - shown) };
 }
 
 /** True when the sketch has anything to show at all. */

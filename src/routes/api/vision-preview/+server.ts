@@ -64,7 +64,12 @@ edit, so estimate rather than leave them empty.`;
 const EXHIBIT_RULE = `## This draft is shown on an art-fair kiosk
 The text is a visitor's short idea, often only a few words. Draft one small
 board: 3 to 5 "mission" rows, 2 or 3 "resource" rows and exactly 1 "product"
-row. Every name is 2 to 5 words, in the language of the text.`;
+row. Every name is 2 to 5 words, in the language of the text.
+The "product" row is what this rikma gives the world - what a customer buys,
+books or joins (a book, a ticket, a workshop, a subscription). It MUST carry
+"price": a realistic price for one unit, in Israeli shekels, even though the
+text names none - it is an illustration the visitor will edit. Leave the
+product out only when the idea truly offers nothing to anyone.`;
 
 const perAddress = new RateLimiter();
 const site = new RateLimiter({ maxKeys: 10 });
@@ -138,18 +143,19 @@ export const POST: RequestHandler = async ({ request, getClientAddress, cookies 
 };
 
 /*
- * The kiosk cannot hold a visitor for the 20+ seconds a full draft may take
- * (a busy Gemini model sometimes hangs for a minute before failing). So two
- * drafts start together: a quick one on the lite models only, with a short
- * deadline, and the full one on the whole chain, each model with its own
- * deadline. The answer is NDJSON — one `{ ok, stage, preview }` line per
- * draft as it lands, then `{ ok:false, stage:'done' }` if neither did — so the
- * kiosk shows the quick draft at once and swaps in the full one when it comes.
- * `X-Accel-Buffering: no` keeps nginx from holding the first line back.
+ * The kiosk shows ONE draft and never swaps it: a second, different draft
+ * replacing the first while the visitor reads it was confusing (other missions,
+ * a product that vanished). So it is one call on one chain — the lite models
+ * first, which answer in a few seconds and answer well for a short idea, then
+ * the flash model only when both lite ones fail — each model with its own
+ * deadline so a hung one costs seconds, not a minute.
+ *
+ * The answer stays NDJSON (`{ ok, stage, preview }`, or `{ ok:false,
+ * stage:'done' }`) so a kiosk tab opened before this deploy still reads it.
+ * `X-Accel-Buffering: no` keeps nginx from holding the line back.
  */
-const QUICK_MODELS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest'] as const;
-const QUICK_TIMEOUT_MS = 7_000;
-const FULL_MODEL_TIMEOUT_MS = 15_000;
+const EXHIBIT_MODELS = ['gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-3-flash-preview'] as const;
+const EXHIBIT_MODEL_TIMEOUT_MS = 6_000;
 
 type ChainFactory = typeof CreateModelChain;
 
@@ -160,8 +166,6 @@ function exhibitStream(
   const enc = new TextEncoder();
   const body = new ReadableStream<Uint8Array>({
     async start(controller) {
-      let fullSent = false;
-      let anySent = false;
       const send = (line: object) => {
         try {
           controller.enqueue(enc.encode(JSON.stringify(line) + '\n'));
@@ -169,33 +173,21 @@ function exhibitStream(
           /* the kiosk went away */
         }
       };
-      const settle = (p: Promise<VisionPreview>) =>
-        p.then(
-          (preview) => (isEmptyPreview(preview) ? null : preview),
-          (e) => {
-            console.warn('[vision-preview] exhibit draft failed:', e instanceof Error ? e.message : e);
-            return null;
-          }
+      let preview: VisionPreview | null = null;
+      try {
+        const p = await draft(
+          createModelChain(undefined, {
+            geminiModels: EXHIBIT_MODELS,
+            timeoutMs: EXHIBIT_MODEL_TIMEOUT_MS,
+            maxRetries: 0,
+            geminiOnly: true
+          })
         );
-
-      const quick = settle(
-        draft(createModelChain(undefined, { geminiModels: QUICK_MODELS, timeoutMs: QUICK_TIMEOUT_MS, maxRetries: 0, geminiOnly: true }))
-      ).then((preview) => {
-        // A full draft that beat the quick one is the better answer; say nothing.
-        if (preview && !fullSent) {
-          anySent = true;
-          send({ ok: true, stage: 'quick', preview });
-        }
-      });
-      const full = settle(draft(createModelChain(undefined, { timeoutMs: FULL_MODEL_TIMEOUT_MS }))).then((preview) => {
-        if (preview) {
-          fullSent = anySent = true;
-          send({ ok: true, stage: 'full', preview });
-        }
-      });
-
-      await Promise.all([quick, full]);
-      if (!anySent) send({ ok: false, stage: 'done', reason: 'empty' });
+        preview = isEmptyPreview(p) ? null : p;
+      } catch (e) {
+        console.warn('[vision-preview] exhibit draft failed:', e instanceof Error ? e.message : e);
+      }
+      send(preview ? { ok: true, stage: 'draft', preview } : { ok: false, stage: 'done', reason: 'empty' });
       try {
         controller.close();
       } catch {

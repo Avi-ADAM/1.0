@@ -47,7 +47,7 @@ export interface ExhibitTask {
   hours: number | null;
   /** Missions: hourly rate, ₪. */
   rate: number | null;
-  /** Missions: hours × rate. Resources: what bringing it is worth. ₪. */
+  /** Missions: hours × rate. Resources: what bringing it is worth. Products: their price. ₪. */
   value: number | null;
   /** Missions: share of the missions' total value, 0–100 (boardsToVisionPreview). */
   share: number | null;

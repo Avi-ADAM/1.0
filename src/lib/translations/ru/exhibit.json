@@ -51,6 +51,7 @@
     },
     "hours": "{{count}} hours",
     "share": "{{pct}} of the work",
+    "price": "{{amount}} за единицу",
     "aiBadge": "The assistant's draft",
     "templateNote": "The assistant found a similar idea",
     "next": "Who could join?",
