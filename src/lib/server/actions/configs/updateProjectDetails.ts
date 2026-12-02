@@ -4,6 +4,7 @@ import { calcDeadlineMs } from './actionUtils.js';
 import { licenseChanged, normalizeLicenseChange } from '$lib/codeLicense/codeLicense.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { decisionToAmend, directEditAmends, type Amend } from '$lib/consent/specs/projectAmend';
+import { alreadyProposed, sameName, sameRichText, type OpenDecision } from '$lib/projectDetails/detailProposals';
 
 const toVal = (v: string | undefined | null): string | null =>
   v && v.trim() !== '' ? v.trim() : null;
@@ -140,19 +141,21 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
 
   const decisionsToCreate: DecisionSpec[] = [];
 
-  if (projectName?.trim() && projectName.trim() !== attrs.projectName) {
+  // The form sends the name trimmed and the descriptions as editor HTML; a
+  // stored "סתיו " or a plain-text description is not a change.
+  if (projectName?.trim() && !sameName(projectName, attrs.projectName)) {
     decisionsToCreate.push({ kind: 'name', extra: { newname: projectName.trim() } });
   }
-  if (publicDescription !== undefined && toVal(publicDescription) !== attrs.publicDescription) {
+  if (publicDescription !== undefined && !sameRichText(toVal(publicDescription), attrs.publicDescription)) {
     decisionsToCreate.push({ kind: 'pubdes', extra: { newpubdes: toVal(publicDescription) } });
   }
-  if (descripFor !== undefined && toVal(descripFor) !== attrs.descripFor) {
+  if (descripFor !== undefined && !sameRichText(toVal(descripFor), attrs.descripFor)) {
     decisionsToCreate.push({ kind: 'prides', extra: { newprides: toVal(descripFor) } });
   }
-  if (fblink !== undefined && toVal(fblink) !== attrs.fblink) {
+  if (fblink !== undefined && toVal(fblink) !== toVal(attrs.fblink)) {
     decisionsToCreate.push({ kind: 'newFlink', extra: { newFlink: toVal(fblink) } });
   }
-  if (linkToWebsite !== undefined && toVal(linkToWebsite) !== attrs.linkToWebsite) {
+  if (linkToWebsite !== undefined && toVal(linkToWebsite) !== toVal(attrs.linkToWebsite)) {
     decisionsToCreate.push({ kind: 'newWlink', extra: { newWlink: toVal(linkToWebsite) } });
   }
   if (restime && restime !== currentRestime) {
@@ -178,8 +181,17 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     decisionsToCreate.push({ kind: 'vallueles', extra: { valluesles: removedIds } });
   }
 
+  // Submitting the form again while the first votes are open re-sends the same
+  // changes against a project that has not changed yet — skip what is already
+  // on the table with the same value.
+  const openDecisions: OpenDecision[] = attrs.openDetailDecisions?.data ?? [];
+  const toCreate = decisionsToCreate.filter(
+    ({ kind, extra }) =>
+      !alreadyProposed(kind, asStoredDecision(extra), openDecisions, { currentValueIds: currentVallueIds })
+  );
+
   const createdDecisions = await Promise.all(
-    decisionsToCreate.map(async ({ kind, extra }) => {
+    toCreate.map(async ({ kind, extra }) => {
       const decRes = await strapi.execute(
         'createProjectDecision',
         {
@@ -213,11 +225,11 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   );
 
   const minorLinksChanged =
-    toVal(githublink) !== attrs.githublink ||
-    toVal(discordlink) !== attrs.discordlink ||
-    toVal(drivelink) !== attrs.drivelink ||
-    toVal(twiterlink) !== attrs.twiterlink ||
-    toVal(watsapplink) !== attrs.watsapplink;
+    toVal(githublink) !== toVal(attrs.githublink) ||
+    toVal(discordlink) !== toVal(attrs.discordlink) ||
+    toVal(drivelink) !== toVal(attrs.drivelink) ||
+    toVal(twiterlink) !== toVal(attrs.twiterlink) ||
+    toVal(watsapplink) !== toVal(attrs.watsapplink);
 
   if (minorLinksChanged) {
     await strapi.execute(

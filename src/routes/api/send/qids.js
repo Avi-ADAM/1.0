@@ -10389,6 +10389,15 @@ export const moachQids = {
                  myIshur valiIshur status mesimabetahaliches{data{id
                   attributes{name forums{data{id}}}}}}}}
           sheiruts{data{ id attributes{name descrip equaliSplited oneTime isApruved}}}
+          openDetailDecisions: decisions(
+            filters: { archived: { eq: false }, kind: { in: ["name", "pubdes", "prides", "newFlink", "newWlink", "timtoM", "pic", "codeLicense", "vallueadd", "vallueles"] } }
+            pagination: { limit: 100 }
+          ) {
+            data { id attributes {
+              kind newname newpubdes newprides newFlink newWlink timtoM newCodeLicense newCodeLicenseYears
+              newpic { data { id } } valluesadd { data { id } } valluesles { data { id } }
+            } }
+          }
         }
       }
     }
