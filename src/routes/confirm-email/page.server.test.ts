@@ -14,15 +14,15 @@ function cookieJar(initial: Record<string, string> = {}) {
   };
 }
 
-function event(fetchImpl: (url: string, init?: RequestInit) => Promise<Response>) {
+function event(fetchImpl: (url: string, init?: RequestInit) => Promise<Response>, cookies: Record<string, string> = {}) {
   const body = new FormData();
   body.set('confirmation', 'tok');
   body.set('email', 'a@b.co');
   return {
     request: new Request('http://x/confirm-email?/continue', { method: 'POST', body }),
-    cookies: cookieJar(),
+    cookies: cookieJar(cookies),
     fetch: vi.fn(fetchImpl),
-    url: new URL('http://x/confirm-email')
+    url: new URL('https://www.1lev1.com/confirm-email')
   } as any;
 }
 
@@ -65,5 +65,35 @@ describe('confirm-email continue (QA C-4)', () => {
   it('a spent token says so', async () => {
     const res: any = await actions.continue(event(async () => json(400)));
     expect(res.data.state).toBe('spent');
+  });
+});
+
+describe('confirm-email continue: back to where the signup started', () => {
+  const signedIn = async () => json(200, { jwt: 'J', user: { id: 7, email: 'a@b.co' } });
+
+  it('a signup that began on meetings.1lev1.com lands back there, signed in', async () => {
+    const ev = event(signedIn, { reg_next: 'https://meetings.1lev1.com/meeting' });
+    await expect(actions.continue(ev)).rejects.toMatchObject({
+      status: 303,
+      location: 'https://meetings.1lev1.com/meeting'
+    });
+    expect(ev.cookies.jar.get('jwt')).toBe('J');
+    expect(ev.cookies.jar.has('reg_next')).toBe(false);
+  });
+
+  it('a tampered reg_next pointing elsewhere is ignored', async () => {
+    const ev = event(signedIn, { reg_next: 'https://evil.example/' });
+    await expect(actions.continue(ev)).rejects.toMatchObject({ status: 303, location: '/onboard' });
+  });
+
+  it('without a session, the login it falls back to still carries the way back', async () => {
+    const ev = event(
+      async (url) => (url.endsWith('-login') ? json(404) : json(200, { status: 302 })),
+      { reg_next: 'https://meetings.1lev1.com/meeting' }
+    );
+    await expect(actions.continue(ev)).rejects.toMatchObject({
+      status: 303,
+      location: `/login?confirmed=1&from=${encodeURIComponent('https://meetings.1lev1.com/meeting')}`
+    });
   });
 });

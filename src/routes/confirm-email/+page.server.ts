@@ -1,5 +1,6 @@
 import { redirect, fail } from '@sveltejs/kit';
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
+import { signupReturnTarget } from '$lib/auth/redirectTarget.js';
 import {
   AGENT_LANDING,
   CONCIERGE_LANDING,
@@ -49,7 +50,7 @@ function emailFromLink(url: URL): string {
 }
 
 /** Where a confirmed signup continues (see regIntent.js). */
-function nextFor(cookies: Cookies): string {
+function nextFor(cookies: Cookies, ownHostname: string): string {
   // A customer who registered to order something skips the onboarding — the
   // roles/skills/CV steps are for joining rikmas — and continues to their wish.
   // An agent-prepared signup continues into what the conversation prepared
@@ -57,8 +58,11 @@ function nextFor(cookies: Cookies): string {
   // Signed up from an agent's OAuth window: back to its consent page (§5.2).
   // The signed request there lives 15 minutes; if it ran out, that page says
   // "go back to your agent and press Connect — you are signed in now".
-  const back = cookies.get(REG_NEXT_COOKIE);
-  if (back && back.startsWith('/') && !back.startsWith('//')) {
+  // Signed up from a sister site (meetings.1lev1.com): straight back there.
+  // The session cookie is on .1lev1.com, so that site sees it on arrival.
+  // Re-checked although we wrote it: the value ends up in a Location header.
+  const back = signupReturnTarget(cookies.get(REG_NEXT_COOKIE), ownHostname);
+  if (back) {
     cookies.delete(REG_NEXT_COOKIE, { path: '/' });
     return back;
   }
@@ -139,7 +143,7 @@ export const actions: Actions = {
     const token = String(data.get('confirmation') || '');
     const email = String(data.get('email') || '').trim().toLowerCase();
     if (!token) return fail(400, { state: 'missing' as const });
-    const next = nextFor(cookies);
+    const next = nextFor(cookies, url.hostname);
 
     // 1. Confirm and sign in (the 1.0b route, through the auth proxy; as an
     //    internal caller this action gets the jwt in the body and sets it).

@@ -27,6 +27,7 @@
     "helloName": "¡Hola {{name}}!",
     "helloAnon": "¡Hola! Creemos tu cuenta",
     "sub": "Solo un correo y una contraseña - todo lo demás después",
+    "meetingsSub": "Solo correo y contraseña, y de ahí directo de vuelta a tus reuniones",
     "email": "Correo electrónico",
     "password": "Contraseña",
     "passwordPlaceholder": "Al menos 8 caracteres + una mayúscula",

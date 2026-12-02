@@ -11,7 +11,7 @@
   import { t } from '$lib/translations';
   import { hasConciergeIntentCookie } from '$lib/concierge/regIntent.js';
 
-  let { form } = $props();
+  let { data, form } = $props();
 
   let email = $state('');
   let password = $state('');
@@ -61,7 +61,7 @@
 
 <ScreenFrame>
   {#snippet journey()}
-    {#if concierge}
+    {#if concierge || data?.meetings}
       <JourneyStrip
         stepIdx={2}
         totalSteps={3}
@@ -80,7 +80,9 @@
         : $t('reg.signup.helloAnon')}
       sub={concierge
         ? $t('madeForYou.reg.signupSub')
-        : $t('reg.signup.sub')}
+        : data?.meetings
+          ? $t('reg.signup.meetingsSub')
+          : $t('reg.signup.sub')}
     />
 
     <form

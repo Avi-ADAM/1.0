@@ -3,6 +3,8 @@ import { importInvitedMeeting } from '$lib/server/importInvitedMeeting.js';
 
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
 import { EVENT_SIGNUP_COOKIE } from '$lib/server/events/signupCookie.js';
+import { REG_NEXT_COOKIE } from '$lib/concierge/regIntent.js';
+import { isMeetingsUrl } from '$lib/auth/redirectTarget.js';
 
 export async function load({ cookies, url, fetch }) {
   const opts = signupCookieOptions(url);
@@ -56,6 +58,11 @@ export async function load({ cookies, url, fetch }) {
       cookies.set(name, value, { ...opts, httpOnly: false });
     }
   }
+
+  // Came from meetings.1lev1.com and will be sent back there after the email
+  // confirmation (see /hascama and /confirm-email): word the screen for that.
+  // The cookie is httpOnly, so it is read here and not in the page.
+  return { meetings: isMeetingsUrl(cookies.get(REG_NEXT_COOKIE)) };
 }
 
 export const actions = {

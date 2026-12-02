@@ -70,3 +70,75 @@ export function safeRedirectTarget(from, fallback = DEFAULT_REDIRECT) {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return fallback;
   return isOwnHost(url.hostname) ? url.href : fallback;
 }
+
+/**
+ * A `from` that hands the visitor back to a sister site (meetings.1lev1.com,
+ * consensus.1lev1.com): an allowed absolute url on a host other than this one.
+ * Those are the visitors a signup must return — they came to use the other
+ * app, not to start 1lev1's onboarding.
+ *
+ * @param {unknown} from - the raw value
+ * @param {string} ownHostname - this request's `url.hostname`
+ * @returns {string} the checked absolute url, or '' when it is not one
+ */
+export function sisterReturnTarget(from, ownHostname) {
+  const target = safeRedirectTarget(from, '');
+  if (!/^https?:\/\//i.test(target)) return '';
+  const url = new URL(target);
+  // localhost on another port is the sister app in development; compare the
+  // origin there, not only the hostname, or it would read as "this app".
+  const isLocal = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+  if (!isLocal && url.hostname === ownHostname) return '';
+  return target;
+}
+
+/**
+ * Where a signup may return after the email confirmation (the `reg_next`
+ * cookie): a path of ours, or a sister site's absolute url. A same-host
+ * absolute url is refused rather than kept, so a stored value is always one
+ * of the two shapes /confirm-email expects.
+ *
+ * @param {unknown} value - the raw `?next=` or the stored cookie
+ * @param {string} ownHostname - this request's `url.hostname`
+ * @returns {string} the checked target, or ''
+ */
+export function signupReturnTarget(value, ownHostname) {
+  const sister = sisterReturnTarget(value, ownHostname);
+  if (sister) return sister;
+  const target = safeRedirectTarget(value, '');
+  return target.startsWith('/') && !target.startsWith('//') ? target : '';
+}
+
+/**
+ * Where /login's "sign up" button goes, given its already-checked `from`.
+ *
+ * A visitor who must come back somewhere — an agent's OAuth consent page, or
+ * a sister site — goes to the agreement with `?next=`, which /hascama stores
+ * in a cookie that the email confirmation reads (the chain crosses a client
+ * `goto`, a form post and a mailbox, so a query parameter would not survive).
+ * Anyone else keeps the old route through the home page.
+ *
+ * @param {string} from - output of safeRedirectTarget (may be '')
+ * @param {string} ownHostname - this request's `url.hostname`
+ */
+export function signupHrefFor(from, ownHostname) {
+  if (from && (from.startsWith('/mcp-connect') || sisterReturnTarget(from, ownHostname))) {
+    return `/hascama?next=${encodeURIComponent(from)}`;
+  }
+  return `/${from ? `?from=${encodeURIComponent(from)}` : ''}`;
+}
+
+/**
+ * "This signup is returning to the meetings app" — for wording only, never
+ * for a redirect decision.
+ *
+ * @param {unknown} target - an already-checked return url
+ */
+export function isMeetingsUrl(target) {
+  if (typeof target !== 'string' || !/^https?:\/\//i.test(target)) return false;
+  try {
+    return new URL(target).hostname.toLowerCase().startsWith('meetings.');
+  } catch {
+    return false;
+  }
+}

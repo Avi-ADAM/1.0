@@ -4,7 +4,7 @@ import {
   REG_NEXT_COOKIE,
   setConciergeIntent
 } from '$lib/concierge/regIntent.js';
-import { safeRedirectTarget } from '$lib/auth/redirectTarget.js';
+import { signupReturnTarget } from '$lib/auth/redirectTarget.js';
 import { EVENT_SIGNUP_COOKIE } from '$lib/server/events/signupCookie.js';
 
 /**
@@ -47,9 +47,12 @@ export async function load({ url, cookies, fetch }) {
   }
 
   // Where to return after the email confirmation — the consent page of an
-  // agent's OAuth window (PLAN_AI_SIGNUP_CONCIERGE §5.2). A path of ours only.
-  const next = safeRedirectTarget(url.searchParams.get('next'), '');
-  if (next.startsWith('/') && !next.startsWith('//')) {
+  // agent's OAuth window (PLAN_AI_SIGNUP_CONCIERGE §5.2), or the sister site
+  // the visitor came from (meetings.1lev1.com sends people to
+  // /login?from=<its url>). A path of ours, or an absolute url on another
+  // 1lev1 host; never anything else.
+  const next = signupReturnTarget(url.searchParams.get('next'), url.hostname);
+  if (next) {
     cookies.set(REG_NEXT_COOKIE, next, {
       path: '/',
       httpOnly: true,
