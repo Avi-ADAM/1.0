@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "1💗1 · What would you like to create in the world?"
+    "title": "1💗1 · ماذا تودّ أن تصنع؟"
   },
   "chrome": {
     "home": "Back to the start",
@@ -23,11 +23,11 @@
     "stay": "I'm here"
   },
   "welcome": {
-    "question": "What would you like to create in the world?",
+    "question": "ماذا تودّ أن تصنع؟",
     "cta": "Let's create",
-    "whisper1": "One idea.",
-    "whisper2": "A few people.",
-    "whisper3": "Something made together.",
+    "whisper1": "فكرة واحدة.",
+    "whisper2": "مجموعة تُبدع معًا.",
+    "whisper3": "شيء جديد في العالم.",
     "pressEnter": "or press Enter"
   },
   "idea": {

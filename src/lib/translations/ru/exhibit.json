@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "1💗1 · What would you like to create in the world?"
+    "title": "1💗1 · Что бы вы хотели создать?"
   },
   "chrome": {
     "home": "Back to the start",
@@ -23,11 +23,11 @@
     "stay": "I'm here"
   },
   "welcome": {
-    "question": "What would you like to create in the world?",
+    "question": "Что бы вы хотели создать?",
     "cta": "Let's create",
-    "whisper1": "One idea.",
-    "whisper2": "A few people.",
-    "whisper3": "Something made together.",
+    "whisper1": "Одна идея.",
+    "whisper2": "Группа, которая создаёт вместе.",
+    "whisper3": "Что-то новое в мире.",
     "pressEnter": "or press Enter"
   },
   "idea": {

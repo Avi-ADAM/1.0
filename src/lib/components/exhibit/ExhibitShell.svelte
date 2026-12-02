@@ -187,6 +187,9 @@
     font-size: clamp(0.85rem, 0.9vw, 1.05rem);
     color: var(--ex-ink-soft);
     opacity: 0.7;
+    /* Decorative only: on a short screen it lands over a step's own button
+       (the picker's "done") and swallowed the click. */
+    pointer-events: none;
   }
 
   /* ── Shared by every step ─────────────────────────────────────────── */
