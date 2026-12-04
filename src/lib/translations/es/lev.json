@@ -1401,6 +1401,9 @@
     "giveLine": "Tu ganancia en esta división: {{share}}. Te recomendamos dar el {{percent}}% a 1💗1: {{amount}}.",
     "giveCta": "Dar a 1💗1"
   },
+  "outsiderNo": {
+    "backed": "Un miembro de la rikma ya lo respaldó, así que en lugar de \"no\" puedes proponer otra versión o conversarlo."
+  },
   "decisionCounter": {
     "button": "Proponer otra versión",
     "title": "Otra versión en lugar de \"no\"",

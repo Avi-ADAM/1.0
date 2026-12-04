@@ -1400,6 +1400,9 @@
     "giveLine": "Your profit in this split: {{share}}. We recommend giving {{percent}}% of it to 1💗1 — {{amount}}.",
     "giveCta": "Give to 1💗1"
   },
+  "outsiderNo": {
+    "backed": "A member of the rikma already backed this, so instead of \"no\" you can propose another version or talk it over."
+  },
   "decisionCounter": {
     "button": "Propose another version",
     "title": "Another version instead of \"no\"",

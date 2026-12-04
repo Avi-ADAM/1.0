@@ -2,6 +2,7 @@
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
   import { toast } from 'svelte-sonner';
+  import { memberBacked } from '$lib/nego/outsiderNo';
   import { goto } from '$app/navigation';
   import { fly } from 'svelte/transition';
   import Card from './cards/rektom.svelte';
@@ -387,6 +388,13 @@
   }
 
   async function decline() {
+    // N5: in a rikma of one, the plain "no" to an offered resource stays only
+    // while no member backed it ($lib/nego/outsiderNo, enforced server-side).
+    if (noofpu === 1 && memberBacked({ vots: users ?? [], rounds: negopendmissions ?? [], outsiderId: userId })) {
+      toast.info($t('lev.outsiderNo.backed'));
+      toggleNegotiationMode();
+      return;
+    }
     already = true;
     noofusersNo += 1;
     noofusersWaiting -= 1;

@@ -47,7 +47,7 @@ const WHAT_FALSE = {
     // Not a vote at all.
     'src/routes/(reg)/moach/[projectId]/sales/manage/promotions/+page.svelte': [2, 'wizard step named "what"'],
     // Debts.
-    'src/lib/server/actions/configs/declineAskmRequest.ts': [1, 'DEBT N5: one-member rikma Askm veto — align with voteOnAskm']
+    'src/lib/server/actions/configs/declineAskmRequest.ts': [1, 'N5: outsider "no", only while no member backed it ($lib/nego/outsiderNo)']
 };
 
 /** The speaker gives up their own commitment. Allowed for good. */
@@ -64,9 +64,11 @@ const DEBT = {
     // N5: these answer someone from outside the rikma whom no member backs yet.
     // A counter sits beside each (quote with price/quantity/dates; counterOnAsk;
     // counterOnAskm); whether the outsider-only "no" stays is still open.
-    rejectSheirutpend: 'N5: counter = quoteSheirutpend; outsider "no" kept for now',
-    declineMissionRequest: 'N5: counter = counterOnAsk; outsider "no" kept for now (rikma of one)',
-    declineAskmRequest: 'N5: counter = counterOnAskm; outsider "no" kept for now (rikma of one)',
+    // N5 stage B: an outsider's proposal may be declined only while no member backed it
+    // ($lib/nego/outsiderNo, refused server-side with CONFLICT after the first backing).
+    rejectSheirutpend: 'N5: counter = quoteSheirutpend; "no" only while no member backed it',
+    declineMissionRequest: 'N5: counter = counterOnAsk; "no" only while no member backed it (rikma of one)',
+    declineAskmRequest: 'N5: counter = counterOnAskm; "no" only while no member backed it (rikma of one)',
     rejectRatsonProposal: 'N5: hideRatsonProposal replaces it — verify no UI calls it, then delete'
 };
 

@@ -5,6 +5,7 @@
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
   import { toast } from 'svelte-sonner';
+  import { memberBacked } from '$lib/nego/outsiderNo';
 
   import { fly } from 'svelte/transition';
   /**
@@ -435,6 +436,14 @@
   }
 
   async function decline() {
+    // N5: the plain "no" to a candidate stays only while no member backed the
+    // candidacy. Once one did (a yes or a counter), the answer is another
+    // version — the same rule the server holds ($lib/nego/outsiderNo).
+    if (memberBacked({ vots: users ?? [], rounds: negopendmissions ?? [], outsiderId: userId })) {
+      toast.info($t('lev.outsiderNo.backed'));
+      toggleNegotiationMode();
+      return;
+    }
     already = true;
     noofusersNo += 1;
     noofusersWaiting -= 1;
@@ -445,7 +454,8 @@
         const result = await executeAction('declineMissionRequest', {
           openMissionId: String(openMid),
           projectId: String(projectId),
-          declinedUserId: String(userId)
+          declinedUserId: String(userId),
+          askId: String(askId)
         });
         if (result.success) {
           onDecline?.({ ani: 'asked', coinlapach, finalized: true });

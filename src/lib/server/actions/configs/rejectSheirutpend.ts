@@ -1,10 +1,49 @@
-import type { ActionConfig } from '../types';
+/**
+ * rejectSheirutpend — the rikma declines a product request from a customer
+ * (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N5).
+ *
+ * The request comes from outside the rikma. While no member has backed it,
+ * this plain "no" stays: the rikma declines an order it never took up. Once a
+ * member said yes to it or put a version of the rikma's own on the table (a
+ * quote), it is answered like everything else — approve, talk, or another
+ * version (quoteSheirutpend) — and this refuses ($lib/nego/outsiderNo).
+ */
+import type { ActionConfig, ActionExecutionHandler } from '../types';
+import { ActionError } from '../errors.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { loadQuote } from '../../sheirut/quote.js';
+import { mergeSheirutpendVotes } from '../../sheirut/approveSheirutRequests';
+import { memberBacked, MEMBER_BACKED_MESSAGE } from '$lib/nego/outsiderNo';
+
+const rejectHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+    const id = String(params.id);
+    const q = await loadQuote(strapi, id);
+    if (!q) throw new ActionError('NOT_FOUND', 'Request not found');
+    if (q.projectId !== String(params.projectId)) throw new ActionError('NOT_FOUND', 'The request is not of this rikma');
+    if (q.closed) throw new ActionError('CONFLICT', 'This request is already closed');
+
+    const backed = memberBacked({
+        vots: mergeSheirutpendVotes(q.attrs),
+        memberIds: q.memberIds,
+        // A quote the shop put on the table is the rikma's own version.
+        rounds: q.state.rounds.filter((r) => r.side === 'provider').map(() => ({ proposedBy: 'project' })),
+        outsiderId: q.customerId
+    });
+    if (backed) throw new ActionError('CONFLICT', MEMBER_BACKED_MESSAGE);
+
+    await strapi.execute('73updateSheirutpend', { id, data: { archived: true } });
+    return {
+        data: { id, rejected: true },
+        requesterId: q.customerId,
+        updateStrategy: { type: 'none' as const }
+    };
+};
 
 export const rejectSheirutpendConfig: ActionConfig = {
     key: 'rejectSheirutpend',
-    description: 'Reject a product request',
-    graphqlOperation: '73updateSheirutpend',
+    description:
+        'Decline a product request — only while no member of the rikma has backed it (a yes or a quote). After that it is answered with another version (quoteSheirutpend).',
+    graphqlOperation: rejectHandler,
 
     paramSchema: {
         id: {

@@ -17762,6 +17762,7 @@ ${PROMO_DECISION_FIELDS}
           sheirutnegos(pagination: { limit: 100 }) {
             data { id attributes { price quant startDate finnishDate createdAt users_permissions_user { data { id } } } }
           }
+          vots { what order users_permissions_user { data { id } } }
           votes(pagination: { limit: 200 }) {
             data { id attributes { what order users_permissions_user { data { id } } } }
           }

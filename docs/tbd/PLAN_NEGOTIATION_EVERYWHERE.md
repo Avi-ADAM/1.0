@@ -199,7 +199,7 @@ src/lib/server/decision/counter.ts  // counterDecision(decisionId, terms, why): 
 | **N2** ✅ | `counterDecision`, הצבעה והבשלה לפי סבב, כפתור "גרסה אחרת" במקום "לא". **בלי 1.0b**: הגרסה העומדת נשארת בשדות `new*`, וההיסטוריה ב-`negodes` הקיים. כל ה-kinds של `updateProjectDetails` | לא | הפער הבולט |
 | **N3** ✅ (חוץ מ-`event`) | שאר ה-kinds של `updateProjectDetails` ו-`proposeRikmaIdentity`, ו-`splitRule`/`playbook`: הסרת ה-`hasNo` הגנרי שעדיין הורג אותם | לא (אחרי N2) | סגירת 1.2 |
 | **N4** | **כסף**. ~~הצעה נגדית על סכומי `tosplit`~~: **בוטל**. הסכומים נגזרים, ולכן ההצעה הנגדית היחידה על חלוקה היא המועד, וזה כבר מחובר (ראו למטה). מה שנשאר: "קיבלתי X" (כולל 0) ב-`didiget`, ו**צד ההעברה** (מי נותן למי, מתי, ומה קורה כשמשהו לא תקין), שמתוכנן בנפרד ב-[PLAN_MONEY_TRANSFER_CONSENT.md](./PLAN_MONEY_TRANSFER_CONSENT.md) | לא, לחלק של החלוקה | החלוקה סגורה. נשארה קבלת הכסף |
-| **N5** 🟡 (שלב א': מו"מ) | `sheirutpend`: במקום `rejectSheirutpend`, הצעה נגדית על מחיר, כמות ומועד (לקוח מול רקמה, דו-צדדי). `declineMissionRequest`/`declineSpForMashaabim`: הסתרה + הצעה נגדית בסגנון `hideRatsonProposal`. `declineAskmRequest` ברקמה של אחד: מיושר ל-`voteOnAskm` | חלקי | צד הלקוחות והמועמדים |
+| **N5** 🟡 (א': מו"מ ✅, ב': "לא" רק לפני תמיכה ✅) | `sheirutpend`: במקום `rejectSheirutpend`, הצעה נגדית על מחיר, כמות ומועד (לקוח מול רקמה, דו-צדדי). `declineMissionRequest`/`declineSpForMashaabim`: הסתרה + הצעה נגדית בסגנון `hideRatsonProposal`. `declineAskmRequest` ברקמה של אחד: מיושר ל-`voteOnAskm` | חלקי | צד הלקוחות והמועמדים |
 | **N6** | `approveMatanot` עובר להסכמה רגילה (מוצר חדש = אובייקט, כמו ב-`OBJECT_ARCHIVAL`). `approveMeeting`: מועד חלופי | כן | השלמה |
 | **N7** | קוטביות ו-livelock מוטמעים במנוע הגנרי | לפי התכניות שלהם | איכות |
 
@@ -326,6 +326,25 @@ N3, כי "לא" על כסף פוגע יותר מ"לא" על לוגו.
   רק כל עוד אף חבר לא תמך.
 - `rejectRatsonProposal` בלי UI שקורא לו. אפשר למחוק אותו.
 - מועד גם בהצעות הנגדיות של Ask/Askm, אם עוד אין.
+
+### מה נבנה (2026-12-04): N5 שלב ב', ה"לא" מול מי שבא מבחוץ רק כל עוד אף חבר לא תמך
+
+**ההחלטה:** הרקמה רשאית לסרב בפשטות להצעה שבאה מבחוץ (בקשת מוצר, מועמד, הצעת משאב) **כל עוד אף חבר ברקמה לא
+תמך בה**. תמיכה היא "כן" של חבר באחד הסבבים, או גרסה של הרקמה עצמה על השולחן (הצעת מחיר של החנות, הצעה נגדית
+של הרקמה למועמד). מהתמיכה הראשונה והלאה התשובה היא אישור, שיחה או גרסה אחרת, כמו בכל מקום.
+
+**מה נבנה:**
+- **`src/lib/nego/outsiderNo.ts`** (טהור, עם בדיקות): `memberBacked` / `outsiderNoAllowed`. ה"כן" של מי שבא מבחוץ
+  אינו תמיכה, וגם התנגדות של חבר אינה תמיכה. כשאין רשימת חברים, כל מצביע חוץ ממנו נחשב חבר.
+- **השרת מחזיק את הכלל:** `rejectSheirutpend` (נכתב מחדש כ-handler אמיתי; הקודם קרא ל-`73updateSheirutpend` בלי
+  `data`), `declineMissionRequest` (מקבל עכשיו `askId` חובה, ובודק שהמועמדות שייכת לרקמה, למועמד ולמשימה),
+  `declineAskmRequest`. אחרי תמיכה הם מחזירים `CONFLICT`.
+- **ה-UI:** `reqtojoin` / `reqtom` פותחים את ההצעה הנגדית במקום לסרב, עם הודעה (`lev.outsiderNo.backed`).
+  `ProductRequestCard` מסתיר את הסירוב אחרי ה"כן" שלי, ועל `CONFLICT` עובר להצעה אחרת. עמוד הבקשה
+  (`/deals/request/[id]`) מקבל `canRefuse` מה-loader.
+- הכלל נכנס ל-CLAUDE.md, ו-`check:no-veto` מתאר את שלושת ה"לא" האלה כמוגבלים ולא כחוב פתוח.
+
+**מה עוד לא:** `rejectRatsonProposal` (בלי UI, למחיקה), מועדים בהצעות נגדיות של Ask/Askm, ו-`event`.
 
 ## 6. שאלות פתוחות, להחלטה שלך
 

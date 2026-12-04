@@ -114,7 +114,16 @@
           projectId: buble.projectId
         });
 
-        if (!result.success) throw new Error(result.error?.message || 'Failed');
+        if (!result.success) {
+          // N5: a member already backed the request — the "no" is gone, the
+          // answer is another version.
+          if (result.error?.code === 'CONFLICT' && /backed/i.test(String(result.error?.message ?? ''))) {
+            toast.info($t('lev.outsiderNo.backed'));
+            handleCounter();
+            return;
+          }
+          throw new Error(result.error?.message || 'Failed');
+        }
 
         toast.success($t('lev.cards.productRequest.successReject'));
       } catch (err) {
@@ -382,6 +391,9 @@
       {/if}
     </button>
 
+    <!-- N5: the refusal stays only while no member backed the request; my own
+         yes is backing (the server holds the full rule). -->
+    {#if !(buble.already && buble.mypos === true)}
     <button
       class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-red-500 text-red-500 hover:bg-red-50 font-bold rounded-xl transition-all disabled:opacity-50"
       onclick={(e) => { e.stopPropagation(); handleAction('reject'); }}
@@ -389,6 +401,7 @@
     >
       {$t('lev.cards.productRequest.refuse')}
     </button>
+    {/if}
     {#if buble.openPrice}
     <!-- Priced by quote: nothing to approve until the shop names a price. -->
     <button

@@ -4,6 +4,7 @@ import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 import { actionViaProxy } from '$lib/server/actionViaProxy.js';
 import { readDealStages } from '$lib/server/deal/dealChain';
 import { rtKey } from '$lib/realtime/scopes.js';
+import { memberBacked } from '$lib/nego/outsiderNo';
 
 export const load: PageServerLoad = async ({ locals, params, fetch, depends }) => {
   depends(rtKey(`deal:${params.id}`));
@@ -103,6 +104,19 @@ export const load: PageServerLoad = async ({ locals, params, fetch, depends }) =
       // closing (materializeWish settles it with no votes at all).
       dealId: attrs.sheirut?.data?.id ? String(attrs.sheirut.data.id) : null,
       quote,
+      // N5: the seller's plain "no" stays only while no member backed the request
+      // (a yes, or a quote of the shop's own). rejectSheirutpend holds the same rule.
+      canRefuse: !memberBacked({
+        vots: votes.map((v: any) => ({
+          what: v.attributes?.what === true,
+          users_permissions_user: v.attributes?.users_permissions_user
+        })),
+        memberIds: members.map((m: any) => String(m.id)),
+        rounds: (quote?.state?.rounds ?? [])
+          .filter((r: any) => r.side === 'provider')
+          .map(() => ({ proposedBy: 'project' })),
+        outsiderId: user?.id ?? null
+      }),
       stages: await stagesP
     };
   } catch (e: any) {

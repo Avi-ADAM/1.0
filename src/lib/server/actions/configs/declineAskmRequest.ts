@@ -1,8 +1,32 @@
+/**
+ * declineAskmRequest — a rikma of one declines a resource offered by someone
+ * from outside (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N5).
+ *
+ * While no member has backed the offer this plain "no" stays. Once the member
+ * said yes to it or countered it (counterOnAskm), it is answered with another
+ * version or a talk, and this refuses ($lib/nego/outsiderNo).
+ */
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { ActionError } from '../errors.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { memberBacked, MEMBER_BACKED_MESSAGE } from '$lib/nego/outsiderNo';
 
 const declineAskmRequestHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { askmId, existingVotes = [] } = params;
+
+  const read = await strapi.execute('getAskmForFinalize', { id: String(askmId) }, context.jwt, context.fetch);
+  const askm = read?.data?.askm?.data?.attributes;
+  if (!askm) throw new ActionError('NOT_FOUND', 'Offer not found');
+  if (String(askm.project?.data?.id ?? '') !== String(params.projectId)) {
+    throw new ActionError('NOT_FOUND', 'The offer is not of this rikma');
+  }
+  const backed = memberBacked({
+    vots: askm.vots ?? [],
+    memberIds: (askm.project?.data?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id)),
+    rounds: askm.nego_mashes?.data ?? [],
+    outsiderId: askm.users_permissions_user?.data?.id ?? null
+  });
+  if (backed) throw new ActionError('CONFLICT', MEMBER_BACKED_MESSAGE);
 
   const existingVots = existingVotes.map((v: any) => ({
     what: v.what ?? true,

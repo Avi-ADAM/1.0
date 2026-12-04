@@ -306,13 +306,15 @@
             <div class="vote-label">{approveBlockedWhy}</div>
           {/if}
           <div class="seller-btns">
-            <button
-              class="btn-reject"
-              onclick={handleReject}
-              disabled={isProcessing}
-            >
-              {$t('deals.request.reject')}
-            </button>
+            {#if data.canRefuse !== false}
+              <button
+                class="btn-reject"
+                onclick={handleReject}
+                disabled={isProcessing}
+              >
+                {$t('deals.request.reject')}
+              </button>
+            {/if}
             <button
               class="btn-approve"
               onclick={handleApprove}

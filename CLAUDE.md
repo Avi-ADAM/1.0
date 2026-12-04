@@ -306,7 +306,13 @@ them. Change them only deliberately.
   `withdrawCandidacy`, `declineWishOffer`, `cancelResourceBooking`) is sovereign
   and stays. A "no" over someone else's proposal is at most an objection to the
   standing round, with a counter beside it — it never closes the clock. Wanting
-  nothing to change is a counter too: the "keep it as it is" version. `npm run
+  nothing to change is a counter too: the "keep it as it is" version. One
+  exception, from **outside** the rikma (a customer's request, a candidate, an
+  offered resource): the rikma may still decline it plainly **while no member
+  has backed it** — no member's yes on any round, no counter of the rikma's own
+  (`$lib/nego/outsiderNo`, held server-side in `rejectSheirutpend`,
+  `declineMissionRequest`, `declineAskmRequest`). From the first backing on,
+  it is approve · chat · another version. `npm run
   check:no-veto` fails on a new `what: false` or a new `reject*`/`decline*`
   action; the existing ones are listed there as debts that only shrink
   (`docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md` §1.4).
