@@ -79,12 +79,14 @@ export function needsSignIn(body: unknown, publicTools: ReadonlySet<string>): bo
  * `force` is the lazy-auth gate: the mode already decided this call needs an
  * account, so the challenge goes out even though the mode is not 'challenge'.
  */
-export function oauthChallenge(url: URL, opts: { force?: boolean } = {}): Response | null {
+export function oauthChallenge(url: URL, opts: { force?: boolean; resourcePath?: string } = {}): Response | null {
   if (!opts.force && publicModeAllowed(url)) return null;
   if (!opts.force && publicMode() === 'lazy') return null;
 
   const issuer = issuerFor(url);
-  const metadata = `${issuer}/.well-known/oauth-protected-resource`;
+  // A single site's door (/api/mcp/tower) names its own path-suffixed document
+  // (RFC 9728 §3.1), whose `resource` is that door — the URL the person pasted.
+  const metadata = `${issuer}/.well-known/oauth-protected-resource${opts.resourcePath ?? ''}`;
 
   // `scope` names the one scope there is, so the client asks for exactly that
   // instead of everything it can find in the metadata.

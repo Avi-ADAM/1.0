@@ -45,10 +45,15 @@ export function authorizationServerMetadata(url: URL) {
   };
 }
 
-export function protectedResourceMetadata(url: URL) {
+/**
+ * `resourcePath` is the MCP endpoint the document describes: `/api/mcp`, or a
+ * single site's door such as `/api/mcp/tower` (PLAN_MCP_GATEWAY), which a
+ * client finds at `/.well-known/oauth-protected-resource/api/mcp/tower`.
+ */
+export function protectedResourceMetadata(url: URL, resourcePath = '/api/mcp') {
   const issuer = issuerFor(url);
   return {
-    resource: `${issuer}/api/mcp`,
+    resource: `${issuer}${resourcePath}`,
     authorization_servers: [authorizationServerFor(url)],
     bearer_methods_supported: ['header'],
     scopes_supported: ['mcp']
