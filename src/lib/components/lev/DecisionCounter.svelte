@@ -4,9 +4,11 @@
    * instead of a "no" (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N2).
    *
    * The member puts another version of the name / description / link /
-   * restime / code license / values on the table, or "keep it as it is
-   * today" — which is a version too, not a veto. Either way the rikma's clock
-   * starts over and the member's own yes is on the new version.
+   * restime / code license / values / logo / address / playbook on the table,
+   * or "keep it as it is today" — which is a version too, not a veto. Either
+   * way the rikma's clock starts over and the member's own yes is on the new
+   * version. A look is answered with "keep" only: another look is designed in
+   * the look editor (N3).
    */
   import { untrack } from 'svelte';
   import { Portal } from 'bits-ui';
@@ -39,6 +41,10 @@
   let license = $state(start.license ?? 'none');
   let openYears = $state(start.openYears ?? DEFAULT_OPEN_YEARS);
   let ids = $state([...(start.ids ?? [])]);
+  // Another logo: uploaded here, sent as its file id (N3).
+  let picId = $state(/** @type {string | null} */ (null));
+  let picUrl = $state('');
+  let uploading = $state(false);
   let why = $state('');
   let busy = $state(false);
 
@@ -65,6 +71,7 @@
       return terms.ids.length ? terms.ids.map(nameOfValue).join(', ') : $t('lev.decisionCounter.noValues');
     }
     if ('picId' in terms) return $t('lev.decisionCounter.logoVersion');
+    if ('look' in terms) return $t('lev.decisionCounter.lookVersion');
     return '';
   }
 
@@ -74,12 +81,38 @@
     ids = ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
   }
 
+  async function uploadPic(/** @type {Event} */ e) {
+    const input = /** @type {HTMLInputElement} */ (e.currentTarget);
+    const file = input.files?.[0];
+    if (!file || uploading) return;
+    uploading = true;
+    try {
+      const body = new FormData();
+      body.append('files', file);
+      const res = await fetch('/api/upload', { method: 'POST', body });
+      if (!res.ok) throw new Error(`upload ${res.status}`);
+      const data = await res.json();
+      if (!data?.[0]?.id) throw new Error('no file id');
+      picId = String(data[0].id);
+      picUrl = data[0].url ?? '';
+      toast.success($t('lev.decisionCounter.picUploaded'));
+    } catch {
+      toast.error($t('lev.decisionCounter.picUploadFailed'));
+    } finally {
+      uploading = false;
+    }
+  }
+
   function termsFromForm() {
     switch (shape) {
       case 'text':
       case 'longText':
+      case 'plainLong':
       case 'url':
+      case 'slug':
         return { text };
+      case 'pic':
+        return picId ? { picId } : null;
       case 'restime':
         return { restime };
       case 'license':
@@ -151,15 +184,21 @@
         </details>
       {/if}
 
-      {#if shape === 'text' || shape === 'url'}
+      {#if shape === 'text' || shape === 'url' || shape === 'slug'}
         <label class="dc-label">
           {$t('lev.decisionCounter.yourVersion')}
           <input
             class="dc-input"
             type={shape === 'url' ? 'url' : 'text'}
-            dir={shape === 'url' ? 'ltr' : 'auto'}
+            dir={shape === 'text' ? 'auto' : 'ltr'}
             bind:value={text}
           />
+          {#if shape === 'slug'}<small class="dc-hint">{$t('lev.decisionCounter.addressHint')}</small>{/if}
+        </label>
+      {:else if shape === 'plainLong'}
+        <label class="dc-label">
+          {$t('lev.decisionCounter.yourVersion')}
+          <textarea class="dc-input" rows="10" dir="auto" bind:value={text}></textarea>
         </label>
       {:else if shape === 'longText'}
         <div class="dc-label">
@@ -201,7 +240,13 @@
           {/each}
         </fieldset>
       {:else if shape === 'pic'}
-        <p class="dc-sub">{$t('lev.decisionCounter.picOnlyKeep')}</p>
+        <label class="dc-label">
+          {uploading ? $t('lev.decisionCounter.picUploading') : $t('lev.decisionCounter.picUpload')}
+          <input class="dc-input" type="file" accept="image/png,image/jpeg,image/webp" onchange={uploadPic} disabled={uploading} />
+        </label>
+        {#if picUrl}<img class="dc-pic" src={picUrl} alt="" />{/if}
+      {:else if shape === 'look'}
+        <p class="dc-sub">{$t('lev.decisionCounter.lookOnlyKeep')}</p>
       {/if}
 
       <label class="dc-label">
@@ -216,8 +261,8 @@
         <button class="dc-btn dc-keep" onclick={() => send(true)} disabled={busy}>
           {$t('lev.decisionCounter.keep')}
         </button>
-        {#if shape !== 'pic'}
-          <button class="dc-btn dc-send" onclick={() => send(false)} disabled={busy}>
+        {#if shape !== 'look'}
+          <button class="dc-btn dc-send" onclick={() => send(false)} disabled={busy || uploading || (shape === 'pic' && !picId)}>
             {busy ? $t('lev.decisionCounter.sending') : $t('lev.decisionCounter.send')}
           </button>
         {/if}
@@ -289,6 +334,17 @@
     margin-bottom: 12px;
     border: 0;
     padding: 0;
+  }
+  .dc-hint {
+    font-size: 11px;
+    opacity: 0.8;
+  }
+  .dc-pic {
+    display: block;
+    max-width: 120px;
+    max-height: 120px;
+    margin: 0 auto 12px;
+    border-radius: 12px;
   }
   .dc-check {
     display: flex;

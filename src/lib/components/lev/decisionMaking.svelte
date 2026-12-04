@@ -12,6 +12,7 @@
   import { lang } from '$lib/stores/lang.js';
   import Close from '../../celim/close.svelte';
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
 
   // baseUrl removed — actions go through /api/action, not direct GraphQL
   /**
@@ -124,6 +125,15 @@
     st = 115;
     if (kind === 'pic') {
       openmissionName = $t('lev.decision.logoVoteShort');
+      // Only the rounds: the card already shows both logos. They are what
+      // lets a member answer with another logo instead of a "no" (N3).
+      if (askId && projectId) {
+        executeAction('getDecisionDetails', { decisionId: String(askId), projectId: String(projectId) }, { showErrorToast: false })
+          .then((r) => {
+            if (r?.success) decisionRounds = r.data?.rounds ?? null;
+          })
+          .catch((e) => console.warn('getDecisionDetails (pic) failed:', e));
+      }
     } else if (kind === 'saleClaim') {
       const pn = saleClaim?.productName ? ` (${saleClaim.productName})` : '';
       openmissionName = $t('lev.decision.saleConsent', { suffix: pn });
@@ -320,6 +330,12 @@
       counterOpen = true;
       return;
     }
+    // Another time for the split is drawn on the split screen's calendar
+    // (counterSplitRule), not in a form on the card (N3).
+    if (kind === 'splitRule') {
+      goto(`/moach/${projectId}/split`);
+      return;
+    }
     nqty = saleClaim?.standing?.hm ?? saleClaim?.current?.unit ?? 1;
     nprice = saleClaim?.standing?.price ?? 0;
     nstart = toDateInput(saleClaim?.standing?.sqadualed ?? saleClaim?.current?.startDate);
@@ -488,7 +504,7 @@
   onAgree={() => agree()}
   onDecline={() => decline()}
   onNegotiate={openNego}
-  counterable={!!decisionRounds}
+  counterable={!!decisionRounds || kind === 'splitRule'}
   onChat={openSaleClaimChat}
   onHover={hoverc}
   {already}

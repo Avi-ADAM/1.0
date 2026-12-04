@@ -10,6 +10,8 @@ export const decisionRoundQids = {
       kind archived decisionName
       newname newpubdes newprides newFlink newWlink timtoM
       newCodeLicense newCodeLicenseYears
+      newSlug newLook newPlaybook
+      playbookDoc { data { id attributes { body } } }
       newpic { data { id } }
       valluesadd { data { id } }
       valluesles { data { id } }
@@ -18,7 +20,7 @@ export const decisionRoundQids = {
       timegrama { data { id attributes { done } } }
       projects { data { id attributes {
         restime projectName publicDescription descripFor fblink linkToWebsite
-        codeLicense codeLicenseOpenYears
+        codeLicense codeLicenseOpenYears slug look
         profilePic { data { id } }
         user_1s(pagination: { limit: -1 }) { data { id } }
       } } }
@@ -36,6 +38,9 @@ export const decisionRoundQids = {
     $newCodeLicense: String
     $newCodeLicenseYears: Int
     $newpic: ID
+    $newSlug: String
+    $newLook: JSON
+    $newPlaybook: String
     $valluesadd: [ID]
     $valluesles: [ID]
     $vots: [ComponentProjectsVotsInput]
@@ -51,6 +56,9 @@ export const decisionRoundQids = {
       newCodeLicense: $newCodeLicense
       newCodeLicenseYears: $newCodeLicenseYears
       newpic: $newpic
+      newSlug: $newSlug
+      newLook: $newLook
+      newPlaybook: $newPlaybook
       valluesadd: $valluesadd
       valluesles: $valluesles
       vots: $vots

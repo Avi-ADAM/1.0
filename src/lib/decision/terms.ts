@@ -13,6 +13,7 @@
  */
 
 import { normalizeLicenseChange, effectiveLicense } from '$lib/codeLicense/codeLicense';
+import { validateSlug } from '$lib/rikmaAddress/slug.js';
 
 /** The kinds a member may counter from the decision card. */
 export const COUNTERABLE_KINDS = [
@@ -25,7 +26,11 @@ export const COUNTERABLE_KINDS = [
   'codeLicense',
   'vallueadd',
   'vallueles',
-  'pic'
+  'pic',
+  // N3: the rikma's address, its public look, and a playbook.
+  'address',
+  'look',
+  'playbook'
 ] as const;
 export type CounterableKind = (typeof COUNTERABLE_KINDS)[number];
 
@@ -39,11 +44,21 @@ export type Terms =
   | { restime: string }
   | { license: string; openYears: number | null }
   | { ids: string[] }
-  | { picId: string | null };
+  | { picId: string | null }
+  | { look: unknown };
 
 /** How a kind's value is edited, which is what the counter form needs. */
-export function shapeOf(kind: CounterableKind): 'text' | 'longText' | 'url' | 'restime' | 'license' | 'ids' | 'pic' {
+export function shapeOf(
+  kind: CounterableKind
+): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'ids' | 'pic' | 'look' {
   switch (kind) {
+    case 'address':
+      return 'slug';
+    case 'playbook':
+      // Markdown the agents read — edited as plain text, not through the rich editor.
+      return 'plainLong';
+    case 'look':
+      return 'look';
     case 'name':
       return 'text';
     case 'pubdes':
@@ -69,7 +84,9 @@ const TEXT_FIELD: Partial<Record<CounterableKind, string>> = {
   pubdes: 'newpubdes',
   prides: 'newprides',
   newFlink: 'newFlink',
-  newWlink: 'newWlink'
+  newWlink: 'newWlink',
+  address: 'newSlug',
+  playbook: 'newPlaybook'
 };
 
 const PROJECT_TEXT_FIELD: Partial<Record<CounterableKind, string>> = {
@@ -77,7 +94,8 @@ const PROJECT_TEXT_FIELD: Partial<Record<CounterableKind, string>> = {
   pubdes: 'publicDescription',
   prides: 'descripFor',
   newFlink: 'fblink',
-  newWlink: 'linkToWebsite'
+  newWlink: 'linkToWebsite',
+  address: 'slug'
 };
 
 const MAX_TEXT: Partial<Record<CounterableKind, number>> = {
@@ -85,7 +103,8 @@ const MAX_TEXT: Partial<Record<CounterableKind, number>> = {
   newFlink: 500,
   newWlink: 500,
   pubdes: 20000,
-  prides: 20000
+  prides: 20000,
+  playbook: 60000
 };
 
 const relId = (r: any): string | null => {
@@ -113,13 +132,21 @@ export function termsFromDecision(kind: CounterableKind, a: Record<string, any>)
       return { ids: sortedIds(relIds(a?.valluesadd)) };
     case 'vallueles':
       return { ids: sortedIds(relIds(a?.valluesles)) };
+    case 'look':
+      return { look: a?.newLook ?? null };
     default:
       return { picId: relId(a?.newpic) };
   }
 }
 
-/** "Keep it as it is today": the rikma's current value, as terms of this kind. */
-export function keepTerms(kind: CounterableKind, project: Record<string, any>): Terms {
+/**
+ * "Keep it as it is today": the rikma's current value, as terms of this kind.
+ * A playbook's current text is not on the rikma but on the doc the Decision
+ * points at, so that kind reads the Decision.
+ */
+export function keepTerms(kind: CounterableKind, project: Record<string, any>, decision?: Record<string, any>): Terms {
+  if (kind === 'playbook') return { text: String(decision?.playbookDoc?.data?.attributes?.body ?? '') };
+  if (kind === 'look') return { look: project?.look ?? null };
   const pf = PROJECT_TEXT_FIELD[kind];
   if (pf) return { text: String(project?.[pf] ?? '') };
   switch (kind) {
@@ -142,7 +169,16 @@ export function keepTerms(kind: CounterableKind, project: Record<string, any>): 
 export function normalizeTerms(kind: CounterableKind, raw: unknown): Terms | null {
   const r: any = raw ?? {};
   const shape = shapeOf(kind);
-  if (shape === 'text' || shape === 'longText' || shape === 'url') {
+  if (shape === 'slug') {
+    // The address's form only; whether it is free is checked when it is applied.
+    if (typeof r.text !== 'string') return null;
+    const v = validateSlug(r.text);
+    return v.ok ? { text: v.slug } : null;
+  }
+  // A look is answered with "keep it as it is today" only (keepTerms); another
+  // look is designed in the look editor.
+  if (shape === 'look') return null;
+  if (shape === 'text' || shape === 'longText' || shape === 'plainLong' || shape === 'url') {
     if (typeof r.text !== 'string') return null;
     const text = r.text.trim();
     if (text.length > (MAX_TEXT[kind] ?? 20000)) return null;
@@ -185,6 +221,8 @@ export function termsToDecisionVars(kind: CounterableKind, terms: Terms): Record
       return { valluesadd: t.ids };
     case 'vallueles':
       return { valluesles: t.ids };
+    case 'look':
+      return { newLook: t.look };
     default:
       return { newpic: t.picId };
   }

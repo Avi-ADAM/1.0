@@ -64,7 +64,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (!project) throw new ActionError('NOT_FOUND', 'The proposal is not of this rikma');
   const pa = project.attributes ?? {};
 
-  const terms = params.keep === true ? keepTerms(kind, pa) : normalizeTerms(kind, params.terms);
+  const terms = params.keep === true ? keepTerms(kind, pa, d) : normalizeTerms(kind, params.terms);
   if (!terms) throw new ActionError('VALIDATION_FAILED', 'Not a valid version for this proposal');
 
   const standing = termsFromDecision(kind, d);
@@ -137,7 +137,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const counterDecisionConfig: ActionConfig = {
   key: 'counterDecision',
   description:
-    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo) with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
+    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook) with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },

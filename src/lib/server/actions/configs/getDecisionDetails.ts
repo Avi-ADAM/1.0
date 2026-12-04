@@ -78,6 +78,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const kind: string = decAttrs.kind ?? 'unknown';
   const fieldLabel = KIND_LABELS[kind] ?? { he: kind, en: kind };
+  // N3 — the kinds that return early below are countered too, so they carry
+  // their rounds like the rest.
+  const roundsOf = () =>
+    isCounterable(kind)
+      ? readRounds(strapi, context, String(decisionId), String(projectId), kind, decAttrs, projAttrs)
+      : Promise.resolve(null);
 
   // PLAN_SPLIT_SCHEDULE — the rule as data; the card words it in the reader's
   // language (splitRuleText). Read apart from 161, which predates the field.
@@ -118,6 +124,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
           fieldLabel: KIND_LABELS.address,
           currentValue: current?.slug ? displayAddress(current.slug) : '',
           newValue: idDec.newSlug ? displayAddress(idDec.newSlug) : '',
+          rounds: await roundsOf(),
         },
         updateStrategy: { type: 'none' },
       };
@@ -134,6 +141,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
           : null,
         // The public page renders the proposal for members only (loadRikmaPage).
         previewHref: `${base}?lookPreview=${encodeURIComponent(String(decisionId))}`,
+        rounds: await roundsOf(),
       },
       updateStrategy: { type: 'none' },
     };
@@ -180,6 +188,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
           currentValue: String(d.playbookDoc?.data?.attributes?.body ?? ''),
           newValue: String(d.newPlaybook ?? ''),
           roleName: d.playbookRole?.data?.attributes?.roleDescription ?? null,
+          rounds: await roundsOf(),
         },
         updateStrategy: { type: 'none' },
       };
@@ -294,7 +303,7 @@ async function readRounds(
     shape: shapeOf(kind),
     standingOrder: standingOrder(d.vots ?? []),
     terms: termsFromDecision(kind, d),
-    keep: keepTerms(kind, project.attributes ?? {}),
+    keep: keepTerms(kind, project.attributes ?? {}, d),
     history: decodeRounds(d.negodes),
     valueNames,
   };
