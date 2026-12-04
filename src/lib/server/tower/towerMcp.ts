@@ -16,6 +16,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { env } from '$env/dynamic/private';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
+import { towerBase } from '$lib/server/ivoryTower';
 import { getMcpContext } from '$lib/server/mcpContext';
 import { consume } from '$lib/server/mcp/rateLimit';
 import { audit } from '$lib/server/mcp/audit';
@@ -36,9 +37,9 @@ import {
 
 export { TOWER_INSTRUCTIONS } from './vendor/towerMcp.js';
 
-/** The site the tools link back to. */
+/** The site the tools link back to — the same setting the moach library tab reads. */
 export function towerSiteUrl(): string {
-	return (env.TOWER_SITE_URL || 'https://tower.1lev1.com').replace(/\/+$/, '');
+	return towerBase(env.IVORY_TOWER_URL);
 }
 
 const LEV_SITE = 'https://1lev1.com';

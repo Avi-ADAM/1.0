@@ -1,6 +1,6 @@
 # PLAN_MCP_GATEWAY: חיבור MCP אחד לכל אתרי 1lev1, ושער נפרד לכל אתר
 
-> סטטוס: G2 ו-G3 נבנו (2026-12-04). הכלים ב-Ivory-Tower `src/lib/server/mcp/`; כאן הם מוגשים מ-`/api/mcp/tower` (`src/lib/server/tower/`, bundle ב-`vendor/` שנבנה ב-`npm run tower:sync`). חסר: `TOWER_DATABASE_URL` ב-VPS. עד G1, מפתח לא-מוגבל (כל חיבור MCP) מגיע גם למגדל השן; מפתח שמוגבל לרקמות או לפעולות לא.
+> סטטוס: G2 ו-G3 נבנו (2026-12-04). הכלים ב-Ivory-Tower `src/lib/server/mcp/`; כאן הם מוגשים מ-`/api/mcp/tower` (`src/lib/server/tower/`, bundle ב-`vendor/` שנבנה ב-`npm run tower:sync`). חסר: `TOWER_DATABASE_URL` ב-VPS, כתובת ה-Neon של האתר (pooled, ‏`sslmode=require`). הקישורים חזרה הולכים ל-`IVORY_TOWER_URL` (ברירת מחדל `https://ivory-tower.1lev1.com`), אותה הגדרה שלשונית הספרייה במוח קוראת. עד G1, מפתח לא-מוגבל (כל חיבור MCP) מגיע גם למגדל השן; מפתח שמוגבל לרקמות או לפעולות לא.
 > נוגע ב: `src/routes/api/mcp/`, `src/lib/server/mcp/toolManifest.ts`, `src/lib/server/oauth/`,
 > `src/lib/server/apiKeys.ts`, ובריפו `Ivory-Tower` (מגדל השן).
 
@@ -36,7 +36,7 @@
 
 | חלופה | למה לא |
 |---|---|
-| `tower.1lev1.com/api/mcp` ב-Vercel | timeout, משאב OAuth שני, ושני מקומות שבהם מגדירים MCP |
+| `ivory-tower.1lev1.com/api/mcp` ב-Vercel | timeout, משאב OAuth שני, ושני מקומות שבהם מגדירים MCP |
 | ה-VPS קורא ל-API של מגדל השן ב-Vercel ב-HTTP | עוד קפיצה ברשת, ומגדל השן צריך בגלל זה אימות Bearer משלו. נשאר כגיבוי אם החבילה לא תעבוד |
 | לכתוב את הכלים של מגדל השן מחדש בתוך 1.0main | שני עותקים של `repo.ts`, ומישהו בעתיד יחבר `restime` לטיעון |
 
@@ -153,9 +153,7 @@ export const towerTools: TowerToolDef[];
 
 ## 8. שאלות פתוחות
 
-1. **איפה ה-Postgres של מגדל השן**, והאם ה-VPS מגיע אליו (Neon/Supabase דורשים SSL
-   ו-allowlist)? אפשרות אחרת: להעביר את ה-DB ל-Postgres שכבר רץ ב-VPS, ומגדל השן
-   ב-Vercel יתחבר אליו.
+1. **ה-Postgres של מגדל השן** נמצא ב-Neon (2026-12-04), והאתר ב-Vercel ב-`ivory-tower.1lev1.com`. ה-VPS מתחבר ל-Neon דרך האינטרנט. מעבר של שניהם לשרת (DB ב-`mastra-postgres` והאתר ב-Docker) נשאר לשלב של `PLAN_VPS_ONLY`.
 2. **הפגישות והקונצנזוס:** האם יש להם DB משלהם, או שהם כבר מדברים עם ה-API הזה
    (‏magik-meetings ו-consensus1lev1 מעבירים בקשות לכאן)? אם הנתונים שלהם כבר כאן,
    G6 הוא רק `surface` במניפסט, בלי חבילה.
