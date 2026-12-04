@@ -14,6 +14,8 @@ import type {
   ActionContext
 } from './types.js';
 import { authorizeForumParticipant } from './forumAccess.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
+import { isStakeSigner } from '$lib/server/stake/quorum';
 
 /**
  * StrapiClient interface for dependency injection
@@ -243,6 +245,15 @@ export class AuthorizationEngine {
       const projects = result?.data?.usersPermissionsUser?.data?.attributes?.projects_1s?.data || [];
       const isMember = projects.length > 0;
       
+      // A partner rikma's member signs this rikma's value decisions
+      // (PLAN_RIKMA_AS_PARTNER §2.1) without being one of its members.
+      if (!isMember && rule.config?.orStakeSigner) {
+        if (await isStakeSigner(execFromContext(context), String(projectId), userId)) {
+          context.stakeSignerOf = String(projectId);
+          return { authorized: true };
+        }
+      }
+
       if (!isMember) {
         return {
           authorized: false,

@@ -194,6 +194,15 @@ export interface AuthRuleConfig {
   /** Parameter name containing project ID (for projectMember check) */
   projectIdParam?: string;
 
+  /**
+   * projectMember only: also admit a member of a partner rikma — someone who
+   * signs this rikma's value decisions through a rikma-stake
+   * (PLAN_RIKMA_AS_PARTNER §2.1, `$lib/server/stake/quorum`). Set it on the
+   * actions that vote or counter on what moves their share, never on the rest
+   * of the host's moach.
+   */
+  orStakeSigner?: boolean;
+
   /** Parameter name containing sheirutpend ID (for sheirutpendRequester check) */
   sheirutpendIdParam?: string;
 
@@ -459,6 +468,14 @@ export interface ActionContext {
    * devices still update. Absent for server-side and API-key callers.
    */
   clientId?: string;
+
+  /**
+   * Set by the authorization engine, never by a client: the caller was admitted
+   * by `projectMember` + `orStakeSigner` as a member of a partner rikma, not of
+   * this one (the project id named here). An action that also serves internal
+   * kinds refuses them there (PLAN_RIKMA_AS_PARTNER §2.1).
+   */
+  stakeSignerOf?: string;
 
   /**
    * Set only by a server endpoint that takes in a stranger's request on a

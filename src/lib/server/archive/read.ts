@@ -9,6 +9,7 @@
  */
 
 import { gqlStr, run, type Exec } from './gql.js';
+import { quorumIds } from '$lib/server/stake/quorum';
 import { shiftsEnabled } from '$lib/server/shifts/mode.js';
 import { TARGET_META, type TargetKind } from './targets.js';
 import { parseVariantTerms, variantTermsLive } from './variantTerms.js';
@@ -46,6 +47,12 @@ export interface ObjectChangeDecision {
   projectId: string | null;
   projectRestime: string | null;
   memberIds: string[];
+  /**
+   * Who signs it: the members, plus every partner rikma's members — an archive or
+   * edit moves the rikma's value (PLAN_RIKMA_AS_PARTNER §2.1). `memberIds` stays
+   * the rikma's own for the membership rules. Absent = the members (fixtures).
+   */
+  signerIds?: string[];
   rounds: ArchRound[];
   vots: ArchVote[];
   timegramaId: string | null;
@@ -107,6 +114,8 @@ export async function fetchObjectChangeDecision(
   const targetNode = targetKind ? a[TARGET_META[targetKind]?.decisionField]?.data : null;
 
   const project = a.projects?.data?.[0];
+  const memberIds: string[] = (project?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id));
+  const signerIds = await quorumIds(exec, project?.id ?? null, memberIds, kind);
 
   return {
     id: String(node.id),
@@ -123,7 +132,8 @@ export async function fetchObjectChangeDecision(
     memberId: a.archMember?.data?.id ? String(a.archMember.data.id) : null,
     projectId: project?.id ? String(project.id) : null,
     projectRestime: project?.attributes?.restime ?? null,
-    memberIds: (project?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id)),
+    memberIds,
+    signerIds,
     rounds: (a.negoarch ?? []).map(
       (r: any): ArchRound => ({
         ordern: Number(r.ordern ?? 1),
@@ -201,9 +211,15 @@ export function signersOf(decision: ObjectChangeDecision, order: number): string
  * Silence maturation is the other route, and it lives in the timegrama handler.
  */
 export function hasConsensus(decision: ObjectChangeDecision, order: number): boolean {
-  if (decision.memberIds.length === 0) return false;
+  const quorum = quorumOf(decision);
+  if (quorum.length === 0) return false;
   const signed = new Set(signersOf(decision, order));
-  return decision.memberIds.every((id) => signed.has(id));
+  return quorum.every((id) => signed.has(id));
+}
+
+/** Everyone whose yes the standing round waits for (members ∪ partner members). */
+export function quorumOf(decision: ObjectChangeDecision): string[] {
+  return decision.signerIds ?? decision.memberIds;
 }
 
 /** Whether this member still owes an answer on the standing round. */
@@ -212,5 +228,5 @@ export function isMyTurn(
   order: number,
   userId: string,
 ): boolean {
-  return decision.memberIds.includes(String(userId)) && !signersOf(decision, order).includes(String(userId));
+  return quorumOf(decision).includes(String(userId)) && !signersOf(decision, order).includes(String(userId));
 }

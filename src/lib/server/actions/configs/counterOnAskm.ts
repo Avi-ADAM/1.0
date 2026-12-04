@@ -7,6 +7,8 @@
  * the proposer's vote at the new round. The shared OpenMashaabim is untouched.
  */
 
+import { quorumIds } from '$lib/server/stake/quorum';
+import { execFromContext } from '$lib/server/archive/exec.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { normalizeLocationInput, extractRelationId } from './actionUtils.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
@@ -93,8 +95,13 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const projectRes: any = await strapi
     .execute('128getProjectMembersAndRestime', { pid: projectId }, context.jwt, context.fetch)
     .catch(() => null);
-  const memberIds: string[] = (projectRes?.data?.project?.data?.attributes?.user_1s?.data || []).map(
+  // A counter opens a round for every signer, partner rikmas' members included
+  // (PLAN_RIKMA_AS_PARTNER §2.1). Notifying is best-effort, like the read above.
+  const hostMemberIds: string[] = (projectRes?.data?.project?.data?.attributes?.user_1s?.data || []).map(
     (m: any) => String(m.id)
+  );
+  const memberIds: string[] = await quorumIds(execFromContext(context), projectId, hostMemberIds, 'askm').catch(
+    () => hostMemberIds
   );
   const candId = params.candidateUserId != null ? String(params.candidateUserId) : null;
   const recipientIds = Array.from(
@@ -141,7 +148,7 @@ export const counterOnAskmConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to counter a proposal',
     },
   ],

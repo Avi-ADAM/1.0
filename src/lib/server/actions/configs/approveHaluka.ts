@@ -15,6 +15,39 @@ import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { applyTosplitApproval } from '$lib/server/haluka/applyTosplitApproval';
 import { readPlan, shouldDefer, deferAgreedSplit, runAs } from '$lib/server/haluka/splitSchedule';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
+import { gqlStr, run } from '$lib/server/archive/gql.js';
+import { quorumIds } from '$lib/server/stake/quorum';
+import { ActionError } from '../errors.js';
+
+async function assertPartnerSigners(context: any, tosplitId: string, userId: string): Promise<void> {
+  const exec = execFromContext(context);
+  const data = await run(
+    exec,
+    `{ tosplit(id: ${gqlStr(tosplitId)}) { data { attributes {
+      vots { what users_permissions_user { data { id } } }
+      project { data { id attributes { user_1s(pagination: { limit: 500 }) { data { id } } } } }
+    } } } }`,
+    'approveHaluka:partnerSigners'
+  );
+  const a = data?.tosplit?.data?.attributes;
+  const project = a?.project?.data;
+  if (!project) return;
+  const members: string[] = (project.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id));
+  const quorum = await quorumIds(exec, project.id, members, 'tosplit');
+  const outside = quorum.filter((id) => !members.includes(id));
+  if (!outside.length) return;
+  const yes = new Set<string>([
+    userId,
+    ...(a.vots ?? [])
+      .filter((v: any) => v?.what !== false)
+      .map((v: any) => String(v?.users_permissions_user?.data?.id ?? ''))
+  ]);
+  const pending = outside.filter((id) => !yes.has(id));
+  if (pending.length) {
+    throw new ActionError('CONFLICT', 'Members of a partner rikma have not approved this split yet');
+  }
+}
 
 const approveHalukaHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { tosplitId, userId, users = [], halukot = [], sales = [], hervachUpdates = [] } = params;
@@ -25,6 +58,11 @@ const approveHalukaHandler: ActionExecutionHandler = async (params, context, { s
     users_permissions_user: String(u.users_permissions_user?.data?.id || u.id || u)
   }));
   vots.push({ what: true, users_permissions_user: String(userId) });
+
+  // A partner rikma's members sign the split too (PLAN_RIKMA_AS_PARTNER §2.1).
+  // The members' own count stays the card's, as before; theirs is read from the
+  // stored votes, so the split cannot close while one of them has not said yes.
+  await assertPartnerSigners(context, String(tosplitId), String(userId));
 
   // Everyone agreed — on amounts that close later (PLAN_SPLIT_SCHEDULE §4).
   // The split waits for that date and runs on the numbers of that day, exactly
@@ -118,7 +156,7 @@ export const approveHalukaConfig: ActionConfig = {
     },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a member of the project to approve its haluka'
     }
   ],

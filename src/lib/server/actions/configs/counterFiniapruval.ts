@@ -19,6 +19,8 @@
  * timegrama that matures a silent claim).
  */
 
+import { execFromContext } from '$lib/server/archive/exec.js';
+import { quorumIds } from '$lib/server/stake/quorum';
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { calcDeadlineMs, voteUrl } from './actionUtils.js';
@@ -58,8 +60,14 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 
   // The approval's own rikma decides who may negotiate it — not the `projectId`
   // the client sent along.
-  const memberIds: string[] = (fa.mesimabetahalich?.data?.attributes?.project?.data?.attributes?.user_1s?.data ?? []).map(
-    (u: any) => String(u.id)
+  // …and so do partner rikmas' members: approved hours move their share too
+  // (PLAN_RIKMA_AS_PARTNER §2.1).
+  const faProject = fa.mesimabetahalich?.data?.attributes?.project?.data;
+  const memberIds: string[] = await quorumIds(
+    execFromContext(context),
+    faProject?.id ?? null,
+    (faProject?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id)),
+    'finiapruval'
   );
   if (!memberIds.includes(me)) throw new Error('Only a member of this rikma can negotiate its approvals');
 
@@ -195,7 +203,7 @@ export const counterFiniapruvalConfig: ActionConfig = {
     { type: 'jwt', errorMessage: 'You must be logged in to negotiate an approval' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'You must be a member of this rikma to negotiate its approvals'
     }
   ],

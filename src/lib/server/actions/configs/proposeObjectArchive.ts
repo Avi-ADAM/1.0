@@ -17,6 +17,7 @@
  * negotiated details instead of being removed.
  */
 
+import { quorumIds } from '$lib/server/stake/quorum';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { restimeLabel } from './actionUtils.js';
 import {
@@ -134,7 +135,9 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   // ── the immediate paths ─────────────────────────────────────────────────
   // (a) a rikma of one has nobody to ask; (b) withdrawing my own commitment
   // when nothing accrued is a sovereign self-report, not a claim on anyone.
-  const otherMembers = target.memberIds.filter((id) => id !== userId);
+  // "Nobody to ask" counts partner rikmas' members too (PLAN_RIKMA_AS_PARTNER §2.1).
+  const quorum = await quorumIds(exec, target.projectId, target.memberIds, 'archiveObject');
+  const otherMembers = quorum.filter((id) => id !== userId);
   const soleMember = otherMembers.length === 0;
   const sovereignRelease = scope === 'release' && !accrued && target.ownerId === userId;
 

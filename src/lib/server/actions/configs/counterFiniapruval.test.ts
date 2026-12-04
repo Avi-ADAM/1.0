@@ -4,6 +4,14 @@ import { closeFiniapruvalConfig } from './closeFiniapruval';
 import { encodeCounter, parseCounter, standingOrder } from '$lib/finiapruval/rounds';
 import type { ActionExecutionHandler } from '../types';
 
+// No rikma here is held by a partner rikma: the quorum is the members (PLAN_RIKMA_AS_PARTNER K5).
+vi.mock('$lib/server/stake/quorum', () => ({
+  quorumIds: async (_exec: unknown, _pid: unknown, members: Array<string | number>) => members.map(String),
+  stakeSigners: async (_exec: unknown, _pid: unknown, members: Array<string | number>) =>
+    members.map((m) => ({ userId: String(m), via: null, chain: [] })),
+  isStakeSigner: async () => false,
+}));
+
 /**
  * QA_CONCIERGE_E2E C-15 — there is no veto on a finish approval: the answer to a
  * claim you do not accept is the version you would sign (a counter), and the

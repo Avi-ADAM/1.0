@@ -15,6 +15,8 @@
  * Client only needs to send: { pmashId, projectId, what, why? }
  */
 
+import { quorumIds } from '$lib/server/stake/quorum';
+import { execFromContext } from '$lib/server/archive/exec.js';
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { voteIntent } from '../../notifications/intent.js';
@@ -54,7 +56,16 @@ const voteOnPmashHandler: ActionExecutionHandler = async (params, context, { str
   // 2. Fetch project members for quorum
   const projectRes = await strapi.execute('3projectJSONQue', { pid: projectId }, context.jwt, context.fetch);
   const members = projectRes?.data?.project?.data?.attributes?.user_1s?.data ?? [];
-  const memberIds: string[] = members.map((m: any) => String(m.id));
+  // Partner rikmas' members sign this too (PLAN_RIKMA_AS_PARTNER §2.1).
+  const memberIds: string[] = await quorumIds(
+    execFromContext(context),
+    projectId,
+    members.map((m: any) => String(m.id)),
+    'pmash',
+  );
+  if (!memberIds.includes(String(context.userId))) {
+    throw new Error('Only a signer of this rikma may vote on this pending resource');
+  }
   const totalMembers = memberIds.length;
 
   // 3. Calculate orderon server-side
@@ -267,7 +278,7 @@ export const voteOnPmashConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to vote on a pending resource',
     },
   ],

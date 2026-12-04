@@ -146,7 +146,7 @@ export const counterObjectChangeConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a member of the rikma to counter a proposal',
     },
   ],

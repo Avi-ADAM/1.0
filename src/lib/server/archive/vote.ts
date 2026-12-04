@@ -20,6 +20,7 @@ import {
   fetchObjectChangeDecision,
   hasConsensus,
   isMyTurn,
+  quorumOf,
   signersOf,
   standingOrder,
   standingRound,
@@ -107,7 +108,7 @@ export async function signObjectChange(
 
   const extra = extraFor ? await extraFor(decision) : null;
   const uid = String(userId);
-  if (!decision.memberIds.includes(uid) && !extra?.ids.includes(uid)) {
+  if (!quorumOf(decision).includes(uid) && !extra?.ids.includes(uid)) {
     throw new Error('Only a member of the rikma may sign this proposal');
   }
 
@@ -132,13 +133,14 @@ export async function signObjectChange(
   const signed = new Set([...signersOf(decision, order), uid]);
   const round = standingRound(decision);
   const needed = requiredSigners(extra, round);
-  const membersSigned = decision.memberIds.every((id) => signed.has(id));
+  const quorum = quorumOf(decision);
+  const membersSigned = quorum.every((id) => signed.has(id));
   // Only when someone outside the rikma has to sign does an expired clock count here: the
   // members' silence already matured, and the timegrama left the version open for them.
   const membersOk = membersSigned || (needed.length > 0 && clockRanOut(decision));
   const consensus = membersOk && needed.every((id) => signed.has(id));
   const awaiting = [
-    ...(membersOk ? [] : decision.memberIds.filter((id) => !signed.has(id))),
+    ...(membersOk ? [] : quorum.filter((id) => !signed.has(id))),
     ...needed.filter((id) => !signed.has(id)),
   ];
 
@@ -227,7 +229,7 @@ export async function counterObjectChange(
 
   const extra = extraFor ? await extraFor(decision) : null;
   const uid = String(userId);
-  if (!decision.memberIds.includes(uid) && !extra?.ids.includes(uid)) {
+  if (!quorumOf(decision).includes(uid) && !extra?.ids.includes(uid)) {
     throw new Error('Only a member of the rikma may counter this proposal');
   }
 

@@ -12,6 +12,7 @@
  * has been sitting unused in the schema.
  */
 
+import { quorumIds } from '$lib/server/stake/quorum';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { restimeLabel } from './actionUtils.js';
 import { applyObjectChange, setLifecycle, type StandingRound } from '$lib/server/archive/apply.js';
@@ -132,7 +133,9 @@ const handler: ActionExecutionHandler = async (params, context, { notifier, stra
   }
   if (!hasAnyChange(round)) throw new Error('Nothing to change - send at least one new value');
 
-  const otherMembers = target.memberIds.filter((id) => id !== userId);
+  // "Nobody to ask" counts partner rikmas' members too (PLAN_RIKMA_AS_PARTNER §2.1).
+  const quorum = await quorumIds(exec, target.projectId, target.memberIds, 'editObject');
+  const otherMembers = quorum.filter((id) => id !== userId);
 
   // A part of a customer's deal: a version that costs her more than she agreed waits for
   // her signature too, and whatever is applied, the deal follows (C-14,

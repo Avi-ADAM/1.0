@@ -154,7 +154,7 @@ export const submitNegoMashConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to submit a negotiation',
     },
   ],

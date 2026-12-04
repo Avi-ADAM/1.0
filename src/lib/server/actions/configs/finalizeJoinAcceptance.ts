@@ -1,4 +1,5 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { candidacyQuorum } from '$lib/server/nego/candidacyVote.js';
 import { EmailService } from '../../notifications/EmailService.js';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { evaluateAskAcceptance } from '$lib/server/nego/askAcceptance.js';
@@ -120,6 +121,7 @@ const finalizeJoinAcceptanceHandler: ActionExecutionHandler = async (params, con
     callerId: context.userId,
     acceptedUserId,
     clientIds: offerDeal?.clientIds ?? [],
+    quorum: await candidacyQuorum(execFromContext(context), askAttributes, 'ask'),
     now: d,
   });
   if (check.reason !== 'archived') assertStandingRound(expectRound, check.L);
@@ -538,7 +540,7 @@ export const finalizeJoinAcceptanceConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to finalize join acceptance'
     }
   ],

@@ -24,6 +24,8 @@
  * customer have all agreed. Pure; the actions do the reading and writing.
  */
 
+import type { Exec } from '$lib/server/archive/gql.js';
+import { quorumIds as stakeQuorumIds } from '$lib/server/stake/quorum';
 import { computeNegoGate, normId, type NegoGateResult } from './negoGate';
 import { ActionError } from '../actions/errors.js';
 
@@ -61,6 +63,12 @@ export interface CandidacyVoteInput {
   clientIds?: Array<string | number>;
   /** Did the taker apply themselves? False for an assigned offer. Default true. */
   takerApplied?: boolean;
+  /**
+   * Everyone whose yes the standing round waits for — the members plus every
+   * partner rikma's members (`candidacyQuorum`, PLAN_RIKMA_AS_PARTNER §2.1).
+   * Absent = the rikma's own members. Never written back as membership.
+   */
+  quorum?: Array<string | number>;
   now?: Date;
 }
 
@@ -68,7 +76,10 @@ export interface CandidacyVoteResult {
   /** The standing round — the latest `ordern`, 0 when nobody has countered. */
   L: number;
   takerId: string;
+  /** The rikma's own members (`user_1s`) — what membership writes build on. */
   memberIds: string[];
+  /** Who the consent is counted over: `quorum` when given, else `memberIds`. */
+  quorumIds: string[];
   /** DB rows with the caller's vote at L in place of any earlier one of theirs at L. */
   vots: NormalizedVote[];
   gate: NegoGateResult;
@@ -116,6 +127,7 @@ export function evaluateCandidacyVote({
   why = null,
   clientIds = [],
   takerApplied = true,
+  quorum,
   now = new Date()
 }: CandidacyVoteInput): CandidacyVoteResult {
   const nowISO = now.toISOString();
@@ -123,6 +135,7 @@ export function evaluateCandidacyVote({
   const memberIds: string[] = (attrs?.project?.data?.attributes?.user_1s?.data ?? []).map(
     (m: any) => String(m.id)
   );
+  const quorumIds: string[] = quorum ? [...new Set(quorum.map(String))] : memberIds;
   const rounds = candidacyRounds(attrs, side);
   const L = rounds.reduce((max: number, r: any) => Math.max(max, Number(r?.ordern ?? 0)), 0);
 
@@ -147,15 +160,25 @@ export function evaluateCandidacyVote({
     mine
   ];
 
-  const gate = computeNegoGate({ rounds, vots, takerId, memberIds, takerApplied, clientIds });
+  const gate = computeNegoGate({ rounds, vots, takerId, memberIds: quorumIds, takerApplied, clientIds });
 
   const yesAtL = new Set(
     vots.filter((v) => v.what && v.order >= L).map((v) => v.users_permissions_user)
   );
-  const membersPending = memberIds.filter((m) => m !== takerId && !yesAtL.has(m));
-  const allMembersYes = memberIds.length > 0 && membersPending.length === 0 && !gate.hasNo;
+  const membersPending = quorumIds.filter((m) => m !== takerId && !yesAtL.has(m));
+  const allMembersYes = quorumIds.length > 0 && membersPending.length === 0 && !gate.hasNo;
 
-  return { L, takerId, memberIds, vots, gate, allMembersYes, membersPending };
+  return { L, takerId, memberIds, quorumIds, vots, gate, allMembersYes, membersPending };
+}
+
+/**
+ * The quorum of a candidacy: its rikma's members plus every partner rikma's —
+ * a new partner or resource moves everyone's share (PLAN_RIKMA_AS_PARTNER §2.1).
+ */
+export async function candidacyQuorum(exec: Exec, attrs: any, side: CandidacySide): Promise<string[]> {
+  const project = attrs?.project?.data;
+  const members: string[] = (project?.attributes?.user_1s?.data ?? []).map((m: any) => String(m.id));
+  return stakeQuorumIds(exec, project?.id ?? null, members, side);
 }
 
 /**

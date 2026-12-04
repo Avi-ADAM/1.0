@@ -88,6 +88,8 @@ export interface AskAcceptanceInput {
   acceptedUserId?: string | number | null;
   /** The deal's customers who must also sign (`OfferDeal.clientIds`); empty for ordinary offers. */
   clientIds?: Array<string | number>;
+  /** Members plus partner rikmas' members (`candidacyQuorum`); absent = the members. */
+  quorum?: Array<string | number>;
   /** Injectable clock (tests). */
   now?: Date;
 }
@@ -97,6 +99,7 @@ export function evaluateAskAcceptance({
   callerId,
   acceptedUserId = null,
   clientIds = [],
+  quorum,
   now = new Date(),
 }: AskAcceptanceInput): AskAcceptanceResult {
   const attrs = askAttributes ?? {};
@@ -110,6 +113,7 @@ export function evaluateAskAcceptance({
     callerId,
     clientIds,
     takerApplied: !assignedOffer,
+    quorum,
     now,
   });
 

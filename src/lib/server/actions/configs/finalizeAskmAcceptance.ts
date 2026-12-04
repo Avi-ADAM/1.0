@@ -17,13 +17,14 @@
  *     (`refetchScope`), so nobody signs a stale copy of these terms.
  */
 
+import { execFromContext } from '$lib/server/archive/exec.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import {
   runResourceAskmAcceptance,
   activateRecurringEngine,
 } from '../helpers/runResourceAskmAcceptance.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
-import { evaluateCandidacyVote, assertStandingRound } from '../../nego/candidacyVote.js';
+import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../../nego/candidacyVote.js';
 import { loadCandidacyDeal } from '$lib/server/deal/offerDeal.js';
 import { askmSpId, askmTakerApplied } from '../../nego/askmAssigned.js';
 import { ActionError } from '../errors.js';
@@ -72,6 +73,7 @@ const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, con
     callerId: context.userId,
     clientIds: offerDeal?.clientIds ?? [],
     takerApplied: askmTakerApplied(attrs),
+    quorum: await candidacyQuorum(execFromContext(context), attrs, 'askm'),
     now,
   });
   assertStandingRound(expectRound, vote.L);
@@ -189,7 +191,7 @@ export const finalizeAskmAcceptanceConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to accept a resource request'
     }
   ],

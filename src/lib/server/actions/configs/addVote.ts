@@ -5,13 +5,15 @@
  * תומך ב-pend (users component) ו-sheirutpend (vots component)
  */
 
+import { quorumIds } from '$lib/server/stake/quorum';
+import { execFromContext } from '$lib/server/archive/exec.js';
 import { loadQuote } from '../../sheirut/quote.js';
 import { providerCanApprove } from '$lib/sheirut/quoteState';
 import type { ActionConfig, ActionExecutionHandler } from '../types';
 import { createSheirutFromPendingConfig } from './createSheirutFromPending';
 import { addVoteConsentSpec } from '$lib/consent/specs/addVote';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama';
-import { evaluateCandidacyVote, assertStandingRound } from '../../nego/candidacyVote';
+import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../../nego/candidacyVote';
 import { ActionError } from '../errors.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { addAskwantYes, approveAskwant } from '../../sheirut/approveSheirutRequests';
@@ -78,6 +80,7 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
       side: 'ask',
       callerId: userId,
       takerApplied: attrs.open_mission?.data?.attributes?.isRishon !== true,
+      quorum: await candidacyQuorum(execFromContext(context), attrs, 'ask'),
       now
     });
     assertStandingRound(params.expectRound, vote.L);
@@ -234,7 +237,14 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
     // Fetch Project Members to get count
     const projectRes = await strapi.execute('3projectJSONQue', { pid: projectId }, context.jwt, context.fetch);
     const members = projectRes?.data?.project?.data?.attributes?.user_1s?.data || [];
-    const totalMembers = members.length;
+    // Partner rikmas' members sign a service proposal too (PLAN_RIKMA_AS_PARTNER §2.1).
+    const memberIds: string[] = await quorumIds(
+      execFromContext(context),
+      projectId,
+      members.map((m: any) => String(m.id)),
+      'sheirutpend'
+    );
+    const totalMembers = memberIds.length;
 
     // Add our new vote temporarily for calculation (since DB might not be refreshed yet in local state)
     const newVoteObj = {
@@ -259,7 +269,6 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
     });
 
     // Count Positive Project Member Votes
-    const memberIds = members.map((m: any) => String(m.id));
     const positiveMemberVotes = votesAtOrder.filter((v: any) => {
       const isPositive = v.attributes.what === true || v.attributes.what === 'true' || v.attributes.what === 1;
       const voterId = String(v.attributes.users_permissions_user?.data?.id || v.attributes.users_permissions_user?.id || v.attributes.ide);
@@ -341,7 +350,12 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
     if (!project || String(project.id) !== String(projectId)) {
       throw new ActionError('FORBIDDEN', `Askwant ${id} does not belong to project ${projectId}`);
     }
-    const memberIds = (project.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id));
+    const memberIds = await quorumIds(
+      execFromContext(context),
+      project.id,
+      (project.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id)),
+      'askwant'
+    );
     if (!memberIds.includes(String(userId))) {
       throw new ActionError('FORBIDDEN', 'Only a member of the rikma can answer a service request');
     }
@@ -592,7 +606,7 @@ export const addVoteConfig: ActionConfig = {
     {
       type: 'projectMember',
       config: {
-        projectIdParam: 'projectId'
+        projectIdParam: 'projectId', orStakeSigner: true
       },
       errorMessage: 'Must be a project member to vote'
     }

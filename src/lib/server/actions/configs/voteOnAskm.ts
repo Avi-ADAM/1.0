@@ -1,5 +1,6 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
-import { evaluateCandidacyVote, assertStandingRound } from '../../nego/candidacyVote.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
+import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../../nego/candidacyVote.js';
 import { ActionError } from '../errors.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
@@ -54,7 +55,13 @@ const voteOnAskmHandler: ActionExecutionHandler = async (params, context, { stra
     throw new ActionError('FORBIDDEN', `Askm ${askmId} does not belong to project ${projectId}`);
   }
 
-  const vote = evaluateCandidacyVote({ attrs, side: 'askm', callerId: context.userId, what: voteWhat });
+  const vote = evaluateCandidacyVote({
+    attrs,
+    side: 'askm',
+    callerId: context.userId,
+    what: voteWhat,
+    quorum: await candidacyQuorum(execFromContext(context), attrs, 'askm'),
+  });
   assertStandingRound(expectRound, vote.L);
   const voteOrder = vote.L;
 
@@ -94,7 +101,7 @@ export const voteOnAskmConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to vote on a resource request',
     },
   ],

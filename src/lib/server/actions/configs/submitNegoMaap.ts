@@ -174,7 +174,7 @@ export const submitNegoMaapConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to counter-offer on a resource cycle',
     },
   ],

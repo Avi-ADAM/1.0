@@ -1,4 +1,5 @@
 import type { ActionConfig } from '../types.js';
+import { quorumIds } from '$lib/server/stake/quorum';
 import { roundHours } from '$lib/timers/precision.js';
 import { allSigned, roundOf, standingOrder, voterId } from '$lib/finiapruval/rounds.js';
 import { isHoursApproval } from '$lib/finiapruval/kind.js';
@@ -30,7 +31,14 @@ export const closeFiniapruvalConfig: ActionConfig = {
 
         const mba = fa.mesimabetahalich?.data;
         const mbaa = mba?.attributes;
-        const memberIds: string[] = (mbaa?.project?.data?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id));
+        // Approved hours move every share: partner rikmas' members sign too
+        // (PLAN_RIKMA_AS_PARTNER §2.1).
+        const memberIds: string[] = await quorumIds(
+            execFromContext(context),
+            mbaa?.project?.data?.id ?? null,
+            (mbaa?.project?.data?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id)),
+            'finiapruval'
+        );
 
         // `projectId` comes from the client; the approval's own rikma is what counts.
         if (memberIds.length > 0 && !memberIds.includes(String(context.userId))) {
@@ -212,7 +220,7 @@ export const closeFiniapruvalConfig: ActionConfig = {
         { type: 'jwt', errorMessage: 'You must be logged in to vote' },
         {
             type: 'projectMember',
-            config: { projectIdParam: 'projectId' },
+            config: { projectIdParam: 'projectId', orStakeSigner: true },
             errorMessage: 'You must be a member of this project to vote'
         }
     ],

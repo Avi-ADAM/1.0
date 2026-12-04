@@ -17,6 +17,7 @@
  * Reads and writes run as the service after the membership check below.
  */
 
+import { needsPartnerSigners } from '$lib/stake/decisionScope';
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionExecutionHandler } from '../types';
 import { ActionError } from '../errors.js';
@@ -63,6 +64,11 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const project = (d.projects?.data ?? []).find((p: any) => String(p.id) === projectId);
   if (!project) throw new ActionError('NOT_FOUND', 'The proposal is not of this rikma');
   const pa = project.attributes ?? {};
+  // The auth rule admits a partner rikma's member; only a value kind is theirs to
+  // counter (PLAN_RIKMA_AS_PARTNER §2.1) — the rikma's name and links are not.
+  if (context.stakeSignerOf && !needsPartnerSigners(kind)) {
+    throw new ActionError('FORBIDDEN', 'Only a member of the rikma may counter this proposal');
+  }
 
   const terms = params.keep === true ? keepTerms(kind, pa, d) : normalizeTerms(kind, params.terms);
   if (!terms) throw new ActionError('VALIDATION_FAILED', 'Not a valid version for this proposal');
@@ -148,7 +154,7 @@ export const counterDecisionConfig: ActionConfig = {
   },
   authRules: [
     { type: 'jwt', errorMessage: 'Must be authenticated' },
-    { type: 'projectMember', config: { projectIdParam: 'projectId' }, errorMessage: 'Must be a member of the rikma' }
+    { type: 'projectMember', config: { projectIdParam: 'projectId', orStakeSigner: true }, errorMessage: 'Must be a member of the rikma' }
   ],
   notification: {
     when: (_p, r) => !!r?.data?.round,

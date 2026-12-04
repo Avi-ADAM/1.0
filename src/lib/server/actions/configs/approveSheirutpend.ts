@@ -25,7 +25,7 @@ export const approveSheirutpendConfig: ActionConfig = {
         {
             type: 'projectMember',
             config: {
-                projectIdParam: 'projectId'
+                projectIdParam: 'projectId', orStakeSigner: true
             },
             errorMessage: 'Must be a project member to approve requests'
         }

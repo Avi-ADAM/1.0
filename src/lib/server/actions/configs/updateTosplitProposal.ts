@@ -197,7 +197,7 @@ export const updateTosplitProposalConfig: ActionConfig = {
   },
   authRules: [
     { type: 'jwt', errorMessage: 'Must be authenticated' },
-    { type: 'projectMember', config: { projectIdParam: 'projectId' }, errorMessage: 'Only members of the rikma can edit its split' }
+    { type: 'projectMember', config: { projectIdParam: 'projectId', orStakeSigner: true }, errorMessage: 'Only members of the rikma can edit its split' }
   ],
   updateStrategy: { type: 'refetchScope', config: { dataKeys: ['halukas'] } },
   realtime: {

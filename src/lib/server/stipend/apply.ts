@@ -19,6 +19,7 @@ import {
   type Exec
 } from '$lib/server/archive/gql.js';
 import { normalizeTerms } from '$lib/stipend/computeStipendEquity.js';
+import { quorumIds } from '$lib/server/stake/quorum';
 import type { StipendTerms } from '$lib/stipend/types.js';
 import { closeStipendDecision, type StipendDecisionKind, type Vot } from './decision.js';
 
@@ -51,6 +52,11 @@ export interface StipendDecision {
   projectId: string | null;
   projectRestime: string | null;
   memberIds: string[];
+  /**
+   * A program dilutes partner rikmas too, so their members sign it
+   * (PLAN_RIKMA_AS_PARTNER §2.1). Absent = the members (a pledge, fixtures).
+   */
+  quorumIds?: string[];
   funderId: string | null;
   recipientId: string | null;
   programId: string | null;
@@ -82,7 +88,7 @@ export function signerIds(decision: StipendDecision): string[] {
   const base =
     decision.kind === 'stipendPledge'
       ? ([decision.funderId, decision.recipientId].filter(Boolean).map(String) as string[])
-      : decision.memberIds;
+      : (decision.quorumIds ?? decision.memberIds);
   return Array.from(
     new Set(decision.funderId ? [...base, String(decision.funderId)] : base)
   );
@@ -144,6 +150,8 @@ export async function fetchStipendDecision(
   if (a.kind !== 'stipendProgram' && a.kind !== 'stipendPledge') return null;
 
   const project = a.projects?.data?.[0];
+  const memberIds: string[] = (project?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id));
+  const quorum = await quorumIds(exec, project?.id ?? null, memberIds, a.kind);
   const rounds: StipendDecisionRound[] = (a.negostip ?? []).map((r: any) => {
     const t = normalizeTerms({
       mode: r.mode,
@@ -177,7 +185,8 @@ export async function fetchStipendDecision(
     why: a.archWhy ?? null,
     projectId: project?.id ? String(project.id) : null,
     projectRestime: project?.attributes?.restime ?? null,
-    memberIds: (project?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id)),
+    memberIds,
+    quorumIds: quorum,
     funderId: a.stipFunder?.data?.id ? String(a.stipFunder.data.id) : null,
     recipientId: a.stipRecipient?.data?.id ? String(a.stipRecipient.data.id) : null,
     programId: a.stipendProgram?.data?.id ? String(a.stipendProgram.data.id) : null,

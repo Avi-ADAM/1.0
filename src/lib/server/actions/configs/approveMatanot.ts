@@ -21,7 +21,7 @@ export const approveMatanotConfig: ActionConfig = {
     { type: 'jwt', errorMessage: 'Must be logged in to approve a product' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Only project members can approve products'
     }
   ],

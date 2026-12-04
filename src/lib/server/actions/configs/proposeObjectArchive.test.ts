@@ -1,5 +1,13 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { proposeObjectArchiveConfig } from './proposeObjectArchive.js';
+
+// No rikma here is held by a partner rikma: the quorum is the members (PLAN_RIKMA_AS_PARTNER K5).
+vi.mock('$lib/server/stake/quorum', () => ({
+  quorumIds: async (_exec: unknown, _pid: unknown, members: Array<string | number>) => members.map(String),
+  stakeSigners: async (_exec: unknown, _pid: unknown, members: Array<string | number>) =>
+    members.map((m) => ({ userId: String(m), via: null, chain: [] })),
+  isStakeSigner: async () => false,
+}));
 
 const handler = proposeObjectArchiveConfig.graphqlOperation as any;
 

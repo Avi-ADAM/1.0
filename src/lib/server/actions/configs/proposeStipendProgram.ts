@@ -23,6 +23,7 @@
  * possible, but it is the budget-first exception, not the shape to design for.
  */
 
+import { quorumIds } from '$lib/server/stake/quorum';
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { restimeLabel } from './actionUtils.js';
@@ -315,7 +316,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
 
   // A rikma of one has nobody left to ask; the proposal is unanimous the moment
   // it is made.
-  const others = project.memberIds.filter((id) => id !== userId);
+  // …partner rikmas' members included: a program dilutes them too (PLAN_RIKMA_AS_PARTNER §2.1).
+  const others = (await quorumIds(exec, projectId, project.memberIds, 'stipendProgram')).filter((id) => id !== userId);
   if (others.length === 0) {
     const decision = await fetchStipendDecision(exec, opened.decisionId);
     if (decision) {

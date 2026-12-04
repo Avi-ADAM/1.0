@@ -18,6 +18,14 @@ import { finalizeAskmAcceptanceConfig } from './finalizeAskmAcceptance';
 import { voteOnAskmConfig } from './voteOnAskm';
 import type { ActionExecutionHandler } from '../types';
 
+// No rikma here is held by a partner rikma: the quorum is the members (PLAN_RIKMA_AS_PARTNER K5).
+vi.mock('$lib/server/stake/quorum', () => ({
+  quorumIds: async (_exec: unknown, _pid: unknown, members: Array<string | number>) => members.map(String),
+  stakeSigners: async (_exec: unknown, _pid: unknown, members: Array<string | number>) =>
+    members.map((m) => ({ userId: String(m), via: null, chain: [] })),
+  isStakeSigner: async () => false,
+}));
+
 const finalize = finalizeAskmAcceptanceConfig.graphqlOperation as ActionExecutionHandler;
 const voteNo = voteOnAskmConfig.graphqlOperation as ActionExecutionHandler;
 

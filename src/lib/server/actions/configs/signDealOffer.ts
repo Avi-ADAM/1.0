@@ -17,6 +17,8 @@
  * - There is no "no" to cast here. She approves, or talks it over in the deal's chat.
  */
 
+import { candidacyQuorum } from '$lib/server/nego/candidacyVote.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { loadCandidacyDeal } from '$lib/server/deal/offerDeal.js';
 import { evaluateAskAcceptance } from '$lib/server/nego/askAcceptance.js';
@@ -50,7 +52,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     // The same merge a member's approval uses: her yes replaces any earlier row of hers at
     // this round, and the DB's rows — not a client's array — are what is written back.
     memberIds = (attrs.project?.data?.attributes?.user_1s?.data ?? []).map((m: any) => String(m.id));
-    const check = evaluateAskAcceptance({ askAttributes: attrs, callerId: me, clientIds: deal.clientIds });
+    const check = evaluateAskAcceptance({
+      askAttributes: attrs,
+      callerId: me,
+      clientIds: deal.clientIds,
+      quorum: await candidacyQuorum(execFromContext(context), attrs, 'ask'),
+    });
     assertStandingRound(params.expectRound, check.L);
     const w = await run('120addVoteToAsk', { askId: id, vots: check.vots });
     if (w?.errors?.length) throw new Error(`Could not record the signature: ${JSON.stringify(w.errors).slice(0, 300)}`);

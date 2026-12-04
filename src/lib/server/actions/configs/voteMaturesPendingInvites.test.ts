@@ -19,6 +19,14 @@ import { firePendingInvites } from '$lib/server/invites/pendingInvites.js';
 import { voteOnPendmConfig } from './voteOnPendm';
 import { voteOnPmashConfig } from './voteOnPmash';
 
+// No rikma here is held by a partner rikma: the quorum is the members (PLAN_RIKMA_AS_PARTNER K5).
+vi.mock('$lib/server/stake/quorum', () => ({
+  quorumIds: async (_exec: unknown, _pid: unknown, members: Array<string | number>) => members.map(String),
+  stakeSigners: async (_exec: unknown, _pid: unknown, members: Array<string | number>) =>
+    members.map((m) => ({ userId: String(m), via: null, chain: [] })),
+  isStakeSigner: async () => false,
+}));
+
 const members = { data: { project: { data: { attributes: { user_1s: { data: [{ id: '5' }, { id: '6' }] } } } } } };
 // User 6 already said yes in round 0; user 5's yes completes the consensus.
 const priorYes = [{ what: true, order: 0, ide: 6, zman: '2026-10-26T09:00:00.000Z', users_permissions_user: { data: { id: '6' } } }];

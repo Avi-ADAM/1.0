@@ -26,6 +26,7 @@ import { signObjectChange } from '$lib/server/archive/vote.js';
 import { dealSignersFor } from '$lib/server/sheirut/dealEdit.js';
 import { signStipend } from '$lib/server/stipend/vote.js';
 import { signRikmaStakeConfig } from './rikmaStake.js';
+import { quorumIds } from '$lib/server/stake/quorum';
 import { signPromoDecision } from '$lib/server/promotions/decision';
 import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
 import { applySplitRuleDecision } from '$lib/server/haluka/splitSchedule';
@@ -444,8 +445,21 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
     context.fetch,
   );
   const members: any[] = projectRes?.data?.project?.data?.attributes?.user_1s?.data ?? [];
-  const totalMembers = members.length;
-  const memberIds = members.map((m: any) => String(m.id));
+  // A value kind is signed by the members of partner rikmas too, an internal one
+  // by this rikma's own (PLAN_RIKMA_AS_PARTNER §2.1, $lib/stake/decisionScope).
+  const memberIds = await quorumIds(
+    execFromContext(context),
+    projectId,
+    members.map((m: any) => String(m.id)),
+    // The stored kind, never the client's: `kind: 'pic'` on a restime decision
+    // must not drop the partner members from its count.
+    decisionData.attributes.kind ?? kind,
+  );
+  const totalMembers = memberIds.length;
+  // The auth rule admits a partner member for any kind; an internal one is not theirs.
+  if (!memberIds.includes(String(userId))) {
+    throw new Error('Only a signer of this rikma may vote on this decision');
+  }
 
   // 3. Normalize vots. A vote belongs to a round ($lib/decision/rounds): a
   //    counter-proposal opens a new one, and only the standing round counts.
@@ -671,7 +685,9 @@ export const voteOnDecisionConfig: ActionConfig = {
     { type: 'jwt' },
     {
       type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
+      // A partner rikma's member signs the value kinds; each branch below
+      // re-checks that this kind is theirs to sign.
+      config: { projectIdParam: 'projectId', orStakeSigner: true },
       errorMessage: 'Must be a project member to vote on a decision',
     },
   ],

@@ -31,6 +31,8 @@ export const DECISION_KIND_SCOPE = {
   pendMatana: 'value',
   /** Licensing the rikma's code is licensing an asset everyone owns a part of. */
   codeLicense: 'value',
+  /** How and when the rikma's income is split is how everyone's share is paid. */
+  splitRule: 'value',
 
   // ── internal ─────────────────────────────────────────────────────────────
   pic: 'internal',
@@ -71,8 +73,12 @@ export const FLOW_SCOPE = {
   pmash: 'value',
   ask: 'value',
   askm: 'value',
+  /** An application to bring a resource (weget). */
+  maap: 'value',
   finiapruval: 'value',
   sheirutpend: 'value',
+  /** Someone asks to receive the rikma's service — it commits the rikma's work. */
+  askwant: 'value',
   tosplit: 'value',
 } as const satisfies Record<string, DecisionScope>;
 
