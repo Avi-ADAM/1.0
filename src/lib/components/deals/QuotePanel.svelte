@@ -10,7 +10,13 @@
    * Customer: the seller's version can be accepted, or answered with another.
    * Either way, the waiting side sees who holds the turn and when silence
    * turns the last version into the deal.
+   *
+   * A version is price, quantity and dates together (PLAN_NEGOTIATION_EVERYWHERE
+   * N5): "yes, but next week" is a counter, not a refusal. `?counter=1` on the
+   * page opens the form — the lev card's counter button lands here.
    */
+  import { onMount } from 'svelte';
+  import { page } from '$app/state';
   import Money from '$lib/components/money/Money.svelte';
   import { t, isRtl } from '$lib/translations';
   import { toast } from 'svelte-sonner';
@@ -34,7 +40,20 @@
   let price = $state<number | null>(null);
   let quant = $state<number>(1);
   let note = $state('');
+  let startDay = $state('');
+  let endDay = $state('');
   let busy = $state(false);
+
+  // ISO → yyyy-mm-dd for <input type="date">, and back (start of that day, UTC).
+  const toDay = (iso: string | null) => (iso ? String(iso).slice(0, 10) : '');
+  const fromDay = (day: string) => (day ? new Date(`${day}T00:00:00.000Z`).toISOString() : null);
+  const showDay = (iso: string | null) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? '' : `${d.getUTCDate()}.${d.getUTCMonth() + 1}.${d.getUTCFullYear()}`;
+  };
+  const datesLine = (s: string | null, f: string | null) =>
+    s || f ? `📅 ${showDay(s) || '…'} – ${showDay(f) || '…'}` : '';
 
   const myTurn = $derived(quote.turn === side && !(side === 'customer' && quote.acceptedByCustomer));
   const canAccept = $derived(side === 'customer' && customerCanAccept(quote));
@@ -64,8 +83,14 @@
     price = quote.price;
     quant = quote.quant || 1;
     note = '';
+    startDay = toDay(quote.startDate);
+    endDay = toDay(quote.finnishDate);
     formOpen = true;
   }
+
+  onMount(() => {
+    if (page.url.searchParams.get('counter') === '1') openForm();
+  });
 
   async function run(actionKey: string, params: Record<string, unknown>, okMsg: string) {
     if (busy) return;
@@ -96,7 +121,14 @@
     if (price === null || !Number.isFinite(Number(price)) || Number(price) < 0) return;
     run(
       'quoteSheirutpend',
-      { sheirutpendId, price: Number(price), quant: Number(quant) || 1, note: note.trim() },
+      {
+        sheirutpendId,
+        price: Number(price),
+        quant: Number(quant) || 1,
+        startDate: fromDay(startDay),
+        finnishDate: fromDay(endDay),
+        note: note.trim()
+      },
       $t('deals.quote.sent')
     );
   };
@@ -117,6 +149,9 @@
       {#if quote.quant !== 1}
         <span class="calc"><Money amount={quote.price ?? 0} /> × {quote.quant}</span>
       {/if}
+    {/if}
+    {#if datesLine(quote.startDate, quote.finnishDate)}
+      <span class="calc">{datesLine(quote.startDate, quote.finnishDate)}</span>
     {/if}
   </div>
 
@@ -141,6 +176,7 @@
               {#if r.price === null}{$t('deals.quote.byQuote')}{:else}<Money
                   amount={totalOf(r.price, r.quant) ?? 0}
                 />{/if}
+              {#if datesLine(r.startDate, r.finnishDate)}<small> · {datesLine(r.startDate, r.finnishDate)}</small>{/if}
             </span>
           </li>
         {/each}
@@ -158,6 +194,15 @@
         <span>{$t('deals.quote.quantity')}</span>
         <input type="number" min="1" step="1" bind:value={quant} />
       </label>
+      <label>
+        <span>{$t('deals.quote.startDate')}</span>
+        <input type="date" bind:value={startDay} />
+      </label>
+      <label>
+        <span>{$t('deals.quote.finnishDate')}</span>
+        <input type="date" bind:value={endDay} min={startDay || undefined} />
+      </label>
+      <p class="hint wide">{$t('deals.quote.datesHint')}</p>
       <label class="wide">
         <span>{$t('deals.quote.note')}</span>
         <input type="text" maxlength="300" placeholder={$t('deals.quote.notePlaceholder')} bind:value={note} />
@@ -224,6 +269,7 @@
   .now {
     display: flex;
     align-items: baseline;
+    flex-wrap: wrap;
     gap: 10px;
   }
   .amount {
@@ -275,6 +321,7 @@
     font-size: 12px;
   }
   .form label.wide,
+  .form .wide,
   .form .draft-total,
   .form .btns {
     grid-column: 1 / -1;

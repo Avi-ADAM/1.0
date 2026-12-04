@@ -3,6 +3,7 @@ import {
   buildQuoteState,
   customerCanAccept,
   providerCanApprove,
+  quoteDates,
   sideOf,
   silenceOutcome,
   totalOf
@@ -139,5 +140,47 @@ describe('openingPrice', () => {
 describe('plainExcerpt', () => {
   it('keeps lines and drops tags', () => {
     expect(plainExcerpt('<p>2 קולה</p><p>גבינה צהובה&nbsp;200 גר׳</p>')).toBe('2 קולה\nגבינה צהובה 200 גר׳');
+  });
+});
+
+// N5 (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md): the dates are terms of the
+// version, negotiated with the price.
+describe('dates on the table', () => {
+  const S = '2026-12-10T00:00:00.000Z';
+  const F = '2026-12-20T00:00:00.000Z';
+
+  it('the standing dates are the request\'s, which every round mirrors', () => {
+    const st = buildQuoteState(
+      {
+        price: 10,
+        quant: 1,
+        startDate: S,
+        finnishDate: F,
+        users_permissions_user: { data: { id: CUSTOMER } },
+        sheirutnegos: {
+          data: [
+            { id: 1, attributes: { price: 12, quant: 1, startDate: null, finnishDate: null, createdAt: '2026-12-01T00:00:00Z', users_permissions_user: { data: { id: GROCER } } } }
+          ]
+        }
+      },
+      [GROCER]
+    );
+    expect(st.startDate).toBe(S);
+    expect(st.finnishDate).toBe(F);
+    // A round written before dates were negotiated carries none of its own.
+    expect(st.rounds[0].startDate).toBeNull();
+  });
+
+  it('a date left out keeps the standing one; an empty one clears it', () => {
+    const standing = { startDate: S, finnishDate: F };
+    expect(quoteDates({}, standing)).toEqual(standing);
+    expect(quoteDates({ finnishDate: '2026-12-25' }, standing)).toEqual({ startDate: S, finnishDate: '2026-12-25T00:00:00.000Z' });
+    expect(quoteDates({ startDate: '' }, standing)).toEqual({ startDate: null, finnishDate: F });
+  });
+
+  it('refuses an end before the start, and a date that is not one', () => {
+    const standing = { startDate: S, finnishDate: F };
+    expect(quoteDates({ finnishDate: '2026-12-01' }, standing)).toBeNull();
+    expect(quoteDates({ startDate: 'tomorrow-ish' }, standing)).toBeNull();
   });
 });

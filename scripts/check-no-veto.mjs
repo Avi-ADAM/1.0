@@ -51,14 +51,22 @@ const WHAT_FALSE = {
 };
 
 /** The speaker gives up their own commitment. Allowed for good. */
-const SOVEREIGN = new Set(['declineOpenMission', 'declineWishOffer']);
+const SOVEREIGN = new Set([
+    'declineOpenMission',
+    'declineWishOffer',
+    // A candidate turning down a need the matcher suggested for their own
+    // resource (mashsuggest) — "not for me", not a veto on anyone.
+    'declineSpForMashaabim'
+]);
 
 /** A veto over someone else's proposal, kept until its step lands. */
 const DEBT = {
-    rejectSheirutpend: 'N5: counter on price/quantity/date',
-    declineMissionRequest: 'N5: hide + counter (hideRatsonProposal style)',
-    declineSpForMashaabim: 'N5: hide + counter',
-    declineAskmRequest: 'N5: align with voteOnAskm',
+    // N5: these answer someone from outside the rikma whom no member backs yet.
+    // A counter sits beside each (quote with price/quantity/dates; counterOnAsk;
+    // counterOnAskm); whether the outsider-only "no" stays is still open.
+    rejectSheirutpend: 'N5: counter = quoteSheirutpend; outsider "no" kept for now',
+    declineMissionRequest: 'N5: counter = counterOnAsk; outsider "no" kept for now (rikma of one)',
+    declineAskmRequest: 'N5: counter = counterOnAskm; outsider "no" kept for now (rikma of one)',
     rejectRatsonProposal: 'N5: hideRatsonProposal replaces it — verify no UI calls it, then delete'
 };
 

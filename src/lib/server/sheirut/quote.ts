@@ -121,14 +121,21 @@ export async function writeRound(
   q: LoadedQuote,
   userId: string,
   price: number,
-  quant: number
+  quant: number,
+  dates: { startDate: string | null; finnishDate: string | null } = {
+    startDate: q.state.startDate,
+    finnishDate: q.state.finnishDate
+  }
 ): Promise<number> {
   const order = q.state.order + 1;
   const now = new Date().toISOString();
+  // A round is a whole version — the dates ride on it with the price (N5).
   await strapi.execute('361createSheirutnego', {
     sheirutpend: q.id,
     price,
     quant,
+    startDate: dates.startDate,
+    finnishDate: dates.finnishDate,
     userId: String(userId),
     publishedAt: now
   });
@@ -136,7 +143,13 @@ export async function writeRound(
   // it read the request itself, not its rounds.
   await strapi.execute('73updateSheirutpend', {
     id: q.id,
-    data: { price, quant, total: Math.round(price * quant * 100) / 100 }
+    data: {
+      price,
+      quant,
+      total: Math.round(price * quant * 100) / 100,
+      startDate: dates.startDate,
+      finnishDate: dates.finnishDate
+    }
   });
   // The author's own yes at the new order — it is what moves `addVote`'s
   // consensus to this round, so a member's later approval signs *this* version.

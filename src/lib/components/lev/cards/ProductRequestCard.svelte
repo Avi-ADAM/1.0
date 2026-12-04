@@ -19,6 +19,12 @@
     goto(`/deals/request/${buble.id}`);
   }
 
+  // Another price, quantity or date: the request page opens its quote form
+  // (PLAN_NEGOTIATION_EVERYWHERE N5) — a counter, beside the refusal.
+  function handleCounter() {
+    goto(`/deals/request/${buble.id}?counter=1`);
+  }
+
 
   let isProcessing = $state(false);
   let isCreatingChat = $state(false);
@@ -392,6 +398,13 @@
       {$t('deals.quote.propose')}
     </button>
     {:else}
+    <button
+      class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 font-bold rounded-xl transition-all disabled:opacity-50"
+      onclick={(e) => { e.stopPropagation(); handleCounter(); }}
+      disabled={isProcessing}
+    >
+      {$t('deals.quote.counter')}
+    </button>
     <button
       class="flex-2 py-2 bg-gradient-to-r from-barbi to-mpink text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all disabled:opacity-50"
       onclick={(e) => { e.stopPropagation(); handleAction('approve'); }}

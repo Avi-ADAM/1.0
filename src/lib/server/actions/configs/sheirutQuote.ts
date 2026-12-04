@@ -19,7 +19,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
-import { customerCanAccept, sideOf } from '$lib/sheirut/quoteState';
+import { customerCanAccept, quoteDates, sideOf } from '$lib/sheirut/quoteState';
 import {
   loadQuote,
   postToRequestChat,
@@ -31,6 +31,12 @@ import {
 } from '../../sheirut/quote.js';
 import { createSheirutFromPendingConfig } from './createSheirutFromPending.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+
+const fmtDay = (iso: string | null) => {
+  if (!iso) return '…';
+  const d = new Date(iso);
+  return `${d.getUTCDate()}.${d.getUTCMonth() + 1}.${d.getUTCFullYear()}`;
+};
 
 const fmtAmount = (n: number) =>
   Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/, '');
@@ -76,8 +82,12 @@ const quoteHandler: ActionExecutionHandler = async (params, context, util) => {
 
   const quantRaw = params.quant === undefined || params.quant === null ? q.state.quant : Number(params.quant);
   const quant = Number.isFinite(quantRaw) && quantRaw > 0 ? quantRaw : 1;
+  // The dates are terms too (N5): a date left out keeps the standing one.
+  const dates = quoteDates({ startDate: params.startDate, finnishDate: params.finnishDate }, q.state);
+  if (!dates) throw new Error('The dates are not valid (the end is before the start?)');
+  const datesMoved = dates.startDate !== q.state.startDate || dates.finnishDate !== q.state.finnishDate;
 
-  const order = await writeRound(strapi, q, String(context.userId), price, quant);
+  const order = await writeRound(strapi, q, String(context.userId), price, quant, dates);
   await resetQuoteClock(strapi, q);
 
   const total = Math.round(price * quant * 100) / 100;
@@ -85,6 +95,7 @@ const quoteHandler: ActionExecutionHandler = async (params, context, util) => {
     (side === 'provider' ? '💬 הצעת מחיר' : '💬 הצעה נגדית') +
     `: ${fmtAmount(total)}` +
     (quant !== 1 ? ` (${fmtAmount(price)} × ${fmtAmount(quant)})` : '') +
+    (datesMoved ? ` · 📅 ${fmtDay(dates.startDate)}–${fmtDay(dates.finnishDate)}` : '') +
     (String(note).trim() ? ` — ${String(note).trim()}` : '');
   await postToRequestChat(strapi, q, String(context.userId), line);
 
@@ -95,7 +106,7 @@ const quoteHandler: ActionExecutionHandler = async (params, context, util) => {
       : q.memberIds.filter((m) => m !== String(context.userId));
 
   return {
-    data: { sheirutpendId: q.id, order, price, quant, total, side },
+    data: { sheirutpendId: q.id, order, price, quant, total, side, ...dates },
     sheirutpendId: q.id,
     recipientIds,
     updateStrategy: { type: 'none' as const }
@@ -105,12 +116,14 @@ const quoteHandler: ActionExecutionHandler = async (params, context, util) => {
 export const quoteSheirutpendConfig: ActionConfig = {
   key: 'quoteSheirutpend',
   description:
-    'Customer or seller puts a price version on a product request (a sheirutnego round), mirrored onto the request, with a fresh restime clock.',
+    'Customer or seller puts a version (price, quantity, dates) on a product request (a sheirutnego round), mirrored onto the request, with a fresh restime clock.',
   graphqlOperation: quoteHandler,
   paramSchema: {
     sheirutpendId: { type: 'string', required: true },
     price: { type: 'number', required: true },
     quant: { type: 'number', required: false },
+    startDate: { type: 'string', required: false, description: 'ISO; left out = the standing date, null/"" = no date' },
+    finnishDate: { type: 'string', required: false, description: 'ISO; left out = the standing date, null/"" = no date' },
     note: { type: 'string', required: false }
   },
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to quote a price' }],

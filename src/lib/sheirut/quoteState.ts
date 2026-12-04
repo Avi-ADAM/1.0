@@ -24,6 +24,13 @@ export interface QuoteRound {
   order: number;
   price: number | null;
   quant: number | null;
+  /**
+   * When the work or delivery starts / ends (PLAN_NEGOTIATION_EVERYWHERE N5).
+   * Null on a round written before dates were negotiated: those rounds left
+   * the request's dates as they were.
+   */
+  startDate: string | null;
+  finnishDate: string | null;
   byUserId: string;
   side: QuoteSide;
   createdAt: string | null;
@@ -36,6 +43,9 @@ export interface QuoteState {
   price: number | null;
   quant: number;
   total: number | null;
+  /** The dates on the table — mirrored onto the request by every round. */
+  startDate: string | null;
+  finnishDate: string | null;
   /** No price on the table yet: only a quote can move this forward. */
   openPrice: boolean;
   /** Who put the current version on the table. */
@@ -97,7 +107,15 @@ export function buildQuoteState(attrs: any, memberIds: Array<string | number>): 
       const side: QuoteSide | null =
         byUserId && byUserId === customerId ? 'customer' : members.has(byUserId) ? 'provider' : null;
       return side
-        ? { price: num(n.a.price), quant: num(n.a.quant), byUserId, side, createdAt: n.a.createdAt ?? null }
+        ? {
+            price: num(n.a.price),
+            quant: num(n.a.quant),
+            startDate: n.a.startDate ?? null,
+            finnishDate: n.a.finnishDate ?? null,
+            byUserId,
+            side,
+            createdAt: n.a.createdAt ?? null
+          }
         : null;
     })
     .filter((r: any): r is Omit<QuoteRound, 'order'> => r !== null)
@@ -119,6 +137,8 @@ export function buildQuoteState(attrs: any, memberIds: Array<string | number>): 
     price,
     quant,
     total: totalOf(price, quant),
+    startDate: attrs?.startDate ?? null,
+    finnishDate: attrs?.finnishDate ?? null,
     openPrice: price === null,
     lastSide,
     turn: lastSide === 'customer' || acceptedByCustomer ? 'provider' : 'customer',
@@ -186,6 +206,28 @@ export function openingPrice(p: {
 }): number | null {
   if (p.pricingMode !== 'quote' && typeof p.price === 'number' && Number.isFinite(p.price)) return p.price;
   return typeof p.budget === 'number' && p.budget > 0 ? p.budget : null;
+}
+
+/**
+ * The dates a counter puts on the table: what the form sent, the standing ones
+ * for a date it left out, `null` from the form to clear one. An end before the
+ * start is not a version — null.
+ */
+export function quoteDates(
+  sent: { startDate?: unknown; finnishDate?: unknown },
+  standing: { startDate: string | null; finnishDate: string | null }
+): { startDate: string | null; finnishDate: string | null } | null {
+  const one = (v: unknown, fallback: string | null): string | null | undefined => {
+    if (v === undefined) return fallback;
+    if (v === null || v === '') return null;
+    const d = new Date(String(v));
+    return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
+  };
+  const startDate = one(sent.startDate, standing.startDate);
+  const finnishDate = one(sent.finnishDate, standing.finnishDate);
+  if (startDate === undefined || finnishDate === undefined) return null;
+  if (startDate && finnishDate && Date.parse(finnishDate) < Date.parse(startDate)) return null;
+  return { startDate, finnishDate };
 }
 
 /** Plain text of a rich-text body, clipped — for a chat line. */

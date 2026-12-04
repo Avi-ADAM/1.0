@@ -17752,13 +17752,15 @@ ${PROMO_DECISION_FIELDS}
           price
           quant
           total
+          startDate
+          finnishDate
           users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
           project { data { id attributes { projectName restime user_1s { data { id } } } } }
           forum { data { id } }
           sheirut { data { id attributes { isApruved archived } } }
           matanots { data { id attributes { name pricingMode } } }
           sheirutnegos(pagination: { limit: 100 }) {
-            data { id attributes { price quant createdAt users_permissions_user { data { id } } } }
+            data { id attributes { price quant startDate finnishDate createdAt users_permissions_user { data { id } } } }
           }
           votes(pagination: { limit: 200 }) {
             data { id attributes { what order users_permissions_user { data { id } } } }
@@ -17768,11 +17770,13 @@ ${PROMO_DECISION_FIELDS}
     }
   }`,
 
-  '361createSheirutnego': `mutation CreateSheirutnego($sheirutpend: ID!, $price: Float, $quant: Float, $userId: ID!, $publishedAt: DateTime!) {
+  '361createSheirutnego': `mutation CreateSheirutnego($sheirutpend: ID!, $price: Float, $quant: Float, $startDate: DateTime, $finnishDate: DateTime, $userId: ID!, $publishedAt: DateTime!) {
     createSheirutnego(data: {
       sheirutpend: $sheirutpend
       price: $price
       quant: $quant
+      startDate: $startDate
+      finnishDate: $finnishDate
       users_permissions_user: $userId
       isOriginal: false
       publishedAt: $publishedAt
