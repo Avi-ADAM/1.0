@@ -28,6 +28,7 @@
     "check:translatable": "node scripts/check-translatable.mjs",
     "check:ui-hebrew": "node scripts/check-ui-hebrew.mjs",
     "check:dir": "node scripts/check-dir.mjs",
+    "check:no-veto": "node scripts/check-no-veto.mjs",
     "scheduler": "node scripts/scheduler/scheduler.mjs",
     "smoke": "node scripts/smoke/smoke.mjs",
     "android:apk": "tauri android build --debug --apk --target aarch64",

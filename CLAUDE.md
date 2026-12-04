@@ -29,6 +29,7 @@ SvelteKit + Svelte 5 app, npm, Node 22.
 | `npm run check:translatable` | Verifies the UGC translation manifest (`src/lib/translation/fields.js`) against the generated Strapi schema. |
 | `npm run check:ui-hebrew` | Fails on Hebrew typed straight into `.svelte` markup on the screens localised so far (see i18n section). |
 | `npm run check:dir` | Fails on direction-bound layout (`dir="rtl"`, `ml-`/`text-right`, `margin-left:`) anywhere in `src/` — layout is logical start/end, direction comes from `<html dir>` (see i18n section). |
+| `npm run check:no-veto` | Fails on a new `what: false` vote or a new `reject*`/`decline*` action — a "no" is allowed only on the speaker's own commitment (see "Consent & decisions"). |
 
 Tests are colocated (`*.test.ts` / `*.integration.test.ts` / `*.pbt.test.ts`
 property-based via fast-check) and run on the `happy-dom`/`jsdom` environment.
@@ -299,6 +300,16 @@ them. Change them only deliberately.
   the separate consensus site) · negotiate (a more precise counter-claim that
   ping-pongs until both sides sign the same version)** — never a hard reject.
   "I received nothing" is expressed as a counter to quantity/amount 0, not a veto.
+
+- **The only "no" is on your own commitment.** Declining, withdrawing or
+  cancelling something *the speaker* would owe (`declineOpenMission`,
+  `withdrawCandidacy`, `declineWishOffer`, `cancelResourceBooking`) is sovereign
+  and stays. A "no" over someone else's proposal is at most an objection to the
+  standing round, with a counter beside it — it never closes the clock. Wanting
+  nothing to change is a counter too: the "keep it as it is" version. `npm run
+  check:no-veto` fails on a new `what: false` or a new `reject*`/`decline*`
+  action; the existing ones are listed there as debts that only shrink
+  (`docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md` §1.4).
 
 - **Silence is consent, at the rikma's pace.** Any standing claim stays open for
   the project's `restime` (via `timegrama`). No response in time ⇒ the last
