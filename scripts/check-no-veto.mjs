@@ -47,7 +47,6 @@ const WHAT_FALSE = {
     // Not a vote at all.
     'src/routes/(reg)/moach/[projectId]/sales/manage/promotions/+page.svelte': [2, 'wizard step named "what"'],
     // Debts.
-    'src/lib/components/lev/halukaask.svelte': [2, 'DEBT N4: tosplit "no" closes the clock — needs a counter on amounts'],
     'src/lib/server/actions/configs/declineAskmRequest.ts': [1, 'DEBT N5: one-member rikma Askm veto — align with voteOnAskm']
 };
 

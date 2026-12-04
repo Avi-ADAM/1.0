@@ -71,7 +71,6 @@
   let miDatan = [];
   let error1;
   let idL;
-  let no = $state(false);
   let masa = $state(false);
   function percentage(partialValue, totalValue) {
     return (100 * partialValue) / totalValue;
@@ -257,13 +256,15 @@
   import { shadowSignFromCookie } from '$lib/client/shadowSign';
   import { addVoteConsentSpec } from '$lib/consent/specs/addVote';
   import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
-  async function nego(alr) {
-    already = true;
-    console.log('nego');
-    no = false;
+  // The card's counter button. A split's amounts are derived from the
+  // rikma's missions and resources, so there is nothing to counter in them;
+  // what is on the table is *when* it closes (counterTosplitDate). A member
+  // who thinks the numbers are wrong talks — the error is fixed where it came
+  // from (the hours, the sale), not by voting the split down
+  // (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N4).
+  function nego() {
     masa = true;
     isOpen = true;
-    console.log(no);
   }
 
   // Open the consensus mediation discussion for this split (one number term
@@ -279,82 +280,12 @@
     isOpen = false;
     masa = false;
   }
-  function decline(alr) {
-    if (alr == 'alr') {
-      alert('soon');
-    } else {
-      already = true;
-
-      no = true;
-      isOpen = true;
-      //create why alert (from smui) add validation for minimum
-      // send why with userss, create way to show why for all agreed users and for them to response.
-    }
-  }
-  let why = $state();
   let isOpen = $state(false);
 
-  async function afterwhy() {
-    if (why.length > 20) {
-      isOpen = false;
-      already = true;
-      noofusersNo += 1;
-      noofusersWaiting -= 1;
-      ser = xyz();
-      // Snapshot before the optimistic append — the server appends this user's
-      // vote itself, so don't hand it a list that already includes them.
-      const priorVotes = Array.isArray(users) ? [...users] : [];
-      appendOptimisticVote({ what: false, why });
-      try {
-        const voteParams = {
-          type: 'tosplit',
-          id: pendId,
-          projectId,
-          existingComponentData: priorVotes,
-          what: false,
-          why,
-          order: 0
-        };
-        const result = await executeAction('addVote', voteParams);
-        if (result.success) {
-          miDatan = result.data;
-          coinLapach();
-          // Phase 1 shadow signing — best-effort, no UI dependency.
-          shadowSignFromCookie(addVoteConsentSpec, voteParams);
-        } else {
-          error1 = result.error;
-        }
-      } catch (e) {
-        error1 = e;
-        console.log(error1);
-      }
-    } else {
-      console.log('decline', why);
-      alert($t('lev.diun.minChars', { count: 20 }));
-      already = false;
-    }
-  }
   const close = () => {
     isOpen = false;
-    no = false;
     masa = false;
-    already = false;
-    allr = false;
-    rect = false;
   };
-
-  function afternego(event) {
-    isOpen = false;
-    no = false;
-    masa = false;
-    //dispach or update  coin to negotiable state
-  }
-
-  let rect = $state(false);
-  let allr = $state(false);
-  async function afreact() {
-    console.log('todo');
-  }
 
 
   let u = $t('lev.hoverHint.splitVote');
@@ -404,45 +335,12 @@
             />
           </svg></button
         >
-        {#if no === true}
-          <input
-            minlength="26"
-            type="text"
-            bind:value={why}
-            placeholder={$t('lev.halukaask.offerRejected')}
-          />
-          <button onclick={afterwhy}>{$t('lev.cards.confirmApprove')}</button>
-        {:else if rect === true}
-          <div class="text-center">
-            <h1>
-              {$t('lev.halukaask.canRespond')}
-              {mypos === false ? $t('lev.halukaask.decline') : $t('lev.halukaask.approve')}
-              {$t('lev.halukaask.theOffer')}
-              <br />
-              {$t('lev.halukaask.referToPrevious')}
-            </h1>
-            <small style="color: red;">{$t('lev.halukaask.previousResponse')}</small>
-            {#if whyno.length > 0}<h4
-                style="color:var(--barbi-pink); font-size: 13px;"
-              >
-                {whyno.join(' ~ ')}
-              </h4>{/if}
-            <br />
-            <lebel for="yu">{$t('lev.halukaask.yourResponseLabel')}</lebel>
-            <input
-              id="yu"
-              minlength="26"
-              type="text"
-              bind:value={why}
-              placeholder={$t('lev.halukaask.yourResponse')}
-            />
-            <button onclick={afreact}>{$t('lev.cards.confirmApprove')}</button>
-          </div>
-        {:else if masa === true}
+        {#if masa === true}
           <!-- Negotiating a split = a structured mediation discussion in the
                consensus app. The signed decision is persisted and comes back to
                the haluka card for every member; the vote there stays the formal
                approval channel. -->
+          <SplitCloseDate tosplitId={pendId} {projectId} {closesAt} />
           <div class="text-center p-2">
             <h2 class="text-barbi font-bold">
               {$t('lev.haluka.bridge.openDiscussionHint')}
@@ -464,10 +362,9 @@
 </DialogOverlay>
 <Cards
   onAgree={agree}
-  onDecline={decline}
+  onNego={nego}
   onHover={hoverc}
   {isVisible}
-  {why}
   bind:users
   bind:already
   bind:noofusersOk
