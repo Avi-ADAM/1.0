@@ -139,7 +139,7 @@
 
   let ser = $state(xyz());
 
-  // The transfer clock (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md T2). Until the server says it is
+  // The transfer clock (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md T2). Until the server says it is
   // on, `transfer` stays null and the card keeps its two old buttons.
   /** @type {any} */
   let transfer = $state(null);
@@ -160,7 +160,7 @@
     }
   });
 
-  /** @param {string} act @param {{ amount?: number, evidence?: string[] }} [input] */
+  /** @param {string} act @param {{ amount?: number, evidence?: string[], dueAt?: string }} [input] */
   async function transferAct(act, input = {}) {
     if (transferBusy) return;
     transferBusy = true;

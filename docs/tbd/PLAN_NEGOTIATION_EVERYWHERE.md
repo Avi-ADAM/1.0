@@ -79,7 +79,7 @@ return markDone();          // ← "לא" אחד = ההחלטה מתה, בלי �
 | זרימה | איפה | מה קורה | הערה |
 |---|---|---|---|
 | **חלוקת רווחים** (`tosplit`) | `halukaask.svelte`, `timegrama/tosplit.svelte:106` | ~~`what:false` סוגר את השעון~~ ✅ אין כבר "לא" בכרטיס (2026-12-04) | **הסכומים נגזרים** מהמשימות, המשאבים והמכירות, ולכן הם לא עומדים לדיון. מה שעומד לדיון הוא רק **מתי**, ובשביל זה יש `counterTosplitDate`. ראו N4 |
-| **אישור קבלת כסף** (`haluka`) | `didigetCard.svelte` | אין "לא", אבל גם אין "לא קיבלתי": רק אישור או שיחה. (ה-`what:false` הגולמי שהיה ב-`didiget.svelte` היה קוד מת ונמחק) | "לא קיבלתי" צריך להיות **הצעה נגדית של סכום 0**. ההעברה עצמה (שעון, איחור, חלקי, מחלוקת): [PLAN_MONEY_TRANSFER_CONSENT.md](./PLAN_MONEY_TRANSFER_CONSENT.md) |
+| **אישור קבלת כסף** (`haluka`) | `didigetCard.svelte` | אין "לא", אבל גם אין "לא קיבלתי": רק אישור או שיחה. (ה-`what:false` הגולמי שהיה ב-`didiget.svelte` היה קוד מת ונמחק) | "לא קיבלתי" צריך להיות **הצעה נגדית של סכום 0**. ההעברה עצמה (שעון, איחור, חלקי, מחלוקת): [PLAN_MONEY_TRANSFER_CONSENT.md](../inprogress/PLAN_MONEY_TRANSFER_CONSENT.md) |
 | **בקשת מוצר** (`sheirutpend`) | `rejectSheirutpend.ts`, `timegrama/sheirutpend.svelte:111` | דחייה, והתנגדות סוגרת | לקוח מבקש ורקמה דוחה. זה בדיוק המקום ל"כן, אבל במחיר/מועד אחר" |
 | **דחיית מועמד** | `declineMissionRequest.ts` (`OpenMission.declined`) | המועמד מסומן כנדחה | צריך להפוך להצעה נגדית או להסתרה בסגנון `hideRatsonProposal` |
 | **דחיית הצעת משאב** | `declineSpForMashaabim.ts` (`Sp.declinedm`) | ההצעה נדחית | כנ"ל |
@@ -198,7 +198,7 @@ src/lib/server/decision/counter.ts  // counterDecision(decisionId, terms, why): 
 | **N1** ✅ | `src/lib/decision/rounds.ts` + `terms.ts` הטהורים, עם בדיקות | לא | תשתית |
 | **N2** ✅ | `counterDecision`, הצבעה והבשלה לפי סבב, כפתור "גרסה אחרת" במקום "לא". **בלי 1.0b**: הגרסה העומדת נשארת בשדות `new*`, וההיסטוריה ב-`negodes` הקיים. כל ה-kinds של `updateProjectDetails` | לא | הפער הבולט |
 | **N3** ✅ (חוץ מ-`event`) | שאר ה-kinds של `updateProjectDetails` ו-`proposeRikmaIdentity`, ו-`splitRule`/`playbook`: הסרת ה-`hasNo` הגנרי שעדיין הורג אותם | לא (אחרי N2) | סגירת 1.2 |
-| **N4** | **כסף**. ~~הצעה נגדית על סכומי `tosplit`~~: **בוטל**. הסכומים נגזרים, ולכן ההצעה הנגדית היחידה על חלוקה היא המועד, וזה כבר מחובר (ראו למטה). מה שנשאר: "קיבלתי X" (כולל 0) ב-`didiget`, ו**צד ההעברה** (מי נותן למי, מתי, ומה קורה כשמשהו לא תקין), שמתוכנן בנפרד ב-[PLAN_MONEY_TRANSFER_CONSENT.md](./PLAN_MONEY_TRANSFER_CONSENT.md) | לא, לחלק של החלוקה | החלוקה סגורה. נשארה קבלת הכסף |
+| **N4** | **כסף**. ~~הצעה נגדית על סכומי `tosplit`~~: **בוטל**. הסכומים נגזרים, ולכן ההצעה הנגדית היחידה על חלוקה היא המועד, וזה כבר מחובר (ראו למטה). מה שנשאר: "קיבלתי X" (כולל 0) ב-`didiget`, ו**צד ההעברה** (מי נותן למי, מתי, ומה קורה כשמשהו לא תקין), שמתוכנן בנפרד ב-[PLAN_MONEY_TRANSFER_CONSENT.md](../inprogress/PLAN_MONEY_TRANSFER_CONSENT.md) | לא, לחלק של החלוקה | החלוקה סגורה. נשארה קבלת הכסף |
 | **N5** 🟡 (א': מו"מ ✅, ב': "לא" רק לפני תמיכה ✅) | `sheirutpend`: במקום `rejectSheirutpend`, הצעה נגדית על מחיר, כמות ומועד (לקוח מול רקמה, דו-צדדי). `declineMissionRequest`/`declineSpForMashaabim`: הסתרה + הצעה נגדית בסגנון `hideRatsonProposal`. `declineAskmRequest` ברקמה של אחד: מיושר ל-`voteOnAskm` | חלקי | צד הלקוחות והמועמדים |
 | **N6** | `approveMatanot` עובר להסכמה רגילה (מוצר חדש = אובייקט, כמו ב-`OBJECT_ARCHIVAL`). `approveMeeting`: מועד חלופי | כן | השלמה |
 | **N7** | קוטביות ו-livelock מוטמעים במנוע הגנרי | לפי התכניות שלהם | איכות |

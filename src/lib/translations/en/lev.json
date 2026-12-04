@@ -197,7 +197,13 @@
         "partial": "Only part arrived",
         "none": "Nothing arrived",
         "reaffirm": "I sent all of it",
-        "refused": "That is not possible right now. Someone may have answered already — try refreshing."
+        "refused": "That is not possible right now. Someone may have answered already — try refreshing.",
+        "proposeDelay": "Ask for another date",
+        "approveDelay": "Approve the new date",
+        "counterDelay": "Propose another date",
+        "delayLabel": "By when?",
+        "statusDelayMine": "You proposed paying by {{due}}. With no answer by {{date}}, that date is set.",
+        "statusDelayTheirs": "Paying by {{due}} was proposed. With no answer by {{date}}, that date is set."
       }
     },
     "customerSale": {

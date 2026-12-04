@@ -39,7 +39,7 @@ const confirmHalukaHandler: ActionExecutionHandler = async (params, context, dep
   if (kind !== 'send' && kind !== 'receive') throw new Error('Invalid kind: must be "send" or "receive"');
 
   // The two old buttons are two acts of the transfer state machine:
-  // "sent" starts the receiver's clock, "received" settles in full (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md).
+  // "sent" starts the receiver's clock, "received" settles in full (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md).
   // The side is checked there, against usersend / userrecive.
   const res = await transferActHandler(
     { halukaId, projectId, act: kind === 'send' ? 'sent' : 'receivedFull' },

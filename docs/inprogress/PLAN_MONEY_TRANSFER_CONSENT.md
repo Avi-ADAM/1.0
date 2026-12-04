@@ -1,10 +1,10 @@
 # העברת כסף בין שני אנשים: שעון, איחור, ו"משהו לא תקין"
 
-> מצב: **tbd**, מסמך תכנון. נכתב 2026-11-30.
-> נולד מ-[PLAN_NEGOTIATION_EVERYWHERE.md](./PLAN_NEGOTIATION_EVERYWHERE.md) §1.3 ושלב N4 ("לא קיבלתי" ב-`didiget`).
+> מצב: **inprogress**. נכתב 2026-11-30. T0–T2 דולקים, T3 נבנה 2026-12-04 (בלי התזכורות). הבא: T4.
+> נולד מ-[PLAN_NEGOTIATION_EVERYWHERE.md](../tbd/PLAN_NEGOTIATION_EVERYWHERE.md) §1.3 ושלב N4 ("לא קיבלתי" ב-`didiget`).
 > נקרא לפני: `CLAUDE.md` §"Consent & decisions", [PLAN_STIPEND.md](../done/PLAN_STIPEND.md) §6 (התקדים הקיים),
-> [PLAN_DEADLOCK_PREVENTION.md](./PLAN_DEADLOCK_PREVENTION.md), [PLAN_MONEY_RAILS.md](./PLAN_MONEY_RAILS.md),
-> [PLAN_NEGOTIATION_POLARITY.md](../inprogress/PLAN_NEGOTIATION_POLARITY.md).
+> [PLAN_DEADLOCK_PREVENTION.md](../tbd/PLAN_DEADLOCK_PREVENTION.md), [PLAN_MONEY_RAILS.md](../tbd/PLAN_MONEY_RAILS.md),
+> [PLAN_NEGOTIATION_POLARITY.md](./PLAN_NEGOTIATION_POLARITY.md).
 
 ---
 
@@ -255,7 +255,7 @@
 src/lib/money/transfer/state.ts          // טהור: מכונת המצבים (T0)
 src/lib/money/transfer/lateness.ts       // טהור: מי מאחר, כמה, ומה רואה מי (T0)
 src/lib/money/transfer/view.ts           // טהור: מה כל צד רואה ויכול לעשות (acts), ומיפוי act → אירוע (T2)
-src/lib/server/money/transfer.ts         // readTransfer / stateOf (כולל legacy) / transact: טעינה, החלה, כתיבה, שעון, השלמה, קבלה (T2)
+src/lib/server/money/transfer.ts         // readTransfer / stateOf (כולל legacy) / transact: טעינה, החלה, כתיבה, שעון, השלמה, קבלה (T2); openPayClock (T3)
 src/lib/server/money/transferNotices.ts  // טהור: מה כל צעד אומר ולמי, he/en/ar (T2)
 src/lib/server/haluka/finishReceipt.ts   // spCheck + hervachti + deal parts, הוצא מ-confirmHaluka ונעשה אידמפוטנטי (T2)
 src/lib/server/actions/configs/transferAct.ts  // transferAct (כל ה-acts) + getTransfer (T2)
@@ -265,7 +265,7 @@ src/lib/server/money/mediate.ts          // T6: פרומפט, קריאת forum+c
 ```
 
 - **action אחד, `transferAct`, במקום ארבעה.** הוא מקבל `act` (`sent | receivedFull | receivedPartial | receivedNone |
-  notYet | willTopUp | reaffirm`), והצד **נקרא מה-Haluka** (`usersend`/`userrecive` מול המשתמש המחובר), ולא מגיע
+  notYet | willTopUp | reaffirm | proposeDelay | approveDelay`), והצד **נקרא מה-Haluka** (`usersend`/`userrecive` מול המשתמש המחובר), ולא מגיע
   כפרמטר. הכרטיס מציג בדיוק את `view.acts` שהשרת מחשב, כך שאין כפתור שהמכונה תסרב לו.
 - `confirmHaluka` נשאר. כשהשעון דולק, `send` → `sent` ו-`receive` → `receivedFull`. כשהוא כבוי, ההתנהגות הישנה.
   הקבלה עצמה עברה ל-`finishReceipt`, ש**לא מחלקת פעמיים**: לפני כן, לחיצה כפולה על "קיבלתי" בהעברה האחרונה
@@ -287,14 +287,14 @@ src/lib/server/money/mediate.ts          // T6: פרומפט, קריאת forum+c
 | **T0** ✅ | `src/lib/money/transfer/state.ts` (`createTransfer`, `applyEvent` → `{state, effects}`, `isOverdue`, `remaining`, `standingVersion`, `defaultClocks`) + `lateness.ts` (`ringOf`, `visibleRing`, `canSee`, `latenessOf`). 36 בדיקות, מהן 6 pbt: שימור כסף (הרגל + ההשלמות = החוב), `settled` סופי, שתיקה לא מאשרת כסף שאף אחד לא אמר שנשלח, `overdueAt` לא נמחק. 2026-11-30 | לא | המודל כקוד, לפני כל סכמה. ראו §3.3 |
 | **T1** ✅ | `didiget`: מחיקת מסלול הווטו הישן (`what:false` גולמי על `updateTosplit`, הדיאלוג, `decline`/`nego`). התברר שהוא היה **קוד מת**: הכרטיס מעולם לא קרא לו. נמחק כדי שלא יחזור. 2026-11-30 | לא | אין היום וטו על העברה, אבל גם אין "לא קיבלתי". זה T2 |
 | **T2** ✅ | נבנה 2026-11-30, דולק מ-2026-12-01 (1.0b עלה, הדגל הוסר): שדות §6 ב-1.0b, `transferAct` + `getTransfer`, `timegrama/haluka.ts`, `finishReceipt`, `TransferActions.svelte` + i18n ב-5 שפות. כולל כבר את התשובות של הנותן ל-`short` (`willTopUp`, `reaffirm`) ואת ההשלמות, כלומר רוב T5. 12 בדיקות שרת | **כן** | 1.0b עלה; הדגל הוסר 2026-12-01 |
-| **T3** | שעון תשלום **ביצירת** כל `Haluka` (היום הוא נפתח רק בהשלמות), כפתור דחייה בכרטיס (המכונה כבר תומכת), תזכורות | אחרי T2 | |
+| **T3** ✅ (חלקי) | נבנה 2026-12-04. **שעון התשלום נפתח כשהחלוקה מאושרת**, לא ביצירת השורה: `Haluka` נוצרת כבר בהצעה, ועד שהחלוקה הוסכמה אף אחד לא חייב כלום. `openPayClock` (ב-`transfer.ts`) נקרא מ-`applyTosplitApproval` בשלב ה-`ushar`, ולכן חל על שלושת המסלולים: חתימה אחרונה (JWT של החותם), שתיקה ב-`timegrama/tosplit` וחלוקה מתוזמנת (exec של האדמין). אידמפוטנטי, ולא נוגע בשורה שכבר יש לה מצב או ש"שלחתי"/"קיבלתי" סומנו בה בדרך הישנה. **דחייה בכרטיס**: `proposeDelay` / `approveDelay` ב-`view.ts` וב-`transferAct` (`dueAt`), טופס תאריך ב-`TransferActions.svelte`, הודעות ל-3 השפות ב-`transferNotices` (הצעה, אישור, הבשלה בשתיקה), i18n ב-5 שפות. **עוד לא:** תזכורות ב-50% מ-T1 ואחרי `restime` נוסף (דורש שעון שני לכל העברה, או סריקה בקרון) | לא | |
 | **T4** | `TransferRing` + התראה בפרופיל + כרטיס לב "עברה את המועד" | לא | "העיגול האדום" |
 | **T5** | מה שנשאר מ-`short`: העלאת ראיות כקובץ (היום זו מחרוזת), ורשימת הבדיקה המודרכת (שלב 1 של הסולם) | אחרי T2 | |
 | **T6** | גישור AI (שלב 2), בהסכמת שני הצדדים | לא | `mediate.ts` |
 | **T7** | מגשר אנושי מוסכם (שלב 3), סטטוס "במחלוקת" בספרים | `mediator` | |
 | **T8** | משמעות לאיחור: חסימה רכה / מוניטין | החלטה נפרדת | §4.2 |
 
-**סדר מומלץ:** T0, T1 ו-T2 בוצעו. T2 הוא pilot על העברות של חלוקת רווחים (`didiget`). העברות של עסקה ודמי אתר (`confirmSheirutHaluka`) ומלגה עדיין במודל הישן. אחר כך T3+T4, כי
+**סדר מומלץ:** T0, T1, T2 ו-T3 (בלי תזכורות) בוצעו. T2 הוא pilot על העברות של חלוקת רווחים (`didiget`). העברות של עסקה ודמי אתר (`confirmSheirutHaluka`) ומלגה עדיין במודל הישן. אחר כך T3+T4, כי
 "העיגול האדום" הוא מה שנותן לשעון משמעות. T5–T7 לפי מה שיתגלה בשימוש.
 
 ---

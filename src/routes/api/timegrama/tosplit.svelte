@@ -52,6 +52,9 @@
     }
   }
 
+  /** Raw GraphQL as the service — what the transfers' pay clocks are written with. */
+  const adminExec = (/** @type {string} */ q) => SendToAdmin(q, env.ADMINMONTHER);
+
   const normId = (rel) => {
     const v = rel?.data?.id ?? rel?.id ?? rel;
     return v == null ? null : String(v);
@@ -65,7 +68,7 @@
     const plan = await readPlan(run, String(id));
     if (isWaitingRun(plan)) {
       try {
-        const out = await runPlannedSplit(run, strapi, String(id));
+        const out = await runPlannedSplit(run, strapi, String(id), new Date(), adminExec);
         if (out.outcome === 'notYet') return; // fired early — the next pass runs it
         console.log('[timegrama/tosplit] planned split', { tosplitId: id, outcome: out.outcome });
         if (out.outcome === 'ran') {
@@ -122,7 +125,8 @@
 
       await applyTosplitApproval(
         strapi,
-        {},
+        // The admin transport starts each transfer's pay clock (PLAN_MONEY_TRANSFER_CONSENT T3).
+        { exec: adminExec },
         {
           tosplitId: String(id),
           // Only real signatures — see the header note.

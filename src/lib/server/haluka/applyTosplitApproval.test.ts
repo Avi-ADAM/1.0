@@ -179,3 +179,54 @@ describe('applyTosplitApproval', () => {
     expect(matching('81updateHaluka')).toHaveLength(0);
   });
 });
+
+describe('applyTosplitApproval — the transfers\' pay clock (PLAN_MONEY_TRANSFER_CONSENT T3)', () => {
+  const halukaRow = (id: string, attrs: Record<string, any> = {}) => ({
+    data: {
+      haluka: {
+        data: {
+          id,
+          attributes: {
+            amount: 400, confirmed: false, senderconf: false, createdAt: '2026-11-01T00:00:00.000Z',
+            transfer: null, usersend: { data: { id: '1' } }, userrecive: { data: { id: '2' } },
+            matbea: { data: null }, tosplit: { data: { id: '7' } }, timegrama: { data: null },
+            project: { data: { id: '5', attributes: { projectName: 'R', restime: 'feh', currencyCode: 'ILS' } } },
+            ...attrs
+          }
+        }
+      }
+    }
+  });
+
+  it('starts a clock on each haluka it marks owed, through the given transport', async () => {
+    const { strapi } = makeStrapi({ '79approveTosplit': okTosplit() });
+    const writes: string[] = [];
+    const exec = vi.fn(async (q: string) => {
+      if (q.trim().startsWith('mutation')) {
+        writes.push(q);
+        return { data: { createTimegrama: { data: { id: '9' } } } };
+      }
+      return halukaRow(/haluka\(id: "(\d+)"/.exec(q)![1]);
+    });
+    await applyTosplitApproval(strapi, { exec }, { tosplitId: '7', vots: [], halukot: ['31', '32'] });
+    expect(writes.filter((w) => w.includes('updateHaluka') && w.includes('transferStatus: due'))).toHaveLength(2);
+    expect(writes.filter((w) => w.includes('createTimegrama'))).toHaveLength(2);
+  });
+
+  it('without a transport the split applies exactly as before — no clock', async () => {
+    const { strapi, matching } = makeStrapi({ '79approveTosplit': okTosplit() });
+    await applyTosplitApproval(strapi, {}, { tosplitId: '7', vots: [], halukot: ['31'] });
+    expect(matching('81updateHaluka')).toHaveLength(1);
+  });
+
+  it('a clock that fails to open never stops the split', async () => {
+    const { strapi, matching } = makeStrapi({ '79approveTosplit': okTosplit() });
+    const exec = vi.fn(async () => {
+      throw new Error('strapi down');
+    });
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await applyTosplitApproval(strapi, { exec }, { tosplitId: '7', vots: [], halukot: ['31', '32'] });
+    expect(matching('81updateHaluka')).toHaveLength(2);
+    err.mockRestore();
+  });
+});

@@ -1,5 +1,5 @@
 /**
- * The server side of a transfer's state machine (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md T2).
+ * The server side of a transfer's state machine (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md T2).
  *
  * Load a Haluka → its `TransferState`, apply one event, write it back, keep its one clock in
  * step, open any top-up leg the event split off, and — when it settled — run the same receipt
@@ -183,6 +183,29 @@ async function openTopUp(exec: Exec, h: HalukaTransfer, fx: TransferEffect, now:
   const id = created?.createHaluka?.data?.id ? String(created.createHaluka.data.id) : null;
   if (id) await syncClock(exec, id, { id: null, done: false }, leg);
   return id;
+}
+
+/**
+ * Start the pay clock on a transfer the rikma has just agreed to (T3). A Haluka is drafted
+ * while its split is still a proposal, so nothing is owed until the split is applied — this is
+ * called from that moment (`applyTosplitApproval`), and the clock runs from now, not from the
+ * row's creation.
+ *
+ * Idempotent and conservative: a row that already carries a state, or that either side already
+ * touched the legacy way (`senderconf` / `confirmed`), is left as it is. Returns whether a clock
+ * was opened.
+ */
+export async function openPayClock(exec: Exec, halukaId: string, now = Date.now()): Promise<boolean> {
+  const h = await readTransfer(exec, halukaId);
+  if (!h || h.stored || h.confirmed || h.senderconf || !(h.amount > 0)) return false;
+  const s = createTransfer(h.amount, now, clocksFor(h.restime));
+  await run(
+    exec,
+    `mutation { updateHaluka(id: ${gqlStr(h.id)}, data: { ${stateFields(s)} }) { data { id } } }`,
+    'transfer:open'
+  );
+  await syncClock(exec, h.id, { id: h.timegramaId, done: h.timegramaDone }, s);
+  return true;
 }
 
 export interface TransactResult {

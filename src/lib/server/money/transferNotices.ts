@@ -1,5 +1,5 @@
 /**
- * What each step of a transfer says, and to whom (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md §3).
+ * What each step of a transfer says, and to whom (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md §3).
  *
  * Pure: given the state before and after one event, the notices for the other side (or both).
  * The same builder serves the actions and the silence clock, so a click and a matured clock
@@ -144,12 +144,48 @@ export function transferNotices(p: TransferNoticeInput): MaturedNotice[] {
         )
       ];
 
+    case 'proposeDelay': {
+      const d = dateText(ev.dueAt);
+      const other = ev.by === 'sender' ? p.receiverId : p.senderId;
+      return [
+        n(
+          'consent',
+          other,
+          L(`הוצע מועד חדש להעברה של ${total.he}`, `A new date is proposed for ${total.en}`, `اقتُرح موعد جديد لتحويل ${total.ar}`),
+          L(
+            `ב${r}: עד ${d.he}. אפשר לאשר או להציע מועד אחר. בלי תשובה בזמן התגובה של הרקמה, המועד הזה נקבע.`,
+            `In ${r}: by ${d.en}. You can approve it or propose another date. With no answer within the rikma's response time, this date is set.`,
+            `في ${r}: حتى ${d.ar}. يمكنك الموافقة أو اقتراح موعد آخر. دون ردّ خلال وقت الاستجابة في الريكما، يُعتمد هذا الموعد.`
+          )
+        )
+      ];
+    }
+
+    case 'approveDelay': {
+      const d = dateText(a.dueAt);
+      const other = ev.by === 'sender' ? p.receiverId : p.senderId;
+      return [
+        n(
+          'personal',
+          other,
+          L('המועד החדש אושר', 'The new date was approved', 'تمت الموافقة على الموعد الجديد'),
+          L(`ב${r}: ${total.he} עד ${d.he}.`, `In ${r}: ${total.en} by ${d.en}.`, `في ${r}: ${total.ar} حتى ${d.ar}.`)
+        )
+      ];
+    }
+
     case 'clock':
       return clockNotices(p, n, m, total, gap, r);
 
     default:
       return [];
   }
+}
+
+/** A due date as a reader of each language writes it — date only, the rikma's clock is not that precise. */
+function dateText(ms: number): LanguageStrings {
+  const f = (loc: string) => new Date(ms).toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  return { he: f('he-IL'), en: f('en-GB'), ar: f('ar') };
 }
 
 function clockNotices(
@@ -210,6 +246,16 @@ function clockNotices(
       )
     ];
   }
+  if (kind === 'delay') {
+    const d = dateText(a.dueAt);
+    const t = L('המועד החדש נקבע', 'The new date is set', 'اعتُمد الموعد الجديد');
+    const body = L(
+      `לא הגיעה תשובה בזמן התגובה של ${r}, ולכן ההעברה של ${total.he} נקבעה עד ${d.he}.`,
+      `No answer came within ${r}'s response time, so the transfer of ${total.en} is now due by ${d.en}.`,
+      `لم يصل ردّ خلال وقت الاستجابة في ${r}، لذلك أصبح تحويل ${total.ar} مستحقًا حتى ${d.ar}.`
+    );
+    return [n('personal', p.senderId, t, body), n('personal', p.receiverId, t, body)];
+  }
   if (kind === 'pay' && a.overdueAt != null && b.overdueAt == null) {
     return [
       n(
@@ -217,9 +263,9 @@ function clockNotices(
         p.senderId,
         L(`המועד להעברה של ${total.he} עבר`, `The due date for ${total.en} has passed`, `انقضى موعد تحويل ${total.ar}`),
         L(
-          `ב${r}. אפשר לסמן שהכסף נשלח, או לכתוב בשיחה של ההעברה ולהציע מועד אחר.`,
-          `In ${r}. Mark the money as sent, or write in the transfer's conversation and propose another date.`,
-          `في ${r}. سجّل أن المال أُرسل، أو اكتب في محادثة التحويل واقترح موعدًا آخر.`
+          `ב${r}. אפשר לסמן בכרטיס שהכסף נשלח, או להציע שם מועד אחר.`,
+          `In ${r}. Mark the money as sent on the card, or propose another date there.`,
+          `في ${r}. سجّل في البطاقة أن المال أُرسل، أو اقترح هناك موعدًا آخر.`
         )
       ),
       n(

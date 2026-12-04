@@ -1,10 +1,12 @@
 /**
- * Actions: transferAct + getTransfer (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md T2).
+ * Actions: transferAct + getTransfer (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md T2).
  *
  * One act on one money transfer (Haluka), by one of its two sides:
  *   sender   — sent (optionally a smaller amount: the rest opens as its own leg),
  *              willTopUp / reaffirm in answer to a short report;
- *   receiver — receivedFull / receivedPartial(amount) / receivedNone (= received 0) / notYet.
+ *   receiver — receivedFull / receivedPartial(amount) / receivedNone (= received 0) / notYet;
+ *   either   — proposeDelay(dueAt) / approveDelay: asking for time instead of being late
+ *              (the sender opens it, the other side approves or counters, silence approves).
  *
  * There is no "reject": "I received nothing" is a report of 0 and keeps the transfer open.
  * The side is never a parameter — it is read off the Haluka (usersend / userrecive) against the
@@ -28,7 +30,9 @@ const ACTS: readonly TransferAct[] = [
   'receivedNone',
   'notYet',
   'willTopUp',
-  'reaffirm'
+  'reaffirm',
+  'proposeDelay',
+  'approveDelay'
 ];
 
 const getTransferHandler: ActionExecutionHandler = async (params, context) => {
@@ -53,6 +57,8 @@ export const transferActHandler: ActionExecutionHandler = async (params, context
   const evidence = Array.isArray(params.evidence)
     ? params.evidence.map((e: unknown) => String(e).slice(0, 500)).slice(0, 10)
     : undefined;
+  const dueAt = params.dueAt == null || params.dueAt === '' ? undefined : Date.parse(String(params.dueAt));
+  if (dueAt != null && !Number.isFinite(dueAt)) throw new Error('dueAt must be a date');
 
   const exec = execFromContext(context);
   const runQid = (qid: string, vars: Record<string, unknown>) => strapi.execute(qid, vars, context.jwt, context.fetch);
@@ -63,7 +69,7 @@ export const transferActHandler: ActionExecutionHandler = async (params, context
     const res = await transact({ exec, runQid }, String(params.halukaId), (s, h) => {
       role = roleOf(h, context.userId);
       if (!role) throw new Error('Only the two sides of a transfer can act on it');
-      event = eventFor(s, role, act, { amount, why, evidence });
+      event = eventFor(s, role, act, { amount, why, evidence, dueAt });
       return event;
     });
 
@@ -124,7 +130,7 @@ export const getTransferConfig: ActionConfig = {
 export const transferActConfig: ActionConfig = {
   key: 'transferAct',
   description:
-    'One side of a money transfer acts on it: sent / receivedFull / receivedPartial / receivedNone (=0) / notYet / willTopUp / reaffirm. Never a reject.',
+    'One side of a money transfer acts on it: sent / receivedFull / receivedPartial / receivedNone (=0) / notYet / willTopUp / reaffirm / proposeDelay / approveDelay. Never a reject.',
   graphqlOperation: transferActHandler,
   paramSchema: {
     halukaId: { type: 'string', required: true, description: 'Haluka record ID' },
@@ -132,6 +138,7 @@ export const transferActConfig: ActionConfig = {
     act: { type: 'string', required: true, description: ACTS.join(' | ') },
     amount: { type: 'number', required: false, description: 'For sent (partial) and receivedPartial' },
     why: { type: 'string', required: false, description: 'Free text shown to the other side' },
+    dueAt: { type: 'string', required: false, description: 'ISO date — for proposeDelay' },
     evidence: { type: 'array', required: false, description: 'References: bank transfer number, link to a screenshot' }
   },
   authRules: auth,

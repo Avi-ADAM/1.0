@@ -11,7 +11,9 @@
  * What "applied" means, in order:
  *   1. the Tosplit is marked `finished` and its votes recorded;
  *   2. every linked Sale becomes `splited`;
- *   3. every Haluka becomes `ushar` — the transfers are now owed;
+ *   3. every Haluka becomes `ushar` — the transfers are now owed — and its pay
+ *      clock starts (PLAN_MONEY_TRANSFER_CONSENT T3), when there is a transport
+ *      for it (`ctx.exec`, or the caller's JWT);
  *   4. hervachti (earnings balance) deltas land on the participants who are
  *      neither the giver nor the receiver of a transfer.
  *
@@ -33,6 +35,13 @@ export interface TosplitStrapi {
 export interface TosplitExecCtx {
   jwt?: string;
   fetch?: typeof globalThis.fetch;
+  /**
+   * Raw GraphQL transport for the transfer clock. The service routes (timegrama,
+   * scheduled run) pass the admin one; with a JWT the caller's is built here.
+   * With neither, the split still applies and the transfers simply carry no
+   * clock — the legacy behaviour.
+   */
+  exec?: (query: string) => Promise<any>;
 }
 
 export interface TosplitVote {
@@ -117,6 +126,9 @@ export async function applyTosplitApproval(
     }
   }
 
+  const clockExec = ctx.exec ?? (ctx.jwt ? (await import('$lib/server/archive/exec')).execFromContext(ctx) : null);
+  const openPayClock = clockExec ? (await import('$lib/server/money/transfer')).openPayClock : null;
+
   for (const haluka of Array.isArray(halukot) ? halukot : []) {
     const halukaId = idOf(haluka);
     if (!halukaId) continue;
@@ -124,6 +136,15 @@ export async function applyTosplitApproval(
       await strapi.execute('81updateHaluka', { halukaId }, ctx.jwt, ctx.fetch);
     } catch (e) {
       console.error(`[tosplit] haluka ${halukaId} update failed:`, e);
+      continue;
+    }
+    if (openPayClock && clockExec) {
+      try {
+        await openPayClock(clockExec, halukaId);
+      } catch (e) {
+        // The transfer is owed either way; without a clock it reads as before T3.
+        console.error(`[tosplit] haluka ${halukaId} pay clock not opened:`, e);
+      }
     }
   }
 

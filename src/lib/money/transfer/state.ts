@@ -1,6 +1,6 @@
 /**
  * A money transfer between two people, as a state machine
- * (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md §3).
+ * (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md §3).
  *
  * Pure: no I/O, no clock of its own. Every function takes `now` and returns a
  * new state plus the side effects the caller must carry out (open a top-up

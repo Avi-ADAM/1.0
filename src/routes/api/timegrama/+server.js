@@ -72,7 +72,7 @@ const HANDLED_KINDS = new Set([
   // A wish proposal's terms nobody answered within the wish's pace (QA C-9). Like
   // roster_period, the relation only exists once 1.0b is deployed — see wishClockEnabled.
   'ratson_proposal',
-  // A money transfer's clock — pay, receipt, short report (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md).
+  // A money transfer's clock — pay, receipt, short report (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md).
   'haluka',
   // A reminder before an automatic act is due (PLAN_SHOP_OPERATIONS A2,
   // $lib/server/fulfillment/reminder.ts). A reminder, not a consent clock.
@@ -225,7 +225,7 @@ async function x(id, kind, taid, fetch, scopes = []) {
     await StipendPayment(id, taid, fetch);
   } else if (kind == 'haluka') {
     // A money transfer's clock: late, received by silence, or a short report standing
-    // (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md §3). The state machine decides which.
+    // (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md §3). The state machine decides which.
     await HalukaClock(id, taid, fetch);
   } else if (kind == 'tosplit') {
     // A profit split nobody objected to within restime settles itself

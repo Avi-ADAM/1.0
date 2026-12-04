@@ -198,7 +198,13 @@
         "partial": "Solo llegó una parte",
         "none": "No llegó nada",
         "reaffirm": "Lo envié todo",
-        "refused": "Eso no es posible ahora. Puede que alguien ya haya respondido; prueba a actualizar."
+        "refused": "Eso no es posible ahora. Puede que alguien ya haya respondido; prueba a actualizar.",
+        "proposeDelay": "Pedir otra fecha",
+        "approveDelay": "Aprobar la nueva fecha",
+        "counterDelay": "Proponer otra fecha",
+        "delayLabel": "¿Para cuándo?",
+        "statusDelayMine": "Propusiste pagar antes del {{due}}. Sin respuesta antes del {{date}}, esa fecha queda fijada.",
+        "statusDelayTheirs": "Se propuso pagar antes del {{due}}. Sin respuesta antes del {{date}}, esa fecha queda fijada."
       }
     },
     "customerSale": {

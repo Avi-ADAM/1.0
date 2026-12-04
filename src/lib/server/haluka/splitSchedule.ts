@@ -293,7 +293,9 @@ export async function runPlannedSplit(
   run: Run,
   strapi: TosplitStrapi,
   tosplitId: string,
-  now = new Date()
+  now = new Date(),
+  /** Raw transport for the transfers' pay clocks (the admin one, from the cron). */
+  exec?: (query: string) => Promise<any>
 ): Promise<RunOutcome> {
   const plan = await readPlan(run, tosplitId);
   if (!plan) return { outcome: 'skipped', reason: 'plan not readable' };
@@ -381,7 +383,7 @@ export async function runPlannedSplit(
     }
   }
 
-  await applyTosplitApproval(strapi, {}, {
+  await applyTosplitApproval(strapi, { exec }, {
     tosplitId: plan.id,
     // A scheduled run has no signatures; an agreed-date one keeps the ones it got.
     vots: plan.vots,

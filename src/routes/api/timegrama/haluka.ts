@@ -1,5 +1,5 @@
 /**
- * A money transfer's clock ran out (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md §3).
+ * A money transfer's clock ran out (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md §3).
  *
  * What silence means depends only on which clock it was, and the state machine decides it:
  *   pay      — nothing on the table: the sender is marked late, nothing is approved;

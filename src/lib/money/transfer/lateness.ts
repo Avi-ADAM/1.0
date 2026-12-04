@@ -1,6 +1,6 @@
 /**
  * Who is late, who is in a dispute, and who may see it
- * (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md §4).
+ * (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md §4).
  *
  * Lateness is a fact, not an accusation: it is shown only to people with a stake in that money
  * (the other party and the members of the rikma the transfer belongs to), never to the public,

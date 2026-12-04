@@ -1,6 +1,6 @@
 /**
  * What happens when a split transfer is finally received — by the receiver's click, by the
- * transfer's silence clock, or by a mediated version (docs/tbd/PLAN_MONEY_TRANSFER_CONSENT.md).
+ * transfer's silence clock, or by a mediated version (docs/inprogress/PLAN_MONEY_TRANSFER_CONSENT.md).
  *
  * Moved out of `confirmHaluka` so every path settles the same way:
  *  1. spCheck — are all the other transfers of the same split received?
