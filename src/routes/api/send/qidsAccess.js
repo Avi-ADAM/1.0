@@ -325,6 +325,8 @@ export const qidsAccess = {
   '150updatePmashDiun': { allow: ['user', 'serviceAdmin'] },
   '154updateMissionStatus': { allow: ['user', 'serviceAdmin'] },
   '151getMaapForVote': { allow: ['user', 'serviceAdmin'] },
+  // The cycles page (C1.2): the same reach as 151 — a member's own JWT, the moach layout checks membership.
+  'cycleMaapsForSign': { allow: ['user', 'serviceAdmin'] },
   '152archiveMaapWithVotes': { allow: ['serviceAdmin'] }, // unreferenced in codebase (2026-07-18) — tightened to serviceAdmin-only
   '153addVoteToMaap': { allow: ['user', 'serviceAdmin'] },
   '155getHalukaForReceive': { allow: ['user', 'serviceAdmin'] },

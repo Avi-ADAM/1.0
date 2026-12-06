@@ -10345,6 +10345,25 @@ export const moachQids = {
       data { id }
     }
   }`,
+  // The open monthly cycles of one recurring resource, for the page that signs
+  // them together (/moach/[pid]/cycles/[engine], PLAN_CONVERSION_FUNNEL C1.2).
+  // Each cycle stays its own vote (voteOnMaap); the page only makes it one click.
+  'cycleMaapsForSign': `query CycleMaapsForSign($id: ID!) {
+    mashabetahalich(id: $id) {
+      data { id attributes {
+        name pricePerUnit kindOf
+        project { data { id } }
+        users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
+        maaps(filters: { archived: { eq: false } }, sort: ["cycleIndex:asc"], pagination: { limit: 60 }) {
+          data { id attributes {
+            name cycleIndex cycleStart cycleEnd quantityDelivered createdAt
+            timegrama { data { attributes { date done } } }
+            vots { what order users_permissions_user { data { id } } }
+          } }
+        }
+      } }
+    }
+  }`,
   // The engine's chat forum (for posting counter-offer reasons). May not exist yet.
   'mrGetMashabForum': `query MrGetMashabForum($id: ID!) {
     mashabetahalich(id: $id) {
@@ -12470,6 +12489,7 @@ export const qids = {
                     }
                     mashabetahalich {
                       data {
+                        id
                         attributes {
                           name
                           users_permissions_user {

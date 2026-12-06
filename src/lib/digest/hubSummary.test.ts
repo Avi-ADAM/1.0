@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  clockStalled,
   clockStillRuns,
   compareFeedItems,
   isUrgent,
@@ -194,6 +195,55 @@ describe('silence clock', () => {
     expect(byId['12'].clockRuns).toBe(false);
   });
 
+  // C1.4: the safety net's signal.
+  it('clockStalled: a clock still open a day after silence should have decided', () => {
+    expect(clockStalled(at(NOW - 25 * HOUR), NOW)).toBe(true);
+    // within the grace day the hourly run may not have reached it yet
+    expect(clockStalled(at(NOW - 23 * HOUR), NOW)).toBe(false);
+    expect(clockStalled(at(NOW + HOUR), NOW)).toBe(false);
+    // closed: it was decided (or ended) — not stuck
+    expect(clockStalled(at(NOW - 99 * HOUR), NOW, true)).toBe(false);
+    // waiting for a signature by design (an unsigned cycle) — not stuck
+    expect(clockStalled(at(NOW - 99 * HOUR), NOW, false, false)).toBe(false);
+    expect(clockStalled(null, NOW)).toBe(false);
+  });
+
+  it('marks a stuck clock on the feed, never an unsigned cycle', () => {
+    const s = processHubSummary(
+      raw({
+        decisions: { data: [{ id: '1', attributes: { vots: [], timegrama: tg(at(NOW - 30 * HOUR)) } }] },
+        maaps: {
+          data: [
+            { id: '10', attributes: { name: 'Server', mashabetahalich: responsible('5'), vots: [], timegrama: tg(at(NOW - 30 * HOUR)) } },
+            { id: '11', attributes: { name: 'Server', mashabetahalich: responsible('5'), vots: [vote('5')], timegrama: tg(at(NOW - 30 * HOUR)) } }
+          ]
+        }
+      }),
+      '7',
+      NOW
+    );
+    const byId = Object.fromEntries(s.feed.map((f) => [f.id, f]));
+    expect(byId['1'].clockStalled).toBe(true);
+    expect(byId['10'].clockStalled).toBe(false);
+    expect(byId['11'].clockStalled).toBe(true);
+  });
+
+  // C1.2: the cycles of one expense lead to one page.
+  it('a monthly cycle carries its recurring resource; other kinds carry none', () => {
+    const engine = (id: string) => ({ data: { id, attributes: { name: 'Server', users_permissions_user: { data: { id: '5' } } } } });
+    const s = processHubSummary(
+      raw({
+        decisions: { data: [{ id: '1', attributes: { vots: [] } }] },
+        maaps: { data: [{ id: '10', attributes: { name: 'Server', mashabetahalich: engine('33'), vots: [] } }] }
+      }),
+      '7',
+      NOW
+    );
+    const byId = Object.fromEntries(s.feed.map((f) => [f.id, f]));
+    expect(byId['10'].groupId).toBe('33');
+    expect(byId['1'].groupId).toBeNull();
+  });
+
   it('a deadline that passed sorts after the live clocks, not ahead of them', () => {
     const item = (id: string, deadline: string | null, clockRuns: boolean, createdAt: string): HubFeedItem => ({
       id,
@@ -204,6 +254,8 @@ describe('silence clock', () => {
       urgent: false,
       deadline,
       clockRuns,
+      clockStalled: false,
+      groupId: null,
       createdAt
     });
     const stale = item('stale', at(NOW - 2000 * HOUR), false, at(NOW - 3000 * HOUR));

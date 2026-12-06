@@ -41,6 +41,19 @@ export interface HubFeedItem {
    * nothing keeps (docs/inprogress/PLAN_CONVERSION_FUNNEL.md C1).
    */
   clockRuns: boolean;
+  /**
+   * Silence should have decided it more than a day ago (`clockStalled`): the
+   * clock's deadline passed, nothing closed the clock, and nothing — an
+   * unsigned cycle — held it back. The safety net logs these
+   * (PLAN_CONVERSION_FUNNEL C1.4); a member is never shown the word.
+   */
+  clockStalled: boolean;
+  /**
+   * The recurring resource (`mashabetahalich`) a monthly cycle belongs to, so
+   * the cycles of one expense lead to one page that signs them together
+   * (C1.2). Null for every other kind.
+   */
+  groupId: string | null;
   createdAt: string | null;
 }
 
@@ -96,6 +109,29 @@ export function clockStillRuns(
   if (!deadlineStr || closed) return false;
   const t = new Date(deadlineStr).getTime();
   return Number.isFinite(t) && t > now;
+}
+
+/** How long past its deadline a clock may stay open before the safety net calls it stuck. */
+export const STALL_GRACE_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Silence should already have decided this item and did not: its deadline is
+ * more than `STALL_GRACE_MS` behind, its clock is still open, and silence
+ * counts for it (`silenceCounts` false — a cycle its responsible member has not
+ * signed — is waiting by design, not stuck). The hourly timegrama run matures
+ * an item within the hour, so a day late means a clock that never fired, failed,
+ * or was never armed (PLAN_TIMEGRAMA B3/B9) — the break in "silence is consent"
+ * nobody would otherwise see until a member asks why it is still open.
+ */
+export function clockStalled(
+  deadlineStr: string | null | undefined,
+  now: number = Date.now(),
+  closed: boolean = false,
+  silenceCounts: boolean = true
+): boolean {
+  if (!deadlineStr || closed || !silenceCounts) return false;
+  const t = new Date(deadlineStr).getTime();
+  return Number.isFinite(t) && now - t > STALL_GRACE_MS;
 }
 
 /**
@@ -172,12 +208,19 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
     // Register one vote-awaiting item: bump the KPIs and add a feed candidate.
     // `silenceCounts` false: this kind cannot mature on silence right now, even
     // with time left on the clock (a maap its responsible member has not signed).
-    const noteVote = (type: string, item: any, title: string, silenceCounts: boolean = true) => {
+    const noteVote = (
+      type: string,
+      item: any,
+      title: string,
+      silenceCounts: boolean = true,
+      groupId: string | null = null
+    ) => {
       votes++;
       const clock = item.attributes?.timegrama?.data?.attributes;
       const deadline = clock?.date ?? null;
-      const clockRuns = silenceCounts && clockStillRuns(deadline, now, clock?.done === true);
-      const isU = clock?.done !== true && isUrgent(deadline, now);
+      const closed = clock?.done === true;
+      const clockRuns = silenceCounts && clockStillRuns(deadline, now, closed);
+      const isU = !closed && isUrgent(deadline, now);
       if (isU) urgent++;
       feed.push({
         id: String(item.id),
@@ -188,6 +231,8 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
         urgent: isU,
         deadline,
         clockRuns,
+        clockStalled: clockStalled(deadline, now, closed, silenceCounts),
+        groupId,
         createdAt: item.attributes?.createdAt ?? null
       });
     };
@@ -222,11 +267,19 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
       }
     }
 
-    // maaps – simple (no order)
+    // maaps – simple (no order). A monthly cycle carries its recurring resource,
+    // so its cycles lead to the one page that signs them together.
     for (const maap of pa.maaps?.data ?? []) {
       const a = maap.attributes;
       if (needsSimpleVote(a.vots ?? [], uid)) {
-        noteVote('wegets', maap, a.name || (a.mashabetahalich?.data?.attributes?.name ?? ''), maapSilenceCounts(a));
+        const engine = a.mashabetahalich?.data;
+        noteVote(
+          'wegets',
+          maap,
+          a.name || (engine?.attributes?.name ?? ''),
+          maapSilenceCounts(a),
+          engine?.id != null ? String(engine.id) : null
+        );
       }
     }
 

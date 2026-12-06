@@ -65,5 +65,25 @@
     "released_title": "Proposal released",
     "released_body": "The resource was approved for another proposal that overlaps these dates. You can propose different dates.",
     "two_claims": "Two requests on the same dates"
+  },
+  "cycles": {
+    "title": "Monthly cycles: {{name}}",
+    "intro": "Each cycle is its own vote, with its own amount. Here you sign all of them in one click.",
+    "introResponsible": "You are responsible for this resource: the amount recorded for each month is the one on its row. You can correct it before signing.",
+    "cycle": "Cycle {{count}}",
+    "planned": "planned",
+    "reported": "reported",
+    "awaitingReport": "Waiting for {{name}} to report the amount",
+    "signedAlready": "You signed",
+    "total": "Total",
+    "signAll": "Sign the {{count}} cycles",
+    "signOne": "Sign the cycle",
+    "signing": "Signing…",
+    "signedCount": "{{count}} cycles signed.",
+    "failedCount": "{{count}} cycles were not signed. You can try again.",
+    "nothingToSign": "No cycle of this resource waits for your signature.",
+    "otherWays": "Want to propose another amount or talk about one month? Do it on that month’s card in the heart.",
+    "toLev": "To the cards in the heart",
+    "notFound": "This resource was not found in this rikma."
   }
 }

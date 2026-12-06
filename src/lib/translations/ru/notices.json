@@ -1,7 +1,8 @@
 {
   "hub": {
     "vote": "{{kind}}: «{{what}}» в рикме «{{rikma}}»",
-    "voteUntitled": "{{kind}} в рикме «{{rikma}}»"
+    "voteUntitled": "{{kind}} в рикме «{{rikma}}»",
+    "cycle": "Ежемесячный цикл «{{what}}» в рикме «{{rikma}}»"
   },
   "bell": {
     "title": "Уведомления",

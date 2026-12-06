@@ -9,13 +9,17 @@
  * no page — the MCP tool, the chat, a push — these are the rikma's notices.
  */
 
-import { clockStillRuns, isUrgent, needsOrderedVote, type HubFeedItem } from '$lib/digest/hubSummary.js';
+import { clockStalled, clockStillRuns, isUrgent, needsOrderedVote, type HubFeedItem } from '$lib/digest/hubSummary.js';
 import { k, txt, type Notice } from './types';
-import { ANI_OF, levFocusHref, voteHref } from './links';
+import { ANI_OF, cyclesHref, levFocusHref, voteHref } from './links';
 import { subjectNoticeFrom } from './subject';
 
 export function hubFeedNotice(item: HubFeedItem): Notice {
   const what = txt(item.title);
+  // A monthly cycle of a recurring resource: its own sentence (every cycle of
+  // one expense reads the same, so `groupNotices` folds them into "×6"), and a
+  // link to the page that signs them together (PLAN_CONVERSION_FUNNEL C1.2).
+  const cycleOf = item.type === 'wegets' && item.groupId && item.projectId ? item.groupId : null;
   return {
     key: `lev:${item.type}:${item.id}:v0`,
     // The same subject the heart's notice for this item has, so a list that
@@ -23,11 +27,13 @@ export function hubFeedNotice(item: HubFeedItem): Notice {
     subject: subjectOf(item),
     source: 'lev',
     kind: item.type,
-    sentence: k(what ? 'notices.hub.vote' : 'notices.hub.voteUntitled', {
-      kind: k(`common.feedTypes.${item.type}`),
-      what,
-      rikma: item.projectName
-    }),
+    sentence: cycleOf
+      ? k('notices.hub.cycle', { what: what ?? '', rikma: item.projectName })
+      : k(what ? 'notices.hub.vote' : 'notices.hub.voteUntitled', {
+          kind: k(`common.feedTypes.${item.type}`),
+          what,
+          rikma: item.projectName
+        }),
     detail: null,
     terms: [],
     where: item.projectId ? { kind: 'rikma', id: String(item.projectId), name: item.projectName ?? '' } : null,
@@ -37,13 +43,16 @@ export function hubFeedNotice(item: HubFeedItem): Notice {
     // deadline or an unsigned monthly cycle waits for a signature, not silence.
     // An item from an older summary without the field keeps the old reading.
     clockRuns: item.clockRuns ?? !!item.deadline,
+    stalled: item.clockStalled === true,
     approve: null,
-    expand: {
-      kind: 'lev',
-      ani: item.type,
-      coinlapach: String(item.id),
-      href: levFocusHref(item.type, item.projectId)
-    },
+    expand: cycleOf
+      ? { kind: 'href', href: cyclesHref(item.projectId, cycleOf) }
+      : {
+          kind: 'lev',
+          ani: item.type,
+          coinlapach: String(item.id),
+          href: levFocusHref(item.type, item.projectId)
+        },
     at: item.createdAt
   };
 }
@@ -102,6 +111,7 @@ export function hubAskNotices(raw: any, uid: string, now: number = Date.now()): 
         deadline: worded.deadline,
         urgent: isUrgent(worded.deadline, now),
         clockRuns: clockStillRuns(worded.deadline, now),
+        stalled: clockStalled(worded.deadline, now),
         approve: null,
         // The ask's own vote page: one item, the clock, and the place to sign,
         // discuss or counter it.

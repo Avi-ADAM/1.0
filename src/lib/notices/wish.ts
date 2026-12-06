@@ -8,7 +8,7 @@
  * the other side is not waiting for you.
  */
 
-import { clockStillRuns, isUrgent } from '$lib/digest/hubSummary.js';
+import { clockStalled, clockStillRuns, isUrgent } from '$lib/digest/hubSummary.js';
 import { figuresStamp, k, terms, term, txt, type ApproveSpec, type Notice, type NoticeText } from './types';
 
 /** The proposal statuses still open for an answer (as `negotiationView`'s OPEN). */
@@ -140,6 +140,9 @@ export function wishNotice(input: WishNoticeInput, now: number = Date.now()): No
     // The wish's own silence clock (169.7): it runs only once the two sides are
     // talking, and `deadlineAt` is null whenever it does not.
     clockRuns: clockStillRuns(n.deadlineAt, now),
+    // A wish proposal still open a day past its clock: the wish's timegrama
+    // never fired, or was never armed (proposal 10 of wish 9) — C1.4's signal.
+    stalled: clockStalled(n.deadlineAt, now),
     // Approving signs exactly these figures; nothing to sign without them.
     approve: list.length ? approve : null,
     expand: { kind: 'href', href },

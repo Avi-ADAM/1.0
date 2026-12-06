@@ -65,5 +65,25 @@
     "released_title": "Propuesta liberada",
     "released_body": "El recurso se aprobó para otra propuesta que se solapa en fechas. Puedes proponer fechas distintas.",
     "two_claims": "Dos solicitudes sobre las mismas fechas"
+  },
+  "cycles": {
+    "title": "Ciclos mensuales: {{name}}",
+    "intro": "Cada ciclo es una votación propia, con su propio importe. Aquí los firmas todos con un clic.",
+    "introResponsible": "Eres responsable de este recurso: el importe que se registra cada mes es el de su fila. Puedes corregirlo antes de firmar.",
+    "cycle": "Ciclo {{count}}",
+    "planned": "previsto",
+    "reported": "informado",
+    "awaitingReport": "Esperando a que {{name}} informe el importe",
+    "signedAlready": "Ya firmaste",
+    "total": "Total",
+    "signAll": "Firmar los {{count}} ciclos",
+    "signOne": "Firmar el ciclo",
+    "signing": "Firmando…",
+    "signedCount": "{{count}} ciclos firmados.",
+    "failedCount": "{{count}} ciclos no se firmaron. Puedes volver a intentarlo.",
+    "nothingToSign": "Ningún ciclo de este recurso espera tu firma.",
+    "otherWays": "¿Quieres proponer otro importe o hablar de un mes concreto? Se hace en la tarjeta de ese mes en el corazón.",
+    "toLev": "A las tarjetas en el corazón",
+    "notFound": "Este recurso no se encontró en esta rikma."
   }
 }

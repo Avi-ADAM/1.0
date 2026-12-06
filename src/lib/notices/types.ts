@@ -106,6 +106,12 @@ export interface Notice {
    * Never true for a customer's signature: her silence is not her yes.
    */
   clockRuns: boolean;
+  /**
+   * Silence should have decided it more than a day ago and its clock is still
+   * open (`clockStalled`). Never shown to a member; the server's safety net
+   * logs it (`reportStalledClocks`, PLAN_CONVERSION_FUNNEL C1.4).
+   */
+  stalled?: boolean;
   approve: ApproveSpec | null;
   expand: NoticeExpand;
   /** When it started waiting — the tie-breaker for "longest waiting first". */

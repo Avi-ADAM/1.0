@@ -52,6 +52,15 @@ export function decisionAni(kind: string | null | undefined): string {
 
 const isVoteKind = (k: string): k is VoteKind => (VOTE_KINDS as readonly string[]).includes(k);
 
+/**
+ * Every open monthly cycle of one recurring resource, signed together
+ * (PLAN_CONVERSION_FUNNEL C1.2). Each cycle stays its own vote; the page only
+ * makes it one click.
+ */
+export function cyclesHref(projectId: string | number, engineId: string | number): string {
+  return `/moach/${encodeURIComponent(String(projectId))}/cycles/${encodeURIComponent(String(engineId))}`;
+}
+
 /** The heart, filtered to these card kinds (and to one rikma when given). */
 export function levFocusHref(focus: string, projectId?: string | number | null): string {
   const project = projectId != null && String(projectId) !== '' ? `&project=${encodeURIComponent(String(projectId))}` : '';

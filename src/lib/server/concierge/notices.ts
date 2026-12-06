@@ -17,6 +17,7 @@ import { coveredVersion } from '$lib/server/wish/proposal';
 import { normalizeRestime } from '$lib/wish/restime';
 import { applyDismissals, compareNotices, wishNotices, type Notice, type WishNoticeInput } from '$lib/notices';
 import { loadNoticePrefs, type NoticePrefs } from '$lib/server/notices/prefs';
+import { reportStalledClocks } from '$lib/server/notices/stalledClocks';
 
 /** A wish in these states has nothing to answer on (as `notificationItems`). */
 const QUIET_WISH = new Set(['draft', 'cancelled', 'expired']);
@@ -134,6 +135,8 @@ export async function loadWishNotices(
       ...wishNotices(toWishNoticeInputs(asWisher, 'wisher', restimes, hidden)),
       ...wishNotices(toWishNoticeInputs(asProvider, 'provider', restimes, hidden))
     ];
+    // A proposal still open a day past its wish's clock (C1.4) — hidden or not.
+    reportStalledClocks(notices, `wish:${door}`);
     // A user who proposed on her own wish appears on both sides; one row.
     const seen = new Set<string>();
     return applyDismissals(notices, prefs.dismissals)

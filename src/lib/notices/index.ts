@@ -53,7 +53,9 @@ export function groupNotices(list: Notice[]): Notice[] {
       out.push(n);
       continue;
     }
-    const id = JSON.stringify([n.kind, n.sentence, n.terms, n.where?.id ?? null, !!n.hidden]);
+    // `clockRuns` is part of what a row says ("silence approves on …"), so a
+    // cycle whose clock runs never folds into cycles that wait for a signature.
+    const id = JSON.stringify([n.kind, n.sentence, n.terms, n.where?.id ?? null, !!n.hidden, !!n.clockRuns]);
     const head = byIdentity.get(id);
     if (head) {
       head.count = (head.count ?? 1) + 1;

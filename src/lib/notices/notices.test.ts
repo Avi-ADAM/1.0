@@ -445,6 +445,60 @@ describe('groupNotices', () => {
     const b = { ...a, key: 'wish:71:v0', subject: 'proposal:71' };
     expect(groupNotices([a, b])).toHaveLength(2);
   });
+
+  // PLAN_CONVERSION_FUNNEL C1.2: "silence approves on …" is part of what a row says.
+  it('never folds a cycle silence will approve into cycles that wait for a signature', async () => {
+    const { groupNotices } = await import('./index');
+    const report = (id: string) => levNotice(levItem('wegets', { id, username: 'Asus', nameRaw: 'Server cost', price: 11 }), NOW)!;
+    const live = { ...report('1'), clockRuns: true };
+    const waiting = [report('2'), report('3')].map((n) => ({ ...n, clockRuns: false }));
+    const out = groupNotices([live, ...waiting]);
+    expect(out.map((n) => [n.clockRuns, n.count ?? 1])).toEqual([
+      [true, 1],
+      [false, 2]
+    ]);
+  });
+});
+
+describe('hubFeedNotice — a monthly cycle (PLAN_CONVERSION_FUNNEL C1.2)', () => {
+  const feed = (over: Record<string, unknown> = {}) => ({
+    id: '10',
+    type: 'wegets',
+    title: 'Server cost',
+    projectId: '46',
+    projectName: 'Site',
+    urgent: false,
+    deadline: null,
+    clockRuns: false,
+    clockStalled: false,
+    groupId: '33',
+    createdAt: null,
+    ...over
+  });
+
+  it('reads as a cycle of its expense and leads to the page that signs them together', async () => {
+    const { hubFeedNotice } = await import('./hub');
+    const n = hubFeedNotice(feed() as any);
+    expect(n.sentence).toEqual({ key: 'notices.hub.cycle', params: { what: { text: 'Server cost' }, rikma: 'Site' } });
+    expect(n.expand).toEqual({ kind: 'href', href: '/moach/46/cycles/33' });
+  });
+
+  it('cycles of one expense fold into one row; a resource vote keeps the heart', async () => {
+    const { hubFeedNotice } = await import('./hub');
+    const { groupNotices } = await import('./index');
+    const out = groupNotices(['10', '11', '12'].map((id) => hubFeedNotice(feed({ id }) as any)));
+    expect(out).toHaveLength(1);
+    expect(out[0].count).toBe(3);
+    const plain = hubFeedNotice(feed({ groupId: null }) as any);
+    expect(plain.sentence).toMatchObject({ key: 'notices.hub.vote' });
+    expect(plain.expand).toMatchObject({ kind: 'lev', href: '/lev?focus=wegets&project=46' });
+  });
+
+  it('carries the stuck-clock mark for the safety net', async () => {
+    const { hubFeedNotice } = await import('./hub');
+    expect(hubFeedNotice(feed({ clockStalled: true }) as any).stalled).toBe(true);
+    expect(hubFeedNotice(feed() as any).stalled).toBe(false);
+  });
 });
 
 describe('deal notices on a fixed price (PLAN_DEAL_PRICING_TRACKS P3, §3.4)', () => {

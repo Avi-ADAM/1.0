@@ -1,7 +1,8 @@
 {
   "hub": {
     "vote": "{{kind}}: «{{what}}» في الريكما «{{rikma}}»",
-    "voteUntitled": "{{kind}} في الريكما «{{rikma}}»"
+    "voteUntitled": "{{kind}} في الريكما «{{rikma}}»",
+    "cycle": "دورة شهرية لـ«{{what}}» في الريكما «{{rikma}}»"
   },
   "bell": {
     "title": "الإشعارات",

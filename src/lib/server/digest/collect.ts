@@ -23,6 +23,8 @@ import { emptyWhatsNew, processWhatsNew, resolveSince, type WhatsNewSummary } fr
 import { emptyWorkSummary, processWork, type WorkSummary } from '$lib/digest/work.js';
 import { emptyLeadsDigest, processLeads, type LeadsDigest } from '$lib/digest/leads.js';
 import type { DigestContact } from '$lib/digest/policy.js';
+import { hubFeedNotices } from '$lib/notices/hub';
+import { reportStalledClocks } from '$lib/server/notices/stalledClocks';
 
 export type DigestDoor = 'session' | 'service';
 export type DigestPart = 'hub' | 'work' | 'suggestions' | 'whatsNew' | 'leads';
@@ -104,7 +106,16 @@ export function startDigestReads(uid: string, opts: CollectOptions, hubRaw?: Pro
 
   return {
     since,
-    hub: settle(hubP.then((raw) => processHubSummary(raw, uid, now)), emptyHubSummary()),
+    hub: settle(
+      hubP.then((raw) => {
+        const summary = processHubSummary(raw, uid, now);
+        // Every read of the votes — the digest run, the MCP tool, the hub —
+        // reports a clock silence should have closed a day ago (C1.4).
+        reportStalledClocks(hubFeedNotices(summary.feed), `hub:${opts.door}`, now);
+        return summary;
+      }),
+      emptyHubSummary()
+    ),
     work: settle(workRaw.then((raw) => processWork(raw, now)), emptyWorkSummary()),
     suggestions: settle(q(qids.suggestions).then(processSuggestions), emptySuggestionSummary()),
     whatsNew: settle(

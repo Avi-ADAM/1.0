@@ -1,7 +1,8 @@
 {
   "hub": {
     "vote": "{{kind}}: \"{{what}}\" ברקמה \"{{rikma}}\"",
-    "voteUntitled": "{{kind}} ברקמה \"{{rikma}}\""
+    "voteUntitled": "{{kind}} ברקמה \"{{rikma}}\"",
+    "cycle": "מחזור חודשי של \"{{what}}\" ברקמה \"{{rikma}}\""
   },
   "bell": {
     "title": "התראות",
