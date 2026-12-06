@@ -1,0 +1,76 @@
+# PLAN_EXTERNAL_SUBSCRIPTIONS — מנויים של מערכת חיצונית על גבי הרקמה
+
+**מקור:** בקשה של Page by Click (רקמה 59, "Event by Click"), 2026-12-06. הם מוכרים מנויים
+לדפי נחיתה ורוצים ש-1lev1 יהיה המקום היחיד שבו רשום כסף: המחירון = מוצרי הרקמה, וכל תשלום =
+הזמנה דרך `POST /api/v1/r/59/orders` עם `payment:"paid"`. אצלם נשאר רק החישוב "עד מתי המנוי בתוקף".
+
+## מה כבר קיים (נבדק בקוד)
+
+| בקשה | מצב |
+|---|---|
+| 3. התראה כשהזמנה משתנה | **קיים.** webhook חתום (`X-1lev1-Signature`, סוד לכל מפתח) — `src/lib/server/webhooks/orderEvents.ts`: `order.pendingPayment`, `order.paid` (גם מ-`confirmOrderPayment`), `order.statusChanged` עם `data.status` = shipped/fulfilled/cancelled/lapsed. נרשם כ-callback URL על המפתח במסך ה-API של הרקמה; מקבל אירועי הזמנה רק מפתח עם `orders:read`. **חסר:** `customerRef` בגוף, ו-`updatedSince` למשיכה. |
+| 2. משך מנוי | **אפשר כבר היום:** `attributes` (סקלרים בלבד) ו-`externalKey` מוחזרים ב-`GET /products` (`ApiProduct` ב-`src/lib/server/apiPublic/dto.ts`). `{ "months": 3 }` / `{ "months": 0 }` לכל החיים עובד בלי שינוי סכמה. שדה ייעודי `durationMonths` — רק אם יתברר ש-`attributes` לא מספיק. |
+| 5. הזמנה ב-0 ₪ | **חלקי:** `unitPrice ≥ 0` ו-`amount ≥ 0` עוברים ולידציה (`validateOrderPayload`). **צריך לבדוק:** שורה ב-0 יוצרת `Sale` של 0 — האם היא מפריעה בחלוקה / ביתרות. |
+| 7. מפתח `orders:create`+`orders:read` | **קיים:** `/moach/59/api` (`RikmaApiPanel`), שם גם ה-callback URL. |
+| 7. דיגיטלי ב"ממתין למשלוח" | **כן נכנס היום:** הזמנה ששולמה עם `digital` מחכה ל"נמסר" (`primaryActionOf` ב-`src/lib/shop/manage.ts`). למנוי זה רעש. |
+
+## מה חסר — לפי סדר
+
+### S1 — `customerRef` על הזמנה (חוסם) — **נבנה 2026-12-06, ממתין לפריסת 1.0b**
+
+**מה נבנה:** `Order.customerRef` (string, ‏maxLength 64) ב-1.0b. ‏`customerRefOf` ב-`ordersApi.ts`
+(אלפבית של מזהה בלבד: `A-Za-z0-9._:@-`). ‏POST שומר ומחזיר אותו; retry עם customerRef אחר = ‏409
+`EXTERNAL_ID_CONFLICT`. ‏`OrderView.customerRef` ⇒ ב-`GET /orders/{ref}`, ב-`GET /orders` ובגוף
+ה-webhook. במסך ההזמנות: שורה בכרטיס התשלום (`shop.order.payment.customerRef`).
+
+**סדר פריסה בטוח:** הכל מאחורי probe ‏(`customerRefSchemaLive`, ‏qid ‏`rikmaApiOrdersCustomerRefSchema`).
+לפני 1.0b: הזמנה בלי customerRef עובדת כמו היום; הזמנה עם customerRef ו-`GET /orders` ⇒ ‏503
+`CUSTOMER_REF_NOT_READY` (לא נזרק בשקט); ה-webhook וה-GET by ref נופלים חזרה ל-`rikmaApiOrderByRef`.
+אחרי הפריסה: `npm run types:update`.
+
+**התכנון המקורי:**
+- שדה `customerRef` (string, ≤64) על `Order` ב-Strapi (**1.0b**) + `npm run types:update`.
+- `validateOrderPayload` מקבל אותו; `createPaidOrder` כותב אותו; **הוא חלק מהאידמפוטנטיות** —
+  retry עם `customerRef` אחר על אותו `externalId` = ‏409, לא החלפה שקטה.
+- `OrderView` (`toOrderView`) מחזיר אותו → נכנס אוטומטית לגוף ה-webhook ול-`GET /orders/{ref}`.
+- `GET /api/v1/r/{rikma}/orders?customerRef=…&updatedSince=…` (חדש — היום יש רק `GET /orders/{ref}`),
+  `orders:read`, מחזיר `status`, `paidAt`, `updatedAt`. סינון לפי `customerRef` — **השדה לא private**
+  (Strapi לא מסנן לפי שדה private, ראה זיכרון).
+- הצגה במסך ההזמנות (`/moach/[pid]/sales/manage/orders`) כ"מזהה לקוח חיצוני", `dir="ltr"`.
+- **זה לא PII:** מזהה אטום של המערכת שלהם. לתעד ב-API שאסור לשים שם אימייל/טלפון.
+
+### S2 — `updatedSince` (בא עם S1) — **נבנה 2026-12-06**
+
+`GET /api/v1/r/{rikma}/orders?customerRef&updatedSince&limit&cursor` — ‏cursor מסוג keyset על
+`(updatedAt, id)`, ‏`limit` עד 100. ‏qid ‏`rikmaApiOrdersList`, שהפילטר שלו נבנה רק ב-`orderListFilter`
+(הסעיף הראשון תמיד הרקמה).
+
+אותו endpoint, ממוין לפי `updatedAt`, עם `cursor`. נותן להם גיבוי למקרה שה-webhook נפל.
+
+### S3 — holder של הזמנת API
+היום ה-holder הוא **בעל המפתח** (`createPaidOrder`: `holder = context.userId`). זה נכון רוב הזמן
+("הקופה שלו"). הבקשה: `holderUserId` אופציונלי.
+- holder = בעל המפתח → כמו היום, `holderStatus:'self'`.
+- holder = חבר אחר ברקמה → **טענה על מצבו הכספי של מישהו אחר** ⇒ `saleClaim` בילטרלי
+  (`holderStatus:'open'`), לא נספר עד שהוא מאשר או ששתיקה מבשילה. לא מקבלים אימייל — רק id של חבר
+  ברקמה (403 אחרת).
+
+### S4 — הזמנה ב-0 / `kind:"grant"`
+לבדוק קודם (טסט) מה Sale של 0 עושה בחלוקה. אם מפריע: `grant:true` על ההזמנה → נוצרת הזמנה
+בסטטוס `paid` **בלי** Sale. כך ההיסטוריה של המנוי אצלנו והחלוקה נקייה.
+
+### S5 — דיגיטלי לא בתור
+הזמנה `paid` עם `delivery.preference:"digital"` נסגרת כ-`fulfilled` מיד (או לפחות לא נספרת
+ב"ממתין למסירה"). להחליט: לכל דיגיטלי, או רק למוצר עם `kindOf` monthly/yearly.
+
+### S6 — מכירה ידנית עם `customerRef` (אופציונלי)
+מכירות ידניות אינן הזמנות ולא מופיעות ב-Orders API. ההמלצה להם: **כל תשלום מנוי נרשם כהזמנה דרך
+ה-API**, לא ידנית. אם בכל זאת — שדה על `Sale` + ‏`GET /sales?customerRef`; לא לפני שיש צורך.
+
+## תשובות בלי קוד
+- **קבלות (6):** אין חיבור ל-Morning/iCount ואין תכנון כרגע. שיפיקו אצלם וישימו את מספר הקבלה
+  ב-`paymentRef` (נשמר ומוחזר) — כך לא תופק פעמיים.
+- **מוצרים 27/28 כפולים:** אחד מהם עובר ארכוב דרך הצבעה של הרקמה (`proposeObjectArchive`), לא מחיקה.
+
+## סדר עבודה
+S1+S2 (1.0b + Vercel יחד) → S5 → S4 (קודם טסט) → S3. S6 רק לפי בקשה.

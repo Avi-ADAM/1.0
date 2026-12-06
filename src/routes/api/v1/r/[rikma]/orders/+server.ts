@@ -1,5 +1,5 @@
 import type { RequestHandler } from './$types';
-import { handleOrderPost } from '$lib/server/apiPublic/writeApi.js';
+import { handleOrderPost, handleOrdersList } from '$lib/server/apiPublic/writeApi.js';
 import { errorResponse } from '$lib/server/apiPublic/http.js';
 import { resolveRikmaFromPath } from '$lib/server/apiPublic/rikmaPath.js';
 import { strapiRun } from '$lib/server/apiPublic/catalog.js';
@@ -20,4 +20,19 @@ export const POST: RequestHandler = async ({ params, request, fetch }) => {
     return errorResponse(404, 'RIKMA_NOT_FOUND', 'No such rikma');
   }
   return handleOrderPost({ request, fetch, pathProjectId: resolved.projectId });
+};
+
+/**
+ * `GET /api/v1/r/{rikma}/orders` — the rikma's orders, oldest change first,
+ * filtered by `customerRef` and/or `updatedSince`, paged by `cursor`
+ * (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2). Scope `orders:read`, server-side only.
+ */
+export const GET: RequestHandler = async ({ params, request, fetch }) => {
+  const resolved = await resolveRikmaFromPath(params.rikma, strapiRun(fetch), {
+    move: false
+  });
+  if (resolved.kind !== 'ok') {
+    return errorResponse(404, 'RIKMA_NOT_FOUND', 'No such rikma');
+  }
+  return handleOrdersList({ request, fetch, pathProjectId: resolved.projectId });
 };

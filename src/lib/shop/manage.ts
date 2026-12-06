@@ -87,6 +87,8 @@ export interface ShopOrder {
   note: string | null;
   paymentRef: string | null;
   paymentMethod: string | null;
+  /** The storefront's id for its customer (PLAN_EXTERNAL_SUBSCRIPTIONS S1); null if none. */
+  customerRef?: string | null;
   holderId: string | null;
   holderName: string | null;
   lines: ShopOrderLine[];

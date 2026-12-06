@@ -18638,6 +18638,36 @@ ${PROMO_DECISION_FIELDS}
     orders(pagination: { limit: 1 }) { data { id attributes { displayNumber } } }
   }`,
 
+  // Is `Order.customerRef` deployed (PLAN_EXTERNAL_SUBSCRIPTIONS S1)? Same test
+  // as above: the probe answering at all is the verdict (catalog.ts).
+  'rikmaApiOrdersCustomerRefSchema': `query RikmaApiOrdersCustomerRefSchema {
+    orders(pagination: { limit: 1 }) { data { id attributes { customerRef } } }
+  }`,
+
+  // A page of the rikma's orders, oldest change first — `GET /orders` (S1–S2)
+  // and, with a `ref` clause, one order *with* its customerRef. `$f` is built
+  // only by `orderListFilter`, whose first clause is always the rikma; asked
+  // only once `customerRef` is live, so `rikmaApiOrderByRef` stays the query
+  // that works on the older schema.
+  'rikmaApiOrdersList': `query RikmaApiOrdersList($f: OrderFiltersInput!, $limit: Int!) {
+    orders(
+      filters: $f
+      sort: ["updatedAt:asc", "id:asc"]
+      pagination: { start: 0, limit: $limit }
+    ) {
+      data { id attributes {
+        ref externalId displayNumber customerRef status oversold total currencyCode
+        paidAt shippedAt fulfilledAt expiresAt updatedAt
+        lines(pagination: { limit: 100 }) { data { id attributes {
+          position quantity unitPrice nameSnapshot optionLabelSnapshot
+          matanot { data { id } }
+          variant { data { id } }
+        } } }
+        sales(pagination: { limit: 100 }) { data { id attributes { externalId } } }
+      } }
+    }
+  }`,
+
   // One order by its ref (`57:pi_3Q8x`), with lines and sales — idempotency,
   // resume after a half-finished write, and `GET /orders/{ref}`.
   'rikmaApiOrderByRef': `query RikmaApiOrderByRef($pid: ID!, $ref: String!) {
@@ -18802,6 +18832,15 @@ ${PROMO_DECISION_FIELDS}
    * ───────────────────────────────────────────────────────────────────── */
 
   // The rikma's orders, newest first, with lines, buyer, delivery and sales.
+  // The storefront's customer id per order (PLAN_EXTERNAL_SUBSCRIPTIONS S1) —
+  // its own query, so the list above keeps working before the column deploys.
+  'moachShopOrdersCustomerRef': `query MoachShopOrdersCustomerRef($pid: ID!) {
+    orders(
+      filters: { and: [ { project: { id: { eq: $pid } } }, { customerRef: { notNull: true } } ] }
+      pagination: { limit: 200 }
+    ) { data { id attributes { customerRef } } }
+  }`,
+
   'moachShopOrders': `query MoachShopOrders($pid: ID!) {
     orders(
       filters: { project: { id: { eq: $pid } } }

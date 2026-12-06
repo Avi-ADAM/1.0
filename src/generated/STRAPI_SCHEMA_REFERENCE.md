@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-11-30
+> Last updated: 2026-12-06
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -2088,6 +2088,7 @@ These are the main content types in the Strapi backend.
 | `buyer_user` | `Maybe<UsersPermissionsUserEntityResponse>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `currencyCode` | `Maybe<Scalars['String']['output']>` |
+| `customerRef` | `Maybe<Scalars['String']['output']>` |
 | `deliveryAddress` | `Maybe<Scalars['JSON']['output']>` |
 | `deliveryPreference` | `Maybe<Enum_Order_Deliverypreference>` |
 | `displayNumber` | `Maybe<Scalars['String']['output']>` |
@@ -7280,6 +7281,7 @@ Used for creating/updating content.
 | `buyerPhone` | `InputMaybe<Scalars['String']['input']>` |
 | `buyer_user` | `InputMaybe<Scalars['ID']['input']>` |
 | `currencyCode` | `InputMaybe<Scalars['String']['input']>` |
+| `customerRef` | `InputMaybe<Scalars['String']['input']>` |
 | `deliveryAddress` | `InputMaybe<Scalars['JSON']['input']>` |
 | `deliveryPreference` | `InputMaybe<Enum_Order_Deliverypreference>` |
 | `displayNumber` | `InputMaybe<Scalars['String']['input']>` |
@@ -9161,7 +9163,7 @@ Fields: `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `askms`,
 Fields: `acts`, `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `asks`, `backfill`, `createdAt`, `dates`, `declined`, `descrip`, `dormancyDays`, `entryCurrency`, `entryRate`, `extractedKey`, `hatzaas`, `hearotMeyuchadot`, `howMeny`, `id`, `isMust`, `isRishon`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `lifecycle`, `locale`, `localizations`, `location`, `maagad`, `match_suggestions`, `mesimabetahaliches`, `mission`, `name`, `negopendmissions`, `noofhours`, `not`, `or`, `partofs`, `pendm`, `perhour`, `pledges`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `ratson`, `ratson_proposals`, `rishon`, `rishonves`, `skills`, `source`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `stipend_pledges`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `usersNotRelevant`, `vallues`, `work_ways`
 
 #### OrderFiltersInput
-Fields: `acts`, `and`, `archived`, `buyerEmail`, `buyerName`, `buyerPhone`, `buyer_user`, `createdAt`, `currencyCode`, `deliveryAddress`, `deliveryPreference`, `displayNumber`, `expiresAt`, `externalId`, `fulfilledAt`, `fulfillmentPending`, `holder`, `id`, `leads`, `lines`, `locale`, `not`, `note`, `or`, `oversold`, `paidAt`, `paymentMethod`, `paymentRef`, `project`, `publicTokenHash`, `ref`, `requestedDate`, `sales`, `sheirutpends`, `shippedAt`, `shipping`, `source`, `status`, `stockMoves`, `total`, `updatedAt`
+Fields: `acts`, `and`, `archived`, `buyerEmail`, `buyerName`, `buyerPhone`, `buyer_user`, `createdAt`, `currencyCode`, `customerRef`, `deliveryAddress`, `deliveryPreference`, `displayNumber`, `expiresAt`, `externalId`, `fulfilledAt`, `fulfillmentPending`, `holder`, `id`, `leads`, `lines`, `locale`, `not`, `note`, `or`, `oversold`, `paidAt`, `paymentMethod`, `paymentRef`, `project`, `publicTokenHash`, `ref`, `requestedDate`, `sales`, `sheirutpends`, `shippedAt`, `shipping`, `source`, `status`, `stockMoves`, `total`, `updatedAt`
 
 #### OrderLineFiltersInput
 Fields: `and`, `createdAt`, `currencyCode`, `discount`, `id`, `imageUrlSnapshot`, `lineTotal`, `listPrice`, `matanot`, `nameSnapshot`, `not`, `note`, `optionLabelSnapshot`, `or`, `order`, `position`, `promotion`, `quantity`, `skuSnapshot`, `unitPrice`, `updatedAt`, `variant`
@@ -10133,7 +10135,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 25781 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 25784 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

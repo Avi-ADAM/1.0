@@ -152,6 +152,7 @@
       "title": "Pago",
       "paid": "{{amount}} pagados en tu sitio",
       "ref": "Referencia del pago",
+      "customerRef": "ID del cliente en su sitio",
       "method": "Método de pago",
       "waiting": "Pendiente de un pago de {{amount}}, acordado con el comprador",
       "expires": "Si el pago no se acuerda antes del {{when}}, el pedido se cerrará solo"

@@ -17,7 +17,7 @@ import { readOrderShipping } from '$lib/shop/shipping';
 import { readTracking } from '$lib/shop/tracking';
 import { productShips, type ManageFacts } from '$lib/shop/manageTabs';
 import { strapiClient } from '$lib/server/actions';
-import { ordersSchemaLive, strapiRun } from '$lib/server/apiPublic/catalog.js';
+import { customerRefSchemaLive, ordersSchemaLive, strapiRun } from '$lib/server/apiPublic/catalog.js';
 import { productStatusOf } from '$lib/server/apiPublic/dto.js';
 import { imageOf } from '$lib/server/apiPublic/shop.js';
 import { orderNumberOf } from '$lib/server/ordersApi.js';
@@ -174,6 +174,21 @@ export async function loadShopOrders(projectId: string, fetchFn?: FetchFn): Prom
       for (const o of orders) o.shipping = readOrderShipping(byId.get(o.id));
     } catch {
       /* the orders show without their shipping method */
+    }
+  }
+
+  // The storefront's customer id (S1) — same shape: its own query, once deployed.
+  if (orders.length && (await customerRefSchemaLive(run))) {
+    try {
+      const res = await run('moachShopOrdersCustomerRef', { pid: projectId });
+      const byId = new Map<string, string>(
+        (res?.data?.orders?.data ?? [])
+          .filter((n: any) => typeof n?.attributes?.customerRef === 'string')
+          .map((n: any) => [String(n.id), n.attributes.customerRef])
+      );
+      for (const o of orders) o.customerRef = byId.get(o.id) ?? null;
+    } catch {
+      /* the orders show without it */
     }
   }
 

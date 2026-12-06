@@ -21,6 +21,7 @@
 import type { ActionContext } from '$lib/server/actions/types.js';
 import {
   mayReceive,
+  orderListFilter,
   orderWebhookBody,
   stockWebhookBody,
   toOrderView,
@@ -108,13 +109,27 @@ export async function onOrderChanged(opts: {
     const r = result?.data ?? result ?? {};
     const ref = r.orderRef ?? params.orderRef;
     let view = null;
+    // With its customerRef (S1) when `Order.customerRef` is deployed — the
+    // whole point for a subscription service is knowing whose order changed.
+    // Before that the list query fails validation and the original one answers.
+    // (No schema probe here: catalog.ts imports the action layer this runs in.)
+    let res: any = null;
     try {
-      const res = await strapi.execute('rikmaApiOrderByRef', { pid: projectId, ref }, undefined, fetchFn);
-      const node = res?.data?.orders?.data?.[0];
-      view = node ? toOrderView(node) : null;
-    } catch (e) {
-      console.warn('[webhooks] could not read order', ref, e);
+      res = await strapi.execute(
+        'rikmaApiOrdersList',
+        { f: orderListFilter(projectId, { ref, customerRef: null, updatedSince: null, cursor: null }), limit: 1 },
+        undefined,
+        fetchFn
+      );
+    } catch {
+      try {
+        res = await strapi.execute('rikmaApiOrderByRef', { pid: projectId, ref }, undefined, fetchFn);
+      } catch (e) {
+        console.warn('[webhooks] could not read order', ref, e);
+      }
     }
+    const node = res?.data?.orders?.data?.[0];
+    view = node ? toOrderView(node) : null;
     if (view) {
       for (const event of order) {
         const body = orderWebhookBody(event, projectId, view);

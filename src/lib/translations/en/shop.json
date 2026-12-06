@@ -152,6 +152,7 @@
       "title": "Payment",
       "paid": "{{amount}} paid on your site",
       "ref": "Payment reference",
+      "customerRef": "Customer ID on your site",
       "method": "Payment method",
       "waiting": "Awaiting a payment of {{amount}}, arranged with the buyer",
       "expires": "If the payment isn't arranged by {{when}}, the order closes by itself"

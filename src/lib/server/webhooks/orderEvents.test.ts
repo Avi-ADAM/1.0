@@ -62,9 +62,16 @@ const ORDER = {
   }
 };
 
-function strapiWith(keys: Array<{ id: string; scopes: string[]; events?: string[] }>) {
+function strapiWith(
+  keys: Array<{ id: string; scopes: string[]; events?: string[] }>,
+  { customerRefLive = false } = {}
+) {
   return {
     execute: vi.fn(async (qid: string) => {
+      if (qid === 'rikmaApiOrdersList') {
+        if (!customerRefLive) throw new Error('GRAPHQL_VALIDATION_FAILED: Cannot query field "customerRef"');
+        return { data: { orders: { data: [{ ...ORDER, attributes: { ...ORDER.attributes, customerRef: 'u_42' } }] } } };
+      }
       if (qid === 'tasksApiWebhookTargets') {
         return {
           data: {
@@ -123,6 +130,15 @@ describe('onOrderChanged', () => {
     expect(sent.map((s: any) => [s.url, s.event])).toEqual([['https://hooks.example/2', 'order.paid']]);
     expect(sent[0].body.data.orderRef).toBe('57:pi_1');
     expect(JSON.stringify(sent[0].body)).not.toContain('050-0000000');
+  });
+
+  it('the body names the customerRef once deployed, and still goes out before', async () => {
+    const live = await run(strapiWith([{ id: '2', scopes: ['orders:read'] }], { customerRefLive: true }), {
+      orderRef: '57:pi_1'
+    });
+    expect(live[0].body.data.customerRef).toBe('u_42');
+    const before = await run(strapiWith([{ id: '2', scopes: ['orders:read'] }]), { orderRef: '57:pi_1' });
+    expect(before[0].body.data).toMatchObject({ orderRef: '57:pi_1', customerRef: null });
   });
 
   it('a catalog key hears stock, not orders', async () => {

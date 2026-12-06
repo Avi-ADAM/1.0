@@ -288,6 +288,9 @@
     {#if order.paymentMethod}
       <div class="od-small">{$t('shop.order.payment.method')}: {order.paymentMethod}</div>
     {/if}
+    {#if order.customerRef}
+      <div class="od-small">{$t('shop.order.payment.customerRef')} <bdi class="od-mono" dir="ltr">{order.customerRef}</bdi></div>
+    {/if}
     {#if holderLine}<div class="od-holder">{holderLine}</div>{/if}
   </section>
 

@@ -47,7 +47,7 @@ export function strapiRun(fetchFn?: typeof fetch): ApiRun {
       // The schema probes are the exception: until `1.0b` deploys the
       // shop columns it is *expected* to fail on every pass, and `shopSchemaLive`
       // is the one that decides whether that failure is worth a word (§6.8).
-      if (qid !== 'rikmaApiShopSchema' && qid !== 'stockFlagsSchema')
+      if (qid !== 'rikmaApiShopSchema' && qid !== 'stockFlagsSchema' && qid !== 'rikmaApiOrdersCustomerRefSchema')
         console.error(
           `[apiPublic] ${qid} failed:`,
           e?.getMessages ? e.getMessages() : e
@@ -178,6 +178,15 @@ const ordersSchema = schemaProbe({
   meanwhile: 'orders answer 503 SHOP_NOT_READY'
 });
 
+// `Order.customerRef` (PLAN_EXTERNAL_SUBSCRIPTIONS S1) — deployed in 1.0b on
+// its own day. Until then an order that names a customerRef, and `GET /orders`,
+// answer 503 CUSTOMER_REF_NOT_READY; every other order call is unchanged.
+const customerRefSchema = schemaProbe({
+  qid: 'rikmaApiOrdersCustomerRefSchema',
+  isLive: (res) => Array.isArray(res?.data?.orders?.data),
+  meanwhile: 'orders answer without customerRef'
+});
+
 // The lead collections (docs/inprogress/PLAN_LEADS.md L0) — deployed in 1.0b
 // on their own day; until then `/leads` answers 503 LEADS_NOT_READY.
 const leadsSchema = schemaProbe({
@@ -190,6 +199,7 @@ const leadsSchema = schemaProbe({
 export function resetShopSchemaVerdict(): void {
   shopSchema.reset();
   ordersSchema.reset();
+  customerRefSchema.reset();
   leadsSchema.reset();
 }
 
@@ -206,6 +216,11 @@ export function shopSchemaLive(run: ApiRun): Promise<boolean> {
 /** Can an order be written and read with every field the orders API uses? */
 export function ordersSchemaLive(run: ApiRun): Promise<boolean> {
   return ordersSchema.live(run);
+}
+
+/** Can an order carry, and be found by, the storefront's `customerRef`? */
+export function customerRefSchemaLive(run: ApiRun): Promise<boolean> {
+  return customerRefSchema.live(run);
 }
 
 /**

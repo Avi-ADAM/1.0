@@ -116,6 +116,12 @@ const strapi = {
         const o = db.orders.find((x) => x.data.ref === vars.ref);
         return { data: { orders: idsOf(o ? [orderNode(o)] : []) } };
       }
+      case 'rikmaApiOrdersList': {
+        // The fake honours only the ref clause — enough for the conflict check.
+        const refClause = vars.f.and.find((c: any) => c.ref)?.ref?.eq;
+        const o = db.orders.find((x) => x.data.ref === refClause);
+        return { data: { orders: idsOf(o ? [{ id: o.id, attributes: { ...orderNode(o).attributes, customerRef: o.data.customerRef ?? null } }] : []) } };
+      }
       case 'rikmaApiShippingSchema':
         if (!db.shippingLive) throw new Error('GRAPHQL_VALIDATION_FAILED: Cannot query field "shipping"');
         return { data: { projects: idsOf([]), orders: idsOf([]) } };
@@ -339,6 +345,20 @@ describe('createPaidOrder', () => {
     expect(db.sales).toHaveLength(3);
     expect(db.calls.slice(writes)).toEqual(['rikmaApiOrderByRef']);
     expect(notices).toHaveLength(1);
+  });
+
+  it('stores customerRef, and leaves the field out of the row when none was sent', async () => {
+    await run(order({ customerRef: 'u_42' }));
+    expect(db.orders[0].data.customerRef).toBe('u_42');
+    await run(order({ externalId: 'pi_2' }));
+    expect('customerRef' in db.orders[1].data).toBe(false);
+  });
+
+  it('a retry with the same customerRef is a retry; another customerRef is refused', async () => {
+    await run(order({ customerRef: 'u_42' }));
+    expect((await run(order({ customerRef: 'u_42' }))).duplicated).toBe(true);
+    await expect(run(order({ customerRef: 'u_43' }))).rejects.toMatchObject({ code: 'EXTERNAL_ID_CONFLICT' });
+    expect(db.orders).toHaveLength(1);
   });
 
   it('a reused id with different lines is refused', async () => {

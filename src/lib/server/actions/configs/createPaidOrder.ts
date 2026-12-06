@@ -20,6 +20,7 @@ import {
   canResume,
   expiresAtOf,
   orderIsComplete,
+  orderListFilter,
   orderNoteOf,
   orderNumberOf,
   orderRefOf,
@@ -97,6 +98,22 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
       ? storedLinesOf(existing).length >= expectedStoredLines
       : orderIsComplete(existing, expectedStoredLines)
     : false;
+  // The same charge filed for another customer is not a retry — it is a
+  // mistake that would hand one user's payment to another (S1). Read only
+  // when the call names one: `rikmaApiOrderByRef` works without the column.
+  if (existing && payload.customerRef) {
+    const refRes = await run('rikmaApiOrdersList', {
+      f: orderListFilter(projectId, { ref, customerRef: null, updatedSince: null, cursor: null }),
+      limit: 1
+    });
+    const storedRef = refRes?.data?.orders?.data?.[0]?.attributes?.customerRef ?? null;
+    if (storedRef !== payload.customerRef) {
+      throw new ActionError(
+        'EXTERNAL_ID_CONFLICT',
+        `externalId "${payload.externalId}" was already reported for a different customerRef`
+      );
+    }
+  }
   if (existing && complete) {
     const comparable = storedLinesOf(existing).filter((line) =>
       !(storedShipping?.asLine && Number(line.position) >= payload.lines.length)
@@ -211,6 +228,9 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
         ref,
         externalId: payload.externalId,
         displayNumber: payload.displayNumber,
+        // Only when sent: a data object naming the field fails on a Strapi
+        // without it, and the POST gate already refused a customerRef there.
+        ...(payload.customerRef ? { customerRef: payload.customerRef } : {}),
         project: projectId,
         status: arranged ? 'pendingPayment' : 'paid',
         source: ORDER_SOURCE,

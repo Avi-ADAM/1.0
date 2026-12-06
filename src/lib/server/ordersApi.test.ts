@@ -610,3 +610,40 @@ describe('order webhooks', () => {
     });
   });
 });
+
+describe('customerRef and the order list (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2)', () => {
+  it('customerRefOf keeps an id, refuses spaces, HTML and over-long values', async () => {
+    const { customerRefOf } = await import('./ordersApi.js');
+    expect(customerRefOf(' u_42 ')).toBe('u_42');
+    expect(customerRefOf(42)).toBe('42');
+    expect(customerRefOf('acct:7f3e-9a')).toBe('acct:7f3e-9a');
+    expect(customerRefOf('dana smith')).toBeNull();
+    expect(customerRefOf('<b>')).toBeNull();
+    expect(customerRefOf('x'.repeat(65))).toBeNull();
+    expect(customerRefOf({})).toBeNull();
+  });
+
+  it('a cursor round-trips, and anything else is not a cursor', async () => {
+    const { encodeOrderCursor, decodeOrderCursor } = await import('./ordersApi.js');
+    const c = encodeOrderCursor('2026-12-02T10:00:00.000Z', '12');
+    expect(decodeOrderCursor(c)).toEqual({ updatedAt: '2026-12-02T10:00:00.000Z', id: '12' });
+    expect(decodeOrderCursor('nope')).toBeNull();
+    expect(decodeOrderCursor(Buffer.from('["x","1"]').toString('base64url'))).toBeNull();
+  });
+
+  it('the filter always starts with the rikma', async () => {
+    const { orderListFilter } = await import('./ordersApi.js');
+    expect(orderListFilter('57', { customerRef: null, updatedSince: null, cursor: null })).toEqual({
+      and: [{ project: { id: { eq: '57' } } }]
+    });
+  });
+
+  it('a page asks one row more and turns it into nextCursor', async () => {
+    const { orderListPage, decodeOrderCursor } = await import('./ordersApi.js');
+    const node = (id: string, updatedAt: string) => ({ id, attributes: { ref: `57:${id}`, updatedAt } });
+    const full = orderListPage([node('1', '2026-12-01T00:00:00.000Z'), node('2', '2026-12-02T00:00:00.000Z'), node('3', '2026-12-03T00:00:00.000Z')], 2);
+    expect(full.orders.map((o) => o.orderRef)).toEqual(['57:1', '57:2']);
+    expect(decodeOrderCursor(full.nextCursor!)).toEqual({ updatedAt: '2026-12-02T00:00:00.000Z', id: '2' });
+    expect(orderListPage([node('1', '2026-12-01T00:00:00.000Z')], 2).nextCursor).toBeNull();
+  });
+});

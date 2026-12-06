@@ -8,6 +8,9 @@
 #   GET /r/{rikma}/promotions, POST /r/{rikma}/cart/quote, `salePrice` /
 #   `promotion` על מוצר ווריאנט, `promotionId` על שורת הזמנה, ו-webhooks
 #   promotion.* (PLAN_SHOP_PROMOTIONS P4, 2026-10-25).
+#   `customerRef` על הזמנה + GET /r/{rikma}/orders?customerRef&updatedSince
+#   (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2, 2026-12-06; 503 CUSTOMER_REF_NOT_READY
+#   עד שהעמודה נפרסת ב-1.0b).
 # **טרם ממומש:** /changes (Phase 2), /discover/products (Phase 3).
 # **Webhooks של הזמנות** (על `api-key.callback_url`, חתומים כמו של מטלות):
 #   order.paid · order.oversold · order.statusChanged · variant.stockChanged.
@@ -505,6 +508,54 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Error' }
+
+    get:
+      tags: [shop]
+      summary: רשימת הזמנות — לפי לקוח ו/או לפי שינוי (scope orders:read)
+      description: |-
+        ההזמנות של הרקמה, מהשינוי הישן לחדש (`updatedAt`, ואז `id`). שני שימושים:
+
+        - **כל התשלומים של לקוח אחד:** `?customerRef=u_42` — מה שנשלח
+          ב-`customerRef` של `POST /orders`. כך מערכת מנויים מחשבת עד מתי המנוי בתוקף.
+        - **סנכרון:** `?updatedSince=<iso>` ואז `cursor` עד ש-`nextCursor` הוא null.
+          תופס ביטול / החזר / "שולם" שנעשו בתוך 1lev1 — גיבוי ל-webhook שלא הגיע.
+
+        `cursor` הוא keyset ולא offset: הזמנה שמשתנה באמצע הסנכרון עוברת לסוף,
+        ושום דבר לא מדולג. אותו מבנה של `GET /orders/{ref}` — בלי פרטי הקונה.
+        **מהשרת בלבד** (בקשה עם `Origin` נדחית).
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: customerRef
+          in: query
+          schema: { type: string, maxLength: 64 }
+        - name: updatedSince
+          in: query
+          schema: { type: string, format: date-time }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+          description: ה-`nextCursor` של העמוד הקודם
+      responses:
+        '200':
+          description: עמוד של הזמנות
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, nextCursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Order' }
+                  nextCursor: { type: [string, 'null'] }
+        '400': { description: 'VALIDATION — כל הבעיות בפרמטרים בבת אחת' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
 
   /api/v1/r/{rikma}/orders/{ref}:
     get:
@@ -1566,6 +1617,17 @@ components:
         externalId:
           type: string
           description: מזהה העסקה אצל ספק התשלום — מפתח האידמפוטנטיות (יחד עם הרקמה)
+        customerRef:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:@\-]+$'
+          example: u_42
+          description: |-
+            המזהה **שלכם** של הלקוח שההזמנה שלו (PLAN_EXTERNAL_SUBSCRIPTIONS S1) —
+            מזהה אטום, **לא** מייל ולא טלפון. חוזר ב-`GET /orders`, ב-`GET /orders/{ref}`
+            ובכל webhook של ההזמנה, ומאפשר `GET /orders?customerRef=`. retry של אותו
+            `externalId` עם `customerRef` אחר = ‏409 `EXTERNAL_ID_CONFLICT`. עד שהעמודה
+            נפרסת: 503 `CUSTOMER_REF_NOT_READY` (לנסות שוב עם אותו `externalId`).
         displayNumber:
           type: string
           maxLength: 40
@@ -1631,6 +1693,7 @@ components:
         orderRef: { type: string, description: '`57:pi_3Q8x` — המזהה למעקב ולביטול' }
         orderId: { type: string, description: 'מספר השורה אצלנו — מספר ההזמנה כשהאתר לא שלח `displayNumber`' }
         displayNumber: { type: [string, 'null'], description: 'מה שנשלח ב-`displayNumber`; null אם לא נשלח' }
+        customerRef: { type: [string, 'null'], description: 'מה שנשלח ב-`customerRef`; null אם לא נשלח' }
         status: { $ref: '#/components/schemas/OrderStatus' }
         oversold:
           type: boolean
@@ -1657,6 +1720,7 @@ components:
           type: [string, 'null']
           description: 'מספר ההזמנה להצגה לקונה הוא `displayNumber ?? orderId`'
         externalId: { type: string }
+        customerRef: { type: [string, 'null'], description: 'המזהה שלכם של הלקוח, כפי שנשלח' }
         status: { $ref: '#/components/schemas/OrderStatus' }
         oversold: { type: boolean }
         total: { type: number }

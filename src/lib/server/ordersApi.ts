@@ -35,6 +35,12 @@ export const ORDER_SOURCE = 'api';
 export const MAX_ORDER_LINES = 50;
 
 const MAX_EXTERNAL_ID = 120;
+/**
+ * The storefront's own id for the customer an order belongs to
+ * (PLAN_EXTERNAL_SUBSCRIPTIONS S1) — an opaque handle, never an email or phone.
+ */
+export const MAX_CUSTOMER_REF = 64;
+const CUSTOMER_REF_RE = /^[A-Za-z0-9._:@\-]+$/;
 /** The storefront's own order number, as its buyer sees it (). */
 const MAX_DISPLAY_NUMBER = 40;
 const MAX_NOTE = 2000;
@@ -79,6 +85,11 @@ export interface OrderPayload {
   expiresInHours: number | null;
   /** The number the buyer got from the storefront — what people say on the phone. */
   displayNumber: string | null;
+  /**
+   * Whose order this is in the storefront's own system (S1) — how a
+   * subscription service finds every payment of one of its users.
+   */
+  customerRef?: string | null;
   paymentRef: string | null;
   paymentMethod: string | null;
   /** The total the provider charged, when the caller sends it. */
@@ -193,6 +204,17 @@ export function validateOrderPayload(
       } else if (displayNumber && /[<>\n\r]/.test(displayNumber)) {
         problems.push({ field: 'displayNumber', message: 'must be a single line of plain text' });
       }
+    }
+  }
+
+  let customerRef: string | null = null;
+  if (body.customerRef != null && body.customerRef !== '') {
+    customerRef = customerRefOf(body.customerRef);
+    if (!customerRef) {
+      problems.push({
+        field: 'customerRef',
+        message: `must be at most ${MAX_CUSTOMER_REF} characters of letters, digits and . _ : @ - — your own id for the customer, not their email or phone`
+      });
     }
   }
 
@@ -362,6 +384,7 @@ export function validateOrderPayload(
       payment,
       expiresInHours,
       displayNumber,
+      customerRef,
       paymentRef: text(body.paymentRef, MAX_SHORT),
       paymentMethod: text(body.paymentMethod, 40),
       amount,
@@ -373,6 +396,23 @@ export function validateOrderPayload(
       lines
     }
   };
+}
+
+/**
+ * A `customerRef` as stored and searched, or null when it is not one. Shared
+ * by the body and the `?customerRef=` query, so what was written is exactly
+ * what is found. Case is kept: it is the storefront's id, not ours to fold.
+ *
+ * Only an id alphabet — no spaces, no `+`, no HTML. A UUID, a number, `u_42`,
+ * `acct:42` all pass. An email passes the alphabet too, which the docs, not
+ * the regex, forbid: refusing `@` would refuse `user@tenant` ids that are not
+ * addresses at all.
+ */
+export function customerRefOf(v: unknown): string | null {
+  if (typeof v !== 'string' && typeof v !== 'number') return null;
+  const s = String(v).trim();
+  if (!s || s.length > MAX_CUSTOMER_REF || !CUSTOMER_REF_RE.test(s)) return null;
+  return s;
 }
 
 function describeProblem(p: FieldProblem): string {
@@ -791,6 +831,8 @@ export interface OrderView {
   /** The storefront's own number, as sent in `POST /orders`; null if none. */
   displayNumber: string | null;
   externalId: string | null;
+  /** The storefront's id for its customer, as sent (S1); null if none. */
+  customerRef: string | null;
   status: string;
   oversold: boolean;
   total: number | null;
@@ -842,6 +884,8 @@ export function toOrderView(node: { id?: string | number; attributes?: Record<st
     orderId: node.id != null ? String(node.id) : null,
     displayNumber: str(a.displayNumber),
     externalId,
+    // Absent from the node until `Order.customerRef` deploys — read as none.
+    customerRef: str(a.customerRef),
     status: str(a.status) ?? 'paid',
     oversold: a.oversold === true,
     total: num(a.total),
@@ -853,6 +897,142 @@ export function toOrderView(node: { id?: string | number; attributes?: Record<st
     lines,
     updatedAt: str(a.updatedAt)
   };
+}
+
+// ─── the order list (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2) ─────────────────────
+
+export const ORDER_LIST_DEFAULT_LIMIT = 50;
+export const ORDER_LIST_MAX_LIMIT = 100;
+
+export interface OrderListQuery {
+  customerRef: string | null;
+  /** Only orders changed at or after this instant (ISO), for a sync. */
+  updatedSince: string | null;
+  limit: number;
+  /** Opaque — the `nextCursor` of the previous page. */
+  cursor: string | null;
+}
+
+export type OrderListValidation =
+  | { ok: true; value: OrderListQuery }
+  | { ok: false; message: string; problems: FieldProblem[] };
+
+/**
+ * `?customerRef=&updatedSince=&limit=&cursor=` → a list query, or every
+ * problem at once. Never throws.
+ */
+export function parseOrderListQuery(params: URLSearchParams): OrderListValidation {
+  const problems: FieldProblem[] = [];
+
+  let customerRef: string | null = null;
+  const rawRef = params.get('customerRef');
+  if (rawRef != null && rawRef !== '') {
+    customerRef = customerRefOf(rawRef);
+    if (!customerRef) problems.push({ field: 'customerRef', message: 'is not a customerRef' });
+  }
+
+  let updatedSince: string | null = null;
+  const rawSince = params.get('updatedSince');
+  if (rawSince != null && rawSince !== '') {
+    const t = Date.parse(rawSince);
+    if (!Number.isFinite(t)) {
+      problems.push({ field: 'updatedSince', message: 'must be an ISO-8601 date-time' });
+    } else {
+      updatedSince = new Date(t).toISOString();
+    }
+  }
+
+  let limit = ORDER_LIST_DEFAULT_LIMIT;
+  const rawLimit = params.get('limit');
+  if (rawLimit != null && rawLimit !== '') {
+    const n = Number(rawLimit);
+    if (!Number.isInteger(n) || n < 1 || n > ORDER_LIST_MAX_LIMIT) {
+      problems.push({ field: 'limit', message: `must be an integer 1–${ORDER_LIST_MAX_LIMIT}` });
+    } else {
+      limit = n;
+    }
+  }
+
+  let cursor: string | null = null;
+  const rawCursor = params.get('cursor');
+  if (rawCursor != null && rawCursor !== '') {
+    if (!decodeOrderCursor(rawCursor)) {
+      problems.push({ field: 'cursor', message: 'is not a cursor this API gave' });
+    } else {
+      cursor = rawCursor;
+    }
+  }
+
+  if (problems.length) {
+    return { ok: false, message: problems.map(describeProblem).join('; '), problems };
+  }
+  return { ok: true, value: { customerRef, updatedSince, limit, cursor } };
+}
+
+/**
+ * A page boundary: the last row's `updatedAt` and id. Keyset, not an offset —
+ * an order that changes while a sync pages through moves to the end of the
+ * list instead of shifting every page after it, so nothing is skipped.
+ */
+export function encodeOrderCursor(updatedAt: string, id: string): string {
+  return Buffer.from(JSON.stringify([updatedAt, id]), 'utf8').toString('base64url');
+}
+
+export function decodeOrderCursor(cursor: string): { updatedAt: string; id: string } | null {
+  try {
+    const v = JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'));
+    if (!Array.isArray(v) || v.length !== 2) return null;
+    const [updatedAt, id] = v;
+    if (typeof updatedAt !== 'string' || !Number.isFinite(Date.parse(updatedAt))) return null;
+    if (typeof id !== 'string' || !/^\d+$/.test(id)) return null;
+    return { updatedAt, id };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The Strapi filter for one page. The rikma is always the first clause — a
+ * list is fenced to the key's rikma *in the query*, never after it.
+ */
+export function orderListFilter(
+  projectId: string,
+  q: Pick<OrderListQuery, 'customerRef' | 'updatedSince' | 'cursor'> & { ref?: string | null }
+): Record<string, unknown> {
+  const and: Record<string, unknown>[] = [{ project: { id: { eq: String(projectId) } } }];
+  if (q.ref) and.push({ ref: { eq: q.ref } });
+  if (q.customerRef) and.push({ customerRef: { eq: q.customerRef } });
+  if (q.updatedSince) and.push({ updatedAt: { gte: q.updatedSince } });
+  const after = q.cursor ? decodeOrderCursor(q.cursor) : null;
+  if (after) {
+    and.push({
+      or: [
+        { updatedAt: { gt: after.updatedAt } },
+        { and: [{ updatedAt: { eq: after.updatedAt } }, { id: { gt: after.id } }] }
+      ]
+    });
+  }
+  return { and };
+}
+
+/**
+ * One page of raw nodes (sorted `updatedAt:asc, id:asc`, one extra row asked
+ * for) → the views and the next cursor. The extra row only says "there is
+ * more"; it is never returned.
+ */
+export function orderListPage(
+  nodes: Array<{ id?: string | number; attributes?: Record<string, any> | null }>,
+  limit: number
+): { orders: OrderView[]; nextCursor: string | null } {
+  const page = nodes.slice(0, limit);
+  const orders = page.map((n) => toOrderView(n)).filter((v): v is OrderView => !!v);
+  const last = page[page.length - 1];
+  const lastUpdated = str(last?.attributes?.updatedAt);
+  const nextCursor =
+    nodes.length > limit && last?.id != null && lastUpdated
+      ? encodeOrderCursor(lastUpdated, String(last.id))
+      : null;
+  return { orders, nextCursor };
 }
 
 /** Stored lines in the shape `sameOrder` compares. */

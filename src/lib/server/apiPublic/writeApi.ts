@@ -52,6 +52,9 @@ import {
 import {
   validateOrderPayload,
   toOrderView,
+  orderListFilter,
+  orderListPage,
+  parseOrderListQuery,
   ORDERS_CREATE_SCOPE,
   ORDERS_READ_SCOPE
 } from '$lib/server/ordersApi.js';
@@ -65,7 +68,13 @@ import {
 } from '$lib/server/leadsApi.js';
 import { validateLeadPayload } from '$lib/leads/validate';
 import { checkRateLimit, clientIpOf, errorResponse } from './http.js';
-import { leadsSchemaLive, ordersSchemaLive, shopSchemaLive, strapiRun } from './catalog.js';
+import {
+  customerRefSchemaLive,
+  leadsSchemaLive,
+  ordersSchemaLive,
+  shopSchemaLive,
+  strapiRun
+} from './catalog.js';
 
 /** Admin token for Strapi bypass (internal use) — same handling as v1/actions. */
 const ADMIN_TOKEN = (env.ADMINMONTHER ?? '')
@@ -758,6 +767,13 @@ export async function handleOrderPost(args: WriteArgs): Promise<Response> {
   const payload = validated.value;
   const projectId = String(key.project!.id);
 
+  // A customerRef is how the storefront finds this payment again. Dropping it
+  // silently on a deployment without the column would record money nobody can
+  // attribute — so it is refused plainly, and retried with the same externalId.
+  if (payload.customerRef && !(await customerRefSchemaLive(strapiRun(fetch)))) {
+    return customerRefNotReady();
+  }
+
   console.log(
     `[OrdersAPI] createPaidOrder project=${projectId} externalId=${payload.externalId} lines=${payload.lines.length}`
   );
@@ -791,6 +807,7 @@ export async function handleOrderPost(args: WriteArgs): Promise<Response> {
     orderRef: data.orderRef,
     orderId: data.orderId ?? null,
     displayNumber: data.displayNumber ?? null,
+    customerRef: payload.customerRef ?? null,
     status: data.status,
     // An arranged order (payment: "arranged") waits in pendingPayment until then.
     expiresAt: data.expiresAt ?? null,
@@ -835,14 +852,24 @@ export async function handleOrderGet(args: {
     return orderError(404, 'NOT_FOUND', 'No such order in this rikma');
   }
 
+  // With `customerRef` deployed, the list query fetches the same order with it;
+  // before that, the original query — so this call never depends on the column.
+  const withRef = await customerRefSchemaLive(strapiRun(fetch));
   let res: any;
   try {
-    res = await strapiClient.execute(
-      'rikmaApiOrderByRef',
-      { pid: projectId, ref },
-      ADMIN_TOKEN,
-      fetch
-    );
+    res = withRef
+      ? await strapiClient.execute(
+          'rikmaApiOrdersList',
+          { f: orderListFilter(projectId, { ref, customerRef: null, updatedSince: null, cursor: null }), limit: 1 },
+          ADMIN_TOKEN,
+          fetch
+        )
+      : await strapiClient.execute(
+          'rikmaApiOrderByRef',
+          { pid: projectId, ref },
+          ADMIN_TOKEN,
+          fetch
+        );
   } catch (e) {
     console.error('[OrdersAPI] order lookup failed:', e);
     return orderError(502, 'UPSTREAM_ERROR', 'Failed to look up the order');
@@ -853,6 +880,69 @@ export async function handleOrderGet(args: {
 
   touchLastUsed(key.keyId, fetch);
   return orderJson(200, view);
+}
+
+function customerRefNotReady(): Response {
+  return orderError(
+    503,
+    'CUSTOMER_REF_NOT_READY',
+    "This deployment cannot store or search customerRef yet — try again later"
+  );
+}
+
+/**
+ * `GET /api/v1/r/{rikma}/orders?customerRef=&updatedSince=&limit=&cursor=` —
+ * the rikma's orders, oldest change first (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2).
+ *
+ * Two uses, one endpoint: every payment of one customer (`customerRef`), and a
+ * sync that picks up what changed inside 1lev1 since the last run
+ * (`updatedSince`, then `cursor` until `nextCursor` is null) — the fallback
+ * for a webhook that never arrived. Same view as `GET /orders/{ref}`: lines
+ * and money, never the buyer.
+ */
+export async function handleOrdersList(args: {
+  request: Request;
+  fetch?: typeof fetch;
+  pathProjectId?: string | null;
+}): Promise<Response> {
+  const { request, fetch, pathProjectId } = args;
+  const auth = keyOrResponse(
+    await authenticateWrite(request, {
+      scope: ORDERS_READ_SCOPE,
+      bucket: 'orders:read',
+      rateLimit: 'json'
+    })
+  );
+  if (auth instanceof Response) return auth;
+  const key = auth;
+
+  const gate = await orderGate(key, { request, fetch, pathProjectId });
+  if (gate) return gate;
+  // The list query names `customerRef`; without the column it cannot run.
+  if (!(await customerRefSchemaLive(strapiRun(fetch)))) return customerRefNotReady();
+
+  const parsed = parseOrderListQuery(new URL(request.url).searchParams);
+  if (parsed.ok === false) {
+    return orderError(400, 'VALIDATION', parsed.message, { problems: parsed.problems });
+  }
+  const q = parsed.value;
+  const projectId = String(key.project!.id);
+
+  let res: any;
+  try {
+    res = await strapiClient.execute(
+      'rikmaApiOrdersList',
+      { f: orderListFilter(projectId, q), limit: q.limit + 1 },
+      ADMIN_TOKEN,
+      fetch
+    );
+  } catch (e) {
+    console.error('[OrdersAPI] order list failed:', e);
+    return orderError(502, 'UPSTREAM_ERROR', 'Failed to list the orders');
+  }
+  const page = orderListPage(res?.data?.orders?.data ?? [], q.limit);
+  touchLastUsed(key.keyId, fetch);
+  return orderJson(200, { data: page.orders, nextCursor: page.nextCursor });
 }
 
 /**

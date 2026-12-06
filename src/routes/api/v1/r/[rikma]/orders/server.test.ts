@@ -26,7 +26,7 @@ vi.mock('$lib/server/apiKeys.js', () => ({
     Array.isArray(key.scopes) && key.scopes.includes(scope)
 }));
 
-const { POST } = await import('./+server');
+const { POST, GET: LIST } = await import('./+server');
 const { GET } = await import('./[ref]/+server');
 const { POST: CANCEL } = await import('./[ref]/cancel/+server');
 const { clearQueryCache } = await import('$lib/server/apiPublic/cache.js');
@@ -65,7 +65,20 @@ const ORDER_NODE = {
   }
 };
 
-function fakeStrapi({ schemaLive = true, ordersLive = true } = {}) {
+const REF_NODE = (id: string, updatedAt: string, customerRef = 'u_42') => ({
+  id,
+  attributes: {
+    ...ORDER_NODE.attributes,
+    ref: `57:pi_${id}`,
+    externalId: `pi_${id}`,
+    customerRef,
+    status: 'paid',
+    paidAt: updatedAt,
+    updatedAt
+  }
+});
+
+function fakeStrapi({ schemaLive = true, ordersLive = true, refLive = false, listNodes = [] as any[] } = {}) {
   return async (qid: string, vars: any) => {
     switch (qid) {
       case 'rikmaProjectBySlug':
@@ -86,6 +99,12 @@ function fakeStrapi({ schemaLive = true, ordersLive = true } = {}) {
         return { data: { orders: { data: [] } } };
       case 'rikmaApiOrderByRef':
         return { data: { orders: { data: vars.ref === '57:pi_1' ? [ORDER_NODE] : [] } } };
+      case 'rikmaApiOrdersCustomerRefSchema':
+        if (!refLive) throw new Error('GRAPHQL_VALIDATION_FAILED: Cannot query field "customerRef"');
+        return { data: { orders: { data: [] } } };
+      case 'rikmaApiOrdersList':
+        if (!refLive) throw new Error('GRAPHQL_VALIDATION_FAILED: Cannot query field "customerRef"');
+        return { data: { orders: { data: listNodes.slice(0, vars.limit) } } };
       default:
         throw new Error(`unexpected qid ${qid}`);
     }
@@ -319,5 +338,124 @@ describe('POST /orders/{ref}/cancel', () => {
   ])('maps %s to %i', async (code, expected) => {
     mocks.executeAction.mockResolvedValue({ success: false, error: { code, message: 'no' } });
     expect((await cancel(AUTH)).status).toBe(expected);
+  });
+});
+
+const list = (headers: Record<string, string>, query = '') =>
+  attempt(
+    LIST({
+      params: { rikma: 'haohel' },
+      request: Object.assign(request(headers), {
+        url: `https://1lev1.com/api/v1/r/haohel/orders${query}`
+      }),
+      fetch: vi.fn()
+    } as any)
+  );
+
+describe('customerRef (PLAN_EXTERNAL_SUBSCRIPTIONS S1)', () => {
+  it('passes customerRef to the action and answers it back', async () => {
+    mocks.execute.mockImplementation(fakeStrapi({ refLive: true }));
+    const r = await post(AUTH, { ...(BODY as any), customerRef: 'u_42' });
+    expect(r.status).toBe(201);
+    expect(mocks.executeAction.mock.calls[0][1].order.customerRef).toBe('u_42');
+    expect(r.body.customerRef).toBe('u_42');
+  });
+
+  it('refuses a customerRef plainly while the column is not deployed — never drops it', async () => {
+    const r = await post(AUTH, { ...(BODY as any), customerRef: 'u_42' });
+    expect(r.status).toBe(503);
+    expect(r.body.error.code).toBe('CUSTOMER_REF_NOT_READY');
+    expect(mocks.executeAction).not.toHaveBeenCalled();
+  });
+
+  it('records an order without customerRef as before, column or not', async () => {
+    expect((await post(AUTH)).status).toBe(201);
+  });
+
+  it('refuses an email-shaped or over-long customerRef in the 400', async () => {
+    const r = await post(AUTH, { ...(BODY as any), customerRef: 'dana smith' });
+    expect(r.status).toBe(400);
+    expect(r.body.error.details.problems.map((p: any) => p.field)).toContain('customerRef');
+    expect((await post(AUTH, { ...(BODY as any), customerRef: 'x'.repeat(65) })).status).toBe(400);
+  });
+
+  it('GET /orders/{ref} carries customerRef once deployed', async () => {
+    mocks.execute.mockImplementation(
+      fakeStrapi({ refLive: true, listNodes: [REF_NODE('1', '2026-12-01T10:00:00.000Z')] })
+    );
+    const r = await get(AUTH, '57:pi_1');
+    expect(r.status).toBe(200);
+    expect(r.body.customerRef).toBe('u_42');
+    const call = mocks.execute.mock.calls.find(([qid]) => qid === 'rikmaApiOrdersList');
+    expect(call![1].f.and[0]).toEqual({ project: { id: { eq: '57' } } });
+  });
+});
+
+describe('GET /orders (S1–S2)', () => {
+  const NODES = [
+    REF_NODE('1', '2026-12-01T10:00:00.000Z'),
+    REF_NODE('2', '2026-12-02T10:00:00.000Z'),
+    REF_NODE('3', '2026-12-03T10:00:00.000Z')
+  ];
+
+  it('lists by customerRef, fenced to the key’s rikma, without the buyer', async () => {
+    mocks.execute.mockImplementation(fakeStrapi({ refLive: true, listNodes: NODES }));
+    const r = await list(AUTH, '?customerRef=u_42');
+    expect(r.status).toBe(200);
+    expect(r.body.data.map((o: any) => o.orderRef)).toEqual(['57:pi_1', '57:pi_2', '57:pi_3']);
+    expect(r.body.data[0]).toMatchObject({ customerRef: 'u_42', status: 'paid' });
+    expect(r.body.nextCursor).toBeNull();
+    expect(JSON.stringify(r.body)).not.toContain('050-0000000');
+    const vars = mocks.execute.mock.calls.find(([qid]) => qid === 'rikmaApiOrdersList')![1];
+    expect(vars.f.and).toEqual([
+      { project: { id: { eq: '57' } } },
+      { customerRef: { eq: 'u_42' } }
+    ]);
+  });
+
+  it('pages with a cursor that continues after the last row', async () => {
+    mocks.execute.mockImplementation(fakeStrapi({ refLive: true, listNodes: NODES }));
+    const r = await list(AUTH, '?updatedSince=2026-12-01T00:00:00Z&limit=2');
+    expect(r.status).toBe(200);
+    expect(r.body.data).toHaveLength(2);
+    expect(r.body.nextCursor).toBeTruthy();
+    const vars = mocks.execute.mock.calls.find(([qid]) => qid === 'rikmaApiOrdersList')![1];
+    expect(vars.limit).toBe(3);
+    expect(vars.f.and[1]).toEqual({ updatedAt: { gte: '2026-12-01T00:00:00.000Z' } });
+
+    mocks.execute.mockClear();
+    await list(AUTH, `?limit=2&cursor=${r.body.nextCursor}`);
+    const next = mocks.execute.mock.calls.find(([qid]) => qid === 'rikmaApiOrdersList')![1];
+    expect(next.f.and[1]).toEqual({
+      or: [
+        { updatedAt: { gt: '2026-12-02T10:00:00.000Z' } },
+        { and: [{ updatedAt: { eq: '2026-12-02T10:00:00.000Z' } }, { id: { gt: '2' } }] }
+      ]
+    });
+  });
+
+  it('returns every query problem in one 400', async () => {
+    mocks.execute.mockImplementation(fakeStrapi({ refLive: true }));
+    const r = await list(AUTH, '?updatedSince=yesterday&limit=500&cursor=nope');
+    expect(r.status).toBe(400);
+    expect(r.body.error.details.problems.map((p: any) => p.field).sort()).toEqual([
+      'cursor',
+      'limit',
+      'updatedSince'
+    ]);
+  });
+
+  it('is 503 until customerRef is deployed', async () => {
+    const r = await list(AUTH, '?customerRef=u_42');
+    expect(r.status).toBe(503);
+    expect(r.body.error.code).toBe('CUSTOMER_REF_NOT_READY');
+  });
+
+  it('needs orders:read and a server', async () => {
+    mocks.execute.mockImplementation(fakeStrapi({ refLive: true }));
+    mocks.verifyApiKeyDetailed.mockResolvedValue(key(['orders:create']));
+    expect((await list(AUTH)).status).toBe(403);
+    mocks.verifyApiKeyDetailed.mockResolvedValue(key(['orders:read']));
+    expect((await list({ ...AUTH, Origin: 'https://shop.example' })).status).toBe(403);
   });
 });

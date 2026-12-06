@@ -14012,6 +14012,7 @@ export type Order = {
   buyer_user?: Maybe<UsersPermissionsUserEntityResponse>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   currencyCode?: Maybe<Scalars['String']['output']>;
+  customerRef?: Maybe<Scalars['String']['output']>;
   deliveryAddress?: Maybe<Scalars['JSON']['output']>;
   deliveryPreference?: Maybe<Enum_Order_Deliverypreference>;
   displayNumber?: Maybe<Scalars['String']['output']>;
@@ -14107,6 +14108,7 @@ export type OrderFiltersInput = {
   buyer_user?: InputMaybe<UsersPermissionsUserFiltersInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   currencyCode?: InputMaybe<StringFilterInput>;
+  customerRef?: InputMaybe<StringFilterInput>;
   deliveryAddress?: InputMaybe<JsonFilterInput>;
   deliveryPreference?: InputMaybe<StringFilterInput>;
   displayNumber?: InputMaybe<StringFilterInput>;
@@ -14149,6 +14151,7 @@ export type OrderInput = {
   buyerPhone?: InputMaybe<Scalars['String']['input']>;
   buyer_user?: InputMaybe<Scalars['ID']['input']>;
   currencyCode?: InputMaybe<Scalars['String']['input']>;
+  customerRef?: InputMaybe<Scalars['String']['input']>;
   deliveryAddress?: InputMaybe<Scalars['JSON']['input']>;
   deliveryPreference?: InputMaybe<Enum_Order_Deliverypreference>;
   displayNumber?: InputMaybe<Scalars['String']['input']>;
