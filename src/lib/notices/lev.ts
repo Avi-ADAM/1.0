@@ -20,7 +20,7 @@ import {
   rowTitle
 } from '$lib/components/lev/cards/cardKinds.js';
 import { standingChanges } from '$lib/archive/decisionView';
-import { isUrgent } from '$lib/digest/hubSummary.js';
+import { clockStillRuns, isUrgent } from '$lib/digest/hubSummary.js';
 import { k, terms, term, txt, type Notice, type NoticeTerm, type NoticeText } from './types';
 import { levFocusHref } from './links';
 
@@ -213,8 +213,9 @@ export function levNotice(b: any, now: number = Date.now()): Notice | null {
     where: b.projectId ? { kind: 'rikma', id: String(b.projectId), name: b.projectName ?? '' } : null,
     deadline,
     urgent: isUrgent(deadline, now),
-    // A rikma's restime: silence approves the version on the table when it runs out.
-    clockRuns: !!deadline,
+    // A rikma's restime: silence approves the version on the table when it runs
+    // out. Once it has, an item still here waits for a signature (clockStillRuns).
+    clockRuns: clockStillRuns(deadline, now),
     approve: null,
     expand: {
       kind: 'lev',

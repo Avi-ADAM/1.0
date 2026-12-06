@@ -12,6 +12,7 @@
   "missions_empty": "No matching missions - try another search or filter.",
   "missions_value": "Mission value",
   "missions_hours": "hours",
+  "missions_seats": "{{count}} open places",
   "missions_apply": "Details & apply",
   "missions_banner_title": "Saw a mission that fits you?",
   "missions_banner_sub": "Sign up free, apply - and get a share of the rikma's profits according to your contribution.",

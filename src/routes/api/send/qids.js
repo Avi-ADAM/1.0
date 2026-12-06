@@ -12360,6 +12360,7 @@ export const qids = {
                       data {
                         attributes {
                           date
+                          done
                         }
                       }
                     }
@@ -12391,6 +12392,7 @@ export const qids = {
                       data {
                         attributes {
                           date
+                          done
                         }
                       }
                     }
@@ -12415,6 +12417,7 @@ export const qids = {
                       data {
                         attributes {
                           date
+                          done
                         }
                       }
                     }
@@ -12450,7 +12453,7 @@ export const qids = {
                   }
                 }
               }
-              # Resource approvals - members vote via maaps.vots (no order)
+              # Resource approvals - members vote via maaps.vots (order = counter round)
               maaps(filters: { archived: { eq: false } }) {
                 data {
                   id
@@ -12461,6 +12464,7 @@ export const qids = {
                       data {
                         attributes {
                           date
+                          done
                         }
                       }
                     }
@@ -12468,11 +12472,17 @@ export const qids = {
                       data {
                         attributes {
                           name
+                          users_permissions_user {
+                            data {
+                              id
+                            }
+                          }
                         }
                       }
                     }
                     vots {
                       what
+                      order
                       users_permissions_user {
                         data {
                           id
@@ -12493,6 +12503,7 @@ export const qids = {
                       data {
                         attributes {
                           date
+                          done
                         }
                       }
                     }
@@ -12543,6 +12554,7 @@ export const qids = {
                       data {
                         attributes {
                           date
+                          done
                         }
                       }
                     }

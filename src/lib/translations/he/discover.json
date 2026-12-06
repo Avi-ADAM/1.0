@@ -12,6 +12,7 @@
   "missions_empty": "לא נמצאו משימות מתאימות - נסו חיפוש או סינון אחר.",
   "missions_value": "שווי המשימה",
   "missions_hours": "שעות",
+  "missions_seats": "{{count}} מקומות פנויים",
   "missions_apply": "לפרטים והגשת מועמדות",
   "missions_banner_title": "ראיתם משימה שמתאימה לכם?",
   "missions_banner_sub": "הירשמו בחינם, הגישו מועמדות - ותקבלו חלק ברווחי הרקמה לפי התרומה שלכם.",

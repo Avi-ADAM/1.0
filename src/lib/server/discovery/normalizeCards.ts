@@ -9,6 +9,7 @@
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { normalizeCode, DEFAULT_CURRENCY, type CurrencyCode } from '$lib/money/currencies.js';
 import { resolveLocation } from '../map/normalizeMapItems.js';
+import { isJunkText } from './publicListing.js';
 
 type StrapiNode = { id: string | number; attributes?: Record<string, any> | null };
 
@@ -43,7 +44,10 @@ export function excerptOf(html: unknown, max = 220): string | null {
     .replace(/&gt;/g, '>')
     .replace(/\s+/g, ' ')
     .trim();
-  if (!text) return null;
+  // "undefined" / "null" is what a broken form saved, not what a member wrote
+  // (PLAN_CONVERSION_FUNNEL C0). The walker shares this function, so the card
+  // and the translation cache still agree.
+  if (isJunkText(text)) return null;
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 

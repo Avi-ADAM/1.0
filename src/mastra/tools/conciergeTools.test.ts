@@ -71,6 +71,51 @@ describe('shapeCatalog', () => {
   it('honours the limit', () => {
     expect(shapeCatalog('products', products, '', 2)).toHaveLength(2);
   });
+
+  describe('missions (PLAN_CONVERSION_FUNNEL C0)', () => {
+    const NOW = Date.parse('2026-12-06T12:00:00Z');
+    const rikma = { data: { id: '10', attributes: { projectName: 'Carpentry' } } };
+    const mission = (id: string, attrs: Record<string, unknown>) => ({
+      id,
+      attributes: { name: 'Sand the boards', descrip: '<p>two days</p>', project: rikma, ...attrs }
+    });
+    const missions = (...nodes: unknown[]) => ({ openMissions: { data: nodes } });
+
+    it('lists identical openings once, with how many seats there are', () => {
+      const items = shapeCatalog(
+        'missions',
+        missions(mission('1', {}), mission('2', {}), mission('3', { name: 'Paint' }), mission('4', {})),
+        '',
+        10,
+        NOW
+      );
+      expect(items.map((i) => [i.id, i.seats])).toEqual([
+        ['1', 3],
+        ['3', 1]
+      ]);
+    });
+
+    it('still counts the seats of a listed opening past the limit', () => {
+      const items = shapeCatalog('missions', missions(mission('1', {}), mission('2', { name: 'Paint' }), mission('3', {})), '', 1, NOW);
+      expect(items.map((i) => [i.id, i.seats])).toEqual([['1', 2]]);
+    });
+
+    it('skips a mission whose end date passed, keeps one with no date', () => {
+      const items = shapeCatalog(
+        'missions',
+        missions(mission('1', { dates: '2026-11-01' }), mission('2', { name: 'Paint', dates: '2027-01-01' }), mission('3', { name: 'Glue' })),
+        '',
+        10,
+        NOW
+      );
+      expect(items.map((i) => i.id)).toEqual(['2', '3']);
+    });
+
+    it('shows a description a broken form saved as "undefined" as no description', () => {
+      const [item] = shapeCatalog('missions', missions(mission('1', { descrip: 'undefined' })), '', 10, NOW);
+      expect(item.description).toBe('');
+    });
+  });
 });
 
 describe('shapeWishDetails', () => {

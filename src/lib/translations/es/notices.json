@@ -13,6 +13,7 @@
     "more": "{{count}} más",
     "expand": "Abrir",
     "clock": "Sin respuesta, se aprueba automáticamente: {{when}}",
+    "needsSignature": "El silencio no lo aprobará: espera una firma.",
     "approve": "Aprobar",
     "approving": "Enviando…",
     "signed": "Firmado ✓ — esperando al resto",

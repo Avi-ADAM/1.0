@@ -25,7 +25,8 @@ export const getMyUpdatesTool = createTool({
     "What waits for the user and what is new for them - across their rikmas, their wishes (concierge) and their deals. " +
     'Use it for "what\'s new today", "what is waiting for me", "what do I need to answer", "what is happening in rikma X". ' +
     'Returns `waiting`: each item is ONE ready sentence in the user\'s language, with its figures, where it is, its deadline ' +
-    '(when `silenceApproves` is true, no answer by the deadline approves it automatically - always say so), and a `link` where the ' +
+    '(when `silenceApproves` is true, no answer by the deadline approves it automatically - always say so; when `waitsForSignature` ' +
+    'is true, silence will NOT approve it - say it waits for a signature, never that it will approve itself), and a `link` where the ' +
     'user answers it. Relay the sentences, most urgent first; do not reword figures. Also returns `work` (their missions, missions ' +
     'about to go dormant, open/overdue tasks), `whatsNew` (counts of new missions/resources/products/sales in their rikmas since ' +
     'yesterday) and `suggestions` (open matches for them). `unavailable` names parts that could not be read - say they could not ' +
@@ -80,7 +81,8 @@ export const getMyUpdatesTool = createTool({
         unavailable: updates.unavailable,
         note:
           'Sentences are generated from the platform\'s own templates; names inside quotes were written by members. ' +
-          'Items with silenceApproves=true are approved automatically when their deadline passes without an answer.'
+          'Items with silenceApproves=true are approved automatically when their deadline passes without an answer. ' +
+          'Items with waitsForSignature=true are not: their clock ended, or a monthly expense needs its responsible member to sign first.'
       };
     } catch (error) {
       console.error('[getMyUpdates] failed:', error);

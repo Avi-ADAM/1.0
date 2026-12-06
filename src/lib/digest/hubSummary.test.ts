@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { isUrgent, needsOrderedVote, needsSimpleVote, processHubSummary } from './hubSummary';
+import {
+  clockStillRuns,
+  compareFeedItems,
+  isUrgent,
+  maapSilenceCounts,
+  needsOrderedVote,
+  needsSimpleVote,
+  processHubSummary,
+  type HubFeedItem
+} from './hubSummary';
 
 const NOW = Date.parse('2026-09-11T06:00:00.000Z');
 const HOUR = 60 * 60 * 1000;
@@ -111,5 +120,95 @@ describe('processHubSummary', () => {
     );
     expect(s.kpi).toMatchObject({ activePurchases: 0, activeSales: 1, suggestions: 2 });
     expect(s.username).toBe('dana');
+  });
+});
+
+// docs/inprogress/PLAN_CONVERSION_FUNNEL.md C1: the queue promised "approved
+// automatically" on cycles whose deadline passed in July — silence was never
+// going to approve them (PLAN_TIMEGRAMA D1).
+describe('silence clock', () => {
+  const closedTg = (date: string) => ({ data: { attributes: { date, done: true } } });
+  const responsible = (uid: string) => ({
+    data: { attributes: { name: 'Server', users_permissions_user: { data: { id: uid } } } }
+  });
+  const no = (uid: string, order?: number) => ({ ...vote(uid, order), what: false });
+
+  it('clockStillRuns: only a deadline ahead, on a clock not closed', () => {
+    expect(clockStillRuns(at(NOW + HOUR), NOW)).toBe(true);
+    expect(clockStillRuns(at(NOW - HOUR), NOW)).toBe(false);
+    expect(clockStillRuns(at(NOW + HOUR), NOW, true)).toBe(false);
+    expect(clockStillRuns(null, NOW)).toBe(false);
+    expect(clockStillRuns('not a date', NOW)).toBe(false);
+  });
+
+  it('maapSilenceCounts: the responsible member signed the standing round', () => {
+    expect(maapSilenceCounts({ mashabetahalich: responsible('5'), vots: [vote('5')] })).toBe(true);
+    expect(maapSilenceCounts({ mashabetahalich: responsible('5'), vots: [vote('8')] })).toBe(false);
+    // a "no" is not a signature
+    expect(maapSilenceCounts({ mashabetahalich: responsible('5'), vots: [no('5')] })).toBe(false);
+    // a counter opened round 1; the responsible member's round-0 yes no longer stands
+    expect(maapSilenceCounts({ mashabetahalich: responsible('5'), vots: [vote('5', 0), vote('8', 1)] })).toBe(false);
+    expect(maapSilenceCounts({ mashabetahalich: responsible('5'), vots: [vote('8', 1), vote('5', 1)] })).toBe(true);
+    // nobody is on the hook: the handler ends the clock, nothing matures
+    expect(maapSilenceCounts({ mashabetahalich: { data: { attributes: { name: 'x' } } }, vots: [vote('5')] })).toBe(false);
+  });
+
+  it('a passed deadline or a closed clock waits for a signature, not silence', () => {
+    const s = processHubSummary(
+      raw({
+        decisions: {
+          data: [
+            { id: '1', attributes: { vots: [], timegrama: tg(at(NOW + 40 * HOUR)) } },
+            { id: '2', attributes: { vots: [], timegrama: tg(at(NOW - 2000 * HOUR)) } },
+            { id: '3', attributes: { vots: [], timegrama: closedTg(at(NOW + 3 * HOUR)) } }
+          ]
+        }
+      }),
+      '7',
+      NOW
+    );
+    const byId = Object.fromEntries(s.feed.map((f) => [f.id, f]));
+    expect(byId['1'].clockRuns).toBe(true);
+    expect(byId['2'].clockRuns).toBe(false);
+    expect(byId['3']).toMatchObject({ clockRuns: false, urgent: false });
+  });
+
+  it("a monthly cycle runs on silence only after its responsible member's own yes", () => {
+    const s = processHubSummary(
+      raw({
+        maaps: {
+          data: [
+            { id: '10', attributes: { name: 'Server', mashabetahalich: responsible('5'), vots: [], timegrama: tg(at(NOW + 5 * HOUR)) } },
+            { id: '11', attributes: { name: 'Server', mashabetahalich: responsible('5'), vots: [vote('5')], timegrama: tg(at(NOW + 5 * HOUR)) } },
+            // the viewer is the responsible member: their silence never signs a figure
+            { id: '12', attributes: { name: 'Soap', mashabetahalich: responsible('7'), vots: [], timegrama: tg(at(NOW + 5 * HOUR)) } }
+          ]
+        }
+      }),
+      '7',
+      NOW
+    );
+    const byId = Object.fromEntries(s.feed.map((f) => [f.id, f]));
+    expect(byId['10'].clockRuns).toBe(false);
+    expect(byId['11'].clockRuns).toBe(true);
+    expect(byId['12'].clockRuns).toBe(false);
+  });
+
+  it('a deadline that passed sorts after the live clocks, not ahead of them', () => {
+    const item = (id: string, deadline: string | null, clockRuns: boolean, createdAt: string): HubFeedItem => ({
+      id,
+      type: 'hachla',
+      title: '',
+      projectId: '3',
+      projectName: 'Garden',
+      urgent: false,
+      deadline,
+      clockRuns,
+      createdAt
+    });
+    const stale = item('stale', at(NOW - 2000 * HOUR), false, at(NOW - 3000 * HOUR));
+    const live = item('live', at(NOW + 40 * HOUR), true, at(NOW - HOUR));
+    const none = item('none', null, false, at(NOW - 4000 * HOUR));
+    expect([stale, live, none].sort(compareFeedItems).map((f) => f.id)).toEqual(['live', 'none', 'stale']);
   });
 });

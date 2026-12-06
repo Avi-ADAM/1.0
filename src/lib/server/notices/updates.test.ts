@@ -153,6 +153,15 @@ describe('toUpdateRows', () => {
     expect(row.projectId).toBe('5');
     expect(row.link).toBe('https://1lev1.com/lev?focus=pends&project=5');
   });
+
+  it('a clock that ended without approving it: waits for a signature, never "approved automatically"', () => {
+    const ended = { ...feedItem(), deadline: '2026-07-16T08:59:18.973Z', clockRuns: false };
+    const [row] = toUpdateRows([hubFeedNotice(ended as any)], 'en');
+    expect(row.silenceApproves).toBe(false);
+    expect(row.waitsForSignature).toBe(true);
+    const [live] = toUpdateRows([hubFeedNotice({ ...ended, clockRuns: true } as any)], 'en');
+    expect(live).toMatchObject({ silenceApproves: true, waitsForSignature: false });
+  });
 });
 
 describe('loadMyUpdates', () => {

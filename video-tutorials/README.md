@@ -149,3 +149,9 @@ npm run record -- flows/concierge-e2e.json --dry        # רק בודק שהסל
 ההקלטה עובדת מול שרת הפיתוח המקומי, שמדבר עם ה-Strapi **האמיתי**: כל הרצה של
 flow שיוצר משאלה יוצרת שורות אמיתיות בפרודקשן. לכן כותרות כוללות
 `(הדגמה ${RUN})`, והמשתמשים הם משתמשי הבדיקה בלבד.
+
+**רקמה שהקלטה יצרה היא ציבורית.** היא מופיעה במדריך הרקמות, בקטלוג ובכלי ה-MCP, ושש
+"מאפיית השכונה (הדגמה …)" הגיעו לשם כך. אחרי כל הרצה שיוצרת רקמה, להוסיף את המזהה שלה
+ל-`HIDDEN_PROJECT_IDS` ב-`src/lib/server/discovery/hiddenProjects.ts`. הפתרון הקבוע הוא
+רקמה שנולדת `unlisted` (`Project.visibility`, ‏PLAN_RIKMA_VISIBILITY S1), ראו
+`docs/inprogress/PLAN_CONVERSION_FUNNEL.md` C0.

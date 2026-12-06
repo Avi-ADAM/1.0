@@ -52,6 +52,12 @@ export interface UpdateRow {
   urgent: boolean;
   /** True ⇒ with no answer by `deadline`, it is approved automatically. */
   silenceApproves: boolean;
+  /**
+   * True ⇒ it has a deadline but silence will not approve it: the clock ran out
+   * without maturing it, or it is a monthly cycle whose responsible member must
+   * sign first (PLAN_TIMEGRAMA D1). It waits for a signature, however long.
+   */
+  waitsForSignature: boolean;
   /** How many identical items this row stands for (three cycles of one expense…). */
   count: number;
   /** Where to answer it — approving, countering and talking happen on the site. */
@@ -110,6 +116,8 @@ export function toUpdateRows(list: Notice[], lang: unknown): UpdateRow[] {
       deadline: n.deadline,
       urgent: n.urgent,
       silenceApproves: n.clockRuns,
+      // The same rule NoticeRow shows as "silence won't approve this".
+      waitsForSignature: !n.clockRuns && !!n.deadline && n.source === 'lev',
       count: n.count ?? 1,
       link: href.startsWith('http') ? href : `${SITE_ORIGIN}${href}`
     };

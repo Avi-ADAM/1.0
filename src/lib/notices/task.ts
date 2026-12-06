@@ -12,7 +12,7 @@
 
 import { k, type Notice } from './types';
 import { nextStepFor, type TaskRow } from '$lib/acts/agentTasks';
-import { isUrgent } from '$lib/digest/hubSummary.js';
+import { clockStillRuns, isUrgent } from '$lib/digest/hubSummary.js';
 
 export function taskNotices(tasks: TaskRow[], uid: string, now: number = Date.now()): Notice[] {
   const out: Notice[] = [];
@@ -36,7 +36,7 @@ export function taskNotices(tasks: TaskRow[], uid: string, now: number = Date.no
       where,
       deadline,
       urgent: deadline ? isUrgent(deadline, now) : t.urgency === 'red',
-      clockRuns: !!deadline,
+      clockRuns: clockStillRuns(deadline, now),
       approve: null,
       expand: { kind: 'href', href },
       at: t.updatedAt

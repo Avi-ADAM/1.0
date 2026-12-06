@@ -13,6 +13,7 @@
     "more": "{{count}} more",
     "expand": "Open",
     "clock": "No answer — approved automatically: {{when}}",
+    "needsSignature": "Silence won’t approve this one: it waits for a signature.",
     "approve": "Approve",
     "approving": "Sending…",
     "signed": "Signed ✓ — waiting for the others",

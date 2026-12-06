@@ -216,6 +216,9 @@
             </p>
           {/if}
           <div class="badges">
+            {#if (m.seats ?? 1) > 1}
+              <span class="badge"><EntityIcon kind="members" size={13} /> {$t('discover.missions_seats', { count: m.seats })}</span>
+            {/if}
             {#if m.concierge}
               <span class="badge concierge"><EntityIcon kind="wish" size={13} /> {$t('discover.concierge_badge')}</span>
             {/if}

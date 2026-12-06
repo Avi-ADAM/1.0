@@ -13,6 +13,7 @@
   "missions_empty": "No hay misiones que coincidan; prueba otra búsqueda o filtro.",
   "missions_value": "Valor de la misión",
   "missions_hours": "horas",
+  "missions_seats": "{{count}} plazas libres",
   "missions_apply": "Detalles y postularse",
   "missions_banner_title": "¿Viste una misión que encaja contigo?",
   "missions_banner_sub": "Regístrate gratis, postúlate y recibe una parte de los beneficios de la rikma según tu contribución.",

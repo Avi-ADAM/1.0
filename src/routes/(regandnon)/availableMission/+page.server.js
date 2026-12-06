@@ -2,6 +2,7 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { normalizeMissionCard } from '$lib/server/discovery/normalizeCards.js';
 import { normalizeOpenMission } from '$lib/server/map/normalizeMapItems.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
+import { groupIdentical, isPastEnd, openingKey } from '$lib/server/discovery/publicListing.js';
 import { translateSurface, missionCardGroups } from '$lib/server/translation/surfaces.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
@@ -17,10 +18,17 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
   let mapItems = [];
   try {
     const res = await sendToSer({}, '283discoverMissions', 0, 0, !isReg, fetch);
+    const now = Date.now();
+    // A mission whose end date passed is not an offer to a stranger anymore;
+    // its rikma still sees it (PLAN_CONVERSION_FUNNEL C0).
     const nodes = (res?.data?.openMissions?.data ?? []).filter(
-      (n) => !isHiddenProject(n?.attributes?.project?.data?.id)
+      (n) => !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
     );
-    missions = nodes.map(normalizeMissionCard).filter((m) => m !== null);
+    // Five copies of one opening are one card with five seats.
+    missions = groupIdentical(
+      nodes.map(normalizeMissionCard).filter((m) => m !== null),
+      (m) => openingKey(m.projectId, m.name, m.excerpt)
+    );
     mapItems = nodes.map(normalizeOpenMission).filter((m) => m !== null);
   } catch (error) {
     console.error('Error loading missions directory:', error);

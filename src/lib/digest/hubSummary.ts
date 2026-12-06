@@ -33,6 +33,14 @@ export interface HubFeedItem {
   projectName: string;
   urgent: boolean;
   deadline: string | null;
+  /**
+   * Silence can still complete it (`clockStillRuns`). False once the deadline
+   * has passed or the clock was closed without maturing it, and for a monthly
+   * cycle whose responsible member has not signed (PLAN_TIMEGRAMA D1) — those
+   * wait for a signature, and "approved automatically" would be a promise
+   * nothing keeps (docs/inprogress/PLAN_CONVERSION_FUNNEL.md C1).
+   */
+  clockRuns: boolean;
   createdAt: string | null;
 }
 
@@ -70,6 +78,46 @@ export function isUrgent(deadlineStr: string | null | undefined, now: number = D
 }
 
 /**
+ * Whether silence can still complete an item: it has a deadline, the deadline
+ * is ahead, and its clock has not been closed.
+ *
+ * Past the deadline the clock has either matured the item — which then leaves
+ * every list — or ended without maturing it: a monthly cycle its responsible
+ * member never signed (PLAN_TIMEGRAMA D1), an objection the round closed on.
+ * An item still waiting after its deadline is therefore waiting for a
+ * signature, never for silence. The few minutes between a deadline and the
+ * cron that matures it read "waiting" too, which is true for those minutes.
+ */
+export function clockStillRuns(
+  deadlineStr: string | null | undefined,
+  now: number = Date.now(),
+  closed: boolean = false
+): boolean {
+  if (!deadlineStr || closed) return false;
+  const t = new Date(deadlineStr).getTime();
+  return Number.isFinite(t) && t > now;
+}
+
+/**
+ * A monthly cycle (`maap`) matures on silence only once its responsible member
+ * has signed the standing round themselves: nobody agrees to a figure by saying
+ * nothing about it (PLAN_TIMEGRAMA D1, `api/timegrama/maap.svelte`). The same
+ * test the handler runs, on the fields qid 85 reads.
+ */
+export function maapSilenceCounts(maapAttrs: any): boolean {
+  const responsibleId = maapAttrs?.mashabetahalich?.data?.attributes?.users_permissions_user?.data?.id;
+  if (responsibleId == null) return false;
+  const vots: any[] = Array.isArray(maapAttrs?.vots) ? maapAttrs.vots : [];
+  const round = vots.reduce((max, v) => Math.max(max, Number(v?.order) || 0), 0);
+  return vots.some(
+    (v) =>
+      (Number(v?.order) || 0) === round &&
+      v?.what === true &&
+      String(v?.users_permissions_user?.data?.id) === String(responsibleId)
+  );
+}
+
+/**
  * Items that use ordered voting rounds (pendms, tosplits, sheirutpends).
  * orderon = max(negoCount, max vote order).
  * User still needs to vote when they have no vote with order === orderon.
@@ -90,11 +138,16 @@ export function needsSimpleVote(vots: any[], uid: string): boolean {
   return !vots.some((v) => String(v.users_permissions_user?.data?.id) === String(uid));
 }
 
-/** Most pressing first: urgent, then nearest deadline, then longest-waiting. */
+/**
+ * Most pressing first: urgent, then the nearest clock still running, then
+ * longest-waiting. A deadline that already passed is not pressing — silence
+ * will not decide it — so it sorts with the items that have none, instead of
+ * ahead of every live clock because July is earlier than December.
+ */
 export function compareFeedItems(a: HubFeedItem, b: HubFeedItem): number {
   if (a.urgent !== b.urgent) return a.urgent ? -1 : 1;
-  const ad = a.deadline ? new Date(a.deadline).getTime() : Infinity;
-  const bd = b.deadline ? new Date(b.deadline).getTime() : Infinity;
+  const ad = a.deadline && a.clockRuns !== false ? new Date(a.deadline).getTime() : Infinity;
+  const bd = b.deadline && b.clockRuns !== false ? new Date(b.deadline).getTime() : Infinity;
   if (ad !== bd) return ad - bd;
   const ac = a.createdAt ? new Date(a.createdAt).getTime() : Infinity;
   const bc = b.createdAt ? new Date(b.createdAt).getTime() : Infinity;
@@ -117,10 +170,14 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
     const projectName = pa.projectName ?? '';
 
     // Register one vote-awaiting item: bump the KPIs and add a feed candidate.
-    const noteVote = (type: string, item: any, title: string) => {
+    // `silenceCounts` false: this kind cannot mature on silence right now, even
+    // with time left on the clock (a maap its responsible member has not signed).
+    const noteVote = (type: string, item: any, title: string, silenceCounts: boolean = true) => {
       votes++;
-      const deadline = item.attributes?.timegrama?.data?.attributes?.date ?? null;
-      const isU = isUrgent(deadline, now);
+      const clock = item.attributes?.timegrama?.data?.attributes;
+      const deadline = clock?.date ?? null;
+      const clockRuns = silenceCounts && clockStillRuns(deadline, now, clock?.done === true);
+      const isU = clock?.done !== true && isUrgent(deadline, now);
       if (isU) urgent++;
       feed.push({
         id: String(item.id),
@@ -130,6 +187,7 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
         projectName,
         urgent: isU,
         deadline,
+        clockRuns,
         createdAt: item.attributes?.createdAt ?? null
       });
     };
@@ -168,7 +226,7 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
     for (const maap of pa.maaps?.data ?? []) {
       const a = maap.attributes;
       if (needsSimpleVote(a.vots ?? [], uid)) {
-        noteVote('wegets', maap, a.name || (a.mashabetahalich?.data?.attributes?.name ?? ''));
+        noteVote('wegets', maap, a.name || (a.mashabetahalich?.data?.attributes?.name ?? ''), maapSilenceCounts(a));
       }
     }
 

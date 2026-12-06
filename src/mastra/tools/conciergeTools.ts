@@ -26,6 +26,7 @@ import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
 import { describeStrapiFailure } from '../../lib/server/mcp/strapiErrors.js';
 import { normalizeProjectCard } from '../../lib/server/discovery/normalizeCards.js';
+import { isJunkText, isPastEnd, openingKey } from '../../lib/server/discovery/publicListing.js';
 import { env } from '$env/dynamic/private';
 
 const SITE = 'https://www.1lev1.com';
@@ -66,21 +67,41 @@ const CATALOG_ROOTS: Record<CatalogKind, string> = {
 };
 
 /** Pure shaping of one discovery collection into catalog rows. */
-export function shapeCatalog(kind: CatalogKind, data: any, query: string, limit: number) {
+export function shapeCatalog(kind: CatalogKind, data: any, query: string, limit: number, now: number = Date.now()) {
   const list = rows(data?.[CATALOG_ROOTS[kind]]);
   const out: any[] = [];
+  // Identical openings are one row with `seats` (PLAN_CONVERSION_FUNNEL C0),
+  // the same as the /availableMission directory shows them.
+  const seen = new Map<string, any>();
   for (const node of list) {
     const a = node?.attributes ?? {};
     const project = a.project?.data ?? a.projectcreates?.data?.[0];
     // A rikma kept out of the public directories stays out of the catalog too.
     if (project?.id && isHiddenProject(String(project.id))) continue;
+    // A mission whose end date passed is no longer on offer.
+    if (kind === 'missions' && isPastEnd(a.dates, now)) continue;
     if (!matchesQuery([a.name, a.descrip, project?.attributes?.projectName], query)) continue;
 
-    out.push({
+    const clipped = excerpt(a.descrip);
+    const description = isJunkText(clipped) ? '' : clipped;
+    const key = kind === 'missions' ? openingKey(project?.id, a.name, description) : '';
+    const same = key ? seen.get(key) : undefined;
+    if (same) {
+      same.seats += 1;
+      continue;
+    }
+    // Past the limit a mission row is still read, so a listed opening counts
+    // every seat it has; the other kinds can stop here.
+    if (out.length >= limit) {
+      if (kind === 'missions') continue;
+      break;
+    }
+
+    const row: any = {
       kind,
       id: String(node.id),
       name: text(a.name),
-      description: excerpt(a.descrip),
+      description,
       price: a.price ?? null,
       projectId: project?.id ? String(project.id) : null,
       projectName: text(project?.attributes?.projectName),
@@ -91,8 +112,12 @@ export function shapeCatalog(kind: CatalogKind, data: any, query: string, limit:
           : kind === 'missions'
             ? `${SITE}/availableMission/${node.id}`
             : `${SITE}/availiableResorce/${node.id}`
-    });
-    if (out.length >= limit) break;
+    };
+    if (key) {
+      row.seats = 1;
+      seen.set(key, row);
+    }
+    out.push(row);
   }
   return out;
 }

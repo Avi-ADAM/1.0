@@ -9,7 +9,7 @@
  * no page — the MCP tool, the chat, a push — these are the rikma's notices.
  */
 
-import { isUrgent, needsOrderedVote, type HubFeedItem } from '$lib/digest/hubSummary.js';
+import { clockStillRuns, isUrgent, needsOrderedVote, type HubFeedItem } from '$lib/digest/hubSummary.js';
 import { k, txt, type Notice } from './types';
 import { ANI_OF, levFocusHref, voteHref } from './links';
 import { subjectNoticeFrom } from './subject';
@@ -33,7 +33,10 @@ export function hubFeedNotice(item: HubFeedItem): Notice {
     where: item.projectId ? { kind: 'rikma', id: String(item.projectId), name: item.projectName ?? '' } : null,
     deadline: item.deadline,
     urgent: item.urgent,
-    clockRuns: !!item.deadline,
+    // Computed with the item (`clockStillRuns`, `maapSilenceCounts`): a passed
+    // deadline or an unsigned monthly cycle waits for a signature, not silence.
+    // An item from an older summary without the field keeps the old reading.
+    clockRuns: item.clockRuns ?? !!item.deadline,
     approve: null,
     expand: {
       kind: 'lev',
@@ -98,7 +101,7 @@ export function hubAskNotices(raw: any, uid: string, now: number = Date.now()): 
         where: { kind: 'rikma', id: projectId, name: projectName },
         deadline: worded.deadline,
         urgent: isUrgent(worded.deadline, now),
-        clockRuns: !!worded.deadline,
+        clockRuns: clockStillRuns(worded.deadline, now),
         approve: null,
         // The ask's own vote page: one item, the clock, and the place to sign,
         // discuss or counter it.

@@ -55,6 +55,11 @@
   let figures = $derived(notice.terms.map((term) => resolveTerm(term, tr, $lang)));
   let when = $derived(notice.clockRuns && notice.deadline ? formatDeadline(notice.deadline, $lang) : '');
   let clock = $derived(when ? $t('notices.ui.clock', { when }) : '');
+  // A rikma item with a deadline that silence will not complete: the clock ran
+  // out without maturing it, or it is a monthly cycle its responsible member has
+  // not signed (PLAN_TIMEGRAMA D1). Saying nothing read as "it will sort itself
+  // out" — it will not. A deal's deadline is never a silence clock (deal.ts).
+  let needsSignature = $derived(!notice.clockRuns && !!notice.deadline && notice.source === 'lev');
   let expandLabel = $derived(`${$t('notices.ui.expand')}: ${sentence}`);
 
   let canApprove = $derived(!!notice.approve && ROUND_GUARDED_ACTIONS.has(notice.approve.actionKey));
@@ -143,6 +148,8 @@
 
     {#if clock}
       <p class="nr-clock">{clock}</p>
+    {:else if needsSignature}
+      <p class="nr-clock">{$t('notices.ui.needsSignature')}</p>
     {/if}
 
     {#if confirmHide}
