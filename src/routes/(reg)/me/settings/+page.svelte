@@ -1,5 +1,7 @@
 <script>
   import { lang, langUs, doesLang } from '$lib/stores/lang.js';
+  import { get } from 'svelte/store';
+  import { profileLangFor } from '$lib/translation/storable';
   import { isRtl, locale, t } from '$lib/translations';
   import { goto } from '$app/navigation';
   import { executeAction } from '$lib/client/actionClient';
@@ -54,7 +56,8 @@
 
   let meData = $state(data.meData);
   let mail = $state(data.meData?.email);
-  let lango = $state(data.meData?.lang || 'he');
+  // zh is shown but cannot be saved (storable.ts), so a zh device reads as zh, not as the older saved value.
+  let lango = $state(profileLangFor(data.meData?.lang, get(lang)) || 'he');
   let locationVal = $state(toLocationValue(data.meData?.location?.[0]));
   let cards = $state(data.meData?.preferCards ?? true);
   let isG = $state(data.meData?.profilManualAlready ?? false);
@@ -100,7 +103,7 @@
     if (!data.meData) return;
     meData = data.meData;
     mail = data.meData.email;
-    lango = data.meData.lang || 'he';
+    lango = profileLangFor(data.meData.lang, get(lang)) || 'he';
     locationVal = toLocationValue(data.meData.location?.[0]);
     cards = data.meData.preferCards ?? true;
     fblink = data.meData.fblink;
@@ -221,7 +224,7 @@
       isGuidMe={!isG}
       onGuidMeChange={(value) => (isG = !value)}
       checked={cards}
-      lango={meData?.lang || $lang}
+      lango={profileLangFor(meData?.lang, $lang) || $lang}
       location={locationVal}
       uid={data.uid}
       {fblink}

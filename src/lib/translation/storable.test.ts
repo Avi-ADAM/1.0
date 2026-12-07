@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest';
+import {
+  Enum_Texttranslation_Srclang,
+  Enum_Texttranslation_Tgtlang,
+  Enum_Userspermissionsuser_Lang
+} from '../../generated/graphql';
+import { LOCALES } from '$lib/translations/routes.js';
+import { CACHE_LOCALES, PROFILE_LANGS, isCacheLocale, profileLangFor } from './storable.js';
+
+const sorted = (xs: readonly string[]) => [...xs].sort();
+
+describe('what Strapi can store', () => {
+  it('the cache locales are exactly the srcLang and tgtLang enums', () => {
+    expect(sorted(CACHE_LOCALES)).toEqual(sorted(Object.values(Enum_Texttranslation_Tgtlang)));
+    expect(sorted(CACHE_LOCALES)).toEqual(sorted(Object.values(Enum_Texttranslation_Srclang)));
+  });
+
+  it('the profile languages are the User.lang enum members the site renders', () => {
+    const rendered = Object.values(Enum_Userspermissionsuser_Lang).filter((l) =>
+      (LOCALES as string[]).includes(l)
+    );
+    expect(sorted(PROFILE_LANGS)).toEqual(sorted(rendered));
+  });
+
+  it('never claims a locale the site does not render', () => {
+    for (const l of CACHE_LOCALES) expect(LOCALES).toContain(l);
+    for (const l of PROFILE_LANGS) expect(LOCALES).toContain(l);
+    expect(isCacheLocale('fr')).toBe(false);
+  });
+});
+
+describe('profileLangFor', () => {
+  it('reads the saved language when the device shows one the profile can hold', () => {
+    expect(profileLangFor('he', 'en')).toBe('he');
+    expect(profileLangFor('ru', 'ru')).toBe('ru');
+    expect(profileLangFor(null, 'en')).toBeNull();
+  });
+
+  it('keeps a language the profile cannot hold, instead of restoring the older saved one', () => {
+    expect(profileLangFor('he', 'zh')).toBe('zh');
+    expect(profileLangFor(null, 'zh')).toBe('zh');
+  });
+
+  it('does not take a value that is not a site locale', () => {
+    expect(profileLangFor('en', undefined)).toBe('en');
+    expect(profileLangFor('en', 'fr')).toBe('en');
+  });
+});

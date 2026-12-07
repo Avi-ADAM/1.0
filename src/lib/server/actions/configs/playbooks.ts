@@ -107,14 +107,16 @@ export const proposePlaybookUpdateConfig: ActionConfig = {
         en: "A proposal to update the rikma's playbook",
         ar: 'اقتراح لتحديث دليل عمل الريكما',
         ru: 'Предложение обновить рабочую книгу рикмы',
-        es: 'Una propuesta para actualizar el manual de trabajo de la rikma'
+        es: 'Una propuesta para actualizar el manual de trabajo de la rikma',
+        zh: '一项更新里克玛工作手册的提议'
       },
       body: {
         he: 'הסוכנים של כל החברים קוראים את ספר העבודה. אפשר לקרוא את הנוסח החדש ולאשר בלב, או להציע נוסח אחר',
         en: "Every member's agents read the playbook. Read the new text and approve it in your heart, or propose another",
         ar: 'وكلاء جميع الأعضاء يقرؤون دليل العمل. اقرأ النص الجديد ووافق عليه في القلب، أو اقترح نصًا آخر',
         ru: 'Рабочую книгу читают агенты всех участников. Прочитайте новый текст и одобрите в сердце или предложите другой',
-        es: 'Los agentes de todos los miembros leen el manual. Lee el nuevo texto y apruébalo en tu corazón, o propón otro'
+        es: 'Los agentes de todos los miembros leen el manual. Lee el nuevo texto y apruébalo en tu corazón, o propón otro',
+        zh: '每位成员的智能代理都会读取工作手册。请阅读新文本，并在您的心页中批准，或提出另一个版本'
       }
     },
     intent: 'consent',

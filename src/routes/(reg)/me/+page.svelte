@@ -9,6 +9,7 @@
   import { Tour } from 'svelte-tour';
   import TourTip from '$lib/components/tour/tourMeEnd.svelte';
   import { lang, doesLang, langUs } from '$lib/stores/lang.js';
+  import { profileLangFor } from '$lib/translation/storable';
   import { locale, t } from '$lib/translations';
   import { onMount, onDestroy, tick } from 'svelte';
   import { browser } from '$app/environment';
@@ -144,11 +145,13 @@
 
   // Keep the language stores in sync with the user's saved preference.
   $effect(() => {
-    const lng = data.meData?.lang;
+    // A device showing zh keeps it: the profile cannot store zh, so what it
+    // holds is the older answer ($lib/translation/storable).
+    const lng = profileLangFor(data.meData?.lang, $lang);
     // Accept every locale the site ships, not just he/en — the old whitelist
     // silently dropped a saved ar/ru/es preference, so those users kept
     // browsing in whatever the cookie happened to hold.
-    if (browser && ['he', 'en', 'ar', 'ru', 'es'].includes(lng)) {
+    if (browser && ['he', 'en', 'ar', 'ru', 'es', 'zh'].includes(lng)) {
       if ($lang !== lng) {
         lang.set(lng);
         locale.set(lng);

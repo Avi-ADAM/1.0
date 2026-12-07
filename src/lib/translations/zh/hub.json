@@ -1,0 +1,55 @@
+{
+  "votes": "投票",
+  "urgent": "紧急",
+  "suggestions": "提议",
+  "purchases": "采购",
+  "sales": "销售",
+  "activitySummary": "活动摘要",
+  "urgentVoteMsg": "一项紧急投票即将到期！",
+  "handleBtn": "处理",
+  "customPurchaseText": "创建一项定制采购",
+  "customPurchaseSub": "描述您的需要，找到伙伴",
+  "startBtn": "开始",
+  "noActivity": "目前没有动态",
+  "demandMapTitle": "需求地图",
+  "demandMapSub": "人们此刻在寻找和提供什么——需求池和里克玛一览",
+  "demandMapItems": "个活跃项目",
+  "demandMapBtn": "打开地图",
+  "kpi": {
+    "caughtUp": "全部处理完毕",
+    "waiting": "项等待您投票"
+  },
+  "nav": {
+    "shortcuts": "快捷方式",
+    "lev": "心页",
+    "moach": "大脑",
+    "me": "我的个人资料",
+    "feed": "等待您处理",
+    "myRequests": "我的申请"
+  },
+  "brief": {
+    "title": "每日简报",
+    "sub": "您今天要处理的事",
+    "missions": "个进行中的任务",
+    "running": "个正在进行",
+    "notStarted": "个尚未开始",
+    "tasks": "项未完成的待办",
+    "overdue": "项已逾期",
+    "dueSoon": "项今天或明天到期",
+    "whatsNew": "条自昨天以来您的里克玛中的新动态",
+    "suggestions": "条适合您的建议",
+    "fresh": "新",
+    "dormantSoon": "还没有任何动态——{{count}} 天后将开启释放它的提议",
+    "dormantTomorrow": "还没有任何动态——明天将开启释放它的提议",
+    "partial": "简报的部分内容暂时无法加载",
+    "kinds": {
+      "missions": "任务",
+      "resources": "资源",
+      "products": "产品",
+      "sales": "销售"
+    },
+    "leads": "等待您回复的咨询",
+    "leadsUnanswered": "未回复",
+    "leadsFollowUp": "今天回复"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "title": "导入一个里克玛",
+  "subtitleNew": "这是一份草稿——还没有创建任何内容。修正需要修正的地方，取消勾选暂时不需要的项目，然后一键全部创建。",
+  "subtitleExisting": "正在添加到里克玛“{{name}}”。还没有创建任何内容——勾选要创建的项目，然后点击一次即可。",
+  "track": {
+    "business": "企业",
+    "partnership": "现有的合伙关系",
+    "idea": "想法"
+  },
+  "field": {
+    "name": "里克玛名称",
+    "heading": "里克玛本身",
+    "publicDescription": "关于里克玛",
+    "descripFor": "我们在寻找谁",
+    "linkToWebsite": "网站",
+    "linkInvalid": "以 https:// 或 http:// 开头的地址",
+    "vals": "价值观",
+    "valsHint": "最多 8 个，用逗号分隔。",
+    "place": "地点",
+    "pinned": "地图上也有一个标记点——它会保持不变。",
+    "online": "线上工作",
+    "currency": "货币",
+    "currencyHint": "3 个字母的代码（ILS、USD、EUR、CNY）",
+    "restime": "同意期限",
+    "restimeHint": "一项提议在沉默被视为同意之前保持开放的时长。",
+    "invalid": "这个值无效",
+    "tooLong": "太长了"
+  },
+  "groups": {
+    "products": "产品——里克玛销售的东西",
+    "rikmaMissions": "任务",
+    "rikmaResources": "资源",
+    "partners": "伙伴"
+  },
+  "holder": {
+    "me": "我来做",
+    "open": "正在找人",
+    "partner": "由 {{name}} 带来",
+    "toggle": "点击可在“我来做”和“正在找人”之间切换（正在找人 = 匹配的成员会收到邮件）"
+  },
+  "row": {
+    "name": "名称",
+    "created": "已创建",
+    "notNow": "暂不",
+    "partOf": "将作为“{{name}}”的一部分创建",
+    "madeOf": "由以下组成：{{names}}",
+    "price": "价格",
+    "priceOnRequest": "按需报价",
+    "period": {
+      "monthly": "每月",
+      "yearly": "每年",
+      "daily": "每天",
+      "perUnit": "每件",
+      "rent": "租用期间"
+    },
+    "recurring": "每月",
+    "keywords": "人们会搜索的词",
+    "keywordsHint": "用逗号分隔——客户会如何描述这个需求，而不是产品的名称。礼宾服务就是这样找到您的。",
+    "categories": "领域",
+    "categoriesHint": "最多 3 个，用逗号分隔（例如：活动、餐饮）。会关联到网站上已有的领域；礼宾服务会将它们与每一个心愿进行比较。",
+    "details": "全部详情",
+    "hideDetails": "隐藏详情",
+    "descrip": "描述",
+    "descripPlaceholder": "需要做什么，以及如何判断已经完成",
+    "noDescrip": "无描述",
+    "desc": "产品描述",
+    "hours": "小时（总计）",
+    "hoursMonthly": "每月小时数",
+    "ratePerHour": "每小时费率",
+    "recurringToggle": "每月重复",
+    "value": "价值",
+    "calc": "{{left}} × {{right}} = {{value}}",
+    "noValue": "有了小时数和费率后，价值就会算出来",
+    "roles": "角色",
+    "skills": "技能",
+    "workways": "工作方式",
+    "listHint": "用逗号分隔。",
+    "kindOfLabel": "价格为",
+    "quantity": "数量",
+    "quant": "可售数量",
+    "unlimited": "数量不限",
+    "isOnline": "线上",
+    "email": "电子邮箱",
+    "brings": "带来：{{names}}",
+    "invalid": "这个值无效",
+    "tooLong": "太长了",
+    "noRateMine": "没有每小时费率——您的小时不会计入分配",
+    "noRateOpen": "没有每小时费率——承担它的人不会知道它值多少"
+  },
+  "partner": {
+    "noEmail": "无电子邮箱"
+  },
+  "selectedCount": "已选择 {{count}} 项",
+  "submit": "创建（{{count}}）",
+  "creating": "正在创建…",
+  "conflict": "这段时间草稿有变化（可能是在与您助手的聊天中）——这是最新版本。请检查后再点击一次。",
+  "error": "创建没有成功。请稍后再试。",
+  "result": {
+    "title": "已创建",
+    "created": "已创建 {{count}} 项。",
+    "failed": "未创建：",
+    "proposals": "您没有勾选的行已作为提议保留在里克玛的规划板上。",
+    "openRikma": "前往里克玛",
+    "openBoards": "前往规划板"
+  },
+  "invite": {
+    "invited": "已向{{name}}发送邀请邮件。任何关联的任务或资源邀请也会出现在其心页上。",
+    "invitedCardOnly": "{{name}}的心页上有一份邀请，但邮件没有发出。请分享加入链接：",
+    "notRegistered": "{{name}}还不在 1lev1 上。已发送一封带有加入链接的邮件；您也可以在这里分享它：",
+    "pendingVote": "里克玛批准该任务或资源后，将邀请{{name}}。",
+    "noEmail": "没有提供{{name}}的电子邮箱，因此没有发送邀请邮件。请分享加入链接：",
+    "emailFailed": "我们无法给{{name}}发送邮件。请复制加入链接并发给对方：",
+    "emailSkipped": "由于{{name}}的邮件偏好设置，没有向其发送邮件。请分享加入链接：",
+    "rateLimited": "已达到邀请邮件的上限。请分享加入链接，约 {{minutes}} 分钟后再试。",
+    "copy": "复制加入链接",
+    "copied": "链接已复制",
+    "copyFailed": "无法自动复制；请选中并复制上方的链接。",
+    "cardsFailed": "已向{{name}}发送邮件，但有 {{failed}} 个任务或资源邀请无法添加。请分享加入链接，稍后再试。",
+    "cardsFailedEmailSkipped": "由于{{name}}的邮件偏好设置，没有发送邮件，并且有 {{failed}} 个任务或资源邀请无法添加。请分享加入链接。",
+    "cardsFailedEmailFailed": "我们无法给{{name}}发送邮件，也无法添加 {{failed}} 个任务或资源邀请。请分享加入链接，稍后再试。",
+    "other": "给{{name}}的邀请没有发出。"
+  },
+  "preview": {
+    "title": "预览",
+    "banner": "预览——还没有创建任何内容。这就是里克玛在 1lev1 上的样子。",
+    "until": "链接有效期至 {{date}}",
+    "about": "关于里克玛",
+    "values": "价值观",
+    "founder": "创始人",
+    "lookingFor": "正在找人",
+    "split": "份额如何形成——一个示例",
+    "splitNote": "按各方带来的价值计算：小时 × 费率，资源按其价格计算。这只是示意——真正的分配由大家共同商定。",
+    "openReal": "前往里克玛",
+    "ownerHint": "里克玛还没有创建。起草它的人可以在审核界面上一键创建。",
+    "joinCta": "加入 1lev1",
+    "supportDoorTitle": "订购或支持",
+    "supportDoorDesc": "了解里克玛提供和带来的东西",
+    "joinDoorTitle": "加入里克玛",
+    "joinDoorDesc": "开放任务、技能和合伙份额",
+    "lookingForHeading": "我们在寻找谁",
+    "team": "里克玛中的伙伴",
+    "hoursBadge": "{{hours}} 小时",
+    "perHour": "/ 小时",
+    "consentClock": "同意时钟：{{label}}",
+    "totalValue": "预估总价值：{{amount}}"
+  },
+  "add": {
+    "products": "+ 添加产品",
+    "rikmaMissions": "+ 添加任务",
+    "rikmaResources": "+ 添加资源",
+    "partners": "+ 添加伙伴",
+    "remove": "移除",
+    "placeholder": {
+      "products": "产品或服务名称",
+      "rikmaMissions": "任务名称",
+      "rikmaResources": "资源名称",
+      "partners": "伙伴姓名"
+    }
+  },
+  "hoursControl": {
+    "minus": "减少小时",
+    "plus": "增加小时",
+    "plusFive": "+5 小时",
+    "hoursBadge": "{{hours}} 小时",
+    "rateMinus": "降低费率",
+    "ratePlus": "提高费率"
+  },
+  "tabs": {
+    "edit": "幕后——编辑与控制",
+    "public": "里克玛公开视图"
+  },
+  "liveSplit": {
+    "heading": "实时份额预览（按小时和资源）"
+  },
+  "studio": {
+    "badge": "幕后",
+    "greeting": "为{{name}}准备——注册前可以编辑任何内容",
+    "subtitle": "添加或移除任务、调整小时和费率、编辑产品，并实时查看公开页面和份额的更新。准备好后，注册并一键创建全部内容。",
+    "publicLinkLabel": "里克玛公开页面链接（用于分享）",
+    "studioLinkLabel": "幕后链接（编辑与控制）",
+    "openPublic": "打开公开页面",
+    "signupAndCreate": "注册并创建这个里克玛",
+    "receiveAndCreate": "领取并在您的账户中创建",
+    "proceeding": "正在保存并继续…",
+    "waitingEmail": "您已经签署并设置了密码——请确认发送给您的邮件，以登录并一键创建里克玛。在这里保存的任何修改都会在里面等着您。",
+    "savedPublic": "已保存——里克玛公开页面也已立即更新。"
+  },
+  "share": {
+    "button": "给伙伴的预览链接",
+    "making": "正在生成链接…",
+    "ready": "这是链接——拿到它的人可以查看，但不能编辑。有效期 {{days}} 天；生成新链接会取消之前的链接。",
+    "copy": "复制",
+    "copied": "已复制",
+    "error": "我们无法生成链接。请重试。"
+  },
+  "receive": {
+    "title": "为您准备的里克玛",
+    "expired": "这个链接已失效。请向准备这个里克玛的人索取新链接。",
+    "taken": "这个里克玛已经移交，不再在这个链接上等待。",
+    "otherAccount": "这个里克玛是为 {{email}} 准备的。要接收它，请登录该地址的账户，然后重新打开链接。",
+    "unverified": "我们暂时无法检查这个链接。请稍后再试。",
+    "home": "前往我的心页"
+  },
+  "kindOf": {
+    "total": "总价",
+    "unlimited": "按人计，不限量",
+    "daily": "每天",
+    "monthly": "每月",
+    "yearly": "每年",
+    "perUnit": "每件",
+    "rent": "租用期间"
+  },
+  "restime": {
+    "feh": "48 小时",
+    "sth": "72 小时",
+    "nsh": "96 小时",
+    "sevend": "一周"
+  },
+  "save": {
+    "pending": "{{count}} 处未保存的修改——点击“创建”时也会保存。",
+    "button": "保存修改",
+    "saving": "正在保存…",
+    "saved": "已保存——您的助手也能看到这些修改。",
+    "partial": "部分修改未被接受。请检查各行后重试。",
+    "error": "保存失败。请稍后再试。"
+  }
+}

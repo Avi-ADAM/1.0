@@ -219,14 +219,16 @@ export async function notifyDealClientsOfRecipe(notifier: any, context: any, sig
             en: 'Making what you asked for takes more work',
             ar: 'صنع ما طلبته يحتاج إلى عمل إضافي',
             ru: 'Для вашего заказа нужно больше работы',
-            es: 'Hacer lo que pediste requiere más trabajo'
+            es: 'Hacer lo que pediste requiere más trabajo',
+            zh: '要做出您要的东西，需要更多工作'
           },
           body: {
             he: `ב"${name}" מבקשים עד ${more} יותר ממה שסוכם. בלי החתימה שלך זה לא נכנס לחשבון. אפשר לאשר, לבחור מה מזה נחוץ, או לדבר על זה בעמוד העסקה.`,
             en: `"${name}" asks for up to ${more} more than agreed. Without your signature it is not added to your bill. Approve, choose which of it you need, or talk it over on the deal page.`,
             ar: `في "${name}" يُطلب حتى ${more} أكثر مما اتُّفق عليه. بدون توقيعك لا يُضاف إلى حسابك. وافق، أو اختر ما تحتاجه منه، أو ناقش ذلك في صفحة الصفقة.`,
             ru: `В «${name}» просят до ${more} сверх согласованного. Без вашей подписи это не добавится к счёту. Одобрите, выберите, что из этого нужно, или обсудите на странице сделки.`,
-            es: `En «${name}» se piden hasta ${more} más de lo acordado. Sin tu firma no se suma a tu cuenta. Apruébalo, elige qué necesitas o conversa en la página del trato.`
+            es: `En «${name}» se piden hasta ${more} más de lo acordado. Sin tu firma no se suma a tu cuenta. Apruébalo, elige qué necesitas o conversa en la página del trato.`,
+            zh: `"${name}" 请求比约定多出最多 ${more}。没有您的签署，这部分不会计入您的账单。您可以批准、选择其中真正需要的部分，或在交易页面上商量。`
           }
         },
         intent: 'consent',
@@ -299,14 +301,16 @@ export async function notifyDealClientsOfEdit(
             en: 'A request for more hours on your deal',
             ar: 'طلب ساعات إضافية في صفقتك',
             ru: 'Запрос на дополнительные часы в вашей сделке',
-            es: 'Una solicitud de más horas en tu trato'
+            es: 'Una solicitud de más horas en tu trato',
+            zh: '您的交易收到一项增加工时的请求'
           },
           body: {
             he: `ב"${name}" מבקשים עד ${more} יותר ממה שסוכם. בלי החתימה שלך זה לא נכנס לחשבון. אפשר לאשר, להציע שעות או תעריף אחרים, או לדבר על זה בעמוד העסקה.`,
             en: `"${name}" asks for up to ${more} more than agreed. Without your signature it is not added to your bill. Approve, propose other hours or another rate, or talk it over on the deal page.`,
             ar: `في "${name}" يُطلب حتى ${more} أكثر مما اتُّفق عليه. بدون توقيعك لا يُضاف إلى حسابك. وافق، أو اقترح ساعات أو سعرًا آخر، أو ناقش ذلك في صفحة الصفقة.`,
             ru: `В «${name}» просят до ${more} сверх согласованного. Без вашей подписи это не добавится к счёту. Одобрите, предложите другие часы или ставку или обсудите на странице сделки.`,
-            es: `En «${name}» se piden hasta ${more} más de lo acordado. Sin tu firma no se suma a tu cuenta. Apruébalo, propón otras horas u otra tarifa, o conversa en la página del trato.`
+            es: `En «${name}» se piden hasta ${more} más de lo acordado. Sin tu firma no se suma a tu cuenta. Apruébalo, propón otras horas u otra tarifa, o conversa en la página del trato.`,
+            zh: `"${name}" 请求比约定多出最多 ${more}。没有您的签署，这部分不会计入您的账单。您可以批准、提出其他工时或费率，或在交易页面上商量。`
           }
         },
         // Her signature is awaited — her silence is not her yes.

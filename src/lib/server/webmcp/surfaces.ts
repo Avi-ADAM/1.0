@@ -82,7 +82,7 @@ export function tierAllowedOnWeb(tier: McpTier, pure: boolean, mode: WebMcpMode)
   return false;
 }
 
-const LOCALE_PREFIX = /^\/(he|en|ar|ru|es)(?=\/|$)/;
+const LOCALE_PREFIX = /^\/(he|en|ar|ru|es|zh)(?=\/|$)/;
 
 /** The pathname without a locale prefix, never empty. */
 export function normalizePath(pathname: string): string {

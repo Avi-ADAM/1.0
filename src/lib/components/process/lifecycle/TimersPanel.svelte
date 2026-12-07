@@ -44,7 +44,9 @@
           ? 'ru-RU'
           : $langStore === 'es'
             ? 'es-ES'
-            : 'en-GB'
+            : $langStore === 'zh'
+              ? 'zh-CN'
+              : 'en-GB'
   );
 
   function monthLabel(value) {

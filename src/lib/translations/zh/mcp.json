@@ -1,0 +1,141 @@
+{
+  "back": "← 返回设置",
+  "banner": {
+    "title": "连接您的 AI 智能代理",
+    "desc": "Claude、Cursor 或任何其他智能代理都可以运行计时器、查看您的任务、起草合伙关系——直接在您的编辑器中完成。",
+    "cta": "设置指南"
+  },
+  "title": "把 AI 智能代理连接到您的账户",
+  "subtitle": "您已经在使用的智能代理，无需打开浏览器就能管理您的合伙关系。",
+  "whatTitle": "这究竟是什么",
+  "whatBody": "MCP 是一种开放协议，让 AI 智能代理能够连接外部服务。1lev1 MCP 服务器让您的智能代理访问您的任务、计时器和合伙关系——而且只限于您的。随之安装的技能会教智能代理了解平台的运作方式：什么是里克玛、为什么记录的小时就是所有权，以及它绝不能代表他人做什么。",
+  "quickTitle": "一条命令，就能用",
+  "quickBody": "这条命令会在您的浏览器中打开 1lev1，您批准连接后，密钥会被写入您安装的每一个智能代理——连同技能一起。",
+  "quickNote": "之后请重启您的智能代理，让它加载新的配置。",
+  "connectorTitle": "从手机和浏览器连接——无需终端",
+  "connectorBody": "Claude 应用、claude.ai 以及浏览器中的 Claude Code 通过连接器进行连接：您粘贴一个地址，在浏览器中批准，就完成了。无需复制密钥，也无需编辑配置文件。",
+  "connectorButton": "一键添加到 Claude",
+  "connector_step1": "按下按钮。claude.ai 会打开“添加连接器”对话框，名称和地址都已填好。",
+  "connector_step2": "按“添加”，然后按“连接”。会打开一个 1lev1 页面；登录并批准连接。",
+  "connector_step3": "完成。一个连接即可覆盖电脑上的聊天、手机上的应用以及浏览器中的 Claude Code。",
+  "connectorManual": "按钮没有打开？请前往“设置 → 连接器 → 添加自定义连接器”，起一个名称——例如 1lev1——然后粘贴下方的服务器地址。",
+  "connectorNote": "这个连接会在您的账户上生成一个普通的 API 密钥。它会显示在 API 密钥页面上，也在那里撤销，与从终端创建的密钥完全一样。",
+  "pluginTitle": "Claude Code——通过插件",
+  "pluginBody": "如果您在 Claude Code 中工作，可以从插件市场安装技能，然后用上面的命令连接您的账户。",
+  "pluginNote": "插件带来知识；连接命令带来访问权限。两者都需要。",
+  "examplesTitle": "之后您可以这样问",
+  "ex1": "我今天应该做什么？",
+  "ex2": "启动标志任务的计时器。",
+  "ex3": "我昨天在设计上工作了三个小时——帮我记录下来。",
+  "ex4": "我在这个合伙关系中积累了多少小时？",
+  "ex5": "把这个代码仓库变成我们三个人的合伙关系。",
+  "ex6": "有什么在等待我批准？",
+  "boundaryTitle": "智能代理不会替您做的事",
+  "boundaryBody": "1lev1 以同意为基础运行，因此智能代理绝不会执行涉及他人的操作。它会准备好表单，然后请您到网站上批准。",
+  "boundary1": "它不会替您投票或签署利润分配。",
+  "boundary2": "它不会接受报价，也不会改变另一位成员在合伙关系中的地位。",
+  "boundary3": "它看不到任何其他用户的数据——密钥只绑定到您一个人的账户。",
+  "boundary4": "为他人创建任务和待办默认是关闭的，需要明确授权。",
+  "agentsTitle": "支持的智能代理",
+  "agentsBody": "这条命令会检测您实际安装了什么，只写入这些：Claude Code、Claude Desktop、Cursor、Windsurf、Cline、Roo Code、Continue、Antigravity 和 VS Code。它不会碰任何无法解析的配置文件，并且在修改前会备份每一个文件。",
+  "othersTitle": "ChatGPT、Gemini 和其他智能代理",
+  "othersBody": "服务器使用标准 MCP，因此并不只限于 Claude。目前可用的有：",
+  "other_chatgpt_name": "ChatGPT——",
+  "other_chatgpt_how": "在设置中开启开发者模式，用同一个服务器地址添加连接器，然后在浏览器中批准。仅限付费套餐。",
+  "other_geminiCli_name": "Gemini CLI 和 Antigravity——",
+  "other_geminiCli_how": "上面的连接命令会直接写入它们，与其他编辑器一样。",
+  "other_geminiEnterprise_name": "Gemini Enterprise——",
+  "other_geminiEnterprise_how": "由管理员在“已连接的应用”下添加自定义 MCP 服务器。该表单需要手动填写客户端 ID 和密钥——请写信给我们，我们会为您组织的回调地址签发。",
+  "other_codex_name": "Codex CLI——",
+  "other_codex_how": "手动添加到 ~/.codex/config.toml，密钥放在环境变量中，而不是文件里。",
+  "other_n8n_name": "n8n——",
+  "other_n8n_how": "在 AI Agent 节点中添加 MCP Client Tool，将 Server Transport 设为 HTTP Streamable，端点设为下方的服务器地址。在 n8n Cloud 上选择 MCP OAuth2 并在浏览器中批准；在自托管的 n8n 上选择 Bearer Auth 并粘贴上面命令生成的密钥。",
+  "other_anyMcp_name": "Zapier 或您自己编写的智能代理——",
+  "other_anyMcp_how": "任何支持 Streamable HTTP 并带有 Authorization 请求头的 MCP 客户端，都可以连接同一个地址。",
+  "othersNote": "面向消费者的 Gemini 应用目前仍不允许您自行添加 MCP 服务器——那里的连接只能通过与 Google 的合作开通。",
+  "manualTitle": "手动设置",
+  "manualBody": "如果您的智能代理不在列表中，可以手动添加服务器。从上面的命令获取密钥。",
+  "endpointLabel": "服务器端点",
+  "securityTitle": "安全与断开连接",
+  "security1": "从任何实际意义上说，密钥就是一个密码。不要分享它，也不要把它提交到 git。",
+  "security2": "从网站再次批准会替换之前的密钥，并撤销旧的访问权限。",
+  "security3": "要完全断开连接，这条命令会从每个智能代理中移除服务器和技能。",
+  "security4": "这条命令只会清理您本地的配置——密钥本身仍然有效。要使其失效，请再次运行连接命令并批准：它会替换之前的密钥。",
+  "copy": "复制",
+  "copied": "已复制",
+  "ref": {
+    "metaTitle": "面向 AI 助手的 1lev1——连接与工具参考",
+    "metaDescription": "把 Claude、ChatGPT 或任何 MCP 客户端连接到您的 1lev1 账户，并查看连接器提供的每一个工具：它做什么、可能修改什么，以及需要什么。",
+    "eyebrow": "面向 AI 助手",
+    "title": "工具参考",
+    "intro": "连接器为已登录账户提供的每一个工具，直接从服务器读取——因此这份列表始终就是您的助手拿到的那一份。工具描述是助手阅读的内容，因此保留为英文。",
+    "privacy": "连接器如何处理您的信息",
+    "jump": "跳转到",
+    "inputs": "输入",
+    "noInputs": "无输入。",
+    "required": "必填",
+    "optional": "可选",
+    "badge": {
+      "readOnly": "只读",
+      "writes": "修改数据",
+      "destructive": "可能覆盖",
+      "members": "仅限里克玛成员",
+      "scope": "需要 {{scope}} 权限"
+    },
+    "tier": {
+      "noAccount": {
+        "name": "无需账户",
+        "desc": "在任何人登录之前就能回答。prepareSignup 为还没有账户的人保存一份注册草稿——姓名、电子邮箱以及来意——在对方亲自签署之前不约束任何人，14 天后过期。其他所有工具都会先请对方登录。"
+      },
+      "read": {
+        "name": "读取",
+        "desc": "只读取。返回您自己在网站上能看到的内容。"
+      },
+      "prepare": {
+        "name": "准备",
+        "desc": "返回一个链接或一项提议，或保存一份不约束任何人的草稿。由人在网站上批准。"
+      },
+      "selfWrite": {
+        "name": "您自己的记录",
+        "desc": "只修改您自己的记录——您的计时器、您的个人资料、您的草稿。"
+      },
+      "consentWrite": {
+        "name": "等待同意",
+        "desc": "给另一位成员带来某样东西，仍需等待该成员批准。"
+      },
+      "communicate": {
+        "name": "沟通",
+        "desc": "以您的名义对他人可见，不约束任何人。"
+      },
+      "sharedWrite": {
+        "name": "共享写入",
+        "desc": "为他人创建义务。除非密钥被授予 mcp:write 权限，否则处于关闭状态。"
+      }
+    }
+  },
+  "connect": {
+    "title": "连接 AI 智能代理",
+    "greeting": "您好，{{userName}}：",
+    "askNamed": "{{clientName}} 请求将其工具连接到您的 1lev1 账户。",
+    "askAnon": "一个 AI 智能代理请求将其工具连接到您的 1lev1 账户。",
+    "canDo": "它将能够以您的名义行事：读取您的里克玛、任务和动态，并准备需要您批准的事项。它绝不会替您投票、签署或批准任何事情。",
+    "noteLabel": "注意：",
+    "replaceNote": "这个账户已经有来自这个智能代理的连接。再次批准会替换之前的密钥，并切断旧的访问权限。",
+    "newNote": "将创建一个新的 API 密钥。您可以随时在以下位置撤销它：",
+    "settingsLink": "设置 → AI 智能代理连接",
+    "approve": "批准并连接",
+    "cancel": "暂不",
+    "errors": {
+      "authRequest": "这个连接请求无效或已过期。请从应用中重新开始连接。",
+      "callback": "回调地址缺失或无效。",
+      "createKey": "无法创建密钥。请稍后再试。"
+    }
+  },
+  "findable": {
+    "title": "向智能代理显示我的名字",
+    "desc": "其他人的智能代理（通过 MCP）可以按技能或角色搜索伙伴。不打开这个开关，它们只会知道有一个具备您这些技能的人存在，而不知道是谁。无论如何，您在心页中的任务推荐都会照常出现。",
+    "label": "当其他人的智能代理按我的技能和角色搜索时，向它们显示我的名字",
+    "shown": "它们会看到：您的用户名、技能、角色、工作方式以及指向您公开个人资料的链接。绝不包括您的电子邮箱、电话或位置。",
+    "failed": "修改未能保存。请稍后再试。"
+  }
+}

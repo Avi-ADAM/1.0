@@ -38,6 +38,7 @@
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isCacheLocale } from '$lib/translation/storable.js';
 import type { Locale, TranslatableString, TranslationMode } from '$lib/translation/types.js';
 
 const FILE = 'demand.jsonl';
@@ -204,8 +205,9 @@ export class DemandLog {
     }
 }
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
-const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
+// Demand for a locale the cache cannot hold could never be covered, so it is
+// not kept ($lib/translation/storable).
+const isLocale = isCacheLocale;
 
 /**
  * Read the log back, aggregated by (locale, hash) and ordered by demand.

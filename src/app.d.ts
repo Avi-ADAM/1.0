@@ -7,7 +7,7 @@ declare global {
   namespace App {
     interface Locals {
       /** UI locale for this request, resolved from ?lang / path / cookie. */
-      lang: 'he' | 'en' | 'ar' | 'ru' | 'es';
+      lang: 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
       /** Raw Accept-Language header, kept for client-side fallbacks. */
       userAgent: string | null;
       /** ISO-4217 code amounts are shown in: the `currency` cookie, else guessed from Accept-Language. */

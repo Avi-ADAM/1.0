@@ -274,14 +274,16 @@ export async function notifyDealClientsOfCounter(
             en: 'New terms were proposed for a part of your deal',
             ar: 'اقتُرحت شروط جديدة لجزء من صفقتك',
             ru: 'Предложены новые условия для части вашей сделки',
-            es: 'Se propusieron nuevas condiciones para una parte de tu trato'
+            es: 'Se propusieron nuevas condiciones para una parte de tu trato',
+            zh: '您交易中的一部分有了新的条件提议'
           },
           body: {
             he: `על "${deal.offerName}" הוצעה גרסה חדשה. מה שיסוכם יתווסף לסכום העסקה, ולכן גם החתימה שלך על הגרסה הזו נדרשת — אפשר לאשר או לדבר על זה בעמוד העסקה.`,
             en: `A new version was proposed for "${deal.offerName}". Whatever is agreed is added to your deal, so this version needs your signature too — approve it or talk it over on the deal page.`,
             ar: `اقتُرحت نسخة جديدة لـ"${deal.offerName}". ما يُتفق عليه يُضاف إلى صفقتك، لذا هذه النسخة تحتاج توقيعك أيضًا — وافق أو ناقش ذلك في صفحة الصفقة.`,
             ru: `Для «${deal.offerName}» предложена новая версия. Согласованное добавится к сумме сделки, поэтому нужна и ваша подпись под этой версией — одобрите или обсудите на странице сделки.`,
-            es: `Se propuso una nueva versión para «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que esta versión también necesita tu firma: apruébala o conversa en la página del trato.`
+            es: `Se propuso una nueva versión para «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que esta versión también necesita tu firma: apruébala o conversa en la página del trato.`,
+            zh: `"${deal.offerName}" 有了一个新版本提议。商定的内容会计入您的交易金额，所以这个版本也需要您的签署——请批准，或在交易页面上商量。`
           }
         },
         intent: 'consent',
@@ -320,14 +322,16 @@ export async function notifyDealClients(
             en: 'Someone wants to take a part of your deal',
             ar: 'شخص ما يريد أن يتولى جزءًا من صفقتك',
             ru: 'Кто-то хочет взять часть вашей сделки',
-            es: 'Alguien quiere tomar una parte de tu trato'
+            es: 'Alguien quiere tomar una parte de tu trato',
+            zh: '有人想承接您交易中的一部分'
           },
           body: {
             he: `${who ? who + ' הציע/ה' : 'הוצעה הצעה'} לבצע את "${deal.offerName}". מה שיסוכם יתווסף לסכום העסקה, ולכן גם החתימה שלך נדרשת — אפשר לאשר או לדבר על זה בעמוד העסקה.`,
             en: `${who ? who + ' offered' : 'An offer was made'} to take "${deal.offerName}". Whatever is agreed is added to your deal, so your signature is needed too — approve it or talk it over on the deal page.`,
             ar: `${who ? who + ' عرض' : 'قُدّم عرض'} لتولي "${deal.offerName}". ما يُتفق عليه يُضاف إلى صفقتك، لذا توقيعك مطلوب أيضًا — وافق أو ناقش ذلك في صفحة الصفقة.`,
             ru: `${who ? who + ' предлагает' : 'Поступило предложение'} взять «${deal.offerName}». Согласованное добавится к сумме вашей сделки, поэтому нужна и ваша подпись — одобрите или обсудите на странице сделки.`,
-            es: `${who ? who + ' se ofreció' : 'Hay una oferta'} para tomar «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que también hace falta tu firma: apruébalo o conversa en la página del trato.`
+            es: `${who ? who + ' se ofreció' : 'Hay una oferta'} para tomar «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que también hace falta tu firma: apruébalo o conversa en la página del trato.`,
+            zh: `${who ? who + ' 提出' : '有人提出'}承接 "${deal.offerName}"。商定的内容会计入您的交易金额，所以也需要您的签署——请批准，或在交易页面上商量。`
           }
         },
         intent: 'consent',

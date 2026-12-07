@@ -48,11 +48,11 @@
 		lang = 'he'
 	} = $props();
 
-	const LOCALES = ['he', 'en', 'ar', 'ru', 'es'];
+	const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 	const src1 =
 		'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
 
-	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias' };
+	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias', zh: '谢谢' };
 
 	/** What they sent, named in a way the body sentence can absorb. */
 	const KINDS = {
@@ -61,28 +61,32 @@
 			en: 'the bug you reported',
 			ar: 'العطل الذي أبلغت عنه',
 			ru: 'об ошибке, о которой вы сообщили',
-			es: 'el error que reportaste'
+			es: 'el error que reportaste',
+			zh: '您报告的错误'
 		},
 		feature: {
 			he: 'הרעיון ששלחת',
 			en: 'the idea you sent',
 			ar: 'الفكرة التي أرسلتها',
 			ru: 'об идее, которую вы прислали',
-			es: 'la idea que enviaste'
+			es: 'la idea que enviaste',
+			zh: '您发来的想法'
 		},
 		partnership: {
 			he: 'פניית השותפות שלך',
 			en: 'your partnership enquiry',
 			ar: 'استفسار الشراكة الخاص بك',
 			ru: 'о вашем предложении о партнёрстве',
-			es: 'tu consulta de colaboración'
+			es: 'tu consulta de colaboración',
+			zh: '您的合作咨询'
 		},
 		contact: {
 			he: 'הפנייה ששלחת',
 			en: 'the message you sent',
 			ar: 'الرسالة التي أرسلتها',
 			ru: 'о вашем сообщении',
-			es: 'el mensaje que enviaste'
+			es: 'el mensaje que enviaste',
+			zh: '您发来的消息'
 		}
 	};
 
@@ -98,7 +102,9 @@
 		ru: (/** @type {string} */ k) =>
 			`Мы получили ваше сообщение ${k}. Здесь оно не пропадает в почтовом ящике: оно открыто как задача в рикме, которая развивает этот сайт, и участник берёт её на себя. Когда кто-то её принимает и когда она закрывается, статус вашего обращения меняется вслед.`,
 		es: (/** @type {string} */ k) =>
-			`Hemos recibido ${k}. Aquí no desaparece en una bandeja de entrada: se abrió como una tarea en la rikma que construye este sitio, y un miembro la toma. Cuando alguien la asume, y cuando se cierra, el estado de tu reporte lo sigue.`
+			`Hemos recibido ${k}. Aquí no desaparece en una bandeja de entrada: se abrió como una tarea en la rikma que construye este sitio, y un miembro la toma. Cuando alguien la asume, y cuando se cierra, el estado de tu reporte lo sigue.`,
+		zh: (/** @type {string} */ k) =>
+			`我们已收到${k}。在这里，它不会消失在收件箱里：它已作为一项待办事项在建设本网站的里克玛中开启，由那里的一位成员接手。有人接手时、事项关闭时，您反馈的状态都会随之更新。`
 	};
 
 	const GUEST_NOTE = {
@@ -106,7 +112,8 @@
 		en: 'If you sign up, you can follow what happens here — and even take part in the work itself.',
 		ar: 'إذا سجّلت، يمكنك متابعة ما يجري هنا، بل والمشاركة في العمل نفسه.',
 		ru: 'Если вы зарегистрируетесь, то сможете следить за происходящим — и даже участвовать в самой работе.',
-		es: 'Si te registras, podrás seguir lo que ocurre aquí — e incluso participar en el trabajo.'
+		es: 'Si te registras, podrás seguir lo que ocurre aquí — e incluso participar en el trabajo.',
+		zh: '注册之后，您可以关注这里的进展——甚至亲自参与这项工作。'
 	};
 
 	const CTA_GUEST = {
@@ -114,14 +121,16 @@
 		en: 'Sign up',
 		ar: 'التسجيل',
 		ru: 'Зарегистрироваться',
-		es: 'Registrarse'
+		es: 'Registrarse',
+		zh: '注册'
 	};
 	const CTA_USER = {
 		he: 'לאתר',
 		en: 'Go to the site',
 		ar: 'إلى الموقع',
 		ru: 'На сайт',
-		es: 'Ir al sitio'
+		es: 'Ir al sitio',
+		zh: '前往网站'
 	};
 
 	const YOUR_WORDS = {
@@ -129,7 +138,8 @@
 		en: 'What you wrote:',
 		ar: 'ما كتبته:',
 		ru: 'Что вы написали:',
-		es: 'Lo que escribiste:'
+		es: 'Lo que escribiste:',
+		zh: '您写的内容：'
 	};
 
 	const SLOGAN = {
@@ -137,7 +147,8 @@
 		en: '1💗1 — we can, together',
 		ar: '1💗1 — معاً نستطيع',
 		ru: '1💗1 — вместе мы можем',
-		es: '1💗1 — juntos podemos'
+		es: '1💗1 — juntos podemos',
+		zh: '1💗1 — 一起，我们做得到'
 	};
 
 	// ── Everything that depends on a prop, resolved once ──────────────────────

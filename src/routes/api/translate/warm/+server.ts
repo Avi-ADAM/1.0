@@ -34,11 +34,12 @@ import { limits, warmLimits, writeEnabled, apiKey, stateDir } from '$lib/server/
 import { serverGovernor } from '$lib/server/translation/governor.js';
 import { fileGovernorStore } from '$lib/server/translation/governorStore.js';
 import { geminiChain, TranslateEngineError } from '$lib/server/translation/gemini.js';
-import { fillTranslations, type FillInput } from '$lib/server/translation/fill.js';
+import { fillTranslations, isStorableSource, type FillInput } from '$lib/server/translation/fill.js';
+import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { warmLimiter, callerKey } from '$lib/server/translation/rateLimit.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
+const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**
@@ -78,7 +79,10 @@ export const POST: RequestHandler = async ({ request, fetch, locals, getClientAd
     }
 
     const locale = isLocale(body.locale) ? body.locale : undefined;
-    const inputs = collectInputs(body.items, rules.maxItems);
+    // A reader whose locale the cache cannot hold would be paid for once and
+    // refused at the store; their surfaces already read as off.
+    if (locale && !isCacheLocale(locale)) return json({ filled: 0, hits: {}, reason: 'not-stored' });
+    const inputs = collectInputs(body.items, rules.maxItems).filter((i) => isStorableSource(i.source));
     if (inputs.length === 0) return json({ filled: 0, hits: {}, reason: 'nothing-to-do' });
 
     // One request per call — the batch is sized so it stays one. Counted
@@ -96,7 +100,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals, getClientAd
     try {
         filled = await fillTranslations(inputs.slice(0, cfg.batch), {
             engine,
-            targets: LOCALES,
+            targets: [...CACHE_LOCALES],
             forLocale: locale,
             model: cfg.model,
             // A reader asked for this one and got source text while it was

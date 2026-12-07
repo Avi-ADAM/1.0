@@ -33,7 +33,7 @@ export const PrepareSignupSchema = z.object({
   name: z.string().trim().min(1).max(80),
   email: z.string().trim().toLowerCase().email().max(200),
   countries: z.array(z.union([z.string().max(80), z.number()])).max(5).optional(),
-  lang: z.enum(['he', 'en', 'ar', 'ru', 'es']).optional(),
+  lang: z.enum(['he', 'en', 'ar', 'ru', 'es', 'zh']).optional(),
   intent: z.enum(SIGNUP_INTENTS),
   /** join: who they are, what they do — seeds the profile after signup. */
   aboutText: z.string().trim().max(8000).optional(),

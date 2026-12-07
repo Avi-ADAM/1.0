@@ -31,14 +31,16 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
               en: 'The rikma delivered what you ordered',
               ar: 'سلّمت الريكما ما طلبته',
               ru: 'Рикма передала то, что вы заказали',
-              es: 'La rikma entregó lo que pediste'
+              es: 'La rikma entregó lo que pediste',
+              zh: '里克玛已交付您订购的东西'
             },
             body: {
               he: 'אפשר לאשר שקיבלת, או לכתוב מה עוד חסר. אם לא תעני עד המועד שמופיע בעמוד העסקה, הקבלה תאושר.',
               en: 'Approve that you received it, or write what is still missing. If there is no answer by the time shown on the deal page, the receipt is approved.',
               ar: 'وافق على أنك استلمته، أو اكتب ما زال ناقصًا. إن لم يصل رد حتى الموعد المبيّن في صفحة الصفقة، يُعتمد الاستلام.',
               ru: 'Подтвердите получение или напишите, чего ещё не хватает. Если ответа не будет до срока на странице сделки, получение будет подтверждено.',
-              es: 'Aprueba que lo recibiste o escribe qué falta todavía. Si no hay respuesta antes de la fecha que muestra la página del trato, la recepción queda aprobada.'
+              es: 'Aprueba que lo recibiste o escribe qué falta todavía. Si no hay respuesta antes de la fecha que muestra la página del trato, la recepción queda aprobada.',
+              zh: '请确认您已收到，或写下还缺什么。如果在交易页面显示的时间之前没有回复，收货即视为已确认。'
             }
           },
           // Her silence matures it, so this is a consent she is asked for.

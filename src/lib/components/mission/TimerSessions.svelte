@@ -78,7 +78,9 @@
           ? 'ru-RU'
           : $lang === 'es'
             ? 'es-ES'
-            : 'en-GB'
+            : $lang === 'zh'
+              ? 'zh-CN'
+              : 'en-GB'
   );
 
   /** @type {Intl.DateTimeFormatOptions} */

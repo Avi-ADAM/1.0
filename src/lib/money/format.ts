@@ -14,7 +14,8 @@ const INTL_LOCALE: Record<string, string> = {
   en: 'en-US',
   ar: 'ar-u-nu-latn',
   ru: 'ru-RU',
-  es: 'es-ES'
+  es: 'es-ES',
+  zh: 'zh-CN'
 };
 
 export function intlLocale(lang: string | null | undefined): string {

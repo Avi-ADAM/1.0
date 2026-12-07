@@ -14,13 +14,19 @@
 import type { OgNode } from './cards.js';
 import { OG_HEIGHT, OG_WIDTH } from './cards.js';
 import { ogFonts } from './fonts.js';
+import { loadCjkGlyphs, wantsCjk } from './cjkFonts.js';
 
 export async function renderCardSvg(tree: OgNode): Promise<string> {
   const { default: satori } = await import('satori');
   return satori(tree as any, {
     width: OG_WIDTH,
     height: OG_HEIGHT,
-    fonts: ogFonts() as any
+    fonts: ogFonts() as any,
+    // Chinese (the `zh` labels, or a member's own title) is not embedded:
+    // fetched per run of text, see cjkFonts.ts. Any other script answers
+    // nothing, exactly as before.
+    loadAdditionalAsset: async (languageCode: string, segment: string) =>
+      wantsCjk(languageCode) ? ((await loadCjkGlyphs(segment)) as any) : []
   });
 }
 

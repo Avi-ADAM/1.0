@@ -24,10 +24,12 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { cacheKey, normalizeForHash as normalizeIdentity } from '$lib/translation/normalize.js';
 import { validateTranslation } from '$lib/server/translation/validate.js';
+import { isCacheLocale } from '$lib/translation/storable.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
-const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
+// Only what the Strapi enums can hold: a `zh` row would be refused by the
+// backend after the engine was already paid for it ($lib/translation/storable).
+const isLocale = isCacheLocale;
 
 const ENGINES = ['gemini', 'human', 'identity', 'glossary'] as const;
 type Engine = (typeof ENGINES)[number];

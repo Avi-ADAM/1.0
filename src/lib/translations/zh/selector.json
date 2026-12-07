@@ -1,0 +1,15 @@
+{
+  "searchValues": "搜索或选择价值观",
+  "searchSkills": "搜索或选择技能",
+  "searchRoles": "搜索或选择角色",
+  "searchWorkways": "搜索或选择创作方式",
+  "identicalValue": "已存在相同的价值观：",
+  "identicalSkill": "已存在相同的技能：",
+  "identicalRole": "已存在相同的角色：",
+  "identicalWorkway": "已存在相同的创作方式：",
+  "similarValue": "与已有的价值观非常相似：",
+  "similarSkill": "与已有的技能非常相似：",
+  "similarRole": "与已有的角色非常相似：",
+  "similarWorkway": "与已有的创作方式非常相似：",
+  "addPrefix": "创建"
+}

@@ -3,6 +3,7 @@ import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
 import { normalizeCode } from '$lib/money/currencies.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { checkOwnName, NAME_FIELD, type NameScript } from '$lib/translation/displayName.js';
+import { PROFILE_LANGS } from '$lib/translation/storable.js';
 
 /**
  * Update the current user's basic profile fields and settings.
@@ -78,8 +79,10 @@ const handler: ActionExecutionHandler = async (params, context) => {
 
   // Enum fields — only emit if the value is a known member
   const FRD_VALUES = ['fri', 'mon', 'na', 'shabat', 'sun', 'teh', 'thu', 'wen'];
-  // Matches Enum_Userspermissionsuser_Lang minus 'fr', which has no site translations yet.
-  const LANG_VALUES = ['ar', 'en', 'es', 'he', 'ru'];
+  // Enum_Userspermissionsuser_Lang minus 'fr' (no site translations). `zh` is
+  // rendered but not in the enum yet: sending it would refuse the whole save,
+  // so it stays out and the `lang` cookie carries it ($lib/translation/storable).
+  const LANG_VALUES = PROFILE_LANGS;
   if (params.frd !== undefined && FRD_VALUES.includes(params.frd)) {
     lines.push(`frd: ${params.frd}`);
   }

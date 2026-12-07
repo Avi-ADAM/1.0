@@ -643,7 +643,8 @@
     en: 'en-US',
     ar: 'ar-SA',
     ru: 'ru-RU',
-    es: 'es-ES'
+    es: 'es-ES',
+    zh: 'zh-CN'
   });
   /** A recorded clip is cut here, in ms — the transcription cap is ~a minute. */
   const RECORD_MAX_MS = 60_000;

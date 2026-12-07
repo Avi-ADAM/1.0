@@ -2,21 +2,22 @@
   import { locale } from '$lib/translations';
   import { pickLang } from '$lib/stores/pickLang.js';
 
-  /** @typedef {'he'|'en'|'ar'|'ru'|'es'} LangCode */
+  /** @typedef {'he'|'en'|'ar'|'ru'|'es'|'zh'} LangCode */
 
   /**
    * `codes` limits the offer (the /exhibit kiosk shows he + en only);
    * `big` is the kiosk's size, for a screen read from a few steps away.
    * @type {{ codes?: LangCode[], big?: boolean }}
    */
-  let { codes = ['he', 'en', 'ar', 'ru', 'es'], big = false } = $props();
+  let { codes = ['he', 'en', 'ar', 'ru', 'es', 'zh'], big = false } = $props();
 
   const ALL = /** @type {const} */ ([
     { code: 'he', label: 'עב', dir: 'rtl' },
     { code: 'en', label: 'EN', dir: 'ltr' },
     { code: 'ar', label: 'عر', dir: 'rtl' },
     { code: 'ru', label: 'RU', dir: 'ltr' },
-    { code: 'es', label: 'ES', dir: 'ltr' }
+    { code: 'es', label: 'ES', dir: 'ltr' },
+    { code: 'zh', label: '中', dir: 'ltr' }
   ]);
   let langs = $derived(ALL.filter((l) => codes.includes(l.code)));
 

@@ -15,6 +15,7 @@ import enHome from '$lib/translations/en/home.json';
 import arHome from '$lib/translations/ar/home.json';
 import ruHome from '$lib/translations/ru/home.json';
 import esHome from '$lib/translations/es/home.json';
+import zhHome from '$lib/translations/zh/home.json';
 import { dirOf } from '$lib/translations/dir.js';
 import { allowedCorsOrigins } from '$lib/server/corsOrigins.js';
 import { dev } from '$app/environment';
@@ -153,7 +154,8 @@ const manifestLink = {
   en: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
   ar: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
   ru: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
-  es: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2"
+  es: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
+  zh: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2"
 };
 
 /* Site-wide <title>/description fallbacks, one per locale.
@@ -172,7 +174,7 @@ const manifestLink = {
  * placement note in app.html. Titles are kept near 50-70 characters and
  * descriptions near 110-170, which is what search results actually render.
  */
-const homeMeta = { he: heHome.meta, en: enHome.meta, ar: arHome.meta, ru: ruHome.meta, es: esHome.meta };
+const homeMeta = { he: heHome.meta, en: enHome.meta, ar: arHome.meta, ru: ruHome.meta, es: esHome.meta, zh: zhHome.meta };
 /** @type {Record<string, string>} */
 const desc = Object.fromEntries(Object.entries(homeMeta).map(([l, m]) => [l, m.description]));
 /** @type {Record<string, string>} */
@@ -190,14 +192,15 @@ const cl = {
   en: 'en-gb',
   ar: 'ar-EG',
   ru: 'ru-RU',
-  es: 'es-ES'
+  es: 'es-ES',
+  zh: 'zh-CN'
 };
 
 // Language resolution lives in its own pure module (PLAN_EN_READINESS stage
 // 5.3). The old `accept-language.includes('he')` test matched the "he" in
 // `en-US,en;q=0.9,he;q=0.8` and served Hebrew, and gave an `ar`/`ru`/`es`
 // browser English instead of its own language. `getLanguage` now parses the
-// header by q-order against the five supported locales, and `siteLang.test.js`
+// header by q-order against the six supported locales, and `siteLang.test.js`
 // holds that precedence down.
 // Appearance is two cookies: `theme` (personal|business) and `mode`
 // (light|dark|system). Both are user-writable, so both are validated here

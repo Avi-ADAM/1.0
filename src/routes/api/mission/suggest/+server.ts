@@ -32,7 +32,10 @@ type Lang = 'he' | 'en' | 'ar';
 const VALID_LANGS = new Set<Lang>(['he', 'en', 'ar']);
 function pickLang(raw: unknown, cookieLang: string | undefined): Lang {
   const candidate = String(raw ?? cookieLang ?? 'he').toLowerCase() as Lang;
-  return VALID_LANGS.has(candidate) ? candidate : 'he';
+  if (VALID_LANGS.has(candidate)) return candidate;
+  // Written for he/en/ar only. A Russian, Spanish or Chinese reader is better
+  // served by English than by Hebrew.
+  return ['ru', 'es', 'zh'].includes(candidate) ? 'en' : 'he';
 }
 
 const LANG_NAMES: Record<Lang, string> = {

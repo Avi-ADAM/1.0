@@ -204,3 +204,37 @@ describe('the demand signal', () => {
         expect(out.rows[0].firstSeenOn).toBe('openMission.descrip');
     });
 });
+
+describe('only what the cache can store', () => {
+    it('never asks for zh, and never sends a Chinese source', async () => {
+        // $lib/translation/storable: the backend enums have no zh yet, so a zh
+        // row would be refused after the request was already paid for.
+        const ZH = '为里克玛设计标志';
+        const engine = fakeEngine(HE_TABLE);
+        const asked: Locale[][] = [];
+        const spy = (async (items: any[], targets: Locale[]) => {
+            asked.push(targets);
+            return engine(items, targets);
+        }) as unknown as TranslateEngine;
+
+        const out = await fillTranslations(
+            [
+                { source: HE, mode: 'translate' },
+                { source: ZH, mode: 'translate' }
+            ],
+            { engine: spy, targets: ['he', 'en', 'zh'] }
+        );
+
+        expect(asked).toEqual([['he', 'en']]);
+        expect((engine as any).lastItems.map((i: any) => i.text)).toEqual([HE]);
+        expect(out.rows.every((r) => r.tgtLang !== 'zh' && r.srcLang !== 'zh')).toBe(true);
+        expect(out.unfilled).toContain(hashSource(ZH));
+    });
+
+    it('spends no request when every source is Chinese', async () => {
+        const engine = fakeEngine({});
+        const out = await fillTranslations([{ source: '沉默即同意', mode: 'translate' }], { engine });
+        expect(engine.calls).toBe(0);
+        expect(out.rows).toEqual([]);
+    });
+});

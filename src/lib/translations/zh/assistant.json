@@ -1,0 +1,52 @@
+{
+  "profileTitle": "我的个人资料，以对话的方式",
+  "profileSub": "已在您个人资料中的项目标有 ✓。用文字说明要改什么，或点按某一项。“暂不”不会删除任何东西——您可以把它找回来。",
+  "backToOnboarding": "返回入门引导",
+  "wishLauncher": "和“心”一起细化",
+  "error": "出了点问题。请稍后再试。",
+  "conflict": "这段时间列表有变化（可能是通过您的助手）——这是最新版本。",
+  "updatedElsewhere": "列表已在别处更新——这是最新版本。",
+  "viaAgent": "也已通过 Claude 更新",
+  "groups": {
+    "skills": "技能",
+    "roles": "角色",
+    "methods": "工作方式",
+    "vallues": "价值观",
+    "resources": "我的资源",
+    "wishMissions": "任务",
+    "wishResources": "资源"
+  },
+  "locked": "一位供应商已回应",
+  "lockedHint": "修改这一行，就是与回应者展开一次对话——在心愿页面上进行。",
+  "restore": "找回",
+  "keep": "对",
+  "notNow": "暂不",
+  "add": "添加",
+  "addPlaceholder": "添加…",
+  "sayLabel": "需要改什么？",
+  "sayPlaceholder": "例如：“设计是对的，去掉 Excel，加上摄影”",
+  "working": "处理中…",
+  "send": "更新",
+  "undo": "撤销上一次更改",
+  "apply": {
+    "profile": "保存到我的个人资料",
+    "wish": "保存到心愿"
+  },
+  "saved": {
+    "profile": "已保存到您的个人资料。您在心页上的推荐正在更新。",
+    "wish": "已保存到心愿。"
+  },
+  "nothingToSave": "没有可保存的更改。",
+  "keptAnswered": "您标记为“暂不”的 {{count}} 行被保留了，因为有供应商在它们之后回应了其中一行。",
+  "publishOnSite": "发布到社区请使用心愿的发布按钮。",
+  "offers": {
+    "title": "适合您的开放任务"
+  },
+  "nearby": {
+    "title": "离您近的里克玛",
+    "sub": "它们还没有适合您的开放任务——但您可以自荐，由里克玛决定。",
+    "values": "共同的价值观：{{names}}",
+    "skills": "已经有的：{{names}}",
+    "offerMyself": "自荐"
+  }
+}

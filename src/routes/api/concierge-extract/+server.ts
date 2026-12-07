@@ -35,7 +35,7 @@ import { geocodePlace, type GeoPoint } from '$lib/server/geo/geocode';
 
 /** Below this length, grounding the wish in the DB is noise — skip enrichment. */
 const ENRICH_MIN_TEXT = 40;
-const LANGS = new Set(['he', 'en', 'ar', 'ru', 'es']);
+const LANGS = new Set(['he', 'en', 'ar', 'ru', 'es', 'zh']);
 
 function hasPoint(p: WishPlace | null): boolean {
   return (

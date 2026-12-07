@@ -4,7 +4,7 @@
  * In the recipient's language (CLAUDE.md: the one place a `{ he, en, … }` table
  * is right).
  */
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
 interface Copy {
   subject: string;
   hello: string;
@@ -66,6 +66,16 @@ const COPY: Record<Lang, Copy> = {
     button: 'Continuar el registro',
     ignore: 'Si no, simplemente ignora este mensaje. No enviaremos otro recordatorio.',
     stop: 'Darse de baja'
+  },
+  zh: {
+    subject: '感谢您签署协议',
+    hello: '{{name}}，您好：',
+    thanks: '感谢您签署 1💗1 协议。',
+    standsAlone: '您的签署本身即已有效，无需再做任何事。',
+    offer: '如果您也想加入本站但还没来得及完成，这个链接会从您停下的地方继续：',
+    button: '继续注册',
+    ignore: '如果不需要，直接忽略这封邮件即可。我们不会再发送提醒。',
+    stop: '退订'
   }
 };
 

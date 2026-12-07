@@ -22,7 +22,7 @@
  * dependency-free node script and imports the real module rather than keeping
  * a second copy of the rule that can drift from this one.
  *
- * @typedef {'Hebrew'|'Arabic'|'Cyrillic'|'Greek'|'Latin'} ScriptName
+ * @typedef {'Hebrew'|'Arabic'|'Cyrillic'|'Greek'|'Han'|'Latin'} ScriptName
  * @typedef {{ word: string, kind: 'script clash'|'stray letter', scripts: string }} Corruption
  */
 
@@ -36,6 +36,9 @@ const SCRIPTS = [
     ['Arabic', /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/],
     ['Cyrillic', /[\u0400-\u04ff]/],
     ['Greek', /[\u0370-\u03ff]/],
+    // Chinese (zh). Han has no letter case and no spaces between words, so a
+    // `\p{L}+` run is a whole clause — see the Han + Latin rule below.
+    ['Han', /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/],
     ['Latin', /[A-Za-z\u00c0-\u00ff\u0100-\u017f]/]
 ];
 
@@ -114,6 +117,10 @@ export function corruptedWords(text, opts = {}) {
             if (s) counts.set(s, (counts.get(s) ?? 0) + 1);
         }
         if (counts.size < 2) continue;
+        // Chinese writes Latin straight against Han with no space between
+        // (`通过WhatsApp联系`, `维生素C`, `T恤`): ordinary, never a stray letter.
+        // Han beside any *other* non-Latin alphabet is still a clash below.
+        if (counts.size === 2 && counts.has('Han') && counts.has('Latin')) continue;
 
         const ranked = [...counts].sort((a, b) => b[1] - a[1]);
         const [, topN] = ranked[0];

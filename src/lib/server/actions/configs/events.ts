@@ -239,14 +239,16 @@ export const proposeEventConfig: ActionConfig = {
         en: 'A proposal to publish a rikma event',
         ar: 'اقتراح لنشر فعالية للريكما',
         ru: 'Предложение опубликовать событие рикмы',
-        es: 'Una propuesta para publicar un evento de la rikma'
+        es: 'Una propuesta para publicar un evento de la rikma',
+        zh: '一项发布里克玛活动的提议'
       },
       body: {
         he: 'אחד החברים הציע לפרסם דף אירוע בשם הרקמה — אפשר לראות ולאשר בלב',
         en: "A member proposed publishing an event page on the rikma's behalf — see it and approve in your heart",
         ar: 'اقترح أحد الأعضاء نشر صفحة فعالية باسم الريكما — شاهدها ووافق عليها في القلب',
         ru: 'Участник предложил опубликовать страницу события от имени рикмы — посмотрите и одобрите в сердце',
-        es: 'Un miembro propuso publicar una página de evento en nombre de la rikma: mírala y apruébala en tu corazón'
+        es: 'Un miembro propuso publicar una página de evento en nombre de la rikma: mírala y apruébala en tu corazón',
+        zh: '一位成员提议以里克玛的名义发布一个活动页面——请在您的心页中查看并批准'
       }
     },
     intent: (_p, r) => (r?.decisionId || r?.data?.decisionId ? 'consent' : 'ambient'),
@@ -582,14 +584,16 @@ export const notifyEventRegistrationsConfig: ActionConfig = {
         en: 'New registrations: {{title}}',
         ar: 'تسجيلات جديدة: {{title}}',
         ru: 'Новые регистрации: {{title}}',
-        es: 'Nuevos registros: {{title}}'
+        es: 'Nuevos registros: {{title}}',
+        zh: '新的报名：{{title}}'
       },
       body: {
         he: 'נרשמו {{count}} חדשים מאז העדכון הקודם. הם כבר בלידים של הרקמה',
         en: '{{count}} new since the last update. They are already in the rikma’s leads',
         ar: '{{count}} جدد منذ التحديث السابق. هم بالفعل ضمن العملاء المحتملين للريكما',
         ru: 'Новых с прошлого обновления: {{count}}. Они уже в лидах рикмы',
-        es: '{{count}} nuevos desde la última actualización. Ya están en los contactos de la rikma'
+        es: '{{count}} nuevos desde la última actualización. Ya están en los contactos de la rikma',
+        zh: '自上次更新以来新增 {{count}} 人。他们已在里克玛的潜在客户中'
       }
     },
     intent: 'ambient',

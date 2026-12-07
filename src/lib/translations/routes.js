@@ -9,7 +9,7 @@
  * (gated to `/deals`, but `lev/cards/dowegeot.svelte` uses it on `/lev`).
  */
 
-export const LOCALES = ['he', 'en', 'ar', 'ru', 'es'];
+export const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 
 /** Matches `/foo` and the locale-prefixed `/he/foo`, `/es/foo`, … */
 const at = (...paths) =>

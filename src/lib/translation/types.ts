@@ -6,8 +6,8 @@
  * content-addressed cache that fronts *user-written* text.
  */
 
-/** The five locales the site speaks. Mirrors `LOCALES` in translations/routes.js. */
-export type Locale = 'he' | 'en' | 'ar' | 'ru' | 'es';
+/** The six locales the site speaks. Mirrors `LOCALES` in translations/routes.js. */
+export type Locale = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
 
 /** What the detector answers when the script is not decisive. */
 export type DetectedLang = Locale | 'unknown';

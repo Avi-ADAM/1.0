@@ -1,0 +1,154 @@
+{
+  "searching": "搜索中...",
+  "selectAndAdd": "选择",
+  "dismiss": "关闭",
+  "addAnyway": "仍然添加",
+  "tryAgain": "重试",
+  "errorMsg": "哎呀，出了点问题。请重试",
+  "repo": {
+    "label": "里克玛的代码",
+    "title": "在新标签页中打开里克玛的代码仓库"
+  },
+  "license": {
+    "mit": "MIT 许可证",
+    "apache": "Apache 2.0 许可证",
+    "rikma": "里克玛许可证",
+    "rikmaDelayed": "里克玛许可证 · {{years}} 年后开放",
+    "rikmaShared": "共享里克玛",
+    "rikmaSharedDelayed": "共享里克玛 · {{years}} 年后开放",
+    "sharedHint": "代码公开可读，欢迎您与我们一起创作：承担一项任务或带来一项资源",
+    "sharedJoin": "如何加入",
+    "openHint": "开源——可用于任何用途。",
+    "rikmaHint": "代码公开可见，为它做出贡献的人就是伙伴。商业使用需要里克玛的同意。",
+    "since": "自 {{date}} 起"
+  },
+  "share": {
+    "label": "分享",
+    "defaultTitle": "来 1💗1 看看这个",
+    "defaultDesc": "1💗1——一个由协同合作的里克玛组成的网络",
+    "project": "1💗1 上的一个里克玛——来看看它在做什么，并加入吧",
+    "support": "您可以在 1💗1 上支持这个里克玛",
+    "user": "1💗1 上的一位伙伴",
+    "mission": "1💗1 上的一项开放任务——承担它，成为伙伴",
+    "resource": "1💗1 上的一项所需资源——提供您的资源，成为伙伴",
+    "product": "1💗1 上的一个产品",
+    "wish": "1💗1 上的一个心愿——有人在寻求帮助",
+    "maagad": "1💗1 上的一个需求池——快来加入",
+    "map": "1💗1 上的需求与供给地图",
+    "projects": "在 1💗1 上发现里克玛",
+    "products": "1💗1 上的产品",
+    "missions": "1💗1 上的开放任务",
+    "resources": "1💗1 上的所需资源",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "copy": "复制消息",
+    "copied": "已复制 ✓",
+    "more": "更多…",
+    "dismiss": "关闭"
+  },
+  "richText": {
+    "paragraph": "<p>段落</p>",
+    "linkPrompt": "输入网址",
+    "boldLetter": "B",
+    "h1": "<h1>标题</h1>",
+    "h3": "<h3>副标题</h3>",
+    "list": "列表",
+    "numberedList": "1. 列表",
+    "quote": "引用",
+    "line": "分隔线"
+  },
+  "dateInput": {
+    "select": "选择日期"
+  },
+  "numberInput": {
+    "maxQuantityReached": "已达到最大可用数量",
+    "minQuantityReached": "已达到最小数量",
+    "cannotExceedAvailable": "不能超过可用数量：{{max}}",
+    "cannotGoBelowZero": "不能小于零"
+  },
+  "locationView": {
+    "online": "线上",
+    "onsite": "现场",
+    "hybrid": "混合",
+    "empty": "未设置地点",
+    "range": "范围",
+    "km": "公里",
+    "showMap": "显示地图",
+    "hideMap": "隐藏地图",
+    "loadingMap": "正在加载地图…"
+  },
+  "input": {
+    "addImage": "添加图片",
+    "uploadingImage": "正在上传图片"
+  },
+  "consent": {
+    "badge": {
+      "signed": "已验证",
+      "pending": "待处理",
+      "unsigned": "未签名",
+      "unverified": "验证失败"
+    },
+    "status": {
+      "idle": {
+        "label": "正在初始化",
+        "help": "加密身份尚未创建"
+      },
+      "creating": {
+        "label": "正在创建密钥…",
+        "help": "正在生成不可导出的 Ed25519 密钥"
+      },
+      "registering": {
+        "label": "正在注册…",
+        "help": "正在将公钥发布到镜像服务器"
+      },
+      "ready": {
+        "label": "签名已就绪",
+        "help": "您采取的每一个重要操作都会经过加密签名"
+      },
+      "local-only": {
+        "label": "仅限本地",
+        "help": "密钥已在本地存在；服务器尚未确认"
+      },
+      "unsupported": {
+        "label": "不支持",
+        "help": "此浏览器不支持 WebCrypto / IndexedDB"
+      },
+      "error": {
+        "label": "错误",
+        "help": "身份设置失败——详情请查看身份页面"
+      }
+    }
+  },
+  "appearance": {
+    "title": "外观",
+    "settings": "设置",
+    "language": "语言",
+    "look": "风格",
+    "brightness": "亮度",
+    "themePersonal": "个人",
+    "themePersonalDesc": "金色与粉色，柔和的圆角",
+    "themeBusiness": "商务",
+    "themeBusinessDesc": "高对比度，色彩较少",
+    "mode_light": "白天",
+    "mode_dark": "夜间",
+    "mode_system": "跟随设备",
+    "followingSystem": "正在跟随您的设备——当前为{{mode}}"
+  },
+  "a11y": {
+    "title": "无障碍",
+    "skip": "跳到主要内容",
+    "textSize": "文字大小",
+    "contrast": "高对比度",
+    "links": "突出显示链接",
+    "font": "易读字体",
+    "motionOn": "动画：开启",
+    "motionPaused": "动画：已暂停",
+    "motionHidden": "动画：隐藏",
+    "reset": "重置设置"
+  },
+  "offline": {
+    "title": "没有网络连接",
+    "body": "您看到的内容可能已过期。恢复联网后，我们会自动刷新。",
+    "back": "已恢复联网——正在刷新这段时间的变化"
+  }
+}

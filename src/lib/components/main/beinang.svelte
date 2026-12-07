@@ -87,14 +87,14 @@ function add (event){
   <div class="midscreen"
  transition:scale="{{duration: 1300, delay: 200, opacity: 0.5, start: 0.5, easing: quintOut}}">
     <div dir={$isRtl ? 'rtl' : 'ltr'} class="midscreenText-3"><h1>
-{$locale === 'ar' ? 'شكراً' : $locale === 'ru' ? 'Спасибо' : $locale === 'en' ? 'Thank you' : 'תודה'}
+{$locale === 'ar' ? 'شكراً' : $locale === 'ru' ? 'Спасибо' : $locale === 'zh' ? '谢谢' : $locale === 'en' ? 'Thank you' : 'תודה'}
 <br>
 {userName_value}
 <br>
-{$locale === 'ar' ? 'وإلى اللقاء قريباً' : $locale === 'ru' ? 'До скорой встречи' : $locale === 'en' ? 'See you soon' : 'ולהתראות בקרוב'}
+{$locale === 'ar' ? 'وإلى اللقاء قريباً' : $locale === 'ru' ? 'До скорой встречи' : $locale === 'zh' ? '回头见' : $locale === 'en' ? 'See you soon' : 'ולהתראות בקרוב'}
 </h1>
     <button class="text-gold bg-gradient-to-br hover:from-gra hover:via-grb hover:via-gr-c hover:via-grd hover:to-gre from-barbi to-mpink  hover:text-barbi p-2 rounded-full" onclick={()=>goto('/me',)}>
-      {$locale === 'ar' ? 'الانتقال إلى صفحة الملف الشخصي' : $locale === 'ru' ? 'Перейти на страницу профиля' : $locale === 'en' ? 'Go to profile page' : 'לחיצה למעבר לעמוד הפרופיל'}
+      {$locale === 'ar' ? 'الانتقال إلى صفحة الملف الشخصي' : $locale === 'ru' ? 'Перейти на страницу профиля' : $locale === 'zh' ? '前往个人资料页' : $locale === 'en' ? 'Go to profile page' : 'לחיצה למעבר לעמוד הפרופיל'}
     </button>
   </div>
   </div>

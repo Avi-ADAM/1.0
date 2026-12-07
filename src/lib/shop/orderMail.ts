@@ -30,7 +30,7 @@ export type OrderMailKind = 'received' | 'paid' | 'shipped' | 'tracking' | 'canc
 /** The mails that close an order: no delivery section, nothing left to arrange. */
 export const CLOSING_KINDS: readonly OrderMailKind[] = ['cancelled', 'cancelledUnpaid', 'expired'];
 
-export const MAIL_LOCALES = ['he', 'en', 'ar', 'ru', 'es'] as const;
+export const MAIL_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'] as const;
 export type MailLocale = (typeof MAIL_LOCALES)[number];
 
 /**
@@ -394,6 +394,57 @@ const COPY: Record<MailLocale, Copy> = {
     canReply: 'Puedes responder a este correo.',
     automatic: 'Este es un correo automático.',
     sentVia: 'Enviado a través de 1lev1'
+  },
+  zh: {
+    rtl: false,
+    hello: (n) => (n ? `${n}，您好！` : '您好！'),
+    subject: {
+      received: '{shop} — 我们已收到您的订单 {number}',
+      paid: '{shop} — 订单 {number} 已收到付款',
+      shipped: '{shop} — 订单 {number} 已发货',
+      tracking: '{shop} — 订单 {number} 的物流单号',
+      cancelled: '{shop} — 订单 {number} 已取消',
+      cancelledUnpaid: '{shop} — 订单 {number} 已取消',
+      expired: '{shop} — 订单 {number} 已过期'
+    },
+    intro: {
+      received: '我们已收到您的订单。目前尚未扣款——我们会尽快联系您商定付款方式。',
+      paid: '谢谢！我们已收到付款，您的订单正在准备中。',
+      shipped: '您的订单已发货，正在路上。',
+      tracking: '我们已为您的包裹添加物流单号。',
+      cancelled: '您的订单已取消。如果您已经付款，我们会联系您办理退款。',
+      cancelledUnpaid: '您的订单已取消。没有向您收取任何费用。',
+      expired: '由于未能及时商定付款，您的订单已过期。没有向您收取任何费用，您随时可以重新下单。'
+    },
+    delay: '部分商品目前缺货。我们会联系您告知发货时间。',
+    orderNumber: '订单号',
+    items: '您订购的商品',
+    total: '合计',
+    delivery: '配送',
+    pickup: '自取',
+    pickupAt: '自取地点：{name}',
+    pickupWhen: '自取时间',
+    byAppointment: '需提前预约',
+    shipTo: '收货地址',
+    fee: '运费',
+    free: '免费',
+    eta: '预计送达时间',
+    days: (n) => `${n} 天`,
+    daysUnit: '天',
+    digital: '数字商品——无需配送。',
+    arrange: '我们会与您商定交付方式。',
+    arrangeWhatsapp: '通过 WhatsApp 联系',
+    arrangeWhatsappText: '您好，关于订单 {number}',
+    tracking: '包裹追踪',
+    carrier: '承运商',
+    trackingNumber: '物流单号',
+    trackingLink: '追踪页面',
+    contact: '有问题？请联系我们：',
+    website: '网站',
+    whatsapp: 'WhatsApp',
+    canReply: '您可以直接回复这封邮件。',
+    automatic: '这是一封自动发送的邮件。',
+    sentVia: '通过 1lev1 发送'
   }
 };
 

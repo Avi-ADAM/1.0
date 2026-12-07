@@ -15,7 +15,7 @@ import { sendMailSafe } from '$lib/server/mailer.js';
 import { userContact, usernamesFor } from './userDirectory';
 
 const SITE = 'https://www.1lev1.com';
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
 type Kind = 'guardiansChanged' | 'recoveryOpened' | 'recoveryCompleted' | 'nominated' | 'guardianWithdrew';
 
 const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => string }>> = {
@@ -39,6 +39,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     es: {
       subject: 'Te pidieron ser aval para recuperar una cuenta',
       body: (v) => `${v.name} te pidió ser uno de los avales de su cuenta en 1lev1. Si alguna vez pierde todos sus dispositivos, se te pedirá confirmar —por voz o en persona— que su nuevo dispositivo es realmente suyo.\nSolo cuenta cuando aceptes: ${SITE}/me/settings/recovery`
+    },
+    zh: {
+      subject: '有人请您担任账户恢复守护人',
+      body: (v) => `${v.name} 请您担任其 1lev1 账户的守护人之一。如果对方丢失了所有设备，系统会请您通过语音或当面确认新设备确实属于对方。\n只有在您同意后才会生效：${SITE}/me/settings/recovery`
     }
   },
   guardianWithdrew: {
@@ -61,6 +65,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     es: {
       subject: 'Un aval dejó de serlo para tu cuenta',
       body: (v) => `${v.name} ya no es aval de tu cuenta. Comprueba que todavía tienes suficientes avales: ${SITE}/me/settings/recovery`
+    },
+    zh: {
+      subject: '一位守护人已退出您的账户',
+      body: (v) => `${v.name} 不再担任您账户的守护人。请确认您仍有足够的守护人：${SITE}/me/settings/recovery`
     }
   },
   guardiansChanged: {
@@ -83,6 +91,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     es: {
       subject: 'Se firmó una nueva lista de avales para tu cuenta',
       body: (v) => `Un dispositivo de tu cuenta firmó una nueva lista de avales de recuperación. Entrará en vigor el ${v.when}.\nSi no fuiste tú, revoca ese dispositivo antes de esa fecha: ${SITE}/me/devices`
+    },
+    zh: {
+      subject: '您的账户签署了新的守护人名单',
+      body: (v) => `您账户上的一台设备签署了新的恢复守护人名单，将于 ${v.when} 生效。\n如果这不是您本人操作，请在此之前撤销那台设备：${SITE}/me/devices`
     }
   },
   recoveryOpened: {
@@ -105,6 +117,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     es: {
       subject: 'Comenzó la recuperación de tu cuenta en un dispositivo nuevo',
       body: (v) => `Alguien abrió una solicitud para recuperar tu cuenta en un dispositivo nuevo (huella ${v.fingerprint}).\nSi eres tú, no hace falta hacer nada. Si no, abre esta página en un dispositivo que todavía tengas y pulsa «No soy yo»: ${SITE}/me/settings/recovery\nCuando tus avales aprueben, tienes 24 horas para objetar.`
+    },
+    zh: {
+      subject: '您的账户已在一台新设备上开始恢复',
+      body: (v) => `有人提出申请，要在一台新设备上恢复您的账户（指纹 ${v.fingerprint}）。\n如果是您本人，无需任何操作。如果不是，请在您仍持有的设备上打开此页面，并点击"这不是我"：${SITE}/me/settings/recovery\n守护人批准后，您有 24 小时可以提出异议。`
     }
   },
   recoveryCompleted: {
@@ -127,13 +143,17 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     es: {
       subject: 'Se recuperó un dispositivo nuevo en tu cuenta',
       body: (v) => `Un dispositivo nuevo (huella ${v.fingerprint}) se registró en tu cuenta con la aprobación de tus avales. Tus dispositivos anteriores quedaron retirados.\nSi no fuiste tú, contacta a tus avales de inmediato.`
+    },
+    zh: {
+      subject: '您的账户恢复了一台新设备',
+      body: (v) => `经守护人批准，一台新设备（指纹 ${v.fingerprint}）已注册到您的账户，旧设备均已停用。\n如果这不是您本人操作，请立即联系您的守护人。`
     }
   }
 };
 
 type Vars = { when?: string; fingerprint?: string; name?: string };
 
-const LOCALE: Record<Lang, string> = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', es: 'es-ES' };
+const LOCALE: Record<Lang, string> = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', es: 'es-ES', zh: 'zh-CN' };
 
 export async function notifyRecovery(
   userId: string,
@@ -143,7 +163,7 @@ export async function notifyRecovery(
   try {
     const who = await userContact(userId);
     if (!who) return;
-    const lang = (['he', 'en', 'ar', 'ru', 'es'].includes(who.lang) ? who.lang : 'he') as Lang;
+    const lang = (['he', 'en', 'ar', 'ru', 'es', 'zh'].includes(who.lang) ? who.lang : 'he') as Lang;
     const when = vars.at
       ? new Date(vars.at).toLocaleString(LOCALE[lang], { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Jerusalem' })
       : '';

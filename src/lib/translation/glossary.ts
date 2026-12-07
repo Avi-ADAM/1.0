@@ -51,7 +51,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'rikma (partnership)',
             ar: 'ركمة (شراكة)',
             ru: 'рикма (партнёрство)',
-            es: 'rikma (asociación)'
+            es: 'rikma (asociación)',
+            zh: '里克玛（合伙）'
         },
         note: 'Never "tissue". A rikma is the partnership itself, not the project it runs.'
     },
@@ -63,7 +64,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'moach (project hub)',
             ar: 'موَح (مركز المشروع)',
             ru: 'моах (центр проекта)',
-            es: 'moach (centro del proyecto)'
+            es: 'moach (centro del proyecto)',
+            zh: '莫阿赫（项目中心）'
         },
         note: 'Never "brain". The moach is a rikma’s working page.'
     },
@@ -75,7 +77,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'lev (heart / feed)',
             ar: 'ليف (القلب / التدفق)',
             ru: 'лев (сердце / лента)',
-            es: 'lev (corazón / muro)'
+            es: 'lev (corazón / muro)',
+            zh: '莱夫（心 / 动态）'
         },
         note: 'Never "heart" alone — it is the personal feed, a named surface.'
     },
@@ -87,7 +90,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'haluka (profit split)',
             ar: 'حلوكة (تقسيم الأرباح)',
             ru: 'халука (распределение прибыли)',
-            es: 'haluka (reparto de beneficios)'
+            es: 'haluka (reparto de beneficios)',
+            zh: '哈卢卡（利润分配）'
         },
         note: 'Never "division" or "distribution" — it is a specific payout record.'
     },
@@ -99,7 +103,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'resource',
             ar: 'مورد',
             ru: 'ресурс',
-            es: 'recurso'
+            es: 'recurso',
+            zh: '资源'
         },
         note: 'This one *is* an ordinary word; it is here so it stays consistent.'
     },
@@ -111,7 +116,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'mission',
             ar: 'مهمة',
             ru: 'задача',
-            es: 'misión'
+            es: 'misión',
+            zh: '任务'
         }
     },
     {
@@ -122,7 +128,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             en: 'sheirut (service)',
             ar: 'شيروت (خدمة)',
             ru: 'шейрут (услуга)',
-            es: 'sheirut (servicio)'
+            es: 'sheirut (servicio)',
+            zh: '谢鲁特（服务）'
         },
         note: 'A sheirut is a booked service delivery, not the generic word.'
     },
@@ -130,7 +137,7 @@ export const GLOSSARY: GlossaryTerm[] = [
         he: '1lev1',
         aliases: ['1💗1', '1lev1.com'],
         invariant: true,
-        render: { he: '1lev1', en: '1lev1', ar: '1lev1', ru: '1lev1', es: '1lev1' },
+        render: { he: '1lev1', en: '1lev1', ar: '1lev1', ru: '1lev1', es: '1lev1', zh: '1lev1' },
         note: 'The platform name. Never translated, never transliterated.'
     }
 ];

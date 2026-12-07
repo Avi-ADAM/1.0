@@ -1,0 +1,33 @@
+{
+  "withWhomMoney": "款项在谁那里",
+  "saleError": "处理销售时出错",
+  "changeSaleDate": "更改销售日期",
+  "howManyUnits": "多少件？",
+  "howManyPerUnit": "每件多少？",
+  "perMonth": "每月",
+  "perYear": "每年",
+  "noStartDate": "无开始日期",
+  "noEndDate": "无结束日期，持续销售直到取消可以留空",
+  "noUserSelected": "未选择用户",
+  "startDate": "开始日期",
+  "endDate": "结束日期",
+  "addSale": "添加销售",
+  "total": "合计",
+  "noteOptional": "备注（可选）",
+  "notePlaceholder": "为这笔销售添加备注...",
+  "claimSent": "报告已发送——等待 {{holderName}} 的同意。如果没有回复，将在里克玛的回应期限过后自动批准。",
+  "shopSkin": {
+    "more": "多一件",
+    "less": "少一件",
+    "me": "我",
+    "holderSelf": "款项在您这里——这笔销售会立即被记录为已核实，并计入分配。",
+    "holderOther": "这是关于 {{name}} 的款项的一项主张，因此会发起一项同意请求。对方可以批准、商量，或提出另一个金额。如果在里克玛的回应期限内没有回复，这笔销售会以沉默方式获得批准——在此之前它不计入分配。",
+    "today": "今天",
+    "customer": "客户（可选）",
+    "customerPaid": "客户（可选 · 已付款）",
+    "customerLabel": "准确的 1lev1 用户名或电子邮箱",
+    "customerPh": "用户名或电子邮箱",
+    "customerHintRecurring": "长期订单会开启一张月度报告卡；指定的客户也会每月确认自己的转账。",
+    "customerHintPaid": "这笔销售会被记录为已付款——这次购买会出现在客户的交易页面上，无需确认。"
+  }
+}

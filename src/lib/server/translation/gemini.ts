@@ -98,7 +98,8 @@ const LANG_NAMES: Record<Locale, string> = {
     en: 'English',
     ar: 'Arabic',
     ru: 'Russian',
-    es: 'Spanish'
+    es: 'Spanish',
+    zh: 'Simplified Chinese'
 };
 
 /**
@@ -141,7 +142,7 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
         '',
         'Rules:',
         '- Return every requested language for every item.',
-        '- Detect each item\'s source language and report it in "detected" as one of: he, en, ar, ru, es.',
+        '- Detect each item\'s source language and report it in "detected" as one of: he, en, ar, ru, es, zh.',
         '- When an item is already in a target language, repeat it unchanged for that language.',
         '- Translate only. Do not explain, apologise, comment, or offer alternatives.',
         '- Plain text only. No HTML, no markdown, no quotes around the result.',

@@ -44,13 +44,13 @@ import { runBackfill } from '$lib/server/translation/backfill.js';
 import { loadBackfillState, saveBackfillState } from '$lib/server/translation/backfillStore.js';
 import { BACKFILL_SOURCES, activeSources } from '$lib/server/translation/backfillSources.js';
 import { compactDemand, demandByLocale, readDemand, serverDemandLog } from '$lib/server/translation/demand.js';
+import { CACHE_LOCALES } from '$lib/translation/storable.js';
 
 /** Optional, and enforced only when present — same guard as /api/cron/maagad. */
 const CRON_SECRET = env.CRON_SECRET || '';
 
-const LOCALES = /** @type {import('$lib/translation/types.js').Locale[]} */ ([
-  'he', 'en', 'ar', 'ru', 'es'
-]);
+// Only what the cache can hold ($lib/translation/storable).
+const LOCALES = /** @type {import('$lib/translation/types.js').Locale[]} */ ([...CACHE_LOCALES]);
 
 /** @param {string | null} raw */
 function list(raw) {

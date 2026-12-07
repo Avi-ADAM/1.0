@@ -19,7 +19,16 @@ import { hasMixedScript } from './mixedScript.js';
 import { isRealTranslation } from './hits.js';
 import type { Locale, TranslationHit } from './types.js';
 
-export type NameScript = Exclude<Script, 'unknown'>;
+/** A script a string can be written in. */
+export type WrittenScript = Exclude<Script, 'unknown'>;
+
+/**
+ * A script a member can store their own spelling for. Han (zh) is not one yet:
+ * the 1.0b user schema has these four fields only. A Chinese reader sees a
+ * `username` already in Han as typed, else the engine's transliteration, else
+ * `username` — the same path as a member who wrote no own spelling.
+ */
+export type NameScript = Exclude<WrittenScript, 'han'>;
 
 /** Profile field per script. Mirrors the 1.0b user schema. */
 export const NAME_FIELD: Record<NameScript, 'nameLatin' | 'nameArabic' | 'nameCyrillic' | 'nameHebrew'> = {
@@ -85,7 +94,7 @@ export function nameFieldsOf(u: unknown): Partial<Pick<NamedUser, NameField>> {
 }
 
 /** The script a string is written in, or `null` when no script holds it clearly. */
-export function nameScriptOf(s: string | null | undefined, threshold = 0.7): NameScript | null {
+export function nameScriptOf(s: string | null | undefined, threshold = 0.7): WrittenScript | null {
     const { script, share, letters } = detectScript(typeof s === 'string' ? s : '');
     if (letters === 0 || script === 'unknown' || share < threshold) return null;
     return script;
@@ -105,9 +114,10 @@ export function displayName(
     opts: { hit?: TranslationHit | null; allowEngine?: boolean } = {}
 ): ResolvedName {
     const username = (user?.username ?? '').trim();
-    const script = SCRIPT_OF[locale] as NameScript;
+    const script = SCRIPT_OF[locale] as WrittenScript;
 
-    const own = (user?.[NAME_FIELD[script]] ?? '').trim();
+    const field = script in NAME_FIELD ? NAME_FIELD[script as NameScript] : null;
+    const own = field ? (user?.[field] ?? '').trim() : '';
     if (own) return { text: own, source: 'own' };
 
     if (username && nameScriptOf(username) === script) return { text: username, source: 'native' };
@@ -119,7 +129,7 @@ export function displayName(
     return { text: username, source: 'raw' };
 }
 
-const LOCALES = new Set<string>(['he', 'en', 'ar', 'ru', 'es']);
+const LOCALES = new Set<string>(['he', 'en', 'ar', 'ru', 'es', 'zh']);
 
 /**
  * The plain string a reader in `readerLocale` should see, for any user shape.

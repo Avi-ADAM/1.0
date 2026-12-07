@@ -11,8 +11,8 @@ import { buildIcs, googleCalendarUrl } from '$lib/events/ics';
 import type { EventView, SessionView } from '$lib/events/model';
 import { sendMailSafe } from '$lib/server/mailer.js';
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es';
-const LANGS: Lang[] = ['he', 'en', 'ar', 'ru', 'es'];
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
+const LANGS: Lang[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 const RTL = new Set<Lang>(['he', 'ar']);
 
 const COPY: Record<Lang, Record<string, string>> = {
@@ -80,6 +80,19 @@ const COPY: Record<Lang, Record<string, string>> = {
     calendar: 'Añadir a Google Calendar',
     icsNote: 'También adjuntamos un archivo de calendario para cualquier otra aplicación.',
     footer: 'Recibiste este correo porque te registraste a través de 1lev1. Para cancelar, usa tu página de registro.'
+  },
+  zh: {
+    subject: '报名成功：{{title}}',
+    subjectWait: '您已进入候补名单：{{title}}',
+    hello: '{{name}}，您好：',
+    registered: '已为您保留席位。',
+    waitlist: '该场次目前已满，您已进入候补名单。如有空位，我们会写信通知您。',
+    when: '时间',
+    howJoin: '入场链接会在开始前 15 分钟出现在您的报名页面上。',
+    myPage: '我的报名',
+    calendar: '添加到 Google 日历',
+    icsNote: '附件中还有一个适用于其他日历应用的文件。',
+    footer: '您收到这封邮件，是因为您通过 1lev1 报名了活动。如需取消，请前往您的报名页面。'
   }
 };
 

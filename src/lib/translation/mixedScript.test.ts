@@ -22,6 +22,7 @@ describe('scriptOf', () => {
         expect(scriptOf(CYRILLIC_GE)).toBe('Cyrillic');
         expect(scriptOf('a')).toBe('Latin');
         expect(scriptOf('α')).toBe('Greek');
+        expect(scriptOf('里')).toBe('Han');
     });
 
     it('has no opinion about digits, punctuation or spaces', () => {
@@ -126,5 +127,20 @@ describe('hasMixedScript', () => {
     it('is the boolean the runtime validator asks for', () => {
         expect(hasMixedScript(`מפ${CYRILLIC_GE}ש`)).toBe(true);
         expect(hasMixedScript('פיתוח אתר')).toBe(false);
+    });
+});
+
+describe('corruptedWords — Chinese', () => {
+    it('lets Latin sit against Han with no space, as Chinese writes it', () => {
+        expect(corruptedWords('通过WhatsApp联系')).toEqual([]);
+        expect(corruptedWords('补充维生素C')).toEqual([]);
+        expect(corruptedWords('一件T恤')).toEqual([]);
+    });
+
+    it('still flags another alphabet inside a Han run', () => {
+        const corrupted = '\u91cc\u514b' + CYRILLIC_GE; // 里 克 [Cyrillic г]
+        expect(corruptedWords(corrupted)).toEqual([
+            expect.objectContaining({ kind: 'script clash' })
+        ]);
     });
 });

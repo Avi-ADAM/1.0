@@ -1,0 +1,92 @@
+{
+  "title": "我们从每个地方接受了多少份协议",
+  "guide": {
+    "header": "显示用户指南",
+    "text": "您想查看用户指南吗？",
+    "yes": "是",
+    "no": "否"
+  },
+  "identity": {
+    "title": "您的加密身份",
+    "explainer": "本网站会为您生成一个只存在于您浏览器中的数字签名密钥。服务器从不保存副本。设置完成后，您采取的每一个重要操作（投票、批准、加入）都由您签名——连我们也无法伪造。",
+    "status": "状态",
+    "fingerprint": "指纹",
+    "fullKey": "显示完整密钥",
+    "hideKey": "隐藏",
+    "algo": "算法",
+    "createdAt": "创建时间",
+    "signedEvents": "您签名的事件",
+    "retry": "重试",
+    "backToMe": "返回个人资料",
+    "nothing": "- 无数据 -"
+  },
+  "income": {
+    "title": "我在这里赚到了什么",
+    "sub": "通过您的里克玛到达您手中的一切——按月显示。",
+    "backToMe": "返回我的个人资料",
+    "loadFailed": "我们暂时无法加载您的收入数据。请稍后刷新试试。",
+    "emptyTitle": "还没有收到钱——这很正常。",
+    "emptyBody": "第一个里克玛几乎从不在第一个月就有收入，这正是这条路与工资的区别。一旦有分配得到确认，它就会显示在这里。",
+    "emptyCtaLev": "前往我的心页",
+    "emptyCtaMissions": "开放任务",
+    "noCurrency": "无货币",
+    "chartTitle": "您每月的收入",
+    "chartSub": "从 {{from}} 到 {{to}}。每种颜色代表一个不同的里克玛。",
+    "chartAria": "按里克玛划分的每月收入图表。合计：",
+    "concurrent": "曾有一个月，有 {{count}} 个里克玛同时给您付款。",
+    "afterWork": "您的收入中有 {{percent}}% 是在您最后一次在该里克玛工作的一个多月之后到账的。",
+    "afterWorkNote": "这是您不工作时仍在持续到账的部分——是您已经建立的成果。",
+    "pending": "{{amount}}，共 {{count}} 笔转账，已报告但尚未确认。它们不计入上面的数字。",
+    "hours": "此外，您在这里记录了 {{hours}} 小时的工作。",
+    "method": "只计入已确认的分配。分配中平台的份额不计入，不同的货币也从不换算或相加。",
+    "tile": {
+      "total": "累计收到",
+      "rikmas": "付过款的里克玛",
+      "span": "自首次付款以来的月数",
+      "best": "最好的月份"
+    }
+  },
+  "concierge": {
+    "title": "我的礼宾服务",
+    "open": "我的所有申请",
+    "drafts": "草稿",
+    "draftsTip": "等待完成的草稿：{{count}}",
+    "ordered": "订购中",
+    "orderedTip": "正在组合的已发送申请：{{count}}",
+    "updates": "更新",
+    "updatesTip": "等待您回复的报价：{{count}}",
+    "newWish": "新申请",
+    "customerHint": "您所有的订单、草稿和报价——集中在一处"
+  },
+  "orbit": {
+    "settings": "设置",
+    "photo": "照片",
+    "empty": "暂时为空——点按铅笔即可添加",
+    "emptyRikmas": "还没有里克玛。创建一个或加入一个",
+    "unavailable": "暂时不可用",
+    "missions": "我的任务",
+    "done": "已完成 {{count}} 项",
+    "missionsTour": "您的任务：您提供的和您正在做的。加号可以提供新的任务",
+    "acts": "我的待办",
+    "actsOpen": "所有待办",
+    "actsTour": "您任务中的未完成待办——点按查看完整列表",
+    "products": "我的产品",
+    "productsTour": "您的里克玛在售的产品。加号可以创建新产品",
+    "conciergeEmpty": "需要什么？写一份申请，我们会找到能做的人",
+    "conciergeTour": "您的礼宾服务：等待您处理的草稿、订单和提议",
+    "available": "可供提供",
+    "inProgress": "进行中——在其里克玛中打开",
+    "offered": "您发布的一项提供",
+    "emptyMissions": "还没有任务。您可以提供您会做的事",
+    "emptyActs": "没有未完成的待办",
+    "emptyProducts": "您的里克玛还没有在售产品",
+    "toTimers": "计时器——开始一项任务",
+    "timersTitle": "开始计时",
+    "allTimers": "所有计时器"
+  },
+  "page": {
+    "stale": "没有连接——显示已保存的数据",
+    "connectionProblem": "似乎有连接问题，请重试",
+    "deleteResourceConfirm": "资源“{{name}}”将被删除。是否继续？"
+  }
+}
