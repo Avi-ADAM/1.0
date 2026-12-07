@@ -240,6 +240,20 @@ const strapi = {
         Object.assign(p, { quant: vars.quant, unlimited: vars.unlimited });
         return { data: { updateMatanot: { data: { id: vars.id, attributes: { quant: p.quant, unlimited: p.unlimited } } } } };
       }
+      // S3 — the rikma's members, for a holder named by the storefront.
+      case 'saleClaimProjectInfo':
+        return { data: { project: { data: { id: '57', attributes: { projectName: 'האוהל', currencyCode: 'ILS', restime: 'feh', user_1s: idsOf([{ id: '9' }, { id: '12' }]) } } } } };
+      case 'createSaleClaimDecision': {
+        const id = String(800 + db.calls.filter((c) => c === 'createSaleClaimDecision').length);
+        return { data: { createDecision: { data: { id } } } };
+      }
+      case 'updateSaleHolderLink': {
+        const s = db.sales.find((x) => x.id === String(vars.id))!;
+        s.decision = vars.decision;
+        return { data: { updateSale: { data: { id: s.id } } } };
+      }
+      case '32createTimeGrama':
+        return { data: { createTimegrama: { data: { id: '1' } } } };
       case 'saleByExternalId': {
         const s = db.sales.find((x) => x.externalId === vars.externalId);
         return { data: { sales: idsOf(s ? [{ id: s.id, attributes: { holderStatus: s.holderStatus } }] : []) } };
@@ -945,5 +959,68 @@ describe('a delivery fee recorded as a product line', () => {
     expect((await run(o)).duplicated).toBe(true);
     await act(confirmOrderPaymentConfig, { orderRef: '57:arr_f', method: 'cash' });
     expect(db.sales.map((s) => [s.matanot, s.in])).toEqual([['1901', 40], [FEE_PRODUCT, 30]]);
+  });
+});
+
+describe('external subscriptions (PLAN_EXTERNAL_SUBSCRIPTIONS S3–S5)', () => {
+  const digital = (over: Record<string, any> = {}) =>
+    order({
+      externalId: 'sub_1',
+      delivery: { preference: 'digital' },
+      lines: [{ productId: '1901', quantity: 1, unitPrice: 40 }],
+      ...over
+    });
+
+  it('S5: a digital order the storefront handed over is born fulfilled — sale and notice as usual', async () => {
+    const r = await run(digital({ delivered: true }));
+    expect(r.status).toBe('fulfilled');
+    expect(db.orders[0].data).toMatchObject({ status: 'fulfilled', holder: '9' });
+    expect(db.orders[0].data.fulfilledAt).toBe(db.orders[0].data.paidAt);
+    expect(db.sales.map((s) => [s.in, s.holderStatus])).toEqual([[40, 'self']]);
+    expect(notices).toHaveLength(1);
+    expect((await run(digital({ delivered: true }))).duplicated).toBe(true);
+  });
+
+  it('S4: a grant records the order and its lines — no sale, no stock, no notice', async () => {
+    const r = await run(digital({ grant: true, lines: [{ productId: '1901', quantity: 1, unitPrice: 0 }] }));
+    expect(r).toMatchObject({ status: 'paid', grant: true, total: 0, belowCatalog: null });
+    expect(db.orders[0].data).toMatchObject({ status: 'paid', holder: '9', total: 0 });
+    expect(db.lines).toHaveLength(1);
+    expect(db.sales).toHaveLength(0);
+    expect(db.products.get('1901')!.quant).toBe(5);
+    expect(notices).toHaveLength(0);
+    expect(promo.pricePaidOrderFor).not.toHaveBeenCalled();
+    const again = await run(digital({ grant: true, lines: [{ productId: '1901', quantity: 1, unitPrice: 0 }] }));
+    expect(again.duplicated).toBe(true);
+    expect(db.orders).toHaveLength(1);
+  });
+
+  it('S3: another member as holder — each sale is a claim on their money, open until they confirm', async () => {
+    const r = await run(digital({ holderUserId: '12' }));
+    expect(r.holderStatus).toBe('open');
+    expect(db.orders[0].data.holder).toBe('12');
+    expect(db.sales.map((s) => [s.holder, s.holderStatus])).toEqual([['12', 'open']]);
+    expect(db.sales[0].decision).toBeTruthy();
+    expect(db.calls).toContain('32createTimeGrama');
+    expect(notices.some((n) => n.templates.body.he.includes('נספר כשהוא מאשר'))).toBe(true);
+  });
+
+  it('S3: the key owner named as holder is the ordinary self-report', async () => {
+    const r = await run(digital({ holderUserId: '9' }));
+    expect(r.holderStatus).toBe('self');
+    expect(db.sales[0].holderStatus).toBe('self');
+    expect(db.calls).not.toContain('saleClaimProjectInfo');
+  });
+
+  it('S3: a holder outside the rikma is refused before anything is written', async () => {
+    await expect(run(digital({ holderUserId: '404' }))).rejects.toMatchObject({ code: 'HOLDER_NOT_MEMBER' });
+    expect(db.orders).toHaveLength(0);
+    expect(db.sales).toHaveLength(0);
+  });
+
+  it('S3: the same charge reported with another holder is not a retry', async () => {
+    await run(digital({ holderUserId: '12' }));
+    await expect(run(digital())).rejects.toMatchObject({ code: 'EXTERNAL_ID_CONFLICT' });
+    expect(db.orders).toHaveLength(1);
   });
 });

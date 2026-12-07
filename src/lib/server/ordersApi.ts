@@ -90,6 +90,24 @@ export interface OrderPayload {
    * subscription service finds every payment of one of its users.
    */
   customerRef?: string | null;
+  /**
+   * The storefront already handed it over (PLAN_EXTERNAL_SUBSCRIPTIONS S5) —
+   * a digital order that is born `fulfilled`, so it never waits in the
+   * "to hand over" queue. Only with `payment: 'paid'` and a digital delivery.
+   */
+  delivered?: boolean;
+  /**
+   * Given, not sold (S4): every line at 0, and the order records the history
+   * with **no sale** — a sale of 0 still moves the income window the equity
+   * estimate reads. Digital only (no stock moves), paid, never with a holder.
+   */
+  grant?: boolean;
+  /**
+   * Whose till took the money, when it is not the key's owner (S3). Another
+   * member's id makes every sale a claim about their money — a bilateral
+   * `saleClaim` that counts only once they confirm it or silence does.
+   */
+  holderUserId?: string | null;
   paymentRef: string | null;
   paymentMethod: string | null;
   /** The total the provider charged, when the caller sends it. */
@@ -373,6 +391,43 @@ export function validateOrderPayload(
     problems.push({ field: 'expiresInHours', message: 'applies only when payment is "arranged"' });
   }
 
+  // S5 — handed over by the storefront itself.
+  const delivered = flagOf(body.delivered, 'delivered', problems);
+  if (delivered) {
+    if (payment !== 'paid') problems.push({ field: 'delivered', message: 'applies only to a paid order' });
+    if (preference !== 'digital') {
+      problems.push({ field: 'delivered', message: 'applies only when delivery.preference is "digital" — a parcel or a pickup is marked by the rikma' });
+    }
+  }
+
+  // S4 — given, not sold.
+  const grant = flagOf(body.grant, 'grant', problems);
+  if (grant) {
+    if (payment !== 'paid') problems.push({ field: 'grant', message: 'applies only to a paid order — nothing is waiting for money' });
+    if (preference !== 'digital') {
+      problems.push({ field: 'grant', message: 'applies only when delivery.preference is "digital" — a grant moves no stock' });
+    }
+    lines.forEach((l, line) => {
+      if (l.unitPrice !== 0) problems.push({ field: 'unitPrice', line, message: 'must be 0 in a grant' });
+    });
+    if (amount !== null && amount !== 0) problems.push({ field: 'amount', message: 'must be 0 or absent in a grant' });
+  }
+
+  // S3 — whose till took the money.
+  let holderUserId: string | null = null;
+  if (body.holderUserId != null && body.holderUserId !== '') {
+    const id = idOf(body.holderUserId);
+    if (!/^\d{1,12}$/.test(id)) {
+      problems.push({ field: 'holderUserId', message: "must be a member's user id — never an email" });
+    } else {
+      holderUserId = id;
+    }
+    if (payment === 'arranged') {
+      problems.push({ field: 'holderUserId', message: 'must be absent when payment is "arranged" — the member who gets the money records it' });
+    }
+    if (grant) problems.push({ field: 'holderUserId', message: 'must be absent in a grant — no money moved' });
+  }
+
   if (problems.length) {
     return { ok: false, message: problems.map(describeProblem).join('; '), problems };
   }
@@ -385,6 +440,9 @@ export function validateOrderPayload(
       expiresInHours,
       displayNumber,
       customerRef,
+      ...(delivered ? { delivered } : {}),
+      ...(grant ? { grant } : {}),
+      ...(holderUserId ? { holderUserId } : {}),
       paymentRef: text(body.paymentRef, MAX_SHORT),
       paymentMethod: text(body.paymentMethod, 40),
       amount,
@@ -413,6 +471,16 @@ export function customerRefOf(v: unknown): string | null {
   const s = String(v).trim();
   if (!s || s.length > MAX_CUSTOMER_REF || !CUSTOMER_REF_RE.test(s)) return null;
   return s;
+}
+
+/** An optional boolean field: absent = false, anything but a boolean is a problem. */
+function flagOf(v: unknown, field: string, problems: FieldProblem[]): boolean {
+  if (v == null) return false;
+  if (typeof v !== 'boolean') {
+    problems.push({ field, message: 'must be true or false' });
+    return false;
+  }
+  return v;
 }
 
 function describeProblem(p: FieldProblem): string {

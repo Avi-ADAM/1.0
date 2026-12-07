@@ -11,6 +11,10 @@
 #   `customerRef` על הזמנה + GET /r/{rikma}/orders?customerRef&updatedSince
 #   (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2, 2026-12-06; 503 CUSTOMER_REF_NOT_READY
 #   עד שהעמודה נפרסת ב-1.0b).
+#   `delivered`, `grant`, `holderUserId` על POST /orders (S3–S5, 2026-12-06).
+#   `customerRef` על מכירה: ב-POST /sales, GET /r/{rikma}/sales?customerRef|untagged,
+#   PATCH /r/{rikma}/sales/{saleId} לתיוג מכירות קיימות (S6, 2026-12-06; 503
+#   CUSTOMER_REF_NOT_READY עד שהעמודה נפרסת ב-1.0b).
 # **טרם ממומש:** /changes (Phase 2), /discover/products (Phase 3).
 # **Webhooks של הזמנות** (על `api-key.callback_url`, חתומים כמו של מטלות):
 #   order.paid · order.oversold · order.statusChanged · variant.stockChanged.
@@ -679,6 +683,101 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { description: המוצר אינו של הרקמה שבנתיב }
         '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — נשלח customerRef והעמודה עוד לא נפרסה' }
+    get:
+      tags: [sales]
+      summary: רשימת מכירות — לפי לקוח, לא מתויגות, או לפי שינוי (scope orders:read או sales:report)
+      description: |-
+        מכירות הרקמה, מהשינוי הישן לחדש (`updatedAt`, ואז `id`). כולל מכירות שדווחו
+        ידנית במוח — שאינן הזמנות ולכן לא מופיעות ב-`GET /orders`. בלי הכנסות
+        הפלטפורמה (site-share, stake) ובלי ההערה הפנימית של המכירה.
+
+        - **כל המכירות של לקוח אחד:** `?customerRef=u_42`.
+        - **מה שעוד לא שויך:** `?untagged=true` — ואז `PATCH /sales/{saleId}` לכל אחת.
+        - **סנכרון:** `?updatedSince=<iso>` ואז `cursor` עד ש-`nextCursor` הוא null.
+
+        **מהשרת בלבד** (בקשה עם `Origin` נדחית).
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: customerRef
+          in: query
+          schema: { type: string, maxLength: 64 }
+        - name: untagged
+          in: query
+          schema: { type: boolean, default: false }
+          description: רק מכירות בלי customerRef. לא יחד עם customerRef
+        - name: updatedSince
+          in: query
+          schema: { type: string, format: date-time }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+          description: ה-`nextCursor` של העמוד הקודם
+      responses:
+        '200':
+          description: עמוד של מכירות
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, nextCursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Sale' }
+                  nextCursor: { type: [string, 'null'] }
+        '400': { description: 'VALIDATION — כל הבעיות בפרמטרים בבת אחת' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
+
+  /api/v1/r/{rikma}/sales/{saleId}:
+    patch:
+      tags: [sales]
+      summary: תיוג מכירה קיימת בלקוח (scope sales:report או orders:create)
+      description: |-
+        `{ "customerRef": "u_42" }` אומר של מי היה התשלום; `{ "customerRef": null }` מסיר.
+        תיוג מחדש = תיקון, ואותו ערך שוב לא משנה כלום (`changed:false`). רישום בלבד:
+        הסכום, המחזיק, הסכמת המחזיק והחלוקה לא נוגעים — ולכן לא נדרשת הסכמה של אף אחד.
+        המתייג הוא בעל המפתח, באותה פעולה (`setSaleCustomerRef`) שחבר ברקמה מפעיל
+        מטבלת המכירות במוח. מכירה של רקמה אחרת = 404. **מהשרת בלבד.**
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: saleId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerRef]
+              properties:
+                customerRef: { type: [string, 'null'], maxLength: 64, pattern: '^[A-Za-z0-9._:@-]+$' }
+      responses:
+        '200':
+          description: המכירה תויגה (או כבר הייתה מתויגת כך)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  saleId: { type: string }
+                  customerRef: { type: [string, 'null'] }
+                  previous: { type: [string, 'null'] }
+                  changed: { type: boolean }
+        '400': { description: VALIDATION }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: 'NOT_FOUND — אין מכירה כזאת ברקמה' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
 
   /api/v1/r/{rikma}/tasks:
     post:
@@ -1117,6 +1216,14 @@ components:
         finishDate: { type: [string, 'null'], format: date-time, description: מנויים }
         externalId: { type: string, description: מזהה ההזמנה אצל הלקוח — אידמפוטנטיות (retry של סליקה) }
         note: { type: string }
+        customerRef:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:@-]+$'
+          description: |-
+            המזהה שלכם של הלקוח ששילם (S6) — כמו ב-POST /orders. לא אימייל ולא טלפון.
+            retry של אותו `externalId` מתייג את המכירה הקיימת. אם המכירה נרשמה והתיוג
+            לא — ‏502 `CUSTOMER_REF_NOT_SAVED` עם `saleId`; שלחו שוב את אותה בקשה.
     SaleReported:
       type: object
       required: [success]
@@ -1128,6 +1235,30 @@ components:
           type: [string, 'null']
           enum: [self, open, confirmed, null]
           description: '`open` = הדיווח ממתין להסכמת מחזיק הכסף (saleClaim). זו שקיפות, לא שגיאה'
+        customerRef: { type: string, description: 'מוחזר רק כשנשלח' }
+    Sale:
+      type: object
+      description: מכירה כפי ש-GET /sales מחזיר — כסף, מוצר ותקופה; בלי פרטי אדם ובלי ההערה
+      properties:
+        saleId: { type: string }
+        externalId: { type: [string, 'null'] }
+        customerRef: { type: [string, 'null'] }
+        productId: { type: [string, 'null'] }
+        productName: { type: [string, 'null'] }
+        variantId: { type: [string, 'null'] }
+        orderRef: { type: [string, 'null'], description: 'ההזמנה שהמכירה היא שורה בה, אם הגיעה דרך POST /orders' }
+        amount: { type: number, description: במטבע הרקמה }
+        quantity: { type: [number, 'null'] }
+        entryCurrency: { type: [string, 'null'] }
+        saleDate: { type: [string, 'null'], format: date-time }
+        startDate: { type: [string, 'null'], format: date-time }
+        finishDate: { type: [string, 'null'], format: date-time }
+        recurring: { type: boolean }
+        source: { type: string, enum: [api, ui] }
+        holderStatus: { type: [string, 'null'], description: '`open` = ממתין להסכמת המחזיק, עוד לא נספר' }
+        holderUserId: { type: [string, 'null'] }
+        splited: { type: boolean }
+        updatedAt: { type: [string, 'null'], format: date-time }
     TaskDraft:
       type: object
       required: [name]
@@ -1628,6 +1759,29 @@ components:
             ובכל webhook של ההזמנה, ומאפשר `GET /orders?customerRef=`. retry של אותו
             `externalId` עם `customerRef` אחר = ‏409 `EXTERNAL_ID_CONFLICT`. עד שהעמודה
             נפרסת: 503 `CUSTOMER_REF_NOT_READY` (לנסות שוב עם אותו `externalId`).
+        delivered:
+          type: boolean
+          description: |-
+            האתר כבר מסר את ההזמנה (PLAN_EXTERNAL_SUBSCRIPTIONS S5) — למשל מנוי שהופעל.
+            ההזמנה נוצרת בסטטוס `fulfilled` ולא מחכה בתור "למסירה". רק עם
+            `delivery.preference:"digital"` ותשלום `paid` (אחרת 400). המכירה, ההתראה
+            והמייל לקונה — כרגיל; ה-webhook הוא `order.paid`.
+        grant:
+          type: boolean
+          description: |-
+            ניתן, לא נמכר (S4) — מנוי חינם, הארכה, פיצוי. כל `unitPrice` = 0 ו-`amount`
+            0 או חסר; רק `digital`. נרשמות ההזמנה והשורות **בלי Sale** — מכירה של 0
+            הייתה מזיזה את חלון ההכנסה שממנו מוערך שווי הרקמה. בלי מלאי, בלי התראה
+            לרקמה ובלי מייל לקונה. בתשובה `grant:true`, `saleId:null` לכל שורה.
+        holderUserId:
+          type: string
+          pattern: '^\d+$'
+          description: |-
+            אצל מי הכסף, כשזה לא בעל המפתח (S3). id של **חבר ברקמה** בלבד (403
+            `HOLDER_NOT_MEMBER` אחרת; לא אימייל). כל מכירה היא אז טענה על הכסף של
+            אדם אחר: `holderStatus:'open'` + הצבעה בילטרלית `saleClaim`, והיא נספרת
+            רק כשהוא מאשר או ששתיקה מבשילה ב-restime. לא עם `payment:"arranged"` ולא
+            עם `grant`. retry של אותו `externalId` עם מחזיק אחר = 409.
         displayNumber:
           type: string
           maxLength: 40
@@ -1695,6 +1849,11 @@ components:
         displayNumber: { type: [string, 'null'], description: 'מה שנשלח ב-`displayNumber`; null אם לא נשלח' }
         customerRef: { type: [string, 'null'], description: 'מה שנשלח ב-`customerRef`; null אם לא נשלח' }
         status: { $ref: '#/components/schemas/OrderStatus' }
+        holderStatus:
+          type: [string, 'null']
+          enum: [self, open, null]
+          description: '`open` — המחזיק שנשלח ב-`holderUserId` עוד לא אישר (S3); null בהזמנה בתיאום או במתנה'
+        grant: { type: boolean, description: 'הזמנה ב-`grant:true` — בלי מכירות' }
         oversold:
           type: boolean
           description: המלאי לא הספיק. ההזמנה נרשמה בכל זאת, והרקמה קיבלה התראה
@@ -1764,6 +1923,7 @@ components:
                 - RATE_LIMITED
                 - CONSENT_REQUIRED
                 - NOT_HOLDER
+                - HOLDER_NOT_MEMBER
                 - ORDER_CANCELLED
                 - INVALID_TRANSITION
                 - NOT_FOUND

@@ -25,6 +25,7 @@
   } from '$lib/shop/manage';
   import { downloadCsv } from '$lib/shop/download';
   import ShopNotice from '$lib/components/shop/ShopNotice.svelte';
+  import SaleCustomerDialog from '$lib/components/shop/SaleCustomerDialog.svelte';
 
   let { data } = $props();
   const fmtMoney = useFormatMoney();
@@ -34,6 +35,9 @@
 
   let sales = $state<ShopSaleRow[] | null>(null);
   let failed = $state(false);
+  // Sale.customerRef is deployed (PLAN_EXTERNAL_SUBSCRIPTIONS S6): the table
+  // gets a customer column, and each sale can be tagged after the fact.
+  let tagsLive = $state(false);
   $effect(() => {
     const p = data.sales;
     let live = true;
@@ -41,6 +45,7 @@
       if (!live) return;
       sales = r?.sales ?? [];
       failed = !!r?.failed;
+      tagsLive = !!r?.customerRefLive;
     });
     return () => {
       live = false;
@@ -70,7 +75,17 @@
     return s && SOURCES.includes(s) ? s : 'all';
   });
   let query = $state('');
-  let list = $derived(sales ? filterSales(sales, { range, source, query, now: clock.minutes }) : []);
+  let untagged = $state(false);
+  let list = $derived(
+    sales ? filterSales(sales, { range, source, query, now: clock.minutes, untagged: tagsLive && untagged }) : []
+  );
+
+  let tagOpen = $state(false);
+  let tagSale = $state<ShopSaleRow | null>(null);
+  function openTag(s: ShopSaleRow) {
+    tagSale = s;
+    tagOpen = true;
+  }
   let total = $derived(salesTotal(list));
 
   function setParam(key: string, value: string) {
@@ -96,7 +111,8 @@
       $t('shop.sales.col.holder'),
       $t('shop.sales.col.source'),
       ...(soloRikma ? [] : [$t('shop.sales.col.split')]),
-      $t('shop.sales.col.order')
+      $t('shop.sales.col.order'),
+      ...(tagsLive ? [$t('shop.sales.col.customer')] : [])
     ];
     const rows = list.map((s) => [
       s.date ? s.date.slice(0, 10) : '',
@@ -106,7 +122,8 @@
       s.holderName ?? '',
       $t(`shop.sales.source.${s.source}`),
       ...(soloRikma ? [] : [$t(`shop.sales.split.${splitStateOf(s)}`)]),
-      s.orderId ? (orderNumber.get(s.orderId) ?? s.orderId) : ''
+      s.orderId ? (orderNumber.get(s.orderId) ?? s.orderId) : '',
+      ...(tagsLive ? [s.customerRef ?? ''] : [])
     ]);
     const slug = (data.projectBase?.projectName ?? 'rikma').replace(/[^\p{L}\p{N}]+/gu, '-');
     downloadCsv(`${slug}-sales.csv`, toCsv([head, ...rows]));
@@ -140,6 +157,12 @@
           {/each}
         </select>
       </label>
+      {#if tagsLive}
+        <label class="sa-untagged">
+          <input type="checkbox" bind:checked={untagged} />
+          {$t('shop.sales.untagged')}
+        </label>
+      {/if}
       <button type="button" class="sh-btn sh-btn-outline" onclick={exportCsv} disabled={list.length === 0}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="M7 10l5 5 5-5" /><path d="M5 21h14" /></svg>
         {$t('shop.sales.export')}
@@ -165,6 +188,7 @@
             <th scope="col" class="sa-wide">{$t('shop.sales.col.holder')}</th>
             <th scope="col" class="sa-wide">{$t('shop.sales.col.source')}</th>
             {#if !soloRikma}<th scope="col">{$t('shop.sales.col.split')}</th>{/if}
+            {#if tagsLive}<th scope="col">{$t('shop.sales.col.customer')}</th>{/if}
           </tr>
         </thead>
         <tbody>
@@ -183,6 +207,17 @@
               <td class="sa-wide sa-muted">{s.holderName ?? ''}</td>
               <td class="sa-wide sa-muted">{$t(`shop.sales.source.${s.source}`)}</td>
               {#if !soloRikma}<td><span class="sh-chip {SPLIT_CHIP[split]}">{$t(`shop.sales.split.${split}`)}</span></td>{/if}
+              {#if tagsLive}
+                <td>
+                  {#if s.customerRef}
+                    <button type="button" class="sa-ref" onclick={() => openTag(s)} title={$t('shop.sales.tag.edit')}>
+                      <bdi dir="ltr">{s.customerRef}</bdi>
+                    </button>
+                  {:else}
+                    <button type="button" class="sh-btn sh-btn-quiet sa-tag" onclick={() => openTag(s)}>{$t('shop.sales.tag.action')}</button>
+                  {/if}
+                </td>
+              {/if}
             </tr>
           {/each}
         </tbody>
@@ -190,6 +225,8 @@
     </div>
   {/if}
 {/if}
+
+<SaleCustomerDialog bind:open={tagOpen} sale={tagSale} projectId={page.params.projectId ?? ''} />
 
 <style>
   .sr-only {
@@ -252,6 +289,27 @@
   }
   .sa-amount {
     font-weight: 600;
+  }
+  .sa-untagged {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .sa-ref {
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    text-decoration: underline dotted;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+  }
+  .sa-tag {
+    font-size: 13px;
+    padding: 2px 8px;
   }
   .sa-wide {
     display: none;

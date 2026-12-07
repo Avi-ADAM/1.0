@@ -16,7 +16,7 @@
 
 ## מה חסר — לפי סדר
 
-### S1 — `customerRef` על הזמנה (חוסם) — **נבנה 2026-12-06, ממתין לפריסת 1.0b**
+### S1 — `customerRef` על הזמנה (חוסם) — **נבנה ונדחף 2026-12-06** (1.0b release 1.39 + Vercel)
 
 **מה נבנה:** `Order.customerRef` (string, ‏maxLength 64) ב-1.0b. ‏`customerRefOf` ב-`ordersApi.ts`
 (אלפבית של מזהה בלבד: `A-Za-z0-9._:@-`). ‏POST שומר ומחזיר אותו; retry עם customerRef אחר = ‏409
@@ -39,7 +39,7 @@
 - הצגה במסך ההזמנות (`/moach/[pid]/sales/manage/orders`) כ"מזהה לקוח חיצוני", `dir="ltr"`.
 - **זה לא PII:** מזהה אטום של המערכת שלהם. לתעד ב-API שאסור לשים שם אימייל/טלפון.
 
-### S2 — `updatedSince` (בא עם S1) — **נבנה 2026-12-06**
+### S2 — `updatedSince` (בא עם S1) — **נבנה ונדחף 2026-12-06**
 
 `GET /api/v1/r/{rikma}/orders?customerRef&updatedSince&limit&cursor` — ‏cursor מסוג keyset על
 `(updatedAt, id)`, ‏`limit` עד 100. ‏qid ‏`rikmaApiOrdersList`, שהפילטר שלו נבנה רק ב-`orderListFilter`
@@ -47,7 +47,15 @@
 
 אותו endpoint, ממוין לפי `updatedAt`, עם `cursor`. נותן להם גיבוי למקרה שה-webhook נפל.
 
-### S3 — holder של הזמנת API
+### S3 — holder של הזמנת API — **נבנה 2026-12-06** (Vercel בלבד, בלי 1.0b)
+
+**מה נבנה:** `holderUserId` ב-POST. ‏`createPaidOrder` בודק חברות (`saleClaimProjectInfo`) לפני
+כל כתיבה ⇒ ‏403 `HOLDER_NOT_MEMBER`; ‏`Order.holder` = המחזיק; כל שורה עוברת ב-`createSale` עם
+`userId` = המחזיק ⇒ ה-`saleClaim` הקיים (Decision + timegrama + התראה רק למחזיק). retry עם מחזיק
+אחר ⇒ ‏409. בתשובה `holderStatus: 'self' | 'open'`. אסור עם `arranged` / `grant`. **הערה:** הזמנה
+של כמה שורות פותחת `saleClaim` לכל שורה (מנוי = שורה אחת). ‏`cancelOrder` שייך למחזיק — לא לבעל המפתח.
+
+**התכנון המקורי:**
 היום ה-holder הוא **בעל המפתח** (`createPaidOrder`: `holder = context.userId`). זה נכון רוב הזמן
 ("הקופה שלו"). הבקשה: `holderUserId` אופציונלי.
 - holder = בעל המפתח → כמו היום, `holderStatus:'self'`.
@@ -55,17 +63,54 @@
   (`holderStatus:'open'`), לא נספר עד שהוא מאשר או ששתיקה מבשילה. לא מקבלים אימייל — רק id של חבר
   ברקמה (403 אחרת).
 
-### S4 — הזמנה ב-0 / `kind:"grant"`
+### S4 — הזמנה ב-0 / `kind:"grant"` — **נבנה 2026-12-06** (Vercel בלבד)
+
+**מה נמצא:** החלוקה האוטומטית מדלגת על `in = 0` (`eligibleSale` ב-`haluka/autoSplit.ts`), אבל
+הערכת ההכנסה בשווי הרקמה (`computeMissionEquity`, חלון `INCOME_WINDOW_MONTHS`) מתחילה מהמכירה
+המתוארכת הראשונה — כולל מכירה של 0 — ומכירה כזאת מוקדמת מורחת את הממוצע החודשי. לכן `grant`.
+
+**מה נבנה:** `grant: true` — כל `unitPrice` = 0, `amount` 0/חסר, `digital` בלבד, בלי `holderUserId`.
+נכתבות ההזמנה (`paid`, ‏holder = בעל המפתח כדי שיוכל לבטל) והשורות; **בלי Sale, בלי מלאי, בלי מבצעים
+(אחרת "נמכר מתחת לקטלוג"), בלי התראה ובלי מייל "שולם"**. webhook `order.paid` כרגיל. retry = שורות שמורות.
+
+**התכנון המקורי:**
 לבדוק קודם (טסט) מה Sale של 0 עושה בחלוקה. אם מפריע: `grant:true` על ההזמנה → נוצרת הזמנה
 בסטטוס `paid` **בלי** Sale. כך ההיסטוריה של המנוי אצלנו והחלוקה נקייה.
 
-### S5 — דיגיטלי לא בתור
+### S5 — דיגיטלי לא בתור — **נבנה 2026-12-06** (Vercel בלבד)
+
+**ההחלטה:** לא לפי סוג מוצר ולא "כל דיגיטלי" — **האתר אומר שמסר**: `delivered: true` (רק `paid` +
+`digital`). ההזמנה נולדת `fulfilled` עם `fulfilledAt = paidAt`, ולכן לא נספרת ב"ממתין למסירה" ולא
+פותחת מטלות מסירה. דיגיטלי שחבר ברקמה צריך לשלוח (קובץ במייל) נשאר בתור כמו היום. מכירה, התראה,
+webhook `order.paid` ומייל "שולם" לקונה — כרגיל.
+
+**התכנון המקורי:**
 הזמנה `paid` עם `delivery.preference:"digital"` נסגרת כ-`fulfilled` מיד (או לפחות לא נספרת
 ב"ממתין למסירה"). להחליט: לכל דיגיטלי, או רק למוצר עם `kindOf` monthly/yearly.
 
-### S6 — מכירה ידנית עם `customerRef` (אופציונלי)
-מכירות ידניות אינן הזמנות ולא מופיעות ב-Orders API. ההמלצה להם: **כל תשלום מנוי נרשם כהזמנה דרך
-ה-API**, לא ידנית. אם בכל זאת — שדה על `Sale` + ‏`GET /sales?customerRef`; לא לפני שיש צורך.
+### S6 — `customerRef` על מכירה — **נבנה 2026-12-06** (1.0b + Vercel)
+
+**למה בכל זאת:** מכירות מנוי שכבר נרשמו ידנית (ודרך `POST /sales` לפני S6) אינן הזמנות, ולכן אי אפשר
+לדעת של איזה לקוח הן. ההמלצה להמשך לא משתנה — כל תשלום חדש כהזמנה דרך ה-API — אבל את העבר צריך לתייג.
+
+**מה נבנה:**
+- `Sale.customerRef` (string, ‏maxLength 64, לא private) ב-1.0b; אותו אלפבית כמו בהזמנה (`customerRefOf`).
+- פעולה אחת, `setSaleCustomerRef` (כל חבר ברקמה): מתייגת, מתקנת או מסירה (`''`). **רישום בלבד** — סכום,
+  מחזיק, `saleClaim` וחלוקה לא נקראים ולא נכתבים, ולכן אין הסכמה. מכירה של רקמה אחרת = `NOT_FOUND`.
+- **במסך:** עמודת "לקוח" בטבלת המכירות (`/moach/[pid]/sales/manage/sales`), כפתור "תיוג לקוח" בכל שורה
+  (`SaleCustomerDialog`), סינון "רק בלי לקוח", חיפוש לפי המזהה ועמודה ב-CSV.
+- **ב-API:** `POST /sales` מקבל `customerRef` (retry של אותו `externalId` מתייג את הקיימת; נרשמה ולא
+  תויגה ⇒ ‏502 `CUSTOMER_REF_NOT_SAVED` עם `saleId`). ‏`GET /r/{rikma}/sales?customerRef|untagged=true|
+  updatedSince&limit&cursor` (‏`orders:read` או `sales:report`, ‏keyset כמו בהזמנות, בלי site-share/stake
+  ובלי ה-note). ‏`PATCH /r/{rikma}/sales/{saleId}` `{customerRef}` (‏`sales:report` או `orders:create`,
+  דלי קצב נפרד `sales:tag`). שניהם מהשרת בלבד.
+
+**סדר פריסה:** מאחורי probe ‏(`saleCustomerRefSchemaLive`, ‏qid `rikmaApiSalesCustomerRefSchema`). לפני 1.0b:
+אין עמודה במסך; `POST /sales` בלי customerRef כמו היום, עם — ‏503 `CUSTOMER_REF_NOT_READY`; ‏GET/PATCH ‏503.
+אחרי הפריסה: `npm run types:update` (הטיפוסים ב-`src/generated` נכתבו ידנית בינתיים).
+
+**איך מתייגים את העבר:** ידנית מהטבלה, או מהמערכת שלהם: `GET /sales?untagged=true` ← לכל מכירה
+`PATCH /sales/{saleId}`.
 
 ## תשובות בלי קוד
 - **קבלות (6):** אין חיבור ל-Morning/iCount ואין תכנון כרגע. שיפיקו אצלם וישימו את מספר הקבלה
@@ -73,4 +118,8 @@
 - **מוצרים 27/28 כפולים:** אחד מהם עובר ארכוב דרך הצבעה של הרקמה (`proposeObjectArchive`), לא מחיקה.
 
 ## סדר עבודה
-S1+S2 (1.0b + Vercel יחד) → S5 → S4 (קודם טסט) → S3. S6 רק לפי בקשה.
+S1+S2 (1.0b + Vercel יחד) → S5 → S4 (קודם טסט) → S3 → S6 (לפי בקשה, לתיוג מכירות קיימות) — **כולם נבנו**.
+
+**פתוח:** פריסת 1.0b (‏`Sale.customerRef`) + `npm run types:update`; להודיע ל-Page by Click על `delivered`,
+`grant`, `holderUserId` ו-`GET`/`PATCH /sales` (מתועדים ב-`docs/tbd/api/rikma-v1.openapi.yaml`). אחרי שתיוג
+העבר עובד בפרודקשן — להעביר את התוכנית ל-`done/`.

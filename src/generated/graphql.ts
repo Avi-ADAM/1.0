@@ -20463,6 +20463,7 @@ export type Sale = {
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   customer?: Maybe<UsersPermissionsUserEntityResponse>;
   customerAmount?: Maybe<Scalars['Float']['output']>;
+  customerRef?: Maybe<Scalars['String']['output']>;
   customerReportedAt?: Maybe<Scalars['DateTime']['output']>;
   cycleEnd?: Maybe<Scalars['DateTime']['output']>;
   cycleStart?: Maybe<Scalars['DateTime']['output']>;
@@ -20558,6 +20559,7 @@ export type SaleFiltersInput = {
   createdAt?: InputMaybe<DateTimeFilterInput>;
   customer?: InputMaybe<UsersPermissionsUserFiltersInput>;
   customerAmount?: InputMaybe<FloatFilterInput>;
+  customerRef?: InputMaybe<StringFilterInput>;
   customerReportedAt?: InputMaybe<DateTimeFilterInput>;
   cycleEnd?: InputMaybe<DateTimeFilterInput>;
   cycleStart?: InputMaybe<DateTimeFilterInput>;
@@ -20607,6 +20609,7 @@ export type SaleInput = {
   confirmedBy?: InputMaybe<Enum_Sale_Confirmedby>;
   customer?: InputMaybe<Scalars['ID']['input']>;
   customerAmount?: InputMaybe<Scalars['Float']['input']>;
+  customerRef?: InputMaybe<Scalars['String']['input']>;
   customerReportedAt?: InputMaybe<Scalars['DateTime']['input']>;
   cycleEnd?: InputMaybe<Scalars['DateTime']['input']>;
   cycleStart?: InputMaybe<Scalars['DateTime']['input']>;

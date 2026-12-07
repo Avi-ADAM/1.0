@@ -18700,6 +18700,55 @@ ${PROMO_DECISION_FIELDS}
     }
   }`,
 
+  // ── Sale.customerRef (PLAN_EXTERNAL_SUBSCRIPTIONS S6) ─────────────────────
+  // Is the column deployed? The probe answering at all is the verdict (catalog.ts).
+  'rikmaApiSalesCustomerRefSchema': `query RikmaApiSalesCustomerRefSchema {
+    sales(pagination: { limit: 1 }) { data { id attributes { customerRef } } }
+  }`,
+
+  // A page of the rikma's sales, oldest change first — `GET /sales`. `$f` is
+  // built only by `saleListFilter`, whose first clause is always the rikma.
+  'rikmaApiSalesList': `query RikmaApiSalesList($f: SaleFiltersInput!, $limit: Int!) {
+    sales(
+      filters: $f
+      sort: ["updatedAt:asc", "id:asc"]
+      pagination: { start: 0, limit: $limit }
+    ) {
+      data { id attributes {
+        externalId customerRef in unit date startDate finishDate createdAt updatedAt
+        source holderStatus splited recurring entryCurrency
+        matanot { data { id attributes { name } } }
+        product_variant { data { id } }
+        order { data { id attributes { ref } } }
+        users_permissions_user { data { id } }
+      } }
+    }
+  }`,
+
+  // One sale's rikma and tag, for `setSaleCustomerRef` — the fence is the
+  // action's: a sale of another rikma is NOT_FOUND, never re-tagged.
+  'saleCustomerRefById': `query SaleCustomerRefById($id: ID!) {
+    sale(id: $id) { data { id attributes {
+      customerRef
+      project { data { id } }
+    } } }
+  }`,
+
+  'saleSetCustomerRef': `mutation SaleSetCustomerRef($id: ID!, $customerRef: String) {
+    updateSale(id: $id, data: { customerRef: $customerRef }) {
+      data { id attributes { customerRef updatedAt } }
+    }
+  }`,
+
+  // The tag per sale for the moach sales table — its own query, so
+  // `moachShopSales` keeps working before the column deploys.
+  'moachShopSalesCustomerRef': `query MoachShopSalesCustomerRef($pid: ID!) {
+    sales(
+      filters: { and: [ { project: { id: { eq: $pid } } }, { customerRef: { notNull: true } } ] }
+      pagination: { limit: 1000 }
+    ) { data { id attributes { customerRef } } }
+  }`,
+
   // One order by its ref (`57:pi_3Q8x`), with lines and sales — idempotency,
   // resume after a half-finished write, and `GET /orders/{ref}`.
   'rikmaApiOrderByRef': `query RikmaApiOrderByRef($pid: ID!, $ref: String!) {

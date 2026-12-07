@@ -17,7 +17,12 @@ import { readOrderShipping } from '$lib/shop/shipping';
 import { readTracking } from '$lib/shop/tracking';
 import { productShips, type ManageFacts } from '$lib/shop/manageTabs';
 import { strapiClient } from '$lib/server/actions';
-import { customerRefSchemaLive, ordersSchemaLive, strapiRun } from '$lib/server/apiPublic/catalog.js';
+import {
+  customerRefSchemaLive,
+  ordersSchemaLive,
+  saleCustomerRefSchemaLive,
+  strapiRun
+} from '$lib/server/apiPublic/catalog.js';
 import { productStatusOf } from '$lib/server/apiPublic/dto.js';
 import { imageOf } from '$lib/server/apiPublic/shop.js';
 import { orderNumberOf } from '$lib/server/ordersApi.js';
@@ -310,7 +315,7 @@ export async function loadShopProducts(projectId: string, fetchFn?: FetchFn): Pr
 export async function loadShopSales(
   projectId: string,
   fetchFn?: FetchFn
-): Promise<{ sales: ShopSaleRow[]; failed?: boolean }> {
+): Promise<{ sales: ShopSaleRow[]; failed?: boolean; customerRefLive?: boolean }> {
   try {
     const res = await strapiClient.execute('moachShopSales', { pid: projectId }, undefined, fetchFn);
     const sales = (res?.data?.sales?.data ?? []).map((s: any): ShopSaleRow => {
@@ -333,7 +338,23 @@ export async function loadShopSales(
         inSplit: (a.tosplits?.data ?? []).length > 0
       };
     });
-    return { sales };
+    // The storefront's customer id per sale (PLAN_EXTERNAL_SUBSCRIPTIONS S6) —
+    // its own query, once deployed; until then the table has no customer column.
+    const customerRefLive = await saleCustomerRefSchemaLive(strapiRun(fetchFn));
+    if (customerRefLive && sales.length) {
+      try {
+        const tags = await strapiClient.execute('moachShopSalesCustomerRef', { pid: projectId }, undefined, fetchFn);
+        const byId = new Map<string, string>(
+          (tags?.data?.sales?.data ?? [])
+            .filter((n: any) => typeof n?.attributes?.customerRef === 'string')
+            .map((n: any) => [String(n.id), n.attributes.customerRef])
+        );
+        for (const s of sales) s.customerRef = byId.get(s.id) ?? null;
+      } catch {
+        /* the sales show without their tags */
+      }
+    }
+    return { sales, customerRefLive };
   } catch (e) {
     console.error('[moachShop] sales failed:', (e as any)?.getMessages?.() ?? e);
     return { sales: [], failed: true };

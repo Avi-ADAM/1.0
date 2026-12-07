@@ -384,7 +384,8 @@
       "holder": "Quién lo tiene",
       "source": "Origen",
       "split": "Reparto",
-      "order": "Pedido"
+      "order": "Pedido",
+      "customer": "Cliente"
     },
     "split": {
       "waiting": "Pendiente de reparto",
@@ -395,7 +396,22 @@
     "total": "Total en el rango: {{amount}}",
     "count": "{{count}} ventas",
     "countOne": "1 venta",
-    "export": "Exportar CSV"
+    "export": "Exportar CSV",
+    "untagged": "Solo sin cliente",
+    "tag": {
+      "action": "Etiquetar cliente",
+      "edit": "Cambiar el cliente",
+      "title": "¿De qué cliente fue este pago?",
+      "body": "El identificador que este cliente tiene en tu propio sistema — el mismo que envía como customerRef en los pedidos. Así este pago aparece junto a los demás pagos del mismo cliente. El importe, quien lo tiene y el reparto no cambian. Nunca un correo ni un teléfono.",
+      "label": "Identificador del cliente",
+      "invalid": "Hasta 64 caracteres: letras latinas, dígitos y . _ : @ -",
+      "failed": "La etiqueta no se guardó. Inténtalo de nuevo.",
+      "remove": "Quitar etiqueta",
+      "close": "Cerrar",
+      "save": "Guardar",
+      "saved": "Venta etiquetada",
+      "removed": "Etiqueta quitada"
+    }
   },
   "connect": {
     "apiTitle": "Tu sitio ↔ la rikma",

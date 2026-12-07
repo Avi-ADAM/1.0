@@ -562,6 +562,11 @@ export interface ShopSaleRow {
   holderStatus: string | null;
   splited: boolean;
   inSplit: boolean;
+  /**
+   * The storefront's id for the customer who paid (PLAN_EXTERNAL_SUBSCRIPTIONS
+   * S6); null = not tagged, absent = the column is not deployed yet.
+   */
+  customerRef?: string | null;
 }
 
 /** Where a sale stands with the split (UX_COPY §6). */
@@ -589,7 +594,7 @@ export type SourceFilter = 'all' | 'api' | 'ui';
 
 export function filterSales(
   sales: ShopSaleRow[],
-  opts: { range: SalesRange; source: SourceFilter; query?: string; now: number }
+  opts: { range: SalesRange; source: SourceFilter; query?: string; now: number; untagged?: boolean }
 ): ShopSaleRow[] {
   const from = rangeStart(opts.range, opts.now);
   const q = (opts.query ?? '').trim().toLowerCase();
@@ -597,11 +602,13 @@ export function filterSales(
     .filter((s) => {
       if (from !== null && (Date.parse(s.date ?? '') || 0) < from) return false;
       if (opts.source !== 'all' && s.source !== opts.source) return false;
+      if (opts.untagged && s.customerRef) return false;
       if (!q) return true;
       return (
         (s.productName ?? '').toLowerCase().includes(q) ||
         (s.variantLabel ?? '').toLowerCase().includes(q) ||
-        (s.holderName ?? '').toLowerCase().includes(q)
+        (s.holderName ?? '').toLowerCase().includes(q) ||
+        (s.customerRef ?? '').toLowerCase().includes(q)
       );
     })
     .sort((a, b) => (Date.parse(b.date ?? '') || 0) - (Date.parse(a.date ?? '') || 0));

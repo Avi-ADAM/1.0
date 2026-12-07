@@ -222,6 +222,7 @@ import { messageLeadOnSiteConfig } from './messageLeadOnSite.js';
 import { ensureLeadForumConfig } from './ensureLeadForum.js';
 import { confirmOrderPaymentConfig } from './confirmOrderPayment.js';
 import { cancelOrderConfig, markOrderShippedConfig, markOrderFulfilledConfig, setOrderTrackingConfig } from './orderLifecycle.js';
+import { setSaleCustomerRefConfig } from './setSaleCustomerRef.js';
 import { setShopStockConfig } from './shopStock.js';
 import { saveProductVariantsConfig, saveProductOptionsConfig } from './shopProductEditor.js';
 import { reportRecurringSaleCycleConfig } from './reportRecurringSaleCycle.js';
@@ -615,6 +616,7 @@ export function registerAllActions(): void {
   registerAction(cancelOrderConfig);
   registerAction(markOrderShippedConfig);
   registerAction(setOrderTrackingConfig);
+  registerAction(setSaleCustomerRefConfig);
   registerAction(markOrderFulfilledConfig);
   // Stock from the moach's sales screens (PLAN_SHOP_CUSTOMER_EXPERIENCE S5)
   registerAction(setShopStockConfig);

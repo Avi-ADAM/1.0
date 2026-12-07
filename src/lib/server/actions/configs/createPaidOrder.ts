@@ -78,6 +78,15 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
     );
   const storedCurrency: string | null = existing?.attributes?.currencyCode ?? null;
   const arranged = payload.payment === 'arranged';
+  // Given, not sold (S4): the order and its lines, no sale. Handed over by the
+  // storefront (S5): born `fulfilled`.
+  const grant = payload.grant === true;
+  const delivered = payload.delivered === true;
+  // Whose till took the money (S3) — the key's owner unless the call names
+  // another member, whose consent every sale then waits for.
+  const reporterId = String(context.userId);
+  const holderId = payload.holderUserId ? String(payload.holderUserId) : reporterId;
+  const claimed = !arranged && holderId !== reporterId;
   // A charge reported under the id of an order still waiting for an arranged
   // payment is not a retry of it — the money for that one is recorded by the
   // member who got it, never by reusing its id.
@@ -94,7 +103,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
   const storedShipping = existing ? await storedOrderShipping(run, projectId, String(existing.id)) : null;
   const expectedStoredLines = payload.lines.length + (storedShipping?.asLine ? 1 : 0);
   const complete = existing
-    ? arranged
+    ? arranged || grant
       ? storedLinesOf(existing).length >= expectedStoredLines
       : orderIsComplete(existing, expectedStoredLines)
     : false;
@@ -114,6 +123,14 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
       );
     }
   }
+  // The same charge filed as held by another member is not a retry either.
+  const storedHolder = existing?.attributes?.holder?.data?.id;
+  if (existing && !arranged && storedHolder != null && String(storedHolder) !== holderId) {
+    throw new ActionError(
+      'EXTERNAL_ID_CONFLICT',
+      `externalId "${payload.externalId}" was already reported as held by another member`
+    );
+  }
   if (existing && complete) {
     const comparable = storedLinesOf(existing).filter((line) =>
       !(storedShipping?.asLine && Number(line.position) >= payload.lines.length)
@@ -122,6 +139,15 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
       throw conflict();
     }
     return { ...resultOf(toOrderView(existing)!, existing.id), duplicated: true };
+  }
+
+  // A claim about another member's money names a member — never a stranger.
+  if (claimed) {
+    const info = await run('saleClaimProjectInfo', { pid: projectId });
+    const memberIds: string[] = (info?.data?.project?.data?.attributes?.user_1s?.data ?? []).map((m: any) => String(m.id));
+    if (!memberIds.includes(holderId)) {
+      throw new ActionError('HOLDER_NOT_MEMBER', `holderUserId ${holderId} is not a member of this rikma`);
+    }
   }
 
   // How it travels, priced again from the rikma's shipping settings
@@ -192,11 +218,11 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
   const entryCurrency = currency !== ownCurrency ? currency : undefined;
   const projectName: string = projectAttrs.projectName ?? '';
   const now = new Date().toISOString();
-  const holderId = String(context.userId);
 
   // 3b. Promotions (PLAN_SHOP_PROMOTIONS §5.3): what was paid against what
   //     the engine says. Never a refusal — a gap is a fact on the order.
-  const promo = await pricePaidOrderFor(
+  // A grant is 0 on purpose — never "sold below the catalog".
+  const promo = grant ? null : await pricePaidOrderFor(
     projectId,
     plan.lines.filter((l) => !l.shippingProduct).map((l, i) => ({
       position: l.position,
@@ -232,7 +258,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
         // without it, and the POST gate already refused a customerRef there.
         ...(payload.customerRef ? { customerRef: payload.customerRef } : {}),
         project: projectId,
-        status: arranged ? 'pendingPayment' : 'paid',
+        status: arranged ? 'pendingPayment' : delivered ? 'fulfilled' : 'paid',
         source: ORDER_SOURCE,
         // Whose till took the money — for an arranged order, nobody's yet.
         holder: arranged ? null : holderId,
@@ -248,6 +274,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
         paymentRef: payload.paymentRef,
         paymentMethod: payload.paymentMethod,
         paidAt: arranged ? null : now,
+        ...(delivered ? { fulfilledAt: now } : {}),
         ...(arranged ? { expiresAt } : {}),
         oversold
       }
@@ -364,6 +391,36 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
     };
   }
 
+  // A grant stops here too: the history is the order; no sale, no stock, and
+  // nobody is told about money that did not move.
+  if (grant) {
+    const status = existing ? (existing.attributes?.status ?? 'paid') : delivered ? 'fulfilled' : 'paid';
+    return {
+      duplicated: false,
+      orderId,
+      displayNumber,
+      orderRef: ref,
+      status,
+      grant: true,
+      holderStatus: null,
+      oversold: false,
+      total: plan.total,
+      currency,
+      belowCatalog: null,
+      lines: plan.lines.map((l) => ({
+        productId: l.productId,
+        variantId: l.variantId,
+        quantity: l.quantity,
+        name: l.nameSnapshot,
+        optionLabel: l.optionLabelSnapshot,
+        unitPrice: l.unitPrice,
+        promotionId: null,
+        saleId: null
+      })),
+      stockChanges: []
+    };
+  }
+
   // 6. A sale per line, through `createSale` — `recordOrderSales`, shared
   //    with `confirmOrderPayment`.
   const { saleIdByPosition, stockChanges } = await recordOrderSales(
@@ -437,8 +494,8 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
               ? { he: '🛒 הזמנה מהאתר — חסר במלאי', en: '🛒 Order from your site — short on stock' }
               : { he: '🛒 הזמנה חדשה מהאתר', en: '🛒 New order from your site' },
             body: {
-              he: `הזמנה ${number} ב-${amount}, ${itemsHe}, שולמה באתר של "${projectName}".${factsHe}${oversold ? ` ${shortHe}. אפשר להכין אותן או לתאם עם הקונה מועד אחר.` : ''}${gapHe}`,
-              en: `Order ${number} for ${amountEn}, ${itemsEn}, was paid on "${projectName}"'s site.${factsEn}${oversold ? ` ${shortEn}. You can make them or agree a later date with the buyer.` : ''}${gapEn}`
+              he: `הזמנה ${number} ב-${amount}, ${itemsHe}, שולמה באתר של "${projectName}".${factsHe}${claimed ? ' הכסף רשום אצל חבר אחר ברקמה, ונספר כשהוא מאשר.' : ''}${oversold ? ` ${shortHe}. אפשר להכין אותן או לתאם עם הקונה מועד אחר.` : ''}${gapHe}`,
+              en: `Order ${number} for ${amountEn}, ${itemsEn}, was paid on "${projectName}"'s site.${factsEn}${claimed ? ' The money is recorded with another member of the rikma, and counts once they confirm it.' : ''}${oversold ? ` ${shortEn}. You can make them or agree a later date with the buyer.` : ''}${gapEn}`
             }
           },
           intent: oversold || promo?.overArranged ? 'review' : 'outcome',
@@ -463,7 +520,9 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
     orderId,
     displayNumber,
     orderRef: ref,
-    status: 'paid',
+    status: existing ? (existing.attributes?.status ?? 'paid') : delivered ? 'fulfilled' : 'paid',
+    // `open` while the named holder has not confirmed (S3) — not counted yet.
+    holderStatus: claimed ? 'open' : 'self',
     oversold,
     total: plan.total,
     currency,

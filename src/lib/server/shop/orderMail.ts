@@ -59,7 +59,10 @@ export function orderMailKindFor(actionKey: string, result: any): OrderMailKind 
     case 'createPaidOrder':
       if (r.duplicated) return null;
       if (r.status === 'pendingPayment') return 'received';
-      return r.status === 'paid' ? 'paid' : null;
+      // A grant charged nothing — no "paid" mail. An order the storefront
+      // already handed over (`fulfilled`, S5) was still paid.
+      if (r.grant === true) return null;
+      return r.status === 'paid' || r.status === 'fulfilled' ? 'paid' : null;
     case 'confirmOrderPayment':
       return r.changed === true && r.status === 'paid' ? 'paid' : null;
     case 'markOrderShipped':

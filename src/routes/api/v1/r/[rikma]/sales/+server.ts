@@ -1,5 +1,6 @@
 import type { RequestHandler } from './$types';
 import {
+  handleSalesList,
   handleSalesPost,
   writePreflight
 } from '$lib/server/apiPublic/writeApi.js';
@@ -34,6 +35,22 @@ export const POST: RequestHandler = async ({ params, request, fetch }) => {
   }
 
   return handleSalesPost({ request, fetch, pathProjectId: resolved.projectId });
+};
+
+/**
+ * `GET /api/v1/r/{rikma}/sales` — the rikma's sales, oldest change first,
+ * filtered by `customerRef`, `untagged=true` and/or `updatedSince`, paged by
+ * `cursor` (PLAN_EXTERNAL_SUBSCRIPTIONS S6). Scope `orders:read` or
+ * `sales:report`, server-side only.
+ */
+export const GET: RequestHandler = async ({ params, request, fetch }) => {
+  const resolved = await resolveRikmaFromPath(params.rikma, strapiRun(fetch), {
+    move: false
+  });
+  if (resolved.kind !== 'ok') {
+    return errorResponse(404, 'RIKMA_NOT_FOUND', 'No such rikma');
+  }
+  return handleSalesList({ request, fetch, pathProjectId: resolved.projectId });
 };
 
 export const OPTIONS: RequestHandler = async () =>

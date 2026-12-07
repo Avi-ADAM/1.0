@@ -647,3 +647,44 @@ describe('customerRef and the order list (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2)',
     expect(orderListPage([node('1', '2026-12-01T00:00:00.000Z')], 2).nextCursor).toBeNull();
   });
 });
+
+describe('validateOrderPayload — external subscriptions (S3–S5)', () => {
+  const base = {
+    externalId: 'sub_1',
+    delivery: { preference: 'digital' },
+    lines: [{ productId: '1', quantity: 1, unitPrice: 0 }]
+  };
+  const fields = (body: any) => {
+    const v = validateOrderPayload(body);
+    return v.ok === false ? v.problems.map((p) => p.field) : [];
+  };
+
+  it('accepts delivered and grant on a paid digital order', () => {
+    const v = validateOrderPayload({ ...base, delivered: true, grant: true });
+    expect(v.ok && v.value).toMatchObject({ delivered: true, grant: true });
+  });
+
+  it('leaves the flags out when they are not sent', () => {
+    const v = validateOrderPayload({ ...base });
+    expect(v.ok && 'grant' in v.value).toBe(false);
+    expect(v.ok && 'delivered' in v.value).toBe(false);
+  });
+
+  it('delivered and grant are digital only, and grant is all zeros', () => {
+    expect(fields({ ...base, delivered: true, delivery: { preference: 'pickup' } })).toContain('delivered');
+    expect(fields({ ...base, grant: true, delivery: { preference: 'pickup' } })).toContain('grant');
+    expect(fields({ ...base, grant: true, lines: [{ productId: '1', quantity: 1, unitPrice: 5 }] })).toContain('unitPrice');
+    expect(fields({ ...base, grant: true, amount: 5 })).toContain('amount');
+    expect(fields({ ...base, grant: 'yes' })).toContain('grant');
+  });
+
+  it('holderUserId is a member id, never with arranged or grant', () => {
+    const v = validateOrderPayload({ ...base, holderUserId: 12 });
+    expect(v.ok && v.value.holderUserId).toBe('12');
+    expect(fields({ ...base, holderUserId: 'a@b.co' })).toContain('holderUserId');
+    expect(fields({ ...base, grant: true, holderUserId: '12' })).toContain('holderUserId');
+    expect(
+      fields({ ...base, payment: 'arranged', holderUserId: '12', buyer: { name: 'x', phone: '050' } })
+    ).toContain('holderUserId');
+  });
+});

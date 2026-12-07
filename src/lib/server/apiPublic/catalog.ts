@@ -47,7 +47,7 @@ export function strapiRun(fetchFn?: typeof fetch): ApiRun {
       // The schema probes are the exception: until `1.0b` deploys the
       // shop columns it is *expected* to fail on every pass, and `shopSchemaLive`
       // is the one that decides whether that failure is worth a word (§6.8).
-      if (qid !== 'rikmaApiShopSchema' && qid !== 'stockFlagsSchema' && qid !== 'rikmaApiOrdersCustomerRefSchema')
+      if (qid !== 'rikmaApiShopSchema' && qid !== 'stockFlagsSchema' && qid !== 'rikmaApiOrdersCustomerRefSchema' && qid !== 'rikmaApiSalesCustomerRefSchema')
         console.error(
           `[apiPublic] ${qid} failed:`,
           e?.getMessages ? e.getMessages() : e
@@ -187,6 +187,15 @@ const customerRefSchema = schemaProbe({
   meanwhile: 'orders answer without customerRef'
 });
 
+// `Sale.customerRef` (PLAN_EXTERNAL_SUBSCRIPTIONS S6) — its own 1.0b day. Until
+// then a sale that names a customerRef, `GET /sales` and tagging a sale answer
+// 503 CUSTOMER_REF_NOT_READY; reporting a sale without one is unchanged.
+const saleCustomerRefSchema = schemaProbe({
+  qid: 'rikmaApiSalesCustomerRefSchema',
+  isLive: (res) => Array.isArray(res?.data?.sales?.data),
+  meanwhile: 'sales answer without customerRef'
+});
+
 // The lead collections (docs/inprogress/PLAN_LEADS.md L0) — deployed in 1.0b
 // on their own day; until then `/leads` answers 503 LEADS_NOT_READY.
 const leadsSchema = schemaProbe({
@@ -200,6 +209,7 @@ export function resetShopSchemaVerdict(): void {
   shopSchema.reset();
   ordersSchema.reset();
   customerRefSchema.reset();
+  saleCustomerRefSchema.reset();
   leadsSchema.reset();
 }
 
@@ -221,6 +231,11 @@ export function ordersSchemaLive(run: ApiRun): Promise<boolean> {
 /** Can an order carry, and be found by, the storefront's `customerRef`? */
 export function customerRefSchemaLive(run: ApiRun): Promise<boolean> {
   return customerRefSchema.live(run);
+}
+
+/** Can a sale carry, and be found by, the storefront's `customerRef` (S6)? */
+export function saleCustomerRefSchemaLive(run: ApiRun): Promise<boolean> {
+  return saleCustomerRefSchema.live(run);
 }
 
 /**

@@ -384,7 +384,8 @@
       "holder": "Who holds it",
       "source": "Source",
       "split": "Split",
-      "order": "Order"
+      "order": "Order",
+      "customer": "Customer"
     },
     "split": {
       "waiting": "Waiting to split",
@@ -395,7 +396,22 @@
     "total": "Total in range: {{amount}}",
     "count": "{{count; 1:{{count}} sale; default:{{count}} sales;}}",
     "countOne": "1 sale",
-    "export": "Export CSV"
+    "export": "Export CSV",
+    "untagged": "Untagged only",
+    "tag": {
+      "action": "Tag customer",
+      "edit": "Change the customer",
+      "title": "Whose payment was this?",
+      "body": "The id this customer has in your own system — the same one it sends as customerRef on orders. That way this payment is found with the customer's other payments. The amount, holder and split do not change. Never an email or phone number.",
+      "label": "Customer id",
+      "invalid": "Up to 64 characters: Latin letters, digits and . _ : @ -",
+      "failed": "The tag was not saved. Try again.",
+      "remove": "Remove tag",
+      "close": "Close",
+      "save": "Save",
+      "saved": "Sale tagged",
+      "removed": "Tag removed"
+    }
   },
   "connect": {
     "apiTitle": "Your site ↔ the rikma",

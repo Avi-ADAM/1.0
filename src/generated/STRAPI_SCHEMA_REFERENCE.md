@@ -3210,6 +3210,7 @@ These are the main content types in the Strapi backend.
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `customer` | `Maybe<UsersPermissionsUserEntityResponse>` |
 | `customerAmount` | `Maybe<Scalars['Float']['output']>` |
+| `customerRef` | `Maybe<Scalars['String']['output']>` |
 | `customerReportedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `cycleEnd` | `Maybe<Scalars['DateTime']['output']>` |
 | `cycleStart` | `Maybe<Scalars['DateTime']['output']>` |
@@ -8041,6 +8042,7 @@ Used for creating/updating content.
 | `confirmedBy` | `InputMaybe<Enum_Sale_Confirmedby>` |
 | `customer` | `InputMaybe<Scalars['ID']['input']>` |
 | `customerAmount` | `InputMaybe<Scalars['Float']['input']>` |
+| `customerRef` | `InputMaybe<Scalars['String']['input']>` |
 | `customerReportedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `cycleEnd` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `cycleStart` | `InputMaybe<Scalars['DateTime']['input']>` |
@@ -9250,7 +9252,7 @@ Fields: `agprice`, `and`, `createdAt`, `cyclesCount`, `deliveries`, `firstDelive
 Fields: `and`, `assignments`, `closedAt`, `closesAt`, `createdAt`, `draftedAt`, `end`, `holes`, `id`, `not`, `or`, `periodKey`, `project`, `quotaSnapshot`, `seed`, `shift_plan`, `shifts`, `start`, `state`, `timegrama`, `updatedAt`
 
 #### SaleFiltersInput
-Fields: `and`, `confirmedBy`, `createdAt`, `customer`, `customerAmount`, `customerReportedAt`, `cycleEnd`, `cycleStart`, `date`, `decision`, `entryCurrency`, `entryRate`, `externalId`, `finishDate`, `holderDecidedAt`, `holderStatus`, `id`, `in`, `isDonation`, `isMonterActive`, `isSiteShareIncome`, `isStakeIncome`, `listPrice`, `matanot`, `monters`, `not`, `note`, `or`, `order`, `pending`, `product_variant`, `project`, `promotion`, `publishedAt`, `receivedConfirmedAt`, `recurring`, `recurringSales`, `recurringSource`, `reporter`, `sheiruts`, `source`, `source_project`, `splited`, `startDate`, `tosplits`, `unit`, `updatedAt`, `users_permissions_user`
+Fields: `and`, `confirmedBy`, `createdAt`, `customer`, `customerAmount`, `customerRef`, `customerReportedAt`, `cycleEnd`, `cycleStart`, `date`, `decision`, `entryCurrency`, `entryRate`, `externalId`, `finishDate`, `holderDecidedAt`, `holderStatus`, `id`, `in`, `isDonation`, `isMonterActive`, `isSiteShareIncome`, `isStakeIncome`, `listPrice`, `matanot`, `monters`, `not`, `note`, `or`, `order`, `pending`, `product_variant`, `project`, `promotion`, `publishedAt`, `receivedConfirmedAt`, `recurring`, `recurringSales`, `recurringSource`, `reporter`, `sheiruts`, `source`, `source_project`, `splited`, `startDate`, `tosplits`, `unit`, `updatedAt`, `users_permissions_user`
 
 #### SealedEnvelopeFiltersInput
 Fields: `and`, `createdAt`, `envelopeId`, `id`, `not`, `or`, `payload`, `spaceId`, `ts`, `updatedAt`
@@ -10135,7 +10137,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 25784 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 25787 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

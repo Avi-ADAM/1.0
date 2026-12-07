@@ -40,6 +40,10 @@ import type { ActionContext } from '$lib/server/actions/types.js';
 import {
   validateSalesPayload,
   buildCreateSaleParams,
+  parseSaleListQuery,
+  parseSaleTagBody,
+  saleListFilter,
+  saleListPage,
   SALES_SCOPE
 } from '$lib/server/salesApi.js';
 import {
@@ -70,6 +74,7 @@ import { validateLeadPayload } from '$lib/leads/validate';
 import { checkRateLimit, clientIpOf, errorResponse } from './http.js';
 import {
   customerRefSchemaLive,
+  saleCustomerRefSchemaLive,
   leadsSchemaLive,
   ordersSchemaLive,
   shopSchemaLive,
@@ -300,6 +305,48 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
   if (validated.ok === false) throw error(validated.status, validated.message);
   const payload = validated.value;
 
+  // A customerRef dropped on a deployment without the column would leave a
+  // payment nobody can attribute — refused plainly, like on an order (S6).
+  if (payload.customerRef && !(await saleCustomerRefSchemaLive(strapiRun(fetch)))) {
+    return json(
+      {
+        success: false,
+        error: {
+          code: 'CUSTOMER_REF_NOT_READY',
+          message: 'This deployment cannot store customerRef on a sale yet — try again later'
+        }
+      },
+      { status: 503, headers: CORS_POST }
+    );
+  }
+
+  /**
+   * Tag the sale just written (or found again by externalId) with the
+   * payload's customerRef. A failed tag is the caller's to retry: the sale
+   * exists, and the same externalId finds it and tags it again.
+   */
+  const tagged = async (saleId: string): Promise<Response | null> => {
+    if (!payload.customerRef) return null;
+    const res = await actionService.executeAction(
+      'setSaleCustomerRef',
+      { projectId, saleId, customerRef: payload.customerRef },
+      actionContext(reporterId, fetch)
+    );
+    if (res.success) return null;
+    console.error('[SalesAPI] tagging the sale failed:', res.error);
+    return json(
+      {
+        success: false,
+        saleId,
+        error: {
+          code: 'CUSTOMER_REF_NOT_SAVED',
+          message: 'The sale was recorded but its customerRef was not — send the same request again (same externalId) to tag it'
+        }
+      },
+      { status: 502, headers: CORS_POST }
+    );
+  };
+
   // The product must belong to this rikma; read quant + kindOf for createSale.
   let productInfo: any;
   try {
@@ -331,12 +378,14 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
       const dup = existing?.data?.sales?.data?.[0];
       if (dup?.id) {
         touchLastUsed(key.keyId, fetch);
-        const response = json(
+        const failedTag = await tagged(String(dup.id));
+        const response = failedTag ?? json(
           {
             success: true,
             duplicated: true,
             saleId: String(dup.id),
-            holderStatus: dup.attributes?.holderStatus
+            holderStatus: dup.attributes?.holderStatus,
+            ...(payload.customerRef ? { customerRef: payload.customerRef } : {})
           },
           { status: 200, headers: CORS_POST }
         );
@@ -374,7 +423,10 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
   // Non-blocking "seen last at" stamp.
   touchLastUsed(key.keyId, fetch);
 
-  const response = !result.success
+  const failedTag = result.success ? await tagged(String(result.data?.saleId)) : null;
+  const response = failedTag
+    ? failedTag
+    : !result.success
     ? json(
         { success: false, error: result.error },
         { status: statusOfActionError(result.error?.code), headers: CORS_POST }
@@ -384,7 +436,8 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
           success: true,
           duplicated: false,
           saleId: result.data?.saleId,
-          holderStatus: result.data?.holderStatus
+          holderStatus: result.data?.holderStatus,
+          ...(payload.customerRef ? { customerRef: payload.customerRef } : {})
         },
         { status: 201, headers: CORS_POST }
       );
@@ -397,6 +450,147 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
         successor: '/api/v1/r/{rikma}/sales'
       })
     : response;
+}
+
+// ─── sales: list and tag (PLAN_EXTERNAL_SUBSCRIPTIONS S6) ───────────────────
+
+/**
+ * What `GET /sales` and `PATCH /sales/{id}` share after the key: the path's
+ * rikma is the key's, the caller is a server (they read and label the
+ * rikma's money, like `orders:*`), and `Sale.customerRef` is deployed.
+ */
+async function saleTagGate(
+  key: VerifiedApiKey,
+  args: { request: Request; fetch?: typeof fetch; pathProjectId?: string | null }
+): Promise<Response | null> {
+  const mismatch = assertPathTenant(key, args.pathProjectId);
+  if (mismatch) return mismatch;
+  if (args.request.headers.get('Origin')) {
+    return orderError(
+      403,
+      'ORIGIN_NOT_ALLOWED',
+      "Sales are read and tagged from your server, never from a browser — this key in a web page is readable by anyone"
+    );
+  }
+  if (!(await saleCustomerRefSchemaLive(strapiRun(args.fetch)))) {
+    return orderError(
+      503,
+      'CUSTOMER_REF_NOT_READY',
+      'This deployment cannot store or search customerRef on a sale yet — try again later'
+    );
+  }
+  return null;
+}
+
+/**
+ * `GET /api/v1/r/{rikma}/sales?customerRef=&untagged=&updatedSince=&limit=&cursor=`
+ * — the rikma's sales, oldest change first. Every payment of one customer
+ * (`customerRef`), what is still unattributed (`untagged=true`), or a sync of
+ * what changed (`updatedSince`, then `cursor` until `nextCursor` is null).
+ * Scope `orders:read` (or `sales:report`): the same money the orders show.
+ */
+export async function handleSalesList(args: {
+  request: Request;
+  fetch?: typeof fetch;
+  pathProjectId?: string | null;
+}): Promise<Response> {
+  const { request, fetch, pathProjectId } = args;
+  const auth = keyOrResponse(
+    await authenticateWrite(request, {
+      scope: [ORDERS_READ_SCOPE, SALES_SCOPE],
+      bucket: 'sales:read',
+      rateLimit: 'json'
+    })
+  );
+  if (auth instanceof Response) return auth;
+  const key = auth;
+
+  const gate = await saleTagGate(key, { request, fetch, pathProjectId });
+  if (gate) return gate;
+
+  const parsed = parseSaleListQuery(new URL(request.url).searchParams);
+  if (parsed.ok === false) {
+    return orderError(400, 'VALIDATION', parsed.message, { problems: parsed.problems });
+  }
+  const q = parsed.value;
+  const projectId = String(key.project!.id);
+
+  let res: any;
+  try {
+    res = await strapiClient.execute(
+      'rikmaApiSalesList',
+      { f: saleListFilter(projectId, q), limit: q.limit + 1 },
+      ADMIN_TOKEN,
+      fetch
+    );
+  } catch (e) {
+    console.error('[SalesAPI] sale list failed:', e);
+    return orderError(502, 'UPSTREAM_ERROR', 'Failed to list the sales');
+  }
+  const page = saleListPage(res?.data?.sales?.data ?? [], q.limit);
+  touchLastUsed(key.keyId, fetch);
+  return orderJson(200, { data: page.sales, nextCursor: page.nextCursor });
+}
+
+/**
+ * `PATCH /api/v1/r/{rikma}/sales/{saleId}` with `{ "customerRef": "u_42" }` —
+ * say whose payment an existing sale was; `null` removes the tag. Scope
+ * `sales:report` or `orders:create`. The key's owner is the member who tags,
+ * through the same `setSaleCustomerRef` a member uses in the sales table.
+ */
+export async function handleSaleTag(args: {
+  request: Request;
+  fetch?: typeof fetch;
+  pathProjectId?: string | null;
+  saleId: string;
+}): Promise<Response> {
+  const { request, fetch, pathProjectId, saleId } = args;
+  const auth = keyOrResponse(
+    await authenticateWrite(request, {
+      scope: [SALES_SCOPE, ORDERS_CREATE_SCOPE],
+      // Its own budget: tagging a backlog must not starve live sale reports.
+      bucket: 'sales:tag',
+      rateLimit: 'json'
+    })
+  );
+  if (auth instanceof Response) return auth;
+  const key = auth;
+
+  const gate = await saleTagGate(key, { request, fetch, pathProjectId });
+  if (gate) return gate;
+
+  if (!/^\d+$/.test(saleId)) return orderError(404, 'NOT_FOUND', 'No such sale in this rikma');
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return orderError(400, 'VALIDATION', 'Invalid JSON body');
+  }
+  const parsed = parseSaleTagBody(body);
+  if (parsed.ok === false) return orderError(400, 'VALIDATION', parsed.message);
+
+  const projectId = String(key.project!.id);
+  const result = await actionService.executeAction(
+    'setSaleCustomerRef',
+    { projectId, saleId, customerRef: parsed.customerRef ?? '' },
+    actionContext(String(key.user.id), fetch)
+  );
+  touchLastUsed(key.keyId, fetch);
+  if (!result.success) {
+    const code = result.error?.code;
+    return orderError(
+      code === 'CUSTOMER_REF_NOT_READY' ? 503 : statusOfOrderError(code),
+      code ?? 'UPSTREAM_ERROR',
+      result.error?.message ?? 'Failed to tag the sale'
+    );
+  }
+  return orderJson(200, {
+    saleId,
+    customerRef: result.data?.customerRef ?? null,
+    previous: result.data?.previous ?? null,
+    changed: result.data?.changed === true
+  });
 }
 
 // ─── tasks ──────────────────────────────────────────────────────────────────
@@ -681,6 +875,7 @@ function statusOfOrderError(code: string | undefined): number {
     case 'PAYMENT_PENDING':
       return 409;
     case 'NOT_HOLDER':
+    case 'HOLDER_NOT_MEMBER':
       return 403;
     case 'VALIDATION_FAILED':
       return 400;
@@ -809,6 +1004,10 @@ export async function handleOrderPost(args: WriteArgs): Promise<Response> {
     displayNumber: data.displayNumber ?? null,
     customerRef: payload.customerRef ?? null,
     status: data.status,
+    // S3: `open` while another member named as holder has not confirmed; null
+    // for an arranged order or a grant, where nobody holds money yet.
+    holderStatus: data.holderStatus ?? null,
+    grant: data.grant === true,
     // An arranged order (payment: "arranged") waits in pendingPayment until then.
     expiresAt: data.expiresAt ?? null,
     oversold: data.oversold === true,
