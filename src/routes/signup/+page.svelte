@@ -10,6 +10,7 @@
   import LangSwitch from '$lib/components/onboard/LangSwitch.svelte';
   import { t } from '$lib/translations';
   import { hasConciergeIntentCookie } from '$lib/concierge/regIntent.js';
+  import { track } from '$lib/analytics/track.js';
 
   let { data, form } = $props();
 
@@ -47,6 +48,8 @@
     if (hasDigit || hasSymbol) s++;
     return s;
   });
+  /** Which way in, for the funnel (PLAN_CONVERSION_FUNNEL M2). */
+  let door = $derived(concierge ? 'concierge' : data?.meetings ? 'meetings' : 'main');
   let emailValid = $derived(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
   let canSubmit = $derived(emailValid && password.length >= 8 && hasUppercase);
 </script>
@@ -89,7 +92,13 @@
       method="POST"
       use:enhance={() => {
         loading = true;
-        return async ({ update }) => {
+        track('signup_submit', { door });
+        return async ({ result, update }) => {
+          // Before update(): a redirect result navigates away inside it.
+          if (result.type === 'redirect') track('signup_ok', { door });
+          else if (result.type === 'failure') {
+            track('signup_invalid', { field: String(result.data?.errorKey ?? 'unknown').toLowerCase() });
+          }
           await update();
           loading = false;
         };

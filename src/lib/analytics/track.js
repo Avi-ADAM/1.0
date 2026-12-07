@@ -21,14 +21,33 @@ export const EVENTS = Object.freeze({
   home_cta: ['cta'],
   /** Left /hascama for the extended agreement on agreement.1lev1.com. */
   agreement_out: ['from'],
-  /** Came back from it (`?agreed=true` on /hascama). */
+  /** Came back from it (`?agreed=true` on /hascama), to sign here. */
   agreement_back: [],
+  /**
+   * Signed there and came back: the agreement site returns to
+   * `/hascama?ref=true`, which hooks.server.js answers with a redirect to
+   * /signup, so it is sent from /signup (flash.js). PLAN_CONVERSION_FUNNEL M1.
+   */
+  agreement_back_signed: [],
   /** Pressed sign on /hascama. */
   sign_try: ['full'],
   /** The form stopped them, and where. */
   sign_invalid: ['field'],
   /** /api/chezin accepted the signature. */
   sign_ok: ['full'],
+
+  // After the signature (docs/inprogress/PLAN_CONVERSION_FUNNEL.md §5.2 M2). The
+  // pages are pageviews already (/signup, /signup/check-email, /confirm-email,
+  // /onboard, /onboard/done); these say what a pageview cannot. `door` =
+  // main | concierge | meetings.
+  /** Pressed "create account" on /signup. */
+  signup_submit: ['door'],
+  /** The signup action refused it: missing | weakpassword | emailtaken | failed | unknown. */
+  signup_invalid: ['field'],
+  /** The account was created (the action moved on to /signup/check-email). */
+  signup_ok: ['door'],
+  /** The confirmation link signed them in. Sent from the next page (flash.js). */
+  email_confirmed: [],
 
   // The supplier funnel (docs/inprogress/PLAN_SUPPLIER_GROWTH.md SG0). `entry` names
   // the door: `join` = the public /join/supplier, `onboard` = signed in.

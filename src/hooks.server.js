@@ -19,6 +19,7 @@ import { dirOf } from '$lib/translations/dir.js';
 import { allowedCorsOrigins } from '$lib/server/corsOrigins.js';
 import { dev } from '$app/environment';
 import { guessCurrency } from '$lib/money/guess.js';
+import { flashCookieHeader } from '$lib/analytics/flash.js';
 import { normalizeCode } from '$lib/money/currencies.js';
 import {
   SUPPORTED_LANGS,
@@ -457,6 +458,11 @@ async function handleRequest({ event, resolve }) {
       if (con) handoff.set('con', con);
       headers.set('Location', `/signup?${handoff}`);
     }
+
+    // The funnel's count of "signed there, came back" (PLAN_CONVERSION_FUNNEL
+    // M1). No page renders on the way, so /signup's load sends it (flash.js).
+    const flash = flashCookieHeader('agreement_back_signed', event.url);
+    if (flash) headers.append('Set-Cookie', flash);
 
     return pinTheme(new Response('Redirect', { status: 303, headers }));
   }

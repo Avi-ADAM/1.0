@@ -1,7 +1,8 @@
 import { browser, dev } from '$app/environment';
 import { env as publicEnv } from '$env/dynamic/public';
 import { inject } from '@vercel/analytics';
-import { loadPulse, PULSE_WEBSITE_ID } from '$lib/analytics/track.js';
+import { loadPulse, PULSE_WEBSITE_ID, track } from '$lib/analytics/track.js';
+import { takeFlash } from '$lib/analytics/flash.js';
 import { locale, loadTranslations } from '$lib/translations';
 import { isMobileBuild, installMobileFetchPatch, installApiBasePatch } from '$lib/platform';
 
@@ -18,7 +19,13 @@ if (isMobileBuild) {
   // Vercel's until stage A4. The id is public by nature (it is in every page),
   // and the tracker's data-domains ignores any host but 1lev1.com, so dev and
   // previews send nothing. PUBLIC_UMAMI_WEBSITE_ID overrides it; '' turns it off.
-  if (browser) loadPulse({ websiteId: publicEnv.PUBLIC_UMAMI_WEBSITE_ID ?? PULSE_WEBSITE_ID });
+  if (browser) {
+    loadPulse({ websiteId: publicEnv.PUBLIC_UMAMI_WEBSITE_ID ?? PULSE_WEBSITE_ID });
+    // An event a server redirect left for this page load (flash.js). After
+    // loadPulse, so it waits in track()'s queue for the tracker.
+    const flashed = takeFlash();
+    if (flashed) track(/** @type {any} */ (flashed));
+  }
 }
 
 /** @param {string} name */

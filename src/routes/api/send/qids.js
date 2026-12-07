@@ -2614,8 +2614,14 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
     }
   }`,
 
-  "280createChezin": `mutation CreateChezin($name: String!, $email: String!, $countries: [ID]!, $publishedAt: DateTime, $fullAgreement: Boolean) {
-    createChezin(data: { name: $name, email: $email, countries: $countries, publishedAt: $publishedAt, fullAgreement: $fullAgreement }) {
+  // `source` and `signupLang` (where the signature came from, for the signup
+  // mail) and `invitedBy` (the chezin whose personal link brought this one,
+  // agreement.1lev1.com `?by=`) ride the create itself. They used to be a
+  // separate updateChezin, which the service token is not granted: every one
+  // of those writes came back "Forbidden access" and was dropped in silence
+  // (docs/inprogress/PLAN_CONVERSION_FUNNEL.md §5.1).
+  "280createChezin": `mutation CreateChezin($name: String!, $email: String!, $countries: [ID]!, $publishedAt: DateTime, $fullAgreement: Boolean, $source: String, $signupLang: String, $invitedBy: String) {
+    createChezin(data: { name: $name, email: $email, countries: $countries, publishedAt: $publishedAt, fullAgreement: $fullAgreement, source: $source, signupLang: $signupLang, invitedBy: $invitedBy }) {
       data {
         id
         attributes {
@@ -2626,19 +2632,6 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
         }
       }
     }
-  }`,
-
-  // The signature's origin and language. Written apart from 280createChezin so
-  // that signing keeps working on a Strapi that does not have these fields yet.
-  // Who invited this signatory: the id of the chezin whose personal link they
-  // came through (agreement.1lev1.com, `?by=`). Its own mutation, so that a
-  // Strapi without the field fails only this write, never the source above.
-  "chezinSetInvitedBy": `mutation ChezinSetInvitedBy($id: ID!, $invitedBy: String!) {
-    updateChezin(id: $id, data: { invitedBy: $invitedBy }) { data { id } }
-  }`,
-
-  "chezinSetSource": `mutation ChezinSetSource($id: ID!, $source: String, $signupLang: String) {
-    updateChezin(id: $id, data: { source: $source, signupLang: $signupLang }) { data { id } }
   }`,
 
   // Signatures that came here to join, have no account and were never mailed.

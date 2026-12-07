@@ -56,6 +56,18 @@ Matomo נפסל בגלל ה-PHP, ה-MySQL, והעוגיות כברירת מחד�
 | 7 | חתם | `sign_ok` `{ full: bool }` | אחרי `fetch('/api/chezin')` מוצלח, לפני `goto('/signup…')` |
 | 8 | השלים הרשמה | pageview של הדף הראשון אחרי `/signup` | אוטומטי |
 
+> **תיקון 2026-12-07** (PLAN_CONVERSION_FUNNEL §5.1–5.2): ההנחה בראש הסעיף, שהמשפך לא תלוי באתר
+> ההסכם, התבררה כשגויה. מי שיוצא להסכמה המורחבת חותם **שם**, ו-`agreement.1lev1.com` שולח את
+> החתימה ישר ל-`/api/chezin`. לכן `sign_try`, `sign_ok` ו-`agreement_back` עמדו על 0 כשאנשים חתמו.
+> נוספו:
+>
+> | שלב | אירוע | איפה |
+> |---|---|---|
+> | 4c | `agreement_view`, `agreement_sign_try`, `agreement_sign_invalid` (`field`), `agreement_sign_ok` (`from`, `back`) | `1-1`: `src/lib/func/pulse.js` + `amana.svelte`. אותו מזהה אתר, נתיבים תחת `/agreement` |
+> | 4d | `agreement_back_signed`: חתם שם וחזר | `hooks.server.js` (`/hascama?ref=true`), נשלח מ-`/signup` דרך `flash.js` |
+> | 8a | `signup_submit`, `signup_ok` (`door`), `signup_invalid` (`field`) | `/signup` |
+> | 8b | `email_confirmed` | `/confirm-email`, נשלח מהדף הבא דרך `flash.js` |
+
 מה זה עונה:
 - **"עוזבים את דף הבית בלי ללחוץ"**: bounce rate של `/`, ושלב 1 → 2 במשפך.
 - **"הולכים להסכמה המורחבת וחוזרים?"**: יחס `agreement_back` / `agreement_out`. מי שיצא ולא חזר הוא

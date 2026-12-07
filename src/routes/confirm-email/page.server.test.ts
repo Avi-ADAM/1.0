@@ -97,3 +97,26 @@ describe('confirm-email continue: back to where the signup started', () => {
     });
   });
 });
+
+describe('confirm-email continue: the funnel event (PLAN_CONVERSION_FUNNEL M2)', () => {
+  it('a confirmation that signs the person in leaves email_confirmed for the next page', async () => {
+    const ev = event(async () => json(200, { jwt: 'J', user: { id: 7, email: 'a@b.co' } }));
+    await expect(actions.continue(ev)).rejects.toMatchObject({ status: 303 });
+    expect(ev.cookies.jar.get('pulse_flash')).toBe('email_confirmed');
+  });
+
+  it('so does the stock confirmation', async () => {
+    const ev = event(async (url) => (url.endsWith('-login') ? json(404) : json(200, { status: 302 })));
+    await expect(actions.continue(ev)).rejects.toMatchObject({ status: 303 });
+    expect(ev.cookies.jar.get('pulse_flash')).toBe('email_confirmed');
+  });
+
+  it('a spent token or an outage leaves nothing', async () => {
+    const spent = event(async () => json(400));
+    await actions.continue(spent);
+    const down = event(async () => json(503));
+    await actions.continue(down);
+    expect(spent.cookies.jar.has('pulse_flash')).toBe(false);
+    expect(down.cookies.jar.has('pulse_flash')).toBe(false);
+  });
+});

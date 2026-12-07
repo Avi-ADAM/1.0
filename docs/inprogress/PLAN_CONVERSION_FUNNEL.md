@@ -284,19 +284,41 @@ A2, וב-SG0 של PLAN_SUPPLIER_GROWTH למשפך הספקים. **מומלץ ל�
 לא יישלח לאף אחד, כולל מי שחתם ב-12-03 ועצר. לבדוק את ההרשאה של `updateChezin` לטוקן ה-API ואת
 הלוגים ב-Axiom. אותו מנגנון כותב גם את `invitedBy`, ולכן ייתכן שגם הוא לא נשמר.
 
-### 5.2 מה צריך כדי שהנתונים יכריעו (M0–M4, עוד לא נבנה)
+**נבדק ותוקן 2026-12-07.** ב-Axiom (`vercel`, 2026-12-03 07:24 ו-07:26) כל `createChezin` הצליח, וכל
+`updateChezin` שאחריו חזר `Forbidden access`. טוקן השירות רשאי ליצור `chezin` ולא לעדכן אותו. התיקון:
+`source`, `signupLang` ו-`invitedBy` נכתבים עכשיו בתוך `280createChezin` עצמו, ו-`chezinSetSource` /
+`chezinSetInvitedBy` נמחקו (השדות קיימים ב-Strapi של הייצור; נבדק לפני השינוי). **נשאר למייסד:** מייל
+"המשך הרשמה" עדיין לא יישלח, כי `chezinClaimNudge` ו-`chezinSetNoMail` הם `updateChezin` גם הם. בלי
+הרשאה הוא לא שולח כלום (ה-claim נכשל לפני המייל, כך שאין סכנה של מייל כפול). כדי להפעיל אותו: Strapi →
+Settings → API Tokens → הטוקן של השירות → Chezin → `update`, ואחר כך `SIGNUP_NUDGE_SEND=true`.
 
-- **M0, החתימה באתר ההסכם נספרת.** `1-1` טוען את אותו Umami (אתר נפרד ב-pulse, או אותו מזהה
-  עם `data-domains` שכולל את `agreement.1lev1.com`) ושולח `agreement_view`, `agreement_sign_try`,
-  `agreement_sign_invalid` ו-`agreement_sign_ok` דרך אותה רשימת היתר.
-- **M1, החזרה נספרת ב-1lev1.com.** `/hascama` שולח `agreement_back` (עם `signed:true`) כשהוא
-  רואה `ref=true` או חתימה בעוגיות, *לפני* `goto('/signup')`. התור `pending` ב-`track.js` כבר
-  שומר את האירוע עד שה-tracker נטען, כי `loadPulse` רץ ב-`+layout.js` לפני ה-`onMount`.
-- **M2, ההמשך נספר.** `signup_view`, `signup_submit`, `signup_invalid` (`field`), `signup_ok`,
-  `email_confirmed`, `onboard_done`. כולם דרך `track()`, בלי מזהים.
+### 5.2 מה צריך כדי שהנתונים יכריעו (M0–M2 נבנו 2026-12-07; M3–M4 פתוחים)
+
+כל שם אירוע עובר רשימת היתר (`EVENTS` ב-`src/lib/analytics/track.js`, וב-`1-1`
+`src/lib/func/pulse.js`), בלי מזהים, שמות או מיילים.
+
+- **M0, החתימה באתר ההסכם נספרת. ✅** `1-1` טוען את אותו Umami ואת אותו מזהה אתר
+  (`src/lib/func/pulse.js`, נטען ב-`+layout.js`). `data-domains` הוא `agreement.1lev1.com`, וכל
+  נתיב יוצא תחת `/agreement` (`/agreement/hascama`), כדי ש-`/hascama` של שני האתרים לא יתערבבו.
+  האירועים ב-`amana.svelte` של `1-1`: `agreement_view` ו-`agreement_sign_try` (`from` =
+  `signatureSource()`), `agreement_sign_invalid` (`name` / `email` / `countries` / `already` / `error`),
+  ו-`agreement_sign_ok` (`from`, ו-`back` = `main` / `sister` / `agent` / `stay`). האחרון נשלח לפני
+  ההפניה, והוא עובר כי ה-tracker שולח עם `keepalive`.
+- **M1, החזרה נספרת ב-1lev1.com. ✅** החזרה (`/hascama?ref=true`) לא מגיעה לדף בכלל: `hooks.server.js`
+  עונה לה ב-303 ל-`/signup`. לכן ה-hook משאיר עוגייה קצרה `pulse_flash=agreement_back_signed`
+  (`src/lib/analytics/flash.js`), ו-`+layout.js` שולח אותה בטעינה הבאה ומוחק אותה. ההפרש בין
+  `agreement_sign_ok` (`back: main`) לבין `agreement_back_signed` הוא מי שנאבד בדרך.
+- **M2, ההמשך נספר. ✅** הדפים עצמם כבר נספרים כצפיות (`/signup`, `/signup/check-email`,
+  `/confirm-email`, `/onboard`, `/onboard/done`). מה שצפייה לא אומרת: `signup_submit` ו-`signup_ok`
+  (`door` = `main` / `concierge` / `meetings`), `signup_invalid` (`missing` / `weakpassword` /
+  `emailtaken` / `failed` / `unknown`), ו-`email_confirmed`. האחרון נשלח דרך אותה עוגיית flash, כי
+  אישור מוצלח מסתיים בהפניה ואף דף של `/confirm-email` לא מוצג.
 - **M3, קריאה נכונה.** משפך שמור ב-pulse מסונן לאנשים (בלי `zh`, `SG` ו-`CN`, או לפי מדינה), והצלבה
-  שבועית מול ה-DB: חתימות לפי `source` וחתימות שהפכו לחשבון. ה-DB הוא האמת. pulse אומר איפה
-  בדרך הם עצרו.
+  שבועית מול ה-DB: חתימות לפי `source` (נשמר מ-2026-12-07) וחתימות שהפכו לחשבון. ה-DB הוא האמת.
+  pulse אומר איפה בדרך הם עצרו. שימו לב: Umami מחשב session לפי hostname, אז משפך אחד לא חוצה
+  בין `agreement.1lev1.com` ל-`www.1lev1.com`. את הדרך כולה קוראים מספירת האירועים (Goals), ואת
+  המשפכים לכל אתר בנפרד. המשפך "הסכמה מורחבת" שהוגדר ב-A3 (`agreement_out` → `agreement_back` →
+  `sign_ok`) לא יכול להיסגר לעולם, כי מי שיוצא חותם באתר ההסכם. צריך להחליף אותו.
 - **M4, נפח.** לקבוע מראש כמה אנשים צריכים להגיע ל-`/hascama` כדי להחליט (הצעה: 50, ולפחות 20
   מתוכם שיגיעו להצהרה), ומאיפה תבוא התנועה. בלי זה גם מדידה מושלמת תחכה חודשים.
 
@@ -394,3 +416,14 @@ D1 מחכה ל-M0–M3 ולנפח של M4.
   על 0. נמצאו ארבעה פערי מדידה ופער נפח, ונכתבו M0–M4 (§5.2). שום קוד לא שונה.
 - ממצא צדדי: `Chezin.source` ריק בכל החתימות מאז 2026-11-09, ולכן מייל "המשך הרשמה" לא יכול
   לבחור אף אחד (§5.1, סוף).
+
+**2026-12-07 (המשך). M0–M2 נבנו; `Chezin.source` תוקן.**
+
+- **source.** הסיבה נמצאה ב-Axiom: `updateChezin` חוזר `Forbidden access` לטוקן השירות. השדות נכתבים
+  עכשיו ב-create עצמו (§5.1, סוף). המייל "המשך הרשמה" עדיין מחכה להרשאת `update` (בידי המייסד).
+- **M0** ב-`1-1` (`agreement.1lev1.com`), **M1** ב-`hooks.server.js`, **M2** ב-`/signup` וב-
+  `/confirm-email` (§5.2). המנגנון החדש `src/lib/analytics/flash.js` שולח אירוע שהשרת החליט עליו
+  מהדף הבא, כשההפניה לא משאירה דף לשלוח ממנו. נבדק בשרת הפיתוח: ה-hook שם את העוגייה, והטעינה הבאה
+  לוקחת ומוחקת אותה.
+- **נשאר:** M3 (Goals ומשפכים חדשים ב-pulse, סינון בוטים, הצלבה שבועית מול ה-DB) ו-M4 (נפח). D1
+  ממשיך לחכות.

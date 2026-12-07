@@ -1,6 +1,7 @@
 import { redirect, fail } from '@sveltejs/kit';
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
 import { signupReturnTarget } from '$lib/auth/redirectTarget.js';
+import { flashEvent } from '$lib/analytics/flash.js';
 import {
   AGENT_LANDING,
   CONCIERGE_LANDING,
@@ -168,6 +169,8 @@ export const actions: Actions = {
       if (body.jwt) {
         setSession(cookies, body.jwt, body.user);
         if (body.user?.email) cookies.set('email', String(body.user.email), { ...signupCookieOptions(url), httpOnly: false });
+        // No page of this route renders on success: the next one sends it.
+        flashEvent(cookies, 'email_confirmed', url);
         throw redirect(303, next);
       }
     }
@@ -188,6 +191,7 @@ export const actions: Actions = {
     // Remember the address so the login form can prefill it — only here, where
     // a valid single-use token proves the visitor holds the mailbox.
     if (email) cookies.set('email', email, { ...signupCookieOptions(url), httpOnly: false });
+    flashEvent(cookies, 'email_confirmed', url);
     if (cookies.get('jwt')) throw redirect(303, next);
     throw redirect(303, loginFor(next));
   },

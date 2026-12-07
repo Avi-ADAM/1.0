@@ -46,9 +46,21 @@ export const POST: RequestHandler = async ({ request, fetch, cookies, url }) => 
     if (!name || !email) {
       return json({ errors: [{ message: 'name and email are required' }] }, { status: 400, headers: corsHeaders });
     }
-    let resumed = false;
+    // `source` decides later whether this person gets the signup mail;
+    // `invitedBy` credits the signatory whose personal link brought this one
+    // (growth K). Both ride the create: the service token may create a chezin
+    // but not update one, so a second write was refused every time.
     let result: any = await sendToSer(
-      { name, email, countries: countries ?? [], publishedAt, fullAgreement: fullAgreement === true },
+      {
+        name,
+        email,
+        countries: countries ?? [],
+        publishedAt,
+        fullAgreement: fullAgreement === true,
+        source: normalizeSource(body.source),
+        signupLang: normalizeLang(body.lang),
+        invitedBy: normalizeInvitedBy(body.invitedBy)
+      },
       '280createChezin',
       0,
       0,
@@ -67,36 +79,6 @@ export const POST: RequestHandler = async ({ request, fetch, cookies, url }) => 
         return json({ ...result, alreadySigned: true }, { headers: corsHeaders });
       }
       result = { data: { createChezin: { data: { id: seated } } } };
-      resumed = true;
-    }
-
-    // Decides later whether this person gets the signup mail. Best effort: no
-    // source just means no mail, and must never cost anyone their signature.
-    const signedId = result?.data?.createChezin?.data?.id;
-    const source = normalizeSource(body.source);
-    if (signedId && source && !resumed) {
-      await sendToSer(
-        { id: String(signedId), source, signupLang: normalizeLang(body.lang) },
-        'chezinSetSource',
-        0,
-        0,
-        true,
-        fetch
-      ).catch(() => null);
-    }
-
-    // Credit the signatory whose personal link brought this one (growth K).
-    // Best effort like the source: it must never cost anyone their signature.
-    const invitedBy = normalizeInvitedBy(body.invitedBy, signedId);
-    if (signedId && invitedBy && !resumed) {
-      await sendToSer(
-        { id: String(signedId), invitedBy },
-        'chezinSetInvitedBy',
-        0,
-        0,
-        true,
-        fetch
-      ).catch(() => null);
     }
 
     // Seat the /signup handshake from the server. A Set-Cookie survives where
@@ -119,11 +101,13 @@ export const POST: RequestHandler = async ({ request, fetch, cookies, url }) => 
   return json({ errors: [{ message: 'Unknown action' }] }, { status: 400, headers: corsHeaders });
 };
 
-/** A chezin id (Strapi ids are numeric), and never the signatory themself. */
-function normalizeInvitedBy(value: unknown, selfId: unknown): string | null {
+/**
+ * A chezin id (Strapi ids are numeric). Read before the row exists, so it
+ * cannot name the signatory themself.
+ */
+function normalizeInvitedBy(value: unknown): string | null {
   const id = typeof value === 'number' ? String(value) : value;
-  if (typeof id !== 'string' || !/^\d{1,12}$/.test(id)) return null;
-  return id === String(selfId) ? null : id;
+  return typeof id === 'string' && /^\d{1,12}$/.test(id) ? id : null;
 }
 
 export async function OPTIONS() {

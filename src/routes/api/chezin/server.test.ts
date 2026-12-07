@@ -58,43 +58,42 @@ describe('POST /api/chezin create', () => {
     expect(set).toHaveBeenCalledWith('fpval', '900', expect.objectContaining({ httpOnly: true }));
   });
 
-  it('records a known source and language on a new signature', async () => {
+  // The service token may create a chezin but not update one (production
+  // answered "Forbidden access" to every updateChezin), so everything the
+  // signature carries is written by the one create.
+  it('writes a known source and language with the signature itself', async () => {
     sendToSer.mockResolvedValue(CREATED);
-    await call({ source: 'main', lang: 'he' });
-    expect(sendToSer.mock.calls[1][0]).toEqual({ id: '900', source: 'main', signupLang: 'he' });
-    expect(sendToSer.mock.calls[1][1]).toBe('chezinSetSource');
-  });
-
-  it('ignores an unknown source', async () => {
-    sendToSer.mockResolvedValue(CREATED);
-    await call({ source: 'admin' });
+    await call({ source: 'agreement_from_main', lang: 'he' });
     expect(sendToSer).toHaveBeenCalledTimes(1);
+    expect(sendToSer.mock.calls[0][1]).toBe('280createChezin');
+    expect(sendToSer.mock.calls[0][0]).toMatchObject({ source: 'agreement_from_main', signupLang: 'he' });
   });
 
-  it('keeps the signature when the source cannot be written', async () => {
-    sendToSer.mockResolvedValueOnce(CREATED).mockRejectedValueOnce(new Error('unknown field'));
-    const { body } = await call({ source: 'main' });
-    expect(body).toEqual(CREATED);
+  it('writes null for an unknown source or language', async () => {
+    sendToSer.mockResolvedValue(CREATED);
+    await call({ source: 'admin', lang: 'xx' });
+    expect(sendToSer.mock.calls[0][0]).toMatchObject({ source: null, signupLang: null });
   });
 
-  it('credits the signatory whose link brought this one', async () => {
+  it('credits the signatory whose link brought this one, in the same create', async () => {
     sendToSer.mockResolvedValue(CREATED);
     await call({ invitedBy: '77' });
-    expect(sendToSer.mock.calls[1][0]).toEqual({ id: '900', invitedBy: '77' });
-    expect(sendToSer.mock.calls[1][1]).toBe('chezinSetInvitedBy');
+    expect(sendToSer).toHaveBeenCalledTimes(1);
+    expect(sendToSer.mock.calls[0][0]).toMatchObject({ invitedBy: '77' });
   });
 
-  it('ignores an invitedBy that is not an id, or is the signatory themself', async () => {
+  it('ignores an invitedBy that is not an id', async () => {
     sendToSer.mockResolvedValue(CREATED);
     await call({ invitedBy: 'x;drop' });
-    await call({ invitedBy: '900' });
-    expect(sendToSer).toHaveBeenCalledTimes(2);
+    await call({ invitedBy: 12 });
+    expect(sendToSer.mock.calls[0][0]).toMatchObject({ invitedBy: null });
+    expect(sendToSer.mock.calls[1][0]).toMatchObject({ invitedBy: '12' });
   });
 
-  it('keeps the signature when invitedBy cannot be written', async () => {
-    sendToSer.mockResolvedValueOnce(CREATED).mockRejectedValueOnce(new Error('unknown field'));
-    const { body } = await call({ invitedBy: '77' });
-    expect(body).toEqual(CREATED);
+  it('sends no second write after the create', async () => {
+    sendToSer.mockResolvedValue(CREATED);
+    await call({ source: 'main', lang: 'en', invitedBy: '77' });
+    expect(sendToSer.mock.calls.map((c) => c[1])).toEqual(['280createChezin']);
   });
 
   it('carries on with the earlier signature this browser holds', async () => {
