@@ -1,4 +1,4 @@
-// The Telegram bot's own words, in the five site locales.
+// The Telegram bot's own words, in the six site locales.
 //
 // These are indexed by the *recipient's* language (the bot answers one chat at
 // a time, on the server, where `$t()` does not reach), which is why they live
@@ -6,7 +6,7 @@
 // the same keys and the same {{placeholders}} — botTexts.test.js holds them to
 // that.
 
-export const BOT_LANGS = /** @type {const} */ (['he', 'en', 'ar', 'ru', 'es']);
+export const BOT_LANGS = /** @type {const} */ (['he', 'en', 'ar', 'ru', 'es', 'zh']);
 
 /** Intl locale per bot language, for dates the bot prints. */
 const DATE_LOCALES = {
@@ -14,7 +14,8 @@ const DATE_LOCALES = {
     en: 'en-US',
     ar: 'ar-u-nu-latn',
     ru: 'ru-RU',
-    es: 'es-ES'
+    es: 'es-ES',
+    zh: 'zh-CN'
 };
 
 export const BOT_TEXTS = {
@@ -732,15 +733,158 @@ export const BOT_TEXTS = {
         meetAvailReady: '✨ Todos en "{{name}}" están disponibles: ¡podéis empezar!',
         meetAvailError: '❌ No se pudo actualizar tu disponibilidad. Inténtalo de nuevo.',
         meetAvailOpenSite: '🌐 Abrir las reuniones en el sitio'
+    },
+    zh: {
+        welcome: '欢迎来到 1💗1',
+        welcomeRegistered: '{{username}}，欢迎来到 1💗1',
+        login: '<<登录>>',
+        register: '<<前往注册>>',
+        registerNotify: '<<订阅通知>>',
+        startTimerBtn: '<<启动计时器 ⏳>>',
+        stopTimerBtn: '<<停止计时器 ⌛>>',
+        helpText: '在这里，您可以订阅我们 1💗1 平台的更新，也可以把我当作管理计时器的助手。',
+        timerStarted: '计时器已启动',
+        timerStartedMission: '已为任务"{{missionName}}"启动计时器',
+        chooseStart: '选择要启动计时器的任务',
+        timerStopped: '计时器已停止',
+        chooseStop: '选择要停止计时器的任务',
+        selectTasks: '选择要关联到计时器的待办事项：',
+        taskAdded: '已添加待办事项"{{name}}"',
+        taskRemoved: '已移除待办事项"{{name}}"',
+        tasksUpdated: '待办事项已更新',
+        noTasksFound: '没有找到待办事项。',
+        viewTimer: '<<查看计时器 👁️>>',
+        saveTasksBtn: '<< 💾 保存待办事项>>',
+        editTimerBtn: '<<编辑计时器 ✏️>>',
+        updateTasksBtn: '<<更新待办事项 📝>>',
+        saveTimerBtn: '<<保存计时器 🕒>>',
+        timerSaved: '计时器已保存',
+        timerSaveNotePrompt: '✍️ 简要说明您在这段时间里做了什么（自由填写）。\n发送"-"清除，发送"取消"返回。',
+        timerSaveLinkPrompt: '🔗 发送一个能佐证这项工作的链接（PR、文档、录音录像）。\n发送"取消"返回。',
+        timerSaveInvalidLink: '❌ 这不是有效的链接。请发送 http/https 地址。',
+        timerSaveLinksFull: '❌ 无法再添加链接（最多 {{count}} 个）。您可以清空后重新添加。',
+        timerSaveCancelled: '已取消保存。时长仍保留在计时器上，稍后可以再保存。',
+        timerSaveExpired: '这张卡片已失效。请重新开始保存。',
+        tsTitle: '💾 保存计时器 — {{missionName}}',
+        tsHours: '⏱️ 待登记时长：{{hours}}',
+        tsNote: '✍️ 备注：{{note}}',
+        tsLinks: '🔗 链接：',
+        tsLinksNone: '🔗 链接：—',
+        tsNoteBtn: '✍️ 备注',
+        tsLinkBtn: '🔗 链接',
+        tsClearLinksBtn: '🧹 清空链接',
+        tsSaveNowBtn: '💾 立即保存',
+        aiUnderstandError: '抱歉，我没能理解您的请求。请换个说法，或使用按钮。',
+        aiActionFailed: '抱歉，执行所请求的操作时出错了。',
+        notRegisteredWelcome: '欢迎使用 1💗1 机器人！\n1💗1（1lev1.com）是一个基于同意的协作平台。\n看起来您的 Telegram 账户还没有关联到有效的用户账户。',
+        notRegisteredPrompt: '您可以在网站上注册；如果已有账户，可以登录；也可以向我提问关于平台的问题。',
+        askAboutPlatform: '<< 🤔 了解平台 >>',
+        siteInfo: '1💗1（1lev1.com）是一个以完全同意为基础来发起、运营和发展合伙关系——里克玛——的平台。\n• 每位伙伴投入的工作、资源和资金，都会成为其在里克玛中的份额。\n• 决策以同意的方式做出，在约定时间内保持沉默即视为同意。\n• 任务、计时器、销售和利润分配都在同一个地方。\n注册时，您需要同意网站上展示的《世界自由宪章》。',
+        noTasksToStart: '没有找到可以启动计时器的进行中任务。',
+        noTasksToStop: '没有找到可以停止的计时器。',
+        askWhichTaskToStart: '您想为哪个任务启动计时器？',
+        askWhichTaskToStop: '您想停止哪个任务的计时器？',
+        generalError: '出错了，请稍后再试。',
+        timerNotFound: '所请求的计时器不存在或未在运行。',
+        missionNotFound: '所请求的任务不存在。',
+        taskNotFound: '所请求的待办事项不存在。',
+        updateFailed: '更新待办事项失败。',
+        unauthorized: '无权执行此操作。',
+        askMeAnything: '关于 1lev1.com 的任何问题都可以问我！',
+        infoSent: '以下是关于 1lev1 的更多信息：',
+        backToStart: '<< 返回 >>',
+        cancelBtn: '❌ 取消',
+        cancelledToast: '已取消',
+        inputCancelled: '已取消输入。',
+        editIntervalsBtn: '✏️ 编辑时间段',
+        chooseInterval: '选择要编辑的时间段：',
+        whatToEdit: '您想编辑什么？',
+        currentValue: '当前值',
+        editStartBtn: '✏️ 编辑开始时间',
+        editEndBtn: '✏️ 编辑结束时间',
+        editIntervalPrompt: '请按以下格式发送新的日期和时间：\nDD/MM/YYYY HH:MM\n例如：22/05/2026 14:30',
+        intervalUpdated: '✅ 时间段已更新',
+        invalidDateTime: '❌ 日期/时间无效。请使用格式：DD/MM/YYYY HH:MM',
+        endBeforeStart: '❌ 结束时间必须晚于开始时间',
+        noIntervals: '没有可编辑的已完成时间段。',
+        backToIntervals: '<< 返回时间段列表',
+        cancelEdit: '❌ 取消编辑',
+        editCancelledToast: '已取消编辑',
+        editCancelled: '已取消编辑。',
+        reportSaleBtn: '🛍️ 登记销售',
+        chooseProduct: '选择要销售的产品：',
+        noProducts: '没有找到可用的产品。',
+        saleDatePrompt: '请按 DD/MM/YYYY 格式发送日期\n例如：29/06/2026\n或者："今天" / "昨天"',
+        saleQuantityPrompt: '发送数量（正整数）：',
+        salePricePrompt: '发送单价（{{currency}}）：',
+        saleNotePrompt: '📋 发送备注（自由填写，最多 500 字）：\n发送"-"清除',
+        saleStartDatePrompt: '📅 请按 DD/MM/YYYY 格式发送开始日期：',
+        saleFinishDatePrompt: '📅 请按 DD/MM/YYYY 格式发送结束日期\n不设结束日期的订阅请发送"-"',
+        saleCreated: '✅ 销售已登记！',
+        saleCancelled: '已取消销售登记。',
+        saleError: '❌ 登记销售时出错，请重试。',
+        invalidSaleQty: '❌ 数量无效。请输入正整数。',
+        invalidSalePrice: '❌ 价格无效。请输入正数。',
+        invalidSaleDate: '❌ 日期无效。请使用格式：DD/MM/YYYY',
+        chooseHolder: '👤 选择款项由谁保管：',
+        saleQtyBtn: '📊 数量',
+        salePriceBtn: '💰 价格',
+        saleStartBtn: '📅 开始',
+        saleEndBtn: '📅 结束',
+        saleDateBtn: '🗓️ 日期',
+        saleHolderBtn: '👤 保管人',
+        saleNoteBtn: '📋 备注',
+        saleSendBtn: '✅ 提交销售',
+        saleKindMonthly: '每月',
+        saleKindYearly: '每年',
+        saleCardQty: '数量',
+        saleCardPerUnit: '单价',
+        saleCardFrom: '从',
+        saleCardTo: '至',
+        saleCardOpen: '未定',
+        saleCardTotal: '合计',
+        saleCardDate: '销售日期',
+        saleCardHolder: '款项保管人',
+        saleCardNote: '备注',
+        newTaskBtn: '📝 新建待办事项',
+        chooseTaskProject: '📂 为待办事项选择一个里克玛：',
+        noProjectsForTask: '没有找到您所在的里克玛。',
+        chooseAssigneeType: '👥 这项待办事项要分配给谁？',
+        assignToPersonBtn: '👤 某个人',
+        assignToRoleBtn: '🏷️ 某个角色',
+        assignToNoneBtn: '📋 暂不分配',
+        chooseTaskPerson: '👤 选择一个人：',
+        chooseTaskRole: '🏷️ 选择一个角色：',
+        noPeopleInProject: '这个里克玛中没有找到成员。',
+        noRolesInProject: '这个里克玛中没有找到角色。',
+        taskNamePrompt: '✍️ 发送待办事项名称（自由填写）：',
+        taskCreated: '✅ 待办事项"{{name}}"已创建！',
+        taskError: '❌ 创建待办事项时出错，请重试。',
+        taskCancelled: '已取消创建待办事项。',
+        chooseTaskMission: '🎯 这项待办事项要关联到哪个进行中的任务？',
+        noMissionsForMember: '此人在这个里克玛中没有进行中的任务。待办事项将不关联任务直接创建。',
+        taskMissionNoneBtn: '➖ 不关联任务',
+        meetAvailBtn: '📅 会议时间',
+        meetAvailTitle: '📅 会议时间\n✅ = 您有空 · 💤 = 没空\n点击某个会议即可标记或取消您的空闲状态。',
+        meetAvailNone: '没有找到您参加的会议。',
+        meetAvailAllOnBtn: '🟢 所有会议都有空',
+        meetAvailAllOffBtn: '💤 取消所有会议的空闲状态',
+        meetAvailOn: '✅ 您已标记"{{name}}"有空，其他参与者已收到通知。',
+        meetAvailOff: '💤 已取消您在"{{name}}"的空闲状态。',
+        meetAvailAllOn: '✅ 您已标记所有会议都有空。',
+        meetAvailAllOff: '💤 已取消您在所有会议中的空闲状态。',
+        meetAvailReady: '✨ "{{name}}"的所有人都有空——可以开始了！',
+        meetAvailError: '❌ 更新空闲状态失败，请重试。',
+        meetAvailOpenSite: '🌐 在网站上打开会议'
     }
 };
 
 /** Words a member may type instead of pressing a button, in any bot language. */
-export const CANCEL_WORDS = ['ביטול', 'בטל', 'cancel', 'stop', 'quit', 'إلغاء', 'الغاء', 'отмена', 'отменить', 'cancelar'];
-const TODAY_WORDS = ['היום', 'today', 'اليوم', 'сегодня', 'hoy'];
-const YESTERDAY_WORDS = ['אתמול', 'yesterday', 'أمس', 'امس', 'вчера', 'ayer'];
+export const CANCEL_WORDS = ['ביטול', 'בטל', 'cancel', 'stop', 'quit', 'إلغاء', 'الغاء', 'отмена', 'отменить', 'cancelar', '取消'];
+const TODAY_WORDS = ['היום', 'today', 'اليوم', 'сегодня', 'hoy', '今天'];
+const YESTERDAY_WORDS = ['אתמול', 'yesterday', 'أمس', 'امس', 'вчера', 'ayer', '昨天'];
 /** "Nothing" for an optional field, beside the universal "-". */
-export const NONE_WORDS = ['none', 'אין', 'لا يوجد', 'нет', 'ninguno', 'ninguna'];
+export const NONE_WORDS = ['none', 'אין', 'لا يوجد', 'нет', 'ninguno', 'ninguna', '无', '没有'];
 
 /** @param {string} text */
 export function isCancelWord(text) {

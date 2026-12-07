@@ -17,7 +17,7 @@ export const DISCOVERY_LINKS = [
 ];
 
 /** Strips a locale prefix so `/en/project` matches the `/project` link. */
-const stripLocale = (p) => p.replace(/^\/(?:he|en|ar|ru|es)(?=\/|$)/, '') || '/';
+const stripLocale = (p) => p.replace(/^\/(?:he|en|ar|ru|es|zh)(?=\/|$)/, '') || '/';
 
 /** The discovery link the given pathname belongs to, if any. */
 export function activeDiscoveryLink(pathname) {

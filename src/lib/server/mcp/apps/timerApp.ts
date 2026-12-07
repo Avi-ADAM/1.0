@@ -104,6 +104,18 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     open: 'Abrir en 1lev1',
     error: 'No se pudo conectar con 1lev1. Inténtalo de nuevo.',
     session: 'Esta sesión'
+  },
+  zh: {
+    title: '运行中的计时器',
+    loading: '加载中…',
+    none: '目前没有正在运行的计时器。',
+    stop: '停止',
+    stopping: '正在停止…',
+    stopped: '已停止——记录了 {{minutes}} 分钟',
+    refresh: '刷新',
+    open: '在 1lev1 中打开',
+    error: '无法连接到 1lev1，请重试。',
+    session: '本次时段'
   }
 };
 

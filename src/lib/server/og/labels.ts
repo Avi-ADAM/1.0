@@ -12,9 +12,9 @@
  * fragment that a bidi algorithm might flip.
  */
 
-export type OgLang = 'he' | 'en' | 'ar' | 'ru' | 'es';
+export type OgLang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
 
-export const OG_LANGS: OgLang[] = ['he', 'en', 'ar', 'ru', 'es'];
+export const OG_LANGS: OgLang[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 
 export const isRtlLang = (lang: OgLang): boolean => lang === 'he' || lang === 'ar';
 
@@ -201,6 +201,35 @@ const LABELS: Record<OgLang, Labels> = {
     flexibleDate: 'Fecha flexible',
     canYouHelp: '¿Tienes algo que aportar? Ofrécelo sin compromiso',
     fulfilled: 'Cumplido'
+  },
+  zh: {
+    brand: '1lev1',
+    kindMaagad: '需求池',
+    kindWish: '心愿 · 礼宾服务',
+    households: '户',
+    ofSigned: (min) => `/ ${min} 已签署`,
+    daysLeft: (n) => `还剩 ${n} 天`,
+    lastDay: '最后一天',
+    until: (date) => `截至 ${date}`,
+    moreToGo: (n) => `还差 ${n} 户`,
+    thresholdReached: '已达到门槛',
+    activated: '已启动',
+    lookingForSupplier: '正在寻找供应商——您能提供吗？',
+    signIndividually: '各自签署 · 人数足够时才会成行',
+    joinSoft: '加入不具约束力，可随时退出——只有签署报价时才算承诺',
+    online: '线上 / 全球',
+    frequency: { weekly: '每周', biweekly: '每两周', monthly: '每月' },
+    per: { weekly: '/ 周', biweekly: '/ 两周', monthly: '/ 月' },
+    offersN: (n) => `${n} 个报价`,
+    by: (name) => `发起人：${name}`,
+    proposalsWord: () => '份帮助提议',
+    noProposals: '还没有提议——来做第一个吧',
+    tasksN: (n) => `${n} 项任务`,
+    resourcesN: (n) => `${n} 项资源`,
+    budget: '预算',
+    flexibleDate: '日期灵活',
+    canYouHelp: '有一份力可以出？提出来吧——不附带任何义务',
+    fulfilled: '已完成'
   }
 };
 
@@ -211,7 +240,8 @@ const INTL_LOCALE: Record<OgLang, string> = {
   en: 'en',
   ar: 'ar',
   ru: 'ru-RU',
-  es: 'es-ES'
+  es: 'es-ES',
+  zh: 'zh-CN'
 };
 
 /** `19 Jun` / `19 ביוני` — the day a deadline falls on, in the reader's language. */

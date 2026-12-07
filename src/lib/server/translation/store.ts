@@ -17,6 +17,7 @@
  */
 
 import { sendToSer } from '$lib/send/sendToSer.js';
+import { isCacheLocale } from '$lib/translation/storable.js';
 import type {
     Locale,
     TranslatableString,
@@ -30,8 +31,8 @@ const QID = '312translationsByHash';
 /** Strapi's `pagination.limit` for the qid. Keep in step with its default. */
 export const MAX_HASHES_PER_READ = 300;
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
-const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
+// A locale the cache cannot hold has no rows to read ($lib/translation/storable).
+const isLocale = isCacheLocale;
 
 /**
  * The one place this module is allowed to be noisy, and only once per process:

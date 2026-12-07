@@ -9,7 +9,8 @@
         "en": "inglés",
         "ar": "árabe",
         "ru": "ruso",
-        "es": "español"
+        "es": "español",
+        "zh": "chino"
     },
     "pref": {
         "title": "Traducir lo que escriben los miembros",

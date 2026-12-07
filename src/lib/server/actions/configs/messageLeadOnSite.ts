@@ -110,14 +110,16 @@ export const messageLeadOnSiteConfig: ActionConfig = {
         en: '{{projectName}} answered you',
         ar: 'ردّت عليك {{projectName}}',
         ru: '{{projectName}} ответили вам',
-        es: '{{projectName}} te respondió'
+        es: '{{projectName}} te respondió',
+        zh: '{{projectName}} 回复了您'
       },
       body: {
         he: '{{excerpt}}',
         en: '{{excerpt}}',
         ar: '{{excerpt}}',
         ru: '{{excerpt}}',
-        es: '{{excerpt}}'
+        es: '{{excerpt}}',
+        zh: '{{excerpt}}'
       }
     },
     intent: 'review',

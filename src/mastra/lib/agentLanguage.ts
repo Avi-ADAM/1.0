@@ -1,5 +1,5 @@
 /**
- * One answer to "which language does this agent speak?" for all five site
+ * One answer to "which language does this agent speak?" for all six site
  * locales (PLAN_EN_READINESS stage 5.4).
  *
  * The agents' instructions are mostly Hebrew (for `he`) and English (for
@@ -15,14 +15,15 @@
  * language, which is why they live here rather than in `translations/`.
  */
 
-export const AGENT_LANGS = ['he', 'en', 'ar', 'ru', 'es'] as const;
+export const AGENT_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'] as const;
 
 const LANGUAGE_NAMES: Record<string, string> = {
     he: 'Hebrew (עברית)',
     en: 'English',
     ar: 'Arabic (العربية)',
     ru: 'Russian (Русский)',
-    es: 'Spanish (Español)'
+    es: 'Spanish (Español)',
+    zh: 'Simplified Chinese (简体中文)'
 };
 
 /** The name of the reader's language, in English, with its own endonym. */
@@ -55,7 +56,12 @@ const DIRECTIVES: Record<string, string> = {
 ## Idioma de la respuesta (obligatorio)
 - El idioma del usuario es el español. Entiende su mensaje en español y responde siempre en español, aunque las instrucciones o los datos de las herramientas estén en otro idioma.
 - La salida estructurada (JSON, argumentos de herramientas, identificadores y enlaces) conserva su formato y no se traduce.
-- Nunca respondas en hebreo a alguien que escribe en otro idioma; si su mensaje está en otro idioma, responde en el suyo.`
+- Nunca respondas en hebreo a alguien que escribe en otro idioma; si su mensaje está en otro idioma, responde en el suyo.`,
+    zh: `
+## 回复语言（必须遵守）
+- 用户的语言是简体中文。请用中文理解用户的消息，并始终用简体中文回答，即使指令或工具数据是其他语言。
+- 结构化输出（JSON、工具参数、标识符和链接）保持所需格式，不做翻译。
+- 绝不要用希伯来语回复使用其他语言书写的用户；如果对方的消息是其他语言，就用对方的语言回答。`
 };
 
 /** An explicit, per-language instruction appended to every agent's prompt. */

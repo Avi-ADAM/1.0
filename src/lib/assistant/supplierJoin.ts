@@ -28,7 +28,7 @@ export type ServiceArea = z.infer<typeof ServiceAreaSchema>;
 export const SupplierJoinSchema = z.object({
   name: z.string().trim().min(1).max(80),
   email: z.string().trim().toLowerCase().email().max(200),
-  lang: z.enum(['he', 'en', 'ar', 'ru', 'es']).optional(),
+  lang: z.enum(['he', 'en', 'ar', 'ru', 'es', 'zh']).optional(),
   /** What the analysis read — the address or the paragraph. */
   sourceText: z.string().trim().max(8000).optional(),
   blueprint: z.record(z.string(), z.unknown()),

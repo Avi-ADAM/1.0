@@ -1,0 +1,14 @@
+{
+  "tota": "资源总价值",
+  "kindof": "资源类型",
+  "total": "一次性",
+  "perUnit": "按单位",
+  "monthly": "每月",
+  "yearly": "每年",
+  "rent": "租用",
+  "linkto": "报价单链接",
+  "noof": "数量",
+  "shovi": "价值",
+  "shovile": "价值上限",
+  "shovilem": "最高总价值"
+}

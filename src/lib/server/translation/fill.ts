@@ -24,9 +24,20 @@ import { detectLang } from '$lib/translation/detect.js';
 import type { Locale, TranslationHit, TranslationMap, TranslationMode } from '$lib/translation/types.js';
 import type { TranslateEngine, TranslateItem } from './gemini.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
+import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
+const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
+
+/**
+ * Whether a row in this source's language could be stored at all. A source the
+ * local detector reads as a locale the cache cannot hold (`$lib/translation/storable`)
+ * is not worth a request: every row it produced would be refused.
+ */
+export function isStorableSource(source: string): boolean {
+    const lang = detectLang(source).lang;
+    return lang === 'unknown' || isCacheLocale(lang);
+}
 
 export interface FillInput {
     /** The normalized source string, as the collector produced it. */
@@ -72,10 +83,11 @@ export interface FillOptions {
  */
 export async function fillTranslations(
     inputs: FillInput[],
-    { engine, targets = LOCALES, forLocale, model, hits = 0 }: FillOptions
+    { engine, targets: wanted = [...CACHE_LOCALES], forLocale, model, hits = 0 }: FillOptions
 ): Promise<FillOutput> {
     const out: FillOutput = { rows: [], hits: {}, unfilled: [] };
-    if (inputs.length === 0) return out;
+    const targets = wanted.filter(isCacheLocale);
+    if (inputs.length === 0 || targets.length === 0) return out;
 
     // Deduplicate by hash before spending anything: a list page routinely shows
     // the same rikma name on thirty cards, and the cache is content-addressed,
@@ -83,8 +95,13 @@ export async function fillTranslations(
     const byHash = new Map<string, FillInput>();
     for (const input of inputs) {
         const hash = hashSource(input.source);
+        if (!isStorableSource(input.source)) {
+            if (!out.unfilled.includes(hash)) out.unfilled.push(hash);
+            continue;
+        }
         if (!byHash.has(hash)) byHash.set(hash, input);
     }
+    if (byHash.size === 0) return out;
 
     const items: TranslateItem[] = [...byHash].map(([hash, input]) => ({
         id: hash,
@@ -107,7 +124,7 @@ export async function fillTranslations(
         // `unknown` means no rows: a row whose `srcLang` is a guess would put a
         // confident "translated from Hebrew" label on text that was not Hebrew.
         const declared = isLocale(result.detected) ? result.detected : detectLang(input.source).lang;
-        if (!isLocale(declared)) {
+        if (!isLocale(declared) || !isCacheLocale(declared)) {
             out.unfilled.push(hash);
             continue;
         }

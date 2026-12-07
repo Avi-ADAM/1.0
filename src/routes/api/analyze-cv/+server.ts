@@ -19,9 +19,9 @@ const VALID_LANGS = new Set(['he', 'en', 'ar']);
 function pickLang(raw: unknown, cookieLang: string | undefined): 'he' | 'en' | 'ar' {
     const candidate = String(raw ?? cookieLang ?? 'he').toLowerCase();
     if (VALID_LANGS.has(candidate)) return candidate as 'he' | 'en' | 'ar';
-    // The workflow writes he/en/ar only. A Russian or Spanish reader is better
-    // served by English than by Hebrew.
-    return candidate === 'ru' || candidate === 'es' ? 'en' : 'he';
+    // The workflow writes he/en/ar only. A Russian, Spanish or Chinese reader
+    // is better served by English than by Hebrew.
+    return candidate === 'ru' || candidate === 'es' || candidate === 'zh' ? 'en' : 'he';
 }
 
 export const POST: RequestHandler = async ({ request, cookies, url, locals }) => {

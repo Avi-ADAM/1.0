@@ -14,7 +14,7 @@ import {
 const HEBREW = /[\u0590-\u05FF]/;
 
 describe('agent language instructions', () => {
-    it('names all five site languages, each in its own endonym', () => {
+    it('names all six site languages, each in its own endonym', () => {
         for (const lang of AGENT_LANGS) {
             expect(typeof agentLanguageName(lang)).toBe('string');
             expect(agentLanguageName(lang).length).toBeGreaterThan(3);
@@ -23,12 +23,13 @@ describe('agent language instructions', () => {
         expect(agentLanguageName('es')).toContain('Spanish');
         expect(agentLanguageName('ar')).toContain('Arabic');
         expect(agentLanguageName('he')).toContain('Hebrew');
-        expect(new Set(AGENT_LANGS.map(agentLanguageName)).size).toBe(5);
+        expect(agentLanguageName('zh')).toContain('Chinese');
+        expect(new Set(AGENT_LANGS.map(agentLanguageName)).size).toBe(6);
     });
 
     it('gives each language its own directive, and only Hebrew contains Hebrew', () => {
         const directives = AGENT_LANGS.map(agentLanguageDirective);
-        expect(new Set(directives).size).toBe(5);
+        expect(new Set(directives).size).toBe(6);
         for (const lang of AGENT_LANGS) {
             const text = agentLanguageDirective(lang);
             expect(text.length).toBeGreaterThan(80);

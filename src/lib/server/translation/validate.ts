@@ -175,7 +175,7 @@ export interface ShapeResult {
     error?: string;
 }
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
+const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 export const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**

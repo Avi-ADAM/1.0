@@ -35,10 +35,15 @@ describe('detectScript', () => {
 });
 
 describe('detectLang', () => {
-    it('maps the three decisive scripts to their locale', () => {
+    it('maps the four decisive scripts to their locale', () => {
         expect(detectLang('פיתוח אתר הזמנות למרפאה').lang).toBe('he');
         expect(detectLang('تطوير موقع حجز لعيادة').lang).toBe('ar');
         expect(detectLang('Разработка сайта бронирования').lang).toBe('ru');
+        expect(detectLang('为社区诊所开发预约网站').lang).toBe('zh');
+    });
+
+    it('keeps Chinese with a Latin brand in it on the Chinese side', () => {
+        expect(detectLang('为 Acme 社区诊所开发一个在线预约网站').lang).toBe('zh');
     });
 
     it('separates English from Spanish by stop words', () => {
@@ -90,7 +95,7 @@ describe('isAlreadyIn — the identity-row test', () => {
 });
 
 describe('SCRIPT_OF', () => {
-    it('covers all five locales', () => {
-        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'he', 'ru']);
+    it('covers all six locales', () => {
+        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'he', 'ru', 'zh']);
     });
 });

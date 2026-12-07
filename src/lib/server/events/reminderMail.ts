@@ -12,7 +12,7 @@ import { buildIcs } from '$lib/events/ics';
 import type { MailKind } from '$lib/events/reminders';
 import { buildConfirmation, formatWhen, mailLang, renderMail, type MailButton } from './mail';
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
 type Copy = { subject: string; lead: string; note?: string };
 
 const COPY: Record<Lang, Record<Exclude<MailKind, 'confirm'>, Copy> & { buttons: Record<string, string> }> = {
@@ -75,6 +75,18 @@ const COPY: Record<Lang, Record<Exclude<MailKind, 'confirm'>, Copy> & { buttons:
     promoted: { subject: 'Se liberó un lugar: {{title}}', lead: '¡Se liberó un lugar y es tuyo!', note: 'Adjuntamos un archivo de calendario. La entrada se abre en tu página de registro 15 minutos antes del inicio.' },
     newDate: { subject: 'Nueva fecha: {{title}}', lead: 'Se abrió una nueva fecha para el evento del que pediste noticias.' },
     buttons: { myPage: 'Mi registro', join: 'Unirme ahora', recording: 'Ver la grabación', next: 'El siguiente paso', eventPage: 'Página del evento', pick: 'Elegir fecha', whenNew: 'La nueva hora' }
+  },
+  zh: {
+    d1: { subject: '明天：{{title}}', lead: '温馨提醒——我们明天见。', note: '入场入口会在开始前 15 分钟出现在您的报名页面上。' },
+    h1: { subject: '一小时后：{{title}}', lead: '还有一小时就开始了。', note: '入场入口会在开始前 15 分钟出现在您的报名页面上。' },
+    live: { subject: '已经开始：{{title}}', lead: '活动刚刚开始——现在加入还来得及。' },
+    thanks: { subject: '感谢参加：{{title}}', lead: '谢谢您和我们在一起！' },
+    missed: { subject: '错过了？{{title}}', lead: '这次没见到您——这很正常。', note: '您可以在活动页面报名下一场。' },
+    moved: { subject: '时间有变：{{title}}', lead: '您报名的场次时间有变。', note: '附件是更新后的日历文件。如果新时间不合适，可以在活动页面选择其他场次。' },
+    cancelled: { subject: '场次已取消：{{title}}', lead: '您报名的场次已取消，抱歉给您带来不便。', note: '您可以在活动页面选择其他场次。' },
+    promoted: { subject: '有空位了：{{title}}', lead: '空出了一个席位，现在是您的了！', note: '附件是日历文件。入场入口会在开始前 15 分钟出现在您的报名页面上。' },
+    newDate: { subject: '新场次：{{title}}', lead: '您想了解的活动开放了一个新场次。' },
+    buttons: { myPage: '我的报名', join: '立即加入', recording: '观看录像', next: '下一步', eventPage: '活动页面', pick: '选择场次', whenNew: '新时间' }
   }
 };
 

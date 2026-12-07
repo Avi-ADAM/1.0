@@ -14,7 +14,7 @@ import { env } from '$env/dynamic/private';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { localeFromAcceptLanguage } from '../../i18n/acceptLanguage.js';
 
-export const MCP_LANGS = ['he', 'en', 'ar', 'ru', 'es'] as const;
+export const MCP_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'] as const;
 export type McpLang = (typeof MCP_LANGS)[number];
 
 function supported(v: unknown): McpLang | null {

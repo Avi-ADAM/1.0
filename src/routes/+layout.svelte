@@ -110,7 +110,7 @@ onMessage(messaging, (payload) => {
   // Auth screens are the exception: they *are* the login/signup buttons, and a
   // bar offering the same two would only sit on top of the form.
   const AUTH_ROUTES =
-    /^(?:\/(?:he|en|ar|ru|es))?\/(?:login|signup|confirm-email)(?:\/|$)/;
+    /^(?:\/(?:he|en|ar|ru|es|zh))?\/(?:login|signup|confirm-email)(?:\/|$)/;
   // The fair kiosk (/exhibit, docs/inprogress/PLAN_EXHIBITION_MODE.md) is a
   // full-screen installation with its own large controls: no bar, no bot and
   // no floating accessibility button on top of it.

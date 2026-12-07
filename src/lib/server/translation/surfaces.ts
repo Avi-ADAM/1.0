@@ -25,6 +25,7 @@ import { serverDemandLog } from './demand.js';
 import { collect } from '$lib/translation/collect.js';
 import { paragraphs } from '$lib/events/model';
 import { plainForTranslation } from '$lib/translation/richText.js';
+import { isCacheLocale } from '$lib/translation/storable.js';
 import type {
     AutoTranslatePref,
     Locale,
@@ -32,8 +33,9 @@ import type {
     TranslationPayload
 } from '$lib/translation/types.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
-const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
+// A reader whose locale the cache cannot hold reads the surface as off: the
+// author's words, no warm request, no demand entry ($lib/translation/storable).
+const isLocale = isCacheLocale;
 
 /**
  * How many missed strings a page hands back for warming.

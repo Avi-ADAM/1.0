@@ -1,0 +1,279 @@
+{
+  "focus": {
+    "product": "开发一款用于销售的产品",
+    "business": "经营一家企业",
+    "publicService": "志愿服务、任务与资源",
+    "community": "开放任务与资源",
+    "creative": "一起创作"
+  },
+  "reg": {
+    "amuta": "非营利组织编号",
+    "company": "公司编号",
+    "osek": "营业执照编号",
+    "society": "社团编号",
+    "other": "注册编号"
+  },
+  "cta": {
+    "join": "加入我们",
+    "support": "支持我们",
+    "donate": "捐赠",
+    "volunteer": "做志愿者",
+    "contact": "联系我们",
+    "shop": "商店",
+    "book": "预约会面",
+    "website": "访问我们的网站",
+    "learnMore": "了解更多",
+    "subscribe": "获取最新消息"
+  },
+  "door": {
+    "donate": "每一笔捐赠都直接投入工作——而且您能看到用在了哪里",
+    "volunteer": "几个小时或一项任务——按您自己的条件",
+    "contact": "告诉我们您需要什么，我们会联系您",
+    "products": "我们制作和销售的东西",
+    "link": "更多关于我们的信息，请访问我们的网站"
+  },
+  "card": {
+    "addressTitle": "里克玛的新地址",
+    "lookTitle": "公开页面的新外观",
+    "preview": "以提议的外观查看页面",
+    "backToClassic": "恢复为标准公开页面的提议"
+  },
+  "page": {
+    "previewBanner": "这是尚未获批准的提议外观的预览——只有里克玛的成员能看到。",
+    "previewBack": "页面当前的样子",
+    "reports": "报告与透明度",
+    "accessibility": "无障碍声明",
+    "founded": "成立于 {{year}} 年",
+    "missionsEmpty": "目前没有开放的任务或资源——您仍然可以自荐。",
+    "productDetails": "详情与购买",
+    "productHidden": "在发现页中已隐藏——只有里克玛的成员能在这里看到",
+    "contact": {
+      "email": "电子邮箱",
+      "phone": "电话",
+      "address": "地址",
+      "hours": "营业时间"
+    },
+    "heading": {
+      "impact": "我们的影响",
+      "contact": "联系我们",
+      "missions": {
+        "product": "寻找伙伴一起打造",
+        "business": "寻找伙伴",
+        "publicService": "志愿服务与开放任务",
+        "community": "开放任务",
+        "creative": "寻找伙伴一起创作"
+      },
+      "partners": {
+        "product": "伙伴与首批客户",
+        "business": "客户与伙伴",
+        "publicService": "伙伴与支持者",
+        "community": "伙伴",
+        "creative": "伙伴与支持者"
+      }
+    }
+  },
+  "editor": {
+    "title": "地址与外观",
+    "intro": "{{name}}在世人眼中的样子：一个简短的地址，以及在真实公开页面之上的——一行标语、颜色、入口和排列顺序。每一项修改都会提交给成员批准。",
+    "notReady": "地址和外观功能尚未在服务器上启用。您可以设计和预览，但暂时无法保存。",
+    "openProposals": "等待成员处理：",
+    "openAddress": "新地址：{{address}}",
+    "openLook": "公开页面的新外观",
+    "toLev": "在您的心页中批准",
+    "remove": "移除",
+    "address": {
+      "title": "里克玛的地址",
+      "desc": "一个容易记住、方便口头告知和印刷的简短地址。拉丁字母、数字和连字符。",
+      "current": "当前地址：",
+      "label": "地址",
+      "propose": "向里克玛提议",
+      "save": "保存地址",
+      "status": {
+        "checking": "正在检查…",
+        "available": "可用 ✓",
+        "mine": "已经是您的",
+        "current": "这是当前地址",
+        "taken": "已被占用——试试其他名称",
+        "pending": "另一个里克玛已经提议了这个地址，正在等待批准",
+        "unknown": "无法检查——请稍后再试",
+        "empty": "输入一个地址",
+        "tooShort": "至少 3 个字符",
+        "tooLong": "最多 40 个字符",
+        "chars": "只能使用拉丁字母、数字和连字符",
+        "edgeHyphen": "开头和结尾不能是连字符",
+        "doubleHyphen": "不能连续使用两个连字符",
+        "digitsOnly": "还需要字母，不能只有数字",
+        "reserved": "这个名称为平台保留",
+        "review": "这类名称（银行、支付、知名品牌……）需要 1lev1 团队批准——请写信给我们"
+      }
+    },
+    "focus": {
+      "title": "你们一起做什么？",
+      "desc": "每个里克玛都是里克玛——在这里您说明你们一起做什么。它决定印章下方显示哪些入口以及各部分的排列顺序。您已经选好的颜色、文字和图片都会保留。",
+      "hint": {
+        "product": "我们打造什么、谁来打造、如何加入打造",
+        "business": "我们卖什么，以及如何联系我们",
+        "publicService": "我们帮助谁、做过什么、如何捐赠或做志愿者",
+        "community": "页面当前的样子：支持与加入",
+        "creative": "艺术、内容或知识——我们创作了什么、由谁创作"
+      }
+    },
+    "profile": {
+      "title": "印章下方",
+      "desc": "带有里克玛图片和名称的圆形印章始终保留——它表明这是 1lev1 上的一个里克玛。您可以在它下方添加一行文字和注册信息。",
+      "tagline": "标语",
+      "taglineHint": "一句话说明你们做什么。",
+      "regKind": "注册信息",
+      "founded": "成立年份",
+      "donationNote": "捐赠按钮旁的备注",
+      "donationNoteHint": "例如：“捐赠可抵税。”"
+    },
+    "reg": {
+      "none": "无注册编号",
+      "amuta": "注册的非营利组织",
+      "company": "公司",
+      "osek": "持牌或免税企业",
+      "society": "注册社团",
+      "other": "其他注册"
+    },
+    "cta": {
+      "title": "两个入口",
+      "desc": "印章下方有两个入口。默认是“支持这项工作”和“成为其中一员”。在这里，您可以选择每个入口通往哪里、显示什么文字。",
+      "primary": "第一个入口（主色）",
+      "secondary": "第二个入口（第二色）",
+      "addSecondary": "添加第二个入口",
+      "removeSecondary": "移除第二个入口",
+      "kind": "通往哪里",
+      "label": "显示什么文字",
+      "url": "链接地址"
+    },
+    "ctaKind": {
+      "support": "支持与透明度页面",
+      "join": "加入页面",
+      "donate": "捐赠",
+      "volunteer": "志愿服务（加入页面）",
+      "contact": "页面上的联系方式",
+      "products": "页面上的产品",
+      "link": "外部链接"
+    },
+    "style": {
+      "title": "颜色、字体和圆角",
+      "desc": "默认情况下，页面保留平台的金色和粉色。您自己的颜色会在每个页面——主页面、加入页面和支持页面——上替换它们，并为深色背景轻微着色。",
+      "gold": "主色（替代金色）",
+      "pink": "第二色（替代粉色）",
+      "goldOwn": "选择您自己的颜色替代金色",
+      "goldBack": "恢复为金色",
+      "pinkOwn": "选择您自己的颜色替代粉色",
+      "pinkBack": "恢复为粉色",
+      "palette": "推荐颜色",
+      "inkNote": "页面是深色的，因此当颜色用于文字时，我们会把它调亮到便于阅读：",
+      "font": "字体",
+      "headingFont": "标题字体",
+      "corners": "圆角"
+    },
+    "font": {
+      "default": "网站字体",
+      "rubik": "Rubik",
+      "heebo": "Heebo",
+      "assistant": "Assistant",
+      "noto": "Noto（希伯来文、阿拉伯文、拉丁文）",
+      "frank": "Frank Ruhl（衬线）",
+      "secular": "Secular One（标题）"
+    },
+    "corners": {
+      "round": "圆角（与现在相同）",
+      "soft": "柔和",
+      "sharp": "直角"
+    },
+    "media": {
+      "title": "背景照片",
+      "coverHint": "一张宽幅照片，以调暗效果显示在印章后面。至少 1600 像素。",
+      "upload": "上传",
+      "uploading": "正在上传…",
+      "remove": "移除",
+      "focusX": "水平焦点",
+      "focusY": "垂直焦点",
+      "badType": "只能上传 PNG、JPG、WebP 或 GIF 图片。",
+      "failed": "上传失败，请重试。"
+    },
+    "stats": {
+      "title": "数字",
+      "desc": "最多四个数字，展示你们共同完成了什么。",
+      "value": "数字",
+      "label": "它统计的是什么",
+      "add": "添加一个数字"
+    },
+    "partners": {
+      "desc": "支持者、伙伴或客户——最多 12 个，如有链接可附上。",
+      "name": "名称",
+      "url": "链接",
+      "add": "添加"
+    },
+    "contact": {
+      "title": "联系方式与链接"
+    },
+    "links": {
+      "booking": "预约链接",
+      "bookingHint": "Calendly、Google 日历等",
+      "donate": "您的捐赠页面",
+      "donateHint": "如果您有自己的捐赠页面，“捐赠”入口会通往那里。没有的话——则通往里克玛的支持页面。",
+      "reports": "报告与透明度",
+      "reportsHint": "财务报告、GuideStar 等",
+      "accessibility": "无障碍声明",
+      "accessibilityHint": "指向您的无障碍声明的链接。"
+    },
+    "blocks": {
+      "title": "各部分的排列顺序",
+      "desc": "主页面上显示什么、以什么顺序显示。没有内容的部分不会显示。相邻的价值观和任务部分会并排显示。",
+      "up": "上移",
+      "down": "下移"
+    },
+    "block": {
+      "impact": "数字",
+      "about": "我们是谁",
+      "team": "团队",
+      "values": "价值观",
+      "missions": "开放任务与资源",
+      "products": "产品",
+      "partners": "伙伴与支持者",
+      "contact": "联系方式"
+    },
+    "issues": {
+      "primaryLinkMissing": "第一个入口需要一个链接地址。",
+      "secondaryLinkMissing": "第二个入口需要一个链接地址。"
+    },
+    "preview": {
+      "title": "预览",
+      "page": "页面",
+      "pages": {
+        "main": "主页面",
+        "join": "加入",
+        "support": "支持"
+      },
+      "theme": "风格",
+      "personal": "个人",
+      "business": "商务",
+      "scheme": "显示模式",
+      "light": "浅色",
+      "dark": "深色",
+      "width": "宽度",
+      "desktop": "电脑",
+      "mobile": "手机",
+      "note": "这些就是页面本身，即里克玛之外的人看到的样子。修改会立即显示，您可以点击入口在页面之间切换。",
+      "loading": "正在加载页面…"
+    },
+    "submit": {
+      "propose": "向里克玛提议",
+      "save": "保存",
+      "clear": "恢复为标准页面",
+      "busy": "发送中…"
+    },
+    "result": {
+      "applied": "已更新。",
+      "proposed": "提议已在成员的心页中开启。如果在里克玛的回应期限结束前没有人回应，它就会获得批准。",
+      "unchanged": "没有任何变化。",
+      "failed": "无法保存。",
+      "view": "查看"
+    }
+  }
+}

@@ -73,7 +73,8 @@
     "he": "עברית",
     "ar": "العربية",
     "ru": "Русский",
-    "es": "Español"
+    "es": "Español",
+    "zh": "中文"
   },
   "loading": {
     "title": "Cargando un elemento de diseño tridimensional"

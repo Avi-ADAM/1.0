@@ -14,7 +14,7 @@
  * In the recipient's language (CLAUDE.md: the one place a `{ he, en, … }` table
  * is right). On unless `EXHIBIT_MAILS_ENABLED=false`.
  */
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
 interface Copy {
   subject: string;
   hello: string;
@@ -76,6 +76,16 @@ const COPY: Record<Lang, Copy> = {
     button: 'Abrir mi rikma',
     keeps: 'El enlace se guarda 30 días, sin compromiso.',
     ignore: 'Recibiste este correo porque dejaste tu dirección en el stand. No enviaremos más correos a menos que lo pidas.'
+  },
+  zh: {
+    subject: '您在展会上搭建的里克玛：{{idea}}',
+    hello: '{{name}}，您好：',
+    helloNoName: '您好：',
+    built: '您在展会上搭建了一个里克玛：{{idea}}。',
+    waits: '它正在 1💗1 上等您。通过链接，您可以继续把它变成一个真正的里克玛，或者请我们联系您：',
+    button: '打开我的里克玛',
+    keeps: '链接保留 30 天，不附带任何义务。',
+    ignore: '您收到这封邮件，是因为您在展位留下了邮箱地址。除非您主动要求，我们不会再发送邮件。'
   }
 };
 

@@ -31,6 +31,7 @@
 
 import { hashSource } from '$lib/translation/normalize.js';
 import { detectLang } from '$lib/translation/detect.js';
+import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { activeSources, stringsForNode, type BackfillSource } from './backfillSources.js';
 import type { Governor } from './governor.js';
 import { TranslateEngineError, type TranslateEngine } from './gemini.js';
@@ -43,7 +44,9 @@ import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslation
 /** Retryable engine failures in a row before a run gives up for the day. */
 const MAX_RETRYABLE_IN_A_ROW = 3;
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es'];
+// What the cache can hold — buying a locale it cannot keep would re-buy it
+// every run ($lib/translation/storable).
+const LOCALES: Locale[] = [...CACHE_LOCALES];
 
 /** Hashes asked about in one cache-existence query. */
 export const HASHES_PER_CHECK = 200;
@@ -347,6 +350,9 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     // identity row above covered it, and asking the engine would buy nothing.
     const needEngine = outstanding.filter((c) => {
         const detected = detectLang(c.source).lang;
+        // A source in a language the cache cannot store as `srcLang` (Chinese,
+        // today) yields no row the backend accepts: nothing to buy.
+        if (detected !== 'unknown' && !isCacheLocale(detected)) return false;
         const covered = new Set(have.get(c.hash) ?? []);
         if (detected !== 'unknown') covered.add(detected);
         return !locales.every((l) => covered.has(l));

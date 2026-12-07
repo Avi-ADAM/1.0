@@ -1,0 +1,483 @@
+{
+  "title": "心·增长智能代理",
+  "subtitle": "寻找、研究并邀请独立企业——智能代理负责准备，由您来决定。",
+  "nav": {
+    "overview": "概览",
+    "discover": "发现企业",
+    "research": "研究队列",
+    "profiles": "资料准备",
+    "outreach": "外联",
+    "pipeline": "获客管道",
+    "intelligence": "网络洞察",
+    "settings": "设置"
+  },
+  "access": {
+    "not_configured": {
+      "title": "增长智能代理尚未开启",
+      "body": "它需要一个保存记录的地方（服务器上的 GROWTH_STORE=strapi，或一个 GROWTH_STATE_DIR 文件夹）。在此之前，不会保存任何内容，也不会显示任何内容。"
+    },
+    "not_signed_in": {
+      "title": "请先登录",
+      "body": "增长智能代理供平台团队使用。请用您的账户登录。"
+    },
+    "not_operator": {
+      "title": "这个区域供平台团队使用",
+      "body": "只有平台自身里克玛的成员才能操作增长智能代理。"
+    },
+    "check_failed": {
+      "title": "我们无法检查您的访问权限",
+      "body": "检查没有得到回应。请过一分钟再试。"
+    }
+  },
+  "common": {
+    "cancel": "取消",
+    "noteOptional": "备注（可选）",
+    "working": "正在处理…"
+  },
+  "stage": {
+    "discovered": "已发现",
+    "researching": "研究中",
+    "researched": "研究已完成",
+    "profilePrepared": "资料已准备",
+    "awaitingApproval": "等待批准",
+    "invitationReady": "邀请已就绪",
+    "invitationSent": "邀请已发送",
+    "interested": "有兴趣",
+    "onboardingStarted": "已开始入驻",
+    "joined": "已加入",
+    "activeProvider": "活跃提供者",
+    "declined": "已婉拒",
+    "doNotContact": "请勿联系"
+  },
+  "tiles": {
+    "discovered": "已发现的企业",
+    "researched": "已研究",
+    "awaitingProfileApproval": "等待批准的资料",
+    "invitationsReady": "待发送的邀请",
+    "invitationsSent": "已发送的邀请",
+    "interested": "有兴趣",
+    "registered": "已注册的提供者",
+    "active": "活跃提供者",
+    "followUpsDue": "到期的跟进"
+  },
+  "overview": {
+    "next": "建议的下一步行动",
+    "allClear": "目前没有等待您处理的事项。",
+    "empty": "管道中还没有企业。",
+    "start": "添加第一家企业",
+    "open": "打开",
+    "funnel": "转化漏斗",
+    "funnelRule": "每家企业在其到达过的每一步都会被计入，即使它后来婉拒了。百分比是占上一步的比例。",
+    "recent": "最近动态",
+    "noActivity": "还没有动态。"
+  },
+  "next": {
+    "research": "尚未研究：{{count}}。",
+    "approveProfiles": "等待资料批准：{{count}}。",
+    "draftOutreach": "资料已批准但邀请未获批准：{{count}}。",
+    "sendInvitations": "已批准、等待您发送的邀请：{{count}}。",
+    "followUps": "到期的跟进：{{count}}。",
+    "interestedNotJoined": "表示有兴趣但尚未完成入驻：{{count}}。",
+    "newInCategory": "本周新发现的{{category}}企业：{{count}}。",
+    "newInCategoryRegion": "本周在{{region}}新发现的{{category}}企业：{{count}}。",
+    "activate": "已加入——请检查是否为活跃提供者：{{count}}。"
+  },
+  "discover": {
+    "addTitle": "添加企业",
+    "addBody": "记录您找到的一家企业。只写您看到的内容，并说明您在哪里看到的。",
+    "autoTitle": "自动发现",
+    "autoBody": "自动搜索来源是下一阶段的工作。届时，每条结果都会附带其来源，并通过同样的重复检查：",
+    "sources": {
+      "places": "Google 地图 / Places——在配置了 API 密钥时",
+      "websites": "公开的企业网站",
+      "directories": "公开的企业名录，遵守其条款",
+      "social": "公开的社交页面，仅限其条款允许的情况",
+      "network": "已经在 1💗1 网络中的企业"
+    },
+    "rules": "绝不编造企业或联系方式。绝不收集私人数据。尊重每个来源的条款以及适用的外联法规。"
+  },
+  "form": {
+    "name": "企业名称",
+    "website": "网站",
+    "email": "公开电子邮箱",
+    "phone": "公开电话",
+    "country": "国家",
+    "city": "城市",
+    "region": "地区",
+    "category": "类别",
+    "services": "服务",
+    "keywords": "关键词",
+    "size": "规模",
+    "notes": "备注",
+    "lang": "语言",
+    "sourceKind": "您在哪里找到的",
+    "sourceLabel": "来源名称",
+    "sourceUrl": "来源链接",
+    "listHint": "用逗号分隔",
+    "sourceRule": "您输入的每一项详情旁边都会记录来源。",
+    "add": "添加企业",
+    "save": "保存",
+    "openExisting": "打开现有记录"
+  },
+  "source": {
+    "from": "来源：",
+    "none": "未记录来源",
+    "manual": "手动输入",
+    "csv": "CSV 导入",
+    "website": "企业网站",
+    "network": "1💗1 网络",
+    "places": "地图 / Places",
+    "directory": "名录",
+    "social": "社交页面"
+  },
+  "csv": {
+    "title": "从 CSV 导入",
+    "body": "最多 {{max}} 行。需要表头行；列按名称匹配（希伯来语、英语或阿拉伯语）。重复项会被跳过并列出。",
+    "pick": "选择一个 CSV 文件",
+    "found": "有名称的行：{{count}}",
+    "columns": "已识别的列",
+    "missingName": "没有名称的行（已跳过）：{{lines}}",
+    "tooMany": "只会读取前 {{max}} 行。",
+    "import": "导入 {{count}} 行",
+    "imported": "已导入：{{count}}",
+    "duplicates": "作为重复项跳过：{{count}}",
+    "invalid": "有问题的行：{{count}}",
+    "line": "第 {{line}} 行",
+    "dupInFile": "与之前的某一行重复",
+    "dupInStore": "已在管道中",
+    "goResearch": "前往研究队列"
+  },
+  "pipeline": {
+    "views": "视图",
+    "search": "搜索名称、地点、类别…",
+    "stage": "阶段",
+    "anyStage": "任意阶段",
+    "anyCategory": "任意类别",
+    "sort": "排序",
+    "byPriority": "按优先级",
+    "byUpdated": "最近更新",
+    "byName": "按名称",
+    "noneHere": "这个视图中没有企业。",
+    "place": "地点",
+    "research": "研究",
+    "priority": "优先级",
+    "followUp": "跟进",
+    "verifiedOf": "{{total}} 项陈述中已核实 {{verified}} 项"
+  },
+  "view": {
+    "all": "全部",
+    "research": "待研究",
+    "profiles": "待批准的资料",
+    "outreach": "邀请",
+    "followups": "到期的跟进",
+    "interested": "有兴趣",
+    "joined": "已加入",
+    "closed": "已关闭"
+  },
+  "viewHint": {
+    "all": "管道中的所有企业。",
+    "research": "尚未研究，或上一次研究失败。",
+    "profiles": "已研究，有资料需要准备或批准。",
+    "outreach": "资料已批准、但邀请尚未发送。",
+    "followups": "跟进日期已到。",
+    "interested": "已经答应——入驻尚未完成。",
+    "joined": "已加入或活跃的提供者。",
+    "closed": "已婉拒或要求不要联系。无法进行外联。"
+  },
+  "confidence": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "reason": {
+    "gap": "填补空缺（{{value}} 家活跃）",
+    "complements": "与 {{value}} 家提供者互补",
+    "quality": "来源充分（{{value}}% 已核实）",
+    "contact": "有公开联系方式",
+    "lowConfidence": "置信度低（{{value}}% 已核实）",
+    "noResearch": "未研究",
+    "demand": "客户有需求（{{value}} 个开放心愿）"
+  },
+  "detail": {
+    "changeStage": "更改阶段…",
+    "reasonRequired": "原因？（必填）",
+    "apply": "应用",
+    "record": "企业记录",
+    "sources": "它是如何进入管道的"
+  },
+  "research": {
+    "title": "企业洞察",
+    "run": "研究这家企业",
+    "rerun": "再次研究",
+    "running": "研究中…",
+    "empty": "还没有研究。智能代理会阅读企业自己的公开网站，并报告它的发现，每一项陈述都附有证据。",
+    "confidence": "置信度",
+    "status": {
+      "done": "完整",
+      "partial": "部分",
+      "failed": "失败"
+    },
+    "read": "已读取的页面：",
+    "summary": "它做什么",
+    "services": "服务",
+    "products": "产品",
+    "coverage": "地理覆盖范围",
+    "contacts": "在网站上找到的联系方式",
+    "useContact": "使用",
+    "inUse": "使用中",
+    "contactsRule": "这是按模式在页面上找到的，而不是 AI 找到的。只有当它是企业的公开联系方式时才使用。",
+    "aiAnswers": "智能代理的建议——是解读，不是事实",
+    "whyJoin": "这家企业为什么应该加入 1💗1？",
+    "requests": "它能满足哪些客户请求？",
+    "collaboration": "它能与其他提供者合作吗？",
+    "complementary": "互补的企业",
+    "customers": "潜在客户",
+    "keywords": "类别和搜索关键词",
+    "missing": "缺失的信息",
+    "verified": "已核实",
+    "unverified": "未核实"
+  },
+  "problem": {
+    "site": "无法读取网站",
+    "model": "AI 步骤没有运行"
+  },
+  "missing": {
+    "website": "没有网站",
+    "email": "没有公开电子邮箱",
+    "phone": "没有公开电话",
+    "services": "服务不清楚",
+    "coverage": "未说明覆盖区域"
+  },
+  "origin": {
+    "verified": "已核实",
+    "suggested": "AI 建议",
+    "edited": "由您编辑",
+    "ai": "AI 草稿",
+    "verifiedHint": "来自操作员的记录，或在企业页面上找到的证据",
+    "suggestedHint": "由智能代理提出——批准前请检查",
+    "editedHint": "有人修改了这个字段",
+    "aiHint": "由智能代理撰写——批准前请阅读"
+  },
+  "profile": {
+    "title": "拟议的 1💗1 资料",
+    "approved": "已由您批准",
+    "emptyResearched": "根据研究起草资料。",
+    "emptyNoResearch": "您可以仅凭记录起草资料，但先进行研究能给企业主一个更好的起点。",
+    "generate": "起草资料",
+    "regenerate": "重新起草",
+    "regenerateConfirm": "重新起草会替换当前资料，包括您的编辑。继续吗？",
+    "edit": "编辑",
+    "approve": "批准这份资料",
+    "approveRule": "批准意味着您认可这份草稿可以展示给企业主。不会发布任何内容：只有企业主可以发布它。",
+    "editRule": "任何修改都会撤回之前的批准。",
+    "onePerLine": "每行一项",
+    "preview": "预览——企业主初次看到时的样子",
+    "previewRule": "企业主会审阅、更正并作出决定。没有企业主的授权，任何内容都不会出现在 1💗1 上。",
+    "f": {
+      "title": "企业标题",
+      "description": "描述",
+      "coverage": "地理覆盖范围",
+      "website": "网站",
+      "services": "服务",
+      "products": "产品",
+      "categories": "类别",
+      "keywords": "搜索关键词",
+      "social": "社交链接",
+      "capabilities": "相关能力"
+    }
+  },
+  "outreach": {
+    "title": "外联与入驻",
+    "generate": "起草邀请",
+    "regenerate": "重新起草",
+    "needsProfile": "请先批准资料，再批准邀请。",
+    "variants": "消息版本",
+    "kind": {
+      "friendly": "友好",
+      "professional": "专业",
+      "whatsapp": "简短 WhatsApp",
+      "email": "电子邮件"
+    },
+    "origin": {
+      "ai": "AI 草稿",
+      "template": "标准模板",
+      "edited": "已编辑"
+    },
+    "subject": "主题",
+    "body": "消息",
+    "linkHint": "{{token}} 会被替换为企业主的审阅链接。",
+    "approve": "批准这条消息",
+    "approved": "已批准",
+    "closed": {
+      "declined": "这家企业已婉拒",
+      "doNotContact": "这家企业要求不要联系"
+    },
+    "closedBody": "不发送消息、链接或跟进。要重新开启，请更改阶段并说明原因。"
+  },
+  "onboarding": {
+    "title": "企业主的审阅链接",
+    "body": "把资料准备成一份草稿，企业主可以审阅、更正，然后创建——或者不创建。需要已批准的资料和企业的公开电子邮箱。",
+    "prepare": "准备链接",
+    "renew": "准备新链接",
+    "preview": "公开预览",
+    "manage": "企业主的审阅链接",
+    "expires": "有效期至 {{date}}",
+    "hasAccount": "这个电子邮箱已经有 1💗1 账户：链接会把草稿交给该账户。",
+    "claimed": "企业主已于 {{date}} 将草稿领取到其账户中。",
+    "rikmaCreated": "企业主已于 {{date}} 创建了其里克玛。",
+    "openRikma": "打开里克玛"
+  },
+  "send": {
+    "title": "发送——通过您自己的应用",
+    "copy": "复制消息",
+    "copied": "已复制",
+    "whatsapp": "打开 WhatsApp",
+    "email": "打开邮件草稿",
+    "rule": "打开 WhatsApp 或邮件草稿不会发送任何内容，也不会告诉我们消息是否已送达或已读。",
+    "noLink": "还没有审阅链接——消息将不带链接发送。",
+    "didYouSend": "您发送了吗？",
+    "yesSent": "是的，标记为已联系",
+    "notYet": "还没有",
+    "markManually": "我通过其他方式联系了对方",
+    "channel": "渠道",
+    "markContacted": "标记为已联系"
+  },
+  "channel": {
+    "whatsapp": "WhatsApp",
+    "email": "电子邮件",
+    "phone": "电话",
+    "inPerson": "当面",
+    "other": "其他"
+  },
+  "response": {
+    "title": "记录对方的回应",
+    "record": "记录",
+    "interested": "有兴趣",
+    "notNow": "暂不",
+    "declined": "已婉拒",
+    "doNotContact": "要求不要联系",
+    "noAnswer": "没有回应",
+    "question": "提了一个问题",
+    "dncConfirm": "这会关闭对这家企业的外联，并删除其电子邮箱和电话。只保留其身份标识，以确保它永远不会被再次导入。继续吗？"
+  },
+  "followUp": {
+    "title": "跟进",
+    "date": "跟进日期",
+    "next": "下一步",
+    "save": "保存",
+    "rule": "这是给您的提醒。不会自动发送任何内容。"
+  },
+  "log": {
+    "title": "动态历史",
+    "notePlaceholder": "添加备注…",
+    "add": "添加",
+    "you": "您",
+    "system": "系统"
+  },
+  "activity": {
+    "created": "已添加",
+    "imported": "已导入",
+    "edited": "已编辑",
+    "stage": "阶段",
+    "note": "备注",
+    "research": "已研究",
+    "profile": "资料已起草",
+    "profileApproved": "资料已批准",
+    "outreachDrafted": "邀请已起草",
+    "outreachApproved": "邀请已批准",
+    "contacted": "已联系",
+    "response": "回应",
+    "followUp": "已设置跟进",
+    "onboarding": "审阅链接已准备",
+    "claimed": "企业主领取了草稿",
+    "rikmaCreated": "企业主创建了一个里克玛",
+    "activeDetected": "检测为活跃",
+    "inactiveDetected": "变得沉寂（已标记，阶段未变）"
+  },
+  "intel": {
+    "gaps": "提供者网络中的空缺",
+    "noGaps": "数据中暂时没有明显的空缺。",
+    "wanted": "{{category}}：被 {{count}} 家已加入的提供者列为所需伙伴，但没有一家活跃。",
+    "thin": "{{category}}：{{count}} 家活跃提供者。",
+    "thinRegion": "{{region}}的{{category}}：{{count}} 家活跃提供者。",
+    "rule": "来自管道自身的记录和礼宾服务的开放心愿。",
+    "recruitNext": "接下来重点争取谁",
+    "coverage": "按类别和地区的覆盖情况",
+    "inPipeline": "在管道中",
+    "joined": "已加入",
+    "active": "活跃",
+    "metricRule": "成功的标准是活跃提供者的有效覆盖和真实的客户匹配——而不是注册数量。"
+  },
+  "settings": {
+    "config": "配置",
+    "operators": "操作员：里克玛 #{{project}} 的成员（可通过 GROWTH_OPERATOR_IDS 进一步限定）。",
+    "storage": "记录：在服务器上——Strapi 中的 growth-prospect 集合（或 GROWTH_STATE_DIR 中的一个文件），绝不在浏览器中。",
+    "model": "AI：平台的模型链，仅从服务器调用。没有模型时，使用标准模板。",
+    "env": "这些设置位于服务器的环境中，而不在这个页面上。",
+    "rules": "智能代理遵守的规则",
+    "rule": {
+      "noInvent": "绝不编造企业、事实或联系方式。",
+      "sources": "记录每一项事实的来源；始终标明已核实和建议的内容。",
+      "noAutoSend": "不发送任何内容。每一条消息都由人批准并发送。",
+      "consent": "绝不代表企业主接受、签署或发布任何内容。",
+      "dnc": "绝不联系已婉拒或要求不要联系的企业。",
+      "privacy": "只读取公开的企业页面；绝不读取私人数据。",
+      "terms": "跳过条款禁止自动读取的来源（社交网络）。"
+    },
+    "dncTitle": "请勿联系名单（{{count}}）",
+    "dncBody": "这些企业只保留经过哈希处理的身份标识，以便将来的导入能够识别并跳过它们。",
+    "declinedCount": "已婉拒：{{count}}"
+  },
+  "lang": {
+    "he": "希伯来语",
+    "en": "英语",
+    "ar": "阿拉伯语"
+  },
+  "errors": {
+    "NAME_REQUIRED": "名称为必填项。",
+    "BAD_EMAIL": "这个电子邮箱地址看起来不对。",
+    "BAD_PHONE": "这个电话号码看起来不对。",
+    "BAD_WEBSITE": "网站必须是 http(s) 地址。",
+    "BAD_SOURCE_URL": "来源链接必须是 http(s) 地址。",
+    "DUPLICATE": "这家企业已在管道中。",
+    "CLOSED_DOOR": "这家企业已婉拒或要求不要联系。",
+    "REASON_REQUIRED": "请说明您为何要重新开启一家要求不要联系的企业。",
+    "SAME_STAGE": "它已经处于这个阶段。",
+    "PROFILE_NOT_APPROVED": "请先批准资料。",
+    "EMAIL_REQUIRED": "请先添加企业的公开电子邮箱。",
+    "NO_PROFILE": "请先起草资料。",
+    "TEXT_REQUIRED": "请先写点内容。",
+    "BAD_DATE": "请选择未来一年内的日期。",
+    "BAD_FIELD": "其中一个字段无效。",
+    "EMPTY_FILE": "文件为空。",
+    "FILE_TOO_LARGE": "文件太大（最多 1 MB）。",
+    "NO_NAME_COLUMN": "在表头行中没有找到名称列。",
+    "RATE_LIMITED": "准备的链接太多了——请稍后再试。",
+    "NOT_CONFIGURED": "服务器上没有配置增长智能代理。",
+    "NOT_FOUND": "这家企业已不在管道中。",
+    "self": "这是您自己的电子邮箱——链接是给企业主的。",
+    "unverified": "我们暂时无法确认这个电子邮箱。请重试。",
+    "generic": "出了点问题。请重试。"
+  },
+  "demand": {
+    "title": "客户在寻求什么",
+    "unavailable": "暂时无法读取客户需求。",
+    "none": "过去 {{count}} 天内没有带类别的开放心愿。",
+    "summary": "过去 {{days}} 天内有 {{wishes}} 个开放心愿；其中 {{unansweredCount}} 个还没有提议。",
+    "place": "地点",
+    "open": "开放心愿",
+    "noProposal": "还没有提议",
+    "anywhere": "任何地方 / 线上",
+    "privacy": "仅显示数量：心愿的文字、作者和确切位置永远不会在这里显示。选择不参与汇总的心愿不计入。",
+    "gap": "{{category}}：{{wishes}} 位客户在寻求，{{active}} 家活跃提供者。",
+    "gapRegion": "{{region}}的{{category}}：{{wishes}} 位客户在寻求，{{active}} 家活跃提供者。",
+    "unanswered": "{{count}} 个没有任何提议"
+  },
+  "active": {
+    "yes": "活跃提供者：过去 {{days}} 天内有 {{products}} 个产品、{{sales}} 笔销售和 {{proposals}} 项提议。",
+    "no": "尚未活跃：过去 {{days}} 天内有 {{products}} 个产品、{{sales}} 笔销售和 {{proposals}} 项提议。",
+    "checkedAt": "检查于 {{date}}",
+    "never": "尚未检查里克玛的活跃情况。",
+    "check": "立即检查"
+  }
+}

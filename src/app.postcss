@@ -1683,6 +1683,15 @@ body {
   padding-bottom: var(--foot-pad, 0px);
 }
 
+/* Chinese (zh): Heebo and Rubik carry no Han glyphs, so every character fell
+   to whatever face the OS picks for the run — on some systems a Japanese one.
+   Name the Simplified Chinese faces explicitly, after Heebo so digits and
+   Latin words keep the site's own font. */
+html:lang(zh) body {
+  font-family: 'Heebo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+    'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}
+
 body::before {
   content: '';
   position: fixed;

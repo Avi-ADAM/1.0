@@ -19,7 +19,8 @@ const LANG_NAMES: Record<string, string> = {
   en: 'English',
   ar: 'Arabic',
   ru: 'Russian',
-  es: 'Spanish'
+  es: 'Spanish',
+  zh: 'Chinese'
 };
 
 async function viaGroq(audio: Blob, lang: string, key: string): Promise<string> {

@@ -21,6 +21,8 @@
  */
 
 import { collect } from '$lib/translation/collect.js';
+import { CACHE_LOCALES } from '$lib/translation/storable.js';
+import type { Locale } from '$lib/translation/types.js';
 import type { TranslatableString } from '$lib/translation/types.js';
 
 export interface VocabKind {
@@ -58,9 +60,12 @@ export function vocabPageCount(kind: VocabKind, res: unknown): number | null {
     return Number.isFinite(n) ? Number(n) : null;
 }
 
-/** Locales the catalog cache is served for. `he`/`en` stay on Strapi's own rows. */
-export const VOCAB_CACHE_LOCALES = ['ar', 'ru', 'es'] as const;
-export type VocabCacheLocale = (typeof VOCAB_CACHE_LOCALES)[number];
+/**
+ * Locales the catalog cache is served for: what the cache can hold
+ * (`$lib/translation/storable`), minus `he`/`en`, which stay on Strapi's own rows.
+ */
+export const VOCAB_CACHE_LOCALES: readonly Locale[] = CACHE_LOCALES.filter((l) => l !== 'he' && l !== 'en');
+export type VocabCacheLocale = Locale;
 
 export function isVocabCacheLocale(l: unknown): l is VocabCacheLocale {
     return (VOCAB_CACHE_LOCALES as readonly unknown[]).includes(l);

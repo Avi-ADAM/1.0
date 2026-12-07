@@ -1,0 +1,72 @@
+{
+  "error": {
+    "priceRequired": "价格必须大于零",
+    "nameRejected": "名称未通过内容检查（{{reasons}}）",
+    "rikmaMembersOnly": "只有里克玛的成员才能在其中创建产品",
+    "rikmaNameRequired": "里克玛需要一个名称",
+    "rikmaCreateFailed": "无法创建里克玛",
+    "homeRikmaCreateFailed": "无法创建主里克玛",
+    "productCreateFailed": "无法创建产品",
+    "offerCreateFailed": "无法创建任务报价",
+    "offerUpdateFailed": "无法更新任务报价",
+    "resourcePriceRequired": "要把资源发布为产品，需要设定价格",
+    "resourceProductCreateFailed": "无法从资源创建产品",
+    "wishConsentClosed": "这项同意已经结束——里克玛和交易都已创建。您可以在“交易”中找到它们。",
+    "wishNoProduct": "还没有组装好的产品——请先邀请提供者并制定计划",
+    "wishNoParts": "计划中没有需要完成的部分——请先添加任务或资源",
+    "wishUnassignedParts": "还有 {{count}} 个部分没有获批准的提供者——暂时无法结束这项同意",
+    "wishNoProviders": "没有找到计划中获批准的提供者",
+    "wishWeaveCreateFailed": "无法创建伙伴里克玛",
+    "wishProductLinkFailed": "无法将产品关联到里克玛",
+    "wishSheirutpendCreateFailed": "无法开启同意（Sheirutpend）",
+    "wishDealCreateFailed": "里克玛已创建，但无法开启交易——您可以在“交易”中重试",
+    "nameRequired": "名称为必填项"
+  },
+  "moderation": {
+    "empty": "空白",
+    "too_long": "过长",
+    "link": "链接",
+    "contact": "联系方式",
+    "spam": "重复字符",
+    "blocked_word": "屏蔽词",
+    "other": "其他"
+  },
+  "wish": {
+    "untitled": "心愿",
+    "partnersRikma": "{{name}} - 伙伴里克玛",
+    "rikmaDescription": "根据心愿“{{name}}”创建的伙伴里克玛。",
+    "chatSeed": "圆满了——伙伴里克玛已创建，交易正在路上。💗"
+  },
+  "meeting": {
+    "alreadyLiveTitle": "会议正在进行",
+    "alreadyLiveMessage": "会议已经开始——现在就加入！",
+    "startedTitle": "会议已开始！",
+    "startedMessage": "所有参与者都已就绪——会议正在进行！",
+    "readyTitle": "就绪！",
+    "waitingFor": "还在等待 {{count}} 位参与者...",
+    "waitingTitle": "正在等待参与者...",
+    "waitingApproval": "等待 {{count}} 位参与者批准",
+    "meetingReadyTitle": "会议已就绪！",
+    "allOnline": "会议的所有人都已上线：{{name}}"
+  },
+  "donation": {
+    "supporter": "一位支持者",
+    "forMission": "用于任务：{{name}}",
+    "stipend": "用于资助其生活津贴（{{rate}}/小时）",
+    "stipendWithBudget": "用于资助其生活津贴（{{rate}}/小时，最多 {{budget}}）",
+    "contact": "联系方式：{{contact}}"
+  },
+  "assistant": {
+    "leftoverTitle": "导入中的更多内容"
+  },
+  "cv": {
+    "badRequest": "无效请求",
+    "minChars": "请用至少 {{count}} 个字符介绍您自己",
+    "noFile": "没有收到文件",
+    "tooLarge": "文件过大——最大 5MB",
+    "badFormat": "不支持的格式。请上传 PDF、Word（.docx）或文本文件",
+    "overloaded": "AI 服务目前繁忙。请约半分钟后再试。",
+    "failed": "分析文件时出错",
+    "unexpected": "意外错误，请重试"
+  }
+}

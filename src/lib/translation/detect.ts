@@ -12,14 +12,14 @@
  * gets stored as `srcLang` and what the "תורגם מעברית" line is built from.
  * Nothing here is ever written to the cache as fact.
  *
- * Three scripts are decisive on this site — Hebrew, Arabic, Cyrillic map to
- * `he`, `ar`, `ru`. Latin is not: `en` and `es` share it, so Latin text is
+ * Four scripts are decisive on this site — Hebrew, Arabic, Cyrillic and Han
+ * map to `he`, `ar`, `ru`, `zh`. Latin is not: `en` and `es` share it, so Latin text is
  * separated by a small stop-word vote and falls back to `unknown`.
  */
 
 import type { DetectedLang, Locale } from './types.js';
 
-export type Script = 'hebrew' | 'arabic' | 'cyrillic' | 'latin' | 'unknown';
+export type Script = 'hebrew' | 'arabic' | 'cyrillic' | 'han' | 'latin' | 'unknown';
 
 export interface Detection {
     lang: DetectedLang;
@@ -32,6 +32,7 @@ const RANGES: Array<[Script, RegExp]> = [
     ['hebrew', /[\u0590-\u05ff\ufb1d-\ufb4f]/u],
     ['arabic', /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u],
     ['cyrillic', /[\u0400-\u052f\u2de0-\u2dff\ua640-\ua69f]/u],
+    ['han', /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u],
     ['latin', /[A-Za-z\u00c0-\u024f]/u]
 ];
 
@@ -40,6 +41,7 @@ export const SCRIPT_OF: Record<Locale, Script> = {
     he: 'hebrew',
     ar: 'arabic',
     ru: 'cyrillic',
+    zh: 'han',
     en: 'latin',
     es: 'latin'
 };
@@ -57,7 +59,7 @@ const STOPWORDS: Record<'en' | 'es', string[]> = {
 /** Per-script letter counts. Everything that is not a letter is ignored. */
 function countByScript(s: string): Record<Script, number> {
     const counts: Record<Script, number> = {
-        hebrew: 0, arabic: 0, cyrillic: 0, latin: 0, unknown: 0
+        hebrew: 0, arabic: 0, cyrillic: 0, han: 0, latin: 0, unknown: 0
     };
     for (const ch of s) {
         if (!/\p{L}/u.test(ch)) continue;
@@ -123,6 +125,7 @@ export function detectLang(s: string): Detection {
     if (script === 'hebrew') return { lang: 'he', script, confidence: share };
     if (script === 'arabic') return { lang: 'ar', script, confidence: share };
     if (script === 'cyrillic') return { lang: 'ru', script, confidence: share };
+    if (script === 'han') return { lang: 'zh', script, confidence: share };
 
     if (script === 'latin') {
         const vote = voteLatin(s);

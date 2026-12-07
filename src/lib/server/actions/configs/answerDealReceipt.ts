@@ -35,14 +35,16 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     en: 'The customer wrote what is still missing',
                     ar: 'كتبت الزبونة ما زال ناقصًا',
                     ru: 'Клиентка написала, чего ещё не хватает',
-                    es: 'La clienta escribió lo que aún falta'
+                    es: 'La clienta escribió lo que aún falta',
+                    zh: '客户写下了还缺少的东西'
                   },
                   body: {
                     he: 'אפשר לראות את הרשימה בעמוד העסקה. כשזה מתוקן, מסמנים שוב שהעבודה נמסרה.',
                     en: 'The list is on the deal page. Once it is fixed, mark the deal delivered again.',
                     ar: 'القائمة في صفحة الصفقة. حين يُصلَح ذلك، علّموا الصفقة كمسلّمة من جديد.',
                     ru: 'Список — на странице сделки. Когда всё исправлено, снова отметьте сделку переданной.',
-                    es: 'La lista está en la página del trato. Cuando esté arreglado, marquen el trato como entregado otra vez.'
+                    es: 'La lista está en la página del trato. Cuando esté arreglado, marquen el trato como entregado otra vez.',
+                    zh: '清单在交易页面上。处理好之后，请再次将交易标记为已交付。'
                   }
                 }
               : {
@@ -51,14 +53,16 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     en: 'The customer confirmed receiving it',
                     ar: 'أكدت الزبونة الاستلام',
                     ru: 'Клиентка подтвердила получение',
-                    es: 'La clienta confirmó que lo recibió'
+                    es: 'La clienta confirmó que lo recibió',
+                    zh: '客户已确认收货'
                   },
                   body: {
                     he: 'העסקה נמסרה והתקבלה.',
                     en: 'The deal was delivered and received.',
                     ar: 'سُلّمت الصفقة واستُلمت.',
                     ru: 'Сделка передана и получена.',
-                    es: 'El trato se entregó y se recibió.'
+                    es: 'El trato se entregó y se recibió.',
+                    zh: '交易已交付并已收货。'
                   }
                 },
           intent: answer === 'defects' ? 'consent' : 'outcome',

@@ -1,0 +1,42 @@
+{
+  "costShape": {
+    "label": "团体中如何分摊费用",
+    "perUnit": "按参与者",
+    "shared": "由所有人分担",
+    "stepped": "每组一个单位",
+    "stepCapacity": "每单位的参与者人数",
+    "perUnitHint": "每位参与者都需要自己的一份，比如机票或一顿饭。",
+    "sharedHint": "整个团体共用一笔费用。加入的人越多，每人付得越少。比如导游。",
+    "steppedHint": "每 {{capacity}} 位参与者增加一个单位，比如一辆大巴或一个房间。",
+    "forGroup": "这个产品也将面向团体提供（需求池）",
+    "forGroupHint": "仅当多人在同一个共享出发团中一起购买时适用。届时，您可以为每项任务和资源设定其费用如何在参与者之间分摊。"
+  },
+  "tag": {
+    "perUnit": "按参与者",
+    "shared": "由所有人分担",
+    "stepped": "每 {{capacity}} 人一个"
+  },
+  "departure": {
+    "now": "现在",
+    "ceiling": "最多",
+    "dropAt": "满 {{count}} 位参与者时",
+    "linesTitle": "价格由什么构成",
+    "note": "您在这里签署的不是一个价格。价格随团体规模变动，每次上涨都会通知您。在价格锁定之前，您随时可以退出，并获得全额退款。未经您的明确同意，价格绝不会超过上限。",
+    "lockAt": "价格将于 {{date}} 锁定",
+    "fromProduct": "来自里克玛的产品",
+    "fixedPrice": "固定价格",
+    "pickProduct": "选择一个产品",
+    "noProducts": "您的里克玛还没有有效的组合产品。",
+    "priceDerived": "价格来自产品：费用除以参与者人数，加上里克玛的利润率。无需输入价格。",
+    "curveTitle": "按团体规模计算的每位参与者价格",
+    "participants": "参与者",
+    "pricePer": "每位参与者的价格",
+    "riseWarn": "第 {{count}} 位参与者会让所有人的价格上涨。可以考虑把上限设在阶梯边界上。",
+    "ceilingShown": "加入者将看到的上限",
+    "consentTitle": "价格超过了您加入时看到的上限",
+    "consentBody": "要留下，请在 {{date}} 前确认。没有您的确认，您将退出——不收费，全额退款。",
+    "consentNewCeiling": "今后的上限",
+    "stay": "是的，我留下",
+    "notForMe": "这个价格不适合我"
+  }
+}

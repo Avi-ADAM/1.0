@@ -10,7 +10,7 @@
  * navigations and belong in an `<a>`: crawlable, middle-clickable, and
  * usable with the keyboard without any of the handlers a button would need.
  *
- * @param {string} locale The active locale ('he' | 'en' | 'ar' | 'ru' | 'es').
+ * @param {string} locale The active locale ('he' | 'en' | 'ar' | 'ru' | 'es' | 'zh').
  * @param {string} [from] Optional destination to return to after signing up.
  * @returns {string}
  */

@@ -19,7 +19,7 @@
 import { browser } from '$app/environment';
 import { normalizeForHash } from './normalize.js';
 
-const LOCALES = ['ar', 'ru', 'es'] as const;
+const LOCALES = ['ar', 'ru', 'es', 'zh'] as const;
 type CatalogLocale = (typeof LOCALES)[number];
 
 const STORE_KEY = (l: string) => `vocabT:${l}`;

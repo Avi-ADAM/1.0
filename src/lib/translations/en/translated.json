@@ -9,7 +9,8 @@
         "en": "English",
         "ar": "Arabic",
         "ru": "Russian",
-        "es": "Spanish"
+        "es": "Spanish",
+        "zh": "Chinese"
     },
     "pref": {
         "title": "Translating what members write",

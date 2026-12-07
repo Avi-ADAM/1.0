@@ -12,7 +12,7 @@
 import website from '$lib/config/website';
 
 export const SITE = String(website.siteUrl).replace(/\/+$/, '');
-export const LANGS = ['he', 'en', 'ar', 'ru', 'es'];
+export const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 
 /** The language the *address* asked for — `?lang=` when valid, else Hebrew (the default). */
 export function askedLang(url) {

@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "我的资源日历",
+    "sub": "每项资源何时被占用、由谁占用",
+    "all": "所有资源",
+    "single": "单项资源",
+    "block_dates": "封锁日期",
+    "back_to_profile": "返回个人资料",
+    "project_title": "里克玛的资源日历",
+    "project_sub": "里克玛持有什么、持有到何时，以及向外提供什么"
+  },
+  "calendar": {
+    "view_label": "视图",
+    "view_list": "列表",
+    "view_month": "月",
+    "view_week": "周",
+    "filter_resource": "资源",
+    "filter_clear": "清除",
+    "filter_party": "持有方",
+    "party_project": "里克玛",
+    "party_sheirut": "客户",
+    "party_user": "个人",
+    "party_none": "自行封锁",
+    "live_only": "仅显示进行中的",
+    "empty": "此时间段内没有预订",
+    "today": "今天",
+    "open_ended": "无结束日期",
+    "loading": "正在加载日历…",
+    "grid_failed": "日历网格无法加载。列表仍可使用。"
+  },
+  "status": {
+    "hold": "等待批准",
+    "confirmed": "已批准",
+    "active": "使用中",
+    "done": "已结束",
+    "cancelled": "已取消"
+  },
+  "source": {
+    "rikma": "里克玛",
+    "concierge": "客户",
+    "personal": "个人",
+    "blackout": "已封锁",
+    "external": "外部"
+  },
+  "model": {
+    "label": "占用类型",
+    "exclusive": "单件——按日期范围占用",
+    "pooled": "库存——可同时提供多件",
+    "unlimited": "无限——数字资源，永不被占用",
+    "consumable": "消耗品——交出后不再归还",
+    "capacity": "件数",
+    "lead_time": "两次出借之间的间隔（小时）"
+  },
+  "overlap": {
+    "requested": "申请的",
+    "free": "您这边空闲",
+    "days": "重叠 {{count}} 天",
+    "none": "日期不重叠",
+    "full": "完全重叠",
+    "next_free": "空闲起始于",
+    "propose_other": "提议其他日期",
+    "out_of_window": "超出您提供的范围"
+  },
+  "conflict": {
+    "released_title": "提议已释放",
+    "released_body": "该资源已批准给另一个与这些日期重叠的提议。您可以提议不同的日期。",
+    "two_claims": "同一日期有两个申请"
+  },
+  "cycles": {
+    "title": "按月周期：{{name}}",
+    "intro": "每个周期都是一次单独的投票，有各自的金额。在这里，您一键签署全部周期。",
+    "introResponsible": "您负责这项资源：每个月记录的金额就是该行显示的金额。签署前您可以更正。",
+    "cycle": "第 {{count}} 个周期",
+    "planned": "计划",
+    "reported": "已报告",
+    "awaitingReport": "等待 {{name}} 报告金额",
+    "signedAlready": "您已签署",
+    "total": "合计",
+    "signAll": "签署 {{count}} 个周期",
+    "signOne": "签署本周期",
+    "signing": "正在签署…",
+    "signedCount": "已签署 {{count}} 个周期。",
+    "failedCount": "{{count}} 个周期未能签署。您可以重试。",
+    "nothingToSign": "这项资源没有等待您签署的周期。",
+    "otherWays": "想提议另一个金额，或就某个月进行讨论？请在心页上该月的卡片中进行。",
+    "toLev": "前往心页中的卡片",
+    "notFound": "在这个里克玛中找不到这项资源。"
+  }
+}

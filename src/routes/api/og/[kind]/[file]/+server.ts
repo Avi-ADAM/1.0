@@ -14,7 +14,7 @@ import { ogLang } from '$lib/server/og/labels.js';
 import { renderCardPng } from '$lib/server/og/render.js';
 
 /**
- * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es)
+ * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es|zh)
  *
  * The share card behind a public demand page's `og:image` — see
  * PLAN_MARKETING_GLOBAL §4 (loops 1 and 4) and `$lib/server/og/cards.ts`.

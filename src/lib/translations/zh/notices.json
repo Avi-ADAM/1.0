@@ -1,0 +1,94 @@
+{
+  "hub": {
+    "vote": "{{kind}}：里克玛“{{rikma}}”中的“{{what}}”",
+    "voteUntitled": "里克玛“{{rikma}}”中的{{kind}}",
+    "cycle": "里克玛“{{rikma}}”中“{{what}}”的月度周期"
+  },
+  "bell": {
+    "title": "通知",
+    "empty": "目前没有通知",
+    "pendingOffers": "{{count}} 条新的",
+    "untitled": "未命名心愿"
+  },
+  "ui": {
+    "more": "还有 {{count}} 条",
+    "expand": "打开",
+    "clock": "无人回复——将自动批准：{{when}}",
+    "needsSignature": "沉默不会批准这一项：它在等待签名。",
+    "approve": "批准",
+    "approving": "发送中…",
+    "signed": "已签署 ✓——正在等待其他人",
+    "moved": "此后条款有变——打开查看新版本",
+    "failed": "批准未能完成。请打开后在那里重试。",
+    "hide": "隐藏",
+    "hideClock": "隐藏不会停止时钟：如果没有回复，它将自动批准：{{when}}。",
+    "hideConfirm": "仍然隐藏",
+    "hideCancel": "取消",
+    "showHidden": "显示已隐藏的（{{count}}）",
+    "unhide": "恢复"
+  },
+  "wish": {
+    "someNeed": "心愿中的一项需求",
+    "product": "{{who}} 为心愿“{{wish}}”提供的报价：“{{product}}”",
+    "offer": "{{who}} 就心愿“{{wish}}”中的“{{item}}”提供的报价",
+    "counter": "{{who}} 就心愿“{{wish}}”中的“{{item}}”提出的反报价",
+    "counterAnon": "关于心愿“{{wish}}”中“{{item}}”的反报价",
+    "invite": "{{who}} 的邀请：心愿“{{wish}}”中的“{{item}}”",
+    "inviteAnon": "邀请：心愿“{{wish}}”中的“{{item}}”"
+  },
+  "deal": {
+    "somePart": "交易的一部分",
+    "offer": "{{who}} 提出承担交易“{{deal}}”中的“{{item}}”——等待您的签名",
+    "edit": "{{who}} 申请更改交易“{{deal}}”中的“{{item}}”",
+    "editAnon": "申请更改交易“{{deal}}”中的“{{item}}”",
+    "due": "交易“{{deal}}”的应付款项",
+    "part": "确认收到交易“{{deal}}”中您那一部分的款项"
+  },
+  "lev": {
+    "someItem": "里克玛中的一项内容",
+    "someWish": "一个心愿",
+    "pends": "在里克玛“{{rikma}}”中新建任务“{{item}}”的提议",
+    "pmashes": "在里克玛“{{rikma}}”中新建资源“{{item}}”的提议",
+    "askedcoin": "{{who}} 申请加入里克玛“{{rikma}}”中的任务“{{item}}”",
+    "askedcoinAnon": "申请加入里克玛“{{rikma}}”中的任务“{{item}}”",
+    "askedm": "{{who}} 提出向里克玛“{{rikma}}”提供“{{item}}”",
+    "askedmAnon": "提出向里克玛“{{rikma}}”提供“{{item}}”",
+    "fiapp": "{{who}} 报告：里克玛“{{rikma}}”中的“{{item}}”已完成",
+    "fiappAnon": "报告：里克玛“{{rikma}}”中的“{{item}}”已完成",
+    "fiappHours": "{{who}} 就里克玛“{{rikma}}”中的“{{item}}”提交的小时报告",
+    "fiappHoursAnon": "关于里克玛“{{rikma}}”中“{{item}}”的小时报告",
+    "wegets": "{{who}} 报告：“{{item}}”已交付给里克玛“{{rikma}}”",
+    "wegetsAnon": "报告：“{{item}}”已交付给里克玛“{{rikma}}”",
+    "wishoffer": "{{who}} 就心愿“{{wish}}”中的“{{item}}”提供的报价",
+    "wishofferAnon": "关于心愿“{{wish}}”中“{{item}}”的报价",
+    "saleClaim": "里克玛“{{rikma}}”中报告了一笔“{{item}}”的销售——报告称款项在您那里",
+    "decision": "里克玛“{{rikma}}”中的决策：{{what}}",
+    "archive": "{{who}} 提议从里克玛“{{rikma}}”中移除“{{item}}”",
+    "archiveAnon": "从里克玛“{{rikma}}”中移除“{{item}}”的提议",
+    "release": "{{who}} 提议释放里克玛“{{rikma}}”中的“{{item}}”",
+    "releaseAnon": "释放里克玛“{{rikma}}”中“{{item}}”的提议",
+    "addHours": "{{who}} 申请为里克玛“{{rikma}}”中的“{{item}}”增加 {{count}} 小时",
+    "addHoursAnon": "申请为里克玛“{{rikma}}”中的“{{item}}”增加 {{count}} 小时",
+    "addHoursOne": "{{who}} 申请为里克玛“{{rikma}}”中的“{{item}}”增加一小时",
+    "addHoursOneAnon": "申请为里克玛“{{rikma}}”中的“{{item}}”增加一小时",
+    "removeHours": "{{who}} 申请从里克玛“{{rikma}}”中的“{{item}}”削减 {{count}} 小时",
+    "removeHoursAnon": "申请从里克玛“{{rikma}}”中的“{{item}}”削减 {{count}} 小时",
+    "removeHoursOne": "{{who}} 申请从里克玛“{{rikma}}”中的“{{item}}”削减一小时",
+    "removeHoursOneAnon": "申请从里克玛“{{rikma}}”中的“{{item}}”削减一小时",
+    "edit": "{{who}} 申请更改里克玛“{{rikma}}”中的“{{item}}”",
+    "editAnon": "申请更改里克玛“{{rikma}}”中的“{{item}}”",
+    "haluk": "里克玛“{{rikma}}”中的利润分配提议“{{item}}”",
+    "fallback": "{{kind}}：{{what}}"
+  },
+  "term": {
+    "raise": "+{{value}}"
+  },
+  "notify": {
+    "openRikma": "在里克玛中打开",
+    "openLev": "在心页中打开"
+  },
+  "task": {
+    "approve": "待办“{{item}}”已交给您，正等待您的同意",
+    "validate": "待办“{{item}}”已报告完成，正等待您检查"
+  }
+}

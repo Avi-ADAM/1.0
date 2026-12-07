@@ -100,6 +100,16 @@
       cta: 'Отчёт в центре продаж',
       link: 'https://www.1lev1.com/deals/sales-center',
       footer: '1💗1 - Вместе проще!'
+    },
+    zh: {
+      title: '定期销售 - 月度申报 🔁',
+      greeting: `${username}，您好：`,
+      intro: `该申报本月（${monthLabel}）"${productName}"${projectName ? `（里克玛"${projectName}"）` : ''}的实际收入了。`,
+      amountLabel: '预计金额',
+      ask: '请前往销售中心，确认或更新本月实际收到的金额——0 也是有效的申报（已取消的长期付款也可以在那里关闭）。',
+      cta: '前往销售中心申报',
+      link: 'https://www.1lev1.com/deals/sales-center',
+      footer: '1💗1 - 一起，我们做得到'
     }
   });
 
@@ -143,6 +153,16 @@
       cta: 'Обновить на странице сделок',
       link: 'https://www.1lev1.com/deals',
       footer: '1💗1 - Вместе проще!'
+    },
+    zh: {
+      title: '长期付款 - 月度更新 💳',
+      greeting: `${username}，您好：`,
+      intro: `"${productName}"${projectName ? `（来自"${projectName}"）` : ''}的月度申报窗口（${monthLabel}）已开启。`,
+      amountLabel: '预计金额',
+      ask: '请前往交易页面，填写您本月转账的金额，以便卖家确认收款。0 也是有效的更新。',
+      cta: '在交易页面更新',
+      link: 'https://www.1lev1.com/deals',
+      footer: '1💗1 - 一起，我们做得到'
     }
   });
 

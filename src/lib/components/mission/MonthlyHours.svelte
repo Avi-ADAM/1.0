@@ -63,7 +63,7 @@
   );
 
   let locale = $derived(
-    $lang === 'he' ? 'he-IL' : $lang === 'ar' ? 'ar' : $lang === 'ru' ? 'ru-RU' : $lang === 'es' ? 'es-ES' : 'en-GB'
+    $lang === 'he' ? 'he-IL' : $lang === 'ar' ? 'ar' : $lang === 'ru' ? 'ru-RU' : $lang === 'es' ? 'es-ES' : $lang === 'zh' ? 'zh-CN' : 'en-GB'
   );
 
   function monthLabel(key) {
