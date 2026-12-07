@@ -410,7 +410,8 @@
       "close": "Close",
       "save": "Save",
       "saved": "Sale tagged",
-      "removed": "Tag removed"
+      "removed": "Tag removed",
+      "fromOrder": "The order's customer — this sale is counted through its order"
     }
   },
   "connect": {

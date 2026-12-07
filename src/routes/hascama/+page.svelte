@@ -133,23 +133,10 @@ regHelperL = 0;
 </script>
 
 <svelte:head>
-  <title>{$lang === 'he' ? 'הסכמה · 1lev1' : 'Agreement · 1lev1'}</title>
-  <meta
-    name="description"
-    content={$lang === 'he'
-      ? 'הצהרת העקרונות של 1lev1 - חיים בחופש, בהסכמה הדדית ובלי אלימות'
-      : '1lev1 principles declaration - living in freedom, mutual agreement and without violence'}
-  />
-  <meta
-    property="og:title"
-    content={$lang === 'he' ? 'הסכמה · 1lev1' : 'Agreement · 1lev1'}
-  />
-  <meta
-    property="og:description"
-    content={$lang === 'he'
-      ? 'הצהרת העקרונות של 1lev1 - חיים בחופש, בהסכמה הדדית ובלי אלימות'
-      : '1lev1 principles declaration - living in freedom, mutual agreement and without violence'}
-  />
+  <title>{$t('home.amana.pageTitle')}</title>
+  <meta name="description" content={$t('home.amana.pageDescription')} />
+  <meta property="og:title" content={$t('home.amana.pageTitle')} />
+  <meta property="og:description" content={$t('home.amana.pageDescription')} />
   <meta property="og:type" content="website" />
   <!-- The vendored NagishLi toolbar used to be loaded here, for this page alone
        out of ~90, and it never actually ran. It has been removed along with its

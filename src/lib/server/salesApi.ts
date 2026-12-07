@@ -155,7 +155,7 @@ export const SALE_LIST_MAX_LIMIT = 100;
 
 export interface SaleListQuery {
   customerRef: string | null;
-  /** Only sales nobody tagged yet — what is left to attribute. */
+  /** Only sales nobody tagged yet and that are not order lines — what is left to attribute. */
   untagged: boolean;
   updatedSince: string | null;
   limit: number;
@@ -235,7 +235,10 @@ export function saleListFilter(
     { or: [{ isStakeIncome: { null: true } }, { isStakeIncome: { eq: false } }] }
   ];
   if (q.customerRef) and.push({ customerRef: { eq: q.customerRef } });
-  if (q.untagged) and.push({ customerRef: { null: true } });
+  // A sale that is a line of an order is attributed through the order (its
+  // customerRef is on the order, `GET /orders` lists it) — never left to tag,
+  // or the same payment would be counted twice.
+  if (q.untagged) and.push({ customerRef: { null: true } }, { order: { id: { null: true } } });
   if (q.updatedSince) and.push({ updatedAt: { gte: q.updatedSince } });
   const after = q.cursor ? decodeOrderCursor(q.cursor) : null;
   if (after) {

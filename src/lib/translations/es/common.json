@@ -130,7 +130,8 @@
     "signup": "Registrarse",
     "why": "Por qué importa",
     "learnLabel": "Información y guías",
-    "back": "Atrás"
+    "back": "Atrás",
+    "app": "App para Windows"
   },
   "quickCreate": {
     "open": "Crear rápidamente",
@@ -283,5 +284,9 @@
   "joinPage": {
     "title": "{{name}} - Unirse",
     "description": "Postúlate a la rikma {{name}}, con tus propias condiciones"
+  },
+  "store": {
+    "badgeTop": "Disponible en",
+    "newTab": "(se abre en una pestaña nueva)"
   }
 }

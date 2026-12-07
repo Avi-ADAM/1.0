@@ -97,6 +97,9 @@ webhook `order.paid` ומייל "שולם" לקונה — כרגיל.
 - `Sale.customerRef` (string, ‏maxLength 64, לא private) ב-1.0b; אותו אלפבית כמו בהזמנה (`customerRefOf`).
 - פעולה אחת, `setSaleCustomerRef` (כל חבר ברקמה): מתייגת, מתקנת או מסירה (`''`). **רישום בלבד** — סכום,
   מחזיק, `saleClaim` וחלוקה לא נקראים ולא נכתבים, ולכן אין הסכמה. מכירה של רקמה אחרת = `NOT_FOUND`.
+- **בלי ספירה כפולה:** מכירה שהיא שורה בהזמנה לא מתויגת (‏409 `SALE_IN_ORDER`) ולא מופיעה ב-`untagged=true` —
+  הלקוח שלה הוא ה-`customerRef` של ההזמנה, ו-`GET /orders` כבר סופר אותה. במסך היא מציגה את לקוח ההזמנה.
+  חישוב תוקף אצלם = הזמנות + מכירות עם `orderRef: null`.
 - **במסך:** עמודת "לקוח" בטבלת המכירות (`/moach/[pid]/sales/manage/sales`), כפתור "תיוג לקוח" בכל שורה
   (`SaleCustomerDialog`), סינון "רק בלי לקוח", חיפוש לפי המזהה ועמודה ב-CSV.
 - **ב-API:** `POST /sales` מקבל `customerRef` (retry של אותו `externalId` מתייג את הקיימת; נרשמה ולא

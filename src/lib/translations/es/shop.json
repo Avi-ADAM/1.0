@@ -410,7 +410,8 @@
       "close": "Cerrar",
       "save": "Guardar",
       "saved": "Venta etiquetada",
-      "removed": "Etiqueta quitada"
+      "removed": "Etiqueta quitada",
+      "fromOrder": "El cliente del pedido — esta venta se cuenta a través de su pedido"
     }
   },
   "connect": {

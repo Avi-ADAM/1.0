@@ -129,7 +129,8 @@
     "signup": "Sign up",
     "why": "Why this matters",
     "learnLabel": "Info & guides",
-    "back": "Back"
+    "back": "Back",
+    "app": "Windows app"
   },
   "quickCreate": {
     "open": "Quick create",
@@ -282,5 +283,9 @@
   "joinPage": {
     "title": "{{name}} - Join",
     "description": "Nominate yourself to the rikma {{name}} - on your own terms"
+  },
+  "store": {
+    "badgeTop": "Get it from",
+    "newTab": "(opens in a new tab)"
   }
 }

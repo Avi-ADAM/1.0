@@ -873,6 +873,7 @@ function statusOfOrderError(code: string | undefined): number {
     case 'ORDER_CANCELLED':
     case 'INVALID_TRANSITION':
     case 'PAYMENT_PENDING':
+    case 'SALE_IN_ORDER':
       return 409;
     case 'NOT_HOLDER':
     case 'HOLDER_NOT_MEMBER':

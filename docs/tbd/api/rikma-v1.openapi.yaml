@@ -694,6 +694,11 @@ paths:
 
         - **כל המכירות של לקוח אחד:** `?customerRef=u_42`.
         - **מה שעוד לא שויך:** `?untagged=true` — ואז `PATCH /sales/{saleId}` לכל אחת.
+          בלי שורות של הזמנות: הלקוח שלהן הוא ה-`customerRef` של ההזמנה.
+
+        **בלי ספירה כפולה:** מכירה עם `orderRef` היא שורה בהזמנה, והתשלום שלה כבר
+        מופיע ב-`GET /orders`. חישוב תוקף = הזמנות מ-`/orders` + מכירות מ-`/sales`
+        עם `orderRef: null`. (`?updatedSince=` מחזיר את כל המכירות, גם של הזמנות.)
         - **סנכרון:** `?updatedSince=<iso>` ואז `cursor` עד ש-`nextCursor` הוא null.
 
         **מהשרת בלבד** (בקשה עם `Origin` נדחית).
@@ -707,7 +712,7 @@ paths:
         - name: untagged
           in: query
           schema: { type: boolean, default: false }
-          description: רק מכירות בלי customerRef. לא יחד עם customerRef
+          description: רק מכירות בלי customerRef ושאינן שורה בהזמנה. לא יחד עם customerRef
         - name: updatedSince
           in: query
           schema: { type: string, format: date-time }
@@ -744,7 +749,9 @@ paths:
         תיוג מחדש = תיקון, ואותו ערך שוב לא משנה כלום (`changed:false`). רישום בלבד:
         הסכום, המחזיק, הסכמת המחזיק והחלוקה לא נוגעים — ולכן לא נדרשת הסכמה של אף אחד.
         המתייג הוא בעל המפתח, באותה פעולה (`setSaleCustomerRef`) שחבר ברקמה מפעיל
-        מטבלת המכירות במוח. מכירה של רקמה אחרת = 404. **מהשרת בלבד.**
+        מטבלת המכירות במוח. מכירה של רקמה אחרת = 404. מכירה שהיא שורה בהזמנה = 409
+        `SALE_IN_ORDER` (עם `details.orderRef`) — הלקוח שלה הוא של ההזמנה, וההזמנה
+        כבר סופרת את התשלום. **מהשרת בלבד.**
       security:
         - apiKey: []
       parameters:
@@ -777,6 +784,7 @@ paths:
         '400': { description: VALIDATION }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { description: 'NOT_FOUND — אין מכירה כזאת ברקמה' }
+        '409': { description: 'SALE_IN_ORDER — המכירה היא שורה בהזמנה; details.orderRef' }
         '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
 
   /api/v1/r/{rikma}/tasks:

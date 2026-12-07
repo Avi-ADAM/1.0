@@ -57,6 +57,15 @@
     new Map<string, string>((data.shop?.orders ?? []).map((o: ShopOrder) => [o.id, o.number]))
   );
 
+  /** An order's customerRef by id — an order's line shows its order's customer. */
+  let orderCustomer = $derived(
+    new Map<string, string>(
+      (data.shop?.orders ?? [])
+        .filter((o: ShopOrder) => !!o.customerRef)
+        .map((o: ShopOrder) => [o.id, o.customerRef as string])
+    )
+  );
+
   const RANGE_KEY: Record<SalesRange, string> = { '7': 'd7', '30': 'd30', '90': 'd90', year: 'year', all: 'all' };
   const SOURCES: SourceFilter[] = ['all', 'api', 'ui'];
   const SPLIT_CHIP: Record<SplitState, string> = {
@@ -123,7 +132,7 @@
       $t(`shop.sales.source.${s.source}`),
       ...(soloRikma ? [] : [$t(`shop.sales.split.${splitStateOf(s)}`)]),
       s.orderId ? (orderNumber.get(s.orderId) ?? s.orderId) : '',
-      ...(tagsLive ? [s.customerRef ?? ''] : [])
+      ...(tagsLive ? [s.customerRef ?? (s.orderId ? orderCustomer.get(s.orderId) : null) ?? ''] : [])
     ]);
     const slug = (data.projectBase?.projectName ?? 'rikma').replace(/[^\p{L}\p{N}]+/gu, '-');
     downloadCsv(`${slug}-sales.csv`, toCsv([head, ...rows]));
@@ -213,6 +222,10 @@
                     <button type="button" class="sa-ref" onclick={() => openTag(s)} title={$t('shop.sales.tag.edit')}>
                       <bdi dir="ltr">{s.customerRef}</bdi>
                     </button>
+                  {:else if s.orderId}
+                    <!-- An order's line: its customer is the order's, and the order counts it. -->
+                    {@const ref = orderCustomer.get(s.orderId)}
+                    <span class="sa-muted" title={$t('shop.sales.tag.fromOrder')}>{#if ref}<bdi dir="ltr">{ref}</bdi>{:else}—{/if}</span>
                   {:else}
                     <button type="button" class="sh-btn sh-btn-quiet sa-tag" onclick={() => openTag(s)}>{$t('shop.sales.tag.action')}</button>
                   {/if}

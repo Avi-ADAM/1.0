@@ -602,7 +602,8 @@ export function filterSales(
     .filter((s) => {
       if (from !== null && (Date.parse(s.date ?? '') || 0) < from) return false;
       if (opts.source !== 'all' && s.source !== opts.source) return false;
-      if (opts.untagged && s.customerRef) return false;
+      // An order's line is attributed through the order — nothing left to tag.
+      if (opts.untagged && (s.customerRef || s.orderId)) return false;
       if (!q) return true;
       return (
         (s.productName ?? '').toLowerCase().includes(q) ||

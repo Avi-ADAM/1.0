@@ -53,7 +53,7 @@
         <a
           target="_blank"
           rel="noopener noreferrer"
-          href="https://www.facebook.com/onehHart1"
+          href="https://www.facebook.com/1lev1"
           class="text-barbi"
         >
           {$t('about.linkFacebook')}

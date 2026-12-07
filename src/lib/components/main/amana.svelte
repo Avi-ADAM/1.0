@@ -719,10 +719,17 @@
   </div>
 
   <!-- Globe Background (Optional) -->
-  <div class="globe-wrapper">
-    <Canvas>
-      <Scene onClick={() => {}} onSubmit={handleSubmit} />
-    </Canvas>
+  <!-- The globe is drawn 150vw wide, wider than the screen. It used to be the
+       fixed box itself, so in LTR it stuck 50vw out past the right edge, the
+       side a page scrolls to: on a phone that is a page you can drag sideways,
+       and a vertical swipe low on the page wobbled it. The fixed box is now the
+       viewport's width and clips the globe inside it. -->
+  <div class="globe-clip">
+    <div class="globe-wrapper">
+      <Canvas>
+        <Scene onClick={() => {}} onSubmit={handleSubmit} />
+      </Canvas>
+    </div>
   </div>
 </div>
 
@@ -737,10 +744,14 @@
   }
 
   /* Page Container */
+  /* `overflow: auto` made this a second scroller inside the document: the
+     moment its content ran a pixel past it, a swipe near the end of the page
+     was handed back and forth between the two. `clip` cuts the sideways
+     overflow without making a scroll container. */
   .page-container {
     min-height: 100vh;
     position: relative;
-    overflow: auto;
+    overflow-x: clip;
   }
 
   /* Background */
@@ -1395,6 +1406,7 @@
     );
     transform: rotate(45deg);
     animation: sparkle 3s ease-in-out infinite;
+    will-change: transform;
   }
 
   @keyframes buttonShimmer {
@@ -1407,12 +1419,15 @@
     }
   }
 
+  /* Same sweep as animating `left` from -50% to 150% of the button (= 100% of
+     this 200%-wide layer), but on the compositor: `left` re-laid out the whole
+     page every frame, which is what a phone dropped frames on while scrolling. */
   @keyframes sparkle {
     0% {
-      left: -50%;
+      transform: translateX(0) rotate(45deg);
     }
     100% {
-      left: 150%;
+      transform: translateX(100%) rotate(45deg);
     }
   }
 
@@ -1688,16 +1703,23 @@
   }
 
   /* Globe Wrapper */
-  .globe-wrapper {
+  .globe-clip {
     position: fixed;
     bottom: 0;
-    inset-inline-start: 0;
-    width: 150vw;
+    inset-inline: 0;
     height: 50vw;
-
+    overflow: hidden;
     opacity: 0.15;
     pointer-events: none;
     z-index: 5;
+  }
+
+  .globe-wrapper {
+    position: absolute;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 150vw;
+    height: 100%;
   }
 
   /* Responsive */
@@ -1728,8 +1750,7 @@
       padding-bottom: calc(1rem + var(--foot-h, 0px));
     }
 
-    .globe-wrapper {
-      width: 150vw;
+    .globe-clip {
       height: 150vw;
     }
   }

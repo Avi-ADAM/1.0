@@ -66,7 +66,9 @@
     "itsYours": "Es tuyo",
     "structure": "Cómo se conecta",
     "whoBuilt": "Conócenos",
-    "whoBuiltCta": "Conoce a las personas detrás de 1💗1"
+    "whoBuiltCta": "Conoce a las personas detrás de 1💗1",
+    "facebook": "1💗1 en Facebook",
+    "youtube": "1💗1 en YouTube"
   },
   "languages": {
     "en": "English",
@@ -369,6 +371,8 @@
   "amana": {
     "title": "1💗1 | Registro en la plataforma",
     "description": "Únete a la plataforma de colaboración 1💗1: un lugar para la asociación, la co-creación y el acuerdo mutuo",
+    "pageTitle": "Acuerdo · 1lev1",
+    "pageDescription": "Declaración de principios de 1lev1: vivir en libertad, por acuerdo mutuo y sin violencia",
     "headerTitle": "Regístrate en 1💗1",
     "headerSubtitle": "Únete a la plataforma de co-creación",
     "agreedFull": "Aceptaste el acuerdo ampliado",

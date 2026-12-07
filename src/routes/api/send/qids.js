@@ -18724,6 +18724,7 @@ ${PROMO_DECISION_FIELDS}
     sale(id: $id) { data { id attributes {
       customerRef
       project { data { id } }
+      order { data { id attributes { ref } } }
     } } }
   }`,
 

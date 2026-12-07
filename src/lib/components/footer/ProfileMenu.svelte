@@ -3,6 +3,9 @@
   import { goto } from '$app/navigation';
   import { DISCOVERY_LINKS } from './discoveryLinks.js';
   import { meetingsAppUrl } from '$lib/meetings/goldenMeeting.js';
+  import { browser } from '$app/environment';
+  import { isMobileBuild } from '$lib/platform';
+  import { isOurDesktopApp } from '$lib/download/store.js';
 
   /**
    * The footer's "more" menu. It is also the overflow home for the tabs the
@@ -22,12 +25,17 @@
   /** @type {'main' | 'discover' | 'learn'} */
   let view = $state('main');
 
+  // The menu only opens on the client, so this never differs from the server render.
+  const inApp = browser && (isMobileBuild || isOurDesktopApp(navigator.userAgent));
+
   const LEARN_LINKS = [
     { key: 'guide', href: '/guid' },
     { key: 'grow', href: '/grow' },
     { key: 'quorum', href: '/quorum' },
     { key: 'consensus', href: '/consensus' },
-    { key: 'why', href: '/why' }
+    { key: 'why', href: '/why' },
+    // Getting the Windows app — pointless inside one of our apps.
+    ...(inApp ? [] : [{ key: 'app', href: '/download' }])
   ];
 
   // SVG Icons
@@ -45,12 +53,15 @@
   const consensusIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z" /></svg>`;
   const whyIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" /></svg>`;
 
+  const appIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25" /></svg>`;
+
   const learnIcons = {
     guide: guideIcon,
     grow: growIcon,
     quorum: quorumIcon,
     consensus: consensusIcon,
-    why: whyIcon
+    why: whyIcon,
+    app: appIcon
   };
   const infoIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>`;
   const discoverIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm3.75-12.75l-2.03 5.72-5.72 2.03 2.03-5.72 5.72-2.03z" /></svg>`;

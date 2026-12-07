@@ -99,7 +99,7 @@ const PAGES = [
   { path: '/mcp', lastmod: '2026-09-28T00:00:00+00:00', priority: '0.60', changefreq: 'monthly' },
   { path: '/privacy',lastmod: '2026-09-27T00:00:00+00:00', priority: '0.30', changefreq: 'yearly' },
   { path: '/terms', lastmod: '2026-11-19T00:00:00+00:00', priority: '0.30', changefreq: 'yearly' },
-  { path: '/download', lastmod: '2026-10-14T00:00:00+00:00', priority: '0.60', changefreq: 'weekly' },
+  { path: '/download', lastmod: '2026-12-07T00:00:00+00:00', priority: '0.60', changefreq: 'weekly' },
 
   // Entry points into the product
   { path: '/wish/new', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },

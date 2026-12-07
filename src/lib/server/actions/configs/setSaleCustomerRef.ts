@@ -15,6 +15,9 @@ import { saleCustomerRefSchemaLive, strapiRun } from '$lib/server/apiPublic/cata
  * the amount, the holder, the claim and the split are never read or written
  * here, so it needs nobody's consent — it is bookkeeping, like a note.
  *
+ * A sale that is a line of an order is refused (`SALE_IN_ORDER`): the order
+ * carries the customerRef, and a second tag would count the payment twice.
+ *
  * Any member of the sale's rikma may tag, re-tag (a correction) or clear it
  * (`customerRef: null`). Through the API the key's owner is that member.
  * Idempotent: the same tag again changes nothing.
@@ -42,6 +45,18 @@ export const setSaleCustomerRefHandler: ActionExecutionHandler = async (params, 
   }
 
   const before = typeof node.attributes?.customerRef === 'string' ? node.attributes.customerRef : null;
+
+  // A line of an order belongs to whoever the order says: its customerRef is
+  // on the order and GET /orders already counts it. Tagging the sale too would
+  // let one payment be counted twice. Clearing a stray tag stays allowed.
+  const orderRef = node.attributes?.order?.data?.attributes?.ref ?? null;
+  if (customerRef && node.attributes?.order?.data?.id != null) {
+    throw new ActionError(
+      'SALE_IN_ORDER',
+      `Sale ${saleId} is a line of order ${orderRef ?? node.attributes.order.data.id} — its customer is the order's customerRef (GET /orders/{ref}), and the order already counts this payment`,
+      { orderRef }
+    );
+  }
   if (before === customerRef) {
     return { saleId, customerRef, previous: before, changed: false };
   }

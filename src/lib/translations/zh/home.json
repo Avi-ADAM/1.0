@@ -65,7 +65,9 @@
     "itsYours": "它就是您的",
     "structure": "如何连接起来",
     "whoBuilt": "关于我们",
-    "whoBuiltCta": "认识 1💗1 背后的人"
+    "whoBuiltCta": "认识 1💗1 背后的人",
+    "facebook": "1💗1 的 Facebook",
+    "youtube": "1💗1 的 YouTube"
   },
   "languages": {
     "en": "English",
@@ -368,6 +370,8 @@
   "amana": {
     "title": "1💗1 | 平台注册",
     "description": "加入 1💗1 协作平台——一个合伙、共同创造和相互协议的地方",
+    "pageTitle": "协议 · 1lev1",
+    "pageDescription": "1lev1 原则宣言——自由地生活，以相互同意，没有暴力",
     "headerTitle": "注册 1💗1",
     "headerSubtitle": "加入共同创造平台",
     "agreedFull": "您已同意扩展协议",

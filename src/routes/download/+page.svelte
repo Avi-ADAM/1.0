@@ -10,13 +10,20 @@
   $lib/server/download/releases.js), so a release appears here the moment the
   updater would install it. Nothing configured ⇒ the "coming soon" state.
 
+  On Windows the Microsoft Store listing is the primary way in (no SmartScreen
+  warning, the Store delivers updates); the direct installer from the manifest
+  is offered beneath it for whoever wants the file.
+
   The stable `/download/windows` link (./[platform]/+server.js) always resolves
-  to the current installer; this page links the file directly.
+  to the current installer, `/download/store` to the Store listing; this page
+  links both directly.
 -->
 <script>
   import { onMount } from 'svelte';
   import { t, isRtl, locale } from '$lib/translations';
   import { detectPlatform } from '$lib/download/release.js';
+  import { MS_STORE_URL } from '$lib/download/store.js';
+  import StoreBadge from '$lib/components/download/StoreBadge.svelte';
   import { breadcrumbs, faqPage, jsonLdBody } from '$lib/seo/jsonLd.js';
 
   /** @type {{ data: { release: import('$lib/download/release.js').DesktopRelease | null, android: { url: string, store: boolean } | null } }} */
@@ -38,11 +45,7 @@
 
   /** What the hero offers: the visitor's own platform when there is something for it. */
   const hero = $derived(
-    detected === 'android' && android
-      ? 'android'
-      : detected === 'windows' && release
-        ? 'windows'
-        : 'none'
+    detected === 'android' && android ? 'android' : detected === 'windows' ? 'windows' : 'none'
   );
 
   const releasedOn = $derived(
@@ -51,13 +54,24 @@
       : ''
   );
 
-  /** @type {{ id: 'windows' | 'android' | 'mac' | 'linux' | 'ios', href: string | null, action: string }[]} */
+  /**
+   * `alt` is a second, direct link under the main one (Windows: the installer
+   * file beside the Store); `store` marks a link that leaves for a store listing.
+   * @type {{ id: 'windows' | 'android' | 'mac' | 'linux' | 'ios', href: string | null, action: string, store?: boolean, alt?: string | null }[]}
+   */
   const PLATFORMS = $derived([
-    { id: 'windows', href: release?.windowsExe ?? null, action: 'download.action.download' },
+    {
+      id: 'windows',
+      href: MS_STORE_URL,
+      action: 'download.action.store',
+      store: true,
+      alt: release?.windowsExe ?? null
+    },
     {
       id: 'android',
       href: android?.url ?? null,
-      action: android?.store ? 'download.action.play' : 'download.action.apk'
+      action: android?.store ? 'download.action.play' : 'download.action.apk',
+      store: !!android?.store
     },
     { id: 'mac', href: null, action: '' },
     { id: 'linux', href: null, action: '' },
@@ -76,23 +90,22 @@
   const faqLd = $derived(
     faqPage(FAQ.map((i) => ({ question: $t(`download.faq.q${i}`), answer: $t(`download.faq.a${i}`) })))
   );
-  // Only describes a downloadable app when one is actually published.
-  const appLd = $derived(
-    release?.windowsExe
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
-          name: '1lev1',
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Windows 10, Windows 11',
-          softwareVersion: release.version,
-          ...(release.pubDate ? { datePublished: release.pubDate.slice(0, 10) } : {}),
-          downloadUrl: 'https://1lev1.com/download/windows',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-          publisher: { '@type': 'Organization', name: '1lev1', url: 'https://1lev1.com/' }
-        }
-      : null
-  );
+  // The Store listing is always there; version and date only when the manifest
+  // (the direct installer) says so.
+  const appLd = $derived({
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: '1lev1',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Windows 10, Windows 11',
+    ...(release?.version ? { softwareVersion: release.version } : {}),
+    ...(release?.pubDate ? { datePublished: release.pubDate.slice(0, 10) } : {}),
+    installUrl: MS_STORE_URL,
+    downloadUrl: release?.windowsExe ? 'https://1lev1.com/download/windows' : MS_STORE_URL,
+    sameAs: MS_STORE_URL,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    publisher: { '@type': 'Organization', name: '1lev1', url: 'https://1lev1.com/' }
+  });
 </script>
 
 <svelte:head>
@@ -106,9 +119,7 @@
   {#if faqLd}
     {@html `<script type="application/ld+json">${jsonLdBody(faqLd)}<\/script>`}
   {/if}
-  {#if appLd}
-    {@html `<script type="application/ld+json">${jsonLdBody(appLd)}<\/script>`}
-  {/if}
+  {@html `<script type="application/ld+json">${jsonLdBody(appLd)}<\/script>`}
 </svelte:head>
 
 <main class="dl-wrap" dir={$isRtl ? 'rtl' : 'ltr'}>
@@ -119,19 +130,19 @@
     <p class="dl-lede">{$t('download.hero.lede')}</p>
 
     <div class="dl-cta">
-      {#if hero === 'windows' && release?.windowsExe}
-        <a class="dl-btn" href={release.windowsExe} rel="nofollow">
-          <svg viewBox="0 0 24 24" aria-hidden="true" class="dl-btn-icon"
-            ><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg
-          >
-          {$t('download.cta.windows')}
-        </a>
-        <p class="dl-meta">
-          <span dir="ltr">{$t('download.cta.version', { version: release.version })}</span>
-          {#if releasedOn}<span aria-hidden="true">·</span><span>{$t('download.cta.released', { date: releasedOn })}</span>{/if}
-          <span aria-hidden="true">·</span><span>{$t('download.cta.requirements')}</span>
-        </p>
-        {#if release.windowsMsi}
+      {#if hero === 'windows'}
+        <StoreBadge />
+        <p class="dl-meta">{$t('download.cta.requirements')}</p>
+        {#if release?.windowsExe}
+          <p class="dl-alt">
+            <a href={release.windowsExe} rel="nofollow">{$t('download.cta.direct')}</a>
+          </p>
+          <p class="dl-meta">
+            <span dir="ltr">{$t('download.cta.version', { version: release.version })}</span>
+            {#if releasedOn}<span aria-hidden="true">·</span><span>{$t('download.cta.released', { date: releasedOn })}</span>{/if}
+          </p>
+        {/if}
+        {#if release?.windowsMsi}
           <p class="dl-alt"><a href={release.windowsMsi} rel="nofollow">{$t('download.cta.msi')}</a></p>
         {/if}
       {:else if hero === 'android' && android}
@@ -140,10 +151,7 @@
         </a>
       {:else}
         <div class="dl-notice" role="status">
-          {#if detected === 'windows'}
-            <strong>{$t('download.soon.title')}</strong>
-            <p>{$t('download.soon.body')}</p>
-          {:else if detected === 'other'}
+          {#if detected === 'other'}
             <p>{$t('download.detected.other')}</p>
           {:else}
             <p>{$t('download.detected.none', { os: $t(`download.platforms.${detected}.name`) })}</p>
@@ -167,7 +175,14 @@
           </div>
           <p>{$t(`download.platforms.${p.id}.desc`)}</p>
           {#if p.href}
-            <a class="dl-card-link" href={p.href} rel="nofollow">{$t(p.action)}</a>
+            {#if p.store}
+              <a class="dl-card-link" href={p.href} target="_blank" rel="noopener">{$t(p.action)}</a>
+            {:else}
+              <a class="dl-card-link" href={p.href} rel="nofollow">{$t(p.action)}</a>
+            {/if}
+          {/if}
+          {#if p.alt}
+            <a class="dl-card-link dl-card-alt" href={p.alt} rel="nofollow">{$t('download.action.direct')}</a>
           {/if}
         </li>
       {/each}
@@ -298,16 +313,6 @@
     border: 2px solid var(--gold);
   }
 
-  .dl-btn-icon {
-    width: 1.3rem;
-    height: 1.3rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .dl-meta {
     display: flex;
     flex-wrap: wrap;
@@ -410,6 +415,11 @@
     align-self: flex-start;
     font-weight: 700;
     color: var(--gold);
+  }
+
+  .dl-card-alt {
+    font-weight: 500;
+    font-size: 0.9rem;
   }
 
   .dl-steps {

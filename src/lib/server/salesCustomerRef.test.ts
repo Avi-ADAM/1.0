@@ -52,6 +52,12 @@ describe('saleListFilter', () => {
     expect(JSON.stringify(f)).toContain('isSiteShareIncome');
     expect(JSON.stringify(f)).toContain('isStakeIncome');
     expect(f.and).toContainEqual({ customerRef: { null: true } });
+    // An order's line is attributed through the order — never offered for tagging.
+    expect(f.and).toContainEqual({ order: { id: { null: true } } });
+  });
+  it('without untagged, order lines stay in the list (sync sees every sale)', () => {
+    const f = saleListFilter('59', { customerRef: null, untagged: false, updatedSince: null, cursor: null }) as any;
+    expect(JSON.stringify(f)).not.toContain('"order"');
   });
   it('a cursor continues after (updatedAt, id)', () => {
     const cursor = encodeOrderCursor('2026-12-01T00:00:00.000Z', '7');
@@ -94,11 +100,12 @@ describe('parseSaleTagBody', () => {
 
 describe('setSaleCustomerRef', () => {
   let calls: Array<[string, any]>;
-  const strapiWith = (projectId: string, current: string | null) => ({
+  const strapiWith = (projectId: string, current: string | null, orderRef: string | null = null) => ({
     execute: vi.fn(async (qid: string, vars: any) => {
       calls.push([qid, vars]);
       if (qid === 'saleCustomerRefById') {
-        return { data: { sale: { data: { id: vars.id, attributes: { customerRef: current, project: { data: { id: projectId } } } } } } };
+        const order = { data: orderRef ? { id: '9', attributes: { ref: orderRef } } : null };
+        return { data: { sale: { data: { id: vars.id, attributes: { customerRef: current, project: { data: { id: projectId } }, order } } } } };
       }
       return { data: {} };
     })
@@ -136,6 +143,18 @@ describe('setSaleCustomerRef', () => {
     expect(calls.map((c) => c[0])).not.toContain('saleSetCustomerRef');
   });
 
+  it("an order's line is SALE_IN_ORDER and is never written — the order carries the customer", async () => {
+    await expect(
+      run(strapiWith('59', null, '59:pi_1'), { projectId: '59', saleId: '5', customerRef: 'u_42' })
+    ).rejects.toMatchObject({ code: 'SALE_IN_ORDER', details: { orderRef: '59:pi_1' } });
+    expect(calls.map((c) => c[0])).not.toContain('saleSetCustomerRef');
+  });
+
+  it("a stray tag on an order's line may still be cleared", async () => {
+    const r: any = await run(strapiWith('59', 'u_42', '59:pi_1'), { projectId: '59', saleId: '5', customerRef: '' });
+    expect(r).toMatchObject({ customerRef: null, changed: true });
+  });
+
   it('refuses a bad id before reading anything', async () => {
     await expect(run(strapiWith('59', null), { projectId: '59', saleId: '5', customerRef: 'a b' })).rejects.toMatchObject({
       code: 'VALIDATION_FAILED'
@@ -148,5 +167,19 @@ describe('setSaleCustomerRef', () => {
     await expect(run(strapiWith('59', null), { projectId: '59', saleId: '5', customerRef: 'u_42' })).rejects.toMatchObject({
       code: 'CUSTOMER_REF_NOT_READY'
     });
+  });
+});
+
+describe('sales table: untagged only', () => {
+  it("hides tagged sales and order lines — what is left is what a member can tag", async () => {
+    const { filterSales } = await import('$lib/shop/manage');
+    const row = (id: string, extra: Record<string, unknown>) => ({
+      id, date: '2026-12-01T00:00:00.000Z', amount: 10, units: 1, productId: '1', productName: 'p',
+      variantLabel: null, orderId: null, source: 'ui' as const, holderId: null, holderName: null,
+      holderStatus: 'self', splited: false, inSplit: false, customerRef: null, ...extra
+    });
+    const rows = [row('1', {}), row('2', { customerRef: 'u_1' }), row('3', { orderId: '9' })];
+    const out = filterSales(rows as any, { range: 'all', source: 'all', now: Date.now(), untagged: true });
+    expect(out.map((r) => r.id)).toEqual(['1']);
   });
 });
