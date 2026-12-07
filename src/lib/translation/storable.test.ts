@@ -36,9 +36,10 @@ describe('profileLangFor', () => {
     expect(profileLangFor(null, 'en')).toBeNull();
   });
 
-  it('keeps a language the profile cannot hold, instead of restoring the older saved one', () => {
-    expect(profileLangFor('he', 'zh')).toBe('zh');
-    expect(profileLangFor(null, 'zh')).toBe('zh');
+  it('reads zh like any other language, now that User.lang holds it', () => {
+    expect(profileLangFor('he', 'zh')).toBe('he');
+    expect(profileLangFor('zh', 'en')).toBe('zh');
+    expect(profileLangFor(null, 'zh')).toBeNull();
   });
 
   it('does not take a value that is not a site locale', () => {

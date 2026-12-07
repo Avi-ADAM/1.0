@@ -136,7 +136,7 @@ describe('idempotence', () => {
     it('spends nothing when every string is already cached', async () => {
         const io = fakeIO({
             async cached(hashes) {
-                return new Map(hashes.map((h) => [h, new Set(['he', 'en', 'ar', 'ru', 'es'])]));
+                return new Map(hashes.map((h) => [h, new Set(['he', 'en', 'ar', 'ru', 'es', 'zh'])]));
             }
         });
         const governor = openGovernor();
@@ -163,7 +163,7 @@ describe('idempotence', () => {
         // on a day the quota is gone.
         const io = fakeIO({
             async cached(hashes) {
-                return new Map(hashes.map((h) => [h, new Set(['he', 'en', 'ar', 'ru', 'es'])]));
+                return new Map(hashes.map((h) => [h, new Set(['he', 'en', 'ar', 'ru', 'es', 'zh'])]));
             }
         });
         const report = await runBackfill({
@@ -178,7 +178,7 @@ describe('idempotence', () => {
         expect(report.requests).toBe(0);
     });
 
-    it('still fills a string that has only some of its five locales', async () => {
+    it('still fills a string that has only some of its six locales', async () => {
         const io = fakeIO({
             async cached(hashes) {
                 return new Map(hashes.map((h) => [h, new Set(['he'])]));
@@ -196,16 +196,16 @@ describe('idempotence', () => {
         expect(report.alreadyCached).toBe(0);
         expect(engine.calls.length).toBeGreaterThan(0);
         // The identity row is already there, so the free pass writes none and
-        // the four missing translations are what the request buys.
+        // the five missing translations are what the request buys.
         expect(report.identityRows).toBe(0);
         expect(new Set(io.stored.filter((r) => r.engine === 'gemini').map((r) => r.tgtLang))).toEqual(
-            new Set(['en', 'ar', 'ru', 'es'])
+            new Set(['en', 'ar', 'ru', 'es', 'zh'])
         );
     });
 });
 
 describe('spending', () => {
-    it('buys all five locales in one request', async () => {
+    it('buys all six locales in one request', async () => {
         const io = fakeIO();
         const engine = fakeEngine();
         await runBackfill({
@@ -217,7 +217,7 @@ describe('spending', () => {
         });
 
         const targets = new Set(io.stored.filter((r) => r.engine === 'gemini').map((r) => r.tgtLang));
-        expect([...targets].sort()).toEqual(['ar', 'en', 'es', 'ru']);
+        expect([...targets].sort()).toEqual(['ar', 'en', 'es', 'ru', 'zh']);
         expect(engine.calls).toHaveLength(1);
     });
 
@@ -358,7 +358,7 @@ describe('the guest demand log drives the order', () => {
         expect(report.covered.length).toBeGreaterThan(0);
         // A pair, not a bare hash: a Hebrew guest who missed a Hebrew string is
         // satisfied by the identity row, a Spanish guest reading it is not.
-        for (const pair of report.covered) expect(pair).toMatch(/^(he|en|ar|ru|es) [0-9a-f]{32}$/);
+        for (const pair of report.covered) expect(pair).toMatch(/^(he|en|ar|ru|es|zh) [0-9a-f]{32}$/);
 
         const hebrew = report.covered.filter((p) => p.startsWith('he '));
         const spanish = report.covered.filter((p) => p.startsWith('es '));

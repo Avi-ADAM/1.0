@@ -4871,7 +4871,8 @@ export enum Enum_Texttranslation_Srclang {
   En = 'en',
   Es = 'es',
   He = 'he',
-  Ru = 'ru'
+  Ru = 'ru',
+  Zh = 'zh'
 }
 
 export enum Enum_Texttranslation_Tgtlang {
@@ -4879,7 +4880,8 @@ export enum Enum_Texttranslation_Tgtlang {
   En = 'en',
   Es = 'es',
   He = 'he',
-  Ru = 'ru'
+  Ru = 'ru',
+  Zh = 'zh'
 }
 
 export enum Enum_Tosplit_Planstate {
@@ -4933,7 +4935,8 @@ export enum Enum_Userspermissionsuser_Lang {
   Es = 'es',
   Fr = 'fr',
   He = 'he',
-  Ru = 'ru'
+  Ru = 'ru',
+  Zh = 'zh'
 }
 
 export enum Enum_Userspermissionsuser_Onboarding_Status {

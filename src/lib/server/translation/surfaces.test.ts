@@ -101,12 +101,11 @@ describe('an unknown locale', () => {
     });
 });
 
-describe('a locale the cache cannot hold', () => {
-    it('reads as off for a Chinese reader until the backend enum has zh', async () => {
-        // $lib/translation/storable — zh renders, but no row for it can be stored.
-        const out = await translateSurface('availableMission', missionCardGroups(CARDS), 'zh', fetch, 'always');
-        expect(readTranslationCache).not.toHaveBeenCalled();
-        expect(out).toEqual({ translations: null, pending: [] });
+describe('a Chinese reader', () => {
+    it('reads the cache like any other locale, now that the backend enum has zh', async () => {
+        // $lib/translation/storable — zh is a cache locale.
+        await translateSurface('availableMission', missionCardGroups(CARDS), 'zh', fetch, 'always');
+        expect(readTranslationCache).toHaveBeenCalledTimes(1);
     });
 });
 

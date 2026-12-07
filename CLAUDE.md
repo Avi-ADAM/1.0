@@ -234,16 +234,16 @@ says which.
   **ar / ru / es / zh only** (§19): `vocabName(base, lang)` from
   `$lib/translation/vocab.svelte.ts`, English base as the source and fallback;
   `he` / `en` keep Strapi's own rows.
-- **The site renders `zh`; Strapi cannot store it yet.** `text-translation`'s
-  `srcLang`/`tgtLang` and `User.lang` are GraphQL enums without `zh`, and an
-  enum rejects the *whole* request. `src/lib/translation/storable.ts` is the one
-  list of what can be stored: every cache path gates on `isCacheLocale` (a zh
-  reader's surface reads as off, so zh vocab falls back to English too),
-  `updateUserBasic` saves `lang` only from `PROFILE_LANGS`, and
-  `profileLangFor` keeps a zh device from being reset to an older saved
-  language. Never write a locale list into a cache or profile write path — use
-  these. Adding `zh` to the backend enums + `npm run types:update` fails
-  `storable.test.ts` until `zh` is added there, which is the whole switch
+- **What the site renders ≠ what Strapi can store.** `text-translation`'s
+  `srcLang`/`tgtLang` and `User.lang` are GraphQL enums, and an enum rejects
+  the *whole* request. `src/lib/translation/storable.ts` is the one list of
+  what can be stored: every cache path gates on `isCacheLocale` (a reader whose
+  locale is missing reads the surface as off), `updateUserBasic` saves `lang`
+  only from `PROFILE_LANGS`, and `profileLangFor` keeps such a device from
+  being reset to an older saved language. Never write a locale list into a
+  cache or profile write path — use these. A new locale: backend enums first,
+  `npm run types:update`, then `storable.ts` (`storable.test.ts` fails in
+  between). `zh` went through this on 2026-12-07
   (`docs/inprogress/PLAN_ZH_LOCALE.md`).
 
 ## Terminology — the group is a **rikma**, in every language

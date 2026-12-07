@@ -1,11 +1,11 @@
 # סינית (zh) — השפה השישית של האתר
 
-> מצב: `inprogress/` — **הצד של האתר בנוי (2026-12-07), ממתין ל־deploy ולשינוי
-> אחד ב־backend.** סינית מפושטת (`zh`, `zh-CN`) מוצגת בכל האתר: 93 namespaces
-> מתורגמים, כיוון LTR, גופנים, מיילים והתראות בשפת הנמען, כרטיסי שיתוף. מה
-> שעוד לא עובד הוא **שמירה** של `zh` ב־Strapi — שני שדות enum לא מכירים אותה
-> (סעיף 4). עד שזה ייסגר, קורא סיני רואה את מה שחברים כתבו כפי שנכתב, והבחירה
-> שלו בסינית נשמרת בעוגייה בלבד.
+> מצב: `inprogress/` — **בנוי (2026-12-07), ממתין ל־deploy.** סינית מפושטת
+> (`zh`, `zh-CN`) מוצגת בכל האתר: 93 namespaces מתורגמים, כיוון LTR, גופנים,
+> מיילים והתראות בשפת הנמען, כרטיסי שיתוף. ה־backend (1.0b) הוסיף `zh` לשני
+> שדות ה־enum (סעיף 4), `types:update` רץ, ו־`zh` נכנס ל־`storable.ts` — מטמון
+> UGC, backfill ושמירת `User.lang` פתוחים לסינית. נשאר: deploy של 1.0b ושל
+> האתר **יחד**, ובדיקת עשן (סעיף 5).
 
 ---
 
@@ -63,36 +63,41 @@ mastra (`AGENT_LANGS` ב־`mastra/lib/agentLanguage.ts` — סוכן עונה ב
   ו־700), בזיכרון לפי קבוצת התווים. כשל או תשובה ריקה → `[]` והכרטיס נרנדר כמו
   קודם, בלי הקטע הסיני; הניסיון חוזר בכרטיס הבא.
 
-## 4. מה ש־Strapi עוד לא יכול לשמור — `src/lib/translation/storable.ts`
+## 4. מה ש־Strapi יכול לשמור — `src/lib/translation/storable.ts`
 
 enum ב־GraphQL דוחה ערך לא מוכר **לבקשה כולה**, לא לשדה אחד. שניים מחזיקים שפה:
 
-| enum | ערכים היום | מה היה נשבר |
+| enum | ערכים (מ־2026-12-07) | מה היה נשבר בלי `zh` |
 | --- | --- | --- |
-| `Enum_Texttranslation_Srclang` / `Tgtlang` (מטמון UGC) | he, en, ar, ru, es | כל שורה סינית נדחית, וה־backfill קונה אותה מחדש כל יום, על חשבון המכסה. |
-| `Enum_Userspermissionsuser_Lang` (`User.lang`) | ar, en, es, fr, he, ru | שמירת פרופיל עם `lang: zh` נדחית כולה — גם השם והביו. |
+| `Enum_Texttranslation_Srclang` / `Tgtlang` (מטמון UGC) | he, en, ar, ru, es, zh | כל שורה סינית נדחית, וה־backfill קונה אותה מחדש כל יום, על חשבון המכסה. |
+| `Enum_Userspermissionsuser_Lang` (`User.lang`) | ar, en, es, fr, he, ru, zh | שמירת פרופיל עם `lang: zh` נדחית כולה — גם השם והביו. |
 
 `storable.ts` מחזיק את מה שאפשר לשמור, בנפרד ממה שמוצג:
 
 - `CACHE_LOCALES` / `isCacheLocale` — כל נתיבי המטמון (`surfaces`, `store`,
   `fill`, `backfill`, `demand`, `cacheTranslations`, `/api/translate/warm`, ה־cron,
-  `vocab`). משטח של קורא סיני נקרא כ־`OFF` — בלי שאילתה, בלי חימום, בלי רישום
-  ביקוש — בדיוק כמו כשהפיצ'ר כבוי. טקסט שמקורו סיני לא נשלח למנוע.
-- `PROFILE_LANGS` — `updateUserBasic` שומר `lang` רק מתוכם; `zh` נשאר בעוגייה.
-- `profileLangFor(saved, shown)` — מכשיר שמציג `zh` בחר בה כאן, אחרי כל מה
-  שהפרופיל אומר. בלי זה `/me` היה מחזיר קורא סיני לשפה ששמר קודם, בכל ביקור,
-  ו־`/me/settings` היה מציג אותה כבחירה שלו.
+  `vocab`). משטח של קורא ששפתו לא ברשימה נקרא כ־`OFF` — בלי שאילתה, בלי
+  חימום, בלי רישום ביקוש — בדיוק כמו כשהפיצ'ר כבוי. כך עבדה `zh` עד שה־enum
+  קיבל אותה.
+- `PROFILE_LANGS` — `updateUserBasic` שומר `lang` רק מתוכם.
+- `profileLangFor(saved, shown)` — מכשיר שמציג שפה שהפרופיל לא יכול להחזיק בחר
+  בה כאן, אחרי כל מה שהפרופיל אומר. עם `zh` ברשימה הוא מחזיר את הערך השמור כרגיל.
 
 `storable.test.ts` משווה את הרשימות ל־enums שב־`src/generated/graphql.ts`.
 
-### ההמשך ב־backend (לא בריפו הזה)
+### ההמשך ב־backend — ✅ 2026-12-07
 
-1. להוסיף `zh` ל־`srcLang` ול־`tgtLang` של `text-translation`, ול־`lang` של
-   `User` (users-permissions).
-2. `npm run types:update` — עכשיו `storable.test.ts` נכשל.
-3. להוסיף `'zh'` ל־`CACHE_LOCALES` ול־`PROFILE_LANGS`. זה כל המתג: המטמון,
-   ה־backfill ושמירת הפרופיל נפתחים לסינית בלי שינוי נוסף, ו־`profileLangFor`
-   מחזיר את הערך השמור כרגיל.
+1. ✅ `zh` נוסף ל־`srcLang` ול־`tgtLang` של `text-translation`, ול־`lang` של
+   `User` (1.0b).
+2. ✅ `npm run types:update` — שלושת ה־enums ב־`graphql.ts` כוללים `Zh`.
+3. ✅ `'zh'` ב־`CACHE_LOCALES` ו־`PROFILE_LANGS`; הבדיקות שקיבעו "zh חסום"
+   (`fill`, `surfaces`, `cacheTranslations`, `storable`) הפכו לבדיקות ש־zh עובר,
+   ו־`backfill.test` סופר שש שפות.
+
+**סדר הפריסה:** 1.0b לפני האתר, או יחד. אתר עם `zh` ב־`storable.ts` מול Strapi
+בלי ה־enum ידחה כל שמירת פרופיל של קורא סיני ואת כל שורות המטמון הסיניות.
+**עלות:** ה־backfill קונה עכשיו שש שפות לכל מחרוזת, וכל מחרוזת שכבר במטמון
+חסרה `zh` — הריצות הראשונות ימלאו את החסר על חשבון המכסה היומית.
 
 ## 5. בדיקות
 

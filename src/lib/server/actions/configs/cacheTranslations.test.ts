@@ -27,9 +27,8 @@ describe('an ordinary machine row', () => {
 
     it('is refused for an unknown language', () => {
         expect(reason(prepareRow({ ...base, tgtLang: 'de' }))).toContain('unknown language pair');
-        // zh renders on the site, but the Strapi enum cannot hold it yet
-        // ($lib/translation/storable): refused here, before a round-trip.
-        expect(reason(prepareRow({ ...base, tgtLang: 'zh' }))).toContain('unknown language pair');
+        // zh is a cache locale now ($lib/translation/storable): not refused.
+        expect(reason(prepareRow({ ...base, tgtLang: 'zh' }))).not.toContain('unknown language pair');
     });
 });
 
