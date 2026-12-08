@@ -13,6 +13,11 @@
  * answers the room's asks for it (the room admits members only). Asking: the
  * rikma's error screen, when the server cannot give the rikma (`fromPeers`).
  *
+ * The same room carries the rikma's consent chain (G3b, `syncChain`): the
+ * ask names the chain's address and this device's heads, the answer is the
+ * events outside their past, and each one is ingested like a relay event.
+ * Only where the Space layer is on for the rikma (`spaceSyncEnabled`).
+ *
  * Works while the socket server is up — the common outage is Strapi, and then
  * the room ticket comes from the app with this bundle as the proof of
  * membership. With the whole VPS down there is no signaling, and the device's
@@ -24,11 +29,17 @@ import { fetchFromPeer, serveToPeer, type Signal } from '$lib/p2p/peer';
 import { holdRoom, releaseRoom } from '$lib/p2p/roomRefs';
 import { BUNDLE_MAX_BYTES, bundleAddress, decodeBundle, encodeBundle, verifyRikmaBundle, type RikmaBundle } from './rikmaBundle';
 import { loadBundle, loadKeyring, offerBundle } from './bundleStore';
+import { CHAIN_MAX_BYTES, chainAddress, decodeChainDiff, encodeChainDiff, headsForRequest, type ChainDiff } from './chainPayload';
+import { spaceIdForProject } from '$lib/space/protocol';
 
 /** How long to wait for any member to say "I have it". */
 export const BUNDLE_HAVE_WAIT_MS = 2500;
 const MAX_CONCURRENT_SERVES = 2;
 const MAX_PEERS_TRIED = 3;
+/** A long history arrives over several capped answers; stop after this many. */
+const MAX_CHAIN_ROUNDS = 5;
+/** How often a seated room checks whether the relay sync is failing (then asks members). */
+export const CHAIN_FALLBACK_MS = 2 * 60_000;
 
 type Ticket = { value: string; expiresAt: number; iceServers: RTCIceServer[] };
 
@@ -115,7 +126,9 @@ export class BundleRoom {
   private joined = false;
   private holding = false;
   private address: string | null = null;
+  private chainAddr: string | null = null;
   private stopped = false;
+  private fallbackTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor(private readonly projectId: string) {}
 
@@ -123,6 +136,7 @@ export class BundleRoom {
   async start(): Promise<boolean> {
     this.stopped = false;
     this.address = await bundleAddress(this.projectId);
+    this.chainAddr = await chainAddress(spaceIdForProject(this.projectId));
     this.ticket = await getRoomTicket(this.projectId);
     if (!this.ticket || this.stopped) return false;
     holdRoom(this.projectId);
@@ -136,6 +150,9 @@ export class BundleRoom {
       this.joined = !!res?.ok;
       return this.joined;
     };
+
+    // While the relay cannot sync this rikma's chain, the members in the room can.
+    this.fallbackTimer = setInterval(() => void this.chainFallback(), CHAIN_FALLBACK_MS);
 
     // onReady fires at once when the socket is up, and again after every reconnect.
     let first: Promise<boolean> | null = null;
@@ -159,6 +176,8 @@ export class BundleRoom {
 
   stop(): void {
     this.stopped = true;
+    if (this.fallbackTimer) clearInterval(this.fallbackTimer);
+    this.fallbackTimer = null;
     this.offs.splice(0).forEach((off) => off());
     this.signalHandlers.clear();
     this.haveWaiters.clear();
@@ -179,26 +198,51 @@ export class BundleRoom {
     };
   }
 
+  /** The rikma's Space replica, only where the Space layer is on for it. Loaded lazily. */
+  private async chainReplica() {
+    const mod = await import('$lib/space/spaceStore.svelte');
+    if (!mod.spaceSyncEnabled(this.projectId)) return null;
+    const replica = mod.openSpace(spaceIdForProject(this.projectId));
+    await replica.hydrate();
+    return replica;
+  }
+
   private async onWant(m: unknown) {
     if (!this.joined || this.serving >= MAX_CONCURRENT_SERVES) return;
     const held = await loadBundle(this.projectId);
-    if (!wantsOurBundle(m, this.projectId, this.address, !!held)) return;
+    if (wantsOurBundle(m, this.projectId, this.address, !!held)) {
+      return this.serve(m.from, m.reqId, async (hash) =>
+        hash === this.address && held ? new Blob([encodeBundle(held)]) : null
+      );
+    }
+    if (wantsOurBundle(m, this.projectId, this.chainAddr, true)) {
+      const replica = await this.chainReplica();
+      if (!replica || replica.state.eventsById.size === 0) return;
+      const spaceId = spaceIdForProject(this.projectId);
+      return this.serve(m.from, m.reqId, async (hash, heads) =>
+        hash === this.chainAddr ? new Blob([encodeChainDiff(spaceId, await replica.peerDiff(heads ?? []))]) : null
+      );
+    }
+  }
+
+  private serve(from: string, reqId: string, getBlob: (hash: string, heads?: string[]) => Promise<Blob | null>) {
+    if (this.serving >= MAX_CONCURRENT_SERVES) return;
     this.serving += 1;
     let finished = false;
     serveToPeer({
-      signal: this.signalFor(m.from, m.reqId),
+      signal: this.signalFor(from, reqId),
       iceServers: this.ticket?.iceServers ?? [],
-      getBlob: async (hash) => (hash === this.address && held ? new Blob([encodeBundle(held)]) : null),
+      getBlob,
       onDone: () => {
         if (finished) return;
         finished = true;
         this.serving = Math.max(0, this.serving - 1);
       }
     });
-    socketClient.send('p2p:have', { to: m.from, projectId: this.projectId, reqId: m.reqId });
+    socketClient.send('p2p:have', { to: from, projectId: this.projectId, reqId });
   }
 
-  private askRoom(reqId: string): Promise<string[]> {
+  private askRoom(reqId: string, hash: string): Promise<string[]> {
     return new Promise(async (resolve) => {
       const answered: string[] = [];
       let timer: ReturnType<typeof setTimeout>;
@@ -213,7 +257,7 @@ export class BundleRoom {
       });
       const ack = await socketClient.request<{ ok: boolean; peers?: number }>('p2p:want', {
         projectId: this.projectId,
-        hash: this.address,
+        hash,
         reqId
       });
       if (!ack?.ok || !ack.peers) return settle();
@@ -232,7 +276,7 @@ export class BundleRoom {
     if (!Object.keys(ring).length) return { bundle: own, fromPeer: false };
 
     const reqId = newReqId();
-    const peers = await this.askRoom(reqId);
+    const peers = await this.askRoom(reqId, this.address);
     for (const peer of peers.slice(0, MAX_PEERS_TRIED)) {
       let got: unknown = null;
       const result = await fetchFromPeer({
@@ -252,5 +296,51 @@ export class BundleRoom {
       }
     }
     return { bundle: own, fromPeer: false };
+  }
+
+  private async chainFallback() {
+    if (!this.joined || this.stopped) return;
+    const replica = await this.chainReplica().catch(() => null);
+    if (replica?.state.status === 'error') await this.syncChain().catch(() => {});
+  }
+
+  /**
+   * G3b — bring this device's copy of the rikma's consent chain up to what
+   * the members in the room hold. Resolves with how many events were new.
+   */
+  async syncChain(): Promise<{ added: number; answered: number }> {
+    if (!this.joined || !this.chainAddr) return { added: 0, answered: 0 };
+    const replica = await this.chainReplica();
+    if (!replica) return { added: 0, answered: 0 };
+    const spaceId = spaceIdForProject(this.projectId);
+    let added = 0;
+    let answered = 0;
+    for (let round = 0; round < MAX_CHAIN_ROUNDS; round++) {
+      const reqId = newReqId();
+      const peers = await this.askRoom(reqId, this.chainAddr);
+      answered = Math.max(answered, peers.length);
+      let got: ChainDiff | null = null;
+      for (const peer of peers.slice(0, MAX_PEERS_TRIED)) {
+        let diff: ChainDiff | null = null;
+        const result = await fetchFromPeer({
+          signal: this.signalFor(peer, reqId),
+          iceServers: this.ticket?.iceServers ?? [],
+          hash: this.chainAddr,
+          heads: headsForRequest(replica.heads()),
+          expectedSize: CHAIN_MAX_BYTES,
+          maxBytes: CHAIN_MAX_BYTES,
+          verify: async (data) => (diff = decodeChainDiff(data, spaceId)) !== null
+        });
+        if (result.ok === true && diff) {
+          got = diff;
+          break;
+        }
+      }
+      if (!got) break;
+      const n = await replica.ingestFromPeer(got.events);
+      added += n;
+      if (!got.more || n === 0) break;
+    }
+    return { added, answered };
   }
 }

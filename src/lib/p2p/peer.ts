@@ -83,6 +83,8 @@ export function fetchFromPeer(opts: {
    * bundle (G3) is asked for by a fixed address and checked by its signature.
    */
   verify?: (data: Uint8Array<ArrayBuffer>) => Promise<boolean>;
+  /** A chain sync (G3b): the requester's heads, so the seeder sends only what is missing. */
+  heads?: string[];
 }): Promise<PeerResult> {
   return new Promise((resolve) => {
     const pc = new RTCPeerConnection({ iceServers: opts.iceServers });
@@ -125,7 +127,7 @@ export function fetchFromPeer(opts: {
         () => finish(async () => ({ ok: false, failure: 'timeout', candidate: await candidateOf(pc) })),
         transferBudgetMs(opts.expectedSize ?? P2P_MAX_BYTES)
       );
-      dc.send(encodeControl({ t: 'req', hash: opts.hash }));
+      dc.send(encodeControl(opts.heads ? { t: 'req', hash: opts.hash, heads: opts.heads } : { t: 'req', hash: opts.hash }));
     };
 
     dc.onmessage = (e) => {
@@ -166,7 +168,7 @@ export function fetchFromPeer(opts: {
 export function serveToPeer(opts: {
   signal: Signal;
   iceServers: RTCIceServer[];
-  getBlob: (hash: string) => Promise<Blob | null>;
+  getBlob: (hash: string, heads?: string[]) => Promise<Blob | null>;
   onDone?: () => void;
 }): () => void {
   const pc = new RTCPeerConnection({ iceServers: opts.iceServers });
@@ -206,7 +208,7 @@ export function serveToPeer(opts: {
       const ctl = decodeControl(msg.data);
       if (served || ctl?.t !== 'req') return;
       served = true;
-      const blob = await opts.getBlob(ctl.hash);
+      const blob = await opts.getBlob(ctl.hash, ctl.heads);
       if (!blob) return dc.send(encodeControl({ t: 'err', code: 'missing' }));
       if (blob.size > P2P_MAX_BYTES) return dc.send(encodeControl({ t: 'err', code: 'too-large' }));
 

@@ -36,6 +36,9 @@
             bundle = r.bundle;
             fromPeer = true;
           }
+          // The rikma's consent chain too (G3b) — silently: the pages that
+          // read it pick it up when the member opens them.
+          if (alive) await room.syncChain().catch(() => {});
         }
       } finally {
         if (alive) asking = false;

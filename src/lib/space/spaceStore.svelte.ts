@@ -691,6 +691,37 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
     return computeHeads(state.eventsById.values());
   }
 
+  /**
+   * G3b — what another member's device lacks, given its heads: the same
+   * computeDiff the relay push uses, under the same rule — in an E2E space
+   * only key-distribution events may travel in plaintext, and a peer is no
+   * different from the relay there.
+   */
+  async function peerDiff(remoteHeads: string[]): Promise<ConsentEvent[]> {
+    await hydrate();
+    const shareable = isE2E()
+      ? [...state.eventsById.values()].filter(isKeyDistributionEvent)
+      : [...state.eventsById.values()];
+    return computeDiff(shareable, remoteHeads);
+  }
+
+  /**
+   * G3b — events a member's device handed over. Each goes through exactly
+   * the relay's ingest: signature, dedupe, commitments, key-event guard. A
+   * peer can withhold events, never slip one in. Returns how many were new.
+   */
+  async function ingestFromPeer(events: unknown[]): Promise<number> {
+    await hydrate();
+    let added = 0;
+    for (const raw of events) {
+      const id = (raw as { id?: unknown })?.id;
+      const known = typeof id === 'string' && state.eventsById.has(id);
+      const ev = await ingestAndLink(raw);
+      if (ev && !known) added += 1;
+    }
+    return added;
+  }
+
   return {
     spaceId,
     get state() { return state; },
@@ -708,7 +739,9 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
     projectFor,
     proposeSnapshot,
     compact,
-    heads
+    heads,
+    peerDiff,
+    ingestFromPeer
   };
 }
 

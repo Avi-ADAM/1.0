@@ -5,7 +5,7 @@
  * itself is binary messages in order (the channel is ordered + reliable, so
  * no sequence numbers are needed):
  *
- *   requester → seeder   {t:'req', hash}
+ *   requester → seeder   {t:'req', hash}         (+ `heads` for a chain sync, G3b)
  *   seeder    → requester {t:'meta', hash, size}   then N binary chunks, then {t:'done'}
  *                         or {t:'err', code}        at any point
  *
@@ -27,8 +27,12 @@ export const CHUNK_SIZE = 16 * 1024;
 /** The pilot refuses anything larger over P2P; the origin still serves it. */
 export const P2P_MAX_BYTES = 100 * 1024 * 1024;
 
+/** Most chain heads a request may carry (G3b); more ⇒ the request asks for everything. */
+export const MAX_REQ_HEADS = 8;
+const EVENT_ID = /^[A-Za-z0-9_-]{43}$/;
+
 export type ControlMessage =
-  | { t: 'req'; hash: string }
+  | { t: 'req'; hash: string; heads?: string[] }
   | { t: 'meta'; hash: string; size: number }
   | { t: 'done' }
   | { t: 'err'; code: 'missing' | 'busy' | 'too-large' | 'aborted' };
@@ -41,7 +45,7 @@ export function encodeControl(msg: ControlMessage): string {
 
 /** Parse a control string from a peer. Anything malformed is null — never a throw. */
 export function decodeControl(raw: unknown): ControlMessage | null {
-  if (typeof raw !== 'string' || raw.length > 512) return null;
+  if (typeof raw !== 'string' || raw.length > 1024) return null;
   let m: any;
   try {
     m = JSON.parse(raw);
@@ -49,8 +53,15 @@ export function decodeControl(raw: unknown): ControlMessage | null {
     return null;
   }
   switch (m?.t) {
-    case 'req':
-      return isSha256Hex(m.hash) ? { t: 'req', hash: m.hash } : null;
+    case 'req': {
+      if (!isSha256Hex(m.hash)) return null;
+      if (m.heads === undefined) return { t: 'req', hash: m.hash };
+      const heads = m.heads;
+      if (!Array.isArray(heads) || heads.length > MAX_REQ_HEADS || !heads.every((h) => typeof h === 'string' && EVENT_ID.test(h))) {
+        return null;
+      }
+      return { t: 'req', hash: m.hash, heads };
+    }
     case 'meta': {
       const size = Number(m.size);
       if (!isSha256Hex(m.hash) || !Number.isSafeInteger(size) || size < 0) return null;
