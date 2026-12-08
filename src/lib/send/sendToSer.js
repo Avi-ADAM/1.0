@@ -119,7 +119,9 @@ export async function sendToSer(arg = {}, queId = "", me = 0, project = 0, isSer
   console.log('Success:', da);
 
   if (cacheable && res.ok) {
-    servedFromCache.set(null);
+    // The banner goes when the read it was raised for is answered again —
+    // not when some other read is (a page can be half fresh, half saved).
+    servedFromCache.update((cur) => (cur && cur.queId === queId ? null : cur));
     void rememberRead(queId, arg, da);
   }
 

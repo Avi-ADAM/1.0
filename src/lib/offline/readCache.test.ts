@@ -138,6 +138,17 @@ describe('sendToSer with the device cache', () => {
     expect(get(servedFromCache)).toBeNull();
   });
 
+  it('another read answering does not lower the banner raised for this one', async () => {
+    await rememberRead(READ, {}, GOOD);
+    const down = vi.fn(async () => {
+      throw new TypeError('Failed to fetch');
+    });
+    await sendToSer({}, READ, 0, 0, false, down as unknown as typeof fetch);
+    const OTHER = READ_QIDS[1];
+    await sendToSer({}, OTHER, 0, 0, false, ok(GOOD) as unknown as typeof fetch);
+    expect(get(servedFromCache)?.queId).toBe(READ);
+  });
+
   it('serves the copy on a 502 from nginx', async () => {
     await rememberRead(READ, { pid: 7 }, GOOD);
     const bad = vi.fn(async () => new Response('<html>Bad Gateway</html>', { status: 502 }));

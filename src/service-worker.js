@@ -4,6 +4,7 @@
 import { build, files, version } from '$service-worker';
 import { signEventInSw, flushPending } from '$lib/crypto/swSign';
 import { cosignInSw } from '$lib/crypto/swCosign';
+import { createReadCacheHandler, requestKind } from '$lib/offline/swReadCache';
 
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
@@ -12,6 +13,23 @@ const ASSETS = [
   ...build, // the app itself
   ...files // everything in `static`
 ];
+const ASSET_SET = new Set(ASSETS);
+
+// G1b (PLAN_DISTRIBUTED_EXECUTION, track G): the member's own pages and
+// `__data.json` are kept per member and per deployment, and handed back when
+// the server does not answer — see $lib/offline/swReadCache. Nothing a member
+// was shown goes into the shared asset cache any more.
+const readCache = createReadCacheHandler({
+  version,
+  caches,
+  fetch: (req) => fetch(req),
+  post: (clientId, message) => {
+    self.clients
+      .get(clientId)
+      .then((c) => c && c.postMessage(message))
+      .catch(() => {});
+  }
+});
 
 self.addEventListener('install', (event) => {
   // Create a new cache and add all files to it
@@ -27,8 +45,10 @@ self.addEventListener('activate', (event) => {
   // Remove previous cached data from disk
   async function deleteOldCaches() {
     for (const key of await caches.keys()) {
-      if (key !== CACHE) await caches.delete(key);
+      // This deployment's member cache stays; older ones go below.
+      if (key !== CACHE && !key.startsWith('user:' + version + ':')) await caches.delete(key);
     }
+    await readCache.onActivate();
   }
 
   event.waitUntil(deleteOldCaches());
@@ -98,6 +118,25 @@ self.addEventListener('notificationclick', function (event) {
 // Consent signing: a single-writer endpoint that signs an event with the
 // non-extractable private key kept in the freemates-crypto IDB. UI tabs pass
 // MessageChannel ports so the reply is delivered back to the originator.
+// The read cache: who is signed in on this device, and "forget everything".
+self.addEventListener('message', (ev) => {
+  const data = ev.data;
+  if (!data || (data.type !== 'readcache.owner' && data.type !== 'readcache.clear')) return;
+  const port = ev.ports && ev.ports[0];
+  const sourceId = ev.source && ev.source.id;
+  ev.waitUntil(
+    readCache
+      .onMessage(data, sourceId)
+      .then((reply) => {
+        if (port) port.postMessage(reply ?? null);
+        else if (reply && ev.source) ev.source.postMessage(reply);
+      })
+      .catch(() => {
+        if (port) port.postMessage(null);
+      })
+  );
+});
+
 self.addEventListener('message', (ev) => {
   const data = ev.data;
   if (!data || data.type !== 'consent.sign') return;
@@ -155,12 +194,33 @@ self.addEventListener('fetch', (event) => {
   // below ends in the network, the cache, or an explicit fallback.
   async function fromNetwork(cache) {
     const response = await fetch(request);
-    if (response.status === 200 && cache) {
+    // Only the build and `static` go into the shared cache: anything else a
+    // same-origin GET returns may be one member's data.
+    if (response.status === 200 && cache && ASSET_SET.has(url.pathname)) {
       // Fire-and-forget, but never an unhandled rejection (quota, a body
       // already used, a response the cache will not store).
       cache.put(request, response.clone()).catch(() => {});
     }
     return response;
+  }
+
+  const kind = requestKind(url, request.mode, ASSET_SET);
+
+  // A page or its `__data.json`: the member's own copy (G1b), never the
+  // shared cache. A miss on a navigation is the offline page, as before.
+  if (kind === 'data' || kind === 'page') {
+    event.respondWith(
+      readCache
+        .onFetch({
+          request,
+          kind,
+          clientId: event.clientId,
+          resultingClientId: event.resultingClientId
+        })
+        .then((res) => res || fetch(request))
+        .catch(() => (kind === 'page' ? offlinePage() : Response.error()))
+    );
+    return;
   }
 
   async function respond() {
