@@ -126,7 +126,13 @@ export const toggleOnlineConfig: ActionConfig = {
                     return isMe ? status : p.attributes.available === true;
                 }).length;
 
-                const allOnline = onlineCount === participants.length && participants.length > 1;
+                // Guests (meetings.1lev1.com invite links) are not pgishausers, so a
+                // meeting whose only registered participant is its host exists to
+                // meet guests: the host being available is everyone being available.
+                // Requiring a second participant here meant such a meeting could
+                // never reach golden time, and startMeeting refused it forever.
+                const soloHost = participants.length === 1;
+                const allOnline = onlineCount === participants.length && participants.length >= 1;
 
                 console.log(`Meeting ${mId} status: onlineCount=${onlineCount}, total=${participants.length}, allOnline=${allOnline}, userStatus=${status}`);
 
@@ -185,7 +191,9 @@ export const toggleOnlineConfig: ActionConfig = {
                         context.fetch
                     );
 
-                    if (newMeetingAvailable && status === true) {
+                    // A host alone needs no "everyone is ready" from themself: the
+                    // start button appears under the switch they just flipped.
+                    if (newMeetingAvailable && status === true && !soloHost) {
                         // Notify everyone that the meeting is ready to start
                         await notifier.notify(
                             {
