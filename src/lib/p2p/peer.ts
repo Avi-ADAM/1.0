@@ -76,12 +76,20 @@ export function fetchFromPeer(opts: {
   iceServers: RTCIceServer[];
   hash: string;
   expectedSize?: number;
+  /** Refuse an announced size above this (default: the pilot's file cap). */
+  maxBytes?: number;
+  /**
+   * How the bytes are checked. Default: their sha256 is `hash`. A rikma
+   * bundle (G3) is asked for by a fixed address and checked by its signature.
+   */
+  verify?: (data: Uint8Array<ArrayBuffer>) => Promise<boolean>;
 }): Promise<PeerResult> {
   return new Promise((resolve) => {
     const pc = new RTCPeerConnection({ iceServers: opts.iceServers });
     const dc = pc.createDataChannel('file', { ordered: true });
     dc.binaryType = 'arraybuffer';
-    const asm = new Assembler(opts.hash);
+    const asm = new Assembler(opts.hash, opts.maxBytes ?? P2P_MAX_BYTES);
+    const check = opts.verify ?? ((data: Uint8Array<ArrayBuffer>) => verifySha256(data, opts.hash));
     let connected = false;
     let settled = false;
     let timer: ReturnType<typeof setTimeout>;
@@ -129,7 +137,7 @@ export function fetchFromPeer(opts: {
         const data = state.data;
         finish(async () => {
           const candidate = await candidateOf(pc);
-          return (await verifySha256(data, opts.hash))
+          return (await check(data).catch(() => false))
             ? { ok: true, data, candidate }
             : { ok: false, failure: 'hash', candidate };
         });

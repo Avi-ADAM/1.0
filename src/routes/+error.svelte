@@ -3,6 +3,7 @@
   import NotFoundScreen from '../lib/components/screens/NotFoundScreen.svelte'; // your own 404 screen component
 
   import { page } from '$app/state';
+  import RikmaSnapshot from '../lib/components/screens/RikmaSnapshot.svelte';
 
   // `code` / `from` are stamped by handleError (hooks.server.js, hooks.client.js)
   // so the screen can tell a dead session apart from a real bug and offer the
@@ -13,9 +14,21 @@
     code = page.error?.code,
     from = page.error?.from
   } = $props();
+
+  // A rikma the server could not give (5xx): show the signed copy this device
+  // holds, or one another member's device hands over (G2/G3).
+  const rikmaId = $derived(
+    Number(status) >= 500 ? (page.url?.pathname.match(/^\/moach\/(\d{1,12})(?:\/|$)/)?.[1] ?? null) : null
+  );
 </script>
 
-{#if status == 404}
+{#snippet errorScreen()}
+  <ErrorScreen {message} {status} {code} {from} />
+{/snippet}
+
+{#if rikmaId}
+  <RikmaSnapshot projectId={rikmaId} fallback={errorScreen} />
+{:else if status == 404}
   <!-- Used '==' instead of '===' to match string/number status code (just to be sure) -->
   <NotFoundScreen />
 {:else}

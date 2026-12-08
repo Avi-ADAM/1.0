@@ -19,6 +19,7 @@ import { cacheUsage, clearCache, getCached, hasCached, putVerified } from './blo
 import { isSha256Hex, verifySha256 } from './hash.js';
 import { P2P_MAX_BYTES } from './wire.js';
 import { fetchFromPeer, serveToPeer, type Signal } from './peer.js';
+import { holdRoom, releaseRoom } from './roomRefs.js';
 import type { CandidateType, Outcome, P2pAttempt, PeerFailure } from './telemetry.js';
 
 const OPT_IN_KEY = 'lev.p2pPilot.optIn';
@@ -71,6 +72,8 @@ export class RikmaP2p {
   private offs: Array<() => void> = [];
   private signalHandlers = new Map<string, (data: any) => void>();
   private haveWaiters = new Map<string, (from: string) => void>();
+  /** This instance counts toward the room's holders (the bundle room shares it). */
+  private holding = false;
 
   constructor(private readonly projectId: string) {}
 
@@ -126,6 +129,8 @@ export class RikmaP2p {
   private async join() {
     this.stop();
     this.status = 'connecting';
+    holdRoom(this.projectId);
+    this.holding = true;
     const got = await this.fetchTicket();
     if (got !== 'ok') {
       this.status = got === 'unavailable' ? 'unavailable' : 'offline';
@@ -167,7 +172,10 @@ export class RikmaP2p {
     this.offs.splice(0).forEach((off) => off());
     this.signalHandlers.clear();
     this.haveWaiters.clear();
-    if (this.status === 'joined') socketClient.send('p2p:leave', { projectId: this.projectId });
+    // The room is shared with the rikma bundle room (G3): leave only as its last holder.
+    const last = this.holding ? releaseRoom(this.projectId) : false;
+    this.holding = false;
+    if (this.status === 'joined' && last) socketClient.send('p2p:leave', { projectId: this.projectId });
     if (this.status !== 'unavailable') this.status = 'off';
   }
 

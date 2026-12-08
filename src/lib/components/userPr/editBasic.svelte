@@ -7,6 +7,7 @@
   import { t } from '$lib/translations';
   import { clearReadCache } from '$lib/offline/readCache';
   import { clearSwReadCache } from '$lib/offline/swBridge';
+  import { clearBundles } from '$lib/offline/bundle/bundleStore';
   import { onMount, type Snippet } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
   import { toast } from 'svelte-sonner';
@@ -284,7 +285,7 @@
     }
     // The device read cache ($lib/offline/readCache, and the service worker's
     // copy of whole pages, swBridge) holds this member's screens; the next member on this device must not inherit them.
-    await Promise.all([clearReadCache(), clearSwReadCache()]);
+    await Promise.all([clearReadCache(), clearSwReadCache(), clearBundles()]);
     try {
       localStorage.clear();
       sessionStorage.clear();

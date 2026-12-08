@@ -152,6 +152,22 @@
     "body": "Lo que ves puede no estar actualizado. Lo actualizaremos solos cuando vuelva la conexión.",
     "back": "Conexión recuperada: actualizando lo que cambió mientras tanto",
     "cachedTitle": "El servidor no responde en este momento.",
-    "cachedBody": "Ves lo que este dispositivo guardó el {{when}}. Lo actualizaremos solos cuando vuelva."
+    "cachedBody": "Ves lo que este dispositivo guardó el {{when}}. Lo actualizaremos solos cuando vuelva.",
+    "snapshot": {
+      "title": "El servidor no responde: esta es la rikma tal como se guardó por última vez",
+      "when": "Firmada por 1lev1 el {{when}}. Lo que cambió desde entonces no aparece aquí.",
+      "fromPeer": "Recibida ahora mismo del dispositivo de otro miembro de la rikma; la firma es válida.",
+      "asking": "Preguntando a otros miembros de la rikma si tienen una versión más reciente…",
+      "readOnly": "Solo lectura: las acciones vuelven cuando vuelva el servidor.",
+      "retry": "Reintentar",
+      "members": "Miembros",
+      "openMissions": "Misiones abiertas",
+      "running": "Misiones en curso",
+      "openResources": "Recursos abiertos",
+      "pending": "Esperando votación",
+      "products": "Productos",
+      "splits": "Repartos abiertos",
+      "hours": "{{count}} horas"
+    }
   }
 }

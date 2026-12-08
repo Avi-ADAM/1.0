@@ -30,6 +30,8 @@
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { acquireSpaceShadow } from '$lib/client/spaceShadow.svelte';
   import { genesisStatus } from '$lib/space/genesis';
+  import { refreshBundle } from '$lib/offline/bundle/refreshBundle';
+  import { BundleRoom } from '$lib/offline/bundle/bundleRoom';
 
   let { children, data } = $props();
   const moachStore = setMoachStore();
@@ -179,6 +181,24 @@
     };
   });
   let viewing = $derived(new Set(presence?.others ?? []));
+
+  // G2/G3 (PLAN_DISTRIBUTED_EXECUTION track G): keep this rikma's signed
+  // bundle on the device, and hand it to another member's device that asks
+  // while the server cannot give it. In the background, never in the way.
+  $effect(() => {
+    const pid = projectId;
+    if (!browser || !pid) return;
+    const room = new BundleRoom(String(pid));
+    let alive = true;
+    (async () => {
+      await refreshBundle(String(pid));
+      if (alive) await room.start();
+    })();
+    return () => {
+      alive = false;
+      room.stop();
+    };
+  });
 
   onMount(() => {
     const guideKey = `moachGuide_${projectId}`;

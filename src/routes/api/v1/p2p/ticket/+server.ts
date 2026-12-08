@@ -2,6 +2,8 @@ import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { isRikmaMember } from '$lib/server/p2p/membership.js';
 import { iceServers, mintTicket, p2pTicketSecret } from '$lib/server/p2p/ticket.js';
+import { bundleSigner } from '$lib/server/rikmaBundle/signer';
+import { memberByBundle } from '$lib/server/rikmaBundle/membershipProof';
 
 /**
  * POST /api/v1/p2p/ticket — a seat in one rikma's P2P room
@@ -12,6 +14,10 @@ import { iceServers, mintTicket, p2pTicketSecret } from '$lib/server/p2p/ticket.
  * for an hour, plus the ICE servers to use. 404 when the pilot is not
  * configured here — the page treats that as "pilot unavailable" and shows
  * nothing, which is also the state before the secret is deployed.
+ *
+ * While Strapi cannot be asked, a body that also carries `bundle` — the
+ * member's signed rikma bundle (G3) — is checked instead: signed by this
+ * server, this rikma, at most a week old, and listing the member.
  *
  * JSON only: this reads the session cookie, and a cross-site form can send
  * `text/plain` without a preflight.
@@ -32,8 +38,13 @@ export const POST: RequestHandler = async ({ request, locals, fetch }) => {
   try {
     member = await isRikmaMember(fetch, projectId, String(locals.uid));
   } catch (e) {
-    console.error('[p2p/ticket] membership lookup failed', e);
-    throw error(502, 'Could not verify membership');
+    const signer = bundleSigner();
+    if (body?.bundle && signer && (await memberByBundle(body.bundle, signer.keyring, projectId, String(locals.uid)))) {
+      member = true;
+    } else {
+      console.error('[p2p/ticket] membership lookup failed', e);
+      throw error(502, 'Could not verify membership');
+    }
   }
   if (!member) {
     throw error(403, 'Only members of this rikma can join its P2P room');

@@ -151,6 +151,22 @@
     "body": "What you see may be out of date. We'll refresh it on our own once you're back online.",
     "back": "Back online — refreshing what changed meanwhile",
     "cachedTitle": "The server isn't answering right now.",
-    "cachedBody": "You're seeing what this device saved at {{when}}. We'll refresh on our own once it's back."
+    "cachedBody": "You're seeing what this device saved at {{when}}. We'll refresh on our own once it's back.",
+    "snapshot": {
+      "title": "The server isn't answering — this is the rikma as last saved",
+      "when": "Signed by 1lev1 on {{when}}. Anything that changed since is not shown.",
+      "fromPeer": "Received just now from another member's device; the signature checks out.",
+      "asking": "Asking other members of the rikma whether they hold a newer picture…",
+      "readOnly": "Read only — actions come back when the server does.",
+      "retry": "Try again",
+      "members": "Members",
+      "openMissions": "Open missions",
+      "running": "Missions in progress",
+      "openResources": "Open resources",
+      "pending": "Awaiting a vote",
+      "products": "Products",
+      "splits": "Open splits",
+      "hours": "{{count}} hours"
+    }
   }
 }
