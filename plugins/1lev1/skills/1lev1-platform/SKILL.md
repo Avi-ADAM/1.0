@@ -123,6 +123,7 @@ below are stable. Some groups exist only when the server switches them on.
 | What is running now / hours totals | `getActiveTimersTool`, `getMissionStatsTool` |
 | Draft a new rikma (returns a review URL) | `createProjectTool` |
 | Draft a mission (returns a review URL) | `prepareMissionTool` |
+| Draft a resource - equipment, money, a running expense with past months paid (returns a review URL) | `prepareResourceTool` |
 | Propose a task to a member or a role | `createTaskTool` - waits for the assignee to accept |
 | Create an open mission directly | `createMissionTool` (needs the `mcp:write` scope) |
 | Plan the next work | `planProjectWorkTool`, `scanProjectDirectionsTool`, `createPlanBoardTool` |

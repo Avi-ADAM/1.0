@@ -432,6 +432,8 @@ export const qidsAccess = {
   '139createMesimabetahalich': { allow: ['user', 'serviceAdmin'] },
   '140createAct': { allow: ['user', 'serviceAdmin'] },
   '141createMaap': { allow: ['user', 'serviceAdmin'] },
+  'mrFindOpenAcceptanceMaap': { allow: ['user', 'serviceAdmin'] },
+  'mrFindOpenSelfAcceptanceMaap': { allow: ['user', 'serviceAdmin'] },
   '105queryRatsonWithProposals': { allow: ['user', 'serviceAdmin'] },
   '106listMyRatsons': { allow: ['user', 'serviceAdmin'] },
   '100updateRatson': { allow: ['user', 'serviceAdmin'] },

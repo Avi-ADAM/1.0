@@ -384,7 +384,9 @@
     {/if}
 
     <!-- Mission Details -->
-    {#if missionDetails !== ''}
+    <!-- A mission saved without details arrives as null, and `!== ''` let it
+         through to RichText, which printed the word "null" on the card. -->
+    {#if missionDetails && missionDetails !== 'null'}
       <div
         class="text-sm text-gray-600 dark:text-gray-400 bg-gray-50/50 dark:bg-gray-900/20 p-3 rounded-lg"
       >

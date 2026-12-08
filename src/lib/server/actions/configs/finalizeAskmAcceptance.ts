@@ -28,6 +28,7 @@ import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../
 import { loadCandidacyDeal } from '$lib/server/deal/offerDeal.js';
 import { askmSpId, askmTakerApplied } from '../../nego/askmAssigned.js';
 import { ActionError } from '../errors.js';
+import { ensureAcceptanceMaap } from '$lib/server/resources/acceptanceMaap';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -138,25 +139,26 @@ const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, con
     });
   } else {
     // isSelfProposal + pmash — OM/Maap path differs; keep inline until migrated
-    const maapRes: any = await run('141createMaap', {
-      data: {
-        project: projectId,
-        name: missionName,
-        sp: attrs.sp?.data?.id ?? spId,
-        publishedAt: now.toISOString(),
-      },
-    });
-
-    // Recurring expense? Activate the draft engine and make this Maap cycle #1.
-    await activateRecurringEngine(strapi, context, {
+    // Idempotent: a double-submitted yes finds the first call's maap and stops.
+    const { maapId, reused } = await ensureAcceptanceMaap(run, {
       projectId: String(projectId),
-      resourceName: String(missionName ?? ''),
-      acceptedUserId: takerId,
-      maapId: maapRes?.data?.createMaap?.data?.id,
-      vots: vote.vots,
+      spId: String(attrs.sp?.data?.id ?? spId ?? ''),
+      name: String(missionName ?? ''),
+      publishedAt: now.toISOString(),
     });
 
-    await run('132archiveAskmWithVotes', { id: askmId, vots: vote.vots });
+    if (!reused) {
+      // Recurring expense? Activate the draft engine and make this Maap cycle #1.
+      await activateRecurringEngine(strapi, context, {
+        projectId: String(projectId),
+        resourceName: String(missionName ?? ''),
+        acceptedUserId: takerId,
+        maapId: maapId ?? undefined,
+        vots: vote.vots,
+      });
+
+      await run('132archiveAskmWithVotes', { id: askmId, vots: vote.vots });
+    }
   }
 
   return {

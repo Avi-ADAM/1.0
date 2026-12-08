@@ -37,6 +37,7 @@ import { t } from '$lib/translations';
 import { processedShiftWork } from '$lib/utils/levShifts';
 // Order automation cards — their own server read (PLAN_SHOP_OPERATIONS §2.2).
 import { processedFulfillWork } from '$lib/utils/levFulfill';
+import { foldRecurringCycles } from '$lib/utils/levFold';
 import {
   processPends,
   processMtaha,
@@ -413,7 +414,10 @@ export const mergedFeed: Readable<DisplayItem[]> = derived(
     $shiftWork,
     $fulfillWork
   ]) => {
-    return mergeAndSort(
+    // One card per recurring resource, not one per monthly cycle
+    // (`levFold.ts`, PLAN_INSIDE_EXPERIENCE I2) — before the filter panel
+    // counts, so its counts match the deck.
+    return foldRecurringCycles(mergeAndSort(
       $pends,
       $mtaha,
       $fiapp,
@@ -439,7 +443,7 @@ export const mergedFeed: Readable<DisplayItem[]> = derived(
       $stipendTransfers,
       $shiftWork,
       $fulfillWork
-    );
+    ));
   }
 );
 

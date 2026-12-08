@@ -38,6 +38,7 @@ import { createTaskTool } from '../../../mastra/tools/createTaskTool';
 import { getProjectMembersTool } from '../../../mastra/tools/getProjectMembersTool';
 import { getMemberMissionsTool } from '../../../mastra/tools/getMemberMissionsTool';
 import { prepareMissionTool } from '../../../mastra/tools/prepareMissionTool';
+import { prepareResourceTool } from '../../../mastra/tools/prepareResourceTool';
 import { createMissionTool } from '../../../mastra/tools/createMissionTool';
 import {
   createPlanBoardTool,
@@ -335,6 +336,7 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   },
   createProjectTool: { tool: createProjectTool, title: "Prepare a new rikma", pure: true, tier: 'prepare' }, // returns a prefilled URL; the human creates it
   prepareMissionTool: { tool: prepareMissionTool, title: "Prepare a mission", pure: true, tier: 'prepare', project: 'member' },
+  prepareResourceTool: { tool: prepareResourceTool, title: "Prepare a resource", pure: true, tier: 'prepare', project: 'member' },
   planProjectWorkTool: { tool: planProjectWorkTool, title: "Plan rikma work from an idea", tier: 'prepare', project: 'member', ai: true },
   createPlanBoardTool: { tool: createPlanBoardTool, title: "Save a planning board", tier: 'prepare', project: 'member' }, // proposals only
   scanProjectDirectionsTool: { tool: scanProjectDirectionsTool, title: "Scan rikma directions", tier: 'prepare', project: 'member', ai: true },

@@ -85,7 +85,7 @@
       // Apply latest round → archive OM → createMaap → recurring engine →
       // onboard new member. Archive the Askm ourselves (below) so no synthetic
       // admin vote is appended.
-      await runResourceAskmAcceptance(strapi, acceptCtx, {
+      const accepted = await runResourceAskmAcceptance(strapi, acceptCtx, {
         askmId: String(id),
         openMashaabimId: String(openMashaabimId),
         projectId: String(projectId),
@@ -96,6 +96,14 @@
         existingVotes: vots,
         skipAskmArchive: true,
       });
+
+      // Another caller (a member's last yes, a second clock of this askm) got
+      // there first and owns the acceptance — close this clock, tell nobody twice.
+      if (accepted?.reused) {
+        console.log('askm finalizer: already accepted, closing', id, accepted.maapId);
+        await strapi.execute('mrSetTimegramaDone', { id: String(taid), done: true }).catch(() => null);
+        return;
+      }
 
       await strapi.execute('132archiveAskmWithVotes', {
         id: String(id),

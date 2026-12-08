@@ -35,6 +35,7 @@ import { readSaveFiles } from '$lib/timers/saveFiles';
 import { counterHistory, standingOrder, standingVotes, voterId } from '$lib/finiapruval/rounds';
 import { claimSessions } from '$lib/finiapruval/sessions';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
+import { waitsOnOthers } from './levFold';
 
 /** Translator callback (`$t` from `$lib/translations`), passed in by reactive stores so processors stay pure. */
 export type TranslateFn = (key: string, payload?: Record<string, any>) => string;
@@ -1808,8 +1809,17 @@ export function processWegets(
     const memberCount = projectInfo.noof || 0;
     const noofusersWaiting = memberCount - votesThisRound.length;
 
-    // Votes awaiting my action; drop to the done band once I've voted.
-    const basePriority = votePriority(already, users.length);
+    // Votes awaiting my action; drop to the done band once I've voted — or
+    // while the cycle cannot be signed until its responsible member reports
+    // (PLAN_INSIDE_EXPERIENCE I1: nothing for me to do, so not first).
+    const cycleBlocked = waitsOnOthers({
+      ani: 'wegets',
+      isRecurringCycle: weget.isRecurringCycle === true,
+      responsibleUserId: weget.responsibleUserId,
+      myid,
+      cycleReported: (weget as any).cycleReported
+    });
+    const basePriority = votePriority(already || cycleBlocked, users.length);
 
     return {
       // Pass through all other fields from raw data FIRST so they can be overridden
@@ -2056,8 +2066,12 @@ export function processTransfers(
     // Use projectHelpers to get project info
     const projectInfo = createProjectInfo(transfer.projectId);
 
-    // Transfers have medium priority
-    const basePriority = transfer.priority ?? 90;
+    // A transfer that waits for my confirmation opens the deck (pl 1 from the
+    // extractor). Once my side is confirmed it waits for the other party, so it
+    // drops with the cards I already voted on (PLAN_INSIDE_EXPERIENCE I1).
+    const basePriority = waitsOnOthers({ ani: 'vidu', ...transfer })
+      ? PRIORITY_BAND.VOTE_DONE
+      : (transfer.priority ?? 90);
 
     // Process Chat Logic
     const messege: any[] = [];

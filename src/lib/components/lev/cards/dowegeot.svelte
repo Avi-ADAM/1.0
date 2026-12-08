@@ -55,6 +55,8 @@
    * @property {number} [pricePerUnit]
    * @property {boolean} [isResponsible]
    * @property {boolean} [awaitingReport]
+   * @property {number} [foldedCycles] how many more cycles of this resource wait behind this card (levFold.ts)
+   * @property {string | null} [foldedCyclesHref] the page that signs them together
    */
 
   /** @type {Props} */
@@ -100,7 +102,9 @@
     quantityDelivered = 0,
     pricePerUnit = 0,
     isResponsible = false,
-    awaitingReport = false
+    awaitingReport = false,
+    foldedCycles = 0,
+    foldedCyclesHref = null
   } = $props();
   let user_1s = $derived.by(() => {
     return getProjectData(projectId, 'us') || [];
@@ -277,6 +281,23 @@
               🔁 {$t('lev.cards.dowegeot.recurringMonthlyExpense')}
               {#if cycleIndex}<span style="color:var(--barbi-pink)"> · {$t('lev.cards.dowegeot.cycle')} #{cycleIndex}</span>{/if}
             </span>
+            {#if foldedCycles > 0}
+              <!-- The other open cycles of this resource are folded into this
+                   card (levFold.ts); each is still its own vote, signed on the
+                   cycles page. -->
+              {#if foldedCyclesHref}
+                <a
+                  href={foldedCyclesHref}
+                  class="self-start text-sm font-semibold underline underline-offset-2 text-blue-700 dark:text-blue-300"
+                >
+                  {$t('lev.cards.dowegeot.moreCycles', { count: foldedCycles })}
+                </a>
+              {:else}
+                <span class="text-sm text-gray-600 dark:text-gray-300">
+                  {$t('lev.cards.dowegeot.moreCycles', { count: foldedCycles })}
+                </span>
+              {/if}
+            {/if}
             {#if isResponsible}
               <!-- The owner reports the actual spend right here. -->
               <label class="flex flex-col gap-1 text-sm text-gray-700 dark:text-gray-300">

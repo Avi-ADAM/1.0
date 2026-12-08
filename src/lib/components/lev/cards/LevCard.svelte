@@ -424,6 +424,8 @@
       quantityDelivered={buble.quantityDelivered}
       pricePerUnit={buble.pricePerUnit}
       responsibleUserId={buble.responsibleUserId}
+      foldedCycles={buble.foldedCycles ?? 0}
+      foldedCyclesHref={buble.foldedCyclesHref ?? null}
       orderon={buble.orderon}
       timegramaId={buble.timegramaId}
       timegramaDate={buble.timegramaDate}

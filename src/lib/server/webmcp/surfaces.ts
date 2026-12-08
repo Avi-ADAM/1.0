@@ -51,6 +51,7 @@ export const ROUTE_SURFACES: readonly RouteSurface[] = [
       'getMyStakeTool',
       'listRikmaProductsTool',
       'prepareMissionTool',
+      'prepareResourceTool',
       'planProjectWorkTool'
     ]
   },

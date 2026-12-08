@@ -21,6 +21,7 @@
   import { toast } from 'svelte-sonner';
   import { goto, invalidateAll } from '$app/navigation';
   import { decodeMissionDraft } from '$lib/prefill/missionDraft';
+  import { decodeResourceDraft } from '$lib/prefill/resourceDraft';
 
   const moachStore = getMoachStore();
 
@@ -152,6 +153,18 @@
       // to resolve here: ResourceCreator's initialSpec is plain values.
       if (page.url.searchParams.get('action') === 'createresource') {
         const params = page.url.searchParams;
+        // An agent-prepared form (prepareResourceTool) arrives as one opaque
+        // `draft` carrying every field the form has — see $lib/prefill/resourceDraft.ts.
+        if (params.has('draft')) {
+          const draft = await decodeResourceDraft(params.get('draft'));
+          if (!draft) {
+            toast.error($t('toasts.draftUnreadable'), { duration: 12000 });
+          } else {
+            resourcePrefill = draft;
+            addN = true;
+            return;
+          }
+        }
         const price = Number(params.get('price'));
         const quantity = Number(params.get('quantity'));
         resourcePrefill = {

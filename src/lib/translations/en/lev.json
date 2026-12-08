@@ -253,6 +253,7 @@
       "toApproveReported": "To approve - the monthly expense reported by",
       "forLabel": "for",
       "notYetReported": "(not yet reported by the responsible member)",
+      "moreCycles": "More open cycles of this expense: {{count}}. Sign them together →",
       "approveOnlyAfterReport": "You can approve only after the responsible member reports this month's spend",
       "reportAndApprove": "Report & approve",
       "counterOffer": "Counter-offer",
@@ -1454,6 +1455,26 @@
       "rikmaDelayed": "Rikma license that opens later",
       "rikmaShared": "Shared rikma, create with us",
       "rikmaSharedDelayed": "Shared rikma that opens later"
+    }
+  },
+  "empty": {
+    "title": "Nothing is waiting for you right now",
+    "lead": "Everything that needs your answer will show up here. Meanwhile, you can start here:",
+    "discover": {
+      "name": "See what people are looking for",
+      "hint": "Open missions and resources in rikmas you can join"
+    },
+    "wish": {
+      "name": "Ask for something I need",
+      "hint": "Describe it in your words and the site finds who can help"
+    },
+    "create": {
+      "name": "Start a rikma",
+      "hint": "An idea, a business or a venture, with partners"
+    },
+    "profile": {
+      "name": "Add your skills",
+      "hint": "So offers that fit you arrive here by themselves"
     }
   }
 }

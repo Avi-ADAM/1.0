@@ -13,6 +13,7 @@
   import ArchiveObjectButton from '$lib/components/archive/ArchiveObjectButton.svelte';
   import { htmlExcerpt } from '$lib/text/htmlExcerpt';
   import { openResourceTotals } from '$lib/resources/openResourceTotals';
+  import CandidacyPanel from './CandidacyPanel.svelte';
 
   /**
    * @typedef {Object} Props
@@ -30,6 +31,8 @@
   let excerpt = $derived(htmlExcerpt(a.descrip, 200));
   let notes = $derived(htmlExcerpt(a.spnot, 140));
   let totals = $derived(openResourceTotals(a));
+  /** Standing offers to bring this resource (Askm) — a pmash carries none yet. */
+  let offers = $derived(pending ? [] : (a.askms?.data ?? []).filter((k) => k?.attributes?.archived !== true));
 
   const KNOWN_KINDS = ['monthly', 'yearly', 'rent', 'perUnit', 'total'];
   let kindLabel = $derived(
@@ -160,7 +163,14 @@
         🔗 {$t('mash.linkto')}
       </a>
     {/if}
+    {#if !pending && !offers.length}
+      <span class="rounded-full bg-slate-700/70 px-2 py-0.5 opacity-70">{$t('moach.open.noCandidates')}</span>
+    {/if}
   </div>
+
+  {#if offers.length}
+    <CandidacyPanel kind="askm" items={offers} {projectId} objectName={a.name ?? ''} accent="mturk" />
+  {/if}
 
   <footer class="flex items-center justify-between gap-2 border-t border-mturk/20 pt-2.5">
     <a

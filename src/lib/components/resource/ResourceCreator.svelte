@@ -60,8 +60,9 @@
    * @property {(payload: {name:string, descrip:string, price:number, easy:number, kindOf:string, quantity:number, recurring:boolean, cycleSize:number|null, linkto:string, spnot:string, mashaabimId:string|null, startDate:string|null, endDate:string|null, isOnline:boolean, lat:number|null, lng:number|null, radius:number|null, location_hint:string|null}) => void} [onPublish]
    * @property {(created?: any) => void} [onCreated] - receives the created record
    * @property {() => void} [onCancel]
-   * @property {{name?:string, descrip?:string, price?:number, quantity?:number, kindOf?:string}|null} [initialSpec]
-   *   - פרה-מילוי: מצב specMode (עריכת מפרט קונסיירז') וגם שורת `resource` מלוח תכנון.
+   * @property {({name?:string, descrip?:string, price?:number, quantity?:number, kindOf?:string} & Partial<import('$lib/prefill/resourceDraft').ResourceDraft>)|null} [initialSpec]
+   *   - פרה-מילוי: מצב specMode (עריכת מפרט קונסיירז'), שורת `resource` מלוח תכנון,
+   *     וטיוטה מלאה של סוכן (prepareResourceTool) — בתוך רקמה בלבד.
    */
 
   /** @type {Props} */
@@ -120,7 +121,7 @@
 
   let locationOpen = $state(false);
   let locationScope = $state({
-    location_mode: 'unspecified',
+    location_mode: /** @type {'online'|'onsite'|'hybrid'|'unspecified'} */ ('unspecified'),
     isOnline: false,
     lat: null,
     lng: null,
@@ -297,6 +298,7 @@
       if (initialSpec.price != null) price = Number(initialSpec.price) || 0;
       if (initialSpec.kindOf) kindOf = initialSpec.kindOf;
       if (initialSpec.quantity != null) hm = Number(initialSpec.quantity) || 1;
+      if (inProject) applyDraftExtras(initialSpec);
     }
     try {
       const result = await sendToSer({}, 'getMashaabims', 0, 0, false, fetch);
@@ -311,7 +313,81 @@
     } finally {
       isLoading = false;
     }
+    // A prepared "I bring it" needs the templates to offer the user's existing items.
+    if (isSelfAssigned) loadSpOptions();
   });
+
+  /**
+   * The rest of an agent-prepared draft (prepareResourceTool,
+   * $lib/prefill/resourceDraft.ts): everything the form can hold beyond the
+   * basics. Each value lands in the same state the member would set by hand,
+   * so every rule below (dates, who may bring it, past cycles) still applies,
+   * and the server re-checks it all on publish.
+   * @param {any} spec
+   */
+  function applyDraftExtras(spec) {
+    if (spec.maxPrice != null) {
+      maxInvestment = Number(spec.maxPrice) || 0;
+      maxInvestmentTouched = true;
+    } else if (spec.price != null) {
+      maxInvestment = Number(spec.price) || 0;
+    }
+    if (spec.startDate) startDate = String(spec.startDate);
+    if (spec.endDate) endDate = String(spec.endDate);
+    if (spec.recurring && (kindOf === 'monthly' || kindOf === 'yearly')) {
+      isRecurring = true;
+      if (spec.cycleSize != null) cycleSize = Math.max(1, Number(spec.cycleSize) || 1);
+    }
+    if (spec.currency) entryCurrency = String(spec.currency);
+    if (spec.linkto) linkto = String(spec.linkto);
+    if (spec.spnot) spnot = String(spec.spnot);
+    if (spec.linkto || spec.spnot) detailsOpen = true;
+
+    if (spec.location && typeof spec.location === 'object') {
+      const l = spec.location;
+      locationScope = {
+        location_mode: /** @type {'online'|'onsite'|'hybrid'|'unspecified'} */ (
+          l.mode || (l.hint || l.lat != null ? 'onsite' : 'unspecified')
+        ),
+        isOnline: l.mode === 'online',
+        lat: typeof l.lat === 'number' ? l.lat : null,
+        lng: typeof l.lng === 'number' ? l.lng : null,
+        radius: typeof l.radiusKm === 'number' ? l.radiusKm : 15,
+        location_hint: l.hint || ''
+      };
+    }
+
+    if (spec.assignTo === 'self' && canAssignSelf) {
+      isSelfAssigned = true;
+      if (spec.alreadyReceived && isSingleUser) isReceived = true;
+      assignOpen = true;
+    } else if (spec.assignTo && canAssignMember) {
+      const member = otherMembers.find((m) => String(m.id) === String(spec.assignTo));
+      if (member?.attributes?.username) {
+        assignMemberName = [member.attributes.username];
+        assignOpen = true;
+      }
+    }
+
+    if (Array.isArray(spec.backfill) && spec.backfill.length && isRecurring && hasProvider) {
+      wantBackfill = true;
+      // The draft is a list of receipts: a past cycle it does not list was not
+      // paid, so it opens at 0 rather than at the cycle price the hand-typed
+      // form assumes.
+      /** @type {Record<string, any>} */
+      const amounts = {};
+      for (const w of pastWindows) amounts[w.key] = 0;
+      for (const row of spec.backfill) amounts[row.key] = Number(row.amount) || 0;
+      backfillAmounts = amounts;
+      assignOpen = true;
+    }
+
+    if (spec.invite && typeof spec.invite === 'object' && canInvite && !hasProvider) {
+      inviteNew = true;
+      inviteEmail = spec.invite.email || '';
+      inviteOpen = true;
+    }
+  }
 
   function normalizeResourceName(value) {
     return String(value || '').trim().toLocaleLowerCase();

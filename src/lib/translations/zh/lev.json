@@ -253,6 +253,7 @@
       "toApproveReported": "待批准——每月支出，报告人",
       "forLabel": "用于",
       "notYetReported": "（负责成员尚未报告）",
+      "moreCycles": "此项支出的其他未结周期：{{count}}。一起签署 →",
       "approveOnlyAfterReport": "只有在负责成员报告本月支出后才能批准",
       "reportAndApprove": "报告并批准",
       "counterOffer": "反报价",
@@ -1454,6 +1455,26 @@
       "rikmaDelayed": "稍后开放的里克玛许可证",
       "rikmaShared": "共享里克玛，与我们一起创造",
       "rikmaSharedDelayed": "稍后开放的共享里克玛"
+    }
+  },
+  "empty": {
+    "title": "目前没有等待你处理的事项",
+    "lead": "所有需要你回复的事项都会出现在这里。现在，你可以从这里开始：",
+    "discover": {
+      "name": "看看现在大家在找什么",
+      "hint": "可以加入的里克玛中开放的任务和资源"
+    },
+    "wish": {
+      "name": "提出我需要的东西",
+      "hint": "用你自己的话描述，网站会找到能帮忙的人"
+    },
+    "create": {
+      "name": "创建一个里克玛",
+      "hint": "一个想法、生意或项目，和伙伴一起"
+    },
+    "profile": {
+      "name": "添加你的技能",
+      "hint": "这样适合你的机会会自动出现在这里"
     }
   }
 }

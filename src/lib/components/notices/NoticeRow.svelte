@@ -4,8 +4,10 @@
    * (docs/inprogress/PLAN_SMART_NOTICES.md), instead of the full card.
    *
    * Three actions, in this order of weight:
-   *   - **expand** — the primary, wide button: reading the whole thing before
-   *     signing is what we want most people to do.
+   *   - **expand** — the primary button (a filled gold pill with an arrow):
+   *     reading the whole thing before signing is what we want most people to
+   *     do. It sizes to its label; a full-width metal slab under every row
+   *     outweighed the sentence it serves.
    *   - **approve** — secondary (outline), only when the notice carries an
    *     approval and its action refuses terms that moved since they were shown
    *     (ROUND_GUARDED_ACTIONS). The figures it signs are the ones on screen.
@@ -121,6 +123,13 @@
   }
 </script>
 
+{#snippet chevron()}
+  <!-- Points forward in Hebrew (left); flipped for LTR in the styles. -->
+  <svg class="nr-chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 6l-6 6 6 6" />
+  </svg>
+{/snippet}
+
 {#if notice.hidden}
   <article class="nr nr-hidden">
     <p class="nr-sentence">{sentence}</p>
@@ -169,7 +178,8 @@
           class="nr-expand"
           href={notice.expand.href}
           aria-label={expandLabel}
-          onclick={() => onfollow?.(notice)}>{$t('notices.ui.expand')}</a
+          onclick={() => onfollow?.(notice)}
+          >{$t('notices.ui.expand')}{@render chevron()}</a
         >
       {:else}
         <button
@@ -179,7 +189,7 @@
           onclick={() => {
             onexpand?.(notice);
             onfollow?.(notice);
-          }}>{$t('notices.ui.expand')}</button
+          }}>{$t('notices.ui.expand')}{@render chevron()}</button
         >
       {/if}
 
@@ -234,6 +244,9 @@
     color: var(--cg-ink, var(--surface-ink, #18181b));
     border-inline-start: 3px solid var(--cg-gold, #d4a017);
     text-align: start;
+    /* Gold as ink, readable in every theme: the concierge's own, else the
+       site's theme-aware --goldink (dark gold on light, bright gold on dark). */
+    --nr-accent: var(--cg-goldhi, var(--goldink, #8a6a15));
   }
   .nr.urgent {
     border-inline-start-color: var(--cg-pink, #e11d48);
@@ -316,9 +329,10 @@
   }
   .nr-actions {
     display: flex;
-    align-items: stretch;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
-    margin-top: 2px;
+    margin-top: 4px;
   }
   .nr-expand,
   .nr-approve,
@@ -328,55 +342,75 @@
     font: inherit;
     cursor: pointer;
   }
+  /* Primary: a gold-tinted pill sized to its label, with a forward arrow. */
   .nr-expand {
-    flex: 1;
-    display: flex;
+    flex: 0 0 auto;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
-    border: 0;
-    border-radius: 10px;
-    /* The concierge's primary fill (.btn-jewel), so it reads as the main action. */
-    background: linear-gradient(
-      135deg,
-      var(--cg-g-metal-a, #bf953f),
-      var(--cg-g-metal-b, #fcf6ba) 30%,
-      var(--cg-g-metal-c, #b38728) 60%,
-      var(--cg-g-metal-d, #aa771c)
-    );
-    color: var(--cg-on-metal, #574010);
-    font-size: 13px;
+    gap: 4px;
+    min-height: 36px;
+    padding: 0 12px 0 14px;
+    border: 1px solid color-mix(in srgb, var(--nr-accent) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--nr-accent) 14%, transparent);
+    color: var(--nr-accent);
+    font-size: 12.5px;
     font-weight: 700;
+    line-height: 1;
     text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
   }
   .nr-expand:hover {
-    filter: brightness(1.06);
+    background: color-mix(in srgb, var(--nr-accent) 24%, transparent);
+    border-color: color-mix(in srgb, var(--nr-accent) 60%, transparent);
   }
-  /* Secondary: an outline, narrower — present, never the obvious tap. */
+  .nr-expand:hover .nr-chev {
+    translate: -2px 0;
+  }
+  .nr-chev {
+    flex: none;
+    transition: translate 0.15s ease;
+  }
+  .nr-chev:dir(ltr) {
+    transform: scaleX(-1);
+  }
+  .nr-expand:hover .nr-chev:dir(ltr) {
+    translate: 2px 0;
+  }
+  /* Secondary: an outline pill — present, never the obvious tap. */
   .nr-approve {
     flex: 0 0 auto;
-    min-height: 44px;
-    min-width: 72px;
-    padding: 0 12px;
-    border-radius: 10px;
-    border: 1.5px solid var(--cg-goldhi, #b38728);
+    min-height: 36px;
+    min-width: 64px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--nr-accent) 55%, transparent);
     background: transparent;
-    color: var(--cg-goldhi, #7c5a10);
-    font-size: 12px;
+    color: var(--nr-accent);
+    font-size: 12.5px;
     font-weight: 700;
+    line-height: 1;
+  }
+  .nr-approve:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--nr-accent) 10%, transparent);
   }
   .nr-approve:disabled {
     opacity: 0.6;
     cursor: progress;
   }
+  /* Tucked at the far end of the row, away from the two answers. */
   .nr-hide {
-    flex: 0 0 44px;
-    min-height: 44px;
+    flex: 0 0 36px;
+    height: 36px;
+    margin-inline-start: auto;
     display: flex;
     align-items: center;
     justify-content: center;
     border: 0;
-    border-radius: 10px;
+    border-radius: 999px;
     background: transparent;
     color: var(--cg-muted, #71717a);
   }

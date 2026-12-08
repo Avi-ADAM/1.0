@@ -8158,6 +8158,39 @@ ${PROMO_DECISION_FIELDS}
     createMaap(data: $data) { data { id } }
   }`,
 
+  // The idempotency read before an acceptance maap is created
+  // ($lib/server/resources/acceptanceMaap): an open maap of this Sp answering
+  // this open resource already exists → reuse it, never a second one.
+  'mrFindOpenAcceptanceMaap': `query MrFindOpenAcceptanceMaap($pid: ID!, $spId: ID!, $omId: ID!) {
+    maaps(
+      filters: {
+        project: { id: { eq: $pid } }
+        sp: { id: { eq: $spId } }
+        open_mashaabim: { id: { eq: $omId } }
+        or: [{ archived: { null: true } }, { archived: { eq: false } }]
+      }
+      sort: "id:asc"
+      pagination: { limit: 1 }
+    ) { data { id } }
+  }`,
+
+  // Same, for a self-proposal (no open resource): only maaps the helper marked
+  // as acceptance maaps, so a recurring cycle maap of the same Sp never matches.
+  'mrFindOpenSelfAcceptanceMaap': `query MrFindOpenSelfAcceptanceMaap($pid: ID!, $spId: ID!, $name: String!) {
+    maaps(
+      filters: {
+        project: { id: { eq: $pid } }
+        sp: { id: { eq: $spId } }
+        open_mashaabim: { id: { null: true } }
+        isAcceptanceMaap: { eq: true }
+        name: { eq: $name }
+        or: [{ archived: { null: true } }, { archived: { eq: false } }]
+      }
+      sort: "id:asc"
+      pagination: { limit: 1 }
+    ) { data { id } }
+  }`,
+
   /* ─────────────────────────────────────────────────────────────────────
    * Concierge / Ratson — read-only queries (PLAN_CONCIERGE §2.5)
    * Schema additions in §2.1 (status_ratson, extracted_*, chat_forum,
@@ -10742,7 +10775,7 @@ export const moachQids = {
                 # rule lives in src/lib/missions/headcount.ts, so the card and
                 # the finalizer cannot answer it differently.
                 mesimabetahaliches { data { id attributes { lifecycle finnished } } }
-                asks { data { id attributes { archived users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } } forums { data { id } } } } }
+                asks { data { id attributes { archived createdAt users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } } forums { data { id } } } } }
                 createdAt
               }
             }
@@ -10792,6 +10825,8 @@ export const moachQids = {
               attributes {
                 lifecycle
                 name descrip kindOf price easy hm spnot linkto sqadualed sqadualedf
+                # Standing offers to bring it — the board lists them on the card.
+                askms(filters: { archived: { eq: false } }) { data { id attributes { createdAt isSelfProposal users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } } } } }
               }
             }
           }

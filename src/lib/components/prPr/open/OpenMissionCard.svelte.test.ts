@@ -36,6 +36,9 @@ vi.mock('$lib/components/archive/ArchiveObjectButton.svelte', async () => ({
 vi.mock('$lib/celim/tile.svelte', async () => ({
   default: (await import('./__mocks__/Empty.svelte')).default
 }));
+vi.mock('./CandidacyPanel.svelte', async () => ({
+  default: (await import('./__mocks__/Empty.svelte')).default
+}));
 
 const seat = (lifecycle: string | null) => ({ id: '1', attributes: { lifecycle, finnished: false } });
 

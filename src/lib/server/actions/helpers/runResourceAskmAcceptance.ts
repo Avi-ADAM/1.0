@@ -11,6 +11,7 @@ import { openGrantBooking } from '$lib/server/resources/grantBooking.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { bindStipendFunder, readStipendRequest } from '$lib/server/stipend/bindFunder.js';
 import { loadOfferDeal, fillOfferIntoDeal } from '$lib/server/deal/offerDeal.js';
+import { ensureAcceptanceMaap, type AcceptanceMaapResult } from '$lib/server/resources/acceptanceMaap';
 
 type StrapiExecutor = {
   execute: (
@@ -269,7 +270,7 @@ export async function runResourceAskmAcceptance(
   strapi: StrapiExecutor,
   context: AcceptContext,
   params: RunResourceAskmAcceptanceParams
-): Promise<void> {
+): Promise<AcceptanceMaapResult> {
   const {
     askmId,
     openMashaabimId,
@@ -334,21 +335,17 @@ export async function runResourceAskmAcceptance(
     return null;
   });
 
-  const maapRes: any = await strapi.execute(
-    '141createMaap',
-    {
-      data: {
-        project: projectId,
-        name: missionName,
-        sp: spId,
-        publishedAt: now.toISOString(),
-        open_mashaabim: openMashaabimId,
-      },
-    },
-    jwt,
-    fetchFn
-  );
-  const maapId = maapRes?.data?.createMaap?.data?.id;
+  // One acceptance maap per resource and giver, however many callers race here
+  // (the silence clock, the last member's yes, a second clock of the same askm).
+  // The one that finds it already there stops: the first caller owns the rest.
+  const { maapId, reused } = await ensureAcceptanceMaap(run, {
+    projectId,
+    spId,
+    openMashaabimId,
+    name: missionName,
+    publishedAt: now.toISOString(),
+  });
+  if (reused) return { maapId, reused: true };
 
   if (offerDeal && maapId) {
     await fillOfferIntoDeal(run, offerDeal, {
@@ -476,6 +473,8 @@ export async function runResourceAskmAcceptance(
       fetchFn
     );
   }
+
+  return { maapId, reused: false };
 }
 
 export async function resolveOpenMashaabimName(

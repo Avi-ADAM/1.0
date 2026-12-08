@@ -16,6 +16,7 @@
   import ArchiveObjectButton from '$lib/components/archive/ArchiveObjectButton.svelte';
   import { htmlExcerpt } from '$lib/text/htmlExcerpt';
   import { computeHeadcount } from '$lib/missions/headcount';
+  import CandidacyPanel from './CandidacyPanel.svelte';
 
   /**
    * @typedef {Object} Props
@@ -195,17 +196,15 @@
     {#if acts.length}
       <span class="rounded-full bg-slate-700/70 px-2 py-0.5">✅ {acts.length} {$t('moach.open.acts')}</span>
     {/if}
-    {#if candidates.length}
-      <a
-        href="/moach/{projectId}/votes"
-        class="rounded-full bg-barbi/25 px-2 py-0.5 font-semibold text-gold hover:bg-barbi/50"
-      >
-        🙋 {candidates.length} {$t('moach.open.candidates')}
-      </a>
-    {:else if !pending}
+    {#if !candidates.length && !pending}
       <span class="rounded-full bg-slate-700/70 px-2 py-0.5 opacity-70">{$t('moach.open.noCandidates')}</span>
     {/if}
   </div>
+
+  {#if candidates.length && !pending}
+    <!-- Who applied, each one opening the same vote card the votes section shows. -->
+    <CandidacyPanel kind="ask" items={candidates} {projectId} objectName={a.name ?? ''} />
+  {/if}
 
   <footer class="flex items-center justify-between gap-2 border-t border-gold/20 pt-2.5">
     <a

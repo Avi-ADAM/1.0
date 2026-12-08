@@ -70,7 +70,9 @@
   import PromotionDecisionCard from '$lib/components/lev/cards/PromotionDecisionCard.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
 
-  let { kind, entity, projectId, projectBase, uid, backHref } = $props();
+  // `embedded`: rendered inside another page's dialog (the open board's
+  // candidacies), so there is no list to go back to — the host closes it.
+  let { kind, entity, projectId, projectBase, uid, backHref = '', embedded = false } = $props();
 
   // Detail page is always interactive (never the dimmed "low" coin variant).
   const low = false;
@@ -329,13 +331,15 @@
   };
 </script>
 
-<div class="vote-detail mx-auto max-w-xl px-3 py-4" dir={$isRtl ? 'rtl' : 'ltr'}>
-  <a
-    href={backHref}
-    class="inline-block mb-4 text-sm text-blue-500 hover:underline"
-  >
-    {$t('vots.voteDetail.back')}
-  </a>
+<div class="vote-detail mx-auto max-w-xl px-3 {embedded ? 'py-1' : 'py-4'}" dir={$isRtl ? 'rtl' : 'ltr'}>
+  {#if !embedded}
+    <a
+      href={backHref}
+      class="inline-block mb-4 text-sm text-blue-500 hover:underline"
+    >
+      {$t('vots.voteDetail.back')}
+    </a>
+  {/if}
 
   {#if voted && !closed}
     <p
@@ -357,11 +361,13 @@
       <p class="text-lg font-bold text-gray-800 dark:text-gray-100">
         {withdrawn ? $t('vots.withdraw.done') : $t('vots.voteDetail.closed')}
       </p>
-      <a
-        href={backHref}
-        class="inline-block px-5 py-2.5 bg-blue-500 text-white font-bold rounded-xl"
-        >{$t('vots.voteDetail.back')}</a
-      >
+      {#if !embedded}
+        <a
+          href={backHref}
+          class="inline-block px-5 py-2.5 bg-blue-500 text-white font-bold rounded-xl"
+          >{$t('vots.voteDetail.back')}</a
+        >
+      {/if}
     </div>
   {:else if !buble}
     <div

@@ -3,7 +3,12 @@ import { ActionError } from '../errors.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { customerRefOf } from '$lib/server/ordersApi.js';
 import { CUSTOMER_REF_RULE } from '$lib/server/salesApi.js';
-import { saleCustomerRefSchemaLive, strapiRun } from '$lib/server/apiPublic/catalog.js';
+// `apiPublic/catalog` is loaded inside the handler, never at the top: it imports
+// `strapiClient` from the `actions/index` barrel, and this file is pulled in by
+// `ActionService` → `configs/index`. A static import closed the loop
+// ActionService → configs → here → catalog → actions/index, which then ran
+// `new ActionService(…)` before ActionService.ts had finished evaluating
+// ("ActionService is not a constructor" on every SSR load in dev).
 
 /**
  * Say whose payment a sale was, after the fact (PLAN_EXTERNAL_SUBSCRIPTIONS S6).
@@ -32,6 +37,7 @@ export const setSaleCustomerRefHandler: ActionExecutionHandler = async (params, 
 
   // Without the column the write would be refused by Strapi with a schema
   // error, or — worse — dropped; say plainly that it is not ready yet.
+  const { saleCustomerRefSchemaLive, strapiRun } = await import('$lib/server/apiPublic/catalog.js');
   if (!(await saleCustomerRefSchemaLive(strapiRun(context.fetch)))) {
     throw new ActionError('CUSTOMER_REF_NOT_READY', 'This deployment cannot store customerRef on a sale yet');
   }

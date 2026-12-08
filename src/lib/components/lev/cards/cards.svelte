@@ -5,6 +5,7 @@
   // Every per-kind card now lives behind <LevCard>, so the deck markup is a
   // single slide template instead of a 25-branch chain.
   import LevCard from './LevCard.svelte';
+  import LevEmpty from '../LevEmpty.svelte';
   import { isCardVisible } from './cardKinds.js';
   //import { fly } from 'svelte/transition';
   import { onMount, untrack } from 'svelte';
@@ -64,7 +65,6 @@
   import Filter from './filter.svelte';
   import FilterIcon from '$lib/celim/icons/filterIcon.svelte';
   import Button from '$lib/celim/ui/button.svelte';
-  import { goto } from '$app/navigation';
   let h = $state();
 
   let slideIndex;
@@ -798,11 +798,10 @@
     <Spinner size="lg" />
   </div>
 {:else}
-  <div class="body flex flex-col items-center justify-center">
-    <h1 class="text-2xl font-bold text-barbi text-center">
-      {$t('lev.cards.nav.nothing')}
-    </h1>
-    <Button onClick={() => goto('/me')} text={$t('lev.cards.toProfile')} />
+  <!-- An empty heart offers ways in, not "go to your profile"
+       (PLAN_INSIDE_EXPERIENCE I3). -->
+  <div class="body flex flex-col items-center justify-center overflow-y-auto">
+    <LevEmpty />
   </div>
 {/if}
 

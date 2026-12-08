@@ -460,7 +460,9 @@
             />
             <span class="sr-only">{L('concierge')}</span>
           </button>
-          <span class="text-[9px] leading-none text-gray-500 dark:text-gray-300">{L('concierge')}</span>
+          <!-- The button already names itself (sr-only above); without
+               aria-hidden a screen reader read "concierge" twice. -->
+          <span aria-hidden="true" class="text-[9px] leading-none text-gray-500 dark:text-gray-300">{L('concierge')}</span>
         </div>
         <div
           id="tooltip-new"
@@ -636,7 +638,7 @@
             />
             <span class="sr-only">{L('newWish')}</span>
           </button>
-          <span class="text-[9px] leading-none text-gray-500 dark:text-gray-300">{L('newWish')}</span>
+          <span aria-hidden="true" class="text-[9px] leading-none text-gray-500 dark:text-gray-300">{L('newWish')}</span>
         </div>
 
         <button

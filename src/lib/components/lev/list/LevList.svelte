@@ -14,6 +14,7 @@
    */
   import { t, isRtl } from '$lib/translations';
   import LevRow from './LevRow.svelte';
+  import LevEmpty from '../LevEmpty.svelte';
   import LevSheet from '../LevSheet.svelte';
   import { isCardVisible, rowContent } from '../cards/cardKinds.js';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
@@ -249,7 +250,7 @@
 
   {#if variant === 'notices'}
     {#if visibleNotices.length === 0 && hiddenNotices.length === 0}
-      <p class="empty">{$t('lev.cards.nav.nothing')}</p>
+      <LevEmpty compact />
     {:else}
       <div class="notice-scroller">
         {#each visibleNotices as notice (notice.key)}
@@ -268,7 +269,7 @@
       </div>
     {/if}
   {:else if rows.length === 0}
-    <p class="empty">{$t('lev.cards.nav.nothing')}</p>
+    <LevEmpty compact />
   {:else}
     <!-- One provenance line for the list, not one per row (§9.1). -->
     <TranslatedNote hit={listNoteHit} />
@@ -414,13 +415,5 @@
     cursor: pointer;
   }
 
-  .empty {
-    flex: 1;
-    display: grid;
-    place-items: center;
-    padding: 2rem;
-    text-align: center;
-    color: #6b7280;
-  }
 
 </style>

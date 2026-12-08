@@ -254,6 +254,7 @@
       "toApproveReported": "Para aprobar - el gasto mensual reportado por",
       "forLabel": "para",
       "notYetReported": "(aún no reportado por el responsable)",
+      "moreCycles": "Más ciclos abiertos de este gasto: {{count}}. Fírmalos juntos →",
       "approveOnlyAfterReport": "Solo puedes aprobar después de que el responsable reporte el gasto de este mes",
       "reportAndApprove": "Reportar y aprobar",
       "counterOffer": "Proponer otro importe",
@@ -1455,6 +1456,26 @@
       "rikmaDelayed": "Licencia de rikma que se abre después",
       "rikmaShared": "Rikma compartida, crea con nosotros",
       "rikmaSharedDelayed": "Rikma compartida que se abre después"
+    }
+  },
+  "empty": {
+    "title": "Ahora mismo no te espera nada",
+    "lead": "Aquí aparecerá todo lo que necesite tu respuesta. Mientras tanto, puedes empezar aquí:",
+    "discover": {
+      "name": "Ver qué se busca ahora",
+      "hint": "Misiones y recursos abiertos en rikmas a las que puedes unirte"
+    },
+    "wish": {
+      "name": "Pedir algo que necesito",
+      "hint": "Descríbelo con tus palabras y el sitio encuentra quién puede"
+    },
+    "create": {
+      "name": "Crear una rikma",
+      "hint": "Una idea, un negocio o un proyecto, con socios"
+    },
+    "profile": {
+      "name": "Añadir tus habilidades",
+      "hint": "Así las ofertas que te encajan llegarán aquí solas"
     }
   }
 }

@@ -57,6 +57,7 @@ Each tool has a **tier** by blast radius, and the MCP annotations follow it
 |---|---|
 | `createProjectTool` | `name`, `desc?`, `details?` (HTML), `url?`, `vals?`, `res?` (`feh` 48h / `sth` 72h / `nsh` 96h / `sevend` 1 week), `profit?`, `ont?` -> a prefilled rikma-creation URL. |
 | `prepareMissionTool` | `projectId`, `name`, `descrip?`, `skills?`, `roles?`, `workways?`, `nhours?`, `valph?` -> a prefilled mission URL. Prefer over `createMissionTool`. |
+| `prepareResourceTool` | `projectId`, `name`, `descrip?`, `kindOf?` (total/monthly/yearly/perUnit/rent), `price?`, `maxPrice?`, `quantity?`, `recurring?`, `cycleSize?`, `startDate?`, `endDate?`, `currency?`, `linkto?`, `spnot?`, `assignTo?` ("self" / member id), `alreadyReceived?`, `backfill?` (past cycles paid, `[{key:"YYYY-MM", amount}]`), `location?`, `invite?` -> a prefilled resource URL. |
 | `navigateToPageTool` | A link to give the user; opens nothing by itself. |
 | `planProjectWorkTool`, `scanProjectDirectionsTool` | Drafts from an idea / the rikma's state. Proposals, never commitments. |
 | `createPlanBoardTool` | Saves proposals as a planning board. |
