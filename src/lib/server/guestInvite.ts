@@ -13,6 +13,12 @@
  *    who'd rather drop in whenever it suits them than fix a slot in advance,
  *    and hands them a meetings-app guest link they can use without registering.
  *
+ * Since v2 the payload's `e` is not the address but `h1.<HMAC of it>`
+ * (`emailDigest`): the payload is signed, not encrypted, and a link gets
+ * forwarded — a WhatsApp group should not learn the invitee's email from it.
+ * Compare with `inviteEmailMatches`, never by reading `payload.email`, which is
+ * only set for a v1 token that still carries the address in clear.
+ *
  * IMPORTANT: `GUEST_INVITE_SECRET` must be set to the *same* value in both this
  * app and the meetings app, otherwise signatures won't match. The dev fallback
  * is shared verbatim between the two.
@@ -35,6 +41,15 @@ function sign(payloadB64: string): string {
     .digest('base64url');
 }
 
+/** The invited address as a v2 token carries it. Same derivation in magik-meetings. */
+export function emailDigest(email: string): string {
+  const normal = String(email).trim().toLowerCase();
+  return (
+    'h1.' +
+    crypto.createHmac('sha256', SECRET).update('invite-email:' + normal).digest('base64url')
+  );
+}
+
 /** A signed token is `base64url(payload).base64url(signature)`. */
 export function isSignedToken(token: unknown): token is string {
   return typeof token === 'string' && token.split('.').length === 2;
@@ -42,7 +57,9 @@ export function isSignedToken(token: unknown): token is string {
 
 export interface InvitePayload {
   meetingId: string;
-  email: string;
+  /** The address itself — only on a v1 token; v2 carries `emailDigest` alone. */
+  email: string | null;
+  emailDigest: string;
   meetingName: string;
   expiresAt: string;
 }
@@ -56,7 +73,7 @@ export interface VerifyResult {
 /**
  * Mint a signed, email-bound invitation token.
  *
- * Byte-for-byte the same payload shape the meetings app produces (`v/m/e/n/exp`)
+ * Byte-for-byte the same payload shape the meetings app produces (`v/m/e/n/exp`, v2)
  * so a token minted here is accepted by `/meeting/invite/[token]` there.
  */
 export function createInviteToken({
@@ -72,9 +89,9 @@ export function createInviteToken({
 }): { token: string; expiresAt: string } {
   const exp = Date.now() + ttlMs;
   const payload = {
-    v: 1,
+    v: 2,
     m: String(meetingId),
-    e: String(email).trim().toLowerCase(),
+    e: emailDigest(email),
     n: meetingName || '',
     exp
   };
@@ -116,13 +133,23 @@ export function verifyInviteToken(token: string): VerifyResult {
     return { valid: false, error: 'expired' };
   }
 
+  const e = String(payload.e);
+  const hashed = e.startsWith('h1.');
   return {
     valid: true,
     payload: {
       meetingId: String(payload.m),
-      email: String(payload.e),
+      email: hashed ? null : e,
+      emailDigest: hashed ? e : emailDigest(e),
       meetingName: payload.n || '',
       expiresAt: new Date(Number(payload.exp)).toISOString()
     }
   };
+}
+
+/** Is `email` the address this (verified) invitation was made out to? */
+export function inviteEmailMatches(payload: Pick<InvitePayload, 'emailDigest'>, email: string): boolean {
+  const expected = Buffer.from(payload.emailDigest);
+  const actual = Buffer.from(emailDigest(email));
+  return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
 }

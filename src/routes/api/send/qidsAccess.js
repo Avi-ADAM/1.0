@@ -352,6 +352,12 @@ export const qidsAccess = {
   '465meetingInviteesByIds': { allow: ['user', 'serviceAdmin'] }, // called by magik-meetings (createNewMeeting.svelte, golden-meeting prefill) — not unreferenced
   '466rikmaMeetingGroups': { allow: ['user', 'serviceAdmin'] }, // GoldenMeetingMenu.svelte
   'updateMeetingAvailability': { allow: ['user', 'serviceAdmin'] },
+  // leaveMeeting's writes — the action picks which one from who is on the meeting.
+  '488archiveMeeting': { allow: ['serviceAdmin'] },
+  '489withdrawMeetingInvite': { allow: ['serviceAdmin'] },
+  '490leaveMeeting': { allow: ['serviceAdmin'] },
+  '491meetingGuests': { allow: ['user', 'serviceAdmin'] }, // magik-meetings host's guest list — names and times only
+  '492setMeetingGuests': { allow: ['serviceAdmin'] }, // /api/guest/presence only, after verifying the guest's invite
   '65GetAskById': { allow: ['user', 'serviceAdmin'] },
   '66CreateForumForAsk': { allow: ['user', 'serviceAdmin'] },
   '67UpdateAskForum': { allow: ['user', 'serviceAdmin'] },

@@ -47,7 +47,9 @@
     "waitingTitle": "Esperando participantes...",
     "waitingApproval": "Esperando la confirmación de {{count}} participante(s)",
     "meetingReadyTitle": "¡Reunión lista!",
-    "allOnline": "Todos están en línea para la reunión: {{name}}"
+    "allOnline": "Todos están en línea para la reunión: {{name}}",
+    "notParticipant": "No participas en esta reunión",
+    "endBeforeLeaving": "Esta reunión está en vivo. Termínala antes de quitarla de tu lista"
   },
   "donation": {
     "supporter": "Una persona que apoya",

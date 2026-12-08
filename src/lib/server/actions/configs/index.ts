@@ -19,6 +19,7 @@ import { approveMeetingConfig } from './approveMeeting.js';
 import { toggleOnlineConfig } from './toggleOnline.js';
 import { startMeetingConfig } from './startMeeting.js';
 import { joinMeetingConfig } from './joinMeeting.js';
+import { leaveMeetingConfig } from './leaveMeeting.js';
 import { sendMeetingMessageConfig } from './sendMeetingMessage.js';
 import { sendAskMessageConfig } from './sendAskMessage.js';
 import { timerStartConfig } from './timerStart.js';
@@ -313,6 +314,7 @@ export function registerAllActions(): void {
   registerAction(toggleOnlineConfig);
   registerAction(startMeetingConfig);
   registerAction(joinMeetingConfig);
+  registerAction(leaveMeetingConfig);
   registerAction(sendMeetingMessageConfig);
   registerAction(sendAskMessageConfig);
 
@@ -735,6 +737,7 @@ export {
   toggleOnlineConfig,
   startMeetingConfig,
   joinMeetingConfig,
+  leaveMeetingConfig,
   sendMeetingMessageConfig,
   sendAskMessageConfig,
   timerStartConfig,

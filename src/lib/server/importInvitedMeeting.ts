@@ -10,7 +10,7 @@
  * Best-effort: never throws. Registration must succeed even if import fails.
  */
 
-import { verifyInviteToken } from './guestInvite.js';
+import { inviteEmailMatches, verifyInviteToken } from './guestInvite.js';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 
 export interface ImportResult {
@@ -43,7 +43,7 @@ export async function importInvitedMeeting(
 
   // The invite is bound to a specific email — only import if it matches the
   // account that was actually created.
-  if (res.payload.email.toLowerCase() !== String(email).trim().toLowerCase()) {
+  if (!inviteEmailMatches(res.payload, email)) {
     return { imported: false, reason: 'email_mismatch' };
   }
 

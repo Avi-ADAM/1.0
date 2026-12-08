@@ -47,7 +47,9 @@
     "waitingTitle": "Waiting for participants...",
     "waitingApproval": "Waiting for {{count}} participant(s) to approve",
     "meetingReadyTitle": "Meeting Ready!",
-    "allOnline": "Everyone is online for the meeting: {{name}}"
+    "allOnline": "Everyone is online for the meeting: {{name}}",
+    "notParticipant": "You are not a participant of this meeting",
+    "endBeforeLeaving": "This meeting is live. End it before removing it from your list"
   },
   "donation": {
     "supporter": "A supporter",

@@ -47,7 +47,9 @@
     "waitingTitle": "正在等待参与者...",
     "waitingApproval": "等待 {{count}} 位参与者批准",
     "meetingReadyTitle": "会议已就绪！",
-    "allOnline": "会议的所有人都已上线：{{name}}"
+    "allOnline": "会议的所有人都已上线：{{name}}",
+    "notParticipant": "你不是这个会议的参与者",
+    "endBeforeLeaving": "会议正在进行。请先结束会议，再将其从列表中移除"
   },
   "donation": {
     "supporter": "一位支持者",

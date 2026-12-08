@@ -797,7 +797,9 @@ const qids_base = {
               }
             }
           }
-          pgishas {
+          # An archived meeting is off every list (leaveMeeting). A bare ne alone
+          # would also drop rows from before the field existed (NULL).
+          pgishas(filters: { or: [{ archived: { null: true } }, { archived: { eq: false } }] }) {
             data {
               id
               attributes {
@@ -805,6 +807,7 @@ const qids_base = {
                 isLive
                 available
                 pendingStart
+                publishedAt
                 pgishausers {
                   data {
                     id
@@ -4082,6 +4085,38 @@ ${PROMO_DECISION_FIELDS}
           }
         }
       }
+    }
+  }`,
+  // leaveMeeting (magik-meetings "remove from my list"). Run inside the action
+  // only: it decides archive vs leave from who is on the meeting.
+  '488archiveMeeting': `mutation ArchiveMeeting($id: ID!) {
+    updatePgisha(id: $id, data: { archived: true, available: false }) {
+      data { id attributes { archived } }
+    }
+  }`,
+  '489withdrawMeetingInvite': `mutation WithdrawMeetingInvite($id: ID!) {
+    updatePgishauserpend(id: $id, data: { archived: true }) {
+      data { id }
+    }
+  }`,
+  // One pgishauser row per (user, meeting) — see 20CreateUserMeeting — so
+  // emptying its meetings is leaving this one.
+  '490leaveMeeting': `mutation LeaveMeeting($id: ID!) {
+    updatePgishauser(id: $id, data: { pgishas: [], available: false, readyForStart: false }) {
+      data { id }
+    }
+  }`,
+  // Who came in through a guest link (meetingGuests.ts). The read is the
+  // host's list in magik-meetings and /api/guest/presence's read-modify-write;
+  // the write belongs to that endpoint alone.
+  '491meetingGuests': `query MeetingGuests($id: ID!) {
+    pgisha(id: $id) {
+      data { id attributes { guests } }
+    }
+  }`,
+  '492setMeetingGuests': `mutation SetMeetingGuests($id: ID!, $guests: JSON) {
+    updatePgisha(id: $id, data: { guests: $guests }) {
+      data { id }
     }
   }`,
   '64ClearPendingStart': `mutation ClearPendingStart($id: ID!) {

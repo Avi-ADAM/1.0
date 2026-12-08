@@ -8,7 +8,9 @@
  * signed, this server can trust the meeting id inside it without asking anyone.
  *
  * Token shape:  base64url(JSON payload) + "." + base64url(HMAC-SHA256)
- * Payload:      { v, m: meetingId, e: email, n: meetingName, exp: epochMs }
+ * Payload:      { v, m: meetingId, e: email (v1) | 'h1.'+HMAC of it (v2), n: meetingName, exp: epochMs }
+ *
+ * Nothing here reads `e`; since v2 it is a keyed digest, not an address.
  *
  * This is the same derivation as `1.0main/src/lib/server/guestInvite.ts` and
  * `magik-meetings/src/lib/server/guestInvite.js`. GUEST_INVITE_SECRET must hold

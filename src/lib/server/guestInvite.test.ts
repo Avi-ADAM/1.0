@@ -10,7 +10,14 @@ vi.mock('$env/dynamic/private', () => ({
 }));
 
 import { describe, it, expect, vi } from 'vitest';
-import { createInviteToken, verifyInviteToken, isSignedToken } from './guestInvite.js';
+import crypto from 'node:crypto';
+import {
+  createInviteToken,
+  verifyInviteToken,
+  isSignedToken,
+  inviteEmailMatches,
+  emailDigest
+} from './guestInvite.js';
 
 describe('guest invite tokens', () => {
   it('round-trips a minted token', () => {
@@ -26,11 +33,12 @@ describe('guest invite tokens', () => {
     expect(res.valid).toBe(true);
     expect(res.payload).toMatchObject({
       meetingId: '4321',
-      // Emails are normalised at mint time, so the registration-side comparison
-      // in importInvitedMeeting can be a plain lowercase equality.
-      email: 'someone@example.com',
+      // The address is not in the token any more — only its keyed digest.
+      email: null,
       meetingName: 'דמו אישי · רות'
     });
+    expect(inviteEmailMatches(res.payload!, ' someone@EXAMPLE.com')).toBe(true);
+    expect(inviteEmailMatches(res.payload!, 'other@example.com')).toBe(false);
     expect(res.payload?.expiresAt).toBe(expiresAt);
   });
 
@@ -44,8 +52,22 @@ describe('guest invite tokens', () => {
       Buffer.from(token.split('.')[0], 'base64url').toString('utf8')
     );
     expect(Object.keys(payload).sort()).toEqual(['e', 'exp', 'm', 'n', 'v']);
-    expect(payload.v).toBe(1);
+    expect(payload.v).toBe(2);
     expect(payload.m).toBe('7');
+    // A forwarded link must not hand out the invitee's address.
+    expect(JSON.stringify(payload)).not.toContain('a@b.co');
+    expect(payload.e).toBe(emailDigest('a@b.co'));
+  });
+
+  it('still verifies a v1 token that carried the address in clear', () => {
+    const body = Buffer.from(
+      JSON.stringify({ v: 1, m: '9', e: 'old@example.com', n: '', exp: Date.now() + 60_000 })
+    ).toString('base64url');
+    const sig = crypto.createHmac('sha256', 'test-secret').update(body).digest('base64url');
+    const res = verifyInviteToken(`${body}.${sig}`);
+    expect(res.valid).toBe(true);
+    expect(res.payload?.email).toBe('old@example.com');
+    expect(inviteEmailMatches(res.payload!, 'Old@Example.com')).toBe(true);
   });
 
   it('rejects a tampered payload', () => {

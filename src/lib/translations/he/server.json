@@ -47,7 +47,9 @@
     "waitingTitle": "ממתין למשתתפים...",
     "waitingApproval": "ממתין ל-{{count}} משתתפ/ים לאישור",
     "meetingReadyTitle": "פגישה מוכנה!",
-    "allOnline": "כולם אונליין לפגישה: {{name}}"
+    "allOnline": "כולם אונליין לפגישה: {{name}}",
+    "notParticipant": "את/ה לא משתתף/ת בפגישה הזו",
+    "endBeforeLeaving": "הפגישה פעילה עכשיו. צריך לסיים אותה לפני שמסירים אותה מהרשימה"
   },
   "donation": {
     "supporter": "תומך/ת",

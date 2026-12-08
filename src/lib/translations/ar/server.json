@@ -47,7 +47,9 @@
     "waitingTitle": "بانتظار المشاركين...",
     "waitingApproval": "بانتظار موافقة {{count}} مشارك",
     "meetingReadyTitle": "الاجتماع جاهز!",
-    "allOnline": "الجميع متصل بالاجتماع: {{name}}"
+    "allOnline": "الجميع متصل بالاجتماع: {{name}}",
+    "notParticipant": "أنت لست مشاركًا في هذا الاجتماع",
+    "endBeforeLeaving": "هذا الاجتماع مباشر الآن. أنهِه قبل إزالته من قائمتك"
   },
   "donation": {
     "supporter": "أحد الداعمين",
