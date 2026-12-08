@@ -149,6 +149,8 @@
   "offline": {
     "title": "No internet connection",
     "body": "What you see may be out of date. We'll refresh it on our own once you're back online.",
-    "back": "Back online — refreshing what changed meanwhile"
+    "back": "Back online — refreshing what changed meanwhile",
+    "cachedTitle": "The server isn't answering right now.",
+    "cachedBody": "You're seeing what this device saved at {{when}}. We'll refresh on our own once it's back."
   }
 }

@@ -1,3 +1,6 @@
+import { isCacheableQid, servesFromCache } from '$lib/offline/readCachePolicy';
+import { recallRead, rememberRead, servedFromCache } from '$lib/offline/readCache';
+
 /**
  * @typedef {import('$lib/types/strapiTypes').StrapiResponse} StrapiResponse
  * @typedef {import('$lib/types/strapiTypes').StrapiEntity} StrapiEntity
@@ -12,7 +15,7 @@ const NODE_URL = import.meta.env.VITE_NURL
  * This is the primary utility for making GraphQL requests to the Strapi backend.
  * It wraps the fetch API and handles the request/response flow for GraphQL queries.
  * 
- * @template T - The expected response type (should be a StrapiResponse type)
+ * @template [T=any] - The expected response type (should be a StrapiResponse type)
  * 
  * @param {Record<string, any>} [arg={}] - GraphQL query variables (e.g., { uid: "123", projectId: "456" })
  * @param {string} [queId=""] - Query ID from qids.js (e.g., "64getUserProjectList")
@@ -54,35 +57,71 @@ export async function sendToSer(arg = {}, queId = "", me = 0, project = 0, isSer
   let datau = { isSer: isSer, data: { arg, queId } }
   console.log("Sending to server:", isSer);
 
-  /** @type {any} */
-  let da = []
+  // G1 — the device read cache (PLAN_DISTRIBUTED_EXECUTION track G): a read
+  // the server answers is kept on this device; a read the server does not
+  // answer (network gone, 5xx) gets that kept answer back instead of an error.
+  // Browser only, the member's own session only, read qids only.
+  const cacheable =
+    typeof window !== 'undefined' && !isSer && options.cache !== false && isCacheableQid(queId);
 
-  await fetch("/api/send", {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(datau),
-  })
-    .then(async (res) => {
-      if (res.status === 401) {
-        if (!options.silent && typeof window !== 'undefined') {
-          console.warn('Unauthorized (401), redirecting to login...');
-          window.location.href = '/login';
-        }
-        // Throwing error to stop further processing
-        throw new Error('Unauthorized');
-      }
-      return res.json();
-    })
-    .then((data) => {
-      console.log('Success:', data);
-      da = data
-    })
-    .catch((error) => {
-      console.error('Error:', error, queId);
-      throw error
-    })
+  /** @returns {Promise<any>} the saved answer, or undefined on a miss */
+  const fromCache = async () => {
+    if (!cacheable) return undefined;
+    const hit = await recallRead(queId, arg);
+    if (!hit) return undefined;
+    console.warn(`[readCache] ${queId}: server did not answer, showing the copy from ${new Date(hit.savedAt).toISOString()}`);
+    servedFromCache.set({ savedAt: hit.savedAt, queId });
+    return hit.data;
+  };
+
+  let res;
+  try {
+    res = await fetch("/api/send", {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(datau),
+    });
+  } catch (error) {
+    const saved = await fromCache();
+    if (saved !== undefined) return saved;
+    console.error('Error:', error, queId);
+    throw error;
+  }
+
+  if (res.status === 401) {
+    if (!options.silent && typeof window !== 'undefined') {
+      console.warn('Unauthorized (401), redirecting to login...');
+      window.location.href = '/login';
+    }
+    const error = new Error('Unauthorized');
+    console.error('Error:', error, queId);
+    // Throwing error to stop further processing
+    throw error;
+  }
+
+  if (servesFromCache({ status: res.status })) {
+    const saved = await fromCache();
+    if (saved !== undefined) return saved;
+  }
+
+  /** @type {any} */
+  let da;
+  try {
+    da = await res.json();
+  } catch (error) {
+    const saved = await fromCache();
+    if (saved !== undefined) return saved;
+    console.error('Error:', error, queId);
+    throw error;
+  }
+  console.log('Success:', da);
+
+  if (cacheable && res.ok) {
+    servedFromCache.set(null);
+    void rememberRead(queId, arg, da);
+  }
 
   return da
 }

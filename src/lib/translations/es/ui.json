@@ -150,6 +150,8 @@
   "offline": {
     "title": "Sin conexión a internet",
     "body": "Lo que ves puede no estar actualizado. Lo actualizaremos solos cuando vuelva la conexión.",
-    "back": "Conexión recuperada: actualizando lo que cambió mientras tanto"
+    "back": "Conexión recuperada: actualizando lo que cambió mientras tanto",
+    "cachedTitle": "El servidor no responde en este momento.",
+    "cachedBody": "Ves lo que este dispositivo guardó el {{when}}. Lo actualizaremos solos cuando vuelva."
   }
 }

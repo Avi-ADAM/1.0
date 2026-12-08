@@ -5,6 +5,7 @@
    * currency, GitHub link) come in as snippets so their logic stays there.
    */
   import { t } from '$lib/translations';
+  import { clearReadCache } from '$lib/offline/readCache';
   import { onMount, type Snippet } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
   import { toast } from 'svelte-sonner';
@@ -280,6 +281,9 @@
     } catch (e) {
       console.error('logout request failed', e);
     }
+    // The device read cache ($lib/offline/readCache) holds this member's
+    // screens; the next member on this device must not inherit them.
+    await clearReadCache();
     try {
       localStorage.clear();
       sessionStorage.clear();
