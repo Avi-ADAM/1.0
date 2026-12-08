@@ -10,6 +10,9 @@
  *
  * And it listens: the worker says when it handed this tab a saved copy, and
  * when the server is answering again — the banner reads `servedFromCache`.
+ * On entering a rikma the worker paints the saved copy first (G1c) and asks
+ * the server behind it; when the answer differs it says `readcache.updated`
+ * with the layout's dependency key, and the page re-runs that load alone.
  */
 
 import { currentUid, servedFromCache } from './readCache';
@@ -64,8 +67,16 @@ export function bannerFromSwMessage(
   return undefined; // not ours, or nothing to change
 }
 
+/** The dependency key a `readcache.updated` asks the page to re-run, if any. Pure, for the test. */
+export function updatedKeyFromSwMessage(data: unknown): string | null {
+  const m = (data ?? {}) as { type?: string; key?: unknown };
+  if (m.type !== 'readcache.updated' || typeof m.key !== 'string') return null;
+  // only the keys the worker paints first — never an arbitrary invalidate
+  return /^app:moach:\d+$/.test(m.key) ? m.key : null;
+}
+
 /** Wire it up once, from the root layout. Returns the teardown. */
-export function startSwReadCache(): () => void {
+export function startSwReadCache(onUpdated?: (key: string) => void): () => void {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return () => {};
   const sw = navigator.serviceWorker;
   let current: { savedAt: number; queId: string } | null = null;
@@ -73,6 +84,8 @@ export function startSwReadCache(): () => void {
   const onMessage = (ev: MessageEvent) => {
     const next = bannerFromSwMessage(ev.data, current);
     if (next !== undefined) servedFromCache.set(next);
+    const key = updatedKeyFromSwMessage(ev.data);
+    if (key) onUpdated?.(key);
   };
   sw.addEventListener('message', onMessage);
   sw.addEventListener('controllerchange', tellSwOwner);

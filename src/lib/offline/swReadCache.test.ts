@@ -7,9 +7,15 @@ import {
   ownerFromCacheNames,
   requestKind,
   routeOf,
+  swrRouteOf,
+  parseMask,
+  isNavigationMask,
+  subsetBody,
+  SWR_MAX_AGE_MS,
   userCacheName,
   GUEST
 } from './swReadCache';
+import { moachBaseKey } from '$lib/stores/moachRealtime.js';
 
 // ── a CacheStorage in memory, matched by URL like the real one ──────────────
 function memoryCaches() {
@@ -19,7 +25,8 @@ function memoryCaches() {
     const m = stores.get(name)!;
     return {
       put: async (req: Request, res: Response) => void m.set(req.url, res),
-      match: async (req: Request) => m.get(req.url)?.clone()
+      match: async (req: Request) => m.get(req.url)?.clone(),
+      delete: async (req: Request) => m.delete(req.url)
     } as unknown as Cache;
   };
   return {
@@ -246,5 +253,164 @@ describe('createReadCacheHandler', () => {
     await h.onFetch(data());
     await settle();
     expect(caches.stores.get(userCacheName(V, '9'))?.size ?? 0).toBe(0);
+  });
+});
+
+// ── G1c: stale-then-refresh on entering a rikma ─────────────────────────────
+
+describe('G1c pure', () => {
+  it('only the rikma frame and its main tab, with the moach layout key', () => {
+    expect(swrRouteOf('/moach/50')).toEqual({ scope: '/moach/50', key: moachBaseKey('50'), shared: 3 });
+    expect(swrRouteOf('/moach/50/main')?.scope).toBe('/moach/50');
+    for (const r of ['/moach/50/votes', '/moach/50/split', '/moach', '/lev', '/moach/x']) expect(swrRouteOf(r)).toBeNull();
+  });
+
+  it('reads the mask; a navigation re-runs the root layout', () => {
+    expect(parseMask('https://x/a/__data.json?x-sveltekit-invalidated=1110')).toEqual([true, true, true, false]);
+    expect(parseMask('https://x/a/__data.json')).toBeNull();
+    expect(isNavigationMask([true, true, true, false])).toBe(true);
+    expect(isNavigationMask([false, false, true])).toBe(false);
+    expect(isNavigationMask(null)).toBe(true);
+  });
+
+  it('answers a re-run only from shared, loaded nodes', () => {
+    const nodes = [{ type: 'data', data: [0] }, { type: 'data', data: [1] }, { type: 'data', data: [2] }, { type: 'data', data: [3] }];
+    expect(subsetBody(nodes, [false, false, true], 3)).toEqual({
+      type: 'data',
+      nodes: [{ type: 'skip' }, { type: 'skip' }, nodes[2]]
+    });
+    expect(subsetBody(nodes, [false, false, true, true], 3)).toBeNull(); // the page node is not shared
+    expect(subsetBody([{ type: 'data' }, { type: 'data' }, { type: 'error', status: 403 }], [false, false, true], 3)).toBeNull();
+    expect(subsetBody(nodes, [false, false, false], 3)).toBeNull();
+  });
+});
+
+describe('G1c handler', () => {
+  const ENTER = 'https://1lev1.com/moach/50/__data.json?x-sveltekit-invalidated=1110';
+  const RERUN = 'https://1lev1.com/moach/50/main/__data.json?x-sveltekit-invalidated=0010';
+  const OLD = { type: 'data', nodes: [{ type: 'data', data: ['root'] }, { type: 'data', data: ['reg'] }, { type: 'data', data: ['old'] }, { type: 'skip' }] };
+  const NEW = { type: 'data', nodes: [{ type: 'data', data: ['root'] }, { type: 'data', data: ['reg'] }, { type: 'data', data: ['new'] }, { type: 'skip' }] };
+
+  let caches: ReturnType<typeof memoryCaches>;
+  let posts: Array<[string, unknown]>;
+  let calls: string[];
+  let answer: () => Promise<Response>;
+  let clock: number;
+  let h: ReturnType<typeof createReadCacheHandler>;
+  let bg: Promise<unknown>[];
+
+  beforeEach(async () => {
+    caches = memoryCaches();
+    posts = [];
+    calls = [];
+    bg = [];
+    clock = 1_000;
+    answer = async () => json(OLD);
+    h = createReadCacheHandler({
+      version: V,
+      caches,
+      post: (id, m) => posts.push([id, m]),
+      fetch: (r) => {
+        calls.push(r.url);
+        return answer();
+      },
+      now: () => clock
+    });
+    await h.onMessage({ type: 'readcache.owner', uid: '9' });
+    // a first visit: network, kept
+    await h.onFetch({ request: new Request(ENTER), kind: 'data', clientId: 'tab' });
+    await new Promise((r) => setTimeout(r, 0));
+    calls = [];
+  });
+
+  const enter = () =>
+    h.onFetch({ request: new Request(ENTER), kind: 'data', clientId: 'tab', waitUntil: (p) => bg.push(p) });
+
+  it('paints the copy at once, asks the server behind it, and says nothing when unchanged', async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((r) => (release = r));
+    answer = async () => {
+      await gate;
+      return json(OLD);
+    };
+    const res = await enter(); // returns before the server answers
+    expect(await res!.json()).toEqual(OLD);
+    release();
+    await Promise.all(bg);
+    expect(calls).toEqual([ENTER]);
+    expect(posts).toEqual([]);
+  });
+
+  it('a changed answer: kept, the page told, and its re-run answered without the server', async () => {
+    answer = async () => json(NEW);
+    expect(await (await enter())!.json()).toEqual(OLD);
+    await Promise.all(bg);
+    expect(posts).toEqual([['tab', { type: 'readcache.updated', key: moachBaseKey('50') }]]);
+
+    calls = [];
+    const rerun = await h.onFetch({ request: new Request(RERUN), kind: 'data', clientId: 'tab' });
+    expect(await rerun!.json()).toEqual({ type: 'data', nodes: [{ type: 'skip' }, { type: 'skip' }, NEW.nodes[2], { type: 'skip' }] });
+    expect(calls).toEqual([]);
+
+    // once only: the next re-run (a realtime change) asks the server
+    await h.onFetch({ request: new Request(RERUN), kind: 'data', clientId: 'tab' });
+    expect(calls).toEqual([RERUN]);
+
+    // and the next entry paints the new copy
+    calls = [];
+    expect(await (await enter())!.json()).toEqual(NEW);
+  });
+
+  it('a realtime re-run with nothing revalidated goes to the network first', async () => {
+    answer = async () => json(NEW);
+    await h.onFetch({ request: new Request(RERUN), kind: 'data', clientId: 'tab' });
+    expect(calls).toEqual([RERUN]);
+  });
+
+  it('a revalidation older than its window is not used', async () => {
+    answer = async () => json(NEW);
+    await enter();
+    await Promise.all(bg);
+    clock += 60_000;
+    calls = [];
+    await h.onFetch({ request: new Request(RERUN), kind: 'data', clientId: 'tab' });
+    expect(calls).toEqual([RERUN]);
+  });
+
+  it('server down behind the copy: the banner, and no update', async () => {
+    answer = async () => {
+      throw new TypeError('Failed to fetch');
+    };
+    await enter();
+    await Promise.all(bg);
+    expect(posts).toEqual([['tab', { type: 'readcache.served', savedAt: 1_000 }]]);
+  });
+
+  it('removed from the rikma: the copy is forgotten and the page re-runs into the refusal', async () => {
+    answer = async () => json({ type: 'data', nodes: [{ type: 'data' }, { type: 'data' }, { type: 'error', status: 403 }] });
+    await enter();
+    await Promise.all(bg);
+    expect(posts.at(-1)).toEqual(['tab', { type: 'readcache.updated', key: moachBaseKey('50') }]);
+    calls = [];
+    await h.onFetch({ request: new Request(RERUN), kind: 'data', clientId: 'tab' });
+    expect(calls).toEqual([RERUN]); // the error node cannot be served from memory
+    calls = [];
+    await enter();
+    expect(calls).toEqual([ENTER]); // no copy left to paint first
+  });
+
+  it('a copy older than the paint-first age is not painted', async () => {
+    clock += SWR_MAX_AGE_MS + 1;
+    await enter();
+    expect(calls).toEqual([ENTER]);
+  });
+
+  it('a vote tab is never painted first', async () => {
+    const VOTES = 'https://1lev1.com/moach/50/votes/__data.json?x-sveltekit-invalidated=1111';
+    await h.onFetch({ request: new Request(VOTES), kind: 'data', clientId: 'tab' });
+    await new Promise((r) => setTimeout(r, 0));
+    calls = [];
+    await h.onFetch({ request: new Request(VOTES), kind: 'data', clientId: 'tab' });
+    expect(calls).toEqual([VOTES]);
   });
 });

@@ -215,7 +215,10 @@ self.addEventListener('fetch', (event) => {
           request,
           kind,
           clientId: event.clientId,
-          resultingClientId: event.resultingClientId
+          resultingClientId: event.resultingClientId,
+          // G1c: the rikma's saved copy is painted first; this keeps the
+          // worker alive while it asks the server behind it.
+          waitUntil: (p) => event.waitUntil(p)
         })
         .then((res) => res || fetch(request))
         .catch(() => (kind === 'page' ? offlinePage() : Response.error()))

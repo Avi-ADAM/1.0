@@ -24,7 +24,7 @@ onMessage(messaging, (payload) => {
   import { onMount } from 'svelte';
   import { locale, isRtl, t } from '$lib/translations';
   import { dirOf } from '$lib/translations/dir.js';
-  import { goto, beforeNavigate } from '$app/navigation';
+  import { goto, beforeNavigate, invalidate } from '$app/navigation';
   import { startSwReadCache, tellSwOwner } from '$lib/offline/swBridge';
   import { navigating, page } from '$app/state';
   import { browser } from '$app/environment';
@@ -83,7 +83,7 @@ onMessage(messaging, (payload) => {
   // G1b (PLAN_DISTRIBUTED_EXECUTION): the service worker keeps this member's
   // pages for when the server does not answer. It cannot read cookies, so it is
   // told who is signed in — now, and before each navigation fetches its data.
-  onMount(() => startSwReadCache());
+  onMount(() => startSwReadCache((key) => invalidate(key)));
   beforeNavigate(() => tellSwOwner());
 
   // WebMCP (PLAN_WEBMCP): the tools this page offers a browser agent. A no-op
