@@ -2044,7 +2044,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           vallues { data { attributes { valueName localizations { data { attributes { valueName } } } } } }
           publicDescription
           profilePic { data { attributes { url formats } } }
-          open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }) { data { id attributes { name } } }
+          # dates = the mission's end date; a guest on the public page does not see an opening past it (PLAN_CONVERSION_FUNNEL C4.4).
+          open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }) { data { id attributes { name dates } } }
           # ne:true, not eq:false — OpenMashaabim.archived is nullable (same filter as the moach open board).
           open_mashaabims(filters: { and: [{ archived: { ne: true } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 60 }) { data { id attributes { name } } }
         }
@@ -15387,13 +15388,15 @@ ${PROMO_DECISION_FIELDS}
       sort: "createdAt:desc"
     ) {
       data { id attributes {
-        projectName publicDescription city createdAt
+        projectName publicDescription city createdAt updatedAt
         profilePic { data { attributes { url formats } } }
         location { lat lng radius location_hint location_mode }
         user_1s(pagination: { limit: 100 }) { data { id } }
-        open_missions(filters: { and: [ { archived: { eq: false } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id } }
-        open_mashaabims(filters: { and: [ { archived: { eq: false } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id } }
-        matanotofs(filters: { and: [ { or: [{ archived: { eq: false } }, { archived: { null: true } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id } }
+        # updatedAt on the openings and products: the directory sorts by the
+        # rikma's latest activity, not by when it was founded (PLAN_CONVERSION_FUNNEL C0.6).
+        open_missions(filters: { and: [ { archived: { eq: false } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id attributes { updatedAt } } }
+        open_mashaabims(filters: { and: [ { archived: { eq: false } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id attributes { updatedAt } } }
+        matanotofs(filters: { and: [ { or: [{ archived: { eq: false } }, { archived: { null: true } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id attributes { updatedAt } } }
       } }
     }
   }`,

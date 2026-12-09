@@ -57,6 +57,14 @@
    * @property {any} [location]
    * @property {boolean} [framed]
    * @property {(() => void) | null} [onDismiss]
+   * @property {any} [recurring]
+   * @property {any} [recurringNoEnd]
+   * @property {any} [pricePerUnit]
+   * @property {any} [cycleSize]
+   * @property {any} [onClose]
+   * @property {any} [onLoad]
+   * @property {any} [onSubmit]
+   * @property {any} [candidateRound]
    */
 
   /** @type {Props} */

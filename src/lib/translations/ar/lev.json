@@ -1083,6 +1083,7 @@
       "weekday": "يوم {{time}}",
       "date": "في {{time}}"
     },
+    "stale": "ينتظر منذ {{count}} أشهر",
     "askedcoin": "أُرسل {{time}}",
     "askedm": "أُرسل {{time}}",
     "pends": "اقتُرحت {{time}}",

@@ -72,6 +72,15 @@
    * @property {any} [onHover]
    * @property {any} [onModal]
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
+   * @property {any} [forumId]
+   * @property {any} [orderon]
+   * @property {any} [isRishon]
+   * @property {any} [workways]
+   * @property {any} [userSkills]
+   * @property {any} [userRole]
+   * @property {any} [userWorkway]
+   * @property {any} [negopendmissions]
+   * @property {any} [acts]
    */
 
   /** @type {Props} */

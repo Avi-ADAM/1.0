@@ -1083,6 +1083,7 @@
       "weekday": "于 {{time}}",
       "date": "于 {{time}}"
     },
+    "stale": "已等待 {{count}} 个月",
     "askedcoin": "发送于 {{time}}",
     "askedm": "发送于 {{time}}",
     "pends": "提出于 {{time}}",

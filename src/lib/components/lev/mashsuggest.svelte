@@ -210,6 +210,12 @@
    * @property {any} [myRound]
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {import('$lib/resources/dateMatchView.js').DateMatch | null} [dateMatch] - date-overlap line (PLAN_RESOURCE_CALENDAR §6.4)
+   * @property {any} [onLess]
+   * @property {any} [onProj]
+   * @property {any} [onHover]
+   * @property {any} [onModal]
+   * @property {any} [sourceHref]
+   * @property {any} [offerHref]
    */
 
   /** @type {Props} */

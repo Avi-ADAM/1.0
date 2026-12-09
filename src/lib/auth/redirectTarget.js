@@ -1,3 +1,5 @@
+import { signupFromOf } from './signupFrom.js';
+
 /**
  * Which `?from=` values /login may send a browser to.
  *
@@ -125,6 +127,11 @@ export function signupHrefFor(from, ownHostname) {
   if (from && (from.startsWith('/mcp-connect') || sisterReturnTarget(from, ownHostname))) {
     return `/hascama?next=${encodeURIComponent(from)}`;
   }
+  // A guest who was reading a public page (a rikma, an open mission) or a
+  // track page: the agreement reads `from` itself and lands them back there,
+  // or in their track, after the email confirmation (signupFrom.js). Through
+  // the home page it was dropped.
+  if (signupFromOf(from)) return `/hascama?from=${encodeURIComponent(from)}`;
   return `/${from ? `?from=${encodeURIComponent(from)}` : ''}`;
 }
 

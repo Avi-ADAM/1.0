@@ -36,6 +36,7 @@
   "projects_open_missions": "مهام مفتوحة",
   "projects_open_resources": "موارد مطلوبة",
   "projects_products": "منتجات",
+  "projects_last_active": "آخر نشاط: {{when}}",
   "projects_visit": "إلى صفحة المشروع",
   "filter_all": "الكل",
   "filter_with_missions": "تبحث عن شركاء",

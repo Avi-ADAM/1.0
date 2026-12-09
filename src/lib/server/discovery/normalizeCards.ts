@@ -73,7 +73,33 @@ export type ProjectCard = {
   openResourcesCount: number;
   productsCount: number;
   createdAt: string | null;
+  /** The latest change to the rikma or to anything it offers (ISO), or null. */
+  lastActiveAt: string | null;
 };
+
+/**
+ * The most recent of the rikma's own `updatedAt` and those of its open
+ * missions, open resources and products — "when did something last happen
+ * here", as far as a directory can see. Falls back to `createdAt`.
+ */
+function lastActiveOf(a: any): string | null {
+  let best = -Infinity;
+  let iso: string | null = null;
+  const consider = (v: unknown) => {
+    if (typeof v !== 'string') return;
+    const t = Date.parse(v);
+    if (Number.isFinite(t) && t > best) {
+      best = t;
+      iso = v;
+    }
+  };
+  consider(a.createdAt);
+  consider(a.updatedAt);
+  for (const rel of [a.open_missions, a.open_mashaabims, a.matanotofs]) {
+    for (const n of rel?.data ?? []) consider(n?.attributes?.updatedAt);
+  }
+  return iso;
+}
 
 /** Projects directory (QID 281). A rikma is a public entity — its location is
  *  shown as-is, same as the mission/product fallbacks on the map. */
@@ -96,7 +122,8 @@ export function normalizeProjectCard(node: StrapiNode): ProjectCard | null {
     openMissionsCount: a.open_missions?.data?.length ?? 0,
     openResourcesCount: a.open_mashaabims?.data?.length ?? 0,
     productsCount: a.matanotofs?.data?.length ?? 0,
-    createdAt: a.createdAt ?? null
+    createdAt: a.createdAt ?? null,
+    lastActiveAt: lastActiveOf(a)
   };
 }
 

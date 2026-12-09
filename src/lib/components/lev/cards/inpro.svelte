@@ -59,6 +59,8 @@
    * @property {(payload: { x: any }) => void} [onHover] - Callback for hover event
    * @property {() => void} [onStatusi] - Callback for statusi event
    * @property {() => void} [onTask] - Callback for task event
+   * @property {any} [glowColor]
+   * @property {any} [forumId]
    */
 
   /** @type {Props} */

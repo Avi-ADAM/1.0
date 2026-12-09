@@ -85,6 +85,11 @@
    * @property {boolean} [assignedOffer] - offered TO a member who has not chosen what they bring (PLAN_RESOURCE_ASSIGNMENT)
    * @property {boolean} [awaitingMyResource] - …and that member is me: approving opens the choose/create window
    * @property {string|number|null} [omMashaabimId] - the need's template, to find my matching resources
+   * @property {any} [spnot]
+   * @property {any} [isRishon]
+   * @property {any} [pendingMainVote]
+   * @property {any} [negopendmissions]
+   * @property {any} [orderon]
    */
 
   /** @type {Props} */

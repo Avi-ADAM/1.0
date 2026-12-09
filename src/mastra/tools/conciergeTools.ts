@@ -26,7 +26,7 @@ import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
 import { describeStrapiFailure } from '../../lib/server/mcp/strapiErrors.js';
 import { normalizeProjectCard } from '../../lib/server/discovery/normalizeCards.js';
-import { isJunkText, isPastEnd, openingKey } from '../../lib/server/discovery/publicListing.js';
+import { byRecentActivity, isJunkText, isPastEnd, openingKey } from '../../lib/server/discovery/publicListing.js';
 import { env } from '$env/dynamic/private';
 
 const SITE = 'https://www.1lev1.com';
@@ -180,10 +180,13 @@ export const searchCatalogTool = createTool({
  */
 export function shapeRikmaDirectory(data: any, query: string, limit: number) {
   const out: any[] = [];
-  for (const node of rows(data?.projects)) {
-    if (isHiddenProject(String(node?.id))) continue;
-    const card = normalizeProjectCard(node);
-    if (!card) continue;
+  // Most recently active first, as on /project (PLAN_CONVERSION_FUNNEL C0.6).
+  const cards = rows(data?.projects)
+    .filter((node: any) => !isHiddenProject(String(node?.id)))
+    .map(normalizeProjectCard)
+    .filter((card): card is NonNullable<typeof card> => !!card)
+    .sort(byRecentActivity);
+  for (const card of cards) {
     if (!matchesQuery([card.name, card.description, card.city], query)) continue;
     out.push({
       rikmaId: card.id,
@@ -195,6 +198,7 @@ export function shapeRikmaDirectory(data: any, query: string, limit: number) {
       openMissions: card.openMissionsCount,
       openResources: card.openResourcesCount,
       products: card.productsCount,
+      lastActiveAt: card.lastActiveAt,
       url: `${SITE}/project/${card.id}`
     });
     if (out.length >= limit) break;
@@ -209,7 +213,7 @@ export const searchRikmasTool = createTool({
     'many members each has and how many open missions, open resources and products. For finding a rikma to join or ' +
     'work with; getProjectDetailsTool then shows one rikma\'s public face. Public data only.',
   inputSchema: z.object({
-    query: z.string().max(100).optional().describe('Free text. Empty: the newest rikmas.'),
+    query: z.string().max(100).optional().describe('Free text. Empty: the most recently active rikmas.'),
     limit: z.number().int().min(1).max(50).optional().describe('Maximum rows, default 10.')
   }),
   execute: async ({ query, limit }) => {

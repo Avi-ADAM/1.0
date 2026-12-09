@@ -1,42 +1,18 @@
 
 <svg
-
-    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns="http://www.w3.org/2000/svg"
     xmlns:cc="http://web.resource.org/cc/"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
-    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
     xmlns:svg="http://www.w3.org/2000/svg"
     xmlns:ns1="http://sozi.baierouge.fr"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     id="Layer_1"
     style="enable-background:new 0 0 131.397 137.627; width:24px;height:24px"
     space="preserve"
-    sodipodi:docname="foglio_e_mondo_architet_01r.svg"
     viewBox="0 0 131.397 137.627"
-    sodipodi:version="0.32"
     version="1.1"
-    inkscape:output_extension="org.inkscape.output.svg.inkscape"
-    inkscape:version="0.45.1"
-    sodipodi:docbase="/Users/johnolsen/Desktop/openclipart-0.20-pre/recovered-zerobyte-files/unsorted"
   >
-  <sodipodi:namedview
-      id="base"
-      bordercolor="#666666"
-      inkscape:pageshadow="2"
-      inkscape:window-width="787"
-      pagecolor="#ffffff"
-      inkscape:zoom="2.6157658"
-      inkscape:window-x="88"
-      borderopacity="1.0"
-      inkscape:current-layer="Layer_1"
-      inkscape:cx="65.698502"
-      inkscape:cy="68.813499"
-      inkscape:window-y="116"
-      inkscape:window-height="510"
-      inkscape:pageopacity="0.0"
-></sodipodi:namedview>
   <g
       id="g3"
     >

@@ -15,8 +15,15 @@
   import { fpval } from '$lib/components/registration/fpval.js';
   import { t, isRtl } from '$lib/translations';
 
-  /** @type {{ data: { concierge?: boolean, agent?: { token: string, prefill: any, returned: { full: string, xn: string } | null } | null } }} */
+  /** @type {{ data: { concierge?: boolean, track?: import('$lib/auth/signupFrom.js').SignupTrack | null, agent?: { token: string, prefill: any, returned: { full: string, xn: string } | null } | null } }} */
   let { data } = $props();
+
+  const TRACK_LINE = {
+    provider: 'home.amana.fromProvider',
+    founder: 'home.amana.fromFounder',
+    business: 'home.amana.fromBusiness',
+    return: 'home.amana.fromReturn'
+  };
 
   let user = 0;
 
@@ -137,7 +144,7 @@ regHelperL = 0;
   <meta name="description" content={$t('home.amana.pageDescription')} />
   <meta property="og:title" content={$t('home.amana.pageTitle')} />
   <meta property="og:description" content={$t('home.amana.pageDescription')} />
-  <meta property="og:type" content="website" />
+  <!-- og:type comes from app.html; a second one here made the head carry it twice. -->
   <!-- The vendored NagishLi toolbar used to be loaded here, for this page alone
        out of ~90, and it never actually ran. It has been removed along with its
        assets; accessibility controls now come from
@@ -155,6 +162,12 @@ regHelperL = 0;
       <span class="mfy-eyebrow">{$t('madeForYou.reg.eyebrow')}</span>
       <p class="mfy-line">{$t('madeForYou.reg.agreementOnly')}</p>
       <p class="mfy-sub">{$t('madeForYou.reg.whyAgreement')}</p>
+    </aside>
+  {:else if data.track && !data.agent && regHelperL !== 1}
+    <!-- Came from a track page or a public page (C2.1): say what comes right
+         after the agreement, in the words of why they came. -->
+    <aside class="mfy-ribbon">
+      <p class="mfy-line">{$t(TRACK_LINE[data.track])}</p>
     </aside>
   {/if}
   <!--{#if user > 0}

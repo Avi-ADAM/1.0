@@ -6,17 +6,10 @@
    xmlns:svg="http://www.w3.org/2000/svg"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:xlink="http://www.w3.org/1999/xlink"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    width="128"
    height="128"
    id="svrtrtgrg2"
-   version="1.1"
-   inkscape:version="0.48.2 r9819"
-   sodipodi:docname="task.svg"
-   inkscape:export-filename="D:\My\svg\icons\128\task.png"
-   inkscape:export-xdpi="90"
-   inkscape:export-ydpi="90">
+   version="1.1">
   <defs
      id="defs4">
     <linearGradient
@@ -136,7 +129,6 @@
          id="stop3769" />
     </linearGradient>
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3773"
        id="linearGradient3771"
        x1="40"
@@ -146,7 +138,6 @@
        gradientUnits="userSpaceOnUse"
        gradientTransform="translate(4.2857143,926.86218)" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3787"
        id="radialGradient3785"
        cx="20"
@@ -157,7 +148,6 @@
        gradientTransform="matrix(1.4550237,2.1568122,-0.86633772,0.58444675,8.4080944,887.80556)"
        gradientUnits="userSpaceOnUse" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3803"
        id="radialGradient3809"
        cx="32.927658"
@@ -168,7 +158,6 @@
        gradientUnits="userSpaceOnUse"
        gradientTransform="matrix(0.49049648,1.8249579,-0.96572704,0.2595598,46.587976,887.86532)" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3837"
        id="linearGradient3835"
        x1="65"
@@ -178,7 +167,6 @@
        gradientUnits="userSpaceOnUse"
        gradientTransform="translate(5.1785714,919.8979)" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3861"
        id="linearGradient3859"
        x1="58"
@@ -312,7 +300,6 @@
          style="stop-color:#ea6e06;stop-opacity:1;" />
     </linearGradient>
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4461"
        id="linearGradient4045"
        gradientUnits="userSpaceOnUse"
@@ -321,7 +308,6 @@
        x2="5"
        y2="29" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4475"
        id="linearGradient4047"
        gradientUnits="userSpaceOnUse"
@@ -330,7 +316,6 @@
        x2="38.030457"
        y2="1010.5944" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4511"
        id="linearGradient4049"
        gradientUnits="userSpaceOnUse"
@@ -339,7 +324,6 @@
        x2="28.503136"
        y2="-1.9099029" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4539"
        id="linearGradient4051"
        gradientUnits="userSpaceOnUse"
@@ -349,7 +333,6 @@
        x2="190.75633"
        y2="-0.64721191" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4553"
        id="radialGradient4053"
        gradientUnits="userSpaceOnUse"
@@ -360,7 +343,6 @@
        fy="7.8048401"
        r="15.089613" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3787"
        id="radialGradient4190"
        gradientUnits="userSpaceOnUse"
@@ -371,7 +353,6 @@
        fy="15.262933"
        r="55.5" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3773"
        id="linearGradient4192"
        gradientUnits="userSpaceOnUse"
@@ -381,7 +362,6 @@
        x2="100"
        y2="3" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3803"
        id="radialGradient4194"
        gradientUnits="userSpaceOnUse"
@@ -392,7 +372,6 @@
        fy="30.876894"
        r="45" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3837"
        id="linearGradient4196"
        gradientUnits="userSpaceOnUse"
@@ -402,7 +381,6 @@
        x2="64.936867"
        y2="6.8878713" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3861"
        id="linearGradient4198"
        gradientUnits="userSpaceOnUse"
@@ -412,7 +390,6 @@
        x2="58"
        y2="0" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4461"
        id="linearGradient4200"
        gradientUnits="userSpaceOnUse"
@@ -421,7 +398,6 @@
        x2="5"
        y2="29" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4475"
        id="linearGradient4202"
        gradientUnits="userSpaceOnUse"
@@ -430,7 +406,6 @@
        x2="38.030457"
        y2="1010.5944" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4511"
        id="linearGradient4204"
        gradientUnits="userSpaceOnUse"
@@ -439,7 +414,6 @@
        x2="28.503136"
        y2="-1.9099029" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4539"
        id="linearGradient4206"
        gradientUnits="userSpaceOnUse"
@@ -449,7 +423,6 @@
        x2="190.75633"
        y2="-0.64721191" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4553"
        id="radialGradient4208"
        gradientUnits="userSpaceOnUse"
@@ -460,7 +433,6 @@
        fy="7.8048401"
        r="15.089613" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3803"
        id="radialGradient4240"
        gradientUnits="userSpaceOnUse"
@@ -471,7 +443,6 @@
        fy="30.876894"
        r="45" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3787"
        id="radialGradient4243"
        gradientUnits="userSpaceOnUse"
@@ -482,7 +453,6 @@
        fy="15.262933"
        r="55.5" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3773"
        id="linearGradient4245"
        gradientUnits="userSpaceOnUse"
@@ -493,7 +463,6 @@
        y2="3" />
     <filter
        id="filter4247"
-       inkscape:label="Drop shadow"
        width="1.5"
        height="1.5"
        x="-.25"
@@ -556,7 +525,6 @@
       </feMerge>
     </filter>
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3837"
        id="linearGradient4314"
        gradientUnits="userSpaceOnUse"
@@ -566,7 +534,6 @@
        x2="64.936867"
        y2="6.8878713" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3861"
        id="linearGradient4316"
        gradientUnits="userSpaceOnUse"
@@ -576,7 +543,6 @@
        x2="58"
        y2="0" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3803"
        id="radialGradient3352"
        gradientUnits="userSpaceOnUse"
@@ -587,7 +553,6 @@
        fy="30.876894"
        r="45" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient3787"
        id="radialGradient3355"
        gradientUnits="userSpaceOnUse"
@@ -598,7 +563,6 @@
        fy="13.667925"
        r="55.5" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4461"
        id="linearGradient3359"
        gradientUnits="userSpaceOnUse"
@@ -607,7 +571,6 @@
        x2="5"
        y2="29" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4475"
        id="linearGradient3361"
        gradientUnits="userSpaceOnUse"
@@ -616,7 +579,6 @@
        x2="38.030457"
        y2="1010.5944" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4511"
        id="linearGradient3363"
        gradientUnits="userSpaceOnUse"
@@ -625,7 +587,6 @@
        x2="28.503136"
        y2="-1.9099029" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4539"
        id="linearGradient3365"
        gradientUnits="userSpaceOnUse"
@@ -635,7 +596,6 @@
        x2="190.75633"
        y2="-0.64721191" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4553"
        id="radialGradient3367"
        gradientUnits="userSpaceOnUse"
@@ -646,35 +606,6 @@
        fy="7.8048401"
        r="15.089613" />
   </defs>
-  <sodipodi:namedview
-     id="base"
-     pagecolor="#ffffff"
-     bordercolor="#666666"
-     borderopacity="1.0"
-     inkscape:pageopacity="0.0"
-     inkscape:pageshadow="2"
-     inkscape:zoom="0.7"
-     inkscape:cx="-173.02007"
-     inkscape:cy="-6.4425876"
-     inkscape:document-units="px"
-     inkscape:current-layer="layer1"
-     showgrid="false"
-     inkscape:snap-global="true"
-     showguides="true"
-     inkscape:guide-bbox="true"
-     inkscape:window-width="1280"
-     inkscape:window-height="737"
-     inkscape:window-x="-8"
-     inkscape:window-y="-8"
-     inkscape:window-maximized="1">
-    <inkscape:grid
-       type="xygrid"
-       id="grid2985"
-       empspacing="5"
-       visible="true"
-       enabled="true"
-       snapvisiblegridlinesonly="true"></inkscape:grid>
-  </sodipodi:namedview>
   <metadata
      id="metadata7">
     <rdf:RDF>
@@ -688,34 +619,25 @@
     </rdf:RDF>
   </metadata>
   <g
-     inkscape:label="Layer 1"
-     inkscape:groupmode="layer"
      id="layer1"
      transform="translate(0,-924.36218)">
     <path
        style="fill:url(#radialGradient3355);fill-opacity:1;stroke:#000000;stroke-width:0.95073891000000021;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none"
        d="m 27.155173,936.26612 c -4.753694,0 -9.507389,4.75369 -9.507389,9.50739 l 0,90.32019 c 0,4.7537 4.753695,9.5074 9.507389,9.5074 l 76.059117,0 c 4.7537,0 10.45813,-4.7537 10.45813,-9.5074 l -0.95074,-90.32019 c 0,-4.7537 -4.75369,-9.50739 -9.50739,-9.50739 z"
-       id="path2987"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccccccc" />
+       id="path2987" />
     <path
        style="fill:url(#radialGradient3352);fill-opacity:1;stroke:none"
        d="m 26.931758,946.26185 0.06522,92.81345 78.552027,-0.3148 0.22098,-92.66891 z"
-       id="path3793"
-       inkscape:connector-curvature="0"
-       sodipodi:nodetypes="ccccc" />
+       id="path3793" />
     <g
        id="g3875"
        transform="matrix(0.95073892,0,0,0.95073892,4.0657988,47.456257)"
        style="stroke:#000000;stroke-opacity:1">
       <path
-         sodipodi:nodetypes="ccccc"
-         inkscape:connector-curvature="0"
          id="path3811"
          d="m 40.535715,932.50504 0,15 49,0 0,-15 z"
          style="fill:url(#linearGradient4314);fill-opacity:1;stroke:#000000;stroke-width:0.50000000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
-         inkscape:connector-curvature="0"
          id="path3851"
          d="m 52.142858,932.32647 -5,-6 35,0 -5,6 z"
          style="fill:url(#linearGradient4316);fill-opacity:1;stroke:#000000;stroke-width:0.50000000000000000;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
@@ -724,22 +646,17 @@
        id="g3887"
        transform="matrix(0.82285706,0,0,0.95073892,12.501275,51.07848)">
       <path
-         sodipodi:nodetypes="cc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3881"
          d="m 30.357143,38 49.130346,0.104605"
          style="fill:none;stroke:#979797;stroke-width:10;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3883"
          d="m 90,33 0,10 10,0 0,-10 z"
          style="fill:none;stroke:#787878;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
-         sodipodi:nodetypes="cccccc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3885"
          d="m 93,34 -2,2 4,6 13,-13 -13,10 z"
          style="fill:#7b82f9;fill-opacity:1;stroke:none" />
@@ -748,22 +665,17 @@
        transform="matrix(0.82285706,0,0,0.95073892,12.207397,70.093259)"
        id="g3887-1">
       <path
-         sodipodi:nodetypes="cc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3881-7"
          d="m 30.357143,38 49.130346,0.104605"
          style="fill:none;stroke:#979797;stroke-width:10;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3883-4"
          d="m 90,33 0,10 10,0 0,-10 z"
          style="fill:none;stroke:#787878;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
-         sodipodi:nodetypes="cccccc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3885-0"
          d="m 93,34 -2,2 4,6 13,-13 -13,10 z"
          style="fill:#7b82f9;fill-opacity:1;stroke:none" />
@@ -772,22 +684,17 @@
        transform="matrix(0.82285706,0,0,0.95073892,12.922998,89.008585)"
        id="g3887-9">
       <path
-         sodipodi:nodetypes="cc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3881-4"
          d="m 30.357143,38 49.130346,0.104605"
          style="fill:none;stroke:#979797;stroke-width:10;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3883-8"
          d="m 90,33 0,10 10,0 0,-10 z"
          style="fill:none;stroke:#787878;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
-         sodipodi:nodetypes="cccccc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3885-8"
          d="m 93,34 -2,2 4,6 13,-13 -13,10 z"
          style="fill:#7b82f9;fill-opacity:1;stroke:none" />
@@ -796,22 +703,17 @@
        transform="matrix(0.82285706,0,0,0.95073892,12.207397,108.12282)"
        id="g3887-9-2">
       <path
-         sodipodi:nodetypes="cc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3881-4-4"
          d="m 30.357143,38 49.130346,0.104605"
          style="fill:none;stroke:#979797;stroke-width:10;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3883-8-5"
          d="m 90,33 0,10 10,0 0,-10 z"
          style="fill:none;stroke:#787878;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-opacity:1;stroke-dasharray:none" />
       <path
-         sodipodi:nodetypes="cccccc"
          transform="translate(0,924.36218)"
-         inkscape:connector-curvature="0"
          id="path3885-8-5"
          d="m 93,34 -2,2 4,6 13,-13 -13,10 z"
          style="fill:#7b82f9;fill-opacity:1;stroke:none" />
@@ -835,19 +737,14 @@
                style="fill:url(#linearGradient3359);fill-opacity:1;stroke:#000000;stroke-opacity:1"
                d="m -10,34 25,-5 0,10 z"
                id="path4449"
-               inkscape:connector-curvature="0"
-               transform="translate(0,988.36218)"
-               sodipodi:nodetypes="cccc" />
+               transform="translate(0,988.36218)" />
             <path
                style="fill:url(#linearGradient3361);fill-opacity:1;stroke:#000000;stroke-opacity:1"
                d="m 15,1027.3622 40,10 0,-30 c -8.372856,1.9161 -22.204524,5.3918 -40,10 z"
-               id="path4451"
-               inkscape:connector-curvature="0"
-               sodipodi:nodetypes="ccccc" />
+               id="path4451" />
           </g>
           <path
              transform="translate(0,988.36218)"
-             inkscape:connector-curvature="0"
              id="path4493"
              d="m -85,29 250,0 0,-30 -250,0 z"
              style="fill:url(#linearGradient3363);fill-opacity:1;stroke:#000000;stroke-opacity:1" />
@@ -855,14 +752,11 @@
         <path
            style="fill:url(#linearGradient3365);fill-opacity:1;stroke:#000000;stroke-opacity:1"
            d="m -58.777138,957.797 -9.369547,-13.99872 -10.973721,7.34487 9.369547,13.99872 z"
-           id="path4529"
-           inkscape:connector-curvature="0" />
+           id="path4529" />
         <path
            style="fill:url(#radialGradient3367);fill-opacity:1;stroke:#000000;stroke-opacity:1"
            d="m -78.729493,950.88149 c 0,0 -4.083759,-5.55197 -2.948211,-6.23069 1.954391,-2.84598 5.795855,-4.74312 8.439398,-5.64861 1.758065,0.11896 4.636142,5.10093 4.636142,5.10093 z"
-           id="path4549"
-           inkscape:connector-curvature="0"
-           sodipodi:nodetypes="ccccc" />
+           id="path4549" />
       </g>
     </g>
   </g>

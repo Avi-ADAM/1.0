@@ -47,6 +47,9 @@
   let val = [];
   let work = [];
   let total = $state(0);
+  let totalShown = $derived(
+    new Intl.NumberFormat($locale || 'he', { maximumFractionDigits: 0 }).format(Number(total) || 0)
+  );
   let odata = [];
   let allvn;
   let picLink = $state(data.picLink);
@@ -1056,9 +1059,16 @@
             {#snippet diamondContent()}
               <!-- היהלום כבר מציג "סך הכל הרווחתי", ולכן הוא גם הכניסה הטבעית
                    לעמוד שמפרק את המספר הזה לאורך זמן ולפי רקמה. -->
-              <a href="/me/income" data-sveltekit-prefetch title={$t('me.income.title')}>
+              <!-- A whole, grouped number ("3,874", not "3873.61"), and a name
+                   that says what it is (PLAN_INSIDE_EXPERIENCE finding 13). -->
+              <a
+                href="/me/income"
+                data-sveltekit-prefetch
+                title={`${$t('pages.me.sofartit')}: ${totalShown}`}
+                aria-label={`${$t('pages.me.sofartit')}: ${totalShown} · ${$t('me.income.title')}`}
+              >
                 <TourItem message={$t('pages.me.message10')}>
-                  <Diamond total={total != null ? total : 0} title={$t('pages.me.sofartit')} />
+                  <Diamond total={totalShown} title={`${$t('pages.me.sofartit')}: ${totalShown}`} />
                 </TourItem>
               </a>
             {/snippet}

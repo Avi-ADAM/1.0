@@ -369,6 +369,10 @@
   },
   "skipToEnd": "Saltar al final",
   "amana": {
+    "fromProvider": "Un minuto más y armamos tu perfil y te mostramos misiones que encajan con tus habilidades.",
+    "fromFounder": "Un minuto más y creas tu rikma.",
+    "fromBusiness": "Un minuto más y conectas tu negocio.",
+    "fromReturn": "Un minuto más y vuelves a la página de la que viniste.",
     "title": "1💗1 | Registro en la plataforma",
     "description": "Únete a la plataforma de colaboración 1💗1: un lugar para la asociación, la co-creación y el acuerdo mutuo",
     "pageTitle": "Acuerdo · 1lev1",

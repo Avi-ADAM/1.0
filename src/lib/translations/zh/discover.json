@@ -36,6 +36,7 @@
   "projects_open_missions": "个开放任务",
   "projects_open_resources": "项所需资源",
   "projects_products": "个产品",
+  "projects_last_active": "最近活动：{{when}}",
   "projects_visit": "访问里克玛",
   "filter_all": "全部",
   "filter_with_missions": "正在寻找伙伴",

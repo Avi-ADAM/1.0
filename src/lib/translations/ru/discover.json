@@ -36,6 +36,7 @@
   "projects_open_missions": "открытых миссий",
   "projects_open_resources": "нужных ресурсов",
   "projects_products": "продуктов",
+  "projects_last_active": "Последняя активность: {{when}}",
   "projects_visit": "На страницу рикмы",
   "filter_all": "Все",
   "filter_with_missions": "Ищут партнёров",

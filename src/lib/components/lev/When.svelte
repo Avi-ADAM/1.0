@@ -37,11 +37,26 @@
     title={bare ? `${label.sentence} · ${label.full}` : label.full}
     >{label.text}</time
   >
+  {#if label.stale}
+    <span class="lev-stale">{label.stale}</span>
+  {/if}
 {/if}
 
 <style>
   .lev-when {
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+  }
+  /* Amber ink on a pale chip: readable on the light card header and on the
+     dark row alike (a glow token is not ink — see the lev glow-token note). */
+  .lev-stale {
+    display: inline-block;
+    margin-inline-start: 0.4em;
+    padding: 0 0.45em;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.85em;
+    white-space: nowrap;
   }
 </style>

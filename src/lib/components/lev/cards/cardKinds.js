@@ -290,15 +290,24 @@ export const WHEN_KINDS = [
  * דק׳" next to the rikma's name, not for a whole sentence; `full` still carries
  * the sentence for its tooltip.
  *
+ * An item that has stood open for `STALE_DAYS` or more also carries `stale`,
+ * "waiting N months" — a date from last year reads like any other date, and
+ * nothing else on the card says the request is old (PLAN_INSIDE_EXPERIENCE
+ * finding 5). It is a fact, not a verdict: what to do about an old item is
+ * still the rikma's (a release proposal by `dormancyDays`, never a cancel).
+ *
  * @param {any} item
  * @param {{ now: number, locale: string, t: (key: string, params?: any) => string, bare?: boolean }} opts
- * @returns {{ text: string, sentence: string, full: string, iso: string } | null}
+ * @returns {{ text: string, sentence: string, full: string, iso: string, stale: string | null } | null}
  */
 export function whenLabel(item, { now, locale, t, bare = false }) {
   const when = rowWhen(item);
   if (!when) return null;
   const parts = formatWhen(when.at, now, locale);
   if (!parts) return null;
+  const ageDays = (now - Date.parse(parts.iso)) / DAY_MS;
+  const stale =
+    ageDays >= STALE_DAYS ? t('lev.when.stale', { count: Math.floor(ageDays / 30) }) || null : null;
 
   // "נשלחה לפני 12 דק׳" but "נשלחה ב־6 באוק׳": an absolute moment needs the
   // locale's preposition, a relative one already reads as a phrase.
@@ -310,9 +319,14 @@ export function whenLabel(item, { now, locale, t, bare = false }) {
     text: bare ? parts.short : sentence,
     sentence,
     full: parts.full,
-    iso: parts.iso
+    iso: parts.iso,
+    stale
   };
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+/** From two months open, a card says how long it has been waiting. */
+export const STALE_DAYS = 60;
 
 /**
  * Does this item still want something from the user? Cards the user has

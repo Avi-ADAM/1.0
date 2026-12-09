@@ -185,6 +185,12 @@
     "genericError": "Se produjo un error"
   },
   "availMission": {
+    "shareMsgPlain": "{{name}} – una misión abierta{{terms}}. Puedes ofrecerte, y nada compromete hasta que se firme: {{url}}",
+    "shareTitle": "¿Conoces a alguien para esto?",
+    "shareBody": "El mensaje ya está escrito, solo envíalo",
+    "shareMsg": "{{name}} – una misión abierta en la rikma {{rikma}}{{terms}}. Puedes ofrecerte, y nada compromete hasta que la rikma firme: {{url}}",
+    "shareHours": " · {{count}} horas",
+    "shareWorth": " · vale {{value}} como parte de la rikma",
     "fnnn": "La solicitud se envió con éxito",
     "headi": "Misión propuesta",
     "om": "Misión abierta",

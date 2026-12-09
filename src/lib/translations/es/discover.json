@@ -37,6 +37,7 @@
   "projects_open_missions": "misiones abiertas",
   "projects_open_resources": "recursos buscados",
   "projects_products": "productos",
+  "projects_last_active": "Última actividad: {{when}}",
   "projects_visit": "Visitar la rikma",
   "filter_all": "Todas",
   "filter_with_missions": "Buscan socios",

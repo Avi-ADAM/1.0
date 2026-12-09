@@ -1083,6 +1083,7 @@
       "weekday": "в {{time}}",
       "date": "{{time}}"
     },
+    "stale": "Ждёт уже {{count}} мес.",
     "askedcoin": "Отправлена {{time}}",
     "askedm": "Отправлена {{time}}",
     "pends": "Предложена {{time}}",

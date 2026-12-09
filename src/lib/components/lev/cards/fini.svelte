@@ -54,6 +54,10 @@
    * @property {number} [activeOrder] - The negotiation round the votes are read at (0 = as first filed)
    * @property {boolean} [noDecline] - Hide the flat "no": a finish approval is answered by approving or by a counter (src/lib/finiapruval/rounds.ts)
    * @property {{ round: number, userId: string | null, from: number, to: number, note: string }[]} [counters] - The negotiation so far, oldest first
+   * @property {any} [glowColor]
+   * @property {any} [projectId]
+   * @property {any} [users]
+   * @property {any} [onProj]
    */
 
   /** @type {Props} */

@@ -15,6 +15,7 @@
    * @property {any} [ladd]
    * @property {any} [cencel]
    * @property {any} [om]
+   * @property {any} [cropShape]
    */
 
   /** @type {Props} */

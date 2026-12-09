@@ -36,6 +36,7 @@
   "projects_open_missions": "משימות פתוחות",
   "projects_open_resources": "משאבים מבוקשים",
   "projects_products": "מוצרים",
+  "projects_last_active": "פעילות אחרונה: {{when}}",
   "projects_visit": "לעמוד הרקמה",
   "filter_all": "הכל",
   "filter_with_missions": "מחפשות שותפים",

@@ -8,7 +8,7 @@ import type {
 const PROCESS_PREFIX = 'PROCESS::';
 const PROCESS_ENTITY_PREFIX = 'PROCESS_ENTITY::';
 
-function asArray<T>(value: T[] | undefined | null): T[] {
+function asArray<T = any>(value: T[] | undefined | null): T[] {
   return Array.isArray(value) ? value : [];
 }
 

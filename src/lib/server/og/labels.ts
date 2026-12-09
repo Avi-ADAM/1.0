@@ -54,6 +54,12 @@ type Labels = {
   flexibleDate: string;
   canYouHelp: string;
   fulfilled: string;
+  /** Open mission (PLAN_CONVERSION_FUNNEL C5.1). */
+  kindMission: string;
+  hoursWord: (n: number) => string;
+  worth: (amount: string) => string;
+  inRikma: (name: string) => string;
+  applyLead: string;
 };
 
 const LABELS: Record<OgLang, Labels> = {
@@ -84,7 +90,12 @@ const LABELS: Record<OgLang, Labels> = {
     budget: 'תקציב',
     flexibleDate: 'תאריך גמיש',
     canYouHelp: 'יש לך פיסה לתת? אפשר להציע בלי התחייבות',
-    fulfilled: 'התגשמה'
+    fulfilled: 'התגשמה',
+    kindMission: 'משימה פתוחה',
+    hoursWord: (n) => (n === 1 ? 'שעה' : 'שעות'),
+    worth: (amount) => `שווה ${amount} כחלק ברקמה`,
+    inRikma: (name) => `ברקמה ${name}`,
+    applyLead: 'אפשר להציע את עצמך · שום דבר לא מחייב עד שהרקמה חותמת'
   },
   en: {
     brand: '1lev1',
@@ -113,7 +124,12 @@ const LABELS: Record<OgLang, Labels> = {
     budget: 'Budget',
     flexibleDate: 'Flexible date',
     canYouHelp: 'Have a piece to give? Offer it — no commitment',
-    fulfilled: 'Fulfilled'
+    fulfilled: 'Fulfilled',
+    kindMission: 'Open mission',
+    hoursWord: (n) => (n === 1 ? 'hour' : 'hours'),
+    worth: (amount) => `worth ${amount} as a share of the rikma`,
+    inRikma: (name) => `in the rikma ${name}`,
+    applyLead: 'Offer yourself · nothing binds until the rikma signs'
   },
   ar: {
     brand: '1lev1',
@@ -142,7 +158,12 @@ const LABELS: Record<OgLang, Labels> = {
     budget: 'الميزانية',
     flexibleDate: 'موعد مرن',
     canYouHelp: 'هل لديك ما تقدّمه؟ اعرضه دون التزام',
-    fulfilled: 'تحقّقت'
+    fulfilled: 'تحقّقت',
+    kindMission: 'مهمة مفتوحة',
+    hoursWord: (n) => (n === 1 ? 'ساعة' : 'ساعات'),
+    worth: (amount) => `قيمتها ${amount} كحصة في الريكما`,
+    inRikma: (name) => `في الريكما ${name}`,
+    applyLead: 'يمكنك أن تعرض نفسك · لا شيء ملزم حتى توقّع الريكما'
   },
   ru: {
     brand: '1lev1',
@@ -171,7 +192,12 @@ const LABELS: Record<OgLang, Labels> = {
     budget: 'Бюджет',
     flexibleDate: 'Гибкая дата',
     canYouHelp: 'Можете помочь с частью? Предложите без обязательств',
-    fulfilled: 'Исполнено'
+    fulfilled: 'Исполнено',
+    kindMission: 'Открытая задача',
+    hoursWord: () => 'ч.',
+    worth: (amount) => `стоит ${amount} как доля в рикме`,
+    inRikma: (name) => `в рикме «${name}»`,
+    applyLead: 'Предложите себя · ничто не обязывает, пока рикма не подпишет'
   },
   es: {
     brand: '1lev1',
@@ -200,7 +226,12 @@ const LABELS: Record<OgLang, Labels> = {
     budget: 'Presupuesto',
     flexibleDate: 'Fecha flexible',
     canYouHelp: '¿Tienes algo que aportar? Ofrécelo sin compromiso',
-    fulfilled: 'Cumplido'
+    fulfilled: 'Cumplido',
+    kindMission: 'Misión abierta',
+    hoursWord: (n) => (n === 1 ? 'hora' : 'horas'),
+    worth: (amount) => `vale ${amount} como parte de la rikma`,
+    inRikma: (name) => `en la rikma ${name}`,
+    applyLead: 'Ofrécete · nada compromete hasta que la rikma firme'
   },
   zh: {
     brand: '1lev1',
@@ -229,7 +260,12 @@ const LABELS: Record<OgLang, Labels> = {
     budget: '预算',
     flexibleDate: '日期灵活',
     canYouHelp: '有一份力可以出？提出来吧——不附带任何义务',
-    fulfilled: '已完成'
+    fulfilled: '已完成',
+    kindMission: '开放任务',
+    hoursWord: () => '小时',
+    worth: (amount) => `价值 ${amount}，作为里克玛中的份额`,
+    inRikma: (name) => `里克玛：${name}`,
+    applyLead: '可以自荐 · 在里克玛签署之前不具约束力'
   }
 };
 

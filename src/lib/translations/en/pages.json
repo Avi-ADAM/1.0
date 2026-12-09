@@ -184,6 +184,12 @@
     "genericError": "Something went wrong"
   },
   "availMission": {
+    "shareMsgPlain": "{{name}} – an open mission{{terms}}. You can offer yourself, and nothing binds until it is signed: {{url}}",
+    "shareTitle": "Know someone this is for?",
+    "shareBody": "The message is already written, just send it",
+    "shareMsg": "{{name}} – an open mission in the rikma {{rikma}}{{terms}}. You can offer yourself, and nothing binds until the rikma signs: {{url}}",
+    "shareHours": " · {{count}} hours",
+    "shareWorth": " · worth {{value}} as a share of the rikma",
     "fnnn": "request has sent sucsesfully",
     "headi": "suggested mission",
     "om": "open mission",

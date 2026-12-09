@@ -59,6 +59,15 @@
    * @property {any} [location]
    * @property {boolean} [cards]
    * @property {() => void} [onModal]
+   * @property {any} [recurring]
+   * @property {any} [recurringNoEnd]
+   * @property {any} [pricePerUnit]
+   * @property {any} [cycleSize]
+   * @property {any} [onCoinLapach]
+   * @property {any} [onHover]
+   * @property {any} [onProj]
+   * @property {any} [nego_mashes]
+   * @property {any} [timeGramaDate]
    */
 
   /** @type {Props} */

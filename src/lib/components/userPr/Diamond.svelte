@@ -1,5 +1,6 @@
 <script>
   // מגדירים את הפרופס שהקומפוננטה צריכה לקבל מבחוץ
+  /** @type {{ total?: number | string, title?: string }} — `total` may come already formatted ("3,874"). */
   let { total = 0, title = '' } = $props();
 </script>
 
@@ -9,7 +10,6 @@
   viewBox="10.359 38.373 262.893 179.464"
   xmlns="http://www.w3.org/2000/svg"
   xmlns:xlink="http://www.w3.org/1999/xlink"
-  xmlns:bx="https://boxy-svg.com"
 >
   <defs>
     <linearGradient id="imagebot_157">
@@ -1094,7 +1094,6 @@
       y="-500%"
       width="1000%"
       height="1000%"
-      bx:preset="drop-shadow 1 10 10 2 0.66 rgba(192,157,192,1)"
     >
       <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
       <feOffset dx="10" dy="10" />
@@ -1829,7 +1828,6 @@
     d="M 310.778 152.849 L 406.216 171.904 L 406.216 210.013 L 310.778 229.067 L 215.34 210.013 L 215.34 171.904 Z"
     style="fill: url(#gradient-1); fill-opacity: 0.73;"
     transform="matrix(0.999813, 0.019346, -0.019346, 0.999813, -163.843097, -95.620727)"
-    bx:shape="n-gon 310.778 190.958 110.202 38.109 6 0 1@0cc060df"
   />
 
   <!-- הטקסט של הסכום, מקבל את המשתנה total -->

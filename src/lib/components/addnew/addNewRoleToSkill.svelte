@@ -7,6 +7,7 @@
    * @typedef {Object} Props
    * @property {string} [color]
    * @property {any} [rn]
+   * @property {any} [onFinnish]
    */
 
   /** @type {Props} */

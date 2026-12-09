@@ -29,7 +29,7 @@ describe('projectHelpers', () => {
   describe('createProjectInfo', () => {
     it('should return correct structure with all required fields', () => {
       // Setup mocks
-      projectStore.getProjectData.mockImplementation((id, thing) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((id, thing) => {
         if (thing === 'pn') return 'Test Project';
         if (thing === 'noof') return 5;
         if (thing === 'pp') return 'https://example.com/pic.jpg';
@@ -56,7 +56,7 @@ describe('projectHelpers', () => {
     });
 
     it('should handle numeric projectId', () => {
-      projectStore.getProjectData.mockReturnValue('value');
+      vi.mocked(projectStore.getProjectData).mockReturnValue('value');
       
       const result = createProjectInfo(123);
       
@@ -66,7 +66,7 @@ describe('projectHelpers', () => {
 
   describe('createUserInfo', () => {
     it('should return correct structure with all required fields', () => {
-      projectStore.getProjectData.mockImplementation((projectId, thing, userId) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((projectId, thing, userId) => {
         if (thing === 'un') return 'Test User';
         if (thing === 'upic') return 'https://example.com/user.jpg';
         return null;
@@ -85,7 +85,7 @@ describe('projectHelpers', () => {
     });
 
     it('should handle null profile picture', () => {
-      projectStore.getProjectData.mockImplementation((projectId, thing, userId) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((projectId, thing, userId) => {
         if (thing === 'un') return 'Test User';
         if (thing === 'upic') return null;
         return null;
@@ -99,7 +99,7 @@ describe('projectHelpers', () => {
 
   describe('createMessage', () => {
     it('should return correct message structure with defaults', () => {
-      projectStore.getProjectData.mockReturnValue('https://example.com/pic.jpg');
+      vi.mocked(projectStore.getProjectData).mockReturnValue('https://example.com/pic.jpg');
 
       const result = createMessage('123', '456', 'Hello World');
 
@@ -114,7 +114,7 @@ describe('projectHelpers', () => {
     });
 
     it('should accept custom options', () => {
-      projectStore.getProjectData.mockReturnValue('pic.jpg');
+      vi.mocked(projectStore.getProjectData).mockReturnValue('pic.jpg');
       const customDate = new Date('2024-01-01');
 
       const result = createMessage('123', '456', 'Test', {
@@ -137,7 +137,7 @@ describe('projectHelpers', () => {
 
   describe('createProjectUserInfo', () => {
     it('should combine project and user info correctly', () => {
-      projectStore.getProjectData.mockImplementation((id, thing, uid) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((id, thing, uid) => {
         if (thing === 'pn') return 'Project';
         if (thing === 'noof') return 3;
         if (thing === 'pp') return 'proj.jpg';
@@ -165,7 +165,7 @@ describe('projectHelpers', () => {
 
   describe('createFullItemData', () => {
     it('should create complete item data structure', () => {
-      projectStore.getProjectData.mockImplementation((id, thing, uid) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((id, thing, uid) => {
         if (thing === 'pn') return 'Project';
         if (thing === 'noof') return 3;
         if (thing === 'pp') return 'proj.jpg';
@@ -207,7 +207,7 @@ describe('projectHelpers', () => {
     });
 
     it('should work without additional fields', () => {
-      projectStore.getProjectData.mockReturnValue('value');
+      vi.mocked(projectStore.getProjectData).mockReturnValue('value');
 
       const result = createFullItemData({
         projectId: '123',
@@ -226,7 +226,7 @@ describe('projectHelpers', () => {
 
   describe('isUserInProject', () => {
     it('should return true if user is in project (string ID)', () => {
-      projectStore.getProjectData.mockReturnValue(['1', '2', '3']);
+      vi.mocked(projectStore.getProjectData).mockReturnValue(['1', '2', '3']);
 
       const result = isUserInProject('123', '2');
 
@@ -234,7 +234,7 @@ describe('projectHelpers', () => {
     });
 
     it('should return true if user is in project (numeric ID)', () => {
-      projectStore.getProjectData.mockReturnValue([1, 2, 3]);
+      vi.mocked(projectStore.getProjectData).mockReturnValue([1, 2, 3]);
 
       const result = isUserInProject('123', 2);
 
@@ -242,14 +242,14 @@ describe('projectHelpers', () => {
     });
 
     it('should handle mixed string/number IDs', () => {
-      projectStore.getProjectData.mockReturnValue(['1', '2', '3']);
+      vi.mocked(projectStore.getProjectData).mockReturnValue(['1', '2', '3']);
 
       expect(isUserInProject('123', 2)).toBe(true);
       expect(isUserInProject('123', '2')).toBe(true);
     });
 
     it('should return false if user is not in project', () => {
-      projectStore.getProjectData.mockReturnValue(['1', '2', '3']);
+      vi.mocked(projectStore.getProjectData).mockReturnValue(['1', '2', '3']);
 
       const result = isUserInProject('123', '999');
 
@@ -257,7 +257,7 @@ describe('projectHelpers', () => {
     });
 
     it('should return false if userIds is null', () => {
-      projectStore.getProjectData.mockReturnValue(null);
+      vi.mocked(projectStore.getProjectData).mockReturnValue(null);
 
       const result = isUserInProject('123', '456');
 
@@ -272,7 +272,7 @@ describe('projectHelpers', () => {
         { id: '2', attributes: { username: 'User2' } }
       ];
 
-      projectStore.getProjectData.mockImplementation((id, thing, uid) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((id, thing, uid) => {
         if (thing === 'us') return mockUsers;
         if (thing === 'upic' && uid === '1') return 'pic1.jpg';
         if (thing === 'upic' && uid === '2') return 'pic2.jpg';
@@ -288,7 +288,7 @@ describe('projectHelpers', () => {
     });
 
     it('should return empty array if no users', () => {
-      projectStore.getProjectData.mockReturnValue(null);
+      vi.mocked(projectStore.getProjectData).mockReturnValue(null);
 
       const result = getProjectMembers('123');
 
@@ -301,7 +301,7 @@ describe('projectHelpers', () => {
         { id: '2', attributes: {} }
       ];
 
-      projectStore.getProjectData.mockImplementation((id, thing) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((id, thing) => {
         if (thing === 'us') return mockUsers;
         return null;
       });
@@ -320,7 +320,7 @@ describe('projectHelpers', () => {
       // This test verifies that our helper produces the same structure
       // as the existing code in createasked function
       
-      projectStore.getProjectData.mockImplementation((id, thing, uid) => {
+      vi.mocked(projectStore.getProjectData).mockImplementation((id, thing, uid) => {
         if (thing === 'pn') return 'Test Project';
         if (thing === 'noof') return 5;
         if (thing === 'pp') return 'project.jpg';

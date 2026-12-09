@@ -184,6 +184,12 @@
     "genericError": "出了点问题"
   },
   "availMission": {
+    "shareMsgPlain": "{{name}} – 开放任务{{terms}}。可以自荐，签署之前不具约束力：{{url}}",
+    "shareTitle": "认识适合这个任务的人吗？",
+    "shareBody": "消息已经写好，直接发送即可",
+    "shareMsg": "{{name}} – 里克玛「{{rikma}}」中的开放任务{{terms}}。可以自荐，在里克玛签署之前不具约束力：{{url}}",
+    "shareHours": " · {{count}} 小时",
+    "shareWorth": " · 价值 {{value}}，作为里克玛中的份额",
     "fnnn": "请求已成功发送",
     "headi": "推荐的任务",
     "om": "开放的任务",

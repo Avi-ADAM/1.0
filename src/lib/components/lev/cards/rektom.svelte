@@ -65,6 +65,7 @@
    * @property {string|number|null} [candidateId] - the candidate's user id (golden meeting with them)
    * @property {boolean} [assignedOffer] - offered TO a member, who has not chosen what they bring yet
    * @property {boolean} [awaitingMyResource] - …and that member is me
+   * @property {any} [projectId]
    */
 
   /** @type {Props} */

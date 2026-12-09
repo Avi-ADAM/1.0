@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+import { signupFromOf } from './signupFrom.js';
+
+describe('signupFromOf', () => {
+  it('sends a track page to its onboarding branch', () => {
+    expect(signupFromOf('/freelance')).toEqual({ track: 'provider', landing: '/onboard/provider' });
+    expect(signupFromOf('/join')).toEqual({ track: 'provider', landing: '/onboard/provider' });
+    expect(signupFromOf('/vision')).toEqual({ track: 'founder', landing: '/onboard/business' });
+    expect(signupFromOf('/shop')).toEqual({ track: 'business', landing: '/onboard/business' });
+  });
+
+  it('ignores a trailing slash, a query and a hash on a track page', () => {
+    expect(signupFromOf('/partnership/?utm=x#top')?.track).toBe('founder');
+  });
+
+  it('returns to a public page, keeping its query', () => {
+    expect(signupFromOf('/availableMission/291')).toEqual({ track: 'return', landing: '/availableMission/291' });
+    expect(signupFromOf('/project/1?lang=en')).toEqual({ track: 'return', landing: '/project/1?lang=en' });
+  });
+
+  it('accepts the older form without a leading slash', () => {
+    expect(signupFromOf('gift/12')).toEqual({ track: 'return', landing: '/gift/12' });
+  });
+
+  it('refuses urls, protocol-relative and backslash tricks', () => {
+    expect(signupFromOf('https://evil.example/project/1')).toBeNull();
+    expect(signupFromOf('//evil.example/project/1')).toBeNull();
+    expect(signupFromOf('/\\evil.example')).toBeNull();
+    expect(signupFromOf('javascript:alert(1)')).toBeNull();
+  });
+
+  it('leaves everything else to the ordinary onboarding', () => {
+    expect(signupFromOf(undefined)).toBeNull();
+    expect(signupFromOf('')).toBeNull();
+    expect(signupFromOf('/')).toBeNull();
+    expect(signupFromOf('main')).toBeNull();
+    expect(signupFromOf('/lev/3')).toBeNull();
+    expect(signupFromOf('/project/')).toBeNull();
+    expect(signupFromOf('/joinery')).toBeNull();
+  });
+});

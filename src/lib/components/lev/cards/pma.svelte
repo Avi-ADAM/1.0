@@ -53,6 +53,12 @@
    * @property {Array} [users]
    * @property {number} [activeOrder]
    * @property {Function} [onProj]
+   * @property {any} [recurring]
+   * @property {any} [recurringNoEnd]
+   * @property {any} [pricePerUnit]
+   * @property {any} [cycleSize]
+   * @property {any} [location]
+   * @property {any} [projectId]
    */
 
   /** @type {Props} */

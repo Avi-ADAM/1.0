@@ -405,13 +405,57 @@ export function wishCard(d: WishCardData, lang: OgLang): OgNode {
 /* ----------------------------------------------------------------------- */
 
 /** What a crawler gets for an id that is gone or not public: the brand, nothing else. */
-export function genericCard(lang: OgLang, kind: 'maagad' | 'wish'): OgNode {
+export function genericCard(lang: OgLang, kind: 'maagad' | 'wish' | 'mission'): OgNode {
   const L = labelsFor(lang);
   const k = kit(lang);
+  const title = kind === 'wish' ? L.kindWish : kind === 'mission' ? L.kindMission : L.kindMaagad;
+  const sub = kind === 'mission' ? L.applyLead : L.signIndividually;
+  const path = kind === 'wish' ? '/wish/new' : kind === 'mission' ? '/availableMission' : '/demand';
   const body = col(
     { width: '100%' },
-    text(kind === 'wish' ? L.kindWish : L.kindMaagad, { fontSize: 60, fontWeight: 700 }),
-    text(L.signIndividually, { fontSize: 30, color: C.muted, marginTop: 16 })
+    text(title, { fontSize: 60, fontWeight: 700 }),
+    text(sub, { fontSize: 30, color: C.muted, marginTop: 16 })
   );
-  return k.frame(k.header(L.brand), body, k.footer('', kind === 'wish' ? '/wish/new' : '/demand'));
+  return k.frame(k.header(L.brand), body, k.footer('', path));
+}
+
+/* ----------------------------------------------------------------------- */
+/* mission (open mission)                                                   */
+/* ----------------------------------------------------------------------- */
+
+export type MissionCardData = {
+  id: string;
+  name: string;
+  descrip: string;
+  projectName: string | null;
+  hours: number | null;
+  perhour: number | null;
+  currency: string | null;
+  monthly: boolean;
+  skills: string[];
+};
+
+/**
+ * An open mission as a job ad (PLAN_CONVERSION_FUNNEL C5.1): what is needed,
+ * how many hours, and what it is worth as a share — the hours × the rate, the
+ * same `shovi` the page shows. Only what a guest sees on /availableMission.
+ */
+export function missionCard(d: MissionCardData, lang: OgLang): OgNode {
+  const L = labelsFor(lang);
+  const k = kit(lang);
+
+  const chips: OgNode[] = [];
+  if (d.projectName) chips.push(k.chip(L.inRikma(d.projectName)));
+  if (d.monthly) chips.push(k.chip(L.frequency.monthly));
+  for (const s of d.skills.slice(0, 2)) chips.push(k.chip(s, { color: C.gold }));
+
+  const value = d.hours && d.perhour ? fmtPrice(d.hours * d.perhour, d.currency, lang) : '';
+  const stats = d.hours
+    ? k.figure(d.hours, L.hoursWord(d.hours), C.green, value ? [L.worth(value)] : [])
+    : value
+      ? text(L.worth(value), { fontSize: 38, fontWeight: 700, color: C.green })
+      : el('div', {});
+
+  const body = k.titleBlock(d.name, d.descrip ? plain(d.descrip, 170) : null, chips, stats);
+  return k.frame(k.header(L.kindMission), body, k.footer(L.applyLead, `/availableMission/${d.id}`));
 }

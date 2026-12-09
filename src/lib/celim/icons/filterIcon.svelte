@@ -24,18 +24,13 @@
    viewBox="-1 -1 25 25"
    version="1.1"
    id="svg4"
-   sodipodi:docname="filter-svgrepo-com.svg"
-   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
-   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
    xmlns="http://www.w3.org/2000/svg"
    xmlns:svg="http://www.w3.org/2000/svg">
   <defs
      id="defs4">
     <linearGradient
-       id="linearGradient15"
-       inkscape:collect="always">
+       id="linearGradient15">
       <stop
          style="stop-color:#4bccdd;stop-opacity:1;"
          offset="0"
@@ -46,8 +41,7 @@
          id="stop17" />
     </linearGradient>
     <linearGradient
-       id="linearGradient14"
-       inkscape:collect="always">
+       id="linearGradient14">
       <stop
          style="stop-color:#e3c300;stop-opacity:1;"
          offset="0"
@@ -58,8 +52,7 @@
          id="stop15" />
     </linearGradient>
     <linearGradient
-       id="linearGradient12"
-       inkscape:collect="always">
+       id="linearGradient12">
       <stop
          style="stop-color:#0efb51;stop-opacity:1;"
          offset="0"
@@ -70,8 +63,7 @@
          id="stop13" />
     </linearGradient>
     <linearGradient
-       id="linearGradient9"
-       inkscape:collect="always">
+       id="linearGradient9">
       <stop
          style="stop-color:#fe0bd0;stop-opacity:1;"
          offset="0"
@@ -82,8 +74,7 @@
          id="stop11" />
     </linearGradient>
     <linearGradient
-       id="linearGradient7"
-       inkscape:collect="always">
+       id="linearGradient7">
       <stop
          style="stop-color:#0bfb50;stop-opacity:1;"
          offset="0"
@@ -94,8 +85,7 @@
          id="stop9" />
     </linearGradient>
     <linearGradient
-       id="linearGradient6"
-       inkscape:collect="always">
+       id="linearGradient6">
       <stop
          style="stop-color:#ca21ee;stop-opacity:1;"
          offset="0"
@@ -106,8 +96,7 @@
          id="stop7" />
     </linearGradient>
     <linearGradient
-       id="linearGradient4"
-       inkscape:collect="always">
+       id="linearGradient4">
       <stop
          style="stop-color:#d41ece;stop-opacity:0.43859649;"
          offset="0"
@@ -118,7 +107,6 @@
          id="stop5" />
     </linearGradient>
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient4"
        id="linearGradient5"
        x1="3.0923078"
@@ -127,7 +115,6 @@
        y2="4.9692307"
        gradientUnits="userSpaceOnUse" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient6"
        id="radialGradient7"
        cx="18"
@@ -137,7 +124,6 @@
        r="3"
        gradientUnits="userSpaceOnUse" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient7"
        id="radialGradient9"
        cx="12"
@@ -147,7 +133,6 @@
        r="3"
        gradientUnits="userSpaceOnUse" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient9"
        id="linearGradient11"
        x1="16.507692"
@@ -156,7 +141,6 @@
        y2="12"
        gradientUnits="userSpaceOnUse" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient12"
        id="linearGradient13"
        x1="3"
@@ -165,7 +149,6 @@
        y2="12.030769"
        gradientUnits="userSpaceOnUse" />
     <radialGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient14"
        id="radialGradient15"
        cx="6"
@@ -175,7 +158,6 @@
        r="3"
        gradientUnits="userSpaceOnUse" />
     <linearGradient
-       inkscape:collect="always"
        xlink:href="#linearGradient15"
        id="linearGradient17"
        x1="10.046153"
@@ -184,24 +166,6 @@
        y2="19"
        gradientUnits="userSpaceOnUse" />
   </defs>
-  <sodipodi:namedview
-     id="namedview4"
-     pagecolor="#ffffff"
-     bordercolor="#000000"
-     borderopacity="0.25"
-     inkscape:showpageshadow="2"
-     inkscape:pageopacity="0.0"
-     inkscape:pagecheckerboard="0"
-     inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.975"
-     inkscape:cx="399.48718"
-     inkscape:cy="400"
-     inkscape:window-width="1920"
-     inkscape:window-height="976"
-     inkscape:window-x="-8"
-     inkscape:window-y="-8"
-     inkscape:window-maximized="1"
-     inkscape:current-layer="Filter"></sodipodi:namedview>
   <title
      id="title1">Filter</title>
   <g
@@ -209,8 +173,7 @@
      stroke="none"
      stroke-width="1"
      fill="none"
-     fill-rule="evenodd"
-     inkscape:label="Page-1">
+     fill-rule="evenodd">
     <g
        id="Filter">
       <rect

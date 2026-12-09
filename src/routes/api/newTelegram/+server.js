@@ -355,7 +355,7 @@ function buildSaleCardKeyboard(sale, uid, lang) {
     ]);
     buttons.push([Markup.button.callback(t('saleSendBtn'), `saleSend-${uid}`)]);
     buttons.push([Markup.button.callback(t('cancelBtn'), `saleCancel-${uid}`)]);
-    return Markup.inlineKeyboard(buttons).resize();
+    return Markup.inlineKeyboard(buttons);
 }
 
 // --- Helpers for the timer-save card (note + links) ---
@@ -409,7 +409,7 @@ function buildTimerSaveKeyboard(state, uid, lang) {
         )
     ]);
     buttons.push([Markup.button.callback(getText('cancelBtn', lang), `tsCancel-${uid}`)]);
-    return Markup.inlineKeyboard(buttons).resize();
+    return Markup.inlineKeyboard(buttons);
 }
 
 /** Draw (or redraw) the card as a fresh message and remember its id. */
@@ -601,7 +601,7 @@ bot.start(async (ctx) => {
                 [Markup.button.callback(getText('reportSaleBtn', lang), `reportSale-${userInfo.uid}`)],
                 [Markup.button.callback(getText('newTaskBtn', lang), `newTask-${userInfo.uid}`)],
                 [Markup.button.callback(getText('meetAvailBtn', lang), `meetAvail-${userInfo.uid}`)]
-            ]).resize()
+            ])
         );
     } else {
         // Unregistered user - Filled keyboard
@@ -612,7 +612,7 @@ bot.start(async (ctx) => {
                 [Markup.button.url(getText('register', lang), 'https://1lev1.com')],
                 [Markup.button.url(getText('login', lang), 'https://1lev1.com/login')],
                 [Markup.button.callback(getText('askAboutPlatform', lang), 'ask_about_platform')]
-            ]).resize()
+            ])
         );
     }
 });
@@ -634,7 +634,7 @@ bot.help((ctx) => {
             [Markup.button.url(getText('register', lang), 'https://1lev1.com')],
             [Markup.button.url(getText('login', lang), 'https://1lev1.com/login')],
             [Markup.button.url(getText('registerNotify', lang), 'https://1lev1.com/me')]
-        ]).resize()
+        ])
     );
 });
 
@@ -659,7 +659,7 @@ bot.action(/^timerStart-(\d+)$/, async (ctx) => {
                 )
             ]);
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
-            ctx.reply(getText('chooseStart', lang), Markup.inlineKeyboard(buttons).resize());
+            ctx.reply(getText('chooseStart', lang), Markup.inlineKeyboard(buttons));
         } else {
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
             ctx.reply(getText('noTasksToStart', lang));
@@ -725,7 +725,7 @@ bot.action(/^timerStop-(\d+)$/, async (ctx) => {
                 )
             ]);
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
-            ctx.reply(getText('chooseStop', lang), Markup.inlineKeyboard(buttons).resize());
+            ctx.reply(getText('chooseStop', lang), Markup.inlineKeyboard(buttons));
         } else {
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
             ctx.reply(getText('noTasksToStop', lang));
@@ -770,7 +770,7 @@ bot.action(/^stopTimer-(\d+)-(\d+)$/, async (ctx) => {
                     [Markup.button.callback(getText('editIntervalsBtn', lang), `editTimerIntervals-${missionId}-${userId}-${activeTimerData.id}`)],
                     [Markup.button.callback(getText('updateTasksBtn', lang), `updateTasks-${missionId}-${userId}-${activeTimerData.id}`)],
                     [Markup.button.callback(getText('saveTimerBtn', lang), `saveTimer-${missionId}-${userId}-${activeTimerData.id}`)]
-                ]).resize()
+                ])
             );
         } else {
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
@@ -891,7 +891,7 @@ bot.action(/^tsGo-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
             // Filled reply with keyboard
             ctx.reply(
                 getText('timerSaved', lang),
-                Markup.inlineKeyboard([[Markup.button.url(getText('viewTimer', lang), 'https://1lev1.com/timers')]]).resize()
+                Markup.inlineKeyboard([[Markup.button.url(getText('viewTimer', lang), 'https://1lev1.com/timers')]])
             );
         } else {
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
@@ -1004,7 +1004,7 @@ bot.action(/^updateTasks-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
         // "Save tasks" leads back to the save card when one is in flight, so a
         // member who came here to link acts is not left holding unsaved hours.
-        ctx.reply(getText('selectTasks', lang), Markup.inlineKeyboard(taskButtons).resize());
+        ctx.reply(getText('selectTasks', lang), Markup.inlineKeyboard(taskButtons));
 
     } catch (error) {
         console.error("Error in updateTasks action:", error);
@@ -1077,7 +1077,7 @@ bot.action(/^toggleTask-(\d+)-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
 
             await ctx.editMessageText(
                 getText('selectTasks', lang),
-                Markup.inlineKeyboard(taskButtons).resize()
+                Markup.inlineKeyboard(taskButtons)
             );
 
         } else {
@@ -1116,7 +1116,7 @@ bot.action(/^saveTasks-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
             Markup.inlineKeyboard([
                 [Markup.button.url(getText('viewTimer', lang), 'https://1lev1.com/timers')],
                 [Markup.button.callback(getText('backToStart', lang), `timerStart-${userId}`)]
-            ]).resize()
+            ])
         );
     } catch (error) {
         console.error(`Error confirming task save action:`, error);
@@ -1168,7 +1168,7 @@ bot.action(/^editTimerIntervals-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         ]);
 
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
-        ctx.reply(getText('chooseInterval', lang), Markup.inlineKeyboard(buttons).resize());
+        ctx.reply(getText('chooseInterval', lang), Markup.inlineKeyboard(buttons));
     } catch (error) {
         console.error('Error in editTimerIntervals:', error);
         ctx.reply(getText('aiActionFailed', lang));
@@ -1206,7 +1206,7 @@ bot.action(/^editInterval-(\d+)-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
 
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
         const whatToEdit = getText('whatToEdit', lang);
-        ctx.reply(`${intervalText}\n\n${whatToEdit}`, Markup.inlineKeyboard(buttons).resize());
+        ctx.reply(`${intervalText}\n\n${whatToEdit}`, Markup.inlineKeyboard(buttons));
     } catch (error) {
         console.error('Error in editInterval:', error);
         ctx.reply(getText('aiActionFailed', lang));
@@ -1264,7 +1264,7 @@ bot.action(/^editIntervalField-(\d+)-(\d+)-(\d+)-(\d+)-(start|end)$/, async (ctx
             `${currentLabel}: ${currentFormatted}\n\n${getText('editIntervalPrompt', lang)}`,
             Markup.inlineKeyboard([
                 [Markup.button.callback(getText('cancelEdit', lang), `cancelEdit-${userId}`)]
-            ]).resize()
+            ])
         );
     } catch (error) {
         console.error('Error in editIntervalField:', error);
@@ -1305,7 +1305,7 @@ bot.action(/^reportSale-(\d+)$/, async (ctx) => {
                 Markup.button.callback(`${p.name} | ${p.projectName}`, `saleProd-${p.id}-${userId}`)
             ]);
             await ctx.editMessageReplyMarkup(undefined).catch(() => { });
-            ctx.reply(getText('chooseProduct', lang), Markup.inlineKeyboard(buttons).resize());
+            ctx.reply(getText('chooseProduct', lang), Markup.inlineKeyboard(buttons));
         }
     } catch (error) {
         console.error('reportSale error:', error);
@@ -1392,7 +1392,7 @@ bot.action(/^saleHolder-(\d+)$/, async (ctx) => {
     buttons.push([Markup.button.callback(getText('backToStart', lang), `saleBack-${userId}`)]);
 
     await ctx.editMessageReplyMarkup(undefined).catch(() => { });
-    ctx.reply(getText('chooseHolder', lang), Markup.inlineKeyboard(buttons).resize());
+    ctx.reply(getText('chooseHolder', lang), Markup.inlineKeyboard(buttons));
     await ctx.answerCbQuery();
 });
 
@@ -1450,7 +1450,7 @@ bot.action(/^saleFld-(quantity|each|date|note|startDate|finishDate)-(\d+)$/, asy
 
     ctx.reply(prompt, Markup.inlineKeyboard([
         [Markup.button.callback(getText('cancelEdit', lang), `saleCancelFld-${userId}`)]
-    ]).resize());
+    ]));
     await ctx.answerCbQuery();
 });
 
@@ -1618,7 +1618,7 @@ bot.action(/^newTask-(\d+)$/, async (ctx) => {
                 Markup.button.callback(p.name, `taskProj-${p.id}-${userId}`)
             ]);
             buttons.push([Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]);
-            ctx.reply(getText('chooseTaskProject', lang), Markup.inlineKeyboard(buttons).resize());
+            ctx.reply(getText('chooseTaskProject', lang), Markup.inlineKeyboard(buttons));
         }
     } catch (error) {
         console.error('newTask error:', error);
@@ -1653,7 +1653,7 @@ bot.action(/^taskProj-(\d+)-(\d+)$/, async (ctx) => {
         [Markup.button.callback(getText('assignToRoleBtn', lang), `taskAsRole-${userId}`)],
         [Markup.button.callback(getText('assignToNoneBtn', lang), `taskAsNone-${userId}`)],
         [Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]
-    ]).resize());
+    ]));
     await ctx.answerCbQuery();
 });
 
@@ -1677,7 +1677,7 @@ bot.action(/^taskAsPerson-(\d+)$/, async (ctx) => {
             Markup.button.callback(p.username, `taskPerson-${p.id}-${userId}`)
         ]);
         buttons.push([Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]);
-        ctx.reply(getText('chooseTaskPerson', lang), Markup.inlineKeyboard(buttons).resize());
+        ctx.reply(getText('chooseTaskPerson', lang), Markup.inlineKeyboard(buttons));
     }
     await ctx.answerCbQuery();
 });
@@ -1702,7 +1702,7 @@ bot.action(/^taskAsRole-(\d+)$/, async (ctx) => {
             Markup.button.callback(r.roleDescription, `taskRole-${r.id}-${userId}`)
         ]);
         buttons.push([Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]);
-        ctx.reply(getText('chooseTaskRole', lang), Markup.inlineKeyboard(buttons).resize());
+        ctx.reply(getText('chooseTaskRole', lang), Markup.inlineKeyboard(buttons));
     }
     await ctx.answerCbQuery();
 });
@@ -1723,7 +1723,7 @@ bot.action(/^taskAsNone-(\d+)$/, async (ctx) => {
     await ctx.editMessageReplyMarkup(undefined).catch(() => { });
     ctx.reply(getText('taskNamePrompt', lang), Markup.inlineKeyboard([
         [Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]
-    ]).resize());
+    ]));
     await ctx.answerCbQuery();
 });
 
@@ -1757,14 +1757,14 @@ bot.action(/^taskPerson-(\d+)-(\d+)$/, async (ctx) => {
         ctx.reply(getText('noMissionsForMember', lang));
         ctx.reply(getText('taskNamePrompt', lang), Markup.inlineKeyboard([
             [Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]
-        ]).resize());
+        ]));
     } else {
         const buttons = missions.map(m => [
             Markup.button.callback(m.name, `taskMission-${m.id}-${userId}`)
         ]);
         buttons.push([Markup.button.callback(getText('taskMissionNoneBtn', lang), `taskMission-0-${userId}`)]);
         buttons.push([Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]);
-        ctx.reply(getText('chooseTaskMission', lang), Markup.inlineKeyboard(buttons).resize());
+        ctx.reply(getText('chooseTaskMission', lang), Markup.inlineKeyboard(buttons));
     }
     await ctx.answerCbQuery();
 });
@@ -1786,7 +1786,7 @@ bot.action(/^taskMission-(\d+)-(\d+)$/, async (ctx) => {
     await ctx.editMessageReplyMarkup(undefined).catch(() => { });
     ctx.reply(getText('taskNamePrompt', lang), Markup.inlineKeyboard([
         [Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]
-    ]).resize());
+    ]));
     await ctx.answerCbQuery();
 });
 
@@ -1812,7 +1812,7 @@ bot.action(/^taskRole-(\d+)-(\d+)$/, async (ctx) => {
     await ctx.editMessageReplyMarkup(undefined).catch(() => { });
     ctx.reply(getText('taskNamePrompt', lang), Markup.inlineKeyboard([
         [Markup.button.callback(getText('cancelEdit', lang), `taskCancel-${userId}`)]
-    ]).resize());
+    ]));
     await ctx.answerCbQuery();
 });
 
@@ -2173,7 +2173,7 @@ bot.on('text', async (ctx) => {
                                 `startTimer-${item.id}-${userInfo.uid}`
                             )
                         ]);
-                        ctx.reply(getText('chooseStart', lang), Markup.inlineKeyboard(buttons).resize());
+                        ctx.reply(getText('chooseStart', lang), Markup.inlineKeyboard(buttons));
                     } else {
                         // אם אין משימות רלוונטיות, הצג את כל המשימות
                         const startableMissions = await getUserMissions(userInfo.uid, fetch, true);
@@ -2184,7 +2184,7 @@ bot.on('text', async (ctx) => {
                                     `startTimer-${item.id}-${userInfo.uid}`
                                 )
                             ]);
-                            ctx.reply(getText('askWhichTaskToStart', lang), Markup.inlineKeyboard(buttons).resize());
+                            ctx.reply(getText('askWhichTaskToStart', lang), Markup.inlineKeyboard(buttons));
                         } else {
                             ctx.reply(getText('noTasksToStart', lang));
                         }
@@ -2212,7 +2212,7 @@ bot.on('text', async (ctx) => {
                                 [Markup.button.callback(getText('editIntervalsBtn', lang), `editTimerIntervals-${missionId}-${userInfo.uid}-${activeTimerData.id}`)],
                                 [Markup.button.callback(getText('updateTasksBtn', lang), `updateTasks-${missionId}-${userInfo.uid}-${activeTimerData.id}`)],
                                 [Markup.button.callback(getText('saveTimerBtn', lang), `saveTimer-${missionId}-${userInfo.uid}-${activeTimerData.id}`)]
-                            ]).resize());
+                            ]));
                         } else { throw new Error("Stop failed via AI"); }
                     } catch (error) {
                         console.error(`AI Error stopping timer:`, error);
@@ -2237,7 +2237,7 @@ bot.on('text', async (ctx) => {
                                 `startTimer-${item.id}-${userInfo.uid}`
                             )
                         ]);
-                        ctx.reply(getText('chooseStart', lang), Markup.inlineKeyboard(buttons).resize());
+                        ctx.reply(getText('chooseStart', lang), Markup.inlineKeyboard(buttons));
                     } else {
                         // אם אין משימות רלוונטיות, הצג את כל המשימות
                         const buttons = startableMissions.map(item => [
@@ -2246,7 +2246,7 @@ bot.on('text', async (ctx) => {
                                 `startTimer-${item.id}-${userInfo.uid}`
                             )
                         ]);
-                        ctx.reply(getText('askWhichTaskToStart', lang), Markup.inlineKeyboard(buttons).resize());
+                        ctx.reply(getText('askWhichTaskToStart', lang), Markup.inlineKeyboard(buttons));
                     }
                 } else {
                     ctx.reply(getText('noTasksToStart', lang));
@@ -2257,7 +2257,7 @@ bot.on('text', async (ctx) => {
                 const stoppableMissions = await getUserMissions(userInfo.uid, fetch, false, true);
                 if (stoppableMissions.length > 0) {
                     const buttons = stoppableMissions.map(item => [Markup.button.callback(`${item.name} ⏲️ ${item.projectName}`, `stopTimer-${item.id}-${userInfo.uid}`)]);
-                    ctx.reply(getText('askWhichTaskToStop', lang), Markup.inlineKeyboard(buttons).resize());
+                    ctx.reply(getText('askWhichTaskToStop', lang), Markup.inlineKeyboard(buttons));
                 } else { ctx.reply(getText('noTasksToStop', lang)); }
                 break;
 
@@ -2275,7 +2275,7 @@ bot.on('text', async (ctx) => {
                         [Markup.button.callback(getText('startTimerBtn', lang), `timerStart-${userInfo.uid}`)],
                         [Markup.button.callback(getText('stopTimerBtn', lang), `timerStop-${userInfo.uid}`)],
                         [Markup.button.callback(getText('meetAvailBtn', lang), `meetAvail-${userInfo.uid}`)]
-                    ]).resize()
+                    ])
                 );
                 break;
 
@@ -2298,7 +2298,7 @@ bot.on('text', async (ctx) => {
                 [Markup.button.url(getText('register', lang), 'https://1lev1.com')],
                 [Markup.button.url(getText('login', lang), 'https://1lev1.com/login')],
                 [Markup.button.callback(getText('askAboutPlatform', lang), 'ask_about_platform')]
-            ]).resize()
+            ])
         );
     }
 });

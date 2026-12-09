@@ -75,6 +75,14 @@ describe('whenLabel', () => {
     const w = whenLabel(item('shiftLog', '2026-10-08T08:48:00Z'), { now: NOW, locale: 'he', t })!;
     expect(w.text).toBe('לפני 12 דק׳');
   });
+
+  it('says how long an old item has been waiting, and nothing for a recent one', () => {
+    // A join request from July 2025 still open in October 2026 (finding 5).
+    const old = whenLabel(item('askedcoin', '2025-07-30T10:00:00Z'), { now: NOW, locale: 'he', t })!;
+    expect(old.stale).toBe('ממתין כבר 14 חודשים');
+    const recent = whenLabel(item('askedcoin', '2026-09-01T10:00:00Z'), { now: NOW, locale: 'he', t })!;
+    expect(recent.stale).toBeNull();
+  });
 });
 
 describe('lev.when translations', () => {
@@ -89,6 +97,7 @@ describe('lev.when translations', () => {
       }
       expect(json.when?.at?.weekday).toMatch(/\{\{time\}\}/);
       expect(json.when?.at?.date).toMatch(/\{\{time\}\}/);
+      expect(json.when?.stale, `${locale} when.stale`).toMatch(/\{\{count\}\}/);
     });
   }
 });

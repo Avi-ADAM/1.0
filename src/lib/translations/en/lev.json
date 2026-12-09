@@ -1083,6 +1083,7 @@
       "weekday": "on {{time}}",
       "date": "on {{time}}"
     },
+    "stale": "Waiting {{count}} months",
     "askedcoin": "Sent {{time}}",
     "askedm": "Sent {{time}}",
     "pends": "Proposed {{time}}",

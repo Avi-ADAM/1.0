@@ -6,6 +6,10 @@ import { signEventInSw, flushPending } from '$lib/crypto/swSign';
 import { cosignInSw } from '$lib/crypto/swCosign';
 import { createReadCacheHandler, requestKind } from '$lib/offline/swReadCache';
 
+// The worker's global scope. Typed loosely on purpose: a `lib="webworker"` reference here
+// would leak into the whole program and clash with the DOM lib every page uses.
+const sw = /** @type {any} */ (self);
+
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
@@ -24,14 +28,14 @@ const readCache = createReadCacheHandler({
   caches,
   fetch: (req) => fetch(req),
   post: (clientId, message) => {
-    self.clients
+    sw.clients
       .get(clientId)
       .then((c) => c && c.postMessage(message))
       .catch(() => {});
   }
 });
 
-self.addEventListener('install', (event) => {
+sw.addEventListener('install', (event) => {
   // Create a new cache and add all files to it
   async function addFilesToCache() {
     const cache = await caches.open(CACHE);
@@ -41,7 +45,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(addFilesToCache());
 });
 
-self.addEventListener('activate', (event) => {
+sw.addEventListener('activate', (event) => {
   // Remove previous cached data from disk
   async function deleteOldCaches() {
     for (const key of await caches.keys()) {
@@ -57,13 +61,13 @@ self.addEventListener('activate', (event) => {
 // notification opens the right host in dev, preview and production.
 const siteUrl = (u) => {
   try {
-    return new URL(u || '/lev', self.location.origin).href;
+    return new URL(u || '/lev', sw.location.origin).href;
   } catch {
-    return new URL('/lev', self.location.origin).href;
+    return new URL('/lev', sw.location.origin).href;
   }
 };
 
-self.addEventListener('push', ev => {
+sw.addEventListener('push', ev => {
   const data = ev.data.json();
   const message = data.message || {};
   const url = siteUrl(message.url);
@@ -79,7 +83,7 @@ self.addEventListener('push', ev => {
     ? cosignInSw(message.cosign).catch((e) => ({ ok: false, reason: 'threw:' + (e && e.message) }))
     : Promise.resolve(null);
   ev.waitUntil(cosigned.then((res) =>
-    self.registration.showNotification(message.title, {
+    sw.registration.showNotification(message.title, {
       body: res && res.ok && message.bodySigned ? message.bodySigned : message.body,
       icon:
         message.pic ??
@@ -96,21 +100,21 @@ self.addEventListener('push', ev => {
   ));
 });
 
-self.addEventListener('notificationclick', function (event) {
+sw.addEventListener('notificationclick', function (event) {
   const data = event.notification.data || {};
   const url = (event.action && data.urls && data.urls[event.action]) || data.url || siteUrl('/lev');
 
   event.notification.close();
 
   event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
+    sw.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (clientList) {
       // A tab already on that page: bring it forward.
       const same = clientList.find((c) => c.url === url && 'focus' in c);
       if (same) return same.focus();
       // Otherwise a new one — never by navigating a tab the member is using
       // (a draft there would be lost). This is the global `clients`: a
       // WindowClient has no openWindow, so a tap used to open nothing.
-      return clients.openWindow(url);
+      return sw.clients.openWindow(url);
     })
   );
 });
@@ -119,7 +123,7 @@ self.addEventListener('notificationclick', function (event) {
 // non-extractable private key kept in the freemates-crypto IDB. UI tabs pass
 // MessageChannel ports so the reply is delivered back to the originator.
 // The read cache: who is signed in on this device, and "forget everything".
-self.addEventListener('message', (ev) => {
+sw.addEventListener('message', (ev) => {
   const data = ev.data;
   if (!data || (data.type !== 'readcache.owner' && data.type !== 'readcache.clear')) return;
   const port = ev.ports && ev.ports[0];
@@ -137,7 +141,7 @@ self.addEventListener('message', (ev) => {
   );
 });
 
-self.addEventListener('message', (ev) => {
+sw.addEventListener('message', (ev) => {
   const data = ev.data;
   if (!data || data.type !== 'consent.sign') return;
   const port = ev.ports && ev.ports[0];
@@ -145,8 +149,8 @@ self.addEventListener('message', (ev) => {
     try {
       const res = await signEventInSw(data.payload);
       if (port) port.postMessage(res);
-      if (res.ok && self.registration && self.registration.sync) {
-        try { await self.registration.sync.register('consent-sync'); } catch (e) { void e; }
+      if (res.ok && sw.registration && sw.registration.sync) {
+        try { await sw.registration.sync.register('consent-sync'); } catch (e) { void e; }
       }
     } catch (e) {
       if (port) port.postMessage({ ok: false, reason: 'sw_threw: ' + (e && e.message) });
@@ -154,7 +158,7 @@ self.addEventListener('message', (ev) => {
   })());
 });
 
-self.addEventListener('sync', (ev) => {
+sw.addEventListener('sync', (ev) => {
   if (ev.tag === 'consent-sync') ev.waitUntil(flushPending());
 });
 
@@ -177,7 +181,7 @@ function offlinePage() {
   });
 }
 
-self.addEventListener('fetch', (event) => {
+sw.addEventListener('fetch', (event) => {
   const request = event.request;
   // ignore POST requests etc
   if (request.method !== 'GET') return;
@@ -186,7 +190,7 @@ self.addEventListener('fetch', (event) => {
   // Another origin (Strapi, Cloudinary, the socket server…) or a non-http
   // scheme (chrome-extension:) is the browser's to fetch: Cache.put rejects a
   // non-http request, and we have nothing to fall back to for it anyway.
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== sw.location.origin) return;
 
   // `respondWith` must always get a Response. `cache.match` resolves to
   // `undefined` on a miss, and handing that over is "Failed to convert value to

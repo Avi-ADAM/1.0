@@ -33,6 +33,9 @@ onMount(()=>{
    * @property {boolean} [hover]
    * @property {boolean} [scrolli]
    * @property {() => void} [onSubmit] - Callback for when the component submits.
+   * @property {any} [scrollProgress]
+   * @property {any} [logoShiftX]
+   * @property {any} [size]
    */
 
   /** @type {Props} */

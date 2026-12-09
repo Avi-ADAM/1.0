@@ -109,7 +109,7 @@
       siteShare={buble.siteShare}
       onUser={user}
       {low}
-      cards="true"
+      cards={true}
       coinlapach={buble.coinlapach}
       myid={buble.myid}
       pendId={buble.pendId}
@@ -227,7 +227,7 @@
       onCoinLapach={delo}
       onUser={user}
       {low}
-      cards="true"
+      cards={true}
       send={buble.send}
       recive={buble.recive}
       coinlapach={buble.coinlapach}
@@ -255,7 +255,7 @@
 {:else if buble.ani === 'mtaha' && milon.betaha == true}
   <MissionInProgress
       onProj={proj}
-      cards="true"
+      cards={true}
       onUser={user}
       onHover={hover}
       {low}
@@ -293,7 +293,7 @@
       onHover={hover}
       onProj={proj}
       onUser={user}
-      cards="true"
+      cards={true}
       isVisible={isVisible}
       {low}
       coinlapach={buble.coinlapach}
@@ -388,12 +388,12 @@
       acts={buble.acts}
       users={buble.users}
       sqadualed={buble.sqadualed}
-      cards="true"
+      cards={true}
     />
 {:else if buble.ani === 'wegets' && milon.pmaap == true}
   <Weget
       onAcsept={delo}
-      cards="true"
+      cards={true}
       onDecline={delo}
       onHover={hover}
       onProj={proj}
@@ -461,7 +461,7 @@
       onHover={hover}
       onProj={proj}
       onUser={user}
-      cards="true"
+      cards={true}
       {low}
       timegramaId={buble.timegramaId}
       timegramaDate={buble.timegramaDate}
@@ -529,7 +529,7 @@
       onProj={proj}
       onUser={user}
       onDecline={delo}
-      cards="true"
+      cards={true}
       isVisible={isVisible}
       iskvua={buble.iskvua}
       email={buble.email}
@@ -591,7 +591,7 @@
       onDecline={delo}
       onHover={hover}
       onProj={proj}
-      cards="true"
+      cards={true}
       onUser={user}
       onChat={chat}
       isVisible={isVisible}
@@ -696,12 +696,12 @@
       isMonthly={buble.iskvua != null
         ? buble.iskvua === true
         : !(buble.ratsonId || buble.source === 'concierge')}
-      cards="true"
+      cards={true}
     />
 {:else if buble.ani === 'huca' && milon.pmashs == true}
   <Mashsug
       onLess={delo}
-      cards="true"
+      cards={true}
       onHover={hover}
       onProj={proj}
       onUser={user}
@@ -792,7 +792,7 @@
       onDecline={delo}
       onHover={hover}
       onProj={proj}
-      cards="true"
+      cards={true}
       onChat={chat}
       timegramaDate={buble.timegramaDate}
       timegramaId={buble.timegramaId}

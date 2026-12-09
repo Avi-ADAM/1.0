@@ -5,6 +5,7 @@ import {
   setConciergeIntent
 } from '$lib/concierge/regIntent.js';
 import { signupReturnTarget } from '$lib/auth/redirectTarget.js';
+import { signupFromOf } from '$lib/auth/signupFrom.js';
 import { EVENT_SIGNUP_COOKIE } from '$lib/server/events/signupCookie.js';
 
 /**
@@ -93,5 +94,26 @@ export async function load({ url, cookies, fetch }) {
     setConciergeIntent(cookies, url);
     concierge = true;
   }
-  return { concierge, agent };
+
+  // Why they came (PLAN_CONVERSION_FUNNEL C2.1–C2.2): a track page's "start"
+  // link and a public page's "sign up" both carry `?from=`. It picks the line
+  // the agreement opens with, and — through the same `reg_next` cookie as
+  // `?next=` — where the email confirmation lands: the onboarding branch of
+  // that track, or the page itself. An explicit `next` and a customer's order
+  // (concierge) both outrank it.
+  let track = null;
+  if (!next && !concierge && !agent) {
+    const from = signupFromOf(url.searchParams.get('from'));
+    if (from) {
+      track = from.track;
+      cookies.set(REG_NEXT_COOKIE, from.landing, {
+        path: '/',
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: url.protocol === 'https:',
+        maxAge: 60 * 60 * 24
+      });
+    }
+  }
+  return { concierge, agent, track };
 }

@@ -8,6 +8,11 @@
   /**
    * @typedef {Object} Props
    * @property {() => void} [onSubmit] - Callback for when the component submits.
+   * @property {any} [en]
+   * @property {any} [fallback]
+   * @property {any} [error]
+   * @property {any} [children]
+   * @property {any} [onClick]
    */
 
   /** @type {Props} */

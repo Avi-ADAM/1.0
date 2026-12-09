@@ -1083,6 +1083,7 @@
       "weekday": "ב{{time}}",
       "date": "ב־{{time}}"
     },
+    "stale": "ממתין כבר {{count}} חודשים",
     "askedcoin": "נשלחה {{time}}",
     "askedm": "נשלחה {{time}}",
     "pends": "הוצעה {{time}}",

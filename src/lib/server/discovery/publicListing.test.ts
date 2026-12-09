@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { groupIdentical, isJunkText, isPastEnd, openingKey } from './publicListing';
+import { byRecentActivity, groupIdentical, isJunkText, isPastEnd, openingKey } from './publicListing';
 import { excerptOf } from './normalizeCards';
 
 describe('isJunkText', () => {
@@ -64,5 +64,17 @@ describe('groupIdentical / openingKey', () => {
   it('keeps openings whose descriptions differ apart', () => {
     const out = groupIdentical([card('1', '7', 'Sand', 'two days'), card('2', '7', 'Sand', 'one day')], key);
     expect(out).toHaveLength(2);
+  });
+});
+
+describe('byRecentActivity', () => {
+  it('puts the most recently active first, the founding date only as a fallback', () => {
+    const rows = [
+      { id: 'old-busy', createdAt: '2024-01-01T00:00:00Z', lastActiveAt: '2026-12-01T00:00:00Z' },
+      { id: 'new-quiet', createdAt: '2026-06-01T00:00:00Z', lastActiveAt: '2026-06-01T00:00:00Z' },
+      { id: 'only-created', createdAt: '2026-09-01T00:00:00Z' },
+      { id: 'undated' }
+    ];
+    expect([...rows].sort(byRecentActivity).map((r) => r.id)).toEqual(['old-busy', 'only-created', 'new-quiet', 'undated']);
   });
 });

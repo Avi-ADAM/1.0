@@ -9,9 +9,11 @@
   import DiscoveryNav from '$lib/components/discovery/DiscoveryNav.svelte';
   import Tile from '$lib/celim/tile.svelte';
   import Share from '$lib/components/share/ShareLink.svelte';
+  import SharePrompt from '$lib/components/share/SharePrompt.svelte';
+  import { registerHref } from '$lib/nav/registerHref.js';
   import { page } from '$app/state';
   import { lang } from '$lib/stores/lang.js';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { goto } from '$app/navigation';
   import { executeAction } from '$lib/client/actionClient';
@@ -203,16 +205,11 @@
   function hover(a) {}
   console.log(data);
 
+  // Straight to the agreement, carrying this mission: after the email
+  // confirmation the new member lands back here to apply (C2.2, C4.2), not on
+  // the home page they would have to find this mission from again.
   function reg() {
-    if ($lang == 'he') {
-      goto('/');
-    } else if ($lang == 'en') {
-      goto('/en');
-    } else if ($lang == 'ar') {
-      goto('/ar');
-    } else {
-      goto('/');
-    }
+    goto(registerHref($locale, `/availableMission/${data.mId}`));
   }
   function login() {
     goto(`/login?from=availableMission/${data.mId}`);
@@ -224,11 +221,60 @@
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { plainForTranslation } from '$lib/translation/richText.js';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
+  import { askedLang, canonicalFor, ogImageFor, oneLine } from '$lib/seo/shareMeta.js';
 
-  let title = 'This is Svead a Svelte Head Component';
-  let image = `https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png`;
-  let description = data.alld?.attributes?.descrip || $t('pages.availMission.om');
-  let url = page.url.toString();
+  let title ='This is Svead a Svelte Head Component';
+  // The mission's own share card (/api/og/mission/<id>.png, C5.1) — name,
+  // hours and worth — instead of the 2021 logo every page used to share. The
+  // version token changes with the terms, so a chat app's cached preview of
+  // "20 hours" does not outlive a counter-offer that made it 30.
+  let image = $derived(
+    ogImageFor(
+      'mission',
+      data.mId,
+      askedLang(page.url),
+      [data.alld?.attributes?.noofhours, data.alld?.attributes?.perhour, String(data.alld?.attributes?.name ?? '').length].join('-')
+    )
+  );
+  // The description is tiptap HTML; a share card and a search snippet take one
+  // plain line (PLAN_CONVERSION_FUNNEL C5.3 — it used to ship `&lt;p>`). The
+  // address is the public canonical one, never `page.url`, which would put
+  // localhost or a preview host into somebody's WhatsApp.
+  let description = $derived.by(() => {
+    const line = oneLine(data.alld?.attributes?.descrip);
+    return line && !/^(undefined|null)$/i.test(line) ? line : $t('pages.availMission.om');
+  });
+  let url = $derived(canonicalFor(page.url.pathname, askedLang(page.url)));
+
+  // C5.4 — a mission travels by WhatsApp, and the generic share menu sent only
+  // the title and a link. This message is already written: what the mission
+  // is, where, how many hours and what they are worth as a share, and that an
+  // offer binds nobody until it is signed. The link is in the sharer's own
+  // language, the one the message is written in.
+  let shareUrl = $derived(canonicalFor(`/availableMission/${data.mId}`, $locale));
+  let shareMessage = $derived.by(() => {
+    const at = data.alld?.attributes;
+    if (!at?.name) return '';
+    const hours = Number(at.noofhours) || 0;
+    const worth = hours * (Number(at.perhour) || 0);
+    const cur = at.project?.data ? rikmaCurrency(at.project.data) : at.ratson?.data?.attributes?.entryCurrency;
+    let value = '';
+    if (worth > 0) {
+      try {
+        value = new Intl.NumberFormat($locale || 'he', { style: 'currency', currency: cur || 'ILS', maximumFractionDigits: 0 }).format(worth);
+      } catch {
+        value = new Intl.NumberFormat($locale || 'he', { maximumFractionDigits: 0 }).format(worth);
+      }
+    }
+    const terms =
+      (hours > 0 ? $t('pages.availMission.shareHours', { count: hours }) : '') +
+      (value ? $t('pages.availMission.shareWorth', { value }) : '');
+    const rikma = at.project?.data?.attributes?.projectName;
+    return rikma
+      ? $t('pages.availMission.shareMsg', { name: at.name, rikma, terms, url: shareUrl })
+      : $t('pages.availMission.shareMsgPlain', { name: at.name, terms, url: shareUrl });
+  });
+  let sharePromptHidden = $state(false);
 
   // Source identity: rikma (project) / demand pool (maagad) / wish (concierge).
   let maagadInfo = $derived(data.alld?.maagadInfo ?? null);
@@ -927,6 +973,17 @@
                       >
                     </div>
                   </div>
+                </div>
+              {/if}
+              {#if shareMessage && !sharePromptHidden}
+                <div class="mx-auto mt-8 w-full max-w-md">
+                  <SharePrompt
+                    url={shareUrl}
+                    message={shareMessage}
+                    title={$t('pages.availMission.shareTitle')}
+                    body={$t('pages.availMission.shareBody')}
+                    onDismiss={() => (sharePromptHidden = true)}
+                  />
                 </div>
               {/if}
             </div>

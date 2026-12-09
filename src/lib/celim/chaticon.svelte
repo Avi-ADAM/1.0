@@ -3,6 +3,7 @@
    * @typedef {Object} Props
    * @property {number} [width]
    * @property {number} [height]
+   * @property {any} [className]
    */
 
   /** @type {Props} */

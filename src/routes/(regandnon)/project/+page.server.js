@@ -1,6 +1,7 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { normalizeProjectCard } from '$lib/server/discovery/normalizeCards.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
+import { byRecentActivity } from '$lib/server/discovery/publicListing.js';
 import { translateSurface, projectCardGroups } from '$lib/server/translation/surfaces.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
@@ -15,7 +16,8 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
     const res = await sendToSer({}, '281discoverProjects', 0, 0, !isReg, fetch);
     projects = (res?.data?.projects?.data ?? [])
       .map(normalizeProjectCard)
-      .filter((p) => p !== null && !isHiddenProject(p.id));
+      .filter((p) => p !== null && !isHiddenProject(p.id))
+      .sort(byRecentActivity);
   } catch (error) {
     console.error('Error loading projects directory:', error);
   }

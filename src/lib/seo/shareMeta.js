@@ -33,7 +33,7 @@ export function canonicalFor(pathname, lang) {
  * cache a preview by image URL, so a pool that went from 7 to 10 signatures
  * must become a *new* URL or every old share keeps showing 7.
  *
- * @param {'maagad'|'wish'} kind
+ * @param {'maagad'|'wish'|'mission'} kind
  * @param {string|number} id
  * @param {string} lang
  * @param {string|number} [version]

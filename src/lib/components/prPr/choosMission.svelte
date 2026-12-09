@@ -22,6 +22,12 @@
  * @property {any} alit
  * @property {() => void} [onClose] - Callback when the component should close.
  * @property {{name?:string, descrip?:string, nhours?:number, valph?:number, skills?:string[], roles?:string[], workways?:string[], vocab?:{skills?:{id:string,name:string}[], roles?:{id:string,name:string}[], workways?:{id:string,name:string}[]}}|null} [prefillSpec]
+ * @property {any} [mission1]
+ * @property {any} [children]
+ * @property {any} [selected]
+ * @property {any} [processContext]
+ * @property {any} [name]
+ * @property {any} [initialDescrip]
  *   Full AI prefill forwarded to mission.svelte's `initialSpec`. Supersedes
  *   `initialDescrip` (kept for backward compatibility) so suggestions richer
  *   than a description — skills, roles, hours — survive into the form.

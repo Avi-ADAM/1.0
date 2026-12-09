@@ -170,7 +170,7 @@ console.log(sml)
 	to { transform: scale(1.4); }
 }
       </style>
- <svg class:fv={sml === true} class:midCom={sml === false} class:sh={low === true}  version="1.1" viewBox="-148.21 -131.51 641.46 671.02" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <svg class:fv={sml === true} class:midCom={sml === false} class:sh={low === true}  version="1.1" viewBox="-148.21 -131.51 641.46 671.02" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <defs>
     <!-- The palette, in one place because it is spread over ~1500 gradient
          stops below. It is one violet family with gold as the only warm
@@ -180,7 +180,7 @@ console.log(sml)
          e #e879f9, d #a78bfa, q #4c1d95, b #3b0047, j #7c3aed, x #8b5cf6,
          f #6d28d9, a #7c3aed, g #c77dff. c and y stay gold (#levlevr) on
          purpose: the pair is violet AND gold, not violet alone. -->
-    <linearGradient id="levlevah" bx:pinned="true">
+    <linearGradient id="levlevah">
     <stop stop-color="#2c1145" offset="0"/>
     <stop stop-color="#fecf00" offset=".337"/>
     <stop stop-color="#fd5" offset=".521"/>
@@ -188,12 +188,12 @@ console.log(sml)
     <stop stop-color="#ffc400" offset=".878"/>
     <stop stop-color="#a67e22" offset="1"/>
     </linearGradient>
-    <linearGradient id="levleva" bx:pinned="true">
+    <linearGradient id="levleva">
     <stop stop-color="#ffd828" offset=".214"/>
     <stop stop-color="#8b2fd6" offset=".888"/>
     </linearGradient>
 
-    <style bx:fonts="Shizuru" bx:pinned="true">@import url(https://fonts.googleapis.com/css2?family=Shizuru%3Aital%2Cwght%400%2C400&display=swap);</style>
+    <style>@import url(https://fonts.googleapis.com/css2?family=Shizuru%3Aital%2Cwght%400%2C400&display=swap);</style>
     <linearGradient id="levlevig" x1="1662.1" x2="1662.1" y1="528.96" y2="564.08" gradientUnits="userSpaceOnUse" xlink:href="#levleva"/>
     <linearGradient id="levlevif" x1="1644" x2="1644" y1="462.58" y2="564.08" gradientUnits="userSpaceOnUse" xlink:href="#levleva"/>
     <linearGradient id="levlevie" x1="1644.3" x2="1644.3" y1="435.08" y2="487.08" gradientUnits="userSpaceOnUse" xlink:href="#levleva"/>
@@ -1439,7 +1439,7 @@ console.log(sml)
     <stop stop-color="#fff" offset="0"/>
     <stop stop-color="#3b0047" offset="1"/>
     </linearGradient>
-    <linearGradient id="levlevr" bx:pinned="true">
+    <linearGradient id="levlevr">
     <stop stop-color="#bd8328" offset="0"/>
     <stop stop-color="#fbec9b" offset=".1328"/>
     <stop stop-color="#f6e9a0" offset=".2148"/>
@@ -1449,18 +1449,18 @@ console.log(sml)
     <stop stop-color="#f9fe92" offset=".9022"/>
     <stop stop-color="#bd8524" offset="1"/>
     </linearGradient>
-    <linearGradient id="levlevl" bx:pinned="true">
+    <linearGradient id="levlevl">
     <stop stop-color="#d8b4fe" offset="0"/>
     <stop stop-color="#f9fe92" offset=".789"/>
     <stop stop-color="#ffeffc" offset="1"/>
     <stop stop-color="#bd8524" offset="1"/>
     </linearGradient>
-    <linearGradient id="levlevn" bx:pinned="true">
+    <linearGradient id="levlevn">
     <stop stop-color="#fff5fe" offset=".036"/>
     <stop stop-color="#8b5cf6" offset=".88"/>
     <stop stop-color="#8b5cf6" offset="1"/>
     </linearGradient>
-    <linearGradient id="levlevm" bx:pinned="true">
+    <linearGradient id="levlevm">
     <stop stop-color="#fff" offset=".235"/>
     <stop stop-color="#c9cdff" offset=".577"/>
     <stop stop-color="#c9cdff" offset=".893"/>
@@ -1547,7 +1547,7 @@ console.log(sml)
     <stop stop-color="#fff" offset="0"/>
     <stop stop-color="#bd8524" offset="1"/>
     </linearGradient>
-    <style bx:fonts="Londrina Sketch" bx:pinned="true">/*$$__STYLE_CONTENT__$$*/</style>
+    <style>/*$$__STYLE_CONTENT__$$*/</style>
     <linearGradient id="levlevaw" x1="-/*$$__STYLE_CONTENT__$$*/.googleapis.com/css2?family=Londrina+Sketch%3Aital%2Cwght%400%2C400&display=swap);33.774" y2="45.358" gradientUnits="userSpaceOnUse" xlink:href="#levlevah"/>
     <radialGradient id="levlevfb" cx="-14.698" cy="39.566" r="10" gradientUnits="userSpaceOnUse">
     <stop stop-color="#e9d5ff" offset="0"/>
@@ -1589,7 +1589,7 @@ console.log(sml)
     <stop stop-color="#e40ce5" offset=".567"/>
     <stop stop-color="rgba(255, 0, 247, 0.4)" offset=".929"/>
     </linearGradient>
-    <linearGradient id="levlevq" bx:pinned="true">
+    <linearGradient id="levlevq">
     <stop stop-color="#c4b5fd" offset="0"/>
     <stop stop-color="#a855f7" offset=".775"/>
     <stop stop-color="#6d28d9" offset="1"/>
@@ -1608,7 +1608,7 @@ console.log(sml)
     <linearGradient id="levlevaqc" x1="252.17" x2="252.17" y1="614.39" y2="621.91" gradientUnits="userSpaceOnUse" xlink:href="#levlevq"/>
     <linearGradient id="levlevaqb" x1="258.66" x2="258.66" y1="614.76" y2="622" gradientUnits="userSpaceOnUse" xlink:href="#levlevq"/>
     <linearGradient id="levlevaqa" x1="259.5" x2="259.5" y1="613.23" y2="622" gradientUnits="userSpaceOnUse" xlink:href="#levlevq"/>
-    <linearGradient id="levlevp" bx:pinned="true">
+    <linearGradient id="levlevp">
     <stop stop-color="#fff" offset="0"/>
     <stop stop-color="#b39ddb" offset=".5"/>
     <stop stop-color="#c77dff" offset="1"/>
@@ -1627,7 +1627,7 @@ console.log(sml)
     <linearGradient id="levlevapo" x1="252.17" x2="252.17" y1="614.39" y2="621.91" gradientUnits="userSpaceOnUse" xlink:href="#levlevp"/>
     <linearGradient id="levlevapn" x1="258.66" x2="258.66" y1="614.76" y2="622" gradientUnits="userSpaceOnUse" xlink:href="#levlevp"/>
     <linearGradient id="levlevapm" x1="259.5" x2="259.5" y1="613.23" y2="622" gradientUnits="userSpaceOnUse" xlink:href="#levlevp"/>
-    <linearGradient id="levlevo" bx:pinned="true">
+    <linearGradient id="levlevo">
     <stop stop-color="#fff" offset="0"/>
     <stop stop-color="#7c3aed" offset=".569"/>
     <stop stop-color="#d8b4fe" offset=".84"/>
@@ -2583,9 +2583,9 @@ console.log(sml)
 {#if mashs > 0}
 <g onmouseenter={() => onHover?.({ id: "j" })} onmouseleave={() => onHover?.({ id: "j" })} onkeypress={() => onDisp?.({ id: pmashs })} onclick={() => onDisp?.({ id: pmashs })} name="number " class="btn am" transform="{jj}">
       {#if sml == true}
-      <text x="122.391" y="677.71" fill="url(#levlevdd)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">jhih</text>
+      <text x="122.391" y="677.71" fill="url(#levlevdd)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">jhih</text>
       {/if}
-    <g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+    <g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
     <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="#dfbbbb" opacity=".89224" stroke="url(#levlevs)"/>
     <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevey)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
     <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevez)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -2601,12 +2601,12 @@ console.log(sml)
     <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevbt)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
     <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevbv)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
     </g>
-  <text transform="matrix(1.4297 -.001037 -.12436 .70816 47.887 117.55)" x="122.391" y="477.71" fill="url(#levlevdd)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{mashs}</text>
+  <text transform="matrix(1.4297 -.001037 -.12436 .70816 47.887 117.55)" x="122.391" y="477.71" fill="url(#levlevdd)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{mashs}</text>
 </g>
 {/if}
 {#if maap > 0}
   <g onmouseenter={() => onHover?.({ id: "q" })} onmouseleave={() => onHover?.({ id: "q" })} onclick={() => onDisp?.({ id: pmaap })} name="number " class="btn aw" transform="{qq}">
-    <g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+    <g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
     <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevbl)" opacity=".89224" stroke="url(#levlevs)"/>
     <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevbm)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
     <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevbn)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -2623,14 +2623,14 @@ console.log(sml)
     <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levleveq)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
     </g>
      {#if sml == true}
-      <text x="222.391" y="507.71" fill="url(#levlevdd)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{$t('common.proposals')}</text>
+      <text x="222.391" y="507.71" fill="url(#levlevdd)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{$t('common.proposals')}</text>
       {/if}
-    <text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevag)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{maap}</text>
+    <text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevag)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{maap}</text>
 </g>
 {/if}
 {#if sug > 0}
        <g onmouseenter={() => onHover?.({ id: "a" })} onmouseleave={() => onHover?.({ id: "a" })} onclick={() => onDisp?.({ id: sugg })} name="number " class="btn a" transform="{aa2}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevapd)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevapc)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevaox)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -2646,12 +2646,12 @@ console.log(sml)
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevaoz)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevaoy)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{sug}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{sug}</text>
 </g>
 {/if}
 {#if pen > 0}
 <g  onmouseenter={() => onHover?.({ id: "b" })} onmouseleave={() => onHover?.({ id: "b" })} onclick={() => onDisp?.({ id: pend })}  class="btn"  name="number o"  transform="{bb}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="#fff" opacity=".89224" stroke="url(#levlevcn)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevfc)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevcm)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevfd)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevcg)" stroke-width=".16015px"/>
@@ -2667,12 +2667,12 @@ console.log(sml)
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevbf)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevcj)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevbh)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevci)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 48.562 116.2)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="url(#levlevch)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{pen}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 48.562 116.2)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="url(#levlevch)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{pen}</text>
 </g>
 {/if}
 {#if ask > 0}
 <g onmouseenter={() => onHover?.({ id: "c" })} onmouseleave={() => onHover?.({ id: "c" })} onclick={() => onDisp?.({ id: asks })}  class="btn"  name="number of " transform="{cc}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevdf)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevdg)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevdh)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -2688,7 +2688,7 @@ console.log(sml)
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevdr)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevds)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{ask}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{ask}</text>
 </g>
 {/if}
 
@@ -3222,7 +3222,7 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 {#if des > 0}
 
 <g onmouseenter={() => onHover?.({ id: "d" })} onmouseleave={() => onHover?.({ id: "d" })} onclick={() => onDisp?.({ id: desi })} class="btn"  name="number of o" transform="{dd}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevej)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevek)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevel)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -3238,13 +3238,13 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevew)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevex)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevag)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{des}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevag)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{des}</text>
 </g>
 {/if}
 {#if beta > 0}
 
 <g onmouseenter={() => onHover?.({ id: "e" })} onmouseleave={() => onHover?.({ id: "e" })} onclick={() => onDisp?.({ id: betaha })}  class="btn"  name="number of m" transform="{ee}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevdt)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevdu)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevdx)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -3260,7 +3260,7 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levleveh)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevei)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevag)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{beta}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevag)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{beta}</text>
 </g>
 {/if}
 
@@ -3276,7 +3276,7 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 {#if pmash > 0}
 
 <g onmouseenter={() => onHover?.({ id: "y" })} onmouseleave={() => onHover?.({ id: "y" })} onclick={() => onDisp?.({ id: ppmash })} name="number " class="btn ap" transform="{yy}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevav)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevau)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevap)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -3292,13 +3292,13 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevar)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevaq)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{pmash}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{pmash}</text>
 </g>
 {/if}
 {#if askma > 0}
 
  <g onmouseenter={() => onHover?.({ id: "x" })} onmouseleave={() => onHover?.({ id: "x" })} onclick={() => onDisp?.({ id: askmap })} name="number " class="btn amp" transform="{xx}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevdc)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevdb)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevcw)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -3314,13 +3314,13 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevcy)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevcx)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevbw)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{askma}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="url(#levlevbw)" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{askma}</text>
 </g>
 {/if}
 {#if wel > 0}
 
 <g onmouseenter={() => onHover?.({ id: "f" })} onmouseleave={() => onHover?.({ id: "f" })} onclick={() => onDisp?.({ id: welc })}  class="btn"  name="number of op" transform="{ff}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevaqf)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevaqe)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevapz)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -3336,13 +3336,13 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevaqb)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevaqa)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{wel}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{wel}</text>
 </g>
 {/if}
 {#if fia > 0}
 
 <g onmouseenter={() => onHover?.({ id: "g" })} onmouseleave={() => onHover?.({ id: "g" })} onclick={() => onDisp?.({ id: fiap })}  class="btn" name="number of p" transform="{gg}">
-<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)" bx:origin="0.493 0.47">
+<g transform="matrix(4.7878 .10835 -.077673 3.4322 -1009.2 -1662.7)">
 <path transform="matrix(.061489 .096579 -.2216 .020927 362.87 587.57)" d="m124.25 512.69a21.213 21.466 0 1 1-42.426 0 21.213 21.466 0 1 1 42.426 0z" fill="url(#levlevapr)" opacity=".89224" stroke="url(#levlevs)"/>
 <path d="m253.19 610.06 2.3027 5.9876 2.3651-5.8921c-1.5467 0.27908-3.1217 0.19727-4.6678-0.0955z" fill="url(#levlevapq)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevt)" stroke-width=".16015px"/>
 <path d="m255.41 616.37 0.48132 5.2461 2.9166-5.7684c-0.92106 0.31545-2.1617 0.4174-3.3979 0.52227z" fill="url(#levlevapl)" fill-rule="evenodd" opacity=".89224" stroke="url(#levlevu)" stroke-width=".16015px"/>
@@ -3358,7 +3358,7 @@ License: https://creativecommons.org/licenses/by-sa/4.0</desc>
 <path d="m261.59 614.76-5.8538 7.2384 3.0363-6.0785c1.0074-0.39432 1.9148-0.79157 2.8174-1.1598z" fill="url(#levlevapn)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevae)" stroke-width=".16015px"/>
 <path d="m261.59 614.76-5.8538 7.2384 7.5363-8.766z" fill="url(#levlevapm)" fill-rule="evenodd" opacity=".76724" stroke="url(#levlevaf)" stroke-width=".16015px"/>
 </g>
-<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre" bx:origin="0.47 0.2">{fia}</text>
+<text transform="matrix(1.4297 -.001037 -.12436 .70816 51.887 117.55)" x="122.391" y="477.71" fill="#4b086f" class="tt" font-weight="700" stroke="rgb(243, 71, 46)" stroke-miterlimit="1" stroke-width="0px" text-anchor="middle" word-spacing="59.7px" style="white-space:pre">{fia}</text>
 
 </g>
 {/if}

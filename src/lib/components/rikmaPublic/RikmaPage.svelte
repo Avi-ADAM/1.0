@@ -20,6 +20,7 @@
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
   import { plainForTranslation } from '$lib/translation/richText.js';
+  import { oneLine } from '$lib/seo/shareMeta.js';
   import RikmaSkin from './RikmaSkin.svelte';
   import { CLASSIC_BLOCKS, CLASSIC_DOORS, ctaHref, isExternalHref } from '$lib/rikmaLook/look';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
@@ -50,7 +51,28 @@
   // the team, missions, logo, links and values (e.g. after a decision passes).
   let project = $derived(data.projectData);
   let projectUsers = $derived(project?.attributes?.user_1s?.data || []);
-  let projecto = $derived(project?.attributes?.open_missions?.data || []);
+  // Openings of the same name in one rikma show as one tile that says how many
+  // places it has — the panel shows names only, so five copies were five
+  // identical tiles (PLAN_CONVERSION_FUNNEL C4.4, the rule the directories got
+  // in C0.4). The tile opens the first of them.
+  //
+  // A guest is not offered an opening whose end date (`dates`) has passed —
+  // it is not an offer anymore (C0.5, the directories' rule). Members still
+  // see it here; their rikma's own screens are where it gets renewed or released.
+  let projecto = $derived.by(() => {
+    /** @type {Map<string, any>} */
+    const byName = new Map();
+    const now = Date.now();
+    for (const om of project?.attributes?.open_missions?.data || []) {
+      const end = Date.parse(om.attributes?.dates ?? '');
+      if (asGuest && Number.isFinite(end) && end < now) continue;
+      const key = String(om.attributes?.name ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+      const seen = byName.get(key);
+      if (seen) seen.seats += 1;
+      else byName.set(key, { ...om, seats: 1 });
+    }
+    return [...byName.values()];
+  });
   let openResources = $derived(project?.attributes?.open_mashaabims?.data || []);
 
   // תמונה - בדיקת תקינות
@@ -198,6 +220,18 @@
     look ? $t(`rikmaLook.page.heading.missions.${look.focus}`) : $t('pages.projectPublic.missions')
   );
 
+  // What a shared link unfurls as (PLAN_CONVERSION_FUNNEL C5.2). The look's
+  // tagline when there is one, otherwise the rikma's own public description
+  // as one plain line — never the homepage's text, which is what the site-wide
+  // fallback would put here. Leftover strings like "undefined" are not a
+  // description. The image is the look's cover, then the rikma's logo.
+  let shareDesc = $derived.by(() => {
+    if (look?.profile.tagline) return look.profile.tagline;
+    const line = oneLine(project?.attributes?.publicDescription);
+    return line && !/^(undefined|null)$/i.test(line) ? line : '';
+  });
+  let shareImage = $derived(cover ?? project?.attributes?.profilePic?.data?.attributes?.url ?? null);
+
   // טקסטים
   let pageTitle = $derived(
     $t('pages.projectPublic.pageTitle', {
@@ -208,12 +242,12 @@
 
 <svelte:head>
   <title>{pageTitle}</title>
-  {#if look?.profile.tagline}
-    <meta name="description" content={look.profile.tagline} />
-    <meta property="og:description" content={look.profile.tagline} />
+  {#if shareDesc}
+    <meta name="description" content={shareDesc} />
+    <meta property="og:description" content={shareDesc} />
   {/if}
-  {#if cover}
-    <meta property="og:image" content={cover} />
+  {#if shareImage}
+    <meta property="og:image" content={shareImage} />
   {/if}
 </svelte:head>
 
@@ -297,7 +331,14 @@
         <div class="flex flex-wrap justify-center gap-2 w-full">
           {#each projecto as om (om.id)}
             <button onclick={() => mesima(om.id)} class="transform hover:scale-105 transition-transform">
-              <Tile bg="wow" sm={true} big={true} word={tr.textFor(om.attributes.name)} />
+              <Tile
+                bg="wow"
+                sm={true}
+                big={true}
+                word={om.seats > 1
+                  ? `${tr.textFor(om.attributes.name)} · ${$t('discover.missions_seats', { count: om.seats })}`
+                  : tr.textFor(om.attributes.name)}
+              />
             </button>
           {/each}
         </div>
@@ -617,8 +658,11 @@
             <p class="text-gray-200 mb-6 max-w-lg mx-auto leading-relaxed">
               {$t('pages.projectPublic.joinDesc')}
             </p>
+            <!-- Back to this rikma after signing in (the login page also offers
+                 sign-up with the same return). It used to be "/", which dropped
+                 the guest on the homepage (PLAN_CONVERSION_FUNNEL #15). -->
             <a
-              href="/"
+              href="/login?from={encodeURIComponent(data.canonicalPath ?? `/project/${projectId}`)}"
               class="inline-block px-8 py-3 rounded-full bg-gradient-to-r from-gold via-[#d4af37] to-[#b8860b] text-black font-bold shadow-lg hover:scale-105 transition-transform hover:shadow-gold/50"
             >
               {$t('pages.projectPublic.login')}

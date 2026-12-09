@@ -76,6 +76,16 @@
     const base = '/demand?lens=supply';
     return p.lat !== null ? `${base}&c=${p.lng},${p.lat},12` : base;
   }
+
+  /** "3 days ago" / "2 months ago" in the reader's language — the list is
+   *  sorted by this, so the card says it (PLAN_CONVERSION_FUNNEL C0.6). */
+  function sinceLabel(iso: string): string {
+    const days = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 86_400_000));
+    const rtf = new Intl.RelativeTimeFormat($locale || 'he', { numeric: 'auto' });
+    if (days < 30) return rtf.format(-days, 'day');
+    if (days < 365) return rtf.format(-Math.floor(days / 30), 'month');
+    return rtf.format(-Math.floor(days / 365), 'year');
+  }
 </script>
 
 <Head
@@ -180,6 +190,11 @@
                 <span class="badge"><EntityIcon kind="product" size={13} /> {p.productsCount} {$t('discover.projects_products')}</span>
               {/if}
             </div>
+            {#if p.lastActiveAt}
+              <p class="active">
+                <time datetime={p.lastActiveAt}>{$t('discover.projects_last_active', { when: sinceLabel(p.lastActiveAt) })}</time>
+              </p>
+            {/if}
           </div>
         </a>
         <TranslatedNote hit={tr.firstReal(p.name, p.description)} class="card-tnote" />
@@ -428,6 +443,11 @@
     gap: 0.35rem;
     margin-top: auto;
     padding-top: 0.35rem;
+  }
+  .active {
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-top: 0.35rem;
   }
   .badge {
     font-size: 0.75rem;

@@ -378,7 +378,7 @@
   {:else if kind === 'pmash'}
     <div class="vote-card-wrap mx-auto">
       <PendingMa
-        cards="true"
+        cards={true}
         {low}
         onHover={hover}
         onProj={proj}
@@ -426,7 +426,7 @@
   {:else if kind === 'ask'}
     <div class="vote-card-wrap mx-auto">
       <Reqtojoin
-        cards="true"
+        cards={true}
         {low}
         isVisible={true}
         onAcsept={onResolved}
@@ -490,7 +490,7 @@
   {:else if kind === 'askm'}
     <div class="vote-card-wrap mx-auto">
       <Reqtom
-        cards="true"
+        cards={true}
         {low}
         isVisible={true}
         onAcsept={onResolved}
@@ -553,7 +553,7 @@
   {:else if kind === 'tosplit'}
     <div class="vote-card-wrap mx-auto">
       <Halukaask
-        cards="true"
+        cards={true}
         {low}
         isVisible={true}
         onCoinLapach={onCoinLapach}
@@ -726,7 +726,7 @@
   {:else}
     <div class="vote-card-wrap mx-auto">
       <PendingM
-        cards="true"
+        cards={true}
         {low}
         onHover={hover}
         onProj={proj}

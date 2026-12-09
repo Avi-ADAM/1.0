@@ -256,7 +256,6 @@
   viewBox="0 0 600 600"
   xmlns="http://www.w3.org/2000/svg"
   xmlns:xlink="http://www.w3.org/1999/xlink"
-  xmlns:bx="https://boxy-svg.com"
 >
   <defs>
     <!-- Your gradients and filters here (no changes needed) -->
@@ -278,7 +277,7 @@
       y2="16.871"
       xlink:href="#gradient-234"
     />
-    <radialGradient id="rg1" bx:pinned="true">
+    <radialGradient id="rg1">
       <stop offset="0" style="stop-color: rgb(66, 221, 210);" />
       <stop offset="0.249" style="stop-color: rgb(34, 0, 255);" />
       <stop offset="0.621" stop-color="magenta" />
@@ -373,11 +372,11 @@
       <stop offset="0" style="stop-color: rgba(0, 128, 60, 1)" />
       <stop offset="1" style="stop-color: rgba(0, 26, 12, 1)" />
     </linearGradient>
-    <style bx:fonts="Abel" bx:pinned="true">
+    <style>
       @import url(https://fonts.googleapis.com/css2?family=Abel%3Aital%2Cwght%400%2C400&display=swap);
     </style>
 
-    <linearGradient id="linearGradient3938" bx:pinned="true">
+    <linearGradient id="linearGradient3938">
       <stop
         id="stop3940"
         style="stop-color:#ffdd55;stop-opacity:1"
@@ -392,12 +391,12 @@
       />
     </linearGradient>
 
-    <linearGradient id="gradient-15" bx:pinned="true">
+    <linearGradient id="gradient-15">
       <stop offset="0.214" style="stop-color: rgb(255, 216, 40);" />
       <stop offset="0.888" style="stop-color: rgb(255, 0, 102);" />
     </linearGradient>
 
-    <linearGradient id="color-0" bx:pinned="true">
+    <linearGradient id="color-0">
       <stop style="stop-color: #40e0d0;" offset="0" />
       <stop style="stop-color: #ff8c00;" offset="0.775" />
       <stop style="stop-color: #ff0080;" offset="1" />

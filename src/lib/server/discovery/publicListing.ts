@@ -58,6 +58,23 @@ export function groupIdentical<T extends { id: string }>(
   return out;
 }
 
+/**
+ * Most recently active first (C0.6). A quiet rikma of a real member is never
+ * hidden for being quiet — it only sorts lower. Undated rows go last, and ties
+ * keep the list's own order (Array.prototype.sort is stable).
+ */
+export function byRecentActivity(
+  a: { lastActiveAt?: string | null; createdAt?: string | null },
+  b: { lastActiveAt?: string | null; createdAt?: string | null }
+): number {
+  const at = (x: typeof a) => {
+    const t = Date.parse(x.lastActiveAt ?? x.createdAt ?? '');
+    return Number.isFinite(t) ? t : -Infinity;
+  };
+  const d = at(b) - at(a);
+  return Number.isNaN(d) ? 0 : d;
+}
+
 /** The grouping key of an opening: rikma, name and description, case and spacing aside. */
 export function openingKey(projectId: unknown, name: unknown, description: unknown): string {
   const norm = (v: unknown) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().toLowerCase() : '');

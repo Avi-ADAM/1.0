@@ -52,6 +52,7 @@
    * @property {(payload: { ani: string, coinlapach: any }) => void} [onDone]
    * @property {(payload: { id: string }) => void} [onHover]
    * @property {() => void} [onModal]
+   * @property {any} [forumId]
    */
 
   /** @type {Props} */

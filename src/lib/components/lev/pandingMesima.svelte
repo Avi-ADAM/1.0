@@ -61,6 +61,9 @@
    * @property {(payload: { id: any }) => void} [onProj]
    * @property {(payload: { id: string }) => void} [onHover]
    * @property {() => void} [onModal]
+   * @property {any} [acts]
+   * @property {any} [sqadualed]
+   * @property {any} [dates]
    */
 
   /** @type {Props} */

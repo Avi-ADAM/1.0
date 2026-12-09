@@ -42,6 +42,22 @@ describe('normalizeProjectCard', () => {
     expect(card?.lat).toBeNull();
     expect(normalizeProjectCard({ id: 5, attributes: {} })).toBeNull();
   });
+
+  it('dates the rikma by its latest change, its own or an opening\'s', () => {
+    const card = normalizeProjectCard({
+      id: 6,
+      attributes: {
+        projectName: 'x',
+        createdAt: '2024-01-01T00:00:00Z',
+        updatedAt: '2025-03-01T00:00:00Z',
+        open_missions: { data: [{ id: 1, attributes: { updatedAt: '2026-11-30T00:00:00Z' } }] },
+        open_mashaabims: { data: [{ id: 2 }] },
+        matanotofs: { data: [{ id: 3, attributes: { updatedAt: '2026-01-01T00:00:00Z' } }] }
+      }
+    });
+    expect(card?.lastActiveAt).toBe('2026-11-30T00:00:00Z');
+    expect(normalizeProjectCard({ id: 7, attributes: { projectName: 'y' } })?.lastActiveAt).toBeNull();
+  });
 });
 
 describe('normalizeProductCard', () => {

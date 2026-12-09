@@ -118,6 +118,9 @@
     { key: 'fini', label: $trans('moach.votes.finishApprovals'), count: finiList.length, anchor: '#sec-fini', color: 'bg-pink-50 text-pink-700 border-pink-200' }
   ]);
   let totalOpen = $derived(summary.reduce((s, c) => s + c.count, 0));
+  // A tile that says 0 is noise, and a single category needs no index — its
+  // section is right below (PLAN_INSIDE_EXPERIENCE I8.4, finding 10).
+  let shownTiles = $derived(summary.filter((c) => c.count > 0));
 </script>
 
 <svelte:head>
@@ -131,19 +134,19 @@
     <div class="flex justify-center p-12"><Spinner /></div>
   {:else}
     <!-- Overview: counts per category, each jumps to its section -->
-    {#if totalOpen > 0}
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
-        {#each summary as cat (cat.key)}
+    {#if shownTiles.length > 1}
+      <div class="flex flex-wrap gap-3">
+        {#each shownTiles as cat (cat.key)}
           <a
-            href={cat.count > 0 ? cat.anchor : undefined}
-            class="flex flex-col items-center justify-center p-4 rounded-xl border {cat.color} {cat.count > 0 ? 'hover:shadow-md transition-shadow' : 'opacity-40 pointer-events-none'}"
+            href={cat.anchor}
+            class="flex flex-col items-center justify-center p-4 min-w-28 flex-1 sm:flex-none rounded-xl border hover:shadow-md transition-shadow {cat.color}"
           >
             <span class="text-3xl font-extrabold leading-none">{cat.count}</span>
             <span class="text-xs font-medium mt-1 text-center">{cat.label}</span>
           </a>
         {/each}
       </div>
-    {:else}
+    {:else if totalOpen === 0}
       <p class="text-center text-gray-400 py-8">{$trans('moach.votes.noneOpen')}</p>
     {/if}
 

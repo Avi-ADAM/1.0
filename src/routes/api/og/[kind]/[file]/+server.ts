@@ -4,14 +4,17 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import {
   genericCard,
   maagadCard,
+  missionCard,
   pickOffer,
   wishCard,
   type MaagadCardData,
+  type MissionCardData,
   type OgNode,
   type WishCardData
 } from '$lib/server/og/cards.js';
 import { ogLang } from '$lib/server/og/labels.js';
 import { renderCardPng } from '$lib/server/og/render.js';
+import { rikmaCurrency } from '$lib/money/resolve.js';
 
 /**
  * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es|zh)
@@ -33,7 +36,7 @@ import { renderCardPng } from '$lib/server/og/render.js';
 export const GET: RequestHandler = async ({ params, url, fetch }) => {
   const m = /^(\d{1,12})\.png$/.exec(params.file);
   const kind = params.kind;
-  if (!m || (kind !== 'maagad' && kind !== 'wish')) throw error(404, 'Not found');
+  if (!m || (kind !== 'maagad' && kind !== 'wish' && kind !== 'mission')) throw error(404, 'Not found');
   const id = m[1];
   const lang = ogLang(url.searchParams.get('lang'));
 
@@ -42,6 +45,9 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
     if (kind === 'maagad') {
       const d = await loadMaagad(id, fetch);
       if (d) tree = maagadCard(d, lang);
+    } else if (kind === 'mission') {
+      const d = await loadMission(id, fetch, lang);
+      if (d) tree = missionCard(d, lang);
     } else {
       const d = await loadWish(id, fetch);
       if (d) tree = wishCard(d, lang);
@@ -112,6 +118,37 @@ async function loadMaagad(id: string, fetch: typeof globalThis.fetch): Promise<M
     categories: (a.categories?.data ?? []).map((c: any) => c?.attributes?.name).filter(Boolean),
     offersCount: offers.length,
     best: pickOffer(offers)
+  };
+}
+
+/**
+ * The same read /availableMission/[id] makes for a guest (qid 51, service
+ * token). An archived mission is not an offer anymore and gets the brand card.
+ * Skill names follow the page: Hebrew from Strapi's own localization, every
+ * other language the base name.
+ */
+async function loadMission(id: string, fetch: typeof globalThis.fetch, lang: string): Promise<MissionCardData | null> {
+  const res: any = await sendToSer({ id }, '51GetOpenMissionById', 0, 0, true, fetch);
+  const a = res?.data?.openMission?.data?.attributes;
+  if (!a || !a.name || a.archived === true) return null;
+  const project = a.project?.data ?? null;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
+  const skills = (a.skills?.data ?? [])
+    .map((s: any) => {
+      const sa = s?.attributes ?? {};
+      return lang === 'he' ? (sa.localizations?.data?.[0]?.attributes?.skillName ?? sa.skillName) : sa.skillName;
+    })
+    .filter(Boolean);
+  return {
+    id,
+    name: a.name,
+    descrip: a.descrip ?? '',
+    projectName: project?.attributes?.projectName ?? null,
+    hours: num(a.noofhours),
+    perhour: num(a.perhour),
+    currency: project ? rikmaCurrency(project) : (a.ratson?.data?.attributes?.entryCurrency ?? null),
+    monthly: !!a.iskvua,
+    skills
   };
 }
 

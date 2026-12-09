@@ -101,6 +101,11 @@ describe('signupHrefFor (the sign-up button on /login)', () => {
     expect(signupHrefFor('/mcp-connect?r=1', WWW)).toBe(`/hascama?next=${encodeURIComponent('/mcp-connect?r=1')}`);
   });
 
+  it('sends a guest from a public page to the agreement with where they were', () => {
+    expect(signupHrefFor('/project/1', WWW)).toBe(`/hascama?from=${encodeURIComponent('/project/1')}`);
+    expect(signupHrefFor('availableMission/291', WWW)).toBe(`/hascama?from=${encodeURIComponent('availableMission/291')}`);
+  });
+
   it('leaves everyone else on the home page route', () => {
     expect(signupHrefFor('', WWW)).toBe('/');
     expect(signupHrefFor('/lev/3', WWW)).toBe(`/?from=${encodeURIComponent('/lev/3')}`);

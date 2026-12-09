@@ -132,3 +132,43 @@ describe('GET /api/og/[kind]/[file]', () => {
     expect(sendToSer.mock.calls[0][1]).toBe('105queryRatsonWithProposals');
   });
 });
+
+describe('GET /api/og/mission/[id].png', () => {
+  beforeEach(() => sendToSer.mockReset());
+
+  it("draws an open mission from the page's own read, cached long", async () => {
+    sendToSer.mockResolvedValueOnce({
+      data: {
+        openMission: {
+          data: {
+            id: 291,
+            attributes: {
+              name: 'Production budget',
+              descrip: '<p>First budget for the pilot</p>',
+              noofhours: 40,
+              perhour: 210,
+              iskvua: false,
+              project: { data: { id: 9, attributes: { projectName: 'Series', currencyCode: 'ILS' } } },
+              skills: { data: [{ attributes: { skillName: 'Accounting' } }] }
+            }
+          }
+        }
+      }
+    });
+    const res: Response = await call('mission', '291.png', '?lang=en');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('cache-control')).toContain('s-maxage=86400');
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    expect(pngSize(bytes)).toEqual({ width: 1200, height: 630 });
+    expect(sendToSer.mock.calls[0][1]).toBe('51GetOpenMissionById');
+    expect(sendToSer.mock.calls[0][4]).toBe(true);
+  });
+
+  it('gives an archived mission the brand card', async () => {
+    sendToSer.mockResolvedValueOnce({
+      data: { openMission: { data: { id: 5, attributes: { name: 'Old', archived: true } } } }
+    });
+    const res: Response = await call('mission', '5.png');
+    expect(res.headers.get('cache-control')).toBe('public, max-age=300');
+  });
+});

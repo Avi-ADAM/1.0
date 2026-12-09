@@ -1084,6 +1084,7 @@
       "weekday": "el {{time}}",
       "date": "el {{time}}"
     },
+    "stale": "Esperando desde hace {{count}} meses",
     "askedcoin": "Enviada {{time}}",
     "askedm": "Enviada {{time}}",
     "pends": "Propuesta {{time}}",

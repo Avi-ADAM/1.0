@@ -1,5 +1,5 @@
 /**
- * The heart, read the way a person reads it (docs/tbd/PLAN_INSIDE_EXPERIENCE.md
+ * The heart, read the way a person reads it (docs/inprogress/PLAN_INSIDE_EXPERIENCE.md
  * I1 + I2).
  *
  * Two things the deck got wrong for anyone with more than a handful of items:
