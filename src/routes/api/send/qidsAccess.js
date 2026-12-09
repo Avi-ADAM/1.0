@@ -232,6 +232,10 @@ export const qidsAccess = {
   'CreateIssue': { allow: ['user', 'serviceConsensus'] }, // consensus
   'CreateClause': { allow: ['user', 'serviceConsensus'] }, // consensus
   'UpdateClause': { allow: ['user', 'serviceConsensus'] }, // consensus
+  // MCP consensus tools: the tool's access rule ($lib/consensus/discussion) decides what leaves.
+  'mcpConsensusDiscussion': { allow: ['serviceAdmin'] },
+  'mcpConsensusDiscussionByToken': { allow: ['serviceAdmin'] },
+  'mcpMyConsensusDiscussions': { allow: ['serviceAdmin'] },
   'ListPlaces': { allow: ['user', 'serviceConsensus'] }, // consensus
   'ConsensusMyPlaces': { allow: ['user'] }, // consensus — own places, uid pinned in guards.js
   '43updateProfilePic': { allow: ['user', 'serviceAdmin'] },

@@ -75,6 +75,13 @@ import {
 } from '../../../mastra/tools/forumTools';
 import { listMyTasksTool, getTaskContextTool, claimTaskTool, reportTaskTool } from '../../../mastra/tools/agentTaskTools';
 import { getRikmaContextTool } from '../../../mastra/tools/rikmaContextTool';
+import {
+  getConsensusDiscussionTool,
+  listMyConsensusDiscussionsTool,
+  createConsensusDiscussionTool,
+  addConsensusOpinionTool,
+  addConsensusIssueTool
+} from '../../../mastra/tools/consensusTools';
 import { getPlaybookTool, proposePlaybookUpdateTool } from '../../../mastra/tools/playbookTools';
 import {
   proposeRikmaBlueprintTool,
@@ -324,6 +331,19 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   claimTaskTool: { tool: claimTaskTool, title: "Take a task", tier: 'selfWrite', mission: 'member' },
   // "done" hands the act to its validator, whose check is awaited - consent lands on them.
   reportTaskTool: { tool: reportTaskTool, title: "Report on a task", tier: 'consentWrite' },
+
+  // --- the consensus site (consensus.1lev1.com). A discussion belongs to people,
+  // not to a rikma, so these are personal: a rikma-limited key is refused them.
+  // Who may see or add to which discussion is discussionAccess
+  // ($lib/consensus/discussion), checked in the tools and in the actions; the
+  // author is always the key's owner. Opening a discussion, adding an opinion
+  // or an issue is visible to others under the user's name and binds nobody,
+  // hence `communicate`. Nothing here votes, supports or signs.
+  getConsensusDiscussionTool: { tool: getConsensusDiscussionTool, title: 'Read a consensus discussion', personal: true, tier: 'read' },
+  listMyConsensusDiscussionsTool: { tool: listMyConsensusDiscussionsTool, title: 'List my consensus discussions', personal: true, tier: 'read' },
+  createConsensusDiscussionTool: { tool: createConsensusDiscussionTool, title: 'Open a consensus discussion', personal: true, tier: 'communicate' },
+  addConsensusOpinionTool: { tool: addConsensusOpinionTool, title: 'Add my opinion to a discussion', personal: true, tier: 'communicate' },
+  addConsensusIssueTool: { tool: addConsensusIssueTool, title: 'Add an issue to decide', personal: true, tier: 'communicate' },
 
   getSitePagesTool: { tool: getSitePagesTool, title: "List site pages", tier: 'read' },
   // getPageContextTool is deliberately absent: its table (src/lib/bot/pageContexts.js)

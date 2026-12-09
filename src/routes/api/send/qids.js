@@ -224,6 +224,50 @@ const PROMO_DECISION_FIELDS = `
                       project { data { id attributes { promoPolicy } } }
                     } } }`;
 
+// One consensus discussion for the MCP consensus tools ($lib/consensus/discussion
+// shapes it). Nested relations default to 10 rows, hence the explicit limits.
+const MCP_CONSENSUS_DISCUSSION_FIELDS = `
+            topic
+            description
+            status
+            visibility
+            shareToken
+            sourceType
+            sourceId
+            currentRound
+            maxRounds
+            creator { data { id } }
+            positions(pagination: { limit: 100 }, sort: ["order:asc"]) {
+              data {
+                id
+                attributes {
+                  heading
+                  description
+                  kind
+                  location
+                  votes
+                  order
+                  authorExternalId
+                  author { data { id } }
+                }
+              }
+            }
+            issues(pagination: { limit: 100 }, sort: ["order:asc"]) {
+              data { id attributes { title order origin } }
+            }
+            clauses(pagination: { limit: 500 }) {
+              data {
+                id
+                attributes {
+                  body
+                  stanceValue
+                  position { data { id } }
+                  issue { data { id } }
+                }
+              }
+            }
+`;
+
 const STIPEND_DECISION_FIELDS = `
                     negostip {
                       ordern
@@ -1748,6 +1792,60 @@ const qids_base = {
             confirmedByAuthor
             position { data { id } }
             issue { data { id attributes { title } } }
+          }
+        }
+      }
+    }
+  `,
+
+  // ── MCP consensus tools (src/mastra/tools/consensusTools.ts) ─────────────
+  // Server-only (serviceAdmin): one discussion with everything the access rule
+  // in $lib/consensus/discussion needs — creator, visibility, share token,
+  // bridge source, every opinion's author — plus its issues and clauses. The
+  // tools never return the token or the authors to anyone the rule refuses.
+  'mcpConsensusDiscussion': `
+    query McpConsensusDiscussion($id: ID!) {
+      negotiation(id: $id) {
+        data { id attributes { ${MCP_CONSENSUS_DISCUSSION_FIELDS} } }
+      }
+    }
+  `,
+  // arg: { token } — the same, found by the share token of its link.
+  'mcpConsensusDiscussionByToken': `
+    query McpConsensusDiscussionByToken($token: String!) {
+      negotiations(filters: { shareToken: { eq: $token } }, pagination: { limit: 1 }) {
+        data { id attributes { ${MCP_CONSENSUS_DISCUSSION_FIELDS} } }
+      }
+    }
+  `,
+  // arg: { uid, uidStr } — discussions the caller opened or wrote an opinion in.
+  // Bridged ones (a rikma proposal's mediation) are left out: they are reached
+  // from their card. `uidStr` is the same id as a string (authorExternalId).
+  'mcpMyConsensusDiscussions': `
+    query McpMyConsensusDiscussions($uid: ID!, $uidStr: String!) {
+      negotiations(
+        filters: {
+          and: [
+            { or: [{ creator: { id: { eq: $uid } } }, { positions: { authorExternalId: { eq: $uidStr } } }] },
+            { or: [{ sourceType: { null: true } }, { sourceType: { eq: "" } }] }
+          ]
+        }
+        sort: ["updatedAt:desc"]
+        pagination: { limit: 50 }
+      ) {
+        data {
+          id
+          attributes {
+            topic
+            status
+            visibility
+            shareToken
+            currentRound
+            maxRounds
+            updatedAt
+            creator { data { id } }
+            positions(pagination: { limit: 100 }) { data { id } }
+            issues(pagination: { limit: 100 }) { data { id } }
           }
         }
       }

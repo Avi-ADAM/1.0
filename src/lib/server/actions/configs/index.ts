@@ -34,6 +34,11 @@ import { ensureSheirutpendForumConfig } from './ensureSheirutpendForum.js';
 import { ensureRatsonProposalForumConfig } from './ensureRatsonProposalForum.js';
 import { ensureVoteForumConfig } from './ensureVoteForum.js';
 import { createProcessConfig } from './createProcess.js';
+import {
+  createConsensusDiscussionConfig,
+  addConsensusOpinionConfig,
+  addConsensusIssueConfig
+} from './consensusDiscussion.js';
 import { attachEntityToProcessConfig } from './attachEntityToProcess.js';
 import { ensureProcessForumConfig } from './ensureProcessForum.js';
 import { ensureProjectForumConfig } from './ensureProjectForum.js';
@@ -335,6 +340,9 @@ export function registerAllActions(): void {
   registerAction(ensureRatsonProposalForumConfig);
   registerAction(ensureVoteForumConfig);
   registerAction(createProcessConfig);
+  registerAction(createConsensusDiscussionConfig);
+  registerAction(addConsensusOpinionConfig);
+  registerAction(addConsensusIssueConfig);
   registerAction(attachEntityToProcessConfig);
   registerAction(ensureProcessForumConfig);
   registerAction(ensureProjectForumConfig);
@@ -762,6 +770,9 @@ export {
   checkRikmaSlugConfig,
   setRikmaCurrencyConfig,
   createProcessConfig,
+  createConsensusDiscussionConfig,
+  addConsensusOpinionConfig,
+  addConsensusIssueConfig,
   attachEntityToProcessConfig,
   ensureProcessForumConfig,
   ensureProjectForumConfig,
