@@ -1,10 +1,15 @@
 # PLAN — דף הבית הציבורי: מ"פלטפורמת שותפויות" ל"מרכז ההסכמות שלכם"
 
-נוצר: 2026-12-09 · סטטוס: **תכנון בלבד, לא נבנה** · ממשיך את
-[`PLAN_DISCOVERY_NETWORK`](./PLAN_DISCOVERY_NETWORK.md) (שם: `/hub` כמנהל אישי,
+נוצר: 2026-12-09 · סטטוס: **נבנה, ממתין לפריסה** (2026-12-09: H1 וקופי `home.mgr.*`
+בשש השפות, כרטיס בריף בתלת־ממד מעל הלב (`BriefCard`), "איפה ההסכמים שלכם היום"
+נתפר בגלילה (`StitchStory`), שדה כוונה עם 3 מסלולים אמיתיים (`HeroIntent` +
+`$lib/home/intentPrefill`), שני פעלים, יום של שירה, שש תחנות, Lev "מכין, לא חותם",
+מדדי הסכמות ב-`/api/stat`; הכאבים עברו ל-`SplitDepth`, הדלתות לשורת קישורים.
+לא נבנו: הפניית `/`→`/hub` למחוברים וכותרת הספירות ב-`/demand`) · ממשיך את
+[`PLAN_DISCOVERY_NETWORK`](../tbd/PLAN_DISCOVERY_NETWORK.md) (שם: `/hub` כמנהל אישי,
 כאן: `/` הציבורי שמבטיח אותו). נשען על
-[`PLAN_HOMEPAGE_MASTER`](../inprogress/PLAN_HOMEPAGE_MASTER.md) ו-
-[`PLAN_HOMEPAGE_SECTIONS`](../inprogress/PLAN_HOMEPAGE_SECTIONS.md), ולא מבטל את
+[`PLAN_HOMEPAGE_MASTER`](./PLAN_HOMEPAGE_MASTER.md) ו-
+[`PLAN_HOMEPAGE_SECTIONS`](./PLAN_HOMEPAGE_SECTIONS.md), ולא מבטל את
 מה שנבנה שם (SEO טכני, structured data, ארבע ערכות הצבע, H1 קבוע, מצב תנועה).
 
 **כלל העבודה של המסמך: לא מוחקים תוכן.** כל מקטע נשאר בדף, מתכווץ לשורה עם קישור

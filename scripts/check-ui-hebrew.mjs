@@ -65,7 +65,9 @@ const ROOTS = [
     'src/routes/(reg)/growth',
     'src/lib/components/growth',
     // "Supplier in a minute" (PLAN_SUPPLIER_GROWTH SG1), born localised.
-    'src/routes/join'
+    'src/routes/join',
+    // The homepage's own pieces (hero field, brief card, stitch story).
+    'src/lib/components/main/home'
 ];
 
 /**
@@ -85,7 +87,11 @@ const FILES = [
     'src/routes/(reg)/me/+page.svelte',
     'src/routes/(regandnon)/project/[id]/join/+page.svelte',
     // The rikma partnerships tab (PLAN_RIKMA_AS_PARTNER K3).
-    'src/routes/(reg)/moach/[projectId]/stakes/+page.svelte'
+    'src/routes/(reg)/moach/[projectId]/stakes/+page.svelte',
+    // The homepage as the agreement center (PLAN_HOMEPAGE_AS_MANAGER), and
+    // the 50/50 pains it handed to /partnership.
+    'src/lib/components/main/fpage.svelte',
+    'src/lib/components/main/SplitDepth.svelte'
 ];
 
 /**

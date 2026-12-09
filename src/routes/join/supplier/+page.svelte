@@ -17,6 +17,7 @@
   import LocationPicker from '$lib/components/location/LocationPicker.svelte';
   import { previewProducts } from '$lib/assistant/supplierJoin';
   import { downscaleImage } from '$lib/media/downscaleImage.js';
+  import { SUPPLIER_PREFILL_KEY, takePrefill, looksLikeUrl } from '$lib/home/intentPrefill.js';
 
   /** Same floor as /api/analyze-business. */
   const MIN_TEXT = 50;
@@ -66,7 +67,20 @@
     return Math.max(0, all - products.length);
   });
 
-  onMount(() => track('supplier_entry', { entry: 'join' }));
+  onMount(() => {
+    track('supplier_entry', { entry: 'join' });
+    /* The homepage's "I have a business" chip: a link opens the link tab, a
+       sentence the words tab. Nothing is sent until they press the button. */
+    const prefill = takePrefill(SUPPLIER_PREFILL_KEY);
+    if (!prefill) return;
+    if (looksLikeUrl(prefill)) {
+      mode = 'url';
+      url = prefill;
+    } else {
+      mode = 'text';
+      text = prefill;
+    }
+  });
 
   /*
    * Other doors, for the reader this page is not quite for. Shown only before

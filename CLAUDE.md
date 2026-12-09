@@ -152,7 +152,7 @@ routes listed there.
 > localised in `docs/inprogress/PLAN_EN_READINESS.md` and fails on Hebrew left
 > there. Add a screen to its `ROOTS` when you finish localising it, so it stays
 > clean; a single finished component in a folder that is not clean yet goes in
-> `FILES`. It now covers 186 components in 21 roots plus eight
+> `FILES`. It now covers 230 components in 29 roots plus eleven
 > single files.
 
 **Direction is not text.** The text goes through `$t()`; the layout direction

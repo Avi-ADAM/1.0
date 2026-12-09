@@ -2,9 +2,9 @@
   How the split actually works - the depth behind the homepage hook.
 
   The homepage keeps the part that sells: "fifty-fifty is not fairness, it is
-  giving up on the arithmetic", the four ways it breaks a partnership, and the
-  calculator - the one asset that turns the claim into a number the reader
-  produced themselves. What it no longer keeps is the explaining: why those
+  giving up on the arithmetic" and the calculator - the one asset that turns
+  the claim into a number the reader produced themselves. What it no longer
+  keeps is the explaining: the four ways 50/50 breaks a partnership, why those
   four failures are the method's fault rather than the partners', the three
   steps the mechanism runs, and what transparency buys once it is in place.
   That is this component, and it is what /partnership is for.
@@ -38,6 +38,26 @@
     ['opportunity', 'b4']
   ];
 </script>
+
+  <!-- The four ways 50/50 breaks a partnership. They used to sit under the
+       homepage's hook; the homepage now keeps only the hook and the bars, and
+       the failures live here, right before why they are the method's fault. -->
+  <ul class="mt-4 flex flex-col gap-2">
+    {#each ['f1', 'f2', 'f3', 'f4'] as f (f)}
+      <li
+        class="flex items-start gap-3 bg-cyan-50/70 dark:bg-surface2 border border-gold/60 rounded-xl px-3 py-3 text-start"
+      >
+        <span
+          dir="ltr"
+          class="shrink-0 px-2 py-0.5 rounded-full bg-gold/30 text-rose-800 dark:text-gold text-xs font-bold"
+          >50/50</span
+        >
+        <span class="text-slate-800 dark:text-surfaceInk text-base sm:text-sm leading-relaxed">
+          {$t(`home.split.${f}`)}
+        </span>
+      </li>
+    {/each}
+  </ul>
 
   <p
     class="mt-4 bg-cyan-50/60 dark:bg-surface2 backdrop-blur-sm border-2 border-gold rounded-2xl px-4 py-3 text-slate-900 dark:text-surfaceInk text-base sm:text-sm leading-relaxed text-center shadow"

@@ -601,7 +601,7 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
   H1 על הסכמים ולא על שותפויות, כרטיס בריף במקום הלב התלת-ממדי, שדה אחד עם שלושה
   מצבים (צריך / בונה / עסק), ותוכן שעובר לדפים קיימים (`/structure`, ‏`/partnership`,
   ‏`/demand`, ‏`/its-yours`) בלי שנמחק.
-- **התכנית המלאה:** [`PLAN_HOMEPAGE_AS_MANAGER`](./PLAN_HOMEPAGE_AS_MANAGER.md). שלושה PRs,
+- **התכנית המלאה:** [`PLAN_HOMEPAGE_AS_MANAGER`](../inprogress/PLAN_HOMEPAGE_AS_MANAGER.md). שלושה PRs,
   כשבועיים וחצי. אפשר במקביל לשלב 1. ההפניה של מחובר מ-`/` ל-`/hub` (§8.3) היא
   התלות היחידה ביניהם.
 
@@ -713,7 +713,7 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
    שעות, ממתין) ו-`FoundForYou` (top-3 מ-209 עם `matchedOn` כטקסט). המפה וה-CTA
    יורדים לקישור. *4–5 ימים.*
 
-במקביל: PR א׳ של [`PLAN_HOMEPAGE_AS_MANAGER`](./PLAN_HOMEPAGE_AS_MANAGER.md) (קופי וסדר של `/`, בלי רכיבים חדשים).
+במקביל: PR א׳ של [`PLAN_HOMEPAGE_AS_MANAGER`](../inprogress/PLAN_HOMEPAGE_AS_MANAGER.md) (קופי וסדר של `/`, בלי רכיבים חדשים).
 
 אחרי זה: מדידה של שבועיים, ואז שלב 2 (הדבקת הזדמנות).
 
