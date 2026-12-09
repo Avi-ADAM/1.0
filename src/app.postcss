@@ -502,6 +502,13 @@ span {
     font-size: 1.2rem;
   }
 }
+/* KNOWN BUG, kept on purpose until it is fixed with care: only `p` is scoped
+   to `.tiptap` here; h1, h2, h3, a, li and ul get `background-color: inherit`
+   on the WHOLE site (flat boxes over gradients, translucent tints painted
+   twice). The safe fix keeps this exact specificity inside the editor:
+   `.tiptap p, :where(.tiptap) :is(h1, h2, h3, a, li, ul)`. Before changing
+   it read docs/tbd/PLAN_TIPTAP_GLOBAL_CSS.md and run
+   scripts/audit-inherit-bg.mjs on the logged-in screens. */
 .tiptap p,
 h1,
 h2,

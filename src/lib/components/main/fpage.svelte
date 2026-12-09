@@ -1298,6 +1298,8 @@
     font-weight: 700;
     font-size: 16px;
     color: var(--hm-goldink);
+    /* the global tiptap rule would paint the band's colour flat under it */
+    background-color: transparent;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
