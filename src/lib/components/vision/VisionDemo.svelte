@@ -26,6 +26,8 @@
   import { t, isRtl, locale } from '$lib/translations';
   import { registerHref } from '$lib/nav/registerHref.js';
   import Spinner from '$lib/celim/Spinner.svelte';
+  import { onMount } from 'svelte';
+  import { VISION_PREFILL_KEY, takePrefill } from '$lib/home/intentPrefill.js';
 
   const MIN = 60;
   const MAX = 1500;
@@ -35,6 +37,13 @@
   const CLAUDE_URL_MAX = 8000;
 
   let text = $state('');
+  /* The homepage's "I'm building something" chip leaves its sentence here. It
+     only fills the box: the visitor still presses the button, and a sentence
+     shorter than MIN still asks for more. */
+  onMount(() => {
+    const prefill = takePrefill(VISION_PREFILL_KEY);
+    if (prefill) text = prefill.slice(0, MAX);
+  });
   let website = $state('');
   let busy = $state(false);
   /** @type {null | import('$lib/vision/preview').VisionPreview} */

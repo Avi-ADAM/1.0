@@ -6,6 +6,7 @@
   import JourneyStrip from '$lib/components/onboard/JourneyStrip.svelte';
   import Plaque from '$lib/components/onboard/Plaque.svelte';
   import { onMount, onDestroy } from 'svelte';
+  import { SUPPLIER_PREFILL_KEY, takePrefill } from '$lib/home/intentPrefill.js';
   import { showFoot } from '$lib/stores/showFoot.js';
   import { t, locale } from '$lib/translations';
   import { stashSeedPlan } from '$lib/onboard/seedPlanHandoff.js';
@@ -15,7 +16,12 @@
   import ImportGoalPicker from '$lib/components/onboard/ImportGoalPicker.svelte';
   import ImportAiNote from '$lib/components/onboard/ImportAiNote.svelte';
 
-  onMount(() => showFoot.set(false));
+  onMount(() => {
+    showFoot.set(false);
+    // what the member wrote on the homepage (see ../+page.svelte)
+    const prefill = takePrefill(SUPPLIER_PREFILL_KEY);
+    if (prefill) text = prefill;
+  });
   onDestroy(() => showFoot.set(true));
   let text = $state('');
   let submitting = $state(false);

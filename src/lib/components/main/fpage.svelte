@@ -2,31 +2,40 @@
   /**
    * The homepage — the root of the site.
    *
-   * Rebuilt from the "1💗1 דף בית — רענון" design canvas. The previous page
-   * was ~23 sections over a full-screen 3D background, and both customers who
-   * were asked described it as heavy. This one is nine acts, each with one job:
+   * Not another marketplace: the place where what people agreed actually
+   * happens (docs/tbd/PLAN_HOMEPAGE_AS_MANAGER.md). The page reads as one
+   * argument, each act answering the question the previous one left:
    *
-   *   hero · doors · split · consensus · circle + concierge · features ·
-   *   discover + price · faq + deeper · final CTA
+   *   hero        the result — Shira's morning brief, and one field to start
+   *   stitch      why you need it — agreements scattered over five places
+   *   verbs       what it holds — what you buy, and what you build
+   *   day         the same person on both sides — a request is someone's lead
+   *   cycle       how — one agreement, six stations (vote, formula, split)
+   *   lev         who does the work — and the one thing Lev never does
+   *   pricing · faq · final CTA (the field again) · footer
    *
-   * What left the page still lives on its own page: the four "how to start"
-   * steps are in /guid, the /no-boss and /flexible-work banners are two of the
-   * doors, the identity questions and the seven value tiles are gone.
+   * Nothing that left the page is gone from the site: the nine doors are a
+   * link row here and the full map on /structure, the 50/50 pains are on
+   * /partnership, the catalog counts head /demand, "it's yours" is one line
+   * in station 4 and the essay on /its-yours.
    *
    * Colour comes from `--hm-*` tokens on the root, redefined for each theme ×
    * mode in the style block below, so personal/business and day/night are four
-   * palettes of one layout rather than four layouts.
+   * palettes of one layout rather than four layouts. The new pieces
+   * (HeroIntent, BriefCard, StitchStory) read the same tokens.
    */
   import { locale, t, isRtl } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { fly } from 'svelte/transition';
   import { cubicIn, cubicOut } from 'svelte/easing';
-  import { goto } from '$app/navigation';
   import { Canvas } from '@threlte/core';
   import ThreadHeart from '$lib/components/main/ThreadHeart.svelte';
   import ProductPeek from '$lib/components/main/ProductPeek.svelte';
   import SplitCalculator from '$lib/components/main/SplitCalculator.svelte';
   import FormulaStory from '$lib/components/main/FormulaStory.svelte';
+  import HeroIntent from '$lib/components/main/home/HeroIntent.svelte';
+  import BriefCard from '$lib/components/main/home/BriefCard.svelte';
+  import StitchStory from '$lib/components/main/home/StitchStory.svelte';
   import VideoModal from '$lib/components/main/VideoModal.svelte';
   import { VIDEO_HOW_IT_WORKS, VIDEO_CONCIERGE, VIDEO_SHOP_BUILD, VIDEO_IDEA_TO_RIKMA, videoFor } from '$lib/videos.js';
   import DemoRequest from '$lib/components/main/DemoRequest.svelte';
@@ -36,7 +45,6 @@
   import { sceneVisible, ambientAnimates, noteMotionActivity } from '$lib/stores/motion.js';
   import { lang } from '$lib/stores/lang';
   import { registerHref } from '$lib/nav/registerHref.js';
-  import { WISH_PREFILL_KEY } from '$lib/concierge/wishDraft.js';
   import { seedShares, PALETTE } from '$lib/components/main/splitSeed.js';
   import { Head } from 'svead';
   import { onMount } from 'svelte';
@@ -46,17 +54,16 @@
   const image = `https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png`;
 
   /* The counters arrive from +page.server.js so they are in the server-rendered
-     HTML - a crawler used to be served "loading data..." and four zeroes.
-     `stats` is null when Strapi could not be reached during SSR, and then the
-     onMount fetch below is the only source. */
+     HTML. `stats` is null when Strapi could not be reached during SSR, and then
+     the onMount fetch below is the only source. */
   let { stats = null } = $props();
 
   let projectsCount = $state(stats?.projects ?? 0);
   let membersCount = $state(stats?.members ?? 0);
   let usersCount = $state(stats?.users ?? 0);
-  let openMissionsCount = $state(stats?.openMissions ?? 0);
-  let openResourcesCount = $state(stats?.openResources ?? 0);
-  let productsCount = $state(stats?.products ?? 0);
+  let decisionsCount = $state(stats?.decisions ?? 0);
+  let finishedCount = $state(stats?.finishedMissions ?? 0);
+  let splitsCount = $state(stats?.splits ?? 0);
   let statsLoaded = $state(stats !== null);
 
   async function loadStats() {
@@ -67,9 +74,9 @@
       projectsCount = data.projects ?? 0;
       membersCount = data.members ?? 0;
       usersCount = data.users ?? 0;
-      openMissionsCount = data.openMissions ?? 0;
-      openResourcesCount = data.openResources ?? 0;
-      productsCount = data.products ?? 0;
+      decisionsCount = data.decisions ?? 0;
+      finishedCount = data.finishedMissions ?? 0;
+      splitsCount = data.splits ?? 0;
     } catch (e) {
       console.error('Error loading stats:', e);
     } finally {
@@ -77,52 +84,53 @@
     }
   }
 
-  /* A number is shown only when it is real. Three zeroes under "part of a
-     worldwide movement" is not a modest claim, it contradicts the sentence -
-     and it is what a crawler saw whenever the counts had not arrived. */
-  let heroStats = $derived(
-    /** @type {[number, string][]} */ ([
-      [projectsCount, 'proofStatProjects'],
-      [usersCount, 'proofStatMembers'],
-      [membersCount, 'proofStatSigners']
-    ]).filter(([n]) => n > 0)
-  );
-
-  /** @type {{ icon: import('$lib/celim/icons/entityIcons').EntityIconKind, count: number, key: string, href: string }[]} */
-  const discoverLinks = $derived([
-    { icon: 'rikma', count: projectsCount, key: 'projects', href: '/project' },
-    { icon: 'mission', count: openMissionsCount, key: 'missions', href: '/availableMission' },
-    { icon: 'resource', count: openResourcesCount, key: 'resources', href: '/availiableResorce' },
-    { icon: 'product', count: productsCount, key: 'products', href: '/gift' }
-  ]);
+  /* A manager counts agreements, not audience: decisions closed, missions
+     counted, splits approved. A number is shown only when it is real — and
+     until the agreement counts arrive, the network counts stand in. */
+  let heroStats = $derived.by(() => {
+    /** @type {[number, string][]} */
+    const kept = [
+      [decisionsCount, 'home.mgr.hero.statDecisions'],
+      [finishedCount, 'home.mgr.hero.statMissions'],
+      [splitsCount, 'home.mgr.hero.statSplits']
+    ];
+    const agreements = kept.filter(([n]) => n > 0);
+    if (agreements.length) return agreements;
+    /** @type {[number, string][]} */
+    const network = [
+      [projectsCount, 'home.sections.proofStatProjects'],
+      [usersCount, 'home.sections.proofStatMembers'],
+      [membersCount, 'home.sections.proofStatSigners']
+    ];
+    return network.filter(([n]) => n > 0);
+  });
 
   let arrow = $derived($isRtl ? '←' : '→');
   let regHref = $derived(registerHref($locale));
 
-  /* --- hero: the rotating promise ------------------------------------------
+  /* --- hero: the moments --------------------------------------------------
      The H1 is fixed (a rotation cannot be the H1: whichever line is mounted
-     when the crawler renders is the one it indexes). The rotation is the chip
-     above it, and it only turns while ambient motion is allowed - it moves on
-     its own forever, which is exactly what the pause control stops. */
-  let headlines = $derived([
-    $t('home.hero.headline1'),
-    $t('home.hero.headline2'),
-    $t('home.hero.headline3'),
-    $t('home.hero.headline4'),
-    $t('home.hero.headline5')
+     when the crawler renders is the one it indexes). What turns is a
+     notification on the stage — each one a real thing the system does
+     (approve, silence clock, split, match, a counter version) — and it only
+     turns while ambient motion is allowed. */
+  let moments = $derived([
+    $t('home.mgr.hero.moment1'),
+    $t('home.mgr.hero.moment2'),
+    $t('home.mgr.hero.moment3'),
+    $t('home.mgr.hero.moment4'),
+    $t('home.mgr.hero.moment5')
   ]);
-  let currentHeadline = $state(0);
-  let headlineDir = $derived($isRtl ? 1 : -1);
+  let currentMoment = $state(0);
   $effect(() => {
     if (!$ambientAnimates) return;
     const id = setInterval(() => {
-      currentHeadline = (currentHeadline + 1) % headlines.length;
-    }, 3500);
+      currentMoment = (currentMoment + 1) % moments.length;
+    }, 3800);
     return () => clearInterval(id);
   });
 
   /* --- hero: the 3D stage ---------------------------------------------------- */
-  // The <Canvas> sizes itself to .hm-stage-canvas; nothing to measure here.
   /** @type {HTMLElement | undefined} */
   let heroEl = $state();
   /** 0..1, how far the hero has scrolled out of view - turns the heart. */
@@ -149,36 +157,24 @@
     heroScroll = Math.min(1, Math.max(0, window.scrollY / h));
   }
 
-  /* The four contributions the formula adds up, around the heart. */
-  const STAGE_CHIPS = [
-    ['chipTime', 'chipTimeV', 'tr'],
-    ['chipMoney', 'chipMoneyV', 'tl'],
-    ['chipGear', 'chipGearV', 'br'],
-    ['chipKnow', 'chipKnowV', 'bl']
+  /* --- day of Shira: buying at 11:30, doing at 15:00 ----------------------- */
+  /** @type {{ n: string, role?: 'roleBuyer' | 'roleMaker' }[]} */
+  const DAY = [{ n: '1' }, { n: '2', role: 'roleBuyer' }, { n: '3', role: 'roleMaker' }, { n: '4' }];
+
+  /* --- the agreement cycle --------------------------------------------------
+     Six stations; 3, 4 and 5 keep the anchors they always had (#consensus,
+     #formula, #split), so old links still land on the right block. */
+  /** @type {{ n: number, href: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind }[]} */
+  const STATIONS = [
+    { n: 1, href: '#st-1', icon: 'opportunity' },
+    { n: 2, href: '#st-2', icon: 'document' },
+    { n: 3, href: '#consensus', icon: 'vote' },
+    { n: 4, href: '#formula', icon: 'equity' },
+    { n: 5, href: '#split', icon: 'split' },
+    { n: 6, href: '#st-6', icon: 'sunrise' }
   ];
 
-  /* --- doors ---------------------------------------------------------------
-     One question, asked once, in the first screen: "where are you today?".
-     Each door leaves the page for the track page written for that reader. */
-  /** @type {[string, string, string, import('$lib/celim/icons/entityIcons').EntityIconKind][]} */
-  const DOORS = [
-    ['a1', 'd1', '/partnership', 'members'],
-    // The founder with an idea and no partners yet - one step before /partnership.
-    ['a8', 'd6', '/vision', 'growth'],
-    ['a2', 'd2', '/join', 'search'],
-    ['a5', 'd3', '/no-boss', 'rikma'],
-    // The freelancer on the treadmill of the next client - not "alone vs a
-    // boss" (/no-boss) but "one-off fees vs income that accumulates".
-    ['a9', 'd7', '/freelance', 'growth'],
-    // A business that wants customers, not partners: the supplier card in a minute.
-    ['a10', 'd8', '/join/supplier', 'offerings'],
-    // The reader the other doors quietly assume away: someone whose constraint
-    // is not "which of these am I" but "will any of this take me".
-    ['a7', 'd5', '/flexible-work', 'timer'],
-    ['a6', 'd4', '/uses', 'idea']
-  ];
-
-  /* --- split: the comparison card ---------------------------------------------
+  /* --- station 5: the comparison card ----------------------------------------
      The same sample rikma the calculator opens with (splitSeed.js), so the
      percentages here are exactly the ones "show me" reveals. */
   const SPLIT = seedShares(4);
@@ -189,74 +185,20 @@
     new Intl.NumberFormat($locale, { style: 'percent', maximumFractionDigits: 1 })
   );
 
-  /* --- the circle: five stations, one direction -------------------------------
-     A rikma forms, partners join, a product exists, a customer receives it,
-     and a customer's request starts the next one. The founder steps on at the
-     rikma, the customer at the request - one loop with two entry markers.
-     Angles start at the top and travel with the reading direction. */
-  const RING_KEYS = ['n1', 'n2', 'n3', 'n4', 'n5'];
-  /** @type {Record<string, string>} */
-  const RING_ENTRY = { n1: 'entryFounder', n5: 'entryCustomer' };
-  const RING_R = 34;
-  const RING_CY = 52;
-  const RING_STEP = 360 / RING_KEYS.length;
-  let ringDir = $derived($isRtl ? -1 : 1);
-  const ringPoint = (/** @type {number} */ deg, r = RING_R) => {
-    const a = ((deg - 90) * Math.PI) / 180;
-    return [50 + r * Math.cos(a), RING_CY + r * Math.sin(a)];
-  };
-  let ringNodes = $derived(
-    RING_KEYS.map((key, i) => {
-      const [x, y] = ringPoint(ringDir * i * RING_STEP);
-      return { key, entry: RING_ENTRY[key], x, y };
-    })
-  );
-  let ringHeads = $derived(
-    RING_KEYS.map((key, i) => {
-      const deg = ringDir * (i * RING_STEP + RING_STEP / 2);
-      const [x, y] = ringPoint(deg);
-      return { key, x, y, r: deg + ringDir * 90 };
-    })
-  );
-  let ringEntries = $derived(
-    RING_KEYS.flatMap((key, i) => {
-      if (!RING_ENTRY[key]) return [];
-      const deg = ringDir * i * RING_STEP;
-      const [x1, y1] = ringPoint(deg, 49);
-      const [x2, y2] = ringPoint(deg, 44);
-      return [{ key, x1, y1, x2, y2, r: deg + 90 }];
-    })
-  );
+  /* --- Lev ------------------------------------------------------------------- */
+  const LEV_JOBS = ['j1', 'j2', 'j3'];
 
-  /* --- concierge: the wish field -------------------------------------------
-     Demand first: the visitor starts their wish here, and /wish/new (public,
-     no login) opens with it as the title. Handed over in sessionStorage, not
-     the URL, so a wish never lands in a server log or a shared link. */
-  let wishText = $state('');
-  function startWish(/** @type {SubmitEvent} */ e) {
-    e.preventDefault();
-    const text = wishText.trim();
-    if (text) {
-      try {
-        sessionStorage.setItem(WISH_PREFILL_KEY, text);
-      } catch {
-        // storage blocked - the wish page simply opens empty
-      }
-    }
-    goto('/wish/new');
-  }
-
-  /* --- features ---------------------------------------------------------------- */
-  /** @type {[import('$lib/celim/icons/entityIcons').EntityIconKind, string][]} */
-  const SIDE_FEATURES = [
-    ['maagad', 'negotiation'],
-    ['onboard', 'onboarding'],
-    ['telegram', 'telegram'],
-    ['ai', 'aiBot'],
-    ['search', 'transparency']
+  /* --- faq: three a marketplace would not answer, then the classics. The
+     questions about the extended consent site moved to /faq in full. */
+  /** @type {[string, string][]} */
+  const FAQ = [
+    ['home.mgr.faq.q1', 'home.mgr.faq.a1'],
+    ['home.mgr.faq.q2', 'home.mgr.faq.a2'],
+    ['home.mgr.faq.q3', 'home.mgr.faq.a3'],
+    ['home.maze.faq.q5', 'home.maze.faq.a5'],
+    ['home.maze.faq.q1', 'home.maze.faq.a1'],
+    ['home.maze.faq.q6', 'home.maze.faq.a6']
   ];
-
-  const FAQ = ['5', '1', '2', '3', '6'];
 
   /** @type {{ href: string, key: string }[]} */
   const DEEPER = [
@@ -267,10 +209,25 @@
     { href: '/why', key: 'why' }
   ];
 
+  /* The nine doors by audience, now one quiet row: each still leaves for the
+     track page written for that reader, and every link stays on the page for
+     crawlers. The full map is /structure. */
+  /** @type {[string, string][]} */
+  const DOORS = [
+    ['a1', '/partnership'],
+    ['a8', '/vision'],
+    ['a2', '/join'],
+    ['a5', '/no-boss'],
+    ['a9', '/freelance'],
+    ['a10', '/join/supplier'],
+    ['a7', '/flexible-work'],
+    ['a6', '/uses']
+  ];
+
   /* --- demo & video -------------------------------------------------------------
      Booking a personal demo is the third path beside login and signup. The
-     recorded walkthrough is Hebrew-only for now, so elsewhere it is not
-     offered. */
+     recorded walkthroughs exist in some languages only ($lib/videos.js), and
+     elsewhere they are not offered. */
   let demoOpen = $state(false);
   let videoOpen = $state(false);
   let videoId = $state('');
@@ -284,8 +241,6 @@
         }
       : null
   );
-  /* The concierge end to end (2:42), beside "more about the concierge" — for readers of
-     the language it is recorded in ($lib/videos.js). */
   const conciergeVideo = $derived(videoFor(VIDEO_CONCIERGE, $lang));
   function watchConcierge() {
     if (!conciergeVideo) return;
@@ -293,7 +248,6 @@
     videoTitle = $t('home.videos.conciergeLabel');
     videoOpen = true;
   }
-  /* Building a shop, beside the /shop strip — same language gate. */
   const shopVideo = $derived(videoFor(VIDEO_SHOP_BUILD, $lang));
   function watchShop() {
     if (!shopVideo) return;
@@ -301,7 +255,6 @@
     videoTitle = $t('home.videos.shopLabel');
     videoOpen = true;
   }
-  /* From an idea to a rikma, the full guide — in the hero's CTA row, same language gate. */
   const ideaVideo = $derived(videoFor(VIDEO_IDEA_TO_RIKMA, $lang));
   function watchIdea() {
     if (!ideaVideo) return;
@@ -312,7 +265,8 @@
 
   /* --- analytics: which control a home visit ended on (PLAN_INHOUSE_ANALYTICS §2).
      One capture listener on the root instead of an onclick per link, so a CTA
-     added later is counted without anyone remembering to. */
+     added later — the intent field's "intent:<chip>" — is counted without
+     anyone remembering to. */
   /** @type {HTMLDivElement | undefined} */
   let homeRoot = $state();
   $effect(() => {
@@ -367,20 +321,27 @@
   </span>
 {/snippet}
 
+{#snippet station(/** @type {number} */ n, /** @type {boolean} */ night = false)}
+  <span class="hm-station" class:hm-station-night={night}>
+    <span class="hm-station-n" dir="ltr">{n}</span>
+    {$t('home.mgr.cycle.station', { num: n })} · {$t(`home.mgr.cycle.s${n}`)}
+  </span>
+{/snippet}
+
 <div bind:this={homeRoot} class="hm" class:hm-plaindisplay={$locale === 'ar'} dir={$isRtl ? 'rtl' : 'ltr'}>
   <!-- ============ HEADER ============ -->
   <header class="hm-header">
     <a href="/" class="hm-home" aria-label={$t('home.nav.homeAria')}>{@render logo(28)}</a>
     <nav class="hm-anchors" aria-label={$t('home.nav.pageNav')}>
-      <a href="#split">{$t('home.sections.navSplit')}</a>
-      <a href="#consensus">{$t('home.consensus.eyebrow')}</a>
-      <a href="#circle">{$t('home.sections.navConcierge')}</a>
-      <a href="#features">{$t('home.sections.navFeatures')}</a>
+      <a href="#stitch">{$t('home.mgr.nav.how')}</a>
+      <a href="#verbs">{$t('home.mgr.nav.verbs')}</a>
+      <a href="#cycle">{$t('home.mgr.nav.cycle')}</a>
+      <a href="#lev">{$t('home.mgr.nav.lev')}</a>
       <a href="#pricing">{$t('home.pricing.nav')}</a>
       <a href="#faq">{$t('home.sections.navFaq')}</a>
-      <a href="/why" data-sveltekit-prefetch>{$t('home.nav.why')}</a>
+      <a href="/why" class="hm-anchor-more" data-sveltekit-prefetch>{$t('home.nav.why')}</a>
       <!-- Rikma 1 is the rikma that builds this site: its page is the "about us". -->
-      <a href="/project/1" data-sveltekit-prefetch>{$t('home.nav.whoBuilt')}</a>
+      <a href="/project/1" class="hm-anchor-more" data-sveltekit-prefetch>{$t('home.nav.whoBuilt')}</a>
     </nav>
     <div class="hm-header-actions">
       <AppearanceMenu compact drop="down" />
@@ -390,27 +351,17 @@
   </header>
 
   <!-- ============ HERO ============ -->
-  <section class="hm-hero" bind:this={heroEl}>
+  <section id="top" class="hm-hero" bind:this={heroEl}>
     <div class="hm-hero-copy">
-      <div class="hm-ticker">
-        <span class="hm-dot" aria-hidden="true"></span>
-        <span class="hm-ticker-text">
-          {#key currentHeadline}
-            <span
-              in:fly={{ x: headlineDir * 40, duration: 400, easing: cubicOut }}
-              out:fly={{ x: headlineDir * -40, duration: 400, easing: cubicIn }}
-              >{headlines[currentHeadline]}</span
-            >
-          {/key}
-        </span>
-        <span class="hm-ticker-dots" aria-hidden="true">
-          {#each headlines as _, i (i)}
-            <span class:on={i === currentHeadline}></span>
-          {/each}
-        </span>
-      </div>
+      <span class="hm-not">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="10" cy="10" r="8" />
+          <path d="M4.5 15.5 15.5 4.5" />
+        </svg>
+        {$t('home.mgr.hero.eyebrow')}
+      </span>
 
-      <h1 class="hm-h1">{$t('home.hero.h1')}</h1>
+      <h1 class="hm-h1">{$t('home.mgr.hero.h1')}</h1>
       <svg class="hm-underline" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true">
         <path
           d="M4 14 C 60 2, 110 22, 170 12 S 280 2, 330 13 S 400 18, 416 8"
@@ -421,19 +372,18 @@
         />
       </svg>
 
-      <p class="hm-lead">{$t('home.hero.lead')}</p>
+      <p class="hm-lead">{$t('home.mgr.hero.lead')}</p>
+
+      <HeroIntent id="hero-intent" />
 
       <div class="hm-cta-row">
-        <a href={regHref} class="hm-btn hm-btn-primary hm-btn-lg">
-          {$t('home.sections.ctaTop')} <span aria-hidden="true">{arrow}</span>
-        </a>
-        <button type="button" data-cta="demo" class="hm-btn hm-btn-outline hm-btn-lg" onclick={() => (demoOpen = true)}>
+        <button type="button" data-cta="demo" class="hm-btn hm-btn-outline" onclick={() => (demoOpen = true)}>
           {$t('demo.button')}
         </button>
-        <a href="#demo" class="hm-textlink">{$t('home.split.ctaSecondary')} ↓</a>
-        <a href="/structure" class="hm-textlink" data-sveltekit-prefetch>
-          {$t('home.nav.structure')} <span aria-hidden="true">{arrow}</span>
+        <a href={regHref} class="hm-textlink">
+          {$t('home.mgr.hero.startRikma')} <span aria-hidden="true">{arrow}</span>
         </a>
+        <a href="#demo" class="hm-textlink">{$t('home.split.ctaSecondary')} ↓</a>
         {#if ideaVideo}
           <button type="button" class="hm-textlink hm-watch" onclick={watchIdea}>
             <span aria-hidden="true">▶</span>
@@ -446,7 +396,7 @@
         <dl class="hm-stats">
           {#each heroStats as [count, key] (key)}
             <div>
-              <dt>{$t(`home.sections.${key}`)}</dt>
+              <dt>{$t(key)}</dt>
               <dd>{count}</dd>
             </div>
           {/each}
@@ -454,104 +404,250 @@
       {/if}
     </div>
 
-    <!-- Decoration: the page says in words everything the scene shows, so the
-         stage is hidden from assistive tech. "Hide" in the motion control
-         unmounts the canvas entirely; the chips stay, they are the formula. -->
-    <div class="hm-stage" aria-hidden="true" bind:this={stageEl}>
-      <div class="hm-stage-glow"></div>
-      <div class="hm-stage-canvas">
+    <!-- The stage: the thread-heart (WebGL, decoration) behind, the brief card
+         (HTML, real text) in front of it, and one moment at a time arriving
+         above it like a notification. "Hide" in the motion control unmounts
+         the canvas; the card and its words stay. -->
+    <div class="hm-stage" bind:this={stageEl}>
+      <div class="hm-stage-glow" aria-hidden="true"></div>
+      <div class="hm-stage-canvas" aria-hidden="true">
         {#if $sceneVisible}
           <Canvas>
             <ThreadHeart scroll={heroScroll} active={stageOnScreen} />
           </Canvas>
         {/if}
       </div>
-      {#each STAGE_CHIPS as [label, value, corner] (label)}
-        <span class="hm-chip hm-chip-{corner}">
-          <small>{$t(`home.hero.${label}`)}</small>
-          <b>{$t(`home.hero.${value}`)}</b>
+
+      <div class="hm-moment" aria-live="off">
+        <span class="hm-dot" aria-hidden="true"></span>
+        <span class="hm-moment-text">
+          {#key currentMoment}
+            <span
+              in:fly={{ y: 14, duration: 420, easing: cubicOut }}
+              out:fly={{ y: -14, duration: 320, easing: cubicIn }}>{moments[currentMoment]}</span
+            >
+          {/key}
         </span>
-      {/each}
-      <span class="hm-stage-result">{$t('home.hero.stageResult')}</span>
+        <span class="hm-moment-tag">{$t('home.mgr.hero.sample')}</span>
+      </div>
+
+      <div class="hm-brief">
+        <BriefCard />
+      </div>
     </div>
   </section>
 
-  <!-- ============ FORMULA ============
-       Straight after the hero on purpose: "so who pays me?" is the question a
-       lifelong employee arrives with, and nothing below makes sense until it
-       is answered. The calculator in #split is the same thing with your own
-       numbers, and this ends by pointing there. -->
-  <section id="formula" class="hm-section">
-    <FormulaStory />
-  </section>
+  <!-- ============ THE PROBLEM: where agreements live today ============ -->
+  <StitchStory />
 
-  <!-- ============ DOORS ============ -->
-  <section id="doors" class="hm-band">
-    <div class="hm-head-row">
-      <div>
-        <h2 class="hm-h2">{$t('home.audience.doorsTitle')}</h2>
-        <p class="hm-sub">{$t('home.audience.doorsSub')}</p>
-      </div>
-      <div class="hm-pill-row">
-        <a href="#demo" class="hm-btn hm-btn-outline">{$t('home.audience.a3')}</a>
-        <button type="button" data-cta="demo" class="hm-btn hm-btn-soft" onclick={() => (demoOpen = true)}>
-          {$t('home.audience.a4')} · {$t('demo.button')}
-        </button>
-        <a href="/structure" class="hm-textlink" data-sveltekit-prefetch>
-          {$t('home.audience.structureCta')} <span aria-hidden="true">{arrow}</span>
-        </a>
-      </div>
+  <!-- ============ TWO VERBS ============ -->
+  <section id="verbs" class="hm-section hm-verbs">
+    <div class="hm-center-head">
+      <span class="hm-eyebrow">{$t('home.mgr.verbs.eyebrow')}</span>
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.mgr.verbs.title')}</h2>
     </div>
-    <div class="hm-doors-grid">
-      {#each DOORS as [key, desc, href, icon], i (key)}
-        <a {href} class="hm-door" data-sveltekit-prefetch>
-          <span class="hm-icon" class:hm-icon-accent={i === 0}><EntityIcon kind={icon} size={22} /></span>
-          <span class="hm-door-title">{$t(`home.audience.${key}`)}</span>
-          <span class="hm-door-desc">{$t(`home.audience.${desc}`)}</span>
-          <span class="hm-door-arrow" aria-hidden="true">{arrow}</span>
-        </a>
-      {/each}
-    </div>
-  </section>
 
-  <!-- ============ PRICING ============
-       High on purpose: "how much does it cost?" is the first thing people look
-       for, and when it sat at the bottom of #discover nobody found it. -->
-  <section id="pricing" class="hm-section hm-pricing" aria-labelledby="hm-pricing-title">
-    <div class="hm-pricing-card">
-      <div class="hm-pricing-head">
-        <span class="hm-eyebrow">{$t('home.pricing.eyebrow')}</span>
-        <h2 id="hm-pricing-title" class="hm-h2">{$t('home.pricing.title')}</h2>
-        <span class="hm-pricing-free">{$t('home.pricing.free')}</span>
-      </div>
-      <div class="hm-pricing-body">
-        <p>{$t('home.pricing.costs')}</p>
-        <p>{$t('home.pricing.why')}</p>
-        <p class="hm-pricing-invite">{$t('home.pricing.invite')}</p>
+    <div class="hm-verbs-grid">
+      <article class="hm-verb">
+        <span class="hm-icon"><EntityIcon kind="wish" size={22} /></span>
+        <h3 class="hm-h3">{$t('home.mgr.verbs.needTitle')}</h3>
+        <ul class="hm-ticks">
+          {#each ['need1', 'need2', 'need3', 'need4'] as k (k)}
+            <li>{$t(`home.mgr.verbs.${k}`)}</li>
+          {/each}
+        </ul>
         <div class="hm-pill-row">
-          <a href={regHref} class="hm-btn hm-btn-ink">{$t('home.sections.modelCta')}</a>
-          <a href="/project/1/support" class="hm-btn hm-btn-outline" data-sveltekit-prefetch>
-            {$t('home.pricing.give')}
+          <a href="/wish/new" class="hm-btn hm-btn-ink" data-cta="verbs:need">
+            {$t('home.mgr.verbs.needCta')} <span aria-hidden="true">{arrow}</span>
           </a>
-          <a href="/project/1" class="hm-textlink" data-sveltekit-prefetch>
-            {$t('home.pricing.rikma')} <span aria-hidden="true">{arrow}</span>
-          </a>
+          <a href="/made-for-you" class="hm-textlink" data-sveltekit-prefetch>{$t('home.concierge.more')}</a>
+          {#if conciergeVideo}
+            <button type="button" class="hm-textlink hm-watch" onclick={watchConcierge}>
+              <span aria-hidden="true">▶</span>
+              {$t('home.videos.conciergeCta')}
+            </button>
+          {/if}
         </div>
+      </article>
+
+      <!-- the seam: two threads meeting in one heart - decoration only -->
+      <div class="hm-seam" aria-hidden="true">
+        <svg viewBox="0 0 60 200" preserveAspectRatio="none">
+          <path class="a" d="M8 0 C 8 70, 30 80, 30 100" />
+          <path class="b" d="M52 0 C 52 70, 30 80, 30 100" />
+          <path class="c" d="M30 112 L30 200" />
+        </svg>
+        <span class="hm-seam-heart">
+          <svg viewBox="0 0 26 24" width="22" height="20">
+            <path d="M13 22C6 17 2 13 2 8a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 24 8c0 5-4 9-11 14z" fill="currentColor" />
+          </svg>
+        </span>
       </div>
+
+      <article class="hm-verb hm-verb-do">
+        <span class="hm-icon hm-icon-accent"><EntityIcon kind="rikma" size={22} /></span>
+        <h3 class="hm-h3">{$t('home.mgr.verbs.doTitle')}</h3>
+        <ul class="hm-ticks">
+          {#each ['do1', 'do2', 'do3', 'do4'] as k (k)}
+            <li>{$t(`home.mgr.verbs.${k}`)}</li>
+          {/each}
+        </ul>
+        <div class="hm-pill-row">
+          <a href={regHref} class="hm-btn hm-btn-primary" data-cta="verbs:do">
+            {$t('home.mgr.verbs.doCta')} <span aria-hidden="true">{arrow}</span>
+          </a>
+          <a href="/shop" class="hm-textlink" data-sveltekit-prefetch>{$t('home.mgr.verbs.shopCta')}</a>
+          {#if shopVideo}
+            <button type="button" class="hm-textlink hm-watch" onclick={watchShop}>
+              <span aria-hidden="true">▶</span>
+              {$t('home.videos.shopCta')}
+            </button>
+          {/if}
+        </div>
+      </article>
+    </div>
+
+    <a href="#top" class="hm-verbs-close">
+      {$t('home.mgr.verbs.close')} <span aria-hidden="true">↑</span>
+    </a>
+  </section>
+
+  <!-- ============ ONE DAY OF SHIRA ============ -->
+  <section id="day" class="hm-band hm-day">
+    <div class="hm-day-head">
+      <span class="hm-eyebrow">{$t('home.mgr.day.eyebrow')}</span>
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.mgr.day.title')}</h2>
+      <p class="hm-body">{$t('home.mgr.day.note')}</p>
+    </div>
+    <ol class="hm-day-list">
+      {#each DAY as d (d.n)}
+        <li class:hm-day-key={d.n === '3'}>
+          <time class="hm-day-time" dir="ltr">{$t(`home.mgr.day.t${d.n}`)}</time>
+          <span class="hm-day-knot" aria-hidden="true"></span>
+          <div class="hm-day-body">
+            {#if d.role}
+              <span class="hm-day-role hm-day-{d.role}">{$t(`home.mgr.day.${d.role}`)}</span>
+            {/if}
+            <p>{$t(`home.mgr.day.d${d.n}`)}</p>
+          </div>
+        </li>
+      {/each}
+    </ol>
+  </section>
+
+  <!-- ============ THE AGREEMENT CYCLE ============ -->
+  <section id="cycle" class="hm-section hm-cycle">
+    <div class="hm-center-head">
+      <span class="hm-eyebrow">{$t('home.mgr.cycle.eyebrow')}</span>
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.mgr.cycle.title')}</h2>
+      <p class="hm-body">{$t('home.mgr.cycle.lead')}</p>
+    </div>
+
+    <nav class="hm-rail" aria-label={$t('home.mgr.cycle.title')}>
+      <ol>
+        {#each STATIONS as s (s.n)}
+          <li>
+            <a href={s.href}>
+              <span class="hm-rail-dot"><EntityIcon kind={s.icon} size={20} /></span>
+              <span class="hm-rail-n" dir="ltr">{s.n}</span>
+              <span class="hm-rail-name">{$t(`home.mgr.cycle.s${s.n}`)}</span>
+            </a>
+          </li>
+        {/each}
+      </ol>
+    </nav>
+
+    <div class="hm-st-pair">
+      <article id="st-1" class="hm-st-card">
+        {@render station(1)}
+        <p class="hm-h3">{$t('home.mgr.cycle.s1d')}</p>
+        <a href="/demand" class="hm-textlink" data-sveltekit-prefetch>
+          {$t('home.mgr.cycle.s1cta')} <span aria-hidden="true">{arrow}</span>
+        </a>
+      </article>
+      <article id="st-2" class="hm-st-card">
+        {@render station(2)}
+        <p class="hm-h3">{$t('home.mgr.cycle.s2d')}</p>
+        <a href="/guid/ai" class="hm-textlink" data-sveltekit-prefetch>
+          {$t('home.mgr.cycle.s2cta')} <span aria-hidden="true">{arrow}</span>
+        </a>
+      </article>
     </div>
   </section>
 
-  <!-- ============ SPLIT ============ -->
-  <section id="split" class="hm-section hm-split">
-    <div class="hm-split-copy">
-      <span class="hm-eyebrow">{$t('home.split.eyebrow')}</span>
-      <h2 class="hm-h2 hm-h2-xl">{$t('home.split.title')}</h2>
-      <p class="hm-body">{$t('home.split.lead')}</p>
-      <ul class="hm-pains">
-        {#each ['f1', 'f2', 'f3', 'f4'] as f (f)}
-          <li><span dir="ltr" class="hm-tag">50/50</span><span>{$t(`home.split.${f}`)}</span></li>
+  <!-- station 3: agreed (the night band) -->
+  <section id="consensus" class="hm-night">
+    <div class="hm-night-copy">
+      {@render station(3, true)}
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.consensus.title')}</h2>
+      <p class="hm-body hm-night-lead">{$t('home.mgr.cycle.s3d')}</p>
+      <p class="hm-body">{$t('home.summary.s2')}</p>
+      <ul class="hm-choices">
+        {#each ['c1', 'c2', 'c3'] as c (c)}
+          <li>
+            <b>{$t(`home.consensus.${c}_t`)}</b>
+            <span>{$t(`home.consensus.${c}_d`)}</span>
+          </li>
         {/each}
       </ul>
+      <a href="/consensus" class="hm-btn hm-btn-night hm-btn-lg">
+        {$t('home.consensus.cta')} <span aria-hidden="true">{arrow}</span>
+      </a>
+    </div>
+
+    <!-- An illustration of a vote card, not a control: the "buttons" are
+         spans, so nothing here pretends to be pressable. -->
+    <figure class="hm-vote" aria-label={$t('home.consensus.vote.caption')}>
+      <div class="hm-vote-top">
+        <span class="hm-badge">{$t('home.consensus.vote.open')}</span>
+        <span class="hm-muted hm-vote-clock">
+          <EntityIcon kind="timer" size={15} />{$t('home.consensus.vote.left')}
+        </span>
+      </div>
+      <p class="hm-h3">{$t('home.consensus.vote.title')}</p>
+      <div class="hm-vote-people">
+        <span class="hm-avatars" aria-hidden="true">
+          <span style:background={PALETTE[0]}></span>
+          <span style:background={PALETTE[1]}></span>
+          <span style:background={PALETTE[2]}></span>
+          <span class="hm-avatar-wait"></span>
+        </span>
+        <span class="hm-muted">{$t('home.consensus.vote.count', { approved: 3, total: 4 })}</span>
+      </div>
+      <span class="hm-vote-progress" aria-hidden="true"><span></span></span>
+      <span class="hm-vote-actions" aria-hidden="true">
+        <span class="on">{$t('home.consensus.vote.approve')}</span>
+        <span>{$t('home.consensus.vote.talk')}</span>
+        <span>{$t('home.consensus.vote.counter')}</span>
+      </span>
+      <figcaption class="hm-muted">{$t('home.consensus.vote.note')}</figcaption>
+    </figure>
+  </section>
+
+  <!-- station 4: counted. "So who pays me?" is the question a lifelong
+       employee arrives with; the formula answers it without words in the SVG. -->
+  <section id="formula" class="hm-section hm-st4">
+    <div class="hm-st-intro">
+      {@render station(4)}
+      <p class="hm-h3">{$t('home.mgr.cycle.s4d')}</p>
+    </div>
+    <FormulaStory />
+    <p class="hm-yours-line">
+      <b>{$t('home.yours.quote')}</b>
+      <a href="/its-yours" class="hm-textlink" data-sveltekit-prefetch>
+        {$t('home.yours.cta')} <span aria-hidden="true">{arrow}</span>
+      </a>
+    </p>
+  </section>
+
+  <!-- station 5: split. The H2 stays: "50/50 is not fairness" is the long
+       tail this page ranks for. The four 50/50 pains are on /partnership. -->
+  <section id="split" class="hm-section hm-split">
+    <div class="hm-split-copy">
+      {@render station(5)}
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.split.title')}</h2>
+      <p class="hm-body">{$t('home.split.lead')}</p>
+      <p class="hm-body hm-split-five">{$t('home.mgr.cycle.s5d')}</p>
     </div>
 
     <div class="hm-card hm-compare">
@@ -621,247 +717,88 @@
     {/if}
   </section>
 
-  <!-- ============ CONSENSUS (the night band) ============ -->
-  <section id="consensus" class="hm-night">
-    <div class="hm-night-copy">
-      <span class="hm-eyebrow hm-eyebrow-night"
-        ><span class="hm-dot" aria-hidden="true"></span>{$t('home.consensus.eyebrow')}</span
-      >
-      <h2 class="hm-h2 hm-h2-xl">{$t('home.consensus.title')}</h2>
-      <p class="hm-body">{$t('home.summary.s2')}</p>
-      <ul class="hm-choices">
-        {#each ['c1', 'c2', 'c3'] as c (c)}
-          <li>
-            <b>{$t(`home.consensus.${c}_t`)}</b>
-            <span>{$t(`home.consensus.${c}_d`)}</span>
-          </li>
-        {/each}
-      </ul>
-      <a href="/consensus" class="hm-btn hm-btn-night hm-btn-lg">
-        {$t('home.consensus.cta')} <span aria-hidden="true">{arrow}</span>
-      </a>
+  <!-- station 6: summed up - and back to where the page started -->
+  <section id="st-6" class="hm-section hm-st6">
+    <div class="hm-st6-card">
+      {@render station(6)}
+      <p class="hm-h2">{$t('home.mgr.cycle.s6d')}</p>
+      <a href="#top" class="hm-textlink">{$t('home.mgr.cycle.s6cta')} <span aria-hidden="true">↑</span></a>
     </div>
-
-    <!-- An illustration of a vote card, not a control: the "buttons" are
-         spans, so nothing here pretends to be pressable. -->
-    <figure class="hm-vote" aria-label={$t('home.consensus.vote.caption')}>
-      <div class="hm-vote-top">
-        <span class="hm-badge">{$t('home.consensus.vote.open')}</span>
-        <span class="hm-muted hm-vote-clock">
-          <EntityIcon kind="timer" size={15} />{$t('home.consensus.vote.left')}
-        </span>
-      </div>
-      <p class="hm-h3">{$t('home.consensus.vote.title')}</p>
-      <div class="hm-vote-people">
-        <span class="hm-avatars" aria-hidden="true">
-          <span style:background={PALETTE[0]}></span>
-          <span style:background={PALETTE[1]}></span>
-          <span style:background={PALETTE[2]}></span>
-          <span class="hm-avatar-wait"></span>
-        </span>
-        <span class="hm-muted">{$t('home.consensus.vote.count', { approved: 3, total: 4 })}</span>
-      </div>
-      <span class="hm-vote-progress" aria-hidden="true"><span></span></span>
-      <span class="hm-vote-actions" aria-hidden="true">
-        <span class="on">{$t('home.consensus.vote.approve')}</span>
-        <span>{$t('home.consensus.vote.talk')}</span>
-        <span>{$t('home.consensus.vote.counter')}</span>
-      </span>
-      <figcaption class="hm-muted">{$t('home.consensus.vote.note')}</figcaption>
-    </figure>
   </section>
 
-  <!-- ============ IT'S YOURS ============
-       One sentence and one paragraph; the argument is the /its-yours essay. -->
-  <section id="yours" class="hm-section hm-yours">
-    <!-- a crack in the ground, stitched shut in pink - decoration only -->
-    <svg viewBox="0 0 160 40" width="160" height="40" aria-hidden="true">
-      <path class="g" d="M4 20 H58 M102 20 H156" />
-      <path class="c" d="M58 20 L66 28 L74 22 L82 32 L90 22 L102 20" />
-      {#each [66, 80, 94] as x (x)}
-        <path class="s" d="M{x - 5} 14 L{x + 5} 30 M{x + 5} 14 L{x - 5} 30" />
-      {/each}
-    </svg>
-    <span class="hm-eyebrow">{$t('home.yours.eyebrow')}</span>
-    <p class="hm-yours-quote">{$t('home.yours.quote')}</p>
-    <p class="hm-body">{$t('home.yours.lead')}</p>
-    <a href="/its-yours" class="hm-textlink" data-sveltekit-prefetch>
-      {$t('home.yours.cta')} <span aria-hidden="true">{arrow}</span>
-    </a>
-  </section>
-
-  <!-- ============ CIRCLE + CONCIERGE ============ -->
-  <section id="circle" class="hm-section">
+  <!-- ============ LEV ============ -->
+  <section id="lev" class="hm-band hm-lev">
     <div class="hm-center-head">
-      <span class="hm-eyebrow">{$t('home.circle.eyebrow')}</span>
-      <h2 class="hm-h2 hm-h2-xl">{$t('home.circle.title')}</h2>
-      <p class="hm-body">{$t('home.circle.lead')}</p>
+      <span class="hm-eyebrow">{$t('home.mgr.lev.eyebrow')}</span>
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.mgr.lev.title')}</h2>
     </div>
 
-    <div class="hm-circle-grid">
-      <div class="hm-ring-wrap">
-        <div class="hm-ring">
-          <!-- Decoration: every word the ring carries is in the list below it,
-               in travel order, so a screen reader gets the sequence without
-               hearing five arrow glyphs. -->
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy={RING_CY} r="20" class="hm-ring-disc" />
-            <circle cx="50" cy={RING_CY} r={RING_R} class="hm-ring-line" />
-            {#each ringHeads as head (head.key)}
-              <path
-                d="M-2,-2.6 L2,0 L-2,2.6"
-                class="hm-ring-head"
-                transform="translate({head.x} {head.y}) rotate({head.r})"
-              />
-            {/each}
-            {#each ringEntries as e (e.key)}
-              <line x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} class="hm-ring-entry" />
-              <polygon
-                points="0,-2.6 5,0 0,2.6"
-                class="hm-ring-entry-head"
-                transform="translate({e.x2} {e.y2}) rotate({e.r})"
-              />
-            {/each}
-          </svg>
-          <p class="hm-ring-core" style:top="{RING_CY}%">{$t('home.circle.core')}</p>
-          <ol>
-            {#each ringNodes as node (node.key)}
-              <li class:entry={node.entry} style:left="{node.x}%" style:top="{node.y}%">
-                {$t(`home.circle.${node.key}`)}
-              </li>
-            {/each}
-          </ol>
-        </div>
-        <ul class="hm-ring-legend">
-          {#each ringEntries as e (e.key)}
-            <li>
-              <span aria-hidden="true" class:hm-flip={$isRtl}>➜</span>
-              {$t(`home.circle.${RING_ENTRY[e.key]}`)}
-            </li>
-          {/each}
-        </ul>
-        <a href="/structure" class="hm-textlink hm-ring-more">{$t('home.circle.structureCta')}</a>
-      </div>
+    <div class="hm-lev-grid">
+      {#each LEV_JOBS as j (j)}
+        <article class="hm-lev-job">
+          <h3 class="hm-lev-verb">{$t(`home.mgr.lev.${j}`)}</h3>
+          <p class="hm-muted">{$t(`home.mgr.lev.${j}d`)}</p>
+          <p class="hm-lev-say">
+            <span class="hm-lev-say-mark" aria-hidden="true">✦</span>
+            <span>{$t(`home.mgr.lev.${j}ex`)}</span>
+          </p>
+        </article>
+      {/each}
+      <article class="hm-lev-never">
+        <h3 class="hm-lev-verb">{$t('home.mgr.lev.never')}</h3>
+        <p>{$t('home.mgr.lev.neverD')}</p>
+        <p class="hm-lev-rule">{$t('home.mgr.lev.rule')}</p>
+      </article>
+    </div>
 
-      <div id="concierge" class="hm-concierge">
-        <span class="hm-badge hm-badge-gold">{$t('home.sections.navConcierge')}</span>
-        <h3 class="hm-h2">{$t('home.concierge.title')}</h3>
-        <p class="hm-body">{$t('home.concierge.subtitle')}</p>
-        <form class="hm-wish" onsubmit={startWish}>
-          <label for="hm-wish" class="hm-sr">{$t('home.concierge.wishLabel')}</label>
-          <input
-            id="hm-wish"
-            type="text"
-            maxlength="120"
-            bind:value={wishText}
-            placeholder={$t('home.concierge.wishPlaceholder')}
-          />
-          <button type="submit" data-cta="wish" class="hm-btn hm-btn-primary">{$t('home.concierge.customerCta')}</button>
-        </form>
-        <p class="hm-flow">{$t('home.concierge.flow')}</p>
+    <div class="hm-lev-notes">
+      <p>
+        {$t('home.mgr.lev.mcp')}
+        <a href="/mcp" class="hm-inline-link" data-sveltekit-prefetch>{$t('home.mgr.lev.mcpCta')}</a>
+      </p>
+      <p>
+        {$t('home.mgr.lev.also')}
+        <a href="/guid" class="hm-inline-link" data-sveltekit-prefetch>{$t('home.mgr.lev.alsoCta')}</a>
+      </p>
+      <p class="hm-muted">{$t('home.platform.agentsNote')}</p>
+    </div>
+
+    <!-- The live peek: a working demo of the inside, before signing up. -->
+    <div id="demo" class="hm-peek">
+      <div class="hm-peek-head">
+        <h3 class="hm-h2">{$t('home.mgr.lev.peekTitle')}</h3>
+        <p class="hm-muted">{$t('home.peek.sub')}</p>
+      </div>
+      <ProductPeek bare />
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============
+       After Lev, opening with the neutrality line: a marketplace earns from
+       attention and match fees, so "we don't charge for search or leads" is
+       the sharpest proof this is not one. -->
+  <section id="pricing" class="hm-section hm-pricing" aria-labelledby="hm-pricing-title">
+    <div class="hm-pricing-card">
+      <div class="hm-pricing-head">
+        <span class="hm-eyebrow">{$t('home.pricing.eyebrow')}</span>
+        <h2 id="hm-pricing-title" class="hm-h2">{$t('home.pricing.title')}</h2>
+        <span class="hm-pricing-free">{$t('home.pricing.free')}</span>
+      </div>
+      <div class="hm-pricing-body">
+        <p class="hm-pricing-neutral">{$t('home.mgr.pricing.neutral')}</p>
+        <p>{$t('home.pricing.costs')}</p>
+        <p>{$t('home.pricing.why')}</p>
+        <p class="hm-pricing-invite">{$t('home.pricing.invite')}</p>
         <div class="hm-pill-row">
-          <a href="/made-for-you" class="hm-textlink">{$t('home.concierge.more')}</a>
-          {#if conciergeVideo}
-            <button type="button" class="hm-textlink hm-watch" onclick={watchConcierge}>
-              <span aria-hidden="true">▶</span>
-              {$t('home.videos.conciergeCta')}
-            </button>
-          {/if}
-        </div>
-        <div class="hm-provider">
-          <div>
-            <b>{$t('home.concierge.providerTitle')}</b>
-            <span class="hm-muted">{$t('home.concierge.providerShort')}</span>
-          </div>
-          <!-- The supplier's own door (PLAN_SUPPLIER_GROWTH SG1): their card from a
-               link, a catalog or a sentence, seen before any account. A member
-               landing there is sent on to /onboard/business. -->
-          <a href="/join/supplier" class="hm-textlink" data-sveltekit-prefetch>
-            {$t('home.concierge.providerCta')} <span aria-hidden="true">{arrow}</span>
+          <a href={regHref} class="hm-btn hm-btn-ink">{$t('home.sections.modelCta')}</a>
+          <a href="/project/1/support" class="hm-btn hm-btn-outline" data-sveltekit-prefetch>
+            {$t('home.pricing.give')}
+          </a>
+          <a href="/project/1" class="hm-textlink" data-sveltekit-prefetch>
+            {$t('home.pricing.rikma')} <span aria-hidden="true">{arrow}</span>
           </a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ FEATURES ============ -->
-  <section id="features" class="hm-band">
-    <div class="hm-head-row">
-      <div>
-        <h2 class="hm-h2">{$t('home.sections.featuresTitle')}</h2>
-        <p class="hm-sub">{$t('home.sections.featuresSub')}</p>
-      </div>
-    </div>
-    <div class="hm-bento">
-      <!-- The live peek is the big tile: a working demo of the inside of the
-           system, before signing up. -->
-      <div id="demo" class="hm-tile hm-tile-big">
-        <div>
-          <h3 class="hm-h3">{$t('home.peek.title')}</h3>
-          <p class="hm-muted">{$t('home.peek.sub')}</p>
-        </div>
-        <ProductPeek bare />
-      </div>
-      {#each SIDE_FEATURES as [icon, key] (key)}
-        <div class="hm-tile" class:hm-tile-dark={key === 'aiBot'}>
-          <span class="hm-icon"><EntityIcon kind={icon} size={22} /></span>
-          <h3 class="hm-h4">{$t(`home.platform.${key}_t`)}</h3>
-          <p class="hm-muted">{$t(`home.platform.${key}_d`)}</p>
-        </div>
-      {/each}
-    </div>
-
-    <p class="hm-body hm-agents-note">{$t('home.platform.agentsNote')}</p>
-
-    <a href="/shop" class="hm-shop-strip" data-sveltekit-prefetch>
-      <span class="hm-icon hm-shop-strip-icon"><EntityIcon kind="store" size={22} /></span>
-      <span class="hm-shop-strip-body">
-        <span class="hm-eyebrow">{$t('home.shop.eyebrow')}</span>
-        <strong>{$t('home.shop.stripTitle')}</strong>
-        <span class="hm-muted">{$t('home.shop.stripDesc')}</span>
-      </span>
-      <span class="hm-shop-strip-cta">
-        {$t('home.shop.cta')}
-        <span aria-hidden="true" class="hm-door-arrow">{arrow}</span>
-      </span>
-    </a>
-    {#if shopVideo}
-      <button type="button" class="hm-textlink hm-watch hm-shop-watch" onclick={watchShop}>
-        <span aria-hidden="true">▶</span>
-        {$t('home.videos.shopCta')}
-      </button>
-    {/if}
-  </section>
-
-  <!-- ============ DISCOVER + PRICE ============ -->
-  <section id="discover" class="hm-section hm-discover">
-    <div>
-      <h2 class="hm-h2">{$t('home.discover.title')}</h2>
-      <p class="hm-sub">{$t('home.discover.sub')}</p>
-    </div>
-    <div class="hm-discover-grid">
-      {#each discoverLinks as { icon, count, key, href } (key)}
-        <a {href} class="hm-count">
-          {#if statsLoaded && count > 0}
-            <span class="hm-count-n">{count}</span>
-          {:else}
-            <span class="hm-icon"><EntityIcon kind={icon} size={22} /></span>
-          {/if}
-          <span class="hm-count-label">{$t(`home.discover.${key}`)}</span>
-          <span class="hm-count-go">{$t('home.discover.view')} <span aria-hidden="true">{arrow}</span></span>
-        </a>
-      {/each}
-      <a href="/demand" class="hm-count hm-count-map">
-        <svg viewBox="0 0 200 120" aria-hidden="true">
-          <path d="M40 40L96 28L150 62L70 86Z" />
-          <circle cx="40" cy="40" r="4" /><circle cx="96" cy="28" r="6" class="g" />
-          <circle cx="150" cy="62" r="4" /><circle cx="70" cy="86" r="5" class="p" />
-          <circle cx="170" cy="20" r="3" />
-        </svg>
-        <span class="hm-count-label">{$t('home.discover.map')}</span>
-        <span class="hm-count-sub">{$t('home.discover.mapSub')}</span>
-        <span class="hm-count-go">{$t('home.discover.view')} <span aria-hidden="true">{arrow}</span></span>
-      </a>
     </div>
   </section>
 
@@ -869,12 +806,15 @@
   <section id="faq" class="hm-section hm-faq">
     <div class="hm-faq-list">
       <h2 class="hm-h2">{$t('home.sections.faqTitle')}</h2>
-      {#each FAQ as q, i (q)}
+      {#each FAQ as [q, a], i (q)}
         <details class="hm-q" open={i === 0}>
-          <summary>{$t(`home.maze.faq.q${q}`)}</summary>
-          <p>{$t(`home.maze.faq.a${q}`)}</p>
+          <summary>{$t(q)}</summary>
+          <p>{$t(a)}</p>
         </details>
       {/each}
+      <a href="/faq" class="hm-textlink" data-sveltekit-prefetch>
+        {$t('home.nav.faq')} <span aria-hidden="true">{arrow}</span>
+      </a>
     </div>
     <div class="hm-deeper">
       <span class="hm-eyebrow">{$t('home.deeper.eyebrow')}</span>
@@ -890,13 +830,23 @@
             <b>{$t(`home.${card.key}.eyebrow`)}</b>
             <span class="hm-muted">{$t(`home.${card.key}.title`)}</span>
           </span>
-          <span aria-hidden="true" class="hm-door-arrow">{arrow}</span>
+          <span aria-hidden="true" class="hm-go-arrow">{arrow}</span>
         </a>
       {/each}
     </div>
+
+    <nav class="hm-more" aria-label={$t('home.mgr.moreWays')}>
+      <span class="hm-more-label">{$t('home.mgr.moreWays')}</span>
+      {#each DOORS as [key, href] (key)}
+        <a {href} data-sveltekit-prefetch>{$t(`home.audience.${key}`)}</a>
+      {/each}
+      <a href="/structure" class="hm-more-map" data-sveltekit-prefetch>
+        {$t('home.audience.structureCta')} <span aria-hidden="true">{arrow}</span>
+      </a>
+    </nav>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
+  <!-- ============ FINAL CTA: the field again ============ -->
   <section class="hm-final">
     <svg viewBox="0 0 120 110" width="88" height="80" aria-hidden="true">
       <path
@@ -908,8 +858,11 @@
         class="b"
       />
     </svg>
-    <h2 class="hm-h2 hm-h2-xl">{$t('home.sections.ctaFinalTitle')}</h2>
-    <p>{$t('home.sections.ctaFinalSub')}</p>
+    <h2 class="hm-h2 hm-h2-xl">{$t('home.mgr.final.title')}</h2>
+    <p>{$t('home.mgr.final.sub')}</p>
+    <div class="hm-final-field">
+      <HeroIntent id="final-intent" compact />
+    </div>
     <div class="hm-pill-row">
       <a href={regHref} class="hm-btn hm-btn-final hm-btn-lg">{$t('home.cta.register')}</a>
       <button type="button" data-cta="demo" class="hm-btn hm-btn-final-outline hm-btn-lg" onclick={() => (demoOpen = true)}>
@@ -925,7 +878,6 @@
       {$t('home.nav.whoBuiltCta')} <span aria-hidden="true">{arrow}</span>
     </a>
   </section>
-
   <!-- ============ FOOTER ============ -->
   <footer class="hm-footer">
     <!-- The Store badge rides with the logo, at the footer's top start: the far
@@ -1149,6 +1101,14 @@
       padding-bottom: 0;
     }
   }
+  /* A global rule (`.tiptap p, h1, h2, h3, a, li, ul`, its selector list
+     missing the prefix) gives every heading and list the background of its
+     parent. On a gradient band that paints a flat box behind the text, so
+     here they are transparent again; a list with its own fill is declared
+     later and still wins. */
+  .hm :is(h1, h2, h3, ul, li) {
+    background-color: transparent;
+  }
   /* :where() keeps this at element specificity, so a link's own class (the
      dark map card, a button) always wins over "inherit". */
   :where(.hm) a {
@@ -1158,18 +1118,6 @@
   .hm section,
   .hm [id] {
     scroll-margin-top: 80px;
-  }
-  .hm-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  .hm-flip {
-    display: inline-block;
-    transform: scaleX(-1);
   }
 
   .hm-logo {
@@ -1194,6 +1142,12 @@
     line-height: 1.04;
     letter-spacing: -0.5px;
     color: var(--hm-ink);
+    text-wrap: balance;
+  }
+  /* Cyrillic and Spanish run a third longer than the Hebrew this was set for */
+  :global(html[lang='ru']) .hm-h1,
+  :global(html[lang='es']) .hm-h1 {
+    font-size: clamp(34px, 4.4vw, 60px);
   }
   .hm-underline {
     width: min(420px, 70%);
@@ -1344,6 +1298,8 @@
     font-weight: 700;
     font-size: 16px;
     color: var(--hm-goldink);
+    /* the global tiptap rule would paint the band's colour flat under it */
+    background-color: transparent;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -1390,11 +1346,6 @@
     font-size: 13px;
     font-weight: 700;
   }
-  .hm-badge-gold {
-    background: var(--hm-gold);
-    color: var(--hm-gold-ink);
-    font-size: 14px;
-  }
   .hm-card {
     background: var(--hm-surface);
     border: 1px solid var(--hm-line);
@@ -1413,13 +1364,6 @@
     display: flex;
     flex-direction: column;
     gap: 28px;
-  }
-  .hm-head-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px 40px;
   }
   .hm-center-head {
     display: flex;
@@ -1453,10 +1397,24 @@
   .hm-anchors {
     display: none;
     flex: 1;
-    gap: 28px;
+    min-width: 0;
+    gap: clamp(14px, 1.4vw, 28px);
     font-weight: 500;
-    font-size: 16px;
+    font-size: 15px;
     color: var(--hm-ink2);
+  }
+  /* a label never breaks in two: long locales (ru, es) drop the two page
+     links below 1360px instead of stacking the bar onto two lines */
+  .hm-anchors a {
+    white-space: nowrap;
+  }
+  .hm-anchor-more {
+    display: none;
+  }
+  @media (min-width: 1360px) {
+    .hm-anchor-more {
+      display: inline;
+    }
   }
   .hm-anchors a:hover {
     color: var(--hm-accent);
@@ -1481,96 +1439,83 @@
     }
   }
 
+
   /* ===== hero ============================================================= */
   .hm-hero {
     position: relative;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 24px var(--hm-gutter) 48px;
+    gap: 40px;
+    padding: 28px var(--hm-gutter) 72px;
     background:
       radial-gradient(ellipse 60% 70% at 22% 45%, var(--hm-glow-a) 0%, transparent 70%),
       radial-gradient(ellipse 50% 60% at 80% 10%, var(--hm-glow-b) 0%, transparent 70%),
       var(--hm-bg);
   }
   .hm-hero-copy {
-    order: 2;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 20px;
     align-items: flex-start;
+    min-width: 0;
   }
   .hm-stage {
-    order: 1;
     position: relative;
-    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    min-height: 560px;
+    padding-top: 8px;
   }
-  @media (min-width: 900px) {
+  @media (min-width: 1000px) {
     .hm-hero {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
       align-items: center;
-      gap: 40px;
+      gap: 56px;
       min-height: calc(100vh - 68px);
-      max-height: 860px;
-      padding-block: 48px 64px;
+      padding-block: 40px 80px;
     }
     .hm-hero-copy {
-      order: 0;
-      gap: 26px;
+      gap: 24px;
     }
     .hm-stage {
-      order: 0;
-      height: 580px;
+      min-height: 700px;
+      justify-content: flex-start;
     }
   }
 
-  .hm-ticker {
+  /* "Not another marketplace": a small seal, not the headline */
+  .hm-not {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    max-width: 100%;
-    padding: 7px 14px;
+    gap: 8px;
+    padding: 6px 14px 6px 12px;
     border-radius: var(--hm-pill);
     background: var(--hm-surface);
     border: 1px solid var(--hm-line);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
     color: var(--hm-ink2);
   }
-  .hm-ticker-text {
-    display: grid;
-    overflow: hidden;
-  }
-  .hm-ticker-text > span {
-    grid-area: 1 / 1;
-    white-space: nowrap;
-  }
-  .hm-ticker-dots {
-    display: flex;
-    gap: 4px;
-  }
-  .hm-ticker-dots span {
-    width: 4px;
-    height: 4px;
-    border-radius: 4px;
-    background: var(--hm-line);
-    transition: width 0.3s;
-  }
-  .hm-ticker-dots span.on {
-    width: 14px;
-    background: var(--hm-accent);
+  .hm-not svg {
+    fill: none;
+    stroke: var(--hm-accent);
+    stroke-width: 2.2;
+    stroke-linecap: round;
   }
 
   .hm-cta-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 6px 18px;
   }
   .hm-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 28px;
+    gap: 16px 32px;
     margin: 0;
     padding-top: 18px;
     border-top: 1px solid var(--hm-line);
@@ -1586,6 +1531,7 @@
     font-weight: 700;
     font-size: 30px;
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
   .hm-stats dt {
     font-size: 14px;
@@ -1595,7 +1541,7 @@
   /* the stage */
   .hm-stage-glow {
     position: absolute;
-    inset: 8%;
+    inset: 4% 4% 12%;
     border-radius: 50%;
     background: radial-gradient(
       circle,
@@ -1603,130 +1549,676 @@
       color-mix(in srgb, var(--hm-glow-a) 60%, transparent) 45%,
       transparent 72%
     );
+    pointer-events: none;
   }
   :global(html.business) .hm-stage-glow {
     background: radial-gradient(circle, var(--hm-glow-a) 0%, transparent 70%);
   }
+  /* The heart floats high and large behind the card: the weave the brief
+     comes out of. It is decoration; the card in front carries the words. */
   .hm-stage-canvas {
     position: absolute;
-    inset: 0;
-  }
-  .hm-chip {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    padding: 6px 12px;
-    border-radius: 14px;
-    background: var(--hm-surface);
-    border: 1px solid var(--hm-line);
-    box-shadow: 0 8px 24px rgb(87 64 16 / 0.1);
+    inset: -4% -8% 42%;
     pointer-events: none;
   }
-  :global(html.business) .hm-chip {
-    border-radius: 6px;
+  .hm-moment {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(100%, 440px);
+    padding: 9px 10px 9px 14px;
+    border-radius: var(--hm-pill);
+    background: color-mix(in srgb, var(--hm-surface) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--hm-line);
+    box-shadow: 0 14px 34px -16px rgb(43 33 16 / 0.35);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--hm-ink2);
   }
-  .hm-chip small {
-    font-size: 12px;
+  .hm-moment-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .hm-moment-text > span {
+    grid-area: 1 / 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .hm-moment-tag {
+    flex-shrink: 0;
+    padding: 2px 9px;
+    border-radius: var(--hm-pill);
+    border: 1px dashed var(--hm-muted);
+    font-size: 11.5px;
+    font-weight: 700;
     color: var(--hm-muted);
   }
-  .hm-chip b {
-    font-size: 15px;
-    font-weight: 800;
+  .hm-brief {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 150px 28px 150px;
   }
-  .hm-chip-tr {
-    top: 4%;
-    inset-inline-start: 2%;
-  }
-  .hm-chip-tl {
-    top: 2%;
-    inset-inline-end: 0;
-  }
-  .hm-chip-br {
-    bottom: 4%;
-    inset-inline-start: 0;
-  }
-  .hm-chip-bl {
-    bottom: 2%;
-    inset-inline-end: 2%;
-  }
-  .hm-stage-result {
+  /* the moment arrives at the top of the stage, over the heart */
+  .hm-moment {
     position: absolute;
-    left: 50%;
-    bottom: 13%;
-    transform: translateX(-50%);
-    padding: 6px 14px;
-    border-radius: var(--hm-pill);
-    background: var(--hm-ink);
-    color: var(--hm-bg);
-    font-weight: 700;
-    font-size: 14px;
-    white-space: nowrap;
-    pointer-events: none;
+    top: 0;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: fit-content;
   }
-  @media (min-width: 900px) {
-    .hm-chip b {
-      font-size: 19px;
-    }
-    .hm-chip small {
-      font-size: 13px;
-    }
-    .hm-stage-result {
-      bottom: 6%;
-      font-size: 15px;
+  @media (max-width: 520px) {
+    .hm-brief {
+      padding: 120px 8px 110px;
     }
   }
 
-  /* ===== doors ============================================================ */
-  .hm-doors-grid {
+  /* ===== two verbs ======================================================== */
+  .hm-verbs-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 16px;
+    max-width: 1120px;
+    margin: 0 auto;
   }
-  @media (min-width: 640px) {
-    .hm-doors-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  /* Eight doors: only divisors of eight per row (2×4, 4×2), so no row is
-     ever left with a lone card. */
   @media (min-width: 900px) {
-    .hm-doors-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+    .hm-verbs-grid {
+      grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
     }
   }
-  .hm-door {
+  .hm-verb {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 22px;
-    border-radius: var(--hm-radius);
-    background: var(--hm-bg);
+    gap: 16px;
+    padding: clamp(22px, 3vw, 36px);
+    border-radius: var(--hm-radius-lg);
+    background: var(--hm-surface);
     border: 1px solid var(--hm-line);
+    box-shadow: var(--hm-shadow);
+  }
+  .hm-verb-do {
+    background:
+      radial-gradient(ellipse 80% 60% at 100% 0%, var(--hm-accent-soft) 0%, transparent 70%),
+      var(--hm-surface);
+  }
+  .hm-verb .hm-pill-row {
+    margin-top: auto;
+  }
+  .hm-ticks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hm-ticks li {
+    position: relative;
+    padding-inline-start: 30px;
+    font-size: 16.5px;
+    line-height: 1.55;
+    color: var(--hm-ink2);
+  }
+  /* a check for a bullet - not mirrored, a check reads the same both ways */
+  .hm-ticks li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 6px;
+    top: 0.32em;
+    width: 7px;
+    height: 13px;
+    border-style: solid;
+    border-color: var(--hm-accent);
+    border-width: 0 2.5px 2.5px 0;
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+  .hm-seam {
+    position: relative;
+    display: none;
+  }
+  @media (min-width: 900px) {
+    .hm-seam {
+      display: block;
+    }
+  }
+  .hm-seam svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 8 6;
+  }
+  .hm-seam .a {
+    stroke: var(--hm-goldink);
+  }
+  .hm-seam .b {
+    stroke: var(--hm-accent);
+  }
+  .hm-seam .c {
+    stroke: var(--hm-ink);
+    opacity: 0.4;
+  }
+  .hm-seam-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--hm-surface);
+    border: 1px solid var(--hm-line);
+    color: var(--hm-accent);
+    box-shadow: var(--hm-shadow);
+  }
+  .hm .hm-verbs-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    min-height: 44px;
+    margin: 28px auto 0;
+    font-family: var(--hm-display);
+    font-weight: 700;
+    font-size: clamp(20px, 2vw, 26px);
+    color: var(--hm-ink);
+  }
+  .hm-verbs-close span {
+    color: var(--hm-accent);
+  }
+
+  /* ===== one day of Shira ================================================= */
+  .hm-day {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  @media (min-width: 1000px) {
+    .hm-day {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      gap: 72px;
+      align-items: start;
+    }
+    .hm-day-head {
+      position: sticky;
+      top: 100px;
+    }
+  }
+  .hm-day-head {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hm-day-list {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* the day's thread, behind the knots */
+  .hm-day-list::before {
+    content: '';
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    inset-inline-start: 97px;
+    border-inline-start: 2.5px dashed color-mix(in srgb, var(--hm-accent) 45%, transparent);
+  }
+  .hm-day-list li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 78px 40px minmax(0, 1fr);
+    align-items: start;
+    padding: 14px 0;
+  }
+  .hm-day-time {
+    font-family: var(--hm-display);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    color: var(--hm-goldink);
+    text-align: end;
+  }
+  .hm-day-knot {
+    justify-self: center;
+    width: 14px;
+    height: 14px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--hm-surface);
+    border: 3px solid var(--hm-accent);
+  }
+  .hm-day-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 2px 0 6px;
+  }
+  .hm-day-body p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--hm-ink2);
+  }
+  .hm-day-role {
+    padding: 2px 10px;
+    border-radius: var(--hm-pill);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .hm-day-roleBuyer {
+    background: var(--hm-gold);
+    color: var(--hm-gold-ink);
+  }
+  .hm-day-roleMaker {
+    background: var(--hm-accent-soft);
+    color: var(--hm-accent-deep);
+  }
+  .hm-day-key .hm-day-body {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--hm-bg);
+    border: 1.5px solid var(--hm-accent);
+    box-shadow: var(--hm-shadow);
+  }
+  .hm-day-key .hm-day-body p {
+    color: var(--hm-ink);
+    font-weight: 600;
+  }
+  .hm-day-key .hm-day-knot {
+    background: var(--hm-accent);
+    box-shadow: 0 0 0 6px var(--hm-accent-soft);
+  }
+
+  /* ===== the agreement cycle =============================================== */
+  .hm-cycle {
+    padding-bottom: clamp(32px, 4vw, 56px);
+  }
+  .hm-cycle .hm-center-head {
+    margin-bottom: 36px;
+  }
+  .hm-rail {
+    max-width: 1080px;
+    margin: 0 auto 40px;
+  }
+  .hm-rail ol {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    .hm-rail ol {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    /* one running stitch through all six stations */
+    .hm-rail ol::before {
+      content: '';
+      position: absolute;
+      top: 27px;
+      inset-inline: 8%;
+      border-top: 2.5px dashed color-mix(in srgb, var(--hm-accent) 50%, transparent);
+    }
+  }
+  .hm-rail a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    text-align: center;
+  }
+  .hm-rail-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    background: var(--hm-surface);
+    border: 1.5px solid var(--hm-line);
+    color: var(--hm-ink2);
+    box-shadow: 0 10px 24px -14px rgb(43 33 16 / 0.4);
     transition:
       transform 0.2s,
       border-color 0.2s,
-      box-shadow 0.2s;
+      color 0.2s;
   }
-  .hm-door:hover {
+  .hm-rail a:hover .hm-rail-dot {
     transform: translateY(-3px);
     border-color: var(--hm-accent);
-    box-shadow: var(--hm-shadow);
+    color: var(--hm-accent);
   }
-  .hm-door-title {
+  .hm-rail-n {
+    position: absolute;
+    top: -4px;
+    inset-inline-end: calc(50% - 34px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--hm-ink);
+    color: var(--hm-bg);
+    font-size: 12px;
     font-weight: 800;
-    font-size: 18px;
-    line-height: 1.3;
   }
-  .hm-door-desc {
-    flex: 1;
+  .hm-rail-name {
+    font-weight: 800;
     font-size: 15px;
-    line-height: 1.55;
+  }
+  .hm-st-pair {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  @media (min-width: 760px) {
+    .hm-st-pair {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .hm-st-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(20px, 2.6vw, 30px);
+    border-radius: var(--hm-radius);
+    background: var(--hm-surface);
+    border: 1px solid var(--hm-line);
+  }
+  .hm-station {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--hm-goldink);
+  }
+  .hm-station-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--hm-accent);
+    color: var(--hm-cta-ink);
+    font-size: 13px;
+  }
+  .hm-station-night {
+    color: var(--hm-night-gold);
+  }
+  .hm-station-night .hm-station-n {
+    background: var(--hm-night-pink);
+    color: var(--hm-night-bg);
+  }
+  .hm-night .hm-night-lead {
+    color: var(--hm-night-ink);
+    font-weight: 600;
+  }
+  .hm-st4 {
+    padding-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .hm-st-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    max-width: 680px;
+  }
+  .hm-yours-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 16px;
+    margin: 0;
+    text-align: center;
+  }
+  .hm-yours-line b {
+    font-family: var(--hm-display);
+    font-weight: var(--hm-display-weight);
+    font-size: clamp(22px, 2.4vw, 32px);
+    color: var(--hm-accent);
+  }
+  #split {
+    padding-top: 40px;
+  }
+  .hm-split-five {
+    color: var(--hm-ink);
+    font-weight: 600;
+  }
+  .hm-st6 {
+    padding-top: 8px;
+  }
+  .hm-st6-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(28px, 4vw, 48px);
+    border-radius: var(--hm-radius-lg);
+    border: 1.5px dashed color-mix(in srgb, var(--hm-accent) 45%, transparent);
+    text-align: center;
+  }
+
+  /* ===== Lev ================================================================ */
+  .hm-lev .hm-center-head {
+    margin-bottom: 8px;
+  }
+  .hm-lev-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 700px) {
+    .hm-lev-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .hm-lev-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .hm-lev-job,
+  .hm-lev-never {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border-radius: var(--hm-radius);
+    background: var(--hm-bg);
+    border: 1px solid var(--hm-line);
+  }
+  .hm-lev-verb {
+    margin: 0;
+    font-family: var(--hm-display);
+    font-weight: var(--hm-display-weight);
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .hm-lev-job .hm-muted {
+    flex: 1;
+  }
+  /* what Lev would actually say: a small speech card, ink on gold */
+  .hm-lev-say {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border-start-start-radius: 4px;
+    background: var(--hm-gold);
+    color: var(--hm-gold-ink);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .hm-lev-say-mark {
+    color: var(--hm-accent);
+  }
+  .hm-lev-never {
+    background:
+      radial-gradient(ellipse 70% 60% at 90% 10%, var(--hm-night-glow-b) 0%, transparent 70%),
+      var(--hm-night-bg);
+    border-color: transparent;
+    color: var(--hm-night-ink);
+  }
+  .hm-lev-never .hm-lev-verb {
+    color: var(--hm-night-gold);
+  }
+  .hm-lev-never p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--hm-night-muted);
+  }
+  .hm-lev-never .hm-lev-rule {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dashed color-mix(in srgb, var(--hm-night-gold) 40%, transparent);
+    font-family: var(--hm-display);
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.3;
+    color: var(--hm-night-ink);
+  }
+  .hm-lev-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 860px;
+  }
+  .hm-lev-notes p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--hm-ink2);
+  }
+  .hm .hm-inline-link {
+    font-weight: 700;
+    color: var(--hm-goldink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .hm-peek {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: clamp(18px, 3vw, 32px);
+    border-radius: var(--hm-radius-lg);
+    background: var(--hm-bg);
+    border: 1px solid var(--hm-line);
+  }
+  .hm-peek-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* ===== pricing ============================================================= */
+  .hm-pricing-body .hm-pricing-neutral {
+    font-family: var(--hm-display);
+    font-weight: 700;
+    font-size: clamp(19px, 1.8vw, 24px);
+    line-height: 1.4;
+    color: var(--hm-ink);
+  }
+
+  /* ===== more ways to start ================================================== */
+  .hm-more {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hm-line);
+  }
+  .hm-more-label {
+    margin-inline-end: 6px;
+    font-weight: 800;
+    font-size: 15px;
     color: var(--hm-muted);
   }
-  .hm-door-arrow {
+  .hm-more a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--hm-pill);
+    border: 1px solid var(--hm-line);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--hm-ink2);
+    transition: border-color 0.2s;
+  }
+  .hm-more a:hover {
+    border-color: var(--hm-accent);
+  }
+  .hm .hm-more .hm-more-map {
+    gap: 6px;
+    border-color: transparent;
+    color: var(--hm-goldink);
+    font-weight: 800;
+  }
+  .hm-go-arrow {
     font-weight: 800;
     color: var(--hm-accent);
+  }
+
+  /* ===== final: the field again ================================================ */
+  .hm-final-field {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    color: var(--hm-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hm-rail-dot,
+    .hm-more a {
+      transition: none;
+    }
   }
 
   /* ===== split ============================================================ */
@@ -1746,34 +2238,6 @@
     display: flex;
     flex-direction: column;
     gap: 18px;
-  }
-  .hm-pains {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 4px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .hm-pains li {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 14px 16px;
-    border-radius: 16px;
-    background: var(--hm-surface);
-    border: 1px solid var(--hm-line);
-    font-size: 16px;
-    line-height: 1.55;
-  }
-  .hm-tag {
-    flex-shrink: 0;
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--hm-chip);
-    color: var(--hm-muted);
-    font-size: 12px;
-    font-weight: 800;
   }
   .hm-compare {
     display: flex;
@@ -1890,8 +2354,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .hm-bar-fill,
-    .hm-btn,
-    .hm-door {
+    .hm-btn {
       transition: none;
     }
   }
@@ -1935,12 +2398,6 @@
   .hm-night .hm-body {
     color: var(--hm-night-muted);
     max-width: 580px;
-  }
-  .hm-eyebrow-night {
-    color: var(--hm-night-gold);
-  }
-  .hm-eyebrow-night .hm-dot {
-    background: var(--hm-night-pink);
   }
   .hm-choices {
     display: grid;
@@ -2064,453 +2521,7 @@
     font-size: 14px;
   }
 
-  /* ===== it's yours ======================================================= */
-  .hm-yours {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .hm-yours svg {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .hm-yours .g {
-    stroke: var(--hm-goldink);
-    stroke-width: 3;
-  }
-  .hm-yours .c {
-    stroke: var(--hm-muted);
-    stroke-width: 2;
-    stroke-dasharray: 3 3;
-  }
-  .hm-yours .s {
-    stroke: var(--hm-accent);
-    stroke-width: 3.5;
-  }
-  .hm-yours-quote {
-    margin: 0;
-    font-family: var(--hm-display);
-    font-weight: var(--hm-display-weight);
-    font-size: clamp(34px, 4.6vw, 62px);
-    line-height: 1.1;
-    color: var(--hm-accent);
-  }
-
-  /* ===== circle + concierge =============================================== */
-  .hm-circle-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 56px;
-    align-items: center;
-  }
-  @media (min-width: 1000px) {
-    .hm-circle-grid {
-      grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
-      gap: 64px;
-    }
-  }
-  .hm-ring-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .hm-ring {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    aspect-ratio: 1;
-  }
-  .hm-ring svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .hm-ring-disc {
-    fill: var(--hm-accent-soft);
-  }
-  .hm-ring-line {
-    fill: none;
-    stroke: #c9a646;
-    stroke-width: 0.5;
-    stroke-dasharray: 0.3 1.8;
-    stroke-linecap: round;
-  }
-  :global(html.business) .hm-ring-line {
-    stroke: var(--hm-muted);
-  }
-  .hm-ring-head {
-    fill: none;
-    stroke: var(--hm-goldink);
-    stroke-width: 0.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .hm-ring-entry {
-    stroke: var(--hm-accent);
-    stroke-width: 0.8;
-    stroke-linecap: round;
-  }
-  .hm-ring-entry-head {
-    fill: var(--hm-accent);
-  }
-  .hm-ring-core {
-    position: absolute;
-    left: 50%;
-    width: 36%;
-    margin: 0;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    font-family: var(--hm-display);
-    font-weight: 700;
-    font-size: clamp(14px, 1.4vw, 18px);
-    line-height: 1.3;
-    color: var(--hm-accent-deep);
-  }
-  .hm-ring ol {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .hm-ring li {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    padding: 6px 14px;
-    border-radius: var(--hm-pill);
-    background: var(--hm-surface);
-    border: 1px solid var(--hm-line);
-    font-weight: 700;
-    font-size: 15px;
-    white-space: nowrap;
-  }
-  .hm-ring li.entry {
-    border: 2px solid var(--hm-accent);
-  }
-  .hm .hm-ring-more {
-    display: flex;
-    width: fit-content;
-    margin: 14px auto 0;
-  }
-  .hm-ring-legend {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 22px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 14px;
-    color: var(--hm-ink2);
-  }
-  .hm-ring-legend li {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .hm-ring-legend li > span {
-    color: var(--hm-accent);
-    font-weight: 800;
-  }
-
-  .hm-concierge {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-  .hm-concierge > :not(.hm-badge, .hm-textlink) {
-    align-self: stretch;
-  }
-  .hm-wish {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 24px;
-    background: var(--hm-surface);
-    border: 1.5px solid color-mix(in srgb, var(--hm-accent) 35%, transparent);
-    box-shadow: 0 16px 40px rgb(184 0 105 / 0.08);
-  }
-  :global(html.business) .hm-wish {
-    border-radius: 8px;
-    box-shadow: var(--hm-shadow);
-  }
-  .hm-wish input {
-    flex: 1 1 220px;
-    min-width: 0;
-    min-height: 50px;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 16px;
-    background: transparent;
-    font: inherit;
-    font-size: 17px;
-    color: var(--hm-ink);
-  }
-  .hm-wish input::placeholder {
-    color: var(--hm-muted);
-  }
-  .hm-wish input:focus-visible {
-    outline: 2px solid var(--hm-accent);
-  }
-  .hm-wish .hm-btn {
-    flex: 1 0 auto;
-    border-radius: 16px;
-  }
-  :global(html.business) .hm-wish .hm-btn {
-    border-radius: 6px;
-  }
-  .hm-flow {
-    margin: 0;
-    padding: 10px 14px;
-    border-radius: 14px;
-    background: var(--hm-chip);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.6;
-    color: var(--hm-ink2);
-  }
-  .hm-provider {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px 20px;
-    padding: 18px 20px;
-    border-radius: 18px;
-    border: 1px dashed var(--hm-line);
-  }
-  .hm-provider > div {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex: 1 1 260px;
-  }
-  .hm-provider b {
-    font-size: 17px;
-  }
-
-  /* ===== features bento =================================================== */
-  .hm-bento {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-  @media (min-width: 700px) {
-    .hm-bento {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .hm-tile-big {
-      grid-column: 1 / -1;
-    }
-  }
-  @media (min-width: 1100px) {
-    .hm-bento {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .hm-tile-big {
-      grid-column: span 2;
-      grid-row: span 2;
-    }
-  }
-  .hm-tile {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 24px;
-    border-radius: var(--hm-radius);
-    background: var(--hm-bg);
-    border: 1px solid var(--hm-line);
-  }
-  .hm-tile-big {
-    gap: 18px;
-    padding: clamp(16px, 2.5vw, 28px);
-  }
-  .hm-tile-dark {
-    background: var(--hm-night-bg);
-    border-color: transparent;
-    color: var(--hm-night-ink);
-  }
-  .hm-tile-dark .hm-muted {
-    color: var(--hm-night-muted);
-  }
-  .hm-tile-dark .hm-h4 {
-    color: var(--hm-night-gold);
-  }
-  .hm-tile-dark .hm-icon {
-    background: var(--hm-cta-bg);
-    color: var(--hm-cta-ink);
-  }
-  .hm .hm-shop-watch {
-    align-self: flex-start;
-    margin-top: 10px;
-    margin-inline-start: 6px;
-    font-size: 14px;
-  }
-  .hm-agents-note {
-    max-width: 68ch;
-    margin: 24px auto 0;
-    text-align: center;
-  }
-  .hm-shop-strip {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    padding: 20px 24px;
-    border-radius: var(--hm-radius);
-    background: linear-gradient(135deg, var(--hm-glow-a), var(--hm-glow-b));
-    border: 1.5px solid color-mix(in srgb, var(--hm-accent) 32%, transparent);
-    color: var(--hm-ink);
-    text-decoration: none;
-    transition:
-      border-color 0.16s,
-      transform 0.16s,
-      box-shadow 0.16s;
-  }
-  .hm-shop-strip:hover {
-    border-color: var(--hm-accent);
-    transform: translateY(-2px);
-    box-shadow: var(--hm-shadow);
-  }
-  .hm-shop-strip-icon {
-    background: var(--hm-cta-bg);
-    color: var(--hm-cta-ink);
-  }
-  .hm-shop-strip-body {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1 1 320px;
-    min-width: 0;
-  }
-  .hm-shop-strip-body strong {
-    font-size: 18px;
-    font-weight: 800;
-    line-height: 1.35;
-    color: var(--hm-ink);
-  }
-  .hm-shop-strip-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: var(--hm-pill);
-    background: var(--hm-cta-bg);
-    color: var(--hm-cta-ink);
-    font-size: 14px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  :global(html.business) .hm-shop-strip-cta {
-    border-radius: 6px;
-  }
-
-  /* ===== discover + price ================================================= */
-  .hm-discover {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    padding-bottom: 32px;
-  }
-  .hm-discover-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  @media (min-width: 1000px) {
-    .hm-discover-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr)) 1.4fr;
-      gap: 14px;
-    }
-  }
-  .hm-count {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 20px;
-    border-radius: var(--hm-radius);
-    background: var(--hm-surface);
-    border: 1px solid var(--hm-line);
-    transition: border-color 0.2s;
-  }
-  .hm-count:hover {
-    border-color: var(--hm-accent);
-  }
-  .hm-count-n {
-    font-family: var(--hm-display);
-    font-weight: 900;
-    font-size: 38px;
-    line-height: 1;
-  }
-  .hm-count-label {
-    font-weight: 700;
-    font-size: 16px;
-    line-height: 1.35;
-  }
-  .hm-count-sub {
-    font-size: 14px;
-    opacity: 0.85;
-  }
-  .hm-count-go {
-    margin-top: auto;
-    padding-top: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--hm-accent);
-  }
-  .hm-count-map {
-    position: relative;
-    overflow: hidden;
-    grid-column: 1 / -1;
-    justify-content: flex-end;
-    min-height: 150px;
-    background: var(--hm-map-bg);
-    border-color: transparent;
-    color: var(--hm-map-ink);
-  }
-  @media (min-width: 1000px) {
-    .hm-count-map {
-      grid-column: auto;
-    }
-  }
-  .hm-count-map svg {
-    position: absolute;
-    top: 8px;
-    inset-inline-end: 8px;
-    width: 200px;
-    opacity: 0.6;
-  }
-  .hm-count-map path {
-    fill: none;
-    stroke: #67e8f9;
-    stroke-width: 1;
-    stroke-dasharray: 2 4;
-  }
-  .hm-count-map circle {
-    fill: #67e8f9;
-  }
-  .hm-count-map circle.g {
-    fill: #f0c040;
-  }
-  .hm-count-map circle.p {
-    fill: #ff5cad;
-  }
-  .hm-count-map > span {
-    position: relative;
-  }
-  .hm-count-map .hm-count-go {
-    color: #f0c040;
-  }
+  /* ===== pricing card ===================================================== */
   .hm-pricing {
     padding-block: clamp(32px, 4vw, 56px);
   }

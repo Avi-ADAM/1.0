@@ -24,9 +24,56 @@ const QUERY = `query GetSiteStats {
   }
 }`;
 
+// What the homepage counts as a manager: agreements, not audience
+// (docs/tbd/PLAN_HOMEPAGE_AS_MANAGER.md, move 9). Row counts only - closed
+// decisions (`archived` on a decision means its vote closed), finished
+// missions, and profit splits both sides confirmed. Asked separately and on
+// its own failure path, so a schema change here can never cost the pages that
+// only read the counts above.
+const AGREEMENTS_QUERY = `query GetAgreementStats {
+  decisions(filters: { archived: { eq: true } }, pagination: { limit: 1 }) {
+    meta { pagination { total } }
+  }
+  finnishedMissions(pagination: { limit: 1 }) {
+    meta { pagination { total } }
+  }
+  halukas(filters: { confirmed: { eq: true } }, pagination: { limit: 1 }) {
+    meta { pagination { total } }
+  }
+}`;
+
+/**
+ * @param {string} token
+ * @returns {Promise<{ decisions: number, finishedMissions: number, splits: number }>}
+ */
+async function agreementCounts(token) {
+  const none = { decisions: 0, finishedMissions: 0, splits: 0 };
+  try {
+    const res = await fetch(EP, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token
+      },
+      body: JSON.stringify({ query: AGREEMENTS_QUERY })
+    });
+    const body = await res.json();
+    if (!body?.data) return none;
+    return {
+      decisions: body.data.decisions?.meta?.pagination?.total ?? 0,
+      finishedMissions: body.data.finnishedMissions?.meta?.pagination?.total ?? 0,
+      splits: body.data.halukas?.meta?.pagination?.total ?? 0
+    };
+  } catch {
+    return none;
+  }
+}
+
 export async function GET() {
   const token = normalizeToken(env.ADMINMONTHER);
   if (!token) throw error(500, 'Server misconfiguration: ADMINMONTHER not set');
+
+  const agreements = agreementCounts(token);
 
   let res;
   try {
@@ -51,6 +98,7 @@ export async function GET() {
     users:    body.data.usersPermissionsUsers?.meta?.pagination?.total ?? 0,
     openMissions:  body.data.openMissions?.meta?.pagination?.total ?? 0,
     openResources: body.data.openMashaabims?.meta?.pagination?.total ?? 0,
-    products:      body.data.matanots?.meta?.pagination?.total ?? 0
+    products:      body.data.matanots?.meta?.pagination?.total ?? 0,
+    ...(await agreements)
   });
 }
