@@ -51,5 +51,37 @@
     "leads": "等待您回复的咨询",
     "leadsUnanswered": "未回复",
     "leadsFollowUp": "今天回复"
+  },
+  "sentence": {
+    "aria": "今日概要",
+    "waiting": "有 {{count}} 件事在等您处理。",
+    "silence": "如果没有人回应，最近的一项将于 {{when}} 默认通过。",
+    "caughtUp": "目前没有等待您处理的事项。",
+    "missions": "您有 {{count}} 个任务正在进行。",
+    "overdue": "{{count}} 项待办已逾期。",
+    "leads": "{{count}} 条咨询在等您回复。",
+    "sales": "自昨天以来，您的里克玛记录了 {{count}} 笔新销售。",
+    "whatsNew": "自昨天以来，您的里克玛有 {{count}} 条新动态。",
+    "found": "我为您找到了 {{count}} 个合适的机会。",
+    "details": "详情"
+  },
+  "greeting": {
+    "morning": "早上好",
+    "noon": "中午好",
+    "evening": "晚上好",
+    "night": "晚安"
+  },
+  "firstSteps": {
+    "hello": "欢迎",
+    "sub": "您已加入 🎉 这里还什么都没有——三步即可开始：",
+    "profileTitle": "建立个人资料，或发起一个里克玛",
+    "profileDesc": "大约 4 分钟——上传简历或网站，AI 会帮您填好",
+    "profileCta": "开始",
+    "levTitle": "认识 Lev——智能助手",
+    "levDesc": "帮您导航、打开任务，并回答关于系统的任何问题",
+    "levCta": "和 Lev 聊聊",
+    "wishTitle": "告诉我们您想创造什么",
+    "wishDesc": "礼宾服务会拆解您的需求，并为您匹配合适的伙伴",
+    "wishCta": "提出需求"
   }
 }

@@ -1,3 +1,8 @@
+import { redirect } from '@sveltejs/kit';
+import { DEFAULT_REDIRECT } from '$lib/auth/redirectTarget.js';
+import { signInHome } from '$lib/concierge/regIntent.js';
+import { homeRedirectFor } from '$lib/auth/homeRedirect.js';
+
 /* The homepage's live counters, fetched on the server.
  *
  * They used to load in `onMount` only, so the HTML a crawler is served said
@@ -14,7 +19,21 @@
  * unreachable degrades to `stats: null`, and the component falls back to the
  * client fetch it has always done.
  */
-export async function load({ fetch }) {
+export async function load({ fetch, locals, cookies, url }) {
+  // A signed-in member opening `/` goes to their own home, the hub — the
+  // marketing page is for people who are not inside yet
+  // (docs/inprogress/PLAN_DISCOVERY_NETWORK.md §8.3). Crawlers carry no cookie, so
+  // what they index is unchanged. The url and cookies are read only for a
+  // signed-in visitor: the static build prerenders `/`, where reading
+  // `url.search` throws, and there nobody is signed in.
+  if (locals.tok && !locals.sessionExpired) {
+    const home = homeRedirectFor(
+      { loggedIn: true, search: url.search },
+      signInHome(cookies, DEFAULT_REDIRECT)
+    );
+    if (home) redirect(303, home);
+  }
+
   try {
     const res = await fetch('/api/stat');
     if (!res.ok) return { stats: null };

@@ -1,26 +1,26 @@
 # PLAN — 1💗1 כשכבת ניהול שיתופי פעולה: גילוי אקטיבי ופסיבי, ומסך בית של מנהל אישי
 
-נוצר: 2026-12-09 · סטטוס: **מחקר ותכנון בלבד, שום דבר לא נבנה** · מקור: בריף מחקר
+נוצר: 2026-12-09 · סטטוס: **שלב 1, PR א׳ בנוי ולא נפרס (2026-12-09). השאר תכנון** · מקור: בריף מחקר
 ("Active and Passive Collaboration Discovery Network") והכוונה של בעל המוצר.
 
 > **שם הקובץ:** הבריף הציע `docs/future/discovery-network-architecture.md`. לפי
 > הכלל ב-`CLAUDE.md`, תכנית חדשה מתחילה ב-`docs/tbd/`, ולכן הקובץ הוא
-> `docs/tbd/PLAN_DISCOVERY_NETWORK.md`.
+> `docs/inprogress/PLAN_DISCOVERY_NETWORK.md`.
 
 מסמכים שהתכנית **נשענת** עליהם ולא מחליפה אותם:
 [`PLAN_MATCH_SUGGESTIONS`](../done/PLAN_MATCH_SUGGESTIONS.md) ·
-[`PLAN_CONCIERGE_EXTERNAL_SOURCES`](../inprogress/PLAN_CONCIERGE_EXTERNAL_SOURCES.md) ·
-[`PLAN_GROWTH_AGENT`](../inprogress/PLAN_GROWTH_AGENT.md) ·
-[`PLAN_MCP_PARTNER_INTEGRATION`](../inprogress/PLAN_MCP_PARTNER_INTEGRATION.md) ·
+[`PLAN_CONCIERGE_EXTERNAL_SOURCES`](./PLAN_CONCIERGE_EXTERNAL_SOURCES.md) ·
+[`PLAN_GROWTH_AGENT`](./PLAN_GROWTH_AGENT.md) ·
+[`PLAN_MCP_PARTNER_INTEGRATION`](./PLAN_MCP_PARTNER_INTEGRATION.md) ·
 [`PLAN_MCP_OAUTH`](../done/PLAN_MCP_OAUTH.md) ·
-[`PLAN_MCP_GATEWAY`](./PLAN_MCP_GATEWAY.md) ·
-[`PLAN_AI_SIGNUP_CONCIERGE`](../inprogress/PLAN_AI_SIGNUP_CONCIERGE.md) ·
-[`PLAN_SMART_NOTICES`](../inprogress/PLAN_SMART_NOTICES.md) ·
-[`PLAN_DAILY_DIGEST`](../inprogress/PLAN_DAILY_DIGEST.md) ·
-[`PLAN_AI_ERA`](../inprogress/PLAN_AI_ERA.md) ·
-[`PLAN_AGENT_WORK`](./PLAN_AGENT_WORK.md) ·
-[`PLAN_N8N_INTEGRATION`](../inprogress/PLAN_N8N_INTEGRATION.md) ·
-[`PLAN_NEGOTIATION_EVERYWHERE`](./PLAN_NEGOTIATION_EVERYWHERE.md)
+[`PLAN_MCP_GATEWAY`](../tbd/PLAN_MCP_GATEWAY.md) ·
+[`PLAN_AI_SIGNUP_CONCIERGE`](./PLAN_AI_SIGNUP_CONCIERGE.md) ·
+[`PLAN_SMART_NOTICES`](./PLAN_SMART_NOTICES.md) ·
+[`PLAN_DAILY_DIGEST`](./PLAN_DAILY_DIGEST.md) ·
+[`PLAN_AI_ERA`](./PLAN_AI_ERA.md) ·
+[`PLAN_AGENT_WORK`](../tbd/PLAN_AGENT_WORK.md) ·
+[`PLAN_N8N_INTEGRATION`](./PLAN_N8N_INTEGRATION.md) ·
+[`PLAN_NEGOTIATION_EVERYWHERE`](../tbd/PLAN_NEGOTIATION_EVERYWHERE.md)
 
 ---
 
@@ -601,7 +601,7 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
   H1 על הסכמים ולא על שותפויות, כרטיס בריף במקום הלב התלת-ממדי, שדה אחד עם שלושה
   מצבים (צריך / בונה / עסק), ותוכן שעובר לדפים קיימים (`/structure`, ‏`/partnership`,
   ‏`/demand`, ‏`/its-yours`) בלי שנמחק.
-- **התכנית המלאה:** [`PLAN_HOMEPAGE_AS_MANAGER`](../inprogress/PLAN_HOMEPAGE_AS_MANAGER.md). שלושה PRs,
+- **התכנית המלאה:** [`PLAN_HOMEPAGE_AS_MANAGER`](./PLAN_HOMEPAGE_AS_MANAGER.md). שלושה PRs,
   כשבועיים וחצי. אפשר במקביל לשלב 1. ההפניה של מחובר מ-`/` ל-`/hub` (§8.3) היא
   התלות היחידה ביניהם.
 
@@ -703,9 +703,7 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
 
 **הצעד הקטן ביותר עם ערך אמיתי, בלי שכתוב:** שלב 1, בשלושה PRs:
 
-1. **PR א׳: ניתוב + בריף במשפט.** `/` למחובר → `/hub`. login → `/hub`. פסקת בריף
-   מתבנית (מ-`composeDigest` + `loadMyUpdates`) במקום `KpiBar`. `FirstSteps` ל-i18n.
-   *יום–יומיים.*
+1. ✅ **PR א׳: ניתוב + בריף במשפט** (בנוי 2026-12-09, לא נפרס). ר׳ "מה נבנה" למטה.
 2. **PR ב׳: Lev מוטמע.** `LevInline` ב-hub עם 3 הצעות פתיחה, אותו `/api/chat`,
    הבועה מוסתרת ב-`/hub`. משתמש חדש: שאלה אחת שמנותבת ל-`AssistantSession`.
    *3–4 ימים.*
@@ -713,11 +711,29 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
    שעות, ממתין) ו-`FoundForYou` (top-3 מ-209 עם `matchedOn` כטקסט). המפה וה-CTA
    יורדים לקישור. *4–5 ימים.*
 
-במקביל: PR א׳ של [`PLAN_HOMEPAGE_AS_MANAGER`](../inprogress/PLAN_HOMEPAGE_AS_MANAGER.md) (קופי וסדר של `/`, בלי רכיבים חדשים).
+במקביל: PR א׳ של [`PLAN_HOMEPAGE_AS_MANAGER`](./PLAN_HOMEPAGE_AS_MANAGER.md) (קופי וסדר של `/`, בלי רכיבים חדשים).
 
 אחרי זה: מדידה של שבועיים, ואז שלב 2 (הדבקת הזדמנות).
 
+### מה נבנה ב-PR א׳ (2026-12-09)
+
+| מה | איפה |
+|---|---|
+| `/` למחובר בלי query → 303 ל-`/hub` (לקוחת קונסיירז' → `/concierge`, דרך `signInHome`). כל query (`?home=1`, ‏`?from=` של ההרשמה) משאיר את הדף הציבורי. אורח וסורק לא מושפעים | `src/lib/auth/homeRedirect.js` (+test), `src/routes/+page.server.js` |
+| login בלי יעד → `/hub` (היה `/onboard`). משתמש שאישר מייל במכשיר אחר עדיין מגיע ל-`/onboard`, עכשיו דרך `from` | `DEFAULT_REDIRECT` ב-`redirectTarget.js`, `login/+page.svelte`, `confirm-email/+page.server.ts` (`loginFor`) |
+| פסקת בריף מתבנית, בלי LLM: מה מחכה, מתי הקרוב יאושר בשתיקה (רק `clockRuns`), משימות בתהליך, מטלות באיחור, פניות, מכירות וחדשות מאתמול, התאמות. מתחילה מה-summary וגדלה כשה-brief מגיע | `src/lib/digest/briefSentence.ts` (+test, +בדיקת מחרוזות ב-6 שפות), `HubBriefSentence.svelte`, `hub.sentence.*` |
+| `KpiBar` לא נמחק: יורד ל"פירוט" מקופל בתוך הפסקה (החלטה 2) | `hub/+page.svelte` |
+| `FirstSteps` ו-`HubHeader` ל-`$t()` (`hub.firstSteps.*`, `hub.greeting.*`). ל-`HubHeader` לא היה `es` בכלל | |
+| `src/lib/components/hub` נכנס ל-`ROOTS` של `check:ui-hebrew` | `scripts/check-ui-hebrew.mjs` |
+
+לא נבנה ב-PR א׳: "בוקר טוב, נועה" נשאר ב-`HubHeader` הקיים ולא בתוך הפסקה. סכומי כסף ("החלק שלך ₪180")
+לא בפסקה, כי ה-payload של הבריף נושא ספירות בלבד. זה עובר ל-PR ג׳ עם `CollaborationLedger`.
+`DigestLang` לא הורחב: הפסקה מנוסחת בדפדפן ב-`$t()` בכל 6 השפות, וההרחבה נדרשת רק כשהמייל נשלח.
+
 ### החלטות שצריך מבעל המוצר לפני שמתחילים
+
+> ב-PR א׳ נלקחו ברירות המחדל: (1) כן, `/` למחובר עובר ל-`/hub`. (2) `KpiBar` יורד לשורה
+> מקופלת ("פירוט"), לא נמחק. אפשר להפוך כל אחת מהן בשורה אחת.
 
 1. האם `/` למשתמש מחובר עובר ל-`/hub` (מומלץ), או שנשאר דף השיווק עם באנר?
 2. האם `KpiBar` נעלם לגמרי או יורד לשורה מקופלת?

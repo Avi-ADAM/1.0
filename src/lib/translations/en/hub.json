@@ -51,5 +51,37 @@
     "leads": "Enquiries waiting for you",
     "leadsUnanswered": "unanswered",
     "leadsFollowUp": "get back today"
+  },
+  "sentence": {
+    "aria": "Your day in short",
+    "waiting": "{{count; 1:One thing is waiting for you; default:{{count}} things are waiting for you;}}.",
+    "silence": "If nobody answers, the nearest is approved by silence: {{when}}.",
+    "caughtUp": "Nothing is waiting for you right now.",
+    "missions": "You hold {{count; 1:one mission; default:{{count}} missions;}} in progress.",
+    "overdue": "{{count; 1:One task is; default:{{count}} tasks are;}} overdue.",
+    "leads": "{{count; 1:One enquiry is; default:{{count}} enquiries are;}} waiting for your answer.",
+    "sales": "Your rikmas recorded {{count; 1:a new sale; default:{{count}} new sales;}} since yesterday.",
+    "whatsNew": "{{count; 1:One new item; default:{{count}} new items;}} in your rikmas since yesterday.",
+    "found": "I found {{count; 1:one opening that fits you; default:{{count}} openings that fit you;}}.",
+    "details": "Details"
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "noon": "Good afternoon",
+    "evening": "Good evening",
+    "night": "Good night"
+  },
+  "firstSteps": {
+    "hello": "Welcome",
+    "sub": "You're in 🎉 Nothing here yet - here's how to start in three steps:",
+    "profileTitle": "Build your profile or start a rikma",
+    "profileDesc": "About 4 minutes - upload a CV or a website and the AI fills it in for you",
+    "profileCta": "Start",
+    "levTitle": "Meet Lev - the smart assistant",
+    "levDesc": "Navigates, opens missions and answers any question about the system",
+    "levCta": "Talk to Lev",
+    "wishTitle": "Tell us what you want to create",
+    "wishDesc": "The concierge breaks down your request and connects you with matching partners",
+    "wishCta": "Make a request"
   }
 }

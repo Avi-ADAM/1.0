@@ -67,7 +67,9 @@ const ROOTS = [
     // "Supplier in a minute" (PLAN_SUPPLIER_GROWTH SG1), born localised.
     'src/routes/join',
     // The homepage's own pieces (hero field, brief card, stitch story).
-    'src/lib/components/main/home'
+    'src/lib/components/main/home',
+    // The hub as the member's personal manager (PLAN_DISCOVERY_NETWORK stage 1).
+    'src/lib/components/hub'
 ];
 
 /**

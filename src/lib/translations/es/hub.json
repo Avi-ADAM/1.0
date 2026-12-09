@@ -52,5 +52,37 @@
     "leads": "Consultas que te esperan",
     "leadsUnanswered": "sin respuesta",
     "leadsFollowUp": "volver hoy"
+  },
+  "sentence": {
+    "aria": "Tu día en breve",
+    "waiting": "{{count; 1:Una cosa te espera; default:{{count}} cosas te esperan;}}.",
+    "silence": "Si nadie responde, la más próxima se aprueba por silencio: {{when}}.",
+    "caughtUp": "Ahora mismo no te espera nada.",
+    "missions": "Tienes {{count; 1:una misión; default:{{count}} misiones;}} en curso.",
+    "overdue": "{{count; 1:Una tarea está atrasada; default:{{count}} tareas están atrasadas;}}.",
+    "leads": "{{count; 1:Una consulta espera; default:{{count}} consultas esperan;}} tu respuesta.",
+    "sales": "Tus rikmas registraron {{count; 1:una venta nueva; default:{{count}} ventas nuevas;}} desde ayer.",
+    "whatsNew": "{{count; 1:Una novedad; default:{{count}} novedades;}} en tus rikmas desde ayer.",
+    "found": "Encontré {{count; 1:una oportunidad que encaja; default:{{count}} oportunidades que encajan;}} contigo.",
+    "details": "Detalles"
+  },
+  "greeting": {
+    "morning": "Buenos días",
+    "noon": "Buenas tardes",
+    "evening": "Buenas tardes",
+    "night": "Buenas noches"
+  },
+  "firstSteps": {
+    "hello": "Te damos la bienvenida",
+    "sub": "Ya estás dentro 🎉 Aquí aún no hay nada - así se empieza en tres pasos:",
+    "profileTitle": "Crea tu perfil o inicia una rikma",
+    "profileDesc": "Unos 4 minutos - sube un CV o una web y la IA lo completa por ti",
+    "profileCta": "Empezar",
+    "levTitle": "Conoce a Lev - el asistente inteligente",
+    "levDesc": "Te guía, abre misiones y responde cualquier pregunta sobre el sistema",
+    "levCta": "Hablar con Lev",
+    "wishTitle": "Cuéntanos qué quieres crear",
+    "wishDesc": "El concierge desglosa tu pedido y te conecta con socios adecuados",
+    "wishCta": "Hacer un pedido"
   }
 }

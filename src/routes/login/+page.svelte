@@ -4,6 +4,7 @@
   import { fade } from 'svelte/transition';
   import { goto } from '$app/navigation';
   import { enhance } from '$app/forms';
+  import { DEFAULT_REDIRECT } from '$lib/auth/redirectTarget.js';
 
   import {
     emailValidator,
@@ -85,7 +86,7 @@
     active = true;
     loginError = null;
     // Capture the intended destination before the async response arrives.
-    const fallbackDest = data?.from || '/onboard';
+    const fallbackDest = data?.from || DEFAULT_REDIRECT;
     return async ({ result, update }) => {
       // NB: result.type === 'success' just means the action returned
       // (didn't throw / didn't call fail()). It does NOT mean the login
