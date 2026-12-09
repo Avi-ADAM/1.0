@@ -29,6 +29,12 @@ export interface McpContext {
    * reach every rikma its owner belongs to. Enforced by `src/lib/server/mcp/guard.ts`.
    */
   keyProjects?: string[];
+  /**
+   * Set only for a rikma integration key (flat capability scopes such as
+   * `orders:read`, see mcp/keyAccess.ts): the guard lets it call nothing but
+   * rikma tools whose manifest `keyScope` is one of these.
+   */
+  keyGrants?: string[];
   /** Strapi api-key record id of an external MCP caller (rate limits, audit). */
   keyId?: string;
   /**

@@ -1,7 +1,8 @@
 # PLAN_N8N_INTEGRATION — 1lev1 בתוך n8n, כדי שיראו אותנו שם
 
 **סטטוס (2026-11-24):** N0.1, N0.2 ו-N0.4 בנויים (ראו "נבנה" תחת N0), ממתינים
-ל-deploy. פתוח: N0.3, שדורש פרודקשן וחשבון n8n Cloud. N1–N4 לא התחילו.
+ל-deploy. N0.3 רץ חלקית ב-2026-12-09 על n8n self-hosted (קריאה עובדת, בלי מפתח ועם
+Bearer). פתוח: OAuth על n8n Cloud, כתיבה מול consent, ו-AI Agent. N1–N4 לא התחילו.
 
 נכתב 2026-11-22 אחרי סקירה של שרת ה-MCP,
 ה-OAuth, ה-REST הציבורי (`/api/v1/r/{rikma}/…`) וה-webhooks היוצאים, ושל כללי
@@ -89,6 +90,29 @@ Tool עובד כבר היום ושווה תיעוד, אבל הוא לא מביא
   או מאשר הצעה (`toolManifest.ts`), כך שגם סוכן שלא קיבל את ה-instructions לא יכול
   לאשר במקום המשתמש. כלי `consentWrite` כבר אומרים בתיאור שלהם שהחברים מאשרים.
   כדאי עדיין לבדוק ב-N0.3 אם n8n מעביר instructions.
+
+**N0.3 — ריצה ראשונה, 2026-12-09, n8n 2.7.4 self-hosted (`n8n.eventbyclick.com`):**
+workflow `1lev1 MCP test` = Manual Trigger → צומת **MCP Client**
+(`@n8n/n8n-nodes-langchain.mcpClient`), HTTP Streamable מול `https://api.1lev1.com/api/mcp`.
+- ✅ בלי התחברות: רשימת הכלים נטענת בבורר (lazy mode), ו-`getPlatformInfo` רץ והחזיר טקסט.
+- ✅ Bearer Auth עם מפתח `1lev1_…`: `getMyUpdatesTool` החזיר את העדכונים (counts,
+  `suggestions`, `note`), כ-15 שניות. ברשימה המחוברת מופיע גם `howToConnect`.
+- ✅ שמות האימות ב-n8n תואמים את הטקסט ב-`/mcp`: Bearer Auth, Header Auth, MCP OAuth2,
+  Multiple Headers Auth.
+- ⚠️ **באג של n8n, לא שלנו:** כלי בלי פרמטרים (`properties: {}`) ב-Input Mode **Manual**
+  נופל על `Cannot convert undefined or null to object` (`McpClient.node.ts:319`).
+  עוקפים עם Input Mode **JSON** ו-`{}`. העקיפה כתובה בשורת n8n ב-`/mcp` בשש השפות
+  (2026-12-09). נשאר: לכתוב אותה גם בתבניות (N3), ולשקול לפתוח issue ב-n8n.
+- 🔒 **הבדיקה חשפה דליפת היקף:** מפתח רקמה שנוצר להזמנות בלבד יכול היה לקרוא דרך MCP
+  את הנתונים האישיים של הבעלים (`getMyUpdatesTool`). זה תוקן ב-`keyAccess.ts` / `guard.ts`
+  (ראו PLAN_MCP_PARTNER_INTEGRATION). המפתח ששימש לבדיקה צריך החלפה.
+- ⚠️ ב-UI בורר הכלים ("From list") סגר את החיפוש פעם אחת; **By ID** עם שם הכלי עובד תמיד.
+- ❌ OAuth לא נבדק: ה-host self-hosted לא נמצא ב-allowlist (נכון לפי התכנון). n8n Cloud
+  עדיין לא נבדק.
+- ⏳ לא נבדק: כלי כתיבה מול consent, ו-AI Agent + MCP Client Tool (כולל השאלה אם
+  ה-instructions מגיעים) — דורש credential של מודל שפה בהתקנה.
+- 📌 לקראת N2: ההתקנה מאפשרת **Install a community node**, ובחלונית הצמתים כבר מופיעים
+  community nodes מאומתים עם ✓, גם בחיפוש triggers. זה משטח החשיפה שהתוכנית מכוונת אליו.
 
 ### N1 — Webhook subscriptions (צד שרת, תנאי ל-Trigger node)
 

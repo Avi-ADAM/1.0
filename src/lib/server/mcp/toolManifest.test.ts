@@ -11,6 +11,7 @@ import {
   mcpAnnotations,
   mcpDescription
 } from './toolManifest';
+import { mcpKeyAccess, integrationAllows, personalAllows } from './keyAccess';
 
 const TIERS = ['read', 'prepare', 'selfWrite', 'consentWrite', 'communicate', 'sharedWrite'];
 
@@ -119,6 +120,113 @@ describe('MCP tool manifest', () => {
   it('the tools that call a model are in the ai bucket', () => {
     expect(MCP_TOOL_MANIFEST.scanProjectDirectionsTool.ai).toBe(true);
     expect(MCP_TOOL_MANIFEST.planProjectWorkTool.ai).toBe(true);
+  });
+});
+
+describe('integration keys (keyScope)', () => {
+  const entries = Object.entries(MCP_TOOL_MANIFEST);
+
+  it('a keyScope is only on a read tool guarded by rikma membership', () => {
+    for (const [name, entry] of entries) {
+      if (!entry.keyScope) continue;
+      expect(entry.tier, `${name}: keyScope on a non-read tool`).toBe('read');
+      expect(entry.project, `${name}: keyScope needs project:'member'`).toBe('member');
+      expect(entry.keyScope, name).toMatch(/^[a-z]+:read$/);
+    }
+  });
+
+  it('no user-wide tool is open to an integration key', () => {
+    for (const name of ['getMyUpdatesTool', 'listMyMatchesTool', 'findUserProjectsTool', 'getMyStakeTool',
+      'listMyConversationsTool', 'listMyWishesTool', 'listUserMissionsTool', 'listMyTasksTool']) {
+      expect(MCP_TOOL_MANIFEST[name]?.keyScope, name).toBeUndefined();
+    }
+  });
+
+  it('an orders key reaches the order tools, an MCP key only through its own rules', () => {
+    const grants = ['orders:read'];
+    const open = entries.filter(([, e]) => integrationAllows(e, { integrationGrants: grants })).map(([n]) => n).sort();
+    expect(open).toEqual(['getRikmaOrderTool', 'listRikmaOrdersTool']);
+    expect(entries.every(([, e]) => integrationAllows(e, {}))).toBe(true);
+  });
+});
+
+describe('personal tools and rikma-limited keys', () => {
+  const entries = Object.entries(MCP_TOOL_MANIFEST);
+
+  // Tools with no rikma guard that are NOT the user's private records: shared
+  // lookups anyone could do, or tools that narrow to the key's rikmas inside
+  // (named next to each). A new tool with no rikma guard must land here or be
+  // marked personal — the choice cannot be skipped.
+  const OPEN_TO_RIKMA_KEYS: Record<string, string> = {
+    findUserProjectsTool: 'narrows to the key scope',
+    findMissionTool: 'scopedOutput',
+    getActiveTimersTool: 'scopedOutput',
+    searchCatalogTool: 'public openings',
+    searchRikmasTool: 'public directory',
+    findPartnersTool: 'opted-in people, no contact details',
+    searchContentTool: 'narrows to the key scope inside',
+    listMyApplicationsTool: 'narrows to the key scope inside',
+    previewWishTool: 'reads nothing, breaks down the given text',
+    readConversationTool: 'forumAllowedByKey',
+    postConversationMessageTool: 'forumAllowedByKey',
+    getTaskContextTool: 'taskAllowedByKey',
+    reportTaskTool: 'taskAllowedByKey',
+    getSitePagesTool: 'site map',
+    navigateToPageTool: 'computes a link',
+    createProjectTool: 'computes a prefilled link',
+    applyToMissionTool: 'applyRefusal checks the key scope',
+    withdrawCandidacyTool: 'withdrawRefusal checks the key scope',
+    getUploadSessionTool: 'checks the key reaches the rikma its token names'
+  };
+
+  it('every tool without a rikma guard is either personal or deliberately open', () => {
+    for (const [name, entry] of entries) {
+      if (entry.project || entry.mission || entry.scopedOutput || entry.audience) continue;
+      if (entry.personal) continue;
+      expect(OPEN_TO_RIKMA_KEYS[name], `${name}: mark it personal, or add it to OPEN_TO_RIKMA_KEYS with why`).toBeDefined();
+    }
+  });
+
+  it('own wishes, matches and drafts are personal', () => {
+    for (const name of ['listMyMatchesTool', 'listMyWishesTool', 'getWishDetailsTool', 'listMyWishOffersTool',
+      'getAssistantTool', 'applyAssistantTool']) {
+      expect(MCP_TOOL_MANIFEST[name]?.personal, name).toBe(true);
+    }
+  });
+
+  it('a personal tool is hidden from a rikma-limited key only', () => {
+    const wishes = MCP_TOOL_MANIFEST.listMyWishesTool;
+    expect(personalAllows(wishes, { projects: ['89'] })).toBe(false);
+    expect(personalAllows(wishes, {})).toBe(true);
+    expect(personalAllows(MCP_TOOL_MANIFEST.searchCatalogTool, { projects: ['89'] })).toBe(true);
+  });
+});
+
+describe('mcpKeyAccess', () => {
+  it('reads a flat capability list as an integration key bound to its rikma relation', () => {
+    expect(mcpKeyAccess({ project: { id: '89' }, scopes: ['orders:read'] })).toEqual({
+      projects: ['89'], ops: [], integrationGrants: ['orders:read']
+    });
+    // The legacy sales key.
+    expect(mcpKeyAccess({ project: { id: '89' }, scopes: ['sales:report'] }).integrationGrants).toEqual(['sales:report']);
+  });
+
+  it('an integration key without a rikma is limited to none, never unrestricted', () => {
+    const a = mcpKeyAccess({ project: null, scopes: ['orders:read'] });
+    expect(a.projects?.length).toBe(1);
+    expect(a.projects).not.toContain('orders:read');
+  });
+
+  it('an MCP rikma key reaches its rikma, a personal key everything', () => {
+    expect(mcpKeyAccess({ project: { id: '89' }, scopes: { projects: ['89'] } })).toEqual({ projects: ['89'], ops: [] });
+    expect(mcpKeyAccess({ project: null, scopes: null })).toEqual({ ops: [] });
+    expect(mcpKeyAccess({ project: null, scopes: { ops: ['mcp:write'] } })).toEqual({ ops: ['mcp:write'] });
+    // Legacy plain array of rikma ids on a personal key.
+    expect(mcpKeyAccess({ project: null, scopes: ['89', '90'] })).toEqual({ projects: ['89', '90'], ops: [] });
+  });
+
+  it('the rikma relation wins over the JSON', () => {
+    expect(mcpKeyAccess({ project: { id: '89' }, scopes: { projects: ['90'] } }).projects).toEqual(['89']);
   });
 });
 

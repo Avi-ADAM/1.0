@@ -294,3 +294,92 @@ a prefilled counter-offer, a UI change, and the demo script does not use it.
 - **After P0:** "…and your team can try the whole read path against a demo rikma
   in an afternoon."
 - **After P1:** the original sentence, without qualification.
+
+## 9. Finding (2026-12-09): a rikma integration key reached personal tools over MCP
+
+**What was seen.** From a self-hosted n8n (MCP Client node, Bearer auth), a key a
+member had minted on one rikma's API page, for that rikma's orders only, called
+`getMyUpdatesTool` and got back the owner's account-wide updates: totals across
+every rikma, `suggestions: {count, fresh}`, the notes. Anonymous calls behaved
+correctly (lazy mode: listing + `getPlatformInfo` only).
+
+**Verdict: a bug, severity high (confidentiality; no write path found).** The
+key is the owner's identity, so nothing reached another person's data, but a key
+handed to a third-party system "for orders" could read everything the owner can
+read through any MCP tool that takes no rikma id.
+
+**Cause.** Three kinds of key share the `api-key` collection: personal (`npx
+1lev1-mcp`, Settings, OAuth — no rikma relation), MCP rikma (`purpose:'mcp'`,
+`{projects:[pid]}`) and **integration** (rikma API page / sales panel — rikma
+relation + a *flat* array of capabilities, `['orders:read']`). `/api/mcp` built
+the key's scope with `normalizeApiKeyScopes(scopes).projects`, which reads a flat
+array as legacy rikma ids. The integration key thus became "a key limited to
+rikma `orders:read`", and its real rikma relation was never read. So:
+- every tool with a `projectId` refused it (no such rikma) — which hid the problem;
+- every tool with **no** rikma input ran for the whole account: `getMyUpdatesTool`
+  (its `waiting` list was narrowed to nothing, its counts, `whatsNew` and
+  `suggestions` were not), `listMyMatchesTool`, `findUserProjectsTool`,
+  `listMyWishesTool` / `getWishDetailsTool` / `listMyWishOffersTool`,
+  `listMyConversationsTool` / `readConversationTool`, `listMyApplicationsTool`,
+  `getTaskContextTool`, `searchCatalogTool` / `searchRikmasTool` /
+  `findPartnersTool`, `getSitePagesTool`, the assistant reads; and the
+  `communicate` tools (`postConversationMessageTool`) were listed, since the key
+  had no `ops`. `sharedWrite` was withheld (no `mcp:write`). Most writes take a
+  `projectId`/`missionId` and were refused.
+- The flat scopes (`orders:read`) were never compared with any MCP tool.
+
+**REST side — not affected.** `authenticateRead` / `authenticateWrite`
+(`$lib/server/apiPublic`) read `key.project` and check the flat scope with
+`assertScope`; a personal key is refused there ("not scoped to a rikma").
+`/api/v1/actions` reads the same misnormalized `projects:['orders:read']`, which
+fails closed (every op needs a `projectId` in that list). Ivory Tower
+(`keyReachesTower`) refuses it too. Both are safe by accident, not by design.
+
+**Fix (this change).**
+- `src/lib/server/mcp/keyAccess.ts` — `mcpKeyAccess(verifiedKey)`: the rikma
+  relation is authoritative; a flat capability list marks an integration key
+  (`integrationGrants`), and an integration key with no rikma is limited to a
+  placeholder, never "unrestricted".
+- `checkApiKey` returns it; `/api/mcp` sets `keyProjects` from it and
+  `keyGrants` for integration keys, and lists only the tools they may call.
+- `guard.ts` — `assertIntegrationAllows`: an integration key may call only a
+  `project` tool whose manifest `keyScope` is one of its capabilities, always on
+  its own rikma (filled in when omitted). Everything else answers
+  `{ success:false, denied:true, message }`.
+- Manifest: `orders:read` → `listRikmaOrdersTool`, `getRikmaOrderTool`;
+  `leads:read` → `listRikmaLeadsTool`, `getLeadTool`. Products are deliberately
+  not mapped (these tools show drafts; REST keeps those behind
+  `products:read:draft`).
+- `getMyUpdatesTool` for any rikma-limited key (MCP rikma keys too): now
+  `scopedKeyNeeds:'projectId'`, so totals count only that rikma, and
+  `whatsNew` / `suggestions` (account-wide) are withheld (`limitedByKey`).
+- Tests: `guard.test.ts` (integration keys), `toolManifest.test.ts`
+  (`keyScope` invariants, `mcpKeyAccess`), `keyDiagnosis.test.ts`.
+
+**Action for the owner:** rotate the key that was pasted into n8n (delete it on
+the rikma's API page and mint a new one), whatever the deploy date — it was
+shared outside the platform and, until this ships, reads the account.
+
+**Personal tools and rikma-limited keys (decided 2026-12-09).** The owner's
+answer: a key limited to some rikmas (MCP rikma key or integration key) gets
+none of the user's *personal* tools, but shared lookups that are not private to
+the user stay open. Implemented as `personal: true` in the manifest, refused by
+the guard and left out of the listing (`personalAllows`) when `keyProjects` is
+set:
+- **personal (refused):** `listMyMatchesTool`, `listMyWishesTool`,
+  `getWishDetailsTool`, `listMyWishOffersTool`, `draftWishTool`, and the
+  assistant tools (`getAssistantTool`, `setAssistantItemsTool`,
+  `undoAssistantTool`, `shareRikmaPreviewTool`, `prepareForSomeoneElseTool`,
+  `startAssistantTool`, `reviseAssistantTool`, `applyAssistantTool`,
+  `dismissOfferTool`);
+- **open (shared lookups):** `searchCatalogTool`, `searchRikmasTool`,
+  `findPartnersTool`, `previewWishTool`, `getSitePagesTool`,
+  `navigateToPageTool`, `createProjectTool`;
+- **open, narrowed to the key's rikmas inside:** `findUserProjectsTool`,
+  `searchContentTool`, `listMyApplicationsTool`, conversations
+  (`forumAllowedByKey`), tasks (`taskAllowedByKey`), apply/withdraw,
+  `getUploadSessionTool`, and the `scopedOutput` lists.
+
+`toolManifest.test.ts` now fails when a tool with no rikma guard is neither
+`personal` nor listed in `OPEN_TO_RIKMA_KEYS` with a reason, so every new tool
+has to make this choice.

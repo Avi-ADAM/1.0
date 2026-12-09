@@ -32,7 +32,7 @@ import { mcpInstructions } from '$lib/server/mcp/instructions';
 import { getPlatformInfoTool, noAccountTools, noAccountToolNames } from '$lib/server/mcp/publicTools';
 import { assistantMcpEnabled } from '../../../mastra/tools/assistantTools';
 import { growthMcpEnabled } from '../../../mastra/tools/growthTools';
-import { normalizeApiKeyScopes } from '$lib/server/apiKeys';
+import { integrationAllows, personalAllows, type McpKeyAccess } from '$lib/server/mcp/keyAccess';
 import { fetchUserLang, resolveMcpLang } from '$lib/server/mcp/lang';
 import { mcpAppResources, mcpUiMeta } from '$lib/server/mcp/apps';
 import { rikmaPrompts, rikmaResourceHandlers, worldAvailable } from '$lib/server/mcp/rikmaWorldServer';
@@ -195,17 +195,6 @@ async function peekJson(request: Request): Promise<unknown> {
     }
 }
 
-/** Reads the `ops` list off a verified key's scopes, if it has any. */
-function keyOps(user: any): string[] {
-    const raw = user?.scopes;
-    if (!raw) return [];
-    if (Array.isArray(raw)) return raw.map(String);
-    if (typeof raw === 'object' && Array.isArray((raw as any).ops)) {
-        return (raw as any).ops.map(String);
-    }
-    return [];
-}
-
 // Process incoming MCP requests, mapping SvelteKit structures to fetch-to-node for Mastra Serverless HTTP
 async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof fetch, clientIp = ''): Promise<Response> {
     // 1. Extract API Key from Authorization Header (Optional for public info)
@@ -215,6 +204,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     let verdict: KeyVerdict = 'absent';
     let keyId: string | undefined;
     let keyName: string | null | undefined;
+    let access: McpKeyAccess = { ops: [] };
 
     if (authHeader) {
         apiKey = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : authHeader;
@@ -222,7 +212,9 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
         // distinction: "you sent a dead key" and "you sent no key" need different
         // answers, and conflating them is what made a revoked key look like an
         // unregistered user for three restarts running.
-        ({ user, verdict, keyId, keyName } = await checkApiKey(apiKey));
+        let checked: McpKeyAccess | undefined;
+        ({ user, verdict, keyId, keyName, access: checked } = await checkApiKey(apiKey));
+        if (checked) access = checked;
         console.log(
             `[MCP] Request from ${user ? 'authenticated user: ' + user.id : `client with a ${verdict} key`}` +
             ` at ${url.pathname} (${request.method})`
@@ -256,7 +248,11 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
         setMcpContext({
             userId: user.id.toString(),
             fetchInstance: svelteFetch,
-            keyProjects: normalizeApiKeyScopes(user.scopes)?.projects,
+            // From the key's rikma relation, not only its JSON: an integration
+            // key's flat `['orders:read']` used to be read as a rikma id here,
+            // leaving every tool without a projectId unscoped (mcp/keyAccess.ts).
+            keyProjects: access.projects,
+            ...(access.integrationGrants ? { keyGrants: access.integrationGrants } : {}),
             keyId,
             // Every tool and action message reads ctx.lang; without it they all
             // answered in Hebrew (PLAN_MCP_PARTNER_INTEGRATION P0.4).
@@ -277,7 +273,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
         agentsToExpose = {};
         workflowsToExpose = {};
 
-        const ops = keyOps(user);
+        const ops = access.ops;
         toolsToExpose = { howToConnect }; // included even in auth mode for convenience
         const withheld: string[] = [];
         // The platform team's own tools are listed only to them (each tool
@@ -288,6 +284,11 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             // agent has to discover by calling it.
             if (!entryEnabled(entry)) continue;
             if (entry.audience === 'growthOperators' && !growthOperator) continue;
+            // An integration key sees only the rikma tools its capabilities name;
+            // the guard refuses the rest even if a client calls them unlisted.
+            if (!integrationAllows(entry, access)) { withheld.push(name); continue; }
+            // A key limited to some rikmas gets none of the user's personal tools.
+            if (!personalAllows(entry, access)) { withheld.push(name); continue; }
             if (tierAllowed(entry.tier, ops)) toolsToExpose[name] = WRAPPED_TOOLS[name];
             else withheld.push(name);
         }

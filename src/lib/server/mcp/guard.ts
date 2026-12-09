@@ -138,6 +138,27 @@ export interface McpToolPolicy {
   scopedKeyNeeds?: 'projectId' | 'missionId';
   /** Output arrays whose items carry `projectId`, narrowed to the key scope. */
   scopedOutput?: string[];
+  /**
+   * The rikma integration capability (`orders:read`, …) that lets an
+   * integration key call this tool — only on a `project` tool, on the key's own
+   * rikma. A tool without it is closed to integration keys (mcp/keyAccess.ts).
+   */
+  keyScope?: string;
+  /**
+   * The caller's own records with no rikma dimension (wishes, matches, drafts).
+   * Refused to a key limited to some rikmas — there is nothing to narrow it to.
+   */
+  personal?: true;
+}
+
+/** Throws McpDenied unless an integration key may call a tool with this policy. */
+export function assertIntegrationAllows(toolId: string, policy: McpToolPolicy, grants: string[] | undefined): void {
+  if (!grants) return;
+  if (policy.keyScope && policy.project && grants.includes(policy.keyScope)) return;
+  throw new McpDenied(
+    `This API key was made for a rikma integration (${grants.join(', ') || 'no capabilities'}) and cannot use ` +
+      `${toolId}. For personal tools connect with a personal MCP key (npx 1lev1-mcp, or Settings -> API keys).`
+  );
 }
 
 export function bucketFor(policy: McpToolPolicy): McpBucket {
@@ -163,13 +184,29 @@ export function narrowOutput(out: any, fields: string[] | undefined, keyProjects
   return next;
 }
 
-async function checkPolicy(policy: McpToolPolicy, input: any): Promise<any> {
+async function checkPolicy(toolId: string, policy: McpToolPolicy, input: any): Promise<any> {
   const ctx = getMcpContext();
   const keyProjects = ctx?.keyProjects;
   let effective = input;
 
-  if (keyProjects?.length && policy.scopedKeyNeeds) {
-    const field = policy.scopedKeyNeeds;
+  const integration = !ctx?.isInternalBot && ctx?.keyGrants ? ctx.keyGrants : undefined;
+  if (integration) {
+    assertIntegrationAllows(toolId, policy, integration);
+    // Never "unrestricted": an integration key with no rikma reaches nothing.
+    if (!keyProjects?.length) throw new McpDenied('This API key is not tied to a rikma.');
+  }
+
+  if (!ctx?.isInternalBot && keyProjects?.length && policy.personal) {
+    throw new McpDenied(
+      `This API key is limited to rikma ${keyProjects.join(', ')}, so it cannot use ${toolId}, which reads or ` +
+        `changes the user's own records outside any rikma. Use a personal MCP key (npx 1lev1-mcp) for that.`
+    );
+  }
+
+  // An integration key always names its rikma (filled in from the key).
+  const needs = policy.scopedKeyNeeds ?? (integration ? 'projectId' : undefined);
+  if (keyProjects?.length && needs) {
+    const field = needs;
     const given = input?.[field];
     if (given == null || String(given) === '') {
       if (field === 'projectId' && keyProjects.length === 1) {
@@ -260,7 +297,7 @@ export function wrapMcpTool<T extends { id: string }>(
 
       let effective = input;
       try {
-        effective = await checkPolicy(policy, input);
+        effective = await checkPolicy(inner.id, policy, input);
       } catch (e) {
         if (e instanceof McpDenied) {
           record('denied');

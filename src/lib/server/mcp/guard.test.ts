@@ -207,3 +207,93 @@ describe('wrapMcpTool — rate limit', () => {
     expect((await run(tool, {})).success).toBe(true);
   });
 });
+
+// A rikma's integration key (its API page: flat capabilities such as `orders:read`)
+// once reached every tool with no projectId input as an unscoped personal key.
+describe('wrapMcpTool — rikma integration keys', () => {
+  const orders = { tier: 'read' as const, project: 'member' as const, keyScope: 'orders:read' };
+  const asIntegration = (grants = ['orders:read'], projects: string[] | undefined = ['89']) =>
+    asCaller({ keyProjects: projects, keyGrants: grants });
+
+  it('refuses a user-wide tool (getMyUpdates-like: no projectId, no keyScope) before it runs', async () => {
+    asIntegration();
+    const res = await run(wrapMcpTool(inner, { tier: 'read', project: 'scope', scopedOutput: ['waiting'] }), {});
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res).toMatchObject({ success: false, denied: true });
+    expect(res.message).toMatch(/orders:read/);
+  });
+
+  it('refuses a rikma tool its capabilities do not name', async () => {
+    asIntegration();
+    strapi();
+    const res = await run(wrapMcpTool(inner, { tier: 'read', project: 'member', keyScope: 'leads:read' }), { projectId: '89' });
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+
+  it('refuses a write, even on its own rikma', async () => {
+    asIntegration();
+    strapi();
+    const res = await run(wrapMcpTool(inner, { tier: 'selfWrite', project: 'member' }), { projectId: '89' });
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+
+  it('lets the named capability through on its own rikma, filling the rikma in', async () => {
+    asIntegration();
+    strapi();
+    const res = await run(wrapMcpTool(inner, orders), {});
+    expect(res.success).toBe(true);
+    expect(res.got).toEqual({ projectId: '89' });
+  });
+
+  it('still refuses another rikma', async () => {
+    asIntegration();
+    strapi();
+    const res = await run(wrapMcpTool(inner, orders), { projectId: '90' });
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+
+  it('an integration key with no rikma reaches nothing (never "unrestricted")', async () => {
+    asIntegration(['orders:read'], []);
+    const res = await run(wrapMcpTool(inner, orders), { projectId: '89' });
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+
+  it('a personal or MCP rikma key is not affected', async () => {
+    asCaller({ keyProjects: ['89'] });
+    const res = await run(wrapMcpTool(inner, { tier: 'read' }), {});
+    expect(res.success).toBe(true);
+  });
+});
+
+describe('wrapMcpTool — personal tools', () => {
+  const personal = { tier: 'read' as const, personal: true as const };
+
+  it('refuses a personal tool to a key limited to a rikma, before it runs', async () => {
+    asCaller({ keyProjects: ['89'] });
+    const res = await run(wrapMcpTool(inner, personal), {});
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res).toMatchObject({ success: false, denied: true });
+    expect(res.message).toMatch(/limited to rikma 89/);
+  });
+
+  it('lets a personal key through', async () => {
+    const res = await run(wrapMcpTool(inner, personal), {});
+    expect(res.success).toBe(true);
+  });
+
+  it('leaves the in-app bot alone', async () => {
+    asCaller({ keyProjects: ['89'], isInternalBot: true });
+    const res = await run(wrapMcpTool(inner, personal), {});
+    expect(res.success).toBe(true);
+  });
+
+  it('a shared (non-personal) tool stays open to a rikma key', async () => {
+    asCaller({ keyProjects: ['89'] });
+    const res = await run(wrapMcpTool(inner, { tier: 'read' }), {});
+    expect(res.success).toBe(true);
+  });
+});

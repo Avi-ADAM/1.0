@@ -54,7 +54,8 @@ describe('checkApiKey', () => {
 
     expect(await checkApiKey('1lev1_7_live')).toEqual({
       user: { id: '7', scopes: { ops: ['mcp:write'] } },
-      verdict: 'ok'
+      verdict: 'ok',
+      access: { ops: ['mcp:write'] }
     });
   });
 

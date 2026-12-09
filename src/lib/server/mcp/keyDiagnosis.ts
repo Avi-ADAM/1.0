@@ -25,6 +25,7 @@ import {
   verifyApiKeyDetailed,
   normalizeApiKeyScopes
 } from '$lib/server/apiKeys';
+import { mcpKeyAccess, type McpKeyAccess } from './keyAccess';
 
 /** Where the key stood when we looked it up. */
 export type KeyVerdict =
@@ -164,6 +165,8 @@ export interface KeyCheck {
   keyId?: string;
   /** The key's name — `MCP · <client>` marks one minted by OAuth (see mcp-connect). */
   keyName?: string | null;
+  /** How far the key reaches over MCP — its rikma relation, ops and integration grants. */
+  access?: McpKeyAccess;
 }
 
 /**
@@ -186,6 +189,7 @@ export async function checkApiKey(rawKey: string | null | undefined): Promise<Ke
     user: scopes ? { ...detailed.user, scopes } : detailed.user,
     verdict: 'ok',
     keyId: detailed.keyId,
-    keyName: detailed.name
+    keyName: detailed.name,
+    access: mcpKeyAccess(detailed)
   };
 }

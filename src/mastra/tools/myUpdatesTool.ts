@@ -76,9 +76,12 @@ export const getMyUpdatesTool = createTool({
         hiddenCount: updates.hiddenCount,
         waiting: updates.waiting,
         work,
-        whatsNew: updates.whatsNew,
-        suggestions: updates.suggestions,
+        // Both are counted across every rikma of the owner (and suggestions are
+        // personal matches), so a key limited to some rikmas gets neither.
+        whatsNew: scope ? null : updates.whatsNew,
+        suggestions: scope ? null : updates.suggestions,
         unavailable: updates.unavailable,
+        ...(scope ? { limitedByKey: ['whatsNew', 'suggestions'] } : {}),
         note:
           'Sentences are generated from the platform\'s own templates; names inside quotes were written by members. ' +
           'Items with silenceApproves=true are approved automatically when their deadline passes without an answer. ' +

@@ -49,7 +49,7 @@
   "other_codex_name": "Codex CLI——",
   "other_codex_how": "手动添加到 ~/.codex/config.toml，密钥放在环境变量中，而不是文件里。",
   "other_n8n_name": "n8n——",
-  "other_n8n_how": "在 AI Agent 节点中添加 MCP Client Tool，将 Server Transport 设为 HTTP Streamable，端点设为下方的服务器地址。在 n8n Cloud 上选择 MCP OAuth2 并在浏览器中批准；在自托管的 n8n 上选择 Bearer Auth 并粘贴上面命令生成的密钥。",
+  "other_n8n_how": "在 AI Agent 节点中添加 MCP Client Tool，将 Server Transport 设为 HTTP Streamable，端点设为下方的服务器地址。在 n8n Cloud 上选择 MCP OAuth2 并在浏览器中批准；在自托管的 n8n 上选择 Bearer Auth 并粘贴上面命令生成的密钥。 对于没有输入参数的工具，请将 Input Mode 设为 JSON 并发送 {}，因为 n8n 在 Manual 模式下会出错。",
   "other_anyMcp_name": "Zapier 或您自己编写的智能代理——",
   "other_anyMcp_how": "任何支持 Streamable HTTP 并带有 Authorization 请求头的 MCP 客户端，都可以连接同一个地址。",
   "othersNote": "面向消费者的 Gemini 应用目前仍不允许您自行添加 MCP 服务器——那里的连接只能通过与 Google 的合作开通。",

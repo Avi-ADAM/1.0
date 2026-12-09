@@ -213,6 +213,15 @@ export function mcpAnnotations(entry: Pick<McpManifestEntry, 'tier' | 'title' | 
 
 export const MCP_WRITE_SCOPE = 'mcp:write';
 
+/*
+ * `personal: true` — the caller's own records with no rikma in them at all
+ * (wishes, matches, assistant drafts and profile). A key limited to some rikmas
+ * (an MCP rikma key, an integration key) is refused them: there is nothing to
+ * narrow them to. Shared things anyone could look up (searchCatalog, searchRikmas,
+ * findPartners, site pages) are not personal and stay open; rikma-shaped lists
+ * (conversations, tasks, applications, missions) narrow to the key's rikmas.
+ */
+
 // getTimerHistoryTool is deliberately absent: it calls a qid ('getTimerHistory')
 // that was never written, so it can only ever fail. Re-add it with a real query.
 export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
@@ -247,7 +256,7 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // The public rikma directory, minus the hidden QA rikmas.
   searchRikmasTool: { tool: searchRikmasTool, title: "Search rikmas", tier: 'read' },
   // The caller's own precomputed suggestions; keyed to the key owner inside the tool.
-  listMyMatchesTool: { tool: listMyMatchesTool, title: "List my matches", tier: 'read' },
+  listMyMatchesTool: { tool: listMyMatchesTool, title: "List my matches", personal: true, tier: 'read' },
   // Shares exactly as memberShares computes them; members only.
   getMyStakeTool: { tool: getMyStakeTool, title: "Get my share in a rikma", tier: 'read', project: 'member' },
   // --- the join loop (P1.3–P1.6) ---
@@ -262,33 +271,34 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // Its query filters by membership itself; the key scope is applied in the tool,
   // because the rows come from seven collections at once.
   searchContentTool: { tool: searchContentTool, title: "Search my rikmas", tier: 'read' },
-  listMyWishesTool: { tool: listMyWishesTool, title: "List my wishes", tier: 'read' },
-  getWishDetailsTool: { tool: getWishDetailsTool, title: "Get wish details", tier: 'read' },
-  listMyWishOffersTool: { tool: listMyWishOffersTool, title: "List offers on my wishes", tier: 'read' },
+  listMyWishesTool: { tool: listMyWishesTool, title: "List my wishes", personal: true, tier: 'read' },
+  getWishDetailsTool: { tool: getWishDetailsTool, title: "Get wish details", personal: true, tier: 'read' },
+  listMyWishOffersTool: { tool: listMyWishOffersTool, title: "List offers on my wishes", personal: true, tier: 'read' },
   // What waits for the user, as ready sentences (PLAN_SMART_NOTICES §6.6). A key limited to
   // some rikmas sees only their items: `waiting` rows carry projectId (wish/deal rows have none).
-  getMyUpdatesTool: { tool: getMyUpdatesTool, title: "What's waiting for me", tier: 'read', project: 'scope', scopedOutput: ['waiting'] },
+  // scopedKeyNeeds: the rikma is passed down, so totals count only its items too.
+  getMyUpdatesTool: { tool: getMyUpdatesTool, title: "What's waiting for me", tier: 'read', project: 'scope', scopedKeyNeeds: 'projectId', scopedOutput: ['waiting'] },
   // Behind CONCIERGE_MCP_WRITE: one run costs Gemini tokens, the other writes a row.
   previewWishTool: { tool: previewWishTool, title: "Preview a wish breakdown", tier: 'read', ai: true, enabled: conciergeWriteEnabled },
-  draftWishTool: { tool: draftWishTool, title: "Save a draft wish", tier: 'selfWrite', enabled: conciergeWriteEnabled },
+  draftWishTool: { tool: draftWishTool, title: "Save a draft wish", personal: true, tier: 'selfWrite', enabled: conciergeWriteEnabled },
 
   // --- rikma import (PLAN_AI_SIGNUP_CONCIERGE §4, §10), behind ASSISTANT_MCP_ENABLED.
   // All four touch only the caller's own draft; creating happens on the review
   // page, by the person. No model call: the agent does the decomposition.
   proposeRikmaBlueprintTool: { tool: proposeRikmaBlueprintTool, title: "Draft a rikma from a blueprint", tier: 'prepare', project: 'member', enabled: assistantMcpEnabled },
-  getAssistantTool: { tool: getAssistantTool, title: "Get a draft list", tier: 'read', enabled: assistantMcpEnabled },
-  setAssistantItemsTool: { tool: setAssistantItemsTool, title: "Edit a draft list", tier: 'prepare', enabled: assistantMcpEnabled },
-  undoAssistantTool: { tool: undoAssistantTool, title: "Undo a draft list change", tier: 'prepare', enabled: assistantMcpEnabled },
-  shareRikmaPreviewTool: { tool: shareRikmaPreviewTool, title: "Share a rikma preview link", tier: 'prepare', enabled: assistantMcpEnabled },
+  getAssistantTool: { tool: getAssistantTool, title: "Get a draft list", personal: true, tier: 'read', enabled: assistantMcpEnabled },
+  setAssistantItemsTool: { tool: setAssistantItemsTool, title: "Edit a draft list", personal: true, tier: 'prepare', enabled: assistantMcpEnabled },
+  undoAssistantTool: { tool: undoAssistantTool, title: "Undo a draft list change", personal: true, tier: 'prepare', enabled: assistantMcpEnabled },
+  shareRikmaPreviewTool: { tool: shareRikmaPreviewTool, title: "Share a rikma preview link", personal: true, tier: 'prepare', enabled: assistantMcpEnabled },
   // §5.7: a pending draft for another person, binding nobody until they create it -
   // a signup link, or a receive link when they have an account. Refuses the caller's own email.
-  prepareForSomeoneElseTool: { tool: prepareForSomeoneElseTool, title: "Prepare a rikma for someone else", tier: 'prepare', enabled: assistantMcpEnabled },
+  prepareForSomeoneElseTool: { tool: prepareForSomeoneElseTool, title: "Prepare a rikma for someone else", personal: true, tier: 'prepare', enabled: assistantMcpEnabled },
   // Profile / wish lists (§6, §7): the person's own profile and draft, saved
   // from the chat by decision §0.1; reading a text or revising runs a model.
-  startAssistantTool: { tool: startAssistantTool, title: "Start a profile or wish list", tier: 'selfWrite', ai: true, enabled: assistantMcpEnabled },
-  reviseAssistantTool: { tool: reviseAssistantTool, title: "Revise a list from free text", tier: 'selfWrite', ai: true, enabled: assistantMcpEnabled },
-  applyAssistantTool: { tool: applyAssistantTool, title: "Save a list", destructive: true, tier: 'selfWrite', enabled: assistantMcpEnabled },
-  dismissOfferTool: { tool: dismissOfferTool, title: "Stop suggesting a mission", tier: 'selfWrite', enabled: assistantMcpEnabled },
+  startAssistantTool: { tool: startAssistantTool, title: "Start a profile or wish list", personal: true, tier: 'selfWrite', ai: true, enabled: assistantMcpEnabled },
+  reviseAssistantTool: { tool: reviseAssistantTool, title: "Revise a list from free text", personal: true, tier: 'selfWrite', ai: true, enabled: assistantMcpEnabled },
+  applyAssistantTool: { tool: applyAssistantTool, title: "Save a list", destructive: true, personal: true, tier: 'selfWrite', enabled: assistantMcpEnabled },
+  dismissOfferTool: { tool: dismissOfferTool, title: "Stop suggesting a mission", personal: true, tier: 'selfWrite', enabled: assistantMcpEnabled },
 
   // --- conversations (M4). A forum belongs to a mission/decision/haluka, not to
   // a rikma, so the rikma gate lives inside the tools (forumAllowedByKey) and the
@@ -377,17 +387,22 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // a parcel shipped, so selfWrite (no extra mcp:write scope) keeps the merchant
   // flow one token away; creation still lives here rather than behind sharedWrite
   // because the seller and the agent are the same person with the same consent.
+  // keyScope: the only tools a rikma INTEGRATION key (the rikma's API page, flat
+  // capabilities like `orders:read`) may call over MCP, always on its own rikma
+  // (mcp/keyAccess.ts). Everything else - and every user-wide tool - refuses it.
+  // Products are deliberately not mapped: these tools show drafts, which REST
+  // keeps behind `products:read:draft`.
   listRikmaProductsTool: { tool: listRikmaProductsTool, title: 'List rikma products', tier: 'read', project: 'member' },
   getRikmaProductTool: { tool: getRikmaProductTool, title: 'Get rikma product', tier: 'read', project: 'member' },
   getShopInventoryTool: { tool: getShopInventoryTool, title: 'Get shop inventory', tier: 'read', project: 'member' },
   listRikmaProductOptionsTool: { tool: listRikmaProductOptionsTool, title: 'List product options', tier: 'read', project: 'member' },
   listRikmaProductVariantsTool: { tool: listRikmaProductVariantsTool, title: 'List product variants', tier: 'read', project: 'member' },
-  listRikmaOrdersTool: { tool: listRikmaOrdersTool, title: 'List rikma orders', tier: 'read', project: 'member' },
-  getRikmaOrderTool: { tool: getRikmaOrderTool, title: 'Get rikma order', tier: 'read', project: 'member' },
+  listRikmaOrdersTool: { tool: listRikmaOrdersTool, title: 'List rikma orders', tier: 'read', project: 'member', keyScope: 'orders:read' },
+  getRikmaOrderTool: { tool: getRikmaOrderTool, title: 'Get rikma order', tier: 'read', project: 'member', keyScope: 'orders:read' },
   // Leads (PLAN_LEADS §4.4, L5): read the enquiries and log a conversation the member had.
   // No status tool — "won" follows money and "not now" is the member's own click.
-  listRikmaLeadsTool: { tool: listRikmaLeadsTool, title: 'List rikma leads', tier: 'read', project: 'member' },
-  getLeadTool: { tool: getLeadTool, title: 'Get a lead', tier: 'read', project: 'member' },
+  listRikmaLeadsTool: { tool: listRikmaLeadsTool, title: 'List rikma leads', tier: 'read', project: 'member', keyScope: 'leads:read' },
+  getLeadTool: { tool: getLeadTool, title: 'Get a lead', tier: 'read', project: 'member', keyScope: 'leads:read' },
   logLeadActivityTool: { tool: logLeadActivityTool, title: 'Log a lead conversation', tier: 'selfWrite', project: 'member' },
   // Shipping (PLAN_SHOP_SHIPPING): the rikma's own config and a priced quote — reads, members only.
   getShippingConfigTool: { tool: getShippingConfigTool, title: 'Get shipping setup', tier: 'read', project: 'member' },
