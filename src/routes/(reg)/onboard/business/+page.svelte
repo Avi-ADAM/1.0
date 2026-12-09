@@ -9,10 +9,18 @@
   import { showFoot } from '$lib/stores/showFoot.js';
   import { t } from '$lib/translations';
   import { track } from '$lib/analytics/track.js';
+  import { SUPPLIER_PREFILL_KEY, peekPrefill, looksLikeUrl } from '$lib/home/intentPrefill.js';
 
   onMount(() => {
     showFoot.set(false);
     track('supplier_entry', { entry: 'onboard' });
+    // A member who wrote on the homepage's "I have a business" is sent here by
+    // /join/supplier. The text already made this choice: a link goes to the
+    // url step, a sentence to describe, and that step takes the text.
+    const prefill = peekPrefill(SUPPLIER_PREFILL_KEY);
+    if (prefill) {
+      goto(looksLikeUrl(prefill) ? '/onboard/business/url' : '/onboard/business/describe', { replaceState: true });
+    }
   });
   onDestroy(() => showFoot.set(true));
   let selected = $state(/** @type {'url' | 'describe' | 'manual'} */ ('url'));

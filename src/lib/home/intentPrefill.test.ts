@@ -6,6 +6,7 @@ import {
   SUPPLIER_PREFILL_KEY,
   VISION_PREFILL_KEY,
   looksLikeUrl,
+  peekPrefill,
   stashPrefill,
   takePrefill
 } from './intentPrefill.js';
@@ -21,6 +22,13 @@ describe('intentPrefill', () => {
     expect(INTENT_ROUTES.business).toEqual({ key: SUPPLIER_PREFILL_KEY, href: '/join/supplier' });
     const keys = INTENTS.map((i) => INTENT_ROUTES[i].key);
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('can be looked at without being taken', () => {
+    stashPrefill(SUPPLIER_PREFILL_KEY, 'example.co.il');
+    expect(peekPrefill(SUPPLIER_PREFILL_KEY)).toBe('example.co.il');
+    expect(takePrefill(SUPPLIER_PREFILL_KEY)).toBe('example.co.il');
+    expect(peekPrefill(SUPPLIER_PREFILL_KEY)).toBe('');
   });
 
   it('is read once', () => {

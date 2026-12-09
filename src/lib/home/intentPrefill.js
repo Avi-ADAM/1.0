@@ -14,7 +14,8 @@ import { WISH_PREFILL_KEY } from '$lib/concierge/wishDraft.js';
 
 /** Read once by VisionDemo (/vision#try). */
 export const VISION_PREFILL_KEY = 'visionPrefill';
-/** Read once by /join/supplier. */
+/** Read once by /join/supplier — or, for a member it sends on to
+ *  /onboard/business, by that page's url / describe step. */
 export const SUPPLIER_PREFILL_KEY = 'supplierPrefill';
 
 /** @typedef {'need' | 'build' | 'business'} Intent */
@@ -75,6 +76,23 @@ export function takePrefill(key) {
     const value = s.getItem(key) ?? '';
     if (value) s.removeItem(key);
     return value.trim();
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Look without taking: a page that only decides where the text goes (the
+ * member's /onboard/business choice screen) leaves it for the step that uses it.
+ *
+ * @param {string} key
+ * @returns {string}
+ */
+export function peekPrefill(key) {
+  const s = session();
+  if (!s) return '';
+  try {
+    return (s.getItem(key) ?? '').trim();
   } catch {
     return '';
   }
