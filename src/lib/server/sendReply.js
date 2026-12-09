@@ -23,6 +23,21 @@ export function hasNoAnswer(res) {
 }
 
 /**
+ * A refusal is not "no answer" either: /api/send's guards throw
+ * `error(403, 'Forbidden: …')`, which reaches `sendToSer` as `{ message }`
+ * with no `data` — the same shape `hasNoAnswer` reads as a timeout. Check
+ * this first, or a non-member is told to try again (503) instead of 403.
+ *
+ * @param {unknown} res - what `sendToSer` returned
+ * @returns {boolean} true when the reply is a guard's refusal
+ */
+export function wasRefused(res) {
+  if (!res || typeof res !== 'object') return false;
+  const r = /** @type {any} */ (res);
+  return r.data == null && typeof r.message === 'string' && /^Forbidden\b/.test(r.message);
+}
+
+/**
  * Throw the "try again" error for a reply with no answer. 503, never 404: the
  * page exists, the server behind it just did not say so in time.
  *

@@ -1,7 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { hasNoAnswer } from '$lib/server/sendReply.js';
+import { hasNoAnswer, wasRefused } from '$lib/server/sendReply.js';
 import { bundleSigner } from '$lib/server/rikmaBundle/signer';
 import { buildBundleBody } from '$lib/offline/bundle/rikmaBundle';
 
@@ -26,6 +26,7 @@ export const GET: RequestHandler = async ({ params, locals, fetch }) => {
   if (!/^\d{1,12}$/.test(pid)) throw error(400, 'Bad projectId');
 
   const base: any = await sendToSer({ pid }, 'getProjectBaseInfoWithAuth', 0, 0, false, fetch);
+  if (wasRefused(base)) throw error(403, 'Only members of this rikma receive its bundle');
   if (hasNoAnswer(base)) throw error(503, 'The server did not answer in time');
   const project = base.data.project?.data;
   if (!project) throw error(404, 'Project not found');
