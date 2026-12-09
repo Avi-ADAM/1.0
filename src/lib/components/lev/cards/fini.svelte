@@ -121,7 +121,7 @@
   function tochat() {
     onTochat?.();
   }
-  const LOCALES = { he: 'he-IL', ar: 'ar', ru: 'ru-RU', es: 'es-ES', zh: 'zh-CN' };
+  const LOCALES = { he: 'he-IL', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN' };
   let locale = $derived(LOCALES[$lang] ?? 'en-GB');
   let sessionsTotal = $derived(sessions.reduce((sum, s) => sum + s.hours, 0));
   // The member's own account, whole: `why` is the 250-char copy the approval

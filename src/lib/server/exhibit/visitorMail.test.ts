@@ -17,7 +17,7 @@ describe('buildExhibitMail', () => {
   });
 
   it('an unknown language falls back to Hebrew; a typed idea cannot break the subject or the markup', () => {
-    const m = buildExhibitMail({ name: '<b>x</b>', lang: 'fr', idea: 'a\r\nBcc: evil@x.co <script>', url });
+    const m = buildExhibitMail({ name: '<b>x</b>', lang: 'de', idea: 'a\r\nBcc: evil@x.co <script>', url });
     expect(m.subject).not.toMatch(/[\r\n]/);
     expect(m.html).not.toContain('<script>');
     expect(m.html).not.toContain('<b>x</b>');

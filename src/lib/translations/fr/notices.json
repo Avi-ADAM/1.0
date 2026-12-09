@@ -1,0 +1,94 @@
+{
+  "hub": {
+    "vote": "{{kind}} : « {{what}} » dans la rikma « {{rikma}} »",
+    "voteUntitled": "{{kind}} dans la rikma « {{rikma}} »",
+    "cycle": "Cycle mensuel de « {{what}} » dans la rikma « {{rikma}} »"
+  },
+  "bell": {
+    "title": "Notifications",
+    "empty": "Aucune notification pour le moment",
+    "pendingOffers": "{{count}} nouvelles",
+    "untitled": "Souhait sans titre"
+  },
+  "ui": {
+    "more": "{{count}} de plus",
+    "expand": "Ouvrir",
+    "clock": "Sans réponse — approuvé automatiquement : {{when}}",
+    "needsSignature": "Le silence n’approuvera pas celle-ci : elle attend une signature.",
+    "approve": "Approuver",
+    "approving": "Envoi…",
+    "signed": "Signé ✓ — en attente des autres",
+    "moved": "Les conditions ont changé depuis — ouvrez pour voir la nouvelle version",
+    "failed": "L’approbation n’est pas passée. Ouvrez et réessayez depuis là.",
+    "hide": "Masquer",
+    "hideClock": "Masquer n’arrête pas l’horloge : sans réponse, ceci est approuvé automatiquement : {{when}}.",
+    "hideConfirm": "Masquer quand même",
+    "hideCancel": "Annuler",
+    "showHidden": "Afficher les éléments masqués ({{count}})",
+    "unhide": "Rétablir"
+  },
+  "wish": {
+    "someNeed": "un besoin du souhait",
+    "product": "Offre de {{who}} : « {{product}} » pour le souhait « {{wish}} »",
+    "offer": "Offre de {{who}} pour « {{item}} » sur le souhait « {{wish}} »",
+    "counter": "Contre-offre de {{who}} sur « {{item}} » dans le souhait « {{wish}} »",
+    "counterAnon": "Contre-offre sur « {{item}} » dans le souhait « {{wish}} »",
+    "invite": "Invitation de {{who}} : « {{item}} » sur le souhait « {{wish}} »",
+    "inviteAnon": "Invitation : « {{item}} » sur le souhait « {{wish}} »"
+  },
+  "deal": {
+    "somePart": "une partie de l’accord",
+    "offer": "Offre de {{who}} pour prendre en charge « {{item}} » dans l’accord « {{deal}} » — en attente de votre signature",
+    "edit": "Demande de {{who}} de modifier « {{item}} » dans l’accord « {{deal}} »",
+    "editAnon": "Demande de modifier « {{item}} » dans l’accord « {{deal}} »",
+    "due": "Échéance sur l’accord « {{deal}} »",
+    "part": "Confirmez avoir reçu le paiement de votre partie de l’accord « {{deal}} »"
+  },
+  "lev": {
+    "someItem": "un élément de la rikma",
+    "someWish": "un souhait",
+    "pends": "Proposition d’une nouvelle mission « {{item}} » dans la rikma « {{rikma}} »",
+    "pmashes": "Proposition d’une nouvelle ressource « {{item}} » dans la rikma « {{rikma}} »",
+    "askedcoin": "Demande de {{who}} pour rejoindre la mission « {{item}} » dans la rikma « {{rikma}} »",
+    "askedcoinAnon": "Demande pour rejoindre la mission « {{item}} » dans la rikma « {{rikma}} »",
+    "askedm": "Offre de {{who}} de fournir « {{item}} » à la rikma « {{rikma}} »",
+    "askedmAnon": "Offre de fournir « {{item}} » à la rikma « {{rikma}} »",
+    "fiapp": "Déclaration de {{who}} : « {{item}} » est terminé, dans la rikma « {{rikma}} »",
+    "fiappAnon": "Déclaration : « {{item}} » est terminé, dans la rikma « {{rikma}} »",
+    "fiappHours": "Déclaration d’heures de {{who}} sur « {{item}} », dans la rikma « {{rikma}} »",
+    "fiappHoursAnon": "Déclaration d’heures sur « {{item}} », dans la rikma « {{rikma}} »",
+    "wegets": "Déclaration de {{who}} : « {{item}} » livré à la rikma « {{rikma}} »",
+    "wegetsAnon": "Déclaration : « {{item}} » livré à la rikma « {{rikma}} »",
+    "wishoffer": "Offre de {{who}} pour « {{item}} » sur le souhait « {{wish}} »",
+    "wishofferAnon": "Offre pour « {{item}} » sur le souhait « {{wish}} »",
+    "saleClaim": "Vente déclarée de « {{item}} » dans la rikma « {{rikma}} » — selon la déclaration, l’argent est chez vous",
+    "decision": "Décision dans la rikma « {{rikma}} » : {{what}}",
+    "archive": "Proposition de {{who}} de retirer « {{item}} » de la rikma « {{rikma}} »",
+    "archiveAnon": "Proposition de retirer « {{item}} » de la rikma « {{rikma}} »",
+    "release": "Proposition de {{who}} de libérer « {{item}} » dans la rikma « {{rikma}} »",
+    "releaseAnon": "Proposition de libérer « {{item}} » dans la rikma « {{rikma}} »",
+    "addHours": "Demande de {{who}} d’ajouter {{count; 1:{{count}} heure; default:{{count}} heures;}} à « {{item}} » dans la rikma « {{rikma}} »",
+    "addHoursAnon": "Demande d’ajouter {{count; 1:{{count}} heure; default:{{count}} heures;}} à « {{item}} » dans la rikma « {{rikma}} »",
+    "addHoursOne": "Demande de {{who}} d’ajouter une heure à « {{item}} » dans la rikma « {{rikma}} »",
+    "addHoursOneAnon": "Demande d’ajouter une heure à « {{item}} » dans la rikma « {{rikma}} »",
+    "removeHours": "Demande de {{who}} de retirer {{count; 1:{{count}} heure; default:{{count}} heures;}} de « {{item}} » dans la rikma « {{rikma}} »",
+    "removeHoursAnon": "Demande de retirer {{count; 1:{{count}} heure; default:{{count}} heures;}} de « {{item}} » dans la rikma « {{rikma}} »",
+    "removeHoursOne": "Demande de {{who}} de retirer une heure de « {{item}} » dans la rikma « {{rikma}} »",
+    "removeHoursOneAnon": "Demande de retirer une heure de « {{item}} » dans la rikma « {{rikma}} »",
+    "edit": "Demande de {{who}} de modifier « {{item}} » dans la rikma « {{rikma}} »",
+    "editAnon": "Demande de modifier « {{item}} » dans la rikma « {{rikma}} »",
+    "haluk": "Proposition de partage des bénéfices « {{item}} » dans la rikma « {{rikma}} »",
+    "fallback": "{{kind}} : {{what}}"
+  },
+  "term": {
+    "raise": "+{{value}}"
+  },
+  "notify": {
+    "openRikma": "Ouvrir dans la rikma",
+    "openLev": "Ouvrir dans le Cœur"
+  },
+  "task": {
+    "approve": "La tâche « {{item}} » vous a été confiée et attend votre oui",
+    "validate": "La tâche « {{item}} » est déclarée terminée et attend votre vérification"
+  }
+}

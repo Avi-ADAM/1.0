@@ -1,0 +1,114 @@
+{
+  "title": "Ce que les agents savent de la rikma",
+  "intro": "Quand un membre connecte un agent d’IA à la rikma, voici ce qu’on lui remet : qui nous sommes, ce qui se passe en ce moment, et comment on travaille ici. Les membres rédigent les guides, et toute modification passe par la rikma comme n’importe quelle autre proposition.",
+  "roles": {
+    "label": "Domaine",
+    "all": "Toute la rikma"
+  },
+  "playbook": {
+    "heading": "Guides",
+    "explain": "Ce que les données ne peuvent pas dire : comment on fait les choses ici, pourquoi, et ce que nous ne faisons pas. Les agents de chaque membre les lisent : une modification ne prend donc effet que par consentement.",
+    "generalHeading": "Le guide de la rikma",
+    "roleHeading": "Guide du rôle",
+    "generalTitle": "Le guide de la rikma",
+    "roleTitle": "Guide du rôle {{role}}",
+    "none": "La rikma n’a pas encore de guide. Écrivez le premier ; des sections suggérées y figurent déjà.",
+    "noneRole": "Ce rôle n’a pas encore de guide.",
+    "propose": "Proposer un nouveau texte",
+    "write": "Écrire le premier",
+    "titleLabel": "Titre",
+    "bodyLabel": "Le texte complet",
+    "consentNote": "Le texte s’ouvre comme une proposition à chaque membre de la rikma. Votre signature y figure déjà ; il prend effet quand tout le monde l’approuve, ou par le silence quand l’horloge de la rikma arrive à son terme. Une proposition plus récente pour le même guide remplace celle-ci.",
+    "soloNote": "Vous êtes le seul membre de la rikma : le texte prend donc effet immédiatement.",
+    "send": "Envoyer à la rikma",
+    "sending": "Envoi…",
+    "cancel": "Annuler",
+    "sent": "Envoyé aux membres. Si personne ne répond, le silence l’approuvera le {{when}}.",
+    "applied": "Le guide a été mis à jour.",
+    "unchanged": "C’est exactement ce qu’il dit déjà. Rien n’a été proposé.",
+    "failed": "La proposition n’a pas été envoyée. Réessayez.",
+    "tooLong": "Un guide est limité à {{count}} caractères.",
+    "updated": "mis à jour {{when}}",
+    "unavailable": "Nous n’avons pas pu lire les guides pour le moment."
+  },
+  "sections": {
+    "general": {
+      "does": "Ce que fait la rikma et pourquoi",
+      "whom": "À qui s’adresser pour quoi",
+      "decisions": "Comment les décisions se prennent ici",
+      "hours": "Heures et argent",
+      "dont": "Ce que nous ne faisons pas"
+    },
+    "role": {
+      "how": "Comment fonctionne le rôle {{role}} ici",
+      "promise": "Ce qui peut être promis sans vote, et ce qui en demande un",
+      "tools": "Outils, canaux et où se trouvent les choses",
+      "examples": "Exemples de bon travail",
+      "dontTouch": "Ce à quoi il ne faut pas toucher"
+    }
+  },
+  "proposals": {
+    "heading": "Propositions ouvertes",
+    "signed": "{{count}} ont signé",
+    "silence": "le silence approuve le {{when}}",
+    "vote": "Lire et signer"
+  },
+  "connect": {
+    "heading": "Connecter un agent",
+    "explain": "Une clé qui n’atteint que cette rikma : l’agent ne verra pas vos autres rikmas. Il agit en votre nom, et rien de ce qu’il prépare n’est signé sans vous.",
+    "button": "Créer une clé d’agent",
+    "again": "Créer une nouvelle clé",
+    "busy": "Création…",
+    "confirm": "Si vous avez déjà créé une clé pour cette rikma, l’ancienne cessera de fonctionner. Continuer ?",
+    "failed": "Nous n’avons pas pu créer de clé. Réessayez.",
+    "once": "La clé n’est affichée qu’une seule fois. Copiez-la maintenant.",
+    "claudeCode": "Claude Code : une commande dans le terminal",
+    "json": "Un autre agent : réglages du serveur MCP",
+    "copy": "Copier",
+    "copied": "Copié",
+    "prompt": "Dans une nouvelle conversation, choisissez le prompt de travail dans la rikma et l’agent démarre avec le contexte de la rikma déjà chargé.",
+    "replaces": "Créer une nouvelle clé révoque la précédente.",
+    "noGit": "N’enregistrez jamais la clé dans un fichier qui part dans git.",
+    "personal": {
+      "title": "Votre propre connexion : toutes vos rikmas",
+      "explain": "La méthode habituelle. Une seule connexion pour votre agent, qui atteint chaque rikma dont vous êtes membre, avec le contexte de chacune. Sur claude.ai, c’est un clic, sans clé à copier.",
+      "claudeAi": "Connecter à claude.ai",
+      "guide": "Le guide complet pour chaque agent",
+      "cli": "Claude Code et autres agents : une commande dans le terminal",
+      "thisRikma": "Pour que l’agent travaille dans cette rikma, choisissez le prompt de travail dans la rikma avec la rikma {{id}}, ou demandez-lui simplement d’y travailler."
+    },
+    "scoped": {
+      "title": "Ou : une clé pour cette rikma uniquement"
+    }
+  },
+  "preview": {
+    "heading": "Ce que voit l’agent",
+    "explain": "Voici la réponse que reçoit un agent muni d’une clé pour cette rikma quand il commence à y travailler, sans focus particulier.",
+    "explainRole": "Voici la réponse que reçoit un agent quand il travaille dans le rôle {{role}}.",
+    "show": "Afficher la réponse complète",
+    "unavailable": "Parties non lues pour le moment : {{parts}}",
+    "failed": "Nous n’avons pas pu assembler le contexte pour le moment.",
+    "denied": "Le contexte n’est pas accessible à une clé pour cette rikma."
+  },
+  "draft": {
+    "button": "✨ Rédiger avec l’IA",
+    "busy": "Rédaction d’un brouillon…",
+    "undo": "Revenir au texte précédent",
+    "hint": "Le brouillon est rédigé à partir de ce que l’on sait déjà de la rikma et de ce que vous avez écrit. Rien n’est enregistré avant l’envoi.",
+    "questions": "Questions ouvertes dans le brouillon (marquées ❓) : {{count}}. Répondez-y ou supprimez-les avant d’envoyer.",
+    "rateLimited": "Vous avez atteint le nombre de brouillons pour cette heure. Réessayez plus tard.",
+    "denied": "Aucun brouillon ne peut être préparé pour cette rikma.",
+    "failed": "Le brouillon n’a pas été rédigé. Réessayez."
+  },
+  "shift": {
+    "heading": "Travailler avec des agents, mois après mois",
+    "explain": "Quelle part des tâches de la rikma passe par un agent, et si cela coûte en qualité.",
+    "done": "Tâches déclarées terminées",
+    "throughAgent": "dont via un agent",
+    "validated": "Tâches validées",
+    "returned": "Réponses « pas encore »",
+    "median": "Temps médian entre l’ouverture et la validation",
+    "hours": "{{count}} heures",
+    "note": "Seules les tâches avec un journal de travail sont comptées, c’est-à-dire les déclarations à partir du 26 nov. 2026."
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "title": "Agent de croissance Lev",
+  "subtitle": "Trouver, étudier et inviter des entreprises indépendantes — l’agent prépare, vous décidez.",
+  "nav": {
+    "overview": "Vue d’ensemble",
+    "discover": "Découvrir des entreprises",
+    "research": "File de recherche",
+    "profiles": "Préparation des profils",
+    "outreach": "Prise de contact",
+    "pipeline": "Pipeline d’acquisition",
+    "intelligence": "Veille du réseau",
+    "settings": "Paramètres"
+  },
+  "access": {
+    "not_configured": {
+      "title": "L’agent de croissance n’est pas activé",
+      "body": "Il lui faut un endroit où conserver ses fiches (GROWTH_STORE=strapi sur le serveur, ou un dossier GROWTH_STATE_DIR). D’ici là, rien n’est enregistré ni affiché."
+    },
+    "not_signed_in": {
+      "title": "Connectez-vous d’abord",
+      "body": "L’agent de croissance est réservé à l’équipe de la plateforme. Connectez-vous avec votre compte."
+    },
+    "not_operator": {
+      "title": "Cet espace est réservé à l’équipe de la plateforme",
+      "body": "Seuls les membres de la rikma de la plateforme elle-même pilotent l’agent de croissance."
+    },
+    "check_failed": {
+      "title": "Nous n’avons pas pu vérifier votre accès",
+      "body": "La vérification n’a pas obtenu de réponse. Réessayez dans une minute."
+    }
+  },
+  "common": {
+    "cancel": "Annuler",
+    "noteOptional": "Note (facultative)",
+    "working": "En cours…"
+  },
+  "stage": {
+    "discovered": "Découverte",
+    "researching": "En recherche",
+    "researched": "Recherche terminée",
+    "profilePrepared": "Profil préparé",
+    "awaitingApproval": "En attente d’approbation",
+    "invitationReady": "Invitation prête",
+    "invitationSent": "Invitation envoyée",
+    "interested": "Intéressée",
+    "onboardingStarted": "Intégration commencée",
+    "joined": "A rejoint",
+    "activeProvider": "Prestataire actif",
+    "declined": "A décliné",
+    "doNotContact": "Ne pas contacter"
+  },
+  "tiles": {
+    "discovered": "Entreprises découvertes",
+    "researched": "Étudiées",
+    "awaitingProfileApproval": "Profils en attente d’approbation",
+    "invitationsReady": "Invitations prêtes à envoyer",
+    "invitationsSent": "Invitations envoyées",
+    "interested": "Intéressées",
+    "registered": "Prestataires inscrits",
+    "active": "Prestataires actifs",
+    "followUpsDue": "Relances à faire"
+  },
+  "overview": {
+    "next": "Prochaines actions recommandées",
+    "allClear": "Rien ne vous attend pour l’instant.",
+    "empty": "Aucune entreprise dans le pipeline pour l’instant.",
+    "start": "Ajouter la première entreprise",
+    "open": "Ouvrir",
+    "funnel": "Entonnoir de conversion",
+    "funnelRule": "Chaque entreprise compte à chaque étape qu’elle a atteinte, même si elle a décliné ensuite. Le pourcentage est la part de l’étape précédente.",
+    "recent": "Activité récente",
+    "noActivity": "Aucune activité pour l’instant."
+  },
+  "next": {
+    "research": "Pas encore étudiées : {{count}}.",
+    "approveProfiles": "En attente d’approbation du profil : {{count}}.",
+    "draftOutreach": "Profils approuvés sans invitation approuvée : {{count}}.",
+    "sendInvitations": "Invitations approuvées prêtes à être envoyées par vous : {{count}}.",
+    "followUps": "Relances à faire : {{count}}.",
+    "interestedNotJoined": "Ont exprimé leur intérêt mais n’ont pas terminé l’intégration : {{count}}.",
+    "newInCategory": "Nouvelles entreprises {{category}} découvertes cette semaine : {{count}}.",
+    "newInCategoryRegion": "Nouvelles entreprises {{category}} découvertes à {{region}} cette semaine : {{count}}.",
+    "activate": "Ont rejoint — vérifier si ce sont des prestataires actifs : {{count}}."
+  },
+  "discover": {
+    "addTitle": "Ajouter une entreprise",
+    "addBody": "Enregistrez une entreprise que vous avez trouvée. N’écrivez que ce que vous avez vu, et indiquez où vous l’avez vu.",
+    "autoTitle": "Découverte automatisée",
+    "autoBody": "La recherche automatique dans des sources est la prochaine phase. Quand elle arrivera, chaque résultat portera sa source et passera la même vérification des doublons :",
+    "sources": {
+      "places": "Google Maps / Places — quand une clé API est configurée",
+      "websites": "Sites web publics d’entreprises",
+      "directories": "Annuaires publics d’entreprises, selon leurs conditions",
+      "social": "Pages publiques de réseaux sociaux, uniquement là où leurs conditions le permettent",
+      "network": "Entreprises déjà présentes dans le réseau 1💗1"
+    },
+    "rules": "N’inventez jamais une entreprise ni une coordonnée. Ne collectez jamais de données privées. Respectez les conditions de chaque source et les lois applicables à la prospection."
+  },
+  "form": {
+    "name": "Nom de l’entreprise",
+    "website": "Site web",
+    "email": "E-mail public",
+    "phone": "Téléphone public",
+    "country": "Pays",
+    "city": "Ville",
+    "region": "Région",
+    "category": "Catégorie",
+    "services": "Services",
+    "keywords": "Mots-clés",
+    "size": "Taille",
+    "notes": "Notes",
+    "lang": "Langue",
+    "sourceKind": "Où vous l’avez trouvée",
+    "sourceLabel": "Nom de la source",
+    "sourceUrl": "Lien de la source",
+    "listHint": "Séparez par des virgules",
+    "sourceRule": "La source est enregistrée à côté de chaque information saisie.",
+    "add": "Ajouter l’entreprise",
+    "save": "Enregistrer",
+    "openExisting": "Ouvrir la fiche existante"
+  },
+  "source": {
+    "from": "Source :",
+    "none": "Aucune source enregistrée",
+    "manual": "Saisie manuelle",
+    "csv": "Import CSV",
+    "website": "Site de l’entreprise",
+    "network": "Réseau 1💗1",
+    "places": "Maps / Places",
+    "directory": "Annuaire",
+    "social": "Page sociale"
+  },
+  "csv": {
+    "title": "Importer depuis un CSV",
+    "body": "Jusqu’à {{max}} lignes. Une ligne d’en-tête est obligatoire ; les colonnes sont reconnues par leur nom (hébreu, anglais ou arabe). Les doublons sont ignorés et listés.",
+    "pick": "Choisir un fichier CSV",
+    "found": "Lignes avec un nom : {{count}}",
+    "columns": "Colonnes reconnues",
+    "missingName": "Lignes sans nom (ignorées) : {{lines}}",
+    "tooMany": "Seules les {{max}} premières lignes seront lues.",
+    "import": "Importer {{count}} lignes",
+    "imported": "Importées : {{count}}",
+    "duplicates": "Ignorées comme doublons : {{count}}",
+    "invalid": "Lignes avec un problème : {{count}}",
+    "line": "Ligne {{line}}",
+    "dupInFile": "répète une ligne précédente",
+    "dupInStore": "déjà dans le pipeline",
+    "goResearch": "Aller à la file de recherche"
+  },
+  "pipeline": {
+    "views": "Vues",
+    "search": "Rechercher un nom, un lieu, une catégorie…",
+    "stage": "Étape",
+    "anyStage": "Toute étape",
+    "anyCategory": "Toute catégorie",
+    "sort": "Trier",
+    "byPriority": "Par priorité",
+    "byUpdated": "Mises à jour récentes",
+    "byName": "Par nom",
+    "noneHere": "Aucune entreprise dans cette vue.",
+    "place": "Lieu",
+    "research": "Recherche",
+    "priority": "Priorité",
+    "followUp": "Relance",
+    "verifiedOf": "{{verified}} affirmations vérifiées sur {{total}}"
+  },
+  "view": {
+    "all": "Toutes",
+    "research": "À étudier",
+    "profiles": "Profils à approuver",
+    "outreach": "Invitations",
+    "followups": "Relances à faire",
+    "interested": "Intéressées",
+    "joined": "Ont rejoint",
+    "closed": "Closes"
+  },
+  "viewHint": {
+    "all": "Toutes les entreprises du pipeline.",
+    "research": "Pas encore étudiées, ou la dernière recherche a échoué.",
+    "profiles": "Étudiées, avec un profil à préparer ou à approuver.",
+    "outreach": "Profils approuvés dont l’invitation n’a pas été envoyée.",
+    "followups": "Une date de relance est arrivée.",
+    "interested": "Ont dit oui — intégration non terminée.",
+    "joined": "Ont rejoint ou prestataires actifs.",
+    "closed": "Ont décliné ou demandé à ne pas être contactées. Aucune prise de contact n’est possible."
+  },
+  "confidence": {
+    "high": "Élevée",
+    "medium": "Moyenne",
+    "low": "Faible"
+  },
+  "reason": {
+    "gap": "Comble un manque ({{value}} actifs)",
+    "complements": "Complète {{value}} prestataires",
+    "quality": "Bien sourcée ({{value}} % vérifié)",
+    "contact": "A un contact public",
+    "lowConfidence": "Confiance faible ({{value}} % vérifié)",
+    "noResearch": "Pas étudiée",
+    "demand": "Des clients le demandent ({{value}} souhaits ouverts)"
+  },
+  "detail": {
+    "changeStage": "Changer d’étape…",
+    "reasonRequired": "Pourquoi ? (obligatoire)",
+    "apply": "Appliquer",
+    "record": "Fiche de l’entreprise",
+    "sources": "Comment elle est entrée dans le pipeline"
+  },
+  "research": {
+    "title": "Veille sur l’entreprise",
+    "run": "Étudier cette entreprise",
+    "rerun": "Étudier à nouveau",
+    "running": "Recherche en cours…",
+    "empty": "Pas encore de recherche. L’agent lit le site web public de l’entreprise elle-même et rapporte ce qu’il a trouvé, avec une preuve pour chaque affirmation.",
+    "confidence": "Confiance",
+    "status": {
+      "done": "Terminée",
+      "partial": "Partielle",
+      "failed": "Échouée"
+    },
+    "read": "Page lue :",
+    "summary": "Ce qu’elle fait",
+    "services": "Services",
+    "products": "Produits",
+    "coverage": "Couverture géographique",
+    "contacts": "Coordonnées trouvées sur le site",
+    "useContact": "Utiliser",
+    "inUse": "Utilisée",
+    "contactsRule": "Trouvées sur la page par motif, pas par l’IA. N’en utilisez une que si c’est le contact public de l’entreprise.",
+    "aiAnswers": "Les suggestions de l’agent — une interprétation, pas des faits",
+    "whyJoin": "Pourquoi cette entreprise devrait-elle rejoindre 1💗1 ?",
+    "requests": "Quelles demandes de clients pourrait-elle satisfaire ?",
+    "collaboration": "Pourrait-elle collaborer avec d’autres prestataires ?",
+    "complementary": "Entreprises complémentaires",
+    "customers": "Clients potentiels",
+    "keywords": "Catégories et mots-clés de recherche",
+    "missing": "Informations manquantes",
+    "verified": "Vérifié",
+    "unverified": "Non vérifié"
+  },
+  "problem": {
+    "site": "Le site web n’a pas pu être lu",
+    "model": "L’étape d’IA ne s’est pas exécutée"
+  },
+  "missing": {
+    "website": "Pas de site web",
+    "email": "Pas d’e-mail public",
+    "phone": "Pas de téléphone public",
+    "services": "Les services ne sont pas clairs",
+    "coverage": "La zone couverte n’est pas indiquée"
+  },
+  "origin": {
+    "verified": "Vérifié",
+    "suggested": "Suggestion de l’IA",
+    "edited": "Modifié par vous",
+    "ai": "Brouillon de l’IA",
+    "verifiedHint": "Issu de la fiche de l’opérateur ou d’une preuve trouvée sur la page de l’entreprise",
+    "suggestedHint": "Proposé par l’agent — vérifiez avant d’approuver",
+    "editedHint": "Une personne a modifié ce champ",
+    "aiHint": "Rédigé par l’agent — lisez avant d’approuver"
+  },
+  "profile": {
+    "title": "Profil 1💗1 proposé",
+    "approved": "Approuvé par vous",
+    "emptyResearched": "Rédigez le profil à partir de la recherche.",
+    "emptyNoResearch": "Vous pouvez rédiger un profil à partir de la seule fiche, mais une recherche préalable donne un meilleur départ au propriétaire.",
+    "generate": "Rédiger le profil",
+    "regenerate": "Rédiger à nouveau",
+    "regenerateConfirm": "Rédiger à nouveau remplace le profil actuel, y compris vos modifications. Continuer ?",
+    "edit": "Modifier",
+    "approve": "Approuver ce profil",
+    "approveRule": "Approuver signifie que vous assumez ce brouillon comme celui à montrer au propriétaire. Rien n’est publié : seul le propriétaire peut le publier.",
+    "editRule": "Toute modification retire une approbation antérieure.",
+    "onePerLine": "Un par ligne",
+    "preview": "Aperçu — ce que le propriétaire verra en premier",
+    "previewRule": "Le propriétaire relit, corrige et décide. Sans son autorisation, rien n’apparaît sur 1💗1.",
+    "f": {
+      "title": "Titre de l’entreprise",
+      "description": "Description",
+      "coverage": "Couverture géographique",
+      "website": "Site web",
+      "services": "Services",
+      "products": "Produits",
+      "categories": "Catégories",
+      "keywords": "Mots-clés de recherche",
+      "social": "Liens sociaux",
+      "capabilities": "Compétences pertinentes"
+    }
+  },
+  "outreach": {
+    "title": "Prise de contact et intégration",
+    "generate": "Rédiger les invitations",
+    "regenerate": "Rédiger à nouveau",
+    "needsProfile": "Approuvez le profil avant d’approuver une invitation.",
+    "variants": "Variantes du message",
+    "kind": {
+      "friendly": "Amical",
+      "professional": "Professionnel",
+      "whatsapp": "WhatsApp court",
+      "email": "E-mail"
+    },
+    "origin": {
+      "ai": "Brouillon de l’IA",
+      "template": "Modèle standard",
+      "edited": "Modifié"
+    },
+    "subject": "Objet",
+    "body": "Message",
+    "linkHint": "{{token}} est remplacé par le lien de relecture du propriétaire.",
+    "approve": "Approuver ce message",
+    "approved": "Approuvé",
+    "closed": {
+      "declined": "Cette entreprise a décliné",
+      "doNotContact": "Cette entreprise a demandé à ne pas être contactée"
+    },
+    "closedBody": "Aucun message, lien ni relance. Pour rouvrir, changez l’étape et indiquez pourquoi."
+  },
+  "onboarding": {
+    "title": "Le lien de relecture du propriétaire",
+    "body": "Prépare le profil comme un brouillon que le propriétaire peut relire, corriger, puis créer — ou non. Nécessite un profil approuvé et l’e-mail public de l’entreprise.",
+    "prepare": "Préparer le lien",
+    "renew": "Préparer un nouveau lien",
+    "preview": "Aperçu public",
+    "manage": "Lien de relecture du propriétaire",
+    "expires": "Valable jusqu’au {{date}}",
+    "hasAccount": "Cet e-mail a déjà un compte 1💗1 : le lien remet le brouillon à ce compte.",
+    "claimed": "Le propriétaire a pris le brouillon dans son compte le {{date}}.",
+    "rikmaCreated": "Le propriétaire a créé sa rikma le {{date}}.",
+    "openRikma": "Ouvrir la rikma"
+  },
+  "send": {
+    "title": "Envoyer — depuis votre propre application",
+    "copy": "Copier le message",
+    "copied": "Copié",
+    "whatsapp": "Ouvrir WhatsApp",
+    "email": "Ouvrir un brouillon d’e-mail",
+    "rule": "Ouvrir WhatsApp ou un brouillon d’e-mail n’envoie rien, et ne nous dit pas si le message a été remis ou lu.",
+    "noLink": "Pas encore de lien de relecture — le message partira sans.",
+    "didYouSend": "L’avez-vous envoyé ?",
+    "yesSent": "Oui, marquer comme contactée",
+    "notYet": "Pas encore",
+    "markManually": "Je les ai contactés autrement",
+    "channel": "Canal",
+    "markContacted": "Marquer comme contactée"
+  },
+  "channel": {
+    "whatsapp": "WhatsApp",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "inPerson": "En personne",
+    "other": "Autre"
+  },
+  "response": {
+    "title": "Enregistrer leur réponse",
+    "record": "Enregistrer",
+    "interested": "Intéressée",
+    "notNow": "Pas maintenant",
+    "declined": "A décliné",
+    "doNotContact": "A demandé à ne pas être contactée",
+    "noAnswer": "Pas de réponse",
+    "question": "A posé une question",
+    "dncConfirm": "Cela clôt la prise de contact avec cette entreprise et efface son e-mail et son téléphone. Son identité n’est conservée que pour qu’elle ne soit jamais réimportée. Continuer ?"
+  },
+  "followUp": {
+    "title": "Relance",
+    "date": "Date de relance",
+    "next": "Prochaine étape",
+    "save": "Enregistrer",
+    "rule": "Un rappel pour vous. Rien n’est envoyé automatiquement."
+  },
+  "log": {
+    "title": "Historique d’activité",
+    "notePlaceholder": "Ajouter une note…",
+    "add": "Ajouter",
+    "you": "vous",
+    "system": "système"
+  },
+  "activity": {
+    "created": "Ajoutée",
+    "imported": "Importée",
+    "edited": "Modifiée",
+    "stage": "Étape",
+    "note": "Note",
+    "research": "Étudiée",
+    "profile": "Profil rédigé",
+    "profileApproved": "Profil approuvé",
+    "outreachDrafted": "Invitations rédigées",
+    "outreachApproved": "Invitation approuvée",
+    "contacted": "Contactée",
+    "response": "Réponse",
+    "followUp": "Relance programmée",
+    "onboarding": "Lien de relecture préparé",
+    "claimed": "Le propriétaire a pris le brouillon",
+    "rikmaCreated": "Le propriétaire a créé une rikma",
+    "activeDetected": "Détectée comme active",
+    "inactiveDetected": "Devenue silencieuse (signalée, étape inchangée)"
+  },
+  "intel": {
+    "gaps": "Manques dans le réseau de prestataires",
+    "noGaps": "Aucun manque ne ressort encore des données.",
+    "wanted": "{{category}} : cité comme associé nécessaire par {{count}} prestataires ayant rejoint, et aucun n’est actif.",
+    "thin": "{{category}} : {{count}} prestataires actifs.",
+    "thinRegion": "{{category}} à {{region}} : {{count}} prestataires actifs.",
+    "rule": "D’après les fiches du pipeline lui-même et les souhaits ouverts de la conciergerie.",
+    "recruitNext": "Sur qui travailler ensuite",
+    "coverage": "Couverture par catégorie et région",
+    "inPipeline": "Dans le pipeline",
+    "joined": "Ont rejoint",
+    "active": "Actives",
+    "metricRule": "Le succès, c’est une couverture utile par des prestataires actifs et de vraies correspondances avec des clients — pas le nombre d’inscriptions."
+  },
+  "settings": {
+    "config": "Configuration",
+    "operators": "Opérateurs : membres de la rikma n° {{project}} (éventuellement restreints par GROWTH_OPERATOR_IDS).",
+    "storage": "Fiches : sur le serveur — la collection growth-prospect dans Strapi (ou un fichier dans GROWTH_STATE_DIR), jamais dans le navigateur.",
+    "model": "IA : la chaîne de modèles de la plateforme, appelée uniquement depuis le serveur. Sans modèle, des modèles de texte standard sont utilisés.",
+    "env": "Ces paramètres résident dans l’environnement du serveur, pas sur cette page.",
+    "rules": "Règles que l’agent respecte",
+    "rule": {
+      "noInvent": "N’invente jamais une entreprise, un fait ou une coordonnée.",
+      "sources": "Enregistre la source de chaque fait ; vérifié et suggéré sont toujours signalés.",
+      "noAutoSend": "N’envoie rien. Chaque message est approuvé et envoyé par une personne.",
+      "consent": "N’accepte, ne signe et ne publie jamais au nom d’un propriétaire d’entreprise.",
+      "dnc": "Ne contacte jamais une entreprise qui a décliné ou demandé à ne pas être contactée.",
+      "privacy": "Ne lit que des pages publiques d’entreprises ; jamais de données privées.",
+      "terms": "Ignore les sources dont les conditions interdisent la lecture automatisée (réseaux sociaux)."
+    },
+    "dncTitle": "Liste « ne pas contacter » ({{count}})",
+    "dncBody": "Ces entreprises ne conservent qu’une identité hachée, pour qu’un import futur les reconnaisse et les ignore.",
+    "declinedCount": "Ont décliné : {{count}}"
+  },
+  "lang": {
+    "he": "Hébreu",
+    "en": "Anglais",
+    "ar": "Arabe"
+  },
+  "errors": {
+    "NAME_REQUIRED": "Un nom est obligatoire.",
+    "BAD_EMAIL": "Cette adresse e-mail ne semble pas correcte.",
+    "BAD_PHONE": "Ce numéro de téléphone ne semble pas correct.",
+    "BAD_WEBSITE": "Le site web doit être une adresse http(s).",
+    "BAD_SOURCE_URL": "Le lien de la source doit être une adresse http(s).",
+    "DUPLICATE": "Cette entreprise est déjà dans le pipeline.",
+    "CLOSED_DOOR": "Cette entreprise a décliné ou demandé à ne pas être contactée.",
+    "REASON_REQUIRED": "Indiquez pourquoi vous rouvrez une entreprise qui a demandé à ne pas être contactée.",
+    "SAME_STAGE": "Elle est déjà à cette étape.",
+    "PROFILE_NOT_APPROVED": "Approuvez d’abord le profil.",
+    "EMAIL_REQUIRED": "Ajoutez d’abord l’e-mail public de l’entreprise.",
+    "NO_PROFILE": "Rédigez d’abord le profil.",
+    "TEXT_REQUIRED": "Écrivez d’abord quelque chose.",
+    "BAD_DATE": "Choisissez une date dans l’année qui vient.",
+    "BAD_FIELD": "Un des champs n’est pas valide.",
+    "EMPTY_FILE": "Le fichier est vide.",
+    "FILE_TOO_LARGE": "Le fichier est trop volumineux (1 Mo au maximum).",
+    "NO_NAME_COLUMN": "Aucune colonne de nom n’a été trouvée dans la ligne d’en-tête.",
+    "RATE_LIMITED": "Trop de liens préparés — réessayez plus tard.",
+    "NOT_CONFIGURED": "L’agent de croissance n’est pas configuré sur le serveur.",
+    "NOT_FOUND": "Cette entreprise n’est plus dans le pipeline.",
+    "self": "C’est votre propre e-mail — le lien est destiné au propriétaire de l’entreprise.",
+    "unverified": "Nous n’avons pas pu confirmer cet e-mail pour l’instant. Réessayez.",
+    "generic": "Une erreur s’est produite. Réessayez."
+  },
+  "demand": {
+    "title": "Ce que demandent les clients",
+    "unavailable": "La demande des clients n’a pas pu être lue pour l’instant.",
+    "none": "Aucun souhait ouvert avec une catégorie dans les {{count}} derniers jours.",
+    "summary": "{{wishes}} souhaits ouverts dans les {{days}} derniers jours ; {{unansweredCount}} n’ont pas encore de proposition.",
+    "place": "Lieu",
+    "open": "Souhaits ouverts",
+    "noProposal": "Pas encore de proposition",
+    "anywhere": "N’importe où / en ligne",
+    "privacy": "Des comptes uniquement : le texte d’un souhait, son auteur et son emplacement exact ne sont jamais affichés ici. Les souhaits qui ont refusé l’agrégation ne sont pas comptés.",
+    "gap": "{{category}} : {{wishes}} clients demandent, {{active}} prestataires actifs.",
+    "gapRegion": "{{category}} à {{region}} : {{wishes}} clients demandent, {{active}} prestataires actifs.",
+    "unanswered": "{{count}} sans aucune proposition"
+  },
+  "active": {
+    "yes": "Prestataire actif : {{products}} produits, {{sales}} ventes et {{proposals}} propositions dans les {{days}} derniers jours.",
+    "no": "Pas encore actif : {{products}} produits, {{sales}} ventes et {{proposals}} propositions dans les {{days}} derniers jours.",
+    "checkedAt": "vérifié le {{date}}",
+    "never": "L’activité de la rikma n’a pas encore été vérifiée.",
+    "check": "Vérifier maintenant"
+  }
+}

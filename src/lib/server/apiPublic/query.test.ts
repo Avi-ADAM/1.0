@@ -185,7 +185,7 @@ describe('the caller’s filters', () => {
 
   it('validates locale against the platform languages', () => {
     expect(ok('locale=en').locale).toBe('en');
-    expect(fail('locale=fr').status).toBe(400);
+    expect(fail('locale=de').status).toBe(400);
   });
 });
 

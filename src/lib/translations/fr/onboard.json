@@ -1,0 +1,299 @@
+{
+  "title": "Choisir un parcours · 1💗1",
+  "journey": "Étape 3 · Choix du parcours",
+  "plaque": {
+    "title": "Nous aimerions vous connaître",
+    "sub": "Comment aimeriez-vous vous intégrer au réseau de rikmas de 1💗1 ?"
+  },
+  "tile_info": "Cela influence ce que nous proposons — nous adaptons le rythme à qui vous êtes.",
+  "tracks": {
+    "provider": {
+      "title": "Je veux proposer mes compétences et rejoindre une rikma",
+      "sub": "Construisons un profil qui montre vos capacités, pour vous intégrer comme associé à part égale dans des rikmas (partenariats consensuels), participer aux votes et au partage des bénéfices, ou apporter une réponse collective aux demandes des clients.",
+      "meta": "~ 4 min · Profil construit à partir d’un CV ou manuellement",
+      "chips": [
+        "Profil de compétences",
+        "Rejoindre une rikma",
+        "Partage des bénéfices"
+      ]
+    },
+    "business": {
+      "title": "J’ai une entreprise ou une idée de projet",
+      "sub": "Créez une nouvelle rikma (partenariat consensuel) ou intégrez-y une entreprise existante — pour recruter des associés à part égale, gérer ensemble bénéfices et décisions, et surtout vous connecter directement à un flux de clients et de projets dans le système.",
+      "meta": "~ 5 min · Extrait d’un site ou d’une description libre",
+      "chips": [
+        "Créer une rikma et des associés",
+        "Votes et partage des bénéfices",
+        "Connexion aux projets et aux clients"
+      ]
+    }
+  },
+  "done": {
+    "title": "Vous y êtes ! · 1💗1",
+    "journey": "Vous y êtes ! Profil prêt",
+    "plaque": {
+      "title": "Ravis que vous soyez arrivé !",
+      "sub": "Votre profil est en ligne et bien vivant"
+    },
+    "info": "🎉 Profil enregistré. La conciergerie commence déjà à chercher des correspondances, des rikmas potentielles et des souhaits de clients.<br /><b>Par où continuer ?</b>",
+    "choices": {
+      "matches": {
+        "title": "Vers votre profil + le guide d’utilisation",
+        "sub": "La conciergerie cherche déjà des rikmas et des demandes de clients qui vous correspondent. Apprenons à gérer un partenariat consensuel en chemin.",
+        "meta": "Recommandé — la suite naturelle",
+        "chips": {
+          "realtime": "✨ Suggestions en temps réel",
+          "guide": "📖 Guide court"
+        }
+      },
+      "business": {
+        "title": "Créer une rikma (partenariat)",
+        "sub": "Vous avez une idée de projet, un produit ou un partenariat ? Il est temps de créer une rikma, de recruter des associés et de vous connecter aux projets clients du système.",
+        "meta": "Peut aussi se faire plus tard depuis le profil",
+        "chips": {
+          "project": "Créer une rikma",
+          "products": "Votes et bénéfices",
+          "partners": "Associés et clients"
+        }
+      }
+    }
+  },
+  "provider": {
+    "title": "Construire un profil de prestataire · 1💗1",
+    "journey": "Étape 4 · Construction du profil",
+    "plaque": {
+      "title": "Par où commencer ?",
+      "sub": "Une méthode · Modifiable plus tard"
+    },
+    "or": "ou",
+    "choices": {
+      "cv": {
+        "title": "Importer un CV",
+        "sub": "L’IA extraira vos compétences et votre expérience du CV pour vous associer à des rikmas et projets adaptés.",
+        "meta": "~ 30 s · PDF · DOCX · TXT",
+        "chips": {
+          "suggested": "⚡ Recommandé",
+          "success": "90 % de réussite"
+        }
+      },
+      "describe": {
+        "title": "Décrire avec vos mots",
+        "sub": "Écrivez librement sur vos compétences, vos envies et votre expérience. L’IA vous mettra en relation avec des rikmas adaptées.",
+        "meta": "~ 2 min · 2-3 paragraphes",
+        "chips": {
+          "free": "✍️ Libre"
+        }
+      },
+      "manual": {
+        "title": "Remplissage manuel en quatre étapes",
+        "sub": "Valeurs → Compétences → Rôles → Style.",
+        "meta": "~ 4 min · Sans IA"
+      }
+    },
+    "cv_page": {
+      "title": "Importer un CV · 1💗1",
+      "journey": "Étape 4 · Traitement du CV",
+      "plaque": {
+        "title": "Déposez votre CV ici",
+        "sub": "Tout reste chez nous · Rien n’est exposé"
+      },
+      "drop_title": "Glissez-déposez votre CV ici ou cliquez pour l’importer",
+      "loading_title": "Analyse de votre CV",
+      "loading_hint": "Le processus prend généralement 10 à 15 secondes",
+      "stage_parse": "Lecture du fichier",
+      "stage_extract": "Extraction par l’IA",
+      "stage_match": "Correspondance avec les listes du site",
+      "stage_ready": "Prêt pour confirmation",
+      "err_size": "Fichier trop volumineux — 5 Mo maximum",
+      "err_format": "Format non pris en charge",
+      "info": "✨ L’IA extraira vos compétences et votre expérience du CV — pour que nous puissions vous proposer des rikmas adaptées et une cogestion consensuelle. Vous pouvez toujours modifier.",
+      "back_choice": "← Retour au choix"
+    },
+    "describe_page": {
+      "title": "Parlez de vous · 1💗1",
+      "journey": "Étape 4 · Votre histoire",
+      "plaque": {
+        "title": "Parlez-nous de vous",
+        "sub": "L’IA extraira compétences et valeurs pour vous associer à des rikmas adaptées"
+      },
+      "info": "✨ 2-3 paragraphes libres : quelles sont vos compétences, quelles rikmas vous aimeriez rejoindre comme associé à part égale, et quelle valeur vous souhaitez apporter.",
+      "label": "Votre histoire",
+      "placeholder": "Exemple : développement fullstack avec 5 ans d’expérience. Intéressé par rejoindre des startups en phase d’amorçage comme associé technique, surtout dans l’éducation et la santé. Au quotidien : React et Node.js, conception de bases de données et direction du développement...",
+      "analyzing": "✨ Analyse de l’histoire...",
+      "working": "Lev travaille..."
+    },
+    "review_page": {
+      "title": "Confirmer le profil · 1💗1",
+      "journey": "Étape 5 · Confirmation du profil",
+      "loading": "Chargement...",
+      "plaque": {
+        "title": "Voici ce que nous avons trouvé",
+        "sub": "Cochez ce qui est juste · Tout est modifiable"
+      },
+      "summary": "✓ {{total; 1:{{total}} élément trouvé; default:{{total}} éléments trouvés;}} · <b>{{matched}}</b> correspondants · <b>{{suggested}}</b> suggestions · <b>{{newItems}}</b> nouveaux",
+      "sections": {
+        "vallues": {
+          "label": "Valeurs principales"
+        },
+        "skills": {
+          "label": "Compétences"
+        },
+        "roles": {
+          "label": "Rôles"
+        },
+        "methods": {
+          "label": "Style de travail"
+        },
+        "missions": {
+          "label": "Missions que vous êtes capable d’accomplir",
+          "hint": "Cliquez sur une mission pour indiquer que vous pouvez la faire · Modifiable et complétable plus tard"
+        }
+      },
+      "close_to": "Proche de : {{label}}",
+      "resources": {
+        "label": "📦 Ressources à partager",
+        "hint": "Objets physiques en votre possession qui peuvent être proposés — cliquez pour sélectionner"
+      },
+      "save_failed": "L’enregistrement a échoué ({{status}})",
+      "network_error": "Erreur réseau — veuillez réessayer",
+      "actions": {
+        "skip": "Confirmer et continuer 🗝",
+        "saving": "Enregistrement...",
+        "edit": "Continuer vers la modification ✍️"
+      },
+      "next_hint": "Lors de la modification, nous ajouterons d’autres valeurs, affinerons les compétences, et choisirons missions et ressources dans les listes du site. Vous pouvez toujours modifier depuis le profil.",
+      "no_draft": "Nous n’avons pas trouvé votre analyse — elle est conservée uniquement dans ce navigateur, et il semble qu’elle ait été effacée ou ouverte dans un nouvel onglet. C’est un texte court, vous pouvez donc la relancer.",
+      "no_draft_cta": "Retour à la construction de votre profil ←"
+    },
+    "tabs": {
+      "values": "Valeurs",
+      "skills": "Compétences",
+      "roles": "Rôles",
+      "style": "Style"
+    },
+    "resources_page": {
+      "title": "Qu’avez-vous à partager ?",
+      "journey": "Étape 5 · Ressources à partager",
+      "sub": "Des choses et des lieux qui sont déjà à vous — et peuvent être mis à disposition d’une rikma ou d’un client. Vous pouvez passer et les ajouter plus tard depuis votre profil.",
+      "mode_recurring": "Continu —",
+      "mode_recurring_ex": "un espace de travail, un abonnement, un équipement toujours disponible",
+      "mode_once": "Ponctuel —",
+      "mode_once_ex": "une impression 3D, un trajet, une utilisation unique d’un équipement",
+      "mode_period": "Pour une période —",
+      "mode_period_ex": "un appartement en location courte, une voiture pour un mois, une salle pour un événement",
+      "continue": "Continuer",
+      "skip": "Passer — je les ajouterai plus tard"
+    },
+    "manual_page": {
+      "title": "Profil de prestataire · 1💗1",
+      "back": "← Retour à la vérification",
+      "skip": "Passer"
+    },
+    "assistantLink": "Vous avez déjà un profil ? Affinez-le en conversation →"
+  },
+  "actions": {
+    "skip": "Passer · je choisirai plus tard",
+    "continue": "Continuer 🗝",
+    "going": "En route...",
+    "back": "← Retour",
+    "skip_manual": "Passer au remplissage manuel",
+    "choose_other": "← Choisir autre chose"
+  },
+  "business": {
+    "title": "Créer une rikma (partenariat) · 1💗1",
+    "journey": "Étape 4 · Construction de la rikma",
+    "plaque": {
+      "title": "Parlez-nous de votre rikma",
+      "sub": "Partenariat consensuel, partage des bénéfices et connexion directe aux clients"
+    },
+    "choices": {
+      "url": {
+        "title": "J’ai un site web ou une page d’entreprise",
+        "sub": "Collez l’URL — l’IA créera la rikma, définira les domaines d’activité, et trouvera des correspondances avec des associés et des projets clients.",
+        "meta": "~ 45 s · Tout est modifiable",
+        "chips": {
+          "fast": "⚡ Le plus rapide",
+          "public": "URL publique"
+        }
+      },
+      "describe": {
+        "title": "Décrire avec vos mots",
+        "sub": "2-3 paragraphes libres. Parlez de la rikma, de vos besoins et de la façon dont vous aimeriez répondre aux projets clients.",
+        "meta": "~ 2 min · L’IA construira un brouillon"
+      },
+      "manual": {
+        "title": "Remplissage manuel",
+        "sub": "Champ par champ. Sans IA.",
+        "meta": "~ 5 min · Le plus précis"
+      }
+    },
+    "url_page": {
+      "title": "Coller le lien de la rikma · 1💗1",
+      "journey": "Étape 5 · Création de la rikma",
+      "plaque": {
+        "title": "Collez le lien de la rikma",
+        "sub": "Site web / page d’atterrissage / Facebook / Instagram"
+      },
+      "info": "⚡ L’IA lira la page et créera automatiquement la rikma, y compris le nom du projet, la description et les compétences requises pour les associés — vous pouvez toujours modifier.",
+      "label": "Lien",
+      "hint_ok": "✓ Ça a l’air bon",
+      "hint_err": "Collez l’adresse complète — y compris https://",
+      "analyzing": "✨ Analyse de la page...",
+      "scanning": "Lev parcourt la page..."
+    },
+    "describe_page": {
+      "title": "Décrire la rikma · 1💗1",
+      "journey": "Étape 5 · Création de la rikma",
+      "plaque": {
+        "title": "Parlez-nous de la rikma",
+        "sub": "L’IA construira un brouillon de rikma, des profils d’associés et des projets clients correspondants"
+      },
+      "info": "✨ 2-3 paragraphes libres : sur votre rikma ou votre projet, le type d’associés dont vous avez besoin, et les compétences qui vous compléteraient.",
+      "label": "Description",
+      "placeholder": "Exemple : création d’une rikma (partenariat) reliant des agriculteurs locaux directement aux consommateurs. Recherche un associé pour mener le marketing et les ventes, avec une expérience en animation de communauté et réseaux sociaux. Partenariat à part égale proposé, avec prise de décision consensuelle et partage structuré des bénéfices...",
+      "char_count": "caractères",
+      "can_continue": "✓ Vous pouvez continuer",
+      "min_chars": "Veuillez atteindre au moins {{count}}",
+      "analyzing": "✨ Analyse du texte...",
+      "working": "Lev travaille...",
+      "files_label": "Ou importez un catalogue, une liste de prix ou des photos",
+      "files_hint": "PDF, Word ou images, jusqu’à {{count}} fichiers. Les fichiers sont seulement lus, jamais conservés.",
+      "files_remove": "Retirer le fichier",
+      "files_error": "Nous n’avons pas pu lire les fichiers. Essayez un PDF contenant du texte, une photo plus nette, ou décrivez-le avec des mots."
+    },
+    "seed_plan": {
+      "label": "Préparer aussi un plan de démarrage pour la rikma",
+      "help": "Nous proposerons des produits, missions et ressources à partir de ce que nous lisons ici. Rien n’est créé — vous approuvez chaque ligne vous-même."
+    },
+    "goal": {
+      "label": "Que cherchez-vous ici ?",
+      "help": "Pour que nous sachions s’il faut ouvrir du travail pour d’autres ou enregistrer ce que vous faites déjà.",
+      "partners": "Des associés qui amènent des clients",
+      "partnersHint": "Agences, revendeurs, distributeurs, apporteurs d’affaires",
+      "team": "Des personnes pour travailler avec moi",
+      "teamHint": "Du travail que je ne fais pas seul",
+      "customers": "Des clients",
+      "customersHint": "Que la conciergerie me trouve",
+      "unsure": "Pas encore sûr",
+      "unsureHint": "Nous proposerons à partir de ce que dit le site"
+    },
+    "ai_note": {
+      "line": "Le brouillon est rédigé par Google {{model}}",
+      "more": "Quelle est la différence ?",
+      "free": "Nous utilisons le modèle gratuit {{model}} ; quand il est occupé, {{fallback}} répond. Rapide et toujours disponible, mais il ne lit que ce que dit le site ou votre description.",
+      "privacy": "Dans l’offre gratuite, Google peut utiliser le texte envoyé pour améliorer ses modèles.",
+      "mcp": "Pour un résultat plus précis, construisez la rikma directement depuis Claude ou tout agent IA compatible MCP. Il vous connaît, peut poser des questions, et fonctionne sur votre propre compte.",
+      "mcpLink": "Comment se connecter →"
+    }
+  },
+  "trackFork": {
+    "provider": {
+      "title": "Prestataire",
+      "sub": "Freelance, indépendant, proposant compétences et services"
+    },
+    "business": {
+      "title": "Chef d’entreprise",
+      "sub": "Entreprise établie — produits, services, partenariats"
+    }
+  }
+}

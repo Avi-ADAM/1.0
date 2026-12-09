@@ -1,0 +1,141 @@
+{
+  "back": "← Retour aux paramètres",
+  "banner": {
+    "title": "Connectez votre agent IA",
+    "desc": "Claude, Cursor ou tout autre agent peut gérer les minuteurs, voir vos missions et préparer des partenariats — directement depuis votre éditeur.",
+    "cta": "Guide de configuration"
+  },
+  "title": "Connecter un agent IA à votre compte",
+  "subtitle": "L’agent avec lequel vous travaillez déjà peut gérer vos partenariats sans ouvrir de navigateur.",
+  "whatTitle": "Ce que c’est vraiment",
+  "whatBody": "MCP est un protocole ouvert qui permet à un agent IA de se connecter à des services externes. Le serveur MCP de 1lev1 donne à votre agent accès à vos missions, minuteurs et partenariats — et uniquement les vôtres. La compétence installée avec lui apprend à l’agent comment fonctionne la plateforme : ce qu’est une rikma, pourquoi les heures enregistrées sont de la propriété, et ce qu’il ne doit jamais faire au nom de quelqu’un d’autre.",
+  "quickTitle": "Une commande, et ça marche",
+  "quickBody": "La commande ouvre 1lev1 dans votre navigateur, vous approuvez la connexion, et la clé est écrite dans chaque agent que vous avez installé — avec la compétence.",
+  "quickNote": "Redémarrez ensuite votre agent pour qu’il prenne en compte la nouvelle configuration.",
+  "connectorTitle": "Depuis votre téléphone et votre navigateur — sans terminal",
+  "connectorBody": "L’application Claude, claude.ai et Claude Code dans le navigateur se connectent via un connecteur : vous collez une adresse, l’approuvez dans le navigateur, et c’est tout. Aucune clé à copier, aucun fichier de configuration à modifier.",
+  "connectorButton": "Ajouter à Claude en un clic",
+  "connector_step1": "Appuyez sur le bouton. claude.ai s’ouvre sur la fenêtre d’ajout de connecteur avec le nom et l’adresse déjà remplis.",
+  "connector_step2": "Appuyez sur Ajouter, puis Connecter. Une page de 1lev1 s’ouvre ; connectez-vous et approuvez la connexion.",
+  "connector_step3": "C’est fait. Une seule connexion couvre la discussion sur votre ordinateur, l’application sur votre téléphone et Claude Code dans le navigateur.",
+  "connectorManual": "Le bouton ne s’est pas ouvert ? Allez dans Paramètres → Connecteurs → Ajouter un connecteur personnalisé, donnez-lui un nom — 1lev1, par exemple — et collez l’adresse du serveur ci-dessous.",
+  "connectorNote": "La connexion crée une clé d’API ordinaire sur votre compte. Elle apparaît sur la page des clés d’API et se révoque depuis là, exactement comme une clé créée depuis le terminal.",
+  "pluginTitle": "Claude Code — via le plugin",
+  "pluginBody": "Si vous travaillez dans Claude Code, vous pouvez installer la compétence depuis la marketplace, puis connecter votre compte avec la commande ci-dessus.",
+  "pluginNote": "Le plugin apporte le savoir ; la commande de connexion apporte l’accès. Il vous faut les deux.",
+  "examplesTitle": "Ce que vous pouvez ensuite demander",
+  "ex1": "Sur quoi suis-je censé travailler aujourd’hui ?",
+  "ex2": "Démarre le minuteur sur la mission du logo.",
+  "ex3": "J’ai travaillé trois heures sur le design hier — enregistre-les.",
+  "ex4": "Combien d’heures ai-je accumulées dans ce partenariat ?",
+  "ex5": "Transforme ce dépôt en partenariat entre nous trois.",
+  "ex6": "Qu’est-ce qui attend mon approbation ?",
+  "boundaryTitle": "Ce que l’agent ne fera pas pour vous",
+  "boundaryBody": "1lev1 fonctionne par consentement, donc l’agent n’accomplit jamais un acte qui touche une autre personne. À la place, il prépare le formulaire et vous envoie l’approuver sur le site.",
+  "boundary1": "Il ne vote pas et ne signe pas un partage des bénéfices à votre place.",
+  "boundary2": "Il n’accepte pas d’offres et ne change pas la position d’un autre membre dans un partenariat.",
+  "boundary3": "Il ne peut voir les données d’aucun autre utilisateur — la clé est liée à votre seul compte.",
+  "boundary4": "Créer des missions et des tâches pour d’autres personnes est désactivé par défaut et nécessite une autorisation explicite.",
+  "agentsTitle": "Agents pris en charge",
+  "agentsBody": "La commande détecte ce que vous avez réellement installé et n’écrit que là : Claude Code, Claude Desktop, Cursor, Windsurf, Cline, Roo Code, Continue, Antigravity et VS Code. Elle ne touche pas aux fichiers de configuration qu’elle ne sait pas lire, et sauvegarde chaque fichier avant de le modifier.",
+  "othersTitle": "ChatGPT, Gemini et autres agents",
+  "othersBody": "Le serveur parle le MCP standard, il n’est donc pas réservé à Claude. Ce qui fonctionne aujourd’hui :",
+  "other_chatgpt_name": "ChatGPT —",
+  "other_chatgpt_how": "activez le mode développeur dans les paramètres, ajoutez un connecteur avec la même adresse de serveur, et approuvez-le dans le navigateur. Offres payantes uniquement.",
+  "other_geminiCli_name": "Gemini CLI et Antigravity —",
+  "other_geminiCli_how": "la commande de connexion ci-dessus y écrit directement, comme pour tout autre éditeur.",
+  "other_geminiEnterprise_name": "Gemini Enterprise —",
+  "other_geminiEnterprise_how": "un administrateur ajoute un serveur MCP personnalisé sous Applications connectées. Ce formulaire nécessite un client id et un secret manuels — écrivez-nous et nous les émettrons pour l’adresse de rappel de votre organisation.",
+  "other_codex_name": "Codex CLI —",
+  "other_codex_how": "ajouté à la main dans ~/.codex/config.toml, la clé vivant dans une variable d’environnement plutôt que dans le fichier.",
+  "other_n8n_name": "n8n —",
+  "other_n8n_how": "dans un nœud AI Agent, ajoutez le MCP Client Tool, réglez Server Transport sur HTTP Streamable et l’endpoint sur l’adresse du serveur ci-dessous. Sur n8n Cloud, choisissez MCP OAuth2 et approuvez dans le navigateur ; sur un n8n auto-hébergé, choisissez Bearer Auth et collez la clé obtenue avec la commande ci-dessus. Pour un outil sans paramètres, réglez Input Mode sur JSON et envoyez {} — en mode Manual, n8n échoue dessus.",
+  "other_anyMcp_name": "Zapier ou un agent que vous avez écrit vous-même —",
+  "other_anyMcp_how": "tout client MCP qui parle Streamable HTTP avec un en-tête Authorization fonctionne avec la même adresse.",
+  "othersNote": "L’application grand public Gemini ne permet toujours pas d’ajouter soi-même un serveur MCP — les connexions n’y sont ouvertes que via des partenariats avec Google.",
+  "manualTitle": "Configuration manuelle",
+  "manualBody": "Si votre agent n’est pas dans la liste, vous pouvez ajouter le serveur à la main. Obtenez la clé avec la commande ci-dessus.",
+  "endpointLabel": "Endpoint du serveur",
+  "securityTitle": "Sécurité et déconnexion",
+  "security1": "La clé est un mot de passe à tous égards. Ne la partagez pas, et ne la committez pas dans git.",
+  "security2": "Approuver à nouveau depuis le site remplace la clé précédente et révoque l’ancien accès.",
+  "security3": "Pour vous déconnecter complètement, cette commande retire le serveur et la compétence de chaque agent.",
+  "security4": "Cette commande ne nettoie que vos configurations locales — la clé elle-même reste valide. Pour l’invalider, relancez la commande de connexion et approuvez : elle remplace la clé précédente.",
+  "copy": "Copier",
+  "copied": "Copié",
+  "ref": {
+    "metaTitle": "1lev1 pour les assistants IA - connexion et référence des outils",
+    "metaDescription": "Connectez Claude, ChatGPT ou n’importe quel client MCP à votre compte 1lev1, et voyez chaque outil que le connecteur expose : ce qu’il fait, ce qu’il peut modifier, et ce dont il a besoin.",
+    "eyebrow": "Pour les assistants IA",
+    "title": "Référence des outils",
+    "intro": "Chaque outil que le connecteur donne à un compte connecté, lu depuis le serveur lui-même - cette liste est donc toujours celle que reçoit votre assistant. Les descriptions des outils sont ce que lit l’assistant, elles restent donc en anglais.",
+    "privacy": "Comment le connecteur traite vos informations",
+    "jump": "Aller à",
+    "inputs": "Paramètres",
+    "noInputs": "Aucun paramètre.",
+    "required": "obligatoire",
+    "optional": "facultatif",
+    "badge": {
+      "readOnly": "Lecture seule",
+      "writes": "Modifie des données",
+      "destructive": "Peut écraser",
+      "members": "Membres de la rikma uniquement",
+      "scope": "Nécessite la portée {{scope}}"
+    },
+    "tier": {
+      "noAccount": {
+        "name": "Aucun compte nécessaire",
+        "desc": "Répondent avant que quiconque se connecte. prepareSignup enregistre un brouillon d’inscription pour une personne qui n’a pas encore de compte - son nom, son e-mail et ce pour quoi elle est venue - qui n’engage personne tant qu’elle ne l’a pas signé elle-même, et expire après 14 jours. Tous les autres outils demandent d’abord à la personne de se connecter."
+      },
+      "read": {
+        "name": "Lecture",
+        "desc": "Lisent seulement. Renvoient ce que vous pourriez voir vous-même sur le site."
+      },
+      "prepare": {
+        "name": "Préparation",
+        "desc": "Renvoient un lien ou une proposition, ou enregistrent un brouillon qui n’engage personne. Les personnes approuvent sur le site."
+      },
+      "selfWrite": {
+        "name": "Vos propres registres",
+        "desc": "Ne modifient que vos propres registres - vos minuteurs, votre profil, vos brouillons."
+      },
+      "consentWrite": {
+        "name": "Attend le consentement",
+        "desc": "Fait arriver chez un autre membre quelque chose qui attend encore son approbation."
+      },
+      "communicate": {
+        "name": "Communication",
+        "desc": "Visible par les autres sous votre nom, et n’engage personne."
+      },
+      "sharedWrite": {
+        "name": "Écriture partagée",
+        "desc": "Crée des obligations pour d’autres personnes. Désactivé sauf si la clé a reçu la portée mcp:write."
+      }
+    }
+  },
+  "connect": {
+    "title": "Connecter un agent IA",
+    "greeting": "Bonjour {{userName}},",
+    "askNamed": "{{clientName}} demande à connecter ses outils à votre compte 1lev1.",
+    "askAnon": "Un agent IA demande à connecter ses outils à votre compte 1lev1.",
+    "canDo": "Il pourra agir en votre nom : lire vos rikmas, missions et mises à jour, et préparer des choses que vous approuverez. Il ne vote, ne signe et n’approuve jamais rien à votre place.",
+    "noteLabel": "Remarque :",
+    "replaceNote": "ce compte a déjà une connexion de cet agent. Approuver à nouveau remplace la clé précédente et coupe l’ancien accès.",
+    "newNote": "une nouvelle clé d’API sera créée. Vous pouvez la révoquer à tout moment dans",
+    "settingsLink": "Paramètres → Connexion d’agent IA",
+    "approve": "Approuver et connecter",
+    "cancel": "Pas maintenant",
+    "errors": {
+      "authRequest": "Cette demande de connexion est invalide ou a expiré. Recommencez la connexion depuis l’application.",
+      "callback": "L’adresse de rappel est manquante ou invalide.",
+      "createKey": "La clé n’a pas pu être créée. Réessayez dans un moment."
+    }
+  },
+  "findable": {
+    "title": "Montrer mon nom aux agents",
+    "desc": "Les agents d’autres personnes (via MCP) peuvent chercher des associés par compétence ou par rôle. Sans cet interrupteur, ils apprennent seulement qu’il existe quelqu’un avec vos compétences, pas qui. Vos suggestions de missions dans le Lev continuent d’arriver dans les deux cas.",
+    "label": "Montrer mon nom aux agents d’autres personnes quand ils cherchent par mes compétences et mes rôles",
+    "shown": "Ce qu’ils voient : votre nom d’utilisateur, vos compétences, rôles, façons de travailler et un lien vers votre profil public. Jamais votre e-mail, votre téléphone ou votre localisation.",
+    "failed": "La modification n’a pas été enregistrée. Réessayez dans un moment."
+  }
+}

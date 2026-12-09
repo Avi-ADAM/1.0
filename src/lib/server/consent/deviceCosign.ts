@@ -29,6 +29,7 @@ const TITLE: Record<'start' | 'stop', Record<string, string>> = {
     ar: 'بدأ المؤقت',
     ru: 'Таймер запущен',
     es: 'Tu temporizador empezó',
+    fr: 'Votre minuteur a démarré',
     zh: '您的计时器已启动'
   },
   stop: {
@@ -37,6 +38,7 @@ const TITLE: Record<'start' | 'stop', Record<string, string>> = {
     ar: 'توقف المؤقت',
     ru: 'Таймер остановлен',
     es: 'Tu temporizador se detuvo',
+    fr: 'Votre minuteur s’est arrêté',
     zh: '您的计时器已停止'
   }
 };
@@ -48,6 +50,7 @@ const CHANNEL: Record<CosignVia, Record<string, string>> = {
     ar: 'عبر تيليغرام.',
     ru: 'Через Telegram.',
     es: 'Desde Telegram.',
+    fr: 'Depuis Telegram.',
     zh: '来自 Telegram。'
   },
   mcp: {
@@ -56,6 +59,7 @@ const CHANNEL: Record<CosignVia, Record<string, string>> = {
     ar: 'عبر مفتاح MCP.',
     ru: 'Через ключ MCP.',
     es: 'Con una clave MCP.',
+    fr: 'Via une clé MCP.',
     zh: '通过 MCP 密钥。'
   },
   assistant: {
@@ -64,6 +68,7 @@ const CHANNEL: Record<CosignVia, Record<string, string>> = {
     ar: 'عبر المساعد.',
     ru: 'Через ассистента.',
     es: 'Con el asistente.',
+    fr: 'Via l’assistant.',
     zh: '通过网站助手。'
   }
 };
@@ -75,6 +80,7 @@ const SIGNED: Record<string, string> = {
   ar: 'وقّع هذا الجهاز عليه باسمك.',
   ru: 'Это устройство подписало его за вас.',
   es: 'Este dispositivo lo firmó por ti.',
+  fr: 'Cet appareil a signé pour vous.',
   zh: '这台设备已代您签署。'
 };
 
@@ -84,6 +90,7 @@ const NOT_ME: Record<string, string> = {
   ar: 'لست أنا',
   ru: 'Это не я',
   es: 'No fui yo',
+  fr: 'Ce n’est pas moi',
   zh: '不是我'
 };
 

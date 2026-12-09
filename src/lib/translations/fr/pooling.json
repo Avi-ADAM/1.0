@@ -1,0 +1,42 @@
+{
+  "costShape": {
+    "label": "Comment le coût est partagé dans un groupe",
+    "perUnit": "Par participant",
+    "shared": "Partagé par tous",
+    "stepped": "Une unité par groupe de",
+    "stepCapacity": "Participants par unité",
+    "perUnitHint": "Chaque participant a besoin du sien, comme un vol ou un repas.",
+    "sharedHint": "Un seul coût pour tout le groupe. Plus il y a de monde, moins chacun paie. Un guide, par exemple.",
+    "steppedHint": "Une unité de plus tous les {{capacity; 1:{{capacity}} participant; default:{{capacity}} participants;}}, comme un bus ou une salle.",
+    "forGroup": "Ce produit sera aussi proposé à un groupe (un groupe de demande)",
+    "forGroupHint": "Seulement si plusieurs personnes l’achèteront ensemble pour un même départ. Vous pourrez alors fixer, pour chaque mission et ressource, comment son coût se répartit entre les participants."
+  },
+  "tag": {
+    "perUnit": "par participant",
+    "shared": "partagé par tous",
+    "stepped": "un pour {{capacity}}"
+  },
+  "departure": {
+    "now": "Maintenant",
+    "ceiling": "Au plus",
+    "dropAt": "À {{count; 1:{{count}} participant; default:{{count}} participants;}}",
+    "linesTitle": "De quoi se compose le prix",
+    "note": "Vous ne signez pas un prix ici. Le prix varie avec la taille du groupe, et chaque hausse est annoncée. Tant que le prix n’est pas figé, vous pouvez partir à tout moment, avec un remboursement complet. Il ne dépasse jamais le plafond sans votre consentement explicite.",
+    "lockAt": "Le prix sera figé le {{date}}",
+    "fromProduct": "À partir d’un produit d’une rikma",
+    "fixedPrice": "Prix fixe",
+    "pickProduct": "Choisir un produit",
+    "noProducts": "Vos rikmas n’ont pas encore de produit composé actif.",
+    "priceDerived": "Le prix découle du produit : le coût divisé par le nombre de participants, plus la marge de la rikma. Il n’y a pas de prix à saisir.",
+    "curveTitle": "Prix par participant selon la taille du groupe",
+    "participants": "Participants",
+    "pricePer": "Prix par participant",
+    "riseWarn": "Le participant n° {{count}} fait monter le prix pour tout le monde. Pensez à fixer le maximum à la limite d’un palier.",
+    "ceilingShown": "Le plafond que verront ceux qui rejoignent",
+    "consentTitle": "Le prix a dépassé le plafond que vous avez vu en rejoignant",
+    "consentBody": "Pour rester, confirmez avant le {{date}}. Sans oui de votre part, vous partez — sans être débité, avec un remboursement complet.",
+    "consentNewCeiling": "Le plafond à partir de maintenant",
+    "stay": "Oui, je reste",
+    "notForMe": "Le prix ne me convient pas"
+  }
+}

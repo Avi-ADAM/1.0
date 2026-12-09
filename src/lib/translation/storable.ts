@@ -1,7 +1,7 @@
 /**
  * What Strapi can *store*, which is not always what the site *renders*.
  *
- * The site renders six locales (`$lib/translations/routes.js`). Two backend
+ * The site renders seven locales (`$lib/translations/routes.js`). Two backend
  * fields hold a locale as a GraphQL enum, and an enum rejects an unknown member
  * for the whole request rather than for one field:
  *
@@ -13,7 +13,8 @@
  * text as the author wrote it (the surface reads as off, exactly as when the
  * feature is disabled), the cache never buys a row it cannot keep, and a
  * profile save leaves `lang` untouched while the `lang` cookie carries it.
- * `zh` was such a locale until both enums gained it (2026-12-07).
+ * `zh` was such a locale until both enums gained it (2026-12-07); `fr` was
+ * one on the cache side until `text-translation` gained it (2026-12-09).
  *
  * The lists below mirror the generated enums; `storable.test.ts` holds them
  * equal. A new site locale goes into the backend enums first, then
@@ -23,15 +24,12 @@ import type { Locale } from './types.js';
 import { LOCALES } from '$lib/translations/routes.js';
 
 /** Locales the `text-translation` cache can hold, as source and as target. */
-export const CACHE_LOCALES: readonly Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+export const CACHE_LOCALES: readonly Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 
 export const isCacheLocale = (v: unknown): v is Locale => CACHE_LOCALES.includes(v as Locale);
 
-/**
- * Site locales `User.lang` accepts. The enum also has `fr`, which the site has
- * no translations for, so it is not offered.
- */
-export const PROFILE_LANGS: readonly string[] = ['ar', 'en', 'es', 'he', 'ru', 'zh'];
+/** Site locales `User.lang` accepts. */
+export const PROFILE_LANGS: readonly string[] = ['ar', 'en', 'es', 'fr', 'he', 'ru', 'zh'];
 
 /**
  * The language a member's profile should be read as, given the one this device

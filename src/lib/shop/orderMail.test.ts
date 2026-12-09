@@ -50,7 +50,7 @@ describe('mailLocaleOf', () => {
   it('defaults to Hebrew when none is stored, English when we do not write it', () => {
     expect(mailLocaleOf(null)).toBe('he');
     expect(mailLocaleOf('')).toBe('he');
-    expect(mailLocaleOf('fr')).toBe('en');
+    expect(mailLocaleOf('de')).toBe('en');
   });
 });
 

@@ -1,0 +1,14 @@
+{
+  "tota": "valeur totale de la ressource",
+  "kindof": "type de ressource",
+  "total": "ponctuel",
+  "perUnit": "par unité",
+  "monthly": "mensuel",
+  "yearly": "annuel",
+  "rent": "location",
+  "linkto": "lien vers le devis",
+  "noof": "quantité",
+  "shovi": "valeur",
+  "shovile": "valeur jusqu’à",
+  "shovilem": "valeur maximale totale"
+}

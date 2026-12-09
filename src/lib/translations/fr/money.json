@@ -1,0 +1,22 @@
+{
+    "converted": "Converti depuis {{original}} au taux de référence du {{date}}",
+    "writtenAs": "Saisi à l’origine comme {{original}}",
+    "currency": "Devise",
+    "search": "Rechercher une devise…",
+    "common": "Courantes",
+    "all": "Toutes les devises",
+    "inRikma": "≈ {{amount}} dans la devise de la rikma",
+    "noRate": "Pas de taux de change pour cette devise en ce moment",
+    "pref": {
+        "title": "Ma devise",
+        "desc": "Chaque montant du site vous est affiché dans cette devise, au taux de référence du jour. Chacun saisit les montants dans sa propre devise, et l’original est toujours visible au survol.",
+        "saved": "Enregistré sur votre compte, pour vous suivre sur vos autres appareils",
+        "guessed": "Déduit des réglages de votre navigateur — vous pouvez la changer"
+    },
+    "rikma": {
+        "title": "Devise de la rikma",
+        "desc": "La rikma compte tout son argent dans une seule devise — ventes, partages et valeurs des missions. Chaque partenaire saisit les montants dans sa propre devise, le montant est converti au taux du jour, et chacun le voit dans sa propre devise.",
+        "locked": "De l’argent a déjà été enregistré dans cette rikma, sa devise ne peut donc plus être changée.",
+        "saved": "Devise de la rikma mise à jour"
+    }
+}

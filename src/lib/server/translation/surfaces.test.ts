@@ -92,7 +92,7 @@ describe('the reader preference', () => {
 
 describe('an unknown locale', () => {
     it('is not a language we can translate into, so nothing is asked', async () => {
-        for (const locale of [undefined, 'fr', '', null]) {
+        for (const locale of [undefined, 'de', '', null]) {
             readTranslationCache.mockClear();
             const out = await translateSurface('availableMission', missionCardGroups(CARDS), locale, fetch);
             expect(readTranslationCache).not.toHaveBeenCalled();

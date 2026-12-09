@@ -25,7 +25,8 @@ describe('what Strapi can store', () => {
   it('never claims a locale the site does not render', () => {
     for (const l of CACHE_LOCALES) expect(LOCALES).toContain(l);
     for (const l of PROFILE_LANGS) expect(LOCALES).toContain(l);
-    expect(isCacheLocale('fr')).toBe(false);
+    expect(isCacheLocale('fr')).toBe(true);
+    expect(isCacheLocale('de')).toBe(false);
   });
 });
 
@@ -42,8 +43,13 @@ describe('profileLangFor', () => {
     expect(profileLangFor(null, 'zh')).toBeNull();
   });
 
+  it('reads fr like any other language', () => {
+    expect(profileLangFor('he', 'fr')).toBe('he');
+    expect(profileLangFor('fr', 'en')).toBe('fr');
+  });
+
   it('does not take a value that is not a site locale', () => {
     expect(profileLangFor('en', undefined)).toBe('en');
-    expect(profileLangFor('en', 'fr')).toBe('en');
+    expect(profileLangFor('en', 'de')).toBe('en');
   });
 });

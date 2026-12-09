@@ -1,0 +1,36 @@
+{
+  "donate": {
+    "title": "Faire un don",
+    "intro": "Chaque don est partagé de façon transparente entre celles et ceux qui agissent, et compte dans la couverture.",
+    "needLogin": "Pour organiser un don via le site, veuillez vous connecter. Vous pouvez aussi nous joindre directement par les liens de cette page.",
+    "login": "Se connecter / S’inscrire",
+    "tabCoordinate": "Je veux faire un don",
+    "tabRecord": "Enregistrer un don reçu",
+    "coordinateHelp": "Nous informerons les membres de la rikma que vous souhaitez donner ; ils vous contacteront pour organiser le virement. Une fois reçu, il est enregistré comme don.",
+    "recordHelp": "Enregistrez un don déjà arrivé. Si l’argent est détenu par un autre membre, celui-ci confirme la réception avant qu’il compte.",
+    "amount": "Montant (₪)",
+    "amountOpt": "Montant (₪) - facultatif",
+    "name": "Nom du donateur (laisser vide pour rester anonyme)",
+    "message": "Dédicace / message",
+    "contact": "Comment vous joindre ? (téléphone / e-mail)",
+    "holder": "Qui détient l’argent ?",
+    "me": "Moi",
+    "send": "Envoyer",
+    "record": "Enregistrer le don",
+    "cancel": "Annuler",
+    "okReq": "Merci ! La rikma a été prévenue et vous contactera.",
+    "okSelf": "Don enregistré ✓",
+    "okClaim": "Enregistré - en attente de la confirmation du détenteur (approuvé automatiquement après le délai de réponse).",
+    "needAmount": "Veuillez saisir un montant",
+    "needHolder": "Veuillez choisir qui détient l’argent"
+  },
+  "supportToggle": {
+    "title": "Page de soutien et de dons",
+    "desc": "Détermine qui peut voir la page publique de soutien - où l’on fait des dons, propose son aide et consulte le tableau transparent de couverture.",
+    "view": "Voir la page →",
+    "saved": "Enregistré ✓",
+    "off": "Désactivée",
+    "members": "Membres",
+    "public": "Publique"
+  }
+}

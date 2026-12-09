@@ -15,7 +15,7 @@
 import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
 
 const SITE = 'https://1lev1.com';
-const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 
 /** Canonical address of `path` in the default locale. */
 const canonical = (path) => `${SITE}${path}`;

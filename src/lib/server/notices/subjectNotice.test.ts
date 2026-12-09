@@ -22,9 +22,9 @@ describe('subjectBodies — the sentence in every language', () => {
     deadline: '2026-10-20T17:47:00.000Z'
   };
 
-  it('six locales, each with the names, the figures and the clock', () => {
+  it('seven locales, each with the names, the figures and the clock', () => {
     const b = subjectBodies(notice, { clock: true, now: Date.parse('2026-10-18T00:00:00Z') });
-    expect(Object.keys(b).sort()).toEqual(['ar', 'en', 'es', 'he', 'ru', 'zh']);
+    expect(Object.keys(b).sort()).toEqual(['ar', 'en', 'es', 'fr', 'he', 'ru', 'zh']);
     expect(b.he).toContain('Dana');
     expect(b.he).toContain('Logo');
     expect(b.he).toContain('5 שעות');

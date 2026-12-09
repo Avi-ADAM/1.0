@@ -1,0 +1,833 @@
+{
+  "meta": {
+    "title": "1💗1 · Des partenariats rentables par consentement : à partir d’une demande ou d’un rêve",
+    "description": "Dites ce dont vous avez besoin et un partenariat se forme autour, ou apportez un rêve et trouvez des associés. Pas de patron, pas de capital, le consentement aussi avec le client, des bénéfices selon la contribution."
+  },
+  "hero": {
+    "h1": "Un partenariat rentable par consentement, à partir d’une demande ou d’un rêve",
+    "lead": "Une cliente dit ce dont elle a besoin, ou une fondatrice arrive avec un rêve, et un partenariat se forme autour. Il n’y a pas de patron, chaque décision se conclut par consentement, celui de la cliente compris, et le bénéfice est partagé selon ce que chacun a réellement apporté : temps, argent, matériel et savoir.",
+    "subtitle": "Un partenariat d’affaires intelligent : créer avec passion, gagner avec équité",
+    "headline1": "Un travail qui part de la demande et se fait par consentement",
+    "headline2": "La sécurité financière par la co-création",
+    "headline3": "Une pleine indépendance au sein d’une communauté solidaire",
+    "headline4": "Arrêtez de louer votre temps",
+    "headline5": "Transformez chaque heure en propriété - ensemble, par consensus",
+    "chipTime": "Temps",
+    "chipTimeV": "Heures de travail",
+    "chipMoney": "Argent",
+    "chipMoneyV": "Dépense",
+    "chipGear": "Matériel",
+    "chipGearV": "Ressources",
+    "chipKnow": "Savoir",
+    "chipKnowV": "Expérience",
+    "stageResult": "= votre part du bénéfice"
+  },
+  "intro": {
+    "q1": "Vous avez un talent formidable - mais du mal à en vivre seul ?",
+    "q2": "Vous voulez arrêter de courir après un salaire et commencer à construire un actif qui rapporte, ensemble ?"
+  },
+  "features": {
+    "welcome": "Bienvenue sur 1💗1 - une nouvelle plateforme de partenariat. Ici, chaque femme est une reine. Chaque homme est un roi. Ici, nous créons ensemble - sans renoncer à l’indépendance.",
+    "createRikma": "Créer une « rikma » - un partenariat dynamique fondé sur des valeurs",
+    "joinRikma": "Rejoindre des rikmas existantes qui correspondent parfaitement à votre emploi du temps, vos compétences et votre passion",
+    "livelihood": "Un revenu qui a du sens : chaque heure travaillée et chaque ressource partagée devient une part. Un vrai partage des bénéfices, pas seulement un salaire.",
+    "sharedManagement": "Une gestion partagée : votes, décisions, budgets - avec le plein accord de tout le groupe d’associés",
+    "transparency": "Une transparence technologique totale : le système enregistre chaque action et décision en temps réel. Bâtir la confiance par la transparence, pas par la bureaucratie.",
+    "tools": "Tâches, tableaux, graphiques et autres outils pour une gestion collaborative simple et efficace",
+    "ownership": "Pas seulement un salaire - mais la propriété. Chaque investissement de temps ou de ressources se transforme en parts et en bénéfices futurs.",
+    "formula": "Notre formule : (temps + ressources) = % des bénéfices. \n Chez 1💗1, personne ne décide à votre place. Chaque tâche et chaque paiement passe par un accord transparent du groupe.",
+    "mission": "Chez 1💗1, nous transformons la « guerre de survie » en « tapisserie de prospérité ». Nous utilisons la technologie pour garantir que chacun reçoive exactement ce qu’il mérite, pour que vous puissiez créer l’esprit tranquille."
+  },
+  "stats": {
+    "currently": "Actuellement sur le site",
+    "partnerships": "partenariats actifs",
+    "members": "membres",
+    "loading": "Chargement des données..."
+  },
+  "cta": {
+    "agree": "Envie d’apporter du sens et de la joie dans votre vie ? Envie d’ouvrir la porte à une nouvelle réalité ? Rejoignez l’accord - et inscrivez-vous maintenant. Votre adhésion apparaîtra sur la ",
+    "agreementMap": "carte de l’accord",
+    "agreeEnd": " et vous ouvrira la voie pour créer une nouvelle réalité. Ensemble, nous créerons un monde meilleur",
+    "login": "Connexion",
+    "register": "Adhésion et inscription"
+  },
+  "nav": {
+    "about": "À propos",
+    "faq": "FAQ",
+    "guide": "Guide",
+    "agreementMap": "Carte de l’accord",
+    "changeLanguage": "Changer de langue",
+    "why": "Pourquoi c’est important",
+    "shop": "Boutique en ligne",
+    "homeAria": "1💗1 — accueil",
+    "pageNav": "Sur cette page",
+    "footer": "Liens",
+    "itsYours": "C’est à vous",
+    "structure": "Comment tout se relie",
+    "whoBuilt": "Qui sommes-nous",
+    "whoBuiltCta": "Rencontrez les personnes derrière 1💗1",
+    "facebook": "1💗1 sur Facebook",
+    "youtube": "1💗1 sur YouTube"
+  },
+  "languages": {
+    "en": "English",
+    "he": "עברית",
+    "ar": "العربية",
+    "ru": "Русский",
+    "es": "Español",
+    "fr": "Français",
+    "zh": "中文"
+  },
+  "loading": {
+    "title": "Chargement d’un élément de design en trois dimensions"
+  },
+  "audience": {
+    "title": "Où en êtes-vous aujourd’hui ?",
+    "a1": "J’ai un partenariat",
+    "a8": "J’ai une idée et j’ai besoin d’associés",
+    "d6": "Au lieu de présentations et d’investisseurs : celui qui construit l’entreprise devient associé",
+    "a2": "Je cherche une aventure à rejoindre",
+    "a3": "Je veux juste voir le système",
+    "a4": "Je veux comprendre avant de commencer",
+    "a5": "Je suis salarié, ou indépendant seul",
+    "a6": "Je ne suis pas sûr que cela corresponde à mon cas",
+    "d1": "Pourquoi le moitié-moitié casse les partenariats, et que calculer à la place",
+    "d2": "Ce qui est ouvert maintenant, et ce que les heures vous rapportent",
+    "d3": "La troisième voie : ni patron, ni seul",
+    "d4": "Un programme d’associés, une équipe de projet, ou une idée qui cherche des personnes",
+    "doorsTitle": "Où en êtes-vous aujourd’hui ?",
+    "doorsSub": "Chacune mène à sa propre page. Choisissez celle qui vous ressemble le plus.",
+    "structureCta": "Pas sûr ? Voir toute la carte",
+    "a7": "Un emploi classique ne me convient pas",
+    "d5": "L’âge, une pause de carrière ou un rythme à soi — et à vos conditions",
+    "a9": "Je suis freelance et je cours après le prochain client",
+    "d7": "Au lieu de courir après le prochain euro : un revenu qui s’accumule avec des associés",
+    "a10": "Je dirige une entreprise et je veux des clients",
+    "d8": "Une fiche fournisseur en une minute, et des clients qui demandent déjà ce que vous faites"
+  },
+  "sections": {
+    "problemTitle": "Vous connaissez ce sentiment ?",
+    "howTitle": "Comment commencer - en 4 étapes",
+    "faqTitle": "Questions fréquentes",
+    "featuresTitle": "Tout ce qu’il faut pour gérer un partenariat - en un seul endroit",
+    "featuresSub": "De vrais outils déjà intégrés au système, pas des promesses.",
+    "ctaFinalTitle": "Prêt à créer une rikma ?",
+    "ctaFinalSub": "Rejoignez la plateforme où chaque contribution devient propriété - par plein accord.",
+    "navFeatures": "Capacités",
+    "navHow": "Comment ça marche",
+    "navConcierge": "Conciergerie",
+    "navFaq": "FAQ",
+    "ctaTop": "Lancer une rikma",
+    "proofTitle": "Partie d’un mouvement mondial",
+    "proofSub": "Chaque rikma créée ici est la preuve vivante que nous pouvons travailler autrement - par accord, dans la transparence et l’équité.",
+    "proofStatProjects": "rikmas actives",
+    "proofStatMembers": "membres",
+    "proofStatSigners": "ont signé l’accord",
+    "mapTitle": "Un accord qui se répand à travers le monde",
+    "mapSub": "Des centaines de milliers de personnes dans le monde ont choisi d’adhérer à une vie de liberté, sans contrainte et sans violence. Votre adhésion rejoint la carte en direct.",
+    "mapCta": "Vers la carte de l’accord",
+    "whoTitle": "Pour qui ?",
+    "whoSub": "Pour quiconque veut créer ensemble - et gagner équitablement.",
+    "whoFreelancer_t": "Freelances et professionnels",
+    "whoFreelancer_d": "Transformez vos heures de travail en parts de propriété, et rejoignez des partenariats adaptés à vos compétences et à votre emploi du temps.",
+    "whoBusiness_t": "Chefs d’entreprise",
+    "whoBusiness_d": "Recevez des prospects issus d’une demande réelle, gérez en toute transparence, et reliez votre entreprise à un réseau d’associés complémentaires.",
+    "whoCreators_t": "Créateurs et communautés",
+    "whoCreators_d": "Construisez une aventure partagée autour d’un rêve ou d’un objectif, avec des décisions par accord et un partage transparent des bénéfices.",
+    "painLead": "La vérité dont personne ne parle :",
+    "pain1": "Vous vous réveillez pour un travail qui est un « il faut » - pas un « j’ai envie ».",
+    "pain2": "Vous investissez des heures, du talent et de l’énergie - et la valeur que vous construisez reste celle de quelqu’un d’autre.",
+    "pain3": "En fin de mois, le salaire est épuisé, et vous repartez de zéro. Aucun actif ne s’accumule.",
+    "pain4": "Et il n’y a que deux options : salarié sans liberté, ou entrepreneur seul qui porte tout le risque.",
+    "painCost": "Ainsi, des années entières sont vendues à bas prix - et le rêve est repoussé à un autre « un jour ».",
+    "painTurn": "Et si le travail pouvait être à la fois une vocation - et un actif qui reste le vôtre ?",
+    "painCustomerTitle": "Et le plus grand perdant de tous ? Le client.",
+    "painCustomer1": "La personne qui vous sert est un salarié - son argent vient du patron, pas de vous. Il n’y a aucun lien financier entre vous.",
+    "painCustomer2": "Sa loyauté va donc naturellement au patron - et le client devient une gêne, une simple partie du travail.",
+    "painCustomer3": "La vérité toute simple ? Tout l’argent vient du client. C’est vous qui méritez toute l’attention.",
+    "painCustomerTurn": "Dans une rikma, celui qui vous sert est un associé : votre argent est son revenu direct - et le client revient au centre.",
+    "oldWayTitle": "Pourquoi l’ancienne façon ne fonctionne pas vraiment",
+    "oldWaySub": "Entre deux mauvaises options - il existe une troisième voie.",
+    "colEmployee_t": "Salarié",
+    "colEmployee_d": "Fausse sécurité•Aucune propriété•Quelqu’un d’autre décide pour vous•Le salaire s’épuise chaque mois",
+    "colSolo_t": "Entrepreneur seul",
+    "colSolo_d": "Tout le risque sur vous•Solitude•Lourde charge de gestion•Aucun filet de sécurité",
+    "colRikma_t": "Chez 1💗1 - une rikma",
+    "colRikma_badge": "La troisième voie",
+    "colRikma_d": "Une vraie propriété en %•Pleine liberté•Décisions par consensus•Des associés qui vous complètent•Un bénéfice à vie",
+    "navDemo": "Démo en direct",
+    "navSplit": "La méthode",
+    "problemEyebrow": "◈ Et si vous n’avez pas encore de partenariat ◈",
+    "modelCta": "Commencer gratuitement"
+  },
+  "split": {
+    "eyebrow": "◈ Vous avez un partenariat ? Ou une idée de partenariat ? ◈",
+    "title": "Le 50/50 n’est pas l’équité. C’est juste renoncer au calcul.",
+    "lead": "Presque tous les partenariats commencent à moitié-moitié, parce que cela semble l’option la plus simple et la plus juste. Puis les ennuis commencent - et tous viennent exactement du même endroit.",
+    "f1": "Un associé a le sentiment d’en faire bien plus - et à la fin du mois, vous repartez tous les deux avec exactement la même chose.",
+    "f2": "« Pourquoi tu ne fais pas ta part ? » - une dispute qui revient sans cesse, parce qu’il n’y a aucun moyen de mesurer qui a donné quoi.",
+    "f3": "Et celui qui donne plus n’y gagne rien - si bien qu’au final, personne ne donne plus.",
+    "f4": "Envie de faire entrer un troisième associé ? Il faudrait rouvrir tout l’accord - alors on ne le fait tout simplement pas.",
+    "blame": "Remarquez : aucun de ces problèmes ne vient du partenariat lui-même. Ils viennent tous de la méthode - moitié-moitié quoi qu’il arrive, sans rapport avec ce qui s’est réellement passé. La complexité ne vient pas des associés. Elle vient du partage arbitraire.",
+    "solutionTitle": "Alors pourquoi ne pas simplement le calculer ?",
+    "solutionLead": "C’est exactement ce que fait 1💗1. Au lieu de convenir d’avance d’un nombre arbitraire, le système compte ce que chaque associé a réellement donné - et ce que chacun emporte en découle.",
+    "step1_t": "Ce que vous avez donné",
+    "step1_d": "Heures de travail, argent et matériel - chaque contribution est enregistrée, avec l’accord de tous, au moment où elle a lieu. Pas de mémoire en fin d’année. Le marketing entre de la même façon : le budget publicitaire est une ressource, les heures avec les clients sont une mission.",
+    "step2_t": "Ce que cela vaut",
+    "step2_d": "Chaque contribution est traduite en une valeur convenue, et votre part de la rikma se met à jour d’elle-même. C’est un calcul vivant - pas un accord figé au premier jour.",
+    "step3_t": "Ce que vous emportez",
+    "step3_d": "Quand l’argent entre, le partage est déjà calculé à partir de ce qui s’est réellement passé. Pas de dispute, pas d’impression, pas de « celui qui crie le plus fort ».",
+    "formula": "(temps + argent + matériel + savoir-faire) que vous avez donnés = votre % du bénéfice",
+    "b1_t": "Transparence",
+    "b1_d": "Chaque heure, chaque pièce et chaque équipement est visible par tous les associés en temps réel. Il n’y a rien à discuter quand tout le monde voit le même tableau.",
+    "b2_t": "Équité",
+    "b2_d": "Qui a donné plus reçoit plus - et qui a donné moins pendant un temps ne doit d’excuses à personne. Ce qui est convenu d’avance, c’est la règle, pas le nombre.",
+    "b3_t": "Précision",
+    "b3_d": "Pas d’« à peu près », pas de « au jugé ». Un pourcentage issu de données que chaque associé a approuvées, élément par élément.",
+    "b4_t": "Croissance",
+    "b4_d": "Quand le calcul est transparent, ajouter un quatrième ou un dixième associé prend une minute - sans rouvrir les négociations. Plus d’associés = moins de charge pour chacun, pas plus de complexité.",
+    "b5_t": "Décisions par accord",
+    "b5_d": "La même transparence régit les décisions elles-mêmes. Un budget, un prix, l’ajout d’un associé, un partage des bénéfices - chacun part à un vote que chaque associé peut voir, et chacun a voix au chapitre. Et il n’y a pas de bouton « non » : vous pouvez approuver, ouvrir une conversation à ce sujet, ou contre-proposer une version plus précise qui repart au vote - jusqu’à ce que tout le monde signe la même. Chaque vote a une fenêtre de décision convenue, et le silence de celui qui n’a pas répondu à sa clôture compte comme consentement, si bien que la proposition passe. Ainsi, la rikma ne se bloque jamais à cause d’une personne qui a oublié de répondre - et personne n’est écrasé par une majorité non plus.",
+    "b5_link": "Découvrez le moteur d’accord ↓",
+    "more": "Et en plus - un million d’outils de gestion en un seul ensemble : tâches, kanban, Gantt, minuteurs, créneaux, ventes, décisions et votes, un bot Telegram et un assistant IA. Tout fonctionne sur les mêmes données que celles qui alimentent le calcul, vous gérez donc une seule fois et obtenez à la fois la gestion et un partage équitable.",
+    "cta": "Lancer une rikma",
+    "ctaSecondary": "Ou jetez un œil au système lui-même",
+    "calc": {
+      "title": "Essayez : que se passerait-il chez vous ?",
+      "sub": "Ce sont des chiffres d’exemple d’une rikma - une activité d’import et de vente en ligne. Modifiez n’importe quelle ligne et voyez immédiatement ce que chaque associé emporte, comparé à un partage égal.",
+      "p1": "Alex",
+      "p2": "Sam",
+      "p3": "Robin",
+      "p4": "Noa",
+      "nameLabel": "Nom de l’associé",
+      "currencyCode": "EUR",
+      "revenue": "Chiffre d’affaires total :",
+      "addPartner": "+ Ajouter un associé",
+      "removePartner": "Retirer l’associé",
+      "reset": "Réinitialiser",
+      "calcLabel": "Selon ce que vous avez donné :",
+      "equalLabel": "Selon un partage égal :",
+      "barLabel": "Part du partage entre associés",
+      "punch": "Même travail, même argent - juste un partage qui correspond à ce qui s’est réellement passé.",
+      "empty": "Ajoutez une mission ou de l’argent/du matériel pour voir le partage.",
+      "note": "C’est exactement la formule qu’applique le système : la valeur que vous avez donnée divisée par la valeur que tous ont donnée. Dans une vraie rikma, chaque ligne de ce type est enregistrée et approuvée par les associés - rien n’est saisi à la main.",
+      "tasksTitle": "Missions effectuées",
+      "costsTitle": "Argent et matériel investis",
+      "salesTitle": "Ce que la rikma a vendu",
+      "addTask": "+ mission",
+      "addCost": "+ argent/matériel",
+      "addProduct": "+ produit",
+      "removeLine": "Retirer la ligne",
+      "taskLabel": "Nom de la mission",
+      "costLabel": "À quoi a servi l’argent",
+      "productLabel": "Nom du produit",
+      "hoursLabel": "heures",
+      "minutesLabel": "minutes",
+      "rateLabel": "taux horaire",
+      "amountLabel": "montant",
+      "priceLabel": "prix unitaire",
+      "qtyLabel": "unités vendues",
+      "qtyUnit": "vendues",
+      "perHour": "par heure",
+      "timerNote": "Le temps est mesuré par le minuteur du système et enregistré à la minute près - 15:25 signifie 15 heures et 25 minutes, pas « à peu près une journée de travail ».",
+      "seed": {
+        "p1t1": "Construction du site de vente",
+        "p1t2": "Gestion des campagnes publicitaires et des réseaux sociaux",
+        "p1t3": "Réponses aux clients et traitement des commandes",
+        "p1c1": "Modèle de site et abonnement à la boutique",
+        "p2t1": "Mise en place des contacts fournisseurs et import",
+        "p2t2": "Paperasse courante et douanes",
+        "p2c1": "Acompte fournisseur et frais d’expédition",
+        "p3t1": "Emballage et expédition",
+        "p3t2": "Suivi du stock et réassorts",
+        "p3c1": "Matériel d’emballage et étiquettes",
+        "p4t1": "Photos des produits et vidéos publicitaires",
+        "p4c1": "Éclairage pour les tournages",
+        "s1": "Coffret cadeau d’épices",
+        "s2": "Moulin à poivre manuel",
+        "s3": "Livraison express",
+        "task": "Nouvelle mission",
+        "cost": "Nouvelle dépense",
+        "sale": "Nouveau produit"
+      }
+    },
+    "depthCta": "L’explication complète de la méthode",
+    "previewSub": "Données d’exemple d’une rikma - import et vente en ligne.",
+    "viewLabel": "Méthode de partage",
+    "byGiven": "Selon ce que vous avez donné",
+    "byEqual": "Partage égal",
+    "equalLine": "La ligne = {{percent}} dans un partage égal"
+  },
+  "platform": {
+    "projectMgmt_t": "Tout votre projet en un coup d’œil",
+    "projectMgmt_d": "Tableaux kanban, Gantt, processus, tâches et créneaux - toute la rikma organisée en un seul endroit, transparente pour tous.",
+    "negotiation_t": "Un système de négociation intelligent",
+    "negotiation_d": "Un outil de négociation IA intégré qui analyse les positions, suggère des compromis et vous guide vers un accord équitable - sans médiation coûteuse.",
+    "onboarding_t": "Un accueil intelligent",
+    "onboarding_d": "Importez un CV ou un lien vers votre site/entreprise, et l’IA cartographie automatiquement vos compétences, vos rôles et les rikmas qui vous conviennent le mieux.",
+    "telegram_t": "Pilotage depuis Telegram",
+    "telegram_d": "Démarrez des minuteurs, recevez des notifications et agissez directement depuis le bot Telegram - sans avoir à ouvrir votre ordinateur.",
+    "aiBot_t": "Assistant IA et agents (MCP)",
+    "aiBot_d": "Un bot intégré qui navigue, ouvre des tâches et vous résume la situation. Et vous connectez votre propre agent (Claude, ChatGPT) à la rikma : il en reçoit tout le contexte d’une tâche, ce qui a été fait avant et ce qui vient ensuite, signale quand c’est terminé, et une personne vérifie.",
+    "agentsNote": "Aujourd’hui, un agent IA fait une grande partie de ce pour quoi on cherchait autrefois un associé. Mais quelqu’un doit encore apporter le problème, quelqu’un doit piloter l’agent, et quelqu’un doit vérifier que cela fonctionne vraiment. Une rikma est l’endroit où les trois se rencontrent, et chacun reçoit une part selon ce qu’il a donné.",
+    "transparency_t": "Transparence et décisions par accord",
+    "transparency_d": "Chaque action et décision est consignée en temps réel, et les résolutions passent par le vote et le consensus avec un « délai de décision » défini."
+  },
+  "concierge": {
+    "eyebrow": "◈ Conciergerie personnelle ◈",
+    "title": "Vous voulez quelque chose ? Ne le cherchez pas - demandez-le.",
+    "subtitle": "Dites avec vos propres mots ce dont vous avez besoin, et autour de votre souhait se formera un groupe pour le réaliser - un nouveau produit, à partir de zéro.",
+    "flow": "Vous le dites → Lev le découpe → un groupe de prestataires se forme → vous approuvez et recevez",
+    "customerTitle": "Pour les clients",
+    "customerDesc": "Pas de catégories, pas de course aux fournisseurs. Décrivez ce que vous voulez et recevez un plan complet à approuver. Rien ne part tant que vous ne publiez pas.",
+    "customerCta": "Dites-nous ce que vous voulez",
+    "providerTitle": "Pour les chefs d’entreprise et prestataires",
+    "providerDesc": "Les clients cherchent déjà - laissez-les vous trouver. Chaque souhait qui inclut ce que vous proposez vous parvient comme un prospect chaud, déjà apparié, avec des associés qui vous complètent pour former une offre complète.",
+    "providerCta": "Recevoir des prospects - rejoindre comme prestataire",
+    "bridge": "C’est pourquoi souhaits et partenariats vivent sur un seul site : quand les prestataires sont associés d’une rikma plutôt que salariés de quelqu’un, votre argent est leur revenu direct - et leur cœur est exactement là où se trouve le client.",
+    "more": "Comment ça marche - la page de la conciergerie →",
+    "wishLabel": "Qu’aimeriez-vous ?",
+    "wishPlaceholder": "Par exemple : un atelier de poterie pour dix personnes",
+    "providerShort": "Chaque souhait qui inclut ce que vous proposez vous parvient comme un prospect chaud."
+  },
+  "maze": {
+    "title": "Mettons les choses au clair",
+    "subtitle": "Tout ce que vous devez savoir avant de nous rejoindre",
+    "tabs": {
+      "platform": "La plateforme - 1💗1",
+      "agreement": "Les accords"
+    },
+    "platform": {
+      "name": "Plateforme 1💗1",
+      "desc": "Une plateforme pour gérer des collaborations, la co-création et des accords mutuels entre personnes.",
+      "f1": "Gérer des groupes (« rikmas ») autour d’un rêve ou d’un objectif",
+      "f2": "Négocier et parvenir à des accords partagés",
+      "f3": "Répartir tâches, ressources et bénéfices",
+      "f4": "Inscription uniquement après acceptation des conditions"
+    },
+    "agreementSite": {
+      "name": "Site de l’accord complet",
+      "desc": "Un site indépendant consacré à la vision d’un accord mondial pour la liberté et la paix.",
+      "f1": "Signer l’accord mondial complet",
+      "f2": "Des centaines de milliers de signataires dans le monde",
+      "f3": "Carte en direct de l’accord mondial",
+      "f4": "Retour automatique à la plateforme après la signature"
+    },
+    "rikma": {
+      "title": "Qu’est-ce qu’une « rikma » ?",
+      "desc": "Une rikma est un groupe créé dans 1💗1 autour d’un objectif commun - une entreprise, un projet, un rêve ou toute autre idée. Les membres négocient, parviennent à des accords et répartissent ressources et bénéfices - le tout par consentement mutuel."
+    },
+    "flow": {
+      "title": "Que se passe-t-il lors de l’inscription ?",
+      "s1": {
+        "title": "Remplissez vos informations",
+        "desc": "Nom, lieu dans le monde et adresse e-mail - c’est tout"
+      },
+      "s2": {
+        "title": "Choisissez un accord",
+        "desc": "Accord de base (case à cocher) ou accord complet (cliquez sur le bouton mis en avant)"
+      },
+      "s3": {
+        "title": "Cliquez sur le bouton du globe qui tourne",
+        "desc": "Le bouton d’envoi - situé en bas de la page"
+      },
+      "s4": {
+        "title": "Bienvenue sur 1💗1 !",
+        "desc": "L’inscription s’ouvre, complétez vos informations et rejoignez la communauté"
+      }
+    },
+    "compare": {
+      "title": "Quelle est la différence entre les accords ?",
+      "basic": {
+        "title": "Accord de base",
+        "scope": "Ciblé : la plateforme 1💗1 uniquement",
+        "desc": "S’engager à n’utiliser la plateforme que par consentement mutuel et à respecter la liberté de choix de chaque utilisateur.",
+        "cta": "Cochez la case dans le formulaire"
+      },
+      "full": {
+        "title": "Accord complet",
+        "scope": "Vision mondiale : toute l’humanité",
+        "desc": "Une déclaration d’une vision mondiale large - toute l’humanité s’accordant pour vivre en liberté, sans violence et sans contrainte.",
+        "cta": "Aller au site de l’accord complet"
+      }
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "q1": "Qu’est-ce que 1💗1 exactement ?",
+      "a1": "1💗1 est une plateforme de gestion d’accords et de collaborations. Elle permet de créer des groupes (« rikmas ») autour d’objectifs communs, de négocier et de parvenir à des accords de façon transparente et organisée.",
+      "q2": "Quelle est la différence entre 1💗1 et le site de l’accord ?",
+      "a2": "1💗1 (1lev1.com) est la plateforme de collaboration - l’endroit où vous créez des rikmas, gérez des projets et travaillez ensemble. agreement.1lev1.com est un site indépendant consacré à la vision mondiale de l’accord universel.",
+      "q3": "Est-il obligatoire de visiter le site de l’accord complet ?",
+      "a3": "Non ! Vous pouvez accepter l’accord de base (case à cocher dans le formulaire) et continuer directement vers l’inscription. Le site de l’accord complet est une extension facultative pour ceux qui veulent rejoindre la vision mondiale.",
+      "q4": "Que se passe-t-il quand je reviens du site de l’accord complet ?",
+      "a4": "Vous revenez automatiquement à la page d’inscription avec la confirmation que vous avez signé. Les informations remplies dans le formulaire sont conservées et vous pouvez continuer directement vers l’inscription.",
+      "q5": "Que signifie « rikma » ?",
+      "a5": "Une rikma est un groupe dans 1💗1 créé autour d’un objectif commun. La métaphore est celle d’une colonie biologique : des cellules qui coopèrent et créent ensemble quelque chose de plus grand, tout en préservant chacune son autonomie cellulaire. Chaque membre est une cellule, et ensemble ils forment la rikma.",
+      "q6": "Que se passe-t-il après l’inscription ?",
+      "a6": "Après l’inscription, vous pouvez rejoindre des rikmas existantes, créer une nouvelle rikma, gérer des projets et travailler avec des personnes du monde entier - le tout par consentement mutuel."
+    }
+  },
+  "skipToEnd": "Passer à la fin",
+  "amana": {
+    "fromProvider": "Encore une minute, puis nous construisons votre profil et vous montrons des missions adaptées à vos compétences.",
+    "fromFounder": "Encore une minute, puis vous mettez en place votre rikma.",
+    "fromBusiness": "Encore une minute, puis vous connectez votre entreprise.",
+    "fromReturn": "Encore une minute, puis vous revenez à la page d’où vous veniez.",
+    "title": "1💗1 | Inscription à la plateforme",
+    "description": "Rejoignez la plateforme de collaboration 1💗1 - un lieu de partenariat, de co-création et d’accord mutuel",
+    "pageTitle": "Accord · 1lev1",
+    "pageDescription": "Déclaration de principes de 1lev1 - vivre en liberté, par accord mutuel et sans violence",
+    "headerTitle": "S’inscrire sur 1💗1",
+    "headerSubtitle": "Rejoignez la plateforme de co-création",
+    "agreedFull": "Vous avez adhéré à l’accord étendu",
+    "form": {
+      "nameLabel": "Mon nom",
+      "namePlaceholder": "Mon nom",
+      "locationLabel": "Ma place dans le monde",
+      "locationPlaceholder": "Ma localisation",
+      "emailLabel": "Mon adresse e-mail",
+      "submit": "S’inscrire"
+    },
+    "stopMail": {
+      "title": "Se désabonner",
+      "body": "Appuyez sur le bouton et nous n’enverrons plus de courrier à cette adresse. Votre signature de l’accord reste en vigueur.",
+      "button": "Me désabonner",
+      "done": "Vous êtes retiré de la liste. Nous n’enverrons plus de courrier à cette adresse.",
+      "invalid": "Ce lien n’est pas valide. Écrivez à baruch@1lev1.com et nous vous retirerons."
+    },
+    "errors": {
+      "nameRequired": "Le nom est obligatoire",
+      "nameTaken": "Le nom choisi est déjà pris",
+      "emailInvalid": "Un e-mail valide est requis",
+      "locationRequired": "Au moins un lieu doit être sélectionné",
+      "agreementRequired": "Vous devez accepter les conditions d’utilisation",
+      "serverSleep": "Le serveur s’était endormi, nous l’avons réveillé, nouvelle tentative",
+      "alreadySigned": "Cet e-mail a déjà signé l’accord. Si vous êtes déjà inscrit, vous pouvez vous connecter. Sinon, écrivez-nous et nous terminerons ensemble.",
+      "loginLink": "Se connecter",
+      "contactSupport": "Si le problème persiste, vous pouvez contacter"
+    },
+    "agreement": {
+      "title": "Acceptation des conditions d’utilisation",
+      "fullButton": "Vers l’accord étendu",
+      "note": "Rejoignez l’accord mondial",
+      "basicText1": "Moi, <strong>{{name}}</strong>, je créerai, agirai et résoudrai les différends sur le site 1💗1 uniquement par accord mutuel.",
+      "basicText2": "Moi, <strong>{{name}}</strong>, je ne veux nuire à personne pour quelque raison que ce soit et je veux une coopération volontaire - sans contrainte.",
+      "checkboxLabel": "J’ai lu et accepté l’accord de base",
+      "infoTitle": "Différence entre les accords :",
+      "basicInfo": "<strong>Accord de base</strong> - Engagement à utiliser l’accord mutuel sur le site",
+      "fullAgreementLink": "<strong>Accord étendu</strong>",
+      "fullAgreementDesc": " - Une vision mondiale plus large de paix et d’accord"
+    },
+    "status": {
+      "successTitle": "Envoyé avec succès !",
+      "successMessage": "Merci beaucoup, nous vous recontacterons bientôt.",
+      "loading": "Un instant s’il vous plaît...",
+      "errorTitle": "Une erreur s’est produite",
+      "errorMessage": "Une erreur s’est produite. Veuillez réessayer."
+    },
+    "nav": {
+      "explanation": "Explication",
+      "changeRequest": "Demande de modification",
+      "translation": "Traduction",
+      "login": "Connexion"
+    },
+    "common": {
+      "or": "Ou",
+      "tryAgain": "Réessayer",
+      "close": "Fermer",
+      "justAMoment": "Un instant..."
+    },
+    "redirect": {
+      "title": "Un instant - ouverture de votre compte…",
+      "hint": "Si cet écran ne change pas d’ici quelques secondes, continuez d’ici :",
+      "link": "Continuer vers l’inscription"
+    },
+    "agent": {
+      "banner": "Votre assistant a rempli ceci - vérifiez avant de signer.",
+      "intent": {
+        "join": "Après avoir confirmé votre e-mail, nous continuerons vers votre profil, avec ce que vous avez dit à votre assistant.",
+        "business": "Après avoir confirmé votre e-mail, vous arriverez directement sur l’écran qui crée l’entreprise et les produits préparés par votre assistant.",
+        "partnership": "Après avoir confirmé votre e-mail, vous arriverez directement sur l’écran qui crée le partenariat préparé par votre assistant.",
+        "idea": "Après avoir confirmé votre e-mail, vous arriverez directement sur l’écran qui crée la rikma à partir de votre idée.",
+        "order": "Après avoir confirmé votre e-mail, vous arriverez directement sur votre brouillon de souhait."
+      },
+      "password": "Mot de passe",
+      "password2": "Confirmer le mot de passe",
+      "passwordRule": "Au moins 8 caractères et une majuscule latine",
+      "submit": "Signer et s’inscrire",
+      "sending": "Inscription…",
+      "fine": "Votre assistant n’a fait que remplir les informations. La signature, le mot de passe et la confirmation de votre e-mail n’appartiennent qu’à vous.",
+      "errors": {
+        "fields": "Veuillez saisir un nom et une adresse e-mail valide.",
+        "countries": "Veuillez choisir au moins un lieu dans le monde.",
+        "agreement": "Pour continuer, signez l’accord.",
+        "weak": "Le mot de passe doit contenir au moins 8 caractères et une majuscule latine.",
+        "mismatch": "Les deux mots de passe ne correspondent pas.",
+        "expired": "Ce lien a expiré. Vous pouvez vous inscrire normalement, ou demander un nouveau lien à votre assistant.",
+        "rate-limited": "Trop de tentatives. Réessayez dans quelques minutes.",
+        "failed": "Une erreur s’est produite. Réessayez dans un instant.",
+        "extended": "Nous n’avons pas pu associer votre signature de l’accord étendu à ces informations - l’e-mail doit être celui avec lequel vous avez signé là-bas. Vous pouvez signer l’accord de base ici à la place, ou signer à nouveau l’accord étendu."
+      },
+      "extended": {
+        "optional": "Facultatif. L’accord étendu s’ouvre sur le site de l’accord ; une fois signé là-bas, vous reviendrez directement ici, avec tout ce que vous avez rempli, pour choisir votre mot de passe.",
+        "back": "Vous êtes de retour du site de l’accord. Il ne reste plus qu’à choisir un mot de passe."
+      }
+    }
+  },
+  "setitle": "Créer ensemble une nouvelle réalité",
+  "introQuestions": {
+    "q1": "Vous sentez que vous avez quelque chose à donner - mais c’est difficile seul ?",
+    "q2": "Vous savez que vous êtes fait pour plus - mais vous cherchez les bonnes personnes avec qui avancer ?"
+  },
+  "features2": {
+    "passiveIncome": "Un vrai revenu passif - des bénéfices à vie, fondés sur l’investissement, fondés sur l’accord",
+    "ledger": "Registre numérique distribué - transparence totale, sans bureaucratie",
+    "sharingItems": "Partager objets et abondance entre rikmas et personnes - recycler, relier et gagner",
+    "freedomCharter": "Envie de marcher avec nous ? C’est simple. Il vous suffit d’adhérer à la Charte mondiale de la liberté - un document de valeurs, pas de lois.",
+    "agreementMapText": "Votre adhésion apparaîtra sur la carte de l’accord et vous ouvrira la voie pour créer une nouvelle réalité",
+    "rikmaDefinition": "Une rikma est un groupe de personnes aux compétences et ressources différentes, qui créent ensemble un produit ou fournissent un service et partagent les bénéfices selon l’investissement relatif et l’accord"
+  },
+  "grow": {
+    "eyebrow": "Agriculture collaborative et travail manuel",
+    "title": "Vous aimez cultiver, construire ou créer de vos mains ? Venez voir comment 1💗1 peut vous aider",
+    "desc": "Pour les agriculteurs, jardiniers, artisans et tous ceux qui veulent vivre de la terre - sans capital de départ et sans être seuls.",
+    "cta": "Vers la page Cultiver"
+  },
+  "guide": {
+    "eyebrow": "Le guide complet",
+    "title": "Tout ce que contient le système, en un seul endroit",
+    "desc": "Rikma, mission, ressource, produit, vente, partage, groupe de demande - ce qu’est chacun, ce qu’il traverse de l’idée au partage des bénéfices, et exactement où cliquer.",
+    "cta": "Lire le guide"
+  },
+  "consensus": {
+    "eyebrow": "Le moteur d’accord",
+    "title": "Chez nous, pas de « non » - chaque décision se conclut par accord",
+    "desc": "Approuvez, continuez à discuter, ou proposez une autre version. Voyez comment un vrai partenariat fonctionne par accord mutuel - et essayez une démo en direct.",
+    "cta": "Découvrir le moteur d’accord",
+    "c1_t": "Approuver",
+    "c1_d": "La proposition passe une fois que tout le monde a signé",
+    "c2_t": "Discuter",
+    "c2_d": "Ouvrir une conversation sur la proposition elle-même",
+    "c3_t": "Contre-proposer",
+    "c3_d": "Une version plus précise repart au vote",
+    "vote": {
+      "caption": "Un exemple de carte de vote",
+      "open": "Vote ouvert",
+      "left": "2 jours restants",
+      "title": "Ajouter un nouvel associé à la rikma",
+      "count": "{{approved}} sur {{total}} ont approuvé",
+      "approve": "Approuver",
+      "talk": "Discuter",
+      "counter": "Contre-proposer",
+      "note": "Il n’y a pas de bouton « non ». Celui qui n’a pas répondu à l’expiration du délai - son silence compte comme consentement."
+    }
+  },
+  "quorum": {
+    "eyebrow": "◉ L’achat groupé - sans le groupe",
+    "title": "Quorum : des choses qui ne se font que quand assez de gens les veulent",
+    "desc": "Un panier de légumes, une ligne de minibus, un atelier - vous ne signez que pour vous-même, et cela ne se fait que si assez d’autres signent aussi. Pas de comité, pas de votes.",
+    "cta": "Découvrir Quorum"
+  },
+  "fpage": {
+    "whyDifferentTitle": "Pourquoi nous sommes différents",
+    "whyDifferentDesc": "1💗1 n’est pas qu’une plateforme d’affaires - <strong>nous faisons partie d’un mouvement mondial</strong> de personnes qui choisissent de travailler par accord mutuel, pas par contrainte. Chaque partenariat ici est la preuve vivante qu’il est possible de travailler autrement.",
+    "discoverAgreement": "Découvrir l’accord mondial ➜",
+    "agreedOnAgreement": "Ont adhéré à l’accord"
+  },
+  "tooltip": {
+    "name": "Nom",
+    "iso3": "ISO3",
+    "agreements": "Adhésions"
+  },
+  "bein": {
+    "title": "Inscription à 1💗1",
+    "confirmEmail": "veuillez vérifier votre e-mail, merci",
+    "seeSoon": "à bientôt !",
+    "contactMessage": "si vous ne l’avez pas reçu, cliquez ici pour nous contacter",
+    "tabValues": "Valeurs",
+    "tabSkills": "Compétences",
+    "tabRoles": "Rôles",
+    "tabStyle": "Style",
+    "tabPassword": "Mot de passe"
+  },
+  "peek": {
+    "title": "Un aperçu en direct de l’intérieur",
+    "sub": "Voici à quoi ressemble la plateforme de l’intérieur - avant de vous inscrire.",
+    "badge": "Démo",
+    "tabs": {
+      "hub": "Mon hub",
+      "mission": "Mission et minuteur",
+      "vote": "Vote et consentement"
+    },
+    "hub": {
+      "votes": "votes",
+      "urgent": "urgent",
+      "suggestions": "offres",
+      "shortcuts": "Raccourcis",
+      "missions": "Missions actives",
+      "rikma": "Partenariats",
+      "inbound": "Entrants",
+      "feedTitle": "Activité récente",
+      "feed1": "Sivan a proposé un nouveau partage des bénéfices dans « Studio Or »",
+      "feed2": "Mission « Création du logo » approuvée - 2,5 heures ajoutées",
+      "feed3": "Le partenariat « Jardin partagé » cherche un menuisier"
+    },
+    "mission": {
+      "header": "Mission en cours",
+      "name": "Création du logo · partenariat « Studio Or »",
+      "timerLabel": "Minuteur en marche",
+      "hours": "Heures enregistrées sur cette mission : 6,5",
+      "equity": "Chaque heure est enregistrée en toute transparence et devient une part des bénéfices du partenariat"
+    },
+    "vote": {
+      "header": "Proposition soumise au vote",
+      "proposal": "Approuver un budget de 1 200 ILS pour du matériel photo",
+      "by": "Proposé par Daniel · partenariat « Studio Or »",
+      "consensus": "Consentement : 3 sur 4 ont voté",
+      "yes": "D’accord",
+      "no": "Négocier",
+      "windowLabel": "Approbation automatique dans",
+      "silence": "Si personne ne répond avant la clôture, la proposition est approuvée d’elle-même. Silence = accord.",
+      "hint": "Les décisions ne passent que par consentement - chaque membre a une voix"
+    },
+    "note": "Ce sont des données d’exemple à titre d’illustration - le vrai système vous attend à l’intérieur.",
+    "cta": "Vous en voulez une à vous ? Adhérez et inscrivez-vous",
+    "lev": {
+      "tab": "Cartes Lev",
+      "header": "Le cœur - les actions qui attendent votre consentement",
+      "hint": "Glissez à droite pour approuver, à gauche pour négocier - essayez",
+      "approve": "Approuver",
+      "reject": "Négocier",
+      "approved": "Approuvé !",
+      "rejected": "En négociation",
+      "done": "C’est tout ! Vous venez de gérer un partenariat en 20 secondes",
+      "doneSub": "Il n’y a pas de refus dans 1💗1 - seulement le consentement ou la négociation, carte par carte, jusqu’à ce que chacun soit en paix avec la décision.",
+      "restart": "Encore ↺",
+      "cards": {
+        "c1": {
+          "type": "Approbation de mission",
+          "project": "Partenariat « Studio Or »",
+          "title": "Ajouter la mission : « Design de l’emballage »",
+          "by": "Proposé par Sivan",
+          "t1": "heures",
+          "t2": "ILS/heure"
+        },
+        "c2": {
+          "type": "Demande d’adhésion",
+          "project": "Partenariat « Jardin partagé »",
+          "title": "Yoav le menuisier demande à rejoindre",
+          "by": "3 sur 4 ont déjà approuvé",
+          "t1": "heures/semaine"
+        },
+        "c3": {
+          "type": "Offre pour réaliser votre souhait",
+          "project": "Conciergerie",
+          "title": "Création d’un logo pour une entreprise - Yael a proposé de le faire",
+          "by": "Votre besoin en conciergerie · en attente de votre approbation",
+          "t1": "Heures",
+          "t2": "Prix en ILS"
+        },
+        "c4": {
+          "type": "Prospect entrant de la conciergerie",
+          "project": "Conciergerie",
+          "title": "Un client veut : photographie d’événement - cela vous correspond",
+          "by": "D’après vos compétences · soumettez une offre",
+          "t1": "Heures",
+          "t2": "Budget en ILS"
+        }
+      },
+      "negoTitle": "Contre-offre",
+      "negoOrig": "Proposé :",
+      "negoSend": "Envoyer la contre-offre",
+      "negoBack": "Retour",
+      "negoSent": "Envoyé en négociation !"
+    }
+  },
+  "discover": {
+    "title": "Venez flâner et explorer",
+    "sub": "Vous pouvez découvrir tout cela avant de vous inscrire :",
+    "projects": "rikmas actives",
+    "missions": "missions qui attendent des candidats",
+    "resources": "ressources recherchées",
+    "products": "produits que vous pouvez acheter",
+    "map": "La carte de la demande en direct",
+    "mapSub": "Toute la demande et l’offre sur une seule carte",
+    "view": "Voir"
+  },
+  "headlines": [
+    "La sécurité financière en créant ensemble",
+    "Une gestion d’entreprise intelligente, le cœur ouvert",
+    "Une pleine indépendance au sein d’une communauté solidaire"
+  ],
+  "videos": {
+    "howItWorksCta": "Voir comment fonctionne 1💗1",
+    "howItWorksLabel": "Vidéo : comment fonctionne 1💗1",
+    "thirdWayCta": "Regarder la vidéo : la troisième voie - pourquoi elle est nécessaire",
+    "thirdWayLabel": "Vidéo : la troisième voie",
+    "close": "Fermer",
+    "conciergeCta": "Regarder : la conciergerie de bout en bout (2:42)",
+    "conciergeLabel": "Vidéo : la conciergerie — d’un souhait à un accord conclu",
+    "shopCta": "Voir comment se crée une boutique",
+    "shopLabel": "Vidéo : créer une boutique en ligne sur une rikma",
+    "ideaToRikmaCta": "Regarder la vidéo : d’une idée à une rikma",
+    "ideaToRikmaLabel": "Vidéo : d’une idée à une rikma — un guide complet du partenariat par consentement"
+  },
+  "pageUrl": "https://1lev1.com/?lang=fr",
+  "motion": {
+    "label": "Contrôle des animations",
+    "playing": "Animations activées",
+    "paused": "Animations en pause",
+    "hidden": "Animation masquée",
+    "toPlay": "Activer les animations",
+    "toPause": "Mettre les animations en pause",
+    "toHide": "Masquer l’animation",
+    "auto": "Revenir au réglage par défaut"
+  },
+  "deeper": {
+    "eyebrow": "◈ Aller plus loin ◈",
+    "title": "Il y a plus, par sujet",
+    "sub": "Vous avez le principe. Voici les trois endroits où il est exposé en entier."
+  },
+  "flow": {
+    "toPain": "C’était pour ceux qui ont déjà un partenariat. Et si vous n’en avez pas encore ?",
+    "toDemo": "Voilà l’idée. Maintenant, regardez-la fonctionner.",
+    "toFeatures": "Vous avez vu ce que cela fait. Voici ce qu’il y a dedans.",
+    "toConcierge": "Et cette direction, qui part du client, c’est ce qui se passe ici :"
+  },
+  "uses": {
+    "eyebrow": "◈ Et votre cas ? ◈",
+    "title": "Un programme d’associés ? Une équipe pour un projet ? Une idée qui cherche des personnes ?",
+    "sub": "Le mécanisme est unique, seul change ce qui compte comme apport. Une page montre à quoi il ressemble dans chaque cas.",
+    "cta": "Trouver votre cas"
+  },
+  "circle": {
+    "eyebrow": "◈ Un cercle, deux entrées ◈",
+    "title": "Où que vous entriez, c’est le même cercle",
+    "lead": "Une rikma s’ouvre, des associés la rejoignent, un produit naît, un client le reçoit. Et la demande d’un client ouvre le cercle suivant. Vous pouvez y entrer comme fondateur qui ouvre une rikma, ou comme client qui demande quelque chose qui n’existe pas encore.",
+    "n1": "Rikma",
+    "n2": "Associés",
+    "n3": "Produit",
+    "n4": "Client",
+    "n5": "Demande",
+    "entryFounder": "le fondateur entre par la rikma",
+    "entryCustomer": "le client entre par la demande",
+    "core": "ce que chacun a donné décide de ce qu’il reçoit",
+    "note": "Les deux entrées mènent au même cercle, et exactement au même calcul.",
+    "structureCta": "Voir comment le cercle fonctionne à l’intérieur"
+  },
+  "curves": {
+    "title": "Trois façons de gagner sa vie — et ce qui se passe le jour où vous arrêtez",
+    "lead": "Une décennie, trois trajectoires. Déplacez l’année où vous arrêtez de travailler et voyez ce qui reste.",
+    "baseline": "salaire de départ",
+    "axisYears": "ans",
+    "stopMark": "vous arrêtez de travailler",
+    "stopLabel": "Vous arrêtez de travailler l’année {{year}}",
+    "afterLabel": "{{years; 1:{{years}} an; default:{{years}} ans;}} plus tard",
+    "beforeLabel": "avant l’arrêt",
+    "partnershipDot": "un autre partenariat s’est ouvert ici",
+    "note": "Les chiffres sont relatifs à un salaire de départ (100 %), pas des montants. Un salarié touche des allocations chômage pendant trois mois puis plus rien ; un freelance s’arrête le jour même ; un associé n’ouvre plus de nouvelles rikmas après l’arrêt, et sa part dans les existantes s’amincit aussi — ceux qui continuent à contribuer font grossir le dénominateur. Son revenu baisse donc, mais il se stabilise sur un plancher plutôt qu’à zéro : ce que vous avez déjà donné reste pour de bon au numérateur.",
+    "employee": {
+      "name": "Salarié",
+      "d": "Le salaire bouge à peine en une décennie — un peu d’ancienneté, un peu de rattrapage. Ce qui lui arrive vraiment, c’est le jour où l’emploi s’arrête : trois mois d’allocations chômage, puis zéro."
+    },
+    "freelancer": {
+      "name": "Freelance",
+      "d": "Une montée progressive : réputation, clientèle, clients fidèles. Et aucun filet de sécurité — le jour où vous arrêtez de travailler, le revenu s’arrête avec vous."
+    },
+    "partner": {
+      "name": "Associé dans une rikma",
+      "d": "Le départ le plus lent des trois — une première rikma ne rapporte presque jamais dès le premier mois. Mais vous pouvez être associé dans plusieurs à la fois, et elles s’additionnent. Et quand vous arrêtez, ce que vous avez déjà construit continue de rapporter."
+    },
+    "decade": "Sur toute la décennie : un freelance gagne {{freelancer}}× ce qu’a gagné le salarié, et un associé {{partner}}×."
+  },
+  "why": {
+    "eyebrow": "Pourquoi nous construisons cela",
+    "title": "Exactement les mêmes mots. Parfois une demande, parfois une exigence.",
+    "desc": "Toute la différence, c’est ce qui se passe quand la réponse est non - et tout ce qui est construit ici découle de cette seule phrase. Une page explique pourquoi, avec des chiffres et des sources.",
+    "cta": "Lire pourquoi",
+    "inline": "Et pourquoi en est-il ainsi au départ ?"
+  },
+  "shop": {
+    "eyebrow": "Une boutique en ligne propulsée par une rikma",
+    "title": "Lancez une vitrine en un clic à partir d’un modèle prêt à l’emploi — avec un backend par consensus des associés, des automatisations de tâches et de stock, et MCP",
+    "desc": "Variantes, galerie, paiement en ligne ou paiement convenu, tâches automatisées de préparation et d’expédition, consommation du stock des ressources, et partage automatique des bénéfices.",
+    "stripTitle": "Ouvrez votre propre boutique en ligne propulsée par une rikma — modèle de départ en 1 clic ou connexion d’un site existant",
+    "stripDesc": "Un backend géré par le consensus des associés : variantes et stock, paiement en ligne ou convenu, automatisations de tâches et de ressources, outils MCP pour agents, et partage automatique des bénéfices.",
+    "cta": "Comment créer une boutique avec 1💗1"
+  },
+  "yours": {
+    "eyebrow": "◈ Responsabilité personnelle ◈",
+    "quote": "Si vous voyez une tâche, elle est à vous.",
+    "lead": "Dans une rikma, il n’y a pas de patron à qui se plaindre ni de « eux » à blâmer. Celui qui voit quelque chose à réparer ouvre une mission pour cela - pour lui-même ou pour quelqu’un qui peut mieux le faire - et les heures qu’il y consacre entrent dans sa part. Pas protester, pas blâmer : réparer et construire ensemble.",
+    "cta": "Lire l’essai"
+  },
+  "noboss": {
+    "lead": "Toujours salarié, ou indépendant seul ? Il y a toute une page sur la troisième voie : ce qui ne fonctionne pas aujourd’hui, et ce qui est différent dans une rikma.",
+    "cta": "Travailler avec des associés plutôt que pour un patron"
+  },
+  "crumb": {
+    "home": "Accueil"
+  },
+  "flexible": {
+    "eyebrow": "◈ Et si le cadre classique ne vous convient pas ◈",
+    "title": "Licencié, de retour après une pause, ou votre corps impose-t-il le rythme ?",
+    "lead": "Vous pouvez publier ce que vous êtes en mesure de donner et à quelles conditions, et vous associer à d’autres — au lieu de vous faire entrer dans la case de quelqu’un d’autre.",
+    "cta": "Un travail flexible à vos conditions"
+  },
+  "summary": {
+    "title": "1💗1 en cinq phrases",
+    "s1": "Les associés partagent le bénéfice selon ce que chacun a réellement donné - temps, argent, matériel et savoir-faire - pas à 50/50.",
+    "s2": "Chaque décision se conclut par consentement : approuver, en discuter, ou proposer une autre version - et le silence dans le délai convenu vaut oui.",
+    "s3": "Toute l’activité se gère en un seul endroit : missions, minuteurs, créneaux, ventes et un assistant IA.",
+    "s4": "Vous pouvez rejoindre des rikmas existantes et transformer vos heures de travail en propriété.",
+    "s5": "Les clients demandent ce qu’ils veulent, et un groupe de prestataires se forme autour de la demande.",
+    "more": "En savoir plus"
+  },
+  "splitDemo": {
+    "show": "Montrez-moi comment ça marche",
+    "hide": "Masquer la démo"
+  },
+  "bottomCta": {
+    "register": "S’inscrire",
+    "demo": "Réserver une démo",
+    "login": "Se connecter"
+  },
+  "pricing": {
+    "eyebrow": "Tarifs",
+    "nav": "Tarifs",
+    "title": "Combien ça coûte ? Ce qui vous semble juste.",
+    "free": "Aucun paiement requis",
+    "costs": "Faire tourner 1💗1 nous coûte assez cher - serveurs, développement, maintenance et beaucoup de travail discret en coulisses.",
+    "why": "Mais nous savons combien il est difficile de construire une entreprise, et combien de temps il faut avant que le premier argent arrive. Nous ne voulons pas être ceux qui vous alourdissent - nous voulons être ceux qui vous facilitent la tâche. Alors pour l’instant, nous ne facturons rien, et il n’y a aucune obligation de payer.",
+    "invite": "Ce que nous faisons : vous inviter à donner ce que vous sentez pouvoir donner et ce que vous estimez que nous méritons. Et si en ce moment vous ne pouvez pas - c’est tout à fait normal aussi.",
+    "rikma": "Découvrir la rikma de 1💗1",
+    "give": "Donner ce que vous pouvez"
+  },
+  "formula": {
+    "eyebrow": "◈ Comment ça marche, en moins d’une minute ◈",
+    "title": "Pas un salaire. Une part.",
+    "sub": "Tout ce qui est apporté à une rikma est compté de la même façon : une quantité multipliée par une valeur convenue.",
+    "s0": "Dans un emploi classique, vous donnez des heures et recevez un salaire. L’entreprise reste celle de quelqu’un d’autre.",
+    "s1": "Dans une rikma, tout ce que vous apportez compte : matériel, loyer, factures et heures de travail. Tout dans la même monnaie.",
+    "s2": "Aucun nombre n’est fixé par une seule personne. Vous proposez, l’autre partie renvoie une offre plus précise, jusqu’à ce que tout le monde signe la même version.",
+    "s3": "Tout ce qui est entré, ensemble, c’est la valeur de la rikma. Votre partie de celle-ci est votre part de la rikma.",
+    "s4": "Le client accepte aussi le prix. Et chaque vente est partagée selon les parts.",
+    "kindOnce": "Apporté une fois : la valeur convenue",
+    "kindMonthly": "Chaque mois à nouveau : mois × coût mensuel",
+    "kindHours": "Travail : heures × valeur horaire convenue",
+    "pure": "quantité × valeur convenue + autre quantité × valeur convenue + … = la valeur de la rikma",
+    "exLabel": "Exemple",
+    "ex": {
+      "bakery": "Boulangerie",
+      "studio": "Studio logiciel",
+      "clinic": "Cabinet",
+      "formula": "Juste la formule"
+    },
+    "play": "Lecture",
+    "pause": "Pause",
+    "replay": "Depuis le début",
+    "step": "Étape {{step}} sur {{total}}",
+    "cta": "Essayez avec vos propres chiffres",
+    "alt": "Animation : trois associés apportent du matériel, un loyer, des factures et des heures de travail. Chaque contribution se transforme en cubes dans une seule pile, la pile est la valeur de la rikma, et chaque vente est partagée selon la part de chaque associé."
+  }
+}

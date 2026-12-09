@@ -21,7 +21,7 @@ function pickLang(raw: unknown, cookieLang: string | undefined): Lang {
   if (VALID_LANGS.has(candidate)) return candidate;
   // Written for he/en/ar only. A Russian, Spanish or Chinese reader is better
   // served by English than by Hebrew.
-  return ['ru', 'es', 'zh'].includes(candidate) ? 'en' : 'he';
+  return ['ru', 'es', 'fr', 'zh'].includes(candidate) ? 'en' : 'he';
 }
 
 const LANG_NAMES: Record<Lang, string> = {

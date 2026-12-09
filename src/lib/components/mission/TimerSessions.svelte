@@ -78,9 +78,11 @@
           ? 'ru-RU'
           : $lang === 'es'
             ? 'es-ES'
-            : $lang === 'zh'
-              ? 'zh-CN'
-              : 'en-GB'
+            : $lang === 'fr'
+              ? 'fr-FR'
+              : $lang === 'zh'
+                ? 'zh-CN'
+                : 'en-GB'
   );
 
   /** @type {Intl.DateTimeFormatOptions} */

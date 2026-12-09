@@ -1,0 +1,23 @@
+{
+  "title": "Importer des photos",
+  "intro": "Choisissez ou déposez jusqu’à {{count; 1:{{count}} photo; default:{{count}} photos;}} pour le produit. Elles sont enregistrées dans la médiathèque de la rikma, et votre assistant les associe au produit.",
+  "pick": "Choisir des photos",
+  "full": "Ce lien a déjà toutes les photos qu’il accepte",
+  "formats": "JPG, PNG ou WebP. Les grandes photos sont réduites avant l’envoi.",
+  "count": "{{count}} sur {{max}} importées",
+  "done": "Photos enregistrées. Retournez dans la conversation et dites à votre assistant que vous avez terminé.",
+  "until": "Ce lien fonctionne jusqu’à {{time}}",
+  "expired": "Ce lien a expiré. Demandez-en un nouveau à votre assistant.",
+  "invalid": "Ce lien n’est pas valide. Demandez-en un nouveau à votre assistant.",
+  "error": {
+    "type": "JPG, PNG ou WebP uniquement",
+    "size": "Fichier trop volumineux",
+    "empty": "Le fichier est vide",
+    "mismatch": "Le fichier n’est pas du type d’image qu’il prétend être",
+    "limit": "La limite de photos est atteinte",
+    "expired": "Le lien a expiré",
+    "notMember": "Ce lien ne fonctionne plus pour cette rikma",
+    "invalid": "Le lien n’est pas valide",
+    "store": "L’enregistrement a échoué, réessayez"
+  }
+}

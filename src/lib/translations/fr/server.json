@@ -1,0 +1,74 @@
+{
+  "error": {
+    "priceRequired": "Le prix doit être supérieur à zéro",
+    "nameRejected": "Le nom n’a pas passé le contrôle du contenu ({{reasons}})",
+    "rikmaMembersOnly": "Seul un membre de la rikma peut y créer un produit",
+    "rikmaNameRequired": "La rikma a besoin d’un nom",
+    "rikmaCreateFailed": "Impossible de créer la rikma",
+    "homeRikmaCreateFailed": "Impossible de créer la rikma personnelle",
+    "productCreateFailed": "Impossible de créer le produit",
+    "offerCreateFailed": "Impossible de créer l’offre de mission",
+    "offerUpdateFailed": "Impossible de mettre à jour l’offre de mission",
+    "resourcePriceRequired": "Un prix est nécessaire pour publier une ressource comme produit",
+    "resourceProductCreateFailed": "Impossible de créer le produit à partir de la ressource",
+    "wishConsentClosed": "Ce consentement est déjà clos - la rikma et l’accord ont été créés. Vous les trouverez dans Accords.",
+    "wishNoProduct": "Il n’y a pas encore de produit assemblé - invitez des prestataires et construisez d’abord le plan",
+    "wishNoParts": "Le plan n’a aucune partie à construire - ajoutez d’abord des missions ou des ressources",
+    "wishUnassignedParts": "{{count; 1:{{count}} partie n’a; default:{{count}} parties n’ont;}} encore aucun prestataire approuvé - le consentement ne peut pas encore être clos",
+    "wishNoProviders": "Aucun prestataire approuvé n’a été trouvé pour le plan",
+    "wishWeaveCreateFailed": "Impossible de créer la rikma des partenaires",
+    "wishProductLinkFailed": "Impossible de lier le produit à la rikma",
+    "wishSheirutpendCreateFailed": "Impossible d’ouvrir le consentement (Sheirutpend)",
+    "wishDealCreateFailed": "La rikma a été créée mais l’accord n’a pas pu être ouvert - vous pouvez réessayer depuis Accords",
+    "nameRequired": "Un nom est requis"
+  },
+  "moderation": {
+    "empty": "vide",
+    "too_long": "trop long",
+    "link": "lien",
+    "contact": "coordonnées",
+    "spam": "caractères répétés",
+    "blocked_word": "mot bloqué",
+    "other": "autre"
+  },
+  "wish": {
+    "untitled": "Souhait",
+    "partnersRikma": "{{name}} - rikma des partenaires",
+    "rikmaDescription": "Une rikma de partenaires créée à partir du souhait « {{name}} ».",
+    "chatSeed": "Le cercle est bouclé — une rikma de partenaires a été créée et l’accord est en route. 💗"
+  },
+  "meeting": {
+    "alreadyLiveTitle": "La réunion est en cours",
+    "alreadyLiveMessage": "La réunion a déjà commencé - rejoignez-la maintenant !",
+    "startedTitle": "La réunion a commencé !",
+    "startedMessage": "Tous les participants sont prêts - la réunion est en cours !",
+    "readyTitle": "Prêt !",
+    "waitingFor": "En attente de {{count}} participant(s) de plus...",
+    "waitingTitle": "En attente des participants...",
+    "waitingApproval": "En attente de l’approbation de {{count}} participant(s)",
+    "meetingReadyTitle": "La réunion est prête !",
+    "allOnline": "Tout le monde est en ligne pour la réunion : {{name}}",
+    "notParticipant": "Vous ne participez pas à cette réunion",
+    "endBeforeLeaving": "Cette réunion est en cours. Terminez-la avant de la retirer de votre liste"
+  },
+  "donation": {
+    "supporter": "Un soutien",
+    "forMission": "Pour la mission : {{name}}",
+    "stipend": "pour financer son allocation de subsistance ({{rate}}/heure)",
+    "stipendWithBudget": "pour financer son allocation de subsistance ({{rate}}/heure, jusqu’à {{budget}})",
+    "contact": "Contact : {{contact}}"
+  },
+  "assistant": {
+    "leftoverTitle": "Plus d’éléments de l’import"
+  },
+  "cv": {
+    "badRequest": "Requête invalide",
+    "minChars": "Veuillez écrire au moins {{count; 1:{{count}} caractère; default:{{count}} caractères;}} sur vous",
+    "noFile": "Aucun fichier n’a été reçu",
+    "tooLarge": "Le fichier est trop volumineux - 5 Mo maximum",
+    "badFormat": "Format non pris en charge. Veuillez importer un fichier PDF, Word (.docx) ou texte",
+    "overloaded": "Les services d’IA sont occupés en ce moment. Veuillez réessayer dans une trentaine de secondes.",
+    "failed": "Erreur lors de l’analyse du fichier",
+    "unexpected": "Erreur inattendue, veuillez réessayer"
+  }
+}

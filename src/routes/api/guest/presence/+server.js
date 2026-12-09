@@ -124,6 +124,7 @@ export async function POST({ request, fetch }) {
 							ar: 'انضم ضيف إلى اجتماعك',
 							ru: 'Гость присоединился к встрече',
 							es: 'Un invitado entró a tu reunión',
+							fr: 'Un invité a rejoint votre réunion',
 							zh: '有访客加入了你的会议'
 						},
 						body: {
@@ -132,6 +133,7 @@ export async function POST({ request, fetch }) {
 							ar: `${guest.name} انضم إلى "${name}" كضيف`,
 							ru: `${guest.name} присоединился к «${name}» как гость`,
 							es: `${guest.name} entró a "${name}" como invitado`,
+							fr: `${guest.name} a rejoint « ${name} » en tant qu’invité`,
 							zh: `${guest.name} 以访客身份加入了“${name}”`
 						}
 					},

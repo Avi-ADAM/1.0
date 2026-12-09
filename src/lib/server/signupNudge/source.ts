@@ -10,7 +10,7 @@
 export const SIGNATURE_SOURCES = ['main', 'agreement_from_main', 'agreement_direct', 'sister'] as const;
 export type SignatureSource = (typeof SIGNATURE_SOURCES)[number];
 
-const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 
 export function normalizeSource(value: unknown): SignatureSource | null {
   return (SIGNATURE_SOURCES as readonly unknown[]).includes(value) ? (value as SignatureSource) : null;

@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "title": "1💗1 · Comment tout s’articule : d’une demande à une rikma, au revenu et au partage",
+    "description": "Une carte animée de 1💗1 : client et demande, fondateur et rêve, rikma, les missions et ressources dont un produit est fait, le revenu, et un partage selon la part de chaque associé dans la rikma. Voyez comment tout s’articule et où vous entrez."
+  },
+  "hero": {
+    "eyebrow": "◈ La carte d’une rikma ◈",
+    "h1": "Comment tout s’articule",
+    "sub": "Une demande ou un rêve, une rikma d’associés, du travail et des ressources, un produit, un revenu et le partage. Voici le cercle vu de l’intérieur, et en bas de la page : où vous y entrez."
+  },
+  "graph": {
+    "aria": "Une carte de ce dont 1💗1 est fait et de la façon dont tout s’articule",
+    "consent": "Tout par consentement"
+  },
+  "entry": "Entrée",
+  "partners": {
+    "a": "Associé A",
+    "aShort": "A",
+    "b": "Associé B",
+    "bShort": "B",
+    "share": "Part de la rikma"
+  },
+  "story": {
+    "choose": "Par où commencer",
+    "request": "Partir d’une demande",
+    "dream": "Partir d’un rêve"
+  },
+  "nodes": {
+    "customer": {
+      "label": "Cliente",
+      "desc": "Quelqu’un qui a besoin de quelque chose qui n’existe pas encore. Elle ne choisit pas sur un rayon : elle demande, et elle cosigne l’accord qu’elle paie."
+    },
+    "wish": {
+      "label": "Demande",
+      "desc": "Ce que la cliente a écrit dans la conciergerie, avec ses propres mots. La conciergerie la découpe en missions et ressources."
+    },
+    "founder": {
+      "label": "Fondateur",
+      "desc": "Quelqu’un qui se réveille avec une idée et veut des associés pour la construire, sans capital de départ et sans embaucher de salariés."
+    },
+    "dream": {
+      "label": "Rêve",
+      "desc": "L’idée du fondateur. Elle s’ouvre comme une rikma, avec la liste de ce qui manque pour la réaliser."
+    },
+    "rikma": {
+      "label": "Rikma",
+      "desc": "Le partenariat lui-même. Pas de patron ni de salariés, seulement des associés qui décident ensemble."
+    },
+    "partners": {
+      "label": "Associé A, associé B",
+      "desc": "L’associé A a pris une mission et l’associé B a apporté une ressource. Aucun n’est le patron ni le salarié de l’autre : tous deux sont associés dans la rikma, et chacun reçoit une partie du revenu selon sa part de la rikma."
+    },
+    "mission": {
+      "label": "Mission",
+      "desc": "Un travail qu’un associé prend en charge. Les heures sont enregistrées avec un minuteur et approuvées par la rikma. C’est par là qu’entre quelqu’un qui rejoint une rikma existante."
+    },
+    "resource": {
+      "label": "Ressource",
+      "desc": "Quelque chose qu’un associé apporte : équipement, argent, un service ou un espace."
+    },
+    "product": {
+      "label": "Produit",
+      "desc": "Ce que la rikma donne à ses clients : un produit, un service ou une expérience. Il est construit à partir des missions et ressources des associés, comme une recette, si bien qu’on sait qui a construit chaque partie."
+    },
+    "sale": {
+      "label": "Revenu",
+      "desc": "De l’argent qui arrive d’un client. Il ne compte qu’une fois que la personne qui détient l’argent confirme l’avoir reçu."
+    },
+    "split": {
+      "label": "Partage",
+      "desc": "L’argent qui arrive est réparti entre les associés selon la part de chacun dans la rikma, pas moitié-moitié. Le partage se conclut lui aussi par consentement."
+    },
+    "partnerA": {
+      "label": "Associé A",
+      "desc": "A pris la mission. Les heures approuvées par la rikma sont enregistrées comme sa valeur dans la rikma, et son pourcentage dans chaque partage découle de cette valeur."
+    },
+    "partnerB": {
+      "label": "Associé B",
+      "desc": "A apporté la ressource. Ce que vaut la ressource est enregistré comme sa valeur dans la rikma, et son pourcentage dans chaque partage découle de cette valeur."
+    },
+    "share": {
+      "label": "Part de la rikma",
+      "desc": "Tout ce qu’un associé donne — heures de travail approuvées, argent, équipement ou savoir — est enregistré comme sa valeur dans la rikma. Cette valeur rapportée à celle de tous est son pourcentage, et chaque revenu est partagé selon lui."
+    },
+    "consent": {
+      "label": "Consentement",
+      "desc": "Le cadre autour de tout. Vous approuvez, vous en discutez ou vous répondez par une version plus précise, et il n’y a pas de « non » catégorique. Le silence jusqu’à l’expiration du délai de la rikma vaut oui à la dernière version sur la table."
+    }
+  },
+  "steps": {
+    "request1": "Une cliente dit, avec ses propres mots, ce dont elle a besoin.",
+    "request2": "La conciergerie découpe la demande en parties, et une rikma de personnes capables de les fournir se forme autour d’elle.",
+    "dream1": "Un fondateur se réveille avec un rêve.",
+    "dream2": "Il ouvre une rikma et écrit ce qui manque pour le réaliser.",
+    "s3": "Chaque partie est une mission (du travail) ou une ressource (équipement, argent, un service, un espace). L’associé A prend la mission, l’associé B apporte la ressource, et tous deux deviennent associés dans la rikma.",
+    "s4": "Le produit est construit à partir de la mission et de la ressource : il est fait exactement du travail de l’associé A et de la ressource de l’associé B. Ce que chacun a donné est enregistré comme sa valeur dans la rikma.",
+    "s5": "Une cliente achète le produit, cosigne l’accord et paie. L’argent entre dans la rikma : c’est le revenu.",
+    "s6": "Le revenu va au partage, et de là il arrive chez l’associé A et l’associé B, chacun selon sa part de la rikma, pas moitié-moitié.",
+    "s7": "Chaque étape du chemin se conclut par consentement, y compris celui de la cliente. Ensuite, la rikma passe à la demande suivante."
+  },
+  "controls": {
+    "play": "Lire",
+    "pause": "Pause",
+    "prev": "Retour",
+    "next": "Suivant",
+    "step": "Étape {{current}} sur {{total}}",
+    "hint": "Touchez une case pour en savoir plus."
+  },
+  "glossary": {
+    "title": "Chaque case, en mots",
+    "sub": "La même carte, sous forme de liste."
+  },
+  "doors": {
+    "title": "Où entrez-vous ?",
+    "sub": "Quatre façons d’entrer dans le même cercle.",
+    "customer": {
+      "title": "J’ai une demande",
+      "desc": "Dites ce dont vous avez besoin, et le groupe qui le réalise se forme autour de votre demande.",
+      "cta": "Vers la conciergerie"
+    },
+    "founder": {
+      "title": "J’ai un rêve",
+      "desc": "Ouvrez une rikma, écrivez ce qui manque, et trouvez des associés qui reçoivent une part de ce qu’ils construisent.",
+      "cta": "Pour les fondateurs"
+    },
+    "partner": {
+      "title": "Je veux rejoindre",
+      "desc": "Prenez une mission ou apportez une ressource dans une rikma existante, et vos heures deviennent de la propriété.",
+      "cta": "Missions et ressources ouvertes"
+    },
+    "supplier": {
+      "title": "J’ai quelque chose à donner",
+      "desc": "Entreprises et prestataires reçoivent des demandes qui correspondent exactement à ce qu’ils proposent.",
+      "cta": "Rejoindre comme fournisseur"
+    }
+  },
+  "cta": {
+    "title": "Prêt à entrer dans le cercle ?",
+    "sub": "Ouvrir une rikma et inviter des associés est gratuit.",
+    "button": "Commencer maintenant"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "searching": "Recherche...",
+  "selectAndAdd": "Choisir",
+  "dismiss": "Ignorer",
+  "addAnyway": "Ajouter quand même",
+  "tryAgain": "Réessayer",
+  "errorMsg": "Oups, un problème est survenu. Veuillez réessayer",
+  "repo": {
+    "label": "Le code de la rikma",
+    "title": "Ouvrir le dépôt de code de la rikma dans un nouvel onglet"
+  },
+  "license": {
+    "mit": "Licence MIT",
+    "apache": "Licence Apache 2.0",
+    "rikma": "Licence rikma",
+    "rikmaDelayed": "Licence rikma · s’ouvre après {{years; 1:{{years}} an; default:{{years}} ans;}}",
+    "rikmaShared": "Rikma partagée",
+    "rikmaSharedDelayed": "Rikma partagée · s’ouvre après {{years; 1:{{years}} an; default:{{years}} ans;}}",
+    "sharedHint": "Le code est ouvert à la lecture, et vous êtes invité à créer avec nous : prenez une mission ou apportez une ressource",
+    "sharedJoin": "Comment nous rejoindre",
+    "openHint": "Open source — libre pour tout usage.",
+    "rikmaHint": "Le code est visible, et quiconque y contribue est associé. Un usage commercial nécessite le consentement de la rikma.",
+    "since": "depuis le {{date}}"
+  },
+  "share": {
+    "label": "Partager",
+    "defaultTitle": "Venez voir ça sur 1💗1",
+    "defaultDesc": "1💗1 — un réseau de rikmas qui travaillent ensemble",
+    "project": "Une rikma sur 1💗1 — venez voir ce qu’elle fait et participez",
+    "support": "Vous pouvez soutenir cette rikma sur 1💗1",
+    "user": "Un associé sur 1💗1",
+    "mission": "Une mission ouverte sur 1💗1 — prenez-la et devenez associé",
+    "resource": "Une ressource recherchée sur 1💗1 — proposez la vôtre et devenez associé",
+    "product": "Un produit sur 1💗1",
+    "wish": "Un souhait sur 1💗1 — quelqu’un cherche de l’aide",
+    "maagad": "Un groupe de demande sur 1💗1 — venez le rejoindre",
+    "map": "La carte de l’offre et de la demande sur 1💗1",
+    "projects": "Découvrez des rikmas sur 1💗1",
+    "products": "Des produits sur 1💗1",
+    "missions": "Des missions ouvertes sur 1💗1",
+    "resources": "Des ressources recherchées sur 1💗1",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "copy": "Copier le message",
+    "copied": "Copié ✓",
+    "more": "Plus…",
+    "dismiss": "Ignorer"
+  },
+  "richText": {
+    "paragraph": "<p>Paragraphe</p>",
+    "linkPrompt": "Saisir l’URL",
+    "boldLetter": "G",
+    "h1": "<h1>Titre</h1>",
+    "h3": "<h3>Sous-titre</h3>",
+    "list": "Liste",
+    "numberedList": "1. Liste",
+    "quote": "Citation",
+    "line": "Séparateur"
+  },
+  "dateInput": {
+    "select": "Choisir une date"
+  },
+  "numberInput": {
+    "maxQuantityReached": "Quantité maximale disponible atteinte",
+    "minQuantityReached": "Quantité minimale atteinte",
+    "cannotExceedAvailable": "Impossible de dépasser la quantité disponible : {{max}}",
+    "cannotGoBelowZero": "Impossible de descendre sous zéro"
+  },
+  "locationView": {
+    "online": "En ligne",
+    "onsite": "Sur place",
+    "hybrid": "Hybride",
+    "empty": "Aucun lieu défini",
+    "range": "Rayon",
+    "km": "km",
+    "showMap": "Afficher la carte",
+    "hideMap": "Masquer la carte",
+    "loadingMap": "Chargement de la carte…"
+  },
+  "input": {
+    "addImage": "ajouter une image",
+    "uploadingImage": "importation de l’image"
+  },
+  "consent": {
+    "badge": {
+      "signed": "Vérifié",
+      "pending": "En attente",
+      "unsigned": "Non signé",
+      "unverified": "Échec de la vérification"
+    },
+    "status": {
+      "idle": {
+        "label": "Initialisation",
+        "help": "L’identité cryptographique n’a pas encore été créée"
+      },
+      "creating": {
+        "label": "Création de la clé…",
+        "help": "Génération d’une clé Ed25519 non exportable"
+      },
+      "registering": {
+        "label": "Enregistrement…",
+        "help": "Publication de la clé publique sur le serveur miroir"
+      },
+      "ready": {
+        "label": "Signature prête",
+        "help": "Chaque action importante que vous ferez sera signée cryptographiquement"
+      },
+      "local-only": {
+        "label": "Local uniquement",
+        "help": "La clé existe localement ; le serveur ne l’a pas encore confirmée"
+      },
+      "unsupported": {
+        "label": "Non pris en charge",
+        "help": "Ce navigateur ne prend pas en charge WebCrypto / IndexedDB"
+      },
+      "error": {
+        "label": "Erreur",
+        "help": "La configuration de l’identité a échoué - voir la page d’identité pour les détails"
+      }
+    }
+  },
+  "appearance": {
+    "title": "Apparence",
+    "settings": "Réglages",
+    "language": "Langue",
+    "look": "Style",
+    "brightness": "Luminosité",
+    "themePersonal": "Personnel",
+    "themePersonalDesc": "Or et rose, coins arrondis",
+    "themeBusiness": "Professionnel",
+    "themeBusinessDesc": "Contraste élevé, moins de couleurs",
+    "mode_light": "Jour",
+    "mode_dark": "Nuit",
+    "mode_system": "Appareil",
+    "followingSystem": "Suit votre appareil - actuellement {{mode}}"
+  },
+  "a11y": {
+    "title": "Accessibilité",
+    "skip": "Aller au contenu principal",
+    "textSize": "Taille du texte",
+    "contrast": "Contraste élevé",
+    "links": "Mettre en évidence les liens",
+    "font": "Police lisible",
+    "motionOn": "Animations : activées",
+    "motionPaused": "Animations : en pause",
+    "motionHidden": "Animations : masquées",
+    "reset": "Réinitialiser les réglages"
+  },
+  "offline": {
+    "title": "Pas de connexion internet",
+    "body": "Ce que vous voyez n’est peut-être plus à jour. Nous l’actualiserons de nous-mêmes dès que vous serez de nouveau en ligne.",
+    "back": "De nouveau en ligne — actualisation de ce qui a changé entre-temps",
+    "cachedTitle": "Le serveur ne répond pas pour le moment.",
+    "cachedBody": "Vous voyez ce que cet appareil a enregistré le {{when}}. Nous actualiserons de nous-mêmes dès son retour.",
+    "snapshot": {
+      "title": "Le serveur ne répond pas — voici la rikma telle qu’enregistrée en dernier",
+      "when": "Signé par 1lev1 le {{when}}. Ce qui a changé depuis n’est pas affiché.",
+      "fromPeer": "Reçu à l’instant de l’appareil d’un autre membre ; la signature est valide.",
+      "asking": "Nous demandons aux autres membres de la rikma s’ils ont une image plus récente…",
+      "readOnly": "Lecture seule — les actions reviendront avec le serveur.",
+      "retry": "Réessayer",
+      "members": "Membres",
+      "openMissions": "Missions ouvertes",
+      "running": "Missions en cours",
+      "openResources": "Ressources ouvertes",
+      "pending": "En attente d’un vote",
+      "products": "Produits",
+      "splits": "Partages ouverts",
+      "hours": "{{count}} heures"
+    }
+  }
+}

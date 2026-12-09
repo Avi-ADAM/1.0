@@ -1,0 +1,21 @@
+{
+  "misfini": "approbation de l’achèvement réussi d’une mission",
+  "pic": "vote sur le changement du logo de la rikma",
+  "sheirutpends": "vote sur la création d’un nouveau service de la rikma",
+  "askwants": "Une demande pour recevoir le service de la rikma",
+  "haluka": "proposition de partage de l’argent",
+  "name": "vote sur le changement du nom de la rikma",
+  "prides": "vote sur le changement de la description interne",
+  "pubdes": "vote sur le changement de la description publique",
+  "newFlink": "vote sur le changement du lien Facebook",
+  "newWlink": "vote sur le changement du lien du site web",
+  "timtoM": "vote sur le changement du délai de réponse",
+  "codeLicense": "vote sur le changement de la licence du code de la rikma",
+  "vallueadd": "vote sur l’ajout d’une valeur à la rikma",
+  "vallueles": "vote sur le retrait d’une valeur de la rikma",
+  "saleClaim": "confirmation de qui détient l’argent d’une vente",
+  "archiveObject": "proposition de retirer un élément de la rikma",
+  "editObject": "proposition de changer les conditions",
+  "stipendProgram": "proposition d’un programme d’allocation de subsistance",
+  "stipendPledge": "proposition d’une allocation de subsistance"
+}

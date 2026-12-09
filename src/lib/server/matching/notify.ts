@@ -151,6 +151,7 @@ export async function sendPartnerInvitationEmail(
           ar: 'عرض النسيج والانضمام',
           ru: 'Посмотреть рикму и присоединиться',
           es: 'Ver la rikma y unirme',
+          fr: 'Voir la rikma et la rejoindre',
           zh: '查看这个里克玛并加入'
         }
       },
@@ -164,6 +165,7 @@ export async function sendPartnerInvitationEmail(
               ar: 'افتح دعواتي',
               ru: 'Открыть мои приглашения',
               es: 'Abrir mis invitaciones',
+              fr: 'Ouvrir mes invitations',
               zh: '打开我的邀请'
             }
           }]

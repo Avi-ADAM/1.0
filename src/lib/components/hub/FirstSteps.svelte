@@ -120,6 +120,33 @@
         }
       ]
     },
+    fr: {
+      hello: 'Bienvenue',
+      sub: 'Vous y êtes 🎉 Rien ici pour l’instant - voici comment commencer en trois étapes :',
+      steps: [
+        {
+          icon: '🚀',
+          title: 'Créez votre profil ou lancez un partenariat',
+          desc: 'Environ 4 minutes - importez un CV ou un site web et l’IA le remplit pour vous',
+          href: '/onboard',
+          cta: 'Commencer'
+        },
+        {
+          icon: '🤖',
+          title: 'Faites connaissance avec Lev - l’assistant intelligent',
+          desc: 'Il vous guide, ouvre des missions et répond à toute question sur le système',
+          href: '/chat',
+          cta: 'Parler à Lev'
+        },
+        {
+          icon: '✨',
+          title: 'Dites-nous ce que vous voulez créer',
+          desc: 'La conciergerie décompose votre demande et vous met en relation avec des partenaires qui correspondent',
+          href: '/concierge',
+          cta: 'Faire une demande'
+        }
+      ]
+    },
     zh: {
       hello: '欢迎',
       sub: '您已加入 🎉 这里还什么都没有——三步即可开始：',

@@ -20,7 +20,7 @@ import { cleanMeta, exhibitSourceText } from './meta';
 /** How long the QR keeps working — the fair, and the weeks after it. */
 export const EXHIBIT_DRAFT_DAYS = 30;
 const DAY = 86_400_000;
-const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 
 export type ExhibitDraft =
   | { ok: true; sessionId: string; shareKey: string; token: string; expiresAt: string }

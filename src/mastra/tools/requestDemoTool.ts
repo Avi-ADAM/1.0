@@ -69,7 +69,9 @@ Never invent contact details. If the user hasn't given a name or any way to reac
           ? 'لم أتمكن من إرسال طلب العرض التوضيحي. نحاول مرة أخرى بعد قليل؟'
           : lang === 'ru'
             ? 'Не удалось отправить заявку на демо. Попробуем ещё раз через минуту?'
-            : lang === 'zh'
+            : lang === 'fr'
+              ? 'Je n’ai pas pu envoyer la demande de démo. On réessaie dans un instant ?'
+              : lang === 'zh'
               ? '演示申请没能发送出去。稍后再试一次好吗？'
               : "I couldn't send the demo request. Shall we try again in a moment?";
 
@@ -105,7 +107,9 @@ Never invent contact details. If the user hasn't given a name or any way to reac
             ? 'استلمنا تفاصيلكم، شكرًا. سنعود إليكم لتنسيق عرض توضيحي شخصي مدته نحو 20 دقيقة.'
             : lang === 'ru'
               ? 'Мы получили ваши контакты, спасибо. Мы свяжемся с вами, чтобы назначить личное демо примерно на 20 минут.'
-              : lang === 'zh'
+              : lang === 'fr'
+                ? 'Nous avons bien reçu vos coordonnées, merci. Nous reviendrons vers vous pour organiser une démo personnelle d’environ 20 minutes.'
+                : lang === 'zh'
                 ? '已收到您的信息，谢谢。我们会联系您，安排一次约 20 分钟的个人演示。'
                 : "Got your details, thank you. We'll get back to you to arrange a personal demo of about 20 minutes.";
 
@@ -116,7 +120,9 @@ Never invent contact details. If the user hasn't given a name or any way to reac
             ? ` غرفة اللقاء جاهزة - يمكنكم الدخول في الوقت المناسب بدون تسجيل: ${link}`
             : lang === 'ru'
               ? ` Ваша комната встречи уже готова - заходите, когда удобно, без регистрации: ${link}`
-              : lang === 'zh'
+              : lang === 'fr'
+                ? ` Votre salle de réunion est déjà ouverte - entrez quand cela vous convient, sans inscription : ${link}`
+                : lang === 'zh'
                 ? ` 您的会议室已经开好 - 随时方便都可以进入，无需注册：${link}`
                 : ` Your meeting room is already open - walk in whenever it suits you, no sign-up: ${link}`
         : '';

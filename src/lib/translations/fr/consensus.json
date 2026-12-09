@@ -1,0 +1,88 @@
+{
+  "nav": { "brand": "1💗1", "philosophy": "Accord mondial", "practical": "Nouveau souhait", "register": "S’inscrire" },
+  "hero": {
+    "kicker": "Le moteur de l’accord",
+    "title": "Chez nous, il n’y a pas de « non »",
+    "subtitle": "Chaque étape d’un partenariat suit l’un de trois chemins : approuver, continuer à discuter, ou proposer une autre version. Aucune porte ne se ferme jamais.",
+    "action1": { "label": "Approuver", "desc": "Accepter la version telle quelle" },
+    "action2": { "label": "Discuter", "desc": "Continuer à parler avant de décider" },
+    "action3": { "label": "Contre-proposer", "desc": "Proposer une nouvelle version de la même demande" }
+  },
+  "decisionTime": {
+    "kicker": "Le rythme de la rikma",
+    "title": "Le silence qui devient accord",
+    "body": "Chaque proposition porte sa propre fenêtre de décision - le délai de décision de la rikma (entre 48 heures et une semaine, selon les réglages de votre rikma). Si personne ne répond avant la fermeture de la fenêtre, la proposition est approuvée. Non pas parce que quelqu’un a dit oui à voix haute, mais parce que personne ne s’y est opposé. C’est le rythme de la rikma : du temps pour réfléchir, puis on avance.",
+    "ringResult": "Accord !"
+  },
+  "essence": {
+    "kicker": "Ce que c’est vraiment",
+    "title": "Un lieu pour construire ensemble un gagne-pain - par accord",
+    "body": "1💗1 n’est pas qu’une belle idée. C’est une plateforme où des gens font vivre de vrais partenariats (des rikmas) : un projet commun, ses missions, ses revenus et le partage de ses bénéfices - le tout par accord mutuel, sans patron et sans majorité qui écrase. Le moteur de l’accord que vous voyez ici, c’est la façon dont chaque décision est prise dans un tel partenariat : argent, rôles, tâches - chaque partie propose, et on n’avance que sur une version que les deux parties tiennent.",
+    "point1": { "title": "Des partenariats partagés", "desc": "Faites vivre ensemble un projet, ses missions et son argent - en toute transparence." },
+    "point2": { "title": "Un partage équitable des bénéfices", "desc": "La contribution de chacun est mesurée et partagée par accord, pas par la force." },
+    "point3": { "title": "Ni patron, ni majorité qui écrase", "desc": "Chaque décision mûrit par l’accord ou par le silence - au rythme que vous fixez." }
+  },
+  "demo": {
+    "kicker": "Essayez vous-même",
+    "title": "Un tour de négociation en direct",
+    "subtitle": "Voici une vraie proposition sur une mission : la campagne de lancement. Répondez comme vous le feriez dans un vrai partenariat.",
+    "roundLabel": "Tour",
+    "proposerYou": "Vous",
+    "proposerPartner": "Dana",
+    "perHourUnit": "{{amount}}/heure",
+    "hoursUnit": "heures",
+    "totalLabel": "Total",
+    "windowLabel": "Temps de décision restant",
+    "windowNote": "Si vous ne répondez pas avant la fermeture de la fenêtre, la proposition est approuvée en silence.",
+    "skip": "Démo : personne n’a répondu → accord par le silence",
+    "silenceExplainer": "Silence = accord. Si la fenêtre se ferme et que personne n’approuve, ne discute ni ne contre-propose, la dernière version sur la table est approuvée d’elle-même. Pas besoin de « oui » explicite - il suffit de ne pas s’opposer à temps. Essayez : ne touchez à rien et laissez le minuteur s’écouler, ou passez à la fin de la fenêtre.",
+    "simulatePartnerCounter": "Démo : Dana contre-propose",
+    "actions": { "approve": "Approuver", "discuss": "Discuter", "counter": "Contre-proposer" },
+    "counterForm": {
+      "title": "Votre version",
+      "perHourLabel": "Tarif horaire",
+      "hoursLabel": "Nombre d’heures",
+      "noteLabel": "Note (facultative)",
+      "notePlaceholder": "Pourquoi proposez-vous cela ?",
+      "submit": "Envoyer la nouvelle version",
+      "cancel": "Annuler"
+    },
+    "chat": {
+      "placeholder": "Écrivez un message à Dana…",
+      "send": "Envoyer",
+      "reply1": "Compris, laisse-moi un instant pour réfléchir",
+      "reply2": "Je suis toujours avec toi là-dessus - pas besoin de se presser."
+    },
+    "history": { "title": "Historique des tours", "empty": "Pas encore de tours précédents." },
+    "status": {
+      "pending": "En attente de réponse",
+      "approved": "Approuvée",
+      "silentApproved": "Approuvée par le silence",
+      "countered": "Nouvelle version proposée"
+    },
+    "signed": {
+      "title": "Signé",
+      "body": "Les deux parties tiennent maintenant exactement la même version. C’est cela, l’accord.",
+      "silenceTitle": "Approuvée par le silence",
+      "silenceBody": "La fenêtre s’est fermée et personne ne s’y est opposé - la dernière version sur la table est donc devenue un accord d’elle-même. C’est le silence qui devient accord.",
+      "restart": "Commencer un nouveau tour"
+    },
+    "initialNote": "Commençons ici : 40 heures sur la campagne de lancement, 120 $/heure.",
+    "partnerCounterNote": "Retrouvons-nous un peu à mi-chemin."
+  },
+  "mainCta": {
+    "kicker": "La plupart des gens viennent pour ça",
+    "title": "Gérer un vrai partenariat par consensus",
+    "body": "Ouvrez une rikma, invitez des associés, et faites passer chaque décision - argent, rôles, missions - par le moteur de l’accord. Inscrivez-vous et commencez à construire ensemble.",
+    "button": "S’inscrire - lancer un partenariat"
+  },
+  "links": {
+    "philTitle": "Un monde géré par accord mutuel",
+    "philBody": "1💗1 fait partie de quelque chose de plus grand : un monde géré par accord mutuel plutôt que par la contrainte. Découvrez l’accord mondial - la convention par laquelle tout commence (un site à part).",
+    "philCta": "Vers l’Accord mondial",
+    "pracTitle": "Vous avez juste besoin de quelque chose ?",
+    "pracBody": "Pas sûr pour un partenariat ? Ouvrez un nouveau souhait et la conciergerie vous mettra en relation avec le bon prestataire.",
+    "pracCta": "Ouvrir un nouveau souhait"
+  },
+  "footer": "1💗1 - créer ensemble, par accord"
+}

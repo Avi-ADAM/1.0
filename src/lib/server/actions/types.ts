@@ -377,9 +377,10 @@ export interface LanguageStrings {
   he: string;
   en: string;
   ar?: string;
-  /** Filled where the words come from the notices' JSON (`subject`), which speaks all six. */
+  /** Filled where the words come from the notices' JSON (`subject`), which speaks all seven. */
   ru?: string;
   es?: string;
+  fr?: string;
   zh?: string;
 }
 

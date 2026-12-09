@@ -29,7 +29,7 @@ const files = import.meta.glob('../../translations/*/{notices,lev,common,server,
   import: 'default'
 }) as Record<string, Record<string, unknown>>;
 
-export const NOTICE_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'] as const;
+export const NOTICE_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
 export type NoticeLocale = (typeof NOTICE_LOCALES)[number];
 
 export function noticeLocale(lang: unknown): NoticeLocale {

@@ -81,6 +81,15 @@
       cta: 'Обновить расход в Лев',
       footer: '1💗1 - Вместе проще!'
     },
+    fr: {
+      title: 'La ressource récurrente est active 🔁',
+      greeting: `Bonjour ${username},`,
+      intro: `Il est temps d’enregistrer la dépense du mois pour « ${resourceName} »${projectName ? ` dans « ${projectName} »` : ''} pour ${monthLabel}.`,
+      plannedLabel: 'Montant prévu',
+      ask: 'Rendez-vous sur la page Lev, confirmez ou mettez à jour ce que vous avez réellement dépensé ce mois-ci : la dépense sera soumise à l’approbation de la rikma et enregistrée dans les archives.',
+      cta: 'Mettre à jour la dépense sur Lev',
+      footer: '1💗1 - Ensemble, on peut'
+    },
     zh: {
       title: '每月资源进行中 🔁',
       greeting: `${username}，您好：`,

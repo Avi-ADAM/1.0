@@ -4,7 +4,7 @@
  * In the recipient's language (CLAUDE.md: the one place a `{ he, en, … }` table
  * is right).
  */
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
 interface Copy {
   subject: string;
   hello: string;
@@ -66,6 +66,16 @@ const COPY: Record<Lang, Copy> = {
     button: 'Continuar el registro',
     ignore: 'Si no, simplemente ignora este mensaje. No enviaremos otro recordatorio.',
     stop: 'Darse de baja'
+  },
+  fr: {
+    subject: 'Merci d’avoir signé l’accord',
+    hello: 'Bonjour {{name}},',
+    thanks: 'Merci d’avoir signé l’accord 1💗1.',
+    standsAlone: 'Votre signature se suffit à elle-même, et vous n’avez rien d’autre à faire.',
+    offer: 'Si vous vouliez aussi rejoindre le site sans avoir eu le temps de le faire, ce lien reprend exactement là où vous vous êtes arrêté :',
+    button: 'Continuer l’inscription',
+    ignore: 'Sinon, vous pouvez simplement ignorer ce message. Nous ne vous enverrons pas d’autre rappel.',
+    stop: 'Se désabonner'
   },
   zh: {
     subject: '感谢您签署协议',

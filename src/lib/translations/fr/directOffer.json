@@ -1,0 +1,152 @@
+{
+  "entry": {
+    "deals": "Offres directes",
+    "salesCenter": "Offre directe à un client",
+    "dealsHint": "Une offre directement à quelqu’un qui vous a contacté, par lien"
+  },
+  "wish": {
+    "banner": "Une offre de {{name}}"
+  },
+  "page": {
+    "titleSuffix": "Une offre directe",
+    "from": "{{name}} a préparé une offre pour vous",
+    "when": "Quand",
+    "where": "Où",
+    "online": "À distance (en ligne)",
+    "parts": "Ce qu’elle comprend",
+    "hours": "{{count; 1:{{count}} heure; default:{{count}} heures;}}",
+    "qty": "× {{count}}",
+    "total": "Total",
+    "nextTitle": "Ce qui se passe une fois que vous l’acceptez",
+    "next1": "L’offre devient votre souhait. Vous pouvez en modifier la description, les dates et le lieu, et ajouter les parties qui manquent.",
+    "next2": "Sur chaque partie, vous pouvez approuver ce que {{name}} a proposé, ou proposer un autre prix ou une autre portée. Vous échangez dans la discussion du souhait.",
+    "next3": "Rien n’est conclu et rien n’est payé tant que les deux parties n’ont pas signé la même version.",
+    "own": "C’est votre propre offre. Envoyez le lien à la personne à qui elle est destinée.",
+    "locked": "Cette offre a été envoyée à une adresse e-mail précise. Pour l’accepter, connectez-vous avec le compte de cette adresse.",
+    "take": "Accepter l’offre",
+    "signup": "Continuer (inscription rapide)",
+    "login": "J’ai déjà un compte",
+    "signupHint": "S’inscrire, c’est simplement accepter les conditions. Après avoir confirmé votre e-mail, vous revenez ici.",
+    "home": "Accueil",
+    "err": {
+      "SIGN_IN": "Connectez-vous pour accepter l’offre.",
+      "FAILED": "Nous n’avons pas pu accepter l’offre pour l’instant. Réessayez dans un moment.",
+      "OFFER_CLAIMED": "Cette offre a déjà été acceptée.",
+      "OFFER_CLOSED": "Cette offre est close.",
+      "OFFER_SELF": "C’est votre propre offre. Envoyez le lien à la personne à qui elle est destinée.",
+      "OFFER_EMAIL": "Cette offre a été écrite pour une autre adresse e-mail. Connectez-vous avec le compte auquel elle a été envoyée.",
+      "INVALID_LINK": "Ce lien n’est plus valide.",
+      "EXPIRED_LINK": "Ce lien a expiré.",
+      "NOT_FOUND": "L’offre est introuvable."
+    },
+    "state": {
+      "invalid": {
+        "title": "Ce lien n’est pas valide",
+        "body": "Il a peut-être été remplacé par un nouveau lien ou fermé. Vous pouvez en demander un nouveau à la personne qui l’a envoyé."
+      },
+      "unavailable": {
+        "title": "Nous n’avons pas pu charger l’offre",
+        "body": "Réessayez dans un moment."
+      },
+      "expired": {
+        "title": "Ce lien a expiré",
+        "body": "Vous pouvez demander un nouveau lien à {{name}}."
+      },
+      "taken": {
+        "title": "Cette offre a déjà été acceptée",
+        "body": "Si c’était vous, connectez-vous avec le compte qui l’a acceptée."
+      },
+      "closed": {
+        "title": "Cette offre est close",
+        "body": "Vous pouvez contacter la personne qui l’a envoyée."
+      }
+    }
+  },
+  "list": {
+    "title": "Offres directes",
+    "back": "Retour aux accords",
+    "new": "Nouvelle offre",
+    "intro": "On vous a contacté directement ? Rédigez une offre avec ce que vous ferez et à quel prix, et envoyez un lien. La personne qui l’accepte obtient son propre souhait avec tous les outils : discussion, détails précis et négociation sur chaque partie.",
+    "loadFailed": "Nous n’avons pas pu charger vos offres. Essayez d’actualiser.",
+    "empty": "Vous n’avez encore rédigé aucune offre.",
+    "for": "Pour {{name}}",
+    "draft": "Brouillon",
+    "sent": "Lien envoyé",
+    "claimed": "Acceptée {{when}}",
+    "closed": "Close"
+  },
+  "compose": {
+    "title": "Nouvelle offre directe",
+    "back": "Mes offres",
+    "intro": "Rédigez l’offre telle que vous l’avez convenue de vive voix. Après l’enregistrement, vous obtenez un lien à envoyer. La personne qui l’accepte peut modifier les détails et proposer autrement sur chaque partie.",
+    "forWhom": "Pour qui",
+    "recipient": "Nom ou courte description",
+    "recipientHint": "Vous seul le voyez. Par exemple : « Dana, un site pour le studio ».",
+    "email": "E-mail (facultatif)",
+    "emailHint": "Si vous le remplissez, seul le compte avec cet e-mail peut accepter l’offre. L’adresse elle-même n’est pas conservée.",
+    "what": "Ce que vous proposez",
+    "name": "Titre",
+    "desc": "Description",
+    "start": "Du",
+    "end": "Au",
+    "online": "Peut se faire à distance (en ligne)",
+    "place": "Lieu",
+    "parts": "Parties et prix",
+    "partsHint": "Chaque partie est une tâche (heures × taux horaire) ou une ressource (quantité × prix unitaire). Chaque partie peut être négociée séparément.",
+    "missionName": "Tâche",
+    "hours": "Heures",
+    "rate": "Taux horaire",
+    "resourceName": "Ressource",
+    "qty": "Quantité",
+    "unitPrice": "Prix unitaire",
+    "remove": "Retirer cette partie",
+    "addMission": "Tâche",
+    "addResource": "Ressource",
+    "total": "Total",
+    "save": "Enregistrer l’offre",
+    "saveHint": "Rien n’est encore envoyé. Vous créez le lien à l’écran suivant.",
+    "err": {
+      "recipient": "Indiquez à qui est destinée l’offre. Vous seul le verrez.",
+      "title": "L’offre a besoin d’un titre.",
+      "none": "Ajoutez au moins une partie.",
+      "tooMany": "Trop de parties dans une seule offre.",
+      "name": "Chaque partie a besoin d’un nom.",
+      "duplicate": "Deux parties du même type ne peuvent pas avoir le même nom.",
+      "amount": "Les heures, quantités et prix doivent être des nombres, et une partie ne peut pas être vide.",
+      "failed": "Nous n’avons pas pu enregistrer l’offre. Réessayez."
+    }
+  },
+  "manage": {
+    "back": "Mes offres",
+    "shareText": "J’ai préparé une offre pour vous : {{name}}",
+    "failed": "Cela n’a pas fonctionné, réessayez",
+    "copied": "Lien copié",
+    "copyFailed": "Copie impossible. Vous pouvez le sélectionner et le copier à la main.",
+    "saved": "Enregistré",
+    "linkTitle": "Le lien vers l’offre",
+    "linkHint": "Envoyez le lien comme vous le souhaitez. Quiconque l’ouvre voit l’offre et peut l’accepter après s’être connecté.",
+    "copy": "Copier",
+    "whatsapp": "WhatsApp",
+    "linkMade": "Le lien est prêt",
+    "linkReplaced": "Un nouveau lien a été créé. Le précédent ne fonctionne plus.",
+    "linkClosed": "Le lien a été fermé",
+    "newLink": "Nouveau lien",
+    "closeLink": "Fermer le lien",
+    "newLinkHint": "Un nouveau lien annule le précédent. Fermer l’annule sans en créer de nouveau.",
+    "noLink": "Il n’y a pas encore de lien. Quand vous êtes prêt, créez-en un et envoyez-le.",
+    "makeLink": "Créer un lien",
+    "locked": "verrouillé sur un e-mail précis",
+    "unlocked": "toute personne qui a le lien peut l’accepter",
+    "emailReplaceHint": "Un nouvel e-mail remplace le verrou. Le laisser vide le garde tel quel.",
+    "save": "Enregistrer",
+    "unlock": "Retirer le verrou",
+    "unlockedToast": "Le verrou a été retiré",
+    "cancel": "Annuler",
+    "editRecipient": "Modifier",
+    "claimedBody": "L’offre a été acceptée et c’est maintenant le souhait du client. Chaque partie est discutée et négociée à partir de là. Vos parties vous attendent sur la page des accords.",
+    "toDeals": "Vers les accords",
+    "toWish": "Vers la page du souhait",
+    "termsNote": "Tant que l’offre n’est pas acceptée, les détails vous appartiennent : une modification ici n’a besoin de l’approbation de personne.",
+    "partsFixed": "Pour modifier les parties elles-mêmes, rédigez une nouvelle offre. Une fois l’offre acceptée, chaque partie est négociée séparément."
+  }
+}

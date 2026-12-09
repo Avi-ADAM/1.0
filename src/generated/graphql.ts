@@ -4870,6 +4870,7 @@ export enum Enum_Texttranslation_Srclang {
   Ar = 'ar',
   En = 'en',
   Es = 'es',
+  Fr = 'fr',
   He = 'he',
   Ru = 'ru',
   Zh = 'zh'
@@ -4879,6 +4880,7 @@ export enum Enum_Texttranslation_Tgtlang {
   Ar = 'ar',
   En = 'en',
   Es = 'es',
+  Fr = 'fr',
   He = 'he',
   Ru = 'ru',
   Zh = 'zh'

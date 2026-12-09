@@ -25,6 +25,7 @@ const LANG_NAMES: Record<string, string> = {
   ar: 'Arabic',
   ru: 'Russian',
   es: 'Spanish',
+  fr: 'French',
   zh: 'Chinese'
 };
 

@@ -1,0 +1,33 @@
+{
+  "withWhomMoney": "Qui détient l’argent",
+  "saleError": "Erreur lors du traitement de la vente",
+  "changeSaleDate": "changer la date de la vente",
+  "howManyUnits": "Combien d’unités ?",
+  "howManyPerUnit": "Combien par unité ?",
+  "perMonth": "par mois",
+  "perYear": "par an",
+  "noStartDate": "Pas de date de début",
+  "noEndDate": "Pas de date de fin ; vous pouvez laisser vide pour une vente continue jusqu’à son annulation",
+  "noUserSelected": "Aucun utilisateur choisi",
+  "startDate": "Date de début",
+  "endDate": "Date de fin",
+  "addSale": "Ajouter une vente",
+  "total": "Total",
+  "noteOptional": "Note (facultative)",
+  "notePlaceholder": "Ajouter une note à la vente...",
+  "claimSent": "Déclaration envoyée - en attente du consentement de {{holderName}}. Sans réponse, elle sera approuvée automatiquement après le délai de réponse de la rikma.",
+  "shopSkin": {
+    "more": "Une unité de plus",
+    "less": "Une unité de moins",
+    "me": "Moi",
+    "holderSelf": "L’argent est chez vous — la vente est enregistrée comme vérifiée tout de suite et compte dans le partage.",
+    "holderOther": "C’est une déclaration sur l’argent de {{name}} : elle ouvre donc une demande de consentement. Cette personne peut approuver, en discuter ou proposer un autre montant. Sans réponse dans le délai de réponse de la rikma, la vente est approuvée par le silence — d’ici là, elle ne compte pas dans le partage.",
+    "today": "aujourd’hui",
+    "customer": "Client (facultatif)",
+    "customerPaid": "Client (facultatif · payé)",
+    "customerLabel": "Nom d’utilisateur 1lev1 exact ou e-mail",
+    "customerPh": "nom d’utilisateur ou e-mail",
+    "customerHintRecurring": "Un virement permanent ouvre une fiche de rapport mensuel ; un client nommé confirme aussi son virement chaque mois.",
+    "customerHintPaid": "La vente est enregistrée comme déjà payée - l’achat apparaît sur la page des accords du client, sans confirmation nécessaire."
+  }
+}

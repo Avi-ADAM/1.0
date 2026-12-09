@@ -42,6 +42,7 @@ const TASK_PREFIX: Record<string, string> = {
   ar: 'عميل محتمل',
   ru: 'Лид',
   es: 'Contacto',
+  fr: 'Prospect',
   zh: '潜在客户'
 };
 const TASK_DESCRIPTION: Record<string, string> = {
@@ -50,6 +51,7 @@ const TASK_DESCRIPTION: Record<string, string> = {
   ar: 'استفسار جديد للريكما. التفاصيل والسجل والخطوة التالية في صفحة العميل.',
   ru: 'Новое обращение в рикму. Детали, журнал и следующий шаг — на странице лида.',
   es: 'Una nueva consulta a la rikma. Los datos, el registro y el siguiente paso están en la página del contacto.',
+  fr: 'Une nouvelle demande adressée à la rikma. Les détails, l’historique et la prochaine étape sont sur la page du prospect.',
   zh: '里克玛收到一条新的咨询。详情、记录和下一步都在潜在客户页面上。'
 };
 
@@ -361,6 +363,7 @@ export const createLeadConfig: ActionConfig = {
         ar: 'استفسار للريكما: {{name}}',
         ru: 'Обращение в рикму: {{name}}',
         es: 'Una consulta a la rikma: {{name}}',
+        fr: 'Une demande adressée à la rikma : {{name}}',
         zh: '里克玛收到一条咨询：{{name}}'
       },
       body: {
@@ -369,6 +372,7 @@ export const createLeadConfig: ActionConfig = {
         ar: '{{name}} ينتظر الرد',
         ru: '{{name}} ждёт ответа',
         es: '{{name}} espera una respuesta',
+        fr: '{{name}} attend une réponse',
         zh: '{{name}} 正在等待回复'
       }
     },

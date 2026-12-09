@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "title": "Gestion d’un partenariat d’affaires et partage des bénéfices selon la contribution | 1lev1",
+    "description": "Moitié-moitié, ce n’est pas l’équité, c’est renoncer à compter. Voici comment mesurer ce que chaque associé a réellement apporté - en temps, en argent et en équipement - et en déduire le partage. Avec un calculateur à faire tourner sur vos propres chiffres."
+  },
+  "hero": {
+    "eyebrow": "◈ Vous avez déjà un partenariat ? ◈",
+    "h1": "Comment partager les bénéfices entre associés sans se disputer sur le moitié-moitié",
+    "sub": "La page d’accueil vous a montré le problème et le calculateur. Ce qui se trouve en dessous est ici : pourquoi les quatre échecs du moitié-moitié tiennent à la méthode et non aux associés, comment le calcul fonctionne pas à pas, et ce que la transparence apporte une fois en place."
+  },
+  "calc": {
+    "title": "Maintenant, sur vos propres chiffres",
+    "sub": "Le même calcul que celui qui tourne sur les vraies données des rikmas. Changez les heures, les investissements et les ventes, et voyez l’effet sur la comparaison avec le moitié-moitié."
+  },
+  "doubts": {
+    "title": "Ce que les partenariats demandent avant de transférer leurs comptes",
+    "q1_q": "Nous sommes déjà associés à moitié-moitié. Pouvons-nous changer sans tout rouvrir ?",
+    "q1_a": "Oui. Vous pouvez commencer à enregistrer à partir d’aujourd’hui sans toucher à l’historique - le calcul couvre la période depuis laquelle vous avez commencé. Et si vous voulez intégrer le passé, vous pouvez le saisir comme contributions antérieures, à condition que chaque associé les approuve.",
+    "q2_q": "Et les contributions difficiles à mesurer - contacts, réputation, l’idée ?",
+    "q2_a": "Elles entrent comme toute autre contribution : quelqu’un propose une valeur, et les associés l’approuvent ou en proposent une autre. Le système ne décide pas de ce que vaut un contact - il s’assure seulement que le chiffre est convenu et enregistré, plutôt qu’une dispute qui revient chaque trimestre.",
+    "q3_q": "Est-ce juridiquement contraignant pour nous ?",
+    "q3_a": "Le système gère le consentement et le calcul ; il ne remplace pas un accord juridique. Beaucoup de partenariats l’utilisent justement pour établir ce qu’il faut y mettre - car pour la première fois, il y a des chiffres convenus à écrire."
+  },
+  "close": {
+    "title": "Prêts à commencer à mesurer ?",
+    "sub": "Vous pouvez ouvrir une rikma et inviter vos associés en quelques minutes. L’enregistrement commence avec l’heure suivante, pas le mois suivant.",
+    "cta": "Ouvrir une rikma",
+    "back": "Retour à la page d’accueil"
+  }
+}

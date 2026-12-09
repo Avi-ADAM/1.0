@@ -129,7 +129,7 @@ export function displayName(
     return { text: username, source: 'raw' };
 }
 
-const LOCALES = new Set<string>(['he', 'en', 'ar', 'ru', 'es', 'zh']);
+const LOCALES = new Set<string>(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
 
 /**
  * The plain string a reader in `readerLocale` should see, for any user shape.

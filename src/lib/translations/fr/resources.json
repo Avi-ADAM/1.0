@@ -1,0 +1,89 @@
+{
+  "page": {
+    "title": "Mon calendrier des ressources",
+    "sub": "Quand chaque ressource est prise, et par qui",
+    "all": "Toutes les ressources",
+    "single": "Une ressource",
+    "block_dates": "Bloquer des dates",
+    "back_to_profile": "Retour au profil",
+    "project_title": "Le calendrier des ressources de la rikma",
+    "project_sub": "Ce que la rikma détient, jusqu’à quand, et ce qu’elle fournit à l’extérieur"
+  },
+  "calendar": {
+    "view_label": "Affichage",
+    "view_list": "Liste",
+    "view_month": "Mois",
+    "view_week": "Semaine",
+    "filter_resource": "Ressource",
+    "filter_clear": "Effacer",
+    "filter_party": "Détenue par",
+    "party_project": "Rikma",
+    "party_sheirut": "Client",
+    "party_user": "Personne",
+    "party_none": "Blocage personnel",
+    "live_only": "Actives seulement",
+    "empty": "Rien de réservé sur cette période",
+    "today": "Aujourd’hui",
+    "open_ended": "sans date de fin",
+    "loading": "Chargement du calendrier…",
+    "grid_failed": "La grille n’a pas pu se charger. La liste fonctionne toujours."
+  },
+  "status": {
+    "hold": "En attente d’approbation",
+    "confirmed": "Approuvée",
+    "active": "En usage",
+    "done": "Terminée",
+    "cancelled": "Annulée"
+  },
+  "source": {
+    "rikma": "Rikma",
+    "concierge": "Client",
+    "personal": "Personnel",
+    "blackout": "Bloqué",
+    "external": "Externe"
+  },
+  "model": {
+    "label": "Type d’occupation",
+    "exclusive": "Une unité — prise pour une période",
+    "pooled": "Stock — plusieurs unités à la fois",
+    "unlimited": "Illimitée — numérique, jamais prise",
+    "consumable": "Consommable — remise, ne revient pas",
+    "capacity": "Combien d’unités",
+    "lead_time": "Intervalle entre deux prêts (heures)"
+  },
+  "overlap": {
+    "requested": "Demandé",
+    "free": "Libre chez vous",
+    "days": "{{count; 1:{{count}} jour; default:{{count}} jours;}} en commun",
+    "none": "Aucune date en commun",
+    "full": "Chevauchement total",
+    "next_free": "Libre à partir du",
+    "propose_other": "Proposer d’autres dates",
+    "out_of_window": "En dehors de la période que vous avez proposée"
+  },
+  "conflict": {
+    "released_title": "Proposition libérée",
+    "released_body": "La ressource a été approuvée pour une autre proposition qui chevauche ces dates. Vous pouvez proposer d’autres dates.",
+    "two_claims": "Deux demandes sur les mêmes dates"
+  },
+  "cycles": {
+    "title": "Cycles mensuels : {{name}}",
+    "intro": "Chaque cycle est un vote à part, avec son propre montant. Ici, vous les signez tous en un clic.",
+    "introResponsible": "Vous êtes responsable de cette ressource : le montant enregistré pour chaque mois est celui de sa ligne. Vous pouvez le corriger avant de signer.",
+    "cycle": "Cycle {{count}}",
+    "planned": "prévu",
+    "reported": "déclaré",
+    "awaitingReport": "En attente du montant déclaré par {{name}}",
+    "signedAlready": "Vous avez signé",
+    "total": "Total",
+    "signAll": "Signer les {{count}} cycles",
+    "signOne": "Signer le cycle",
+    "signing": "Signature…",
+    "signedCount": "{{count}} cycles signés.",
+    "failedCount": "{{count}} cycles n’ont pas été signés. Vous pouvez réessayer.",
+    "nothingToSign": "Aucun cycle de cette ressource n’attend votre signature.",
+    "otherWays": "Vous voulez proposer un autre montant ou parler d’un mois ? Faites-le sur la carte de ce mois dans le cœur.",
+    "toLev": "Vers les cartes dans le cœur",
+    "notFound": "Cette ressource est introuvable dans cette rikma."
+  }
+}

@@ -11,8 +11,8 @@ import { buildIcs, googleCalendarUrl } from '$lib/events/ics';
 import type { EventView, SessionView } from '$lib/events/model';
 import { sendMailSafe } from '$lib/server/mailer.js';
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
-const LANGS: Lang[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+const LANGS: Lang[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 const RTL = new Set<Lang>(['he', 'ar']);
 
 const COPY: Record<Lang, Record<string, string>> = {
@@ -80,6 +80,19 @@ const COPY: Record<Lang, Record<string, string>> = {
     calendar: 'Añadir a Google Calendar',
     icsNote: 'También adjuntamos un archivo de calendario para cualquier otra aplicación.',
     footer: 'Recibiste este correo porque te registraste a través de 1lev1. Para cancelar, usa tu página de registro.'
+  },
+  fr: {
+    subject: 'Vous êtes inscrit : {{title}}',
+    subjectWait: 'Vous êtes sur liste d’attente : {{title}}',
+    hello: 'Bonjour {{name}},',
+    registered: 'Votre place est réservée.',
+    waitlist: 'Cette date est complète pour le moment, vous êtes donc sur liste d’attente. Nous vous écrirons si une place se libère.',
+    when: 'Quand',
+    howJoin: 'Le lien d’accès s’ouvre sur votre page d’inscription 15 minutes avant le début.',
+    myPage: 'Mon inscription',
+    calendar: 'Ajouter à Google Agenda',
+    icsNote: 'Un fichier de calendrier pour toute autre application est joint.',
+    footer: 'Vous recevez cet e-mail parce que vous vous êtes inscrit via 1lev1. Pour annuler, utilisez votre page d’inscription.'
   },
   zh: {
     subject: '报名成功：{{title}}',

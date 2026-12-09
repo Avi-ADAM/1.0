@@ -275,6 +275,7 @@ export async function notifyDealClientsOfCounter(
             ar: 'اقتُرحت شروط جديدة لجزء من صفقتك',
             ru: 'Предложены новые условия для части вашей сделки',
             es: 'Se propusieron nuevas condiciones para una parte de tu trato',
+            fr: 'De nouvelles conditions ont été proposées pour une partie de votre accord',
             zh: '您交易中的一部分有了新的条件提议'
           },
           body: {
@@ -283,6 +284,7 @@ export async function notifyDealClientsOfCounter(
             ar: `اقتُرحت نسخة جديدة لـ"${deal.offerName}". ما يُتفق عليه يُضاف إلى صفقتك، لذا هذه النسخة تحتاج توقيعك أيضًا — وافق أو ناقش ذلك في صفحة الصفقة.`,
             ru: `Для «${deal.offerName}» предложена новая версия. Согласованное добавится к сумме сделки, поэтому нужна и ваша подпись под этой версией — одобрите или обсудите на странице сделки.`,
             es: `Se propuso una nueva versión para «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que esta versión también necesita tu firma: apruébala o conversa en la página del trato.`,
+            fr: `Une nouvelle version a été proposée pour « ${deal.offerName} ». Ce qui sera convenu s’ajoute à votre accord, donc cette version a aussi besoin de votre signature — approuvez-la ou discutez-en sur la page de l’accord.`,
             zh: `"${deal.offerName}" 有了一个新版本提议。商定的内容会计入您的交易金额，所以这个版本也需要您的签署——请批准，或在交易页面上商量。`
           }
         },
@@ -323,6 +325,7 @@ export async function notifyDealClients(
             ar: 'شخص ما يريد أن يتولى جزءًا من صفقتك',
             ru: 'Кто-то хочет взять часть вашей сделки',
             es: 'Alguien quiere tomar una parte de tu trato',
+            fr: 'Quelqu’un souhaite prendre en charge une partie de votre accord',
             zh: '有人想承接您交易中的一部分'
           },
           body: {
@@ -331,6 +334,7 @@ export async function notifyDealClients(
             ar: `${who ? who + ' عرض' : 'قُدّم عرض'} لتولي "${deal.offerName}". ما يُتفق عليه يُضاف إلى صفقتك، لذا توقيعك مطلوب أيضًا — وافق أو ناقش ذلك في صفحة الصفقة.`,
             ru: `${who ? who + ' предлагает' : 'Поступило предложение'} взять «${deal.offerName}». Согласованное добавится к сумме вашей сделки, поэтому нужна и ваша подпись — одобрите или обсудите на странице сделки.`,
             es: `${who ? who + ' se ofreció' : 'Hay una oferta'} para tomar «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que también hace falta tu firma: apruébalo o conversa en la página del trato.`,
+            fr: `${who ? who + ' a proposé' : 'Une proposition a été faite'} de prendre en charge « ${deal.offerName} ». Ce qui sera convenu s’ajoute à votre accord, donc votre signature est aussi nécessaire — approuvez-la ou discutez-en sur la page de l’accord.`,
             zh: `${who ? who + ' 提出' : '有人提出'}承接 "${deal.offerName}"。商定的内容会计入您的交易金额，所以也需要您的签署——请批准，或在交易页面上商量。`
           }
         },

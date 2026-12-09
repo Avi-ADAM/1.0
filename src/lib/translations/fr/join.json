@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Trouver une aventure à rejoindre comme associé | 1lev1",
+    "description": "Vous cherchez une aventure à rejoindre ? Apportez vos compétences et votre temps, et recevez une part des bénéfices proportionnelle à ce que vous avez réellement donné - sans mettre d’argent et sans bâtir une entreprise seul."
+  },
+  "hero": {
+    "eyebrow": "◈ Vous cherchez une aventure à rejoindre ? ◈",
+    "h1": "Rejoignez une aventure comme associé, pas comme salarié",
+    "sub": "Vous avez un savoir-faire et un peu de temps libre, mais pas d’idée ni le capital pour vous lancer seul. Rejoindre une rikma vous donne une part des bénéfices proportionnelle à ce que vous avez réellement apporté - au lieu d’un salaire qui s’épuise à la fin du mois.",
+    "ctaStart": "Commencer maintenant",
+    "ctaOr": "Ou, si vous préférez que nous cherchions pour vous :"
+  },
+  "deal": {
+    "title": "Ce que vous apportez et ce que vous recevez",
+    "give_t": "Ce que vous apportez",
+    "give_d": "Ce que vous savez faire, et les heures dont vous disposez. Aucun argent requis, et aucun engagement à plein temps - quelques heures par semaine comptent aussi.",
+    "get_t": "Ce que vous recevez",
+    "get_d": "Une part de la rikma qui grandit avec chaque contribution approuvée pour vous, et une portion des bénéfices à hauteur de cette part. Ce n’est ni une prime ni une promesse - c’est une propriété enregistrée pendant que vous travaillez.",
+    "note": "Votre part suit la contribution réelle : elle ne se règle donc pas par une négociation le premier jour et ne dépend pas de votre talent de négociateur."
+  },
+  "how": {
+    "title": "Comment cela se passe concrètement",
+    "s1": "Trouvez une mission ou une ressource ouverte qui vous correspond - ou dites-nous ce que vous savez faire et nous chercherons.",
+    "s2": "Proposez-vous. Les associés de la rikma approuvent, ou proposent d’autres conditions - il n’y a pas de refus unilatéral.",
+    "s3": "Enregistrez les heures et les ressources au fil du travail. Chaque saisie est approuvée par les associés au moment où elle a lieu.",
+    "s4": "Quand l’argent rentre, le partage est déjà calculé d’après ce que chacun a donné. Sans dispute et sans approximation."
+  },
+  "open": {
+    "title": "Ce qui est ouvert en ce moment",
+    "sub": "Tout cela peut être parcouru avant de vous inscrire :",
+    "missions": "missions qui attendent des candidats",
+    "resources": "ressources recherchées",
+    "projects": "rikmas actives",
+    "view": "voir",
+    "orMatch": "Rien qui vous corresponde ?",
+    "matchCta": "Dites-nous ce que vous savez faire"
+  },
+  "match": {
+    "title": "Dites-nous ce que vous savez faire",
+    "sub": "Il n’y a pas de mission ouverte qui vous corresponde en ce moment - alors plutôt que de vous envoyer vers une liste vide, nous ferons le rapprochement à la main. Une courte conversation, et nous vous cherchons une rikma ou vous aidons à en ouvrir une.",
+    "cta": "Réserver une conversation"
+  },
+  "doubts": {
+    "title": "Ce qui empêche les gens de se lancer",
+    "q1_q": "Combien d’heures dois-je m’engager à donner ?",
+    "q1_a": "Autant que vous le souhaitez. Le système compte les heures, pas la présence - quelqu’un qui a donné trois heures reçoit la part de trois heures. Vous pouvez commencer petit à côté de votre travail actuel et augmenter si ça marche.",
+    "q2_q": "Que se passe-t-il si je pars en cours de route ?",
+    "q2_a": "Ce que vous avez déjà apporté reste enregistré et reste à vous - la part que vous avez accumulée n’est pas effacée quand vous arrêtez. Elle se dilue avec le temps, car celui qui continue à contribuer fait grandir le dénominateur, mais elle ne tombe pas à zéro.",
+    "q3_q": "Y a-t-il un revenu garanti ?",
+    "q3_a": "Non, et c’est la différence avec le travail que vous connaissez. Il n’y a pas de salaire fixe - il y a une part des bénéfices si et quand la rikma gagne de l’argent. C’est pourquoi cela convient comme complément à un revenu existant, pas comme son remplacement immédiat."
+  },
+  "back": "Retour à la page d’accueil"
+}

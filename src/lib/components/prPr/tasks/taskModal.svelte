@@ -16,7 +16,7 @@
 
   function fmtDate(d) {
     if (!d) return null;
-    const lc = { he: 'he-IL', ar: 'ar-SA', ru: 'ru-RU', es: 'es-ES', zh: 'zh-CN', en: 'en-GB' }[$locale] ?? 'en-GB';
+    const lc = { he: 'he-IL', ar: 'ar-SA', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', en: 'en-GB' }[$locale] ?? 'en-GB';
     return new Date(d).toLocaleDateString(lc, { day: '2-digit', month: 'short', year: 'numeric' });
   }
 

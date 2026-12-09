@@ -12,9 +12,9 @@
  * fragment that a bidi algorithm might flip.
  */
 
-export type OgLang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
+export type OgLang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
 
-export const OG_LANGS: OgLang[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+export const OG_LANGS: OgLang[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 
 export const isRtlLang = (lang: OgLang): boolean => lang === 'he' || lang === 'ar';
 
@@ -233,6 +233,40 @@ const LABELS: Record<OgLang, Labels> = {
     inRikma: (name) => `en la rikma ${name}`,
     applyLead: 'Ofrécete · nada compromete hasta que la rikma firme'
   },
+  fr: {
+    brand: '1lev1',
+    kindMaagad: 'Groupe de demande',
+    kindWish: 'Souhait · Conciergerie',
+    households: 'foyers',
+    ofSigned: (min) => `sur ${min} ont signé`,
+    daysLeft: (n) => (n === 1 ? '1 jour restant' : `${n} jours restants`),
+    lastDay: 'dernier jour',
+    until: (date) => `jusqu’au ${date}`,
+    moreToGo: (n) => (n === 1 ? 'encore 1' : `encore ${n}`),
+    thresholdReached: 'Seuil atteint',
+    activated: 'Activé',
+    lookingForSupplier: 'À la recherche d’un fournisseur — pouvez-vous le fournir ?',
+    signIndividually: 'Chacun signe pour soi · cela ne se fait que si assez de gens signent',
+    joinSoft: 'Rejoindre n’engage à rien et se défait — vous ne vous engagez qu’en signant une offre',
+    online: 'En ligne / partout',
+    frequency: { weekly: 'Chaque semaine', biweekly: 'Toutes les 2 semaines', monthly: 'Chaque mois' },
+    per: { weekly: '/ semaine', biweekly: '/ 2 semaines', monthly: '/ mois' },
+    offersN: (n) => (n === 1 ? '1 offre' : `${n} offres`),
+    by: (name) => `par ${name}`,
+    proposalsWord: (n) => (n === 1 ? 'offre d’aide' : 'offres d’aide'),
+    noProposals: 'Aucune offre pour l’instant — soyez le premier',
+    tasksN: (n) => (n === 1 ? '1 tâche' : `${n} tâches`),
+    resourcesN: (n) => (n === 1 ? '1 ressource' : `${n} ressources`),
+    budget: 'Budget',
+    flexibleDate: 'Date flexible',
+    canYouHelp: 'Vous avez une pièce à apporter ? Proposez-la — sans engagement',
+    fulfilled: 'Réalisé',
+    kindMission: 'Mission ouverte',
+    hoursWord: (n) => (n === 1 ? 'heure' : 'heures'),
+    worth: (amount) => `d’une valeur de ${amount} en parts de la rikma`,
+    inRikma: (name) => `dans la rikma ${name}`,
+    applyLead: 'Proposez-vous · rien n’engage tant que la rikma n’a pas signé'
+  },
   zh: {
     brand: '1lev1',
     kindMaagad: '需求池',
@@ -277,6 +311,7 @@ const INTL_LOCALE: Record<OgLang, string> = {
   ar: 'ar',
   ru: 'ru-RU',
   es: 'es-ES',
+  fr: 'fr-FR',
   zh: 'zh-CN'
 };
 

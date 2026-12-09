@@ -26,7 +26,7 @@ import type { TranslateEngine, TranslateItem } from './gemini.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**

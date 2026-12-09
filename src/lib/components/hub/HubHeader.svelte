@@ -13,10 +13,11 @@
     en: { morning: 'Good morning', noon: 'Good afternoon', evening: 'Good evening', night: 'Good night' },
     ar: { morning: 'صباح الخير', noon: 'مساء الخير', evening: 'مساء الخير', night: 'مساء الخير' },
     ru: { morning: 'Доброе утро', noon: 'Добрый день', evening: 'Добрый вечер', night: 'Доброй ночи' },
+    fr: { morning: 'Bonjour', noon: 'Bon après-midi', evening: 'Bonsoir', night: 'Bonne nuit' },
     zh: { morning: '早上好', noon: '中午好', evening: '晚上好', night: '晚安' }
   };
 
-  const locales: Record<string, string> = { he: 'he-IL', en: 'en-US', ar: 'ar', ru: 'ru-RU', es: 'es-ES', zh: 'zh-CN' };
+  const locales: Record<string, string> = { he: 'he-IL', en: 'en-US', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN' };
 
   const now = new Date();
 

@@ -8,12 +8,12 @@ const { resolveMcpLang, langFromAcceptLanguage, isOAuthKeyName, fetchUserLang, _
 
 describe('langFromAcceptLanguage', () => {
   it('takes the highest-weighted supported language', () => {
-    expect(langFromAcceptLanguage('fr-FR,fr;q=0.9,es;q=0.8,en;q=0.5')).toBe('es');
+    expect(langFromAcceptLanguage('de-DE,de;q=0.9,es;q=0.8,en;q=0.5')).toBe('es');
     expect(langFromAcceptLanguage('en-US,en;q=0.9,he;q=0.8')).toBe('en');
     expect(langFromAcceptLanguage('he;q=0.2, ar;q=0.7')).toBe('ar');
   });
   it('returns null when nothing is supported or the header is absent', () => {
-    expect(langFromAcceptLanguage('fr,de')).toBeNull();
+    expect(langFromAcceptLanguage('it,de')).toBeNull();
     expect(langFromAcceptLanguage(null)).toBeNull();
     expect(langFromAcceptLanguage('*')).toBeNull();
   });
@@ -23,8 +23,8 @@ describe('resolveMcpLang', () => {
   it('the stored profile language wins over the header', () => {
     expect(resolveMcpLang({ storedLang: 'ru', acceptLanguage: 'en' })).toBe('ru');
   });
-  it('an unsupported stored language (fr) falls through to the header', () => {
-    expect(resolveMcpLang({ storedLang: 'fr', acceptLanguage: 'es-ES' })).toBe('es');
+  it('an unsupported stored language (de) falls through to the header', () => {
+    expect(resolveMcpLang({ storedLang: 'de', acceptLanguage: 'es-ES' })).toBe('es');
   });
   it('no signal: English for an OAuth key, Hebrew for a personal one', () => {
     expect(resolveMcpLang({ keyName: 'MCP · Claude' })).toBe('en');

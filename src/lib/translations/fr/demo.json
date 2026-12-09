@@ -1,0 +1,82 @@
+{
+  "button": "Réserver une démo personnelle",
+  "buttonLong": "Envie de voir comment ça marche ? Réservez une démo personnelle",
+  "reassure": "20 minutes, sans engagement",
+  "close": "Fermer",
+  "back": "Retour",
+  "openAria": "Ouvrir la réservation d’une démo personnelle",
+  "section": {
+    "eyebrow": "Vous hésitez encore ?",
+    "title": "Une démo personnelle, sans engagement",
+    "lead": "En un court appel, nous vous montrons comment une idée ou un partenariat existant devient un modèle transparent de contributions, de missions et de partage des bénéfices.",
+    "cta": "Réserver ma démo personnelle",
+    "secondary": "J’ai des questions - parlons-en"
+  },
+  "track": {
+    "title": "Pour que la démo soit vraiment utile - qu’est-ce qui vous correspond le mieux ?",
+    "idea": "J’ai une idée d’aventure",
+    "partnership": "J’ai déjà un partenariat",
+    "provider": "Je fournis un service et je cherche des aventures",
+    "curious": "Je veux juste découvrir le système"
+  },
+  "mode": {
+    "title": "Très bien. Comment voulez-vous continuer ?",
+    "lead": "Pendant la démo, nous vous montrons précisément comment 1💗1 s’adapte à votre situation - partage selon les contributions, missions, prise de décision et arrivée de nouveaux associés.",
+    "scheduled": "Réserver un créneau pour une démo de 20 minutes",
+    "scheduledSub": "Vous dites quand cela vous arrange, nous organisons",
+    "flexible": "Je passerai quand cela m’arrange",
+    "flexibleSub": "Nous ouvrons une salle de réunion personnelle - entrez quand vous voulez, sans inscription",
+    "callback": "Laisser mes coordonnées et être recontacté",
+    "callbackSub": "Rien à planifier pour le moment",
+    "recorded": "Regarder d’abord une démo enregistrée",
+    "recordedSub": "Découvrez-la seul - et si vous le souhaitez, on en parle après"
+  },
+  "watch": {
+    "title": "Bien sûr - voici la démo enregistrée",
+    "desc": "La vidéo parcourt 1💗1 de bout en bout. Si vous voulez en parler ensuite, nous sommes là.",
+    "cta": "Regarder la démo",
+    "instead": "Laisser quand même mes coordonnées"
+  },
+  "form": {
+    "title": "Une démo personnelle, sans engagement",
+    "lead": "En un court appel, nous vous montrons comment une idée ou un partenariat existant devient un modèle transparent de contributions, de missions et de partage des bénéfices.",
+    "name": "Nom",
+    "namePh": "Comment devons-nous vous appeler ?",
+    "email": "E-mail",
+    "emailPh": "vous@exemple.fr",
+    "phone": "Téléphone",
+    "phonePh": "+33 6 00 00 00 00",
+    "contactHint": "L’un des deux suffit - e-mail ou téléphone",
+    "goal": "En quelques mots : que voulez-vous construire ou résoudre ?",
+    "goalPh": "Qui est déjà impliqué, et ce qui manque pour commencer",
+    "optional": "facultatif",
+    "time": "Moment préféré",
+    "timePh": "ex. lun-mer après 18 h",
+    "submit": "Réserver ma démo personnelle",
+    "submitCallback": "Prenez mes coordonnées et recontactez-moi",
+    "sending": "Un instant…",
+    "errName": "Il nous faut un nom pour savoir comment vous appeler",
+    "errContact": "Il nous faut un e-mail ou un téléphone - l’un des deux suffit",
+    "errEmail": "Cette adresse e-mail ne semble pas correcte",
+    "errSend": "Un problème est survenu lors de l’envoi. On réessaie ?"
+  },
+  "thanks": {
+    "title": "Nous avons bien reçu vos coordonnées, merci.",
+    "body": "Nous reviendrons vers vous pour organiser une démo personnelle d’environ 20 minutes. Si vous le souhaitez, vous pouvez déjà nous écrire une phrase sur ce que vous voulez créer, qui est impliqué et ce qui manque pour commencer.",
+    "meeting": "Votre salle de réunion est prête - entrez quand cela vous convient, sans inscription :",
+    "meetingCta": "Entrer dans la réunion",
+    "meetingHint": "Gardez le lien - il est aussi en route vers l’e-mail que vous avez indiqué.",
+    "whatsapp": "Écrivez-moi sur WhatsApp",
+    "explore": "En attendant, jetez un œil aux rikmas actives et à la démo en direct sur le site.",
+    "exploreCta": "Voir les rikmas actives",
+    "done": "Fermer"
+  },
+  "bot": {
+    "intro": "Bonjour - je suis là pour vous aider à trouver la bonne façon de commencer avec 1💗1. Que voulez-vous faire ?",
+    "demo": "Voir une démo personnelle",
+    "register": "Lancer une rikma / s’inscrire",
+    "question": "J’ai une question",
+    "questionPrompt": "J’ai une question sur 1💗1",
+    "haveAccount": "Vous avez déjà un compte ? Connectez-vous"
+  }
+}

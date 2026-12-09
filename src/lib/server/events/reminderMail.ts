@@ -12,7 +12,7 @@ import { buildIcs } from '$lib/events/ics';
 import type { MailKind } from '$lib/events/reminders';
 import { buildConfirmation, formatWhen, mailLang, renderMail, type MailButton } from './mail';
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
 type Copy = { subject: string; lead: string; note?: string };
 
 const COPY: Record<Lang, Record<Exclude<MailKind, 'confirm'>, Copy> & { buttons: Record<string, string> }> = {
@@ -75,6 +75,18 @@ const COPY: Record<Lang, Record<Exclude<MailKind, 'confirm'>, Copy> & { buttons:
     promoted: { subject: 'Se liberó un lugar: {{title}}', lead: '¡Se liberó un lugar y es tuyo!', note: 'Adjuntamos un archivo de calendario. La entrada se abre en tu página de registro 15 minutos antes del inicio.' },
     newDate: { subject: 'Nueva fecha: {{title}}', lead: 'Se abrió una nueva fecha para el evento del que pediste noticias.' },
     buttons: { myPage: 'Mi registro', join: 'Unirme ahora', recording: 'Ver la grabación', next: 'El siguiente paso', eventPage: 'Página del evento', pick: 'Elegir fecha', whenNew: 'La nueva hora' }
+  },
+  fr: {
+    d1: { subject: 'Demain : {{title}}', lead: 'Petit rappel — à demain.', note: 'L’accès s’ouvre sur votre page d’inscription 15 minutes avant le début.' },
+    h1: { subject: 'Dans une heure : {{title}}', lead: 'Nous commençons dans une heure.', note: 'L’accès s’ouvre sur votre page d’inscription 15 minutes avant le début.' },
+    live: { subject: 'C’est commencé : {{title}}', lead: 'L’événement vient de commencer — vous pouvez encore nous rejoindre.' },
+    thanks: { subject: 'Merci d’être venu : {{title}}', lead: 'Merci d’avoir été avec nous !' },
+    missed: { subject: 'Vous l’avez manqué ? {{title}}', lead: 'Nous ne vous avons pas vu cette fois — ça arrive.', note: 'Vous pouvez vous inscrire à la prochaine date sur la page de l’événement.' },
+    moved: { subject: 'La date a changé : {{title}}', lead: 'La date à laquelle vous êtes inscrit a changé.', note: 'Un fichier de calendrier mis à jour est joint. Si le nouvel horaire ne vous convient pas, choisissez une autre date sur la page de l’événement.' },
+    cancelled: { subject: 'La date a été annulée : {{title}}', lead: 'La date à laquelle vous êtes inscrit a été annulée. Désolés pour ce changement.', note: 'Vous pouvez choisir une autre date sur la page de l’événement.' },
+    promoted: { subject: 'Une place s’est libérée : {{title}}', lead: 'Une place s’est libérée, et elle est pour vous !', note: 'Un fichier de calendrier est joint. L’accès s’ouvre sur votre page d’inscription 15 minutes avant le début.' },
+    newDate: { subject: 'Une nouvelle date : {{title}}', lead: 'Une nouvelle date est ouverte pour l’événement dont vous vouliez être informé.' },
+    buttons: { myPage: 'Mon inscription', join: 'Rejoindre maintenant', recording: 'Voir l’enregistrement', next: 'L’étape suivante', eventPage: 'Page de l’événement', pick: 'Choisir une date', whenNew: 'Le nouvel horaire' }
   },
   zh: {
     d1: { subject: '明天：{{title}}', lead: '温馨提醒——我们明天见。', note: '入场入口会在开始前 15 分钟出现在您的报名页面上。' },
