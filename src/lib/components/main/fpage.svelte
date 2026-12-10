@@ -2,7 +2,7 @@
   /**
    * The homepage — the root of the site.
    *
-   * Not another marketplace: the place where what people agreed actually
+   * Your agreement center: the place where what people agreed actually
    * happens (docs/tbd/PLAN_HOMEPAGE_AS_MANAGER.md). The page reads as one
    * argument, each act answering the question the previous one left:
    *
@@ -354,9 +354,8 @@
   <section id="top" class="hm-hero" bind:this={heroEl}>
     <div class="hm-hero-copy">
       <span class="hm-not">
-        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-          <circle cx="10" cy="10" r="8" />
-          <path d="M4.5 15.5 15.5 4.5" />
+        <svg viewBox="0 0 26 24" width="18" height="17" aria-hidden="true">
+          <path d="M13 22C6 17 2 13 2 8a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 24 8c0 5-4 9-11 14z" />
         </svg>
         {$t('home.mgr.hero.eyebrow')}
       </span>
@@ -1485,7 +1484,7 @@
     }
   }
 
-  /* "Not another marketplace": a small seal, not the headline */
+  /* "Your agreement center": the badge that names the place, right above the headline */
   .hm-not {
     display: inline-flex;
     align-items: center;
@@ -1494,16 +1493,13 @@
     border-radius: var(--hm-pill);
     background: var(--hm-surface);
     border: 1px solid var(--hm-line);
-    font-size: 14px;
+    font-size: 17px;
     font-weight: 800;
     letter-spacing: 0.4px;
-    color: var(--hm-ink2);
+    color: var(--hm-ink);
   }
   .hm-not svg {
-    fill: none;
-    stroke: var(--hm-accent);
-    stroke-width: 2.2;
-    stroke-linecap: round;
+    fill: var(--hm-accent);
   }
 
   .hm-cta-row {
