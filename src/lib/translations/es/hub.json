@@ -26,7 +26,8 @@
     "moach": "Cerebro",
     "me": "Mi perfil",
     "feed": "Esperándote",
-    "myRequests": "Mis solicitudes"
+    "myRequests": "Mis solicitudes",
+    "opportunities": "Oportunidades"
   },
   "brief": {
     "title": "Resumen diario",
@@ -84,5 +85,79 @@
     "wishTitle": "Cuéntanos qué quieres crear",
     "wishDesc": "El concierge desglosa tu pedido y te conecta con socios adecuados",
     "wishCta": "Hacer un pedido"
+  },
+  "opps": {
+    "title": "Mis oportunidades",
+    "sub": "Lo que pegaste y lo que tu agente encontró en la web. Solo tú ves esta bandeja, y nada de aquí se ha enviado a nadie.",
+    "back": "Volver al inicio",
+    "loading": "Cargando…",
+    "notReady": "La bandeja de oportunidades aún no está activada. Se abrirá tras la próxima actualización.",
+    "failed": "No se pudo cargar la bandeja.",
+    "retry": "Reintentar",
+    "moveFailed": "No se guardó. Inténtalo de nuevo.",
+    "empty": "Aún no hay nada. Pega algo que hayas visto o dale a tu agente una clave para que busque por ti.",
+    "emptyTab": "Nada en esta vista.",
+    "open": "Abrir en la fuente",
+    "remote": "Remoto",
+    "trustSelf": "Lo añadiste tú",
+    "trustAgent": "Lo encontró un agente, sin verificar",
+    "tab": {
+      "all": "Todas",
+      "new": "Nuevas",
+      "saved": "Guardadas",
+      "acting": "En marcha"
+    },
+    "status": {
+      "new": "Nueva",
+      "saved": "Guardada",
+      "acting": "En marcha",
+      "archived": "Aparte",
+      "converted": "Convertida en trabajo"
+    },
+    "move": {
+      "saved": "Guardar",
+      "acting": "Me pongo",
+      "new": "Volver a nuevas",
+      "archived": "Dejar aparte"
+    },
+    "comp": {
+      "cash": "Pagado",
+      "equity": "Participación",
+      "mixed": "Pago + participación",
+      "barter": "Trueque",
+      "volunteer": "Voluntariado",
+      "unknown": "Sin indicar"
+    },
+    "paste": {
+      "title": "Tráela tú",
+      "sub": "Pega una publicación, un anuncio o un mensaje que te reenviaron, con su enlace si lo tiene.",
+      "textPh": "Pega el texto aquí",
+      "urlPh": "https://… (opcional)",
+      "add": "Añadir a mi bandeja",
+      "adding": "Añadiendo…",
+      "created": "Añadida.",
+      "duplicate": "Ya está en tu bandeja.",
+      "invalid": "Añade texto o un enlace válido.",
+      "overQuota": "Llegaste al límite de hoy. Inténtalo mañana.",
+      "failed": "No se añadió. Inténtalo de nuevo."
+    },
+    "prefs": {
+      "title": "Lo que busco",
+      "sub": "Tu agente lee exactamente esto cuando busca por ti.",
+      "seeking": "Busco",
+      "seekingPh": "p. ej.: trabajo de UX para proyectos sociales, un socio para una panadería",
+      "offering": "Puedo ofrecer",
+      "offeringPh": "p. ej.: 10 horas semanales de diseño de producto, un espacio para talleres",
+      "accept": "Formas de pago que me sirven",
+      "perWeek": "Como máximo por semana:",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saved": "Guardado.",
+      "failed": "No se guardó. Inténtalo de nuevo."
+    },
+    "agent": {
+      "title": "Una clave para mi agente",
+      "sub": "Deja que un agente de IA que navega por la web busque por ti y traiga aquí lo que encuentre."
+    }
   }
 }

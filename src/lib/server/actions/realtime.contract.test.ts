@@ -50,6 +50,9 @@ const READ_ONLY = new Set([
   'getStipendWork',
   'getMyApplications',
   'getUserForums',
+  // The member's own opportunity box, read (PLAN_DISCOVERY_NETWORK stage 2).
+  'listMyOpportunities',
+  'getDiscoveryPrefs',
   // Write nothing: they exist for the notification they send.
   'githubIssueClosed',
   'githubWorkClaimable',

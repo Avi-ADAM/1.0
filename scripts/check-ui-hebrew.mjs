@@ -86,6 +86,7 @@ const FILES = [
     'src/lib/components/main/amana.svelte',
     'src/routes/(reg)/forum/+page.svelte',
     'src/routes/(reg)/hub/+page.svelte',
+    'src/routes/(reg)/hub/opportunities/+page.svelte',
     'src/routes/(reg)/me/+page.svelte',
     'src/routes/(regandnon)/project/[id]/join/+page.svelte',
     // The rikma partnerships tab (PLAN_RIKMA_AS_PARTNER K3).

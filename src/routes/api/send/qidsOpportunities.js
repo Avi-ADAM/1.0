@@ -69,5 +69,23 @@ export const opportunityQids = {
         }
       }
     }
+  }`,
+
+  // Whose is it? The status change checks the owner before it writes.
+  'opportunityOwner': `query OpportunityOwner($id: ID!) {
+    opportunity(id: $id) { data { id attributes { status importedBy { data { id } } } } }
+  }`,
+
+  // The member moves their own item: saved, acting on it, put aside, back to new.
+  'opportunityUpdate': `mutation OpportunityUpdate($id: ID!, $data: OpportunityInput!) {
+    updateOpportunity(id: $id, data: $data) { data { id attributes { status } } }
+  }`,
+
+  'discoveryPrefCreate': `mutation DiscoveryPrefCreate($data: DiscoveryPrefInput!) {
+    createDiscoveryPref(data: $data) { data { id } }
+  }`,
+
+  'discoveryPrefUpdate': `mutation DiscoveryPrefUpdate($id: ID!, $data: DiscoveryPrefInput!) {
+    updateDiscoveryPref(id: $id, data: $data) { data { id } }
   }`
 };

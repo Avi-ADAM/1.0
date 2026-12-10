@@ -25,7 +25,8 @@
     "moach": "大脑",
     "me": "我的个人资料",
     "feed": "等待您处理",
-    "myRequests": "我的申请"
+    "myRequests": "我的申请",
+    "opportunities": "机会"
   },
   "brief": {
     "title": "每日简报",
@@ -83,5 +84,79 @@
     "wishTitle": "告诉我们您想创造什么",
     "wishDesc": "礼宾服务会拆解您的需求，并为您匹配合适的伙伴",
     "wishCta": "提出需求"
+  },
+  "opps": {
+    "title": "我的机会",
+    "sub": "您粘贴的内容，以及您自己的代理在网上找到的内容。这个收件箱只有您能看到，这里的内容没有发给任何人。",
+    "back": "返回主页",
+    "loading": "加载中…",
+    "notReady": "机会收件箱尚未开启，将在下次更新后开放。",
+    "failed": "无法加载收件箱。",
+    "retry": "重试",
+    "moveFailed": "未能保存，请重试。",
+    "empty": "这里还没有内容。粘贴您看到的内容，或给您的代理一把密钥让它替您寻找。",
+    "emptyTab": "此视图中没有内容。",
+    "open": "在来源处打开",
+    "remote": "远程",
+    "trustSelf": "您自己添加的",
+    "trustAgent": "代理找到的，未经核实",
+    "tab": {
+      "all": "全部",
+      "new": "新的",
+      "saved": "已保存",
+      "acting": "进行中"
+    },
+    "status": {
+      "new": "新的",
+      "saved": "已保存",
+      "acting": "进行中",
+      "archived": "已搁置",
+      "converted": "已转为工作"
+    },
+    "move": {
+      "saved": "保存",
+      "acting": "我来跟进",
+      "new": "移回新的",
+      "archived": "搁置"
+    },
+    "comp": {
+      "cash": "有偿",
+      "equity": "股权",
+      "mixed": "报酬 + 股权",
+      "barter": "以物易物",
+      "volunteer": "志愿",
+      "unknown": "未说明"
+    },
+    "paste": {
+      "title": "自己添加",
+      "sub": "粘贴一条帖子、广告或别人转给您的消息，如有链接也一并粘贴。",
+      "textPh": "在此粘贴文字",
+      "urlPh": "https://…（可选）",
+      "add": "加入我的收件箱",
+      "adding": "正在添加…",
+      "created": "已添加。",
+      "duplicate": "已在您的收件箱中。",
+      "invalid": "请添加文字或有效链接。",
+      "overQuota": "已达到今天的上限，请明天再试。",
+      "failed": "未能添加，请重试。"
+    },
+    "prefs": {
+      "title": "我在找什么",
+      "sub": "您的代理替您搜索时读取的正是这些内容。",
+      "seeking": "我在找",
+      "seekingPh": "例如：社会项目的 UX 工作，面包店的合伙人",
+      "offering": "我能提供",
+      "offeringPh": "例如：每周 10 小时产品设计，一个工作坊场地",
+      "accept": "适合我的报酬方式",
+      "perWeek": "每周最多：",
+      "save": "保存",
+      "saving": "正在保存…",
+      "saved": "已保存。",
+      "failed": "未能保存，请重试。"
+    },
+    "agent": {
+      "title": "给我的代理一把密钥",
+      "sub": "让一个能上网的 AI 代理替您寻找，并把找到的带到这里。"
+    }
   }
 }

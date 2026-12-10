@@ -25,7 +25,8 @@
     "moach": "Brain",
     "me": "My profile",
     "feed": "Waiting for you",
-    "myRequests": "My requests"
+    "myRequests": "My requests",
+    "opportunities": "Opportunities"
   },
   "brief": {
     "title": "Daily brief",
@@ -83,5 +84,79 @@
     "wishTitle": "Tell us what you want to create",
     "wishDesc": "The concierge breaks down your request and connects you with matching partners",
     "wishCta": "Make a request"
+  },
+  "opps": {
+    "title": "My opportunities",
+    "sub": "What you pasted and what your own agent found on the web. Only you see this box. Nothing here was sent to anyone.",
+    "back": "Back to the hub",
+    "loading": "Loading…",
+    "notReady": "The opportunity box is not switched on yet. It will open after the next update.",
+    "failed": "The box could not be loaded.",
+    "retry": "Try again",
+    "moveFailed": "That did not save. Try again.",
+    "empty": "Nothing here yet. Paste something you saw, or give your agent a key to look for you.",
+    "emptyTab": "Nothing in this view.",
+    "open": "Open at the source",
+    "remote": "Remote",
+    "trustSelf": "You added this",
+    "trustAgent": "Found by an agent, not checked",
+    "tab": {
+      "all": "All",
+      "new": "New",
+      "saved": "Saved",
+      "acting": "On it"
+    },
+    "status": {
+      "new": "New",
+      "saved": "Saved",
+      "acting": "On it",
+      "archived": "Put aside",
+      "converted": "Turned into work"
+    },
+    "move": {
+      "saved": "Save",
+      "acting": "I'm on it",
+      "new": "Back to new",
+      "archived": "Put aside"
+    },
+    "comp": {
+      "cash": "Paid",
+      "equity": "Equity",
+      "mixed": "Paid + equity",
+      "barter": "Barter",
+      "volunteer": "Volunteer",
+      "unknown": "Not stated"
+    },
+    "paste": {
+      "title": "Bring one in",
+      "sub": "Paste a post, an ad or a message someone forwarded you, with its link if it has one.",
+      "textPh": "Paste the text here",
+      "urlPh": "https://… (optional)",
+      "add": "Add to my box",
+      "adding": "Adding…",
+      "created": "Added.",
+      "duplicate": "Already in your box.",
+      "invalid": "Add some text or a working link.",
+      "overQuota": "That is today's limit. Try again tomorrow.",
+      "failed": "It was not added. Try again."
+    },
+    "prefs": {
+      "title": "What I am looking for",
+      "sub": "Your agent reads exactly this when it searches for you.",
+      "seeking": "I am looking for",
+      "seekingPh": "e.g. UX work for social projects, a partner for a bakery",
+      "offering": "I can offer",
+      "offeringPh": "e.g. 10 hours a week of product design, a workshop space",
+      "accept": "Ways of being paid that suit me",
+      "perWeek": "At most this many a week:",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "failed": "It was not saved. Try again."
+    },
+    "agent": {
+      "title": "A key for my agent",
+      "sub": "Let an AI agent that browses the web look for you and bring finds here."
+    }
   }
 }

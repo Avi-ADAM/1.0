@@ -747,10 +747,27 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
 | מפתח צר "לסוכן שלי": scopes ‏`opportunities:read`/`write`, בלי רקמה. ב-MCP הוא מגיע ל-3 הכלים בלבד, לא לרקמות/משאלות/שיחות | `apiKeys.ts` (`opportunitiesAgentKey`), `/api/api-keys` (`purpose:'opportunities'`), `keyAccess.ts` (`PERSONAL_CAPABILITIES`), `guard.ts`, `keyPolicy.ts` |
 | כרטיס בהגדרות MCP: יצירת מפתח, כתובות MCP ו-REST, ופרומפט לדוגמה | `AgentKeyCard.svelte`, `mcp.agentKey.*` ב-6 שפות |
 
-**חוב ידוע:** הקליטה לא עוברת דרך Action System. MCP ו-REST קוראים ל-`ingestOpportunities` ישירות, כמו כלי MCP
-קיימים. action config (`submitOpportunity`) ייכנס יחד עם ממשק ההדבקה ב-hub, ואז שלושת הערוצים יעברו דרכו.
-**לא נבנה:** תיבת הגילוי ב-hub (שלב 3), עריכת `discovery-pref` בממשק, `promptGuard` בקליטה (הטקסט נשמר כנתון.
-סוכני צ'אט מסננים תוצאות כלים ב-`toolResultGuard`, ופלט ה-MCP נושא הערה "טקסט של צד שלישי").
+**ערוצים וכללים:** MCP ו-REST קוראים ל-`ingestOpportunities` ישירות, כמו כלי MCP קיימים. האתר עובר דרך Action
+System (למטה). שלושתם עוברים באותה "דלת", כך שהכללים (בעלות, נרמול, כפילות, מכסה) זהים.
+**לא נבנה:** `promptGuard` בקליטה (הטקסט נשמר כנתון. סוכני צ'אט מסננים תוצאות כלים ב-`toolResultGuard`, ופלט
+ה-MCP נושא הערה "טקסט של צד שלישי").
+
+### מה נבנה: התיבה באתר, שלב 2 (2026-12-10)
+
+| מה | איפה |
+|---|---|
+| 5 actions על `context.userId` בלבד: `submitOpportunities` (הדבקה, `source:'paste'`, `trust:'self'`), `listMyOpportunities`, `setOpportunityStatus` (new/saved/acting/archived. `converted` שמור לזרימת ההמרה), `getDiscoveryPrefs`, `saveDiscoveryPrefs`. לפני הפריסה כל אחד מחזיר `{ ready:false }` | `src/lib/server/actions/configs/opportunityActions.ts` |
+| שינוי סטטוס בודק בעלות. פריט של מישהו אחר נקרא "לא נמצא", ושום דבר לא נכתב | `src/lib/server/opportunities/manage.ts` (+test) |
+| נרמול "מה אני מחפש": טקסט מנוקה וחסום, רק צורות תמורה מוכרות, 1–50 בשבוע. `mode` לא משתנה מהטופס | `src/lib/opportunities/prefs.ts` (+test) |
+| qids: `opportunityOwner`, `opportunityUpdate`, `discoveryPrefCreate`, `discoveryPrefUpdate` (`serviceAdmin`) | `qidsOpportunities.js` |
+| `/hub/opportunities`: הדבקה (טקסט + קישור), לשוניות הכול/חדשות/שמורות/בטיפול, כרטיס עם "לפתוח במקור" (`noreferrer nofollow`), סימון "סוכן מצא, לא נבדק" מול "הוספתם בעצמכם", טופס "מה אני מחפש/ת", וקישור למפתח הסוכן. קיצור דרך 🛰️ בבית | `src/routes/(reg)/hub/opportunities/`, `src/lib/components/hub/opportunities/`, `hub.nav.opportunities`, `hub.opps.*` ב-6 שפות |
+
+"לשים בצד" (`archived`) הוא "לא" על פתק פרטי של החבר/ה עצמו/ה, לא על הצעה של מישהו. לכן הוא לא נוגע בעקרון
+"אין לא מוחלט", ו-`check:no-veto` עובר.
+
+**נשאר בשלב 2:** מייל נכנס (החלטה 3 עדיין פתוחה), והמרה של הזדמנות למשימה פתוחה או למשאלה (`converted`).
+**שלב 3 הבא:** ההזדמנויות נכנסות למנוע ההתאמה (`match-suggestion` עם `opportunity`), נימוק קצר ב-LLM ל-3 הראשונות,
+ו"לא רלוונטי" כפידבק.
 
 **סדר פריסה:**
 1. לפרוס את `1.0b` (ענף `ccr-1e76d3b4-jzqx74` → `shabab`). הכתיבות רצות בטוקן השירות, אבל אם רוצים לקרוא את

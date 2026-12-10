@@ -464,6 +464,7 @@ export const READ_QIDS = [
   "opportunitiesSchema",
   "opportunityByKeys",
   "opportunityCountSince",
+  "opportunityOwner",
   "orderMailByRef",
   "orderShippingById",
   "orderStockMoves",

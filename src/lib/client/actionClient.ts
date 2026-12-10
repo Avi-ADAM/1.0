@@ -555,6 +555,12 @@ export type ActionKey =
   | 'proposePromoPolicy'
   | 'setMatanotDiscovery'
   | 'refreshMySuggestions'
+  // The member's own opportunity box (PLAN_DISCOVERY_NETWORK stage 2)
+  | 'submitOpportunities'
+  | 'listMyOpportunities'
+  | 'setOpportunityStatus'
+  | 'getDiscoveryPrefs'
+  | 'saveDiscoveryPrefs'
   | 'declineSpForMashaabim'
   | 'reportRecurringSaleCycle'
   | 'customerReportRecurringSaleCycle'

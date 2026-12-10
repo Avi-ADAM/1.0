@@ -176,6 +176,10 @@ export interface OpportunityRow {
   url: string | null;
   sourceName: string | null;
   agentName: string | null;
+  /** How it came in: paste / email / mcp / webhook… */
+  source: string | null;
+  /** `self` = the member typed it; `unverified` = software found it on someone else's site. */
+  trust: string;
   compensation: string;
   budget: { min: number | null; max: number | null; currency: string | null } | null;
   location: string | null;
@@ -207,6 +211,8 @@ export function shapeOpportunities(data: any): OpportunityRow[] {
       url: str(a.sourceUrl) || null,
       sourceName: str(a.sourceName) || null,
       agentName: str(a.agentName) || null,
+      source: str(a.source) || null,
+      trust: str(a.trust) || 'unverified',
       compensation: str(a.compensation) || 'unknown',
       budget: min != null || max != null ? { min, max, currency: str(a.currency) || null } : null,
       location: str(a.locationText) || null,
