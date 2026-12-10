@@ -138,8 +138,10 @@ export const submitOpportunityTool = createTool({
 export const listMyOpportunitiesTool = createTool({
   id: 'listMyOpportunities',
   description:
-    "The opportunities already in THIS user's 1lev1 box (brought in by them or their agents), newest first, with the " +
-    'link, what is offered in return and the status. Check it before searching again, so you bring only new things.',
+    "The opportunities already in THIS user's 1lev1 box (brought in by them or their agents), best fit first, with the " +
+    'link, what is offered in return, the status, the fit (fitScore 0-100 and the matched words) and the user\'s own ' +
+    'feedback ("relevant" / "notRelevant"). Check it before searching again, so you bring only new things - and bring ' +
+    'more like the ones they marked relevant, fewer like the ones they marked notRelevant.',
   inputSchema: z.object({
     limit: z.number().int().min(1).max(50).optional().describe('Maximum rows, default 20.')
   }),

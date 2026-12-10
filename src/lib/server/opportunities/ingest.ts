@@ -26,6 +26,8 @@ import {
   type OpportunityInput,
   type OpportunitySource
 } from '../../opportunities/normalize';
+import { byFit, type FitReasons } from '../../opportunities/fit';
+import { fitFields, loadFitProfile, rescore } from './fit';
 
 export const DAILY_CAP = 50;
 export const BATCH_MAX = 20;
@@ -110,6 +112,9 @@ export async function ingestOpportunities(
   const already = Number(countRes?.data?.opportunities?.meta?.pagination?.total ?? 0);
   let remaining = Math.max(0, DAILY_CAP - (Number.isFinite(already) ? already : 0));
 
+  // Scored as it arrives, so the box opens sorted. No profile = unscored, still stored.
+  const profile = await loadFitProfile(uid, exec);
+
   const agentName = typeof meta.agentName === 'string' ? meta.agentName.trim().slice(0, 80) || null : null;
   const results: ItemResult[] = [];
   let created = 0;
@@ -134,13 +139,21 @@ export async function ingestOpportunities(
       continue;
     }
 
+    // Found by software on someone else's site: nobody vouched for it yet.
+    // Only what the member typed in themselves counts as their own word.
+    const trust = meta.source === 'paste' || meta.source === 'email' ? 'self' : 'unverified';
     const data = {
       ...v,
       source: meta.source,
       agentName,
-      // Found by software on someone else's site: nobody vouched for it yet.
-      // Only what the member typed in themselves counts as their own word.
-      trust: meta.source === 'paste' || meta.source === 'email' ? 'self' : 'unverified',
+      trust,
+      ...(profile
+        ? fitFields(
+            { title: v.title, summary: v.summary, skills: v.skillWords, compensation: v.compensation, trust },
+            profile,
+            now
+          )
+        : {}),
       // Nobody behind an imported item agreed to be contacted by us (§2.2 rule 4).
       contactPolicy: 'via_source_only',
       visibility: 'private',
@@ -189,6 +202,15 @@ export interface OpportunityRow {
   seenAt: string | null;
   expiresAt: string | null;
   createdAt: string | null;
+  /** 0–100 against the member's skills and brief (stage 3); null until scored. */
+  fitScore: number | null;
+  /** The exact words that made the score. */
+  fit: FitReasons | null;
+  /** A one-sentence explanation in `reasonLang`, written by a model for the top few. */
+  reason: string | null;
+  reasonLang: string | null;
+  /** The member's own "fits me / doesn't fit". */
+  feedback: 'relevant' | 'notRelevant' | null;
 }
 
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
@@ -196,6 +218,16 @@ const num = (v: unknown): number | null => {
   const n = typeof v === 'string' ? Number(v) : typeof v === 'number' ? v : NaN;
   return Number.isFinite(n) ? n : null;
 };
+
+function shapeReasons(v: any): FitReasons | null {
+  if (!v || typeof v !== 'object') return null;
+  const list = (x: unknown) => (Array.isArray(x) ? x.filter((w) => typeof w === 'string').slice(0, 6) : []);
+  return {
+    skills: list(v.skills),
+    words: list(v.words),
+    compensation: v.compensation === 'match' || v.compensation === 'mismatch' ? v.compensation : null
+  };
+}
 
 export function shapeOpportunities(data: any): OpportunityRow[] {
   const rows: any[] = Array.isArray(data?.opportunities?.data) ? data.opportunities.data : [];
@@ -221,7 +253,12 @@ export function shapeOpportunities(data: any): OpportunityRow[] {
       status: str(a.status) || 'new',
       seenAt: str(a.seenAt) || null,
       expiresAt: str(a.expiresAt) || null,
-      createdAt: str(a.createdAt) || null
+      createdAt: str(a.createdAt) || null,
+      fitScore: num(a.fitScore),
+      fit: shapeReasons(a.fitReasons),
+      reason: str(a.reasonText) || null,
+      reasonLang: str(a.reasonLang) || null,
+      feedback: a.feedback === 'relevant' || a.feedback === 'notRelevant' ? a.feedback : null
     };
   });
 }
@@ -238,7 +275,9 @@ export async function listOpportunities(
     now: new Date(now).toISOString(),
     limit: Math.min(Math.max(1, Math.floor(limit) || 10), 50)
   });
-  return { ok: true, rows: shapeOpportunities(res?.data) };
+  const rows = shapeOpportunities(res?.data);
+  const profile = await loadFitProfile(String(userId), exec);
+  return { ok: true, rows: byFit(profile ? await rescore(rows, profile, exec, now) : rows) };
 }
 
 /** What the member seeks and offers, as their own agent reads it. Null = not set yet. */

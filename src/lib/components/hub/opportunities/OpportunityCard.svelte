@@ -7,14 +7,32 @@
    * no referrer. Nobody behind it agreed to be contacted by us, so the only way
    * to act is at the source.
    */
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { fitBand } from '$lib/opportunities/fit';
   import type { OpportunityRow } from '$lib/server/opportunities/ingest';
 
   let {
     item,
     busy = false,
-    onstatus
-  }: { item: OpportunityRow; busy?: boolean; onstatus: (status: string) => void } = $props();
+    onstatus,
+    onfeedback
+  }: {
+    item: OpportunityRow;
+    busy?: boolean;
+    onstatus: (status: string) => void;
+    onfeedback: (feedback: 'relevant' | 'notRelevant' | null) => void;
+  } = $props();
+
+  // Why it fits, from the words that made the score (stage 3) — always there,
+  // no model needed. The model's sentence, when one was written, only in the
+  // reader's own language.
+  const band = $derived(fitBand(item.fitScore));
+  const matched = $derived([...(item.fit?.skills ?? []), ...(item.fit?.words ?? [])].slice(0, 6));
+  const reason = $derived(item.reason && item.reasonLang === $locale ? item.reason : '');
+
+  function rate(f: 'relevant' | 'notRelevant') {
+    onfeedback(item.feedback === f ? null : f);
+  }
 
   const moves = $derived(
     (
@@ -48,6 +66,24 @@
     {/if}
   </div>
 
+  {#if band}
+    <div class="mt-2 rounded-xl bg-white/5 px-3 py-2">
+      <p class="text-[11px] font-bold text-white/90">{$t(`hub.opps.fit.${band}`)}</p>
+      {#if matched.length}
+        <p class="mt-0.5 text-[11px] text-white/70">
+          {$t('hub.opps.fit.because')}
+          {#each matched as w, i (w)}<span dir="auto" class="font-semibold">{w}</span>{i < matched.length - 1 ? ', ' : ''}{/each}
+        </p>
+      {/if}
+      {#if item.fit?.compensation}
+        <p class="mt-0.5 text-[11px] text-white/70">{$t(`hub.opps.fit.comp_${item.fit.compensation}`)}</p>
+      {/if}
+      {#if reason}
+        <p class="mt-1 text-[11px] text-white/80"><span class="text-white/50">✨ {$t('hub.opps.fit.ai')}</span> <span dir="auto">{reason}</span></p>
+      {/if}
+    </div>
+  {/if}
+
   <p class="mt-1 text-[11px] text-white/50">
     {item.trust === 'self' ? $t('hub.opps.trustSelf') : $t('hub.opps.trustAgent')}
     {#if via}· <span dir="auto">{via}</span>{/if}
@@ -78,6 +114,24 @@
         class="text-xs font-bold text-white bg-white/10 rounded-full px-3 py-1.5 no-underline"
       >{$t('hub.opps.open')} ↗</a>
     {/if}
+    <span class="ms-auto flex items-center gap-1" role="group" aria-label={$t('hub.opps.feedback.label')}>
+      <button
+        type="button"
+        disabled={busy}
+        aria-pressed={item.feedback === 'relevant'}
+        title={$t('hub.opps.feedback.relevant')}
+        class="text-xs rounded-full px-2 py-1 border disabled:opacity-40 {item.feedback === 'relevant' ? 'bg-white text-bluesun border-white' : 'border-white/15 text-white/80'}"
+        onclick={() => rate('relevant')}
+      >👍 <span class="sr-only">{$t('hub.opps.feedback.relevant')}</span></button>
+      <button
+        type="button"
+        disabled={busy}
+        aria-pressed={item.feedback === 'notRelevant'}
+        title={$t('hub.opps.feedback.notRelevant')}
+        class="text-xs rounded-full px-2 py-1 border disabled:opacity-40 {item.feedback === 'notRelevant' ? 'bg-white text-bluesun border-white' : 'border-white/15 text-white/80'}"
+        onclick={() => rate('notRelevant')}
+      >👎 <span class="sr-only">{$t('hub.opps.feedback.notRelevant')}</span></button>
+    </span>
     {#each moves as [s, icon] (s)}
       <button
         type="button"

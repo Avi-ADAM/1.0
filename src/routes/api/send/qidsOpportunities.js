@@ -11,7 +11,8 @@
 
 const OPPORTUNITY_FIELDS = `kind title summary sourceUrl canonicalUrl sourceName sourceRef source agentName
         seenAt contentHash compensation budgetMin budgetMax currency locationText remote skillWords
-        trust contactPolicy visibility status expiresAt createdAt`;
+        trust contactPolicy visibility status expiresAt createdAt
+        fitScore fitReasons fitAt reasonText reasonLang feedback`;
 
 export const opportunityQids = {
   // Is the collection deployed? A missing type fails validation; an empty table answers [].
@@ -87,5 +88,38 @@ export const opportunityQids = {
 
   'discoveryPrefUpdate': `mutation DiscoveryPrefUpdate($id: ID!, $data: DiscoveryPrefInput!) {
     updateDiscoveryPref(id: $id, data: $data) { data { id } }
+  }`,
+
+  // What an item is scored against (stage 3, src/lib/opportunities/fit.ts): the
+  // member's skill and role names in every locale Strapi holds, and their brief.
+  // Relation lists default to 10 rows in GraphQL, hence the explicit limits.
+  'opportunityFitProfile': `query OpportunityFitProfile($uid: ID!) {
+    usersPermissionsUser(id: $uid) {
+      data {
+        id
+        attributes {
+          skills(pagination: { limit: 100 }) {
+            data { attributes { skillName localizations { data { attributes { skillName } } } } }
+          }
+          tafkidims(pagination: { limit: 100 }) {
+            data { attributes { roleDescription localizations { data { attributes { roleDescription } } } } }
+          }
+        }
+      }
+    }
+    discoveryPrefs(filters: { user: { id: { eq: $uid } } }, pagination: { limit: 1 }) {
+      data { attributes { seeking offering compensationAccept } }
+    }
+  }`,
+
+  // The weekly precision report (§5.3): what members rated, and the fit it had.
+  'opportunityRatedSince': `query OpportunityRatedSince($since: DateTime!, $start: Int!) {
+    opportunities(
+      filters: { feedbackAt: { gte: $since }, feedback: { notNull: true } }
+      pagination: { start: $start, limit: 100 }
+    ) {
+      data { id attributes { fitScore fitReasons feedback } }
+      meta { pagination { total } }
+    }
   }`
 };

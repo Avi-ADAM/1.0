@@ -845,6 +845,8 @@ export const qidsAccess = {
   'opportunityUpdate': { allow: ['serviceAdmin'] },
   'discoveryPrefCreate': { allow: ['serviceAdmin'] },
   'discoveryPrefUpdate': { allow: ['serviceAdmin'] },
+  'opportunityFitProfile': { allow: ['serviceAdmin'] },
+  'opportunityRatedSince': { allow: ['serviceAdmin'] },
   'growthProspectsSchema': { allow: ['serviceAdmin'] },
   'growthProspects': { allow: ['serviceAdmin'] },
   'growthProspectByUid': { allow: ['serviceAdmin'] },

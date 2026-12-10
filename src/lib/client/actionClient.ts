@@ -559,6 +559,7 @@ export type ActionKey =
   | 'submitOpportunities'
   | 'listMyOpportunities'
   | 'setOpportunityStatus'
+  | 'setOpportunityFeedback'
   | 'getDiscoveryPrefs'
   | 'saveDiscoveryPrefs'
   | 'declineSpForMashaabim'

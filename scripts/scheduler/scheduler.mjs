@@ -326,6 +326,31 @@ const JOBS = [
     onSuccess(state, now) {
       state.lastDay = dayKey(now);
     }
+  },
+  {
+    name: 'opportunity-precision',
+    description: 'weekly precision report of the opportunity fit — counts only, writes nothing',
+    // PLAN_DISCOVERY_NETWORK §5.3. Mondays from 08:00; a box that was down on
+    // Monday runs on its next day up, once per ISO week.
+    path: CRON_SECRET
+      ? `/api/cron/opportunity-precision?key=${encodeURIComponent(CRON_SECRET)}`
+      : '/api/cron/opportunity-precision',
+    timeoutMs: num('SCHEDULER_OPPORTUNITY_PRECISION_TIMEOUT_SECONDS', 120) * 1000,
+    due(now, state) {
+      const monday = new Date(now);
+      monday.setHours(0, 0, 0, 0);
+      monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+      const week = dayKey(monday);
+      if (state.lastWeek === week) return null;
+      if (now.getDay() === 1 && now.getHours() < num('SCHEDULER_OPPORTUNITY_PRECISION_HOUR', 8)) return null;
+      return `week of ${week} not reported yet`;
+    },
+    onSuccess(state, now) {
+      const monday = new Date(now);
+      monday.setHours(0, 0, 0, 0);
+      monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+      state.lastWeek = dayKey(monday);
+    }
   }
 ];
 

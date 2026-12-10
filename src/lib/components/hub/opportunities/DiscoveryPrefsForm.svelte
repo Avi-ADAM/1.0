@@ -8,7 +8,7 @@
   import { executeAction } from '$lib/client/actionClient';
   import type { DiscoveryPrefs } from '$lib/server/opportunities/ingest';
 
-  let { prefs }: { prefs: DiscoveryPrefs | null } = $props();
+  let { prefs, onsaved }: { prefs: DiscoveryPrefs | null; onsaved?: () => void } = $props();
 
   const COMPS = ['cash', 'equity', 'mixed', 'barter', 'volunteer'] as const;
 
@@ -43,7 +43,11 @@
       });
       if (!res.success) note = $t('hub.opps.prefs.failed');
       else if (res.data?.ready === false) note = $t('hub.opps.notReady');
-      else note = $t('hub.opps.prefs.saved');
+      else {
+        note = $t('hub.opps.prefs.saved');
+        // The box is scored against this brief: read it again, re-sorted.
+        onsaved?.();
+      }
     } catch {
       note = $t('hub.opps.prefs.failed');
     } finally {

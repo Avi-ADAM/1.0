@@ -448,6 +448,12 @@ suggestion" emails. The lev page reads them via qid `209levMatchSuggestions` —
 do **not** reintroduce client-side matching over per-skill `open_missions`
 pulls in query 83.
 
+**Opportunities are not suggestions.** An `opportunity` (what a member pasted or
+their own agent found, `docs/inprogress/PLAN_DISCOVERY_NETWORK.md`) already has
+one owner, so its fit lives on the row (`fitScore`, `fitReasons`, `feedback`),
+scored text-to-text by `src/lib/opportunities/fit.ts` — never a
+`match-suggestion` row, which the heart reads as missions and resources only.
+
 **A held skill always qualifies.** Missing roles/skills and work-way mismatch
 only *rank* a suggestion (`computeMissionMatchScore` → `qualifies`), and both
 engine directions score through the same function with the same `unheld` rule —

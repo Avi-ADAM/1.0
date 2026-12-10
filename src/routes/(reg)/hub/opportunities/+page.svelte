@@ -65,6 +65,20 @@
     }
   }
 
+  async function rate(item: OpportunityRow, feedback: 'relevant' | 'notRelevant' | null) {
+    busyId = item.id;
+    moveFailed = false;
+    try {
+      const res = await executeAction('setOpportunityFeedback', { opportunityId: item.id, feedback: feedback ?? '' });
+      if (!res.success || res.data?.ready === false) throw new Error('feedback');
+      rows = rows.map((r) => (r.id === item.id ? { ...r, feedback } : r));
+    } catch {
+      moveFailed = true;
+    } finally {
+      busyId = '';
+    }
+  }
+
   onMount(load);
 </script>
 
@@ -78,6 +92,7 @@
       </a>
       <h1 class="mt-2 text-xl font-bold">🛰️ {$t('hub.opps.title')}</h1>
       <p class="mt-1 text-sm text-white/70">{$t('hub.opps.sub')}</p>
+      <p class="mt-1 text-xs text-white/50">{$t('hub.opps.sorted')}</p>
     </header>
 
     {#if phase === 'loading'}
@@ -110,7 +125,12 @@
         {#if shown.length}
           <div class="mt-3 space-y-3">
             {#each shown as item (item.id)}
-              <OpportunityCard {item} busy={busyId === item.id} onstatus={(s) => move(item, s)} />
+              <OpportunityCard
+                {item}
+                busy={busyId === item.id}
+                onstatus={(s) => move(item, s)}
+                onfeedback={(f) => rate(item, f)}
+              />
             {/each}
           </div>
         {:else}
@@ -118,7 +138,7 @@
         {/if}
       </section>
 
-      <DiscoveryPrefsForm {prefs} />
+      <DiscoveryPrefsForm {prefs} onsaved={load} />
 
       <a
         href="/me/settings/mcp"

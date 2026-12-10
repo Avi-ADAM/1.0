@@ -157,6 +157,21 @@
     "agent": {
       "title": "给我的代理一把密钥",
       "sub": "让一个能上网的 AI 代理替您寻找，并把找到的带到这里。"
+    },
+    "sorted": "按您的技能和您写下的需求，最合适的排在前面。",
+    "fit": {
+      "strong": "非常适合您",
+      "good": "适合您",
+      "partial": "部分适合",
+      "because": "匹配：",
+      "comp_match": "报酬方式适合您",
+      "comp_mismatch": "报酬方式与您说的合适方式不同",
+      "ai": "AI："
+    },
+    "feedback": {
+      "label": "这适合您吗？",
+      "relevant": "适合我",
+      "notRelevant": "不适合我"
     }
   }
 }

@@ -17,6 +17,44 @@ export type MemberStatus = (typeof MEMBER_STATUSES)[number];
 
 type Fail = { ok: false; code: 'NOT_READY' | 'NOT_FOUND' | 'BAD_STATUS'; message: string };
 
+/** The id when the row is the caller's own; null otherwise — missing and foreign read the same. */
+async function ownedId(userId: string, opportunityId: unknown, exec: Exec): Promise<string | null> {
+  const id = String(opportunityId ?? '').trim();
+  if (!/^\d{1,12}$/.test(id)) return null;
+  const res = await exec('opportunityOwner', { id });
+  const owner = res?.data?.opportunity?.data?.attributes?.importedBy?.data?.id;
+  return owner != null && String(owner) === String(userId) ? id : null;
+}
+
+export const FEEDBACK = ['relevant', 'notRelevant'] as const;
+export type Feedback = (typeof FEEDBACK)[number];
+
+/**
+ * The member's own "fits me / doesn't fit" on one of their items (§5.3). It
+ * changes nothing but the row: the weekly report reads it to tell whether the
+ * weights in fit.ts are right. `null` takes it back.
+ */
+export async function setOpportunityFeedback(
+  userId: string,
+  opportunityId: string,
+  feedback: string | null,
+  exec: Exec,
+  now: number = Date.now()
+): Promise<{ ok: true; id: string; feedback: Feedback | null } | Fail> {
+  if (feedback !== null && !(FEEDBACK as readonly string[]).includes(feedback)) {
+    return { ok: false, code: 'BAD_STATUS', message: `feedback must be one of ${FEEDBACK.join(', ')} or null` };
+  }
+  if (!(await opportunitiesReady(exec, now))) return { ok: false, code: 'NOT_READY', message: NOT_READY_MESSAGE };
+  const id = await ownedId(userId, opportunityId, exec);
+  if (!id) return { ok: false, code: 'NOT_FOUND', message: 'No such opportunity.' };
+  const upd = await exec('opportunityUpdate', {
+    id,
+    data: { feedback, feedbackAt: feedback ? new Date(now).toISOString() : null }
+  });
+  if (upd?.errors?.length) throw new Error(`opportunityUpdate failed: ${JSON.stringify(upd.errors)}`);
+  return { ok: true, id, feedback: feedback as Feedback | null };
+}
+
 export async function setOpportunityStatus(
   userId: string,
   opportunityId: string,
@@ -29,14 +67,8 @@ export async function setOpportunityStatus(
   }
   if (!(await opportunitiesReady(exec, now))) return { ok: false, code: 'NOT_READY', message: NOT_READY_MESSAGE };
 
-  const id = String(opportunityId ?? '').trim();
-  if (!/^\d{1,12}$/.test(id)) return { ok: false, code: 'NOT_FOUND', message: 'No such opportunity.' };
-
-  const res = await exec('opportunityOwner', { id });
-  const owner = res?.data?.opportunity?.data?.attributes?.importedBy?.data?.id;
-  if (owner == null || String(owner) !== String(userId)) {
-    return { ok: false, code: 'NOT_FOUND', message: 'No such opportunity.' };
-  }
+  const id = await ownedId(userId, opportunityId, exec);
+  if (!id) return { ok: false, code: 'NOT_FOUND', message: 'No such opportunity.' };
   const upd = await exec('opportunityUpdate', { id, data: { status } });
   if (upd?.errors?.length) throw new Error(`opportunityUpdate failed: ${JSON.stringify(upd.errors)}`);
   return { ok: true, id, status: status as MemberStatus };

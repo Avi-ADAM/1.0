@@ -14,7 +14,18 @@
 import type { ActionConfig } from '../types.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { ingestOpportunities, listOpportunities, BATCH_MAX } from '$lib/server/opportunities/ingest';
-import { setOpportunityStatus, getDiscoveryPrefs, saveDiscoveryPrefs, MEMBER_STATUSES } from '$lib/server/opportunities/manage';
+import {
+  setOpportunityStatus,
+  setOpportunityFeedback,
+  getDiscoveryPrefs,
+  saveDiscoveryPrefs,
+  MEMBER_STATUSES,
+  FEEDBACK
+} from '$lib/server/opportunities/manage';
+import { loadFitProfile } from '$lib/server/opportunities/fit';
+import { ensureReasons, reasonsEnabled } from '$lib/server/opportunities/reason';
+import { reasonModel } from '$lib/server/opportunities/reasonModel';
+import { env } from '$env/dynamic/private';
 import { strapiExec } from '$lib/server/opportunities/strapi';
 
 const own = {
@@ -51,9 +62,17 @@ export const listMyOpportunitiesConfig: ActionConfig = {
   key: 'listMyOpportunities',
   description: 'The member\'s own opportunity box, newest first',
   graphqlOperation: async (params, context) => {
-    const r = await listOpportunities(String(context.userId), Number(params.limit ?? 50), strapiExec(context.fetch));
+    const exec = strapiExec(context.fetch);
+    const r = await listOpportunities(String(context.userId), Number(params.limit ?? 50), exec);
     if (r.ok === false) return { success: true, data: { ready: false, rows: [] } };
-    return { success: true, data: { ready: true, rows: r.rows } };
+    let rows = r.rows;
+    // A sentence on why, for the top few — only when switched on (reason.ts).
+    const generate = reasonsEnabled(env) ? reasonModel(env.GEMINI_API_KEY) : null;
+    if (generate && rows.some((x) => (x.fitScore ?? 0) > 0)) {
+      const profile = await loadFitProfile(String(context.userId), exec);
+      if (profile) rows = await ensureReasons(rows, profile, String(context.lang || 'he'), exec, generate);
+    }
+    return { success: true, data: { ready: true, rows } };
   },
   paramSchema: { limit: { type: 'number', required: false } },
   authRules: jwt,
@@ -78,6 +97,32 @@ export const setOpportunityStatusConfig: ActionConfig = {
       required: true,
       validate: (v) => (MEMBER_STATUSES as readonly string[]).includes(v),
       description: MEMBER_STATUSES.join(' | ')
+    }
+  },
+  authRules: jwt,
+  updateStrategy: { type: 'none' },
+  realtime: own
+};
+
+export const setOpportunityFeedbackConfig: ActionConfig = {
+  key: 'setOpportunityFeedback',
+  description: 'The member\'s own "fits me / doesn\'t fit" on one of their opportunities',
+  graphqlOperation: async (params, context) => {
+    const fb = params.feedback == null || params.feedback === '' ? null : String(params.feedback);
+    const r = await setOpportunityFeedback(String(context.userId), String(params.opportunityId), fb, strapiExec(context.fetch));
+    if (r.ok === false) {
+      if (r.code === 'NOT_READY') return { success: true, data: { ready: false } };
+      throw new Error(r.message);
+    }
+    return { success: true, data: { ready: true, id: r.id, feedback: r.feedback } };
+  },
+  paramSchema: {
+    opportunityId: { type: 'string', required: true },
+    feedback: {
+      type: 'string',
+      required: false,
+      validate: (v) => v == null || v === '' || (FEEDBACK as readonly string[]).includes(v),
+      description: `${FEEDBACK.join(' | ')} | empty to take it back`
     }
   },
   authRules: jwt,
@@ -119,6 +164,7 @@ export const opportunityActionConfigs: ActionConfig[] = [
   submitOpportunitiesConfig,
   listMyOpportunitiesConfig,
   setOpportunityStatusConfig,
+  setOpportunityFeedbackConfig,
   getDiscoveryPrefsConfig,
   saveDiscoveryPrefsConfig
 ];

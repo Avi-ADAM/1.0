@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { setOpportunityStatus, saveDiscoveryPrefs, getDiscoveryPrefs } from './manage';
+import { setOpportunityStatus, saveDiscoveryPrefs, getDiscoveryPrefs, setOpportunityFeedback } from './manage';
 import { resetReadiness, type Exec } from './ingest';
 
 function fakeExec(owner: string | null, prefs: any = null) {
@@ -67,5 +67,20 @@ describe('discovery prefs', () => {
 
   it('reads null before anything was saved', async () => {
     expect(await getDiscoveryPrefs('7', fakeExec(null).exec)).toEqual({ ok: true, prefs: null });
+  });
+});
+
+describe('setOpportunityFeedback', () => {
+  it('records the owner\'s rating with its time, and takes it back with null', async () => {
+    const { exec, calls } = fakeExec('7');
+    expect(await setOpportunityFeedback('7', '12', 'notRelevant', exec, 1000)).toEqual({ ok: true, id: '12', feedback: 'notRelevant' });
+    expect(calls.at(-1)?.v).toEqual({ id: '12', data: { feedback: 'notRelevant', feedbackAt: new Date(1000).toISOString() } });
+    await setOpportunityFeedback('7', '12', null, exec);
+    expect(calls.at(-1)?.v.data).toEqual({ feedback: null, feedbackAt: null });
+  });
+
+  it('cannot rate someone else\'s item, or with an unknown value', async () => {
+    expect(await setOpportunityFeedback('7', '12', 'relevant', fakeExec('8').exec)).toMatchObject({ code: 'NOT_FOUND' });
+    expect(await setOpportunityFeedback('7', '12', 'spam', fakeExec('7').exec)).toMatchObject({ code: 'BAD_STATUS' });
   });
 });

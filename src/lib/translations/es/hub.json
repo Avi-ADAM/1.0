@@ -158,6 +158,21 @@
     "agent": {
       "title": "Una clave para mi agente",
       "sub": "Deja que un agente de IA que navega por la web busque por ti y traiga aquí lo que encuentre."
+    },
+    "sorted": "Las que mejor encajan primero, según tus habilidades y lo que escribiste que buscas.",
+    "fit": {
+      "strong": "Encaja muy bien contigo",
+      "good": "Encaja contigo",
+      "partial": "Encaja en parte",
+      "because": "Coincide en:",
+      "comp_match": "La forma de pago te sirve",
+      "comp_mismatch": "Paga de otra forma que la que dijiste que te sirve",
+      "ai": "IA:"
+    },
+    "feedback": {
+      "label": "¿Te encaja?",
+      "relevant": "Me encaja",
+      "notRelevant": "No me encaja"
     }
   }
 }

@@ -157,6 +157,21 @@
     "agent": {
       "title": "A key for my agent",
       "sub": "Let an AI agent that browses the web look for you and bring finds here."
+    },
+    "sorted": "Best fit first, by your skills and what you wrote you are looking for.",
+    "fit": {
+      "strong": "Strong fit for you",
+      "good": "Good fit for you",
+      "partial": "Partial fit",
+      "because": "Matches:",
+      "comp_match": "The way it pays suits you",
+      "comp_mismatch": "Pays differently from what you said suits you",
+      "ai": "AI:"
+    },
+    "feedback": {
+      "label": "Does this fit you?",
+      "relevant": "Fits me",
+      "notRelevant": "Doesn't fit me"
     }
   }
 }
