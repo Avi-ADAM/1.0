@@ -154,7 +154,9 @@ export interface McpToolPolicy {
 /** Throws McpDenied unless an integration key may call a tool with this policy. */
 export function assertIntegrationAllows(toolId: string, policy: McpToolPolicy, grants: string[] | undefined): void {
   if (!grants) return;
-  if (policy.keyScope && policy.project && grants.includes(policy.keyScope)) return;
+  // Same rule as keyAccess.integrationAllows: a rikma tool on the key's rikma,
+  // or a personal tool for a personal capability key (opportunities:*).
+  if (policy.keyScope && (policy.project || policy.personal) && grants.includes(policy.keyScope)) return;
   throw new McpDenied(
     `This API key was made for a rikma integration (${grants.join(', ') || 'no capabilities'}) and cannot use ` +
       `${toolId}. For personal tools connect with a personal MCP key (npx 1lev1-mcp, or Settings -> API keys).`
@@ -192,8 +194,9 @@ async function checkPolicy(toolId: string, policy: McpToolPolicy, input: any): P
   const integration = !ctx?.isInternalBot && ctx?.keyGrants ? ctx.keyGrants : undefined;
   if (integration) {
     assertIntegrationAllows(toolId, policy, integration);
-    // Never "unrestricted": an integration key with no rikma reaches nothing.
-    if (!keyProjects?.length) throw new McpDenied('This API key is not tied to a rikma.');
+    // Never "unrestricted": an integration key with no rikma reaches no rikma
+    // tool. A personal tool needs none — its records are the key owner's own.
+    if (!policy.personal && !keyProjects?.length) throw new McpDenied('This API key is not tied to a rikma.');
   }
 
   if (!ctx?.isInternalBot && keyProjects?.length && policy.personal) {

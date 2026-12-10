@@ -730,6 +730,34 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
 לא בפסקה, כי ה-payload של הבריף נושא ספירות בלבד. זה עובר ל-PR ג׳ עם `CollaborationLedger`.
 `DigestLang` לא הורחב: הפסקה מנוסחת בדפדפן ב-`$t()` בכל 6 השפות, וההרחבה נדרשת רק כשהמייל נשלח.
 
+### מה נבנה: "הדלת" לסוכן חיצוני (2026-12-10, מוקדם משלב 2 וחלק משלב 5)
+
+בקשת בעל המוצר: לחבר סוכן AI שגולש ברשת (Stav AI או כל סוכן אחר) כך שיחפש הזדמנויות ויחבר אותן ל-1lev1.
+העיקרון נשאר: **1lev1 לא סורק את הרשת.** הסוכן של המשתמש מחפש, 1lev1 הוא דלת אחת שמנרמלת, מסירה כפילויות,
+מגבילה כמות ומכניסה לתיבה פרטית. שום דבר לא מתפרסם, ואף אחד לא נפנה בלי לחיצה של אדם.
+
+| מה | איפה |
+|---|---|
+| ישויות `opportunity` ו-`discovery-pref` (+ קשרים ב-User/Project) | ריפו `1.0b`, `src/api/opportunity`, `src/api/discovery-pref` |
+| נרמול טהור: ניקוי תווים נסתרים/bidi, `canonicalUrl` (רק http/s, בלי פרמטרי מעקב), `inferCompensation`, `contentKey`/`urlKey` לכל משתמש | `src/lib/opportunities/normalize.ts` (+test, fast-check) |
+| קליטה: ספירה ב-24 שעות (`DAILY_CAP` 50, `BATCH_MAX` 20), כפילות לפי `contentKey`/`urlKey`, יצירה עם `trust:'unverified'` לסוכן (`self` להדבקה/מייל), `contactPolicy:'via_source_only'`, `visibility:'private'`. בדיקת מוכנות (`opportunitiesSchema`) עד ש-1.0b נפרס | `src/lib/server/opportunities/ingest.ts` (+test) |
+| qids: `opportunitiesSchema`, `opportunityByKeys`, `opportunityCountSince`, `opportunityCreate`, `myOpportunities`, `discoveryPrefFor`, כולם `serviceAdmin` | `src/routes/api/send/qidsOpportunities.js` |
+| 3 כלי MCP אישיים: `getDiscoveryPrefsTool`, `submitOpportunityTool`, `listMyOpportunitiesTool` | `src/mastra/tools/opportunityTools.ts`, `toolManifest.ts`, `instructions.ts` (צעד 0a) |
+| REST לסוכן/אוטומציה שלא מדברים MCP: ‏`POST`/`GET /api/v1/opportunities`, ‏503 + `Retry-After` עד הפריסה | `src/routes/api/v1/opportunities/+server.ts` (+test) |
+| מפתח צר "לסוכן שלי": scopes ‏`opportunities:read`/`write`, בלי רקמה. ב-MCP הוא מגיע ל-3 הכלים בלבד, לא לרקמות/משאלות/שיחות | `apiKeys.ts` (`opportunitiesAgentKey`), `/api/api-keys` (`purpose:'opportunities'`), `keyAccess.ts` (`PERSONAL_CAPABILITIES`), `guard.ts`, `keyPolicy.ts` |
+| כרטיס בהגדרות MCP: יצירת מפתח, כתובות MCP ו-REST, ופרומפט לדוגמה | `AgentKeyCard.svelte`, `mcp.agentKey.*` ב-6 שפות |
+
+**חוב ידוע:** הקליטה לא עוברת דרך Action System. MCP ו-REST קוראים ל-`ingestOpportunities` ישירות, כמו כלי MCP
+קיימים. action config (`submitOpportunity`) ייכנס יחד עם ממשק ההדבקה ב-hub, ואז שלושת הערוצים יעברו דרכו.
+**לא נבנה:** תיבת הגילוי ב-hub (שלב 3), עריכת `discovery-pref` בממשק, `promptGuard` בקליטה (הטקסט נשמר כנתון.
+סוכני צ'אט מסננים תוצאות כלים ב-`toolResultGuard`, ופלט ה-MCP נושא הערה "טקסט של צד שלישי").
+
+**סדר פריסה:**
+1. לפרוס את `1.0b` (ענף `ccr-1e76d3b4-jzqx74` → `shabab`). הכתיבות רצות בטוקן השירות, אבל אם רוצים לקרוא את
+   הישויות מ-Strapi admin או ב-JWT, לסמן הרשאות לתפקידים.
+2. ב-`1.0`: `npm run types:update`, ‏`npm run validate:qids`.
+3. לפרוס את `1.0`. עד שלב 1, כלי ה-MCP מחזירים "עוד לא זמין" וה-REST עונה 503. שום דבר לא נשבר.
+
 ### החלטות שצריך מבעל המוצר לפני שמתחילים
 
 > ב-PR א׳ נלקחו ברירות המחדל: (1) כן, `/` למחובר עובר ל-`/hub`. (2) `KpiBar` יורד לשורה

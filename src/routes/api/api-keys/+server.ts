@@ -2,7 +2,7 @@
 
 import { json, error }      from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { generateApiKey, mcpRikmaKey } from '$lib/server/apiKeys';
+import { generateApiKey, mcpRikmaKey, opportunitiesAgentKey } from '$lib/server/apiKeys';
 import { webhookSecretForKey } from '$lib/server/webhooks/secret';
 import { invalidateWebhookTargets } from '$lib/server/webhooks/targets';
 import { normalizeOrigin, publicLeadKeyRefusal } from '$lib/server/leadsApi';
@@ -109,6 +109,36 @@ async function loadOwnedKey(id: string, jwt: string) {
   return data;
 }
 
+// ─── the member's own agent key (opportunities only) ──────────────
+
+async function mintOpportunitiesKey(userId: number, jwt: string) {
+  const { name, scopes } = opportunitiesAgentKey();
+  const listRes = await fetch(`${STRAPI_URL}/api/api-keys?filters[name][$eq]=${encodeURIComponent(name)}`, {
+    headers: { Authorization: `Bearer ${jwt}` }
+  });
+  if (listRes.ok) {
+    const { data: existing } = await listRes.json();
+    for (const k of existing ?? []) {
+      await fetch(`${STRAPI_URL}/api/api-keys/${k.id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${jwt}` } });
+    }
+  }
+  const { raw, hash, prefix } = generateApiKey(userId);
+  const res = await fetch(`${STRAPI_URL}/api/api-keys`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
+    body: JSON.stringify({
+      data: { name, key_hash: hash, key_prefix: prefix, users_permissions_user: userId, scopes, revoked: false }
+    })
+  });
+  if (!res.ok) {
+    const b = await res.json().catch(() => ({}));
+    throw error(res.status, b?.error?.message ?? 'Strapi error');
+  }
+  const { data: created } = await res.json();
+  // Shown once, never stored.
+  return json({ id: created.id, name, prefix, raw, scopes, callbackUrl: null, webhookSecret: null }, { status: 201 });
+}
+
 // ─── POST — create a new key ──────────────────────────────────────
 
 export const POST: RequestHandler = async ({ request, cookies, locals }) => {
@@ -131,6 +161,14 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
   //    here, never taken from the body.
   const mcpKey = bodyIn?.purpose === 'mcp' ? (projectId ? mcpRikmaKey(projectId) : null) : undefined;
   if (mcpKey === null) throw error(400, 'An MCP rikma key needs a projectId');
+  //  - Settings → "a key for my agent": { purpose: 'opportunities' } ⇒ a key with
+  //    no rikma that can do nothing but read what the member seeks and hand in
+  //    opportunities to their own box (PLAN_DISCOVERY_NETWORK §6.2). One per
+  //    member; re-minting replaces it. Name and scope are fixed here.
+  if (bodyIn?.purpose === 'opportunities') {
+    if (projectId) throw error(400, 'An agent key belongs to a person, not a rikma');
+    return mintOpportunitiesKey(userId, jwt);
+  }
   const explicitScopes = !mcpKey && bodyIn?.scopes != null;
   const scopes: unknown = mcpKey ? mcpKey.scopes : explicitScopes ? normalizeScopes(bodyIn.scopes) : SALES_API_SCOPES;
   const callbackUrl = normalizeCallbackUrl(bodyIn?.callbackUrl);

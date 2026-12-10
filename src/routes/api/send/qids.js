@@ -7,6 +7,7 @@ import { playbookQids } from './qidsPlaybooks.js';
 import { shippingQids } from './qidsShipping.js';
 import { eventsQids } from './qidsEvents.js';
 import { growthQids } from './qidsGrowth.js';
+import { opportunityQids } from './qidsOpportunities.js';
 import { splitScheduleQids } from './qidsSplitSchedule.js';
 import { decisionRoundQids } from './qidsDecisionRounds.js';
 
@@ -19192,6 +19193,7 @@ ${PROMO_DECISION_FIELDS}
   ...shippingQids,
   ...eventsQids,
   ...growthQids,
+  ...opportunityQids,
   ...splitScheduleQids,
   ...decisionRoundQids
 };

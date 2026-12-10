@@ -39,10 +39,26 @@ function isCapabilityList(raw: unknown): raw is unknown[] {
   return Array.isArray(raw) && raw.some((s) => String(s).includes(':'));
 }
 
+/**
+ * Capabilities a key may carry WITHOUT a rikma: the member's own agent working
+ * for the member alone (PLAN_DISCOVERY_NETWORK §6.2). A key holding only these
+ * reaches the `personal` tools whose `keyScope` it names — and nothing else:
+ * not the member's rikmas, not their wishes, not their conversations.
+ */
+export const PERSONAL_CAPABILITIES = ['opportunities:read', 'opportunities:write'] as const;
+
+function isPersonalCapabilityList(grants: string[]): boolean {
+  return grants.length > 0 && grants.every((g) => (PERSONAL_CAPABILITIES as readonly string[]).includes(g));
+}
+
 export function mcpKeyAccess(key: { project?: { id: string } | null; scopes: unknown }): McpKeyAccess {
   const pid = key.project?.id != null && String(key.project.id) !== '' ? String(key.project.id) : null;
 
   if (isCapabilityList(key.scopes)) {
+    const grants = (key.scopes as unknown[]).map(String).filter(Boolean);
+    // A personal capability key: no rikma, and none needed — its tools are the
+    // member's own box. `projects` stays absent, which `personalAllows` needs.
+    if (!pid && isPersonalCapabilityList(grants)) return { ops: [], integrationGrants: grants };
     return {
       // An integration key with no rikma reaches nothing: `projects` must never
       // be empty here, because an empty list reads as "unrestricted".
@@ -61,9 +77,14 @@ export function mcpKeyAccess(key: { project?: { id: string } | null; scopes: unk
 }
 
 /** Whether an integration key may list/call a tool with this policy. Personal and MCP rikma keys: always. */
-export function integrationAllows(policy: { keyScope?: string; project?: string }, access: Pick<McpKeyAccess, 'integrationGrants'>): boolean {
+export function integrationAllows(
+  policy: { keyScope?: string; project?: string; personal?: true },
+  access: Pick<McpKeyAccess, 'integrationGrants'>
+): boolean {
   if (!access.integrationGrants) return true;
-  return !!policy.keyScope && !!policy.project && access.integrationGrants.includes(policy.keyScope);
+  if (!policy.keyScope || !access.integrationGrants.includes(policy.keyScope)) return false;
+  // A rikma tool on the key's own rikma, or a personal tool for a personal capability.
+  return !!policy.project || !!policy.personal;
 }
 
 /** Whether a key may see a `personal` tool: only a key that is not limited to some rikmas. */

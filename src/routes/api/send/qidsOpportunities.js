@@ -1,0 +1,73 @@
+// Opportunities a member's own agent brought in from the web, and what the
+// member seeks and offers (`api::opportunity`, `api::discovery-pref`,
+// docs/inprogress/PLAN_DISCOVERY_NETWORK.md §3.2, §6.2). Spread into `qids` in
+// qids.js; dependency-free for the same reason qids.js is.
+//
+// Every one is `serviceAdmin` in qidsAccess.js: an opportunity is private to the
+// member who imported it, and the only door in or out is the server
+// (src/lib/server/opportunities/), which always passes the VERIFIED caller as
+// `$uid` — the key owner over MCP / the public API, the session user on the
+// site. A client never names whose opportunities it reads.
+
+const OPPORTUNITY_FIELDS = `kind title summary sourceUrl canonicalUrl sourceName sourceRef source agentName
+        seenAt contentHash compensation budgetMin budgetMax currency locationText remote skillWords
+        trust contactPolicy visibility status expiresAt createdAt`;
+
+export const opportunityQids = {
+  // Is the collection deployed? A missing type fails validation; an empty table answers [].
+  'opportunitiesSchema': `query OpportunitiesSchema {
+    opportunities(pagination: { limit: 1 }) { data { id } }
+  }`,
+
+  // The duplicate check: the same text, or the same page, already held by this member.
+  'opportunityByKeys': `query OpportunityByKeys($contentKey: String!, $urlKey: String!) {
+    opportunities(
+      filters: { or: [{ contentKey: { eq: $contentKey } }, { urlKey: { eq: $urlKey } }] }
+      pagination: { limit: 1 }
+    ) {
+      data { id attributes { status importedBy { data { id } } } }
+    }
+  }`,
+
+  // How many this member brought in since $since — the daily cap.
+  'opportunityCountSince': `query OpportunityCountSince($uid: ID!, $since: DateTime!) {
+    opportunities(
+      filters: { importedBy: { id: { eq: $uid } }, createdAt: { gte: $since } }
+      pagination: { limit: 1 }
+    ) {
+      meta { pagination { total } }
+    }
+  }`,
+
+  'opportunityCreate': `mutation OpportunityCreate($data: OpportunityInput!) {
+    createOpportunity(data: $data) { data { id } }
+  }`,
+
+  // The member's own box, newest first. Archived and expired rows stay out;
+  // a bare ne would drop the NULL-status rows, hence the or.
+  'myOpportunities': `query MyOpportunities($uid: ID!, $now: DateTime!, $limit: Int!) {
+    opportunities(
+      filters: {
+        importedBy: { id: { eq: $uid } }
+        or: [{ status: { null: true } }, { status: { ne: "archived" } }]
+        expiresAt: { gt: $now }
+      }
+      sort: ["createdAt:desc"]
+      pagination: { limit: $limit }
+    ) {
+      data { id attributes { ${OPPORTUNITY_FIELDS} } }
+    }
+  }`,
+
+  // What the member seeks and offers, for their own agent.
+  'discoveryPrefFor': `query DiscoveryPrefFor($uid: ID!) {
+    discoveryPrefs(filters: { user: { id: { eq: $uid } } }, pagination: { limit: 1 }) {
+      data {
+        id
+        attributes {
+          mode seeking offering compensationAccept maxPerWeek allowDrafts allowSendFor externalSearch
+        }
+      }
+    }
+  }`
+};
