@@ -65,6 +65,10 @@
   /** @type {HTMLElement | undefined} */
   let stage = $state();
   let narrow = $state(false);
+  /* A wide screen tall enough to hold the whole picture while it sews. On a
+     shorter one, pinning it would squeeze the stage to a few hundred pixels
+     while the notes keep their type size, and everything piles up. */
+  let tall = $state(false);
   let reduced = $state(false);
   let mounted = $state(false);
   /* 1 = sewn. The server and a no-motion visitor get the finished picture. */
@@ -72,6 +76,8 @@
 
   let G = $derived(narrow ? NARROW : WIDE);
   let scrolly = $derived(mounted && $sceneVisible && !reduced);
+  /* pin the picture and sew on the scroll track — only when it fits */
+  let pinned = $derived(scrolly && !narrow && tall);
 
   /** Mirror an x coordinate into the reading direction. */
   const mx = (/** @type {number} */ x) => ($isRtl ? G.W - x : x);
@@ -135,7 +141,7 @@
       return;
     }
     const vh = window.innerHeight;
-    if (narrow) {
+    if (!pinned) {
       const r = stage.getBoundingClientRect();
       p = clamp((vh * 0.82 - r.top) / (r.height * 0.85));
     } else {
@@ -152,18 +158,22 @@
 
   onMount(() => {
     const wide = window.matchMedia('(min-width: 900px)');
+    const high = window.matchMedia('(min-height: 880px)');
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sync = () => {
       narrow = !wide.matches;
+      tall = high.matches;
       reduced = rm.matches;
       schedule();
     };
     sync();
     mounted = true;
     wide.addEventListener('change', sync);
+    high.addEventListener('change', sync);
     rm.addEventListener('change', sync);
     return () => {
       wide.removeEventListener('change', sync);
+      high.removeEventListener('change', sync);
       rm.removeEventListener('change', sync);
     };
   });
@@ -171,6 +181,7 @@
   $effect(() => {
     // re-measure whenever motion is switched on or off
     void scrolly;
+    void pinned;
     schedule();
   });
 
@@ -182,7 +193,7 @@
 <section
   id="stitch"
   class="ss"
-  class:ss-scrolly={scrolly && !narrow}
+  class:ss-scrolly={pinned}
   bind:this={root}
   aria-labelledby="ss-title"
 >
