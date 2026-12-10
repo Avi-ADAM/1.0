@@ -9,10 +9,15 @@ const profile = (over: Partial<FitProfile> = {}): FitProfile => ({ skills: [], b
 
 describe('words', () => {
   it('drops stop words and short tokens, strips niqqud and one Hebrew prefix', () => {
-    expect(words('The UX designer for you')).toEqual(['designer']);
+    expect(words('The UX designer for you')).toEqual(['ux', 'designer']);
+    expect(words('go to it')).toEqual([]);
     expect(words('לְמעצבת')).toContain('מעצבת');
     expect(words('ובמאפייה')).toContain('במאפייה');
   });
+  it('keeps the two-letter words that name a skill, and only those', () => {
+    expect(words('UX and UI by an ok AI')).toEqual(['ux', 'ui', 'ai']);
+  });
+
   it('keeps tech tokens like c++ and node.js', () => {
     expect(words('Node.js and C++ dev')).toEqual(expect.arrayContaining(['node.js', 'c++', 'dev']));
   });

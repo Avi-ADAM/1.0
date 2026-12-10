@@ -13,6 +13,14 @@
   import OpportunityCard from '$lib/components/hub/opportunities/OpportunityCard.svelte';
   import OpportunityPaste from '$lib/components/hub/opportunities/OpportunityPaste.svelte';
   import DiscoveryPrefsForm from '$lib/components/hub/opportunities/DiscoveryPrefsForm.svelte';
+  import PeopleForYou from '$lib/components/hub/opportunities/PeopleForYou.svelte';
+  import IncomingInvites from '$lib/components/hub/opportunities/IncomingInvites.svelte';
+
+  let peopleBox = $state<{ load: () => Promise<void> } | null>(null);
+  function afterPrefs() {
+    load();
+    peopleBox?.load();
+  }
 
   type Tab = 'all' | 'new' | 'saved' | 'acting';
   const TABS: Tab[] = ['all', 'new', 'saved', 'acting'];
@@ -105,6 +113,8 @@
         <button type="button" class="underline ms-1" onclick={() => { phase = 'loading'; load(); }}>{$t('hub.opps.retry')}</button>
       </p>
     {:else}
+      <IncomingInvites />
+      <PeopleForYou bind:this={peopleBox} />
       <OpportunityPaste onadded={load} />
 
       <section>
@@ -138,7 +148,7 @@
         {/if}
       </section>
 
-      <DiscoveryPrefsForm {prefs} onsaved={load} />
+      <DiscoveryPrefsForm {prefs} onsaved={afterPrefs} />
 
       <a
         href="/me/settings/mcp"

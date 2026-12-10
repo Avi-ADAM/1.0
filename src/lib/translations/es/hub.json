@@ -153,7 +153,17 @@
       "save": "Guardar",
       "saving": "Guardando…",
       "saved": "Guardado.",
-      "failed": "No se guardó. Inténtalo de nuevo."
+      "failed": "No se guardó. Inténtalo de nuevo.",
+      "mode": {
+        "title": "Quién puede encontrarme",
+        "off": "Nadie",
+        "offSub": "Ningún miembro me ve en sugerencias y no recibo sugerencias de personas.",
+        "passive": "Los miembros que encajan pueden encontrarme e invitarme",
+        "passiveSub": "Aparezco en las sugerencias de miembros cuya búsqueda encaja con la mía. Pueden invitarme; a mí no se me muestra nadie.",
+        "active": "Y también buscarme socios",
+        "activeSub": "Todo lo anterior, y veo hasta tres miembros que encajan con lo que busco, en ambos sentidos.",
+        "shown": "Quienes te reciben como sugerencia ven tu nombre, tus habilidades y lo que escribiste aquí. Nunca tu correo, teléfono o ubicación."
+      }
     },
     "agent": {
       "title": "Una clave para mi agente",
@@ -173,6 +183,63 @@
       "label": "¿Te encaja?",
       "relevant": "Me encaja",
       "notRelevant": "No me encaja"
+    },
+    "people": {
+      "title": "Socios para ti",
+      "sub": "Miembros que eligieron ser encontrados y encajan con lo que buscas, y donde lo dice, tú también encajas con lo que buscan.",
+      "off": "Para ver socios aquí, elige abajo \"Y también buscarme socios\".",
+      "needBrief": "Escribe abajo lo que buscas y aquí aparecerán los socios que encajen.",
+      "none": "Aún nadie encaja. Cuando más miembros se abran, aparecerán aquí.",
+      "theyBring": "Aportan:",
+      "youBring": "Tú les aportas:",
+      "terms": "Ambos aceptan:",
+      "seeks": "Buscan:",
+      "invite": "Invitar a mi rikma",
+      "pass": "No es para mí"
+    },
+    "invite": {
+      "title": "Invitar a {{name}}",
+      "rikma": "Rikma",
+      "pick": "Elige una rikma",
+      "items": "A qué invitarles",
+      "nothingOpen": "No hay nada abierto en esta rikma ahora. La invitación será a la rikma misma.",
+      "note": "Unas palabras tuyas",
+      "notePh": "Por qué pensaste en ellos y qué estás construyendo",
+      "draft": "Borrador con IA",
+      "drafting": "Redactando…",
+      "draftFailed": "No hay borrador ahora. Escríbelo tú o inténtalo de nuevo.",
+      "aiNote": "Redactado con IA. Léelo y hazlo tuyo: se envía en tu nombre.",
+      "binds": "La invitación no decide nada. Ven el trabajo abierto, se ofrecen si quieren y la rikma firma como siempre.",
+      "send": "Enviar la invitación",
+      "sending": "Enviando…",
+      "cancel": "Cancelar",
+      "sent": "Invitación enviada a {{name}}.",
+      "failed": "No se envió. Inténtalo de nuevo.",
+      "noRikma": "Aún no estás en una rikma con algo a lo que invitar.",
+      "openRikma": "Abrir una rikma",
+      "no": {
+        "senderDaily": "Ya enviaste las invitaciones de hoy. Inténtalo mañana.",
+        "samePerson": "Ya invitaste a este miembro este mes.",
+        "paused": "La mayoría de tus invitaciones recientes se marcaron \"no es para mí\", así que el envío está en pausa un tiempo. Vuelve a mirar quién encaja.",
+        "recipientWeekly": "Este miembro ya recibió suficientes invitaciones esta semana. Inténtalo la próxima.",
+        "NOT_OPEN": "Este miembro ya no está abierto a invitaciones.",
+        "NOT_FOUND": "No se encontró a este miembro.",
+        "NOT_YOUR_RIKMA": "Solo puedes invitar a una rikma de la que formas parte.",
+        "ALREADY_MEMBER": "Ya están en esta rikma.",
+        "BAD_ITEMS": "Algo que elegiste ya no está abierto. Elige de nuevo.",
+        "INVITE_FAILED": "No se pudo enviar la invitación ahora. Inténtalo más tarde.",
+        "failed": "No se envió. Inténtalo de nuevo."
+      }
+    },
+    "incoming": {
+      "title": "Invitaciones para ti",
+      "from": "De",
+      "items": "{{count:plural; one:1 elemento abierto; other:{{count}} elementos abiertos;}}",
+      "aiNote": "Su mensaje se redactó con IA.",
+      "how": "No se ha decidido nada. Abre la rikma para ver el trabajo; si lo quieres, ofrécete y la rikma firma.",
+      "open": "Abrir la rikma",
+      "notForMe": "No es para mí",
+      "undo": "Deshacer"
     }
   }
 }

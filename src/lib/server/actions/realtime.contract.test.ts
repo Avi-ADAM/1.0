@@ -53,6 +53,10 @@ const READ_ONLY = new Set([
   // The member's own opportunity box, read (PLAN_DISCOVERY_NETWORK stage 2).
   'listMyOpportunities',
   'getDiscoveryPrefs',
+  // Members finding members, read (stage 4). The draft writes nothing either.
+  'getPeopleForMe',
+  'getMyInviteTargets',
+  'draftPartnerInvite',
   // Write nothing: they exist for the notification they send.
   'githubIssueClosed',
   'githubWorkClaimable',

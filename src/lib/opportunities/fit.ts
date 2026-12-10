@@ -72,6 +72,9 @@ const STOP = new Set(
   ).split(/\s+/)
 );
 
+// Two-letter words that do name a skill. Every other short token is noise.
+const SHORT = new Set(['ux', 'ui', 'ai', 'ml', 'qa', 'hr', 'pr', 'bi', 'vr', 'js', 'ts', 'db', '3d', 'c#']);
+
 const HE_PREFIX = /^[ובהלמשכ](?=[א-ת]{3,})/;
 
 /** Lower-case words of a text, with niqqud and one Hebrew prefix letter removed. */
@@ -86,7 +89,7 @@ export function words(text: string): string[] {
     if (!w || STOP.has(w)) continue;
     // CJK has no spaces: a run counts if it is at least two characters.
     const cjk = /\p{Script=Han}/u.test(w);
-    if (!cjk && w.length < 3) continue;
+    if (!cjk && w.length < 3 && !SHORT.has(w)) continue;
     out.push(w);
     const bare = w.replace(HE_PREFIX, '');
     if (bare !== w && !STOP.has(bare)) out.push(bare);

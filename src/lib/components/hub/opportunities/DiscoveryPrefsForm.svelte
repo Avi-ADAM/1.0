@@ -19,6 +19,9 @@
   let offering = $state(start?.offering ?? '');
   let accept = $state<string[]>(start?.compensationAccept ?? []);
   let perWeek = $state(start?.maxPerWeek ?? 5);
+  // Who may find me (stage 4). Off unless the member chooses; see people.ts.
+  let mode = $state<'off' | 'passive' | 'active'>(start?.mode ?? 'off');
+  const MODES = ['off', 'passive', 'active'] as const;
   let busy = $state(false);
   let note = $state('');
 
@@ -32,8 +35,7 @@
     try {
       const res = await executeAction('saveDiscoveryPrefs', {
         prefs: {
-          // Keep whatever mode was set; this form is the brief, not the switch.
-          mode: start?.mode ?? 'off',
+          mode,
           seeking,
           offering,
           compensationAccept: accept,
@@ -106,6 +108,24 @@
       class="w-16 rounded-lg bg-black/20 border border-white/10 px-2 py-1 text-sm text-white"
     />
   </label>
+
+  <fieldset class="mt-4">
+    <legend class="text-xs text-white/70">{$t('hub.opps.prefs.mode.title')}</legend>
+    <div class="mt-1 space-y-1.5">
+      {#each MODES as m (m)}
+        <label class="flex items-start gap-2 text-xs text-white/85">
+          <input type="radio" name="opp-mode" value={m} bind:group={mode} class="mt-0.5" />
+          <span>
+            <span class="font-semibold">{$t(`hub.opps.prefs.mode.${m}`)}</span>
+            <span class="block text-white/55">{$t(`hub.opps.prefs.mode.${m}Sub`)}</span>
+          </span>
+        </label>
+      {/each}
+    </div>
+    {#if mode !== 'off'}
+      <p class="mt-2 text-[11px] text-white/55">{$t('hub.opps.prefs.mode.shown')}</p>
+    {/if}
+  </fieldset>
 
   <div class="mt-3 flex items-center gap-3">
     <button
