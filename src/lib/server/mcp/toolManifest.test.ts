@@ -145,14 +145,14 @@ describe('integration keys (keyScope)', () => {
     }
   });
 
-  it('an opportunities key reaches its three tools and nothing else of the account', () => {
+  it('an opportunities key reaches its four tools and nothing else of the account', () => {
     const access = mcpKeyAccess({ project: null, scopes: ['opportunities:read', 'opportunities:write'] });
     expect(access.projects).toBeUndefined();
     const open = entries
       .filter(([, e]) => integrationAllows(e, access) && personalAllows(e, access))
       .map(([n]) => n)
       .sort();
-    expect(open).toEqual(['getDiscoveryPrefsTool', 'listMyOpportunitiesTool', 'submitOpportunityTool']);
+    expect(open).toEqual(['getDiscoveryPrefsTool', 'listMyOpportunitiesTool', 'listPeopleForMeTool', 'submitOpportunityTool']);
   });
 
   it('a read-only opportunities key cannot submit', () => {

@@ -351,6 +351,22 @@ const JOBS = [
       monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
       state.lastWeek = dayKey(monday);
     }
+  },
+  {
+    name: 'discovery-queue',
+    description: "deliver member invitations that waited for the recipient's weekly cap",
+    // PLAN_DISCOVERY_NETWORK stage 4b. Every 6 hours: a week's window frees up
+    // at any hour, and a queued invitation is re-checked before it goes.
+    path: CRON_SECRET
+      ? `/api/cron/discovery-queue?key=${encodeURIComponent(CRON_SECRET)}`
+      : '/api/cron/discovery-queue',
+    timeoutMs: num('SCHEDULER_DISCOVERY_QUEUE_TIMEOUT_SECONDS', 300) * 1000,
+    due(now, state) {
+      const every = num('SCHEDULER_DISCOVERY_QUEUE_MINUTES', 360) * 60 * 1000;
+      if (!state.lastSuccess) return 'never run on this box';
+      const since = now.getTime() - Date.parse(state.lastSuccess);
+      return since >= every ? `${Math.round(since / 60000)}m since the last run` : null;
+    }
   }
 ];
 

@@ -15,7 +15,7 @@
   let people = $state<PersonCard[]>([]);
   let drafts = $state(false);
   let open = $state('');
-  let sentTo = $state<string[]>([]);
+  let sentTo = $state<Record<string, string>>({});
   let busyId = $state('');
 
   export async function load() {
@@ -84,14 +84,16 @@
               <p class="mt-1 text-[11px] text-white/60">{$t('hub.opps.people.seeks')} <span dir="auto">{p.seeking}</span></p>
             {/if}
 
-            {#if sentTo.includes(p.id)}
-              <p class="mt-2 text-xs text-white/80" role="status">✅ {$t('hub.opps.invite.sent', { name: p.username })}</p>
+            {#if sentTo[p.id]}
+              <p class="mt-2 text-xs text-white/80" role="status">
+                ✅ {sentTo[p.id] === 'queued' ? $t('hub.opps.invite.queued', { name: p.username }) : $t('hub.opps.invite.sent', { name: p.username })}
+              </p>
             {:else if open === p.id}
               <InviteComposer
                 personId={p.id}
                 username={p.username}
                 {drafts}
-                onsent={() => { sentTo = [...sentTo, p.id]; open = ''; }}
+                onsent={(r) => { sentTo = { ...sentTo, [p.id]: r }; open = ''; }}
                 oncancel={() => (open = '')}
               />
             {:else}

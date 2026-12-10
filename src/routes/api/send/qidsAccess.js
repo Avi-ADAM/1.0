@@ -858,6 +858,7 @@ export const qidsAccess = {
   'outreachUpdate': { allow: ['serviceAdmin'] },
   'outreachOwner': { allow: ['serviceAdmin'] },
   'outreachIncoming': { allow: ['serviceAdmin'] },
+  'outreachQueued': { allow: ['serviceAdmin'] },
   'discoveryInviteTargets': { allow: ['serviceAdmin'] },
   'discoveryPerson': { allow: ['serviceAdmin'] },
   'growthProspectsSchema': { allow: ['serviceAdmin'] },

@@ -5,19 +5,36 @@
    * in it, write a note (or ask for a draft and edit it), and send with my own
    * click. The invitation assigns nothing: they offer themselves, the rikma
    * signs. Every refusal (caps, not open to invitations…) is said plainly.
+   *
+   * Stage 4b: with no rikma to invite to — or by choice — "a new rikma
+   * together" founds one of mine with one open mission and invites them to it
+   * (foundRikmaWithPartner). `preset` fills the form from a link an agent
+   * prepared (preparePartnerInviteTool); sending stays this click.
    */
   import { onMount } from 'svelte';
   import { t } from '$lib/translations';
   import { executeAction } from '$lib/client/actionClient';
   import type { InviteTarget } from '$lib/server/discovery/people';
+  import type { InvitePreset } from '$lib/opportunities/inviteLink';
 
   let {
     personId,
     username,
     drafts = false,
+    preset = null,
     onsent,
     oncancel
-  }: { personId: string; username: string; drafts?: boolean; onsent: () => void; oncancel: () => void } = $props();
+  }: {
+    personId: string;
+    username: string;
+    drafts?: boolean;
+    preset?: InvitePreset | null;
+    onsent: (result: string) => void;
+    oncancel: () => void;
+  } = $props();
+
+  /** The select's value for "a new rikma together". */
+  const NEW = '__new';
 
   let rikmas = $state<InviteTarget[] | null>(null);
   let projectId = $state('');
@@ -28,17 +45,37 @@
   let busy = $state(false);
   let drafting = $state(false);
   let msg = $state('');
+  let newName = $state('');
+  let newMission = $state('');
+  let newHours = $state<number | null>(null);
+  let newRate = $state<number | null>(null);
 
   const rikma = $derived(rikmas?.find((r) => r.id === projectId) ?? null);
+  const founding = $derived(rikmas !== null && (projectId === NEW || rikmas.length === 0));
+  const canFound = $derived(newName.trim() !== '' && newMission.trim() !== '');
 
   onMount(async () => {
     try {
       const res = await executeAction('getMyInviteTargets', {});
       rikmas = res.success && res.data?.ready !== false ? (res.data?.rikmas ?? []) : [];
-      if (rikmas.length === 1) projectId = rikmas[0].id;
     } catch {
       rikmas = [];
     }
+    const list = rikmas ?? [];
+    note = preset?.note ?? '';
+    if (preset?.found) {
+      projectId = NEW;
+      newName = preset.found.projectName;
+      newMission = preset.found.missionName;
+      newHours = preset.found.nhours ?? null;
+      newRate = preset.found.valph ?? null;
+    } else if (preset?.projectId && list.some((r) => r.id === preset.projectId)) {
+      projectId = preset.projectId;
+      const r = list.find((x) => x.id === preset.projectId)!;
+      // Only what is still open — a link may be days old.
+      missionIds = (preset.missionIds ?? []).filter((id) => r.missions.some((m) => m.id === id));
+      resourceIds = (preset.resourceIds ?? []).filter((id) => r.resources.some((m) => m.id === id));
+    } else if (list.length === 1) projectId = list[0].id;
   });
 
   function toggle(list: string[], id: string) {
@@ -65,18 +102,28 @@
     busy = true;
     msg = '';
     try {
-      const res = await executeAction('sendPartnerInvite', {
-        personId,
-        projectId,
-        missionIds,
-        resourceIds,
-        note,
-        noteByAi: byAi
-      });
+      const res = founding
+        ? await executeAction('foundRikmaWithPartner', {
+            personId,
+            projectName: newName.trim(),
+            missionName: newMission.trim(),
+            nhours: newHours ?? undefined,
+            valph: newRate ?? undefined,
+            note,
+            noteByAi: byAi
+          })
+        : await executeAction('sendPartnerInvite', {
+            personId,
+            projectId,
+            missionIds,
+            resourceIds,
+            note,
+            noteByAi: byAi
+          });
       const d = res.data;
       if (!res.success) msg = $t('hub.opps.invite.failed');
       else if (d?.ready === false) msg = $t('hub.opps.notReady');
-      else if (d?.sent) onsent();
+      else if (d?.sent) onsent(String(d.result ?? 'invited'));
       else msg = $t(`hub.opps.invite.no.${d?.reason ?? d?.code ?? 'failed'}`);
     } catch {
       msg = $t('hub.opps.invite.failed');
@@ -91,23 +138,69 @@
 
   {#if rikmas === null}
     <p class="text-xs text-white/60" role="status">{$t('hub.opps.loading')}</p>
-  {:else if rikmas.length === 0}
-    <p class="text-xs text-white/70">{$t('hub.opps.invite.noRikma')}</p>
-    <a href="/moach" class="text-xs underline text-white">{$t('hub.opps.invite.openRikma')}</a>
   {:else}
-    <label class="block text-xs text-white/70">
-      {$t('hub.opps.invite.rikma')}
-      <select
-        bind:value={projectId}
-        onchange={() => { missionIds = []; resourceIds = []; }}
-        class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
-      >
-        <option value="" disabled>{$t('hub.opps.invite.pick')}</option>
-        {#each rikmas as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
-      </select>
-    </label>
+    {#if rikmas.length === 0}
+      <p class="text-xs text-white/70">{$t('hub.opps.invite.noRikma')}</p>
+    {:else}
+      <label class="block text-xs text-white/70">
+        {$t('hub.opps.invite.rikma')}
+        <select
+          bind:value={projectId}
+          onchange={() => { missionIds = []; resourceIds = []; }}
+          class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
+        >
+          <option value="" disabled>{$t('hub.opps.invite.pick')}</option>
+          {#each rikmas as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+          <option value={NEW}>✨ {$t('hub.opps.invite.found.option')}</option>
+        </select>
+      </label>
+    {/if}
 
-    {#if rikma}
+    {#if founding}
+      <div class="space-y-2">
+        <p class="text-[11px] text-white/60">{$t('hub.opps.invite.found.explain', { name: username })}</p>
+        <label class="block text-xs text-white/70">
+          {$t('hub.opps.invite.found.name')}
+          <input
+            bind:value={newName}
+            maxlength="120"
+            dir="auto"
+            placeholder={$t('hub.opps.invite.found.namePh')}
+            class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white placeholder:text-white/40"
+          />
+        </label>
+        <label class="block text-xs text-white/70">
+          {$t('hub.opps.invite.found.mission')}
+          <input
+            bind:value={newMission}
+            maxlength="120"
+            dir="auto"
+            placeholder={$t('hub.opps.invite.found.missionPh')}
+            class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white placeholder:text-white/40"
+          />
+        </label>
+        <div class="flex gap-2">
+          <label class="block flex-1 text-xs text-white/70">
+            {$t('hub.opps.invite.found.hours')}
+            <input
+              type="number"
+              min="0"
+              bind:value={newHours}
+              class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
+            />
+          </label>
+          <label class="block flex-1 text-xs text-white/70">
+            {$t('hub.opps.invite.found.rate')}
+            <input
+              type="number"
+              min="0"
+              bind:value={newRate}
+              class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-2 py-1.5 text-sm text-white"
+            />
+          </label>
+        </div>
+      </div>
+    {:else if rikma}
       {#if rikma.missions.length || rikma.resources.length}
         <fieldset>
           <legend class="text-xs text-white/70">{$t('hub.opps.invite.items')}</legend>
@@ -129,11 +222,13 @@
       {:else}
         <p class="text-xs text-white/60">{$t('hub.opps.invite.nothingOpen')}</p>
       {/if}
+    {/if}
 
+    {#if founding || rikma}
       <div>
         <div class="flex items-center justify-between gap-2">
           <label for="inv-note-{personId}" class="text-xs text-white/70">{$t('hub.opps.invite.note')}</label>
-          {#if drafts}
+          {#if drafts && !founding}
             <button type="button" disabled={drafting} class="text-xs underline text-white/80 disabled:opacity-40" onclick={draft}>
               ✨ {drafting ? $t('hub.opps.invite.drafting') : $t('hub.opps.invite.draft')}
             </button>
@@ -149,20 +244,21 @@
           class="mt-1 w-full rounded-lg bg-black/30 border border-white/10 p-2 text-sm text-white placeholder:text-white/40"
         ></textarea>
         {#if byAi}<p class="text-[11px] text-white/50">{$t('hub.opps.invite.aiNote')}</p>{/if}
+        {#if preset}<p class="text-[11px] text-white/50">{$t('hub.opps.invite.prepared')}</p>{/if}
       </div>
 
-      <p class="text-[11px] text-white/55">{$t('hub.opps.invite.binds')}</p>
+      <p class="text-[11px] text-white/55">{founding ? $t('hub.opps.invite.found.binds') : $t('hub.opps.invite.binds')}</p>
     {/if}
   {/if}
 
   <div class="flex items-center gap-3">
-    {#if rikma}
+    {#if founding || rikma}
       <button
         type="button"
-        disabled={busy}
+        disabled={busy || (founding && !canFound)}
         class="text-sm font-bold rounded-full px-4 py-1.5 bg-white text-bluesun disabled:opacity-40"
         onclick={send}
-      >{busy ? $t('hub.opps.invite.sending') : $t('hub.opps.invite.send')}</button>
+      >{busy ? $t('hub.opps.invite.sending') : founding ? $t('hub.opps.invite.found.send') : $t('hub.opps.invite.send')}</button>
     {/if}
     <button type="button" class="text-xs text-white/70 underline" onclick={oncancel}>{$t('hub.opps.invite.cancel')}</button>
   </div>

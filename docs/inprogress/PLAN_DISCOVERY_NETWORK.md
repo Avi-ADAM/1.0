@@ -802,7 +802,7 @@ System (למטה). שלושתם עוברים באותה "דלת", כך שהכל�
    גם audit וגם מונה לתקרות.
 2. **לא `AssistantSession kind=proposal` (עדיין).** ההזמנה עוברת דרך `invitePartnerToOpenEntities` הקיים, כלומר
    כרטיסי הזמנה בלב של הנמען ומייל, ואז מועמדות רגילה וחתימה של הרקמה. זה מכסה את §4.1 שלבים 6–8 בלי זרימת
-   טיוטה חדשה. הצעה ש"בונה רקמה חדשה לשניים" עדיין צריכה את `kind=proposal`, ונשארת לשלב 4ב.
+   טיוטה חדשה. הצעה ש"בונה רקמה חדשה לשניים" נבנתה בשלב 4ב, בלי `kind=proposal` (ראו שם).
 3. **שלושה מצבים, והסכמה הדדית.** `passive` = "חברים שמתאימים יכולים למצוא ולהזמין אותי". `active` = זה, וגם "לחפש
    לי". אין דרך לראות אנשים בלי להיות בעצמך גלוי/ה להם. `findableByAgents` **לא** מכניס אדם לרשימה. הוא נשאר
    מה שהיה, נראות לסוכנים חיצוניים, כי מי שבחר בו לא הסכים להזמנות מחברים.
@@ -823,9 +823,43 @@ System (למטה). שלושתם עוברים באותה "דלת", כך שהכל�
 **סדר פריסה (מעודכן):** 1.0b (עכשיו כולל `outreach`) → `npm run types:update` → `validate:qids` → 1.0. עד אז כל
 ה-actions עונים `{ ready:false }` והמקטעים פשוט לא מופיעים.
 
-**נשאר לשלב 4ב:** `AssistantSession kind=proposal` להצעה שמקימה רקמה חדשה לשניים, `prepareProposalTool` ב-MCP
-(§4.3), שליחת הזמנות שחיכו לתקרת הנמען אל ה-digest, וקנה מידה. היום נבחנים עד 300 מועמדים
-(`CANDIDATE_LIMIT`), מהעדכניים ביותר. מעבר לזה צריך סינון מוקדם לפי מילים או recall ב-Pinecone.
+### מה נבנה: שלב 4ב (2026-12-10)
+
+**שלוש החלטות שסוטות מהתוכנית, ולמה:**
+1. **"רקמה חדשה לשניים" בלי `AssistantSession kind=proposal`.** השותפים ב-blueprint מזוהים במייל
+   (`BlueprintPartnerSchema`), ולשתמש בו כאן היה חושף לשולח את המייל של הנמען. במקום זה action אחד,
+   `foundRikmaWithPartner`, שעושה את שלושת הצעדים ששולח היה עושה בעצמו: `createWeave` (רקמה שלו, הוא החבר
+   היחיד), `createMission` (משימה פתוחה אחת, בלי משובץ), ו-`sendInvite` של 4א למשימה הזו בדיוק. אותם כללים: ההזמנה
+   לא משבצת אף אחד, הנמען מציע את עצמו במועמדות רגילה, ומהרגע שהצטרף כל החלטה משותפת. **הבדיקה קודמת ליצירה**
+   (`precheckInvite`), כך שסירוב (תקרה, מישהו שסגר הזמנות) לא משאיר רקמה ריקה. אם רק המשימה נכשלה, הרקמה נשארת
+   (היא של השולח) והתשובה אומרת `MISSION_FAILED`.
+2. **הסוכן מכין, האדם שולח.** במקום `prepareProposalTool` יש שני כלי MCP: `listPeopleForMeTool` (קריאה, גם במפתח
+   הצר של הסוכן, כי זה בדיוק מה שהתיבה מציגה) ו-`preparePartnerInviteTool` (`prepare`, ‏`pure`), שמחזיר קישור
+   `/hub/opportunities?invite=…` שפותח את המלחין ממולא. הקישור נושא מזהים ומילים בלבד, ושום דבר בו לא נסמך עליו:
+   הדף קורא את האדם מחדש (`getInvitablePerson`, רק מי שפתוח להזמנות), והשרת בודק רקמה, פריטים ותקרות בשליחה.
+   כלי ההכנה **לא** פתוח במפתח הצר `opportunities:*`, כי הוא נוגע ברקמות של החבר (`project: 'member'`).
+3. **תקרת נמען = תור, לא סירוב.** השולח לא עשה שום דבר רע כשלנמען היה שבוע עמוס. הזמנה כזו נשמרת `queued`:
+   בלי מייל, ולא נראית לנמען. ג'וב `discovery-queue` (כל 6 שעות) שולח את הוותיקות כשמתפנה מקום, אחרי שבדק שוב
+   הכול: שהנמען עדיין פתוח, שהשולח עדיין ברקמה, שהנמען לא הצטרף בינתיים, ושמה שנבחר עדיין פתוח (נשלח רק מה
+   שפתוח). אחרת, או אחרי 21 יום, היא `expired`. תקרת הנמען סופרת עכשיו לפי `sentAt` (מה שבאמת הגיע), וההשהיה של
+   שולח שוקלת רק הזמנות שהגיעו. מה שבתור עדיין נספר בתקרה היומית של השולח ובכלל "אחת לאותו אדם ב-30 יום".
+
+| מה | איפה |
+|---|---|
+| `outreach.status` מקבל `queued \| expired`, ושדה `sentAt` | 1.0b `src/api/outreach` |
+| `precheckInvite`, ‏`recipientGate`, ‏`invitablePerson`. ‏`sendInvite` כותב `queued` כשהשבוע של הנמען מלא, ו-`sentAt` כשנשלח | `src/lib/server/discovery/people.ts` (+test) |
+| מסירת התור: בדיקה מחדש, שליחה בשפת הנמען, `expired` למה שכבר לא יכול לצאת | `src/lib/server/discovery/queue.ts` (+test), `engine.ts`, ‏`/api/cron/discovery-queue`, ג'וב `discovery-queue` ב-scheduler |
+| `foundRikmaWithPartner`, ‏`getInvitablePerson` | `discoveryActions.ts`, ‏`foundRikmaWithPartner.test.ts` |
+| קישור הזמנה מוכנה (בנייה וקריאה, עם גבולות) | `src/lib/opportunities/inviteLink.ts` (+test) |
+| `listPeopleForMeTool`, ‏`preparePartnerInviteTool` | `src/mastra/tools/discoveryTools.ts`, ‏`toolManifest.ts` |
+| מלחין: "✨ רקמה חדשה יחד" (שם, משימה, שעות, שווי לשעה), וכשאין רקמה זו ברירת המחדל. "ההזמנה ממתינה" כשנכנסה לתור. הזמנה מוכנה מקישור בראש הדף | `InviteComposer`, ‏`PreparedInvite`, ‏`hub.opps.invite.found/queued/prepared`, ‏`hub.opps.prepared.*` |
+
+**נשאר:** קנה מידה. היום נבחנים עד 300 מועמדים (`CANDIDATE_LIMIT`), מהעדכניים ביותר, וזה מספיק לגודל הנוכחי.
+מעבר לזה צריך סינון מוקדם בשרת (`$filters` עם `containsi` על המילים של מה שאני מחפש/ת) או recall ב-Pinecone.
+טיוטת AI לא זמינה במצב "רקמה חדשה" (היא צריכה רקמה קיימת כדי לדעת מה מציעים).
+
+**סדר פריסה (מעודכן):** 1.0b (עכשיו כולל `outreach` עם `queued`/`expired`/`sentAt`) → `npm run types:update` →
+`validate:qids` → 1.0 → ג'וב `discovery-queue` בשרת ה-scheduler (צריך `CRON_SECRET`).
 
 **סדר פריסה:**
 1. לפרוס את `1.0b` (ענף `ccr-1e76d3b4-jzqx74` → `shabab`). הכתיבות רצות בטוקן השירות, אבל אם רוצים לקרוא את

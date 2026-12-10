@@ -4,11 +4,13 @@
  * src/lib/server/discovery/people.ts. Before the 1.0b `outreach` collection is
  * deployed each answers `{ ready: false }`.
  *
- * `sendPartnerInvite` is the only one that reaches another person, and it is
- * the sender's own click: the note may be an AI draft (`draftPartnerInvite`),
- * but the draft only fills the sender's text box.
+ * `sendPartnerInvite` and `foundRikmaWithPartner` are the only ones that reach
+ * another person, and each is the sender's own click: the note may be an AI
+ * draft (`draftPartnerInvite`), but the draft only fills the sender's text box.
  */
-import type { ActionConfig } from '../types.js';
+import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { createWeaveConfig } from './createWeave.js';
+import { createMissionConfig } from './createMission.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { env } from '$env/dynamic/private';
 import { strapiExec } from '$lib/server/opportunities/strapi';
@@ -23,6 +25,8 @@ import {
   setIncomingStatus,
   draftContext,
   outreachReady,
+  precheckInvite,
+  invitablePerson,
   NOTE_MAX
 } from '$lib/server/discovery/people';
 import { draftInvite, draftsEnabled, DRAFT_SYSTEM } from '$lib/server/discovery/draft';
@@ -77,6 +81,22 @@ export const getMyInviteTargetsConfig: ActionConfig = {
     return { success: true, data: { ready: true, rikmas: await inviteTargets(String(context.userId), exec) } };
   },
   paramSchema: {},
+  authRules: jwt,
+  updateStrategy: { type: 'none' }
+};
+
+export const getInvitablePersonConfig: ActionConfig = {
+  key: 'getInvitablePerson',
+  description: 'One member who chose to be found, for a prepared invitation link. Never an email.',
+  graphqlOperation: async (params, context) => {
+    const r = await invitablePerson(String(context.userId), String(params.personId), strapiExec(context.fetch));
+    if (r.ok === false) {
+      if (r.code === 'NOT_READY') return notReady;
+      return { success: true, data: { ready: true, person: null } };
+    }
+    return { success: true, data: { ready: true, person: r.person, drafts: draftsEnabled(env) } };
+  },
+  paramSchema: { personId: { type: 'string', required: true } },
   authRules: jwt,
   updateStrategy: { type: 'none' }
 };
@@ -146,6 +166,106 @@ export const sendPartnerInviteConfig: ActionConfig = {
   }
 };
 
+/**
+ * "Let's start something together" — for a member who has no rikma to invite
+ * to yet (stage 4b). Founds a rikma with the sender as its only member, opens
+ * one mission in it, and invites the person to that mission, in one click.
+ *
+ * The same three steps the sender could take by hand (createWeave,
+ * createMission, sendPartnerInvite), so the same rules hold: the invitation
+ * assigns nothing, the person offers themselves through the ordinary candidacy,
+ * and once they join the rikma is two and every later decision is shared. The
+ * person's email stays on the server, as it does for every invitation.
+ *
+ * Whether the invitation could go out is checked before anything is created, so
+ * a refusal leaves no empty rikma behind. If a step after the rikma fails, the
+ * rikma stays (it is the sender's own) and the answer names it.
+ */
+export const foundRikmaWithPartnerConfig: ActionConfig = {
+  key: 'foundRikmaWithPartner',
+  description: 'Found a rikma of my own with one open mission and invite a member who chose to be found to it. My click; it assigns nothing.',
+  graphqlOperation: async (params, context, util) => {
+    const uid = String(context.userId);
+    const exec = strapiExec(context.fetch);
+    const pre = await precheckInvite(uid, String(params.personId), exec);
+    if (pre.ok === false) {
+      if (pre.code === 'NOT_READY') return notReady;
+      return { success: true, data: { ready: true, sent: false, code: pre.code, reason: 'reason' in pre ? pre.reason : null } };
+    }
+
+    const weave = await (createWeaveConfig.graphqlOperation as ActionExecutionHandler)(
+      {
+        projectName: String(params.projectName).trim(),
+        publicDescription: params.publicDescription ? String(params.publicDescription) : null
+      },
+      context,
+      util
+    );
+    const projectId = String(weave?.data?.projectId ?? '');
+    if (!projectId) throw new Error('The rikma was not created.');
+
+    let openMissionId: string | null = null;
+    try {
+      const mission = await (createMissionConfig.graphqlOperation as ActionExecutionHandler)(
+        {
+          projectId,
+          missionName: String(params.missionName).trim(),
+          descrip: params.descrip ? String(params.descrip) : undefined,
+          nhours: params.nhours == null ? undefined : Number(params.nhours),
+          valph: params.valph == null ? undefined : Number(params.valph)
+        },
+        context,
+        util
+      );
+      if (mission?.data?.createdEntityType === 'openMission') openMissionId = String(mission.data.createdEntityId);
+    } catch (e) {
+      console.warn('[foundRikmaWithPartner] mission not created:', (e as Error)?.message);
+    }
+    if (!openMissionId) {
+      return { success: true, data: { ready: true, sent: false, code: 'MISSION_FAILED', reason: null, projectId } };
+    }
+
+    const r = await sendInvite(
+      uid,
+      { personId: String(params.personId), projectId, missionIds: [openMissionId], note: params.note, noteByAi: params.noteByAi },
+      exec,
+      (email, targets, projectName, meta) =>
+        invitePartnerToOpenEntities(email, targets, projectName, {
+          strapi: util.strapi,
+          fetch: context.fetch,
+          lang: context.lang,
+          ...meta
+        })
+    );
+    if (r.ok === false) {
+      return {
+        success: true,
+        data: { ready: true, sent: false, code: r.code, reason: 'reason' in r ? r.reason : null, projectId, openMissionId }
+      };
+    }
+    return { success: true, data: { ready: true, sent: true, result: r.result, projectId, openMissionId } };
+  },
+  paramSchema: {
+    personId: { type: 'string', required: true },
+    projectName: { type: 'string', required: true, validate: (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 120 },
+    publicDescription: { type: 'string', required: false, validate: (v) => v == null || String(v).length <= 600 },
+    missionName: { type: 'string', required: true, validate: (v) => typeof v === 'string' && v.trim().length > 0 && v.length <= 120 },
+    descrip: { type: 'string', required: false, validate: (v) => v == null || String(v).length <= 4000 },
+    nhours: { type: 'number', required: false, validate: (v) => v == null || (Number(v) >= 0 && Number(v) <= 10000) },
+    valph: { type: 'number', required: false, validate: (v) => v == null || (Number(v) >= 0 && Number(v) <= 100000) },
+    note: { type: 'string', required: false, validate: (v) => v == null || String(v).length <= NOTE_MAX * 2 },
+    noteByAi: { type: 'boolean', required: false }
+  },
+  authRules: jwt,
+  updateStrategy: { type: 'none' },
+  realtime: {
+    scopes: (p: any, r: any, ctx: any) =>
+      scopeList([scope('user', ctx.userId), scope('user', p.personId), scope('project', r?.data?.projectId)]),
+    audience: 'parties' as const,
+    partiesFrom: (p: any) => [p.personId]
+  }
+};
+
 export const getIncomingInvitesConfig: ActionConfig = {
   key: 'getIncomingInvites',
   description: 'Invitations other members sent me through discovery (reading marks them seen)',
@@ -184,8 +304,10 @@ export const discoveryActionConfigs: ActionConfig[] = [
   getPeopleForMeConfig,
   passSuggestedPersonConfig,
   getMyInviteTargetsConfig,
+  getInvitablePersonConfig,
   draftPartnerInviteConfig,
   sendPartnerInviteConfig,
+  foundRikmaWithPartnerConfig,
   getIncomingInvitesConfig,
   setIncomingInviteStatusConfig
 ];

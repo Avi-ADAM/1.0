@@ -46,7 +46,7 @@ export const discoveryQids = {
   // engine mails. Never returned to a client.
   'discoveryRecipient': `query DiscoveryRecipient($id: ID!) {
     usersPermissionsUser(id: $id) {
-      data { id attributes { username email blocked discovery_pref { data { attributes { mode } } } } }
+      data { id attributes { username email blocked lang discovery_pref { data { attributes { mode } } } } }
     }
   }`,
 
@@ -61,10 +61,11 @@ export const discoveryQids = {
     }
   }`,
 
-  // How many invitations one person received since $since — the recipient cap.
+  // How many invitations one person was actually sent since $since — the
+  // recipient cap. A queued invitation has reached nobody yet, so it has no sentAt.
   'outreachToCount': `query OutreachToCount($to: ID!, $since: DateTime!) {
     outreaches(
-      filters: { to: { id: { eq: $to } }, kind: { eq: "invite" }, createdAt: { gte: $since } }
+      filters: { to: { id: { eq: $to } }, kind: { eq: "invite" }, sentAt: { gte: $since } }
       pagination: { limit: 1 }
     ) {
       meta { pagination { total } }
@@ -83,17 +84,43 @@ export const discoveryQids = {
     outreach(id: $id) { data { id attributes { kind status to { data { id } } } } }
   }`,
 
-  // Invitations to me, newest first.
+  // Invitations waiting for the recipient's weekly cap, oldest first — the
+  // delivery run (src/lib/server/discovery/queue.ts) re-checks each one.
+  'outreachQueued': `query OutreachQueued($limit: Int!) {
+    outreaches(
+      filters: { kind: { eq: "invite" }, status: { eq: "queued" } }
+      sort: ["createdAt:asc"]
+      pagination: { limit: $limit }
+    ) {
+      data {
+        id
+        attributes {
+          createdAt openMissionIds openMashaabimIds
+          from { data { id } }
+          to { data { id } }
+          project { data { id } }
+        }
+      }
+    }
+  }`,
+
+  // Invitations to me, newest first. Only delivered ones: a queued invitation
+  // is not mine to see until it is sent.
   'outreachIncoming': `query OutreachIncoming($uid: ID!, $since: DateTime!) {
     outreaches(
-      filters: { to: { id: { eq: $uid } }, kind: { eq: "invite" }, createdAt: { gte: $since } }
-      sort: ["createdAt:desc"]
+      filters: {
+        to: { id: { eq: $uid } }
+        kind: { eq: "invite" }
+        status: { in: ["sent", "seen", "notRelevant"] }
+        sentAt: { gte: $since }
+      }
+      sort: ["sentAt:desc"]
       pagination: { limit: 30 }
     ) {
       data {
         id
         attributes {
-          note noteByAi status createdAt openMissionIds openMashaabimIds
+          note noteByAi status createdAt sentAt openMissionIds openMashaabimIds
           from { data { id attributes { username } } }
           project { data { id attributes { projectName } } }
         }

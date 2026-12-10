@@ -14,7 +14,10 @@
  *    offers themselves (or not) through the ordinary candidacy, and the rikma
  *    signs or lets silence sign.
  *  - caps on both ends (people.ts `outreachRefusal`), and every invitation and
- *    every quiet "pass" is a row in `outreach` — the audit and the counter.
+ *    every quiet "pass" is a row in `outreach` — the audit and the counter. A
+ *    full week on the recipient's side queues the invitation (`queued`, no
+ *    email, invisible to them) for queue.ts to deliver later; every other cap
+ *    refuses.
  *
  * A recipient's email is read here and handed to the invite engine; it is
  * never returned.
@@ -147,7 +150,7 @@ export interface InviteTarget {
   resources: { id: string; name: string }[];
 }
 
-async function loadTargets(uid: string, exec: Exec): Promise<(InviteTarget & { memberIds: string[] })[]> {
+export async function loadTargets(uid: string, exec: Exec): Promise<(InviteTarget & { memberIds: string[] })[]> {
   const res = await exec('discoveryInviteTargets', { uid });
   return (res?.data?.projects?.data ?? []).map((p: any) => {
     const a = p?.attributes ?? {};
@@ -190,6 +193,79 @@ export type SendResult =
   | Fail<'NOT_READY' | 'NOT_FOUND' | 'NOT_OPEN' | 'NOT_YOUR_RIKMA' | 'ALREADY_MEMBER' | 'BAD_ITEMS' | 'INVITE_FAILED'>
   | { ok: false; code: 'CAPPED'; reason: OutreachRefusal; message: string };
 
+/** Statuses of an invitation that reached the recipient. */
+export const DELIVERED = ['sent', 'seen', 'notRelevant'] as const;
+
+export interface Recipient {
+  email: string;
+  lang: string | null;
+}
+
+/** Only an existing, unblocked member who said "members who fit may invite me". */
+export async function recipientGate(
+  uid: string,
+  personId: unknown,
+  exec: Exec
+): Promise<({ ok: true } & Recipient) | Fail<'NOT_FOUND' | 'NOT_OPEN'>> {
+  const to = String(personId ?? '').trim();
+  if (!/^\d{1,12}$/.test(to) || to === String(uid)) return { ok: false, code: 'NOT_FOUND', message: 'No such person.' };
+  const rec = (await exec('discoveryRecipient', { id: to }))?.data?.usersPermissionsUser?.data?.attributes;
+  const mode = rec?.discovery_pref?.data?.attributes?.mode;
+  if (!rec || rec.blocked === true || !str(rec.email)) return { ok: false, code: 'NOT_FOUND', message: 'No such person.' };
+  if (mode !== 'passive' && mode !== 'active') return { ok: false, code: 'NOT_OPEN', message: 'This member is not open to invitations.' };
+  return { ok: true, email: str(rec.email), lang: str(rec.lang) || null };
+}
+
+/** The caps, as of now, for `uid` inviting `to` (people.ts `outreachRefusal`). */
+async function capsRefusal(
+  uid: string,
+  to: string,
+  targets: { memberIds: string[] }[],
+  exec: Exec,
+  now: number
+): Promise<OutreachRefusal | null> {
+  const [sent, toCount] = await Promise.all([
+    exec('outreachSentSince', { uid, since: new Date(now - OUTREACH_CAPS.pauseDays * DAY_MS).toISOString() }),
+    exec('outreachToCount', { to, since: new Date(now - 7 * DAY_MS).toISOString() })
+  ]);
+  const invites = (sent?.data?.outreaches?.data ?? [])
+    .map((o: any) => o?.attributes ?? {})
+    .filter((a: any) => a.kind === 'invite');
+  // The pause weighs only what reached someone: a queued invitation was never read.
+  const delivered = invites.filter((a: any) => (DELIVERED as readonly string[]).includes(a.status));
+  const since = (days: number) => now - days * DAY_MS;
+  return outreachRefusal({
+    sentToday: invites.filter((a: any) => Date.parse(a.createdAt) >= since(1)).length,
+    invitedThisPerson: invites.some(
+      (a: any) => String(a.to?.data?.id) === to && Date.parse(a.createdAt) >= since(OUTREACH_CAPS.pairDays)
+    ),
+    recentSent: delivered.length,
+    recentNotRelevant: delivered.filter((a: any) => a.status === 'notRelevant').length,
+    recipientThisWeek: Number(toCount?.data?.outreaches?.meta?.pagination?.total ?? 0),
+    coMembers: targets.some((t) => t.memberIds.includes(to))
+  });
+}
+
+/**
+ * Whether an invitation to this person could go out now, before anything is
+ * created for it (a new rikma, foundRikma.ts). `queue: true` — it would wait for
+ * their weekly cap rather than be refused.
+ */
+export async function precheckInvite(
+  userId: string,
+  personId: string,
+  exec: Exec,
+  now = Date.now()
+): Promise<{ ok: true; queue: boolean } | Exclude<SendResult, { ok: true }>> {
+  if (!(await outreachReady(exec, now))) return { ok: false, code: 'NOT_READY', message: NOT_READY_MESSAGE };
+  const uid = String(userId);
+  const gate = await recipientGate(uid, personId, exec);
+  if (gate.ok === false) return gate;
+  const refusal = await capsRefusal(uid, String(personId), await loadTargets(uid, exec), exec, now);
+  if (refusal && refusal !== 'recipientWeekly') return { ok: false, code: 'CAPPED', reason: refusal, message: `Not sent: ${refusal}.` };
+  return { ok: true, queue: refusal === 'recipientWeekly' };
+}
+
 export async function sendInvite(
   userId: string,
   input: InviteInput,
@@ -200,13 +276,8 @@ export async function sendInvite(
   if (!(await outreachReady(exec, now))) return { ok: false, code: 'NOT_READY', message: NOT_READY_MESSAGE };
   const uid = String(userId);
   const to = String(input.personId ?? '').trim();
-  if (!/^\d{1,12}$/.test(to) || to === uid) return { ok: false, code: 'NOT_FOUND', message: 'No such person.' };
-
-  const rec = (await exec('discoveryRecipient', { id: to }))?.data?.usersPermissionsUser?.data?.attributes;
-  const mode = rec?.discovery_pref?.data?.attributes?.mode;
-  if (!rec || rec.blocked === true || !str(rec.email)) return { ok: false, code: 'NOT_FOUND', message: 'No such person.' };
-  // Only someone who said "members who fit may invite me".
-  if (mode !== 'passive' && mode !== 'active') return { ok: false, code: 'NOT_OPEN', message: 'This member is not open to invitations.' };
+  const gate = await recipientGate(uid, to, exec);
+  if (gate.ok === false) return gate;
 
   const targets = await loadTargets(uid, exec);
   const project = targets.find((t) => t.id === String(input.projectId));
@@ -222,29 +293,30 @@ export async function sendInvite(
   const resources = pick(project.resources, input.resourceIds);
   if (!missions || !resources) return { ok: false, code: 'BAD_ITEMS', message: 'Pick only what is open in this rikma.' };
 
-  const [sent, toCount] = await Promise.all([
-    exec('outreachSentSince', { uid, since: new Date(now - OUTREACH_CAPS.pauseDays * DAY_MS).toISOString() }),
-    exec('outreachToCount', { to, since: new Date(now - 7 * DAY_MS).toISOString() })
-  ]);
-  const invites = (sent?.data?.outreaches?.data ?? [])
-    .map((o: any) => o?.attributes ?? {})
-    .filter((a: any) => a.kind === 'invite');
-  const since = (days: number) => now - days * DAY_MS;
-  const refusal = outreachRefusal({
-    sentToday: invites.filter((a: any) => Date.parse(a.createdAt) >= since(1)).length,
-    invitedThisPerson: invites.some(
-      (a: any) => String(a.to?.data?.id) === to && Date.parse(a.createdAt) >= since(OUTREACH_CAPS.pairDays)
-    ),
-    recentSent: invites.length,
-    recentNotRelevant: invites.filter((a: any) => a.status === 'notRelevant').length,
-    recipientThisWeek: Number(toCount?.data?.outreaches?.meta?.pagination?.total ?? 0),
-    coMembers: targets.some((t) => t.memberIds.includes(to))
-  });
-  if (refusal) return { ok: false, code: 'CAPPED', reason: refusal, message: `Not sent: ${refusal}.` };
+  const refusal = await capsRefusal(uid, to, targets, exec, now);
+  if (refusal && refusal !== 'recipientWeekly') return { ok: false, code: 'CAPPED', reason: refusal, message: `Not sent: ${refusal}.` };
 
   const note = cleanText(input.note ?? '', NOTE_MAX);
+  const row = {
+    from: uid,
+    to,
+    project: project.id,
+    kind: 'invite',
+    note: note || null,
+    noteByAi: input.noteByAi === true && !!note,
+    openMissionIds: missions.map((m) => m.id),
+    openMashaabimIds: resources.map((r) => r.id)
+  };
+
+  // Their week is full: the invitation waits (queue.ts) instead of being lost.
+  // Nothing reaches them, and nothing is mailed, until it is delivered.
+  if (refusal === 'recipientWeekly') {
+    await exec('outreachCreate', { data: { ...row, status: 'queued' } });
+    return { ok: true, result: 'queued', joinUrl: '' };
+  }
+
   const outcome = await invite(
-    str(rec.email),
+    gate.email,
     { openMissions: missions, openMashaabims: resources },
     project.name,
     { invitedBy: uid, projectId: project.id }
@@ -254,18 +326,7 @@ export async function sendInvite(
   }
 
   await exec('outreachCreate', {
-    data: {
-      from: uid,
-      to,
-      project: project.id,
-      kind: 'invite',
-      note: note || null,
-      noteByAi: input.noteByAi === true && !!note,
-      openMissionIds: missions.map((m) => m.id),
-      openMashaabimIds: resources.map((r) => r.id),
-      status: 'sent',
-      inviteResult: outcome.result
-    }
+    data: { ...row, status: 'sent', sentAt: new Date(now).toISOString(), inviteResult: outcome.result }
   });
   return { ok: true, result: outcome.result, joinUrl: outcome.joinUrl };
 }
@@ -296,7 +357,7 @@ export async function incomingInvites(userId: string, exec: Exec, now = Date.now
       note: str(a.note),
       noteByAi: a.noteByAi === true,
       status: a.status === 'seen' || a.status === 'notRelevant' ? a.status : 'sent',
-      createdAt: str(a.createdAt) || null,
+      createdAt: str(a.sentAt) || str(a.createdAt) || null,
       items: len(a.openMissionIds) + len(a.openMashaabimIds)
     };
   });
@@ -365,4 +426,41 @@ export async function draftContext(
     items,
     matched: { theyBring: fit?.theyBring ?? [], youBring: fit?.youBring ?? [] }
   };
+}
+
+// ── one person, for a prepared invitation ──────────────────────────────────
+
+export interface InvitablePerson {
+  id: string;
+  username: string;
+  skills: string[];
+  seeking: string;
+  offering: string;
+}
+
+/**
+ * One member who chose to be found, as a prepared invitation shows them (an
+ * agent's link, preparePartnerInviteTool). Someone who is not open to
+ * invitations reads as nobody. Never an email.
+ */
+export async function invitablePerson(userId: string, personId: string, exec: Exec, now = Date.now()) {
+  if (!(await outreachReady(exec, now))) return { ok: false as const, code: 'NOT_READY' as const, message: NOT_READY_MESSAGE };
+  const to = String(personId ?? '').trim();
+  if (!/^\d{1,12}$/.test(to) || to === String(userId)) return { ok: false as const, code: 'NOT_FOUND' as const, message: 'No such person.' };
+  const row = (await exec('discoveryPerson', { id: to }))?.data?.discoveryPrefs?.data?.[0]?.attributes;
+  const u = row?.user?.data;
+  if (!u?.id) return { ok: false as const, code: 'NOT_FOUND' as const, message: 'No such person, or not open to invitations.' };
+  const person: InvitablePerson = {
+    id: String(u.id),
+    username: str(u.attributes?.username) || '—',
+    skills: [
+      ...(u.attributes?.skills?.data ?? []).map((d: any) => d?.attributes?.skillName),
+      ...(u.attributes?.tafkidims?.data ?? []).map((d: any) => d?.attributes?.roleDescription)
+    ]
+      .filter((x: unknown): x is string => typeof x === 'string')
+      .slice(0, 8),
+    seeking: str(row.seeking).slice(0, 300),
+    offering: str(row.offering).slice(0, 300)
+  };
+  return { ok: true as const, person };
 }

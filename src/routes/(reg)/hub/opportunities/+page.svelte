@@ -5,8 +5,15 @@
    * private to them. Three things to do here: read and move items, paste a new
    * one, and tell the agent what to look for. A key for the agent is in
    * /me/settings/mcp.
+   *
+   * `?invite=<id>&…` opens an invitation the member's agent prepared
+   * ($lib/opportunities/inviteLink.ts). Sending it is still their click.
    */
   import { onMount } from 'svelte';
+  import { page } from '$app/state';
+  import { goto } from '$app/navigation';
+  import { parseInviteLink } from '$lib/opportunities/inviteLink';
+  import PreparedInvite from '$lib/components/hub/opportunities/PreparedInvite.svelte';
   import { t } from '$lib/translations';
   import { executeAction } from '$lib/client/actionClient';
   import type { OpportunityRow, DiscoveryPrefs } from '$lib/server/opportunities/ingest';
@@ -17,6 +24,10 @@
   import IncomingInvites from '$lib/components/hub/opportunities/IncomingInvites.svelte';
 
   let peopleBox = $state<{ load: () => Promise<void> } | null>(null);
+  const prepared = $derived(parseInviteLink(page.url.searchParams));
+  function closePrepared() {
+    goto('/hub/opportunities', { replaceState: true, noScroll: true, keepFocus: true });
+  }
   function afterPrefs() {
     load();
     peopleBox?.load();
@@ -113,6 +124,11 @@
         <button type="button" class="underline ms-1" onclick={() => { phase = 'loading'; load(); }}>{$t('hub.opps.retry')}</button>
       </p>
     {:else}
+      {#if prepared}
+        {#key prepared.personId}
+          <PreparedInvite personId={prepared.personId} preset={prepared.preset} onclose={closePrepared} />
+        {/key}
+      {/if}
       <IncomingInvites />
       <PeopleForYou bind:this={peopleBox} />
       <OpportunityPaste onadded={load} />

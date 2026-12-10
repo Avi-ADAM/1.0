@@ -215,8 +215,7 @@
       "cancel": "Cancelar",
       "sent": "Invitación enviada a {{name}}.",
       "failed": "No se envió. Inténtalo de nuevo.",
-      "noRikma": "Aún no estás en una rikma con algo a lo que invitar.",
-      "openRikma": "Abrir una rikma",
+      "noRikma": "Aún no estás en una rikma con algo a lo que invitar — pueden abrir una juntos, aquí mismo.",
       "no": {
         "senderDaily": "Ya enviaste las invitaciones de hoy. Inténtalo mañana.",
         "samePerson": "Ya invitaste a este miembro este mes.",
@@ -228,7 +227,22 @@
         "ALREADY_MEMBER": "Ya están en esta rikma.",
         "BAD_ITEMS": "Algo que elegiste ya no está abierto. Elige de nuevo.",
         "INVITE_FAILED": "No se pudo enviar la invitación ahora. Inténtalo más tarde.",
-        "failed": "No se envió. Inténtalo de nuevo."
+        "failed": "No se envió. Inténtalo de nuevo.",
+        "MISSION_FAILED": "La rikma se abrió, pero la misión no se creó, así que la invitación no se envió. Puedes añadir una misión en la rikma e invitar de nuevo."
+      },
+      "queued": "La semana de {{name}} ya está llena de invitaciones, así que la tuya espera y saldrá cuando haya lugar. Si algo cambia mientras tanto (la misión se ocupa, cierran las invitaciones), no se enviará.",
+      "prepared": "Preparada para ti desde un enlace. Léela y cámbiala antes de enviarla: sale en tu nombre.",
+      "found": {
+        "option": "Una rikma nueva juntos",
+        "explain": "Abriremos una rikma nueva tuya, con una misión abierta, e invitaremos a {{name}} a ella. Por ahora eres su único miembro; en cuanto se una, cada decisión en ella será compartida.",
+        "name": "Nombre de la rikma",
+        "namePh": "p. ej.: El estudio compartido",
+        "mission": "La misión a la que invitas",
+        "missionPh": "p. ej.: Diseñar la experiencia de la app",
+        "hours": "Horas (opcional)",
+        "rate": "Valor por hora (opcional)",
+        "send": "Abrir la rikma y enviar la invitación",
+        "binds": "La rikma se abre ahora, solo contigo. La invitación no decide nada: ven la misión, se ofrecen si quieren, y tú apruebas como siempre."
       }
     },
     "incoming": {
@@ -240,6 +254,11 @@
       "open": "Abrir la rikma",
       "notForMe": "No es para mí",
       "undo": "Deshacer"
+    },
+    "prepared": {
+      "title": "Una invitación preparada para ti",
+      "sub": "Tu agente preparó esta invitación. No se envía nada hasta que hagas clic.",
+      "nobody": "No se encontró al miembro del enlace, o ya no acepta invitaciones."
     }
   }
 }

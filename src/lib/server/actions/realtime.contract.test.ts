@@ -56,6 +56,7 @@ const READ_ONLY = new Set([
   // Members finding members, read (stage 4). The draft writes nothing either.
   'getPeopleForMe',
   'getMyInviteTargets',
+  'getInvitablePerson',
   'draftPartnerInvite',
   // Write nothing: they exist for the notification they send.
   'githubIssueClosed',

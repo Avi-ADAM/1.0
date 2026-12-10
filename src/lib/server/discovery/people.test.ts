@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { peopleForMe, sendInvite, passPerson, incomingInvites, setIncomingStatus, inviteTargets, resetOutreachReadiness, type InviteEngine } from './people';
+import { peopleForMe, sendInvite, passPerson, incomingInvites, setIncomingStatus, inviteTargets, resetOutreachReadiness, precheckInvite, invitablePerson, type InviteEngine } from './people';
 import type { Exec } from '../opportunities/ingest';
 
 const NOW = Date.parse('2026-12-10T12:00:00Z');
@@ -38,6 +38,11 @@ function world(over: Partial<Record<string, any>> = {}) {
       case 'outreachUpdate': return { data: { updateOutreach: { data: { id: v.id } } } };
       case 'outreachIncoming': return { data: { outreaches: { data: st.incoming ?? [] } } };
       case 'outreachOwner': return { data: { outreach: { data: st.owner ? { attributes: st.owner } : null } } };
+      case 'outreachQueued': return { data: { outreaches: { data: st.queued ?? [] } } };
+      case 'discoveryPerson': {
+        const c = st.candidates.find((x: any) => x.id === v.id && x.mode !== 'off');
+        return { data: { discoveryPrefs: { data: c ? [{ attributes: { seeking: c.seeking, offering: c.offering, user: { data: { id: c.id, attributes: { username: 'u' + c.id, skills: { data: c.skills.map((n: string) => ({ attributes: { skillName: n } })) }, tafkidims: { data: [] } } } } } }] : [] } } };
+      }
     }
     throw new Error('unexpected ' + qid);
   };
@@ -104,15 +109,34 @@ describe('sendInvite', () => {
     expect(w.invited).toHaveLength(0);
   });
 
-  it('respects the caps: same person, recipient week, and the pause', async () => {
+  it('respects the caps: same person and the pause', async () => {
     const same = world({ sent: [{ kind: 'invite', status: 'seen', to: { data: { id: '20' } }, createdAt: ago(48) }] });
     expect(await sendInvite('7', input, same.exec, same.invite, NOW)).toMatchObject({ code: 'CAPPED', reason: 'samePerson' });
-    const full = world({ toCount: 3 });
-    expect(await sendInvite('7', input, full.exec, full.invite, NOW)).toMatchObject({ code: 'CAPPED', reason: 'recipientWeekly' });
     const missed = Array.from({ length: 5 }, (_, i) => ({ kind: 'invite', status: i < 3 ? 'notRelevant' : 'seen', to: { data: { id: String(30 + i) } }, createdAt: ago(100) }));
     const paused = world({ sent: missed });
     expect(await sendInvite('7', input, paused.exec, paused.invite, NOW)).toMatchObject({ code: 'CAPPED', reason: 'paused' });
-    expect([same, full, paused].every((w) => w.invited.length === 0)).toBe(true);
+    expect([same, paused].every((w) => w.invited.length === 0)).toBe(true);
+  });
+
+  it("a full week queues the invitation: no email, nothing they can see", async () => {
+    const full = world({ toCount: 3 });
+    expect(await sendInvite('7', input, full.exec, full.invite, NOW)).toEqual({ ok: true, result: 'queued', joinUrl: '' });
+    expect(full.invited).toHaveLength(0);
+    const row = full.calls.find((c) => c.qid === 'outreachCreate')!.v.data;
+    expect(row).toMatchObject({ status: 'queued', openMissionIds: ['50'] });
+    expect(row.sentAt).toBeUndefined();
+  });
+
+  it('the pause weighs only invitations that reached someone', async () => {
+    const waited = Array.from({ length: 5 }, (_, i) => ({ kind: 'invite', status: i < 3 ? 'expired' : 'seen', to: { data: { id: String(30 + i) } }, createdAt: ago(100) }));
+    const w = world({ sent: waited });
+    expect(await sendInvite('7', input, w.exec, w.invite, NOW)).toMatchObject({ ok: true, result: 'invited' });
+  });
+
+  it('a sent invitation carries sentAt, which the recipient cap counts', async () => {
+    const w = world();
+    await sendInvite('7', input, w.exec, w.invite, NOW);
+    expect(w.calls.find((c) => c.qid === 'outreachCreate')!.v.data.sentAt).toBe(new Date(NOW).toISOString());
   });
 
   it('does not record an invitation the engine did not send', async () => {
@@ -148,5 +172,24 @@ describe('the rest', () => {
     expect(await setIncomingStatus('20', '1', 'notRelevant', mine.exec, NOW)).toEqual({ ok: true, id: '1', status: 'notRelevant' });
     expect(await setIncomingStatus('21', '1', 'notRelevant', mine.exec, NOW)).toMatchObject({ code: 'NOT_FOUND' });
     expect(await setIncomingStatus('20', '1', 'accepted', mine.exec, NOW)).toMatchObject({ code: 'BAD_STATUS' });
+  });
+});
+
+describe('stage 4b', () => {
+  it('precheck answers before anything is created, and a full week is a queue, not a no', async () => {
+    expect(await precheckInvite('7', '20', world().exec, NOW)).toEqual({ ok: true, queue: false });
+    expect(await precheckInvite('7', '20', world({ toCount: 3 }).exec, NOW)).toEqual({ ok: true, queue: true });
+    const off = world({ recipient: { email: 'x@y.z', discovery_pref: { data: { attributes: { mode: 'off' } } } } });
+    expect(await precheckInvite('7', '20', off.exec, NOW)).toMatchObject({ code: 'NOT_OPEN' });
+    const same = world({ sent: [{ kind: 'invite', status: 'queued', to: { data: { id: '20' } }, createdAt: ago(2) }] });
+    expect(await precheckInvite('7', '20', same.exec, NOW)).toMatchObject({ code: 'CAPPED', reason: 'samePerson' });
+  });
+
+  it('a prepared link shows only someone open to invitations, and never an email', async () => {
+    const r = await invitablePerson('7', '20', world().exec, NOW);
+    expect(r).toMatchObject({ ok: true, person: { id: '20', username: 'u20', skills: ['React Native'] } });
+    expect(JSON.stringify(r)).not.toMatch(/@/);
+    expect(await invitablePerson('7', '99', world().exec, NOW)).toMatchObject({ code: 'NOT_FOUND' });
+    expect(await invitablePerson('7', '7', world().exec, NOW)).toMatchObject({ code: 'NOT_FOUND' });
   });
 });

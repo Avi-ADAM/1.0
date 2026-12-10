@@ -214,8 +214,7 @@
       "cancel": "Cancel",
       "sent": "Invitation sent to {{name}}.",
       "failed": "It was not sent. Try again.",
-      "noRikma": "You are not in a rikma with anything to invite to yet.",
-      "openRikma": "Open a rikma",
+      "noRikma": "You are not in a rikma with anything to invite to yet — you can start one together, right here.",
       "no": {
         "senderDaily": "You have sent today's invitations. Try tomorrow.",
         "samePerson": "You already invited this member this month.",
@@ -227,7 +226,22 @@
         "ALREADY_MEMBER": "They are already in this rikma.",
         "BAD_ITEMS": "Something you picked is no longer open. Choose again.",
         "INVITE_FAILED": "The invitation could not be sent right now. Try again later.",
-        "failed": "It was not sent. Try again."
+        "failed": "It was not sent. Try again.",
+        "MISSION_FAILED": "The rikma was opened, but the mission was not created, so the invitation was not sent. You can add a mission in the rikma and invite again."
+      },
+      "queued": "{{name}}'s week is already full of invitations, so yours is waiting and will go out when there is room. If something changes in the meantime (the mission is taken, they close invitations), it will not be sent.",
+      "prepared": "Prepared for you from a link. Read and change it before sending — it goes out in your name.",
+      "found": {
+        "option": "A new rikma together",
+        "explain": "We will open a new rikma of yours with one open mission, and invite {{name}} to it. For now you are its only member; once they join, every decision in it is shared.",
+        "name": "Rikma name",
+        "namePh": "e.g. The shared studio",
+        "mission": "The mission you invite them to",
+        "missionPh": "e.g. Designing the app's experience",
+        "hours": "Hours (optional)",
+        "rate": "Value per hour (optional)",
+        "send": "Open the rikma and send the invitation",
+        "binds": "The rikma opens now, with you alone. The invitation decides nothing: they see the mission, offer themselves if they want, and you approve as usual."
       }
     },
     "incoming": {
@@ -239,6 +253,11 @@
       "open": "Open the rikma",
       "notForMe": "Not for me",
       "undo": "Undo"
+    },
+    "prepared": {
+      "title": "An invitation prepared for you",
+      "sub": "Your agent prepared this invitation. Nothing is sent until you click.",
+      "nobody": "The member in this link was not found, or is no longer open to invitations."
     }
   }
 }
