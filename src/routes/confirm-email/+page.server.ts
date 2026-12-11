@@ -1,6 +1,6 @@
 import { redirect, fail } from '@sveltejs/kit';
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
-import { signupReturnTarget } from '$lib/auth/redirectTarget.js';
+import { DEFAULT_REDIRECT, signupReturnTarget } from '$lib/auth/redirectTarget.js';
 import { flashEvent } from '$lib/analytics/flash.js';
 import {
   AGENT_LANDING,
@@ -72,7 +72,9 @@ function nextFor(cookies: Cookies, ownHostname: string): string {
 }
 
 function loginFor(next: string): string {
-  return next === '/onboard' ? '/login?confirmed=1' : `/login?confirmed=1&from=${encodeURIComponent(next)}`;
+  // A bare /login lands on the hub (DEFAULT_REDIRECT), so every other
+  // destination — the onboarding of a brand-new member included — rides `from`.
+  return next === DEFAULT_REDIRECT ? '/login?confirmed=1' : `/login?confirmed=1&from=${encodeURIComponent(next)}`;
 }
 
 /** The session cookies, exactly as the /signup action sets them. */

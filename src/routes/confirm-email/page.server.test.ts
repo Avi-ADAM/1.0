@@ -58,7 +58,7 @@ describe('confirm-email continue (QA C-4)', () => {
 
   it('only a missing route (404) falls back to the stock confirmation', async () => {
     const ev = event(async (url) => (url.endsWith('-login') ? json(404) : json(200, { status: 302 })));
-    await expect(actions.continue(ev)).rejects.toMatchObject({ status: 303, location: '/login?confirmed=1' });
+    await expect(actions.continue(ev)).rejects.toMatchObject({ status: 303, location: `/login?confirmed=1&from=${encodeURIComponent('/onboard')}` });
     expect(ev.fetch.mock.calls.map((c: any[]) => String(c[0]))).toContain('/api/auth/email-confirmation?confirmation=tok');
   });
 

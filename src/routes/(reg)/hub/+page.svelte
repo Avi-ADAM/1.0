@@ -17,6 +17,7 @@
   import HubSkeleton from '$lib/components/hub/HubSkeleton.svelte';
   import FirstSteps from '$lib/components/hub/FirstSteps.svelte';
   import DailyBrief from '$lib/components/hub/DailyBrief.svelte';
+  import HubBriefSentence from '$lib/components/hub/HubBriefSentence.svelte';
 
   // The heart shows cards from every rikma the member belongs to, each keeping
   // its books in its own currency (PLAN_MULTI_CURRENCY). One lookup for all of
@@ -68,7 +69,9 @@
     { icon: '🧠', label: $t('hub.nav.moach'), href: '/moach', badge: 0 },
     { icon: '👤', label: $t('hub.nav.me'),    href: '/me',    badge: 0 },
     // The candidacies I sent and the rikma has not answered — each with a way to withdraw.
-    { icon: '📨', label: $t('hub.nav.myRequests'), href: '/lev?focus=myapp', badge: 0 }
+    { icon: '📨', label: $t('hub.nav.myRequests'), href: '/lev?focus=myapp', badge: 0 },
+    // What the member pasted and what their own agent found (PLAN_DISCOVERY_NETWORK stage 2).
+    { icon: '🛰️', label: $t('hub.nav.opportunities'), href: '/hub/opportunities', badge: 0 }
   ]);
 
   onMount(() => {
@@ -138,15 +141,22 @@
         {/if}
       {/snippet}
 
+      <!-- What the member needs to know today, as sentences
+           (PLAN_DISCOVERY_NETWORK §8.1). The five counters it replaces stay
+           one tap away under "Details". -->
       {#snippet kpi()}
         <div class="stagger" style="--i:2">
-          <KpiBar
-            votes={summary.kpi.votes}
-            urgent={summary.kpi.urgent}
-            suggestions={summary.kpi.suggestions}
-            activePurchases={summary.kpi.activePurchases}
-            activeSales={summary.kpi.activeSales}
-          />
+          <HubBriefSentence {summary} brief={data.streamed.brief}>
+            {#snippet details()}
+              <KpiBar
+                votes={summary.kpi.votes}
+                urgent={summary.kpi.urgent}
+                suggestions={summary.kpi.suggestions}
+                activePurchases={summary.kpi.activePurchases}
+                activeSales={summary.kpi.activeSales}
+              />
+            {/snippet}
+          </HubBriefSentence>
         </div>
       {/snippet}
 

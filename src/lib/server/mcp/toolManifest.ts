@@ -57,6 +57,12 @@ import {
   conciergeWriteEnabled
 } from '../../../mastra/tools/conciergeTools';
 import { listMyMatchesTool } from '../../../mastra/tools/matchTools';
+import {
+  getDiscoveryPrefsTool,
+  submitOpportunityTool,
+  listMyOpportunitiesTool
+} from '../../../mastra/tools/opportunityTools';
+import { listPeopleForMeTool, preparePartnerInviteTool } from '../../../mastra/tools/discoveryTools';
 import { getMyStakeTool } from '../../../mastra/tools/stakeTools';
 import { getDecisionTool } from '../../../mastra/tools/decisionTools';
 import { applyToMissionTool, listMyApplicationsTool, withdrawCandidacyTool, mcpApplyEnabled } from '../../../mastra/tools/joinTools';
@@ -257,6 +263,21 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   searchRikmasTool: { tool: searchRikmasTool, title: "Search rikmas", tier: 'read' },
   // The caller's own precomputed suggestions; keyed to the key owner inside the tool.
   listMyMatchesTool: { tool: listMyMatchesTool, title: "List my matches", personal: true, tier: 'read' },
+  // --- the member's own agent as scout (PLAN_DISCOVERY_NETWORK §6.2) ---
+  // What to look for, as the member wrote it; keyed to the key owner inside.
+  // keyScope: also open to a key minted for this alone (Settings → "a key for my
+  // agent", opportunities:read + opportunities:write, no rikma) — see keyAccess.ts.
+  getDiscoveryPrefsTool: { tool: getDiscoveryPrefsTool, title: "What I'm looking for", personal: true, tier: 'read', keyScope: 'opportunities:read' },
+  // Into the key owner's own private box only: contacts nobody, binds nobody.
+  submitOpportunityTool: { tool: submitOpportunityTool, title: 'Hand in found opportunities', personal: true, tier: 'selfWrite', keyScope: 'opportunities:write' },
+  listMyOpportunitiesTool: { tool: listMyOpportunitiesTool, title: 'List my opportunities', personal: true, tier: 'read', keyScope: 'opportunities:read' },
+  // Members finding members (stage 4b): read the suggestions, prepare a link.
+  // The invitation itself is the member's click on the page — never a tool.
+  // The scout's key reads the suggestions (the hub's own three); preparing an
+  // invitation names the member's rikmas, which that key never reaches, so it
+  // is for the member's ordinary key, behind rikma membership.
+  listPeopleForMeTool: { tool: listPeopleForMeTool, title: 'People who fit me', personal: true, tier: 'read', keyScope: 'opportunities:read' },
+  preparePartnerInviteTool: { tool: preparePartnerInviteTool, title: 'Prepare an invitation to a member', pure: true, tier: 'prepare', project: 'member' },
   // Shares exactly as memberShares computes them; members only.
   getMyStakeTool: { tool: getMyStakeTool, title: "Get my share in a rikma", tier: 'read', project: 'member' },
   // --- the join loop (P1.3–P1.6) ---

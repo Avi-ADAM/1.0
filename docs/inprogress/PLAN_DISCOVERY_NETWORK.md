@@ -1,26 +1,26 @@
 # PLAN — 1💗1 כשכבת ניהול שיתופי פעולה: גילוי אקטיבי ופסיבי, ומסך בית של מנהל אישי
 
-נוצר: 2026-12-09 · סטטוס: **מחקר ותכנון בלבד, שום דבר לא נבנה** · מקור: בריף מחקר
+נוצר: 2026-12-09 · סטטוס: **שלב 1, PR א׳ בנוי ולא נפרס (2026-12-09). השאר תכנון** · מקור: בריף מחקר
 ("Active and Passive Collaboration Discovery Network") והכוונה של בעל המוצר.
 
 > **שם הקובץ:** הבריף הציע `docs/future/discovery-network-architecture.md`. לפי
 > הכלל ב-`CLAUDE.md`, תכנית חדשה מתחילה ב-`docs/tbd/`, ולכן הקובץ הוא
-> `docs/tbd/PLAN_DISCOVERY_NETWORK.md`.
+> `docs/inprogress/PLAN_DISCOVERY_NETWORK.md`.
 
 מסמכים שהתכנית **נשענת** עליהם ולא מחליפה אותם:
 [`PLAN_MATCH_SUGGESTIONS`](../done/PLAN_MATCH_SUGGESTIONS.md) ·
-[`PLAN_CONCIERGE_EXTERNAL_SOURCES`](../inprogress/PLAN_CONCIERGE_EXTERNAL_SOURCES.md) ·
-[`PLAN_GROWTH_AGENT`](../inprogress/PLAN_GROWTH_AGENT.md) ·
-[`PLAN_MCP_PARTNER_INTEGRATION`](../inprogress/PLAN_MCP_PARTNER_INTEGRATION.md) ·
+[`PLAN_CONCIERGE_EXTERNAL_SOURCES`](./PLAN_CONCIERGE_EXTERNAL_SOURCES.md) ·
+[`PLAN_GROWTH_AGENT`](./PLAN_GROWTH_AGENT.md) ·
+[`PLAN_MCP_PARTNER_INTEGRATION`](./PLAN_MCP_PARTNER_INTEGRATION.md) ·
 [`PLAN_MCP_OAUTH`](../done/PLAN_MCP_OAUTH.md) ·
-[`PLAN_MCP_GATEWAY`](./PLAN_MCP_GATEWAY.md) ·
-[`PLAN_AI_SIGNUP_CONCIERGE`](../inprogress/PLAN_AI_SIGNUP_CONCIERGE.md) ·
-[`PLAN_SMART_NOTICES`](../inprogress/PLAN_SMART_NOTICES.md) ·
-[`PLAN_DAILY_DIGEST`](../inprogress/PLAN_DAILY_DIGEST.md) ·
-[`PLAN_AI_ERA`](../inprogress/PLAN_AI_ERA.md) ·
-[`PLAN_AGENT_WORK`](./PLAN_AGENT_WORK.md) ·
-[`PLAN_N8N_INTEGRATION`](../inprogress/PLAN_N8N_INTEGRATION.md) ·
-[`PLAN_NEGOTIATION_EVERYWHERE`](./PLAN_NEGOTIATION_EVERYWHERE.md)
+[`PLAN_MCP_GATEWAY`](../tbd/PLAN_MCP_GATEWAY.md) ·
+[`PLAN_AI_SIGNUP_CONCIERGE`](./PLAN_AI_SIGNUP_CONCIERGE.md) ·
+[`PLAN_SMART_NOTICES`](./PLAN_SMART_NOTICES.md) ·
+[`PLAN_DAILY_DIGEST`](./PLAN_DAILY_DIGEST.md) ·
+[`PLAN_AI_ERA`](./PLAN_AI_ERA.md) ·
+[`PLAN_AGENT_WORK`](../tbd/PLAN_AGENT_WORK.md) ·
+[`PLAN_N8N_INTEGRATION`](./PLAN_N8N_INTEGRATION.md) ·
+[`PLAN_NEGOTIATION_EVERYWHERE`](../tbd/PLAN_NEGOTIATION_EVERYWHERE.md)
 
 ---
 
@@ -601,7 +601,7 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
   H1 על הסכמים ולא על שותפויות, כרטיס בריף במקום הלב התלת-ממדי, שדה אחד עם שלושה
   מצבים (צריך / בונה / עסק), ותוכן שעובר לדפים קיימים (`/structure`, ‏`/partnership`,
   ‏`/demand`, ‏`/its-yours`) בלי שנמחק.
-- **התכנית המלאה:** [`PLAN_HOMEPAGE_AS_MANAGER`](../inprogress/PLAN_HOMEPAGE_AS_MANAGER.md). שלושה PRs,
+- **התכנית המלאה:** [`PLAN_HOMEPAGE_AS_MANAGER`](./PLAN_HOMEPAGE_AS_MANAGER.md). שלושה PRs,
   כשבועיים וחצי. אפשר במקביל לשלב 1. ההפניה של מחובר מ-`/` ל-`/hub` (§8.3) היא
   התלות היחידה ביניהם.
 
@@ -703,9 +703,7 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
 
 **הצעד הקטן ביותר עם ערך אמיתי, בלי שכתוב:** שלב 1, בשלושה PRs:
 
-1. **PR א׳: ניתוב + בריף במשפט.** `/` למחובר → `/hub`. login → `/hub`. פסקת בריף
-   מתבנית (מ-`composeDigest` + `loadMyUpdates`) במקום `KpiBar`. `FirstSteps` ל-i18n.
-   *יום–יומיים.*
+1. ✅ **PR א׳: ניתוב + בריף במשפט** (בנוי 2026-12-09, לא נפרס). ר׳ "מה נבנה" למטה.
 2. **PR ב׳: Lev מוטמע.** `LevInline` ב-hub עם 3 הצעות פתיחה, אותו `/api/chat`,
    הבועה מוסתרת ב-`/hub`. משתמש חדש: שאלה אחת שמנותבת ל-`AssistantSession`.
    *3–4 ימים.*
@@ -713,11 +711,166 @@ explained   = top.slice(0, 3).map(llmReason)     // LLM רק כאן, נשמר
    שעות, ממתין) ו-`FoundForYou` (top-3 מ-209 עם `matchedOn` כטקסט). המפה וה-CTA
    יורדים לקישור. *4–5 ימים.*
 
-במקביל: PR א׳ של [`PLAN_HOMEPAGE_AS_MANAGER`](../inprogress/PLAN_HOMEPAGE_AS_MANAGER.md) (קופי וסדר של `/`, בלי רכיבים חדשים).
+במקביל: PR א׳ של [`PLAN_HOMEPAGE_AS_MANAGER`](./PLAN_HOMEPAGE_AS_MANAGER.md) (קופי וסדר של `/`, בלי רכיבים חדשים).
 
 אחרי זה: מדידה של שבועיים, ואז שלב 2 (הדבקת הזדמנות).
 
+### מה נבנה ב-PR א׳ (2026-12-09)
+
+| מה | איפה |
+|---|---|
+| `/` למחובר בלי query → 303 ל-`/hub` (לקוחת קונסיירז' → `/concierge`, דרך `signInHome`). כל query (`?home=1`, ‏`?from=` של ההרשמה) משאיר את הדף הציבורי. אורח וסורק לא מושפעים | `src/lib/auth/homeRedirect.js` (+test), `src/routes/+page.server.js` |
+| login בלי יעד → `/hub` (היה `/onboard`). משתמש שאישר מייל במכשיר אחר עדיין מגיע ל-`/onboard`, עכשיו דרך `from` | `DEFAULT_REDIRECT` ב-`redirectTarget.js`, `login/+page.svelte`, `confirm-email/+page.server.ts` (`loginFor`) |
+| פסקת בריף מתבנית, בלי LLM: מה מחכה, מתי הקרוב יאושר בשתיקה (רק `clockRuns`), משימות בתהליך, מטלות באיחור, פניות, מכירות וחדשות מאתמול, התאמות. מתחילה מה-summary וגדלה כשה-brief מגיע | `src/lib/digest/briefSentence.ts` (+test, +בדיקת מחרוזות ב-6 שפות), `HubBriefSentence.svelte`, `hub.sentence.*` |
+| `KpiBar` לא נמחק: יורד ל"פירוט" מקופל בתוך הפסקה (החלטה 2) | `hub/+page.svelte` |
+| `FirstSteps` ו-`HubHeader` ל-`$t()` (`hub.firstSteps.*`, `hub.greeting.*`). ל-`HubHeader` לא היה `es` בכלל | |
+| `src/lib/components/hub` נכנס ל-`ROOTS` של `check:ui-hebrew` | `scripts/check-ui-hebrew.mjs` |
+
+לא נבנה ב-PR א׳: "בוקר טוב, נועה" נשאר ב-`HubHeader` הקיים ולא בתוך הפסקה. סכומי כסף ("החלק שלך ₪180")
+לא בפסקה, כי ה-payload של הבריף נושא ספירות בלבד. זה עובר ל-PR ג׳ עם `CollaborationLedger`.
+`DigestLang` לא הורחב: הפסקה מנוסחת בדפדפן ב-`$t()` בכל 6 השפות, וההרחבה נדרשת רק כשהמייל נשלח.
+
+### מה נבנה: "הדלת" לסוכן חיצוני (2026-12-10, מוקדם משלב 2 וחלק משלב 5)
+
+בקשת בעל המוצר: לחבר סוכן AI שגולש ברשת (Stav AI או כל סוכן אחר) כך שיחפש הזדמנויות ויחבר אותן ל-1lev1.
+העיקרון נשאר: **1lev1 לא סורק את הרשת.** הסוכן של המשתמש מחפש, 1lev1 הוא דלת אחת שמנרמלת, מסירה כפילויות,
+מגבילה כמות ומכניסה לתיבה פרטית. שום דבר לא מתפרסם, ואף אחד לא נפנה בלי לחיצה של אדם.
+
+| מה | איפה |
+|---|---|
+| ישויות `opportunity` ו-`discovery-pref` (+ קשרים ב-User/Project) | ריפו `1.0b`, `src/api/opportunity`, `src/api/discovery-pref` |
+| נרמול טהור: ניקוי תווים נסתרים/bidi, `canonicalUrl` (רק http/s, בלי פרמטרי מעקב), `inferCompensation`, `contentKey`/`urlKey` לכל משתמש | `src/lib/opportunities/normalize.ts` (+test, fast-check) |
+| קליטה: ספירה ב-24 שעות (`DAILY_CAP` 50, `BATCH_MAX` 20), כפילות לפי `contentKey`/`urlKey`, יצירה עם `trust:'unverified'` לסוכן (`self` להדבקה/מייל), `contactPolicy:'via_source_only'`, `visibility:'private'`. בדיקת מוכנות (`opportunitiesSchema`) עד ש-1.0b נפרס | `src/lib/server/opportunities/ingest.ts` (+test) |
+| qids: `opportunitiesSchema`, `opportunityByKeys`, `opportunityCountSince`, `opportunityCreate`, `myOpportunities`, `discoveryPrefFor`, כולם `serviceAdmin` | `src/routes/api/send/qidsOpportunities.js` |
+| 3 כלי MCP אישיים: `getDiscoveryPrefsTool`, `submitOpportunityTool`, `listMyOpportunitiesTool` | `src/mastra/tools/opportunityTools.ts`, `toolManifest.ts`, `instructions.ts` (צעד 0a) |
+| REST לסוכן/אוטומציה שלא מדברים MCP: ‏`POST`/`GET /api/v1/opportunities`, ‏503 + `Retry-After` עד הפריסה | `src/routes/api/v1/opportunities/+server.ts` (+test) |
+| מפתח צר "לסוכן שלי": scopes ‏`opportunities:read`/`write`, בלי רקמה. ב-MCP הוא מגיע ל-3 הכלים בלבד, לא לרקמות/משאלות/שיחות | `apiKeys.ts` (`opportunitiesAgentKey`), `/api/api-keys` (`purpose:'opportunities'`), `keyAccess.ts` (`PERSONAL_CAPABILITIES`), `guard.ts`, `keyPolicy.ts` |
+| כרטיס בהגדרות MCP: יצירת מפתח, כתובות MCP ו-REST, ופרומפט לדוגמה | `AgentKeyCard.svelte`, `mcp.agentKey.*` ב-6 שפות |
+
+**ערוצים וכללים:** MCP ו-REST קוראים ל-`ingestOpportunities` ישירות, כמו כלי MCP קיימים. האתר עובר דרך Action
+System (למטה). שלושתם עוברים באותה "דלת", כך שהכללים (בעלות, נרמול, כפילות, מכסה) זהים.
+**לא נבנה:** `promptGuard` בקליטה (הטקסט נשמר כנתון. סוכני צ'אט מסננים תוצאות כלים ב-`toolResultGuard`, ופלט
+ה-MCP נושא הערה "טקסט של צד שלישי").
+
+### מה נבנה: התיבה באתר, שלב 2 (2026-12-10)
+
+| מה | איפה |
+|---|---|
+| 5 actions על `context.userId` בלבד: `submitOpportunities` (הדבקה, `source:'paste'`, `trust:'self'`), `listMyOpportunities`, `setOpportunityStatus` (new/saved/acting/archived. `converted` שמור לזרימת ההמרה), `getDiscoveryPrefs`, `saveDiscoveryPrefs`. לפני הפריסה כל אחד מחזיר `{ ready:false }` | `src/lib/server/actions/configs/opportunityActions.ts` |
+| שינוי סטטוס בודק בעלות. פריט של מישהו אחר נקרא "לא נמצא", ושום דבר לא נכתב | `src/lib/server/opportunities/manage.ts` (+test) |
+| נרמול "מה אני מחפש": טקסט מנוקה וחסום, רק צורות תמורה מוכרות, 1–50 בשבוע. `mode` לא משתנה מהטופס | `src/lib/opportunities/prefs.ts` (+test) |
+| qids: `opportunityOwner`, `opportunityUpdate`, `discoveryPrefCreate`, `discoveryPrefUpdate` (`serviceAdmin`) | `qidsOpportunities.js` |
+| `/hub/opportunities`: הדבקה (טקסט + קישור), לשוניות הכול/חדשות/שמורות/בטיפול, כרטיס עם "לפתוח במקור" (`noreferrer nofollow`), סימון "סוכן מצא, לא נבדק" מול "הוספתם בעצמכם", טופס "מה אני מחפש/ת", וקישור למפתח הסוכן. קיצור דרך 🛰️ בבית | `src/routes/(reg)/hub/opportunities/`, `src/lib/components/hub/opportunities/`, `hub.nav.opportunities`, `hub.opps.*` ב-6 שפות |
+
+"לשים בצד" (`archived`) הוא "לא" על פתק פרטי של החבר/ה עצמו/ה, לא על הצעה של מישהו. לכן הוא לא נוגע בעקרון
+"אין לא מוחלט", ו-`check:no-veto` עובר.
+
+**נשאר בשלב 2:** מייל נכנס (החלטה 3 עדיין פתוחה), והמרה של הזדמנות למשימה פתוחה או למשאלה (`converted`).
+
+### מה נבנה: שלב 3, ההתאמה (2026-12-10)
+
+**החלטה: לא `match-suggestion`.** §5.1 הציע שורת `match-suggestion` לכל הזדמנות. בפועל להזדמנות יש מראש בעלים
+אחד בדיוק, כך ששורת הצעה רק משכפלת אותה. בנוסף, הלב קורא את `match-suggestion` ישירות (qid 209) ומכיר רק משימות
+ומשאבים. לכן ההתאמה נשמרת על ההזדמנות עצמה: `fitScore`, ‏`fitReasons` (המילים שיצרו את הציון), ‏`fitAt`,
+‏`reasonText`/`reasonLang`, ‏`feedback`/`feedbackAt` (ב-1.0b, באותו ענף).
+
+| מה | איפה |
+|---|---|
+| ניקוד טהור, טקסט מול טקסט: שמות הכישורים והתפקידים של החבר/ה (בכל locale ש-Strapi מחזיק) ומה שכתב/ה ב"מה אני מחפש/ת", מול הכותרת, התקציר ומילות הכישור. כישור של כמה מילים צריך את כולן. מילה שכישור כבר "תפס" לא נספרת שוב. צורת תמורה ±10. מקור לא מאומת ×0.9. **מדרג בלבד, לא מסנן**: כל פריט נשאר בתיבה | `src/lib/opportunities/fit.ts` (+test, fast-check) |
+| ציון בכניסה (פרופיל נטען פעם אחת לאצווה), וניקוד מחדש בכל קריאה של התיבה. נכתבות רק שורות שהציון שלהן השתנה, וציון שזז מוחק את הנימוק הישן. התיבה חוזרת מהמתאימה ביותר | `src/lib/server/opportunities/fit.ts` (+test), `ingest.ts` |
+| נימוק במשפט אחד ל-3 הראשונות בלבד, בשפת הקורא, נשמר על השורה. **כבוי** עד `OPPORTUNITY_REASONS=on` (ובתנאי שיש `GEMINI_API_KEY` או Groq). הטקסט החיצוני מגודר ומסומן כנתון, והפלט מנוקה לשורה אחת בלי קישורים, בלי כתובות מייל ובלי markup | `reason.ts` (+test), `reasonModel.ts` |
+| 👍/👎 "מתאים לי / לא מתאים לי" על כל כרטיס. משנה רק את השורה. לחיצה חוזרת מבטלת | `setOpportunityFeedback` (action), `manage.ts` |
+| דוח precision שבועי: לפי טווח ציון, ולפי אות (כישור, מילים בלבד, כלום, תמורה תואמת או לא). ספירות בלבד, בלי טקסט ובלי חברים. ביום שני מ-08:00 | `/api/cron/opportunity-precision`, `precision.ts` (+test), `scripts/scheduler` |
+| כרטיס: "מתאימה לכם מאוד / מתאימה / חלקית", "מתאים ב: …", התאמת תמורה, ונימוק ה-AI כשיש, רק בשפת הקורא. שמירת "מה אני מחפש/ת" קוראת את התיבה מחדש, ממוינת מחדש | `OpportunityCard.svelte`, `hub.opps.fit.*`, `hub.opps.feedback.*` |
+| הסוכן החיצוני רואה ב-`listMyOpportunitiesTool` את הציון ואת הפידבק, ומונחה להביא יותר מהסוג שסומן "מתאים" | `opportunityTools.ts`, `instructions.ts` |
+
+**המשקלות** הם קבועים ב-`FIT_WEIGHTS`. משנים אותם ב-PR, עם הדוח השבועי (§5.3). הסף מהתוכנית: פחות מ-40% "לא מתאים"
+(`notRelevantShare` בדוח).
+
+**לא נבנה בשלב 3:**
+- **adapter לפיד** (RSS/JSON Feed). צריך קודם החלטת מוצר: איזה פיד, לפי ביקוש, ואחרי בדיקה ידנית של המקור
+  (`trust: verified_source`). ה-webhook הנכנס (`POST /api/v1/opportunities`) כבר קיים.
+- **recall ב-embeddings** (Pinecone), ל"מפתח" ↔ "Full-stack". הניקוד היום מילולי בלבד, עם קידומת עברית אחת.
+  שווה להוסיף אם הדוח יראה הרבה "מתאים" בפריטים עם ציון 0.
+- **שיתוף הזדמנות עם רקמה** (§4.4) והתאמה person↔person: שלב 4.
+
+### מה נבנה: שלב 4, חברים מוצאים חברים (2026-12-10)
+
+**שלוש החלטות שסוטות מהתוכנית, ולמה:**
+1. **לא `consent-event`.** זו מראה של אירועים חתומים (D-11), וכתיבה לא חתומה אליה הייתה שוברת את ההבטחה שלה.
+   במקומה יש ישות חדשה `outreach` ב-1.0b: כל הזמנה וכל "לא בשבילי" על אדם מוצע הם שורה אחת. היא משמשת
+   גם audit וגם מונה לתקרות.
+2. **לא `AssistantSession kind=proposal` (עדיין).** ההזמנה עוברת דרך `invitePartnerToOpenEntities` הקיים, כלומר
+   כרטיסי הזמנה בלב של הנמען ומייל, ואז מועמדות רגילה וחתימה של הרקמה. זה מכסה את §4.1 שלבים 6–8 בלי זרימת
+   טיוטה חדשה. הצעה ש"בונה רקמה חדשה לשניים" נבנתה בשלב 4ב, בלי `kind=proposal` (ראו שם).
+3. **שלושה מצבים, והסכמה הדדית.** `passive` = "חברים שמתאימים יכולים למצוא ולהזמין אותי". `active` = זה, וגם "לחפש
+   לי". אין דרך לראות אנשים בלי להיות בעצמך גלוי/ה להם. `findableByAgents` **לא** מכניס אדם לרשימה. הוא נשאר
+   מה שהיה, נראות לסוכנים חיצוניים, כי מי שבחר בו לא הסכים להזמנות מחברים.
+
+| מה | איפה |
+|---|---|
+| ישות `outreach`: ‏`from`, ‏`to`, ‏`project`, ‏`kind` (`invite \| pass`), ‏`note`, ‏`noteByAi`, ‏`openMissionIds`/`openMashaabimIds`, ‏`status` (`sent \| seen \| notRelevant`), ‏`inviteResult`. קשרים ב-User וב-Project | 1.0b `src/api/outreach` |
+| התאמה דו-כיוונית: הם מביאים את מה שאני מחפש/ת (×0.6), אני מביא/ה את מה שהם מחפשים (×0.4), ‏+5 על צורת תמורה משותפת. בלי כיוון ראשון אין הצעה. לכל היותר 3 | `src/lib/opportunities/people.ts` (+test, fast-check) |
+| תקרות: 10 הזמנות לשולח ביום, אחת לאותו אדם ב-30 יום, 3 לנמען בשבוע ממי שלא חולק/ת איתו רקמה, והשהיה של שולח שלפחות 60% מ-5 ההזמנות האחרונות שלו (או יותר) סומנו "לא בשבילי" | `outreachRefusal` |
+| שרת: מועמדים רק עם `mode ∈ {passive, active}` ולא חסומים. מי שהזמנתי או ויתרתי עליו יוצא מההצעות ל-90 יום. הזמנה רק לרקמה שאני בה, רק למה שפתוח בה, רק למי שלא חבר בה כבר. המייל של הנמען לא יוצא מהשרת | `src/lib/server/discovery/people.ts` (+test) |
+| טיוטת מילה ב-AI, שמולאת לשולח לעריכה, נשמרת עם `noteByAi`, ומוצגת לנמען כ"נוסחה עם AI". **כבויה** עד `DISCOVERY_DRAFTS=on`. הפרופיל של הצד השני מגודר כנתון. הפלט בלי קישורים, מיילים, טלפונים ו-markup | `src/lib/server/discovery/draft.ts` (+test) |
+| 7 actions: `getPeopleForMe`, ‏`passSuggestedPerson`, ‏`getMyInviteTargets`, ‏`draftPartnerInvite`, ‏`sendPartnerInvite` (realtime גם לנמען), ‏`getIncomingInvites` (קריאה = `seen`), ‏`setIncomingInviteStatus` | `src/lib/server/actions/configs/discoveryActions.ts` |
+| `/hub/opportunities`: "הזמנות אליכם", "שותפים בשבילכם" (למה, בשני הכיוונים, להזמין / לא בשבילי), מלחין הזמנה (רקמה, פריטים פתוחים, מילה, טיוטה), ובחירת מצב ב"מה אני מחפש/ת" עם משפט שאומר מה מוצג | `PeopleForYou`, `InviteComposer`, `IncomingInvites`, `DiscoveryPrefsForm`, `hub.opps.people/invite/incoming/prefs.mode.*` |
+
+"לא בשבילי" של נמען הוא "לא" על הזמן שלו עצמו. הוא לא מחייב אף אחד, ולא סוגר שום Decision. ההזמנה
+עצמה לא מחליטה כלום: הנמען מציע את עצמו או לא, והרקמה חותמת כרגיל. `check:no-veto` עובר.
+
+**סדר פריסה (מעודכן):** 1.0b (עכשיו כולל `outreach`) → `npm run types:update` → `validate:qids` → 1.0. עד אז כל
+ה-actions עונים `{ ready:false }` והמקטעים פשוט לא מופיעים.
+
+### מה נבנה: שלב 4ב (2026-12-10)
+
+**שלוש החלטות שסוטות מהתוכנית, ולמה:**
+1. **"רקמה חדשה לשניים" בלי `AssistantSession kind=proposal`.** השותפים ב-blueprint מזוהים במייל
+   (`BlueprintPartnerSchema`), ולשתמש בו כאן היה חושף לשולח את המייל של הנמען. במקום זה action אחד,
+   `foundRikmaWithPartner`, שעושה את שלושת הצעדים ששולח היה עושה בעצמו: `createWeave` (רקמה שלו, הוא החבר
+   היחיד), `createMission` (משימה פתוחה אחת, בלי משובץ), ו-`sendInvite` של 4א למשימה הזו בדיוק. אותם כללים: ההזמנה
+   לא משבצת אף אחד, הנמען מציע את עצמו במועמדות רגילה, ומהרגע שהצטרף כל החלטה משותפת. **הבדיקה קודמת ליצירה**
+   (`precheckInvite`), כך שסירוב (תקרה, מישהו שסגר הזמנות) לא משאיר רקמה ריקה. אם רק המשימה נכשלה, הרקמה נשארת
+   (היא של השולח) והתשובה אומרת `MISSION_FAILED`.
+2. **הסוכן מכין, האדם שולח.** במקום `prepareProposalTool` יש שני כלי MCP: `listPeopleForMeTool` (קריאה, גם במפתח
+   הצר של הסוכן, כי זה בדיוק מה שהתיבה מציגה) ו-`preparePartnerInviteTool` (`prepare`, ‏`pure`), שמחזיר קישור
+   `/hub/opportunities?invite=…` שפותח את המלחין ממולא. הקישור נושא מזהים ומילים בלבד, ושום דבר בו לא נסמך עליו:
+   הדף קורא את האדם מחדש (`getInvitablePerson`, רק מי שפתוח להזמנות), והשרת בודק רקמה, פריטים ותקרות בשליחה.
+   כלי ההכנה **לא** פתוח במפתח הצר `opportunities:*`, כי הוא נוגע ברקמות של החבר (`project: 'member'`).
+3. **תקרת נמען = תור, לא סירוב.** השולח לא עשה שום דבר רע כשלנמען היה שבוע עמוס. הזמנה כזו נשמרת `queued`:
+   בלי מייל, ולא נראית לנמען. ג'וב `discovery-queue` (כל 6 שעות) שולח את הוותיקות כשמתפנה מקום, אחרי שבדק שוב
+   הכול: שהנמען עדיין פתוח, שהשולח עדיין ברקמה, שהנמען לא הצטרף בינתיים, ושמה שנבחר עדיין פתוח (נשלח רק מה
+   שפתוח). אחרת, או אחרי 21 יום, היא `expired`. תקרת הנמען סופרת עכשיו לפי `sentAt` (מה שבאמת הגיע), וההשהיה של
+   שולח שוקלת רק הזמנות שהגיעו. מה שבתור עדיין נספר בתקרה היומית של השולח ובכלל "אחת לאותו אדם ב-30 יום".
+
+| מה | איפה |
+|---|---|
+| `outreach.status` מקבל `queued \| expired`, ושדה `sentAt` | 1.0b `src/api/outreach` |
+| `precheckInvite`, ‏`recipientGate`, ‏`invitablePerson`. ‏`sendInvite` כותב `queued` כשהשבוע של הנמען מלא, ו-`sentAt` כשנשלח | `src/lib/server/discovery/people.ts` (+test) |
+| מסירת התור: בדיקה מחדש, שליחה בשפת הנמען, `expired` למה שכבר לא יכול לצאת | `src/lib/server/discovery/queue.ts` (+test), `engine.ts`, ‏`/api/cron/discovery-queue`, ג'וב `discovery-queue` ב-scheduler |
+| `foundRikmaWithPartner`, ‏`getInvitablePerson` | `discoveryActions.ts`, ‏`foundRikmaWithPartner.test.ts` |
+| קישור הזמנה מוכנה (בנייה וקריאה, עם גבולות) | `src/lib/opportunities/inviteLink.ts` (+test) |
+| `listPeopleForMeTool`, ‏`preparePartnerInviteTool` | `src/mastra/tools/discoveryTools.ts`, ‏`toolManifest.ts` |
+| מלחין: "✨ רקמה חדשה יחד" (שם, משימה, שעות, שווי לשעה), וכשאין רקמה זו ברירת המחדל. "ההזמנה ממתינה" כשנכנסה לתור. הזמנה מוכנה מקישור בראש הדף | `InviteComposer`, ‏`PreparedInvite`, ‏`hub.opps.invite.found/queued/prepared`, ‏`hub.opps.prepared.*` |
+
+**נשאר:** קנה מידה. היום נבחנים עד 300 מועמדים (`CANDIDATE_LIMIT`), מהעדכניים ביותר, וזה מספיק לגודל הנוכחי.
+מעבר לזה צריך סינון מוקדם בשרת (`$filters` עם `containsi` על המילים של מה שאני מחפש/ת) או recall ב-Pinecone.
+טיוטת AI לא זמינה במצב "רקמה חדשה" (היא צריכה רקמה קיימת כדי לדעת מה מציעים).
+
+**סדר פריסה (מעודכן):** 1.0b (עכשיו כולל `outreach` עם `queued`/`expired`/`sentAt`) → `npm run types:update` →
+`validate:qids` → 1.0 → ג'וב `discovery-queue` בשרת ה-scheduler (צריך `CRON_SECRET`).
+
+**סדר פריסה:**
+1. לפרוס את `1.0b` (ענף `ccr-1e76d3b4-jzqx74` → `shabab`). הכתיבות רצות בטוקן השירות, אבל אם רוצים לקרוא את
+   הישויות מ-Strapi admin או ב-JWT, לסמן הרשאות לתפקידים.
+2. ב-`1.0`: `npm run types:update`, ‏`npm run validate:qids`.
+3. לפרוס את `1.0`. עד שלב 1, כלי ה-MCP מחזירים "עוד לא זמין" וה-REST עונה 503. שום דבר לא נשבר.
+
 ### החלטות שצריך מבעל המוצר לפני שמתחילים
+
+> ב-PR א׳ נלקחו ברירות המחדל: (1) כן, `/` למחובר עובר ל-`/hub`. (2) `KpiBar` יורד לשורה
+> מקופלת ("פירוט"), לא נמחק. אפשר להפוך כל אחת מהן בשורה אחת.
 
 1. האם `/` למשתמש מחובר עובר ל-`/hub` (מומלץ), או שנשאר דף השיווק עם באנר?
 2. האם `KpiBar` נעלם לגמרי או יורד לשורה מקופלת?

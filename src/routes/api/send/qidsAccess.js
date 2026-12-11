@@ -832,6 +832,35 @@ export const qidsAccess = {
   // work on someone who never agreed to it.
   // Lev Growth Agent (PLAN_GROWTH_AGENT §10.1, qidsGrowth.js): a prospect holds a
   // business's phone and email — only the growth actions, after the operator check.
+  // Opportunities a member's own agent brought in (PLAN_DISCOVERY_NETWORK §3.2,
+  // qidsOpportunities.js): private to whoever imported them — only the server,
+  // which passes the verified caller as $uid (src/lib/server/opportunities/).
+  'opportunitiesSchema': { allow: ['serviceAdmin'] },
+  'opportunityByKeys': { allow: ['serviceAdmin'] },
+  'opportunityCountSince': { allow: ['serviceAdmin'] },
+  'opportunityCreate': { allow: ['serviceAdmin'] },
+  'myOpportunities': { allow: ['serviceAdmin'] },
+  'discoveryPrefFor': { allow: ['serviceAdmin'] },
+  'opportunityOwner': { allow: ['serviceAdmin'] },
+  'opportunityUpdate': { allow: ['serviceAdmin'] },
+  'discoveryPrefCreate': { allow: ['serviceAdmin'] },
+  'discoveryPrefUpdate': { allow: ['serviceAdmin'] },
+  'opportunityFitProfile': { allow: ['serviceAdmin'] },
+  'opportunityRatedSince': { allow: ['serviceAdmin'] },
+  // Active discovery between members (PLAN_DISCOVERY_NETWORK stage 4, qidsDiscovery.js):
+  // only the server, with the verified caller. Recipient emails never leave it.
+  'outreachSchema': { allow: ['serviceAdmin'] },
+  'discoveryCandidates': { allow: ['serviceAdmin'] },
+  'discoveryRecipient': { allow: ['serviceAdmin'] },
+  'outreachSentSince': { allow: ['serviceAdmin'] },
+  'outreachToCount': { allow: ['serviceAdmin'] },
+  'outreachCreate': { allow: ['serviceAdmin'] },
+  'outreachUpdate': { allow: ['serviceAdmin'] },
+  'outreachOwner': { allow: ['serviceAdmin'] },
+  'outreachIncoming': { allow: ['serviceAdmin'] },
+  'outreachQueued': { allow: ['serviceAdmin'] },
+  'discoveryInviteTargets': { allow: ['serviceAdmin'] },
+  'discoveryPerson': { allow: ['serviceAdmin'] },
   'growthProspectsSchema': { allow: ['serviceAdmin'] },
   'growthProspects': { allow: ['serviceAdmin'] },
   'growthProspectByUid': { allow: ['serviceAdmin'] },

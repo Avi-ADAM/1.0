@@ -26,7 +26,8 @@
     "moach": "Cerebro",
     "me": "Mi perfil",
     "feed": "Esperándote",
-    "myRequests": "Mis solicitudes"
+    "myRequests": "Mis solicitudes",
+    "opportunities": "Oportunidades"
   },
   "brief": {
     "title": "Resumen diario",
@@ -52,5 +53,212 @@
     "leads": "Consultas que te esperan",
     "leadsUnanswered": "sin respuesta",
     "leadsFollowUp": "volver hoy"
+  },
+  "sentence": {
+    "aria": "Tu día en breve",
+    "waiting": "{{count; 1:Una cosa te espera; default:{{count}} cosas te esperan;}}.",
+    "silence": "Si nadie responde, la más próxima se aprueba por silencio: {{when}}.",
+    "caughtUp": "Ahora mismo no te espera nada.",
+    "missions": "Tienes {{count; 1:una misión; default:{{count}} misiones;}} en curso.",
+    "overdue": "{{count; 1:Una tarea está atrasada; default:{{count}} tareas están atrasadas;}}.",
+    "leads": "{{count; 1:Una consulta espera; default:{{count}} consultas esperan;}} tu respuesta.",
+    "sales": "Tus rikmas registraron {{count; 1:una venta nueva; default:{{count}} ventas nuevas;}} desde ayer.",
+    "whatsNew": "{{count; 1:Una novedad; default:{{count}} novedades;}} en tus rikmas desde ayer.",
+    "found": "Encontré {{count; 1:una oportunidad que encaja; default:{{count}} oportunidades que encajan;}} contigo.",
+    "details": "Detalles"
+  },
+  "greeting": {
+    "morning": "Buenos días",
+    "noon": "Buenas tardes",
+    "evening": "Buenas tardes",
+    "night": "Buenas noches"
+  },
+  "firstSteps": {
+    "hello": "Te damos la bienvenida",
+    "sub": "Ya estás dentro 🎉 Aquí aún no hay nada - así se empieza en tres pasos:",
+    "profileTitle": "Crea tu perfil o inicia una rikma",
+    "profileDesc": "Unos 4 minutos - sube un CV o una web y la IA lo completa por ti",
+    "profileCta": "Empezar",
+    "levTitle": "Conoce a Lev - el asistente inteligente",
+    "levDesc": "Te guía, abre misiones y responde cualquier pregunta sobre el sistema",
+    "levCta": "Hablar con Lev",
+    "wishTitle": "Cuéntanos qué quieres crear",
+    "wishDesc": "El concierge desglosa tu pedido y te conecta con socios adecuados",
+    "wishCta": "Hacer un pedido"
+  },
+  "opps": {
+    "title": "Mis oportunidades",
+    "sub": "Lo que pegaste y lo que tu agente encontró en la web. Solo tú ves esta bandeja, y nada de aquí se ha enviado a nadie.",
+    "back": "Volver al inicio",
+    "loading": "Cargando…",
+    "notReady": "La bandeja de oportunidades aún no está activada. Se abrirá tras la próxima actualización.",
+    "failed": "No se pudo cargar la bandeja.",
+    "retry": "Reintentar",
+    "moveFailed": "No se guardó. Inténtalo de nuevo.",
+    "empty": "Aún no hay nada. Pega algo que hayas visto o dale a tu agente una clave para que busque por ti.",
+    "emptyTab": "Nada en esta vista.",
+    "open": "Abrir en la fuente",
+    "remote": "Remoto",
+    "trustSelf": "Lo añadiste tú",
+    "trustAgent": "Lo encontró un agente, sin verificar",
+    "tab": {
+      "all": "Todas",
+      "new": "Nuevas",
+      "saved": "Guardadas",
+      "acting": "En marcha"
+    },
+    "status": {
+      "new": "Nueva",
+      "saved": "Guardada",
+      "acting": "En marcha",
+      "archived": "Aparte",
+      "converted": "Convertida en trabajo"
+    },
+    "move": {
+      "saved": "Guardar",
+      "acting": "Me pongo",
+      "new": "Volver a nuevas",
+      "archived": "Dejar aparte"
+    },
+    "comp": {
+      "cash": "Pagado",
+      "equity": "Participación",
+      "mixed": "Pago + participación",
+      "barter": "Trueque",
+      "volunteer": "Voluntariado",
+      "unknown": "Sin indicar"
+    },
+    "paste": {
+      "title": "Tráela tú",
+      "sub": "Pega una publicación, un anuncio o un mensaje que te reenviaron, con su enlace si lo tiene.",
+      "textPh": "Pega el texto aquí",
+      "urlPh": "https://… (opcional)",
+      "add": "Añadir a mi bandeja",
+      "adding": "Añadiendo…",
+      "created": "Añadida.",
+      "duplicate": "Ya está en tu bandeja.",
+      "invalid": "Añade texto o un enlace válido.",
+      "overQuota": "Llegaste al límite de hoy. Inténtalo mañana.",
+      "failed": "No se añadió. Inténtalo de nuevo."
+    },
+    "prefs": {
+      "title": "Lo que busco",
+      "sub": "Tu agente lee exactamente esto cuando busca por ti.",
+      "seeking": "Busco",
+      "seekingPh": "p. ej.: trabajo de UX para proyectos sociales, un socio para una panadería",
+      "offering": "Puedo ofrecer",
+      "offeringPh": "p. ej.: 10 horas semanales de diseño de producto, un espacio para talleres",
+      "accept": "Formas de pago que me sirven",
+      "perWeek": "Como máximo por semana:",
+      "save": "Guardar",
+      "saving": "Guardando…",
+      "saved": "Guardado.",
+      "failed": "No se guardó. Inténtalo de nuevo.",
+      "mode": {
+        "title": "Quién puede encontrarme",
+        "off": "Nadie",
+        "offSub": "Ningún miembro me ve en sugerencias y no recibo sugerencias de personas.",
+        "passive": "Los miembros que encajan pueden encontrarme e invitarme",
+        "passiveSub": "Aparezco en las sugerencias de miembros cuya búsqueda encaja con la mía. Pueden invitarme; a mí no se me muestra nadie.",
+        "active": "Y también buscarme socios",
+        "activeSub": "Todo lo anterior, y veo hasta tres miembros que encajan con lo que busco, en ambos sentidos.",
+        "shown": "Quienes te reciben como sugerencia ven tu nombre, tus habilidades y lo que escribiste aquí. Nunca tu correo, teléfono o ubicación."
+      }
+    },
+    "agent": {
+      "title": "Una clave para mi agente",
+      "sub": "Deja que un agente de IA que navega por la web busque por ti y traiga aquí lo que encuentre."
+    },
+    "sorted": "Las que mejor encajan primero, según tus habilidades y lo que escribiste que buscas.",
+    "fit": {
+      "strong": "Encaja muy bien contigo",
+      "good": "Encaja contigo",
+      "partial": "Encaja en parte",
+      "because": "Coincide en:",
+      "comp_match": "La forma de pago te sirve",
+      "comp_mismatch": "Paga de otra forma que la que dijiste que te sirve",
+      "ai": "IA:"
+    },
+    "feedback": {
+      "label": "¿Te encaja?",
+      "relevant": "Me encaja",
+      "notRelevant": "No me encaja"
+    },
+    "people": {
+      "title": "Socios para ti",
+      "sub": "Miembros que eligieron ser encontrados y encajan con lo que buscas, y donde lo dice, tú también encajas con lo que buscan.",
+      "off": "Para ver socios aquí, elige abajo \"Y también buscarme socios\".",
+      "needBrief": "Escribe abajo lo que buscas y aquí aparecerán los socios que encajen.",
+      "none": "Aún nadie encaja. Cuando más miembros se abran, aparecerán aquí.",
+      "theyBring": "Aportan:",
+      "youBring": "Tú les aportas:",
+      "terms": "Ambos aceptan:",
+      "seeks": "Buscan:",
+      "invite": "Invitar a mi rikma",
+      "pass": "No es para mí"
+    },
+    "invite": {
+      "title": "Invitar a {{name}}",
+      "rikma": "Rikma",
+      "pick": "Elige una rikma",
+      "items": "A qué invitarles",
+      "nothingOpen": "No hay nada abierto en esta rikma ahora. La invitación será a la rikma misma.",
+      "note": "Unas palabras tuyas",
+      "notePh": "Por qué pensaste en ellos y qué estás construyendo",
+      "draft": "Borrador con IA",
+      "drafting": "Redactando…",
+      "draftFailed": "No hay borrador ahora. Escríbelo tú o inténtalo de nuevo.",
+      "aiNote": "Redactado con IA. Léelo y hazlo tuyo: se envía en tu nombre.",
+      "binds": "La invitación no decide nada. Ven el trabajo abierto, se ofrecen si quieren y la rikma firma como siempre.",
+      "send": "Enviar la invitación",
+      "sending": "Enviando…",
+      "cancel": "Cancelar",
+      "sent": "Invitación enviada a {{name}}.",
+      "failed": "No se envió. Inténtalo de nuevo.",
+      "noRikma": "Aún no estás en una rikma con algo a lo que invitar — pueden abrir una juntos, aquí mismo.",
+      "no": {
+        "senderDaily": "Ya enviaste las invitaciones de hoy. Inténtalo mañana.",
+        "samePerson": "Ya invitaste a este miembro este mes.",
+        "paused": "La mayoría de tus invitaciones recientes se marcaron \"no es para mí\", así que el envío está en pausa un tiempo. Vuelve a mirar quién encaja.",
+        "recipientWeekly": "Este miembro ya recibió suficientes invitaciones esta semana. Inténtalo la próxima.",
+        "NOT_OPEN": "Este miembro ya no está abierto a invitaciones.",
+        "NOT_FOUND": "No se encontró a este miembro.",
+        "NOT_YOUR_RIKMA": "Solo puedes invitar a una rikma de la que formas parte.",
+        "ALREADY_MEMBER": "Ya están en esta rikma.",
+        "BAD_ITEMS": "Algo que elegiste ya no está abierto. Elige de nuevo.",
+        "INVITE_FAILED": "No se pudo enviar la invitación ahora. Inténtalo más tarde.",
+        "failed": "No se envió. Inténtalo de nuevo.",
+        "MISSION_FAILED": "La rikma se abrió, pero la misión no se creó, así que la invitación no se envió. Puedes añadir una misión en la rikma e invitar de nuevo."
+      },
+      "queued": "La semana de {{name}} ya está llena de invitaciones, así que la tuya espera y saldrá cuando haya lugar. Si algo cambia mientras tanto (la misión se ocupa, cierran las invitaciones), no se enviará.",
+      "prepared": "Preparada para ti desde un enlace. Léela y cámbiala antes de enviarla: sale en tu nombre.",
+      "found": {
+        "option": "Una rikma nueva juntos",
+        "explain": "Abriremos una rikma nueva tuya, con una misión abierta, e invitaremos a {{name}} a ella. Por ahora eres su único miembro; en cuanto se una, cada decisión en ella será compartida.",
+        "name": "Nombre de la rikma",
+        "namePh": "p. ej.: El estudio compartido",
+        "mission": "La misión a la que invitas",
+        "missionPh": "p. ej.: Diseñar la experiencia de la app",
+        "hours": "Horas (opcional)",
+        "rate": "Valor por hora (opcional)",
+        "send": "Abrir la rikma y enviar la invitación",
+        "binds": "La rikma se abre ahora, solo contigo. La invitación no decide nada: ven la misión, se ofrecen si quieren, y tú apruebas como siempre."
+      }
+    },
+    "incoming": {
+      "title": "Invitaciones para ti",
+      "from": "De",
+      "items": "{{count:plural; one:1 elemento abierto; other:{{count}} elementos abiertos;}}",
+      "aiNote": "Su mensaje se redactó con IA.",
+      "how": "No se ha decidido nada. Abre la rikma para ver el trabajo; si lo quieres, ofrécete y la rikma firma.",
+      "open": "Abrir la rikma",
+      "notForMe": "No es para mí",
+      "undo": "Deshacer"
+    },
+    "prepared": {
+      "title": "Una invitación preparada para ti",
+      "sub": "Tu agente preparó esta invitación. No se envía nada hasta que hagas clic.",
+      "nobody": "No se encontró al miembro del enlace, o ya no acepta invitaciones."
+    }
   }
 }

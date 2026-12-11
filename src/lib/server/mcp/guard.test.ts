@@ -269,6 +269,39 @@ describe('wrapMcpTool — rikma integration keys', () => {
   });
 });
 
+describe('wrapMcpTool — a key minted for the member\'s own agent (opportunities:*)', () => {
+  const asAgentKey = (grants = ['opportunities:read', 'opportunities:write']) =>
+    asCaller({ keyProjects: undefined, keyGrants: grants });
+  const submit = { tier: 'selfWrite' as const, personal: true as const, keyScope: 'opportunities:write' };
+
+  it('reaches the personal tool its capability names, with no rikma', async () => {
+    asAgentKey();
+    const res = await run(wrapMcpTool(inner, submit), {});
+    expect(res.success).toBe(true);
+  });
+
+  it('reaches no other personal tool (wishes, matches, updates)', async () => {
+    asAgentKey();
+    const res = await run(wrapMcpTool(inner, { tier: 'read', personal: true }), {});
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+
+  it('reaches no rikma tool, even one named by an unrelated capability', async () => {
+    asAgentKey();
+    const res = await run(wrapMcpTool(inner, { tier: 'read', project: 'member', keyScope: 'orders:read' }), { projectId: '89' });
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+
+  it('a read-only grant cannot submit', async () => {
+    asAgentKey(['opportunities:read']);
+    const res = await run(wrapMcpTool(inner, submit), {});
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res.denied).toBe(true);
+  });
+});
+
 describe('wrapMcpTool — personal tools', () => {
   const personal = { tier: 'read' as const, personal: true as const };
 

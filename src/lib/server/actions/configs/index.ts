@@ -242,6 +242,8 @@ import { confirmResourceBookingConfig } from './confirmResourceBooking.js';
 import { cancelResourceBookingConfig } from './cancelResourceBooking.js';
 import { blockResourceDatesConfig } from './blockResourceDates.js';
 import { shiftActionConfigs } from './shifts.js';
+import { opportunityActionConfigs } from './opportunityActions.js';
+import { discoveryActionConfigs } from './discoveryActions.js';
 import { fulfillmentActionConfigs } from './fulfillment.js';
 import { stockResourceActionConfigs } from './stockResource.js';
 import { shippingActionConfigs } from './shipping.js';
@@ -670,6 +672,10 @@ export function registerAllActions(): void {
   registerAction(blockResourceDatesConfig);
   // Shifts and shared staffing (docs/inprogress/PLAN_SHIFTS.md §8). All no-op while SHIFTS=off.
   for (const config of shiftActionConfigs) registerAction(config);
+  // The member's own opportunity box (PLAN_DISCOVERY_NETWORK stage 2).
+  for (const config of opportunityActionConfigs) registerAction(config);
+  // Members finding members (PLAN_DISCOVERY_NETWORK stage 4).
+  for (const config of discoveryActionConfigs) registerAction(config);
   // Order automation — steps, consent, the heart’s fulfil cards (PLAN_SHOP_OPERATIONS A1–A2).
   for (const config of fulfillmentActionConfigs) registerAction(config);
   // Stock from a resource — receipts, thresholds, product links (PLAN_SHOP_OPERATIONS A3).

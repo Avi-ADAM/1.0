@@ -11,7 +11,7 @@ import {
   mcpAnnotations,
   mcpDescription
 } from './toolManifest';
-import { mcpKeyAccess, integrationAllows, personalAllows } from './keyAccess';
+import { mcpKeyAccess, integrationAllows, personalAllows, PERSONAL_CAPABILITIES } from './keyAccess';
 
 const TIERS = ['read', 'prepare', 'selfWrite', 'consentWrite', 'communicate', 'sharedWrite'];
 
@@ -59,6 +59,10 @@ describe('MCP tool manifest', () => {
       'reviseAssistantTool',
       'applyAssistantTool',
       'dismissOfferTool',
+      // An opportunity the caller's own agent found goes into the caller's own
+      // private box (importedBy = key owner, set in the tool); it names no rikma
+      // and reaches nobody (PLAN_DISCOVERY_NETWORK §6.2).
+      'submitOpportunityTool',
       // The caller's own candidacy, usually in a rikma they are not in yet: the
       // rikma comes from the opening, and the tool checks the key scope itself
       // (joinLoopTools.test.ts "outside the key scope").
@@ -126,13 +130,40 @@ describe('MCP tool manifest', () => {
 describe('integration keys (keyScope)', () => {
   const entries = Object.entries(MCP_TOOL_MANIFEST);
 
-  it('a keyScope is only on a read tool guarded by rikma membership', () => {
+  it('a keyScope is either a rikma read guarded by membership, or a personal opportunities tool', () => {
     for (const [name, entry] of entries) {
       if (!entry.keyScope) continue;
+      if (entry.personal) {
+        // The member's own agent, working for the member alone (PLAN_DISCOVERY_NETWORK §6.2).
+        expect(PERSONAL_CAPABILITIES as readonly string[], name).toContain(entry.keyScope);
+        expect(['read', 'selfWrite'], `${name}: a personal key never writes past the member`).toContain(entry.tier);
+        continue;
+      }
       expect(entry.tier, `${name}: keyScope on a non-read tool`).toBe('read');
       expect(entry.project, `${name}: keyScope needs project:'member'`).toBe('member');
       expect(entry.keyScope, name).toMatch(/^[a-z]+:read$/);
     }
+  });
+
+  it('an opportunities key reaches its four tools and nothing else of the account', () => {
+    const access = mcpKeyAccess({ project: null, scopes: ['opportunities:read', 'opportunities:write'] });
+    expect(access.projects).toBeUndefined();
+    const open = entries
+      .filter(([, e]) => integrationAllows(e, access) && personalAllows(e, access))
+      .map(([n]) => n)
+      .sort();
+    expect(open).toEqual(['getDiscoveryPrefsTool', 'listMyOpportunitiesTool', 'listPeopleForMeTool', 'submitOpportunityTool']);
+  });
+
+  it('a read-only opportunities key cannot submit', () => {
+    const access = mcpKeyAccess({ project: null, scopes: ['opportunities:read'] });
+    expect(integrationAllows(MCP_TOOL_MANIFEST.submitOpportunityTool, access)).toBe(false);
+  });
+
+  it('opportunities scopes mixed with a rikma capability stay a rikma key', () => {
+    const access = mcpKeyAccess({ project: null, scopes: ['opportunities:write', 'orders:read'] });
+    expect(access.projects).toEqual(['__no_rikma__']);
+    expect(personalAllows(MCP_TOOL_MANIFEST.submitOpportunityTool, access)).toBe(false);
   });
 
   it('no user-wide tool is open to an integration key', () => {

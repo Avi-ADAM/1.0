@@ -152,7 +152,7 @@ routes listed there.
 > localised in `docs/inprogress/PLAN_EN_READINESS.md` and fails on Hebrew left
 > there. Add a screen to its `ROOTS` when you finish localising it, so it stays
 > clean; a single finished component in a folder that is not clean yet goes in
-> `FILES`. It now covers 230 components in 29 roots plus eleven
+> `FILES`. It now covers 242 components in 30 roots plus eleven
 > single files.
 
 **Direction is not text.** The text goes through `$t()`; the layout direction
@@ -447,6 +447,12 @@ missions / open mashaabims and from profile updates), including "new
 suggestion" emails. The lev page reads them via qid `209levMatchSuggestions` —
 do **not** reintroduce client-side matching over per-skill `open_missions`
 pulls in query 83.
+
+**Opportunities are not suggestions.** An `opportunity` (what a member pasted or
+their own agent found, `docs/inprogress/PLAN_DISCOVERY_NETWORK.md`) already has
+one owner, so its fit lives on the row (`fitScore`, `fitReasons`, `feedback`),
+scored text-to-text by `src/lib/opportunities/fit.ts` — never a
+`match-suggestion` row, which the heart reads as missions and resources only.
 
 **A held skill always qualifies.** Missing roles/skills and work-way mismatch
 only *rank* a suggestion (`computeMissionMatchScore` → `qualifies`), and both

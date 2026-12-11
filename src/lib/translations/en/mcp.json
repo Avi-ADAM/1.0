@@ -137,5 +137,21 @@
     "label": "Show my name to other people's agents when they search by my skills and roles",
     "shown": "What they see: your username, skills, roles, ways of working and a link to your public profile. Never your email, phone or location.",
     "failed": "The change was not saved. Try again in a moment."
+  },
+  "agentKey": {
+    "title": "A key for my agent",
+    "desc": "Give an AI agent that can browse the web (Claude, ChatGPT, n8n or any other) a key to scout for you: it reads what you are looking for and hands in the opportunities it finds. They land in your own private box, matched to you, and you decide what to do with them.",
+    "can": "It can: read what you seek and offer, see what is already in your box, add new finds.",
+    "cannot": "It cannot: reach your rikmas, wishes or conversations, contact anyone, or publish anything.",
+    "make": "Make a key for my agent",
+    "making": "Making…",
+    "replaces": "Making a new key switches off the previous one.",
+    "once": "Your key - copy it now, it will not be shown again:",
+    "copy": "Copy",
+    "copied": "Copied",
+    "whereMcp": "Agent that connects over MCP - server address:",
+    "whereRest": "Agent or automation that sends HTTP - POST opportunities here, with the key in the Authorization header:",
+    "prompt": "Then tell your agent, for example: \"Every morning, read what I am looking for in 1lev1 and hand in up to 5 new matching opportunities you find on the web.\"",
+    "failed": "The key was not made. Try again in a moment."
   }
 }

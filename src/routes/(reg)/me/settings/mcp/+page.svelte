@@ -1,5 +1,6 @@
 <script>
   import McpGuide from '$lib/components/me/McpGuide.svelte';
+  import AgentKeyCard from '$lib/components/me/AgentKeyCard.svelte';
   import SettingsRow from '$lib/components/settings/SettingsRow.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { t, isRtl } from '$lib/translations';
@@ -62,6 +63,10 @@
       </SettingsRow>
     </div>
   {/if}
+
+  <div class="mt-4">
+    <AgentKeyCard />
+  </div>
 
   <div class="mt-4">
     <McpGuide />

@@ -124,6 +124,17 @@ export function mcpRikmaKey(projectId: string): { name: string; scopes: ApiKeySc
   return { name: `MCP · rikma ${pid}`, scopes: { projects: [pid] } };
 }
 
+/**
+ * "A key for my agent" (PLAN_DISCOVERY_NETWORK §6.2): no rikma, and only the
+ * opportunity capabilities — read what the member seeks, hand in what was found
+ * into their own box. Over MCP it reaches those three tools and nothing else
+ * (mcp/keyAccess.ts PERSONAL_CAPABILITIES); over REST, /api/v1/opportunities.
+ * One per member, like the CLI's key: re-minting replaces it.
+ */
+export function opportunitiesAgentKey(): { name: string; scopes: string[] } {
+  return { name: 'Agent · opportunities', scopes: ['opportunities:read', 'opportunities:write'] };
+}
+
 export function normalizeApiKeyScopes(raw: unknown): ApiKeyScopes | null {
   if (raw == null) return null;
   if (Array.isArray(raw)) {

@@ -137,5 +137,21 @@
     "label": "Mostrar mi nombre a los agentes de otras personas cuando buscan por mis habilidades y roles",
     "shown": "Lo que ven: tu nombre de usuario, habilidades, roles, formas de trabajo y un enlace a tu perfil público. Nunca tu correo, teléfono o ubicación.",
     "failed": "El cambio no se guardó. Inténtalo de nuevo en un momento."
+  },
+  "agentKey": {
+    "title": "Una clave para mi agente",
+    "desc": "Dale a un agente de IA que navega por la web (Claude, ChatGPT, n8n u otro) una clave para buscar por ti: lee lo que buscas y entrega las oportunidades que encuentra. Llegan a tu bandeja privada, emparejadas contigo, y tú decides qué hacer con ellas.",
+    "can": "Puede: leer lo que buscas y ofreces, ver lo que ya hay en tu bandeja y añadir hallazgos nuevos.",
+    "cannot": "No puede: entrar en tus rikmas, pedidos o conversaciones, contactar a nadie ni publicar nada.",
+    "make": "Crear una clave para mi agente",
+    "making": "Creando…",
+    "replaces": "Una clave nueva desactiva la anterior.",
+    "once": "Tu clave - cópiala ahora, no se volverá a mostrar:",
+    "copy": "Copiar",
+    "copied": "Copiada",
+    "whereMcp": "Agente que se conecta por MCP - dirección del servidor:",
+    "whereRest": "Agente o automatización por HTTP - envía las oportunidades con POST aquí, con la clave en la cabecera Authorization:",
+    "prompt": "Luego dile a tu agente, por ejemplo: \"Cada mañana, lee en 1lev1 lo que busco y entrega hasta 5 oportunidades nuevas que encajen y que encuentres en la web.\"",
+    "failed": "No se creó la clave. Inténtalo de nuevo en un momento."
   }
 }

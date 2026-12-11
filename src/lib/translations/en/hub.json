@@ -25,7 +25,8 @@
     "moach": "Brain",
     "me": "My profile",
     "feed": "Waiting for you",
-    "myRequests": "My requests"
+    "myRequests": "My requests",
+    "opportunities": "Opportunities"
   },
   "brief": {
     "title": "Daily brief",
@@ -51,5 +52,212 @@
     "leads": "Enquiries waiting for you",
     "leadsUnanswered": "unanswered",
     "leadsFollowUp": "get back today"
+  },
+  "sentence": {
+    "aria": "Your day in short",
+    "waiting": "{{count; 1:One thing is waiting for you; default:{{count}} things are waiting for you;}}.",
+    "silence": "If nobody answers, the nearest is approved by silence: {{when}}.",
+    "caughtUp": "Nothing is waiting for you right now.",
+    "missions": "You hold {{count; 1:one mission; default:{{count}} missions;}} in progress.",
+    "overdue": "{{count; 1:One task is; default:{{count}} tasks are;}} overdue.",
+    "leads": "{{count; 1:One enquiry is; default:{{count}} enquiries are;}} waiting for your answer.",
+    "sales": "Your rikmas recorded {{count; 1:a new sale; default:{{count}} new sales;}} since yesterday.",
+    "whatsNew": "{{count; 1:One new item; default:{{count}} new items;}} in your rikmas since yesterday.",
+    "found": "I found {{count; 1:one opening that fits you; default:{{count}} openings that fit you;}}.",
+    "details": "Details"
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "noon": "Good afternoon",
+    "evening": "Good evening",
+    "night": "Good night"
+  },
+  "firstSteps": {
+    "hello": "Welcome",
+    "sub": "You're in 🎉 Nothing here yet - here's how to start in three steps:",
+    "profileTitle": "Build your profile or start a rikma",
+    "profileDesc": "About 4 minutes - upload a CV or a website and the AI fills it in for you",
+    "profileCta": "Start",
+    "levTitle": "Meet Lev - the smart assistant",
+    "levDesc": "Navigates, opens missions and answers any question about the system",
+    "levCta": "Talk to Lev",
+    "wishTitle": "Tell us what you want to create",
+    "wishDesc": "The concierge breaks down your request and connects you with matching partners",
+    "wishCta": "Make a request"
+  },
+  "opps": {
+    "title": "My opportunities",
+    "sub": "What you pasted and what your own agent found on the web. Only you see this box. Nothing here was sent to anyone.",
+    "back": "Back to the hub",
+    "loading": "Loading…",
+    "notReady": "The opportunity box is not switched on yet. It will open after the next update.",
+    "failed": "The box could not be loaded.",
+    "retry": "Try again",
+    "moveFailed": "That did not save. Try again.",
+    "empty": "Nothing here yet. Paste something you saw, or give your agent a key to look for you.",
+    "emptyTab": "Nothing in this view.",
+    "open": "Open at the source",
+    "remote": "Remote",
+    "trustSelf": "You added this",
+    "trustAgent": "Found by an agent, not checked",
+    "tab": {
+      "all": "All",
+      "new": "New",
+      "saved": "Saved",
+      "acting": "On it"
+    },
+    "status": {
+      "new": "New",
+      "saved": "Saved",
+      "acting": "On it",
+      "archived": "Put aside",
+      "converted": "Turned into work"
+    },
+    "move": {
+      "saved": "Save",
+      "acting": "I'm on it",
+      "new": "Back to new",
+      "archived": "Put aside"
+    },
+    "comp": {
+      "cash": "Paid",
+      "equity": "Equity",
+      "mixed": "Paid + equity",
+      "barter": "Barter",
+      "volunteer": "Volunteer",
+      "unknown": "Not stated"
+    },
+    "paste": {
+      "title": "Bring one in",
+      "sub": "Paste a post, an ad or a message someone forwarded you, with its link if it has one.",
+      "textPh": "Paste the text here",
+      "urlPh": "https://… (optional)",
+      "add": "Add to my box",
+      "adding": "Adding…",
+      "created": "Added.",
+      "duplicate": "Already in your box.",
+      "invalid": "Add some text or a working link.",
+      "overQuota": "That is today's limit. Try again tomorrow.",
+      "failed": "It was not added. Try again."
+    },
+    "prefs": {
+      "title": "What I am looking for",
+      "sub": "Your agent reads exactly this when it searches for you.",
+      "seeking": "I am looking for",
+      "seekingPh": "e.g. UX work for social projects, a partner for a bakery",
+      "offering": "I can offer",
+      "offeringPh": "e.g. 10 hours a week of product design, a workshop space",
+      "accept": "Ways of being paid that suit me",
+      "perWeek": "At most this many a week:",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "failed": "It was not saved. Try again.",
+      "mode": {
+        "title": "Who may find me",
+        "off": "Nobody",
+        "offSub": "No member sees me in suggestions, and I get no suggestions of people.",
+        "passive": "Members who fit may find and invite me",
+        "passiveSub": "I appear in the suggestions of members whose search fits mine. I can be invited; I am not shown anyone.",
+        "active": "Also look for partners for me",
+        "activeSub": "Everything above, and I see up to three members who fit what I seek, both ways.",
+        "shown": "Members you are suggested to see your name, your skills and what you wrote here. Never your email, phone or location."
+      }
+    },
+    "agent": {
+      "title": "A key for my agent",
+      "sub": "Let an AI agent that browses the web look for you and bring finds here."
+    },
+    "sorted": "Best fit first, by your skills and what you wrote you are looking for.",
+    "fit": {
+      "strong": "Strong fit for you",
+      "good": "Good fit for you",
+      "partial": "Partial fit",
+      "because": "Matches:",
+      "comp_match": "The way it pays suits you",
+      "comp_mismatch": "Pays differently from what you said suits you",
+      "ai": "AI:"
+    },
+    "feedback": {
+      "label": "Does this fit you?",
+      "relevant": "Fits me",
+      "notRelevant": "Doesn't fit me"
+    },
+    "people": {
+      "title": "Partners for you",
+      "sub": "Members who chose to be found and fit what you seek — and, where it says so, you fit what they seek.",
+      "off": "To see partners here, choose \"Also look for partners for me\" below.",
+      "needBrief": "Write what you are looking for below, and partners who fit will appear here.",
+      "none": "Nobody fits yet. As more members open up, they will appear here.",
+      "theyBring": "They bring:",
+      "youBring": "You bring them:",
+      "terms": "You both accept:",
+      "seeks": "They are looking for:",
+      "invite": "Invite to my rikma",
+      "pass": "Not for me"
+    },
+    "invite": {
+      "title": "Invite {{name}}",
+      "rikma": "Rikma",
+      "pick": "Choose a rikma",
+      "items": "What to invite them to",
+      "nothingOpen": "Nothing is open in this rikma right now. They will be invited to the rikma itself.",
+      "note": "A note from you",
+      "notePh": "Why you thought of them, and what you are building",
+      "draft": "Draft with AI",
+      "drafting": "Drafting…",
+      "draftFailed": "No draft right now. Write it yourself, or try again.",
+      "aiNote": "Drafted with AI. Read it and make it yours — it is sent in your name.",
+      "binds": "Nothing is decided by this invitation. They see the open work, offer themselves if they want to, and the rikma signs as usual.",
+      "send": "Send the invitation",
+      "sending": "Sending…",
+      "cancel": "Cancel",
+      "sent": "Invitation sent to {{name}}.",
+      "failed": "It was not sent. Try again.",
+      "noRikma": "You are not in a rikma with anything to invite to yet — you can start one together, right here.",
+      "no": {
+        "senderDaily": "You have sent today's invitations. Try tomorrow.",
+        "samePerson": "You already invited this member this month.",
+        "paused": "Most of your recent invitations were marked \"not for me\", so sending is paused for a while. Look again at who fits.",
+        "recipientWeekly": "This member received enough invitations this week. Try next week.",
+        "NOT_OPEN": "This member is no longer open to invitations.",
+        "NOT_FOUND": "This member was not found.",
+        "NOT_YOUR_RIKMA": "You can invite only to a rikma you belong to.",
+        "ALREADY_MEMBER": "They are already in this rikma.",
+        "BAD_ITEMS": "Something you picked is no longer open. Choose again.",
+        "INVITE_FAILED": "The invitation could not be sent right now. Try again later.",
+        "failed": "It was not sent. Try again.",
+        "MISSION_FAILED": "The rikma was opened, but the mission was not created, so the invitation was not sent. You can add a mission in the rikma and invite again."
+      },
+      "queued": "{{name}}'s week is already full of invitations, so yours is waiting and will go out when there is room. If something changes in the meantime (the mission is taken, they close invitations), it will not be sent.",
+      "prepared": "Prepared for you from a link. Read and change it before sending — it goes out in your name.",
+      "found": {
+        "option": "A new rikma together",
+        "explain": "We will open a new rikma of yours with one open mission, and invite {{name}} to it. For now you are its only member; once they join, every decision in it is shared.",
+        "name": "Rikma name",
+        "namePh": "e.g. The shared studio",
+        "mission": "The mission you invite them to",
+        "missionPh": "e.g. Designing the app's experience",
+        "hours": "Hours (optional)",
+        "rate": "Value per hour (optional)",
+        "send": "Open the rikma and send the invitation",
+        "binds": "The rikma opens now, with you alone. The invitation decides nothing: they see the mission, offer themselves if they want, and you approve as usual."
+      }
+    },
+    "incoming": {
+      "title": "Invitations to you",
+      "from": "From",
+      "items": "{{count:plural; one:1 open item; other:{{count}} open items;}}",
+      "aiNote": "Their note was drafted with AI.",
+      "how": "Nothing is decided. Open the rikma to see the work; if you want it, offer yourself, and the rikma signs.",
+      "open": "Open the rikma",
+      "notForMe": "Not for me",
+      "undo": "Undo"
+    },
+    "prepared": {
+      "title": "An invitation prepared for you",
+      "sub": "Your agent prepared this invitation. Nothing is sent until you click.",
+      "nobody": "The member in this link was not found, or is no longer open to invitations."
+    }
   }
 }

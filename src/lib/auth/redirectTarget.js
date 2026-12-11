@@ -20,8 +20,14 @@ import { signupFromOf } from './signupFrom.js';
  * Everything else falls back to the normal landing page.
  */
 
-/** Where a missing or rejected `from` lands. */
-export const DEFAULT_REDIRECT = '/onboard';
+/**
+ * Where a missing or rejected `from` lands: the hub, the member's personal
+ * manager (docs/inprogress/PLAN_DISCOVERY_NETWORK.md §8.3). It used to be /onboard,
+ * which a returning member had finished long ago; the hub recognises a new
+ * member by itself and offers the onboarding there (FirstSteps). A brand-new
+ * signup still goes to /onboard — /confirm-email names it explicitly.
+ */
+export const DEFAULT_REDIRECT = '/hub';
 
 /**
  * Hosts a signed-in visitor may be handed to. The dot in the suffix matters:

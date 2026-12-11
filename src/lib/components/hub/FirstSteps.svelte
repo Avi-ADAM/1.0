@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale } from '$lib/translations';
+  import { t } from '$lib/translations';
 
   interface Props {
     username?: string;
@@ -11,157 +11,32 @@
   // It used to point at /lev, the heart-cards screen, which has no chat input
   // at all and greets a brand-new user with "no suggestions found": one of the
   // three first steps we hand every new user led nowhere.
-  const tr = {
-    he: {
-      hello: 'ברוכים הבאים',
-      sub: 'ההרשמה הושלמה 🎉 עדיין אין כאן פעילות - ככה מתחילים בשלושה צעדים:',
-      steps: [
-        {
-          icon: '🚀',
-          title: 'בונים פרופיל או מקימים רקמה',
-          desc: 'כ־4 דקות - אפשר להעלות קורות חיים או אתר קיים וה־AI ימלא בשבילכם',
-          href: '/onboard',
-          cta: 'להתחלה'
-        },
-        {
-          icon: '🤖',
-          title: 'מכירים את Lev - העוזר החכם',
-          desc: 'מנווט, פותח משימות ועונה על כל שאלה על המערכת',
-          href: '/chat',
-          cta: 'לשיחה עם Lev'
-        },
-        {
-          icon: '✨',
-          title: 'מספרים מה אתם רוצים ליצור',
-          desc: "הקונסיירז' מפרק את הבקשה ומחבר אתכם לשותפים מתאימים",
-          href: '/concierge',
-          cta: 'לבקשה'
-        }
-      ]
-    },
-    en: {
-      hello: 'Welcome',
-      sub: "You're in 🎉 Nothing here yet - here's how to start in three steps:",
-      steps: [
-        {
-          icon: '🚀',
-          title: 'Build your profile or start a partnership',
-          desc: 'About 4 minutes - upload a CV or a website and the AI fills it in for you',
-          href: '/onboard',
-          cta: 'Start'
-        },
-        {
-          icon: '🤖',
-          title: 'Meet Lev - the smart assistant',
-          desc: 'Navigates, opens missions and answers any question about the system',
-          href: '/chat',
-          cta: 'Talk to Lev'
-        },
-        {
-          icon: '✨',
-          title: 'Tell us what you want to create',
-          desc: 'The concierge breaks down your request and connects you with matching partners',
-          href: '/concierge',
-          cta: 'Make a request'
-        }
-      ]
-    },
-    ar: {
-      hello: 'مرحباً بك',
-      sub: 'أنت هنا 🎉 لا يوجد شيء بعد - إليك كيفية البدء في ثلاث خطوات:',
-      steps: [
-        {
-          icon: '🚀',
-          title: 'بناء ملفك الشخصي أو إطلاق شراكة',
-          desc: 'نحو 4 دقائق - حمّل سيرتك الذاتية أو موقعك الحالي وسيملأ الذكاء الاصطناعي البقية',
-          href: '/onboard',
-          cta: 'ابدأ'
-        },
-        {
-          icon: '🤖',
-          title: 'تعرف على Lev - المساعد الذكي',
-          desc: 'يتنقل ويفتح المهام ويجيب على أي سؤال حول النظام',
-          href: '/chat',
-          cta: 'تحدث إلى Lev'
-        },
-        {
-          icon: '✨',
-          title: 'أخبرنا بما تريد إنشاؤه',
-          desc: 'يقوم الكونسيرج بتفكيك طلبك وربطك بالشركاء المناسبين',
-          href: '/concierge',
-          cta: 'قدم طلبًا'
-        }
-      ]
-    },
-    ru: {
-      hello: 'Добро пожаловать',
-      sub: 'Вы здесь 🎉 Пока ничего нет - вот как начать за три шага:',
-      steps: [
-        {
-          icon: '🚀',
-          title: 'Создайте профиль или запустите партнёрство',
-          desc: 'Около 4 минут - загрузите резюме или сайт, и ИИ заполнит всё за вас',
-          href: '/onboard',
-          cta: 'Начать'
-        },
-        {
-          icon: '🤖',
-          title: 'Познакомьтесь с Lev - умным помощником',
-          desc: 'Навигирует, открывает задания и отвечает на любой вопрос о системе',
-          href: '/chat',
-          cta: 'Поговорить с Lev'
-        },
-        {
-          icon: '✨',
-          title: 'Расскажите, что хотите создать',
-          desc: 'Консьерж разбивает ваш запрос и находит подходящих партнёров',
-          href: '/concierge',
-          cta: 'Подать запрос'
-        }
-      ]
-    },
-    zh: {
-      hello: '欢迎',
-      sub: '您已加入 🎉 这里还什么都没有——三步即可开始：',
-      steps: [
-        {
-          icon: '🚀',
-          title: '建立个人资料，或发起一个合伙',
-          desc: '大约 4 分钟——上传简历或网站，AI 会帮您填好',
-          href: '/onboard',
-          cta: '开始'
-        },
-        {
-          icon: '🤖',
-          title: '认识 Lev——智能助手',
-          desc: '帮您导航、打开任务，并回答关于系统的任何问题',
-          href: '/chat',
-          cta: '和 Lev 聊聊'
-        },
-        {
-          icon: '✨',
-          title: '告诉我们您想创造什么',
-          desc: '礼宾服务会拆解您的需求，并为您匹配合适的伙伴',
-          href: '/concierge',
-          cta: '提出需求'
-        }
-      ]
-    }
-  };
+  const STEPS = [
+    { key: 'profile', icon: '🚀', href: '/onboard' },
+    { key: 'lev', icon: '🤖', href: '/chat' },
+    { key: 'wish', icon: '✨', href: '/concierge' }
+  ] as const;
 
-  let labels = $derived(tr[$locale as keyof typeof tr] ?? tr.en);
+  let steps = $derived(
+    STEPS.map((s) => ({
+      ...s,
+      title: $t(`hub.firstSteps.${s.key}Title`),
+      desc: $t(`hub.firstSteps.${s.key}Desc`),
+      cta: $t(`hub.firstSteps.${s.key}Cta`)
+    }))
+  );
 </script>
 
 <section
   class="rounded-2xl border border-white/15 bg-gradient-to-br from-white/10 via-white/5 to-transparent p-4 shadow-lg"
 >
   <h2 class="text-lg font-bold text-white">
-    👋 {labels.hello}{username ? ` ${username}` : ''}!
+    👋 {$t('hub.firstSteps.hello')}{username ? ` ${username}` : ''}!
   </h2>
-  <p class="text-sm text-white/60 mt-1">{labels.sub}</p>
+  <p class="text-sm text-white/60 mt-1">{$t('hub.firstSteps.sub')}</p>
 
   <ol class="mt-4 space-y-2">
-    {#each labels.steps as step, i (step.href)}
+    {#each steps as step, i (step.href)}
       <li>
         <a
           href={step.href}
