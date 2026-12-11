@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "title": "Freelance sans courir après le prochain client : un revenu qui grandit avec des associés | 1lev1",
+    "description": "En freelance, chaque mois repart de zéro : un autre client, un autre devis, une autre facture à relancer. Dans une rikma, chaque heure que vous donnez est enregistrée comme une part des bénéfices d’un projet, les clients viennent aussi à vous, et les parts s’additionnent. Vous pouvez commencer à côté de vos clients actuels."
+  },
+  "hero": {
+    "eyebrow": "◈ Pour les freelances et indépendants ◈",
+    "h1": "Fatigué de courir après le prochain euro du prochain client ?",
+    "sub": "En freelance, le revenu du mois prochain dépend d’un client que vous n’avez pas encore trouvé. Dans une rikma, vous êtes associé : votre temps et vos compétences sont enregistrés comme une part des bénéfices d’un projet, ses clients vous appartiennent à tous, et chaque rikma que vous rejoignez ajoute une couche de revenu.",
+    "reassure": "Vous n’avez pas à renoncer à vos clients. Commencez par quelques heures par semaine, à côté du travail que vous avez déjà.",
+    "ctaStart": "Commencer maintenant",
+    "cta": "Dites-nous ce que vous savez faire"
+  },
+  "know": {
+    "title": "Si cela ressemble à votre mois",
+    "k1": "La moitié de votre temps passe à trouver du travail : devis, appels de découverte, publications, et relances de prospects qui ne répondent jamais.",
+    "k2": "Un projet se termine, et l’argent s’arrête avec lui. Ce que vous avez construit reste chez le client, et vous revenez au point de départ.",
+    "k3": "Le prix se fixe en concurrence avec celui qui le fera pour moins cher, et parfois la plateforme qui a amené le client prend encore un dixième à un cinquième du montant.",
+    "k4": "Des vacances, une maladie ou un mois calme, et le revenu s’arrête le jour même.",
+    "turn": "Le problème n’est pas votre talent. C’est que vous vendez des heures sans posséder aucune part de ce que ces heures construisent."
+  },
+  "curve": {
+    "lead": "Le revenu d’un partenariat n’arrive pas en fin de mois comme le paiement d’un client. Il démarre plus lentement, et il s’accumule. Déplacez sur le graphique l’année où vous arrêtez de travailler et voyez ce qu’il reste sur chaque chemin."
+  },
+  "voice": {
+    "title": "Et pas seulement l’argent : décider ensemble, pas une marionnette au bout des fils",
+    "p1": "En freelance, c’est le client qui décide de ce qui se construit, de son apparence et de quand cela se termine. Vous exécutez la vision de quelqu’un d’autre, et parfois votre meilleur travail finit au placard à cause d’un changement de cap auquel vous n’avez pas pris part. Dans une rikma, vous êtes dans la pièce où se prennent les décisions : chaque décision qui touche la rikma passe par consentement, et chaque associé a voix au chapitre.",
+    "p2": "Ce n’est pas seulement plus juste, c’est aussi ressenti autrement. Un vaste ensemble de recherches sur la motivation (la théorie de l’autodétermination de Deci et Ryan) montre que l’autonomie, le sentiment de compétence et le lien aux autres sont des besoins fondamentaux, et que lorsqu’ils sont satisfaits, les gens éprouvent plus de satisfaction et de joie dans leur travail. Quand vous partagez l’objectif, la planification et le résultat, le travail cesse d’être seulement quelque chose que vous faites pour l’argent.",
+    "b1": "Proposer, pas seulement exécuter : tout associé peut soulever une idée ou ouvrir une mission avec ses propres mots.",
+    "b2": "Pas de « non » catégorique : une proposition qui ne convient pas reçoit une contre-proposition, jusqu’à ce que tout le monde signe la même version.",
+    "b3": "Voir la vue d’ensemble : de l’idée, en passant par le produit, jusqu’au client qui l’a reçu, et vous faites partie de chaque étape."
+  },
+  "tools": {
+    "title": "Ce que le système fait pour vous, au lieu de courir après",
+    "lead": "Un freelance fait sa promotion seul. Dans une rikma, le travail et les clients viennent aussi à vous, par des canaux qui fonctionnent déjà.",
+    "concierge_t": "Les clients de la conciergerie arrivent à la rikma",
+    "concierge_d": "Une cliente décrit avec ses propres mots ce dont elle a besoin, et le système découpe la demande en missions et ressources et cherche qui peut fournir chaque partie. Quand votre rikma correspond, la demande vous arrive directement, avec une alerte par e-mail et Telegram, et vous décidez de faire une offre ou non.",
+    "mail_t": "Un e-mail quand un partenariat qui vous convient s’ouvre",
+    "mail_d": "Une rikma a ouvert une mission qui cherche vos compétences, ou demande une ressource que vous proposez ? Vous recevez un e-mail « vous avez une nouvelle suggestion ». Une compétence que vous possédez suffit toujours pour que vous en entendiez parler. Et pas d’inondation : au plus trois e-mails par jour, et seulement en journée.",
+    "leads_t": "Un tableau de prospects visible par chaque associé",
+    "leads_d": "Chaque demande qui arrive à la rikma, du site, de la boutique ou de la conciergerie, entre dans un tableau partagé, avec une tâche et la personne qui l’a prise. Un prospect n’est jamais rejeté : il passe en « pas maintenant » avec une date pour y revenir. Personne n’a à garder les prospects seul dans son propre WhatsApp.",
+    "demand_t": "La carte de la demande",
+    "demand_d": "Voyez ce que cherchent les gens autour de vous, et rejoignez une demande groupée ou proposez un service qui démarre dès que suffisamment de personnes ont rejoint. Du travail dont la demande existe déjà, avant même que vous ayez fait la moindre promotion.",
+    "hours_t": "Chaque heure est enregistrée comme une part",
+    "hours_d": "Démarrez un minuteur sur la mission, les associés approuvent les heures, et votre part des bénéfices se met à jour. Pas de dispute sur le moitié-moitié : il y a une formule et des chiffres que tout le monde peut voir.",
+    "stipend_t": "Les frais de vie pendant que le partenariat grandit",
+    "stipend_d": "Un associé qui peut financer une partie de vos frais de vie vous verse maintenant un montant inférieur au tarif du marché pour le travail, et pour l’écart vous recevez une part du partenariat. Ainsi, vous n’avez pas à choisir entre le loyer et le partenariat.",
+    "many_t": "Plusieurs rikmas à la fois",
+    "many_d": "Vous pouvez être associé dans plusieurs rikmas en même temps. Chacune ajoute une source de revenu, et ce que vous avez déjà donné reste au compteur même quand vous passez au projet suivant.",
+    "shop_t": "La boutique et les ventes de la rikma",
+    "shop_d": "Une rikma peut avoir des produits et services, une boutique, des commandes et un stock. Chaque vente est enregistrée et partagée selon les parts, si bien que la vente suivante ne dépend pas de vous seul."
+  },
+  "compare": {
+    "title": "Et les autres options ?",
+    "lead": "Il existe quelques chemins bien connus pour les freelances, et chacun résout une partie du problème. Les voici côte à côte :",
+    "good": "Ce que cela vous apporte",
+    "same": "Ce qui reste pareil",
+    "here": "Dans une rikma",
+    "gig_n": "Plateformes de freelance et de petits boulots",
+    "gig_good": "Des clients sans faire votre propre promotion.",
+    "gig_same": "La concurrence se joue sur le prix, la commission est généralement d’un dixième à un cinquième de chaque affaire, et votre profil et vos notes appartiennent à la plateforme. Quand le projet se termine, le revenu aussi.",
+    "gig_here": "La demande arrive selon les compétences, pas par une enchère sur le prix. Le client appartient à toute la rikma, et ce que vous avez construit continue de rapporter.",
+    "coop_n": "Coopératives et collectifs de freelances",
+    "coop_good": "Un soutien administratif : facturation, assurance, parfois un paiement garanti.",
+    "coop_same": "Chacun vend toujours ses propres heures à ses propres clients. Quelqu’un gère l’argent avec vous, mais ne construit pas d’actif commun avec vous.",
+    "coop_here": "Les associés construisent ensemble un produit ou un service, et son bénéfice est partagé selon ce que chacun a réellement donné.",
+    "equity_n": "Travailler contre des parts dans une startup",
+    "equity_good": "Une part de propriété au lieu d’honoraires complets.",
+    "equity_same": "Le pourcentage est fixé d’avance, en une seule négociation, et ne bouge pas même si vous en avez fait trois fois plus. Et si l’entreprise n’est jamais vendue, le pourcentage ne vaut rien.",
+    "equity_here": "Votre part se met à jour à chaque heure approuvée et est versée sur chaque vente, pas seulement le jour où l’entreprise est vendue.",
+    "agency_n": "Créer un studio ou une agence",
+    "agency_good": "Un contrôle total, et vous pouvez prendre de grands projets.",
+    "agency_same": "Tout le risque est pour vous : recouvrement, marketing, et salaires du personnel avant que le client ait payé.",
+    "agency_here": "Le risque et le travail sont partagés entre associés, et personne ne verse de salaires avant que l’argent n’arrive."
+  },
+  "how": {
+    "title": "Comment commencer",
+    "s1": "Inscrivez-vous et ajoutez vos compétences à votre profil. C’est ce qui vous amène demandes et suggestions.",
+    "s2": "Proposez-vous pour une mission ouverte dans une rikma existante, ou ouvrez une rikma avec des personnes avec qui vous travaillez déjà.",
+    "s3": "Enregistrez vos heures, et les associés les approuvent. Votre part commence à s’accumuler dès la première heure.",
+    "s4": "Quand une vente arrive, elle est partagée selon les parts. Pendant ce temps, vos clients continuent comme d’habitude."
+  },
+  "honest": {
+    "title": "Ce qu’il faut savoir avant de commencer",
+    "lead": "Mieux vaut que vous l’entendiez de notre bouche maintenant que le découvrir plus tard.",
+    "h1": "Ce n’est pas de l’argent rapide. Une première rikma ne gagne presque jamais d’argent le premier mois, alors gardez vos clients actuels à côté du partenariat.",
+    "h2": "Une part dans une rikma est une part des bénéfices, pas un salaire. Si la rikma ne vend pas, il n’y a rien à partager.",
+    "h3": "Les associés décident de votre candidature. Ils peuvent dire « pas maintenant » pour une mission précise, et alors vous cherchez la suivante.",
+    "h4": "Le revenu d’un partage des bénéfices est un revenu comme un autre. Vérifiez avec un comptable comment le déclarer dans votre activité."
+  },
+  "open": {
+    "title": "Ouvert en ce moment",
+    "missions": "missions ouvertes qui cherchent des associés",
+    "projects": "rikmas actives",
+    "view": "Voir"
+  },
+  "match": {
+    "title": "Vous voulez qu’on cherche avec vous ?",
+    "sub": "Dites-nous ce que vous savez faire et combien de temps vous avez chaque semaine. Nous vous aiderons à trouver une rikma qui vous convient, ou à en ouvrir une avec des personnes avec qui vous travaillez déjà.",
+    "cta": "Réserver un court appel"
+  },
+  "doubts": {
+    "title": "Ce que demandent les freelances",
+    "q1_q": "Et de quoi je vis en attendant que ça rapporte ?",
+    "q1_a": "De ce dont vous vivez aujourd’hui : vos clients. Vous commencez par quelques heures par semaine et ne laissez rien derrière vous. Et si la rikma compte un associé qui peut financer une partie de vos frais de vie, il existe un chemin prévu pour cela, et l’écart avec le tarif du marché vous reste comme part du partenariat.",
+    "q2_q": "Et si je travaille plus que les autres ?",
+    "q2_a": "Alors votre part est plus grande. Le partage évolue avec les heures et ressources approuvées, et ne reste pas figé sur ce qui a été convenu le premier jour.",
+    "q3_q": "Puis-je amener un de mes clients dans la rikma ?",
+    "q3_a": "Oui. Il entre dans le tableau des prospects de la rikma, et le revenu du travail pour lui est partagé selon les parts. Si vous voulez que l’apport du client compte aussi, vous le proposez comme contribution, et les associés l’approuvent ou proposent une autre valeur. Les clients que vous servez seul restent les vôtres : seul ce qui se fait dans la rikma est partagé.",
+    "q4_q": "Combien ça coûte ?",
+    "q4_a": "Aucune obligation de payer pour l’instant. 1lev1 invite chacun à donner ce qu’il peut, et quand la plateforme reçoit une partie d’un accord, c’est en tant qu’associé ayant fourni un service, selon la décision de chaque membre sur sa part. Ce n’est pas une commission prélevée d’avance.",
+    "q5_q": "N’est-ce pas juste une autre plateforme qui va prendre mes clients ?",
+    "q5_a": "Il n’y a pas d’exclusivité, et vos clients ne vont nulle part. Ce qui passe par la rikma appartient à la rikma, c’est-à-dire à vous aussi, et pas à la plateforme."
+  },
+  "art": {
+    "alt": "À gauche : une silhouette court en boucle après une pièce qui lui échappe sans cesse, et les barres mensuelles montent puis retombent à zéro. À droite : trois silhouettes tissent ensemble un fil rose, et en dessous des piles de pièces grandissent d’année en année.",
+    "alone": "Seul : chaque mois repart de zéro",
+    "together": "Dans une rikma : chaque heure reste et s’additionne"
+  },
+  "reading": {
+    "title": "À lire aussi",
+    "noboss_t": "Ni patron, ni entreprise en solo",
+    "noboss_d": "La troisième voie : rejoindre un projet avec des associés et recevoir une part selon ce que vous avez réellement donné.",
+    "shop_t": "Votre propre boutique, détenue en commun",
+    "shop_d": "Comment une rikma ouvre une boutique, gère produits et commandes, et partage chaque vente par consentement.",
+    "broken_t": "Le contrat rompu",
+    "broken_d": "Pourquoi le marché du travail nous épuise tous, des salariés aux freelances, et à quoi ressemble un nouveau contrat social.",
+    "supplier_t": "Une fiche fournisseur en une minute",
+    "supplier_d": "Vous avez un service défini ? Un lien, un catalogue ou une phrase, et les clients qui le cherchent vous trouveront."
+  },
+  "back": "Retour à la page d’accueil"
+}

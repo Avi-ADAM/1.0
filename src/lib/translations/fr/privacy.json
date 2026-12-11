@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "title": "Politique de confidentialité | 1lev1",
+    "description": "Quelles informations personnelles 1lev1 collecte, à quoi elles servent, qui les voit, et comment consulter, corriger ou supprimer les vôtres — y compris quand vous connectez un assistant IA."
+  },
+  "hero": {
+    "eyebrow": "Politique de confidentialité",
+    "title": "Vos informations, et ce que nous en faisons",
+    "updated": "Dernière mise à jour : 27 septembre 2026",
+    "lede": "1lev1 repose sur le consentement entre associés. La même règle s’applique à vos informations : elles servent à faire fonctionner vos partenariats, elles sont montrées aux personnes avec qui vous travaillez, et elles ne sont pas vendues."
+  },
+  "short": {
+    "title": "En bref",
+    "li1": "Nous collectons ce que vous nous donnez pour faire fonctionner vos rikmas, plus le minimum technique pour que le service reste opérationnel et sûr.",
+    "li2": "Vos associés de rikma voient ce dont un partenariat a besoin : votre nom, votre profil, vos contributions, heures, parts, votes et messages dans cette rikma.",
+    "li3": "Nous ne vendons pas d’informations personnelles et ne les utilisons pas à des fins publicitaires.",
+    "li4": "Un assistant IA que vous connectez agit en votre nom, uniquement avec vos autorisations, et vous pouvez le déconnecter à tout moment.",
+    "li5": "Vous pouvez demander à consulter, corriger, exporter ou supprimer vos informations : notifications@1lev1.com."
+  },
+  "who": {
+    "title": "Qui nous sommes",
+    "p1": "1lev1 (1lev1.com) est une plateforme de partenariats fondés sur le consentement, appelés rikmas. Cette politique couvre le site web, ses applications, l’API publique et le connecteur 1lev1 pour assistants IA (MCP).",
+    "p2": "Les questions sur cette politique ou sur vos informations sont à adresser à notifications@1lev1.com."
+  },
+  "collect": {
+    "title": "Ce que nous collectons",
+    "li1": "Informations de compte : nom, nom d’utilisateur, e-mail, mot de passe (jamais conservé sous forme lisible), pays et langue.",
+    "li2": "Votre profil, dans la mesure où vous le remplissez : photo, compétences, rôles, façons de travailler, valeurs, ressources que vous possédez, et une courte biographie.",
+    "li3": "Ce que vous créez sur la plateforme : rikmas, missions, tâches, ressources, produits, votes, messages de discussion, souhaits, et fichiers que vous importez dans la bibliothèque d’une rikma.",
+    "li4": "Registres de travail et d’argent : heures enregistrées avec un minuteur, leurs approbations, ventes, partages des bénéfices et parts. Ce sont des registres que vous tenez avec vos associés.",
+    "li5": "Données techniques : adresse IP, type de navigateur et d’appareil, et journaux du serveur. Les visites de pages sont comptées avec des statistiques agrégées qui ne construisent pas de profil de vous.",
+    "li6": "Si vous les activez : un jeton de notifications push, et les clés publiques des appareils que vous associez à votre compte."
+  },
+  "agents": {
+    "title": "Assistants IA et API",
+    "p1": "Vous pouvez connecter un assistant IA, comme Claude, à votre compte via le connecteur 1lev1 ou une clé d’API. Voici ce qui se passe alors :",
+    "li1": "L’assistant agit en votre nom, avec les autorisations de votre compte, réduites par la portée de la clé si vous l’avez limitée. Il voit ce que vous pourriez voir sur le site — pas plus.",
+    "li2": "Nous recevons les appels d’outils que fait l’assistant et ce qu’il y envoie. Nous ne recevons pas le reste de votre conversation avec lui.",
+    "li3": "Pour chaque modification, exécution d’IA et appel refusé, nous conservons une ligne d’audit : quelle clé, quel utilisateur, quel outil, quelle rikma ou mission, le résultat et la durée. Jamais le contenu de l’appel.",
+    "li4": "L’assistant ne peut pas approuver à votre place des votes, des partages des bénéfices, des ventes ou des propositions. Tout ce qui fait peser du travail, de l’argent ou une obligation sur un autre membre attend toujours ce membre.",
+    "li5": "Vous pouvez vous déconnecter à tout moment : Paramètres, Clés d’API. La clé cesse immédiatement de fonctionner.",
+    "p2": "Ce que le fournisseur d’IA fait de votre conversation relève de sa propre politique de confidentialité, pas de celle-ci."
+  },
+  "use": {
+    "title": "À quoi nous les utilisons",
+    "li1": "Faire fonctionner la plateforme : afficher vos rikmas, calculer les parts, mener les processus de consentement à leur terme, et envoyer les notifications et e-mails que vous avez demandés.",
+    "li2": "Suggérer des missions et ressources correspondant à vos compétences. Ces correspondances sont calculées sur nos serveurs.",
+    "li3": "Traduction : les textes écrits par les membres peuvent être traduits automatiquement pour les lecteurs d’autres langues. Une traduction est toujours signalée comme telle, et l’original est à une touche.",
+    "li4": "Fonctions d’IA : quand vous utilisez la planification, la conciergerie, l’assistant ou la traduction, le texte concerné est envoyé à un fournisseur de modèles d’IA pour produire le résultat.",
+    "li5": "Sécurité : prévenir les abus, limiter les débits, et analyser les erreurs.",
+    "p1": "Nous ne vendons pas d’informations personnelles, ne les utilisons pas à des fins publicitaires, et ne laissons pas les fournisseurs ci-dessous les utiliser à leurs propres fins."
+  },
+  "share": {
+    "title": "Qui les voit",
+    "li1": "Vos associés dans chaque rikma voient ce dont cette rikma a besoin : votre nom et votre profil, vos contributions, heures, parts, votes et messages qui s’y trouvent.",
+    "li2": "Les pages publiques — pages de rikma, missions et ressources ouvertes, profils publics — peuvent être vues par n’importe qui, y compris les moteurs de recherche. Ce qui y apparaît est ce que vous ou votre rikma avez choisi de publier.",
+    "li3": "Les prestataires qui traitent des informations pour notre compte : hébergement (Vercel, et nos propres serveurs pour la base de données), envoi d’e-mails (Zoho), notifications push (Google Firebase Cloud Messaging), modèles d’IA (Google Gemini, et pour certaines fonctions Groq ou OpenAI), et statistiques agrégées du site (Vercel Analytics).",
+    "p1": "Certains de ces prestataires traitent des informations hors de votre pays. Nous ne les utilisons que dans des conditions qui les protègent."
+  },
+  "cookies": {
+    "title": "Cookies et stockage local",
+    "p1": "Nous utilisons les cookies dont le service a besoin : un jeton de connexion sécurisé, votre langue et votre pays, et les étapes de l’inscription. Nous n’utilisons pas de cookies publicitaires ni de cookies de suivi tiers.",
+    "p2": "Certaines préférences, comme un mode d’affichage ou un brouillon non enregistré, sont conservées dans le stockage local de votre navigateur et n’en sortent jamais."
+  },
+  "keep": {
+    "title": "Combien de temps nous les conservons",
+    "p1": "Nous conservons vos informations tant que votre compte est actif.",
+    "p2": "Les registres qui appartiennent à un partenariat — heures, ventes, partages des bénéfices, votes — sont aussi ceux de vos associés, et leurs parts en sont calculées. Après votre départ ou la suppression de votre compte, ils peuvent rester dans l’historique de la rikma. Sur demande, nous y remplaçons votre nom par une mention anonyme.",
+    "p3": "Les journaux du serveur sont conservés pour une durée limitée puis supprimés."
+  },
+  "security": {
+    "title": "Sécurité",
+    "p1": "Tout le trafic est chiffré (HTTPS). Les mots de passe et clés d’API ne sont conservés que sous forme hachée. Le jeton de connexion n’est pas lisible par les scripts de la page, et la base de données n’accepte que les requêtes venant de nos propres serveurs.",
+    "p2": "Aucun système n’est parfaitement sûr. Si une violation touche vos informations, nous vous le dirons."
+  },
+  "rights": {
+    "title": "Vos choix et vos droits",
+    "li1": "Consulter et corriger vous-même la plupart de vos informations, sur vos pages de profil et de paramètres.",
+    "li2": "Demander une copie de vos informations, ou leur correction ou suppression.",
+    "li3": "Déconnecter les assistants IA et révoquer les clés d’API à tout moment.",
+    "li4": "Désactiver les notifications et e-mails dont vous ne voulez pas.",
+    "p1": "Écrivez à notifications@1lev1.com et nous vous répondrons sous 30 jours."
+  },
+  "changes": {
+    "title": "Modifications de cette politique",
+    "p1": "Quand nous modifions cette politique, nous mettons à jour la date en haut. Si une modification est importante, nous en informerons les membres inscrits avant son entrée en vigueur."
+  },
+  "contact": {
+    "title": "Contact",
+    "p1": "Questions, demandes et réclamations :",
+    "email": "notifications@1lev1.com"
+  }
+}

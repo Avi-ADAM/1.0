@@ -31,6 +31,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   ru: 'Russian',
   ar: 'Arabic',
   es: 'Spanish',
+  fr: 'French',
   zh: 'Simplified Chinese'
 };
 

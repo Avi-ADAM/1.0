@@ -27,6 +27,12 @@ export const demoOffers = {
     { name: 'Гончарная мастерская, 6 занятий', unit: '350₪', min: 8, seed: 5 },
     { name: 'Районный преподаватель йоги', unit: '40₪ / занятие', min: 9, seed: 6 }
   ],
+  fr: [
+    { name: 'Panier hebdomadaire de légumes bio', unit: '22 € / semaine', min: 10, seed: 7 },
+    { name: 'Ligne de minibus vers la ville', unit: '6 € / place', min: 12, seed: 8 },
+    { name: 'Atelier de poterie, 6 séances', unit: '90 €', min: 8, seed: 5 },
+    { name: 'Professeure de yoga du quartier', unit: '10 € / cours', min: 9, seed: 6 }
+  ],
   zh: [
     { name: '每周有机蔬菜箱', unit: '¥160 / 周', min: 10, seed: 7 },
     { name: '进城小巴线路', unit: '¥40 / 座', min: 12, seed: 8 },
@@ -311,6 +317,75 @@ export const copy = {
     footA: 'Кворум - это парадная дверь',
     footB: '1💗1 - платформы для партнёрств, работающих на согласии.',
     footCta: 'Исследовать платформу'
+  },
+  fr: {
+    dir: 'ltr',
+    metaTitle: 'Quorum - l’achat groupé, sans le groupe de discussion',
+    metaDesc:
+      'Certaines choses n’existent que si assez de gens les veulent. Quorum rassemble la demande : vous ne signez que pour vous-même, et cela se fait seulement si assez de gens signent aussi.',
+    eyebrow: 'QUORUM',
+    byline: 'par 1💗1',
+    h1a: 'L’achat groupé,',
+    h1b: 'sans le groupe de discussion.',
+    sub: 'Un panier de la ferme, une ligne de minibus, un atelier - certaines choses n’existent que si assez de gens les veulent. Quorum rassemble cette demande. Vous ne signez que pour vous-même. Cela se fait seulement si assez de gens signent aussi.',
+    ctaDemand: 'Voir la demande en direct',
+    ctaSupply: 'J’ai quelque chose à proposer',
+    signed: 'signé',
+    daysLeft: 'jours restants',
+    activated: 'Activé !',
+    activatedSub: 'accords personnels créés - sans aucun comité.',
+    principlesTitle: 'Nous avons retiré le groupe de l’achat groupé',
+    principles: [
+      {
+        t: 'Zéro décision collective',
+        d: 'Le fournisseur définit l’offre. Vous choisissez vos propres options. Rien - absolument rien - n’est soumis au vote.'
+      },
+      {
+        t: 'Vous ne signez que pour vous-même',
+        d: 'Un accord personnel entre vous et le fournisseur. Pas de cagnotte commune, pas d’addition à partager avec des inconnus.'
+      },
+      {
+        t: 'Tout ou rien',
+        d: 'Les accords s’activent ensemble, d’un seul coup, uniquement quand le seuil est atteint. En dessous, personne ne doit rien.'
+      },
+      {
+        t: 'Une expiration en silence',
+        d: 'Si ça ne mûrit pas - il ne se passe rien. Pas de culpabilité, pas de retombées. La demande continue de s’accumuler pour la prochaine fois.'
+      }
+    ],
+    howTitle: 'Comment ça marche',
+    how: [
+      {
+        t: 'Trouvez votre groupe de demande',
+        d: 'Des gens près de chez vous (ou en ligne) veulent déjà la même chose. Rejoignez-les d’un geste - c’est un intérêt, pas un engagement.'
+      },
+      {
+        t: 'Signez l’offre qui vous plaît',
+        d: 'Un fournisseur publie une offre concrète : prix, conditions, minimum, échéance. Signer crée votre propre accord personnel - en attente.'
+      },
+      {
+        t: 'Quorum atteint → c’est parti',
+        d: 'Dès que suffisamment de personnes signent, tous les accords s’activent en même temps. Chacun reçoit exactement ce qu’il a signé.'
+      }
+    ],
+    wishTitle: 'Vous ne trouvez pas ? Formulez un souhait.',
+    wishDesc:
+      'Décrivez ce que vous voulez avec vos propres mots. La conciergerie le découpe en vraies tâches et ressources - en direct, pendant que vous écrivez -, trouve des personnes et des artisans proches qui correspondent, et les assemble en un seul plan. Et si d’autres souhaitent la même chose, vous formez un groupe de demande.',
+    wishCta: 'Formuler un souhait',
+    wishDemoLabel: 'Un souhait, pendant que vous l’écrivez',
+    wishDemoText:
+      '« Une journée de repos pour ma mère - un soin au spa, un bon repas, une baby-sitter pour les enfants, et quelqu’un pour l’y conduire… »',
+    wishChips: ['🧸 Baby-sitter · 6 h', '🚗 Trajet aller-retour', '💆 Spa · 2 h', '🍽 Dîner pour deux'],
+    wishCoverage: 'trouvés parmi les gens à proximité',
+    wishOnePlan: 'Un souhait → quatre prestataires → un plan. Vous approuvez, ils tissent.',
+    supTitle: 'Fournisseurs : n’ouvrez que lorsque ça vaut la peine',
+    supDesc:
+      'Publiez une offre à seuil - « Je le lance si 10 personnes signent d’ici jeudi. » Partagez le lien avec votre public. Le quorum est atteint ? Vous démarrez à guichets fermés, tout le monde a déjà signé. Il ne l’est pas ? Cela ne vous a rien coûté.',
+    supCta: 'Publier une offre à seuil',
+    supNote: 'Gratuit pour les fournisseurs. Votre public reste le vôtre.',
+    footA: 'Quorum est la porte d’entrée de',
+    footB: '1💗1 - une plateforme pour les partenariats fondés sur le consentement.',
+    footCta: 'Découvrir la plateforme'
   },
   zh: {
     dir: 'ltr',

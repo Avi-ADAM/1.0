@@ -108,6 +108,7 @@ export const proposePlaybookUpdateConfig: ActionConfig = {
         ar: 'اقتراح لتحديث دليل عمل الريكما',
         ru: 'Предложение обновить рабочую книгу рикмы',
         es: 'Una propuesta para actualizar el manual de trabajo de la rikma',
+        fr: 'Une proposition de mettre à jour le guide de la rikma',
         zh: '一项更新里克玛工作手册的提议'
       },
       body: {
@@ -116,6 +117,7 @@ export const proposePlaybookUpdateConfig: ActionConfig = {
         ar: 'وكلاء جميع الأعضاء يقرؤون دليل العمل. اقرأ النص الجديد ووافق عليه في القلب، أو اقترح نصًا آخر',
         ru: 'Рабочую книгу читают агенты всех участников. Прочитайте новый текст и одобрите в сердце или предложите другой',
         es: 'Los agentes de todos los miembros leen el manual. Lee el nuevo texto y apruébalo en tu corazón, o propón otro',
+        fr: 'Les agents de chaque membre lisent le guide. Lisez le nouveau texte et approuvez-le dans votre cœur, ou proposez-en une autre version',
         zh: '每位成员的智能代理都会读取工作手册。请阅读新文本，并在您的心页中批准，或提出另一个版本'
       }
     },

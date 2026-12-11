@@ -1,0 +1,24 @@
+{
+  "totalin": "total des votes pour",
+  "notyet": "pas encore voté",
+  "totalno": "total des votes contre",
+  "inFavor": "pour",
+  "against": "pas pour",
+  "votedOn": "a voté uniquement sur d’autres versions",
+  "voteDetail": {
+    "back": "→ Tous les votes de la rikma",
+    "closed": "Ce vote est clos — merci d’y avoir pris part !",
+    "recorded": "Votre vote est enregistré. La proposition attend les autres membres.",
+    "recordedNo": "Votre objection est enregistrée. La proposition ne passera pas à ces conditions — vous pouvez proposer d’autres conditions dans un tour de négociation.",
+    "missing": "Cet élément est introuvable ou a déjà été archivé."
+  },
+  "withdraw": {
+    "hint": "C’est votre candidature. Tant que la rikma ne l’a pas approuvée, vous pouvez la retirer.",
+    "button": "Retirer ma candidature",
+    "confirm": "Retirer votre candidature ? Les membres de la rikma en seront informés, et le vote à son sujet sera clos. Vous pourrez postuler de nouveau plus tard.",
+    "confirmYes": "Oui, retirer",
+    "cancel": "Annuler",
+    "done": "Votre candidature a été retirée. L’offre reste ouverte, et vous pouvez postuler de nouveau à tout moment.",
+    "failed": "Nous n’avons pas pu retirer la candidature pour le moment. Veuillez réessayer dans un instant."
+  }
+}

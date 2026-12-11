@@ -106,7 +106,7 @@ describe('memberName / namedUserOf / nameFieldsOf (§18 S3)', () => {
         expect(memberName({ attributes: attrs }, 'es')).toBe('Baruch Babayof');
         expect(memberName({ attributes: attrs }, 'he')).toBe('ברוך בבאיוף');
         expect(memberName({ attributes: attrs }, 'ar')).toBe('ברוך בבאיוף');
-        expect(memberName({ attributes: attrs }, 'fr')).toBe('ברוך בבאיוף');
+        expect(memberName({ attributes: attrs }, 'de')).toBe('ברוך בבאיוף');
         expect(memberName(undefined, 'en')).toBe('');
     });
 

@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Travailler avec des associés plutôt que pour un patron | 1lev1",
+    "description": "Vous n’avez pas à choisir entre un patron et vous lancer seul. Rejoignez une aventure avec des associés, apportez votre temps et vos compétences, et recevez une part des bénéfices proportionnelle à ce que vous avez réellement donné. Vous pouvez commencer avec quelques heures par semaine."
+  },
+  "hero": {
+    "eyebrow": "◈ La troisième voie ◈",
+    "h1": "Vous n’avez pas à choisir entre un patron et vous lancer seul",
+    "sub": "Il existe un chemin entre les deux : rejoindre une aventure avec des associés, apporter ce que vous savez faire, et recevoir une part des bénéfices proportionnelle à ce que vous avez réellement apporté — sans tout construire vous-même, et sans que quelqu’un d’autre décide à votre place.",
+    "risk": "Vous n’avez pas à démissionner. Vous pouvez commencer avec quelques heures par semaine, à côté de votre emploi.",
+    "ctaPrimary": "Dites-nous ce que vous savez faire",
+    "ctaSecondary": "Voir les rikmas qui cherchent des associés",
+    "ctaStart": "Commencer maintenant",
+    "ctaOr": "Ou, si vous préférez d’abord poser vos questions :"
+  },
+  "next": {
+    "title": "Ce qui se passe après votre clic",
+    "s1": "Une conversation de 20 minutes, sans engagement. Vous nous dites ce que vous savez faire et de combien de temps vous disposez.",
+    "s2": "Nous cherchons une rikma qui correspond à vos compétences et à votre emploi du temps — ou nous vous aidons à en ouvrir une.",
+    "s3": "Dès la première heure enregistrée, votre part des bénéfices commence à s’accumuler. Transparent, et convenu à l’avance."
+  },
+  "doubts": {
+    "title": "Ce qui retient vraiment les gens",
+    "q1_q": "Comment savoir qu’on ne profitera pas de moi ?",
+    "q1_a": "Le partage ne se règle pas par la dispute mais par une formule : le temps et les ressources que vous avez apportés, enregistrés et approuvés. Et chaque décision qui vous concerne passe par le consentement — il n’existe aucun bouton dans le système qui vous rejette d’office.",
+    "q2_q": "Et si je travaille plus que les autres ?",
+    "q2_a": "Alors votre part est plus grande. C’est exactement la différence avec le moitié-moitié : le partage suit la contribution réelle au lieu de rester figé sur ce qui a été convenu le premier jour.",
+    "q3_q": "Et en cas de désaccord ?",
+    "q3_a": "Chaque demande reste ouverte pendant la durée fixée par la rikma, et vous y répondez par une contre-proposition plutôt que par un refus. Les deux parties signent la même version, ou l’horloge fait mûrir ce qui est sur la table."
+  },
+  "close": {
+    "title": "On commence ?",
+    "sub": "Pas de longs formulaires ni de carte bancaire. Juste une courte conversation, après laquelle vous saurez si cela vous convient.",
+    "back": "Retour à la page d’accueil"
+  }
+}

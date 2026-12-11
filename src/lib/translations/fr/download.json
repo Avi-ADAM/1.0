@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "title": "Télécharger l’application | 1lev1",
+    "description": "L’application 1lev1 pour Windows, sur le Microsoft Store : une fenêtre dédiée à vos rikmas, missions et décisions, avec le même compte que le site. Gratuite."
+  },
+  "hero": {
+    "eyebrow": "Téléchargement",
+    "title": "1lev1 en application",
+    "lede": "Une fenêtre à part dans votre barre des tâches, sans chercher un onglet du navigateur. Le même compte, les mêmes rikmas et les mêmes données que sur le site."
+  },
+  "cta": {
+    "version": "Version {{version}}",
+    "released": "Publiée le {{date}}",
+    "requirements": "Windows 10 ou 11, 64 bits",
+    "msi": "Installateur MSI (pour les installations gérées)",
+    "androidPlay": "Disponible sur Google Play",
+    "androidApk": "Télécharger pour Android (APK)",
+    "web": "Continuer sur le site",
+    "direct": "Ou télécharger directement l’installateur"
+  },
+  "detected": {
+    "none": "Il n’existe pas encore d’application pour {{os}}. Vous pouvez utiliser 1lev1 dans votre navigateur — tout y est.",
+    "other": "Il n’existe pas encore d’application pour cet appareil. Vous pouvez utiliser 1lev1 dans votre navigateur — tout y est."
+  },
+  "platforms": {
+    "title": "Toutes les plateformes",
+    "windows": {
+      "name": "Windows",
+      "desc": "Une application de bureau qui se met à jour toute seule."
+    },
+    "android": {
+      "name": "Android",
+      "desc": "Une application pour téléphones et tablettes."
+    },
+    "mac": {
+      "name": "macOS",
+      "desc": "Prévue."
+    },
+    "linux": {
+      "name": "Linux",
+      "desc": "Prévue."
+    },
+    "ios": {
+      "name": "iPhone et iPad",
+      "desc": "Prévue."
+    },
+    "web": {
+      "name": "Dans le navigateur",
+      "desc": "Sans installation, depuis n’importe quel appareil. Vous pouvez aussi l’ajouter à votre écran d’accueil depuis le menu du navigateur."
+    }
+  },
+  "status": {
+    "available": "Disponible",
+    "soon": "Bientôt",
+    "always": "Toujours disponible"
+  },
+  "action": {
+    "store": "Microsoft Store",
+    "direct": "Téléchargement direct (EXE)",
+    "play": "Google Play",
+    "apk": "Télécharger l’APK",
+    "open": "Ouvrir le site"
+  },
+  "install": {
+    "title": "Installation sous Windows",
+    "s1": "Cliquez sur le bouton Microsoft Store ci-dessus. La page de 1lev1 s’ouvre dans le Store.",
+    "s2": "Cliquez sur le bouton d’installation du Store. Le Store télécharge et installe l’application lui-même — aucun fichier à lancer et aucun avertissement de sécurité.",
+    "s3": "Une fois terminé, ouvrez 1lev1 depuis le Store ou depuis le menu Démarrer. Le Store installe les mises à jour tout seul.",
+    "s4": "Connectez-vous avec votre compte existant — inutile de vous réinscrire.",
+    "smartscreen": "Vous avez téléchargé l’installateur directement ? Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis sur « Exécuter quand même ». Cela arrive aux nouveaux programmes qui n’ont pas encore de réputation auprès de Microsoft — l’installation depuis le Microsoft Store l’évite."
+  },
+  "what": {
+    "title": "Ce que fait l’application, et ce qu’elle ne fait pas",
+    "p1": "L’application est une fenêtre dédiée à 1lev1 : le même compte, les mêmes rikmas, les mêmes missions et décisions que sur le site. Ce que vous y faites apparaît aussitôt sur le site et sur votre téléphone, et inversement.",
+    "p2": "Elle n’accède pas à vos fichiers et ne collecte rien de plus que ce que le site collecte lui-même.",
+    "p3": "Les nouvelles versions arrivent d’elles-mêmes : le Store met à jour une application installée depuis lui, et le téléchargement direct propose la mise à jour. Inutile de revenir sur cette page."
+  },
+  "notes": {
+    "title": "Nouveautés de la version {{version}}"
+  },
+  "faq": {
+    "title": "Questions",
+    "q1": "Ai-je besoin de l’application ?",
+    "a1": "Non. Tout ce qui est dans l’application est aussi sur le site, dans n’importe quel navigateur. L’application vous évite seulement le navigateur et donne à 1lev1 une place à lui dans votre barre des tâches.",
+    "q2": "Est-ce payant ?",
+    "a2": "Non. Le téléchargement et l’utilisation sont gratuits.",
+    "q3": "Comment la désinstaller ?",
+    "a3": "Paramètres → Applications → Applications installées → 1lev1 → Désinstaller. Votre compte et vos données restent sur le site.",
+    "q4": "Comment savoir que le fichier est authentique ?",
+    "a4": "Téléchargez uniquement depuis le Microsoft Store ou depuis cette page, sur 1lev1.com/download. Nous n’envoyons jamais d’installateurs par e-mail ou par message."
+  }
+}

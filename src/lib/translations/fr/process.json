@@ -1,0 +1,55 @@
+{
+  "creator": {
+    "title": "Créer un processus",
+    "subtitle": "Créez d’abord le besoin, puis ajoutez des missions ou des ressources.",
+    "name": "Nom du processus",
+    "description": "Description du besoin",
+    "create": "Créer le processus",
+    "pickExisting": "Ou poursuivre un processus existant",
+    "useThis": "Utiliser"
+  },
+  "board": {
+    "empty": "Aucun processus pour cette rikma pour l’instant.",
+    "stages": {
+      "need": "Besoin",
+      "pending": "En attente",
+      "open": "Ouvert",
+      "candidates": "Candidats",
+      "execution": "Réalisation",
+      "approval": "Approbation finale",
+      "completion": "Achèvement"
+    },
+    "next": "Étape suivante",
+    "forum": "Discussion principale",
+    "select": "Choisir pour l’ajout"
+  },
+  "months": {
+    "title": "Heures par mois",
+    "total": "Total",
+    "hours": "heures",
+    "stateLive": "Ce mois-ci",
+    "stateApproved": "Approuvé",
+    "stateFiled": "Clos",
+    "stateMismatch": "D’après les minuteurs",
+    "stateUnverified": "Pas de minuteur",
+    "noteFiled": "Le registre mensuel indique {{hours}} - le nombre affiché ici est calculé à partir des minuteurs.",
+    "noteMissing": "Ce mois n’a jamais été inscrit au registre mensuel ; le nombre est calculé à partir des minuteurs.",
+    "noteUnverified": "Aucun minuteur ne couvre ce mois - affichage de ce que contient le registre.",
+    "noteRunning": "Un minuteur tourne - ce nombre se met à jour en direct.",
+    "noteOpen": "Le mois est encore ouvert ; il est clos au début du suivant.",
+    "openProcess": "Page du processus"
+  },
+  "timers": {
+    "title": "Minuteurs",
+    "none": "Aucun minuteur pour l’instant",
+    "monthTotal": "Total",
+    "hours": "heures",
+    "running": "En cours",
+    "saved": "Enregistré",
+    "approved": "Approuvé",
+    "awaiting": "En attente d’approbation"
+  },
+  "node": {
+    "chatLabel": "Ouvrir la discussion"
+  }
+}

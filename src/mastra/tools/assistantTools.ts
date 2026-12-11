@@ -216,7 +216,7 @@ const SignupInputSchema = z.object({
   name: z.string().min(1).max(80).describe('The name the person gave you to sign up with.'),
   email: z.string().email().describe('The email the person gave you to sign up with - the confirmation goes there.'),
   countries: z.array(z.string()).max(5).optional().describe('Country names in English, e.g. ["Israel"].'),
-  lang: z.enum(['he', 'en', 'ar', 'ru', 'es', 'zh']).optional(),
+  lang: z.enum(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']).optional(),
   intent: z.enum(['join', 'business', 'partnership', 'idea', 'order']),
   aboutText: z.string().max(8000).optional(),
   wishText: z.string().max(4000).optional(),

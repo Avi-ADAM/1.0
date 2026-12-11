@@ -257,7 +257,7 @@ describe('validateBatchShape — a bad batch fails whole', () => {
     });
 
     it('ignores a locale nobody asked for rather than failing on it', () => {
-        const r = validateBatchShape({ items: [{ id: 'a1', out: { en: 'x', fr: 'y' } }] }, ['a1']);
+        const r = validateBatchShape({ items: [{ id: 'a1', out: { en: 'x', de: 'y' } }] }, ['a1']);
         expect(r.ok).toBe(true);
         expect(r.items[0].out).toEqual({ en: 'x' });
     });

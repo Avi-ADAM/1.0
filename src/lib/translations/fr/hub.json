@@ -1,0 +1,55 @@
+{
+  "votes": "Votes",
+  "urgent": "Urgent",
+  "suggestions": "Propositions",
+  "purchases": "Achats",
+  "sales": "Ventes",
+  "activitySummary": "Résumé de l’activité",
+  "urgentVoteMsg": "vote urgent qui expire bientôt !",
+  "handleBtn": "Traiter",
+  "customPurchaseText": "Créer un achat sur mesure",
+  "customPurchaseSub": "Décrivez ce dont vous avez besoin et trouvez des partenaires",
+  "startBtn": "Commencer",
+  "noActivity": "Aucune activité pour le moment",
+  "demandMapTitle": "Carte de la demande",
+  "demandMapSub": "Ce que les gens cherchent et proposent en ce moment - groupes de demande et rikmas ensemble",
+  "demandMapItems": "éléments actifs",
+  "demandMapBtn": "Ouvrir la carte",
+  "kpi": {
+    "caughtUp": "Vous êtes à jour",
+    "waiting": "en attente de votre vote"
+  },
+  "nav": {
+    "shortcuts": "Raccourcis",
+    "lev": "Le Cœur",
+    "moach": "Cerveau",
+    "me": "Mon profil",
+    "feed": "Vous attend",
+    "myRequests": "Mes demandes"
+  },
+  "brief": {
+    "title": "Point du jour",
+    "sub": "Ce qui vous attend aujourd’hui",
+    "missions": "missions actives",
+    "running": "en cours maintenant",
+    "notStarted": "pas commencées",
+    "tasks": "tâches ouvertes",
+    "overdue": "en retard",
+    "dueSoon": "à rendre aujourd’hui ou demain",
+    "whatsNew": "nouveau dans vos rikmas depuis hier",
+    "suggestions": "suggestions qui vous correspondent",
+    "fresh": "nouveau",
+    "dormantSoon": "Aucune activité pour l’instant — dans {{count; 1:{{count}} jour; default:{{count}} jours;}}, une proposition de la libérer s’ouvrira",
+    "dormantTomorrow": "Aucune activité pour l’instant — demain, une proposition de la libérer s’ouvrira",
+    "partial": "Une partie du point du jour n’a pas pu se charger pour le moment",
+    "kinds": {
+      "missions": "missions",
+      "resources": "ressources",
+      "products": "produits",
+      "sales": "ventes"
+    },
+    "leads": "Demandes qui vous attendent",
+    "leadsUnanswered": "sans réponse",
+    "leadsFollowUp": "à relancer aujourd’hui"
+  }
+}

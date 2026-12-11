@@ -154,7 +154,7 @@
     // Accept every locale the site ships, not just he/en — the old whitelist
     // silently dropped a saved ar/ru/es preference, so those users kept
     // browsing in whatever the cookie happened to hold.
-    if (browser && ['he', 'en', 'ar', 'ru', 'es', 'zh'].includes(lng)) {
+    if (browser && ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'].includes(lng)) {
       if ($lang !== lng) {
         lang.set(lng);
         locale.set(lng);

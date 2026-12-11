@@ -155,6 +155,7 @@ function withdrawnTemplates(r: any) {
       ar: 'تم سحب الترشّح',
       ru: 'Кандидатура отозвана',
       es: 'Candidatura retirada',
+      fr: 'Candidature retirée',
       zh: '已撤回申请'
     },
     body: {
@@ -163,6 +164,7 @@ function withdrawnTemplates(r: any) {
       ar: `${who || 'المرشّح'} سحب ترشّحه ${what ? `لـ ${q(what)}` : ''}`.trim(),
       ru: `${who || 'Кандидат'} отозвал(а) кандидатуру ${what ? `на ${q(what)}` : ''}`.trim(),
       es: `${who || 'La persona candidata'} retiró su candidatura ${what ? `a ${q(what)}` : ''}`.trim(),
+      fr: `${who || 'Le candidat'} a retiré sa candidature ${what ? `pour ${q(what)}` : ''}`.trim(),
       zh: `${who || '申请人'}撤回了${what ? `对${q(what)}的` : ''}申请`.trim()
     }
   };

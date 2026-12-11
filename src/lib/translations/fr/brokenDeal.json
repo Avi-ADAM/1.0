@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Le contrat rompu · Pourquoi le marché du travail actuel nous épuise, et à quoi ressemble un nouveau contrat social | 1💗1",
+    "description": "Salariat, freelance, économie des petits boulots — et un quatrième modèle : la rikma, où chaque heure, chaque euro ou chaque compétence est enregistré par consentement et devient une part vivante des bénéfices. Un article sur le contrat rompu, et une petite expérience réversible.",
+    "shareText": "Le contrat rompu : pourquoi le marché du travail actuel nous épuise, et à quoi ressemble un nouveau contrat social"
+  },
+  "hero": {
+    "eyebrow": "◈ Essai · L’avenir du travail ◈",
+    "title": "Le contrat rompu",
+    "subtitle": "Pourquoi le marché du travail actuel nous épuise — et à quoi ressemble un nouveau contrat social",
+    "byline": "Par l’équipe de recherche et développement de 1💗1",
+    "readTime": "6 min de lecture",
+    "artAlt": "Un contrat déchiré en deux et recousu avec un fil rose, un cœur au milieu"
+  },
+  "intro": {
+    "kicker": "◈ Introduction",
+    "title": "Un contrat social qui ne tient plus",
+    "p1": "Tout régime de travail dans une société humaine est, au fond, un contrat social — plus ou moins juste — dans lequel une personne renonce à une ressource (temps, autonomie, obéissance) pour obtenir autre chose en échange (sécurité, salaire, indépendance). Ces dernières années, pourtant, le sentiment grandit que ce contrat de base s’est tout simplement rompu.",
+    "statValue": "1 sur 5",
+    "statLabel": "salariés dans le monde se sent vraiment engagé dans son travail. Les autres font le minimum — ou comptent les jours.",
+    "statSource": "Gallup, State of the Global Workplace 2025",
+    "p2": "Selon Gallup, seul un cinquième environ des salariés dans le monde se sentent engagés au travail — un chiffre bloqué à un niveau bas depuis longtemps. Pendant ce temps, des centaines de milliers de freelances et d’indépendants se retrouvent dans une course épuisante contre les algorithmes, une concurrence effrénée sur les prix et la solitude professionnelle.",
+    "p3": "Les modèles existants sont-ils notre destin ? Pour voir où nous pourrions aller, il est utile de voir d’abord où nous en sommes."
+  },
+  "regimes": {
+    "kicker": "◈ Première partie",
+    "title": "Quatre régimes de travail — de l’obéissance classique au contrôle algorithmique",
+    "lede": "Regardez le marché du travail moderne et il se divise en quatre grands régimes. Chacun est un contrat : ce que vous donnez, ce que vous recevez, qui garde le surplus — et qui porte le risque.",
+    "labelGive": "Vous donnez",
+    "labelGet": "Vous recevez",
+    "labelSurplus": "Le surplus va à",
+    "labelRisk": "Le risque pèse sur",
+    "r1": {
+      "name": "Le salariat",
+      "deal": "L’obéissance en échange de la sécurité",
+      "body": "Le salarié accepte la hiérarchie de l’organisation et l’autorité du manager, et reçoit en retour un salaire régulier et une protection sociale. Dans le livre d’Elizabeth Anderson « Private Government », le lieu de travail moderne est décrit comme un système d’autorité étendue qui partage rarement le pouvoir de façon démocratique. Le salariat donne de la stabilité — mais le surplus créé par le travail reste presque entièrement aux détenteurs du capital.",
+      "give": "Du temps et de l’obéissance",
+      "get": "Un salaire et de la sécurité",
+      "surplus": "Les détenteurs du capital",
+      "risk": "Surtout l’employeur"
+    },
+    "r2": {
+      "name": "Indépendance et freelance",
+      "deal": "La liberté en échange du risque — seul",
+      "body": "Pour échapper au patron, beaucoup choisissent de travailler à leur compte. Le freelance possède sa production et jouit d’autonomie, mais porte seul 100 % du risque : financier, de gestion, de marketing, de recouvrement. Et bon nombre sont en pratique de « faux indépendants » — dépendants d’un seul client, sans les droits d’un salarié.",
+      "give": "La sécurité",
+      "get": "La liberté et la propriété de sa production",
+      "surplus": "Le freelance",
+      "risk": "Le freelance — en totalité"
+    },
+    "r3": {
+      "name": "L’économie des petits boulots",
+      "deal": "La cage invisible",
+      "body": "Les plateformes numériques de mise en relation promettaient une flexibilité totale et ont en pratique construit un assemblage d’inconvénients : le statut juridique d’un prestataire, sans droits, combiné à un contrôle algorithmique serré des prix, des notes et de la répartition du travail. Dans le livre Inside the Invisible Cage, Hatim A. Rahman appelle cela « la cage invisible » — le travailleur porte le risque, et la plateforme encaisse les commissions.",
+      "give": "Du temps et de la disponibilité",
+      "get": "Un paiement à la tâche",
+      "surplus": "La plateforme",
+      "risk": "Le travailleur"
+    },
+    "r4": {
+      "name": "La rikma",
+      "deal": "Propriété dynamique et risque partagé",
+      "body": "Une nouvelle institution : chaque contribution — heures de travail, argent, équipement ou savoir — est enregistrée avec un plein consentement et devient une part vivante, mise à jour, des bénéfices de l’entreprise. L’autorité hiérarchique laisse place à des mécanismes de consentement et de transparence, et le risque ne repose pas sur les épaules d’une seule personne — il est partagé équitablement entre les associés.",
+      "give": "Des heures, de l’argent, de l’équipement ou du savoir-faire",
+      "get": "Une part vivante des bénéfices",
+      "surplus": "Les associés, selon leur contribution",
+      "risk": "Partagé"
+    }
+  },
+  "mech": {
+    "kicker": "◈ Deuxième partie",
+    "title": "Trois mécanismes qui remplacent le patron",
+    "lede": "Le changement qu’apporte le modèle de la rikma n’est pas un slogan sur le « travail sans employeur ». C’est un changement structurel selon trois axes.",
+    "m1": {
+      "title": "La propriété dynamique du surplus",
+      "body": "Dans le salariat, le surplus appartient à l’employeur ; dans l’économie des petits boulots, à la plateforme. Dans une rikma, chaque heure ou ressource investie devient une part proportionnelle de propriété et de bénéfices, selon une équité mesurable."
+    },
+    "m2": {
+      "title": "Un moteur de consentement plutôt que l’autorité",
+      "body": "Au lieu d’ordres venus d’en haut, les décisions reposent sur un consentement dynamique : « assez bien pour l’instant, assez sûr pour essayer ». Chaque proposition est accompagnée d’un délai, et qui n’a pas répondu à son expiration a consenti. Qui n’est pas d’accord ne met pas de veto : il propose une autre version."
+    },
+    "m3": {
+      "title": "Un engagement direct envers le client et les associés",
+      "body": "Un salarié rend des comptes à un manager. Dans une rikma, l’argent du client va directement aux associés qui ont fait le travail — sans intermédiaires inutiles entre les deux."
+    }
+  },
+  "kibbutz": {
+    "kicker": "◈ Troisième partie",
+    "title": "L’équité, pas l’idéologie : pourquoi ce n’est pas un kibboutz",
+    "p1": "Quand on parle de partenariat en Israël, beaucoup pensent aussitôt au kibboutz. Mais il y a une différence essentielle.",
+    "p2": "Le kibboutz classique reposait sur une rétribution égale — « à chacun selon ses besoins » — sans lien direct avec ce que chacun apportait. Au fil des années, cette structure a nourri des frustrations autour du problème du « passager clandestin ».",
+    "p3": "Une rikma n’est pas un modèle d’égalité imposée mais un modèle de justice contributive. Elle ne promet pas d’avance un partage égal — elle promet un retour précis pour ce que chacun a réellement apporté. De plus, partir est facile et peu coûteux, et les parts gagnées pour le travail déjà accompli restent à celui qui l’a fait.",
+    "colA": "Le kibboutz classique",
+    "colB": "La rikma",
+    "a1": "Rétribution égale, quelle que soit la contribution",
+    "a2": "« À chacun selon ses besoins »",
+    "a3": "Tout est partagé — et partir est lourd",
+    "b1": "Retour selon la contribution réelle",
+    "b2": "Chaque contribution enregistrée par consentement et mesurée",
+    "b3": "Départ facile — et les parts gagnées restent les vôtres"
+  },
+  "small": {
+    "kicker": "◈ Quatrième partie",
+    "title": "Pas une révolution spectaculaire — une petite expérience réversible",
+    "p1": "L’un des plus grands obstacles au changement de notre façon de travailler est l’aversion à la perte : la peur de renoncer à ce qui est familier et sûr pour un avenir inconnu. La douleur d’une perte est ressentie plus fortement que le plaisir d’un gain de même taille.",
+    "p2": "La bonne façon de commencer n’est donc pas de démissionner ni de prendre des risques insensés. Vous pouvez commencer petit : quelques heures par semaine, à côté de l’emploi que vous avez déjà.",
+    "weekJob": "Votre emploi actuel — il reste",
+    "weekRikma": "Quelques heures dans une rikma",
+    "weekNote": "enregistrées comme propriété, et elles restent les vôtres",
+    "quote": "Pas besoin de brûler les ponts. Quelques heures par semaine, enregistrées comme propriété — et elles restent les vôtres.",
+    "p3": "Autour d’une seule demande de client, un petit groupe de professionnels peut se réunir, répartir les tâches selon les capacités, et partager les bénéfices avec une équité transparente et mesurable."
+  },
+  "close": {
+    "title": "Envie de voir comment cela fonctionne en pratique ?",
+    "p1": "Rejoignez une rikma existante, lancez-en une nouvelle, ou devenez simplement membre de la communauté 1💗1.",
+    "ctaJoin": "Rikmas qui cherchent des associés",
+    "ctaStart": "Lancer une nouvelle rikma",
+    "ctaWhy": "Pourquoi nous construisons cela"
+  },
+  "share": {
+    "title": "Ça vous a plu ? Partagez",
+    "native": "Partager",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "copy": "Copier le lien",
+    "copied": "Lien copié ✓"
+  },
+  "sources": {
+    "title": "Sources",
+    "s1": "Gallup, State of the Global Workplace: 2025 Report.",
+    "s2": "Elizabeth Anderson, Private Government: How Employers Rule Our Lives (and Why We Don't Talk about It), Princeton University Press, 2017.",
+    "s3": "Hatim A. Rahman, Inside the Invisible Cage: How Algorithms Control Workers, University of California Press, 2024.",
+    "s4": "Daniel Kahneman & Amos Tversky, « Prospect Theory: An Analysis of Decision under Risk », Econometrica 47(2), 1979.",
+    "s5": "« Assez bien pour l’instant, assez sûr pour essayer » — le principe de décision par consentement de la sociocratie."
+  }
+}

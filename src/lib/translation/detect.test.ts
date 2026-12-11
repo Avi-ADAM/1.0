@@ -53,6 +53,15 @@ describe('detectLang', () => {
         ).toBe('es');
     });
 
+    it('separates French from Spanish and English, ignoring the words they share', () => {
+        expect(
+            detectLang('Développement d’un site de réservation pour une clinique de quartier').lang
+        ).toBe('fr');
+        expect(detectLang('Nous cherchons des bénévoles pour la boutique').lang).toBe('fr');
+        // `la`, `de`, `en` belong to both es and fr: alone they decide nothing.
+        expect(detectLang('Casa de la Playa').lang).toBe('unknown');
+    });
+
     it('keeps Hebrew prose with a Latin brand name in it on the Hebrew side', () => {
         expect(detectLang('פיתוח אתר הזמנות עבור Acme').lang).toBe('he');
     });
@@ -95,7 +104,7 @@ describe('isAlreadyIn — the identity-row test', () => {
 });
 
 describe('SCRIPT_OF', () => {
-    it('covers all six locales', () => {
-        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'he', 'ru', 'zh']);
+    it('covers all seven locales', () => {
+        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'fr', 'he', 'ru', 'zh']);
     });
 });

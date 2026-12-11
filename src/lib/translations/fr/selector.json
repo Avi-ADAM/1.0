@@ -1,0 +1,15 @@
+{
+  "searchValues": "Rechercher ou choisir des valeurs",
+  "searchSkills": "Rechercher ou choisir des compétences",
+  "searchRoles": "Rechercher ou choisir des rôles",
+  "searchWorkways": "Rechercher ou choisir des façons de créer",
+  "identicalValue": "Une valeur identique existe déjà :",
+  "identicalSkill": "Une compétence identique existe déjà :",
+  "identicalRole": "Un rôle identique existe déjà :",
+  "identicalWorkway": "Une façon de créer identique existe déjà :",
+  "similarValue": "Très proche d’une valeur existante :",
+  "similarSkill": "Très proche d’une compétence existante :",
+  "similarRole": "Très proche d’un rôle existant :",
+  "similarWorkway": "Très proche d’une façon de créer existante :",
+  "addPrefix": "Créer"
+}

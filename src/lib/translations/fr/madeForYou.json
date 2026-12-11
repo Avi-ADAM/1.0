@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "title": "Conciergerie personnelle · Tout ce que vous voulez, exactement comme vous le voulez · 1lev1",
+    "description": "Dites-nous avec vos mots ce dont vous avez besoin - un cadeau, une réparation à la maison, un événement ou un service régulier. La conciergerie trouve les professionnels et construit un plan entièrement fait pour vous. Rien ne bouge sans votre accord."
+  },
+  "hero": {
+    "eyebrow": "Conciergerie personnelle",
+    "h1a": "Tout ce que vous voulez.",
+    "h1b": "Exactement comme vous le voulez.",
+    "sub": "Dites-nous avec vos mots ce dont vous avez besoin - un cadeau, une rénovation, un événement, un service régulier. La conciergerie décompose la demande, trouve les bons professionnels et revient avec un plan unique, entièrement fait pour vous.",
+    "cta": "Dites-nous ce qui vous ferait plaisir",
+    "ctaNote": "Commencez à écrire sans vous inscrire · la demande elle-même est gratuite",
+    "how": "Comment ça marche",
+    "watch": "Voir comment ça marche (2:42)",
+    "videoLabel": "Vidéo : la conciergerie — d’un souhait à un accord conclu",
+    "videoClose": "Fermer"
+  },
+  "card": {
+    "label": "Nouvelle demande",
+    "text": "Un gâteau d’anniversaire à trois étages sur le thème de la mer pour ma fille, livré à notre porte vendredi.",
+    "tag1": "Pâtisserie et décoration",
+    "tag2": "Livraison",
+    "tag3": "Vendredi · à domicile",
+    "found": "3 professionnels correspondants",
+    "approved": "Approuvé ✓ c’est parti"
+  },
+  "promise": {
+    "p1t": "Demandez, ne cherchez pas",
+    "p1d": "Pas de catégories, pas de comparaisons, pas de fournisseurs à relancer. Écrivez ce que vous voulez - c’est tout.",
+    "p2t": "Fait pour vous, jusque dans le détail",
+    "p2d": "Rien de tout fait : chaque demande est construite autour de ce que vous avez demandé - votre calendrier, votre lieu, votre budget.",
+    "p3t": "Rien ne bouge sans votre oui",
+    "p3d": "Vous voyez l’offre complète et vous l’approuvez. D’ici là - aucun engagement."
+  },
+  "how": {
+    "title": "Comment ça marche",
+    "s1t": "Dites-le-nous",
+    "s1d": "Écrivez-le avec vos mots, comme un message à un ami. Ajoutez quand, où et quel budget si vous le souhaitez.",
+    "s2t": "Nous décomposons et cherchons",
+    "s2d": "Lev, notre assistant intelligent, divise la demande en parties et trouve qui peut fournir chacune d’elles.",
+    "s3t": "Vous choisissez",
+    "s3d": "Les offres vous parviennent. Vous pouvez échanger avec chaque prestataire avant de décider, et n’approuver que ce qui convient.",
+    "s4t": "Vous recevez",
+    "s4d": "Une fois chaque partie approuvée, l’équipe se met au travail - et vous suivez tout depuis un seul endroit."
+  },
+  "consent": {
+    "eyebrow": "Ce qui est différent ici",
+    "title": "Personne ne vous met la pression ici.",
+    "sub": "Tout dans la conciergerie se fait par accord mutuel. Pas de prix imposé, pas de « c’est à prendre ou à laisser », pas de petits caractères.",
+    "c1t": "Vous choisissez qui fait quoi",
+    "c1d": "Aucun prestataire n’est affecté à votre demande sans votre accord.",
+    "c2t": "Ça ne convient pas ? Parlez-en",
+    "c2d": "Au lieu d’un « non » et chacun de son côté - une conversation directe avec le prestataire jusqu’à trouver ce qui vous convient à tous les deux.",
+    "c3t": "Tout est clair dès le départ",
+    "c3d": "Vous voyez le plan complet - qui, quoi et quand - avant de vous engager à quoi que ce soit.",
+    "c4t": "Une règle pour tous",
+    "c4d": "Les prestataires signent le même accord : personne n’impose rien à personne."
+  },
+  "ideas": {
+    "title": "Que pouvez-vous demander ?",
+    "sub": "Presque tout. Quelques idées pour commencer :",
+    "gift": "Un cadeau que personne d’autre n’a",
+    "task": "Une réparation ou une rénovation à la maison",
+    "community": "Un événement pour des amis ou une communauté",
+    "trip": "Un voyage préparé dans le moindre détail",
+    "family": "Une aide régulière pour la famille",
+    "free": "Tout autre chose"
+  },
+  "faq": {
+    "title": "Questions rapides",
+    "q1": "Dois-je m’inscrire ?",
+    "a1": "Pour commencer à écrire - non. Quand vous voulez l’envoyer : une courte signature de l’accord, un e-mail et un mot de passe, un e-mail de confirmation - et la demande part d’elle-même. Pas de questionnaire, pas de profil.",
+    "q2": "Quel est l’accord que je signe ?",
+    "a2": "Agir par accord mutuel : sans forcer, sans contrainte. Il vous protège exactement comme il protège la personne qui vous sert.",
+    "a2link": "Comment cela fonctionne en pratique : le moteur de l’accord, la négociation et le consentement silencieux",
+    "q3": "Combien ça coûte ?",
+    "a3": "La demande elle-même est gratuite. Le prix vient des offres que vous recevez - et vous pouvez indiquer un budget dès le départ pour que les offres s’y adaptent.",
+    "q4": "Qui verra ma demande ?",
+    "a4": "Vous choisissez en l’écrivant si elle est privée ou ouverte à la communauté.",
+    "q5": "J’ai commencé à écrire sans terminer - que se passe-t-il ?",
+    "a5": "La demande est enregistrée comme brouillon, et vous la retrouverez dans la conciergerie et sur votre profil - exactement là où vous l’avez laissée."
+  },
+  "final": {
+    "title": "Vous avez une idée en tête ?",
+    "sub": "Dites-la-nous. Nous construirons le reste ensemble - par accord.",
+    "cta": "Commençons",
+    "supplier": "De l’autre côté, vous proposez un service ou vendez ? Votre fiche est prête en une minute"
+  },
+  "reg": {
+    "eyebrow": "Commande personnelle",
+    "agreementOnly": "Une étape et c’est fait : signez l’accord. Pas de questionnaire, pas de profil - après la confirmation de votre e-mail, vous allez directement à votre demande.",
+    "whyAgreement": "L’accord est une promesse mutuelle : personne n’impose rien à personne - vous y compris.",
+    "stepSignup": "Étape 2 sur 3 · Compte",
+    "signupSub": "Juste un e-mail et un mot de passe - puis directement à votre demande",
+    "stepEmail": "Étape 3 sur 3 · Confirmer l’e-mail",
+    "draft_send": "La demande que vous avez écrite est enregistrée dans ce navigateur et sera envoyée d’elle-même dès que vous aurez confirmé votre e-mail. Ouvrez le lien ici, sur cet appareil.",
+    "draft_saved": "La demande que vous avez commencée est enregistrée dans ce navigateur et vous attendra comme brouillon. Ouvrez le lien ici, sur cet appareil.",
+    "draft_none": "Après la confirmation de votre e-mail, vous irez directement à la rédaction de votre demande - sans étapes supplémentaires."
+  }
+}

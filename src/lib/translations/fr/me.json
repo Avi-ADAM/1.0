@@ -1,0 +1,92 @@
+{
+  "title": "Combien d’adhésions nous avons reçues de chaque lieu",
+  "guide": {
+    "header": "Afficher le guide d’utilisation",
+    "text": "Voulez-vous voir le guide d’utilisation ?",
+    "yes": "Oui",
+    "no": "Non"
+  },
+  "identity": {
+    "title": "Votre identité cryptographique",
+    "explainer": "Ce site génère pour vous une clé de signature numérique qui ne vit que dans votre navigateur. Le serveur n’en garde jamais de copie. Une fois configurée, chaque action importante que vous faites (voter, approuver, rejoindre) est signée par vous - et même nous ne pouvons pas la falsifier.",
+    "status": "Statut",
+    "fingerprint": "Empreinte",
+    "fullKey": "Afficher la clé complète",
+    "hideKey": "Masquer",
+    "algo": "Algorithme",
+    "createdAt": "Créée le",
+    "signedEvents": "Vos événements signés",
+    "retry": "Réessayer",
+    "backToMe": "Retour au profil",
+    "nothing": "- aucune donnée -"
+  },
+  "income": {
+    "title": "Ce que j’ai gagné ici",
+    "sub": "Tout ce qui vous est parvenu par vos rikmas — mois par mois.",
+    "backToMe": "retour à mon profil",
+    "loadFailed": "Nous n’avons pas pu charger vos revenus pour le moment. Essayez d’actualiser dans un instant.",
+    "emptyTitle": "Aucun argent n’est encore arrivé — et c’est normal.",
+    "emptyBody": "Une première rikma ne rapporte presque jamais dès le premier mois, et c’est exactement ce qui distingue ce parcours d’un salaire. Dès qu’un partage est confirmé, il apparaît ici.",
+    "emptyCtaLev": "vers mon cœur",
+    "emptyCtaMissions": "missions ouvertes",
+    "noCurrency": "sans devise",
+    "chartTitle": "Vos revenus, mois par mois",
+    "chartSub": "De {{from}} à {{to}}. Chaque couleur est une rikma différente.",
+    "chartAria": "Graphique de vos revenus mensuels par rikma. Total :",
+    "concurrent": "Il y a eu un mois où {{count; 1:{{count}} rikma vous a payé; default:{{count}} rikmas vous ont payé;}} en même temps.",
+    "afterWork": "{{percent}} % de vos revenus sont arrivés plus d’un mois après la dernière fois que vous avez travaillé dans cette rikma.",
+    "afterWorkNote": "C’est la part qui continue d’arriver quand vous ne travaillez pas — le fruit de ce que vous avez déjà construit.",
+    "pending": "{{amount}} répartis sur {{count; 1:{{count}} virement déclaré; default:{{count}} virements déclarés;}} mais pas encore confirmés. Ils ne sont pas comptés dans les chiffres ci-dessus.",
+    "hours": "En parallèle, vous avez enregistré {{hours; 1:{{hours}} heure; default:{{hours}} heures;}} de travail ici.",
+    "method": "Seuls les partages confirmés sont comptés. La part de la plateforme dans un partage ne l’est pas, et les différentes devises ne sont jamais converties ni additionnées.",
+    "tile": {
+      "total": "reçus au total",
+      "rikmas": "rikmas qui ont payé",
+      "span": "mois depuis le premier versement",
+      "best": "meilleur mois"
+    }
+  },
+  "concierge": {
+    "title": "Ma conciergerie",
+    "open": "Toutes mes demandes",
+    "drafts": "brouillons",
+    "draftsTip": "Brouillons à terminer : {{count}}",
+    "ordered": "en commande",
+    "orderedTip": "Demandes envoyées en cours de préparation : {{count}}",
+    "updates": "nouveautés",
+    "updatesTip": "Offres qui attendent votre réponse : {{count}}",
+    "newWish": "Nouvelle demande",
+    "customerHint": "Toutes vos commandes, brouillons et offres - au même endroit"
+  },
+  "orbit": {
+    "settings": "Réglages",
+    "photo": "Photo",
+    "empty": "Vide pour l’instant — touchez le crayon pour ajouter",
+    "emptyRikmas": "Pas encore de rikma. Lancez-en une ou rejoignez-en une",
+    "unavailable": "Indisponible pour le moment",
+    "missions": "Mes missions",
+    "done": "{{count}} accomplies",
+    "missionsTour": "Vos missions : ce que vous avez proposé et ce que vous faites. Le plus en propose une nouvelle",
+    "acts": "Mes tâches",
+    "actsOpen": "Toutes les tâches",
+    "actsTour": "Les tâches ouvertes de vos missions — touchez pour voir la liste complète",
+    "products": "Mes produits",
+    "productsTour": "Ce que vos rikmas vendent. Le plus crée un nouveau produit",
+    "conciergeEmpty": "Besoin de quelque chose ? Écrivez une demande et nous trouverons qui peut le faire",
+    "conciergeTour": "Votre conciergerie : brouillons, commandes et propositions qui vous attendent",
+    "available": "Libre à proposer",
+    "inProgress": "En cours — ouvrez-la dans sa rikma",
+    "offered": "Une offre que vous avez publiée",
+    "emptyMissions": "Pas encore de missions. Vous pouvez proposer ce que vous savez faire",
+    "emptyActs": "Aucune tâche ouverte",
+    "emptyProducts": "Vos rikmas ne vendent pas encore de produits",
+    "toTimers": "Minuteurs — démarrer une mission",
+    "timersTitle": "Démarrer le minuteur",
+    "allTimers": "Tous les minuteurs"
+  },
+  "page": {
+    "stale": "Pas de connexion - affichage des données enregistrées",
+    "connectionProblem": "Il semble y avoir un problème de connexion, veuillez réessayer",
+    "deleteResourceConfirm": "La ressource {{name}} sera supprimée. Continuer ?"
+  }
+}

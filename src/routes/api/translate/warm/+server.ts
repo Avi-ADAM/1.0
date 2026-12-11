@@ -39,7 +39,7 @@ import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { warmLimiter, callerKey } from '$lib/server/translation/rateLimit.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**

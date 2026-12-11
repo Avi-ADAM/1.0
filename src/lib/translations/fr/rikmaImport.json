@@ -1,0 +1,227 @@
+{
+  "title": "Importer une rikma",
+  "subtitleNew": "Ceci est un brouillon — rien n’a encore été créé. Corrigez ce qui doit l’être, décochez ce qui n’est pas pour maintenant, et créez le tout en un clic.",
+  "subtitleExisting": "Ajout à la rikma « {{name}} ». Rien n’a encore été créé — cochez ce qu’il faut créer et cliquez une fois.",
+  "track": {
+    "business": "Entreprise",
+    "partnership": "Partenariat existant",
+    "idea": "Idée"
+  },
+  "field": {
+    "name": "Nom de la rikma",
+    "heading": "La rikma elle-même",
+    "publicDescription": "À propos de la rikma",
+    "descripFor": "Qui nous cherchons",
+    "linkToWebsite": "Site web",
+    "linkInvalid": "Une adresse commençant par https:// ou http://",
+    "vals": "Valeurs",
+    "valsHint": "Jusqu’à 8, séparées par des virgules.",
+    "place": "Lieu",
+    "pinned": "Il y a aussi un point sur la carte — il est conservé tel quel.",
+    "online": "Fonctionne en ligne",
+    "currency": "Devise",
+    "currencyHint": "Un code de 3 lettres (ILS, USD, EUR)",
+    "restime": "Délai de consentement",
+    "restimeHint": "Combien de temps une proposition reste ouverte avant que le silence vaille accord.",
+    "invalid": "Cette valeur n’est pas valide",
+    "tooLong": "Trop long"
+  },
+  "groups": {
+    "products": "Produits — ce que vend la rikma",
+    "rikmaMissions": "Missions",
+    "rikmaResources": "Ressources",
+    "partners": "Associés"
+  },
+  "holder": {
+    "me": "Je m’en charge",
+    "open": "Recherche quelqu’un",
+    "partner": "Apporté par : {{name}}",
+    "toggle": "Cliquez pour basculer entre « Je m’en charge » et « Recherche quelqu’un » (recherche = les membres correspondants reçoivent un e-mail)"
+  },
+  "row": {
+    "name": "Nom",
+    "created": "créé",
+    "notNow": "Pas maintenant",
+    "partOf": "Sera créé comme partie de « {{name}} »",
+    "madeOf": "Composé de : {{names}}",
+    "price": "Prix",
+    "priceOnRequest": "Sur demande",
+    "period": {
+      "monthly": "par mois",
+      "yearly": "par an",
+      "daily": "par jour",
+      "perUnit": "par unité",
+      "rent": "pour la durée de location"
+    },
+    "recurring": "Chaque mois",
+    "keywords": "Les mots que les gens chercheront",
+    "keywordsHint": "Séparés par des virgules — comment un client décrirait son besoin, pas le nom du produit. C’est ainsi que la conciergerie vous trouve.",
+    "categories": "Domaines",
+    "categoriesHint": "Jusqu’à 3, séparés par des virgules (ex. événements, alimentation). Reliés aux domaines qui existent déjà sur le site ; la conciergerie les compare à chaque souhait.",
+    "details": "Tous les détails",
+    "hideDetails": "Masquer les détails",
+    "descrip": "Description",
+    "descripPlaceholder": "Ce qu’il faut faire, et comment savoir que c’est fait",
+    "noDescrip": "Pas de description",
+    "desc": "Description du produit",
+    "hours": "Heures (total)",
+    "hoursMonthly": "Heures par mois",
+    "ratePerHour": "Taux horaire",
+    "recurringToggle": "Se répète chaque mois",
+    "value": "Valeur",
+    "calc": "{{left}} × {{right}} = {{value}}",
+    "noValue": "La valeur est calculée dès qu’il y a des heures et un taux",
+    "roles": "Rôles",
+    "skills": "Compétences",
+    "workways": "Façons de travailler",
+    "listHint": "Séparés par des virgules.",
+    "kindOfLabel": "Le prix est",
+    "quantity": "Quantité",
+    "quant": "Unités à vendre",
+    "unlimited": "Quantité illimitée",
+    "isOnline": "En ligne",
+    "email": "E-mail",
+    "brings": "Apporte : {{names}}",
+    "invalid": "Cette valeur n’est pas valide",
+    "tooLong": "Trop long",
+    "noRateMine": "Pas de taux horaire — vos heures ne compteront pas dans le partage",
+    "noRateOpen": "Pas de taux horaire — la personne qui la prendra ne saura pas ce qu’elle vaut"
+  },
+  "partner": {
+    "noEmail": "Pas d’e-mail"
+  },
+  "selectedCount": "{{count}} sélectionnés",
+  "submit": "Créer ({{count}})",
+  "creating": "Création…",
+  "conflict": "Le brouillon a changé entre-temps (peut-être dans la discussion avec votre assistant) — voici la dernière version. Vérifiez-la et cliquez à nouveau.",
+  "error": "La création n’a pas fonctionné. Réessayez dans un moment.",
+  "result": {
+    "title": "Créé",
+    "created": "{{count; 1:{{count}} élément a été créé; default:{{count}} éléments ont été créés;}}.",
+    "failed": "Non créé :",
+    "proposals": "Les lignes que vous n’avez pas cochées ont été gardées comme propositions sur le tableau de planification de la rikma.",
+    "openRikma": "Aller à la rikma",
+    "openBoards": "Aller au tableau de planification"
+  },
+  "invite": {
+    "invited": "Un e-mail d’invitation a été envoyé à {{name}}. Les éventuelles invitations à des missions ou ressources liées apparaissent aussi sur sa page Lev.",
+    "invitedCardOnly": "{{name}} a une invitation sur sa page Lev, mais l’e-mail n’a pas été envoyé. Partagez le lien pour rejoindre :",
+    "notRegistered": "{{name}} n’est pas encore sur 1lev1. Un e-mail avec le lien pour rejoindre a été envoyé ; vous pouvez aussi le partager ici :",
+    "pendingVote": "{{name}} sera invité une fois que la rikma aura approuvé la mission ou la ressource.",
+    "noEmail": "Aucun e-mail n’a été indiqué pour {{name}}, donc aucune invitation par e-mail n’a été envoyée. Partagez le lien pour rejoindre :",
+    "emailFailed": "Nous n’avons pas pu écrire à {{name}}. Copiez-lui et envoyez-lui le lien pour rejoindre :",
+    "emailSkipped": "Aucun e-mail n’a été envoyé à {{name}} en raison de ses préférences d’e-mail. Partagez le lien pour rejoindre :",
+    "rateLimited": "La limite d’invitations par e-mail a été atteinte. Partagez le lien pour rejoindre et réessayez dans environ {{minutes; 1:{{minutes}} minute; default:{{minutes}} minutes;}}.",
+    "copy": "Copier le lien pour rejoindre",
+    "copied": "Lien copié",
+    "copyFailed": "Copie automatique impossible ; sélectionnez et copiez le lien ci-dessus.",
+    "cardsFailed": "Un e-mail a été envoyé à {{name}}, mais {{failed}} invitation(s) à des missions ou ressources n’ont pas pu être ajoutées. Partagez le lien pour rejoindre et réessayez plus tard.",
+    "cardsFailedEmailSkipped": "L’e-mail n’a pas été envoyé à {{name}} en raison de ses préférences d’e-mail, et {{failed}} invitation(s) à des missions ou ressources n’ont pas pu être ajoutées. Partagez le lien pour rejoindre.",
+    "cardsFailedEmailFailed": "Nous n’avons pas pu écrire à {{name}} ni ajouter {{failed}} invitation(s) à des missions ou ressources. Partagez le lien pour rejoindre et réessayez plus tard.",
+    "other": "L’invitation à {{name}} n’a pas été envoyée."
+  },
+  "preview": {
+    "title": "Aperçu",
+    "banner": "Aperçu — rien n’a encore été créé. Voici à quoi ressemblera la rikma sur 1lev1.",
+    "until": "Le lien fonctionne jusqu’au {{date}}",
+    "about": "À propos de la rikma",
+    "values": "Valeurs",
+    "founder": "Le fondateur",
+    "lookingFor": "Recherche quelqu’un",
+    "split": "Comment se forment les parts — un exemple",
+    "splitNote": "Selon la valeur qu’apporte chaque partie : heures × taux, et ressources à leur prix. Une illustration seulement — le vrai partage se décide ensemble.",
+    "openReal": "Aller à la rikma",
+    "ownerHint": "La rikma n’a pas encore été créée. La personne qui l’a préparée la crée en un clic sur l’écran de vérification.",
+    "joinCta": "Rejoindre 1lev1",
+    "supportDoorTitle": "Commander ou soutenir",
+    "supportDoorDesc": "Découvrez ce que la rikma propose et apporte",
+    "joinDoorTitle": "Rejoindre la rikma",
+    "joinDoorDesc": "Missions ouvertes, compétences et parts du partenariat",
+    "lookingForHeading": "Qui nous cherchons",
+    "team": "Associés de la rikma",
+    "hoursBadge": "{{hours; 1:{{hours}} h; default:{{hours}} h;}}",
+    "perHour": "/ h",
+    "consentClock": "Délai de consentement : {{label}}",
+    "totalValue": "Valeur totale estimée : {{amount}}"
+  },
+  "add": {
+    "products": "+ Ajouter un produit",
+    "rikmaMissions": "+ Ajouter une mission",
+    "rikmaResources": "+ Ajouter une ressource",
+    "partners": "+ Ajouter un associé",
+    "remove": "Retirer",
+    "placeholder": {
+      "products": "Nom du produit ou du service",
+      "rikmaMissions": "Nom de la mission",
+      "rikmaResources": "Nom de la ressource",
+      "partners": "Nom de l’associé"
+    }
+  },
+  "hoursControl": {
+    "minus": "Diminuer les heures",
+    "plus": "Augmenter les heures",
+    "plusFive": "+5 h",
+    "hoursBadge": "{{hours; 1:{{hours}} h; default:{{hours}} h;}}",
+    "rateMinus": "Diminuer le taux",
+    "ratePlus": "Augmenter le taux"
+  },
+  "tabs": {
+    "edit": "Coulisses — modifier et contrôler",
+    "public": "Vue publique de la rikma"
+  },
+  "liveSplit": {
+    "heading": "Aperçu en direct des parts (selon heures et ressources)"
+  },
+  "studio": {
+    "badge": "Coulisses",
+    "greeting": "Préparé pour {{name}} — modifiez tout ce que vous voulez avant de vous inscrire",
+    "subtitle": "Ajoutez ou retirez des missions, ajustez heures et taux, modifiez les produits et voyez la page publique et les parts se mettre à jour en direct. Quand vous êtes prêt, inscrivez-vous et créez tout en un clic.",
+    "publicLinkLabel": "Lien de la page publique de la rikma (à partager)",
+    "studioLinkLabel": "Lien des coulisses (modifier et contrôler)",
+    "openPublic": "Ouvrir la page publique",
+    "signupAndCreate": "S’inscrire et créer cette rikma",
+    "receiveAndCreate": "La récupérer et la créer dans votre compte",
+    "proceeding": "Enregistrement et suite…",
+    "waitingEmail": "Vous avez déjà signé et défini un mot de passe — confirmez l’e-mail qui vous a été envoyé pour vous connecter et créer la rikma en un clic. Les modifications enregistrées ici vous attendront à l’intérieur.",
+    "savedPublic": "Enregistré — la page publique de la rikma a aussi été mise à jour immédiatement."
+  },
+  "share": {
+    "button": "Lien d’aperçu pour les associés",
+    "making": "Création d’un lien…",
+    "ready": "Voici le lien — la personne qui le reçoit peut voir, pas modifier. Il fonctionne pendant {{days; 1:{{days}} jour; default:{{days}} jours;}} ; un nouveau lien annule le précédent.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "error": "Nous n’avons pas pu créer de lien. Réessayez."
+  },
+  "receive": {
+    "title": "Une rikma préparée pour vous",
+    "expired": "Ce lien n’est plus valide. Demandez-en un nouveau à la personne qui a préparé la rikma.",
+    "taken": "Cette rikma a déjà été transmise et n’attend plus à ce lien.",
+    "otherAccount": "Cette rikma a été préparée pour {{email}}. Pour la recevoir, connectez-vous au compte de cette adresse et rouvrez le lien.",
+    "unverified": "Nous n’avons pas pu vérifier ce lien pour l’instant. Réessayez dans un moment.",
+    "home": "Vers mon Lev"
+  },
+  "kindOf": {
+    "total": "Prix total",
+    "unlimited": "Par personne, illimité",
+    "daily": "Par jour",
+    "monthly": "Par mois",
+    "yearly": "Par an",
+    "perUnit": "À l’unité",
+    "rent": "Pour la durée de location"
+  },
+  "restime": {
+    "feh": "48 heures",
+    "sth": "72 heures",
+    "nsh": "96 heures",
+    "sevend": "Une semaine"
+  },
+  "save": {
+    "pending": "{{count}} modifications non enregistrées — elles sont aussi enregistrées quand vous cliquez sur « Créer ».",
+    "button": "Enregistrer les modifications",
+    "saving": "Enregistrement…",
+    "saved": "Enregistré — votre assistant voit aussi les modifications.",
+    "partial": "Certaines modifications n’ont pas été acceptées. Vérifiez les lignes et réessayez.",
+    "error": "L’enregistrement a échoué. Réessayez dans un moment."
+  }
+}

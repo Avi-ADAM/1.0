@@ -1,0 +1,52 @@
+{
+  "profileTitle": "Mon profil, sous forme de conversation",
+  "profileSub": "Ce qui figure déjà sur votre profil est marqué ✓. Dites en quelques mots ce qu’il faut changer, ou touchez un élément. « Pas maintenant » ne supprime rien - vous pourrez le remettre.",
+  "backToOnboarding": "Retour à l’accueil",
+  "wishLauncher": "Affiner avec Lev",
+  "error": "Un problème est survenu. Réessayez dans un instant.",
+  "conflict": "La liste a changé entre-temps (peut-être via votre assistant) - voici la version la plus récente.",
+  "updatedElsewhere": "La liste a été mise à jour ailleurs - voici la version la plus récente.",
+  "viaAgent": "Mis à jour aussi via Claude",
+  "groups": {
+    "skills": "Compétences",
+    "roles": "Rôles",
+    "methods": "Façons de travailler",
+    "vallues": "Valeurs",
+    "resources": "Mes ressources",
+    "wishMissions": "Missions",
+    "wishResources": "Ressources"
+  },
+  "locked": "Un fournisseur a répondu",
+  "lockedHint": "Modifier cette ligne, c’est une conversation avec la personne qui a répondu - sur la page du souhait.",
+  "restore": "Remettre",
+  "keep": "C’est juste",
+  "notNow": "Pas maintenant",
+  "add": "Ajouter",
+  "addPlaceholder": "Ajouter…",
+  "sayLabel": "Que faut-il changer ?",
+  "sayPlaceholder": "ex. « le design c’est bon, retire Excel, ajoute la photographie »",
+  "working": "Je m’en occupe…",
+  "send": "Mettre à jour",
+  "undo": "Annuler le dernier changement",
+  "apply": {
+    "profile": "Enregistrer dans mon profil",
+    "wish": "Enregistrer dans le souhait"
+  },
+  "saved": {
+    "profile": "Enregistré dans votre profil. Vos suggestions sur la page Lev se mettent à jour.",
+    "wish": "Enregistré dans le souhait."
+  },
+  "nothingToSave": "Rien n’a changé, rien à enregistrer.",
+  "keptAnswered": "{{count; 1:{{count}} ligne marquée; default:{{count}} lignes marquées;}} « pas maintenant » sont restées, car un fournisseur a répondu à une ligne après elles.",
+  "publishOnSite": "Pour publier auprès de la communauté, utilisez le bouton de publication du souhait.",
+  "offers": {
+    "title": "Missions ouvertes qui vous correspondent"
+  },
+  "nearby": {
+    "title": "Rikmas proches de vous",
+    "sub": "Elles n’ont pas encore de mission ouverte qui vous corresponde - mais vous pouvez vous proposer, et la rikma décide.",
+    "values": "Valeurs partagées : {{names}}",
+    "skills": "Déjà présentes : {{names}}",
+    "offerMyself": "Me proposer"
+  }
+}

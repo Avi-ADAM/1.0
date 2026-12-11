@@ -15,6 +15,7 @@ const INTL_LOCALE: Record<string, string> = {
   ar: 'ar-u-nu-latn',
   ru: 'ru-RU',
   es: 'es-ES',
+  fr: 'fr-FR',
   zh: 'zh-CN'
 };
 

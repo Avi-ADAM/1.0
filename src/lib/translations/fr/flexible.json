@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Un travail flexible à vos conditions — pour les fins de carrière, les retours après une pause, et tous ceux à qui un emploi classique ne convient pas | 1lev1",
+    "description": "Remercié à 55 ans ? De retour après des années à vous occuper de votre famille ? Des bons jours et des moins bons ? Ici, vous publiez ce que vous pouvez donner et à quelles conditions, et vous vous associez à d’autres — au lieu de vous glisser dans la case de quelqu’un d’autre."
+  },
+  "hero": {
+    "eyebrow": "◈ À vos conditions ◈",
+    "h1": "C’est le travail qui s’adapte à vous, pas l’inverse",
+    "sub": "Vous avez un savoir-faire, de l’expérience et de la motivation, mais le cadre habituel n’est pas fait pour votre rythme — ou il ne répond tout simplement jamais. Ici, vous ne postulez pas à une case conçue par quelqu’un d’autre : vous publiez ce que vous pouvez donner et à quelles conditions, et vous cherchez des associés à qui cela convient.",
+    "reassure": "Pas de capital de départ, pas d’engagement sur des horaires fixes, et pas besoin de bâtir une entreprise seul.",
+    "cta": "Dites-nous ce que vous savez faire",
+    "ctaStart": "Commencer par vous-même",
+    "ctaOr": "Ou, s’il est plus simple de parler d’abord à quelqu’un :"
+  },
+  "know": {
+    "title": "Si quelque chose ici vous parle",
+    "k1": "Vous avez envoyé des dizaines de candidatures. La plupart sont restées sans réponse, et vous soupçonnez que la raison est votre année de naissance.",
+    "k2": "Vous avez élevé des enfants ou pris soin d’un parent pendant des années, et maintenant la première question de chaque entretien porte sur le trou dans votre CV.",
+    "k3": "Certains jours vous pouvez donner six heures, d’autres aucune — et chaque poste exige un engagement fixe convenu à l’avance.",
+    "k4": "Vous savez exactement ce que vous valez, mais bâtir une entreprise seul est un risque et une énergie que vous n’avez pas.",
+    "turn": "Le problème n’est pas ce que vous pouvez donner. C’est la forme sous laquelle on a l’habitude de le demander."
+  },
+  "fit": {
+    "title": "Ce qui est vraiment différent ici",
+    "terms_t": "C’est vous qui écrivez les conditions",
+    "terms_d": "Vous pouvez vous proposer à une rikma avec vos propres mots : ce que vous ferez, combien et quand. Ce n’est pas une offre d’emploi dans laquelle vous essayez d’entrer — c’est une proposition que vous rédigez, et que les associés approuvent ou à laquelle ils répondent par d’autres conditions.",
+    "hours_t": "On compte les heures, pas la présence",
+    "hours_d": "Quelqu’un qui a donné trois heures reçoit la part de trois heures. Pas de jours de maladie à négocier, personne à qui justifier une absence, et personne pour juger si la raison était assez bonne.",
+    "mixed_t": "L’âge et l’expérience sont une ressource, pas un obstacle",
+    "mixed_d": "Une rikma est faite de personnes qui se complètent. L’expérience, le jugement et les contacts que vous avez construits sont exactement ce qui manque à quelqu’un de plus jeune — et sa rapidité technique est ce qui vous fait gagner du temps.",
+    "demand_t": "Des clients qui arrivent avec un besoin",
+    "demand_d": "La demande d’un client est découpée en parties, et autour de chaque partie se rassemblent les personnes qui peuvent la fournir. C’est l’inverse de l’autopromotion : vous ne courez pas après un client, la demande vient à vous. (Le mécanisme est encore en rodage ; la mise en relation est pour l’instant accompagnée personnellement.)"
+  },
+  "how": {
+    "title": "Comment cela se passe",
+    "s1": "Vous nous dites ce que vous savez faire, combien d’heures vous avez, et quelles conditions comptent pour vous. Dans une conversation, pas un formulaire.",
+    "s2": "Vous trouvez une rikma qui vous convient — ou vous publiez votre propre proposition : « Je ferai ceci, à ces conditions ».",
+    "s3": "Les associés approuvent, ou proposent d’autres conditions et en discutent avec vous. Vous répondez, jusqu’à ce que tout le monde signe la même version.",
+    "s4": "Dès la première heure enregistrée, votre part des bénéfices futurs commence à s’accumuler. Transparent, et convenu à l’avance."
+  },
+  "honest": {
+    "title": "Et ce qu’il faut savoir d’abord",
+    "lead": "Trois choses qu’il vaut mieux entendre de notre bouche maintenant que découvrir dans deux mois :",
+    "h1": "Il n’y a pas de salaire garanti ici. Il y a une part des bénéfices si et quand la rikma gagne de l’argent — c’est pourquoi cela convient en complément d’un revenu ou d’une allocation existants, plutôt qu’en remplacement immédiat.",
+    "h2": "On peut encore vous dire « ça ne nous convient pas pour l’instant » à propos d’une mission précise. Ce qui change : il n’y a pas de tri automatique avant qu’une personne ait lu votre proposition, la décision vous est expliquée directement, et un non sur une mission n’est pas un jugement sur vous.",
+    "h3": "Si vous percevez une allocation d’invalidité, une pension de vieillesse ou une allocation chômage, un revenu supplémentaire peut l’affecter. Renseignez-vous auprès de l’organisme qui la verse avant de commencer à gagner de l’argent. Nous ne savons pas ce qui s’applique dans votre cas et ne prétendrons pas le contraire."
+  },
+  "open": {
+    "title": "Ce qui est ouvert en ce moment",
+    "missions": "missions qui cherchent quelqu’un pour les accomplir",
+    "projects": "rikmas actives",
+    "view": "voir"
+  },
+  "match": {
+    "title": "Ou dites-le-nous simplement",
+    "sub": "Parcourir des annonces est un travail en soi, et si vous cherchez un emploi depuis des mois, vous en avez fait assez. Une courte conversation, et nous cherchons pour vous — ou nous vous aidons à rédiger votre propre proposition.",
+    "cta": "Réserver une conversation"
+  },
+  "doubts": {
+    "title": "Les questions qu’on nous pose le plus ici",
+    "q1_q": "Je ne suis pas à l’aise avec la technique. Est-ce que ce sera trop compliqué pour moi ?",
+    "q1_a": "On entre par une conversation avec une personne, pas par un formulaire. Et si le système lui-même vous paraît compliqué, vous pouvez le dire, et quelqu’un le parcourra avec vous. Personne n’attend de vous que vous l’appreniez seul.",
+    "q2_q": "J’ai 68 ans. Est-ce que cela me concerne seulement ?",
+    "q2_a": "Il n’y a pas d’âge de la retraite ici, car il n’y a pas d’employeur pour en fixer un. Ce qui compte, c’est combien vous voulez et pouvez donner, et à quel rythme. Certaines des personnes qui nous rejoignent cherchent quelques heures par semaine qui valent quelque chose — et c’est suffisant.",
+    "q3_q": "J’ai un problème de santé qui demande des aménagements. Comment en parler ?",
+    "q3_a": "C’est vous qui écrivez les conditions quand vous vous proposez — y compris les horaires, votre façon de travailler et ce dont vous avez besoin. Ce n’est pas une demande particulière faite après avoir été accepté ; cela fait partie de la proposition que tout le monde accepte dès le départ.",
+    "q4_q": "Et si je ne peux pas tenir ce à quoi je me suis engagé ?",
+    "q4_a": "Ce que vous avez déjà apporté est enregistré et reste à vous — la part que vous avez accumulée n’est pas effacée. Et si une mission ne vous convient plus, il existe une façon ordonnée de la libérer d’un commun accord, plutôt que de simplement disparaître."
+  },
+  "back": "Retour à la page d’accueil"
+}

@@ -250,7 +250,7 @@
    * come off the version, and it is written into the note under the member's own
    * words ($lib/finiapruval/sessions). The hours stay editable either way —
    * a member may also think the claim is too low. */
-  const LOCALES = { he: 'he-IL', ar: 'ar', ru: 'ru-RU', es: 'es-ES', zh: 'zh-CN' };
+  const LOCALES = { he: 'he-IL', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN' };
   const locale = $derived(LOCALES[$langStore] ?? 'en-GB');
   /** @type {number[]} */
   let disputed = $state([]);

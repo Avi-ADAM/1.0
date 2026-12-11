@@ -7,7 +7,7 @@
  */
 
 /** The six locales the site speaks. Mirrors `LOCALES` in translations/routes.js. */
-export type Locale = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
+export type Locale = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
 
 /** What the detector answers when the script is not decisive. */
 export type DetectedLang = Locale | 'unknown';

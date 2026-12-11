@@ -30,8 +30,8 @@ describe('localeFromAcceptLanguage', () => {
 
     it('skips q=0, wildcards and unsupported tags, then keeps header order for ties', () => {
         expect(localeFromAcceptLanguage('he;q=0,en;q=0.9', SUPPORTED_LANGS)).toBe('en');
-        expect(localeFromAcceptLanguage('*,fr-FR,es;q=0.5', SUPPORTED_LANGS)).toBe('es');
-        expect(localeFromAcceptLanguage('de-DE,fr;q=0.9', SUPPORTED_LANGS)).toBeNull();
+        expect(localeFromAcceptLanguage('*,de-DE,es;q=0.5', SUPPORTED_LANGS)).toBe('es');
+        expect(localeFromAcceptLanguage('de-DE,it;q=0.9', SUPPORTED_LANGS)).toBeNull();
         expect(localeFromAcceptLanguage('ru,ar', SUPPORTED_LANGS)).toBe('ru');
         expect(localeFromAcceptLanguage(null, SUPPORTED_LANGS)).toBeNull();
     });
@@ -62,6 +62,6 @@ describe('getLanguage', () => {
 
     it('no signal at all is Hebrew; a foreign-only header is English', () => {
         expect(getLanguage(event())).toBe('he');
-        expect(getLanguage(event({ header: 'de-DE,fr;q=0.9' }))).toBe('en');
+        expect(getLanguage(event({ header: 'de-DE,it;q=0.9' }))).toBe('en');
     });
 });

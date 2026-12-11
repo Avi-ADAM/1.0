@@ -36,6 +36,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     ar: 'كتبت الزبونة ما زال ناقصًا',
                     ru: 'Клиентка написала, чего ещё не хватает',
                     es: 'La clienta escribió lo que aún falta',
+                    fr: 'Le client a écrit ce qui manque encore',
                     zh: '客户写下了还缺少的东西'
                   },
                   body: {
@@ -44,6 +45,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     ar: 'القائمة في صفحة الصفقة. حين يُصلَح ذلك، علّموا الصفقة كمسلّمة من جديد.',
                     ru: 'Список — на странице сделки. Когда всё исправлено, снова отметьте сделку переданной.',
                     es: 'La lista está en la página del trato. Cuando esté arreglado, marquen el trato como entregado otra vez.',
+                    fr: 'La liste est sur la page de l’accord. Une fois corrigé, marquez de nouveau l’accord comme livré.',
                     zh: '清单在交易页面上。处理好之后，请再次将交易标记为已交付。'
                   }
                 }
@@ -54,6 +56,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     ar: 'أكدت الزبونة الاستلام',
                     ru: 'Клиентка подтвердила получение',
                     es: 'La clienta confirmó que lo recibió',
+                    fr: 'Le client a confirmé la réception',
                     zh: '客户已确认收货'
                   },
                   body: {
@@ -62,6 +65,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     ar: 'سُلّمت الصفقة واستُلمت.',
                     ru: 'Сделка передана и получена.',
                     es: 'El trato se entregó y se recibió.',
+                    fr: 'L’accord a été livré et reçu.',
                     zh: '交易已交付并已收货。'
                   }
                 },

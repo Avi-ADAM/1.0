@@ -6,7 +6,7 @@ import { locale } from '$lib/translations';
  * the i18n locale and the `lang` cookie the server reads on the next request.
  * `<html dir/lang>` follow `locale` from the root layout (dirOf).
  *
- * @param {'he'|'en'|'ar'|'ru'|'es'|'zh'} code
+ * @param {'he'|'en'|'ar'|'ru'|'es'|'fr'|'zh'} code
  */
 export function pickLang(code) {
   lang.set(code);

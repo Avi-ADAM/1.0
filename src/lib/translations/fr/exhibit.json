@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "title": "1💗1 · Qu’aimeriez-vous créer ?"
+  },
+  "chrome": {
+    "home": "Retour au début",
+    "progress": "Les étapes de l’histoire",
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "back": "Retour",
+    "next": "Continuer",
+    "keysHint": "Flèches pour avancer · Échap pour recommencer · L pour la langue"
+  },
+  "steps": {
+    "welcome": "Bienvenue",
+    "idea": "Idée",
+    "connection": "Rencontre",
+    "partnership": "Partenariat",
+    "creation": "Création"
+  },
+  "idle": {
+    "title": "Toujours là ?",
+    "sub": "Retour au début dans {{count}} secondes",
+    "stay": "Je suis là"
+  },
+  "welcome": {
+    "question": "Qu’aimeriez-vous créer ?",
+    "cta": "Créons",
+    "whisper1": "Une idée.",
+    "whisper2": "Un groupe qui crée ensemble.",
+    "whisper3": "Quelque chose de nouveau dans le monde.",
+    "pressEnter": "ou appuyez sur Entrée"
+  },
+  "idea": {
+    "title": "Choisissez une idée",
+    "sub": "ou parlez-nous de la vôtre",
+    "custom": {
+      "title": "J’ai ma propre idée",
+      "line": "Quelques mots suffisent",
+      "label": "Votre idée",
+      "placeholder": "Par exemple : un jardin partagé sur le toit",
+      "go": "C’est parti",
+      "cancel": "Retour aux idées"
+    },
+    "thinking": "L’assistant 1💗1 découpe l’idée en parties…",
+    "sproutTitle": "Chaque idée est faite de parties que des gens peuvent prendre",
+    "sproutSub": "Missions, ressources, et ce que la rikma offrira au monde",
+    "legend": {
+      "mission": "Mission",
+      "resource": "Ressource",
+      "product": "Ce que nous proposerons"
+    },
+    "hours": "{{count}} heures",
+    "share": "{{pct}} du travail",
+    "price": "{{amount}} chacun",
+    "aiBadge": "Le brouillon de l’assistant",
+    "templateNote": "L’assistant a trouvé une idée similaire",
+    "next": "Qui pourrait rejoindre ?",
+    "again": "Une autre idée"
+  },
+  "ideas": {
+    "mural": {
+      "title": "Une fresque pour le quartier",
+      "line": "Un mur gris qui devient l’histoire de tous",
+      "m1": "Esquisser et concevoir le mur",
+      "m2": "Peindre le mur",
+      "m3": "Mobiliser les voisins et obtenir les autorisations",
+      "m4": "Filmer et photographier",
+      "r1": "Échafaudage et matériel",
+      "r2": "Peinture",
+      "p1": "Visites d’art du quartier"
+    },
+    "book": {
+      "title": "Un livre illustré pour enfants",
+      "line": "Une histoire qui attend ses petits lecteurs",
+      "m1": "Écrire l’histoire",
+      "m2": "Les illustrations",
+      "m3": "Mise en page et préparation à l’impression",
+      "m4": "Lancement et marketing",
+      "r1": "Le premier tirage",
+      "r2": "Un lieu pour le lancement",
+      "p1": "Le livre, en librairie et en ligne"
+    },
+    "repair": {
+      "title": "Un café de réparation",
+      "line": "Réparer ensemble au lieu de jeter",
+      "m1": "Réparations de bois et de meubles",
+      "m2": "Réparations électroniques",
+      "m3": "Un coin café et pâtisseries",
+      "m4": "Construire la communauté",
+      "r1": "Outils",
+      "r2": "Un local dans le quartier",
+      "p1": "Un abonnement mensuel de réparation"
+    },
+    "fashion": {
+      "title": "Une ligne de mode upcyclée",
+      "line": "Vieux vêtements, nouvelles vies",
+      "m1": "Concevoir la collection",
+      "m2": "Couture",
+      "m3": "Le shooting photo de la collection",
+      "m4": "Boutique en ligne et marketing",
+      "r1": "Machines à coudre",
+      "r2": "Tissus collectés",
+      "p1": "La première collection"
+    },
+    "festival": {
+      "title": "Un festival dans la cour",
+      "line": "Une soirée de musique, de cuisine et de voisins",
+      "m1": "Programmation et musique",
+      "m2": "Production et logistique",
+      "m3": "Stands de nourriture",
+      "m4": "Design et promotion",
+      "r1": "Une sono",
+      "r2": "La cour",
+      "p1": "Billets du festival"
+    },
+    "ceramics": {
+      "title": "Un atelier de céramique partagé",
+      "line": "Là où les mains rencontrent l’argile",
+      "m1": "Animer les ateliers",
+      "m2": "Installer l’atelier",
+      "m3": "Photos et réseaux sociaux",
+      "m4": "Animer la communauté",
+      "r1": "Un four",
+      "r2": "Argile et émaux",
+      "p1": "Ateliers du week-end"
+    }
+  },
+  "people": {
+    "noa": {
+      "name": "Noa",
+      "tag": "Céramiste et enseignante"
+    },
+    "amir": {
+      "name": "Amir",
+      "tag": "Photographe et vidéaste"
+    },
+    "lior": {
+      "name": "Lior",
+      "tag": "Animateur de communauté"
+    },
+    "dana": {
+      "name": "Dana",
+      "tag": "Illustratrice et peintre"
+    },
+    "yossi": {
+      "name": "Yossi",
+      "tag": "Un menuisier qui répare tout"
+    },
+    "rana": {
+      "name": "Rana",
+      "tag": "Cheffe et productrice"
+    },
+    "tom": {
+      "name": "Tom",
+      "tag": "Musicien"
+    },
+    "shira": {
+      "name": "Shira",
+      "tag": "Autrice et marketeuse"
+    },
+    "michal": {
+      "name": "Michal",
+      "tag": "Créatrice de mode"
+    }
+  },
+  "skills": {
+    "design": "Design",
+    "illustration": "Illustration",
+    "painting": "Peinture",
+    "photo": "Photographie",
+    "video": "Vidéo",
+    "music": "Musique",
+    "writing": "Écriture",
+    "community": "Communauté",
+    "events": "Événements",
+    "ceramics": "Céramique",
+    "carpentry": "Menuiserie",
+    "sewing": "Couture",
+    "cooking": "Cuisine",
+    "marketing": "Marketing",
+    "tech": "Technique",
+    "fixing": "Réparations",
+    "teaching": "Enseignement"
+  },
+  "connection": {
+    "title": "Trouvez des associés qui vous complètent",
+    "sub": "Personne n’est embauché. Chacun apporte quelque chose, et chacun est associé.",
+    "howTo": "Cliquez sur une personne ou une partie · les fils montrent ce qui correspond",
+    "pickPart": "Cliquez sur une partie allumée pour relier · cliquez sur le fond pour annuler",
+    "pickPerson": "Cliquez sur une des personnes allumées pour relier · cliquez sur le fond pour annuler",
+    "fits": "Ce qui convient à {{name}}",
+    "because": "Grâce à : {{skills}}",
+    "nothingFits": "Aucune partie ne correspond encore à ces compétences",
+    "whoCan": "{{count}} personnes pourraient la prendre",
+    "invite": "{{name}} · cliquez pour voir ce qui convient",
+    "uninvite": "{{name}} est dans la rikma · cliquez pour voir ce qui convient",
+    "me": {
+      "name": "Vous",
+      "tag": "Qu’apportez-vous ?",
+      "pick": "Qu’apportez-vous à la rikma ?",
+      "pickSub": "Choisissez-en jusqu’à 3",
+      "done": "C’est ce que j’apporte",
+      "empty": "Rien de choisi pour l’instant",
+      "edit": "Changer"
+    },
+    "circle": "Dans la rikma : {{count}} associés et vous",
+    "circleEmpty": "Vous n’avez encore invité personne",
+    "hint": "2 à 4 associés, c’est un bon début",
+    "taken": "{{count}} parties sur {{total}} ont déjà un associé",
+    "full": "La rikma est complète pour cette étape",
+    "next": "Construire le partenariat"
+  },
+  "partnership": {
+    "title": "Assemblez le partenariat",
+    "sub": "Qui prend quoi. La part de chacun est ce qu’il apporte.",
+    "assist": "✦ Laisser l’assistant suggérer",
+    "assistNote": "L’assistant a associé les parties aux compétences. Vous pouvez tout changer.",
+    "whoTakes": "Qui la prend ?",
+    "open": "Ouverte",
+    "give": "{{task}} avec {{name}}",
+    "fits": "Correspond à ses compétences",
+    "hoursRate": "{{count}} h × {{rate}}",
+    "worth": "Vaut {{amount}}",
+    "pieTitle": "La propriété, selon la contribution",
+    "pieEmpty": "Donnez une partie à un associé et la propriété commence à se remplir",
+    "pieAria": "Comment la propriété est partagée entre les associés",
+    "openValue": "Encore ouvert à de nouveaux associés : {{amount}}",
+    "send": "L’envoyer aux associés",
+    "needOne": "Donnez au moins une partie à quelqu’un",
+    "consentTitle": "Chacun voit tout. Chacun signe la même version.",
+    "consentSub": "Il n’y a pas de bouton « non » ici : approuver, en parler, ou proposer autre chose.",
+    "noParts": "Aucune partie à cette étape",
+    "status": {
+      "waiting": "Proposition envoyée…",
+      "signed": "✓ Signé",
+      "chat": "💬 En discussion",
+      "counter": "↔ Contre-proposition",
+      "silent": "Silencieux · vaut oui",
+      "resent": "Nouvelle version envoyée ⏳"
+    },
+    "chatLine": "Est-ce que je peux faire l’essentiel le soir ?",
+    "chatDone": "Réglé en discussion, et signé",
+    "counterLine": "{{hours}} heures pour {{task}}, au lieu de {{was}}",
+    "counterTip": "✦ L’assistant : cela fait passer la part de {{name}} de {{from}} à {{to}}. Acceptez, ou coupez la poire en deux.",
+    "accept": "Accepter",
+    "meet": "Proposer {{hours}} heures",
+    "silenceTitle": "La nouvelle version est chez chaque associé",
+    "silenceRule": "Le silence vaut consentement, au rythme de la rikma",
+    "signed": "Signé ! Voici votre partenariat.",
+    "next": "Voir ce que vous créez"
+  },
+  "creation": {
+    "later": "Six mois plus tard…",
+    "hours": "{{count}} heures de travail approuvées",
+    "allDone": "Toutes les missions accomplies et approuvées",
+    "sale": "La première vente : {{product}}",
+    "saleIn": "{{amount}} sont entrés dans la rikma",
+    "splitTitle": "Chacun reçoit ce qu’il a apporté",
+    "splitSub": "L’argent est chez vous, et chacun reçoit la part que tous ont signée. Transparent, sans patron.",
+    "kept": "Votre part : {{amount}}",
+    "gets": "{{amount}}",
+    "skip": "Passer",
+    "next": "Et maintenant ?",
+    "finale": "Votre prochaine idée peut devenir réalité.",
+    "scan": "Scannez : la rikma que vous avez construite vous attend sur 1💗1",
+    "scanGeneric": "Scannez pour continuer sur 1💗1",
+    "keeps": "Conservée 30 jours. Sans engagement.",
+    "preparing": "Conservation de votre rikma…",
+    "qrLabel": "QR code de la rikma que vous avez construite",
+    "noPhone": "Pas de téléphone sous la main ? Laissez votre e-mail et nous vous enverrons l’idée",
+    "name": "Nom (facultatif)",
+    "email": "E-mail",
+    "consent": "Envoyez-moi l’idée, et vous pouvez me recontacter à ce sujet",
+    "send": "Me l’envoyer",
+    "sent": "Enregistré. Nous vous recontacterons bientôt 💗",
+    "error": "Nous n’avons pas pu l’enregistrer. Réessayez, ou scannez le code.",
+    "restart": "Recommencer",
+    "sentMailed": "Envoyé ! L’idée et son lien vous attendent dans votre boîte de réception 💗"
+  },
+  "handoff": {
+    "title": "Voici la rikma que vous avez construite au salon",
+    "sub": "Elle est conservée pour vous pendant 30 jours. Que souhaitez-vous faire ?",
+    "start": "Je veux commencer",
+    "startSub": "Une courte inscription, et la rikma vous attend déjà à l’intérieur",
+    "keep": "La garder, recontactez-moi",
+    "keepSub": "Laissez vos coordonnées et l’équipe 1💗1 vous recontactera",
+    "name": "Nom",
+    "email": "E-mail",
+    "phone": "Téléphone (facultatif)",
+    "consent": "Vous pouvez me recontacter au sujet de cette rikma",
+    "send": "Envoyer",
+    "sent": "Bien reçu ! Nous vous recontacterons bientôt 💗",
+    "error": "Un problème est survenu. Veuillez réessayer.",
+    "expired": "Le lien du salon n’est plus actif, mais vous pouvez commencer d’ici.",
+    "sentMailed": "Bien reçu ! Nous vous avons aussi envoyé le lien par e-mail 💗"
+  }
+}

@@ -1,0 +1,32 @@
+{
+    "title": "Total des adhésions",
+    "tooltip": {
+        "Name": "Nom",
+        "iso3": "ISO3",
+        "Agrees": "Adhésions"
+    },
+    "legend": {
+        "title": "Légende",
+        "high": "Élevé (100+)",
+        "medium": "Moyen (10-99)",
+        "low": "Faible (1-9)",
+        "none": "Aucune pour l’instant"
+    },
+    "scroll": "Faites défiler",
+    "cta": {
+        "header": "Envie de rejoindre la carte ?",
+        "sub": "Rejoignez les milliers de personnes qui choisissent de vivre par consentement mutuel",
+        "btn1": "Signer l’accord",
+        "btn2": "Commencer à créer des réseaux",
+        "siteTitle": "Visiter le site de l’accord",
+        "siteSub": "Le texte complet de l’accord, son histoire et qui l’a rejoint",
+        "footer": "Déjà signé ? Bravo ! Faites maintenant de la vision une réalité"
+    },
+    "stats": {
+        "title": "Statistiques en direct",
+        "total": "Total des adhésions",
+        "top": "Pays en tête",
+        "countries": "Pays actifs"
+    },
+    "loading": "Un instant, s’il vous plaît"
+}

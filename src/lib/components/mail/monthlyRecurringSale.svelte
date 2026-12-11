@@ -101,6 +101,16 @@
       link: 'https://www.1lev1.com/deals/sales-center',
       footer: '1💗1 - Вместе проще!'
     },
+    fr: {
+      title: 'Vente récurrente - rapport mensuel 🔁',
+      greeting: `Bonjour ${username},`,
+      intro: `Il est temps d’indiquer combien est entré ce mois-ci (${monthLabel}) grâce à « ${productName} »${projectName ? ` dans « ${projectName} »` : ''}.`,
+      amountLabel: 'Montant attendu',
+      ask: 'Rendez-vous dans le centre des ventes et confirmez ou mettez à jour ce qui est réellement entré ce mois-ci - 0 est un rapport valable (un virement permanent annulé peut être clôturé au même endroit).',
+      cta: 'Faire le rapport dans le centre des ventes',
+      link: 'https://www.1lev1.com/deals/sales-center',
+      footer: '1💗1 - Ensemble, on peut'
+    },
     zh: {
       title: '定期销售 - 月度申报 🔁',
       greeting: `${username}，您好：`,
@@ -153,6 +163,16 @@
       cta: 'Обновить на странице сделок',
       link: 'https://www.1lev1.com/deals',
       footer: '1💗1 - Вместе проще!'
+    },
+    fr: {
+      title: 'Virement permanent - mise à jour mensuelle 💳',
+      greeting: `Bonjour ${username},`,
+      intro: `La fenêtre de rapport mensuel (${monthLabel}) est ouverte pour « ${productName} »${projectName ? ` de « ${projectName} »` : ''}.`,
+      amountLabel: 'Montant attendu',
+      ask: 'Rendez-vous sur votre page des accords et indiquez combien vous avez viré ce mois-ci, pour que le vendeur puisse confirmer la réception. 0 est aussi une mise à jour valable.',
+      cta: 'Mettre à jour sur la page des accords',
+      link: 'https://www.1lev1.com/deals',
+      footer: '1💗1 - Ensemble, on peut'
     },
     zh: {
       title: '长期付款 - 月度更新 💳',

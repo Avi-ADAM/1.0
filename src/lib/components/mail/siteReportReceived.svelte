@@ -48,11 +48,11 @@
 		lang = 'he'
 	} = $props();
 
-	const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+	const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 	const src1 =
 		'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
 
-	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias', zh: '谢谢' };
+	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias', fr: 'Merci', zh: '谢谢' };
 
 	/** What they sent, named in a way the body sentence can absorb. */
 	const KINDS = {
@@ -62,6 +62,7 @@
 			ar: 'العطل الذي أبلغت عنه',
 			ru: 'об ошибке, о которой вы сообщили',
 			es: 'el error que reportaste',
+			fr: 'le bug que vous avez signalé',
 			zh: '您报告的错误'
 		},
 		feature: {
@@ -70,6 +71,7 @@
 			ar: 'الفكرة التي أرسلتها',
 			ru: 'об идее, которую вы прислали',
 			es: 'la idea que enviaste',
+			fr: 'l’idée que vous avez envoyée',
 			zh: '您发来的想法'
 		},
 		partnership: {
@@ -78,6 +80,7 @@
 			ar: 'استفسار الشراكة الخاص بك',
 			ru: 'о вашем предложении о партнёрстве',
 			es: 'tu consulta de colaboración',
+			fr: 'votre demande de partenariat',
 			zh: '您的合作咨询'
 		},
 		contact: {
@@ -86,6 +89,7 @@
 			ar: 'الرسالة التي أرسلتها',
 			ru: 'о вашем сообщении',
 			es: 'el mensaje que enviaste',
+			fr: 'le message que vous avez envoyé',
 			zh: '您发来的消息'
 		}
 	};
@@ -103,6 +107,8 @@
 			`Мы получили ваше сообщение ${k}. Здесь оно не пропадает в почтовом ящике: оно открыто как задача в рикме, которая развивает этот сайт, и участник берёт её на себя. Когда кто-то её принимает и когда она закрывается, статус вашего обращения меняется вслед.`,
 		es: (/** @type {string} */ k) =>
 			`Hemos recibido ${k}. Aquí no desaparece en una bandeja de entrada: se abrió como una tarea en la rikma que construye este sitio, y un miembro la toma. Cuando alguien la asume, y cuando se cierra, el estado de tu reporte lo sigue.`,
+		fr: (/** @type {string} */ k) =>
+			`Nous avons reçu ${k}. Ici, cela ne disparaît pas dans une boîte de réception : une tâche a été ouverte dans la rikma qui construit ce site, et un membre la prend en charge. Quand quelqu’un s’en saisit, puis quand elle est close, le statut de votre signalement suit.`,
 		zh: (/** @type {string} */ k) =>
 			`我们已收到${k}。在这里，它不会消失在收件箱里：它已作为一项待办事项在建设本网站的里克玛中开启，由那里的一位成员接手。有人接手时、事项关闭时，您反馈的状态都会随之更新。`
 	};
@@ -113,6 +119,7 @@
 		ar: 'إذا سجّلت، يمكنك متابعة ما يجري هنا، بل والمشاركة في العمل نفسه.',
 		ru: 'Если вы зарегистрируетесь, то сможете следить за происходящим — и даже участвовать в самой работе.',
 		es: 'Si te registras, podrás seguir lo que ocurre aquí — e incluso participar en el trabajo.',
+		fr: 'Si vous vous inscrivez, vous pourrez suivre ce qui se passe ici — et même prendre part au travail lui-même.',
 		zh: '注册之后，您可以关注这里的进展——甚至亲自参与这项工作。'
 	};
 
@@ -122,6 +129,7 @@
 		ar: 'التسجيل',
 		ru: 'Зарегистрироваться',
 		es: 'Registrarse',
+		fr: 'S’inscrire',
 		zh: '注册'
 	};
 	const CTA_USER = {
@@ -130,6 +138,7 @@
 		ar: 'إلى الموقع',
 		ru: 'На сайт',
 		es: 'Ir al sitio',
+		fr: 'Aller sur le site',
 		zh: '前往网站'
 	};
 
@@ -139,6 +148,7 @@
 		ar: 'ما كتبته:',
 		ru: 'Что вы написали:',
 		es: 'Lo que escribiste:',
+		fr: 'Ce que vous avez écrit :',
 		zh: '您写的内容：'
 	};
 
@@ -148,6 +158,7 @@
 		ar: '1💗1 — معاً نستطيع',
 		ru: '1💗1 — вместе мы можем',
 		es: '1💗1 — juntos podemos',
+		fr: '1💗1 — ensemble, on peut',
 		zh: '1💗1 — 一起，我们做得到'
 	};
 

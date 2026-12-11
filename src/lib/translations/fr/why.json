@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "title": "Pourquoi 1💗1 · Des demandes, des exigences, et un consentement qui reste actuel",
+    "description": "Presque toute relation de travail repose sur un consentement donné une fois, il y a longtemps. Voici ce qui change quand on le remplace par un consentement revérifié à chaque étape — et pourquoi cela fonctionne aussi commercialement."
+  },
+  "hero": {
+    "eyebrow": "◈ Pourquoi nous construisons cela ◈",
+    "title": "Exactement les mêmes mots. Parfois une demande, parfois une exigence.",
+    "lede": "Les gens sont plutôt bons. Les arrangements dans lesquels nous vivons ne le sont pas toujours. Cette page parle d’un de ces arrangements, si ordinaire que presque personne ne l’examine — et de ce qui change au moment où quelqu’un le fait.",
+    "note": "Et si vous dirigez une entreprise qui fonctionne et que vous êtes juste venu chercher un outil de gestion, passez cette page en toute bonne conscience. La plateforme fonctionne parfaitement sans elle, et c’est entièrement votre choix."
+  },
+  "ask": {
+    "kicker": "◈ Deux phrases qui sonnent pareil",
+    "title": "« Tu pourrais rester jusqu’à neuf heures ce soir ? »",
+    "p1": "Un ami le demande. Un manager le demande. Mêmes mots, même ton, même sourire. Et pourtant ce sont deux choses complètement différentes — et chacun de nous sait les distinguer sans jamais avoir appris comment.",
+    "p2": "La différence n’est pas dans la phrase. Elle est dans ce qui se passe quand la réponse est non.",
+    "quote": "Les demandes sont reçues comme des exigences lorsque l’interlocuteur croit qu’il sera blâmé ou puni s’il ne s’y plie pas.",
+    "cite": "Marshall B. Rosenberg, Les mots sont des fenêtres (ou bien ce sont des murs)",
+    "p3": "Dites non à un ami et la conversation continue. Dites non là où existe une autorité et quelque chose est noté. Pas forcément un reproche — parfois une demi-phrase, parfois seulement la certitude que cela ressortira à l’entretien de décembre. Et dès que cette certitude existe, ce qui a été dit n’a jamais été une demande. C’était une exigence, formulée aimablement.",
+    "p4": "Voici la phrase la moins populaire de cette page : la plupart des managers ne veulent contraindre personne. L’immense majorité sont des gens honnêtes qui font un travail difficile sous une vraie pression. La contrainte ne vit pas dans la personne — elle vit dans la structure, et elle opère même quand les deux parties sont de bonne volonté."
+  },
+  "once": {
+    "kicker": "◈ La signature d’hier",
+    "title": "Vous avez consenti une fois. Depuis, ce consentement travaille en votre nom.",
+    "p1": "L’emploi commence presque toujours par un consentement authentique. Quelqu’un a lu, réfléchi, voulu, et signé. Ce qui se passe ensuite est la partie intéressante : à partir de ce jour, ce consentement — donné par une autre personne, dans d’autres circonstances, il y a deux ans — est ce qui l’engage aujourd’hui.",
+    "p2": "Et partir n’est pas simple. Il y a un contrat, un préavis, un loyer à payer le premier du mois, et des enfants à aller chercher. Alors le consentement tient, et la plupart du temps il est encore exact. Il a simplement cessé d’être vérifié.",
+    "quote": "Je ne peux pas transférer volontairement mes propres actions de la même manière. Ce n’est pas une question de « ne devrait pas » ; c’est qu’on ne peut pas le faire.",
+    "cite": "David Ellerman, économiste, ancien conseiller principal à la Banque mondiale",
+    "p3": "L’argument d’Ellerman est simple : on peut transférer la propriété d’un objet à quelqu’un d’autre, mais on ne peut pas transférer sa propre responsabilité et ses propres décisions. Même quand les deux parties conviennent de se comporter comme si elles avaient été transférées, celui qui accomplit une action est toujours aussi celui qui choisit de l’accomplir. Et cela, ajoute-t-il, ne change pas avec la durée du contrat — ni pour un engagement d’un jour, ni pour un engagement de vingt ans.",
+    "quote2": "Beaucoup d’entre nous sont gouvernés bien davantage — et de façon bien plus intrusive — par le gouvernement privé du lieu de travail.",
+    "cite2": "Elizabeth Anderson, Private Government, Princeton University Press, 2017",
+    "p4": "Anderson, philosophe à l’université du Michigan, ouvre le livre sur un seul chiffre : un travailleur américain sur quatre décrit son lieu de travail comme une « dictature ». Elle ne traite personne de méchant. Elle demande seulement pourquoi cette forme de gouvernement — celle sous laquelle la plupart d’entre nous vivent réellement huit heures par jour — est celle dont on ne parle jamais."
+  },
+  "price": {
+    "kicker": "◈ Ce que cela coûte",
+    "title": "Vous n’êtes pas obligé de nous croire sur parole. Il y a des chiffres.",
+    "p1": "Si l’arrangement fonctionnait bien, on s’attendrait à ce que cela se voie dans les données. Voici ce qui se voit :",
+    "stat1v": "20 %",
+    "stat1l": "des salariés dans le monde sont engagés au travail (2025) — le niveau le plus bas depuis 2020",
+    "stat2v": "22 %",
+    "stat2l": "d’engagement chez les managers — neuf points de moins en trois ans",
+    "stat3v": "10 000 milliards $",
+    "stat3l": "coût annuel estimé pour l’économie mondiale en productivité perdue",
+    "source": "Gallup, State of the Global Workplace 2026",
+    "p2": "Ces chiffres ne disent pas que les gens sont paresseux. Ils disent qu’un arrangement où l’un décide et l’autre exécute tire des êtres humains bien moins que ce qu’ils ont réellement en eux. Ce n’est plus un argument moral. C’est de l’arithmétique."
+  },
+  "other": {
+    "kicker": "◈ L’autre côté",
+    "title": "Le contraire de l’autorité n’est pas le chaos. Le contraire de l’autorité, c’est la négociation.",
+    "p1": "La première question est toujours : si personne ne peut rien exiger, comment quoi que ce soit se fait-il ? La réponse est que chaque demande devient une proposition — et qu’une proposition a trois réponses possibles, dont aucune n’est un non qui ferme la porte.",
+    "a1t": "Approuver",
+    "a1d": "Accepter la proposition telle quelle, et avancer.",
+    "a2t": "En parler",
+    "a2d": "Pas encore assez clair. Continuer à clarifier avant de décider.",
+    "a3t": "Contre-proposer",
+    "a3d": "Une version plus précise de la même proposition, renvoyée à l’autre partie. « Je n’ai rien reçu » se dit ici comme une contre-proposition de zéro, pas comme un veto.",
+    "silence": "Et chaque proposition porte un délai. Si personne ne répond avant son expiration, la dernière version sur la table est approuvée. Une contre-proposition relance le délai. Ainsi, le silence ne bloque jamais rien — et personne ne se fait écraser non plus.",
+    "p2": "Ce n’est pas une invention de notre part. En sociocratie, un système de gouvernance organisationnelle vieux de plusieurs décennies, la même distinction est au cœur de tout : vous pouvez objecter, mais une objection doit porter une raison et n’est pas un veto. La barre n’est pas « tout le monde adore » mais « assez bien pour l’instant, et assez sûr pour essayer »."
+  },
+  "works": {
+    "kicker": "◈ Et en plus, ça marche",
+    "title": "Le plus grand transformateur de tomates au monde fonctionne sans un seul manager",
+    "p1": "Morning Star : environ six cents collègues permanents plus quelque quatre mille saisonniers, près d’un milliard de dollars de chiffre d’affaires annuel, et le leader mondial de la transformation de tomates. Pas de chefs, pas de titres, pas de promotions.",
+    "quote": "Toutes les interactions doivent être volontaires. Aucun collègue ne peut forcer un autre collègue à faire quelque chose qu’il ne veut pas faire.",
+    "cite": "Extrait des principes d’autogestion de Morning Star",
+    "p2": "Au lieu d’une fiche de poste écrite d’en haut, chaque personne y rédige une lettre d’entente personnelle — et la négocie avec la dizaine de collègues que son travail touche. Les personnes qui dépendent de vous sont celles qui conviennent avec vous de vos engagements. La Harvard Business Review y a consacré un article entier, intitulé « First, Let’s Fire All the Managers ».",
+    "p3": "Ce n’est pas non plus un cas isolé. Virginie Pérotin, économiste à l’université de Leeds, a passé en revue des dizaines d’études sur les entreprises détenues par leurs salariés dans le monde :",
+    "quote2": "Les coopératives survivent 29 % plus longtemps que les autres entreprises.",
+    "cite2": "Virginie Pérotin, entretien avec Shareable, 2019",
+    "p4": "Sur la productivité, elle résume en une phrase : « En général, les entreprises produiraient davantage si elles se comportaient comme des coopératives. » Une entreprise que les gens choisissent à nouveau chaque matin n’est pas une concession commerciale. Sur la plupart des mesures, c’est simplement une meilleure entreprise."
+  },
+  "how": {
+    "kicker": "◈ De l’idée à la mécanique",
+    "title": "Où cela vit réellement, sur de vrais écrans",
+    "sub": "Chaque ligne ici est un écran qui existe dans le système, pas une intention pour l’avenir.",
+    "r1t": "Chaque proposition prend l’une de trois voies",
+    "r1d": "Prix, tâche, budget, ajout d’un associé, partage des bénéfices — tout cela, ce sont des décisions, et toutes se concluent par une approbation, une conversation ou une contre-proposition.",
+    "r2t": "Chaque rikma règle son propre délai",
+    "r2d": "Vous décidez du temps qu’il y a pour répondre. Le silence se transforme en consentement au rythme que vous avez choisi, pas à un rythme imposé.",
+    "r3t": "Les pourcentages suivent ce que vous avez donné",
+    "r3d": "Heures, argent, équipement et savoir sont enregistrés d’un commun accord au fur et à mesure, et votre part des bénéfices se met à jour d’elle-même. Aucun chiffre n’est fixé une fois pour toutes.",
+    "r4t": "Défaire aussi demande le consentement",
+    "r4d": "Retirer une mission, une ressource ou un produit d’une rikma est un processus de consentement exactement comme sa création. Vous pouvez proposer une autre version, et personne ne peut effacer ce que quelqu’un a déjà donné.",
+    "r5t": "Vous ne pouvez pas déclarer au nom de quelqu’un d’autre",
+    "r5d": "Déclarer que l’argent est détenu par une autre personne est une affirmation sur ses finances, cela requiert donc son consentement. Tant qu’elle ne l’a pas confirmé, ce n’est pas compté.",
+    "r6t": "Vous pouvez partir",
+    "r6d": "Il n’y a ici aucun contrat qui vous engage pour l’avenir. Ce que vous avez accumulé reste à vous, et la participation elle-même est en réexamen constant.",
+    "ctaConsensus": "Voir le moteur de consentement en marche",
+    "ctaGuide": "Lire le guide complet du système"
+  },
+  "not": {
+    "kicker": "◈ Explicitement",
+    "title": "Ce que cette page ne dit pas",
+    "n1t": "Ce n’est pas contre les employeurs",
+    "n1d": "Si vous employez des gens aujourd’hui, vous n’êtes pas le méchant de l’histoire. Vous portez très probablement un risque qu’aucun de vos salariés ne porte, et avez payé les salaires à temps des mois où cela faisait mal. L’argument porte sur l’arrangement, pas sur vous.",
+    "n2t": "Cela ne vous demande de rien démanteler",
+    "n2d": "Personne n’a à convertir son entreprise du jour au lendemain. Commencez par un projet annexe avec deux ou trois associés, et voyez ce qui se passe.",
+    "n3t": "Ce n’est ni un mouvement ni une croyance",
+    "n3d": "Il n’y a rien à croire ici et rien à rejoindre. Il y a une façon de travailler, et son seul test est de savoir si elle fonctionne pour vous.",
+    "n4t": "Ce n’est pas « tout le monde décide de tout »",
+    "n4d": "Celui qui est responsable de quelque chose en décide. La négociation n’est nécessaire que lorsque la décision d’une personne touche la vie d’une autre.",
+    "n5t": "Et cela ne veut pas dire qu’il n’y a pas de « non »",
+    "n5d": "Vous pouvez refuser n’importe quoi. Il n’y a simplement pas de « non » qui met fin à la conversation — il y a « non, et voici la version qui me conviendrait »."
+  },
+  "biz": {
+    "title": "Et si vous êtes seulement venu pour l’entreprise",
+    "p1": "C’est tout à fait bien. Vous pouvez utiliser 1💗1 comme un système de gestion ordinaire — tâches, tableaux, heures, ventes, partages des bénéfices — sans jamais lire un mot de ceci.",
+    "p2": "Ceci est écrit parce que certaines personnes posent la question, et méritent de trouver une réponse. Tous les autres sont libres de l’ignorer."
+  },
+  "close": {
+    "title": "Là où un monde change réellement",
+    "p1": "Pas par des lois ni par des déclarations. Par deux personnes qui règlent quelque chose entre elles sans qu’aucune des deux y soit obligée.",
+    "p2": "C’est tout ce que fait ce site : il prend ce moment, le réduit à une mécanique — proposition, réponse, délai, les deux signatures — et le répète un très grand nombre de fois.",
+    "p3": "C’est l’accord mondial, à une autre échelle : des centaines de milliers de personnes qui ont déjà dit vouloir vivre sans contrainte et sans violence. Entre le dire et le vivre, il y a une distance, et elle se réduit à petits pas — une tâche réglée par consentement, un prix fixé par négociation, un partenariat que vous pouvez quitter à tout moment. Chacun de ces pas retire un peu de contrainte du monde, et pas après pas, c’est de cela qu’est réellement fait un monde libéré de la contrainte et de la violence, en commençant là où il commence vraiment.",
+    "ctaPrimary": "Lancer une rikma",
+    "ctaSecondary": "Voir le moteur de consentement",
+    "ctaAgreement": "L’accord mondial"
+  },
+  "sources": {
+    "title": "Sources",
+    "s1": "Elizabeth Anderson, Private Government: How Employers Rule Our Lives (and Why We Don't Talk about It), Princeton University Press, 2017",
+    "s2": "David Ellerman, Inalienable Rights: A Litmus Test, Law and Philosophy, 2010 · ellerman.org",
+    "s3": "Marshall B. Rosenberg, Nonviolent Communication: A Language of Life, PuddleDancer Press",
+    "s4": "Gallup, State of the Global Workplace 2026",
+    "s5": "Virginie Pérotin, What Do We Really Know About Worker Co-operatives?, Co-operatives UK, 2016 · Shareable, 2019",
+    "s6": "Gary Hamel, First, Let's Fire All the Managers, Harvard Business Review, décembre 2011 · Corporate Rebels sur Morning Star",
+    "s7": "Sociocracy For All, Consent Decision Making"
+  }
+}

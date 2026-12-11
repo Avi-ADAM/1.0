@@ -58,7 +58,7 @@ const PER_HOUR = 8;
 const PER_DAY = 25;
 const limiter = new RateLimiter();
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'zh';
+type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
 type SourceHint = 'url' | 'text' | 'docs';
 type ExtractedBusiness = {
   name: string;
@@ -77,6 +77,7 @@ const LANG_NAMES: Record<Lang, string> = {
   ar: 'Arabic (العربية)',
   ru: 'Russian (русский)',
   es: 'Spanish (español)',
+  fr: 'French (français)',
   zh: 'Simplified Chinese (简体中文)'
 };
 
@@ -227,7 +228,7 @@ ${text.slice(0, PROMPT_CHARS)}
   }
 }
 
-const VALID_LANGS = new Set<Lang>(['he', 'en', 'ar', 'ru', 'es', 'zh']);
+const VALID_LANGS = new Set<Lang>(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
 function pickLang(raw: unknown, cookieLang: string | undefined): Lang {
   const candidate = String(raw ?? cookieLang ?? 'he').toLowerCase() as Lang;
   return VALID_LANGS.has(candidate) ? candidate : 'he';

@@ -167,7 +167,7 @@ describe('card helpers', () => {
   it('ogLang falls back to Hebrew', () => {
     expect(ogLang('en')).toBe('en');
     expect(ogLang('EN-us')).toBe('en');
-    expect(ogLang('fr')).toBe('he');
+    expect(ogLang('de')).toBe('he');
     expect(ogLang(null)).toBe('he');
   });
 });

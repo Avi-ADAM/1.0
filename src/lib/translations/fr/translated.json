@@ -1,0 +1,24 @@
+{
+    "from": "Traduit (original en {{lang}})",
+    "machineNotice": "Traduction automatique",
+    "showOriginal": "Afficher l’original",
+    "showTranslation": "Afficher la traduction",
+    "pending": "Traduction…",
+    "lang": {
+        "he": "hébreu",
+        "en": "anglais",
+        "ar": "arabe",
+        "ru": "russe",
+        "es": "espagnol",
+        "fr": "français",
+        "zh": "chinois"
+    },
+    "pref": {
+        "title": "Traduire ce que les membres écrivent",
+        "desc": "Les textes écrits par d’autres membres — noms de rikmas, descriptions de missions, biographies — s’affichent dans votre langue quand une traduction existe. L’original est toujours à portée de main.",
+        "off": "Désactivé — toujours afficher l’original",
+        "onDemand": "À la demande — afficher une traduction quand elle existe déjà",
+        "always": "Toujours — demander aussi les traductions qui n’existent pas encore",
+        "saved": "Enregistré sur votre compte et repris sur vos autres appareils"
+    }
+}

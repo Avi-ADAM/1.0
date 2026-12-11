@@ -30,7 +30,7 @@ export type OrderMailKind = 'received' | 'paid' | 'shipped' | 'tracking' | 'canc
 /** The mails that close an order: no delivery section, nothing left to arrange. */
 export const CLOSING_KINDS: readonly OrderMailKind[] = ['cancelled', 'cancelledUnpaid', 'expired'];
 
-export const MAIL_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'zh'] as const;
+export const MAIL_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
 export type MailLocale = (typeof MAIL_LOCALES)[number];
 
 /**
@@ -394,6 +394,57 @@ const COPY: Record<MailLocale, Copy> = {
     canReply: 'Puedes responder a este correo.',
     automatic: 'Este es un correo automático.',
     sentVia: 'Enviado a través de 1lev1'
+  },
+  fr: {
+    rtl: false,
+    hello: (n) => (n ? `Bonjour ${n},` : 'Bonjour,'),
+    subject: {
+      received: '{shop} — nous avons reçu votre commande {number}',
+      paid: '{shop} — paiement reçu pour la commande {number}',
+      shipped: '{shop} — votre commande {number} est en route',
+      tracking: '{shop} — numéro de suivi de la commande {number}',
+      cancelled: '{shop} — la commande {number} a été annulée',
+      cancelledUnpaid: '{shop} — la commande {number} a été annulée',
+      expired: '{shop} — la commande {number} a expiré'
+    },
+    intro: {
+      received: 'Nous avons reçu votre commande. Vous n’avez pas encore été débité — nous vous contacterons bientôt pour organiser le paiement.',
+      paid: 'Merci ! Votre paiement a été reçu et votre commande est en cours de traitement.',
+      shipped: 'Votre commande a été expédiée et est en route vers vous.',
+      tracking: 'Nous avons ajouté un numéro de suivi à votre envoi.',
+      cancelled: 'Votre commande a été annulée. Si vous avez déjà payé, nous reviendrons vers vous au sujet du remboursement.',
+      cancelledUnpaid: 'Votre commande a été annulée. Vous n’avez pas été débité.',
+      expired: 'Votre commande a expiré car le paiement n’a pas été organisé à temps. Vous n’avez pas été débité, et vous pouvez commander de nouveau à tout moment.'
+    },
+    delay: 'Certains articles sont en rupture de stock pour le moment. Nous vous contacterons pour vous dire quand ils arriveront.',
+    orderNumber: 'Numéro de commande',
+    items: 'Ce que vous avez commandé',
+    total: 'Total',
+    delivery: 'Livraison',
+    pickup: 'Retrait',
+    pickupAt: 'Retrait chez {name}',
+    pickupWhen: 'Heure de retrait',
+    byAppointment: 'Sur rendez-vous',
+    shipTo: 'Livrer à',
+    fee: 'Frais de livraison',
+    free: 'Gratuit',
+    eta: 'Livraison estimée',
+    days: (n) => (n === 1 ? '1 jour' : `${n} jours`),
+    daysUnit: 'jours',
+    digital: 'Produit numérique — rien n’est expédié.',
+    arrange: 'Nous organiserons la remise avec vous.',
+    arrangeWhatsapp: 'Organiser sur WhatsApp',
+    arrangeWhatsappText: 'Bonjour, au sujet de la commande {number}',
+    tracking: 'Suivi de l’envoi',
+    carrier: 'Transporteur',
+    trackingNumber: 'Numéro de suivi',
+    trackingLink: 'Suivre votre envoi',
+    contact: 'Des questions ? Contactez-nous ici :',
+    website: 'Site web',
+    whatsapp: 'WhatsApp',
+    canReply: 'Vous pouvez répondre à cet e-mail.',
+    automatic: 'Ceci est un e-mail automatique.',
+    sentVia: 'Envoyé via 1lev1'
   },
   zh: {
     rtl: false,

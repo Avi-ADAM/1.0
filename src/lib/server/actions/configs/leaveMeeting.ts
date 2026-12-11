@@ -103,6 +103,7 @@ export const leaveMeetingConfig: ActionConfig = {
                 ar: 'غادر مشارك الاجتماع',
                 ru: 'Участник покинул встречу',
                 es: 'Un participante salió de la reunión',
+                fr: 'Un participant a quitté la réunion',
                 zh: '有参与者离开了会议'
               },
               body: {
@@ -111,6 +112,7 @@ export const leaveMeetingConfig: ActionConfig = {
                 ar: `أزال أحد المشاركين "${name}" من قائمته. يبقى الاجتماع في قائمتك.`,
                 ru: `Участник убрал «${name}» из своего списка. У вас встреча остаётся.`,
                 es: `Un participante quitó "${name}" de su lista. La reunión sigue en la tuya.`,
+                fr: `Un participant a retiré « ${name} » de sa liste. La réunion reste dans la vôtre.`,
                 zh: `一位参与者已将“${name}”从其列表中移除。会议仍保留在你的列表中。`
               }
             },

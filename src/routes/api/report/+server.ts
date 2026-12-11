@@ -39,6 +39,7 @@ const CONFIRM_SUBJECT: Record<string, string> = {
   ar: 'لقد استلمنا بلاغك — 1💗1',
   ru: 'Мы получили ваше обращение — 1💗1',
   es: 'Hemos recibido tu reporte — 1💗1',
+  fr: 'Nous avons reçu votre signalement — 1💗1',
   zh: '我们已收到您的反馈 — 1💗1',
 };
 
@@ -60,7 +61,7 @@ async function sendConfirmation(
     );
 
     const { target } = args;
-    const lang = ['he', 'en', 'ar', 'ru', 'es', 'zh'].includes(args.lang) ? args.lang : 'he';
+    const lang = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'].includes(args.lang) ? args.lang : 'he';
 
     // svelty-email 0.1.1 exports `render(component, props)`. Some older call
     // sites in this repo pass `{ template, props }`, which silently renders a

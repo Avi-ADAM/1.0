@@ -50,6 +50,8 @@ The report is saved and the admin is notified immediately.`,
             ? 'تم إرسال طلبك بنجاح إلى فريق الموقع! سنتواصل معك قريباً.'
             : lang === 'ru'
             ? 'Ваше обращение успешно отправлено команде сайта! Мы свяжемся с вами в ближайшее время.'
+            : lang === 'fr'
+            ? 'Votre signalement a bien été envoyé à l’équipe du site ! Nous reviendrons vers vous rapidement.'
             : lang === 'zh'
             ? '您的反馈已成功发送给网站团队！我们会尽快回复您。'
             : 'Your report was sent to the site team! We\'ll get back to you soon.';

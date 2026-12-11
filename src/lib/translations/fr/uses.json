@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "title": "Pour qui · 1💗1",
+    "description": "Un programme de partenaires pour la vente, une équipe pour un projet, une idée qui cherche des gens, la demande d’un client, le travail de la terre et l’achat groupé - comment chacun fonctionne sur 1💗1."
+  },
+  "hero": {
+    "title": "Quel genre de partage cherchez-vous ?",
+    "sub": "Le mécanisme est unique : le système compte ce que chacun a donné, et ce que chacun emporte en découle. Ce qui change, c’est ce qui compte comme don. Choisissez le cas le plus proche du vôtre."
+  },
+  "cases": {
+    "sales": {
+      "title": "Un programme de partenaires pour la vente",
+      "who": "Vous avez un produit, et vous voulez que des gens le vendent et reçoivent une part des bénéfices.",
+      "how": "Il n’y a pas ici de commission par client. Ce qui est enregistré, c’est ce que vous apportez : l’argent dépensé en publicité est inscrit comme ressource, les heures passées avec des prospects comme mission - les deux avec le consentement des associés. Votre part de la rikma en découle, et l’argent des ventes est partagé selon elle. Celui qui a investi davantage ce mois-ci reçoit davantage, et votre investissement est dans les comptes avant même que la première vente soit conclue.",
+      "cta": "Lancer une rikma de vente"
+    },
+    "team": {
+      "title": "Une équipe réunie pour un projet",
+      "who": "Quelques professionnels qui s’associent pour un seul travail, et qui préfèrent ne pas se disputer sur le partage à la fin.",
+      "how": "Chacun enregistre les heures travaillées, l’argent et l’équipement apportés, au fur et à mesure et avec le consentement de tous. Quand le paiement arrive, le partage est déjà calculé d’après ce qui s’est réellement passé, pas d’après qui se souvient de quoi. Celui qui a moins donné pendant un mois chargé n’a pas à s’excuser, et le chiffre se corrige de lui-même.",
+      "cta": "Lancer une rikma d’équipe"
+    },
+    "idea": {
+      "title": "Une idée qui a besoin de monde",
+      "who": "Vous avez une aventure en tête et il vous manque les personnes qui apportent ce que vous n’avez pas.",
+      "how": "Vous publiez des missions et des ressources ouvertes, et ceux qui correspondent se proposent. Ils rejoignent comme associés sur ce qu’ils apportent, sans salaire que vous ne pouvez pas encore payer. Si rien n’en sort, ils n’ont perdu aucun salaire, et si cela marche, leur part est déjà enregistrée.",
+      "cta": "Comment votre idée devient une rikma"
+    },
+    "concierge": {
+      "title": "Vous voulez quelque chose qui n’existe pas encore",
+      "who": "Vous n’êtes pas là pour lancer un partenariat - vous êtes là comme client, et ce dont vous avez besoin ne se vend tout fait nulle part.",
+      "how": "Vous décrivez ce que vous voulez avec vos propres mots, et le système le décompose en éléments. Une rikma de prestataires complémentaires se forme autour de la demande, et vous recevez un plan complet à approuver - rien ne commence avant votre approbation. C’est le même cercle que les autres cas ici, sauf qu’il commence par vous.",
+      "cta": "Dites-nous ce dont vous avez besoin"
+    },
+    "land": {
+      "title": "Cultiver et travailler la terre",
+      "who": "Agriculteurs, jardiniers et tous ceux qui veulent vivre de la terre sans capital de départ.",
+      "how": "Ce cas a sa propre page, avec les parcours et les exemples.",
+      "cta": "Vers la page sur la culture"
+    },
+    "group": {
+      "title": "Achat groupé",
+      "who": "Un panier de légumes, une navette, un atelier - des choses qui n’existent que si assez de gens les veulent.",
+      "how": "Ce cas a sa propre page : vous ne signez qu’en votre nom, et cela ne se fait qu’une fois que suffisamment de personnes ont signé.",
+      "cta": "Découvrir Quorum"
+    }
+  },
+  "closing": {
+    "title": "Vous n’avez pas trouvé votre cas ?",
+    "sub": "Le mécanisme ne dépend pas du type d’activité. Si vous ne savez pas bien comment il s’adapte à ce que vous faites, réservez une démo personnelle de 20 minutes et nous verrons cela ensemble.",
+    "cta": "Réserver une démo personnelle"
+  }
+}

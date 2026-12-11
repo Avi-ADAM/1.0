@@ -120,7 +120,7 @@ query ids ("QIDS") live in `src/routes/api/send/qids.js`.
 ## i18n — `$t()` + JSON namespaces
 
 All UI text lives in `src/lib/translations/<locale>/<namespace>.json` (he, en,
-ar, ru, es, zh) and is read with `$t('namespace.key')`. A `{ he: …, en: … }` object
+ar, ru, es, fr, zh) and is read with `$t('namespace.key')`. A `{ he: …, en: … }` object
 inside a component is a regression — the only correct multi-locale objects are
 the ones indexed by the *recipient's* language (server notification payloads,
 action configs, `src/lib/components/mail/*`), which `$t()` cannot express.
@@ -157,7 +157,7 @@ routes listed there.
 
 **Direction is not text.** The text goes through `$t()`; the layout direction
 comes from `<html dir>` alone, set by the server from the locale (`dirOf` in
-`src/lib/translations/dir.js`) — `he`/`ar` RTL, `en`/`es`/`ru`/`zh` LTR. So a
+`src/lib/translations/dir.js`) — `he`/`ar` RTL, `en`/`es`/`fr`/`ru`/`zh` LTR. So a
 component never writes `dir="rtl"`, and styles only in logical terms:
 `ms-/me-/ps-/pe-`, `start-/end-`, `text-start/end`, `rounded-s/e`,
 `margin-inline-start`, `inset-inline-end`, `text-align: start`. A forward arrow
@@ -231,7 +231,7 @@ says which.
 - The inverse regression to watch for: routing **UI** text through this to avoid
   adding a JSON key. `$t()` stays the only path for anything the platform says.
 - The shared catalog (skills, roles, work-ways, values) rides the same cache for
-  **ar / ru / es / zh only** (§19): `vocabName(base, lang)` from
+  **ar / ru / es / fr / zh only** (§19): `vocabName(base, lang)` from
   `$lib/translation/vocab.svelte.ts`, English base as the source and fallback;
   `he` / `en` keep Strapi's own rows.
 - **What the site renders ≠ what Strapi can store.** `text-translation`'s
@@ -244,17 +244,18 @@ says which.
   cache or profile write path — use these. A new locale: backend enums first,
   `npm run types:update`, then `storable.ts` (`storable.test.ts` fails in
   between). `zh` went through this on 2026-12-07
-  (`docs/inprogress/PLAN_ZH_LOCALE.md`).
+  (`docs/inprogress/PLAN_ZH_LOCALE.md`), `fr` on 2026-12-09
+  (`docs/inprogress/PLAN_FR_LOCALE.md`).
 
 ## Terminology — the group is a **rikma**, in every language
 
 A rikma (Hebrew `רקמה`: biological tissue, and also embroidery/weave) is the
 consensual partnership the whole platform is built around. It has exactly **one**
-name in user-facing text, in all six locales — the transliteration:
+name in user-facing text, in all seven locales — the transliteration:
 
-| he | en | es | ar | ru | zh |
-|---|---|---|---|---|---|
-| `רקמה` / `רקמות` | `rikma` / `rikmas` | `rikma` / `rikmas` | `ريكما` / `ريكمات` | `рикма` / `рикмы` | `里克玛` |
+| he | en | es | fr | ar | ru | zh |
+|---|---|---|---|---|---|---|
+| `רקמה` / `רקמות` | `rikma` / `rikmas` | `rikma` / `rikmas` | `rikma` / `rikmas` | `ريكما` / `ريكمات` | `рикма` / `рикмы` | `里克玛` |
 
 - **Hebrew spelling is `רקמה`, never `ריקמה`.** Per the Academy, an *i* vowel before
   a letter with shva nach takes no yud (the `שִׂמְחָה` pattern). The yud spelling was
@@ -262,18 +263,18 @@ name in user-facing text, in all six locales — the transliteration:
 - **English `rikma` is a common noun**, lowercase like *kibbutz* (`a rikma`,
   `the rikma's clock`); capitalised only sentence- or label-initially.
 - **Grammatical gender:** feminine in every language that marks it — `la rikma`
-  (never `el rikma`), `الريكما … تفعل`, `рикма` declines as a feminine 1st-declension
+  (never `el rikma`; in French `la rikma`, `une rikma`), `الريكما … تفعل`, `рикма` declines as a feminine 1st-declension
   noun (`рикмы / рикме / рикму / рикмой`, pl. `рикмы / рикм / рикмам / рикмами`).
   Chinese marks neither gender nor number: `里克玛` is singular and plural alike
   (`这个里克玛`, `三个里克玛`, `所有里克玛`).
 - **These are retired — never reintroduce any of them:** `FreeMate`/`FreeMates`
   (it named *people*, and read as a plural for a singular group), `weave`,
-  `tissue`, `tejido`, `نسيج`, `شبكة`, `نسائج`, `ткань`, `плетение`, `переплетение`,
+  `tissue`, `tejido`, `tissu`, `tissage`, `نسيج`, `شبكة`, `نسائج`, `ткань`, `плетение`, `переплетение`,
   and as the group's name in `zh`, `组织` / `编织` (`组织` stays fine where it means
   *organisation*, `组织 / 公司`).
 - **The native tissue-word survives only as an explanatory gloss** where the text
-  actually explains the metaphor — `en` "inspired by living tissue", `es` "el
-  tejido vivo de un cuerpo", `ar` `نسيج الخلايا في جسم حيّ` / `ريكما (نسيج)`,
+  actually explains the metaphor — `en` "inspired by living tissue", `fr`
+  « inspirée du tissu vivant d’un corps », `es` "el tejido vivo de un cuerpo", `ar` `نسيج الخلايا في جسم حيّ` / `ريكما (نسيج)`,
   `ru` «тканью клеток», `zh` `灵感来自活体中有生命的组织` — plus genuine other senses (`شبكة أمان` safety net,
   `Ошибка сети` network error, `شبكة من الريكمات` / `сеть рикм` a *network of*
   rikmas). Don't "fix" those into `rikma`.

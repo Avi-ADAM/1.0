@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Fournisseurs : rejoignez-nous en une minute · 1💗1",
+    "description": "Un lien vers votre site ou une phrase sur votre activité, votre zone de service, et votre fiche fournisseur est prête. Aucune commission sur le contact direct, et des clients qui cherchent exactement vous."
+  },
+  "hero": {
+    "kicker": "Pour les fournisseurs et les professionnels",
+    "title": "Votre fiche, prête en une minute",
+    "sub": "Donnez-nous votre site, importez un catalogue ou des photos, ou dites-nous en une phrase ce que vous faites. Nous rédigeons votre fiche, vous la voyez, et alors seulement vous décidez."
+  },
+  "promises": {
+    "p1": "Aucune commission sur le contact direct",
+    "p2": "Des clients qui vous cherchent déjà",
+    "p3": "Rien n’est publié sans votre oui"
+  },
+  "steps": {
+    "label": "Étapes d’inscription",
+    "s1": "Parlez-nous de votre activité",
+    "s2": "Voyez votre fiche",
+    "s3": "Signez et publiez"
+  },
+  "form": {
+    "tabUrl": "J’ai un site web",
+    "tabText": "Je vais la décrire",
+    "urlLabel": "Le site web de votre activité",
+    "urlHint": "Un site, une page d’atterrissage ou une page professionnelle. Si nous ne pouvons pas le lire, décrivez-la plutôt en mots.",
+    "textLabel": "Ce que vous faites, pour qui, et à quel prix",
+    "textPlaceholder": "ex. Photographe d’événements dans le Nord, mariages et baptêmes, formules à partir de 1 200 € album compris…",
+    "textHint": "Au moins {{count}} caractères",
+    "areaLabel": "Où intervenez-vous ?",
+    "areaHelper": "Choisissez un point et un rayon, ou optez pour « en ligne ». Nous ne vous proposerons qu’aux clients que vous pouvez atteindre.",
+    "submit": "Rédiger ma fiche",
+    "tabFiles": "J’ai un catalogue",
+    "filesLabel": "Catalogue, liste de prix ou photos",
+    "filesPick": "Choisir des fichiers ou prendre une photo",
+    "filesPreparing": "Préparation des fichiers…",
+    "filesHint": "PDF, Word ou images, jusqu’à {{count}} fichiers. Les fichiers sont seulement lus, jamais conservés.",
+    "filesRemove": "Retirer le fichier",
+    "filesNoteLabel": "Quelque chose à ajouter ? (facultatif)",
+    "filesNotePlaceholder": "ex. prix TTC, livraison uniquement dans le Nord…"
+  },
+  "loading": {
+    "title": "Rédaction de votre fiche…",
+    "sub": "Nous lisons ce que vous avez envoyé et alignons services et prix. Jusqu’à une trentaine de secondes."
+  },
+  "preview": {
+    "title": "Voici à quoi ressemblera votre fiche",
+    "products": "Services trouvés",
+    "noProducts": "Nous n’avons trouvé aucun service défini. Vous pourrez en ajouter à l’étape suivante.",
+    "more": "Autres éléments dans le brouillon, à modifier à l’étape suivante : {{count}}",
+    "again": "Recommencer",
+    "unreadable": "Nous n’avons pas pu lire : {{files}}"
+  },
+  "contact": {
+    "title": "Presque fini : qui êtes-vous ?",
+    "sub": "Ensuite, vous pourrez tout modifier : services, prix, photos et zone. La fiche n’est publiée qu’après la signature de l’accord.",
+    "name": "Votre nom",
+    "email": "E-mail",
+    "submit": "Enregistrer et passer à l’édition",
+    "note": "La page suivante est votre éditeur complet. Son lien est valable 24 heures, et à la fin vous ouvrez un compte avec cet e-mail."
+  },
+  "errors": {
+    "analyze": "Nous n’avons pas pu le lire. Essayez une autre adresse, ou décrivez-la en mots.",
+    "rateLimited": "Trop d’essais en peu de temps. Veuillez réessayer dans une heure.",
+    "save": "Nous n’avons pas pu enregistrer. Vérifiez votre nom et votre e-mail et réessayez.",
+    "files": "Nous n’avons pas pu lire les fichiers. Essayez un PDF avec du texte, une photo plus nette, ou décrivez-la en mots.",
+    "filesTooLarge": "Les fichiers sont trop volumineux (15 Mo au total au maximum).",
+    "filesTooMany": "Jusqu’à {{count}} fichiers."
+  },
+  "other": {
+    "title": "Vous êtes là pour autre chose ?",
+    "demand_t": "Ce que les gens près de chez vous demandent",
+    "demand_d": "Les personnes qui cherchent la même chose se regroupent, et vous pouvez leur faire une seule offre.",
+    "shop_t": "Il vous faut une boutique complète",
+    "shop_d": "Stock, commandes, livraison et paiement, sur votre propre site ou sur le nôtre.",
+    "partnership_t": "Vous voulez des associés, pas seulement des clients",
+    "partnership_d": "Par exemple un photographe et un DJ qui vendent une formule commune et partagent les revenus par accord.",
+    "order_t": "Vous êtes venu commander quelque chose ?",
+    "order_d": "Écrivez ce dont vous avez besoin et des fournisseurs vous font des offres. C’est la conciergerie."
+  },
+  "about": {
+    "title": "Où mettez-vous les pieds ?",
+    "lead": "1💗1 n’est pas un annuaire de fournisseurs de plus. C’est une plateforme de partenariats par consentement, et une entreprise individuelle y a aussi toute sa place.",
+    "card_t": "Votre fiche, c’est votre activité ici",
+    "card_d": "Services, prix, photos et zone de service. Vous la modifiez, vous décidez de ce qui s’affiche, et tout reste à vous.",
+    "wishes_t": "Des clients qui écrivent ce dont ils ont besoin",
+    "wishes_d": "Dans la conciergerie, les gens décrivent ce qu’ils veulent et la plateforme le découpe en parties. Une partie qui vous correspond, dans votre zone, vous parvient dès le premier jour.",
+    "direct_t": "Contact direct, sans commission",
+    "direct_d": "Un client qui vous contacte directement est le vôtre. Pas de frais d’inscription ni d’obligation de payer. Qui le souhaite donne ce qu’il peut.",
+    "together_t": "Travailler ensemble, par consentement",
+    "together_d": "Quand un client a besoin de plusieurs fournisseurs à la fois, par exemple un photographe, un DJ et un traiteur, vous pouvez proposer une formule commune et partager les revenus. Chaque partage est fixé par le consentement de tous ceux qui y participent.",
+    "grow_t": "Et si vous le voulez, des associés aussi",
+    "grow_d": "Votre activité ici est une rikma : vous pouvez y faire entrer des gens, et chaque heure, ressource ou somme qu’ils apportent devient une part de propriété. Facultatif, et vous pouvez rester seul.",
+    "safe": "Rien n’est publié et aucun compte n’est ouvert avant que vous signiez l’accord, à la fin.",
+    "start": "Créer ma fiche",
+    "home": "Découvrir 1💗1"
+  }
+}

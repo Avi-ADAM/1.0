@@ -240,6 +240,7 @@ export const proposeEventConfig: ActionConfig = {
         ar: 'اقتراح لنشر فعالية للريكما',
         ru: 'Предложение опубликовать событие рикмы',
         es: 'Una propuesta para publicar un evento de la rikma',
+        fr: 'Une proposition de publier un événement de la rikma',
         zh: '一项发布里克玛活动的提议'
       },
       body: {
@@ -248,6 +249,7 @@ export const proposeEventConfig: ActionConfig = {
         ar: 'اقترح أحد الأعضاء نشر صفحة فعالية باسم الريكما — شاهدها ووافق عليها في القلب',
         ru: 'Участник предложил опубликовать страницу события от имени рикмы — посмотрите и одобрите в сердце',
         es: 'Un miembro propuso publicar una página de evento en nombre de la rikma: mírala y apruébala en tu corazón',
+        fr: 'Un membre propose de publier une page d’événement au nom de la rikma — consultez-la et approuvez-la dans votre cœur',
         zh: '一位成员提议以里克玛的名义发布一个活动页面——请在您的心页中查看并批准'
       }
     },
@@ -585,6 +587,7 @@ export const notifyEventRegistrationsConfig: ActionConfig = {
         ar: 'تسجيلات جديدة: {{title}}',
         ru: 'Новые регистрации: {{title}}',
         es: 'Nuevos registros: {{title}}',
+        fr: 'Nouvelles inscriptions : {{title}}',
         zh: '新的报名：{{title}}'
       },
       body: {
@@ -593,6 +596,7 @@ export const notifyEventRegistrationsConfig: ActionConfig = {
         ar: '{{count}} جدد منذ التحديث السابق. هم بالفعل ضمن العملاء المحتملين للريكما',
         ru: 'Новых с прошлого обновления: {{count}}. Они уже в лидах рикмы',
         es: '{{count}} nuevos desde la última actualización. Ya están en los contactos de la rikma',
+        fr: '{{count}} nouvelles depuis la dernière mise à jour. Elles figurent déjà dans les prospects de la rikma',
         zh: '自上次更新以来新增 {{count}} 人。他们已在里克玛的潜在客户中'
       }
     },

@@ -111,6 +111,7 @@ export const messageLeadOnSiteConfig: ActionConfig = {
         ar: 'ردّت عليك {{projectName}}',
         ru: '{{projectName}} ответили вам',
         es: '{{projectName}} te respondió',
+        fr: '{{projectName}} vous a répondu',
         zh: '{{projectName}} 回复了您'
       },
       body: {
@@ -119,6 +120,7 @@ export const messageLeadOnSiteConfig: ActionConfig = {
         ar: '{{excerpt}}',
         ru: '{{excerpt}}',
         es: '{{excerpt}}',
+        fr: '{{excerpt}}',
         zh: '{{excerpt}}'
       }
     },

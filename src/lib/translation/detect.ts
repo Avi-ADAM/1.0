@@ -41,20 +41,35 @@ export const SCRIPT_OF: Record<Locale, Script> = {
     he: 'hebrew',
     ar: 'arabic',
     ru: 'cyrillic',
+    fr: 'latin',
     zh: 'han',
     en: 'latin',
     es: 'latin'
 };
 
 /**
- * Stop words that are common, short, and *not* shared between the two Latin
- * locales. Deliberately tiny: this only has to separate en from es, and a
- * bigger list is a bigger surface for a false confident answer.
+ * Stop words that are common and short. Deliberately tiny: this only has to
+ * separate the three Latin locales, and a bigger list is a bigger surface for
+ * a false confident answer. A word that sits in two lists (`la`, `de`, `en`,
+ * `que`, `un`, `se` are both Spanish and French) is evidence for neither, so
+ * the vote ignores it — see `DISTINCT`.
  */
-const STOPWORDS: Record<'en' | 'es', string[]> = {
+type LatinLocale = 'en' | 'es' | 'fr';
+const STOPWORDS: Record<LatinLocale, string[]> = {
     en: ['the', 'and', 'for', 'with', 'that', 'this', 'from', 'are', 'you', 'our', 'we', 'is', 'of', 'to', 'in', 'a', 'an', 'will', 'have'],
-    es: ['el', 'la', 'los', 'las', 'de', 'del', 'y', 'para', 'con', 'que', 'una', 'un', 'por', 'en', 'es', 'se', 'su', 'nuestro', 'nuestra']
+    es: ['el', 'la', 'los', 'las', 'de', 'del', 'y', 'para', 'con', 'que', 'una', 'un', 'por', 'en', 'es', 'se', 'su', 'nuestro', 'nuestra'],
+    fr: ['le', 'la', 'les', 'de', 'des', 'du', 'et', 'pour', 'avec', 'que', 'une', 'un', 'par', 'en', 'est', 'se', 'dans', 'sur', 'au', 'aux', 'nous', 'vous', 'notre', 'votre', 'cette', 'qui']
 };
+
+/** Each locale's stop words minus the ones another Latin locale shares. */
+const DISTINCT: Record<LatinLocale, string[]> = Object.fromEntries(
+    (Object.keys(STOPWORDS) as LatinLocale[]).map((l) => [
+        l,
+        STOPWORDS[l].filter((w) =>
+            (Object.keys(STOPWORDS) as LatinLocale[]).every((o) => o === l || !STOPWORDS[o].includes(w))
+        )
+    ])
+) as Record<LatinLocale, string[]>;
 
 /** Per-script letter counts. Everything that is not a letter is ignored. */
 function countByScript(s: string): Record<Script, number> {
@@ -93,15 +108,16 @@ export function detectScript(s: string): { script: Script; share: number; letter
     return { script, share: best / letters, letters };
 }
 
-/** The stop-word vote that separates `en` from `es`. `null` when it is a tie. */
-function voteLatin(s: string): 'en' | 'es' | null {
+/** The stop-word vote that separates `en`, `es` and `fr`. `null` when the top is a tie. */
+function voteLatin(s: string): LatinLocale | null {
     const words = s.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
     if (words.length === 0) return null;
     const set = new Set(words);
-    const en = STOPWORDS.en.filter((w) => set.has(w)).length;
-    const es = STOPWORDS.es.filter((w) => set.has(w)).length;
-    if (en === es) return null;
-    return en > es ? 'en' : 'es';
+    const scores = (Object.keys(DISTINCT) as LatinLocale[])
+        .map((l) => [l, DISTINCT[l].filter((w) => set.has(w)).length] as const)
+        .sort((a, b) => b[1] - a[1]);
+    if (scores[0][1] === scores[1][1]) return null;
+    return scores[0][0];
 }
 
 /**

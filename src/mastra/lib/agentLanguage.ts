@@ -15,7 +15,7 @@
  * language, which is why they live here rather than in `translations/`.
  */
 
-export const AGENT_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'] as const;
+export const AGENT_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
 
 const LANGUAGE_NAMES: Record<string, string> = {
     he: 'Hebrew (עברית)',
@@ -23,6 +23,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
     ar: 'Arabic (العربية)',
     ru: 'Russian (Русский)',
     es: 'Spanish (Español)',
+    fr: 'French (Français)',
     zh: 'Simplified Chinese (简体中文)'
 };
 
@@ -57,6 +58,11 @@ const DIRECTIVES: Record<string, string> = {
 - El idioma del usuario es el español. Entiende su mensaje en español y responde siempre en español, aunque las instrucciones o los datos de las herramientas estén en otro idioma.
 - La salida estructurada (JSON, argumentos de herramientas, identificadores y enlaces) conserva su formato y no se traduce.
 - Nunca respondas en hebreo a alguien que escribe en otro idioma; si su mensaje está en otro idioma, responde en el suyo.`,
+    fr: `
+## Langue de la réponse (obligatoire)
+- La langue de l’utilisateur est le français. Comprenez son message en français et répondez toujours en français, même si les instructions ou les données des outils sont dans une autre langue.
+- La sortie structurée (JSON, arguments d’outils, identifiants et liens) garde son format requis et n’est pas traduite.
+- Ne répondez jamais en hébreu à un utilisateur qui écrit dans une autre langue ; si son message est dans une autre langue, répondez dans la sienne.`,
     zh: `
 ## 回复语言（必须遵守）
 - 用户的语言是简体中文。请用中文理解用户的消息，并始终用简体中文回答，即使指令或工具数据是其他语言。

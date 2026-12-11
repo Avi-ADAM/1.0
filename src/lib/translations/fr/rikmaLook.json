@@ -1,0 +1,279 @@
+{
+  "focus": {
+    "product": "Développer un produit à vendre",
+    "business": "Faire tourner une entreprise",
+    "publicService": "Bénévolat, missions et ressources",
+    "community": "Missions et ressources ouvertes",
+    "creative": "Créer ensemble"
+  },
+  "reg": {
+    "amuta": "N° d’association",
+    "company": "N° de société",
+    "osek": "N° d’entreprise",
+    "society": "N° de coopérative",
+    "other": "N° d’enregistrement"
+  },
+  "cta": {
+    "join": "Rejoignez-nous",
+    "support": "Soutenez-nous",
+    "donate": "Faire un don",
+    "volunteer": "Devenir bénévole",
+    "contact": "Contactez-nous",
+    "shop": "Boutique",
+    "book": "Prendre rendez-vous",
+    "website": "Visiter notre site",
+    "learnMore": "En savoir plus",
+    "subscribe": "Recevoir les nouvelles"
+  },
+  "door": {
+    "donate": "Chaque don va directement au travail — et vous pouvez voir où",
+    "volunteer": "Quelques heures ou une seule mission — à vos conditions",
+    "contact": "Dites-nous ce dont vous avez besoin et nous vous recontacterons",
+    "products": "Ce que nous fabriquons et vendons",
+    "link": "Plus d’informations sur nous, sur notre site"
+  },
+  "card": {
+    "addressTitle": "Une nouvelle adresse pour la rikma",
+    "lookTitle": "Une nouvelle apparence pour la page publique",
+    "preview": "Voir la page avec l’apparence proposée",
+    "backToClassic": "Une proposition de revenir à la page publique standard"
+  },
+  "page": {
+    "previewBanner": "Aperçu d’une apparence proposée qui n’a pas encore été approuvée — seuls les membres de la rikma peuvent la voir.",
+    "previewBack": "La page telle qu’elle est aujourd’hui",
+    "reports": "Rapports et transparence",
+    "accessibility": "Déclaration d’accessibilité",
+    "founded": "Depuis {{year}}",
+    "missionsEmpty": "Aucune mission ni ressource ouverte pour le moment — vous pouvez quand même proposer votre aide.",
+    "productDetails": "Détails et achat",
+    "productHidden": "Masqué de la découverte — seuls les membres de la rikma le voient ici",
+    "contact": {
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "address": "Adresse",
+      "hours": "Horaires"
+    },
+    "heading": {
+      "impact": "Notre impact",
+      "contact": "Contactez-nous",
+      "missions": {
+        "product": "Nous cherchons des associés pour le construire",
+        "business": "Nous cherchons des associés",
+        "publicService": "Bénévolat et missions ouvertes",
+        "community": "Missions ouvertes",
+        "creative": "Nous cherchons des associés avec qui créer"
+      },
+      "partners": {
+        "product": "Associés et premiers clients",
+        "business": "Clients et partenaires",
+        "publicService": "Partenaires et soutiens",
+        "community": "Partenaires",
+        "creative": "Partenaires et soutiens"
+      }
+    }
+  },
+  "editor": {
+    "title": "Adresse et apparence",
+    "intro": "Comment {{name}} apparaît au monde : une adresse courte, et par-dessus les vraies pages publiques — une phrase, des couleurs, des portes et un ordre. Chaque modification est soumise à l’approbation des membres.",
+    "notReady": "Les adresses et apparences ne sont pas encore actives sur le serveur. Vous pouvez concevoir et prévisualiser, mais l’enregistrement n’est pas encore possible.",
+    "openProposals": "En attente des membres :",
+    "openAddress": "Nouvelle adresse : {{address}}",
+    "openLook": "Une nouvelle apparence pour la page publique",
+    "toLev": "Approuver dans votre Lev",
+    "remove": "Retirer",
+    "address": {
+      "title": "L’adresse de la rikma",
+      "desc": "Une adresse courte, facile à retenir, à dire au téléphone et à imprimer. Lettres latines, chiffres et tirets.",
+      "current": "Adresse actuelle :",
+      "label": "Adresse",
+      "propose": "Proposer à la rikma",
+      "save": "Enregistrer l’adresse",
+      "status": {
+        "checking": "Vérification…",
+        "available": "Disponible ✓",
+        "mine": "Déjà la vôtre",
+        "current": "C’est l’adresse actuelle",
+        "taken": "Prise — essayez un autre nom",
+        "pending": "Une autre rikma l’a déjà proposée et attend l’approbation",
+        "unknown": "Vérification impossible — réessayez dans un moment",
+        "empty": "Tapez une adresse",
+        "tooShort": "Au moins 3 caractères",
+        "tooLong": "Jusqu’à 40 caractères",
+        "chars": "Uniquement des lettres latines, des chiffres et des tirets",
+        "edgeHyphen": "Pas de tiret au début ni à la fin",
+        "doubleHyphen": "Pas deux tirets de suite",
+        "digitsOnly": "Il faut aussi des lettres, pas seulement des chiffres",
+        "reserved": "Ce nom est réservé à la plateforme",
+        "review": "Un nom de ce type (banque, paiement, marque connue…) nécessite l’approbation de l’équipe 1lev1 — écrivez-nous"
+      }
+    },
+    "focus": {
+      "title": "Que faites-vous ensemble ?",
+      "desc": "Chaque rikma est une rikma — ici, vous dites ce que vous faites ensemble. Cela décide quelles portes apparaissent sous le sceau et l’ordre des sections. Les couleurs, textes et images déjà choisis sont conservés.",
+      "hint": {
+        "product": "Ce que nous construisons, qui le construit, comment rejoindre la construction",
+        "business": "Ce que nous vendons et comment nous joindre",
+        "publicService": "Qui nous aidons, ce que nous avons fait, comment donner ou être bénévole",
+        "community": "La page telle qu’elle est aujourd’hui : soutenir et rejoindre",
+        "creative": "Art, contenu ou savoir — ce que nous avons fait et qui le fait"
+      }
+    },
+    "profile": {
+      "title": "Sous le sceau",
+      "desc": "Le sceau rond avec l’image et le nom de la rikma reste toujours — c’est ce qui montre qu’il s’agit d’une rikma sur 1lev1. En dessous, vous pouvez ajouter une phrase et des informations d’enregistrement.",
+      "tagline": "Accroche",
+      "taglineHint": "Une phrase qui dit ce que vous faites.",
+      "regKind": "Enregistrement",
+      "founded": "Année de création",
+      "donationNote": "Remarque à côté du bouton de don",
+      "donationNoteHint": "Par exemple : « Les dons sont déductibles des impôts. »"
+    },
+    "reg": {
+      "none": "Pas de numéro d’enregistrement",
+      "amuta": "Association enregistrée",
+      "company": "Société",
+      "osek": "Entreprise individuelle",
+      "society": "Coopérative enregistrée",
+      "other": "Autre enregistrement"
+    },
+    "cta": {
+      "title": "Les deux portes",
+      "desc": "Sous le sceau, il y a deux portes. Par défaut, ce sont « Soutenir le travail » et « En faire partie ». Ici, vous choisissez où chacune mène et ce qu’elle dit.",
+      "primary": "Première porte (couleur principale)",
+      "secondary": "Deuxième porte (seconde couleur)",
+      "addSecondary": "Ajouter une deuxième porte",
+      "removeSecondary": "Retirer la deuxième porte",
+      "kind": "Où elle mène",
+      "label": "Ce qu’elle dit",
+      "url": "Adresse du lien"
+    },
+    "ctaKind": {
+      "support": "La page de soutien et de transparence",
+      "join": "La page pour rejoindre",
+      "donate": "Don",
+      "volunteer": "Bénévolat (la page pour rejoindre)",
+      "contact": "Coordonnées sur la page",
+      "products": "Les produits sur la page",
+      "link": "Lien externe"
+    },
+    "style": {
+      "title": "Couleurs, typographie et coins",
+      "desc": "Par défaut, les pages gardent l’or et le rose de la plateforme. Une couleur à vous les remplace sur chaque page — la principale, rejoindre et soutenir — et teinte légèrement le fond sombre.",
+      "gold": "Couleur principale (au lieu de l’or)",
+      "pink": "Seconde couleur (au lieu du rose)",
+      "goldOwn": "Choisir votre propre couleur au lieu de l’or",
+      "goldBack": "Revenir à l’or",
+      "pinkOwn": "Choisir votre propre couleur au lieu du rose",
+      "pinkBack": "Revenir au rose",
+      "palette": "Couleurs suggérées",
+      "inkNote": "Les pages sont sombres, donc là où la couleur sert de texte, nous l’éclaircissons jusqu’à ce qu’elle soit lisible :",
+      "font": "Police",
+      "headingFont": "Police des titres",
+      "corners": "Coins"
+    },
+    "font": {
+      "default": "La police du site",
+      "rubik": "Rubik",
+      "heebo": "Heebo",
+      "assistant": "Assistant",
+      "noto": "Noto (hébreu, arabe, latin)",
+      "frank": "Frank Ruhl (avec empattements)",
+      "secular": "Secular One (titres)"
+    },
+    "corners": {
+      "round": "Arrondis (comme aujourd’hui)",
+      "soft": "Doux",
+      "sharp": "Nets"
+    },
+    "media": {
+      "title": "Photo de fond",
+      "coverHint": "Une photo large affichée assombrie derrière le sceau. Au moins 1600 pixels.",
+      "upload": "Importer",
+      "uploading": "Importation…",
+      "remove": "Retirer",
+      "focusX": "Point focal horizontal",
+      "focusY": "Point focal vertical",
+      "badType": "Seules les images PNG, JPG, WebP ou GIF peuvent être importées.",
+      "failed": "L’importation a échoué, veuillez réessayer."
+    },
+    "stats": {
+      "title": "Chiffres",
+      "desc": "Jusqu’à quatre chiffres qui montrent ce que vous avez fait ensemble.",
+      "value": "Chiffre",
+      "label": "Ce qu’il compte",
+      "add": "Ajouter un chiffre"
+    },
+    "partners": {
+      "desc": "Soutiens, partenaires ou clients — jusqu’à 12, avec un lien s’il y en a un.",
+      "name": "Nom",
+      "url": "Lien",
+      "add": "Ajouter"
+    },
+    "contact": {
+      "title": "Contact et liens"
+    },
+    "links": {
+      "booking": "Lien de réservation",
+      "bookingHint": "Calendly, Google Agenda, etc.",
+      "donate": "Votre page de dons",
+      "donateHint": "Si vous avez votre propre page de dons, une porte « don » y mène. Sinon — vers la page de soutien de la rikma.",
+      "reports": "Rapports et transparence",
+      "reportsHint": "Rapports financiers, GuideStar, etc.",
+      "accessibility": "Déclaration d’accessibilité",
+      "accessibilityHint": "Un lien vers votre déclaration d’accessibilité."
+    },
+    "blocks": {
+      "title": "Ordre des sections",
+      "desc": "Ce qui apparaît sur la page principale, et dans quel ordre. Une section vide n’est pas affichée. Les valeurs et les missions qui se suivent se placent côte à côte.",
+      "up": "Monter",
+      "down": "Descendre"
+    },
+    "block": {
+      "impact": "Chiffres",
+      "about": "Qui nous sommes",
+      "team": "L’équipe",
+      "values": "Valeurs",
+      "missions": "Missions et ressources ouvertes",
+      "products": "Produits",
+      "partners": "Partenaires et soutiens",
+      "contact": "Contact"
+    },
+    "issues": {
+      "primaryLinkMissing": "La première porte a besoin d’une adresse de lien.",
+      "secondaryLinkMissing": "La deuxième porte a besoin d’une adresse de lien."
+    },
+    "preview": {
+      "title": "Aperçu",
+      "page": "Page",
+      "pages": {
+        "main": "Page principale",
+        "join": "Rejoindre",
+        "support": "Soutenir"
+      },
+      "theme": "Style",
+      "personal": "Personnel",
+      "business": "Professionnel",
+      "scheme": "Mode d’affichage",
+      "light": "Clair",
+      "dark": "Sombre",
+      "width": "Largeur",
+      "desktop": "Ordinateur",
+      "mobile": "Mobile",
+      "note": "Ce sont les pages elles-mêmes, telles que les voit quelqu’un hors de la rikma. Les modifications s’affichent aussitôt, et vous pouvez cliquer sur les portes pour passer d’une page à l’autre.",
+      "loading": "Chargement de la page…"
+    },
+    "submit": {
+      "propose": "Proposer à la rikma",
+      "save": "Enregistrer",
+      "clear": "Revenir à la page standard",
+      "busy": "Envoi…"
+    },
+    "result": {
+      "applied": "Mis à jour.",
+      "proposed": "La proposition est ouverte dans les Lev des membres. Si personne ne répond avant la fin du délai de réponse de la rikma, elle est approuvée.",
+      "unchanged": "Rien n’a changé.",
+      "failed": "Enregistrement impossible.",
+      "view": "Voir"
+    }
+  }
+}

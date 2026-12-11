@@ -99,6 +99,7 @@ const LANG_NAMES: Record<Locale, string> = {
     ar: 'Arabic',
     ru: 'Russian',
     es: 'Spanish',
+    fr: 'French',
     zh: 'Simplified Chinese'
 };
 

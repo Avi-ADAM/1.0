@@ -17,7 +17,7 @@
 import { localeFromAcceptLanguage } from '../i18n/acceptLanguage.js';
 
 /** Every locale the site can actually render. */
-export const SUPPORTED_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
+export const SUPPORTED_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 
 /** The legacy per-locale homepage paths, 301'd to `?lang=` in hooks. */
 export const LOCALE_PATHS = new Set(SUPPORTED_LANGS.map((l) => `/${l}`));
