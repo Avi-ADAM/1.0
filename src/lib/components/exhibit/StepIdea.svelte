@@ -580,4 +580,153 @@
     font-size: clamp(0.9rem, 1vw, 1.2rem);
     color: var(--ex-ink-soft);
   }
+
+  /* ── A phone, a short window ─────────────────────────────────────────
+     The cards stack two by two and the page scrolls; the sprout keeps its
+     idea at the top and lists its parts under it — a ring of nine cards
+     around a circle does not fit a hand-held screen, and the colours still
+     say which is a mission, a resource and the product. */
+  @media (max-width: 900px), (max-height: 560px) {
+    .idea {
+      padding: 0.25rem 1rem 1.5rem;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 8vw, 2.6rem);
+    }
+    .sub {
+      font-size: 1.05rem;
+    }
+    .row {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: auto;
+      gap: 0.75rem;
+      max-height: none;
+    }
+    .card {
+      gap: 0.35rem;
+      padding: 1rem 0.6rem 0.9rem;
+      border-radius: 1.3rem;
+    }
+    .card :global(.glyph) {
+      width: 48px;
+      height: 48px;
+    }
+    .card:hover {
+      transform: none;
+    }
+    .num {
+      top: 0.5rem;
+      inset-inline-start: 0.5rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      font-size: 0.85rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+    }
+    .card-line {
+      font-size: 0.9rem;
+    }
+
+    .custom {
+      gap: 1.1rem;
+      padding-top: 1rem;
+    }
+    .custom label {
+      font-size: 2rem;
+    }
+    .custom input {
+      font-size: 1.3rem;
+      border-radius: 1rem;
+    }
+
+    .bulb {
+      width: 200px;
+      height: 200px;
+    }
+    .thinking {
+      gap: 1.75rem;
+      padding-top: 2rem;
+      text-align: center;
+    }
+    .thinking p {
+      font-size: 1.5rem;
+    }
+
+    .sprout {
+      gap: 1rem;
+    }
+    .scene {
+      min-height: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .threads {
+      display: none;
+    }
+    .center {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: none;
+      width: 170px;
+      padding: 1rem;
+      box-shadow: 0 0 0 8px rgba(212, 161, 42, 0.14);
+    }
+    .center-title {
+      font-size: 1.15rem;
+    }
+    .center :global(.glyph) {
+      width: 44px;
+      height: 44px;
+    }
+    .badge {
+      font-size: 0.75rem;
+    }
+    .parts {
+      align-self: stretch;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+    .part {
+      position: static;
+      width: auto;
+      /* The ring's place, set inline for the big screen, means nothing here. */
+      transform: none !important;
+    }
+    .part-inner {
+      height: 100%;
+      padding: 0.6rem 0.5rem;
+      border-radius: 1rem;
+    }
+    .kind {
+      font-size: 0.7rem;
+    }
+    .part-label {
+      font-size: 0.98rem;
+    }
+    .facts {
+      font-size: 0.8rem;
+    }
+    .actions {
+      position: sticky;
+      bottom: 0;
+      padding: 0.6rem 0 0.2rem;
+      background: linear-gradient(transparent, var(--ex-cream) 35%);
+    }
+  }
+  /* A phone on its side: a bar pinned over a 390px-high screen hides most of
+     the scene, so there it simply ends the page. */
+  @media (max-height: 560px) {
+    .actions {
+      position: static;
+    }
+  }
 </style>

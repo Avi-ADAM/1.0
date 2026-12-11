@@ -7,7 +7,7 @@
  * the last screen never waits on the network: without a draft the QR simply
  * points at the public /vision page.
  */
-import type { ExhibitIdea } from './types';
+import type { ExhibitIdea, StoryMode } from './types';
 
 export const DRAFT_TIMEOUT_MS = 10_000;
 
@@ -53,10 +53,22 @@ export async function requestDraft(
   {
     timeoutMs = DRAFT_TIMEOUT_MS,
     fetchImpl = fetch,
-    meta = null
-  }: { timeoutMs?: number; fetchImpl?: typeof fetch; meta?: { source: string | null; words: string | null } | null } = {}
+    meta = null,
+    mode = 'kiosk'
+  }: {
+    timeoutMs?: number;
+    fetchImpl?: typeof fetch;
+    meta?: { source: string | null; words: string | null } | null;
+    /** `play`: the public /play page, which needs no kiosk pass (§10). */
+    mode?: StoryMode;
+  } = {}
 ): Promise<Draft | null> {
-  const data = await post('/api/exhibit/draft', { blueprint, lang, ...(meta ? { meta } : {}) }, timeoutMs, fetchImpl);
+  const data = await post(
+    '/api/exhibit/draft',
+    { blueprint, lang, ...(meta ? { meta } : {}), ...(mode === 'play' ? { mode } : {}) },
+    timeoutMs,
+    fetchImpl
+  );
   return data && typeof data.shareKey === 'string' && typeof data.token === 'string'
     ? { shareKey: data.shareKey, token: data.token }
     : null;
@@ -88,6 +100,45 @@ export function handoffUrl(origin: string, draft: Draft | null, lang: string): s
   return draft
     ? `${origin}/preview/rikma/${encodeURIComponent(draft.shareKey)}?${q}#t=${draft.token}`
     : `${origin}/vision?${q}`;
+}
+
+/**
+ * Where /play's last screen takes a guest: the agreement with the rikma they
+ * built attached. They type their own name and email there, and signing turns
+ * the draft into their rikma (the same door as the kiosk's "I want to start").
+ */
+export function signupUrl(draft: Draft): string {
+  return `/hascama?agent=${encodeURIComponent(draft.token)}`;
+}
+
+/**
+ * A member who played: no second account — the blueprint goes to their own
+ * assistant session (`proposeRikmaBlueprint`, the action an outside agent
+ * uses) and they land on its review screen, where they create it. Null when
+ * that fails; the page then offers the plain way in.
+ */
+export async function proposeAsMember(
+  blueprint: unknown,
+  sourceText: string,
+  { timeoutMs = DRAFT_TIMEOUT_MS, fetchImpl = fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}
+): Promise<string | null> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetchImpl('/api/action', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ actionKey: 'proposeRikmaBlueprint', params: { blueprint, sourceText, via: 'site' } }),
+      signal: ctrl.signal
+    });
+    const body = await res.json().catch(() => null);
+    const id = body?.success ? body.data?.sessionId : null;
+    return typeof id === 'string' || typeof id === 'number' ? `/moach/import/${encodeURIComponent(String(id))}` : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /** The phone page reads the token back from the fragment. */

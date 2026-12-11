@@ -16,6 +16,14 @@
           the draft fails) the QR points at /vision and the form is hidden.
           The finale goes back to the welcome screen by itself after 45
           seconds untouched.
+
+  On the public page (`mode="play"`, /play) the finale has no QR: the visitor
+  is already on their own phone or computer. "Open this rikma for real" keeps
+  the draft (`/api/exhibit/draft`, mode play) and takes a guest to the
+  agreement with it attached — signing creates the rikma they built. A member
+  who played gets no second account: the blueprint goes to their own
+  assistant session and they land on its review screen. Nothing is kept
+  until they press it, and the page never resets by itself.
 -->
 <script>
   import { onDestroy, onMount } from 'svelte';
@@ -23,17 +31,25 @@
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
   import { page } from '$app/state';
+  import { goto } from '$app/navigation';
   import { t, locale, isRtl } from '$lib/translations';
   import { ME } from '$lib/exhibit/sandbox.svelte';
   import { PEOPLE, colorOf, variantOf } from '$lib/exhibit/fixtures/people';
   import { sandboxToBlueprint } from '$lib/exhibit/blueprint';
-  import { handoffUrl, ideaMeta, requestDraft, sendLead } from '$lib/exhibit/handoff';
+  import { handoffUrl, ideaMeta, proposeAsMember, requestDraft, sendLead, signupUrl } from '$lib/exhibit/handoff';
   import Face from './Face.svelte';
   import IdeaGlyph from './IdeaGlyph.svelte';
   import QrCode from './QrCode.svelte';
 
-  /** @type {{ sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox, pass?: boolean }} */
-  let { sandbox, pass = false } = $props();
+  /**
+   * @type {{
+   *   sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox,
+   *   mode?: import('$lib/exhibit/types').StoryMode,
+   *   pass?: boolean
+   * }}
+   */
+  let { sandbox, mode = 'kiosk', pass = false } = $props();
+  let kiosk = $derived(mode === 'kiosk');
 
   /** @typedef {'story' | 'split' | 'finale'} Phase */
   let phase = $state(/** @type {Phase} */ ('story'));
@@ -81,14 +97,18 @@
   const startDraftState = () => (sandbox.draft ? 'ready' : pass ? 'pending' : 'none');
   let draftState = $state(startDraftState());
 
-  async function keepDraft() {
-    if (sandbox.draft || !pass || !sandbox.idea) return;
-    const blueprint = sandboxToBlueprint(sandbox, {
+  /** The rikma the visitor signed, in the shape the platform imports. */
+  const blueprintOf = (/** @type {import('$lib/exhibit/types').ExhibitIdea} */ idea) =>
+    sandboxToBlueprint(sandbox, {
       me: ME,
       title: ideaTitle,
-      description: sandbox.idea.key !== 'custom' ? $t(`exhibit.ideas.${sandbox.idea.key}.line`) : undefined,
+      description: idea.key !== 'custom' ? $t(`exhibit.ideas.${idea.key}.line`) : undefined,
       label
     });
+
+  async function keepDraft() {
+    if (!kiosk || sandbox.draft || !pass || !sandbox.idea) return;
+    const blueprint = blueprintOf(sandbox.idea);
     const round = sandbox.round;
     const draft = await requestDraft(blueprint, $locale, { meta: ideaMeta(sandbox.idea) });
     if (!alive || round !== sandbox.round) return;
@@ -97,6 +117,38 @@
   }
 
   let qrValue = $derived(handoffUrl(page.url.origin, sandbox.draft, $locale));
+
+  // ── /play: make it real ───────────────────────────────────────────────
+  let making = $state(false);
+  let makeFailed = $state(false);
+  let member = $derived(!!page.data?.loggedIn);
+
+  async function makeReal() {
+    if (making || !sandbox.idea) return;
+    making = true;
+    makeFailed = false;
+    const blueprint = blueprintOf(sandbox.idea);
+    const meta = ideaMeta(sandbox.idea);
+    /** @type {string | null} */
+    let to = null;
+    if (member) {
+      const words = meta.words ? ` · their words: ${meta.words}` : '';
+      to = await proposeAsMember(blueprint, `Built in the 1lev1 story on the site (/play): ${ideaTitle}${words}`);
+    } else {
+      const draft = sandbox.draft ?? (await requestDraft(blueprint, $locale, { meta, mode: 'play' }));
+      if (draft) {
+        sandbox.draft = draft;
+        to = signupUrl(draft);
+      }
+    }
+    if (!alive) return;
+    if (to) {
+      await goto(to);
+      return;
+    }
+    making = false;
+    makeFailed = true;
+  }
 
   // ── The story ─────────────────────────────────────────────────────────
   onMount(() => {
@@ -157,7 +209,8 @@
   }
 
   $effect(() => {
-    if (phase !== 'finale') return;
+    // A visitor's own browser does not wander off to the next visitor.
+    if (phase !== 'finale' || !kiosk) return;
     /** @type {ReturnType<typeof setTimeout>} */
     let timer;
     const arm = () => {
@@ -233,7 +286,7 @@
                 <path d={pathTo(r.x)} class="rail" />
                 {#each [0, 1, 2] as k (k)}
                   <!-- Hidden until it starts moving: before its turn a coin sits at 0,0. -->
-                  <circle r="11" class="coin" visibility="hidden">
+                  <circle r={sw < 600 ? 7 : 11} class="coin" visibility="hidden">
                     <set attributeName="visibility" to="visible" begin="{0.4 + i * 0.25 + k * 0.45}s" fill="freeze" />
                     <animateMotion
                       dur="1.6s"
@@ -259,7 +312,7 @@
               class="payee"
               class:me={id === ME}
               bind:clientHeight={payeeH}
-              style="transform: translate(calc(-50% + {(row[i]?.x ?? sw / 2) - sw / 2}px), 0); --c:{colorOf(id)}"
+              style="transform: translate(calc(-50% + {(row[i]?.x ?? sw / 2) - sw / 2}px), 0); --c:{colorOf(id)}; --slot:{sw / Math.max(1, rows.length)}px"
               in:fly={{ y: 20, duration: 400, delay: 200 + i * 120 }}
             >
               <span class="payee-face"><Face hue={hueOf(id)} variant={variantOf(id)} me={id === ME} /></span>
@@ -280,6 +333,52 @@
           <span class="ltr:-scale-x-100 inline-block" aria-hidden="true">←</span>
         </button>
       </footer>
+    </div>
+  {:else if !kiosk}
+    <div class="finale play-finale" in:fade={{ duration: 500 }}>
+      <div class="words">
+        <h1 class="ex-display">{$t('exhibit.creation.finale')}</h1>
+        <p class="scan">{$t('exhibit.play.ready')}</p>
+        <p class="keeps">{member ? $t('exhibit.play.honestMember') : $t('exhibit.play.honest')}</p>
+        <button
+          type="button"
+          class="ex-btn ex-btn-primary make"
+          use:focusOnMount
+          disabled={making}
+          aria-busy={making}
+          onclick={makeReal}
+        >
+          {#if making}
+            <span class="spinner small" aria-hidden="true"></span>
+            {$t('exhibit.creation.preparing')}
+          {:else}
+            {member ? $t('exhibit.play.ctaMember') : $t('exhibit.play.cta')}
+            <span class="ltr:-scale-x-100 inline-block" aria-hidden="true">←</span>
+          {/if}
+        </button>
+        {#if makeFailed}
+          <p class="error" role="alert">
+            {$t('exhibit.play.error')}
+            <a href={member ? '/moach' : '/hascama'}>{$t('exhibit.play.errorLink')}</a>
+          </p>
+        {/if}
+        <button type="button" class="ex-btn ex-btn-ghost restart" onclick={() => sandbox.reset()}>
+          {$t('exhibit.play.again')}
+        </button>
+      </div>
+
+      <div class="code">
+        <div class="bloom done-bloom" style="--fill:1" in:scale={{ start: 0.85, duration: 500 }}>
+          <IdeaGlyph kind={sandbox.idea?.key === 'custom' ? 'own' : (sandbox.idea?.key ?? 'own')} size={110} />
+          <span class="bloom-title" dir="auto">{ideaTitle}</span>
+        </div>
+        <span class="partners" aria-hidden="true">
+          {#each rows as r (r.uid)}
+            {@const id = String(r.uid)}
+            <span class="mini"><Face hue={hueOf(id)} variant={variantOf(id)} me={id === ME} /></span>
+          {/each}
+        </span>
+      </div>
     </div>
   {:else}
     <div class="finale" in:fade={{ duration: 500 }}>
@@ -747,6 +846,224 @@
   @keyframes spin {
     to {
       transform: rotate(360deg);
+    }
+  }
+
+  /* ── /play's finale: the rikma itself where the kiosk shows its QR ──── */
+  .play-finale .make {
+    margin-top: 0.5rem;
+  }
+  .play-finale .make:disabled {
+    opacity: 0.85;
+    transform: none;
+  }
+  .spinner.small {
+    width: 1.1em;
+    height: 1.1em;
+    border-width: 3px;
+    border-color: #fff;
+  }
+  .error a {
+    color: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+  }
+  .done-bloom {
+    width: clamp(220px, 22vw, 380px);
+  }
+  .partners {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .partners .mini {
+    width: 46px;
+    height: 46px;
+  }
+
+  /* ── A phone, a short window ───────────────────────────────────────── */
+  @media (max-width: 900px), (max-height: 560px) {
+    .create {
+      padding: 0.25rem 0.9rem 1rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 7vw, 2.4rem);
+    }
+    .sub {
+      font-size: 1rem;
+    }
+
+    .later {
+      font-size: 2rem;
+    }
+    .timeline {
+      width: 80%;
+    }
+    .story-body {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      gap: 1.25rem;
+      padding-inline: 0;
+    }
+    .bloom {
+      width: 170px;
+      padding: 1rem;
+      gap: 0.3rem;
+      border-width: 4px;
+    }
+    .bloom :global(.glyph) {
+      width: 56px;
+      height: 56px;
+    }
+    .bloom-title {
+      font-size: 1.05rem;
+    }
+    .done-list {
+      width: 100%;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+    .done-list li {
+      gap: 0.6rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 1rem;
+      border-width: 2.5px;
+    }
+    .mini {
+      width: 38px;
+      height: 38px;
+    }
+    .done-label {
+      font-size: 0.98rem;
+    }
+    .tick {
+      font-size: 1.2rem;
+    }
+    .story-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75rem;
+      min-height: 0;
+      text-align: center;
+    }
+    .hours {
+      font-size: 1.05rem;
+    }
+    .sale-card {
+      align-items: center;
+      padding: 0.7rem 1rem;
+    }
+    .sale-title {
+      font-size: 0.95rem;
+    }
+    .sale-amount {
+      font-size: 1.5rem;
+    }
+
+    /* The split keeps its coins: the scene gets a height of its own, and the
+       partners stand narrow enough for five across a phone. */
+    .scene {
+      height: min(430px, 62dvh);
+      min-height: 330px;
+    }
+    .holder {
+      width: 132px;
+      box-shadow: 0 0 0 8px rgba(212, 161, 42, 0.14);
+      border-width: 4px;
+    }
+    .holder-sum {
+      font-size: 1.5rem;
+    }
+    .holder-what {
+      font-size: 0.8rem;
+      padding-inline: 0.6rem;
+      line-height: 1.15;
+    }
+    .payee {
+      width: calc(var(--slot, 20vw) - 6px);
+      padding: 0.4rem 0.15rem;
+      border-radius: 0.9rem;
+      border-width: 2px;
+    }
+    .payee-face {
+      width: 38px;
+      height: 38px;
+    }
+    .payee-name {
+      font-size: 0.8rem;
+      line-height: 1.1;
+    }
+    .payee-amount {
+      font-size: 0.85rem;
+      line-height: 1.15;
+    }
+    .payee-pct {
+      font-size: 0.72rem;
+    }
+    .bar {
+      position: sticky;
+      bottom: 0;
+      justify-content: center;
+      padding: 0.75rem 0;
+      background: linear-gradient(transparent, var(--ex-cream) 35%);
+    }
+    .bar > span:empty {
+      display: none;
+    }
+
+    .finale {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding: 0.5rem 0 1rem;
+    }
+    .finale h1 {
+      font-size: clamp(2rem, 9vw, 2.8rem);
+    }
+    .words {
+      align-items: stretch;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    .scan {
+      font-size: 1.2rem;
+    }
+    .keeps {
+      font-size: 0.98rem;
+    }
+    .keep-form {
+      padding: 0.9rem;
+    }
+    .fields {
+      flex-direction: column;
+    }
+    .fields input {
+      font-size: 1.05rem;
+    }
+    .agree {
+      font-size: 0.95rem;
+      text-align: start;
+    }
+    /* The rikma (or the QR) first on a phone: it is what the words are about. */
+    .code {
+      order: -1;
+      gap: 0.6rem;
+    }
+    .code :global(.qr) {
+      max-width: min(300px, 80vw);
+      height: auto;
+    }
+    .done-bloom {
+      width: 180px;
+    }
+    .partners .mini {
+      width: 36px;
+      height: 36px;
+    }
+  }
+  /* A phone on its side: a bar pinned over a 390px-high screen hides most of
+     the scene, so there it simply ends the page. */
+  @media (max-height: 560px) {
+    .bar {
+      position: static;
     }
   }
 </style>

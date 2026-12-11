@@ -3,14 +3,18 @@
   keeps gathering into a heart (ExhibitShell sets `attract`), and three short
   lines take turns underneath, so the screen still tells the story to someone
   watching from across the hall.
+
+  On the public page (/play) a line above the question says what this is —
+  the visitor came from a link, not from walking up to a stand — and the
+  "or press Enter" under the button, a kiosk's keyboard hint, is left out.
 -->
 <script>
   import { onMount } from 'svelte';
   import { fade, fly } from 'svelte/transition';
   import { t } from '$lib/translations';
 
-  /** @type {{ sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox }} */
-  let { sandbox } = $props();
+  /** @type {{ sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox, mode?: import('$lib/exhibit/types').StoryMode }} */
+  let { sandbox, mode = 'kiosk' } = $props();
 
   const WHISPERS = ['whisper1', 'whisper2', 'whisper3'];
   let shown = $state(0);
@@ -25,6 +29,9 @@
 </script>
 
 <section class="welcome">
+  {#if mode === 'play'}
+    <p class="kicker" in:fade={{ duration: 700 }}>{$t('exhibit.play.kicker')}</p>
+  {/if}
   <h1 class="ex-display" in:fly={{ y: 30, duration: 900 }}>{$t('exhibit.welcome.question')}</h1>
 
   <div class="whispers" aria-live="off">
@@ -38,7 +45,11 @@
       {$t('exhibit.welcome.cta')}
       <span class="arrow ltr:-scale-x-100" aria-hidden="true">←</span>
     </button>
-    <span class="enter">{$t('exhibit.welcome.pressEnter')}</span>
+    {#if mode === 'kiosk'}
+      <span class="enter">{$t('exhibit.welcome.pressEnter')}</span>
+    {:else}
+      <span class="enter">{$t('exhibit.play.howLong')}</span>
+    {/if}
   </div>
 </section>
 
@@ -57,6 +68,14 @@
     font-size: clamp(3.5rem, 7vw, 9rem);
     color: var(--ex-ink);
     text-shadow: 0 2px 30px rgba(255, 250, 242, 0.9);
+    text-wrap: balance;
+  }
+  .kicker {
+    margin: 0;
+    max-width: 40ch;
+    font-size: clamp(1.1rem, 1.6vw, 1.9rem);
+    font-weight: 700;
+    color: var(--ex-ink-soft);
     text-wrap: balance;
   }
   .whispers {
@@ -88,6 +107,22 @@
   .enter {
     color: var(--ex-ink-soft);
     font-size: clamp(1rem, 1.2vw, 1.4rem);
+  }
+  @media (max-width: 900px), (max-height: 560px) {
+    .welcome {
+      gap: 1.25rem;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+    h1 {
+      font-size: clamp(2.3rem, 11vw, 3.6rem);
+    }
+    .whispers {
+      font-size: 1.3rem;
+    }
+    .cta {
+      min-height: 64px;
+      font-size: 1.4rem;
+    }
   }
   @keyframes breathe {
     50% {

@@ -35,10 +35,12 @@ export function cleanMeta(raw: unknown): ExhibitMeta {
 }
 
 const HEAD = 'Built at the 1lev1 exhibition stand: ';
+/** The same story played on the site (/play), in the visitor's own browser. */
+const PLAY_HEAD = 'Built in the 1lev1 story on the site (/play): ';
 
-export function exhibitSourceText(name: string, meta: ExhibitMeta): string {
+export function exhibitSourceText(name: string, meta: ExhibitMeta, origin: 'kiosk' | 'play' = 'kiosk'): string {
   return [
-    HEAD + name,
+    (origin === 'play' ? PLAY_HEAD : HEAD) + name,
     ...(meta.source ? [`source: ${meta.source}`] : []),
     ...(meta.words ? [`visitor wrote: ${meta.words}`] : [])
   ].join('\n');

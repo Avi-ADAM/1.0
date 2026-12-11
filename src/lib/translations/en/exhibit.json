@@ -293,5 +293,20 @@
     "error": "Something went wrong. Please try again.",
     "expired": "The link from the fair is no longer active, but you can start from here.",
     "sentMailed": "Got it! We've also sent you the link by email 💗"
+  },
+  "play": {
+    "metaTitle": "Play it · what would happen if you were part of 1💗1",
+    "metaDescription": "Three minutes, one idea: choose what to create, find partners, agree together and watch the profit split. At the end, the rikma you built can become real.",
+    "kicker": "Play it and see what would happen if you were part of 1💗1",
+    "howLong": "Three minutes. No signup.",
+    "toSite": "To the 1💗1 site",
+    "ready": "The rikma you just played can become real.",
+    "honest": "Sign up and it is waiting for you inside, with every part. The people in the game are imaginary: what you gave them stays open, so real partners can join.",
+    "honestMember": "It opens in your account as a draft to review, with every part. The people in the game are imaginary: what you gave them stays open, so real partners can join.",
+    "cta": "Sign up and open this rikma",
+    "ctaMember": "Open this rikma",
+    "error": "We could not keep the rikma right now.",
+    "errorLink": "You can start from here",
+    "again": "Play again with another idea"
   }
 }

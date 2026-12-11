@@ -123,9 +123,13 @@ onMessage(messaging, (payload) => {
   // no floating accessibility button on top of it.
   const KIOSK = /^\/exhibit(?:\/|$)/;
   let kiosk = $derived(KIOSK.test(page.route.id ?? ''));
+  // The same story as a public page (/play): no bar and no bot over the
+  // game either, but a member of the public keeps the accessibility button.
+  const PLAY = /^\/play(?:\/|$)/;
+  let story = $derived(kiosk || PLAY.test(page.route.id ?? ''));
   let showBar = $derived(
     $showFoot &&
-      !kiosk &&
+      !story &&
       !GROUPED.test(page.route.id ?? '') &&
       !AUTH_ROUTES.test(page.url.pathname)
   );
@@ -339,7 +343,7 @@ onMessage(messaging, (payload) => {
   {#if showBar}
     <MobileFooter isAuthed={!!data?.loggedIn} />
   {/if}
-  {#if !kiosk}
+  {#if !story}
     <Bot {data} />
   {/if}
   {#if data?.loggedIn}

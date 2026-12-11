@@ -36,6 +36,7 @@ const ROOTS = [
     'src/routes/(reg)/moach/[projectId]/context',
     // The fair kiosk (PLAN_EXHIBITION_MODE): clean from its first commit.
     'src/routes/exhibit',
+    'src/routes/play',
     'src/lib/components/exhibit',
     'src/routes/(reg)/concierge',
     'src/routes/(regandnon)/wish',

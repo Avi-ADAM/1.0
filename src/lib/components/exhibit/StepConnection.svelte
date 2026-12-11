@@ -744,4 +744,179 @@
   .skill:disabled {
     opacity: 0.4;
   }
+
+  /* ── A phone, a short window ─────────────────────────────────────────
+     Two columns of people around a ring of parts need a wide screen. Here
+     the scene reads top to bottom instead: the centre that answers, the
+     parts as chips, the people in a grid. The threads give way to colour —
+     a tapped person lights the parts that fit them (the same `lit`/`dim`
+     the threads follow), and the centre says why. Tap a person, then a
+     part, exactly as with the mouse. */
+  @media (max-width: 900px), (max-height: 560px) {
+    .conn {
+      padding: 0.25rem 0.75rem 0;
+      gap: 0.75rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 7vw, 2.4rem);
+    }
+    .sub {
+      font-size: 1rem;
+    }
+    .scene {
+      min-height: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: safe center;
+      gap: 0.9rem;
+    }
+    .threads {
+      display: none;
+    }
+    .core {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: none;
+      width: auto;
+      aspect-ratio: auto;
+      min-height: 7.5rem;
+      border-radius: 1.5rem;
+      padding: 0.8rem 1rem;
+      gap: 0.25rem;
+      border-width: 3px;
+      box-shadow: 0 10px 26px rgba(58, 36, 24, 0.1);
+    }
+    .core :global(.glyph) {
+      width: 40px;
+      height: 40px;
+    }
+    .core-title {
+      font-size: 1.1rem;
+    }
+    .core-kicker,
+    .fits {
+      font-size: 1rem;
+    }
+    .fits {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.15rem 0.8rem;
+    }
+    .because {
+      font-size: 0.85rem;
+    }
+    .parts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .people {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.6rem 0.25rem;
+    }
+    .parts li,
+    .people li {
+      position: static;
+      /* Their place on the big screen's ring, set inline, means nothing here. */
+      transform: none !important;
+    }
+    .chip {
+      max-width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.92rem;
+      border-width: 2.5px;
+    }
+    .chip.lit,
+    .chip.picked,
+    .chip.mine {
+      transform: scale(1.04);
+    }
+    .person {
+      width: 100%;
+      padding: 0;
+    }
+    .person :global(.orb) {
+      width: 100%;
+    }
+    .person :global(.disc) {
+      width: min(52px, 100%);
+      border-width: 3px;
+    }
+    .person :global(.num) {
+      top: -4px;
+      inset-inline-start: -4px;
+      width: 1.2rem;
+      height: 1.2rem;
+      font-size: 0.7rem;
+    }
+    .person :global(.check) {
+      width: 1.3rem;
+      height: 1.3rem;
+      font-size: 0.75rem;
+      border-width: 2px;
+    }
+    .person :global(.name) {
+      margin-top: 0.2rem;
+      font-size: 0.85rem;
+    }
+    .person :global(.tag) {
+      font-size: 0.68rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bar {
+      position: sticky;
+      bottom: 0;
+      z-index: 5;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.4rem;
+      padding: 0.75rem 0 0.75rem;
+      background: linear-gradient(transparent, var(--ex-cream) 30%);
+      text-align: center;
+    }
+    .circle {
+      font-size: 0.95rem;
+    }
+    .picker-wrap {
+      position: fixed;
+      padding: 0.75rem;
+    }
+    .picker {
+      width: 100%;
+      max-height: calc(100dvh - 1.5rem);
+      overflow-y: auto;
+      gap: 0.75rem;
+      padding: 1.25rem 1rem;
+      border-radius: 1.5rem;
+    }
+    .picker h2 {
+      font-size: 1.7rem;
+    }
+    .skills {
+      gap: 0.5rem;
+    }
+    .skill {
+      min-height: 44px;
+      font-size: 1rem;
+      padding: 0.3em 0.9em;
+    }
+  }
+  /* A phone on its side: a bar pinned over a 390px-high screen hides most of
+     the scene, so there it simply ends the page. */
+  @media (max-height: 560px) {
+    .bar {
+      position: static;
+    }
+  }
 </style>

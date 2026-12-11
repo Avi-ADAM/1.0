@@ -7,6 +7,12 @@
  * nothing is sent to Strapi.
  */
 
+/**
+ * Where the story is played: the fair's kiosk (`/exhibit`), or the public page
+ * of the same story in a visitor's own browser, phone or computer (`/play`).
+ */
+export type StoryMode = 'kiosk' | 'play';
+
 /** The fair's own small skill vocabulary. Labels live in `exhibit.skills.*`. */
 export const SKILLS = [
   'design',

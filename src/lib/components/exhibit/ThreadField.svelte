@@ -166,6 +166,11 @@
     function onLeave() {
       pointer.x = pointer.y = -1e4;
     }
+    // A finger, unlike a mouse, is not still there after it lifts: without
+    // this the dots kept gathering where a phone was last tapped.
+    function onUp(/** @type {PointerEvent} */ e) {
+      if (e.pointerType !== 'mouse') onLeave();
+    }
     function onVisibility() {
       cancelAnimationFrame(raf);
       if (!document.hidden && !still) raf = requestAnimationFrame(frame);
@@ -182,12 +187,16 @@
     });
     ro.observe(el);
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
+    window.addEventListener('pointercancel', onUp, { passive: true });
     document.addEventListener('pointerleave', onLeave);
     document.addEventListener('visibilitychange', onVisibility);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
       document.removeEventListener('pointerleave', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
     };

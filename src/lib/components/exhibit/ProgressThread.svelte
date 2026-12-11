@@ -108,6 +108,55 @@
       box-shadow: 0 0 0 14px rgba(212, 161, 42, 0.08);
     }
   }
+  /* A phone: smaller knots, and only the current step keeps its name. */
+  @media (max-width: 900px) {
+    .thread ol {
+      gap: clamp(0.45rem, 3vw, 1.2rem);
+    }
+    .thread ol::before {
+      top: 10px;
+      inset-inline: 10px;
+    }
+    .knot {
+      width: 22px;
+      height: 22px;
+      border-width: 2.5px;
+    }
+    .current .knot {
+      box-shadow: 0 0 0 5px rgba(212, 161, 42, 0.22);
+    }
+    button {
+      gap: 0.2rem;
+      min-width: 24px;
+    }
+    .step-label {
+      font-size: 0.75rem;
+    }
+    li:not(.current) .step-label {
+      display: none;
+    }
+    li.current .step-label {
+      position: absolute;
+      top: 100%;
+      margin-top: 0.1rem;
+      color: var(--ex-ink);
+    }
+  }
+  @media (max-width: 360px) {
+    .thread ol {
+      gap: 0.3rem;
+    }
+    .knot {
+      width: 19px;
+      height: 19px;
+    }
+    .thread ol::before {
+      top: 8.5px;
+    }
+    button {
+      min-width: 21px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .current .knot {
       animation: none;

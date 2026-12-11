@@ -407,6 +407,32 @@ describe('handoff', () => {
     expect(await requestDraft({}, 'he', { fetchImpl: ok as never })).toEqual({ shareKey: 'k', token: 't' });
   });
 
+  it('/play asks for a play draft and sends a guest to the agreement with it', async () => {
+    const { requestDraft, signupUrl } = await import('./handoff');
+    const ok = vi.fn(async (_u: string, _i: RequestInit) => new Response(JSON.stringify({ ok: true, shareKey: 'k', token: 'a.b' })));
+    await requestDraft({ x: 1 }, 'en', { fetchImpl: ok as never, mode: 'play' });
+    expect(JSON.parse(String(ok.mock.calls[0][1].body))).toMatchObject({ mode: 'play', lang: 'en' });
+    await requestDraft({ x: 1 }, 'en', { fetchImpl: ok as never });
+    expect(JSON.parse(String(ok.mock.calls[1][1].body))).not.toHaveProperty('mode');
+    expect(signupUrl({ shareKey: 'k', token: 'a.b+c' })).toBe('/hascama?agent=a.b%2Bc');
+  });
+
+  it('a member who played lands on the review screen of their own import, or gets null', async () => {
+    const { proposeAsMember } = await import('./handoff');
+    const ok = vi.fn(async (_u: string, _i: RequestInit) =>
+      new Response(JSON.stringify({ success: true, data: { sessionId: '42', reviewUrl: 'https://www.1lev1.com/moach/import/42' } }))
+    );
+    expect(await proposeAsMember({ x: 1 }, 'from /play', { fetchImpl: ok as never })).toBe('/moach/import/42');
+    expect(JSON.parse(String(ok.mock.calls[0][1].body))).toMatchObject({
+      actionKey: 'proposeRikmaBlueprint',
+      params: { blueprint: { x: 1 }, sourceText: 'from /play', via: 'site' }
+    });
+    const refused = vi.fn(async () => new Response(JSON.stringify({ success: false }), { status: 401 }));
+    expect(await proposeAsMember({}, '', { fetchImpl: refused as never })).toBeNull();
+    const offline = vi.fn(async () => Promise.reject(new Error('offline')));
+    expect(await proposeAsMember({}, '', { fetchImpl: offline as never })).toBeNull();
+  });
+
   it('a changed plan forgets the draft', async () => {
     const { ExhibitSandbox } = await import('./sandbox.svelte');
     const sb = new ExhibitSandbox();

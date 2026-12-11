@@ -19,6 +19,12 @@ import { cleanMeta, exhibitSourceText } from './meta';
 
 /** How long the QR keeps working — the fair, and the weeks after it. */
 export const EXHIBIT_DRAFT_DAYS = 30;
+/**
+ * A draft from /play goes straight into the signup in the same tab, so it
+ * needs to outlive only an interrupted signup (the confirmation mail, a
+ * phone put down for the evening), not a fair and the weeks after it.
+ */
+export const PLAY_DRAFT_DAYS = 7;
 const DAY = 86_400_000;
 const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'zh'];
 
@@ -31,7 +37,9 @@ export async function createExhibitDraft(
   lang: unknown,
   deps: { strapi: StrapiLike; fetch?: typeof fetch; now?: Date },
   /** Where the idea came from and the visitor's own words (§9 G1) — kept for the lead. */
-  meta: unknown = null
+  meta: unknown = null,
+  /** The fair's kiosk, or the public page of the same story (§10). */
+  origin: 'kiosk' | 'play' = 'kiosk'
 ): Promise<ExhibitDraft> {
   const bp = parseBlueprint(raw);
   if (!bp.ok) return { ok: false, reason: 'invalid' };
@@ -40,7 +48,8 @@ export async function createExhibitDraft(
   if (v.products.length + v.missions.length + v.resources.length > MAX_PUBLIC_ROWS) return { ok: false, reason: 'too-big' };
 
   const now = deps.now ?? new Date();
-  const until = new Date(now.getTime() + EXHIBIT_DRAFT_DAYS * DAY).toISOString();
+  const days = origin === 'play' ? PLAY_DRAFT_DAYS : EXHIBIT_DRAFT_DAYS;
+  const until = new Date(now.getTime() + days * DAY).toISOString();
   const language = typeof lang === 'string' && LANGS.includes(lang) ? lang : 'he';
 
   const row = await createSession(
@@ -52,7 +61,7 @@ export async function createExhibitDraft(
       state: blueprintToState(v, { origin: 'agent' }).state,
       startedVia: 'agent',
       lang: language,
-      sourceText: exhibitSourceText(v.fields.name, cleanMeta(meta)),
+      sourceText: exhibitSourceText(v.fields.name, cleanMeta(meta), origin),
       claimEmail: null,
       claimExpiresAt: until
     },
@@ -63,7 +72,7 @@ export async function createExhibitDraft(
     { sid: row.id, name: '', email: '', countryIds: [], intent: 'idea', lang: language },
     now.getTime(),
     undefined,
-    EXHIBIT_DRAFT_DAYS * DAY
+    days * DAY
   );
   return { ok: true, sessionId: row.id, shareKey, token, expiresAt: until };
 }

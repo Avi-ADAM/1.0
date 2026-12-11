@@ -86,8 +86,9 @@ export const ROUTED = {
     // /partnership: how a founder's dream becomes a working rikma.
     vision: at('/vision'),
     // The fair kiosk (docs/inprogress/PLAN_EXHIBITION_MODE.md), and the rikma preview
-    // its QR opens on the visitor's phone (the "take it home" banner).
-    exhibit: at('/exhibit', '/preview/rikma'),
+    // its QR opens on the visitor's phone (the "take it home" banner), and the
+    // same story as a public page for the site's visitors (/play).
+    exhibit: at('/exhibit', '/preview/rikma', '/play'),
     // The "looking for a venture to join" track. The homepage's discovery
     // strip keeps its own copy in `home`; this is the page behind it.
     join: at('/join'),

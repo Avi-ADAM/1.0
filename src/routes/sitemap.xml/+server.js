@@ -88,6 +88,7 @@ const PAGES = [
   // The animated map of what a rikma is made of and where each reader comes in.
   { path: '/structure', lastmod: '2026-11-28T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/vision', lastmod: '2026-10-25T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
+  { path: '/play', lastmod: '2026-12-11T00:00:00+00:00', priority: '0.8', changefreq: 'monthly' },
   { path: '/join', lastmod: '2026-09-05T00:00:00+00:00', priority: '0.85', changefreq: 'weekly' },
   { path: '/flexible-work', lastmod: '2026-09-05T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
   { path: '/freelance', lastmod: '2026-11-14T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },

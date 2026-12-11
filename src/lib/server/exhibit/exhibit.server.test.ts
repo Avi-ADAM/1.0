@@ -4,7 +4,7 @@ vi.mock('$env/dynamic/private', () => ({
   env: { OAUTH_SECRET: 'test-secret-that-is-definitely-long-enough-0123456789' }
 }));
 
-const { createExhibitDraft, EXHIBIT_DRAFT_DAYS } = await import('./draft');
+const { createExhibitDraft, EXHIBIT_DRAFT_DAYS, PLAY_DRAFT_DAYS } = await import('./draft');
 const { exhibitLeadParams, EXHIBIT_CONSENT_TEXT } = await import('./lead');
 const { openSignupToken } = await import('$lib/server/assistant/signupToken.js');
 const { loadByShareKey } = await import('$lib/server/assistant/session.js');
@@ -83,6 +83,19 @@ describe('createExhibitDraft', () => {
     const r2 = await createExhibitDraft(blueprint, 'he', { strapi, now }, { source: 'evil:<x>' });
     if (!r2.ok) throw new Error('draft failed');
     expect(parseExhibitSourceText(strapi.rows.get(r2.sessionId).sourceText).source).toBeNull();
+  });
+
+  it('keeps a /play draft for a week, says where it was built, and its token dies with it', async () => {
+    const strapi = fakeStrapi();
+    const r = await createExhibitDraft(blueprint, 'he', { strapi, now }, { source: 'template:mural' }, 'play');
+    if (!r.ok) throw new Error('draft failed');
+    const row = strapi.rows.get(r.sessionId);
+    expect(row.claimExpiresAt).toBe(new Date(now.getTime() + PLAY_DRAFT_DAYS * 86_400_000).toISOString());
+    expect(row.sourceText.split('\n')[0]).toBe('Built in the 1lev1 story on the site (/play): ציור קיר לשכונה');
+    const { parseExhibitSourceText } = await import('./meta');
+    expect(parseExhibitSourceText(row.sourceText).source).toBe('template:mural');
+    expect(openSignupToken(r.token, now.getTime() + 6 * 86_400_000)).toMatchObject({ sid: r.sessionId });
+    expect(openSignupToken(r.token, now.getTime() + 8 * 86_400_000)).toBeNull();
   });
 
   it('refuses anything that is not an idea blueprint without partners', async () => {

@@ -715,4 +715,135 @@
     font-weight: 800;
     color: var(--ex-pink-deep);
   }
+
+  /* ── A phone, a short window ─────────────────────────────────────────
+     One column: the parts (or the answers), then the ownership ring, and the
+     bar stuck to the bottom of the screen with its buttons one under the
+     other. The frame scrolls, not the step. */
+  @media (max-width: 900px), (max-height: 560px) {
+    .part {
+      overflow: visible;
+      padding: 0.25rem 0.75rem 0;
+      gap: 0.9rem;
+    }
+    h1 {
+      font-size: clamp(1.7rem, 7vw, 2.4rem);
+    }
+    .sub {
+      font-size: 1rem;
+    }
+    .body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+    .tasks {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+    }
+    .task {
+      padding: 0.7rem 0.9rem;
+      border-radius: 1.1rem;
+      border-width: 2.5px;
+    }
+    .task-label {
+      font-size: 1.1rem;
+    }
+    .facts {
+      font-size: 0.88rem;
+    }
+    .owners {
+      gap: 0.45rem;
+    }
+    .owner {
+      width: 44px;
+    }
+    .owner:hover {
+      transform: none;
+    }
+    .open-tag {
+      font-size: 0.85rem;
+    }
+    .answers {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.6rem;
+    }
+    .answer {
+      padding: 0.7rem 0.9rem;
+      border-radius: 1.2rem;
+    }
+    .face {
+      width: 48px;
+    }
+    .who {
+      font-size: 1.1rem;
+    }
+    .their-parts,
+    .bubble {
+      font-size: 0.9rem;
+    }
+    .said {
+      font-size: 0.95rem;
+    }
+    .side {
+      padding: 0.9rem;
+      border-radius: 1.4rem;
+    }
+    .side h2 {
+      font-size: 1.2rem;
+    }
+    .pie-empty,
+    .open-value {
+      font-size: 0.95rem;
+    }
+    .bar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+      padding: 0.75rem 0;
+      text-align: center;
+    }
+    .bar > span:empty {
+      display: none;
+    }
+    .assist {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem;
+    }
+    .note {
+      font-size: 0.9rem;
+    }
+    .counter {
+      flex-direction: column !important;
+      align-items: stretch;
+      gap: 0.6rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: 1.2rem;
+    }
+    .tip {
+      font-size: 1rem;
+    }
+    .row {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .silence {
+      gap: 0.8rem;
+      text-align: start;
+    }
+    .clock {
+      width: 52px;
+      height: 52px;
+      flex: 0 0 auto;
+    }
+    .silence-title {
+      font-size: 1.05rem;
+    }
+    .silence-rule {
+      font-size: 0.9rem;
+    }
+    .signed-msg {
+      font-size: 1.35rem;
+    }
+  }
 </style>

@@ -12,6 +12,12 @@
     - the idle reset.
   The kiosk's tokens (`--ex-*`) and shared classes (`.ex-btn`, `.ex-display`)
   live here, so a step only lays out its own scene.
+
+  `mode="play"` is the same story as a public page (/play): no full screen, no
+  idle reset and no keys hint, and the heart on the first screen leads back to
+  the site. On a phone or any small screen — in either mode — the frame
+  scrolls instead of squeezing, and every size below steps down (the `@media`
+  rules here and in each step; none of them reaches a 1920×1080 kiosk).
 -->
 <script>
   import { onMount } from 'svelte';
@@ -25,19 +31,29 @@
   /**
    * @type {{
    *   sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox,
+   *   mode?: import('$lib/exhibit/types').StoryMode,
    *   idleSeconds?: number,
    *   fullscreen?: boolean,
    *   children: import('svelte').Snippet
    * }}
    */
-  let { sandbox, idleSeconds = 75, fullscreen = true, children } = $props();
+  let { sandbox, mode = 'kiosk', idleSeconds = 75, fullscreen = true, children } = $props();
+
+  let kiosk = $derived(mode === 'kiosk');
+  // The kiosk speaks he/en; a visitor who came to /play in another language
+  // keeps theirs on offer too.
+  let langs = $derived(
+    kiosk || ['he', 'en'].includes($locale)
+      ? /** @type {('he'|'en'|'ar'|'ru'|'es'|'zh')[]} */ (['he', 'en'])
+      : /** @type {('he'|'en'|'ar'|'ru'|'es'|'zh')[]} */ (['he', 'en', $locale])
+  );
 
   /** @param {EventTarget | null} el */
   const isTyping = (el) =>
     el instanceof HTMLElement && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 
   function enterFullscreen() {
-    if (!fullscreen || document.fullscreenElement || !document.fullscreenEnabled) return;
+    if (!kiosk || !fullscreen || document.fullscreenElement || !document.fullscreenEnabled) return;
     document.documentElement.requestFullscreen?.().catch(() => {});
   }
 
@@ -82,19 +98,26 @@
 
 <svelte:window onkeydown={onKey} onpointerdown={enterFullscreen} />
 
-<div class="exhibit" class:welcome={sandbox.isFirst}>
+<div class="exhibit" class:welcome={sandbox.isFirst} class:play={!kiosk}>
   <ThreadField attract={sandbox.step === 'welcome'} gather={sandbox.step === 'idea' && !!sandbox.idea} />
 
   <header class="ex-top">
-    <button
-      type="button"
-      class="home"
-      onclick={() => sandbox.reset()}
-      aria-label={$t('exhibit.chrome.home')}
-      title={$t('exhibit.chrome.home')}
-    >
-      <span aria-hidden="true">1💗1</span>
-    </button>
+    {#if !kiosk && sandbox.isFirst}
+      <!-- On the public page the first screen's heart is the way back to the site. -->
+      <a class="home" href="/" aria-label={$t('exhibit.play.toSite')} title={$t('exhibit.play.toSite')}>
+        <span aria-hidden="true">1💗1</span>
+      </a>
+    {:else}
+      <button
+        type="button"
+        class="home"
+        onclick={() => sandbox.reset()}
+        aria-label={$t('exhibit.chrome.home')}
+        title={$t('exhibit.chrome.home')}
+      >
+        <span aria-hidden="true">1💗1</span>
+      </button>
+    {/if}
 
     {#if !sandbox.isFirst}
       <ProgressThread {sandbox} />
@@ -102,16 +125,19 @@
       <span></span>
     {/if}
 
-    <LangSwitch codes={['he', 'en']} big />
+    <span class="lang"><LangSwitch codes={langs} big={kiosk} /></span>
   </header>
 
   <main class="stage">
     {@render children()}
   </main>
 
-  <footer class="hint" aria-hidden="true">{$t('exhibit.chrome.keysHint')}</footer>
-
-  <IdleGuard active={!sandbox.isFirst} seconds={idleSeconds} onreset={() => sandbox.reset()} />
+  {#if kiosk}
+    <footer class="hint" aria-hidden="true">{$t('exhibit.chrome.keysHint')}</footer>
+    <IdleGuard active={!sandbox.isFirst} seconds={idleSeconds} onreset={() => sandbox.reset()} />
+  {:else}
+    <span></span>
+  {/if}
 </div>
 
 <style>
@@ -154,6 +180,7 @@
     padding: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 3vw, 3.5rem);
   }
   .home {
+    white-space: nowrap;
     font-size: clamp(1.6rem, 2vw, 2.4rem);
     font-weight: 800;
     color: var(--ex-ink);
@@ -166,6 +193,16 @@
     transition:
       transform 200ms ease,
       border-color 200ms ease;
+  }
+  /* A finger's size, not the kiosk's: the page is read from arm's length. */
+  .play .lang :global(.lang-btn) {
+    min-width: 40px;
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+  a.home {
+    text-decoration: none;
+    line-height: 1.5;
   }
   .home:hover {
     transform: scale(1.06);
@@ -248,6 +285,63 @@
   }
   .exhibit :global(button:disabled) {
     cursor: default;
+  }
+
+  /* ── Small screens: a phone, a short laptop window ─────────────────────
+     The frame scrolls rather than squeezing a scene below what a finger can
+     use, and the kiosk's sizes (read from three metres away) step down to a
+     hand's distance. A 1920×1080 kiosk never meets these rules. */
+  @media (max-width: 900px), (max-height: 560px) {
+    .exhibit {
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+    .stage {
+      flex: 1 0 auto;
+    }
+    .hint {
+      display: none;
+    }
+    .exhibit :global(.ex-btn) {
+      min-height: 54px;
+      padding: 0.5em 1.25em;
+      font-size: 1.15rem;
+    }
+  }
+  @media (max-width: 900px) {
+    .ex-top {
+      gap: 0.6rem;
+      padding: 0.6rem 0.75rem;
+    }
+    .home {
+      font-size: 1.05rem;
+      padding: 0.35em 0.7em;
+    }
+    .lang :global(.lang-btn) {
+      min-width: 40px;
+      padding: 9px 12px;
+      font-size: 15px;
+    }
+  }
+
+  /* The smallest phones (320px): every pixel of the top row counts. */
+  @media (max-width: 360px) {
+    .ex-top {
+      gap: 0.35rem;
+      padding-inline: 0.5rem;
+    }
+    .home {
+      font-size: 0.95rem;
+      padding: 0.3em 0.5em;
+    }
+    .lang :global(.lang-btn) {
+      min-width: 32px;
+      padding: 8px 7px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
