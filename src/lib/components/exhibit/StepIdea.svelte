@@ -40,7 +40,21 @@
   let phase = $state(startPhase());
   let text = $state('');
   /** The visitor's own words were answered by a ready idea, not a live draft. */
-  let nearestOnly = $state(false);
+  /** Back on this step with the visitor's own words answered by a ready idea. */
+  const ownByTemplate = () => sandbox.idea?.key === 'custom' && sandbox.idea.source !== 'ai';
+  let nearestOnly = $state(ownByTemplate());
+  /**
+   * The assistant was asked and did not answer (a fault, a quota, a slow
+   * model), so a ready idea stands in for the visitor's words. They typed one
+   * thing and see another, so the sprout says so plainly, names the similar
+   * idea, and offers to ask again. How many times it failed in a row.
+   */
+  // Read once on arrival: was the assistant asked for the idea now on screen?
+  // svelte-ignore state_referenced_locally
+  let aiFailed = $state((mode === 'play' || aiPass) && ownByTemplate() ? 1 : 0);
+  /** The words the visitor last sent, for "try again". */
+  // svelte-ignore state_referenced_locally
+  let lastWords = $state(sandbox.idea?.key === 'custom' ? sandbox.idea.title : '');
 
   const THINK_MS = 1700;
   const MIN_TEXT = 3;
@@ -58,12 +72,14 @@
     await wait(THINK_MS);
     if (!alive) return;
     sandbox.chooseTemplate(key);
+    aiFailed = 0;
     phase = 'sprout';
   }
 
   async function chooseOwn() {
     const words = text.trim();
     if (words.length < MIN_TEXT) return;
+    lastWords = words;
     phase = 'thinking';
     const round = sandbox.round;
     const ask = ++asked;
@@ -77,13 +93,24 @@
     if (draft) sandbox.chooseCustomDraft(words, draft);
     else sandbox.chooseCustomLocal(words);
     nearestOnly = !draft;
+    aiFailed = live && !draft ? aiFailed + 1 : 0;
     phase = 'sprout';
   }
 
   function another() {
     phase = 'choose';
     text = '';
+    aiFailed = 0;
   }
+
+  /** Ask the assistant again with the same words. */
+  function retry() {
+    text = lastWords;
+    chooseOwn();
+  }
+
+  /** The ready idea that stood in for the visitor's words. */
+  let similar = $derived(sandbox.idea?.basedOn ? $t(`exhibit.ideas.${sandbox.idea.basedOn}.title`) : '');
 
   /** @param {KeyboardEvent} e */
   function onKey(e) {
@@ -200,10 +227,24 @@
     </div>
   {:else if sandbox.idea}
     <div class="sprout" in:fade={{ duration: 400 }}>
-      <header>
-        <h1 class="ex-display">{$t('exhibit.idea.sproutTitle')}</h1>
-        <p class="sub">{$t('exhibit.idea.sproutSub')}</p>
-      </header>
+      {#if aiFailed && nearestOnly}
+        <!-- The visitor typed one idea and sees another: say why, first and plainly. -->
+        <div class="fallback" role="alert" in:fly={{ y: -12, duration: 400 }}>
+          <h1 class="ex-display">{$t('exhibit.idea.fallback.title')}</h1>
+          <p class="fallback-sub">{$t('exhibit.idea.fallback.sub', { idea: similar })}</p>
+          {#if aiFailed > 1}
+            <p class="fallback-again">{$t('exhibit.idea.fallback.again')}</p>
+          {/if}
+          <button type="button" class="ex-btn ex-btn-primary retry" onclick={retry}>
+            ↻ {$t('exhibit.idea.fallback.retry')}
+          </button>
+        </div>
+      {:else}
+        <header>
+          <h1 class="ex-display">{$t('exhibit.idea.sproutTitle')}</h1>
+          <p class="sub">{$t('exhibit.idea.sproutSub')}</p>
+        </header>
+      {/if}
 
       <div class="scene" bind:clientWidth={cw} bind:clientHeight={ch}>
         {#if cw && ch}
@@ -223,6 +264,8 @@
             <span class="center-title" dir="auto">{ideaTitle}</span>
             {#if sandbox.idea.source === 'ai'}
               <span class="badge ai">✦ {$t('exhibit.idea.aiBadge')}</span>
+            {:else if aiFailed && nearestOnly && similar}
+              <span class="badge similar">{$t('exhibit.idea.fallback.badge', { idea: similar })}</span>
             {:else if nearestOnly}
               <span class="badge">{$t('exhibit.idea.templateNote')}</span>
             {/if}
@@ -590,6 +633,46 @@
     color: var(--ex-ink-soft);
   }
 
+  /* ── The assistant failed: a ready idea stands in ───────────────── */
+  .fallback {
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: min(1100px, 100%);
+    padding: clamp(0.9rem, 1.6vh, 1.4rem) clamp(1.2rem, 2.5vw, 2.5rem);
+    border-radius: 1.8rem;
+    text-align: center;
+    background: linear-gradient(135deg, #fff, var(--ex-blush));
+    border: 3px solid var(--ex-pink);
+    box-shadow: 0 16px 40px rgba(184, 0, 105, 0.14);
+  }
+  .fallback h1 {
+    font-size: clamp(2rem, 3vw, 3.6rem);
+    color: var(--ex-pink-deep);
+  }
+  .fallback-sub {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.5vw, 1.8rem);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .fallback-again {
+    margin: 0;
+    font-size: clamp(1rem, 1.15vw, 1.4rem);
+    color: var(--ex-ink-soft);
+  }
+  .fallback .retry {
+    margin-top: 0.25rem;
+    min-height: 60px;
+    font-size: clamp(1.1rem, 1.35vw, 1.6rem);
+  }
+  .badge.similar {
+    color: #fff;
+    background: var(--ex-ink-soft);
+  }
+
   /* ── A phone, a short window ─────────────────────────────────────────
      The cards stack two by two and the page scrolls; the sprout keeps its
      idea at the top and lists its parts under it — a ring of nine cards
@@ -723,6 +806,25 @@
     }
     .facts {
       font-size: 0.8rem;
+    }
+    .fallback {
+      gap: 0.4rem;
+      padding: 0.9rem 0.9rem 1rem;
+      border-radius: 1.3rem;
+    }
+    .fallback h1 {
+      font-size: 1.45rem;
+    }
+    .fallback-sub {
+      font-size: 1rem;
+    }
+    .fallback-again {
+      font-size: 0.9rem;
+    }
+    .fallback .retry {
+      align-self: stretch;
+      min-height: 50px;
+      font-size: 1.05rem;
     }
     .actions {
       position: sticky;

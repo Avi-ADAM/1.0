@@ -55,7 +55,14 @@
     "aiBadge": "The assistant's draft",
     "templateNote": "The assistant found a similar idea",
     "next": "Who could join?",
-    "again": "Another idea"
+    "again": "Another idea",
+    "fallback": {
+      "title": "No pudimos contactar al asistente de IA ahora",
+      "sub": "Así que, para la demostración, desglosamos una idea parecida: «{{idea}}». Puedes intentarlo de nuevo o seguir con ella.",
+      "again": "Parece que hay una falla de nuestro lado. Sigue con la idea parecida y vuelve a intentarlo en unos minutos.",
+      "retry": "Intentar de nuevo con la IA",
+      "badge": "Idea parecida: {{idea}}"
+    }
   },
   "ideas": {
     "mural": {

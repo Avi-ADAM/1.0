@@ -55,7 +55,14 @@
     "aiBadge": "The assistant's draft",
     "templateNote": "The assistant found a similar idea",
     "next": "Who could join?",
-    "again": "Another idea"
+    "again": "Another idea",
+    "fallback": {
+      "title": "لم نتمكن من الوصول إلى مساعد الذكاء الاصطناعي الآن",
+      "sub": "لذلك، من أجل العرض، فكّكنا لكم فكرة مشابهة: «{{idea}}». يمكنكم المحاولة مجددًا أو المتابعة بها.",
+      "again": "يبدو أن هناك عطلًا لدينا. تابعوا بالفكرة المشابهة وحاولوا مجددًا بعد بضع دقائق.",
+      "retry": "المحاولة مجددًا مع الذكاء الاصطناعي",
+      "badge": "فكرة مشابهة: {{idea}}"
+    }
   },
   "ideas": {
     "mural": {

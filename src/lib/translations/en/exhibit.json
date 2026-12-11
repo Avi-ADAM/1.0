@@ -55,7 +55,14 @@
     "aiBadge": "The assistant's draft",
     "templateNote": "The assistant found a similar idea",
     "next": "Who could join?",
-    "again": "Another idea"
+    "again": "Another idea",
+    "fallback": {
+      "title": "We couldn't reach the AI assistant just now",
+      "sub": "So for the demo we broke down a similar idea for you: “{{idea}}”. You can try again, or carry on with it.",
+      "again": "Something seems to be wrong on our side. Carry on with the similar idea, and try again in a few minutes.",
+      "retry": "Try again with the AI",
+      "badge": "Similar idea: {{idea}}"
+    }
   },
   "ideas": {
     "mural": {
