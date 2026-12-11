@@ -11,6 +11,12 @@
 // whose stored cursor carries a different epoch resyncs from seq 0 and its
 // id-based dedupe makes that cheap. This keeps the relay honest to its role:
 // it is never the authority, so it must never need to be.
+//
+// F2 (disk): with RELAY_STATE_DIR set, every accepted item is also appended to
+// a per-space file on the API host, and the first touch after a start reloads
+// it (`relayEnsureHydrated`) — so a restart no longer empties the relay until
+// some browser pushes again. The epoch still changes; the cursor rule above
+// stays as it is.
 
 import { randomBytes } from 'node:crypto';
 import type { ConsentEvent } from '$lib/consent/event';
@@ -18,6 +24,7 @@ import type { SealedEnvelope } from '$lib/space/e2e/seal';
 import { computeHeads } from '$lib/space/protocol';
 import { consentStore } from '$lib/server/consent/store';
 import { mirrorSaveSealed, mirrorSealedForSpace } from './sealedMirror';
+import { diskAppend, diskLoad } from './diskLog';
 
 // A log entry is either a plaintext signed event (S2) or a sealed envelope
 // (S3a) — one seq stream per space covers both, so a single client cursor
@@ -82,6 +89,7 @@ export async function relayAppend(
 
   // Write-through so the event survives restarts (relay log is memory-only).
   await consentStore.putEvent(event);
+  void diskAppend(spaceId, { event });
   return { ok: true, seq, deduped: false };
 }
 
@@ -112,6 +120,7 @@ export async function relayAppendSealed(
   // Write-through so the ciphertext survives restarts (T3). mirrorSaveSealed
   // never rejects — degradation is memory-only, exactly like mirrorSaveEvent.
   void mirrorSaveSealed(sealed);
+  void diskAppend(spaceId, { sealed });
   return { ok: true, seq, deduped: false };
 }
 
@@ -119,8 +128,9 @@ export async function relayAppendSealed(
 const hydratedSpaces = new Set<string>();
 
 /**
- * T3 lazy hydration: on the first touch of a space after a process start,
- * reload its sealed envelopes from the Strapi mirror into the in-memory log.
+ * Lazy hydration: on the first touch of a space after a process start,
+ * reload what this host wrote to disk (F2, when RELAY_STATE_DIR is set), then
+ * the sealed envelopes from the Strapi mirror (T3), into the in-memory log.
  * Runs at most once per space per process; ids already present (e.g. pushed
  * by a fast client before the first read) dedupe naturally. Failure degrades
  * to memory-only — never throws.
@@ -128,6 +138,20 @@ const hydratedSpaces = new Set<string>();
 export async function relayEnsureHydrated(spaceId: string): Promise<void> {
   if (hydratedSpaces.has(spaceId)) return;
   hydratedSpaces.add(spaceId);
+
+  // F2: this host's own log first — plaintext and sealed, in accepted order.
+  const fromDisk = await diskLoad(spaceId);
+  if (fromDisk.length > 0) {
+    const log = getLog(spaceId);
+    for (const item of fromDisk) {
+      const id = 'event' in item ? item.event.id : item.sealed.id;
+      if (log.byId.has(id)) continue;
+      if (log.envelopes.length >= MAX_EVENTS_PER_SPACE) break;
+      const seq = log.nextSeq++;
+      log.envelopes.push('event' in item ? { seq, event: item.event } : { seq, sealed: item.sealed });
+      log.byId.set(id, seq);
+    }
+  }
 
   const fromMirror = await mirrorSealedForSpace(spaceId);
   if (fromMirror.length === 0) return;
