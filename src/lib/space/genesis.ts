@@ -4,7 +4,6 @@
 
 import type { SpaceReplica } from './spaceStore.svelte';
 import type { ProjectState } from '$lib/consent/projection';
-import { subjectKey } from '$lib/consent/projection';
 import {
   GENESIS_UP_TO,
   buildGenesisState,
@@ -13,7 +12,7 @@ import {
   diffGenesisAgainstExport,
   type GenesisMemberRow
 } from '$lib/consent/genesis';
-import { isSnapshotMatured, type SnapshotPredicate } from './compaction';
+import { isMarkMatured, markApprovals, type SnapshotPredicate } from './compaction';
 
 export type GenesisExport =
   | { ok: true; members: GenesisMemberRow[]; projectName?: string | null; reason?: undefined }
@@ -98,19 +97,30 @@ export type GenesisStatus = {
   membersTotal: number;
 };
 
-/** The genesis visible in a projection, if any (null = not proposed yet). */
+/**
+ * The genesis visible in a projection, if any (null = not proposed yet).
+ *
+ * Two genesis proposals can exist when members proposed before seeing each
+ * other's (seen in the A4 pilot: one on production, one on a dev server).
+ * `snapshots` is in topo order (ts, then id), and the reducer imports only the
+ * first one's state — that stays as it is, it is part of the state root. What
+ * this picks is which one the panel asks people to sign: a matured genesis
+ * wins over an earlier unsigned one, so a late-arriving rival never sends a
+ * rikma that already agreed back to "1/2". With none matured, the first.
+ *
+ * Two proposals with the SAME content (same export ⇒ same root) are one mark
+ * in the projection; the reducer keeps the other's id in `sameAs`, and the
+ * approvals and maturity here count votes on every copy (`markApprovals`).
+ */
 export function genesisStatus(projection: ProjectState): GenesisStatus | null {
-  const mark = projection.snapshots.find((s) => s.upTo === GENESIS_UP_TO);
-  if (!mark) return null;
-  const tally = projection.stageVotes.get(subjectKey('snapshot', mark.eventId));
-  const approvals = tally
-    ? [...tally.votes.entries()].filter(([, v]) => v.what).map(([k]) => k)
-    : [];
+  const marks = projection.snapshots.filter((s) => s.upTo === GENESIS_UP_TO);
+  if (marks.length === 0) return null;
+  const mark = marks.find((m) => isMarkMatured(projection, m)) ?? marks[0];
   return {
     eventId: mark.eventId,
     proposedBy: mark.by,
-    matured: isSnapshotMatured(projection, mark.eventId),
-    approvals,
+    matured: isMarkMatured(projection, mark),
+    approvals: markApprovals(projection, mark),
     membersTotal: projection.members.size
   };
 }

@@ -14,7 +14,8 @@
 //      snapshot's inline state as its new base.
 
 import type { ConsentEvent } from '$lib/consent/event';
-import { project, subjectKey, type ProjectState } from '$lib/consent/projection';
+import { project, subjectKey, type ProjectState, type SnapshotMark } from '$lib/consent/projection';
+import { compareIds } from '$lib/consent/ids';
 import { normalizeState, canonicalBytesOfState, STATE_ROOT_VERSION, isStateRootVersion, type StateRootVersion } from '$lib/consent/stateRoot';
 import { restoreState } from '$lib/consent/stateRestore';
 import { b64urlEncode } from '$lib/crypto/b64';
@@ -121,6 +122,42 @@ export function isSnapshotMatured(state: ProjectState, snapshotEventId: string):
   if (state.stageVotes.get(key)?.approved) return true;
   const round = state.rounds.get(key);
   return round?.closed?.decision === 'approve';
+}
+
+/**
+ * The members who agree to a mark's CONTENT: votes on the mark's own event and
+ * on every identical attestation folded into it (`sameAs`) count alike. Per
+ * member the latest vote across those subjects decides (ts, then id) — so a
+ * member who later withdrew on one copy is not counted from an older yes on
+ * another. Deterministic for any arrival order.
+ */
+export function markApprovals(state: ProjectState, mark: SnapshotMark): string[] {
+  const latest = new Map<string, { what: boolean; ts: number; eventId: string }>();
+  for (const id of [mark.eventId, ...(mark.sameAs ?? [])]) {
+    const tally = state.stageVotes.get(subjectKey('snapshot', id));
+    if (!tally) continue;
+    for (const [member, v] of tally.votes) {
+      const cur = latest.get(member);
+      if (!cur || v.ts > cur.ts || (v.ts === cur.ts && compareIds(v.eventId, cur.eventId) > 0)) {
+        latest.set(member, v);
+      }
+    }
+  }
+  return [...latest.entries()].filter(([, v]) => v.what).map(([m]) => m).sort(compareIds);
+}
+
+/**
+ * Has the mark's content matured? Any copy matured on its own (unanimity on
+ * one subject, or a silence close), or — across the copies together — every
+ * current member's latest vote is yes. With no members known, never by votes
+ * alone: the same conservative stance the per-subject tally takes.
+ */
+export function isMarkMatured(state: ProjectState, mark: SnapshotMark): boolean {
+  const ids = [mark.eventId, ...(mark.sameAs ?? [])];
+  if (ids.some((id) => isSnapshotMatured(state, id))) return true;
+  if (state.members.size === 0) return false;
+  const yes = new Set(markApprovals(state, mark));
+  return [...state.members].every((m) => yes.has(m));
 }
 
 /**

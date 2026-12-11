@@ -31,8 +31,15 @@ export function snapshotCommit(state: ProjectState, ev: ConsentEvent): ProjectSt
   if (typeof p?.upTo !== 'string' || typeof p?.stateRoot !== 'string') return state;
 
   // Idempotency: the same attestation (same coverage, same root) lands once.
-  if (state.snapshots.some((s) => s.upTo === p.upTo && s.stateRoot === p.stateRoot)) {
-    return state;
+  // The duplicate's id is remembered on the mark (`sameAs`) — its votes are
+  // votes on the same content, and without the id nobody could count them.
+  const same = state.snapshots.findIndex((s) => s.upTo === p.upTo && s.stateRoot === p.stateRoot);
+  if (same >= 0) {
+    const mark = state.snapshots[same];
+    if (mark.eventId === ev.id || mark.sameAs?.includes(ev.id)) return state;
+    const snapshots = state.snapshots.slice();
+    snapshots[same] = { ...mark, sameAs: [...(mark.sameAs ?? []), ev.id] };
+    return { ...state, snapshots };
   }
 
   const heads = Array.isArray(p.heads)

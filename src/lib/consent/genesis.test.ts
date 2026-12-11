@@ -206,3 +206,118 @@ describe('genesis maturity — snapshot.vote unanimity over imported members', (
     expect(isSnapshotMatured(s, 'g1')).toBe(false);
   });
 });
+
+describe('genesisStatus — two genesis proposals (A4 pilot, 2026-12-11)', () => {
+  // Members who propose before seeing each other's genesis leave two
+  // parentless snapshots in one space. The panel must ask about the one the
+  // rikma already agreed to, whatever arrives first.
+  // Different proposers, as in the pilot: two commits by ONE actor on one
+  // subject are deduped to the later one before anything is projected. The
+  // exports differ too (a balance moved between the two proposals): two
+  // geneses with the SAME root collapse into one mark in the reducer
+  // (idempotency), which is the case this rule cannot see — see the log.
+  async function pair() {
+    const stateA = buildGenesisState('p54', [{ id: 'u1', hervachti: 100 }, ...EXPORT.slice(1)]);
+    const gA = ev({
+      id: 'gA', ts: 10, actor: 'u2', // earlier in topo order
+      action: 'snapshot.commit',
+      subject: { type: 'project', id: 'p54' },
+      predicate: (await buildGenesisPredicate(stateA)) as unknown as Record<string, unknown>,
+      parents: []
+    });
+    const gB = await genesisEvent('gB', 11);
+    return { gA, gB };
+  }
+
+  async function twoGeneses(maturedId: 'gA' | 'gB') {
+    const { gA, gB } = await pair();
+    const votes = ['u1', 'u2', 'u3'].map((u, i) =>
+      ev({
+        id: `v-${u}`, ts: 20 + i, actor: u, action: 'snapshot.vote',
+        subject: { type: 'snapshot', id: maturedId },
+        predicate: { what: true, order: 0 },
+        parents: [maturedId]
+      })
+    );
+    return { all: [gA, gB, ...votes] };
+  }
+
+  it('shows the matured genesis even when an unsigned one is earlier', async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { all } = await twoGeneses('gB');
+    expect(project(all, 'p54').snapshots.filter((x) => x.upTo === 'genesis')).toHaveLength(2);
+    for (const order of [all, [...all].reverse()]) {
+      const st = genesisStatus(project(order, 'p54'));
+      expect(st?.eventId).toBe('gB');
+      expect(st?.matured).toBe(true);
+      expect(st?.approvals.sort()).toEqual(['u1', 'u2', 'u3']);
+    }
+  });
+
+  it('with none matured, shows the first in topo order', async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { gA, gB } = await pair();
+    expect(genesisStatus(project([gB, gA], 'p54'))?.eventId).toBe('gA');
+  });
+});
+
+describe('genesis with the same content proposed twice (rikma 43, 2026-12-11)', () => {
+  // u1 and u2 each proposed the same export before seeing the other's: one
+  // mark, two vote subjects. Each signed their own copy.
+  async function sameRoot() {
+    const gA = { ...(await genesisEvent('gA', 10)), actor: 'u2' };
+    const gB = await genesisEvent('gB', 11); // actor u1, identical predicate
+    const vote = (id: string, actor: string, subj: string, ts: number, what = true) =>
+      ev({
+        id, ts, actor, action: 'snapshot.vote',
+        subject: { type: 'snapshot', id: subj },
+        predicate: { what, order: 0 },
+        parents: [subj]
+      });
+    return { gA, gB, vote };
+  }
+
+  it('folds the copy into one mark and remembers its id', async () => {
+    const { gA, gB } = await sameRoot();
+    for (const order of [[gA, gB], [gB, gA]]) {
+      const marks = project(order, 'p54').snapshots.filter((s) => s.upTo === 'genesis');
+      expect(marks).toHaveLength(1);
+      expect(marks[0].eventId).toBe('gA');
+      expect(marks[0].sameAs).toEqual(['gB']);
+    }
+  });
+
+  it('counts a vote on either copy, and matures when all members agreed across them', async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { gA, gB, vote } = await sameRoot();
+    const all = [gA, gB, vote('v1', 'u2', 'gA', 20), vote('v2', 'u1', 'gB', 21), vote('v3', 'u3', 'gB', 22)];
+    for (const order of [all, [...all].reverse()]) {
+      const st = genesisStatus(project(order, 'p54'));
+      expect(st?.eventId).toBe('gA');
+      expect(st?.approvals).toEqual(['u1', 'u2', 'u3']);
+      expect(st?.matured).toBe(true);
+    }
+  });
+
+  it('two of three is still not matured', async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { gA, gB, vote } = await sameRoot();
+    const st = genesisStatus(project([gA, gB, vote('v1', 'u2', 'gA', 20), vote('v2', 'u1', 'gB', 21)], 'p54'));
+    expect(st?.approvals).toEqual(['u1', 'u2']);
+    expect(st?.matured).toBe(false);
+  });
+
+  it("a member's later withdrawal on one copy beats their older yes on the other", async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { gA, gB, vote } = await sameRoot();
+    const st = genesisStatus(project([
+      gA, gB,
+      vote('v1', 'u1', 'gA', 20), vote('v2', 'u2', 'gA', 21), vote('v3', 'u3', 'gA', 22),
+      vote('v4', 'u3', 'gB', 30, false)
+    ], 'p54'));
+    // gA on its own is unanimous — a copy that matured stays matured (the
+    // per-subject rule, unchanged); the content count shows the withdrawal.
+    expect(st?.matured).toBe(true);
+    expect(st?.approvals).toEqual(['u1', 'u2']);
+  });
+});

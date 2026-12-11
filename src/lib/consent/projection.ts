@@ -48,6 +48,13 @@ export type SnapshotMark = {
    *  heads; `upTo` alone names only one). Absent on pre-T10 marks. Excluded
    *  from the committed state root like the rest of the mark. */
   heads?: string[];
+  /** Later snapshot.commit events that attested the very same (upTo,
+   *  stateRoot) and were folded into this mark by the reducer's idempotency,
+   *  in topo order. Two members who proposed the same genesis before seeing
+   *  each other's leave one mark and two vote subjects; readers that ask "did
+   *  the rikma agree to THIS content" count votes on all of them
+   *  (`markApprovals`). Excluded from the state root like the rest of the mark. */
+  sameAs?: string[];
 };
 
 /**
