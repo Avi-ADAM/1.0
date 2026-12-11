@@ -129,6 +129,14 @@ describe('draftIdea', () => {
     expect(await draftIdea('a repair café', 'en', { fetchImpl: ok({ ok: true, preview }) })).toEqual(preview);
   });
 
+  it('asks in the stand’s mode by default and in /play’s on the public page', async () => {
+    const f = vi.fn(async (_u: string, _i: RequestInit) => new Response(JSON.stringify({ ok: true, preview })));
+    await draftIdea('a repair café', 'en', { fetchImpl: f as never });
+    expect(JSON.parse(String(f.mock.calls[0][1].body)).mode).toBe('exhibit');
+    await draftIdea('a repair café', 'en', { fetchImpl: f as never, mode: 'play' });
+    expect(JSON.parse(String(f.mock.calls[1][1].body)).mode).toBe('play');
+  });
+
   it('answers null to a refusal, an empty draft, a network error or a slow model', async () => {
     expect(await draftIdea('t', 'en', { fetchImpl: ok({ ok: false, reason: 'no-pass' }, 403) })).toBeNull();
     expect(

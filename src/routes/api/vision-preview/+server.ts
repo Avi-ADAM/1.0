@@ -25,6 +25,14 @@
  * for a quota of its own, and may be as short as a visitor's "a repair café".
  * Without the pass, `exhibit` is refused outright — the public rules are not
  * loosened for anyone else, and the kiosk answers from its templates.
+ *
+ * `mode: 'play'` is the same story as a public page (/play, PLAN_EXHIBITION_MODE
+ * §10): a visitor's own words always go to the assistant, as at the stand —
+ * short texts, the kiosk's one-draft stream — but each address has a quota of
+ * its own (10 an hour, 30 a day) and /play as a whole one more (800 a day),
+ * apart from /vision's, so a busy /vision day does not switch /play's
+ * assistant off and the reverse. Over a quota the page answers from its
+ * nearest ready idea, as the kiosk does on a refusal.
  */
 
 import { json } from '@sveltejs/kit';
@@ -45,7 +53,11 @@ const PER_HOUR = 3;
 const PER_DAY = 10;
 const SITE_PER_DAY = 200;
 
-const EXHIBIT_MIN_TEXT = 8;
+/** "a repair café": a visitor's idea may be a couple of words. */
+const EXHIBIT_MIN_TEXT = 3;
+const PLAY_PER_HOUR = 10;
+const PLAY_PER_DAY = 30;
+const PLAY_SITE_PER_DAY = 800;
 const EXHIBIT_PER_HOUR = 60;
 const EXHIBIT_PER_DAY = 400;
 
@@ -74,6 +86,7 @@ product out only when the idea truly offers nothing to anyone.`;
 const perAddress = new RateLimiter();
 const site = new RateLimiter({ maxKeys: 10 });
 const exhibit = new RateLimiter({ maxKeys: 4 });
+const playPerAddress = new RateLimiter();
 const HEADERS = { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
 
 function refuse(reason: string, status: number, retryAfterMs = 0) {
@@ -93,14 +106,25 @@ export const POST: RequestHandler = async ({ request, getClientAddress, cookies 
   // A filled honeypot gets the same answer as a too-short text: nothing to probe.
   if (typeof body.website === 'string' && body.website.trim()) return refuse('too-short', 400);
 
-  const isExhibit = body.mode === 'exhibit';
-  if (isExhibit && !isExhibitPass(cookies.get(EXHIBIT_COOKIE))) return refuse('no-pass', 403);
+  const isKiosk = body.mode === 'exhibit';
+  if (isKiosk && !isExhibitPass(cookies.get(EXHIBIT_COOKIE))) return refuse('no-pass', 403);
+  const isPlay = body.mode === 'play';
+  // Both are the story's short-idea draft; they differ only in whose quota pays.
+  const isExhibit = isKiosk || isPlay;
 
   const text = typeof body.text === 'string' ? body.text.trim() : '';
   if (text.length < (isExhibit ? EXHIBIT_MIN_TEXT : MIN_TEXT)) return refuse('too-short', 400);
   if (text.length > MAX_TEXT) return refuse('too-long', 400);
 
-  if (isExhibit) {
+  if (isPlay) {
+    const who = callerKey(undefined, getClientAddress());
+    const hour = playPerAddress.take(`h:${who}`, PLAY_PER_HOUR, HOUR);
+    if (!hour.ok) return refuse('rate-limited', 429, hour.retryAfterMs);
+    const day = playPerAddress.take(`d:${who}`, PLAY_PER_DAY, DAY);
+    if (!day.ok) return refuse('rate-limited', 429, day.retryAfterMs);
+    const all = site.take('play:all', PLAY_SITE_PER_DAY, DAY);
+    if (!all.ok) return refuse('busy', 429, all.retryAfterMs);
+  } else if (isKiosk) {
     const hour = exhibit.take('exhibit:h', EXHIBIT_PER_HOUR, HOUR);
     if (!hour.ok) return refuse('busy', 429, hour.retryAfterMs);
     const day = exhibit.take('exhibit:d', EXHIBIT_PER_DAY, DAY);

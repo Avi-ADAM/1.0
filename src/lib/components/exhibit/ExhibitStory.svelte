@@ -36,7 +36,7 @@
       {#if sandbox.step === 'welcome'}
         <StepWelcome {sandbox} {mode} />
       {:else if sandbox.step === 'idea'}
-        <StepIdea {sandbox} aiPass={pass} />
+        <StepIdea {sandbox} {mode} aiPass={pass} />
       {:else if sandbox.step === 'connection'}
         <StepConnection {sandbox} />
       {:else if sandbox.step === 'partnership'}

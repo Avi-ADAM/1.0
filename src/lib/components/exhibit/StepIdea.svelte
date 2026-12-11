@@ -21,8 +21,17 @@
   import { formatSharePct } from '$lib/equity/computeMissionEquity';
   import IdeaGlyph from './IdeaGlyph.svelte';
 
-  /** @type {{ sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox, aiPass?: boolean }} */
-  let { sandbox, aiPass = false } = $props();
+  /**
+   * The visitor's own words go to the live assistant at the stand when it
+   * holds the kiosk pass, and on /play always (its own per-address quota).
+   * @type {{
+   *   sandbox: import('$lib/exhibit/sandbox.svelte').ExhibitSandbox,
+   *   aiPass?: boolean,
+   *   mode?: import('$lib/exhibit/types').StoryMode
+   * }}
+   */
+  let { sandbox, aiPass = false, mode = 'kiosk' } = $props();
+  let live = $derived(mode === 'play' || aiPass);
 
   /** @typedef {'choose' | 'custom' | 'thinking' | 'sprout'} Phase */
   // Coming back to this step with an idea already chosen opens on its sprout.
@@ -60,7 +69,7 @@
     const ask = ++asked;
     // One draft, shown once: nothing replaces it while the visitor reads it.
     const [draft] = await Promise.all([
-      aiPass && words.length >= 8 ? draftIdea(words, $locale) : Promise.resolve(null),
+      live ? draftIdea(words, $locale, { mode }) : Promise.resolve(null),
       wait(THINK_MS)
     ]);
     // The visitor may have gone home while the assistant was thinking.

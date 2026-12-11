@@ -1,7 +1,8 @@
 /**
  * The live assistant draft for a visitor's own idea — the same
- * `/api/vision-preview` the /vision page calls, in its `exhibit` mode (a kiosk
- * pass cookie, its own quota, short texts allowed).
+ * `/api/vision-preview` the /vision page calls, in its `exhibit` mode at the
+ * fair (a kiosk pass cookie, the stand's quota) or its `play` mode on the
+ * public /play page (no pass, a quota per address). Short texts either way.
  *
  * The exhibit answer is NDJSON carrying ONE draft: the server runs a single
  * call (lite models first, the flash model only as their fallback) so the
@@ -11,6 +12,7 @@
  * resolves to null, which the caller answers with the nearest ready template.
  */
 import { isEmptyPreview, type VisionPreview } from '$lib/vision/preview';
+import type { StoryMode } from './types';
 
 /** Two lite models at 6s each, with room for the network. */
 export const DRAFT_TIMEOUT_MS = 14_000;
@@ -18,7 +20,11 @@ export const DRAFT_TIMEOUT_MS = 14_000;
 export async function draftIdea(
   text: string,
   lang: string,
-  { timeoutMs = DRAFT_TIMEOUT_MS, fetchImpl = fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}
+  {
+    timeoutMs = DRAFT_TIMEOUT_MS,
+    fetchImpl = fetch,
+    mode = 'kiosk'
+  }: { timeoutMs?: number; fetchImpl?: typeof fetch; mode?: StoryMode } = {}
 ): Promise<VisionPreview | null> {
   const ctrl = new AbortController();
 
@@ -43,7 +49,7 @@ export async function draftIdea(
       const res = await fetchImpl('/api/vision-preview', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text, lang, mode: 'exhibit' }),
+        body: JSON.stringify({ text, lang, mode: mode === 'play' ? 'play' : 'exhibit' }),
         signal: ctrl.signal
       });
       if (!res.ok) return;

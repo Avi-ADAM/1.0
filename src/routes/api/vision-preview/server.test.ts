@@ -65,9 +65,9 @@ describe('POST /api/vision-preview', () => {
       expect((await call({ text: 'A repair café', mode: 'exhibit' }, ip, pass)).status).toBe(200);
     }
     // The planner is told the kiosk's floor, or it would drop a short idea as empty (422).
-    expect(generate).toHaveBeenLastCalledWith('A repair café', expect.any(Function), { minLength: 8 });
+    expect(generate).toHaveBeenLastCalledWith('A repair café', expect.any(Function), { minLength: 3 });
     // Still too short even for the kiosk.
-    expect((await call({ text: 'café', mode: 'exhibit' }, ip, pass)).status).toBe(400);
+    expect((await call({ text: 'ca', mode: 'exhibit' }, ip, pass)).status).toBe(400);
   });
 
   it('streams the kiosk one draft from one call, with a priced product', async () => {
@@ -105,5 +105,32 @@ describe('POST /api/vision-preview', () => {
     });
     const res = await call({ text: 'A repair café', mode: 'exhibit' }, '10.0.0.8', pass);
     expect((await res.text()).trim()).toBe(JSON.stringify({ ok: false, stage: 'done', reason: 'empty' }));
+  });
+
+  it('gives /play the assistant with no pass: short texts, one streamed draft, its own quota per address', async () => {
+    generate.mockReset();
+    generate.mockImplementation(async () => ({
+      boards: [{ title: 'b', descrip: '', rationale: '', items: [{ kind: 'mission', name: 'Fix things', nhours: 10, valph: 100 }] }],
+      siteUsed: null
+    }));
+    const ip = '10.0.1.1';
+    for (let i = 0; i < 10; i++) {
+      const res = await call({ text: 'A repair café', mode: 'play' }, ip);
+      expect(res.status).toBe(200);
+      expect(res.headers.get('content-type')).toContain('application/x-ndjson');
+    }
+    expect(generate).toHaveBeenLastCalledWith('A repair café', expect.any(Function), { minLength: 3 });
+    const over = await call({ text: 'A repair café', mode: 'play' }, ip);
+    expect(over.status).toBe(429);
+    expect(generate).toHaveBeenCalledTimes(10);
+    // Another address plays on, and /play's quota is not /vision's.
+    expect((await call({ text: 'A repair café', mode: 'play' }, '10.0.1.2')).status).toBe(200);
+    expect((await call({ text: IDEA }, ip)).status).toBe(200);
+  });
+
+  it('still refuses a text too short to be an idea on /play', async () => {
+    generate.mockClear();
+    expect((await call({ text: 'ab', mode: 'play' }, '10.0.1.3')).status).toBe(400);
+    expect(generate).not.toHaveBeenCalled();
   });
 });
