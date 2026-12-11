@@ -80,7 +80,13 @@ describe('MCP tool manifest', () => {
       'growthImportCsvTool',
       'growthLogTool',
       'growthSetStageTool',
-      'growthCheckActiveTool'
+      'growthCheckActiveTool',
+      // The consensus site: a discussion belongs to people, not to a rikma. The
+      // tools are personal, the access rule is discussionAccess, and the author
+      // is the key's owner (consensusDiscussion actions).
+      'createConsensusDiscussionTool',
+      'addConsensusOpinionTool',
+      'addConsensusIssueTool'
     ];
     for (const [name, entry] of entries) {
       if (entry.tier === 'read' || entry.tier === 'prepare') continue;
