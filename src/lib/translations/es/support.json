@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Soporte | 1lev1",
+    "description": "Cómo obtener ayuda con 1lev1: el bot del sitio, nuestro correo electrónico y ayuda para conectar asistentes de IA por MCP."
+  },
+  "hero": {
+    "eyebrow": "Soporte",
+    "title": "Cómo obtener ayuda con 1lev1",
+    "lede": "Con gusto te ayudamos con cualquier pregunta sobre el sitio, las aplicaciones y la conexión de asistentes de IA (MCP)."
+  },
+  "bot": {
+    "title": "Pregunta al bot",
+    "p1": "La forma más rápida de obtener ayuda es el bot de 1lev1. Responde preguntas sobre el sitio y también puede informar de un error, transmitir una idea de mejora o enviar un mensaje al equipo.",
+    "link": "Abrir el bot"
+  },
+  "email": {
+    "title": "Escríbenos",
+    "p1": "También puedes escribirnos por correo electrónico:",
+    "p2": "Incluye el correo de tu cuenta de 1lev1 y, si algo no funcionó, qué hiciste y qué pasó.",
+    "address": "Baruch@1lev1.com"
+  },
+  "agents": {
+    "title": "Asistentes de IA y MCP",
+    "p1": "Si conectaste 1lev1 a un asistente de IA como Claude o ChatGPT y algo no funciona, dinos qué asistente usaste y aproximadamente cuándo ocurrió. Puedes desconectar un asistente o revocar una clave de API en cualquier momento desde la configuración.",
+    "guide": "Guía para conectar un asistente de IA",
+    "settings": "Configuración de conexiones"
+  },
+  "policies": {
+    "title": "Términos y privacidad",
+    "terms": "Términos del servicio",
+    "privacy": "Política de privacidad"
+  }
+}

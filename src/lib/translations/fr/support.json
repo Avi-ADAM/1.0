@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "title": "Assistance | 1lev1",
+    "description": "Comment obtenir de l’aide sur 1lev1 : le bot du site, notre adresse e-mail et de l’aide pour connecter des assistants IA via MCP."
+  },
+  "hero": {
+    "eyebrow": "Assistance",
+    "title": "Obtenir de l’aide sur 1lev1",
+    "lede": "Nous aidons volontiers pour toute question sur le site, les applications et la connexion d’assistants IA (MCP)."
+  },
+  "bot": {
+    "title": "Demandez au bot",
+    "p1": "Le moyen le plus rapide d’obtenir de l’aide est le bot de 1lev1. Il répond aux questions sur le site et peut aussi signaler un bug, transmettre une idée d’amélioration ou envoyer un message à l’équipe.",
+    "link": "Ouvrir le bot"
+  },
+  "email": {
+    "title": "Écrivez-nous",
+    "p1": "Vous pouvez aussi nous écrire par e-mail :",
+    "p2": "Indiquez l’adresse e-mail de votre compte 1lev1 et, si quelque chose n’a pas fonctionné, ce que vous avez fait et ce qui s’est passé.",
+    "address": "Baruch@1lev1.com"
+  },
+  "agents": {
+    "title": "Assistants IA et MCP",
+    "p1": "Si vous avez connecté 1lev1 à un assistant IA comme Claude ou ChatGPT et que quelque chose ne fonctionne pas, dites-nous quel assistant vous avez utilisé et à peu près quand cela s’est produit. Vous pouvez déconnecter un assistant ou révoquer une clé API à tout moment dans les paramètres.",
+    "guide": "Guide pour connecter un assistant IA",
+    "settings": "Paramètres des connexions"
+  },
+  "policies": {
+    "title": "Conditions et confidentialité",
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité"
+  }
+}
