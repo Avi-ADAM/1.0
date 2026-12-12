@@ -111,6 +111,10 @@ export const ROUTED = {
     // The article "If you see a job, it's yours" - one route, one namespace.
     // Its homepage band keeps its own copy in `home`.
     itsYours: at('/its-yours'),
+    // Search-led guides on splitting profit between partners - one route, one
+    // namespace each. They lead to the calculator at /partnership.
+    splitProfits: at('/split-profits'),
+    partnerNotContributing: at('/partner-not-contributing'),
     // The privacy policy - one route, one namespace. The menu link's label
     // lives in `common` so it renders everywhere.
     privacy: at('/privacy'),

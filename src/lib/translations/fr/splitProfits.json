@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "title": "Comment partager les bénéfices entre associés : 4 méthodes et un calculateur | 1💗1",
+    "description": "Moitié-moitié, selon l’investissement, pourcentages fixes avec vesting ou selon l’apport réel (heures de travail comprises). Quand chaque partage est juste, comment le calculer, et un calculateur gratuit.",
+    "shareText": "Comment partager les bénéfices entre associés : 4 méthodes et quand chacune est juste"
+  },
+  "hero": {
+    "eyebrow": "◈ Guide · Association ◈",
+    "title": "Comment partager les bénéfices entre associés",
+    "subtitle": "Quatre façons de répartir bénéfices et parts, quand chacune est juste, et un exemple chiffré à vérifier vous-même",
+    "byline": "L’équipe 1💗1",
+    "readTime": "5 min de lecture"
+  },
+  "intro": {
+    "p1": "Vous avez lancé une entreprise avec un ami. Les premiers bénéfices viennent d’arriver. Et voici la question que tout le monde repousse : qui prend combien ?",
+    "p2": "La plupart des associés y répondent en une seconde : moitié-moitié. Ça paraît juste, ça ne demande aucun calcul, et personne n’est vexé. Le problème commence un mois plus tard, quand l’un travaille quarante heures par semaine et l’autre cinq.",
+    "p3": "Il existe quatre grandes façons de partager les bénéfices entre associés. Chacune convient à une situation différente. Les voici, avec le prix de chacune."
+  },
+  "methods": {
+    "kicker": "Les quatre méthodes",
+    "title": "Quatre façons de partager, et ce que chacune coûte",
+    "works": "Quand ça marche :",
+    "breaks": "Quand ça casse :",
+    "cost": "Le prix :",
+    "m1": {
+      "title": "Moitié-moitié, ou parts égales",
+      "body": "Chaque associé reçoit la même part, quoi qu’il apporte.",
+      "works": "Quand les associés donnent vraiment la même chose, et continueront à le faire. Mêmes heures, même argent, même responsabilité.",
+      "breaks": "Dès que les apports s’écartent, ce qui arrive presque toujours. L’un prend un nouveau travail, l’autre a un enfant, un troisième est simplement plus motivé. Le partage ne bouge pas, alors la rancœur s’accumule. Celui qui donne plus se sent exploité, et celui qui donne moins se sent surveillé.",
+      "line": "Le moitié-moitié, ce n’est pas l’équité. C’est renoncer au calcul."
+    },
+    "m2": {
+      "title": "Selon l’argent investi",
+      "body": "Qui met plus d’argent reçoit une plus grande part. Qui a apporté 70 % du capital prend 70 % des bénéfices.",
+      "works": "Quand c’est l’argent qui fait tourner l’affaire et qu’aucun associé n’y travaille au quotidien. Un achat immobilier à plusieurs, par exemple.",
+      "breaks": "Quand quelqu’un travaille dans l’entreprise. Les heures sont aussi un investissement, mais ici elles ne valent rien. L’associé qui a construit le site, répondu aux clients et rencontré les fournisseurs en ressort comme s’il n’avait rien fait."
+    },
+    "m3": {
+      "title": "Pourcentages fixes avec vesting",
+      "body": "C’est la norme dans les start-up. Le premier jour, on fixe des pourcentages, par exemple 60/40, et on ajoute un vesting : chaque associé acquiert ses parts sur plusieurs années, et qui part tôt en garde moins.",
+      "works": "Quand des investisseurs attendent une structure classique, et que les rôles sont clairs dès le départ.",
+      "breaks": "Les pourcentages sont fixés avant que quiconque sache qui fera vraiment quoi. Le vesting aide quand quelqu’un part, mais pas quand quelqu’un reste et en fait simplement moins."
+    },
+    "m4": {
+      "title": "Selon l’apport réel",
+      "body": "Au lieu de deviner à l’avance, on compte. Chaque associé note ce qu’il apporte : heures de travail, argent, matériel. Chaque apport reçoit une valeur convenue à l’avance. La part de chacun est simplement :",
+      "formula": "Ce que vous avez apporté, divisé par ce que tout le monde a apporté.",
+      "works": "Presque toujours, surtout dans les petites entreprises, les projets annexes et les associations sans investisseur. Le partage se met à jour tout seul quand les apports changent, et il n’y a pas à tout renégocier quand un troisième associé arrive.",
+      "cost": "Il faut tenir un registre. Sans registre, rien à calculer."
+    }
+  },
+  "example": {
+    "kicker": "Un exemple chiffré",
+    "title": "Camille, Hugo et 10 000 € de bénéfices",
+    "lede": "Camille et Hugo ont lancé un petit traiteur. Ils ont convenu qu’une heure de travail vaut 25 € pour tous les deux.",
+    "colA": "Camille",
+    "colB": "Hugo",
+    "hours": "Heures de travail",
+    "money": "Argent pour le matériel",
+    "total": "Apport total",
+    "share": "Part des bénéfices",
+    "of": "Sur 10 000 € de bénéfices",
+    "equal": "En moitié-moitié",
+    "hoursA": "150 × 25 € = 3 750 €",
+    "hoursB": "50 × 25 € = 1 250 €",
+    "moneyA": "0 €",
+    "moneyB": "1 250 €",
+    "totalA": "3 750 €",
+    "totalB": "2 500 €",
+    "shareA": "60 %",
+    "shareB": "40 %",
+    "ofA": "6 000 €",
+    "ofB": "4 000 €",
+    "equalA": "5 000 €",
+    "equalB": "5 000 €",
+    "close": "En moitié-moitié, Camille donnerait 1 000 € à Hugo sans que ni l’un ni l’autre ne le veuille. Avec un partage selon l’apport, Hugo est crédité de l’argent qu’il a mis, et Camille de ses heures. Personne n’a à se disputer pour savoir qui a le plus travaillé. Les chiffres le disent déjà."
+  },
+  "hard": {
+    "title": "Et ce qui est difficile à mesurer ?",
+    "p1": "Un carnet d’adresses, l’idée de départ, une réputation, une voiture que l’un de vous apporte. On peut aussi leur donner une valeur. On la fixe à l’avance, on la note comme tout autre apport, et si quelqu’un trouve la valeur inexacte, il en propose une meilleure. L’important est que l’accord soit visible, et pas un ressenti que chacun garde pour soi."
+  },
+  "start": {
+    "title": "Par où commencer",
+    "s1": "Notez ce que chacun a apporté jusqu’ici, même approximativement.",
+    "s2": "Fixez une valeur pour l’heure de travail et pour chaque type d’apport.",
+    "s3": "Entrez les chiffres dans le calculateur et regardez le résultat.",
+    "s4": "Désormais, notez chaque apport au moment où il a lieu."
+  },
+  "rikma": {
+    "title": "Si vous préférez que ça se fasse tout seul",
+    "p1": "Sur 1💗1, une association de ce type s’appelle une rikma. Chaque associé lance un minuteur sur sa tâche et ajoute de l’argent ou du matériel quand il en apporte, et le partage se met à jour tout seul. Sans tableur.",
+    "p2": "Chaque changement se décide par consentement. Il n’y a pas de bouton « non » : on approuve, on discute ou on propose mieux, et le silence jusqu’à l’échéance convenue vaut accord."
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "q1": "Comment calculer le partage des bénéfices entre associés ?",
+    "a1": "On additionne tout ce que chaque associé a apporté (heures multipliées par une valeur horaire convenue, plus argent et matériel), puis on divise le total de chacun par le total de tous. C’est son pourcentage des bénéfices.",
+    "q2": "Comment valoriser les heures de travail d’un associé ?",
+    "a2": "Convenez d’une valeur horaire, la même pour tous ou différente selon le type de travail, et multipliez-la par les heures que chacun note. Une fois notées, les heures comptent dans la même unité que l’argent.",
+    "q3": "Peut-on passer du moitié-moitié à un partage selon l’apport en cours de route ?",
+    "a3": "Oui. Le plus simple est de commencer à compter à partir d’aujourd’hui et de laisser le passé tel qu’il avait été convenu. Ainsi, personne n’a à se disputer sur le passé.",
+    "q4": "Et si un associé apporte de l’argent et l’autre travaille seulement ?",
+    "a4": "C’est précisément là que le moitié-moitié et le partage selon l’investissement sont tous deux injustes. Quand argent et heures sont comptés dans la même unité, chacun reçoit selon ce qu’il a apporté."
+  },
+  "share": {
+    "title": "Utile ? Partagez",
+    "native": "Partager",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "copy": "Copier le lien",
+    "copied": "Lien copié ✓"
+  },
+  "close": {
+    "title": "Essayez avec vos propres chiffres",
+    "p1": "Le calculateur gratuit vous montre en une minute à quoi ressemblerait votre partage, et à quel point il s’écarte du moitié-moitié.",
+    "ctaCalc": "Essayer le calculateur",
+    "ctaStart": "Lancer une rikma gratuitement",
+    "ctaMore": "Aussi : un associé qui ne contribue pas"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "Business Partner Not Pulling Their Weight? 4 Steps Before You Split Up | 1💗1",
+    "description": "You do the work, your partner does less, and the profit is split 50/50. Four steps that bring the partnership back into balance, without blame and without breaking up the business.",
+    "shareText": "Business partner not pulling their weight? 4 steps before you split up"
+  },
+  "hero": {
+    "eyebrow": "◈ Guide · Partnership ◈",
+    "title": "When Your Business Partner Isn't Pulling Their Weight",
+    "subtitle": "What to do before it comes to splitting up: four steps, no blame",
+    "byline": "The 1💗1 team",
+    "readTime": "4 min read"
+  },
+  "intro": {
+    "p1": "You open up in the morning. You answer the customers. You close the books at night. Your partner? They're \"on it\". And at the end of the month, the profit is split 50/50.",
+    "p2": "If you landed here, this probably sounds familiar. Maybe you've already thought about parting ways.",
+    "p3": "Before you get there, it's worth knowing one thing: most of the time the problem isn't your partner. It's the system."
+  },
+  "why": {
+    "kicker": "Why it happens",
+    "title": "Four reasons a partnership goes out of balance",
+    "r1": {
+      "title": "50/50 rewards everyone the same.",
+      "body": "One hour of work or ten, the payout is identical. There's no reason to give more, and a good reason to give less."
+    },
+    "r2": {
+      "title": "Nobody is counting.",
+      "body": "Without a record, each of you remembers what you did and forgets what the other did. You're both sure you're the one carrying the business."
+    },
+    "r3": {
+      "title": "Expectations were never said out loud.",
+      "body": "\"We'll build this together\" can mean 40 hours a week to you and 5 to them. Nobody lied. Nobody wrote it down."
+    },
+    "r4": {
+      "title": "Life changes.",
+      "body": "A new job, a baby, an illness, boredom. A partnership built on a picture of day one doesn't update itself."
+    }
+  },
+  "steps": {
+    "kicker": "What to do",
+    "title": "4 steps before you split up",
+    "s1": {
+      "title": "Write down what each of you did, without blame",
+      "p1": "Sit down and write, each of you separately, what you did last month: tasks, hours, money. Then compare.",
+      "p2": "Sometimes you'll find your partner did things you never saw. Sometimes you'll find the gap is bigger than you thought. Either way, you now have facts instead of feelings."
+    },
+    "s2": {
+      "title": "Turn \"they do nothing\" into named tasks",
+      "p1": "\"You're not contributing\" is an accusation. \"Someone needs to handle supplier orders, who's taking it?\" is a task.",
+      "p2": "List everything that needs doing. Give each task a name and a date. If you see a task, it's yours. That way anyone can pick one up, and everyone can see who took what."
+    },
+    "s3": {
+      "title": "Move to a split by contribution, from now on",
+      "p1": "Instead of arguing about the past, agree on the future: from today, each partner gets what they give. Hours times an agreed hourly value, plus cash and equipment. That's sweat equity, counted honestly.",
+      "p2": "It solves the problem without anyone having to admit fault. Whoever wants to do less can. They'll simply get less. Whoever wants to do more will get more."
+    },
+    "s4": {
+      "title": "Decide together, without getting stuck",
+      "p1": "Changing a partnership takes a decision, and decisions between two partners stall easily. Either one can stop things, and nothing moves.",
+      "p2": "There's another way to work: one partner proposes, and the other can approve, ask to discuss, or propose a better version. There is no \"no\" button. And if nobody responds by an agreed deadline, the proposal counts as approved. Decisions don't stay open forever."
+    }
+  },
+  "ending": {
+    "title": "And if it still doesn't work?",
+    "p1": "Sometimes, even after all this, the partnership no longer fits. That's okay. If you've already written down what each of you gave, parting ways is simpler too: everyone can see what each partner is owed, and there's nothing to fight about."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "How do I talk to a partner who isn't contributing without a fight?",
+    "a1": "Start from numbers, not feelings. A list of what each of you did last month opens a conversation. \"You do nothing\" ends it.",
+    "q2": "Does a partner who doesn't work deserve the same share of the profit?",
+    "a2": "With 50/50, yes, and that's exactly the problem. With a split by contribution, each partner gets what they gave, and it doesn't depend on anyone's goodwill.",
+    "q3": "What if my partner invested money at the start and now doesn't work?",
+    "a3": "Then their money counts as a contribution, and your hours count as a contribution. You both get paid for what you gave, and neither of you has to give anything up.",
+    "q4": "When is it better to part ways?",
+    "a4": "When you've measured, talked, tried a new split, and it still doesn't work. Then it's better to part by agreement, with each partner's numbers already on the table."
+  },
+  "share": {
+    "title": "Found this useful? Share it",
+    "native": "Share",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "copy": "Copy link",
+    "copied": "Link copied ✓"
+  },
+  "close": {
+    "title": "Before you split up, try measuring",
+    "p1": "The 1💗1 calculator shows in a minute what your split would look like based on what each of you actually gave.",
+    "ctaCalc": "Calculate our split",
+    "ctaStart": "Start a rikma for free",
+    "ctaConsensus": "See how consent works",
+    "ctaMore": "Also: how to split profits between partners",
+    "ctaMine": "If you see a job, it's yours"
+  }
+}
