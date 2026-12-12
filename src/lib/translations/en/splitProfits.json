@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "title": "How to Split Profits Between Business Partners: 4 Methods + Calculator | 1💗1",
+    "description": "50/50, by investment, fixed equity with vesting, or by actual contribution (sweat equity included). When each split is fair, how to calculate it, and a free calculator.",
+    "shareText": "How to split profits between business partners: 4 methods, and when each one is fair"
+  },
+  "hero": {
+    "eyebrow": "◈ Guide · Partnership ◈",
+    "title": "How to Split Profits Between Business Partners",
+    "subtitle": "Four ways to divide profit and equity, when each one is fair, and a worked example you can check yourself",
+    "byline": "The 1💗1 team",
+    "readTime": "5 min read"
+  },
+  "intro": {
+    "p1": "You started a business with a friend. The first profit just came in. Now comes the question everyone puts off: who gets how much?",
+    "p2": "Most partnerships answer it in a second: 50/50. It sounds fair, it needs no math, and nobody gets offended. The trouble starts a month later, when one partner works forty hours a week and the other works five.",
+    "p3": "There are four main ways to split profits between partners. Each one fits a different situation. Here they are, with the price of each."
+  },
+  "methods": {
+    "kicker": "The four methods",
+    "title": "Four ways to split, and what each one costs",
+    "works": "When it works:",
+    "breaks": "When it breaks:",
+    "cost": "The price:",
+    "m1": {
+      "title": "50/50, or equal shares",
+      "body": "Every partner gets the same share, no matter what they bring.",
+      "works": "When the partners really do give the same thing, and keep doing so. Same hours, same money, same responsibility.",
+      "breaks": "The moment contributions drift apart, which they almost always do. One partner takes a new job, another has a baby, a third is simply more excited. The split never moves, so resentment builds. Whoever gives more feels used, and whoever gives less feels watched.",
+      "line": "An equal split isn't fairness. It's skipping the math."
+    },
+    "m2": {
+      "title": "By money invested",
+      "body": "Whoever puts in more cash gets a bigger share. Put in 70% of the capital, take 70% of the profit.",
+      "works": "When money is what drives the business and no partner works in it day to day. Buying a property together, for example.",
+      "breaks": "When someone works in the business. Hours are an investment too, but here they count for nothing. The partner who built the website, answered customers and drove to suppliers comes out as if they did nothing."
+    },
+    "m3": {
+      "title": "Fixed equity with vesting",
+      "body": "This is the startup default. On day one you agree on percentages, say 60/40, and add vesting: each founder earns their equity over a few years, and whoever leaves early takes less.",
+      "works": "When investors expect a familiar structure, and when roles are clear from the start.",
+      "breaks": "The percentages are set before anyone knows who will actually do what. Vesting helps when someone leaves, but not when someone stays and quietly does less."
+    },
+    "m4": {
+      "title": "By actual contribution",
+      "body": "Instead of guessing up front, you count. Each partner records what they put in: hours of work (your sweat equity), cash, equipment. Each kind of contribution gets a value you agreed on in advance. Each partner's share is simply:",
+      "formula": "What you contributed, divided by what everyone contributed.",
+      "works": "Almost always, and especially in small businesses, side projects and partnerships without an investor. The split updates by itself as contributions change, and you don't have to renegotiate everything when a third partner joins.",
+      "cost": "You have to keep a record. With no record, there is nothing to calculate."
+    }
+  },
+  "example": {
+    "kicker": "A worked example",
+    "title": "Maya, Josh and a $10,000 profit",
+    "lede": "Maya and Josh started a small catering business. They agreed that an hour of work is worth $25 for both of them.",
+    "colA": "Maya",
+    "colB": "Josh",
+    "hours": "Hours of work",
+    "money": "Cash for equipment",
+    "total": "Total contribution",
+    "share": "Share of profit",
+    "of": "Out of a $10,000 profit",
+    "equal": "With a 50/50 split",
+    "hoursA": "150 × $25 = $3,750",
+    "hoursB": "50 × $25 = $1,250",
+    "moneyA": "$0",
+    "moneyB": "$1,250",
+    "totalA": "$3,750",
+    "totalB": "$2,500",
+    "shareA": "60%",
+    "shareB": "40%",
+    "ofA": "$6,000",
+    "ofB": "$4,000",
+    "equalA": "$5,000",
+    "equalB": "$5,000",
+    "close": "With 50/50, Maya would hand Josh $1,000 without either of them meaning to. Split by contribution, Josh gets credit for the cash he put in, and Maya for her hours. Nobody has to argue about who worked harder. The numbers already say it."
+  },
+  "hard": {
+    "title": "What about things that are hard to measure?",
+    "p1": "Connections, the original idea, reputation, a car one of you brings. These can get a value too. You agree on it up front, record it like any other contribution, and if someone thinks the value is off, they propose a better one. What matters is that the agreement is out in the open, not a feeling each of you keeps to yourself."
+  },
+  "start": {
+    "title": "How to start",
+    "s1": "Write down what each of you has put in so far, even if it's rough.",
+    "s2": "Agree on a value for an hour of work and for each kind of contribution.",
+    "s3": "Put the numbers into the calculator and see what comes out.",
+    "s4": "From now on, record every contribution as it happens."
+  },
+  "rikma": {
+    "title": "If you'd rather it happened by itself",
+    "p1": "On 1💗1 a partnership like this is called a rikma. Each partner runs a timer on their own task and adds cash or equipment when they bring it, and the split updates by itself. No spreadsheet.",
+    "p2": "Every change is settled by consent. There is no \"no\" button: you approve, discuss, or propose something better, and silence until the agreed deadline counts as yes."
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "q1": "How do you calculate a profit split between partners?",
+    "a1": "Add up everything each partner contributed (hours times an agreed hourly value, plus cash and equipment), then divide each partner's total by everyone's total. That's their percentage of the profit.",
+    "q2": "How do you value sweat equity?",
+    "a2": "Agree on an hourly value, either one rate for everyone or a different rate for each kind of work, and multiply it by the hours each partner logs. Once it's written down, sweat equity counts in the same unit as cash.",
+    "q3": "Can we switch from 50/50 to a contribution-based split partway through?",
+    "a3": "Yes. The simplest way is to start counting from today and leave everything before as it was agreed. That way nobody has to argue about the past.",
+    "q4": "What if one partner puts in money and the other only works?",
+    "a4": "That is exactly where both 50/50 and splitting by investment are unfair. When cash and hours are counted in the same unit, each partner gets what they brought."
+  },
+  "share": {
+    "title": "Found this useful? Share it",
+    "native": "Share",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "copy": "Copy link",
+    "copied": "Link copied ✓"
+  },
+  "close": {
+    "title": "Try it with your own numbers",
+    "p1": "The free calculator shows in a minute what your split would look like, and how far it is from 50/50.",
+    "ctaCalc": "Try the calculator",
+    "ctaStart": "Start a rikma for free",
+    "ctaMore": "Also: a partner who isn't pulling their weight"
+  }
+}
