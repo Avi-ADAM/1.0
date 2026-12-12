@@ -62,7 +62,9 @@ export const EVENTS = Object.freeze({
   /** The one review screen opened; `mode` = member | studio. */
   blueprint_review: ['mode'],
   /** "Create" on it succeeded. */
-  blueprint_created: ['rows']
+  blueprint_created: ['rows'],
+  /** The one-tap "send to a WhatsApp group" button; `from` = rikma | … (WhatsAppGroupButton). */
+  share_whatsapp: ['from']
 });
 
 /** Long enough for an enum, too short for an address or a token. */

@@ -6,18 +6,27 @@ import {
   maagadCard,
   missionCard,
   pickOffer,
+  plain,
+  rikmaCard,
+  siteCard,
   wishCard,
   type MaagadCardData,
   type MissionCardData,
   type OgNode,
+  type RikmaCardData,
   type WishCardData
 } from '$lib/server/og/cards.js';
-import { ogLang } from '$lib/server/og/labels.js';
+import { ogLang, type OgLang } from '$lib/server/og/labels.js';
+import { isSitePage, siteCopy, SITE_PAGE_PATH } from '$lib/server/og/sitePages.js';
+import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
+import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { renderCardPng } from '$lib/server/og/render.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 
 /**
  * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es|zh)
+ * GET /api/og/mission/<id>.png · GET /api/og/project/<id>.png  (a rikma's page)
+ * GET /api/og/site/<home|consensus|partnership>.png  (fixed pages, in their own words)
  *
  * The share card behind a public demand page's `og:image` — see
  * PLAN_MARKETING_GLOBAL §4 (loops 1 and 4) and `$lib/server/og/cards.ts`.
@@ -34,15 +43,27 @@ import { rikmaCurrency } from '$lib/money/resolve.js';
  * showing "7 of 10" after the tenth signature.
  */
 export const GET: RequestHandler = async ({ params, url, fetch }) => {
-  const m = /^(\d{1,12})\.png$/.exec(params.file);
   const kind = params.kind;
-  if (!m || (kind !== 'maagad' && kind !== 'wish' && kind !== 'mission')) throw error(404, 'Not found');
-  const id = m[1];
   const lang = ogLang(url.searchParams.get('lang'));
+
+  if (kind === 'site') {
+    const page = /^([a-z]{1,20})\.png$/.exec(params.file)?.[1] ?? '';
+    if (!isSitePage(page)) throw error(404, 'Not found');
+    // Fixed words from the translation files: the same card until a deploy.
+    return pngResponse(await renderCardPng(siteCard(siteCopy(page, lang), SITE_PAGE_PATH[page], lang)), true);
+  }
+
+  const m = /^(\d{1,12})\.png$/.exec(params.file);
+  if (!m || (kind !== 'maagad' && kind !== 'wish' && kind !== 'mission' && kind !== 'project'))
+    throw error(404, 'Not found');
+  const id = m[1];
 
   let tree: OgNode | null = null;
   try {
-    if (kind === 'maagad') {
+    if (kind === 'project') {
+      const d = await loadProject(id, fetch, lang);
+      if (d) tree = rikmaCard(d, lang);
+    } else if (kind === 'maagad') {
       const d = await loadMaagad(id, fetch);
       if (d) tree = maagadCard(d, lang);
     } else if (kind === 'mission') {
@@ -58,7 +79,10 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
   const found = !!tree;
   if (!tree) tree = genericCard(lang, kind);
 
-  const png = await renderCardPng(tree);
+  return pngResponse(await renderCardPng(tree), found);
+};
+
+function pngResponse(png: Buffer, found: boolean): Response {
   // A fresh Uint8Array over an ArrayBuffer: Node's Buffer is typed over
   // ArrayBufferLike, which the Fetch BodyInit type does not accept.
   const body = new Uint8Array(png);
@@ -75,7 +99,7 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
       'X-Content-Type-Options': 'nosniff'
     }
   });
-};
+}
 
 /* ----------------------------------------------------------------------- */
 
@@ -178,4 +202,68 @@ async function loadWish(id: string, fetch: typeof globalThis.fetch): Promise<Wis
     values: (a.vallues?.data ?? []).map((v: any) => v?.attributes?.valueName).filter(Boolean),
     categories: (a.categories?.data ?? []).map((c: any) => c?.attributes?.name).filter(Boolean)
   };
+}
+
+/**
+ * The same reads the rikma's page makes for a guest (qid 49 with the service
+ * token, and the address/look). Openings past their end date are left out, as
+ * the page leaves them out for a guest; values follow the page (Hebrew from
+ * Strapi's localization, every other language the base name).
+ */
+async function loadProject(id: string, fetch: typeof globalThis.fetch, lang: OgLang): Promise<RikmaCardData | null> {
+  const run = (qid: string, vars: Record<string, unknown>) => sendToSer(vars, qid, 0, 0, true, fetch);
+  const [res, ident]: [any, Awaited<ReturnType<typeof readIdentity>>] = await Promise.all([
+    run('49GetProjectById', { id }),
+    readIdentity(run as any, id).catch(() => null)
+  ]);
+  const a = res?.data?.project?.data?.attributes;
+  if (!a?.projectName) return null;
+
+  const now = Date.now();
+  const openMissions = (a.open_missions?.data ?? []).filter((om: any) => {
+    const end = Date.parse(om?.attributes?.dates ?? '');
+    return !(Number.isFinite(end) && end < now);
+  }).length;
+
+  const values = (a.vallues?.data ?? [])
+    .map((v: any) => {
+      const va = v?.attributes ?? {};
+      return lang === 'he' ? (va.localizations?.data?.[0]?.attributes?.valueName ?? va.valueName) : va.valueName;
+    })
+    .filter(Boolean);
+
+  const tagline = ident?.look?.profile?.tagline || plain(a.publicDescription, 160);
+  const pic = a.profilePic?.data?.attributes;
+  const logoUrl = pic?.formats?.small?.url ?? pic?.formats?.thumbnail?.url ?? pic?.url ?? null;
+
+  return {
+    id,
+    path: rikmaPath({ id, slug: ident?.slug ?? null }),
+    name: String(a.projectName),
+    tagline: /^(undefined|null)$/i.test(tagline) ? '' : tagline,
+    openMissions,
+    members: (a.user_1s?.data ?? []).length,
+    values,
+    logo: await inlineImage(logoUrl, fetch)
+  };
+}
+
+/**
+ * A logo as a data URL, so satori never fetches on its own. https only, png or
+ * jpeg (satori reads neither webp nor svg), under 2 MB, 3 s at most — a card
+ * without its logo still renders.
+ */
+async function inlineImage(src: string | null, fetch: typeof globalThis.fetch): Promise<string | null> {
+  if (!src || !/^https:\/\//i.test(src)) return null;
+  try {
+    const res = await fetch(src, { signal: AbortSignal.timeout(3000) });
+    if (!res.ok) return null;
+    const type = (res.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+    if (type !== 'image/png' && type !== 'image/jpeg') return null;
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > 2_000_000) return null;
+    return `data:${type};base64,${buf.toString('base64')}`;
+  } catch {
+    return null;
+  }
 }

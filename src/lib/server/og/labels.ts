@@ -62,7 +62,27 @@ type Labels = {
   worth: (amount: string) => string;
   inRikma: (name: string) => string;
   applyLead: string;
+  /** A rikma's public page (/project/<id>, /r/<slug>). */
+  kindRikma: string;
+  /** The words after the big figure of open missions — the number is its own node. */
+  openMissionsWord: (n: number) => string;
+  partnersN: (n: number) => string;
+  /** The words after the big figure of partners. */
+  partnersWord: (n: number) => string;
+  /** Footer of a rikma with openings: the same promise as `applyLead`. */
+  joinRikmaLead: string;
+  /** Footer of a rikma with no opening shown to a guest. */
+  rikmaLeadQuiet: string;
 };
+
+/** Russian has three plural forms: 1 / 2–4 / 5+ (11–14 take the last). */
+function ruPlural(n: number, one: string, few: string, many: string): string {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
 
 const LABELS: Record<OgLang, Labels> = {
   he: {
@@ -97,7 +117,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: (n) => (n === 1 ? 'שעה' : 'שעות'),
     worth: (amount) => `שווה ${amount} כחלק ברקמה`,
     inRikma: (name) => `ברקמה ${name}`,
-    applyLead: 'אפשר להציע את עצמך · שום דבר לא מחייב עד שהרקמה חותמת'
+    applyLead: 'אפשר להציע את עצמך · שום דבר לא מחייב עד שהרקמה חותמת',
+    kindRikma: 'רקמה',
+    openMissionsWord: (n) => (n === 1 ? 'משימה פתוחה' : 'משימות פתוחות'),
+    partnersN: (n) => (n === 1 ? 'שותף/ה אחד/ת' : `${n} שותפים`),
+    partnersWord: (n) => (n === 1 ? 'שותף/ה' : 'שותפים'),
+    joinRikmaLead: 'אפשר להצטרף · שום דבר לא מחייב עד שהרקמה חותמת',
+    rikmaLeadQuiet: 'כל החלטה ברקמה נסגרת בהסכמה'
   },
   en: {
     brand: '1lev1',
@@ -131,7 +157,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: (n) => (n === 1 ? 'hour' : 'hours'),
     worth: (amount) => `worth ${amount} as a share of the rikma`,
     inRikma: (name) => `in the rikma ${name}`,
-    applyLead: 'Offer yourself · nothing binds until the rikma signs'
+    applyLead: 'Offer yourself · nothing binds until the rikma signs',
+    kindRikma: 'Rikma',
+    openMissionsWord: (n) => (n === 1 ? 'open mission' : 'open missions'),
+    partnersN: (n) => (n === 1 ? '1 partner' : `${n} partners`),
+    partnersWord: (n) => (n === 1 ? 'partner' : 'partners'),
+    joinRikmaLead: 'Join in · nothing binds until the rikma signs',
+    rikmaLeadQuiet: 'Every decision in a rikma closes by consent'
   },
   ar: {
     brand: '1lev1',
@@ -165,7 +197,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: (n) => (n === 1 ? 'ساعة' : 'ساعات'),
     worth: (amount) => `قيمتها ${amount} كحصة في الريكما`,
     inRikma: (name) => `في الريكما ${name}`,
-    applyLead: 'يمكنك أن تعرض نفسك · لا شيء ملزم حتى توقّع الريكما'
+    applyLead: 'يمكنك أن تعرض نفسك · لا شيء ملزم حتى توقّع الريكما',
+    kindRikma: 'ريكما',
+    openMissionsWord: (n) => (n === 1 ? 'مهمة مفتوحة' : 'مهام مفتوحة'),
+    partnersN: (n) => (n === 1 ? 'شريك واحد' : `${n} شركاء`),
+    partnersWord: (n) => (n === 1 ? 'شريك' : 'شركاء'),
+    joinRikmaLead: 'يمكنك الانضمام · لا شيء ملزم حتى توقّع الريكما',
+    rikmaLeadQuiet: 'كل قرار في الريكما يُتخذ بالتوافق'
   },
   ru: {
     brand: '1lev1',
@@ -199,7 +237,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: () => 'ч.',
     worth: (amount) => `стоит ${amount} как доля в рикме`,
     inRikma: (name) => `в рикме «${name}»`,
-    applyLead: 'Предложите себя · ничто не обязывает, пока рикма не подпишет'
+    applyLead: 'Предложите себя · ничто не обязывает, пока рикма не подпишет',
+    kindRikma: 'Рикма',
+    openMissionsWord: (n) => ruPlural(n, 'открытая задача', 'открытые задачи', 'открытых задач'),
+    partnersN: (n) => `${n} ${ruPlural(n, 'партнёр', 'партнёра', 'партнёров')}`,
+    partnersWord: (n) => ruPlural(n, 'партнёр', 'партнёра', 'партнёров'),
+    joinRikmaLead: 'Присоединяйтесь · ничто не обязывает, пока рикма не подпишет',
+    rikmaLeadQuiet: 'Каждое решение в рикме принимается по согласию'
   },
   es: {
     brand: '1lev1',
@@ -233,7 +277,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: (n) => (n === 1 ? 'hora' : 'horas'),
     worth: (amount) => `vale ${amount} como parte de la rikma`,
     inRikma: (name) => `en la rikma ${name}`,
-    applyLead: 'Ofrécete · nada compromete hasta que la rikma firme'
+    applyLead: 'Ofrécete · nada compromete hasta que la rikma firme',
+    kindRikma: 'Rikma',
+    openMissionsWord: (n) => (n === 1 ? 'misión abierta' : 'misiones abiertas'),
+    partnersN: (n) => (n === 1 ? '1 socio' : `${n} socios`),
+    partnersWord: (n) => (n === 1 ? 'socio' : 'socios'),
+    joinRikmaLead: 'Súmate · nada compromete hasta que la rikma firme',
+    rikmaLeadQuiet: 'Cada decisión de la rikma se toma por consentimiento'
   },
   fr: {
     brand: '1lev1',
@@ -267,7 +317,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: (n) => (n === 1 ? 'heure' : 'heures'),
     worth: (amount) => `d’une valeur de ${amount} en parts de la rikma`,
     inRikma: (name) => `dans la rikma ${name}`,
-    applyLead: 'Proposez-vous · rien n’engage tant que la rikma n’a pas signé'
+    applyLead: 'Proposez-vous · rien n’engage tant que la rikma n’a pas signé',
+    kindRikma: 'Rikma',
+    openMissionsWord: (n) => (n === 1 ? 'mission ouverte' : 'missions ouvertes'),
+    partnersN: (n) => (n === 1 ? '1 partenaire' : `${n} partenaires`),
+    partnersWord: (n) => (n === 1 ? 'partenaire' : 'partenaires'),
+    joinRikmaLead: 'Rejoignez-la · rien n’engage tant que la rikma n’a pas signé',
+    rikmaLeadQuiet: 'Chaque décision de la rikma se prend par consentement'
   },
   zh: {
     brand: '1lev1',
@@ -301,7 +357,13 @@ const LABELS: Record<OgLang, Labels> = {
     hoursWord: () => '小时',
     worth: (amount) => `价值 ${amount}，作为里克玛中的份额`,
     inRikma: (name) => `里克玛：${name}`,
-    applyLead: '可以自荐 · 在里克玛签署之前不具约束力'
+    applyLead: '可以自荐 · 在里克玛签署之前不具约束力',
+    kindRikma: '里克玛',
+    openMissionsWord: () => '个开放任务',
+    partnersN: (n) => `${n} 位伙伴`,
+    partnersWord: () => '位伙伴',
+    joinRikmaLead: '欢迎加入 · 在里克玛签署之前不具约束力',
+    rikmaLeadQuiet: '里克玛的每项决定都经由共识达成'
   }
 };
 

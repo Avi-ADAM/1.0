@@ -1,5 +1,6 @@
 <script>
   import { t, isRtl, locale } from '$lib/translations';
+  import { sitePageImage } from '$lib/seo/shareMeta.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import LangSwitch from '$lib/components/onboard/LangSwitch.svelte';
   import { onDestroy } from 'svelte';
@@ -171,6 +172,14 @@
 
 <svelte:head>
   <title>{$t('consensus.hero.kicker')} · 1lev1</title>
+  <!-- Its own share text and card: without them the page unfurled with the
+       homepage's description and the 512px logo. -->
+  <meta name="description" content={$t('consensus.hero.subtitle')} />
+  <meta property="og:title" content={`${$t('consensus.hero.kicker')} · ${$t('consensus.hero.title')}`} />
+  <meta property="og:description" content={$t('consensus.hero.subtitle')} />
+  <meta property="og:image" content={sitePageImage('consensus', $locale)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 </svelte:head>
 
 <div class="consensus-page" dir={$isRtl ? 'rtl' : 'ltr'}>
