@@ -121,7 +121,9 @@
     {/each}
   </section>
 
-  <p class="mt-10 text-sm">
+  <p class="mt-10 text-sm flex flex-wrap gap-x-4 gap-y-1">
+    <a href="/support" class="text-goldink hover:underline">{$t('common.footer.support')}</a>
+    <a href="/terms" class="text-goldink hover:underline">{$t('common.footer.terms')}</a>
     <a href="/privacy" class="text-goldink hover:underline">{$t('common.footer.privacy')}</a>
   </p>
 </main>

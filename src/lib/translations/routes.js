@@ -114,6 +114,9 @@ export const ROUTED = {
     // The privacy policy - one route, one namespace. The menu link's label
     // lives in `common` so it renders everywhere.
     privacy: at('/privacy'),
+    // The support page - one route, one namespace. Its menu label lives in
+    // `common`, like privacy's.
+    support: at('/support'),
     // The app download page and its stable /download/<platform> links.
     download: at('/download'),
     planning: at(/\/moach\/[^/]+\/create/),
