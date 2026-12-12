@@ -71,30 +71,25 @@ async function loadQids(filePath) {
   return Object.entries(mod.qids).map(([id, query]) => ({ id, query }));
 }
 
-// ─── Extract mutation data fields ───
-function extractDataFields(queryStr) {
-  const fields = [];
-  const dataRegex = /data\s*:\s*\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}/;
-  const match = queryStr.match(dataRegex);
-  if (match) {
-    const fieldRegex = /\b(\w+)\s*:/g;
-    let m;
-    while ((m = fieldRegex.exec(match[1])) !== null) {
-      if (!['data', 'attributes', 'id', 'meta', 'eq', 'ne', 'in'].includes(m[1])) {
-        fields.push(m[1]);
-      }
-    }
-  }
-  return [...new Set(fields)];
-}
-
-// ─── Find mutation operations ───
+// ─── Find mutation operations, each with its own inline `data` fields ───
+// Read from the AST, not a regex over the whole string: a qid with two
+// operations (`updateX(data: {…})` + `createY(data: $data)`) must check each
+// `data` object against its own operation's Input type, never the first
+// `data: {…}` in the string against every operation. Only the top-level keys
+// of an inline object are checked; `data: $var` is typed by its variable and
+// has nothing to check here.
 function findMutations(queryStr) {
   const ops = [];
-  const regex = /\b(create|update)(\w+)\s*\(/g;
-  let match;
-  while ((match = regex.exec(queryStr)) !== null) {
-    ops.push({ action: match[1], entity: match[2] });
+  for (const def of parse(queryStr).definitions) {
+    if (def.kind !== 'OperationDefinition' || def.operation !== 'mutation') continue;
+    for (const sel of def.selectionSet.selections) {
+      if (sel.kind !== 'Field') continue;
+      const m = /^(create|update)(\w+)$/.exec(sel.name.value);
+      if (!m) continue;
+      const data = sel.arguments?.find((a) => a.name.value === 'data')?.value;
+      const dataFields = data?.kind === 'ObjectValue' ? data.fields.map((f) => f.name.value) : [];
+      ops.push({ action: m[1], entity: m[2], dataFields: [...new Set(dataFields)] });
+    }
   }
   return ops;
 }
@@ -137,9 +132,14 @@ console.log('');
 // ─── Pass 2: do mutation input fields exist on the schema? ───
 for (const { id, query } of qidEntries) {
   if (typeof query !== 'string') continue;
-  const mutations = findMutations(query);
-  
-  for (const { action, entity } of mutations) {
+  let mutations;
+  try {
+    mutations = findMutations(query);
+  } catch {
+    continue; // already reported as a syntax error in pass 1
+  }
+
+  for (const { entity, dataFields } of mutations) {
     checked++;
     const inputName = `${entity}Input`;
     const inputFields = inputTypes.get(inputName);
@@ -150,7 +150,6 @@ for (const { id, query } of qidEntries) {
       continue;
     }
     
-    const dataFields = extractDataFields(query);
     for (const field of dataFields) {
       if (field === 'publishedAt') continue; // always allowed
       if (!inputFields.has(field)) {

@@ -4,6 +4,7 @@
   import { executeAction, actionErrorText } from '$lib/client/actionClient';
   import { toast } from 'svelte-sonner';
   import { forgetMyApplication } from '$lib/utils/levMyApplications';
+  import { promptOpening } from '$lib/candidacy/openingPrompt';
   import { fly } from 'svelte/transition';
   import { onMount } from 'svelte';
   import { t } from '$lib/translations';
@@ -197,6 +198,7 @@
       }
       const result = await executeAction('applyToMission', actionParams);
       if (result.success) {
+        promptOpening(result, { name: missionName, projectName });
         askedarr.push(`${oid}`);
         less(oid);
       } else {
@@ -245,6 +247,8 @@
     }
     const result = await executeAction(action, params);
     if (!result.success) throw new Error(result.error?.message || `${action} failed`);
+    // A first candidacy (not a counter on one I already have) gets its opening words.
+    if (action === 'proposeOnOpenMission') promptOpening(result, { name: missionName, projectName });
     already = true;
     askedarr.push(String(oid));
     less(oid);

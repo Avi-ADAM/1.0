@@ -14,6 +14,7 @@
  * whose clock runs is said out loud, never quietly skipped.
  */
 
+import { CODES } from '../../lib/i18n/locales.js';
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
@@ -38,7 +39,7 @@ export const getMyUpdatesTool = createTool({
       .optional()
       .describe('Only rikmas whose name contains this text - use when the user names a rikma and you have no id.'),
     lang: z
-      .enum(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'])
+      .enum(CODES)
       .optional()
       .describe("The language to word the sentences in. Default: the user's language."),
     limit: z.number().int().min(1).max(50).optional().describe('How many waiting items at most (default 20).')

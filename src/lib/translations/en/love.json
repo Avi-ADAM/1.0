@@ -28,5 +28,9 @@
         "top": "Top Country",
         "countries": "Active Countries"
     },
-    "loading": "One moment please"
+    "loading": "One moment please",
+    "meta": {
+        "title": "The world consent map · signatures by country | 1💗1",
+        "description": "A live map of everyone who signed the consent agreement, country by country: how many, where most, and how to join creating together by consent."
+    }
 }

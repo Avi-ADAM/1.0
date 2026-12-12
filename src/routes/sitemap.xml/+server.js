@@ -13,9 +13,10 @@
  */
 
 import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
+import { CODES } from '$lib/i18n/locales.js';
 
 const SITE = 'https://1lev1.com';
-const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+const LOCALES = CODES;
 
 /** Canonical address of `path` in the default locale. */
 const canonical = (path) => `${SITE}${path}`;
@@ -66,7 +67,8 @@ const PAGES = [
 
   // Explanatory pages
   { path: '/guid', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
-  { path: '/guid/ai', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.60', changefreq: 'monthly' },
+  // English-only documents: no `?lang=` alternates (ugcIndex.js SINGLE_LANGUAGE_ROUTES).
+  { path: '/guid/ai', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.60', changefreq: 'monthly', i18n: false },
   { path: '/faq', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/about', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
   { path: '/grow', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
@@ -99,7 +101,7 @@ const PAGES = [
   { path: '/shop', lastmod: '2026-10-20T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
   { path: '/mcp', lastmod: '2026-09-28T00:00:00+00:00', priority: '0.60', changefreq: 'monthly' },
   { path: '/privacy',lastmod: '2026-09-27T00:00:00+00:00', priority: '0.30', changefreq: 'yearly' },
-  { path: '/terms', lastmod: '2026-11-19T00:00:00+00:00', priority: '0.30', changefreq: 'yearly' },
+  { path: '/terms', lastmod: '2026-11-19T00:00:00+00:00', priority: '0.30', changefreq: 'yearly', i18n: false },
   { path: '/download', lastmod: '2026-12-07T00:00:00+00:00', priority: '0.60', changefreq: 'weekly' },
 
   // Entry points into the product
@@ -139,7 +141,11 @@ function liveEntries(mapData) {
   for (const x of [...mapData.missions, ...mapData.resources, ...mapData.products]) {
     add(x.href, '0.50', 'weekly');
   }
-  return [...rows.values()].map(urlEntry);
+  // No `?lang=` alternates for these: their body is what a member wrote, and
+  // the other-language variant is the same text in other chrome unless the
+  // UGC cache holds a translation - which hooks.server.js marks per render
+  // (ugcIndex.js) and the sitemap cannot know (PLAN_MULTILINGUAL_SEO S0.3).
+  return [...rows.values()].map((row) => urlEntry({ ...row, i18n: false }));
 }
 
 /** @param {typeof globalThis.fetch} fetch */

@@ -29,5 +29,9 @@
     "top": "País principal",
     "countries": "Países activos"
   },
-  "loading": "Un momento, por favor"
+  "loading": "Un momento, por favor",
+  "meta": {
+    "title": "El mapa mundial del consenso · firmas por país | 1💗1",
+    "description": "Un mapa en vivo de quienes firmaron el acuerdo de consenso, país por país: cuántas firmas, dónde hay más y cómo unirte a crear juntos por consenso."
+  }
 }

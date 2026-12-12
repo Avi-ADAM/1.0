@@ -910,7 +910,6 @@
     "toList": "Vue compacte",
     "toCards": "Vue cartes",
     "toCoins": "Vue pièces",
-    "toNotices": "Vue avis",
     "switchLabel": "Choisir la vue",
     "time": {
       "over": "Le temps est écoulé",
@@ -1062,6 +1061,16 @@
     "act": {
       "chat": "Ouvrir la discussion",
       "project": "À propos de la rikma"
+    },
+    "band": {
+      "mine": "Seulement vous",
+      "mineHint": "Rien n’avance sans votre signature.",
+      "silence": "Se clôt sans vous",
+      "silenceHint": "Sans réponse, le silence approuve la version sur la table.",
+      "offer": "Proposé pour vous",
+      "offerHint": "Missions et ressources trouvées pour vous. Personne n’attend, mais c’est nouveau.",
+      "doing": "En cours",
+      "others": "En attente des autres ({{count}})"
     }
   },
   "coins": {

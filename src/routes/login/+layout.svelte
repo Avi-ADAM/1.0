@@ -15,6 +15,14 @@
       ? /** @type {'rtl'} */ ('rtl')
       : /** @type {'ltr'} */ ('ltr')
   );
+
+  // The show-password eye is server-rendered before Svelte attaches its
+  // onclick, and until then a click on it does nothing — seconds on a cold
+  // dev server or a slow phone. It stays hidden until it actually works.
+  let hydrated = $state(false);
+  $effect(() => {
+    hydrated = true;
+  });
 </script>
 
 <div class="auth-scene" {dir}>
@@ -22,7 +30,7 @@
   <div class="glow glow-gold" aria-hidden="true"></div>
 
   <div class="card-frame">
-    <main class="auth-card">
+    <main class="auth-card" class:hydrated>
       <!-- The mark is switched by CSS, not by JS: `html.business` is stamped
            server-side by hooks.server.js, so a class branch paints correctly on
            the first frame while a store branch would flash the personal mark.
@@ -361,6 +369,9 @@
     color: #8a5a75;
     cursor: pointer;
     transition: background-color 150ms ease;
+  }
+  .auth-card:not(.hydrated) :global(.auth-toggle) {
+    visibility: hidden;
   }
   .auth-card :global(.auth-toggle:hover) {
     background: rgba(255, 0, 146, 0.08);

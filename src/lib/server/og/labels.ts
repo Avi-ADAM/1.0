@@ -12,9 +12,11 @@
  * fragment that a bidi algorithm might flip.
  */
 
-export type OgLang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+import type { Locale } from '$lib/i18n/locales.js';
+import { CODES } from '$lib/i18n/locales.js';
+export type OgLang = Locale;
 
-export const OG_LANGS: OgLang[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+export const OG_LANGS: OgLang[] = [...CODES];
 
 export const isRtlLang = (lang: OgLang): boolean => lang === 'he' || lang === 'ar';
 

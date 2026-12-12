@@ -185,6 +185,7 @@
     "genericError": "Se produjo un error"
   },
   "availMission": {
+    "joinedNote": "Tu cuenta está lista. Puedes postularte a esta misión con un clic o proponer otras condiciones. Nada compromete hasta que la rikma firme.",
     "shareMsgPlain": "{{name}} – una misión abierta{{terms}}. Puedes ofrecerte, y nada compromete hasta que se firme: {{url}}",
     "shareTitle": "¿Conoces a alguien para esto?",
     "shareBody": "El mensaje ya está escrito, solo envíalo",

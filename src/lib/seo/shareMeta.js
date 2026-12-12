@@ -10,9 +10,10 @@
  * Tauri origin into somebody's WhatsApp.
  */
 import website from '$lib/config/website';
+import { CODES } from '$lib/i18n/locales.js';
 
 export const SITE = String(website.siteUrl).replace(/\/+$/, '');
-export const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+export const LANGS = /** @type {string[]} */ ([...CODES]);
 
 /** The language the *address* asked for — `?lang=` when valid, else Hebrew (the default). */
 export function askedLang(url) {

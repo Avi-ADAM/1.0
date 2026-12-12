@@ -1,4 +1,5 @@
 <script>
+  import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
@@ -15,8 +16,9 @@
   import { lang } from '$lib/stores/lang.js';
   import { t, locale } from '$lib/translations';
   import Spinner from '$lib/celim/Spinner.svelte';
-  import { goto } from '$app/navigation';
+  import { goto, replaceState } from '$app/navigation';
   import { executeAction } from '$lib/client/actionClient';
+  import { promptOpening } from '$lib/candidacy/openingPrompt';
   import NegoM from '$lib/components/prPr/negoM.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
@@ -146,6 +148,10 @@
       }
 
       if (result.data?.askId) myAskId = String(result.data.askId);
+      promptOpening(result, {
+        name: inD.attributes.name ?? '',
+        projectName: inD.attributes.project.data.attributes?.projectName ?? ''
+      });
       withdrawnNote = false;
       success = true;
       setTimeout(() => { success = false; }, 15000);
@@ -189,6 +195,10 @@
       closeNego();
       alr = true;
       if (result.data?.askId) myAskId = String(result.data.askId);
+      promptOpening(result, {
+        name: inD.attributes.name ?? '',
+        projectName: inD.attributes.project.data.attributes?.projectName ?? ''
+      });
       withdrawnNote = false;
       success = true;
       setTimeout(() => { success = false; }, 15000);
@@ -214,6 +224,31 @@
   function login() {
     goto(`/login?from=availableMission/${data.mId}`);
   }
+
+  // Back from the signup this page sent them to (`?joined=1`, signupFrom.js):
+  // say the account is ready and put the application in front of them,
+  // focused. It is still their click — nothing is sent by itself (C4.2).
+  let justJoined = $state(false);
+  /** @type {HTMLButtonElement | undefined} */
+  let applyBtn = $state();
+  $effect(() => {
+    if (page.url.searchParams.get('joined') !== '1') return;
+    justJoined = true;
+    const clean = new URL(page.url);
+    clean.searchParams.delete('joined');
+    const href = clean.pathname + clean.search + clean.hash;
+    try {
+      replaceState(href, page.state);
+    } catch {
+      // The router may not be ready on the very first effect after hydration.
+      setTimeout(() => replaceState(href, page.state), 0);
+    }
+  });
+  $effect(() => {
+    if (!justJoined || !applyBtn) return;
+    applyBtn.scrollIntoView({ block: 'center' });
+    applyBtn.focus({ preventScroll: true });
+  });
   let wid = $state();
   import { Head } from 'svead';
   import RichText from '$lib/celim/ui/richText.svelte';
@@ -883,7 +918,13 @@
                   {:else if alr == false && !(data.alld.attributes.users?.data ?? [])
                       .map((c) => c.id)
                       .includes(data.uid)}
+                    {#if justJoined}
+                      <p class="mt-6 basis-full text-center text-barbi" role="status">
+                        {$t('pages.availMission.joinedNote')}
+                      </p>
+                    {/if}
                     <button
+                      bind:this={applyBtn}
                       onclick={ask}
                       onmouseenter={() => (hovered = true)}
                       onmouseleave={() => (hovered = false)}
@@ -975,6 +1016,10 @@
                   </div>
                 </div>
               {/if}
+              <!-- The rate above is a value in the rikma, not a wage. Pinned to the
+                   screen (this page's wrappers scroll, so sticky cannot hold), for
+                   guests and members alike; the spacer keeps the buttons reachable. -->
+              <ValueNotice kind="mission" placement="fixed" />
               {#if shareMessage && !sharePromptHidden}
                 <div class="mx-auto mt-8 w-full max-w-md">
                   <SharePrompt

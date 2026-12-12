@@ -10,11 +10,12 @@
 //   3. `en` for a key minted by OAuth (a third-party client, language unknown),
 //      `he` — the site's default — for anything else.
 
+import { CODES } from '$lib/i18n/locales.js';
 import { env } from '$env/dynamic/private';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { localeFromAcceptLanguage } from '../../i18n/acceptLanguage.js';
 
-export const MCP_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
+export const MCP_LANGS = CODES;
 export type McpLang = (typeof MCP_LANGS)[number];
 
 function supported(v: unknown): McpLang | null {

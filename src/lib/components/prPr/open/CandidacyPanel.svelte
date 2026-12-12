@@ -164,21 +164,27 @@
   <!-- Portal to <body>: every board card is its own stacking context
        (backdrop-blur), which would trap a fixed overlay inside it. -->
   <Portal>
+    <!-- The dialog is capped at the viewport and scrolls its own body, so the
+         header and ✕ stay in reach. Centring a box taller than the overlay
+         (the old `items-center` + overlay scroll) pushed its top out of the
+         scrollable area — the header and the card's start were unreachable. -->
     <div
-      class="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/70 p-3 sm:items-center"
+      class="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-2 sm:p-4"
       role="presentation"
       onclick={(e) => {
         if (e.target === e.currentTarget) closeCard();
       }}
     >
       <div
-        class="relative my-4 w-full max-w-xl rounded-2xl border border-gold/40 bg-slate-900 p-3 shadow-2xl"
+        class="candidacy-dialog relative flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-gold/40 bg-slate-900 shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="candidacy-dialog-title"
       >
-        <header class="mb-2 flex items-start justify-between gap-3 px-1 text-start">
-          <div class="min-w-0">
+        <header
+          class="flex flex-none items-start justify-between gap-3 border-b border-gold/20 px-4 py-3 text-start"
+        >
+          <div class="min-w-0 flex-1">
             <h2 id="candidacy-dialog-title" class="truncate text-base font-bold text-gold">
               🙋 {$t('moach.open.candidacyOf', { name: $nameOf(who(focusItem)) || '—' })}
             </h2>
@@ -205,22 +211,26 @@
           </div>
         </header>
 
-        {#if loading}
-          <div class="flex justify-center p-10"><Spinner /></div>
-        {:else if failed || !entity}
-          <p class="p-6 text-center text-sm text-slate-300">{$t('moach.open.candidacyLoadFailed')}</p>
-        {:else}
-          {#key entity.id}
-            <VoteDetail
-              {kind}
-              {entity}
-              {projectId}
-              projectBase={page.data.projectBase}
-              uid={page.data.uid}
-              embedded={true}
-            />
-          {/key}
-        {/if}
+        <div class="candidacy-body min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 sm:p-3">
+          {#if loading}
+            <div class="flex justify-center p-10"><Spinner /></div>
+          {:else if failed || !entity}
+            <p class="p-6 text-center text-sm text-slate-300">
+              {$t('moach.open.candidacyLoadFailed')}
+            </p>
+          {:else}
+            {#key entity.id}
+              <VoteDetail
+                {kind}
+                {entity}
+                {projectId}
+                projectBase={page.data.projectBase}
+                uid={page.data.uid}
+                embedded={true}
+              />
+            {/key}
+          {/if}
+        </div>
       </div>
     </div>
   </Portal>
@@ -229,5 +239,26 @@
 <style>
   .text-gold-l {
     color: var(--gold-l, #f0c040);
+  }
+
+  /* Whole viewport on browsers that know the dynamic unit (mobile toolbars). */
+  .candidacy-dialog {
+    max-height: calc(100dvh - 1rem);
+  }
+
+  /* The lev card is sized for a swiper slide (90% × 90% of the slide, with
+     its own inner scroll, and a 60vh floor in VoteDetail). In the dialog it
+     fills the width and grows with its content; the dialog body scrolls. */
+  .candidacy-body :global(.vote-detail) {
+    max-width: none;
+    padding-inline: 0;
+  }
+  .candidacy-body :global(.vote-card-wrap) {
+    min-height: 0;
+  }
+  .candidacy-body :global(.vote-card-wrap > div) {
+    width: 100%;
+    height: auto;
+    max-height: none;
   }
 </style>

@@ -12,6 +12,8 @@
   import { tellMatured } from '$lib/server/notifications/matured';
   import { askAccepted, askOfferLapsed } from '$lib/server/notifications/maturedNotices';
   import { settleOpenMissionBackfill } from '$lib/server/missions/settleMissionBackfill';
+  import { touchDormancy } from '$lib/server/archive/dormancyClock.js';
+  import { execFromAdmin } from '$lib/server/archive/exec.js';
 
   /** Admin qid runner for the deal of a candidacy (QA C-19). */
   const runAdmin = (qid, vars) => strapiClient.execute(qid, vars);
@@ -235,6 +237,12 @@ updateOpenMission(
         return;
       }
       let chiluzh = res3.data.createMesimabetahalich.data.id;
+
+      // The dormancy clock starts with the assignment, as it does when the
+      // candidacy is approved by a vote (finalizeAskAcceptance). Without it a
+      // mission taken by silence and never touched sat on its taker's name
+      // forever (PLAN_CONVERSION_FUNNEL C7.4). Best-effort, like every touch.
+      await touchDormancy(execFromAdmin(SendToAdmin, env.ADMINMONTHER), String(chiluzh)).catch(() => null);
 
       // The customer's deal takes the line at the terms everyone signed (QA C-19).
       if (offerDeal && chiluzh) {

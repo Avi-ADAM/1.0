@@ -1,6 +1,6 @@
 import i18n from 'sveltekit-i18n';
 import { derived } from 'svelte/store';
-import lang from './lang.json';
+import { NATIVE_NAMES as lang, isLocale, DEFAULT_LOCALE } from '../i18n/locales.js';
 import { LOCALES, ROUTED } from './routes.js';
 import { dirOf } from './dir.js';
 import { customModifiers } from './modifiers.js';
@@ -22,8 +22,7 @@ import { customModifiers } from './modifiers.js';
 
 export { LOCALES };
 
-// Every ./<locale>/<namespace>.json. (`lang.json` sits at the root, so the
-// glob does not match it — it stays an eager import above.)
+// Every ./<locale>/<namespace>.json.
 const modules = /** @type {Record<string, () => Promise<{ default: Record<string, any> }>>} */ (
     /** @type {unknown} */ (import.meta.glob('./*/*.json'))
 );
@@ -61,6 +60,29 @@ export const config = {
 const instance = new i18n(config);
 
 export const { t, loading, locales, locale, loadTranslations } = instance;
+
+/**
+ * A `t` for server code that answers in a given language — an endpoint, a job.
+ *
+ * `t` / `locale` above are ONE instance shared by every request the server
+ * handles at once, and `locale.set()` switches it only when a load resolves,
+ * for whichever request started it. So `await loadTranslations(lang)` followed,
+ * after any other await, by `t.get(…)` can answer in another caller's language.
+ * The function returned here puts its language back on the instance in the
+ * same synchronous step as the lookup, so nothing can come between the two.
+ * (A page render does the same once, in the root layout - PLAN_MULTILINGUAL_SEO §7.)
+ *
+ * @param {string | null | undefined} lang
+ * @returns {Promise<(key: string, vars?: Record<string, any>) => string>}
+ */
+export async function translatorFor(lang) {
+    const l = isLocale(lang) ? lang : DEFAULT_LOCALE;
+    await loadTranslations(l);
+    return (key, vars) => {
+        locale.forceSet(l);
+        return t.get(key, vars);
+    };
+}
 
 export const isRtl = derived(locale, ($locale) => dirOf($locale) === 'rtl');
 

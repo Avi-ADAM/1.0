@@ -584,6 +584,7 @@
       orderon={buble.orderon || 0}
       forumId={buble.forumId}
       selfNomination={buble.openMissionData?.source === 'selfNomination'}
+      openingMessage={buble.openingMessage}
     />
 {:else if buble.ani === 'askedm' && milon.askmap == true}
   <Reqtom
@@ -646,6 +647,7 @@
       assignedOffer={buble.assignedOffer === true}
       awaitingMyResource={buble.awaitingMyResource === true}
       omMashaabimId={buble.omMashaabimId ?? null}
+      openingMessage={buble.openingMessage ?? null}
     />
 {:else if buble.ani === 'meData' && milon.sugg == true}
   <ProjectSuggestor

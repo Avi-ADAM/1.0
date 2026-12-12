@@ -24,6 +24,7 @@
  * 5. **markup** — the source is plain text, so tags came from the model.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import { corruptedWords } from '$lib/translation/mixedScript.js';
 import { glossaryViolations } from '$lib/translation/glossary.js';
 import { normalizeForHash } from '$lib/translation/normalize.js';
@@ -175,7 +176,7 @@ export interface ShapeResult {
     error?: string;
 }
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+const LOCALES: Locale[] = [...CODES];
 export const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**

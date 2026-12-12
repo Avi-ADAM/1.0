@@ -96,7 +96,7 @@
   let cards = $state(true);
 
   // What the member hid from her notices (PLAN_SMART_NOTICES §4) — read once,
-  // for the notices view. A backend without the collections, or any failure,
+  // for the list, whose top is the notices. A backend without the collections, or any failure,
   // reads as "nothing hidden".
   /** @type {import('$lib/notices').NoticeDismissal[]} */
   let noticeDismissals = $state([]);
@@ -633,9 +633,8 @@
   
   <!-- Main Content -->
   <Tooltip title={u} ispic={true}>
-    {#if $levView === 'list' || $levView === 'notices'}
+    {#if $levView === 'list'}
       <Levlist
-        variant={$levView === 'notices' ? 'notices' : 'rows'}
         dismissals={noticeDismissals}
         low={false}
         arr1={displayItems}

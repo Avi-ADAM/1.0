@@ -55,7 +55,14 @@
     "aiBadge": "Le brouillon de l’assistant",
     "templateNote": "L’assistant a trouvé une idée similaire",
     "next": "Qui pourrait rejoindre ?",
-    "again": "Une autre idée"
+    "again": "Une autre idée",
+    "fallback": {
+      "title": "Nous n’avons pas pu joindre l’assistant IA à l’instant",
+      "sub": "Pour la démo, nous avons donc décomposé une idée proche pour vous : « {{idea}} ». Vous pouvez réessayer, ou continuer avec celle-ci.",
+      "again": "Quelque chose semble ne pas fonctionner de notre côté. Continuez avec l’idée proche, et réessayez dans quelques minutes.",
+      "retry": "Réessayer avec l’IA",
+      "badge": "Idée proche : {{idea}}"
+    }
   },
   "ideas": {
     "mural": {
@@ -293,5 +300,20 @@
     "error": "Un problème est survenu. Veuillez réessayer.",
     "expired": "Le lien du salon n’est plus actif, mais vous pouvez commencer d’ici.",
     "sentMailed": "Bien reçu ! Nous vous avons aussi envoyé le lien par e-mail 💗"
+  },
+  "play": {
+    "metaTitle": "Jouez · ce qui se passerait si vous faisiez partie de 1💗1",
+    "metaDescription": "Trois minutes, une idée : choisissez quoi créer, trouvez des partenaires, mettez-vous d’accord ensemble et voyez la répartition des bénéfices. À la fin, la rikma que vous avez construite peut devenir réelle.",
+    "kicker": "Jouez et voyez ce qui se passerait si vous faisiez partie de 1💗1",
+    "howLong": "Trois minutes. Sans inscription.",
+    "toSite": "Vers le site 1💗1",
+    "ready": "La rikma que vous venez de jouer peut devenir réelle.",
+    "honest": "Inscrivez-vous et elle vous attend à l’intérieur, avec toutes ses parties. Les personnes du jeu sont imaginaires : ce que vous leur avez confié reste ouvert, pour que de vrais partenaires puissent rejoindre.",
+    "honestMember": "Elle s’ouvre dans votre compte comme brouillon à relire, avec toutes ses parties. Les personnes du jeu sont imaginaires : ce que vous leur avez confié reste ouvert, pour que de vrais partenaires puissent rejoindre.",
+    "cta": "S’inscrire et ouvrir cette rikma",
+    "ctaMember": "Ouvrir cette rikma",
+    "error": "Nous n’avons pas pu conserver la rikma pour le moment.",
+    "errorLink": "Vous pouvez commencer ici",
+    "again": "Rejouer avec une autre idée"
   }
 }

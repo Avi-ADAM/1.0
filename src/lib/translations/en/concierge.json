@@ -395,6 +395,10 @@
       "needMoreTitle": "The title is too short — add {{remain}} more characters to the title to enable publishing.",
       "needBody": "A wish description is missing — write a few sentences about what you need to enable publishing.",
       "needMoreBody": "The description is too short — add {{remain}} more characters to the description to enable publishing."
+    },
+    "meta": {
+      "title": "A new concierge request · say what you need | 1💗1",
+      "description": "Describe what you need in one sentence. The concierge breaks it into missions and resources, a rikma of partners forms around it, and you co-sign what you pay for."
     }
   },
   "no_wishes_found_title": "No wishes found",

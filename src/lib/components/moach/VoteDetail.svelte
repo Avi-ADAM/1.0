@@ -485,6 +485,7 @@
         negopendmissions={buble.negopendmissions || []}
         orderon={buble.orderon || 0}
         forumId={buble.forumId}
+        openingMessage={buble.openingMessage ?? null}
       />
     </div>
   {:else if kind === 'askm'}
@@ -548,6 +549,7 @@
         assignedOffer={buble.assignedOffer === true}
         awaitingMyResource={buble.awaitingMyResource === true}
         omMashaabimId={buble.omMashaabimId ?? null}
+        openingMessage={buble.openingMessage ?? null}
       />
     </div>
   {:else if kind === 'tosplit'}

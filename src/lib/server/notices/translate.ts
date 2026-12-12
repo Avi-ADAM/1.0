@@ -12,6 +12,7 @@
  * which would put "notices.lev.pends" in front of a person.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import parserDefault from '@sveltekit-i18n/parser-default';
 import type { Translate } from '$lib/notices';
 
@@ -29,7 +30,7 @@ const files = import.meta.glob('../../translations/*/{notices,lev,common,server,
   import: 'default'
 }) as Record<string, Record<string, unknown>>;
 
-export const NOTICE_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
+export const NOTICE_LOCALES = CODES;
 export type NoticeLocale = (typeof NOTICE_LOCALES)[number];
 
 export function noticeLocale(lang: unknown): NoticeLocale {

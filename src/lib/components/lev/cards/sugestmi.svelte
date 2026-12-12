@@ -1,4 +1,5 @@
 <script>
+  import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Tile from '$lib/celim/tile.svelte';
   import Chaticon from '$lib/celim/chaticon.svelte';
   import { lang } from '$lib/stores/lang.js';
@@ -507,6 +508,9 @@
   <text style="fill:  rgb(255, 0, 146); font-family: Gan,Powerr; font-size: 25.1px; white-space: pre;" text-anchor="center" x="497.547" y="440">שנה שניה</text>
 </svg>
 </div>-->
+
+  <!-- A rate here is a value in the rikma, not a wage: said once, until the member dismisses it. -->
+  <ValueNotice kind="mission" class="mx-3 mb-2" />
 
   <!-- 4. Footer פעולות מודרני -->
   <div

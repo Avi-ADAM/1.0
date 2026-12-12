@@ -911,7 +911,6 @@
     "toList": "Vista compacta",
     "toCards": "Vista de tarjetas",
     "toCoins": "Vista de monedas",
-    "toNotices": "Vista de avisos",
     "switchLabel": "Elegir vista",
     "time": {
       "over": "Se acabó el tiempo",
@@ -1063,6 +1062,16 @@
     "act": {
       "chat": "Abrir chat",
       "project": "Sobre la rikma"
+    },
+    "band": {
+      "mine": "Solo depende de ti",
+      "mineHint": "Nada avanza sin tu firma.",
+      "silence": "Se cerrará sin ti",
+      "silenceHint": "Sin respuesta, el silencio aprueba la versión que está sobre la mesa.",
+      "offer": "Ofrecido a ti",
+      "offerHint": "Misiones y recursos encontrados para ti. Nadie espera, pero son nuevos.",
+      "doing": "En curso",
+      "others": "Esperando a otros ({{count}})"
     }
   },
   "coins": {

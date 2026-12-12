@@ -26,6 +26,7 @@
  * gates 2 and 3 exist to bound. See §13 of the plan.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { isWorthTranslating, normalizeForHash, hashSource } from '$lib/translation/normalize.js';
@@ -39,7 +40,7 @@ import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { warmLimiter, callerKey } from '$lib/server/translation/rateLimit.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+const LOCALES: Locale[] = [...CODES];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**

@@ -3501,6 +3501,71 @@ export type DemoRequestInput = {
   userId?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type DiscoveryPref = {
+  __typename?: 'DiscoveryPref';
+  allowDrafts?: Maybe<Scalars['Boolean']['output']>;
+  allowSendFor?: Maybe<Enum_Discoverypref_Allowsendfor>;
+  channels?: Maybe<Scalars['JSON']['output']>;
+  compensationAccept?: Maybe<Scalars['JSON']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  externalSearch?: Maybe<Scalars['Boolean']['output']>;
+  maxPerWeek?: Maybe<Scalars['Int']['output']>;
+  mode?: Maybe<Enum_Discoverypref_Mode>;
+  offering?: Maybe<Scalars['String']['output']>;
+  seeking?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  user?: Maybe<UsersPermissionsUserEntityResponse>;
+};
+
+export type DiscoveryPrefEntity = {
+  __typename?: 'DiscoveryPrefEntity';
+  attributes?: Maybe<DiscoveryPref>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type DiscoveryPrefEntityResponse = {
+  __typename?: 'DiscoveryPrefEntityResponse';
+  data?: Maybe<DiscoveryPrefEntity>;
+};
+
+export type DiscoveryPrefEntityResponseCollection = {
+  __typename?: 'DiscoveryPrefEntityResponseCollection';
+  data: Array<DiscoveryPrefEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type DiscoveryPrefFiltersInput = {
+  allowDrafts?: InputMaybe<BooleanFilterInput>;
+  allowSendFor?: InputMaybe<StringFilterInput>;
+  and?: InputMaybe<Array<InputMaybe<DiscoveryPrefFiltersInput>>>;
+  channels?: InputMaybe<JsonFilterInput>;
+  compensationAccept?: InputMaybe<JsonFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  externalSearch?: InputMaybe<BooleanFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  maxPerWeek?: InputMaybe<IntFilterInput>;
+  mode?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<DiscoveryPrefFiltersInput>;
+  offering?: InputMaybe<StringFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<DiscoveryPrefFiltersInput>>>;
+  seeking?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  user?: InputMaybe<UsersPermissionsUserFiltersInput>;
+};
+
+export type DiscoveryPrefInput = {
+  allowDrafts?: InputMaybe<Scalars['Boolean']['input']>;
+  allowSendFor?: InputMaybe<Enum_Discoverypref_Allowsendfor>;
+  channels?: InputMaybe<Scalars['JSON']['input']>;
+  compensationAccept?: InputMaybe<Scalars['JSON']['input']>;
+  externalSearch?: InputMaybe<Scalars['Boolean']['input']>;
+  maxPerWeek?: InputMaybe<Scalars['Int']['input']>;
+  mode?: InputMaybe<Enum_Discoverypref_Mode>;
+  offering?: InputMaybe<Scalars['String']['input']>;
+  seeking?: InputMaybe<Scalars['String']['input']>;
+  user?: InputMaybe<Scalars['ID']['input']>;
+};
+
 export enum Enum_Act_Hashivut {
   Green = 'green',
   Red = 'red',
@@ -3775,6 +3840,17 @@ export enum Enum_Demorequest_Track {
   Idea = 'idea',
   Partnership = 'partnership',
   Provider = 'provider'
+}
+
+export enum Enum_Discoverypref_Allowsendfor {
+  EachTime = 'each_time',
+  Never = 'never'
+}
+
+export enum Enum_Discoverypref_Mode {
+  Active = 'active',
+  Off = 'off',
+  Passive = 'passive'
 }
 
 export enum Enum_Eventregistration_Status {
@@ -4284,6 +4360,63 @@ export enum Enum_Openmission_Stipendmode {
   Gift = 'gift'
 }
 
+export enum Enum_Opportunity_Compensation {
+  Barter = 'barter',
+  Cash = 'cash',
+  Equity = 'equity',
+  Mixed = 'mixed',
+  Unknown = 'unknown',
+  Volunteer = 'volunteer'
+}
+
+export enum Enum_Opportunity_Contactpolicy {
+  DirectOk = 'direct_ok',
+  None = 'none',
+  ViaSourceOnly = 'via_source_only'
+}
+
+export enum Enum_Opportunity_Feedback {
+  NotRelevant = 'notRelevant',
+  Relevant = 'relevant'
+}
+
+export enum Enum_Opportunity_Kind {
+  Need = 'need',
+  Offer = 'offer',
+  Person = 'person',
+  Project = 'project'
+}
+
+export enum Enum_Opportunity_Source {
+  Agent = 'agent',
+  Email = 'email',
+  Feed = 'feed',
+  Mcp = 'mcp',
+  Paste = 'paste',
+  Search = 'search',
+  Webhook = 'webhook'
+}
+
+export enum Enum_Opportunity_Status {
+  Acting = 'acting',
+  Archived = 'archived',
+  Converted = 'converted',
+  New = 'new',
+  Saved = 'saved'
+}
+
+export enum Enum_Opportunity_Trust {
+  Self = 'self',
+  Unverified = 'unverified',
+  VerifiedSource = 'verified_source'
+}
+
+export enum Enum_Opportunity_Visibility {
+  Private = 'private',
+  Public = 'public',
+  Rikma = 'rikma'
+}
+
 export enum Enum_Order_Deliverypreference {
   Contact = 'contact',
   Delivery = 'delivery',
@@ -4306,6 +4439,19 @@ export enum Enum_Order_Status {
   Seen = 'seen',
   Sent = 'sent',
   Shipped = 'shipped'
+}
+
+export enum Enum_Outreach_Kind {
+  Invite = 'invite',
+  Pass = 'pass'
+}
+
+export enum Enum_Outreach_Status {
+  Expired = 'expired',
+  NotRelevant = 'notRelevant',
+  Queued = 'queued',
+  Seen = 'seen',
+  Sent = 'sent'
 }
 
 export enum Enum_Pendm_Stipendmode {
@@ -5885,7 +6031,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Order | OrderLine | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -9713,6 +9859,7 @@ export type Mutation = {
   createDeffinition?: Maybe<DeffinitionEntityResponse>;
   createDeffinitionLocalization?: Maybe<DeffinitionEntityResponse>;
   createDemoRequest?: Maybe<DemoRequestEntityResponse>;
+  createDiscoveryPref?: Maybe<DiscoveryPrefEntityResponse>;
   createEventRegistration?: Maybe<EventRegistrationEntityResponse>;
   createFiltertag?: Maybe<FiltertagEntityResponse>;
   createFiltertagLocalization?: Maybe<FiltertagEntityResponse>;
@@ -9767,8 +9914,10 @@ export type Mutation = {
   createOpenMashaabimLocalization?: Maybe<OpenMashaabimEntityResponse>;
   createOpenMission?: Maybe<OpenMissionEntityResponse>;
   createOpenMissionLocalization?: Maybe<OpenMissionEntityResponse>;
+  createOpportunity?: Maybe<OpportunityEntityResponse>;
   createOrder?: Maybe<OrderEntityResponse>;
   createOrderLine?: Maybe<OrderLineEntityResponse>;
+  createOutreach?: Maybe<OutreachEntityResponse>;
   createPartof?: Maybe<PartofEntityResponse>;
   createPendm?: Maybe<PendmEntityResponse>;
   createPgisha?: Maybe<PgishaEntityResponse>;
@@ -9875,6 +10024,7 @@ export type Mutation = {
   deleteDecision?: Maybe<DecisionEntityResponse>;
   deleteDeffinition?: Maybe<DeffinitionEntityResponse>;
   deleteDemoRequest?: Maybe<DemoRequestEntityResponse>;
+  deleteDiscoveryPref?: Maybe<DiscoveryPrefEntityResponse>;
   deleteEventRegistration?: Maybe<EventRegistrationEntityResponse>;
   deleteFiltertag?: Maybe<FiltertagEntityResponse>;
   deleteFiniapruval?: Maybe<FiniapruvalEntityResponse>;
@@ -9919,8 +10069,10 @@ export type Mutation = {
   deleteNoticePref?: Maybe<NoticePrefEntityResponse>;
   deleteOpenMashaabim?: Maybe<OpenMashaabimEntityResponse>;
   deleteOpenMission?: Maybe<OpenMissionEntityResponse>;
+  deleteOpportunity?: Maybe<OpportunityEntityResponse>;
   deleteOrder?: Maybe<OrderEntityResponse>;
   deleteOrderLine?: Maybe<OrderLineEntityResponse>;
+  deleteOutreach?: Maybe<OutreachEntityResponse>;
   deletePartof?: Maybe<PartofEntityResponse>;
   deletePendm?: Maybe<PendmEntityResponse>;
   deletePgisha?: Maybe<PgishaEntityResponse>;
@@ -10022,6 +10174,7 @@ export type Mutation = {
   updateDecision?: Maybe<DecisionEntityResponse>;
   updateDeffinition?: Maybe<DeffinitionEntityResponse>;
   updateDemoRequest?: Maybe<DemoRequestEntityResponse>;
+  updateDiscoveryPref?: Maybe<DiscoveryPrefEntityResponse>;
   updateEventRegistration?: Maybe<EventRegistrationEntityResponse>;
   updateFileInfo: UploadFileEntityResponse;
   updateFiltertag?: Maybe<FiltertagEntityResponse>;
@@ -10067,8 +10220,10 @@ export type Mutation = {
   updateNoticePref?: Maybe<NoticePrefEntityResponse>;
   updateOpenMashaabim?: Maybe<OpenMashaabimEntityResponse>;
   updateOpenMission?: Maybe<OpenMissionEntityResponse>;
+  updateOpportunity?: Maybe<OpportunityEntityResponse>;
   updateOrder?: Maybe<OrderEntityResponse>;
   updateOrderLine?: Maybe<OrderLineEntityResponse>;
+  updateOutreach?: Maybe<OutreachEntityResponse>;
   updatePartof?: Maybe<PartofEntityResponse>;
   updatePendm?: Maybe<PendmEntityResponse>;
   updatePgisha?: Maybe<PgishaEntityResponse>;
@@ -10295,6 +10450,11 @@ export type MutationCreateDeffinitionLocalizationArgs = {
 
 export type MutationCreateDemoRequestArgs = {
   data: DemoRequestInput;
+};
+
+
+export type MutationCreateDiscoveryPrefArgs = {
+  data: DiscoveryPrefInput;
 };
 
 
@@ -10598,6 +10758,11 @@ export type MutationCreateOpenMissionLocalizationArgs = {
 };
 
 
+export type MutationCreateOpportunityArgs = {
+  data: OpportunityInput;
+};
+
+
 export type MutationCreateOrderArgs = {
   data: OrderInput;
 };
@@ -10605,6 +10770,11 @@ export type MutationCreateOrderArgs = {
 
 export type MutationCreateOrderLineArgs = {
   data: OrderLineInput;
+};
+
+
+export type MutationCreateOutreachArgs = {
+  data: OutreachInput;
 };
 
 
@@ -11184,6 +11354,11 @@ export type MutationDeleteDemoRequestArgs = {
 };
 
 
+export type MutationDeleteDiscoveryPrefArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteEventRegistrationArgs = {
   id: Scalars['ID']['input'];
 };
@@ -11414,12 +11589,22 @@ export type MutationDeleteOpenMissionArgs = {
 };
 
 
+export type MutationDeleteOpportunityArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteOrderArgs = {
   id: Scalars['ID']['input'];
 };
 
 
 export type MutationDeleteOrderLineArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteOutreachArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -11946,6 +12131,12 @@ export type MutationUpdateDemoRequestArgs = {
 };
 
 
+export type MutationUpdateDiscoveryPrefArgs = {
+  data: DiscoveryPrefInput;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationUpdateEventRegistrationArgs = {
   data: EventRegistrationInput;
   id: Scalars['ID']['input'];
@@ -12226,6 +12417,12 @@ export type MutationUpdateOpenMissionArgs = {
 };
 
 
+export type MutationUpdateOpportunityArgs = {
+  data: OpportunityInput;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationUpdateOrderArgs = {
   data: OrderInput;
   id: Scalars['ID']['input'];
@@ -12234,6 +12431,12 @@ export type MutationUpdateOrderArgs = {
 
 export type MutationUpdateOrderLineArgs = {
   data: OrderLineInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateOutreachArgs = {
+  data: OutreachInput;
   id: Scalars['ID']['input'];
 };
 
@@ -14007,6 +14210,151 @@ export type OpenMissionRelationResponseCollection = {
   data: Array<OpenMissionEntity>;
 };
 
+export type Opportunity = {
+  __typename?: 'Opportunity';
+  agentName?: Maybe<Scalars['String']['output']>;
+  budgetMax?: Maybe<Scalars['Float']['output']>;
+  budgetMin?: Maybe<Scalars['Float']['output']>;
+  canonicalUrl?: Maybe<Scalars['String']['output']>;
+  compensation?: Maybe<Enum_Opportunity_Compensation>;
+  contactPolicy?: Maybe<Enum_Opportunity_Contactpolicy>;
+  contentHash?: Maybe<Scalars['String']['output']>;
+  contentKey?: Maybe<Scalars['String']['output']>;
+  convertedTo?: Maybe<Scalars['JSON']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  currency?: Maybe<Scalars['String']['output']>;
+  expiresAt?: Maybe<Scalars['DateTime']['output']>;
+  feedback?: Maybe<Enum_Opportunity_Feedback>;
+  feedbackAt?: Maybe<Scalars['DateTime']['output']>;
+  fitAt?: Maybe<Scalars['DateTime']['output']>;
+  fitReasons?: Maybe<Scalars['JSON']['output']>;
+  fitScore?: Maybe<Scalars['Int']['output']>;
+  importedBy?: Maybe<UsersPermissionsUserEntityResponse>;
+  kind?: Maybe<Enum_Opportunity_Kind>;
+  locationText?: Maybe<Scalars['String']['output']>;
+  project?: Maybe<ProjectEntityResponse>;
+  reasonLang?: Maybe<Scalars['String']['output']>;
+  reasonText?: Maybe<Scalars['String']['output']>;
+  remote?: Maybe<Scalars['Boolean']['output']>;
+  seenAt?: Maybe<Scalars['DateTime']['output']>;
+  skillWords?: Maybe<Scalars['JSON']['output']>;
+  source?: Maybe<Enum_Opportunity_Source>;
+  sourceName?: Maybe<Scalars['String']['output']>;
+  sourceRef?: Maybe<Scalars['String']['output']>;
+  sourceUrl?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Enum_Opportunity_Status>;
+  summary?: Maybe<Scalars['String']['output']>;
+  title: Scalars['String']['output'];
+  trust?: Maybe<Enum_Opportunity_Trust>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  urlKey?: Maybe<Scalars['String']['output']>;
+  visibility?: Maybe<Enum_Opportunity_Visibility>;
+};
+
+export type OpportunityEntity = {
+  __typename?: 'OpportunityEntity';
+  attributes?: Maybe<Opportunity>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type OpportunityEntityResponse = {
+  __typename?: 'OpportunityEntityResponse';
+  data?: Maybe<OpportunityEntity>;
+};
+
+export type OpportunityEntityResponseCollection = {
+  __typename?: 'OpportunityEntityResponseCollection';
+  data: Array<OpportunityEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type OpportunityFiltersInput = {
+  agentName?: InputMaybe<StringFilterInput>;
+  and?: InputMaybe<Array<InputMaybe<OpportunityFiltersInput>>>;
+  budgetMax?: InputMaybe<FloatFilterInput>;
+  budgetMin?: InputMaybe<FloatFilterInput>;
+  canonicalUrl?: InputMaybe<StringFilterInput>;
+  compensation?: InputMaybe<StringFilterInput>;
+  contactPolicy?: InputMaybe<StringFilterInput>;
+  contentHash?: InputMaybe<StringFilterInput>;
+  contentKey?: InputMaybe<StringFilterInput>;
+  convertedTo?: InputMaybe<JsonFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  currency?: InputMaybe<StringFilterInput>;
+  expiresAt?: InputMaybe<DateTimeFilterInput>;
+  feedback?: InputMaybe<StringFilterInput>;
+  feedbackAt?: InputMaybe<DateTimeFilterInput>;
+  fitAt?: InputMaybe<DateTimeFilterInput>;
+  fitReasons?: InputMaybe<JsonFilterInput>;
+  fitScore?: InputMaybe<IntFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  importedBy?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  kind?: InputMaybe<StringFilterInput>;
+  locationText?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<OpportunityFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<OpportunityFiltersInput>>>;
+  project?: InputMaybe<ProjectFiltersInput>;
+  reasonLang?: InputMaybe<StringFilterInput>;
+  reasonText?: InputMaybe<StringFilterInput>;
+  remote?: InputMaybe<BooleanFilterInput>;
+  seenAt?: InputMaybe<DateTimeFilterInput>;
+  skillWords?: InputMaybe<JsonFilterInput>;
+  source?: InputMaybe<StringFilterInput>;
+  sourceName?: InputMaybe<StringFilterInput>;
+  sourceRef?: InputMaybe<StringFilterInput>;
+  sourceUrl?: InputMaybe<StringFilterInput>;
+  status?: InputMaybe<StringFilterInput>;
+  summary?: InputMaybe<StringFilterInput>;
+  title?: InputMaybe<StringFilterInput>;
+  trust?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  urlKey?: InputMaybe<StringFilterInput>;
+  visibility?: InputMaybe<StringFilterInput>;
+};
+
+export type OpportunityInput = {
+  agentName?: InputMaybe<Scalars['String']['input']>;
+  budgetMax?: InputMaybe<Scalars['Float']['input']>;
+  budgetMin?: InputMaybe<Scalars['Float']['input']>;
+  canonicalUrl?: InputMaybe<Scalars['String']['input']>;
+  compensation?: InputMaybe<Enum_Opportunity_Compensation>;
+  contactPolicy?: InputMaybe<Enum_Opportunity_Contactpolicy>;
+  contentHash?: InputMaybe<Scalars['String']['input']>;
+  contentKey?: InputMaybe<Scalars['String']['input']>;
+  convertedTo?: InputMaybe<Scalars['JSON']['input']>;
+  currency?: InputMaybe<Scalars['String']['input']>;
+  expiresAt?: InputMaybe<Scalars['DateTime']['input']>;
+  feedback?: InputMaybe<Enum_Opportunity_Feedback>;
+  feedbackAt?: InputMaybe<Scalars['DateTime']['input']>;
+  fitAt?: InputMaybe<Scalars['DateTime']['input']>;
+  fitReasons?: InputMaybe<Scalars['JSON']['input']>;
+  fitScore?: InputMaybe<Scalars['Int']['input']>;
+  importedBy?: InputMaybe<Scalars['ID']['input']>;
+  kind?: InputMaybe<Enum_Opportunity_Kind>;
+  locationText?: InputMaybe<Scalars['String']['input']>;
+  project?: InputMaybe<Scalars['ID']['input']>;
+  reasonLang?: InputMaybe<Scalars['String']['input']>;
+  reasonText?: InputMaybe<Scalars['String']['input']>;
+  remote?: InputMaybe<Scalars['Boolean']['input']>;
+  seenAt?: InputMaybe<Scalars['DateTime']['input']>;
+  skillWords?: InputMaybe<Scalars['JSON']['input']>;
+  source?: InputMaybe<Enum_Opportunity_Source>;
+  sourceName?: InputMaybe<Scalars['String']['input']>;
+  sourceRef?: InputMaybe<Scalars['String']['input']>;
+  sourceUrl?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Enum_Opportunity_Status>;
+  summary?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  trust?: InputMaybe<Enum_Opportunity_Trust>;
+  urlKey?: InputMaybe<Scalars['String']['input']>;
+  visibility?: InputMaybe<Enum_Opportunity_Visibility>;
+};
+
+export type OpportunityRelationResponseCollection = {
+  __typename?: 'OpportunityRelationResponseCollection';
+  data: Array<OpportunityEntity>;
+};
+
 export type Order = {
   __typename?: 'Order';
   acts?: Maybe<ActRelationResponseCollection>;
@@ -14278,6 +14626,82 @@ export type OrderLineRelationResponseCollection = {
 export type OrderRelationResponseCollection = {
   __typename?: 'OrderRelationResponseCollection';
   data: Array<OrderEntity>;
+};
+
+export type Outreach = {
+  __typename?: 'Outreach';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  from?: Maybe<UsersPermissionsUserEntityResponse>;
+  inviteResult?: Maybe<Scalars['String']['output']>;
+  kind: Enum_Outreach_Kind;
+  note?: Maybe<Scalars['String']['output']>;
+  noteByAi?: Maybe<Scalars['Boolean']['output']>;
+  openMashaabimIds?: Maybe<Scalars['JSON']['output']>;
+  openMissionIds?: Maybe<Scalars['JSON']['output']>;
+  project?: Maybe<ProjectEntityResponse>;
+  respondedAt?: Maybe<Scalars['DateTime']['output']>;
+  sentAt?: Maybe<Scalars['DateTime']['output']>;
+  status?: Maybe<Enum_Outreach_Status>;
+  to?: Maybe<UsersPermissionsUserEntityResponse>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type OutreachEntity = {
+  __typename?: 'OutreachEntity';
+  attributes?: Maybe<Outreach>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type OutreachEntityResponse = {
+  __typename?: 'OutreachEntityResponse';
+  data?: Maybe<OutreachEntity>;
+};
+
+export type OutreachEntityResponseCollection = {
+  __typename?: 'OutreachEntityResponseCollection';
+  data: Array<OutreachEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type OutreachFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<OutreachFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  from?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  id?: InputMaybe<IdFilterInput>;
+  inviteResult?: InputMaybe<StringFilterInput>;
+  kind?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<OutreachFiltersInput>;
+  note?: InputMaybe<StringFilterInput>;
+  noteByAi?: InputMaybe<BooleanFilterInput>;
+  openMashaabimIds?: InputMaybe<JsonFilterInput>;
+  openMissionIds?: InputMaybe<JsonFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<OutreachFiltersInput>>>;
+  project?: InputMaybe<ProjectFiltersInput>;
+  respondedAt?: InputMaybe<DateTimeFilterInput>;
+  sentAt?: InputMaybe<DateTimeFilterInput>;
+  status?: InputMaybe<StringFilterInput>;
+  to?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type OutreachInput = {
+  from?: InputMaybe<Scalars['ID']['input']>;
+  inviteResult?: InputMaybe<Scalars['String']['input']>;
+  kind?: InputMaybe<Enum_Outreach_Kind>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  noteByAi?: InputMaybe<Scalars['Boolean']['input']>;
+  openMashaabimIds?: InputMaybe<Scalars['JSON']['input']>;
+  openMissionIds?: InputMaybe<Scalars['JSON']['input']>;
+  project?: InputMaybe<Scalars['ID']['input']>;
+  respondedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  sentAt?: InputMaybe<Scalars['DateTime']['input']>;
+  status?: InputMaybe<Enum_Outreach_Status>;
+  to?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type OutreachRelationResponseCollection = {
+  __typename?: 'OutreachRelationResponseCollection';
+  data: Array<OutreachEntity>;
 };
 
 export type Pagination = {
@@ -14790,6 +15214,7 @@ export type Pgisha = {
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   desc?: Maybe<Scalars['String']['output']>;
   forum?: Maybe<ForumEntityResponse>;
+  guests?: Maybe<Scalars['JSON']['output']>;
   isLive?: Maybe<Scalars['Boolean']['output']>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations?: Maybe<PgishaRelationResponseCollection>;
@@ -14862,6 +15287,7 @@ export type PgishaFiltersInput = {
   createdAt?: InputMaybe<DateTimeFilterInput>;
   desc?: InputMaybe<StringFilterInput>;
   forum?: InputMaybe<ForumFiltersInput>;
+  guests?: InputMaybe<JsonFilterInput>;
   id?: InputMaybe<IdFilterInput>;
   isLive?: InputMaybe<BooleanFilterInput>;
   locale?: InputMaybe<StringFilterInput>;
@@ -14888,6 +15314,7 @@ export type PgishaInput = {
   available?: InputMaybe<Scalars['Boolean']['input']>;
   desc?: InputMaybe<Scalars['String']['input']>;
   forum?: InputMaybe<Scalars['ID']['input']>;
+  guests?: InputMaybe<Scalars['JSON']['input']>;
   isLive?: InputMaybe<Scalars['Boolean']['input']>;
   meeting?: InputMaybe<Array<InputMaybe<ComponentNewMeetingInput>>>;
   meetingStartedAt?: InputMaybe<Scalars['DateTime']['input']>;
@@ -15774,6 +16201,8 @@ export type Project = {
   newmeOpenAllapruve?: Maybe<Scalars['Boolean']['output']>;
   open_mashaabims?: Maybe<OpenMashaabimRelationResponseCollection>;
   open_missions?: Maybe<OpenMissionRelationResponseCollection>;
+  opportunities?: Maybe<OpportunityRelationResponseCollection>;
+  outreaches?: Maybe<OutreachRelationResponseCollection>;
   pendms?: Maybe<PendmRelationResponseCollection>;
   pics?: Maybe<UploadFileRelationResponseCollection>;
   pledges?: Maybe<PledgeRelationResponseCollection>;
@@ -16074,6 +16503,20 @@ export type ProjectOpen_MissionsArgs = {
   filters?: InputMaybe<OpenMissionFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProjectOpportunitiesArgs = {
+  filters?: InputMaybe<OpportunityFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProjectOutreachesArgs = {
+  filters?: InputMaybe<OutreachFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
@@ -16441,7 +16884,9 @@ export type ProjectFiltersInput = {
   not?: InputMaybe<ProjectFiltersInput>;
   open_mashaabims?: InputMaybe<OpenMashaabimFiltersInput>;
   open_missions?: InputMaybe<OpenMissionFiltersInput>;
+  opportunities?: InputMaybe<OpportunityFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<ProjectFiltersInput>>>;
+  outreaches?: InputMaybe<OutreachFiltersInput>;
   pendms?: InputMaybe<PendmFiltersInput>;
   pledges?: InputMaybe<PledgeFiltersInput>;
   pmashes?: InputMaybe<PmashFiltersInput>;
@@ -16565,6 +17010,8 @@ export type ProjectInput = {
   newmeOpenAllapruve?: InputMaybe<Scalars['Boolean']['input']>;
   open_mashaabims?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   open_missions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  opportunities?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  outreaches?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   pendms?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   pics?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   pledges?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -17127,6 +17574,8 @@ export type Query = {
   deffinitions?: Maybe<DeffinitionEntityResponseCollection>;
   demoRequest?: Maybe<DemoRequestEntityResponse>;
   demoRequests?: Maybe<DemoRequestEntityResponseCollection>;
+  discoveryPref?: Maybe<DiscoveryPrefEntityResponse>;
+  discoveryPrefs?: Maybe<DiscoveryPrefEntityResponseCollection>;
   eventRegistration?: Maybe<EventRegistrationEntityResponse>;
   eventRegistrations?: Maybe<EventRegistrationEntityResponseCollection>;
   filtertag?: Maybe<FiltertagEntityResponse>;
@@ -17218,10 +17667,14 @@ export type Query = {
   openMashaabims?: Maybe<OpenMashaabimEntityResponseCollection>;
   openMission?: Maybe<OpenMissionEntityResponse>;
   openMissions?: Maybe<OpenMissionEntityResponseCollection>;
+  opportunities?: Maybe<OpportunityEntityResponseCollection>;
+  opportunity?: Maybe<OpportunityEntityResponse>;
   order?: Maybe<OrderEntityResponse>;
   orderLine?: Maybe<OrderLineEntityResponse>;
   orderLines?: Maybe<OrderLineEntityResponseCollection>;
   orders?: Maybe<OrderEntityResponseCollection>;
+  outreach?: Maybe<OutreachEntityResponse>;
+  outreaches?: Maybe<OutreachEntityResponseCollection>;
   partof?: Maybe<PartofEntityResponse>;
   partofs?: Maybe<PartofEntityResponseCollection>;
   pendm?: Maybe<PendmEntityResponse>;
@@ -17624,6 +18077,18 @@ export type QueryDemoRequestsArgs = {
   filters?: InputMaybe<DemoRequestFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryDiscoveryPrefArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryDiscoveryPrefsArgs = {
+  filters?: InputMaybe<DiscoveryPrefFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
@@ -18221,6 +18686,18 @@ export type QueryOpenMissionsArgs = {
 };
 
 
+export type QueryOpportunitiesArgs = {
+  filters?: InputMaybe<OpportunityFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryOpportunityArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryOrderArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -18240,6 +18717,18 @@ export type QueryOrderLinesArgs = {
 
 export type QueryOrdersArgs = {
   filters?: InputMaybe<OrderFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryOutreachArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryOutreachesArgs = {
+  filters?: InputMaybe<OutreachFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
@@ -24054,6 +24543,7 @@ export type UsersPermissionsUser = {
   declinedm?: Maybe<OpenMashaabimRelationResponseCollection>;
   device_token?: Maybe<Scalars['String']['output']>;
   discordlink?: Maybe<Scalars['String']['output']>;
+  discovery_pref?: Maybe<DiscoveryPrefEntityResponse>;
   email: Scalars['String']['output'];
   fblink?: Maybe<Scalars['String']['output']>;
   filtertags?: Maybe<FiltertagRelationResponseCollection>;
@@ -24108,7 +24598,10 @@ export type UsersPermissionsUser = {
   onboarding_status?: Maybe<Enum_Userspermissionsuser_Onboarding_Status>;
   onboarding_track?: Maybe<Enum_Userspermissionsuser_Onboarding_Track>;
   open_missions?: Maybe<OpenMissionRelationResponseCollection>;
+  opportunities?: Maybe<OpportunityRelationResponseCollection>;
   orders_held?: Maybe<OrderRelationResponseCollection>;
+  outreach_received?: Maybe<OutreachRelationResponseCollection>;
+  outreach_sent?: Maybe<OutreachRelationResponseCollection>;
   owned_matanots?: Maybe<MatanotRelationResponseCollection>;
   pendms?: Maybe<PendmRelationResponseCollection>;
   pendmsforme?: Maybe<PendmRelationResponseCollection>;
@@ -24162,6 +24655,7 @@ export type UsersPermissionsUser = {
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   username: Scalars['String']['output'];
   vallues?: Maybe<VallueRelationResponseCollection>;
+  valueNoticeSeen?: Maybe<Scalars['Boolean']['output']>;
   videoval?: Maybe<Scalars['Boolean']['output']>;
   votes?: Maybe<VoteRelationResponseCollection>;
   wants?: Maybe<WantRelationResponseCollection>;
@@ -24475,8 +24969,29 @@ export type UsersPermissionsUserOpen_MissionsArgs = {
 };
 
 
+export type UsersPermissionsUserOpportunitiesArgs = {
+  filters?: InputMaybe<OpportunityFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
 export type UsersPermissionsUserOrders_HeldArgs = {
   filters?: InputMaybe<OrderFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type UsersPermissionsUserOutreach_ReceivedArgs = {
+  filters?: InputMaybe<OutreachFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type UsersPermissionsUserOutreach_SentArgs = {
+  filters?: InputMaybe<OutreachFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
@@ -24858,6 +25373,7 @@ export type UsersPermissionsUserFiltersInput = {
   declinedm?: InputMaybe<OpenMashaabimFiltersInput>;
   device_token?: InputMaybe<StringFilterInput>;
   discordlink?: InputMaybe<StringFilterInput>;
+  discovery_pref?: InputMaybe<DiscoveryPrefFiltersInput>;
   email?: InputMaybe<StringFilterInput>;
   fblink?: InputMaybe<StringFilterInput>;
   filtertags?: InputMaybe<FiltertagFiltersInput>;
@@ -24914,8 +25430,11 @@ export type UsersPermissionsUserFiltersInput = {
   onboarding_status?: InputMaybe<StringFilterInput>;
   onboarding_track?: InputMaybe<StringFilterInput>;
   open_missions?: InputMaybe<OpenMissionFiltersInput>;
+  opportunities?: InputMaybe<OpportunityFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<UsersPermissionsUserFiltersInput>>>;
   orders_held?: InputMaybe<OrderFiltersInput>;
+  outreach_received?: InputMaybe<OutreachFiltersInput>;
+  outreach_sent?: InputMaybe<OutreachFiltersInput>;
   owned_matanots?: InputMaybe<MatanotFiltersInput>;
   password?: InputMaybe<StringFilterInput>;
   pendms?: InputMaybe<PendmFiltersInput>;
@@ -24970,6 +25489,7 @@ export type UsersPermissionsUserFiltersInput = {
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   username?: InputMaybe<StringFilterInput>;
   vallues?: InputMaybe<VallueFiltersInput>;
+  valueNoticeSeen?: InputMaybe<BooleanFilterInput>;
   videoval?: InputMaybe<BooleanFilterInput>;
   votes?: InputMaybe<VoteFiltersInput>;
   wants?: InputMaybe<WantFiltersInput>;
@@ -25009,6 +25529,7 @@ export type UsersPermissionsUserInput = {
   declinedm?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   device_token?: InputMaybe<Scalars['String']['input']>;
   discordlink?: InputMaybe<Scalars['String']['input']>;
+  discovery_pref?: InputMaybe<Scalars['ID']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
   fblink?: InputMaybe<Scalars['String']['input']>;
   filtertags?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -25063,7 +25584,10 @@ export type UsersPermissionsUserInput = {
   onboarding_status?: InputMaybe<Enum_Userspermissionsuser_Onboarding_Status>;
   onboarding_track?: InputMaybe<Enum_Userspermissionsuser_Onboarding_Track>;
   open_missions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  opportunities?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   orders_held?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  outreach_received?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  outreach_sent?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   owned_matanots?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   password?: InputMaybe<Scalars['String']['input']>;
   pendms?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -25118,6 +25642,7 @@ export type UsersPermissionsUserInput = {
   twiterlink?: InputMaybe<Scalars['String']['input']>;
   username?: InputMaybe<Scalars['String']['input']>;
   vallues?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  valueNoticeSeen?: InputMaybe<Scalars['Boolean']['input']>;
   videoval?: InputMaybe<Scalars['Boolean']['input']>;
   votes?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   wants?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;

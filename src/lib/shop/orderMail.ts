@@ -20,6 +20,7 @@
  * product's name, the buyer's address — is data and is HTML-escaped.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import { formatMoney } from '$lib/money/format.js';
 import type { CurrencyCode } from '$lib/money/currencies.js';
 import { addressLine, addressOf } from './manage';
@@ -30,7 +31,7 @@ export type OrderMailKind = 'received' | 'paid' | 'shipped' | 'tracking' | 'canc
 /** The mails that close an order: no delivery section, nothing left to arrange. */
 export const CLOSING_KINDS: readonly OrderMailKind[] = ['cancelled', 'cancelledUnpaid', 'expired'];
 
-export const MAIL_LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
+export const MAIL_LOCALES = CODES;
 export type MailLocale = (typeof MAIL_LOCALES)[number];
 
 /**

@@ -1,25 +1,18 @@
 <script>
   import { locale } from '$lib/translations';
   import { pickLang } from '$lib/stores/pickLang.js';
+  import { CODES, LOCALE_INFO } from '$lib/i18n/locales.js';
 
-  /** @typedef {'he'|'en'|'ar'|'ru'|'es'|'fr'|'zh'} LangCode */
+  /** @typedef {import('$lib/i18n/locales.js').Locale} LangCode */
 
   /**
    * `codes` limits the offer (the /exhibit kiosk shows he + en only);
    * `big` is the kiosk's size, for a screen read from a few steps away.
    * @type {{ codes?: LangCode[], big?: boolean }}
    */
-  let { codes = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'], big = false } = $props();
+  let { codes = [...CODES], big = false } = $props();
 
-  const ALL = /** @type {const} */ ([
-    { code: 'he', label: 'עב', dir: 'rtl' },
-    { code: 'en', label: 'EN', dir: 'ltr' },
-    { code: 'ar', label: 'عر', dir: 'rtl' },
-    { code: 'ru', label: 'RU', dir: 'ltr' },
-    { code: 'es', label: 'ES', dir: 'ltr' },
-    { code: 'fr', label: 'FR', dir: 'ltr' },
-    { code: 'zh', label: '中', dir: 'ltr' }
-  ]);
+  const ALL = CODES.map((code) => ({ code, label: LOCALE_INFO[code].label, dir: LOCALE_INFO[code].dir }));
   let langs = $derived(ALL.filter((l) => codes.includes(l.code)));
 
   /** @param {LangCode} code */

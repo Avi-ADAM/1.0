@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { json } from '@sveltejs/kit';
 import { mastra } from '../../../mastra';
 import { createUnregisteredBotAgent } from '../../../mastra/agents/nonreg-bot.js';
-import { t } from '$lib/translations';
+import { translatorFor } from '$lib/translations';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { setMcpContext, clearMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
@@ -32,6 +32,9 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
   const { userId } = resolveChatIdentity(locals, body.userId || body.user?.id);
   console.log('📥 Chat API:', userId ? `user=${userId}` : 'unregistered', `lang=${body.lang || body.user?.lang || 'he'}`);
   const lang = body.lang || body.user?.lang || 'he';
+  // This request's own language for its fixed replies - the shared `t` would
+  // answer in whichever language another request left on it (translatorFor).
+  const tr = await translatorFor(lang);
   const currentPath = body.currentPath || body.payload?.currentPath || '/';
   // Conversation id minted by the client (chatStore) and reset when the user
   // clears the chat. Untrusted — `buildChatMemoryScope` validates its shape and
@@ -61,8 +64,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
   const lastUserMessage = [...rawMessages].reverse().find((m: { role: string }) => m.role === 'user');
   if (!lastUserMessage) {
     return json({
-      content: t.get('bot.noMessageReceived'),
-      reply: t.get('bot.noMessageReceived'),
+      content: tr('bot.noMessageReceived'),
+      reply: tr('bot.noMessageReceived'),
       components: []
     }, { headers: corsHeaders });
   }
@@ -82,8 +85,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
     const verdict = guardMode === 'block' ? await screening : { block: false };
     if (verdict.block) {
       return json({
-        content: t.get('bot.promptGuardBlocked'),
-        reply: t.get('bot.promptGuardBlocked'),
+        content: tr('bot.promptGuardBlocked'),
+        reply: tr('bot.promptGuardBlocked'),
         components: [],
         agentType: 'promptGuard'
       }, { headers: corsHeaders });
@@ -126,8 +129,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
       const result = await nonregAgent.generate(agentMessages);
 
       const response: Record<string, unknown> = {
-        content: result.text || t.get('bot.responseProcessingError'),
-        reply: result.text || t.get('bot.responseProcessingError'), // Essential for Bot.svelte compatibility
+        content: result.text || tr('bot.responseProcessingError'),
+        reply: result.text || tr('bot.responseProcessingError'), // Essential for Bot.svelte compatibility
         components: [],
         agentType: 'nonregistered',
         rawAgentMessages: result.response?.messages,
@@ -218,10 +221,10 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
       content: (outputData.reply !== undefined && outputData.reply !== null && outputData.reply !== '') 
         ? outputData.reply 
         : (outputData.timerAction)
-          ? (outputData.timerAction.success ? t.get('bot.timerActionSuccess', { message: outputData.timerAction.message || '' }) : t.get('bot.timerActionError', { error: outputData.timerAction.error || outputData.timerAction.message || '' }))
+          ? (outputData.timerAction.success ? tr('bot.timerActionSuccess', { message: outputData.timerAction.message || '' }) : tr('bot.timerActionError', { error: outputData.timerAction.error || outputData.timerAction.message || '' }))
           : (outputData.navigation || outputData.intent || (outputData.components && outputData.components.length > 0)) 
             ? '' 
-            : t.get('bot.responseProcessingError'),
+            : tr('bot.responseProcessingError'),
       reply: outputData.reply ?? '',
       agentType: outputData.agentType || 'workflow'
     };
@@ -257,8 +260,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
     console.error('❌ Chat API Error:', error);
     return json(
       {
-        content: t.get('bot.requestProcessingError'),
-        reply: t.get('bot.requestProcessingError'),
+        content: tr('bot.requestProcessingError'),
+        reply: tr('bot.requestProcessingError'),
         components: [],
         error: true,
         details: (error as Error).message

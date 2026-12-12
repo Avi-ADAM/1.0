@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { t, locale, loadTranslations } from '$lib/translations';
+import { translatorFor } from '$lib/translations';
 import { startTimer, stopTimer } from '$lib/func/timers.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { env } from '$env/dynamic/private';
@@ -40,9 +40,7 @@ Your Answer (in ${lang}):
         return response.text().trim();
     } catch (error) {
         console.error("Gemini Q&A Error:", error);
-        await locale.set(lang);
-        await loadTranslations(lang);
-        return t.get('bot.understandingError');
+        return (await translatorFor(lang))('bot.understandingError');
     }
 }
 
@@ -188,8 +186,8 @@ console.log('prompt', prompt )
 export async function POST({ request, fetch, cookies }) {
   const { action, payload, user } = await request.json();
   const lang = user.lang || 'he';
-  await locale.set(lang);
-  await loadTranslations(lang);
+  // Pinned to this request's language: see translatorFor.
+  const tr = await translatorFor(lang);
 
   try {
     if (action === 'ask') {
@@ -198,7 +196,7 @@ export async function POST({ request, fetch, cookies }) {
     }
     console.log('Bot API Request:', { action, payload, user });
     if (!user?.id) {
-      return json({ error: t.get('bot.unauthorized') }, { status: 401 });
+      return json({ error: tr('bot.unauthorized') }, { status: 401 });
     }
 
     const aiResponse = await understandUserIntent(payload.text, payload.history, user.id, lang, fetch);
@@ -213,9 +211,9 @@ export async function POST({ request, fetch, cookies }) {
           const projectId = missionData?.data?.mesimabetahalich?.data?.attributes?.project?.data?.id;
           if (!projectId) throw new Error(`Project ID not found for mission ${missionId}`);
           await startTimer(activeTimer, missionId, user.id, projectId, timerId, false, fetch);
-          return json({ reply: t.get('bot.timerStarted', { missionName }) });
+          return json({ reply: tr('bot.timerStarted', { missionName }) });
         }
-        return json({ reply: t.get('bot.clarifyStart') });
+        return json({ reply: tr('bot.clarifyStart') });
 
       case 'stop_timer':
         if (aiResponse.parameters?.missionId) {
@@ -223,34 +221,34 @@ export async function POST({ request, fetch, cookies }) {
           const missionData = await sendToSer({ missionId }, '36getMissionTimer', 0, 0, false, fetch);
           const activeTimerData = missionData?.data?.mesimabetahalich?.data?.attributes?.activeTimer?.data;
           if (!activeTimerData || !activeTimerData.attributes.isActive) {
-            return json({ reply: t.get('bot.noActiveTimer') });
+            return json({ reply: tr('bot.noActiveTimer') });
           }
           await stopTimer(activeTimerData, fetch, false);
-          return json({ reply: t.get('bot.timerStopped') });
+          return json({ reply: tr('bot.timerStopped') });
         }
-        return json({ reply: t.get('bot.clarifyStop') });
+        return json({ reply: tr('bot.clarifyStop') });
 
       case 'clarify_start':
-        return json({ reply: t.get('bot.clarifyStartSpecific') });
+        return json({ reply: tr('bot.clarifyStartSpecific') });
 
       case 'clarify_stop':
-        return json({ reply: t.get('bot.clarifyStopSpecific') });
+        return json({ reply: tr('bot.clarifyStopSpecific') });
 
       case 'navigate':
         if (aiResponse.parameters?.url) {
           const { url, pageName, idPr } = aiResponse.parameters;
           return json({
-            reply: t.get('bot.navigatingTo', { pageName }),
+            reply: tr('bot.navigatingTo', { pageName }),
             navigation: { url, idPr }
           });
         }
-        return json({ reply: t.get('bot.navigationUnsure') });
+        return json({ reply: tr('bot.navigationUnsure') });
 
       default:
-        return json({ reply: t.get('bot.rephrase') });
+        return json({ reply: tr('bot.rephrase') });
     }
   } catch (error) {
     console.error('Bot API Error:', error);
-    return json({ error: t.get('bot.internalError') }, { status: 500 });
+    return json({ error: tr('bot.internalError') }, { status: 500 });
   }
 }

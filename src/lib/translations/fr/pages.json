@@ -184,6 +184,7 @@
     "genericError": "Une erreur s’est produite"
   },
   "availMission": {
+    "joinedNote": "Votre compte est prêt. Vous pouvez postuler à cette mission en un clic, ou proposer d’autres conditions. Rien n’engage avant que la rikma signe.",
     "shareMsgPlain": "{{name}} – une mission ouverte{{terms}}. Vous pouvez vous proposer, et rien n’engage avant la signature : {{url}}",
     "shareTitle": "Vous connaissez quelqu’un pour qui c’est fait ?",
     "shareBody": "Le message est déjà écrit, il suffit de l’envoyer",

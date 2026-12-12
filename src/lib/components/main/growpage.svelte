@@ -5,7 +5,8 @@
   import { goto } from '$app/navigation';
   import { Head } from 'svead';
   import { onMount } from 'svelte';
-  import { lang, langUs, doesLang } from '$lib/stores/lang';
+  import { lang } from '$lib/stores/lang';
+  import { pickLang } from '$lib/stores/pickLang.js';
   import { youtubeEmbedSrc, noCaptions } from '$lib/youtube.js';
   import { WISH_PREFILL_KEY } from '$lib/concierge/wishDraft.js';
 
@@ -108,11 +109,7 @@
   let trans = $state(false);
 
   function change(lan) {
-    doesLang.set(true);
-    langUs.set(lan);
-    lang.set(lan);
-    locale.set(lan);
-    document.cookie = `lang=${lan}; expires=` + new Date(2027, 0, 1).toUTCString();
+    pickLang(lan);
     trans = false;
   }
 </script>

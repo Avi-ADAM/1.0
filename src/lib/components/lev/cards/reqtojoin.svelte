@@ -13,6 +13,7 @@
   import NegotiationHistory from '../../ui/NegotiationHistory.svelte';
   import MissionBackfillSummary from '../../mission/MissionBackfillSummary.svelte';
   import Money from '$lib/components/money/Money.svelte';
+  import OpeningMessageQuote from '$lib/components/candidacy/OpeningMessageQuote.svelte';
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
@@ -58,6 +59,7 @@
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {(() => void) | null} [onDismiss] - fully dismiss a self-nominated proposal
    * @property {any} [openMid] - the offer this vote is about
+   * @property {string | null} [openingMessage] - what the candidate wrote with the request
    */
 
   /** @type {Props} */
@@ -106,7 +108,8 @@
     selfNomination = false,
     onDismiss = null,
     // The offer this vote is about — its past months are read from there.
-    openMid = null
+    openMid = null,
+    openingMessage = null
   } = $props();
   let user_1s = $derived.by(() => {
     return getProjectData(projectId, 'us') || [];
@@ -234,6 +237,8 @@
           </div>
         </div>
       </button>
+
+      <OpeningMessageQuote text={openingMessage} name={useraplyname} onReply={onChat ? tochat : undefined} />
 
       <!-- Candidate proposal banner — shown high up when there are negotiation rounds -->
       {#if !isRishon && negopendmissions.length > 0}

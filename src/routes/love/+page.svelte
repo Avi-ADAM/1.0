@@ -92,6 +92,13 @@
   }
 </script>
 
+<!-- Its own title: without one the page inherited the homepage's in every
+     language (`npm run check:titles`). -->
+<svelte:head>
+  <title>{$t('love.meta.title')}</title>
+  <meta name="description" content={$t('love.meta.description')} />
+</svelte:head>
+
 {#await data.streamed.data}
   <div class="loading-container">
     <h3 class="text-barbi">{$t('love.loading')}</h3>

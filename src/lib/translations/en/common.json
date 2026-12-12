@@ -287,5 +287,30 @@
   "store": {
     "badgeTop": "Get it from",
     "newTab": "(opens in a new tab)"
+  },
+  "candidacyOpening": {
+    "title": "Add an opening message?",
+    "for": "About {{name}}",
+    "forWithRikma": "About {{name}} in the rikma {{projectName}}",
+    "explain": "A few personal words — who you are, why this fits you, what draws you to it — turn the request into a person reaching out. The rikma's members will see it on your request's card, and it will be the first message in the conversation about it.",
+    "placeholder": "Hi, I'm… I'd love to take this on because…",
+    "optional": "Optional — your request has already been sent without it.",
+    "skip": "Not now",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Your message was sent to the rikma's members",
+    "wrote": "{{name}} wrote:",
+    "wroteAnon": "Opening message:",
+    "reply": "Reply in the conversation"
+  },
+  "valueNotice": {
+    "title": "This amount is a value in the rikma, not a wage",
+    "yesLabel": "What it is:",
+    "yesMission": "The amount is the value of your contribution to the rikma. It entitles you to a share of the rikma's income, in proportion to this value against all the other time and resources contributed to it.",
+    "yesResource": "The amount is the value of the resource you bring to the rikma. It entitles you to a share of the rikma's income, in proportion to this value against all the other time and resources contributed to it.",
+    "noLabel": "What it is not:",
+    "noMission": "This is not a paid job offer, and there is no promise that you will receive this amount per hour. What you receive depends on the income the rikma actually makes.",
+    "noResource": "This is not a paid purchase or rental offer, and there is no promise that you will receive this amount. What you receive depends on the income the rikma actually makes.",
+    "understood": "Got it, don't show this again"
   }
 }

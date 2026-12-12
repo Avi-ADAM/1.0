@@ -6,8 +6,10 @@
  * See docs/done/PLAN_LTR_LAYOUT.md.
  */
 
-/** Locales that read right-to-left. Every other supported locale is LTR. */
-export const RTL_LOCALES = /** @type {const} */ (['he', 'ar']);
+import { RTL_CODES } from '../i18n/locales.js';
+
+/** Locales that read right-to-left (`dir` in `$lib/i18n/locales.js`). Every other supported locale is LTR. */
+export const RTL_LOCALES = RTL_CODES;
 
 /**
  * @param {string | null | undefined} locale

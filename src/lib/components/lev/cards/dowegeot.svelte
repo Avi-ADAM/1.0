@@ -55,7 +55,7 @@
    * @property {number} [pricePerUnit]
    * @property {boolean} [isResponsible]
    * @property {boolean} [awaitingReport]
-   * @property {number} [foldedCycles] how many more cycles of this resource wait behind this card (levFold.ts)
+   * @property {number} [foldedCycles] how many more cycles of this resource wait behind this card (notices/fold.ts)
    * @property {string | null} [foldedCyclesHref] the page that signs them together
    */
 
@@ -283,7 +283,7 @@
             </span>
             {#if foldedCycles > 0}
               <!-- The other open cycles of this resource are folded into this
-                   card (levFold.ts); each is still its own vote, signed on the
+                   card (notices/fold.ts); each is still its own vote, signed on the
                    cycles page. -->
               {#if foldedCyclesHref}
                 <a

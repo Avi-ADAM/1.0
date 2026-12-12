@@ -20,6 +20,7 @@
  * typing) to keep the keystroke-debounced path cheap.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import { env } from '$env/dynamic/private';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -35,7 +36,7 @@ import { geocodePlace, type GeoPoint } from '$lib/server/geo/geocode';
 
 /** Below this length, grounding the wish in the DB is noise — skip enrichment. */
 const ENRICH_MIN_TEXT = 40;
-const LANGS = new Set(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
+const LANGS = new Set<string>(CODES);
 
 function hasPoint(p: WishPlace | null): boolean {
   return (

@@ -70,7 +70,7 @@
    * @property {any} [timegramaId]
    * @property {any} [timegramaDate]
    * @property {boolean} [timegramaDone]
-   * @property {number} [foldedCycles] more cycles of this resource folded into this card (levFold.ts)
+   * @property {number} [foldedCycles] more cycles of this resource folded into this card (notices/fold.ts)
    * @property {string | null} [foldedCyclesHref] the page that signs them together
    */
 
@@ -134,7 +134,7 @@
     timegramaId,
     timegramaDate,
     timegramaDone = false,
-    // Cycles of the same resource folded into this card (levFold.ts).
+    // Cycles of the same resource folded into this card (notices/fold.ts).
     foldedCycles = 0,
     foldedCyclesHref = null,
     onUser,

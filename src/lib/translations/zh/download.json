@@ -9,18 +9,14 @@
     "lede": "任务栏上一个独立的窗口，不用再翻找浏览器标签页。与网站相同的账户、相同的里克玛、相同的数据。"
   },
   "cta": {
-    "windows": "下载 Windows 版",
     "version": "版本 {{version}}",
     "released": "发布于 {{date}}",
     "requirements": "Windows 10 或 11，64 位",
     "msi": "MSI 安装程序（用于托管安装）",
     "androidPlay": "在 Google Play 上获取",
     "androidApk": "下载 Android 版（APK）",
-    "web": "在网站上继续"
-  },
-  "soon": {
-    "title": "Windows 应用即将推出",
-    "body": "目前还没有可下载的版本。在此期间，应用将提供的一切功能都已在网站上可用。"
+    "web": "在网站上继续",
+    "direct": "或直接下载安装程序"
   },
   "detected": {
     "none": "目前还没有适用于 {{os}} 的应用。您可以在浏览器中使用 1lev1——一切都在那里。",
@@ -59,7 +55,8 @@
     "always": "始终可用"
   },
   "action": {
-    "download": "下载",
+    "store": "Microsoft Store",
+    "direct": "直接下载（EXE）",
     "play": "Google Play",
     "apk": "下载 APK",
     "open": "打开网站"

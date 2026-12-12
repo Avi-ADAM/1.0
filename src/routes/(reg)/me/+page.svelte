@@ -1,4 +1,5 @@
 <script>
+  import { isLocale } from '$lib/i18n/locales.js';
   import Dialog from '$lib/celim/ui/dialog.svelte';
   import { page } from '$app/state';
   import { liUN } from '$lib/stores/liUN.js';
@@ -154,7 +155,7 @@
     // Accept every locale the site ships, not just he/en — the old whitelist
     // silently dropped a saved ar/ru/es preference, so those users kept
     // browsing in whatever the cookie happened to hold.
-    if (browser && ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'].includes(lng)) {
+    if (browser && isLocale(lng)) {
       if ($lang !== lng) {
         lang.set(lng);
         locale.set(lng);

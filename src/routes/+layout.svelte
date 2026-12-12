@@ -40,6 +40,7 @@ onMessage(messaging, (payload) => {
   // One editor for logged work hours, mounted once so `openTimeEditor` reaches
   // it from any page — a lev card, the moach, the bot, a notification link.
   import TimeEditorDialog from '$lib/components/timers/TimeEditorDialog.svelte';
+  import OpeningMessageHost from '$lib/components/candidacy/OpeningMessageHost.svelte';
   import { socketClient } from '$lib/stores/socketClient';
   import { realtimeBus } from '$lib/realtime/bus.svelte';
   import { patchUser } from '$lib/stores/userStore.js';
@@ -58,6 +59,25 @@ onMessage(messaging, (payload) => {
 
   /** @type {Props} */
   let { data, children } = $props();
+
+  // Server render: put THIS request's language on the shared i18n instance,
+  // synchronously, before any component reads `$t`.
+  //
+  // `$lib/translations` is one module-level instance for every request the
+  // server handles at once. `locale.set()` does not switch it: it starts a
+  // load, and when that load resolves the library calls `locale.forceSet()` -
+  // for whichever request started it. So while this request awaited its own
+  // `loadTranslations` in the layout load, another request's load could land
+  // and switch the shared locale, and this page rendered in that language (72
+  // concurrent requests: 15 wrong, `/project` in Chinese for a Hebrew reader;
+  // PLAN_MULTILINGUAL_SEO §7). The render itself is synchronous, so setting
+  // the locale here - its first line - holds for the whole page. This
+  // request's translations are already loaded: the layout load awaited them.
+  if (!browser && data?.lang) {
+    locale.forceSet(data.lang);
+    lang.set(data.lang);
+    langUs.set(data.lang);
+  }
 
   // The reader's currency and today's rates for every <Money> below
   // (PLAN_MULTI_CURRENCY D-C6). Per app instance, never a module store — see
@@ -200,8 +220,7 @@ onMessage(messaging, (payload) => {
     locale.set(la);
     langUs.set(la);
     doesLang.set(true);
-    document.cookie =
-      `lang=${la}; expires=` + new Date(2027, 0, 1).toUTCString();
+    document.cookie = `lang=${la}; path=/; max-age=31536000; samesite=lax`;
   }
 
   onMount(() => {
@@ -348,6 +367,7 @@ onMessage(messaging, (payload) => {
   {/if}
   {#if data?.loggedIn}
     <TimeEditorDialog />
+    <OpeningMessageHost />
   {/if}
 </main>
 

@@ -44,8 +44,8 @@
   // keeps theirs on offer too.
   let langs = $derived(
     kiosk || ['he', 'en'].includes($locale)
-      ? /** @type {('he'|'en'|'ar'|'ru'|'es'|'zh')[]} */ (['he', 'en'])
-      : /** @type {('he'|'en'|'ar'|'ru'|'es'|'zh')[]} */ (['he', 'en', $locale])
+      ? /** @type {import('$lib/i18n/locales.js').Locale[]} */ (['he', 'en'])
+      : /** @type {import('$lib/i18n/locales.js').Locale[]} */ (['he', 'en', $locale])
   );
 
   /** @param {EventTarget | null} el */

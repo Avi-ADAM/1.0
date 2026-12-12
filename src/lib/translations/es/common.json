@@ -288,5 +288,30 @@
   "store": {
     "badgeTop": "Disponible en",
     "newTab": "(se abre en una pestaña nueva)"
+  },
+  "candidacyOpening": {
+    "title": "¿Quieres añadir un mensaje de presentación?",
+    "for": "Sobre {{name}}",
+    "forWithRikma": "Sobre {{name}} en la rikma {{projectName}}",
+    "explain": "Unas pocas palabras personales — quién eres, por qué esto encaja contigo, qué te atrae — convierten la solicitud en una persona que se acerca. Los miembros de la rikma verán el mensaje en la tarjeta de tu solicitud, y será el primer mensaje de la conversación sobre ella.",
+    "placeholder": "Hola, me llamo… Me encantaría encargarme de esto porque…",
+    "optional": "Opcional: tu solicitud ya se envió sin él.",
+    "skip": "Ahora no",
+    "send": "Enviar mensaje",
+    "sending": "Enviando…",
+    "sent": "Tu mensaje se envió a los miembros de la rikma",
+    "wrote": "{{name}} escribió:",
+    "wroteAnon": "Mensaje de presentación:",
+    "reply": "Responder en la conversación"
+  },
+  "valueNotice": {
+    "title": "Este monto es un valor en la rikma, no un salario",
+    "yesLabel": "Qué es:",
+    "yesMission": "El monto es el valor de tu aporte a la rikma. Te da derecho a una parte de los ingresos de la rikma, en proporción a este valor frente a todos los demás aportes de tiempo y recursos que recibe.",
+    "yesResource": "El monto es el valor del recurso que aportas a la rikma. Te da derecho a una parte de los ingresos de la rikma, en proporción a este valor frente a todos los demás aportes de tiempo y recursos que recibe.",
+    "noLabel": "Qué no es:",
+    "noMission": "No es una oferta de trabajo remunerado, y no hay ninguna promesa de que recibas este monto por hora. Lo que recibas depende de los ingresos que la rikma genere de verdad.",
+    "noResource": "No es una oferta de compra o alquiler pagado, y no hay ninguna promesa de que recibas este monto. Lo que recibas depende de los ingresos que la rikma genere de verdad.",
+    "understood": "Entendido, no volver a mostrar"
   }
 }

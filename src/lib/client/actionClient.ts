@@ -448,6 +448,7 @@ export type ActionKey =
   | 'updateUserBasic'
   | 'archiveUserResource'
   | 'addAskmChatEntry'
+  | 'sendAskMessage'
   | 'addAskChatEntry'
   | 'createWeave'
   | 'markResourceDone'

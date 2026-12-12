@@ -86,6 +86,10 @@
     onTimerSaved
   } = $props();
 
+  /** "⋯" in a compact row: the secondary actions are folded until asked for. */
+  let moreOpen = $state(false);
+  let moreId = $derived(`mc-more-${missionId}`);
+
   /** The viewer, for the stipend dialog's funder/recipient preselection. */
   let myId = $derived(page.data?.uid != null ? String(page.data.uid) : '');
 
@@ -404,6 +408,41 @@
   />
 {/if}
 
+{#snippet editTimerBtn()}
+  <button
+    type="button"
+    class="mc-btn"
+    class:mc-alert={hasUnsavedTime}
+    onclick={openTimerEditor}
+    title={$t('lev.cards.inpro.editTimer')}
+  >
+    <span aria-hidden="true">✎</span>
+    <span class="mc-label">
+      {hasUnsavedTime ? $t('moach.progress.saveTimer') : $t('lev.cards.inpro.editTimer')}
+    </span>
+  </button>
+{/snippet}
+
+{#snippet statusBtn()}
+  <button type="button" class="mc-btn" onclick={openStatus} title={$t('moach.progress.status')}>
+    <span aria-hidden="true">◐</span>
+    <span class="mc-label">{$t('moach.progress.updateStatus')}</span>
+  </button>
+{/snippet}
+
+{#snippet finishBtn()}
+  <button type="button" class="mc-btn mc-done" onclick={openFinish} title={$t('lev.cards.inpro.completeTask')}>
+    <span aria-hidden="true">✓</span>
+    <span class="mc-label">{$t('lev.cards.inpro.completeTask')}</span>
+  </button>
+{/snippet}
+
+<!-- In a dense row (compact) one action stays in view — the timer on my own
+     mission, or finishing it when there is no timer — and the rest wait
+     behind "⋯" (PLAN_INSIDE_EXPERIENCE finding 9: eight buttons on one row).
+     Time that was never saved stays in view: it is the one thing that can be
+     lost. The hidden buttons stay mounted (`hidden`, not `{#if}`), so a dialog
+     one of them opened survives the strip being folded again. -->
 <div class="mc" class:mc-compact={compact} dir={$isRtl ? 'rtl' : 'ltr'}>
   {#if isMine}
     {#if storeTimer}
@@ -425,26 +464,12 @@
         </span>
       </button>
 
-      <button
-        type="button"
-        class="mc-btn"
-        class:mc-alert={hasUnsavedTime}
-        onclick={openTimerEditor}
-        title={$t('lev.cards.inpro.editTimer')}
-      >
-        <span aria-hidden="true">✎</span>
-        <span class="mc-label">
-          {hasUnsavedTime ? $t('moach.progress.saveTimer') : $t('lev.cards.inpro.editTimer')}
-        </span>
-      </button>
+      {#if !compact || hasUnsavedTime}{@render editTimerBtn()}{/if}
     {:else}
       <span class="mc-hint">{$t('moach.progress.timerUnavailable')}</span>
     {/if}
 
-    <button type="button" class="mc-btn" onclick={openStatus} title={$t('moach.progress.status')}>
-      <span aria-hidden="true">◐</span>
-      <span class="mc-label">{$t('moach.progress.updateStatus')}</span>
-    </button>
+    {#if !compact}{@render statusBtn()}{/if}
 
     {#if isPending}
       <span
@@ -455,12 +480,30 @@
       >
         ⏳ {$t('moach.progress.awaitingApproval')}
       </span>
-    {:else}
-      <button type="button" class="mc-btn mc-done" onclick={openFinish} title={$t('lev.cards.inpro.completeTask')}>
-        <span aria-hidden="true">✓</span>
-        <span class="mc-label">{$t('lev.cards.inpro.completeTask')}</span>
-      </button>
+    {:else if !compact || !storeTimer}
+      {@render finishBtn()}
     {/if}
+  {/if}
+
+  {#if compact}
+    <button
+      type="button"
+      class="mc-btn mc-more-toggle"
+      aria-expanded={moreOpen}
+      aria-controls={moreId}
+      onclick={() => (moreOpen = !moreOpen)}
+      title={$t('moach.progress.moreActions')}
+      aria-label={$t('moach.progress.moreActions')}
+    >
+      <span aria-hidden="true">⋯</span>
+    </button>
+  {/if}
+
+  <span id={moreId} class="mc-more" hidden={compact && !moreOpen}>
+  {#if compact && isMine}
+    {#if storeTimer && !hasUnsavedTime}{@render editTimerBtn()}{/if}
+    {@render statusBtn()}
+    {#if !isPending && storeTimer}{@render finishBtn()}{/if}
   {/if}
 
   {#if showArchiveActions}
@@ -514,6 +557,7 @@
       className="mc-btn"
     />
   {/if}
+  </span>
 </div>
 
 <!-- progress percentage -->
@@ -672,6 +716,23 @@
   .mc-hint {
     font-size: 0.72rem;
     color: #94a3b8;
+  }
+
+  /* The secondary actions sit in the same flex row as the primary one. */
+  .mc-more {
+    display: contents;
+  }
+  .mc-more[hidden] {
+    display: none;
+  }
+  .mc :global(.mc-more-toggle) {
+    padding-inline: 9px;
+    font-size: 1rem;
+    line-height: 1.1;
+  }
+  .mc :global(.mc-more-toggle[aria-expanded='true']) {
+    border-color: var(--gold, #eee8aa);
+    color: var(--gold, #eee8aa);
   }
 
   /* In a dense table row only the icons stay; the words return from sm up. */

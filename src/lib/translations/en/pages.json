@@ -184,6 +184,7 @@
     "genericError": "Something went wrong"
   },
   "availMission": {
+    "joinedNote": "Your account is ready. You can apply to this mission in one click, or propose other terms. Nothing binds until the rikma signs.",
     "shareMsgPlain": "{{name}} – an open mission{{terms}}. You can offer yourself, and nothing binds until it is signed: {{url}}",
     "shareTitle": "Know someone this is for?",
     "shareBody": "The message is already written, just send it",

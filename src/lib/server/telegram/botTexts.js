@@ -6,7 +6,8 @@
 // the same keys and the same {{placeholders}} — botTexts.test.js holds them to
 // that.
 
-export const BOT_LANGS = /** @type {const} */ (['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
+import { CODES } from '$lib/i18n/locales.js';
+export const BOT_LANGS = CODES;
 
 /** Intl locale per bot language, for dates the bot prints. */
 const DATE_LOCALES = {

@@ -8,6 +8,7 @@ import { eventPath } from '$lib/events/model';
 import { canRegister, seatsLeft, takenBySession } from '$lib/events/sessions';
 import { eventRun, eventsLive, loadEventBySlug, loadSeats } from '$lib/server/events/store';
 import { translateSurface, eventPageGroups } from '$lib/server/translation/surfaces.js';
+import { markTranslated } from '$lib/server/seo/ugcIndex.js';
 
 /**
  * A rikma event's landing page (docs/inprogress/PLAN_EVENTS_WEBINARS.md §3).
@@ -66,6 +67,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, url, cookies
   const { translations, pending } = isPublic
     ? await translateSurface('eventPage', eventPageGroups(event, projectName), (locals as any).lang, fetch, cookies.get('autoTranslate'))
     : { translations: null, pending: [] };
+  // A real translation makes this page's `?lang=` variant indexable (ugcIndex.js).
+  markTranslated(locals, translations);
 
   return {
     translations,

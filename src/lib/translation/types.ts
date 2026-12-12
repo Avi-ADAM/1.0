@@ -6,8 +6,8 @@
  * content-addressed cache that fronts *user-written* text.
  */
 
-/** The six locales the site speaks. Mirrors `LOCALES` in translations/routes.js. */
-export type Locale = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+/** The locales the site speaks — the registry, `$lib/i18n/locales.js`. */
+export type Locale = import('$lib/i18n/locales.js').Locale;
 
 /** What the detector answers when the script is not decisive. */
 export type DetectedLang = Locale | 'unknown';

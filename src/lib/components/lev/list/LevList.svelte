@@ -11,6 +11,13 @@
    * The expanded card itself — the overlay, its five ways out, and the history
    * entry that makes the Android back gesture behave — is `../LevSheet.svelte`,
    * shared with the coin field so the two cheap views cannot drift apart.
+   *
+   * It is also the notices view: the two were the same items, so they are one
+   * list now (docs/inprogress/PLAN_INNER_PAGES.md P2). What waits for me reads
+   * as its sentence (`NoticeRow`), split into "only you can", "closes without
+   * you" and "offered to you"; what I hold with nothing to sign stays a row; what waits on others is
+   * folded at the bottom. The bands come from `levQueue` / `splitByBand`, the
+   * same functions the hub orders by.
    */
   import { t, isRtl } from '$lib/translations';
   import LevRow from './LevRow.svelte';
@@ -24,7 +31,7 @@
   import FilterIcon from '$lib/celim/icons/filterIcon.svelte';
   import LevViewSwitch from '../LevViewSwitch.svelte';
   import NoticeRow from '$lib/components/notices/NoticeRow.svelte';
-  import { applyDismissals, groupNotices, levNotices } from '$lib/notices';
+  import { applyDismissals, groupNotices, levQueue, splitByBand } from '$lib/notices';
   import '../cards/stylec.css';
 
   /**
@@ -41,9 +48,7 @@
    * @property {(payload: any) => void} [onStart] - a card finished with itself
    * @property {(payload: any) => void} [onShowonly] - filter panel selection
    * @property {() => void} [onShowall] - clear filters
-   * @property {(view: 'list' | 'notices' | 'cards' | 'coins') => void} [onView] - leave the list
-   * @property {'rows' | 'notices'} [variant] - condensed cards, or one sentence per item
-   *   (docs/inprogress/PLAN_SMART_NOTICES.md §6.4) — same items, same filter, same sheet
+   * @property {(view: 'list' | 'cards' | 'coins') => void} [onView] - leave the list
    * @property {import('$lib/notices').NoticeDismissal[]} [dismissals] - what the member hid
    * @property {any[]} [uniqueProjects]
    * @property {Record<string, number>} [counts] - per-milon-key counts for the filter panel
@@ -66,7 +71,6 @@
     onView,
     uniqueProjects = [],
     counts = {},
-    variant = 'rows',
     dismissals = []
   } = $props();
 
@@ -84,23 +88,26 @@
     return levTr.firstReal(...sources);
   });
 
-  // ── the notices variant ──────────────────────────────────────────────────
+  // ── the queue ────────────────────────────────────────────────────────────
   // What she hid or restored in this visit, by key — kept apart from the
   // derived list, which the feed re-emits on every socket message and clock tick.
   /** @type {Record<string, boolean>} */
   let overrides = $state({});
   let showHidden = $state(false);
+  let showOthers = $state(false);
+  let queue = $derived(levQueue(rows));
   let notices = $derived(
-    variant === 'notices'
-      ? groupNotices(
-          applyDismissals(levNotices(rows), dismissals).map((n) =>
-            n.key in overrides ? { ...n, hidden: overrides[n.key] } : n
-          )
-        )
-      : []
+    groupNotices(
+      applyDismissals(queue.notices, dismissals).map((n) =>
+        n.key in overrides ? { ...n, hidden: overrides[n.key] } : n
+      )
+    )
   );
-  let visibleNotices = $derived(notices.filter((n) => !n.hidden));
+  let bands = $derived(splitByBand(notices.filter((n) => !n.hidden)));
   let hiddenNotices = $derived(notices.filter((n) => n.hidden));
+  let visibleCount = $derived(
+    bands.mine.length + bands.silence.length + bands.offer.length + queue.doing.length + queue.others.length
+  );
 
   /** @param {import('$lib/notices').Notice} n @param {boolean} hidden */
   function markNotice(n, hidden) {
@@ -145,11 +152,12 @@
     const wanted = deckPosition.id;
     if (!el || restored || !wanted || rows.length === 0) return;
     restored = true;
-    const idx = rows.findIndex((r) => String(r.coinlapach) === wanted);
-    if (idx < 0) return;
-    const child = el.children[idx];
-    if (child instanceof HTMLElement)
-      child.scrollIntoView({ behavior: 'auto', block: 'center' });
+    // The item sits in one of the bands, or folded under "waiting on others".
+    if (queue.others.some((r) => String(r.coinlapach) === wanted)) showOthers = true;
+    queueMicrotask(() => {
+      const child = el.querySelector(`[data-coin="${CSS.escape(wanted)}"]`);
+      if (child instanceof HTMLElement) child.scrollIntoView({ behavior: 'auto', block: 'center' });
+    });
   });
 
   /** @param {any} item */
@@ -180,7 +188,7 @@
 <div class="lev-list-root" dir={$isRtl ? 'rtl' : 'ltr'}>
   <header class="bar">
     <span class="count"
-      >{$t('lev.list.count', { count: variant === 'notices' ? visibleNotices.length : rows.length })}</span
+      >{$t('lev.list.count', { count: visibleCount })}</span
     >
 
     <div class="bar-actions">
@@ -207,7 +215,7 @@
 
       <LevViewSwitch
         compact
-        value={variant === 'notices' ? 'notices' : 'list'}
+        value="list"
         onChange={(v) => onView?.(v)}
       />
     </div>
@@ -248,42 +256,64 @@
     </div>
   {/if}
 
-  {#if variant === 'notices'}
-    {#if visibleNotices.length === 0 && hiddenNotices.length === 0}
-      <LevEmpty compact />
-    {:else}
-      <div class="notice-scroller">
-        {#each visibleNotices as notice (notice.key)}
-          <NoticeRow {notice} onexpand={expandNotice} onhidden={(n) => markNotice(n, true)} />
-        {/each}
-        {#if hiddenNotices.length > 0}
-          <button type="button" class="hidden-toggle" aria-expanded={showHidden} onclick={() => (showHidden = !showHidden)}>
-            {$t('notices.ui.showHidden', { count: hiddenNotices.length })}
-          </button>
-          {#if showHidden}
-            {#each hiddenNotices as notice (notice.key)}
-              <NoticeRow {notice} onrestored={(n) => markNotice(n, false)} />
-            {/each}
-          {/if}
-        {/if}
-      </div>
-    {/if}
-  {:else if rows.length === 0}
+  {#if rows.length === 0}
     <LevEmpty compact />
   {:else}
     <!-- One provenance line for the list, not one per row (§9.1). -->
     <TranslatedNote hit={listNoteHit} />
     <div class="scroller" bind:this={scroller}>
-      {#each rows as item (item.coinlapach)}
-        <div class="cell">
-          <LevRow
-            {item}
-            onOpen={() => openRow(item)}
-            {onProj}
-            {onChat}
-          />
-        </div>
-      {/each}
+      {#snippet noticeBand(/** @type {any[]} */ list, /** @type {string} */ band)}
+        {#if list.length > 0}
+          <section class="band" aria-labelledby="lev-band-{band}">
+            <h2 class="band-title" id="lev-band-{band}">{$t(`lev.list.band.${band}`)}</h2>
+            <p class="band-hint">{$t(`lev.list.band.${band}Hint`)}</p>
+            {#each list as notice (notice.key)}
+              <div data-coin={notice.expand.kind === 'lev' ? notice.expand.coinlapach : undefined}>
+                <NoticeRow {notice} onexpand={expandNotice} onhidden={(n) => markNotice(n, true)} />
+              </div>
+            {/each}
+          </section>
+        {/if}
+      {/snippet}
+
+      {#snippet rowCells(/** @type {any[]} */ list)}
+        {#each list as item (item.coinlapach)}
+          <div class="cell" data-coin={item.coinlapach}>
+            <LevRow {item} onOpen={() => openRow(item)} {onProj} {onChat} />
+          </div>
+        {/each}
+      {/snippet}
+
+      {@render noticeBand(bands.mine, 'mine')}
+      {@render noticeBand(bands.silence, 'silence')}
+      {@render noticeBand(bands.offer, 'offer')}
+
+      {#if queue.doing.length > 0}
+        <section class="band" aria-labelledby="lev-band-doing">
+          <h2 class="band-title" id="lev-band-doing">{$t('lev.list.band.doing')}</h2>
+          {@render rowCells(queue.doing)}
+        </section>
+      {/if}
+
+      {#if queue.others.length > 0}
+        <button type="button" class="fold-toggle" aria-expanded={showOthers} onclick={() => (showOthers = !showOthers)}>
+          {$t('lev.list.band.others', { count: queue.others.length })}
+        </button>
+        {#if showOthers}
+          {@render rowCells(queue.others)}
+        {/if}
+      {/if}
+
+      {#if hiddenNotices.length > 0}
+        <button type="button" class="fold-toggle" aria-expanded={showHidden} onclick={() => (showHidden = !showHidden)}>
+          {$t('notices.ui.showHidden', { count: hiddenNotices.length })}
+        </button>
+        {#if showHidden}
+          {#each hiddenNotices as notice (notice.key)}
+            <NoticeRow {notice} onrestored={(n) => markNotice(n, false)} />
+          {/each}
+        {/if}
+      {/if}
     </div>
   {/if}
 </div>
@@ -390,19 +420,34 @@
     flex: none;
   }
 
-  /* Notices take the height their sentence needs — no fixed row box here. */
-  .notice-scroller {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    padding: 0.6rem;
+  /* A band: its title, one line on what silence does there, then its items.
+     Notices take the height their sentence needs — no fixed row box. */
+  .band {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
   }
-  .hidden-toggle {
+  .band + .band {
+    margin-top: 0.4rem;
+  }
+  .band-title {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #374151;
+  }
+  :global(html.dark) .band-title {
+    color: #e5e7eb;
+  }
+  .band-hint {
+    margin: -0.35rem 0 0;
+    font-size: 0.75rem;
+    color: #6b7280;
+  }
+  :global(html.dark) .band-hint {
+    color: #9ca3af;
+  }
+  .fold-toggle {
     align-self: flex-start;
     min-height: 36px;
     padding: 4px 6px;

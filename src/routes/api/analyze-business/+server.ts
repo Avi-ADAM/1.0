@@ -20,6 +20,8 @@
 // their rikma. The plan is therefore best-effort and comes back `null` on
 // failure.
 
+import type { Locale } from '$lib/i18n/locales.js';
+import { CODES } from '$lib/i18n/locales.js';
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
 import { Agent } from '@mastra/core/agent';
@@ -58,7 +60,7 @@ const PER_HOUR = 8;
 const PER_DAY = 25;
 const limiter = new RateLimiter();
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+type Lang = Locale;
 type SourceHint = 'url' | 'text' | 'docs';
 type ExtractedBusiness = {
   name: string;
@@ -228,7 +230,7 @@ ${text.slice(0, PROMPT_CHARS)}
   }
 }
 
-const VALID_LANGS = new Set<Lang>(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
+const VALID_LANGS = new Set<Lang>(CODES);
 function pickLang(raw: unknown, cookieLang: string | undefined): Lang {
   const candidate = String(raw ?? cookieLang ?? 'he').toLowerCase() as Lang;
   return VALID_LANGS.has(candidate) ? candidate : 'he';

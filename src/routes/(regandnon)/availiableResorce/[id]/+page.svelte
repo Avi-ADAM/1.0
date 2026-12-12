@@ -1,4 +1,5 @@
 <script>
+  import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import Money from '$lib/components/money/Money.svelte';
@@ -14,6 +15,7 @@
     import { goto } from '$app/navigation';
     import { sendToSer } from '$lib/send/sendToSer.js';
     import { executeAction } from '$lib/client/actionClient';
+    import { promptOpening } from '$lib/candidacy/openingPrompt';
     import Nego from '$lib/components/prPr/negoPend.svelte';
     import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
     import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
@@ -167,6 +169,10 @@
                 alrr = false;
                 return;
             }
+            promptOpening(result, {
+                name: inD.name ?? '',
+                projectName: inD.project.data.attributes?.projectName ?? ''
+            });
             success = true;
             setTimeout(function () {
                 success = false;
@@ -210,6 +216,10 @@
                 return;
             }
             closeNego();
+            promptOpening(result, {
+                name: inD.name ?? '',
+                projectName: inD.project.data.attributes?.projectName ?? ''
+            });
             success = true;
             setTimeout(() => { success = false; }, 15000);
             toast.success(`${$t('pages.availResource.fnnn')}`);
@@ -585,6 +595,10 @@
                                     </div>
                                 </div>
                             {/if}
+                            <!-- The price above is a value in the rikma, not a payment. Pinned to the
+                                 screen (this page's wrappers scroll, so sticky cannot hold); the
+                                 spacer keeps the buttons reachable. -->
+                            <ValueNotice kind="resource" placement="fixed" />
                         </div>
                     </div>
                 </div>

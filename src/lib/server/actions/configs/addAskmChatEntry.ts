@@ -1,6 +1,7 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { candidacyChatRule } from '../helpers/candidacyChatAccess.js';
 
 const addAskmChatEntryHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { askId, why } = params;
@@ -85,7 +86,7 @@ export const addAskmChatEntryConfig: ActionConfig = {
     why: { type: 'string', required: true, description: 'Message content' },
   },
 
-  authRules: [{ type: 'jwt' }],
+  authRules: [{ type: 'jwt' }, candidacyChatRule('askm')],
 
   updateStrategy: { type: 'none' },
 

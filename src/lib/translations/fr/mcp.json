@@ -137,5 +137,21 @@
     "label": "Montrer mon nom aux agents d’autres personnes quand ils cherchent par mes compétences et mes rôles",
     "shown": "Ce qu’ils voient : votre nom d’utilisateur, vos compétences, rôles, façons de travailler et un lien vers votre profil public. Jamais votre e-mail, votre téléphone ou votre localisation.",
     "failed": "La modification n’a pas été enregistrée. Réessayez dans un moment."
+  },
+  "agentKey": {
+    "title": "Une clé pour mon agent",
+    "desc": "Donnez à un agent IA capable de naviguer sur le web (Claude, ChatGPT, n8n ou un autre) une clé pour prospecter à votre place : il lit ce que vous cherchez et dépose les opportunités qu’il trouve. Elles arrivent dans votre boîte privée, rapprochées de votre profil, et vous décidez quoi en faire.",
+    "can": "Il peut : lire ce que vous cherchez et offrez, voir ce qui est déjà dans votre boîte, ajouter de nouvelles trouvailles.",
+    "cannot": "Il ne peut pas : accéder à vos rikmas, souhaits ou conversations, contacter qui que ce soit, ni publier quoi que ce soit.",
+    "make": "Créer une clé pour mon agent",
+    "making": "Création…",
+    "replaces": "Créer une nouvelle clé désactive la précédente.",
+    "once": "Votre clé - copiez-la maintenant, elle ne sera plus affichée :",
+    "copy": "Copier",
+    "copied": "Copié",
+    "whereMcp": "Agent qui se connecte via MCP - adresse du serveur :",
+    "whereRest": "Agent ou automatisation qui envoie du HTTP - faites un POST des opportunités ici, avec la clé dans l’en-tête Authorization :",
+    "prompt": "Puis dites à votre agent, par exemple : « Chaque matin, lis ce que je cherche sur 1lev1 et dépose jusqu’à 5 nouvelles opportunités correspondantes que tu trouves sur le web. »",
+    "failed": "La clé n’a pas été créée. Réessayez dans un instant."
   }
 }

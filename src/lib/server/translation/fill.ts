@@ -19,6 +19,7 @@
  * provider is a constructor argument, not an edit here.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import { hashSource } from '$lib/translation/normalize.js';
 import { detectLang } from '$lib/translation/detect.js';
 import type { Locale, TranslationHit, TranslationMap, TranslationMode } from '$lib/translation/types.js';
@@ -26,7 +27,7 @@ import type { TranslateEngine, TranslateItem } from './gemini.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 
-const LOCALES: Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+const LOCALES: Locale[] = [...CODES];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
 /**

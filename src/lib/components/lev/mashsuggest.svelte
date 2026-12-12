@@ -39,6 +39,7 @@
         missionName: mashName != null ? String(mashName) : undefined
       });
       if (result.success) {
+        promptOpening(result, { name: mashName ?? '', projectName });
         less();
       } else {
         error1 = result.error;
@@ -84,6 +85,8 @@
     if (!result.success) {
       throw new Error(result.error || `${action} failed`);
     }
+    // A first candidacy (not a counter on one I already have) gets its opening words.
+    if (action === 'proposeOnOpenMashaabim') promptOpening(result, { name: mashName ?? '', projectName });
   }
 
   // B2 — candidate accepts the rikma's counter on a resource.
@@ -151,6 +154,7 @@
   import { executeAction, actionErrorText } from '$lib/client/actionClient';
   import { toast } from 'svelte-sonner';
   import { forgetMyApplication } from '$lib/utils/levMyApplications';
+  import { promptOpening } from '$lib/candidacy/openingPrompt';
   import { DialogContent, DialogOverlay } from 'svelte-accessible-dialog';
   import Spinner from '$lib/celim/Spinner.svelte';
   import Diun from './diun.svelte';

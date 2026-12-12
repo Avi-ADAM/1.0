@@ -21,7 +21,7 @@ export const REASON_MAX = 240;
 const TIMEOUT_MS = 8000;
 
 const LANG_NAMES: Record<string, string> = {
-  he: 'Hebrew', en: 'English', ar: 'Arabic', ru: 'Russian', es: 'Spanish', zh: 'Simplified Chinese'
+  he: 'Hebrew', en: 'English', ar: 'Arabic', ru: 'Russian', es: 'Spanish', fr: 'French', zh: 'Simplified Chinese'
 };
 
 export type Generate = (system: string, user: string) => Promise<string>;

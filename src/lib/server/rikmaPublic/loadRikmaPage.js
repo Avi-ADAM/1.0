@@ -6,6 +6,7 @@
 
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { translateSurface, projectDetailGroups } from '$lib/server/translation/surfaces.js';
+import { markTranslated } from '$lib/server/seo/ugcIndex.js';
 import { strapiClient } from '$lib/server/actions';
 import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
 import { parseLook } from '$lib/rikmaLook/look.js';
@@ -105,6 +106,8 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
     fetch,
     cookies.get('autoTranslate')
   );
+  // A real translation makes this page's `?lang=` variant indexable (ugcIndex.js).
+  markTranslated(locals, translations);
 
   const preview = await previewLook(url.searchParams.get('lookPreview'), projectId, projectData, locals.uid);
 

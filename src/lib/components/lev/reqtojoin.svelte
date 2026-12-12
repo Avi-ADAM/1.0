@@ -73,6 +73,7 @@
    * @property {any} [onModal]
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {any} [forumId]
+   * @property {string | null} [openingMessage] - what the candidate wrote with the request
    * @property {any} [orderon]
    * @property {any} [isRishon]
    * @property {any} [workways]
@@ -150,7 +151,9 @@
     userWorkway,
     negopendmissions = [],
     acts = [],
-    selfNomination = false
+    selfNomination = false,
+    // What the candidate wrote with the request ($lib/candidacy/openingMessage).
+    openingMessage = null
   } = $props();
 
   // Full dismiss of a self-nominated proposal (PLAN_SELF_NOMINATION §3.3):
@@ -732,6 +735,7 @@
   {orderon}
   acts={negotiatedActs}
   {selfNomination}
+  {openingMessage}
   onDismiss={dismissSelfNom}
 />
 

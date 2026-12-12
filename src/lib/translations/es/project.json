@@ -192,9 +192,6 @@
   "nego": {
     "remove": "eliminar"
   },
-  "chosNed": {
-    "addResources": "Añadir recursos necesarios"
-  },
   "editDetails": {
     "title": "Editar los datos del proyecto",
     "name": "Nombre del proyecto",

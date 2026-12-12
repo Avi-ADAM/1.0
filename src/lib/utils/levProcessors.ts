@@ -35,7 +35,7 @@ import { readSaveFiles } from '$lib/timers/saveFiles';
 import { counterHistory, standingOrder, standingVotes, voterId } from '$lib/finiapruval/rounds';
 import { claimSessions } from '$lib/finiapruval/sessions';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
-import { waitsOnOthers } from './levFold';
+import { waitsOnOthers } from '$lib/notices/fold';
 
 /** Translator callback (`$t` from `$lib/translations`), passed in by reactive stores so processors stay pure. */
 export type TranslateFn = (key: string, payload?: Record<string, any>) => string;

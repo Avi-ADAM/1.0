@@ -373,13 +373,21 @@ export function populateStores(data: any, userId: string): void {
     console.log(`✅ [levDataLoader] Asked resources set (${askedResources.length} items)`);
 
     // Extract and set resource suggestions (huca)
+    // Suggestions really come from the match-suggestion records, a few seconds
+    // after this (loadSuggestionsFromMatchRecords). Query 83 almost never has
+    // any, so an empty answer here must not wipe the ones the snapshot showed —
+    // the heart would lose every "offered to you" item until the records land.
     const resourceSuggestions = extractResourceSuggestions(userData);
-    resourceSuggestionsStore.set(resourceSuggestions);
+    if (resourceSuggestions.length > 0 || get(resourceSuggestionsStore).length === 0) {
+      resourceSuggestionsStore.set(resourceSuggestions);
+    }
     console.log(`✅ [levDataLoader] Resource suggestions set (${resourceSuggestions.length} items)`);
 
     // Extract and set suggestions
     const suggestions = extractSuggestions(userData);
-    suggestionsStore.set(suggestions);
+    if (suggestions.length > 0 || get(suggestionsStore).length === 0) {
+      suggestionsStore.set(suggestions);
+    }
     console.log(`✅ [levDataLoader] Suggestions set (${suggestions.length} items)`);
 
     // Extract and set pmashes

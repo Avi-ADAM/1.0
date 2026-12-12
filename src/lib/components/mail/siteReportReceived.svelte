@@ -1,4 +1,5 @@
 <script>
+	import { isLocale } from '$lib/i18n/locales.js';
 	// Confirmation to somebody who reported a bug, an idea or a message to the
 	// team (PLAN_EXTERNAL_TASKS_API §4). Sent only when they chose to leave an
 	// email, and its job is to close the loop honestly: their report is now a
@@ -48,7 +49,6 @@
 		lang = 'he'
 	} = $props();
 
-	const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
 	const src1 =
 		'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
 
@@ -163,7 +163,7 @@
 	};
 
 	// ── Everything that depends on a prop, resolved once ──────────────────────
-	const L = $derived(LOCALES.includes(lang) ? lang : 'he');
+	const L = $derived(isLocale(lang) ? lang : 'he');
 	const isRtl = $derived(L === 'he' || L === 'ar');
 	const kind = $derived((KINDS[type] ?? KINDS.contact)[L]);
 	const hello = $derived(username ? `${THANKS[L]}, ${username}!` : `${THANKS[L]}!`);

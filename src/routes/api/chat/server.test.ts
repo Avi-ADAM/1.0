@@ -16,7 +16,10 @@ const getWorkflow = vi.fn(() => ({ createRun: async () => ({ start: runStart, re
 const nonregGenerate = vi.fn(async () => ({ text: 'hi guest', response: { messages: [] } }));
 
 vi.mock('$env/dynamic/private', () => ({ env: { GEMINI_API_KEY: 'test' } }));
-vi.mock('$lib/translations', () => ({ t: { get: (k: string) => k } }));
+vi.mock('$lib/translations', () => ({
+  t: { get: (k: string) => k },
+  translatorFor: async () => (k: string) => k
+}));
 vi.mock('$lib/send/sendToSer.js', () => ({ sendToSer: (...a: unknown[]) => sendToSer(...a) }));
 vi.mock('$lib/server/mcpContext', () => ({
   setMcpContext: (...a: unknown[]) => setMcpContext(...a),

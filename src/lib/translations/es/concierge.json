@@ -396,6 +396,10 @@
       "needMoreTitle": "El título es demasiado corto — añade {{remain}} caracteres más al título para poder publicar.",
       "needBody": "Falta la descripción del deseo — cuenta en unas frases lo que necesitas para poder publicar.",
       "needMoreBody": "La descripción es demasiado corta — añade {{remain}} caracteres más a la descripción para poder publicar."
+    },
+    "meta": {
+      "title": "Una nueva solicitud al conserje · cuéntanos qué necesitas | 1💗1",
+      "description": "Describe en una frase lo que necesitas. El conserje lo divide en misiones y recursos, una rikma de socios se forma a su alrededor y tú firmas lo que pagas."
     }
   },
   "no_wishes_found_title": "No se encontraron deseos",

@@ -910,7 +910,6 @@
     "toList": "Compact view",
     "toCards": "Cards view",
     "toCoins": "Coins view",
-    "toNotices": "Notices view",
     "switchLabel": "Choose view",
     "time": {
       "over": "Time is up",
@@ -1062,6 +1061,16 @@
     "act": {
       "chat": "Open chat",
       "project": "About the rikma"
+    },
+    "band": {
+      "mine": "Only you can",
+      "mineHint": "Nothing moves without your signature.",
+      "silence": "Closes without you",
+      "silenceHint": "With no reply, silence approves the version on the table.",
+      "offer": "Offered to you",
+      "offerHint": "Missions and resources found for you. Nobody is waiting, but they are new.",
+      "doing": "In progress",
+      "others": "Waiting on others ({{count}})"
     }
   },
   "coins": {

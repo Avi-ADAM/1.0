@@ -13,6 +13,7 @@
  *   - lang:        Short text
  *   - status:      Enumeration ['new', 'in_review', 'resolved']  default 'new'
  */
+import { isLocale } from '$lib/i18n/locales.js';
 import { env } from '$env/dynamic/private';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { json } from '@sveltejs/kit';
@@ -61,7 +62,7 @@ async function sendConfirmation(
     );
 
     const { target } = args;
-    const lang = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'].includes(args.lang) ? args.lang : 'he';
+    const lang = isLocale(args.lang) ? args.lang : 'he';
 
     // svelty-email 0.1.1 exports `render(component, props)`. Some older call
     // sites in this repo pass `{ template, props }`, which silently renders a

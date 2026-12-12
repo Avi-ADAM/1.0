@@ -10,14 +10,10 @@ import { resolveEventIdentity } from '$lib/server/identity.js';
 import { log, requestId } from '$lib/server/log.js';
 import { csrfRejection } from '$lib/server/csrf.js';
 import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
-import heHome from '$lib/translations/he/home.json';
-import enHome from '$lib/translations/en/home.json';
-import arHome from '$lib/translations/ar/home.json';
-import ruHome from '$lib/translations/ru/home.json';
-import esHome from '$lib/translations/es/home.json';
-import frHome from '$lib/translations/fr/home.json';
-import zhHome from '$lib/translations/zh/home.json';
+import { CODES, LOCALE_INFO, ogLocaleOf } from '$lib/i18n/locales.js';
 import { dirOf } from '$lib/translations/dir.js';
+import { ugcSeo } from '$lib/server/seo/ugcIndex.js';
+import { localizeLinks } from '$lib/i18n/href.js';
 import { allowedCorsOrigins } from '$lib/server/corsOrigins.js';
 import { dev } from '$app/environment';
 import { guessCurrency } from '$lib/money/guess.js';
@@ -150,15 +146,11 @@ const myErrorHandler = ({ error, event }) => {
 // or alternatively, if you don't have a custom error handler:
 // export const handleError = handleErrorWithSentry();
 
-const manifestLink = {
-  he: "https://res.cloudinary.com/love1/raw/upload/v1749551626/manifest_with_new_routes_qktyc3.json?v=3",
-  en: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
-  ar: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
-  ru: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
-  es: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
-  fr: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2",
-  zh: "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2"
-};
+// The Hebrew manifest, and the English one for every other locale.
+const HE_MANIFEST = "https://res.cloudinary.com/love1/raw/upload/v1749551626/manifest_with_new_routes_qktyc3.json?v=3";
+const EN_MANIFEST = "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2";
+/** @type {Record<string, string>} */
+const manifestLink = Object.fromEntries(CODES.map((l) => [l, l === 'he' ? HE_MANIFEST : EN_MANIFEST]));
 
 /* Site-wide <title>/description fallbacks, one per locale.
  *
@@ -176,7 +168,13 @@ const manifestLink = {
  * placement note in app.html. Titles are kept near 50-70 characters and
  * descriptions near 110-170, which is what search results actually render.
  */
-const homeMeta = { he: heHome.meta, en: enHome.meta, ar: arHome.meta, ru: ruHome.meta, es: esHome.meta, fr: frHome.meta, zh: zhHome.meta };
+const homeJson = /** @type {Record<string, { meta: { title: string, description: string } }>} */ (
+  import.meta.glob('/src/lib/translations/*/home.json', { eager: true, import: 'default' })
+);
+/** @type {Record<string, { title: string, description: string }>} */
+const homeMeta = Object.fromEntries(
+  CODES.map((l) => [l, homeJson[`/src/lib/translations/${l}/home.json`].meta])
+);
 /** @type {Record<string, string>} */
 const desc = Object.fromEntries(Object.entries(homeMeta).map(([l, m]) => [l, m.description]));
 /** @type {Record<string, string>} */
@@ -189,15 +187,10 @@ const SITE_ORIGIN = 'https://1lev1.com';
 const SITE_SHARE_IMAGE =
   'https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png';
 
-const cl = {
-  he: 'he-IL',
-  en: 'en-gb',
-  ar: 'ar-EG',
-  ru: 'ru-RU',
-  es: 'es-ES',
-  fr: 'fr-FR',
-  zh: 'zh-CN'
-};
+/** `content-language` per locale — the registry's region tag. */
+const cl = Object.fromEntries(CODES.map((l) => [l, LOCALE_INFO[l].bcp47]));
+/** schema.org `inLanguage` of the site as a whole: every language it is written in. */
+const IN_LANGUAGES = JSON.stringify([...CODES]);
 
 // Language resolution lives in its own pure module (PLAN_EN_READINESS stage
 // 5.3). The old `accept-language.includes('he')` test matched the "he" in
@@ -337,7 +330,27 @@ async function handleRequest({ event, resolve }) {
   // text came out English under `<html lang="he" dir="rtl">` (PLAN_LTR_LAYOUT §0).
   const lang = getLanguage(event);
 
-  event.locals.lang = lang;
+  event.locals.lang = /** @type {import('$lib/i18n/locales.js').Locale} */ (lang);
+  // `?lang=` is a choice, so it outlives the page it was made on: a reader who
+  // lands on `/why?lang=fr` from a search result and clicks any link used to
+  // fall back to Hebrew, because no internal link carries the parameter and
+  // nothing remembered it (PLAN_MULTILINGUAL_SEO S0.1). Same cookie, path and
+  // readability as `pickLang` writes, so the two cannot disagree.
+  const chosenLang = event.url.searchParams.get('lang');
+  if (
+    chosenLang &&
+    SUPPORTED_LANGS.includes(chosenLang) &&
+    event.request.method === 'GET' &&
+    !event.url.pathname.startsWith('/api/') &&
+    event.cookies.get('lang') !== chosenLang
+  ) {
+    event.cookies.set('lang', chosenLang, {
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365,
+      httpOnly: false,
+      sameSite: 'lax'
+    });
+  }
   event.locals.userAgent = event.request.headers.get('accept-language');
   // The reader's display currency (PLAN_MULTI_CURRENCY D-C9): their own choice
   // from the cookie, else a guess from the region in Accept-Language.
@@ -446,7 +459,7 @@ async function handleRequest({ event, resolve }) {
     const con = p.get('con');
     const refLang = p.get('lang');
 
-    if (refLang && ['he', 'en', 'ar'].includes(refLang)) setCookie('lang', refLang);
+    if (refLang && SUPPORTED_LANGS.includes(refLang)) setCookie('lang', refLang);
     if (em) setCookie('email', em);
     if (un) setCookie('un', un);
     if (id) setCookie('fpval', id);
@@ -532,19 +545,45 @@ async function handleRequest({ event, resolve }) {
   // translations lived at the homepage - the one signal that tells Google the
   // pages are the same page in another language. Same shape as the sitemap:
   // Hebrew is the bare address and doubles as x-default, the rest are `?lang=`.
-  const hreflang = [...SUPPORTED_LANGS, 'x-default']
+  const hreflangTable = [...SUPPORTED_LANGS, 'x-default']
     .map((code) => {
       const l = code === 'x-default' ? 'he' : code;
       const href = `${SITE_ORIGIN}${event.url.pathname}` + (l === 'he' ? '' : `?lang=${l}`);
       return `    <link rel="alternate" hreflang="${code}" href="${href}" />`;
     })
     .join('\n');
+  const validAskedLang = askedLang && SUPPORTED_LANGS.includes(askedLang) ? askedLang : null;
+  // A member-written page (a wish, a mission, a rikma) gets no alternates and
+  // its untranslated `?lang=` variants are noindex - see ugcIndex.js. Decided
+  // inside transformPageChunk, because the loader that knows whether the
+  // cache held a translation has run by then and not before.
+  const seoHead = () => {
+    const ugc = ugcSeo({
+      routeId: event.route?.id,
+      askedLang: validAskedLang,
+      translated: event.locals.ugcTranslated === true
+    });
+    return (
+      (ugc.hreflang ? hreflangTable : '') +
+      (ugc.noindex ? '\n    <meta name="robots" content="noindex, follow" />' : '')
+    );
+  };
+  // og:locale is the language of this response; the alternates are the
+  // others, so a share card knows which language it is in.
+  const ogLocale =
+    `<meta property="og:locale" content="${ogLocaleOf(lang)}" />\n` +
+    CODES.filter((l) => l !== lang)
+      .map((l) => `    <meta property="og:locale:alternate" content="${ogLocaleOf(l)}" />`)
+      .join('\n');
   const response = await resolve(event, {
     // replaceAll, not replace: app.html reuses `%xtitle%` for both og:title and
     // twitter:title, and `replace` would have left the second one rendering the
     // literal placeholder into the share card.
     transformPageChunk: ({ html }) =>
-      html
+      // Internal links keep `?lang=` on a language variant, so a crawler
+      // that follows them stays in that language (href.js). The bare
+      // address is left alone: Hebrew needs no marker.
+      localizeLinks(html, validAskedLang)
         // Only over https. As a literal tag in app.html it also fired on the
         // http dev origin, where it upgraded every module/asset request to
         // https://dev.1lev1.com:5173 — a port that speaks plain http — so the
@@ -575,7 +614,9 @@ async function handleRequest({ event, resolve }) {
         // never declared `dir` laid out right-to-left (PLAN_LTR_LAYOUT §0).
         .replaceAll('%dir%', dirOf(lang))
         .replaceAll('%canonical%', canonical)
-        .replaceAll('%hreflang%', hreflang)
+        .replaceAll('%hreflang%', seoHead)
+        .replaceAll('%ogLocale%', ogLocale)
+        .replaceAll('%inLanguages%', IN_LANGUAGES)
         .replaceAll('%xtitle%', title[lang])
         .replaceAll('%title%', title[lang])
         .replaceAll('%desc%', desc[lang])
@@ -584,6 +625,12 @@ async function handleRequest({ event, resolve }) {
         .replaceAll('%cl%', cl[lang])
         .replaceAll('%manifest%', manifestLink[lang])
   });
+  // Without `?lang=` the same address answers in the reader's language, picked
+  // from the cookie or Accept-Language. Say so, or a shared cache hands the
+  // first reader's language to everyone after them.
+  if (!validAskedLang && (response.headers.get('content-type') ?? '').includes('text/html')) {
+    response.headers.append('Vary', 'Cookie, Accept-Language');
+  }
   return applySecurityHeaders(response, isSecure);
 }
 

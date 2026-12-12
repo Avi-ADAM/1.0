@@ -14,6 +14,7 @@
  * Pure: no store, no fetch. Every place that renders a member's name should
  * resolve it here rather than read `username` itself.
  */
+import { CODES } from '$lib/i18n/locales.js';
 import { detectScript, SCRIPT_OF, type Script } from './detect.js';
 import { hasMixedScript } from './mixedScript.js';
 import { isRealTranslation } from './hits.js';
@@ -129,7 +130,7 @@ export function displayName(
     return { text: username, source: 'raw' };
 }
 
-const LOCALES = new Set<string>(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
+const LOCALES = new Set<string>(CODES);
 
 /**
  * The plain string a reader in `readerLocale` should see, for any user shape.

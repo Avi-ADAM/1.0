@@ -11,11 +11,13 @@
 // Fire-and-forget: sendMailSafe never throws, and a failed email must never
 // fail the signed action that triggered it.
 
+import type { Locale } from '$lib/i18n/locales.js';
+import { isLocale } from '$lib/i18n/locales.js';
 import { sendMailSafe } from '$lib/server/mailer.js';
 import { userContact, usernamesFor } from './userDirectory';
 
 const SITE = 'https://www.1lev1.com';
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+type Lang = Locale;
 type Kind = 'guardiansChanged' | 'recoveryOpened' | 'recoveryCompleted' | 'nominated' | 'guardianWithdrew';
 
 const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => string }>> = {
@@ -183,7 +185,7 @@ export async function notifyRecovery(
   try {
     const who = await userContact(userId);
     if (!who) return;
-    const lang = (['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'].includes(who.lang) ? who.lang : 'he') as Lang;
+    const lang = (isLocale(who.lang) ? who.lang : 'he') as Lang;
     const when = vars.at
       ? new Date(vars.at).toLocaleString(LOCALE[lang], { dateStyle: 'full', timeStyle: 'short', timeZone: 'Asia/Jerusalem' })
       : '';

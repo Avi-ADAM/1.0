@@ -1,4 +1,5 @@
 <script>
+  import { askmOpening } from '$lib/candidacy/openingMessage';
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
   import { toast } from 'svelte-sonner';
@@ -85,6 +86,7 @@
    * @property {boolean} [assignedOffer] - offered TO a member who has not chosen what they bring (PLAN_RESOURCE_ASSIGNMENT)
    * @property {boolean} [awaitingMyResource] - …and that member is me: approving opens the choose/create window
    * @property {string|number|null} [omMashaabimId] - the need's template, to find my matching resources
+   * @property {string | null} [openingMessage] - what the candidate wrote with the request
    * @property {any} [spnot]
    * @property {any} [isRishon]
    * @property {any} [pendingMainVote]
@@ -164,7 +166,12 @@
     assignedOffer = false,
     awaitingMyResource = false,
     omMashaabimId = null,
+    // What the candidate wrote with the request ($lib/candidacy/openingMessage).
+    openingMessage = null,
   } = $props();
+  // The chat is live here (a member's reply lands in it), so read the opening
+  // from it whenever it holds one, and fall back to what the feed computed.
+  const opening = $derived(askmOpening(chat, userId) ?? openingMessage);
 
   // The assignee's "approve" is choosing what they bring — a window, not a vote.
   let provideOpen = $state(false);
@@ -668,6 +675,7 @@
   {selfNomination}
   {assignedOffer}
   {awaitingMyResource}
+  openingMessage={opening}
   onDismiss={dismissSelfNom}
 />
 

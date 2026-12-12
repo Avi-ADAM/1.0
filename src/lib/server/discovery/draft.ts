@@ -28,7 +28,7 @@ No links, no contact details, no promises of money or shares the input does not 
 markdown, no subject line, no signature placeholder.`;
 
 const LANG_NAMES: Record<string, string> = {
-  he: 'Hebrew', en: 'English', ar: 'Arabic', ru: 'Russian', es: 'Spanish', zh: 'Simplified Chinese'
+  he: 'Hebrew', en: 'English', ar: 'Arabic', ru: 'Russian', es: 'Spanish', fr: 'French', zh: 'Simplified Chinese'
 };
 
 export interface DraftInput {

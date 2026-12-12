@@ -410,7 +410,8 @@
       "close": "关闭",
       "save": "保存",
       "saved": "销售已标记",
-      "removed": "标记已移除"
+      "removed": "标记已移除",
+      "fromOrder": "订单的客户——这笔销售通过其订单计入"
     }
   },
   "connect": {

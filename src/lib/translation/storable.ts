@@ -16,20 +16,22 @@
  * `zh` was such a locale until both enums gained it (2026-12-07); `fr` was
  * one on the cache side until `text-translation` gained it (2026-12-09).
  *
- * The lists below mirror the generated enums; `storable.test.ts` holds them
- * equal. A new site locale goes into the backend enums first, then
- * `npm run types:update`, then here — the test fails in between.
+ * The lists below are the `cache` / `profile` flags of the registry
+ * (`$lib/i18n/locales.js`) and mirror the generated enums; `storable.test.ts`
+ * holds them equal. A new site locale goes into the backend enums first, then
+ * `npm run types:update`, then its flags turn `true` — the test fails in between.
  */
 import type { Locale } from './types.js';
 import { LOCALES } from '$lib/translations/routes.js';
+import { CODES, LOCALE_INFO } from '$lib/i18n/locales.js';
 
 /** Locales the `text-translation` cache can hold, as source and as target. */
-export const CACHE_LOCALES: readonly Locale[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+export const CACHE_LOCALES: readonly Locale[] = CODES.filter((c) => LOCALE_INFO[c].cache);
 
 export const isCacheLocale = (v: unknown): v is Locale => CACHE_LOCALES.includes(v as Locale);
 
 /** Site locales `User.lang` accepts. */
-export const PROFILE_LANGS: readonly string[] = ['ar', 'en', 'es', 'fr', 'he', 'ru', 'zh'];
+export const PROFILE_LANGS: readonly string[] = CODES.filter((c) => LOCALE_INFO[c].profile);
 
 /**
  * The language a member's profile should be read as, given the one this device

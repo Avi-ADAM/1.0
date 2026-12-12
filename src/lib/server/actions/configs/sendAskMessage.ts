@@ -1,5 +1,6 @@
 import type { ActionConfig } from '../types.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { candidacyChatRule } from '../helpers/candidacyChatAccess.js';
 
 export const sendAskMessageConfig: ActionConfig = {
     key: 'sendAskMessage',
@@ -90,7 +91,8 @@ export const sendAskMessageConfig: ActionConfig = {
         content: { type: 'string', required: true }
     },
     authRules: [
-        { type: 'jwt' }
+        { type: 'jwt' },
+        candidacyChatRule('ask')
     ],
     notification: {
         recipients: {

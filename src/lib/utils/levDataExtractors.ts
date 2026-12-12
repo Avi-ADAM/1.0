@@ -35,6 +35,7 @@ import { buildPromoDecisionView } from '$lib/shop/promoDecisionView';
 import { calculateScore } from './suggestionMatchers';
 import { isStockReceiptMaap, receiptPriceOf } from '$lib/fulfillment/stock';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
+import { askOpening, askmOpening } from '$lib/candidacy/openingMessage';
 
 /**
  * Extract pending missions (pendms) from GraphQL user data
@@ -272,7 +273,9 @@ export function extractAsked(userData: any): AskData[] {
         nhours: ask.attributes.open_mission?.data?.attributes?.noofhours || 0,
         perhour: ask.attributes.open_mission?.data?.attributes?.perhour || 0,
         src: ask.attributes.project?.data?.attributes?.profilePic?.data?.attributes?.url || 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png',
-        forumId: (ask.attributes.forums?.data && ask.attributes.forums.data.length > 0) ? ask.attributes.forums.data[0].id : null
+        forumId: (ask.attributes.forums?.data && ask.attributes.forums.data.length > 0) ? ask.attributes.forums.data[0].id : null,
+        // What the candidate wrote with the request, shown on the card.
+        openingMessage: askOpening(ask.attributes.forums, ask.attributes.users_permissions_user?.data?.id)
       });
     }
   }
@@ -1931,6 +1934,8 @@ export function extractAskedResources(userData: any): AskedResourceData[] {
         // Additional fields for compatibility
         createdAt: askAttributes.createdAt,
         chat: askAttributes.chat || [],
+        // What the candidate wrote with the request, shown on the card.
+        openingMessage: askmOpening(askAttributes.chat, userId),
         vots: askAttributes.vots || [],
         timegramaId: askAttributes.timegrama?.data?.id,
         timegramaDate: askAttributes.timegrama?.data?.attributes?.date,

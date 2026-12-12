@@ -14,7 +14,8 @@
  * In the recipient's language (CLAUDE.md: the one place a `{ he, en, … }` table
  * is right). On unless `EXHIBIT_MAILS_ENABLED=false`.
  */
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+import type { Locale } from '$lib/i18n/locales.js';
+type Lang = Locale;
 interface Copy {
   subject: string;
   hello: string;

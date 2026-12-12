@@ -7,7 +7,9 @@ declare global {
   namespace App {
     interface Locals {
       /** UI locale for this request, resolved from ?lang / path / cookie. */
-      lang: 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+      lang: import('$lib/i18n/locales.js').Locale;
+      /** Set by a member-written page's loader when it rendered a real UGC translation (`$lib/server/seo/ugcIndex.js`). */
+      ugcTranslated?: boolean;
       /** Raw Accept-Language header, kept for client-side fallbacks. */
       userAgent: string | null;
       /** ISO-4217 code amounts are shown in: the `currency` cookie, else guessed from Accept-Language. */

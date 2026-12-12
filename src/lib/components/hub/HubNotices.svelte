@@ -25,7 +25,7 @@
   import NoticeRow from '$lib/components/notices/NoticeRow.svelte';
   import { finalSwiperArray } from '$lib/stores/levDerived';
   import { isCardVisible } from '$lib/components/lev/cards/cardKinds.js';
-  import { applyDismissals, groupNotices, levNotices, mergeNotices, type Notice } from '$lib/notices';
+  import { applyDismissals, compareByBand, groupNotices, levQueue, mergeNotices, type Notice } from '$lib/notices';
   import type { HubNotices } from '../../../routes/(reg)/hub/+page.server';
 
   interface Props {
@@ -61,11 +61,14 @@
     // the heart is not news on the hub either.
     const milon = prefs?.milon ?? {};
     const lev = applyDismissals(
-      levNotices($finalSwiperArray.filter((item: any) => isCardVisible(item, milon))),
+      levQueue($finalSwiperArray.filter((item: any) => isCardVisible(item, milon))).notices,
       prefs?.dismissals ?? []
     );
-    // Identical rows (three cycles of one recurring expense) fold into one with a count.
-    return groupNotices(mergeNotices(server?.wish ?? [], server?.deal ?? [], levReady ? lev : []));
+    // "Only you can" before "closes without you" — the heart's list reads in the
+    // same order (`compareByBand`, docs/inprogress/PLAN_INNER_PAGES.md P2). Then
+    // identical rows (three cycles of one recurring expense) fold into one with a count.
+    const all = mergeNotices(server?.wish ?? [], server?.deal ?? [], levReady ? lev : []);
+    return groupNotices(all.sort(compareByBand));
   });
 
   // What she hid or restored in this visit, by key. Kept apart from `merged`:
@@ -80,8 +83,11 @@
   const hiddenOnes = $derived(list.filter((n) => n.hidden));
   const shown = $derived(showAll ? visible : visible.slice(0, limit));
 
+  // A folded row stands for several notices: hiding it hides every one of them.
   function mark(n: Notice, hidden: boolean) {
-    overrides = { ...overrides, [n.key]: hidden };
+    const next = { ...overrides };
+    for (const key of n.groupKeys ?? [n.key]) next[key] = hidden;
+    overrides = next;
   }
 
   let refresh: ReturnType<typeof setTimeout> | undefined;

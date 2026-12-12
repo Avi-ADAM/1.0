@@ -28,5 +28,9 @@
         "top": "Pays en tête",
         "countries": "Pays actifs"
     },
-    "loading": "Un instant, s’il vous plaît"
+    "loading": "Un instant, s’il vous plaît",
+    "meta": {
+        "title": "La carte mondiale du consentement · signatures par pays | 1💗1",
+        "description": "Une carte en direct de celles et ceux qui ont signé l’accord de consentement, pays par pays : combien, où le plus, et comment créer ensemble par consentement."
+    }
 }

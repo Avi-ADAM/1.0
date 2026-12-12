@@ -43,6 +43,21 @@ const TRACK_LANDING = {
 const RETURN_PREFIXES = ['/project/', '/r/', '/availableMission/', '/gift/', '/wish/', '/maagad/'];
 
 /**
+ * Return pages that greet a member who has just signed up (`?joined=1`): an
+ * open mission opens on its application, ready, so the step they signed up
+ * for is one click away (C4.2). It is never sent by itself.
+ */
+const GREETS_NEW_MEMBER = ['/availableMission/'];
+
+/** `/x?a=1#h` → `/x?a=1&joined=1#h` */
+function markJoined(/** @type {string} */ value) {
+  const hashAt = value.indexOf('#');
+  const base = hashAt < 0 ? value : value.slice(0, hashAt);
+  const hash = hashAt < 0 ? '' : value.slice(hashAt);
+  return `${base}${base.includes('?') ? '&' : '?'}joined=1${hash}`;
+}
+
+/**
  * @param {unknown} raw - the `?from=` value as it arrived
  * @returns {{ track: SignupTrack, landing: string } | null}
  */
@@ -63,7 +78,8 @@ export function signupFromOf(raw) {
     }
   }
   if (RETURN_PREFIXES.some((p) => path.startsWith(p) && path.length > p.length)) {
-    return { track: 'return', landing: value };
+    const greets = GREETS_NEW_MEMBER.some((p) => path.startsWith(p));
+    return { track: 'return', landing: greets ? markJoined(value) : value };
   }
   return null;
 }

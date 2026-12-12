@@ -191,9 +191,6 @@
   "nego": {
     "remove": "移除"
   },
-  "chosNed": {
-    "addResources": "添加所需资源"
-  },
   "editDetails": {
     "title": "编辑项目详情",
     "name": "项目名称",

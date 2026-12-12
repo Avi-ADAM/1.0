@@ -89,12 +89,11 @@
     schedule(async () => {
       if (!page.data.uid) return;
       try {
-        const [{ initializeLevData }, { dataMode }, { get }] = await Promise.all([
-          import('$lib/utils/levDataLoader'),
-          import('$lib/stores/levStores'),
-          import('svelte/store')
-        ]);
-        if (get(dataMode) === 'full') return; // already warm from an earlier visit
+        const { initializeLevData } = await import('$lib/utils/levDataLoader');
+        // Fetched again even when warm from an earlier visit: the hub is where
+        // she comes back to see what is new, and a store that stays 'full' from
+        // the last visit would show yesterday's items until a hard reload.
+        // initializeLevData shares one in-flight query 83 with the lev page.
         await initializeLevData(page.data.uid, '', page.data.lang ?? 'he');
       } catch (e) {
         console.warn('[hub] lev prefetch failed:', e?.message);

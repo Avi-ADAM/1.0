@@ -6,12 +6,14 @@ import { locale } from '$lib/translations';
  * the i18n locale and the `lang` cookie the server reads on the next request.
  * `<html dir/lang>` follow `locale` from the root layout (dirOf).
  *
- * @param {'he'|'en'|'ar'|'ru'|'es'|'fr'|'zh'} code
+ * @param {import('$lib/i18n/locales.js').Locale} code
  */
 export function pickLang(code) {
   lang.set(code);
   locale.set(code);
   langUs.set(code);
   doesLang.set(true);
-  document.cookie = `lang=${code}; path=/; expires=` + new Date(2027, 0, 1).toUTCString();
+  // A year from now - it used to be a fixed 2027-01-01, i.e. a choice that
+  // silently expired for everyone on the same night.
+  document.cookie = `lang=${code}; path=/; max-age=31536000; samesite=lax`;
 }

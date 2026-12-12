@@ -395,6 +395,10 @@
       "needMoreTitle": "Le titre est trop court — ajoutez encore {{remain}} caractères au titre pour permettre la publication.",
       "needBody": "Il manque une description au souhait — écrivez quelques phrases sur ce dont vous avez besoin pour permettre la publication.",
       "needMoreBody": "La description est trop courte — ajoutez encore {{remain}} caractères à la description pour permettre la publication."
+    },
+    "meta": {
+      "title": "Une nouvelle demande à la conciergerie · dites ce qu’il vous faut | 1💗1",
+      "description": "Décrivez en une phrase ce dont vous avez besoin. La conciergerie le découpe en missions et ressources, une rikma d’associés se forme autour, et vous cosignez ce que vous payez."
     }
   },
   "no_wishes_found_title": "Aucun souhait trouvé",

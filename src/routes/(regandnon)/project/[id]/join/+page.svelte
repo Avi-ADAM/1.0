@@ -8,6 +8,7 @@
   import { lang } from '$lib/stores/lang.js';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { executeAction } from '$lib/client/actionClient';
+  import { promptOpening } from '$lib/candidacy/openingPrompt';
   import RikmaSkin from '$lib/components/rikmaPublic/RikmaSkin.svelte';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
 
@@ -138,6 +139,10 @@
             });
       if (result.success) {
         sent = true;
+        promptOpening(result, {
+          name: kind === 'mission' ? mName.trim() : rName.trim(),
+          projectName: attrs?.projectName ?? ''
+        });
       } else {
         errorMsg = result.error?.message || $t('common.sendFailed');
       }

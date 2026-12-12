@@ -114,6 +114,29 @@ workflow `1lev1 MCP test` = Manual Trigger → צומת **MCP Client**
 - 📌 לקראת N2: ההתקנה מאפשרת **Install a community node**, ובחלונית הצמתים כבר מופיעים
   community nodes מאומתים עם ✓, גם בחיפוש triggers. זה משטח החשיפה שהתוכנית מכוונת אליו.
 
+**מיפוי ה-REST ל-N2 (2026-12-09, נבדק בקוד):**
+- בסיס `https://1lev1.com`, ‏`Authorization: Bearer 1lev1_…`. מתחילים ב-`GET /api/v1/me`, שמחזיר
+  `rikma.{id,slug,name,canonicalPath}`, ‏`scopes`, ‏`quota`. מזה הצומת בונה את
+  `/api/v1/r/{slug|id}/…`, והנתיב חייב להתאים לרקמה של המפתח (`assertPathTenant`).
+  ה-`test` של ה-credential = `/me`.
+- רשימות: `?updatedSince=&limit=&cursor=` ותשובה `{ data, nextCursor }`, עד ש-`nextCursor` הוא null.
+- Task — `POST /tasks` (‏`tasks:create`): `name`*, ‏`description`, ‏`link`, ‏`externalId` (בלי `gh:`),
+  `missionId`, ‏`assignedUserId` **או** `roleIds[]`, ‏`urgency`, ‏`dateS`/`dateF` ‏ISO.
+  `GET /tasks/{externalId}` (‏`tasks:read`).
+- Sale — `POST /sales` (‏`sales:report`): `productId`*, ‏`holderUserId`*, ‏`amount`*>0, ‏`quantity`=1,
+  `saleDate`, ‏`startDate`/`finishDate`, ‏`externalId`, ‏`note`, ‏`currency`, ‏`customerRef`.
+  `GET /sales?customerRef=&untagged=&updatedSince=`, ‏`PATCH /sales/{id}` (tag customerRef).
+- Order — `GET /orders` (‏`orders:read`, ‏`?customerRef=&updatedSince=`), ‏`GET /orders/{ref}`,
+  `POST /orders/{ref}/cancel`, ‏`POST /orders` (‏`orders:create`, גוף מורכב: `externalId`*, ‏`lines[]`*,
+  `buyer`, ‏`delivery`, ‏`amount`, ‏`currency`, ‏`paymentRef`… — ב-v1 שדה JSON גולמי).
+- Lead — `POST /leads` (‏`leads:create`): `name`*, ‏`email` או `phone`*, ‏**`consent: {text, at}`*
+  חובה**, ‏`source` מתוך `API_LEAD_SOURCES`, ‏`externalId`, ‏`organization`, ‏`city`, ‏`message`,
+  `productId`. ‏`GET /leads/{externalId}` (‏`leads:read`).
+- Catalog — `GET /r/{rikma}`, ‏`/products`, ‏`/products/{id}`, ‏`/categories`, ‏`/promotions`,
+  `/shipping`, ‏`POST /shipping/quote`, ‏`POST /cart/quote` (‏`products:read`).
+- הבא: scaffold עם `npm create @n8n/node` בריפו נפרד, credential ‏`OneLev1Api`, צומת אחד
+  Resource→Operation לפי הרשימה, ‏`usableAsTool: true`.
+
 ### N1 — Webhook subscriptions (צד שרת, תנאי ל-Trigger node)
 
 Trigger node של n8n צריך `webhookMethods.{checkExists,create,delete}`: כשמפעילים

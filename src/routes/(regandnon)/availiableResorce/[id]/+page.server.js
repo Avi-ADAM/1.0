@@ -1,6 +1,7 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { isAuthFailure } from '$lib/server/session.js';
 import { translateSurface, resourceDetailGroups } from '$lib/server/translation/surfaces.js';
+import { markTranslated } from '$lib/server/seo/ugcIndex.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
 // The page resolves these with $t — the server has no per-request locale of
@@ -99,6 +100,8 @@ export async function load({ locals, params, fetch, cookies, depends }) {
     fetch,
     cookies.get('autoTranslate')
   );
+  // A real translation makes this page's `?lang=` variant indexable (ugcIndex.js).
+  markTranslated(locals, translations);
 
   return {
     uid,

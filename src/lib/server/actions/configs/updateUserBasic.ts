@@ -123,6 +123,8 @@ const handler: ActionExecutionHandler = async (params, context) => {
   if (params.hidePresence !== undefined) lines.push(`hidePresence: ${!!params.hidePresence}`);
   // Findable by other people's agents (PLAN_MCP_PARTNER_INTEGRATION P1.5): opt-in, the person's own switch.
   if (params.findableByAgents !== undefined) lines.push(`findableByAgents: ${!!params.findableByAgents}`);
+  // "I understood — don't show again" on the value-is-not-a-wage notice (ValueNotice.svelte).
+  if (params.valueNoticeSeen !== undefined) lines.push(`valueNoticeSeen: ${!!params.valueNoticeSeen}`);
 
   // location is a nested component — passed as a GraphQL variable rather than
   // interpolated, since it carries free-text (location_hint) and numbers.
@@ -152,7 +154,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
         updateUsersPermissionsUser(id: ${userId}, data: { ${lines.join(', ')} }) {
           data {
             attributes {
-              username bio frd lang autoTranslate${params.currency !== undefined ? " currency" : ""}${params.hidePresence !== undefined ? " hidePresence" : ""}${params.findableByAgents !== undefined ? " findableByAgents" : ""}${nameFieldsSent.length ? " " + nameFieldsSent.join(" ") : ""} preferCards noMail
+              username bio frd lang autoTranslate${params.currency !== undefined ? " currency" : ""}${params.hidePresence !== undefined ? " hidePresence" : ""}${params.findableByAgents !== undefined ? " findableByAgents" : ""}${params.valueNoticeSeen !== undefined ? " valueNoticeSeen" : ""}${nameFieldsSent.length ? " " + nameFieldsSent.join(" ") : ""} preferCards noMail
               fblink twiterlink discordlink githublink
               location { location_mode lat lng radius location_hint }
             }
@@ -195,6 +197,7 @@ export const updateUserBasicConfig: ActionConfig = {
     noMail: { type: 'boolean', required: false },
     hidePresence: { type: 'boolean', required: false, description: 'Switch moach presence off (symmetric)' },
     findableByAgents: { type: 'boolean', required: false, description: 'Opt in to being found by skill or role by the agents of other people (MCP)' },
+    valueNoticeSeen: { type: 'boolean', required: false, description: 'The member read the "value, not a wage" notice and asked not to see it again' },
     location: {
       type: 'object',
       required: false,

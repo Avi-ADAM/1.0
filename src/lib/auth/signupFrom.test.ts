@@ -14,8 +14,16 @@ describe('signupFromOf', () => {
   });
 
   it('returns to a public page, keeping its query', () => {
-    expect(signupFromOf('/availableMission/291')).toEqual({ track: 'return', landing: '/availableMission/291' });
     expect(signupFromOf('/project/1?lang=en')).toEqual({ track: 'return', landing: '/project/1?lang=en' });
+  });
+
+  it('opens an open mission on its application for the new member (joined=1)', () => {
+    expect(signupFromOf('/availableMission/291')).toEqual({ track: 'return', landing: '/availableMission/291?joined=1' });
+    expect(signupFromOf('/availableMission/291?lang=en#apply')).toEqual({
+      track: 'return',
+      landing: '/availableMission/291?lang=en&joined=1#apply'
+    });
+    expect(signupFromOf('availableMission/7')?.landing).toBe('/availableMission/7?joined=1');
   });
 
   it('accepts the older form without a leading slash', () => {

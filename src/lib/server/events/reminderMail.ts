@@ -8,11 +8,12 @@
  * started", straight through its join step, which records that they came.
  */
 
+import type { Locale } from '$lib/i18n/locales.js';
 import { buildIcs } from '$lib/events/ics';
 import type { MailKind } from '$lib/events/reminders';
 import { buildConfirmation, formatWhen, mailLang, renderMail, type MailButton } from './mail';
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
+type Lang = Locale;
 type Copy = { subject: string; lead: string; note?: string };
 
 const COPY: Record<Lang, Record<Exclude<MailKind, 'confirm'>, Copy> & { buttons: Record<string, string> }> = {

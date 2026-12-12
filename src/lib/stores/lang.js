@@ -5,7 +5,7 @@ export let doesLang = writable(false)
 export let langUs = writable("te");
 
 /**
- * The user's *actual* UI language ('he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh').
+ * The user's *actual* UI language (a `Locale` of `$lib/i18n/locales.js`).
  * This is the truthful value: it is what gets written to the `lang` cookie,
  * saved to the user's Strapi profile, and sent as `lang` when creating vocab.
  * Never clamp it — doing so would persist the wrong language.

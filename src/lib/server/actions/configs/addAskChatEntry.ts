@@ -1,6 +1,7 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { candidacyChatRule } from '../helpers/candidacyChatAccess.js';
 
 /**
  * Append a chat entry to an Ask record (PUT /api/asks/:id).
@@ -94,7 +95,7 @@ export const addAskChatEntryConfig: ActionConfig = {
     what: { type: 'boolean', required: false, description: 'Vote/stance flag (default true)' },
   },
 
-  authRules: [{ type: 'jwt' }],
+  authRules: [{ type: 'jwt' }, candidacyChatRule('ask')],
 
   updateStrategy: { type: 'none' },
 

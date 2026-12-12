@@ -184,6 +184,7 @@
     "genericError": "出了点问题"
   },
   "availMission": {
+    "joinedNote": "你的账户已就绪。可以一键申请这个任务，或提出其他条件。在里克玛签署之前，没有任何约束力。",
     "shareMsgPlain": "{{name}} – 开放任务{{terms}}。可以自荐，签署之前不具约束力：{{url}}",
     "shareTitle": "认识适合这个任务的人吗？",
     "shareBody": "消息已经写好，直接发送即可",

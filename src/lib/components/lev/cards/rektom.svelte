@@ -1,4 +1,5 @@
 <script>
+  import OpeningMessageQuote from '$lib/components/candidacy/OpeningMessageQuote.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t, isRtl} from '$lib/translations';
@@ -49,6 +50,7 @@
    * @property {(alr: any) => void} [onDecline]
    * @property {() => void} [onNego]
    * @property {() => void} [onTochat]
+   * @property {string | null} [openingMessage] - what the candidate wrote with the request
    *
    * -- פרופס חדשים למשא ומתן --
    * @property {string} [glowColor]
@@ -122,6 +124,8 @@
     // nothing is registered until they choose what they bring and agree.
     assignedOffer = false,
     awaitingMyResource = false,
+    // What the candidate wrote with the request ($lib/candidacy/openingMessage).
+    openingMessage = null,
   } = $props();
 
   let user_1s = $derived.by(() => {
@@ -581,6 +585,8 @@
         {/if}
       </div>
     </div>
+
+    <OpeningMessageQuote text={openingMessage} name={useraplyname} onReply={onTochat ? tochat : undefined} />
 
     <!-- פרטי שווי ועלות -->
     <div

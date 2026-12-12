@@ -25,7 +25,8 @@
     "moach": "Cerveau",
     "me": "Mon profil",
     "feed": "Vous attend",
-    "myRequests": "Mes demandes"
+    "myRequests": "Mes demandes",
+    "opportunities": "Opportunités"
   },
   "brief": {
     "title": "Point du jour",
@@ -51,5 +52,212 @@
     "leads": "Demandes qui vous attendent",
     "leadsUnanswered": "sans réponse",
     "leadsFollowUp": "à relancer aujourd’hui"
+  },
+  "sentence": {
+    "aria": "Votre journée en bref",
+    "waiting": "{{count; 1:Une chose vous attend; default:{{count}} choses vous attendent;}}.",
+    "silence": "Si personne ne répond, la plus proche est approuvée par silence : {{when}}.",
+    "caughtUp": "Rien ne vous attend pour le moment.",
+    "missions": "Vous avez {{count; 1:une mission; default:{{count}} missions;}} en cours.",
+    "overdue": "{{count; 1:Une tâche est; default:{{count}} tâches sont;}} en retard.",
+    "leads": "{{count; 1:Une demande attend; default:{{count}} demandes attendent;}} votre réponse.",
+    "sales": "Vos rikmas ont enregistré {{count; 1:une nouvelle vente; default:{{count}} nouvelles ventes;}} depuis hier.",
+    "whatsNew": "{{count; 1:Un nouvel élément; default:{{count}} nouveaux éléments;}} dans vos rikmas depuis hier.",
+    "found": "J’ai trouvé {{count; 1:une opportunité qui vous correspond; default:{{count}} opportunités qui vous correspondent;}}.",
+    "details": "Détails"
+  },
+  "greeting": {
+    "morning": "Bonjour",
+    "noon": "Bon après-midi",
+    "evening": "Bonsoir",
+    "night": "Bonne nuit"
+  },
+  "firstSteps": {
+    "hello": "Bienvenue",
+    "sub": "Vous y êtes 🎉 Rien ici pour l’instant - voici comment commencer en trois étapes :",
+    "profileTitle": "Créez votre profil ou lancez une rikma",
+    "profileDesc": "Environ 4 minutes - importez un CV ou un site web et l’IA le remplit pour vous",
+    "profileCta": "Commencer",
+    "levTitle": "Faites connaissance avec Lev - l’assistant intelligent",
+    "levDesc": "Il vous guide, ouvre des missions et répond à toute question sur le système",
+    "levCta": "Parler à Lev",
+    "wishTitle": "Dites-nous ce que vous voulez créer",
+    "wishDesc": "La conciergerie décompose votre demande et vous met en relation avec des partenaires qui correspondent",
+    "wishCta": "Faire une demande"
+  },
+  "opps": {
+    "title": "Mes opportunités",
+    "sub": "Ce que vous avez collé et ce que votre propre agent a trouvé sur le web. Vous seul voyez cette boîte. Rien ici n’a été envoyé à personne.",
+    "back": "Retour au hub",
+    "loading": "Chargement…",
+    "notReady": "La boîte à opportunités n’est pas encore activée. Elle ouvrira après la prochaine mise à jour.",
+    "failed": "La boîte n’a pas pu être chargée.",
+    "retry": "Réessayer",
+    "moveFailed": "Ce n’a pas été enregistré. Réessayez.",
+    "empty": "Rien ici pour l’instant. Collez quelque chose que vous avez vu, ou donnez une clé à votre agent pour chercher à votre place.",
+    "emptyTab": "Rien dans cette vue.",
+    "open": "Ouvrir à la source",
+    "remote": "À distance",
+    "trustSelf": "Ajouté par vous",
+    "trustAgent": "Trouvé par un agent, non vérifié",
+    "tab": {
+      "all": "Tout",
+      "new": "Nouveau",
+      "saved": "Gardé",
+      "acting": "En cours"
+    },
+    "status": {
+      "new": "Nouveau",
+      "saved": "Gardé",
+      "acting": "En cours",
+      "archived": "Mis de côté",
+      "converted": "Devenu du travail"
+    },
+    "move": {
+      "saved": "Garder",
+      "acting": "Je m’en occupe",
+      "new": "Remettre en nouveau",
+      "archived": "Mettre de côté"
+    },
+    "comp": {
+      "cash": "Rémunéré",
+      "equity": "Parts",
+      "mixed": "Rémunéré + parts",
+      "barter": "Troc",
+      "volunteer": "Bénévole",
+      "unknown": "Non précisé"
+    },
+    "paste": {
+      "title": "En apporter une",
+      "sub": "Collez une publication, une annonce ou un message qu’on vous a transféré, avec son lien s’il en a un.",
+      "textPh": "Collez le texte ici",
+      "urlPh": "https://… (facultatif)",
+      "add": "Ajouter à ma boîte",
+      "adding": "Ajout…",
+      "created": "Ajouté.",
+      "duplicate": "Déjà dans votre boîte.",
+      "invalid": "Ajoutez du texte ou un lien valide.",
+      "overQuota": "C’est la limite du jour. Réessayez demain.",
+      "failed": "Ce n’a pas été ajouté. Réessayez."
+    },
+    "prefs": {
+      "title": "Ce que je cherche",
+      "sub": "Votre agent lit exactement ceci quand il cherche pour vous.",
+      "seeking": "Je cherche",
+      "seekingPh": "ex. du travail UX pour des projets sociaux, un associé pour une boulangerie",
+      "offering": "Je peux offrir",
+      "offeringPh": "ex. 10 heures par semaine de design produit, un espace d’atelier",
+      "accept": "Modes de rémunération qui me conviennent",
+      "perWeek": "Au plus ce nombre par semaine :",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…",
+      "saved": "Enregistré.",
+      "failed": "Ce n’a pas été enregistré. Réessayez.",
+      "mode": {
+        "title": "Qui peut me trouver",
+        "off": "Personne",
+        "offSub": "Aucun membre ne me voit dans ses suggestions, et je ne reçois aucune suggestion de personnes.",
+        "passive": "Les membres qui correspondent peuvent me trouver et m’inviter",
+        "passiveSub": "J’apparais dans les suggestions des membres dont la recherche correspond à la mienne. On peut m’inviter ; on ne me montre personne.",
+        "active": "Chercher aussi des partenaires pour moi",
+        "activeSub": "Tout ce qui précède, et je vois jusqu’à trois membres qui correspondent à ce que je cherche, dans les deux sens.",
+        "shown": "Les membres à qui vous êtes suggéré voient votre nom, vos compétences et ce que vous avez écrit ici. Jamais votre e-mail, téléphone ou localisation."
+      }
+    },
+    "agent": {
+      "title": "Une clé pour mon agent",
+      "sub": "Laissez un agent IA qui navigue sur le web chercher pour vous et apporter ses trouvailles ici."
+    },
+    "sorted": "Les plus pertinentes d’abord, selon vos compétences et ce que vous avez écrit chercher.",
+    "fit": {
+      "strong": "Correspond très bien",
+      "good": "Correspond bien",
+      "partial": "Correspond en partie",
+      "because": "Correspondances :",
+      "comp_match": "Le mode de rémunération vous convient",
+      "comp_mismatch": "Rémunère autrement que ce qui vous convient",
+      "ai": "IA :"
+    },
+    "feedback": {
+      "label": "Est-ce que ça vous correspond ?",
+      "relevant": "Ça me correspond",
+      "notRelevant": "Ça ne me correspond pas"
+    },
+    "people": {
+      "title": "Des partenaires pour vous",
+      "sub": "Des membres qui ont choisi d’être trouvés et qui correspondent à ce que vous cherchez — et, lorsque c’est indiqué, vous correspondez à ce qu’ils cherchent.",
+      "off": "Pour voir des partenaires ici, choisissez « Chercher aussi des partenaires pour moi » ci-dessous.",
+      "needBrief": "Écrivez ci-dessous ce que vous cherchez, et les partenaires qui correspondent apparaîtront ici.",
+      "none": "Personne ne correspond encore. À mesure que des membres s’ouvrent, ils apparaîtront ici.",
+      "theyBring": "Ils apportent :",
+      "youBring": "Vous leur apportez :",
+      "terms": "Vous acceptez tous les deux :",
+      "seeks": "Ils cherchent :",
+      "invite": "Inviter dans ma rikma",
+      "pass": "Pas pour moi"
+    },
+    "invite": {
+      "title": "Inviter {{name}}",
+      "rikma": "Rikma",
+      "pick": "Choisissez une rikma",
+      "items": "À quoi les inviter",
+      "nothingOpen": "Rien n’est ouvert dans cette rikma pour l’instant. Ils seront invités à la rikma elle-même.",
+      "note": "Un mot de votre part",
+      "notePh": "Pourquoi vous avez pensé à eux, et ce que vous construisez",
+      "draft": "Rédiger avec l’IA",
+      "drafting": "Rédaction…",
+      "draftFailed": "Pas de brouillon pour l’instant. Écrivez-le vous-même, ou réessayez.",
+      "aiNote": "Rédigé avec l’IA. Relisez-le et faites-le vôtre — il est envoyé en votre nom.",
+      "binds": "Cette invitation ne décide rien. Ils voient le travail ouvert, se proposent s’ils le souhaitent, et la rikma signe comme d’habitude.",
+      "send": "Envoyer l’invitation",
+      "sending": "Envoi…",
+      "cancel": "Annuler",
+      "sent": "Invitation envoyée à {{name}}.",
+      "failed": "Ce n’a pas été envoyé. Réessayez.",
+      "noRikma": "Vous n’êtes pas encore dans une rikma avec quelque chose à quoi inviter — vous pouvez en lancer une ensemble, ici même.",
+      "no": {
+        "senderDaily": "Vous avez envoyé les invitations du jour. Réessayez demain.",
+        "samePerson": "Vous avez déjà invité ce membre ce mois-ci.",
+        "paused": "La plupart de vos invitations récentes ont été marquées « pas pour moi », l’envoi est donc suspendu un moment. Regardez à nouveau qui correspond.",
+        "recipientWeekly": "Ce membre a reçu assez d’invitations cette semaine. Réessayez la semaine prochaine.",
+        "NOT_OPEN": "Ce membre n’est plus ouvert aux invitations.",
+        "NOT_FOUND": "Ce membre est introuvable.",
+        "NOT_YOUR_RIKMA": "Vous ne pouvez inviter que dans une rikma dont vous faites partie.",
+        "ALREADY_MEMBER": "Ils font déjà partie de cette rikma.",
+        "BAD_ITEMS": "Un élément choisi n’est plus ouvert. Choisissez à nouveau.",
+        "INVITE_FAILED": "L’invitation n’a pas pu être envoyée pour le moment. Réessayez plus tard.",
+        "failed": "Ce n’a pas été envoyé. Réessayez.",
+        "MISSION_FAILED": "La rikma a été ouverte, mais la mission n’a pas été créée, donc l’invitation n’a pas été envoyée. Vous pouvez ajouter une mission dans la rikma et inviter à nouveau."
+      },
+      "queued": "La semaine de {{name}} est déjà pleine d’invitations, la vôtre attend donc et partira dès qu’il y aura de la place. Si quelque chose change entre-temps (la mission est prise, ils ferment les invitations), elle ne sera pas envoyée.",
+      "prepared": "Préparée pour vous à partir d’un lien. Relisez-la et modifiez-la avant l’envoi — elle part en votre nom.",
+      "found": {
+        "option": "Une nouvelle rikma ensemble",
+        "explain": "Nous ouvrirons une nouvelle rikma à vous avec une mission ouverte, et y inviterons {{name}}. Pour l’instant vous en êtes le seul membre ; dès qu’ils la rejoignent, chaque décision y est partagée.",
+        "name": "Nom de la rikma",
+        "namePh": "ex. Le studio partagé",
+        "mission": "La mission à laquelle vous les invitez",
+        "missionPh": "ex. Concevoir l’expérience de l’appli",
+        "hours": "Heures (facultatif)",
+        "rate": "Valeur par heure (facultatif)",
+        "send": "Ouvrir la rikma et envoyer l’invitation",
+        "binds": "La rikma s’ouvre maintenant, avec vous seul. L’invitation ne décide rien : ils voient la mission, se proposent s’ils le souhaitent, et vous approuvez comme d’habitude."
+      }
+    },
+    "incoming": {
+      "title": "Invitations pour vous",
+      "from": "De",
+      "items": "{{count:plural; one:{{count}} élément ouvert; other:{{count}} éléments ouverts;}}",
+      "aiNote": "Leur mot a été rédigé avec l’IA.",
+      "how": "Rien n’est décidé. Ouvrez la rikma pour voir le travail ; s’il vous intéresse, proposez-vous, et la rikma signe.",
+      "open": "Ouvrir la rikma",
+      "notForMe": "Pas pour moi",
+      "undo": "Annuler"
+    },
+    "prepared": {
+      "title": "Une invitation préparée pour vous",
+      "sub": "Votre agent a préparé cette invitation. Rien n’est envoyé avant votre clic.",
+      "nobody": "Le membre de ce lien est introuvable, ou n’est plus ouvert aux invitations."
+    }
   }
 }

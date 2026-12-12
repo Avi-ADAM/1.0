@@ -1,4 +1,5 @@
 <script>
+  import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import { page } from '$app/state';
   import { untrack } from 'svelte';
   import { t } from '$lib/translations';
@@ -53,3 +54,6 @@
   {pmashes}
   only="all"
 />
+
+<!-- The board's rates and prices are values in the rikma, not wages. -->
+<ValueNotice kind="mission" class="mx-3 my-3" />

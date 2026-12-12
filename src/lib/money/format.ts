@@ -7,17 +7,12 @@
  */
 
 import { minorDigits, type CurrencyCode } from './currencies.js';
+import { CODES, LOCALE_INFO } from '$lib/i18n/locales.js';
 
 /** The site's UI languages → an Intl locale. Arabic keeps Western digits, as the rest of the site does. */
-const INTL_LOCALE: Record<string, string> = {
-  he: 'he-IL',
-  en: 'en-US',
-  ar: 'ar-u-nu-latn',
-  ru: 'ru-RU',
-  es: 'es-ES',
-  fr: 'fr-FR',
-  zh: 'zh-CN'
-};
+const INTL_LOCALE: Record<string, string> = Object.fromEntries(
+  CODES.map((c) => [c, LOCALE_INFO[c].intl])
+);
 
 export function intlLocale(lang: string | null | undefined): string {
   return INTL_LOCALE[lang ?? ''] ?? lang ?? 'he-IL';

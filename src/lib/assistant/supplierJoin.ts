@@ -12,6 +12,7 @@
  * the service area the person drew on the map, which the analysis cannot know.
  */
 
+import { CODES } from '$lib/i18n/locales.js';
 import { z } from 'zod';
 
 export const ServiceAreaSchema = z.object({
@@ -28,7 +29,7 @@ export type ServiceArea = z.infer<typeof ServiceAreaSchema>;
 export const SupplierJoinSchema = z.object({
   name: z.string().trim().min(1).max(80),
   email: z.string().trim().toLowerCase().email().max(200),
-  lang: z.enum(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']).optional(),
+  lang: z.enum(CODES).optional(),
   /** What the analysis read — the address or the paragraph. */
   sourceText: z.string().trim().max(8000).optional(),
   blueprint: z.record(z.string(), z.unknown()),

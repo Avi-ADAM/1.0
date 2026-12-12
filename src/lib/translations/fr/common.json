@@ -287,5 +287,30 @@
   "store": {
     "badgeTop": "Disponible sur",
     "newTab": "(s’ouvre dans un nouvel onglet)"
+  },
+  "candidacyOpening": {
+    "title": "Ajouter un message de présentation ?",
+    "for": "À propos de {{name}}",
+    "forWithRikma": "À propos de {{name}} dans la rikma {{projectName}}",
+    "explain": "Quelques mots personnels — qui vous êtes, pourquoi cela vous correspond, ce qui vous attire — font de la demande la démarche d’une personne. Les membres de la rikma verront le message sur la carte de votre demande, et ce sera le premier message de la conversation à son sujet.",
+    "placeholder": "Bonjour, je m’appelle… J’aimerais m’en charger parce que…",
+    "optional": "Facultatif : votre demande a déjà été envoyée sans lui.",
+    "skip": "Pas maintenant",
+    "send": "Envoyer le message",
+    "sending": "Envoi…",
+    "sent": "Votre message a été envoyé aux membres de la rikma",
+    "wrote": "{{name}} a écrit :",
+    "wroteAnon": "Message de présentation :",
+    "reply": "Répondre dans la conversation"
+  },
+  "valueNotice": {
+    "title": "Ce montant est une valeur dans la rikma, pas un salaire",
+    "yesLabel": "Ce que c’est :",
+    "yesMission": "Le montant est la valeur de votre apport à la rikma. Il vous donne droit à une part des revenus de la rikma, en proportion de cette valeur par rapport à tous les autres apports de temps et de ressources qu’elle reçoit.",
+    "yesResource": "Le montant est la valeur de la ressource que vous apportez à la rikma. Il vous donne droit à une part des revenus de la rikma, en proportion de cette valeur par rapport à tous les autres apports de temps et de ressources qu’elle reçoit.",
+    "noLabel": "Ce que ce n’est pas :",
+    "noMission": "Ce n’est pas une offre d’emploi rémunéré, et rien ne promet que vous recevrez ce montant de l’heure. Ce que vous recevrez dépend des revenus que la rikma réalisera réellement.",
+    "noResource": "Ce n’est pas une offre d’achat ou de location payée, et rien ne promet que vous recevrez ce montant. Ce que vous recevrez dépend des revenus que la rikma réalisera réellement.",
+    "understood": "Compris, ne plus afficher"
   }
 }

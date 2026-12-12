@@ -910,7 +910,6 @@
     "toList": "紧凑视图",
     "toCards": "卡片视图",
     "toCoins": "硬币视图",
-    "toNotices": "通知视图",
     "switchLabel": "选择视图",
     "time": {
       "over": "时间到了",
@@ -1062,6 +1061,16 @@
     "act": {
       "chat": "打开聊天",
       "project": "关于里克玛"
+    },
+    "band": {
+      "mine": "只等你",
+      "mineHint": "没有你的签名，什么都不会推进。",
+      "silence": "没有你也会关闭",
+      "silenceHint": "若无回应，沉默即视为同意桌面上的版本。",
+      "offer": "推荐给你",
+      "offerHint": "为你找到的任务和资源。没有人在等，但它们是新的。",
+      "doing": "进行中",
+      "others": "等待他人（{{count}}）"
     }
   },
   "coins": {

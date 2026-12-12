@@ -19211,6 +19211,12 @@ ${PROMO_DECISION_FIELDS}
   'findableByAgentsFor': `query FindableByAgentsFor($uid: ID!) {
     usersPermissionsUser(id: $uid) { data { id attributes { findableByAgents } } }
   }`,
+  // "This amount is a value in the rikma, not a wage" (ValueNotice.svelte). Read
+  // apart from everything else for the same reason: until the field is deployed
+  // the read fails alone, and the notice simply keeps showing.
+  'valueNoticeSeenFor': `query ValueNoticeSeenFor($uid: ID!) {
+    usersPermissionsUser(id: $uid) { data { id attributes { valueNoticeSeen } } }
+  }`,
   // A member's own spelling of their name per script (PLAN_UGC_TRANSLATION §18).
   // Separate from meProfile for the same reason as findableByAgentsFor: until
   // the fields are deployed this read fails alone, and /me/settings hides the

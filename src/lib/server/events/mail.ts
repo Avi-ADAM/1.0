@@ -7,12 +7,14 @@
  * `/e/<token>` page, never at the Zoom link itself.
  */
 
+import type { Locale } from '$lib/i18n/locales.js';
+import { CODES } from '$lib/i18n/locales.js';
 import { buildIcs, googleCalendarUrl } from '$lib/events/ics';
 import type { EventView, SessionView } from '$lib/events/model';
 import { sendMailSafe } from '$lib/server/mailer.js';
 
-type Lang = 'he' | 'en' | 'ar' | 'ru' | 'es' | 'fr' | 'zh';
-const LANGS: Lang[] = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+type Lang = Locale;
+const LANGS: Lang[] = [...CODES];
 const RTL = new Set<Lang>(['he', 'ar']);
 
 const COPY: Record<Lang, Record<string, string>> = {

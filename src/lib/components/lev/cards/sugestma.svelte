@@ -1,4 +1,5 @@
 <script>
+  import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t, isRtl } from '$lib/translations';
@@ -517,6 +518,9 @@
       </div>
     </div>
   </div>
+
+  <!-- A price here is a value in the rikma, not a payment: said once, until the member dismisses it. -->
+  <ValueNotice kind="resource" class="mx-3 mb-2" />
 
   <!-- Actions Footer מודרני -->
   <div

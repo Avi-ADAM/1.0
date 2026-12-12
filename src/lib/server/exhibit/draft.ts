@@ -11,6 +11,7 @@
  * Nothing is created on 1lev1 until they sign. An unclaimed draft is deleted
  * by the existing `assistant-cleanup` cron once `claimExpiresAt` passes.
  */
+import { CODES } from '$lib/i18n/locales.js';
 import { blueprintToState, parseBlueprint } from '$lib/assistant/blueprint.js';
 import { createSession, setShare, type StrapiLike } from '$lib/server/assistant/session.js';
 import { mintSignupToken } from '$lib/server/assistant/signupToken.js';
@@ -26,7 +27,7 @@ export const EXHIBIT_DRAFT_DAYS = 30;
  */
 export const PLAY_DRAFT_DAYS = 7;
 const DAY = 86_400_000;
-const LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+const LANGS: string[] = [...CODES];
 
 export type ExhibitDraft =
   | { ok: true; sessionId: string; shareKey: string; token: string; expiresAt: string }

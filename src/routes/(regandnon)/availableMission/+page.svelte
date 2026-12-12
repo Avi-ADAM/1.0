@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { page } from '$app/state';
   import DiscoveryMap from '$lib/components/location/DiscoveryMap.svelte';
@@ -251,6 +252,12 @@
       </li>
     {/each}
   </ul>
+
+  <!-- Every card shows a value; say once what that value is (sticks to the screen's bottom). -->
+  {#if filtered.length > 0}
+    <ValueNotice kind="mission" class="my-3" />
+  {/if}
+
 
   {#if !data.isLoggedIn}
     <aside class="join-banner">

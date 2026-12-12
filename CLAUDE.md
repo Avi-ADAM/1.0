@@ -29,6 +29,8 @@ SvelteKit + Svelte 5 app, npm, Node 22.
 | `npm run check:translatable` | Verifies the UGC translation manifest (`src/lib/translation/fields.js`) against the generated Strapi schema. |
 | `npm run check:ui-hebrew` | Fails on Hebrew typed straight into `.svelte` markup on the screens localised so far (see i18n section). |
 | `npm run check:dir` | Fails on direction-bound layout (`dir="rtl"`, `ml-`/`text-right`, `margin-left:`) anywhere in `src/` — layout is logical start/end, direction comes from `<html dir>` (see i18n section). |
+| `npm run check:locales` | Fails on a hand-written list of every locale (derive it from `src/lib/i18n/locales.js`), a translations folder/namespace/key out of step with `en`, or a locale missing from the rikma table below. |
+| `npm run check:titles -- [base]` | Fetches every static sitemap page in every locale from a running site and reports homepage-fallback, untranslated and duplicate `<title>`s. |
 | `npm run check:no-veto` | Fails on a new `what: false` vote or a new `reject*`/`decline*` action — a "no" is allowed only on the speaker's own commitment (see "Consent & decisions"). |
 
 Tests are colocated (`*.test.ts` / `*.integration.test.ts` / `*.pbt.test.ts`
@@ -124,6 +126,24 @@ ar, ru, es, fr, zh) and is read with `$t('namespace.key')`. A `{ he: …, en: �
 inside a component is a regression — the only correct multi-locale objects are
 the ones indexed by the *recipient's* language (server notification payloads,
 action configs, `src/lib/components/mail/*`), which `$t()` cannot express.
+
+**The locales themselves come from one registry, `src/lib/i18n/locales.js`**
+(`CODES`, the `Locale` type, `isLocale`, `LOCALE_INFO` with direction, BCP-47,
+Intl locale and what Strapi can store). Never write a locale list by hand —
+derive it; `npm run check:locales` fails otherwise. Adding a language:
+`docs/HOWTO_ADD_LOCALE.md`; SEO and order: `docs/inprogress/PLAN_MULTILINGUAL_SEO.md`.
+A language variant of a page is `?lang=xx`: hooks stamp internal links with it
+(`$lib/i18n/href.js`) and remember it in the `lang` cookie, and a member-written
+page's untranslated variant is `noindex` (`$lib/server/seo/ugcIndex.js` — call
+`markTranslated` in a new UGC loader that reads the cache).
+
+**On the server, `t` / `locale` are one instance shared by every concurrent
+request**, and `locale.set()` takes effect only when *some* load resolves. A
+page render is safe because the root layout `forceSet`s the request's locale on
+its first line (the render is synchronous). Server code that looks a string up
+after any `await` — an endpoint, a job — uses `translatorFor(lang)` from
+`$lib/translations`, never `t.get` / `get(t)`; otherwise it can answer in
+another caller's language.
 
 The loader table in `src/lib/translations/index.js` is **generated** from
 `routes.js`: every locale gets the same namespace list and the same route gate.
@@ -297,8 +317,8 @@ service-providing partner. Key locations:
 - **Server actions:** `src/lib/server/actions/configs/` (`createPlatformSale.ts`,
   `decideSiteShare.ts`, `createSiteShareTransfer.ts`, …).
 - **Lev (heart) UI:** `src/lib/components/lev/cards/SiteShare*.svelte`.
-- **Moach (project) sales UI:** `src/lib/components/prPr/hamatanot.svelte` +
-  `SiteShareSaleNote.svelte`.
+- **Moach (project) sales UI:** `src/lib/components/prPr/hamatanot.svelte` (renders the
+  site-share line itself through `parseSiteShareNote`).
 
 Site-share income is recorded as a `Sale` with **no linked product** and a
 structured `note` (`site-share · … · from_project=… · halukas=…`). Parse it with

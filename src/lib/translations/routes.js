@@ -9,7 +9,10 @@
  * (gated to `/deals`, but `lev/cards/dowegeot.svelte` uses it on `/lev`).
  */
 
-export const LOCALES = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'];
+import { CODES } from '../i18n/locales.js';
+
+/** Every rendered locale — derived from the registry, `$lib/i18n/locales.js`. */
+export const LOCALES = /** @type {string[]} */ ([...CODES]);
 
 /** Matches `/foo` and the locale-prefixed `/he/foo`, `/es/foo`, … */
 const at = (...paths) =>

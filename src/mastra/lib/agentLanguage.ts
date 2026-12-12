@@ -15,7 +15,8 @@
  * language, which is why they live here rather than in `translations/`.
  */
 
-export const AGENT_LANGS = ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh'] as const;
+import { CODES } from '../../lib/i18n/locales.js';
+export const AGENT_LANGS = CODES;
 
 const LANGUAGE_NAMES: Record<string, string> = {
     he: 'Hebrew (עברית)',

@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-12-07
+> Last updated: 2026-12-12
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -23,7 +23,7 @@ import type { StrapiEntity, StrapiCollection, StrapiMedia } from '$lib/types/str
 
 ---
 
-## 🏗️ Content Type Entities (148)
+## 🏗️ Content Type Entities (151)
 
 These are the main content types in the Strapi backend.
 
@@ -443,6 +443,22 @@ These are the main content types in the Strapi backend.
 | `track` | `Maybe<Enum_Demorequest_Track>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `userId` | `Maybe<Scalars['String']['output']>` |
+
+### DiscoveryPref
+| Field | Type |
+|-------|------|
+| `allowDrafts` | `Maybe<Scalars['Boolean']['output']>` |
+| `allowSendFor` | `Maybe<Enum_Discoverypref_Allowsendfor>` |
+| `channels` | `Maybe<Scalars['JSON']['output']>` |
+| `compensationAccept` | `Maybe<Scalars['JSON']['output']>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `externalSearch` | `Maybe<Scalars['Boolean']['output']>` |
+| `maxPerWeek` | `Maybe<Scalars['Int']['output']>` |
+| `mode` | `Maybe<Enum_Discoverypref_Mode>` |
+| `offering` | `Maybe<Scalars['String']['output']>` |
+| `seeking` | `Maybe<Scalars['String']['output']>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `user` | `Maybe<UsersPermissionsUserEntityResponse>` |
 
 ### EventRegistration
 | Field | Type |
@@ -1396,6 +1412,7 @@ These are the main content types in the Strapi backend.
 | `createDeffinition` | `Maybe<DeffinitionEntityResponse>` |
 | `createDeffinitionLocalization` | `Maybe<DeffinitionEntityResponse>` |
 | `createDemoRequest` | `Maybe<DemoRequestEntityResponse>` |
+| `createDiscoveryPref` | `Maybe<DiscoveryPrefEntityResponse>` |
 | `createEventRegistration` | `Maybe<EventRegistrationEntityResponse>` |
 | `createFiltertag` | `Maybe<FiltertagEntityResponse>` |
 | `createFiltertagLocalization` | `Maybe<FiltertagEntityResponse>` |
@@ -1450,8 +1467,10 @@ These are the main content types in the Strapi backend.
 | `createOpenMashaabimLocalization` | `Maybe<OpenMashaabimEntityResponse>` |
 | `createOpenMission` | `Maybe<OpenMissionEntityResponse>` |
 | `createOpenMissionLocalization` | `Maybe<OpenMissionEntityResponse>` |
+| `createOpportunity` | `Maybe<OpportunityEntityResponse>` |
 | `createOrder` | `Maybe<OrderEntityResponse>` |
 | `createOrderLine` | `Maybe<OrderLineEntityResponse>` |
+| `createOutreach` | `Maybe<OutreachEntityResponse>` |
 | `createPartof` | `Maybe<PartofEntityResponse>` |
 | `createPendm` | `Maybe<PendmEntityResponse>` |
 | `createPgisha` | `Maybe<PgishaEntityResponse>` |
@@ -1556,6 +1575,7 @@ These are the main content types in the Strapi backend.
 | `deleteDecision` | `Maybe<DecisionEntityResponse>` |
 | `deleteDeffinition` | `Maybe<DeffinitionEntityResponse>` |
 | `deleteDemoRequest` | `Maybe<DemoRequestEntityResponse>` |
+| `deleteDiscoveryPref` | `Maybe<DiscoveryPrefEntityResponse>` |
 | `deleteEventRegistration` | `Maybe<EventRegistrationEntityResponse>` |
 | `deleteFiltertag` | `Maybe<FiltertagEntityResponse>` |
 | `deleteFiniapruval` | `Maybe<FiniapruvalEntityResponse>` |
@@ -1600,8 +1620,10 @@ These are the main content types in the Strapi backend.
 | `deleteNoticePref` | `Maybe<NoticePrefEntityResponse>` |
 | `deleteOpenMashaabim` | `Maybe<OpenMashaabimEntityResponse>` |
 | `deleteOpenMission` | `Maybe<OpenMissionEntityResponse>` |
+| `deleteOpportunity` | `Maybe<OpportunityEntityResponse>` |
 | `deleteOrder` | `Maybe<OrderEntityResponse>` |
 | `deleteOrderLine` | `Maybe<OrderLineEntityResponse>` |
+| `deleteOutreach` | `Maybe<OutreachEntityResponse>` |
 | `deletePartof` | `Maybe<PartofEntityResponse>` |
 | `deletePendm` | `Maybe<PendmEntityResponse>` |
 | `deletePgisha` | `Maybe<PgishaEntityResponse>` |
@@ -1697,6 +1719,7 @@ These are the main content types in the Strapi backend.
 | `updateDecision` | `Maybe<DecisionEntityResponse>` |
 | `updateDeffinition` | `Maybe<DeffinitionEntityResponse>` |
 | `updateDemoRequest` | `Maybe<DemoRequestEntityResponse>` |
+| `updateDiscoveryPref` | `Maybe<DiscoveryPrefEntityResponse>` |
 | `updateEventRegistration` | `Maybe<EventRegistrationEntityResponse>` |
 | `updateFileInfo` | `UploadFileEntityResponse` |
 | `updateFiltertag` | `Maybe<FiltertagEntityResponse>` |
@@ -1742,8 +1765,10 @@ These are the main content types in the Strapi backend.
 | `updateNoticePref` | `Maybe<NoticePrefEntityResponse>` |
 | `updateOpenMashaabim` | `Maybe<OpenMashaabimEntityResponse>` |
 | `updateOpenMission` | `Maybe<OpenMissionEntityResponse>` |
+| `updateOpportunity` | `Maybe<OpportunityEntityResponse>` |
 | `updateOrder` | `Maybe<OrderEntityResponse>` |
 | `updateOrderLine` | `Maybe<OrderLineEntityResponse>` |
+| `updateOutreach` | `Maybe<OutreachEntityResponse>` |
 | `updatePartof` | `Maybe<PartofEntityResponse>` |
 | `updatePendm` | `Maybe<PendmEntityResponse>` |
 | `updatePgisha` | `Maybe<PgishaEntityResponse>` |
@@ -2077,6 +2102,47 @@ These are the main content types in the Strapi backend.
 | `vallues` | `Maybe<VallueRelationResponseCollection>` |
 | `work_ways` | `Maybe<WorkWayRelationResponseCollection>` |
 
+### Opportunity
+| Field | Type |
+|-------|------|
+| `agentName` | `Maybe<Scalars['String']['output']>` |
+| `budgetMax` | `Maybe<Scalars['Float']['output']>` |
+| `budgetMin` | `Maybe<Scalars['Float']['output']>` |
+| `canonicalUrl` | `Maybe<Scalars['String']['output']>` |
+| `compensation` | `Maybe<Enum_Opportunity_Compensation>` |
+| `contactPolicy` | `Maybe<Enum_Opportunity_Contactpolicy>` |
+| `contentHash` | `Maybe<Scalars['String']['output']>` |
+| `contentKey` | `Maybe<Scalars['String']['output']>` |
+| `convertedTo` | `Maybe<Scalars['JSON']['output']>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `currency` | `Maybe<Scalars['String']['output']>` |
+| `expiresAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `feedback` | `Maybe<Enum_Opportunity_Feedback>` |
+| `feedbackAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `fitAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `fitReasons` | `Maybe<Scalars['JSON']['output']>` |
+| `fitScore` | `Maybe<Scalars['Int']['output']>` |
+| `importedBy` | `Maybe<UsersPermissionsUserEntityResponse>` |
+| `kind` | `Maybe<Enum_Opportunity_Kind>` |
+| `locationText` | `Maybe<Scalars['String']['output']>` |
+| `project` | `Maybe<ProjectEntityResponse>` |
+| `reasonLang` | `Maybe<Scalars['String']['output']>` |
+| `reasonText` | `Maybe<Scalars['String']['output']>` |
+| `remote` | `Maybe<Scalars['Boolean']['output']>` |
+| `seenAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `skillWords` | `Maybe<Scalars['JSON']['output']>` |
+| `source` | `Maybe<Enum_Opportunity_Source>` |
+| `sourceName` | `Maybe<Scalars['String']['output']>` |
+| `sourceRef` | `Maybe<Scalars['String']['output']>` |
+| `sourceUrl` | `Maybe<Scalars['String']['output']>` |
+| `status` | `Maybe<Enum_Opportunity_Status>` |
+| `summary` | `Maybe<Scalars['String']['output']>` |
+| `title` | `Scalars['String']['output']` |
+| `trust` | `Maybe<Enum_Opportunity_Trust>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `urlKey` | `Maybe<Scalars['String']['output']>` |
+| `visibility` | `Maybe<Enum_Opportunity_Visibility>` |
+
 ### Order
 | Field | Type |
 |-------|------|
@@ -2140,6 +2206,24 @@ These are the main content types in the Strapi backend.
 | `unitPrice` | `Maybe<Scalars['Float']['output']>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `variant` | `Maybe<ProductVariantEntityResponse>` |
+
+### Outreach
+| Field | Type |
+|-------|------|
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `from` | `Maybe<UsersPermissionsUserEntityResponse>` |
+| `inviteResult` | `Maybe<Scalars['String']['output']>` |
+| `kind` | `Enum_Outreach_Kind` |
+| `note` | `Maybe<Scalars['String']['output']>` |
+| `noteByAi` | `Maybe<Scalars['Boolean']['output']>` |
+| `openMashaabimIds` | `Maybe<Scalars['JSON']['output']>` |
+| `openMissionIds` | `Maybe<Scalars['JSON']['output']>` |
+| `project` | `Maybe<ProjectEntityResponse>` |
+| `respondedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `sentAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `status` | `Maybe<Enum_Outreach_Status>` |
+| `to` | `Maybe<UsersPermissionsUserEntityResponse>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 
 ### Pagination
 | Field | Type |
@@ -2240,6 +2324,7 @@ These are the main content types in the Strapi backend.
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `desc` | `Maybe<Scalars['String']['output']>` |
 | `forum` | `Maybe<ForumEntityResponse>` |
+| `guests` | `Maybe<Scalars['JSON']['output']>` |
 | `isLive` | `Maybe<Scalars['Boolean']['output']>` |
 | `locale` | `Maybe<Scalars['String']['output']>` |
 | `localizations` | `Maybe<PgishaRelationResponseCollection>` |
@@ -2484,6 +2569,8 @@ These are the main content types in the Strapi backend.
 | `newmeOpenAllapruve` | `Maybe<Scalars['Boolean']['output']>` |
 | `open_mashaabims` | `Maybe<OpenMashaabimRelationResponseCollection>` |
 | `open_missions` | `Maybe<OpenMissionRelationResponseCollection>` |
+| `opportunities` | `Maybe<OpportunityRelationResponseCollection>` |
+| `outreaches` | `Maybe<OutreachRelationResponseCollection>` |
 | `pendms` | `Maybe<PendmRelationResponseCollection>` |
 | `pics` | `Maybe<UploadFileRelationResponseCollection>` |
 | `pledges` | `Maybe<PledgeRelationResponseCollection>` |
@@ -2695,6 +2782,8 @@ These are the main content types in the Strapi backend.
 | `deffinitions` | `Maybe<DeffinitionEntityResponseCollection>` |
 | `demoRequest` | `Maybe<DemoRequestEntityResponse>` |
 | `demoRequests` | `Maybe<DemoRequestEntityResponseCollection>` |
+| `discoveryPref` | `Maybe<DiscoveryPrefEntityResponse>` |
+| `discoveryPrefs` | `Maybe<DiscoveryPrefEntityResponseCollection>` |
 | `eventRegistration` | `Maybe<EventRegistrationEntityResponse>` |
 | `eventRegistrations` | `Maybe<EventRegistrationEntityResponseCollection>` |
 | `filtertag` | `Maybe<FiltertagEntityResponse>` |
@@ -2786,10 +2875,14 @@ These are the main content types in the Strapi backend.
 | `openMashaabims` | `Maybe<OpenMashaabimEntityResponseCollection>` |
 | `openMission` | `Maybe<OpenMissionEntityResponse>` |
 | `openMissions` | `Maybe<OpenMissionEntityResponseCollection>` |
+| `opportunities` | `Maybe<OpportunityEntityResponseCollection>` |
+| `opportunity` | `Maybe<OpportunityEntityResponse>` |
 | `order` | `Maybe<OrderEntityResponse>` |
 | `orderLine` | `Maybe<OrderLineEntityResponse>` |
 | `orderLines` | `Maybe<OrderLineEntityResponseCollection>` |
 | `orders` | `Maybe<OrderEntityResponseCollection>` |
+| `outreach` | `Maybe<OutreachEntityResponse>` |
+| `outreaches` | `Maybe<OutreachEntityResponseCollection>` |
 | `partof` | `Maybe<PartofEntityResponse>` |
 | `partofs` | `Maybe<PartofEntityResponseCollection>` |
 | `pendm` | `Maybe<PendmEntityResponse>` |
@@ -4009,6 +4102,7 @@ These are the main content types in the Strapi backend.
 | `declinedm` | `Maybe<OpenMashaabimRelationResponseCollection>` |
 | `device_token` | `Maybe<Scalars['String']['output']>` |
 | `discordlink` | `Maybe<Scalars['String']['output']>` |
+| `discovery_pref` | `Maybe<DiscoveryPrefEntityResponse>` |
 | `email` | `Scalars['String']['output']` |
 | `fblink` | `Maybe<Scalars['String']['output']>` |
 | `filtertags` | `Maybe<FiltertagRelationResponseCollection>` |
@@ -4063,7 +4157,10 @@ These are the main content types in the Strapi backend.
 | `onboarding_status` | `Maybe<Enum_Userspermissionsuser_Onboarding_Status>` |
 | `onboarding_track` | `Maybe<Enum_Userspermissionsuser_Onboarding_Track>` |
 | `open_missions` | `Maybe<OpenMissionRelationResponseCollection>` |
+| `opportunities` | `Maybe<OpportunityRelationResponseCollection>` |
 | `orders_held` | `Maybe<OrderRelationResponseCollection>` |
+| `outreach_received` | `Maybe<OutreachRelationResponseCollection>` |
+| `outreach_sent` | `Maybe<OutreachRelationResponseCollection>` |
 | `owned_matanots` | `Maybe<MatanotRelationResponseCollection>` |
 | `pendms` | `Maybe<PendmRelationResponseCollection>` |
 | `pendmsforme` | `Maybe<PendmRelationResponseCollection>` |
@@ -4117,6 +4214,7 @@ These are the main content types in the Strapi backend.
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `username` | `Scalars['String']['output']` |
 | `vallues` | `Maybe<VallueRelationResponseCollection>` |
+| `valueNoticeSeen` | `Maybe<Scalars['Boolean']['output']>` |
 | `videoval` | `Maybe<Scalars['Boolean']['output']>` |
 | `votes` | `Maybe<VoteRelationResponseCollection>` |
 | `wants` | `Maybe<WantRelationResponseCollection>` |
@@ -5617,7 +5715,7 @@ These are Strapi components (reusable field groups).
 
 ---
 
-## 📝 Input Types (146)
+## 📝 Input Types (149)
 
 Used for creating/updating content.
 
@@ -6065,6 +6163,20 @@ Used for creating/updating content.
 | `timeMode` | `InputMaybe<Enum_Demorequest_Timemode>` |
 | `track` | `InputMaybe<Enum_Demorequest_Track>` |
 | `userId` | `InputMaybe<Scalars['String']['input']>` |
+
+### DiscoveryPrefInput
+| Field | Type |
+|-------|------|
+| `allowDrafts` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `allowSendFor` | `InputMaybe<Enum_Discoverypref_Allowsendfor>` |
+| `channels` | `InputMaybe<Scalars['JSON']['input']>` |
+| `compensationAccept` | `InputMaybe<Scalars['JSON']['input']>` |
+| `externalSearch` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `maxPerWeek` | `InputMaybe<Scalars['Int']['input']>` |
+| `mode` | `InputMaybe<Enum_Discoverypref_Mode>` |
+| `offering` | `InputMaybe<Scalars['String']['input']>` |
+| `seeking` | `InputMaybe<Scalars['String']['input']>` |
+| `user` | `InputMaybe<Scalars['ID']['input']>` |
 
 ### EventRegistrationInput
 | Field | Type |
@@ -7272,6 +7384,45 @@ Used for creating/updating content.
 | `vallues` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `work_ways` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 
+### OpportunityInput
+| Field | Type |
+|-------|------|
+| `agentName` | `InputMaybe<Scalars['String']['input']>` |
+| `budgetMax` | `InputMaybe<Scalars['Float']['input']>` |
+| `budgetMin` | `InputMaybe<Scalars['Float']['input']>` |
+| `canonicalUrl` | `InputMaybe<Scalars['String']['input']>` |
+| `compensation` | `InputMaybe<Enum_Opportunity_Compensation>` |
+| `contactPolicy` | `InputMaybe<Enum_Opportunity_Contactpolicy>` |
+| `contentHash` | `InputMaybe<Scalars['String']['input']>` |
+| `contentKey` | `InputMaybe<Scalars['String']['input']>` |
+| `convertedTo` | `InputMaybe<Scalars['JSON']['input']>` |
+| `currency` | `InputMaybe<Scalars['String']['input']>` |
+| `expiresAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `feedback` | `InputMaybe<Enum_Opportunity_Feedback>` |
+| `feedbackAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `fitAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `fitReasons` | `InputMaybe<Scalars['JSON']['input']>` |
+| `fitScore` | `InputMaybe<Scalars['Int']['input']>` |
+| `importedBy` | `InputMaybe<Scalars['ID']['input']>` |
+| `kind` | `InputMaybe<Enum_Opportunity_Kind>` |
+| `locationText` | `InputMaybe<Scalars['String']['input']>` |
+| `project` | `InputMaybe<Scalars['ID']['input']>` |
+| `reasonLang` | `InputMaybe<Scalars['String']['input']>` |
+| `reasonText` | `InputMaybe<Scalars['String']['input']>` |
+| `remote` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `seenAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `skillWords` | `InputMaybe<Scalars['JSON']['input']>` |
+| `source` | `InputMaybe<Enum_Opportunity_Source>` |
+| `sourceName` | `InputMaybe<Scalars['String']['input']>` |
+| `sourceRef` | `InputMaybe<Scalars['String']['input']>` |
+| `sourceUrl` | `InputMaybe<Scalars['String']['input']>` |
+| `status` | `InputMaybe<Enum_Opportunity_Status>` |
+| `summary` | `InputMaybe<Scalars['String']['input']>` |
+| `title` | `InputMaybe<Scalars['String']['input']>` |
+| `trust` | `InputMaybe<Enum_Opportunity_Trust>` |
+| `urlKey` | `InputMaybe<Scalars['String']['input']>` |
+| `visibility` | `InputMaybe<Enum_Opportunity_Visibility>` |
+
 ### OrderInput
 | Field | Type |
 |-------|------|
@@ -7331,6 +7482,22 @@ Used for creating/updating content.
 | `skuSnapshot` | `InputMaybe<Scalars['String']['input']>` |
 | `unitPrice` | `InputMaybe<Scalars['Float']['input']>` |
 | `variant` | `InputMaybe<Scalars['ID']['input']>` |
+
+### OutreachInput
+| Field | Type |
+|-------|------|
+| `from` | `InputMaybe<Scalars['ID']['input']>` |
+| `inviteResult` | `InputMaybe<Scalars['String']['input']>` |
+| `kind` | `InputMaybe<Enum_Outreach_Kind>` |
+| `note` | `InputMaybe<Scalars['String']['input']>` |
+| `noteByAi` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `openMashaabimIds` | `InputMaybe<Scalars['JSON']['input']>` |
+| `openMissionIds` | `InputMaybe<Scalars['JSON']['input']>` |
+| `project` | `InputMaybe<Scalars['ID']['input']>` |
+| `respondedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `sentAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `status` | `InputMaybe<Enum_Outreach_Status>` |
+| `to` | `InputMaybe<Scalars['ID']['input']>` |
 
 ### PartofInput
 | Field | Type |
@@ -7410,6 +7577,7 @@ Used for creating/updating content.
 | `available` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `desc` | `InputMaybe<Scalars['String']['input']>` |
 | `forum` | `InputMaybe<Scalars['ID']['input']>` |
+| `guests` | `InputMaybe<Scalars['JSON']['input']>` |
 | `isLive` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `meeting` | `InputMaybe<Array<InputMaybe<ComponentNewMeetingInput>>>` |
 | `meetingStartedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
@@ -7630,6 +7798,8 @@ Used for creating/updating content.
 | `newmeOpenAllapruve` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `open_mashaabims` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `open_missions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `opportunities` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `outreaches` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `pendms` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `pics` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `pledges` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
@@ -8751,6 +8921,7 @@ Used for creating/updating content.
 | `declinedm` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `device_token` | `InputMaybe<Scalars['String']['input']>` |
 | `discordlink` | `InputMaybe<Scalars['String']['input']>` |
+| `discovery_pref` | `InputMaybe<Scalars['ID']['input']>` |
 | `email` | `InputMaybe<Scalars['String']['input']>` |
 | `fblink` | `InputMaybe<Scalars['String']['input']>` |
 | `filtertags` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
@@ -8805,7 +8976,10 @@ Used for creating/updating content.
 | `onboarding_status` | `InputMaybe<Enum_Userspermissionsuser_Onboarding_Status>` |
 | `onboarding_track` | `InputMaybe<Enum_Userspermissionsuser_Onboarding_Track>` |
 | `open_missions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `opportunities` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `orders_held` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `outreach_received` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `outreach_sent` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `owned_matanots` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `password` | `InputMaybe<Scalars['String']['input']>` |
 | `pendms` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
@@ -8860,6 +9034,7 @@ Used for creating/updating content.
 | `twiterlink` | `InputMaybe<Scalars['String']['input']>` |
 | `username` | `InputMaybe<Scalars['String']['input']>` |
 | `vallues` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `valueNoticeSeen` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `videoval` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `votes` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `wants` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
@@ -8962,12 +9137,12 @@ Used for creating/updating content.
 
 ---
 
-## 🔍 Filter Input Types (135)
+## 🔍 Filter Input Types (138)
 
 Used for querying/filtering content. Each content type has a corresponding filter input.
 
 <details>
-<summary>Click to expand all 135 filter types</summary>
+<summary>Click to expand all 138 filter types</summary>
 
 #### ActFiltersInput
 Fields: `and`, `createdAt`, `dateF`, `dateS`, `des`, `externalId`, `forums`, `fulfillment_step`, `handoffs`, `hashivut`, `id`, `isAssigned`, `link`, `locale`, `localizations`, `mesimabetahaliches`, `my`, `myIshur`, `naasa`, `negopendmissions`, `not`, `open_mission`, `or`, `order`, `order_line`, `partofs`, `pendm`, `project`, `publishedAt`, `shem`, `source`, `status`, `tafkidims`, `taskdis`, `timegrama`, `timers`, `updatedAt`, `userAndIshur`, `vali`, `valiIshur`
@@ -9028,6 +9203,9 @@ Fields: `and`, `countries`, `createdAt`, `deffinitionName`, `free_people`, `id`,
 
 #### DemoRequestFiltersInput
 Fields: `and`, `callActId`, `coordActId`, `createdAt`, `email`, `goal`, `id`, `lang`, `meetingId`, `meetingLink`, `name`, `not`, `notes`, `or`, `page`, `phone`, `preferredTime`, `publishedAt`, `scheduledAt`, `source`, `status`, `timeMode`, `track`, `updatedAt`, `userId`
+
+#### DiscoveryPrefFiltersInput
+Fields: `allowDrafts`, `allowSendFor`, `and`, `channels`, `compensationAccept`, `createdAt`, `externalSearch`, `id`, `maxPerWeek`, `mode`, `not`, `offering`, `or`, `seeking`, `updatedAt`, `user`
 
 #### EventRegistrationFiltersInput
 Fields: `and`, `answers`, `consentAt`, `consentText`, `createdAt`, `email`, `event`, `id`, `joinedAt`, `lang`, `lead`, `name`, `not`, `or`, `phone`, `project`, `ref`, `sent`, `sessionKey`, `sourceUrl`, `status`, `token`, `updatedAt`, `user`, `utm`
@@ -9164,11 +9342,17 @@ Fields: `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `askms`,
 #### OpenMissionFiltersInput
 Fields: `acts`, `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `asks`, `backfill`, `createdAt`, `dates`, `declined`, `descrip`, `dormancyDays`, `entryCurrency`, `entryRate`, `extractedKey`, `hatzaas`, `hearotMeyuchadot`, `howMeny`, `id`, `isMust`, `isRishon`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `lifecycle`, `locale`, `localizations`, `location`, `maagad`, `match_suggestions`, `mesimabetahaliches`, `mission`, `name`, `negopendmissions`, `noofhours`, `not`, `or`, `partofs`, `pendm`, `perhour`, `pledges`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `ratson`, `ratson_proposals`, `rishon`, `rishonves`, `skills`, `source`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `stipend_pledges`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `usersNotRelevant`, `vallues`, `work_ways`
 
+#### OpportunityFiltersInput
+Fields: `agentName`, `and`, `budgetMax`, `budgetMin`, `canonicalUrl`, `compensation`, `contactPolicy`, `contentHash`, `contentKey`, `convertedTo`, `createdAt`, `currency`, `expiresAt`, `feedback`, `feedbackAt`, `fitAt`, `fitReasons`, `fitScore`, `id`, `importedBy`, `kind`, `locationText`, `not`, `or`, `project`, `reasonLang`, `reasonText`, `remote`, `seenAt`, `skillWords`, `source`, `sourceName`, `sourceRef`, `sourceUrl`, `status`, `summary`, `title`, `trust`, `updatedAt`, `urlKey`, `visibility`
+
 #### OrderFiltersInput
 Fields: `acts`, `and`, `archived`, `buyerEmail`, `buyerName`, `buyerPhone`, `buyer_user`, `createdAt`, `currencyCode`, `customerRef`, `deliveryAddress`, `deliveryPreference`, `displayNumber`, `expiresAt`, `externalId`, `fulfilledAt`, `fulfillmentPending`, `holder`, `id`, `leads`, `lines`, `locale`, `not`, `note`, `or`, `oversold`, `paidAt`, `paymentMethod`, `paymentRef`, `project`, `publicTokenHash`, `ref`, `requestedDate`, `sales`, `sheirutpends`, `shippedAt`, `shipping`, `source`, `status`, `stockMoves`, `total`, `updatedAt`
 
 #### OrderLineFiltersInput
 Fields: `and`, `createdAt`, `currencyCode`, `discount`, `id`, `imageUrlSnapshot`, `lineTotal`, `listPrice`, `matanot`, `nameSnapshot`, `not`, `note`, `optionLabelSnapshot`, `or`, `order`, `position`, `promotion`, `quantity`, `skuSnapshot`, `unitPrice`, `updatedAt`, `variant`
+
+#### OutreachFiltersInput
+Fields: `and`, `createdAt`, `from`, `id`, `inviteResult`, `kind`, `not`, `note`, `noteByAi`, `openMashaabimIds`, `openMissionIds`, `or`, `project`, `respondedAt`, `sentAt`, `status`, `to`, `updatedAt`
 
 #### PartofFiltersInput
 Fields: `acts`, `and`, `askms`, `asks`, `createdAt`, `default`, `finiapruvals`, `forums`, `id`, `maaps`, `mashabetahaliches`, `matanot`, `matanot_recipe_missions`, `matanots`, `mesimabetahaliches`, `not`, `open_mashaabims`, `open_missions`, `or`, `pendms`, `pmashes`, `ratson`, `sheirut_fulfillments`, `updatedAt`
@@ -9177,7 +9361,7 @@ Fields: `acts`, `and`, `askms`, `asks`, `createdAt`, `default`, `finiapruvals`, 
 Fields: `acts`, `and`, `archived`, `createdAt`, `dates`, `descrip`, `diun`, `dormancyDays`, `entryCurrency`, `entryRate`, `forums`, `hearotMeyuchadot`, `howMeny`, `id`, `isLast`, `isMust`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `location`, `matanot_recipe_missions`, `mission`, `name`, `nego`, `negopendmissions`, `noofhours`, `not`, `open_mission`, `or`, `partofs`, `pendingInvites`, `perhour`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `rishon`, `rishonves`, `skills`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `vallues`, `work_ways`
 
 #### PgishaFiltersInput
-Fields: `and`, `archived`, `available`, `createdAt`, `desc`, `forum`, `id`, `isLive`, `locale`, `localizations`, `meeting`, `meetingStartedAt`, `name`, `not`, `or`, `pendingStart`, `pgishauserpends`, `pgishausers`, `publishedAt`, `set`, `startRequestedAt`, `startRequestedBy`, `startedBy`, `updatedAt`, `videoLink`
+Fields: `and`, `archived`, `available`, `createdAt`, `desc`, `forum`, `guests`, `id`, `isLive`, `locale`, `localizations`, `meeting`, `meetingStartedAt`, `name`, `not`, `or`, `pendingStart`, `pgishauserpends`, `pgishausers`, `publishedAt`, `set`, `startRequestedAt`, `startRequestedBy`, `startedBy`, `updatedAt`, `videoLink`
 
 #### PgishauserFiltersInput
 Fields: `and`, `available`, `availableUntil`, `createdAt`, `id`, `not`, `or`, `pgishas`, `publishedAt`, `readyForStart`, `uid`, `updatedAt`, `users_permissions_user`
@@ -9204,7 +9388,7 @@ Fields: `active`, `and`, `archived`, `createdAt`, `id`, `key`, `locale`, `locali
 Fields: `active`, `and`, `axisKey`, `barcode`, `compareAtPrice`, `createdAt`, `externalKey`, `id`, `matanot`, `matanot_recipe_resources`, `name`, `not`, `optionValues`, `or`, `position`, `price`, `project`, `quant`, `sales`, `sku`, `unlimited`, `updatedAt`, `weightGrams`
 
 #### ProjectFiltersInput
-Fields: `acts`, `addHoursManualy`, `and`, `api_keys`, `askms`, `askms_as`, `asks`, `askwants`, `assistant_sessions`, `city`, `codeLicense`, `codeLicenseOpenYears`, `codeLicenseSince`, `countries`, `createdAt`, `currencyCode`, `deals`, `decisions`, `deffinitions`, `descripFor`, `discordlink`, `dormancyDays`, `drivelink`, `fblink`, `finiapruvals`, `finnishedM72HForDecline`, `finnishedMAllApruve`, `finnished_missions`, `formerSlugs`, `forums`, `githublink`, `haamadapruvs`, `haamadas`, `halukas`, `halukas_recive`, `id`, `isMachzikim`, `isMachzikimPublik`, `isOt`, `isPlatform`, `joinPolicy`, `leadSettings`, `leads`, `linkToWebsite`, `locale`, `localizations`, `location`, `look`, `maaps`, `machshirs`, `mashaabims`, `mashabetahaliches`, `mashabetahaliches_owned`, `matanotofs`, `mesimabetahaliches`, `missions`, `newMeMissionOuto72ho`, `newOpenMissionAllApruve`, `newOpenMotoAfter72hoursWithnono`, `newmeOpenAllapruve`, `not`, `open_mashaabims`, `open_missions`, `or`, `pendms`, `pledges`, `pmashes`, `pmashes_as`, `projectName`, `project_plan_boards`, `project_repos`, `promoPolicy`, `promotions`, `publicDescription`, `publishedAt`, `ratson_proposals`, `ratsons_offered`, `resource_bookings`, `restime`, `rikma_events`, `rikmashes`, `rikmashes_owned`, `sales`, `sales_source`, `sheirutpends`, `sheiruts`, `sheiruts_sourced`, `shiftCloseOffsetHours`, `shiftCycleDays`, `shiftDraftWindowHours`, `shift_plans`, `shipping`, `site_share_contributions`, `slug`, `space_docs`, `spirit`, `splitRule`, `sps`, `stakes_held`, `stakes_hosted`, `stipendDefaultCostShare`, `stipendDefaultRate`, `stipendPolicy`, `stipend_payments`, `stipend_pledges`, `stipend_programs`, `supportPage`, `tafkidims`, `timeToP`, `timerOnlyTOrAlsoManuallyF`, `timers`, `tosplits`, `totalinyearone`, `totalinyearsec`, `totalmaxyearone`, `totalmaxyearsec`, `totalminyearone`, `totalminyearsec`, `twiterlink`, `updatedAt`, `user_1s`, `usersOfP`, `vallues`, `watsapplink`, `welcom_tops`, `work_ways`, `zohars`
+Fields: `acts`, `addHoursManualy`, `and`, `api_keys`, `askms`, `askms_as`, `asks`, `askwants`, `assistant_sessions`, `city`, `codeLicense`, `codeLicenseOpenYears`, `codeLicenseSince`, `countries`, `createdAt`, `currencyCode`, `deals`, `decisions`, `deffinitions`, `descripFor`, `discordlink`, `dormancyDays`, `drivelink`, `fblink`, `finiapruvals`, `finnishedM72HForDecline`, `finnishedMAllApruve`, `finnished_missions`, `formerSlugs`, `forums`, `githublink`, `haamadapruvs`, `haamadas`, `halukas`, `halukas_recive`, `id`, `isMachzikim`, `isMachzikimPublik`, `isOt`, `isPlatform`, `joinPolicy`, `leadSettings`, `leads`, `linkToWebsite`, `locale`, `localizations`, `location`, `look`, `maaps`, `machshirs`, `mashaabims`, `mashabetahaliches`, `mashabetahaliches_owned`, `matanotofs`, `mesimabetahaliches`, `missions`, `newMeMissionOuto72ho`, `newOpenMissionAllApruve`, `newOpenMotoAfter72hoursWithnono`, `newmeOpenAllapruve`, `not`, `open_mashaabims`, `open_missions`, `opportunities`, `or`, `outreaches`, `pendms`, `pledges`, `pmashes`, `pmashes_as`, `projectName`, `project_plan_boards`, `project_repos`, `promoPolicy`, `promotions`, `publicDescription`, `publishedAt`, `ratson_proposals`, `ratsons_offered`, `resource_bookings`, `restime`, `rikma_events`, `rikmashes`, `rikmashes_owned`, `sales`, `sales_source`, `sheirutpends`, `sheiruts`, `sheiruts_sourced`, `shiftCloseOffsetHours`, `shiftCycleDays`, `shiftDraftWindowHours`, `shift_plans`, `shipping`, `site_share_contributions`, `slug`, `space_docs`, `spirit`, `splitRule`, `sps`, `stakes_held`, `stakes_hosted`, `stipendDefaultCostShare`, `stipendDefaultRate`, `stipendPolicy`, `stipend_payments`, `stipend_pledges`, `stipend_programs`, `supportPage`, `tafkidims`, `timeToP`, `timerOnlyTOrAlsoManuallyF`, `timers`, `tosplits`, `totalinyearone`, `totalinyearsec`, `totalmaxyearone`, `totalmaxyearsec`, `totalminyearone`, `totalminyearsec`, `twiterlink`, `updatedAt`, `user_1s`, `usersOfP`, `vallues`, `watsapplink`, `welcom_tops`, `work_ways`, `zohars`
 
 #### ProjectPlanBoardFiltersInput
 Fields: `ai_meta`, `and`, `createdAt`, `creator`, `descrip`, `expandedAt`, `forums`, `id`, `items`, `not`, `or`, `order`, `origin`, `project`, `publishedAt`, `rationale`, `revisionNote`, `sourceText`, `status`, `title`, `updatedAt`
@@ -9351,7 +9535,7 @@ Fields: `action`, `and`, `createdAt`, `id`, `not`, `or`, `role`, `updatedAt`
 Fields: `and`, `createdAt`, `description`, `id`, `name`, `not`, `or`, `permissions`, `type`, `updatedAt`, `users`
 
 #### UsersPermissionsUserFiltersInput
-Fields: `acts`, `actsVali`, `and`, `api_keys`, `arr1`, `arrdate`, `askeds`, `askms`, `asks`, `askwants`, `assistant_sessions`, `autoTranslate`, `auto_created_via`, `availability_pref`, `bio`, `blocked`, `chezin`, `city`, `confirmationToken`, `confirmed`, `createdAt`, `cuntries`, `currency`, `cv_extracted_at`, `cv_extraction`, `deals`, `declined`, `declinedByP`, `declinedm`, `device_token`, `discordlink`, `email`, `fblink`, `filtertags`, `findableByAgents`, `finiapruvals`, `finnished_missions`, `forum_last_seens`, `frd`, `free_person`, `githubId`, `githubLinkedAt`, `githubLogin`, `githublink`, `haamadas`, `halukasend`, `halukasres`, `haskama`, `haskamac`, `haskamaz`, `hatzaas`, `hervachti`, `hidePresence`, `iGotMOneyForSheirut`, `id`, `isSigned`, `lang`, `lat`, `levManualAlready`, `lng`, `location`, `machshirs`, `mashaabims`, `mashabetahaliches`, `matanot_recipe_missions`, `matanot_recipe_resources`, `match_suggestions`, `mesimabetahaliches`, `messages`, `mission_offers`, `missions_i_can_do`, `moachManualAlready`, `nameArabic`, `nameCyrillic`, `nameHebrew`, `nameLatin`, `nego_mashes`, `negopendmissions`, `negotiations`, `negotiationsIparticipante`, `noMail`, `noMoachGuide`, `noOfHoursProject1`, `not`, `onboarding_status`, `onboarding_track`, `open_missions`, `or`, `orders_held`, `owned_matanots`, `password`, `pendms`, `pendmsforme`, `personal_project`, `pgishas`, `pgishasPendStrat`, `pgishauserpends`, `pgishausers`, `pledges`, `pmashes`, `positionsAuthor`, `preferCards`, `pricing_pref`, `profilManualAlready`, `project_plan_boards`, `projects_1s`, `provider`, `radius`, `ratson_proposals`, `ratson_shares`, `ratsons`, `ratsons_offered`, `resetPasswordToken`, `resource_bookings`, `rikmashes`, `rishonvesopen`, `role`, `sales`, `sales_as_customer`, `sales_reported`, `sheirutnegos`, `sheirutpends`, `sheiruts`, `sheiruts_iCanGetMonay`, `shekelsPerHoureProject1`, `site_share_contributions`, `skills`, `socketId`, `sphmin`, `sps`, `stipend_payments_funded`, `stipend_payments_received`, `stipend_pledges_funded`, `stipend_pledges_received`, `stipend_programs_funded`, `tafkidims`, `telegramId`, `timeForVid`, `timers`, `twiterlink`, `updatedAt`, `username`, `vallues`, `videoval`, `votes`, `wants`, `welcom_tops`, `work_ways`, `zohars`
+Fields: `acts`, `actsVali`, `and`, `api_keys`, `arr1`, `arrdate`, `askeds`, `askms`, `asks`, `askwants`, `assistant_sessions`, `autoTranslate`, `auto_created_via`, `availability_pref`, `bio`, `blocked`, `chezin`, `city`, `confirmationToken`, `confirmed`, `createdAt`, `cuntries`, `currency`, `cv_extracted_at`, `cv_extraction`, `deals`, `declined`, `declinedByP`, `declinedm`, `device_token`, `discordlink`, `discovery_pref`, `email`, `fblink`, `filtertags`, `findableByAgents`, `finiapruvals`, `finnished_missions`, `forum_last_seens`, `frd`, `free_person`, `githubId`, `githubLinkedAt`, `githubLogin`, `githublink`, `haamadas`, `halukasend`, `halukasres`, `haskama`, `haskamac`, `haskamaz`, `hatzaas`, `hervachti`, `hidePresence`, `iGotMOneyForSheirut`, `id`, `isSigned`, `lang`, `lat`, `levManualAlready`, `lng`, `location`, `machshirs`, `mashaabims`, `mashabetahaliches`, `matanot_recipe_missions`, `matanot_recipe_resources`, `match_suggestions`, `mesimabetahaliches`, `messages`, `mission_offers`, `missions_i_can_do`, `moachManualAlready`, `nameArabic`, `nameCyrillic`, `nameHebrew`, `nameLatin`, `nego_mashes`, `negopendmissions`, `negotiations`, `negotiationsIparticipante`, `noMail`, `noMoachGuide`, `noOfHoursProject1`, `not`, `onboarding_status`, `onboarding_track`, `open_missions`, `opportunities`, `or`, `orders_held`, `outreach_received`, `outreach_sent`, `owned_matanots`, `password`, `pendms`, `pendmsforme`, `personal_project`, `pgishas`, `pgishasPendStrat`, `pgishauserpends`, `pgishausers`, `pledges`, `pmashes`, `positionsAuthor`, `preferCards`, `pricing_pref`, `profilManualAlready`, `project_plan_boards`, `projects_1s`, `provider`, `radius`, `ratson_proposals`, `ratson_shares`, `ratsons`, `ratsons_offered`, `resetPasswordToken`, `resource_bookings`, `rikmashes`, `rishonvesopen`, `role`, `sales`, `sales_as_customer`, `sales_reported`, `sheirutnegos`, `sheirutpends`, `sheiruts`, `sheiruts_iCanGetMonay`, `shekelsPerHoureProject1`, `site_share_contributions`, `skills`, `socketId`, `sphmin`, `sps`, `stipend_payments_funded`, `stipend_payments_received`, `stipend_pledges_funded`, `stipend_pledges_received`, `stipend_programs_funded`, `tafkidims`, `telegramId`, `timeForVid`, `timers`, `twiterlink`, `updatedAt`, `username`, `vallues`, `valueNoticeSeen`, `videoval`, `votes`, `wants`, `welcom_tops`, `work_ways`, `zohars`
 
 #### VallueFiltersInput
 Fields: `and`, `createdAt`, `decisions`, `decisionsles`, `descrip`, `id`, `locale`, `localizations`, `not`, `open_missions`, `or`, `pendms`, `projects`, `publishedAt`, `ratsons`, `updatedAt`, `users`, `valueName`
@@ -9378,12 +9562,12 @@ Fields: `allSubmited`, `and`, `createdAt`, `done`, `id`, `mesimabetahalich`, `no
 
 ---
 
-## 📦 Entity Response Types (519)
+## 📦 Entity Response Types (530)
 
 Wrapper types for GraphQL responses.
 
 <details>
-<summary>Click to expand all 519 response types</summary>
+<summary>Click to expand all 530 response types</summary>
 
 - **ActEntity**: `attributes: Maybe<Act>`, `id: Maybe<Scalars['ID']['output']>`
 - **ActEntityResponse**: `data: Maybe<ActEntity>`
@@ -9462,6 +9646,9 @@ Wrapper types for GraphQL responses.
 - **DemoRequestEntity**: `attributes: Maybe<DemoRequest>`, `id: Maybe<Scalars['ID']['output']>`
 - **DemoRequestEntityResponse**: `data: Maybe<DemoRequestEntity>`
 - **DemoRequestEntityResponseCollection**: `data: Array<DemoRequestEntity>`, `meta: ResponseCollectionMeta`
+- **DiscoveryPrefEntity**: `attributes: Maybe<DiscoveryPref>`, `id: Maybe<Scalars['ID']['output']>`
+- **DiscoveryPrefEntityResponse**: `data: Maybe<DiscoveryPrefEntity>`
+- **DiscoveryPrefEntityResponseCollection**: `data: Array<DiscoveryPrefEntity>`, `meta: ResponseCollectionMeta`
 - **EventRegistrationEntity**: `attributes: Maybe<EventRegistration>`, `id: Maybe<Scalars['ID']['output']>`
 - **EventRegistrationEntityResponse**: `data: Maybe<EventRegistrationEntity>`
 - **EventRegistrationEntityResponseCollection**: `data: Array<EventRegistrationEntity>`, `meta: ResponseCollectionMeta`
@@ -9633,6 +9820,10 @@ Wrapper types for GraphQL responses.
 - **OpenMissionEntityResponse**: `data: Maybe<OpenMissionEntity>`
 - **OpenMissionEntityResponseCollection**: `data: Array<OpenMissionEntity>`, `meta: ResponseCollectionMeta`
 - **OpenMissionRelationResponseCollection**: `data: Array<OpenMissionEntity>`
+- **OpportunityEntity**: `attributes: Maybe<Opportunity>`, `id: Maybe<Scalars['ID']['output']>`
+- **OpportunityEntityResponse**: `data: Maybe<OpportunityEntity>`
+- **OpportunityEntityResponseCollection**: `data: Array<OpportunityEntity>`, `meta: ResponseCollectionMeta`
+- **OpportunityRelationResponseCollection**: `data: Array<OpportunityEntity>`
 - **OrderEntity**: `attributes: Maybe<Order>`, `id: Maybe<Scalars['ID']['output']>`
 - **OrderEntityResponse**: `data: Maybe<OrderEntity>`
 - **OrderEntityResponseCollection**: `data: Array<OrderEntity>`, `meta: ResponseCollectionMeta`
@@ -9641,6 +9832,10 @@ Wrapper types for GraphQL responses.
 - **OrderLineEntityResponseCollection**: `data: Array<OrderLineEntity>`, `meta: ResponseCollectionMeta`
 - **OrderLineRelationResponseCollection**: `data: Array<OrderLineEntity>`
 - **OrderRelationResponseCollection**: `data: Array<OrderEntity>`
+- **OutreachEntity**: `attributes: Maybe<Outreach>`, `id: Maybe<Scalars['ID']['output']>`
+- **OutreachEntityResponse**: `data: Maybe<OutreachEntity>`
+- **OutreachEntityResponseCollection**: `data: Array<OutreachEntity>`, `meta: ResponseCollectionMeta`
+- **OutreachRelationResponseCollection**: `data: Array<OutreachEntity>`
 - **PartofEntity**: `attributes: Maybe<Partof>`, `id: Maybe<Scalars['ID']['output']>`
 - **PartofEntityResponse**: `data: Maybe<PartofEntity>`
 - **PartofEntityResponseCollection**: `data: Array<PartofEntity>`, `meta: ResponseCollectionMeta`
@@ -9908,10 +10103,10 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (209)
+## 🔢 Enum Types (221)
 
 <details>
-<summary>Click to expand all 209 enum types</summary>
+<summary>Click to expand all 221 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
@@ -9952,6 +10147,8 @@ Wrapper types for GraphQL responses.
 - **Enum_Demorequest_Status**: 
 - **Enum_Demorequest_Timemode**: 
 - **Enum_Demorequest_Track**: 
+- **Enum_Discoverypref_Allowsendfor**: 
+- **Enum_Discoverypref_Mode**: 
 - **Enum_Eventregistration_Status**: 
 - **Enum_Forum_Spec**: 
 - **Enum_Fulfillmentstep_Batching**: 
@@ -10021,9 +10218,19 @@ Wrapper types for GraphQL responses.
 - **Enum_Openmission_Lifecycle**: 
 - **Enum_Openmission_Source**: 
 - **Enum_Openmission_Stipendmode**: 
+- **Enum_Opportunity_Compensation**: 
+- **Enum_Opportunity_Contactpolicy**: 
+- **Enum_Opportunity_Feedback**: 
+- **Enum_Opportunity_Kind**: 
+- **Enum_Opportunity_Source**: 
+- **Enum_Opportunity_Status**: 
+- **Enum_Opportunity_Trust**: 
+- **Enum_Opportunity_Visibility**: 
 - **Enum_Order_Deliverypreference**: 
 - **Enum_Order_Source**: 
 - **Enum_Order_Status**: 
+- **Enum_Outreach_Kind**: 
+- **Enum_Outreach_Status**: 
 - **Enum_Pendm_Stipendmode**: 
 - **Enum_Pledge_Status**: 
 - **Enum_Pmash_Kindof**: 
@@ -10137,7 +10344,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 25790 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 26317 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/
