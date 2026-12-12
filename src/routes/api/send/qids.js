@@ -10596,6 +10596,15 @@ export const moachQids = {
           supportPage currencyCode
           restime githublink fblink discordlink drivelink twiterlink watsapplink linkToWebsite
           codeLicense codeLicenseOpenYears codeLicenseSince
+          openDetailDecisions: decisions(
+            filters: { archived: { eq: false }, kind: { in: ["name", "pubdes", "prides", "newFlink", "newWlink", "timtoM", "pic", "codeLicense", "vallueadd", "vallueles"] } }
+            pagination: { limit: 100 }
+          ) {
+            data { id attributes {
+              kind newname newpubdes newprides newFlink newWlink timtoM
+              timegrama { data { attributes { date } } }
+            } }
+          }
           vallues { data { id attributes { valueName localizations { data { attributes { locale valueName } } } } } }
           acts{data{id attributes{shem hashivut isAssigned open_mission{data{id attributes {name}}} pendm{data{id attributes{name}}}
                  dateS naasa my{data{ id attributes{ username nameLatin nameArabic nameCyrillic nameHebrew profilePic {data{attributes{ url }}}}}}

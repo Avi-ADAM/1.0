@@ -235,7 +235,16 @@
     "changedBody": "这些字段在里克玛中发生了变化，在您的表单中也有改动：",
     "takeTheirs": "加载新版本",
     "keepMine": "保留我的",
-    "updatedQuietly": "已从最新版本更新：{{fields}}"
+    "updatedQuietly": "已从最新版本更新：{{fields}}",
+    "openVoteTitle": "此字段的修改正在进行公开投票",
+    "openVoteProposed": "当前提出的版本：",
+    "openVoteDeadline": "如无回应，将于 {{date}} 通过",
+    "openVoteLink": "前往投票",
+    "openVoteCounter": "提出另一个版本",
+    "counterNote": "你的版本将作为反提案加入这次公开投票，里克玛的回应时间重新开始。不会开启新的投票。",
+    "counterCancel": "取消反提案",
+    "counterSent": "你的反提案已加入公开投票。",
+    "onOpenVote": "这些字段已有公开投票，因此没有开启新的投票。打开投票即可提出另一个版本："
   },
   "finisin": {
     "title_single": "已完成并获批的行动",

@@ -19,6 +19,8 @@
     effectiveLicense,
     isDelayedLicense
   } from '$lib/codeLicense/codeLicense.js';
+  import { openVotesByField, sameRichText } from '$lib/projectDetails/detailProposals';
+  import { voteHref } from '$lib/notices/links';
 
 
 
@@ -89,6 +91,60 @@
 
   const isMultiUser = memberCount > 1;
 
+  // ── One open vote per field. A field that already has an open vote is not
+  // edited here: the form shows what is on the table and links to the vote.
+  // "Propose another version" turns the field back on, and saving puts that
+  // version on the SAME vote as a counter-proposal (counterDecision) — never a
+  // second vote, which would mature after the first and overwrite it.
+  /** @type {Record<string, import('$lib/projectDetails/detailProposals').FieldVote>} */
+  let votes = $derived(openVotesByField(projectBase?.openDetailDecisions?.data));
+  /** field → true while the member is writing a counter-proposal for it @type {Record<string, boolean>} */
+  let countering = $state({});
+  const COUNTERABLE_FIELDS = ['projectName', 'publicDescription', 'descripFor', 'linkToWebsite', 'fblink', 'restime'];
+  const RICH_FIELDS = ['publicDescription', 'descripFor'];
+  /** The field has an open vote and the member is not countering it. @param {string} field */
+  const locked = (field) => !!votes[field] && !countering[field];
+  /** @param {string} field */
+  const canCounter = (field) => COUNTERABLE_FIELDS.includes(field) && votes[field]?.proposed != null;
+
+  /** @param {string} field */
+  function voteDeadline(field) {
+    const id = votes[field]?.decisionId;
+    const d = (projectBase?.openDetailDecisions?.data ?? []).find((x) => String(x.id) === id);
+    const date = d?.attributes?.timegrama?.data?.attributes?.date;
+    if (!date) return '';
+    return new Date(date).toLocaleString($lang, { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  /** @param {string} field */
+  function startCounter(field) {
+    setField(field, votes[field].proposed);
+    countering = { ...countering, [field]: true };
+  }
+  /** @param {string} field */
+  function cancelCounter(field) {
+    setField(field, fromBase(projectBase)[field]);
+    const { [field]: _, ...rest } = countering;
+    countering = rest;
+  }
+
+  /** The counter-proposals the form holds, each differing from the version on the table. */
+  function pendingCounters() {
+    const now = current();
+    return Object.keys(countering)
+      .filter((f) => countering[f] && votes[f])
+      .map((f) => ({ field: f, vote: votes[f], value: now[f] }))
+      .filter(({ field, vote, value }) =>
+        RICH_FIELDS.includes(field)
+          ? !sameRichText(value, vote.proposed)
+          : String(value ?? '').trim() !== String(vote.proposed ?? '').trim()
+      );
+  }
+
+  /** Fields the server found an open vote on (opened meanwhile by someone else). */
+  let onOpenVote = $state([]);
+  const KIND_FIELD = { name: 'projectName', pubdes: 'publicDescription', prides: 'descripFor', newWlink: 'linkToWebsite', newFlink: 'fblink', timtoM: 'restime', codeLicense: 'codeLicense', pic: 'pic', vallueadd: 'vallues', vallueles: 'vallues' };
+
   // ── Changed while you were editing (PLAN_REALTIME_MIGRATION, $lib/realtime/editMerge)
   // The rikma's details can change under the open form — another member's
   // edit, or a details decision that matured. The moach realtime adapter
@@ -128,6 +184,12 @@
     codeLicenseOpenYears: 'project.editDetails.codeLicenseYears',
     vallues: 'project.editDetails.values',
     pic: 'project.editDetails.uploadPic'
+  };
+  const RESTIME_LABEL = {
+    feh: 'project.editDetails.restime48',
+    sth: 'project.editDetails.restime72',
+    nsh: 'project.editDetails.restime96',
+    sevend: 'project.editDetails.restimeWeek'
   };
   const fieldLabels = (keys) => keys.map((k) => $t(FIELD_LABEL[k])).join(', ');
 
@@ -268,48 +330,115 @@
   }
 
   async function handleSubmit() {
-    if (!projectName.trim()) return;
+    if (!locked('projectName') && !countering.projectName && !projectName.trim()) return;
     loading = true;
     successMsg = '';
     errorMsg = '';
+    onOpenVote = [];
+
+    // A field with an open vote is left out of the edit (undefined = untouched):
+    // it is either on the table already, or a counter-proposal sent below.
+    const off = (field, value) => (votes[field] ? undefined : value);
+    const counters = pendingCounters();
 
     const result = await executeAction('updateProjectDetails', {
       projectId,
-      projectName: projectName.trim(),
-      publicDescription,
-      descripFor,
-      linkToWebsite,
+      projectName: off('projectName', projectName.trim()),
+      publicDescription: off('publicDescription', publicDescription),
+      descripFor: off('descripFor', descripFor),
+      linkToWebsite: off('linkToWebsite', linkToWebsite),
       githublink,
-      fblink,
+      fblink: off('fblink', fblink),
       discordlink,
       drivelink,
       twiterlink,
       watsapplink,
-      restime,
-      codeLicense,
-      codeLicenseOpenYears: Number(codeLicenseOpenYears),
-      vallueIds: resolveVallueIds(selectedVallueNames),
-      newPicId
+      restime: off('restime', restime),
+      codeLicense: off('codeLicense', codeLicense),
+      codeLicenseOpenYears: votes.codeLicense ? undefined : Number(codeLicenseOpenYears),
+      vallueIds: votes.vallues ? originalVallueIds : resolveVallueIds(selectedVallueNames),
+      newPicId: votes.pic ? null : newPicId
     });
 
-    loading = false;
-
-    if (result.success) {
-      const count = result.data?.decisionsCreated ?? 0;
-      if (isMultiUser && count === 0 && !result.data?.projectName) {
-        successMsg = $t('project.editDetails.successNoChange');
-      } else if (isMultiUser) {
-        successMsg = $t('project.editDetails.successMulti');
-      } else {
-        successMsg = $t('project.editDetails.successSingle');
-        await invalidateAll();
-      }
-      onSuccess?.();
-    } else {
+    if (!result.success) {
+      loading = false;
       errorMsg = result.error?.message || $t('project.editDetails.errorMsg');
+      return;
     }
+
+    let countered = 0;
+    for (const c of counters) {
+      const terms = c.field === 'restime' ? { restime: c.value } : { text: String(c.value ?? '') };
+      const res = await executeAction('counterDecision', { projectId: String(projectId), decisionId: c.vote.decisionId, terms });
+      if (res?.success) countered++;
+      else errorMsg = res?.error?.message || $t('project.editDetails.errorMsg');
+    }
+    loading = false;
+    if (errorMsg) return;
+
+    // Opened by someone else between loading the form and saving: say so, stay.
+    onOpenVote = (result.data?.onOpenVote ?? []).map((v) => ({ ...v, field: KIND_FIELD[v.kind] }));
+    if (onOpenVote.length) {
+      await invalidateAll();
+      return;
+    }
+
+    const count = result.data?.decisionsCreated ?? 0;
+    if (countered > 0) {
+      successMsg = $t('project.editDetails.counterSent');
+      await invalidateAll();
+    } else if (isMultiUser && count === 0 && !result.data?.projectName) {
+      successMsg = $t('project.editDetails.successNoChange');
+    } else if (isMultiUser) {
+      successMsg = $t('project.editDetails.successMulti');
+      // The new votes lock their fields the next time the form opens.
+      await invalidateAll();
+    } else {
+      successMsg = $t('project.editDetails.successSingle');
+      await invalidateAll();
+    }
+    onSuccess?.();
   }
 </script>
+
+{#snippet openVote(field)}
+  {#if votes[field]}
+    <div class="rounded-lg border border-amber-300 bg-amber-50 text-amber-900 p-3 text-sm space-y-2" role="status">
+      {#if countering[field]}
+        <p>{$t('project.editDetails.counterNote')}</p>
+        <div class="flex flex-wrap gap-2">
+          <a class="font-semibold underline" href={voteHref(projectId, 'decision', votes[field].decisionId)}>{$t('project.editDetails.openVoteLink')}</a>
+          <button type="button" class="underline" onclick={() => cancelCounter(field)}>{$t('project.editDetails.counterCancel')}</button>
+        </div>
+      {:else}
+        <p class="font-bold">{$t('project.editDetails.openVoteTitle')}</p>
+        {#if votes[field].proposed != null}
+          <div>
+            <span class="block text-amber-800">{$t('project.editDetails.openVoteProposed')}</span>
+            {#if RICH_FIELDS.includes(field)}
+              {#key votes[field].proposed}
+                <div class="bg-white/70 rounded p-2 max-h-48 overflow-auto"><RichText outpot={votes[field].proposed} editable={false} sml={true} /></div>
+              {/key}
+            {:else if field === 'restime'}
+              <span class="font-semibold">{$t(RESTIME_LABEL[votes[field].proposed] ?? 'project.editDetails.restime')}</span>
+            {:else}
+              <span class="font-semibold" dir="auto">{votes[field].proposed || '—'}</span>
+            {/if}
+          </div>
+        {/if}
+        {#if voteDeadline(field)}
+          <p class="text-amber-800">{$t('project.editDetails.openVoteDeadline', { date: voteDeadline(field) })}</p>
+        {/if}
+        <div class="flex flex-wrap gap-2">
+          <a class="px-3 py-1 rounded-lg bg-amber-700 text-white font-semibold" href={voteHref(projectId, 'decision', votes[field].decisionId)}>{$t('project.editDetails.openVoteLink')}</a>
+          {#if canCounter(field)}
+            <button type="button" class="px-3 py-1 rounded-lg border border-amber-500" onclick={() => startCounter(field)}>{$t('project.editDetails.openVoteCounter')}</button>
+          {/if}
+        </div>
+      {/if}
+    </div>
+  {/if}
+{/snippet}
 
 <div {dir} class="edit-project-details space-y-5 p-4 bg-surface text-surfaceInk rounded-xl shadow-md">
   <h2 class="text-xl font-bold text-surfaceInk">{$t('project.editDetails.title')}</h2>
@@ -344,8 +473,9 @@
   <div class="field-group">
     <label class="field-label">{$t('project.editDetails.uploadPic')}</label>
     <div class="flex justify-center bg-surface2 rounded-lg p-4 border-2 border-dashed border-surfaceLine">
-      <Uplad onMessage={handleUpload} current={srcP} noHeader={true} />
+      {#if !locked('pic')}<Uplad onMessage={handleUpload} current={srcP} noHeader={true} />{/if}
     </div>
+    {@render openVote('pic')}
   </div>
 
   <!-- The currency the rikma keeps its books in (PLAN_MULTI_CURRENCY). Every
@@ -367,25 +497,37 @@
   <!-- Name -->
   <div class="field-group">
     <label class="field-label" for="epd-name">{$t('project.editDetails.name')}</label>
-    <input id="epd-name" class="field-input" type="text" bind:value={projectName} required />
+    {@render openVote('projectName')}
+    {#if !locked('projectName')}
+      <input id="epd-name" class="field-input" type="text" bind:value={projectName} required />
+    {/if}
   </div>
 
   <!-- Public description -->
   <div class="field-group">
     <label class="field-label" for="epd-pubdesc">{$t('project.editDetails.pubDesc')}</label>
-    <RichText bind:outpot={publicDescription} sml={true} />
+    {@render openVote('publicDescription')}
+    {#if !locked('publicDescription')}
+      <RichText bind:outpot={publicDescription} sml={true} />
+    {/if}
   </div>
 
   <!-- Private description -->
   <div class="field-group">
     <label class="field-label" for="epd-privdesc">{$t('project.editDetails.privDesc')}</label>
-    <RichText bind:outpot={descripFor} sml={true} />
+    {@render openVote('descripFor')}
+    {#if !locked('descripFor')}
+      <RichText bind:outpot={descripFor} sml={true} />
+    {/if}
   </div>
 
   <!-- Website -->
   <div class="field-group">
     <label class="field-label" for="epd-website">{$t('project.editDetails.website')}</label>
-    <input id="epd-website" class="field-input" type="url" bind:value={linkToWebsite} />
+    {@render openVote('linkToWebsite')}
+    {#if !locked('linkToWebsite')}
+      <input id="epd-website" class="field-input" type="url" bind:value={linkToWebsite} />
+    {/if}
   </div>
 
   <!-- GitHub -->
@@ -397,7 +539,8 @@
   <!-- Code license (PLAN_CODE_RIKMA §2.2) -->
   <div class="field-group">
     <label class="field-label" for="epd-license">{$t('project.editDetails.codeLicense')}</label>
-    <select id="epd-license" class="field-select" bind:value={codeLicense}>
+    {@render openVote('codeLicense')}
+    <select id="epd-license" class="field-select" bind:value={codeLicense} disabled={locked('codeLicense')}>
       <option value="none">{$t('project.editDetails.codeLicenseNone')}</option>
       <option value="mit">{$t('project.editDetails.codeLicenseMit')}</option>
       <option value="apache">{$t('project.editDetails.codeLicenseApache')}</option>
@@ -423,7 +566,10 @@
   <!-- Facebook -->
   <div class="field-group">
     <label class="field-label" for="epd-facebook">{$t('project.editDetails.facebook')}</label>
-    <input id="epd-facebook" class="field-input" type="url" bind:value={fblink} />
+    {@render openVote('fblink')}
+    {#if !locked('fblink')}
+      <input id="epd-facebook" class="field-input" type="url" bind:value={fblink} />
+    {/if}
   </div>
 
   <!-- Discord -->
@@ -453,7 +599,8 @@
   <!-- Response time -->
   <div class="field-group">
     <label class="field-label" for="epd-restime">{$t('project.editDetails.restime')}</label>
-    <select id="epd-restime" class="field-select" bind:value={restime}>
+    {@render openVote('restime')}
+    <select id="epd-restime" class="field-select" bind:value={restime} disabled={locked('restime')}>
       <option value="feh">{$t('project.editDetails.restime48')}</option>
       <option value="sth">{$t('project.editDetails.restime72')}</option>
       <option value="nsh">{$t('project.editDetails.restime96')}</option>
@@ -466,7 +613,9 @@
   {#if allVallues.length > 0}
     <div class="field-group">
       <label class="field-label">{$t('project.editDetails.values')}</label>
+      {@render openVote('vallues')}
       <MultiSelect
+        disabled={locked('vallues')}
         bind:selected={selectedVallueNames}
         options={allVallues.map((v) => v.attributes.valueName)}
         placeholder={$t('project.editDetails.addValue')}
@@ -479,6 +628,16 @@
   {/if}
 
   <!-- Messages -->
+  {#if onOpenVote.length}
+    <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg p-3 text-sm space-y-1" role="alert">
+      <p>{$t('project.editDetails.onOpenVote')}</p>
+      <ul class="list-disc ps-5">
+        {#each onOpenVote as v (v.decisionId)}
+          <li><a class="underline font-semibold" href={voteHref(projectId, 'decision', v.decisionId)}>{v.field ? $t(FIELD_LABEL[v.field]) : v.kind}</a></li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
   {#if successMsg}
     <div class="text-green-700 bg-green-50 border border-green-300 rounded-lg p-3 text-sm">
       {successMsg}
@@ -502,7 +661,7 @@
     <button
       class="btn-primary"
       onclick={handleSubmit}
-      disabled={loading || !projectName.trim()}
+      disabled={loading || (!locked('projectName') && !projectName.trim())}
     >
       {loading ? $t('project.editDetails.saving') : $t('project.editDetails.save')}
     </button>

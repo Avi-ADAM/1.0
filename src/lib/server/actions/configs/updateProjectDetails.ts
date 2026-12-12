@@ -4,7 +4,7 @@ import { calcDeadlineMs } from './actionUtils.js';
 import { licenseChanged, normalizeLicenseChange } from '$lib/codeLicense/codeLicense.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { decisionToAmend, directEditAmends, type Amend } from '$lib/consent/specs/projectAmend';
-import { alreadyProposed, sameName, sameRichText, type OpenDecision } from '$lib/projectDetails/detailProposals';
+import { alreadyProposed, sameName, sameRichText, splitByOpenVote, type OpenDecision } from '$lib/projectDetails/detailProposals';
 
 const toVal = (v: string | undefined | null): string | null =>
   v && v.trim() !== '' ? v.trim() : null;
@@ -184,10 +184,14 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   // Submitting the form again while the first votes are open re-sends the same
   // changes against a project that has not changed yet — skip what is already
   // on the table with the same value.
+  //
+  // A field that already has an open vote with ANOTHER value never gets a
+  // second one: two votes on one field both mature and the later one silently
+  // overwrites the earlier (rikma 76, 2.12). That change belongs on the open
+  // vote as a counter-proposal (counterDecision) — reported back, not opened.
   const openDecisions: OpenDecision[] = attrs.openDetailDecisions?.data ?? [];
-  const toCreate = decisionsToCreate.filter(
-    ({ kind, extra }) =>
-      !alreadyProposed(kind, asStoredDecision(extra), openDecisions, { currentValueIds: currentVallueIds })
+  const { toCreate, onOpenVote } = splitByOpenVote(decisionsToCreate, openDecisions, (kind, extra) =>
+    alreadyProposed(kind, asStoredDecision(extra), openDecisions, { currentValueIds: currentVallueIds })
   );
 
   const createdDecisions = await Promise.all(
@@ -268,7 +272,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     : [];
 
   return {
-    data: { decisionsCreated: createdDecisions.length, decisions: createdDecisions, amends },
+    data: { decisionsCreated: createdDecisions.length, decisions: createdDecisions, amends, onOpenVote },
     updateStrategy: createdDecisions.length > 0 ? { type: 'none' } : { type: 'fullRefresh' }
   };
 };

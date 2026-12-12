@@ -236,7 +236,16 @@
     "changedBody": "Estos campos cambiaron en la rikma, y también en tu formulario:",
     "takeTheirs": "Cargar la nueva versión",
     "keepMine": "Mantener la mía",
-    "updatedQuietly": "Actualizado desde la última versión: {{fields}}"
+    "updatedQuietly": "Actualizado desde la última versión: {{fields}}",
+    "openVoteTitle": "Hay una votación abierta para cambiar este campo",
+    "openVoteProposed": "La versión sobre la mesa:",
+    "openVoteDeadline": "Sin respuesta se aprobará el {{date}}",
+    "openVoteLink": "Ir a la votación",
+    "openVoteCounter": "Proponer otra versión",
+    "counterNote": "Tu versión se suma a la votación abierta como contrapropuesta y el tiempo de respuesta de la rikma vuelve a empezar. No abre una votación nueva.",
+    "counterCancel": "Cancelar la contrapropuesta",
+    "counterSent": "Tu contrapropuesta está en la votación abierta.",
+    "onOpenVote": "Estos campos ya tienen una votación abierta, así que no se abrió otra. Abre la votación para proponer otra versión:"
   },
   "finisin": {
     "title_single": "Acción completada y aprobada",

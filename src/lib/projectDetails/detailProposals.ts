@@ -72,3 +72,82 @@ export function alreadyProposed(
     return !!theirs && theirs.path === mine.path && sameValue(theirs.value, mine.value);
   });
 }
+
+/** The open vote of each settings kind, newest first wins (there should be one). */
+export function openVoteOf(kind: string, open: OpenDecision[] | null | undefined): OpenDecision | null {
+  const same = (open ?? []).filter((d) => d?.attributes?.kind === kind && d?.id != null);
+  if (!same.length) return null;
+  return same.reduce((a, b) => (Number(b.id) > Number(a.id) ? b : a));
+}
+
+export interface OnOpenVote {
+  kind: string;
+  decisionId: string;
+}
+
+/**
+ * Which proposed changes open a vote, and which belong on a vote already open
+ * for the same field. A second vote on one field is never opened — both would
+ * mature and the later would overwrite the earlier.
+ */
+export function splitByOpenVote<T extends { kind: string; extra: Record<string, unknown> }>(
+  proposals: T[],
+  open: OpenDecision[] | null | undefined,
+  isAlreadyProposed: (kind: string, extra: Record<string, unknown>) => boolean
+): { toCreate: T[]; onOpenVote: OnOpenVote[] } {
+  const toCreate: T[] = [];
+  const onOpenVote: OnOpenVote[] = [];
+  for (const p of proposals) {
+    if (isAlreadyProposed(p.kind, p.extra)) continue;
+    const vote = openVoteOf(p.kind, open);
+    if (vote) onOpenVote.push({ kind: p.kind, decisionId: String(vote.id) });
+    else toCreate.push(p);
+  }
+  return { toCreate, onOpenVote };
+}
+
+/** The form field each settings kind proposes to change. */
+export const FIELD_OF_KIND = {
+  name: 'projectName',
+  pubdes: 'publicDescription',
+  prides: 'descripFor',
+  newWlink: 'linkToWebsite',
+  newFlink: 'fblink',
+  timtoM: 'restime',
+  codeLicense: 'codeLicense',
+  pic: 'pic',
+  vallueadd: 'vallues',
+  vallueles: 'vallues'
+} as const;
+
+export type DetailKind = keyof typeof FIELD_OF_KIND;
+export type DetailField = (typeof FIELD_OF_KIND)[DetailKind];
+
+export interface FieldVote {
+  decisionId: string;
+  kind: DetailKind;
+  /** What the vote proposes now (text kinds and restime); null for the rest. */
+  proposed: string | null;
+}
+
+/** Field → the open vote on it, for the edit form to lock that field. */
+export function openVotesByField(open: OpenDecision[] | null | undefined): Partial<Record<DetailField, FieldVote>> {
+  const out: Partial<Record<DetailField, FieldVote>> = {};
+  for (const kind of Object.keys(FIELD_OF_KIND) as DetailKind[]) {
+    const vote = openVoteOf(kind, open);
+    if (!vote) continue;
+    const field = FIELD_OF_KIND[kind];
+    if (out[field]) continue; // values: the add or the remove vote, either locks
+    const a = (vote.attributes ?? {}) as Record<string, unknown>;
+    const text =
+      kind === 'name' ? a.newname
+      : kind === 'pubdes' ? a.newpubdes
+      : kind === 'prides' ? a.newprides
+      : kind === 'newWlink' ? a.newWlink
+      : kind === 'newFlink' ? a.newFlink
+      : kind === 'timtoM' ? a.timtoM
+      : null;
+    out[field] = { decisionId: String(vote.id), kind, proposed: text == null ? null : String(text) };
+  }
+  return out;
+}

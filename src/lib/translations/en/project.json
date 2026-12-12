@@ -235,7 +235,16 @@
     "changedBody": "These fields changed in the rikma, and in your form too:",
     "takeTheirs": "Load the new version",
     "keepMine": "Keep mine",
-    "updatedQuietly": "Updated from the latest version: {{fields}}"
+    "updatedQuietly": "Updated from the latest version: {{fields}}",
+    "openVoteTitle": "There is an open vote on changing this field",
+    "openVoteProposed": "The version on the table:",
+    "openVoteDeadline": "Without an answer it is approved on {{date}}",
+    "openVoteLink": "Go to the vote",
+    "openVoteCounter": "Propose another version",
+    "counterNote": "Your version goes on the open vote as a counter-proposal, and the rikma’s response time starts over. It does not open a new vote.",
+    "counterCancel": "Cancel the counter-proposal",
+    "counterSent": "Your counter-proposal is on the open vote.",
+    "onOpenVote": "These fields already have an open vote, so no new vote was opened. Open the vote to propose another version:"
   },
   "finisin": {
     "title_single": "Completed & Approved Action",
