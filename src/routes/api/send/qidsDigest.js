@@ -10,8 +10,8 @@
 // `$uid` twin that takes the id as given — and those are `serviceAdmin` only in
 // qidsAccess.js, because a `$uid` query open to `user` is an IDOR.
 //
-//   hub (signed-in user) → 340 / 341 / 342 / 348        + 85levHubSummary
-//   /api/digest (cron)   → 343 / 344 / 345 / 346 / 349  + 347digestHubSummaryFor
+//   hub (signed-in user) → 340 / 341 / 342 / 348 / 493        + 85levHubSummary
+//   /api/digest (cron)   → 343 / 344 / 345 / 346 / 349 / 494  + 347digestHubSummaryFor
 //
 // 347 is 85 with `$idL` → `$uid`, built in qids.js so the vote logic reads one
 // query text, never two copies that drift.
@@ -170,6 +170,73 @@ const WHATS_NEW = (v) => `
   ] } ${COUNT_ONLY}`;
 
 /**
+ * The user's own applications whose silence clock is running (§4.7, "backed"):
+ * a candidacy for a mission (ask) or a resource (askm), or a purchase request
+ * (sheirutpend without a sheirut). A running clock alone is not news — a
+ * counter starts one too — so the round's votes and the rikma's members come
+ * along, and `$lib/digest/backed.ts` keeps only those a member already said
+ * yes to with nobody objecting: the ones silence will approve.
+ *
+ * Read through the timegrama, the one place all three clocks meet; its own
+ * part of the brief, so a failure here hides one line and nothing else.
+ *
+ * @param {string} v
+ */
+const BACKED = (v) => `
+  backedClocks: timegramas(
+    filters: { and: [
+      { or: [{ done: { null: true } }, { done: { eq: false } }] },
+      { or: [
+        { ask: { and: [
+          { users_permissions_user: { id: { eq: ${v} } } },
+          { or: [{ archived: { null: true } }, { archived: { eq: false } }] }
+        ] } },
+        { askm: { and: [
+          { users_permissions_user: { id: { eq: ${v} } } },
+          { archived: { eq: false } }
+        ] } },
+        { sheirutpend: { and: [
+          { users_permissions_user: { id: { eq: ${v} } } },
+          { sheirut: { id: { null: true } } },
+          { or: [{ archived: { null: true } }, { archived: { eq: false } }] },
+          { or: [{ appruved: { null: true } }, { appruved: { eq: false } }] }
+        ] } }
+      ] }
+    ] }
+    sort: "date:asc"
+    pagination: { limit: 50 }
+  ) {
+    data { id attributes {
+      date done
+      ask { data { id attributes {
+        archived
+        users_permissions_user { data { id } }
+        vots { what order users_permissions_user { data { id } } }
+        open_mission { data { id attributes { name isRishon } } }
+        project { data { id attributes { projectName user_1s { data { id } } } } }
+        negopendmissions(sort: "ordern:desc", pagination: { limit: 1 }) { data { attributes { ordern } } }
+      } } }
+      askm { data { id attributes {
+        archived
+        users_permissions_user { data { id } }
+        vots { what order users_permissions_user { data { id } } }
+        open_mashaabim { data { id attributes { name } } }
+        project { data { id attributes { projectName user_1s { data { id } } } } }
+        nego_mashes(sort: "ordern:desc", pagination: { limit: 1 }) { data { attributes { ordern } } }
+      } } }
+      sheirutpend { data { id attributes {
+        archived appruved price
+        users_permissions_user { data { id } }
+        votes(pagination: { limit: 100 }) { data { attributes { what order users_permissions_user { data { id } } } } }
+        sheirutnegos(pagination: { limit: 100 }) { data { id } }
+        sheirut { data { id } }
+        matanots(pagination: { limit: 1 }) { data { attributes { name } } }
+        project { data { id attributes { projectName user_1s { data { id } } } } }
+      } } }
+    } }
+  }`;
+
+/**
  * Turn a session-bound (`$idL`) query into its service twin (`$uid`).
  * @param {string} query
  * @param {string} name new operation name
@@ -192,6 +259,9 @@ export const digestQids = {
   '348digestLeads': `query DigestLeads($idL: ID!) {${LEADS('$idL')}
   }`,
 
+  '493digestBacked': `query DigestBacked($idL: ID!) {${BACKED('$idL')}
+  }`,
+
   // ── The digest run (/api/digest, service token; serviceAdmin only) ──
   '343digestWorkFor': `query DigestWorkFor($uid: ID!) {${WORK('$uid', true)}
   }`,
@@ -203,6 +273,9 @@ export const digestQids = {
   }`,
 
   '349digestLeadsFor': `query DigestLeadsFor($uid: ID!) {${LEADS('$uid')}
+  }`,
+
+  '494digestBackedFor': `query DigestBackedFor($uid: ID!) {${BACKED('$uid')}
   }`,
 
   // Who gets a digest: members of at least one rikma (§11 Q2 — a user with no

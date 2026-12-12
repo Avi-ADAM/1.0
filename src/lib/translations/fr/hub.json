@@ -57,6 +57,7 @@
     "aria": "Votre journée en bref",
     "waiting": "{{count; 1:Une chose vous attend; default:{{count}} choses vous attendent;}}.",
     "silence": "Si personne ne répond, la plus proche est approuvée par silence : {{when}}.",
+    "backed": "{{count; 1:Une de vos candidatures a reçu un oui de la rikma; default:{{count}} de vos candidatures ont reçu un oui de la rikma;}} : si personne ne s’y oppose, la plus proche est approuvée automatiquement : {{when}}.",
     "caughtUp": "Rien ne vous attend pour le moment.",
     "missions": "Vous avez {{count; 1:une mission; default:{{count}} missions;}} en cours.",
     "overdue": "{{count; 1:Une tâche est; default:{{count}} tâches sont;}} en retard.",

@@ -48,14 +48,15 @@
 
   /**
    * A quoted product request whose restime ran out: the last version on the
-   * table stands unless someone objected to it. The original request alone
-   * never matures — a shop is not bound by an order it never answered.
+   * table stands unless someone objected to it. The original request matures
+   * only once a member of the selling rikma said yes to it — a shop is not
+   * bound by an order it never answered (`silenceOutcome`).
    */
   async function QuoteSilence(id, taid, fetch) {
     const q = await loadQuote(strapi, String(id));
     if (!q) return markDone(taid, `sheirutpend ${id} no longer exists`);
     if (q.closed) return markDone(taid, `sheirutpend ${id} already closed`);
-    const outcome = silenceOutcome(q.state, votesOf(q.attrs));
+    const outcome = silenceOutcome(q.state, votesOf(q.attrs), q.memberIds);
     if (outcome.action === 'close') return markDone(taid, `sheirutpend ${id}: ${outcome.why}`);
     // Left open on failure (the catch in Sheirutpend): this is an agreement.
     await settleQuote(q, {}, { strapi });

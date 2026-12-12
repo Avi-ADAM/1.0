@@ -17,6 +17,7 @@ import type { DormantSoonItem, TaskItem, WorkSummary } from './work.js';
 
 /** How many vote lines the digest carries (the hub's topFive). */
 import { emptyLeadsDigest, type LeadsDigest } from './leads.js';
+import { emptyBackedSummary, type BackedSummary } from './backed.js';
 
 export const MAX_VOTE_ITEMS = 5;
 
@@ -49,6 +50,8 @@ export interface DigestPayload {
     suggestions: Omit<SuggestionSummary, 'top'> & { top: (SuggestionItem & { url: string })[] };
     /** Enquiries waiting on the reader, per rikma (PLAN_LEADS §4.4). */
     leads: LeadsDigest;
+    /** The reader's own applications a member backed — silence approves them at `deadline` (§4.7). */
+    backed: BackedSummary;
   };
 }
 
@@ -70,6 +73,8 @@ export interface DigestCounts {
   whatsNew: number;
   /** Leads that need the reader's answer; absent in counts stored before PLAN_LEADS L5. */
   leadsAttention?: number;
+  /** Backed applications; absent in counts stored before §4.7. */
+  backed?: number;
   urgentKeys: string[];
 }
 
@@ -81,6 +86,7 @@ export interface ComposeInput {
   suggestions: SuggestionSummary;
   whatsNew: WhatsNewSummary;
   leads?: LeadsDigest;
+  backed?: BackedSummary;
   now?: number;
 }
 
@@ -100,6 +106,7 @@ export function composeDigest(input: ComposeInput): DigestPayload {
   const now = input.now ?? Date.now();
   const { hub, work, suggestions, whatsNew } = input;
   const leads = input.leads ?? emptyLeadsDigest();
+  const backed = input.backed ?? emptyBackedSummary();
 
   const votes = {
     count: hub.kpi.votes,
@@ -140,7 +147,8 @@ export function composeDigest(input: ComposeInput): DigestPayload {
     tasks.open === 0 &&
     whatsNew.total === 0 &&
     suggestions.count === 0 &&
-    leads.attention === 0;
+    leads.attention === 0 &&
+    backed.count === 0;
 
   return {
     userId: String(input.userId),
@@ -154,7 +162,8 @@ export function composeDigest(input: ComposeInput): DigestPayload {
       tasks,
       whatsNew,
       suggestions: { count: suggestions.count, fresh: suggestions.fresh, top },
-      leads
+      leads,
+      backed
     }
   };
 }
@@ -179,6 +188,7 @@ export function digestCounts(payload: DigestPayload, hub?: HubSummary): DigestCo
     freshSuggestions: s.suggestions.fresh,
     whatsNew: s.whatsNew.total,
     leadsAttention: s.leads?.attention ?? 0,
+    backed: s.backed?.count ?? 0,
     urgentKeys: feed
       .filter((f) => f.urgent)
       .map((f) => `${f.type}:${f.id}`)

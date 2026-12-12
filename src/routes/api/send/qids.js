@@ -10281,7 +10281,7 @@ ${PROMO_DECISION_FIELDS}
   // whether to create or reset.
   'getActiveTimegramaForAsk': `query GetActiveTimegramaForAsk($id: ID!) {
     timegramas(filters: { ask: { id: { eq: $id } }, done: { ne: true } }, sort: "id:desc", pagination: { limit: 1 }) {
-      data { id }
+      data { id attributes { date } }
     }
   }`,
   // A lapsed assigned offer (the invited member did not answer in time). The
@@ -10360,7 +10360,7 @@ ${PROMO_DECISION_FIELDS}
   }`,
   'getActiveTimegramaForAskm': `query GetActiveTimegramaForAskm($id: ID!) {
     timegramas(filters: { askm: { id: { eq: $id } }, done: { ne: true } }, sort: "id:desc", pagination: { limit: 1 }) {
-      data { id }
+      data { id attributes { date } }
     }
   }`,
   'getAskProjectRestime': `query GetAskProjectRestime($id: ID!) {

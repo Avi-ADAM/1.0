@@ -115,6 +115,31 @@ export async function resetQuoteClock(strapi: StrapiLike, q: LoadedQuote): Promi
   }
 }
 
+/**
+ * Open the rikma's clock if none is running, without moving one that is: a
+ * member's yes on the version already on the table is not a new version, so
+ * it gives nobody a fresh restime. Says whether this call opened it — on the
+ * original request, that is the first yes, the moment silence starts counting
+ * towards the customer's purchase (nego/firstYes.ts).
+ */
+export async function ensureQuoteClock(
+  strapi: StrapiLike,
+  q: LoadedQuote
+): Promise<{ id: string | null; created: boolean; deadline: string | null }> {
+  try {
+    const active = await strapi.execute('362getActiveTimegramaForSheirutpend', { id: q.id });
+    const row = active?.data?.timegramas?.data?.[0];
+    if (row?.id) return { id: String(row.id), created: false, deadline: row.attributes?.date ?? null };
+    const date = new Date(Date.now() + restimeToMs(q.restime)).toISOString();
+    const c = await strapi.execute('297createTimegramaForSheirutpend', { date, sheirutpendId: q.id });
+    const id = c?.data?.createTimegrama?.data?.id;
+    return id ? { id: String(id), created: true, deadline: date } : { id: null, created: false, deadline: null };
+  } catch (err) {
+    console.warn('[sheirut/quote] clock open failed (non-fatal):', err);
+    return { id: null, created: false, deadline: null };
+  }
+}
+
 /** Put a new version on the table: a round, mirrored onto the request, signed by its author. */
 export async function writeRound(
   strapi: StrapiLike,

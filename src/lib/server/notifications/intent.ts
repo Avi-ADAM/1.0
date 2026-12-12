@@ -16,9 +16,16 @@
  * |------------|--------------------------------------------------------------------|-------------------------------------------|
  * | `consent`  | their answer is awaited (sign, approve, counter, take a request)   | socket push telegram email                |
  * | `review`   | a routine claim they may look at; silence is the expected answer   | socket + ONE of telegram / push / email   |
+ * | `milestone`| good news about their own request, nothing awaited (a first yes)   | socket push telegram email                |
  * | `personal` | about them or to them, nothing awaited (accepted, paid, a message) | socket push telegram (+email if neither)  |
  * | `outcome`  | a rikma-wide result that changes shares, money or membership       | socket push (+email if no push)           |
  * | `ambient`  | activity in a rikma they belong to                                 | socket                                    |
+ *
+ * `milestone` is the one non-consent tier that still reaches every channel:
+ * a candidate whose application just got the rikma's first yes — the moment
+ * that starts the silence clock towards their approval — should hear it while
+ * it is still warm, not only when the clock runs out. It is rare by design
+ * (once per standing round of one request), so it cannot become noise.
  *
  * `review` is still a consent notice — a silence clock runs — so it must reach
  * every member; it just does not need to reach them twice. A partner's saved
@@ -28,13 +35,14 @@
 
 import type { NotificationChannel } from '../actions/types';
 
-export const NOTIFICATION_INTENTS = ['consent', 'review', 'personal', 'outcome', 'ambient'] as const;
+export const NOTIFICATION_INTENTS = ['consent', 'review', 'milestone', 'personal', 'outcome', 'ambient'] as const;
 export type NotificationIntent = (typeof NOTIFICATION_INTENTS)[number];
 
 /** Channels that may carry the notice; for `review` each person gets only one of them (`deliveryPlan`). */
 export const CHANNELS_BY_INTENT: Readonly<Record<NotificationIntent, readonly NotificationChannel[]>> = {
   consent: ['socket', 'push', 'telegram', 'email'],
   review: ['socket', 'push', 'telegram', 'email'],
+  milestone: ['socket', 'push', 'telegram', 'email'],
   personal: ['socket', 'push', 'telegram'],
   outcome: ['socket', 'push'],
   ambient: ['socket']

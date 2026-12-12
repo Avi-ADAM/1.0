@@ -64,6 +64,7 @@
   function text(c: BriefClause): string {
     const key = `hub.sentence.${c.key}`;
     if (c.key === 'silence') return $t(key, { when: when(c.at ?? '', $locale || 'he') });
+    if (c.key === 'backed') return $t(key, { count: c.count ?? 0, when: when(c.at ?? '', $locale || 'he') });
     return c.count != null ? $t(key, { count: c.count }) : $t(key);
   }
 </script>

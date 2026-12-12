@@ -183,12 +183,26 @@ export type SilenceOutcome =
 /**
  * What the rikma's clock does when restime runs out on a quoted request.
  * The original request alone never matures on silence (a shop is not bound by
- * an order it never looked at); once either side has put a version on the
- * table, that version stands unless someone objected to it.
+ * an order it never looked at) — until a member of the selling rikma says yes
+ * to it: then the shop has looked, and like any rikma decision the rest of the
+ * members' silence completes that one yes (`addVote` opens the clock on it).
+ * Once either side has put a version on the table, that version stands unless
+ * someone objected to it.
+ *
+ * `memberIds` are the selling rikma's members; without them the original
+ * request never matures, as before.
  */
-export function silenceOutcome(state: QuoteState, votes: QuoteVote[]): SilenceOutcome {
-  if (state.rounds.length === 0) return { action: 'close', why: 'no quote round — nothing to mature' };
+export function silenceOutcome(
+  state: QuoteState,
+  votes: QuoteVote[],
+  memberIds: Array<string | number> = []
+): SilenceOutcome {
   if (state.openPrice) return { action: 'close', why: 'no price on the table' };
+  if (state.rounds.length === 0) {
+    const members = new Set(memberIds.map(String));
+    const backed = votes.some((v) => v.what && v.order === 0 && v.userId != null && members.has(v.userId));
+    if (!backed) return { action: 'close', why: 'no quote round and no member yes — nothing to mature' };
+  }
   const objected = votes.some((v) => v.order === state.order && v.what === false);
   if (objected) return { action: 'close', why: `round ${state.order} has an objection` };
   return { action: 'mature' };

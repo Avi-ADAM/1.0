@@ -57,6 +57,7 @@
     "aria": "Your day in short",
     "waiting": "{{count; 1:One thing is waiting for you; default:{{count}} things are waiting for you;}}.",
     "silence": "If nobody answers, the nearest is approved by silence: {{when}}.",
+    "backed": "{{count; 1:One of your applications got a yes from the rikma; default:{{count}} of your applications got a yes from the rikma;}} — if nobody objects, the nearest is approved automatically: {{when}}.",
     "caughtUp": "Nothing is waiting for you right now.",
     "missions": "You hold {{count; 1:one mission; default:{{count}} missions;}} in progress.",
     "overdue": "{{count; 1:One task is; default:{{count}} tasks are;}} overdue.",

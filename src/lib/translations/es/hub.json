@@ -58,6 +58,7 @@
     "aria": "Tu día en breve",
     "waiting": "{{count; 1:Una cosa te espera; default:{{count}} cosas te esperan;}}.",
     "silence": "Si nadie responde, la más próxima se aprueba por silencio: {{when}}.",
+    "backed": "{{count; 1:Una de tus solicitudes recibió un sí de la rikma; default:{{count}} de tus solicitudes recibieron un sí de la rikma;}}: si nadie se opone, la más próxima se aprueba automáticamente: {{when}}.",
     "caughtUp": "Ahora mismo no te espera nada.",
     "missions": "Tienes {{count; 1:una misión; default:{{count}} misiones;}} en curso.",
     "overdue": "{{count; 1:Una tarea está atrasada; default:{{count}} tareas están atrasadas;}}.",

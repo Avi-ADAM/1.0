@@ -6,6 +6,7 @@ import { evaluateAskAcceptance } from '$lib/server/nego/askAcceptance.js';
 import { assertStandingRound } from '$lib/server/nego/candidacyVote.js';
 import { ActionError } from '../errors.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
+import { voteAndOpenClock } from '../../nego/firstYes.js';
 import { resolveAcceptedActs } from '../helpers/roundActs.js';
 import { touchDormancy } from '$lib/server/archive/dormancyClock.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
@@ -40,7 +41,7 @@ function formatVotesForInline(votes: any[]): string {
   }).join(',');
 }
 
-const finalizeAskAcceptanceHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+const finalizeAskAcceptanceHandler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
   const {
     variant,               // 'solo' | 'allVoted'
     projectId,
@@ -138,7 +139,12 @@ const finalizeAskAcceptanceHandler: ActionExecutionHandler = async (params, cont
   // standing terms, as the DB has them — see finalizeJoinAcceptance.
   if (!check.allMembersYes) {
     await strapi.execute('120addVoteToAsk', { askId: String(askId), vots: check.vots }, context.jwt, context.fetch);
-    await ensureCandidacyTimegrama(strapi, context, { side: 'ask', id: String(askId) });
+    // The first yes on this round starts the clock — and the candidate hears it now.
+    await voteAndOpenClock(strapi, context, { side: 'ask', id: String(askId) }, {
+      voterId: context.userId,
+      approvable: check.gate.approvable,
+      assignedOffer: check.assignedOffer,
+    }, notifier);
     return {
       data: {
         askId: String(askId),
