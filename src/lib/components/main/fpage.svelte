@@ -50,8 +50,11 @@
   import { onMount } from 'svelte';
   import { track } from '$lib/analytics/track.js';
   import { homeCtaOf } from '$lib/analytics/homeCta.js';
+  import { sitePageImage } from '$lib/seo/shareMeta.js';
 
-  const image = `https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png`;
+  // The home page's share card (1200×630, the hero's own words, in the
+  // reader's language) — the 512px square logo unfurled as a small thumbnail.
+  const image = $derived(sitePageImage('home', $lang));
 
   /* The counters arrive from +page.server.js so they are in the server-rendered
      HTML. `stats` is null when Strapi could not be reached during SSR, and then

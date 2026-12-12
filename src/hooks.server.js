@@ -183,9 +183,11 @@ const title = Object.fromEntries(Object.entries(homeMeta).map(([l, m]) => [l, m.
 // Public address of the site, used to build og:url. Not derived from
 // event.url.origin: behind the proxy that is an internal host.
 const SITE_ORIGIN = 'https://1lev1.com';
-// The share-card image for pages that declare none of their own.
-const SITE_SHARE_IMAGE =
-  'https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png';
+// The share-card image for pages that declare none of their own: the home
+// page's card (1200×630, /api/og/site/home.png) in the response's language.
+// It replaced a 512px square logo, which WhatsApp drew as a small thumbnail.
+const siteShareImage = (/** @type {string} */ lang) =>
+  `${SITE_ORIGIN}/api/og/site/home.png${lang && lang !== 'he' ? `?lang=${lang}` : ''}`;
 
 /** `content-language` per locale — the registry's region tag. */
 const cl = Object.fromEntries(CODES.map((l) => [l, LOCALE_INFO[l].bcp47]));
@@ -604,7 +606,7 @@ async function handleRequest({ event, resolve }) {
             title: title[lang],
             desc: desc[lang],
             canonical,
-            image: SITE_SHARE_IMAGE
+            image: siteShareImage(lang)
           })
         )
         .replaceAll('%themeclass%', themeClass)

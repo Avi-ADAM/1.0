@@ -204,7 +204,12 @@ function kit(lang: OgLang) {
       )
     );
 
-  const header = (kind: string, status?: { label: string; tone: 'green' | 'pink' | 'gold' } | null): OgNode => {
+  /** `side` sits where a status pill would, when there is none (a rikma's logo). */
+  const header = (
+    kind: string,
+    status?: { label: string; tone: 'green' | 'pink' | 'gold' } | null,
+    side?: OgNode | null
+  ): OgNode => {
     const tone = { green: C.green, pink: C.pink, gold: C.gold }[status?.tone ?? 'green'];
     return row(
       { justifyContent: 'space-between', width: '100%' },
@@ -223,7 +228,7 @@ function kit(lang: OgLang) {
             check(tone),
             text(status.label, { fontSize: 24, fontWeight: 700, color: tone, ...ms(10) })
           )
-        : null
+        : (side ?? null)
     );
   };
 
@@ -405,12 +410,14 @@ export function wishCard(d: WishCardData, lang: OgLang): OgNode {
 /* ----------------------------------------------------------------------- */
 
 /** What a crawler gets for an id that is gone or not public: the brand, nothing else. */
-export function genericCard(lang: OgLang, kind: 'maagad' | 'wish' | 'mission'): OgNode {
+export function genericCard(lang: OgLang, kind: 'maagad' | 'wish' | 'mission' | 'project'): OgNode {
   const L = labelsFor(lang);
   const k = kit(lang);
-  const title = kind === 'wish' ? L.kindWish : kind === 'mission' ? L.kindMission : L.kindMaagad;
-  const sub = kind === 'mission' ? L.applyLead : L.signIndividually;
-  const path = kind === 'wish' ? '/wish/new' : kind === 'mission' ? '/availableMission' : '/demand';
+  const title =
+    kind === 'wish' ? L.kindWish : kind === 'mission' ? L.kindMission : kind === 'project' ? L.kindRikma : L.kindMaagad;
+  const sub = kind === 'mission' ? L.applyLead : kind === 'project' ? L.rikmaLeadQuiet : L.signIndividually;
+  const path =
+    kind === 'wish' ? '/wish/new' : kind === 'mission' ? '/availableMission' : kind === 'project' ? '/project' : '/demand';
   const body = col(
     { width: '100%' },
     text(title, { fontSize: 60, fontWeight: 700 }),
@@ -458,4 +465,79 @@ export function missionCard(d: MissionCardData, lang: OgLang): OgNode {
 
   const body = k.titleBlock(d.name, d.descrip ? plain(d.descrip, 170) : null, chips, stats);
   return k.frame(k.header(L.kindMission), body, k.footer(L.applyLead, `/availableMission/${d.id}`));
+}
+
+/* ----------------------------------------------------------------------- */
+/* rikma (a rikma's public page)                                            */
+/* ----------------------------------------------------------------------- */
+
+export type RikmaCardData = {
+  id: string;
+  /** The address the card names: `/r/<slug>` when the rikma has one, else `/project/<id>`. */
+  path: string;
+  name: string;
+  /** The look's tagline, else the public description — the page's own share text. */
+  tagline: string;
+  /** Openings a guest is shown on the page (not archived, not past their end date). */
+  openMissions: number;
+  members: number;
+  values: string[];
+  /** The rikma's logo as a data URL (png/jpeg), or null. Fetched by the route, never by satori. */
+  logo: string | null;
+};
+
+/**
+ * A rikma's page as an invitation (WhatsApp previews, growth plan idea 4): its
+ * name and line, what it stands for, and how many openings wait for someone —
+ * so a link pasted in a group reads as "there is a place for you here", not as
+ * a 161px logo. Only what the page shows a guest.
+ */
+export function rikmaCard(d: RikmaCardData, lang: OgLang): OgNode {
+  const L = labelsFor(lang);
+  const k = kit(lang);
+
+  const logo = d.logo
+    ? {
+        type: 'img',
+        props: {
+          src: d.logo,
+          width: 112,
+          height: 112,
+          style: { borderRadius: 999, objectFit: 'cover', border: `3px solid ${C.gold}` }
+        }
+      }
+    : null;
+
+  const chips = d.values.slice(0, 3).map((v) => k.chip(v, { color: C.gold }));
+
+  const stats = d.openMissions
+    ? k.figure(d.openMissions, L.openMissionsWord(d.openMissions), C.green, d.members ? [L.partnersN(d.members)] : [])
+    : d.members
+      ? k.figure(d.members, L.partnersWord(d.members), C.green)
+      : el('div', {});
+
+  const body = k.titleBlock(d.name, d.tagline ? plain(d.tagline, 150) : null, chips, stats);
+  const lead = d.openMissions ? L.joinRikmaLead : L.rikmaLeadQuiet;
+  return k.frame(k.header(L.kindRikma, null, logo), body, k.footer(lead, d.path));
+}
+
+/* ----------------------------------------------------------------------- */
+/* site pages (home, the consensus page, the partnership guide)             */
+/* ----------------------------------------------------------------------- */
+
+export type SiteCardCopy = { kicker: string; title: string; sub: string };
+
+/**
+ * A fixed page of the site, in the page's own words (its title and lead, read
+ * from the page's translation file by the route). Replaces the 512px square
+ * logo that every page without a card of its own used to unfurl as.
+ */
+export function siteCard(copy: SiteCardCopy, path: string, lang: OgLang): OgNode {
+  const k = kit(lang);
+  const body = col(
+    { width: '100%' },
+    text(copy.title, { fontSize: titleSize(copy.title), fontWeight: 700, lineHeight: 1.15 }, 2),
+    copy.sub ? text(plain(copy.sub, 190), { fontSize: 30, color: C.muted, marginTop: 18, lineHeight: 1.35 }, 3) : null
+  );
+  return k.frame(k.header(copy.kicker), body, k.footer('', path));
 }
