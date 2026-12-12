@@ -26,6 +26,15 @@
   "matchedWaysHeadline": "طرق العمل المتطابقة",
   "missingWaysHeadline": "طرق العمل الناقصة",
   "extraWaysHeadline": "طرق عمل إضافية",
+  "reqCompare": {
+    "matchCount": "{{matched}} من {{total}}",
+    "noneHeldSkills": "لا يملك المرشّح أيًّا من المهارات المطلوبة",
+    "noneHeldRoles": "لا يملك المرشّح أيًّا من الأدوار المطلوبة",
+    "noneHeldWays": "لا يملك المرشّح أيًّا من طرق العمل المطلوبة",
+    "notRequiredSkills": "لم تُطلب مهارات لهذه المهمة. مهارات المرشّح:",
+    "notRequiredRoles": "لم يُطلب دور لهذه المهمة. أدوار المرشّح:",
+    "notRequiredWays": "لم تُطلب طرق عمل لهذه المهمة. طرق عمل المرشّح:"
+  },
   "nameLabel": "الاسم:",
   "hoursLabel": "ساعات:",
   "perhourLabel": "في الساعة:",
