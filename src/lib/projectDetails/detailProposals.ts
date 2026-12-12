@@ -15,12 +15,22 @@ export function sameName(a: unknown, b: unknown): boolean {
  * `<p style="text-align: right">x</p>` for a stored plain `x` as soon as the
  * field is touched, which is not an edit. Inline formatting (bold, links)
  * is kept, so a formatting change still counts.
+ *
+ * Two more things the editor adds on load and a member never typed:
+ *  - its own attributes — `target`/`rel`/`class` on every link, `style` on a
+ *    block. Only a link's href is content; every other attribute is dropped.
+ *  - entities: a stored plain `&` comes back as `&amp;`. Both sides are
+ *    decoded, after the tags are normalised, so `&lt;b&gt;` stays text-equal.
  */
+const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ' };
+
 export function normalizeRichText(v: unknown): string {
   return blank(v)
     .replace(/<\/?p\b[^>]*>/gi, ' ')
     .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/&nbsp;/g, ' ')
+    .replace(/<a\b[^>]*?\bhref\s*=\s*(["'])(.*?)\1[^>]*>/gi, '<a href="$2">')
+    .replace(/<(?!a\b)([a-z][a-z0-9]*)\b[^>]*>/gi, '<$1>')
+    .replace(/&(amp|lt|gt|quot|apos|#39|nbsp);/g, (_, e: string) => ENTITIES[e])
     .replace(/\s+/g, ' ')
     .trim();
 }

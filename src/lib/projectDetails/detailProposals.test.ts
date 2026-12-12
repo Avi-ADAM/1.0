@@ -14,6 +14,19 @@ describe('sameRichText', () => {
     expect(sameRichText(null, '')).toBe(true);
     expect(sameRichText('<p></p>', null)).toBe(true);
   });
+  it('what the editor adds on load is not an edit: link attributes, styles, entities', () => {
+    expect(
+      sameRichText(
+        '<p style="text-align: right">פרטים: <a target="_blank" rel="noopener noreferrer nofollow" class="text-barbi underline decoration-gold" href="https://stav-group.com">stav-group.com</a> &amp; עוד</p>',
+        '<p>פרטים: <a href="https://stav-group.com">stav-group.com</a> & עוד</p>'
+      )
+    ).toBe(true);
+    expect(sameRichText('<p>כיתה &amp; חדר "צ\'אט"</p>', 'כיתה & חדר "צ\'אט"')).toBe(true);
+    expect(sameRichText('<p><strong style="color:red">שלום</strong></p>', '<strong>שלום</strong>')).toBe(true);
+  });
+  it('a changed link target is still an edit', () => {
+    expect(sameRichText('<p><a href="https://a.test">x</a></p>', '<p><a href="https://b.test">x</a></p>')).toBe(false);
+  });
   it('a word or formatting change still counts', () => {
     expect(sameRichText('<p>שלום עולם</p>', 'שלום')).toBe(false);
     expect(sameRichText('<p><strong>שלום</strong></p>', '<p>שלום</p>')).toBe(false);
