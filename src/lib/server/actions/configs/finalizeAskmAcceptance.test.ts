@@ -11,7 +11,10 @@ vi.mock('../helpers/runResourceAskmAcceptance.js', () => ({
   runResourceAskmAcceptance: runAcceptance,
   activateRecurringEngine: vi.fn(async () => {})
 }));
-vi.mock('../../nego/timegrama.js', () => ({ ensureCandidacyTimegrama: vi.fn(async () => 'tg1') }));
+vi.mock('../../nego/timegrama.js', () => ({
+  ensureCandidacyTimegrama: vi.fn(async () => 'tg1'),
+  ensureCandidacyClock: vi.fn(async () => ({ id: 'tg1', created: false, deadline: null })),
+}));
 vi.mock('$lib/server/deal/offerDeal.js', () => ({ loadCandidacyDeal: vi.fn(async () => null) }));
 
 import { finalizeAskmAcceptanceConfig } from './finalizeAskmAcceptance';

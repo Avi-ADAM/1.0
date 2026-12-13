@@ -2,7 +2,7 @@ import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../../nego/candidacyVote.js';
 import { ActionError } from '../errors.js';
-import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
+import { voteAndOpenClock } from '../../nego/firstYes.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 /**
@@ -36,7 +36,7 @@ import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
  * When that lands, reqtom's "not in favor" button should open the negotiation
  * panel instead of calling this, and this action stays only for legacy rows.
  */
-const voteOnAskmHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+const voteOnAskmHandler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
   // `order` and `existingVotes` are still accepted from older cards and ignored:
   // the round is the standing one and the list is the DB's (nego/candidacyVote.ts).
   // The card's copy used to be written back whole — deleting any vote cast since
@@ -72,7 +72,11 @@ const voteOnAskmHandler: ActionExecutionHandler = async (params, context, { stra
   // not mature terms somebody objected to — and while the objection stands the
   // gate refuses to approve anyway, so an existing clock closes harmlessly.
   if (voteWhat) {
-    await ensureCandidacyTimegrama(strapi, context, { side: 'askm', id: String(askmId) });
+    await voteAndOpenClock(strapi, context, { side: 'askm', id: String(askmId) }, {
+      voterId: context.userId,
+      approvable: vote.gate.approvable,
+      allMembersYes: vote.allMembersYes
+    }, notifier);
   }
 
   return {

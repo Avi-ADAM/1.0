@@ -23,7 +23,7 @@ import {
   runResourceAskmAcceptance,
   activateRecurringEngine,
 } from '../helpers/runResourceAskmAcceptance.js';
-import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
+import { voteAndOpenClock } from '../../nego/firstYes.js';
 import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../../nego/candidacyVote.js';
 import { loadCandidacyDeal } from '$lib/server/deal/offerDeal.js';
 import { askmSpId, askmTakerApplied } from '../../nego/askmAssigned.js';
@@ -31,7 +31,7 @@ import { ActionError } from '../errors.js';
 import { ensureAcceptanceMaap } from '$lib/server/resources/acceptanceMaap';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
-const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
   const {
     variant,           // 'solo' | 'allVoted' | 'partial' — the card's guess, see above
     openMashaabimId,
@@ -103,7 +103,12 @@ const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, con
   const ready = vote.gate.takerYes && vote.gate.clientYes && vote.allMembersYes;
   if (!ready || !canMaterialize) {
     await run('133addVoteToAskm', { id: askmId, vots: vote.vots });
-    await ensureCandidacyTimegrama(strapi, context, { side: 'askm', id: String(askmId) });
+    // The first yes on this round starts the clock — and the candidate hears it
+    // now. Only when silence can finish it: the clock materializes through the Sp.
+    await voteAndOpenClock(strapi, context, { side: 'askm', id: String(askmId) }, {
+      voterId: context.userId,
+      approvable: vote.gate.approvable && canMaterialize,
+    }, notifier);
     return {
       data: {
         askmId,

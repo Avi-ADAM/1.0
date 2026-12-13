@@ -110,6 +110,22 @@ describe('silenceOutcome', () => {
     expect(silenceOutcome(s, [])).toEqual({ action: 'mature' });
   });
 
+  it('the original request matures once a member of the shop said yes to it', () => {
+    const s = buildQuoteState(request(20), members);
+    const yes = [{ what: true, order: 0, userId: GROCER }];
+    expect(silenceOutcome(s, yes, members)).toEqual({ action: 'mature' });
+    // Not the customer's own yes, and not without knowing who the members are.
+    expect(silenceOutcome(s, [{ what: true, order: 0, userId: CUSTOMER }], members).action).toBe('close');
+    expect(silenceOutcome(s, yes).action).toBe('close');
+    // An objection to it stops it.
+    expect(silenceOutcome(s, [...yes, { what: false, order: 0, userId: '9' }], [...members, '9']).action).toBe('close');
+  });
+
+  it('an open price never matures, whoever said yes', () => {
+    const s = buildQuoteState(request(null), members);
+    expect(silenceOutcome(s, [{ what: true, order: 0, userId: GROCER }], members).action).toBe('close');
+  });
+
   it('an objection to the current round stops it; one to an older round does not', () => {
     const s = buildQuoteState(request(null, [nego(1, GROCER, 85), nego(2, CUSTOMER, 75)]), members);
     expect(silenceOutcome(s, [{ what: false, order: 2, userId: GROCER }]).action).toBe('close');

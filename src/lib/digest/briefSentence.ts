@@ -22,6 +22,7 @@ export type BriefClauseKey =
   | 'waiting'
   | 'caughtUp'
   | 'silence'
+  | 'backed'
   | 'missions'
   | 'overdue'
   | 'leads'
@@ -33,7 +34,7 @@ export interface BriefClause {
   key: BriefClauseKey;
   /** Interpolated into the string (`{{count}}`). */
   count?: number;
-  /** ISO time a clause names (`silence`): the renderer formats it in the reader's locale. */
+  /** ISO time a clause names (`silence`, `backed`): the renderer formats it in the reader's locale. */
   at?: string;
   /** Where the clause leads, when there is one place to act on it. */
   href?: string;
@@ -81,6 +82,13 @@ export function briefClauses(
 
   if (!payload) return out;
   const s = payload.sections;
+
+  // Good news first: the reader's own applications a member said yes to, and
+  // when silence approves the nearest one (PLAN_DAILY_DIGEST §4.7).
+  const backed = s.backed;
+  if (backed && backed.count > 0 && backed.items[0]) {
+    out.push({ key: 'backed', count: backed.count, at: backed.items[0].deadline, href: backed.items[0].url });
+  }
 
   if (s.missions.active > 0) out.push({ key: 'missions', count: s.missions.active, href: '/lev?focus=mtaha' });
   if (s.tasks.overdue > 0) out.push({ key: 'overdue', count: s.tasks.overdue, href: '/myacts' });

@@ -22,12 +22,13 @@ import { emptySuggestionSummary, processSuggestions, type SuggestionSummary } fr
 import { emptyWhatsNew, processWhatsNew, resolveSince, type WhatsNewSummary } from '$lib/digest/whatsNew.js';
 import { emptyWorkSummary, processWork, type WorkSummary } from '$lib/digest/work.js';
 import { emptyLeadsDigest, processLeads, type LeadsDigest } from '$lib/digest/leads.js';
+import { emptyBackedSummary, processBacked, type BackedSummary } from '$lib/digest/backed.js';
 import type { DigestContact } from '$lib/digest/policy.js';
 import { hubFeedNotices } from '$lib/notices/hub';
 import { reportStalledClocks } from '$lib/server/notices/stalledClocks';
 
 export type DigestDoor = 'session' | 'service';
-export type DigestPart = 'hub' | 'work' | 'suggestions' | 'whatsNew' | 'leads';
+export type DigestPart = 'hub' | 'work' | 'suggestions' | 'whatsNew' | 'leads' | 'backed';
 
 const QIDS: Record<DigestDoor, Record<DigestPart, string>> = {
   session: {
@@ -35,14 +36,16 @@ const QIDS: Record<DigestDoor, Record<DigestPart, string>> = {
     work: '340digestWork',
     suggestions: '341digestSuggestions',
     whatsNew: '342digestWhatsNew',
-    leads: '348digestLeads'
+    leads: '348digestLeads',
+    backed: '493digestBacked'
   },
   service: {
     hub: '347digestHubSummaryFor',
     work: '343digestWorkFor',
     suggestions: '344digestSuggestionsFor',
     whatsNew: '345digestWhatsNewFor',
-    leads: '349digestLeadsFor'
+    leads: '349digestLeadsFor',
+    backed: '494digestBackedFor'
   }
 };
 
@@ -125,6 +128,9 @@ export function startDigestReads(uid: string, opts: CollectOptions, hubRaw?: Pro
     // Enquiries waiting on the reader (PLAN_LEADS §4.4). Before the leads
     // schema is deployed this read fails — the brief then simply has no line.
     leads: settle(q(qids.leads).then((raw) => processLeads(raw, uid, now)), emptyLeadsDigest()),
+    // The reader's own applications a member already said yes to (§4.7). Its
+    // own read: if it fails, the brief only loses this line.
+    backed: settle(q(qids.backed).then((raw) => processBacked(raw, uid, now)), emptyBackedSummary()),
     /**
      * Only meaningful on the service door, where 343 selects the fields.
      * Settled like the rest: the hub never awaits it, and an unawaited
@@ -155,6 +161,7 @@ export interface CollectedDigest {
   suggestions: SuggestionSummary;
   whatsNew: WhatsNewSummary;
   leads: LeadsDigest;
+  backed: BackedSummary;
   /** Parts whose read failed, with the reason. Empty ⇔ the payload is whole. */
   failed: Partial<Record<DigestPart, string>>;
 }
@@ -165,12 +172,13 @@ export async function composeFromReads(
   reads: ReturnType<typeof startDigestReads>,
   { lang, now = Date.now() }: { lang?: string | null; now?: number } = {}
 ): Promise<CollectedDigest> {
-  const [hub, work, suggestions, whatsNew, leads] = await Promise.all([
+  const [hub, work, suggestions, whatsNew, leads, backed] = await Promise.all([
     reads.hub,
     reads.work,
     reads.suggestions,
     reads.whatsNew,
-    reads.leads
+    reads.leads,
+    reads.backed
   ]);
   const failed: CollectedDigest['failed'] = {};
   if (hub.error) failed.hub = hub.error;
@@ -178,6 +186,7 @@ export async function composeFromReads(
   if (suggestions.error) failed.suggestions = suggestions.error;
   if (whatsNew.error) failed.whatsNew = whatsNew.error;
   if (leads.error) failed.leads = leads.error;
+  if (backed.error) failed.backed = backed.error;
 
   const payload = composeDigest({
     userId: uid,
@@ -187,6 +196,7 @@ export async function composeFromReads(
     suggestions: suggestions.value,
     whatsNew: whatsNew.value,
     leads: leads.value,
+    backed: backed.value,
     now
   });
   return {
@@ -197,6 +207,7 @@ export async function composeFromReads(
     suggestions: suggestions.value,
     whatsNew: whatsNew.value,
     leads: leads.value,
+    backed: backed.value,
     failed
   };
 }

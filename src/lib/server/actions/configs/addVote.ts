@@ -7,12 +7,12 @@
 
 import { quorumIds } from '$lib/server/stake/quorum';
 import { execFromContext } from '$lib/server/archive/exec.js';
-import { loadQuote } from '../../sheirut/quote.js';
+import { loadQuote, ensureQuoteClock } from '../../sheirut/quote.js';
 import { providerCanApprove } from '$lib/sheirut/quoteState';
 import type { ActionConfig, ActionExecutionHandler } from '../types';
 import { createSheirutFromPendingConfig } from './createSheirutFromPending';
 import { addVoteConsentSpec } from '$lib/consent/specs/addVote';
-import { ensureCandidacyTimegrama } from '../../nego/timegrama';
+import { voteAndOpenClock, announceRequestFirstYes } from '../../nego/firstYes';
 import { evaluateCandidacyVote, assertStandingRound, candidacyQuorum } from '../../nego/candidacyVote';
 import { ActionError } from '../errors.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
@@ -93,8 +93,14 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
 
     // A rikma member has now engaged with this candidacy → start the auto-approval
     // clock if it isn't already running (external-candidate timegrama is deferred
-    // to here; Path A/B1). No-op-safe; never blocks the vote.
-    await ensureCandidacyTimegrama(strapi, context, { side: 'ask', id });
+    // to here; Path A/B1). No-op-safe; never blocks the vote. When this yes is
+    // the one that started it, the candidate hears so now, not at the end.
+    await voteAndOpenClock(strapi, context, { side: 'ask', id }, {
+      voterId: userId,
+      approvable: vote.gate.approvable,
+      allMembersYes: vote.allMembersYes,
+      assignedOffer: attrs.open_mission?.data?.attributes?.isRishon === true
+    }, util.notifier);
 
     const strapiVote = {
       what: true,
@@ -321,6 +327,37 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
       }
     }
 
+    // A customer's purchase request (not a service proposal) that just got its
+    // first member yes on the version on the table: from now the rest of the
+    // rikma's silence completes it, so the clock runs — and the customer hears
+    // it now, while it is warm, not only when the deal opens.
+    const isFirstMemberYes =
+      memberIds.includes(String(userId)) &&
+      !otherVotes.some((v: any) => {
+        const at = v.attributes?.order !== undefined && v.attributes?.order !== null ? Number(v.attributes.order) : 0;
+        const by = String(v.attributes?.users_permissions_user?.data?.id ?? v.attributes?.users_permissions_user?.id ?? '');
+        const yes = v.attributes?.what === true || v.attributes?.what === 'true' || v.attributes?.what === 1;
+        return yes && at === finalVoteOrder && memberIds.includes(by);
+      });
+    if (quote && !quote.closed && isFirstMemberYes && finalVoteOrder === quote.state.order) {
+      const clock = await ensureQuoteClock(strapi as any, quote);
+      if (clock.deadline) {
+        await announceRequestFirstYes(
+          {
+            kind: 'product',
+            customerId: quote.customerId,
+            voterId: userId,
+            name: quote.productName,
+            projectName: quote.projectName,
+            deadline: clock.deadline,
+            url: `/deals/request/${quote.id}`
+          },
+          context.fetch,
+          util.notifier
+        );
+      }
+    }
+
     return {
       data: { id, vots: allVotes, success: true, message: 'Vote recorded' },
       updateStrategy: {
@@ -374,9 +411,36 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
     // ran out (every askwant filed before this branch existed) has nothing left
     // to mature it on the rest's silence. Give it a fresh restime.
     const clock = attrs.timegrama?.data;
-    if (changed && !allYes && (!clock || clock.attributes?.done === true)) {
-      const dueAt = new Date(Date.now() + restimeToMs(project.attributes?.restime)).toISOString();
+    const clockRuns = !!clock && clock.attributes?.done !== true;
+    let dueAt: string | null = clockRuns ? (clock.attributes?.date ?? null) : null;
+    if (changed && !allYes && !clockRuns) {
+      dueAt = new Date(Date.now() + restimeToMs(project.attributes?.restime)).toISOString();
       await strapi.execute('300createTimegramaForAskwant', { date: dueAt, askwantId: String(id) }, undefined, context.fetch);
+    }
+
+    // The first member's yes is the one D2 waits for: from here the rest's
+    // silence approves the request, so the asker hears it now.
+    const sheirutRow = attrs.sheirut?.data;
+    const hadMemberYes = (attrs.vots ?? []).some(
+      (v: any) => v?.what === true && memberIds.includes(String(v?.users_permissions_user?.data?.id ?? v?.users_permissions_user ?? ''))
+    );
+    if (
+      changed && !allYes && !hadMemberYes &&
+      sheirutRow?.attributes?.isApruved === true && sheirutRow?.attributes?.archived !== true
+    ) {
+      await announceRequestFirstYes(
+        {
+          kind: 'askwant',
+          customerId: attrs.users_permissions_user?.data?.id ?? null,
+          voterId: userId,
+          name: sheirutRow.attributes?.name ?? null,
+          projectName: project.attributes?.projectName ?? null,
+          deadline: dueAt,
+          url: `/askwant/${id}`
+        },
+        context.fetch,
+        util.notifier
+      );
     }
 
     // Every member signed: the explicit twin of the clock's one-yes-plus-silence.

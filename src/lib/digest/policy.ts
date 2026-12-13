@@ -137,7 +137,8 @@ export function isUnchanged(current: DigestCounts, last: DigestCounts | null | u
     'dueSoon',
     'suggestions',
     'freshSuggestions',
-    'leadsAttention'
+    'leadsAttention',
+    'backed'
   ];
   return keys.every((k) => (current[k] ?? 0) === (last[k] ?? 0));
 }

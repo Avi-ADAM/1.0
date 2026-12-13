@@ -22,6 +22,8 @@ export const qidsAccess = {
   '346digestAudience': { allow: ['serviceAdmin'] },
   '347digestHubSummaryFor': { allow: ['serviceAdmin'] },
   '348digestLeads': { allow: ['user', 'serviceAdmin'] },
+  '493digestBacked': { allow: ['user', 'serviceAdmin'] },
+  '494digestBackedFor': { allow: ['serviceAdmin'] },
   '349digestLeadsFor': { allow: ['serviceAdmin'] },
   // getMyUpdates (MCP, no session): the `$uid` twins of 421/394/423/123 — serviceAdmin only.
   '428myWishNoticesFor': { allow: ['serviceAdmin'] },

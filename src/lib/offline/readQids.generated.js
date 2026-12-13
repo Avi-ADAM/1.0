@@ -238,6 +238,8 @@ export const READ_QIDS = [
   "487backfillMaagadim",
   "48GetServiceById",
   "491meetingGuests",
+  "493digestBacked",
+  "494digestBackedFor",
   "49GetProjectById",
   "50GetOpenMashaabimById",
   "51GetOpenMissionById",
@@ -556,5 +558,6 @@ export const READ_QIDS = [
   "tasksApiActByExternalId",
   "tasksApiActStatus",
   "tasksApiProjectRefs",
-  "typingNameFor"
+  "typingNameFor",
+  "valueNoticeSeenFor"
 ];

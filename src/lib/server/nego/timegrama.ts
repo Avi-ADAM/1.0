@@ -37,20 +37,31 @@ export interface EnsureTimegramaOpts {
   reset?: boolean;
 }
 
+export interface CandidacyClock {
+  /** The active timegrama, or null when it could not be read or written. */
+  id: string | null;
+  /** True only when this call opened the clock — the rikma's first engagement with the round. */
+  created: boolean;
+  /** When silence matures the standing round: the new deadline, or the running clock's own date. */
+  deadline: string | null;
+}
+
 /**
  * Ensure a candidacy timegrama exists for an Ask/Askm. Creates one if none is
  * active; with `reset`, pushes an existing one's deadline forward. No-op-safe:
- * returns the timegrama id (or null on failure) and never throws.
+ * never throws. Says whether it opened the clock, which is the moment a
+ * candidate's application got its first yes (nego/firstYes.ts).
  */
-export async function ensureCandidacyTimegrama(
+export async function ensureCandidacyClock(
   strapi: StrapiExecutor,
   context: Ctx,
   opts: EnsureTimegramaOpts
-): Promise<string | null> {
+): Promise<CandidacyClock> {
   const { side, id } = opts;
   const idStr = String(id);
   const jwt = context.jwt;
   const fetchFn = context.fetch;
+  const none: CandidacyClock = { id: null, created: false, deadline: null };
 
   try {
     // Resolve restime (deadline window) if not supplied.
@@ -66,30 +77,41 @@ export async function ensureCandidacyTimegrama(
     // Look for an already-active timegrama.
     const getActive = side === 'ask' ? 'getActiveTimegramaForAsk' : 'getActiveTimegramaForAskm';
     const activeRes = await strapi.execute(getActive, { id: idStr }, jwt, fetchFn).catch(() => null);
-    const activeId = activeRes?.data?.timegramas?.data?.[0]?.id;
+    const active = activeRes?.data?.timegramas?.data?.[0];
+    const activeId = active?.id;
 
     if (activeId) {
       if (opts.reset) {
         await strapi.execute('mrResetTimegrama', { id: String(activeId), date }, jwt, fetchFn).catch(() => null);
+        return { id: String(activeId), created: false, deadline: date };
       }
-      return String(activeId);
+      return { id: String(activeId), created: false, deadline: active?.attributes?.date ?? null };
     }
 
     // None active → create one.
-    if (side === 'ask') {
-      const c = await strapi
-        .execute('82createTimegramaForAsk', { date, whatami: 'ask', askId: idStr }, jwt, fetchFn)
-        .catch(() => null);
-      return c?.data?.createTimegrama?.data?.id ?? null;
-    }
-    const c = await strapi
-      .execute('127createTimegramaForAskm', { date, askmId: idStr }, jwt, fetchFn)
-      .catch(() => null);
-    return c?.data?.createTimegrama?.data?.id ?? null;
+    const c =
+      side === 'ask'
+        ? await strapi
+            .execute('82createTimegramaForAsk', { date, whatami: 'ask', askId: idStr }, jwt, fetchFn)
+            .catch(() => null)
+        : await strapi
+            .execute('127createTimegramaForAskm', { date, askmId: idStr }, jwt, fetchFn)
+            .catch(() => null);
+    const newId = c?.data?.createTimegrama?.data?.id;
+    return newId ? { id: String(newId), created: true, deadline: date } : none;
   } catch (e) {
     console.error('ensureCandidacyTimegrama failed', e);
-    return null;
+    return none;
   }
+}
+
+/** `ensureCandidacyClock` for callers that need only the timegrama id. */
+export async function ensureCandidacyTimegrama(
+  strapi: StrapiExecutor,
+  context: Ctx,
+  opts: EnsureTimegramaOpts
+): Promise<string | null> {
+  return (await ensureCandidacyClock(strapi, context, opts)).id;
 }
 
 /**
