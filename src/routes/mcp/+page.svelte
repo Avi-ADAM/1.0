@@ -126,6 +126,20 @@
     <a href="/terms" class="text-goldink hover:underline">{$t('common.footer.terms')}</a>
     <a href="/privacy" class="text-goldink hover:underline">{$t('common.footer.privacy')}</a>
   </p>
+
+  <!-- The 1lev1 listing on Glama's connector directory. The remote-server lists
+       that pick up connectors from Glama (awesome-remote-mcp-servers) only accept
+       a server whose own website links back to this listing - keep it. -->
+  <p class="mt-4" dir="ltr">
+    <a href="https://glama.ai/mcp/connectors/io.github.Avi-ADAM/1lev1" target="_blank" rel="noopener">
+      <img
+        src="https://glama.ai/mcp/connectors/io.github.Avi-ADAM/1lev1/badges/score.svg"
+        alt="1lev1 MCP connector on Glama"
+        height="20"
+        loading="lazy"
+      />
+    </a>
+  </p>
 </main>
 
 <style>
