@@ -96,7 +96,7 @@ function fakeStrapi(mission: MissionShape = {}) {
           data: { id: '5', attributes: { user_1s: { data: members.map((id) => ({ id })) } } },
         },
       };
-    return { json: async () => ({ data }) };
+    return { ok: true, status: 200, json: async () => ({ data }), text: async () => JSON.stringify({ data }) };
   };
 
   return { fetch, sent, matching: (t: string) => sent.filter((q) => q.includes(t)) };

@@ -221,7 +221,10 @@ describe('BlueprintReview — full detail before creation', () => {
 
   it('a mission row says hours × rate = value, and opens to its full detail', async () => {
     const { getAllByTestId, getByRole, getByDisplayValue, getByTestId, getByText } = render(BlueprintReview, { props: { session: series } });
-    expect(getAllByTestId('row-sum')[0].textContent).toContain('rikmaImport.row.calc:40,150,6,000');
+    // Money is formatted in the rikma's currency; Intl wraps it in bidi marks
+    // (U+200E/U+200F) and may use a no-break space, so compare the visible text.
+    const visible = (s: string | null) => (s ?? '').replace(/[\u200e\u200f\u061c]/g, '').replace(/\s+/g, ' ');
+    expect(visible(getAllByTestId('row-sum')[0].textContent)).toContain('rikmaImport.row.calc:40,150 ₪,6,000 ₪');
 
     const toggle = detailsToggle(getByRole, 'כתיבת תסריט');
     await fireEvent.click(toggle);

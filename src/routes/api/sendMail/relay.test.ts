@@ -165,7 +165,13 @@ const REVIEWED_PUBLIC_MAILERS: Record<string, string> = {
     'each mail claimed on its row before sending ($lib/server/events/cron.ts, cron.test.ts)',
   'src/routes/api/cron/signup-nudge/+server.ts':
     'cron, fails closed on CRON_SECRET (checkCron required); one fixed template to agreement signatories, ' +
-    'off until SIGNUP_NUDGE_SEND=true, each mail claimed on its row before sending ($lib/server/signupNudge/cron.ts)'
+    'off until SIGNUP_NUDGE_SEND=true, each mail claimed on its row before sending ($lib/server/signupNudge/cron.ts)',
+  'src/routes/api/exhibit/lead/+server.ts':
+    'public fair-stand lead form, so it cannot be internal-only; the visitor types their own address. Mails only ' +
+    'for a live signed signup token whose idea draft is still pending; one fixed, escaped template ' +
+    '(name ≤80 and idea ≤120 chars, single-line subject) with the link to that draft; once per draft and address, ' +
+    '3 per address a day (ExhibitMailThrottle); 5 calls an hour per IP from a phone, the stand pass cookie from ' +
+    'the kiosk; off with EXHIBIT_MAILS_ENABLED=false ($lib/server/exhibit/visitorMail.ts, visitorMail.test.ts)'
 };
 
 const ROOT = join(__dirname, '../../../..');
