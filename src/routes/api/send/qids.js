@@ -15530,7 +15530,7 @@ ${PROMO_DECISION_FIELDS}
       sort: "createdAt:desc"
     ) {
       data { id attributes {
-        name price quant kindOf origin createdAt lat lng radius
+        name price pricingMode estimatedPrice priceMin priceMax quant kindOf origin createdAt lat lng radius
         pic { data { attributes { url formats } } }
         location { lat lng radius location_hint location_mode }
         owner_user { data { id attributes { currency username nameLatin nameArabic nameCyrillic nameHebrew } } }

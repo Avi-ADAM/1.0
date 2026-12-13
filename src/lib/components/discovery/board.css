@@ -300,6 +300,115 @@ html.personal .directory.board .mini {
   color: var(--board-ink);
 }
 
+/* ── Products: pinned polaroids with a price tag on a string ───────────────
+ * Same board, but a product is something you can see, so each card is a
+ * photo: white frame, wide bottom margin for the name, a strip of tape
+ * instead of a pin, and a manila price tag hanging off the corner. */
+
+html.personal .directory.board .cards.polaroids {
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 3rem 2.25rem;
+}
+html.personal .directory.board .polaroids .card {
+  --note: #fffdf8;
+  background: #fffdf8;
+  padding: 0.7rem 0.7rem 0;
+  border-radius: 2px;
+}
+html.personal .directory.board .polaroids .card:nth-child(n)::before {
+  top: -12px;
+  width: 5.5rem;
+  height: 24px;
+  border-radius: 0;
+  background: rgba(238, 232, 170, 0.82);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  transform: rotate(-3deg);
+}
+html.personal .directory.board .polaroids .card:nth-child(3n + 2)::before {
+  background: rgba(251, 207, 232, 0.85);
+  transform: rotate(4deg);
+}
+html.personal .directory.board .polaroids .card img,
+html.personal .directory.board .polaroids .pic-fallback {
+  height: 11rem;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+html.personal .directory.board .polaroids .pic-fallback {
+  background: linear-gradient(135deg, #fcf6ba, #eee8aa 55%, #fbcfe8);
+  color: var(--board-gold-ink);
+}
+html.personal .directory.board .polaroids .card-body {
+  position: static;
+  padding: 0.75rem 0.2rem 0.5rem;
+  text-align: center;
+  align-items: center;
+}
+html.personal .directory.board .polaroids .card-body h2 {
+  font-family: var(--font-display, 'Sababa', serif);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+html.personal .directory.board .polaroids .place {
+  opacity: 1;
+  color: #52493e;
+}
+html.personal .directory.board .polaroids .badges {
+  justify-content: center;
+}
+/* The price tag hangs off the photo's top corner on a string. */
+html.personal .directory.board .polaroids .badge.price {
+  position: absolute;
+  top: 1.6rem;
+  inset-inline-end: -0.8rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 11rem;
+  padding: 0.4rem 0.75rem;
+  padding-inline-start: 1.35rem;
+  border: 1px solid rgba(87, 64, 16, 0.35);
+  border-radius: 4px;
+  background: #f3dfa2;
+  animation: none;
+  color: var(--board-gold-ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+  transform: rotate(7deg);
+  box-shadow: 0 4px 8px rgba(40, 25, 5, 0.35);
+}
+html.personal .directory.board .polaroids .badge.price::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.45rem;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #c49a63;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+html.personal .directory.board .polaroids .badge.price::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0.55rem;
+  bottom: 50%;
+  width: 1.5px;
+  height: 1.6rem;
+  background: #8a6a3a;
+  transform-origin: bottom center;
+  transform: rotate(-35deg);
+}
+html.personal .directory.board .polaroids .badge.price.quote {
+  background: #fbcfe8;
+  color: #8a0050;
+  font-size: 0.8rem;
+}
+html.personal .directory.board .polaroids .card-actions {
+  justify-content: center;
+}
+
 /* ── The invitation at the bottom: one more pinned note ─────────────────── */
 
 html.personal .directory.board .join-banner {

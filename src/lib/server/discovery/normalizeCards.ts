@@ -6,6 +6,7 @@
  * to aggregate counts here, never in the browser.
  */
 
+import { priceTag, type PriceTag } from '$lib/products/priceTag';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { normalizeCode, DEFAULT_CURRENCY, type CurrencyCode } from '$lib/money/currencies.js';
 import { resolveLocation } from '../map/normalizeMapItems.js';
@@ -240,6 +241,8 @@ export type ProductCard = {
   id: string;
   name: string;
   price: number | null;
+  /** What the price tag may claim — a quote product is never "0" ($lib/products/priceTag). */
+  priceTag: PriceTag;
   quant: number | null;
   kindOf: string | null;
   personal: boolean;
@@ -272,6 +275,13 @@ export function normalizeProductCard(node: StrapiNode): ProductCard | null {
     id: String(node.id),
     name: a.name,
     price: num(a.price),
+    priceTag: priceTag({
+      price: num(a.price),
+      pricingMode: a.pricingMode ?? null,
+      estimatedPrice: num(a.estimatedPrice),
+      priceMin: num(a.priceMin),
+      priceMax: num(a.priceMax)
+    }),
     quant: num(a.quant),
     kindOf: a.kindOf ?? null,
     personal,
