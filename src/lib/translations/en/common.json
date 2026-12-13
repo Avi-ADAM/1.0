@@ -26,6 +26,15 @@
   "matchedWaysHeadline": "Matched workways",
   "missingWaysHeadline": "Missing workways",
   "extraWaysHeadline": "Extra workways",
+  "reqCompare": {
+    "matchCount": "{{matched}} of {{total}}",
+    "noneHeldSkills": "The candidate has none of the required skills",
+    "noneHeldRoles": "The candidate has none of the requested roles",
+    "noneHeldWays": "The candidate has none of the requested work ways",
+    "notRequiredSkills": "No skills were required for this mission. The candidate's skills:",
+    "notRequiredRoles": "No role was requested for this mission. The candidate's roles:",
+    "notRequiredWays": "No work ways were requested for this mission. The candidate's work ways:"
+  },
   "nameLabel": "Name:",
   "hoursLabel": "Hours:",
   "perhourLabel": "Per hour:",

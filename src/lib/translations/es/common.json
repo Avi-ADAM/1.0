@@ -27,6 +27,15 @@
   "matchedWaysHeadline": "Formas de trabajo coincidentes",
   "missingWaysHeadline": "Formas de trabajo faltantes",
   "extraWaysHeadline": "Formas de trabajo adicionales",
+  "reqCompare": {
+    "matchCount": "{{matched}} de {{total}}",
+    "noneHeldSkills": "La persona candidata no tiene ninguna de las habilidades requeridas",
+    "noneHeldRoles": "La persona candidata no tiene ninguno de los roles solicitados",
+    "noneHeldWays": "La persona candidata no tiene ninguna de las formas de trabajo solicitadas",
+    "notRequiredSkills": "Esta misión no requería habilidades. Habilidades de la persona candidata:",
+    "notRequiredRoles": "Esta misión no solicitaba un rol. Roles de la persona candidata:",
+    "notRequiredWays": "Esta misión no solicitaba formas de trabajo. Formas de trabajo de la persona candidata:"
+  },
   "nameLabel": "Nombre:",
   "hoursLabel": "Horas:",
   "perhourLabel": "Por hora:",

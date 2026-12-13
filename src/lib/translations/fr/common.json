@@ -26,6 +26,15 @@
   "matchedWaysHeadline": "Façons de travailler correspondantes",
   "missingWaysHeadline": "Façons de travailler manquantes",
   "extraWaysHeadline": "Façons de travailler supplémentaires",
+  "reqCompare": {
+    "matchCount": "{{matched}} sur {{total}}",
+    "noneHeldSkills": "La personne candidate n’a aucune des compétences requises",
+    "noneHeldRoles": "La personne candidate n’a aucun des rôles demandés",
+    "noneHeldWays": "La personne candidate n’a aucune des façons de travailler demandées",
+    "notRequiredSkills": "Aucune compétence n’était requise pour cette mission. Compétences de la personne candidate :",
+    "notRequiredRoles": "Aucun rôle n’était demandé pour cette mission. Rôles de la personne candidate :",
+    "notRequiredWays": "Aucune façon de travailler n’était demandée pour cette mission. Façons de travailler de la personne candidate :"
+  },
   "nameLabel": "Nom :",
   "hoursLabel": "Heures :",
   "perhourLabel": "De l’heure :",

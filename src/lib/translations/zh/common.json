@@ -26,6 +26,15 @@
   "matchedWaysHeadline": "匹配的工作方式",
   "missingWaysHeadline": "缺少的工作方式",
   "extraWaysHeadline": "额外的工作方式",
+  "reqCompare": {
+    "matchCount": "{{matched}} / {{total}}",
+    "noneHeldSkills": "候选人不具备任何所需技能",
+    "noneHeldRoles": "候选人不具备任何所需角色",
+    "noneHeldWays": "候选人不具备任何所需工作方式",
+    "notRequiredSkills": "此任务未要求技能。候选人的技能：",
+    "notRequiredRoles": "此任务未要求角色。候选人的角色：",
+    "notRequiredWays": "此任务未要求工作方式。候选人的工作方式："
+  },
   "nameLabel": "名称：",
   "hoursLabel": "小时：",
   "perhourLabel": "每小时：",

@@ -26,6 +26,15 @@
   "matchedWaysHeadline": "דרכי עבודה תואמות",
   "missingWaysHeadline": "דרכי עבודה חסרות",
   "extraWaysHeadline": "דרכי עבודה נוספות",
+  "reqCompare": {
+    "matchCount": "{{matched}} מתוך {{total}}",
+    "noneHeldSkills": "למועמד/ת אין אף אחד מהכישורים הנדרשים",
+    "noneHeldRoles": "למועמד/ת אין אף אחד מהתפקידים המבוקשים",
+    "noneHeldWays": "למועמד/ת אין אף אחת מדרכי העבודה המבוקשות",
+    "notRequiredSkills": "לא נדרשו כישורים למשימה זו. הכישורים של המועמד/ת:",
+    "notRequiredRoles": "לא התבקש תפקיד למשימה זו. התפקידים של המועמד/ת:",
+    "notRequiredWays": "לא התבקשו דרכי עבודה למשימה זו. דרכי העבודה של המועמד/ת:"
+  },
   "nameLabel": "שם:",
   "hoursLabel": "שעות:",
   "perhourLabel": "לשעה:",

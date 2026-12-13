@@ -14,6 +14,7 @@
   import MissionBackfillSummary from '../../mission/MissionBackfillSummary.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import OpeningMessageQuote from '$lib/components/candidacy/OpeningMessageQuote.svelte';
+  import RequirementCompare from '$lib/components/candidacy/RequirementCompare.svelte';
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
@@ -136,10 +137,10 @@
 
 
   import { t as trans } from '$lib/translations';
-  import Tile from '$lib/celim/tile.svelte';
   import { getProjectData } from '$lib/stores/projectStore';
-  function getSkillNames(arr) {
-    return arr.map((s) => s.attributes.skillName);
+  /** Names out of a Strapi relation (`{ data: [{ attributes }] }`), or []. */
+  function names(rel, field) {
+    return (rel?.data ?? []).map((x) => x?.attributes?.[field]);
   }
 </script>
 
@@ -399,181 +400,26 @@
       </div>
     {/if}
 
-    <!-- Skill Comparison Section -->
-    {#if skills?.data && userSkills?.data}
-      {#key skills.data.length + userSkills.data.length}
-        {@const required = getSkillNames(skills.data)}
-        {@const user = getSkillNames(userSkills.data)}
-        {@const matched = required.filter((s) => user.includes(s))}
-        {@const missing = required.filter((s) => !user.includes(s))}
-        {@const extra = user.filter((s) => !required.includes(s))}
-        <div>
-          <div class="mb-2 font-bold text-barbi text-lg">
-            {$trans('lev.cards.common.skneed')}
-          </div>
-          <div
-            class="border-2 border-barbi rounded-lg p-3 bg-gray-50 dark:bg-gray-800/50"
-          >
-            <div
-              class="mb-2 font-bold text-green-600 dark:text-green-400 text-sm"
-            >
-              {$trans('common.matchedSkillsHeadline')}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              {#each matched as skill}
-                <Tile sm={true} big={true} bg="green" word={skill} />
-              {/each}
-            </div>
-            {#if missing.length > 0}
-              <div
-                class="mt-3 mb-2 font-bold text-red-600 dark:text-red-400 text-sm"
-              >
-                {$trans('common.missingSkillsHeadline')}
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {#each missing as skill}
-                  <Tile sm={true} big={true} bg="red" word={skill} />
-                {/each}
-              </div>
-            {/if}
-            {#if extra.length > 0}
-              <div
-                class="mt-3 mb-2 font-bold text-blue-600 dark:text-blue-400 text-sm"
-              >
-                {$trans('common.extraSkillsHeadline')}
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {#each extra as skill}
-                  <Tile sm={true} big={true} bg="blue" word={skill} />
-                {/each}
-              </div>
-            {/if}
-          </div>
-        </div>
-      {/key}
-    {/if}
-
-    <!-- Role Comparison Section -->
-    {#if role?.data && userRole?.data}
-      {#key role.data.length + userRole.data.length}
-        {@const requiredRoles = role.data.map(
-          (r) => r.attributes.roleDescription
-        )}
-        {@const userRoles = userRole.data.map(
-          (r) => r.attributes.roleDescription
-        )}
-        {@const matchedRoles = requiredRoles.filter((r) =>
-          userRoles.includes(r)
-        )}
-        {@const missingRoles = requiredRoles.filter(
-          (r) => !userRoles.includes(r)
-        )}
-        {@const extraRoles = userRoles.filter(
-          (r) => !requiredRoles.includes(r)
-        )}
-        <div>
-          <div class="mb-2 font-bold text-barbi text-lg">
-            {$trans('lev.cards.common.rneed')}
-          </div>
-          <div
-            class="border-2 border-barbi rounded-lg p-3 bg-gray-50 dark:bg-gray-800/50"
-          >
-            <div
-              class="mb-2 font-bold text-green-600 dark:text-green-400 text-sm"
-            >
-              {$trans('common.matchedRolesHeadline')}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              {#each matchedRoles as roleDesc}
-                <Tile sm={true} big={true} bg="green" word={roleDesc} />
-              {/each}
-            </div>
-            {#if missingRoles.length > 0}
-              <div
-                class="mt-3 mb-2 font-bold text-red-600 dark:text-red-400 text-sm"
-              >
-                {$trans('common.missingRolesHeadline')}
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {#each missingRoles as roleDesc}
-                  <Tile sm={true} big={true} bg="red" word={roleDesc} />
-                {/each}
-              </div>
-            {/if}
-            {#if extraRoles.length > 0}
-              <div
-                class="mt-3 mb-2 font-bold text-blue-600 dark:text-blue-400 text-sm"
-              >
-                {$trans('common.extraRolesHeadline')}
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {#each extraRoles as roleDesc}
-                  <Tile sm={true} big={true} bg="blue" word={roleDesc} />
-                {/each}
-              </div>
-            {/if}
-          </div>
-        </div>
-      {/key}
-    {/if}
-
-    <!-- Workway Comparison Section -->
-    {#if workways?.data && userWorkway?.data}
-      {#key workways.data.length + userWorkway.data.length}
-        {@const requiredWays = workways.data.map(
-          (w) => w.attributes.workWayName
-        )}
-        {@const userWays = userWorkway.data.map(
-          (w) => w.attributes.workWayName
-        )}
-        {@const matchedWays = requiredWays.filter((w) => userWays.includes(w))}
-        {@const missingWays = requiredWays.filter((w) => !userWays.includes(w))}
-        {@const extraWays = userWays.filter((w) => !requiredWays.includes(w))}
-        <div>
-          <div class="mb-2 font-bold text-barbi text-lg">
-            {$trans('lev.cards.common.wwneed')}
-          </div>
-          <div
-            class="border-2 border-barbi rounded-lg p-3 bg-gray-50 dark:bg-gray-800/50"
-          >
-            <div
-              class="mb-2 font-bold text-green-600 dark:text-green-400 text-sm"
-            >
-              {$trans('common.matchedWaysHeadline')}
-            </div>
-            <div class="flex flex-wrap gap-2">
-              {#each matchedWays as wayName}
-                <Tile sm={true} big={true} bg="green" word={wayName} />
-              {/each}
-            </div>
-            {#if missingWays.length > 0}
-              <div
-                class="mt-3 mb-2 font-bold text-red-600 dark:text-red-400 text-sm"
-              >
-                {$trans('common.missingWaysHeadline')}
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {#each missingWays as wayName}
-                  <Tile sm={true} big={true} bg="red" word={wayName} />
-                {/each}
-              </div>
-            {/if}
-            {#if extraWays.length > 0}
-              <div
-                class="mt-3 mb-2 font-bold text-blue-600 dark:text-blue-400 text-sm"
-              >
-                {$trans('common.extraWaysHeadline')}
-              </div>
-              <div class="flex flex-wrap gap-2">
-                {#each extraWays as wayName}
-                  <Tile sm={true} big={true} bg="blue" word={wayName} />
-                {/each}
-              </div>
-            {/if}
-          </div>
-        </div>
-      {/key}
-    {/if}
+    <!-- Required vs held: skills, roles, work-ways. A box with nothing asked
+         and nothing held is not rendered; "asked but none held" is stated. -->
+    <RequirementCompare
+      kind="skills"
+      title={$trans('lev.cards.common.skneed')}
+      required={names(skills, 'skillName')}
+      held={names(userSkills, 'skillName')}
+    />
+    <RequirementCompare
+      kind="roles"
+      title={$trans('lev.cards.common.rneed')}
+      required={names(role, 'roleDescription')}
+      held={names(userRole, 'roleDescription')}
+    />
+    <RequirementCompare
+      kind="ways"
+      title={$trans('lev.cards.common.wwneed')}
+      required={names(workways, 'workWayName')}
+      held={names(userWorkway, 'workWayName')}
+    />
 
     <!-- Negotiation History Section -->
     <NegotiationHistory
