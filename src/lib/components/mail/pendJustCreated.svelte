@@ -67,7 +67,7 @@
     const instruction = {"he":`לרשותך ${houhe[restime]}  ${kind == "finiappmi" ? " לבחון את פרטי המשימה ולאשר את סיומה המוצלח או לערער אם לדעתך הביצוע לא הושלם" :  "בכדי להגיב על ההצעה ולנהל משא ומתן על פרטיה" }, לאחר מכן אם לא יהיו התנגדויות  ${kind == "finiappmi" ?  "המשימה": "ההצעה"} תאושר אוטומטית `,
                          "en":`you have ${houen[restime]} to ${kind == "finiappmi"? "validate that the work has complited,":"response and to negotiat the deatail's,"} after that if no obligation it will be aotomaticlly appruved`}
     const tovo = {"he":"להצבעה!","en":"vote now!"}
-    const src1 = "https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png"
+    const src1 = "https://1lev1.com/brand/icon-coin-192.png"
 	const previewText = {
         "he": `הצבעה על ${kind == "finiappmi"? "אישור סיום המשימה":"ההצעה"} של ${un} ברקמה ${pn}`,
         "en":`Vote for ${un}'s ${kind == "finiappmi"?"mission complition appruval":"suggestion"} on the rikma ${pn}`};

@@ -45,7 +45,7 @@ async function example1_basicEmailSending(context: ActionContext) {
     },
     metadata: {
       url: 'https://www.1lev1.com/lev',
-      icon: 'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png',
+      icon: 'https://1lev1.com/brand/icon-coin-192.png',
       priority: 'normal'
     }
   };

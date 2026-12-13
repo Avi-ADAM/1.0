@@ -265,7 +265,7 @@
   <!-- ── HEADER ─────────────────────────────────────────────────────── -->
   <header class="hdr">
     <div class="hdr-logo">
-      <img src="/coin-logo.png" class="hdr-coin" alt="1lev1" />
+      <img src="/brand/icon-coin.svg" class="hdr-coin" alt="1lev1" />
       <div class="hdr-brand">
         <span class="hdr-dot"></span>
         <span class="hdr-name">Concierge</span>

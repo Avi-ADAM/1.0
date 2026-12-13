@@ -34,7 +34,7 @@
   
     const headr = {"he":` שלום ${username}!`,"en":`hallo ${username}!`,"ar":`مرحبًا ${username}!`}
     const tovo = {"he":"לצפיה באתר!","en":"see now!","ar":"للمشاهدة في الموقع"}
-    const src1 = "https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png"
+    const src1 = "https://1lev1.com/brand/icon-coin-192.png"
 	
         const slogen = {
             "he":"1💗1 - קשה לבד? קל ביחד!",

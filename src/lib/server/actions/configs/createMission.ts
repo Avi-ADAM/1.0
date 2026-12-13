@@ -186,7 +186,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const projectName: string = projAttrs.projectName ?? '';
   const projectPic: string =
     projAttrs.profilePic?.data?.attributes?.url ??
-    'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
+    'https://1lev1.com/brand/icon-coin-192.png';
   const memberName = (id: unknown): string =>
     members.find((m) => String(m.id) === String(id))?.attributes?.username ?? '';
   const creatorName = memberName(userId);

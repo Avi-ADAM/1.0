@@ -146,9 +146,11 @@ const myErrorHandler = ({ error, event }) => {
 // or alternatively, if you don't have a custom error handler:
 // export const handleError = handleErrorWithSentry();
 
-// The Hebrew manifest, and the English one for every other locale.
-const HE_MANIFEST = "https://res.cloudinary.com/love1/raw/upload/v1749551626/manifest_with_new_routes_qktyc3.json?v=3";
-const EN_MANIFEST = "https://res.cloudinary.com/love1/raw/upload/v1749552534/eng-mani-updated_xpcxdf.json?v=2";
+// The Hebrew manifest, and the English one for every other locale. Served
+// from static/ (they used to live on Cloudinary, out of reach of the repo), so
+// the app icon they name - static/brand/ - changes with a commit.
+const HE_MANIFEST = "/manifest-he.json?v=4";
+const EN_MANIFEST = "/manifest-en.json?v=4";
 /** @type {Record<string, string>} */
 const manifestLink = Object.fromEntries(CODES.map((l) => [l, l === 'he' ? HE_MANIFEST : EN_MANIFEST]));
 

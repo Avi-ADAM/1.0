@@ -294,7 +294,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   const projectName: string = projAttrs.projectName ?? '';
   const projectPic: string =
     projAttrs.profilePic?.data?.attributes?.url ??
-    'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
+    'https://1lev1.com/brand/icon-coin-192.png';
   const creatorName: string =
     members.find((m) => String(m.id) === String(userId))?.attributes?.username ?? '';
   const effectiveRestime: string = (restime as string) || projAttrs.restime || 'feh';

@@ -185,7 +185,7 @@
 <div class="consensus-page" dir={$isRtl ? 'rtl' : 'ltr'}>
   <header class="cp-header">
     <div class="cp-brand">
-      <img src="/coin-logo.png" alt="" class="cp-brand-logo" />
+      <img src="/brand/icon-coin.svg" alt="" class="cp-brand-logo" />
       <span>{$t('consensus.nav.brand')}</span>
     </div>
     <nav class="cp-nav">
@@ -489,8 +489,12 @@
     font-size: 15px;
     color: var(--cp-gold-shadow);
     font-weight: 600;
+    /* "1💗1" is one word: never let the nav squeeze it onto two lines. */
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .cp-brand-logo {
+    flex-shrink: 0;
     width: 34px;
     height: 34px;
     object-fit: contain;

@@ -16,7 +16,7 @@
   let { chats = [], chatId = $bindable(0) } = $props();
 
   const FALLBACK_PIC =
-    'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
+    '/brand/icon-coin.svg';
 
   function toChat(id) {
     nowChatId.set(id);

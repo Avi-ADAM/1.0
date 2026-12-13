@@ -50,7 +50,7 @@
 	} = $props();
 
 	const src1 =
-		'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png';
+		'https://1lev1.com/brand/icon-coin-192.png';
 
 	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias', fr: 'Merci', zh: '谢谢' };
 
