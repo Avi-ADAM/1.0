@@ -52,6 +52,8 @@
   "on_demand_map": "在需求地图上",
   "show_here": "在地图上显示",
   "to_full_map": "前往完整的需求地图",
+  "board_map_open": "打开地图",
+  "board_map_close": "关闭地图",
   "to_project": "前往里克玛页面",
   "join_banner_title": "找到让您心动的里克玛了吗？",
   "join_banner_sub": "注册，加入一个开放任务或提供一项资源——共享利润。",

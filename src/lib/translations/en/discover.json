@@ -52,6 +52,8 @@
   "on_demand_map": "On the demand map",
   "show_here": "Show on map",
   "to_full_map": "To the full demand map",
+  "board_map_open": "Open the map",
+  "board_map_close": "Close the map",
   "to_project": "To the rikma page",
   "join_banner_title": "Found a rikma that speaks to you?",
   "join_banner_sub": "Sign up, join an open mission or offer a resource - and share the profits.",
