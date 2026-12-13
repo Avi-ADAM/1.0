@@ -28,13 +28,14 @@ export function canonicalFor(pathname, lang) {
 }
 
 /**
- * The share card for one object (`/api/og/<kind>/<id>.png`).
+ * The share card for one object (`/api/og/<kind>/<id>.png`). `project` is a
+ * rikma's page.
  *
  * `version` is anything that changes when the card should: the chat apps
  * cache a preview by image URL, so a pool that went from 7 to 10 signatures
  * must become a *new* URL or every old share keeps showing 7.
  *
- * @param {'maagad'|'wish'|'mission'} kind
+ * @param {'maagad'|'wish'|'mission'|'project'} kind
  * @param {string|number} id
  * @param {string} lang
  * @param {string|number} [version]
@@ -45,6 +46,15 @@ export function ogImageFor(kind, id, lang, version) {
   if (version !== undefined && version !== null && version !== '') q.set('v', String(version));
   const qs = q.toString();
   return `${SITE}/api/og/${kind}/${encodeURIComponent(String(id))}.png${qs ? `?${qs}` : ''}`;
+}
+
+/**
+ * The card of a fixed page (`/api/og/site/<page>.png`), in the page's own words.
+ * @param {'home'|'consensus'|'partnership'} page
+ * @param {string} lang
+ */
+export function sitePageImage(page, lang) {
+  return `${SITE}/api/og/site/${page}.png${lang && lang !== 'he' ? `?lang=${lang}` : ''}`;
 }
 
 /** One line, no markup, at most `max` characters — what a description tag can hold. */

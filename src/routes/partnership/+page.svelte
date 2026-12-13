@@ -21,6 +21,7 @@
 <script>
   import { t, isRtl, locale } from '$lib/translations';
   import { breadcrumbs, jsonLdBody } from '$lib/seo/jsonLd.js';
+  import { sitePageImage } from '$lib/seo/shareMeta.js';
   import { goto } from '$app/navigation';
   import { registerHref } from '$lib/nav/registerHref.js';
   import SplitDepth from '$lib/components/main/SplitDepth.svelte';
@@ -47,6 +48,9 @@
   <meta name="description" content={$t('partnership.meta.description')} />
   <meta property="og:title" content={$t('partnership.meta.title')} />
   <meta property="og:description" content={$t('partnership.meta.description')} />
+  <meta property="og:image" content={sitePageImage('partnership', $locale)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   {@html `<script type="application/ld+json">${jsonLdBody(crumbLd)}<\/script>`}
 </svelte:head>
 

@@ -14,13 +14,14 @@
   import AuthorityBadge from '$lib/components/ui/AuthorityBadge.svelte';
   import DiscoveryNav from '$lib/components/discovery/DiscoveryNav.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
+  import WhatsAppGroupButton from '$lib/components/share/WhatsAppGroupButton.svelte';
   import RikmaRepoLink from '$lib/components/ui/RikmaRepoLink.svelte';
   import RikmaLicenseBadge from '$lib/components/ui/RikmaLicenseBadge.svelte';
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
   import { plainForTranslation } from '$lib/translation/richText.js';
-  import { oneLine } from '$lib/seo/shareMeta.js';
+  import { oneLine, ogImageFor } from '$lib/seo/shareMeta.js';
   import RikmaSkin from './RikmaSkin.svelte';
   import { CLASSIC_BLOCKS, CLASSIC_DOORS, ctaHref, isExternalHref } from '$lib/rikmaLook/look';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
@@ -224,13 +225,26 @@
   // tagline when there is one, otherwise the rikma's own public description
   // as one plain line — never the homepage's text, which is what the site-wide
   // fallback would put here. Leftover strings like "undefined" are not a
-  // description. The image is the look's cover, then the rikma's logo.
+  // description. The image is the look's cover, then the rikma's share card
+  // (/api/og/project/<id>.png: name, line, values, openings, logo — in the
+  // reader's language). The logo alone was a 161px square, which WhatsApp
+  // draws as a thumbnail; the card is 1200×630, the big preview.
   let shareDesc = $derived.by(() => {
     if (look?.profile.tagline) return look.profile.tagline;
     const line = oneLine(project?.attributes?.publicDescription);
     return line && !/^(undefined|null)$/i.test(line) ? line : '';
   });
-  let shareImage = $derived(cover ?? project?.attributes?.profilePic?.data?.attributes?.url ?? null);
+  // The chat apps cache a preview by image URL: the version changes when the
+  // numbers on the card do, so an old share does not keep the old count.
+  let cardVersion = $derived.by(() => {
+    const now = Date.now();
+    const open = (project?.attributes?.open_missions?.data || []).filter((/** @type {any} */ om) => {
+      const end = Date.parse(om.attributes?.dates ?? '');
+      return !(Number.isFinite(end) && end < now);
+    }).length;
+    return `${open}-${projectUsers.length}`;
+  });
+  let shareImage = $derived(cover ?? ogImageFor('project', projectId, data.lang, cardVersion));
 
   // טקסטים
   let pageTitle = $derived(
@@ -246,9 +260,13 @@
     <meta name="description" content={shareDesc} />
     <meta property="og:description" content={shareDesc} />
   {/if}
-  {#if shareImage}
-    <meta property="og:image" content={shareImage} />
+  <meta property="og:title" content={project?.attributes?.projectName || pageTitle} />
+  <meta property="og:image" content={shareImage} />
+  {#if !cover}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
   {/if}
+  <meta property="og:image:alt" content={project?.attributes?.projectName || pageTitle} />
 </svelte:head>
 
 {#if isRegisteredUser && !asGuest}
@@ -624,6 +642,13 @@
                 desc={look?.profile.tagline || $t('ui.share.project')}
                 hashtags={['1lev1', 'rikma']}
                 size={24}
+              />
+            </div>
+            <div class="social-btn">
+              <WhatsAppGroupButton
+                path={data.canonicalPath ?? `/project/${projectId}`}
+                message={$t('ui.share.rikmaInvite', { name: project.attributes.projectName })}
+                from="rikma"
               />
             </div>
           </div>
