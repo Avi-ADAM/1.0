@@ -235,7 +235,16 @@
     "changedBody": "Ces champs ont changé dans la rikma, et aussi dans votre formulaire :",
     "takeTheirs": "Charger la nouvelle version",
     "keepMine": "Garder la mienne",
-    "updatedQuietly": "Mis à jour depuis la dernière version : {{fields}}"
+    "updatedQuietly": "Mis à jour depuis la dernière version : {{fields}}",
+    "openVoteTitle": "Un vote est ouvert pour modifier ce champ",
+    "openVoteProposed": "La version sur la table :",
+    "openVoteDeadline": "Sans réponse, elle sera approuvée le {{date}}",
+    "openVoteLink": "Aller au vote",
+    "openVoteCounter": "Proposer une autre version",
+    "counterNote": "Votre version s’ajoute au vote ouvert comme contre-proposition, et le délai de réponse de la rikma repart de zéro. Aucun nouveau vote n’est ouvert.",
+    "counterCancel": "Annuler la contre-proposition",
+    "counterSent": "Votre contre-proposition a été ajoutée au vote ouvert.",
+    "onOpenVote": "Ces champs ont déjà un vote ouvert, donc aucun nouveau vote n’a été ouvert. Ouvrez le vote pour proposer une autre version :"
   },
   "finisin": {
     "title_single": "Action terminée et approuvée",
