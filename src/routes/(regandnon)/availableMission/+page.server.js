@@ -1,5 +1,5 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { normalizeMissionCard } from '$lib/server/discovery/normalizeCards.js';
+import { normalizeMissionCard, heCatalogOf } from '$lib/server/discovery/normalizeCards.js';
 import { normalizeOpenMission } from '$lib/server/map/normalizeMapItems.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import { groupIdentical, isPastEnd, openingKey } from '$lib/server/discovery/publicListing.js';
@@ -16,6 +16,8 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
 
   let missions = [];
   let mapItems = [];
+  /** @type {Record<string, string>} */
+  let heCatalog = {};
   try {
     const res = await sendToSer({}, '283discoverMissions', 0, 0, !isReg, fetch);
     const now = Date.now();
@@ -30,6 +32,10 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
       (m) => openingKey(m.projectId, m.name, m.excerpt)
     );
     mapItems = nodes.map(normalizeOpenMission).filter((m) => m !== null);
+    // Skill and role chips speak the reader's language (Hebrew from Strapi's
+    // own localization; the other non-English locales from the catalog, client
+    // side). Sent whatever the locale: a reader may switch language in place.
+    heCatalog = heCatalogOf(nodes);
   } catch (error) {
     console.error('Error loading missions directory:', error);
   }
@@ -53,6 +59,7 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
     isLoggedIn: isReg,
     missions,
     mapItems,
+    heCatalog,
     translations,
     pending
   };

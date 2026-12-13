@@ -6,6 +6,7 @@
  * to aggregate counts here, never in the browser.
  */
 
+import { priceTag, type PriceTag } from '$lib/products/priceTag';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { normalizeCode, DEFAULT_CURRENCY, type CurrencyCode } from '$lib/money/currencies.js';
 import { resolveLocation } from '../map/normalizeMapItems.js';
@@ -152,6 +153,29 @@ export type MissionCard = {
   createdAt: string | null;
 };
 
+/**
+ * English base name → Hebrew name for every skill and role on the QID 283
+ * nodes, from Strapi's own `localizations` (the cards keep the base names, so
+ * filtering stays one vocabulary; the page shows the reader's word). `he`
+ * only: ar/ru/es/fr/zh read the shared catalog through `vocabName`, and `en`
+ * is the base itself.
+ */
+export function heCatalogOf(nodes: StrapiNode[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  const add = (rel: any, field: string) => {
+    for (const n of rel?.data ?? []) {
+      const base = n?.attributes?.[field];
+      const he = n?.attributes?.localizations?.data?.[0]?.attributes?.[field];
+      if (base && he && !out[base]) out[base] = he;
+    }
+  };
+  for (const node of nodes ?? []) {
+    add(node?.attributes?.skills, 'skillName');
+    add(node?.attributes?.tafkidims, 'roleDescription');
+  }
+  return out;
+}
+
 /** Open-missions directory (QID 283). Location fallback chain matches
  *  normalizeOpenMission (own → project → source wish). */
 export function normalizeMissionCard(node: StrapiNode): MissionCard | null {
@@ -240,6 +264,8 @@ export type ProductCard = {
   id: string;
   name: string;
   price: number | null;
+  /** What the price tag may claim — a quote product is never "0" ($lib/products/priceTag). */
+  priceTag: PriceTag;
   quant: number | null;
   kindOf: string | null;
   personal: boolean;
@@ -272,6 +298,13 @@ export function normalizeProductCard(node: StrapiNode): ProductCard | null {
     id: String(node.id),
     name: a.name,
     price: num(a.price),
+    priceTag: priceTag({
+      price: num(a.price),
+      pricingMode: a.pricingMode ?? null,
+      estimatedPrice: num(a.estimatedPrice),
+      priceMin: num(a.priceMin),
+      priceMax: num(a.priceMax)
+    }),
     quant: num(a.quant),
     kindOf: a.kindOf ?? null,
     personal,

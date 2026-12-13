@@ -28,6 +28,10 @@
   let selected = $state<MapItem | null>(null);
   let mapComponent = $state<ReturnType<typeof DiscoveryMap>>();
 
+  /** A resource's `kindOf` enum value in the reader's language (`mash.*`). */
+  const KINDS = ['total', 'perUnit', 'monthly', 'yearly', 'rent'];
+  const kindLabel = (k: string) => (KINDS.includes(k) ? $t(`mash.${k}`) : k);
+
   /** The kinds actually present in the data — quick-filter chips. */
   const kinds = $derived.by(() => {
     const counts = new Map<string, number>();
@@ -43,7 +47,7 @@
       if (concierge && !r.concierge) return false;
       if (kindFilter && r.kindOf !== kindFilter) return false;
       if (!q) return true;
-      return [r.name, r.excerpt, r.projectName, r.hint, r.kindOf]
+      return [r.name, r.excerpt, r.projectName, r.hint, r.kindOf, r.kindOf && kindLabel(r.kindOf)]
         .some((s) => (s ?? '').toLowerCase().includes(q));
     });
   });
@@ -119,7 +123,7 @@
             class:active={kindFilter === kind}
             onclick={() => (kindFilter = kindFilter === kind ? null : kind)}
           >
-            {kind} <span class="count">{count}</span>
+            {kindLabel(kind)} <span class="count">{count}</span>
           </button>
         {/each}
       </div>
@@ -193,7 +197,7 @@
           {/if}
           <div class="badges">
             {#if r.kindOf}
-              <span class="badge kind-badge">{r.kindOf}</span>
+              <span class="badge kind-badge">{kindLabel(r.kindOf)}</span>
             {/if}
             {#if r.concierge}
               <span class="badge concierge"><EntityIcon kind="wish" size={13} /> {$t('discover.concierge_badge')}</span>

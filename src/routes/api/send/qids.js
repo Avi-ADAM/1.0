@@ -15530,7 +15530,7 @@ ${PROMO_DECISION_FIELDS}
       sort: "createdAt:desc"
     ) {
       data { id attributes {
-        name price quant kindOf origin createdAt lat lng radius
+        name price pricingMode estimatedPrice priceMin priceMax quant kindOf origin createdAt lat lng radius
         pic { data { attributes { url formats } } }
         location { lat lng radius location_hint location_mode }
         owner_user { data { id attributes { currency username nameLatin nameArabic nameCyrillic nameHebrew } } }
@@ -15552,9 +15552,9 @@ ${PROMO_DECISION_FIELDS}
         name descrip noofhours perhour iskvua isglobal dates sqadualed source createdAt
         location { lat lng radius location_hint location_mode }
         project { data { id attributes { projectName currencyCode profilePic { data { attributes { url formats } } } location { lat lng radius location_hint location_mode } } } }
-        skills { data { id attributes { skillName } } }
+        skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
         work_ways { data { id attributes { workWayName } } }
-        tafkidims { data { id attributes { roleDescription } } }
+        tafkidims { data { id attributes { roleDescription localizations { data { attributes { roleDescription } } } } } }
         ratson { data { id attributes { lat lng radius isOnline entryCurrency } } }
       } }
     }
