@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "title": "Cómo repartir las ganancias entre socios: 4 métodos y calculadora | 1💗1",
+    "description": "A partes iguales, según la inversión, porcentajes fijos con vesting o según la aportación real (horas de trabajo incluidas). Cuándo es justo cada reparto, cómo calcularlo y una calculadora gratis.",
+    "shareText": "Cómo repartir las ganancias entre socios: 4 métodos y cuándo es justo cada uno"
+  },
+  "hero": {
+    "eyebrow": "◈ Guía · Sociedad ◈",
+    "title": "Cómo repartir las ganancias entre socios",
+    "subtitle": "Cuatro formas de dividir ganancias y participaciones, cuándo es justa cada una y un ejemplo con números que puedes comprobar",
+    "byline": "El equipo de 1💗1",
+    "readTime": "5 min de lectura"
+  },
+  "intro": {
+    "p1": "Montaste un negocio con un amigo. Acaban de entrar las primeras ganancias. Y ahora llega la pregunta que todos posponen: ¿cuánto se lleva cada uno?",
+    "p2": "La mayoría de las sociedades la responden en un segundo: mitad y mitad. Suena justo, no requiere cálculos y nadie se ofende. El problema empieza un mes después, cuando uno trabaja cuarenta horas a la semana y el otro cinco.",
+    "p3": "Hay cuatro formas principales de repartir las ganancias entre socios. Cada una encaja en una situación distinta. Aquí están, con el precio de cada una."
+  },
+  "methods": {
+    "kicker": "Los cuatro métodos",
+    "title": "Cuatro formas de repartir y lo que cuesta cada una",
+    "works": "Cuándo funciona:",
+    "breaks": "Cuándo falla:",
+    "cost": "El precio:",
+    "m1": {
+      "title": "Mitad y mitad, o partes iguales",
+      "body": "Cada socio recibe la misma parte, aporte lo que aporte.",
+      "works": "Cuando los socios de verdad dan lo mismo, y lo seguirán haciendo. Las mismas horas, el mismo dinero, la misma responsabilidad.",
+      "breaks": "En cuanto las aportaciones se separan, y casi siempre se separan. Uno empieza un trabajo nuevo, otro tiene un hijo, otro simplemente tiene más ganas. El reparto no cambia, así que el resentimiento crece. Quien da más se siente utilizado y quien da menos se siente vigilado.",
+      "line": "Repartir a partes iguales no es justicia. Es saltarse la cuenta."
+    },
+    "m2": {
+      "title": "Según el dinero invertido",
+      "body": "Quien pone más dinero recibe una parte mayor. Quien aportó el 70% del capital se lleva el 70% de las ganancias.",
+      "works": "Cuando el dinero es lo que mueve el negocio y ningún socio trabaja en él a diario. Por ejemplo, la compra conjunta de un inmueble.",
+      "breaks": "Cuando alguien trabaja en el negocio. Las horas también son una inversión, pero aquí no valen nada. El socio que hizo la web, atendió a los clientes y fue a ver a los proveedores queda como si no hubiera hecho nada."
+    },
+    "m3": {
+      "title": "Porcentajes fijos con vesting",
+      "body": "Es lo habitual en las startups. El primer día se acuerdan unos porcentajes, por ejemplo 60/40, y se añade un vesting: cada socio va ganando su porcentaje a lo largo de varios años, y quien se va pronto se lleva menos.",
+      "works": "Cuando hay inversores que esperan una estructura conocida y los papeles están claros desde el principio.",
+      "breaks": "Los porcentajes se fijan antes de que nadie sepa quién hará qué de verdad. El vesting ayuda cuando alguien se va, pero no cuando alguien se queda y simplemente hace menos."
+    },
+    "m4": {
+      "title": "Según la aportación real",
+      "body": "En lugar de adivinar de antemano, se cuenta. Cada socio anota lo que aporta: horas de trabajo, dinero, equipo. Cada cosa recibe un valor que acordasteis antes. La parte de cada uno es simplemente:",
+      "formula": "Lo que aportaste, dividido entre lo que aportaron todos.",
+      "works": "Casi siempre, sobre todo en pequeños negocios, proyectos paralelos y sociedades sin inversor. El reparto se actualiza solo cuando cambian las aportaciones, y no hay que renegociarlo todo cuando entra un tercer socio.",
+      "cost": "Hay que llevar un registro. Sin registro, no hay nada que calcular."
+    }
+  },
+  "example": {
+    "kicker": "Un ejemplo con números",
+    "title": "Lucía, Diego y 10.000 € de ganancias",
+    "lede": "Lucía y Diego montaron un pequeño negocio de catering. Acordaron que una hora de trabajo vale 25 € para los dos.",
+    "colA": "Lucía",
+    "colB": "Diego",
+    "hours": "Horas de trabajo",
+    "money": "Dinero para equipo",
+    "total": "Aportación total",
+    "share": "Parte de las ganancias",
+    "of": "De unas ganancias de 10.000 €",
+    "equal": "Mitad y mitad",
+    "hoursA": "150 × 25 € = 3.750 €",
+    "hoursB": "50 × 25 € = 1.250 €",
+    "moneyA": "0 €",
+    "moneyB": "1.250 €",
+    "totalA": "3.750 €",
+    "totalB": "2.500 €",
+    "shareA": "60%",
+    "shareB": "40%",
+    "ofA": "6.000 €",
+    "ofB": "4.000 €",
+    "equalA": "5.000 €",
+    "equalB": "5.000 €",
+    "close": "Con mitad y mitad, Lucía le pasaría 1.000 € a Diego sin que ninguno de los dos lo quisiera. Con el reparto según la aportación, Diego recibe crédito por el dinero que puso y Lucía por sus horas. Nadie tiene que discutir quién trabajó más. Los números ya lo dicen."
+  },
+  "hard": {
+    "title": "¿Y lo que es difícil de medir?",
+    "p1": "Contactos, la idea original, la reputación, un coche que uno de vosotros pone. También se les puede dar un valor. Se acuerda de antemano, se anota como cualquier otra aportación y, si alguien cree que el valor no es exacto, propone uno mejor. Lo importante es que el acuerdo sea visible, no una sensación que cada uno se guarda."
+  },
+  "start": {
+    "title": "Cómo empezar",
+    "s1": "Anotad lo que ha aportado cada uno hasta hoy, aunque no sea exacto.",
+    "s2": "Acordad un valor para la hora de trabajo y para cada tipo de aportación.",
+    "s3": "Meted los números en la calculadora y mirad qué sale.",
+    "s4": "A partir de ahora, anotad cada aportación en el momento."
+  },
+  "rikma": {
+    "title": "Si prefieres que ocurra solo",
+    "p1": "En 1💗1 una sociedad así se llama rikma. Cada socio pone en marcha un temporizador en su tarea y añade dinero o equipo cuando lo aporta, y el reparto se actualiza solo. Sin hojas de cálculo.",
+    "p2": "Cada cambio se decide por consentimiento. No hay botón de \"no\": se aprueba, se debate o se propone algo mejor, y el silencio hasta el plazo acordado cuenta como un sí."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "q1": "¿Cómo se calcula el reparto de ganancias entre socios?",
+    "a1": "Se suma todo lo que aportó cada socio (horas por un valor por hora acordado, más dinero y equipo) y se divide el total de cada uno entre el total de todos. Ese es su porcentaje de las ganancias.",
+    "q2": "¿Cómo se valoran las horas de trabajo de un socio?",
+    "a2": "Acordad un valor por hora, igual para todos o distinto según el tipo de trabajo, y multiplicadlo por las horas que anota cada socio. Una vez anotadas, las horas cuentan en la misma unidad que el dinero.",
+    "q3": "¿Podemos pasar de mitad y mitad a un reparto según la aportación a mitad de camino?",
+    "a3": "Sí. Lo más sencillo es empezar a contar desde hoy y dejar lo anterior como se acordó. Así nadie tiene que discutir sobre el pasado.",
+    "q4": "¿Y si un socio pone dinero y el otro solo trabaja?",
+    "a4": "Justo ahí son injustos tanto el mitad y mitad como el reparto según la inversión. Cuando el dinero y las horas se cuentan en la misma unidad, cada uno recibe según lo que aportó."
+  },
+  "share": {
+    "title": "¿Te sirvió? Compártelo",
+    "native": "Compartir",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado ✓"
+  },
+  "close": {
+    "title": "Pruébalo con tus números",
+    "p1": "La calculadora gratuita te muestra en un minuto cómo quedaría vuestro reparto y cuánto se aleja del mitad y mitad.",
+    "ctaCalc": "Probar la calculadora",
+    "ctaStart": "Abrir una rikma gratis",
+    "ctaMore": "También: un socio que no aporta"
+  }
+}

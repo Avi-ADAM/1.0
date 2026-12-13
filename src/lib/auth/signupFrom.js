@@ -24,7 +24,7 @@
 /** @type {Record<Exclude<SignupTrack, 'return'>, string[]>} */
 const TRACK_PAGES = {
   provider: ['/join', '/freelance', '/flexible-work', '/no-boss', '/its-yours', '/why', '/uses'],
-  founder: ['/vision', '/partnership', '/structure', '/broken-deal'],
+  founder: ['/vision', '/partnership', '/structure', '/broken-deal', '/split-profits', '/partner-not-contributing'],
   business: ['/shop']
 };
 

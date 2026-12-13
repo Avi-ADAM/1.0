@@ -81,6 +81,10 @@ const PAGES = [
   { path: '/why', lastmod: '2026-09-04T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/broken-deal', lastmod: '2026-10-13T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/its-yours', lastmod: '2026-10-21T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
+  // Guides written for what people actually search: how to split profit
+  // between partners, and what to do about a partner who isn't contributing.
+  { path: '/split-profits', lastmod: '2026-12-12T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
+  { path: '/partner-not-contributing', lastmod: '2026-12-12T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/uses', lastmod: '2026-09-04T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
   // One of the three audience tracks the homepage used to walk everyone
   // through in a single scroll. High priority: it is a landing page for its

@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "title": "¿Tu socio no aporta al negocio? 4 pasos antes de separaros | 1💗1",
+    "description": "Tú haces el trabajo, tu socio menos, y las ganancias se reparten a medias. Cuatro pasos para reequilibrar la sociedad, sin culpas y sin romper el negocio.",
+    "shareText": "¿Tu socio no aporta al negocio? 4 pasos antes de separaros"
+  },
+  "hero": {
+    "eyebrow": "◈ Guía · Sociedad ◈",
+    "title": "Cuando tu socio no aporta al negocio",
+    "subtitle": "Qué hacer antes de llegar a separaros: cuatro pasos, sin culpas",
+    "byline": "El equipo de 1💗1",
+    "readTime": "4 min de lectura"
+  },
+  "intro": {
+    "p1": "Abres el negocio por la mañana. Atiendes a los clientes. Cierras las cuentas por la noche. ¿Tu socio? Está \"en ello\". Y a final de mes, las ganancias se reparten a medias.",
+    "p2": "Si has llegado hasta aquí, seguramente te suena. Quizá ya hayas pensado en separaros.",
+    "p3": "Antes de llegar ahí, conviene saber algo: casi siempre el problema no es tu socio. Es el sistema."
+  },
+  "why": {
+    "kicker": "Por qué pasa",
+    "title": "Cuatro razones por las que una sociedad se desequilibra",
+    "r1": {
+      "title": "A medias, todos cobran lo mismo.",
+      "body": "Quien trabaja una hora y quien trabaja diez reciben lo mismo. No hay motivo para dar más, y hay un buen motivo para dar menos."
+    },
+    "r2": {
+      "title": "Nadie lleva la cuenta.",
+      "body": "Sin registro, cada uno recuerda lo que hizo y olvida lo que hizo el otro. Los dos estáis seguros de que sois quienes tiran del carro."
+    },
+    "r3": {
+      "title": "Las expectativas nunca se dijeron.",
+      "body": "\"Lo sacaremos adelante juntos\" puede significar 40 horas a la semana para ti y 5 para tu socio. Nadie mintió. Simplemente nadie lo puso por escrito."
+    },
+    "r4": {
+      "title": "La vida cambia.",
+      "body": "Un trabajo nuevo, un hijo, una enfermedad, el aburrimiento. Una sociedad construida sobre la foto del primer día no se actualiza sola."
+    }
+  },
+  "steps": {
+    "kicker": "Qué hacer",
+    "title": "4 pasos antes de separaros",
+    "s1": {
+      "title": "Anotar lo que hizo cada uno, sin culpar",
+      "p1": "Sentaos y escribid, cada uno por su lado, lo que hicisteis el último mes: tareas, horas, dinero. Después comparad.",
+      "p2": "A veces descubrirás que tu socio hizo cosas que no viste. A veces descubrirás que la diferencia es mayor de lo que creías. En los dos casos, ahora tenéis hechos en lugar de sensaciones."
+    },
+    "s2": {
+      "title": "Convertir \"no hace nada\" en tareas con nombre",
+      "p1": "\"No aportas\" es una acusación. \"Alguien tiene que encargarse de los pedidos a proveedores, ¿quién lo coge?\" es una tarea.",
+      "p2": "Escribid todo lo que hay que hacer. Dad a cada tarea un nombre y una fecha. Si ves una tarea, es tuya. Así cualquiera puede elegir y todos ven quién cogió qué."
+    },
+    "s3": {
+      "title": "Pasar a un reparto según la aportación, de aquí en adelante",
+      "p1": "En lugar de discutir sobre el pasado, poneos de acuerdo sobre el futuro: desde hoy, cada uno recibe según lo que da. Horas por un valor por hora acordado, más dinero y equipo.",
+      "p2": "Resuelve el problema sin que nadie tenga que admitir la culpa. Quien quiera hacer menos, puede. Simplemente recibirá menos. Quien quiera hacer más, recibirá más."
+    },
+    "s4": {
+      "title": "Decidir juntos, sin atascarse",
+      "p1": "Cambiar una sociedad exige una decisión, y las decisiones entre dos socios se atascan con facilidad. Cualquiera de los dos puede frenar, y nada avanza.",
+      "p2": "Se puede trabajar de otra forma: uno propone y el otro puede aprobar, pedir debatirlo o proponer una versión mejor. No hay botón de \"no\". Y si nadie responde antes del plazo acordado, la propuesta se da por aprobada. Así las decisiones no quedan abiertas para siempre."
+    }
+  },
+  "ending": {
+    "title": "¿Y si aun así no funciona?",
+    "p1": "A veces, incluso después de todo esto, la sociedad ya no encaja. No pasa nada. Si ya anotasteis lo que dio cada uno, separarse también es más sencillo: todos ven lo que le corresponde a cada uno y no hay nada que discutir."
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "q1": "¿Cómo hablar con un socio que no aporta sin pelearse?",
+    "a1": "Empezad por los números, no por las sensaciones. Una lista de lo que hizo cada uno el último mes abre una conversación. \"No haces nada\" la cierra.",
+    "q2": "¿Le corresponde la misma parte de las ganancias a un socio que no trabaja?",
+    "a2": "Con el reparto a medias, sí, y ese es justo el problema. Con un reparto según la aportación, cada uno recibe según lo que dio, y no depende de la buena voluntad de nadie.",
+    "q3": "¿Y si mi socio invirtió dinero al principio y ahora no trabaja?",
+    "a3": "Entonces su dinero cuenta como aportación, y tus horas también. Los dos recibís por lo que disteis, y nadie tiene que renunciar a nada.",
+    "q4": "¿Cuándo es mejor separarse?",
+    "a4": "Cuando habéis medido, habéis hablado, habéis probado un reparto nuevo y sigue sin funcionar. Entonces es mejor separarse de mutuo acuerdo, con los números de cada uno ya sobre la mesa."
+  },
+  "share": {
+    "title": "¿Te sirvió? Compártelo",
+    "native": "Compartir",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado ✓"
+  },
+  "close": {
+    "title": "Antes de separaros, probad a medir",
+    "p1": "La calculadora de 1💗1 te muestra en un minuto cómo quedaría vuestro reparto según lo que dio realmente cada uno.",
+    "ctaCalc": "Calcular nuestro reparto",
+    "ctaStart": "Abrir una rikma gratis",
+    "ctaConsensus": "Ver cómo funciona el consentimiento",
+    "ctaMore": "También: cómo repartir las ganancias entre socios",
+    "ctaMine": "Si ves una tarea, es tuya"
+  }
+}
