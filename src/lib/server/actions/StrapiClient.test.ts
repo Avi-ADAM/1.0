@@ -114,7 +114,8 @@ describe('StrapiClient', () => {
       fetchMock.mockResolvedValue({
         ok: false,
         status: 500,
-        statusText: 'Internal Server Error'
+        statusText: 'Internal Server Error',
+        text: async () => ''
       });
       
       try {
@@ -186,7 +187,8 @@ describe('StrapiClient', () => {
         .mockResolvedValueOnce({
           ok: false,
           status: 500,
-          statusText: 'Internal Server Error'
+          statusText: 'Internal Server Error',
+          text: async () => ''
         })
         .mockResolvedValueOnce({
           ok: true,
@@ -203,7 +205,8 @@ describe('StrapiClient', () => {
       fetchMock.mockResolvedValueOnce({
         ok: false,
         status: 404,
-        statusText: 'Not Found'
+        statusText: 'Not Found',
+        text: async () => ''
       });
       
       await expect(

@@ -90,7 +90,8 @@ describe('ActionService', () => {
       
       // Verify result
       expect(result.success).toBe(true);
-      expect(result.data).toEqual({ data: { result: 'success' } });
+      // Strapi's `{ data }` envelope is unwrapped: callers read `result.data` directly.
+      expect(result.data).toEqual({ result: 'success' });
       expect(result.error).toBeUndefined();
       
       // Verify Strapi was called

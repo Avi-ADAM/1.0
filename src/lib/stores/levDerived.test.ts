@@ -9,6 +9,7 @@ import {
   projectFilter
 } from './levStores';
 import { finalSwiperArray } from './levDerived';
+import { PRIORITY_BAND } from '$lib/utils/levProcessors';
 
 describe('finalSwiperArray', () => {
   beforeEach(() => {
@@ -78,9 +79,13 @@ describe('finalSwiperArray', () => {
     // Should have 2 items
     expect(result).toHaveLength(2);
     
-    // Should be sorted by priority (mtaha first with priority 50)
-    expect(result[0].ani).toBe('mtaha');
-    expect(result[1].ani).toBe('pends');
+    // Sorted by the processors' PRIORITY_BAND, not the stores' raw `priority`:
+    // a vote awaiting me (VOTE_PENDING) comes before an in-progress mission
+    // whose timer is not running (IN_PROGRESS).
+    expect(result[0].ani).toBe('pends');
+    expect(result[1].ani).toBe('mtaha');
+    expect(result[0].pl).toBe(PRIORITY_BAND.VOTE_PENDING);
+    expect(result[1].pl).toBe(PRIORITY_BAND.IN_PROGRESS);
   });
 
   it('should filter items based on milon settings', () => {

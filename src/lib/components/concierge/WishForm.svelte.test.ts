@@ -30,6 +30,12 @@ vi.mock('$lib/money/context.svelte', () => ({
 vi.mock('$lib/stores/uPic.js', () => ({
   uPic: readable(null)
 }));
+// The rich description editor's formatting bubble pulls tippy.js, whose CJS
+// build does not load under vitest; the bubble is not what these tests are about.
+vi.mock('@tiptap/extension-bubble-menu', async () => {
+  const { Extension } = await import('@tiptap/core');
+  return { BubbleMenu: Extension.create({ name: 'bubbleMenu' }) };
+});
 vi.mock('$lib/celim/icons/EntityIcon.svelte', () => ({ default: () => {} }));
 vi.mock('$lib/components/concierge/ConciergeBell.svelte', () => ({
   default: () => {}

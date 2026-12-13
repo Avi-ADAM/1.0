@@ -96,7 +96,7 @@ export function extractPends(userData: any): PendMissionData[] {
         timegramaId: pend.attributes.timegrama?.data?.id,
         timegramaDate: pend.attributes.timegrama?.data?.attributes?.date,
         acts: pend.attributes.acts || { data: [] },
-        negopendmissions: pend.attributes.negopendmissions.data || [],
+        negopendmissions: pend.attributes.negopendmissions?.data || [],
         rishonId: pend.attributes.rishon?.data?.id
       });
     }
