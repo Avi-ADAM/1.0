@@ -18,6 +18,7 @@
     } | null;
     unreadCount: number;
     href: string;
+    channel?: 'rikma' | null;
   };
 
   let {
@@ -107,12 +108,14 @@
         <span class="min-w-0">
           <span class="flex min-w-0 items-center gap-2">
             <span class="truncate text-sm font-bold text-white"
-              >{forum.title}</span
+              >{forum.channel === 'rikma'
+                ? $t('common.forumInbox.rikmaChannelTitle', { name: forum.projectName || forum.title })
+                : forum.title}</span
             >
             <span
               class="shrink-0 rounded-full border border-barbi/40 bg-barbi/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-normal text-pink-100"
             >
-              {$t(`common.forumInbox.${forum.kind}`) || forum.kind}
+              {$t(`common.forumInbox.${forum.channel === 'rikma' ? 'rikmaChannel' : forum.kind}`) || forum.kind}
             </span>
           </span>
           <span class="mt-1 block truncate text-xs text-gold/80">

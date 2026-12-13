@@ -16,10 +16,11 @@
  */
 
 import type { ActionConfig } from '../types.js';
+import { RIKMA_FORUM_PREFIX } from '../forumAccess.js';
 
 /** Stable, so "ensure" means ensure and a rikma never collects lobbies. */
 export function projectForumSubject(projectId: string): string {
-  return `RIKMA::${projectId}`;
+  return `${RIKMA_FORUM_PREFIX}${projectId}`;
 }
 
 export const ensureProjectForumConfig: ActionConfig = {

@@ -452,7 +452,7 @@ const saveVariantsHandler: ActionExecutionHandler = async (params, context, { st
     productId,
     created,
     updated,
-    proposed: blocked ? 0 : plan.terms.length + (proposeBase ? 1 : 0) + (proposeDetails ? 1 : 0) + (proposeBom ? bomTerms.length : 0),
+    proposed: blocked ? 0 : plan.terms.length + (proposeBase ? 1 : 0) + (proposeDetails ? Object.keys(details).length : 0) + (proposeBom ? bomTerms.length : 0),
     proposal,
     bomApplied,
     /** Why the terms did not go to the rikma (the rest is saved). */

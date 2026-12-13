@@ -428,6 +428,7 @@ export type ActionKey =
   | 'ensureVoteForum'
   | 'ensureHalukaForum'
   | 'ensureMissionForum'
+  | 'ensureProjectForum'
   | 'linkTelegram'
   | 'getForumTypingTicket'
   | 'getPlatformProject'

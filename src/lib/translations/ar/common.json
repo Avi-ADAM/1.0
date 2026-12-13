@@ -208,7 +208,20 @@
     "system": "النظام",
     "wish": "أمنية",
     "wishoffer": "عرض لأمنية",
-    "saleClaim": "تقرير بيع"
+    "saleClaim": "تقرير بيع",
+    "rikmaChannel": "محادثة الريكما",
+    "rikmaChannelTitle": "محادثة الريكما: {{name}}",
+    "filtered": "تُعرض محادثات ريكما واحدة",
+    "showAll": "عرض كل المحادثات"
+  },
+  "rikmaChats": {
+    "button": "محادثات الريكما",
+    "title": "محادثات الريكما",
+    "general": "محادثة الريكما: {{name}}",
+    "generalHint": "المحادثة العامة لجميع أعضاء الريكما",
+    "failed": "تعذّر تحميل المحادثات الآن",
+    "empty": "لا توجد بعد محادثات حول مهام أو قرارات في هذه الريكما",
+    "all": "كل محادثات الريكما"
   },
   "forumPage": {
     "title": "Choose a forum from the list",

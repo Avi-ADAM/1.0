@@ -47,7 +47,8 @@
       "missions": "任务",
       "resources": "资源",
       "products": "产品",
-      "sales": "销售"
+      "sales": "销售",
+      "messages": "消息"
     },
     "leads": "等待您回复的咨询",
     "leadsUnanswered": "未回复",
@@ -64,6 +65,7 @@
     "leads": "{{count}} 条咨询在等您回复。",
     "sales": "自昨天以来，您的里克玛记录了 {{count}} 笔新销售。",
     "whatsNew": "自昨天以来，您的里克玛有 {{count}} 条新动态。",
+    "rikmaMessages": "自昨天以来，您的里克玛对话中有 {{count}} 条新消息。",
     "found": "我为您找到了 {{count}} 个合适的机会。",
     "details": "详情"
   },

@@ -57,6 +57,90 @@ const KIND_WORDS: Record<string, string> = {
   promoPolicy: 'The shop promotion policy'
 };
 
+/** The Decision relation each archive/edit target kind is stored under. */
+const ARCH_TARGET_FIELD: Record<string, string> = {
+  openMission: 'archOpenMission',
+  missionInProgress: 'archMesimabetahalich',
+  openResource: 'archOpenMashaabim',
+  resourceInProgress: 'archMashabetahalich',
+  matanot: 'archMatanot'
+};
+
+/**
+ * Round field → the target's own field it changes (the "before" value). Each
+ * kind names its fields differently, so the first one present wins.
+ */
+const ROUND_FIELDS: { field: string; current: string[] }[] = [
+  { field: 'name', current: ['name'] },
+  { field: 'descrip', current: ['descrip', 'desc'] },
+  { field: 'hm', current: ['noofhours', 'hoursassinged', 'hm', 'quantityAssigned'] },
+  { field: 'price', current: ['perhour', 'price', 'pricePerUnit'] },
+  { field: 'kindOf', current: ['kindOf'] },
+  { field: 'sqadualed', current: ['sqadualed', 'start', 'startDate'] },
+  { field: 'sqadualedf', current: ['sqadualedf', 'end', 'finnishDate'] },
+  { field: 'shiftsMin', current: ['shiftsMin'] },
+  { field: 'shiftsMax', current: ['shiftsMax'] },
+  { field: 'howMany', current: ['howMeny'] }
+];
+
+export interface ObjectChangeShape {
+  target: { kind: string; id: string | null; name: string | null };
+  /** `keep` = the object stays with these values; `archive` = it is removed. */
+  mode: 'keep' | 'archive';
+  round: number;
+  why: string | null;
+  proposedBy: string | null;
+  /** Every term the standing round sets, with the value it replaces. */
+  changes: { field: string; from: unknown; to: unknown }[];
+  /** Variant prices and recipe lines, as the round carries them. */
+  variants: unknown[] | null;
+  bom: unknown[] | null;
+}
+
+const blank = (v: unknown) => v == null || v === '';
+
+/** Pure: the standing round of an archiveObject/editObject Decision, against the object as it is now. */
+export function shapeObjectChange(a: any): ObjectChangeShape | null {
+  const rounds: any[] = Array.isArray(a?.negoarch) ? a.negoarch.filter(Boolean) : [];
+  if (!rounds.length) return null;
+  const standing = rounds.reduce((m, r) => ((Number(r.ordern) || 1) > (Number(m.ordern) || 1) ? r : m), rounds[0]);
+  const targetKind = text(a.targetKind);
+  const node = a[ARCH_TARGET_FIELD[targetKind]]?.data ?? null;
+  const cur = node?.attributes ?? {};
+  const mode = standing.mode === 'keep' || (!standing.mode && a.kind === 'editObject') ? 'keep' : 'archive';
+
+  const changes: ObjectChangeShape['changes'] = [];
+  if (mode === 'keep') {
+    for (const { field, current } of ROUND_FIELDS) {
+      if (blank(standing[field])) continue;
+      const key = current.find((k) => k in cur);
+      changes.push({ field, from: key ? cur[key] ?? null : null, to: standing[field] });
+    }
+  }
+  const list = (v: unknown) => (Array.isArray(v) && v.length ? v : null);
+  const by = standing.proposedBy?.data;
+  return {
+    target: { kind: targetKind || 'unknown', id: node?.id != null ? String(node.id) : null, name: text(cur.name) || null },
+    mode,
+    round: Number(standing.ordern) || 1,
+    why: text(standing.why) || null,
+    proposedBy: by?.attributes?.username ? String(by.attributes.username) : by?.id != null ? String(by.id) : null,
+    changes,
+    variants: list(standing.variants),
+    bom: list(standing.bom)
+  };
+}
+
+/** One line per proposed term, for `proposed`. */
+function changeLines(c: ObjectChangeShape): string[] {
+  if (c.mode === 'archive') return [`remove ${c.target.kind} "${c.target.name ?? c.target.id ?? ''}"`];
+  const show = (v: unknown) => (v == null ? '(empty)' : typeof v === 'string' ? JSON.stringify(v) : String(v));
+  const lines = c.changes.map((ch) => `${ch.field}: ${show(ch.from)} -> ${show(ch.to)}`);
+  if (c.variants) lines.push(`variants: ${c.variants.length} change(s)`);
+  if (c.bom) lines.push(`recipe (bom): ${c.bom.length} line(s)`);
+  return lines;
+}
+
 export interface DecisionShape {
   decisionId: string;
   kind: string;
@@ -65,6 +149,8 @@ export interface DecisionShape {
   status: 'open' | 'closed';
   round: number;
   proposed: string | string[] | null;
+  /** archiveObject / editObject: the object, and each term the standing round sets against its current value. */
+  objectChange?: ObjectChangeShape | null;
   signedBy: { userId: string; username: string | null; at: string | null }[];
   waitingFor: { userId: string; username: string }[];
   youSigned: boolean;
@@ -112,6 +198,8 @@ export function shapeDecision(
   if (field && a[field] != null && a[field] !== '') proposed = String(a[field]);
   else if (kind === 'vallueadd') proposed = rows(a.valluesadd).map((v) => text(v.attributes?.valueName));
   else if (kind === 'vallueles') proposed = rows(a.valluesles).map((v) => text(v.attributes?.valueName));
+  const objectChange = kind === 'archiveObject' || kind === 'editObject' ? shapeObjectChange(a) : null;
+  if (objectChange) proposed = changeLines(objectChange);
 
   return {
     decisionId: String(d.id),
@@ -121,6 +209,7 @@ export function shapeDecision(
     status: archived ? 'closed' : 'open',
     round,
     proposed,
+    ...(objectChange ? { objectChange } : {}),
     signedBy: [...signed].map(([userId, at]) => ({ userId, username: nameOf.get(userId) ?? null, at })),
     waitingFor: archived
       ? []
@@ -139,6 +228,8 @@ export const getDecisionTool = createTool({
   description:
     'One decision (vote) of a rikma as structure: what it proposes, the round on the table, who has signed it and ' +
     'who has not yet, and the deadline - when the deadline passes with no counter-proposal, silence approves it. ' +
+    'For a proposed change or removal of a mission, resource or product (editObject / archiveObject), objectChange ' +
+    'lists each proposed term with the value it replaces (from -> to). ' +
     'Members only; a sale-holder claim is visible only to its two parties. Read-only: it never votes. To sign, ' +
     'discuss or counter, give the user `url`. The decision ids come from getMyUpdatesTool.',
   inputSchema: z.object({

@@ -436,6 +436,7 @@ export const READ_QIDS = [
   "mediaUploadsByCaption",
   "mediaUploadsByIds",
   "missionDonationTarget",
+  "missionForumOf",
   "missionTimerSessions",
   "moachCustomerLeads",
   "moachLeadPage",

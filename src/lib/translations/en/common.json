@@ -208,7 +208,20 @@
     "system": "System",
     "wish": "Wish",
     "wishoffer": "Wish offer",
-    "saleClaim": "Sale report"
+    "saleClaim": "Sale report",
+    "rikmaChannel": "Rikma conversation",
+    "rikmaChannelTitle": "Rikma conversation: {{name}}",
+    "filtered": "Showing one rikma's conversations",
+    "showAll": "Show all conversations"
+  },
+  "rikmaChats": {
+    "button": "The rikma's conversations",
+    "title": "The rikma's conversations",
+    "general": "Rikma conversation: {{name}}",
+    "generalHint": "The general conversation of all the rikma's members",
+    "failed": "Could not load the conversations right now",
+    "empty": "No conversations about missions or decisions in this rikma yet",
+    "all": "All of the rikma's conversations"
   },
   "forumPage": {
     "title": "Choose a forum from the list",

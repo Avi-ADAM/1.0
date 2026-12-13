@@ -1,6 +1,13 @@
 /**
- * Open the conversation of a mission in progress — the first message of a chat
- * the footer starts on a mission that has none yet.
+ * Find, or open once, the conversation of a mission in progress — the thread
+ * the mission page's chat button opens, and the one an agent writes in
+ * (openMissionConversationTool). Its participants are the mission's holder and
+ * the rikma's members, the same as when the page opens it.
+ *
+ * "Ensure" means ensure: a mission that already has a thread gets that one
+ * back. Before 2026-12-13 every call created a new forum, so the page (which
+ * reads `forums[0]`) and anything else that opened the thread could drift
+ * apart.
  *
  * It replaces the client writing `2forumCr` straight through /api/send
  * (docs/inprogress/PLAN_REALTIME_MIGRATION.md B9): here membership is checked,
@@ -22,6 +29,17 @@ export const ensureMissionForumConfig: ActionConfig = {
     const missionProject = mission.attributes?.project?.data?.id;
     if (String(missionProject) !== String(projectId)) {
       throw new Error('The mission does not belong to this rikma');
+    }
+
+    try {
+      const existing = await strapi.execute('missionForumOf', { mbId: String(missionId) }, context.jwt, context.fetch);
+      const found = existing?.data?.forums?.data?.[0]?.id;
+      if (found) {
+        return { success: true, data: { forumId: String(found), created: false, missionId: String(missionId) } };
+      }
+    } catch (e) {
+      // Not finding it is no reason not to open one — the old behaviour.
+      console.warn('[ensureMissionForum] lookup failed, creating:', (e as any)?.message ?? e);
     }
 
     const created = await strapi.execute(

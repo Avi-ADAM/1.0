@@ -57,7 +57,7 @@ describe('processWhatsNew / processSuggestions', () => {
       },
       since
     );
-    expect(w).toEqual({ total: 3, byKind: { missions: 2, resources: 0, products: 1, sales: 0 }, since });
+    expect(w).toEqual({ total: 3, byKind: { missions: 2, resources: 0, products: 1, sales: 0, messages: 0 }, since });
     expect(processWhatsNew({ errors: [{}] }, since).total).toBe(0);
   });
 

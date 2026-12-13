@@ -48,7 +48,8 @@
       "missions": "misiones",
       "resources": "recursos",
       "products": "productos",
-      "sales": "ventas"
+      "sales": "ventas",
+      "messages": "mensajes"
     },
     "leads": "Consultas que te esperan",
     "leadsUnanswered": "sin respuesta",
@@ -65,6 +66,7 @@
     "leads": "{{count; 1:Una consulta espera; default:{{count}} consultas esperan;}} tu respuesta.",
     "sales": "Tus rikmas registraron {{count; 1:una venta nueva; default:{{count}} ventas nuevas;}} desde ayer.",
     "whatsNew": "{{count; 1:Una novedad; default:{{count}} novedades;}} en tus rikmas desde ayer.",
+    "rikmaMessages": "{{count; 1:Un mensaje nuevo; default:{{count}} mensajes nuevos;}} en las conversaciones de tus rikmas desde ayer.",
     "found": "Encontré {{count; 1:una oportunidad que encaja; default:{{count}} oportunidades que encajan;}} contigo.",
     "details": "Detalles"
   },

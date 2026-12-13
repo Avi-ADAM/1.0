@@ -209,7 +209,20 @@
     "system": "Sistema",
     "wish": "Deseo",
     "wishoffer": "Oferta a un deseo",
-    "saleClaim": "Informe de venta"
+    "saleClaim": "Informe de venta",
+    "rikmaChannel": "Conversación de la rikma",
+    "rikmaChannelTitle": "Conversación de la rikma: {{name}}",
+    "filtered": "Se muestran las conversaciones de una rikma",
+    "showAll": "Mostrar todas las conversaciones"
+  },
+  "rikmaChats": {
+    "button": "Conversaciones de la rikma",
+    "title": "Conversaciones de la rikma",
+    "general": "Conversación de la rikma: {{name}}",
+    "generalHint": "La conversación general de todos los miembros de la rikma",
+    "failed": "No se pudieron cargar las conversaciones ahora",
+    "empty": "Todavía no hay conversaciones sobre misiones o decisiones en esta rikma",
+    "all": "Todas las conversaciones de la rikma"
   },
   "forumPage": {
     "title": "Elige un foro de la lista",

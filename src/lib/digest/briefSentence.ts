@@ -28,6 +28,7 @@ export type BriefClauseKey =
   | 'leads'
   | 'sales'
   | 'whatsNew'
+  | 'rikmaMessages'
   | 'found';
 
 export interface BriefClause {
@@ -96,9 +97,11 @@ export function briefClauses(
   if (leads > 0) out.push({ key: 'leads', count: leads });
 
   const sales = s.whatsNew.byKind.sales ?? 0;
-  const otherNew = s.whatsNew.total - sales;
+  const messages = s.whatsNew.byKind.messages ?? 0;
+  const otherNew = s.whatsNew.total - sales - messages;
   if (sales > 0) out.push({ key: 'sales', count: sales });
   if (otherNew > 0) out.push({ key: 'whatsNew', count: otherNew });
+  if (messages > 0) out.push({ key: 'rikmaMessages', count: messages, href: '/forum' });
 
   if (s.suggestions.count > 0) out.push({ key: 'found', count: s.suggestions.count, href: s.suggestions.top[0]?.url ?? '/lev?focus=meData' });
 
