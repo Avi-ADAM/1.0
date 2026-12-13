@@ -15501,6 +15501,9 @@ ${PROMO_DECISION_FIELDS}
         profilePic { data { attributes { url formats } } }
         location { lat lng radius location_hint location_mode }
         user_1s(pagination: { limit: 100 }) { data { id } }
+        # The first few partners' pictures — the cells of the rikma's drawing on
+        # the personal theme's directory. Pictures only, no names.
+        members: user_1s(pagination: { limit: 6 }) { data { id attributes { profilePic { data { attributes { url formats } } } } } }
         # updatedAt on the openings and products: the directory sorts by the
         # rikma's latest activity, not by when it was founded (PLAN_CONVERSION_FUNNEL C0.6).
         open_missions(filters: { and: [ { archived: { eq: false } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 50 }) { data { id attributes { updatedAt } } }

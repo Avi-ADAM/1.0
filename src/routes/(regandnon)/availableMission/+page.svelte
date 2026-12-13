@@ -13,6 +13,9 @@
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
   import { vocabName, vocabState } from '$lib/translation/vocab.svelte';
+  import { isBusiness } from '$lib/stores/theme';
+  import { onMount, tick } from 'svelte';
+  import '$lib/components/discovery/board.css';
 
   let { data } = $props();
 
@@ -42,6 +45,17 @@
   let skillFilter = $state<string | null>(null);
   let selected = $state<MapItem | null>(null);
   let mapComponent = $state<ReturnType<typeof DiscoveryMap>>();
+
+  // The personal theme shows this page as a bulletin board (board.css), where
+  // the map is folded away until asked for; business keeps it open, as always.
+  // The theme store does not know the request's theme on the server, so the
+  // server render keeps the map (business's first paint is unchanged) and CSS
+  // hides it on the board. After hydration the board unmounts it and only
+  // mounts it again when opened, so MapLibre never starts in a hidden box.
+  let mapOpen = $state(false);
+  let hydrated = $state(false);
+  onMount(() => (hydrated = true));
+  const mapMounted = $derived(!hydrated || $isBusiness || mapOpen);
 
   /**
    * A skill or role in the reader's language. The cards carry Strapi's English
@@ -94,11 +108,16 @@
 
   const locatedCount = $derived(mapLayers[0].items.length);
 
-  function pickOnMap(m: MissionCard) {
+  async function pickOnMap(m: MissionCard) {
+    if (!mapMounted) {
+      mapOpen = true;
+      await tick();
+    }
     const item = mapLayers[0].items.find((i) => i.id === m.id);
     if (item) {
       selected = item;
       mapComponent?.flyTo(item);
+      if (!$isBusiness) document.getElementById('board-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 
@@ -120,7 +139,7 @@
   description={$t('discover.missions_subtitle')}
 />
 
-<div class="directory" dir={$isRtl ? 'rtl' : 'ltr'}>
+<div class="directory board" dir={$isRtl ? 'rtl' : 'ltr'}>
   <header class="head">
     <div class="navrow">
       <DiscoveryNav current="missions" isLoggedIn={data.isLoggedIn} />
@@ -130,8 +149,10 @@
         desc={$t('ui.share.missions')}
       />
     </div>
-    <h1>{$t('discover.missions_title')}</h1>
-    <p class="sub">{$t('discover.missions_subtitle')}</p>
+    <div class="title-paper">
+      <h1>{$t('discover.missions_title')}</h1>
+      <p class="sub">{$t('discover.missions_subtitle')}</p>
+    </div>
 
     <div class="controls">
       <input
@@ -150,6 +171,18 @@
           <EntityIcon kind="wish" size={14} /> {$t('discover.filter_concierge')}
         </button>
       </div>
+      {#if locatedCount > 0}
+        <button
+          type="button"
+          class="board-map-toggle"
+          aria-expanded={mapOpen}
+          aria-controls="board-map"
+          onclick={() => (mapOpen = !mapOpen)}
+        >
+          <EntityIcon kind="map" size={15} />
+          {mapOpen ? $t('discover.board_map_close') : $t('discover.board_map_open')}
+        </button>
+      {/if}
     </div>
 
     {#if topSkills.length}
@@ -167,8 +200,8 @@
     {/if}
   </header>
 
-  {#if locatedCount > 0}
-    <div class="map-wrap">
+  {#if locatedCount > 0 && mapMounted}
+    <div class="map-wrap" class:open={mapOpen} id="board-map">
       <DiscoveryMap
         bind:this={mapComponent}
         layers={mapLayers}

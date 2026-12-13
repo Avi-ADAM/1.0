@@ -1,0 +1,317 @@
+/*
+ * Living tissue — the personal theme's look for the rikmas directory.
+ *
+ * A rikma is a weave of cells: individuals who work together without losing
+ * their independence, like neurons in a network. So every card is a small
+ * cluster of glowing cells (CellCluster.svelte) on the candlelit dark of the
+ * personal palette, joined by stitched threads.
+ *
+ * Everything here is under `html.personal .directory.tissue`; the business
+ * theme keeps the page's own scoped styles untouched. The `.tissue-only`
+ * pieces (legend, drawing, logo ring) and the map toggle are hidden there.
+ * Layout stays logical (inline-start/end) — `npm run check:dir`.
+ */
+
+.directory .tissue-only,
+.directory .board-map-toggle {
+  display: none;
+}
+
+html.personal .directory.tissue {
+  --tissue-ink: #ede5d8;
+  --tissue-soft: #c9bfb0;
+  --tissue-muted: #9a8f80;
+  --tissue-surface: #141210;
+  max-width: 76rem;
+  padding: 1.5rem 1.25rem 3rem;
+  gap: 1.75rem;
+  color: var(--tissue-ink);
+  background:
+    radial-gradient(ellipse 70% 40% at 85% 0%, rgba(200, 150, 12, 0.11) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 100%, rgba(200, 21, 95, 0.1) 0%, transparent 60%);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+
+html.personal .directory.tissue .tissue-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+html.personal .directory.tissue .tissue-intro {
+  flex: 1 1 26rem;
+  max-width: 38rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+html.personal .directory.tissue .kicker {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f0c040;
+}
+html.personal .directory.tissue .head h1 {
+  margin-top: 0;
+  font-family: var(--font-display, 'Sababa', serif);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1.05;
+  color: var(--tissue-ink);
+}
+html.personal .directory.tissue .sub {
+  opacity: 1;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--tissue-soft);
+}
+html.personal .directory.tissue .explainer {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--tissue-muted);
+}
+html.personal .directory.tissue .legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.1rem;
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--tissue-soft);
+}
+html.personal .directory.tissue .legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+html.personal .directory.tissue .hero-net {
+  display: block;
+  flex: 0 1 27.5rem;
+  width: 100%;
+  max-width: 27.5rem;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(255, 0, 146, 0.25));
+}
+
+/* ── Controls ───────────────────────────────────────────────────────────── */
+
+html.personal .directory.tissue .controls {
+  margin-top: 1.5rem;
+}
+html.personal .directory.tissue .controls input {
+  min-height: 44px;
+  border: 1px solid rgba(200, 150, 12, 0.35);
+  background: #171512;
+  color: var(--tissue-ink);
+  font-size: 0.95rem;
+}
+html.personal .directory.tissue .filter-chips button,
+html.personal .directory.tissue .board-map-toggle {
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid rgba(200, 150, 12, 0.35);
+  border-radius: 9999px;
+  background: #171512;
+  color: var(--tissue-ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+html.personal .directory.tissue .filter-chips button.active {
+  background: #c8155f;
+  border-color: #c8155f;
+  color: #ffffff;
+}
+html.personal .directory.tissue .board-map-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border-color: rgba(73, 243, 223, 0.45);
+  color: #ccfbf1;
+}
+html.personal .directory.tissue .board-map-toggle[aria-expanded='true'] {
+  background: rgba(73, 243, 223, 0.14);
+}
+html.personal .directory.tissue :is(.filter-chips button, .board-map-toggle, .mini, .cta):focus-visible,
+html.personal .directory.tissue .controls input:focus-visible,
+html.personal .directory.tissue .card-link:focus-visible {
+  outline: 2px solid #ff0092;
+  outline-offset: 2px;
+}
+
+/* ── The map, folded until asked for ────────────────────────────────────── */
+
+html.personal .directory.tissue .map-wrap:not(.open) {
+  display: none;
+}
+html.personal .directory.tissue .map-wrap {
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(73, 243, 223, 0.3);
+}
+
+/* ── The cells ──────────────────────────────────────────────────────────── */
+
+html.personal .directory.tissue .cards {
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 1.75rem;
+}
+html.personal .directory.tissue .card {
+  border: 1px solid rgba(200, 150, 12, 0.24);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgba(238, 232, 170, 0.07), transparent 70%),
+    var(--tissue-surface);
+  color: var(--tissue-ink);
+  box-shadow:
+    0 0 0 6px rgba(238, 232, 170, 0.03),
+    0 0 30px rgba(238, 232, 170, 0.05);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.personal .directory.tissue .card::before {
+  display: none;
+}
+html.personal .directory.tissue .card:hover,
+html.personal .directory.tissue .card:focus-within {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(255, 0, 146, 0.35),
+    0 0 34px rgba(255, 0, 146, 0.22),
+    0 0 70px rgba(238, 232, 170, 0.08);
+}
+/* The drawing replaces the cover image of the plain card. */
+html.personal .directory.tissue .card .cover,
+html.personal .directory.tissue .card .pic-fallback {
+  display: none;
+}
+html.personal .directory.tissue .cluster-wrap {
+  display: block;
+  padding: 1.1rem 1.25rem 0;
+}
+html.personal .directory.tissue .card-body {
+  padding: 0.75rem 1.4rem 0.6rem;
+  gap: 0.6rem;
+}
+html.personal .directory.tissue .title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* The rikma's logo: its signature beside the name, in a membrane ring — not
+   the hub of the drawing, which belongs to its partners. */
+html.personal .directory.tissue .rikma-logo {
+  display: inline-flex;
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  box-sizing: border-box;
+  padding: 3px;
+  border-radius: 50%;
+  border: 1.5px solid #eee8aa;
+  box-shadow:
+    0 0 0 4px rgba(238, 232, 170, 0.05),
+    0 0 14px rgba(238, 232, 170, 0.22);
+}
+html.personal .directory.tissue .card:nth-child(3n + 2) .rikma-logo {
+  border-color: #fbcfe8;
+  box-shadow: 0 0 0 4px rgba(238, 232, 170, 0.05), 0 0 14px rgba(255, 0, 146, 0.3);
+}
+html.personal .directory.tissue .card:nth-child(3n + 3) .rikma-logo {
+  border-color: #ccfbf1;
+}
+html.personal .directory.tissue .card .rikma-logo img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+html.personal .directory.tissue .rikma-logo .initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a3128, #171512);
+  font-family: var(--font-display, 'Sababa', serif);
+  font-size: 1.2rem;
+  color: #f0c040;
+}
+html.personal .directory.tissue .card-body h2 {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display, 'Sababa', serif);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--tissue-ink);
+}
+html.personal .directory.tissue .place,
+html.personal .directory.tissue .active {
+  opacity: 1;
+  color: var(--tissue-muted);
+}
+html.personal .directory.tissue .desc {
+  opacity: 1;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--tissue-soft);
+}
+html.personal .directory.tissue .badge {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--tissue-ink);
+}
+html.personal .directory.tissue .badge.hot {
+  background: rgba(200, 21, 95, 0.22);
+  border-color: rgba(255, 77, 158, 0.35);
+}
+html.personal .directory.tissue .card-actions {
+  margin-inline: 1.4rem;
+  padding: 0.6rem 0 0.9rem;
+  border-top: 1px dashed rgba(255, 77, 158, 0.3);
+}
+html.personal .directory.tissue .mini {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--tissue-ink);
+}
+
+/* ── Invitation ─────────────────────────────────────────────────────────── */
+
+html.personal .directory.tissue .join-banner {
+  max-width: 44rem;
+  margin: 0.5rem auto 0;
+  border: 1px dashed rgba(255, 0, 146, 0.5);
+  border-radius: 30px;
+  background: rgba(200, 21, 95, 0.08);
+  color: var(--tissue-ink);
+  padding: 1.4rem 1.6rem;
+}
+html.personal .directory.tissue .join-banner h2 {
+  font-family: var(--font-display, 'Sababa', serif);
+  font-size: 1.5rem;
+}
+html.personal .directory.tissue .join-banner p {
+  opacity: 1;
+  color: var(--tissue-soft);
+}
+html.personal .directory.tissue .join-banner .cta.ghost {
+  color: #ff4d9e;
+  border-color: #ff4d9e;
+}
+html.personal .directory.tissue .empty {
+  opacity: 1;
+  color: var(--tissue-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.personal .directory.tissue .card {
+    transition: none;
+  }
+}

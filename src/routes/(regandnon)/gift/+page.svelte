@@ -11,6 +11,9 @@
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
+  import { isBusiness } from '$lib/stores/theme';
+  import { onMount, tick } from 'svelte';
+  import '$lib/components/discovery/board.css';
 
   let { data } = $props();
 
@@ -28,6 +31,17 @@
   let filter = $state<'all' | 'rikma' | 'personal'>('all');
   let selected = $state<MapItem | null>(null);
   let mapComponent = $state<ReturnType<typeof DiscoveryMap>>();
+
+  // The personal theme shows this page as a bulletin board (board.css), where
+  // the map is folded away until asked for; business keeps it open, as always.
+  // The theme store does not know the request's theme on the server, so the
+  // server render keeps the map (business's first paint is unchanged) and CSS
+  // hides it on the board. After hydration the board unmounts it and only
+  // mounts it again when opened, so MapLibre never starts in a hidden box.
+  let mapOpen = $state(false);
+  let hydrated = $state(false);
+  onMount(() => (hydrated = true));
+  const mapMounted = $derived(!hydrated || $isBusiness || mapOpen);
 
   const filtered = $derived.by(() => {
     const q = search.trim().toLowerCase();
@@ -67,11 +81,16 @@
 
   const locatedCount = $derived(mapLayers[0].items.length);
 
-  function pickOnMap(p: ProductCard) {
+  async function pickOnMap(p: ProductCard) {
+    if (!mapMounted) {
+      mapOpen = true;
+      await tick();
+    }
     const item = mapLayers[0].items.find((i) => i.id === p.id);
     if (item) {
       selected = item;
       mapComponent?.flyTo(item);
+      if (!$isBusiness) document.getElementById('board-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 
@@ -88,7 +107,7 @@
   description={$t('discover.products_subtitle')}
 />
 
-<div class="directory" dir={$isRtl ? 'rtl' : 'ltr'}>
+<div class="directory board" dir={$isRtl ? 'rtl' : 'ltr'}>
   <header class="head">
     <div class="navrow">
       <DiscoveryNav current="products" isLoggedIn={data.isLoggedIn} />
@@ -98,8 +117,10 @@
         desc={$t('ui.share.products')}
       />
     </div>
-    <h1>{$t('discover.products_title')}</h1>
-    <p class="sub">{$t('discover.products_subtitle')}</p>
+    <div class="title-paper">
+      <h1>{$t('discover.products_title')}</h1>
+      <p class="sub">{$t('discover.products_subtitle')}</p>
+    </div>
 
     <div class="controls">
       <input
@@ -118,11 +139,23 @@
           <EntityIcon kind="person" size={14} /> {$t('discover.filter_personal_products')}
         </button>
       </div>
+      {#if locatedCount > 0}
+        <button
+          type="button"
+          class="board-map-toggle"
+          aria-expanded={mapOpen}
+          aria-controls="board-map"
+          onclick={() => (mapOpen = !mapOpen)}
+        >
+          <EntityIcon kind="map" size={15} />
+          {mapOpen ? $t('discover.board_map_close') : $t('discover.board_map_open')}
+        </button>
+      {/if}
     </div>
   </header>
 
-  {#if locatedCount > 0}
-    <div class="map-wrap">
+  {#if locatedCount > 0 && mapMounted}
+    <div class="map-wrap" class:open={mapOpen} id="board-map">
       <DiscoveryMap
         bind:this={mapComponent}
         layers={mapLayers}
@@ -153,7 +186,7 @@
     <p class="empty">{$t('discover.products_empty')}</p>
   {/if}
 
-  <ul class="cards">
+  <ul class="cards polaroids">
     {#each filtered as p (p.id)}
       <li class="card">
         <a class="card-link" href={`/gift/${p.id}`}>
@@ -179,9 +212,19 @@
               <p class="place"><EntityIcon kind="place" size={13} /> {p.hint}</p>
             {/if}
             <div class="badges">
-              {#if p.price != null}
-                <span class="badge price"><EntityIcon kind="money" size={13} /> <Money amount={p.price} currency={p.currency} /></span>
-              {/if}
+              <!-- A quote product has no number: never print its stored 0 ($lib/products/priceTag). -->
+              <span class="badge price" class:quote={p.priceTag.kind === 'quote'}>
+                <EntityIcon kind="money" size={13} />
+                {#if p.priceTag.kind === 'fixed'}
+                  <Money amount={p.priceTag.amount} currency={p.currency} />
+                {:else if p.priceTag.kind === 'estimated'}
+                  {$t('discover.price_about')} <Money amount={p.priceTag.amount} currency={p.currency} />
+                {:else if p.priceTag.kind === 'range'}
+                  <Money amount={p.priceTag.min} currency={p.currency} />–<Money amount={p.priceTag.max} currency={p.currency} />
+                {:else}
+                  {$t('discover.price_quote')}
+                {/if}
+              </span>
               {#if p.personal}
                 <span class="badge">{$t('discover.filter_personal_products')}</span>
               {/if}

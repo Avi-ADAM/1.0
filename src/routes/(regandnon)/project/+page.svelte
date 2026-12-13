@@ -10,6 +10,10 @@
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
+  import CellCluster from '$lib/components/discovery/CellCluster.svelte';
+  import { isBusiness } from '$lib/stores/theme';
+  import { onMount, tick } from 'svelte';
+  import '$lib/components/discovery/tissue.css';
 
   let { data } = $props();
 
@@ -23,6 +27,19 @@
   let filter = $state<'all' | 'missions' | 'products'>('all');
   let selected = $state<MapItem | null>(null);
   let mapComponent = $state<ReturnType<typeof DiscoveryMap>>();
+
+  // The personal theme shows this directory as living tissue (tissue.css):
+  // every rikma a cluster of its partners' cells, the map folded away until
+  // asked for. Business keeps the page as it was, map open. Same mounting rule
+  // as the missions board: the server render keeps the map (the store cannot
+  // know the request's theme there) and CSS hides it on the tissue view.
+  let mapOpen = $state(false);
+  let hydrated = $state(false);
+  onMount(() => (hydrated = true));
+  const mapMounted = $derived(!hydrated || $isBusiness || mapOpen);
+  /** The drawing and logo ring exist only on the tissue view — unmounted on
+   *  business once hydrated, so its partners' photos are never fetched there. */
+  const tissueView = $derived(!hydrated || !$isBusiness);
 
   const filtered = $derived.by(() => {
     const q = search.trim().toLowerCase();
@@ -62,11 +79,16 @@
 
   const locatedCount = $derived(mapLayers[0].items.length);
 
-  function pickOnMap(p: ProjectCard) {
+  async function pickOnMap(p: ProjectCard) {
+    if (!mapMounted) {
+      mapOpen = true;
+      await tick();
+    }
     const item = mapLayers[0].items.find((i) => i.id === p.id);
     if (item) {
       selected = item;
       mapComponent?.flyTo(item);
+      if (!$isBusiness) document.getElementById('tissue-map')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 
@@ -94,7 +116,7 @@
   description={$t('discover.projects_subtitle')}
 />
 
-<div class="directory" dir={$isRtl ? 'rtl' : 'ltr'}>
+<div class="directory tissue" dir={$isRtl ? 'rtl' : 'ltr'}>
   <header class="head">
     <div class="navrow">
       <DiscoveryNav current="projects" isLoggedIn={data.isLoggedIn} />
@@ -104,8 +126,46 @@
         desc={$t('ui.share.projects')}
       />
     </div>
-    <h1>{$t('discover.projects_title')}</h1>
-    <p class="sub">{$t('discover.projects_subtitle')}</p>
+    <div class="tissue-head">
+      <div class="tissue-intro">
+        <span class="tissue-only kicker">{$t('discover.tissue_kicker')}</span>
+        <h1>{$t('discover.projects_title')}</h1>
+        <p class="sub">{$t('discover.projects_subtitle')}</p>
+        <p class="tissue-only explainer">{$t('discover.tissue_explainer')}</p>
+        <ul class="tissue-only legend">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="rgba(238,232,170,.16)" stroke="#eee8aa" stroke-width="1.5" /><circle cx="9" cy="9" r="3" fill="#f0c040" /></svg>
+            {$t('discover.legend_cell')}
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="#2a2520" stroke="#fbcfe8" stroke-width="1.5" /><circle cx="9" cy="7" r="2.4" fill="#c9bfb0" /><path d="M4.6 13.6a4.4 3.6 0 0 1 8.8 0z" fill="#c9bfb0" /></svg>
+            {$t('discover.legend_photo')}
+          </li>
+          <li>
+            <svg width="30" height="10" viewBox="0 0 30 10" aria-hidden="true"><line x1="1" y1="5" x2="29" y2="5" stroke="#ff4d9e" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" /></svg>
+            {$t('discover.legend_thread')}
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#ff0092" stroke-width="1.5" stroke-dasharray="3 2.5" /><path d="M9 5.5v7M5.5 9h7" stroke="#ff4d9e" stroke-width="1.5" stroke-linecap="round" /></svg>
+            {$t('discover.legend_open')}
+          </li>
+        </ul>
+      </div>
+      <svg class="tissue-only hero-net" viewBox="0 0 440 240" aria-hidden="true">
+        <g stroke="#ff4d9e" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" fill="none" opacity=".75">
+          <path d="M80 70 Q140 40 200 80" /><path d="M200 80 Q260 50 330 70" /><path d="M200 80 Q190 130 220 170" /><path d="M80 70 Q90 130 130 170" /><path d="M130 170 Q175 190 220 170" /><path d="M330 70 Q360 120 330 175" /><path d="M220 170 Q275 195 330 175" /><path d="M330 70 Q380 40 410 60" />
+        </g>
+        <path d="M330 175 Q370 205 400 200" stroke="#ff0092" stroke-width="1.5" stroke-dasharray="3 4" fill="none" opacity=".6" />
+        <circle cx="80" cy="70" r="22" fill="rgba(238,232,170,.12)" stroke="#eee8aa" stroke-width="1.5" /><circle cx="80" cy="70" r="8" fill="#f0c040" />
+        <circle cx="200" cy="80" r="28" fill="rgba(251,207,232,.12)" stroke="#fbcfe8" stroke-width="1.5" /><circle cx="200" cy="80" r="10" fill="#ff4d9e" />
+        <circle cx="330" cy="70" r="22" fill="rgba(204,251,241,.10)" stroke="#ccfbf1" stroke-width="1.5" /><circle cx="330" cy="70" r="8" fill="#49f3df" />
+        <circle cx="130" cy="170" r="20" fill="rgba(251,207,232,.12)" stroke="#fbcfe8" stroke-width="1.5" /><circle cx="130" cy="170" r="7" fill="#ff4d9e" />
+        <circle cx="220" cy="170" r="24" fill="rgba(238,232,170,.12)" stroke="#eee8aa" stroke-width="1.5" /><circle cx="220" cy="170" r="9" fill="#f0c040" />
+        <circle cx="330" cy="175" r="20" fill="rgba(238,232,170,.12)" stroke="#eee8aa" stroke-width="1.5" /><circle cx="330" cy="175" r="7" fill="#f0c040" />
+        <circle cx="410" cy="60" r="14" fill="rgba(204,251,241,.10)" stroke="#ccfbf1" stroke-width="1.5" /><circle cx="410" cy="60" r="5" fill="#49f3df" />
+        <circle cx="400" cy="200" r="16" fill="none" stroke="#ff0092" stroke-width="1.5" stroke-dasharray="3 3" /><path d="M400 193v14M393 200h14" stroke="#ff4d9e" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+    </div>
 
     <div class="controls">
       <input
@@ -124,11 +184,23 @@
           <EntityIcon kind="product" size={14} /> {$t('discover.filter_with_products')}
         </button>
       </div>
+      {#if locatedCount > 0}
+        <button
+          type="button"
+          class="board-map-toggle"
+          aria-expanded={mapOpen}
+          aria-controls="tissue-map"
+          onclick={() => (mapOpen = !mapOpen)}
+        >
+          <EntityIcon kind="map" size={15} />
+          {mapOpen ? $t('discover.board_map_close') : $t('discover.board_map_open')}
+        </button>
+      {/if}
     </div>
   </header>
 
-  {#if locatedCount > 0}
-    <div class="map-wrap">
+  {#if locatedCount > 0 && mapMounted}
+    <div class="map-wrap" class:open={mapOpen} id="tissue-map">
       <DiscoveryMap
         bind:this={mapComponent}
         layers={mapLayers}
@@ -160,16 +232,37 @@
   {/if}
 
   <ul class="cards">
-    {#each filtered as p (p.id)}
+    {#each filtered as p, i (p.id)}
       <li class="card">
         <a class="card-link" href={`/project/${p.id}`}>
           {#if p.picUrl}
-            <img src={p.picUrl} alt="" loading="lazy" />
+            <img class="cover" src={p.picUrl} alt="" loading="lazy" />
           {:else}
             <div class="pic-fallback" aria-hidden="true">{p.name.slice(0, 1)}</div>
           {/if}
+          {#if tissueView}
+          <div class="tissue-only cluster-wrap">
+            <CellCluster
+              pics={p.memberPics ?? []}
+              membersCount={p.membersCount}
+              open={p.openMissionsCount + p.openResourcesCount > 0}
+              seed={i}
+            />
+          </div>
+          {/if}
           <div class="card-body">
-            <h2><Translated text={p.name} hit={tr.hitFor(p.name)} showNote={false} /></h2>
+            <div class="title-row">
+              {#if tissueView}
+              <span class="tissue-only rikma-logo" aria-hidden="true">
+                {#if p.picUrl}
+                  <img src={p.picUrl} alt="" loading="lazy" decoding="async" />
+                {:else}
+                  <span class="initial">{p.name.slice(0, 1)}</span>
+                {/if}
+              </span>
+              {/if}
+              <h2><Translated text={p.name} hit={tr.hitFor(p.name)} showNote={false} /></h2>
+            </div>
             {#if p.city || p.hint}
               <p class="place"><EntityIcon kind="place" size={13} /> {p.city ?? p.hint}</p>
             {/if}

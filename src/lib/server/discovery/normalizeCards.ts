@@ -19,6 +19,13 @@ function num(v: unknown): number | null {
   return typeof n === 'number' && Number.isFinite(n) ? n : null;
 }
 
+/** The smallest rendition of a picture — a cell nucleus is ~26px. */
+function thumbOf(pic: any): string | null {
+  const attrs = pic?.data?.attributes;
+  if (!attrs) return null;
+  return attrs.formats?.thumbnail?.url || attrs.formats?.small?.url || attrs.url || null;
+}
+
 function picUrlOf(pic: any): string | null {
   const attrs = pic?.data?.attributes;
   if (!attrs) return null;
@@ -70,6 +77,9 @@ export type ProjectCard = {
   hint: string | null;
   isOnline: boolean;
   membersCount: number;
+  /** Up to six partners' profile thumbnails, in order; null = no picture
+   *  (the drawing then shows the cell's own nucleus). */
+  memberPics: (string | null)[];
   openMissionsCount: number;
   openResourcesCount: number;
   productsCount: number;
@@ -120,6 +130,7 @@ export function normalizeProjectCard(node: StrapiNode): ProjectCard | null {
     hint: loc.hint,
     isOnline: a.location?.location_mode === 'online' || loc.lat === null,
     membersCount: a.user_1s?.data?.length ?? 0,
+    memberPics: (a.members?.data ?? []).slice(0, 6).map((u: any) => thumbOf(u?.attributes?.profilePic)),
     openMissionsCount: a.open_missions?.data?.length ?? 0,
     openResourcesCount: a.open_mashaabims?.data?.length ?? 0,
     productsCount: a.matanotofs?.data?.length ?? 0,
