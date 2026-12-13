@@ -488,7 +488,7 @@
     class="z-10 flex flex-col text-center align-middle justify-center items-center sm:w-1/2 h-2/3 sm:h-screen"
   >
     <img
-      src="https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png"
+      src="/brand/icon-coin.svg"
       alt="logo"
       class="sm:w-24 mt-2 h-6 w-6 sm:h-24 z-0"
     />

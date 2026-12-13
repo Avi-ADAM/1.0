@@ -43,7 +43,7 @@ async function notifyProjectMembers(
     channels: ['email', 'telegram', 'push'],
     metadata: {
       url: `/project/${projectId}`,
-      icon: 'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png',
+      icon: 'https://1lev1.com/brand/icon-coin-192.png',
       priority: 'normal'
     }
   };

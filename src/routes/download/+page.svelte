@@ -124,7 +124,7 @@
 
 <main class="dl-wrap" dir={$isRtl ? 'rtl' : 'ltr'}>
   <header class="dl-hero">
-    <img class="dl-icon" src="/coin-logo.png" alt="" width="72" height="72" />
+    <img class="dl-icon" src="/brand/icon-coin.svg" alt="" width="72" height="72" />
     <p class="dl-eyebrow">{$t('download.hero.eyebrow')}</p>
     <h1>{$t('download.hero.title')}</h1>
     <p class="dl-lede">{$t('download.hero.lede')}</p>

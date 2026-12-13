@@ -39,7 +39,7 @@
      class:hover:-translate-x-9={bcli == false}
     class:hover:-translate-y-9={bcli == false} class:hover:scale-150={bcli == false}
     class="left "
-    alt={$t('nav.header.logoAlt')} src="https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png"/>
+    alt={$t('nav.header.logoAlt')} src="/brand/icon-coin.svg"/>
 </span>
 <style>
 

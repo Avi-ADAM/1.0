@@ -38,7 +38,7 @@
 	let {
 		username = '',
 		un = '',
-		pl = 'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png',
+		pl = 'https://1lev1.com/brand/icon-coin-192.png',
 		pn = '',
 		name = '',
 		descrip = '',
@@ -164,7 +164,7 @@
 	<Section style={main} dir={lang == 'he' ? 'rtl' : 'ltr'}>
 		<Container style={container}>
 			<Img
-				src="https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png"
+				src="https://1lev1.com/brand/icon-coin-192.png"
 				width="30"
 				height="30"
 				alt="1💗1Logo"
