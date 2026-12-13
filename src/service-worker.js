@@ -87,7 +87,7 @@ sw.addEventListener('push', ev => {
       body: res && res.ok && message.bodySigned ? message.bodySigned : message.body,
       icon:
         message.pic ??
-        'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png',
+        '/brand/icon-coin-192.png',
       data: {
         url,
         urls,

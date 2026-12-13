@@ -13,7 +13,7 @@
     /** @type {Props} */
     let {
         user,
-        projectSrc = "https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png",
+        projectSrc = "https://1lev1.com/brand/icon-coin-192.png",
         lang = "he",
         link = "https://1lev1.com"
     } = $props();
@@ -64,7 +64,7 @@ h2{
 <img id="top" alt="logo"  src={projectSrc}>
 <strong>{hallo[lang]}{user}{shalom[lang]}</strong>
 <h2>{msgk[lang]}</h2>
-<img id="buttom" alt="logo"  src="https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png">
+<img id="buttom" alt="logo"  src="https://1lev1.com/brand/icon-coin-192.png">
 <br>
 <a href="{link}" alt="todo">{msg2[lang]}</a>
 </div>

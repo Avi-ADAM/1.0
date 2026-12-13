@@ -75,7 +75,7 @@ export const createSheirutpendConfig: ActionConfig = {
     intent: 'consent',
     emailTemplate: 'SimpleNuti',
     metadata: {
-      icon: 'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png',
+      icon: 'https://1lev1.com/brand/icon-coin-192.png',
       type: 'sheirutUpdate',
       url: 'lev',
       priority: 'high' // High priority because it requires action

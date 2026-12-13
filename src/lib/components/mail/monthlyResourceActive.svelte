@@ -146,7 +146,7 @@
   <Section style={main} dir={dir}>
     <Container style={container}>
       <Img
-        src="https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png"
+        src="https://1lev1.com/brand/icon-coin-192.png"
         width="40"
         height="40"
         style={logo}

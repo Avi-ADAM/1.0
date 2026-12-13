@@ -61,7 +61,7 @@
             style:height="20px"
             style:display="inherit"
             style:width="20px"
-            src="https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png"
+            src="/brand/icon-coin.svg"
           />
         {/if}
       </label>

@@ -28,7 +28,7 @@ const msg2 = { "he": "לחיצה כדי לצפות בפרויקט: ", "en": "cli
     projectName = "1💗1",
     missionName = "create something nice",
     previewText = "",
-    projectSrc = "https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png",
+    projectSrc = "https://1lev1.com/brand/icon-coin-192.png",
     lang = "he"
   } = $props();
 // Sent to whoever was accepted to take a mission — never a customer of a service.
@@ -114,7 +114,7 @@ const top = {
         <Head />
         <Preview preview={previewText} />
         <Section style={divi} dir={lang == "he" ? "rtl":"ltr"}>
-			<Img style={top} src="https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png" width="30" height="30" alt="1💗1Logo" />
+			<Img style={top} src="https://1lev1.com/brand/icon-coin-192.png" width="30" height="30" alt="1💗1Logo" />
 			<Heading style={strong}>{hallo[lang]}{user}{shalom[lang]}</Heading>
 			<Heading style={cong}>{mt[lang]}</Heading>
 			<Text style={h2}>{msgk[lang]}</Text>

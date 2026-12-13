@@ -122,7 +122,7 @@ export class PushService {
         messege: {
           url: notification.metadata?.url || 'https://www.1lev1.com/lev',
           body: body,
-          pic: notification.metadata?.icon || 'https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png',
+          pic: notification.metadata?.icon || 'https://1lev1.com/brand/icon-coin-192.png',
           title: title,
           ...(actions.length ? { actions } : {})
         }

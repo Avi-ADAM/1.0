@@ -5,7 +5,7 @@ export async function nutifi(head,text,link) {
   if(!document.visibilityState == "visible"){
   Push.create(head, {
     body: text,
-    icon: 'https://res.cloudinary.com/love1/image/upload/v1648817031/maskable_icon_x128_tt2kgj.png',
+    icon: '/brand/icon-coin-192.png',
     onClick: function () {
         window.focus();
         this.close();//close all?

@@ -17,7 +17,7 @@ let {
   projectName = "Amazing Rikma",
   partnershipDetails,
   onWelcomeClick = () => console.log("Welcome clicked!"),
-  src = "https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png"
+  src = "/brand/icon-coin.svg"
 } = $props();
 const onProjectClick = () => {idPr.set(projectId); goto("/moach")}
 async function onChatClick() {
@@ -82,7 +82,7 @@ z-index: 9999;"
             amount="200"
             duration="20000"
             colorArray={[
-              'url(https://res.cloudinary.com/love1/image/upload/v1645647192/apple-touch-icon_irclue.png)'
+              'url(/brand/icon-coin.svg)'
             ]}
             fallDistance="100vh"
           /><!--colorRange={[0, 120]}-->

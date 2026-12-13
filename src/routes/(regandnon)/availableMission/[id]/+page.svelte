@@ -452,7 +452,7 @@
               />
               {:else}
               <img
-                src="https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png"
+                src="/brand/icon-coin.svg"
                 alt=""
                 class="w-10 sm:w-16 h-10 sm:h-16 rounded-full"
               />

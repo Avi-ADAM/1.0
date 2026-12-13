@@ -240,7 +240,7 @@
     let description = page?.data.alld?.descrip || $t('pages.availResource.om');
     let url = page.url.toString();
 
-    const FALLBACK_LOGO = 'https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png';
+    const FALLBACK_LOGO = '/brand/icon-coin.svg';
 
     // Source identity: rikma (project) / demand pool (maagad) / wish (concierge).
     let hasProject = $derived(!!data.alld?.project?.data);
