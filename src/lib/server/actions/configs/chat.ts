@@ -44,6 +44,27 @@ async function logOnLead(strapi: any, forumId: string, userId: string, text: str
     }
 }
 
+/** "<rikma> - <thread>", without an empty side or a repeated name. */
+export function threadTitle(projectName: string, title: string): string {
+    const p = projectName.trim();
+    const t = title.trim();
+    if (!p) return t || '1lev1';
+    if (!t || t === p) return p;
+    return `${p} - ${t}`;
+}
+
+/** The rikma's general conversation has no mission to name. */
+const RIKMA_CHANNEL_TEMPLATES = {
+    title: {
+        he: '{{projectName}}: הודעה חדשה בשיחת הרקמה',
+        en: "{{projectName}}: New message in the rikma's conversation"
+    },
+    body: {
+        he: '{{username}}: {{message}}',
+        en: '{{username}}: {{message}}'
+    }
+};
+
 export const chatActions: ActionConfig[] = [
     {
         key: 'createChatMessage',
@@ -99,6 +120,10 @@ export const chatActions: ActionConfig[] = [
             // 2. Prepare dynamic data for the notification orchestrator
             const projectName = forumView.projectName || '';
             const taskName = forumView.title || '';
+            // What the notice calls the thread: "<rikma> - <mission>", or just
+            // one of them when the other is missing or is the same name — the
+            // rikma's own conversation is titled by the rikma itself.
+            const threadName = threadTitle(projectName, taskName);
             // A lead's conversation includes the person who asked (PLAN_LEADS L4).
             // A task's thread is read by the rikma but written to its doer and validator.
             const recipients = actThreadRecipients(forumEntity) ?? (await forumParticipantIds(strapi, forumEntity, context));
@@ -121,6 +146,8 @@ export const chatActions: ActionConfig[] = [
                 username: senderName,
                 projectName,
                 taskName,
+                threadName,
+                rikmaChannel: forumView.channel === 'rikma',
                 projectId: forumView.projectId,
                 recipients,
                 // Nested data for frontend/ActionService
@@ -162,16 +189,20 @@ export const chatActions: ActionConfig[] = [
             },
             templates: {
                 title: {
-                    he: '{{projectName}} - {{taskName}}: הודעה חדשה',
-                    en: '{{projectName}} - {{taskName}}: New Message'
+                    he: '{{threadName}}: הודעה חדשה',
+                    en: '{{threadName}}: New Message'
                 },
                 body: {
                     he: '{{username}}: {{message}}',
                     en: '{{username}}: {{message}}'
                 }
             },
+            templatesFor: (_p, r) => (r?.rikmaChannel ? RIKMA_CHANNEL_TEMPLATES : undefined),
             // A message to them — reaches them off the site, but asks for no answer the clock counts.
-            intent: 'personal',
+            // The rikma's own conversation is a lobby every member is in: one push/telegram per
+            // line there is noise, so it is socket-only and reaches the absent through the daily
+            // digest ("new messages in your rikmas' conversations", qid 345digestWhatsNewFor).
+            intent: (_p, r) => (r?.rikmaChannel ? 'ambient' : 'personal'),
             metadata: {
                 priority: 'normal',
                 url: '/forum/{{forumId}}',

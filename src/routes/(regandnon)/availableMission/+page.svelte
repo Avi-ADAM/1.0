@@ -12,6 +12,7 @@
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
+  import { vocabName, vocabState } from '$lib/translation/vocab.svelte';
   import { isBusiness } from '$lib/stores/theme';
   import { onMount, tick } from 'svelte';
   import '$lib/components/discovery/board.css';
@@ -56,6 +57,18 @@
   onMount(() => (hydrated = true));
   const mapMounted = $derived(!hydrated || $isBusiness || mapOpen);
 
+  /**
+   * A skill or role in the reader's language. The cards carry Strapi's English
+   * base names (one vocabulary to filter on); Hebrew comes from the loader's
+   * map of Strapi localizations, ar/ru/es/fr/zh from the shared catalog.
+   */
+  const catalogName = $derived.by(() => {
+    void vocabState.version;
+    const lang = $locale;
+    const he = (data.heCatalog ?? {}) as Record<string, string>;
+    return (base: string) => (lang === 'he' ? (he[base] ?? base) : vocabName(base, lang));
+  });
+
   /** The most common skills across all open missions — quick-filter chips. */
   const topSkills = $derived.by(() => {
     const counts = new Map<string, number>();
@@ -75,7 +88,8 @@
       if (filter === 'paid' && !m.value) return false;
       if (skillFilter && !m.skills.includes(skillFilter)) return false;
       if (!q) return true;
-      return [m.name, m.excerpt, m.projectName, m.hint, ...m.skills, ...m.roles]
+      const vocab = [...m.skills, ...m.roles];
+      return [m.name, m.excerpt, m.projectName, m.hint, ...vocab, ...vocab.map(catalogName)]
         .some((s) => (s ?? '').toLowerCase().includes(q));
     });
   });
@@ -179,7 +193,7 @@
             class:active={skillFilter === s}
             onclick={() => (skillFilter = skillFilter === s ? null : s)}
           >
-            {s}
+            {catalogName(s)}
           </button>
         {/each}
       </div>
@@ -265,10 +279,10 @@
               <span class="badge"><EntityIcon kind="date" size={13} /> {fmtDate(m.date)}</span>
             {/if}
             {#each m.skills.slice(0, 3) as s (s)}
-              <span class="badge skill-badge">{s}</span>
+              <span class="badge skill-badge">{catalogName(s)}</span>
             {/each}
             {#each m.roles.slice(0, 1) as r (r)}
-              <span class="badge role-badge">{r}</span>
+              <span class="badge role-badge">{catalogName(r)}</span>
             {/each}
           </div>
         </a>

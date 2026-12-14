@@ -208,7 +208,20 @@
     "system": "系统",
     "wish": "心愿",
     "wishoffer": "心愿报价",
-    "saleClaim": "销售报告"
+    "saleClaim": "销售报告",
+    "rikmaChannel": "里克玛对话",
+    "rikmaChannelTitle": "里克玛对话：{{name}}",
+    "filtered": "正在显示一个里克玛的对话",
+    "showAll": "显示全部对话"
+  },
+  "rikmaChats": {
+    "button": "里克玛的对话",
+    "title": "里克玛的对话",
+    "general": "里克玛对话：{{name}}",
+    "generalHint": "里克玛全体成员的公共对话",
+    "failed": "暂时无法加载对话",
+    "empty": "这个里克玛还没有关于任务或决定的对话",
+    "all": "里克玛的全部对话"
   },
   "forumPage": {
     "title": "从列表中选择一个讨论区",

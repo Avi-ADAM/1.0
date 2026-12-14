@@ -22,6 +22,8 @@
     } | null;
     unreadCount: number;
     href: string;
+    channel?: 'rikma' | null;
+    projectId?: string | null;
     messages?: any[];
     md?: Record<string, any>;
   };
@@ -44,8 +46,11 @@
 
   let selectedId = $derived(page.params.forumId ? String(page.params.forumId) : null);
   let isThreadRoute = $derived(Boolean(selectedId));
+  // `?project=<id>` — the moach chat button's "all of the rikma's conversations".
+  let projectFilter = $derived(page.url.searchParams.get('project'));
   let filteredForums = $derived(
     data.forums.filter((forum) => {
+      if (projectFilter && String(forum.projectId ?? '') !== projectFilter) return false;
       const needle = query.trim().toLowerCase();
       if (!needle) return true;
       return [
@@ -62,6 +67,13 @@
         .includes(needle);
     })
   );
+
+  /** The rikma's general conversation is named by the rikma, in the reader's language. */
+  function forumTitle(forum: ForumSummary) {
+    return forum.channel === 'rikma'
+      ? $t('common.forumInbox.rikmaChannelTitle', { name: forum.projectName || forum.title })
+      : forum.title;
+  }
 
   function seedMessages(forum: ForumSummary) {
     if (forum.messages?.length) return forum.messages;
@@ -89,7 +101,7 @@
         const existing = current[id]?.messages || [];
         updates[id] = {
           id,
-          subject: forum.title,
+          subject: forumTitle(forum),
           messages: existing.length > seeded.length ? existing : seeded,
           loading: false,
           md: forum.md || {}
@@ -152,6 +164,12 @@
             class="w-full rounded-md border border-white/10 bg-white/[0.065] px-4 py-3 text-sm text-white placeholder:text-pink-100/45 outline-none transition focus:border-gold/70 focus:ring-2 focus:ring-gold/25"
           />
         </label>
+        {#if projectFilter}
+          <p class="mt-3 flex items-center justify-between gap-2 rounded-md border border-gold/30 bg-gold/10 px-3 py-2 text-xs text-gold">
+            <span>{$t('common.forumInbox.filtered')}</span>
+            <a href="/forum" class="font-bold underline">{$t('common.forumInbox.showAll')}</a>
+          </p>
+        {/if}
         {#if data.loadError}
           <p class="mt-3 rounded-md border border-red-300/30 bg-red-500/10 px-3 py-2 text-sm text-red-100">
             {$t('common.forumLayout.loadError')}

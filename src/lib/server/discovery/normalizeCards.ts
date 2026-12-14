@@ -164,6 +164,29 @@ export type MissionCard = {
   createdAt: string | null;
 };
 
+/**
+ * English base name → Hebrew name for every skill and role on the QID 283
+ * nodes, from Strapi's own `localizations` (the cards keep the base names, so
+ * filtering stays one vocabulary; the page shows the reader's word). `he`
+ * only: ar/ru/es/fr/zh read the shared catalog through `vocabName`, and `en`
+ * is the base itself.
+ */
+export function heCatalogOf(nodes: StrapiNode[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  const add = (rel: any, field: string) => {
+    for (const n of rel?.data ?? []) {
+      const base = n?.attributes?.[field];
+      const he = n?.attributes?.localizations?.data?.[0]?.attributes?.[field];
+      if (base && he && !out[base]) out[base] = he;
+    }
+  };
+  for (const node of nodes ?? []) {
+    add(node?.attributes?.skills, 'skillName');
+    add(node?.attributes?.tafkidims, 'roleDescription');
+  }
+  return out;
+}
+
 /** Open-missions directory (QID 283). Location fallback chain matches
  *  normalizeOpenMission (own → project → source wish). */
 export function normalizeMissionCard(node: StrapiNode): MissionCard | null {

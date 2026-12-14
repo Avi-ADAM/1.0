@@ -14,6 +14,7 @@ function payload(over: {
   overdue?: number;
   sales?: number;
   newMissions?: number;
+  messages?: number;
   suggestions?: number;
   leads?: number;
 }) {
@@ -24,7 +25,8 @@ function payload(over: {
   const whatsNew = emptyWhatsNew(inHours(-24));
   whatsNew.byKind.sales = over.sales ?? 0;
   whatsNew.byKind.missions = over.newMissions ?? 0;
-  whatsNew.total = (over.sales ?? 0) + (over.newMissions ?? 0);
+  whatsNew.byKind.messages = over.messages ?? 0;
+  whatsNew.total = (over.sales ?? 0) + (over.newMissions ?? 0) + (over.messages ?? 0);
   const suggestions = emptySuggestionSummary();
   suggestions.count = over.suggestions ?? 0;
   return composeDigest({
@@ -99,6 +101,16 @@ describe('briefClauses', () => {
       ['whatsNew', 4],
       ['found', 1]
     ]);
+  });
+
+  it('counts rikma-conversation messages apart, and leads to the conversations', () => {
+    const clauses = briefClauses({ kpi: { votes: 0 }, topFive: [] }, payload({ newMissions: 2, messages: 5 }), NOW);
+    expect(clauses.map((c) => [c.key, c.count])).toEqual([
+      ['caughtUp', undefined],
+      ['whatsNew', 2],
+      ['rikmaMessages', 5]
+    ]);
+    expect(clauses.at(-1)?.href).toBe('/forum');
   });
 
   it('counts sales apart from the rest of what is new', () => {

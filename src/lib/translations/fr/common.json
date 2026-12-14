@@ -208,7 +208,20 @@
     "system": "Système",
     "wish": "Souhait",
     "wishoffer": "Offre sur un souhait",
-    "saleClaim": "Déclaration de vente"
+    "saleClaim": "Déclaration de vente",
+    "rikmaChannel": "Conversation de la rikma",
+    "rikmaChannelTitle": "Conversation de la rikma : {{name}}",
+    "filtered": "Conversations d'une seule rikma",
+    "showAll": "Afficher toutes les conversations"
+  },
+  "rikmaChats": {
+    "button": "Conversations de la rikma",
+    "title": "Conversations de la rikma",
+    "general": "Conversation de la rikma : {{name}}",
+    "generalHint": "La conversation générale de tous les membres de la rikma",
+    "failed": "Impossible de charger les conversations pour le moment",
+    "empty": "Pas encore de conversations sur des missions ou des décisions dans cette rikma",
+    "all": "Toutes les conversations de la rikma"
   },
   "forumPage": {
     "title": "Choisissez un forum dans la liste",

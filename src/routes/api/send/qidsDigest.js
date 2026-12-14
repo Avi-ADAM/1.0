@@ -167,6 +167,12 @@ const WHATS_NEW = (v) => `
         { holderDecidedAt: { gt: $since } }
       ] }
     ] }
+  ] } ${COUNT_ONLY}
+  newRikmaMessages: messages(filters: { and: [
+    { forum: { project: { user_1s: { id: { eq: ${v} } } } } },
+    { forum: { subject: { startsWith: "RIKMA::" } } },
+    { createdAt: { gt: $since } },
+    { or: [{ users_permissions_user: { id: { null: true } } }, { users_permissions_user: { id: { ne: ${v} } } }] }
   ] } ${COUNT_ONLY}`;
 
 /**

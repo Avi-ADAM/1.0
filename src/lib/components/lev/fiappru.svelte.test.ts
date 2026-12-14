@@ -21,7 +21,9 @@ vi.mock('$lib/translations', () => ({
   t: readable((key: string, vars?: Record<string, unknown>) =>
     vars ? `${key} ${JSON.stringify(vars)}` : key
   ),
-  isRtl: readable(true)
+  isRtl: readable(true),
+  // fini.svelte's member names (`nameOf`) derive from the locale.
+  locale: readable('he')
 }));
 vi.mock('$lib/stores/lang.js', () => ({ lang: readable('he') }));
 vi.mock('./cards/timetToTimegrama.svelte', () => ({ default: noop }));

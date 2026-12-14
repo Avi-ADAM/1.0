@@ -33,6 +33,17 @@ export type ForumKind =
  */
 export const LEAD_FORUM_PREFIX = 'LEAD::';
 
+/**
+ * The rikma's own conversation (`ensureProjectForum`): a 'project' forum whose
+ * subject is `RIKMA::<projectId>`. The subject is a key, not a name — it is
+ * never shown; the thread reads as the rikma's name.
+ */
+export const RIKMA_FORUM_PREFIX = 'RIKMA::';
+
+export function isRikmaForumSubject(subject: unknown): boolean {
+  return String(subject ?? '').startsWith(RIKMA_FORUM_PREFIX);
+}
+
 export function leadForumSubject(leadId: string | number, title: string): string {
   return `${LEAD_FORUM_PREFIX}${leadId}::${title.replace(/::/g, ':').slice(0, 120)}`;
 }
@@ -62,6 +73,8 @@ export interface ForumView {
   href: string;
   messages: ForumMessageView[];
   recipients: string[];
+  /** 'rikma' = the rikma's general conversation; the client names it in the reader's language. */
+  channel: 'rikma' | null;
   md: Record<string, any>;
 }
 
@@ -215,6 +228,7 @@ function forumTitle(kind: ForumKind, attrs: any, projectName: string): string {
     const [, , title = ''] = subject.split('::');
     return title || projectName || 'Enquiry';
   }
+  if (isRikmaForumSubject(subject)) return projectName || 'Rikma';
   // A task's thread (PLAN_AGENT_WORK AW1, `actForumSubject`): rikma-wide like
   // any 'project' forum — the subject only names it.
   if (subject.startsWith('ACT::')) {
@@ -286,6 +300,7 @@ export function normalizeForum(entity: any, userId: string): ForumView | null {
     href: `/forum/${entity.id}`,
     messages: sortedMessages,
     recipients,
+    channel: kind === 'project' && isRikmaForumSubject(attrs?.subject) ? 'rikma' : null,
     md: {
       pid: projectId,
       projectName,

@@ -15555,9 +15555,9 @@ ${PROMO_DECISION_FIELDS}
         name descrip noofhours perhour iskvua isglobal dates sqadualed source createdAt
         location { lat lng radius location_hint location_mode }
         project { data { id attributes { projectName currencyCode profilePic { data { attributes { url formats } } } location { lat lng radius location_hint location_mode } } } }
-        skills { data { id attributes { skillName } } }
+        skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
         work_ways { data { id attributes { workWayName } } }
-        tafkidims { data { id attributes { roleDescription } } }
+        tafkidims { data { id attributes { roleDescription localizations { data { attributes { roleDescription } } } } } }
         ratson { data { id attributes { lat lng radius isOnline entryCurrency } } }
       } }
     }
@@ -18614,6 +18614,14 @@ ${PROMO_DECISION_FIELDS}
 
   // PLAN_MCP_TOOLS_V2 M4b — the rikma general forum, looked up by its stable
   // subject so "ensure" never creates a second one.
+  // The conversation of a mission in progress, if it has one (ensureMissionForum):
+  // the oldest, which is the one the mission page opens (`forums.data[0]`).
+  'missionForumOf': `query MissionForumOf($mbId: ID!) {
+    forums(filters: { mesimabetahaliches: { id: { eq: $mbId } } }, sort: "id:asc", pagination: { limit: 1 }) {
+      data { id }
+    }
+  }`,
+
   '323projectGeneralForum': `query ProjectGeneralForum($pid: ID!, $subject: String!) {
     forums(filters: { project: { id: { eq: $pid } }, subject: { eq: $subject } }, pagination: { limit: 1 }) {
       data { id attributes { subject } }
@@ -19144,9 +19152,12 @@ ${PROMO_DECISION_FIELDS}
       pagination: { limit: 200 }
     ) {
       data { id attributes {
-        name price pricingMode quant kindOf status_of_voting archived lifecycle hasVariants
+        name desc price pricingMode quant kindOf status_of_voting archived lifecycle hasVariants
+        createdAt updatedAt
         pic { data { attributes { url formats } } }
-        options(pagination: { limit: 10 }) { data { attributes { key name position } } }
+        categories(pagination: { limit: 20 }) { data { id attributes { name } } }
+        archive_decisions(filters: { archived: { eq: false } }) { data { id attributes { kind } } }
+        options(pagination: { limit: 10 }) { data { id attributes { key name position } } }
         variants(pagination: { limit: 100 }) { data { id attributes {
           sku name optionValues price quant active position
         } } }

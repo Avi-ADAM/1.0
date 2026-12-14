@@ -5,7 +5,7 @@
  * all possible inputs using fast-check for property-based testing.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import fc from 'fast-check';
 import {
   registerAction,
@@ -67,12 +67,13 @@ describe('Action Registry - Property-Based Tests', () => {
   });
 
   /**
-   * Property: Duplicate keys are always rejected
+   * Property: A duplicate key replaces the earlier registration
    * 
-   * For any action key, attempting to register two actions with
-   * the same key should always fail on the second registration.
+   * For any action key, registering a second action with the same key
+   * replaces the first (HMR re-runs config modules) instead of throwing.
    */
-  it('duplicate keys are always rejected', () => {
+  it('a duplicate key always replaces the earlier registration', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     fc.assert(
       fc.property(
         fc.string({ minLength: 1, maxLength: 50 }),
@@ -103,12 +104,14 @@ describe('Action Registry - Property-Based Tests', () => {
           // First registration should succeed
           registerAction(config1);
           
-          // Second registration should fail
-          expect(() => registerAction(config2)).toThrow();
+          // Second registration replaces the first (HMR re-registers on reload)
+          expect(() => registerAction(config2)).not.toThrow();
+          expect(getAction(key)).toBe(config2);
         }
       ),
       { numRuns: 100 }
     );
+    warn.mockRestore();
   });
 
   /**

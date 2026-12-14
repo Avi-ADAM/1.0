@@ -1,10 +1,11 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 const executeAction = vi.fn();
+const execute = vi.fn();
 const getMcpContext = vi.fn();
 
 vi.mock('../../lib/server/mcpContext.js', () => ({ getMcpContext: () => getMcpContext() }));
-vi.mock('../../lib/server/actions/index.js', () => ({ actionService: { executeAction } }));
+vi.mock('../../lib/server/actions/index.js', () => ({ actionService: { executeAction }, strapiClient: { execute } }));
 vi.mock('../../lib/server/adminToken.js', () => ({ normalizeAdminToken: (t: any) => t ?? 'admin', adminToken: () => 'admin' }));
 
 const {
@@ -32,6 +33,7 @@ const run = (tool: any, input: any) => tool.execute(input, {});
 
 beforeEach(() => {
   executeAction.mockReset();
+  execute.mockReset();
   getMcpContext.mockReset().mockReturnValue({ userId: '42', fetchInstance: vi.fn() });
 });
 
@@ -159,5 +161,39 @@ describe('openRikmaConversation', () => {
     const res: any = await run(openRikmaConversationTool, { projectId: '89' });
     expect(res).toMatchObject({ success: false, denied: true });
     expect(res.message).not.toMatch(/not a member of project/);
+  });
+});
+
+describe('openMissionConversation', () => {
+  it('opens the mission thread in the rikma the mission belongs to, and posts in it', async () => {
+    const { openMissionConversationTool } = await import('./forumTools');
+    execute.mockResolvedValue({ data: { mesimabetahalich: { data: { attributes: { project: { data: { id: '2' } } } } } } });
+    executeAction.mockImplementation(async (key: string) =>
+      key === 'ensureMissionForum'
+        ? { success: true, data: { forumId: '130', created: true } }
+        : { success: true, data: { messageId: '190' } }
+    );
+
+    const res: any = await run(openMissionConversationTool, { missionId: '234', message: '  hello  ' });
+
+    expect(executeAction.mock.calls[0].slice(0, 2)).toEqual(['ensureMissionForum', { missionId: '234', projectId: '2' }]);
+    expect(executeAction.mock.calls[1].slice(0, 2)).toEqual([
+      'createChatMessage',
+      { forumId: '130', message: 'hello', via: 'agent' }
+    ]);
+    expect(res).toMatchObject({ success: true, forumId: '130', created: true, messageId: '190', projectId: '2' });
+    expect(res.missionUrl).toMatch(/\/moach\/2\/progress\/234$/);
+  });
+
+  it('without a message only opens it, and an unknown mission is refused', async () => {
+    const { openMissionConversationTool } = await import('./forumTools');
+    executeAction.mockResolvedValue({ success: true, data: { forumId: '122', created: false } });
+    const res: any = await run(openMissionConversationTool, { missionId: '233', projectId: '2' });
+    expect(executeAction).toHaveBeenCalledTimes(1);
+    expect(res).toMatchObject({ success: true, forumId: '122', created: false });
+
+    execute.mockResolvedValue({ data: { mesimabetahalich: { data: null } } });
+    const none: any = await run(openMissionConversationTool, { missionId: '999' });
+    expect(none.success).toBe(false);
   });
 });

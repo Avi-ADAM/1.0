@@ -88,6 +88,48 @@ describe('shapeDecision', () => {
     expect(d.silenceApproves).toBe(false);
   });
 
+  it('an edit of a product shows each proposed term against the current value', () => {
+    const d = shapeDecision(
+      decision({
+        kind: 'editObject',
+        targetKind: 'matanot',
+        archMatanot: rel('23', { name: 'Old name', desc: 'Old text', price: 100 }),
+        negoarch: [{ ordern: 1, mode: 'keep', why: 'clearer', name: 'New name', descrip: 'New text', hm: null, price: null }]
+      }),
+      members,
+      '42',
+      NOW
+    )!;
+    expect(d.objectChange).toMatchObject({
+      target: { kind: 'matanot', id: '23', name: 'Old name' },
+      mode: 'keep',
+      changes: [
+        { field: 'name', from: 'Old name', to: 'New name' },
+        { field: 'descrip', from: 'Old text', to: 'New text' }
+      ]
+    });
+    expect(d.proposed).toEqual(['name: "Old name" -> "New name"', 'descrip: "Old text" -> "New text"']);
+  });
+
+  it('a counter round replaces the opening one', () => {
+    const d = shapeDecision(
+      decision({
+        kind: 'editObject',
+        targetKind: 'matanot',
+        archMatanot: rel('23', { name: 'A', price: 100 }),
+        negoarch: [
+          { ordern: 1, mode: 'keep', price: 150 },
+          { ordern: 2, mode: 'keep', price: 120 }
+        ]
+      }),
+      members,
+      '42',
+      NOW
+    )!;
+    expect(d.objectChange?.round).toBe(2);
+    expect(d.objectChange?.changes).toEqual([{ field: 'price', from: 100, to: 120 }]);
+  });
+
   it('a bilateral kind waits only for its parties', () => {
     const d = shapeDecision(decision({ kind: 'saleClaim', vots: [vote('42')] }), members, '42', NOW, ['42', '43'])!;
     expect(d.waitingFor.map((w) => w.userId)).toEqual(['43']);

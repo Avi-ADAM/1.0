@@ -47,7 +47,8 @@
       "missions": "missions",
       "resources": "resources",
       "products": "products",
-      "sales": "sales"
+      "sales": "sales",
+      "messages": "messages"
     },
     "leads": "Enquiries waiting for you",
     "leadsUnanswered": "unanswered",
@@ -64,6 +65,7 @@
     "leads": "{{count; 1:One enquiry is; default:{{count}} enquiries are;}} waiting for your answer.",
     "sales": "Your rikmas recorded {{count; 1:a new sale; default:{{count}} new sales;}} since yesterday.",
     "whatsNew": "{{count; 1:One new item; default:{{count}} new items;}} in your rikmas since yesterday.",
+    "rikmaMessages": "{{count; 1:One new message; default:{{count}} new messages;}} in your rikmas' conversations since yesterday.",
     "found": "I found {{count; 1:one opening that fits you; default:{{count}} openings that fit you;}}.",
     "details": "Details"
   },

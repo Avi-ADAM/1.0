@@ -5,7 +5,7 @@
  * and registered in the action registry.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { clearRegistry, registerAction, getAction, hasAction } from '../registry.js';
 import { updateTaskAction } from './updateTask.js';
 
@@ -103,8 +103,8 @@ describe('updateTask Action Configuration', () => {
     const strategy = updateTaskAction.updateStrategy!;
     
     expect(strategy.type).toBe('partialUpdate');
-    expect(strategy.config?.dataKeys).toContain('arr1');
-    expect(strategy.config?.updateFunction).toBe('refreshTaskList');
+    // Only the acting tab's `tasks`; other tabs re-read through realtime act:<id>.
+    expect(strategy.config?.dataKeys).toEqual(['tasks']);
   });
 
   it('should register successfully', () => {
@@ -116,9 +116,12 @@ describe('updateTask Action Configuration', () => {
     expect(registered?.key).toBe('updateTask');
   });
 
-  it('should not allow duplicate registration', () => {
+  it('re-registration replaces instead of throwing (HMR)', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     registerAction(updateTaskAction);
-    expect(() => registerAction(updateTaskAction)).toThrow('already registered');
+    expect(() => registerAction(updateTaskAction)).not.toThrow();
+    expect(getAction('updateTask')).toBe(updateTaskAction);
+    warn.mockRestore();
   });
 
   it('should validate configuration on registration', () => {

@@ -21,6 +21,7 @@
   import { realtimeBus } from '$lib/realtime/bus.svelte';
   import { connectMoachRealtime } from '$lib/realtime/adapters/moach';
   import MoachTour from '$lib/components/moach/MoachTour.svelte';
+  import RikmaChatsButton from '$lib/components/moach/RikmaChatsButton.svelte';
   import PresenceBar from '$lib/components/moach/PresenceBar.svelte';
   import GoldenMeetingMenu from '$lib/components/meetings/GoldenMeetingMenu.svelte';
   import { RikmaPresence } from '$lib/realtime/presence.svelte';
@@ -470,6 +471,7 @@
               />
             </a>
           {/if}
+          <RikmaChatsButton {projectId} projectName={projectBase.projectName ?? ''} />
           <button
             onclick={() => goto(`/project/${projectId}`)}
             class="p-2 hover:bg-white rounded-full transition-colors text-barbi"

@@ -27,9 +27,15 @@ export const DEFAULT_WINDOW_HOURS = 24;
 /** Never look further back than this, whatever the cursor says. */
 export const MAX_WINDOW_HOURS = 7 * 24;
 
-export type WhatsNewKind = 'missions' | 'resources' | 'products' | 'sales';
+/**
+ * `messages` counts what others wrote in the rikma's own conversation
+ * (`RIKMA::<pid>`, ensureProjectForum). That thread notifies on the socket
+ * only — a lobby of thirty members cannot email everyone on every line — so
+ * this is where its news reaches a member who was not on the site.
+ */
+export type WhatsNewKind = 'missions' | 'resources' | 'products' | 'sales' | 'messages';
 
-export const WHATS_NEW_KINDS: WhatsNewKind[] = ['missions', 'resources', 'products', 'sales'];
+export const WHATS_NEW_KINDS: WhatsNewKind[] = ['missions', 'resources', 'products', 'sales', 'messages'];
 
 export interface WhatsNewSummary {
   total: number;
@@ -43,7 +49,8 @@ const ALIASES: Record<WhatsNewKind, string> = {
   missions: 'newMissions',
   resources: 'newResources',
   products: 'newProducts',
-  sales: 'newSales'
+  sales: 'newSales',
+  messages: 'newRikmaMessages'
 };
 
 /**
@@ -62,7 +69,7 @@ export function resolveSince(cursor: string | null | undefined, now: number = Da
 }
 
 export function emptyWhatsNew(since: string): WhatsNewSummary {
-  return { total: 0, byKind: { missions: 0, resources: 0, products: 0, sales: 0 }, since };
+  return { total: 0, byKind: { missions: 0, resources: 0, products: 0, sales: 0, messages: 0 }, since };
 }
 
 export function processWhatsNew(raw: any, since: string): WhatsNewSummary {

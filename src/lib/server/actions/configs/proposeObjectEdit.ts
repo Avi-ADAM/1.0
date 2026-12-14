@@ -15,7 +15,7 @@
 import { quorumIds } from '$lib/server/stake/quorum';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { restimeLabel } from './actionUtils.js';
-import { applyObjectChange, setLifecycle, type StandingRound } from '$lib/server/archive/apply.js';
+import { applyObjectChange, type StandingRound } from '$lib/server/archive/apply.js';
 import { openObjectChangeDecision } from '$lib/server/archive/decision.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { shiftsEnabled } from '$lib/server/shifts/mode.js';
@@ -186,9 +186,12 @@ const handler: ActionExecutionHandler = async (params, context, { notifier, stra
     decisionName: `עדכון: ${target.name}`,
   });
 
-  await setLifecycle(exec, target.kind, target.id, 'archiveProposed').catch((e: unknown) =>
-    console.warn('[proposeObjectEdit] marking archiveProposed failed (non-fatal):', e),
-  );
+  // An edit leaves the object's lifecycle alone: `archiveProposed` means
+  // "someone proposed removing this", and a new name or price is not that.
+  // The open `editObject` Decision is what marks the proposal (and blocks a
+  // second one, via `target.openDecisionIds`); applying it writes `active`.
+  // An object an older version of this action left on `archiveProposed` heals
+  // the same way, when its edit is applied.
 
   if (deal && needsCustomer) await notifyDealClientsOfEdit(notifier, context, deal, round);
   if (recipeSigners && recipeNeedsCustomer) await notifyDealClientsOfRecipe(notifier, context, recipeSigners, round.bom ?? []);

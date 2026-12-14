@@ -32,6 +32,13 @@ describe('ensureMissionForum', () => {
     expect(s.calls.find(([q]) => q === '2forumCr')?.[1]).toMatchObject({ pid: '7', mbId: ['3'] });
   });
 
+  it('returns the thread a mission already has instead of opening a second one', async () => {
+    const s = strapi({ ...mission('7'), missionForumOf: { data: { forums: { data: [{ id: '122' }] } } } });
+    const res = await run(ensureMissionForumConfig, { missionId: '3', projectId: '7' }, s);
+    expect(res.data).toMatchObject({ forumId: '122', created: false });
+    expect(s.calls.some(([q]) => q === '2forumCr')).toBe(false);
+  });
+
   it("refuses a mission of another rikma — a member can't hang a forum on it", async () => {
     const s = strapi(mission('8'));
     await expect(run(ensureMissionForumConfig, { missionId: '3', projectId: '7' }, s)).rejects.toThrow(/does not belong/);

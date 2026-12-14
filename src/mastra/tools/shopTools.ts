@@ -117,6 +117,27 @@ function stockLabel(quant: number | null, hasVariants: boolean): string {
   return String(quant);
 }
 
+/**
+ * The product's lifecycle and the proposal standing on it, if any.
+ *
+ * An edit proposal (`editObject`) does not touch the lifecycle; only a removal
+ * proposal (`archiveObject`) reads `archiveProposed`. Until 2026-12-13 an edit
+ * also wrote `archiveProposed`, so a row still carrying it while its only open
+ * proposal is an edit is reported as `active` — that is what it is, and what
+ * applying the edit writes back.
+ */
+function lifecycleOf(a: any): { lifecycle: string; openProposal: { decisionId: string; kind: string; label: string } | null } {
+  const stored = str(a.lifecycle) ?? 'active';
+  const open = rows(a.archive_decisions)
+    .map((d: any) => ({ decisionId: String(d.id), kind: str(d.attributes?.kind) ?? 'archiveObject' }))
+    .sort((x: any, y: any) => Number(y.decisionId) - Number(x.decisionId))[0];
+  const openProposal = open
+    ? { ...open, label: open.kind === 'editObject' ? 'editProposed' : 'archiveProposed' }
+    : null;
+  const lifecycle = stored === 'archiveProposed' && openProposal?.kind === 'editObject' ? 'active' : stored;
+  return { lifecycle, openProposal };
+}
+
 function shapeProduct(pNode: any, lowStockAt: number | null = null): any {
   const a = pNode?.attributes ?? {};
   const variants = [...rows(a.variants)]
@@ -146,7 +167,7 @@ function shapeProduct(pNode: any, lowStockAt: number | null = null): any {
     currency: str(a.currency?.data?.attributes?.code) ?? 'ILS',
     pricingMode: str(a.pricingMode) ?? 'fixed',
     status: str(a.status_of_voting) ?? 'active',
-    lifecycle: str(a.lifecycle) ?? 'active',
+    ...lifecycleOf(a),
     archived: a.archived === true,
     hideFromDiscovery: a.hideFromDiscovery === true,
     kindOf: str(a.kindOf) ?? 'total',
@@ -415,7 +436,8 @@ export const getRikmaProductTool = createTool({
     'Get one product of the rikma in full merchant detail: its base row (price, quant, pricingMode, status_of_voting, ' +
     'lifecycle, archived, hideFromDiscovery, lowStockAt, unit, minOrder, maxOrder, leadTimeHours, externalKey, pricing fields), ' +
     'its gallery and delivery options, its option axes (product-option), every variant (sku, axisKey, optionValues, price, ' +
-    'quant, active, position, externalKey), categories, and computed inventory (effectiveStock, isLowStock, lowVariants). ' +
+    'quant, active, position, externalKey), categories, the proposal standing on it (openProposal: decisionId, kind editObject = a proposed update / archiveObject = a proposed removal - read it with getDecision), ' +
+    'and computed inventory (effectiveStock, isLowStock, lowVariants). ' +
     'Members only. Use it to verify a product before editing stock, pricing or variants.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma (project) id.'),

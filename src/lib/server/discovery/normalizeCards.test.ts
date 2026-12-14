@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   normalizeMissionCard,
+  heCatalogOf,
   normalizeProductCard,
   normalizeProjectCard,
   normalizeResourceCard
@@ -174,4 +175,24 @@ it('uses the owner currency for a product with no project', () => {
     attributes: { name: 'Personal product', price: 30, owner_user: { data: { attributes: { currency: 'GBP' } } } }
   });
   expect(card).toMatchObject({ price: 30, currency: 'GBP' });
+});
+
+describe('heCatalogOf', () => {
+  it('maps English base skill and role names to their Hebrew localization', () => {
+    const map = heCatalogOf([
+      {
+        id: 1,
+        attributes: {
+          skills: { data: [
+            { id: 1, attributes: { skillName: 'design', localizations: { data: [{ attributes: { skillName: 'עיצוב' } }] } } },
+            { id: 2, attributes: { skillName: 'svelte', localizations: { data: [] } } }
+          ] },
+          tafkidims: { data: [
+            { id: 3, attributes: { roleDescription: 'developer', localizations: { data: [{ attributes: { roleDescription: 'מפתח' } }] } } }
+          ] }
+        }
+      }
+    ] as never);
+    expect(map).toEqual({ design: 'עיצוב', developer: 'מפתח' });
+  });
 });

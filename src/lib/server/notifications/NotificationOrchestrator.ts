@@ -105,7 +105,9 @@ export class NotificationOrchestrator {
         : recipients;
 
       const templates = config.templatesFor?.(actionParams ?? {}, actionResult) ?? config.templates;
-      console.log(`[NotificationOrchestrator] Recipients for ${templates.title.he}: ${filteredRecipients.length}`);
+      console.log(
+        `[NotificationOrchestrator] Recipients for ${this.replacePlaceholders(templates.title.he, { actionParams, actionResult })}: ${filteredRecipients.length}`
+      );
 
       // A meeting notification has a second audience that never appears in
       // filteredRecipients: the guests watching that meeting, who have no

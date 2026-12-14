@@ -236,7 +236,8 @@ export const openRikmaConversationTool = createTool({
   description:
     "Get the rikma's own general conversation - the one thread that belongs to the whole rikma rather than to a single " +
     'mission, act or decision. It is created the first time someone opens it. Use it for "what are we doing next" talk; ' +
-    'anything about a specific mission, decision or profit split belongs in that thing\'s own thread, where it stays on record. ' +
+    'anything about a specific mission, decision or profit split belongs in that thing\'s own thread, where it stays on record ' +
+    '(a mission in progress: openMissionConversation). Members are told of new messages here in their daily digest, not one by one. ' +
     'Returns a forumId for readConversation and postConversationMessage. Members only.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma (project) id.')
@@ -263,6 +264,81 @@ export const openRikmaConversationTool = createTool({
     } catch (error) {
       console.error('[openRikmaConversation] failed:', error);
       return { success: false, message: 'Could not open the rikma conversation right now. Try again shortly.' };
+    }
+  }
+});
+
+/** The rikma a mission in progress belongs to, or null. */
+async function missionProjectId(missionId: string): Promise<string | null> {
+  const ctx = getMcpContext();
+  if (!ctx?.fetchInstance) return null;
+  const { strapiClient } = await import('../../lib/server/actions/index.js');
+  const res: any = await strapiClient.execute('36getMissionTimer', { missionId }, undefined, ctx.fetchInstance);
+  const pid = res?.data?.mesimabetahalich?.data?.attributes?.project?.data?.id;
+  return pid != null ? String(pid) : null;
+}
+
+export const openMissionConversationTool = createTool({
+  id: 'openMissionConversation',
+  description:
+    "Get the conversation of one mission in progress - the thread its page opens under the chat button, between the " +
+    "mission's holder and the rikma's members. It is created the first time anyone opens it, here or on the page, and " +
+    'there is only ever one. Anything about that mission belongs here, not in the rikma general conversation. ' +
+    'Pass `message` to post in it at once (same rules as postConversationMessage: only what the user asked to say, ' +
+    'marked as written through an agent). Returns a forumId for readConversation and postConversationMessage. Members only.',
+  inputSchema: z.object({
+    missionId: z.string().describe('Mission in progress (mesimabetahalich) id - from getMemberMissions, listUserMissions or the mission page URL.'),
+    projectId: z.string().optional().describe('Its rikma id; looked up from the mission when omitted.'),
+    message: z
+      .string()
+      .max(MAX_MESSAGE)
+      .optional()
+      .describe("Optional: a message to post right away, in the user's own words and language. Plain text.")
+  }),
+  execute: async ({ missionId, projectId, message }) => {
+    try {
+      const mid = String(missionId);
+      const pid = projectId ? String(projectId) : await missionProjectId(mid);
+      if (!pid) return { success: false, message: `Mission ${mid} is not a mission in progress available to you.` };
+
+      const out = await runAction('ensureMissionForum', { missionId: mid, projectId: pid });
+      if ('error' in out) return { success: false, message: out.error };
+      if (!out.result.success) {
+        return { success: false, denied: true, message: `Mission ${mid} is not available to you in rikma ${pid}.` };
+      }
+      const forumId = String(out.result.data?.forumId ?? '');
+      const created = !!out.result.data?.created;
+      const base = {
+        success: true,
+        forumId,
+        missionId: mid,
+        projectId: pid,
+        created,
+        url: `${SITE}/forum/${forumId}`,
+        missionUrl: `${SITE}/moach/${pid}/progress/${mid}`
+      };
+
+      const body = message ? String(message).trim() : '';
+      if (!body) {
+        return {
+          ...base,
+          message: created ? 'This mission had no conversation; it has one now.' : "The mission's conversation."
+        };
+      }
+
+      const posted = await runAction('createChatMessage', { forumId, message: body, via: 'agent' });
+      if ('error' in posted) return { ...base, success: false, message: posted.error };
+      if (!posted.result.success) {
+        return { ...base, success: false, message: 'The conversation is open, but the message was not posted.' };
+      }
+      return {
+        ...base,
+        messageId: posted.result.data?.messageId ? String(posted.result.data.messageId) : null,
+        message: 'Posted in the mission conversation. The other participants were notified.'
+      };
+    } catch (error) {
+      console.error('[openMissionConversation] failed:', error);
+      return { success: false, message: 'Could not open the mission conversation right now. Try again shortly.' };
     }
   }
 });

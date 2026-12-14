@@ -2,7 +2,7 @@
  * Tests for Action Registry
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import {
   registerAction,
   getAction,
@@ -43,7 +43,9 @@ describe('Action Registry', () => {
       expect(getAction('testAction')).toEqual(config);
     });
 
-    it('should throw error for duplicate action keys', () => {
+    // Re-registering a key replaces it (HMR re-runs config modules), with a warning.
+    it('replaces the registration of a duplicate action key, with a warning', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
       const config: ActionConfig = {
         key: 'testAction',
         description: 'Test action',
@@ -53,10 +55,12 @@ describe('Action Registry', () => {
       };
 
       registerAction(config);
+      expect(() => registerAction({ ...config, description: 'Replaced' })).not.toThrow();
 
-      expect(() => registerAction(config)).toThrow(
-        'Action with key "testAction" is already registered'
-      );
+      expect(getAction('testAction')?.description).toBe('Replaced');
+      expect(getAllActionKeys().filter((k) => k === 'testAction')).toHaveLength(1);
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('testAction'));
+      warn.mockRestore();
     });
 
     it('should throw error for missing key', () => {

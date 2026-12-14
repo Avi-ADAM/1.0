@@ -270,9 +270,10 @@ describe('levDataExtractors', () => {
       const result = extractSuggestions(userData);
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe('mission1');
-      expect(result[0].type).toBe('skill');
-      expect(result[0].sourceId).toBe('skill1');
-      expect(result[0].priority).toBe(4);
+      expect(result[0].type).toBe('suggestion');
+      // A skill match scores 2 (calculateScore base); priority sorts by -score.
+      expect(result[0].score).toBe(2);
+      expect(result[0].priority).toBe(-2);
     });
 
     it('should extract suggestions from tafkidims', () => {
@@ -305,9 +306,10 @@ describe('levDataExtractors', () => {
       const result = extractSuggestions(userData);
       expect(result).toHaveLength(1);
       expect(result[0].id).toBe('mission2');
-      expect(result[0].type).toBe('tafkid');
-      expect(result[0].sourceId).toBe('tafkid1');
-      expect(result[0].priority).toBe(4);
+      expect(result[0].type).toBe('suggestion');
+      // A role match scores 1 (calculateScore base).
+      expect(result[0].score).toBe(1);
+      expect(result[0].priority).toBe(-1);
     });
 
     it('should deduplicate missions from multiple sources', () => {
@@ -361,7 +363,8 @@ describe('levDataExtractors', () => {
       const result = extractSuggestions(userData);
       expect(result).toHaveLength(1); // Should only have one entry
       expect(result[0].id).toBe('mission1');
-      expect(result[0].type).toBe('skill'); // First one wins
+      // One entry whose score adds both matches: role (1) + skill (+2).
+      expect(result[0].score).toBe(3);
     });
   });
 
@@ -501,7 +504,8 @@ describe('levDataExtractors', () => {
       expect(result[0].priority).toBe(6);
     });
 
-    it('should extract askms from projects', () => {
+    // Askms (resource offers received) are the asked-resources card's, not a weget.
+    it('leaves askms to extractAskedResources', () => {
       const userData = {
         attributes: {
           projects_1s: {
@@ -529,12 +533,7 @@ describe('levDataExtractors', () => {
         }
       };
 
-      const result = extractWegets(userData);
-      expect(result).toHaveLength(1);
-      expect(result[0].id).toBe('askm1');
-      expect(result[0].projectId).toBe('project1');
-      expect(result[0].requestType).toBe('askm');
-      expect(result[0].priority).toBe(6);
+      expect(extractWegets(userData)).toEqual([]);
     });
   });
 
@@ -544,24 +543,25 @@ describe('levDataExtractors', () => {
       expect(result).toEqual([]);
     });
 
-    it('should extract halukas from projects', () => {
+    // A profit-split proposal is a tosplit; its priority grows with the votes on it.
+    it('should extract split proposals (tosplits) from projects', () => {
       const userData = {
+        id: 'user1',
         attributes: {
           projects_1s: {
             data: [
               {
                 id: 'project1',
                 attributes: {
-                  halukas: {
+                  tosplits: {
                     data: [
                       {
-                        id: 'haluka1',
+                        id: 'tosplit1',
                         attributes: {
-                          amount: 500,
-                          ushar: true,
-                          confirmed: false,
-                          usersend: { data: { id: 'user1' } },
-                          userrecive: { data: { id: 'user2' } }
+                          name: 'Q1 split',
+                          vots: [{ what: true }],
+                          halukas: { data: [{ id: 'haluka1' }] },
+                          hervachti: []
                         }
                       }
                     ]
@@ -575,10 +575,11 @@ describe('levDataExtractors', () => {
 
       const result = extractHalukas(userData);
       expect(result).toHaveLength(1);
-      expect(result[0].id).toBe('haluka1');
+      expect(result[0].id).toBe('tosplit1');
       expect(result[0].projectId).toBe('project1');
-      expect(result[0].amount).toBe(500);
-      expect(result[0].priority).toBe(7);
+      expect(result[0].name).toBe('Q1 split');
+      expect(result[0].priority).toBe(2);
+      expect(result[0].halukot).toEqual([{ id: 'haluka1' }]);
     });
   });
 
@@ -618,7 +619,7 @@ describe('levDataExtractors', () => {
       expect(result[0].id).toBe('welcome1');
       expect(result[0].projectId).toBe('project1');
       expect(result[0].message).toBe('Welcome to our project!');
-      expect(result[0].priority).toBe(8);
+      expect(result[0].priority).toBe(1);
     });
   });
 
@@ -628,34 +629,33 @@ describe('levDataExtractors', () => {
       expect(result).toEqual([]);
     });
 
-    it('should extract transfers from tosplits', () => {
+    // A transfer is a haluka between two members; only the sender's and the receiver's.
+    it('should extract the transfers the user sends or receives', () => {
       const userData = {
+        id: 'user1',
         attributes: {
+          username: 'me',
           projects_1s: {
             data: [
               {
                 id: 'project1',
                 attributes: {
-                  tosplits: {
+                  halukas: {
                     data: [
                       {
-                        id: 'tosplit1',
+                        id: 'haluka1',
                         attributes: {
-                          name: 'Test Split',
-                          vots: [],
-                          hervachti: [
-                            {
-                              amount: 250,
-                              noten: true,
-                              mekabel: false,
-                              users_permissions_user: {
-                                data: {
-                                  id: 'user1',
-                                  attributes: { hervachti: 1000 }
-                                }
-                              }
-                            }
-                          ]
+                          amount: 250,
+                          usersend: { data: { id: 'user1' } },
+                          userrecive: { data: { id: 'user2' } }
+                        }
+                      },
+                      {
+                        id: 'haluka2',
+                        attributes: {
+                          amount: 99,
+                          usersend: { data: { id: 'user3' } },
+                          userrecive: { data: { id: 'user2' } }
                         }
                       }
                     ]
@@ -669,10 +669,11 @@ describe('levDataExtractors', () => {
 
       const result = extractTransfers(userData);
       expect(result).toHaveLength(1);
+      expect(result[0].id).toBe('haluka1');
       expect(result[0].projectId).toBe('project1');
       expect(result[0].amount).toBe(250);
-      expect(result[0].priority).toBe(9);
-      expect(result[0].tosplitName).toBe('Test Split');
+      expect(result[0].kind).toBe('send');
+      expect(result[0].priority).toBe(1);
     });
   });
 

@@ -14,6 +14,7 @@
     projectPic: string | null;
     messages: any[];
     md: Record<string, any>;
+    channel?: 'rikma' | null;
   };
 
   let {
@@ -27,6 +28,12 @@
   } = $props();
 
   let clicked = $state(false);
+  // The rikma's general conversation is named by the rikma, in the reader's language.
+  let forumTitle = $derived(
+    data.forum.channel === 'rikma'
+      ? $t('common.forumInbox.rikmaChannelTitle', { name: data.forum.projectName || data.forum.title })
+      : data.forum.title
+  );
   let liveForum = $derived($forumStore[data.forum.id]);
   let messages = $derived(
     (liveForum?.messages?.length ?? 0) >= (data.forum.messages?.length ?? 0)
@@ -91,7 +98,7 @@
 </script>
 
 <svelte:head>
-  <title>{data.forum.title} | Forums | 1lev1</title>
+  <title>{forumTitle} | Forums | 1lev1</title>
 </svelte:head>
 
 <div class="flex h-full min-h-[calc(100vh-3.5rem)] flex-col">
@@ -111,7 +118,7 @@
 
       <div class="min-w-0">
         <h1 class="truncate text-lg font-black text-gold sm:text-xl">
-          {data.forum.title}
+          {forumTitle}
         </h1>
         <p class="truncate text-xs text-pink-100/65 sm:text-sm">
           {data.forum.subtitle || data.forum.projectName}
@@ -136,7 +143,7 @@
       ani="new-forum"
       rikmaName={data.forum.projectName || ''}
       smalldes={data.forum.subtitle || ''}
-      nameChatPartner={data.forum.title}
+      nameChatPartner={forumTitle}
       mypos={true}
       bind:clicked
       pendId={data.forum.id}

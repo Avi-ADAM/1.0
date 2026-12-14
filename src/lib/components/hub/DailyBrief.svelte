@@ -32,7 +32,8 @@
         ['missions', '🛠️'],
         ['resources', '📦'],
         ['products', '🎁'],
-        ['sales', '💰']
+        ['sales', '💰'],
+        ['messages', '💬']
       ] as const
     )
       .map(([kind, icon]) => ({ kind, icon, count: s.whatsNew.byKind[kind] }))
