@@ -822,5 +822,17 @@
     "noneRunning": "Personne n’a de minuteur en marche",
     "aboutTitle": "À propos de la rikma",
     "dormantTomorrow": "« {{title}} » passe en sommeil demain sans activité"
+  },
+  "header": {
+    "members": "{{count}} membres",
+    "workingNow": "{{count}} au travail",
+    "clock": "Horloge du consentement : {{label}}",
+    "restime": {
+      "feh": "2 jours",
+      "sth": "3 jours",
+      "nsh": "4 jours",
+      "sevend": "une semaine"
+    },
+    "memberOne": "1 membre"
   }
 }

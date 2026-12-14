@@ -822,5 +822,17 @@
     "noneRunning": "Сейчас ни у кого не запущен таймер",
     "aboutTitle": "О рикме",
     "dormantTomorrow": "«{{title}}» станет неактивной завтра без активности"
+  },
+  "header": {
+    "members": "Участников: {{count}}",
+    "workingNow": "Сейчас работают: {{count}}",
+    "clock": "Часы согласия: {{label}}",
+    "restime": {
+      "feh": "2 дня",
+      "sth": "3 дня",
+      "nsh": "4 дня",
+      "sevend": "неделя"
+    },
+    "memberOne": "Участников: 1"
   }
 }

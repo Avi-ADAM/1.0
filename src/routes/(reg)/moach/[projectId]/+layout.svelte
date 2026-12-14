@@ -24,6 +24,7 @@
   import MoachDoors from '$lib/components/moach/MoachDoors.svelte';
   import AllToolsDrawer from '$lib/components/moach/AllToolsDrawer.svelte';
   import { DOORS, toolFromPath } from '$lib/moach/nav';
+  import { isBusiness } from '$lib/stores/theme.js';
   import PresenceBar from '$lib/components/moach/PresenceBar.svelte';
   import GoldenMeetingMenu from '$lib/components/meetings/GoldenMeetingMenu.svelte';
   import { RikmaPresence } from '$lib/realtime/presence.svelte';
@@ -238,11 +239,199 @@
   let toolBadges = $derived({ votes: voteCount, wishes: wishCount });
   let toolsOpen = $state(false);
 
+  // Who has a timer running now: the green ring on a face, and the business
+  // header's "N working now".
+  let activeUserIds = $derived(
+    new Set(
+      ($projectTimersStore[projectId]?.data?.timers?.data ?? [])
+        .filter((tm) => tm.attributes?.isActive)
+        .map((tm) => String(tm.attributes?.mesimabetahalich?.data?.attributes?.users_permissions_user?.data?.id ?? ''))
+        .filter(Boolean)
+    )
+  );
+  const RESTIME_KEYS = ['feh', 'sth', 'nsh', 'sevend'];
+
   const backToProjects = () => {
     idPr.set(null);
     goto('/moach');
   };
 </script>
+
+
+{#snippet rikmaLinks(/** @type {string} */ icon, /** @type {string} */ pad)}
+          {#if projectBase.discordlink}
+            <a
+              href={projectBase.discordlink}
+              target="_blank"
+              class="{pad} hover:bg-mturk rounded-full transition-colors"
+              title="Discord"
+            >
+              <img
+                src="https://res.cloudinary.com/love1/image/upload/v1662563246/discord-icon-svgrepo-com_d4vk6m.svg"
+                class={icon}
+                alt="Discord"
+              />
+            </a>
+          {/if}
+          {#if projectBase.linkToWebsite}
+            <a
+              href={projectBase.linkToWebsite}
+              target="_blank"
+              class="{pad} hover:bg-mturk rounded-full transition-colors text-barbi"
+              title="Website"
+            >
+              <svg
+                class={icon}
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path
+                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                />
+              </svg>
+            </a>
+          {/if}
+          {#if projectBase.drivelink}
+            <a
+              href={projectBase.drivelink}
+              target="_blank"
+              class="{pad} hover:bg-mturk rounded-full transition-colors"
+              title="Google Drive"
+            >
+              <img
+                src="https://res.cloudinary.com/love1/image/upload/v1662560567/icon-google-drive-new_jxv2oz.avif"
+                class={icon}
+                alt="Google Drive"
+              />
+            </a>
+          {/if}
+          {#if projectBase.twiterlink}
+            <a
+              href={projectBase.twiterlink}
+              target="_blank"
+              class="{pad} hover:bg-white rounded-full transition-colors"
+              title="Twitter"
+            >
+              <img
+                src="https://visualpharm.com/assets/700/Twitter-595b40b65ba036ed117d4613.svg"
+                class={icon}
+                alt="Twitter"
+              />
+            </a>
+          {/if}
+          {#if projectBase.watsapplink}
+            <a
+              href={projectBase.watsapplink}
+              target="_blank"
+              class="{pad} hover:bg-white rounded-full transition-colors"
+              title="WhatsApp"
+            >
+              <img
+                src="https://tochat.be/whatsapp-icon-white.png"
+                class={icon}
+                alt="WhatsApp"
+              />
+            </a>
+          {/if}
+          {#if projectBase.fblink}
+            <a
+              href={projectBase.fblink}
+              target="_blank"
+              class="{pad} hover:bg-white rounded-full transition-colors"
+              title="Facebook"
+            >
+              <img
+                src="https://res.cloudinary.com/love1/image/upload/v1639258134/NicePng_oro-png_2336309_rkhbf8.png"
+                class={icon}
+                alt="Facebook"
+              />
+            </a>
+          {/if}
+          <button
+            onclick={() => goto(`/project/${projectId}`)}
+            class="{pad} hover:bg-white rounded-full transition-colors text-barbi"
+            title={$t('moach.layout.publicProfile')}
+          >
+            <Pub />
+          </button>
+          <button
+            onclick={() => goto(`/moach/${projectId}/look`)}
+            class="{pad} hover:bg-white rounded-full transition-colors text-barbi"
+            title={$t('rikmaLook.editor.title')}
+            aria-label={$t('rikmaLook.editor.title')}
+          >
+            <!-- palette: the rikma's address & public look (PLAN_RIKMA_SUBDOMAINS) -->
+            <svg class={icon} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z" />
+              <circle cx="7.5" cy="10.5" r="1.2" /><circle cx="12" cy="7.5" r="1.2" /><circle cx="16.5" cy="10.5" r="1.2" />
+            </svg>
+          </button>
+          <button
+            onclick={() => goto(`/moach/${projectId}/edit`)}
+            class="{pad} hover:bg-mturk rounded-full transition-colors text-gold"
+            title={$t('moach.layout.editDetails')}
+          >
+            <svg
+              class={icon}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+            </svg>
+          </button>
+{/snippet}
+
+{#snippet memberFaces(/** @type {string} */ size)}
+          <div class="flex -space-x-2">
+            {#each projectBase.user_1s?.data || [] as user (user.id)}
+              {@const hasActiveTimer = activeUserIds.has(String(user.id))}
+              {@const isViewing = viewing.has(String(user.id))}
+              <button
+                onclick={() => goto(`/user/${user.id}`)}
+                class="relative transition-all duration-300 {hasActiveTimer
+                  ? 'scale-110'
+                  : ''}"
+                title={`${$nameOf(user.attributes)}${hasActiveTimer ? ' ' + $t('moach.layout.activeNow') : ''}${isViewing ? ' · ' + $t('moach.presence.viewing') : ''}`}
+              >
+                <img
+                  class="inline-block {size} rounded-full ring-2 transition-all duration-300 {hasActiveTimer
+                    ? 'ring-green-400 ring-4 shadow-lg shadow-green-400/50'
+                    : 'ring-gold'}"
+                  src={getImageUrl(user.attributes.profilePic?.data?.attributes?.url) ||
+                    'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png'}
+                  alt={$nameOf(user.attributes)}
+                />
+                {#if isViewing}
+                  <!-- Viewing now (presence) — deliberately not green: green is a running timer. -->
+                  <span
+                    class="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full bg-sky-400 border-2 border-slate-900"
+                    aria-hidden="true"
+                  ></span>
+                {/if}
+                {#if hasActiveTimer}
+                  <span class="absolute -top-1 -start-1 flex h-4 w-4">
+                    <span
+                      class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+                    ></span>
+                    <span
+                      class="relative inline-flex rounded-full h-4 w-4 bg-green-500 border-2 border-white shadow-lg"
+                    ></span>
+                  </span>
+                {/if}
+              </button>
+            {/each}
+          </div>
+{/snippet}
 
 {#if projectBase}
   <Dialog
@@ -269,6 +458,81 @@
       class="alli bg-[radial-gradient(circle_at_50%,theme(colors.slate.400),theme(colors.slate.500)_10%,theme(colors.slate.600)_20%,theme(colors.slate.800),theme(colors.slate.900),#19031d)]"
     ></div>
 
+    {#if $isBusiness}
+    <!-- Business: the whole header is one line (name, members, clock); the
+         pulse below it carries what used to fill the screen above the fold. -->
+    <header class="relative z-10 px-4 pt-3">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2">
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold text-gold transition-colors hover:bg-white/10 hover:text-white"
+            onclick={backToProjects}
+            title={$t('moach.layout.back')}
+            aria-label={$t('moach.layout.back')}
+          >
+            <svg class="h-5 w-5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+          </button>
+          <div class="flex min-w-0 items-center gap-3" data-moach-tour="badge">
+            {#if projectBase.profilePic?.data?.attributes?.url}
+              <img
+                src={getImageUrl(projectBase.profilePic.data.attributes.url)}
+                alt=""
+                class="h-10 w-10 shrink-0 rounded-lg object-cover ring-1 ring-gold/40"
+              />
+            {:else}
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-lg font-black text-gold" aria-hidden="true">
+                {(projectBase.projectName ?? '?').slice(0, 1)}
+              </span>
+            {/if}
+            <div class="min-w-0 text-start">
+              <h1 class="truncate text-lg font-black leading-tight text-gold" dir="auto">{projectBase.projectName}</h1>
+              <p class="flex flex-wrap gap-x-2 text-xs text-slate-300">
+                <span>{(projectBase.user_1s?.data?.length ?? 0) === 1
+                  ? $t('moach.header.memberOne')
+                  : $t('moach.header.members', { count: projectBase.user_1s?.data?.length ?? 0 })}</span>
+                {#if activeUserIds.size}
+                  <span class="text-green-400">· {$t('moach.header.workingNow', { count: activeUserIds.size })}</span>
+                {/if}
+                {#if RESTIME_KEYS.includes(projectBase.restime)}
+                  <span>· {$t('moach.header.clock', { label: $t(`moach.header.restime.${projectBase.restime}`) })}</span>
+                {/if}
+              </p>
+            </div>
+          </div>
+          <div class="ms-auto flex items-center gap-2">
+            <div class="hidden items-center sm:flex" dir={$isRtl ? 'rtl' : 'ltr'} data-moach-tour="members">
+              {@render memberFaces('h-7 w-7')}
+            </div>
+            <GoldenMeetingMenu
+              {projectId}
+              projectName={projectBase.projectName}
+              memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
+            />
+            <div class="flex items-center gap-0.5" data-moach-tour="tools">
+              {@render rikmaLinks('w-5 h-5', 'p-1.5')}
+            </div>
+            <button
+              class="flex h-8 w-8 items-center justify-center rounded-full border border-gold text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-barbi"
+              onclick={startGuide}
+              title={$t('moach.tour.helpBtn')}
+              aria-label={$t('moach.tour.helpBtn')}
+              data-moach-tour="help"
+            >?</button>
+          </div>
+        </div>
+        <MoachDoors
+          {projectId}
+          projectName={projectBase.projectName ?? ''}
+          {activeTool}
+          {pendingTool}
+          {toolBadges}
+          onOpenTools={() => (toolsOpen = true)}
+        />
+      </div>
+    </header>
+    {:else}
     <header class="p-4 relative z-10">
       <div class="max-w-7xl mx-auto flex flex-col gap-4">
         <div class="flex justify-center items-center w-full relative">
@@ -317,136 +581,7 @@
         {/if}
 
         <div class="flex flex-row items-center justify-center gap-2" data-moach-tour="tools">
-          {#if projectBase.discordlink}
-            <a
-              href={projectBase.discordlink}
-              target="_blank"
-              class="p-2 hover:bg-mturk rounded-full transition-colors"
-              title="Discord"
-            >
-              <img
-                src="https://res.cloudinary.com/love1/image/upload/v1662563246/discord-icon-svgrepo-com_d4vk6m.svg"
-                class="w-6 h-6"
-                alt="Discord"
-              />
-            </a>
-          {/if}
-          {#if projectBase.linkToWebsite}
-            <a
-              href={projectBase.linkToWebsite}
-              target="_blank"
-              class="p-2 hover:bg-mturk rounded-full transition-colors text-barbi"
-              title="Website"
-            >
-              <svg
-                class="w-6 h-6"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path
-                  d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                />
-              </svg>
-            </a>
-          {/if}
-          {#if projectBase.drivelink}
-            <a
-              href={projectBase.drivelink}
-              target="_blank"
-              class="p-2 hover:bg-mturk rounded-full transition-colors"
-              title="Google Drive"
-            >
-              <img
-                src="https://res.cloudinary.com/love1/image/upload/v1662560567/icon-google-drive-new_jxv2oz.avif"
-                class="w-6 h-6"
-                alt="Google Drive"
-              />
-            </a>
-          {/if}
-          {#if projectBase.twiterlink}
-            <a
-              href={projectBase.twiterlink}
-              target="_blank"
-              class="p-2 hover:bg-white rounded-full transition-colors"
-              title="Twitter"
-            >
-              <img
-                src="https://visualpharm.com/assets/700/Twitter-595b40b65ba036ed117d4613.svg"
-                class="w-6 h-6"
-                alt="Twitter"
-              />
-            </a>
-          {/if}
-          {#if projectBase.watsapplink}
-            <a
-              href={projectBase.watsapplink}
-              target="_blank"
-              class="p-2 hover:bg-white rounded-full transition-colors"
-              title="WhatsApp"
-            >
-              <img
-                src="https://tochat.be/whatsapp-icon-white.png"
-                class="w-6 h-6"
-                alt="WhatsApp"
-              />
-            </a>
-          {/if}
-          {#if projectBase.fblink}
-            <a
-              href={projectBase.fblink}
-              target="_blank"
-              class="p-2 hover:bg-white rounded-full transition-colors"
-              title="Facebook"
-            >
-              <img
-                src="https://res.cloudinary.com/love1/image/upload/v1639258134/NicePng_oro-png_2336309_rkhbf8.png"
-                class="w-6 h-6"
-                alt="Facebook"
-              />
-            </a>
-          {/if}
-          <button
-            onclick={() => goto(`/project/${projectId}`)}
-            class="p-2 hover:bg-white rounded-full transition-colors text-barbi"
-            title={$t('moach.layout.publicProfile')}
-          >
-            <Pub />
-          </button>
-          <button
-            onclick={() => goto(`/moach/${projectId}/look`)}
-            class="p-2 hover:bg-white rounded-full transition-colors text-barbi"
-            title={$t('rikmaLook.editor.title')}
-            aria-label={$t('rikmaLook.editor.title')}
-          >
-            <!-- palette: the rikma's address & public look (PLAN_RIKMA_SUBDOMAINS) -->
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z" />
-              <circle cx="7.5" cy="10.5" r="1.2" /><circle cx="12" cy="7.5" r="1.2" /><circle cx="16.5" cy="10.5" r="1.2" />
-            </svg>
-          </button>
-          <button
-            onclick={() => goto(`/moach/${projectId}/edit`)}
-            class="p-2 hover:bg-mturk rounded-full transition-colors text-gold"
-            title={$t('moach.layout.editDetails')}
-          >
-            <svg
-              class="w-6 h-6"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
-            </svg>
-          </button>
+          {@render rikmaLinks('w-6 h-6', 'p-2')}
         </div>
 
         <!-- Member Avatars with Timer Indicators -->
@@ -455,52 +590,7 @@
           dir={$isRtl ? 'rtl' : 'ltr'}
           data-moach-tour="members"
         >
-          <div class="flex -space-x-2">
-            {#each projectBase.user_1s?.data || [] as user (user.id)}
-              {@const projectTimerData = $projectTimersStore[projectId]?.data}
-              {@const timers = projectTimerData?.timers?.data || []}
-              {@const hasActiveTimer = timers.some(
-                (t) =>
-                  t.attributes?.mesimabetahalich?.data?.attributes
-                    ?.users_permissions_user?.data?.id == user.id &&
-                  t.attributes?.isActive
-              )}
-              {@const isViewing = viewing.has(String(user.id))}
-              <button
-                onclick={() => goto(`/user/${user.id}`)}
-                class="relative transition-all duration-300 {hasActiveTimer
-                  ? 'scale-110'
-                  : ''}"
-                title={`${$nameOf(user.attributes)}${hasActiveTimer ? ' ' + $t('moach.layout.activeNow') : ''}${isViewing ? ' · ' + $t('moach.presence.viewing') : ''}`}
-              >
-                <img
-                  class="inline-block h-10 w-10 rounded-full ring-2 transition-all duration-300 {hasActiveTimer
-                    ? 'ring-green-400 ring-4 shadow-lg shadow-green-400/50'
-                    : 'ring-gold'}"
-                  src={getImageUrl(user.attributes.profilePic?.data?.attributes?.url) ||
-                    'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png'}
-                  alt={$nameOf(user.attributes)}
-                />
-                {#if isViewing}
-                  <!-- Viewing now (presence) — deliberately not green: green is a running timer. -->
-                  <span
-                    class="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full bg-sky-400 border-2 border-slate-900"
-                    aria-hidden="true"
-                  ></span>
-                {/if}
-                {#if hasActiveTimer}
-                  <span class="absolute -top-1 -start-1 flex h-4 w-4">
-                    <span
-                      class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
-                    ></span>
-                    <span
-                      class="relative inline-flex rounded-full h-4 w-4 bg-green-500 border-2 border-white shadow-lg"
-                    ></span>
-                  </span>
-                {/if}
-              </button>
-            {/each}
-          </div>
+          {@render memberFaces('h-10 w-10')}
         </div>
         {#if presence}
           <PresenceBar {presence} memberCount={projectBase.user_1s?.data?.length ?? 0} />
@@ -521,6 +611,7 @@
         />
       </div>
     </header>
+    {/if}
 
     <main class="max-w-7xl mx-auto p-4">
       {#if spaceNeedsGenesis}

@@ -822,5 +822,17 @@
     "noneRunning": "אף אחד לא מפעיל טיימר כרגע",
     "aboutTitle": "על הרקמה",
     "dormantTomorrow": "«{{title}}» תיכנס להמתנה מחר אם לא תהיה בה פעילות"
+  },
+  "header": {
+    "members": "{{count}} חברים",
+    "workingNow": "{{count}} עובדים עכשיו",
+    "clock": "שעון הסכמה: {{label}}",
+    "restime": {
+      "feh": "יומיים",
+      "sth": "3 ימים",
+      "nsh": "4 ימים",
+      "sevend": "שבוע"
+    },
+    "memberOne": "חבר אחד"
   }
 }

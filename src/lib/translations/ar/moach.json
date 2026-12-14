@@ -822,5 +822,17 @@
     "noneRunning": "لا أحد يشغّل مؤقتًا الآن",
     "aboutTitle": "عن الريكما",
     "dormantTomorrow": "«{{title}}» تصبح خاملة غدًا بلا نشاط"
+  },
+  "header": {
+    "members": "{{count}} أعضاء",
+    "workingNow": "{{count}} يعملون الآن",
+    "clock": "ساعة الموافقة: {{label}}",
+    "restime": {
+      "feh": "يومان",
+      "sth": "3 أيام",
+      "nsh": "4 أيام",
+      "sevend": "أسبوع"
+    },
+    "memberOne": "عضو واحد"
   }
 }

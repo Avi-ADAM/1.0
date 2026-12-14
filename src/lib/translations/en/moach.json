@@ -822,5 +822,17 @@
     "noneRunning": "Nobody is running a timer right now",
     "aboutTitle": "About the rikma",
     "dormantTomorrow": "\"{{title}}\" goes dormant tomorrow without activity"
+  },
+  "header": {
+    "members": "{{count}} members",
+    "workingNow": "{{count}} working now",
+    "clock": "Consent clock: {{label}}",
+    "restime": {
+      "feh": "2 days",
+      "sth": "3 days",
+      "nsh": "4 days",
+      "sevend": "a week"
+    },
+    "memberOne": "1 member"
   }
 }

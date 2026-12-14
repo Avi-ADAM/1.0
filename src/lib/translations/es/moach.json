@@ -822,5 +822,17 @@
     "noneRunning": "Nadie tiene un temporizador en marcha",
     "aboutTitle": "Sobre la rikma",
     "dormantTomorrow": "«{{title}}» quedará en pausa mañana si no hay actividad"
+  },
+  "header": {
+    "members": "{{count}} miembros",
+    "workingNow": "{{count}} trabajando ahora",
+    "clock": "Reloj de consenso: {{label}}",
+    "restime": {
+      "feh": "2 días",
+      "sth": "3 días",
+      "nsh": "4 días",
+      "sevend": "una semana"
+    },
+    "memberOne": "1 miembro"
   }
 }

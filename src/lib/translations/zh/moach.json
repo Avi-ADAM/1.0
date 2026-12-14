@@ -822,5 +822,17 @@
     "noneRunning": "目前没有人在计时",
     "aboutTitle": "关于这个里克玛",
     "dormantTomorrow": "“{{title}}”若无活动，明天将进入休眠"
+  },
+  "header": {
+    "members": "{{count}} 位成员",
+    "workingNow": "{{count}} 人正在工作",
+    "clock": "同意时钟：{{label}}",
+    "restime": {
+      "feh": "2 天",
+      "sth": "3 天",
+      "nsh": "4 天",
+      "sevend": "一周"
+    },
+    "memberOne": "1 位成员"
   }
 }
