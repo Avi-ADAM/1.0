@@ -21,7 +21,9 @@
   import { realtimeBus } from '$lib/realtime/bus.svelte';
   import { connectMoachRealtime } from '$lib/realtime/adapters/moach';
   import MoachTour from '$lib/components/moach/MoachTour.svelte';
-  import RikmaChatsButton from '$lib/components/moach/RikmaChatsButton.svelte';
+  import MoachDoors from '$lib/components/moach/MoachDoors.svelte';
+  import AllToolsDrawer from '$lib/components/moach/AllToolsDrawer.svelte';
+  import { DOORS, toolFromPath } from '$lib/moach/nav';
   import PresenceBar from '$lib/components/moach/PresenceBar.svelte';
   import GoldenMeetingMenu from '$lib/components/meetings/GoldenMeetingMenu.svelte';
   import { RikmaPresence } from '$lib/realtime/presence.svelte';
@@ -212,91 +214,29 @@
   });
 
 
-  // Two-tier navigation: 6 groups holding the original tab routes. URLs are
-  // unchanged — only the nav is regrouped. 'edit' moved to the header pencil,
-  // 'create' is the gold action pill at the start of the nav row.
-  const groups = [
-    // 'docs' = the rikma's shared library (PLAN_RIKMA_SHARED_INFO). It sits
-    // beside 'main' because it is the rikma's own material — what it holds and
-    // refers to — rather than work moving through it.
-    // 'context' = what agents are handed about this rikma: the playbooks members
-    // wrote and the door to connect one (PLAN_AGENT_WORK AW2) — the rikma's own
-    // material too, read by machines.
-    { id: 'main', label: 'main', tabs: ['main', 'docs', 'context'] },
-    { id: 'work', label: 'work', tabs: ['progress', 'acts', 'kanban', 'gantt', 'timers', 'shifts'] },
-    // 'api' = how work reaches this rikma from systems outside it — the same
-    // group as the flows work moves along once it is here.
-    // 'code' = the rikma's connected repositories (PLAN_CODE_RIKMA) — another
-    // way work reaches it from outside, so it sits next to 'api'.
-    { id: 'flows', label: 'flows', tabs: ['processes', 'chains', 'api', 'code'] },
-    { id: 'money', label: 'money', tabs: ['sales', 'split', 'stipend', 'stakes'] },
-    // 'open' = the rikma's own open missions/resources looking for partners.
-    // It sits after 'wishes' so the group keeps its landing page (and its
-    // incoming-wishes badge) unchanged.
-    // 'resources' sits next to 'open' on purpose: one is what the rikma is
-    // still looking for, the other is what it already holds and until when.
-    // 'events' = webinars and open meetings the rikma runs to meet the people it
-    // is looking for (PLAN_EVENTS_WEBINARS) — the same outward reach as 'demand'.
-    { id: 'opps', label: 'opps', tabs: ['wishes', 'open', 'resources', 'demand', 'events'] },
-    { id: 'votes', label: 'votes', tabs: ['votes', 'archive'] }
-  ];
-
-  // The first-visit guide walks the header and then the menu above, group by
-  // group — a new group needs a `moach.tour.group.<id>` text in every locale.
+  // Navigation (step 1 of the moach redesign, both themes): five doors plus
+  // conversations, and an "all tools" drawer. Every tool keeps its route; the
+  // model lives in $lib/moach/nav.ts.
+  // The first-visit guide walks the header and then the doors — a new door
+  // needs a `moach.tour.door.<id>` text in every locale.
   const tourSteps = [
     { id: 'badge', key: 'moach.tour.badge' },
     { id: 'tools', key: 'moach.tour.tools' },
     { id: 'members', key: 'moach.tour.members' },
     { id: 'create', key: 'moach.tour.create' },
     { id: 'nav', key: 'moach.tour.nav' },
-    ...groups.map((g) => ({ id: `group-${g.id}`, key: `moach.tour.group.${g.id}` })),
+    ...DOORS.map((d) => ({ id: `door-${d.id}`, key: `moach.tour.door.${d.id}` })),
+    { id: 'allTools', key: 'moach.tour.allTools' },
     { id: 'help', key: 'moach.tour.help' }
   ];
 
-  // /moach/{projectId}/{tab}[/...] — 'splits/[splitId]' belongs to the split tab
-  function tabFromPath(path) {
-    const seg = path?.split('/')[3];
-    return seg === 'splits' ? 'split' : seg || 'main';
-  }
-
-  let activeTabId = $derived(tabFromPath(currentPath));
-  let activeGroup = $derived(groups.find((g) => g.tabs.includes(activeTabId)) ?? null);
-
-  let pendingTabId = $derived(
-    navigating?.to?.url?.pathname ? tabFromPath(navigating.to.url.pathname) : null
+  let activeTool = $derived(toolFromPath(currentPath));
+  let pendingTool = $derived(
+    navigating?.to?.url?.pathname ? toolFromPath(navigating.to.url.pathname) : null
   );
-  let pendingGroupId = $derived(
-    pendingTabId ? (groups.find((g) => g.tabs.includes(pendingTabId))?.id ?? null) : null
-  );
-
-  // Remember the last visited sub-tab per group (per project) so clicking a
-  // group returns you where you were, not to its first tab.
-  let lastTabs = $state({});
-  $effect(() => {
-    if (!browser || !projectId) return;
-    try {
-      lastTabs = JSON.parse(localStorage.getItem(`moachLastTabs_${projectId}`) || '{}');
-    } catch {
-      lastTabs = {};
-    }
-  });
-  $effect(() => {
-    if (!browser || !projectId || !activeGroup) return;
-    const gid = activeGroup.id;
-    const tid = activeTabId;
-    untrack(() => {
-      if (lastTabs[gid] !== tid) {
-        lastTabs = { ...lastTabs, [gid]: tid };
-        localStorage.setItem(`moachLastTabs_${projectId}`, JSON.stringify(lastTabs));
-      }
-    });
-  });
-
-  function groupHref(group) {
-    const remembered = lastTabs[group.id];
-    const tab = group.tabs.includes(remembered) ? remembered : group.tabs[0];
-    return `/moach/${projectId}/${tab}`;
-  }
+  // Only what waits for the member gets a number, never a zero.
+  let toolBadges = $derived({ votes: voteCount, wishes: wishCount });
+  let toolsOpen = $state(false);
 
   const backToProjects = () => {
     idPr.set(null);
@@ -471,7 +411,6 @@
               />
             </a>
           {/if}
-          <RikmaChatsButton {projectId} projectName={projectBase.projectName ?? ''} />
           <button
             onclick={() => goto(`/project/${projectId}`)}
             class="p-2 hover:bg-white rounded-full transition-colors text-barbi"
@@ -572,67 +511,14 @@
           memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
         />
 
-        <!-- Navigation: primary groups row + contextual sub-tabs row -->
-        <div class="overflow-x-auto pt-2" dir={$isRtl ? 'rtl' : 'ltr'}>
-          <nav
-            class="flex w-max mx-auto items-center gap-1 sm:gap-2 border-b border-slate-500/60 px-2"
-            data-moach-tour="nav"
-          >
-            <a
-              data-moach-tour="create"
-              href="/moach/{projectId}/create"
-              class="flex items-center gap-1 my-1 px-4 py-1.5 rounded-full bg-gold text-slate-900 font-bold text-sm sm:text-base hover:bg-barbi hover:text-gold transition-colors whitespace-nowrap
-              {activeTabId === 'create' ? 'ring-2 ring-white' : ''}
-              {pendingTabId === 'create' ? 'animate-pulse opacity-70' : ''}"
-            >
-              <span class="text-lg leading-none">+</span>
-              {$t('moach.layout.create')}
-            </a>
-            {#each groups as group (group.id)}
-              {@const isGroupActive = activeGroup?.id === group.id}
-              {@const badge =
-                group.id === 'votes' ? voteCount : group.id === 'opps' ? wishCount : 0}
-              <a
-                data-moach-tour="group-{group.id}"
-                href={groupHref(group)}
-                class="relative px-3 sm:px-4 py-2 text-sm sm:text-lg font-bold whitespace-nowrap border-b-2 transition-colors
-                {isGroupActive
-                  ? 'text-gold border-gold'
-                  : 'text-slate-300 border-transparent hover:text-gold'}
-                {pendingGroupId === group.id ? 'animate-pulse opacity-70' : ''}"
-              >
-                {$t(`moach.layout.${group.label}`)}
-                {#if badge > 0}
-                  <span
-                    class="absolute -top-1 -start-1 min-w-5 h-5 px-1 flex items-center justify-center rounded-full bg-barbi text-gold text-xs font-bold ring-2 ring-white shadow-lg animate-pulse"
-                    title={$t(`moach.layout.${group.label}`)}
-                  >
-                    {badge}
-                  </span>
-                {/if}
-              </a>
-            {/each}
-          </nav>
-        </div>
-
-        {#if activeGroup && activeGroup.tabs.length > 1}
-          <div class="overflow-x-auto" dir={$isRtl ? 'rtl' : 'ltr'}>
-            <div class="flex w-max mx-auto gap-2 py-1 px-2">
-              {#each activeGroup.tabs as tabId (tabId)}
-                <a
-                  href="/moach/{projectId}/{tabId}"
-                  class="px-3 py-1 rounded-full text-xs sm:text-sm border whitespace-nowrap transition-colors
-                  {activeTabId === tabId
-                    ? 'border-gold text-gold font-bold'
-                    : 'border-slate-500 text-slate-300 hover:text-gold hover:border-gold'}
-                  {pendingTabId === tabId ? 'animate-pulse opacity-70' : ''}"
-                >
-                  {$t(`moach.layout.${tabId}`)}
-                </a>
-              {/each}
-            </div>
-          </div>
-        {/if}
+        <MoachDoors
+          {projectId}
+          projectName={projectBase.projectName ?? ''}
+          {activeTool}
+          {pendingTool}
+          {toolBadges}
+          onOpenTools={() => (toolsOpen = true)}
+        />
       </div>
     </header>
 
@@ -658,6 +544,7 @@
     onClose={() => moachStore.closeModal()}
     onMissionsLoaded={(data) => moachStore.updateProjectData(projectId, 'missions', data)}
   />
+  <AllToolsDrawer {projectId} {activeTool} badges={toolBadges} bind:open={toolsOpen} />
   <TaskModal
     act={moachStore.state.actModal.actData}
     open={moachStore.state.actModal.open}

@@ -187,10 +187,6 @@
     "votes": "Votes",
     "wishes": "Incoming wishes",
     "demand": "Demand map",
-    "work": "Work",
-    "flows": "Flows",
-    "money": "Money",
-    "opps": "Opportunities",
     "editPic": "Edit Picture",
     "upload": "Upload",
     "editDetails": "Edit Details",
@@ -200,14 +196,16 @@
     "resources": "Resource calendar",
     "archive": "Archive",
     "api": "API",
-    "code": "Code",
+    "code": "Code",
     "stipend": "Stipends",
     "stakes": "Partnerships",
     "docs": "Shared info",
     "events": "Events",
     "services": "Services",
     "vote": "Vote",
-    "context": "Working with AI"
+    "context": "Working with AI",
+    "edit": "Rikma details",
+    "look": "Look"
   },
   "create": {
     "mission": "Create Mission",
@@ -337,15 +335,7 @@
     "tools": "The rikma's tools:\n• Public profile - the page everyone sees\n• Address & look - the address and design of the public page\n• Edit details (the pencil) - name, description, links and rikma settings\nIf the rikma has social links (Discord, WhatsApp, website...), they appear here too",
     "members": "Rikma members - a pulsing green ring around a photo means that partner is working for the rikma right now. Click a photo to open their profile",
     "create": "➕ Create: add missions and request resources (money, gear, info) - for the current partners, or to find new ones. Every published mission or resource gets its own beautiful share page, made for social networks\n🤖 You can also let AI create missions automatically: write where you want the rikma to grow and it breaks that into missions, or let it scan the rikma and spot what it needs on its own. Nothing is created until you approve",
-    "nav": "The menu has six groups. Clicking a group opens a row of tabs under it, and the brain remembers which tab you were on in each group",
-    "group": {
-      "main": "🏠 Main\n• Main - the rikma at a glance\n• Shared info - the rikma's library: documents, files and links every partner needs",
-      "work": "🛠️ Work\n• Progress - the active missions: who is working on what, and at which stage\n• Acts - the small tasks inside the missions\n• Kanban and Gantt - visual management and timeline\n• Timers - when each partner worked and on what. A running timer = a green ring around their photo above\n• Shifts - staffing missions that need someone at fixed hours",
-      "flows": "🔗 Flows\n• Processes - things the rikma is pursuing that aren't a mission yet, each with its own conversation\n• Chains - every mission and resource across its whole life: from the proposal, through the vote, to the archive\n• API - outside systems that send work to the rikma\n• Code - the code repositories connected to the rikma",
-      "money": "💰 Money\n• Sales - products and reported sales. Simple product = fixed price, complex product = a price shaped together with the customer. Every product gets its own share page\n• Split - the revenue split: everyone gets paid according to what they contributed\n• Stipends - one partner funding another partner's living costs while they work",
-      "opps": "✨ Opportunities\n• Incoming wishes - warm leads from concierge customers the rikma is a match for\n• Open for partners - the missions and resources the rikma is still looking for\n• Resource calendar - what the rikma already holds, and until when\n• Demand map - what people around you are looking for and offering\nThe number on the group = wishes waiting for an answer",
-      "votes": "🗳️ Votes\n• Votes - decisions by agreement, not by majority: approve, talk it through, or make a counter-proposal until everyone signs the same version. Staying silent until the rikma's clock runs out counts as agreeing\n• Archive - everything already decided\nThe number on the group = open votes in the rikma"
-    },
+    "nav": "The menu is five doors plus conversations. Each door opens its tools below it, and the page remembers where you were behind each door",
     "help": "That's it! You can come back to this guide any time with the ? button",
     "helpBtn": "Show guide again",
     "next": "Next",
@@ -353,7 +343,16 @@
     "done": "Done",
     "skip": "Skip",
     "stepOf": "{{current}} of {{total}}",
-    "label": "Rikma brain guide"
+    "label": "Rikma brain guide",
+    "door": {
+      "pulse": "🏠 Pulse\n• Main - the rikma at a glance\n• Shared info - the rikma's library\n• Work with AI - what an agent knows about the rikma",
+      "agree": "🤝 Agreements\n• Votes - what is open now and when silence closes it\n• Incoming wishes - customers asking the rikma for something\n• Archive - decisions that closed",
+      "chats": "💬 Conversations - the rikma's general conversation and every thread you take part in: missions, decisions, processes and splits",
+      "doing": "🛠️ Doing\n• In progress, tasks and timers\n• Kanban and Gantt\n• Processes, shifts and chains",
+      "value": "💰 Value\n• Sales and splits\n• Stakes - each partner's share\n• Stipends and the demand map",
+      "people": "👥 People\n• Open to partners - what the rikma is looking for\n• Resources board - what it holds\n• Events - open meetings"
+    },
+    "allTools": "🔎 All tools - every tool in one place, with search (also Ctrl K). Code, API, rikma details and look are here too"
   },
   "list": {
     "myProjects": "My rikmas",
@@ -755,6 +754,52 @@
       "weekly": "Weekly",
       "monthly": "Monthly",
       "yearly": "Yearly"
+    }
+  },
+  "nav": {
+    "door": {
+      "pulse": "Pulse",
+      "agree": "Agreements",
+      "chats": "Conversations",
+      "doing": "Doing",
+      "value": "Value",
+      "people": "People"
+    },
+    "section": {
+      "settings": "Connections & settings"
+    },
+    "allTools": "All tools",
+    "allToolsTitle": "All of the rikma's tools",
+    "search": "Search tools",
+    "noResults": "No tool matches",
+    "close": "Close",
+    "desc": {
+      "main": "What's waiting for me, the rikma's stage, what's new",
+      "docs": "The rikma's documents, links and knowledge",
+      "context": "What an agent knows about the rikma, and connecting one",
+      "votes": "What is open now and when silence closes it",
+      "wishes": "Customers asking the rikma for something",
+      "archive": "Decisions that closed",
+      "progress": "Missions someone is working on",
+      "acts": "Small tasks inside a mission",
+      "timers": "My clock and everyone else’s",
+      "kanban": "Column board",
+      "gantt": "Timeline",
+      "processes": "What the rikma pursues before it is a mission",
+      "shifts": "Shift schedule",
+      "chains": "Each mission and resource across its whole life",
+      "sales": "What sold and who holds the money",
+      "split": "Profit splits and what each one is owed",
+      "stakes": "Each partner's share of the rikma",
+      "stipend": "One partner funding another's living costs",
+      "demand": "What the market asks for that you can give",
+      "open": "Missions and resources looking for someone",
+      "resources": "What the rikma holds and until when",
+      "events": "Webinars and open meetings",
+      "code": "Connected code repositories",
+      "api": "Work arriving from other systems",
+      "edit": "Name, picture, links, consent clock",
+      "look": "Address, colours and public page design"
     }
   }
 }

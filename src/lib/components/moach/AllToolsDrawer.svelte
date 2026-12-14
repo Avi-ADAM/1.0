@@ -1,0 +1,143 @@
+<!--
+  Every tool of the rikma in one place, with search (sketch B of the moach UX
+  redesign). Each row is a link to the same route the tool always had; the
+  drawer only changes how a member finds it. Ctrl/⌘ K opens it from anywhere
+  in the moach.
+-->
+<script lang="ts">
+  import { goto } from '$app/navigation';
+  import { t } from '$lib/translations';
+  import { SECTIONS, searchTools } from '$lib/moach/nav';
+  import { tick } from 'svelte';
+
+  let {
+    projectId,
+    activeTool = '',
+    badges = {},
+    open = $bindable(false)
+  }: {
+    projectId: string;
+    activeTool?: string;
+    badges?: Record<string, number>;
+    open?: boolean;
+  } = $props();
+
+  let query = $state('');
+  let input = $state<HTMLInputElement | null>(null);
+
+  const label = (tool: string) => $t(`moach.layout.${tool}`);
+  const desc = (tool: string) => $t(`moach.nav.desc.${tool}`);
+
+  let matches = $derived(new Set(searchTools(query, (tool) => `${label(tool)} ${desc(tool)}`)));
+  let sections = $derived(
+    SECTIONS.map((s) => ({ ...s, tools: s.tools.filter((tool) => matches.has(tool)) })).filter(
+      (s) => s.tools.length
+    )
+  );
+
+  function sectionTitle(id: string) {
+    return id === 'settings' ? $t('moach.nav.section.settings') : $t(`moach.nav.door.${id}`);
+  }
+
+  $effect(() => {
+    if (open) {
+      query = '';
+      tick().then(() => input?.focus());
+    }
+  });
+
+  function close() {
+    open = false;
+  }
+
+  function onKey(e: KeyboardEvent) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      open = !open;
+      return;
+    }
+    if (open && e.key === 'Escape') close();
+  }
+
+  function onSubmit(e: SubmitEvent) {
+    e.preventDefault();
+    const first = sections[0]?.tools[0];
+    if (first) {
+      close();
+      goto(`/moach/${projectId}/${first}`);
+    }
+  }
+</script>
+
+<svelte:window onkeydown={onKey} />
+
+{#if open}
+  <div class="fixed inset-0 z-50 flex justify-center bg-black/60 p-3 pt-[8vh] backdrop-blur-sm sm:p-6 sm:pt-[10vh]">
+    <button type="button" class="absolute inset-0 cursor-default" aria-label={$t('moach.nav.close')} onclick={close}></button>
+    <div
+      class="relative flex max-h-[80vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-gold/40 bg-slate-950/95 text-start shadow-2xl shadow-black/60"
+      role="dialog"
+      aria-modal="true"
+      aria-label={$t('moach.nav.allToolsTitle')}
+    >
+      <form class="flex items-center gap-3 border-b border-white/10 p-4" onsubmit={onSubmit}>
+        <svg class="h-5 w-5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          bind:this={input}
+          bind:value={query}
+          type="search"
+          class="min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-slate-400 focus:outline-none"
+          placeholder={$t('moach.nav.search')}
+          aria-label={$t('moach.nav.search')}
+        />
+        <kbd class="hidden rounded-md border border-white/15 px-2 py-0.5 font-mono text-xs text-slate-400 sm:inline" dir="ltr">Ctrl K</kbd>
+        <button
+          type="button"
+          class="rounded-full p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+          aria-label={$t('moach.nav.close')}
+          onclick={close}
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </form>
+
+      <div class="overflow-y-auto p-4">
+        {#if !sections.length}
+          <p class="py-8 text-center text-sm text-slate-400">{$t('moach.nav.noResults')}</p>
+        {:else}
+          <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+            {#each sections as section (section.id)}
+              <section>
+                <h3 class="mb-1.5 text-xs font-black uppercase tracking-wide text-gold/80">{sectionTitle(section.id)}</h3>
+                <ul class="space-y-0.5">
+                  {#each section.tools as tool (tool)}
+                    <li>
+                      <a
+                        href="/moach/{projectId}/{tool}"
+                        onclick={close}
+                        class="flex items-start gap-2 rounded-xl px-2.5 py-2 transition-colors hover:bg-white/10
+                          {activeTool === tool ? 'bg-gold/10 ring-1 ring-gold/50' : ''}"
+                      >
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-sm font-bold text-white">{label(tool)}</span>
+                          <span class="block text-xs text-slate-400">{desc(tool)}</span>
+                        </span>
+                        {#if (badges[tool] ?? 0) > 0}
+                          <span class="mt-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-barbi px-1 text-xs font-bold text-gold">
+                            {badges[tool]}
+                          </span>
+                        {/if}
+                      </a>
+                    </li>
+                  {/each}
+                </ul>
+              </section>
+            {/each}
+          </div>
+        {/if}
+      </div>
+    </div>
+  </div>
+{/if}

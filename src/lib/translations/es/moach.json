@@ -187,10 +187,6 @@
     "votes": "Votaciones",
     "wishes": "Deseos entrantes",
     "demand": "Mapa de demanda",
-    "work": "Trabajo",
-    "flows": "Flujos",
-    "money": "Dinero",
-    "opps": "Oportunidades",
     "editPic": "Editar imagen",
     "upload": "Subir",
     "editDetails": "Editar los datos",
@@ -200,14 +196,16 @@
     "resources": "Calendario de recursos",
     "archive": "Archivo",
     "api": "API",
-    "code": "Código",
+    "code": "Código",
     "stipend": "Becas",
     "stakes": "Asociaciones",
     "docs": "Info compartida",
     "events": "Eventos",
     "services": "Servicios",
     "vote": "Votación",
-    "context": "Trabajar con IA"
+    "context": "Trabajar con IA",
+    "edit": "Datos de la rikma",
+    "look": "Aspecto"
   },
   "create": {
     "mission": "Crear una misión",
@@ -337,15 +335,7 @@
     "tools": "Las herramientas de la rikma:\n• Página pública - lo que ve todo el mundo\n• Dirección y aspecto - la dirección y el diseño de la página pública\n• Editar los datos (el lápiz) - nombre, descripción, enlaces y ajustes de la rikma\nSi la rikma tiene enlaces a redes (Discord, WhatsApp, web...), aparecen aquí también",
     "members": "Miembros de la rikma: un anillo verde que late alrededor de una foto significa que esa persona está trabajando ahora para la rikma. Pulsa una foto para ver su perfil",
     "create": "➕ Crear: añade misiones y solicita recursos (dinero, equipo, información), para las personas socias actuales o para encontrar nuevas. Cada misión o recurso publicado tiene su propia página cuidada para compartir en redes sociales\n🤖 También puedes dejar que la IA cree misiones automáticamente: escribe hacia dónde quieres que crezca la rikma y ella lo divide en misiones, o deja que analice la rikma y detecte por sí sola lo que necesita. No se crea nada hasta que lo apruebes",
-    "nav": "El menú tiene seis grupos. Al pulsar un grupo se abre debajo una fila de pestañas, y el cerebro recuerda en qué pestaña estabas en cada grupo",
-    "group": {
-      "main": "🏠 Principal\n• Principal - la rikma de un vistazo\n• Info compartida - la biblioteca de la rikma: documentos, archivos y enlaces que necesita cada persona socia",
-      "work": "🛠️ Trabajo\n• Progreso - las misiones activas: quién trabaja en qué y en qué fase\n• Acciones - las tareas pequeñas dentro de las misiones\n• Kanban y Gantt - gestión visual y calendario\n• Temporizadores - cuándo trabajó cada persona y en qué. Un temporizador en marcha = un anillo verde alrededor de su foto arriba\n• Turnos - cubrir misiones que necesitan a alguien en horas fijas",
-      "flows": "🔗 Flujos\n• Procesos - cosas que la rikma impulsa y que aún no son una misión, cada una con su propia conversación\n• Cadenas - cada misión y recurso a lo largo de toda su vida: de la propuesta, pasando por la votación, hasta el archivo\n• API - sistemas externos que envían trabajo a la rikma\n• Código - los repositorios de código conectados a la rikma",
-      "money": "💰 Dinero\n• Ventas - los productos y las ventas registradas. Producto simple = precio fijo, producto complejo = un precio que se define junto con la clientela. Cada producto tiene su propia página para compartir\n• Reparto - el reparto de ingresos: cada persona cobra según lo que aportó\n• Becas - una persona socia financia el sustento de otra mientras trabaja",
-      "opps": "✨ Oportunidades\n• Deseos entrantes - oportunidades cálidas de clientes del conserje a quienes les encaja la rikma\n• Abierto a socios - las misiones y recursos que la rikma todavía busca\n• Calendario de recursos - lo que la rikma ya tiene y hasta cuándo\n• Mapa de demanda - lo que se busca y se ofrece a tu alrededor\nEl número en el grupo = deseos que esperan respuesta",
-      "votes": "🗳️ Votaciones\n• Votaciones - decisiones por acuerdo, no por mayoría: aprueba, conversa o haz una contrapropuesta hasta que todo el mundo firme la misma versión. Quien calla hasta que se acaba el plazo de la rikma, consiente\n• Archivo - todo lo ya decidido\nEl número en el grupo = votaciones abiertas en la rikma"
-    },
+    "nav": "El menú tiene cinco puertas y las conversaciones. Cada puerta abre debajo sus herramientas, y la página recuerda dónde estabas en cada una",
     "help": "¡Eso es todo! Puedes volver a esta guía cuando quieras con el botón ?",
     "helpBtn": "Volver a mostrar la guía",
     "next": "Siguiente",
@@ -353,7 +343,16 @@
     "done": "Listo",
     "skip": "Saltar",
     "stepOf": "{{current}} de {{total}}",
-    "label": "Guía del cerebro de la rikma"
+    "label": "Guía del cerebro de la rikma",
+    "door": {
+      "pulse": "🏠 Pulso\n• Inicio - la rikma de un vistazo\n• Información compartida - la biblioteca de la rikma\n• Trabajo con IA - lo que un agente sabe de la rikma",
+      "agree": "🤝 Acuerdos\n• Votaciones - lo abierto y cuándo lo cierra el silencio\n• Deseos entrantes - clientes que piden algo\n• Archivo - decisiones cerradas",
+      "chats": "💬 Conversaciones - la conversación general de la rikma y todos los hilos en los que participas: misiones, decisiones, procesos y repartos",
+      "doing": "🛠️ Hacer\n• En curso, tareas y temporizadores\n• Kanban y Gantt\n• Procesos, turnos y cadenas",
+      "value": "💰 Valor\n• Ventas y repartos\n• Participaciones - la parte de cada socio\n• Estipendios y mapa de demanda",
+      "people": "👥 Personas\n• Abierto a socios - lo que busca la rikma\n• Tablero de recursos - lo que tiene\n• Eventos - encuentros abiertos"
+    },
+    "allTools": "🔎 Todas las herramientas - todo en un lugar, con búsqueda (también Ctrl K). Aquí están también el código, la API, los datos y el aspecto"
   },
   "list": {
     "myProjects": "Mis rikmas",
@@ -755,6 +754,52 @@
       "weekly": "Cada semana",
       "monthly": "Cada mes",
       "yearly": "Cada año"
+    }
+  },
+  "nav": {
+    "door": {
+      "pulse": "Pulso",
+      "agree": "Acuerdos",
+      "chats": "Conversaciones",
+      "doing": "Hacer",
+      "value": "Valor",
+      "people": "Personas"
+    },
+    "section": {
+      "settings": "Conexiones y ajustes"
+    },
+    "allTools": "Todas las herramientas",
+    "allToolsTitle": "Todas las herramientas de la rikma",
+    "search": "Buscar herramienta",
+    "noResults": "Ninguna herramienta coincide",
+    "close": "Cerrar",
+    "desc": {
+      "main": "Lo que me espera, la etapa de la rikma, lo nuevo",
+      "docs": "Documentos, enlaces y conocimiento de la rikma",
+      "context": "Lo que un agente sabe de la rikma, y cómo conectarlo",
+      "votes": "Lo que está abierto y cuándo lo cierra el silencio",
+      "wishes": "Clientes que piden algo a la rikma",
+      "archive": "Decisiones cerradas",
+      "progress": "Misiones en las que alguien trabaja",
+      "acts": "Tareas pequeñas dentro de una misión",
+      "timers": "Mi reloj y el de todos",
+      "kanban": "Tablero de columnas",
+      "gantt": "Línea de tiempo",
+      "processes": "Lo que la rikma impulsa antes de ser misión",
+      "shifts": "Turnos",
+      "chains": "Cada misión y recurso a lo largo de su vida",
+      "sales": "Qué se vendió y quién tiene el dinero",
+      "split": "Repartos y lo que corresponde a cada uno",
+      "stakes": "La parte de cada socio en la rikma",
+      "stipend": "Un socio que financia la vida de otro",
+      "demand": "Lo que pide el mercado y ustedes saben dar",
+      "open": "Misiones y recursos que buscan a alguien",
+      "resources": "Lo que la rikma tiene y hasta cuándo",
+      "events": "Webinars y encuentros abiertos",
+      "code": "Repositorios de código conectados",
+      "api": "Trabajo que llega de otros sistemas",
+      "edit": "Nombre, imagen, enlaces, reloj de consenso",
+      "look": "Dirección, colores y diseño de la página pública"
     }
   }
 }

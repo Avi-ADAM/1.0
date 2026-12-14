@@ -25,7 +25,13 @@
     lastMessage: { message: string; username: string; timestamp: string | null } | null;
   };
 
-  let { projectId, projectName = '' }: { projectId: string; projectName?: string } = $props();
+  // 'icon' is the round header button; 'door' is the labelled door in the moach nav row.
+  let {
+    projectId,
+    projectName = '',
+    variant = 'icon',
+    triggerClass = ''
+  }: { projectId: string; projectName?: string; variant?: 'icon' | 'door'; triggerClass?: string } = $props();
 
   let open = $state(false);
   let loading = $state(false);
@@ -89,16 +95,17 @@
   <button
     type="button"
     onclick={toggle}
-    class="p-2 hover:bg-mturk rounded-full transition-colors text-gold"
+    class={variant === 'door' ? triggerClass : 'p-2 hover:bg-mturk rounded-full transition-colors text-gold'}
     title={$t('common.rikmaChats.button')}
     aria-label={$t('common.rikmaChats.button')}
     aria-expanded={open}
     aria-haspopup="dialog"
   >
-    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg class={variant === 'door' ? 'w-4 h-4' : 'w-6 h-6'} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
       <path d="M8 9h8M8 13h5" />
     </svg>
+    {#if variant === 'door'}<span>{$t('moach.nav.door.chats')}</span>{/if}
   </button>
 
   {#if open}
