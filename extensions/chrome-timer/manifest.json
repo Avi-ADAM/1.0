@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "short_name": "1lev1 Timer",
+  "description": "__MSG_extDescription__",
+  "version": "0.1.0",
+  "default_locale": "en",
+  "icons": { "128": "icons/icon128.png" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_extName__",
+    "default_icon": { "128": "icons/icon128.png" }
+  },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["https://1lev1.com/*", "https://*.1lev1.com/*"],
+  "optional_host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "commands": {
+    "toggle-timer": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "__MSG_cmdToggle__"
+    }
+  }
+}

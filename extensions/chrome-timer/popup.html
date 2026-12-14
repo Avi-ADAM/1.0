@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <span class="mark">1♥1</span>
+      <span data-i18n="extName"></span>
+      <button id="refresh" class="icon" data-i18n-title="refresh" aria-label="refresh">↻</button>
+    </header>
+
+    <section id="signedOut" hidden>
+      <p data-i18n="signedOutLong"></p>
+      <button id="signIn" class="primary" data-i18n="signIn"></button>
+    </section>
+
+    <section id="running" hidden>
+      <div class="label" data-i18n="runningNow"></div>
+      <div class="mission" id="runName"></div>
+      <div class="rikma" id="runRikma"></div>
+      <div class="clock" id="runClock">0:00:00</div>
+      <button id="stop" class="stop" data-i18n="stop"></button>
+    </section>
+
+    <section id="idle" hidden>
+      <div class="label" data-i18n="noTimer"></div>
+    </section>
+
+    <div id="confirm" class="confirm" hidden>
+      <p id="confirmText"></p>
+      <div class="row">
+        <button id="confirmYes" class="primary" data-i18n="switchYes"></button>
+        <button id="confirmNo" data-i18n="cancel"></button>
+      </div>
+    </div>
+
+    <section id="listWrap" hidden>
+      <div class="label" data-i18n="yourMissions"></div>
+      <ul id="list"></ul>
+      <p id="empty" class="muted" data-i18n="noMissions" hidden></p>
+    </section>
+
+    <p id="error" class="error" hidden></p>
+    <p id="loading" class="muted" data-i18n="loading"></p>
+
+    <footer>
+      <span class="muted" data-i18n="saveOnSite"></span>
+      <a id="openSite" href="#" data-i18n="openSite"></a>
+    </footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+:root {
+  --gold: #c89b3c;
+  --ink: #1f2328;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --green: #2e7d32;
+  --red: #b3261e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e8eaed; --muted: #9aa0a6; --line: #3c4043; }
+  body { background: #202124; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 320px;
+  font: 14px/1.4 system-ui, 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+header .mark { color: var(--gold); font-weight: 800; }
+header .icon { margin-inline-start: auto; }
+section, .confirm, .error, #loading { padding: 10px 12px; }
+.label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.mission { font-size: 16px; font-weight: 600; }
+.rikma { color: var(--muted); font-size: 12px; }
+.clock { font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 700; color: var(--green); margin: 6px 0 8px; }
+button {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--gold); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+button.stop { width: 100%; background: var(--red); border-color: var(--red); color: #fff; padding: 8px; font-weight: 600; }
+button.icon { border: none; font-size: 16px; padding: 2px 6px; }
+ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+li .text { flex: 1; min-width: 0; }
+li .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+li .sub { font-size: 12px; color: var(--muted); }
+li button.start { color: var(--green); border-color: var(--green); }
+.confirm { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--gold) 10%, transparent); }
+.confirm .row { display: flex; gap: 8px; }
+.error { color: var(--red); }
+.muted { color: var(--muted); font-size: 12px; }
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+footer a { color: var(--gold); white-space: nowrap; }

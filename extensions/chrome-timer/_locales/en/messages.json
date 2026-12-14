@@ -1,0 +1,32 @@
+{
+  "extName": { "message": "1lev1 Timer" },
+  "extDescription": { "message": "Start and stop your 1lev1 mission timer in one click, and see from the toolbar whether it is running." },
+  "cmdToggle": { "message": "Stop the running timer, or start the last mission" },
+  "refresh": { "message": "Refresh" },
+  "signedOut": { "message": "Not signed in to 1lev1" },
+  "signedOutLong": { "message": "Sign in to 1lev1 in this browser, then open this again." },
+  "signIn": { "message": "Sign in" },
+  "runningNow": { "message": "Running now" },
+  "stop": { "message": "Stop" },
+  "start": { "message": "Start" },
+  "noTimer": { "message": "No timer running" },
+  "yourMissions": { "message": "Your missions" },
+  "noMissions": { "message": "You hold no mission in progress." },
+  "unsavedHours": { "message": "$HOURS$h not saved yet", "placeholders": { "hours": { "content": "$1" } } },
+  "switchQuestion": {
+    "message": "A timer is running on \"$FROM$\". Stop it and start \"$TO$\"?",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" } }
+  },
+  "switchYes": { "message": "Switch" },
+  "cancel": { "message": "Cancel" },
+  "loading": { "message": "Loading…" },
+  "offline": { "message": "Could not reach 1lev1. Check the connection." },
+  "unavailable": { "message": "1lev1 did not answer. Try again." },
+  "saveOnSite": { "message": "Hours count once you save them on the site." },
+  "openSite": { "message": "Open 1lev1" },
+  "originLabel": { "message": "1lev1 address (change only for a development server)" },
+  "originInvalid": { "message": "That is not a valid address." },
+  "originDenied": { "message": "Without permission for that address the extension cannot reach it." },
+  "save": { "message": "Save" },
+  "saved": { "message": "Saved." }
+}

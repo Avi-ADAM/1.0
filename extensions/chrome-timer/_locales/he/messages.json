@@ -1,0 +1,32 @@
+{
+  "extName": { "message": "טיימר 1lev1" },
+  "extDescription": { "message": "הפעלה ועצירה של טיימר המשימה ב-1lev1 בלחיצה אחת, ובסרגל רואים אם הוא רץ." },
+  "cmdToggle": { "message": "עצירת הטיימר הפעיל, או הפעלה על המשימה האחרונה" },
+  "refresh": { "message": "רענון" },
+  "signedOut": { "message": "לא מחובר ל-1lev1" },
+  "signedOutLong": { "message": "צריך להתחבר ל-1lev1 בדפדפן הזה, ואז לפתוח שוב." },
+  "signIn": { "message": "התחברות" },
+  "runningNow": { "message": "רץ עכשיו" },
+  "stop": { "message": "עצירה" },
+  "start": { "message": "הפעלה" },
+  "noTimer": { "message": "אין טיימר פעיל" },
+  "yourMissions": { "message": "המשימות שלך" },
+  "noMissions": { "message": "אין לך משימה בביצוע." },
+  "unsavedHours": { "message": "$HOURS$ שעות שעוד לא נשמרו", "placeholders": { "hours": { "content": "$1" } } },
+  "switchQuestion": {
+    "message": "טיימר רץ על \"$FROM$\". לעצור אותו ולהפעיל על \"$TO$\"?",
+    "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" } }
+  },
+  "switchYes": { "message": "להחליף" },
+  "cancel": { "message": "ביטול" },
+  "loading": { "message": "טוען…" },
+  "offline": { "message": "אין חיבור ל-1lev1. כדאי לבדוק את החיבור." },
+  "unavailable": { "message": "1lev1 לא ענה. אפשר לנסות שוב." },
+  "saveOnSite": { "message": "השעות נספרות אחרי שמירה באתר." },
+  "openSite": { "message": "לפתוח את 1lev1" },
+  "originLabel": { "message": "כתובת 1lev1 (לשנות רק לשרת פיתוח)" },
+  "originInvalid": { "message": "זו לא כתובת תקינה." },
+  "originDenied": { "message": "בלי הרשאה לכתובת הזו התוסף לא יכול להגיע אליה." },
+  "save": { "message": "שמירה" },
+  "saved": { "message": "נשמר." }
+}
