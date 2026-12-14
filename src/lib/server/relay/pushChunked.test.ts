@@ -146,6 +146,10 @@ describe('relayRefusalReason — the relay runs only on the long-lived host', ()
     expect(relayRefusalReason({ VERCEL: '1' })).toBe(RELAY_WRONG_HOST);
   });
 
+  it('refuses on the VPS page replicas (RELAY_HOST=0)', () => {
+    expect(relayRefusalReason({ RELAY_HOST: '0', ORIGIN: 'https://www.1lev1.com' })).toBe(RELAY_WRONG_HOST);
+  });
+
   it('serves on the VPS container and in dev', () => {
     expect(relayRefusalReason({})).toBeNull();
     expect(relayRefusalReason({ VERCEL: '' })).toBeNull();

@@ -1,7 +1,8 @@
 # PLAN_VPS_ONLY — כל האתר על השרת שלנו, ו-Strapi בשלושה עותקים
 
 > מצב: **inprogress**. נכתב 2026-11-17. **V0 ו-V1 חיים בשרת מאותו יום** (§4.1), וגם בקומיט (1.0main
-> `40863ab2`, 1.0b `4103997` / release 1.31). V2 נבנה ב-2026-11-18 (§4.2). V3–V6 פתוחים.
+> `40863ab2`, 1.0b `4103997` / release 1.31). V2 נבנה ב-2026-11-18 (§4.2). **V3 נבנה ב-2026-12-14 כגיבוי מוכן**
+> (§4.3, נוהל חירום ב-§4.4) — עדיין לא הופעל בשרת. V5–V6 פתוחים.
 > שרת: `91.90.82.93` (vps2, ראו `db-backups/SERVER_RUNBOOK.md`).
 
 ## 4.1 מה נבנה (2026-11-17)
@@ -92,6 +93,77 @@
 **סקריפטים ישנים שעדיין מדברים blue/green** (לא בשימוש, לא לגעת בהם בלי לעדכן): `deploy.sh`,
 `deploy-branch.sh`/`.ps1`, ו-`fix-deployment.sh`. האחרון עושה `docker-compose down --remove-orphans`,
 שמפיל את כל האתר.
+
+## 4.3 V3: מה נבנה (2026-12-14) — הדפים על השרת, כגיבוי מוכן
+
+**למה עכשיו:** הגענו לתקרת ה-Hobby של Vercel, והם יכולים לעצור את הפרויקט בכל רגע. המטרה של השלב הזה
+היא שהמעבר יהיה **שינוי רשומת DNS אחת**, בלי build ובלי קוד, ושעד אז שום דבר לא ישתנה למשתמשים.
+
+**ההחלטה המרכזית — שקילות ל-Vercel, לא אופטימיזציה.** התכנית המקורית (V3.1) אמרה "בלי `SSR_API_BASE`",
+כלומר ה-SSR מריץ את `/api/*` בתוך תהליך הדפים. שינינו: עותקי הדפים מקבלים
+`SSR_API_BASE=http://sveltekit-api:3000`. כך כל קריאת `/api/*` מה-SSR הולכת לתהליך ה-API **היחיד**, בדיוק
+כמו היום מ-Vercel דרך `api.1lev1.com` — רק ברשת הפנימית במקום דרך האוקיינוס/האינטרנט. מה שזה שומר: יומן
+ה-relay, מצב התרגום, `space-docs`, מגבלת הקצב של MCP — כולם נשארים בתהליך אחד, ושום דבר שלא נבדק לא רץ
+פעמיים. הורדת ה-hop הזה (V3.1 המקורי) היא אופטימיזציה ל-V6, אחרי שהמעבר יציב.
+
+**1.0main:**
+- `docker-compose.api.yml`: `sveltekit-web-1`, `sveltekit-web-2` — אותו image ואותה תגית כמו ה-API
+  (`WEB_TAG`, ברירת מחדל `API_TAG`), profile `web` כך ש-`up` רגיל לא מפעיל אותם. env: ה-`.env` של
+  השרת, ומעליו `ORIGIN=https://www.1lev1.com`, `SSR_API_BASE=http://sveltekit-api:3000`, `RELAY_HOST=0`,
+  והתיקיות `SPACE_DOCS_DIR`/`TRANSLATE_STATE_DIR`/`GROWTH_STATE_DIR` ריקות (ב-Vercel אין אותן). בלי volumes.
+  `mem_limit: 768m`. alias ברשת: `sveltekit-web`.
+- `src/lib/server/relay/host.ts`: ה-relay מסרב גם כש-`RELAY_HOST=0` (opt-out, כך שה-API ו-`npm run dev`
+  לא צריכים כלום). טסט ב-`pushChunked.test.ts`.
+- `scripts/deploy/web-roll.sh [tag|--off]`: מחליף את `web-1` ואחר כך את `web-2` (ממתין ל-healthy ול-cache של
+  ה-resolver ביניהם), ובסוף בודק שדף (`/hascama`) מרונדר ושה-web מגיע ל-`sveltekit-api:3000`. בלי תגית —
+  לוקח את התגית של ה-API החי. `--off` מסיר את שניהם ומוחק `.web.on`.
+- `api-switch.sh` (שלב 5b): כשקיים `~/api/.web.on`, כל דיפלוי של ה-API מגלגל גם את הדפים לאותה תגית.
+  כשל → exit 3 (ה-API כבר עלה), ו-`deploy-api.ps1` מדווח עליו בנפרד. `deploy-api.ps1` מעלה גם את
+  `web-roll.sh` בכל דיפלוי.
+
+**1.0b (`nginx/`):**
+- `upstream web_pool` (`least_conn`, `resolve`, `max_fails=2`) על שני העותקים. nginx עולה גם כשהם לא קיימים.
+- בלוק 80 ל-`1lev1.com` ו-`www` (acme-challenge + `308` ל-`https://www.1lev1.com`) — תמיד מרונדר.
+- בלוקי 443 בין הסמנים `# >>> web-tls` / `# <<< web-tls`, ש-`render-conf.sh` מרנדר רק כשקיים
+  `nginx/web-tls.on` (אותו דפוס כמו pulse). apex → `308` ל-www (כמו Vercel היום), www → `web_pool`.
+  תעודה אחת: `live/1lev1.com` עם שני השמות.
+- נבדק: `nginx -t` על הקובץ המרונדר, גם כבוי (בלי תעודה) וגם דולק (תעודות דמה) — עובר.
+
+**מה עוד לא נבדק:** ה-image לא נבנה מחדש ולא רץ בשרת עם ה-env של web. זו הבדיקה הראשונה בנוהל למטה
+(שלב א), והיא לא נוגעת באתר החי.
+
+## 4.4 נוהל: להכין את הגיבוי עכשיו, ולעבור ביום שצריך
+
+**שלב א — להדליק את הגיבוי (עכשיו, בלי השפעה על המשתמשים):**
+1. דיפלוי של 1.0b (התבנית והרנדר החדשים) ושל 1.0main (`.\deploy-api.ps1`), כדי ש-`web-roll.sh` יגיע לשרת.
+2. בשרת: `cd ~/api && touch .web.on && bash web-roll.sh`. שני עותקים עולים על התגית של ה-API.
+3. **השוואת env מול Vercel:** ב-dashboard של Vercel (Settings → Environment Variables, Production) לרשום
+   את **שמות** המשתנים, ולוודא שכל אחד מהם קיים ב-`~/api/.env`
+   (`grep -oE '^[A-Z_a-z0-9]+=' ~/api/.env | sort`). משתנה שחסר בשרת = פיצ'ר שיישבר אחרי המעבר.
+   (`VITE_*`/`$env/static` נאפים ב-build מה-`.env` המקומי ממילא, וה-API כבר רץ עליהם.)
+4. בדיקה בלי DNS ובלי תעודה, מתוך nginx: 
+   `docker exec app-nginx-1 wget -qSO- --header 'Host: www.1lev1.com' http://sveltekit-web-1:3000/ 2>&1 | head`
+   ועוד `/lev`, `/hascama`, `/r/<slug>`, `/concierge`.
+
+**שלב ב — תעודה מראש (כדי שה-HTTPS יעבוד מהשנייה הראשונה):**
+1. `sudo certbot certonly --manual --preferred-challenges dns -d 1lev1.com -d www.1lev1.com`
+   → certbot נותן ערכי TXT, מוסיפים ב-GoDaddy `_acme-challenge` (שתי רשומות TXT), ממתינים דקה, Enter.
+2. `touch ~/app/nginx/web-tls.on && cd ~/app && bash nginx/render-conf.sh && docker exec app-nginx-1 nginx -s reload`.
+3. בדיקה מלאה מבחוץ, עדיין בלי DNS: `curl --resolve www.1lev1.com:443:91.90.82.93 https://www.1lev1.com/`
+   (וכל רשימת הדפים מ-V3, כולל התחברות, העלאה ו-OAuth של MCP).
+4. **שימו לב:** תעודת `--manual` **לא** מתחדשת לבד (90 יום). אחרי המעבר להנפיק מחדש ב-webroot
+   (`certbot certonly --webroot -w /home/ubuntu/app/certbot/www -d 1lev1.com -d www.1lev1.com --force-renewal`),
+   ומאז היא מתחדשת כמו כל השאר. אם עברו 60 יום בלי מעבר — לחזור על ב.1.
+5. אופציונלי מראש: TTL של 600 שניות לרשומות `@` ו-`www` ב-GoDaddy, ולרשום את הערכים הנוכחיים
+   (היום: `@` → `76.76.21.21`, `www` → CNAME של Vercel).
+
+**שלב ג — המעבר (ביום ש-Vercel חוסם, או כשמחליטים):**
+1. GoDaddy: `@` → A `91.90.82.93`; `www` → A `91.90.82.93` (במקום ה-CNAME). לא לגעת בשום רשומה אחרת.
+2. מעקב: Axiom `vps-docker` (5xx של `sveltekit-web-*`), `docker stats`.
+3. rollback (אם Vercel עדיין חי): להחזיר את הערכים שנרשמו בב.5.
+4. אחרי שזה יציב — V5.4 ו-V6 כרגיל.
+
+**לכבות את הגיבוי:** `bash ~/api/web-roll.sh --off`.
 
 ## 0. למה
 
@@ -189,7 +261,7 @@ DNS ב-GoDaddy (רשומות A ל-VPS)   [אופציונלי בעתיד: Cloudfl
    │
 nginx (app-nginx-1, :443)
    ├── 1lev1.com, www      → upstream web_pool   (sveltekit-web ×2)
-   ├── api.1lev1.com       → upstream api_pool   (sveltekit-api ×1, ראו §4.3)
+   ├── api.1lev1.com       → upstream api_pool   (sveltekit-api ×1, ראו §4.2)
    ├── tovmeod.1lev1.com   → upstream strapi_pool (strapi-1..3), מאחורי strapi-gate
    └── socket.1lev1.com    → socket-server (ללא שינוי)
 

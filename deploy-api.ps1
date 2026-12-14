@@ -173,6 +173,11 @@ Step "Uploading api-switch.sh (zero-downtime colour switch)"
 if ($LASTEXITCODE -ne 0) { Fail "scp of api-switch.sh failed" }
 # A Windows checkout may hand it over with CRLF, which bash reads as part of each command.
 Invoke-Remote "sed -i 's/\r`$//' $RemoteDir/api-switch.sh"
+# The page replicas' rolling switch (PLAN_VPS_ONLY V3); api-switch.sh calls it
+# when ~/api/.web.on exists. Uploaded every time so the two never drift.
+& scp @sshArgs "$RepoRoot\scripts\deploy\web-roll.sh" "$User@${Server}:$RemoteDir/web-roll.sh"
+if ($LASTEXITCODE -ne 0) { Fail "scp of web-roll.sh failed" }
+Invoke-Remote "sed -i 's/\r`$//' $RemoteDir/web-roll.sh"
 Invoke-Remote "docker compose version >/dev/null 2>&1 || { echo 'compose v2 plugin (docker compose) missing on the server'; exit 1; }"
 
 # ---------- 3. deliver the image ----------
@@ -233,6 +238,9 @@ Step "Switching to $Tag"
 $switchExit = $LASTEXITCODE
 if ($switchExit -eq 2) {
     Fail "the API is deployed and live, but the SCHEDULER check failed — see above (manual check: docker exec 1lev1-scheduler node /app/scheduler.mjs --check)"
+}
+if ($switchExit -eq 3) {
+    Fail "the API is deployed and live, but the PAGE REPLICAS (sveltekit-web-*) did not roll — see above (retry on the server: bash $RemoteDir/web-roll.sh $Tag)"
 }
 if ($switchExit -ne 0) { Fail "switch failed — see the output above; the previous container is still serving unless it says otherwise" }
 Write-Host ""

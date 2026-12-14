@@ -16,6 +16,9 @@
 #   3. wait out nginx's resolver cache (10s)     (both colours answer)
 #   4. stop the old colour, gracefully           (adapter-node drains on SIGTERM)
 #   5. check api.1lev1.com through nginx
+#   5b. when .web.on exists, roll the page replicas (sveltekit-web-1/-2) onto
+#      the same tag with web-roll.sh — the standby for www (V3). Exit 3 at the
+#      end if that failed (the API is deployed either way).
 #   6. check the scheduler: up, on the uploaded scheduler.mjs, reaching the
 #      API, and every job on time (scheduler.mjs --check). Exit 2 if not.
 #
@@ -115,6 +118,15 @@ if [ "$ok" -lt 5 ]; then
 fi
 echo "deployed $IMAGE as $NEW"
 
+# ---- 5b. the page replicas, on the same build --------------------------------
+WEB_FAILED=0
+if [ -e .web.on ]; then
+    if ! bash web-roll.sh "$TAG"; then
+        WEB_FAILED=1
+        echo "WARNING: the API is deployed, but the page replicas did not roll (see above)."
+    fi
+fi
+
 # ---- 6. the scheduler: running, on the current code, and on time -------------
 # The platform's clock (timegrama, monthi, the crons) lives in this container.
 # Nothing else notices if it stops, so every deploy checks it. Exit 2 = the API
@@ -152,3 +164,8 @@ echo "scheduler reaches the API"
 # Loop alive (state file fresh), no job failing, none overdue.
 echo "scheduler jobs:"
 docker exec "$SCHED" node /app/scheduler.mjs --check || sched_fail "jobs are not on time (list above)"
+
+if [ "$WEB_FAILED" = 1 ]; then
+    echo "ERROR: page replicas (sveltekit-web-*) failed to roll onto $TAG — run: bash web-roll.sh $TAG"
+    exit 3
+fi

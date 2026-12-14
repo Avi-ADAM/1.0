@@ -121,6 +121,65 @@ services:
     container_name: sveltekit-api-b
     profiles: ["b"]
 
+  # ---- The pages: www.1lev1.com off the VPS (docs/inprogress/PLAN_VPS_ONLY.md V3) ----
+  # The fallback for the day Vercel stops serving us. Same image as the API (one
+  # build, one tag — a deploy can never split the pages from the API), two
+  # replicas behind nginx's `web_pool` upstream (1.0b default.conf.template),
+  # so a rolling deploy replaces one while the other answers.
+  #
+  # Profile `web`: a bare `up` never starts them. They run when ~/api/.web.on
+  # exists — api-switch.sh then rolls them onto every new tag (web-roll.sh).
+  # Turning the standby on:   touch .web.on && bash web-roll.sh
+  #
+  # They behave exactly like the Vercel deployment they stand in for, on purpose:
+  #  - SSR_API_BASE points at the API container, so a load's `/api/*` call runs
+  #    in the ONE API process (relay log, translation state, space-docs, the
+  #    MCP rate limit all live there) — what Vercel does through
+  #    api.1lev1.com, minus the trip out and back in. hooks.server.js
+  #    handleFetch stamps the internal secret and the caller's cookies.
+  #  - No volumes, and the state dirs blanked: Vercel has none either, and two
+  #    replicas writing the API's state files beside it was never tested.
+  #  - RELAY_HOST=0: the relay refuses here, as it does on Vercel
+  #    ($lib/server/relay/host.ts).
+  sveltekit-web-1: &sveltekit-web
+    image: ghcr.io/avi-adam/1lev1-sveltekit-api:${WEB_TAG:-${API_TAG:-latest}}
+    container_name: sveltekit-web-1
+    profiles: ["web"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - TZ=${TZ:-Asia/Jerusalem}
+      # The address the world reaches the pages at (1lev1.com 308s to www,
+      # as it does on Vercel today). adapter-node builds event.url from it.
+      - ORIGIN=https://www.1lev1.com
+      - SSR_API_BASE=http://sveltekit-api:3000
+      - RELAY_HOST=0
+      - BODY_SIZE_LIMIT=${BODY_SIZE_LIMIT:-110M}
+      - SPACE_DOCS_DIR=
+      - TRANSLATE_STATE_DIR=
+      - GROWTH_STATE_DIR=
+      - NODE_OPTIONS=--max-old-space-size=640
+    mem_limit: 768m
+    logging: *json-log
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+      start_interval: 2s
+    networks:
+      app-network:
+        aliases:
+          - sveltekit-web
+
+  sveltekit-web-2:
+    <<: *sveltekit-web
+    container_name: sveltekit-web-2
+
   # ---- The box's Postgres (docs/done/PLAN_MASTRA_STORAGE.md) ----
   # Started as Mastra's store; since the 2026-11 server move it also holds
   # Strapi's database (`tov`) and barbi's. Never published to a host port: only
