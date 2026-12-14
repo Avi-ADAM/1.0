@@ -1,0 +1,96 @@
+{
+  "extName": {
+    "message": "Temporizador 1lev1"
+  },
+  "extDescription": {
+    "message": "Inicia y detén el temporizador de tu misión en 1lev1 con un clic, y ve desde la barra si está en marcha."
+  },
+  "cmdToggle": {
+    "message": "Detener el temporizador en marcha o iniciar la última misión"
+  },
+  "refresh": {
+    "message": "Actualizar"
+  },
+  "signedOut": {
+    "message": "No has iniciado sesión en 1lev1"
+  },
+  "signedOutLong": {
+    "message": "Inicia sesión en 1lev1 en este navegador y vuelve a abrir esto."
+  },
+  "signIn": {
+    "message": "Iniciar sesión"
+  },
+  "runningNow": {
+    "message": "En marcha"
+  },
+  "stop": {
+    "message": "Detener"
+  },
+  "start": {
+    "message": "Iniciar"
+  },
+  "noTimer": {
+    "message": "Ningún temporizador en marcha"
+  },
+  "yourMissions": {
+    "message": "Tus misiones"
+  },
+  "noMissions": {
+    "message": "No tienes ninguna misión en curso."
+  },
+  "unsavedHours": {
+    "message": "$HOURS$ h aún sin guardar",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchQuestion": {
+    "message": "Hay un temporizador en marcha en «$FROM$». ¿Detenerlo e iniciar «$TO$»?",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "switchYes": {
+    "message": "Cambiar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "offline": {
+    "message": "No se pudo conectar con 1lev1. Revisa la conexión."
+  },
+  "unavailable": {
+    "message": "1lev1 no respondió. Inténtalo de nuevo."
+  },
+  "saveOnSite": {
+    "message": "Las horas cuentan cuando las guardas en el sitio."
+  },
+  "openSite": {
+    "message": "Abrir 1lev1"
+  },
+  "originLabel": {
+    "message": "Dirección de 1lev1 (cámbiala solo para un servidor de desarrollo)"
+  },
+  "originInvalid": {
+    "message": "Esa dirección no es válida."
+  },
+  "originDenied": {
+    "message": "Sin permiso para esa dirección, la extensión no puede acceder a ella."
+  },
+  "save": {
+    "message": "Guardar"
+  },
+  "saved": {
+    "message": "Guardado."
+  }
+}

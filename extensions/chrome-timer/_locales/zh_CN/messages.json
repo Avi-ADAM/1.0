@@ -1,0 +1,96 @@
+{
+  "extName": {
+    "message": "1lev1 计时器"
+  },
+  "extDescription": {
+    "message": "一键开始或停止你在 1lev1 的任务计时，并在工具栏上看到计时器是否正在运行。"
+  },
+  "cmdToggle": {
+    "message": "停止正在运行的计时器，或在上一个任务上开始计时"
+  },
+  "refresh": {
+    "message": "刷新"
+  },
+  "signedOut": {
+    "message": "未登录 1lev1"
+  },
+  "signedOutLong": {
+    "message": "请在此浏览器中登录 1lev1，然后再次打开。"
+  },
+  "signIn": {
+    "message": "登录"
+  },
+  "runningNow": {
+    "message": "正在计时"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "start": {
+    "message": "开始"
+  },
+  "noTimer": {
+    "message": "没有正在运行的计时器"
+  },
+  "yourMissions": {
+    "message": "你的任务"
+  },
+  "noMissions": {
+    "message": "你没有进行中的任务。"
+  },
+  "unsavedHours": {
+    "message": "$HOURS$ 小时尚未保存",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchQuestion": {
+    "message": "计时器正在“$FROM$”上运行。要停止它并开始“$TO$”吗？",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "switchYes": {
+    "message": "切换"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "loading": {
+    "message": "加载中…"
+  },
+  "offline": {
+    "message": "无法连接 1lev1，请检查网络。"
+  },
+  "unavailable": {
+    "message": "1lev1 没有响应，请重试。"
+  },
+  "saveOnSite": {
+    "message": "在网站上保存后，工时才会计入。"
+  },
+  "openSite": {
+    "message": "打开 1lev1"
+  },
+  "originLabel": {
+    "message": "1lev1 地址（仅在使用开发服务器时修改）"
+  },
+  "originInvalid": {
+    "message": "这不是有效的地址。"
+  },
+  "originDenied": {
+    "message": "没有该地址的权限，扩展程序无法访问它。"
+  },
+  "save": {
+    "message": "保存"
+  },
+  "saved": {
+    "message": "已保存。"
+  }
+}

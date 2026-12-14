@@ -31,12 +31,22 @@ The endpoint must be deployed on the site you point it at.
 only for a development server such as `http://localhost:5173`, and Chrome asks
 for permission to that address.
 
-## Before the Chrome Web Store
+## Chrome Web Store
 
-- Proper icons at 16/32/48/128 (the toolbar icon is drawn at runtime; only the
-  128 listing icon is a file, copied from `plugins/1lev1/assets/icon.png`).
-- A store listing and privacy text: the extension sends nothing but the
-  start/stop clicks to 1lev1 and keeps only the last state and the last
-  mission id in Chrome storage.
-- More locales: `_locales/he` and `_locales/en` exist; the site's other five
-  (`ar`, `ru`, `es`, `fr`, `zh`) fall back to English.
+Everything the store asks for is in [`store/LISTING.md`](store/LISTING.md):
+the listing text (English and Hebrew), the single-purpose and permission
+justifications, the data-usage answers and the privacy URL
+(`https://www.1lev1.com/privacy#extension`, the `extension` section of
+`src/routes/privacy`).
+
+- **Upload:** `node extensions/chrome-timer/store/pack.mjs` →
+  `extensions/chrome-timer/dist/1lev1-timer-<version>.zip`. It packs only what
+  the extension runs and refuses when a locale lacks a key `en` has.
+- **Images:** `node extensions/chrome-timer/store/build-assets.mjs` renders the
+  1280×800 screenshots and the promo tiles from the real popup with invented
+  sample missions, into `store/assets/`.
+- **Icons:** `icons/icon{16,32,48,128}.png`, cut from `static/coin-logo.png`.
+  The toolbar heart is still drawn at runtime.
+- **Languages:** all seven of the site's — `he`, `en`, `ar`, `ru`, `es`, `fr`,
+  and Chinese as `zh_CN` (Chrome's code for it).
+- **A new version:** bump `version` in `manifest.json`, pack, upload.

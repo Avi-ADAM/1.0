@@ -1,0 +1,96 @@
+{
+  "extName": {
+    "message": "Minuteur 1lev1"
+  },
+  "extDescription": {
+    "message": "Lancez et arrêtez le minuteur de votre mission 1lev1 en un clic, et voyez dans la barre s’il tourne."
+  },
+  "cmdToggle": {
+    "message": "Arrêter le minuteur en cours, ou lancer la dernière mission"
+  },
+  "refresh": {
+    "message": "Actualiser"
+  },
+  "signedOut": {
+    "message": "Non connecté à 1lev1"
+  },
+  "signedOutLong": {
+    "message": "Connectez-vous à 1lev1 dans ce navigateur, puis rouvrez ceci."
+  },
+  "signIn": {
+    "message": "Se connecter"
+  },
+  "runningNow": {
+    "message": "En cours"
+  },
+  "stop": {
+    "message": "Arrêter"
+  },
+  "start": {
+    "message": "Lancer"
+  },
+  "noTimer": {
+    "message": "Aucun minuteur en cours"
+  },
+  "yourMissions": {
+    "message": "Vos missions"
+  },
+  "noMissions": {
+    "message": "Vous n’avez aucune mission en cours."
+  },
+  "unsavedHours": {
+    "message": "$HOURS$ h pas encore enregistrées",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchQuestion": {
+    "message": "Un minuteur tourne sur « $FROM$ ». L’arrêter et lancer « $TO$ » ?",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "switchYes": {
+    "message": "Changer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "offline": {
+    "message": "Impossible de joindre 1lev1. Vérifiez la connexion."
+  },
+  "unavailable": {
+    "message": "1lev1 n’a pas répondu. Réessayez."
+  },
+  "saveOnSite": {
+    "message": "Les heures comptent une fois enregistrées sur le site."
+  },
+  "openSite": {
+    "message": "Ouvrir 1lev1"
+  },
+  "originLabel": {
+    "message": "Adresse de 1lev1 (à modifier seulement pour un serveur de développement)"
+  },
+  "originInvalid": {
+    "message": "Cette adresse n’est pas valide."
+  },
+  "originDenied": {
+    "message": "Sans autorisation pour cette adresse, l’extension ne peut pas y accéder."
+  },
+  "save": {
+    "message": "Enregistrer"
+  },
+  "saved": {
+    "message": "Enregistré."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "extName": {
+    "message": "Таймер 1lev1"
+  },
+  "extDescription": {
+    "message": "Запускайте и останавливайте таймер задачи в 1lev1 одним щелчком и видите на панели, идёт ли он."
+  },
+  "cmdToggle": {
+    "message": "Остановить идущий таймер или запустить последнюю задачу"
+  },
+  "refresh": {
+    "message": "Обновить"
+  },
+  "signedOut": {
+    "message": "Вход в 1lev1 не выполнен"
+  },
+  "signedOutLong": {
+    "message": "Войдите в 1lev1 в этом браузере и откройте это снова."
+  },
+  "signIn": {
+    "message": "Войти"
+  },
+  "runningNow": {
+    "message": "Идёт сейчас"
+  },
+  "stop": {
+    "message": "Остановить"
+  },
+  "start": {
+    "message": "Запустить"
+  },
+  "noTimer": {
+    "message": "Таймер не запущен"
+  },
+  "yourMissions": {
+    "message": "Ваши задачи"
+  },
+  "noMissions": {
+    "message": "У вас нет задач в работе."
+  },
+  "unsavedHours": {
+    "message": "$HOURS$ ч ещё не сохранено",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchQuestion": {
+    "message": "Таймер идёт по задаче «$FROM$». Остановить его и запустить «$TO$»?",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "switchYes": {
+    "message": "Переключить"
+  },
+  "cancel": {
+    "message": "Отмена"
+  },
+  "loading": {
+    "message": "Загрузка…"
+  },
+  "offline": {
+    "message": "Не удалось связаться с 1lev1. Проверьте подключение."
+  },
+  "unavailable": {
+    "message": "1lev1 не ответил. Попробуйте ещё раз."
+  },
+  "saveOnSite": {
+    "message": "Часы засчитываются после сохранения на сайте."
+  },
+  "openSite": {
+    "message": "Открыть 1lev1"
+  },
+  "originLabel": {
+    "message": "Адрес 1lev1 (меняйте только для сервера разработки)"
+  },
+  "originInvalid": {
+    "message": "Это неверный адрес."
+  },
+  "originDenied": {
+    "message": "Без разрешения на этот адрес расширение не сможет к нему обратиться."
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "saved": {
+    "message": "Сохранено."
+  }
+}

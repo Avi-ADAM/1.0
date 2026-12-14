@@ -1,0 +1,96 @@
+{
+  "extName": {
+    "message": "مؤقّت 1lev1"
+  },
+  "extDescription": {
+    "message": "شغّل مؤقّت مهمّتك في 1lev1 وأوقفه بنقرة واحدة، وانظر من شريط الأدوات إن كان يعمل."
+  },
+  "cmdToggle": {
+    "message": "أوقف المؤقّت الجاري، أو شغّله على آخر مهمّة"
+  },
+  "refresh": {
+    "message": "تحديث"
+  },
+  "signedOut": {
+    "message": "غير مسجّل الدخول إلى 1lev1"
+  },
+  "signedOutLong": {
+    "message": "سجّل الدخول إلى 1lev1 في هذا المتصفّح، ثم افتح هذا من جديد."
+  },
+  "signIn": {
+    "message": "تسجيل الدخول"
+  },
+  "runningNow": {
+    "message": "يعمل الآن"
+  },
+  "stop": {
+    "message": "إيقاف"
+  },
+  "start": {
+    "message": "تشغيل"
+  },
+  "noTimer": {
+    "message": "لا يوجد مؤقّت يعمل"
+  },
+  "yourMissions": {
+    "message": "مهمّاتك"
+  },
+  "noMissions": {
+    "message": "ليست لديك مهمّة قيد التنفيذ."
+  },
+  "unsavedHours": {
+    "message": "$HOURS$ ساعة لم تُحفظ بعد",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchQuestion": {
+    "message": "مؤقّت يعمل على \"$FROM$\". هل توقفه وتشغّل \"$TO$\"؟",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "switchYes": {
+    "message": "تبديل"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "offline": {
+    "message": "تعذّر الوصول إلى 1lev1. تحقّق من الاتصال."
+  },
+  "unavailable": {
+    "message": "لم يُجب 1lev1. حاول مرة أخرى."
+  },
+  "saveOnSite": {
+    "message": "تُحتسب الساعات بعد حفظها في الموقع."
+  },
+  "openSite": {
+    "message": "فتح 1lev1"
+  },
+  "originLabel": {
+    "message": "عنوان 1lev1 (غيّره فقط لخادم تطوير)"
+  },
+  "originInvalid": {
+    "message": "هذا ليس عنوانًا صالحًا."
+  },
+  "originDenied": {
+    "message": "من دون إذن لهذا العنوان لا يستطيع الامتداد الوصول إليه."
+  },
+  "save": {
+    "message": "حفظ"
+  },
+  "saved": {
+    "message": "تم الحفظ."
+  }
+}

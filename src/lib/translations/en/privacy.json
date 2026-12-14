@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Privacy policy",
     "title": "Your information, and what we do with it",
-    "updated": "Last updated: September 27, 2026",
+    "updated": "Last updated: December 14, 2026",
     "lede": "1lev1 is built on consent between partners. The same rule applies to your information: it is used to run your partnerships, it is shown to the people you work with, and it is not sold."
   },
   "short": {
@@ -40,6 +40,15 @@
     "li4": "The assistant cannot approve votes, profit splits, sales or proposals for you. Anything that lands work, money or an obligation on another member still waits for that member.",
     "li5": "You can disconnect at any time: Settings, API keys. The key stops working immediately.",
     "p2": "What the AI provider does with your conversation is governed by that provider's own privacy policy, not this one."
+  },
+  "extension": {
+    "title": "The 1lev1 Timer browser extension",
+    "p1": "The 1lev1 Timer extension for Chrome starts and stops your mission timer from the browser toolbar. It works only through the 1lev1 sign-in you already have in that browser:",
+    "li1": "It talks only to 1lev1 (1lev1.com), with the session you are already signed in with. It never reads, copies or stores your sign-in cookie or your password.",
+    "li2": "It sends 1lev1 only your clicks - start, stop, switch mission - and receives the missions you hold in progress and whether a timer is running: the same data the site's own timer button uses.",
+    "li3": "In Chrome's storage it keeps only the last timer state it read, the id of the mission you started last and, if you changed it, the site address.",
+    "li4": "It does not read the pages you visit, track your browsing, show ads, or share anything with anyone else.",
+    "p2": "Removing the extension deletes what it kept in the browser. The hours you logged stay in your rikma, like any hours logged on the site."
   },
   "use": {
     "title": "What we use it for",

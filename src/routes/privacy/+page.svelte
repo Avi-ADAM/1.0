@@ -19,6 +19,8 @@
     { id: 'who', before: ['p1', 'p2'] },
     { id: 'collect', items: 6 },
     { id: 'agents', before: ['p1'], items: 5, after: ['p2'] },
+    // The Chrome Web Store listing of extensions/chrome-timer links here (#extension).
+    { id: 'extension', before: ['p1'], items: 4, after: ['p2'] },
     { id: 'use', items: 5, after: ['p1'] },
     { id: 'share', items: 3, after: ['p1'] },
     { id: 'cookies', before: ['p1', 'p2'] },

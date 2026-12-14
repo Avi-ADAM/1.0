@@ -35,7 +35,8 @@ function render(snap) {
   clearInterval(clockTimer);
   const err = snap?.message || (snap?.error && snap.error !== 'signedOut' ? t(snap.error === 'offline' ? 'offline' : 'unavailable') : '');
   $('error').textContent = err;
-  $('error').hidden = !err || snap?.error === 'otherRunning';
+  // Signed out has its own panel; the server's line would only repeat it, in English.
+  $('error').hidden = !err || snap?.error === 'otherRunning' || !!snap?.signedOut;
 
   const signedOut = !!snap?.signedOut;
   $('signedOut').hidden = !signedOut;

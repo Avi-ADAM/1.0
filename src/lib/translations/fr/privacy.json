@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Politique de confidentialité",
     "title": "Vos informations, et ce que nous en faisons",
-    "updated": "Dernière mise à jour : 27 septembre 2026",
+    "updated": "Dernière mise à jour : 14 décembre 2026",
     "lede": "1lev1 repose sur le consentement entre associés. La même règle s’applique à vos informations : elles servent à faire fonctionner vos partenariats, elles sont montrées aux personnes avec qui vous travaillez, et elles ne sont pas vendues."
   },
   "short": {
@@ -40,6 +40,15 @@
     "li4": "L’assistant ne peut pas approuver à votre place des votes, des partages des bénéfices, des ventes ou des propositions. Tout ce qui fait peser du travail, de l’argent ou une obligation sur un autre membre attend toujours ce membre.",
     "li5": "Vous pouvez vous déconnecter à tout moment : Paramètres, Clés d’API. La clé cesse immédiatement de fonctionner.",
     "p2": "Ce que le fournisseur d’IA fait de votre conversation relève de sa propre politique de confidentialité, pas de celle-ci."
+  },
+  "extension": {
+    "title": "L’extension de navigateur Minuteur 1lev1",
+    "p1": "L’extension Minuteur 1lev1 pour Chrome lance et arrête le minuteur de votre mission depuis la barre d’outils du navigateur. Elle fonctionne uniquement grâce à la connexion à 1lev1 que vous avez déjà dans ce navigateur :",
+    "li1": "Elle ne communique qu’avec 1lev1 (1lev1.com), avec la session déjà ouverte. Elle ne lit, ne copie et ne conserve jamais votre cookie de connexion ni votre mot de passe.",
+    "li2": "Elle n’envoie à 1lev1 que vos clics - lancer, arrêter, changer de mission - et reçoit vos missions en cours et l’état du minuteur : les mêmes données que le bouton minuteur du site lui-même.",
+    "li3": "Dans le stockage de Chrome, elle ne garde que le dernier état du minuteur lu, l’identifiant de la dernière mission lancée et, si vous l’avez modifiée, l’adresse du site.",
+    "li4": "Elle ne lit pas les pages que vous visitez, ne suit pas votre navigation, n’affiche pas de publicité et ne partage rien avec personne d’autre.",
+    "p2": "Supprimer l’extension efface ce qu’elle gardait dans le navigateur. Les heures que vous avez enregistrées restent dans votre rikma, comme toute heure enregistrée sur le site."
   },
   "use": {
     "title": "À quoi nous les utilisons",
