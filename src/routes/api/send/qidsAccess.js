@@ -908,6 +908,8 @@ export const qidsAccess = {
   'agentRecentDoneTasks': { allow: ['serviceAdmin'] },
   'agentActForumCreate': { allow: ['serviceAdmin'] },
   'agentActForumMessages': { allow: ['serviceAdmin'] },
+  // whereAmIWorkingTool: narrowed to the key owner's rikmas inside the query.
+  'agentRikmasForRepo': { allow: ['serviceAdmin'] },
   // AW3 — the act's work log. agentAct* only inside reportTask/returnTask and the
   // MCP task tools; actHandoffs is the act page's read, same reach as getAct.
   'agentActHandoffs': { allow: ['serviceAdmin'] },

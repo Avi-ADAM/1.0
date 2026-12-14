@@ -42,6 +42,7 @@ Each tool has a **tier** by blast radius, and the MCP annotations follow it
 | `listUserMissionsTool` | `projectId?` | The caller's missions. |
 | `getMissionDetailsTool` | mission id | Full record incl. skills, roles, hours. |
 | `getActiveTimersTool` | - | Running timers. Check before starting a new one. |
+| `whereAmIWorkingTool` | `remote` (`git remote get-url origin`, a GitHub URL or `owner/name`) | The user's rikmas linked to that repository, their missions in progress there, timers running anywhere, and a `next` sentence saying what to offer. Read-only - starting the timer is `timerActionTool`, after telling the user. |
 | `getMissionStatsTool` | mission id | Totals and trends. A key scoped to some rikmas must name the rikma. |
 | `searchContentTool` | `query`, `limit?` | Across every rikma the user belongs to. |
 | `searchCatalogTool` | `query`, `kinds?`, `limit?` | Who already offers a product or service. |

@@ -1,0 +1,17 @@
+{
+  "description": "At session start in a git working copy, tell the agent which repository it is in so it can offer the user a 1lev1 mission timer (whereAmIWorkingTool).",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/repo-timer-hint.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

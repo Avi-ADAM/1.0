@@ -80,6 +80,7 @@ import {
   openRikmaConversationTool
 } from '../../../mastra/tools/forumTools';
 import { listMyTasksTool, getTaskContextTool, claimTaskTool, reportTaskTool } from '../../../mastra/tools/agentTaskTools';
+import { whereAmIWorkingTool } from '../../../mastra/tools/whereAmIWorkingTool';
 import { getRikmaContextTool } from '../../../mastra/tools/rikmaContextTool';
 import {
   getConsensusDiscussionTool,
@@ -259,6 +260,9 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
       'details. It does not search openings: to discover open missions and resources use searchCatalogTool, and ' +
       'for what fits this user use listMyMatchesTool.'
   },
+  // Repository -> the caller's rikmas, missions and running timers. Both lists carry
+  // projectId, so a rikma-limited key sees only its rikmas.
+  whereAmIWorkingTool: { tool: whereAmIWorkingTool, title: "Find my rikma and missions for a repository", tier: 'read', scopedOutput: ['rikmas', 'runningTimers'] },
   getActiveTimersTool: { tool: getActiveTimersTool, title: "Get running timers", tier: 'read', scopedOutput: ['timers'], ui: TIMER_APP_URI },
   // Aggregates can't be narrowed after the fact — a scoped key must name the rikma.
   getMissionStatsTool: { tool: getMissionStatsTool, title: "Get mission stats", tier: 'read', project: 'scope', scopedKeyNeeds: 'projectId' },

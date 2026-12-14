@@ -219,5 +219,28 @@ export const agentTaskQids = {
       content createdAt
       users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
     } } }
+  }`,
+
+  // Which of the caller's rikmas a repository belongs to (whereAmIWorkingTool):
+  // a connected repository (project-repo row) or one named in githublink. Both
+  // halves stop at rikmas $uid is a member of, so a remote URL never reveals
+  // which other rikma holds a repository.
+  agentRikmasForRepo: `query AgentRikmasForRepo($uid: ID!, $owner: String!, $name: String!, $full: String!) {
+    projectRepos(
+      filters: {
+        owner: { eqi: $owner }
+        name: { eqi: $name }
+        project: { user_1s: { id: { eq: $uid } } }
+        or: [{ status: { null: true } }, { status: { ne: "removed" } }]
+      }
+      pagination: { limit: 10 }
+    ) { data { id attributes {
+      owner name
+      project { data { id attributes { projectName } } }
+    } } }
+    projects(
+      filters: { githublink: { containsi: $full }, user_1s: { id: { eq: $uid } } }
+      pagination: { limit: 10 }
+    ) { data { id attributes { projectName githublink } } }
   }`
 };

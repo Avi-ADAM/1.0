@@ -121,6 +121,7 @@ below are stable. Some groups exist only when the server switches them on.
 | Find / list / inspect missions | `findMissionTool`, `listUserMissionsTool`, `getMissionDetailsTool` |
 | Start / stop / pause / resume a timer | `timerActionTool` |
 | What is running now / hours totals | `getActiveTimersTool`, `getMissionStatsTool` |
+| Which rikma / mission this code repository is for | `whereAmIWorkingTool` (pass `git remote get-url origin`) |
 | Draft a new rikma (returns a review URL) | `createProjectTool` |
 | Draft a mission (returns a review URL) | `prepareMissionTool` |
 | Draft a resource - equipment, money, a running expense with past months paid (returns a review URL) | `prepareResourceTool` |
@@ -164,6 +165,28 @@ Keep it short. A briefing longer than the work it describes is a failed briefing
    session length and the new total from `getMissionStatsTool`.
 3. If a timer was already running on a different mission, say so before starting
    a new one instead of silently switching.
+
+### Coding in a rikma's repository (offer the timer yourself)
+
+The user forgets to start timers; you can see which repository you are in.
+
+1. At the start of coding work, run `git remote get-url origin` and pass the
+   output to `whereAmIWorkingTool`. It returns the user's rikmas linked to that
+   repository (a connected repository or the rikma's GitHub link), their
+   missions in progress there, and every timer already running.
+2. Follow its `next` field, and always **say it before you do it**:
+   - one mission, nothing running -> "Starting your timer on *Build API* (rikma
+     X)" and `timerActionTool` `start` with that `missionId`;
+   - several missions -> list them and ask which;
+   - a timer running on another mission -> say so and ask before switching;
+   - already running here -> nothing to do;
+   - no rikma -> say once that this repository is not linked, and move on.
+     Do not keep asking in later turns.
+3. When the work ends, or the user says they are stopping, offer to stop the
+   timer and report the session length.
+
+The user can always say "don't run timers here" - then stop offering for the
+rest of the session.
 
 ### "Log the time I spent" (retroactive)
 

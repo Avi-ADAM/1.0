@@ -241,6 +241,7 @@
     ['getActiveTimersTool', 'Active timers'],
     ['getTimerHistoryTool', 'Timer history'],
     ['timerActionTool', 'Start / pause / stop a timer'],
+    ['whereAmIWorkingTool', 'Which rikma and missions a code repository belongs to'],
     ['createProjectTool', 'Create a rikma']
   ];
 

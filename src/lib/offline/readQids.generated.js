@@ -294,6 +294,7 @@ export const READ_QIDS = [
   "agentMissionDetails",
   "agentRecentDoneTasks",
   "agentRelatedActs",
+  "agentRikmasForRepo",
   "agentShiftActs",
   "agentTaskById",
   "agentTasksFor",
