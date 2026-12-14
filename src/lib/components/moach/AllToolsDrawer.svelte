@@ -87,7 +87,9 @@
         <input
           bind:this={input}
           bind:value={query}
-          type="search"
+          type="text"
+          enterkeyhint="search"
+          autocomplete="off"
           class="min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-slate-400 focus:outline-none"
           placeholder={$t('moach.nav.search')}
           aria-label={$t('moach.nav.search')}

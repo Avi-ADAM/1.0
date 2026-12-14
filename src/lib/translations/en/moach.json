@@ -801,5 +801,26 @@
       "edit": "Name, picture, links, consent clock",
       "look": "Address, colours and public page design"
     }
+  },
+  "pulse": {
+    "waitingTitle": "Waiting for you here",
+    "loading": "Checking what waits for you…",
+    "failed": "Could not check what waits for you. Try refreshing the page.",
+    "nothingWaiting": "Nothing waits for you in this rikma right now ✓",
+    "silenceApproves": "With no answer, it is approved by itself {{when}}",
+    "waitsForSignature": "Waits for a signature; silence will not approve it",
+    "deadline": "By {{when}}",
+    "answer": "Answer",
+    "more": "{{count}} more ›",
+    "partial": "Some lists could not be checked right now.",
+    "mineTitle": "Yours in this rikma",
+    "dormantSoon": "\"{{title}}\" goes dormant in {{days}} days without activity",
+    "overdue": "Overdue",
+    "due": "By {{when}}",
+    "noWork": "You have no open tasks in this rikma",
+    "runningTitle": "Working now",
+    "noneRunning": "Nobody is running a timer right now",
+    "aboutTitle": "About the rikma",
+    "dormantTomorrow": "\"{{title}}\" goes dormant tomorrow without activity"
   }
 }

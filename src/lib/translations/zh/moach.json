@@ -801,5 +801,26 @@
       "edit": "名称、图片、链接、共识时钟",
       "look": "地址、颜色和公开页面设计"
     }
+  },
+  "pulse": {
+    "waitingTitle": "在这里等你",
+    "loading": "正在查看等你处理的事…",
+    "failed": "无法查看等你处理的事，请刷新页面。",
+    "nothingWaiting": "这个里克玛目前没有等你处理的事 ✓",
+    "silenceApproves": "若无人回应，将于 {{when}} 自动通过",
+    "waitsForSignature": "等待签署，沉默不会使其通过",
+    "deadline": "截至 {{when}}",
+    "answer": "回应",
+    "more": "还有 {{count}} 项 ›",
+    "partial": "部分列表暂时无法查看。",
+    "mineTitle": "你在这个里克玛的事项",
+    "dormantSoon": "“{{title}}”若无活动，将在 {{days}} 天后进入休眠",
+    "overdue": "已逾期",
+    "due": "截至 {{when}}",
+    "noWork": "你在这个里克玛没有未完成的事项",
+    "runningTitle": "正在工作",
+    "noneRunning": "目前没有人在计时",
+    "aboutTitle": "关于这个里克玛",
+    "dormantTomorrow": "“{{title}}”若无活动，明天将进入休眠"
   }
 }

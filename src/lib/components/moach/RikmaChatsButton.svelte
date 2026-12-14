@@ -56,9 +56,25 @@
     forums = all.filter((f) => String(f.projectId ?? '') === String(projectId));
   }
 
+  // In the doors row the trigger sits inside a horizontally scrolling strip,
+  // which clips anything absolutely positioned below it. The door variant
+  // therefore floats its panel (position: fixed) under the trigger instead.
+  let trigger = $state<HTMLElement | null>(null);
+  let panelPos = $state('');
+  function placePanel() {
+    if (variant !== 'door' || !trigger) return;
+    const r = trigger.getBoundingClientRect();
+    const width = Math.min(352, window.innerWidth - 16);
+    const left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8);
+    panelPos = `position:fixed;top:${Math.round(r.bottom + 8)}px;left:${Math.round(left)}px;width:${width}px`;
+  }
+
   function toggle() {
     open = !open;
-    if (open) load();
+    if (open) {
+      placePanel();
+      load();
+    }
   }
 
   async function openRikmaForum() {
@@ -89,11 +105,17 @@
   }
 </script>
 
-<svelte:window onclick={onWindowClick} onkeydown={onKey} />
+<svelte:window
+  onclick={onWindowClick}
+  onkeydown={onKey}
+  onresize={() => open && placePanel()}
+  onscroll={() => open && placePanel()}
+/>
 
 <div class="relative inline-flex" bind:this={root}>
   <button
     type="button"
+    bind:this={trigger}
     onclick={toggle}
     class={variant === 'door' ? triggerClass : 'p-2 hover:bg-mturk rounded-full transition-colors text-gold'}
     title={$t('common.rikmaChats.button')}
@@ -110,7 +132,8 @@
 
   {#if open}
     <div
-      class="absolute top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] -translate-x-1/2 start-1/2 rtl:translate-x-1/2 rounded-2xl border border-gold/40 bg-slate-950/95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur"
+      style={variant === 'door' ? panelPos : undefined}
+      class="{variant === 'door' ? 'z-50' : 'absolute top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] -translate-x-1/2 start-1/2 rtl:translate-x-1/2'} rounded-2xl border border-gold/40 bg-slate-950/95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur"
       role="dialog"
       aria-label={$t('common.rikmaChats.title')}
     >

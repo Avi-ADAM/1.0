@@ -801,5 +801,26 @@
       "edit": "Nombre, imagen, enlaces, reloj de consenso",
       "look": "Dirección, colores y diseño de la página pública"
     }
+  },
+  "pulse": {
+    "waitingTitle": "Te espera aquí",
+    "loading": "Comprobando lo que te espera…",
+    "failed": "No pudimos comprobar lo que te espera. Recarga la página.",
+    "nothingWaiting": "Ahora nada te espera en esta rikma ✓",
+    "silenceApproves": "Sin respuesta, se aprueba solo {{when}}",
+    "waitsForSignature": "Espera una firma; el silencio no lo aprueba",
+    "deadline": "Hasta {{when}}",
+    "answer": "Responder",
+    "more": "{{count}} más ›",
+    "partial": "Algunas listas no se pudieron comprobar ahora.",
+    "mineTitle": "Lo tuyo en esta rikma",
+    "dormantSoon": "«{{title}}» quedará en pausa en {{days}} días sin actividad",
+    "overdue": "Atrasada",
+    "due": "Hasta {{when}}",
+    "noWork": "No tienes tareas abiertas en esta rikma",
+    "runningTitle": "Trabajando ahora",
+    "noneRunning": "Nadie tiene un temporizador en marcha",
+    "aboutTitle": "Sobre la rikma",
+    "dormantTomorrow": "«{{title}}» quedará en pausa mañana si no hay actividad"
   }
 }
