@@ -88,6 +88,12 @@ docker login ghcr.io -u <github-user>
 # build + push ל-GHCR + pull בשרת + restart + health check
 .\deploy-api.ps1
 
+# לפרוס את הקומיט המקומי האחרון, גם אם לא נדחף (או ענף / תגית / sha)
+.\deploy-api.ps1 -Ref HEAD
+
+# לפרוס את התיקייה כמו שהיא, כולל שינויים שלא בקומיט
+.\deploy-api.ps1 -WorkingTree
+
 # רק לבדוק שה-build עובר
 .\deploy-api.ps1 -BuildOnly
 
@@ -101,6 +107,12 @@ docker login ghcr.io -u <github-user>
 .\deploy-api.ps1 -Logs
 .\deploy-api.ps1 -Server other.host -User root -SshKey C:\keys\vps.pem
 ```
+
+**מה עולה:** כברירת מחדל רק מה שכבר ב-GitHub. הסקריפט עושה `git fetch` ובונה את
+קצה `origin/main`; קבצים שלא בקומיט וקומיטים שלא נדחפו נשארים בחוץ (והסקריפט
+מדפיס מה נשאר), כך שאפשר לפרוס באמצע עבודה. הקומיט מוזרם מ-git ישר ל-Docker בלי
+עותק שני על הדיסק, וגם קובצי התצורה שעולים לשרת (compose, vector, scheduler,
+סקריפטי ההחלפה) נלקחים ממנו. רק ה-`.env` והסקריפט עצמו נלקחים מהתיקייה המקומית.
 
 אפשר גם לקבע `DEPLOY_SERVER` / `DEPLOY_USER` כמשתני סביבה במקום הפרמטרים.
 
