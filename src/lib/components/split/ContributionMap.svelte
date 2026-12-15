@@ -280,7 +280,7 @@
       </p>
 
       <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div class="lists" tabindex="0" role="group" aria-label={$t('moach.give.title')}>
+      <div class="lists d" tabindex="0" role="group" aria-label={$t('moach.give.title')}>
         {#if missions.length}
           <h4 class="m">{$t('moach.give.mission')} · {missions.length}</h4>
           {@render rowsOf(missions, chosen.uid)}
@@ -529,6 +529,7 @@
   }
   .lists {
     max-height: 22rem;
+    padding-inline-end: 0.4rem;
     margin-top: 0.75rem;
     overflow-y: auto;
   }
