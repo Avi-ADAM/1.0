@@ -4,11 +4,14 @@
   import { getMoachStore } from '$lib/stores/moachStore.svelte.js';
   import { page } from '$app/state';
   import { sendToSer } from '$lib/send/sendToSer.js';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { lang } from '$lib/stores/lang.js';
   import pic from '$lib/celim/pic.js';
   import { memberShares } from '$lib/revenue/memberShares';
+  import ContributionMap from '$lib/components/split/ContributionMap.svelte';
+  import { useFormatMoney } from '$lib/money/context.svelte';
+  import { isBusiness } from '$lib/stores/theme.js';
   import SharesPie from '$lib/components/split/SharesPie.svelte';
   import ShareCalculator from '$lib/components/split/ShareCalculator.svelte';
   import ValueBreakdown from '$lib/components/split/ValueBreakdown.svelte';
@@ -17,6 +20,7 @@
   import SpaceProjectionShadow from '$lib/components/consent/SpaceProjectionShadow.svelte';
 
   const moachStore = getMoachStore();
+  const fmt = useFormatMoney();
 
   let projectId = $derived(page.params.projectId);
   let projectData = $derived(moachStore.state.projects[projectId]);
@@ -74,6 +78,37 @@
   let active = $state(null);
   let selected = $state(null);
 
+  // The personal theme shows the same shares as a map of who brought what; the
+  // pie stays one tap away. The business theme keeps the pie.
+  let wantPie = $state(false);
+  let showMap = $derived(!$isBusiness && !wantPie);
+  /** Whose card is open: the link that led here, else the reader. */
+  let focus = $state(
+    untrack(() => page.url.searchParams.get('member') ?? (page.data.uid ? String(page.data.uid) : null))
+  );
+  let running = $derived(projectData?.missions?.mesimabetahaliches?.data || []);
+  /** @type {HTMLElement | null} */
+  let breakdownEl = $state(null);
+  // Missions in progress, drawn hollow: read once, through the tools' cache.
+  $effect(() => {
+    const pid = projectId;
+    if (!showMap) return;
+    untrack(() => {
+      if (moachStore.isDataFresh(pid, 'missions')) return;
+      sendToSer({ pid }, 'getProjectMissions', null, null, false, fetch)
+        .then((res) => {
+          const attrs = res?.data?.project?.data?.attributes;
+          if (attrs) moachStore.updateProjectData(pid, 'missions', attrs);
+        })
+        .catch((e) => console.error('[split] missions failed', e));
+    });
+  });
+  let logoSrc = $derived.by(() => {
+    const url = page.data.projectBase?.profilePic?.data?.attributes?.url || '';
+    if (!url || /^(https?:|data:)/.test(url)) return url;
+    return `${(import.meta.env.VITE_URL || '').replace(/\/$/, '')}/${url.replace(/^\//, '')}`;
+  });
+
   onMount(async () => {
     if (!moachStore.isDataFresh(projectId, 'financials')) {
       loading = true;
@@ -117,18 +152,63 @@
     {/key}
 
     {#if hasValue}
+      {#snippet viewSwitch()}
+        <div class="view-switch" role="group" aria-label={$t('moach.give.view')}>
+          <button type="button" class:on={!wantPie} aria-pressed={!wantPie} onclick={() => (wantPie = false)}
+            >{$t('moach.give.map')}</button
+          >
+          <button type="button" class:on={wantPie} aria-pressed={wantPie} onclick={() => (wantPie = true)}
+            >{$t('moach.give.pie')}</button
+          >
+        </div>
+      {/snippet}
+      {#if showMap}
+      <section class="give-map rounded-2xl p-3 shadow-sm sm:p-6">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-start">
+          <div>
+            <h2 class="text-xl font-bold text-gold">{$t('moach.give.title')}</h2>
+            <p class="text-sm text-slate-300">{$t('moach.split.totalValue')}: <b>{fmt(shares.net)}</b></p>
+          </div>
+          {@render viewSwitch()}
+        </div>
+        <ContributionMap
+          {projectId}
+          projectName={page.data.projectBase?.projectName ?? ''}
+          {logoSrc}
+          {members}
+          net={shares.net}
+          others={shares.others}
+          {fmiData}
+          {rikmashes}
+          {stipendPayments}
+          {running}
+          bind:focus
+          onDetails={(uid) => {
+            selected = uid;
+            breakdownEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }}
+        />
+      </section>
+      {:else}
       <section class="rounded-2xl border border-surfaceLine bg-surface text-surfaceInk text-start p-5 sm:p-6 shadow-sm">
-        <h2 class="text-xl font-bold text-surfaceInk">{$t('moach.split.shares')}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-surfaceInk">{$t('moach.split.shares')}</h2>
+          {#if !$isBusiness}{@render viewSwitch()}{/if}
+        </div>
         <p class="text-sm text-surfaceMuted mb-5">{$t('moach.split.sharesSub')}</p>
         <SharesPie {members} net={shares.net} others={shares.others} bind:active bind:selected />
       </section>
+      {/if}
 
       <section class="rounded-2xl border border-surfaceLine bg-surface text-surfaceInk text-start p-5 sm:p-6 shadow-sm">
         <h2 class="text-xl font-bold text-surfaceInk mb-4">{$t('moach.split.calc')}</h2>
         <ShareCalculator {members} salesHref="/moach/{projectId}/sales" />
       </section>
 
-      <section class="rounded-2xl border border-surfaceLine bg-surface text-surfaceInk text-start p-5 sm:p-6 shadow-sm">
+      <section
+        bind:this={breakdownEl}
+        class="scroll-mt-28 rounded-2xl border border-surfaceLine bg-surface text-surfaceInk text-start p-5 sm:p-6 shadow-sm"
+      >
         <ValueBreakdown {members} {fmiData} {rikmashes} {stipendPayments} bind:selected />
       </section>
     {:else}
@@ -150,6 +230,29 @@
 </div>
 
 <style>
+  /* Dark in both modes, like the rikma's home it continues. */
+  .give-map {
+    border: 1px solid rgb(200 150 12 / 0.25);
+    background: radial-gradient(circle at 50% 45%, rgb(255 0 146 / 0.13), rgb(200 150 12 / 0.05) 30%, transparent 62%), #0a0809;
+  }
+  .view-switch {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    background: #201d19;
+    font-size: 0.85rem;
+  }
+  .view-switch button {
+    min-height: 2rem;
+    padding: 0.2rem 0.9rem;
+    border-radius: 999px;
+    color: #cfc6b6;
+  }
+  .view-switch .on {
+    background: #eee8aa;
+    color: #171512;
+    font-weight: 700;
+  }
   .empty-pie {
     width: 88px;
     height: 88px;

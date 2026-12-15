@@ -268,6 +268,9 @@
         {:else}
           <p class="muted">{$t('moach.orbit.givesNothingYet')}</p>
         {/if}
+        {#if g?.missions || g?.resources}
+          <a href="/moach/{projectId}/split?member={id}">{$t('moach.give.seeAll')}</a>
+        {/if}
         <a href="/user/{id}">{$t('moach.orbit.profile')}</a>
       </div>
     {/if}
