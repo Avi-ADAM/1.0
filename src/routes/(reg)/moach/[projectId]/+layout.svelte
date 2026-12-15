@@ -578,8 +578,8 @@
       </div>
     </header>
     {:else if orbitHome}
-    <!-- Personal home: the rikma is the badge with its members around it, and on
-         a wide screen the doors are circles around them. -->
+    <!-- Personal home: the rikma is the badge with its members around it, and
+         the doors are circles around or under them. -->
     <header class="relative z-10 px-4 pt-3">
       <div class="mx-auto flex max-w-7xl flex-col gap-3">
         <div class="relative z-20 flex items-start justify-between gap-2">
@@ -758,9 +758,9 @@
 
     <!-- The doors live outside both headers so that on a phone they stay at the
          top of the screen while the header scrolls away; the bottom of the
-         screen belongs to the site's own bar. On the orbit home of a wide
-         screen the circles are the doors, so the row steps aside. -->
-    <div class="moach-doors {orbitHome ? 'lg:hidden' : ''} {docked ? 'lg:min-w-0 lg:flex-1' : ''} sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
+         screen belongs to the site's own bar. On the orbit home the circles
+         are the doors, so the row steps aside. -->
+    <div class="moach-doors {orbitHome ? 'hidden' : ''} {docked ? 'lg:min-w-0 lg:flex-1' : ''} sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
       <div class="mx-auto max-w-7xl px-2 sm:px-4">
         <MoachDoors
           {projectId}

@@ -1,8 +1,9 @@
 <!--
   The rikma's home in the personal theme (moach redesign step 4): the badge in
-  the middle and the members on a ring around it. On a wide screen the doors are
-  circles around them, each with what matters behind it; on a narrower one only
-  the badge and the ring show, and the doors stay in their row below.
+  the middle and the members on a ring around it. The doors are circles, each
+  with what matters behind it: around the ring on a wide screen, in a scrolling
+  honeycomb under it on a narrower one. On a phone a tap anywhere on a circle
+  opens its door.
 
   Under each face: ● missions and ◆ resources that member gives. A tap opens
   a small card with the same in words.
@@ -62,13 +63,15 @@
   } = $props();
 
   const NO_FACE = 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
-  /** Tailwind's `lg`: from here the doors are circles. */
+  /** Tailwind's `lg`: from here the circles stand around the ring, with more in each. */
   const WIDE = 1024;
 
   const money = useFormatMoney();
   const store: any = getMoachStore();
   let innerWidth = $state(0);
   let side = $state(370);
+  let wide = $derived(innerWidth >= WIDE);
+  let openingsShown = $derived(wide ? 2 : 1);
 
   // ── the rikma's work and value, through the same cache the tools use ──────
   $effect(() => {
@@ -113,14 +116,12 @@
   /** Whoever has a timer running, for the "doing" circle. */
   let workingNow = $derived(members.filter((m) => activeUserIds.has(String(m.id))));
 
-  // ── conversations: read only where their circle is on screen ──────────────
+  // ── conversations ────────────────────────────────────────────────────────
   let forums = $state<Forum[] | null>(null);
   let forumsFailed = $state(false);
   let opening = $state(false);
-  let wide = $derived(innerWidth >= WIDE);
   $effect(() => {
     const pid = String(projectId);
-    if (!wide) return;
     forums = null;
     forumsFailed = false;
     executeAction('getUserForums', { projectId: pid }, { skipUpdateStrategy: true })
@@ -277,48 +278,18 @@
   </div>
 
   <!-- The doors, as circles. `dark`: this page is dark in both modes. -->
-  <div class="dark hidden lg:block" data-moach-tour="nav">
-    <div class="slot doing" data-moach-tour="door-doing">
-      <MeOrb title={$t('moach.nav.door.doing')} accent="#12b886" href="/moach/{projectId}/progress">
-        {#if running != null}
-          <p class="orb-stat">{running}</p>
-          <p class="orb-stat-label">{$t('moach.orbit.inProgress')}</p>
-        {/if}
-        {#if workingNow.length}
-          <span class="orb-chip clip" dir="auto"
-            >⏱ {$nameOf(workingNow[0].attributes)}{workingNow.length > 1 ? ` +${workingNow.length - 1}` : ''}</span
-          >
-        {/if}
-        {#snippet actions()}{@render toolLink('acts')}{@render toolLink('timers')}{/snippet}
-      </MeOrb>
-    </div>
-
-    <div class="slot chats" data-moach-tour="door-chats">
-      <MeOrb title={$t('moach.nav.door.chats')} accent="#4aa8ff" featured href="/forum?project={projectId}">
-        {#if forumsFailed}
-          <p class="orb-empty">{$t('common.rikmaChats.failed')}</p>
-        {:else if !forums}
-          <p class="orb-empty">{$t('common.loading')}</p>
-        {:else if !recent.length}
-          <p class="orb-empty">{$t('common.rikmaChats.empty')}</p>
-        {:else}
-          <ul class="threads">
-            {#each recent as f (f.id)}
-              <li>
-                <a href="/forum/{f.id}">
-                  <b dir="auto">{f.channel === 'rikma' ? $t('moach.orbit.general') : f.title}</b>
-                  <span dir="auto">{$nameOf(f.lastMessage)}: {messagePreview(f.lastMessage?.message)}</span>
-                </a>
-              </li>
-            {/each}
-          </ul>
-        {/if}
-        {#snippet actions()}
-          <button type="button" class="orb-link" disabled={opening} onclick={openGeneral}
-            >{$t('moach.orbit.general')}</button
-          >
-        {/snippet}
-      </MeOrb>
+  <div class="hive dark" data-moach-tour="nav">
+    <div class="below">
+      <a class="create" href="/moach/{projectId}/create" data-moach-tour="create">+ {$t('moach.layout.create')}</a>
+      <a class="pill extra" href="/moach/{projectId}/docs">{$t('moach.layout.docs')}</a>
+      <a class="pill extra" href="/moach/{projectId}/context">{$t('moach.layout.context')}</a>
+      <button
+        type="button"
+        class="pill"
+        onclick={onOpenTools}
+        title="{$t('moach.nav.allTools')} (Ctrl K)"
+        data-moach-tour="allTools">{$t('moach.nav.allTools')}</button
+      >
     </div>
 
     <div class="slot agree" data-moach-tour="door-agree">
@@ -351,29 +322,46 @@
       {/await}
     </div>
 
-    <div class="slot people" data-moach-tour="door-people">
-      <MeOrb title={$t('moach.nav.door.people')} accent="#c8155f" href="/moach/{projectId}/open">
-        {#if missions}
-          {#if candidates}
-            <a class="orb-chip hot link" href="/moach/{projectId}/open"
-              >{candidates === 1
-                ? $t('moach.orbit.candidateOne')
-                : $t('moach.orbit.candidates', { count: candidates })}</a
-            >
-          {/if}
-          {#if openings.length}
-            <p class="orb-stat-label">{$t('moach.orbit.lookingFor')}</p>
-            {#each openings.slice(0, 2) as o (o.key)}
-              <span class="orb-chip clip" dir="auto">{o.name}</span>
+    <div class="slot chats" data-moach-tour="door-chats">
+      <MeOrb title={$t('moach.nav.door.chats')} accent="#4aa8ff" featured href="/forum?project={projectId}">
+        {#if forumsFailed}
+          <p class="orb-empty">{$t('common.rikmaChats.failed')}</p>
+        {:else if !forums}
+          <p class="orb-empty">{$t('common.loading')}</p>
+        {:else if !recent.length}
+          <p class="orb-empty">{$t('common.rikmaChats.empty')}</p>
+        {:else}
+          <ul class="threads">
+            {#each recent as f (f.id)}
+              <li>
+                <a href="/forum/{f.id}">
+                  <b dir="auto">{f.channel === 'rikma' ? $t('moach.orbit.general') : f.title}</b>
+                  <span dir="auto">{$nameOf(f.lastMessage)}: {messagePreview(f.lastMessage?.message)}</span>
+                </a>
+              </li>
             {/each}
-            {#if openings.length > 2}
-              <span class="orb-chip muted" dir="ltr">+{openings.length - 2}</span>
-            {/if}
-          {:else if !candidates}
-            <p class="orb-empty">{$t('moach.orbit.lookingForNone')}</p>
-          {/if}
+          </ul>
         {/if}
-        {#snippet actions()}{@render toolLink('resources')}{@render toolLink('events')}{/snippet}
+        {#snippet actions()}
+          <button type="button" class="orb-link" disabled={opening} onclick={openGeneral}
+            >{$t('moach.orbit.general')}</button
+          >
+        {/snippet}
+      </MeOrb>
+    </div>
+
+    <div class="slot doing" data-moach-tour="door-doing">
+      <MeOrb title={$t('moach.nav.door.doing')} accent="#12b886" href="/moach/{projectId}/progress">
+        {#if running != null}
+          <p class="orb-stat">{running}</p>
+          <p class="orb-stat-label">{$t('moach.orbit.inProgress')}</p>
+        {/if}
+        {#if workingNow.length}
+          <span class="orb-chip clip" dir="auto"
+            >⏱ {$nameOf(workingNow[0].attributes)}{workingNow.length > 1 ? ` +${workingNow.length - 1}` : ''}</span
+          >
+        {/if}
+        {#snippet actions()}{@render toolLink('acts')}{@render toolLink('timers')}{/snippet}
       </MeOrb>
     </div>
 
@@ -390,17 +378,30 @@
       </MeOrb>
     </div>
 
-    <div class="below">
-      <a class="create" href="/moach/{projectId}/create" data-moach-tour="create">+ {$t('moach.layout.create')}</a>
-      <a class="pill" href="/moach/{projectId}/docs">{$t('moach.layout.docs')}</a>
-      <a class="pill" href="/moach/{projectId}/context">{$t('moach.layout.context')}</a>
-      <button
-        type="button"
-        class="pill"
-        onclick={onOpenTools}
-        title="{$t('moach.nav.allTools')} (Ctrl K)"
-        data-moach-tour="allTools">{$t('moach.nav.allTools')}</button
-      >
+    <div class="slot people" data-moach-tour="door-people">
+      <MeOrb title={$t('moach.nav.door.people')} accent="#c8155f" href="/moach/{projectId}/open">
+        {#if missions}
+          {#if candidates}
+            <a class="orb-chip hot link" href="/moach/{projectId}/open"
+              >{candidates === 1
+                ? $t('moach.orbit.candidateOne')
+                : $t('moach.orbit.candidates', { count: candidates })}</a
+            >
+          {/if}
+          {#if openings.length}
+            <p class="orb-stat-label">{$t('moach.orbit.lookingFor')}</p>
+            {#each openings.slice(0, openingsShown) as o (o.key)}
+              <span class="orb-chip clip" dir="auto">{o.name}</span>
+            {/each}
+            {#if openings.length > openingsShown}
+              <span class="orb-chip muted" dir="ltr">+{openings.length - openingsShown}</span>
+            {/if}
+          {:else if !candidates}
+            <p class="orb-empty">{$t('moach.orbit.lookingForNone')}</p>
+          {/if}
+        {/if}
+        {#snippet actions()}{@render toolLink('resources')}{@render toolLink('events')}{/snippet}
+      </MeOrb>
     </div>
   </div>
 </div>
@@ -587,36 +588,43 @@
       inset-inline-start: 36.3%;
       margin: 0;
     }
+    .slot {
+      position: absolute;
+      z-index: 1;
+    }
+    .doing {
+      width: 16.3%;
+      top: 54.8%;
+      inset-inline-end: 1.6%;
+    }
+    .chats {
+      width: 22.7%;
+      top: 0.9%;
+      inset-inline-start: 0.4%;
+    }
+    .people {
+      width: 18.4%;
+      top: 49.4%;
+      inset-inline-start: 15%;
+    }
+    .agree {
+      width: 21.1%;
+      top: 0.9%;
+      inset-inline-end: 0.4%;
+    }
+    .value {
+      width: 16.4%;
+      top: 36.1%;
+      inset-inline-end: 17.6%;
+    }
+    .below {
+      position: absolute;
+      z-index: 1;
+      top: 72%;
+      inset-inline: 34%;
+    }
   }
-  .slot {
-    position: absolute;
-    z-index: 1;
-  }
-  .doing {
-    width: 16.3%;
-    top: 54.8%;
-    inset-inline-end: 1.6%;
-  }
-  .chats {
-    width: 22.7%;
-    top: 0.9%;
-    inset-inline-start: 0.4%;
-  }
-  .people {
-    width: 18.4%;
-    top: 49.4%;
-    inset-inline-start: 15%;
-  }
-  .agree {
-    width: 21.1%;
-    top: 0.9%;
-    inset-inline-end: 0.4%;
-  }
-  .value {
-    width: 16.4%;
-    top: 36.1%;
-    inset-inline-end: 17.6%;
-  }
+
   .first {
     margin: 0;
     font-size: 0.95em;
@@ -670,10 +678,6 @@
     font-family: inherit;
   }
   .below {
-    position: absolute;
-    z-index: 1;
-    top: 72%;
-    inset-inline: 34%;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -704,6 +708,74 @@
   }
   .pill:hover {
     background: rgb(238 232 170 / 0.15);
+  }
+  /* Narrower: a honeycomb under the ring. Two circles, one between them, two. */
+  @media (max-width: 1023.98px) {
+    .hive {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 10px;
+      width: 100%;
+      margin: 14px auto 8px;
+    }
+    .below {
+      grid-column: 1 / -1;
+      margin-bottom: 16px;
+    }
+    .slot {
+      grid-column: span 2;
+    }
+    .doing {
+      grid-column: 2 / span 2;
+    }
+    /* The rows sink into each other, as far as the circles do not touch. */
+    .doing,
+    .value,
+    .people {
+      margin-top: -8%;
+    }
+    .threads li:nth-child(n + 3) {
+      display: none;
+    }
+  }
+  /* A tablet has room for three and two. */
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .hive {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      max-width: 760px;
+    }
+    .doing {
+      grid-column: auto / span 2;
+      margin-top: 0;
+    }
+    .value {
+      grid-column: 2 / span 2;
+    }
+  }
+  /* On a phone the circle is small: one thing in each, and all of it is the link. */
+  @media (max-width: 639.98px) {
+    .extra,
+    .slot :global(.orb-actions),
+    .people .muted,
+    .threads li:nth-child(n + 2) {
+      display: none;
+    }
+    .slot :global(.orb-title) {
+      font-size: 15px;
+    }
+    .slot :global(a.orb-title::after) {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    .slot :global(.orb-body a) {
+      position: relative;
+      z-index: 1;
+    }
+    .slot .first {
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .face {
