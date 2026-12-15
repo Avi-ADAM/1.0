@@ -1,7 +1,8 @@
 # PLAN — Rikma timeline chat: the rikma's actions as cards inside its conversations
 
-> Status: **tbd** (plan only, 2026-12-14). Not part of the first moach design
-> stage. It comes after that stage, as an important follow-up.
+> Status: **in progress** — T0–T2 built 2026-12-15, see
+> [§0.1](#01-what-is-built-2026-12-15). The new qids ran read-only against
+> the live Strapi (2026-12-15, no errors); the two-member QA of T2 is open. T3–T6 not started.
 > Revised 2026-12-14 after `origin/main` was merged (merge 58f05371, chat work
 > in 2d43ff92 "Fix list 13.12"). The rikma's general conversation and a
 > per-rikma conversation list are now **live in the UI** (`RikmaChatsButton`
@@ -13,10 +14,10 @@
 > proposes 10 hours instead of 8", with approve · another version) placed
 > between the messages.
 > Related: [PLAN_OBJECT_ARCHIVAL](../done/PLAN_OBJECT_ARCHIVAL.md),
-> [PLAN_NEGOTIATION_EVERYWHERE](./PLAN_NEGOTIATION_EVERYWHERE.md),
-> [PLAN_REALTIME_MIGRATION](../inprogress/PLAN_REALTIME_MIGRATION.md),
-> [PLAN_MCP_TOOLS_V2](../inprogress/PLAN_MCP_TOOLS_V2.md) §M4b,
-> [PLAN_rikma_as_state_machine](../inprogress/PLAN_rikma_as_state_machine.md),
+> [PLAN_NEGOTIATION_EVERYWHERE](../tbd/PLAN_NEGOTIATION_EVERYWHERE.md),
+> [PLAN_REALTIME_MIGRATION](./PLAN_REALTIME_MIGRATION.md),
+> [PLAN_MCP_TOOLS_V2](./PLAN_MCP_TOOLS_V2.md) §M4b,
+> [PLAN_rikma_as_state_machine](./PLAN_rikma_as_state_machine.md),
 > `src/lib/components/process/PROCESS_DATA_MODEL.md`.
 
 ---
@@ -121,6 +122,37 @@ adds cards to the thread page and a few rows and signals to the list. It is
 not a second chat UI.
 
 ---
+
+## 0.1 What is built (2026-12-15)
+
+| Part | Where |
+|---|---|
+| Core (pure) | `src/lib/timeline/` — `buildMission`, `stream` (order, window, folding, joining pages), `diffRound`, `subject`, `patterns` |
+| Read | `src/lib/server/timeline/readMission.ts`, action `getSubjectTimeline`, qids `timelineMissionBy{Progress,Open,Proposal}` + `timelineForumMessages` (service-only) |
+| Screen | `src/lib/components/timeline/`, mounted by `/forum/[forumId]`; namespace `timeline` in 7 locales |
+
+Two Strapi reads for the first page, one for every earlier page. A mission's
+conversation falls back to the plain one if its story cannot be read.
+
+Decided or changed while building:
+
+- **Members only.** A candidate in their own conversation keeps the plain
+  thread: the story holds the rikma's other candidates and votes.
+- **Every merged conversation is checked** with `userCanAccessForum`, on the
+  first page and again on each earlier one.
+- **A reply goes to the opened conversation** unless the reader presses "reply
+  there" on a message from another one; the composer names the target, and says
+  when a candidate reads it too.
+- **No "N of M signed".** A partner rikma's signers may join the quorum, so the
+  card lists who signed and does not promise how many are needed.
+- **No separate clock card.** The deadline is on the open card; "approved when
+  the clock ended" is said only when the stored dates show it.
+- **Task, hours and change threads stay plain pages**; their messages do appear
+  in the mission's stream.
+- **UGC (§8):** no new `SurfaceKey`; members' text renders as written.
+- Deferred to T4: `buildResourceTimeline`, "attached to process" chips.
+- **Not covered:** the floating `ChatDock` on wide screens has its own chat view
+  and shows no cards; "open in full page" from it does.
 
 ## 1. What already exists (investigation, 2026-12-14)
 

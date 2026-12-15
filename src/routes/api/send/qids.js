@@ -12,6 +12,91 @@ import { discoveryQids } from './qidsDiscovery.js';
 import { splitScheduleQids } from './qidsSplitSchedule.js';
 import { decisionRoundQids } from './qidsDecisionRounds.js';
 
+// The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
+const TIMELINE_PERSON =
+  'id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } }';
+const TIMELINE_VOTS = 'id what why order zman users_permissions_user { data { id } }';
+const TIMELINE_CLOCK = 'timegrama { data { id attributes { date done } } }';
+const TIMELINE_FORUM_IDS = 'forums(pagination: { limit: 100 }) { data { id } }';
+const TIMELINE_ACTS = `acts(pagination: { limit: 500 }) { data { id attributes {
+      shem naasa myIshur valiIshur createdAt
+      my { data { ${TIMELINE_PERSON} } }
+      ${TIMELINE_FORUM_IDS}
+    } } }`;
+const TIMELINE_ROUNDS = `negopendmissions(pagination: { limit: 200 }) { data { id attributes {
+      ordern createdAt name noofhours perhour howMany date dates descrip hearotMeyuchadot
+      users_permissions_user { data { id } }
+    } } }`;
+const TIMELINE_CHANGES = `archive_decisions(pagination: { limit: 200 }) { data { id attributes {
+      kind archived createdAt archWhy archEndsMembership
+      archMember { data { ${TIMELINE_PERSON} } }
+      negoarch { ordern mode name descrip hm price howMany sqadualed sqadualedf why zman proposedBy { data { id } } }
+      vots { ${TIMELINE_VOTS} }
+      ${TIMELINE_CLOCK}
+      ${TIMELINE_FORUM_IDS}
+    } } }`;
+const TIMELINE_FRAGMENTS = `
+  fragment TimelineProject on ProjectEntity {
+    id attributes { currencyCode user_1s(pagination: { limit: 500 }) { data { ${TIMELINE_PERSON} } } }
+  }
+  fragment TimelinePendm on PendmEntity {
+    id attributes {
+      name descrip hearotMeyuchadot noofhours perhour howMeny sqadualed dates archived createdAt
+      project { data { id } }
+      open_mission { data { id } }
+      rishon { data { ${TIMELINE_PERSON} } }
+      users { ${TIMELINE_VOTS} }
+      ${TIMELINE_ROUNDS}
+      ${TIMELINE_CLOCK}
+      ${TIMELINE_FORUM_IDS}
+      ${TIMELINE_ACTS}
+    }
+  }
+  fragment TimelineOpenMission on OpenMissionEntity {
+    id attributes {
+      name descrip hearotMeyuchadot noofhours perhour howMeny sqadualed dates archived lifecycle createdAt
+      project { data { id } }
+      asks(pagination: { limit: 200 }) { data { id attributes {
+        archived lapsedAt createdAt
+        users_permissions_user { data { ${TIMELINE_PERSON} } }
+        vots { ${TIMELINE_VOTS} }
+        chat { ${TIMELINE_VOTS} }
+        ${TIMELINE_ROUNDS}
+        ${TIMELINE_CLOCK}
+        ${TIMELINE_FORUM_IDS}
+      } } }
+      ${TIMELINE_ACTS}
+      ${TIMELINE_CHANGES}
+    }
+  }
+  fragment TimelineMission on MesimabetahalichEntity {
+    id attributes {
+      name descrip hearotMeyuchadot hoursassinged perhour dates createdAt
+      project { data { id } }
+      users_permissions_user { data { ${TIMELINE_PERSON} } }
+      ${TIMELINE_FORUM_IDS}
+      ${TIMELINE_ACTS}
+      ${TIMELINE_CHANGES}
+      timers(sort: ["start:desc"], pagination: { limit: 300 }) { data { id attributes {
+        saveText
+        timers { id start stop }
+        users_permissions_user { data { id } }
+      } } }
+      finiapruvals(sort: ["createdAt:desc"], pagination: { limit: 300 }) { data { id attributes {
+        noofhours perhour month why archived createdAt
+        users_permissions_user { data { id } }
+        finnished_mission { data { id attributes { createdAt } } }
+        vots { ${TIMELINE_VOTS} }
+        ${TIMELINE_CLOCK}
+        forum { data { id } }
+      } } }
+      finnished_missions(pagination: { limit: 300 }) { data { id attributes {
+        noofhours perhour total createdAt
+        users_permissions_user { data { id } }
+      } } }
+    }
+  }`;
+
 /**
  * "Not archived by a rikma decision" (PLAN_OBJECT_ARCHIVAL).
  *
@@ -12117,10 +12202,13 @@ export const moachQids = {
           }
         }
       }
+      # What the conversation is about (forumSubjectOf): its mission's timeline.
+      pendms(pagination: { limit: 1 }) { data { id } }
       asks {
         data {
           id
           attributes {
+            open_mission { data { id } }
             users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
             project { data { ...ForumProjectSummaryCore } }
           }
@@ -18931,6 +19019,73 @@ ${PROMO_DECISION_FIELDS}
       filters: { and: [ { projectcreates: { user_1s: { id: { eq: $uid } } } }, { archived: { ne: true } }, ${NOT_ARCHIVED}, { or: [{ name: { containsi: $q } }, { desc: { containsi: $q } }] } ] }
       pagination: { limit: $limit }
     ) { data { id attributes { name desc price projectcreates { data { id attributes { projectName } } } } } }
+  }`,
+
+  // A mission's timeline (PLAN_RIKMA_TIMELINE_CHAT §3.2) from whichever stage its
+  // conversation hangs on. Bounded by one mission's chain, never by the rikma,
+  // and with no message bodies — those are paged by `timelineForumMessages`.
+  // Service-only: getSubjectTimeline reads them after its own membership rule.
+  'timelineMissionByProgress': `query TimelineMissionByProgress($id: ID!, $pid: ID!) {
+    project(id: $pid) { data { ...TimelineProject } }
+    mesimabetahalich(id: $id) { data { ...TimelineMission
+      attributes { open_missions { data { ...TimelineOpenMission attributes { pendm { data { ...TimelinePendm } } } } } }
+    } }
+  }${TIMELINE_FRAGMENTS}`,
+  'timelineMissionByOpen': `query TimelineMissionByOpen($id: ID!, $pid: ID!) {
+    project(id: $pid) { data { ...TimelineProject } }
+    openMission(id: $id) { data { ...TimelineOpenMission
+      attributes { pendm { data { ...TimelinePendm } } mesimabetahaliches { data { ...TimelineMission } } }
+    } }
+  }${TIMELINE_FRAGMENTS}`,
+  'timelineMissionByProposal': `query TimelineMissionByProposal($id: ID!, $pid: ID!) {
+    project(id: $pid) { data { ...TimelineProject } }
+    pendm(id: $id) { data { ...TimelinePendm
+      attributes { open_mission { data { ...TimelineOpenMission
+        attributes { mesimabetahaliches { data { ...TimelineMission } } }
+      } } }
+    } }
+  }${TIMELINE_FRAGMENTS}`,
+
+  // One page of messages across a subject's conversations, newest first, next to
+  // what says who may read each of them. The action drops a page that holds a
+  // conversation closed to the reader, so both have to come from one read.
+  // Ids only: `participantIdsForForum` needs nothing else.
+  'timelineForumMessages': `query TimelineForumMessages($pid: ID!, $fids: [ID]!, $filters: MessageFiltersInput!, $limit: Int!) {
+    project(id: $pid) { data { id attributes { user_1s(pagination: { limit: 500 }) { data { id } } } } }
+    forums(filters: { id: { in: $fids } }, pagination: { limit: 500 }) {
+      data {
+        id
+        attributes {
+          subject
+          project { data { id } }
+          ratson { data { id attributes { users_permissions_users { data { id } } } } }
+          ratson_proposal { data { id attributes {
+            ratson { data { id attributes { users_permissions_users { data { id } } } } }
+            proposer_users { data { id } }
+          } } }
+          haluka { data { id attributes { usersend { data { id } } userrecive { data { id } } project { data { id } } } } }
+          pgisha { data { id attributes { pgishausers { data { id attributes { users_permissions_user { data { id } } } } } } } }
+          asks { data { id attributes { users_permissions_user { data { id } } project { data { id } } } } }
+          sheiruts { data { id attributes { users_permissions_users { data { id } } project { data { id } } } } }
+          sheirutpend { data { id attributes { users_permissions_user { data { id } } project { data { id } } } } }
+          mesimabetahaliches { data { id attributes { project { data { id } } } } }
+          decisions(pagination: { limit: 5 }) { data { id attributes {
+            kind
+            sale { data { id attributes { reporter { data { id } } users_permissions_user { data { id } } } } }
+          } } }
+        }
+      }
+    }
+    messages(filters: $filters, sort: ["when:desc", "id:desc"], pagination: { limit: $limit }) {
+      data {
+        id
+        attributes {
+          content when guestName
+          forum { data { id } }
+          users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
+        }
+      }
+    }
   }`,
 
   // PLAN_MCP_TOOLS_V2 M4b — the rikma general forum, looked up by its stable

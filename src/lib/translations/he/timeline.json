@@ -1,0 +1,82 @@
+{
+  "someone": "מישהו מהרקמה",
+  "waiting": "מחכה לתשובתך",
+  "more": "עוד {{count}}",
+  "less": "הצגת פחות",
+  "openVote": "להצבעה",
+  "clock": "שעון הרקמה: עד {{date}}",
+  "signed": "חתמו: {{names}}",
+  "objected": "התנגדו: {{names}}",
+  "voteClosed": "ההצבעה נסגרה",
+  "endsMembership": "עם ההסרה מסתיימת גם החברות של {{name}} ברקמה",
+  "hours": "שעות: {{amount}}",
+  "total": "סך הכול:",
+  "sessions": "פעמים: {{count}}",
+  "doers": "מבצעים: {{names}}",
+  "onlyMessages": "רק הודעות",
+  "earlier": "הצגת מה שקדם",
+  "earlierError": "לא הצלחנו לטעון את מה שקדם",
+  "fold": "עדכונים: {{count}}",
+  "reply": "מענה לשם",
+  "goesTo": "ההודעה תישלח אל: {{place}}",
+  "backHere": "חזרה לשיחה הזו",
+  "candidateReads": "השיחה הזו פתוחה גם ל-{{name}}",
+  "send": "שליחת ההודעה",
+  "card": {
+    "proposal": "הצעה למשימה",
+    "round": "גרסה נוספת",
+    "signatures": "תשובות להצעה",
+    "candidacy": "מועמדות",
+    "published": "המשימה נפתחה למועמדות",
+    "started": "העבודה התחילה",
+    "act": "מטלה",
+    "timerSession": "זמן עבודה",
+    "hours": "שעות לאישור",
+    "finished": "שעות שאושרו ונרשמו",
+    "remove": "הצעה להסיר את המשימה",
+    "edit": "הצעה לשנות את המשימה"
+  },
+  "field": {
+    "mode": "ההצעה:",
+    "name": "שם:",
+    "noofhours": "שעות:",
+    "perhour": "לשעה:",
+    "howMany": "כמות:",
+    "sqadualed": "התחלה:",
+    "dates": "סיום:",
+    "descrip": "תיאור:",
+    "hearotMeyuchadot": "הערות מיוחדות:"
+  },
+  "mode": {
+    "archive": "להסיר",
+    "keep": "להשאיר"
+  },
+  "candidacy": {
+    "open": "ממתינה להסכמת הרקמה",
+    "accepted": "התקבלה",
+    "lapsed": "פקעה",
+    "closed": "נסגרה"
+  },
+  "claim": {
+    "open": "ממתינות להסכמת הרקמה",
+    "approved": "אושרו",
+    "closed": "נסגרו"
+  },
+  "approved": {
+    "votes": "אושרה בהסכמת כולם",
+    "clock": "אושרה בתום שעון הרקמה"
+  },
+  "act": {
+    "open": "עוד לא הושלמה",
+    "done": "סומנה כהושלמה",
+    "confirmed": "הושלמה ואושרה"
+  },
+  "place": {
+    "proposal": "השיחה על ההצעה",
+    "candidacy": "המועמדות של {{name}}",
+    "mission": "השיחה של המשימה",
+    "act": "המטלה: {{name}}",
+    "hours": "השיחה על אישור השעות",
+    "change": "השיחה על השינוי"
+  }
+}

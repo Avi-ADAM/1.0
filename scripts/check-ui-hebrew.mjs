@@ -55,6 +55,8 @@ const ROOTS = [
     'src/lib/components/deals',
     'src/lib/components/sales',
     'src/lib/components/timers',
+    // A mission's story in its conversation (PLAN_RIKMA_TIMELINE_CHAT): born localised.
+    'src/lib/components/timeline',
     'src/lib/negotiation',
     // Stages 4–5: the order/delivery notes are rendered here (§4.2), and the
     // public about page is now translated word for word (§5.1).

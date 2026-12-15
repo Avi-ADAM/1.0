@@ -4,14 +4,19 @@
   import { ArrowLeft, Copy } from '@lucide/svelte';
   import { toast } from 'svelte-sonner';
   import Diun from '$lib/components/lev/diun.svelte';
+  import TimelineThread from '$lib/components/timeline/TimelineThread.svelte';
   import { forumStore } from '$lib/stores/forumStore';
+  import type { TimelineSubject } from '$lib/timeline/subject';
+  import type { SubjectTimeline } from '$lib/timeline/types';
 
   type ForumThread = {
     id: string;
     title: string;
     subtitle: string;
+    projectId: string | null;
     projectName: string;
     projectPic: string | null;
+    timeline: TimelineSubject | null;
     messages: any[];
     md: Record<string, any>;
     channel?: 'rikma' | null;
@@ -22,6 +27,8 @@
   }: {
     data: {
       forum: ForumThread;
+      /** The subject's story, when this reader may see one here; else the plain conversation. */
+      timeline: SubjectTimeline | null;
       uid: string;
       un: string;
     };
@@ -43,6 +50,7 @@
 
 
   $effect(() => {
+    if (data.timeline) return;
     const { id, title, messages: serverMessages, md } = data.forum;
     forumStore.update((current) => {
       const existing = current[id]?.messages ?? [];
@@ -138,20 +146,32 @@
   </header>
 
   <div class="min-h-0 flex-1 p-2 sm:p-4">
-    <Diun
-      dont={true}
-      ani="new-forum"
-      rikmaName={data.forum.projectName || ''}
-      smalldes={data.forum.subtitle || ''}
-      nameChatPartner={forumTitle}
-      mypos={true}
-      bind:clicked
-      pendId={data.forum.id}
-      rect={true}
-      profilePicChatPartner={data.forum.projectPic || '/favicon.ico'}
-      nameMe={data.un || 'Me'}
-      {messages}
-      onRect={sendMessage}
-    />
+    {#if data.timeline && data.forum.timeline && data.forum.projectId}
+      {#key data.forum.id}
+        <TimelineThread
+          forumId={String(data.forum.id)}
+          projectId={String(data.forum.projectId)}
+          subjectId={data.forum.timeline.id}
+          uid={data.uid}
+          timeline={data.timeline}
+        />
+      {/key}
+    {:else}
+      <Diun
+        dont={true}
+        ani="new-forum"
+        rikmaName={data.forum.projectName || ''}
+        smalldes={data.forum.subtitle || ''}
+        nameChatPartner={forumTitle}
+        mypos={true}
+        bind:clicked
+        pendId={data.forum.id}
+        rect={true}
+        profilePicChatPartner={data.forum.projectPic || '/favicon.ico'}
+        nameMe={data.un || 'Me'}
+        {messages}
+        onRect={sendMessage}
+      />
+    {/if}
   </div>
 </div>

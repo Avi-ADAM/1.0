@@ -48,6 +48,7 @@ const READ_ONLY = new Set([
   'getStipendOverview',
   'getTransfer',
   'getStipendWork',
+  'getSubjectTimeline',
   'getMyApplications',
   'getUserForums',
   // The member's own opportunity box, read (PLAN_DISCOVERY_NETWORK stage 2).

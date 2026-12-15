@@ -424,6 +424,7 @@ export type ActionKey =
   | 'customizeOpenMission'
   | 'getUserForums'
   | 'getForumThread'
+  | 'getSubjectTimeline'
   | 'createChatMessage'
   | 'ensureVoteForum'
   | 'ensureHalukaForum'
@@ -761,6 +762,15 @@ export interface ActionParamsMap {
   };
   getForumThread: {
     forumId: string;
+    preferTimeline?: boolean;
+  };
+  getSubjectTimeline: {
+    projectId: string;
+    kind: 'mission';
+    id: string;
+    /** An earlier page: the last `nextBefore`, and the conversations of the first page. */
+    before?: string;
+    forumIds?: string[];
   };
   createChatMessage: {
     forumId: string;

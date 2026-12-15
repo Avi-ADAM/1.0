@@ -37,6 +37,8 @@ export const ROUTED = {
     supplierJoin: at('/join'),
     // The picture upload link an agent hands out (MCP createUploadSession).
     upload: at('/upload'),
+    // The story of a mission inside its conversation (PLAN_RIKMA_TIMELINE_CHAT).
+    timeline: at('/forum'),
     tasks: at('/myacts', /\/moach\/[^/]+\/acts/),
     // /concierge: the deal's stage strip (DealStages) heads the wish page too.
     deals: at('/deals', '/lev', '/concierge'),

@@ -1,0 +1,82 @@
+{
+  "someone": "里克玛成员",
+  "waiting": "等待你的回应",
+  "more": "还有 {{count}} 项",
+  "less": "收起",
+  "openVote": "前往表决",
+  "clock": "里克玛的时钟：截至 {{date}}",
+  "signed": "已签署：{{names}}",
+  "objected": "提出异议：{{names}}",
+  "voteClosed": "表决已结束",
+  "endsMembership": "移除后，{{name}} 在里克玛中的成员身份也随之结束",
+  "hours": "工时：{{amount}}",
+  "total": "合计：",
+  "sessions": "次数：{{count}}",
+  "doers": "执行者：{{names}}",
+  "onlyMessages": "仅看消息",
+  "earlier": "显示更早的内容",
+  "earlierError": "无法加载更早的内容",
+  "fold": "动态：{{count}}",
+  "reply": "在那里回复",
+  "goesTo": "消息将发送到：{{place}}",
+  "backHere": "回到这个对话",
+  "candidateReads": "{{name}} 也能看到这个对话",
+  "send": "发送消息",
+  "card": {
+    "proposal": "任务提案",
+    "round": "新版本",
+    "signatures": "对提案的回应",
+    "candidacy": "申请",
+    "published": "任务已开放申请",
+    "started": "工作已开始",
+    "act": "待办",
+    "timerSession": "工作时间",
+    "hours": "待批准的工时",
+    "finished": "已批准并记录的工时",
+    "remove": "移除任务的提案",
+    "edit": "修改任务的提案"
+  },
+  "field": {
+    "mode": "提案：",
+    "name": "名称：",
+    "noofhours": "工时：",
+    "perhour": "每小时：",
+    "howMany": "数量：",
+    "sqadualed": "开始：",
+    "dates": "结束：",
+    "descrip": "描述：",
+    "hearotMeyuchadot": "特别说明："
+  },
+  "mode": {
+    "archive": "移除",
+    "keep": "保留"
+  },
+  "candidacy": {
+    "open": "等待里克玛同意",
+    "accepted": "已接受",
+    "lapsed": "已失效",
+    "closed": "已关闭"
+  },
+  "claim": {
+    "open": "等待里克玛同意",
+    "approved": "已批准",
+    "closed": "已关闭"
+  },
+  "approved": {
+    "votes": "经全体签署批准",
+    "clock": "里克玛的时钟结束时批准"
+  },
+  "act": {
+    "open": "尚未完成",
+    "done": "已标记为完成",
+    "confirmed": "已完成并确认"
+  },
+  "place": {
+    "proposal": "提案的对话",
+    "candidacy": "{{name}} 的申请",
+    "mission": "任务的对话",
+    "act": "待办：{{name}}",
+    "hours": "关于工时的对话",
+    "change": "关于修改的对话"
+  }
+}

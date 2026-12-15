@@ -1,5 +1,6 @@
 import type { ActionContext, AuthorizationResult } from './types.js';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
+import { forumSubjectOf, type TimelineSubject } from '$lib/timeline/subject';
 import { stripHtml } from '$lib/utils/stripHtml';
 
 type StrapiLike = {
@@ -76,6 +77,12 @@ export interface ForumView {
   recipients: string[];
   /** 'rikma' = the rikma's general conversation; the client names it in the reader's language. */
   channel: 'rikma' | null;
+  /**
+   * What the conversation is about, when its page can show the subject's timeline
+   * to this reader: a member of the rikma. An outsider in the thread (a
+   * candidate) keeps the plain conversation. Only a summary read knows it.
+   */
+  timeline: TimelineSubject | null;
   md: Record<string, any>;
 }
 
@@ -305,6 +312,7 @@ export function normalizeForum(entity: any, userId: string): ForumView | null {
     messages: sortedMessages,
     recipients,
     channel: kind === 'project' && isRikmaForumSubject(attrs?.subject) ? 'rikma' : null,
+    timeline: projectMembers(project).includes(String(userId)) ? forumSubjectOf(attrs) : null,
     md: {
       pid: projectId,
       projectName,
@@ -467,6 +475,19 @@ export async function getForumEntity(
   return result?.data?.forum?.data || null;
 }
 
+/**
+ * The forum the `forumParticipant` rule just read, for the action that runs
+ * right after it in the same request — so it does not read it a second time.
+ * Handed over once: a longer-lived context never gets a stale one.
+ */
+const authorizedForums = new WeakMap<ActionContext, any>();
+
+export function takeAuthorizedForum(context: ActionContext, forumId: string): any | null {
+  const forum = authorizedForums.get(context);
+  authorizedForums.delete(context);
+  return String(forum?.id ?? '') === String(forumId) ? forum : null;
+}
+
 export async function authorizeForumParticipant(
   strapi: StrapiLike,
   userId: string,
@@ -486,6 +507,7 @@ export async function authorizeForumParticipant(
     return { authorized: false, reason: 'User is not a participant in this forum' };
   }
 
+  authorizedForums.set(context, forum);
   return { authorized: true };
 }
 

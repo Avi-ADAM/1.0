@@ -561,6 +561,10 @@ export const READ_QIDS = [
   "tasksApiActByExternalId",
   "tasksApiActStatus",
   "tasksApiProjectRefs",
+  "timelineForumMessages",
+  "timelineMissionByOpen",
+  "timelineMissionByProgress",
+  "timelineMissionByProposal",
   "typingNameFor",
   "valueNoticeSeenFor"
 ];

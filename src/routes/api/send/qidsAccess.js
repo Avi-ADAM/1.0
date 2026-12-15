@@ -1061,6 +1061,11 @@ export const qidsAccess = {
   '323projectGeneralForum': { allow: ['user', 'serviceAdmin'] },
   // ensureMissionForum only, after its own projectMember rule and mission↔rikma check.
   missionForumOf: { allow: ['user', 'serviceAdmin'] },
+  // getSubjectTimeline only, after its own membership rule, subject↔rikma check and per-forum filter.
+  timelineMissionByProgress: { allow: ['serviceAdmin'] },
+  timelineMissionByOpen: { allow: ['serviceAdmin'] },
+  timelineMissionByProposal: { allow: ['serviceAdmin'] },
+  timelineForumMessages: { allow: ['serviceAdmin'] },
   // Membership is inside the query's own filters; still service-only, like the
   // other MCP reads, because the MCP guard is what stands in front of it.
   '324mcpSearchMine': { allow: ['serviceAdmin'] },

@@ -2,9 +2,11 @@ import type { ActionConfig } from '../types.js';
 import {
   collectForumEntitiesFromUserSources,
   normalizeForum,
+  takeAuthorizedForum,
   userCanAccessForum,
   userCanAccessForumAsync
 } from '../forumAccess.js';
+import { readEarlierMessages, readMissionTimeline } from '$lib/server/timeline/readMission';
 
 /**
  * The conversations of the person who asked a rikma a question while signed
@@ -80,6 +82,14 @@ export const getForumThreadConfig: ActionConfig = {
   key: 'getForumThread',
   description: 'Get a single forum thread for an authorized participant',
   graphqlOperation: async (params, context, { strapi }) => {
+    // A thread whose page shows its subject's timeline gets its messages from
+    // there, a page at a time: reading up to 500 of them here would be waste.
+    if (params.preferTimeline === true) {
+      const summary = takeAuthorizedForum(context, String(params.forumId));
+      const view = summary ? normalizeForum(summary, String(context.userId)) : null;
+      if (view?.timeline && view.projectId) return { forum: { ...view, messages: [] } };
+    }
+
     const result = await strapi.execute(
       '103getForumThreadById',
       { forumId: String(params.forumId) },
@@ -95,7 +105,12 @@ export const getForumThreadConfig: ActionConfig = {
     return { forum: normalizeForum(forum, context.userId) };
   },
   paramSchema: {
-    forumId: { type: 'string', required: true }
+    forumId: { type: 'string', required: true },
+    preferTimeline: {
+      type: 'boolean',
+      required: false,
+      description: 'Leave the messages out when the thread has a timeline (getSubjectTimeline) to read them from'
+    }
   },
   authRules: [
     { type: 'jwt' },
@@ -109,4 +124,41 @@ export const getForumThreadConfig: ActionConfig = {
   }
 };
 
-export const forumReadActions = [getUserForumsConfig, getForumThreadConfig];
+/**
+ * A subject's story: what happened to it, and what was said about it
+ * (docs/inprogress/PLAN_RIKMA_TIMELINE_CHAT.md). Reads only. The membership rule
+ * is here; that the subject is this rikma's, and that each conversation is open
+ * to the reader, is checked in `$lib/server/timeline/readMission`.
+ */
+export const getSubjectTimelineConfig: ActionConfig = {
+  key: 'getSubjectTimeline',
+  description: "Get a mission's timeline: cards and the newest messages, or an earlier page of messages",
+  graphqlOperation: async (params, context, { strapi }) => {
+    const { adminToken } = await import('../../adminToken.js');
+    const exec = (qid: string, variables: Record<string, unknown>) =>
+      strapi.execute(qid, variables, adminToken(), context.fetch);
+    const who = { projectId: String(params.projectId), readerId: String(context.userId) };
+    if (params.before) {
+      return readEarlierMessages(exec, { ...who, forumIds: params.forumIds ?? [], before: String(params.before) });
+    }
+    return readMissionTimeline(exec, { ...who, id: String(params.id) });
+  },
+  paramSchema: {
+    projectId: { type: 'string', required: true, description: 'The rikma the subject belongs to' },
+    kind: { type: 'string', required: true, validate: (v) => v === 'mission', description: "'mission'" },
+    id: { type: 'string', required: true, description: 'bm-<id> | om-<id> | pendm-<id>' },
+    before: { type: 'string', required: false, description: "The last page's `nextBefore`" },
+    forumIds: { type: 'array', required: false, description: 'With `before`: the conversations of the first page' }
+  },
+  authRules: [
+    { type: 'jwt' },
+    {
+      type: 'projectMember',
+      config: { projectIdParam: 'projectId' },
+      errorMessage: 'Only members of the rikma can read its timeline'
+    }
+  ],
+  updateStrategy: { type: 'none' }
+};
+
+export const forumReadActions = [getUserForumsConfig, getForumThreadConfig, getSubjectTimelineConfig];

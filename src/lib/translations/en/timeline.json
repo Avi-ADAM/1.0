@@ -1,0 +1,82 @@
+{
+  "someone": "Someone in the rikma",
+  "waiting": "Waiting for your answer",
+  "more": "{{count}} more",
+  "less": "Show less",
+  "openVote": "Go to the vote",
+  "clock": "The rikma's clock: until {{date}}",
+  "signed": "Signed: {{names}}",
+  "objected": "Objected: {{names}}",
+  "voteClosed": "The vote is closed",
+  "endsMembership": "With the removal, {{name}}'s membership in the rikma ends too",
+  "hours": "Hours: {{amount}}",
+  "total": "Total:",
+  "sessions": "Sessions: {{count}}",
+  "doers": "Doing it: {{names}}",
+  "onlyMessages": "Messages only",
+  "earlier": "Show what came before",
+  "earlierError": "We couldn't load what came before",
+  "fold": "Updates: {{count}}",
+  "reply": "Reply there",
+  "goesTo": "Your message goes to: {{place}}",
+  "backHere": "Back to this conversation",
+  "candidateReads": "{{name}} reads this conversation too",
+  "send": "Send the message",
+  "card": {
+    "proposal": "Mission proposal",
+    "round": "Another version",
+    "signatures": "Answers to the proposal",
+    "candidacy": "Candidacy",
+    "published": "The mission opened to candidates",
+    "started": "The work started",
+    "act": "Task",
+    "timerSession": "Work time",
+    "hours": "Hours for approval",
+    "finished": "Hours approved and recorded",
+    "remove": "Proposal to remove the mission",
+    "edit": "Proposal to change the mission"
+  },
+  "field": {
+    "mode": "The proposal:",
+    "name": "Name:",
+    "noofhours": "Hours:",
+    "perhour": "Per hour:",
+    "howMany": "Quantity:",
+    "sqadualed": "Start:",
+    "dates": "End:",
+    "descrip": "Description:",
+    "hearotMeyuchadot": "Special notes:"
+  },
+  "mode": {
+    "archive": "Remove",
+    "keep": "Keep"
+  },
+  "candidacy": {
+    "open": "Waiting for the rikma's consent",
+    "accepted": "Accepted",
+    "lapsed": "Lapsed",
+    "closed": "Closed"
+  },
+  "claim": {
+    "open": "Waiting for the rikma's consent",
+    "approved": "Approved",
+    "closed": "Closed"
+  },
+  "approved": {
+    "votes": "Approved with everyone's signature",
+    "clock": "Approved when the rikma's clock ended"
+  },
+  "act": {
+    "open": "Not done yet",
+    "done": "Marked as done",
+    "confirmed": "Done and confirmed"
+  },
+  "place": {
+    "proposal": "The proposal's conversation",
+    "candidacy": "{{name}}'s candidacy",
+    "mission": "The mission's conversation",
+    "act": "Task: {{name}}",
+    "hours": "The conversation about the hours",
+    "change": "The conversation about the change"
+  }
+}

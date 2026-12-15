@@ -1,0 +1,82 @@
+{
+  "someone": "Quelqu’un de la rikma",
+  "waiting": "En attente de votre réponse",
+  "more": "{{count}} de plus",
+  "less": "Afficher moins",
+  "openVote": "Aller au vote",
+  "clock": "L’horloge de la rikma : jusqu’au {{date}}",
+  "signed": "Ont signé : {{names}}",
+  "objected": "Ont objecté : {{names}}",
+  "voteClosed": "Le vote est clos",
+  "endsMembership": "Avec ce retrait, la participation de {{name}} à la rikma prend fin aussi",
+  "hours": "Heures : {{amount}}",
+  "total": "Total :",
+  "sessions": "Sessions : {{count}}",
+  "doers": "En charge : {{names}}",
+  "onlyMessages": "Messages uniquement",
+  "earlier": "Afficher ce qui précède",
+  "earlierError": "Impossible de charger ce qui précède",
+  "fold": "Nouveautés : {{count}}",
+  "reply": "Répondre là-bas",
+  "goesTo": "Votre message va vers : {{place}}",
+  "backHere": "Revenir à cette conversation",
+  "candidateReads": "{{name}} lit aussi cette conversation",
+  "send": "Envoyer le message",
+  "card": {
+    "proposal": "Proposition de mission",
+    "round": "Autre version",
+    "signatures": "Réponses à la proposition",
+    "candidacy": "Candidature",
+    "published": "La mission s’est ouverte aux candidatures",
+    "started": "Le travail a commencé",
+    "act": "Tâche",
+    "timerSession": "Temps de travail",
+    "hours": "Heures à approuver",
+    "finished": "Heures approuvées et enregistrées",
+    "remove": "Proposition de retirer la mission",
+    "edit": "Proposition de modifier la mission"
+  },
+  "field": {
+    "mode": "La proposition :",
+    "name": "Nom :",
+    "noofhours": "Heures :",
+    "perhour": "Par heure :",
+    "howMany": "Quantité :",
+    "sqadualed": "Début :",
+    "dates": "Fin :",
+    "descrip": "Description :",
+    "hearotMeyuchadot": "Notes particulières :"
+  },
+  "mode": {
+    "archive": "Retirer",
+    "keep": "Garder"
+  },
+  "candidacy": {
+    "open": "En attente du consentement de la rikma",
+    "accepted": "Acceptée",
+    "lapsed": "Expirée",
+    "closed": "Close"
+  },
+  "claim": {
+    "open": "En attente du consentement de la rikma",
+    "approved": "Approuvées",
+    "closed": "Closes"
+  },
+  "approved": {
+    "votes": "Approuvée avec la signature de tous",
+    "clock": "Approuvée à la fin de l’horloge de la rikma"
+  },
+  "act": {
+    "open": "Pas encore terminée",
+    "done": "Marquée comme terminée",
+    "confirmed": "Terminée et confirmée"
+  },
+  "place": {
+    "proposal": "La conversation de la proposition",
+    "candidacy": "La candidature de {{name}}",
+    "mission": "La conversation de la mission",
+    "act": "Tâche : {{name}}",
+    "hours": "La conversation sur les heures",
+    "change": "La conversation sur la modification"
+  }
+}
