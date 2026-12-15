@@ -43,22 +43,35 @@
   let rikmaForum = $derived(forums?.find((f) => f.channel === 'rikma') ?? null);
   let threads = $derived((forums ?? []).filter((f) => f.channel !== 'rikma'));
 
+  // The button outlives a move to another rikma: what it holds belongs to one.
+  $effect(() => {
+    void projectId;
+    forums = null;
+    failed = false;
+    open = false;
+  });
+
   async function load() {
+    const pid = String(projectId);
     loading = true;
     failed = false;
-    const res = await executeAction('getUserForums', {}).catch(() => null);
+    const res = await executeAction('getUserForums', { projectId: pid }, { skipUpdateStrategy: true }).catch(
+      () => null
+    );
+    if (pid !== String(projectId)) return;
     loading = false;
     if (!res?.success) {
       failed = true;
       return;
     }
-    const all: ForumSummary[] = res.data?.forums ?? [];
-    forums = all.filter((f) => String(f.projectId ?? '') === String(projectId));
+    forums = res.data?.forums ?? [];
   }
 
-  // In the doors row the trigger sits inside a horizontally scrolling strip,
-  // which clips anything absolutely positioned below it. The door variant
-  // therefore floats its panel (position: fixed) under the trigger instead.
+  // In the doors row the trigger sits inside a horizontally scrolling strip
+  // that clips, and whose edges fade with a mask — which hides everything
+  // outside the strip, a fixed panel included. The door variant therefore opens
+  // its panel in the browser's top layer (popover), where no ancestor clips,
+  // masks or re-anchors it, and places it under the trigger.
   let trigger = $state<HTMLElement | null>(null);
   let panelPos = $state('');
   function placePanel() {
@@ -66,7 +79,10 @@
     const r = trigger.getBoundingClientRect();
     const width = Math.min(352, window.innerWidth - 16);
     const left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8);
-    panelPos = `position:fixed;top:${Math.round(r.bottom + 8)}px;left:${Math.round(left)}px;width:${width}px`;
+    panelPos = `position:fixed;top:${Math.round(r.bottom + 8)}px;left:${Math.round(left)}px;right:auto;bottom:auto;margin:0;width:${width}px`;
+  }
+  function topLayer(node: HTMLElement) {
+    if (variant === 'door') node.showPopover?.();
   }
 
   function toggle() {
@@ -132,6 +148,8 @@
 
   {#if open}
     <div
+      use:topLayer
+      popover={variant === 'door' ? 'manual' : undefined}
       style={variant === 'door' ? panelPos : undefined}
       class="{variant === 'door' ? 'z-50' : 'absolute top-full z-50 mt-2 w-80 max-w-[calc(100vw-2rem)] -translate-x-1/2 start-1/2 rtl:translate-x-1/2'} rounded-2xl border border-gold/40 bg-slate-950/95 p-3 text-start shadow-2xl shadow-black/50 backdrop-blur"
       role="dialog"

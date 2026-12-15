@@ -66,6 +66,23 @@ fi
 # No-op unless their definition changed (compose v2 only recreates what did).
 "${DC[@]}" up -d --no-deps postgres vector scheduler
 
+# vector.toml is bind-mounted and read only at start, so a changed file is not a
+# changed definition: without this the shipper keeps running the old config.
+# Never fails the deploy — logs stay in docker either way.
+VCFG=$(sha256sum vector.toml | cut -d' ' -f1)
+if [ "$(cat .vector.cfg 2>/dev/null)" != "$VCFG" ]; then
+    if docker run --rm -v "$PWD/vector.toml:/etc/vector/vector.toml:ro" \
+        -e VECTOR_DANGEROUSLY_ALLOW_ENV_VAR_INTERPOLATION=true -e AXIOM_TOKEN=check \
+        -e AXIOM_DATASET=check "$(docker inspect -f '{{.Config.Image}}' vector)" \
+        validate --no-environment /etc/vector/vector.toml \
+        && docker restart vector >/dev/null; then
+        echo "$VCFG" > .vector.cfg
+        echo "vector restarted on the new vector.toml"
+    else
+        echo "WARNING: vector.toml was not applied; the old log shipping config still runs"
+    fi
+fi
+
 # ---- 1. start the idle colour ----------------------------------------------
 "${DC[@]}" --profile "$NEXT" up -d --no-deps --force-recreate "$NEW"
 

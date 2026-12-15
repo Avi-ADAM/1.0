@@ -755,7 +755,10 @@ export interface ActionParamsMap {
   candidateCounterOnAsk: CandidateCounterOnAskParams;
   customizeOpenMashaabim: CustomizeOpenMashaabimParams;
   customizeOpenMission: CustomizeOpenMissionParams;
-  getUserForums: Record<string, never>;
+  getUserForums: {
+    /** Only this rikma's conversations - a far smaller read. */
+    projectId?: string;
+  };
   getForumThread: {
     forumId: string;
   };

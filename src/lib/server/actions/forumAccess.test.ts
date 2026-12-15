@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeForum, userCanAccessForum } from './forumAccess';
+import { collectForumEntitiesFromUserSources, normalizeForum, userCanAccessForum } from './forumAccess';
 
 function user(id: string, username = `user-${id}`) {
   return { id, attributes: { username } };
@@ -123,5 +123,57 @@ describe('forumAccess', () => {
     expect(normalized?.href).toBe('/forum/14');
     expect(normalized?.lastMessage?.message).toBe('hello');
     expect(normalized?.lastMessage?.sentByMe).toBe(true);
+  });
+});
+
+describe('collectForumEntitiesFromUserSources', () => {
+  const answer = {
+    usersPermissionsUser: {
+      data: {
+        id: '1',
+        attributes: {
+          projects_1s: {
+            data: [
+              {
+                id: '7',
+                attributes: {
+                  projectName: 'Garden',
+                  user_1s: { data: [{ id: '1' }, { id: '2' }] },
+                  forums: { data: [forum('10', {}), forum('11', { haluka: { data: { id: '5', attributes: { usersend: { data: user('2') }, userrecive: { data: user('3') } } } } })] }
+                }
+              }
+            ]
+          },
+          // The same rikma reached another way, without its members.
+          asks: {
+            data: [
+              {
+                id: '4',
+                attributes: {
+                  forums: {
+                    data: [forum('10', { project: { data: { id: '7', attributes: { projectName: 'Garden' } } } })]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  };
+
+  it('puts the rikma, read once, back on each of its forums', () => {
+    const forums = collectForumEntitiesFromUserSources(answer);
+    expect(forums.map((f) => f.id)).toEqual(['10', '11', '10']);
+    for (const f of forums.filter((x) => x.id === '10')) {
+      expect(userCanAccessForum(f, '1')).toBe(true);
+      expect(normalizeForum(f, '1')).toMatchObject({ projectId: '7', projectName: 'Garden', recipients: ['1', '2'] });
+    }
+  });
+
+  it('keeps a private forum of the rikma closed to its other members', () => {
+    const transfer = collectForumEntitiesFromUserSources(answer).find((f) => f.id === '11');
+    expect(userCanAccessForum(transfer, '1')).toBe(false);
+    expect(userCanAccessForum(transfer, '2')).toBe(true);
   });
 });

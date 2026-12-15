@@ -593,6 +593,7 @@ export const qidsAccess = {
   '103getForumThreadById': { allow: ['user', 'serviceAdmin'] },
   '105getForumSummaryById': { allow: ['user', 'serviceAdmin'] },
   '104getUserForumSources': { allow: ['user', 'serviceAdmin'] },
+  '104getUserProjectForumSources': { allow: ['user', 'serviceAdmin'] },
   'getMashaabims': { allow: ['user', 'serviceAdmin'] },
   'getUserSpByMashaabim': { allow: ['user', 'serviceAdmin'] },
   'getUserSpsAvailable': { allow: ['user', 'serviceAdmin'] },

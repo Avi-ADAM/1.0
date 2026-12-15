@@ -33,15 +33,35 @@
     children
   }: {
     data: {
-      forums: ForumSummary[];
+      inbox: Promise<{ forums: ForumSummary[]; loadError: string | null }>;
       uid: string;
       un: string;
-      loadError: string | null;
     };
     children: import('svelte').Snippet;
   } = $props();
 
   let query = $state('');
+
+  // The inbox streams in after the page. A re-read (a new message) keeps the
+  // list on screen until the new one is here.
+  let forums = $state.raw<ForumSummary[]>([]);
+  let loadError = $state<string | null>(null);
+  let inboxReady = $state(false);
+  $effect(() => {
+    let current = true;
+    data.inbox
+      .catch(() => ({ forums: [] as ForumSummary[], loadError: 'Failed to load forums' }))
+      .then((inbox) => {
+        if (!current) return;
+        loadError = inbox.loadError;
+        if (!inbox.loadError || !inboxReady) forums = inbox.forums;
+        inboxReady = true;
+        seedForums();
+      });
+    return () => {
+      current = false;
+    };
+  });
   let lastBlockedUrl = '';
 
   let selectedId = $derived(page.params.forumId ? String(page.params.forumId) : null);
@@ -49,7 +69,7 @@
   // `?project=<id>` — the moach chat button's "all of the rikma's conversations".
   let projectFilter = $derived(page.url.searchParams.get('project'));
   let filteredForums = $derived(
-    data.forums.filter((forum) => {
+    forums.filter((forum) => {
       if (projectFilter && String(forum.projectId ?? '') !== projectFilter) return false;
       const needle = query.trim().toLowerCase();
       if (!needle) return true;
@@ -95,7 +115,7 @@
   function seedForums() {
     forumStore.update((current) => {
       const updates: Record<string, any> = {};
-      for (const forum of data.forums) {
+      for (const forum of forums) {
         const id = String(forum.id);
         const seeded = seedMessages(forum);
         const existing = current[id]?.messages || [];
@@ -153,7 +173,7 @@
             <p class="mt-1 text-sm text-pink-100/70">{$t('common.forumLayout.subtitle')}</p>
           </div>
           <span class="rounded-full border border-barbi/50 bg-barbi/15 px-3 py-1 text-xs font-bold text-pink-50">
-            {data.forums.length}
+            {inboxReady ? forums.length : '…'}
           </span>
         </div>
         <label class="mt-4 block">
@@ -170,7 +190,7 @@
             <a href="/forum" class="font-bold underline">{$t('common.forumInbox.showAll')}</a>
           </p>
         {/if}
-        {#if data.loadError}
+        {#if loadError}
           <p class="mt-3 rounded-md border border-red-300/30 bg-red-500/10 px-3 py-2 text-sm text-red-100">
             {$t('common.forumLayout.loadError')}
           </p>
@@ -178,7 +198,11 @@
       </header>
 
       <div class="min-h-0 flex-1 overflow-y-auto ps-1 d">
-        <ForumInboxList forums={filteredForums} {selectedId} />
+        {#if inboxReady}
+          <ForumInboxList forums={filteredForums} {selectedId} />
+        {:else}
+          <p class="py-8 text-center text-sm text-pink-100/70">{$t('common.loading')}</p>
+        {/if}
       </div>
     </aside>
 

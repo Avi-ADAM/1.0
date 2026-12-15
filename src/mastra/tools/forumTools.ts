@@ -105,7 +105,7 @@ export const listMyConversationsTool = createTool({
   }),
   execute: async ({ projectId, limit }) => {
     try {
-      const out = await runAction('getUserForums', {});
+      const out = await runAction('getUserForums', projectId ? { projectId: String(projectId) } : {});
       if ('error' in out) return { success: false, message: out.error };
       if (!out.result.success) {
         console.error('[listMyConversations] action failed:', summarizeActionError(out.result.error));

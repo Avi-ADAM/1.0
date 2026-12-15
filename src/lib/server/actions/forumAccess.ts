@@ -485,12 +485,24 @@ export async function authorizeForumParticipant(
   return { authorized: true };
 }
 
+/**
+ * Every forum in the answer of `104getUserForumSources` /
+ * `104getUserProjectForumSources`. Those queries read a rikma's name, picture
+ * and members once, beside its forums, and not again under each forum — so the
+ * rikma is put back on each forum here, for `normalizeForum` and for access.
+ */
 export function collectForumEntitiesFromUserSources(data: any): any[] {
   const attrs = data?.usersPermissionsUser?.data?.attributes || {};
   const forums: any[] = [];
+  const ownProjects = new Map<string, any>();
 
   entityArray(attrs.projects_1s).forEach((project) => {
-    entityArray(project?.attributes?.forums).forEach((forum) => forums.push(forum));
+    const { forums: projectForums, ...projectAttrs } = project?.attributes ?? {};
+    const own = { id: project.id, attributes: projectAttrs };
+    ownProjects.set(String(project.id), own);
+    entityArray(projectForums).forEach((forum) =>
+      forums.push({ ...forum, attributes: { ...forum?.attributes, project: { data: own } } })
+    );
   });
 
   [...entityArray(attrs.halukasres), ...entityArray(attrs.halukasend)].forEach((haluka) => {
@@ -533,5 +545,8 @@ export function collectForumEntitiesFromUserSources(data: any): any[] {
     });
   });
 
-  return forums;
+  return forums.map((forum) => {
+    const own = ownProjects.get(entityId(firstProject(forum?.attributes)) ?? '');
+    return own ? { ...forum, attributes: { ...forum.attributes, project: { data: own } } } : forum;
+  });
 }

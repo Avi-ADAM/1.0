@@ -25,10 +25,18 @@ async function leadForumsOf(strapi: any, uid: string, context: any): Promise<any
 
 export const getUserForumsConfig: ActionConfig = {
   key: 'getUserForums',
-  description: 'Get all forums available to the current user',
-  graphqlOperation: async (_params, context, { strapi }) => {
+  description: 'Get the forums available to the current user, of every rikma or of one',
+  graphqlOperation: async (params, context, { strapi }) => {
+    const projectId = params.projectId ? String(params.projectId) : null;
     const [result, asCustomer] = await Promise.all([
-      strapi.execute('104getUserForumSources', { uid: context.userId }, context.jwt, context.fetch),
+      projectId
+        ? strapi.execute(
+            '104getUserProjectForumSources',
+            { uid: context.userId, pid: projectId },
+            context.jwt,
+            context.fetch
+          )
+        : strapi.execute('104getUserForumSources', { uid: context.userId }, context.jwt, context.fetch),
       leadForumsOf(strapi, context.userId, context)
     ]);
 
@@ -47,7 +55,7 @@ export const getUserForumsConfig: ActionConfig = {
     const forums = Array.from(byId.values())
       .filter((forum) => theirs.has(String(forum.id)) || userCanAccessForum(forum, context.userId))
       .map((forum) => normalizeForum(forum, context.userId))
-      .filter(Boolean)
+      .filter((forum: any) => !!forum && (!projectId || String(forum.projectId ?? '') === projectId))
       .sort((a: any, b: any) => {
         const at = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
         const bt = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
@@ -56,7 +64,9 @@ export const getUserForumsConfig: ActionConfig = {
 
     return { forums };
   },
-  paramSchema: {},
+  paramSchema: {
+    projectId: { type: 'string', required: false }
+  },
   authRules: [{ type: 'jwt' }],
   updateStrategy: {
     type: 'partialUpdate',

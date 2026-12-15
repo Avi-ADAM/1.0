@@ -8,6 +8,7 @@ export const READ_QIDS = [
   "102projectProcessesQuery",
   "103getForumThreadById",
   "104getUserForumSources",
+  "104getUserProjectForumSources",
   "105getForumSummaryById",
   "105queryRatsonWithProposals",
   "106listMyRatsons",

@@ -19,8 +19,6 @@ export async function load({ locals, params, fetch, depends }) {
   const lang = locals.lang;
   const tok = locals.tok;
   const uid = locals.uid;
-  console.log('tok', tok);
-  console.log('uid', uid);
   const isSer = tok === false;
 
   let alld = null;

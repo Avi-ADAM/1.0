@@ -12202,20 +12202,26 @@ export const moachQids = {
     }
   }`,
 
+  // The conversations list. Strapi answers every relation of every row with a
+  // read of its own, so what this selects is multiplied by up to 100 threads
+  // per rikma: it used to carry each thread's rikma with all its members and
+  // their pictures, and took 8-17 seconds. The rikma and its members are read
+  // once, beside its threads, and `collectForumEntitiesFromUserSources` puts
+  // them back on each one. People are ids only, except where a name is shown.
   '104getUserForumSources': `query GetUserForumSources($uid: ID!) {
     usersPermissionsUser(id: $uid) {
       data {
         id
         attributes {
-          username nameLatin nameArabic nameCyrillic nameHebrew
           projects_1s {
             data {
               id
               attributes {
                 projectName
                 profilePic { data { attributes { url formats } } }
+                user_1s(pagination: { limit: 200 }) { data { id } }
                 forums(sort: ["updatedAt:desc"], pagination: { limit: 100 }) {
-                  data { ...ForumListCore }
+                  data { ...ForumListOwnCore }
                 }
               }
             }
@@ -12304,12 +12310,10 @@ export const moachQids = {
     }
   }
 
-  fragment ForumListCore on ForumEntity {
+  fragment ForumListOwnCore on ForumEntity {
     id
     attributes {
       subject
-      spec
-      done
       createdAt
       publishedAt
       updatedAt
@@ -12319,31 +12323,16 @@ export const moachQids = {
           attributes {
             content
             when
-            users_permissions_user {
-              data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } }
-            }
+            users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
           }
         }
       }
-      project { data { ...ForumListProjectCore } }
       ratson_proposal {
         data {
           id
           attributes {
-            ratson {
-              data {
-                id
-                attributes {
-                  name
-                  users_permissions_users {
-                    data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } }
-                  }
-                }
-              }
-            }
-            proposer_users {
-              data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } }
-            }
+            ratson { data { id attributes { name users_permissions_users { data { id } } } } }
+            proposer_users { data { id } }
           }
         }
       }
@@ -12352,8 +12341,110 @@ export const moachQids = {
           id
           attributes {
             amount
-            usersend { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
-            userrecive { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+            usersend { data { id attributes { username } } }
+            userrecive { data { id attributes { username } } }
+          }
+        }
+      }
+      pgisha {
+        data {
+          id
+          attributes {
+            name
+            desc
+            pgishausers { data { id attributes { users_permissions_user { data { id } } } } }
+          }
+        }
+      }
+      asks {
+        data {
+          id
+          attributes {
+            users_permissions_user { data { id attributes { username } } }
+          }
+        }
+      }
+      sheiruts {
+        data {
+          id
+          attributes {
+            name
+            descrip
+            users_permissions_users { data { id } }
+          }
+        }
+      }
+      sheirutpend {
+        data {
+          id
+          attributes {
+            users_permissions_user { data { id } }
+          }
+        }
+      }
+      mesimabetahaliches {
+        data {
+          id
+          attributes {
+            name
+            descrip
+          }
+        }
+      }
+      decisions(pagination: { limit: 5 }) {
+        data {
+          id
+          attributes {
+            kind
+            sale {
+              data {
+                id
+                attributes {
+                  reporter { data { id } }
+                  users_permissions_user { data { id } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  fragment ForumListCore on ForumEntity {
+    id
+    attributes {
+      subject
+      createdAt
+      publishedAt
+      updatedAt
+      messages(filters: { archived: { ne: true } }, sort: ["when:desc"], pagination: { limit: 1 }) {
+        data {
+          id
+          attributes {
+            content
+            when
+            users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+          }
+        }
+      }
+      project { data { ...ForumListProjectCore } }
+      ratson_proposal {
+        data {
+          id
+          attributes {
+            ratson { data { id attributes { name users_permissions_users { data { id } } } } }
+            proposer_users { data { id } }
+          }
+        }
+      }
+      haluka {
+        data {
+          id
+          attributes {
+            amount
+            usersend { data { id attributes { username } } }
+            userrecive { data { id attributes { username } } }
             project { data { ...ForumListProjectCore } }
           }
         }
@@ -12364,17 +12455,7 @@ export const moachQids = {
           attributes {
             name
             desc
-            publishedAt
-            pgishausers {
-              data {
-                id
-                attributes {
-                  users_permissions_user {
-                    data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } }
-                  }
-                }
-              }
-            }
+            pgishausers { data { id attributes { users_permissions_user { data { id } } } } }
           }
         }
       }
@@ -12382,7 +12463,7 @@ export const moachQids = {
         data {
           id
           attributes {
-            users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+            users_permissions_user { data { id attributes { username } } }
             project { data { ...ForumListProjectCore } }
           }
         }
@@ -12393,16 +12474,8 @@ export const moachQids = {
           attributes {
             name
             descrip
+            users_permissions_users { data { id } }
             project { data { ...ForumListProjectCore } }
-            users_permissions_users { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
-            sheirutpend {
-              data {
-                id
-                attributes {
-                  users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
-                }
-              }
-            }
           }
         }
       }
@@ -12410,7 +12483,7 @@ export const moachQids = {
         data {
           id
           attributes {
-            users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+            users_permissions_user { data { id } }
             project { data { ...ForumListProjectCore } }
             sheirut { data { id attributes { name project { data { ...ForumListProjectCore } } } } }
           }
@@ -12435,8 +12508,8 @@ export const moachQids = {
               data {
                 id
                 attributes {
-                  reporter { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
-                  users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+                  reporter { data { id } }
+                  users_permissions_user { data { id } }
                 }
               }
             }
@@ -12451,15 +12524,263 @@ export const moachQids = {
     attributes {
       projectName
       profilePic { data { attributes { url formats } } }
-      user_1s {
-        data {
-          id
-          attributes {
-            username nameLatin nameArabic nameCyrillic nameHebrew
-            profilePic { data { attributes { url formats } } }
+    }
+  }`,
+
+  // The same list for one rikma - the moach conversations panel, which shows
+  // only that rikma's threads.
+  '104getUserProjectForumSources': `query GetUserProjectForumSources($uid: ID!, $pid: ID!) {
+    usersPermissionsUser(id: $uid) {
+      data {
+        id
+        attributes {
+          projects_1s(filters: { id: { eq: $pid } }) {
+            data {
+              id
+              attributes {
+                projectName
+                profilePic { data { attributes { url formats } } }
+                user_1s(pagination: { limit: 200 }) { data { id } }
+                forums(sort: ["updatedAt:desc"], pagination: { limit: 100 }) {
+                  data { ...ForumListOwnCore }
+                }
+              }
+            }
+          }
+          halukasres(filters: { project: { id: { eq: $pid } } }) {
+            data { id attributes { forum { data { ...ForumListCore } } } }
+          }
+          halukasend(filters: { project: { id: { eq: $pid } } }) {
+            data { id attributes { forum { data { ...ForumListCore } } } }
+          }
+          asks(filters: { project: { id: { eq: $pid } } }) {
+            data { id attributes { forums { data { ...ForumListCore } } } }
+          }
+          sheirutpends(filters: { project: { id: { eq: $pid } } }) {
+            data { id attributes { forum { data { ...ForumListCore } } } }
+          }
+          sheiruts(filters: { project: { id: { eq: $pid } } }) {
+            data { id attributes { forums { data { ...ForumListCore } } } }
           }
         }
       }
+    }
+  }
+
+  fragment ForumListOwnCore on ForumEntity {
+    id
+    attributes {
+      subject
+      createdAt
+      publishedAt
+      updatedAt
+      messages(filters: { archived: { ne: true } }, sort: ["when:desc"], pagination: { limit: 1 }) {
+        data {
+          id
+          attributes {
+            content
+            when
+            users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+          }
+        }
+      }
+      ratson_proposal {
+        data {
+          id
+          attributes {
+            ratson { data { id attributes { name users_permissions_users { data { id } } } } }
+            proposer_users { data { id } }
+          }
+        }
+      }
+      haluka {
+        data {
+          id
+          attributes {
+            amount
+            usersend { data { id attributes { username } } }
+            userrecive { data { id attributes { username } } }
+          }
+        }
+      }
+      pgisha {
+        data {
+          id
+          attributes {
+            name
+            desc
+            pgishausers { data { id attributes { users_permissions_user { data { id } } } } }
+          }
+        }
+      }
+      asks {
+        data {
+          id
+          attributes {
+            users_permissions_user { data { id attributes { username } } }
+          }
+        }
+      }
+      sheiruts {
+        data {
+          id
+          attributes {
+            name
+            descrip
+            users_permissions_users { data { id } }
+          }
+        }
+      }
+      sheirutpend {
+        data {
+          id
+          attributes {
+            users_permissions_user { data { id } }
+          }
+        }
+      }
+      mesimabetahaliches {
+        data {
+          id
+          attributes {
+            name
+            descrip
+          }
+        }
+      }
+      decisions(pagination: { limit: 5 }) {
+        data {
+          id
+          attributes {
+            kind
+            sale {
+              data {
+                id
+                attributes {
+                  reporter { data { id } }
+                  users_permissions_user { data { id } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  fragment ForumListCore on ForumEntity {
+    id
+    attributes {
+      subject
+      createdAt
+      publishedAt
+      updatedAt
+      messages(filters: { archived: { ne: true } }, sort: ["when:desc"], pagination: { limit: 1 }) {
+        data {
+          id
+          attributes {
+            content
+            when
+            users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
+          }
+        }
+      }
+      project { data { ...ForumListProjectCore } }
+      ratson_proposal {
+        data {
+          id
+          attributes {
+            ratson { data { id attributes { name users_permissions_users { data { id } } } } }
+            proposer_users { data { id } }
+          }
+        }
+      }
+      haluka {
+        data {
+          id
+          attributes {
+            amount
+            usersend { data { id attributes { username } } }
+            userrecive { data { id attributes { username } } }
+            project { data { ...ForumListProjectCore } }
+          }
+        }
+      }
+      pgisha {
+        data {
+          id
+          attributes {
+            name
+            desc
+            pgishausers { data { id attributes { users_permissions_user { data { id } } } } }
+          }
+        }
+      }
+      asks {
+        data {
+          id
+          attributes {
+            users_permissions_user { data { id attributes { username } } }
+            project { data { ...ForumListProjectCore } }
+          }
+        }
+      }
+      sheiruts {
+        data {
+          id
+          attributes {
+            name
+            descrip
+            users_permissions_users { data { id } }
+            project { data { ...ForumListProjectCore } }
+          }
+        }
+      }
+      sheirutpend {
+        data {
+          id
+          attributes {
+            users_permissions_user { data { id } }
+            project { data { ...ForumListProjectCore } }
+            sheirut { data { id attributes { name project { data { ...ForumListProjectCore } } } } }
+          }
+        }
+      }
+      mesimabetahaliches {
+        data {
+          id
+          attributes {
+            name
+            descrip
+            project { data { ...ForumListProjectCore } }
+          }
+        }
+      }
+      decisions(pagination: { limit: 5 }) {
+        data {
+          id
+          attributes {
+            kind
+            sale {
+              data {
+                id
+                attributes {
+                  reporter { data { id } }
+                  users_permissions_user { data { id } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  fragment ForumListProjectCore on ProjectEntity {
+    id
+    attributes {
+      projectName
+      profilePic { data { attributes { url formats } } }
     }
   }`,
 

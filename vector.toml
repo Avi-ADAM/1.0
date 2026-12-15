@@ -37,6 +37,10 @@ source = '''
 if starts_with(to_string(.container_name) ?? "", "sveltekit-api-") {
   .service = "sveltekit-api"
 }
+# The page replicas, sveltekit-web-1 / -2 (V3), likewise.
+if starts_with(to_string(.container_name) ?? "", "sveltekit-web-") {
+  .service = "sveltekit-web"
+}
 
 parsed, err = parse_json(.message)
 if err == null && is_object(parsed) {
