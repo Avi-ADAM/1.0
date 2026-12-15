@@ -836,5 +836,22 @@
     },
     "memberOne": "חבר אחד",
     "more": "עוד"
+  },
+  "orbit": {
+    "inProgress": "משימות בעבודה",
+    "monthIncome": "נכנסו החודש",
+    "myShare": "החלק שלי: {{percent}}%",
+    "lookingFor": "הרקמה מחפשת",
+    "lookingForNone": "אין כרגע משימה או משאב שמחפשים מישהו",
+    "candidates": "{{count}} מועמדים מחכים",
+    "candidateOne": "מועמדות אחת מחכה",
+    "general": "השיחה הכללית",
+    "missions": "{{count}} משימות",
+    "missionOne": "משימה אחת",
+    "resources": "{{count}} משאבים",
+    "resourceOne": "משאב אחד",
+    "givesNothingYet": "עדיין בלי משימות או משאבים",
+    "profile": "לפרופיל",
+    "allMembers": "כל חברי הרקמה"
   }
 }

@@ -836,5 +836,22 @@
     },
     "memberOne": "1 membre",
     "more": "Plus"
+  },
+  "orbit": {
+    "inProgress": "missions en cours",
+    "monthIncome": "reçus ce mois-ci",
+    "myShare": "Ma part : {{percent}} %",
+    "lookingFor": "La rikma cherche",
+    "lookingForNone": "Rien à pourvoir pour le moment",
+    "candidates": "{{count}} candidatures en attente",
+    "candidateOne": "1 candidature en attente",
+    "general": "Conversation générale",
+    "missions": "{{count}} missions",
+    "missionOne": "1 mission",
+    "resources": "{{count}} ressources",
+    "resourceOne": "1 ressource",
+    "givesNothingYet": "Pas encore de missions ni de ressources",
+    "profile": "Profil",
+    "allMembers": "Tous les membres de la rikma"
   }
 }

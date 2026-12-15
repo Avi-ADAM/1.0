@@ -11,6 +11,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { executeAction } from '$lib/client/actionClient';
+  import { messagePreview } from '$lib/acts/agentTasks';
   import { nameOf } from '$lib/translation/memberName';
   import { t } from '$lib/translations';
 
@@ -170,7 +171,7 @@
           </span>
           <span class="block truncate text-xs text-pink-100/70">
             {#if rikmaForum?.lastMessage}
-              {$nameOf(rikmaForum.lastMessage)}: {rikmaForum.lastMessage.message}
+              {$nameOf(rikmaForum.lastMessage)}: {messagePreview(rikmaForum.lastMessage.message)}
             {:else}
               {$t('common.rikmaChats.generalHint')}
             {/if}
@@ -202,7 +203,7 @@
                   </span>
                   {#if forum.lastMessage}
                     <span class="mt-0.5 block truncate text-xs text-pink-100/65">
-                      {$nameOf(forum.lastMessage)}: {forum.lastMessage.message}
+                      {$nameOf(forum.lastMessage)}: {messagePreview(forum.lastMessage.message)}
                     </span>
                   {/if}
                 </span>

@@ -836,5 +836,22 @@
     },
     "memberOne": "عضو واحد",
     "more": "المزيد"
+  },
+  "orbit": {
+    "inProgress": "مهام قيد التنفيذ",
+    "monthIncome": "دخل هذا الشهر",
+    "myShare": "حصتي: {{percent}}%",
+    "lookingFor": "الريكما تبحث عن",
+    "lookingForNone": "لا توجد حاليًا مهمة أو مورد يبحث عن أحد",
+    "candidates": "عدد المرشحين المنتظرين: {{count}}",
+    "candidateOne": "مرشح واحد ينتظر",
+    "general": "المحادثة العامة",
+    "missions": "عدد المهام: {{count}}",
+    "missionOne": "مهمة واحدة",
+    "resources": "عدد الموارد: {{count}}",
+    "resourceOne": "مورد واحد",
+    "givesNothingYet": "لا مهام ولا موارد بعد",
+    "profile": "الملف الشخصي",
+    "allMembers": "جميع أعضاء الريكما"
   }
 }

@@ -836,5 +836,22 @@
     },
     "memberOne": "Участников: 1",
     "more": "Ещё"
+  },
+  "orbit": {
+    "inProgress": "миссий в работе",
+    "monthIncome": "поступило в этом месяце",
+    "myShare": "Моя доля: {{percent}}%",
+    "lookingFor": "Рикма ищет",
+    "lookingForNone": "Сейчас рикма никого не ищет",
+    "candidates": "Ждут ответа кандидаты: {{count}}",
+    "candidateOne": "Ждёт ответа 1 кандидат",
+    "general": "Общий разговор",
+    "missions": "Миссий: {{count}}",
+    "missionOne": "1 миссия",
+    "resources": "Ресурсов: {{count}}",
+    "resourceOne": "1 ресурс",
+    "givesNothingYet": "Пока нет миссий и ресурсов",
+    "profile": "Профиль",
+    "allMembers": "Все участники рикмы"
   }
 }

@@ -1,0 +1,710 @@
+<!--
+  The rikma's home in the personal theme (moach redesign step 4): the badge in
+  the middle and the members on a ring around it. On a wide screen the doors are
+  circles around them, each with what matters behind it; on a narrower one only
+  the badge and the ring show, and the doors stay in their row below.
+
+  Under each face: ● missions and ◆ resources that member gives. A tap opens
+  a small card with the same in words.
+-->
+<script lang="ts">
+  import { untrack } from 'svelte';
+  import { locale, t } from '$lib/translations';
+  import { messagePreview } from '$lib/acts/agentTasks';
+  import { nameOf } from '$lib/translation/memberName';
+  import { sendToSer } from '$lib/send/sendToSer.js';
+  import { executeAction } from '$lib/client/actionClient';
+  import { goto } from '$app/navigation';
+  import { useFormatMoney } from '$lib/money/context.svelte';
+  import { getMoachStore } from '$lib/stores/moachStore.svelte.js';
+  import { memberShares } from '$lib/revenue/memberShares';
+  import { memberGives, monthIncome, ringLayout, waitingCandidates } from '$lib/moach/orbit';
+  import AuthorityBadge from '$lib/components/ui/AuthorityBadge.svelte';
+  import MeOrb from '$lib/components/me/MeOrb.svelte';
+
+  type Member = { id: string | number; attributes: Record<string, any> };
+  type Forum = {
+    id: string;
+    title: string;
+    channel?: string | null;
+    lastMessage: { message: string; username: string } | null;
+  };
+  /** The part of the page's streamed pulse (main/+page.server.ts) shown here. */
+  type Pulse = {
+    waiting: { sentence: string; link: string; deadline?: string | null; silenceApproves?: boolean }[];
+    totalWaiting: number;
+  };
+
+  let {
+    projectId,
+    projectName = '',
+    logoSrc = '',
+    members = [],
+    uid = '',
+    activeUserIds = new Set<string>(),
+    viewing = new Set<string>(),
+    toolBadges = {},
+    pulse = null,
+    imageUrl,
+    onOpenTools
+  }: {
+    projectId: string;
+    projectName?: string;
+    logoSrc?: string;
+    members?: Member[];
+    uid?: string;
+    activeUserIds?: Set<string>;
+    viewing?: Set<string>;
+    toolBadges?: Record<string, number>;
+    pulse?: Promise<Pulse | null> | null;
+    imageUrl: (url: string | undefined) => string;
+    onOpenTools: () => void;
+  } = $props();
+
+  const NO_FACE = 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
+  /** Tailwind's `lg`: from here the doors are circles. */
+  const WIDE = 1024;
+
+  const money = useFormatMoney();
+  const store: any = getMoachStore();
+  let innerWidth = $state(0);
+  let side = $state(370);
+
+  // ── the rikma's work and value, through the same cache the tools use ──────
+  $effect(() => {
+    const pid = projectId;
+    untrack(() => {
+      for (const [section, qid] of [
+        ['missions', 'getProjectMissions'],
+        ['financials', 'getProjectFinancials']
+      ]) {
+        if (store.isDataFresh(pid, section)) continue;
+        sendToSer({ pid }, qid, null, null, false, fetch)
+          .then((res: any) => {
+            const attrs = res?.data?.project?.data?.attributes;
+            if (attrs) store.updateProjectData(pid, section, attrs);
+          })
+          .catch((e: unknown) => console.error(`[RikmaOrbit] ${section} failed`, e));
+      }
+    });
+  });
+  let missions = $derived(store.state.projects[projectId]?.missions ?? null);
+  let financials = $derived(store.state.projects[projectId]?.financials ?? null);
+
+  let gives = $derived(missions && financials ? memberGives(missions, financials) : null);
+  let running = $derived(missions?.mesimabetahaliches?.data?.length ?? null);
+  let openings = $derived<{ key: string; name: string }[]>([
+    ...(missions?.open_missions?.data ?? []).map((m: any) => ({ key: `m${m.id}`, name: m.attributes?.name ?? '' })),
+    ...(missions?.open_mashaabims?.data ?? []).map((r: any) => ({ key: `r${r.id}`, name: r.attributes?.name ?? '' }))
+  ]);
+  let candidates = $derived(waitingCandidates(missions));
+  let income = $derived(financials ? monthIncome(financials.sales) : null);
+  let myShare = $derived.by(() => {
+    if (!financials) return null;
+    const { net, rows } = memberShares({
+      users: members as any,
+      fmiData: financials.finnished_missions?.data ?? [],
+      rikmashes: financials.rikmashes?.data ?? [],
+      stipendPayments: financials.stipend_payments?.data ?? []
+    });
+    const mine = rows.find((r) => String(r.uid) === String(uid));
+    return net > 0 && mine ? Math.round(mine.p * 10) / 10 : null;
+  });
+  /** Whoever has a timer running, for the "doing" circle. */
+  let workingNow = $derived(members.filter((m) => activeUserIds.has(String(m.id))));
+
+  // ── conversations: read only where their circle is on screen ──────────────
+  let forums = $state<Forum[] | null>(null);
+  let forumsFailed = $state(false);
+  let opening = $state(false);
+  let wide = $derived(innerWidth >= WIDE);
+  $effect(() => {
+    const pid = String(projectId);
+    if (!wide) return;
+    forums = null;
+    forumsFailed = false;
+    executeAction('getUserForums', { projectId: pid }, { skipUpdateStrategy: true })
+      .catch(() => null)
+      .then((res: any) => {
+        if (pid !== String(projectId)) return;
+        if (res?.success) forums = res.data?.forums ?? [];
+        else forumsFailed = true;
+      });
+  });
+  let recent = $derived((forums ?? []).filter((f) => f.lastMessage).slice(0, 3));
+  async function openGeneral() {
+    const known = forums?.find((f) => f.channel === 'rikma');
+    if (known) return goto(`/forum/${known.id}`);
+    opening = true;
+    const res: any = await executeAction('ensureProjectForum', { projectId: String(projectId) }).catch(() => null);
+    opening = false;
+    if (res?.success && res.data?.forumId) goto(`/forum/${res.data.forumId}`);
+    else forumsFailed = true;
+  }
+
+  // ── the ring ─────────────────────────────────────────────────────────────
+  let ring = $derived(ringLayout(members.length));
+  let onRing = $derived.by(() => {
+    if (!ring.overflow) return members;
+    // Not everyone fits: whoever is here now comes first.
+    const rank = (m: Member) => (activeUserIds.has(String(m.id)) ? 0 : viewing.has(String(m.id)) ? 1 : 2);
+    return [...members].sort((a, b) => rank(a) - rank(b)).slice(0, ring.shown);
+  });
+  let selected = $state<string | null>(null);
+  let selectedAt = $derived(onRing.findIndex((m) => String(m.id) === selected));
+  let ringEl = $state<HTMLElement | null>(null);
+
+  function closeCard(e: MouseEvent) {
+    const el = e.target as Element | null;
+    if (selected && !el?.closest?.('[data-ring-face], [data-ring-card]')) selected = null;
+  }
+  function onKey(e: KeyboardEvent) {
+    if (!selected || e.key !== 'Escape') return;
+    const id = selected;
+    selected = null;
+    ringEl?.querySelector<HTMLElement>(`[data-ring-face="${id}"]`)?.focus();
+  }
+
+  function when(iso: string) {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat($locale || undefined, { weekday: 'short', day: 'numeric', month: 'short' }).format(d);
+  }
+  const missionsText = (n: number) =>
+    n === 1 ? $t('moach.orbit.missionOne') : $t('moach.orbit.missions', { count: n });
+  const resourcesText = (n: number) =>
+    n === 1 ? $t('moach.orbit.resourceOne') : $t('moach.orbit.resources', { count: n });
+</script>
+
+<svelte:window bind:innerWidth onclick={closeCard} onkeydown={onKey} />
+
+{#snippet toolLink(tool: string)}
+  <a class="orb-link" href="/moach/{projectId}/{tool}"
+    >{$t(`moach.layout.${tool}`)}{(toolBadges[tool] ?? 0) > 0 ? ` (${toolBadges[tool]})` : ''}</a
+  >
+{/snippet}
+
+<div class="stage">
+  <svg class="spokes hidden lg:block ltr:-scale-x-100" viewBox="0 0 1280 540" aria-hidden="true">
+    <path d="M640 180 L1130 150 M640 180 L970 385 M640 180 L140 140 M640 180 L330 300 M640 180 L125 400" />
+  </svg>
+
+  <!-- The badge and the members around it -->
+  <div class="cluster" bind:clientWidth={side} bind:this={ringEl} data-moach-tour="members">
+    <span class="track" aria-hidden="true"></span>
+    <div class="badge" data-moach-tour="badge">
+      <AuthorityBadge {logoSrc} {projectName} memberCount={members.length} size={Math.round(side * 0.54)} />
+    </div>
+
+    {#each onRing as member, i (member.id)}
+      {@const id = String(member.id)}
+      {@const p = ring.points[i]}
+      {@const working = activeUserIds.has(id)}
+      {@const here = viewing.has(id)}
+      {@const g = gives?.[id]}
+      <button
+        type="button"
+        class="face"
+        class:working
+        class:selected={selected === id}
+        style="left:{p.x}%;top:{p.y}%;width:{ring.size}%"
+        data-ring-face={id}
+        aria-expanded={selected === id}
+        aria-label={[
+          $nameOf(member.attributes),
+          working ? $t('moach.layout.activeNow') : '',
+          here ? $t('moach.presence.viewing') : '',
+          g?.missions ? missionsText(g.missions) : '',
+          g?.resources ? resourcesText(g.resources) : ''
+        ]
+          .filter(Boolean)
+          .join(' · ')}
+        title={$nameOf(member.attributes)}
+        onclick={() => (selected = selected === id ? null : id)}
+      >
+        <img src={imageUrl(member.attributes.profilePic?.data?.attributes?.url) || NO_FACE} alt="" />
+        {#if working}<span class="mark timer" aria-hidden="true"></span>{/if}
+        {#if here}<span class="mark here" aria-hidden="true"></span>{/if}
+        {#if g && (g.missions || g.resources)}
+          <span class="hint" dir="ltr" aria-hidden="true">
+            {#if g.missions}<i class="m">●{g.missions}</i>{/if}
+            {#if g.resources}<i class="r">◆{g.resources}</i>{/if}
+          </span>
+        {/if}
+      </button>
+    {/each}
+    {#if ring.overflow}
+      {@const p = ring.points[ring.points.length - 1]}
+      <a
+        class="face more"
+        style="left:{p.x}%;top:{p.y}%;width:{ring.size}%"
+        href="/project/{projectId}"
+        title={$t('moach.orbit.allMembers')}
+        aria-label={$t('moach.orbit.allMembers')}><span dir="ltr">+{ring.overflow}</span></a
+      >
+    {/if}
+
+    {#if selectedAt >= 0}
+      {@const member = onRing[selectedAt]}
+      {@const id = String(member.id)}
+      {@const p = ring.points[selectedAt]}
+      {@const g = gives?.[id]}
+      <div
+        class="card"
+        class:above={p.y > 55}
+        style="left:{Math.min(70, Math.max(30, p.x))}%;top:{p.y}%"
+        data-ring-card
+        role="group"
+        aria-label={$nameOf(member.attributes)}
+      >
+        <p class="name" dir="auto">{$nameOf(member.attributes)}</p>
+        {#if activeUserIds.has(id)}<p class="m">{$t('moach.layout.activeNow')}</p>{/if}
+        {#if viewing.has(id)}<p class="muted">{$t('moach.presence.viewing')}</p>{/if}
+        {#if !gives}
+          <p class="muted">{$t('common.loading')}</p>
+        {:else if g?.missions || g?.resources}
+          {#if g.missions}<p class="m">● {missionsText(g.missions)}</p>{/if}
+          {#if g.resources}<p class="r">◆ {resourcesText(g.resources)}</p>{/if}
+        {:else}
+          <p class="muted">{$t('moach.orbit.givesNothingYet')}</p>
+        {/if}
+        <a href="/user/{id}">{$t('moach.orbit.profile')}</a>
+      </div>
+    {/if}
+  </div>
+
+  <!-- The doors, as circles. `dark`: this page is dark in both modes. -->
+  <div class="dark hidden lg:block" data-moach-tour="nav">
+    <div class="slot doing" data-moach-tour="door-doing">
+      <MeOrb title={$t('moach.nav.door.doing')} accent="#12b886" href="/moach/{projectId}/progress">
+        {#if running != null}
+          <p class="orb-stat">{running}</p>
+          <p class="orb-stat-label">{$t('moach.orbit.inProgress')}</p>
+        {/if}
+        {#if workingNow.length}
+          <span class="orb-chip clip" dir="auto"
+            >⏱ {$nameOf(workingNow[0].attributes)}{workingNow.length > 1 ? ` +${workingNow.length - 1}` : ''}</span
+          >
+        {/if}
+        {#snippet actions()}{@render toolLink('acts')}{@render toolLink('timers')}{/snippet}
+      </MeOrb>
+    </div>
+
+    <div class="slot chats" data-moach-tour="door-chats">
+      <MeOrb title={$t('moach.nav.door.chats')} accent="#4aa8ff" featured href="/forum?project={projectId}">
+        {#if forumsFailed}
+          <p class="orb-empty">{$t('common.rikmaChats.failed')}</p>
+        {:else if !forums}
+          <p class="orb-empty">{$t('common.loading')}</p>
+        {:else if !recent.length}
+          <p class="orb-empty">{$t('common.rikmaChats.empty')}</p>
+        {:else}
+          <ul class="threads">
+            {#each recent as f (f.id)}
+              <li>
+                <a href="/forum/{f.id}">
+                  <b dir="auto">{f.channel === 'rikma' ? $t('moach.orbit.general') : f.title}</b>
+                  <span dir="auto">{$nameOf(f.lastMessage)}: {messagePreview(f.lastMessage?.message)}</span>
+                </a>
+              </li>
+            {/each}
+          </ul>
+        {/if}
+        {#snippet actions()}
+          <button type="button" class="orb-link" disabled={opening} onclick={openGeneral}
+            >{$t('moach.orbit.general')}</button
+          >
+        {/snippet}
+      </MeOrb>
+    </div>
+
+    <div class="slot agree" data-moach-tour="door-agree">
+      {#await pulse}
+        <MeOrb title={$t('moach.nav.door.agree')} accent="#ff0092" href="/moach/{projectId}/votes">
+          <p class="orb-empty">{$t('moach.pulse.loading')}</p>
+          {#snippet actions()}{@render toolLink('votes')}{@render toolLink('wishes')}{/snippet}
+        </MeOrb>
+      {:then state}
+        {@const first = state?.waiting[0]}
+        <MeOrb
+          title={$t('moach.nav.door.agree')}
+          accent="#ff0092"
+          href="/moach/{projectId}/votes"
+          count={state?.totalWaiting || null}
+        >
+          {#if !state}
+            <p class="orb-empty">{$t('moach.pulse.failed')}</p>
+          {:else if !first}
+            <p class="orb-empty">{$t('moach.pulse.nothingWaiting')}</p>
+          {:else}
+            <p class="first" dir="auto">{first.sentence}</p>
+            {#if first.deadline && first.silenceApproves}
+              <p class="orb-empty">{$t('moach.pulse.silenceApproves', { when: when(first.deadline) })}</p>
+            {/if}
+            <a class="orb-chip hot link" href={first.link}>{$t('moach.pulse.answer')}</a>
+          {/if}
+          {#snippet actions()}{@render toolLink('votes')}{@render toolLink('wishes')}{/snippet}
+        </MeOrb>
+      {/await}
+    </div>
+
+    <div class="slot people" data-moach-tour="door-people">
+      <MeOrb title={$t('moach.nav.door.people')} accent="#c8155f" href="/moach/{projectId}/open">
+        {#if missions}
+          {#if candidates}
+            <a class="orb-chip hot link" href="/moach/{projectId}/open"
+              >{candidates === 1
+                ? $t('moach.orbit.candidateOne')
+                : $t('moach.orbit.candidates', { count: candidates })}</a
+            >
+          {/if}
+          {#if openings.length}
+            <p class="orb-stat-label">{$t('moach.orbit.lookingFor')}</p>
+            {#each openings.slice(0, 2) as o (o.key)}
+              <span class="orb-chip clip" dir="auto">{o.name}</span>
+            {/each}
+            {#if openings.length > 2}
+              <span class="orb-chip muted" dir="ltr">+{openings.length - 2}</span>
+            {/if}
+          {:else if !candidates}
+            <p class="orb-empty">{$t('moach.orbit.lookingForNone')}</p>
+          {/if}
+        {/if}
+        {#snippet actions()}{@render toolLink('resources')}{@render toolLink('events')}{/snippet}
+      </MeOrb>
+    </div>
+
+    <div class="slot value" data-moach-tour="door-value">
+      <MeOrb title={$t('moach.nav.door.value')} accent="#d4af37" href="/moach/{projectId}/sales">
+        {#if income != null}
+          <p class="orb-stat amount">{money(income, null, { fraction: 'whole' })}</p>
+          <p class="orb-stat-label">{$t('moach.orbit.monthIncome')}</p>
+        {/if}
+        {#if myShare != null}
+          <span class="orb-chip">{$t('moach.orbit.myShare', { percent: myShare })}</span>
+        {/if}
+        {#snippet actions()}{@render toolLink('sales')}{@render toolLink('split')}{/snippet}
+      </MeOrb>
+    </div>
+
+    <div class="below">
+      <a class="create" href="/moach/{projectId}/create" data-moach-tour="create">+ {$t('moach.layout.create')}</a>
+      <a class="pill" href="/moach/{projectId}/docs">{$t('moach.layout.docs')}</a>
+      <a class="pill" href="/moach/{projectId}/context">{$t('moach.layout.context')}</a>
+      <button
+        type="button"
+        class="pill"
+        onclick={onOpenTools}
+        title="{$t('moach.nav.allTools')} (Ctrl K)"
+        data-moach-tour="allTools">{$t('moach.nav.allTools')}</button
+      >
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    width: 100%;
+    color: #ede5d8;
+  }
+  .spokes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: rgb(238 232 170 / 0.14);
+    stroke-width: 1;
+    pointer-events: none;
+  }
+
+  /* ── the badge and the ring ── */
+  .cluster {
+    position: relative;
+    width: min(370px, 100%);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    container-type: inline-size;
+    z-index: 2;
+  }
+  .track {
+    position: absolute;
+    inset: 10%;
+    border-radius: 50%;
+    border: 1.5px dashed rgb(238 232 170 / 0.28);
+  }
+  .badge {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .face {
+    position: absolute;
+    z-index: 11;
+    aspect-ratio: 1;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 0;
+    border-radius: 50%;
+    background: #201d19;
+    box-shadow:
+      0 0 0 2px #eee8aa,
+      0 4px 12px rgb(0 0 0 / 0.6);
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .face:hover,
+  .face.selected {
+    transform: translate(-50%, -50%) scale(1.1);
+    z-index: 12;
+  }
+  .face.working {
+    box-shadow:
+      0 0 0 4px #4ade80,
+      0 0 22px rgb(74 222 128 / 0.5);
+  }
+  .face:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+  .face img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .face.more {
+    display: grid;
+    place-items: center;
+    color: #eee8aa;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px dashed rgb(238 232 170 / 0.6);
+  }
+  .mark {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #0f172a;
+  }
+  .mark.timer {
+    top: -3px;
+    inset-inline-start: -3px;
+    background: #22c55e;
+  }
+  /* Viewing now — deliberately not green: green is a running timer. */
+  .mark.here {
+    top: -3px;
+    inset-inline-end: -3px;
+    background: #38bdf8;
+  }
+  .hint {
+    position: absolute;
+    top: calc(100% - 5px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    gap: 3px;
+    padding: 0 5px;
+    border-radius: 999px;
+    border: 1px solid rgb(238 232 170 / 0.25);
+    background: #0e0d0c;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  .hint i {
+    font-style: normal;
+  }
+  .m {
+    color: #4ff0c0;
+  }
+  .r {
+    color: #eee8aa;
+  }
+  .card {
+    position: absolute;
+    z-index: 20;
+    width: max-content;
+    min-width: 150px;
+    max-width: 220px;
+    margin-top: 11cqi;
+    padding: 10px 14px;
+    transform: translateX(-50%);
+    border-radius: 14px;
+    border: 1px solid rgb(238 232 170 / 0.35);
+    background: #171512;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.65);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: start;
+  }
+  .card.above {
+    margin-top: -9cqi;
+    transform: translate(-50%, -100%);
+  }
+  .card p {
+    margin: 0;
+  }
+  .card .name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .card .muted {
+    color: #b7ae9f;
+  }
+  .card a {
+    display: inline-block;
+    margin-top: 6px;
+    padding-block: 4px;
+    font-weight: 700;
+    color: #eee8aa;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ── the circles ──
+     Placed on a 1280×540 stage, in percent. The badge stays at the top of the
+     middle so that a short laptop screen still opens on it; two circles on the
+     start side, three on the end side, none touching. */
+  @media (min-width: 1024px) {
+    .stage {
+      aspect-ratio: 1280 / 540;
+    }
+    .cluster {
+      position: absolute;
+      width: 27.4%;
+      top: 0.9%;
+      inset-inline-start: 36.3%;
+      margin: 0;
+    }
+  }
+  .slot {
+    position: absolute;
+    z-index: 1;
+  }
+  .doing {
+    width: 16.3%;
+    top: 54.8%;
+    inset-inline-end: 1.6%;
+  }
+  .chats {
+    width: 22.7%;
+    top: 0.9%;
+    inset-inline-start: 0.4%;
+  }
+  .people {
+    width: 18.4%;
+    top: 49.4%;
+    inset-inline-start: 15%;
+  }
+  .agree {
+    width: 21.1%;
+    top: 0.9%;
+    inset-inline-end: 0.4%;
+  }
+  .value {
+    width: 16.4%;
+    top: 36.1%;
+    inset-inline-end: 17.6%;
+  }
+  .first {
+    margin: 0;
+    font-size: 0.95em;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
+  .slot .amount {
+    font-size: 1.5em;
+  }
+  .slot .clip {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .threads {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center; /* lines mix scripts: each would pick its own side */
+  }
+  .threads a {
+    display: block;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.82em;
+    line-height: 1.35;
+  }
+  .threads a:hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+  .threads b,
+  .threads span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .threads span {
+    color: #b7ae9f;
+  }
+  .slot button {
+    font-family: inherit;
+  }
+  .below {
+    position: absolute;
+    z-index: 1;
+    top: 72%;
+    inset-inline: 34%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .create {
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: #eee8aa;
+    color: #171512;
+    font-weight: 800;
+    box-shadow: 0 0 24px rgb(238 232 170 / 0.3);
+  }
+  .create:hover {
+    background: #c8155f;
+    color: #eee8aa;
+  }
+  .pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgb(238 232 170 / 0.4);
+    background: rgb(14 13 12 / 0.7);
+    font-family: inherit;
+    color: #eee8aa;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .pill:hover {
+    background: rgb(238 232 170 / 0.15);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .face {
+      transition: none;
+    }
+  }
+</style>

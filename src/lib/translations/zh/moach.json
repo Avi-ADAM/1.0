@@ -836,5 +836,22 @@
     },
     "memberOne": "1 位成员",
     "more": "更多"
+  },
+  "orbit": {
+    "inProgress": "个任务进行中",
+    "monthIncome": "本月收入",
+    "myShare": "我的份额：{{percent}}%",
+    "lookingFor": "里克玛正在寻找",
+    "lookingForNone": "目前没有需要人的任务或资源",
+    "candidates": "{{count}} 位候选人在等待",
+    "candidateOne": "1 位候选人在等待",
+    "general": "公共对话",
+    "missions": "{{count}} 个任务",
+    "missionOne": "1 个任务",
+    "resources": "{{count}} 项资源",
+    "resourceOne": "1 项资源",
+    "givesNothingYet": "还没有任务或资源",
+    "profile": "个人资料",
+    "allMembers": "里克玛的所有成员"
   }
 }

@@ -25,6 +25,7 @@
   import AllToolsDrawer from '$lib/components/moach/AllToolsDrawer.svelte';
   import { DOORS, toolFromPath } from '$lib/moach/nav';
   import { isBusiness } from '$lib/stores/theme.js';
+  import RikmaOrbit from '$lib/components/moach/RikmaOrbit.svelte';
   import PresenceBar from '$lib/components/moach/PresenceBar.svelte';
   import GoldenMeetingMenu from '$lib/components/meetings/GoldenMeetingMenu.svelte';
   import { RikmaPresence } from '$lib/realtime/presence.svelte';
@@ -235,6 +236,8 @@
   let pendingTool = $derived(
     navigating?.to?.url?.pathname ? toolFromPath(navigating.to.url.pathname) : null
   );
+  // The personal theme's home page is the orbit: badge, members, doors as circles.
+  let orbitHome = $derived(!$isBusiness && activeTool === 'main');
   // Only what waits for the member gets a number, never a zero.
   let toolBadges = $derived({ votes: voteCount, wishes: wishCount });
   let toolsOpen = $state(false);
@@ -554,6 +557,86 @@
         </div>
       </div>
     </header>
+    {:else if orbitHome}
+    <!-- Personal home: the rikma is the badge with its members around it, and on
+         a wide screen the doors are circles around them. -->
+    <header class="relative z-10 px-4 pt-3">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3">
+        <div class="relative z-20 flex items-start justify-between gap-2">
+          <button
+            class="flex h-10 w-10 shrink-0 items-center justify-center gap-1 rounded-full border border-gold text-gold transition-colors hover:bg-white/10 hover:text-white sm:w-auto sm:px-3"
+            onclick={backToProjects}
+            title={$t('moach.layout.back')}
+            aria-label={$t('moach.layout.back')}
+          >
+            <svg class="h-5 w-5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+            </svg>
+            <span class="hidden text-sm font-medium sm:inline">{$t('moach.layout.back')}</span>
+          </button>
+          <div class="flex items-start gap-2">
+            <div class="hidden lg:block">
+              <GoldenMeetingMenu
+                {projectId}
+                projectName={projectBase.projectName}
+                memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
+              />
+            </div>
+            <div class="hidden items-center gap-0.5 lg:flex" data-moach-tour="tools">
+              {@render rikmaLinks('w-5 h-5', 'p-2')}
+            </div>
+            <button
+              class="flex h-10 w-10 items-center justify-center rounded-full border border-gold text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-barbi"
+              onclick={startGuide}
+              title={$t('moach.tour.helpBtn')}
+              aria-label={$t('moach.tour.helpBtn')}
+              data-moach-tour="help"
+            >?</button>
+          </div>
+        </div>
+
+        <!-- The corners of the ring are empty, so it rises between the buttons. -->
+        <div class="-mt-10 lg:mt-0">
+          <RikmaOrbit
+            {projectId}
+            projectName={projectBase.projectName ?? ''}
+            logoSrc={getImageUrl(projectBase.profilePic?.data?.attributes?.url)}
+            members={projectBase.user_1s?.data ?? []}
+            uid={data.uid}
+            {activeUserIds}
+            {viewing}
+            {toolBadges}
+            pulse={page.data.pulse ?? null}
+            imageUrl={getImageUrl}
+            onOpenTools={() => (toolsOpen = true)}
+          />
+        </div>
+
+        {#if projectBase.githublink || projectBase.codeLicense}
+          <div class="flex flex-col items-center gap-2">
+            {#if projectBase.githublink}<RikmaRepoLink href={projectBase.githublink} />{/if}
+            <RikmaLicenseBadge
+              license={projectBase.codeLicense}
+              openYears={projectBase.codeLicenseOpenYears}
+              since={projectBase.codeLicenseSince}
+            />
+          </div>
+        {/if}
+        <div class="flex flex-wrap items-center justify-center gap-1 lg:hidden" data-moach-tour="tools">
+          {@render rikmaLinks('w-6 h-6', 'p-2')}
+        </div>
+        {#if presence}
+          <PresenceBar {presence} memberCount={projectBase.user_1s?.data?.length ?? 0} />
+        {/if}
+        <div class="lg:hidden">
+          <GoldenMeetingMenu
+            {projectId}
+            projectName={projectBase.projectName}
+            memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
+          />
+        </div>
+      </div>
+    </header>
     {:else}
     <header class="p-4 relative z-10">
       <div class="max-w-7xl mx-auto flex flex-col gap-4">
@@ -629,8 +712,9 @@
 
     <!-- The doors live outside both headers so that on a phone they stay at the
          top of the screen while the header scrolls away; the bottom of the
-         screen belongs to the site's own bar. -->
-    <div class="moach-doors sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
+         screen belongs to the site's own bar. On the orbit home of a wide
+         screen the circles are the doors, so the row steps aside. -->
+    <div class="moach-doors {orbitHome ? 'lg:hidden' : ''} sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
       <div class="mx-auto max-w-7xl px-2 sm:px-4">
         <MoachDoors
           {projectId}
