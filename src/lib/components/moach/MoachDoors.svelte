@@ -58,11 +58,54 @@
     });
   });
 
+  // The doors row scrolls sideways on a phone. No scrollbar: the side with more
+  // doors fades out instead, and the active door is always scrolled into view.
+  let scroller = $state<HTMLElement | null>(null);
+  let fade = $state({ left: false, right: false });
+  function measure() {
+    const el = scroller;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const moved = Math.abs(el.scrollLeft);
+    const atStart = moved < 4;
+    const atEnd = moved + el.clientWidth >= el.scrollWidth - 4;
+    fade = rtl ? { left: !atEnd, right: !atStart } : { left: !atStart, right: !atEnd };
+  }
+  $effect(() => {
+    const el = scroller;
+    if (!el) return;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  });
+  $effect(() => {
+    const id = activeDoor?.id;
+    const el = scroller;
+    if (!el || !id) return;
+    const door = el.querySelector<HTMLElement>(`[data-moach-tour="door-${id}"]`);
+    if (!door) return;
+    // Only the row moves, never the page.
+    const box = el.getBoundingClientRect();
+    const d = door.getBoundingClientRect();
+    el.scrollBy({ left: d.left + d.width / 2 - (box.left + box.width / 2), behavior: 'smooth' });
+  });
+  let mask = $derived.by(() => {
+    if (!fade.left && !fade.right) return '';
+    const g = `linear-gradient(to right, ${fade.left ? 'transparent' : '#000'} 0, #000 28px, #000 calc(100% - 28px), ${fade.right ? 'transparent' : '#000'} 100%)`;
+    return `-webkit-mask-image:${g};mask-image:${g}`;
+  });
+
   const doorClass =
     'relative flex items-center gap-1.5 px-3 sm:px-4 py-2 text-sm sm:text-lg font-bold whitespace-nowrap border-b-2 transition-colors';
 </script>
 
-<div class="overflow-x-auto pt-2">
+<div
+  class="doors-scroll overflow-x-auto pt-1 sm:pt-2"
+  bind:this={scroller}
+  onscroll={measure}
+  style={mask}
+>
   <nav
     class="mx-auto flex w-max items-center gap-1 border-b border-slate-500/60 px-2 sm:gap-2"
     data-moach-tour="nav"
@@ -128,7 +171,7 @@
 </div>
 
 {#if rowTools.length > 1}
-  <div class="overflow-x-auto">
+  <div class="doors-scroll overflow-x-auto">
     <div class="mx-auto flex w-max gap-2 px-2 py-1">
       {#each rowTools as tool (tool)}
         <a
@@ -149,3 +192,12 @@
     </div>
   </div>
 {/if}
+
+<style>
+  .doors-scroll {
+    scrollbar-width: none;
+  }
+  .doors-scroll::-webkit-scrollbar {
+    display: none;
+  }
+</style>

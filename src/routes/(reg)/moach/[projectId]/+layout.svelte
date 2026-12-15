@@ -250,6 +250,13 @@
     )
   );
   const RESTIME_KEYS = ['feh', 'sth', 'nsh', 'sevend'];
+  /** The business header's phone menu: closes on a tap anywhere else. */
+  /** @type {HTMLDetailsElement | null} */
+  let moreMenu = $state(null);
+  /** @param {MouseEvent} e */
+  function closeMoreMenu(e) {
+    if (moreMenu?.open && !moreMenu.contains(/** @type {Node} */ (e.target))) moreMenu.open = false;
+  }
 
   const backToProjects = () => {
     idPr.set(null);
@@ -433,6 +440,8 @@
           </div>
 {/snippet}
 
+<svelte:window onclick={closeMoreMenu} />
+
 {#if projectBase}
   <Dialog
     bind:showSaveDialog={showGuideDialog}
@@ -461,9 +470,10 @@
     {#if $isBusiness}
     <!-- Business: the whole header is one line (name, members, clock); the
          pulse below it carries what used to fill the screen above the fold. -->
-    <header class="relative z-10 px-4 pt-3">
+    <!-- z-40: its "⋯" menu opens over the doors bar, which is z-30. -->
+    <header class="relative z-40 px-4 pt-3">
       <div class="mx-auto flex max-w-7xl flex-col gap-2">
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-3">
           <button
             class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold text-gold transition-colors hover:bg-white/10 hover:text-white"
             onclick={backToProjects}
@@ -505,14 +515,34 @@
             <div class="hidden items-center sm:flex" dir={$isRtl ? 'rtl' : 'ltr'} data-moach-tour="members">
               {@render memberFaces('h-7 w-7')}
             </div>
-            <GoldenMeetingMenu
-              {projectId}
-              projectName={projectBase.projectName}
-              memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
-            />
-            <div class="flex items-center gap-0.5" data-moach-tour="tools">
+            <div class="hidden sm:block">
+              <GoldenMeetingMenu
+                {projectId}
+                projectName={projectBase.projectName}
+                memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
+              />
+            </div>
+            <div class="hidden items-center gap-0.5 sm:flex" data-moach-tour="tools">
               {@render rikmaLinks('w-5 h-5', 'p-1.5')}
             </div>
+            <!-- Phone: the name keeps the line; links and the meeting fold into "⋯". -->
+            <details class="relative sm:hidden" data-moach-tour="tools" bind:this={moreMenu}>
+              <summary
+                class="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-full border border-gold/60 text-lg leading-none text-gold [&::-webkit-details-marker]:hidden"
+                aria-label={$t('moach.header.more')}
+                title={$t('moach.header.more')}
+              >⋯</summary>
+              <div class="absolute end-0 top-full z-40 mt-2 flex w-max max-w-[80vw] flex-col items-center gap-3 rounded-2xl border border-gold/30 bg-slate-950/95 p-3 shadow-xl">
+                <div class="flex flex-wrap items-center justify-center gap-1">
+                  {@render rikmaLinks('w-6 h-6', 'p-2')}
+                </div>
+                <GoldenMeetingMenu
+                  {projectId}
+                  projectName={projectBase.projectName}
+                  memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
+                />
+              </div>
+            </details>
             <button
               class="flex h-8 w-8 items-center justify-center rounded-full border border-gold text-sm font-bold text-gold transition-colors hover:bg-gold hover:text-barbi"
               onclick={startGuide}
@@ -522,14 +552,6 @@
             >?</button>
           </div>
         </div>
-        <MoachDoors
-          {projectId}
-          projectName={projectBase.projectName ?? ''}
-          {activeTool}
-          {pendingTool}
-          {toolBadges}
-          onOpenTools={() => (toolsOpen = true)}
-        />
       </div>
     </header>
     {:else}
@@ -601,6 +623,15 @@
           memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
         />
 
+      </div>
+    </header>
+    {/if}
+
+    <!-- The doors live outside both headers so that on a phone they stay at the
+         top of the screen while the header scrolls away; the bottom of the
+         screen belongs to the site's own bar. -->
+    <div class="moach-doors sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
+      <div class="mx-auto max-w-7xl px-2 sm:px-4">
         <MoachDoors
           {projectId}
           projectName={projectBase.projectName ?? ''}
@@ -610,8 +641,7 @@
           onOpenTools={() => (toolsOpen = true)}
         />
       </div>
-    </header>
-    {/if}
+    </div>
 
     <main class="max-w-7xl mx-auto p-4">
       {#if spaceNeedsGenesis}

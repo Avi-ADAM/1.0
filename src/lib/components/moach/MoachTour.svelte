@@ -31,7 +31,10 @@
 
   /** @param {{ id: string } | undefined} step */
   function target(step) {
-    return step ? document.querySelector(`[data-moach-tour="${step.id}"]`) : null;
+    if (!step) return null;
+    // A target can exist twice (desktop row and phone menu): point at the one on screen.
+    const all = [...document.querySelectorAll(`[data-moach-tour="${step.id}"]`)];
+    return all.find((el) => el.getClientRects().length > 0) ?? all[0] ?? null;
   }
 
   // Every opening starts from the first step that is actually on the page.
