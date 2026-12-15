@@ -124,6 +124,23 @@ describe('forumAccess', () => {
     expect(normalized?.lastMessage?.message).toBe('hello');
     expect(normalized?.lastMessage?.sentByMe).toBe(true);
   });
+
+  it('shows a rich-text description as plain words in the second line', () => {
+    const mission = (descrip: string) =>
+      normalizeForum(
+        forum('15', {
+          project: { data: project('1', ['1']) },
+          mesimabetahaliches: { data: [{ id: '9', attributes: { name: 'Videos', descrip } }] }
+        }),
+        '1'
+      )?.subtitle;
+
+    expect(mission('<p style="text-align: right">Film &amp; edit</p><p>Short clips</p>')).toBe(
+      'Film & edit Short clips'
+    );
+    // An editor left empty still saves its paragraph — that is no description.
+    expect(mission('<p></p>')).toBe('project-1');
+  });
 });
 
 describe('collectForumEntitiesFromUserSources', () => {

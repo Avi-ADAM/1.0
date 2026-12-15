@@ -1,5 +1,6 @@
 import type { ActionContext, AuthorizationResult } from './types.js';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
+import { stripHtml } from '$lib/utils/stripHtml';
 
 type StrapiLike = {
   execute(
@@ -238,6 +239,8 @@ function forumTitle(kind: ForumKind, attrs: any, projectName: string): string {
   return subject || projectName || 'Forum';
 }
 
+// One line of plain text: descriptions are authored in a rich-text editor, and the
+// inbox and the thread header show this as text, so tags left in would show literally.
 function forumSubtitle(kind: ForumKind, attrs: any, projectName: string): string {
   if (kind === 'wishoffer')
     return attrs?.ratson_proposal?.data?.attributes?.ratson?.data?.attributes?.name || projectName;
@@ -246,10 +249,11 @@ function forumSubtitle(kind: ForumKind, attrs: any, projectName: string): string
     const amount = attrs?.haluka?.data?.attributes?.amount;
     return amount ? `${projectName} · ${amount}` : projectName;
   }
-  if (kind === 'meeting') return attrs?.pgisha?.data?.attributes?.desc || projectName;
+  if (kind === 'meeting') return stripHtml(attrs?.pgisha?.data?.attributes?.desc) || projectName;
   if (kind === 'ask') return projectName;
-  if (kind === 'sheirut') return attrs?.sheiruts?.data?.[0]?.attributes?.descrip || projectName;
-  if (kind === 'mission') return attrs?.mesimabetahaliches?.data?.[0]?.attributes?.descrip || projectName;
+  if (kind === 'sheirut') return stripHtml(attrs?.sheiruts?.data?.[0]?.attributes?.descrip) || projectName;
+  if (kind === 'mission')
+    return stripHtml(attrs?.mesimabetahaliches?.data?.[0]?.attributes?.descrip) || projectName;
   if (kind === 'process') return projectName;
   return projectName;
 }
