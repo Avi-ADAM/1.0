@@ -18,6 +18,8 @@ export async function load({url, data}){
         // /confirm-email lands here after a successful email confirmation when
         // there is no session cookie to continue (a different browser/device).
         confirmed: url.searchParams.get('confirmed') === '1',
+        // Why a Google sign-in came back without a session ($lib/server/googleLogin.js).
+        googleError: url.searchParams.get('google') ?? '',
         // hooks.server.js and the error screens add `expired=1` when they found a
         // dead session, so the page can say why the visitor is here again.
         expired: url.searchParams.get('expired') === '1'

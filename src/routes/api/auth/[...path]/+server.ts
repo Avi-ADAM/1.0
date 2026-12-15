@@ -36,7 +36,10 @@ const ALLOWED: Record<string, AuthAction> = {
   // (PLAN_AI_SIGNUP_CONCIERGE §5.5). A custom route in 1.0b's users-permissions
   // extension; single-use like the stock confirmation, POST so mail scanners
   // (which GET every link) cannot spend it.
-  'email-confirmation-login': { requiresAuth: false, setsSession: true }
+  'email-confirmation-login': { requiresAuth: false, setsSession: true },
+  // Sign-in with Google for an existing member (docs/GOOGLE_LOGIN_SETUP.md).
+  // Strapi verifies the ID token itself, so nothing here has to be trusted.
+  'google-login': { requiresAuth: false, setsSession: true }
 };
 
 /**

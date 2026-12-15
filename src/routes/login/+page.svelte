@@ -36,6 +36,9 @@
   let loginError = $derived(form?.error ?? null);
   // Already filtered by the load — see $lib/auth/redirectTarget.js.
   let redirectTo = $derived(data?.from || '');
+  let googleHref = $derived(
+    `/login/google${redirectTo ? `?from=${encodeURIComponent(redirectTo)}` : ''}`
+  );
 
   const [validity, validate] = createFieldValidator(
     requiredValidator(),
@@ -67,6 +70,24 @@
 {#if data?.confirmed && !loginError}
   <div class="auth-ok" role="status" in:fade>
     {$t('auth.login.emailConfirmed')}
+  </div>
+{/if}
+
+{#if data?.googleError && !loginError}
+  <div class="auth-alert" role="alert" in:fade>
+    {#if data.googleError === 'no_account'}
+      {$t('auth.login.googleNoAccount')}
+      <br />
+      <a href={data?.signupHref || '/'}>{$t('auth.login.signupLink')}</a>
+    {:else if data.googleError === 'not_confirmed'}
+      {$t('auth.login.googleNotConfirmed')}
+      <br />
+      <a href="/confirm-email">{$t('auth.login.googleConfirmLink')}</a>
+    {:else if data.googleError === 'blocked'}
+      {$t('auth.login.googleBlocked')}
+    {:else}
+      {$t('auth.login.googleFailed')}
+    {/if}
   </div>
 {/if}
 
@@ -242,6 +263,39 @@
     {/if}
   </button>
 
+  {#if data?.googleLogin}
+    <div class="auth-divider">{$t('auth.login.or')}</div>
+
+    <!-- A server route that redirects off-site: never preloaded (a hover would
+         start a flow) and never routed on the client. -->
+    <a
+      class="auth-secondary google-button"
+      href={googleHref}
+      data-sveltekit-reload
+      data-sveltekit-preload-data="off"
+    >
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+        <path
+          fill="#EA4335"
+          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+        />
+        <path
+          fill="#4285F4"
+          d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+        />
+        <path
+          fill="#FBBC05"
+          d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
+        />
+        <path
+          fill="#34A853"
+          d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+        />
+      </svg>
+      {$t('auth.login.googleButton')}
+    </a>
+  {/if}
+
   <div class="auth-divider">{$t('auth.login.noAccount')}</div>
 
   <button
@@ -270,6 +324,10 @@
   }
   :global(html.business) .heading-business {
     display: inline;
+  }
+
+  .google-button {
+    gap: 0.6rem;
   }
 
   /* "your session expired" — an explanation, not an error and not good news */
