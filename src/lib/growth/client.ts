@@ -31,6 +31,7 @@ export const KNOWN_ERRORS = [
   'RATE_LIMITED',
   'NOT_CONFIGURED',
   'NOT_FOUND',
+  'LIST_FULL',
   'self',
   'unverified'
 ] as const;

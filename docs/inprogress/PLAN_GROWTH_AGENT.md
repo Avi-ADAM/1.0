@@ -6,6 +6,9 @@
 > active-provider signal (§10.4) are built too; only automated discovery (§10.5) is left of Phase 2. Phase 2 (automated discovery, demand signals, a claim
 > callback) and Phase 3 (follow-up automation, analytics) are not. §10 lists the backend
 > pieces that are missing.
+>
+> **§13 (2026-12-15): every rikma has its own list of possible customers**, in its moach, worked by the
+> members' own Claude. Built, not deployed. **Deploy the Strapi schema first** (§13.5).
 
 The platform team needs to recruit independent businesses and service providers into 1💗1:
 find them, understand what they offer, prepare a profile they can claim, and invite them.
@@ -266,6 +269,8 @@ src/routes/(reg)/growth/        overview, discover, pipeline (?view=research|pro
 src/lib/styles/growth.css
 src/lib/translations/*/growth.json
 src/mastra/tools/growthTools.ts  MCP tools (§8.5)
+src/mastra/tools/customerTools.ts, src/lib/growth/customers.ts + labels.ts,
+src/lib/components/growth/customers/, src/routes/(reg)/moach/[projectId]/prospects/   a rikma's own customers (§13)
 ```
 
 Tests:
@@ -274,3 +279,52 @@ Tests:
 - `src/lib/server/growth/growth.server.test.ts`: file store, operator check, research and outreach agent, and the actions end to end on a memory store, including the do-not-contact doors.
 - `src/lib/components/growth/panels.svelte.test.ts`: the panels render.
 - `src/mastra/tools/growthTools.test.ts`: the MCP tools — operator-only, key scope, dedupe, do-not-contact.
+
+## 13. Possible customers, for every rikma (built 2026-12-15, not deployed)
+
+The pipeline above recruits businesses for the platform, on the platform's AI account. Every rikma can
+now look for **its own customers** the same way, with one difference that decides the rest: **no AI of
+ours runs for it.** The member connects their own Claude over MCP; it searches the web, researches and
+writes in the member's account, and hands the results in. `/moach/<rikma>/prospects` ("לקוחות חדשים",
+behind the *people* door) is where the rikma reads, approves and follows up.
+
+### 13.1 Which list
+
+`growthScope(projectId)` (`config.ts`) is the only place that decides: no id, or the growth rikma's, is
+the platform's pipeline (`rikmaId: null`); any other id is that rikma's list. `checkGrowthAccess` lets
+operators onto the first and any member of the rikma onto the second. The repository is built per list,
+and a prospect of another list does not exist in it: not read, not changed, not counted as a duplicate.
+Opening the tool in the central rikma redirects to `/growth`.
+
+### 13.2 Actions
+
+Six take an optional `projectId`: save, import (also `rows`, up to 50), set stage, log, research
+(`findings`, `pageUrl`), outreach (`submit`). Profile, onboarding and the active check do not: they keep
+the operator rule, and a `projectId` sent to them changes nothing. On a rikma's list, research without
+`findings` and `mode: 'generate'` answer `AGENT_REQUIRED`. The server still reads the page a finding
+cites (behind the same private-address guard) and marks a claim verified only when its quote is there;
+that is a fetch, not a model call. A list holds up to 2000 businesses.
+
+### 13.3 The shorter way
+
+found → researched → message waits for approval → ready to send → sent → interested → customer, or
+closed. The stages are the same enum (`CUSTOMER_STAGES`), with their own words (`growth.customers.*`).
+A message needs no profile and no link, in any site language. A member can also write it by hand.
+Sending stays a person's act: their mail, their WhatsApp, or asking their own Claude to send it.
+An interested business moves to the rikma's leads (`createLead`, `externalId: growth:<id>`).
+
+### 13.4 MCP tools (`src/mastra/tools/customerTools.ts`)
+
+listRikmaProspects, getRikmaProspect, addRikmaProspects, updateRikmaProspect, submitProspectResearch,
+submitProspectMessage (draft / approve), logProspectActivity. Members only (`project: 'member'`), on
+when the module is on. The screen builds the request to paste (who, where, how many) with the rikma's id.
+
+### 13.5 Deploy order
+
+1. **1.0b**: `growth-prospect` gains `rikmaId` (string) and the `lang` enum gains ru, es, fr, zh. Without
+   it every growth query fails, **the central `/growth` included**, because they all name `rikmaId`.
+   No new permissions.
+2. `npm run types:update` and `npm run validate:qids` against the new schema.
+3. **1.0main**. `GROWTH_STORE` / `GROWTH_STATE_DIR` as today; with neither, the tool says it is not switched on.
+
+Existing rows have `rikmaId: null`, which is the central pipeline, so nothing is migrated.

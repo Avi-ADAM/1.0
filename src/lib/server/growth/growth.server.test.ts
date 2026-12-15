@@ -60,7 +60,10 @@ function fakeStrapi() {
     switch (qid) {
       case 'growthProspects':
       case 'growthProspectKeys':
-        return page(rows, v.start, v.limit);
+        return page(rows.filter((r) => r.attributes.rikmaId == null), v.start, v.limit);
+      case 'growthRikmaProspects':
+      case 'growthRikmaProspectKeys':
+        return page(rows.filter((r) => r.attributes.rikmaId === v.rikmaId), v.start, v.limit);
       case 'growthProspectByUid':
         return page(rows.filter((r) => r.attributes.uid === v.uid), 0, 1);
       case 'growthProspectCreate':
@@ -105,6 +108,28 @@ describe('strapi repository', () => {
     const moved = await repo.update(first.id, (x) => ({ ...x, id: 'other' }));
     expect(moved?.id).toBe(first.id);
     expect(f.rows[0].attributes.uid).toBe(first.id);
+  });
+
+  it('keeps every rikma\'s list apart from the pipeline and from each other (§13)', async () => {
+    const f = fakeStrapi();
+    const client = async () => f.client;
+    const central = strapiRepository(client);
+    const mine = strapiRepository(client, undefined, '20');
+    const other = strapiRepository(client, undefined, '30');
+    const p = make('Hotel', { email: 'h@h.co' });
+    await mine.insert([p]);
+    expect((await mine.get(p.id))?.rikmaId).toBe('20');
+    expect([...(await mine.knownKeys())]).toEqual(p.dedupeKeys);
+    for (const repo of [central, other]) {
+      expect(await repo.list()).toEqual([]);
+      expect(await repo.get(p.id)).toBeNull();
+      expect(await repo.update(p.id, (x) => ({ ...x, name: 'stolen' }))).toBeNull();
+      expect((await repo.knownKeys()).size).toBe(0);
+    }
+    // An update cannot move it to another list.
+    await mine.update(p.id, (x) => ({ ...x, rikmaId: null }));
+    expect((await mine.list()).map((x) => x.name)).toEqual(['Hotel']);
+    expect(await central.list()).toEqual([]);
   });
 
   it('a GraphQL error is an error, not an empty pipeline', async () => {

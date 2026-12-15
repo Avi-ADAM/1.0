@@ -9,7 +9,9 @@
 // prospect id, the one /growth/b/[id] carries; Strapi's numeric id stays inside
 // the repository.
 
-const PROSPECT_FIELDS = `uid name website email phone country city region category size notes lang
+// `rikmaId` (§13): null is the platform team's pipeline, else the rikma whose
+// possible customer this is. The two never mix: each list has its own query.
+const PROSPECT_FIELDS = `uid rikmaId name website email phone country city region category size notes lang
         stage furthest stageChangedAt followUpAt nextAction createdByUid openedAt createdAt updatedAt
         services keywords sources fieldSources dedupeKeys research profile outreach onboarding activity`;
 
@@ -19,9 +21,16 @@ export const growthQids = {
     growthProspects(pagination: { limit: 1 }) { data { id } }
   }`,
 
-  // One page of the whole pipeline. The repository walks the pages.
+  // One page of the platform team's pipeline. The repository walks the pages.
   'growthProspects': `query GrowthProspects($start: Int!, $limit: Int!) {
-    growthProspects(sort: ["id:asc"], pagination: { start: $start, limit: $limit }) {
+    growthProspects(filters: { rikmaId: { null: true } }, sort: ["id:asc"], pagination: { start: $start, limit: $limit }) {
+      data { id attributes { ${PROSPECT_FIELDS} } }
+    }
+  }`,
+
+  // The same, for one rikma's possible customers.
+  'growthRikmaProspects': `query GrowthRikmaProspects($rikmaId: String!, $start: Int!, $limit: Int!) {
+    growthProspects(filters: { rikmaId: { eq: $rikmaId } }, sort: ["id:asc"], pagination: { start: $start, limit: $limit }) {
       data { id attributes { ${PROSPECT_FIELDS} } }
     }
   }`,
@@ -34,7 +43,13 @@ export const growthQids = {
 
   // Every stored identity hash, for the duplicate check — nothing else.
   'growthProspectKeys': `query GrowthProspectKeys($start: Int!, $limit: Int!) {
-    growthProspects(sort: ["id:asc"], pagination: { start: $start, limit: $limit }) {
+    growthProspects(filters: { rikmaId: { null: true } }, sort: ["id:asc"], pagination: { start: $start, limit: $limit }) {
+      data { id attributes { dedupeKeys } }
+    }
+  }`,
+
+  'growthRikmaProspectKeys': `query GrowthRikmaProspectKeys($rikmaId: String!, $start: Int!, $limit: Int!) {
+    growthProspects(filters: { rikmaId: { eq: $rikmaId } }, sort: ["id:asc"], pagination: { start: $start, limit: $limit }) {
       data { id attributes { dedupeKeys } }
     }
   }`,

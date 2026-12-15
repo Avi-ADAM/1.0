@@ -77,7 +77,8 @@ describe('AllToolsDrawer', () => {
     render(AllToolsDrawer, { projectId: '7', open: true });
     expect(links()).toContain('/moach/7/code');
     expect(links()).toContain('/moach/7/look');
-    expect(links()).toHaveLength(26);
+    expect(links()).toContain('/moach/7/prospects');
+    expect(links()).toHaveLength(27);
   });
 
   it('filters by what the member types', async () => {

@@ -3,6 +3,7 @@
  * tests share one set of rules (docs/inprogress/PLAN_GROWTH_AGENT.md §3).
  */
 
+import { isLocale, type Locale } from '$lib/i18n/locales.js';
 import { splitList } from './csv';
 import { emailKey, hostKey, identityKeys, phoneKey } from './dedupe';
 import { advanceTo, furthestOf, isClosed, type Stage } from './stages';
@@ -39,8 +40,15 @@ export function safeUrl(raw: string | null | undefined): string | null {
   }
 }
 
-export function asLang(v: unknown, fallback: GrowthLang = 'he'): GrowthLang {
-  return (GROWTH_LANGS as readonly string[]).includes(String(v)) ? (v as GrowthLang) : fallback;
+/** A language the platform's own templates are written in. */
+export function asLang(v: unknown, fallback: Locale = 'he'): GrowthLang {
+  const known = (x: unknown): x is GrowthLang => (GROWTH_LANGS as readonly string[]).includes(String(x));
+  return known(v) ? v : known(fallback) ? fallback : 'en';
+}
+
+/** Any language of the site — what a business is written to in. */
+export function asLocale(v: unknown, fallback: Locale = 'he'): Locale {
+  return isLocale(v) ? v : fallback;
 }
 
 export interface CleanInput {
@@ -56,7 +64,7 @@ export interface CleanInput {
   keywords: string[];
   size: string | null;
   notes: string | null;
-  lang: GrowthLang;
+  lang: Locale;
   source: SourceRef;
 }
 
@@ -102,7 +110,7 @@ export function cleanInput(
       keywords: splitList(input.keywords),
       size: clip(input.size, 40),
       notes: clip(input.notes, LIMITS.notes),
-      lang: asLang(input.lang),
+      lang: asLocale(input.lang),
       source: { kind, label: clip(input.sourceLabel, 200), url: sourceUrl, at: now, by }
     }
   };

@@ -8,6 +8,7 @@
    * server reads it again and decides — duplicates and bad rows are reported
    * per line, never silently dropped.
    */
+  let { rikmaId = null }: { rikmaId?: string | null } = $props();
   let text = $state('');
   let fileName = $state('');
   let preview = $state<CsvImportPreview | null>(null);
@@ -38,7 +39,7 @@
   async function run() {
     busy = true;
     err = null;
-    const r = await runGrowth<NonNullable<typeof result>>('growthImportProspects', { csv: text, fileName });
+    const r = await runGrowth<NonNullable<typeof result>>('growthImportProspects', { projectId: rikmaId ?? undefined, csv: text, fileName });
     busy = false;
     if (r.ok) {
       result = r.data;
@@ -114,7 +115,7 @@
           {/each}
         </ul>
       {/if}
-      {#if result.imported}<a class="sh-btn sh-btn-outline" href="/growth/pipeline?view=research">{$t('growth.csv.goResearch')}</a>{/if}
+      {#if result.imported && !rikmaId}<a class="sh-btn sh-btn-outline" href="/growth/pipeline?view=research">{$t('growth.csv.goResearch')}</a>{/if}
     </div>
   {/if}
 </div>

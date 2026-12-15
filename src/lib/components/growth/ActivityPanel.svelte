@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '$lib/translations';
   import { errorKey, runGrowth } from '$lib/growth/client';
+  import { activityKey, stageKey } from '$lib/growth/labels';
   import type { Prospect } from '$lib/growth/types';
 
   let { prospect, uid }: { prospect: Prospect; uid: string } = $props();
@@ -11,7 +12,7 @@
   async function add() {
     busy = true;
     err = null;
-    const r = await runGrowth('growthLogActivity', { id: prospect.id, kind: 'note', text: note });
+    const r = await runGrowth('growthLogActivity', { projectId: prospect.rikmaId ?? undefined, id: prospect.id, kind: 'note', text: note });
     busy = false;
     if (r.ok) note = '';
     else err = (r as Extract<typeof r, { ok: false }>).code;
@@ -29,8 +30,8 @@
     {#each prospect.activity as a (a.id)}
       <li>
         <span>
-          <strong>{$t(`growth.activity.${a.kind}`)}</strong>
-          {#if a.kind === 'stage' && a.from && a.to}: {$t(`growth.stage.${a.from}`)} → {$t(`growth.stage.${a.to}`)}{/if}
+          <strong>{$t(activityKey(a.kind, prospect.rikmaId))}</strong>
+          {#if a.kind === 'stage' && a.from && a.to}: {$t(stageKey(a.from, prospect.rikmaId))} → {$t(stageKey(a.to, prospect.rikmaId))}{/if}
           {#if a.channel}· {$t(`growth.channel.${a.channel}`)}{/if}
           {#if a.response}· {$t(`growth.response.${a.response}`)}{/if}
         </span>

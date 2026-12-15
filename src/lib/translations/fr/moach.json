@@ -205,7 +205,8 @@
     "vote": "Vote",
     "context": "Travailler avec l’IA",
     "edit": "Détails de la rikma",
-    "look": "Apparence"
+    "look": "Apparence",
+    "prospects": "Nouveaux clients"
   },
   "create": {
     "mission": "Créer une mission",
@@ -800,7 +801,8 @@
       "code": "Dépôts de code connectés",
       "api": "Le travail qui arrive d’autres systèmes",
       "edit": "Nom, image, liens, horloge du consentement",
-      "look": "Adresse, couleurs et design de la page publique"
+      "look": "Adresse, couleurs et design de la page publique",
+      "prospects": "Votre Claude trouve des clients et leur écrit, vous approuvez"
     }
   },
   "pulse": {

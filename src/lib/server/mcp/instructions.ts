@@ -64,6 +64,17 @@ Their profile and their wishes, in conversation:
 - getAssistant kind 'profile' also lists open missions matched to them and rikmas close to them with no such mission yet; for those, the self-nomination page /project/<id>/join lets them offer themselves - the rikma decides. dismissOffer when a suggestion is not for them.`;
 
 /**
+ * Appended while the find-customers tools are exposed (growthMcpEnabled) — the
+ * same reason as above: never name tools the client cannot see.
+ */
+export const FIND_CUSTOMERS_INSTRUCTIONS = `
+
+Finding customers for a rikma (you need to be able to search the web):
+- When a member asks you to find customers for their rikma: learn what it sells and to whom (listRikmaProductsTool, getRikmaContextTool), read who is already listed and how they answered (listRikmaProspectsTool), agree with the member on who to look for and where, then search. Hand in what you found with addRikmaProspectsTool, your research with submitProspectResearchTool and a personal message with submitProspectMessageTool. The members see it all on the rikma's page.
+- Businesses and organisations only, with contact details they publish themselves. Never invent one.
+- A message goes out only after a member read and approved it, one business at a time - never a bulk mailing. The member sends it from their own mail or WhatsApp, or tells you to send it with a mail tool of theirs; then logProspectActivityTool.`;
+
+/**
  * Appended for a client with no account while prepareSignup is exposed
  * (PLAN_AI_SIGNUP_CONCIERGE §5.1).
  */
@@ -83,15 +94,17 @@ export const LAZY_SIGN_IN_INSTRUCTIONS = `
 Signing in:
 - This connection is not signed in to a 1lev1 account yet. getPlatformInfo works as is. The other tools act on the person's own account: when they ask for something that needs it, call the tool - they are asked to connect 1lev1 (sign in, or sign up in the same window) and the call continues once they do.`;
 
-export function mcpInstructions(opts: { rikmaImport: boolean; publicSignup?: boolean; lazySignIn?: boolean }): string {
+export function mcpInstructions(opts: { rikmaImport: boolean; publicSignup?: boolean; lazySignIn?: boolean; findCustomers?: boolean }): string {
+  const customers = opts.findCustomers ? FIND_CUSTOMERS_INSTRUCTIONS : '';
   if (opts.lazySignIn) {
     return (
       MCP_INSTRUCTIONS +
       (opts.rikmaImport ? RIKMA_IMPORT_INSTRUCTIONS : '') +
+      customers +
       LAZY_SIGN_IN_INSTRUCTIONS +
       (opts.publicSignup ? PUBLIC_SIGNUP_INSTRUCTIONS : '')
     );
   }
   if (opts.publicSignup) return MCP_INSTRUCTIONS + PUBLIC_SIGNUP_INSTRUCTIONS;
-  return opts.rikmaImport ? MCP_INSTRUCTIONS + RIKMA_IMPORT_INSTRUCTIONS : MCP_INSTRUCTIONS;
+  return MCP_INSTRUCTIONS + (opts.rikmaImport ? RIKMA_IMPORT_INSTRUCTIONS : '') + customers;
 }

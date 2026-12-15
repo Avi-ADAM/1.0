@@ -34,6 +34,7 @@ describe('moach nav model', () => {
   it('finds the door of a tool, none for settings', () => {
     expect(doorOfTool('votes')?.id).toBe('agree');
     expect(doorOfTool('timers')?.id).toBe('doing');
+    expect(doorOfTool(toolFromPath('/moach/12/prospects/p1'))?.id).toBe('people');
     expect(doorOfTool('code')).toBeNull();
   });
 

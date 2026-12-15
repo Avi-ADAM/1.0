@@ -55,6 +55,8 @@ export async function platformGenerate(): Promise<Generate | null> {
 
 export interface ResearchDeps {
   generate: Generate | null;
+  /** The page to check the claims against, when it is not the business's home page. */
+  readUrl?: string | null;
   readSite?: typeof fetchSiteSummary;
   now?: () => Date;
 }
@@ -66,11 +68,12 @@ export async function researchProspect(p: Prospect, by: string, lang: GrowthLang
   let sourceUrl: string | null = null;
   let sourceTitle: string | null = null;
 
-  if (p.website) {
-    if (NO_FETCH.test(hostKey(p.website) ?? '')) {
+  const page = deps.readUrl || p.website;
+  if (page) {
+    if (NO_FETCH.test(hostKey(page) ?? '')) {
       problems.push('site:not-fetched-social');
     } else {
-      const site = await (deps.readSite ?? fetchSiteSummary)(p.website, { maxChars: 12000 });
+      const site = await (deps.readSite ?? fetchSiteSummary)(page, { maxChars: 12000 });
       if (site.ok) {
         pageText = site.text;
         sourceUrl = site.url;
@@ -134,6 +137,21 @@ export async function researchProspect(p: Prospect, by: string, lang: GrowthLang
     missing,
     confidence: overallConfidence(body, !!sourceUrl)
   };
+}
+
+/**
+ * Research a member's own agent did (§13). No model of ours runs: its findings
+ * take the place of the model's answer and go through the very same door — the
+ * page is read here, and a claim is verified only when its evidence is on it.
+ */
+export function submittedResearch(
+  p: Prospect,
+  by: string,
+  findings: Record<string, unknown>,
+  readUrl: string | null,
+  deps: Pick<ResearchDeps, 'readSite' | 'now'> = {}
+): Promise<Research> {
+  return researchProspect(p, by, 'en', { ...deps, readUrl, generate: async () => JSON.stringify(findings) });
 }
 
 function outreachPrompt(p: Prospect, lang: GrowthLang, examples: OutreachVariant[]): string {

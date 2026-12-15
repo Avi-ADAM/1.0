@@ -55,6 +55,7 @@ export function fromStrapi(row: any): Prospect {
   const createdAt = a.openedAt ?? a.createdAt ?? new Date(0).toISOString();
   return {
     id: String(a.uid),
+    rikmaId: a.rikmaId ?? null,
     createdAt,
     updatedAt: a.updatedAt ?? createdAt,
     createdBy: a.createdByUid ?? null,
@@ -91,6 +92,7 @@ export function fromStrapi(row: any): Prospect {
 export function toStrapi(p: Prospect): Record<string, unknown> {
   return {
     uid: p.id,
+    rikmaId: p.rikmaId ?? null,
     name: p.name,
     website: p.website,
     email: p.email,
@@ -124,14 +126,16 @@ export function toStrapi(p: Prospect): Record<string, unknown> {
 
 export function strapiRepository(
   client: () => Promise<GrowthStrapi>,
-  fetchFn?: typeof globalThis.fetch
+  fetchFn?: typeof globalThis.fetch,
+  /** Whose list (§13): null = the platform team's pipeline, else one rikma's. */
+  rikmaId: string | null = null
 ): ProspectRepository {
   const run = async (qid: string, vars: Record<string, unknown>) => (await client()).execute(qid, vars, undefined, fetchFn);
 
   async function walk(qid: string): Promise<any[]> {
     const out: any[] = [];
     for (let start = 0; ; start += PAGE) {
-      const page = rows(await run(qid, { start, limit: PAGE }), qid);
+      const page = rows(await run(qid, { ...(rikmaId ? { rikmaId } : {}), start, limit: PAGE }), qid);
       out.push(...page);
       if (page.length < PAGE) return out;
     }
@@ -140,7 +144,9 @@ export function strapiRepository(
   async function findRow(uid: string): Promise<any | null> {
     if (!uid) return null;
     const found = rows(await run('growthProspectByUid', { uid }), 'growthProspectByUid');
-    return found[0] ?? null;
+    // Another list's prospect does not exist here.
+    const row = found[0];
+    return row && (row.attributes?.rikmaId ?? null) === rikmaId ? row : null;
   }
 
   const locks = new Map<string, Promise<unknown>>();
@@ -156,7 +162,7 @@ export function strapiRepository(
   }
 
   return {
-    list: async () => (await walk('growthProspects')).map(fromStrapi),
+    list: async () => (await walk(rikmaId ? 'growthRikmaProspects' : 'growthProspects')).map(fromStrapi),
     get: async (id) => {
       const row = await findRow(String(id));
       return row ? fromStrapi(row) : null;
@@ -165,7 +171,7 @@ export function strapiRepository(
       // One row at a time, in order: a failure stops the import where it is,
       // and the rows already written are real rows, not a half-written file.
       for (const p of list) {
-        idOf(await run('growthProspectCreate', { data: toStrapi(p) }), 'createGrowthProspect', 'growthProspectCreate');
+        idOf(await run('growthProspectCreate', { data: toStrapi({ ...p, rikmaId }) }), 'createGrowthProspect', 'growthProspectCreate');
       }
     },
     update: (id, fn) =>
@@ -173,12 +179,12 @@ export function strapiRepository(
         const row = await findRow(String(id));
         if (!row) return null;
         const next = fn(fromStrapi(row));
-        // The app's id never changes, whatever `fn` returned.
-        const data = { ...toStrapi(next), uid: String(id) };
+        // The app's id and the list never change, whatever `fn` returned.
+        const data = { ...toStrapi(next), uid: String(id), rikmaId };
         idOf(await run('growthProspectUpdate', { id: String(row.id), data }), 'updateGrowthProspect', 'growthProspectUpdate');
-        return { ...next, id: String(id) };
+        return { ...next, id: String(id), rikmaId };
       }),
     knownKeys: async () =>
-      new Set((await walk('growthProspectKeys')).flatMap((r) => arr<string>(r?.attributes?.dedupeKeys)))
+      new Set((await walk(rikmaId ? 'growthRikmaProspectKeys' : 'growthProspectKeys')).flatMap((r) => arr<string>(r?.attributes?.dedupeKeys)))
   };
 }

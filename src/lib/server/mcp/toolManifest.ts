@@ -154,6 +154,15 @@ import {
   growthCheckActiveTool,
   growthMcpEnabled
 } from '../../../mastra/tools/growthTools';
+import {
+  listRikmaProspectsTool,
+  getRikmaProspectTool,
+  addRikmaProspectsTool,
+  updateRikmaProspectTool,
+  submitProspectResearchTool,
+  submitProspectMessageTool,
+  logProspectActivityTool
+} from '../../../mastra/tools/customerTools';
 
 export interface McpManifestEntry extends McpToolPolicy {
   tool: { id: string; [k: string]: any };
@@ -480,6 +489,17 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   createUploadSessionTool: { tool: createUploadSessionTool, title: 'Create a picture upload link', tier: 'selfWrite', project: 'member' },
   getUploadSessionTool: { tool: getUploadSessionTool, title: 'Read an upload link', tier: 'read' },
   uploadMediaFromUrlTool: { tool: uploadMediaFromUrlTool, title: 'Upload a picture from a URL', tier: 'selfWrite', project: 'member' },
+
+  // --- Finding customers (PLAN_GROWTH_AGENT §13): any rikma's members, from their own
+  // agent. It searches, researches and writes; these only store what it hands in. No
+  // platform model runs, and nothing in it contacts a business.
+  listRikmaProspectsTool: { tool: listRikmaProspectsTool, title: 'Find customers: the list', tier: 'read', project: 'member', enabled: growthMcpEnabled },
+  getRikmaProspectTool: { tool: getRikmaProspectTool, title: 'Find customers: read a business', tier: 'read', project: 'member', enabled: growthMcpEnabled },
+  addRikmaProspectsTool: { tool: addRikmaProspectsTool, title: 'Find customers: add businesses', tier: 'selfWrite', project: 'member', enabled: growthMcpEnabled },
+  updateRikmaProspectTool: { tool: updateRikmaProspectTool, title: 'Find customers: correct details', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  submitProspectResearchTool: { tool: submitProspectResearchTool, title: 'Find customers: hand in research', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  submitProspectMessageTool: { tool: submitProspectMessageTool, title: 'Find customers: draft or approve a message', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  logProspectActivityTool: { tool: logProspectActivityTool, title: 'Find customers: log contact or response', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
 
   // --- Growth Agent (PLAN_GROWTH_AGENT §8.5): the platform team's business-acquisition
   // pipeline. No projectId input — the rikma is GROWTH_PROJECT_ID — so each tool checks

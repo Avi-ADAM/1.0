@@ -457,7 +457,8 @@
     "NOT_FOUND": "This business is no longer in the pipeline.",
     "self": "That is your own email — the link is for the business owner.",
     "unverified": "We could not confirm this email right now. Try again.",
-    "generic": "Something went wrong. Try again."
+    "generic": "Something went wrong. Try again.",
+    "LIST_FULL": "The list is full."
   },
   "demand": {
     "title": "What customers are asking for",
@@ -479,5 +480,104 @@
     "checkedAt": "checked {{date}}",
     "never": "The rikma's activity was not checked yet.",
     "check": "Check now"
+  },
+  "customers": {
+    "ask": {
+      "again": "Search again with Claude",
+      "title": "2. Who to look for?",
+      "who": "Kind of customer",
+      "whoHint": "For example: small hotels that host workshops",
+      "where": "Where",
+      "whereHint": "City, region or country",
+      "anywhere": "anywhere",
+      "anyone": "whoever what the rikma sells is right for",
+      "count": "How many businesses",
+      "body": "Copy the request and paste it into Claude. What it finds appears here.",
+      "copy": "Copy the request for Claude",
+      "copied": "Copied, now paste it into Claude",
+      "open": "Open Claude",
+      "show": "What the request says"
+    },
+    "title": "New customers",
+    "subtitle": "Your own Claude searches the web for businesses that may need what {{name}} offers, and writes to each one personally. Here you read, approve and follow up.",
+    "access": {
+      "unavailable": {
+        "title": "This list is not available right now",
+        "body": "We could not open the customer list. Try again in a minute."
+      },
+      "not_configured": {
+        "title": "This tool is not switched on yet",
+        "body": "Finding customers is not available on this site yet."
+      }
+    },
+    "connect": {
+      "title": "1. Connect your Claude, once",
+      "body": "The search and the writing run on your own Claude account. What it finds is saved straight to this list, and only the rikma's members see it.",
+      "app": "Claude on the web or in the app",
+      "code": "Claude Code"
+    },
+    "prompt": {
+      "search": "Search the web for possible customers for the rikma \"{{name}}\" on 1lev1 (projectId: {{projectId}}). Who to look for: {{who}}. Where: {{where}}. About {{count}} businesses. Work with the 1lev1 tools: first read what the rikma sells and who is already on the list, then search, add what you found to the list, research each business and write it a personal email. Do not send anything: I read and approve every message.",
+      "research": "Research the business \"{{business}}\" (prospectId: {{prospectId}}) on the customer list of the rikma \"{{name}}\" on 1lev1 (projectId: {{projectId}}): read its website and hand in the research with the 1lev1 tools, including why what the rikma sells may suit it.",
+      "write": "Write a personal message to the business \"{{business}}\" (prospectId: {{prospectId}}) from the rikma \"{{name}}\" on 1lev1 (projectId: {{projectId}}), based on the research and on what the rikma sells. Hand in an email and a short WhatsApp version with the 1lev1 tools. Do not send it.",
+      "send": "Send from my email the message I approved for the business \"{{business}}\" (prospectId: {{prospectId}}) in the rikma \"{{name}}\" on 1lev1 (projectId: {{projectId}}), exactly as approved. Once it is sent, record it with the 1lev1 tools."
+    },
+    "rules": "Write only to businesses and organisations, using details they publish themselves. Each message is for one business and goes out only after one of you approved it. Whoever asks not to be contacted is not contacted again. Your country's e-mail marketing laws apply to the sender.",
+    "view": {
+      "all": "All",
+      "prepare": "To prepare",
+      "approve": "To approve",
+      "send": "To send",
+      "sent": "Sent",
+      "followups": "Follow up",
+      "interested": "Interested",
+      "customers": "Customers",
+      "closed": "Closed"
+    },
+    "stage": {
+      "discovered": "Found",
+      "researched": "Researched",
+      "awaitingApproval": "Message waiting for approval",
+      "invitationReady": "Ready to send",
+      "invitationSent": "Sent",
+      "interested": "Interested",
+      "joined": "Customer",
+      "declined": "Not interested",
+      "doNotContact": "Do not contact"
+    },
+    "activity": {
+      "outreachDrafted": "Message drafted",
+      "outreachApproved": "Message approved"
+    },
+    "empty": "No businesses here yet. Connect Claude, write who to look for, and it will fill the list.",
+    "noneHere": "No businesses at this step right now.",
+    "search": "Search the list",
+    "step": "Step",
+    "contact": "Contact details",
+    "noContact": "None yet",
+    "add": {
+      "title": "Add by hand or from a file"
+    },
+    "back": "All customers",
+    "record": "Business details",
+    "research": {
+      "title": "What Claude learned about them",
+      "empty": "Not researched yet. Copy the request, and Claude will read their site and say why you may suit them.",
+      "fit": "Why this may suit them",
+      "offers": "What to offer them"
+    },
+    "message": {
+      "title": "The message to them",
+      "empty": "Ask Claude to write it, or write it here yourself.",
+      "byClaude": "To send through Claude: if your mailbox is connected to it, copy it this request.",
+      "closedBody": "No messages and no follow-ups. To reopen, change the step and say why."
+    },
+    "lead": {
+      "title": "They are interested",
+      "body": "Move them to the rikma's leads and go on from there to an offer and a sale. A follow-up task is opened.",
+      "button": "Move to leads",
+      "needContact": "Moving to leads needs an email or a phone.",
+      "source": "Customer search"
+    }
   }
 }

@@ -457,7 +457,8 @@
     "NOT_FOUND": "Cette entreprise n’est plus dans le pipeline.",
     "self": "C’est votre propre e-mail — le lien est destiné au propriétaire de l’entreprise.",
     "unverified": "Nous n’avons pas pu confirmer cet e-mail pour l’instant. Réessayez.",
-    "generic": "Une erreur s’est produite. Réessayez."
+    "generic": "Une erreur s’est produite. Réessayez.",
+    "LIST_FULL": "La liste est pleine."
   },
   "demand": {
     "title": "Ce que demandent les clients",
@@ -479,5 +480,104 @@
     "checkedAt": "vérifié le {{date}}",
     "never": "L’activité de la rikma n’a pas encore été vérifiée.",
     "check": "Vérifier maintenant"
+  },
+  "customers": {
+    "ask": {
+      "again": "Nouvelle recherche avec Claude",
+      "title": "2. Qui chercher ?",
+      "who": "Type de clients",
+      "whoHint": "Par exemple : de petits hôtels qui accueillent des ateliers",
+      "where": "Où",
+      "whereHint": "Ville, région ou pays",
+      "anywhere": "partout",
+      "anyone": "ceux à qui convient ce que vend la rikma",
+      "count": "Combien d’entreprises",
+      "body": "Copiez la demande et collez-la dans Claude. Ce qu’il trouve apparaît ici.",
+      "copy": "Copier la demande pour Claude",
+      "copied": "Copié, collez-le dans Claude",
+      "open": "Ouvrir Claude",
+      "show": "Ce que dit la demande"
+    },
+    "title": "Nouveaux clients",
+    "subtitle": "Votre propre Claude cherche sur le web des entreprises à qui ce que propose {{name}} peut convenir, et écrit à chacune séparément. Ici, vous lisez, approuvez et suivez.",
+    "access": {
+      "unavailable": {
+        "title": "La liste n’est pas disponible pour le moment",
+        "body": "Nous n’avons pas pu ouvrir la liste des clients. Réessayez dans une minute."
+      },
+      "not_configured": {
+        "title": "Cet outil n’est pas encore activé",
+        "body": "La recherche de clients n’est pas encore disponible sur ce site."
+      }
+    },
+    "connect": {
+      "title": "1. Connectez votre Claude, une seule fois",
+      "body": "La recherche et la rédaction se font avec votre propre compte Claude. Ce qu’il trouve est enregistré directement dans cette liste, visible des seuls membres de la rikma.",
+      "app": "Claude sur le web ou dans l’application",
+      "code": "Claude Code"
+    },
+    "prompt": {
+      "search": "Cherche sur le web des clients possibles pour la rikma « {{name}} » sur 1lev1 (projectId : {{projectId}}). Qui chercher : {{who}}. Où : {{where}}. Environ {{count}} entreprises. Travaille avec les outils 1lev1 : lis d’abord ce que vend la rikma et qui est déjà dans la liste, puis cherche, ajoute ce que tu trouves à la liste, étudie chaque entreprise et écris-lui un e-mail personnel. N’envoie rien : je lis et j’approuve chaque message.",
+      "research": "Étudie l’entreprise « {{business}} » (prospectId : {{prospectId}}) dans la liste de clients de la rikma « {{name}} » sur 1lev1 (projectId : {{projectId}}) : lis son site et remets l’étude avec les outils 1lev1, y compris pourquoi ce que vend la rikma peut lui convenir.",
+      "write": "Écris un message personnel à l’entreprise « {{business}} » (prospectId : {{prospectId}}) de la part de la rikma « {{name}} » sur 1lev1 (projectId : {{projectId}}), d’après l’étude et ce que vend la rikma. Remets un e-mail et une version courte pour WhatsApp avec les outils 1lev1. Ne l’envoie pas.",
+      "send": "Envoie depuis mon adresse e-mail le message que j’ai approuvé pour l’entreprise « {{business}} » (prospectId : {{prospectId}}) dans la rikma « {{name}} » sur 1lev1 (projectId : {{projectId}}), exactement tel qu’approuvé. Une fois envoyé, note-le avec les outils 1lev1."
+    },
+    "rules": "N’écrivez qu’à des entreprises et des organisations, avec les coordonnées qu’elles publient elles-mêmes. Chaque message est écrit pour une seule entreprise et ne part qu’après l’accord de l’un de vous. Qui demande à ne plus être contacté ne l’est plus. Les lois de votre pays sur la prospection s’appliquent à l’expéditeur.",
+    "view": {
+      "all": "Tous",
+      "prepare": "À préparer",
+      "approve": "À approuver",
+      "send": "À envoyer",
+      "sent": "Envoyés",
+      "followups": "À relancer",
+      "interested": "Intéressés",
+      "customers": "Clients",
+      "closed": "Fermés"
+    },
+    "stage": {
+      "discovered": "Trouvée",
+      "researched": "Étudiée",
+      "awaitingApproval": "Message à approuver",
+      "invitationReady": "Prêt à envoyer",
+      "invitationSent": "Envoyé",
+      "interested": "Intéressée",
+      "joined": "Client",
+      "declined": "Pas intéressée",
+      "doNotContact": "Ne pas contacter"
+    },
+    "activity": {
+      "outreachDrafted": "Message rédigé",
+      "outreachApproved": "Message approuvé"
+    },
+    "empty": "Aucune entreprise pour l’instant. Connectez Claude, écrivez qui chercher, et il remplira la liste.",
+    "noneHere": "Aucune entreprise à cette étape pour le moment.",
+    "search": "Chercher dans la liste",
+    "step": "Étape",
+    "contact": "Coordonnées",
+    "noContact": "Pas encore",
+    "add": {
+      "title": "Ajouter à la main ou depuis un fichier"
+    },
+    "back": "Tous les clients",
+    "record": "Fiche de l’entreprise",
+    "research": {
+      "title": "Ce que Claude a appris",
+      "empty": "Pas encore étudiée. Copiez la demande : Claude lira leur site et dira en quoi vous pouvez leur convenir.",
+      "fit": "Pourquoi cela peut leur convenir",
+      "offers": "Que leur proposer"
+    },
+    "message": {
+      "title": "Le message pour eux",
+      "empty": "Demandez à Claude de l’écrire, ou écrivez-le ici vous-même.",
+      "byClaude": "Pour envoyer avec Claude : si votre messagerie y est connectée, copiez-lui cette demande.",
+      "closedBody": "Ni message ni relance. Pour rouvrir, changez l’étape et dites pourquoi."
+    },
+    "lead": {
+      "title": "Ils sont intéressés",
+      "body": "Passez-les dans les prospects de la rikma, puis continuez jusqu’à l’offre et la vente. Une tâche de suivi est ouverte.",
+      "button": "Passer en prospects",
+      "needContact": "Il faut un e-mail ou un téléphone.",
+      "source": "Recherche de clients"
+    }
   }
 }

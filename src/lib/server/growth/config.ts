@@ -34,6 +34,17 @@ export function growthProjectId(): string {
   return String(env.GROWTH_PROJECT_ID || env.DEMO_CENTRAL_PROJECT_ID || DEFAULT_CENTRAL_PROJECT_ID).trim();
 }
 
+/**
+ * Whose list a call works on (§13). `null` is the platform team's own pipeline —
+ * no projectId, or the growth rikma's — and any other id is that rikma's list of
+ * possible customers. Every gate, action and store read goes through this one
+ * function, so they cannot disagree about which list an id means.
+ */
+export function growthScope(projectId: unknown): string | null {
+  const pid = String(projectId ?? '').trim();
+  return !pid || pid === growthProjectId() ? null : pid;
+}
+
 export function growthOperatorIds(): string[] {
   return String(env.GROWTH_OPERATOR_IDS ?? '')
     .split(',')

@@ -872,6 +872,8 @@ export const qidsAccess = {
   'growthProspects': { allow: ['serviceAdmin'] },
   'growthProspectByUid': { allow: ['serviceAdmin'] },
   'growthProspectKeys': { allow: ['serviceAdmin'] },
+  'growthRikmaProspects': { allow: ['serviceAdmin'] },
+  'growthRikmaProspectKeys': { allow: ['serviceAdmin'] },
   'growthProspectCreate': { allow: ['serviceAdmin'] },
   'growthProspectUpdate': { allow: ['serviceAdmin'] },
   // Open wishes reduced to counts for the growth operators (server/growth/demand.ts).

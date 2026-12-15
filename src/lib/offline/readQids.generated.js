@@ -411,6 +411,8 @@ export const READ_QIDS = [
   "growthProspects",
   "growthProspectsSchema",
   "growthRikmaActivity",
+  "growthRikmaProspectKeys",
+  "growthRikmaProspects",
   "ivoryWorkStatus",
   "lapsedAskForRevival",
   "leadAskProduct",

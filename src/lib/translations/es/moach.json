@@ -205,7 +205,8 @@
     "vote": "Votación",
     "context": "Trabajar con IA",
     "edit": "Datos de la rikma",
-    "look": "Aspecto"
+    "look": "Aspecto",
+    "prospects": "Clientes nuevos"
   },
   "create": {
     "mission": "Crear una misión",
@@ -800,7 +801,8 @@
       "code": "Repositorios de código conectados",
       "api": "Trabajo que llega de otros sistemas",
       "edit": "Nombre, imagen, enlaces, reloj de consenso",
-      "look": "Dirección, colores y diseño de la página pública"
+      "look": "Dirección, colores y diseño de la página pública",
+      "prospects": "Tu Claude encuentra clientes y les escribe, tú apruebas"
     }
   },
   "pulse": {

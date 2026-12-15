@@ -110,22 +110,55 @@ export function fileRepository(dir: string): ProspectRepository {
   return makeRepo(read, write);
 }
 
-let shared: { key: string; repo: ProspectRepository } | null = null;
+/**
+ * One list inside a store that holds many (§13): `null` is the platform team's
+ * pipeline, anything else one rikma's possible customers. A prospect of another
+ * list does not exist here — not read, not changed, not counted as a duplicate.
+ */
+export function scopedRepository(base: ProspectRepository, rikmaId: string | null): ProspectRepository {
+  const mine = (p: Prospect) => (p.rikmaId ?? null) === rikmaId;
+  const list = async () => (await base.list()).filter(mine);
+  return {
+    list,
+    get: async (id) => {
+      const p = await base.get(id);
+      return p && mine(p) ? p : null;
+    },
+    insert: (rows) => base.insert(rows.map((p) => ({ ...p, rikmaId }))),
+    update: async (id, fn) => {
+      const p = await base.get(id);
+      // An update never moves a prospect to another list.
+      return p && mine(p) ? base.update(id, (cur) => ({ ...fn(cur), rikmaId })) : null;
+    },
+    knownKeys: async () => new Set((await list()).flatMap((p) => p.dedupeKeys))
+  };
+}
+
+let file: { dir: string; repo: ProspectRepository } | null = null;
+const strapiRepos = new Map<string, ProspectRepository>();
 let override: ProspectRepository | null = null;
 
-/** The configured store, or null when the module is off. */
-export function growthRepository(): ProspectRepository | null {
-  if (override) return override;
+/**
+ * One list of the configured store, or null when the module is off. `rikmaId`
+ * comes from `growthScope` (config.ts); without it, the platform team's pipeline.
+ */
+export function growthRepository(rikmaId: string | null = null): ProspectRepository | null {
+  if (override) return scopedRepository(override, rikmaId);
   const kind = growthStoreKind();
   if (!kind) return null;
-  const key = kind === 'strapi' ? 'strapi' : `file:${growthStateDir()}`;
-  if (shared?.key === key) return shared.repo;
-  const repo =
-    kind === 'strapi'
-      ? // Lazy: the action system imports this module, so the client cannot be a static import.
-        strapiRepository(async () => (await import('$lib/server/actions/index.js')).strapiClient)
-      : fileRepository(growthStateDir());
-  shared = { key, repo };
+  if (kind === 'file') {
+    const dir = growthStateDir();
+    if (file?.dir !== dir) file = { dir, repo: fileRepository(dir) };
+    return scopedRepository(file.repo, rikmaId);
+  }
+  // Kept per list: the repository serialises the updates of one prospect.
+  const key = rikmaId ?? '';
+  let repo = strapiRepos.get(key);
+  if (!repo) {
+    // Lazy: the action system imports this module, so the client cannot be a static import.
+    repo = strapiRepository(async () => (await import('$lib/server/actions/index.js')).strapiClient, undefined, rikmaId);
+    strapiRepos.set(key, repo);
+  }
   return repo;
 }
 

@@ -371,9 +371,9 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             instructions: isRejected(verdict)
                 ? undefined
                 : user
-                    ? mcpInstructions({ rikmaImport: assistantMcpEnabled() })
+                    ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), findCustomers: growthMcpEnabled() })
                     : lazy
-                        ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), publicSignup: assistantMcpEnabled(), lazySignIn: true })
+                        ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), publicSignup: assistantMcpEnabled(), lazySignIn: true, findCustomers: growthMcpEnabled() })
                         : mcpInstructions({ rikmaImport: false, publicSignup: assistantMcpEnabled() }),
             // Clients still on the 2025 protocol (they open with `initialize`:
             // the claude.ai connector, Claude Desktop, Claude Code, Cursor…) are

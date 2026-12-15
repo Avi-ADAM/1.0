@@ -205,7 +205,8 @@
     "vote": "Vote",
     "context": "Working with AI",
     "edit": "Rikma details",
-    "look": "Look"
+    "look": "Look",
+    "prospects": "New customers"
   },
   "create": {
     "mission": "Create Mission",
@@ -800,7 +801,8 @@
       "code": "Connected code repositories",
       "api": "Work arriving from other systems",
       "edit": "Name, picture, links, consent clock",
-      "look": "Address, colours and public page design"
+      "look": "Address, colours and public page design",
+      "prospects": "Your Claude finds customers and writes to them, you approve"
     }
   },
   "pulse": {

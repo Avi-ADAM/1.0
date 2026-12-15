@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it, vi } from 'vitest';
-import { render } from '@testing-library/svelte';
+import { fireEvent, render } from '@testing-library/svelte';
 import { readable } from 'svelte/store';
 
 vi.mock('$lib/translations', () => ({
@@ -20,6 +20,8 @@ import ResearchPanel from './ResearchPanel.svelte';
 import ProfilePanel from './ProfilePanel.svelte';
 import OutreachPanel from './OutreachPanel.svelte';
 import ActivityPanel from './ActivityPanel.svelte';
+import MessagePanel from './customers/MessagePanel.svelte';
+import { executeAction } from '$lib/client/actionClient';
 import { cleanInput, newProspect, setStage } from '$lib/growth/prospect';
 import { draftProfile } from '$lib/growth/profile';
 import { templateVariants } from '$lib/growth/outreach';
@@ -102,5 +104,35 @@ describe('growth panels', () => {
     const { container } = render(ActivityPanel, { prospect: fixture(), uid: 'u1' });
     expect(container.textContent).toContain('growth.activity.created');
     expect(container.textContent).toContain('growth.log.you');
+  });
+
+  describe("on a rikma's own list (§13)", () => {
+    const customer = (): Prospect => ({ ...fixture(), rikmaId: '20', profile: null, research: null, outreach: null });
+
+    it("research has no run button: it is the member's own Claude that looks", () => {
+      const { container } = render(ResearchPanel, { prospect: customer() });
+      expect(container.textContent).toContain('growth.customers.research.empty');
+      expect(container.querySelectorAll('button')).toHaveLength(0);
+    });
+
+    it('a message can be written by hand and approved, with no profile and on that list', async () => {
+      const { container, getByText } = render(MessagePanel, { prospect: customer(), phoneDigits: null, projectName: 'Clay' });
+      expect(container.textContent).not.toContain('growth.outreach.generate');
+      await fireEvent.input(container.querySelector('textarea')!, { target: { value: 'Hello' } });
+      await fireEvent.click(getByText('growth.outreach.approve'));
+      expect(executeAction).toHaveBeenLastCalledWith(
+        'growthOutreach',
+        expect.objectContaining({ projectId: '20', mode: 'approve', kind: 'email', body: 'Hello' })
+      );
+    });
+
+    it('an approved email offers the member\'s own mail, and their Claude to send it', () => {
+      const f = fixture();
+      const p: Prospect = { ...customer(), outreach: { generatedAt: NOW, variants: [], approved: { ...f.outreach!.approved!, kind: 'email', body: 'Hello there' } } };
+      const { container } = render(MessagePanel, { prospect: p, phoneDigits: null, projectName: 'Clay' });
+      expect(container.querySelector('a[href^="mailto:info@shir.co.il"]')).toBeTruthy();
+      expect(container.textContent).toContain('growth.customers.prompt.send');
+      expect(container.textContent).not.toContain('growth.send.noLink');
+    });
   });
 });

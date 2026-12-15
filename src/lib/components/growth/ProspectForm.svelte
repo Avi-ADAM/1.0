@@ -2,10 +2,12 @@
   import { goto } from '$app/navigation';
   import { t } from '$lib/translations';
   import { errorKey, runGrowth } from '$lib/growth/client';
+  import { prospectHref } from '$lib/growth/labels';
   import { GROWTH_LANGS, SOURCE_KINDS, type Prospect } from '$lib/growth/types';
+  import { CODES, NATIVE_NAMES } from '$lib/i18n/locales.js';
 
-  /** Add a business by hand, or edit one (`prospect` given). */
-  let { prospect = null, ondone }: { prospect?: Prospect | null; ondone?: () => void } = $props();
+  /** Add a business by hand, or edit one (`prospect` given). `rikmaId`: on that rikma's list of possible customers. */
+  let { prospect = null, rikmaId = null, ondone }: { prospect?: Prospect | null; rikmaId?: string | null; ondone?: () => void } = $props();
 
   const init = () => ({
     name: prospect?.name ?? '',
@@ -36,6 +38,7 @@
     err = null;
     dup = null;
     const r = await runGrowth<{ id: string; duplicated?: boolean }>('growthSaveProspect', {
+      projectId: rikmaId ?? undefined,
       ...(prospect ? { id: prospect.id } : {}),
       prospect: { ...f }
     });
@@ -52,7 +55,7 @@
       return;
     }
     if (prospect) ondone?.();
-    else goto(`/growth/b/${r.data.id}`);
+    else goto(prospectHref(r.data.id, rikmaId));
   }
 </script>
 
@@ -108,7 +111,11 @@
   <label class="sh-field">
     {$t('growth.form.lang')}
     <select class="sh-input" bind:value={f.lang}>
-      {#each GROWTH_LANGS as l (l)}<option value={l}>{$t(`growth.lang.${l}`)}</option>{/each}
+      {#if rikmaId}
+        {#each CODES as l (l)}<option value={l}>{NATIVE_NAMES[l]}</option>{/each}
+      {:else}
+        {#each GROWTH_LANGS as l (l)}<option value={l}>{$t(`growth.lang.${l}`)}</option>{/each}
+      {/if}
     </select>
   </label>
   <label class="sh-field">
@@ -136,7 +143,7 @@
     {#if err}
       <span class="gr-error" role="alert">
         {$t(errorKey(err))}
-        {#if dup}<a href="/growth/b/{dup.id}">{$t('growth.form.openExisting')}</a>{/if}
+        {#if dup}<a href={prospectHref(dup.id, rikmaId)}>{$t('growth.form.openExisting')}</a>{/if}
       </span>
     {/if}
   </div>

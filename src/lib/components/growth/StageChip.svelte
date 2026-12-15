@@ -1,8 +1,9 @@
 <script lang="ts">
   import { t } from '$lib/translations';
+  import { stageKey } from '$lib/growth/labels';
   import type { Stage } from '$lib/growth/stages';
 
-  let { stage }: { stage: Stage } = $props();
+  let { stage, rikmaId = null }: { stage: Stage; rikmaId?: string | null } = $props();
 
   const TONE: Record<Stage, string> = {
     discovered: 'sh-chip-muted',
@@ -21,4 +22,4 @@
   };
 </script>
 
-<span class="sh-chip {TONE[stage]}">{$t(`growth.stage.${stage}`)}</span>
+<span class="sh-chip {TONE[stage]}">{$t(stageKey(stage, rikmaId))}</span>

@@ -134,7 +134,8 @@ export const ROUTED = {
     assistant: at('/onboard/assistant', '/concierge'),
     // Lev Growth Agent (docs/inprogress/PLAN_GROWTH_AGENT.md) — the platform team's
     // business-acquisition screens. One route tree, one namespace.
-    growth: at('/growth'),
+    // Also a rikma's own list of possible customers (PLAN_GROWTH_AGENT §13).
+    growth: at('/growth', /\/moach\/[^/]+\/prospects/),
     // The rikma's API page — one route, one namespace, nowhere else.
     rikmaApi: at(/\/moach\/[^/]+\/api/),
     // The rikma's code tab, plus the GitHub account card on the settings page.

@@ -12,8 +12,10 @@
  *    to the profile preview.
  */
 
+import type { Locale } from '$lib/i18n/locales.js';
 import type { Stage } from './stages';
 
+/** The languages the platform's own invitations (templates and drafts) are written in. */
 export type GrowthLang = 'he' | 'en' | 'ar';
 export const GROWTH_LANGS: readonly GrowthLang[] = ['he', 'en', 'ar'];
 
@@ -108,7 +110,8 @@ export const OUTREACH_KINDS: readonly OutreachKind[] = ['friendly', 'professiona
 
 export interface OutreachVariant {
   kind: OutreachKind;
-  lang: GrowthLang;
+  /** A rikma writes to its customers in any site language; the platform team in GROWTH_LANGS. */
+  lang: Locale;
   subject?: string | null;
   body: string;
   origin: 'ai' | 'template' | 'edited';
@@ -195,6 +198,8 @@ export interface Activity {
 
 export interface Prospect {
   id: string;
+  /** The rikma whose possible customer this is (§13); null / absent = the platform team's pipeline. */
+  rikmaId?: string | null;
   createdAt: string;
   updatedAt: string;
   createdBy: string | null;
@@ -211,7 +216,7 @@ export interface Prospect {
   keywords: string[];
   size: string | null;
   notes: string | null;
-  lang: GrowthLang;
+  lang: Locale;
   /** How the business entered the pipeline. */
   sources: SourceRef[];
   /** Provenance of each operator-entered field (`email`, `phone`, `website`, …). */

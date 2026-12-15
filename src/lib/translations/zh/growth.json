@@ -457,7 +457,8 @@
     "NOT_FOUND": "这家企业已不在管道中。",
     "self": "这是您自己的电子邮箱——链接是给企业主的。",
     "unverified": "我们暂时无法确认这个电子邮箱。请重试。",
-    "generic": "出了点问题。请重试。"
+    "generic": "出了点问题。请重试。",
+    "LIST_FULL": "列表已满。"
   },
   "demand": {
     "title": "客户在寻求什么",
@@ -479,5 +480,104 @@
     "checkedAt": "检查于 {{date}}",
     "never": "尚未检查里克玛的活跃情况。",
     "check": "立即检查"
+  },
+  "customers": {
+    "ask": {
+      "again": "用 Claude 再次搜索",
+      "title": "2. 要找谁？",
+      "who": "客户类型",
+      "whoHint": "例如：举办工作坊的小型酒店",
+      "where": "地点",
+      "whereHint": "城市、地区或国家",
+      "anywhere": "不限地点",
+      "anyone": "适合里克玛所售产品的任何客户",
+      "count": "企业数量",
+      "body": "复制请求并粘贴到 Claude，找到的结果会显示在这里。",
+      "copy": "复制给 Claude 的请求",
+      "copied": "已复制，请粘贴到 Claude",
+      "open": "打开 Claude",
+      "show": "查看请求内容"
+    },
+    "title": "新客户",
+    "subtitle": "你们自己的 Claude 在网上寻找可能需要 {{name}} 所提供内容的企业，并逐一撰写消息。你们在这里阅读、批准和跟进。",
+    "access": {
+      "unavailable": {
+        "title": "列表暂时不可用",
+        "body": "无法打开客户列表，请一分钟后再试。"
+      },
+      "not_configured": {
+        "title": "此工具尚未启用",
+        "body": "本站尚未提供寻找客户的功能。"
+      }
+    },
+    "connect": {
+      "title": "1. 连接你的 Claude，只需一次",
+      "body": "搜索和撰写都在你自己的 Claude 账户中进行。找到的内容会直接保存到这个列表，只有里克玛的成员能看到。",
+      "app": "网页版或应用版 Claude",
+      "code": "Claude Code"
+    },
+    "prompt": {
+      "search": "请在网上为 1lev1 上的里克玛“{{name}}”（projectId: {{projectId}}）寻找潜在客户。要找谁：{{who}}。地点：{{where}}。大约 {{count}} 家企业。请使用 1lev1 的工具：先了解里克玛卖什么、列表中已有谁，然后搜索，把找到的加入列表，研究每家企业并为其写一封个人化的电子邮件。不要发送任何内容：每条消息都由我阅读并批准。",
+      "research": "请研究 1lev1 上里克玛“{{name}}”（projectId: {{projectId}}）客户列表中的企业“{{business}}”（prospectId: {{prospectId}}）：阅读其网站，并用 1lev1 的工具提交研究结果，包括里克玛所售的内容为什么可能适合它。",
+      "write": "请代表 1lev1 上的里克玛“{{name}}”（projectId: {{projectId}}）给企业“{{business}}”（prospectId: {{prospectId}}）写一条个人化消息，依据研究结果和里克玛所售的内容。用 1lev1 的工具提交一封电子邮件和一个简短的 WhatsApp 版本。不要发送。",
+      "send": "请用我的邮箱发送我已批准的、给企业“{{business}}”（prospectId: {{prospectId}}）的消息，所属里克玛为 1lev1 上的“{{name}}”（projectId: {{projectId}}），内容须与批准的完全一致。发送后，用 1lev1 的工具记录。"
+    },
+    "rules": "只联系企业和组织，并且只使用它们自己公布的联系方式。每条消息只写给一家企业，经你们中的一人批准后才会发出。要求不再联系的企业，不会再被联系。发送者须遵守所在国家的商业邮件法律。",
+    "view": {
+      "all": "全部",
+      "prepare": "待准备",
+      "approve": "待批准",
+      "send": "待发送",
+      "sent": "已发送",
+      "followups": "待跟进",
+      "interested": "有兴趣",
+      "customers": "客户",
+      "closed": "已关闭"
+    },
+    "stage": {
+      "discovered": "已找到",
+      "researched": "已研究",
+      "awaitingApproval": "消息待批准",
+      "invitationReady": "可以发送",
+      "invitationSent": "已发送",
+      "interested": "有兴趣",
+      "joined": "客户",
+      "declined": "不感兴趣",
+      "doNotContact": "请勿联系"
+    },
+    "activity": {
+      "outreachDrafted": "已起草消息",
+      "outreachApproved": "消息已批准"
+    },
+    "empty": "这里还没有企业。连接 Claude，写下要找谁，它会填充列表。",
+    "noneHere": "目前没有处于此步骤的企业。",
+    "search": "搜索列表",
+    "step": "步骤",
+    "contact": "联系方式",
+    "noContact": "暂无",
+    "add": {
+      "title": "手动添加或从文件导入"
+    },
+    "back": "所有客户",
+    "record": "企业信息",
+    "research": {
+      "title": "Claude 了解到的信息",
+      "empty": "尚未研究。复制请求，Claude 会阅读其网站并说明你们为什么适合它。",
+      "fit": "为什么可能适合他们",
+      "offers": "可以提供什么"
+    },
+    "message": {
+      "title": "给他们的消息",
+      "empty": "让 Claude 来写，或在这里自己写。",
+      "byClaude": "通过 Claude 发送：如果已将你的邮箱连接到它，请复制此请求给它。",
+      "closedBody": "不再发送消息或跟进。要重新开启，请更改步骤并说明原因。"
+    },
+    "lead": {
+      "title": "他们感兴趣",
+      "body": "将他们移到里克玛的销售线索，再继续报价和成交。会创建一项跟进任务。",
+      "button": "移至销售线索",
+      "needContact": "移至线索需要电子邮箱或电话。",
+      "source": "客户搜索"
+    }
   }
 }
