@@ -838,6 +838,7 @@
     "more": "עוד"
   },
   "orbit": {
+    "home": "לדף הבית של הרקמה",
     "inProgress": "משימות בעבודה",
     "monthIncome": "נכנסו החודש",
     "myShare": "החלק שלי: {{percent}}%",

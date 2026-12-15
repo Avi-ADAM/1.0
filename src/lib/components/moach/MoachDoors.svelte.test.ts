@@ -54,6 +54,14 @@ describe('MoachDoors', () => {
     expect(document.querySelector('[data-moach-tour="door-value"]')?.textContent?.match(/\d/)).toBeNull();
   });
 
+  it('draws every door as a circle when docked, and keeps the same doors', () => {
+    render(MoachDoors, { projectId: '7', activeTool: 'progress', orbs: true, onOpenTools: () => {} });
+    for (const id of ['pulse', 'agree', 'chats', 'doing', 'value', 'people']) {
+      expect(document.querySelector(`[data-moach-tour="door-${id}"] svg path`)?.getAttribute('d'), id).toBeTruthy();
+    }
+    expect(document.querySelector('[data-moach-tour="door-doing"]')?.getAttribute('aria-current')).toBe('page');
+  });
+
   it('opens the drawer from the all-tools button', async () => {
     const onOpenTools = vi.fn();
     render(MoachDoors, { projectId: '7', activeTool: 'main', onOpenTools });

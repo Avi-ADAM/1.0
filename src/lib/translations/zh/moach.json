@@ -838,6 +838,7 @@
     "more": "更多"
   },
   "orbit": {
+    "home": "前往里克玛主页",
     "inProgress": "个任务进行中",
     "monthIncome": "本月收入",
     "myShare": "我的份额：{{percent}}%",

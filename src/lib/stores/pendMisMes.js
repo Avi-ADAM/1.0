@@ -21,6 +21,19 @@ export const nowId = writable(0)
 export const nowChatId = writable(0)
 export const isChatOpen = writable(false)
 export const isChatLoading = writable(false);
+/** What the opener already calls a conversation that has no mission or transfer to be named by. */
+const dockTitles = new Map();
+/**
+ * Open one conversation in the floating chat panel, over whatever page the
+ * member is on. The footer loads its messages when they are not here yet.
+ * @param {string | number} id
+ * @param {string} [title]
+ */
+export function openChatDock(id, title = '') {
+  if (title) dockTitles.set(String(id), title);
+  nowChatId.set(Number(id));
+  isChatOpen.set(true);
+}
 export const newChat = writable({
   started:false,
   created: false,
@@ -366,6 +379,11 @@ export function forums(dat, myId, all = false) {
         md.title = dn
           ? tr('common.chat.saleReportNamed', { name: dn })
           : tr('common.chat.saleReport');
+      }
+
+      // The rikma's own conversation, a decision's, a process's: none of the above.
+      if (!md.title && !md.mesimaName && !md.transferDetails && dockTitles.has(fid)) {
+        md.title = dockTitles.get(fid);
       }
 
       // 3. Process Messages locally to avoid triggering store reactivity mid-loop

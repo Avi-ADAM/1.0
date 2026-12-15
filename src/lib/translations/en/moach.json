@@ -838,6 +838,7 @@
     "more": "More"
   },
   "orbit": {
+    "home": "To the rikma's home",
     "inProgress": "missions in progress",
     "monthIncome": "came in this month",
     "myShare": "My share: {{percent}}%",

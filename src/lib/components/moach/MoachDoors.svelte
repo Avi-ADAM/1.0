@@ -3,6 +3,9 @@
   conversations, and "all tools". The active door shows its tools in a row
   below. A door returns to the tool last visited behind it. Badges appear only
   when something waits for the member: never a zero.
+
+  `orbs` (the personal theme, next to the docked badge): on a wide screen the
+  doors are small circles in the colours they have on the rikma's home.
 -->
 <script lang="ts">
   import { browser } from '$app/environment';
@@ -17,6 +20,7 @@
     activeTool,
     pendingTool = null,
     toolBadges = {},
+    orbs = false,
     onOpenTools
   }: {
     projectId: string;
@@ -24,6 +28,7 @@
     activeTool: string;
     pendingTool?: string | null;
     toolBadges?: Record<string, number>;
+    orbs?: boolean;
     onOpenTools: () => void;
   } = $props();
 
@@ -96,12 +101,22 @@
     return `-webkit-mask-image:${g};mask-image:${g}`;
   });
 
+  /** The circle's drawing and colour; the colours are the home circles' own. */
+  const ORB: Record<string, { color: string; path: string }> = {
+    pulse: { color: '#eee8aa', path: 'M3 12h4l3-8 4 16 3-8h4' },
+    agree: { color: '#ff0092', path: 'M7 11l4 4 8-8M3 12l4 4' },
+    doing: { color: '#12b886', path: 'M14 7l3-3 3 3-3 3M17 4 6 15l-2 5 5-2L20 7' },
+    value: { color: '#d4af37', path: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v10' },
+    people: { color: '#e2437f', path: 'M9 4.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M2.5 20a6.5 6.5 0 0 1 13 0M17 11v6M14 14h6' }
+  };
+
   const doorClass =
-    'relative flex items-center gap-1.5 px-3 sm:px-4 py-2 text-sm sm:text-lg font-bold whitespace-nowrap border-b-2 transition-colors';
+    'door relative flex items-center gap-1.5 px-3 sm:px-4 py-2 text-sm sm:text-lg font-bold whitespace-nowrap border-b-2 transition-colors';
 </script>
 
 <div
   class="doors-scroll overflow-x-auto pt-1 sm:pt-2"
+  class:orbs
   bind:this={scroller}
   onscroll={measure}
   style={mask}
@@ -123,11 +138,12 @@
 
     {#each DOORS as door (door.id)}
       {#if door.id === 'chats'}
-        <span data-moach-tour="door-chats" class="inline-flex">
+        <span data-moach-tour="door-chats" class="inline-flex" style="--c:#4aa8ff">
           <RikmaChatsButton
             {projectId}
             {projectName}
             variant="door"
+            inDock={orbs}
             triggerClass="{doorClass} text-slate-300 border-transparent hover:text-gold"
           />
         </span>
@@ -136,16 +152,22 @@
         {@const badge = doorBadge(door)}
         <a
           data-moach-tour="door-{door.id}"
+          style="--c:{ORB[door.id]?.color}"
           href="/moach/{projectId}/{doorTarget(door, lastTools)}"
           aria-current={isActive ? 'page' : undefined}
           class="{doorClass}
           {isActive ? 'border-gold text-gold' : 'border-transparent text-slate-300 hover:text-gold'}
           {pendingDoor?.id === door.id ? 'animate-pulse opacity-70' : ''}"
         >
+          {#if orbs}
+            <svg class="hidden lg:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={ORB[door.id]?.path} />
+            </svg>
+          {/if}
           {$t(`moach.nav.door.${door.id}`)}
           {#if badge > 0}
             <span
-              class="absolute -top-1 -start-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-barbi px-1 text-xs font-bold text-gold ring-2 ring-white shadow-lg"
+              class="door-badge absolute -top-1 -start-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-barbi px-1 text-xs font-bold text-gold ring-2 ring-white shadow-lg"
             >
               {badge}
             </span>
@@ -157,6 +179,7 @@
     <button
       type="button"
       data-moach-tour="allTools"
+      style="--c:#b8b285"
       onclick={onOpenTools}
       class="{doorClass} border-transparent text-slate-300 hover:text-gold"
       title="{$t('moach.nav.allTools')} (Ctrl K)"
@@ -172,7 +195,7 @@
 
 {#if rowTools.length > 1}
   <div class="doors-scroll overflow-x-auto">
-    <div class="mx-auto flex w-max gap-2 px-2 py-1">
+    <div class="mx-auto flex w-max gap-2 px-2 py-1 {orbs ? 'lg:me-0' : ''}">
       {#each rowTools as tool (tool)}
         <a
           href="/moach/{projectId}/{tool}"
@@ -194,6 +217,46 @@
 {/if}
 
 <style>
+  @media (min-width: 1024px) {
+    .orbs nav {
+      gap: 0.35rem;
+      margin-inline-end: 0;
+      border: 0;
+      padding-block: 0.4rem 0.1rem;
+    }
+    .orbs :global(.door) {
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 4rem;
+      padding: 0 0.25rem;
+      border: 0;
+      font-family: inherit;
+      font-size: 0.8rem;
+      line-height: 1.2;
+    }
+    /* The drawing is the circle: its padding is the room around the lines. */
+    .orbs :global(.door > svg) {
+      width: 3rem;
+      height: 3rem;
+      padding: 0.75rem;
+      border-radius: 9999px;
+      border: 2px solid var(--c);
+      background: #0e0d0c;
+      color: var(--c);
+      transition: box-shadow 0.2s;
+    }
+    .orbs :global(.door:hover > svg),
+    .orbs :global(.door[aria-current='page'] > svg) {
+      box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent);
+    }
+    .orbs :global(.door[aria-current='page'] > svg) {
+      background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 40%, #0e0d0c), #0e0d0c 78%);
+    }
+    .orbs .door-badge {
+      top: -0.3rem;
+      inset-inline-start: calc(50% + 0.7rem);
+    }
+  }
   .doors-scroll {
     scrollbar-width: none;
   }

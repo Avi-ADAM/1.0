@@ -26,6 +26,7 @@
   import { DOORS, toolFromPath } from '$lib/moach/nav';
   import { isBusiness } from '$lib/stores/theme.js';
   import RikmaOrbit from '$lib/components/moach/RikmaOrbit.svelte';
+  import RikmaChatPill from '$lib/components/moach/RikmaChatPill.svelte';
   import PresenceBar from '$lib/components/moach/PresenceBar.svelte';
   import GoldenMeetingMenu from '$lib/components/meetings/GoldenMeetingMenu.svelte';
   import { RikmaPresence } from '$lib/realtime/presence.svelte';
@@ -238,6 +239,22 @@
   );
   // The personal theme's home page is the orbit: badge, members, doors as circles.
   let orbitHome = $derived(!$isBusiness && activeTool === 'main');
+  /** Any other tool in the personal theme: the orbit docks into a strip. */
+  let docked = $derived(!$isBusiness && !orbitHome);
+  // The strip has room for seven faces; whoever is here now comes first.
+  const DOCK_FACES = 7;
+  let dockFaces = $derived.by(() => {
+    const all = projectBase?.user_1s?.data ?? [];
+    if (all.length <= DOCK_FACES) return { shown: all, more: 0 };
+    /** @param {{ id: string | number }} u */
+    const rank = (u) => (activeUserIds.has(String(u.id)) ? 0 : viewing.has(String(u.id)) ? 1 : 2);
+    return {
+      shown: [...all].sort((a, b) => rank(a) - rank(b)).slice(0, DOCK_FACES),
+      more: all.length - DOCK_FACES
+    };
+  });
+  /** How far face `i` of `n` drops from the top of the arc, in px. @param {number} i @param {number} n */
+  const dockArc = (i, n) => (n < 3 ? 0 : Math.round(((2 * i) / (n - 1) - 1) ** 2 * 12));
   // Only what waits for the member gets a number, never a zero.
   let toolBadges = $derived({ votes: voteCount, wishes: wishCount });
   let toolsOpen = $state(false);
@@ -470,6 +487,9 @@
       class="alli bg-[radial-gradient(circle_at_50%,theme(colors.slate.400),theme(colors.slate.500)_10%,theme(colors.slate.600)_20%,theme(colors.slate.800),theme(colors.slate.900),#19031d)]"
     ></div>
 
+    <!-- `contents` keeps the doors sticky against the whole page; only the docked
+         strip of a wide screen is a real row. -->
+    <div class={docked ? 'contents lg:mx-auto lg:flex lg:max-w-7xl lg:items-center lg:gap-4 lg:px-4' : 'contents'}>
     {#if $isBusiness}
     <!-- Business: the whole header is one line (name, members, clock); the
          pulse below it carries what used to fill the screen above the fold. -->
@@ -638,74 +658,100 @@
       </div>
     </header>
     {:else}
-    <header class="p-4 relative z-10">
-      <div class="max-w-7xl mx-auto flex flex-col gap-4">
-        <div class="flex justify-center items-center w-full relative">
-          <!-- Back button - positioned at top left -->
-          <button
-            class="absolute end-0 sm:end-4 top-0 flex items-center border border-gold gap-1 text-gold hover:text-white hover:bg-white/10 rounded-full p-2 transition-colors rtl:flex-row-reverse"
-            onclick={backToProjects}
-            title={$t('moach.layout.back')}
-          >
-            <svg class="w-5 h-5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"
-              />
-            </svg>
-            <span class="text-sm font-medium hidden sm:inline">{$t('moach.layout.back')}</span>
-          </button>
-
-          <div data-moach-tour="badge">
-            <AuthorityBadge
-              logoSrc={getImageUrl(projectBase.profilePic?.data?.attributes?.url)}
-              projectName={projectBase.projectName}
-              memberCount={projectBase.user_1s?.data?.length || 0}
-              size={200}
-            />
-          </div>
-
-          <!-- Help button - top right -->
-          <button
-            class="absolute start-0 sm:start-4 top-0 flex items-center justify-center w-8 h-8 rounded-full border border-gold text-gold hover:bg-gold hover:text-barbi transition-colors font-bold text-sm"
-            onclick={startGuide}
-            title={$t('moach.tour.helpBtn')}
-            aria-label={$t('moach.tour.helpBtn')}
-            data-moach-tour="help"
-          >?</button>
-        </div>
-
-        {#if projectBase.githublink || projectBase.codeLicense}
-          <div class="flex flex-col items-center gap-2">
-            {#if projectBase.githublink}<RikmaRepoLink href={projectBase.githublink} />{/if}
-            <RikmaLicenseBadge
-              license={projectBase.codeLicense}
-              openYears={projectBase.codeLicenseOpenYears}
-              since={projectBase.codeLicenseSince}
-            />
-          </div>
-        {/if}
-
-        <div class="flex flex-row items-center justify-center gap-2" data-moach-tour="tools">
-          {@render rikmaLinks('w-6 h-6', 'p-2')}
-        </div>
-
-        <!-- Member Avatars with Timer Indicators -->
-        <div
-          class="flex items-center justify-center py-2"
-          dir={$isRtl ? 'rtl' : 'ltr'}
-          data-moach-tour="members"
+    <!-- Personal, inside a tool: the orbit docks. Small badge (back to the
+         rikma's home) with the faces along it; what is not needed every day
+         folds into "⋯". On a wide screen the doors stand on the same strip. -->
+    <header class="relative z-40 px-4 pt-3 lg:shrink-0 lg:px-0 lg:pt-2">
+      <div class="flex items-center gap-2 lg:gap-3">
+        <button
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold text-gold transition-colors hover:bg-white/10 hover:text-white"
+          onclick={backToProjects}
+          title={$t('moach.layout.back')}
+          aria-label={$t('moach.layout.back')}
         >
-          {@render memberFaces('h-10 w-10')}
+          <svg class="h-5 w-5 rtl:-scale-x-100" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+          </svg>
+        </button>
+        <a
+          href="/moach/{projectId}/main"
+          class="shrink-0 rounded-full max-lg:[zoom:0.6]"
+          title={$t('moach.orbit.home')}
+          aria-label={$t('moach.orbit.home')}
+          data-moach-tour="badge"
+        >
+          <AuthorityBadge
+            logoSrc={getImageUrl(projectBase.profilePic?.data?.attributes?.url)}
+            projectName={projectBase.projectName}
+            size={100}
+          />
+        </a>
+        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div class="flex items-start" data-moach-tour="members">
+            {#each dockFaces.shown as user, i (user.id)}
+              {@const id = String(user.id)}
+              {@const working = activeUserIds.has(id)}
+              {@const here = viewing.has(id)}
+              <a
+                href="/user/{user.id}"
+                class="relative -me-1.5 shrink-0 lg:mt-[var(--arc)]"
+                style="--arc:{dockArc(i, dockFaces.shown.length)}px"
+                title={`${$nameOf(user.attributes)}${working ? ' ' + $t('moach.layout.activeNow') : ''}${here ? ' · ' + $t('moach.presence.viewing') : ''}`}
+              >
+                <img
+                  class="h-8 w-8 rounded-full object-cover {working ? 'ring-[3px] ring-green-400' : 'ring-2 ring-gold'}"
+                  src={getImageUrl(user.attributes.profilePic?.data?.attributes?.url) ||
+                    'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png'}
+                  alt={$nameOf(user.attributes)}
+                />
+                {#if here}
+                  <span
+                    class="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-slate-900 bg-sky-400"
+                    aria-hidden="true"
+                  ></span>
+                {/if}
+              </a>
+            {/each}
+            {#if dockFaces.more}
+              <a
+                href="/project/{projectId}"
+                class="ms-2.5 mt-2 text-xs font-bold text-gold hover:underline"
+                title={$t('moach.orbit.allMembers')}
+                aria-label={$t('moach.orbit.allMembers')}><span dir="ltr">+{dockFaces.more}</span></a
+              >
+            {/if}
+          </div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="min-w-0 max-w-40 truncate text-start text-sm font-black text-gold" dir="auto">{projectBase.projectName}</h1>
+            <details class="relative shrink-0" data-moach-tour="tools" bind:this={moreMenu}>
+              <summary
+                class="flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-full border border-gold/60 text-base leading-none text-gold [&::-webkit-details-marker]:hidden"
+                aria-label={$t('moach.header.more')}
+                title={$t('moach.header.more')}
+              >⋯</summary>
+              <div class="absolute start-1/2 top-full z-40 mt-2 flex w-max max-w-[80vw] -translate-x-1/2 flex-col items-center gap-3 rounded-2xl border border-gold/30 bg-slate-950/95 p-3 shadow-xl rtl:translate-x-1/2">
+                <div class="flex flex-wrap items-center justify-center gap-1">
+                  {@render rikmaLinks('w-6 h-6', 'p-2')}
+                </div>
+                <GoldenMeetingMenu
+                  {projectId}
+                  projectName={projectBase.projectName}
+                  memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
+                />
+                {#if presence}
+                  <PresenceBar {presence} memberCount={projectBase.user_1s?.data?.length ?? 0} />
+                {/if}
+              </div>
+            </details>
+            <button
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/60 text-xs font-bold text-gold transition-colors hover:bg-gold hover:text-barbi"
+              onclick={startGuide}
+              title={$t('moach.tour.helpBtn')}
+              aria-label={$t('moach.tour.helpBtn')}
+              data-moach-tour="help"
+            >?</button>
+          </div>
         </div>
-        {#if presence}
-          <PresenceBar {presence} memberCount={projectBase.user_1s?.data?.length ?? 0} />
-        {/if}
-        <GoldenMeetingMenu
-          {projectId}
-          projectName={projectBase.projectName}
-          memberIds={(projectBase.user_1s?.data ?? []).map((u) => u.id)}
-        />
-
       </div>
     </header>
     {/if}
@@ -714,7 +760,7 @@
          top of the screen while the header scrolls away; the bottom of the
          screen belongs to the site's own bar. On the orbit home of a wide
          screen the circles are the doors, so the row steps aside. -->
-    <div class="moach-doors {orbitHome ? 'lg:hidden' : ''} sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
+    <div class="moach-doors {orbitHome ? 'lg:hidden' : ''} {docked ? 'lg:min-w-0 lg:flex-1' : ''} sticky top-0 z-30 border-b border-white/5 bg-slate-950/80 backdrop-blur-md sm:static sm:border-0 sm:bg-transparent sm:backdrop-blur-none">
       <div class="mx-auto max-w-7xl px-2 sm:px-4">
         <MoachDoors
           {projectId}
@@ -722,9 +768,11 @@
           {activeTool}
           {pendingTool}
           {toolBadges}
+          orbs={docked}
           onOpenTools={() => (toolsOpen = true)}
         />
       </div>
+    </div>
     </div>
 
     <main class="max-w-7xl mx-auto p-4">
@@ -749,6 +797,9 @@
     onClose={() => moachStore.closeModal()}
     onMissionsLoaded={(data) => moachStore.updateProjectData(projectId, 'missions', data)}
   />
+  {#if docked}
+    <RikmaChatPill {projectId} projectName={projectBase.projectName ?? ''} />
+  {/if}
   <AllToolsDrawer {projectId} {activeTool} badges={toolBadges} bind:open={toolsOpen} />
   <TaskModal
     act={moachStore.state.actModal.actData}

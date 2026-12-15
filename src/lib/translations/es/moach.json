@@ -838,6 +838,7 @@
     "more": "Más"
   },
   "orbit": {
+    "home": "A la página principal de la rikma",
     "inProgress": "misiones en curso",
     "monthIncome": "entró este mes",
     "myShare": "Mi parte: {{percent}}%",

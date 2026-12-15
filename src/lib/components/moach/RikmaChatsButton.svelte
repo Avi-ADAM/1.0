@@ -14,6 +14,7 @@
   import { messagePreview } from '$lib/acts/agentTasks';
   import { nameOf } from '$lib/translation/memberName';
   import { t } from '$lib/translations';
+  import { openChatDock } from '$lib/stores/pendMisMes.js';
 
   type ForumSummary = {
     id: string;
@@ -31,8 +32,16 @@
     projectId,
     projectName = '',
     variant = 'icon',
-    triggerClass = ''
-  }: { projectId: string; projectName?: string; variant?: 'icon' | 'door'; triggerClass?: string } = $props();
+    triggerClass = '',
+    inDock = false
+  }: {
+    projectId: string;
+    projectName?: string;
+    variant?: 'icon' | 'door';
+    triggerClass?: string;
+    /** On a wide screen, open a conversation in the floating panel and stay on this page. */
+    inDock?: boolean;
+  } = $props();
 
   let open = $state(false);
   let loading = $state(false);
@@ -104,9 +113,19 @@
     else failed = true;
   }
 
+  const docks = () => inDock && window.innerWidth >= 1024;
+
   function go(id: string) {
     open = false;
-    goto(`/forum/${id}`);
+    if (docks()) openChatDock(id, $t('common.rikmaChats.general', { name: projectName }));
+    else goto(`/forum/${id}`);
+  }
+
+  function onThread(e: MouseEvent, forum: ForumSummary) {
+    open = false;
+    if (!docks() || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    openChatDock(forum.id, forum.title);
   }
 
   function onWindowClick(e: MouseEvent) {
@@ -191,7 +210,7 @@
             <li>
               <a
                 href="/forum/{forum.id}"
-                onclick={() => (open = false)}
+                onclick={(e) => onThread(e, forum)}
                 class="flex items-start gap-2 rounded-xl p-2 transition-colors hover:bg-white/10"
               >
                 <span class="min-w-0 flex-1">
