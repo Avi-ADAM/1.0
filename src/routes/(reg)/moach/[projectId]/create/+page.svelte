@@ -22,6 +22,7 @@
   import { goto, invalidateAll } from '$app/navigation';
   import { decodeMissionDraft } from '$lib/prefill/missionDraft';
   import { decodeResourceDraft } from '$lib/prefill/resourceDraft';
+  import { createdMissionHref, createdResourceHref } from '$lib/moach/createdHref';
 
   const moachStore = getMoachStore();
 
@@ -42,6 +43,8 @@
   let prefillMissionSpec = $state(null);
   /** Resolving the URL's vocabulary against the catalogue, before the form opens. */
   let preparingMission = $state(false);
+  /** Between "created" and the card of what was created. */
+  let openingCreated = $state(false);
 
   /** `a,b , c` → ['a','b','c'] */
   const csv = (v) =>
@@ -287,6 +290,34 @@
     handleBack();
   }
 
+  /**
+   * Take the member to the card of what they just created.
+   *
+   * The form closes first, so it cannot be submitted twice while the next page
+   * loads. This page's own history entry drops `?action=` before we leave:
+   * "back" must land on the create hub (or on the planning board the row came
+   * from), not reopen a filled-in form.
+   *
+   * @param {string} href
+   * @param {string | number | null} [boardId]
+   */
+  async function openCreated(href, boardId = null) {
+    openingCreated = true;
+    addM = false;
+    addN = false;
+    resourcePrefill = null;
+    try {
+      const here = new URL(page.url);
+      here.search = boardId ? `?board=${encodeURIComponent(String(boardId))}` : '';
+      if (here.href !== page.url.href) {
+        await goto(here, { replaceState: true, noScroll: true, keepFocus: true });
+      }
+      await goto(href, { invalidateAll: true });
+    } finally {
+      openingCreated = false;
+    }
+  }
+
   // ── Planning boards ────────────────────────────────────────────────
   // A board row is only a proposal: opening it prefills the *real* creation
   // form, and the row is marked `created` afterwards with whatever the form
@@ -487,20 +518,26 @@
   /** mission.svelte reports `{ md: { createdEntityType, createdEntityId } }`. */
   async function handleMissionClosed(payload) {
     const md = payload?.md;
+    const boardId = pendingPlanItem?.boardId;
     if (md?.createdEntityId) {
       await markPlanRowCreated(md.createdEntityType ?? 'mission', md.createdEntityId);
       await linkSourceAct(md.createdEntityType, md.createdEntityId);
     } else {
       pendingPlanItem = null;
     }
-    closeM();
+    const href = createdMissionHref(projectId, md);
+    if (href) await openCreated(href, boardId);
+    else closeM();
   }
 
   async function handleResourceCreated(data) {
     const id = data?.id ?? data?.data?.id;
+    const boardId = pendingPlanItem?.boardId;
     if (id) await markPlanRowCreated('openMashaabim', id);
     else pendingPlanItem = null;
-    await handleCreated();
+    const href = createdResourceHref(projectId, data);
+    if (href) await openCreated(href, boardId);
+    else await handleCreated();
   }
 
   async function handleActDone(payload) {
@@ -529,7 +566,7 @@
 
 <div class="create-page p-4">
 
-  {#if preparingMission}
+  {#if preparingMission || openingCreated}
     <!-- On the page background, not on the ramp — so this one uses the token
          that follows the mode (--stgold), not --ramp-ink.
 
@@ -550,13 +587,15 @@
           stroke-width="2.5" stroke-linecap="round" stroke-dasharray="30 27"
         />
       </svg>
-      <p class="text-sm font-semibold">{$t('moach.create.preparingMission')}</p>
+      <p class="text-sm font-semibold">
+        {openingCreated ? $t('moach.create.openingCreated') : $t('moach.create.preparingMission')}
+      </p>
       <span class="prep-rail" aria-hidden="true"><span class="prep-rail__run"></span></span>
     </div>
   {/if}
 
   <!-- כרטיסים עם עיגולים מוטמעים — נעלמים כשפורם פתוח -->
-  {#if !addM && !openMS && !addN && !openMA && !addAct && !addProduct && createMode !== 'process'}
+  {#if !openingCreated && !addM && !openMS && !addN && !openMA && !addAct && !addProduct && createMode !== 'process'}
     <!-- באנר AI — גולל ללוחות התכנון בהמשך העמוד -->
     <a
       href="#ai-planning-boards"

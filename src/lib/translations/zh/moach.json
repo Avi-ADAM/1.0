@@ -226,6 +226,7 @@
       "cta": "用 AI 规划"
     },
     "preparingMission": "正在把建议的技能与平台的词汇表进行匹配…",
+    "openingCreated": "已创建！正在打开卡片…",
     "agentConnect": {
       "title": "从 Claude 中处理这个里克玛",
       "desc": "连接 Claude 一次，它就可以在这里为您添加规划板、待办和任务",

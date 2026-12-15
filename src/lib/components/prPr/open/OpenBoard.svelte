@@ -13,6 +13,8 @@
    */
   import { t, isRtl } from '$lib/translations';
   import { htmlExcerpt } from '$lib/text/htmlExcerpt';
+  import { page } from '$app/state';
+  import { openCardId } from '$lib/moach/createdHref';
   import OpenMissionCard from './OpenMissionCard.svelte';
   import OpenResourceCard from './OpenResourceCard.svelte';
 
@@ -42,6 +44,9 @@
     linkToFullBoard = false
   } = $props();
   const rikmaCurrency = useRikmaCurrency();
+
+  /** The card this visit is about (`/open#open-mission-5`) — the browser scrolls to it, we mark it. */
+  let focusedId = $derived(page.url?.hash?.slice(1) ?? '');
 
   let search = $state('');
   let kind = $state(/** @type {'all'|'missions'|'resources'} */ ('all'));
@@ -187,7 +192,10 @@
       {/if}
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {#each shownMissions as node (node.id)}
-          <OpenMissionCard {node} {projectId} {projectName} currency={rikmaCurrency()} />
+          {@const cardId = openCardId('mission', node.id)}
+          <div id={cardId} class="card-slot" class:focused={focusedId === cardId}>
+            <OpenMissionCard {node} {projectId} {projectName} currency={rikmaCurrency()} />
+          </div>
         {/each}
       </div>
     </div>
@@ -202,7 +210,10 @@
       {/if}
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {#each shownResources as node (node.id)}
-          <OpenResourceCard {node} {projectId} {projectName} currency={rikmaCurrency()} />
+          {@const cardId = openCardId('resource', node.id)}
+          <div id={cardId} class="card-slot" class:focused={focusedId === cardId}>
+            <OpenResourceCard {node} {projectId} {projectName} currency={rikmaCurrency()} />
+          </div>
         {/each}
       </div>
     </div>
@@ -231,6 +242,18 @@
 </section>
 
 <style>
+  /* Equal-height cards in a row, as when the card itself was the grid item. */
+  .card-slot {
+    display: grid;
+    min-width: 0;
+    border-radius: 1rem;
+    /* Clear of the doors, which stick to the top on a phone. */
+    scroll-margin-top: 9rem;
+  }
+  .card-slot.focused {
+    outline: 3px solid var(--barbi-pink);
+    outline-offset: 3px;
+  }
   .chip {
     border: 1px solid rgba(238, 232, 170, 0.4);
     border-radius: 9999px;

@@ -734,6 +734,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
       missionId,
       createdEntityId,
       createdEntityType,
+      askId: createdAskId,
       notificationKind,
       userCount,
       shiftPlanId,

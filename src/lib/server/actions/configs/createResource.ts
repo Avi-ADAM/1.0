@@ -915,7 +915,13 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   }
 
   // `createdKind` says which entity `id` is — the realtime scopes need it.
-  return { ...createdRecord, createdKind: typeName, ...(inviteOutcome ? { invite: inviteOutcome } : {}) };
+  // `selfProvided`: the solo creator brings it, so it is archived and on no open board.
+  return {
+    ...createdRecord,
+    createdKind: typeName,
+    ...(isAssigned && !isPmash ? { selfProvided: true } : {}),
+    ...(inviteOutcome ? { invite: inviteOutcome } : {})
+  };
 };
 
 export const createResourceAction: ActionConfig = {
