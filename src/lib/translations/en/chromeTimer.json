@@ -1,0 +1,19 @@
+{
+  "name": "1lev1 Timer",
+  "iconAlt": "The 1lev1 Timer extension icon",
+  "title": "The 1💗1 timer on your Chrome toolbar",
+  "lede": "Start and stop your mission timer straight from the browser toolbar, in one click, without opening the site.",
+  "p1": "A gold heart on the toolbar shows that a clock is running, and for how long.",
+  "p2": "The shortcut Alt+Shift+T stops the timer, or starts the mission you used last.",
+  "p3": "Stays in step with the site and your other devices within a minute.",
+  "cta": "Add to Chrome",
+  "free": "Free · Works in Chrome, Edge and Brave on a computer",
+  "badgeTop": "Available in the",
+  "newTab": "(opens in a new tab)",
+  "bannerText": "New: start and stop the timer straight from your browser toolbar.",
+  "bannerCta": "Get the extension",
+  "haveIt": "I already have it",
+  "dismiss": "Hide",
+  "missionHint": "You can also run this mission's timer from your browser toolbar, with the 1lev1 Timer extension.",
+  "sectionTitle": "The timer on your browser toolbar"
+}

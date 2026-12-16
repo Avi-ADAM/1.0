@@ -42,6 +42,7 @@
   import MotionControl from '$lib/components/main/MotionControl.svelte';
   import AppearanceMenu from '$lib/components/footer/AppearanceMenu.svelte';
   import StoreBadge from '$lib/components/download/StoreBadge.svelte';
+  import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
   import { sceneVisible, ambientAnimates, noteMotionActivity } from '$lib/stores/motion.js';
   import { lang } from '$lib/stores/lang';
   import { registerHref } from '$lib/nav/registerHref.js';
@@ -887,6 +888,7 @@
     <div class="hm-footer-brand">
       {@render logo(24)}
       <StoreBadge size="sm" />
+      <ChromeTimerInvite variant="badge" source="home" />
       <!-- The same profiles as sameAs in app.html's Organization JSON-LD;
            change them together. -->
       <div class="hm-social">

@@ -20,7 +20,16 @@ Start and stop run through the site's own `startTimer` / `stopTimer`, so the
 open site tabs update over realtime as they do for any other click.
 Starting while another mission's clock runs needs an explicit switch.
 
-## Install (unpacked, for now)
+## Install
+
+From the Chrome Web Store:
+<https://chromewebstore.google.com/detail/1lev1-timer/kmdneolgcggehemdphnpifedoojegpph>.
+The site invites members to it on `/download`, the timers pages, a mission's
+own page and the homepage footer — all through
+`src/lib/components/timers/ChromeTimerInvite.svelte`, with the address in
+`src/lib/timers/chromeExtension.js`.
+
+### Unpacked, for development
 
 1. `chrome://extensions` → turn on **Developer mode**.
 2. **Load unpacked** → choose this folder (`extensions/chrome-timer`).
