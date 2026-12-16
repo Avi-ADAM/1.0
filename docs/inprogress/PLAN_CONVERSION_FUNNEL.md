@@ -230,7 +230,7 @@
 ## 5. מדידה
 
 בלי מדידה אי אפשר לדעת אם C2–C4 עבדו. אירועי המשפך (בית → דלת → `/hascama` → חתימה →
-אישור מייל → פעולה ראשונה, ופילוח לפי `from`) מוגדרים ב-[PLAN_INHOUSE_ANALYTICS](../tbd/PLAN_INHOUSE_ANALYTICS.md)
+אישור מייל → פעולה ראשונה, ופילוח לפי `from`) מוגדרים ב-[PLAN_INHOUSE_ANALYTICS](../inprogress/PLAN_INHOUSE_ANALYTICS.md)
 A2, וב-SG0 של PLAN_SUPPLIER_GROWTH למשפך הספקים. **מומלץ לבצע את A0–A2 לפני C3,** כדי
 שיהיה "לפני" למדוד מולו. C0 ו-C1 הם תיקונים, ולא צריכים לחכות.
 

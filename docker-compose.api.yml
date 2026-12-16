@@ -122,24 +122,23 @@ services:
     profiles: ["b"]
 
   # ---- The pages: www.1lev1.com off the VPS (docs/inprogress/PLAN_VPS_ONLY.md V3) ----
-  # The fallback for the day Vercel stops serving us. Same image as the API (one
+  # What serves the site. Same image as the API (one
   # build, one tag — a deploy can never split the pages from the API), two
   # replicas behind nginx's `web_pool` upstream (1.0b default.conf.template),
   # so a rolling deploy replaces one while the other answers.
   #
   # Profile `web`: a bare `up` never starts them. They run when ~/api/.web.on
   # exists — api-switch.sh then rolls them onto every new tag (web-roll.sh).
-  # Turning the standby on:   touch .web.on && bash web-roll.sh
+  # Turning them on:   touch .web.on && bash web-roll.sh
   #
-  # They behave exactly like the Vercel deployment they stand in for, on purpose:
+  # They are stateless fronts, on purpose:
   #  - SSR_API_BASE points at the API container, so a load's `/api/*` call runs
   #    in the ONE API process (relay log, translation state, space-docs, the
-  #    MCP rate limit all live there) — what Vercel does through
-  #    api.1lev1.com, minus the trip out and back in. hooks.server.js
+  #    MCP rate limit all live there). hooks.server.js
   #    handleFetch stamps the internal secret and the caller's cookies.
-  #  - No volumes, and the state dirs blanked (SPACE_DOCS_DIR: see below): Vercel has none either, and two
+  #  - No volumes, and the state dirs blanked (SPACE_DOCS_DIR: see below): two
   #    replicas writing the API's state files beside it was never tested.
-  #  - RELAY_HOST=0: the relay refuses here, as it does on Vercel
+  #  - RELAY_HOST=0: the relay refuses here
   #    ($lib/server/relay/host.ts).
   sveltekit-web-1: &sveltekit-web
     image: ghcr.io/avi-adam/1lev1-sveltekit-api:${WEB_TAG:-${API_TAG:-latest}}
@@ -152,8 +151,8 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - TZ=${TZ:-Asia/Jerusalem}
-      # The address the world reaches the pages at (1lev1.com 308s to www,
-      # as it does on Vercel today). adapter-node builds event.url from it.
+      # The address the world reaches the pages at (1lev1.com 308s to www).
+      # adapter-node builds event.url from it.
       - ORIGIN=https://www.1lev1.com
       - SSR_API_BASE=http://sveltekit-api:3000
       - RELAY_HOST=0
@@ -232,7 +231,7 @@ services:
       - app-network
 
   # ---- Web analytics (Umami) ----
-  # In-house replacement for Vercel Analytics, docs/tbd/PLAN_INHOUSE_ANALYTICS.md.
+  # In-house, docs/inprogress/PLAN_INHOUSE_ANALYTICS.md.
   # Cookieless (a session is a daily-salted hash of IP+UA), so it needs no
   # consent banner and is not a third party in the privacy page. It keeps its
   # data in its own `umami` database on the postgres service above — created
@@ -276,8 +275,7 @@ services:
       - app-network
 
   # ---- Log shipper -> Axiom ----
-  # Vercel already drains into Axiom; this puts the VPS containers in the same
-  # place. `docker_logs` reads every container on the box (api, nginx, Strapi,
+  # `docker_logs` reads every container on the box (api, nginx, Strapi,
   # socket-server), so crashes and nginx 5xx land there too — not just what the
   # app chose to log. Config in vector.toml, uploaded next to this file.
   #

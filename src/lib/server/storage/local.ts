@@ -8,7 +8,7 @@
  *
  * It runs **only on the instance that owns the disk** (api.1lev1.com). That is
  * why the upload and download URLs it mints are absolute: a browser loading
- * the app from Vercel must send its bytes to the VPS, not to Vercel.
+ * the app from www must send its bytes to that instance, not to www.
  *
  * `SPACE_DOCS_DIR` switches it on. Unset — and no R2 — leaves the library on
  * the stage-1 path (Strapi/Cloudinary), exactly as before.

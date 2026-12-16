@@ -3,8 +3,7 @@
  * `actionService.executeAction` in-process.
  *
  * In-process execution reaches Strapi from wherever the page happens to be
- * rendered — on Vercel that means Strapi must stay open to the public
- * internet. Going through the endpoint keeps the Strapi connection on the one
+ * rendered, so every page host would need its own way in. Going through the endpoint keeps the Strapi connection on the one
  * instance that owns it; `handleFetch` decides whether that is this process or
  * `SSR_API_BASE`, and carries the internal secret plus the caller's cookies
  * either way.

@@ -1,6 +1,6 @@
 // routes/api/admin/sync-vocabulary/+server.ts
 // הפעל ידנית: POST /api/admin/sync-vocabulary
-// או הגדר cron חיצוני (Vercel Cron, GitHub Actions, cron-job.org) לקרוא לזה
+// או הגדר cron חיצוני (GitHub Actions, cron-job.org) לקרוא לזה
 
 import { json, error } from '@sveltejs/kit';
 import { syncVocabulary } from '$lib/jobs/sync-vocabulary';

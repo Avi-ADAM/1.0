@@ -6,8 +6,7 @@
  * assumes the clock will do its work, and the item sits there for months (the
  * wish proposal of 2026-10-05 that the 2026-12-06 review found). `clockStalled`
  * decides what counts; this writes one line per stuck item to the server log,
- * which Axiom collects — `vps-docker` for the digest run and the MCP tool,
- * `vercel` for the hub page:
+ * which Axiom collects:
  *
  *   ['vps-docker'] | where coalesce(message, msg) contains "[silence-clock] stalled"
  *

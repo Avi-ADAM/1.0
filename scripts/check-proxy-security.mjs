@@ -74,10 +74,10 @@ if (fixedButStillListed.length) {
 
 // ── www loaders of the assistant flow may only call /api ────────────────────
 //
-// docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §1.2: www runs on Vercel and has no path to
-// Strapi, so a `+page.server` there that imports the assistant's server side,
-// the Strapi client, STRAPI_URL or the action service works in dev and fails in
-// production. These routes must go through fetch('/api/…') instead.
+// docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §1.2: the www page replicas reach data only
+// through the API instance (SSR_API_BASE), so a `+page.server` that imports the assistant's server side,
+// the Strapi client, STRAPI_URL or the action service bypasses it.
+// These routes must go through fetch('/api/…') instead.
 const WWW_ONLY_ROUTES = [
 	'src/routes/hascama',
 	'src/routes/confirm-email',
@@ -116,7 +116,7 @@ if (wwwOffenders.length) {
 	failed = true;
 	console.error('\n❌ A www loader of the assistant flow imports server-only code:');
 	for (const f of wwwOffenders) console.error(`   ${f}`);
-	console.error("\n   On www (Vercel) it has no Strapi. Call fetch('/api/…') instead —");
+	console.error("\n   www reaches data only through the API instance. Call fetch('/api/…') instead —");
 	console.error('   see docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §1.2.\n');
 }
 

@@ -2,7 +2,6 @@
 node_modules
 build
 .svelte-kit
-.vercel
 .output
 
 # secrets — the .env is passed to the build as a BuildKit secret, never in the context

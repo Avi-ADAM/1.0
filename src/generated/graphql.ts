@@ -3023,6 +3023,7 @@ export type Decision = {
   newpubdes?: Maybe<Scalars['String']['output']>;
   playbookDoc?: Maybe<SpaceDocEntityResponse>;
   playbookRole?: Maybe<TafkidimEntityResponse>;
+  pluginChange?: Maybe<Scalars['JSON']['output']>;
   projects?: Maybe<ProjectRelationResponseCollection>;
   promotion?: Maybe<PromotionEntityResponse>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -3208,6 +3209,7 @@ export type DecisionFiltersInput = {
   or?: InputMaybe<Array<InputMaybe<DecisionFiltersInput>>>;
   playbookDoc?: InputMaybe<SpaceDocFiltersInput>;
   playbookRole?: InputMaybe<TafkidimFiltersInput>;
+  pluginChange?: InputMaybe<JsonFilterInput>;
   projects?: InputMaybe<ProjectFiltersInput>;
   promotion?: InputMaybe<PromotionFiltersInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
@@ -3283,6 +3285,7 @@ export type DecisionInput = {
   newpubdes?: InputMaybe<Scalars['String']['input']>;
   playbookDoc?: InputMaybe<Scalars['ID']['input']>;
   playbookRole?: InputMaybe<Scalars['ID']['input']>;
+  pluginChange?: InputMaybe<Scalars['JSON']['input']>;
   projects?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   promotion?: InputMaybe<Scalars['ID']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
@@ -3788,6 +3791,7 @@ export enum Enum_Decision_Kind {
   PendMatana = 'pendMatana',
   Pic = 'pic',
   Playbook = 'playbook',
+  Plugin = 'plugin',
   Prides = 'prides',
   PromoPolicy = 'promoPolicy',
   Promotion = 'promotion',
@@ -3930,7 +3934,11 @@ export enum Enum_Growthprospect_Furthest {
 export enum Enum_Growthprospect_Lang {
   Ar = 'ar',
   En = 'en',
-  He = 'he'
+  Es = 'es',
+  Fr = 'fr',
+  He = 'he',
+  Ru = 'ru',
+  Zh = 'zh'
 }
 
 export enum Enum_Growthprospect_Stage {
@@ -4465,6 +4473,11 @@ export enum Enum_Pledge_Status {
   Matured = 'matured',
   Open = 'open',
   Paid = 'paid'
+}
+
+export enum Enum_Plugininstall_State {
+  Active = 'active',
+  Removed = 'removed'
 }
 
 export enum Enum_Pmash_Kindof {
@@ -6031,7 +6044,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | PluginInstall | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -6058,6 +6071,7 @@ export type GrowthProspect = {
   profile?: Maybe<Scalars['JSON']['output']>;
   region?: Maybe<Scalars['String']['output']>;
   research?: Maybe<Scalars['JSON']['output']>;
+  rikmaId?: Maybe<Scalars['String']['output']>;
   services?: Maybe<Scalars['JSON']['output']>;
   size?: Maybe<Scalars['String']['output']>;
   sources?: Maybe<Scalars['JSON']['output']>;
@@ -6113,6 +6127,7 @@ export type GrowthProspectFiltersInput = {
   profile?: InputMaybe<JsonFilterInput>;
   region?: InputMaybe<StringFilterInput>;
   research?: InputMaybe<JsonFilterInput>;
+  rikmaId?: InputMaybe<StringFilterInput>;
   services?: InputMaybe<JsonFilterInput>;
   size?: InputMaybe<StringFilterInput>;
   sources?: InputMaybe<JsonFilterInput>;
@@ -6146,6 +6161,7 @@ export type GrowthProspectInput = {
   profile?: InputMaybe<Scalars['JSON']['input']>;
   region?: InputMaybe<Scalars['String']['input']>;
   research?: InputMaybe<Scalars['JSON']['input']>;
+  rikmaId?: InputMaybe<Scalars['String']['input']>;
   services?: InputMaybe<Scalars['JSON']['input']>;
   size?: InputMaybe<Scalars['String']['input']>;
   sources?: InputMaybe<Scalars['JSON']['input']>;
@@ -9925,6 +9941,7 @@ export type Mutation = {
   createPgishauser?: Maybe<PgishauserEntityResponse>;
   createPgishauserpend?: Maybe<PgishauserpendEntityResponse>;
   createPledge?: Maybe<PledgeEntityResponse>;
+  createPluginInstall?: Maybe<PluginInstallEntityResponse>;
   createPmash?: Maybe<PmashEntityResponse>;
   createPosition?: Maybe<PositionEntityResponse>;
   createPricePoint?: Maybe<PricePointEntityResponse>;
@@ -10079,6 +10096,7 @@ export type Mutation = {
   deletePgishauser?: Maybe<PgishauserEntityResponse>;
   deletePgishauserpend?: Maybe<PgishauserpendEntityResponse>;
   deletePledge?: Maybe<PledgeEntityResponse>;
+  deletePluginInstall?: Maybe<PluginInstallEntityResponse>;
   deletePmash?: Maybe<PmashEntityResponse>;
   deletePosition?: Maybe<PositionEntityResponse>;
   deletePricePoint?: Maybe<PricePointEntityResponse>;
@@ -10230,6 +10248,7 @@ export type Mutation = {
   updatePgishauser?: Maybe<PgishauserEntityResponse>;
   updatePgishauserpend?: Maybe<PgishauserpendEntityResponse>;
   updatePledge?: Maybe<PledgeEntityResponse>;
+  updatePluginInstall?: Maybe<PluginInstallEntityResponse>;
   updatePmash?: Maybe<PmashEntityResponse>;
   updatePosition?: Maybe<PositionEntityResponse>;
   updatePricePoint?: Maybe<PricePointEntityResponse>;
@@ -10813,6 +10832,11 @@ export type MutationCreatePgishauserpendArgs = {
 
 export type MutationCreatePledgeArgs = {
   data: PledgeInput;
+};
+
+
+export type MutationCreatePluginInstallArgs = {
+  data: PluginInstallInput;
 };
 
 
@@ -11636,6 +11660,11 @@ export type MutationDeletePgishauserpendArgs = {
 
 
 export type MutationDeletePledgeArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeletePluginInstallArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -12474,6 +12503,12 @@ export type MutationUpdatePgishauserpendArgs = {
 
 export type MutationUpdatePledgeArgs = {
   data: PledgeInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdatePluginInstallArgs = {
+  data: PluginInstallInput;
   id: Scalars['ID']['input'];
 };
 
@@ -15535,6 +15570,68 @@ export type PledgeRelationResponseCollection = {
   data: Array<PledgeEntity>;
 };
 
+export type PluginInstall = {
+  __typename?: 'PluginInstall';
+  changedAt?: Maybe<Scalars['DateTime']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  decision?: Maybe<DecisionEntityResponse>;
+  grantedScopes?: Maybe<Scalars['JSON']['output']>;
+  installedBy?: Maybe<UsersPermissionsUserEntityResponse>;
+  manifest?: Maybe<Scalars['JSON']['output']>;
+  pluginKey: Scalars['String']['output'];
+  project?: Maybe<ProjectEntityResponse>;
+  settings?: Maybe<Scalars['JSON']['output']>;
+  state: Enum_Plugininstall_State;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PluginInstallEntity = {
+  __typename?: 'PluginInstallEntity';
+  attributes?: Maybe<PluginInstall>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type PluginInstallEntityResponse = {
+  __typename?: 'PluginInstallEntityResponse';
+  data?: Maybe<PluginInstallEntity>;
+};
+
+export type PluginInstallEntityResponseCollection = {
+  __typename?: 'PluginInstallEntityResponseCollection';
+  data: Array<PluginInstallEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type PluginInstallFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<PluginInstallFiltersInput>>>;
+  changedAt?: InputMaybe<DateTimeFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  decision?: InputMaybe<DecisionFiltersInput>;
+  grantedScopes?: InputMaybe<JsonFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  installedBy?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  manifest?: InputMaybe<JsonFilterInput>;
+  not?: InputMaybe<PluginInstallFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<PluginInstallFiltersInput>>>;
+  pluginKey?: InputMaybe<StringFilterInput>;
+  project?: InputMaybe<ProjectFiltersInput>;
+  settings?: InputMaybe<JsonFilterInput>;
+  state?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type PluginInstallInput = {
+  changedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  decision?: InputMaybe<Scalars['ID']['input']>;
+  grantedScopes?: InputMaybe<Scalars['JSON']['input']>;
+  installedBy?: InputMaybe<Scalars['ID']['input']>;
+  manifest?: InputMaybe<Scalars['JSON']['input']>;
+  pluginKey?: InputMaybe<Scalars['String']['input']>;
+  project?: InputMaybe<Scalars['ID']['input']>;
+  settings?: InputMaybe<Scalars['JSON']['input']>;
+  state?: InputMaybe<Enum_Plugininstall_State>;
+};
+
 export type Pmash = {
   __typename?: 'Pmash';
   archived: Scalars['Boolean']['output'];
@@ -17687,6 +17784,8 @@ export type Query = {
   pgishausers?: Maybe<PgishauserEntityResponseCollection>;
   pledge?: Maybe<PledgeEntityResponse>;
   pledges?: Maybe<PledgeEntityResponseCollection>;
+  pluginInstall?: Maybe<PluginInstallEntityResponse>;
+  pluginInstalls?: Maybe<PluginInstallEntityResponseCollection>;
   pmash?: Maybe<PmashEntityResponse>;
   pmashes?: Maybe<PmashEntityResponseCollection>;
   position?: Maybe<PositionEntityResponse>;
@@ -18808,6 +18907,18 @@ export type QueryPledgesArgs = {
   filters?: InputMaybe<PledgeFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryPluginInstallArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryPluginInstallsArgs = {
+  filters?: InputMaybe<PluginInstallFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 

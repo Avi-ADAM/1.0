@@ -52,9 +52,9 @@ src/routes/api/relay/[spaceId]/+server.ts   # POST push / GET pull (?since=, ?he
 | מפתח | `localStorage.SPACE_SYNC_ENABLED = '1'` בדפדפן | כל ה-spaces, בדפדפן הזה בלבד |
 
 - **איפה מגדירים את ה-env**: ה-`load` של `(reg)/+layout.server.js` קורא אותו
-  (`$env/dynamic/private`) ומעביר ללקוח `spaceSyncProjects`. ה-loads רצים על
-  **Vercel**, לא על ה-VPS, ולכן בפרודקשן המשתנה נכנס ל-env של Vercel. אחרי
-  שינוי ב-env צריך redeploy. בפיתוח המשתנה נכנס ל-`.env`.
+  (`$env/dynamic/private`) ומעביר ללקוח `spaceSyncProjects`. ה-loads רצים
+  בקונטיינרים `sveltekit-web-*` על ה-VPS, ולכן בפרודקשן המשתנה נכנס ל-`~/api/.env`.
+  אחרי שינוי מריצים `bash ~/api/web-roll.sh`. בפיתוח המשתנה נכנס ל-`.env`.
 - **בלי הקשר רקמה** (קריאה בלי `projectId`, או space שאינו `project:`, למשל
   `vault:`) רק ה-override יכול להדליק.
 - הרשימה גלויה לכל לקוח מחובר. היא מכילה מזהי רקמות בלבד, וכל טוקן שאינו

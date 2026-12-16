@@ -17,7 +17,7 @@ import { decideServe } from '$lib/server/spaceDocs/serve.js';
  * their next click, not at the next key rotation.
  *
  * Reached as a top-level navigation (an `<a href>`), so the `.1lev1.com` jwt
- * cookie rides along even when the page came from Vercel and this runs on
+ * cookie rides along even when the page came from www and this runs on
  * api.1lev1.com. `Cache-Control: no-store` so no proxy keeps the redirect.
  *
  * `?format=json` answers `{ url }` instead of redirecting — for the P2P pilot

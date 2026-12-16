@@ -3,10 +3,10 @@
 
   Required for the Claude Directory listing of the MCP connector, and linked
   from the guest menu. Kept strictly factual: every provider and every stored
-  field named here is one the code actually uses (hosting, Zoho SMTP, Firebase
-  messaging, the AI model providers in src/mastra/lib/createModel.ts, Vercel
-  Analytics, the MCP audit line in src/lib/server/mcp/audit.ts). Adding a new
-  third party means adding it to `share.li3` in all five locales.
+  field named here is one the code actually uses (Zoho SMTP, Firebase messaging, the
+  AI model providers in src/mastra/lib/createModel.ts, our self-hosted visit
+  statistics in src/lib/analytics/track.js, the MCP audit line in src/lib/server/mcp/audit.ts). Adding a new
+  third party means adding it to `share.li3` in every locale.
 
   The `agents` section is the part a directory reviewer reads first: what an
   AI assistant connected over MCP can see, what we log, and how to disconnect.

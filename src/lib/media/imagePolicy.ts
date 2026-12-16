@@ -19,10 +19,8 @@ export const IMAGE_MIME = ['image/jpeg', 'image/png', 'image/webp'] as const;
 export type ImageMime = (typeof IMAGE_MIME)[number];
 
 /**
- * One file through the upload page. The page posts to a serverless function
- * whose request body is capped near 4.5 MB on Vercel, so the page shrinks a
- * phone photo before sending (`UPLOAD_MAX_EDGE`) and the server refuses
- * anything above this.
+ * One file through the upload page. The page shrinks a phone photo
+ * before sending (`UPLOAD_MAX_EDGE`), so the server refuses anything above this.
  */
 export const PAGE_MAX_BYTES = 4 * 1024 * 1024;
 /** A picture the server downloads itself: the bytes never cross the inbound limit. */

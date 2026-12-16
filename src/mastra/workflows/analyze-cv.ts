@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { createModelChain } from '../lib/createModel';
 import { matchAllCategories } from '../../lib/embed/matcher';
 
-// Polyfill global DOM objects required by pdfjs-dist when running in serverless environments (like Vercel)
+// Polyfill global DOM objects required by pdfjs-dist when running in environments
 // where @napi-rs/canvas cannot be loaded.
 if (typeof globalThis.DOMMatrix === 'undefined') {
   globalThis.DOMMatrix = class DOMMatrix {} as any;
@@ -103,9 +103,9 @@ const extractTextStep = createStep({
 
     if (mimeType === 'application/pdf' || ext === 'pdf') {
       // pdfjs-dist tries to load its worker via `await import(workerSrc)` where
-      // workerSrc is a runtime string ("./pdf.worker.mjs"). On Vercel serverless
-      // the bundler cannot track that dynamic specifier, so the worker file is
-      // missing from the function output and the "fake worker" setup fails.
+      // workerSrc is a runtime string ("./pdf.worker.mjs"). The
+      // bundler cannot track that dynamic specifier, so the worker file is
+      // missing from the server output and the "fake worker" setup fails.
       // Pre-importing the module with a literal specifier makes Rollup bundle
       // it, and pdfjs-dist will use `globalThis.pdfjsWorker.WorkerMessageHandler`
       // instead of attempting the dynamic import.

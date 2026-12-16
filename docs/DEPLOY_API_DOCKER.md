@@ -1,8 +1,8 @@
-# פריסת אינסטנס ה-API של SvelteKit ב-Docker (על ה-VPS, לצד Strapi)
+# פריסת האתר וה-API של SvelteKit ב-Docker (על ה-VPS, לצד Strapi)
 
-> משלים את `docs/done/PLAN_PROXY_SECURITY.md` שלב 3 (סעיפים 5 ו-8.9): הפרונט נשאר
-> ב-Vercel (`ADAPTER=vercel`), ואינסטנס נוסף של אותו קוד — עם **adapter-node** —
-> רץ על ה-VPS של Strapi ומשמש כשרת הפרוקסי (`/api/send`, `/api/action`,
+> משלים את `docs/done/PLAN_PROXY_SECURITY.md` שלב 3 (סעיפים 5 ו-8.9). הכול רץ על
+> ה-VPS של Strapi מ-image אחד (**adapter-node**): `sveltekit-web-1/-2` מגישים את
+> הדפים של `www.1lev1.com` (`docs/inprogress/PLAN_VPS_ONLY.md`), ו-`sveltekit-api` הוא שרת הפרוקסי (`/api/send`, `/api/action`,
 > `/api/upload`, `/api/auth`). Strapi נעול ל-127.0.0.1 / רשת docker פנימית.
 
 ## הקבצים
@@ -129,8 +129,7 @@ docker-compose -f /home/ubuntu/api/docker-compose.api.yml up -d
 
 ## לוגים — Docker → Axiom
 
-הפרונט ב-Vercel כבר נשפך ל-Axiom דרך האינטגרציה. כדי שלא יהיו שני מקומות
-לחפש בהם, גם הלוגים של השרת נשלחים לאותו Axiom.
+כל הלוגים של השרת, דפים ו-API יחד, נשלחים ל-Axiom.
 
 **קונטיינר `vector`** (`timberio/vector:0.57.0-alpine`, מוגדר ב-`vector.toml`)
 קורא את ה-Docker API ואוסף את הפלט של **כל** הקונטיינרים בשרת — `sveltekit-api`,
@@ -146,7 +145,7 @@ nginx ו-Strapi רושמים טקסט חופשי ועוברים כמות שהם.
 נדרש ב-`.env` שבשרת:
 ```
 AXIOM_TOKEN=xaat-...      # API token עם הרשאת ingest ל-dataset
-AXIOM_DATASET=vps-docker  # dataset נפרד מזה של Vercel; סינון לפי השדה service
+AXIOM_DATASET=vps-docker  # סינון לפי השדה service
 ```
 
 ### ⚠️ שתי מלכודות שעלו בהפעלה הראשונה (2026-08-05)
@@ -222,7 +221,7 @@ curl -s -H "Authorization: Bearer $AXIOM_TOKEN" https://api.axiom.co/v2/datasets
 (למשל `/api/user-keys` של ה-consent mirror) לפגוע בפרוקסי ולקבל 404 (קרה בפועל
 2026-07-16). הערכים הנכונים:
 
-| משתנה | dev מקומי / Vercel | בקונטיינר בשרת (`/home/ubuntu/api/.env`) |
+| משתנה | dev מקומי | בקונטיינר בשרת (`/home/ubuntu/api/.env`) |
 |---|---|---|
 | `STRAPI_URL` / `VITE_URL` | `https://tovmeod.1lev1.com` | `http://strapi:1337` (stable alias, see above — no longer `strapi-blue`/`strapi-green`) |
 
@@ -268,7 +267,7 @@ curl -s -H "Authorization: Bearer $AXIOM_TOKEN" https://api.axiom.co/v2/datasets
 - ל-`.env` שבשרת יש להוסיף גם `SOCKET_SERVER_URL=http://unified-action-socket-server:3001`
   (ברירת המחדל `localhost:3001` לא מגיעה לקונטיינר ה-socket) ואופציונלית `REND_URL`
   (יעד `api/pingrama`; ברירת מחדל `https://api.1lev1.com/` — החליף את rend.1lev1.com).
-- **`SOCKET_BROADCAST_SECRET` חובה** — אותו ערך כאן, ב-Vercel וב-`.env` של
+- **`SOCKET_BROADCAST_SECRET` חובה** — אותו ערך כאן וב-`.env` של
   `socket-server` (ה-compose שלו מעביר אותו לקונטיינר). `/broadcast` ו-`/space-changed`
   יושבים על socket.1lev1.com הציבורי; בלי הכותרת `x-socket-secret` הם מחזירים 401,
   ובלי הסוד בשרת הסוקט — 503 לכל בקשה (realtime נופל ל-polling). ראו

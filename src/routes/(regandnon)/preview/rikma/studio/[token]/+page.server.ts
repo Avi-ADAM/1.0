@@ -6,8 +6,8 @@ import type { PageServerLoad } from './$types';
  * Behind-the-scenes studio for a pending rikma draft
  * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
  *
- * On www this runs on Vercel, so it calls only `/api/assistant/studio` —
- * token decryption and Strapi reads live exclusively on the VPS (PLAN §1.2).
+ * On www this runs on a page replica, so it calls only `/api/assistant/studio` —
+ * token decryption and Strapi reads live exclusively on the API instance (PLAN §1.2).
  */
 export const load: PageServerLoad = async ({ params, fetch, setHeaders }) => {
   setHeaders({

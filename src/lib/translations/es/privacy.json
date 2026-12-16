@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Política de privacidad",
     "title": "Tu información, y lo que hacemos con ella",
-    "updated": "Última actualización: 14 de diciembre de 2026",
+    "updated": "Última actualización: 16 de diciembre de 2026",
     "lede": "1lev1 se basa en el consentimiento entre socios. La misma regla vale para tu información: se usa para que funcionen tus sociedades, la ven las personas con quienes trabajas, y no se vende."
   },
   "short": {
@@ -63,7 +63,7 @@
     "title": "Quién la ve",
     "li1": "Tus socios en cada rikma ven lo que esa rikma necesita: tu nombre y perfil, tus aportes, horas, participaciones, votos y mensajes en ella.",
     "li2": "Las páginas públicas - páginas de rikmas, misiones y recursos abiertos, perfiles públicos - las puede ver cualquiera, incluidos los buscadores. Lo que aparece en ellas es lo que elegiste publicar, tú o junto con tu rikma.",
-    "li3": "Proveedores que tratan información por encargo nuestro: alojamiento (Vercel, y nuestros propios servidores para la base de datos), envío de emails (Zoho), notificaciones push (Google Firebase Cloud Messaging), modelos de IA (Google Gemini y, en algunas funciones, Groq u OpenAI) y estadísticas agregadas del sitio (Vercel Analytics).",
+    "li3": "Proveedores que tratan información por encargo nuestro: envío de emails (Zoho), notificaciones push (Google Firebase Cloud Messaging) y modelos de IA (Google Gemini y, en algunas funciones, Groq u OpenAI). El sitio, la base de datos y las estadísticas agregadas de visitas funcionan en servidores que operamos nosotros.",
     "p1": "Algunos de estos proveedores tratan información fuera de tu país. Solo trabajamos con ellos en condiciones que la protegen."
   },
   "cookies": {

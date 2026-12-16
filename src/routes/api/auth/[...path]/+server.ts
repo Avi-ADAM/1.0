@@ -55,7 +55,7 @@ function buildCookieOptions(hostname: string) {
   const isProduction = import.meta.env.PROD;
   // Scope to .1lev1.com so socket.1lev1.com receives the JWT during the
   // (same-site) WebSocket handshake — but only when actually served from a
-  // 1lev1.com host. On a non-matching origin (e.g. a *.vercel.app preview) the
+  // 1lev1.com host. On a non-matching origin (e.g. localhost) the
   // browser rejects a .1lev1.com cookie, so fall back to a host-only cookie.
   const onOwnDomain = hostname === '1lev1.com' || hostname.endsWith('.1lev1.com');
   return {

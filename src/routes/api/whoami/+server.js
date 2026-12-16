@@ -2,9 +2,9 @@
  * Who is the caller? — the identity oracle for a front that does not sit beside
  * Strapi.
  *
- * The Vercel front proxies all of its `/api/*` here (see
+ * The page replicas (www) proxy all of their server-side `/api/*` here (see
  * `src/lib/server/ssrApiBase.js`), so this instance — which *does* sit beside
- * Strapi — answers the one question the front cannot answer alone: which user
+ * Strapi — answers the one question they cannot answer alone: which user
  * does this session token actually belong to.
  *
  * It reads nothing but the `jwt` cookie, and it deliberately does **not**

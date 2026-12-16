@@ -102,7 +102,7 @@ describe('authCookieScopes', () => {
   });
 
   it('stays host-only elsewhere — a .1lev1.com cookie is rejected there anyway', () => {
-    expect(authCookieScopes('my-app.vercel.app')).toEqual([{ path: '/' }]);
+    expect(authCookieScopes('my-app.example.com')).toEqual([{ path: '/' }]);
     expect(authCookieScopes('localhost')).toEqual([{ path: '/' }]);
     // A look-alike domain must not be treated as ours.
     expect(authCookieScopes('evil1lev1.com')).toEqual([{ path: '/' }]);

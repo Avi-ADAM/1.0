@@ -8,7 +8,7 @@ import type { PageServerLoad } from './$types';
  *   /onboard/assistant          — the latest profile session, or a new one
  *                                seeded from the profile as it is now
  *
- * On www this runs on Vercel: /api only (PLAN §1.2).
+ * On www this runs on a page replica: /api only (PLAN §1.2).
  */
 async function action(fetchFn: typeof fetch, actionKey: string, params: Record<string, unknown>) {
   const res = await fetchFn('/api/action', {

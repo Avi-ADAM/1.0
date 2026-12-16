@@ -1,7 +1,7 @@
 import { env } from '$env/dynamic/private';
 
 // Frontend origins allowed to call /api/* cross-origin (the api.1lev1.com
-// instance serving browsers that load the app from Vercel). Cookies ride along
+// instance serving browsers that load the app from www). Cookies ride along
 // because *.1lev1.com is same-site; CORS is what un-blocks the JS response.
 // Override with CORS_ALLOWED_ORIGINS (comma-separated) in the runtime .env.
 //

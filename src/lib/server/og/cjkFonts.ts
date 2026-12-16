@@ -6,7 +6,7 @@
  * into the server bundle for the few cards that carry Chinese (the `zh` labels,
  * or a member's own Chinese title). satori asks for a missing script through
  * `loadAdditionalAsset`; this answers with Noto Sans SC subset to exactly the
- * characters of that run, the way `@vercel/og` does it: the Google Fonts CSS
+ * characters of that run: the Google Fonts CSS
  * API with `text=`, which returns a font of just those glyphs.
  *
  * No user-agent is sent, so Google answers with TrueType — satori reads TTF,

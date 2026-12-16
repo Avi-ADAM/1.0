@@ -9,7 +9,7 @@
 //
 // A client older than the readers DROPS an event it cannot read (bad shape /
 // unknown device), and its chain silently lacks it. So the order is: deploy
-// the readers (Vercel + VPS), wait out a window long enough for every open tab
+// the readers (API + page replicas), wait out a window long enough for every open tab
 // and installed client to update, and only then flip this — in a commit of its
 // own. Never an env var: every signer must agree, and a per-host setting
 // would let two of them disagree.

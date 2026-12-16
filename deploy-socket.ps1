@@ -15,8 +15,8 @@
     Why it builds ON the server, unlike deploy-api.ps1: the image is a plain
     tsc build (no vite), the VPS already built it this way, and it needs no
     registry package or PAT. Why it ships the working tree instead of
-    'git pull' on the server: every push to main deploys the app on Vercel,
-    and the socket server has to go out BEFORE the app relies on it
+    'git pull' on the server: a push
+    to main deploys nothing, and the socket server has to go out BEFORE the app relies on it
     (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.3 — 'rt:changed').
 
     Layout on the VPS (ubuntu@91.90.82.93):

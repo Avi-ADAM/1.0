@@ -52,7 +52,7 @@ For precise milestones, deployment prerequisites, and feature flags, consult [in
 - **Authorization:** principal/operation permissions plus entity-level rules such as ownership and rikma membership.
 - **Real-time service:** a separate Socket.IO server in [`socket-server/`](socket-server/).
 - **AI and discovery:** Mastra, model-provider integrations, Pinecone, and MapLibre.
-- **Deployment:** Node adapter by default, an optional Vercel adapter, and a Tauri mobile shell.
+- **Deployment:** Node adapter (Docker), and a Tauri mobile shell.
 - **Testing:** Vitest, Testing Library, and fast-check property-based tests.
 
 The web client reaches Strapi through the application's server endpoints rather than accessing it directly. The current system still depends on Strapi; the distributed layer is an incremental migration, not a fully serverless replacement.
@@ -119,7 +119,7 @@ Use the address printed by Vite. Real-time features also require the separate [S
 | `npm run validate:qids` | Validate registered GraphQL queries against the schema |
 | `npm run vectors:consent` | Regenerate consent-format test vectors |
 
-For a Vercel build, set `ADAPTER=vercel`. For native prerequisites and the distinction between the live-site shell and the experimental SPA build, read the [Tauri guide](src-tauri/README.md) before using the Android or mobile scripts.
+For native prerequisites and the distinction between the live-site shell and the experimental SPA build, read the [Tauri guide](src-tauri/README.md) before using the Android or mobile scripts.
 
 ## Documentation starting points
 

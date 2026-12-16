@@ -3,7 +3,8 @@
 > מצב: **inprogress**. נכתב 2026-11-17. **V0 ו-V1 חיים בשרת מאותו יום** (§4.1), וגם בקומיט (1.0main
 > `40863ab2`, 1.0b `4103997` / release 1.31). V2 נבנה ב-2026-11-18 (§4.2). **V3 נבנה ב-2026-12-14 כגיבוי מוכן**
 > (§4.3, נוהל חירום ב-§4.4). **שלבים א, ב ו-ג בוצעו ב-2026-12-14** — `www.1lev1.com` ו-`1lev1.com`
-> מוגשים מהשרת מאותו ערב (DNS ב-GoDaddy → `91.90.82.93`). V5–V6 פתוחים.
+> מוגשים מהשרת מאותו ערב (DNS ב-GoDaddy → `91.90.82.93`). **V6: קוד Vercel הוסר ב-2026-12-16** (§V6). מ-V5 נשאר
+> לנתק את הפרויקט ב-dashboard של Vercel מה-repo.
 > שרת: `91.90.82.93` (vps2, ראו `db-backups/SERVER_RUNBOOK.md`).
 
 ## 4.1 מה נבנה (2026-11-17)
@@ -421,7 +422,7 @@ MCP OAuth (`/oauth/token`, CSRF ב-`$lib/server/csrf.js`). מעבר ב-`npm run 
 
 ### VA — אנליטיקס על השרת שלנו (משימה נפרדת, לפני V5)
 
-תכנית מלאה: [PLAN_INHOUSE_ANALYTICS](../tbd/PLAN_INHOUSE_ANALYTICS.md). בקצרה: **Umami** (קוד פתוח, MIT)
+תכנית מלאה: [PLAN_INHOUSE_ANALYTICS](../inprogress/PLAN_INHOUSE_ANALYTICS.md). בקצרה: **Umami** (קוד פתוח, MIT)
 כשירות ב-`docker-compose.api.yml` על ה-Postgres הקיים, ב-`pulse.1lev1.com`, בלי עוגיות, ולכן בלי באנר
 ובלי צד שלישי בהצהרת הפרטיות. מעבר לצפיות, מכשירים, מדינות ודשבורד, יש בו גם **משפך ההצטרפות**: דף הבית →
 לחיצה → `/hascama` → יציאה להסכמה המורחבת → חזרה (`agreed=true`) → ניסיון חתימה → חתימה.
@@ -467,6 +468,10 @@ TTL של 60 שניות) עובד שם באותה מידה. מה Cloudflare הי�
    ודיפלוי הוא `deploy-api.ps1` (שמעלה עכשיו גם את web).
 
 ### V6 — ניקוי (אחרי שהמעבר יציב)
+
+> **בוצע 2026-12-16:** `@vercel/analytics` ו-`adapter-vercel` הוסרו (כולל `package.json`), ענף `ADAPTER=vercel`
+> ירד, `relay/host.ts` נשען רק על `RELAY_HOST`, והצהרת הפרטיות עודכנה בשבע השפות. `SSR_API_BASE` נשאר:
+> `sveltekit-web-*` משתמשים בו. rollback ל-Vercel כבר לא אפשרי מהקוד הזה. פתוח: איחוד ה-origin (אופציונלי).
 
 - `@vercel/analytics`: להסיר מ-`+layout.js` ומ-`amana.svelte`. החלופה כבר רצה מ-VA (Umami), וזה שלב A4
   שלו, כולל עדכון `privacy.json` בחמש השפות.

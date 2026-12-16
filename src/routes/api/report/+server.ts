@@ -152,9 +152,8 @@ export const POST: RequestHandler = async ({
   // than a row in a table.
   //
   // Started here so they overlap with the Telegram send below, and awaited
-  // before the response: one of the build targets is adapter-vercel, which
-  // freezes the function the moment the response is returned — un-awaited work
-  // there is silently dropped.
+  // before the response, so a container replaced mid-deploy cannot silently drop
+  // them.
   const sideErrands: Promise<unknown>[] = [];
 
   if (strapiId != null) {

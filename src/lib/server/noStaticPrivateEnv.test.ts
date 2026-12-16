@@ -6,7 +6,7 @@
  * server's own .env — where a rotated password actually lands — is then never
  * read. That is how notification mail stayed silent for two months: the image
  * held a stale ZOHO password while the VPS .env had the right one (170.1).
- * Dynamic values come from the running process, on the VPS and on Vercel alike.
+ * Dynamic values come from the running process.
  */
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';

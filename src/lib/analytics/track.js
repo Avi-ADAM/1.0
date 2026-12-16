@@ -1,9 +1,8 @@
 /**
- * The one way the app reports a funnel event (docs/tbd/PLAN_INHOUSE_ANALYTICS.md).
+ * The one way the app reports a funnel event (docs/inprogress/PLAN_INHOUSE_ANALYTICS.md).
  *
- * Events go to our own Umami (pulse.1lev1.com) and, until stage A4, also to
- * Vercel Analytics so the two can be compared side by side. Nothing in the app
- * imports `@vercel/analytics` or touches `window.umami` directly — only this.
+ * Events go to our own Umami (pulse.1lev1.com) and nowhere else. Nothing in the
+ * app touches `window.umami` directly — only this.
  *
  * The allow-list is the privacy guarantee, not a nicety: an event name or a
  * property key that is not listed below is dropped, and every value must be a
@@ -13,7 +12,6 @@
  *
  * Never throws and never awaits: analytics must not be able to break a click.
  */
-import { track as vercelTrack } from '@vercel/analytics';
 
 /** @type {Readonly<Record<string, readonly string[]>>} event → allowed property keys */
 export const EVENTS = Object.freeze({
@@ -133,7 +131,6 @@ export function track(name, props) {
     } else if (document.querySelector('script[data-pulse]') && pending.length < MAX_PENDING) {
       pending.push([name, data]);
     }
-    vercelTrack(name, data);
   } catch {
     // swallowed on purpose: see the header
   }

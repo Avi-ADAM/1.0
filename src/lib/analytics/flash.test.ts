@@ -2,8 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 import { FLASH_COOKIE, flashCookieHeader, flashEvent, takeFlash } from './flash.js';
 import { EVENTS } from './track.js';
 
-vi.mock('@vercel/analytics', () => ({ track: () => {} }));
-
 describe('flashEvent', () => {
   const jar = () => ({ set: vi.fn() });
 

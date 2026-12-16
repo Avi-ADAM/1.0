@@ -65,7 +65,7 @@ iframe של יוטיוב שוקל בערך 0.5–1MB של JS. לכן:
 ### 6. מדידה
 כל צפייה דרך ההטמעה נספרת ביוטיוב, אז היא כבר מופיעה ב-`VIDEO_METRICS.csv` תחת `youtube`. כדי לדעת **מה הגיע מהאתר**
 ואיזה כרטיס הביא לחיצה לדלת: אירוע אחד `video_play` ואירוע `video_door_click` (עם `key` של הסרטון), דרך מערכת האנליטיקס
-שתיבחר ב-[`PLAN_INHOUSE_ANALYTICS`](./PLAN_INHOUSE_ANALYTICS.md). זה נכנס לטבלה כ-`platform=site`.
+שתיבחר ב-[`PLAN_INHOUSE_ANALYTICS`](../inprogress/PLAN_INHOUSE_ANALYTICS.md). זה נכנס לטבלה כ-`platform=site`.
 
 ## כללים שהעמוד חייב לשמור
 

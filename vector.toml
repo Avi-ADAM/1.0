@@ -1,5 +1,5 @@
-# Vector — ships every container's stdout/stderr on the VPS to Axiom, the same
-# place the Vercel deployment already drains to. Uploaded to the server next to
+# Vector — ships every container's stdout/stderr on the VPS to Axiom.
+# Uploaded to the server next to
 # docker-compose.api.yml by deploy-api.ps1; see docs/DEPLOY_API_DOCKER.md.
 #
 # Requires in the server .env:  AXIOM_TOKEN=xaat-...   AXIOM_DATASET=vps-docker

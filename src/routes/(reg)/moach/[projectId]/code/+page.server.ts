@@ -11,8 +11,8 @@ import { ISSUE_TASK_LABEL } from '$lib/server/github/issues.js';
  * Everything goes through the API instance, never Strapi directly: the rows via
  * `/api/send` with the service flag (the qid is service-only), the "is GitHub
  * configured" flag via `/api/v1/github/status`, and the repository picker via
- * `/api/v1/github/pick` — on Vercel `handleFetch` re-points all three at
- * api.1lev1.com, where the secrets live.
+ * `/api/v1/github/pick` — on www `handleFetch` re-points all three at
+ * the API instance, where the secrets live.
  *
  * `?github=pick&pick=<token>` is where the install callback lands: the member
  * chooses the one repository that joins the rikma before anything is attached.

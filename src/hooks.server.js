@@ -101,10 +101,10 @@ function applyCorsHeaders(headers, origin, request) {
  *
  * Two things happen here, both only for same-origin `/api/*`:
  *
- * 1. **Re-point at the API instance.** When `SSR_API_BASE` is set (Vercel), a
- *    load's relative `/api/send` is sent to `https://api.1lev1.com/api/send`
+ * 1. **Re-point at the API instance.** When `SSR_API_BASE` is set (the page
+ *    replicas), a load's relative `/api/send` is sent to the API instance
  *    instead of being served in-process. That is what keeps Strapi out of
- *    reach of everything except the VPS — see $lib/server/ssrApiBase.js.
+ *    reach of everything except that instance — see $lib/server/ssrApiBase.js.
  *    Going cross-origin means SvelteKit stops forwarding the session cookie,
  *    so it is copied over explicitly; the proxy resolves the caller from it
  *    exactly as it does for a browser request.
@@ -258,8 +258,8 @@ const LOG_SKIP = /^\/(api\/health|_app\/immutable|favicon|robots\.txt|sw\.js)/;
  * One JSON line per request — method, path, status, duration, uid — which is
  * what makes the VPS containers queryable in Axiom (`vector.toml` parses these
  * lines into fields). `x-request-id` is taken from the incoming request when
- * present, so a call that starts on the Vercel front and lands on
- * api.1lev1.com is one id end to end; it is echoed back on the response so a
+ * present, so a call that starts on a page replica and lands on
+ * the API instance is one id end to end; it is echoed back on the response so a
  * user can quote it from devtools.
  *
  * @type {import('@sveltejs/kit').Handle}

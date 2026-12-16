@@ -2,8 +2,7 @@
 # web-roll.sh [image-tag]
 #
 # Rolling replacement of the page replicas, sveltekit-web-1 and -2
-# (docs/inprogress/PLAN_VPS_ONLY.md V3). They are the standby for the day
-# Vercel stops serving www.1lev1.com: nginx's `web_pool` upstream (1.0b
+# (docs/inprogress/PLAN_VPS_ONLY.md V3). They serve www.1lev1.com: nginx's `web_pool` upstream (1.0b
 # default.conf.template) balances the two, so recreating one at a time never
 # leaves the pool empty.
 #
@@ -104,7 +103,7 @@ case "$code" in
     *) echo "ERROR: a page did not render"; exit 1 ;;
 esac
 
-# The SSR hop that replaces Vercel -> api.1lev1.com: web -> sveltekit-api.
+# The SSR hop: web -> sveltekit-api.
 docker exec sveltekit-web-1 node -e "fetch('http://sveltekit-api:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" \
     || { echo "ERROR: the page replicas cannot reach http://sveltekit-api:3000"; exit 1; }
 echo "page replicas on $TAG, reaching the API"

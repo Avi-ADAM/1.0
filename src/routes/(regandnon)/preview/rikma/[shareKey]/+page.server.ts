@@ -3,8 +3,8 @@ import type { PageServerLoad } from './$types';
 
 /**
  * "This is how your partnership would look" — a shared rikma draft
- * (docs/PLAN_AI_SIGNUP_CONCIERGE §4.4). On www this runs on Vercel, so it only
- * calls /api; the projection and the key check happen on the VPS.
+ * (docs/PLAN_AI_SIGNUP_CONCIERGE §4.4). On www this runs on a page replica, so it
+ * only calls /api; the projection and the key check happen on the API instance.
  */
 export const load: PageServerLoad = async ({ params, fetch, setHeaders }) => {
   const res = await fetch(`/api/assistant/preview?k=${encodeURIComponent(params.shareKey)}`);

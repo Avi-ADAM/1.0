@@ -11,7 +11,7 @@ const tauriDevHost = process.env.TAURI_DEV_HOST;
 
 // Sibling apps and build output that live in the repo but are not part of the
 // SvelteKit app. Vite's watcher opens an fs.watch handle per directory, and on
-// Windows src-tauri (Rust target/, ~4 GB) + remotion + build/.vercel cost ~75 s
+// Windows src-tauri (Rust target/, ~4 GB) + remotion + build cost ~75 s
 // of blocked event loop at startup — long enough that SSR's fetchModule hits
 // its 60 s "transport invoke timed out" and the dev server never serves a page.
 // Vite merges these with its own defaults (.git, node_modules, cacheDir).
@@ -22,7 +22,6 @@ const WATCH_IGNORED = [
   '**/video-tutorials/**',
   '**/socket-server/**',
   '**/build/**',
-  '**/.vercel/**',
   '**/.svelte-kit/output/**',
   '**/.mastra/**',
   '**/docs/**',

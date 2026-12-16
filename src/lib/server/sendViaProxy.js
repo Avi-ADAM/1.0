@@ -4,8 +4,8 @@
  *
  * This is the server-side twin of `$lib/send/sendToSer.js`. A load or form
  * action passes its own `event.fetch`; `handleFetch` then decides where that
- * relative URL actually goes — in-process on the VPS, or across to
- * `SSR_API_BASE` when the page is rendered on Vercel. Either way the request
+ * relative URL actually goes — in-process on the API instance, or across to
+ * `SSR_API_BASE` when the page is rendered on a page replica. Either way the request
  * carries the internal secret and the caller's cookies, so the proxy resolves
  * the same principal, runs the same static authorization and the same
  * entity-level guards a browser request would get.

@@ -6,15 +6,15 @@
 
 ## 0. איזה host? — `api.1lev1.com`, לכל מה שקשור ל-GitHub
 
-| | `www.1lev1.com` (Vercel) | `api.1lev1.com` (VPS) |
+| | `www.1lev1.com` (`sveltekit-web-*`) | `api.1lev1.com` (`sveltekit-api`) |
 |---|---|---|
 | תפקיד | דפים ב-SSR | הפרוקסי המאובטח שמול Strapi |
-| secrets של GitHub | **לא** מחזיק אף אחד | מחזיק את כולם |
+| secrets של GitHub | **לא** משתמש באף אחד | משתמש בכולם |
 | מה רץ שם ב-S2 | הדפים: טאב "קוד" והגדרות | `connect`, `callback`, `webhook`, `status` |
 
 למה api:
-- **המפתח הפרטי וה-client secret יושבים רק בשרת.** Vercel לא צריך אף משתנה חדש, כי
-  `SSR_API_BASE` כבר מפנה אותו ל-api.
+- **המפתח הפרטי וה-client secret משמשים רק את ה-API.** הדפים לא צריכים אף משתנה חדש, כי
+  `SSR_API_BASE` כבר מפנה אותם ל-api.
 - **עוגיית ההתחברות (`jwt`) יושבת על `.1lev1.com`**, ולכן api.1lev1.com מזהה את המשתמש שמגיע מ-www.
 - **ה-nginx של api מעביר כל נתיב ל-`sveltekit-api`**, ו-`ORIGIN=https://api.1lev1.com`.
 - **המשתמש חוזר ל-www.** הכפתורים ב-www שולחים אותו ל-api, ואחרי GitHub הוא מוחזר לדף שממנו יצא.
@@ -193,7 +193,7 @@ GITHUB_WEBHOOK_SECRET=...
 
 אחר כך מפעילים מחדש את הקונטיינר (`deploy.ps1` מסנכרן את ה-`.env`).
 
-**ב-Vercel לא מוסיפים כלום.** הדפים שם שואלים את `api.1lev1.com/api/v1/github/status` אם החיבור מוגדר.
+הדפים של www שואלים את `api.1lev1.com/api/v1/github/status` אם החיבור מוגדר.
 
 בדיקה שהשרת רואה את ההגדרה:
 

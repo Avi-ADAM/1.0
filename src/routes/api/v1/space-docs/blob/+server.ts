@@ -23,7 +23,7 @@ import { safeKeyName } from '$lib/server/storage/r2.js';
  * straight to this host, and it is why this endpoint must never do anything a
  * ticket does not literally say.
  *
- * Runs only where the disk is. On an instance with no local driver (Vercel, or
+ * Runs only where the disk is. On an instance with no local driver (a page replica, or
  * an R2 deployment) it answers 404 — there is nothing here to talk to.
  */
 

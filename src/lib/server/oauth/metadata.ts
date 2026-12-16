@@ -14,7 +14,7 @@ export function issuerFor(url: URL): string {
 /**
  * Where the protected resource sends clients to authorize. Defaults to the
  * request's own origin. api.1lev1.com only serves /api/* and 301s everything
- * else to www (Vercel), so on that host set
+ * else to www, so on that host set
  * OAUTH_AUTHORIZATION_SERVER=https://www.1lev1.com: the resource metadata then
  * names `https://api.1lev1.com/api/mcp` (matching the URL the user pasted,
  * RFC 9728 §3.3) while authorize/token/register all run on www, whose own

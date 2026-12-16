@@ -4,7 +4,7 @@
  * `/broadcast` and `/space-changed` are reached through socket.1lev1.com, which
  * nginx exposes to the whole internet so browsers can open their sockets. Left
  * unguarded, anyone could push a notification - any title, any link - to any
- * user id. Only the SvelteKit server (Vercel and the VPS api container) and
+ * user id. Only the SvelteKit server (the API and page containers) and
  * the relay may call them, and they prove it with SOCKET_BROADCAST_SECRET in
  * the `x-socket-secret` header.
  *

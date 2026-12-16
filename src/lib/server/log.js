@@ -3,8 +3,7 @@
 // Why not a library: the only thing the shipper needs is a parseable line, and
 // the runtime already gives us `console`. `vector.toml` on the VPS reads every
 // container's stdout through the Docker API, parses the JSON and lifts these
-// fields into Axiom (`level`, `msg`, `reqId`, …). On Vercel the same lines go
-// out through the platform's log drain into the same Axiom account. Free-text
+// fields into Axiom (`level`, `msg`, `reqId`, …). Free-text
 // `console.log('foo', obj)` lands there as one opaque blob and cannot be
 // filtered or aggregated — that is the whole difference this module makes.
 //
@@ -183,7 +182,7 @@ export const log = createLogger();
 
 /**
  * Correlation id for one request. Reuses an incoming `x-request-id` (so a call
- * chain that starts on Vercel and ends on the VPS shares one id in Axiom) and
+ * chain that starts on a page replica and ends on the API shares one id in Axiom) and
  * falls back to a fresh uuid.
  * @param {Request} [request]
  */

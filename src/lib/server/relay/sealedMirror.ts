@@ -4,7 +4,7 @@
 // MIRROR, not the authority — every call is best-effort, a down Strapi
 // degrades the relay to memory-only and never blocks a push. The server
 // cannot read the ciphertext inside `payload`; this collection exists only
-// so the mailbox survives restarts (Vercel serverless / Docker redeploys).
+// so the mailbox survives restarts (every redeploy is one).
 //
 // Backend: Strapi v4 (repo 1.0b) — collection
 // api::sealed-envelope.sealed-envelope, append-only (find/findOne/create).

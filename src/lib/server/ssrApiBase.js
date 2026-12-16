@@ -3,15 +3,15 @@ import { env } from '$env/dynamic/private';
 /**
  * Where server-side rendering sends its own `/api/*` calls.
  *
- * The app is served from Vercel, but Strapi lives behind the SvelteKit API
- * instance on the VPS. As long as an SSR load talks to Strapi itself, Strapi
+ * The pages are served by the `sveltekit-web-*` replicas, but Strapi lives behind
+ * the SvelteKit API instance (docker-compose.api.yml). As long as an SSR load talks to Strapi itself, Strapi
  * has to stay reachable from the public internet and can never be locked to
  * loopback (see docs/done/PLAN_PROXY_SECURITY.md §5, §9.5).
  *
  * So SSR goes through the same front door the browser uses. A load calls the
  * relative `/api/send`; `handleFetch` re-points that at `SSR_API_BASE`
- * (`https://api.1lev1.com`) and stamps the internal secret plus the caller's
- * cookies. The VPS instance leaves `SSR_API_BASE` unset, so there its own
+ * (`http://sveltekit-api:3000`) and stamps the internal secret plus the caller's
+ * cookies. The API instance leaves `SSR_API_BASE` unset, so there its own
  * `/api/*` keeps running in-process — no loop, no extra hop.
  *
  * Rollback is removing the variable: every call falls back to same-origin.

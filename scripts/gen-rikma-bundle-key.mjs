@@ -4,9 +4,8 @@
 //
 //   node scripts/gen-rikma-bundle-key.mjs
 //
-// Put the RIKMA_BUNDLE_SIGNING_KEY line into the server env (the VPS
-// sveltekit-api and Vercel — the same value in both, or devices will see two
-// kids, which also works). Never commit it. The kid is derived from the public
+// Put the RIKMA_BUNDLE_SIGNING_KEY line into the server env (~/api/.env
+// on the VPS, which the API and the page replicas share). Never commit it. The kid is derived from the public
 // key; it is printed only so you can recognise it in the logs.
 import { createHash, generateKeyPairSync } from 'node:crypto';
 

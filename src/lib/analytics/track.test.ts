@@ -1,7 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-
-const vercelTrack = vi.fn();
-vi.mock('@vercel/analytics', () => ({ track: (...a: unknown[]) => vercelTrack(...a) }));
+import { describe, it, expect, vi, afterEach } from 'vitest';
 
 import { sanitize, track, beforeSend, loadPulse, flushPulse, BEFORE_SEND_GLOBAL } from './track.js';
 
@@ -44,7 +41,6 @@ describe('sanitize', () => {
 });
 
 describe('track', () => {
-  beforeEach(() => vercelTrack.mockClear());
   afterEach(() => {
     delete (window as any).umami;
   });
@@ -53,12 +49,11 @@ describe('track', () => {
     expect(() => track('sign_try', { full: false })).not.toThrow();
   });
 
-  it('sends the sanitized props to both stores', () => {
+  it('sends only the sanitized props', () => {
     const umamiTrack = vi.fn(() => Promise.resolve());
     (window as any).umami = { track: umamiTrack };
     track('home_cta', { cta: 'join', email: 'a@b.c' });
     expect(umamiTrack).toHaveBeenCalledWith('home_cta', { cta: 'join' });
-    expect(vercelTrack).toHaveBeenCalledWith('home_cta', { cta: 'join' });
   });
 
   it('sends nothing for an unknown event', () => {
@@ -66,7 +61,6 @@ describe('track', () => {
     (window as any).umami = { track: umamiTrack };
     track('nope' as any);
     expect(umamiTrack).not.toHaveBeenCalled();
-    expect(vercelTrack).not.toHaveBeenCalled();
   });
 
   it('holds an event fired before the script loaded and sends it on load', () => {

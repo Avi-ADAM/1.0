@@ -28,7 +28,7 @@ describe('csrfRejection — same behaviour as SvelteKit’s built-in check', () 
     expect(csrfRejection(req('POST', { ...FORM, origin: WWW }), at(`${WWW}/login`))).toBeNull();
   });
 
-  it('allows a trusted origin (the Vercel front posting to api.1lev1.com)', () => {
+  it('allows a trusted origin (a www page posting to api.1lev1.com)', () => {
     const r = csrfRejection(
       req('POST', { 'content-type': 'multipart/form-data; boundary=x', origin: WWW }),
       at('https://api.1lev1.com/api/upload')

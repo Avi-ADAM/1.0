@@ -11,7 +11,7 @@
  *
  * `?inline` makes Vite embed the files as data URLs in the server bundle:
  * no filesystem paths to resolve at runtime, so the same code runs under
- * `vite dev`, adapter-node in Docker, and the Vercel adapter alike.
+ * `vite dev` and adapter-node in Docker alike.
  */
 import latin400 from '@fontsource/rubik/files/rubik-latin-400-normal.woff?inline';
 import latin700 from '@fontsource/rubik/files/rubik-latin-700-normal.woff?inline';

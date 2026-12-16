@@ -1,6 +1,6 @@
 /**
- * The webhook must not answer while a reply is still on its way out: on Vercel
- * the function freezes on response, and the reply then only leaves when the
+ * The webhook must not answer while a reply is still on its way out: on a
+ * serverless host the function freezes on response, and the reply then only leaves when the
  * next update wakes it — the "no answer, then two answers" report.
  *
  * Runs against the real Telegraf, because the fix depends on ctx.reply going

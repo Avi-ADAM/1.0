@@ -27,7 +27,7 @@
  *    network at all — and, importantly, reject a forged token *before* it
  *    reaches anything. Set `JWT_SECRET` to the same value as Strapi's.
  * 2. **Ask Strapi** (`me { id username }` with the caller's own token). Works
- *    with no shared secret, so a front that is not co-located (Vercel) is still
+ *    with no shared secret, so a front that does not hold the secret is still
  *    safe. Strapi verifies the signature; we just read the answer.
  *
  * Step 2 also supplies `username`, which a Strapi JWT payload (`{id, iat, exp}`)
@@ -255,9 +255,9 @@ async function verifyAgainstStrapi(jwt, key, injected, onUnreachable) {
 /**
  * Resolve the identity for a live request, taking the deployment into account.
  *
- * On the VPS instance (`SSR_API_BASE` unset) this is {@link resolveSessionIdentity}
+ * On the API instance (`SSR_API_BASE` unset) this is {@link resolveSessionIdentity}
  * against the co-located Strapi. On a front that proxies its `/api/*` elsewhere
- * — Vercel — Strapi is not meant to be reachable directly (that is the whole
+ * — the page replicas — Strapi is not meant to be reachable directly (that is the whole
  * point of §5 of the proxy plan), so the question goes through the same front
  * door every other server-side call uses: `/api/whoami`, which `handleFetch`
  * re-points at `SSR_API_BASE` with the caller's cookies attached.

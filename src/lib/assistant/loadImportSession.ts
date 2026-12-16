@@ -2,8 +2,8 @@
  * Loader half shared by the two import review routes
  * (/moach/import/[sessionId] and /moach/[projectId]/import/[sessionId]).
  *
- * Runs in a `+page.server.ts`, which on www is Vercel: it may only call
- * `/api/*` — `handleFetch` sends that to api.1lev1.com with the caller's
+ * Runs in a `+page.server.ts`, which on www is a page replica: it may only call
+ * `/api/*` — `handleFetch` sends that to the API instance with the caller's
  * cookies — never Strapi or a `$lib/server` module (docs/PLAN_AI_SIGNUP_CONCIERGE §1).
  * The action checks ownership; anything but the owner's own rikma draft reads
  * as "not found".

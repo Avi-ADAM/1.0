@@ -3,7 +3,7 @@
  *
  * Two distinct flags:
  *  - isMobileBuild: compile-time — this bundle was produced by `npm run build:mobile`
- *    (VITE_TAURI=1). Dead-code-eliminated to `false` in web/vercel/node builds.
+ *    (VITE_TAURI=1). Dead-code-eliminated to `false` in web builds.
  *  - isTauri: runtime — actually running inside a Tauri WebView.
  */
 import { browser } from '$app/environment';
@@ -13,7 +13,7 @@ export const isMobileBuild = !!import.meta.env.VITE_TAURI;
 export const isTauri = browser && '__TAURI_INTERNALS__' in window;
 
 /**
- * Remote origin that serves /api/* for the mobile app (the Vercel/node deployment).
+ * Remote origin that serves /api/* for the mobile app (the web deployment).
  * Example: https://1lev1.com — set via VITE_URL at build time.
  */
 export const API_ORIGIN = (import.meta.env.VITE_URL || '').replace(/\/+$/, '');
@@ -30,7 +30,7 @@ export function apiUrl(path) {
 /**
  * Web builds: optional remote base for /api/* (the SvelteKit instance on the
  * VPS, e.g. https://api.1lev1.com). When VITE_API_BASE is set at build time,
- * browser fetches to /api/* leave the frontend origin (Vercel) and go straight
+ * browser fetches to /api/* leave the frontend origin (www) and go straight
  * to the proxy instance next to Strapi — with cookies (same-site *.1lev1.com).
  * Empty ⇒ identity, everything stays relative as before.
  */
@@ -38,7 +38,7 @@ export const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/+$/, ''
 
 /**
  * The address an OUTSIDE system calls — snippets, a shop's server, webhooks
- * docs. Never the page's own origin: that is a Vercel front (or localhost in
+ * docs. Never the page's own origin: that is www (or localhost in
  * dev), and the public API (/api/v1/...) is served by the instance next to Strapi.
  */
 export const PUBLIC_API_ORIGIN = API_BASE || 'https://api.1lev1.com';
