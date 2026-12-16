@@ -206,7 +206,8 @@
     "context": "Working with AI",
     "edit": "Rikma details",
     "look": "Look",
-    "prospects": "New customers"
+    "prospects": "New customers",
+    "tools": "The rikma's tools"
   },
   "create": {
     "mission": "Create Mission",
@@ -768,7 +769,8 @@
       "people": "People"
     },
     "section": {
-      "settings": "Connections & settings"
+      "settings": "Connections & settings",
+      "custom": "Our own tools"
     },
     "allTools": "All tools",
     "allToolsTitle": "All of the rikma's tools",
@@ -802,7 +804,8 @@
       "api": "Work arriving from other systems",
       "edit": "Name, picture, links, consent clock",
       "look": "Address, colours and public page design",
-      "prospects": "Your Claude finds customers and writes to them, you approve"
+      "prospects": "Your Claude finds customers and writes to them, you approve",
+      "tools": "What the rikma has, what it put away, and tools of its own"
     }
   },
   "pulse": {
@@ -879,5 +882,65 @@
     "givesNothingYet": "No missions or resources yet",
     "profile": "Profile",
     "allMembers": "All members of the rikma"
+  },
+  "tools": {
+    "intro": "Choose which tools the rikma has. Changes gather below and go out as one proposal, agreed on like any other decision.",
+    "introSolo": "Choose which tools the rikma has. Changes gather below and take effect when you confirm.",
+    "unavailable": "Choosing tools is not available on this server yet. Until then every tool works as usual.",
+    "failed": "That didn't work. Please try again.",
+    "applied": "The rikma's tools were updated",
+    "proposed": "The proposal was sent to the rikma",
+    "alreadyOnTable": "There is already an open proposal about one of these tools. You can answer it.",
+    "onTable": "Open proposal",
+    "openProposals": "Open proposals",
+    "youAgreed": "You already agreed",
+    "waitsForYou": "Waiting for your answer",
+    "silenceAt": "without an answer, approved on {{when}}",
+    "toProposal": "See the proposal",
+    "commitmentsStay": "Putting a tool away deletes nothing and cancels no commitment. You just can’t start anything new with it.",
+    "counterPick": "Which of these should change?",
+    "builtin": "Tools you can put away",
+    "core": "Always here",
+    "coreExplain": "The rikma's agreements, work and money rest on these.",
+    "yourChanges": "Your changes",
+    "propose": "Propose to the rikma",
+    "apply": "Update the tools",
+    "cancel": "Cancel",
+    "change": {
+      "on": "Bring back the tool “{{name}}”",
+      "off": "Put away the tool “{{name}}”",
+      "add": "A tool of our own: “{{name}}”",
+      "none": "Keep the tools as they are today"
+    },
+    "off": {
+      "explain": "The rikma put this tool away. Nothing was deleted, and whatever was already running in it goes on.",
+      "asked": "The proposal to bring it back is waiting for the rikma.",
+      "bringBack": "Propose bringing it back",
+      "look": "See what is in it"
+    },
+    "own": {
+      "title": "Our own tools",
+      "add": "Add a tool",
+      "explain": "A tool the rikma built or chose: a page on another site that opens inside the rikma.",
+      "name": "Name",
+      "description": "What it does (optional)",
+      "page": "Page address",
+      "door": "Where it appears",
+      "noDoor": "Only in “All tools”",
+      "safety": "The tool opens in a sealed frame. It is told nothing about the rikma or about you; it only gets what is typed into it.",
+      "keep": "Add to my changes",
+      "badPage": "Enter a full address that starts with https, on a site other than 1lev1.",
+      "badName": "The tool needs a name.",
+      "edit": "Edit",
+      "open": "Open",
+      "notYet": "Not sent yet",
+      "full": "A rikma can have up to {{count}} tools of its own."
+    },
+    "frame": {
+      "outside": "External page:",
+      "newTab": "Open in a new tab",
+      "blank": "Is the page blank? Some sites don’t allow being shown inside another site. You can open it in a new tab.",
+      "missing": "The rikma has no such tool."
+    }
   }
 }

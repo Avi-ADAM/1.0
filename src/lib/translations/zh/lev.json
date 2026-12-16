@@ -1003,7 +1003,8 @@
       "look": "公开页面的新外观",
       "event": "发布里克玛活动",
       "playbook": "更新里克玛的行动手册",
-      "splitRule": "何时分配利润"
+      "splitRule": "何时分配利润",
+      "plugin": "更改里克玛的工具"
     },
     "sub": {
       "stipendFrom": "由{{name}}资助",

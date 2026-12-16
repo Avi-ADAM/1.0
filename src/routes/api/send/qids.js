@@ -11,6 +11,7 @@ import { opportunityQids } from './qidsOpportunities.js';
 import { discoveryQids } from './qidsDiscovery.js';
 import { splitScheduleQids } from './qidsSplitSchedule.js';
 import { decisionRoundQids } from './qidsDecisionRounds.js';
+import { pluginQids } from './qidsPlugins.js';
 
 // The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
 const TIMELINE_PERSON =
@@ -19800,7 +19801,8 @@ ${PROMO_DECISION_FIELDS}
   ...opportunityQids,
   ...discoveryQids,
   ...splitScheduleQids,
-  ...decisionRoundQids
+  ...decisionRoundQids,
+  ...pluginQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for

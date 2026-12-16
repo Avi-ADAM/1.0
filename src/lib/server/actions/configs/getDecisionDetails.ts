@@ -18,6 +18,7 @@ import { eventPath } from '$lib/events/model';
 import { parseLook } from '$lib/rikmaLook/look.js';
 import { ruleOf } from '$lib/haluka/splitRule';
 import { standingOrder } from '$lib/decision/rounds';
+import { readToolset } from '$lib/server/plugins/installs';
 import { decodeRounds, isCounterable, keepTerms, shapeOf, termsFromDecision, type CounterableKind } from '$lib/decision/terms';
 
 const RESTIME_LABELS: Record<string, { he: string; en: string }> = {
@@ -42,6 +43,7 @@ const KIND_LABELS: Record<string, { he: string; en: string }> = {
   look:      { he: 'מראה חדש לדף הציבורי', en: 'A new look for the public page' },
   event:     { he: 'פרסום אירוע של הרקמה', en: 'Publishing a rikma event' },
   playbook:  { he: 'עדכון ספר העבודה של הרקמה', en: "Updating the rikma's playbook" },
+  plugin:    { he: 'שינוי בכלים של הרקמה', en: "A change to the rikma's tools" },
 };
 
 const LICENSE_LABELS: Record<string, { he: string; en: string }> = {
@@ -173,6 +175,17 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     }
   }
 
+  // PLAN_PLUGINS — the steps as data; the card words them in the reader's
+  // language (describeChange), and the toolset names a tool of the rikma's own.
+  if (kind === 'plugin') {
+    const read: Run = (qid, vars) => strapi.execute(qid, vars, undefined, context.fetch);
+    const [rounds, toolset] = await Promise.all([roundsOf(), readToolset(read, String(projectId), { fresh: true })]);
+    return {
+      data: { kind: 'plugin', fieldLabel: KIND_LABELS.plugin, currentValue: '', newValue: '', rounds, toolset },
+      updateStrategy: { type: 'none' },
+    };
+  }
+
   // PLAN_AGENT_WORK AW2 — the playbook as it is, and the text on the table.
   if (kind === 'playbook') {
     const pbRes = await strapi
@@ -289,6 +302,11 @@ async function readRounds(
   const d = res?.data?.decision?.data?.attributes;
   const project = (d?.projects?.data ?? []).find((p: any) => String(p.id) === projectId);
   if (!d || !project) return null;
+  if (kind === 'plugin') {
+    const p = await strapi.execute('pluginDecisionRead', { id: decisionId }, undefined, context.fetch).catch(() => null);
+    if (!p) return null;
+    d.pluginChange = p.data?.decision?.data?.attributes?.pluginChange;
+  }
   // Names for every value id a version may mention: the proposal's own and
   // the rikma's current ones.
   const valueNames: Record<string, string> = {};

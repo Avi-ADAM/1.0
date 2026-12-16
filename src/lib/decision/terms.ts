@@ -14,6 +14,8 @@
 
 import { normalizeLicenseChange, effectiveLicense } from '$lib/codeLicense/codeLicense';
 import { validateSlug } from '$lib/rikmaAddress/slug.js';
+import { normalizeChanges } from '$lib/plugins/toolset';
+import type { PluginChange } from '$lib/plugins/types';
 
 /** The kinds a member may counter from the decision card. */
 export const COUNTERABLE_KINDS = [
@@ -30,7 +32,9 @@ export const COUNTERABLE_KINDS = [
   // N3: the rikma's address, its public look, and a playbook.
   'address',
   'look',
-  'playbook'
+  'playbook',
+  // PLAN_PLUGINS: which tools the rikma has.
+  'plugin'
 ] as const;
 export type CounterableKind = (typeof COUNTERABLE_KINDS)[number];
 
@@ -45,13 +49,16 @@ export type Terms =
   | { license: string; openYears: number | null }
   | { ids: string[] }
   | { picId: string | null }
-  | { look: unknown };
+  | { look: unknown }
+  | { changes: PluginChange[] };
 
 /** How a kind's value is edited, which is what the counter form needs. */
 export function shapeOf(
   kind: CounterableKind
-): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'ids' | 'pic' | 'look' {
+): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'ids' | 'pic' | 'look' | 'plugins' {
   switch (kind) {
+    case 'plugin':
+      return 'plugins';
     case 'address':
       return 'slug';
     case 'playbook':
@@ -134,6 +141,8 @@ export function termsFromDecision(kind: CounterableKind, a: Record<string, any>)
       return { ids: sortedIds(relIds(a?.valluesles)) };
     case 'look':
       return { look: a?.newLook ?? null };
+    case 'plugin':
+      return { changes: normalizeChanges(a?.pluginChange) ?? [] };
     default:
       return { picId: relId(a?.newpic) };
   }
@@ -147,6 +156,7 @@ export function termsFromDecision(kind: CounterableKind, a: Record<string, any>)
 export function keepTerms(kind: CounterableKind, project: Record<string, any>, decision?: Record<string, any>): Terms {
   if (kind === 'playbook') return { text: String(decision?.playbookDoc?.data?.attributes?.body ?? '') };
   if (kind === 'look') return { look: project?.look ?? null };
+  if (kind === 'plugin') return { changes: [] }; // no step at all
   const pf = PROJECT_TEXT_FIELD[kind];
   if (pf) return { text: String(project?.[pf] ?? '') };
   switch (kind) {
@@ -178,6 +188,10 @@ export function normalizeTerms(kind: CounterableKind, raw: unknown): Terms | nul
   // A look is answered with "keep it as it is today" only (keepTerms); another
   // look is designed in the look editor.
   if (shape === 'look') return null;
+  if (shape === 'plugins') {
+    const changes = normalizeChanges(r.changes);
+    return changes ? { changes } : null;
+  }
   if (shape === 'text' || shape === 'longText' || shape === 'plainLong' || shape === 'url') {
     if (typeof r.text !== 'string') return null;
     const text = r.text.trim();
@@ -223,6 +237,9 @@ export function termsToDecisionVars(kind: CounterableKind, terms: Terms): Record
       return { valluesles: t.ids };
     case 'look':
       return { newLook: t.look };
+    case 'plugin':
+      // Its own qid (`pluginDecisionCounter`), so the shared one works on a backend without the field.
+      return { change: t.changes };
     default:
       return { newpic: t.picId };
   }

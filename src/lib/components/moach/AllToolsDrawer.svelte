@@ -7,36 +7,50 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { t } from '$lib/translations';
-  import { SECTIONS, searchTools } from '$lib/moach/nav';
+  import { navOf, searchTools } from '$lib/moach/nav';
+  import { customTool } from '$lib/plugins/toolset';
+  import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
   import { tick } from 'svelte';
 
   let {
     projectId,
     activeTool = '',
     badges = {},
+    toolset = EMPTY_TOOLSET,
     open = $bindable(false)
   }: {
     projectId: string;
     activeTool?: string;
     badges?: Record<string, number>;
+    /** What this rikma has: its own tools in, the ones it put away out. */
+    toolset?: Toolset;
     open?: boolean;
   } = $props();
 
   let query = $state('');
   let input = $state<HTMLInputElement | null>(null);
 
-  const label = (tool: string) => $t(`moach.layout.${tool}`);
-  const desc = (tool: string) => $t(`moach.nav.desc.${tool}`);
+  // A tool of the rikma's own carries its members' words, not a translation key.
+  const label = (tool: string) => customTool(toolset, tool)?.name ?? $t(`moach.layout.${tool}`);
+  const desc = (tool: string) => {
+    const own = customTool(toolset, tool);
+    return own ? own.description : $t(`moach.nav.desc.${tool}`);
+  };
 
-  let matches = $derived(new Set(searchTools(query, (tool) => `${label(tool)} ${desc(tool)}`)));
+  let all = $derived(navOf(toolset).sections);
+  let matches = $derived(
+    new Set(searchTools(query, (tool) => `${label(tool)} ${desc(tool)}`, all.flatMap((s) => s.tools)))
+  );
   let sections = $derived(
-    SECTIONS.map((s) => ({ ...s, tools: s.tools.filter((tool) => matches.has(tool)) })).filter(
+    all.map((s) => ({ ...s, tools: s.tools.filter((tool) => matches.has(tool)) })).filter(
       (s) => s.tools.length
     )
   );
 
   function sectionTitle(id: string) {
-    return id === 'settings' ? $t('moach.nav.section.settings') : $t(`moach.nav.door.${id}`);
+    if (id === 'settings') return $t('moach.nav.section.settings');
+    if (id === 'custom') return $t('moach.nav.section.custom');
+    return $t(`moach.nav.door.${id}`);
   }
 
   $effect(() => {
@@ -123,8 +137,8 @@
                           {activeTool === tool ? 'bg-gold/10 ring-1 ring-gold/50' : ''}"
                       >
                         <span class="min-w-0 flex-1">
-                          <span class="block text-sm font-bold text-white">{label(tool)}</span>
-                          <span class="block text-xs text-slate-400">{desc(tool)}</span>
+                          <span class="block text-sm font-bold text-white" dir={tool.startsWith('x/') ? 'auto' : undefined}>{label(tool)}</span>
+                          <span class="block text-xs text-slate-400" dir={tool.startsWith('x/') ? 'auto' : undefined}>{desc(tool)}</span>
                         </span>
                         {#if (badges[tool] ?? 0) > 0}
                           <span class="mt-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-barbi px-1 text-xs font-bold text-gold">

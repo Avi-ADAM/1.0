@@ -1004,7 +1004,8 @@
       "look": "Nuevo aspecto para la página pública",
       "event": "Publicar un evento de la rikma",
       "playbook": "Actualizar el manual de trabajo de la rikma",
-      "splitRule": "Cuándo se dividen las ganancias"
+      "splitRule": "Cuándo se dividen las ganancias",
+      "plugin": "Un cambio en las herramientas de la rikma"
     },
     "sub": {
       "stipendFrom": "Financiado por {{name}}",

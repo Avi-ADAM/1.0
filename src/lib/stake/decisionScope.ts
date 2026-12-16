@@ -52,6 +52,8 @@ export const DECISION_KIND_SCOPE = {
   look: 'internal',
   event: 'internal',
   playbook: 'internal',
+  /** Which tools the rikma's own screens show. */
+  plugin: 'internal',
   promotion: 'internal',
   promoPolicy: 'internal',
   fulfillmentRule: 'internal',

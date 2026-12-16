@@ -419,7 +419,9 @@ const FIELD_DECISIONS = new Set([
   // PLAN_AGENT_WORK AW2
   'playbook',
   // PLAN_SPLIT_SCHEDULE
-  'splitRule'
+  'splitRule',
+  // PLAN_PLUGINS
+  'plugin'
 ]);
 
 /**

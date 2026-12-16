@@ -11,7 +11,9 @@
   import { browser } from '$app/environment';
   import { t } from '$lib/translations';
   import { untrack } from 'svelte';
-  import { DOORS, SECTIONS, doorOfTool, doorTarget, type Door } from '$lib/moach/nav';
+  import { navOf, doorOfTool, doorTarget, type Door } from '$lib/moach/nav';
+  import { customTool } from '$lib/plugins/toolset';
+  import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
   import RikmaChatsButton from './RikmaChatsButton.svelte';
 
   let {
@@ -21,6 +23,7 @@
     pendingTool = null,
     toolBadges = {},
     orbs = false,
+    toolset = EMPTY_TOOLSET,
     onOpenTools
   }: {
     projectId: string;
@@ -29,14 +32,17 @@
     pendingTool?: string | null;
     toolBadges?: Record<string, number>;
     orbs?: boolean;
+    /** What this rikma has: its own tools in, the ones it put away out. */
+    toolset?: Toolset;
     onOpenTools: () => void;
   } = $props();
 
-  let activeDoor = $derived(doorOfTool(activeTool));
-  let pendingDoor = $derived(pendingTool ? doorOfTool(pendingTool) : null);
+  let nav = $derived(navOf(toolset));
+  let activeDoor = $derived(doorOfTool(activeTool, nav.doors));
+  let pendingDoor = $derived(pendingTool ? doorOfTool(pendingTool, nav.doors) : null);
   // A drawer-only tool (code, api, …) shows its own section's tools as the row below.
   let rowTools = $derived(
-    activeDoor?.tools ?? SECTIONS.find((s) => s.tools.includes(activeTool))?.tools ?? []
+    activeDoor?.tools ?? nav.sections.find((s) => s.tools.includes(activeTool))?.tools ?? []
   );
 
   const doorBadge = (door: Door) => door.tools.reduce((sum, tool) => sum + (toolBadges[tool] ?? 0), 0);
@@ -136,7 +142,7 @@
       {$t('moach.layout.create')}
     </a>
 
-    {#each DOORS as door (door.id)}
+    {#each nav.doors as door (door.id)}
       {#if door.id === 'chats'}
         <span data-moach-tour="door-chats" class="inline-flex" style="--c:#4aa8ff">
           <RikmaChatsButton
@@ -206,7 +212,7 @@
             : 'border-slate-500 text-slate-300 hover:border-gold hover:text-gold'}
           {pendingTool === tool ? 'animate-pulse opacity-70' : ''}"
         >
-          {$t(`moach.layout.${tool}`)}
+          {#if customTool(toolset, tool)}<bdi>{customTool(toolset, tool)?.name}</bdi>{:else}{$t(`moach.layout.${tool}`)}{/if}
           {#if (toolBadges[tool] ?? 0) > 0}
             <span class="ms-1 rounded-full bg-barbi px-1.5 text-[10px] font-bold text-gold">{toolBadges[tool]}</span>
           {/if}

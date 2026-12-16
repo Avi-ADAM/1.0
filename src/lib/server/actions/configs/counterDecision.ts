@@ -61,6 +61,10 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     throw new ActionError('VALIDATION_FAILED', `A ${d.kind} proposal is countered on its own screen`);
   }
   const kind: CounterableKind = d.kind;
+  // The tools are read apart: the shared query predates the field.
+  if (kind === 'plugin') {
+    d.pluginChange = (await run('pluginDecisionRead', { id: decisionId }))?.data?.decision?.data?.attributes?.pluginChange;
+  }
   const project = (d.projects?.data ?? []).find((p: any) => String(p.id) === projectId);
   if (!project) throw new ActionError('NOT_FOUND', 'The proposal is not of this rikma');
   const pa = project.attributes ?? {};
@@ -109,7 +113,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     }
   ];
 
-  await run('decisionRoundCounter', {
+  await run(kind === 'plugin' ? 'pluginDecisionCounter' : 'decisionRoundCounter', {
     id: decisionId,
     ...termsToDecisionVars(kind, terms),
     vots: nextVots,
@@ -143,12 +147,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const counterDecisionConfig: ActionConfig = {
   key: 'counterDecision',
   description:
-    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook) with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
+    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook, tools) with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },
     decisionId: { type: 'string', required: true },
-    terms: { type: 'object', required: false, description: '{ text } | { restime } | { license, openYears } | { ids } | { picId }' },
+    terms: { type: 'object', required: false, description: '{ text } | { restime } | { license, openYears } | { ids } | { picId } | { changes }' },
     keep: { type: 'boolean', required: false, description: 'Counter with what the rikma has today' },
     why: { type: 'string', required: false, description: 'Why this version (shown to the rikma)' }
   },

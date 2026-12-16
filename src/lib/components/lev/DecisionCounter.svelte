@@ -15,6 +15,7 @@
   import { toast } from 'svelte-sonner';
   import { t, isRtl } from '$lib/translations';
   import { executeAction } from '$lib/client/actionClient';
+  import { describeChange } from '$lib/plugins/toolset';
   import RichText from '$lib/celim/ui/richText.svelte';
   import {
     DEFAULT_OPEN_YEARS,
@@ -28,8 +29,8 @@
    * @typedef {{ shape: string, standingOrder: number, terms: any, keep: any, history: RoundRecord[], valueNames: Record<string, string> }} Rounds
    */
 
-  /** @type {{ kind: string, rounds: Rounds, decisionId: any, projectId: any, title?: string, onClose: () => void, onDone: (data: any) => void }} */
-  let { kind, rounds, decisionId, projectId, title = '', onClose, onDone } = $props();
+  /** @type {{ kind: string, rounds: Rounds, toolset?: import('$lib/plugins/types').Toolset | null, decisionId: any, projectId: any, title?: string, onClose: () => void, onDone: (data: any) => void }} */
+  let { kind, rounds, toolset = null, decisionId, projectId, title = '', onClose, onDone } = $props();
 
   const RESTIMES = ['feh', 'sth', 'nsh', 'sevend'];
   const LICENSES = ['none', 'mit', 'apache', 'rikma', 'rikmaDelayed', 'rikmaShared', 'rikmaSharedDelayed'];
@@ -41,6 +42,17 @@
   let license = $state(start.license ?? 'none');
   let openYears = $state(start.openYears ?? DEFAULT_OPEN_YEARS);
   let ids = $state([...(start.ids ?? [])]);
+  // PLAN_PLUGINS: the steps to take, by tool. A step an earlier version had can be brought back.
+  let keys = $state(/** @type {string[]} */ ((start.changes ?? []).map((/** @type {any} */ c) => c.key)));
+  let steps = $derived([
+    .../** @type {Map<string, any>} */ (
+      new Map(
+        [...(rounds?.history ?? []).map((r) => r.terms), rounds?.terms]
+          .flatMap((terms) => terms?.changes ?? [])
+          .map((c) => [c.key, c])
+      )
+    ).values()
+  ]);
   // Another logo: uploaded here, sent as its file id (N3).
   let picId = $state(/** @type {string | null} */ (null));
   let picUrl = $state('');
@@ -69,6 +81,11 @@
     }
     if (Array.isArray(terms.ids)) {
       return terms.ids.length ? terms.ids.map(nameOfValue).join(', ') : $t('lev.decisionCounter.noValues');
+    }
+    if (Array.isArray(terms.changes)) {
+      return terms.changes.length
+        ? terms.changes.map((/** @type {any} */ c) => describeChange($t, c, toolset)).join(' · ')
+        : $t('moach.tools.change.none');
     }
     if ('picId' in terms) return $t('lev.decisionCounter.logoVersion');
     if ('look' in terms) return $t('lev.decisionCounter.lookVersion');
@@ -119,6 +136,8 @@
         return { license, openYears: isDelayedLicense(license) ? Number(openYears) : null };
       case 'ids':
         return { ids };
+      case 'plugins':
+        return { changes: steps.filter((c) => keys.includes(c.key)) };
       default:
         return null;
     }
@@ -236,6 +255,16 @@
             <label class="dc-check">
               <input type="checkbox" checked={ids.includes(id)} onchange={() => toggle(id)} />
               <span dir="auto">{nameOfValue(id)}</span>
+            </label>
+          {/each}
+        </fieldset>
+      {:else if shape === 'plugins'}
+        <fieldset class="dc-label">
+          <legend>{$t('moach.tools.counterPick')}</legend>
+          {#each steps as step (step.key)}
+            <label class="dc-check">
+              <input type="checkbox" value={step.key} bind:group={keys} />
+              <span dir="auto">{describeChange($t, step, toolset)}</span>
             </label>
           {/each}
         </fieldset>

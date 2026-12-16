@@ -2,6 +2,7 @@
   import Money from '$lib/components/money/Money.svelte';
   import { t, isRtl, locale } from '$lib/translations';
   import { splitRuleText } from '$lib/haluka/splitRuleText';
+  import { describeChange } from '$lib/plugins/toolset';
   import { get } from 'svelte/store';
   import { Portal } from 'bits-ui';
   import { executeAction } from '$lib/client/actionClient';
@@ -119,6 +120,14 @@
   /** PLAN_NEGOTIATION_EVERYWHERE N2: the versions of a settings proposal, when it can be countered. */
   let decisionRounds = $state(null);
   let counterOpen = $state(false);
+  /** PLAN_PLUGINS: the rikma's tools, to name one of its own. */
+  let decisionToolset = $state(null);
+  /** The steps of a tools proposal in words; null while this is not one, or is not read yet. */
+  let changeLines = $derived(
+    kind === 'plugin' && decisionRounds
+      ? (decisionRounds.terms?.changes ?? []).map((c) => describeChange($t, c, decisionToolset))
+      : null
+  );
 
   onMount(async () => {
     console.log('HACHLATA!!!');
@@ -175,6 +184,11 @@
             openmissionName = $t('moach.splitRule.voteTitle');
             decisionCurrentValue = result.data.currentRule ? splitRuleText($t, result.data.currentRule, $locale) : '';
             decisionNewValue = result.data.newRule ? splitRuleText($t, result.data.newRule, $locale) : '';
+          }
+          // PLAN_PLUGINS: which tools the rikma has, step by step.
+          if (kind === 'plugin') {
+            openmissionName = $t('lev.list.decision.plugin');
+            decisionToolset = result.data.toolset ?? null;
           }
           // PLAN_EVENTS_WEBINARS: an event page about to go public.
           if (kind === 'event') {
@@ -533,12 +547,14 @@
   newValue={decisionNewValue}
   lookProposal={decisionLook}
   previewHref={decisionPreviewHref}
+  {changeLines}
 />
 
 {#if counterOpen && decisionRounds}
   <DecisionCounter
     {kind}
     rounds={decisionRounds}
+    toolset={decisionToolset}
     decisionId={askId}
     {projectId}
     title={openmissionName}

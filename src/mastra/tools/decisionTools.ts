@@ -48,6 +48,7 @@ const KIND_WORDS: Record<string, string> = {
   look: 'A new look for the public page',
   event: 'Publish a rikma event',
   playbook: "Update the rikma's playbook (getPlaybookTool shows it)",
+  plugin: "Change which tools the rikma has",
   archiveObject: 'Remove a rikma object',
   editObject: 'Change a rikma object',
   saleClaim: 'Confirm who holds the money of a sale',

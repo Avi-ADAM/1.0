@@ -20,6 +20,9 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 
 import { wrapMcpTool } from '$lib/server/mcp/guard';
+import { pluginOfMcpTool } from '$lib/plugins/builtin';
+import { pluginsOffEverywhere } from '$lib/server/plugins/installs';
+import { sendToSer } from '$lib/send/sendToSer.js';
 import {
     MCP_TOOL_MANIFEST,
     MCP_DOCS_URL,
@@ -157,7 +160,7 @@ function makeFixRejectedApiKeyTool(reason: 'malformed' | 'unknown' | 'revoked') 
 const WRAPPED_TOOLS: Record<string, any> = Object.fromEntries(
     Object.entries(MCP_TOOL_MANIFEST).map(([name, entry]) => [
         name,
-        wrapMcpTool(entry.tool, entry, {
+        wrapMcpTool(entry.tool, { ...entry, plugin: pluginOfMcpTool(name) ?? undefined }, {
             description: mcpDescription(name, entry),
             annotations: { ...mcpAnnotations(entry) },
             meta: mcpUiMeta(entry.ui)
@@ -239,6 +242,8 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     let toolsToExpose: any = {};
     // Lazy authentication for this (anonymous) caller — set below.
     let lazy = false;
+    // The find-customers tools are put away in every rikma of this caller.
+    let customersOff = false;
 
     if (user) {
         // --- AUTHENTICATED MODE ---
@@ -279,7 +284,18 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
         // The platform team's own tools are listed only to them (each tool
         // re-checks on every call; this keeps everyone else's list clean).
         const growthOperator = await isGrowthOperator(user.id.toString(), svelteFetch);
+        // A tool of a plugin that is put away in every rikma this key reaches is
+        // left out of the list; where only some put it away the guard answers
+        // per rikma (PLAN_PLUGINS).
+        const pluginsOff = await pluginsOffEverywhere(
+            (qid, vars) => sendToSer(vars, qid, 0, 0, true, svelteFetch),
+            user.id.toString(),
+            access.projects
+        );
+        customersOff = pluginsOff.has('prospects');
         for (const [name, entry] of Object.entries(MCP_TOOL_MANIFEST)) {
+            const plugin = pluginOfMcpTool(name);
+            if (plugin && pluginsOff.has(plugin)) continue;
             // A tool switched off by env is simply absent — not a refusal the
             // agent has to discover by calling it.
             if (!entryEnabled(entry)) continue;
@@ -371,7 +387,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             instructions: isRejected(verdict)
                 ? undefined
                 : user
-                    ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), findCustomers: growthMcpEnabled() })
+                    ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), findCustomers: growthMcpEnabled() && !customersOff })
                     : lazy
                         ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), publicSignup: assistantMcpEnabled(), lazySignIn: true, findCustomers: growthMcpEnabled() })
                         : mcpInstructions({ rikmaImport: false, publicSignup: assistantMcpEnabled() }),

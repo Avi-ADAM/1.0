@@ -1151,4 +1151,13 @@ export const qidsAccess = {
   'decisionRoundRead': { allow: ['serviceAdmin'] },
   'decisionRoundCounter': { allow: ['serviceAdmin'] },
   'splitCalendarRead': { allow: ['serviceAdmin'] },
+  // PLAN_PLUGINS — server-only: $lib/server/plugins/installs.
+  'pluginInstallsOfProject': { allow: ['serviceAdmin'] },
+  'pluginRemovedForUser': { allow: ['serviceAdmin'] },
+  'pluginInstallCreate': { allow: ['serviceAdmin'] },
+  'pluginInstallUpdate': { allow: ['serviceAdmin'] },
+  'pluginRikmaRead': { allow: ['serviceAdmin'] },
+  'pluginDecisionCreate': { allow: ['serviceAdmin'] },
+  'pluginDecisionRead': { allow: ['serviceAdmin'] },
+  'pluginDecisionCounter': { allow: ['serviceAdmin'] },
 };

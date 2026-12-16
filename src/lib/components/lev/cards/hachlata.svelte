@@ -44,6 +44,7 @@
    * @property {(payload: { alr: any }) => void} [onDecline]
    * @property {{ focus: string, hue: string | null, hue2: string | null, cover: string | null } | null} [lookProposal]
    * @property {string} [previewHref]
+   * @property {string[] | null} [changeLines] - kind 'plugin': the steps of the proposal, in words
    * @property {boolean} [counterable]
    * @property {{ requesterId: any, requesterName: string, sheirutName: string, sheirutDescrip: string } | null} [askwant]
    * @property {any} [onNegotiate]
@@ -99,6 +100,7 @@
     lookProposal = null,
     /** @type {string} kind 'look': the public page rendered in the proposed look (members only) */
     previewHref = '',
+    changeLines = null,
     /** @type {boolean} a settings proposal answered with another version, never a no (PLAN_NEGOTIATION_EVERYWHERE N2) */
     counterable = false,
   } = $props();
@@ -520,6 +522,20 @@
           >
             {$t('rikmaLook.card.preview')}
           </a>
+        {/if}
+      </div>
+    {:else if kind === 'plugin' && changeLines}
+      <!-- PLAN_PLUGINS: the steps are answered together, so they are listed together. -->
+      <div class="space-y-3 bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+        {#if changeLines.length}
+          <ul class="list-disc ps-5 space-y-1 text-sm text-gray-800 dark:text-gray-100">
+            {#each changeLines as line, i (i)}
+              <li dir="auto" class="break-words">{line}</li>
+            {/each}
+          </ul>
+          <p class="text-xs text-gray-600 dark:text-gray-400">{$t('moach.tools.commitmentsStay')}</p>
+        {:else}
+          <p class="text-sm text-gray-800 dark:text-gray-100">{$t('moach.tools.change.none')}</p>
         {/if}
       </div>
     {:else if kind === 'event' && (newValue || previewHref)}

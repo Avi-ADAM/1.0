@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_TOOLS, DOORS, SECTIONS, doorOfTool, doorTarget, searchTools, toolFromPath } from './nav';
+import { ALL_TOOLS, DOORS, SECTIONS, doorOfTool, doorTarget, navOf, searchTools, toolFromPath } from './nav';
 
 // Every tool the six old groups reached, plus the header's edit and look.
 const PREVIOUSLY_REACHABLE = [
@@ -53,5 +53,24 @@ describe('moach nav model', () => {
     expect(searchTools('השָּׁעוֹן', f)).toEqual(['timers']);
     expect(searchTools('KANBAN board', f)).toEqual(['kanban']);
     expect(searchTools('kanban zzz', f)).toEqual([]);
+  });
+
+  it('is the same navigation for a rikma that never chose', () => {
+    const nav = navOf({ off: [], custom: [] });
+    expect(nav.doors).toEqual(DOORS);
+    expect(nav.sections).toEqual(SECTIONS);
+  });
+
+  it('leaves out what the rikma put away and adds its own tools', () => {
+    const own = (key: string, door: any, on = true) =>
+      ({ kind: 'custom' as const, key, name: key, description: '', page: 'https://a.example/', door, on });
+    const nav = navOf({ off: ['kanban', 'code'], custom: [own('c-aaaaaa', 'doing'), own('c-bbbbbb', null), own('c-cccccc', 'doing', false)] });
+    const doing = nav.doors.find((d) => d.id === 'doing')!;
+    expect(doing.tools).not.toContain('kanban');
+    expect(doing.tools.at(-1)).toBe('x/c-aaaaaa');
+    expect(doorTarget(doing, { doing: 'kanban' })).toBe('progress');
+    expect(nav.sections.find((s) => s.id === 'custom')?.tools).toEqual(['x/c-bbbbbb']);
+    expect(nav.sections.at(-1)).toEqual({ id: 'settings', tools: ['tools', 'api', 'edit', 'look'] });
+    expect(doorOfTool(toolFromPath('/moach/12/x/c-aaaaaa'), nav.doors)?.id).toBe('doing');
   });
 });

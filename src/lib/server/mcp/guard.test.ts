@@ -77,6 +77,39 @@ describe('keyAllowsProject / filterToKeyProjects / narrowOutput', () => {
   });
 });
 
+describe('wrapMcpTool — a plugin the rikma put away (PLAN_PLUGINS)', () => {
+  const tool = wrapMcpTool(inner, { tier: 'read', project: 'member', plugin: 'prospects' });
+  const answer = (state: string | null, members = ['42']) => {
+    strapi({ members });
+    const base = sendToSer.getMockImplementation()!;
+    sendToSer.mockImplementation(async (vars: any, qid: string) =>
+      qid === 'pluginInstallsOfProject'
+        ? { data: state ? { pluginInstalls: { data: [{ id: '1', attributes: { pluginKey: 'prospects', state } }] } } : null }
+        : base(vars, qid)
+    );
+  };
+
+  it('does not answer there, and says how to bring it back', async () => {
+    answer('removed');
+    const res = await run(tool, { projectId: '601' });
+    expect(innerExecute).not.toHaveBeenCalled();
+    expect(res).toMatchObject({ success: false, denied: true });
+    expect(res.message).toContain('/moach/601/tools');
+  });
+
+  it('tells an outsider nothing about the rikma’s tools', async () => {
+    answer('removed', ['7']);
+    expect((await run(tool, { projectId: '602' })).message).toMatch(/not a member/);
+  });
+
+  it('answers where it is on, and where the backend cannot say', async () => {
+    answer('active');
+    expect((await run(tool, { projectId: '603' })).success).toBe(true);
+    answer(null);
+    expect((await run(tool, { projectId: '604' })).success).toBe(true);
+  });
+});
+
 describe('wrapMcpTool — project', () => {
   const tool = wrapMcpTool(inner, { tier: 'read', project: 'member' });
 

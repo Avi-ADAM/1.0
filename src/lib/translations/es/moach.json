@@ -206,7 +206,8 @@
     "context": "Trabajar con IA",
     "edit": "Datos de la rikma",
     "look": "Aspecto",
-    "prospects": "Clientes nuevos"
+    "prospects": "Clientes nuevos",
+    "tools": "Las herramientas de la rikma"
   },
   "create": {
     "mission": "Crear una misión",
@@ -768,7 +769,8 @@
       "people": "Personas"
     },
     "section": {
-      "settings": "Conexiones y ajustes"
+      "settings": "Conexiones y ajustes",
+      "custom": "Nuestras herramientas"
     },
     "allTools": "Todas las herramientas",
     "allToolsTitle": "Todas las herramientas de la rikma",
@@ -802,7 +804,8 @@
       "api": "Trabajo que llega de otros sistemas",
       "edit": "Nombre, imagen, enlaces, reloj de consenso",
       "look": "Dirección, colores y diseño de la página pública",
-      "prospects": "Tu Claude encuentra clientes y les escribe, tú apruebas"
+      "prospects": "Tu Claude encuentra clientes y les escribe, tú apruebas",
+      "tools": "Lo que tiene la rikma, lo que dejó de lado y sus propias herramientas"
     }
   },
   "pulse": {
@@ -879,5 +882,65 @@
     "givesNothingYet": "Aún sin misiones ni recursos",
     "profile": "Perfil",
     "allMembers": "Todos los miembros de la rikma"
+  },
+  "tools": {
+    "intro": "Aquí se elige qué herramientas tiene la rikma. Los cambios se reúnen abajo y salen como una sola propuesta, que se acuerda como cualquier decisión.",
+    "introSolo": "Aquí se elige qué herramientas tiene la rikma. Los cambios se reúnen abajo y se aplican al confirmar.",
+    "unavailable": "Elegir herramientas todavía no está disponible en este servidor. Mientras tanto, todas funcionan como siempre.",
+    "failed": "No funcionó. Inténtalo de nuevo.",
+    "applied": "Las herramientas de la rikma se actualizaron",
+    "proposed": "La propuesta se envió a la rikma",
+    "alreadyOnTable": "Ya hay una propuesta abierta sobre una de estas herramientas. Puedes responderla.",
+    "onTable": "Propuesta abierta",
+    "openProposals": "Propuestas abiertas",
+    "youAgreed": "Ya diste tu acuerdo",
+    "waitsForYou": "Espera tu respuesta",
+    "silenceAt": "sin respuesta, se aprueba el {{when}}",
+    "toProposal": "Ver la propuesta",
+    "commitmentsStay": "Dejar de lado una herramienta no borra nada ni cancela ningún compromiso. Solo no se puede empezar algo nuevo con ella.",
+    "counterPick": "¿Cuáles de estos cambios sí?",
+    "builtin": "Herramientas que se pueden dejar de lado",
+    "core": "Siempre aquí",
+    "coreExplain": "En ellas se apoyan los acuerdos, el trabajo y el dinero de la rikma.",
+    "yourChanges": "Tus cambios",
+    "propose": "Proponer a la rikma",
+    "apply": "Actualizar las herramientas",
+    "cancel": "Cancelar",
+    "change": {
+      "on": "Recuperar la herramienta «{{name}}»",
+      "off": "Dejar de lado la herramienta «{{name}}»",
+      "add": "Una herramienta propia: «{{name}}»",
+      "none": "Dejar las herramientas como están hoy"
+    },
+    "off": {
+      "explain": "La rikma dejó de lado esta herramienta. No se borró nada, y lo que ya estaba en marcha continúa.",
+      "asked": "La propuesta de recuperarla espera a la rikma.",
+      "bringBack": "Proponer recuperarla",
+      "look": "Ver lo que contiene"
+    },
+    "own": {
+      "title": "Nuestras herramientas",
+      "add": "Añadir una herramienta",
+      "explain": "Una herramienta que la rikma creó o eligió: una página de otro sitio que se abre dentro de la rikma.",
+      "name": "Nombre",
+      "description": "Qué hace (opcional)",
+      "page": "Dirección de la página",
+      "door": "Dónde aparece",
+      "noDoor": "Solo en «Todas las herramientas»",
+      "safety": "La herramienta se abre en un marco cerrado: no recibe nada sobre la rikma ni sobre ti, solo lo que se escribe en ella.",
+      "keep": "Añadir a mis cambios",
+      "badPage": "Hace falta una dirección completa que empiece por https, en un sitio que no sea 1lev1.",
+      "badName": "La herramienta necesita un nombre.",
+      "edit": "Editar",
+      "open": "Abrir",
+      "notYet": "Aún sin enviar",
+      "full": "Una rikma puede tener hasta {{count}} herramientas propias."
+    },
+    "frame": {
+      "outside": "Página externa:",
+      "newTab": "Abrir en otra pestaña",
+      "blank": "¿La página está en blanco? Algunos sitios no permiten mostrarse dentro de otro. Puedes abrirla en otra pestaña.",
+      "missing": "La rikma no tiene esa herramienta."
+    }
   }
 }

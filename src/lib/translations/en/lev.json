@@ -1003,7 +1003,8 @@
       "look": "A new look for the public page",
       "event": "Publishing a rikma event",
       "playbook": "Updating the rikma's playbook",
-      "splitRule": "When profits are split"
+      "splitRule": "When profits are split",
+      "plugin": "A change to the rikma's tools"
     },
     "sub": {
       "stipendFrom": "Funded by {{name}}",

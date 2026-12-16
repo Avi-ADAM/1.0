@@ -30,6 +30,7 @@ import { quorumIds } from '$lib/server/stake/quorum';
 import { signPromoDecision } from '$lib/server/promotions/decision';
 import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
 import { applySplitRuleDecision } from '$lib/server/haluka/splitSchedule';
+import { applyPluginDecision } from '$lib/server/plugins/installs';
 import { decisionToAmend, amendToStrapiWrite, type Amend } from '$lib/consent/specs/projectAmend';
 import { applyEventDecision } from '$lib/server/events/publish';
 import { applyPlaybookDecision } from '$lib/server/playbooks/store';
@@ -551,6 +552,17 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
         );
       } catch (e) {
         console.error('[voteOnDecision:splitRule] approved but not applied:', { decisionId, error: e });
+      }
+    } else if (kind === 'plugin') {
+      // PLAN_PLUGINS — the same applier the restime-silence path uses.
+      try {
+        await applyPluginDecision(
+          (qid, vars) => strapi.execute(qid, vars as Record<string, any>, undefined, context.fetch),
+          String(decisionId),
+          String(projectId),
+        );
+      } catch (e) {
+        console.error('[voteOnDecision:plugin] approved but not applied:', { decisionId, error: e });
       }
     } else if (kind === 'event') {
       // PLAN_EVENTS_WEBINARS — the same applier the restime-silence path uses.

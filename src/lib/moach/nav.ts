@@ -10,8 +10,13 @@
  * `moach.nav.desc.<tool>` for its one line, `moach.nav.door.<door>` for a door.
  */
 
+import { isToolOn } from '$lib/plugins/toolset';
+import type { Toolset } from '$lib/plugins/types';
+
 export type DoorId = 'pulse' | 'agree' | 'chats' | 'doing' | 'value' | 'people';
-export type SectionId = Exclude<DoorId, 'chats'> | 'settings';
+/** 'custom' holds the rikma's own tools that stand behind no door. */
+export type SectionId = Exclude<DoorId, 'chats'> | 'custom' | 'settings';
+export type Section = { id: SectionId; tools: readonly string[] };
 
 export type Door = {
   id: DoorId;
@@ -32,23 +37,42 @@ export const DOORS: readonly Door[] = [
 ];
 
 /** The drawer's sections, in order. 'settings' has no door. */
-export const SECTIONS: readonly { id: SectionId; tools: readonly string[] }[] = [
+export const SECTIONS: readonly Section[] = [
   ...DOORS.filter((d) => d.id !== 'chats').map((d) => ({ id: d.id as SectionId, tools: d.tools })),
-  { id: 'settings', tools: ['code', 'api', 'edit', 'look'] }
+  { id: 'settings', tools: ['tools', 'code', 'api', 'edit', 'look'] }
 ];
 
 /** Every tool the drawer lists, each once. */
 export const ALL_TOOLS: readonly string[] = SECTIONS.flatMap((s) => s.tools);
 
-/** /moach/<id>/<tool>[/...] → tool. 'splits/<id>' belongs to the split tool; the bare rikma page is 'main'. */
+/**
+ * The navigation as this rikma has it (PLAN_PLUGINS): without the tools it put
+ * away, with its own tools (`x/<key>`) behind the door they asked for. Every
+ * door keeps at least one core tool, so none is ever empty.
+ */
+export function navOf(set: Toolset): { doors: Door[]; sections: Section[] } {
+  const own = (door: string | null) => set.custom.filter((c) => c.on && c.door === door).map((c) => `x/${c.key}`);
+  const here = (tools: readonly string[]) => tools.filter((tool) => isToolOn(set, tool));
+  const doors = DOORS.map((d) => ({ ...d, tools: d.id === 'chats' ? d.tools : [...here(d.tools), ...own(d.id)] }));
+  const loose = own(null);
+  const sections: Section[] = [
+    ...doors.filter((d) => d.id !== 'chats').map((d) => ({ id: d.id as SectionId, tools: d.tools })),
+    ...(loose.length ? [{ id: 'custom' as const, tools: loose }] : []),
+    ...SECTIONS.filter((s) => s.id === 'settings').map((s) => ({ ...s, tools: here(s.tools) }))
+  ];
+  return { doors, sections };
+}
+
+/** /moach/<id>/<tool>[/...] → tool. 'splits/<id>' belongs to the split tool; `x/<key>` is a tool of the rikma's own; the bare rikma page is 'main'. */
 export function toolFromPath(path: string | null | undefined): string {
-  const seg = path?.split('/')[3];
+  const [seg, key] = path?.split('/').slice(3) ?? [];
+  if (seg === 'x' && key) return `x/${key}`;
   return seg === 'splits' ? 'split' : seg || 'main';
 }
 
 /** The door a tool lives behind, or null for a tool reached only through the drawer. */
-export function doorOfTool(tool: string): Door | null {
-  return DOORS.find((d) => d.tools.includes(tool)) ?? null;
+export function doorOfTool(tool: string, doors: readonly Door[] = DOORS): Door | null {
+  return doors.find((d) => d.tools.includes(tool)) ?? null;
 }
 
 /**
@@ -75,10 +99,14 @@ export function normalizeQuery(s: string): string {
  * order. `text(tool)` returns what the member reads for that tool (its label
  * and its line, already translated).
  */
-export function searchTools(query: string, text: (tool: string) => string): string[] {
+export function searchTools(
+  query: string,
+  text: (tool: string) => string,
+  tools: readonly string[] = ALL_TOOLS
+): string[] {
   const words = normalizeQuery(query).split(/\s+/).filter(Boolean);
-  if (!words.length) return [...ALL_TOOLS];
-  return ALL_TOOLS.filter((tool) => {
+  if (!words.length) return [...tools];
+  return tools.filter((tool) => {
     const hay = normalizeQuery(`${tool} ${text(tool)}`);
     return words.every((w) => hay.includes(w));
   });

@@ -23,6 +23,9 @@ import { AuthorizationEngine } from './AuthorizationEngine.js';
 import { StrapiClient } from './StrapiClient.js';
 import { migrationMetrics } from '../metrics/MigrationMetrics.js';
 import { createLogger } from '../log.js';
+import { readToolset } from '../plugins/installs.js';
+import { pluginOfAction } from '$lib/plugins/builtin';
+import { isPluginOn } from '$lib/plugins/toolset';
 import type { RealtimeBroadcaster } from '../realtime/broadcaster.js';
 
 // Import to trigger action registration
@@ -253,6 +256,22 @@ export class ActionService {
         actionKey,
         userId: context.userId
       });
+
+      // Step 3b: a tool the rikma put away starts nothing new (PLAN_PLUGINS).
+      // Only the actions a plugin lists: what is already running stays answerable.
+      const plugin = pluginOfAction(actionKey);
+      if (plugin && params.projectId != null) {
+        const tools = await readToolset(
+          (qid, vars) => this.strapiClient.execute(qid, vars, undefined, context.fetch),
+          String(params.projectId)
+        );
+        if (!isPluginOn(tools, plugin)) {
+          throw new ActionError('TOOL_OFF', 'The rikma put this tool away. Propose bringing it back to start something new with it.', {
+            plugin,
+            projectId: String(params.projectId)
+          });
+        }
+      }
 
       // Step 4: Execute Operation
       let result;

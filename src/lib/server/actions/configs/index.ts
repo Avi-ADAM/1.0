@@ -52,6 +52,7 @@ import { counterFiniapruvalConfig } from './counterFiniapruval.js';
 import { updateProjectDetailsConfig } from './updateProjectDetails.js';
 import { proposeRikmaIdentityConfig } from './proposeRikmaIdentity.js';
 import { proposeSplitRuleConfig, counterSplitRuleConfig, counterTosplitDateConfig, getSplitCalendarConfig } from './splitSchedule.js';
+import { proposeRikmaToolsConfig } from './rikmaTools.js';
 import { counterDecisionConfig } from './counterDecision.js';
 import { checkRikmaSlugConfig } from './checkRikmaSlug.js';
 import { setRikmaCurrencyConfig } from './setRikmaCurrency.js';
@@ -364,6 +365,8 @@ export function registerAllActions(): void {
   // When the rikma splits its profits (PLAN_SPLIT_SCHEDULE)
   registerAction(proposeSplitRuleConfig);
   registerAction(counterSplitRuleConfig);
+  // Which tools the rikma has (PLAN_PLUGINS)
+  registerAction(proposeRikmaToolsConfig);
   // A counter-proposal on a rikma-settings Decision (PLAN_NEGOTIATION_EVERYWHERE N2)
   registerAction(counterDecisionConfig);
   registerAction(counterTosplitDateConfig);
@@ -770,6 +773,7 @@ export {
   proposeRikmaIdentityConfig,
   proposeSplitRuleConfig,
   counterSplitRuleConfig,
+  proposeRikmaToolsConfig,
   counterDecisionConfig,
   counterTosplitDateConfig,
   getSplitCalendarConfig,

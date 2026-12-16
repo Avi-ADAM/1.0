@@ -1003,7 +1003,8 @@
       "look": "Un nouveau look pour la page publique",
       "event": "Publication d’un événement de la rikma",
       "playbook": "Mise à jour du guide de fonctionnement de la rikma",
-      "splitRule": "Quand les bénéfices sont partagés"
+      "splitRule": "Quand les bénéfices sont partagés",
+      "plugin": "Un changement dans les outils de la rikma"
     },
     "sub": {
       "stipendFrom": "Financée par {{name}}",

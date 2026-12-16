@@ -1,0 +1,152 @@
+/**
+ * What tools a rikma has, read and changed (docs/inprogress/PLAN_PLUGINS.md).
+ *
+ * Reading never takes a tool away by accident: a backend that does not have the
+ * collection yet, or does not answer, reads as "nothing was put away" — the
+ * rikma as it always was. Changing is strict, and has one path: `applyChanges`,
+ * called by the last signature, by silence and by a rikma of one alike.
+ */
+import { resolveToolset, effectiveChanges, normalizeChanges, tooManyCustom } from '$lib/plugins/toolset';
+import { normalizeCustom } from '$lib/plugins/custom';
+import { EMPTY_TOOLSET, type PluginChange, type PluginInstall, type Toolset } from '$lib/plugins/types';
+
+/** Runs a qid as the service account. */
+export type Run = (qid: string, vars: Record<string, unknown>) => Promise<any>;
+
+/** Each web process keeps its own copy, so a change reaches the others within this. */
+const TTL_MS = 60_000;
+/** After a refusal: ask again soon, without asking on every call. */
+const FAILED_TTL_MS = 15_000;
+const MAX_ENTRIES = 2000;
+
+const cache = new Map<string, { set: Toolset; until: number }>();
+
+function remember(key: string, set: Toolset, ttl: number): Toolset {
+  if (cache.size >= MAX_ENTRIES) cache.clear();
+  cache.set(key, { set, until: Date.now() + ttl });
+  return set;
+}
+
+export function clearToolsetCache(projectId?: string): void {
+  if (projectId) cache.delete(String(projectId));
+  else cache.clear();
+}
+
+function toInstall(row: any): PluginInstall | null {
+  const a = row?.attributes ?? {};
+  if (!row?.id || !a.pluginKey) return null;
+  return {
+    id: String(row.id),
+    key: String(a.pluginKey),
+    status: a.state === 'removed' ? 'removed' : 'active',
+    manifest: a.manifest ? normalizeCustom({ ...a.manifest, key: a.pluginKey }) : null
+  };
+}
+
+/** The install rows. Throws when the backend refuses — the write path must know. */
+export async function readInstalls(run: Run, projectId: string): Promise<PluginInstall[]> {
+  const res = await run('pluginInstallsOfProject', { pid: String(projectId) });
+  const rows = res?.data?.pluginInstalls?.data;
+  if (!Array.isArray(rows)) throw new Error('plugin installs unreadable');
+  return rows.map(toInstall).filter((i: PluginInstall | null): i is PluginInstall => !!i);
+}
+
+/** What is on in a rikma. Never throws. `fresh` skips the cache (a page the member just changed). */
+export async function readToolset(run: Run, projectId: string, opts: { fresh?: boolean } = {}): Promise<Toolset> {
+  const key = String(projectId);
+  const hit = cache.get(key);
+  if (!opts.fresh && hit && hit.until > Date.now()) return hit.set;
+  try {
+    return remember(key, resolveToolset(await readInstalls(run, key)), TTL_MS);
+  } catch (e) {
+    console.warn('[plugins] toolset unreadable — everything stays on:', { projectId: key, error: (e as Error)?.message });
+    return remember(key, EMPTY_TOOLSET, FAILED_TTL_MS);
+  }
+}
+
+/**
+ * Write the steps that still change something. One row a plugin: the row is
+ * updated, never deleted, so a tool that comes back comes back as it was.
+ */
+export async function applyChanges(
+  run: Run,
+  projectId: string,
+  raw: unknown,
+  by: { userId?: string | null; decisionId?: string | null } = {},
+  now = new Date()
+): Promise<PluginChange[]> {
+  const changes = normalizeChanges(raw);
+  if (!changes) throw new Error(`rikma ${projectId}: not a valid plugin change`);
+  const installs = await readInstalls(run, projectId);
+  const set = resolveToolset(installs);
+  const todo = effectiveChanges(set, changes);
+  if (tooManyCustom(set, todo)) throw new Error(`rikma ${projectId}: too many custom tools`);
+  const rowOf = new Map(installs.map((i) => [i.key, i]));
+  try {
+    for (const c of todo) {
+      const data: Record<string, unknown> = {
+        state: c.op === 'off' ? 'removed' : 'active',
+        changedAt: now.toISOString(),
+        ...(c.op === 'add' ? { manifest: c.manifest } : {}),
+        ...(by.decisionId ? { decision: String(by.decisionId) } : {}),
+        ...(by.userId ? { installedBy: String(by.userId) } : {})
+      };
+      const row = rowOf.get(c.key);
+      if (row) await run('pluginInstallUpdate', { id: row.id, data });
+      else await run('pluginInstallCreate', { data: { ...data, project: String(projectId), pluginKey: c.key } });
+    }
+  } finally {
+    clearToolsetCache(projectId);
+  }
+  return todo;
+}
+
+/** The approved `plugin` Decision → the rikma's tools. Both consent paths call this. */
+export async function applyPluginDecision(run: Run, decisionId: string, projectId: string): Promise<PluginChange[]> {
+  const res = await run('pluginDecisionRead', { id: String(decisionId) });
+  const a = res?.data?.decision?.data?.attributes;
+  if (a?.kind !== 'plugin') throw new Error(`decision ${decisionId} is not a plugin change`);
+  if (!(a.projects?.data ?? []).some((p: any) => String(p.id) === String(projectId))) {
+    throw new Error(`decision ${decisionId} is not of rikma ${projectId}`);
+  }
+  return applyChanges(run, projectId, a.pluginChange, { decisionId });
+}
+
+// ── The MCP tool list of one member ──────────────────────────────────────────
+
+const offCache = new Map<string, { off: Set<string>; until: number }>();
+
+/**
+ * Plugins that are off in every rikma in question: the key's own rikmas when it
+ * is limited to some, else all the member's. Never throws; nothing is hidden
+ * when it cannot be read.
+ */
+export async function pluginsOffEverywhere(run: Run, userId: string, keyProjects?: string[]): Promise<Set<string>> {
+  if (keyProjects?.length) {
+    const sets = await Promise.all(keyProjects.map((p) => readToolset(run, String(p))));
+    return new Set(sets[0].off.filter((k) => sets.every((s) => s.off.includes(k))));
+  }
+  const hit = offCache.get(userId);
+  if (hit && hit.until > Date.now()) return hit.off;
+  let off = new Set<string>();
+  let ttl = TTL_MS;
+  try {
+    const data = (await run('pluginRemovedForUser', { uid: String(userId) }))?.data;
+    const mine = (data?.usersPermissionsUser?.data?.attributes?.projects_1s?.data ?? []).map((p: any) => String(p.id));
+    const where = new Map<string, Set<string>>();
+    for (const row of data?.pluginInstalls?.data ?? []) {
+      const key = row?.attributes?.pluginKey;
+      const pid = row?.attributes?.project?.data?.id;
+      if (!key || !pid) continue;
+      if (!where.has(key)) where.set(key, new Set());
+      where.get(key)!.add(String(pid));
+    }
+    if (mine.length) off = new Set([...where].filter(([, pids]) => mine.every((p: string) => pids.has(p))).map(([k]) => k));
+  } catch (e) {
+    console.warn('[plugins] removed tools unreadable — nothing hidden:', (e as Error)?.message);
+    ttl = FAILED_TTL_MS;
+  }
+  if (offCache.size >= MAX_ENTRIES) offCache.clear();
+  offCache.set(userId, { off, until: Date.now() + ttl });
+  return off;
+}

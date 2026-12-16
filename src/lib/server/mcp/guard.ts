@@ -22,6 +22,8 @@ import { getMcpContext } from '../mcpContext.js';
 import { sendToSer } from '../../send/sendToSer.js';
 import { consume, type McpBucket } from './rateLimit.js';
 import { audit } from './audit.js';
+import { readToolset } from '../plugins/installs';
+import { isPluginOn } from '$lib/plugins/toolset';
 
 /** A refusal raised inside the checks; the wrapper turns it into a result the agent reads. */
 export class McpDenied extends Error {
@@ -149,6 +151,11 @@ export interface McpToolPolicy {
    * Refused to a key limited to some rikmas — there is nothing to narrow it to.
    */
   personal?: true;
+  /**
+   * The plugin this tool belongs to ($lib/plugins/builtin `mcpTools`); filled in
+   * by the route. Where the rikma put that plugin away, the tool does not answer.
+   */
+  plugin?: string;
 }
 
 /** Throws McpDenied unless an integration key may call a tool with this policy. */
@@ -184,6 +191,17 @@ export function narrowOutput(out: any, fields: string[] | undefined, keyProjects
     }
   }
   return next;
+}
+
+/** Throws McpDenied where the rikma put the tool's plugin away. After the membership check: it says something about the rikma. */
+async function assertPluginOn(projectId: string, plugin: string): Promise<void> {
+  const fetchInstance = getMcpContext()?.fetchInstance;
+  const set = await readToolset((qid, vars) => sendToSer(vars, qid, 0, 0, true, fetchInstance), projectId);
+  if (isPluginOn(set, plugin)) return;
+  throw new McpDenied(
+    `Rikma ${projectId} put this tool away, so it is not available there. ` +
+      `A member can propose bringing it back: https://www.1lev1.com/moach/${projectId}/tools`
+  );
 }
 
 async function checkPolicy(toolId: string, policy: McpToolPolicy, input: any): Promise<any> {
@@ -226,6 +244,7 @@ async function checkPolicy(toolId: string, policy: McpToolPolicy, input: any): P
   const projectId = effective?.projectId;
   if (policy.project && projectId != null && String(projectId) !== '') {
     await assertProjectAccess(String(projectId), policy.project === 'member');
+    if (policy.plugin) await assertPluginOn(String(projectId), policy.plugin);
   }
   const missionId = effective?.missionId;
   if (policy.mission && missionId != null && String(missionId) !== '') {

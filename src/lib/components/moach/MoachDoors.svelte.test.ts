@@ -78,7 +78,7 @@ describe('AllToolsDrawer', () => {
     expect(links()).toContain('/moach/7/code');
     expect(links()).toContain('/moach/7/look');
     expect(links()).toContain('/moach/7/prospects');
-    expect(links()).toHaveLength(27);
+    expect(links()).toHaveLength(28);
   });
 
   it('filters by what the member types', async () => {
@@ -100,5 +100,26 @@ describe('AllToolsDrawer', () => {
     await fireEvent.keyDown(window, { key: 'Escape' });
     flushSync();
     expect(document.querySelector('[role="dialog"]')).toBeNull();
+  });
+});
+
+describe('a rikma that chose its tools (PLAN_PLUGINS)', () => {
+  const own = { kind: 'custom' as const, key: 'c-abcdef1234', name: 'לוח שלנו', description: 'מה שבנינו', page: 'https://tools.example/', on: true };
+  const toolset = { off: ['gantt'], custom: [{ ...own, door: 'doing' as const }] };
+
+  it('the door’s row has its own tool by name, and not the one it put away', () => {
+    render(MoachDoors, { projectId: '7', activeTool: 'kanban', toolset, onOpenTools: () => {} });
+    expect(rowLinks()).toContain('/moach/7/x/c-abcdef1234');
+    expect(rowLinks()).not.toContain('/moach/7/gantt');
+    expect(document.body.textContent).toContain('לוח שלנו');
+  });
+
+  it('a tool with no door is found in the drawer, by its members’ words', async () => {
+    render(AllToolsDrawer, { projectId: '7', open: true, toolset: { off: [], custom: [{ ...own, door: null }] } });
+    expect(document.body.textContent).toContain('moach.nav.section.custom');
+    await fireEvent.input(document.querySelector('[role="dialog"] input')!, { target: { value: 'שבנינו' } });
+    expect([...document.querySelectorAll('[role="dialog"] a')].map((a) => a.getAttribute('href'))).toEqual([
+      '/moach/7/x/c-abcdef1234'
+    ]);
   });
 });

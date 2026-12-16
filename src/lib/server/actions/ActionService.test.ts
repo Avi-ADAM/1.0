@@ -62,6 +62,36 @@ describe('ActionService', () => {
     };
   });
   
+  // PLAN_PLUGINS: the gate reads the rikma's tools only for an action a plugin lists.
+  describe('a tool the rikma put away', () => {
+    const propose = async (state: string, projectId: string) => {
+      registerAction({
+        key: 'proposeEvent',
+        description: 'starts something new with the events plugin',
+        graphqlOperation: 'eventQuery',
+        paramSchema: { projectId: { type: 'string', required: true } },
+        authRules: [{ type: 'jwt' }]
+      });
+      const execute = vi.spyOn(strapiClient, 'execute').mockImplementation(async (qid: string) =>
+        qid === 'pluginInstallsOfProject'
+          ? { data: { pluginInstalls: { data: [{ id: '1', attributes: { pluginKey: 'events', state } }] } } }
+          : { data: { done: true } }
+      );
+      const result = await actionService.executeAction('proposeEvent', { projectId }, testContext);
+      return { result, qids: execute.mock.calls.map((c) => c[0]) };
+    };
+
+    it('starts nothing new', async () => {
+      const { result, qids } = await propose('removed', '701');
+      expect(result.error).toMatchObject({ code: 'TOOL_OFF', details: { plugin: 'events' } });
+      expect(qids).not.toContain('eventQuery');
+    });
+
+    it('starts again once it is back', async () => {
+      expect((await propose('active', '702')).result.success).toBe(true);
+    });
+  });
+
   describe('executeAction', () => {
     it('should execute a valid action successfully', async () => {
       // Register a test action

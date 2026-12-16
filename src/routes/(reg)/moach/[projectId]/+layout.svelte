@@ -23,7 +23,10 @@
   import MoachTour from '$lib/components/moach/MoachTour.svelte';
   import MoachDoors from '$lib/components/moach/MoachDoors.svelte';
   import AllToolsDrawer from '$lib/components/moach/AllToolsDrawer.svelte';
+  import ToolOff from '$lib/components/moach/ToolOff.svelte';
   import { DOORS, toolFromPath } from '$lib/moach/nav';
+  import { isToolOn } from '$lib/plugins/toolset';
+  import { EMPTY_TOOLSET } from '$lib/plugins/types';
   import { isBusiness } from '$lib/stores/theme.js';
   import RikmaOrbit from '$lib/components/moach/RikmaOrbit.svelte';
   import RikmaChatPill from '$lib/components/moach/RikmaChatPill.svelte';
@@ -258,6 +261,14 @@
   // Only what waits for the member gets a number, never a zero.
   let toolBadges = $derived({ votes: voteCount, wishes: wishCount });
   let toolsOpen = $state(false);
+
+  // PLAN_PLUGINS: the tools this rikma has. A tool that was put away keeps its
+  // route — what already runs in it must stay reachable — behind a card that
+  // says so and offers to bring it back.
+  let toolset = $derived(data.toolset ?? EMPTY_TOOLSET);
+  /** The put-away tool the member chose to look at anyway. */
+  let lookedInto = $state('');
+  let toolIsOff = $derived(!isToolOn(toolset, activeTool) && lookedInto !== `${projectId}/${activeTool}`);
 
   // Who has a timer running now: the green ring on a face, and the business
   // header's "N working now".
@@ -769,6 +780,7 @@
           {pendingTool}
           {toolBadges}
           orbs={docked}
+          {toolset}
           onOpenTools={() => (toolsOpen = true)}
         />
       </div>
@@ -785,7 +797,18 @@
           <span class="font-semibold text-surfaceInk">{$t('moach.space.genesisCta')}</span>
         </a>
       {/if}
-      {@render children()}
+      {#if toolIsOff}
+        {#key activeTool}
+          <ToolOff
+            {projectId}
+            tool={activeTool}
+            {toolset}
+            onLook={() => (lookedInto = `${projectId}/${activeTool}`)}
+          />
+        {/key}
+      {:else}
+        {@render children()}
+      {/if}
     </main>
   </div>
 
@@ -800,7 +823,7 @@
   {#if docked}
     <RikmaChatPill {projectId} projectName={projectBase.projectName ?? ''} />
   {/if}
-  <AllToolsDrawer {projectId} {activeTool} badges={toolBadges} bind:open={toolsOpen} />
+  <AllToolsDrawer {projectId} {activeTool} badges={toolBadges} {toolset} bind:open={toolsOpen} />
   <TaskModal
     act={moachStore.state.actModal.actData}
     open={moachStore.state.actModal.open}
