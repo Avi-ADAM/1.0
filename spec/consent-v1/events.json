@@ -2338,6 +2338,354 @@
       }
     },
     {
+      "name": "split-settled",
+      "description": "SPEC §6.7: the money a split moved. tosplit.settle carries one phase (`order`: \"approved\" | \"received\") and its entries in agorot, signed strings. A phase counts once whoever signs: f04 repeats f03 from another member and f07 repeats it with other amounts, and neither moves anything. f06 has one malformed entry, so none of it counts. f08 is signed by someone outside the rikma. The mark is a closed round `tosplit.settle:<id>:<phase>`. f05 settles a split whose creation is not on the chain (a scheduled run).",
+      "projectId": "p-6",
+      "labels": {
+        "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg": "f01",
+        "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo": "f02",
+        "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4": "f03",
+        "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts": "f04",
+        "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U": "f05",
+        "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20": "f06",
+        "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs": "f07",
+        "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek": "f08"
+      },
+      "events": [
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-6"
+          },
+          "parents": [],
+          "ts": 1760000000000,
+          "nonce": "Fww3AxHYEjFVcUqxgeRF7w",
+          "sig": "myoexT0Vhr1eWh8lcit-S47uATSxUiHDL20aivQp1mcQ4UZ_H0goNdEVjVt_kgpJbS8RqDvCpSfEat27dTLeCg",
+          "id": "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-6"
+          },
+          "parents": [
+            "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg"
+          ],
+          "ts": 1760000001000,
+          "nonce": "E1DfND8pfdpXLKcNsoQXOg",
+          "sig": "Qt1d9YQSmi6YLWd7jj7eB3n7PPK4SAun75pIO33UgMhoqlKA706GHWnZT8TJ6Ioy3PHtlfpMan9xaVvN06L0CQ",
+          "id": "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "tosplit.settle",
+          "subject": {
+            "type": "tosplit",
+            "id": "ts-6"
+          },
+          "predicate": {
+            "order": "approved",
+            "entries": [
+              {
+                "member": "u-alice",
+                "amount": "5000"
+              }
+            ]
+          },
+          "parents": [
+            "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo"
+          ],
+          "ts": 1760000002000,
+          "nonce": "SE80gmJq-TrmNhY-lF7kYg",
+          "sig": "yGpAliFxRbUGK-z6HY1h6UhpkJbGx9OgKW5FtZTNihrO6kDAhc8n7gMObPeDNr0zTEy1aIlnebVca8DTq_-GBg",
+          "id": "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "tosplit.settle",
+          "subject": {
+            "type": "tosplit",
+            "id": "ts-6"
+          },
+          "predicate": {
+            "order": "approved",
+            "entries": [
+              {
+                "member": "u-alice",
+                "amount": "5000"
+              }
+            ]
+          },
+          "parents": [
+            "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4"
+          ],
+          "ts": 1760000002001,
+          "nonce": "QPr25Mrdm0yzHfbEmDu-MQ",
+          "sig": "KkNTOlfKUPLnsnBUnzaPP_3szApQaDxkN-TVQaI7mQD3Gm43XON6fqWxUtPfEUUdKW05yZcUCw6u9wiK6TL-AQ",
+          "id": "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "tosplit.settle",
+          "subject": {
+            "type": "tosplit",
+            "id": "ts-7"
+          },
+          "predicate": {
+            "order": "received",
+            "entries": [
+              {
+                "member": "u-alice",
+                "amount": "-1250"
+              },
+              {
+                "member": "u-bob",
+                "amount": "37790"
+              }
+            ]
+          },
+          "parents": [
+            "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts"
+          ],
+          "ts": 1760000003000,
+          "nonce": "fMsm9fA6apPESN_sPfqPMg",
+          "sig": "pPkkTjaoDjR6b6TA88U6N6jv1nsYVkKMcqnvodwiyVktzasWsUHQC1H5H-7mtvclmmEO-ba5ohcSkOy9YQG8Cw",
+          "id": "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "tosplit.settle",
+          "subject": {
+            "type": "tosplit",
+            "id": "ts-6"
+          },
+          "predicate": {
+            "order": "received",
+            "entries": [
+              {
+                "member": "u-alice",
+                "amount": "100"
+              },
+              {
+                "member": "u-bob",
+                "amount": "1.5"
+              }
+            ]
+          },
+          "parents": [
+            "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U"
+          ],
+          "ts": 1760000004000,
+          "nonce": "Xs75DmGr8Z8W1snW74c3vw",
+          "sig": "95rG5Cs84qo-FWQ1l31QloUX_iYJmkmicH5vV-tagO3WpnlZv8ZbiYbKjyJruUfS9VR6SqfOCE8Tq2vzN83HCw",
+          "id": "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "tosplit.settle",
+          "subject": {
+            "type": "tosplit",
+            "id": "ts-7"
+          },
+          "predicate": {
+            "order": "received",
+            "entries": [
+              {
+                "member": "u-alice",
+                "amount": "999999"
+              }
+            ]
+          },
+          "parents": [
+            "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20"
+          ],
+          "ts": 1760000005000,
+          "nonce": "vEpmHmUzFuzJKNKe2zLQlw",
+          "sig": "uCMMb-mp75cdiJLh1byjkQ-Hh6Ojpzbfx_fW_QJDM3so8fF9KRhDUEpuIxiYpjye64OeynvGaunYGXslAFt7Bg",
+          "id": "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs"
+        },
+        {
+          "v": 1,
+          "actor": "u-carol",
+          "device": "MCowBQYDK2VwAyEAsstdtAKx6uNVNkciaL63LhA505Nlz4IcwVXgFN4GSsI",
+          "action": "tosplit.settle",
+          "subject": {
+            "type": "tosplit",
+            "id": "ts-8"
+          },
+          "predicate": {
+            "order": "approved",
+            "entries": [
+              {
+                "member": "u-carol",
+                "amount": "1"
+              }
+            ]
+          },
+          "parents": [
+            "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs"
+          ],
+          "ts": 1760000006000,
+          "nonce": "GGxXSXpk2xFXHy6Akk_t5g",
+          "sig": "IateV6kavAAz9kTN5Xzm-T3xFqxVCLc_uhiz-lSzLFZjvESn78o3JTl5fC7X22XNQB2_RJLvsjwaS3ixOT5cBQ",
+          "id": "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek"
+        }
+      ],
+      "expect": {
+        "topoOrder": [
+          "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg",
+          "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo",
+          "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4",
+          "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts",
+          "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U",
+          "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20",
+          "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs",
+          "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek"
+        ],
+        "dedupeKeys": {
+          "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg": "u-alice|project:p-6|project.join|0",
+          "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo": "u-bob|project:p-6|project.join|0",
+          "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4": "u-alice|tosplit:ts-6|tosplit.settle|approved",
+          "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts": "u-bob|tosplit:ts-6|tosplit.settle|approved",
+          "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U": "u-bob|tosplit:ts-7|tosplit.settle|received",
+          "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20": "u-alice|tosplit:ts-6|tosplit.settle|received",
+          "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs": "u-alice|tosplit:ts-7|tosplit.settle|received",
+          "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek": "u-carol|tosplit:ts-8|tosplit.settle|approved"
+        },
+        "applied": [
+          "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg",
+          "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo",
+          "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4",
+          "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts",
+          "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U",
+          "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20",
+          "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs",
+          "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek"
+        ],
+        "heads": [
+          "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek"
+        ],
+        "steps": [
+          {
+            "id": "FtDyNZkCfRbHmRg70miLx8Ju0E2Zncwj7ZgaYOhPFtg",
+            "label": "f01",
+            "rootAfter": "DYf2KjWcz2akmeRFOmOuah_KL8s_iaPs584A8I3Tc9Y"
+          },
+          {
+            "id": "yQPgamzlAD9pJmsoR6KL4slhGjnXoopxYUhPcwCNbHo",
+            "label": "f02",
+            "rootAfter": "7Lw5wFwraujso8c_nnnxcDy6HeNr6dVL_cgj9HLg9Ok"
+          },
+          {
+            "id": "eAWr5W3HpaR5PB8wFupxZt5bG1D_TkI3-T28W2Ao9Y4",
+            "label": "f03",
+            "rootAfter": "5EyAF_kZo2G86GCKCsR4ECo2CmU6ehP1iSPy7PoA2lc"
+          },
+          {
+            "id": "ex0ZJtY8QH5DjS3wj10jvQ6ggC45a5fw-f6f8agk5ts",
+            "label": "f04",
+            "rootAfter": "qYJOe57ITxUJo1YxPTBL8POodFeOiqt3H9u1hm-rNq0"
+          },
+          {
+            "id": "NsN-AmRRyAl_u5gvSIuoglc5_eBiRftujWExoPI5K9U",
+            "label": "f05",
+            "rootAfter": "UwiqxWabuczfVSrwAkkvtba_qbPaJ9dXa0vgNV3ANIk"
+          },
+          {
+            "id": "dIa9Pl0CX-c4FGFBst1Q-VAvpu7aQi1t6NjtjyEVd20",
+            "label": "f06",
+            "rootAfter": "YmJR18pJyShrtPz27A8g7LY8NALan1TDxj5Z-lrPgoc"
+          },
+          {
+            "id": "3mfTMdigMLkyT-rSUmDYgsFpX8X1C_5QmmFYX8JrPXs",
+            "label": "f07",
+            "rootAfter": "KLdz9FGwOxpvDQo2dZ7c7yVPqS0bhTrdhsktUbmAUlM"
+          },
+          {
+            "id": "s0Te8dqtGaI6MBQ7DUlmfgc7UZeGe3Y2_LhkfNt9qek",
+            "label": "f08",
+            "rootAfter": "zdwAxiThuSXk7-5LYMGgLp88RXv417nDEY8ab_eZr0Y"
+          }
+        ],
+        "normalizedState": {
+          "v": 2,
+          "projectId": "p-6",
+          "asOf": 1760000006000,
+          "members": [
+            "u-alice",
+            "u-bob"
+          ],
+          "balances": [
+            [
+              "u-alice",
+              "3750"
+            ],
+            [
+              "u-bob",
+              "37790"
+            ]
+          ],
+          "tosplits": [],
+          "rounds": [
+            [
+              "tosplit.settle:ts-6:approved",
+              {
+                "current": 0,
+                "start": 1760000002000,
+                "closed": {
+                  "round": 0,
+                  "reachedAt": 1760000002000,
+                  "decision": "approve"
+                }
+              }
+            ],
+            [
+              "tosplit.settle:ts-7:received",
+              {
+                "current": 0,
+                "start": 1760000003000,
+                "closed": {
+                  "round": 0,
+                  "reachedAt": 1760000003000,
+                  "decision": "approve"
+                }
+              }
+            ]
+          ],
+          "sales": [],
+          "saleClaims": [],
+          "missions": [],
+          "halukas": [],
+          "decisions": [],
+          "stageVotes": [],
+          "timers": [],
+          "forums": [],
+          "meetings": [],
+          "away": [],
+          "settings": []
+        },
+        "stateRoot": "zdwAxiThuSXk7-5LYMGgLp88RXv417nDEY8ab_eZr0Y"
+      }
+    },
+    {
       "name": "format-v2-mixed",
       "description": "B5 (SPEC §4, §6.5, §7): one chain of `v: 1` and `v: 2` events. A v2 event names its device by deviceId. `what: \"false\"` is a yes in v1 (Boolean, frozen) — and a re-vote in v2 by the same member replaces it, because the dedupe key is the same in both versions. The v2 vote m08 commits to the root it produces: under state root v3 (no vote eventId) that is possible, under v2 it never is. m09/m10 have keys that collided before the escape (O-5) — both are applied. Every root in `expect` that is not suffixed V3 is under state root v2, like every other scenario; `stateRootV3`, `normalizedStateV3` and `steps[i].rootAfterV3` are the same folds under v3.",
       "projectId": "p-5",

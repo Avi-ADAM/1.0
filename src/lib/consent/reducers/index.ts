@@ -2,6 +2,7 @@ import type { ConsentEvent } from '../event';
 import type { ProjectState } from '../projection';
 import { tosplitCreate } from './tosplitCreate';
 import { tosplitVote } from './tosplitVote';
+import { tosplitSettle } from './tosplitSettle';
 import { projectJoin } from './projectJoin';
 import { projectLeave } from './projectLeave';
 import { proposalCounter } from './proposalCounter';
@@ -28,6 +29,7 @@ export type Reducer = (state: ProjectState, ev: ConsentEvent) => ProjectState;
 export const reducers: Record<string, Reducer> = {
   'tosplit.create':       tosplitCreate,
   'tosplit.vote':         tosplitVote,
+  'tosplit.settle':       tosplitSettle,
   'project.create':       projectCreate,
   'project.join':         projectJoin,
   'project.leave':        projectLeave,

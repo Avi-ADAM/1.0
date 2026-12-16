@@ -840,6 +840,22 @@ const SCENARIOS: Scenario[] = [
     ]
   },
   {
+    name: 'split-settled',
+    projectId: 'p-6',
+    description:
+      'SPEC §6.7: the money a split moved. tosplit.settle carries one phase (`order`: "approved" | "received") and its entries in agorot, signed strings. A phase counts once whoever signs: f04 repeats f03 from another member and f07 repeats it with other amounts, and neither moves anything. f06 has one malformed entry, so none of it counts. f08 is signed by someone outside the rikma. The mark is a closed round `tosplit.settle:<id>:<phase>`. f05 settles a split whose creation is not on the chain (a scheduled run).',
+    steps: [
+      { label: 'f01', actor: 'alice', action: 'project.join', subject: ['project', 'p-6'], t: 0, parents: [] },
+      { label: 'f02', actor: 'bob', action: 'project.join', subject: ['project', 'p-6'], t: 1000 },
+      { label: 'f03', actor: 'alice', action: 'tosplit.settle', subject: ['tosplit', 'ts-6'], predicate: { order: 'approved', entries: [{ member: userId('alice'), amount: '5000' }] }, t: 2000 },
+      { label: 'f04', actor: 'bob', action: 'tosplit.settle', subject: ['tosplit', 'ts-6'], predicate: { order: 'approved', entries: [{ member: userId('alice'), amount: '5000' }] }, t: 2001 },
+      { label: 'f05', actor: 'bob', action: 'tosplit.settle', subject: ['tosplit', 'ts-7'], predicate: { order: 'received', entries: [{ member: userId('alice'), amount: '-1250' }, { member: userId('bob'), amount: '37790' }] }, t: 3000 },
+      { label: 'f06', actor: 'alice', action: 'tosplit.settle', subject: ['tosplit', 'ts-6'], predicate: { order: 'received', entries: [{ member: userId('alice'), amount: '100' }, { member: userId('bob'), amount: '1.5' }] }, t: 4000 },
+      { label: 'f07', actor: 'alice', action: 'tosplit.settle', subject: ['tosplit', 'ts-7'], predicate: { order: 'received', entries: [{ member: userId('alice'), amount: '999999' }] }, t: 5000 },
+      { label: 'f08', actor: 'carol', action: 'tosplit.settle', subject: ['tosplit', 'ts-8'], predicate: { order: 'approved', entries: [{ member: userId('carol'), amount: '1' }] }, t: 6000 }
+    ]
+  },
+  {
     name: 'format-v2-mixed',
     projectId: 'p-5',
     formatV2: true,

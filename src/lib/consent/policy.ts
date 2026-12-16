@@ -62,6 +62,10 @@ const QUORUM_POLICY: Partial<Record<ActionName, QuorumRequirement>> = {
   // haluka flow migrates to explicit consensus events (Phase 4 wave).
   'haluka.approve':    NOT_REQUIRED,
 
+  // States what an already agreed split paid. Quorum-free for the same reason
+  // and until the same wave: today Strapi decided it and the chain records it.
+  'tosplit.settle':    NOT_REQUIRED,
+
   // A sale report is the reporter's sovereign attestation that opens a
   // bilateral holder-consent conversation (PLAN_sale_holder_consent). It is
   // NOT a rikma-wide decision — consensus is between exactly two people

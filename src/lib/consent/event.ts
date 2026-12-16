@@ -63,6 +63,9 @@ export const ACTIONS = {
   tosplitVote:     'tosplit.vote',
   halukaCreate:    'haluka.create',
   halukaApprove:   'haluka.approve',
+  // The money one phase of a split moved (SPEC §6.7): subject = the tosplit,
+  // `order` = the phase ('approved' | 'received'). Counted once per phase.
+  tosplitSettle:   'tosplit.settle',
   projectCreate:   'project.create',
   projectJoin:     'project.join',
   projectLeave:    'project.leave',

@@ -21,6 +21,7 @@ const h = vi.hoisted(() => ({
   signSettings: vi.fn(async () => 0),
   signSplits: vi.fn(async () => 0),
   signApprovals: vi.fn(async () => 0),
+  signSettled: vi.fn(async () => 0),
   genesisMatured: false,
   signJoin: vi.fn(async (_spec: any, _params: any) => ({ ok: true }))
 }));
@@ -48,6 +49,7 @@ vi.mock('./shadowSign', () => ({ shadowSignFromCookie: h.signJoin }));
 vi.mock('./shadowTelemetry', () => ({ sendShadowReport: h.report }));
 vi.mock('./settingsLazySign', () => ({ signMaturedSettings: h.signSettings }));
 vi.mock('./splitsLazySign', () => ({ signMaturedSplits: h.signSplits, signMaturedApprovals: h.signApprovals }));
+vi.mock('./settleLazySign', () => ({ signSettledSplits: h.signSettled }));
 
 const { fakeReplica } = await import('./spaceShadow.fixture.svelte');
 const { acquireSpaceShadow, spaceShadowFor, _resetSpaceShadows } = await import('./spaceShadow.svelte');
@@ -70,7 +72,7 @@ beforeEach(() => {
   h.exportCalls = 0;
   h.replicas.clear();
   h.replicas.set('project:5', fakeReplica('project:5', 1000n));
-  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signJoin, fetchMock]) f.mockClear();
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signJoin, fetchMock]) f.mockClear();
 });
 
 describe('acquireSpaceShadow', () => {
@@ -137,6 +139,22 @@ describe('acquireSpaceShadow', () => {
       events: 2,
       mismatches: [{ kind: 'balance', member: '7', chain: '1000', strapi: '1100' }]
     });
+  });
+
+  it('signs the split money only when the balances disagree, once per log size', async () => {
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    r.state.status = 'synced';
+    await settle();
+    expect(h.signSettled).not.toHaveBeenCalled();
+
+    h.balance = 11;
+    r.addEvent();
+    await settle();
+    await settle();
+    expect(h.signSettled).toHaveBeenCalledTimes(1);
+    expect(h.signSettled).toHaveBeenCalledWith('5', expect.any(Function));
   });
 
   it('never reports Strapi numbers read for an older log', async () => {

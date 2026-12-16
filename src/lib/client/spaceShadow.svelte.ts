@@ -18,6 +18,8 @@
  *     if the chain does not count them yet (F3 batch 4, option B);
  *   - whenever the synced log grows, re-reads Strapi's side (balances in this
  *     rikma, fresh timers, settings) and compares ($lib/consent/shadowCompare);
+ *   - when the balances disagree, signs the split money the chain is missing
+ *     (settleLazy); the log grows, and the comparison runs again;
  *   - reports each distinct comparison to /api/consent/telemetry (A3) — only
  *     when Strapi's numbers were read for the current log size, since a gap
  *     that is only lag is not a mismatch. sendShadowReport dedupes.
@@ -38,6 +40,7 @@ import { shadowSignFromCookie } from './shadowSign';
 import { sendShadowReport } from './shadowTelemetry';
 import { signMaturedSettings } from './settingsLazySign';
 import { signMaturedSplits, signMaturedApprovals } from './splitsLazySign';
+import { signSettledSplits } from './settleLazySign';
 import { freshTimerIds } from '$lib/consent/timerShadow';
 import { compareShadow, exportBalancesToAgorot, type StrapiSide } from '$lib/consent/shadowCompare';
 import type { AmendPath, AmendValue } from '$lib/consent/specs/projectAmend';
@@ -99,6 +102,7 @@ export class SpaceShadowSession {
 
   #readingFor = -1;
   #joinTried = false;
+  #settledFor = -1;
   #stop: () => void;
 
   constructor(projectId: string, replica: SpaceReplica, opts: SpaceShadowOptions = {}) {
@@ -148,6 +152,22 @@ export class SpaceShadowSession {
         if (replica.state.status !== 'synced') return;
         const at = this.eventCount;
         untrack(() => this.#readStrapi(at));
+      });
+
+      // A split the server settled moved Strapi's balances and not the chain's.
+      // At most once per log size; a signature grows the log and re-checks.
+      $effect(() => {
+        if (replica.state.status !== 'synced') return;
+        const at = this.eventCount;
+        const strapi = this.strapi;
+        if (!strapi || this.strapiForEvents !== at) return;
+        untrack(() => {
+          const chain = this.projection?.balances;
+          if (!chain || this.#settledFor === at) return;
+          if ([...strapi.balances].every(([m, agorot]) => BigInt(agorot) === (chain.get(m) ?? 0n))) return;
+          this.#settledFor = at;
+          void signSettledSplits(projectId, () => this.projection);
+        });
       });
 
       // A3 telemetry — one line per distinct snapshot.

@@ -99,6 +99,8 @@ describe('splitRowsFromRest — the Strapi v4 REST shape', () => {
       {
         id: 7,
         attributes: {
+          createdAt: '2026-12-01T00:00:00.000Z',
+          updatedAt: '2026-12-02T00:00:00.000Z',
           finished: true,
           hervachti: [
             { id: 1, amount: 100, noten: null, mekabel: null, users_permissions_user: { data: { id: 256, attributes: { username: 'a' } } } },
@@ -106,7 +108,7 @@ describe('splitRowsFromRest — the Strapi v4 REST shape', () => {
             null,
             { id: 3, amount: 5, users_permissions_user: { data: null } }
           ],
-          halukas: { data: [{ id: 11, attributes: { confirmed: true } }, { id: 12, attributes: { confirmed: null } }] }
+          halukas: { data: [{ id: 11, attributes: { confirmed: true, updatedAt: '2026-12-05T00:00:00.000Z' } }, { id: 12, attributes: { confirmed: null } }] }
         }
       },
       { id: 8, attributes: { finished: null } }
@@ -117,6 +119,10 @@ describe('splitRowsFromRest — the Strapi v4 REST shape', () => {
   it('maps entries and transfer confirmations', () => {
     expect(splitRowsFromRest(body)).toEqual([
       {
+        id: '7',
+        createdAt: Date.parse('2026-12-01T00:00:00.000Z'),
+        // the receipt is written on the transfer, after the split's own last write
+        updatedAt: Date.parse('2026-12-05T00:00:00.000Z'),
         finished: true,
         entries: [
           { member: '256', amount: 100, noten: null, mekabel: null },
@@ -125,7 +131,7 @@ describe('splitRowsFromRest — the Strapi v4 REST shape', () => {
         ],
         halukasConfirmed: [true, false]
       },
-      { finished: null, entries: [], halukasConfirmed: [] }
+      { id: '8', createdAt: null, updatedAt: null, finished: null, entries: [], halukasConfirmed: [] }
     ]);
   });
 

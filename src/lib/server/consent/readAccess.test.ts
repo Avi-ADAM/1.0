@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { isRikmaMember, strapiGet } = vi.hoisted(() => ({ isRikmaMember: vi.fn(), strapiGet: vi.fn() }));
 vi.mock('$lib/server/p2p/membership.js', () => ({ isRikmaMember: (...a: unknown[]) => isRikmaMember(...a) }));
 vi.mock('$lib/server/consent/strapiRest', () => ({ adminToken: () => 't', strapiGet }));
-vi.mock('$lib/server/consent/rikmaBalancesExport', () => ({ fetchRikmaSplitRows: async () => [] }));
+vi.mock('$lib/server/consent/rikmaBalancesExport', () => ({ fetchRikmaSplitRows: async () => [], settledPhases: () => [] }));
 const ev = (id: string, actor: string) => ({ id, actor });
 vi.mock('$lib/server/consent/store', () => ({
   consentStore: {
@@ -18,6 +18,7 @@ vi.mock('$lib/server/consent/store', () => ({
 import { _resetRelayAccess } from '$lib/server/relay/access';
 import { GET as genesis } from '../../../routes/api/consent/genesis/[projectId]/+server';
 import { GET as timers } from '../../../routes/api/consent/timers/[projectId]/+server';
+import { GET as settlements } from '../../../routes/api/consent/settlements/[projectId]/+server';
 import { GET as events } from '../../../routes/api/consent/events/+server';
 import { GET as eventById } from '../../../routes/api/consent/events/[id]/+server';
 
@@ -42,6 +43,7 @@ describe('a cookie that did not verify', () => {
   it('reads nothing', async () => {
     await expect(call(genesis, false, { projectId: '43' })).rejects.toMatchObject({ status: 401 });
     await expect(call(timers, false, { projectId: '43' }, 'ids=1')).rejects.toMatchObject({ status: 401 });
+    await expect(call(settlements, false, { projectId: '43' })).rejects.toMatchObject({ status: 401 });
     await expect(call(events, false, {}, 'subjectType=decision&subjectId=1')).rejects.toMatchObject({ status: 401 });
     await expect(call(eventById, false, { id: 'a' })).rejects.toMatchObject({ status: 401 });
   });
@@ -51,6 +53,7 @@ describe('balances and timers', () => {
   it('refuse someone outside the rikma before reading Strapi', async () => {
     await expect(call(genesis, '9', { projectId: '43' })).rejects.toMatchObject({ status: 403 });
     await expect(call(timers, '9', { projectId: '43' }, 'ids=1')).rejects.toMatchObject({ status: 403 });
+    await expect(call(settlements, '9', { projectId: '43' })).rejects.toMatchObject({ status: 403 });
     expect(strapiGet).not.toHaveBeenCalled();
   });
 

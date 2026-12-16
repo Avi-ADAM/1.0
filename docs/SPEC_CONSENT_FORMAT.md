@@ -290,6 +290,25 @@ escType(s) = esc(s), then every : becomes \:
   ונשאר כמו שהוא: ה-reducer שומר כל ערך, וה-vector קפוא.
 - vector: `events.json › rikma-settings`.
 
+### 6.7 הכסף שחלוקה הזיזה — `tosplit.settle` (דצמבר 2026)
+
+`subject = tosplit:<id>`, `predicate = { order, entries: [{ member, amount }] }`.
+
+- **`order` = השלב**: `"approved"` (החלוקה אושרה: הרשומות שאינן נותן או מקבל) או
+  `"received"` (ההעברה האחרונה התקבלה: הנותן והמקבל). שני השלבים הם הכללים של
+  `$lib/consent/rikmaBalances`.
+- **`amount`** = אגורות, מחרוזת של מספר שלם, אולי שלילי (`^-?\d{1,18}$`). ה-reducer מוסיף
+  אותו ל-`balances[member]`.
+- **נספר פעם אחת לכל (חלוקה, שלב), מי שלא יחתום.** הסימון הוא
+  `rounds["tosplit.settle:<id>:<order>"]` סגור (`current: 0`, `start = reachedAt = ev.ts`,
+  `decision: "approve"`). הראשון בסדר הטופולוגי קובע; הבאים לא משנים כלום.
+- **הכל או כלום**: רשימה ריקה, חבר שחוזר פעמיים, סכום פגום או שלב לא מוכר ⇒ האירוע לא
+  עושה דבר ולא מסמן. כך גם חותם שאינו חבר (כשיש חברים ב-state).
+- לא דורש `tosplit.create` בשרשרת: ריצה מתוזמנת נוצרת בשרת.
+- **מגבלה ידועה**: בלי quorum, כמו `haluka.approve`. היום Strapi קובע את הסכום והשרשרת
+  רושמת אותו; לפני שהשרשרת תהיה המקור, השלב צריך QuorumProof.
+- vector: `events.json › split-settled`.
+
 ## 7. State root
 
 `src/lib/consent/stateRoot.ts`. שתי גרסאות, תקפות לנצח: **v2**, ו-**v3** (B5) = v2 בלי
