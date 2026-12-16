@@ -13,6 +13,7 @@
   import { isBusiness } from '$lib/stores/theme';
   import Timer from '$lib/components/timers/timer.svelte';
   import ProTimers from '$lib/components/timers/ProTimers.svelte';
+  import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
   let hoverText = '0';
   // The business theme reads the same store as a work log rather than as an
   // orbit of dials — see ProTimers.svelte. Everything below the fetch is the
@@ -356,6 +357,9 @@
       </div>
     </div>
   </div>
+  <!-- The dial fills the screen, so the extension's invitation floats in a
+       corner above it (the business view carries it as a banner instead). -->
+  <ChromeTimerInvite variant="floating" source="timers" />
 {/if}
 
 <style>

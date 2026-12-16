@@ -4,6 +4,7 @@
   import { getMoachStore } from '$lib/stores/moachStore.svelte.js';
   import ActionModal from '$lib/components/moach/ActionModal.svelte';
   import { t } from '$lib/translations';
+  import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
 
   const moachStore = getMoachStore();
   let projectId = $derived(page.params.projectId);
@@ -34,5 +35,6 @@
     projectId={projectId}
     projectData={projectData}
   />
+  <ChromeTimerInvite variant="banner" source="rikma-timers" />
   <TimersOfUsers {projectId} onMission={handleMission} />
 </div>

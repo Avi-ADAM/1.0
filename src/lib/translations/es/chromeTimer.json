@@ -1,0 +1,19 @@
+{
+  "name": "1lev1 Timer",
+  "iconAlt": "Icono de la extensión 1lev1 Timer",
+  "title": "El temporizador de 1💗1 en la barra de Chrome",
+  "lede": "Inicia y detén el temporizador de tu misión desde la barra del navegador, con un clic, sin abrir el sitio.",
+  "p1": "Un corazón dorado en la barra muestra que el reloj corre, y cuánto tiempo lleva.",
+  "p2": "El atajo Alt+Shift+T detiene el temporizador o inicia la última misión que usaste.",
+  "p3": "Se sincroniza con el sitio y con tus otros dispositivos en menos de un minuto.",
+  "cta": "Añadir a Chrome",
+  "free": "Gratis · Funciona en Chrome, Edge y Brave en un ordenador",
+  "badgeTop": "Disponible en",
+  "newTab": "(se abre en una pestaña nueva)",
+  "bannerText": "Nuevo: inicia y detén el temporizador desde la barra del navegador.",
+  "bannerCta": "Descargar la extensión",
+  "haveIt": "Ya la tengo",
+  "dismiss": "Ocultar",
+  "missionHint": "También puedes usar el temporizador de esta misión desde la barra del navegador, con la extensión 1lev1 Timer.",
+  "sectionTitle": "El temporizador en la barra del navegador"
+}

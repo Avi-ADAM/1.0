@@ -24,6 +24,7 @@
   import { detectPlatform } from '$lib/download/release.js';
   import { MS_STORE_URL } from '$lib/download/store.js';
   import StoreBadge from '$lib/components/download/StoreBadge.svelte';
+  import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
   import { breadcrumbs, faqPage, jsonLdBody } from '$lib/seo/jsonLd.js';
 
   /** @type {{ data: { release: import('$lib/download/release.js').DesktopRelease | null, android: { url: string, store: boolean } | null } }} */
@@ -161,6 +162,14 @@
       {/if}
     </div>
   </header>
+
+  <!-- The timer extension for Chrome (extensions/chrome-timer): not an app of
+       its own, but the other thing there is to download, so it sits right under
+       the hero, before the platform grid. -->
+  <section aria-labelledby="dl-chrome">
+    <h2 id="dl-chrome">{$t('chromeTimer.sectionTitle')}</h2>
+    <ChromeTimerInvite variant="card" source="download" />
+  </section>
 
   <section aria-labelledby="dl-platforms">
     <h2 id="dl-platforms">{$t('download.platforms.title')}</h2>

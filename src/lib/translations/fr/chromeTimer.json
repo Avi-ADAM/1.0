@@ -1,0 +1,19 @@
+{
+  "name": "1lev1 Timer",
+  "iconAlt": "Icône de l’extension 1lev1 Timer",
+  "title": "Le minuteur de 1💗1 dans la barre de Chrome",
+  "lede": "Lancez et arrêtez le minuteur de votre mission depuis la barre du navigateur, en un clic, sans ouvrir le site.",
+  "p1": "Un cœur doré dans la barre indique que le minuteur tourne, et depuis combien de temps.",
+  "p2": "Le raccourci Alt+Shift+T arrête le minuteur ou relance la dernière mission utilisée.",
+  "p3": "Reste synchronisé avec le site et vos autres appareils en moins d’une minute.",
+  "cta": "Ajouter à Chrome",
+  "free": "Gratuit · Fonctionne dans Chrome, Edge et Brave sur ordinateur",
+  "badgeTop": "Disponible sur le",
+  "newTab": "(s’ouvre dans un nouvel onglet)",
+  "bannerText": "Nouveau : lancez et arrêtez le minuteur depuis la barre du navigateur.",
+  "bannerCta": "Télécharger l’extension",
+  "haveIt": "Je l’ai déjà",
+  "dismiss": "Masquer",
+  "missionHint": "Vous pouvez aussi lancer le minuteur de cette mission depuis la barre du navigateur, avec l’extension 1lev1 Timer.",
+  "sectionTitle": "Le minuteur dans la barre du navigateur"
+}

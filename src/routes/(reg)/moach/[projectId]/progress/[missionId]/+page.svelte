@@ -23,6 +23,7 @@
   import MonthlyHours from '$lib/components/mission/MonthlyHours.svelte';
   import TimerSessions from '$lib/components/mission/TimerSessions.svelte';
   import MissionControls from '$lib/components/mission/MissionControls.svelte';
+  import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
@@ -303,6 +304,9 @@
         onCompleted={() => (submitted = true)}
         onTimerSaved={loadSessions}
       />
+      {#if mine}
+        <ChromeTimerInvite variant="hint" source="mission" />
+      {/if}
     </section>
 
     <div class="mp-cols">

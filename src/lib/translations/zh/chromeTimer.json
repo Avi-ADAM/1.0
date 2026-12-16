@@ -1,0 +1,19 @@
+{
+  "name": "1lev1 Timer",
+  "iconAlt": "1lev1 Timer 扩展图标",
+  "title": "Chrome 工具栏上的 1💗1 计时器",
+  "lede": "直接在浏览器工具栏上一键开始或停止任务计时，无需打开网站。",
+  "p1": "工具栏上的金色爱心显示计时正在进行，以及已经过了多长时间。",
+  "p2": "快捷键 Alt+Shift+T 可停止计时，或开始你上次使用的任务。",
+  "p3": "一分钟内与网站和你的其他设备保持同步。",
+  "cta": "添加到 Chrome",
+  "free": "免费 · 适用于电脑上的 Chrome、Edge 和 Brave",
+  "badgeTop": "可在以下平台获取",
+  "newTab": "（在新标签页中打开）",
+  "bannerText": "新功能：直接在浏览器工具栏上开始或停止计时。",
+  "bannerCta": "下载扩展",
+  "haveIt": "我已经安装了",
+  "dismiss": "隐藏",
+  "missionHint": "你也可以通过 1lev1 Timer 扩展，在浏览器工具栏上为这个任务计时。",
+  "sectionTitle": "浏览器工具栏上的计时器"
+}

@@ -16,6 +16,7 @@
   import { clock } from '$lib/stores/clock.svelte';
   import { hoursDone as computeHoursDone } from '$lib/timers/elapsed.js';
   import ProTimerRow from './ProTimerRow.svelte';
+  import ChromeTimerInvite from './ChromeTimerInvite.svelte';
 
   /**
    * @typedef {Object} Props
@@ -111,6 +112,8 @@
       </div>
     </dl>
   </header>
+
+  <ChromeTimerInvite variant="banner" source="timers" />
 
   <div class="toolbar">
     <input
