@@ -21,16 +21,19 @@ import {
 } from '$lib/server/relay/log';
 import { notifySpaceChanged } from '$lib/server/relay/notify';
 import { relayRefusalReason } from '$lib/server/relay/host';
+import { relayDenial } from '$lib/server/relay/access';
 import { RELAY_MAX_BATCH as MAX_BATCH } from '$lib/space/protocol';
 import { env } from '$env/dynamic/private';
 
-export const POST: RequestHandler = async ({ request, params, cookies }) => {
+export const POST: RequestHandler = async ({ request, params, locals, fetch }) => {
   const refusal = relayRefusalReason(env);
   if (refusal) throw error(503, refusal);
-  // JWT cookie gates abuse; the event signatures are the real authentication.
-  if (!cookies.get('jwt')) throw error(401, 'Unauthorized');
   const spaceId = params.spaceId;
   if (!isValidSpaceId(spaceId)) throw error(400, 'bad spaceId');
+  // Members of the space's rikma only; an event's signature says who wrote it,
+  // not who may read it.
+  const denied = await relayDenial(spaceId, locals.uid, fetch);
+  if (denied) throw error(denied.status, denied.message);
 
   // T3: first touch after a process start reloads sealed history from the
   // mirror, so dedupe sees it and seq numbering includes it.
@@ -99,12 +102,15 @@ export const POST: RequestHandler = async ({ request, params, cookies }) => {
   return json({ ok: true, epoch: logEpoch, latestSeq: state.latestSeq, results });
 };
 
-export const GET: RequestHandler = async ({ url, params, cookies }) => {
+export const GET: RequestHandler = async ({ url, params, locals, fetch }) => {
   const refusal = relayRefusalReason(env);
   if (refusal) throw error(503, refusal);
-  if (!cookies.get('jwt')) throw error(401, 'Unauthorized');
   const spaceId = params.spaceId;
   if (!isValidSpaceId(spaceId)) throw error(400, 'bad spaceId');
+  // Members of the space's rikma only; an event's signature says who wrote it,
+  // not who may read it.
+  const denied = await relayDenial(spaceId, locals.uid, fetch);
+  if (denied) throw error(denied.status, denied.message);
 
   // T3: lazy re-hydration of sealed history from the mirror after a restart.
   await relayEnsureHydrated(spaceId);

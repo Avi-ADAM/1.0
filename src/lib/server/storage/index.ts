@@ -17,6 +17,7 @@
 
 import { blobSecret, freeBytes, localConfig, statObject, FREE_SPACE_FLOOR_BYTES } from './local.js';
 import { mintBlobToken } from './blobToken.js';
+import { ssrApiBase } from '$lib/server/ssrApiBase.js';
 import { GET_TTL_SECONDS, PUT_TTL_SECONDS, headObject, newObjectKey, presignGet, presignPut, r2Config } from './r2.js';
 
 export { isProjectKey, newObjectKey } from './r2.js';
@@ -151,9 +152,16 @@ export async function confirmStored(
   return Number.isFinite(size) && size > 0 ? { size } : null;
 }
 
-/** For the endpoint: the local driver's own config, when it is the active one. */
+/**
+ * For the endpoint: the local driver's own config, when it is the active one
+ * AND the disk is here. A page replica (SSR_API_BASE set) has SPACE_DOCS_DIR
+ * too, so that the library page offers the private path and `createSpaceDoc`
+ * accepts its keys — but no volume behind it: bytes written there would vanish
+ * with the container. nginx sends the endpoint to the API; this is the gate if
+ * it ever does not.
+ */
 export function localDriver() {
-  if (r2Config()) return null;
+  if (r2Config() || ssrApiBase()) return null;
   const cfg = localConfig();
   const secret = blobSecret();
   return cfg && secret ? { cfg, secret } : null;

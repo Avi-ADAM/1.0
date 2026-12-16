@@ -137,7 +137,7 @@ services:
   #    MCP rate limit all live there) — what Vercel does through
   #    api.1lev1.com, minus the trip out and back in. hooks.server.js
   #    handleFetch stamps the internal secret and the caller's cookies.
-  #  - No volumes, and the state dirs blanked: Vercel has none either, and two
+  #  - No volumes, and the state dirs blanked (SPACE_DOCS_DIR: see below): Vercel has none either, and two
   #    replicas writing the API's state files beside it was never tested.
   #  - RELAY_HOST=0: the relay refuses here, as it does on Vercel
   #    ($lib/server/relay/host.ts).
@@ -158,7 +158,12 @@ services:
       - SSR_API_BASE=http://sveltekit-api:3000
       - RELAY_HOST=0
       - BODY_SIZE_LIMIT=${BODY_SIZE_LIMIT:-110M}
-      - SPACE_DOCS_DIR=
+      # Set here, with no volume behind it: it only tells the library page and
+      # createSpaceDoc that private storage exists. The bytes themselves go to
+      # the API container — nginx routes /api/v1/space-docs/ on www there, and
+      # the blob endpoint refuses on these replicas ($lib/server/storage).
+      # Blank, every upload from www fell back to the public (by URL) path.
+      - SPACE_DOCS_DIR=${SPACE_DOCS_DIR:-/data/space-docs}
       - TRANSLATE_STATE_DIR=
       - GROWTH_STATE_DIR=
       - NODE_OPTIONS=--max-old-space-size=640
