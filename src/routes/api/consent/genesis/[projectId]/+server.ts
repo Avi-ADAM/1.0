@@ -20,15 +20,18 @@ import type { RequestHandler } from '@sveltejs/kit';
 import { rikmaSplitBalances } from '$lib/consent/rikmaBalances';
 import { fetchRikmaSplitRows } from '$lib/server/consent/rikmaBalancesExport';
 import { adminToken, strapiGet } from '$lib/server/consent/strapiRest';
+import { relayDenial } from '$lib/server/relay/access';
+import { spaceIdForProject } from '$lib/space/protocol';
 
 type UserRow = { id: string | number };
 
-export const GET: RequestHandler = async ({ params, cookies }) => {
-  // JWT gates abuse; the export is only meaningful to members anyway and the
-  // genesis itself is decided by their signatures, not by this read.
-  if (!cookies.get('jwt')) throw error(401, 'Unauthorized');
+export const GET: RequestHandler = async ({ params, locals, fetch }) => {
   const projectId = params.projectId;
   if (!projectId || !/^\d+$/.test(projectId)) throw error(400, 'bad projectId');
+  // Read with the admin token, so the gate is here: members of this rikma only,
+  // by the verified uid (a `jwt` cookie alone is whatever the caller typed).
+  const denied = await relayDenial(spaceIdForProject(projectId), locals.uid, fetch);
+  if (denied) throw error(denied.status, denied.message);
   if (!adminToken()) throw error(503, 'mirror credentials not configured');
 
   const body = await strapiGet(

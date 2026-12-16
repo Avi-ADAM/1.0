@@ -49,8 +49,13 @@ function afterRecoveryEvent(ev: ConsentEvent) {
   }
 }
 
-export const GET: RequestHandler = async ({ url, cookies, locals }) => {
-  if (!cookies.get('jwt')) throw error(401, 'Unauthorized');
+// The verified uid, never the bare `jwt` cookie: anyone can type one. A mirrored
+// event names its subject but not its rikma, so membership cannot be checked
+// here — a caller reads back only what they signed. A rikma's whole chain is
+// read through /api/relay, which does check membership.
+export const GET: RequestHandler = async ({ url, locals }) => {
+  const uid = locals.uid ? String(locals.uid) : null;
+  if (!uid) throw error(401, 'Unauthorized');
 
   const subjectType = url.searchParams.get('subjectType');
   const subjectId = url.searchParams.get('subjectId');
@@ -59,10 +64,12 @@ export const GET: RequestHandler = async ({ url, cookies, locals }) => {
   // A user's own subject holds their guardian set — who would vouch for them
   // is exactly what someone planning to con those people wants to know.
   // Guardians reach what they need through /api/consent/recovery.
-  if (subjectType === 'user' && String(locals.uid ?? '') !== subjectId) {
+  if (subjectType === 'user' && uid !== subjectId) {
     throw error(403, 'a user subject is readable by that user only');
   }
 
   const events = await consentStore.eventsForSubject(subjectType, subjectId);
-  return json({ ok: true, events });
+  // Their own user subject stays whole: it holds what guardians signed for them.
+  const readable = subjectType === 'user' ? events : events.filter((e) => e.actor === uid);
+  return json({ ok: true, events: readable });
 };
