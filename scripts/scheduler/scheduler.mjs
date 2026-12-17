@@ -412,20 +412,33 @@ function log(level, job, message) {
  * A monthly job that fails quietly is indistinguishable from one that never ran
  * — the failure mode this whole scheduler exists to end. Optional: it only
  * fires when a bot token and chat are configured.
+ *
+ * Retried, because an alert is sent once per failure streak and the connection
+ * to Telegram does time out now and then. A refusal (dead token, wrong chat) is
+ * not retried but is logged: a 401 went unnoticed here for a long time.
  */
 async function alert(text) {
   const token = cfg('TELEGRAM_BOT_TOKEN', cfg('VITE_TELEGRAM_BOT_TOKEN', ''));
   const chatId = cfg('TELEGRAM_CHAT_ID', cfg('VITE_TELEGRAM_CHAT_ID', ''));
   if (!token || !chatId) return;
-  try {
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text })
-    });
-  } catch (e) {
-    log('error', 'scheduler', `alert could not be sent: ${e.message}`);
+  let reason = '';
+  for (const waitMs of [0, 2_000, 10_000]) {
+    if (waitMs) await new Promise((resolve) => setTimeout(resolve, waitMs));
+    try {
+      const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text }),
+        signal: AbortSignal.timeout(10_000)
+      });
+      if (res.ok) return;
+      reason = `Telegram answered HTTP ${res.status}`;
+      if (res.status < 500 && res.status !== 429) break;
+    } catch (e) {
+      reason = e.cause?.code ?? e.message;
+    }
   }
+  log('error', 'scheduler', `alert could not be sent: ${reason}`);
 }
 
 // ── running one job ─────────────────────────────────────────────────────────
