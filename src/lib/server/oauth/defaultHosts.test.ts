@@ -53,6 +53,53 @@ describe('default redirect allowlist', () => {
     expect(isAllowedRedirectUri('https://oauth-redirect.googleusercontent.com.evil.com/r/x')).toBe(false);
   });
 
+  it('accepts every redirect_uri VS Code registers in one request', () => {
+    for (const uri of [
+      'https://insiders.vscode.dev/redirect',
+      'https://vscode.dev/redirect',
+      'http://127.0.0.1/',
+      'http://127.0.0.1:33418/'
+    ]) {
+      expect(isAllowedRedirectUri(uri)).toBe(true);
+    }
+  });
+
+  it("accepts Cursor's, Le Chat's and Microsoft 365 Copilot's fixed callbacks", () => {
+    for (const uri of [
+      'https://www.cursor.com/agents/mcp/oauth/callback',
+      'http://localhost:8787/callback',
+      'cursor://anysphere.cursor-mcp/oauth/callback',
+      'https://callback.mistral.ai/v1/integrations_auth/oauth2_callback',
+      'https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect'
+    ]) {
+      expect(isAllowedRedirectUri(uri)).toBe(true);
+    }
+  });
+
+  it('accepts a fixed callback as one exact URI, not as its host or scheme', () => {
+    for (const uri of [
+      'https://www.cursor.com/elsewhere',
+      'https://www.cursor.com/agents/mcp/oauth/callback/../../x',
+      'http://www.cursor.com/agents/mcp/oauth/callback',
+      'cursor://evil.extension/oauth/callback',
+      'cursor://anysphere.cursor-mcp/oauth/callback#x',
+      'vscode://anysphere.cursor-mcp/oauth/callback',
+      'https://callback.mistral.ai/other',
+      'https://vscode.dev/redirect?url=https://evil.com',
+      'https://teams.microsoft.com/l/app/x',
+      'javascript://www.cursor.com/agents/mcp/oauth/callback'
+    ]) {
+      expect(isAllowedRedirectUri(uri)).toBe(false);
+    }
+  });
+
+  it("accepts any Copilot Studio connector's callback, on its one host only", () => {
+    expect(isAllowedRedirectUri('https://global.consent.azure-apim.net/redirect/new-5f1lev1')).toBe(true);
+    expect(isAllowedRedirectUri('http://global.consent.azure-apim.net/redirect/x')).toBe(false);
+    expect(isAllowedRedirectUri('https://evil.azure-apim.net/redirect/x')).toBe(false);
+    expect(isAllowedRedirectUri('https://evil.consent.azure-apim.net/redirect/x')).toBe(false);
+  });
+
   it('still refuses lookalikes and deeper subdomains', () => {
     expect(isAllowedRedirectUri('https://chatgpt.com.evil.com/cb')).toBe(false);
     expect(isAllowedRedirectUri('https://a.b.chatgpt.com/cb')).toBe(false);

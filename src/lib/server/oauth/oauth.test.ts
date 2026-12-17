@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 vi.mock('$env/dynamic/private', () => ({
   env: {
     OAUTH_SECRET: 'test-secret-that-is-definitely-long-enough-0123456789',
-    MCP_OAUTH_REDIRECT_HOSTS: 'claude.ai,*.claude.ai'
+    MCP_OAUTH_REDIRECT_HOSTS: 'claude.ai,*.claude.ai,myapp://host/Callback'
   }
 }));
 
@@ -33,6 +33,18 @@ describe('redirect allowlist', () => {
     expect(isAllowedRedirectUri('https://notclaude.ai/cb')).toBe(false);
     expect(isAllowedRedirectUri('http://claude.ai/cb')).toBe(false);
     expect(isAllowedRedirectUri('https://claude.ai/cb#frag')).toBe(false);
+  });
+
+  it('takes exact URIs from the env var too, case kept, and drops the built-in list', () => {
+    expect(isAllowedRedirectUri('myapp://host/Callback')).toBe(true);
+    expect(isAllowedRedirectUri('myapp://host/callback')).toBe(false);
+    expect(isAllowedRedirectUri('https://vscode.dev/redirect')).toBe(false);
+  });
+
+  it('builds the code redirect for a custom scheme', () => {
+    expect(redirectWith('cursor://anysphere.cursor-mcp/oauth/callback', { code: 'c1' }, 's1')).toBe(
+      'cursor://anysphere.cursor-mcp/oauth/callback?code=c1&state=s1'
+    );
   });
 
   it('still allows the CLI loopback callback', () => {

@@ -1,0 +1,22 @@
+name: 1lev1
+type: remote
+dynamic:
+  tools: true
+meta:
+  category: productivity
+  tags:
+    - productivity
+    - time-tracking
+    - collaboration
+    - remote
+about:
+  title: 1lev1
+  description: Run consent-based partnerships - see what waits for you, track mission time, take tasks and prepare drafts for people to approve
+  icon: https://raw.githubusercontent.com/Avi-ADAM/1.0/main/docs/inprogress/muse/icon-512.png
+remote:
+  transport_type: streamable-http
+  url: https://api.1lev1.com/api/mcp
+oauth:
+  - provider: 1lev1
+    secret: 1lev1.personal_access_token
+    env: 1LEV1_PERSONAL_ACCESS_TOKEN
