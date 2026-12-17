@@ -1,0 +1,17 @@
+{
+  "name": "1lev1",
+  "owner": { "name": "1lev1", "email": "info@1lev1.com" },
+  "metadata": { "description": "Agent plugins for 1lev1, the consent-based partnership platform." },
+  "plugins": [
+    {
+      "name": "1lev1",
+      "source": "plugins/1lev1",
+      "description": "Run your 1lev1 partnerships from your agent: see what waits for you, track mission time, take tasks. Votes, signatures and money stay with you.",
+      "homepage": "https://www.1lev1.com/mcp",
+      "repository": "https://github.com/Avi-ADAM/1lev1-agent",
+      "license": "MIT",
+      "category": "productivity",
+      "logo": "plugins/1lev1/assets/logo.png"
+    }
+  ]
+}
