@@ -5,6 +5,7 @@
 // a single origin here would break the moment the app answers on both
 // api.1lev1.com and www.1lev1.com — which it does.
 
+import { MCP_SCOPES } from './scope.js';
 import { env } from '$env/dynamic/private';
 
 export function issuerFor(url: URL): string {
@@ -40,7 +41,7 @@ export function authorizationServerMetadata(url: URL) {
     // are advertised because ChatGPT and Gemini Enterprise insist on a
     // client_secret. See oauth/clients.ts → clientSecretFor().
     token_endpoint_auth_methods_supported: ['none', 'client_secret_post', 'client_secret_basic'],
-    scopes_supported: ['mcp'],
+    scopes_supported: [...MCP_SCOPES],
     // The public guide + tool reference; /mcp-connect is only the consent screen.
     service_documentation: 'https://1lev1.com/mcp'
   };
@@ -57,6 +58,6 @@ export function protectedResourceMetadata(url: URL, resourcePath = '/api/mcp') {
     resource: `${issuer}${resourcePath}`,
     authorization_servers: [authorizationServerFor(url)],
     bearer_methods_supported: ['header'],
-    scopes_supported: ['mcp']
+    scopes_supported: [...MCP_SCOPES]
   };
 }

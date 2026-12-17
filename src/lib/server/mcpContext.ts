@@ -35,6 +35,11 @@ export interface McpContext {
    * rikma tools whose manifest `keyScope` is one of these.
    */
   keyGrants?: string[];
+  /**
+   * The key's op scopes (`scopes.ops`), e.g. `mcp:read`, `mcp:write`. With
+   * `mcp:read` the guard refuses every tool that is not read-only.
+   */
+  keyOps?: string[];
   /** Strapi api-key record id of an external MCP caller (rate limits, audit). */
   keyId?: string;
   /**

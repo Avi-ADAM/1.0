@@ -19,7 +19,7 @@
  * the Claude Directory requires them on every tool.
  */
 
-import type { McpToolPolicy } from './guard.js';
+import { isReadOnlyPolicy, MCP_READ_SCOPE, type McpToolPolicy } from './guard.js';
 import { TIMER_APP_URI } from './apps/index';
 import { timerActionTool } from '../../../mastra/tools/timerActionTool';
 import {
@@ -175,6 +175,11 @@ export interface McpManifestEntry extends McpToolPolicy {
   /** Can remove or overwrite something the caller already had, not only add. */
   destructive?: true;
   /**
+   * Reaches outside 1lev1: fetches an address on the open web that the caller
+   * passes in (uploadMediaFromUrl). Sets the openWorldHint annotation.
+   */
+  openWorld?: true;
+  /**
    * What an outside agent reads instead of the tool's own description. For the
    * tools the in-app bot shares, whose wording assumes the bot sits inside the
    * page ("the current page the user is on").
@@ -221,21 +226,24 @@ export interface McpToolAnnotations {
  * Annotations follow the tier, so a tool cannot claim to be read-only while its
  * tier says it writes. `prepare` is read-only only when marked `pure`: most
  * prepare tools save a draft or a board even though they bind nobody.
- * The platform is a closed domain — no tool reaches the open web — so
- * openWorldHint is false throughout.
+ * The platform is a closed domain, so openWorldHint is false except for a tool
+ * marked `openWorld` - one that fetches an outside address the caller names.
  */
-export function mcpAnnotations(entry: Pick<McpManifestEntry, 'tier' | 'title' | 'pure' | 'destructive'>): McpToolAnnotations {
-  const readOnly = entry.tier === 'read' || (entry.tier === 'prepare' && entry.pure === true);
+export function mcpAnnotations(
+  entry: Pick<McpManifestEntry, 'tier' | 'title' | 'pure' | 'destructive' | 'openWorld'>
+): McpToolAnnotations {
+  const readOnly = isReadOnlyPolicy(entry);
   return {
     title: entry.title,
     readOnlyHint: readOnly,
     destructiveHint: !readOnly && entry.destructive === true,
     idempotentHint: readOnly,
-    openWorldHint: false
+    openWorldHint: entry.openWorld === true
   };
 }
 
 export const MCP_WRITE_SCOPE = 'mcp:write';
+export { MCP_READ_SCOPE };
 
 /*
  * `personal: true` — the caller's own records with no rikma in them at all
@@ -439,10 +447,11 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // Reads: moachShop* qids (members-only payloads; buyer contact stays inside them, §5.6).
   // Writes: setShopStock + archivePersonalMatanot / setMatanotDiscovery + order lifecycle
   // actions — all projectMember-gated in their actions, idempotent where relevant.
-  // Tiers mirror that reality: anyone in the rikma may count the shelf or mark
-  // a parcel shipped, so selfWrite (no extra mcp:write scope) keeps the merchant
-  // flow one token away; creation still lives here rather than behind sharedWrite
-  // because the seller and the agent are the same person with the same consent.
+  // Tiers mirror that reality: anyone in the rikma may publish a product, count
+  // the shelf or mark a parcel shipped on the site, at once and with no vote, so
+  // these are rikmaWrite - shared records of the rikma, no extra scope, but not
+  // "only your own records". Marking an order shipped mails the buyer; cancelling
+  // is the holder's own and resets their self-reported sale.
   // keyScope: the only tools a rikma INTEGRATION key (the rikma's API page, flat
   // capabilities like `orders:read`) may call over MCP, always on its own rikma
   // (mcp/keyAccess.ts). Everything else - and every user-wide tool - refuses it.
@@ -459,47 +468,48 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // No status tool — "won" follows money and "not now" is the member's own click.
   listRikmaLeadsTool: { tool: listRikmaLeadsTool, title: 'List rikma leads', tier: 'read', project: 'member', keyScope: 'leads:read' },
   getLeadTool: { tool: getLeadTool, title: 'Get a lead', tier: 'read', project: 'member', keyScope: 'leads:read' },
-  logLeadActivityTool: { tool: logLeadActivityTool, title: 'Log a lead conversation', tier: 'selfWrite', project: 'member' },
+  logLeadActivityTool: { tool: logLeadActivityTool, title: 'Log a lead conversation', tier: 'rikmaWrite', project: 'member' },
   // Shipping (PLAN_SHOP_SHIPPING): the rikma's own config and a priced quote — reads, members only.
   getShippingConfigTool: { tool: getShippingConfigTool, title: 'Get shipping setup', tier: 'read', project: 'member' },
   quoteShippingTool: { tool: quoteShippingTool, title: 'Quote shipping', tier: 'read', project: 'member' },
-  createRikmaProductTool: { tool: createRikmaProductTool, title: 'Create a rikma product', tier: 'selfWrite', project: 'member' },
-  updateRikmaProductTool: { tool: updateRikmaProductTool, title: 'Update rikma product', tier: 'selfWrite', project: 'member' },
+  createRikmaProductTool: { tool: createRikmaProductTool, title: 'Create a rikma product', tier: 'rikmaWrite', project: 'member' },
+  updateRikmaProductTool: { tool: updateRikmaProductTool, title: 'Update rikma product', tier: 'rikmaWrite', project: 'member' },
   archiveRikmaProductTool: { tool: archiveRikmaProductTool, title: 'Archive a rikma product', tier: 'selfWrite', destructive: true, project: 'member' },
-  setShopStockTool: { tool: setShopStockTool, title: 'Set shop stock', tier: 'selfWrite', project: 'member' },
-  updateRikmaOrderStatusTool: { tool: updateRikmaOrderStatusTool, title: 'Update order status', tier: 'selfWrite', project: 'member' },
+  setShopStockTool: { tool: setShopStockTool, title: 'Set shop stock', tier: 'rikmaWrite', project: 'member' },
+  updateRikmaOrderStatusTool: { tool: updateRikmaOrderStatusTool, title: 'Update order status', tier: 'rikmaWrite', destructive: true, project: 'member' },
 
   // --- shop: the catalogue from a chat (shopCatalogTools.ts → $lib/server/shop/storefrontAgent).
   // Every write is saveProductVariants / saveProductOptions / createPersonalMatanot, so a
   // rikma product's terms become an editObject proposal the partners answer — the
-  // tools never vote. Same tier as the other shop writes (selfWrite: the seller and
-  // the agent are the same person; consent is in the action, not the key).
-  proposeProductEditTool: { tool: proposeProductEditTool, title: 'Propose a product edit', tier: 'selfWrite', project: 'member' },
-  proposeProductEditsBatchTool: { tool: proposeProductEditsBatchTool, title: 'Propose product edits (batch)', tier: 'selfWrite', project: 'member' },
-  setProductImagesTool: { tool: setProductImagesTool, title: 'Set product pictures', tier: 'selfWrite', project: 'member' },
-  upsertProductOptionsTool: { tool: upsertProductOptionsTool, title: 'Create or extend product options', tier: 'selfWrite', project: 'member' },
-  upsertProductVariantsTool: { tool: upsertProductVariantsTool, title: 'Create or update product variants', tier: 'selfWrite', project: 'member' },
+  // tools never vote. The two propose* tools open that proposal (consentWrite);
+  // the rest apply at once like the other shop writes (rikmaWrite): pictures,
+  // categories, stock and active flags; a new variant or price is proposed.
+  proposeProductEditTool: { tool: proposeProductEditTool, title: 'Propose a product edit', tier: 'consentWrite', project: 'member' },
+  proposeProductEditsBatchTool: { tool: proposeProductEditsBatchTool, title: 'Propose product edits (batch)', tier: 'consentWrite', project: 'member' },
+  setProductImagesTool: { tool: setProductImagesTool, title: 'Set product pictures', tier: 'rikmaWrite', project: 'member' },
+  upsertProductOptionsTool: { tool: upsertProductOptionsTool, title: 'Create or extend product options', tier: 'rikmaWrite', project: 'member' },
+  upsertProductVariantsTool: { tool: upsertProductVariantsTool, title: 'Create or update product variants', tier: 'rikmaWrite', project: 'member' },
   listRikmaCategoriesTool: { tool: listRikmaCategoriesTool, title: 'List product categories', tier: 'read', project: 'member' },
-  setProductCategoriesTool: { tool: setProductCategoriesTool, title: 'Set product categories', tier: 'selfWrite', project: 'member' },
-  createRikmaProductsBatchTool: { tool: createRikmaProductsBatchTool, title: 'Create products (batch)', tier: 'selfWrite', project: 'member' },
+  setProductCategoriesTool: { tool: setProductCategoriesTool, title: 'Set product categories', tier: 'rikmaWrite', project: 'member' },
+  createRikmaProductsBatchTool: { tool: createRikmaProductsBatchTool, title: 'Create products (batch)', tier: 'rikmaWrite', project: 'member' },
   // Media ($lib/server/media): a signed, 60-minute upload link the user opens on
   // their phone, and server-side upload from a public URL (SSRF-guarded) or base64.
   // getUploadSession has no projectId: the signed token names the rikma, and the
   // tool checks the caller made it and the key reaches that rikma.
   createUploadSessionTool: { tool: createUploadSessionTool, title: 'Create a picture upload link', tier: 'selfWrite', project: 'member' },
   getUploadSessionTool: { tool: getUploadSessionTool, title: 'Read an upload link', tier: 'read' },
-  uploadMediaFromUrlTool: { tool: uploadMediaFromUrlTool, title: 'Upload a picture from a URL', tier: 'selfWrite', project: 'member' },
+  uploadMediaFromUrlTool: { tool: uploadMediaFromUrlTool, title: 'Upload a picture from a URL', tier: 'selfWrite', openWorld: true, project: 'member' },
 
   // --- Finding customers (PLAN_GROWTH_AGENT §13): any rikma's members, from their own
   // agent. It searches, researches and writes; these only store what it hands in. No
   // platform model runs, and nothing in it contacts a business.
   listRikmaProspectsTool: { tool: listRikmaProspectsTool, title: 'Find customers: the list', tier: 'read', project: 'member', enabled: growthMcpEnabled },
   getRikmaProspectTool: { tool: getRikmaProspectTool, title: 'Find customers: read a business', tier: 'read', project: 'member', enabled: growthMcpEnabled },
-  addRikmaProspectsTool: { tool: addRikmaProspectsTool, title: 'Find customers: add businesses', tier: 'selfWrite', project: 'member', enabled: growthMcpEnabled },
-  updateRikmaProspectTool: { tool: updateRikmaProspectTool, title: 'Find customers: correct details', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
-  submitProspectResearchTool: { tool: submitProspectResearchTool, title: 'Find customers: hand in research', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
-  submitProspectMessageTool: { tool: submitProspectMessageTool, title: 'Find customers: draft or approve a message', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
-  logProspectActivityTool: { tool: logProspectActivityTool, title: 'Find customers: log contact or response', tier: 'selfWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  addRikmaProspectsTool: { tool: addRikmaProspectsTool, title: 'Find customers: add businesses', tier: 'rikmaWrite', project: 'member', enabled: growthMcpEnabled },
+  updateRikmaProspectTool: { tool: updateRikmaProspectTool, title: 'Find customers: correct details', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  submitProspectResearchTool: { tool: submitProspectResearchTool, title: 'Find customers: hand in research', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  submitProspectMessageTool: { tool: submitProspectMessageTool, title: 'Find customers: draft or approve a message', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+  logProspectActivityTool: { tool: logProspectActivityTool, title: 'Find customers: log contact or response', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
 
   // --- Growth Agent (PLAN_GROWTH_AGENT §8.5): the platform team's business-acquisition
   // pipeline. No projectId input — the rikma is GROWTH_PROJECT_ID — so each tool checks
@@ -507,15 +517,15 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // growth* action with its own operator rule. Nothing in it contacts a business.
   growthOverviewTool: { tool: growthOverviewTool, title: 'Growth: pipeline overview', tier: 'read', audience: 'growthOperators', enabled: growthMcpEnabled },
   growthGetBusinessTool: { tool: growthGetBusinessTool, title: 'Growth: read a business', tier: 'read', audience: 'growthOperators', enabled: growthMcpEnabled },
-  growthSaveBusinessTool: { tool: growthSaveBusinessTool, title: 'Growth: add or edit a business', tier: 'selfWrite', audience: 'growthOperators', enabled: growthMcpEnabled },
-  growthImportCsvTool: { tool: growthImportCsvTool, title: 'Growth: import businesses (CSV)', tier: 'selfWrite', audience: 'growthOperators', enabled: growthMcpEnabled },
+  growthSaveBusinessTool: { tool: growthSaveBusinessTool, title: 'Growth: add or edit a business', tier: 'rikmaWrite', audience: 'growthOperators', enabled: growthMcpEnabled },
+  growthImportCsvTool: { tool: growthImportCsvTool, title: 'Growth: import businesses (CSV)', tier: 'rikmaWrite', audience: 'growthOperators', enabled: growthMcpEnabled },
   growthResearchTool: { tool: growthResearchTool, title: 'Growth: research a business', tier: 'prepare', ai: true, audience: 'growthOperators', enabled: growthMcpEnabled },
   growthProfileTool: { tool: growthProfileTool, title: 'Growth: draft or approve a profile', tier: 'prepare', audience: 'growthOperators', enabled: growthMcpEnabled },
   growthOutreachTool: { tool: growthOutreachTool, title: 'Growth: draft or approve an invitation', tier: 'prepare', ai: true, audience: 'growthOperators', enabled: growthMcpEnabled },
   growthPrepareOnboardingTool: { tool: growthPrepareOnboardingTool, title: "Growth: prepare the owner's join link", tier: 'prepare', audience: 'growthOperators', enabled: growthMcpEnabled },
-  growthLogTool: { tool: growthLogTool, title: 'Growth: log contact, response or follow-up', tier: 'selfWrite', destructive: true, audience: 'growthOperators', enabled: growthMcpEnabled },
-  growthSetStageTool: { tool: growthSetStageTool, title: 'Growth: set a stage', tier: 'selfWrite', destructive: true, audience: 'growthOperators', enabled: growthMcpEnabled },
-  growthCheckActiveTool: { tool: growthCheckActiveTool, title: 'Growth: check active providers', tier: 'selfWrite', audience: 'growthOperators', enabled: growthMcpEnabled }
+  growthLogTool: { tool: growthLogTool, title: 'Growth: log contact, response or follow-up', tier: 'rikmaWrite', destructive: true, audience: 'growthOperators', enabled: growthMcpEnabled },
+  growthSetStageTool: { tool: growthSetStageTool, title: 'Growth: set a stage', tier: 'rikmaWrite', destructive: true, audience: 'growthOperators', enabled: growthMcpEnabled },
+  growthCheckActiveTool: { tool: growthCheckActiveTool, title: 'Growth: check active providers', tier: 'rikmaWrite', audience: 'growthOperators', enabled: growthMcpEnabled }
 };
 
 /** Whether an entry is switched on at all (feature flags). */
@@ -523,8 +533,10 @@ export function entryEnabled(entry: McpManifestEntry): boolean {
   return entry.enabled ? entry.enabled() : true;
 }
 
-/** Whether a key with these ops may see a tool of this tier. */
-export function tierAllowed(tier: McpToolPolicy['tier'], ops: string[]): boolean {
+/** Whether a key with these ops may see a tool of this tier (`pure` for a prepare tool that saves nothing). */
+export function tierAllowed(tier: McpToolPolicy['tier'], ops: string[], pure?: boolean): boolean {
+  // mcp:read: read-only tools only, whatever else the key lists.
+  if (ops.includes(MCP_READ_SCOPE)) return isReadOnlyPolicy({ tier, pure });
   if (tier === 'sharedWrite') return ops.includes(MCP_WRITE_SCOPE);
   // D1: communicate is on by default; a key that lists ops opts in explicitly.
   if (tier === 'communicate') return ops.length === 0 || ops.includes('mcp:post');

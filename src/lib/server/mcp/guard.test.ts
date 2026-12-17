@@ -228,6 +228,29 @@ describe('wrapMcpTool — scoped keys', () => {
   });
 });
 
+describe('wrapMcpTool — read-only keys (mcp:read)', () => {
+  it('runs a read and a pure prepare', async () => {
+    asCaller({ keyOps: ['mcp:read'] });
+    expect((await run(wrapMcpTool(inner, { tier: 'read' }), {})).success).toBe(true);
+    expect((await run(wrapMcpTool(inner, { tier: 'prepare', pure: true }), {})).success).toBe(true);
+  });
+
+  it('refuses every tool that changes something, even one a client calls unlisted', async () => {
+    asCaller({ keyOps: ['mcp:read'] });
+    for (const tier of ['prepare', 'selfWrite', 'rikmaWrite', 'consentWrite', 'communicate', 'sharedWrite'] as const) {
+      const res = await run(wrapMcpTool(inner, { tier }), {});
+      expect(res.denied, tier).toBe(true);
+      expect(res.message).toMatch(/read-only/);
+    }
+    expect(innerExecute).not.toHaveBeenCalled();
+  });
+
+  it('a key without mcp:read is not affected', async () => {
+    asCaller({ keyOps: ['mcp:write'] });
+    expect((await run(wrapMcpTool(inner, { tier: 'rikmaWrite' }), {})).success).toBe(true);
+  });
+});
+
 describe('wrapMcpTool — rate limit', () => {
   it('stops an AI tool after its hourly budget, per key', async () => {
     const tool = wrapMcpTool(inner, { tier: 'prepare', ai: true });

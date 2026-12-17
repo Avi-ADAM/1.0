@@ -10,6 +10,7 @@ import type { RequestHandler } from './$types';
 import { resolveClient } from '$lib/server/oauth/clients.js';
 import { isSupportedMethod } from '$lib/server/oauth/pkce.js';
 import { signAuthRequest, redirectWith } from '$lib/server/oauth/authreq.js';
+import { grantedScope } from '$lib/server/oauth/scope.js';
 
 /**
  * Errors before we trust the redirect_uri must be shown, never redirected —
@@ -58,7 +59,8 @@ export const GET: RequestHandler = async ({ url, locals }) => {
     clientName: client.client_name,
     redirectUri,
     state,
-    codeChallenge
+    codeChallenge,
+    scope: grantedScope(q.get('scope'))
   });
 
   const consent = `/mcp-connect?oauth=${encodeURIComponent(authRequest)}`;

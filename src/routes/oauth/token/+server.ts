@@ -82,7 +82,7 @@ async function refresh(request: Request, params: Record<string, string>): Promis
     {
       access_token: payload.key,
       token_type: 'Bearer',
-      scope: 'mcp',
+      scope: payload.scope ?? 'mcp',
       refresh_token: params.refresh_token
     },
     { headers: NO_STORE }
@@ -156,12 +156,16 @@ export const POST: RequestHandler = async ({ request }) => {
     {
       access_token: payload.key,
       token_type: 'Bearer',
-      scope: 'mcp',
+      scope: payload.scope ?? 'mcp',
       // No expires_in: an api-key lives until the user revokes it in Settings →
       // API keys. A refresh_token goes only to clients registered for one.
       // See docs/done/PLAN_MCP_OAUTH.md.
       ...(client.grant_types.includes('refresh_token') && {
-        refresh_token: mintRefreshToken({ key: payload.key, clientId: payload.clientId })
+        refresh_token: mintRefreshToken({
+          key: payload.key,
+          clientId: payload.clientId,
+          scope: payload.scope
+        })
       })
     },
     { headers: NO_STORE }

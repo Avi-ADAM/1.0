@@ -131,6 +131,22 @@ describe('meta-muse at /oauth/token', () => {
     expect((await token({ ...grant, ...creds, refresh_token: 'a.b.c' })).body.error).toBe('invalid_grant');
   });
 
+  it('keeps a read-only grant read-only through a refresh', async () => {
+    const creds = { client_id: 'meta-muse', client_secret: SECRET };
+    const code = mintCode({
+      key: KEY,
+      userId: '1',
+      clientId: 'meta-muse',
+      redirectUri: CB,
+      codeChallenge: challengeFor(VERIFIER),
+      scope: 'mcp:read'
+    });
+    const first = await token({ ...exchange(), ...creds, code });
+    expect(first.body.scope).toBe('mcp:read');
+    const again = await token({ grant_type: 'refresh_token', refresh_token: first.body.refresh_token, ...creds });
+    expect(again.body.scope).toBe('mcp:read');
+  });
+
   it('leaves self-registered clients as they were', async () => {
     const id = mintClientId({ redirect_uris: [CB], client_name: 'Claude', iat: 1 });
     const r = await token(exchange(id));

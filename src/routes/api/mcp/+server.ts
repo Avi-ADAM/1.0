@@ -257,6 +257,8 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             // key's flat `['orders:read']` used to be read as a rikma id here,
             // leaving every tool without a projectId unscoped (mcp/keyAccess.ts).
             keyProjects: access.projects,
+            // mcp:read is enforced by the guard on every call, not only by the listing.
+            ...(access.ops.length ? { keyOps: access.ops } : {}),
             ...(access.integrationGrants ? { keyGrants: access.integrationGrants } : {}),
             keyId,
             // Every tool and action message reads ctx.lang; without it they all
@@ -305,7 +307,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             if (!integrationAllows(entry, access)) { withheld.push(name); continue; }
             // A key limited to some rikmas gets none of the user's personal tools.
             if (!personalAllows(entry, access)) { withheld.push(name); continue; }
-            if (tierAllowed(entry.tier, ops)) toolsToExpose[name] = WRAPPED_TOOLS[name];
+            if (tierAllowed(entry.tier, ops, entry.pure)) toolsToExpose[name] = WRAPPED_TOOLS[name];
             else withheld.push(name);
         }
 

@@ -135,6 +135,13 @@ export function opportunitiesAgentKey(): { name: string; scopes: string[] } {
   return { name: 'Agent · opportunities', scopes: ['opportunities:read', 'opportunities:write'] };
 }
 
+/**
+ * A personal key that reaches read-only MCP tools and nothing else - what an
+ * OAuth client gets when it asked for the `mcp:read` scope. The ops list also
+ * closes every REST op to it (authz: an op-scoped key gets only its ops).
+ */
+export const MCP_READ_ONLY_SCOPES: ApiKeyScopes = { ops: ['mcp:read'] };
+
 export function normalizeApiKeyScopes(raw: unknown): ApiKeyScopes | null {
   if (raw == null) return null;
   if (Array.isArray(raw)) {

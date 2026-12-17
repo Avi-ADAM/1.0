@@ -8,11 +8,14 @@
 
 import crypto from 'crypto';
 import { refreshTokenKey, b64url, fromB64url } from './secret.js';
+import type { McpScope } from './scope.js';
 
 export interface RefreshPayload {
   /** The raw api-key this token stands for. */
   key: string;
   clientId: string;
+  /** The scope the key was minted for (scope.ts); absent ⇒ `mcp`. */
+  scope?: McpScope;
 }
 
 export function mintRefreshToken(payload: RefreshPayload): string {

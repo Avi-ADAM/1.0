@@ -8,12 +8,13 @@ import {
   MCP_DOCS_URL,
   tierAllowed,
   MCP_WRITE_SCOPE,
+  MCP_READ_SCOPE,
   mcpAnnotations,
   mcpDescription
 } from './toolManifest';
 import { mcpKeyAccess, integrationAllows, personalAllows, PERSONAL_CAPABILITIES } from './keyAccess';
 
-const TIERS = ['read', 'prepare', 'selfWrite', 'consentWrite', 'communicate', 'sharedWrite'];
+const TIERS = ['read', 'prepare', 'selfWrite', 'rikmaWrite', 'consentWrite', 'communicate', 'sharedWrite'];
 
 /** Top-level input field names of a tool's zod object schema. */
 function inputFields(tool: any): string[] {
@@ -108,7 +109,7 @@ describe('MCP tool manifest', () => {
       const a = mcpAnnotations(entry);
       const expected = entry.tier === 'read' || (entry.tier === 'prepare' && entry.pure === true);
       expect(a.readOnlyHint, `${name}: readOnlyHint`).toBe(expected);
-      expect(a.openWorldHint).toBe(false);
+      expect(a.openWorldHint, `${name}: openWorldHint`).toBe(entry.openWorld === true);
       if (a.readOnlyHint) expect(a.destructiveHint, `${name}: read-only yet destructive`).toBe(false);
       if (entry.pure) expect(entry.tier, `${name}: pure outside prepare`).toBe('prepare');
     }
@@ -125,6 +126,30 @@ describe('MCP tool manifest', () => {
     }
     // The in-app bot's wording ("navigate") must not reach an outside agent.
     expect(mcpDescription('navigateToPageTool', MCP_TOOL_MANIFEST.navigateToPageTool)).toContain('does not open anything');
+  });
+
+  it('only the tool that fetches an address the caller names reaches the open web', () => {
+    const open = entries.filter(([, e]) => mcpAnnotations(e).openWorldHint).map(([n]) => n);
+    expect(open).toEqual(['uploadMediaFromUrlTool']);
+  });
+
+  it('a shop or prospect write is not filed as "only your own records"', () => {
+    // These apply at once to records other members (and buyers) see.
+    for (const name of [
+      'createRikmaProductTool',
+      'setShopStockTool',
+      'updateRikmaOrderStatusTool',
+      'setProductImagesTool',
+      'upsertProductVariantsTool',
+      'addRikmaProspectsTool',
+      'submitProspectMessageTool',
+      'logLeadActivityTool'
+    ]) {
+      expect(MCP_TOOL_MANIFEST[name].tier, name).toBe('rikmaWrite');
+    }
+    // An edit to a rikma product's terms is a proposal the partners answer.
+    expect(MCP_TOOL_MANIFEST.proposeProductEditTool.tier).toBe('consentWrite');
+    expect(MCP_TOOL_MANIFEST.proposeProductEditsBatchTool.tier).toBe('consentWrite');
   });
 
   it('the tools that call a model are in the ai bucket', () => {
@@ -280,8 +305,25 @@ describe('tierAllowed', () => {
   });
 
   it('everything else is always on', () => {
-    for (const tier of ['read', 'prepare', 'selfWrite', 'consentWrite'] as const) {
+    for (const tier of ['read', 'prepare', 'selfWrite', 'rikmaWrite', 'consentWrite'] as const) {
       expect(tierAllowed(tier, [])).toBe(true);
+    }
+  });
+
+  it('mcp:read lists read-only tools and nothing else, whatever else the key lists', () => {
+    expect(tierAllowed('read', [MCP_READ_SCOPE])).toBe(true);
+    expect(tierAllowed('prepare', [MCP_READ_SCOPE], true)).toBe(true);
+    expect(tierAllowed('prepare', [MCP_READ_SCOPE])).toBe(false);
+    for (const tier of ['selfWrite', 'rikmaWrite', 'consentWrite', 'communicate'] as const) {
+      expect(tierAllowed(tier, [MCP_READ_SCOPE]), tier).toBe(false);
+    }
+    expect(tierAllowed('sharedWrite', [MCP_READ_SCOPE, MCP_WRITE_SCOPE])).toBe(false);
+    expect(tierAllowed('communicate', [MCP_READ_SCOPE, 'mcp:post'])).toBe(false);
+  });
+
+  it('mcp:read agrees with the readOnlyHint of every tool', () => {
+    for (const [name, entry] of Object.entries(MCP_TOOL_MANIFEST)) {
+      expect(tierAllowed(entry.tier, [MCP_READ_SCOPE], entry.pure), name).toBe(mcpAnnotations(entry).readOnlyHint);
     }
   });
 });
