@@ -48,7 +48,7 @@
 
 |                                     |                                                                                                                                    |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Endpoint להגשה · Endpoint to submit | `https://api.1lev1.com/api/mcp/core` (45 כלים · 45 tools)                                                                          |
+| Endpoint להגשה · Endpoint to submit | `https://api.1lev1.com/api/mcp/core` (55 כלים · 55 tools)                                                                          |
 | Endpoint מלא · Full endpoint        | `https://api.1lev1.com/api/mcp` (כל הכלים, לא להגשה הראשונה · all tools, not for the first submission)                             |
 | Transport                           | Streamable HTTP                                                                                                                    |
 | Auth                                | OAuth 2.1 + PKCE. Authorization `https://api.1lev1.com/oauth/authorize`, token `https://api.1lev1.com/oauth/token`                 |
@@ -72,8 +72,8 @@ A token with only `mcp:read` lists and can call only tools with `readOnlyHint: t
 **English:**
 
 - Read tools change nothing.
-- At once, with no vote: the user's own records (their timer, their candidacy, taking a task, drafts that only they see).
-- Visible to others under the user's name: posting in a conversation, opening a rikma or mission conversation.
+- At once, with no vote: the user's own records (their timer, their candidacy, taking a task, hiding a suggestion, drafts that only they see).
+- Visible to others under the user's name: posting in a conversation, opening a rikma or mission conversation, adding to a consensus discussion.
 - Waits for people: proposed tasks, task reports, applications to a mission. Nothing binds another member until they sign or the rikma's consent clock runs out.
 - No tool votes, signs, approves a profit split or sale, accepts offers, moves money, or emails or messages anyone outside the platform.
 - The agent acts only where the user could act themselves on the site, and asks the user before calls other people will see.
@@ -82,68 +82,87 @@ A token with only `mcp:read` lists and can call only tools with `readOnlyHint: t
 
 - כלי קריאה לא משנים כלום.
 - מיד, בלי הצבעה: רשומות של המשתמש עצמו (הטיימר שלו, המועמדות שלו, לקיחת מטלה, טיוטות שרק הוא רואה).
-- גלוי לאחרים בשם המשתמש: הודעה בשיחה, פתיחת שיחת רקמה או משימה.
+- גלוי לאחרים בשם המשתמש: הודעה בשיחה, פתיחת שיחת רקמה או משימה, הוספה לדיון קונצנזוס.
 - מחכה לאנשים: הצעת מטלה, דיווח על מטלה, הגשת מועמדות. שום דבר לא מחייב חבר אחר עד שהוא חותם או ששעון ההסכמה של הרקמה נגמר.
 - אף כלי לא מצביע, חותם, מאשר חלוקה או מכירה, מקבל הצעות, מעביר כסף, או שולח מייל או הודעה למישהו מחוץ לפלטפורמה.
 - הסוכן פועל רק איפה שהמשתמש יכול לפעול בעצמו באתר, ושואל אותו לפני קריאה שאחרים יראו.
 
-**מה לא בדלת ה-core · Not in the core door:** `prepareSignup` ו-`getPlatformInfo` (כלים ציבוריים בלי חשבון), חנות, לקוחות אפשריים, Growth, קונצנזוס. הם נשארים בדלת המלאה, `/api/mcp`.
+**מה לא בדלת ה-core · Not in the core door:** `prepareSignup` ו-`getPlatformInfo` (כלים ציבוריים בלי חשבון), חנות, לקוחות אפשריים, Growth, העלאת תמונות. הם נשארים בדלת המלאה, `/api/mcp`.
 
 ---
 
-## 5. הכלים בדלת ה-core · Core tools (45)
+## 5. הכלים בדלת ה-core · Core tools (55)
 
-36 כלי קריאה, 9 כלי כתיבה · 36 read, 9 write.
+39 כלי קריאה, 16 כלי כתיבה · 39 read, 16 write
+(4 own records, 3 drafts, 3 wait for people, 6 visible to others).
 
-| Tool                          | Title                                       | Kind                      |
-| ----------------------------- | ------------------------------------------- | ------------------------- |
-| `findUserProjectsTool`        | Find my rikmas                              | Read                      |
-| `getProjectDetailsTool`       | Get rikma details                           | Read                      |
-| `getProjectMembersTool`       | List rikma members                          | Read                      |
-| `getProjectStatsTool`         | Get rikma stats                             | Read                      |
-| `listProjectResourcesTool`    | List rikma resources                        | Read                      |
-| `getMyUpdatesTool`            | What's waiting for me                       | Read                      |
-| `getDecisionTool`             | Get a decision                              | Read                      |
-| `getMyStakeTool`              | Get my share in a rikma                     | Read                      |
-| `getRikmaLedgerTool`          | Get rikma sales and splits                  | Read                      |
-| `searchContentTool`           | Search my rikmas                            | Read                      |
-| `getRikmaContextTool`         | Get a rikma's working context               | Read                      |
-| `getPlaybookTool`             | Read a rikma playbook                       | Read                      |
-| `listRikmaProcessesTool`      | List rikma processes                        | Read                      |
-| `listUserMissionsTool`        | List my missions                            | Read                      |
-| `findMissionTool`             | Find one of my missions                     | Read                      |
-| `getMissionDetailsTool`       | Get mission details                         | Read                      |
-| `getMemberMissionsTool`       | List a member's missions                    | Read                      |
-| `getActiveTimersTool`         | Get running timers                          | Read                      |
-| `getMissionStatsTool`         | Get mission stats                           | Read                      |
-| `timerActionTool`             | Start or stop a mission timer               | Write (own records)       |
-| `whereAmIWorkingTool`         | Find my rikma and missions for a repository | Read                      |
-| `listMyTasksTool`             | List my tasks                               | Read                      |
-| `getTaskContextTool`          | Get a task with its context                 | Read                      |
-| `claimTaskTool`               | Take a task                                 | Write (own records)       |
-| `reportTaskTool`              | Report on a task                            | Write (waits for consent) |
-| `createTaskTool`              | Propose a task                              | Write (waits for consent) |
-| `listMyMatchesTool`           | List my matches                             | Read                      |
-| `searchCatalogTool`           | Search the catalog                          | Read                      |
-| `searchRikmasTool`            | Search rikmas                               | Read                      |
-| `findPartnersTool`            | Find partners by skill                      | Read                      |
-| `applyToMissionTool`          | Apply to an open mission                    | Write (waits for consent) |
-| `listMyApplicationsTool`      | List my applications                        | Read                      |
-| `withdrawCandidacyTool`       | Withdraw my candidacy                       | Write (own records)       |
-| `createProjectTool`           | Prepare a new rikma                         | Read                      |
-| `prepareMissionTool`          | Prepare a mission                           | Read                      |
-| `prepareResourceTool`         | Prepare a resource                          | Read                      |
-| `navigateToPageTool`          | Link to a site page                         | Read                      |
-| `getSitePagesTool`            | List site pages                             | Read                      |
-| `listMyConversationsTool`     | List my conversations                       | Read                      |
-| `readConversationTool`        | Read a conversation                         | Read                      |
-| `postConversationMessageTool` | Post to a conversation                      | Write (visible to others) |
-| `openRikmaConversationTool`   | Open the rikma conversation                 | Write (visible to others) |
-| `openMissionConversationTool` | Open a mission's conversation               | Write (visible to others) |
-| `listMyWishesTool`            | List my wishes                              | Read                      |
-| `getWishDetailsTool`          | Get wish details                            | Read                      |
+הרשימה לקוחה מהצעת הליבה של 56 הכלים, בלי `getPlatformInfo`: הוא כלי ציבורי בלי חשבון, ודלת ה-core תמיד מחוברת.
+The list follows the 56-tool core proposal minus `getPlatformInfo`, a no-account tool; the core door always signs in.
 
-הרשימה בקוד: `src/lib/server/mcp/toolProfiles.ts`. בדיקה שמוודאת שאין שם חנות, Growth או כלים ציבוריים: `toolProfiles.test.ts`.
+| Tool                             | Title                                       | Kind                     |
+| -------------------------------- | ------------------------------------------- | ------------------------ |
+| `findUserProjectsTool`           | Find my rikmas                              | Read                     |
+| `getProjectDetailsTool`          | Get rikma details                           | Read                     |
+| `getProjectMembersTool`          | List rikma members                          | Read                     |
+| `getProjectStatsTool`            | Get rikma stats                             | Read                     |
+| `listProjectResourcesTool`       | List rikma resources                        | Read                     |
+| `getMyUpdatesTool`               | What's waiting for me                       | Read                     |
+| `getDecisionTool`                | Get a decision                              | Read                     |
+| `getMyStakeTool`                 | Get my share in a rikma                     | Read                     |
+| `getRikmaLedgerTool`             | Get rikma sales and splits                  | Read                     |
+| `searchContentTool`              | Search my rikmas                            | Read                     |
+| `getRikmaContextTool`            | Get a rikma's working context               | Read                     |
+| `listUserMissionsTool`           | List my missions                            | Read                     |
+| `findMissionTool`                | Find one of my missions                     | Read                     |
+| `getMissionDetailsTool`          | Get mission details                         | Read                     |
+| `getMemberMissionsTool`          | List a member's missions                    | Read                     |
+| `getActiveTimersTool`            | Get running timers                          | Read                     |
+| `getMissionStatsTool`            | Get mission stats                           | Read                     |
+| `timerActionTool`                | Start or stop a mission timer               | Write: own records       |
+| `whereAmIWorkingTool`            | Find my rikma and missions for a repository | Read                     |
+| `listMyTasksTool`                | List my tasks                               | Read                     |
+| `getTaskContextTool`             | Get a task with its context                 | Read                     |
+| `claimTaskTool`                  | Take a task                                 | Write: own records       |
+| `reportTaskTool`                 | Report on a task                            | Write: waits for people  |
+| `createTaskTool`                 | Propose a task                              | Write: waits for people  |
+| `listMyMatchesTool`              | List my matches                             | Read                     |
+| `searchCatalogTool`              | Search the catalog                          | Read                     |
+| `searchRikmasTool`               | Search rikmas                               | Read                     |
+| `findPartnersTool`               | Find partners by skill                      | Read                     |
+| `listPeopleForMeTool`            | People who fit me                           | Read                     |
+| `getDiscoveryPrefsTool`          | What I'm looking for                        | Read                     |
+| `listMyOpportunitiesTool`        | List my opportunities                       | Read                     |
+| `dismissOfferTool`               | Stop suggesting a mission                   | Write: own records ¹     |
+| `applyToMissionTool`             | Apply to an open mission                    | Write: waits for people  |
+| `listMyApplicationsTool`         | List my applications                        | Read                     |
+| `withdrawCandidacyTool`          | Withdraw my candidacy                       | Write: own records       |
+| `createProjectTool`              | Prepare a new rikma                         | Read                     |
+| `proposeRikmaBlueprintTool`      | Draft a rikma from a blueprint              | Write: draft only ¹      |
+| `prepareMissionTool`             | Prepare a mission                           | Read                     |
+| `prepareResourceTool`            | Prepare a resource                          | Read                     |
+| `preparePartnerInviteTool`       | Prepare an invitation to a member           | Read                     |
+| `planProjectWorkTool`            | Plan rikma work from an idea                | Write: draft only        |
+| `createPlanBoardTool`            | Save a planning board                       | Write: draft only        |
+| `listMyConversationsTool`        | List my conversations                       | Read                     |
+| `readConversationTool`           | Read a conversation                         | Read                     |
+| `postConversationMessageTool`    | Post to a conversation                      | Write: visible to others |
+| `openRikmaConversationTool`      | Open the rikma conversation                 | Write: visible to others |
+| `openMissionConversationTool`    | Open a mission's conversation               | Write: visible to others |
+| `listMyConsensusDiscussionsTool` | List my consensus discussions               | Read                     |
+| `getConsensusDiscussionTool`     | Read a consensus discussion                 | Read                     |
+| `createConsensusDiscussionTool`  | Open a consensus discussion                 | Write: visible to others |
+| `addConsensusOpinionTool`        | Add my opinion to a discussion              | Write: visible to others |
+| `addConsensusIssueTool`          | Add an issue to decide                      | Write: visible to others |
+| `listMyWishesTool`               | List my wishes                              | Read                     |
+| `getWishDetailsTool`             | Get wish details                            | Read                     |
+| `listMyWishOffersTool`           | List offers on my wishes                    | Read                     |
+
+¹ מופיע רק כש-`ASSISTANT_MCP_ENABLED` דולק בשרת. ⟪לבדוק · CHECK⟫ שהוא דולק בפרודקשן, אחרת הדלת מציגה 53 כלים.
+Listed only while `ASSISTANT_MCP_ENABLED` is on. ⟪CHECK⟫ production, otherwise the door lists 53 tools.
+
+**נדחה להגשה שנייה · Deferred:** חנות, הזמנות ולידים, לקוחות אפשריים, Growth, העלאת תמונות מ-URL, playbook ותהליכים, עריכת רשימות של העוזר, `prepareSignup`. הם נשארים בדלת המלאה, `/api/mcp`.
+
+הרשימה בקוד: `src/lib/server/mcp/toolProfiles.ts`. הבדיקה `toolProfiles.test.ts` נכשלת אם כלי של חנות, לקוחות, Growth או כלי ציבורי נכנס לליבה.
 
 ---
 
@@ -156,6 +175,7 @@ A token with only `mcp:read` lists and can call only tools with `readOnlyHint: t
 3. "Which open missions match my skills? Read me the hours and rate of the best one."
 4. "Take the 'fix the signup email' task in my rikma and tell me what it involves."
 5. "Draft a message for the rikma conversation saying the design is ready for review, and show it to me before posting."
+6. "Open a consensus discussion about how we split the event income, with my opinion as the first one."
 
 **עברית:**
 
@@ -164,6 +184,7 @@ A token with only `mcp:read` lists and can call only tools with `readOnlyHint: t
 3. "אילו משימות פתוחות מתאימות לי? תקריא לי שעות ותעריף של הכי מתאימה."
 4. "תיקח את המטלה 'לתקן את מייל ההרשמה' ברקמה שלי ותגיד לי מה היא כוללת."
 5. "תכין הודעה לשיחת הרקמה שהעיצוב מוכן לבדיקה, ותראה לי לפני שאתה מפרסם."
+6. "תפתח דיון קונצנזוס על איך מחלקים את ההכנסה מהאירוע, עם הדעה שלי כראשונה."
 
 ---
 

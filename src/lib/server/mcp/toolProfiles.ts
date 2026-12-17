@@ -5,9 +5,10 @@
  * reviews a connector tool by tool (Muse, and others like it) is better served
  * by a smaller, steadier set, so the core door (/api/mcp/core) lists only the
  * work a member does every day: updates, rikmas, missions and timers, tasks,
- * matches and applications, drafts, conversations and wishes. The shop, the
- * find-customers tools, the Growth Agent, the consensus site and the import
- * assistant stay on the full door until they are submitted on their own.
+ * matches and applications, drafts and plans, conversations, consensus
+ * discussions and wishes. The shop, the find-customers tools, the Growth
+ * Agent, media upload, playbooks and processes, and the list-editing assistant
+ * stay on the full door until they are submitted on their own.
  *
  * A profile only narrows the listing: every tool in it still runs through the
  * same guard, key scope and tier checks as on the full door. The core door has
@@ -35,8 +36,6 @@ export const CORE_TOOL_NAMES = [
   'getRikmaLedgerTool',
   'searchContentTool',
   'getRikmaContextTool',
-  'getPlaybookTool',
-  'listRikmaProcessesTool',
   // missions and timers
   'listUserMissionsTool',
   'findMissionTool',
@@ -52,29 +51,42 @@ export const CORE_TOOL_NAMES = [
   'claimTaskTool',
   'reportTaskTool',
   'createTaskTool',
-  // matches and applications
+  // finding a way in: matches, people, applications
   'listMyMatchesTool',
   'searchCatalogTool',
   'searchRikmasTool',
   'findPartnersTool',
+  'listPeopleForMeTool',
+  'getDiscoveryPrefsTool',
+  'listMyOpportunitiesTool',
+  'dismissOfferTool',
   'applyToMissionTool',
   'listMyApplicationsTool',
   'withdrawCandidacyTool',
-  // drafts and links (nothing is created until the person publishes)
+  // drafts and plans (nothing is created until the person publishes)
   'createProjectTool',
+  'proposeRikmaBlueprintTool',
   'prepareMissionTool',
   'prepareResourceTool',
-  'navigateToPageTool',
-  'getSitePagesTool',
+  'preparePartnerInviteTool',
+  'planProjectWorkTool',
+  'createPlanBoardTool',
   // conversations
   'listMyConversationsTool',
   'readConversationTool',
   'postConversationMessageTool',
   'openRikmaConversationTool',
   'openMissionConversationTool',
+  // consensus discussions (consensus.1lev1.com)
+  'listMyConsensusDiscussionsTool',
+  'getConsensusDiscussionTool',
+  'createConsensusDiscussionTool',
+  'addConsensusOpinionTool',
+  'addConsensusIssueTool',
   // wishes (the concierge)
   'listMyWishesTool',
-  'getWishDetailsTool'
+  'getWishDetailsTool',
+  'listMyWishOffersTool'
 ] as const;
 
 export const CORE_PROFILE: McpToolProfile = {

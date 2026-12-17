@@ -14,9 +14,9 @@ describe('core tool profile', () => {
     for (const name of CORE_TOOL_NAMES) expect(MCP_TOOL_MANIFEST, name).toHaveProperty(name);
   });
 
-  it('is about 45 tools', () => {
-    expect(CORE_TOOL_NAMES.length).toBeGreaterThanOrEqual(40);
-    expect(CORE_TOOL_NAMES.length).toBeLessThanOrEqual(50);
+  it('is about 55 tools', () => {
+    expect(CORE_TOOL_NAMES.length).toBeGreaterThanOrEqual(50);
+    expect(CORE_TOOL_NAMES.length).toBeLessThanOrEqual(60);
   });
 
   it('leaves out the shop, finding customers, Growth and the no-account tools', () => {
