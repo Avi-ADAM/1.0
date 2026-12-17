@@ -331,6 +331,22 @@ organisation that needs one is added through `MCP_OAUTH_REDIRECT_HOSTS`, which
 replaces the list rather than extending it. `defaultHosts.test.ts` pins both
 halves of that decision.
 
+### Pre-registered clients (Meta Muse, 17.12.2026)
+
+Muse never calls `/oauth/register`; its form asks a person for a Client ID and
+Client Secret. Such clients live in `oauth/staticClients.ts`:
+
+| client_id | redirect_uri | grants | secret |
+|---|---|---|---|
+| `meta-muse` | `https://agent.meta.ai/api/hatch/oauth/callback` | `authorization_code`, `refresh_token` | `OAUTH_CLIENT_META_MUSE_SECRET` |
+
+- The redirect is matched exactly and is **not** in the host allowlist, so nobody
+  can self-register a client on `agent.meta.ai`.
+- The secret is required here, on top of PKCE. With the variable unset or shorter
+  than 32 characters the client does not exist (400, as for any unknown id).
+- The refresh token wraps the same api-key and returns it while it is live. It
+  does not rotate the key; revoking the key ends both.
+
 ### Still manual, worth doing next
 
 - A **`/oauth/manual-client`** screen (or a support flow) that mints a
@@ -345,7 +361,8 @@ halves of that decision.
 
 ## Not in scope
 
-- **Refresh tokens.** Api-keys do not expire, so the access token does not
+- **Refresh tokens that rotate the key.** (Pre-registered clients get a
+  non-rotating one, see above.) Api-keys do not expire, so the access token does not
   either. Adding rotation later means issuing a refresh token that mints a new
   api-key and revokes the old — not needed to make the connector work.
 - **Per-connector scope selection in the consent screen.** The key is minted

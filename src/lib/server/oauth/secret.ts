@@ -56,6 +56,11 @@ export function codeEncryptionKey(): Buffer {
   return derive('1lev1-oauth-code-v1');
 }
 
+/** AES-256-GCM key for refresh tokens. Its own label, so one can never be replayed as a code. */
+export function refreshTokenKey(): Buffer {
+  return derive('1lev1-oauth-refresh-v1');
+}
+
 /**
  * AES-256-GCM key for the agent-prepared signup link (/hascama?agent=,
  * PLAN_AI_SIGNUP_CONCIERGE §5.6). Its own label, so a signup token can never be

@@ -476,7 +476,7 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   updateRikmaProductTool: { tool: updateRikmaProductTool, title: 'Update rikma product', tier: 'rikmaWrite', project: 'member' },
   archiveRikmaProductTool: { tool: archiveRikmaProductTool, title: 'Archive a rikma product', tier: 'selfWrite', destructive: true, project: 'member' },
   setShopStockTool: { tool: setShopStockTool, title: 'Set shop stock', tier: 'rikmaWrite', project: 'member' },
-  updateRikmaOrderStatusTool: { tool: updateRikmaOrderStatusTool, title: 'Update order status', tier: 'rikmaWrite', project: 'member' },
+  updateRikmaOrderStatusTool: { tool: updateRikmaOrderStatusTool, title: 'Update order status', tier: 'rikmaWrite', destructive: true, project: 'member' },
 
   // --- shop: the catalogue from a chat (shopCatalogTools.ts → $lib/server/shop/storefrontAgent).
   // Every write is saveProductVariants / saveProductOptions / createPersonalMatanot, so a
