@@ -30,6 +30,7 @@ import {
   type DetectFn,
   type PromptGuardMode
 } from '../../lib/server/ai/promptGuard';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { createModelChain } from './createModel';
 
 /** Shorter strings are labels, names or ids, not prose anyone can hide an instruction in. */
@@ -92,7 +93,7 @@ export function _resetToolResultGuardCache() {
  * does not need the strongest model, and the lite ones answer in ~1s. Null when
  * no provider is configured — the screen is then skipped.
  */
-export function guardDetector(apiKey?: string): DetectFn | null {
+export function guardDetector(apiKey?: ModelAccess): DetectFn | null {
   try {
     const models = createModelChain(apiKey).map((c: any) => c.model);
     const isLite = (m: any) => /lite/i.test(String(m?.modelId ?? ''));
@@ -109,7 +110,7 @@ export interface ToolResultGuardDeps {
   getMode?: () => PromptGuardMode | undefined;
 }
 
-export function toolResultGuard(apiKey?: string, deps: ToolResultGuardDeps = {}): OutputProcessor {
+export function toolResultGuard(apiKey?: ModelAccess, deps: ToolResultGuardDeps = {}): OutputProcessor {
   let detect: DetectFn | null | undefined = deps.detect;
   const detector = (): DetectFn | null => {
     if (detect === undefined) detect = guardDetector(apiKey);

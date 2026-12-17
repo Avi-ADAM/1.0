@@ -1,0 +1,54 @@
+{
+  "row": {
+    "title": "Tu propia clave de IA para el chat",
+    "desc": "Tus chats con el asistente del sitio funcionan con tu cuenta en un proveedor de IA, en lugar de los modelos del sitio.",
+    "cta": "Conectar y gestionar"
+  },
+  "back": "Volver a los ajustes",
+  "title": "Tu propia clave de IA para el chat",
+  "intro": "Por defecto, el asistente del sitio responde con Gemini de Google, en su nivel gratuito. Según las condiciones de Google, el contenido enviado en ese nivel puede usarse para mejorar sus productos y pueden leerlo revisores humanos. Si conectas una clave aquí, tus chats van solo al proveedor que elijas.",
+  "off": "Todavía no se puede conectar una clave propia en este sitio.",
+  "unknown": "No pudimos comprobar si tienes una clave conectada. Recarga la página en un momento.",
+  "saved": {
+    "title": "Conectado: {{provider}}",
+    "ending": "La clave termina en",
+    "tested": "Última comprobación: {{date}}"
+  },
+  "test": "Probar la clave",
+  "testing": "Probando…",
+  "works": "La clave funciona.",
+  "savedNow": "La clave se probó y se guardó. El chat ya funciona con ella.",
+  "remove": "Eliminar la clave",
+  "removeAsk": "¿Eliminar la clave? Tus próximos chats usarán los modelos del sitio.",
+  "removeYes": "Sí, eliminar",
+  "removeNo": "Conservarla",
+  "removed": "La clave se eliminó. El chat usa ahora los modelos del sitio.",
+  "form": {
+    "titleNew": "Conectar una clave",
+    "titleReplace": "Sustituir la clave",
+    "provider": "Proveedor",
+    "key": "Clave de API",
+    "getKey": "Crear una clave en {{provider}}",
+    "save": "Probar y guardar",
+    "note": "Antes de guardar se envía al proveedor una pequeña solicitud para comprobar que la clave funciona. La clave se guarda cifrada y después no se puede volver a mostrar, solo sus cuatro últimos caracteres."
+  },
+  "gemini": "Atención: una clave de Gemini de un proyecto gratuito está sujeta a las mismas condiciones, incluidos el uso del contenido y la revisión humana. Para evitarlo necesitas una clave de un proyecto de Google con facturación activa.",
+  "uses": {
+    "title": "Qué funciona con tu clave y qué no",
+    "own": "Con tu clave: tus chats con el asistente, en la ventana flotante y en la página del chat.",
+    "siteTitle": "Siguen usando los modelos del sitio:",
+    "site1": "El bot de Telegram.",
+    "site2": "La ayuda para escribir: deseos, descripciones de misiones, planificación, importación de negocios y currículums.",
+    "site3": "La transcripción de grabaciones.",
+    "site4": "La traducción, la búsqueda y las coincidencias.",
+    "kept": "La conversación se sigue guardando en los servidores del sitio para que el asistente la recuerde.",
+    "cost": "El proveedor te cobra el uso según sus precios.",
+    "stop": "Si la clave falla, el chat se detiene y explica por qué. Ningún mensaje pasa a los modelos del sitio sin tu clic."
+  },
+  "err": {
+    "shape": "Esto no parece una clave de API. Comprueba que la copiaste entera.",
+    "provider": "Esta clave es de otro proveedor. Elige el que corresponde.",
+    "tooMany": "Demasiadas pruebas. Inténtalo de nuevo en unos minutos.",
+    "generic": "No pudimos completar la acción. Inténtalo de nuevo en un momento."
+  }
+}

@@ -79,5 +79,27 @@
     "voteFor": "A favor",
     "voteAgainst": "En contra",
     "voteAbstain": "Abstención"
+  },
+  "ownKey": {
+    "answeredByOwn": "Responde aquí: {{provider}}, con tu propia clave.",
+    "answeredByOwnUnknown": "Este chat funciona con tu propia clave.",
+    "answeredBySite": "Responden aquí: los modelos del sitio.",
+    "answeredBySiteNamed": "Responden aquí: los modelos del sitio ({{provider}}).",
+    "change": "Cambiar",
+    "notSent": "El chat se detuvo y tu mensaje no se pasó a los modelos del sitio.",
+    "toSettings": "Ajustes de la clave",
+    "sendOnce": "Enviar este mensaje con el modelo del sitio",
+    "sendOnceNote": "Solo se envía este mensaje, sin el resto del chat. Los siguientes seguirán usando tu clave.",
+    "legacyDoor": "Esta cuenta tiene conectada una clave de IA personal. Usa la página del chat.",
+    "fail": {
+      "invalidKey": "El proveedor no aceptó tu clave. Puede que se haya revocado o sustituido.",
+      "noCredit": "Tu cuenta con el proveedor no tiene saldo o no tiene configurada la facturación.",
+      "notAllowed": "Tu clave no tiene permiso para usar el modelo del chat.",
+      "rateLimited": "El proveedor está limitando el ritmo de uso de tu clave. Inténtalo de nuevo en un minuto.",
+      "modelUnavailable": "El modelo del chat no está disponible en tu cuenta con el proveedor.",
+      "providerDown": "El proveedor no respondió. Inténtalo de nuevo en un momento.",
+      "rejected": "El proveedor rechazó la solicitud.",
+      "unreadable": "No pudimos leer tu clave guardada. Inténtalo de nuevo en un momento y, si sigue pasando, vuelve a conectar la clave."
+    }
   }
 }

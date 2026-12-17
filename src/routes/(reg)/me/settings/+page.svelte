@@ -353,6 +353,16 @@
           {/if}
         </SettingsRow>
       {/snippet}
+
+      {#snippet ownAiKey()}
+        {#if data.ownAiKeyEnabled}
+          <SettingsRow title={$t('aiKey.row.title')} desc={$t('aiKey.row.desc')}>
+            {#snippet action()}
+              <a href="/me/settings/ai" data-sveltekit-prefetch class={btnSecondary}>{$t('aiKey.row.cta')}</a>
+            {/snippet}
+          </SettingsRow>
+        {/if}
+      {/snippet}
     </EditB>
   {/if}
 </main>

@@ -48,6 +48,8 @@ export const ROUTED = {
     love: at('/love'),
     countries: at('/love'),
     me: at('/me'),
+    // A member's own AI key for the chat (/me/settings/ai, and its row on /me/settings).
+    aiKey: at('/me'),
     demand: at('/demand', '/lev', '/maagad', /\/moach\/[^/]+\/demand/),
     discover: at('/demand', '/project', '/r/', '/gift', '/availableMission', '/availiableResorce'),
     // /deals/offers: the offer's terms are edited with the wish's own editor (WishTermsEditor).

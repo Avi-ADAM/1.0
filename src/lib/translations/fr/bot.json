@@ -78,5 +78,27 @@
     "voteFor": "Pour",
     "voteAgainst": "Contre",
     "voteAbstain": "Abstention"
+  },
+  "ownKey": {
+    "answeredByOwn": "Répond ici : {{provider}}, avec votre propre clé.",
+    "answeredByOwnUnknown": "Ce chat fonctionne avec votre propre clé.",
+    "answeredBySite": "Répondent ici : les modèles du site.",
+    "answeredBySiteNamed": "Répondent ici : les modèles du site ({{provider}}).",
+    "change": "Modifier",
+    "notSent": "Le chat s’est arrêté et votre message n’a pas été transmis aux modèles du site.",
+    "toSettings": "Réglages de la clé",
+    "sendOnce": "Envoyer ce message par le modèle du site",
+    "sendOnceNote": "Seul ce message est envoyé, sans le reste du chat. Les suivants passeront toujours par votre clé.",
+    "legacyDoor": "Une clé d’IA personnelle est connectée à ce compte. Utilisez la page du chat.",
+    "fail": {
+      "invalidKey": "Le fournisseur n’a pas accepté votre clé. Elle a peut-être été révoquée ou remplacée.",
+      "noCredit": "Votre compte chez le fournisseur n’a plus de crédit, ou la facturation n’y est pas configurée.",
+      "notAllowed": "Votre clé n’est pas autorisée à utiliser le modèle du chat.",
+      "rateLimited": "Le fournisseur limite le rythme d’utilisation de votre clé. Réessayez dans une minute.",
+      "modelUnavailable": "Le modèle du chat n’est pas disponible dans votre compte chez le fournisseur.",
+      "providerDown": "Le fournisseur n’a pas répondu. Réessayez dans un instant.",
+      "rejected": "Le fournisseur a refusé la demande.",
+      "unreadable": "Nous n’avons pas pu lire votre clé enregistrée. Réessayez dans un instant et, si cela se reproduit, connectez la clé à nouveau."
+    }
   }
 }

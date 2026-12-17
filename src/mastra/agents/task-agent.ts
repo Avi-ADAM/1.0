@@ -1,6 +1,7 @@
 import { agentLanguageName, agentLanguageDirective } from '../lib/agentLanguage';
 import { Agent } from '@mastra/core/agent';
 import { createModelChain } from '../lib/createModel';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { findUserProjectsTool } from '../tools/findUserProjectsTool';
 import { getProjectMembersTool } from '../tools/getProjectMembersTool';
 import { getMemberMissionsTool } from '../tools/getMemberMissionsTool';
@@ -15,7 +16,7 @@ import { toolResultGuard } from '../lib/toolResultGuard';
  * names to IDs on its own so the user can just say what they want in natural
  * language ("create a task X in project Y for Dana" / "…for the design role").
  */
-export function createTaskAgent(apiKey: string, language: string = 'he', userId: string) {
+export function createTaskAgent(apiKey: ModelAccess, language: string = 'he', userId: string) {
   const model = createModelChain(apiKey);
 
   const instructions = `

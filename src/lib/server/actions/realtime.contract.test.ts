@@ -51,6 +51,8 @@ const READ_ONLY = new Set([
   'getSubjectTimeline',
   'getMyApplications',
   'getUserForums',
+  // One call to the member's own AI provider; stores nothing (PLAN_OWN_AI_KEY).
+  'testOwnAiKey',
   // The member's own opportunity box, read (PLAN_DISCOVERY_NETWORK stage 2).
   'listMyOpportunities',
   'getDiscoveryPrefs',

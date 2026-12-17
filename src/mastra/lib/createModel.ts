@@ -3,6 +3,8 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google';
 import { createGroq } from '@ai-sdk/groq';
 import { createOpenAI } from '@ai-sdk/openai';
 import { IMPORT_MODELS } from '../../lib/ai/importModels.js';
+import { isOwnKeyAccess, type ModelAccess } from '../../lib/server/ai/ownKey/access';
+import { createOwnKeyChain } from './ownKeyModel';
 
 /**
  * Per-call deadline for the import-only models (see createGoogleModel): long
@@ -152,9 +154,13 @@ type ModelChain = Array<{ model: ReturnType<typeof createGoogleModel>; maxRetrie
  * Pass the chain, never a single model: creating a model never throws — only
  * calling it does — so a `try/catch` around `createGoogleModel` falls back
  * from nothing.
+ *
+ * A member's own key (`OwnKeyAccess`) gets a chain of that provider alone: none
+ * of the platform's keys may stand behind it, or a failure would quietly send
+ * the conversation where the member asked it not to go.
  */
 export function createModelChain(
-  apiKey?: string,
+  apiKey?: ModelAccess,
   options: {
     nvidiaModel?: string;
     /** Gemini ids to walk instead of CHAT_GEMINI_MODELS (e.g. only the fast lite models). */
@@ -167,6 +173,7 @@ export function createModelChain(
     geminiOnly?: boolean;
   } = {}
 ): ModelChain {
+  if (isOwnKeyAccess(apiKey)) return createOwnKeyChain(apiKey) as unknown as ModelChain;
   const chain: ModelChain = [];
   if (hasGoogleModelConfig(apiKey)) {
     // One retry each: a 503 comes back fast, and the next model is the better retry.

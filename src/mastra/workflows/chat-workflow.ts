@@ -13,6 +13,7 @@ import {
 } from '../lib/agent-response';
 import { setMcpContext, clearMcpContext, getMcpContext } from '../../lib/server/mcpContext.js';
 import { traced } from '../lib/observability';
+import { modelAccessFor } from '../../lib/server/ai/ownKey/access';
 import { buildChatMemoryScope } from '../lib/chatMemory';
 import {
   extractProjectId,
@@ -73,6 +74,8 @@ interface ChatOutput {
   reply: string;
   intent?: IntentResult;
   agentType?: string;
+  /** The model that answered, for the chat's "who is answering" line. */
+  modelId?: string;
   navigation?: any;
   timerAction?: any;
   dataUpdate?: any;
@@ -129,7 +132,10 @@ const analyzeIntent = createStep({
     history: z.array(z.any()),
     userId: z.string().optional(),
     language: z.string(),
-    apiKey: z.string().optional(),
+    // Never the key itself: a run's input is stored and returned (ownKey/access.ts).
+    modelSource: z.enum(['own', 'platform']).optional(),
+    /** One message sent alone: no history in, nothing remembered. */
+    standalone: z.boolean().optional(),
     fetchInstance: z.any().optional(),
     currentPath: z.string().optional(),
     threadKey: z.string().optional()
@@ -139,7 +145,10 @@ const analyzeIntent = createStep({
     history: z.array(z.any()),
     userId: z.string().optional(),
     language: z.string(),
-    apiKey: z.string().optional(),
+    // Never the key itself: a run's input is stored and returned (ownKey/access.ts).
+    modelSource: z.enum(['own', 'platform']).optional(),
+    /** One message sent alone: no history in, nothing remembered. */
+    standalone: z.boolean().optional(),
     fetchInstance: z.any().optional(),
     currentPath: z.string().optional(),
     threadKey: z.string().optional(),
@@ -150,7 +159,8 @@ const analyzeIntent = createStep({
     })
   }),
   execute: async ({ inputData }) => {
-    const { message, history, language, apiKey } = inputData;
+    const { message, history, language, modelSource } = inputData;
+    const apiKey = modelAccessFor(modelSource);
     console.log('🔍 Analyzing intent for:', message);
 
     const intentAgent = createIntentAgent(apiKey, language);
@@ -280,7 +290,10 @@ const routeToAgent = createStep({
     history: z.array(z.any()),
     userId: z.string().optional(),
     language: z.string(),
-    apiKey: z.string().optional(),
+    // Never the key itself: a run's input is stored and returned (ownKey/access.ts).
+    modelSource: z.enum(['own', 'platform']).optional(),
+    /** One message sent alone: no history in, nothing remembered. */
+    standalone: z.boolean().optional(),
     fetchInstance: z.any().optional(),
     currentPath: z.string().optional(),
     threadKey: z.string().optional(),
@@ -305,12 +318,14 @@ const routeToAgent = createStep({
       history,
       userId,
       language,
-      apiKey,
+      modelSource,
+      standalone,
       intent,
       fetchInstance,
       currentPath,
       threadKey
     } = inputData;
+    const apiKey = modelAccessFor(modelSource);
 
     console.log('🚀 Routing to agent for intent:', intent.type);
     console.log('🌐 Language for agent:', language);
@@ -325,7 +340,8 @@ const routeToAgent = createStep({
       currentMessage: message,
       intent,
       // The route's PROMPT_GUARD mode, read by the agents' tool-result guard.
-      promptGuard: getMcpContext()?.promptGuard
+      promptGuard: getMcpContext()?.promptGuard,
+      modelSource
     });
 
     let agent: any;
@@ -395,10 +411,14 @@ const routeToAgent = createStep({
     // from Postgres and injects the user's structured working memory. In that
     // mode the client's `history` array is NOT re-sent — doing both duplicates
     // every turn in storage and lets client timestamps reorder the thread.
-    const memoryScope = buildChatMemoryScope(userId, threadKey, {
-      projectId: extractProjectId(currentPath) ?? undefined,
-      language
-    });
+    const memoryScope = standalone
+      ? undefined
+      : buildChatMemoryScope(
+          userId,
+          threadKey,
+          { projectId: extractProjectId(currentPath) ?? undefined, language },
+          modelSource
+        );
 
     // Build conversation messages - limit to last 10 messages to avoid context overflow
     // For Google/Gemini models: strip any messages that contain tool calls or non-text parts
@@ -518,6 +538,7 @@ const processResponse = createStep({
     reply: z.string(),
     intent: z.any().optional(),
     agentType: z.string().optional(),
+    modelId: z.string().optional(),
     navigation: z.any().optional(),
     timerAction: z.any().optional(),
     dataUpdate: z.any().optional(),
@@ -535,6 +556,7 @@ const processResponse = createStep({
       reply: getAgentReply(agentResult),
       intent: intent as any,
       agentType: agentType,
+      modelId: agentResult.response?.modelId,
       rawAgentMessages: agentResult.response?.messages
     };
     const hasMissionListComponent = () =>
@@ -676,7 +698,10 @@ const chatWorkflow = createWorkflow({
     history: z.array(z.any()),
     userId: z.string().optional(),
     language: z.string(),
-    apiKey: z.string().optional(),
+    // Never the key itself: a run's input is stored and returned (ownKey/access.ts).
+    modelSource: z.enum(['own', 'platform']).optional(),
+    /** One message sent alone: no history in, nothing remembered. */
+    standalone: z.boolean().optional(),
     fetchInstance: z.any().optional(),
     currentPath: z.string().optional(),
     threadKey: z.string().optional()
@@ -685,6 +710,7 @@ const chatWorkflow = createWorkflow({
     reply: z.string(),
     intent: z.any().optional(),
     agentType: z.string().optional(),
+    modelId: z.string().optional(),
     navigation: z.any().optional(),
     timerAction: z.any().optional(),
     dataUpdate: z.any().optional(),

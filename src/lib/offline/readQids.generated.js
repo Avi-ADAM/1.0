@@ -492,6 +492,7 @@ export const READ_QIDS = [
   "outreachSchema",
   "outreachSentSince",
   "outreachToCount",
+  "ownAiKeyRead",
   "playbookDecision",
   "playbookOpenDecisions",
   "playbooksOfProject",

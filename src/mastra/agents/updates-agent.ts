@@ -1,6 +1,7 @@
 import { agentLanguageName, agentLanguageDirective } from '../lib/agentLanguage';
 import { Agent } from '@mastra/core/agent';
 import { createModelChain } from '../lib/createModel';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { getMyUpdatesTool } from '../tools/myUpdatesTool';
 import { findUserProjectsTool } from '../tools/findUserProjectsTool';
 import { SITE_CONTEXT } from '../../lib/bot/context.js';
@@ -16,7 +17,7 @@ import { toolResultGuard } from '../lib/toolResultGuard';
  * the heart show — so the agent's job is to choose, order and connect them, not
  * to reword figures it might get wrong.
  */
-export function createUpdatesAgent(apiKey: string, language: string = 'he', userId: string) {
+export function createUpdatesAgent(apiKey: ModelAccess, language: string = 'he', userId: string) {
   const model = createModelChain(apiKey);
 
   const languageName = agentLanguageName(language);

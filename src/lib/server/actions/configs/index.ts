@@ -53,6 +53,7 @@ import { updateProjectDetailsConfig } from './updateProjectDetails.js';
 import { proposeRikmaIdentityConfig } from './proposeRikmaIdentity.js';
 import { proposeSplitRuleConfig, counterSplitRuleConfig, counterTosplitDateConfig, getSplitCalendarConfig } from './splitSchedule.js';
 import { proposeRikmaToolsConfig } from './rikmaTools.js';
+import { deleteOwnAiKeyConfig, saveOwnAiKeyConfig, testOwnAiKeyConfig } from './ownAiKey.js';
 import { counterDecisionConfig } from './counterDecision.js';
 import { checkRikmaSlugConfig } from './checkRikmaSlug.js';
 import { setRikmaCurrencyConfig } from './setRikmaCurrency.js';
@@ -367,6 +368,9 @@ export function registerAllActions(): void {
   registerAction(counterSplitRuleConfig);
   // Which tools the rikma has (PLAN_PLUGINS)
   registerAction(proposeRikmaToolsConfig);
+  registerAction(saveOwnAiKeyConfig);
+  registerAction(testOwnAiKeyConfig);
+  registerAction(deleteOwnAiKeyConfig);
   // A counter-proposal on a rikma-settings Decision (PLAN_NEGOTIATION_EVERYWHERE N2)
   registerAction(counterDecisionConfig);
   registerAction(counterTosplitDateConfig);
@@ -774,6 +778,9 @@ export {
   proposeSplitRuleConfig,
   counterSplitRuleConfig,
   proposeRikmaToolsConfig,
+  saveOwnAiKeyConfig,
+  testOwnAiKeyConfig,
+  deleteOwnAiKeyConfig,
   counterDecisionConfig,
   counterTosplitDateConfig,
   getSplitCalendarConfig,

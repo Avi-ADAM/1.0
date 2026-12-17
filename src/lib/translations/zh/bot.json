@@ -78,5 +78,27 @@
     "voteFor": "赞成",
     "voteAgainst": "反对",
     "voteAbstain": "弃权"
+  },
+  "ownKey": {
+    "answeredByOwn": "这里由 {{provider}} 回答，使用你自己的密钥。",
+    "answeredByOwnUnknown": "这个聊天使用你自己的密钥。",
+    "answeredBySite": "这里由网站的模型回答。",
+    "answeredBySiteNamed": "这里由网站的模型（{{provider}}）回答。",
+    "change": "更改",
+    "notSent": "聊天已停止，你的消息没有转给网站的模型。",
+    "toSettings": "密钥设置",
+    "sendOnce": "用网站的模型发送这条消息",
+    "sendOnceNote": "只发送这一条消息，不包含其余聊天内容。之后的消息仍使用你自己的密钥。",
+    "legacyDoor": "此账户已连接个人 AI 密钥。请使用聊天页面。",
+    "fail": {
+      "invalidKey": "服务商没有接受你的密钥。它可能已被撤销或更换。",
+      "noCredit": "你在服务商的账户没有余额，或尚未设置付费。",
+      "notAllowed": "你的密钥无权使用聊天所用的模型。",
+      "rateLimited": "服务商正在限制你的密钥的使用频率。请一分钟后再试。",
+      "modelUnavailable": "你在服务商的账户里无法使用聊天所用的模型。",
+      "providerDown": "服务商没有响应。请稍后再试。",
+      "rejected": "服务商拒绝了请求。",
+      "unreadable": "我们无法读取你保存的密钥。请稍后再试；如果反复出现，请重新连接密钥。"
+    }
   }
 }

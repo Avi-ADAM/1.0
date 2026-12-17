@@ -8,7 +8,7 @@
    * `response.components` away, so the timer agent's promise that "an edit card
    * will appear in this response" was simply untrue wherever it was made.
    */
-  import type { ChatComponent } from '$lib/types/chat';
+  import type { ChatComponent, ChatSendOptions } from '$lib/types/chat';
   import { get } from 'svelte/store';
   import { t } from '$lib/translations';
   import VotingCard from './components/VotingCard.svelte';
@@ -16,11 +16,12 @@
   import MissionList from './components/MissionList.svelte';
   import TimerEditCard from './components/TimerEditCard.svelte';
   import ProductList from './components/ProductList.svelte';
+  import OwnKeyStopped from './components/OwnKeyStopped.svelte';
 
   let {
     components = [],
     onAction = () => {}
-  }: { components?: ChatComponent[]; onAction?: (text: string) => void } = $props();
+  }: { components?: ChatComponent[]; onAction?: (text: string, options?: ChatSendOptions) => void } = $props();
 
   function handleVote(option: string, proposal: string) {
     onAction(get(t)('bot.card.voteCommand', { option, proposal }));
@@ -38,5 +39,7 @@
     <TimerEditCard {...comp.props as any} />
   {:else if comp.type === 'product_list'}
     <ProductList {...comp.props as any} />
+  {:else if comp.type === 'own_key_stopped'}
+    <OwnKeyStopped {...comp.props as any} {onAction} />
   {/if}
 {/each}

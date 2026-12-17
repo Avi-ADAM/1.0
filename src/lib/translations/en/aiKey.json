@@ -1,0 +1,54 @@
+{
+  "row": {
+    "title": "Your own AI key for the chat",
+    "desc": "Your chats with the site's assistant run on your own account with an AI provider, instead of the site's models.",
+    "cta": "Connect and manage"
+  },
+  "back": "Back to settings",
+  "title": "Your own AI key for the chat",
+  "intro": "By default the site's assistant answers through Google's Gemini, on its free tier. Under Google's terms, content sent on that tier can be used to improve its products, and human reviewers may read it. Connect a key here and your chats go only to the provider you chose.",
+  "off": "Connecting your own key is not available on this site yet.",
+  "unknown": "We could not check whether you have a key connected. Refresh the page in a moment.",
+  "saved": {
+    "title": "Connected: {{provider}}",
+    "ending": "The key ends in",
+    "tested": "Last checked: {{date}}"
+  },
+  "test": "Test the key",
+  "testing": "Testing…",
+  "works": "The key works.",
+  "savedNow": "The key was tested and saved. The chat now runs on it.",
+  "remove": "Delete the key",
+  "removeAsk": "Delete the key? Your next chats will run on the site's models.",
+  "removeYes": "Yes, delete",
+  "removeNo": "Keep it",
+  "removed": "The key was deleted. The chat now runs on the site's models.",
+  "form": {
+    "titleNew": "Connect a key",
+    "titleReplace": "Replace the key",
+    "provider": "Provider",
+    "key": "API key",
+    "getKey": "Create a key at {{provider}}",
+    "save": "Test and save",
+    "note": "Before saving, one small request goes to the provider to check that the key works. The key is stored encrypted and cannot be shown again after saving, only its last four characters."
+  },
+  "gemini": "Note: a Gemini key from a free project falls under the same terms, including use of the content and human review. To avoid that you need a key from a Google project with active billing.",
+  "uses": {
+    "title": "What runs on your key, and what does not",
+    "own": "On your key: your chats with the assistant, in the floating window and on the chat page.",
+    "siteTitle": "Still on the site's models:",
+    "site1": "The Telegram bot.",
+    "site2": "Writing help: wishes, mission descriptions, planning, business import and CVs.",
+    "site3": "Transcribing recordings.",
+    "site4": "Translation, search and matching.",
+    "kept": "The conversation itself is still stored on the site's servers, so the assistant can remember it.",
+    "cost": "The provider charges you for the use, at its own prices.",
+    "stop": "If the key fails, the chat stops and says why. No message goes to the site's models without your click."
+  },
+  "err": {
+    "shape": "This does not look like an API key. Check that you copied all of it.",
+    "provider": "This key belongs to another provider. Choose the matching one.",
+    "tooMany": "Too many tests. Try again in a few minutes.",
+    "generic": "We could not complete this. Try again in a moment."
+  }
+}

@@ -174,13 +174,19 @@ export interface ChatMemoryScope {
  * forged id from one user can never address another user's thread. Memory also
  * enforces thread↔resource ownership on read.
  *
+ * A conversation on the member's own AI key is a separate world: its own thread
+ * and its own working memory. Replaying it to the platform's models after the
+ * key is removed would send them exactly what the member kept from them. The `.`
+ * cannot appear in a client's thread id, so no id reaches across.
+ *
  * Returns undefined for anonymous users: no stable identity, nothing to
  * remember, and nothing that may be written to another user's profile.
  */
 export function buildChatMemoryScope(
   userId: string | undefined | null,
   clientThreadKey?: string | null,
-  metadata?: Record<string, unknown>
+  metadata?: Record<string, unknown>,
+  modelSource: 'own' | 'platform' = 'platform'
 ): ChatMemoryScope | undefined {
   if (!chatMemoryEnabled) return undefined;
   if (!userId || userId === 'anonymous') return undefined;
@@ -189,7 +195,7 @@ export function buildChatMemoryScope(
     clientThreadKey && THREAD_KEY.test(clientThreadKey) ? clientThreadKey : 'default';
 
   return {
-    thread: { id: `u${userId}-${key}`, metadata },
-    resource: `user-${userId}`
+    thread: { id: modelSource === 'own' ? `u${userId}.own-${key}` : `u${userId}-${key}`, metadata },
+    resource: modelSource === 'own' ? `user-${userId}.own` : `user-${userId}`
   };
 }

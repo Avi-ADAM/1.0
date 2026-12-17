@@ -508,6 +508,9 @@ export type ActionKey =
   | 'dismissNotice'
   | 'restoreNotice'
   | 'saveNoticePrefs'
+  | 'saveOwnAiKey'
+  | 'testOwnAiKey'
+  | 'deleteOwnAiKey'
   | 'dismissSelfNomination'
   | 'declineAskmRequest'
   | 'createSale'
@@ -847,6 +850,13 @@ export function actionErrorText(res: unknown, fallback = 'failed'): string {
   return message || fallback;
 }
 
+/** Parameters as the console may show them: a member's own AI key is never printed. */
+export function printableParams(actionKey: string, params: unknown): unknown {
+  return actionKey.endsWith('OwnAiKey') && params && typeof params === 'object' && 'key' in params
+    ? { ...params, key: '[hidden]' }
+    : params;
+}
+
 export async function executeAction<K extends ActionKey>(
   actionKey: K,
   params: K extends keyof ActionParamsMap ? ActionParamsMap[K] : Record<string, any>,
@@ -859,7 +869,7 @@ export async function executeAction<K extends ActionKey>(
   const fetchFn = options.fetch || fetch;
 
   try {
-    console.log(`[ActionClient] Executing action: ${actionKey}`, params);
+    console.log(`[ActionClient] Executing action: ${actionKey}`, printableParams(actionKey, params));
 
     const response = await fetchFn('/api/action', {
       method: 'POST',

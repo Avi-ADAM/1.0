@@ -330,7 +330,7 @@ export class StrapiClient {
           status: response.status,
           statusText: response.statusText,
           endpoint: this.endpoint,
-          variables: JSON.stringify(variables, null, 2),
+          variables: JSON.stringify(withoutSealed(variables), null, 2),
           responseBody: JSON.stringify(responseBody, null, 2)
         });
 
@@ -341,7 +341,7 @@ export class StrapiClient {
             status: response.status,
             statusText: response.statusText,
             queryId,
-            variables,
+            variables: withoutSealed(variables),
             responseBody
           }
         }]);
@@ -354,7 +354,7 @@ export class StrapiClient {
       if (result.errors && result.errors.length > 0) {
         console.error('[STRAPI_CLIENT] GraphQL Error Details:', {
           queryId,
-          variables: JSON.stringify(variables, null, 2),
+          variables: JSON.stringify(withoutSealed(variables), null, 2),
           query: query.substring(0, 200) + '...',
           errors: JSON.stringify(result.errors, null, 2)
         });
@@ -364,7 +364,7 @@ export class StrapiClient {
           extensions: {
             ...err.extensions,
             queryId,
-            variables
+            variables: withoutSealed(variables)
           }
         })));
       }
@@ -384,7 +384,7 @@ export class StrapiClient {
       console.error('[STRAPI_CLIENT] Network Error Details:', {
         queryId,
         endpoint: this.endpoint,
-        variables: JSON.stringify(variables, null, 2),
+        variables: JSON.stringify(withoutSealed(variables), null, 2),
         error: error instanceof Error ? error.message : String(error),
         cause: cause instanceof Error
           ? { message: cause.message, code: (cause as any).code, stack: cause.stack }
@@ -398,11 +398,19 @@ export class StrapiClient {
         extensions: {
           code: 'NETWORK_ERROR',
           queryId,
-          variables
+          variables: withoutSealed(variables)
         }
       }]);
     }
   }
+}
+
+/**
+ * A query's variables as they may be logged or put on an error: without a
+ * `cipher`, the sealed copy of a member's own AI key (qidsOwnAiKey.js).
+ */
+export function withoutSealed(variables: Record<string, any>): Record<string, any> {
+  return variables && 'cipher' in variables ? { ...variables, cipher: '[sealed]' } : variables;
 }
 
 /**

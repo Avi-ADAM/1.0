@@ -1,6 +1,7 @@
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { browser } from '$app/environment';
 import type { ChatComponent } from '$lib/types/chat';
+import type { ChatAiSource } from '$lib/ai/ownKey';
 
 export interface BotMessage {
   text: string;
@@ -12,6 +13,12 @@ export interface BotMessage {
    * would appear is still there after a reload.
    */
   components?: ChatComponent[];
+  /**
+   * Said on the member's own AI key (PLAN_OWN_AI_KEY). The history goes back to
+   * the server with every message; the server drops these from any turn the
+   * site's own models answer, so removing the key does not send them there.
+   */
+  own?: boolean;
 }
 
 const STORAGE_KEY = 'bot_message_history';
@@ -74,6 +81,13 @@ function createChatStore() {
     addMessage(msg: BotMessage) {
       update((msgs) => [...msgs, msg]);
     },
+    /** The last thing the member wrote went to their own AI key — see `BotMessage.own`. */
+    markLastUserOwn() {
+      update((msgs) => {
+        const i = msgs.findLastIndex((m) => m.user);
+        return i < 0 ? msgs : msgs.map((m, at) => (at === i ? { ...m, own: true } : m));
+      });
+    },
     /** Current server-side conversation id — send it with every chat request. */
     threadId() {
       return readThreadId();
@@ -90,3 +104,28 @@ function createChatStore() {
 }
 
 export const chatMessages = createChatStore();
+
+/**
+ * Who answers this member's chat, for the line above the input. Null = nothing
+ * to show: a guest, or a site where connecting a key is not available.
+ */
+export const chatAi = writable<ChatAiSource | null>(null);
+
+export async function loadChatAi() {
+  try {
+    const res = await fetch('/api/ai-key');
+    chatAi.set(res.ok ? ((await res.json()).ai ?? null) : null);
+  } catch {
+    chatAi.set(null);
+  }
+}
+
+/** Takes the answer's own account of who gave it; returns whether it was the member's key. */
+export function noteChatAi(ai: ChatAiSource | undefined): boolean {
+  const own = ai?.source === 'own';
+  if (ai && (own || get(chatAi))) chatAi.set(ai);
+  return own;
+}
+
+/** No answer came back: assume the key was used unless we know otherwise. */
+export const lastKnownOwn = (): boolean => get(chatAi)?.source === 'own';

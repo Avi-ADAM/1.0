@@ -1,6 +1,7 @@
 import { agentLanguageName, agentLanguageDirective } from '../lib/agentLanguage';
 import { Agent } from '@mastra/core/agent';
 import { createModelChain } from '../lib/createModel';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
 import {
   getMissionDetailsTool,
@@ -138,7 +139,7 @@ History & Statistics
 }
 
 export function createTimerAgent(
-  apiKey: string,
+  apiKey: ModelAccess,
   language: string = 'he',
   userId: string
 ) {

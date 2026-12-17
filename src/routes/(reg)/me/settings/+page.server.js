@@ -3,6 +3,7 @@
 // in sync too.
 import { load as meLoad } from '../+page.server.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
+import { ownKeysEnabled } from '$lib/server/ai/ownKey/crypto';
 
 /**
  * The member's own spelling of their name per script (PLAN_UGC_TRANSLATION
@@ -33,5 +34,5 @@ export async function load(event) {
     meLoad(event),
     loadNameScripts(event.locals.uid, event.fetch)
   ]);
-  return { ...base, nameScripts };
+  return { ...base, nameScripts, ownAiKeyEnabled: ownKeysEnabled() };
 }

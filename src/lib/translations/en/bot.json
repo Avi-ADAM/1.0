@@ -78,5 +78,27 @@
     "voteFor": "For",
     "voteAgainst": "Against",
     "voteAbstain": "Abstain"
+  },
+  "ownKey": {
+    "answeredByOwn": "Answering here: {{provider}}, on your own key.",
+    "answeredByOwnUnknown": "This chat runs on your own key.",
+    "answeredBySite": "Answering here: the site's models.",
+    "answeredBySiteNamed": "Answering here: the site's models ({{provider}}).",
+    "change": "Change",
+    "notSent": "The chat stopped, and your message was not passed to the site's models.",
+    "toSettings": "Key settings",
+    "sendOnce": "Send this message through the site's model",
+    "sendOnceNote": "Only this message is sent, without the rest of the chat. Your next messages still run on your own key.",
+    "legacyDoor": "A personal AI key is connected to this account. Use the chat page instead.",
+    "fail": {
+      "invalidKey": "The provider did not accept your key. It may have been revoked or replaced.",
+      "noCredit": "Your account with the provider has no credit, or billing is not set up.",
+      "notAllowed": "Your key is not allowed to use the chat's model.",
+      "rateLimited": "The provider is limiting how fast your key can be used. Try again in a minute.",
+      "modelUnavailable": "The chat's model is not available in your account with the provider.",
+      "providerDown": "The provider did not answer. Try again in a moment.",
+      "rejected": "The provider refused the request.",
+      "unreadable": "We could not read your saved key. Try again in a moment, and if it keeps happening, connect the key again."
+    }
   }
 }

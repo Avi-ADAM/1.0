@@ -1,0 +1,54 @@
+{
+  "row": {
+    "title": "Votre propre clé d’IA pour le chat",
+    "desc": "Vos échanges avec l’assistant du site passent par votre compte chez un fournisseur d’IA, au lieu des modèles du site.",
+    "cta": "Connecter et gérer"
+  },
+  "back": "Retour aux réglages",
+  "title": "Votre propre clé d’IA pour le chat",
+  "intro": "Par défaut, l’assistant du site répond avec Gemini de Google, dans son offre gratuite. Selon les conditions de Google, le contenu envoyé dans cette offre peut servir à améliorer ses produits et être lu par des réviseurs humains. Si vous connectez une clé ici, vos échanges vont uniquement au fournisseur choisi.",
+  "off": "Il n’est pas encore possible de connecter votre propre clé sur ce site.",
+  "unknown": "Nous n’avons pas pu vérifier si une clé est connectée. Actualisez la page dans un instant.",
+  "saved": {
+    "title": "Connecté : {{provider}}",
+    "ending": "La clé se termine par",
+    "tested": "Dernière vérification : {{date}}"
+  },
+  "test": "Tester la clé",
+  "testing": "Test en cours…",
+  "works": "La clé fonctionne.",
+  "savedNow": "La clé a été testée et enregistrée. Le chat l’utilise désormais.",
+  "remove": "Supprimer la clé",
+  "removeAsk": "Supprimer la clé ? Vos prochains échanges passeront par les modèles du site.",
+  "removeYes": "Oui, supprimer",
+  "removeNo": "La garder",
+  "removed": "La clé a été supprimée. Le chat utilise maintenant les modèles du site.",
+  "form": {
+    "titleNew": "Connecter une clé",
+    "titleReplace": "Remplacer la clé",
+    "provider": "Fournisseur",
+    "key": "Clé API",
+    "getKey": "Créer une clé chez {{provider}}",
+    "save": "Tester et enregistrer",
+    "note": "Avant l’enregistrement, une petite requête est envoyée au fournisseur pour vérifier que la clé fonctionne. La clé est conservée chiffrée et ne peut plus être affichée ensuite, sauf ses quatre derniers caractères."
+  },
+  "gemini": "Attention : une clé Gemini issue d’un projet gratuit est soumise aux mêmes conditions, y compris l’utilisation du contenu et la relecture humaine. Pour l’éviter, il faut une clé d’un projet Google avec facturation active.",
+  "uses": {
+    "title": "Ce qui passe par votre clé, et ce qui n’y passe pas",
+    "own": "Par votre clé : vos échanges avec l’assistant, dans la fenêtre flottante et sur la page du chat.",
+    "siteTitle": "Toujours par les modèles du site :",
+    "site1": "Le bot Telegram.",
+    "site2": "L’aide à la rédaction : souhaits, descriptions de missions, planification, import d’entreprise et CV.",
+    "site3": "La transcription des enregistrements.",
+    "site4": "La traduction, la recherche et les correspondances.",
+    "kept": "La conversation reste enregistrée sur les serveurs du site, pour que l’assistant s’en souvienne.",
+    "cost": "Le fournisseur vous facture l’utilisation selon ses tarifs.",
+    "stop": "Si la clé échoue, le chat s’arrête et explique pourquoi. Aucun message ne passe aux modèles du site sans votre clic."
+  },
+  "err": {
+    "shape": "Cela ne ressemble pas à une clé API. Vérifiez que vous l’avez copiée en entier.",
+    "provider": "Cette clé appartient à un autre fournisseur. Choisissez celui qui correspond.",
+    "tooMany": "Trop de tests. Réessayez dans quelques minutes.",
+    "generic": "L’action n’a pas abouti. Réessayez dans un instant."
+  }
+}

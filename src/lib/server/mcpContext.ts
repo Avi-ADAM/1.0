@@ -80,6 +80,11 @@ export interface McpContext {
    * is never screened here.
    */
   promptGuard?: 'off' | 'log' | 'block';
+  /**
+   * Whose key this chat turn runs on (PLAN_OWN_AI_KEY). A tool that builds
+   * another agent resolves its key with `modelAccessFor(modelSource)`.
+   */
+  modelSource?: 'own' | 'platform';
 }
 
 import { AsyncLocalStorage } from 'node:async_hooks';

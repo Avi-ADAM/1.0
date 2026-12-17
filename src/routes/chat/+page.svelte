@@ -5,8 +5,9 @@
   import { browser, dev } from '$app/environment';
   import { locale, t } from '$lib/translations';
   import { idPr } from '$lib/stores/idPr';
-  import { chatMessages, type BotMessage } from '$lib/stores/chatStore';
-  import type { ChatMessage, ChatComponent } from '$lib/types/chat';
+  import { chatMessages, lastKnownOwn, loadChatAi, noteChatAi, type BotMessage } from '$lib/stores/chatStore';
+  import type { ChatMessage, ChatComponent, ChatSendOptions } from '$lib/types/chat';
+  import ChatAiLine from '$lib/chat/ChatAiLine.svelte';
   import MessageRenderer from '$lib/chat/MessageRenderer.svelte';
 
   // ── State ─────────────────────────────────────────────────────
@@ -65,7 +66,8 @@
         // The cards belong to the message. Dropping them here is what made a
         // promised edit card vanish the moment the popup handed over to this
         // page (or the page was reloaded).
-        components: m.components ?? []
+        components: m.components ?? [],
+        ...(m.own ? { own: true } : {})
       }));
     }
 
@@ -80,6 +82,7 @@
       ];
     }
 
+    if (userId) loadChatAi();
     scrollToBottom();
   });
 
@@ -102,6 +105,11 @@
     textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
   }
 
+  /** This message went to the member's own AI key — see `BotMessage.own`. */
+  function markOwn(id: string) {
+    messages = messages.map((m) => (m.id === id ? { ...m, own: true } : m));
+  }
+
   function syncToStore() {
     // Sync expanded page messages back to shared store
     chatMessages.set(
@@ -110,7 +118,8 @@
         .map((m) => ({
           text: m.content,
           user: m.role === 'user',
-          ...(m.components?.length ? { components: m.components } : {})
+          ...(m.components?.length ? { components: m.components } : {}),
+          ...(m.own ? { own: true } : {})
         }))
     );
   }
@@ -124,7 +133,7 @@
   }
 
   // ── Send message ──────────────────────────────────────────────
-  async function send(text?: string) {
+  async function send(text?: string, { platformOnce = false }: ChatSendOptions = {}) {
     const content = (text ?? input).trim();
     if (!content || loading) return;
     input = '';
@@ -150,24 +159,32 @@
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          messages: messages.map((m) => ({ role: m.role, content: m.content })),
+          messages: messages.map((m) => ({
+            role: m.role,
+            content: m.content,
+            ...(m.own ? { own: true } : {})
+          })),
           userId,
           lang: userLang,
           currentPath: page.url.pathname,
           // Server-side conversation thread (Mastra memory). Shared with the
           // Bot popup; `clearChat` mints a new one.
-          threadId: chatMessages.threadId()
+          threadId: chatMessages.threadId(),
+          ...(platformOnce ? { platformOnce } : {})
         })
       });
 
       const data = await res.json();
+      const own = noteChatAi(data.ai);
+      if (own) markOwn(userMsg.id);
 
       const botMsg: ChatMessage = {
         id: crypto.randomUUID(),
         role: 'assistant',
         content: data.content,
         time: now(),
-        components: data.components ?? []
+        components: data.components ?? [],
+        ...(own ? { own } : {})
       };
       messages = [...messages, botMsg];
 
@@ -180,6 +197,7 @@
       }
     } catch (error) {
       console.log('❌ Error in chat API', error);
+      if (!platformOnce && lastKnownOwn()) markOwn(userMsg.id);
       messages = [
         ...messages,
         {
@@ -372,6 +390,7 @@
       </div>
     {/if}
 
+    {#if userId}<ChatAiLine class="chat-ai" />{/if}
     <div class="input-row">
       <div class="input-wrap">
         <textarea dir="auto"
@@ -794,6 +813,13 @@
     border-top-color: #000;
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
+  }
+
+  .footer :global(.chat-ai) {
+    max-width: 800px;
+    margin: 0 auto 8px;
+    font-size: 12px;
+    color: var(--text-2);
   }
 
   .footer-hint {

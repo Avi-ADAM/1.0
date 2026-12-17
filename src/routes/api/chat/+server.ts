@@ -10,6 +10,9 @@ import { resolveChatIdentity } from '$lib/server/chatIdentity';
 import { promptGuardMode, screenUserMessage } from '$lib/server/ai/promptGuard';
 import { guardDetector } from '../../../mastra/lib/toolResultGuard';
 import { traced } from '../../../mastra/lib/observability';
+import { OWN_KEY_PROVIDER_INFO, type ChatAiSource, type OwnKeyFailure } from '$lib/ai/ownKey';
+import { runWithModelAccess, type OwnKeyAccess } from '$lib/server/ai/ownKey/access';
+import { ownKeyOf } from '$lib/server/ai/ownKey/service';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': 'https://www.1lev1.com',
@@ -51,6 +54,26 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
     rawMessages = [...legacyHistory, { role: 'user', content: body.payload.text }];
   }
 
+  // Whose key answers (PLAN_OWN_AI_KEY). A member who connected one is answered
+  // by that provider or not at all: every failure below ends in `ownKeyStopped`,
+  // never on the platform's models. `platformOnce` is the member's own click on
+  // "send this one message through the site's model".
+  const platformOnce = body.platformOnce === true;
+  let ownKey: OwnKeyAccess | undefined;
+  if (userId && !platformOnce) {
+    try {
+      ownKey = await ownKeyOf(String(userId));
+    } catch {
+      return ownKeyStopped(tr, 'unreadable', lastTextOf(rawMessages), null);
+    }
+  }
+  const ownProvider = ownKey ? OWN_KEY_PROVIDER_INFO[ownKey.provider].name : null;
+
+  // What was said on the member's own key stays off the platform's models even
+  // after the key is gone; a one-off message goes alone.
+  if (platformOnce) rawMessages = rawMessages.slice(-1);
+  else if (!ownKey) rawMessages = rawMessages.filter((m: any, i: number) => !m.own || i === rawMessages.length - 1);
+
   // Preserve rich history for Mastra agents (essential for Gemini thought signatures)
   const history = rawMessages.map((m: any) => ({
     text: m.content,
@@ -75,7 +98,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
   const guardMode = promptGuardMode(env.PROMPT_GUARD);
   if (guardMode !== 'off') {
     // Lite models first, falling through the chain on quota/503; null = no provider.
-    const detect = guardDetector(env.GEMINI_API_KEY);
+    const detect = guardDetector(ownKey ?? env.GEMINI_API_KEY);
     const screening = screenUserMessage(lastUserMessage.content, guardMode, detect, {
       userId: userId ? String(userId) : null,
       path: currentPath
@@ -88,7 +111,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
         content: tr('bot.promptGuardBlocked'),
         reply: tr('bot.promptGuardBlocked'),
         components: [],
-        agentType: 'promptGuard'
+        agentType: 'promptGuard',
+        ai: aiSource(ownProvider)
       }, { headers: corsHeaders });
     }
   }
@@ -178,6 +202,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
       currentPath,
       lang,
       promptGuard: guardMode,
+      modelSource: ownKey ? 'own' : 'platform',
     });
 
     console.log('🚀 Executing Mastra workflow for rich chat');
@@ -189,24 +214,35 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
         history: history.slice(0, -1),
         userId: userId?.toString() || 'anonymous',
         language: lang,
-        apiKey: env.GEMINI_API_KEY,
+        // Never a key here: Mastra stores a run's input and returns it when the run fails.
+        modelSource: ownKey ? ('own' as const) : ('platform' as const),
+        standalone: platformOnce,
         fetchInstance: fetch,
         currentPath,
         threadKey
       }
     };
 
-    let result = await run.start(startParams);
-
-    if (result.status === 'suspended') {
-      result = await run.resume(startParams);
-    }
+    const result = await runWithModelAccess(ownKey, async () => {
+      const first = await run.start(startParams);
+      return first.status === 'suspended' ? await run.resume(startParams) : first;
+    });
 
     console.log('✅ Workflow completed');
-    const outputData = result.result || result.outputData || result.data || result;
+    if (result.status === 'failed' && ownKey) {
+      console.warn(`[own-key] chat stopped: provider=${ownKey.provider} reason=${ownKey.failure ?? 'unknown'}`);
+      return ownKeyStopped(tr, ownKey.failure ?? 'rejected', lastUserMessage.content, ownProvider);
+    }
+    // An agent can swallow the provider's refusal and hand back nothing.
+    if (ownKey?.failure && !(result as any).result?.reply && !(result as any).result?.navigation && !(result as any).result?.timerAction) {
+      console.warn(`[own-key] chat stopped: provider=${ownKey.provider} reason=${ownKey.failure}`);
+      return ownKeyStopped(tr, ownKey.failure, lastUserMessage.content, ownProvider);
+    }
+    // A failed run carries its input and steps; none of that is the browser's.
+    const outputData = result.status === 'failed' ? {} : result.result || result.outputData || result.data || result;
     
     if (result.status === 'failed') {
-      const err = outputData?.error || result.error;
+      const err = result.error as any;
       const step = result.stepExecutionPath?.at(-1);
       console.error(`❌ Workflow failed @ ${step}: [${err?.name}] ${err?.message}`);
       if (err?.url) console.error(`   → URL: ${err.url} | status: ${err?.statusCode}`);
@@ -226,7 +262,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
             ? '' 
             : tr('bot.responseProcessingError'),
       reply: outputData.reply ?? '',
-      agentType: outputData.agentType || 'workflow'
+      agentType: outputData.agentType || 'workflow',
+      ai: aiSource(ownProvider, outputData.modelId)
     };
 
     // pass through specific enrichments (backwards compatibility)
@@ -257,6 +294,10 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
     console.log('📤 Workflow response: content=', String(response.content).slice(0, 80), '| nav=', !!response.navigation, '| timer=', !!response.timerAction);
     return json(response, { headers: corsHeaders });
   } catch (error) {
+    if (ownKey) {
+      console.warn(`[own-key] chat stopped: provider=${ownKey.provider} reason=${ownKey.failure ?? 'unknown'}`);
+      return ownKeyStopped(tr, ownKey.failure ?? 'rejected', lastUserMessage.content, ownProvider);
+    }
     console.error('❌ Chat API Error:', error);
     return json(
       {
@@ -271,6 +312,36 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
   }
 };
 
+
+// ── Whose model answered ─────────────────────────────────
+function aiSource(ownProvider: string | null, modelId?: unknown): ChatAiSource {
+  if (ownProvider) return { source: 'own', provider: ownProvider };
+  // The platform's chain can end on another provider than it started on.
+  const id = String(modelId ?? '').toLowerCase();
+  return { source: 'platform', provider: id.includes('gemini') ? 'Google Gemini' : id.includes('llama-3.3') ? 'Groq' : null };
+}
+
+const lastTextOf = (messages: any[]): string =>
+  String([...messages].reverse().find((m) => m.role === 'user')?.content ?? '');
+
+/**
+ * The member's own key did not answer: say why, and stop. The card offers the
+ * settings page and, as a deliberate click, this one message through the site's
+ * model.
+ */
+function ownKeyStopped(tr: (k: string) => string, reason: OwnKeyFailure, text: string, provider: string | null) {
+  const content = tr(`bot.ownKey.fail.${reason}`);
+  return json(
+    {
+      content,
+      reply: content,
+      components: [{ type: 'own_key_stopped', props: { text } }],
+      agentType: 'ownKeyStopped',
+      ai: { source: 'own', provider } satisfies ChatAiSource
+    },
+    { headers: corsHeaders }
+  );
+}
 
 // ── Timer interval edit component detection ──────────────
 // Matches intent to edit/correct timer times regardless of exact phrasing.

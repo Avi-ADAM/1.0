@@ -6,9 +6,10 @@
   import Spinner from '$lib/celim/Spinner.svelte';
   import { browser, dev } from '$app/environment';
   import { page } from '$app/stores';
-  import { chatMessages } from '$lib/stores/chatStore';
+  import { chatMessages, lastKnownOwn, loadChatAi, noteChatAi } from '$lib/stores/chatStore';
   import DemoRequest from '$lib/components/main/DemoRequest.svelte';
   import ChatComponents from '$lib/chat/ChatComponents.svelte';
+  import ChatAiLine from '$lib/chat/ChatAiLine.svelte';
   import { ambientAnimates } from '$lib/stores/motion.js';
 
   let { data } = $props();
@@ -16,6 +17,11 @@
   let isOnChatPage = $derived($page.url.pathname === '/chat');
 
   let visible = $state(false);
+
+  function toggle() {
+    visible = !visible;
+    if (visible && user) loadChatAi();
+  }
 
   // פתיחה לאורח: במקום לבקש ממנו לנסח שאלה, מציעים לו את שלושת המסלולים.
   // "התחברות" בכוונה לא כאן — היא כפתור קבוע בראש האתר, ומי שכבר יש לו חשבון
@@ -74,7 +80,7 @@
     return sendText(userInput);
   }
 
-  async function sendText(text) {
+  async function sendText(text, { platformOnce = false } = {}) {
     if (!text || !text.trim()) return;
 
     const currentInput = text;
@@ -91,7 +97,8 @@
         { text: currentInput, user: true }
       ].map((m) => ({
         role: m.user ? 'user' : 'assistant',
-        content: m.text
+        content: m.text,
+        ...(m.own ? { own: true } : {})
       }));
 
       const apiUrl = dev ? '/api/chat' : 'https://api.1lev1.com/api/chat';
@@ -111,12 +118,15 @@
           currentPath: $page.url.pathname,
           // Server-side conversation thread (Mastra memory) — same id as /chat,
           // so the popup and the full page continue one conversation.
-          threadId: chatMessages.threadId()
+          threadId: chatMessages.threadId(),
+          ...(platformOnce ? { platformOnce } : {})
         })
       });
 
       const responseData = await response.json();
       const replyText = responseData.content || responseData.reply;
+      const own = noteChatAi(responseData.ai);
+      if (own) chatMessages.markLastUserOwn();
 
       // The reply's cards ride along with it, so they survive a reload and a
       // hand-off to the full /chat page just like the text does.
@@ -127,7 +137,8 @@
         chatMessages.addMessage({
           text: replyText ?? '',
           user: false,
-          ...(components.length ? { components } : {})
+          ...(components.length ? { components } : {}),
+          ...(own ? { own } : {})
         });
       }
       if (responseData.navigation?.url) {
@@ -139,6 +150,7 @@
       }
     } catch (error) {
       console.error('Error sending message to bot:', error);
+      if (!platformOnce && lastKnownOwn()) chatMessages.markLastUserOwn();
       chatMessages.addMessage({ text: $t('bot.errorMessage'), user: false });
     } finally {
       loading = false;
@@ -167,7 +179,7 @@
          the 3D scene does: a visitor who paused motion, or asked the OS for
          less of it, or is on the business theme, gets a still button. -->
     <button
-      onclick={() => (visible = !visible)}
+      onclick={toggle}
       class="p-0 rounded-full shadow-lg {!visible && $ambientAnimates
         ? 'floating-button'
         : ''}"
@@ -301,7 +313,7 @@
                  response" was false on every page but /chat. -->
             {#if !message.user && message.components?.length}
               <div class="px-1">
-                <ChatComponents components={message.components} onAction={(text) => sendText(text)} />
+                <ChatComponents components={message.components} onAction={sendText} />
               </div>
             {/if}
           {/each}
@@ -316,6 +328,7 @@
           {/if}
         </div>
         <div class="p-3 border-t bg-gradient-to-r from-amber-50 to-rose-50">
+          {#if user}<ChatAiLine class="mb-2 px-1 text-xs text-gray-600" />{/if}
           <div class="flex items-center gap-2">
             <div class="flex-1 relative">
               <textarea

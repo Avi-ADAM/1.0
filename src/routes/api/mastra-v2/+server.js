@@ -6,6 +6,7 @@ import { createUnregisteredBotAgent } from '../../../mastra/agents/nonreg-bot.js
 import { DEFAULT_AGENT_MAX_STEPS } from '../../../mastra/lib/agent-response.js';
 import { setMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
+import { refuseOwnKeyMember } from '$lib/server/ai/ownKey/service';
 
 export async function POST({ request, fetch, locals }) {
   const { payload, user } = await request.json();
@@ -13,6 +14,8 @@ export async function POST({ request, fetch, locals }) {
   // Identity is the signed session only — the workflow's tools run with
   // `isInternalBot: true`, so a body `user.id` would let anyone act as anyone.
   const { userId } = resolveChatIdentity(locals, user?.id);
+  const refused = await refuseOwnKeyMember(userId, lang);
+  if (refused) return refused;
 
   // await locale.set(lang);
   // await loadTranslations(lang);
@@ -111,7 +114,6 @@ export async function POST({ request, fetch, locals }) {
         history: payload.history || [],
         userId,
         language: lang,
-        apiKey: env.GEMINI_API_KEY,
         fetchInstance: fetch,
         currentPath: currentPath
       }
@@ -124,7 +126,6 @@ export async function POST({ request, fetch, locals }) {
           history: payload.history || [],
           userId,
           language: lang,
-          apiKey: env.GEMINI_API_KEY,
           fetchInstance: fetch,
           currentPath: currentPath
         }

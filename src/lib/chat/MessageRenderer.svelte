@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { ChatMessage } from '$lib/types/chat';
+  import type { ChatMessage, ChatSendOptions } from '$lib/types/chat';
   import ChatComponents from './ChatComponents.svelte';
 
   let {
     message,
     onAction
-  }: { message: ChatMessage; onAction: (text: string) => void } = $props();
+  }: { message: ChatMessage; onAction: (text: string, options?: ChatSendOptions) => void } = $props();
   const isUser = $derived(message.role === 'user');
 </script>
 

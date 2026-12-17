@@ -1,6 +1,7 @@
 import { agentLanguageName, agentLanguageDirective } from '../lib/agentLanguage';
 import { Agent } from '@mastra/core/agent';
 import { createModelChain } from '../lib/createModel';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { navigateToPageTool } from '../tools/navigateToPageTool';
 import { findUserProjectsTool } from '../tools/findUserProjectsTool';
 import { getSitePagesTool } from '../tools/siteNavigationTool';
@@ -9,7 +10,7 @@ import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
 import { toolResultGuard } from '../lib/toolResultGuard';
 
 export function createNavigationAgent(
-  apiKey: string,
+  apiKey: ModelAccess,
   language: string = 'he',
   userId: any = null
 ) {

@@ -4,6 +4,7 @@ import { startTimer, stopTimer } from '$lib/func/timers.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { env } from '$env/dynamic/private';
 import { SITE_CONTEXT, createGeminiClient } from '$lib/bot/context.js';
+import { refuseOwnKeyMember } from '$lib/server/ai/ownKey/service';
 
 const geminiApiKey = env.GEMINI_API_KEY;
 
@@ -183,11 +184,13 @@ console.log('prompt', prompt )
     }
 }
 
-export async function POST({ request, fetch, cookies }) {
+export async function POST({ request, fetch, cookies, locals }) {
   const { action, payload, user } = await request.json();
   const lang = user.lang || 'he';
   // Pinned to this request's language: see translatorFor.
   const tr = await translatorFor(lang);
+  const refused = await refuseOwnKeyMember(locals.uid ? String(locals.uid) : null, lang);
+  if (refused) return refused;
 
   try {
     if (action === 'ask') {

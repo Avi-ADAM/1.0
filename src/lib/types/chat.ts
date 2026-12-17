@@ -34,7 +34,7 @@ export interface TimerEditProps {
 export interface ChatComponent {
   // `timer_edit` and `product_list` were rendered by MessageRenderer but were
   // missing from this union, so the type said the timer card could not exist.
-  type: 'voting' | 'summary' | 'proposal' | 'mission_list' | 'timer_edit' | 'product_list';
+  type: 'voting' | 'summary' | 'proposal' | 'mission_list' | 'timer_edit' | 'product_list' | 'own_key_stopped';
   props:
     | VotingProps
     | { partnerships: PartnershipData[] }
@@ -49,4 +49,12 @@ export interface ChatMessage {
   content: string;
   time: string;
   components?: ChatComponent[];
+  /** Said on the member's own AI key — see `BotMessage.own` in chatStore. */
+  own?: boolean;
+}
+
+/** What a card may ask for along with the text it sends. */
+export interface ChatSendOptions {
+  /** The member chose to send this one message through the site's model. */
+  platformOnce?: boolean;
 }

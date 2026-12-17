@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { createTimerAgent } from '../agents/timer-agent';
 import { createNavigationAgent } from '../agents/navigation-agent';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
+import { modelAccessFor } from '../../lib/server/ai/ownKey/access';
 
 export const delegateToAgentTool = createTool({
   id: 'delegateToAgentTool',
@@ -51,7 +52,8 @@ export const delegateToAgentTool = createTool({
 
       // Create the appropriate agent
       let agent;
-      const apiKey = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+      // The turn's own key when the member has one; throws rather than fall back.
+      const apiKey = modelAccessFor(botContext.modelSource);
       const language = 'he'; // Default to Hebrew, could be passed as parameter
 
       switch (agentType) {

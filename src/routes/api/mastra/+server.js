@@ -6,12 +6,15 @@ import { DEFAULT_AGENT_MAX_STEPS } from '../../../mastra/lib/agent-response.ts';
 import { env } from '$env/dynamic/private';
 import { setMcpContext, clearMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
+import { refuseOwnKeyMember } from '$lib/server/ai/ownKey/service';
 
 export async function POST({ request, fetch, locals }) {
   const { action, payload, user } = await request.json();
   const lang = user?.lang || 'he';
   // Identity is the signed session only, never the body's `user.id`.
   const { userId } = resolveChatIdentity(locals, user?.id);
+  const refused = await refuseOwnKeyMember(userId, lang);
+  if (refused) return refused;
 
   await locale.set(lang);
   await loadTranslations(lang);

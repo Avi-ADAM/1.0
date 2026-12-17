@@ -1160,4 +1160,9 @@ export const qidsAccess = {
   'pluginDecisionCreate': { allow: ['serviceAdmin'] },
   'pluginDecisionRead': { allow: ['serviceAdmin'] },
   'pluginDecisionCounter': { allow: ['serviceAdmin'] },
+  // PLAN_OWN_AI_KEY — server-only: $lib/server/ai/ownKey/store. Never `user`: the read returns the envelope.
+  'ownAiKeyRead': { allow: ['serviceAdmin'] },
+  'ownAiKeyCreate': { allow: ['serviceAdmin'] },
+  'ownAiKeyUpdate': { allow: ['serviceAdmin'] },
+  'ownAiKeyDelete': { allow: ['serviceAdmin'] },
 };

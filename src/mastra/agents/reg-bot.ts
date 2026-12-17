@@ -23,10 +23,11 @@ import { botRikmaContextTool, botPlaybookTool } from '../tools/botRikmaTools';
 import { planProjectWorkTool, scanProjectDirectionsTool } from '../tools/planningTools';
 import { SITE_CONTEXT } from '../../lib/bot/context.js';
 import { createModelChain } from '../lib/createModel';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { toolResultGuard } from '../lib/toolResultGuard';
 
 export const createEnhancedBotAgent = (
-  apiKey: string,
+  apiKey: ModelAccess,
   lang: string = 'he',
   userId: string
 ) => {

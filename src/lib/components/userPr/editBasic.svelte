@@ -73,6 +73,7 @@
     translationPref,
     currencyPref,
     githubAccount,
+    ownAiKey,
     nameScripts,
     // Fields the parent renders inside a snippet (the name in other scripts)
     // are invisible to the snapshot below; the parent says when they differ
@@ -85,6 +86,7 @@
     nameScripts?: Snippet;
     currencyPref?: Snippet;
     githubAccount?: Snippet;
+    ownAiKey?: Snippet;
   } & Record<string, any> = $props();
 
   function section(id: string) {
@@ -555,6 +557,8 @@
   <!-- Connections — accounts, AI agents and keys that act for me -->
   <SettingsSection {...section('connections')}>
     {@render githubAccount?.()}
+
+    {@render ownAiKey?.()}
 
     <SettingsRow title="🤖 {$t('mcp.banner.title')}" desc={$t('mcp.banner.desc')}>
       {#snippet action()}

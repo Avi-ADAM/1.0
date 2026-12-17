@@ -1,6 +1,7 @@
 import { agentLanguageName, agentLanguageDirective } from '../lib/agentLanguage';
 import { Agent } from '@mastra/core/agent';
 import { createModelChain } from '../lib/createModel';
+import type { ModelAccess } from '../../lib/server/ai/ownKey/access';
 import { saleActionTool } from '../tools/saleActionTool';
 import { getChatMemory, workingMemoryInstructions } from '../lib/chatMemory';
 import { toolResultGuard } from '../lib/toolResultGuard';
@@ -44,7 +45,7 @@ When the user wants to report a sale:
 `;
 }
 
-export function createSaleAgent(apiKey: string, language: string = 'he', userId: string) {
+export function createSaleAgent(apiKey: ModelAccess, language: string = 'he', userId: string) {
   return new Agent({
     // Screens member-written text in tool results (PROMPT_GUARD).
     outputProcessors: [toolResultGuard(apiKey)],
