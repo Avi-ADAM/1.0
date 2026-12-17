@@ -13,6 +13,7 @@
 import crypto from 'crypto';
 import { clientSigningKey, clientSecretKey, b64url, fromB64url, safeEqual } from './secret.js';
 import { isAllowedRedirectUri } from './redirects.js';
+import { staticClient, type GrantType } from './staticClients.js';
 
 export interface ClientPayload {
   /** Registered redirect URIs, already allowlist-checked at registration. */
@@ -47,6 +48,42 @@ export function parseClientId(clientId: string): ClientPayload | null {
   } catch {
     return null;
   }
+}
+
+export interface OAuthClient {
+  client_name: string;
+  grant_types: readonly GrantType[];
+  /** Is this exact redirect_uri registered for the client? */
+  allowsRedirect(redirectUri: string): boolean;
+  /** Is the presented secret (or its absence) acceptable for the client? */
+  secretOk(presented: string | null | undefined): boolean;
+}
+
+/**
+ * The client behind a client_id, whichever way it was registered: by hand
+ * (staticClients.ts) or by itself at /oauth/register. A hand-registered client
+ * is confidential — it must present its secret — while a self-registered one
+ * may stay public and rest on PKCE alone.
+ */
+export function resolveClient(clientId: string): OAuthClient | null {
+  const fixed = staticClient(clientId);
+  if (fixed) {
+    return {
+      client_name: fixed.client_name,
+      grant_types: fixed.grant_types,
+      allowsRedirect: (uri) => fixed.redirect_uris.includes(uri),
+      secretOk: (presented) => !!presented && safeEqual(presented, fixed.secret)
+    };
+  }
+
+  const registered = parseClientId(clientId);
+  if (!registered) return null;
+  return {
+    client_name: registered.client_name,
+    grant_types: ['authorization_code'],
+    allowsRedirect: (uri) => isRegisteredRedirectUri(registered, uri),
+    secretOk: (presented) => clientSecretOk(clientId, presented)
+  };
 }
 
 /**

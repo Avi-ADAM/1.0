@@ -33,7 +33,8 @@ export function authorizationServerMetadata(url: URL) {
     token_endpoint: `${issuer}/oauth/token`,
     registration_endpoint: `${issuer}/oauth/register`,
     response_types_supported: ['code'],
-    grant_types_supported: ['authorization_code'],
+    // refresh_token is per client: only those in oauth/staticClients.ts have it.
+    grant_types_supported: ['authorization_code', 'refresh_token'],
     code_challenge_methods_supported: ['S256'],
     // PKCE is what actually protects the exchange; the secret-bearing methods
     // are advertised because ChatGPT and Gemini Enterprise insist on a

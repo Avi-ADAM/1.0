@@ -7,7 +7,7 @@
 
 import { redirect } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { parseClientId, isRegisteredRedirectUri } from '$lib/server/oauth/clients.js';
+import { resolveClient } from '$lib/server/oauth/clients.js';
 import { isSupportedMethod } from '$lib/server/oauth/pkce.js';
 import { signAuthRequest, redirectWith } from '$lib/server/oauth/authreq.js';
 
@@ -29,10 +29,10 @@ export const GET: RequestHandler = async ({ url, locals }) => {
   const redirectUri = q.get('redirect_uri') ?? '';
   const state = q.get('state');
 
-  const client = parseClientId(clientId);
+  const client = resolveClient(clientId);
   if (!client) return fatal('Unknown or malformed client_id. Register at /oauth/register first.');
   if (!redirectUri) return fatal('redirect_uri is required');
-  if (!isRegisteredRedirectUri(client, redirectUri)) {
+  if (!client.allowsRedirect(redirectUri)) {
     return fatal('redirect_uri does not match a registered URI for this client');
   }
 

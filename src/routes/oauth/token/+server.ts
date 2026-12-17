@@ -9,7 +9,9 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { redeemCode } from '$lib/server/oauth/codes.js';
 import { verifyChallenge } from '$lib/server/oauth/pkce.js';
-import { parseClientId, clientSecretOk } from '$lib/server/oauth/clients.js';
+import { resolveClient } from '$lib/server/oauth/clients.js';
+import { mintRefreshToken, readRefreshToken } from '$lib/server/oauth/refreshTokens.js';
+import { verifyApiKeyDetailed } from '$lib/server/apiKeys';
 import { safeEqual } from '$lib/server/oauth/secret.js';
 
 const NO_STORE = {
@@ -50,6 +52,43 @@ function clientCredentials(
   return { id, secret };
 }
 
+/**
+ * RFC 6749 §6. The api-key behind the token does not expire, so this returns
+ * the same key — after checking its owner has not revoked it.
+ */
+async function refresh(request: Request, params: Record<string, string>): Promise<Response> {
+  const payload = readRefreshToken(params.refresh_token);
+  if (!payload) return tokenError('invalid_grant', 'refresh_token is invalid');
+
+  const presented = clientCredentials(request, params);
+  if (presented.id && !safeEqual(presented.id, payload.clientId)) {
+    return tokenError('invalid_grant', 'refresh_token was not issued to this client');
+  }
+  const client = resolveClient(payload.clientId);
+  if (!client) return tokenError('invalid_client', 'client registration is no longer valid', 401);
+  if (!client.secretOk(presented.secret)) {
+    return tokenError('invalid_client', 'client_secret is missing or does not match this client_id', 401);
+  }
+  if (!client.grant_types.includes('refresh_token')) {
+    return tokenError('unauthorized_client', 'This client may not use refresh_token');
+  }
+
+  const key = await verifyApiKeyDetailed(payload.key);
+  if (!key || key.revoked) {
+    return tokenError('invalid_grant', 'The access behind this refresh_token was revoked');
+  }
+
+  return json(
+    {
+      access_token: payload.key,
+      token_type: 'Bearer',
+      scope: 'mcp',
+      refresh_token: params.refresh_token
+    },
+    { headers: NO_STORE }
+  );
+}
+
 export const POST: RequestHandler = async ({ request }) => {
   // RFC 6749 requires form encoding; accept JSON too since some clients send it.
   let params: Record<string, string> = {};
@@ -64,8 +103,9 @@ export const POST: RequestHandler = async ({ request }) => {
     return tokenError('invalid_request', 'Body must be form-encoded or JSON');
   }
 
+  if (params.grant_type === 'refresh_token') return refresh(request, params);
   if (params.grant_type !== 'authorization_code') {
-    return tokenError('unsupported_grant_type', 'Only authorization_code is supported');
+    return tokenError('unsupported_grant_type', 'Supported: authorization_code, refresh_token');
   }
 
   const code = String(params.code ?? '');
@@ -92,13 +132,14 @@ export const POST: RequestHandler = async ({ request }) => {
   if (clientId && !safeEqual(clientId, payload.clientId)) {
     return tokenError('invalid_grant', 'code was not issued to this client');
   }
-  if (!parseClientId(payload.clientId)) {
+  const client = resolveClient(payload.clientId);
+  if (!client) {
     return tokenError('invalid_client', 'client registration is no longer valid');
   }
-  // A client that sends no secret is a public client and passes on PKCE alone;
-  // one that sends the wrong secret is refused rather than quietly accepted.
-  if (!clientSecretOk(payload.clientId, presented.secret)) {
-    return tokenError('invalid_client', 'client_secret does not match this client_id', 401);
+  // A self-registered client that sends no secret is public and passes on PKCE
+  // alone; a wrong secret is refused. A pre-registered client must send its own.
+  if (!client.secretOk(presented.secret)) {
+    return tokenError('invalid_client', 'client_secret is missing or does not match this client_id', 401);
   }
   const redirectUri = String(params.redirect_uri ?? '');
   if (redirectUri && !safeEqual(redirectUri, payload.redirectUri)) {
@@ -115,9 +156,13 @@ export const POST: RequestHandler = async ({ request }) => {
     {
       access_token: payload.key,
       token_type: 'Bearer',
-      scope: 'mcp'
-      // No expires_in and no refresh_token: an api-key lives until the user
-      // revokes it in Settings → API keys. See docs/done/PLAN_MCP_OAUTH.md.
+      scope: 'mcp',
+      // No expires_in: an api-key lives until the user revokes it in Settings →
+      // API keys. A refresh_token goes only to clients registered for one.
+      // See docs/done/PLAN_MCP_OAUTH.md.
+      ...(client.grant_types.includes('refresh_token') && {
+        refresh_token: mintRefreshToken({ key: payload.key, clientId: payload.clientId })
+      })
     },
     { headers: NO_STORE }
   );
