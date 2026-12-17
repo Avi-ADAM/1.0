@@ -22,8 +22,13 @@ import { env } from '$env/dynamic/private';
 // https://stav-group.com/api/mcp-servers/oauth/callback, and the same path on
 // www.stav-group.com) — the two exact hosts only, no wildcard, so no other
 // subdomain of it can register.
+// The three oauth-redirect*.googleusercontent.com hosts are Google's Connected
+// Apps (Gemini app and Search AI Mode): its console registers by DCR and calls
+// back to https://oauth-redirect{,-sandbox,-test}.googleusercontent.com/{r,a}/…
+// (developers.google.com/connected-apps/mcp/oauth). Exact hosts only - never
+// *.googleusercontent.com, which serves anyone's uploaded content.
 const DEFAULT_HOSTS =
-  'claude.ai,*.claude.ai,claude.com,*.claude.com,chatgpt.com,*.chatgpt.com,openai.com,*.openai.com,stav-group.com,www.stav-group.com,*.app.n8n.cloud';
+  'claude.ai,*.claude.ai,claude.com,*.claude.com,chatgpt.com,*.chatgpt.com,openai.com,*.openai.com,stav-group.com,www.stav-group.com,*.app.n8n.cloud,oauth-redirect.googleusercontent.com,oauth-redirect-sandbox.googleusercontent.com,oauth-redirect-test.googleusercontent.com';
 
 function allowedHosts(): string[] {
   return (env.MCP_OAUTH_REDIRECT_HOSTS ?? DEFAULT_HOSTS)

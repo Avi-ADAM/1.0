@@ -37,6 +37,22 @@ describe('default redirect allowlist', () => {
     expect(isAllowedRedirectUri('https://n8n.example.com/rest/oauth2-credential/callback')).toBe(false);
   });
 
+  it("accepts Google Connected Apps' six callbacks, and nothing else on googleusercontent.com", () => {
+    for (const host of [
+      'oauth-redirect.googleusercontent.com',
+      'oauth-redirect-sandbox.googleusercontent.com',
+      'oauth-redirect-test.googleusercontent.com'
+    ]) {
+      expect(isAllowedRedirectUri(`https://${host}/r/1lev1`)).toBe(true);
+      expect(isAllowedRedirectUri(`https://${host}/a/1lev1`)).toBe(true);
+      expect(isAllowedRedirectUri(`http://${host}/r/1lev1`)).toBe(false);
+    }
+    // Anyone can put a page on googleusercontent.com, so no wildcard.
+    expect(isAllowedRedirectUri('https://evil.googleusercontent.com/r/x')).toBe(false);
+    expect(isAllowedRedirectUri('https://lh3.googleusercontent.com/r/x')).toBe(false);
+    expect(isAllowedRedirectUri('https://oauth-redirect.googleusercontent.com.evil.com/r/x')).toBe(false);
+  });
+
   it('still refuses lookalikes and deeper subdomains', () => {
     expect(isAllowedRedirectUri('https://chatgpt.com.evil.com/cb')).toBe(false);
     expect(isAllowedRedirectUri('https://a.b.chatgpt.com/cb')).toBe(false);

@@ -1,0 +1,14 @@
+{
+  "name": "1lev1",
+  "version": "1.1.0",
+  "description": "1lev1: consensual partnerships (rikmas). See what waits for you, run mission timers and tasks, and prepare drafts. Votes, signatures and money stay with you.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "1lev1": {
+      "httpUrl": "https://api.1lev1.com/api/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}
