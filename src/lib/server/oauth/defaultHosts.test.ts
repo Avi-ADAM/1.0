@@ -33,6 +33,10 @@ describe('default redirect allowlist', () => {
     expect(isAllowedRedirectUri('https://a.b.app.n8n.cloud/rest/oauth2-credential/callback')).toBe(false);
     expect(isAllowedRedirectUri('https://acme.app.n8n.cloud.evil.com/rest/oauth2-credential/callback')).toBe(false);
     expect(isAllowedRedirectUri('http://acme.app.n8n.cloud/rest/oauth2-credential/callback')).toBe(false);
+    // n8n Cloud's shared callback, as one exact URI.
+    expect(isAllowedRedirectUri('https://oauth.n8n.cloud/oauth2/callback')).toBe(true);
+    expect(isAllowedRedirectUri('https://oauth.n8n.cloud/other')).toBe(false);
+    expect(isAllowedRedirectUri('http://oauth.n8n.cloud/oauth2/callback')).toBe(false);
     // n8n.cloud itself and self-hosted n8n are not covered by the default list.
     expect(isAllowedRedirectUri('https://n8n.example.com/rest/oauth2-credential/callback')).toBe(false);
   });

@@ -48,8 +48,7 @@
 | Mistral Le Chat | `https://callback.mistral.ai/v1/integrations_auth/oauth2_callback` | [Pigment](https://kb.pigment.com/docs/connect-to-ai-platforms). Mistral עצמם לא מתעדים אותה |
 | Copilot Studio | `https://global.consent.azure-apim.net/redirect/…` (סיומת שונה לכל מחבר, לכן לפי שרת) | [Pigment](https://kb.pigment.com/docs/connect-to-ai-platforms) |
 | Microsoft 365 Copilot | `https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect` | [Microsoft](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/plugin-authentication-oauth) |
-
-לא נוסף, וכדאי לבדוק: n8n Cloud. Pigment ו-Zuora רושמים לו `https://oauth.n8n.cloud/oauth2/callback`, ואצלנו מותר רק `*.app.n8n.cloud`.
+| n8n Cloud (נוסף לצד `*.app.n8n.cloud`) | `https://oauth.n8n.cloud/oauth2/callback` | [Pigment](https://kb.pigment.com/docs/connect-to-ai-platforms), [Zuora](https://docs.zuora.com/zuora-ai/zuora-mcp-server/zuora-mcp-server/configure-zuora-remote-mcp-server/redirect-uris-by-mcp-client) |
 
 לכל מקום חדש: לברר את הכתובת המדויקת ולהוסיף אותה כ-URI שלם (רשומה עם `://` נבדקת בהתאמה מלאה); שרת שלם רק כשהנתיב משתנה. אם `MCP_OAUTH_REDIRECT_HOSTS` מוגדר בשרת, הוא מחליף את הרשימה כולה, וגם הוא מקבל URI שלם.
 

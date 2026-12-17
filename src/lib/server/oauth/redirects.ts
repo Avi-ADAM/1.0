@@ -39,6 +39,10 @@ import { env } from '$env/dynamic/private';
 //    (vscode/src/vs/base/common/oauth.ts). One refused URI refuses the whole
 //    registration, so the Insiders one has to be here too.
 //  - Microsoft 365 Copilot plugins sign in through Teams.
+//  - n8n Cloud's shared OAuth callback, which its newer credentials use
+//    instead of the workspace's own /rest/oauth2-credential/callback (Pigment
+//    and Zuora both allowlist it). Only this path: oauth.n8n.cloud is not a
+//    workspace host, so it gets no wildcard.
 // global.consent.azure-apim.net is Copilot Studio / Power Platform. Each
 // connector gets its own path under /redirect/, so it can only be a host.
 const DEFAULT_ALLOWED = [
@@ -62,7 +66,8 @@ const DEFAULT_ALLOWED = [
   'https://insiders.vscode.dev/redirect',
   'https://www.cursor.com/agents/mcp/oauth/callback',
   'cursor://anysphere.cursor-mcp/oauth/callback',
-  'https://callback.mistral.ai/v1/integrations_auth/oauth2_callback'
+  'https://callback.mistral.ai/v1/integrations_auth/oauth2_callback',
+  'https://oauth.n8n.cloud/oauth2/callback'
 ].join(',');
 
 function allowedEntries(): string[] {
