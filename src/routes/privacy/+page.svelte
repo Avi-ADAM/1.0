@@ -7,7 +7,7 @@
   check: src/mastra/lib/createModel.ts (AI models), src/lib/embed/pinecone.ts,
   src/lib/server/mailer.js (Zoho), src/lib/server/notifications/ (push,
   Telegram), vector.toml and src/mastra/lib/observability.ts (Axiom), the Strapi
-  repo's config/plugins.js (Cloudinary, Sentry), the db-backups repo's
+  repo's config/plugins.js (Cloudinary), the db-backups repo's
   targets.json (Backblaze, the 400 days in `keep.p4`), src/lib/analytics/track.js
   (our own visit statistics), src/lib/server/mcp/audit.ts (the MCP audit line).
   Adding a new third party means adding it to `share.li3`-`li10` in every locale.
