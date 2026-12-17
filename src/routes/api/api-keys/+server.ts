@@ -2,7 +2,7 @@
 
 import { json, error }      from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { generateApiKey, mcpRikmaKey, opportunitiesAgentKey } from '$lib/server/apiKeys';
+import { generateApiKey, mcpRikmaKey, opportunitiesAgentKey, MCP_READ_ONLY_SCOPES } from '$lib/server/apiKeys';
 import { webhookSecretForKey } from '$lib/server/webhooks/secret';
 import { invalidateWebhookTargets } from '$lib/server/webhooks/targets';
 import { normalizeOrigin, publicLeadKeyRefusal } from '$lib/server/leadsApi';
@@ -169,6 +169,13 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
     if (projectId) throw error(400, 'An agent key belongs to a person, not a rikma');
     return mintOpportunitiesKey(userId, jwt);
   }
+  //  - the consent page, for an OAuth client that asked for `mcp:read`:
+  //    { purpose: 'mcpRead', name } ⇒ a personal key limited to read-only MCP
+  //    tools. The scope is fixed here, never taken from the body.
+  const readOnlyMcp = bodyIn?.purpose === 'mcpRead';
+  if (readOnlyMcp && (projectId || bodyIn?.scopes != null)) {
+    throw error(400, 'A read-only MCP key belongs to a person and takes no scopes');
+  }
   const explicitScopes = !mcpKey && bodyIn?.scopes != null;
   const scopes: unknown = mcpKey ? mcpKey.scopes : explicitScopes ? normalizeScopes(bodyIn.scopes) : SALES_API_SCOPES;
   const callbackUrl = normalizeCallbackUrl(bodyIn?.callbackUrl);
@@ -232,6 +239,9 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
     data.revoked = false;
     if (callbackUrl) data.callback_url = callbackUrl;
     if (allowedOrigins.length) data.allowed_origins = allowedOrigins;
+  } else if (readOnlyMcp) {
+    data.scopes = MCP_READ_ONLY_SCOPES;
+    data.revoked = false;
   }
 
   const res = await fetch(`${STRAPI_URL}/api/api-keys`, {
@@ -261,7 +271,7 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
       name,
       prefix,
       raw,
-      scopes: projectId ? scopes : [],
+      scopes: projectId ? scopes : readOnlyMcp ? MCP_READ_ONLY_SCOPES : [],
       callbackUrl: callbackUrl ?? null,
       webhookSecret: callbackUrl ? webhookSecretForKey(created.id) : null
     },

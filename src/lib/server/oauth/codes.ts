@@ -22,6 +22,8 @@ export interface CodePayload {
   clientId: string;
   redirectUri: string;
   codeChallenge: string;
+  /** The scope the key was minted for (scope.ts); absent ⇒ `mcp`. */
+  scope?: 'mcp' | 'mcp:read';
   /** Unique id, for single-use enforcement. */
   jti: string;
   /** Absolute expiry, ms since epoch. */

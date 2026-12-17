@@ -115,7 +115,7 @@ export const POST: RequestHandler = async ({ request }) => {
     {
       access_token: payload.key,
       token_type: 'Bearer',
-      scope: 'mcp'
+      scope: payload.scope ?? 'mcp'
       // No expires_in and no refresh_token: an api-key lives until the user
       // revokes it in Settings → API keys. See docs/done/PLAN_MCP_OAUTH.md.
     },

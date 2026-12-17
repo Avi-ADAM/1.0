@@ -30,12 +30,12 @@
   "ex4": "How many hours have I accrued in this partnership?",
   "ex5": "Turn this repo into a partnership with the three of us.",
   "ex6": "What is waiting for my approval?",
-  "boundaryTitle": "What the agent will not do for you",
-  "boundaryBody": "1lev1 runs on consent, so the agent never performs an act that touches another person. Instead it prepares the form and sends you to approve it on the site.",
-  "boundary1": "It does not vote or sign a profit-split in your place.",
-  "boundary2": "It does not accept offers or change another member's standing in a partnership.",
-  "boundary3": "It cannot see any other user's data — the key is bound to your account alone.",
-  "boundary4": "Creating missions and tasks for other people is off by default and needs an explicit grant.",
+  "boundaryTitle": "What the agent does, and what waits for you",
+  "boundaryBody": "The agent acts with your account, only where you could act yourself on the site. Some changes take effect at once; anything that binds another member still waits for that member.",
+  "boundary1": "At once, as you: your timers, profile and drafts - and in a rikma you belong to, the shop records any member can change: creating a product, stock, marking an order shipped (the buyer gets an email), saving prospects and message drafts.",
+  "boundary2": "It does not vote, sign a profit split, approve a sale or accept an offer in your place. It prepares the link and you approve on the site.",
+  "boundary3": "It sends no email or WhatsApp to businesses for you, and it cannot see any other user's data - the key is bound to your account alone.",
+  "boundary4": "Creating missions for other people is off by default and needs an explicit grant. A task, an edit to a product's terms or a playbook change waits for the members.",
   "agentsTitle": "Supported agents",
   "agentsBody": "The command detects what you actually have installed and writes only to that: Claude Code, Claude Desktop, Cursor, Windsurf, Cline, Roo Code, Continue, Antigravity and VS Code. It leaves alone any config file it cannot parse, and backs up every file before changing it.",
   "othersTitle": "ChatGPT, Gemini and other agents",
@@ -97,7 +97,11 @@
       },
       "selfWrite": {
         "name": "Your own records",
-        "desc": "Changes only your own records - your timers, your profile, your drafts."
+        "desc": "Changes only your own records - your timers, your profile, your drafts, your candidacies."
+      },
+      "rikmaWrite": {
+        "name": "Rikma records, at once",
+        "desc": "Changes a rikma's shared working records at once, with no vote - what any member can do on the site: create a product, set stock, mark an order shipped (the buyer is emailed), save prospects. Binds no other member, but others see it."
       },
       "consentWrite": {
         "name": "Waits for consent",
@@ -118,7 +122,8 @@
     "greeting": "Hello {{userName}},",
     "askNamed": "{{clientName}} is asking to connect its tools to your 1lev1 account.",
     "askAnon": "An AI agent is asking to connect its tools to your 1lev1 account.",
-    "canDo": "It will be able to act in your name: read your rikmas, missions and updates, and prepare things for you to approve. It never votes, signs or approves anything for you.",
+    "canDo": "It will be able to act in your name, as you can on the site: read your rikmas, missions and updates, run your timers, prepare things for you to approve, and change your rikmas' shop records at once. It never votes, signs or approves a decision for you.",
+    "canDoReadOnly": "This connection is read-only: it will be able to read your rikmas, missions and updates, and nothing else. It cannot change anything.",
     "noteLabel": "Note:",
     "replaceNote": "this account already has a connection from this agent. Approving again replaces the previous key and cuts off the old access.",
     "newNote": "a new API key will be created. You can revoke it at any time in",

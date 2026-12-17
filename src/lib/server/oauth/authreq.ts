@@ -7,6 +7,7 @@
 
 import crypto from 'crypto';
 import { clientSigningKey, b64url, fromB64url, safeEqual } from './secret.js';
+import type { McpScope } from './scope.js';
 
 const REQUEST_TTL_MS = 15 * 60 * 1000;
 
@@ -16,6 +17,8 @@ export interface AuthRequest {
   redirectUri: string;
   state: string | null;
   codeChallenge: string;
+  /** What the client asked for (scope.ts). Absent on requests signed before it existed ⇒ `mcp`. */
+  scope?: McpScope;
   exp: number;
 }
 

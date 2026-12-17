@@ -21,7 +21,7 @@
   /** @type {{ data: import('./$types').PageData }} */
   let { data } = $props();
 
-  const TIERS = ['read', 'prepare', 'selfWrite', 'consentWrite', 'communicate', 'sharedWrite'];
+  const TIERS = ['read', 'prepare', 'selfWrite', 'rikmaWrite', 'consentWrite', 'communicate', 'sharedWrite'];
 
   let groups = $derived(
     TIERS.map((tier) => ({ tier, tools: data.tools.filter((tool) => tool.tier === tier) })).filter(

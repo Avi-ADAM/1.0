@@ -32,7 +32,9 @@
           {$t('mcp.connect.askAnon')}
         {/if}
       </p>
-      <p class="text-gray-500 text-xs mb-6">{$t('mcp.connect.canDo')}</p>
+      <p class="text-gray-500 text-xs mb-6">
+        {data.readOnly ? $t('mcp.connect.canDoReadOnly') : $t('mcp.connect.canDo')}
+      </p>
 
       <div
         class="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 mb-6 text-start"

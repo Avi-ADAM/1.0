@@ -122,10 +122,34 @@ export async function assertMissionAccess(missionId: string, requireMember = tru
   }
 }
 
-export type McpTier = 'read' | 'prepare' | 'selfWrite' | 'consentWrite' | 'communicate' | 'sharedWrite';
+/**
+ * - read: reads only.
+ * - prepare: returns a link or a proposal, or saves a draft that binds nobody
+ *   (read-only when `pure`).
+ * - selfWrite: changes only the caller's own records (timers, profile, drafts,
+ *   candidacies, upload links).
+ * - rikmaWrite: changes a rikma's shared operational records at once, with no
+ *   vote - the same change any member can make on the site (publish a product,
+ *   set stock, mark an order shipped, save prospects and research). It binds no
+ *   other member, but other members and buyers can see it.
+ * - consentWrite: lands something on another member that waits for their consent.
+ * - communicate: visible to others under the caller's name; binds nobody.
+ * - sharedWrite: creates obligations for others; needs the mcp:write scope.
+ */
+export type McpTier = 'read' | 'prepare' | 'selfWrite' | 'rikmaWrite' | 'consentWrite' | 'communicate' | 'sharedWrite';
+
+/** The OAuth/API-key scope that limits a key to read-only tools. */
+export const MCP_READ_SCOPE = 'mcp:read';
+
+/** Read-only in the MCP sense: `read`, or `prepare` that saves nothing (`pure`). */
+export function isReadOnlyPolicy(policy: { tier: McpTier; pure?: boolean }): boolean {
+  return policy.tier === 'read' || (policy.tier === 'prepare' && policy.pure === true);
+}
 
 export interface McpToolPolicy {
   tier: McpTier;
+  /** A `prepare` tool that saves nothing at all - read-only for annotations and mcp:read. */
+  pure?: boolean;
   /** Calls a language model — its own, much smaller rate bucket. */
   ai?: boolean;
   /** projectId input: `member` = must be a member; `scope` = key scope only. */
@@ -208,6 +232,15 @@ async function checkPolicy(toolId: string, policy: McpToolPolicy, input: any): P
   const ctx = getMcpContext();
   const keyProjects = ctx?.keyProjects;
   let effective = input;
+
+  // A read-only key (mcp:read) never reaches a tool that changes anything. The
+  // listing already leaves such tools out; this is the second lock.
+  if (!ctx?.isInternalBot && ctx?.keyOps?.includes(MCP_READ_SCOPE) && !isReadOnlyPolicy(policy)) {
+    throw new McpDenied(
+      `This connection is read-only (${MCP_READ_SCOPE}), so it cannot use ${toolId}. ` +
+        'Reconnect with full access to let the agent change things.'
+    );
+  }
 
   const integration = !ctx?.isInternalBot && ctx?.keyGrants ? ctx.keyGrants : undefined;
   if (integration) {

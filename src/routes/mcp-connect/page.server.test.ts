@@ -10,7 +10,8 @@ vi.mock('$lib/server/oauth/authreq.js', () => ({
   verifyAuthRequest: (t: string) => verifyAuthRequest(t),
   redirectWith: () => 'https://example.test/cb'
 }));
-vi.mock('$lib/server/oauth/codes.js', () => ({ mintCode: () => 'code' }));
+const mintCode = vi.fn((_: unknown) => 'code');
+vi.mock('$lib/server/oauth/codes.js', () => ({ mintCode: (p: unknown) => mintCode(p) }));
 
 const { load, actions } = await import('./+page.server');
 
@@ -75,5 +76,45 @@ describe('mcp-connect action', () => {
     verifyAuthRequest.mockReturnValue(null);
     const out: any = await actions.default(actionEvent({ oauth: 'bad', callback: '' }));
     expect(out.data).toEqual({ errorKey: 'authRequest' });
+  });
+});
+
+describe('mcp-connect: a read-only (mcp:read) OAuth request', () => {
+  const readOnlyRequest = {
+    clientId: 'c',
+    clientName: 'Muse',
+    redirectUri: 'https://client.test/cb',
+    state: null,
+    codeChallenge: 'x',
+    scope: 'mcp:read'
+  };
+
+  it('tells the screen it is read-only', async () => {
+    verifyAuthRequest.mockReturnValue(readOnlyRequest);
+    const out: any = await load(loadEvent('?oauth=ok'));
+    expect(out.readOnly).toBe(true);
+  });
+
+  it('mints a separate read-only key and carries the scope into the code', async () => {
+    verifyAuthRequest.mockReturnValue(readOnlyRequest);
+    mintCode.mockClear();
+    const event = actionEvent({ oauth: 'ok', callback: '' }, async () =>
+      new Response(JSON.stringify({ raw: 'key' }), { status: 201 })
+    );
+    await expect(actions.default(event)).rejects.toMatchObject({ status: 302 });
+    const body = JSON.parse(event.fetch.mock.calls[0][1].body);
+    expect(body).toEqual({ name: 'MCP · Muse · read-only', purpose: 'mcpRead' });
+    expect(mintCode.mock.calls[0][0]).toMatchObject({ scope: 'mcp:read' });
+  });
+
+  it('a full request keeps the old key name and the mcp scope', async () => {
+    verifyAuthRequest.mockReturnValue({ ...readOnlyRequest, scope: undefined });
+    mintCode.mockClear();
+    const event = actionEvent({ oauth: 'ok', callback: '' }, async () =>
+      new Response(JSON.stringify({ raw: 'key' }), { status: 201 })
+    );
+    await expect(actions.default(event)).rejects.toMatchObject({ status: 302 });
+    expect(JSON.parse(event.fetch.mock.calls[0][1].body)).toEqual({ name: 'MCP · Muse' });
+    expect(mintCode.mock.calls[0][0]).toMatchObject({ scope: 'mcp' });
   });
 });
