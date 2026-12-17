@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Política de privacidad",
     "title": "Tu información, y lo que hacemos con ella",
-    "updated": "Última actualización: 16 de diciembre de 2026",
+    "updated": "Última actualización: 17 de diciembre de 2026",
     "lede": "1lev1 se basa en el consentimiento entre socios. La misma regla vale para tu información: se usa para que funcionen tus sociedades, la ven las personas con quienes trabajas, y no se vende."
   },
   "short": {
@@ -57,14 +57,21 @@
     "li3": "Traducción: el texto que escribieron los miembros puede traducirse automáticamente para lectores de otros idiomas. Una traducción siempre se indica como tal, y el original está a un toque.",
     "li4": "Funciones de IA: cuando usas la planificación, el concierge, el asistente o la traducción, el texto correspondiente se envía a un proveedor de modelos de IA para producir el resultado.",
     "li5": "Seguridad: prevenir abusos, limitar la frecuencia de llamadas e investigar errores.",
-    "p1": "No vendemos información personal, no la usamos para publicidad y no permitimos que los proveedores de abajo la usen para sus propios fines."
+    "p1": "No vendemos información personal ni la usamos para publicidad. Qué reciben los proveedores de servicios, y por qué, se detalla más abajo."
   },
   "share": {
     "title": "Quién la ve",
     "li1": "Tus socios en cada rikma ven lo que esa rikma necesita: tu nombre y perfil, tus aportes, horas, participaciones, votos y mensajes en ella.",
     "li2": "Las páginas públicas - páginas de rikmas, misiones y recursos abiertos, perfiles públicos - las puede ver cualquiera, incluidos los buscadores. Lo que aparece en ellas es lo que elegiste publicar, tú o junto con tu rikma.",
-    "li3": "Proveedores que tratan información por encargo nuestro: envío de emails (Zoho), notificaciones push (Google Firebase Cloud Messaging) y modelos de IA (Google Gemini y, en algunas funciones, Groq u OpenAI). El sitio, la base de datos y las estadísticas agregadas de visitas funcionan en servidores que operamos nosotros.",
-    "p1": "Algunos de estos proveedores tratan información fuera de tu país. Solo trabajamos con ellos en condiciones que la protegen."
+    "li3": "Alojamiento (Contabo): el sitio, la base de datos, los archivos de la biblioteca de una rikma y las estadísticas agregadas de visitas están en un servidor en Alemania que operamos nosotros y alquilamos a Contabo.",
+    "li4": "Copias de seguridad (Backblaze): guardamos copias diarias de la base de datos en Backblaze B2, en la Unión Europea, y en un ordenador nuestro en Israel.",
+    "li5": "Registros y errores (Axiom, Sentry): los registros del servidor se envían a Axiom, en Estados Unidos. Incluyen la dirección IP, el tipo de navegador, las páginas y acciones solicitadas, identificadores de cuenta, a veces un email o parte de lo enviado en una solicitud, y registros técnicos de las ejecuciones de IA. Si el servidor de la base de datos da un error, los detalles de la solicitud fallida pueden enviarse a Sentry.",
+    "li6": "Archivos subidos (Cloudinary): las imágenes y otros archivos que subes, salvo los que se guardan en la biblioteca de una rikma en nuestro servidor, se almacenan en Cloudinary y se muestran desde allí.",
+    "li7": "Email y notificaciones: Zoho envía nuestros emails. Las notificaciones push pasan por Google Firebase Cloud Messaging o por el servicio push de tu navegador. Si vinculas una cuenta de Telegram, también recibes allí las notificaciones, y lo que escribes a nuestro bot pasa por Telegram. Los avisos y las solicitudes de demostración que nos envías, y las alertas de actividad nueva, como una rikma nueva, también llegan a nuestro equipo por Telegram, con el nombre y el email indicados.",
+    "li8": "IA (Google Gemini y, en algunas funciones, Groq u OpenAI): el texto, documento o grabación de voz que das a una función de IA, y el contexto que necesita. Actualmente usamos el servicio gratuito de Gemini: según sus condiciones, Google puede usar lo enviado y las respuestas para mejorar sus productos, y revisores humanos pueden leerlos. No introduzcas información sensible en las funciones de IA. Pinecone, un índice de búsqueda, recibe términos de habilidades y misiones, incluidos los extraídos de un currículum o de un deseo, para encontrar coincidencias.",
+    "li9": "Solo si los usas: iniciar sesión con Google, conectar un repositorio de GitHub (las tareas y su estado pasan entre la rikma y el repositorio), y la búsqueda de lugares y los mapas (OpenStreetMap recibe el lugar o el punto del mapa).",
+    "li10": "Parte del contenido se carga en tu navegador directamente desde otros - fuentes de Google, imágenes de Cloudinary, mapas de OpenStreetMap, vídeos de YouTube - y ellos reciben tu dirección IP.",
+    "p1": "Por tanto, la información se trata en Alemania, en otros lugares de la Unión Europea, en Israel y en Estados Unidos, y los demás proveedores pueden tratarla en otros países."
   },
   "cookies": {
     "title": "Cookies y almacenamiento local",
@@ -75,7 +82,8 @@
     "title": "Cuánto tiempo la guardamos",
     "p1": "Guardamos tu información mientras tu cuenta esté activa.",
     "p2": "Los registros que pertenecen a una sociedad - horas, ventas, repartos de ganancias, votos - son también registros de tus socios, y sus participaciones se calculan a partir de ellos. Cuando te vas o borras tu cuenta pueden quedar en la historia de la rikma. Si lo pides, reemplazamos allí tu nombre por una etiqueta anónima.",
-    "p3": "Los registros del servidor se guardan durante un periodo limitado y luego se borran."
+    "p3": "Los registros del servidor se guardan durante un periodo limitado y luego se borran.",
+    "p4": "Las copias de seguridad de la base de datos se guardan hasta 400 días. La información que borras o pides borrar puede permanecer en ellas hasta que se eliminan."
   },
   "security": {
     "title": "Seguridad",

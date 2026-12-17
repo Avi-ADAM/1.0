@@ -3,10 +3,14 @@
 
   Required for the Claude Directory listing of the MCP connector, and linked
   from the guest menu. Kept strictly factual: every provider and every stored
-  field named here is one the code actually uses (Zoho SMTP, Firebase messaging, the
-  AI model providers in src/mastra/lib/createModel.ts, our self-hosted visit
-  statistics in src/lib/analytics/track.js, the MCP audit line in src/lib/server/mcp/audit.ts). Adding a new
-  third party means adding it to `share.li3` in every locale.
+  field named here is one the code or the server config actually uses. Where to
+  check: src/mastra/lib/createModel.ts (AI models), src/lib/embed/pinecone.ts,
+  src/lib/server/mailer.js (Zoho), src/lib/server/notifications/ (push,
+  Telegram), vector.toml and src/mastra/lib/observability.ts (Axiom), the Strapi
+  repo's config/plugins.js (Cloudinary, Sentry), the db-backups repo's
+  targets.json (Backblaze, the 400 days in `keep.p4`), src/lib/analytics/track.js
+  (our own visit statistics), src/lib/server/mcp/audit.ts (the MCP audit line).
+  Adding a new third party means adding it to `share.li3`-`li10` in every locale.
 
   The `agents` section is the part a directory reviewer reads first: what an
   AI assistant connected over MCP can see, what we log, and how to disconnect.
@@ -22,9 +26,9 @@
     // The Chrome Web Store listing of extensions/chrome-timer links here (#extension).
     { id: 'extension', before: ['p1'], items: 4, after: ['p2'] },
     { id: 'use', items: 5, after: ['p1'] },
-    { id: 'share', items: 3, after: ['p1'] },
+    { id: 'share', items: 10, after: ['p1'] },
     { id: 'cookies', before: ['p1', 'p2'] },
-    { id: 'keep', before: ['p1', 'p2', 'p3'] },
+    { id: 'keep', before: ['p1', 'p2', 'p3', 'p4'] },
     { id: 'security', before: ['p1', 'p2'] },
     { id: 'rights', items: 4, after: ['p1'] },
     { id: 'changes', before: ['p1'] }

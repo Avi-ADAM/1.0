@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Politique de confidentialité",
     "title": "Vos informations, et ce que nous en faisons",
-    "updated": "Dernière mise à jour : 16 décembre 2026",
+    "updated": "Dernière mise à jour : 17 décembre 2026",
     "lede": "1lev1 repose sur le consentement entre associés. La même règle s’applique à vos informations : elles servent à faire fonctionner vos partenariats, elles sont montrées aux personnes avec qui vous travaillez, et elles ne sont pas vendues."
   },
   "short": {
@@ -57,14 +57,21 @@
     "li3": "Traduction : les textes écrits par les membres peuvent être traduits automatiquement pour les lecteurs d’autres langues. Une traduction est toujours signalée comme telle, et l’original est à une touche.",
     "li4": "Fonctions d’IA : quand vous utilisez la planification, la conciergerie, l’assistant ou la traduction, le texte concerné est envoyé à un fournisseur de modèles d’IA pour produire le résultat.",
     "li5": "Sécurité : prévenir les abus, limiter les débits, et analyser les erreurs.",
-    "p1": "Nous ne vendons pas d’informations personnelles, ne les utilisons pas à des fins publicitaires, et ne laissons pas les fournisseurs ci-dessous les utiliser à leurs propres fins."
+    "p1": "Nous ne vendons pas d’informations personnelles et ne les utilisons pas à des fins publicitaires. Ce que reçoivent les prestataires, et pourquoi, est détaillé ci-dessous."
   },
   "share": {
     "title": "Qui les voit",
     "li1": "Vos associés dans chaque rikma voient ce dont cette rikma a besoin : votre nom et votre profil, vos contributions, heures, parts, votes et messages qui s’y trouvent.",
     "li2": "Les pages publiques — pages de rikma, missions et ressources ouvertes, profils publics — peuvent être vues par n’importe qui, y compris les moteurs de recherche. Ce qui y apparaît est ce que vous ou votre rikma avez choisi de publier.",
-    "li3": "Les prestataires qui traitent des informations pour notre compte : envoi d’e-mails (Zoho), notifications push (Google Firebase Cloud Messaging) et modèles d’IA (Google Gemini, et pour certaines fonctions Groq ou OpenAI). Le site, la base de données et les statistiques de visite agrégées fonctionnent sur des serveurs que nous exploitons.",
-    "p1": "Certains de ces prestataires traitent des informations hors de votre pays. Nous ne les utilisons que dans des conditions qui les protègent."
+    "li3": "Hébergement (Contabo) : le site, la base de données, les fichiers de la bibliothèque d’une rikma et les statistiques de visite agrégées se trouvent sur un serveur en Allemagne que nous exploitons et louons à Contabo.",
+    "li4": "Sauvegardes (Backblaze) : des copies quotidiennes de la base de données sont conservées chez Backblaze B2, dans l’Union européenne, et sur un ordinateur à nous en Israël.",
+    "li5": "Journaux et erreurs (Axiom, Sentry) : les journaux du serveur sont envoyés à Axiom, aux États-Unis. Ils contiennent l’adresse IP, le type de navigateur, les pages et actions demandées, des identifiants de compte, parfois une adresse e-mail ou une partie de ce qui a été envoyé dans une requête, et des relevés techniques des exécutions d’IA. En cas d’erreur du serveur de base de données, les détails de la requête échouée peuvent être envoyés à Sentry.",
+    "li6": "Fichiers envoyés (Cloudinary) : les images et autres fichiers que vous envoyez, sauf ceux conservés dans la bibliothèque d’une rikma sur notre serveur, sont stockés chez Cloudinary et affichés depuis ce service.",
+    "li7": "E-mails et notifications : Zoho envoie nos e-mails. Les notifications push passent par Google Firebase Cloud Messaging ou par le service push de votre navigateur. Si vous associez un compte Telegram, vous y recevez aussi les notifications, et ce que vous écrivez à notre bot passe par Telegram. Les signalements et demandes de démonstration que vous nous envoyez, ainsi que les alertes d’activité nouvelle, comme une nouvelle rikma, parviennent aussi à notre équipe sur Telegram, avec le nom et l’e-mail indiqués.",
+    "li8": "IA (Google Gemini, et pour certaines fonctions Groq ou OpenAI) : le texte, le document ou l’enregistrement vocal que vous confiez à une fonction d’IA, et le contexte dont elle a besoin. Nous utilisons actuellement le service gratuit de Gemini : selon ses conditions, Google peut utiliser ce qui est envoyé et les réponses pour améliorer ses produits, et des relecteurs humains peuvent les lire. Merci de ne pas saisir d’informations sensibles dans les fonctions d’IA. Pinecone, un index de recherche, reçoit des termes de compétences et de missions, y compris ceux tirés d’un CV ou d’un souhait, afin de trouver des correspondances.",
+    "li9": "Uniquement si vous les utilisez : la connexion avec Google, la liaison d’un dépôt GitHub (les tâches et leur état circulent entre la rikma et le dépôt), ainsi que la recherche de lieux et les cartes (OpenStreetMap reçoit le lieu ou le point sur la carte).",
+    "li10": "Une partie du contenu est chargée dans votre navigateur directement depuis d’autres services — polices de Google, images de Cloudinary, cartes d’OpenStreetMap, vidéos de YouTube — et ils reçoivent votre adresse IP.",
+    "p1": "Les informations sont donc traitées en Allemagne, ailleurs dans l’Union européenne, en Israël et aux États-Unis, et les autres prestataires peuvent les traiter dans d’autres pays."
   },
   "cookies": {
     "title": "Cookies et stockage local",
@@ -75,7 +82,8 @@
     "title": "Combien de temps nous les conservons",
     "p1": "Nous conservons vos informations tant que votre compte est actif.",
     "p2": "Les registres qui appartiennent à un partenariat — heures, ventes, partages des bénéfices, votes — sont aussi ceux de vos associés, et leurs parts en sont calculées. Après votre départ ou la suppression de votre compte, ils peuvent rester dans l’historique de la rikma. Sur demande, nous y remplaçons votre nom par une mention anonyme.",
-    "p3": "Les journaux du serveur sont conservés pour une durée limitée puis supprimés."
+    "p3": "Les journaux du serveur sont conservés pour une durée limitée puis supprimés.",
+    "p4": "Les sauvegardes de la base de données sont conservées jusqu’à 400 jours. Les informations que vous supprimez ou demandez de supprimer peuvent y rester jusqu’à leur suppression."
   },
   "security": {
     "title": "Sécurité",
