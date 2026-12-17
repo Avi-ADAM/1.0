@@ -93,9 +93,7 @@ const SKIP = [
     // Hebrew on purpose: the Hebrew source fields of the translation tool, and
     // the Hebrew column of the AI guide's term table.
     'src/lib/components/main/translatehe.svelte',
-    'src/routes/guid/ai/+page.svelte',
-    // a developer test page
-    'src/routes/searchtest/'
+    'src/routes/guid/ai/+page.svelte'
 ];
 
 // A tag that carries dir="ltr", and everything inside it, is left-to-right in

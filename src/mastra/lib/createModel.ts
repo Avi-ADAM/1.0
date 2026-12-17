@@ -52,22 +52,8 @@ function resolveNvidiaApiKey(apiKey?: string) {
   );
 }
 
-function resolveOpenAIApiKey() {
-  return (
-    getEnvValue('OPENAI_API_KEY') ||
-    getEnvValue('OPENAI') ||
-    process.env.OPENAI_API_KEY ||
-    process.env.OPENAI ||
-    ''
-  );
-}
-
 export function hasNvidiaModelConfig(apiKey?: string) {
   return Boolean(resolveNvidiaApiKey(apiKey));
-}
-
-export function hasOpenAIModelConfig() {
-  return Boolean(resolveOpenAIApiKey());
 }
 
 export function createNvidiaModel(
@@ -239,18 +225,5 @@ export function createGroqModel(
 
   const groq = createGroq({ apiKey: resolvedApiKey });
   return groq(modelId);
-}
-
-export function createOpenAIModel(
-  modelId: string = 'gpt-4o-mini'
-) {
-  const resolvedApiKey = resolveOpenAIApiKey();
-
-  if (!resolvedApiKey) {
-    throw new Error('Missing OpenAI API key. Set OPENAI_API_KEY.');
-  }
-
-  const openai = createOpenAI({ apiKey: resolvedApiKey });
-  return openai(modelId);
 }
 
