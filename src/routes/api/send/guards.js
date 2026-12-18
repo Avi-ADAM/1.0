@@ -251,6 +251,7 @@ function noPricingTrackFromClient({ isSer, variablesObject }) {
 
 /** @type {Record<string, (ctx: SendGuardContext) => void | Promise<void>>} */
 const PRE_GUARDS = {
+  '41CreatePosition': privateNegotiationWrite,
   '213updateSheirut': noPricingTrackFromClient,
   '87createSheirut': noPricingTrackFromClient,
 
@@ -512,17 +513,137 @@ const PRE_GUARDS = {
   }
 };
 
-/** @type {Record<string, (ctx: { isSer: boolean, newd: any }) => any>} */
+/**
+ * Whether the caller already takes part in a negotiation: its creator or
+ * owner, a listed participant, or the author of a position.
+ *
+ * A vote does not count: the idempotent vote handler in +server.js writes
+ * before any guard runs, so anyone could vote on a position by its number and
+ * then count as a member. A first position, the one way in, is guarded by
+ * `privateNegotiationWrite` below.
+ *
+ * @param {any} attributes  the negotiation's attributes
+ * @param {{ callerId?: string }} caller  the verified caller id (locals.uid)
+ */
+export function isNegotiationParticipant(attributes, { callerId }) {
+  if (!attributes || callerId == null || callerId === '') return false;
+  const id = String(callerId);
+  /** @param {unknown} v */
+  const isMe = (v) => v != null && String(v) === id;
+
+  if (isMe(attributes.creator?.data?.id) || isMe(attributes.ownerExternalId)) return true;
+  for (const p of attributes.participants?.data ?? []) if (isMe(p?.id)) return true;
+  for (const pos of attributes.positions?.data ?? []) {
+    const a = pos?.attributes ?? {};
+    if (isMe(a.author?.data?.id) || isMe(a.authorExternalId)) return true;
+  }
+  return false;
+}
+
+/**
+ * Read what the private-discussion rules need about one negotiation.
+ * @param {SendGuardContext} ctx
+ * @param {unknown} id
+ */
+async function readNegotiationAccess(ctx, id) {
+  const { bearer1, ep, fetch: injected } = ctx;
+  const doFetch = injected || fetch;
+  let body;
+  try {
+    const res = await doFetch(ep, {
+      method: 'POST',
+      body: JSON.stringify({
+        query: `query NegotiationAccess($id: ID!) { negotiation(id: $id) { data { attributes {
+          visibility shareToken sourceType sourceId ownerExternalId
+          creator { data { id } }
+          participants { data { id } }
+          positions { data { attributes { authorExternalId author { data { id } } } } }
+        } } } }`,
+        variables: { id: String(id) }
+      }),
+      headers: { 'Content-Type': 'application/json', Authorization: bearer1 }
+    });
+    body = await res.json();
+  } catch (e) {
+    throw error(503, `Could not read the negotiation: ${e.message}`);
+  }
+  return body?.data?.negotiation?.data?.attributes ?? null;
+}
+
+/**
+ * Posting a position is how someone joins a discussion, and joining is what
+ * opens a private one by its number (see the 39GetNegotiation filter). So on
+ * the JWT path a first position in a private discussion needs its invite
+ * token (`inviteToken`, sent by the consensus site when the page was opened
+ * from the link), or a party to its bridge source. The token is a check only
+ * and is never written.
+ *
+ * The service path is left as it was: guests and charter signers cannot read
+ * a private discussion by number at all, so posting gives them nothing.
+ * @param {SendGuardContext} ctx
+ */
+async function privateNegotiationWrite(ctx) {
+  const token = ctx.variablesObject?.inviteToken ?? ctx.keyValueObject?.inviteToken;
+  if (ctx.variablesObject) delete ctx.variablesObject.inviteToken;
+  if (ctx.isSer) return;
+
+  const id = ctx.variablesObject?.negotiationId;
+  if (!id) throw error(400, 'Missing negotiationId');
+  const n = await readNegotiationAccess(ctx, id);
+  if (!n || n.visibility !== 'private') return;
+  if (token && n.shareToken && String(token) === String(n.shareToken)) return;
+  if (isNegotiationParticipant(n, ctx)) return;
+  if (n.sourceType && n.sourceId) {
+    await requireBridgeSourceParty(ctx, n.sourceType, n.sourceId);
+    return;
+  }
+  throw error(403, 'Forbidden: A private discussion is joined through its invite link');
+}
+
+/**
+ * @typedef {Object} SendFilterContext
+ * @property {string} queId
+ * @property {boolean} isSer
+ * @property {any} newd                the downstream response
+ * @property {string} [callerId]       the verified caller (locals.uid)
+ * @property {string} [bearer1]        Authorization header value, for follow-up reads
+ * @property {string} [ep]             Strapi GraphQL endpoint
+ * @property {typeof globalThis.fetch} [fetch]  injectable for tests
+ */
+
+/** @type {Record<string, (ctx: SendFilterContext) => any | Promise<any>>} */
 const POST_FILTERS = {
-  // §5 bridge spec: never hand a private (bridge) discussion to the service
-  // path (guest/charter). Registered users read it through the JWT path, where
-  // Strapi enforces visibility. Only the read-by-id qid needs guarding here.
-  '39GetNegotiation': ({ isSer, newd }) => {
-    if (isSer) {
-      const vis = newd?.data?.negotiation?.data?.attributes?.visibility;
-      if (vis === 'private') return { negotiation: { data: null } };
+  // A private discussion is read by its number only by the people in it.
+  // Numbers are sequential, so without this anyone could walk them and read
+  // every private discussion, with its invite token and participants' emails.
+  // Everyone else gets "not found", and joins through the invite link
+  // (GetNegotiationByToken), which this filter does not touch.
+  '39GetNegotiation': async (ctx) => {
+    const attrs = ctx.newd?.data?.negotiation?.data?.attributes;
+    if (attrs?.visibility !== 'private') return undefined;
+    const hidden = { negotiation: { data: null } };
+
+    // Service path (consensus guests and charter signers): unchanged, §5
+    // bridge spec. Their identity comes from cookies the consensus site cannot
+    // verify, so it cannot prove membership; they use the invite link.
+    if (ctx.isSer) return hidden;
+
+    // JWT path: Strapi returns any negotiation to any logged-in user, so the
+    // membership check has to happen here.
+    if (isNegotiationParticipant(attrs, ctx)) return undefined;
+
+    // A bridged discussion (a pending proposal's negotiation card) is also
+    // open to every party to its source object before they take part, by the
+    // same rule as its issues and clauses.
+    if (attrs.sourceType && attrs.sourceId) {
+      try {
+        await requireBridgeSourceParty(/** @type {any} */ (ctx), attrs.sourceType, attrs.sourceId);
+        return undefined;
+      } catch {
+        return hidden;
+      }
     }
-    return undefined;
+    return hidden;
   }
 };
 
@@ -548,10 +669,10 @@ export async function runSendGuards(ctx) {
 
 /**
  * Apply the post-execution response filter for this qid, if any.
- * @param {{ queId: string, isSer: boolean, newd: any }} ctx
- * @returns {any} replacement `data` object, or undefined to leave unchanged.
+ * @param {SendFilterContext} ctx
+ * @returns {Promise<any>} replacement `data` object, or undefined to leave unchanged.
  */
-export function filterSendResponse({ queId, isSer, newd }) {
-  const filter = POST_FILTERS[queId];
-  return filter ? filter({ isSer, newd }) : undefined;
+export async function filterSendResponse(ctx) {
+  const filter = POST_FILTERS[ctx.queId];
+  return filter ? await filter(ctx) : undefined;
 }
