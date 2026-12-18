@@ -39,6 +39,7 @@ import { integrationAllows, personalAllows, type McpKeyAccess } from '$lib/serve
 import { fetchUserLang, resolveMcpLang } from '$lib/server/mcp/lang';
 import { mcpAppResources, mcpUiMeta } from '$lib/server/mcp/apps';
 import { rikmaPrompts, rikmaResourceHandlers, worldAvailable } from '$lib/server/mcp/rikmaWorldServer';
+import { routeLegacyEnvelope } from '$lib/server/mcp/legacyEnvelope';
 
 // --- Public Tools for Unauthenticated Users ---
 
@@ -200,6 +201,12 @@ async function peekJson(request: Request): Promise<unknown> {
 
 // Process incoming MCP requests, mapping SvelteKit structures to fetch-to-node for Mastra Serverless HTTP
 async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof fetch, clientIp = ''): Promise<Response> {
+    // A 2025-era message that repeats its version in `_meta` would otherwise be
+    // routed to the 2026 leg and refused with "Unsupported protocol version"
+    // ($lib/server/mcp/legacyEnvelope). Done first, so every later read of the
+    // body sees what the MCP server will see.
+    request = await routeLegacyEnvelope(request);
+
     // 1. Extract API Key from Authorization Header (Optional for public info)
     const authHeader = request.headers.get('Authorization');
     let user = null;

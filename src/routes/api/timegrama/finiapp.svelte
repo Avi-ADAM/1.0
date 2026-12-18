@@ -87,8 +87,29 @@
       // finish approval closes it. An hours approval from before `isTimerSave`
       // existed is still hours ($lib/finiapruval/kind.ts).
       const isTimerSave = isHoursApproval(fa);
-      const mba = fa.mesimabetahalich.data;
-      const mbaa = mba.attributes;
+
+      // Any relation can come back empty: its target was deleted, or an older
+      // flow never set it. Reading `.data.id` straight off one threw a TypeError
+      // on every run, so the clock never closed and was retried every ten
+      // minutes for good (finiapruval 129, December 2026). Read each one with
+      // care; the rikma can also be reached through the mission.
+      const mba = fa.mesimabetahalich?.data;
+      if (!mba) return markDone(taid, `finiapruval ${id} has no mission in progress`);
+      const mbaa = mba.attributes ?? {};
+      const projectId = fa.project?.data?.id ?? mbaa.project?.data?.id ?? null;
+      const userId = fa.users_permissions_user?.data?.id ?? null;
+      const missionId = mbaa.mission?.data?.id ?? null;
+      if (projectId == null || userId == null) {
+        // Without the rikma or the member the hours cannot be credited to anyone.
+        // Silence cannot mature it, so the clock closes; the approval itself is
+        // left exactly as it was, still open to an explicit vote.
+        console.error('[timegrama/finiapp] approval has no rikma or no member — not matured:', {
+          finiapruvalId: id,
+          projectId,
+          userId
+        });
+        return markDone(taid, `finiapruval ${id} has no ${projectId == null ? 'rikma' : 'member'}`);
+      }
       const noofhours = fa.noofhours ?? 0;
       // The rate the hours were worked at, not the mission's value now — the
       // whole reason silence-maturation can fire months later
@@ -99,8 +120,6 @@
         noofhours: Number(fm.attributes?.noofhours ?? 0),
         perhour: fm.attributes?.perhour == null ? null : Number(fm.attributes.perhour)
       }));
-      const projectId = fa.project.data.id;
-      const userId = fa.users_permissions_user.data.id;
 
       // A part of a customer's wish deal has a ceiling: the rikma's silence matures only
       // what fits under the price she agreed. The rest stays on the approval, held for her
@@ -121,6 +140,9 @@
       const fileNow = capped ? capped.split.inHours : noofhours;
 
       let finnishedMissionMutation = '';
+      // A row with no mission is still the member's hours; leave the link out
+      // rather than write `mission: "null"`.
+      const missionField = missionId != null ? `mission: "${missionId}",` : '';
 
       if (isTimerSave && fileNow <= 0) {
         // Every hour of it waits above the ceiling: the books do not move.
@@ -150,7 +172,7 @@
               why: ${gqlStr(fa.why ?? 'timer save')},
               noofhours: ${fileNow},
               mesimabetahalich: "${mba.id}",
-              mission: "${mbaa.mission.data.id}",
+              ${missionField}
               perhour: ${perhour},
               total: ${fileNow * perhour},
               project: "${projectId}",
@@ -186,7 +208,7 @@
             why: ${gqlStr(fa.why ?? '')},
             noofhours: ${fileNow},
             mesimabetahalich: "${mba.id}",
-            mission: "${mbaa.mission.data.id}",
+            ${missionField}
             perhour: ${perhour},
             total: ${fileNow * perhour},
             project: "${projectId}",

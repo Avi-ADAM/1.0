@@ -7,6 +7,7 @@
  * it wins over /api/mcp/[apiKey] — "tower" is never read as a key.
  */
 import { MCPServer } from '@mastra/mcp';
+import { routeLegacyEnvelope } from '$lib/server/mcp/legacyEnvelope';
 import { error } from '@sveltejs/kit';
 import { toReqRes, toFetchResponse } from 'fetch-to-node';
 import type { RequestHandler } from './$types';
@@ -73,7 +74,8 @@ async function handle(request: Request, url: URL, svelteFetch: typeof fetch): Pr
 		throw error(500, `MCP Server Initialization Error: ${e.message}`);
 	}
 
-	const { req, res } = toReqRes(request);
+	// Same as /api/mcp ($lib/server/mcp/legacyEnvelope).
+	const { req, res } = toReqRes(await routeLegacyEnvelope(request));
 	try {
 		await server.startHTTP({ url, httpPath: PATH, req: req as any, res: res as any });
 	} catch (e: any) {
