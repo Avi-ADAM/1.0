@@ -10,7 +10,8 @@
     "map": "Carte du système",
     "objects": "Types d’objets",
     "flows": "Processus essentiels",
-    "principles": "Règles fondamentales"
+    "principles": "Règles fondamentales",
+    "whatsNew": "Nouveautés"
   },
   "labels": {
     "lifecycle": "Cycle de vie",
@@ -65,7 +66,7 @@
       },
       "rikma": {
         "title": "Le cerveau de la rikma",
-        "desc": "Tout ce qui se passe à l’intérieur d’une rikma. Ces liens mènent à votre rikma active."
+        "desc": "Tout ce qui se passe à l’intérieur d’une rikma. Le cerveau a cinq portes et les conversations, et les autres outils sont dans Tous les outils. Ces liens mènent à votre rikma active."
       },
       "discover": {
         "title": "Pages de découverte",
@@ -86,7 +87,8 @@
       "learn": {
         "title": "Contexte et accord",
         "desc": "Les contenus qui expliquent pourquoi le système est construit ainsi."
-      }
+      },
+      "connect": { "title": "Connexions et IA", "desc": "Agents IA, votre propre clé IA, l’extension du navigateur et l’application de bureau." }
     },
     "links": {
       "hub": {
@@ -122,20 +124,20 @@
         "desc": "Créer une mission, demander une ressource ou construire un processus - aussi avec l’aide de l’IA."
       },
       "moachWork": {
-        "label": "Travail",
+        "label": "Faire",
         "desc": "En cours, actions, kanban, gantt, minuteurs et créneaux."
       },
       "moachFlows": {
-        "label": "Flux",
+        "label": "Processus",
         "desc": "Processus et chaînes - l’ordre dans lequel les choses se passent."
       },
       "moachMoney": {
-        "label": "Argent",
+        "label": "Valeur",
         "desc": "Les ventes et produits de la rikma, et comment ce qui s’est accumulé est partagé."
       },
       "moachOpps": {
-        "label": "Opportunités",
-        "desc": "Souhaits reçus, ce à quoi la rikma est ouverte, et sa carte de la demande."
+        "label": "Souhaits reçus",
+        "desc": "Souhaits reçus : des clients qui demandent quelque chose à la rikma."
       },
       "moachVotes": {
         "label": "Votes",
@@ -224,7 +226,26 @@
       "love": {
         "label": "Carte de l’accord",
         "desc": "Qui a adhéré, d’où dans le monde, et combien."
-      }
+      },
+      "opportunities": { "label": "Mes opportunités", "desc": "Une boîte privée pour les opportunités que vous avez collées ou que votre agent a trouvées." },
+      "myShifts": { "label": "Mes créneaux", "desc": "Tous vos créneaux de toutes les rikmas, dans une seule liste." },
+      "moachShop": { "label": "Gérer les ventes", "desc": "Commandes, produits, stock, envois, promotions et connexions." },
+      "moachLeads": { "label": "Contacts", "desc": "Les demandes de clients qui attendent une réponse, dans l’onglet En cours." },
+      "moachShifts": { "label": "Créneaux", "desc": "Le planning de la rikma, établi selon la disponibilité de chacun." },
+      "moachEvents": { "label": "Événements", "desc": "Événements et webinaires avec leur page, leur inscription et leurs rappels." },
+      "moachProspects": { "label": "Nouveaux clients", "desc": "Claude cherche des entreprises qui conviennent, et vous validez chaque message." },
+      "moachTools": { "label": "Les outils de la rikma", "desc": "Choisissez les outils de la rikma et ajoutez les vôtres." },
+      "shop": { "label": "Une boutique pour la rikma", "desc": "Comment monter une boutique en ligne à partir d’un modèle prêt, ou connecter un site existant." },
+      "supplierJoin": { "label": "Rejoindre comme fournisseur", "desc": "Une fiche fournisseur prête en une minute, publiée seulement avec votre accord." },
+      "mcp": { "label": "Connecter un agent IA", "desc": "Connectez Claude, ChatGPT ou un éditeur de code à votre compte." },
+      "agentSettings": { "label": "Réglages des agents", "desc": "Une clé pour votre agent, et si les agents d’autres personnes peuvent trouver votre nom." },
+      "aiKey": { "label": "Votre propre clé IA", "desc": "Échanges avec l’assistant sur votre propre compte OpenAI, Anthropic ou Gemini." },
+      "chromeTimer": { "label": "Extension Chrome", "desc": "Un minuteur en un clic depuis la barre du navigateur." },
+      "download": { "label": "Application de bureau", "desc": "Une application Windows depuis le Microsoft Store." },
+      "structure": { "label": "Comment tout se relie", "desc": "Une carte animée : d’une commande à une rikma, aux revenus et au partage." },
+      "support": { "label": "Assistance", "desc": "Le bot du site, notre e-mail et de l’aide pour connecter des agents." },
+      "howto": { "label": "Comment faire ?", "desc": "Des réponses courtes aux questions fréquentes, étape par étape." },
+      "login": { "label": "Se connecter", "desc": "Connectez-vous à votre compte, aussi avec Google." }
     }
   },
   "objects": {
@@ -252,7 +273,7 @@
         "code": "Mission → Pendm → Open Mission → en cours → terminée",
         "what": "Une mission est un travail que quelqu’un prend en charge au nom de la rikma. Elle commence comme un modèle du vocabulaire partagé (« construire une page d’atterrissage »), devient une proposition concrète avec des heures, un taux et des compétences requises, et ce n’est qu’après consentement qu’elle s’ouvre à l’exécution. Les heures approuvées à la fin sont la matière dont découle votre valeur dans la rikma - c’est pourquoi chaque étape demande un accord plutôt qu’une annonce.",
         "stages": "Modèle de mission → proposition au vote → mission ouverte → demande pour la prendre → en cours avec un minuteur → terminée → approbation de fin → archive et valeur",
-        "where": "Créée dans le cerveau → Créer. Suivie dans le cerveau → Travail (en cours, kanban, gantt). Les missions ouvertes de tout le site sont sur la page des missions ouvertes. Toute proposition qui vous attend apparaît dans Lev.",
+        "where": "Créée dans le cerveau → Créer. Suivie dans le cerveau → Faire (en cours, kanban, gantt). Les missions ouvertes de tout le site sont sur la page des missions ouvertes. Toute proposition qui vous attend apparaît dans Lev.",
         "do": "Proposer une mission, négocier heures et taux, demander à la prendre, lancer un minuteur, la découper en petites actions, déposer une preuve de travail, et approuver les fins de mission des autres."
       },
       "resource": {
@@ -268,7 +289,7 @@
         "code": "Matanot · simple et composé",
         "what": "Un produit est ce que vend la rikma. Un produit simple, c’est un nom, une description, une image et un prix. Un produit composé est exactement pareil, avec une recette en plus : quelles missions et quelles ressources une unité nécessite, et en quelle quantité. Le composé étend le simple au lieu de le remplacer - chaque champ d’un produit simple existe aussi dans un composé. À partir de la recette, le système déduit le coût unitaire, et de là un prix par marge ou un prix fixe que vous définissez.",
         "stages": "Idée → proposition de produit au vote → produit approuvé → recette (pour un produit composé) → tarification : fixe ou par marge → publié sur la page des produits → vente → partage",
-        "where": "Les produits de la rikma se trouvent dans le cerveau → Argent → Ventes. Tous les produits du site sont sur la page publique des produits, qui est aussi l’endroit où l’on demande à acheter.",
+        "where": "Les produits de la rikma se trouvent dans le cerveau → Valeur → Ventes. Tous les produits du site sont sur la page publique des produits, qui est aussi l’endroit où l’on demande à acheter.",
         "do": "Proposer un produit, construire une recette à partir de missions et ressources existantes, choisir une méthode de tarification, fixer la quantité disponible et le lieu, et publier ou archiver."
       },
       "sale": {
@@ -276,7 +297,7 @@
         "code": "Sale",
         "what": "Une vente est l’enregistrement d’un argent entré grâce à la rikma. Son champ essentiel n’est pas le montant mais qui détient réellement l’argent. « L’argent est chez moi » est une auto-déclaration souveraine et elle est définitive immédiatement. Mais déclarer que « l’argent est chez X » est une affirmation sur la situation financière de quelqu’un d’autre, cela s’ouvre donc comme un consentement bilatéral entre le déclarant et la personne censée le détenir. Une vente ne compte dans les soldes et les partages qu’une fois effective - jamais tant que l’affirmation est encore ouverte.",
         "stages": "Déclarer une vente → lier un produit et un client → qui détient l’argent → si quelqu’un d’autre : consentement bilatéral → vente effective → entre dans le partage",
-        "where": "Cerveau → Argent → Ventes, et le centre de ventes personnel. Toute déclaration de détention qui vous attend apparaît dans Lev sous forme de carte avec approuver, discuter ou contre-proposer.",
+        "where": "Cerveau → Valeur → Ventes, et le centre de ventes personnel. Toute déclaration de détention qui vous attend apparaît dans Lev sous forme de carte avec approuver, discuter ou contre-proposer.",
         "do": "Déclarer une vente, lier produit et client, la définir comme récurrente, approuver ou contre-proposer une déclaration de détention, et enregistrer un paiement viré."
       },
       "split": {
@@ -284,7 +305,7 @@
         "code": "Tosplit · Haluka · hervachti",
         "what": "Un partage est le moment où ce qui s’est accumulé est divisé entre les membres. Le système calcule la part de chaque membre à partir de ce qu’il a réellement apporté - heures approuvées, ressources fournies, produits vendus - et soumet la proposition à tous, pas seulement à celui qui l’a créée. Si 1lev1 elle-même y a pris part comme associée prestataire de services, elle reçoit aussi une part selon exactement les mêmes règles et avec la même transparence.",
         "stages": "La valeur s’accumule → créer une proposition de partage → une part personnelle par membre → approuver, discuter ou contre-proposer → partage clos → virement effectif",
-        "where": "Cerveau → Argent → Partage. Un partage qui attend votre signature apparaît dans Lev.",
+        "where": "Cerveau → Valeur → Partage. Un partage qui attend votre signature apparaît dans Lev.",
         "do": "Créer un partage, voir ce qui compose la part de chacun, approuver, proposer un autre partage, et marquer les virements comme effectués."
       },
       "decision": {
@@ -292,7 +313,7 @@
         "code": "Decision · Vots · Timegrama",
         "what": "Tout ce qui nécessite le consentement de plus d’une personne passe par le même mécanisme : une proposition avec un compte à rebours. Il n’y a pas de « non » absolu - un refus unilatéral met fin à une conversation. Il y a trois façons de répondre : approuver, ouvrir une discussion pour comprendre, ou faire une contre-proposition précise. « Je n’ai rien reçu » se dit comme une contre-proposition pour un montant de 0, pas comme un veto. Chaque contre-proposition relance le compte à rebours et ouvre un nouveau tour, jusqu’à ce que les deux parties signent la même version.",
         "stages": "Proposition → le compte à rebours démarre au délai de décision de la rikma → approuver / discuter / contre-proposer → nouveau tour ou maturité → décision",
-        "where": "Tous les votes ouverts d’une rikma sont dans le cerveau → Votes, chacun avec son propre compte à rebours. Ce qui vous attend personnellement arrive dans Lev. La discussion approfondie a un site séparé - le moteur de consentement.",
+        "where": "Tous les votes ouverts d’une rikma sont dans le cerveau → Accords → Votes, chacun avec son propre compte à rebours. Ce qui vous attend personnellement arrive dans Lev. La discussion approfondie a un site séparé - le moteur de consentement.",
         "do": "Approuver, ouvrir une discussion, faire une contre-proposition, voir qui a voté et combien de temps il reste, et suivre les tours précédents."
       },
       "nego": {
@@ -316,7 +337,7 @@
         "code": "Maagad · achat groupé",
         "what": "Un groupe de demande, ce sont des souhaits similaires de différentes personnes qui s’unissent en un seul pouvoir d’achat. Tant qu’il est petit, il n’est affiché que sous forme de fourchette, sans révéler qui l’a rejoint. Une fois qu’assez de demande s’accumule dans une zone, il devient visible pour les fournisseurs, et un fournisseur peut faire une offre conditionnée à un seuil - « un minibus, il part à 10 inscriptions ». L’offre ne prend effet que si le seuil est franchi à temps, ainsi aucune partie ne s’engage seule.",
         "stages": "Souhaits similaires → groupe en formation → seuil de visibilité franchi → visible pour les fournisseurs → offre conditionnée à un seuil → seuil franchi → cela se fait",
-        "where": "Sur la carte publique de la demande, et sur la page propre au groupe. Une rikma voit aussi les groupes pertinents dans le cerveau → Opportunités.",
+        "where": "Sur la carte publique de la demande, et sur la page propre au groupe. Une rikma voit aussi les groupes pertinents dans le cerveau → Valeur → Carte de la demande.",
         "do": "Rejoindre un groupe, voir combien il en manque pour le seuil, faire une offre de fournisseur, et suivre la date de clôture."
       },
       "service": {
@@ -332,7 +353,7 @@
         "code": "Timer · Act",
         "what": "Un minuteur est la mesure réelle du temps passé sur une mission en cours, et les actions sont la mission découpée en petites étapes à cocher. Les heures mesurées sont la matière dont découle votre part dans un partage, elles doivent donc être exactes - c’est aussi pourquoi elles sont approuvées à la fin par la rikma au lieu d’être closes par vous seul.",
         "stages": "Mission en cours → démarrer un minuteur → arrêter et reprendre → heures récapitulées → approbation de fin → heures comptées dans la valeur",
-        "where": "Sur la page des minuteurs, sur la carte de la mission dans Lev, et dans le cerveau → Travail → Minuteurs. Aussi via le bot Telegram et l’interface MCP.",
+        "where": "Sur la page des minuteurs, sur la carte de la mission dans Lev et dans le cerveau → Faire → Minuteurs. Aussi depuis l’extension Chrome, via le bot Telegram et l’interface MCP.",
         "do": "Démarrer, arrêter et corriger un minuteur, cocher les actions terminées, revoir votre historique d’heures, et soumettre pour approbation."
       },
       "process": {
@@ -340,9 +361,14 @@
         "code": "Process · Chain",
         "what": "Un processus est un contenant qui regroupe missions et ressources dans un ordre - un « lancement de produit » contenant design, développement, matériaux et marketing. Une chaîne est la même chose vue sous l’angle du cycle de vie : ce qui est encore une proposition, ce qui est déjà ouvert, ce qui est en cours et ce qui est terminé. Ensemble, ils permettent de voir un projet entier plutôt qu’une liste de corvées.",
         "stages": "Définir un processus → y rattacher missions et ressources → ordre et dépendances → le suivre dans la chaîne → clore",
-        "where": "Cerveau → Flux, et dans les vues gantt et kanban qui montrent la même information sur une frise et sur un tableau.",
+        "where": "Cerveau → Faire → Processus, et dans les vues gantt et kanban qui montrent la même information sur une frise et sur un tableau.",
         "do": "Créer un processus, y rattacher des missions et ressources existantes ou nouvelles, fixer l’ordre, et suivre l’avancement."
-      }
+      },
+      "order": { "name": "Commande", "code": "Order", "what": "Une commande est l’achat d’un client dans la boutique de la rikma. Elle arrive avec un paiement et un envoi ou un retrait, et elle se déduit du stock. La personne qui la gère indique quand elle est expédiée, et l’acheteur reçoit le suivi par e-mail.", "stages": "Achat en boutique → paiement → en attente d’envoi ou de retrait → expédiée → livrée", "where": "Dans la gestion des ventes de la rikma, onglet Commandes. Le stock, les envois et l’exécution y sont aussi.", "do": "Voir les commandes, marquer une commande comme expédiée ou livrée, annuler une commande que vous gérez, et suivre le stock." },
+      "lead": { "name": "Contact", "code": "Lead", "what": "Un contact est un client qui a écrit et n’a pas encore acheté : une question sur un produit, une demande de devis, une personne inscrite à un événement, ou une entreprise qui s’est montrée intéressée après un message de la rikma. Il est gardé avec la façon dont il veut être contacté, et chaque échange est noté.", "stages": "Demande → réponse → offre → vente, ou clôture sans vente", "where": "Dans la gestion des ventes, onglet En cours. De nouveaux contacts arrivent aussi depuis Nouveaux clients et depuis les événements.", "do": "Enregistrer une demande reçue par téléphone, noter un échange, envoyer une offre et enregistrer une vente directement depuis le contact." },
+      "event": { "name": "Événement", "code": "Event", "what": "Un événement est une rencontre de la rikma, sur place ou en ligne : webinaire, atelier, rencontre ou portes ouvertes. Il a une page publique avec inscription, et les inscrits reçoivent des rappels. Quand les places sont prises, une liste d’attente s’ouvre, et chaque inscrit arrive aussi dans les contacts.", "stages": "Brouillon → proposition de publication (si besoin) → publié → inscription et rappels → l’événement → clos", "where": "Cerveau → Personnes → Événements, et la page publique de l’événement de la rikma.", "do": "Créer un événement, partager sa page, voir qui s’est inscrit et gérer la liste d’attente." },
+      "shift": { "name": "Créneau", "code": "Shift", "what": "Un créneau est une plage horaire dans une mission qui demande plusieurs personnes à plusieurs horaires. Chaque membre indique quand il peut, et le planning se fait selon la disponibilité de tous.", "stages": "Définir les créneaux → indiquer sa disponibilité → planning → échange si besoin → le créneau", "where": "Cerveau → Faire → Créneaux, et une liste personnelle dans Mes créneaux.", "do": "Indiquer votre disponibilité, voir le planning et échanger un créneau avec un autre membre." },
+      "opportunity": { "name": "Opportunité", "code": "Opportunity", "what": "Une opportunité est une chose que vous avez repérée et qui vaut peut-être d’être suivie. La boîte est privée : elle contient ce que vous avez collé et ce que votre agent a trouvé sur le web, et rien n’en est envoyé à personne.", "stages": "Nouvelle → gardée → je m’en occupe → devenue du travail, ou mise de côté", "where": "Sur la page Mes opportunités, qui s’ouvre depuis le centre.", "do": "Coller un lien ou un texte, demander à votre agent de chercher, garder, marquer Je m’en occupe, ou mettre de côté." }
     }
   },
   "flows": {
@@ -364,31 +390,31 @@
       "negotiation": {
         "title": "Négociation et consentement",
         "text": "Chaque proposition entre dans une période de négociation aussi longue que le délai de décision de la rikma. Un membre peut approuver, ouvrir une discussion pour comprendre, ou faire une contre-proposition précise - « pas 20 heures mais 12 », « pas 150 de l’heure mais 120 ». Une contre-proposition n’est pas un refus : c’est une nouvelle version sur la table, qui relance le compte à rebours et ouvre un nouveau tour. Cela continue jusqu’à ce que les deux parties signent la même version.",
-        "where": "Cerveau → Votes, et tout ce qui vous attend personnellement dans Lev.",
+        "where": "Cerveau → Accords → Votes, et tout ce qui vous attend personnellement dans Lev.",
         "cta": "Mes votes"
       },
       "auto_approve": {
         "title": "Approbation par le silence",
         "text": "Si le délai de décision passe et que personne n’a répondu, la dernière version sur la table est approuvée automatiquement. Ce n’est pas un détail technique mais une position : le silence vaut consentement, au rythme que le groupe lui-même a choisi. Qui veut influer répond à temps ; qui ne le fait pas fait confiance au groupe. Après l’approbation, une mission devient ouverte et peut être prise, et une ressource devient recherchée et peut être fournie.",
-        "where": "Chaque proposition affiche son propre compte à rebours - dans le cerveau → Votes et sur la carte dans Lev.",
+        "where": "Chaque proposition affiche son propre compte à rebours - dans le cerveau → Accords → Votes et sur la carte dans Lev.",
         "cta": "Aller à Lev"
       },
       "execution": {
         "title": "Exécution et minuteurs",
         "text": "Une mission ouverte attend que quelqu’un demande à la prendre. Une fois la demande acceptée, la mission passe « en cours » et un minuteur s’y ouvre. Vous pouvez le démarrer et l’arrêter de partout - la page des minuteurs, la carte de la mission dans Lev, le cerveau, le bot Telegram ou l’interface MCP - et les heures s’accumulent. Vous pouvez aussi découper la mission en petites actions et les cocher au fur et à mesure.",
-        "where": "Minuteurs, mes tâches, et cerveau → Travail → En cours.",
+        "where": "Minuteurs, mes tâches, et cerveau → Faire → Avancement.",
         "cta": "Aller aux minuteurs"
       },
       "finish": {
         "title": "Fin, approbation et archive",
         "text": "Quand vous avez terminé, vous soumettez la mission pour approbation, et vous pouvez joindre une preuve de travail - un fichier, un lien ou une image. Les membres de la rikma approuvent, et si quelqu’un pense que les heures sont inexactes, il propose un autre nombre au lieu de refuser. Après l’approbation, la mission passe à l’archive et les heures comptent dans votre valeur dans la rikma - c’est ce qui déterminera votre part au prochain partage.",
-        "where": "Cerveau → Travail → En cours, et les approbations de fin qui vous attendent dans Lev.",
+        "where": "Cerveau → Faire → Avancement, et les approbations de fin qui vous attendent dans Lev.",
         "cta": "Mes approbations"
       },
       "money": {
         "title": "De la vente au partage",
         "text": "Quand de l’argent entre, vous déclarez une vente, la liez à un produit et à un client, et indiquez qui détient l’argent. S’il est chez quelqu’un d’autre, un consentement bilatéral s’ouvre et la vente ne compte qu’une fois effective. Quand assez s’est accumulé, vous créez un partage : le système calcule la part de chaque membre à partir des heures et ressources approuvées pour lui, chacun approuve ou propose autrement, puis vous marquez les virements effectués.",
-        "where": "Le centre de ventes, et cerveau → Argent → Ventes et Partage.",
+        "where": "Le centre de ventes, et cerveau → Valeur → Ventes et Partage.",
         "cta": "Aller au centre de ventes"
       }
     }
@@ -430,5 +456,27 @@
     "desc": "Un guide technique séparé pour les agents qui agissent au nom d’un utilisateur : carte des URL, contrat de découverte de chaque entité, flux de travail et règles de sécurité.",
     "cta": "Vers le guide des agents"
   },
-  "footer": "1💗1 - Créer ensemble, en harmonie"
+  "footer": "1💗1 - Créer ensemble, en harmonie",
+  "howto": { "title": "Besoin d’une réponse rapide ?", "text": "Le guide « Comment faire ? » donne des réponses courtes à des questions comme lancer un minuteur, ouvrir une boutique ou connecter un agent IA. Quelques étapes et un lien direct vers l’écran.", "cta": "Vers le guide Comment faire ?" },
+  "whatsNew": {
+    "title": "Nouveautés sur le site",
+    "desc": "Ce qui a été ajouté récemment. Chaque carte mène directement à l’écran.",
+    "items": {
+      "moachDoors": { "title": "De nouvelles portes dans le cerveau de la rikma", "text": "Le menu du cerveau compte maintenant cinq portes et les conversations : Pouls, Accords, Faire, Valeur et Personnes. Chaque porte ouvre ses outils, et tout le reste est dans Tous les outils." },
+      "rikmaTools": { "title": "Chaque rikma choisit ses outils", "text": "Vous pouvez masquer les outils dont la rikma n’a pas besoin, les remettre et ajouter le vôtre par son adresse. Le changement part à la rikma comme une seule proposition." },
+      "chromeTimer": { "title": "Un minuteur dans le navigateur", "text": "L’extension 1lev1 Timer démarre et arrête votre minuteur d’un clic ou avec Alt+Shift+T, sans ouvrir le site. Elle marche dans Chrome, Edge et Brave." },
+      "prospects": { "title": "De nouveaux clients pour la rikma", "text": "Votre propre Claude cherche des entreprises qui conviennent à la rikma et prépare un message pour chacune. Rien n’est envoyé avant votre accord, et qui s’intéresse passe dans les contacts." },
+      "opportunities": { "title": "Ma boîte d’opportunités", "text": "Un endroit privé pour les opportunités : ce que vous avez collé et ce que votre agent a trouvé sur le web. Vous seul le voyez, et rien n’en est envoyé à personne." },
+      "aiKey": { "title": "Votre propre clé IA", "text": "Vos échanges avec l’assistant peuvent passer par votre propre compte OpenAI, Anthropic ou Gemini. Testez-la, enregistrez-la et supprimez-la quand vous voulez." },
+      "googleLogin": { "title": "Connexion avec Google", "text": "Les membres inscrits peuvent se connecter en un clic avec leur compte Google, sans mot de passe." },
+      "languages": { "title": "Sept langues", "text": "Le site parle hébreu, anglais, arabe, russe, espagnol, français et chinois. Changez de langue avec le bouton en haut de la page." },
+      "shop": { "title": "Une vraie boutique pour la rikma", "text": "La gestion des ventes comprend maintenant les commandes, le stock, les envois et points de retrait, les promotions, et la connexion à une boutique prête ou à un site existant." },
+      "leads": { "title": "Contacts et demandes", "text": "La question d’un client sur un produit arrive dans l’onglet En cours de la gestion des ventes. Répondez comme le client l’a demandé et enregistrez la vente directement depuis le contact." },
+      "events": { "title": "Événements et webinaires", "text": "Chaque événement de la rikma a sa page, son inscription et ses rappels, et une liste d’attente quand les places sont prises." },
+      "supplier": { "title": "Les fournisseurs nous rejoignent", "text": "Professionnels et entreprises obtiennent une fiche fournisseur prête en une minute, à partir d’un lien vers leur site, d’un catalogue ou d’une phrase. Rien n’est publié sans leur accord." },
+      "shifts": { "title": "Créneaux", "text": "Pour une mission qui demande plusieurs personnes à plusieurs horaires : chacun indique quand il peut, le planning se fait à partir de là, et les créneaux peuvent s’échanger." },
+      "agents": { "title": "Connecter des agents IA", "text": "Connectez Claude, ChatGPT ou un éditeur de code en un clic ou une commande. L’agent travaille en votre nom, mais il ne vote ni ne signe jamais." },
+      "desktop": { "title": "Une application de bureau", "text": "Une application Windows depuis le Microsoft Store, avec le même compte et les mêmes rikmas." }
+    }
+  }
 }

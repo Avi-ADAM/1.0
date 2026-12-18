@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "title": "How do I? A quick guide to 1💗1",
+    "description": "Short answers to \"how do I\" questions: open a rikma, start a timer, report a sale, open a shop and connect an AI agent. A few steps and a link straight to the screen."
+  },
+  "kicker": "Quick guide",
+  "title": "How do I…?",
+  "lede": "Pick a question, read the steps, and tap to go straight to the screen. You can tick off each step as you do it.",
+  "search": {
+    "label": "Search a question",
+    "placeholder": "e.g. timer, sale, shop, invite a partner",
+    "clear": "Clear the search",
+    "results": "Answers found: {{count}}",
+    "none": "No question like that yet.",
+    "noneHint": "Try another word, or search the full guide."
+  },
+  "cats": {
+    "label": "Topics",
+    "all": "All",
+    "start": "First steps",
+    "rikma": "Rikma and partners",
+    "work": "Work and time",
+    "money": "Money and shop",
+    "customers": "Customers and requests",
+    "agents": "AI and connections"
+  },
+  "labels": {
+    "steps": "Steps",
+    "progress": "{{done}} of {{total}} ticked",
+    "allDone": "All steps ticked",
+    "copy": "Copy a link to this question",
+    "copied": "Link copied",
+    "pickRikma": "You haven't picked a rikma yet, so the link opens your list of rikmas first.",
+    "external": "(opens in a new tab)",
+    "markStep": "Mark this step as done",
+    "showAll": "Open all answers",
+    "hideAll": "Close all answers",
+    "page": "This question's page",
+    "related": "More on this topic",
+    "allQuestions": "All questions"
+  },
+  "fullGuide": {
+    "title": "Want the full picture?",
+    "text": "The full guide explains every object in the system, its life cycle and the rules behind each screen.",
+    "cta": "To the full guide",
+    "help": "Not here? See the FAQ"
+  },
+  "topics": {
+    "signup": {
+      "q": "How do I sign up?",
+      "a": "One free account covers all your rikmas.",
+      "s1": "Open the sign-up page and fill in your name, email and a password.",
+      "s2": "Confirm your email from the link we send you.",
+      "s3": "Go through the short introduction. Next time you can also sign in with Google.",
+      "go": "Sign up"
+    },
+    "profile": {
+      "q": "How do I set my skills, values and roles?",
+      "a": "Your profile decides which missions and rikmas are suggested to you on Lev.",
+      "s1": "Open your profile.",
+      "s2": "Pick from the list what you know how to do, what matters to you and the roles you see yourself in.",
+      "s3": "Mark the area you work in and save. Matching suggestions arrive on Lev.",
+      "go": "To my profile"
+    },
+    "offerings": {
+      "q": "How do I publish what I offer?",
+      "a": "Your offerings are how rikmas and customers find you.",
+      "s1": "Open My offerings.",
+      "s2": "Add a service, product, knowledge, equipment or time you are willing to give.",
+      "s3": "Save. Your offerings show on the discovery pages and in matches.",
+      "go": "To my offerings"
+    },
+    "openRikma": {
+      "q": "How do I open a rikma?",
+      "a": "A rikma opens in a minute, and AI can fill the form from a free description.",
+      "s1": "Tap Create a rikma.",
+      "s2": "Describe in your own words what you want to do, or fill in a name, description and values.",
+      "s3": "Set the decision time: how long a proposal stays open before silence approves it.",
+      "s4": "Confirm. You land straight in the new rikma's moach.",
+      "go": "Create a rikma"
+    },
+    "joinRikma": {
+      "q": "How do I join an existing rikma?",
+      "a": "You join through a mission or a resource the rikma is looking for.",
+      "s1": "Look for a rikma on the rikmas page, or a mission on the open missions page.",
+      "s2": "Open a mission or resource that suits you and apply.",
+      "s3": "When the members agree, you are part of the rikma. The notice arrives on Lev.",
+      "go": "To the rikmas"
+    },
+    "invite": {
+      "q": "How do I invite a new partner?",
+      "a": "You can invite people who are not on the site yet.",
+      "s1": "In the rikma brain, open Create and choose a mission.",
+      "s2": "In the form, tap Invite a new partner and type their email.",
+      "s3": "Send. They get a link that leads straight to the mission. You can also share the rikma's page on WhatsApp.",
+      "go": "Create in the rikma"
+    },
+    "vote": {
+      "q": "How do I answer a proposal that waits for me?",
+      "a": "There is no hard \"no\": approve, open a conversation, or propose another version.",
+      "s1": "Open Lev. Everything that waits for you shows as a card.",
+      "s2": "Choose: approve, talk it through, or propose another version with your own numbers.",
+      "s3": "If nobody answers before the clock runs out, the last version is approved on its own.",
+      "go": "To Lev"
+    },
+    "tools": {
+      "q": "How do I choose which tools the rikma has?",
+      "a": "Every rikma can put aside tools it doesn't need and add tools of its own.",
+      "s1": "In the rikma brain, open All tools and choose The rikma's tools.",
+      "s2": "Turn a tool off, bring one back, or add a tool of your own by a page address.",
+      "s3": "Send it as one proposal. The rikma agrees on it like on any other proposal.",
+      "go": "To the rikma's tools"
+    },
+    "disagree": {
+      "q": "What do we do about a deep disagreement?",
+      "a": "Long discussions have their own site, the consent engine.",
+      "s1": "Open a new discussion in the consent engine.",
+      "s2": "Each side adds opinions and the issues to decide.",
+      "s3": "Word together a version everyone can sign.",
+      "go": "To the consent engine"
+    },
+    "createMission": {
+      "q": "How do I propose a mission or request a resource?",
+      "a": "Every mission and resource is agreed by the rikma before it opens.",
+      "s1": "In the rikma brain, open Create.",
+      "s2": "Choose a mission, a resource request or a process. You can ask AI for ready suggestions.",
+      "s3": "Set the hours and rate, or the quantity and price per unit.",
+      "s4": "Publish. The proposal stays open to members until the rikma's clock runs out.",
+      "go": "Create in the rikma"
+    },
+    "takeMission": {
+      "q": "How do I take an open mission?",
+      "a": "An open mission waits for someone to ask to do it.",
+      "s1": "Open the open missions page, or the suggestions on Lev.",
+      "s2": "Open a mission, check the hours and rate, and apply.",
+      "s3": "You get a notice when there is an answer. You can also withdraw from Lev.",
+      "go": "To open missions"
+    },
+    "timer": {
+      "q": "How do I start a timer on a mission?",
+      "a": "The hours you measure are the basis of your share in the rikma.",
+      "s1": "Open the timers page.",
+      "s2": "Pick a mission in progress and tap start. Stop when you finish.",
+      "s3": "You can fix time you forgot, and the hours go to the rikma for approval.",
+      "go": "To timers"
+    },
+    "chromeTimer": {
+      "q": "How do I start a timer straight from the browser?",
+      "a": "The 1lev1 Timer extension starts and stops your timer in one click, without opening the site.",
+      "s1": "Install the extension from the Chrome Web Store. It also works in Edge and Brave.",
+      "s2": "Sign in to your account once.",
+      "s3": "Click the heart in the toolbar, or press Alt+Shift+T. The time syncs with the site.",
+      "go": "Add to Chrome"
+    },
+    "finish": {
+      "q": "How do I finish a mission and submit it for approval?",
+      "a": "When you finish you submit it, and the rikma approves or proposes another version.",
+      "s1": "In the rikma brain, open Doing and then Progress.",
+      "s2": "Tap Finish and attach proof: a file, a link or a picture.",
+      "s3": "The members approve. With no answer in time, silence approves it.",
+      "go": "To missions in progress"
+    },
+    "shifts": {
+      "q": "How do I mark when I can take shifts?",
+      "a": "Shifts suit a mission that needs several people at several times.",
+      "s1": "In the rikma brain, open Shifts and mark when you can.",
+      "s2": "The roster is built from everyone's availability. You can swap a shift with another member.",
+      "s3": "All your shifts, from every rikma, are in one list on My shifts.",
+      "go": "To my shifts"
+    },
+    "reportSale": {
+      "q": "How do I report a sale?",
+      "a": "A sale counts in the split only once it is clear who holds the money.",
+      "s1": "In the rikma brain, open Sales and tap Report a sale.",
+      "s2": "Fill in the amount, product and customer.",
+      "s3": "Say who holds the money. If someone else holds it, they are asked to confirm.",
+      "go": "Report a sale"
+    },
+    "createProduct": {
+      "q": "How do I create a product?",
+      "a": "A product is what the rikma sells, simple or with a recipe.",
+      "s1": "In the rikma's sales management, open Products and tap New product.",
+      "s2": "Go through the steps: name, description, pictures, price, and a recipe of missions and resources if needed.",
+      "s3": "Send it for the rikma's consent. Once approved it shows on the products page.",
+      "go": "To the rikma's products"
+    },
+    "split": {
+      "q": "How do I split profits?",
+      "a": "Each member gets a share according to what they really brought.",
+      "s1": "In the rikma brain, open Split.",
+      "s2": "Create a split proposal and check what makes up each person's share.",
+      "s3": "Members approve or propose another version. Then mark the transfers.",
+      "go": "To the split"
+    },
+    "shop": {
+      "q": "How do I open an online shop for the rikma?",
+      "a": "The shop is connected to the rikma's products, orders and stock.",
+      "s1": "In sales management, open Connections.",
+      "s2": "Choose a ready-made shop, or connect an existing site with the rikma's keys.",
+      "s3": "Choose how buyers pay: Stripe, PayPal or by arrangement.",
+      "s4": "Set shipping and pickup points. Orders and stock are managed from the same place.",
+      "go": "To shop connections"
+    },
+    "promotion": {
+      "q": "How do I create a promotion?",
+      "a": "A promotion lowers a price for a limited time or a limited quantity.",
+      "s1": "In sales management, open Promotions and tap New promotion.",
+      "s2": "Choose what the promotion is, on which products, and when.",
+      "s3": "The screen tells you in advance whether it goes out at once or goes to the rikma for consent. You can pause it at any moment.",
+      "go": "To promotions"
+    },
+    "wish": {
+      "q": "How do I ask for something I need?",
+      "a": "Write it in your own words, with no form, and the concierge looks for an answer.",
+      "s1": "Open a new wish.",
+      "s2": "Write what you need, where, and your budget.",
+      "s3": "Get proposals from rikmas and suppliers, and choose. You can also offer another price.",
+      "go": "New wish"
+    },
+    "leads": {
+      "q": "How do I handle a customer's enquiry?",
+      "a": "A question about a product lands in the rikma's leads.",
+      "s1": "In sales management, open the In progress tab. The enquiries wait there.",
+      "s2": "Answer the way the customer asked: on the site, by email, phone or WhatsApp.",
+      "s3": "Send an offer, and when they buy, report the sale straight from the lead.",
+      "go": "To leads"
+    },
+    "prospects": {
+      "q": "How do I find new customers for the rikma?",
+      "a": "Your own Claude looks for fitting businesses and writes to them, and you approve every message.",
+      "s1": "In the rikma brain, open New customers and connect Claude once.",
+      "s2": "Write who to look for and where, and copy the request to Claude.",
+      "s3": "Read what it found, approve the message to each business, and only then is it sent.",
+      "s4": "Whoever is interested moves to leads, and from there to an offer and a sale.",
+      "go": "To new customers"
+    },
+    "event": {
+      "q": "How do I create an event or a webinar?",
+      "a": "Every event has a landing page, registration and reminders.",
+      "s1": "In the rikma brain, open Events and tap New event.",
+      "s2": "Fill in a title, a date and a place or link, and tap Publish. Sometimes publishing goes to the rikma for consent first.",
+      "s3": "Share the event page. People who register get reminders, and there is a waiting list when it is full.",
+      "go": "To events"
+    },
+    "supplier": {
+      "q": "How do I join as a supplier or professional?",
+      "a": "Your supplier card is ready in a minute, and nothing is published without your approval.",
+      "s1": "Give a link to your site, upload a catalog, or say in a sentence what you do.",
+      "s2": "Mark your service area and check the card we prepared.",
+      "s3": "Leave your details, sign, and the card is published.",
+      "go": "Join as a supplier"
+    },
+    "connectAgent": {
+      "q": "How do I connect Claude or ChatGPT to 1lev1?",
+      "a": "Your agent can start timers, see missions and prepare rikmas, in your name.",
+      "s1": "Open the connection page.",
+      "s2": "In Claude, tap the button and approve in the browser. In code editors, run one command.",
+      "s3": "Ask, for example: \"What should I work on today?\". The agent never votes or signs for you.",
+      "go": "Connect an agent"
+    },
+    "aiKey": {
+      "q": "How do I use my own AI key in the chat?",
+      "a": "Your chats with the assistant run on your own OpenAI, Anthropic or Gemini account.",
+      "s1": "In settings, open Your own AI key.",
+      "s2": "Pick a provider and paste the key.",
+      "s3": "Tap Test and save. You can delete the key at any time.",
+      "go": "To my AI key"
+    },
+    "opportunities": {
+      "q": "How do I save an opportunity I found?",
+      "a": "Your opportunity box is private: what you pasted and what your agent found.",
+      "s1": "Open My opportunities.",
+      "s2": "Paste a link or text, or ask your agent to search.",
+      "s3": "Save what is worth it, and tap I'm on it when you start pursuing it. Put the rest aside.",
+      "go": "To my opportunities"
+    },
+    "desktop": {
+      "q": "How do I install the desktop app?",
+      "a": "A Windows app with the same account and rikmas as the site.",
+      "s1": "Open the download page.",
+      "s2": "Install it from the Microsoft Store.",
+      "s3": "Sign in with the same account. It opens its own window in the taskbar.",
+      "go": "To the download"
+    }
+  }
+}
