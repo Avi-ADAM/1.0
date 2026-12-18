@@ -1355,8 +1355,10 @@ const qids_base = {
                 attributes { name }
               }
             }
+            ownerExternalId
             creator {
               data {
+                id
                 attributes {
                   username nameLatin nameArabic nameCyrillic nameHebrew
                   email

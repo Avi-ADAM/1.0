@@ -681,27 +681,97 @@ describe('runSendGuards — unguarded qids', () => {
 });
 
 describe('filterSendResponse — 39GetNegotiation', () => {
-  it('nulls a private negotiation on the service path', () => {
-    const newd = { data: { negotiation: { data: { attributes: { visibility: 'private' } } } } };
-    const out = filterSendResponse({ queId: '39GetNegotiation', isSer: true, newd });
-    expect(out).toEqual({ negotiation: { data: null } });
+  const read = (attributes: Record<string, any>) => ({
+    data: { negotiation: { data: { id: '9', attributes } } }
+  });
+  const hidden = { negotiation: { data: null } };
+  const f = { queId: '39GetNegotiation', bearer1: base.bearer1, ep: base.ep };
+
+  it('nulls a private negotiation on the service path', async () => {
+    const out = await filterSendResponse({ ...f, isSer: true, newd: read({ visibility: 'private' }) });
+    expect(out).toEqual(hidden);
   });
 
-  it('leaves a public negotiation untouched', () => {
-    const newd = { data: { negotiation: { data: { attributes: { visibility: 'public' } } } } };
-    const out = filterSendResponse({ queId: '39GetNegotiation', isSer: true, newd });
+  it('leaves a public negotiation untouched', async () => {
+    const out = await filterSendResponse({ ...f, isSer: true, newd: read({ visibility: 'public' }) });
     expect(out).toBeUndefined();
   });
 
-  it('does not filter on the JWT path (not isSer)', () => {
-    const newd = { data: { negotiation: { data: { attributes: { visibility: 'private' } } } } };
-    const out = filterSendResponse({ queId: '39GetNegotiation', isSer: false, newd });
-    expect(out).toBeUndefined();
+  it('nulls a private negotiation for a logged-in user who is not in it', async () => {
+    const newd = read({ visibility: 'private', positions: { data: [{ attributes: { authorExternalId: '8' } }] } });
+    const out = await filterSendResponse({ ...f, isSer: false, callerId: '7', newd });
+    expect(out).toEqual(hidden);
   });
 
-  it('is a no-op for an unfiltered qid', () => {
-    const out = filterSendResponse({ queId: '12mission', isSer: true, newd: { data: {} } });
+  it('lets the author of a position read it', async () => {
+    const newd = read({ visibility: 'private', positions: { data: [{ attributes: { authorExternalId: '7' } }] } });
+    expect(await filterSendResponse({ ...f, isSer: false, callerId: '7', newd })).toBeUndefined();
+  });
+
+  it('lets the creator and a listed participant read it', async () => {
+    const creator = read({ visibility: 'private', creator: { data: { id: '7' } } });
+    const participant = read({ visibility: 'private', participants: { data: [{ id: '7' }] } });
+    expect(await filterSendResponse({ ...f, isSer: false, callerId: '7', newd: creator })).toBeUndefined();
+    expect(await filterSendResponse({ ...f, isSer: false, callerId: '7', newd: participant })).toBeUndefined();
+  });
+
+  it('does not count a vote as taking part', async () => {
+    const newd = read({ visibility: 'private', positions: { data: [{ attributes: { authorExternalId: '8', voters: ['dana'] } }] } });
+    expect(await filterSendResponse({ ...f, isSer: false, callerId: '7', newd })).toEqual(hidden);
+  });
+
+  it('lets a party to a bridged discussion’s source read it before taking part', async () => {
+    const newd = read({ visibility: 'private', sourceType: 'pmash', sourceId: '42' });
+    const member = strapiRows({ pmash: memberOf('7') });
+    const outsider = strapiRows({ pmash: memberOf('8') });
+    expect(await filterSendResponse({ ...f, isSer: false, callerId: '7', newd, fetch: member as any })).toBeUndefined();
+    expect(await filterSendResponse({ ...f, isSer: false, callerId: '7', newd, fetch: outsider as any })).toEqual(hidden);
+  });
+
+  it('is a no-op for an unfiltered qid', async () => {
+    const out = await filterSendResponse({ ...f, queId: '12mission', isSer: true, newd: { data: {} } });
     expect(out).toBeUndefined();
+  });
+});
+
+describe('runSendGuards — 41CreatePosition in a private discussion', () => {
+  const q = { ...base, queId: '41CreatePosition', callerId: '7' };
+  const priv = (extra: Record<string, any> = {}) => ({ attributes: { visibility: 'private', shareToken: 'tok', ...extra } });
+
+  it('lets a first position in with the invite token, and never writes the token', async () => {
+    const fetchMock = strapiRows({ negotiation: priv() });
+    const variablesObject: Record<string, any> = { negotiationId: '9', inviteToken: 'tok' };
+    await expect(runSendGuards({ ...q, variablesObject, fetch: fetchMock as any })).resolves.toBeUndefined();
+    expect(variablesObject.inviteToken).toBeUndefined();
+  });
+
+  it('refuses a first position without the token', async () => {
+    const fetchMock = strapiRows({ negotiation: priv() });
+    const r = await statusOf(() => runSendGuards({ ...q, variablesObject: { negotiationId: '9' }, fetch: fetchMock as any }));
+    expect(r).toMatchObject({ threw: true, status: 403 });
+  });
+
+  it('refuses a wrong token', async () => {
+    const fetchMock = strapiRows({ negotiation: priv() });
+    const r = await statusOf(() =>
+      runSendGuards({ ...q, variablesObject: { negotiationId: '9', inviteToken: 'guess' }, fetch: fetchMock as any })
+    );
+    expect(r).toMatchObject({ threw: true, status: 403 });
+  });
+
+  it('lets someone already in the discussion post again without the token', async () => {
+    const fetchMock = strapiRows({ negotiation: priv({ positions: { data: [{ attributes: { authorExternalId: '7' } }] } }) });
+    await expect(
+      runSendGuards({ ...q, variablesObject: { negotiationId: '9' }, fetch: fetchMock as any })
+    ).resolves.toBeUndefined();
+  });
+
+  it('leaves public discussions and the service path alone', async () => {
+    const open = strapiRows({ negotiation: { attributes: { visibility: 'public' } } });
+    await expect(runSendGuards({ ...q, variablesObject: { negotiationId: '9' }, fetch: open as any })).resolves.toBeUndefined();
+    const variablesObject: Record<string, any> = { negotiationId: '9', inviteToken: 'x' };
+    await expect(runSendGuards({ ...q, isSer: true, variablesObject })).resolves.toBeUndefined();
+    expect(variablesObject.inviteToken).toBeUndefined();
   });
 });
 
