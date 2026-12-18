@@ -34,7 +34,10 @@
     "external": "(opens in a new tab)",
     "markStep": "Mark this step as done",
     "showAll": "Open all answers",
-    "hideAll": "Close all answers"
+    "hideAll": "Close all answers",
+    "page": "This question's page",
+    "related": "More on this topic",
+    "allQuestions": "All questions"
   },
   "fullGuide": {
     "title": "Want the full picture?",

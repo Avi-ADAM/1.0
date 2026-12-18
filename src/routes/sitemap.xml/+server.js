@@ -14,6 +14,7 @@
 
 import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
 import { CODES } from '$lib/i18n/locales.js';
+import { GUIDE_PATHS } from '$lib/guide/registry.js';
 
 const SITE = 'https://1lev1.com';
 const LOCALES = CODES;
@@ -68,6 +69,15 @@ const PAGES = [
   // Explanatory pages
   { path: '/guid', lastmod: '2026-12-18T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
   { path: '/guid/how', lastmod: '2026-12-18T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
+  // One page per guide chapter (/guid/<chapter>) and per "how do I" question
+  // (/guid/how/<question>), so a search result or an AI agent can send a
+  // member straight to the part they need. Same `?lang=` alternates as the rest.
+  ...GUIDE_PATHS.map((path) => ({
+    path,
+    lastmod: '2026-12-18T00:00:00+00:00',
+    priority: path.startsWith('/guid/how/') ? '0.70' : '0.75',
+    changefreq: 'monthly'
+  })),
   // English-only documents: no `?lang=` alternates (ugcIndex.js SINGLE_LANGUAGE_ROUTES).
   { path: '/guid/ai', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.60', changefreq: 'monthly', i18n: false },
   { path: '/faq', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },

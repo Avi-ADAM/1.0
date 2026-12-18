@@ -1,5 +1,8 @@
 <script>
+  import { page } from '$app/state';
   import { t, isRtl } from '$lib/translations';
+  import { GUIDE_SECTIONS, sectionBySlug } from '$lib/guide/registry.js';
+  import { jsonLdBody, breadcrumbs } from '$lib/seo/jsonLd.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { idPr } from '$lib/stores/idPr';
   // Reused, not copied: this atom already handles all five locales, writes the
@@ -27,7 +30,27 @@
    *
    * The agent guide lives at /guid/ai and is deliberately not advertised in the
    * visible layout — see the skip-style link at the end of the page.
+   *
+   * Each chapter is also a page of its own, `/guid/<chapter>` (the slugs are in
+   * $lib/guide/registry.js), so a search engine can index it and an agent can
+   * send a member straight to it. That page shows the one chapter under its
+   * own title and description; the bare /guid shows them all.
    */
+
+  /** The chapter this address names, or null on the full guide. */
+  let sectionKey = $derived(sectionBySlug(page.params.section)?.key ?? null);
+  /** @param {string} key */
+  const show = (key) => !sectionKey || sectionKey === key;
+
+  const SITE = 'https://1lev1.com';
+  let crumbLd = $derived(
+    sectionKey
+      ? breadcrumbs([
+          { name: $t('guide.title'), url: `${SITE}/guid` },
+          { name: $t(`guide.${sectionKey}.title`), url: `${SITE}/guid/${page.params.section}` }
+        ])
+      : null
+  );
 
   /** @type {'rtl' | 'ltr'} */
   let dir = $derived($isRtl ? 'rtl' : 'ltr');
@@ -213,7 +236,6 @@
 
   const PRINCIPLES = ['noHardNo', 'silence', 'oneEngine', 'saleHolder', 'sovereignty'];
 
-  const SECTIONS = ['quickstart', 'whatsNew', 'map', 'objects', 'flows', 'principles'];
 
   /** "a → b → c" from the JSON, rendered as a chain of chips. */
   const asStages = (/** @type {string} */ s) =>
@@ -224,8 +246,16 @@
 </script>
 
 <svelte:head>
-  <title>{$t('guide.title')}</title>
-  <meta name="description" content={$t('guide.tagline')} />
+  {#if sectionKey}
+    <title>{$t(`guide.${sectionKey}.title`)} · {$t('guide.title')}</title>
+    <meta name="description" content={$t(`guide.${sectionKey}.desc`)} />
+    {#if crumbLd}
+      {@html `<script type="application/ld+json">${jsonLdBody(crumbLd)}<\/script>`}
+    {/if}
+  {:else}
+    <title>{$t('guide.title')}</title>
+    <meta name="description" content={$t('guide.tagline')} />
+  {/if}
   <!-- Machine-discoverable pointer to the agent guide; see the note above. -->
   <link rel="help" href="/guid/ai" />
 </svelte:head>
@@ -234,6 +264,20 @@
   <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
     <!-- ── Header ─────────────────────────────────────────────── -->
     <header id="top" class="mb-10 text-center">
+      {#if sectionKey}
+        <a
+          href="/guid"
+          class="text-sm font-semibold text-rose-700 underline-offset-4 hover:underline"
+        >
+          {$t('guide.title')}
+        </a>
+        <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+          {$t(`guide.${sectionKey}.title`)}
+        </h1>
+        <p class="mx-auto mt-3 max-w-3xl text-lg text-slate-600">
+          {$t(`guide.${sectionKey}.desc`)}
+        </p>
+      {:else}
       <h1 class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
         {$t('guide.title')}
       </h1>
@@ -265,6 +309,7 @@
           <span aria-hidden="true">{$isRtl ? '←' : '→'}</span>
         </span>
       </a>
+      {/if}
     </header>
 
     <!-- ── Table of contents ──────────────────────────────────── -->
@@ -274,13 +319,19 @@
     >
       <div class="flex flex-wrap items-center justify-center gap-2">
         <ul class="flex flex-wrap items-center justify-center gap-2">
-          {#each SECTIONS as section (section)}
+          <!-- On the full guide a chapter is an anchor on this page; on a
+               chapter's own page the others are pages of their own. -->
+          {#each GUIDE_SECTIONS as section (section.key)}
             <li>
               <a
-                href="#{section}"
-                class="inline-block rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:border-rose-400 hover:text-rose-700"
+                href={sectionKey ? `/guid/${section.slug}` : `#${section.key}`}
+                aria-current={sectionKey === section.key ? 'page' : undefined}
+                class="inline-block rounded-full border px-3 py-1.5 text-sm font-semibold transition {sectionKey ===
+                section.key
+                  ? 'border-rose-600 bg-rose-600 text-white'
+                  : 'border-slate-300 bg-white text-slate-700 hover:border-rose-400 hover:text-rose-700'}"
               >
-                {$t(`guide.toc.${section}`)}
+                {$t(`guide.toc.${section.key}`)}
               </a>
             </li>
           {/each}
@@ -292,11 +343,14 @@
     </nav>
 
     <!-- ── 1. Quick start ─────────────────────────────────────── -->
+    {#if show('quickstart')}
     <section id="quickstart" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
-        {$t('guide.quickstart.title')}
-      </h2>
-      <p class="mt-2 text-slate-600">{$t('guide.quickstart.desc')}</p>
+      {#if !sectionKey}
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <a href="/guid/quickstart" class="transition hover:text-rose-700">{$t('guide.quickstart.title')}</a>
+        </h2>
+        <p class="mt-2 text-slate-600">{$t('guide.quickstart.desc')}</p>
+      {/if}
 
       <ol class="mt-6 grid gap-4 sm:grid-cols-2">
         {#each QUICK_STEPS as step, i (step.key)}
@@ -325,11 +379,17 @@
         {/each}
       </ol>
     </section>
+    {/if}
 
     <!-- ── What's new ─────────────────────────────────────────── -->
+    {#if show('whatsNew')}
     <section id="whatsNew" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{$t('guide.whatsNew.title')}</h2>
-      <p class="mt-2 text-slate-600">{$t('guide.whatsNew.desc')}</p>
+      {#if !sectionKey}
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <a href="/guid/whats-new" class="transition hover:text-rose-700">{$t('guide.whatsNew.title')}</a>
+        </h2>
+        <p class="mt-2 text-slate-600">{$t('guide.whatsNew.desc')}</p>
+      {/if}
 
       <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {#each WHATS_NEW as item (item.key)}
@@ -357,11 +417,17 @@
         {/each}
       </ul>
     </section>
+    {/if}
 
     <!-- ── 2. Site map ────────────────────────────────────────── -->
+    {#if show('map')}
     <section id="map" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{$t('guide.map.title')}</h2>
-      <p class="mt-2 text-slate-600">{$t('guide.map.desc')}</p>
+      {#if !sectionKey}
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <a href="/guid/map" class="transition hover:text-rose-700">{$t('guide.map.title')}</a>
+        </h2>
+        <p class="mt-2 text-slate-600">{$t('guide.map.desc')}</p>
+      {/if}
 
       <div class="mt-6 space-y-6">
         {#each MAP_GROUPS as group (group.key)}
@@ -399,11 +465,17 @@
         {/each}
       </div>
     </section>
+    {/if}
 
     <!-- ── 3. Object catalogue ────────────────────────────────── -->
+    {#if show('objects')}
     <section id="objects" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{$t('guide.objects.title')}</h2>
-      <p class="mt-2 max-w-3xl text-slate-600">{$t('guide.objects.desc')}</p>
+      {#if !sectionKey}
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <a href="/guid/objects" class="transition hover:text-rose-700">{$t('guide.objects.title')}</a>
+        </h2>
+        <p class="mt-2 max-w-3xl text-slate-600">{$t('guide.objects.desc')}</p>
+      {/if}
 
       <div class="mt-6 space-y-5">
         {#each OBJECTS as obj (obj.key)}
@@ -484,11 +556,17 @@
         {/each}
       </div>
     </section>
+    {/if}
 
     <!-- ── 4. Core flows ──────────────────────────────────────── -->
+    {#if show('flows')}
     <section id="flows" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{$t('guide.flows.title')}</h2>
-      <p class="mt-2 text-slate-600">{$t('guide.flows.desc')}</p>
+      {#if !sectionKey}
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <a href="/guid/flows" class="transition hover:text-rose-700">{$t('guide.flows.title')}</a>
+        </h2>
+        <p class="mt-2 text-slate-600">{$t('guide.flows.desc')}</p>
+      {/if}
 
       <ol class="mt-6 space-y-4">
         {#each FLOWS as flow, i (flow.key)}
@@ -518,11 +596,17 @@
         {/each}
       </ol>
     </section>
+    {/if}
 
     <!-- ── 5. Governing principles ────────────────────────────── -->
+    {#if show('principles')}
     <section id="principles" class="mb-16 scroll-mt-20">
-      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{$t('guide.principles.title')}</h2>
-      <p class="mt-2 max-w-3xl text-slate-600">{$t('guide.principles.desc')}</p>
+      {#if !sectionKey}
+        <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">
+          <a href="/guid/principles" class="transition hover:text-rose-700">{$t('guide.principles.title')}</a>
+        </h2>
+        <p class="mt-2 max-w-3xl text-slate-600">{$t('guide.principles.desc')}</p>
+      {/if}
 
       <div class="mt-6 grid gap-4 sm:grid-cols-2">
         {#each PRINCIPLES as key (key)}
@@ -537,6 +621,7 @@
         {/each}
       </div>
     </section>
+    {/if}
 
     <!-- ── Help ───────────────────────────────────────────────── -->
     <section class="mb-12 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">

@@ -34,7 +34,10 @@
     "external": "(se abre en una pestaña nueva)",
     "markStep": "Marcar este paso como hecho",
     "showAll": "Abrir todas las respuestas",
-    "hideAll": "Cerrar todas las respuestas"
+    "hideAll": "Cerrar todas las respuestas",
+    "page": "Página de esta pregunta",
+    "related": "Más sobre este tema",
+    "allQuestions": "Todas las preguntas"
   },
   "fullGuide": {
     "title": "¿Quieres el panorama completo?",

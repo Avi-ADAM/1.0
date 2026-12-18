@@ -34,7 +34,10 @@
     "external": "（在新标签页中打开）",
     "markStep": "将此步骤标记为完成",
     "showAll": "展开所有回答",
-    "hideAll": "收起所有回答"
+    "hideAll": "收起所有回答",
+    "page": "此问题的页面",
+    "related": "同一主题的更多问题",
+    "allQuestions": "所有问题"
   },
   "fullGuide": {
     "title": "想了解全貌？",
