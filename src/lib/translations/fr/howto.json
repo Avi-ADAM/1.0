@@ -1,0 +1,283 @@
+{
+  "meta": {
+    "title": "Comment faire ? Guide rapide de 1💗1",
+    "description": "Des réponses courtes aux questions « comment faire » : ouvrir une rikma, lancer un minuteur, enregistrer une vente, ouvrir une boutique et connecter un agent IA. Quelques étapes et un lien direct vers l’écran."
+  },
+  "kicker": "Guide rapide",
+  "title": "Comment faire… ?",
+  "lede": "Choisissez une question, lisez les étapes et touchez pour aller directement à l’écran. Vous pouvez cocher chaque étape au fur et à mesure.",
+  "search": {
+    "label": "Chercher une question",
+    "placeholder": "ex. minuteur, vente, boutique, inviter un partenaire",
+    "clear": "Effacer la recherche",
+    "results": "Réponses trouvées : {{count}}",
+    "none": "Pas encore de question comme celle-ci.",
+    "noneHint": "Essayez un autre mot, ou cherchez dans le guide complet."
+  },
+  "cats": {
+    "label": "Thèmes",
+    "all": "Tout",
+    "start": "Premiers pas",
+    "rikma": "Rikma et partenaires",
+    "work": "Travail et temps",
+    "money": "Argent et boutique",
+    "customers": "Clients et demandes",
+    "agents": "IA et connexions"
+  },
+  "labels": {
+    "steps": "Étapes",
+    "progress": "{{done}} sur {{total}} cochées",
+    "allDone": "Toutes les étapes sont cochées",
+    "copy": "Copier un lien vers cette question",
+    "copied": "Lien copié",
+    "pickRikma": "Vous n’avez pas encore choisi de rikma, le lien ouvre donc d’abord la liste de vos rikmas.",
+    "external": "(s’ouvre dans un nouvel onglet)",
+    "markStep": "Marquer cette étape comme faite",
+    "showAll": "Ouvrir toutes les réponses",
+    "hideAll": "Fermer toutes les réponses"
+  },
+  "fullGuide": {
+    "title": "Envie d’une vue complète ?",
+    "text": "Le guide complet explique chaque objet du système, son cycle de vie et les règles derrière chaque écran.",
+    "cta": "Vers le guide complet",
+    "help": "Pas trouvé ? Voir la FAQ"
+  },
+  "topics": {
+    "signup": {
+      "q": "Comment m’inscrire ?",
+      "a": "Un seul compte gratuit suffit pour toutes vos rikmas.",
+      "s1": "Ouvrez la page d’inscription et saisissez votre nom, votre e-mail et un mot de passe.",
+      "s2": "Confirmez votre e-mail avec le lien que nous vous envoyons.",
+      "s3": "Parcourez la courte présentation. La prochaine fois, vous pourrez aussi vous connecter avec Google.",
+      "go": "M’inscrire"
+    },
+    "profile": {
+      "q": "Comment indiquer mes compétences, mes valeurs et mes rôles ?",
+      "a": "Votre profil décide quelles missions et quelles rikmas vous sont proposées sur Lev.",
+      "s1": "Ouvrez votre profil.",
+      "s2": "Choisissez dans la liste ce que vous savez faire, ce qui compte pour vous et les rôles qui vous ressemblent.",
+      "s3": "Indiquez votre zone de travail et enregistrez. Les propositions adaptées arrivent sur Lev.",
+      "go": "Vers mon profil"
+    },
+    "offerings": {
+      "q": "Comment publier ce que je propose ?",
+      "a": "Votre offre permet aux rikmas et aux clients de vous trouver.",
+      "s1": "Ouvrez Mon offre.",
+      "s2": "Ajoutez un service, un produit, un savoir, du matériel ou du temps que vous êtes prêt à donner.",
+      "s3": "Enregistrez. Votre offre apparaît sur les pages de découverte et dans les correspondances.",
+      "go": "Vers mon offre"
+    },
+    "openRikma": {
+      "q": "Comment ouvrir une rikma ?",
+      "a": "Une rikma s’ouvre en une minute, et l’IA peut remplir le formulaire à partir d’une description libre.",
+      "s1": "Touchez Créer une rikma.",
+      "s2": "Décrivez avec vos mots ce que vous voulez faire, ou remplissez le nom, la description et les valeurs.",
+      "s3": "Fixez le temps de décision : combien de temps une proposition reste ouverte avant que le silence ne l’approuve.",
+      "s4": "Confirmez. Vous arrivez directement dans le cerveau de la nouvelle rikma.",
+      "go": "Créer une rikma"
+    },
+    "joinRikma": {
+      "q": "Comment rejoindre une rikma existante ?",
+      "a": "Vous la rejoignez par une mission ou une ressource qu’elle recherche.",
+      "s1": "Cherchez une rikma sur la page des rikmas, ou une mission sur celle des missions ouvertes.",
+      "s2": "Ouvrez une mission ou une ressource qui vous convient et postulez.",
+      "s3": "Quand les membres sont d’accord, vous faites partie de la rikma. L’avis arrive sur Lev.",
+      "go": "Vers les rikmas"
+    },
+    "invite": {
+      "q": "Comment inviter un nouveau partenaire ?",
+      "a": "Vous pouvez inviter des personnes qui ne sont pas encore sur le site.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Créer et choisissez une mission.",
+      "s2": "Dans le formulaire, touchez Inviter un nouveau partenaire et saisissez son e-mail.",
+      "s3": "Envoyez. La personne reçoit un lien qui mène directement à la mission. Vous pouvez aussi partager la page de la rikma sur WhatsApp.",
+      "go": "Créer dans la rikma"
+    },
+    "vote": {
+      "q": "Comment répondre à une proposition qui m’attend ?",
+      "a": "Il n’y a pas de « non » sec : approuvez, ouvrez une conversation ou proposez une autre version.",
+      "s1": "Ouvrez Lev. Tout ce qui vous attend s’affiche en carte.",
+      "s2": "Choisissez : approuver, en discuter ou proposer une autre version avec vos propres chiffres.",
+      "s3": "Si personne ne répond avant la fin du délai, la dernière version est approuvée d’elle-même.",
+      "go": "Vers Lev"
+    },
+    "tools": {
+      "q": "Comment choisir les outils de la rikma ?",
+      "a": "Chaque rikma peut mettre de côté les outils inutiles et ajouter les siens.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Tous les outils et choisissez Les outils de la rikma.",
+      "s2": "Désactivez un outil, rétablissez-le, ou ajoutez le vôtre avec l’adresse d’une page.",
+      "s3": "Envoyez le tout en une seule proposition. La rikma l’accepte comme n’importe quelle autre.",
+      "go": "Vers les outils de la rikma"
+    },
+    "disagree": {
+      "q": "Que faire en cas de désaccord profond ?",
+      "a": "Les longues discussions ont leur propre site, le moteur de consentement.",
+      "s1": "Ouvrez une nouvelle discussion dans le moteur de consentement.",
+      "s2": "Chaque partie ajoute ses avis et les questions à trancher.",
+      "s3": "Rédigez ensemble une version que tout le monde peut signer.",
+      "go": "Vers le moteur de consentement"
+    },
+    "createMission": {
+      "q": "Comment proposer une mission ou demander une ressource ?",
+      "a": "La rikma accepte chaque mission et chaque ressource avant leur ouverture.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Créer.",
+      "s2": "Choisissez une mission, une demande de ressource ou un processus. Vous pouvez demander à l’IA des propositions toutes prêtes.",
+      "s3": "Fixez les heures et le tarif, ou la quantité et le prix unitaire.",
+      "s4": "Publiez. La proposition reste ouverte aux membres jusqu’à la fin du délai de la rikma.",
+      "go": "Créer dans la rikma"
+    },
+    "takeMission": {
+      "q": "Comment prendre une mission ouverte ?",
+      "a": "Une mission ouverte attend que quelqu’un demande à la faire.",
+      "s1": "Ouvrez la page des missions ouvertes, ou les propositions sur Lev.",
+      "s2": "Ouvrez une mission, vérifiez les heures et le tarif, et postulez.",
+      "s3": "Vous recevez un avis dès qu’il y a une réponse. Vous pouvez aussi vous retirer depuis Lev.",
+      "go": "Vers les missions ouvertes"
+    },
+    "timer": {
+      "q": "Comment lancer un minuteur sur une mission ?",
+      "a": "Les heures mesurées sont la base de votre part dans la rikma.",
+      "s1": "Ouvrez la page des minuteurs.",
+      "s2": "Choisissez une mission en cours et touchez démarrer. Arrêtez quand vous avez fini.",
+      "s3": "Vous pouvez corriger un temps oublié, et les heures partent à la rikma pour approbation.",
+      "go": "Vers les minuteurs"
+    },
+    "chromeTimer": {
+      "q": "Comment lancer un minuteur directement depuis le navigateur ?",
+      "a": "L’extension 1lev1 Timer démarre et arrête votre minuteur en un clic, sans ouvrir le site.",
+      "s1": "Installez l’extension depuis le Chrome Web Store. Elle fonctionne aussi dans Edge et Brave.",
+      "s2": "Connectez-vous une fois à votre compte.",
+      "s3": "Cliquez sur le cœur dans la barre d’outils, ou appuyez sur Alt+Shift+T. Le temps se synchronise avec le site.",
+      "go": "Ajouter à Chrome"
+    },
+    "finish": {
+      "q": "Comment terminer une mission et la soumettre à approbation ?",
+      "a": "Une fois terminée, vous la soumettez, et la rikma l’approuve ou propose une autre version.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Faire puis Avancement.",
+      "s2": "Touchez Terminer et joignez une preuve : un fichier, un lien ou une photo.",
+      "s3": "Les membres approuvent. Sans réponse à temps, le silence approuve.",
+      "go": "Vers les missions en cours"
+    },
+    "shifts": {
+      "q": "Comment indiquer quand je peux prendre des créneaux ?",
+      "a": "Les créneaux conviennent à une mission qui demande plusieurs personnes à plusieurs moments.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Créneaux et indiquez vos disponibilités.",
+      "s2": "Le planning se construit à partir des disponibilités de chacun. Vous pouvez échanger un créneau avec un autre membre.",
+      "s3": "Tous vos créneaux, de toutes vos rikmas, sont dans une seule liste, Mes créneaux.",
+      "go": "Vers mes créneaux"
+    },
+    "reportSale": {
+      "q": "Comment enregistrer une vente ?",
+      "a": "Une vente n’entre dans le partage que lorsqu’on sait qui détient l’argent.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Ventes et touchez Enregistrer une vente.",
+      "s2": "Indiquez le montant, le produit et le client.",
+      "s3": "Indiquez qui détient l’argent. Si c’est une autre personne, on lui demande de confirmer.",
+      "go": "Enregistrer une vente"
+    },
+    "createProduct": {
+      "q": "Comment créer un produit ?",
+      "a": "Un produit, c’est ce que vend la rikma, simple ou avec une recette.",
+      "s1": "Dans la gestion des ventes de la rikma, ouvrez Produits et touchez Nouveau produit.",
+      "s2": "Suivez les étapes : nom, description, photos, prix et, si besoin, une recette de missions et de ressources.",
+      "s3": "Envoyez-le au consentement de la rikma. Une fois approuvé, il apparaît sur la page des produits.",
+      "go": "Vers les produits de la rikma"
+    },
+    "split": {
+      "q": "Comment partager les bénéfices ?",
+      "a": "Chaque membre reçoit une part selon ce qu’il a réellement apporté.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Partage.",
+      "s2": "Créez une proposition de partage et vérifiez de quoi se compose la part de chacun.",
+      "s3": "Les membres approuvent ou proposent une autre version. Puis indiquez les virements.",
+      "go": "Vers le partage"
+    },
+    "shop": {
+      "q": "Comment ouvrir une boutique en ligne pour la rikma ?",
+      "a": "La boutique est reliée aux produits, aux commandes et au stock de la rikma.",
+      "s1": "Dans la gestion des ventes, ouvrez Connexions.",
+      "s2": "Choisissez une boutique prête à l’emploi, ou connectez un site existant avec les clés de la rikma.",
+      "s3": "Choisissez comment les acheteurs paient : Stripe, PayPal ou sur arrangement.",
+      "s4": "Réglez la livraison et les points de retrait. Commandes et stock se gèrent au même endroit.",
+      "go": "Vers les connexions de la boutique"
+    },
+    "promotion": {
+      "q": "Comment créer une promotion ?",
+      "a": "Une promotion baisse un prix pour une durée ou une quantité limitée.",
+      "s1": "Dans la gestion des ventes, ouvrez Promotions et touchez Nouvelle promotion.",
+      "s2": "Choisissez le type de promotion, les produits concernés et la période.",
+      "s3": "L’écran vous dit à l’avance si elle part tout de suite ou passe par le consentement de la rikma. Vous pouvez la mettre en pause à tout moment.",
+      "go": "Vers les promotions"
+    },
+    "wish": {
+      "q": "Comment demander quelque chose dont j’ai besoin ?",
+      "a": "Écrivez-le avec vos mots, sans formulaire, et la conciergerie cherche une réponse.",
+      "s1": "Ouvrez un nouveau souhait.",
+      "s2": "Écrivez ce dont vous avez besoin, où, et votre budget.",
+      "s3": "Recevez des propositions de rikmas et de fournisseurs, et choisissez. Vous pouvez aussi proposer un autre prix.",
+      "go": "Nouveau souhait"
+    },
+    "leads": {
+      "q": "Comment traiter la demande d’un client ?",
+      "a": "Une question sur un produit arrive dans les contacts de la rikma.",
+      "s1": "Dans la gestion des ventes, ouvrez l’onglet En cours. Les contacts y attendent.",
+      "s2": "Répondez comme le client l’a demandé : sur le site, par e-mail, par téléphone ou sur WhatsApp.",
+      "s3": "Envoyez une offre et, quand il achète, enregistrez la vente directement depuis le contact.",
+      "go": "Vers les contacts"
+    },
+    "prospects": {
+      "q": "Comment trouver de nouveaux clients pour la rikma ?",
+      "a": "Votre propre Claude cherche des entreprises adaptées et leur écrit, et vous approuvez chaque message.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Nouveaux clients et connectez Claude une fois.",
+      "s2": "Écrivez qui chercher et où, et copiez la demande dans Claude.",
+      "s3": "Lisez ce qu’il a trouvé, approuvez le message pour chaque entreprise : alors seulement il part.",
+      "s4": "Ceux qui sont intéressés passent dans les contacts, puis à une offre et à une vente.",
+      "go": "Vers les nouveaux clients"
+    },
+    "event": {
+      "q": "Comment créer un événement ou un webinaire ?",
+      "a": "Chaque événement a sa page, ses inscriptions et ses rappels.",
+      "s1": "Dans le cerveau de la rikma, ouvrez Événements et touchez Nouvel événement.",
+      "s2": "Indiquez un titre, une date et un lieu ou un lien, puis touchez Publier. Parfois, la publication passe d’abord par le consentement de la rikma.",
+      "s3": "Partagez la page de l’événement. Les inscrits reçoivent des rappels, et une liste d’attente s’ouvre quand c’est complet.",
+      "go": "Vers les événements"
+    },
+    "supplier": {
+      "q": "Comment rejoindre en tant que fournisseur ou professionnel ?",
+      "a": "Votre fiche fournisseur est prête en une minute, et rien n’est publié sans votre accord.",
+      "s1": "Donnez le lien de votre site, déposez un catalogue, ou dites en une phrase ce que vous faites.",
+      "s2": "Indiquez votre zone de service et vérifiez la fiche que nous avons préparée.",
+      "s3": "Laissez vos coordonnées, signez, et la fiche est publiée.",
+      "go": "Rejoindre comme fournisseur"
+    },
+    "connectAgent": {
+      "q": "Comment connecter Claude ou ChatGPT à 1lev1 ?",
+      "a": "Votre agent peut lancer des minuteurs, voir des missions et préparer des rikmas, en votre nom.",
+      "s1": "Ouvrez la page de connexion.",
+      "s2": "Dans Claude, touchez le bouton et approuvez dans le navigateur. Dans les éditeurs de code, lancez une commande.",
+      "s3": "Demandez par exemple : « Sur quoi je travaille aujourd’hui ? ». L’agent ne vote et ne signe jamais pour vous.",
+      "go": "Connecter un agent"
+    },
+    "aiKey": {
+      "q": "Comment utiliser ma propre clé IA dans le chat ?",
+      "a": "Vos échanges avec l’assistant passent par votre propre compte OpenAI, Anthropic ou Gemini.",
+      "s1": "Dans les réglages, ouvrez Votre propre clé IA.",
+      "s2": "Choisissez un fournisseur et collez la clé.",
+      "s3": "Touchez Tester et enregistrez. Vous pouvez supprimer la clé à tout moment.",
+      "go": "Vers ma clé IA"
+    },
+    "opportunities": {
+      "q": "Comment garder une opportunité que j’ai trouvée ?",
+      "a": "Votre boîte à opportunités est privée : ce que vous avez collé et ce que votre agent a trouvé.",
+      "s1": "Ouvrez Mes opportunités.",
+      "s2": "Collez un lien ou un texte, ou demandez à votre agent de chercher.",
+      "s3": "Gardez ce qui en vaut la peine et touchez Je m’en occupe quand vous commencez. Mettez le reste de côté.",
+      "go": "Vers mes opportunités"
+    },
+    "desktop": {
+      "q": "Comment installer l’application de bureau ?",
+      "a": "Une application Windows avec le même compte et les mêmes rikmas que le site.",
+      "s1": "Ouvrez la page de téléchargement.",
+      "s2": "Installez-la depuis le Microsoft Store.",
+      "s3": "Connectez-vous avec le même compte. Elle s’ouvre dans sa propre fenêtre dans la barre des tâches.",
+      "go": "Vers le téléchargement"
+    }
+  }
+}

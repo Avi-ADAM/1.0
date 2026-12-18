@@ -66,7 +66,8 @@ const PAGES = [
   { path: '/quorum', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'weekly' },
 
   // Explanatory pages
-  { path: '/guid', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
+  { path: '/guid', lastmod: '2026-12-18T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
+  { path: '/guid/how', lastmod: '2026-12-18T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   // English-only documents: no `?lang=` alternates (ugcIndex.js SINGLE_LANGUAGE_ROUTES).
   { path: '/guid/ai', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.60', changefreq: 'monthly', i18n: false },
   { path: '/faq', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },

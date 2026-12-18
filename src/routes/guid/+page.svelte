@@ -11,6 +11,7 @@
   import LangSwitch from '$lib/components/onboard/LangSwitch.svelte';
   import WatchVideoButton from '$lib/components/main/WatchVideoButton.svelte';
   import { VIDEO_IDEA_TO_RIKMA } from '$lib/videos.js';
+  import { chromeExtensionUrl } from '$lib/timers/chromeExtension.js';
 
   /**
    * The user-facing guide.
@@ -78,7 +79,26 @@
     faq: { href: '/faq', icon: 'faq' },
     consensus: { href: '/consensus', icon: 'maagad' },
     agreement: { href: 'https://agreement.1lev1.com', icon: 'agreement', external: true },
-    love: { href: '/love', icon: 'world' }
+    love: { href: '/love', icon: 'world' },
+    opportunities: { href: '/hub/opportunities', icon: 'opportunity' },
+    myShifts: { href: '/me/shifts', icon: 'calendar' },
+    moachShop: { href: moachTab('sales/manage'), icon: 'store' },
+    moachLeads: { href: moachTab('sales/manage/pipeline'), icon: 'inbox' },
+    moachShifts: { href: moachTab('shifts'), icon: 'calendar' },
+    moachEvents: { href: moachTab('events'), icon: 'video' },
+    moachProspects: { href: moachTab('prospects'), icon: 'target' },
+    moachTools: { href: moachTab('tools'), icon: 'settings' },
+    shop: { href: '/shop', icon: 'store' },
+    supplierJoin: { href: '/join/supplier', icon: 'service' },
+    mcp: { href: '/mcp', icon: 'ai' },
+    agentSettings: { href: '/me/settings/mcp', icon: 'ai' },
+    aiKey: { href: '/me/settings/ai', icon: 'key' },
+    chromeTimer: { href: chromeExtensionUrl('guide'), icon: 'timer', external: true },
+    download: { href: '/download', icon: 'devices' },
+    structure: { href: '/structure', icon: 'map' },
+    support: { href: '/support', icon: 'support' },
+    howto: { href: '/guid/how', icon: 'faq' },
+    login: { href: '/login', icon: 'signup' }
   });
 
   /** @type {{ key: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, href: string }[]} */
@@ -92,7 +112,10 @@
   ];
 
   const MAP_GROUPS = [
-    { key: 'daily', links: ['hub', 'lev', 'myacts', 'timers', 'calendar', 'meeting'] },
+    {
+      key: 'daily',
+      links: ['hub', 'lev', 'myacts', 'timers', 'calendar', 'meeting', 'opportunities', 'myShifts']
+    },
     {
       key: 'rikma',
       links: [
@@ -103,14 +126,30 @@
         'moachMoney',
         'moachOpps',
         'moachVotes',
+        'moachShop',
+        'moachLeads',
+        'moachShifts',
+        'moachEvents',
+        'moachProspects',
+        'moachTools',
         'projectPublic'
       ]
     },
-    { key: 'discover', links: ['demand', 'projects', 'products', 'missions', 'resources'] },
+    {
+      key: 'discover',
+      links: ['demand', 'projects', 'products', 'missions', 'resources', 'shop', 'supplierJoin']
+    },
     { key: 'wish', links: ['concierge', 'newWish'] },
     { key: 'money', links: ['deals', 'salesCenter', 'dealsRequest'] },
-    { key: 'me', links: ['profile', 'settings', 'offerings', 'identity', 'devices', 'onboard'] },
-    { key: 'learn', links: ['faq', 'consensus', 'agreement', 'love'] }
+    { key: 'connect', links: ['mcp', 'agentSettings', 'aiKey', 'chromeTimer', 'download'] },
+    {
+      key: 'me',
+      links: ['profile', 'settings', 'offerings', 'identity', 'devices', 'onboard', 'login']
+    },
+    {
+      key: 'learn',
+      links: ['howto', 'faq', 'structure', 'support', 'consensus', 'agreement', 'love']
+    }
   ];
 
   /** The object catalogue. `links` are keys into LINKS — reused labels, no new keys. */
@@ -129,7 +168,36 @@
     { key: 'maagad', icon: 'maagad', links: ['demand', 'moachOpps'] },
     { key: 'service', icon: 'service', links: ['deals', 'dealsRequest', 'products'] },
     { key: 'timer', icon: 'timer', links: ['timers', 'myacts'] },
-    { key: 'process', icon: 'link', links: ['moachFlows', 'moachWork'] }
+    { key: 'process', icon: 'link', links: ['moachFlows', 'moachWork'] },
+    { key: 'order', icon: 'cart', links: ['moachShop', 'products'] },
+    { key: 'lead', icon: 'inbox', links: ['moachLeads', 'moachProspects'] },
+    { key: 'event', icon: 'video', links: ['moachEvents'] },
+    { key: 'shift', icon: 'calendar', links: ['moachShifts', 'myShifts'] },
+    { key: 'opportunity', icon: 'opportunity', links: ['opportunities'] }
+  ];
+
+  /**
+   * "What's new": recent features, newest areas first. Each card points at a
+   * key in LINKS (its label becomes the button), or at nothing when the
+   * feature lives everywhere (the language switch).
+   */
+  /** @type {{ key: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, link?: string }[]} */
+  const WHATS_NEW = [
+    { key: 'moachDoors', icon: 'moach', link: 'moach' },
+    { key: 'rikmaTools', icon: 'settings', link: 'moachTools' },
+    { key: 'chromeTimer', icon: 'timer', link: 'chromeTimer' },
+    { key: 'prospects', icon: 'target', link: 'moachProspects' },
+    { key: 'opportunities', icon: 'opportunity', link: 'opportunities' },
+    { key: 'aiKey', icon: 'key', link: 'aiKey' },
+    { key: 'googleLogin', icon: 'signup', link: 'login' },
+    { key: 'languages', icon: 'language' },
+    { key: 'shop', icon: 'store', link: 'moachShop' },
+    { key: 'leads', icon: 'inbox', link: 'moachLeads' },
+    { key: 'events', icon: 'video', link: 'moachEvents' },
+    { key: 'supplier', icon: 'service', link: 'supplierJoin' },
+    { key: 'shifts', icon: 'calendar', link: 'myShifts' },
+    { key: 'agents', icon: 'ai', link: 'mcp' },
+    { key: 'desktop', icon: 'devices', link: 'download' }
   ];
 
   /** @type {{ key: string, icon: import('$lib/celim/icons/entityIcons').EntityIconKind, href: string }[]} */
@@ -145,7 +213,7 @@
 
   const PRINCIPLES = ['noHardNo', 'silence', 'oneEngine', 'saleHolder', 'sovereignty'];
 
-  const SECTIONS = ['quickstart', 'map', 'objects', 'flows', 'principles'];
+  const SECTIONS = ['quickstart', 'whatsNew', 'map', 'objects', 'flows', 'principles'];
 
   /** "a → b → c" from the JSON, rendered as a chain of chips. */
   const asStages = (/** @type {string} */ s) =>
@@ -182,6 +250,21 @@
         <p>{$t('guide.intro')}</p>
         <p class="text-slate-500">{$t('guide.intro2')}</p>
       </div>
+      <!-- The short "How do I...?" guide, for readers who came with one question. -->
+      <a
+        href="/guid/how"
+        class="mx-auto mt-6 flex max-w-3xl items-center gap-3 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-start transition hover:border-rose-400 hover:bg-rose-100"
+      >
+        <EntityIcon kind="faq" size={22} />
+        <span class="min-w-0 flex-1">
+          <span class="block font-bold text-rose-900">{$t('guide.howto.title')}</span>
+          <span class="block text-sm leading-snug text-rose-950/80">{$t('guide.howto.text')}</span>
+        </span>
+        <span class="shrink-0 font-semibold text-rose-700">
+          {$t('guide.howto.cta')}
+          <span aria-hidden="true">{$isRtl ? '←' : '→'}</span>
+        </span>
+      </a>
     </header>
 
     <!-- ── Table of contents ──────────────────────────────────── -->
@@ -241,6 +324,38 @@
           </li>
         {/each}
       </ol>
+    </section>
+
+    <!-- ── What's new ─────────────────────────────────────────── -->
+    <section id="whatsNew" class="mb-16 scroll-mt-20">
+      <h2 class="text-2xl font-bold text-slate-900 sm:text-3xl">{$t('guide.whatsNew.title')}</h2>
+      <p class="mt-2 text-slate-600">{$t('guide.whatsNew.desc')}</p>
+
+      <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {#each WHATS_NEW as item (item.key)}
+          {@const link = item.link ? LINKS[item.link] : null}
+          <li class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900">
+              <EntityIcon kind={item.icon} size={15} />
+              {$t(`guide.whatsNew.items.${item.key}.title`)}
+            </h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+              {$t(`guide.whatsNew.items.${item.key}.text`)}
+            </p>
+            {#if link && item.link}
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noreferrer' : undefined}
+                class="mt-3 inline-flex items-center gap-1 self-start rounded-lg border border-rose-300 px-3 py-1.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-600 hover:text-white"
+              >
+                {$t(`guide.map.links.${item.link}.label`)}
+                <span aria-hidden="true">{$isRtl ? '←' : '→'}</span>
+              </a>
+            {/if}
+          </li>
+        {/each}
+      </ul>
     </section>
 
     <!-- ── 2. Site map ────────────────────────────────────────── -->
@@ -428,6 +543,12 @@
       <h2 class="text-xl font-bold text-slate-900">{$t('guide.help.title')}</h2>
       <p class="mx-auto mt-2 max-w-2xl text-slate-600">{$t('guide.help.text')}</p>
       <div class="mt-4 flex flex-wrap justify-center gap-3">
+        <a
+          href="/guid/how"
+          class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-rose-400 hover:text-rose-700"
+        >
+          {$t('guide.map.links.howto.label')}
+        </a>
         <a
           href="/faq"
           class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-rose-400 hover:text-rose-700"
