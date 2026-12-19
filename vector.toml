@@ -20,6 +20,39 @@ type = "docker_logs"
 exclude_containers = ["vector"]
 
 # ---------------------------------------------------------------------------
+# Split: sites we only host for a client never reach Axiom.
+# ---------------------------------------------------------------------------
+# Their containers carry the docker labels group=client and client=<name>
+# (1.0b sites/docker-compose.yml). Everything else, unlabelled containers
+# included, goes on as before.
+[transforms.split]
+type = "route"
+inputs = ["docker"]
+route.client = '.label.group == "client"'
+
+[transforms.client_lines]
+type = "remap"
+inputs = ["split.client"]
+source = '''
+name = to_string(.label.client) ?? "unknown"
+# the name becomes a folder, so nothing but a plain word gets through
+if !match(name, r'^[a-z0-9-]+$') { name = "unknown" }
+. = {
+  "client": name,
+  "timestamp": .timestamp,
+  "container": .container_name,
+  "stream": .stream,
+  "message": .message
+}
+'''
+
+[sinks.client_files]
+type = "file"
+inputs = ["client_lines"]
+path = "/var/log/clients/{{ client }}/app-%Y-%m-%d.log"
+encoding.codec = "json"
+
+# ---------------------------------------------------------------------------
 # Transform: lift structured logs into real fields, tag the source.
 # ---------------------------------------------------------------------------
 # The SvelteKit API logs pino JSON on stdout, so its lines arrive as a JSON
@@ -28,7 +61,7 @@ exclude_containers = ["vector"]
 # log plain text; those fall through untouched.
 [transforms.prepare]
 type = "remap"
-inputs = ["docker"]
+inputs = ["split._unmatched"]
 source = '''
 .service = .container_name
 # The API runs as two colours, sveltekit-api-a / -b (docs/inprogress/
@@ -71,7 +104,12 @@ type = "filter"
 inputs = ["prepare"]
 condition = '''
 line = to_string(.message) ?? ""
-!(contains(line, "/api/health") && contains(line, " 200 "))
+ok = contains(line, " 200 ") || .nginx.status == 200
+probe = contains(line, "/api/health") && ok
+# The Amana site warns about every missing country name on every page view:
+# ~1.6M lines a day, 87% of everything shipped (2026-12-17).
+i18n = .container_name != null && starts_with(to_string(.container_name) ?? "", "amana") && starts_with(line, "[i18n]:")
+!(probe || i18n)
 '''
 
 # ---------------------------------------------------------------------------

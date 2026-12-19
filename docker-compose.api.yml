@@ -309,6 +309,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./vector.toml:/etc/vector/vector.toml:ro
       - vector-data:/var/lib/vector
+      # sites hosted for clients: their lines go here, never to Axiom (vector.toml)
+      - /var/log/clients:/var/log/clients
     logging: *json-log
     networks:
       - app-network
