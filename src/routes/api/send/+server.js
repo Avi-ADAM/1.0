@@ -294,9 +294,11 @@ export async function POST({ request, cookies, locals }) {
 		const newd = await res.json();
 
 		if (newd.data) {
-			// Post-execution response filters (e.g. hide private negotiations from
-			// the service path — §5 bridge spec). See guards.js.
-			const replacement = filterSendResponse({ queId, isSer, newd });
+			// Post-execution response filters (e.g. a private negotiation reaches
+			// only its participants). See guards.js.
+			const replacement = await filterSendResponse({
+				queId, isSer, newd, callerId: idL, bearer1, ep
+			});
 			if (replacement !== undefined) {
 				return json({ data: replacement });
 			}
