@@ -14,6 +14,24 @@
 import { effectivePricingTrack, type PricingTrack } from '$lib/sheirut/pricingTrack';
 import { pricingTracksEnabled } from '$lib/sheirut/pricingTracksFlag';
 import type { QidRunner } from './dealDue.js';
+import { sendViaProxy } from '$lib/server/sendViaProxy.js';
+
+const TRACKS_QID = '472sheirutPricingTracks';
+
+/**
+ * A runner bound to a member's session (the deal page, the deals bell) with the
+ * track read moved onto the service token.
+ *
+ * 472 is serviceAdmin-only at /api/send (qidsAccess.js). Through a session runner
+ * every read answered 403 "Principal kind user", and the fail-safe above turned
+ * every deal into `atCost`: a fixed-price deal's page and bell asked the customer
+ * to co-sign changes that are the rikma's own business. Both callers pass only the
+ * ids of deals already shown to that member, and `isSer` is honoured only on a
+ * server request (handleFetch stamps the internal secret), so nothing widens.
+ */
+export function withTrackReadAsService(run: QidRunner, fetch: typeof globalThis.fetch): QidRunner {
+  return (qid, vars) => (qid === TRACKS_QID ? sendViaProxy(fetch as any, qid, vars, { isSer: true }) : run(qid, vars));
+}
 
 /** By sheirut id. Every id asked for is in the answer. */
 export async function loadDealTracks(run: QidRunner, sheirutIds: readonly string[]): Promise<Record<string, PricingTrack>> {
@@ -22,7 +40,7 @@ export async function loadDealTracks(run: QidRunner, sheirutIds: readonly string
   // Off, nothing ever wrote a track — and a backend without the field is never asked.
   if (!pricingTracksEnabled() || ids.length === 0) return out;
   try {
-    const res = await run('472sheirutPricingTracks', { ids });
+    const res = await run(TRACKS_QID, { ids });
     if (res?.errors?.length) throw new Error(JSON.stringify(res.errors).slice(0, 300));
     for (const s of (res?.data ?? res)?.sheiruts?.data ?? []) {
       if (String(s?.id) in out) out[String(s.id)] = effectivePricingTrack(s?.attributes?.pricingTrack);

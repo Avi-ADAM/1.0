@@ -4,6 +4,7 @@
  * signed-in provider by the id from the session.
  */
 
+import { redirect } from '@sveltejs/kit';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes.js';
@@ -19,8 +20,11 @@ export type OfferListItem = {
   linkIssued: boolean;
 };
 
-export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
+export const load: PageServerLoad = async ({ locals, fetch, depends, url }) => {
   depends(rtKey('deal:*'));
+  // The /deals layout's guard runs in parallel with this load, not before it:
+  // without this a guest's visit still ran the read below with uid "false".
+  if (!locals.tok || !locals.uid) redirect(302, `/login?from=${url.pathname}`);
   const uid = String(locals.uid);
   let offers: OfferListItem[] = [];
   let loadOk = true;

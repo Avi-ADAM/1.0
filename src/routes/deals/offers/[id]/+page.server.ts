@@ -7,15 +7,18 @@
  * existence is the provider's business).
  */
 
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 import { offerView } from '$lib/offer/directOffer';
 import { mintOfferKey } from '$lib/server/offer/offerKey';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes';
 
-export const load: PageServerLoad = async ({ params, locals, fetch, depends }) => {
+export const load: PageServerLoad = async ({ params, locals, fetch, depends, url }) => {
   depends(rtKey(`deal:${params.id}`));
+  // The /deals layout's guard runs in parallel with this load, not before it:
+  // without this a guest's visit still ran the read below with uid "false".
+  if (!locals.tok || !locals.uid) redirect(302, `/login?from=${url.pathname}`);
   const uid = String(locals.uid);
   let res: any;
   try {
