@@ -56,6 +56,51 @@ Free to start a rikma and invite partners. Joining takes one step: signing a sho
 - [FAQ](https://1lev1.com/faq)
 - [MCP for agents](https://1lev1.com/mcp)
 
+## Guide
+
+The user guide has a page for each chapter and for each "how do I" question, so you can send a member to the exact part they need. Pages default to Hebrew; add `?lang=en` (or ar, ru, es, fr, zh) for another language, for example https://1lev1.com/guid/how/timer?lang=en.
+
+- [The full guide](https://1lev1.com/guid): every chapter on one page
+- [How do I...?](https://1lev1.com/guid/how): short step-by-step answers, searchable
+- [The first six steps](https://1lev1.com/guid/quickstart): guide chapter
+- [What's new on the site](https://1lev1.com/guid/whats-new): guide chapter
+- [System map - where everything is](https://1lev1.com/guid/map): guide chapter
+- [Object types and their life cycles](https://1lev1.com/guid/objects): guide chapter
+- [The core processes, step by step](https://1lev1.com/guid/flows): guide chapter
+- [Governing rules](https://1lev1.com/guid/principles): guide chapter
+
+### How do I...?
+
+- [How do I sign up?](https://1lev1.com/guid/how/signup)
+- [How do I set my skills, values and roles?](https://1lev1.com/guid/how/profile)
+- [How do I publish what I offer?](https://1lev1.com/guid/how/offerings)
+- [How do I open a rikma?](https://1lev1.com/guid/how/open-rikma)
+- [How do I join an existing rikma?](https://1lev1.com/guid/how/join-rikma)
+- [How do I invite a new partner?](https://1lev1.com/guid/how/invite)
+- [How do I answer a proposal that waits for me?](https://1lev1.com/guid/how/vote)
+- [How do I choose which tools the rikma has?](https://1lev1.com/guid/how/tools)
+- [What do we do about a deep disagreement?](https://1lev1.com/guid/how/disagree)
+- [How do I propose a mission or request a resource?](https://1lev1.com/guid/how/create-mission)
+- [How do I take an open mission?](https://1lev1.com/guid/how/take-mission)
+- [How do I start a timer on a mission?](https://1lev1.com/guid/how/timer)
+- [How do I start a timer straight from the browser?](https://1lev1.com/guid/how/chrome-timer)
+- [How do I finish a mission and submit it for approval?](https://1lev1.com/guid/how/finish)
+- [How do I mark when I can take shifts?](https://1lev1.com/guid/how/shifts)
+- [How do I report a sale?](https://1lev1.com/guid/how/report-sale)
+- [How do I create a product?](https://1lev1.com/guid/how/create-product)
+- [How do I split profits?](https://1lev1.com/guid/how/split)
+- [How do I open an online shop for the rikma?](https://1lev1.com/guid/how/shop)
+- [How do I create a promotion?](https://1lev1.com/guid/how/promotion)
+- [How do I ask for something I need?](https://1lev1.com/guid/how/wish)
+- [How do I handle a customer's enquiry?](https://1lev1.com/guid/how/leads)
+- [How do I find new customers for the rikma?](https://1lev1.com/guid/how/prospects)
+- [How do I create an event or a webinar?](https://1lev1.com/guid/how/event)
+- [How do I join as a supplier or professional?](https://1lev1.com/guid/how/supplier)
+- [How do I connect Claude or ChatGPT to 1lev1?](https://1lev1.com/guid/how/connect-agent)
+- [How do I use my own AI key in the chat?](https://1lev1.com/guid/how/ai-key)
+- [How do I save an opportunity I found?](https://1lev1.com/guid/how/opportunities)
+- [How do I install the desktop app?](https://1lev1.com/guid/how/desktop)
+
 ## Contact
 
 baruch@1lev1.com

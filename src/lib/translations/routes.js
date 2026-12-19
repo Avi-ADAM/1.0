@@ -44,6 +44,8 @@ export const ROUTED = {
     deals: at('/deals', '/lev', '/concierge'),
     negotiation: at('/negotiation'),
     guide: at('/guid'),
+    // The short, searchable "How do I...?" guide that sits beside the full guide.
+    howto: at('/guid/how'),
     faq: at('/faq'),
     love: at('/love'),
     countries: at('/love'),

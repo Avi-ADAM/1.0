@@ -1,0 +1,286 @@
+{
+  "meta": {
+    "title": "¿Cómo se hace? Guía rápida de 1💗1",
+    "description": "Respuestas cortas a preguntas de «cómo se hace»: abrir una rikma, iniciar un temporizador, registrar una venta, abrir una tienda y conectar un agente de IA. Pocos pasos y un enlace directo a la pantalla."
+  },
+  "kicker": "Guía rápida",
+  "title": "¿Cómo se hace…?",
+  "lede": "Elige una pregunta, lee los pasos y toca para ir directo a la pantalla. Puedes marcar cada paso a medida que lo haces.",
+  "search": {
+    "label": "Buscar una pregunta",
+    "placeholder": "p. ej. temporizador, venta, tienda, invitar a un socio",
+    "clear": "Borrar la búsqueda",
+    "results": "Respuestas encontradas: {{count}}",
+    "none": "Todavía no hay una pregunta así.",
+    "noneHint": "Prueba otra palabra o busca en la guía completa."
+  },
+  "cats": {
+    "label": "Temas",
+    "all": "Todo",
+    "start": "Primeros pasos",
+    "rikma": "Rikma y socios",
+    "work": "Trabajo y tiempo",
+    "money": "Dinero y tienda",
+    "customers": "Clientes y pedidos",
+    "agents": "IA y conexiones"
+  },
+  "labels": {
+    "steps": "Pasos",
+    "progress": "Marcaste {{done}} de {{total}}",
+    "allDone": "Todos los pasos marcados",
+    "copy": "Copiar un enlace a esta pregunta",
+    "copied": "Enlace copiado",
+    "pickRikma": "Todavía no elegiste una rikma, así que el enlace abre primero tu lista de rikmas.",
+    "external": "(se abre en una pestaña nueva)",
+    "markStep": "Marcar este paso como hecho",
+    "showAll": "Abrir todas las respuestas",
+    "hideAll": "Cerrar todas las respuestas",
+    "page": "Página de esta pregunta",
+    "related": "Más sobre este tema",
+    "allQuestions": "Todas las preguntas"
+  },
+  "fullGuide": {
+    "title": "¿Quieres el panorama completo?",
+    "text": "La guía completa explica cada objeto del sistema, su ciclo de vida y las reglas detrás de cada pantalla.",
+    "cta": "A la guía completa",
+    "help": "¿No está aquí? Mira las preguntas frecuentes"
+  },
+  "topics": {
+    "signup": {
+      "q": "¿Cómo me registro?",
+      "a": "Una sola cuenta gratuita sirve para todas tus rikmas.",
+      "s1": "Abre la página de registro y escribe tu nombre, correo y una contraseña.",
+      "s2": "Confirma tu correo con el enlace que te enviamos.",
+      "s3": "Recorre la breve introducción. La próxima vez también puedes entrar con Google.",
+      "go": "Registrarme"
+    },
+    "profile": {
+      "q": "¿Cómo indico mis habilidades, valores y roles?",
+      "a": "Tu perfil decide qué misiones y rikmas se te sugieren en Lev.",
+      "s1": "Abre tu perfil.",
+      "s2": "Elige de la lista lo que sabes hacer, lo que te importa y los roles en los que te ves.",
+      "s3": "Marca la zona donde trabajas y guarda. Las sugerencias que encajan llegan a Lev.",
+      "go": "A mi perfil"
+    },
+    "offerings": {
+      "q": "¿Cómo publico lo que ofrezco?",
+      "a": "Tu oferta es la forma en que las rikmas y los clientes te encuentran.",
+      "s1": "Abre Mi oferta.",
+      "s2": "Añade un servicio, producto, conocimiento, equipo o tiempo que estés dispuesto a dar.",
+      "s3": "Guarda. Tu oferta aparece en las páginas de descubrimiento y en las coincidencias.",
+      "go": "A mi oferta"
+    },
+    "openRikma": {
+      "q": "¿Cómo abro una rikma?",
+      "a": "Una rikma se abre en un minuto, y la IA puede llenar el formulario a partir de una descripción libre.",
+      "s1": "Toca Crear una rikma.",
+      "s2": "Describe con tus palabras lo que quieres hacer, o completa nombre, descripción y valores.",
+      "s3": "Define el tiempo de decisión: cuánto queda abierta una propuesta antes de que el silencio la apruebe.",
+      "s4": "Confirma. Llegas directo al cerebro de la nueva rikma.",
+      "go": "Crear una rikma"
+    },
+    "joinRikma": {
+      "q": "¿Cómo me uno a una rikma existente?",
+      "a": "Te unes a través de una misión o un recurso que la rikma busca.",
+      "s1": "Busca una rikma en la página de rikmas, o una misión en la de misiones abiertas.",
+      "s2": "Abre una misión o un recurso que te encaje y postúlate.",
+      "s3": "Cuando los miembros estén de acuerdo, formas parte de la rikma. El aviso llega a Lev.",
+      "go": "A las rikmas"
+    },
+    "invite": {
+      "q": "¿Cómo invito a un socio nuevo?",
+      "a": "Puedes invitar a personas que todavía no están en el sitio.",
+      "s1": "En el cerebro de la rikma, abre Crear y elige una misión.",
+      "s2": "En el formulario, toca Invitar a un socio nuevo y escribe su correo.",
+      "s3": "Envía. Recibe un enlace que lleva directo a la misión. También puedes compartir la página de la rikma por WhatsApp.",
+      "go": "Crear en la rikma"
+    },
+    "vote": {
+      "q": "¿Cómo respondo a una propuesta que me espera?",
+      "a": "No existe un «no» rotundo: aprueba, abre una conversación o propón otra versión.",
+      "s1": "Abre Lev. Todo lo que te espera aparece como una tarjeta.",
+      "s2": "Elige: aprobar, conversarlo o proponer otra versión con tus propios números.",
+      "s3": "Si nadie responde antes de que se acabe el tiempo, la última versión se aprueba sola.",
+      "go": "A Lev"
+    },
+    "tools": {
+      "q": "¿Cómo elijo qué herramientas tiene la rikma?",
+      "a": "Cada rikma puede dejar a un lado las herramientas que no necesita y añadir las suyas.",
+      "s1": "En el cerebro de la rikma, abre Todas las herramientas y elige Las herramientas de la rikma.",
+      "s2": "Apaga una herramienta, recupérala o añade una propia con la dirección de una página.",
+      "s3": "Envíalo como una sola propuesta. La rikma la acuerda como cualquier otra.",
+      "go": "A las herramientas de la rikma"
+    },
+    "disagree": {
+      "q": "¿Qué hacemos ante un desacuerdo profundo?",
+      "a": "Las discusiones largas tienen su propio sitio, el motor de consentimiento.",
+      "s1": "Abre una discusión nueva en el motor de consentimiento.",
+      "s2": "Cada parte añade opiniones y los temas a decidir.",
+      "s3": "Redacten juntos una versión que todos puedan firmar.",
+      "go": "Al motor de consentimiento"
+    },
+    "createMission": {
+      "q": "¿Cómo propongo una misión o pido un recurso?",
+      "a": "La rikma acuerda cada misión y cada recurso antes de que se abran.",
+      "s1": "En el cerebro de la rikma, abre Crear.",
+      "s2": "Elige una misión, un pedido de recurso o un proceso. Puedes pedir a la IA sugerencias listas.",
+      "s3": "Define las horas y la tarifa, o la cantidad y el precio por unidad.",
+      "s4": "Publica. La propuesta queda abierta a los miembros hasta que se acabe el tiempo de la rikma.",
+      "go": "Crear en la rikma"
+    },
+    "takeMission": {
+      "q": "¿Cómo tomo una misión abierta?",
+      "a": "Una misión abierta espera a que alguien pida hacerla.",
+      "s1": "Abre la página de misiones abiertas, o las sugerencias en Lev.",
+      "s2": "Abre una misión, revisa las horas y la tarifa, y postúlate.",
+      "s3": "Recibes un aviso cuando haya respuesta. También puedes retirarte desde Lev.",
+      "go": "A las misiones abiertas"
+    },
+    "timer": {
+      "q": "¿Cómo inicio un temporizador en una misión?",
+      "a": "Las horas que mides son la base de tu parte en la rikma.",
+      "s1": "Abre la página de temporizadores.",
+      "s2": "Elige una misión en curso y toca iniciar. Detenlo cuando termines.",
+      "s3": "Puedes corregir el tiempo que olvidaste, y las horas van a la rikma para su aprobación.",
+      "go": "A los temporizadores"
+    },
+    "chromeTimer": {
+      "q": "¿Cómo inicio un temporizador directo desde el navegador?",
+      "a": "La extensión 1lev1 Timer inicia y detiene tu temporizador con un clic, sin abrir el sitio.",
+      "s1": "Instala la extensión desde Chrome Web Store. También funciona en Edge y Brave.",
+      "s2": "Inicia sesión en tu cuenta una vez.",
+      "s3": "Haz clic en el corazón de la barra de herramientas, o pulsa Alt+Shift+T. El tiempo se sincroniza con el sitio.",
+      "go": "Añadir a Chrome"
+    },
+    "finish": {
+      "q": "¿Cómo termino una misión y la envío a aprobación?",
+      "a": "Cuando terminas la entregas, y la rikma la aprueba o propone otra versión.",
+      "s1": "En el cerebro de la rikma, abre Hacer y luego Progreso.",
+      "s2": "Toca Terminar y adjunta una prueba: un archivo, un enlace o una foto.",
+      "s3": "Los miembros aprueban. Sin respuesta a tiempo, el silencio aprueba.",
+      "go": "A las misiones en curso"
+    },
+    "shifts": {
+      "q": "¿Cómo marco cuándo puedo tomar turnos?",
+      "a": "Los turnos sirven para una misión que necesita varias personas en varios horarios.",
+      "s1": "En el cerebro de la rikma, abre Turnos y marca cuándo puedes.",
+      "s2": "El cuadrante se arma con la disponibilidad de todos. Puedes cambiar un turno con otro miembro.",
+      "s3": "Todos tus turnos, de todas las rikmas, están en una sola lista en Mis turnos.",
+      "go": "A mis turnos"
+    },
+    "reportSale": {
+      "q": "¿Cómo registro una venta?",
+      "a": "Una venta cuenta en el reparto solo cuando está claro quién tiene el dinero.",
+      "s1": "En el cerebro de la rikma, abre Ventas y toca Registrar una venta.",
+      "s2": "Completa el importe, el producto y el cliente.",
+      "s3": "Indica quién tiene el dinero. Si lo tiene otra persona, se le pide que lo confirme.",
+      "go": "Registrar una venta"
+    },
+    "createProduct": {
+      "q": "¿Cómo creo un producto?",
+      "a": "Un producto es lo que vende la rikma, simple o con receta.",
+      "s1": "En la gestión de ventas de la rikma, abre Productos y toca Producto nuevo.",
+      "s2": "Recorre los pasos: nombre, descripción, fotos, precio y, si hace falta, una receta de misiones y recursos.",
+      "s3": "Envíalo al consentimiento de la rikma. Una vez aprobado aparece en la página de productos.",
+      "go": "A los productos de la rikma"
+    },
+    "split": {
+      "q": "¿Cómo reparto las ganancias?",
+      "a": "Cada miembro recibe una parte según lo que realmente aportó.",
+      "s1": "En el cerebro de la rikma, abre Reparto.",
+      "s2": "Crea una propuesta de reparto y revisa de qué se compone la parte de cada uno.",
+      "s3": "Los miembros aprueban o proponen otra versión. Luego marca las transferencias.",
+      "go": "Al reparto"
+    },
+    "shop": {
+      "q": "¿Cómo abro una tienda en línea para la rikma?",
+      "a": "La tienda está conectada con los productos, pedidos y existencias de la rikma.",
+      "s1": "En la gestión de ventas, abre Conexiones.",
+      "s2": "Elige una tienda lista, o conecta un sitio existente con las claves de la rikma.",
+      "s3": "Elige cómo pagan los compradores: Stripe, PayPal o por acuerdo.",
+      "s4": "Define el envío y los puntos de recogida. Los pedidos y las existencias se gestionan desde el mismo lugar.",
+      "go": "A las conexiones de la tienda"
+    },
+    "promotion": {
+      "q": "¿Cómo creo una promoción?",
+      "a": "Una promoción baja un precio por tiempo limitado o para una cantidad limitada.",
+      "s1": "En la gestión de ventas, abre Promociones y toca Promoción nueva.",
+      "s2": "Elige qué promoción es, sobre qué productos y cuándo.",
+      "s3": "La pantalla te dice de antemano si sale enseguida o va al consentimiento de la rikma. Puedes pausarla en cualquier momento.",
+      "go": "A las promociones"
+    },
+    "wish": {
+      "q": "¿Cómo pido algo que necesito?",
+      "a": "Escríbelo con tus palabras, sin formulario, y la conserjería busca una respuesta.",
+      "s1": "Abre un deseo nuevo.",
+      "s2": "Escribe qué necesitas, dónde y tu presupuesto.",
+      "s3": "Recibe propuestas de rikmas y proveedores, y elige. También puedes ofrecer otro precio.",
+      "go": "Deseo nuevo"
+    },
+    "leads": {
+      "q": "¿Cómo atiendo la consulta de un cliente?",
+      "a": "Una pregunta sobre un producto llega a los contactos de la rikma.",
+      "s1": "En la gestión de ventas, abre la pestaña En curso. Ahí esperan los contactos.",
+      "s2": "Responde como pidió el cliente: en el sitio, por correo, teléfono o WhatsApp.",
+      "s3": "Envía una oferta y, cuando compre, registra la venta directo desde el contacto.",
+      "go": "A los contactos"
+    },
+    "prospects": {
+      "q": "¿Cómo encuentro clientes nuevos para la rikma?",
+      "a": "Tu propio Claude busca negocios que encajen y les escribe, y tú apruebas cada mensaje.",
+      "s1": "En el cerebro de la rikma, abre Clientes nuevos y conecta Claude una vez.",
+      "s2": "Escribe a quién buscar y dónde, y copia el pedido a Claude.",
+      "s3": "Lee lo que encontró, aprueba el mensaje para cada negocio, y solo entonces se envía.",
+      "s4": "Quien se interesa pasa a contactos, y de ahí a una oferta y una venta.",
+      "go": "A clientes nuevos"
+    },
+    "event": {
+      "q": "¿Cómo creo un evento o un webinar?",
+      "a": "Cada evento tiene página propia, inscripción y recordatorios.",
+      "s1": "En el cerebro de la rikma, abre Eventos y toca Evento nuevo.",
+      "s2": "Completa título, fecha y lugar o enlace, y toca Publicar. A veces la publicación pasa antes por el consentimiento de la rikma.",
+      "s3": "Comparte la página del evento. Quienes se inscriben reciben recordatorios, y hay lista de espera cuando se llena.",
+      "go": "A los eventos"
+    },
+    "supplier": {
+      "q": "¿Cómo me uno como proveedor o profesional?",
+      "a": "Tu ficha de proveedor está lista en un minuto, y nada se publica sin tu aprobación.",
+      "s1": "Da un enlace a tu sitio, sube un catálogo o di en una frase a qué te dedicas.",
+      "s2": "Marca tu zona de servicio y revisa la ficha que preparamos.",
+      "s3": "Deja tus datos, firma, y la ficha se publica.",
+      "go": "Unirme como proveedor"
+    },
+    "connectAgent": {
+      "q": "¿Cómo conecto Claude o ChatGPT con 1lev1?",
+      "a": "Tu agente puede iniciar temporizadores, ver misiones y preparar rikmas, en tu nombre.",
+      "s1": "Abre la página de conexión.",
+      "s2": "En Claude, toca el botón y aprueba en el navegador. En editores de código, ejecuta un comando.",
+      "s3": "Pregunta, por ejemplo: «¿En qué trabajo hoy?». El agente nunca vota ni firma por ti.",
+      "go": "Conectar un agente"
+    },
+    "aiKey": {
+      "q": "¿Cómo uso mi propia clave de IA en el chat?",
+      "a": "Tus chats con el asistente funcionan con tu propia cuenta de OpenAI, Anthropic o Gemini.",
+      "s1": "En los ajustes, abre Tu propia clave de IA.",
+      "s2": "Elige un proveedor y pega la clave.",
+      "s3": "Toca Probar y guarda. Puedes borrar la clave cuando quieras.",
+      "go": "A mi clave de IA"
+    },
+    "opportunities": {
+      "q": "¿Cómo guardo una oportunidad que encontré?",
+      "a": "Tu buzón de oportunidades es privado: lo que pegaste y lo que encontró tu agente.",
+      "s1": "Abre Mis oportunidades.",
+      "s2": "Pega un enlace o un texto, o pide a tu agente que busque.",
+      "s3": "Guarda lo que valga la pena y toca Me pongo cuando empieces a seguirlo. Deja aparte el resto.",
+      "go": "A mis oportunidades"
+    },
+    "desktop": {
+      "q": "¿Cómo instalo la aplicación de escritorio?",
+      "a": "Una aplicación para Windows con la misma cuenta y las mismas rikmas que el sitio.",
+      "s1": "Abre la página de descarga.",
+      "s2": "Instálala desde Microsoft Store.",
+      "s3": "Entra con la misma cuenta. Se abre en su propia ventana en la barra de tareas.",
+      "go": "A la descarga"
+    }
+  }
+}
