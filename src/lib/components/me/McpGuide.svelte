@@ -6,6 +6,7 @@
   // The command comes first for that reason; the explanation sits under it.
   import { t, isRtl } from '$lib/translations';
   import { toast } from 'svelte-sonner';
+  import MuseConnect from './MuseConnect.svelte';
 
   const CONNECT_CMD = 'npx 1lev1-mcp';
   const REMOVE_CMD = 'npx 1lev1-mcp remove';
@@ -101,6 +102,11 @@ bearer_token_env_var = "LEV1_API_KEY"`;
       </button>
     </div>
     <p class="hint">{$t('mcp.connectorNote')}</p>
+  </section>
+
+  <section id="muse">
+    <h3>{$t('mcp.muse.title')}</h3>
+    <MuseConnect />
   </section>
 
   <section>
