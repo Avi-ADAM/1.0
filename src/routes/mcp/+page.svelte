@@ -75,7 +75,6 @@
   <meta name="description" content={$t('mcp.ref.metaDescription')} />
   <meta property="og:title" content={$t('mcp.ref.metaTitle')} />
   <meta property="og:description" content={$t('mcp.ref.metaDescription')} />
-  <link rel="canonical" href="https://1lev1.com/mcp" />
 </svelte:head>
 
 <main class="min-h-screen w-full mx-auto max-w-3xl p-4 md:p-8" dir={$isRtl ? 'rtl' : 'ltr'}>

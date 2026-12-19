@@ -17,8 +17,8 @@
   import { registerHref } from '$lib/nav/registerHref.js';
   import { breadcrumbs, jsonLdBody } from '$lib/seo/jsonLd.js';
 
-  const BASE = 'https://1lev1.com/split-profits';
-  const OG_IMAGE = 'https://1lev1.com/og/split-profits.png';
+  const BASE = 'https://www.1lev1.com/split-profits';
+  const OG_IMAGE = 'https://www.1lev1.com/og/split-profits.png';
 
   const METHODS = ['m1', 'm2', 'm3', 'm4'];
   const ROWS = ['hours', 'money', 'total', 'share', 'of', 'equal'];
@@ -42,7 +42,7 @@
 
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
       { name: $t('splitProfits.hero.title'), url: BASE }
     ])
   );
@@ -54,8 +54,8 @@
     image: OG_IMAGE,
     inLanguage: $locale,
     datePublished: '2026-12-12',
-    author: { '@type': 'Organization', name: '1💗1', url: 'https://1lev1.com' },
-    publisher: { '@type': 'Organization', name: '1💗1', url: 'https://1lev1.com' },
+    author: { '@type': 'Organization', name: '1💗1', url: 'https://www.1lev1.com' },
+    publisher: { '@type': 'Organization', name: '1💗1', url: 'https://www.1lev1.com' },
     mainEntityOfPage: shareUrl
   });
   const faqLd = $derived({

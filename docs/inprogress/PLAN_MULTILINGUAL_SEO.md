@@ -270,6 +270,13 @@ hreflang; ב־sitemap alternates רק ל־35 הדפים הסטטיים.
 - **לא כוסה:** קוד שרת אחר שקורא `get(t)` אחרי `await` (טעינות של דפים, jobs) עדיין
   חשוף לאותו מרוץ — `translatorFor` הוא הדרך. לא אומת בפרודקשן.
 
+**דומיין ו־canonical (2026-12-19, לא נפרס):** `https://1lev1.com` עונה 308 ל־`www`, אבל
+canonical, hreflang, ה־sitemap, `robots.txt` ו־`llms.txt` הצהירו על הכתובת בלי `www`. הכול עבר
+ל־`https://www.1lev1.com`, ממקור אחד (`config/website.js` → `SITE` ב־`shareMeta.js`). בנוסף,
+`/why`, `/mcp`, `/download`, `/support` ו־`/privacy` החזיקו canonical כתוב ביד שהשמיט את `?lang=`
+(כל שפה הוצהרה כעותק של העברית); הוסר, ו־`hooks.server.js` כותב את הנכון.
+`src/lib/seo/siteOrigin.test.ts` שומר על שני הכללים.
+
 **S0 הושלם.** הבא: S1 (נתיבי `/xx/`).
 
 ## 6. החלטות שפתוחות לבעלים

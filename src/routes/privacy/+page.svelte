@@ -43,7 +43,6 @@
   <meta name="description" content={$t('privacy.meta.description')} />
   <meta property="og:title" content={$t('privacy.meta.title')} />
   <meta property="og:description" content={$t('privacy.meta.description')} />
-  <link rel="canonical" href="https://1lev1.com/privacy" />
 </svelte:head>
 
 <article class="pv-wrap" dir={$isRtl ? 'rtl' : 'ltr'}>

@@ -13,6 +13,7 @@ import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
 import { CODES, LOCALE_INFO, ogLocaleOf } from '$lib/i18n/locales.js';
 import { dirOf } from '$lib/translations/dir.js';
 import { ugcSeo } from '$lib/server/seo/ugcIndex.js';
+import { SITE } from '$lib/seo/shareMeta.js';
 import { localizeLinks } from '$lib/i18n/href.js';
 import { allowedCorsOrigins } from '$lib/server/corsOrigins.js';
 import { dev } from '$app/environment';
@@ -184,7 +185,7 @@ const title = Object.fromEntries(Object.entries(homeMeta).map(([l, m]) => [l, m.
 
 // Public address of the site, used to build og:url. Not derived from
 // event.url.origin: behind the proxy that is an internal host.
-const SITE_ORIGIN = 'https://1lev1.com';
+const SITE_ORIGIN = SITE;
 // The share-card image for pages that declare none of their own: the home
 // page's card (1200×630, /api/og/site/home.png) in the response's language.
 // It replaced a 512px square logo, which WhatsApp drew as a small thumbnail.

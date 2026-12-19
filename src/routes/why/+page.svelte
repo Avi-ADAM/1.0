@@ -53,7 +53,6 @@
   <meta property="og:description" content={$t('why.meta.description')} />
   <meta property="og:type" content="article" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="canonical" href="https://1lev1.com/why" />
 </svelte:head>
 
 <article class="wrap" dir={$isRtl ? 'rtl' : 'ltr'}>

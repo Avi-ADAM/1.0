@@ -84,8 +84,8 @@
 
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
-      { name: $t('download.meta.title'), url: 'https://1lev1.com/download' }
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
+      { name: $t('download.meta.title'), url: 'https://www.1lev1.com/download' }
     ])
   );
   const faqLd = $derived(
@@ -102,10 +102,10 @@
     ...(release?.version ? { softwareVersion: release.version } : {}),
     ...(release?.pubDate ? { datePublished: release.pubDate.slice(0, 10) } : {}),
     installUrl: MS_STORE_URL,
-    downloadUrl: release?.windowsExe ? 'https://1lev1.com/download/windows' : MS_STORE_URL,
+    downloadUrl: release?.windowsExe ? 'https://www.1lev1.com/download/windows' : MS_STORE_URL,
     sameAs: MS_STORE_URL,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    publisher: { '@type': 'Organization', name: '1lev1', url: 'https://1lev1.com/' }
+    publisher: { '@type': 'Organization', name: '1lev1', url: 'https://www.1lev1.com/' }
   });
 </script>
 
@@ -115,7 +115,6 @@
   <meta property="og:title" content={$t('download.meta.title')} />
   <meta property="og:description" content={$t('download.meta.description')} />
   <meta property="og:type" content="website" />
-  <link rel="canonical" href="https://1lev1.com/download" />
   {@html `<script type="application/ld+json">${jsonLdBody(crumbLd)}<\/script>`}
   {#if faqLd}
     {@html `<script type="application/ld+json">${jsonLdBody(faqLd)}<\/script>`}

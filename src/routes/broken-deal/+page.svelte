@@ -25,8 +25,8 @@
   import { registerHref } from '$lib/nav/registerHref.js';
   import { breadcrumbs, jsonLdBody } from '$lib/seo/jsonLd.js';
 
-  const BASE = 'https://1lev1.com/broken-deal';
-  const OG_IMAGE = 'https://1lev1.com/og/broken-deal.png';
+  const BASE = 'https://www.1lev1.com/broken-deal';
+  const OG_IMAGE = 'https://www.1lev1.com/og/broken-deal.png';
 
   const REGIMES = ['r1', 'r2', 'r3', 'r4'];
   const MECHS = ['m1', 'm2', 'm3'];
@@ -50,7 +50,7 @@
 
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
       { name: $t('brokenDeal.hero.title'), url: BASE }
     ])
   );
@@ -62,8 +62,8 @@
     image: OG_IMAGE,
     inLanguage: $locale,
     datePublished: '2026-10-13',
-    author: { '@type': 'Organization', name: '1💗1', url: 'https://1lev1.com' },
-    publisher: { '@type': 'Organization', name: '1💗1', url: 'https://1lev1.com' },
+    author: { '@type': 'Organization', name: '1💗1', url: 'https://www.1lev1.com' },
+    publisher: { '@type': 'Organization', name: '1💗1', url: 'https://www.1lev1.com' },
     mainEntityOfPage: shareUrl
   });
 

@@ -19,8 +19,8 @@
   import { registerHref } from '$lib/nav/registerHref.js';
   import { breadcrumbs, jsonLdBody } from '$lib/seo/jsonLd.js';
 
-  const BASE = 'https://1lev1.com/partner-not-contributing';
-  const OG_IMAGE = 'https://1lev1.com/og/partner-not-contributing.png';
+  const BASE = 'https://www.1lev1.com/partner-not-contributing';
+  const OG_IMAGE = 'https://www.1lev1.com/og/partner-not-contributing.png';
 
   const REASONS = ['r1', 'r2', 'r3', 'r4'];
   const STEPS = ['s1', 's2', 's3', 's4'];
@@ -43,7 +43,7 @@
 
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
       { name: $t('partnerNotContributing.hero.title'), url: BASE }
     ])
   );
@@ -55,8 +55,8 @@
     image: OG_IMAGE,
     inLanguage: $locale,
     datePublished: '2026-12-12',
-    author: { '@type': 'Organization', name: '1💗1', url: 'https://1lev1.com' },
-    publisher: { '@type': 'Organization', name: '1💗1', url: 'https://1lev1.com' },
+    author: { '@type': 'Organization', name: '1💗1', url: 'https://www.1lev1.com' },
+    publisher: { '@type': 'Organization', name: '1💗1', url: 'https://www.1lev1.com' },
     mainEntityOfPage: shareUrl
   });
   const faqLd = $derived({

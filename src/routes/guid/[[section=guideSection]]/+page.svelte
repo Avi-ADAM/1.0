@@ -42,7 +42,7 @@
   /** @param {string} key */
   const show = (key) => !sectionKey || sectionKey === key;
 
-  const SITE = 'https://1lev1.com';
+  const SITE = 'https://www.1lev1.com';
   let crumbLd = $derived(
     sectionKey
       ? breadcrumbs([

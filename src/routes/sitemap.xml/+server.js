@@ -14,9 +14,10 @@
 
 import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
 import { CODES } from '$lib/i18n/locales.js';
+import { SITE } from '$lib/seo/shareMeta.js';
 import { GUIDE_PATHS } from '$lib/guide/registry.js';
 
-const SITE = 'https://1lev1.com';
+
 const LOCALES = CODES;
 
 /** Canonical address of `path` in the default locale. */
@@ -210,55 +211,55 @@ export async function GET({ fetch }) {
         xmlns:video="https://www.google.com/schemas/sitemap-video/1.1"  
       >
             <url>
-            <loc>https://1lev1.com/</loc>
+            <loc>https://www.1lev1.com/</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>1.00</priority>
             <changefreq>weekly</changefreq>
             </url>
             <url>
-            <loc>https://1lev1.com/login</loc>
+            <loc>https://www.1lev1.com/login</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <changefreq>weekly</changefreq>
             <priority>0.99</priority>
             </url>
             <url>
-            <loc>https://1lev1.com/love</loc>
+            <loc>https://www.1lev1.com/love</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>0.85</priority>
             <changefreq>daily</changefreq>
             </url>
             <url>
-            <loc>https://1lev1.com/about</loc>
+            <loc>https://www.1lev1.com/about</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>0.95</priority>
             <changefreq>weekly</changefreq>
             </url>
             <url>
-            <loc>https://1lev1.com/lev</loc>
+            <loc>https://www.1lev1.com/lev</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>0.96</priority>
             <changefreq>always</changefreq>
             </url>     
             <url>
-            <loc>https://1lev1.com/moach</loc>
+            <loc>https://www.1lev1.com/moach</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>0.96</priority>
             <changefreq>always</changefreq>
             </url>  
             <url>
-            <loc>https://1lev1.com/me</loc>
+            <loc>https://www.1lev1.com/me</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>1.00</priority>
             <changefreq>always</changefreq>
             </url>         
             <url>
-            <loc>https://1lev1.com/en</loc>
+            <loc>https://www.1lev1.com/en</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>0.96</priority>
             <changefreq>always</changefreq>
             </url>    
             <url>
-            <loc>https://1lev1.com/ar</loc>
+            <loc>https://www.1lev1.com/ar</loc>
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <priority>1.00</priority>
             <changefreq>always</changefreq>

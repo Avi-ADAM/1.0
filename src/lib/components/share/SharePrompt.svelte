@@ -16,7 +16,7 @@
    * WhatsApp and Telegram — plus copy and the native sheet on phones.
    *
    * @typedef {Object} Props
-   * @property {string} url - the canonical public address (https://1lev1.com/…, never page.url).
+   * @property {string} url - the canonical public address (https://www.1lev1.com/…, never page.url).
    * @property {string} message - the full prefilled text, link included.
    * @property {string} title
    * @property {string} [body]

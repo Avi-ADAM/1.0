@@ -82,8 +82,8 @@
 
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
-      { name: $t('flexible.hero.h1'), url: 'https://1lev1.com/flexible-work' }
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
+      { name: $t('flexible.hero.h1'), url: 'https://www.1lev1.com/flexible-work' }
     ])
   );
 </script>

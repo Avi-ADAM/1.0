@@ -15,14 +15,14 @@
  *   - duplicate  — two different pages share one title.
  *
  * Usage:
- *   npm run check:titles                         # against https://1lev1.com
+ *   npm run check:titles                         # against https://www.1lev1.com
  *   npm run check:titles -- http://localhost:5173
  * Exit code 1 when anything is found, so it can gate a deploy later; today it
  * is a report.
  */
 import { CODES } from '../src/lib/i18n/locales.js';
 
-const BASE = (process.argv[2] ?? 'https://1lev1.com').replace(/\/$/, '');
+const BASE = (process.argv[2] ?? 'https://www.1lev1.com').replace(/\/$/, '');
 const CONCURRENCY = 6;
 
 const decode = (s) =>

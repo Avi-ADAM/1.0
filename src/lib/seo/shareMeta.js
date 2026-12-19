@@ -21,7 +21,7 @@ export function askedLang(url) {
   return l && LANGS.includes(l) ? l : 'he';
 }
 
-/** `https://1lev1.com/maagad/12` or `…/maagad/12?lang=en`. */
+/** `https://www.1lev1.com/maagad/12` or `…/maagad/12?lang=en`. */
 export function canonicalFor(pathname, lang) {
   const path = pathname.startsWith('/') ? pathname : `/${pathname}`;
   return `${SITE}${path}${lang && lang !== 'he' ? `?lang=${lang}` : ''}`;

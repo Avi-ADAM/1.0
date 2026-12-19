@@ -9,7 +9,7 @@
    * open resource, product, wish, maagad, the directories and the map).
    *
    * Wraps `@1lev1/svelte-share` so that every call site shares the *canonical*
-   * link — `https://1lev1.com/<path>` — and not `page.url`, which would leak
+   * link — `https://www.1lev1.com/<path>` — and not `page.url`, which would leak
    * `localhost`, a preview host or the Tauri origin into somebody's WhatsApp.
    * The reader's language rides along as `?lang=xx` (he is the bare canonical,
    * see the SEO head order in `app.html`).

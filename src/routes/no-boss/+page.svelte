@@ -50,8 +50,8 @@
      page's own name into the search result instead of a bare URL. */
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
-      { name: $t('noboss.hero.h1'), url: 'https://1lev1.com/no-boss' }
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
+      { name: $t('noboss.hero.h1'), url: 'https://www.1lev1.com/no-boss' }
     ])
   );
 </script>

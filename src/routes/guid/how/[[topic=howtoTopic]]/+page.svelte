@@ -30,7 +30,7 @@
 
   /** @typedef {import('$lib/guide/registry.js').HowtoTopic} HowtoTopic */
 
-  const SITE = 'https://1lev1.com';
+  const SITE = 'https://www.1lev1.com';
 
   /** @type {'rtl' | 'ltr'} */
   let dir = $derived($isRtl ? 'rtl' : 'ltr');

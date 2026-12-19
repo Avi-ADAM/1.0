@@ -59,8 +59,8 @@
 
   const crumbLd = $derived(
     breadcrumbs([
-      { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
-      { name: $t('madeForYou.meta.title'), url: 'https://1lev1.com/made-for-you' }
+      { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
+      { name: $t('madeForYou.meta.title'), url: 'https://www.1lev1.com/made-for-you' }
     ])
   );
   const faqLd = $derived(

@@ -99,8 +99,8 @@
     void $locale;
     return [
       breadcrumbs([
-        { name: $t('home.crumb.home'), url: 'https://1lev1.com/' },
-        { name: $t('shopPage.nav.template'), url: 'https://1lev1.com/shop' }
+        { name: $t('home.crumb.home'), url: 'https://www.1lev1.com/' },
+        { name: $t('shopPage.nav.template'), url: 'https://www.1lev1.com/shop' }
       ]),
       faqPage(
         FAQ_KEYS.map((qKey, idx) => ({

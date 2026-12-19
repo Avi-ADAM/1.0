@@ -34,7 +34,7 @@
   let title = $derived($t('home.amana.title'));
   let image = `https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png`;
   let description = $derived($t('home.amana.description'));
-  let url = 'https://1lev1.com/hascama';
+  let url = 'https://www.1lev1.com/hascama';
 
   let fpp = [];
   let fppp = [];

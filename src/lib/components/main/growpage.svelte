@@ -222,8 +222,8 @@
   description={$t('grow.meta.description')}
   {image}
   url={$locale === 'he'
-    ? 'https://1lev1.com/grow'
-    : `https://1lev1.com/grow?lang=${$locale}`}
+    ? 'https://www.1lev1.com/grow'
+    : `https://www.1lev1.com/grow?lang=${$locale}`}
 />
 
 <div
