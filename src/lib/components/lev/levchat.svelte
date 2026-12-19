@@ -94,7 +94,6 @@ let todayMessages =[
             {#each messages as message}
                 <ChatMessage
                     nameMe = {nameMe}
-                    profilePicMe = {profilePicMe}
                     nameChatPartner = {nameChatPartner}
                     profilePicChatPartner = {profilePicChatPartner}
 										message={message.message}
@@ -108,14 +107,12 @@ let todayMessages =[
 					 {#each todayMessages as todayMessage}
                 <ChatMessage
                     nameMe = {nameMe}
-                    profilePicMe = {profilePicMe}
                     nameChatPartner = {nameChatPartner}
                     profilePicChatPartner = {profilePicChatPartner}
 										message={todayMessage.message}
 									  timestamp={todayMessage.timestamp}
 										sentByMe={todayMessage.sentByMe} 
 										timeRead={todayMessage.timeRead}										
-										isToday={true} 														 
 										/>
             {/each}
 					

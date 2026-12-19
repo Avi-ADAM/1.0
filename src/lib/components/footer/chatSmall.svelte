@@ -28,7 +28,7 @@
   /**
    * @typedef {Object} Props
    * @property {number} [chatId]
-   * @property {any} un
+   * @property {any} [un]
    */
 
   /** @type {Props} */
@@ -52,14 +52,14 @@
           ...value
         };
       }) // Add the id property
-      .sort((a, b) => {
+      .sort((/** @type {any} */ a, /** @type {any} */ b) => {
         let lastMessageA = a.messages[a.messages.length - 1];
         let lastMessageB = b.messages[b.messages.length - 1];
 
         // Sort by timestamp or messageId
         return (
-          new Date(lastMessageB?.timestamp) -
-            new Date(lastMessageA?.timestamp) ||
+          new Date(lastMessageB?.timestamp).getTime() -
+            new Date(lastMessageA?.timestamp).getTime() ||
           lastMessageB?.messageId - lastMessageA?.messageId
         );
       });

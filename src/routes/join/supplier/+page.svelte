@@ -103,7 +103,7 @@
   let cardEl = $state();
   function backToCard() {
     cardEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    cardEl?.querySelector('input, textarea')?.focus({ preventScroll: true });
+    /** @type {HTMLElement | null | undefined} */ (cardEl?.querySelector('input, textarea'))?.focus({ preventScroll: true });
   }
 
   /** The picker's value as the endpoint's service area. */

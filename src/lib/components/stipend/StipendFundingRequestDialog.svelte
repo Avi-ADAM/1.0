@@ -23,7 +23,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} program - the StipendProgramRow to fund; null closes the dialog
+   * @property {any} [program] - the StipendProgramRow to fund; null closes the dialog
    * @property {string} [projectName]
    * @property {() => void} [onDone]
    */

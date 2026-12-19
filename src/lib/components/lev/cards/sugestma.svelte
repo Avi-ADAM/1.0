@@ -21,17 +21,17 @@
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
    * @property {any} [projectId] - rikma id, forwarded to the equity preview
-   * @property {any} mashName
-   * @property {any} easy
-   * @property {any} myp
-   * @property {any} price
-   * @property {any} total
-   * @property {any} descrip
-   * @property {any} projectName
-   * @property {any} src
-   * @property {any} spnot
-   * @property {any} deadLine
-   * @property {any} sqadualedf
+   * @property {any} [mashName]
+   * @property {any} [easy]
+   * @property {any} [myp]
+   * @property {any} [price]
+   * @property {any} [total]
+   * @property {any} [descrip]
+   * @property {any} [projectName]
+   * @property {any} [src]
+   * @property {any} [spnot]
+   * @property {any} [deadLine]
+   * @property {any} [sqadualedf]
    * @property {any} [kindOf]
    * @property {boolean} [recurring] - recurring monthly/yearly expense
    * @property {number} [cycleSize] - every N months/years

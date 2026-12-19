@@ -93,7 +93,7 @@
   // Consumer for ?action=createmission — mirrors the createproject consumer in me/+page.svelte.
   // Reads every param prepareMissionTool emits so the AI's suggestions (skills,
   // roles, work-ways, hours, rate) reach the form instead of being dropped.
-  $effect(async () => {
+  $effect(() => { (async () => {
     if (page.url.searchParams.has('action')) {
       await tick();
       if (page.url.searchParams.get('action') === 'createmission') {
@@ -180,7 +180,7 @@
         addN = true;
       }
     }
-  });
+  })(); });
 
   let projectBase = $derived(data.projectBase);
   // projectMissionsData = full project.attributes from getProjectMissions query

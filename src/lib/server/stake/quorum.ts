@@ -52,7 +52,7 @@ export async function stakeSigners(
   }
   if (!edges.length) return hostMembers.map((userId) => ({ userId, via: null, chain: [] }));
 
-  const partnerIds = Array.from(new Set(edges.map((e) => String(e.partner))));
+  const partnerIds = Array.from(new Set<string>(edges.map((e) => String(e.partner))));
   const projects = await loadProjects(exec, partnerIds);
   return signersOf({ host, hostMembers, edges, membersOf: membersOfMap(projects) });
 }

@@ -17,7 +17,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} item - a DisplayItem; nothing renders without `item.when`
+   * @property {any} [item] - a DisplayItem; nothing renders without `item.when`
    * @property {boolean} [bare] - the time phrase alone, without the verb
    * @property {string} [class]
    */

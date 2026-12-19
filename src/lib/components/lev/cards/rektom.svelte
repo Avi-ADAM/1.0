@@ -22,18 +22,18 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} projectName
-   * @property {any} src
-   * @property {any} openmissionName
-   * @property {any} missionDetails
-   * @property {any} useraplyname
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
-   * @property {any} deadline
-   * @property {any} easy
-   * @property {any} myp
-   * @property {any} price
+   * @property {any} [projectName]
+   * @property {any} [src]
+   * @property {any} [openmissionName]
+   * @property {any} [missionDetails]
+   * @property {any} [useraplyname]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [deadline]
+   * @property {any} [easy]
+   * @property {any} [myp]
+   * @property {any} [price]
    * @property {any} [sqadualedf]
    * @property {any} [kindOf]
    * @property {boolean} [recurring] - recurring monthly/yearly expense
@@ -42,13 +42,13 @@
    * @property {any} [hearotMeyuchadot]
    * @property {any} [spnot]
    * @property {boolean} [already]
-   * @property {any} src2
+   * @property {any} [src2]
    * @property {number} [perhour]
    * @property {number} [noofhours]
    * @property {(x: any) => void} [onHover]
    * @property {(alr: any) => void} [onAgree]
    * @property {(alr: any) => void} [onDecline]
-   * @property {() => void} [onNego]
+   * @property {(alr?: any) => void} [onNego]
    * @property {() => void} [onTochat]
    * @property {string | null} [openingMessage] - what the candidate wrote with the request
    *

@@ -232,11 +232,11 @@
    * @property {number} [sheirutps]
    * @property {number} [purchasesn]
    * @property {boolean} [low]
-   * @property {any} nam
+   * @property {any} [nam]
    * @property {number} [wel]
    * @property {number} [ask]
-   * @property {any} picLink
-   * @property {any} total
+   * @property {any} [picLink]
+   * @property {any} [total]
    * @property {any} [milon] - the shared card-type visibility map (`$milon`)
    * @property {any[]} [uniqueProjects] - projects present in the feed, for the project filter
    * @property {Record<string, number>} [counts] - per-milon-key counts for the filter panel

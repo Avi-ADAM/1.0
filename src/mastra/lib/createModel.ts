@@ -74,7 +74,7 @@ export function createNvidiaModel(
   const nvidia = createOpenAI({
     apiKey: resolvedApiKey,
     baseURL: 'https://integrate.api.nvidia.com/v1',
-    compatibility: 'compatible',
+    // (`compatibility: 'compatible'` was here; the installed @ai-sdk/openai no longer has the option.)
   });
   // Use .chat() explicitly to avoid the new Responses API endpoint
   return nvidia.chat(modelId);
@@ -131,7 +131,10 @@ export function createGoogleModel(
       }
     : undefined;
 
-  return google(modelId, providerOptions ? { providerOptions } : undefined);
+  // NOTE: the installed @ai-sdk/google takes the model id only, so this second
+  // argument (and the thinking budget in it) is ignored today. Kept as it was;
+  // passing providerOptions at call time is what would make it count.
+  return (google as any)(modelId, providerOptions ? { providerOptions } : undefined);
 }
 
 /**

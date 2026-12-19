@@ -8,7 +8,7 @@
 	/**
 	 * @typedef {Object} Props
 	 * @property {boolean} [globally]
-	 * @property {any} map
+	 * @property {any} [map]
 	 * @property {(loaded: boolean) => void} [onLoad] - Callback when the map is loaded.
 	 */
 

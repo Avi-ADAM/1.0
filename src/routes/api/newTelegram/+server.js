@@ -293,7 +293,7 @@ function calcSaleTotal(sale) {
     if ((sale.kindOf === 'monthly' || sale.kindOf === 'yearly') && sale.startDate && sale.finishDate) {
         const a = new Date(sale.startDate);
         const b = new Date(sale.finishDate);
-        const days = Math.ceil((b - a) / (1000 * 60 * 60 * 24));
+        const days = Math.ceil((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24));
         if (days > 0) {
             const divisor = sale.kindOf === 'monthly' ? 30 : 365;
             return Number(((days / divisor) * sale.each * sale.quantity).toFixed(2));
@@ -645,7 +645,7 @@ bot.action(/^timerStart-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -677,7 +677,7 @@ bot.action(/^startTimer-(\d+)-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -703,7 +703,7 @@ bot.action(/^startTimer-(\d+)-(\d+)$/, async (ctx) => {
         ctx.reply(getText('aiActionFailed', lang)); // Filled reply
     }
     // Answer query only if not answered by error/success paths
-    if (!ctx.answered) await ctx.answerCbQuery();
+    if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery();
 });
 
 // Stop Timer - Step 1: Choose Mission
@@ -711,7 +711,7 @@ bot.action(/^timerStop-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -743,7 +743,7 @@ bot.action(/^stopTimer-(\d+)-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -782,7 +782,7 @@ bot.action(/^stopTimer-(\d+)-(\d+)$/, async (ctx) => {
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
         ctx.reply(getText('aiActionFailed', lang));
     }
-    if (!ctx.answered) await ctx.answerCbQuery();
+    if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery();
 });
 
 /**
@@ -813,7 +813,7 @@ bot.action(/^saveTimer-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const timerId = ctx.match[3];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -847,7 +847,7 @@ bot.action(/^saveTimer-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
         ctx.reply(getText('aiActionFailed', lang));
     }
-    if (!ctx.answered) await ctx.answerCbQuery();
+    if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery();
 });
 
 // Save Timer - step 2: file the hours, with whatever the card collected.
@@ -857,7 +857,7 @@ bot.action(/^tsGo-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const timerId = ctx.match[3];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     const uid = userInfo.uid.toString();
@@ -903,7 +903,7 @@ bot.action(/^tsGo-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
         ctx.reply(getText('aiActionFailed', lang));
     }
-    if (!ctx.answered) await ctx.answerCbQuery();
+    if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery();
 });
 
 // Save Timer - ask for the note / the next link.
@@ -964,7 +964,7 @@ bot.action(/^updateTasks-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const timerId = ctx.match[3];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1011,7 +1011,7 @@ bot.action(/^updateTasks-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         await ctx.editMessageReplyMarkup(undefined).catch(() => { });
         ctx.reply(getText('aiActionFailed', lang));
     }
-    if (!ctx.answered) await ctx.answerCbQuery();
+    if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery();
 });
 
 // Toggle Task Selection
@@ -1022,7 +1022,7 @@ bot.action(/^toggleTask-(\d+)-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const taskId = ctx.match[4];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1086,8 +1086,8 @@ bot.action(/^toggleTask-(\d+)-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         }
     } catch (error) {
         console.error(`Error toggling task action ${taskId}:`, error);
-        if (!ctx.answered) await ctx.answerCbQuery(getText('aiActionFailed', lang));
-        try { await ctx.editMessageText(getText('aiActionFailed', lang) + "\n" + getText('selectTasks', lang), ctx.callbackQuery.message.reply_markup); }
+        if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery(getText('aiActionFailed', lang));
+        try { await ctx.editMessageText(getText('aiActionFailed', lang) + "\n" + getText('selectTasks', lang), /** @type {any} */ (ctx.callbackQuery.message).reply_markup); }
         catch (editError) { ctx.reply(getText('aiActionFailed', lang)); }
     }
 });
@@ -1097,7 +1097,7 @@ bot.action(/^saveTasks-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1120,7 +1120,7 @@ bot.action(/^saveTasks-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
         );
     } catch (error) {
         console.error(`Error confirming task save action:`, error);
-        if (!ctx.answered) await ctx.answerCbQuery(getText('aiActionFailed', lang));
+        if (!(/** @type {any} */ (ctx).answered)) await ctx.answerCbQuery(getText('aiActionFailed', lang));
         try { await ctx.editMessageText(getText('aiActionFailed', lang)); }
         catch (editError) { ctx.reply(getText('aiActionFailed', lang)); }
     }
@@ -1135,7 +1135,7 @@ bot.action(/^editTimerIntervals-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const timerId = ctx.match[3];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1184,7 +1184,7 @@ bot.action(/^editInterval-(\d+)-(\d+)-(\d+)-(\d+)$/, async (ctx) => {
     const index = parseInt(ctx.match[4]);
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1223,7 +1223,7 @@ bot.action(/^editIntervalField-(\d+)-(\d+)-(\d+)-(\d+)-(start|end)$/, async (ctx
     const field = ctx.match[5];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1292,7 +1292,7 @@ bot.action(/^reportSale-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1320,7 +1320,7 @@ bot.action(/^saleProd-(\d+)-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1492,7 +1492,7 @@ bot.action(/^saleSend-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     const sale = pendingSale.get(userId.toString());
@@ -1605,7 +1605,7 @@ bot.action(/^newTask-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     try {
@@ -1662,7 +1662,7 @@ bot.action(/^taskAsPerson-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     const task = pendingTask.get(userId.toString());
@@ -1687,7 +1687,7 @@ bot.action(/^taskAsRole-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     const task = pendingTask.get(userId.toString());
@@ -1733,7 +1733,7 @@ bot.action(/^taskPerson-(\d+)-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     const task = pendingTask.get(userId.toString());
@@ -1796,7 +1796,7 @@ bot.action(/^taskRole-(\d+)-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     const task = pendingTask.get(userId.toString());
@@ -1886,7 +1886,7 @@ bot.action(/^meetAvail-(\d+)$/, async (ctx) => {
     const userId = ctx.match[1];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     await ctx.answerCbQuery();
@@ -1906,7 +1906,7 @@ bot.action(/^meetTgl-(\d+)-([01])-(\d+)$/, async (ctx) => {
     const userId = ctx.match[3];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     await ctx.answerCbQuery();
@@ -1936,7 +1936,7 @@ bot.action(/^meetAll-([01])-(\d+)$/, async (ctx) => {
     const userId = ctx.match[2];
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
     if (!userInfo || userInfo.uid != userId) return ctx.answerCbQuery(getText('unauthorized', lang));
 
     await ctx.answerCbQuery();
@@ -1966,7 +1966,7 @@ bot.on('text', async (ctx) => {
     const userText = ctx.message.text;
     const userInfo = ctx.state.userInfo;
     const lang = ctx.state.lang;
-    const fetch = ctx.update.fetch;
+    const fetch = /** @type {any} */ (ctx.update).fetch;
 
     if (userText.startsWith('/')) return;
 
@@ -2374,7 +2374,7 @@ export async function POST({ request, fetch: svelteFetch }) {
 bot.catch(async (err, ctx) => {
     console.error(`Telegraf Error caught for update type ${ctx.updateType}:`, err);
     const lang = ctx?.state?.lang || 'he';
-    if (ctx.updateType !== 'callback_query' || !ctx.answered) {
+    if (ctx.updateType !== 'callback_query' || !(/** @type {any} */ (ctx).answered)) {
         await ctx.reply(getText('generalError', lang)).catch(e => console.error("Error sending error reply:", e));
     }
 });

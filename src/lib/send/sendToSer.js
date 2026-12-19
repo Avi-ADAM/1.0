@@ -19,10 +19,11 @@ const NODE_URL = import.meta.env.VITE_NURL
  * 
  * @param {Record<string, any>} [arg={}] - GraphQL query variables (e.g., { uid: "123", projectId: "456" })
  * @param {string} [queId=""] - Query ID from qids.js (e.g., "64getUserProjectList")
- * @param {number} [me=0] - User ID parameter (currently unused, reserved for future use)
- * @param {number} [project=0] - Project ID parameter (currently unused, reserved for future use)
+ * @param {number|string|false|null} [me=0] - User ID parameter (currently unused, reserved for future use)
+ * @param {number|string|null} [project=0] - Project ID parameter (currently unused, reserved for future use)
  * @param {boolean} [isSer=false] - Flag indicating if this is a server-side request
- * @param {typeof globalThis.fetch} fetch - The fetch function (from SvelteKit load functions or global)
+ * @param {typeof globalThis.fetch} [fetch] - The fetch function (from SvelteKit load functions or global)
+ * @param {Record<string, any>} [options] - e.g. `{ cache: false }` to skip the offline read cache
  * 
  * @returns {Promise<T>} The GraphQL response data
  * 
@@ -38,8 +39,8 @@ const NODE_URL = import.meta.env.VITE_NURL
  * );
  * 
  * @example
- * // With JSDoc type hint for autocomplete
- * /** @type {import('$lib/types/queryTypes').UserProjectListResponse} *\/
+ * // With a JSDoc type hint for autocomplete: annotate the result with
+ * // UserProjectListResponse from $lib/types/queryTypes
  * const result = await sendToSer(
  *   { uid: userId },
  *   "64getUserProjectList",

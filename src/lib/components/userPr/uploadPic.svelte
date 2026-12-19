@@ -2,7 +2,13 @@
   import { t } from '$lib/translations';
 
   /**
-   * @property {(payload: MessagePayload) => void} [onMessage] - Callback for the message event.
+   * @typedef {Object} Props
+   * @property {(payload: any) => void} [onMessage] - Callback for the message event.
+   * @property {'rect' | 'round'} [cropShape]
+   * @property {number} [aspect]
+   * @property {boolean | string} [color]
+   * @property {boolean} [noHeader]
+   * @property {string} [current]
    */
 
   /** @type {Props} */

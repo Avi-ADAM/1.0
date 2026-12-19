@@ -10,10 +10,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OwnKeyAccess } from '$lib/server/ai/ownKey/access';
 
-const setMcpContext = vi.fn();
-const sendToSer = vi.fn(async () => ({}));
-const runStart = vi.fn(async () => ({ status: 'success', result: { reply: 'ok' } }));
-const getWorkflow = vi.fn(() => ({ createRun: async () => ({ start: runStart, resume: runStart }) }));
+const setMcpContext = vi.fn((..._a: unknown[]) => {});
+const sendToSer = vi.fn(async (..._a: unknown[]) => ({}));
+const runStart = vi.fn(async (..._a: any[]) => ({ status: 'success', result: { reply: 'ok' } }));
+const getWorkflow = vi.fn((..._a: unknown[]) => ({ createRun: async () => ({ start: runStart, resume: runStart }) }));
 const nonregGenerate = vi.fn(async () => ({ text: 'hi guest', response: { messages: [] } }));
 
 vi.mock('$env/dynamic/private', () => ({ env: { GEMINI_API_KEY: 'test' } }));
@@ -92,7 +92,7 @@ describe('/api/chat identity', () => {
     expect(getWorkflow).not.toHaveBeenCalled();
     expect(sendToSer).not.toHaveBeenCalled();
     expect(contextUserIds()).toEqual(['anonymous']);
-    expect(setMcpContext.mock.calls[0][0].isInternalBot).toBe(false);
+    expect((setMcpContext.mock.calls[0][0] as any).isInternalBot).toBe(false);
   });
 
   it('a signed-in user who sends no userId is still themselves', async () => {

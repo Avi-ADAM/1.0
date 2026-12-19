@@ -55,7 +55,10 @@ function sanitize(value, depth, seen) {
   if (value === null || value === undefined) return value;
 
   const t = typeof value;
-  if (t === 'string') return value.length > MAX_STRING ? value.slice(0, MAX_STRING) + '…' : value;
+  if (t === 'string') {
+    const s = /** @type {string} */ (value);
+    return s.length > MAX_STRING ? s.slice(0, MAX_STRING) + '…' : s;
+  }
   if (t === 'number') return Number.isFinite(value) ? value : String(value);
   if (t === 'boolean') return value;
   if (t === 'bigint') return String(value);

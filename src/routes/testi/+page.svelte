@@ -117,7 +117,7 @@ function change(lan){
 				fi = true}} class:button-perl={btna ==  false} class:button-gold={btna == true} onfocus={()=> btna = true} onmouseover={()=>btna = true} 
 					onmouseleave={()=> btna = false}>{$t('home.cta.login')}
 			{#if btna == true && loadinga == false}
-			<span class="mx-2 mb-0.5"><Arrow back={$lang == "he" || $lang == "ar" ? false : true} height="32" color={"var(--gold)"} fill="var(--barbi-pink)"/></span>
+			<span class="mx-2 mb-0.5"><Arrow back={$lang == "he" || $lang == "ar" ? false : true} height={32} color={"var(--gold)"} fill="var(--barbi-pink)"/></span>
 			{/if}
 			{#if loadinga == true}
 			<Spinner size="sm" />
@@ -128,7 +128,7 @@ function change(lan){
 			fi = true
 		}}  class:button-perl={btnb ==  false} class:button-gold={btnb == true} onfocus={()=> btnb = true} onmouseover={()=>btnb = true} onmouseleave={()=> btnb = false}>{$t('home.cta.register')}
 			{#if btnb == true && loading == false}
-			<span class="mx-2 mb-0.5"><Arrow back={$lang == "he"  || $lang == "ar" ? false : true} height="32" color={"var(--gold)"} fill="var(--barbi-pink)"/></span>
+			<span class="mx-2 mb-0.5"><Arrow back={$lang == "he"  || $lang == "ar" ? false : true} height={32} color={"var(--gold)"} fill="var(--barbi-pink)"/></span>
 			{/if}
 			{#if loading == true}
 			<Spinner size="sm" />
@@ -145,7 +145,7 @@ function change(lan){
 		{/if}
 		<div class=" z-0 ">
            <!--- "gold coin" (https://skfb.ly/oyPLs) by alex.yefremov is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).-->
-	<Canvas  size={{width:w<640 ? w : h*1.8, height: w*1.8 < h ? w : h > 639 ? w*0.8 : h }}>
+	<Canvas>
         <Scene {fi} hover={btna == true || btnb == true ? true:false} {scrolli}/>
       </Canvas>
 	  </div>

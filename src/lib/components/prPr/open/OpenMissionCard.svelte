@@ -20,7 +20,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} node - Strapi node: `{ id, attributes }`
+   * @property {any} [node] - Strapi node: `{ id, attributes }`
    * @property {string} projectId
    * @property {string | null} [currency]
    * @property {string} [projectName]

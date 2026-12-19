@@ -45,7 +45,7 @@
    * @property {boolean} [already]
    * @property {any} [whyno]
    * @property {any} [hervachti]
-   * @property {any} created_at
+   * @property {any} [created_at]
    * @property {any} [messege]
    * @property {any} [order]
    * @property {boolean} [cards]

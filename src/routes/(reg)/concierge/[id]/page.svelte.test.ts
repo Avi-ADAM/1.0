@@ -575,7 +575,7 @@ describe('/concierge/[id] — the deal’s stages (PLAN_DIRECT_OFFER P1)', () =>
 });
 
 describe('/concierge/[id] — new details are a new version (PLAN_DIRECT_OFFER §4.3)', () => {
-  const heText = (k: string) => (he as Record<string, string>)[k];
+  const heText = (k: string) => (he as unknown as Record<string, string>)[k];
   const negotiation = (over: Record<string, unknown> = {}) => ({
     canCounter: true,
     round: 0,

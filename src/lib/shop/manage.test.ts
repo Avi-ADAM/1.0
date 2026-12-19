@@ -39,7 +39,7 @@ import {
 } from './manage';
 
 function order(over: Partial<ShopOrder> = {}): ShopOrder {
-  return {
+  return <ShopOrder>{
     id: '1',
     ref: '57:pi_1',
     number: '1042',
@@ -54,7 +54,7 @@ function order(over: Partial<ShopOrder> = {}): ShopOrder {
     expiresAt: null,
     createdAt: '2026-10-18T09:00:00Z',
     buyer: { name: 'דנה כהן', email: 'dana@example.com', phone: '050-123 4567' },
-    delivery: { preference: 'delivery', address: { city: 'נתניה', street: 'הרצל 1', zip: null, notes: null } },
+    delivery: { preference: 'delivery', address: { city: 'נתניה', street: 'הרצל 1', zip: null, notes: null } as any },
     note: null,
     paymentRef: 'pi_1',
     paymentMethod: 'card',

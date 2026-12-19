@@ -6,11 +6,11 @@
   import {idPr} from '$lib/stores/idPr'
     let show = $state(false)
       let {
-    sheirutim = [],
+    sheirutim = /** @type {any} */ ([]),
     restime,
     usersNum,
     pn,
-    pid
+    pid = undefined
   } = $props();
 </script>
 {#if sheirutim?.data?.length >0}

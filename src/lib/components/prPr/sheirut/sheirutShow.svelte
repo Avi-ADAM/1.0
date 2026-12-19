@@ -8,9 +8,9 @@ import { onMount } from 'svelte';/**
    * @typedef {Object} Props
    * @property {any} [sheirutim]
    * @property {string} [projectName]
-   * @property {any} pid
+   * @property {any} [pid]
    * @property {boolean} [wb]
-   * @property {any} restime
+   * @property {any} [restime]
    */
 
   /** @type {Props} */

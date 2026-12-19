@@ -63,7 +63,7 @@ export function isTimerLocked(missionId) {
  * after the socket was down.
  *
  * @param {string} id - User ID
- * @param {Function} fetch - Fetch function for making HTTP requests
+ * @param {typeof globalThis.fetch} fetch - Fetch function for making HTTP requests
  * @returns {Function} Unsubscribe function to stop listening
  */
 export function listenForTimerChanges(id, fetch) {
@@ -163,7 +163,7 @@ function mergeTimers(newTimers) {
 /**
  * Fetches all active timers for the current user and stores them in the "timers" store.
  * @param {string} uid - The user ID to fetch the timers for.
- * @param {Function} fetch - Fetch function
+ * @param {typeof globalThis.fetch} fetch - Fetch function
  * @param {{ isRemoteUpdate?: boolean }} options - Options
  */
 export async function fetchTimers(uid, fetch, options = {}) {

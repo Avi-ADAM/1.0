@@ -19,8 +19,8 @@
    * @property {string} [jj]
    * @property {string} [yy]
    * @property {string} [xx]
-   * @property {any} pic
-   * @property {any} picLink
+   * @property {any} [pic]
+   * @property {any} [picLink]
    * @property {string} [name]
    * @property {number} [sug]
    * @property {string} [sugg]

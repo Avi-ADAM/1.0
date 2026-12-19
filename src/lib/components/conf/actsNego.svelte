@@ -20,7 +20,7 @@
    * @property {Object} acts - Original acts object with data property containing Act array
    * @property {Act[]} [actsb] - Negotiated acts array (bindable)
    * @property {any} [old] - Previous negotiations
-   * @property {any} lebel - Label for the component
+   * @property {any} [lebel] - Label for the component
    * @property {number} [stepState] - Step state (2 = original and edit, 3 = original second and edit)
    */
 

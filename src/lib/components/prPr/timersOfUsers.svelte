@@ -3,7 +3,7 @@
     import { projectTimersStore, fetchProjectTimers, getProjectTimers } from '$lib/stores/projectTimers.js';
     import { onMount } from 'svelte';
     
-    let { onMission, onTasks, projectId } = $props();
+    let { onMission, onTasks = undefined, projectId } = $props();
     
     // Derived state from store
     let timersData = $derived(getProjectTimers($projectTimersStore, projectId));

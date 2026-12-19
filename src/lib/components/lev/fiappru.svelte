@@ -22,12 +22,12 @@
    * @property {boolean} [isVisible]
    * @property {boolean} [low]
    * @property {boolean} [modal]
-   * @property {any} coinlapach
-   * @property {any} mId
-   * @property {any} why
-   * @property {any} what
+   * @property {any} [coinlapach]
+   * @property {any} [mId]
+   * @property {any} [why]
+   * @property {any} [what]
    * @property {boolean} [shows]
-   * @property {any} deadline
+   * @property {any} [deadline]
    * @property {string} [projectName]
    * @property {string} [missionBName]
    * @property {string} [role]
@@ -35,40 +35,40 @@
    * @property {string} [useraplyname]
    * @property {string} [src]
    * @property {string} [src2]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {string} [link]
    * @property {string} [linkU]
-   * @property {any} userId
+   * @property {any} [userId]
    * @property {string} [missionDetails]
-   * @property {any} name
+   * @property {any} [name]
    * @property {number} [noofpu]
-   * @property {any} publicklinks
-   * @property {any} privatlinks
-   * @property {any} hearotMeyuchadot
+   * @property {any} [publicklinks]
+   * @property {any} [privatlinks]
+   * @property {any} [hearotMeyuchadot]
    * @property {number} [nhours]
    * @property {number} [valph]
-   * @property {any} missId
-   * @property {any} id
-   * @property {any} openMid
+   * @property {any} [missId]
+   * @property {any} [id]
+   * @property {any} [openMid]
    * @property {number} [st]
    * @property {any} [declined]
-   * @property {any} noofusersWaiting
-   * @property {any} uids
-   * @property {any} whatt
+   * @property {any} [noofusersWaiting]
+   * @property {any} [uids]
+   * @property {any} [whatt]
    * @property {{id: string, url: string, name: string}[]} [evidenceFiles] - files filed with the hours
    * @property {string[]} [evidenceLinks] - links filed with the hours
    * @property {{start: string, stop: string, hours: number}[]} [sessions] - every sitting behind the hours ($lib/finiapruval/sessions)
    * @property {string} [saveText] - the member's whole note (`why` is a 250-char copy)
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} timegramaDate
-   * @property {any} timegramaId
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [timegramaDate]
+   * @property {any} [timegramaId]
    * @property {number} [round] - The negotiation round the claim is on (0 = as first filed)
    * @property {{ round: number, userId: string | null, from: number, to: number, note: string }[]} [counters] - Every counter so far, oldest first
    * @property {boolean} [already]
    * @property {string} [stylef]
-   * @property {any} askId
-   * @property {any} users
+   * @property {any} [askId]
+   * @property {any} [users]
    * @property {boolean} [cards]
    * @property {(payload: { ani: string, coinlapach: any, finalized?: boolean }) => void} [onAcsept]
    * @property {(payload: { ani: string, coinlapach: any, finalized?: boolean }) => void} [onDecline]

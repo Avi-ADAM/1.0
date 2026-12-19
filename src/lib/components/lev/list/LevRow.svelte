@@ -44,7 +44,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} item - a DisplayItem off finalSwiperArray
+   * @property {any} [item] - a DisplayItem off finalSwiperArray
    * @property {() => void} onOpen - expand this item into its full card
    * @property {(payload: any) => void} [onProj] - jump to the rikma
    * @property {(payload: any) => void} [onChat] - open this item's forum

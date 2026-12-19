@@ -93,7 +93,7 @@
       acts.sort((a, b) => {
         const da = a.dateF ? new Date(a.dateF) : new Date('9999');
         const db = b.dateF ? new Date(b.dateF) : new Date('9999');
-        return da - db;
+        return da.getTime() - db.getTime();
       });
     }
 
@@ -609,7 +609,7 @@
                     oninput={(e) =>
                       (editingProgress = {
                         ...editingProgress,
-                        [act.id]: +e.target.value
+                        [act.id]: +e.currentTarget.value
                       })}
                     class="w-full accent-amber-400"
                   />

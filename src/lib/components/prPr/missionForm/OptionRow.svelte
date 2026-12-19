@@ -3,7 +3,7 @@
    * A collapsible row under "more options" of the mission form: an icon, a
    * title, a one-line status, and the existing editor revealed in place.
    * @typedef {Object} Props
-   * @property {any} icon - an icon component from the lucide set.
+   * @property {any} [icon] - an icon component from the lucide set.
    * @property {string} title
    * @property {string} [status]
    * @property {boolean} [open]

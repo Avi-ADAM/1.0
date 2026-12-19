@@ -3,8 +3,8 @@
 	 * @typedef {Object} Props
 	 * @property {string} [rel]
 	 * @property {string} [target]
-	 * @property {any} href
-	 * @property {any} ariaLabel
+	 * @property {any} [href]
+	 * @property {any} [ariaLabel]
 	 * @property {import('svelte').Snippet} [children]
 	 */
 

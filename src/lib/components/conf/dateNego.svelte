@@ -24,7 +24,7 @@ let show2 = $state(false)
   /**
    * @typedef {Object} Props
    * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} date
+   * @property {any} [date]
    * @property {any} [lebel]
    * @property {boolean} [long]
    * @property {any} [dateb]

@@ -18,7 +18,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} terms - bindable terms object
+   * @property {any} [terms] - bindable terms object
    * @property {number|null} [marketRate] - the mission's ₪/hour, for the ceiling guard
    * @property {any} [policy] - the rikma's stipendPolicy (null = legacy = bilateral)
    * @property {boolean} [showBudget] - programs need a total budget; a pledge may skip it

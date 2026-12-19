@@ -17,7 +17,7 @@ import { goto } from '$app/navigation';
  * @param {string} token - Ignored (uses HTTP-only cookie)
  * @param {string | number} idL - The user ID to fetch data for (validated against cookie ID on server)
  * @param {string} lang - Language code for localized content
- * @returns {Promise<StrapiResponse<{ usersPermissionsUser: StrapiEntity<any> }>>} The GraphQL response
+ * @returns {Promise<import('$lib/types/strapiTypes').StrapiResponse<{ usersPermissionsUser: import('$lib/types/strapiTypes').StrapiEntity<any> }>>} The GraphQL response
  */
 export async function fetchMainUserData(baseUrl, token, idL, lang) {
   console.log('fetchMainUserData (secure) called with:', { idL, lang });
@@ -68,7 +68,7 @@ export async function fetchMainUserData(baseUrl, token, idL, lang) {
  * @param {string} token - Ignored
  * @param {Array<string | number>} keysSorted - Array of mission IDs to fetch
  * @param {string} lang - Language code
- * @returns {Promise<StrapiResponse<{ openMissions: StrapiCollection<any> }>>}
+ * @returns {Promise<import('$lib/types/strapiTypes').StrapiResponse<{ openMissions: import('$lib/types/strapiTypes').StrapiCollection<any> }>>}
  */
 export async function fetchOpenMissions(baseUrl, token, keysSorted, lang) {
   try {

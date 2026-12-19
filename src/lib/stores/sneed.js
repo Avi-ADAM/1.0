@@ -1,11 +1,11 @@
 import { writable } from "svelte/store";
 
 
-export const sneed = writable([]);
+export const sneed = writable(/** @type {any} */ ([]));
 
 
 
 export const updatesneed = () => {
-    sneed.set()
+    sneed.set(undefined)
 }
 

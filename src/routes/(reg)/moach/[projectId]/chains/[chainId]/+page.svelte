@@ -54,14 +54,18 @@
   let isMissionChain  = $derived(chain != null && missionChains.some((c) => c.id === processId));
   let isResourceChain = $derived(chain != null && resourceChains.some((c) => c.id === processId));
 
-  let chainName = $derived(
-    chain?.pendm?.attributes?.name ??
-    chain?.openMission?.attributes?.name ??
-    chain?.mesimabetahalich?.attributes?.name ??
-    chain?.pmash?.attributes?.name ??
-    chain?.openMashaabim?.attributes?.name ??
-    processId
-  );
+  // A mission chain and a resource chain carry different links; read whichever exists.
+  let chainName = $derived.by(() => {
+    const c = /** @type {any} */ (chain);
+    return (
+      c?.pendm?.attributes?.name ??
+      c?.openMission?.attributes?.name ??
+      c?.mesimabetahalich?.attributes?.name ??
+      c?.pmash?.attributes?.name ??
+      c?.openMashaabim?.attributes?.name ??
+      processId
+    );
+  });
 
   // ---------------------------------------------------------------------------
   // Lazy-load finnished_missions
@@ -230,6 +234,7 @@
         {#if isMissionChain}
           <MissionChainRow
             {chain}
+            {projectId}
             {loadedItems}
             {loadingIds}
             onOpenModal={handleOpenModal}
@@ -243,6 +248,7 @@
         {:else if isResourceChain}
           <ResourceChainRow
             {chain}
+            {projectId}
             onOpenModal={handleOpenModal}
             isExpanded={true}
             onToggle={() => {}}

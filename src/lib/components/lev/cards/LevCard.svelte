@@ -53,8 +53,8 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} buble - the DisplayItem to render
-   * @property {any} milon - card-type visibility map (see cardKinds.js)
+   * @property {any} [buble] - the DisplayItem to render
+   * @property {any} [milon] - card-type visibility map (see cardKinds.js)
    * @property {boolean} [isVisible] - this card is the one the user is looking at
    * @property {number} [i] - index within the host list, for cards that want it
    * @property {boolean} [low] - compact/loading chrome
@@ -99,19 +99,14 @@
 {#if buble.ani === 'haluk' && milon.desi == true}
   <Hal
       isVisible={isVisible}
-      user_1s={buble.user_1s}
       halukot={buble.halukot}
-      forumId={buble.forumId}
       onHover={hover}
       onProj={proj}
       onCoinLapach={delo}
       hervach={buble.hervach}
-      siteShare={buble.siteShare}
-      onUser={user}
       {low}
       cards={true}
       coinlapach={buble.coinlapach}
-      myid={buble.myid}
       pendId={buble.pendId}
       mypos={buble.mypos}
       projectName={buble.projectName}
@@ -225,7 +220,6 @@
       onHover={hover}
       onProj={proj}
       onCoinLapach={delo}
-      onUser={user}
       {low}
       cards={true}
       send={buble.send}
@@ -256,7 +250,6 @@
   <MissionInProgress
       onProj={proj}
       cards={true}
-      onUser={user}
       onHover={hover}
       {low}
       forumId={buble.forumId}
@@ -282,7 +275,6 @@
       src={buble.src}
       link={buble.privatlinks}
       dueDateOrCountToDedline={buble.admaticedai}
-      startDate={buble.dates}
       hoursdon={buble.howmanyhoursalready}
       hourstotal={buble.hoursassinged}
       perhour={buble.perhour}
@@ -292,7 +284,6 @@
   <PendingMa
       onHover={hover}
       onProj={proj}
-      onUser={user}
       cards={true}
       isVisible={isVisible}
       {low}
@@ -339,7 +330,6 @@
   <PendingM
       onHover={hover}
       onProj={proj}
-      onUser={user}
       onCoinLapach={delo}
       timegramaId={buble.timegramaId}
       {low}
@@ -394,7 +384,6 @@
   <Weget
       onAcsept={delo}
       cards={true}
-      onDecline={delo}
       onHover={hover}
       onProj={proj}
       onUser={user}
@@ -435,8 +424,6 @@
       price={buble.price}
       hm={buble.hm}
       src2={buble.src2}
-      why={buble.why}
-      whatt={buble.whatt}
       missionBName={buble.openName}
       name={buble.name}
       projectId={buble.projectId}
@@ -445,8 +432,6 @@
       sqadualed={buble.sqadualed}
       spnot={buble.spnot}
       easy={buble.easy}
-      nhours={buble.nhours}
-      deadline={buble.deadline}
       missId={buble.missId}
       id={buble.id}
       openMid={buble.omid}
@@ -486,7 +471,6 @@
       src2={buble.src2}
       why={buble.why}
       whatt={buble.whatt}
-      whattid={buble.whattid}
       evidenceFiles={buble.evidenceFiles}
       evidenceLinks={buble.evidenceLinks}
       sessions={buble.sessions}
@@ -511,9 +495,7 @@
 {:else if buble.ani === 'walcomen' && milon.welc == true}
   <Welcomt
       welcomId={buble.welcomeId}
-      id={buble.id}
       src={buble.src}
-      onHover={hover}
       coinlapach={buble.coinlapach}
       onCoinLapach={delo}
       username={$nameOf(buble)}
@@ -594,7 +576,6 @@
       onProj={proj}
       cards={true}
       onUser={user}
-      onChat={chat}
       isVisible={isVisible}
       {low}
       pid={buble.pid}
@@ -654,7 +635,6 @@
       onLess={delo}
       onHover={hover}
       onProj={proj}
-      onUser={user}
       isVisible={isVisible}
       coinlapach={buble.coinlapach}
       {low}
@@ -706,7 +686,6 @@
       cards={true}
       onHover={hover}
       onProj={proj}
-      onUser={user}
       messege={buble.messege}
       {i}
       isVisible={isVisible}
@@ -735,8 +714,6 @@
       projectName={buble.projectName}
       sourceHref={buble.sourceHref ?? null}
       offerHref={buble.offerHref ?? null}
-      missionDetails={buble.descrip}
-      notes={buble.hearotMeyuchadot}
       src={buble.srcb}
       mashName={buble.mashname}
       projectId={buble.projectId}
@@ -791,7 +768,6 @@
 {:else if buble.ani === 'hachla' && milon.hachla == true}
   <DecisionMaking
       onAcsept={delo}
-      onDecline={delo}
       onHover={hover}
       onProj={proj}
       cards={true}
@@ -810,7 +786,6 @@
       myid={buble.myid}
       noofusersWaiting={buble.noofusersWaiting}
       uids={buble.uids}
-      what={buble.mypos}
       noofusersOk={buble.noofusersOk}
       noofusersNo={buble.noofusersNo}
       already={buble.already}
@@ -823,7 +798,6 @@
       src2={buble?.newpic}
       stylef={buble.stylef}
       st={buble.st}
-      spid={buble.spid}
       saleClaim={buble.saleClaim}
 
       askwant={buble.askwant}

@@ -10,7 +10,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} files
+   * @property {any} [files]
    * @property {number} [aspect]
    * @property {any} [ladd]
    * @property {any} [cencel]
@@ -46,7 +46,7 @@
         reader.onload = function (e) {
             const imageUrl = e.target.result;
         // This will now log the base64 data URL
-                psrc = imageUrl
+                psrc = /** @type {string} */ (imageUrl)
 
             // Set the image source or perform other actions with the data
         };

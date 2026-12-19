@@ -10,11 +10,11 @@
   import Spinner from '$lib/celim/Spinner.svelte';
   /**
    * @typedef {Object} Props
-   * @property {any} coinlapach
+   * @property {any} [coinlapach]
    * @property {boolean} [isVisible]
    * @property {any} [mypos]
    * @property {boolean} [low]
-   * @property {any} restime
+   * @property {any} [restime]
    * @property {any} [negopendmissions]
    * @property {boolean} [modal]
    * @property {any} [messege]
@@ -25,33 +25,33 @@
    * @property {number} [noofhours]
    * @property {string} [src]
    * @property {number} [perhour]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {any} [uids]
    * @property {any} [what]
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} noofusersWaiting
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersWaiting]
    * @property {number} [total]
-   * @property {any} noofusers
+   * @property {any} [noofusers]
    * @property {boolean} [already]
-   * @property {any} missionId
+   * @property {any} [missionId]
    * @property {any} [skills]
    * @property {any} [tafkidims]
    * @property {any} [workways]
-   * @property {any} vallues
-   * @property {any} publicklinks
-   * @property {any} privatlinks
-   * @property {any} mdate
+   * @property {any} [vallues]
+   * @property {any} [publicklinks]
+   * @property {any} [privatlinks]
+   * @property {any} [mdate]
    * @property {boolean} [isKavua]
    * @property {number} [howMeny] - how many people the mission needs (PLAN_SHIFTS §2)
    * @property {boolean} [isshift] - the proposal carries a staffing plan
-   * @property {any} mdates
-   * @property {any} timegramaDate
-   * @property {any} timegramaId
-   * @property {any} createdAt
-   * @property {any} pendId
-   * @property {any} users
-   * @property {any} mysrc
+   * @property {any} [mdates]
+   * @property {any} [timegramaDate]
+   * @property {any} [timegramaId]
+   * @property {any} [createdAt]
+   * @property {any} [pendId]
+   * @property {any} [users]
+   * @property {any} [mysrc]
    * @property {any} [diun]
    * @property {any} [order]
    * @property {number} [ordern]

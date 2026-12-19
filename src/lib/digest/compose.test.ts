@@ -17,7 +17,7 @@ function hubWith(feed: HubSummary['feed']): HubSummary {
   s.kpi.urgent = feed.filter((f) => f.urgent).length;
   return s;
 }
-const item = (id: string, urgent = false) => ({
+const item = (id: string, urgent = false): any => ({
   id,
   type: 'fiapp',
   title: `F${id}`,

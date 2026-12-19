@@ -106,7 +106,7 @@ export const POST: RequestHandler = async ({ request, cookies, url, locals }) =>
             throw error(500, t('server.cv.failed'));
         }
 
-        return json(result.result);
+        return json((result as any).result);
 
     } catch (err: unknown) {
         // SvelteKit HttpError — rethrow so our 503/4xx status is preserved.

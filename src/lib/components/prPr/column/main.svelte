@@ -11,7 +11,7 @@
   
   /**
    * @typedef {Object} Props
-   * @property {any} data - This example loads csv data as json using @rollup/plugin-dsv
+   * @property {any} [data] - This example loads csv data as json using @rollup/plugin-dsv
    */
 
   /** @type {Props} */

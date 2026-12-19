@@ -20,8 +20,8 @@
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
    * @property {string} [glowColor]
-   * @property {any} iskvua
-   * @property {any} projectName
+   * @property {any} [iskvua]
+   * @property {any} [projectName]
    * @property {any} [projectId]
    * @property {any} [hearotMeyuchadot]
    * @property {any} [skills]
@@ -31,15 +31,15 @@
    * @property {any} [userRole]
    * @property {any} [userWorkway]
    * @property {any} [acts]
-   * @property {any} src
-   * @property {any} openmissionName
-   * @property {any} missionDetails
-   * @property {any} useraplyname
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
+   * @property {any} [src]
+   * @property {any} [openmissionName]
+   * @property {any} [missionDetails]
+   * @property {any} [useraplyname]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
    * @property {boolean} [already]
-   * @property {any} src2
+   * @property {any} [src2]
    * @property {number} [perhour]
    * @property {any} [sqedualed]
    * @property {any} [dates]

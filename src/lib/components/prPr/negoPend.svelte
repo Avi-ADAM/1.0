@@ -22,36 +22,36 @@
   let clicked = false;
   /**
    * @typedef {Object} Props
-   * @property {any} restime
-   * @property {any} descrip
-   * @property {any} projectName
-   * @property {any} name1
-   * @property {any} spnot
+   * @property {any} [restime]
+   * @property {any} [descrip]
+   * @property {any} [projectName]
+   * @property {any} [name1]
+   * @property {any} [spnot]
    * @property {number} [easy]
    * @property {number} [hm]
    * @property {number} [price]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {any} [uids]
    * @property {any} [what]
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} noofusersWaiting
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersWaiting]
    * @property {number} [total]
-   * @property {any} noofusers
-   * @property {any} already
-   * @property {any} mypos
-   * @property {any} missionId
-   * @property {any} linkto
-   * @property {any} tafkidims
-   * @property {any} sqadualed
-   * @property {any} sqadualedf
+   * @property {any} [noofusers]
+   * @property {any} [already]
+   * @property {any} [mypos]
+   * @property {any} [missionId]
+   * @property {any} [linkto]
+   * @property {any} [tafkidims]
+   * @property {any} [sqadualed]
+   * @property {any} [sqadualedf]
    * @property {number} [stepState]
-   * @property {any} pendId
+   * @property {any} [pendId]
    * @property {any} [bridgeSourceId] - the bridge's source row when there is no pending proposal yet (the open listing's id)
    * @property {any} [users]
    * @property {string} [kindOf]
    * @property {number} [oldide] - last tg id, if non 0
-   * @property {any} timegramaId
+   * @property {any} [timegramaId]
    * @property {number} [ordern]
    * @property {boolean} [masaalr]
    * @property {any} [location]

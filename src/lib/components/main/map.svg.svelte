@@ -7,7 +7,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} projection - projection - A D3 projection function. Pass this in as an uncalled function, e.g. `projection={geoAlbersUsa}`.
+   * @property {any} [projection] - projection - A D3 projection function. Pass this in as an uncalled function, e.g. `projection={geoAlbersUsa}`.
    * @property {any} [fixedAspectRatio] - [fixedAspectRatio] - By default, the map fills to fit the $width and $height. If instead you want a fixed-aspect ratio, like for a server-side rendered map, set that here.
    * @property {any} [fill] - [fill] - The shape's fill color. By default, the fill will be determined by the z-scale, unless this prop is set.
    * @property {string} [stroke] - [stroke='#333'] - The shape's stroke color.

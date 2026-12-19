@@ -15,7 +15,7 @@
    * @property {any} [dataib]
    * @property {boolean} [show2]
    * @property {any} [lebel]
-   * @property {any} valc
+   * @property {any} [valc]
    * @property {boolean} [edit]
    * @property {string} [bgi]
    * @property {boolean} [newcontent]

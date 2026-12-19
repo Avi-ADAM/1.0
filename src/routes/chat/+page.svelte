@@ -14,7 +14,7 @@
   let messages = $state<ChatMessage[]>([]);
   let input = $state('');
   let loading = $state(false);
-  let viewport = $state<HTMLDivElement | null>(null);
+  let viewport = $state<HTMLElement | null>(null);
   let textarea = $state<HTMLTextAreaElement | null>(null);
 
   // User info from parent data

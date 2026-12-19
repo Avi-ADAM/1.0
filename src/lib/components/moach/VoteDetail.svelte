@@ -382,7 +382,6 @@
         {low}
         onHover={hover}
         onProj={proj}
-        onUser={user}
         onCoinLapach={onCoinLapach}
         coinlapach={buble.coinlapach}
         restime={buble.restime}
@@ -499,7 +498,6 @@
         onHover={hover}
         onProj={proj}
         onUser={user}
-        onChat={noop}
         pid={buble.pid}
         coinlapach={buble.coinlapach}
         noofusersWaiting={buble.noofusersWaiting}
@@ -570,7 +568,6 @@
         projectId={buble.projectId}
         halukot={buble.halukot}
         hervach={buble.hervach}
-        siteShare={buble.siteShare}
         noofusers={buble.noofusers}
         noofusersOk={buble.noofusersOk}
         noofusersNo={buble.noofusersNo}
@@ -732,7 +729,6 @@
         {low}
         onHover={hover}
         onProj={proj}
-        onUser={user}
         onCoinLapach={onCoinLapach}
         onModal={noop}
         timegramaId={buble.timegramaId}

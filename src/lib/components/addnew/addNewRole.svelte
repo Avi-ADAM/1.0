@@ -115,7 +115,7 @@ skillslist = find_skill_id(selected);
    * @property {any} [skills2]
    * @property {boolean} [addR]
    * @property {( id: any, mid: any, skob: any ) => void} [onAddnewrole] - Callback for when a new role is added.
-   * @property {() => void} [onB] - Callback for the 'b' event (cencel).
+   * @property {(detail?: any) => void} [onB] - Callback for the 'b' event (cencel).
    */
 
   /** @type {Props} */

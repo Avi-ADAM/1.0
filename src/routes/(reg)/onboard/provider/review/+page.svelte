@@ -198,7 +198,7 @@
       // Invalidate SkillSelector's `_fresh` cache so the next mount re-fetches
       // and includes the skills we just created. Without this the manual
       // wizard's Skills step would show no chips for the new entries.
-      const curr = get(skil);
+      const curr = /** @type {any} */ (get(skil));
       if (Array.isArray(curr) && curr.length > 0 && curr[0]?._fresh) {
         delete curr[0]._fresh;
         skil.set(curr);

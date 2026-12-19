@@ -28,7 +28,7 @@
   let error: string | null = null;
   let period = 3600000; // 1 hour default
   let autoRefresh = true;
-  let refreshInterval: number;
+  let refreshInterval: ReturnType<typeof setInterval>;
   
   const periodOptions = [
     { label: '15 minutes', value: 900000 },

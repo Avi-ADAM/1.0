@@ -76,7 +76,7 @@ describe('claimGithubWork', () => {
     const s = strapi();
     const result = await claimGithubWork(input, ctx, s);
 
-    const create = s.execute.mock.calls.find((c) => c[0] === 'githubCreateClaimTimer')!;
+    const create: any[] = s.execute.mock.calls.find((c: any[]) => c[0] === 'githubCreateClaimTimer')!;
     expect(create[1]).toMatchObject({ missionId: '42', userId: '7', projectId: '3', rate: 100, totalHours: 5, saveLinks: url });
     expect(create[1].saveText).toBe('PR widget#21 — Add badge\nlate night');
     expect(create[1].timers.at(-1).stop).toBe('2026-09-10T12:00:00.000Z');

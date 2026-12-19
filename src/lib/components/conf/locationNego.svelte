@@ -7,7 +7,7 @@
 
   /**
    * @typedef {Object} LocationValue
-   * @property {string} [location_mode]
+   * @property {'online' | 'onsite' | 'hybrid' | 'unspecified'} location_mode
    * @property {boolean} [isOnline]
    * @property {number|null} [lat]
    * @property {number|null} [lng]
@@ -23,6 +23,7 @@
    * @property {LocationValue} [locationb] - negotiated (new) value, bindable
    */
 
+  /** @returns {LocationValue} */
   const emptyLocation = () => ({
     location_mode: 'unspecified',
     isOnline: false,

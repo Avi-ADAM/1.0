@@ -17,7 +17,7 @@ import { rtKey } from '$lib/realtime/scopes.js';
  * @param {typeof globalThis.fetch} fetch
  */
 async function readMission(mId, isSer, fetch) {
-  /** @type {StrapiResponse<{ openMission: StrapiEntity<any> }>} */
+  /** @type {import('$lib/types/strapiTypes').StrapiResponse<{ openMission: import('$lib/types/strapiTypes').StrapiEntity<any> }>} */
   const res = await sendToSer({ id: mId }, '51GetOpenMissionById', null, null, isSer, fetch);
   return res;
 }

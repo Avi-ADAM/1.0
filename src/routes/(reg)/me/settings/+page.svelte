@@ -293,7 +293,7 @@
                     aria-describedby={c && !c.ok ? `name-${sc}-err` : undefined}
                     class={field}
                   />
-                  {#if c && !c.ok}
+                  {#if c && 'reason' in c}
                     <p id="name-{sc}-err" class="text-xs mt-1 text-red-600" role="alert">
                       {$t(`pages.editBasic.nameScripts.${c.reason}`)}
                     </p>
