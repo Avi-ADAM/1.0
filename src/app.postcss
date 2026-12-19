@@ -1699,6 +1699,14 @@ html:lang(zh) body {
     'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
 }
 
+/* Hindi (hi): the same gap for Devanagari. Heebo first keeps digits and Latin
+   words in the site's font; the Devanagari faces are the ones Android, Windows
+   and Apple ship, then Noto from the font loader in app.html. */
+html:lang(hi) body {
+  font-family: 'Heebo', 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Devanagari Sangam MN',
+    'Mangal', sans-serif;
+}
+
 body::before {
   content: '';
   position: fixed;

@@ -32,7 +32,8 @@ const LANGUAGE_NAMES: Record<string, string> = {
   ar: 'Arabic',
   es: 'Spanish',
   fr: 'French',
-  zh: 'Simplified Chinese'
+  zh: 'Simplified Chinese',
+  hi: 'Hindi'
 };
 
 export function buildPrompt(q: ExternalQuery): string {

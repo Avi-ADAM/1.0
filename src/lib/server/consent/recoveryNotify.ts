@@ -49,6 +49,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     zh: {
       subject: '有人请您担任账户恢复守护人',
       body: (v) => `${v.name} 请您担任其 1lev1 账户的守护人之一。如果对方丢失了所有设备，系统会请您通过语音或当面确认新设备确实属于对方。\n只有在您同意后才会生效：${SITE}/me/settings/recovery`
+    },
+    hi: {
+      subject: 'आपसे खाता-पुनर्प्राप्ति संरक्षक बनने का अनुरोध किया गया है',
+      body: (v) => `${v.name} ने आपसे अपने 1lev1 खाते के संरक्षकों में से एक बनने का अनुरोध किया है। अगर उनके सभी डिवाइस कभी खो जाएँ, तो आपसे पुष्टि करने को कहा जाएगा — आवाज़ से या आमने-सामने — कि उनका नया डिवाइस सचमुच उन्हीं का है।\nयह आपकी सहमति के बाद ही मान्य होगा: ${SITE}/me/settings/recovery`
     }
   },
   guardianWithdrew: {
@@ -79,6 +83,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     zh: {
       subject: '一位守护人已退出您的账户',
       body: (v) => `${v.name} 不再担任您账户的守护人。请确认您仍有足够的守护人：${SITE}/me/settings/recovery`
+    },
+    hi: {
+      subject: 'एक संरक्षक ने आपके खाते से अपनी भूमिका छोड़ दी',
+      body: (v) => `${v.name} अब आपके खाते के संरक्षक नहीं हैं। जाँच लीजिए कि आपके पास अब भी पर्याप्त संरक्षक हैं: ${SITE}/me/settings/recovery`
     }
   },
   guardiansChanged: {
@@ -109,6 +117,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     zh: {
       subject: '您的账户签署了新的守护人名单',
       body: (v) => `您账户上的一台设备签署了新的恢复守护人名单，将于 ${v.when} 生效。\n如果这不是您本人操作，请在此之前撤销那台设备：${SITE}/me/devices`
+    },
+    hi: {
+      subject: 'आपके खाते के लिए संरक्षकों की नई सूची पर हस्ताक्षर हुए',
+      body: (v) => `आपके खाते के एक डिवाइस ने पुनर्प्राप्ति संरक्षकों की नई सूची पर हस्ताक्षर किए हैं। यह ${v.when} से लागू होगी।\nअगर यह आपने नहीं किया, तो उससे पहले उस डिवाइस को रद्द कीजिए: ${SITE}/me/devices`
     }
   },
   recoveryOpened: {
@@ -139,6 +151,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     zh: {
       subject: '您的账户已在一台新设备上开始恢复',
       body: (v) => `有人提出申请，要在一台新设备上恢复您的账户（指纹 ${v.fingerprint}）。\n如果是您本人，无需任何操作。如果不是，请在您仍持有的设备上打开此页面，并点击"这不是我"：${SITE}/me/settings/recovery\n守护人批准后，您有 24 小时可以提出异议。`
+    },
+    hi: {
+      subject: 'एक नए डिवाइस पर आपके खाते की पुनर्प्राप्ति शुरू हुई',
+      body: (v) => `किसी ने एक नए डिवाइस पर आपके खाते की पुनर्प्राप्ति का अनुरोध खोला है (फ़िंगरप्रिंट ${v.fingerprint})।\nअगर यह आप हैं, तो कुछ करने की ज़रूरत नहीं। अगर नहीं, तो जो डिवाइस अब भी आपके पास है उस पर यह पेज खोलिए और "यह मैं नहीं हूँ" दबाइए: ${SITE}/me/settings/recovery\nआपके संरक्षकों की स्वीकृति के बाद आपके पास आपत्ति करने के लिए 24 घंटे हैं।`
     }
   },
   recoveryCompleted: {
@@ -169,13 +185,17 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     zh: {
       subject: '您的账户恢复了一台新设备',
       body: (v) => `经守护人批准，一台新设备（指纹 ${v.fingerprint}）已注册到您的账户，旧设备均已停用。\n如果这不是您本人操作，请立即联系您的守护人。`
+    },
+    hi: {
+      subject: 'आपके खाते पर एक नया डिवाइस पुनर्प्राप्त किया गया',
+      body: (v) => `आपके संरक्षकों की स्वीकृति से एक नया डिवाइस (फ़िंगरप्रिंट ${v.fingerprint}) आपके खाते पर पंजीकृत किया गया। आपके पुराने डिवाइस हटा दिए गए।\nअगर यह आपने नहीं किया, तो तुरंत अपने संरक्षकों से संपर्क कीजिए।`
     }
   }
 };
 
 type Vars = { when?: string; fingerprint?: string; name?: string };
 
-const LOCALE: Record<Lang, string> = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN' };
+const LOCALE: Record<Lang, string> = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', hi: 'hi-IN' };
 
 export async function notifyRecovery(
   userId: string,

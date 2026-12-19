@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CJK_FONT_NAME, loadCjkGlyphs, wantsCjk } from './cjkFonts.js';
+import { CJK_FONT_NAME, DEVANAGARI_FONT_NAME, loadCjkGlyphs, loadDevanagariGlyphs, wantsCjk, wantsDevanagari } from './cjkFonts.js';
 
 const css = (url: string) =>
   `@font-face { font-family: 'Noto Sans SC'; src: url(${url}) format('truetype'); }`;
@@ -68,5 +68,19 @@ describe('loadCjkGlyphs', () => {
     const { impl, calls } = fakeGoogle();
     expect(await loadCjkGlyphs('  \n', impl)).toEqual([]);
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe('Devanagari', () => {
+  it('answers satori\'s devanagari runs only', () => {
+    expect(wantsDevanagari('devanagari')).toBe(true);
+    for (const code of ['zh-CN', 'he-IL', 'en', 'unknown']) expect(wantsDevanagari(code)).toBe(false);
+  });
+
+  it('fetches Noto Sans Devanagari under its own name, apart from the Han memo', async () => {
+    const { impl, calls } = fakeGoogle();
+    const fonts = await loadDevanagariGlyphs('रिक्मा', impl);
+    expect(fonts.map((f) => f.name)).toEqual([DEVANAGARI_FONT_NAME, DEVANAGARI_FONT_NAME]);
+    expect(calls[0]).toContain(encodeURIComponent('Noto Sans Devanagari'));
   });
 });

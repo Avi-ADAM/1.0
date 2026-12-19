@@ -80,7 +80,8 @@ const LANG_NAMES: Record<Lang, string> = {
   ru: 'Russian (русский)',
   es: 'Spanish (español)',
   fr: 'French (français)',
-  zh: 'Simplified Chinese (简体中文)'
+  zh: 'Simplified Chinese (简体中文)',
+  hi: 'Hindi (हिन्दी)'
 };
 
 /**

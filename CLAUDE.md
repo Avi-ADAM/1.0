@@ -122,7 +122,7 @@ query ids ("QIDS") live in `src/routes/api/send/qids.js`.
 ## i18n — `$t()` + JSON namespaces
 
 All UI text lives in `src/lib/translations/<locale>/<namespace>.json` (he, en,
-ar, ru, es, fr, zh) and is read with `$t('namespace.key')`. A `{ he: …, en: … }` object
+ar, ru, es, fr, zh, hi) and is read with `$t('namespace.key')`. A `{ he: …, en: … }` object
 inside a component is a regression — the only correct multi-locale objects are
 the ones indexed by the *recipient's* language (server notification payloads,
 action configs, `src/lib/components/mail/*`), which `$t()` cannot express.
@@ -177,7 +177,7 @@ routes listed there.
 
 **Direction is not text.** The text goes through `$t()`; the layout direction
 comes from `<html dir>` alone, set by the server from the locale (`dirOf` in
-`src/lib/translations/dir.js`) — `he`/`ar` RTL, `en`/`es`/`fr`/`ru`/`zh` LTR. So a
+`src/lib/translations/dir.js`) — `he`/`ar` RTL, `en`/`es`/`fr`/`ru`/`zh`/`hi` LTR. So a
 component never writes `dir="rtl"`, and styles only in logical terms:
 `ms-/me-/ps-/pe-`, `start-/end-`, `text-start/end`, `rounded-s/e`,
 `margin-inline-start`, `inset-inline-end`, `text-align: start`. A forward arrow
@@ -271,11 +271,11 @@ says which.
 
 A rikma (Hebrew `רקמה`: biological tissue, and also embroidery/weave) is the
 consensual partnership the whole platform is built around. It has exactly **one**
-name in user-facing text, in all seven locales — the transliteration:
+name in user-facing text, in all eight locales — the transliteration:
 
-| he | en | es | fr | ar | ru | zh |
-|---|---|---|---|---|---|---|
-| `רקמה` / `רקמות` | `rikma` / `rikmas` | `rikma` / `rikmas` | `rikma` / `rikmas` | `ريكما` / `ريكمات` | `рикма` / `рикмы` | `里克玛` |
+| he | en | es | fr | ar | ru | zh | hi |
+|---|---|---|---|---|---|---|---|
+| `רקמה` / `רקמות` | `rikma` / `rikmas` | `rikma` / `rikmas` | `rikma` / `rikmas` | `ريكما` / `ريكمات` | `рикма` / `рикмы` | `里克玛` | `रिक्मा` / `रिक्माएँ` |
 
 - **Hebrew spelling is `רקמה`, never `ריקמה`.** Per the Academy, an *i* vowel before
   a letter with shva nach takes no yud (the `שִׂמְחָה` pattern). The yud spelling was
@@ -286,16 +286,17 @@ name in user-facing text, in all seven locales — the transliteration:
   (never `el rikma`; in French `la rikma`, `une rikma`), `الريكما … تفعل`, `рикма` declines as a feminine 1st-declension
   noun (`рикмы / рикме / рикму / рикмой`, pl. `рикмы / рикм / рикмам / рикмами`).
   Chinese marks neither gender nor number: `里克玛` is singular and plural alike
-  (`这个里克玛`, `三个里克玛`, `所有里克玛`).
+  (`这个里克玛`, `三个里克玛`, `所有里克玛`). Hindi `रिक्मा` is feminine (`नई रिक्मा`,
+  `रिक्मा की घड़ी`, `रिक्मा बनती है`), plural `रिक्माएँ`, oblique plural `रिक्माओं`.
 - **These are retired — never reintroduce any of them:** `FreeMate`/`FreeMates`
   (it named *people*, and read as a plural for a singular group), `weave`,
   `tissue`, `tejido`, `tissu`, `tissage`, `نسيج`, `شبكة`, `نسائج`, `ткань`, `плетение`, `переплетение`,
-  and as the group's name in `zh`, `组织` / `编织` (`组织` stays fine where it means
+  as the group's name in `zh`, `组织` / `编织`, and in `hi`, `ऊतक`, `बुनाई`, `कढ़ाई`, `जाल` (`组织` stays fine where it means
   *organisation*, `组织 / 公司`).
 - **The native tissue-word survives only as an explanatory gloss** where the text
   actually explains the metaphor — `en` "inspired by living tissue", `fr`
   « inspirée du tissu vivant d’un corps », `es` "el tejido vivo de un cuerpo", `ar` `نسيج الخلايا في جسم حيّ` / `ريكما (نسيج)`,
-  `ru` «тканью клеток», `zh` `灵感来自活体中有生命的组织` — plus genuine other senses (`شبكة أمان` safety net,
+  `ru` «тканью клеток», `zh` `灵感来自活体中有生命的组织`, `hi` `जीवित शरीर के ऊतक से प्रेरित` — plus genuine other senses (`شبكة أمان` safety net,
   `Ошибка сети` network error, `شبكة من الريكمات` / `сеть рикм` a *network of*
   rikmas). Don't "fix" those into `rikma`.
 - **`project` is the DB entity, not the UI word.** Strapi calls the group

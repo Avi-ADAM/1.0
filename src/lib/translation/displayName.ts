@@ -28,8 +28,9 @@ export type WrittenScript = Exclude<Script, 'unknown'>;
  * the 1.0b user schema has these four fields only. A Chinese reader sees a
  * `username` already in Han as typed, else the engine's transliteration, else
  * `username` — the same path as a member who wrote no own spelling.
+ * Devanagari (hi) takes the same path, for the same reason.
  */
-export type NameScript = Exclude<WrittenScript, 'han'>;
+export type NameScript = Exclude<WrittenScript, 'han' | 'devanagari'>;
 
 /** Profile field per script. Mirrors the 1.0b user schema. */
 export const NAME_FIELD: Record<NameScript, 'nameLatin' | 'nameArabic' | 'nameCyrillic' | 'nameHebrew'> = {

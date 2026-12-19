@@ -73,6 +73,8 @@ Never invent contact details. If the user hasn't given a name or any way to reac
               ? 'Je n’ai pas pu envoyer la demande de démo. On réessaie dans un instant ?'
               : lang === 'zh'
               ? '演示申请没能发送出去。稍后再试一次好吗？'
+              : lang === 'hi'
+              ? 'डेमो का अनुरोध भेजा नहीं जा सका। क्या थोड़ी देर में फिर से कोशिश करें?'
               : "I couldn't send the demo request. Shall we try again in a moment?";
 
     try {
@@ -111,6 +113,8 @@ Never invent contact details. If the user hasn't given a name or any way to reac
                 ? 'Nous avons bien reçu vos coordonnées, merci. Nous reviendrons vers vous pour organiser une démo personnelle d’environ 20 minutes.'
                 : lang === 'zh'
                 ? '已收到您的信息，谢谢。我们会联系您，安排一次约 20 分钟的个人演示。'
+                : lang === 'hi'
+                ? 'आपका विवरण मिल गया, धन्यवाद। लगभग 20 मिनट का निजी डेमो तय करने के लिए हम आपसे संपर्क करेंगे।'
                 : "Got your details, thank you. We'll get back to you to arrange a personal demo of about 20 minutes.";
 
       const linkLine = link
@@ -124,6 +128,8 @@ Never invent contact details. If the user hasn't given a name or any way to reac
                 ? ` Votre salle de réunion est déjà ouverte - entrez quand cela vous convient, sans inscription : ${link}`
                 : lang === 'zh'
                 ? ` 您的会议室已经开好 - 随时方便都可以进入，无需注册：${link}`
+                : lang === 'hi'
+                ? ` आपका मीटिंग रूम पहले से खुला है - जब भी सुविधा हो, बिना साइन-अप के आ जाइए: ${link}`
                 : ` Your meeting room is already open - walk in whenever it suits you, no sign-up: ${link}`
         : '';
 

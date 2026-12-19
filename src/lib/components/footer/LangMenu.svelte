@@ -4,7 +4,7 @@
 
   /**
    * The footer's own language handle: the platform's old translate icon, which
-   * opens the five-language picker. It sits next to the appearance menu (which
+   * opens the language picker. It sits next to the appearance menu (which
    * also carries a language row) so a reader who does not know that menu, or
    * cannot read the current language, still finds the way out in one tap.
    * Pages no longer float a switcher of their own over the top of the screen,
@@ -126,7 +126,7 @@
       aria-label={$t('ui.appearance.language')}
       dir="ltr"
     >
-      <LangSwitch />
+      <LangSwitch inline />
     </div>
   {/if}
 </div>

@@ -64,6 +64,13 @@
       locale.set('zh');
       document.cookie =
         `lang=${$lang}; expires=` + new Date(2027, 0, 1).toUTCString();
+    } else if (lan == 'hi') {
+      doesLang.set(true);
+      langUs.set('hi');
+      lang.set('hi');
+      locale.set('hi');
+      document.cookie =
+        `lang=${$lang}; expires=` + new Date(2027, 0, 1).toUTCString();
     }
     trans = false;
   }
@@ -257,6 +264,14 @@
               title="Chinese"
               class="text-barbi border border-lturk hover:text-gold bg-white text-center hover:bg-gray-50 px-2 py-0.5 rounded text-sm"
               >{$t('home.languages.zh')}</button
+            >
+          {/if}
+          {#if $lang != 'hi'}
+            <button
+              onclick={() => change('hi')}
+              title="Hindi"
+              class="text-barbi border border-lturk hover:text-gold bg-white text-center hover:bg-gray-50 px-2 py-0.5 rounded text-sm"
+              >{$t('home.languages.hi')}</button
             >
           {/if}
         </div>

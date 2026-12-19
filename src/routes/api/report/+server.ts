@@ -42,6 +42,7 @@ const CONFIRM_SUBJECT: Record<string, string> = {
   es: 'Hemos recibido tu reporte — 1💗1',
   fr: 'Nous avons reçu votre signalement — 1💗1',
   zh: '我们已收到您的反馈 — 1💗1',
+  hi: 'हमें आपकी रिपोर्ट मिल गई — 1💗1',
 };
 
 /**

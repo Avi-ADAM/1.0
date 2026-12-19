@@ -12,14 +12,16 @@
  * gets stored as `srcLang` and what the "תורגם מעברית" line is built from.
  * Nothing here is ever written to the cache as fact.
  *
- * Four scripts are decisive on this site — Hebrew, Arabic, Cyrillic and Han
- * map to `he`, `ar`, `ru`, `zh`. Latin is not: `en` and `es` share it, so Latin text is
+ * Five scripts are decisive on this site — Hebrew, Arabic, Cyrillic, Han and
+ * Devanagari map to `he`, `ar`, `ru`, `zh`, `hi`. (Marathi and Nepali share
+ * Devanagari, as Japanese shares Han; neither is a site locale, so the engine's
+ * own `detected` field is what settles such text.) Latin is not: `en` and `es` share it, so Latin text is
  * separated by a small stop-word vote and falls back to `unknown`.
  */
 
 import type { DetectedLang, Locale } from './types.js';
 
-export type Script = 'hebrew' | 'arabic' | 'cyrillic' | 'han' | 'latin' | 'unknown';
+export type Script = 'hebrew' | 'arabic' | 'cyrillic' | 'han' | 'devanagari' | 'latin' | 'unknown';
 
 export interface Detection {
     lang: DetectedLang;
@@ -33,6 +35,7 @@ const RANGES: Array<[Script, RegExp]> = [
     ['arabic', /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u],
     ['cyrillic', /[\u0400-\u052f\u2de0-\u2dff\ua640-\ua69f]/u],
     ['han', /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u],
+    ['devanagari', /[\u0900-\u097f\ua8e0-\ua8ff]/u],
     ['latin', /[A-Za-z\u00c0-\u024f]/u]
 ];
 
@@ -44,7 +47,8 @@ export const SCRIPT_OF: Record<Locale, Script> = {
     fr: 'latin',
     zh: 'han',
     en: 'latin',
-    es: 'latin'
+    es: 'latin',
+    hi: 'devanagari'
 };
 
 /**
@@ -74,7 +78,7 @@ const DISTINCT: Record<LatinLocale, string[]> = Object.fromEntries(
 /** Per-script letter counts. Everything that is not a letter is ignored. */
 function countByScript(s: string): Record<Script, number> {
     const counts: Record<Script, number> = {
-        hebrew: 0, arabic: 0, cyrillic: 0, han: 0, latin: 0, unknown: 0
+        hebrew: 0, arabic: 0, cyrillic: 0, han: 0, devanagari: 0, latin: 0, unknown: 0
     };
     for (const ch of s) {
         if (!/\p{L}/u.test(ch)) continue;
@@ -142,6 +146,7 @@ export function detectLang(s: string): Detection {
     if (script === 'arabic') return { lang: 'ar', script, confidence: share };
     if (script === 'cyrillic') return { lang: 'ru', script, confidence: share };
     if (script === 'han') return { lang: 'zh', script, confidence: share };
+    if (script === 'devanagari') return { lang: 'hi', script, confidence: share };
 
     if (script === 'latin') {
         const vote = voteLatin(s);

@@ -13,20 +13,32 @@
  * OTF and WOFF but not WOFF2. A failed or slow fetch answers `[]`: the card
  * still renders, as it did before, with the Chinese run missing rather than
  * the whole card failing.
+ *
+ * Devanagari (the `hi` labels, or a member's Hindi title) takes the same path
+ * with Noto Sans Devanagari: satori names such a run `devanagari`.
  */
 import type { OgFont } from './fonts.js';
 
 /** The family name the fetched subsets register under; listed in `OG_FONT_FAMILY`. */
 export const CJK_FONT_NAME = 'NotoSansSC';
 
+/** The family name Devanagari subsets register under; listed in `OG_FONT_FAMILY`. */
+export const DEVANAGARI_FONT_NAME = 'NotoSansDeva';
+
 const CSS_API = 'https://fonts.googleapis.com/css2';
 const FAMILY = 'Noto Sans SC';
+const DEVANAGARI_FAMILY = 'Noto Sans Devanagari';
 const TIMEOUT_MS = 3000;
 const MAX_MEMO = 500;
 
 /** satori's language codes for a Han run: `zh-CN`, `zh-TW`, `zh-HK`, `ja-JP`, `ko-KR`. */
 export function wantsCjk(languageCode: string): boolean {
   return /^(zh|ja|ko)\b/i.test(languageCode);
+}
+
+/** satori's language code for a Devanagari run. */
+export function wantsDevanagari(languageCode: string): boolean {
+  return /^(devanagari|hi|mr|ne)\b/i.test(languageCode);
 }
 
 const memo = new Map<string, Promise<OgFont[]>>();
@@ -47,16 +59,21 @@ function withTimeout<T>(p: Promise<T>): Promise<T> {
   });
 }
 
-async function fetchSubset(text: string, fetchImpl: typeof fetch): Promise<OgFont[]> {
+async function fetchSubset(
+  text: string,
+  fetchImpl: typeof fetch,
+  family = FAMILY,
+  name = CJK_FONT_NAME
+): Promise<OgFont[]> {
   const fonts: OgFont[] = [];
   for (const weight of [400, 700] as const) {
-    const url = `${CSS_API}?family=${encodeURIComponent(FAMILY)}:wght@${weight}&text=${encodeURIComponent(text)}`;
+    const url = `${CSS_API}?family=${encodeURIComponent(family)}:wght@${weight}&text=${encodeURIComponent(text)}`;
     const css = await withTimeout(fetchImpl(url).then((r) => (r.ok ? r.text() : '')));
     const src = /src:\s*url\(([^)]+)\)\s*format\('(?:opentype|truetype)'\)/.exec(css)?.[1];
     if (!src) continue;
     const res = await withTimeout(fetchImpl(src));
     if (!res.ok) continue;
-    fonts.push({ name: CJK_FONT_NAME, data: await res.arrayBuffer(), weight, style: 'normal' });
+    fonts.push({ name, data: await res.arrayBuffer(), weight, style: 'normal' });
   }
   if (!fonts.length) throw new Error('no cjk font in the answer');
   return fonts;
@@ -67,15 +84,25 @@ async function fetchSubset(text: string, fetchImpl: typeof fetch): Promise<OgFon
  * Memoised per character set; a failure is forgotten so the next card retries.
  */
 export function loadCjkGlyphs(text: string, fetchImpl: typeof fetch = fetch): Promise<OgFont[]> {
+  return loadGlyphs(text, fetchImpl, FAMILY, CJK_FONT_NAME);
+}
+
+/** Noto Sans Devanagari (regular and bold) holding the characters of `text`. */
+export function loadDevanagariGlyphs(text: string, fetchImpl: typeof fetch = fetch): Promise<OgFont[]> {
+  return loadGlyphs(text, fetchImpl, DEVANAGARI_FAMILY, DEVANAGARI_FONT_NAME);
+}
+
+function loadGlyphs(text: string, fetchImpl: typeof fetch, family: string, name: string): Promise<OgFont[]> {
   const chars = [...new Set(text.replace(/\s+/g, ''))].sort().join('');
   if (!chars) return Promise.resolve([]);
-  const hit = memo.get(chars);
+  const key = `${name}:${chars}`;
+  const hit = memo.get(key);
   if (hit) return hit;
   if (memo.size >= MAX_MEMO) memo.clear();
-  const p = fetchSubset(chars, fetchImpl).catch(() => {
-    memo.delete(chars);
+  const p = fetchSubset(chars, fetchImpl, family, name).catch(() => {
+    memo.delete(key);
     return [] as OgFont[];
   });
-  memo.set(chars, p);
+  memo.set(key, p);
   return p;
 }

@@ -377,11 +377,12 @@ export interface LanguageStrings {
   he: string;
   en: string;
   ar?: string;
-  /** Filled where the words come from the notices' JSON (`subject`), which speaks all seven. */
+  /** Filled where the words come from the notices' JSON (`subject`), which speaks every site language. */
   ru?: string;
   es?: string;
   fr?: string;
   zh?: string;
+  hi?: string;
 }
 
 /**

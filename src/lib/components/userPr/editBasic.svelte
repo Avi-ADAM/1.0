@@ -5,6 +5,7 @@
    * currency, GitHub link) come in as snippets so their logic stays there.
    */
   import { t } from '$lib/translations';
+  import { CODES, LOCALE_INFO } from '$lib/i18n/locales.js';
   import { clearReadCache } from '$lib/offline/readCache';
   import { clearSwReadCache } from '$lib/offline/swBridge';
   import { clearBundles } from '$lib/offline/bundle/bundleStore';
@@ -473,13 +474,9 @@
     <SettingsRow title={$t('pages.editBasic.preferredLang')}>
       {#snippet action()}
         <select id="language" bind:value={lango} aria-label={$t('pages.editBasic.preferredLang')} class="{field} w-auto">
-          <option value="he">עברית</option>
-          <option value="en">English</option>
-          <option value="ar">العربية</option>
-          <option value="es">Español</option>
-          <option value="ru">Русский</option>
-          <option value="fr">Français</option>
-          <option value="zh">中文</option>
+          {#each CODES as code (code)}
+            <option value={code}>{LOCALE_INFO[code].native}</option>
+          {/each}
         </select>
       {/snippet}
     </SettingsRow>

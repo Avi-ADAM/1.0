@@ -1,0 +1,74 @@
+{
+  "error": {
+    "priceRequired": "कीमत शून्य से अधिक होनी चाहिए",
+    "nameRejected": "नाम सामग्री जाँच में पास नहीं हुआ ({{reasons}})",
+    "rikmaMembersOnly": "केवल रिक्मा का सदस्य ही उसमें उत्पाद बना सकता है",
+    "rikmaNameRequired": "रिक्मा का नाम होना ज़रूरी है",
+    "rikmaCreateFailed": "रिक्मा नहीं बनाई जा सकी",
+    "homeRikmaCreateFailed": "होम रिक्मा नहीं बनाई जा सकी",
+    "productCreateFailed": "उत्पाद नहीं बनाया जा सका",
+    "offerCreateFailed": "मिशन का प्रस्ताव नहीं बनाया जा सका",
+    "offerUpdateFailed": "मिशन का प्रस्ताव अपडेट नहीं किया जा सका",
+    "resourcePriceRequired": "किसी संसाधन को उत्पाद के रूप में प्रकाशित करने के लिए कीमत ज़रूरी है",
+    "resourceProductCreateFailed": "संसाधन से उत्पाद नहीं बनाया जा सका",
+    "wishConsentClosed": "यह सहमति पहले ही बंद हो चुकी है - रिक्मा और सौदा बन चुके हैं। आप उन्हें सौदे में पा सकते हैं।",
+    "wishNoProduct": "अभी कोई तैयार उत्पाद नहीं है - पहले प्रदाताओं को आमंत्रित करें और योजना बनाएँ",
+    "wishNoParts": "योजना में बनाने के लिए कोई हिस्सा नहीं है - पहले मिशन या संसाधन जोड़ें",
+    "wishUnassignedParts": "{{count; 1:{{count}} हिस्से का अभी तक; default:{{count}} हिस्सों का अभी तक;}} कोई स्वीकृत प्रदाता नहीं है - सहमति अभी बंद नहीं की जा सकती",
+    "wishNoProviders": "योजना के लिए कोई स्वीकृत प्रदाता नहीं मिला",
+    "wishWeaveCreateFailed": "साझेदारों की रिक्मा नहीं बनाई जा सकी",
+    "wishProductLinkFailed": "उत्पाद को रिक्मा से जोड़ा नहीं जा सका",
+    "wishSheirutpendCreateFailed": "सहमति (Sheirutpend) खोली नहीं जा सकी",
+    "wishDealCreateFailed": "रिक्मा बन गई, लेकिन सौदा नहीं खोला जा सका - आप सौदे से फिर से कोशिश कर सकते हैं",
+    "nameRequired": "नाम ज़रूरी है"
+  },
+  "moderation": {
+    "empty": "खाली",
+    "too_long": "बहुत लंबा",
+    "link": "लिंक",
+    "contact": "संपर्क विवरण",
+    "spam": "दोहराए गए अक्षर",
+    "blocked_word": "प्रतिबंधित शब्द",
+    "other": "अन्य"
+  },
+  "wish": {
+    "untitled": "इच्छा",
+    "partnersRikma": "{{name}} - साझेदारों की रिक्मा",
+    "rikmaDescription": "इच्छा “{{name}}” से बनी साझेदारों की रिक्मा।",
+    "chatSeed": "चक्र पूरा हुआ — साझेदारों की रिक्मा बन गई है और सौदा रास्ते में है। 💗"
+  },
+  "meeting": {
+    "alreadyLiveTitle": "मीटिंग लाइव है",
+    "alreadyLiveMessage": "मीटिंग पहले से लाइव है - अभी जुड़ें!",
+    "startedTitle": "मीटिंग शुरू हो गई!",
+    "startedMessage": "सभी प्रतिभागी तैयार हैं - मीटिंग लाइव है!",
+    "readyTitle": "तैयार!",
+    "waitingFor": "{{count}} और प्रतिभागी(यों) की प्रतीक्षा...",
+    "waitingTitle": "प्रतिभागियों की प्रतीक्षा...",
+    "waitingApproval": "{{count}} प्रतिभागी(यों) की स्वीकृति की प्रतीक्षा",
+    "meetingReadyTitle": "मीटिंग तैयार है!",
+    "allOnline": "मीटिंग के लिए सभी ऑनलाइन हैं: {{name}}",
+    "notParticipant": "आप इस मीटिंग के प्रतिभागी नहीं हैं",
+    "endBeforeLeaving": "यह मीटिंग लाइव है। इसे अपनी सूची से हटाने से पहले समाप्त करें"
+  },
+  "donation": {
+    "supporter": "एक समर्थक",
+    "forMission": "मिशन के लिए: {{name}}",
+    "stipend": "इसके निर्वाह भत्ते के लिए ({{rate}}/घंटा)",
+    "stipendWithBudget": "इसके निर्वाह भत्ते के लिए ({{rate}}/घंटा, अधिकतम {{budget}})",
+    "contact": "संपर्क: {{contact}}"
+  },
+  "assistant": {
+    "leftoverTitle": "आयात से और"
+  },
+  "cv": {
+    "badRequest": "अमान्य अनुरोध",
+    "minChars": "कृपया अपने बारे में कम से कम {{count; 1:{{count}} अक्षर; default:{{count}} अक्षर;}} लिखें",
+    "noFile": "कोई फ़ाइल प्राप्त नहीं हुई",
+    "tooLarge": "फ़ाइल बहुत बड़ी है - अधिकतम 5MB",
+    "badFormat": "असमर्थित फ़ॉर्मेट। कृपया PDF, Word (.docx) या टेक्स्ट फ़ाइल अपलोड करें",
+    "overloaded": "AI सेवाएँ अभी व्यस्त हैं। कृपया लगभग आधे मिनट में फिर से कोशिश करें।",
+    "failed": "फ़ाइल का विश्लेषण करने में त्रुटि",
+    "unexpected": "अप्रत्याशित त्रुटि, कृपया फिर से कोशिश करें"
+  }
+}

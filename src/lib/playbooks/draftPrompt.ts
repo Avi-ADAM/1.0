@@ -26,7 +26,8 @@ const LANG_NAMES: Record<string, string> = {
   ru: 'Russian',
   es: 'Spanish',
   fr: 'French',
-  zh: 'Chinese'
+  zh: 'Chinese',
+  hi: 'Hindi'
 };
 
 export const langName = (lang: string) => LANG_NAMES[lang] ?? 'Hebrew';

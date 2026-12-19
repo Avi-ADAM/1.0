@@ -1,6 +1,6 @@
 # איך מוסיפים שפה לאתר — מדריך לסשן
 
-> מדריך קבוע. נבנה מהמסלול של `zh` (2026-12-07) ו־`fr` (2026-12-09) —
+> מדריך קבוע. נבנה מהמסלול של `zh` (2026-12-07), `fr` (2026-12-09) ו־`hi` (2026-12-18) —
 > [PLAN_ZH_LOCALE](./inprogress/PLAN_ZH_LOCALE.md) הוא המפה המלאה, [PLAN_FR_LOCALE](./inprogress/PLAN_FR_LOCALE.md)
 > הוא הגרסה הקצרה. **למה ובאיזה סדר** — [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md).
 >
@@ -48,7 +48,7 @@ namespace לכל קוד, ו־`hooks.server.js` קורא `xx/home.json` בעלי�
 
 מזה נגזרים אוטומטית: טבלת ה־loader, `<html lang/dir>`, `content-language`, `og:locale`,
 כותרת דף הבית, hreflang ו־sitemap, `?lang=`/עוגייה/`Accept-Language`, הכפתור
-ב־`LangSwitch`, פורמט כסף, הטיפוס `Locale`, `inLanguage`, ורשימות הנמען המרכזיות
+ב־`LangSwitch` (מעל שלוש שפות הוא תפריט נפתח, בפאנלים `inline`), פורמט כסף, הטיפוס `Locale`, `inLanguage`, ורשימות הנמען המרכזיות
 (`MCP_LANGS`, `AGENT_LANGS`, `NOTICE_LOCALES`, `MAIL_LOCALES`, `BOT_LANGS`, `OG_LANGS`,
 `z.enum` בכלים).
 
@@ -58,7 +58,7 @@ namespace לכל קוד, ו־`hooks.server.js` קורא `xx/home.json` בעלי�
 | --- | --- |
 | טיימרים/תאריכים | `MonthlyHours`, `TimerSessions`, `TimersPanel`, `fini`, `fiappru`, `mission.svelte`, `taskModal` — מפת locale ל־`Intl.DateTimeFormat` (עדיף: להחליף ב־`LOCALE_INFO[l].intl`). |
 | בוחרי שפה עם עיצוב משלהם | `userPr/editBasic.svelte`, `main/growpage.svelte`, `main/newfront.svelte`, `main/beinang.svelte`, `hub/HubHeader.svelte`, `concierge/WishForm.svelte`. |
-| `src/app.postcss` | רק לכתב שהגופן הלטיני לא מכסה: `html:lang(xx) body { font-family: … }` (ראה `lang(zh)`). |
+| `src/app.postcss` | רק לכתב שהגופן הלטיני לא מכסה: `html:lang(xx) body { font-family: … }` (ראה `lang(zh)`, `lang(hi)`), ואם צריך גם משפחה ב־Google Fonts ב־`app.html`. |
 
 אחרי השורה ברישום, `npm run check` מצביע על כל מפה מוקלדת `Record<Locale, …>`
 שחסר בה `xx` — זו רשימת העבודה של סעיף 2.
@@ -111,7 +111,7 @@ namespace לכל קוד, ו־`hooks.server.js` קורא `xx/home.json` בעלי�
 | `src/lib/translation/displayName.ts` | רק לכתב לא לטיני — איך מוצג שם משתמש. |
 | `src/lib/translation/vocab.svelte.ts` | הקטלוג המשותף (כישורים/תפקידים) — `xx` הולך דרך המטמון כמו `ar/ru/es/fr/zh`. |
 | `src/lib/server/translation/{fill,gemini,validate}.ts`, `routes/api/translate/warm` | רשימות שפה ושם השפה ל־prompt. |
-| `src/lib/server/og/cjkFonts.ts` | רק לכתב שהגופן של הכרטיס לא מכסה (CJK, תאית, געז, דוונאגרי). |
+| `src/lib/server/og/cjkFonts.ts` | רק לכתב שהגופן של הכרטיס לא מכסה (CJK, תאית, געז). דוונאגרי כבר שם (`loadDevanagariGlyphs`) — כתב חדש הולך באותה תבנית. |
 
 ### `storable.ts` — מה ש־Strapi יכול לשמור (סדר הפריסה!)
 

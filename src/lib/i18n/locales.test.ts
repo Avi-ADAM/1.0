@@ -18,6 +18,7 @@ describe('the locale registry', () => {
   it('derives direction, og:locale and membership', () => {
     expect([...RTL_CODES].sort()).toEqual(['ar', 'he']);
     expect(ogLocaleOf('fr')).toBe('fr_FR');
+    expect(ogLocaleOf('hi')).toBe('hi_IN');
     expect(isLocale('zh')).toBe(true);
     expect(isLocale('de')).toBe(false);
   });

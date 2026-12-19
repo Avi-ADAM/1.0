@@ -35,11 +35,17 @@ describe('detectScript', () => {
 });
 
 describe('detectLang', () => {
-    it('maps the four decisive scripts to their locale', () => {
+    it('maps the five decisive scripts to their locale', () => {
         expect(detectLang('פיתוח אתר הזמנות למרפאה').lang).toBe('he');
         expect(detectLang('تطوير موقع حجز لعيادة').lang).toBe('ar');
         expect(detectLang('Разработка сайта бронирования').lang).toBe('ru');
         expect(detectLang('为社区诊所开发预约网站').lang).toBe('zh');
+        expect(detectLang('सामुदायिक क्लिनिक के लिए बुकिंग साइट बनाना').lang).toBe('hi');
+    });
+
+    it('keeps Hindi with a Latin brand in it on the Hindi side', () => {
+        expect(detectLang('Acme के लिए एक ऑनलाइन बुकिंग वेबसाइट बनाना').lang).toBe('hi');
+        expect(isAlreadyIn('सामुदायिक क्लिनिक के लिए बुकिंग साइट', 'hi')).toBe(true);
     });
 
     it('keeps Chinese with a Latin brand in it on the Chinese side', () => {
@@ -104,7 +110,7 @@ describe('isAlreadyIn — the identity-row test', () => {
 });
 
 describe('SCRIPT_OF', () => {
-    it('covers all seven locales', () => {
-        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'fr', 'he', 'ru', 'zh']);
+    it('covers all eight locales', () => {
+        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'fr', 'he', 'hi', 'ru', 'zh']);
     });
 });

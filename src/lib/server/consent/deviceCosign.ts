@@ -30,7 +30,8 @@ const TITLE: Record<'start' | 'stop', Record<string, string>> = {
     ru: 'Таймер запущен',
     es: 'Tu temporizador empezó',
     fr: 'Votre minuteur a démarré',
-    zh: '您的计时器已启动'
+    zh: '您的计时器已启动',
+    hi: 'आपका टाइमर शुरू हो गया'
   },
   stop: {
     he: 'הטיימר נעצר',
@@ -39,7 +40,8 @@ const TITLE: Record<'start' | 'stop', Record<string, string>> = {
     ru: 'Таймер остановлен',
     es: 'Tu temporizador se detuvo',
     fr: 'Votre minuteur s’est arrêté',
-    zh: '您的计时器已停止'
+    zh: '您的计时器已停止',
+    hi: 'आपका टाइमर रुक गया'
   }
 };
 
@@ -51,7 +53,8 @@ const CHANNEL: Record<CosignVia, Record<string, string>> = {
     ru: 'Через Telegram.',
     es: 'Desde Telegram.',
     fr: 'Depuis Telegram.',
-    zh: '来自 Telegram。'
+    zh: '来自 Telegram。',
+    hi: 'Telegram से।'
   },
   mcp: {
     he: 'דרך מפתח MCP.',
@@ -60,7 +63,8 @@ const CHANNEL: Record<CosignVia, Record<string, string>> = {
     ru: 'Через ключ MCP.',
     es: 'Con una clave MCP.',
     fr: 'Via une clé MCP.',
-    zh: '通过 MCP 密钥。'
+    zh: '通过 MCP 密钥。',
+    hi: 'एक MCP कुंजी के ज़रिए।'
   },
   assistant: {
     he: 'דרך העוזר באתר.',
@@ -69,7 +73,8 @@ const CHANNEL: Record<CosignVia, Record<string, string>> = {
     ru: 'Через ассистента.',
     es: 'Con el asistente.',
     fr: 'Via l’assistant.',
-    zh: '通过网站助手。'
+    zh: '通过网站助手。',
+    hi: 'असिस्टेंट के ज़रिए।'
   }
 };
 
@@ -81,7 +86,8 @@ const SIGNED: Record<string, string> = {
   ru: 'Это устройство подписало его за вас.',
   es: 'Este dispositivo lo firmó por ti.',
   fr: 'Cet appareil a signé pour vous.',
-  zh: '这台设备已代您签署。'
+  zh: '这台设备已代您签署。',
+  hi: 'इस डिवाइस ने आपकी ओर से हस्ताक्षर किए।'
 };
 
 const NOT_ME: Record<string, string> = {
@@ -91,7 +97,8 @@ const NOT_ME: Record<string, string> = {
   ru: 'Это не я',
   es: 'No fui yo',
   fr: 'Ce n’est pas moi',
-  zh: '不是我'
+  zh: '不是我',
+  hi: 'यह मैंने नहीं किया'
 };
 
 /** Where "not me" leads: the place that can take the channel's access away. */

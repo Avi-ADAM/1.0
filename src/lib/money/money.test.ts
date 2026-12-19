@@ -123,6 +123,7 @@ describe('guess', () => {
   it('honours q-order and skips region-less tags', () => {
     expect(guessCurrency('en;q=0.9,he-IL;q=0.8')).toBe('ILS');
     expect(guessCurrency('fr-FR,en-US;q=0.9')).toBe('EUR');
+    expect(guessCurrency('hi-IN,en;q=0.8')).toBe('INR');
     expect(guessCurrency('en-US;q=0.5,en-GB;q=0.9')).toBe('GBP');
   });
   it('defaults to ILS', () => {

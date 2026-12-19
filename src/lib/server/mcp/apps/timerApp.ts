@@ -128,6 +128,18 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     open: '在 1lev1 中打开',
     error: '无法连接到 1lev1，请重试。',
     session: '本次时段'
+  },
+  hi: {
+    title: 'चल रहे टाइमर',
+    loading: 'लोड हो रहा है…',
+    none: 'अभी कोई टाइमर नहीं चल रहा है।',
+    stop: 'रोकें',
+    stopping: 'रोका जा रहा है…',
+    stopped: 'रुक गया — {{minutes}} मिनट दर्ज हुए',
+    refresh: 'रीफ़्रेश करें',
+    open: '1lev1 पर खोलें',
+    error: '1lev1 तक नहीं पहुँच सके। फिर कोशिश कीजिए।',
+    session: 'यह सत्र'
   }
 };
 
