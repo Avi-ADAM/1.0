@@ -20,6 +20,7 @@
 import { quorumIds } from '$lib/server/stake/quorum';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { restimeLabel } from './actionUtils.js';
+import { noticeSubject } from '$lib/notices/links';
 import {
   applyObjectChange,
   setLifecycle,

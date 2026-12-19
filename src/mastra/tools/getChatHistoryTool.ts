@@ -18,7 +18,8 @@ export const getChatHistoryTool = createTool({
     totalMessages: z.number()
   }),
   execute: async (inputData) => {
-    const { limit = 20, searchTerm } = context;
+    // Was `context`, a name not in scope here: every call threw a ReferenceError.
+    const { limit = 20, searchTerm } = inputData;
     
     // Get the full history from the per-request context if available
     const fullHistory = getMcpContext()?.fullHistory || [];

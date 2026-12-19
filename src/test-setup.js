@@ -10,6 +10,11 @@ global.import = {
   }
 };
 
+// $lib/server/apiKeys.ts throws at import without API_KEY_NONCE (it reads .env
+// through dotenv). A checkout with no .env — CI, a fresh clone — then failed every
+// suite that imports it, however indirectly. Tests need a nonce, not the real one.
+process.env.API_KEY_NONCE ||= 'test-only-nonce-not-a-secret-0123456789abcdef';
+
 // $env/dynamic/public needs a running SvelteKit; in tests every public switch reads as off
 // (a test that wants one on mocks the module that reads it, e.g. $lib/sheirut/pricingTracksFlag).
 vi.mock('$env/dynamic/public', () => ({ env: {} }));

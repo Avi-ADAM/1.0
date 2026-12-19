@@ -57,9 +57,6 @@
 	function hover(txt) {
 		hoverText = txt;
 	}
-	// Calculate the center position *once*, based on bigsize.  This is now the
-    // center of the *large* timer, NOT the center of the entire container.
-    let center = { x: bigsize / 2, y: bigsize / 2 };
 
     let w = $state(1200);
      // הגדלת רוחב אזור הטיימרים
@@ -77,6 +74,10 @@
     // Adjust sizes based on screen width
     let size = $derived(ow > 550 ? 120 : 115);
     let bigsize = $derived(ow > 550 ? 145 : 100);
+    // The center of the *large* timer, NOT the center of the entire container.
+    // It used to be a plain `let` above `bigsize`, read before that $derived
+    // existed: the page threw "Cannot access 'bigsize' before initialization".
+    let center = $derived({ x: bigsize / 2, y: bigsize / 2 });
     let add = $derived(ow > 550 ? 70 : 70);
     
     // חישוב אוטומטי של גודל אזור התצוגה לפי מספר הטיימרים

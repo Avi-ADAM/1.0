@@ -1,5 +1,6 @@
 <script>
   import { goto } from '$app/navigation';
+  import { idPr } from '$lib/stores/idPr.js';
 
   import dayjs from 'dayjs';
   import { lang } from '$lib/stores/lang.js';
@@ -493,7 +494,6 @@
   }
   let clicked = $state(false);
   async function react() {
-    allr = true;
     isOpen = true;
     if (forumId) {
       forumStore.initForum(forumId.toString(), page.data.id);
