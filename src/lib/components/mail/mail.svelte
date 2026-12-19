@@ -14,7 +14,7 @@
 const msg2 = { "he": "לחיצה כדי לצפות בפרויקט: ", "en": "click to view the project: " }
   /**
    * @typedef {Object} Props
-   * @property {any} user
+   * @property {any} [user]
    * @property {string} [projectName]
    * @property {string} [missionName]
    * @property {string} [previewText]
@@ -44,6 +44,9 @@ const fontFamily =
         }
 	
 
+	/** @type {Record<string, any>} */
+	
+
 	const button = {
 		fontFamily,
 		backgroundColor: '#FF0092',
@@ -55,14 +58,18 @@ const fontFamily =
 		display: 'block',
 		width: '100%'
 	};
+/** @type {Record<string, any>} */
 const strong = { 
     color: "red" ,
     textAlign: "center",
     fontWeight: "bold"
 }
+/** @type {Record<string, any>} */
 const h2 = {
     textAlign: "center"
 }
+
+/** @type {Record<string, any>} */
 
 const pn ={ 
     textAlign: "center"
@@ -82,6 +89,8 @@ const top = {
         paddingBottom: "10px"
     }
 
+    /** @type {Record<string, any>} */
+
     const buttom = {
         height: "50px",
         width: "50px",
@@ -94,6 +103,8 @@ const top = {
         alignItems: "center",
         justifyContent: "center"
     }
+  
+    /** @type {Record<string, any>} */
   
     const cong = {
         color: "#FF0092",

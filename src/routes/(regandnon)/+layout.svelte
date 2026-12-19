@@ -12,7 +12,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} data
+   * @property {any} [data]
    * @property {import('svelte').Snippet} [children]
    */
 

@@ -53,7 +53,7 @@ onMessage(messaging, (payload) => {
 
   /**
    * @typedef {Object} Props
-   * @property {any} data - import firebase from "$lib/func/firebase";
+   * @property {any} [data] - import firebase from "$lib/func/firebase";
    * @property {import('svelte').Snippet} [children]
    */
 
@@ -253,7 +253,8 @@ onMessage(messaging, (payload) => {
       realtimeBus.start();
 
       // Listen for notifications
-      const unsubscribe = socketClient.onNotification((notification) => {
+      // The payload carries more than NotificationPayload declares (actionResult, links, initiatorId…).
+      const unsubscribe = socketClient.onNotification((/** @type {any} */ notification) => {
         console.log('[Layout] Received notification:', notification);
 
         // Update chat stores if it's a chat message

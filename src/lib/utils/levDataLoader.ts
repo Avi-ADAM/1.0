@@ -168,9 +168,10 @@ async function doInitializeLevData(
     );
 
     // Check for GraphQL errors
-    if (freshData.errors) {
-      console.error('❌ [levDataLoader] GraphQL errors:', freshData.errors);
-      throw new Error(`GraphQL error: ${freshData.errors[0]?.message || 'Unknown error'}`);
+    const gqlErrors = (freshData as any).errors;
+    if (gqlErrors) {
+      console.error('❌ [levDataLoader] GraphQL errors:', gqlErrors);
+      throw new Error(`GraphQL error: ${gqlErrors[0]?.message || 'Unknown error'}`);
     }
 
     if (!freshData.data?.usersPermissionsUser?.data) {

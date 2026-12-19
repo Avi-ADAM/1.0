@@ -1,11 +1,11 @@
 import { writable } from "svelte/store";
 
 
-export const total = writable(0);
+export const total = writable(/** @type {any} */ (0));
 
 
 
 export const updatesTotal = () => {
-    total.set()
+    total.set(undefined)
 }
 

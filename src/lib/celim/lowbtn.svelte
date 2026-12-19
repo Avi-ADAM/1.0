@@ -1,7 +1,7 @@
 <script>
   /**
    * @typedef {Object} Props
-   * @property {boolean} [isCart]
+   * @property {boolean | string} [isCart] - Some cards pass the string "true", which matches neither class below; kept as it renders today.
    */
 
   /** @type {Props} */

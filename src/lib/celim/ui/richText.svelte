@@ -623,7 +623,7 @@
                 class:active={activeStates.bulletList}
                 class="menu-item flex items-center gap-2"
               >
-                <List class="w-4 h-4" />
+                <List />
                 {@html $t('ui.richText.list')}
               </button>
               <button

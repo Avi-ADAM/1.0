@@ -434,7 +434,7 @@ console.log("skillslist",skillslist);
     }
   }
   let newcontent = $state(true);
-  let xd = $state([]);
+  let xd = $state(/** @type {any} */ ([]));
   let ed = $state(false);
   async function edit(id) {
     g = true;
@@ -466,7 +466,7 @@ console.log("skillslist",skillslist);
    * @property {any} [meData]
    * @property {string} [datan]
    * @property {boolean} [addS]
-   * @property {any} kish
+   * @property {any} [kish]
    * @property {string} [linkp]
    * @property {boolean} [addSl]
    * @property {string} [placeholder]
@@ -945,21 +945,19 @@ console.log("skillslist",skillslist);
           autoCreate={true}
         />
       {:else if datan == 'mash'}
-        <Addnewn rr={13} onNewn={addnewM} bind:addW />
+        <Addnewn rr={13} onNewn={addnewM} />
       {/if}
     </div>
     <br />
     {#if datan === 'mash' && data?.selected2?.length > 0}
-      <Button onClick={() => adm(data.selected2)} text={$t('pages.editPic.save')} aria-label={$t('pages.editPic.save')}
+      <Button onClick={() => adm(data.selected2)} text={$t('pages.editPic.save')}
         >✅</Button
       >
     {/if}
     {#if datan !== 'mash' && yy > 0}
       <Button
-        variant="default"
         size="default"
         text={$t('pages.editPic.save')}
-        aria-label={$t('pages.editPic.save')}
         onClick={increment}
         loading={g}
       >

@@ -25,21 +25,21 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} projectName
-   * @property {any} src
-   * @property {any} why
-   * @property {any} src2
-   * @property {any} missionBName
-   * @property {any} missionDetails
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
-   * @property {any} hearotMeyuchadot
-   * @property {any} mypos
-   * @property {any} valph
-   * @property {any} nhours
-   * @property {any} useraplyname
-   * @property {any} already
+   * @property {any} [projectName]
+   * @property {any} [src]
+   * @property {any} [why]
+   * @property {any} [src2]
+   * @property {any} [missionBName]
+   * @property {any} [missionDetails]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [hearotMeyuchadot]
+   * @property {any} [mypos]
+   * @property {any} [valph]
+   * @property {any} [nhours]
+   * @property {any} [useraplyname]
+   * @property {any} [already]
    * @property {boolean} [allr]
    * @property {(payload: { x: any }) => void} [onHover]
    * @property {(payload: { alr: any, y: string }) => void} [onAgree]
@@ -205,6 +205,13 @@
 
   // N = members who owe a decision (earned a share in this split).
   let ssMemberCount = $derived(ulist.filter((u) => Number(u.x) > 0).length);
+  // recive_project — the platform rikma. Resolved from the store (already loaded
+  // for the collective row); the volunteer receiver is chosen later (M4).
+  let platformProjectId = $derived(
+    $platformStore.configured && $platformStore.projectId
+      ? String($platformStore.projectId)
+      : null
+  );
   // Running "members gave ₪X · Y/N decided" — only meaningful once loaded.
   let showAggregate = $derived(
     aggregate != null && String(projectId) !== String(platformProjectId) && ssMemberCount > 0
@@ -223,13 +230,6 @@
           config: DEFAULT_SITE_SHARE_CONFIG
         }).siteAmount
       : 0
-  );
-  // recive_project — the platform rikma. Resolved from the store (already loaded
-  // for the collective row); the volunteer receiver is chosen later (M4).
-  let platformProjectId = $derived(
-    $platformStore.configured && $platformStore.projectId
-      ? String($platformStore.projectId)
-      : null
   );
   // Offer the decision only when: this is a real tosplit, a platform exists, this
   // rikma isn't the platform itself, and the member earned a share to give from.

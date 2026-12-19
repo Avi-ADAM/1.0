@@ -36,7 +36,7 @@ describe('levDataLoader', () => {
 
   describe('restoreFromSnapshot', () => {
     it('should restore all stores from snapshot', () => {
-      const snapshot: SnapshotData = {
+      const snapshot: SnapshotData = <any>{
         version: 2,
         timestamp: Date.now(),
         data: {
@@ -90,7 +90,7 @@ describe('levDataLoader', () => {
     });
 
     it('should handle null user in snapshot', () => {
-      const snapshot: SnapshotData = {
+      const snapshot: SnapshotData = <any>{
         version: 2,
         timestamp: Date.now(),
         data: {

@@ -310,12 +310,12 @@
     newcontent = true,
     newcontentR = true,
     newcontentW = true,
-    pn,
-    pl,
-    restime,
+    pn = undefined,
+    pl = undefined,
+    restime = undefined,
     id,
     userslength = 0,
-    projectId,
+    projectId = undefined,
     name = '',
     missionTemplates = [],
     processContext = null,
@@ -327,7 +327,7 @@
      * is hidden.
      */
     specMode = false,
-    onSpec,
+    onSpec = undefined,
     /**
      * Publish mode (Concierge community publish): like specMode the full form is
      * shown but submit does NOT create a project mission — it emits the authored
@@ -335,7 +335,7 @@
      * the community. Backward-compatible: active only when publishMode is set.
      */
     publishMode = false,
-    onPublish,
+    onPublish = undefined,
     /**
      * Optional prefill for the form:
      * `{ name, descrip, hours|nhours, ratePerHour|valph, skills[], roles[], workways[] }`.
@@ -373,6 +373,7 @@
   const mf = $derived((missionByLang[$lang] ?? missionByLang.he).form);
   const ml = $derived((missionByLang[$lang] ?? missionByLang.he).location);
 
+  /** @type {any[]} */
   let miData = $state([
     {
       selectedSkills: [],
@@ -1238,7 +1239,6 @@
             tasks={itemid != -1
               ? [miData[misid].checklist[itemid]]
               : miData[misid].checklist}
-            onAdd={() => (dialog = 2)}
           />
         </div>
       {/if}

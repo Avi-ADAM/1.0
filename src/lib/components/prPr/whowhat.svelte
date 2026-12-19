@@ -21,9 +21,9 @@
    * @property {boolean} [hagdel]
    * @property {any} [salee]
    * @property {number} [allin]
-   * @property {any} restime
-   * @property {any} trili
-   * @property {any} users
+   * @property {any} [restime]
+   * @property {any} [trili]
+   * @property {any} [users]
    * @property {boolean} [already]
    */
 

@@ -42,7 +42,7 @@ async function executeTimerAction(actionType, params, fetchFn = null, options = 
     // tab skips its own echo — the realtime change reads the header, the
     // notification's metadata the param. Server-side callers (Telegram bot) have
     // no clientId, so all browsers sync.
-    const clientId = browser && typeof window !== 'undefined' ? window.__timerClientId : undefined;
+    const clientId = browser && typeof window !== 'undefined' ? /** @type {any} */ (window).__timerClientId : undefined;
     if (clientId) {
       params = { ...params, originClientId: clientId };
     }
@@ -130,7 +130,7 @@ export async function createManualTimer(missionID, uId, pId, fetch, options = {}
  * @param {string} pId - Project ID
  * @param {number|string} [timerId=0] - Optional timer ID, defaults to 0
  * @param {boolean} [isSer=false] - Flag indicating if this is a server operation
- * @param {Function} fetch - Fetch function
+ * @param {typeof globalThis.fetch} fetch - Fetch function
  * @param {Object} [options={}] - Optional additional options; `via` names the
  *   channel of a server-side caller (telegram / mcp / assistant)
  * @returns {Promise<Object>} - The created or updated timer data
@@ -190,7 +190,7 @@ export async function startTimer(activeTimer, missionID, uId, pId, fetch, timerI
 /**
  * Stops a timer for a mission
  * @param {Object} timer - The timer object to stop
- * @param {Function} fetch - Fetch function
+ * @param {typeof globalThis.fetch} fetch - Fetch function
  * @param {boolean} [isSer=false] - Flag indicating if this is a server operation
  * @param {string} [projectId=''] - Project ID
  * @param {string} [userId=''] - User ID
@@ -237,7 +237,7 @@ export async function stopTimer(timer, fetch, isSer = false, projectId = '', use
  * Saves the timer and updates the mission with total hours
  * @param {Object} timer - The timer object (from store)
  * @param {string} missionID - Mission ID
- * @param {Function} fetch - Fetch function
+ * @param {typeof globalThis.fetch} fetch - Fetch function
  * @param {boolean} [isSer=false] - Flag indicating if this is a server operation
  * @param {Array} [tasks=null] - Optional task IDs
  * @param {string} [projectId=''] - Project ID

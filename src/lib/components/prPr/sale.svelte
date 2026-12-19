@@ -5,10 +5,10 @@
   /**
    * @typedef {Object} Props
    * @property {any} [projectUsers]
-   * @property {any} quant
+   * @property {any} [quant]
    * @property {number} [each]
    * @property {boolean} [kindUlimit]
-   * @property {any} maid
+   * @property {any} [maid]
    * @property {'monthly' | 'yearly' | 'total' | 'unlimited'} [kindOf]
    * @property {(payload: { id: any; in: any; un: any; matana: any }) => void} [onDone] - Callback when the sale is successfully added.
    * @property {() => void} [onDoners] - Callback when the sale is successfully added (no updateMatanot).

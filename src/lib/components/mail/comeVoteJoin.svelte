@@ -4,7 +4,7 @@
  const msg2 = {"he":"להרשמה!","en":"register now!"}//link des 
     /**
      * @typedef {Object} Props
-     * @property {any} user
+     * @property {any} [user]
      * @property {string} [projectSrc]
      * @property {string} [lang]
      * @property {string} [link]
@@ -66,5 +66,5 @@ h2{
 <h2>{msgk[lang]}</h2>
 <img id="buttom" alt="logo"  src="https://1lev1.com/brand/icon-coin-192.png">
 <br>
-<a href="{link}" alt="todo">{msg2[lang]}</a>
+<a href="{link}">{msg2[lang]}</a>
 </div>

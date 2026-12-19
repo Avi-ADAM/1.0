@@ -69,7 +69,7 @@ export class AuthUtils {
 
   /**
    * Validates if user is authenticated
-   * @returns {boolean} True if authenticated
+   * @returns {boolean | string} Truthy if authenticated (the user id, as it always returned)
    */
   isAuthenticated() {
     const authData = this.getAuthData();

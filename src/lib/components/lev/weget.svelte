@@ -14,42 +14,42 @@
    * @property {boolean} [low]
    * @property {boolean} [modal]
    * @property {boolean} [isVisible]
-   * @property {any} coinlapach
-   * @property {any} mId
-   * @property {any} kindOf
+   * @property {any} [coinlapach]
+   * @property {any} [mId]
+   * @property {any} [kindOf]
    * @property {number} [myp]
-   * @property {any} projectName
-   * @property {any} missionBName
-   * @property {any} useraplyname
+   * @property {any} [projectName]
+   * @property {any} [missionBName]
+   * @property {any} [useraplyname]
    * @property {string} [src]
    * @property {string} [src2]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {string} [link]
    * @property {string} [linkU]
-   * @property {any} userId
-   * @property {any} name
-   * @property {any} spid
+   * @property {any} [userId]
+   * @property {any} [name]
+   * @property {any} [spid]
    * @property {number} [hm]
    * @property {number} [noofpu]
-   * @property {any} spnot
+   * @property {any} [spnot]
    * @property {number} [price]
    * @property {number} [easy]
    * @property {any} [agprice]
-   * @property {any} missId
-   * @property {any} id
-   * @property {any} openMid
+   * @property {any} [missId]
+   * @property {any} [id]
+   * @property {any} [openMid]
    * @property {number} [st]
    * @property {any} [declined]
-   * @property {any} noofusersWaiting
-   * @property {any} uids
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} already
+   * @property {any} [noofusersWaiting]
+   * @property {any} [uids]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [already]
    * @property {string} [stylef]
-   * @property {any} askId
-   * @property {any} users
-   * @property {any} sqadualed
-   * @property {any} sqadualedf
+   * @property {any} [askId]
+   * @property {any} [users]
+   * @property {any} [sqadualed]
+   * @property {any} [sqadualedf]
    * @property {boolean} [cards]
    * @property {(payload: any) => void} [onUser]
    * @property {(payload: any) => void} [onProj]
@@ -168,7 +168,7 @@
 
   let error1;
 
-  let monts = $state(0);
+  let monts = $state(/** @type {number | string} */ (0));
   let yers = $state();
 
   function percentage(partialValue, totalValue) {

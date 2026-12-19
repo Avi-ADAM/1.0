@@ -20,38 +20,38 @@
    * @typedef {Object} Props
    * @property {boolean} [isVisible]
    * @property {boolean} [low]
-   * @property {any} kind
-   * @property {any} messege
-   * @property {any} myid
-   * @property {any} userId
-   * @property {any} spdata
-   * @property {any} newpicid
-   * @property {any} coinlapach
-   * @property {any} deadline
-   * @property {any} projectName
-   * @property {any} openmissionName
+   * @property {any} [kind]
+   * @property {any} [messege]
+   * @property {any} [myid]
+   * @property {any} [userId]
+   * @property {any} [spdata]
+   * @property {any} [newpicid]
+   * @property {any} [coinlapach]
+   * @property {any} [deadline]
+   * @property {any} [projectName]
+   * @property {any} [openmissionName]
    * @property {string} [src]
    * @property {string} [src2]
-   * @property {any} projectId
-   * @property {any} created_at
+   * @property {any} [projectId]
+   * @property {any} [created_at]
    * @property {string} [missionDetails]
    * @property {number} [noofpu]
-   * @property {any} id
-   * @property {any} openMid
+   * @property {any} [id]
+   * @property {any} [openMid]
    * @property {number} [st]
    * @property {any} [declined]
-   * @property {any} noofusersWaiting
-   * @property {any} uids
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
+   * @property {any} [noofusersWaiting]
+   * @property {any} [uids]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
    * @property {boolean} [already]
-   * @property {any} pid
+   * @property {any} [pid]
    * @property {string} [stylef]
-   * @property {any} askId
-   * @property {any} users
-   * @property {any} timegramaDate
-   * @property {any} restime
-   * @property {any} timegramaId
+   * @property {any} [askId]
+   * @property {any} [users]
+   * @property {any} [timegramaDate]
+   * @property {any} [restime]
+   * @property {any} [timegramaId]
    * @property {any} [saleClaim] - Bilateral saleClaim payload (holder/reporter, standing round, negom)
    * @property {{ requesterId: any, requesterName: string, sheirutName: string, sheirutDescrip: string } | null} [askwant] - kind 'askwants': who asks to receive which service
    * @property {boolean} [cards]
@@ -61,8 +61,8 @@
    * @property {(payload: { id: any }) => void} [onProj] - Callback for 'proj' event
    * @property {(payload: { id: string }) => void} [onModal] - Callback for 'modal' event
    * @property {(payload: { id: string }) => void} [onUser] - Callback for 'user' event
-   * @property {(payload: { id: string }) => void} [onChat] - Callback for 'chat' event
-   * @property {(payload: { id: string }) => void} [onAcsept] - Callback for 'acsept' event
+   * @property {(payload?: { forumId?: string }) => void} [onChat] - Callback for 'chat' event
+   * @property {(payload: { ani: string, coinlapach: any }) => void} [onAcsept] - Callback for 'acsept' event
    */
 
   /** @type {Props} */
@@ -259,7 +259,7 @@
       if (kind === 'sheirutpends') {
         // Use existing sheirutpend vote action — handles consensus → createSheirut internally
         const voteParams = {
-          type: 'sheirutpend',
+          type: /** @type {'sheirutpend'} */ ('sheirutpend'),
           id: String(askId),
           projectId: String(projectId),
         };

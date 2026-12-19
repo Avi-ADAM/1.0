@@ -54,7 +54,7 @@ export const forumStore = {
             }
         `;
 
-            const res = await SendTo(query, null);
+            const res = await SendTo(query);
             const forumData = res.data?.forums?.data?.[0];
 
             if (forumData) {

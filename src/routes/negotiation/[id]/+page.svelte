@@ -10,7 +10,7 @@
 -->
 
 <script>
-  import { animate, signal, all } from '$lib/func/animation.ts';
+  import { animate, signal, all } from '$lib/func/animation';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { onMount } from 'svelte';
   import { page } from '$app/state';
@@ -50,7 +50,7 @@
   let negotiationId = $derived(data?.id || '0');
   let isNewNegotiation = $state(data?.id === '0');
 
-  let negotiationData = $state(data?.negotiation || null);
+  let negotiationData = $state(/** @type {any} */ (data?.negotiation || null));
   let loading = $state(false);
   let error = $state('');
   // The loader reports a failure by key (`discussion_not_found` / `error_loading`)
@@ -798,7 +798,7 @@
         bind:clientHeight={h}
         bind:clientWidth={w}
       >
-        {#key (w, h, points)}
+        {#key [w, h, points]}
           <svg
             class="absolute inset-0 w-full h-full"
             viewBox="0 0 {w || 100} {h || 100}"

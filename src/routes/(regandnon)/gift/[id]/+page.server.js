@@ -72,7 +72,7 @@ export async function load({ locals, params, fetch, depends }) {
     }
   }
 
-  if (tok && tok !== false && uid) {
+  if (tok && uid) {
     existingRequests = await fetchPendingForMatanot(fetch, String(uid), mId);
     console.log('existingRequests', existingRequests);
   }

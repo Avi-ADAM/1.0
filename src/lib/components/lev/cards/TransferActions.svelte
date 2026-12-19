@@ -12,7 +12,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} view - TransferView from getTransfer / transferAct
+   * @property {any} [view] - TransferView from getTransfer / transferAct
    * @property {string | null} [currency]
    * @property {boolean} [busy]
    * @property {(act: string, input?: { amount?: number, evidence?: string[], dueAt?: string }) => void} onAct

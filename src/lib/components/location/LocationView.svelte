@@ -72,6 +72,7 @@
     if (!mapEl) return;
     try {
       const maplibregl = await import('maplibre-gl');
+      /** @type {[number, number]} */
       const center = [Number(location.lng), Number(location.lat)];
       map = new maplibregl.Map({
         container: mapEl,

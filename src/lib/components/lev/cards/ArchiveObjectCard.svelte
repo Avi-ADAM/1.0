@@ -21,7 +21,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} archive - the ArchiveDecisionView built by the extractor
+   * @property {any} [archive] - the ArchiveDecisionView built by the extractor
    * @property {string} projectId
    * @property {string} projectName
    * @property {string} [logoSrc]

@@ -1,8 +1,11 @@
 import { writable } from 'svelte/store'
 import { buildValidator } from './validate.js'
 
+/**
+ * @returns {[{ subscribe: import('svelte/store').Readable<{ dirty: boolean, valid: boolean, message?: any }>['subscribe'] }, (node: any, binding: any) => { update(value: any): void }]}
+ */
 export function createFieldValidator(...validators) {
-    const { subscribe, set } = writable({ dirty: false, valid: false, message: null })
+    const { subscribe, set } = writable(/** @type {{ dirty: boolean, valid: boolean, message?: any }} */ ({ dirty: false, valid: false, message: null }))
     const validator = buildValidator(validators)
 
     function action(node, binding) {

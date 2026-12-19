@@ -8,7 +8,7 @@
    * @property {any} [label]
    * @property {string} [color]
    * @property {string} [type]
-   * @property {string} [autocomplete]
+   * @property {import('svelte/elements').FullAutoFill} [autocomplete]
    */
 
   /** @type {Props} */

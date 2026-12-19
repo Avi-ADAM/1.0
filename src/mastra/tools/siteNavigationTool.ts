@@ -7,7 +7,7 @@ const PageSchema = z.object({
     description: z.string().describe('A detailed description of the page, its purpose, and any special requirements.'),
     authRequired: z.boolean().describe('Indicates if the user must be registered to access this page.'),
     params: z.array(z.string()).optional().describe('A list of dynamic parameters required in the path (e.g., [id]).'),
-    aliases: z.record(z.string()).optional().describe('Alternative paths for different languages (e.g., { "he": "/hascama" }).'),
+    aliases: z.record(z.string(), z.string()).optional().describe('Alternative paths for different languages (e.g., { "he": "/hascama" }).'),
 });
 
 export const getSitePagesTool = createTool({

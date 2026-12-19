@@ -52,7 +52,6 @@
     new Intl.NumberFormat($locale || 'he', { maximumFractionDigits: 0 }).format(Number(total) || 0)
   );
   let odata = [];
-  let allvn;
   let picLink = $state(data.picLink);
   let addSl = $state(false);
   let addSl1 = $state(false);
@@ -385,7 +384,8 @@
     isOpen = false;
   }
   //
-  $effect(async () => {
+  $effect(() => {
+    (async () => {
     if (page.url.searchParams.has('action')) {
       await tick();
       if (page.url.searchParams.get('action') === 'createproject') {
@@ -441,6 +441,7 @@
       });
       guid();
     }
+  })();
   });
   // `/me#my-resources` (the demand sheet's "add a resource") means "add to my
   // resources", not "scroll to them": the orbit never scrolls, so the anchor
@@ -1138,7 +1139,6 @@
             onAdd={add}
             addSl={addSl1}
             meData={odata}
-            {allvn}
             Valname={$t('pages.me.sk')}
             valc={'skillName'}
             bind:data={meData.skills.data}
@@ -1164,7 +1164,6 @@
             onAdd={add}
             addSl={addSl2}
             meData={odata}
-            {allvn}
             Valname={$t('pages.me.rl')}
             valc={'roleDescription'}
             bgi={'pink'}
@@ -1194,7 +1193,6 @@
             onAdd={add}
             addSl={addSl3}
             meData={odata}
-            {allvn}
             bgi={'indigo'}
             Valname={$t('pages.me.ms')}
             valc={'name'}
@@ -1221,7 +1219,6 @@
             onAdd={add}
             addSl={addSl4}
             meData={odata}
-            {allvn}
             Valname={$t('pages.me.valuesLabel')}
             bgi={'gold'}
             valc={'valueName'}
@@ -1248,7 +1245,6 @@
             onAdd={add}
             addSl={addSl5}
             meData={odata}
-            {allvn}
             Valname={$t('pages.me.ww')}
             bgi={'yellow'}
             valc={'workWayName'}

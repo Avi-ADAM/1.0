@@ -22,12 +22,12 @@
   let why = $state('');
   /**
    * @typedef {Object} Props
-   * @property {any} ani
+   * @property {any} [ani]
    * @property {boolean} [dont]
    * @property {boolean} [compact] - Tight header/input for the floating chat dock.
-   * @property {any} pendId
+   * @property {any} [pendId]
    * @property {string} [rikmaName]
-   * @property {any} rect
+   * @property {any} [rect]
    * @property {boolean} [no]
    * @property {any} [mypos]
    * @property {string} [nameMe]
@@ -222,7 +222,6 @@
     {#each messagesi as message}
       <ChatMessage
         {nameMe}
-        {profilePicMe}
         nameChatPartner={partnerTitle}
         profilePicChatPartner={message.pic}
         message={message.message}

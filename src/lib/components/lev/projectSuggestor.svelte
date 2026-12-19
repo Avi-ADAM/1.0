@@ -13,6 +13,11 @@
   import { forumStore } from '$lib/stores/forumStore';
   /**
    * @typedef {Object} ComponentProps
+   * @property {any} [noOfusers]
+   * @property {number | null} [forumId]
+   * @property {(payload?: any) => void} [onModal]
+   * @property {string | null} [sourceHref]
+   * @property {string | null} [offerHref]
    * @property {function({ani: string, coinlapach: any}): void} [onLess] - Callback for less event
    * @property {function({id: string}): void} [onHover] - Callback for hover event
    * @property {function({id: number}): void} [onMesima] - Callback for mesima event
@@ -23,18 +28,18 @@
    * @property {string} [timeToP] - Time to profit
    * @property {number} [hst] - HST value
    * @property {number} [stb] - STB value
-   * @property {any} coinlapach - Coinlapach data
-   * @property {any} deadLine - Deadline date
-   * @property {any} restime - Restime data
-   * @property {any} deadLinefi - Deadline FI data
-   * @property {any} projectName - Project name
-   * @property {any} missionName - Mission name
+   * @property {any} [coinlapach] - Coinlapach data
+   * @property {any} [deadLine] - Deadline date
+   * @property {any} [restime] - Restime data
+   * @property {any} [deadLinefi] - Deadline FI data
+   * @property {any} [projectName] - Project name
+   * @property {any} [missionName] - Mission name
    * @property {any} [role] - Role data
    * @property {any} [skills] - Skills data
    * @property {any} [acts] - Acts data
-   * @property {any} missionDetails - Mission details
+   * @property {any} [missionDetails] - Mission details
    * @property {string} [src] - Source URL
-   * @property {any} projectId - Project ID
+   * @property {any} [projectId] - Project ID
    * @property {string} [linki] - Link URL
    * @property {number} [oid] - OID value
    * @property {any} [workways] - Workways data
@@ -47,17 +52,17 @@
    * @property {number} [total] - Total value
    * @property {any} [askedarr] - Asked array
    * @property {any} [declineddarr] - Declined array
-   * @property {any} hearotMeyuchadot - Hearot Meyuchadot data
-   * @property {any} pid - PID value
+   * @property {any} [hearotMeyuchadot] - Hearot Meyuchadot data
+   * @property {any} [pid] - PID value
    * @property {boolean} [cards] - Cards flag
    * @property {any} [chat] - Chat data
-   * @property {any} askId - Ask ID
+   * @property {any} [askId] - Ask ID
    * @property {import('$lib/candidacy/myApplications').MyApplication | null} [candidacy] - where my candidacy stands
    * @property {string|null} [myRoundProposedBy] - latest round author on my application ('project' = rikma countered)
    * @property {number} [myOrdern] - latest round order on my application
    * @property {any[]} [myAskUsers] - my application's vots (for accept/counter)
    * @property {any} [myRound] - latest round terms on my application (my own counter-offer)
-   * @property {any} order - Order data
+   * @property {any} [order] - Order data
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {string|null} [wishName] - the customer's wish this is part of (concierge), or null
    * @property {boolean} [isMonthly] - recurring (paid per month) rather than one-off
@@ -223,7 +228,10 @@
   //  - otherwise → proposeOnOpenMission (the action checks membership server-side
   //    and routes: member → Path D / project round; non-member → Path B / candidate).
   async function handleNegoSubmit({ newValues, originalValues }) {
-    let action, params;
+    /** @type {import('$lib/client/actionClient').ActionKey} */
+    let action;
+    /** @type {any} */
+    let params;
     if (myRoundProposedBy === 'project') {
       action = 'candidateCounterOnAsk';
       params = {
@@ -348,7 +356,7 @@
   import NegoM from '../prPr/negoM.svelte';
   let isOpen = $state(false),
     diunm = $state(false),
-    loading = false;
+    loading = /** @type {boolean} */ (false);
   const close = () => {
     isOpen = false;
     diunm = false;

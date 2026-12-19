@@ -33,7 +33,7 @@ const empty = () => ({ skills: [], roles: [], methods: [], vallues: [] });
  */
 export async function loadProfileVocabIds(fetch, tok, uid) {
   // Not logged in (e.g. mid-registration) — nothing to pre-load.
-  if (!tok || tok === false || !uid || uid === false) return empty();
+  if (!tok || !uid) return empty();
 
   try {
     const res = await fetch(STRAPI_GRAPHQL, {

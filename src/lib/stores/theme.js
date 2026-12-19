@@ -144,7 +144,7 @@ const osDark = writable(osPrefersDark());
  * @returns {'light' | 'dark'}
  */
 function collapse(m, osIsDark = osPrefersDark()) {
-  return m === MODES.system ? (osIsDark ? 'dark' : 'light') : m;
+  return m === MODES.system ? (osIsDark ? 'dark' : 'light') : /** @type {'light' | 'dark'} */ (m);
 }
 
 /** The mode actually in force: `system` collapsed to light or dark. */

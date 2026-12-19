@@ -17,7 +17,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} board - Board node: { id, attributes: { title, …, items } }
+   * @property {any} [board] - Board node: { id, attributes: { title, …, items } }
    * @property {string} projectId
    * @property {'auto'|'always'|'never'} [siteMode] - Whether the expansion run may
    *   read the rikma's website for context. See `src/lib/server/planning/siteContext.ts`.

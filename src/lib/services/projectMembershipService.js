@@ -13,6 +13,7 @@ import { storageUtils } from '../utils/salesUtils.js';
  * @property {string} membershipType - Type of membership: 'creator', 'member', 'none'
  * @property {string} [error] - Error message if operation failed
  * @property {boolean} fromCache - Whether result came from cache
+ * @property {any} [projectInfo] - The project details cached with the result
  */
 
 /**

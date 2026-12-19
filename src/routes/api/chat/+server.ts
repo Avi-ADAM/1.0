@@ -168,7 +168,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
         );
 
         for (const toolMessage of toolMessages) {
-          for (const toolResult of toolMessage.content) {
+          for (const toolResult of toolMessage.content as any[]) {
             console.log('🔧 Nonreg tool executed:', toolResult.toolName, toolResult.output);
             
             // Handle generic tool outputs (navigation, timers, etc.)
@@ -225,7 +225,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
 
     const result = await runWithModelAccess(ownKey, async () => {
       const first = await run.start(startParams);
-      return first.status === 'suspended' ? await run.resume(startParams) : first;
+      return first.status === 'suspended' ? await run.resume(startParams as any) : first;
     });
 
     console.log('✅ Workflow completed');
@@ -239,7 +239,8 @@ export const POST: RequestHandler = async ({ request, fetch, locals }) => {
       return ownKeyStopped(tr, ownKey.failure, lastUserMessage.content, ownProvider);
     }
     // A failed run carries its input and steps; none of that is the browser's.
-    const outputData = result.status === 'failed' ? {} : result.result || result.outputData || result.data || result;
+    const done = result as any;
+    const outputData = result.status === 'failed' ? {} : done.result || done.outputData || done.data || result;
     
     if (result.status === 'failed') {
       const err = result.error as any;
@@ -360,7 +361,7 @@ const TIMER_EDIT_PATTERN = new RegExp(
 async function detectTimerEditComponents(
   userText: string,
   userId: string,
-  fetchInstance: Function,
+  fetchInstance: typeof fetch,
   missionNameHint: string | null = null
 ): Promise<any[]> {
   if (!TIMER_EDIT_PATTERN.test(userText)) return [];

@@ -32,7 +32,7 @@
   /**
    * @typedef {Object} Props
    * @property {boolean} [alr]
-   * @property {any} data
+   * @property {any} [data]
    */
 
   /** @type {Props} */

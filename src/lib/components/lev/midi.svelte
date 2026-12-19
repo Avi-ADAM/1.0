@@ -145,7 +145,7 @@ u = 'lev.page.diamondsHint'
   import LevViewSwitch from './LevViewSwitch.svelte'
   /**
    * @typedef {Object} Props
-   * @property {any} picLink
+   * @property {any} [picLink]
    * @property {string} [name]
    * @property {number} [sug]
    * @property {number} [pen]

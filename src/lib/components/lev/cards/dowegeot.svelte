@@ -17,21 +17,21 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} agprice
-   * @property {any} useraplyname
-   * @property {any} src2
-   * @property {any} missionBName
+   * @property {any} [agprice]
+   * @property {any} [useraplyname]
+   * @property {any} [src2]
+   * @property {any} [missionBName]
    * @property {boolean} [already]
-   * @property {any} yers
-   * @property {any} projectName
-   * @property {any} src
-   * @property {any} kindOf
-   * @property {any} noofusersWaiting
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} monts
+   * @property {any} [yers]
+   * @property {any} [projectName]
+   * @property {any} [src]
+   * @property {any} [kindOf]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [monts]
    * @property {number} [hm]
-   * @property {any} spnot
+   * @property {any} [spnot]
    * @property {boolean} [allr]
    * @property {(payload: { x: any }) => void} [onHover]
    * @property {(payload: { alr: any, y: string }) => void} [onAgree]

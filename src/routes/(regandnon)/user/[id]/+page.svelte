@@ -57,7 +57,7 @@
 
   /** The storefront, flattened into one list of things to order. */
   let orderables = $derived.by(() => {
-    const sf = data.storefront ?? {};
+    const sf = /** @type {any} */ (data.storefront ?? {});
     return [
       ...(sf.products ?? []).map((p) => ({
         key: `p${p.id}`,

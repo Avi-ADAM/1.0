@@ -1,8 +1,8 @@
 import { writable } from "svelte/store";
 
-export const showFoot = writable(true);
+export const showFoot = writable(/** @type {any} */ (true));
 
 export const updateshowv = () => {
-    showFoot.set()
+    showFoot.set(undefined)
 }
 

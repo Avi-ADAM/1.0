@@ -48,13 +48,13 @@
 	}
 	/**
 	 * @typedef {Object} Props
-	 * @property {any} sentByMe
-	 * @property {any} nameChatPartner
-	 * @property {any} profilePicChatPartner
-	 * @property {any} nameMe
+	 * @property {any} [sentByMe]
+	 * @property {any} [nameChatPartner]
+	 * @property {any} [profilePicChatPartner]
+	 * @property {any} [nameMe]
 	 * @property {boolean} [pending]
-	 * @property {any} message
-	 * @property {any} timestamp
+	 * @property {any} [message]
+	 * @property {any} [timestamp]
 	 * @property {number} [timeRead]
 	 * @property {boolean} [changed]
 	 * @property {any} [what]

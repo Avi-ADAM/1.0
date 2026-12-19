@@ -20,23 +20,23 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} projectName
-   * @property {any} src
-   * @property {any} name
-   * @property {any} descrip
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
-   * @property {any} hearotMeyuchadot
-   * @property {any} mypos
-   * @property {any} kindOf
-   * @property {any} easy
-   * @property {any} price
-   * @property {any} monts
-   * @property {any} yers
+   * @property {any} [projectName]
+   * @property {any} [src]
+   * @property {any} [name]
+   * @property {any} [descrip]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [hearotMeyuchadot]
+   * @property {any} [mypos]
+   * @property {any} [kindOf]
+   * @property {any} [easy]
+   * @property {any} [price]
+   * @property {any} [monts]
+   * @property {any} [yers]
    * @property {any} [sqadualed]
    * @property {any} [sqadualedf]
-   * @property {any} hm
+   * @property {any} [hm]
    * @property {boolean} [already]
    * @property {boolean} [allr]
    * @property {any} [nego_mashes] - Counter offers array
@@ -52,7 +52,7 @@
    * @property {Array} [user_1s]
    * @property {Array} [users]
    * @property {number} [activeOrder]
-   * @property {Function} [onProj]
+   * @property {() => void} [onProj]
    * @property {any} [recurring]
    * @property {any} [recurringNoEnd]
    * @property {any} [pricePerUnit]
@@ -758,7 +758,7 @@
           onclick={() => tochat()}
           class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-blue-400 text-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900/20 font-bold rounded-xl transition-all flex items-center justify-center gap-2 shadow-sm"
         >
-          <Chaticon class="w-5 h-5" />
+          <Chaticon />
           <span>{$t('lev.cards.viewChat')}</span>
         </button>
 
@@ -785,7 +785,7 @@
           onclick={() => agree('f')}
           class="flex-2 py-2 bg-gradient-to-r from-emerald-400 to-green-500 hover:from-emerald-500 hover:to-green-600 text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
         >
-          <Lev class="w-8 h-8 drop-shadow-md" />
+          <Lev />
           <span>{$t('lev.cards.confirmApprove')}</span>
         </button>
 

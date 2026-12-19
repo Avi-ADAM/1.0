@@ -13,9 +13,9 @@ import { lang } from '$lib/stores/lang.js'
    * @property {any} [status]
    * @property {any} [splebel]
    * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} number
+   * @property {any} [number]
    * @property {any} [numberb]
-   * @property {any} lebel
+   * @property {any} [lebel]
    */
 
   /** @type {Props} */

@@ -77,7 +77,7 @@
         to: currentEnd,
     }
     console.log(options)
-        window.gantt = gantt = new SvelteGantt({ target: document.getElementById('example-gantt'), props: options });
+        ;/** @type {any} */ (window).gantt = gantt = new SvelteGantt({ target: document.getElementById('example-gantt'), props: options });
     	gantt.api.tasks.on.select((task) => {
             const selected = task[0]?.model;
             if (!selected) return;
@@ -293,7 +293,7 @@
         }
     }
 </style>
- <div width="100%">
+ <div>
     <button class="btnl" onclick={()=>onSetNextDay()} value=">"><svg class="w-4 sm:w-8 h-4 sm:h-8" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 312 511.42"><path fill="currentColor" fill-rule="nonzero" d="M35.54 0 312 252.82 29.84 511.42 0 478.8l246.54-225.94L5.7 32.62z"/></svg></button>
         <button class="btnr" onclick={()=>onSetPreviousDay()} value="<"><svg class="w-4 sm:w-8 h-4 sm:h-8" style="transform: rotate(180deg);" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 312 511.42"><path fill="currentColor" fill-rule="nonzero" d="M35.54 0 312 252.82 29.84 511.42 0 478.8l246.54-225.94L5.7 32.62z"/></svg></button>
    </div>

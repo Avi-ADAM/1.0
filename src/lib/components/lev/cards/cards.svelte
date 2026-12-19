@@ -634,7 +634,6 @@
               {maap}
               {askma}
               {hachlot}
-              {saless}
               {sheirutps}
               filterKind="kind"
             />
@@ -720,7 +719,6 @@
             {maap}
             {askma}
             {hachlot}
-            {saless}
             {sheirutps}
             {purchasesn}
             filterKind="kind"

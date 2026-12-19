@@ -6,8 +6,8 @@
 		ref = $bindable(null),
 		class: className,
 		sideOffset = 4,
-		align = "center",
-		portalProps,
+		align = /** @type {"start" | "center" | "end"} */ ("center"),
+		portalProps = undefined,
 		...restProps
 	} = $props();
 </script>

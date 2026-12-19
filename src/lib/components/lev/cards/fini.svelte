@@ -24,27 +24,27 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} projectName
-   * @property {any} whatt
+   * @property {any} [projectName]
+   * @property {any} [whatt]
    * @property {{id: string, url: string, name: string, size?: number}[]} [evidenceFiles] - files the member filed with these hours
    * @property {string[]} [evidenceLinks] - links the member filed with these hours
    * @property {{start: string, stop: string, hours: number}[]} [sessions] - every sitting behind the hours ($lib/finiapruval/sessions)
    * @property {string} [saveText] - the member's whole note; `why` is a 250-char copy of it
-   * @property {any} timegramaDate
-   * @property {any} src
-   * @property {any} why
-   * @property {any} src2
-   * @property {any} missionBName
-   * @property {any} missionDetails
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
-   * @property {any} hearotMeyuchadot
-   * @property {any} mypos
-   * @property {any} valph
-   * @property {any} nhours
-   * @property {any} useraplyname
-   * @property {any} already
+   * @property {any} [timegramaDate]
+   * @property {any} [src]
+   * @property {any} [why]
+   * @property {any} [src2]
+   * @property {any} [missionBName]
+   * @property {any} [missionDetails]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [hearotMeyuchadot]
+   * @property {any} [mypos]
+   * @property {any} [valph]
+   * @property {any} [nhours]
+   * @property {any} [useraplyname]
+   * @property {any} [already]
    * @property {boolean} [allr]
    * @property {(payload: { x: any }) => void} [onHover] - Callback for hover event
    * @property {(payload: { alr: any, y: string }) => void} [onAgree] - Callback for agree event
@@ -525,7 +525,7 @@
             onclick={() => decline('f')}
             aria-label={$t('lev.cards.confirmDecline')}
           >
-            <No class="w-6 h-6" />
+            <No />
           </button>
         {/if}
 
@@ -555,7 +555,7 @@
           onclick={() => agree('f')}
           aria-label={$t('common.approve')}
         >
-          <Lev class="w-6 h-6" />
+          <Lev />
         </button>
       {/if}
     {:else if low == true}

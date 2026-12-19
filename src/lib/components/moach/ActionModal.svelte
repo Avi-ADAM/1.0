@@ -77,13 +77,13 @@
         {:else if a == 5}
           <Betaha {who} {bmiData} />
         {:else if a == 6}
-          <OpenM {who} {projectName} {omiData} />
+          <OpenM {who} {omiData} />
         {:else if a == 7}
           <div class="min-h-[400px] flex flex-col items-stretch">
             <Finisin {who} {fmiData} />
           </div>
         {:else if a === 9}
-          <ChooseM {bmiData} taskId={who} onClose={closer} />
+          <ChooseM onClose={closer} />
         {/if}
       </div>
     </DialogContent>

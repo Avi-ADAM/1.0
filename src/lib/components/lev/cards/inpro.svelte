@@ -23,29 +23,29 @@
    * @typedef {Object} Props
    * @property {number} [x]
    * @property {any} [tasks]
-   * @property {any} src
-   * @property {any} projectName
-   * @property {any} already
-   * @property {any} zman
-   * @property {any} hearotMeyuchadot
+   * @property {any} [src]
+   * @property {any} [projectName]
+   * @property {any} [already]
+   * @property {any} [zman]
+   * @property {any} [hearotMeyuchadot]
    * @property {number} [status]
-   * @property {any} dueDateOrCountToDedline
-   * @property {any} missionName
+   * @property {any} [dueDateOrCountToDedline]
+   * @property {any} [missionName]
    * @property {any} [missionId] - mesimabetahalich id (archive/edit proposal target)
    * @property {any} [projectId] - the rikma, for the subsistence-stipend proposal
    * @property {any} [myId] - the signed-in member, who would receive the stipend
-   * @property {any} link
-   * @property {any} missionDetails
-   * @property {any} hoursdon
-   * @property {any} hourstotal
+   * @property {any} [link]
+   * @property {any} [missionDetails]
+   * @property {any} [hoursdon]
+   * @property {any} [hourstotal]
    * @property {any} [perhour]
-   * @property {any} show
-   * @property {any} running
-   * @property {any} linkDescription
+   * @property {any} [show]
+   * @property {any} [running]
+   * @property {any} [linkDescription]
    * @property {number} [lapse]
    * @property {boolean} [low]
    * @property {boolean} [iskvua]
-   * @property {any} storeTimer
+   * @property {any} [storeTimer]
    * @property {boolean} [isVisible]
    * @property {any} [startDate]
    * @property {number} [noOfusers]
@@ -195,6 +195,7 @@
       ? new Date(dueDateOrCountToDedline)
       : null
   );
+  /** @type {Intl.DateTimeFormatOptions} */
   const options = {
     weekday: 'long',
     year: 'numeric',

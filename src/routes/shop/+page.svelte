@@ -30,12 +30,14 @@
 
   let regHref = $derived(registerHref($locale, '/shop'));
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const PATHS = [
     { key: 'p1', icon: 'store', href: '#template' },
     { key: 'p2', icon: 'link', href: '#template' },
     { key: 'p3', icon: 'ai', href: '#mcp' }
   ];
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const FLOW_STEPS = [
     { key: 'flow1', icon: 'cart' },
     { key: 'flow2', icon: 'link' },
@@ -43,18 +45,21 @@
     { key: 'flow4', icon: 'split' }
   ];
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const TEMPLATE_STEPS = [
     { key: 's1', icon: 'product', num: '1' },
     { key: 's2', icon: 'card', num: '2' },
     { key: 's3', icon: 'store', num: '3' }
   ];
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const PAYMENT_MODES = [
     { key: 'pay1', icon: 'card' },
     { key: 'pay2', icon: 'receipt' },
     { key: 'pay3', icon: 'link' }
   ];
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const TEMPLATE_FEATURES = [
     { key: 'f1', icon: 'store' },
     { key: 'f2', icon: 'product' },
@@ -64,6 +69,7 @@
     { key: 'f6', icon: 'table' }
   ];
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const BACKEND_PILLARS = [
     { key: 'b1', icon: 'votes' },
     { key: 'b2', icon: 'split' },
@@ -73,6 +79,7 @@
 
   const COMPARE_ROWS = ['c1', 'c2', 'c3', 'c4'];
 
+  /** @type {Array<{ key: string, icon: any, [k: string]: any }>} */
   const AUTOMATION_BLOCKS = [
     { key: 'a1', icon: 'tasks' },
     { key: 'a2', icon: 'resource' },

@@ -60,7 +60,10 @@
   //  - otherwise → proposeOnOpenMashaabim (the action checks membership server-side
   //    and routes: member → Path D / project round; non-member → Path B / candidate).
   async function handleNegoSubmit({ newValues }) {
-    let action, params;
+    /** @type {import('$lib/client/actionClient').ActionKey} */
+    let action;
+    /** @type {any} */
+    let params;
     if (myRoundProposedBy === 'project') {
       action = 'candidateCounterOnAskm';
       params = {
@@ -83,7 +86,7 @@
     }
     const result = await executeAction(action, params);
     if (!result.success) {
-      throw new Error(result.error || `${action} failed`);
+      throw new Error(String(result.error || `${action} failed`));
     }
     // A first candidacy (not a counter on one I already have) gets its opening words.
     if (action === 'proposeOnOpenMashaabim') promptOpening(result, { name: mashName ?? '', projectName });
@@ -174,21 +177,21 @@
    * @typedef {Object} Props
    * @property {boolean} [isVisible]
    * @property {boolean} [modal]
-   * @property {any} coinlapach
+   * @property {any} [coinlapach]
    * @property {boolean} [low]
    * @property {any} [messege]
    * @property {boolean} [shows]
-   * @property {any} kindOf
-   * @property {any} deadLine
-   * @property {any} sqedualedf
+   * @property {any} [kindOf]
+   * @property {any} [deadLine]
+   * @property {any} [sqedualedf]
    * @property {any} [sqadualedf] - end date (recurring expense window end)
    * @property {boolean} [recurring] - recurring monthly/yearly expense
    * @property {number} [cycleSize] - every N months/years
-   * @property {any} projectName
-   * @property {any} mashName
-   * @property {any} descrip
-   * @property {any} src
-   * @property {any} projectId
+   * @property {any} [projectName]
+   * @property {any} [mashName]
+   * @property {any} [descrip]
+   * @property {any} [src]
+   * @property {any} [projectId]
    * @property {string} [linki]
    * @property {number} [oid]
    * @property {string} [spnot]
@@ -198,9 +201,9 @@
    * @property {number} [total]
    * @property {any} [askedarr]
    * @property {any} [declineddarra]
-   * @property {any} id
-   * @property {any} i
-   * @property {any} restime
+   * @property {any} [id]
+   * @property {any} [i]
+   * @property {any} [restime]
    * @property {boolean} [already]
    * @property {boolean} [cards]
    * @property {any} [chat]
@@ -427,7 +430,6 @@
   myp={myp}
   {already}
   {deadLine}
-  {sqedualedf}
   {sqadualedf}
   {kindOf}
   {recurring}

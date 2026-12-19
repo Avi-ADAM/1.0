@@ -56,7 +56,7 @@
               const endDate = timeEntry.stop ? new Date(timeEntry.stop) : new Date();
               
               // חישוב משך הזמן
-              const duration = (endDate - startDate) / (1000 * 60 * 60); // בשעות
+              const duration = (endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60); // בשעות
               
               processedEvents.push({
                 id: `${timer.id}-${index}`,

@@ -95,7 +95,7 @@ export async function initialForum (all = false,ids = [],myId = 0){
   /** @type {Record<string, any>} */
   let arg = {};
   if(all == true){
-    if (!myId || myId === false) {
+    if (!myId) {
       console.warn('[initialForum] Skipping: no valid user id');
       return;
     }
@@ -429,7 +429,7 @@ export function addMes(
   pending = true,
   sentByMe = true,
   pic = '',
-  date = Date.now(),
+  date = /** @type {number | Date} */ (Date.now()),
   messageId = 0,
   username = ""
 ) {

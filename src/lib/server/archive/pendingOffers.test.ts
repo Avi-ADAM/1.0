@@ -292,6 +292,7 @@ describe('applyObjectChange — an edit under a pending candidacy', () => {
     openCycleIds: [],
     openDecisionIds: [],
     origin: null,
+    finnishedMissionRows: [],
   });
 
   /** Answers the snapshot read, then records what the applier writes. */

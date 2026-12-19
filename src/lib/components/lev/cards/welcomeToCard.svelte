@@ -75,12 +75,12 @@ z-index: 9999;"
         >
           <Confetti
             rounded
-            size="30"
+            size={30}
             x={[-5, 5]}
             y={[-5, 5]}
             delay={[0, 50]}
-            amount="200"
-            duration="20000"
+            amount={200}
+            duration={20000}
             colorArray={[
               'url(/brand/icon-coin.svg)'
             ]}
@@ -91,8 +91,8 @@ z-index: 9999;"
             x={[-5, 5]}
             y={[-5, 5]}
             delay={[550, 550]}
-            duration="15000"
-            amount="2000"
+            duration={15000}
+            amount={2000}
             colorRange={[120, 240]}
             fallDistance="100vh"
           />
@@ -101,8 +101,8 @@ z-index: 9999;"
             x={[-5, 5]}
             y={[-5, 5]}
             delay={[1000, 1050]}
-            duration="15000"
-            amount="200"
+            duration={15000}
+            amount={200}
             colorRange={[240, 360]}
             fallDistance="100vh"
           />
@@ -110,8 +110,8 @@ z-index: 9999;"
             x={[-5, 5]}
             y={[0, 0.1]}
             delay={[500, 2000]}
-            duration="15000"
-            amount="200"
+            duration={15000}
+            amount={200}
           />
         </div>
   {/if}

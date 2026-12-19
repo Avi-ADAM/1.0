@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
+  import { onDestroy, onMount, tick } from 'svelte';
   import { get } from 'svelte/store';
   import {
     Crosshair,
@@ -169,15 +169,17 @@
       loadingMap = false;
       mapError = get(t)('location.error_map_failed');
     }
+  });
 
-    return () => {
-      if (geocodeTimer) clearTimeout(geocodeTimer);
-      geocodeController?.abort();
-      marker?.remove();
-      map?.remove();
-      marker = null;
-      map = null;
-    };
+  // This teardown used to be returned from the async onMount above, and Svelte
+  // ignores a cleanup returned through a promise: the map was never removed.
+  onDestroy(() => {
+    if (geocodeTimer) clearTimeout(geocodeTimer);
+    geocodeController?.abort();
+    marker?.remove();
+    map?.remove();
+    marker = null;
+    map = null;
   });
 
   function updateValue(patch: Partial<LocationValue>) {

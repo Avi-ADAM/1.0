@@ -50,7 +50,6 @@
     </Svg>
      <Html>
       <Tooltip
-        dataset={chartData}
       />
     </Html>
   </LayerCake>

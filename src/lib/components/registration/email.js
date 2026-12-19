@@ -1,7 +1,7 @@
 import { writable } from "svelte/store";
 
-export const email = writable('');   
+export const email = writable(/** @type {any} */ (''));   
 
 export const updateEmail = () => {
-    email.set()
+    email.set(undefined)
 }

@@ -20,13 +20,13 @@
    * @property {string} productName - The name of the product
    * @property {number} availableQuantity - Available quantity of the product
    * @property {number} price - Price per unit
-   * @property {'monthly' | 'yearly' | 'total' | 'unlimited'} kindOf - Type of sale
+   * @property {'monthly' | 'yearly' | 'total' | 'unlimited' | string} [kindOf] - Type of sale
    * @property {string | null} [currency]
-   * @property {string} projectId - The ID of the project
+   * @property {string|number} projectId - The ID of the project
    * @property {Array<{id: string, attributes: {username: string}}>} projectUsers - Users in the project
    * @property {number} [each] - Price per unit (bindable)
    * @property {boolean} [kindUlimit] - Whether unlimited kind is allowed
-   * @property {() => number} [onStart] - Callback when sale operation starts, returns operation ID
+   * @property {() => number | void} [onStart] - Callback when sale operation starts, may return an operation ID
    * @property {(payload: { id: any; in: any; un: any; matana: any }, operationId?: number) => void} [onDone] - Callback when sale is successfully added with quantity update
    * @property {() => void} [onDoners] - Callback when sale is successfully added without quantity update
    * @property {(error?: string, operationId?: number) => void} [onError] - Callback when an error occurs
@@ -90,6 +90,7 @@
   let holderIsMe = $derived(meId != null && holderId !== '' && holderId === String(meId));
 
   function find_user_id(user_name_arr) {
+    /** @type {number | string} */
     let id = 0;
     for (let i = 0; i < projectUsers.length; i++) {
       if (projectUsers[i].attributes.username === user_name_arr[0]) {
@@ -236,7 +237,7 @@
         let b = new Date(datef);
         
         // חישוב מספר הימים בפועל בין התאריכים
-        const days = Math.ceil((b - a) / (1000 * 60 * 60 * 24));
+        const days = Math.ceil((b.getTime() - a.getTime()) / (1000 * 60 * 60 * 24));
         
         if (kindOf == 'monthly') {
           // חישוב כמות חודשים כחלק עשרוני (חלוקה ב-30 ימים)

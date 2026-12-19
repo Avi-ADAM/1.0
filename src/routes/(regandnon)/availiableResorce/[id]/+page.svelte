@@ -231,6 +231,7 @@
     }
 
 
+    /** @type {{ askedarr?: any[], alr?: boolean, data: any }} */
     let { askedarr = [], alr = $bindable(false), data } = $props();
   provideRikmaCurrency(() => data.alld?.project?.data ? rikmaCurrency(data.alld.project.data) : data.alld?.ratson?.data?.attributes?.entryCurrency);
     console.log(data);
@@ -542,7 +543,7 @@
                                                 <button onclick={tochoos} class="bg-gradient-to-br hover:from-gra hover:via-grb hover:via-gr-c hover:via-grd hover:to-gre from-barbi to-mpink  text-gold hover:text-barbi font-bold py-2 px-4 rounded-full">{$t('pages.availResource.choosee')}</button>
                                             {:else if alrr == false}
                                                 <div class="w-full max-w-md flex flex-col items-center gap-3">
-                                                    {#if loading == true || loading !=true && mash.length >0}
+                                                    {#if loading == true || mash.length >0}
                                                         <div class="w-full">
                                                             <MultiSelect {loading} --sms-open-z-index=4 --sms-options-max-height="10vh" --sms-text-color="var(--barbi-pink)" --sms-max-width="100%" bind:selected maxSelect={1} placeholder={$t('pages.availResource.plh')} noMatchingOptionsMsg={$t('pages.availResource.nom')} options={mash.map(c => c.attributes.name)} />
                                                         </div>

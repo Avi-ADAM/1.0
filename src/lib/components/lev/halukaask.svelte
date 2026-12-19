@@ -14,20 +14,20 @@
    * @property {any} [hervach]
    * @property {any} [sales]
    * @property {any} [mypos]
-   * @property {any} coinlapach
+   * @property {any} [coinlapach]
    * @property {any} [whyno]
    * @property {string} [projectName]
    * @property {string} [name]
    * @property {string} [src]
-   * @property {any} projectId
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} noofusersWaiting
-   * @property {any} noofusers
+   * @property {any} [projectId]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [noofusers]
    * @property {boolean} [already]
-   * @property {any} created_at
-   * @property {any} pendId
-   * @property {any} users
+   * @property {any} [created_at]
+   * @property {any} [pendId]
+   * @property {any} [users]
    * @property {any} [diun]
    * @property {any} [order]
    * @property {boolean} [cards]
@@ -154,21 +154,6 @@
     });
   }
 
-  function objToString(obj) {
-    let str = '';
-    for (let i = 0; i < obj.length; i++) {
-      for (const [p, val] of Object.entries(obj[i])) {
-        if ((typeof val == 'number') | 'boolean') {
-          str += `{${p}:${val}\n}`;
-        } else if (typeof val == 'string') {
-          str += `{${p}:"${val}"\n}`;
-        } else if (typeof val == 'null') {
-          str += `{${p}:${val.map((c) => c.id)}\n}`;
-        }
-      }
-    }
-    return str;
-  }
   async function agree(alr) {
     if (alr == 'alr') {
       alert('soon');
@@ -230,7 +215,7 @@
         // Not all users approved yet — add partial vote
         try {
           const voteParams = {
-            type: 'tosplit',
+            type: /** @type {'tosplit'} */ ('tosplit'),
             id: pendId,
             projectId,
             existingComponentData: priorVotes,

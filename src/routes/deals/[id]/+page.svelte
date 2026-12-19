@@ -42,6 +42,11 @@
   const due = $derived(data.due ?? null);
   const totalCost = $derived(due ? due.due : (deal?.totalCost ?? 0));
   const paid = $derived(due ? due.paid : (deal?.paid ?? 0));
+  // The work itself (QA C-21): a wish deal's parts are its due lines, and the
+  // providers' own notes come with the page. Other deals keep what they had.
+  // A deal for a customer off the site (PLAN_OFFSITE_CLIENT P1): its work is the BOM of
+  // its product, read by the page's loader — measured the same way as a wish deal's.
+  const offsite = $derived(data.offsite ?? null);
   // On a fixed price the parts split the price inside the rikma; they are not its cost (P4).
   const costBreakdown = $derived(
     due && due.track !== 'fixed'
@@ -153,11 +158,6 @@
    * confirm receiving their part in full. */
   const offers = $derived(data.offers ?? null);
 
-  // The work itself (QA C-21): a wish deal's parts are its due lines, and the
-  // providers' own notes come with the page. Other deals keep what they had.
-  // A deal for a customer off the site (PLAN_OFFSITE_CLIENT P1): its work is the BOM of
-  // its product, read by the page's loader — measured the same way as a wish deal's.
-  const offsite = $derived(data.offsite ?? null);
   const measured = $derived(!!due || (offsite?.missions.length ?? 0) > 0);
   const missionList = $derived(due ? missionsFromDue(due) : offsite?.missions.length ? offsite.missions : (deal?.missionList ?? []));
   const missions = $derived(measured ? missionCounts(missionList) : (deal?.missions ?? { done: 0, inProgress: 0, total: 0 }));

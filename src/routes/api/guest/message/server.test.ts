@@ -75,7 +75,7 @@ const goodBody = {
 };
 
 /** @returns the thrown SvelteKit error's status, or 0 if it resolved. */
-async function statusOf(promise: Promise<unknown>) {
+async function statusOf(promise: unknown) {
   try {
     await promise;
     return 0;

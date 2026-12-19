@@ -111,7 +111,7 @@ export const delegateToAgentTool = createTool({
       console.log(`✅ ${agentType} agent completed:`, result.text);
 
       // Extract any tool results from the specialized agent
-      let toolResults = {};
+      let toolResults: Record<string, any> = {};
       if (result.response && result.response.messages) {
         const toolMessages = result.response.messages.filter(
           (msg: any) => msg.role === 'tool'

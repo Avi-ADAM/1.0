@@ -116,7 +116,7 @@
       if (result.type === 'success' && result.data?.success) {
         // Full browser navigation so the auth cookies set by the action
         // are definitely in the cookie jar before the next request.
-        window.location.href = result.data.redirectTo || fallbackDest;
+        window.location.href = /** @type {string} */ (result.data.redirectTo || fallbackDest);
       } else {
         // Wrong password / server error — surface the message on the page.
         await update();

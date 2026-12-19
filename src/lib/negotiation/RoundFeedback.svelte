@@ -4,6 +4,7 @@
 <script>
   import { t } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
+  /** @type {{ topic?: string, positions?: any[], userPosition?: any, currentRound?: number, maxRounds?: number, onContinue?: (e?: any) => void, onClose?: (e?: any) => void }} */
   let {
     topic = '',
     positions = [],

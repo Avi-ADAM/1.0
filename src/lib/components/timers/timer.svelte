@@ -22,7 +22,7 @@
     project,
     linke,
     missionId,
-    hoursAssigned,
+    hoursAssigned = undefined,
     tx // Add tx to props
   } = $props();
 

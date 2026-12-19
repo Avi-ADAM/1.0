@@ -283,7 +283,7 @@ export async function POST({ request, cookies, locals }) {
 				},
 				signal: controller.signal
 			},
-			{ onRetry: (err) => console.warn(`[${queId}] Strapi connect failed (${err?.cause?.code ?? err?.code}) — retrying once`) }
+			{ onRetry: (err) => { const e = /** @type {any} */ (err); console.warn(`[${queId}] Strapi connect failed (${e?.cause?.code ?? e?.code}) — retrying once`); } }
 		);
 
 		clearTimeout(timeoutId);

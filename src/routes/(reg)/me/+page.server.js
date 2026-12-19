@@ -50,7 +50,7 @@ export async function load({ locals, fetch, depends }) {
   const lang = locals.lang || 'he';
 
   // No valid session → straight to login (server-side, JWT never leaves cookie)
-  if (!tok || tok === false || !uid || uid === false) {
+  if (!tok || !uid) {
     throw redirect(303, '/login');
   }
 

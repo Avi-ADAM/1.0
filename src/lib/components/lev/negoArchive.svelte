@@ -24,7 +24,7 @@
   /**
    * @typedef {Object} Props
    * @property {boolean} open
-   * @property {any} archive - the ArchiveDecisionView from the card
+   * @property {any} [archive] - the ArchiveDecisionView from the card
    * @property {string} projectId
    * @property {() => void} [onClose]
    * @property {() => void} [onSent]

@@ -285,7 +285,7 @@ async function syncNamespace(
                 metadata: {
                     label: item.label,
                     enrichedLabel: item.enrichedLabel,
-                    category: namespace as string,
+                    category: namespace,
                     strapiId: item.id,
                 },
             };

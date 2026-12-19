@@ -31,7 +31,7 @@ async function loadNameScripts(uid, fetch) {
 
 export async function load(event) {
   const [base, nameScripts] = await Promise.all([
-    meLoad(event),
+    meLoad(/** @type {any} */ (event)),
     loadNameScripts(event.locals.uid, event.fetch)
   ]);
   return { ...base, nameScripts, ownAiKeyEnabled: ownKeysEnabled() };

@@ -21,7 +21,7 @@ describe('acceptanceEffectAsAdmin', () => {
     const send = vi.fn(async () => ({ data: { openMission: { data: { id: '9', attributes: { howMeny: '3', mesimabetahaliches: { data: [seat] }, asks: { data: [] } } } } } }));
     const e = await acceptanceEffectAsAdmin(send, '9');
     expect(e).toMatchObject({ archiveOpenMission: false, archiveSiblingAsks: false, remainingAfter: 1, degraded: false });
-    expect(String(send.mock.calls[0][0])).toContain('openMission(id: "9")');
+    expect(String((send.mock.calls as any[])[0][0])).toContain('openMission(id: "9")');
   });
 
   it('closes on the last seat', async () => {

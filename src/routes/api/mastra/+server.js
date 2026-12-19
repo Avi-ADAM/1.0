@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import { t, locale, loadTranslations } from '$lib/translations';
-import { createEnhancedBotAgent } from '../../../mastra/agents/reg-bot.ts';
-import { createUnregisteredBotAgent } from '../../../mastra/agents/nonreg-bot.ts';
-import { DEFAULT_AGENT_MAX_STEPS } from '../../../mastra/lib/agent-response.ts';
+import { createEnhancedBotAgent } from '../../../mastra/agents/reg-bot';
+import { createUnregisteredBotAgent } from '../../../mastra/agents/nonreg-bot';
+import { DEFAULT_AGENT_MAX_STEPS } from '../../../mastra/lib/agent-response';
 import { env } from '$env/dynamic/private';
 import { setMcpContext, clearMcpContext } from '$lib/server/mcpContext';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
@@ -104,7 +104,7 @@ export async function POST({ request, fetch, locals }) {
 
       for (const toolMessage of toolMessages) {
         console.log('Tool message content:', toolMessage.content);
-        for (const toolResult of toolMessage.content) {
+        for (const toolResult of /** @type {any[]} */ (toolMessage.content)) {
           console.log('Tool result:', toolResult.toolName, toolResult.output);
           if (
             toolResult.toolName === 'navigateToPageTool' &&
