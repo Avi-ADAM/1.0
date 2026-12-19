@@ -3,7 +3,7 @@
   import Plus from "$lib/celim/plus.svelte";
   import { quintOut } from "svelte/easing";
   import { slide } from "svelte/transition";
-  let { tasks = [], onNew } = $props();
+  let { tasks = [], onNew = undefined } = $props();
 </script>
    {#key tasks}
    <div  class="w-full border-b-2 border-x-2 border-gold">

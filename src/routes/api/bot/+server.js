@@ -213,7 +213,9 @@ export async function POST({ request, fetch, cookies, locals }) {
           const timerId = activeTimer?.data?.id || 0;
           const projectId = missionData?.data?.mesimabetahalich?.data?.attributes?.project?.data?.id;
           if (!projectId) throw new Error(`Project ID not found for mission ${missionId}`);
-          await startTimer(activeTimer, missionId, user.id, projectId, timerId, false, fetch);
+          // Argument order is (…, projectId, fetch, timerId, isSer); this call had
+          // timerId where fetch goes, so starting a timer from the bot threw.
+          await startTimer(activeTimer, missionId, user.id, projectId, fetch, timerId, false);
           return json({ reply: tr('bot.timerStarted', { missionName }) });
         }
         return json({ reply: tr('bot.clarifyStart') });

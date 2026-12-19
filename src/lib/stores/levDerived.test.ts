@@ -17,7 +17,7 @@ describe('finalSwiperArray', () => {
     pendsStore.set([]);
     mtahaStore.set([]);
     projectsStore.set([]);
-    milon.set({
+    milon.set(<any>{
       hachla: true,
       fiap: true,
       welc: true,

@@ -11,7 +11,7 @@ import { lang } from '$lib/stores/lang.js'
   /**
    * @typedef {Object} Props
    * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} kindOf
+   * @property {any} [kindOf]
    * @property {any} [lebel]
    * @property {any} [kindOfb]
    * @property {boolean} [long]

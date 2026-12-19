@@ -30,43 +30,43 @@
   /**
    * @typedef {Object} Props
    * @property {any} [negopendmissions]
-   * @property {any} descrip
-   * @property {any} projectName
-   * @property {any} name1
-   * @property {any} hearotMeyuchadot
+   * @property {any} [descrip]
+   * @property {any} [projectName]
+   * @property {any} [name1]
+   * @property {any} [hearotMeyuchadot]
    * @property {number} [noofhours]
    * @property {number} [perhour]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {any} [uids]
    * @property {any} [what]
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} noofusersWaiting
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersWaiting]
    * @property {number} [total]
-   * @property {any} noofusers
-   * @property {any} already
-   * @property {any} mypos
-   * @property {any} missionId
-   * @property {any} skills
-   * @property {any} tafkidims
-   * @property {any} workways
-   * @property {any} vallues
-   * @property {any} publicklinks
+   * @property {any} [noofusers]
+   * @property {any} [already]
+   * @property {any} [mypos]
+   * @property {any} [missionId]
+   * @property {any} [skills]
+   * @property {any} [tafkidims]
+   * @property {any} [workways]
+   * @property {any} [vallues]
+   * @property {any} [publicklinks]
    * @property {string} [privatlinks]
-   * @property {any} mdate
-   * @property {any} mdates
+   * @property {any} [mdate]
+   * @property {any} [mdates]
    * @property {number} [stepState]
-   * @property {any} pendId
+   * @property {any} [pendId]
    * @property {any} [bridgeSourceId] - the bridge's source row when there is no pending proposal yet (the open listing's id)
    * @property {any} [users]
-   * @property {any} isKavua
+   * @property {any} [isKavua]
    * @property {number} [howMeny] - how many people the mission needs (PLAN_SHIFTS §2)
    * @property {boolean} [isshift] - the proposal carries a staffing plan
    * @property {number} [oldide] - last tg id, if non 0
-   * @property {any} timegramaId
+   * @property {any} [timegramaId]
    * @property {number} [ordern]
    * @property {boolean} [masaalr]
-   * @property {any} restime
+   * @property {any} [restime]
    * @property {any} [acts]
    * @property {any} [location]
    * @property {Function} [onClose]

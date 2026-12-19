@@ -17,7 +17,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} promo - the PromoDecisionView built by the extractor
+   * @property {any} [promo] - the PromoDecisionView built by the extractor
    * @property {string} projectId
    * @property {string} projectName
    * @property {string} [logoSrc]

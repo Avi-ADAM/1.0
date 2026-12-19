@@ -137,7 +137,7 @@
       <div class="chain-row">
 
         {#if showPmash}
-          {#if needsConnectorBefore('pmash')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('pmash')}<ChainConnector />{/if}
           <ChainNode
             label={$t('moach.chainResource.pmash')}
             name={chain.pmash.attributes?.name ?? chain.pmash.id}
@@ -151,7 +151,7 @@
         {/if}
 
         {#if showOpenMashaabim}
-          {#if needsConnectorBefore('open_mashaabim')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('open_mashaabim')}<ChainConnector />{/if}
           <ChainNode
             label={$t('moach.chainResource.open')}
             name={chain.openMashaabim.attributes?.name ?? chain.openMashaabim.id}
@@ -165,7 +165,7 @@
         {/if}
 
         {#if showAskms}
-          {#if needsConnectorBefore('askms')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('askms')}<ChainConnector />{/if}
           <div class="askms-node">
             <button
               type="button"
@@ -207,7 +207,7 @@
         {/if}
 
         {#if showMaap}
-          {#if needsConnectorBefore('maap')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('maap')}<ChainConnector />{/if}
           <ChainNode
             label={$t('moach.chainResource.approvalVote')}
             name={chain.maap.attributes?.name ?? chain.maap.id}
@@ -221,7 +221,7 @@
         {/if}
 
         {#if showRikmashes}
-          {#if needsConnectorBefore('rikmashes')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('rikmashes')}<ChainConnector />{/if}
           <div class="rikmashes-group">
             {#each chain.rikmashes as rikmash (rikmash.id)}
               <ChainNode

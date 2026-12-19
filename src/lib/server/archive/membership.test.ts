@@ -63,8 +63,9 @@ function target(over: Partial<ArchiveTarget> = {}): ArchiveTarget {
     openCycleIds: [],
     openDecisionIds: [],
     origin: null,
+    finnishedMissionRows: [],
     ...over,
-  };
+  } as ArchiveTarget;
 }
 
 describe('assessMembership — the last tie', () => {

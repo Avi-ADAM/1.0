@@ -10,7 +10,7 @@ export const projectTimersStore = writable({});
 /**
  * Fetch timers for a specific project and store them
  * @param {string} projectId - The project ID
- * @param {Function} fetch - Fetch function
+ * @param {typeof globalThis.fetch} fetch - Fetch function
  * @returns {Promise<void>}
  */
 export async function fetchProjectTimers(projectId, fetch) {

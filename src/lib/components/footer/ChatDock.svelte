@@ -18,7 +18,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} un
+   * @property {any} [un]
    * @property {number} [chatId]
    * @property {() => void} onClose
    */

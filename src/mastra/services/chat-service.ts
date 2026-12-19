@@ -120,7 +120,7 @@ export class ChatService {
     } = params;
 
     let agent: any;
-    let agentType = intent.type;
+    let agentType: string = intent.type;
 
     // Set per-request context for tools
     if (userId && fetchInstance) {

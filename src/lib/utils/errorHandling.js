@@ -7,7 +7,8 @@ import { toast } from 'svelte-sonner';
 
 /**
  * @typedef {Object} ErrorContext
- * @property {string} operation - Operation that failed
+ * @property {string} [operation] - Operation that failed
+ * @property {number} [available] - Units in stock, for the insufficient-quantity message
  * @property {string} [userId] - User ID
  * @property {string} [projectId] - Project ID
  * @property {string} [productId] - Product ID
@@ -32,7 +33,7 @@ export class ErrorHandler {
   /**
    * Handles and processes errors with context
    * @param {Error|string} error - Error to handle
-   * @param {ErrorContext} context - Error context
+   * @param {ErrorContext} [context] - Error context
    * @param {string} language - Language for error messages
    * @returns {ErrorResult} Processed error result
    */
@@ -61,8 +62,8 @@ export class ErrorHandler {
 
   /**
    * Processes raw error into structured error info
-   * @param {Error|string} error - Raw error
-   * @param {ErrorContext} context - Error context
+   * @param {(Error & { status?: number })|string} error - Raw error
+   * @param {ErrorContext} [context] - Error context
    * @returns {Object} Processed error info
    */
   processError(error, context) {
@@ -143,7 +144,7 @@ export class ErrorHandler {
    * Gets localized error message
    * @param {string} errorCode - Error code
    * @param {string} language - Language code
-   * @param {ErrorContext} context - Error context for dynamic messages
+   * @param {ErrorContext} [context] - Error context for dynamic messages
    * @returns {string} Localized error message
    */
   getErrorMessage(errorCode, language = 'he', context = {}) {

@@ -2,6 +2,7 @@
     import { page } from '$app/state';
     import { t, isRtl } from '$lib/translations';
 
+    /** @type {{ data: any, children: any }} */
     let {data,children} = $props()
 
     // The discussion this route shows (see +page.svelte: reference only — real

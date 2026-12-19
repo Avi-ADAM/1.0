@@ -204,7 +204,7 @@
       const start = new Date(startDate);
       const end = endDate ? new Date(endDate) : null;
 
-      if (end && !isNaN(start) && !isNaN(end) && end > start) {
+      if (end && !isNaN(start.getTime()) && !isNaN(end.getTime()) && end > start) {
         const days = Math.ceil(
           (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
         );

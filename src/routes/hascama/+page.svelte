@@ -25,7 +25,7 @@
     return: 'home.amana.fromReturn'
   };
 
-  let user = 0;
+  let user = /** @type {any} */ (0);
 
   onMount(async () => {
     // The agent screen is its own flow: none of the "you already started"

@@ -25,7 +25,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} stipend - the StipendDecisionView built by the extractor
+   * @property {any} [stipend] - the StipendDecisionView built by the extractor
    * @property {string} projectId
    * @property {string} projectName
    * @property {string} [logoSrc]

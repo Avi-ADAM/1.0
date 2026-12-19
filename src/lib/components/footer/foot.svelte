@@ -27,8 +27,8 @@
   let loading = false;
   /**
    * @typedef {Object} Props
-   * @property {any} un
-   * @property {any} idL
+   * @property {any} [un]
+   * @property {any} [idL]
    * @property {number} [chatId]
    * @property {boolean} [online]
    */

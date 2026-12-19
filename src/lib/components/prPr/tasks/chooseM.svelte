@@ -15,7 +15,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} taskId
+   * @property {any} [taskId]
    * @property {Array<any>} [bmiData]
    * @property {() => void} [onClose]
    */

@@ -32,7 +32,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} timer
+   * @property {any} [timer]
    * @property {boolean} [showSaveDialog]
    * @property {boolean} [showClearDialog]
    * @property {boolean} [showSaveFinal]

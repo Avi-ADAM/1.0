@@ -1,4 +1,7 @@
 <script>
+  // NOTE: kept as the string '1' it always was; svelte-multiselect checks
+  // `maxSelect === 1` for single-select mode, so this may be a bug to look at.
+  const maxSelectOne = /** @type {any} */ ('1');
   import { idPr } from '$lib/stores/idPr.js';
   import moment from 'moment';
   import { onMount } from 'svelte';
@@ -60,8 +63,8 @@
    * @typedef {Object} Props
    * @property {any} [bmiData]
    * @property {any} [proles]
-   * @property {any} id
-   * @property {any} misid
+   * @property {any} [id]
+   * @property {any} [misid]
    * @property {boolean} [fromMis]
    * @property {any} [editdata]
    * @property {any} [userMevatzeaId]
@@ -436,7 +439,7 @@
         {#if isPersonal == true}
           <MultiSelect
             bind:selected
-            maxSelect=1
+            maxSelect={maxSelectOne}
             placeholder={$t('mission.crtask.chooseMission')}
             options={bmiData.map(
               (it) =>

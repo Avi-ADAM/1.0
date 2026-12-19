@@ -15,7 +15,7 @@
   let calendar = $state();
   /**
    * @typedef {Object} Props
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {any} [timersData]
    * @property {boolean} [isLoading]
    * @property {(payload: { timerId: any; timerData: any; mesimabetahalich: any; }) => void} [onTimerClick]
@@ -430,7 +430,7 @@
                       </div>
                       {#if timeEntry.start && timeEntry.stop}
                         <span class="text-sm text-gray-600">
-                          {$t('project.timersCalendar.duration')}: {Math.round((new Date(timeEntry.stop) - new Date(timeEntry.start)) / (1000 * 60))} {$t('project.timersCalendar.minutes')}
+                          {$t('project.timersCalendar.duration')}: {Math.round((new Date(timeEntry.stop).getTime() - new Date(timeEntry.start).getTime()) / (1000 * 60))} {$t('project.timersCalendar.minutes')}
                         </span>
                       {/if}
                     </div>
@@ -527,7 +527,7 @@
                   </div>
                   {#if timeEntry.start && timeEntry.stop}
                     <span class="text-sm text-gray-600">
-                      {$t('project.timersCalendar.duration')}: {Math.round((new Date(timeEntry.stop) - new Date(timeEntry.start)) / (1000 * 60))} {$t('project.timersCalendar.minutes')}
+                      {$t('project.timersCalendar.duration')}: {Math.round((new Date(timeEntry.stop).getTime() - new Date(timeEntry.start).getTime()) / (1000 * 60))} {$t('project.timersCalendar.minutes')}
                     </span>
                   {/if}
                 </div>

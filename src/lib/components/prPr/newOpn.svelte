@@ -23,7 +23,7 @@
    * @typedef {Object} Props
    * @property {any} [omiData]
    * @property {number|string} [who] - a mission id to show alone, or 0 for the list
-   * @property {any} projectName
+   * @property {any} [projectName]
    * @property {string} [projectId]
    */
 

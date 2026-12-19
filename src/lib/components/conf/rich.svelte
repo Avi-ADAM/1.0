@@ -152,7 +152,7 @@ const result = {
   /**
    * @typedef {Object} Props
    * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} text
+   * @property {any} [text]
    * @property {any} [old]
    * @property {any} [lebel]
    * @property {any} [textb]
@@ -176,7 +176,7 @@ const result = {
   
   let htmlon = $state(``);
   
-  let outjson = $state([])
+  let outjson = $state(/** @type {any} */ ([]))
   onMount(() => {
     editor = new Editor({     
       parseOptions: {
@@ -206,10 +206,10 @@ const result = {
     } else {
         showJson = true;
         console.log("!==",text, textb,outjson,showJson);
-      const oldJSON = generateJSON(text);
-      const newJSON = generateJSON(textb);
-      const result = diffTiptapAndHighlight(oldJSON, newJSON);
-      outjson = result;
+      // diffTiptapAndHighlight takes the two HTML strings and parses them itself.
+      // This used to call generateJSON(text) with no extensions, which throws,
+      // so a changed text never showed its diff here.
+      outjson = diffTiptapAndHighlight(text, textb);
       console.log("!==",text, textb,outjson);
     }
   });

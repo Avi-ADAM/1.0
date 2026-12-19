@@ -9,7 +9,19 @@
 
   // ─── Props ────────────────────────────────────────────────────────────────────
 
-  /** @type {$props} */
+  /**
+   * @typedef {Object} Props
+   * @property {any[]} [roles1]
+   * @property {number | string} [mid]
+   * @property {any[]} [rn]
+   * @property {boolean} [addS]
+   * @property {string} [color]
+   * @property {(payload: any) => void} [onAddnewskill]
+   * @property {(payload?: any) => void} [onB]
+   * @property {boolean} [nobr] - Passed by some callers but read from the constant below, not from here.
+   */
+
+  /** @type {Props} */
   let {
     roles1 = $bindable([]),
     mid = -1,
@@ -20,7 +32,7 @@
     onB
   } = $props();
 
-  export const nobr = true;
+  export const nobr = /** @type {boolean} */ (true);
 
   // ─── State ────────────────────────────────────────────────────────────────────
 

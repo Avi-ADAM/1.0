@@ -61,7 +61,7 @@
                 console.log("peace arrived")
 
    mtaha = mtaha.sort(function(a,b){
-  return b.timestamp - a.timestamp;
+  return b.timestamp.getTime() - a.timestamp.getTime();
 }).reverse();
   /*let old = $meAskMisMes
     old[mtahan[i].attributes.open_mission.data.id] =  mtaha[mtahan[i].attributes.open_mission.data.id]

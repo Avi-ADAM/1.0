@@ -5,7 +5,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} act - The act object (after reformatArray from onMount)
+   * @property {any} [act] - The act object (after reformatArray from onMount)
    * @property {boolean} open
    * @property {() => void} onClose
    */

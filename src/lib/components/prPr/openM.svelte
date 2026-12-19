@@ -147,7 +147,7 @@ function edit (id) {
       <th>{$t('moach.tables.totalMissionValue')}</th>
       {#each omiData as data, i}
       <td>
-      {#if data.attributes.perhour > 0 & data.attributes.noofhours > 0}
+      {#if data.attributes.perhour > 0 && data.attributes.noofhours > 0}
       
       <Money amount={data.attributes.perhour * data.attributes.noofhours} />
       

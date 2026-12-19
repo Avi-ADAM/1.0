@@ -16,7 +16,7 @@ let show2 = $state(false)
   /**
    * @typedef {Object} Props
    * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} text
+   * @property {any} [text]
    * @property {any} [old]
    * @property {any} [lebel]
    * @property {boolean} [long]
@@ -135,7 +135,7 @@ function checkAll(a, b) {
   <input type="text" oninput={(e)=>console.log(e)} id="des" name="des" bind:value={textb} class='input' required>
   {:else}
       <textarea name="des"  bind:value={textb}     
- type='text' class='input d' required></textarea>
+ class='input d' required></textarea>
   {/if}
   <label for="des" class='label' >{lebel}</label>
   <span class='line '></span>

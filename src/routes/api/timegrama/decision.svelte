@@ -79,7 +79,7 @@
       // PLAN_AGENT_WORK AW2 — the same applier as the unanimous-vote path.
       try {
         const out = await applyPlaybookDecision((qid, vars) => strapiClient.execute(qid, vars), String(decisionId), String(projectId));
-        if (!out.applied) console.warn('[timegrama/decision] playbook proposal matured but was not applied:', { decisionId, reason: out.reason });
+        if (!out.applied) console.warn('[timegrama/decision] playbook proposal matured but was not applied:', { decisionId, reason: 'reason' in out ? out.reason : undefined });
       } catch (e) {
         console.error('[timegrama/decision] playbook proposal matured but was not applied:', { decisionId, error: e });
       }

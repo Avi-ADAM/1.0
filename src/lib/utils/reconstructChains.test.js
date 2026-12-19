@@ -415,7 +415,7 @@ describe('reconstructMissionChains', () => {
   it('handles entities with missing attributes object gracefully', () => {
     const pendm = { id: 'p40' }; // no attributes at all
 
-    expect(() => reconstructMissionChains([pendm], [], [], [], [])).not.toThrow();
+    expect(() => reconstructMissionChains([/** @type {any} */ (pendm)], [], [], [], [])).not.toThrow();
   });
 
   // ── Acts linked via mesimabetahalich id ───────────────────────────────────

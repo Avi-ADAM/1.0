@@ -26,26 +26,26 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} projectName
-   * @property {any} src
-   * @property {any} name
-   * @property {any} descrip
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
-   * @property {any} hearotMeyuchadot
-   * @property {any} mypos
-   * @property {any} perhour
-   * @property {any} noofhours
+   * @property {any} [projectName]
+   * @property {any} [src]
+   * @property {any} [name]
+   * @property {any} [descrip]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [hearotMeyuchadot]
+   * @property {any} [mypos]
+   * @property {any} [perhour]
+   * @property {any} [noofhours]
    * @property {any} [skills]
    * @property {boolean} [isKavua]
    * @property {any} [tafkidims]
    * @property {any} [workways]
-   * @property {any} restime
-   * @property {any} createdAt
-   * @property {any} already
+   * @property {any} [restime]
+   * @property {any} [createdAt]
+   * @property {any} [already]
    * @property {boolean} [allr]
-   * @property {any} timegramaDate
+   * @property {any} [timegramaDate]
    * @property {any} [acts]
    * @property {(payload: { x: any }) => void} [onHover]
    * @property {(payload: { alr: any, y: string }) => void} [onAgree]
@@ -71,10 +71,10 @@
     mypos,
     perhour,
     noofhours,
-    skills = [],
+    skills = /** @type {any} */ ([]),
     isKavua = false,
-    tafkidims = [],
-    workways = [],
+    tafkidims = /** @type {any} */ ([]),
+    workways = /** @type {any} */ ([]),
     restime,
     createdAt,
     already = $bindable(),
@@ -96,7 +96,7 @@
     users = [],
     projectId,
     activeOrder = 0,
-    onProj,
+    onProj = undefined,
     pendId = null,
     howMeny = 1,
     isshift = false

@@ -20,8 +20,8 @@
    * @property {boolean} [low]
    * @property {boolean} [modal]
    * @property {boolean} [isVisible]
-   * @property {any} coinlapach
-   * @property {any} deadline
+   * @property {any} [coinlapach]
+   * @property {any} [deadline]
    * @property {any} [timegramaId]
    * @property {any} [timegramaDate]
    * @property {boolean} [timegramaDone]
@@ -31,42 +31,42 @@
    * @property {boolean} [recurring]
    * @property {number} [cycleSize]
    * @property {unknown} [backfill] - past cycles the proposer already paid ($lib/recurring/backfill)
-   * @property {any} projectName
-   * @property {any} openmissionName
-   * @property {any} myp
-   * @property {any} easy
-   * @property {any} price
-   * @property {any} useraplyname
+   * @property {any} [projectName]
+   * @property {any} [openmissionName]
+   * @property {any} [myp]
+   * @property {any} [easy]
+   * @property {any} [price]
+   * @property {any} [useraplyname]
    * @property {string} [src]
    * @property {string} [src2]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {string} [link]
    * @property {string} [linkU]
-   * @property {any} userId
+   * @property {any} [userId]
    * @property {string} [missionDetails]
-   * @property {any} name
+   * @property {any} [name]
    * @property {number} [noofpu]
-   * @property {any} publicklinks
-   * @property {any} privatlinks
-   * @property {any} hearotMeyuchadot
+   * @property {any} [publicklinks]
+   * @property {any} [privatlinks]
+   * @property {any} [hearotMeyuchadot]
    * @property {number} [nhours]
    * @property {number} [valph]
-   * @property {any} missId
-   * @property {any} id
-   * @property {any} openMid
+   * @property {any} [missId]
+   * @property {any} [id]
+   * @property {any} [openMid]
    * @property {number} [st]
    * @property {any} [declined]
-   * @property {any} noofusersWaiting
-   * @property {any} uids
-   * @property {any} what
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
+   * @property {any} [noofusersWaiting]
+   * @property {any} [uids]
+   * @property {any} [what]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
    * @property {boolean} [already]
-   * @property {any} pid
+   * @property {any} [pid]
    * @property {string} [stylef]
-   * @property {any} askId
-   * @property {any} users
-   * @property {any} spid
+   * @property {any} [askId]
+   * @property {any} [users]
+   * @property {any} [spid]
    * @property {boolean} [cards]
    * @property {any} [chat]
    * @property {number} [order]
@@ -242,7 +242,7 @@
       users
     });
     if (!result.success) {
-      throw new Error(result.error || 'counterOnAskm failed');
+      throw new Error(String(result.error || 'counterOnAskm failed'));
     }
   }
 
@@ -489,7 +489,7 @@
   let isOpen = $state(false),
     diunm = $state(false),
     masa = $state(false),
-    loading = false;
+    loading = /** @type {boolean} */ (false);
   const close = () => {
     if (provideOpen || optionsOpen || (awaitingMyResource && masa)) {
       provideOpen = false;

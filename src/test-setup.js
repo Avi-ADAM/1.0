@@ -32,7 +32,7 @@ const localStorageMock = {
   removeItem: vi.fn(),
   clear: vi.fn(),
 };
-global.localStorage = localStorageMock;
+global.localStorage = /** @type {any} */ (localStorageMock);
 
 // Mock fetch
 global.fetch = vi.fn();

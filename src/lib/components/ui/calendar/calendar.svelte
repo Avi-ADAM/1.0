@@ -7,8 +7,8 @@
 		ref = $bindable(null),
 		value = $bindable(),
 		placeholder = $bindable(),
-		class: className,
-		weekdayFormat = "short",
+		class: className = undefined,
+		weekdayFormat = /** @type {"short" | "long" | "narrow"} */ ("short"),
 		...restProps
 	} = $props();
 </script>

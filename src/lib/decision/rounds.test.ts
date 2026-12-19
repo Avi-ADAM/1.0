@@ -105,14 +105,14 @@ describe('terms', () => {
       ['timtoM', { restime: 'nsh' }],
       ['vallueles', { ids: ['1'] }]
     ] as const) {
-      const vars = termsToDecisionVars(kind, terms);
+      const vars = termsToDecisionVars(kind, terms as any);
       const back = termsFromDecision(
         kind,
         Object.fromEntries(
           Object.entries(vars).map(([k, val]) => [k, Array.isArray(val) ? { data: val.map((id) => ({ id })) } : val])
         )
       );
-      expect(sameTerms(back, terms)).toBe(true);
+      expect(sameTerms(back, terms as any)).toBe(true);
     }
   });
 

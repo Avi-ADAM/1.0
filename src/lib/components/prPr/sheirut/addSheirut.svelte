@@ -77,7 +77,7 @@
 
         <div dir="{$isRtl ? 'rtl' : 'ltr'}" class='textinput'>
               <textarea name="es"  bind:value={descrip}    
-             type='text' class='input d' required ></textarea>
+             class='input d' required ></textarea>
               <label style:right={$isRtl ? "0" : "none"} style:left={$isRtl ? "none" : "0"} for="es" class='label'>{$t('project.sheirut.description')}</label>
               <span class='line'></span>
         </div>

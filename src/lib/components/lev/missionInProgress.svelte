@@ -17,35 +17,35 @@
   /**
    * @typedef {Object} Props
    * @property {boolean} [isVisible]
-   * @property {any} coinlapach
-   * @property {any} stname
+   * @property {any} [coinlapach]
+   * @property {any} [stname]
    * @property {boolean} [modal]
    * @property {boolean} [iskvua]
    * @property {boolean} [low]
-   * @property {number} [status] - tween store
+   * @property {any} [status] - a number, normalised below into the [value] array the RangeSlider binds
    * @property {any} [tasks]
-   * @property {any} restime
+   * @property {any} [restime]
    * @property {number} [tx]
    * @property {string} [dueDateOrCountToDedline]
    * @property {string} [projectName]
    * @property {string} [missionName]
    * @property {string} [missionDetails]
-   * @property {any} hearotMeyuchadot
+   * @property {any} [hearotMeyuchadot]
    * @property {string} [src]
    * @property {string} [link]
    * @property {string} [linkDescription]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {string} [linkP]
-   * @property {any} hourstotal
+   * @property {any} [hourstotal]
    * @property {number} [hoursdon]
-   * @property {any} mId
-   * @property {any} missId - add in gr
-   * @property {any} noofpu - addtopr
-   * @property {any} pu
-   * @property {any} perhour
-   * @property {any} usernames
-   * @property {any} zman
-   * @property {any} oldzman
+   * @property {any} [mId]
+   * @property {any} [missId] - add in gr
+   * @property {any} [noofpu] - addtopr
+   * @property {any} [pu]
+   * @property {any} [perhour]
+   * @property {any} [usernames]
+   * @property {any} [zman]
+   * @property {any} [oldzman]
    * @property {number} [lapse]
    * @property {boolean} [cards]
    * @property {(payload: { id: any }) => void} [onProj]
@@ -771,7 +771,7 @@
               <RangeSlider
                 bind:values={status}
                 suffix="%"
-                pipstep="20"
+                pipstep={20}
                 float
                 pips
                 all="label"
@@ -852,7 +852,7 @@
                           <RangeSlider
                             bind:values={task.attributes.status}
                             suffix="%"
-                            pipstep="20"
+                            pipstep={20}
                             float
                             pips
                             all="label"

@@ -7,11 +7,11 @@
  // import Dateandtimeinput from './dateandtimeinput.svelte';
   /**
    * @typedef {Object} Props
-   * @property {any} start
-   * @property {any} finnish
+   * @property {any} [start]
+   * @property {any} [finnish]
    * @property {any} [startplaceholder]
    * @property {any} [finnishplaceholder]
-   * @property {string} [dir]
+   * @property {'rtl' | 'ltr' | 'auto'} [dir]
    * @property {() => void} [onEdit]
    * @property {() => void} [onEditStop]
    */
@@ -35,7 +35,7 @@
 
   const formatDate = (dateString) => {
     let momentx = moment(dateString, "HH:mm DD/MM/YYYY ")
-    return momentx && format(new Date(momentx), dateFormat) || '';
+    return momentx && format(momentx.toDate(), dateFormat) || '';
   };
   $effect(() => {
     showstart || showend ? onEdit?.() : onEditStop?.()

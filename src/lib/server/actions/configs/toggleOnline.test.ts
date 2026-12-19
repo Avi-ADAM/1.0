@@ -54,7 +54,7 @@ describe('toggleOnline meeting availability', () => {
   const run = async (others: { id: string; available: boolean }[]) => {
     const { toggleOnlineConfig } = await import('./toggleOnline');
     const env = setup(others);
-    await toggleOnlineConfig.graphqlOperation!(
+    await (toggleOnlineConfig.graphqlOperation as any)(
       { status: true, meetingId: '31' },
       { userId: '1', jwt: 'x', lang: 'he' } as any,
       { strapi: env.strapi, notifier: env.notifier } as any

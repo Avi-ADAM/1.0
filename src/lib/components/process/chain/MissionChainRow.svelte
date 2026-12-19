@@ -253,7 +253,7 @@
     <div class="exp-body">
       <div class="chain-row">
         {#if showPendm}
-          {#if needsConnectorBefore('pendm')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('pendm')}<ChainConnector />{/if}
           <ChainNode
             label={$t('moach.chainMission.pendm')}
             name={chain.pendm.attributes?.name ?? chain.pendm.id}
@@ -269,9 +269,7 @@
         {/if}
 
         {#if showOpenMission}
-          {#if needsConnectorBefore('open_mission')}<ChainConnector
-              {lang}
-            />{/if}
+          {#if needsConnectorBefore('open_mission')}<ChainConnector />{/if}
           <ChainNode
             label={$t('moach.chainMission.open')}
             name={chain.openMission.attributes?.name ?? chain.openMission.id}
@@ -289,14 +287,12 @@
         {/if}
 
         {#if showAsks}
-          {#if needsConnectorBefore('asks')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('asks')}<ChainConnector />{/if}
           <AsksNode asks={asksArray()} {lang} />
         {/if}
 
         {#if showBetha}
-          {#if needsConnectorBefore('mesimabetahalich')}<ChainConnector
-              {lang}
-            />{/if}
+          {#if needsConnectorBefore('mesimabetahalich')}<ChainConnector />{/if}
           <ChainNode
             label={$t('moach.chainMission.inProgress')}
             name={chain.mesimabetahalich.attributes?.name ??
@@ -314,14 +310,12 @@
         {/if}
 
         {#if showActs}
-          {#if needsConnectorBefore('acts')}<ChainConnector {lang} />{/if}
+          {#if needsConnectorBefore('acts')}<ChainConnector />{/if}
           <ActsGroup acts={chain.acts} onActClick={onOpenActModal} {lang} />
         {/if}
 
         {#if showFiniapruvals}
-          {#if needsConnectorBefore('finiapruvals')}<ChainConnector
-              {lang}
-            />{/if}
+          {#if needsConnectorBefore('finiapruvals')}<ChainConnector />{/if}
           <div class="fini-group">
             {#each chain.finiapruvals as fini (fini.id)}
               <ChainNode
@@ -341,9 +335,7 @@
         {/if}
 
         {#if showFinnished}
-          {#if needsConnectorBefore('finnished_mission')}<ChainConnector
-              {lang}
-            />{/if}
+          {#if needsConnectorBefore('finnished_mission')}<ChainConnector />{/if}
 
           {#if loadedFinnished || chain?.finnishedMission}
             {@const entity = loadedFinnished ?? chain.finnishedMission}

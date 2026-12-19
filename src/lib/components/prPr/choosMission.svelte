@@ -15,11 +15,11 @@
 
 /**
  * @typedef {Object} Props
- * @property {any} pn
- * @property {any} pl
- * @property {any} restime
- * @property {any} projectUsers
- * @property {any} alit
+ * @property {any} [pn]
+ * @property {any} [pl]
+ * @property {any} [restime]
+ * @property {any} [projectUsers]
+ * @property {any} [alit]
  * @property {() => void} [onClose] - Callback when the component should close.
  * @property {{name?:string, descrip?:string, nhours?:number, valph?:number, skills?:string[], roles?:string[], workways?:string[], vocab?:{skills?:{id:string,name:string}[], roles?:{id:string,name:string}[], workways?:{id:string,name:string}[]}}|null} [prefillSpec]
  * @property {any} [mission1]

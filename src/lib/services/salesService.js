@@ -52,11 +52,11 @@ export class SalesService {
   /**
    * Validates sale data before submission
    * @param {Object} params - Sale parameters
-   * @param {string[]} selectedUsers - Selected users array
-   * @param {number} quantity - Quantity to sell
-   * @param {number} availableQuantity - Available quantity
-   * @param {string} kindOf - Sale type
-   * @param {Date|null} startDate - Start date for recurring sales
+   * @param {string[]} params.selectedUsers - Selected users array
+   * @param {number} params.quantity - Quantity to sell
+   * @param {number} params.availableQuantity - Available quantity
+   * @param {string} params.kindOf - Sale type
+   * @param {Date|null} params.startDate - Start date for recurring sales
    * @returns {SaleValidationResult}
    */
   validateSaleData(params) {
@@ -900,7 +900,7 @@ export class SalesService {
         } else {
           failedProjects.push({
             projectId: projectIds[index],
-            error: result.reason?.message || 'Unknown error'
+            error: /** @type {PromiseRejectedResult} */ (result).reason?.message || 'Unknown error'
           });
         }
       });
@@ -1080,7 +1080,7 @@ export class SalesService {
 
   /**
    * Checks if error is retryable
-   * @param {Error} error - Error to check
+   * @param {Error & { status?: number }} error - Error to check
    * @returns {boolean} True if error is retryable
    */
   isRetryableError(error) {

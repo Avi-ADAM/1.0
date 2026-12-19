@@ -31,8 +31,8 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} item - the DisplayItem to expand
-   * @property {any} milon - card-type visibility map (LevCard gates on it)
+   * @property {any} [item] - the DisplayItem to expand
+   * @property {any} [milon] - card-type visibility map (LevCard gates on it)
    * @property {boolean} [low]
    * @property {any[]} [askedarr]
    * @property {any[]} [declineddarr]

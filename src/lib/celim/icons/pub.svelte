@@ -1,15 +1,9 @@
 
 <svg
-    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
     xmlns="http://www.w3.org/2000/svg"
-    xmlns:cc="http://web.resource.org/cc/"
-    xmlns:dc="http://purl.org/dc/elements/1.1/"
-    xmlns:svg="http://www.w3.org/2000/svg"
-    xmlns:ns1="http://sozi.baierouge.fr"
     xmlns:xlink="http://www.w3.org/1999/xlink"
     id="Layer_1"
     style="enable-background:new 0 0 131.397 137.627; width:24px;height:24px"
-    space="preserve"
     viewBox="0 0 131.397 137.627"
     version="1.1"
   >

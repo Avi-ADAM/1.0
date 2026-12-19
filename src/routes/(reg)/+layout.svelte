@@ -25,7 +25,7 @@ import { showFoot } from '$lib/stores/showFoot.js';
 
   /**
    * @typedef {Object} Props
-   * @property {any} data - const app = firebase()
+   * @property {any} [data] - const app = firebase()
 import { getMessaging, onMessage } from "firebase/messaging";
 import firebase from '$lib/func/firebase.js';
 $: if(browser){
@@ -51,7 +51,7 @@ onMount(async () => {
     if (cookieRe != null) {
       const cookieR = cookieRe.split('=')[1];
       const today = Date.now();
-      if (new Date(+cookieR + 2592000000) < today) {
+      if (new Date(+cookieR + 2592000000).getTime() < today) {
         goto('/login');
         return;
       }

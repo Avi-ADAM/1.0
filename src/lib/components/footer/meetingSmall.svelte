@@ -24,7 +24,7 @@
   /**
    * @typedef {Object} Props
    * @property {number} [chatId]
-   * @property {any} un
+   * @property {any} [un]
    */
 
   /** @type {Props} */
@@ -51,8 +51,8 @@
 
         // Sort by timestamp or messageId
         return (
-          new Date(lastMessageB?.timestamp) -
-            new Date(lastMessageA?.timestamp) ||
+          new Date(lastMessageB?.timestamp).getTime() -
+            new Date(lastMessageA?.timestamp).getTime() ||
           lastMessageB?.messageId - lastMessageA?.messageId
         );
       });

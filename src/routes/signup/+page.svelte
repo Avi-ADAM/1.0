@@ -12,6 +12,7 @@
   import { hasConciergeIntentCookie } from '$lib/concierge/regIntent.js';
   import { track } from '$lib/analytics/track.js';
 
+  /** @type {{ data: any, form: any }} */
   let { data, form } = $props();
 
   let email = $state('');

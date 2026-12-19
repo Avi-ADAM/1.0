@@ -15,7 +15,7 @@
   /**
    * @typedef {Object} Props
    * @property {boolean} open
-   * @property {any} stipend - the StipendDecisionView
+   * @property {any} [stipend] - the StipendDecisionView
    * @property {string} projectId
    * @property {() => void} [onSent]
    */

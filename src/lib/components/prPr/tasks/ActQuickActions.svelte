@@ -19,7 +19,7 @@
    * `/myacts` has since moved to `updateTask` too.)
    *
    * @typedef {Object} Props
-   * @property {any} row - The act row.
+   * @property {any} [row] - The act row.
    * @property {string} projectId
    * @property {string|number|null} [viewerId]
    * @property {(row:any, patch:Record<string, any>) => void} [onPatched] - Optimistic local update.

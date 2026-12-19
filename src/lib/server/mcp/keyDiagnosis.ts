@@ -41,7 +41,7 @@ export type KeyVerdict =
   | 'ok';
 
 /** True for every verdict that means "a key was presented and refused". */
-export function isRejected(verdict: KeyVerdict): boolean {
+export function isRejected(verdict: KeyVerdict): verdict is 'malformed' | 'unknown' | 'revoked' {
   return verdict === 'malformed' || verdict === 'unknown' || verdict === 'revoked';
 }
 

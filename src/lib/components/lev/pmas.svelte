@@ -22,7 +22,7 @@
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
    * @property {boolean} [modal]
-   * @property {any} coinlapach
+   * @property {any} [coinlapach]
    * @property {any} [mypos]
    * @property {any} [messege]
    * @property {string} [descrip]
@@ -31,30 +31,30 @@
    * @property {string} [hearotMeyuchadot]
    * @property {string} [kindOf]
    * @property {string} [src]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {any} [link]
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
-   * @property {any} noofusersWaiting
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersWaiting]
    * @property {number} [total]
-   * @property {any} noofusers
+   * @property {any} [noofusers]
    * @property {boolean} [already]
-   * @property {any} created_at
-   * @property {any} mshaabId
-   * @property {any} hm
-   * @property {any} price
-   * @property {any} easy
-   * @property {any} sqadualed
-   * @property {any} sqadualedf
-   * @property {any} pendId
-   * @property {any} users
-   * @property {any} linkto
-   * @property {any} mysrc
+   * @property {any} [created_at]
+   * @property {any} [mshaabId]
+   * @property {any} [hm]
+   * @property {any} [price]
+   * @property {any} [easy]
+   * @property {any} [sqadualed]
+   * @property {any} [sqadualedf]
+   * @property {any} [pendId]
+   * @property {any} [users]
+   * @property {any} [linkto]
+   * @property {any} [mysrc]
    * @property {any} [diun]
    * @property {any} [order]
    * @property {number} [ordern]
-   * @property {any} timegramaId
-   * @property {any} restime
+   * @property {any} [timegramaId]
+   * @property {any} [restime]
    * @property {any} [acts]
    * @property {any} [location]
    * @property {boolean} [cards]
@@ -124,7 +124,7 @@
   let error1;
   let no = $state(false);
   let masa = $state(false);
-  let monts = $state(0);
+  let monts = $state(/** @type {number | string} */ (0));
   let diunm = $state(false);
 
   $effect(() => {
@@ -502,11 +502,9 @@ diunim = ` ${diu},`
           {cycleSize}
           {linkto}
           {pendId}
-          {mshaabId}
           {sqadualedf}
           {sqadualed}
           {users}
-          {acts}
           {location}
           {restime}
         />

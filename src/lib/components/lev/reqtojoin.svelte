@@ -13,51 +13,51 @@
    * @typedef {Object} Props
    * @property {boolean} [isVisible]
    * @property {boolean} [low]
-   * @property {any} iskvua
+   * @property {any} [iskvua]
    * @property {boolean} [modal]
-   * @property {any} email
-   * @property {any} coinlapach
-   * @property {any} deadline
-   * @property {any} projectName
-   * @property {any} openmissionName
+   * @property {any} [email]
+   * @property {any} [coinlapach]
+   * @property {any} [deadline]
+   * @property {any} [projectName]
+   * @property {any} [openmissionName]
    * @property {any} [role]
-   * @property {any} skills
-   * @property {any} useraplyname
+   * @property {any} [skills]
+   * @property {any} [useraplyname]
    * @property {string} [src]
    * @property {string} [src2]
-   * @property {any} projectId
+   * @property {any} [projectId]
    * @property {string} [link]
    * @property {string} [linkU]
-   * @property {any} userId
+   * @property {any} [userId]
    * @property {any} [myid] viewer id — tells the taker's side from the rikma's
    * @property {string} [missionDetails]
-   * @property {any} name
+   * @property {any} [name]
    * @property {number} [noofpu]
-   * @property {any} publicklinks
-   * @property {any} privatlinks
-   * @property {any} hearotMeyuchadot
+   * @property {any} [publicklinks]
+   * @property {any} [privatlinks]
+   * @property {any} [hearotMeyuchadot]
    * @property {number} [nhours]
    * @property {number} [valph]
-   * @property {any} missId
-   * @property {any} id
-   * @property {any} openMid
+   * @property {any} [missId]
+   * @property {any} [id]
+   * @property {any} [openMid]
    * @property {number} [st]
-   * @property {any} pid
+   * @property {any} [pid]
    * @property {any} [declined]
-   * @property {any} noofusersWaiting
-   * @property {any} uids
-   * @property {any} what
-   * @property {any} noofusersOk
-   * @property {any} noofusersNo
+   * @property {any} [noofusersWaiting]
+   * @property {any} [uids]
+   * @property {any} [what]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersNo]
    * @property {boolean} [already]
    * @property {string} [stylef]
-   * @property {any} askId
-   * @property {any} users
-   * @property {any} chat
+   * @property {any} [askId]
+   * @property {any} [users]
+   * @property {any} [chat]
    * @property {boolean} [mypose]
    * @property {number} [order]
-   * @property {any} sqedualed
-   * @property {any} timegramaId
+   * @property {any} [sqedualed]
+   * @property {any} [timegramaId]
    * @property {any} [timegramaDate]
    * @property {boolean} [timegramaDone]
    * @property {boolean} [cards]
@@ -344,7 +344,7 @@
     } else {
       try {
         const voteParams = {
-          type: 'ask',
+          type: /** @type {'ask'} */ ('ask'),
           id: askId,
           projectId: projectId,
           existingComponentData: users
@@ -593,7 +593,7 @@
     diunm = true;
   }
   let isOpen = $state(false),
-    loading = $state(false),
+    loading = $state(/** @type {boolean} */ (false)),
     diunm = $state(false),
     masa = $state(false);
   const close = () => {
@@ -657,7 +657,6 @@
               {workways}
               mdate={sqedualed}
               mdates={deadline}
-              {iskvua}
               {publicklinks}
               {privatlinks}
               restime={getProjectData(projectId, 'restime')}

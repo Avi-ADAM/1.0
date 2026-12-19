@@ -22,22 +22,22 @@
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
-   * @property {any} projectName
-   * @property {any} restime
-   * @property {any} src
-   * @property {any} src2
-   * @property {any} openmissionName
-   * @property {any} missionDetails
-   * @property {any} useraplyname
-   * @property {any} noofusersNo
-   * @property {any} noofusersOk
-   * @property {any} noofusersWaiting
-   * @property {any} deadline
-   * @property {any} spdata
-   * @property {any} kind
-   * @property {any} price
+   * @property {any} [projectName]
+   * @property {any} [restime]
+   * @property {any} [src]
+   * @property {any} [src2]
+   * @property {any} [openmissionName]
+   * @property {any} [missionDetails]
+   * @property {any} [useraplyname]
+   * @property {any} [noofusersNo]
+   * @property {any} [noofusersOk]
+   * @property {any} [noofusersWaiting]
+   * @property {any} [deadline]
+   * @property {any} [spdata]
+   * @property {any} [kind]
+   * @property {any} [price]
    * @property {boolean} [already]
-   * @property {any} timegramaDate
+   * @property {any} [timegramaDate]
    * @property {string} [glowColor]
    * @property {(payload: { x: any }) => void} [onHover]
    * @property {(payload: { alr: any }) => void} [onAgree]

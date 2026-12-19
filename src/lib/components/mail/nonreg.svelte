@@ -17,7 +17,7 @@
 	/**
 	 * @typedef {Object} Props
 	 * @property {any} [previewText]
-	 * @property {any} user
+	 * @property {any} [user]
 	 * @property {string} [projectSrc]
 	 * @property {string} [lang]
 	 * @property {string} [link]
@@ -34,10 +34,13 @@
 const hallo = {"he":"!","en":"Hello, "}
 const shalom = {"he":"שלום","en":"!"}
 
+/** @type {Record<string, any>} */
+
 const strong = { 
     color: "red",
     textAlign: "center"
 }
+/** @type {Record<string, any>} */
 const h2 = {
     textAlign: "center"
 }
@@ -59,6 +62,7 @@ const h2 = {
         alignItems: "center",
         justifyContent: "center"
     }
+    /** @type {any} */
     const buttom ={
         height: "50px",
         width: "50px",

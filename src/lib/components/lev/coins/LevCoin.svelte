@@ -58,7 +58,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {any} item - a DisplayItem off finalSwiperArray
+   * @property {any} [item] - a DisplayItem off finalSwiperArray
    * @property {number} size - coin diameter in px, from the field's size control
    * @property {() => void} onOpen - expand this item into its full card
    */

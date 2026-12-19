@@ -8,7 +8,9 @@ const google = createGoogleGenerativeAI({
   apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY || process.env.GEMINI_API_KEY || import.meta.env?.VITE_GOOGLE_API,
 });
 
-export const weatherAgent = new Agent({
+// The template's demo agent (only the weather workflow looks it up by name). Cast because the installed
+// @mastra packages have moved on from this constructor shape.
+export const weatherAgent = new Agent(<any>{
   name: 'Weather Agent',
   instructions: `
       You are a helpful weather assistant that provides accurate weather information and can help planning activities based on the weather.
@@ -27,7 +29,7 @@ export const weatherAgent = new Agent({
   model: google('gemini-3-flash-preview'),
   tools: { weatherTool },
   memory: new Memory({
-    storage: new LibSQLStore({
+    storage: new LibSQLStore(<any>{
       url: ':memory:', // Use memory storage for serverless environments
     }),
   }),

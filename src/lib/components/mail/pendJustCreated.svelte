@@ -16,8 +16,8 @@
 	 * @typedef {Object} Props
 	 * @property {string} [un]
 	 * @property {string} [username]
-	 * @property {any} pl
-	 * @property {any} pn
+	 * @property {any} [pl]
+	 * @property {any} [pn]
 	 * @property {string} [kind]
 	 * @property {string} [rishon]
 	 * @property {string} [name]
@@ -123,6 +123,8 @@
 		backgroundColor: '#f2f3f3',
 		borderRadius: '4px'
 	};
+
+	/** @type {Record<string, any>} */
 
 	const button = {
 		fontFamily,

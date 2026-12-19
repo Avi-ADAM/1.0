@@ -185,6 +185,7 @@
   }
   function buildHarmony(wish, proposals) {
     if (!wish) return [];
+    /** @type {Array<{ id: string, label: any, state: string, isOwner?: boolean }>} */
     const items = [
       { id: 'owner', label: wish.ownerAvatar, state: 'accepted', isOwner: true }
     ];
@@ -2289,7 +2290,7 @@
                               class="btn-ghost"
                               style="padding:6px 12px;font-size:12px"
                               disabled={inviteBusy[k]}
-                              onclick={() => invitePerson(p, row.need.title)}
+                              onclick={() => invitePerson(p)}
                               >{inviteBusy[k] ? '⏳' : $t('concierge.wp.invite')}</button
                             >
                           {:else}

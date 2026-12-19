@@ -46,7 +46,7 @@
    * @property {() => void} [onChat] - Callback for chat event
    * @property {() => void} [onNew] - Callback for new item creation event
    */
-  let { initialRout = '', onChat, onNew, isAuthed = false } = $props();
+  let { initialRout = '', onChat = undefined, onNew = undefined, isAuthed = false } = $props();
   function addi(kind) {
     if (kind == 'chat') {
       // The floating chat panel belongs to `foot.svelte`, which only the
@@ -59,7 +59,7 @@
       onNew?.();
     }
   }
-  let activeRoute = $derived(page.url.pathname);
+  let activeRoute = $derived(/** @type {string} */ (page.url.pathname));
 
   // Footer display mode: full horizontal bar, minimized pill, or a vertical
   // column (for screen widths where the 7-slot bar gets cramped — opening
