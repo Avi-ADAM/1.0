@@ -289,6 +289,56 @@ export type ActtInput = {
   timegrama?: InputMaybe<Scalars['ID']['input']>;
 };
 
+export type AiKey = {
+  __typename?: 'AiKey';
+  cipher: Scalars['String']['output'];
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  last4?: Maybe<Scalars['String']['output']>;
+  provider: Scalars['String']['output'];
+  testedAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  userId: Scalars['String']['output'];
+};
+
+export type AiKeyEntity = {
+  __typename?: 'AiKeyEntity';
+  attributes?: Maybe<AiKey>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AiKeyEntityResponse = {
+  __typename?: 'AiKeyEntityResponse';
+  data?: Maybe<AiKeyEntity>;
+};
+
+export type AiKeyEntityResponseCollection = {
+  __typename?: 'AiKeyEntityResponseCollection';
+  data: Array<AiKeyEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AiKeyFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AiKeyFiltersInput>>>;
+  cipher?: InputMaybe<StringFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  last4?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<AiKeyFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<AiKeyFiltersInput>>>;
+  provider?: InputMaybe<StringFilterInput>;
+  testedAt?: InputMaybe<DateTimeFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  userId?: InputMaybe<StringFilterInput>;
+};
+
+export type AiKeyInput = {
+  cipher?: InputMaybe<Scalars['String']['input']>;
+  last4?: InputMaybe<Scalars['String']['input']>;
+  provider?: InputMaybe<Scalars['String']['input']>;
+  testedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  userId?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ApiKey = {
   __typename?: 'ApiKey';
   allowed_origins?: Maybe<Scalars['JSON']['output']>;
@@ -6048,7 +6098,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | PluginInstall | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | AiKey | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | PluginInstall | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -9856,6 +9906,7 @@ export type Mutation = {
   createAct?: Maybe<ActEntityResponse>;
   createActLocalization?: Maybe<ActEntityResponse>;
   createActt?: Maybe<ActtEntityResponse>;
+  createAiKey?: Maybe<AiKeyEntityResponse>;
   createApiKey?: Maybe<ApiKeyEntityResponse>;
   createArgument?: Maybe<ArgumentEntityResponse>;
   createAsk?: Maybe<AskEntityResponse>;
@@ -10027,6 +10078,7 @@ export type Mutation = {
   createZohar?: Maybe<ZoharEntityResponse>;
   deleteAct?: Maybe<ActEntityResponse>;
   deleteActt?: Maybe<ActtEntityResponse>;
+  deleteAiKey?: Maybe<AiKeyEntityResponse>;
   deleteApiKey?: Maybe<ApiKeyEntityResponse>;
   deleteArgument?: Maybe<ArgumentEntityResponse>;
   deleteAsk?: Maybe<AskEntityResponse>;
@@ -10178,6 +10230,7 @@ export type Mutation = {
   resetPassword?: Maybe<UsersPermissionsLoginPayload>;
   updateAct?: Maybe<ActEntityResponse>;
   updateActt?: Maybe<ActtEntityResponse>;
+  updateAiKey?: Maybe<AiKeyEntityResponse>;
   updateApiKey?: Maybe<ApiKeyEntityResponse>;
   updateArgument?: Maybe<ArgumentEntityResponse>;
   updateAsk?: Maybe<AskEntityResponse>;
@@ -10343,6 +10396,11 @@ export type MutationCreateActLocalizationArgs = {
 
 export type MutationCreateActtArgs = {
   data: ActtInput;
+};
+
+
+export type MutationCreateAiKeyArgs = {
+  data: AiKeyInput;
 };
 
 
@@ -11287,6 +11345,11 @@ export type MutationDeleteActtArgs = {
 };
 
 
+export type MutationDeleteAiKeyArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteApiKeyArgs = {
   id: Scalars['ID']['input'];
 };
@@ -12047,6 +12110,12 @@ export type MutationUpdateActArgs = {
 
 export type MutationUpdateActtArgs = {
   data: ActtInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAiKeyArgs = {
+  data: AiKeyInput;
   id: Scalars['ID']['input'];
 };
 
@@ -17639,6 +17708,8 @@ export type Query = {
   acts?: Maybe<ActEntityResponseCollection>;
   actt?: Maybe<ActtEntityResponse>;
   actts?: Maybe<ActtEntityResponseCollection>;
+  aiKey?: Maybe<AiKeyEntityResponse>;
+  aiKeys?: Maybe<AiKeyEntityResponseCollection>;
   apiKey?: Maybe<ApiKeyEntityResponse>;
   apiKeys?: Maybe<ApiKeyEntityResponseCollection>;
   argument?: Maybe<ArgumentEntityResponse>;
@@ -17940,6 +18011,18 @@ export type QueryActtsArgs = {
   filters?: InputMaybe<ActtFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAiKeyArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAiKeysArgs = {
+  filters?: InputMaybe<AiKeyFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 

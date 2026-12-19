@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-12-16
+> Last updated: 2026-12-19
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -23,7 +23,7 @@ import type { StrapiEntity, StrapiCollection, StrapiMedia } from '$lib/types/str
 
 ---
 
-## 🏗️ Content Type Entities (152)
+## 🏗️ Content Type Entities (153)
 
 These are the main content types in the Strapi backend.
 
@@ -76,6 +76,17 @@ These are the main content types in the Strapi backend.
 | `publishedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `timegrama` | `Maybe<TimegramaEntityResponse>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+
+### AiKey
+| Field | Type |
+|-------|------|
+| `cipher` | `Scalars['String']['output']` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `last4` | `Maybe<Scalars['String']['output']>` |
+| `provider` | `Scalars['String']['output']` |
+| `testedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `userId` | `Scalars['String']['output']` |
 
 ### ApiKey
 | Field | Type |
@@ -1391,6 +1402,7 @@ These are the main content types in the Strapi backend.
 | `createAct` | `Maybe<ActEntityResponse>` |
 | `createActLocalization` | `Maybe<ActEntityResponse>` |
 | `createActt` | `Maybe<ActtEntityResponse>` |
+| `createAiKey` | `Maybe<AiKeyEntityResponse>` |
 | `createApiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `createArgument` | `Maybe<ArgumentEntityResponse>` |
 | `createAsk` | `Maybe<AskEntityResponse>` |
@@ -1560,6 +1572,7 @@ These are the main content types in the Strapi backend.
 | `createZohar` | `Maybe<ZoharEntityResponse>` |
 | `deleteAct` | `Maybe<ActEntityResponse>` |
 | `deleteActt` | `Maybe<ActtEntityResponse>` |
+| `deleteAiKey` | `Maybe<AiKeyEntityResponse>` |
 | `deleteApiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `deleteArgument` | `Maybe<ArgumentEntityResponse>` |
 | `deleteAsk` | `Maybe<AskEntityResponse>` |
@@ -1705,6 +1718,7 @@ These are the main content types in the Strapi backend.
 | `resetPassword` | `Maybe<UsersPermissionsLoginPayload>` |
 | `updateAct` | `Maybe<ActEntityResponse>` |
 | `updateActt` | `Maybe<ActtEntityResponse>` |
+| `updateAiKey` | `Maybe<AiKeyEntityResponse>` |
 | `updateApiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `updateArgument` | `Maybe<ArgumentEntityResponse>` |
 | `updateAsk` | `Maybe<AskEntityResponse>` |
@@ -2766,6 +2780,8 @@ These are the main content types in the Strapi backend.
 | `acts` | `Maybe<ActEntityResponseCollection>` |
 | `actt` | `Maybe<ActtEntityResponse>` |
 | `actts` | `Maybe<ActtEntityResponseCollection>` |
+| `aiKey` | `Maybe<AiKeyEntityResponse>` |
+| `aiKeys` | `Maybe<AiKeyEntityResponseCollection>` |
 | `apiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `apiKeys` | `Maybe<ApiKeyEntityResponseCollection>` |
 | `argument` | `Maybe<ArgumentEntityResponse>` |
@@ -5737,7 +5753,7 @@ These are Strapi components (reusable field groups).
 
 ---
 
-## 📝 Input Types (150)
+## 📝 Input Types (151)
 
 Used for creating/updating content.
 
@@ -5784,6 +5800,15 @@ Used for creating/updating content.
 | `name` | `InputMaybe<Scalars['String']['input']>` |
 | `publishedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `timegrama` | `InputMaybe<Scalars['ID']['input']>` |
+
+### AiKeyInput
+| Field | Type |
+|-------|------|
+| `cipher` | `InputMaybe<Scalars['String']['input']>` |
+| `last4` | `InputMaybe<Scalars['String']['input']>` |
+| `provider` | `InputMaybe<Scalars['String']['input']>` |
+| `testedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `userId` | `InputMaybe<Scalars['String']['input']>` |
 
 ### ApiKeyInput
 | Field | Type |
@@ -9174,18 +9199,21 @@ Used for creating/updating content.
 
 ---
 
-## 🔍 Filter Input Types (139)
+## 🔍 Filter Input Types (140)
 
 Used for querying/filtering content. Each content type has a corresponding filter input.
 
 <details>
-<summary>Click to expand all 139 filter types</summary>
+<summary>Click to expand all 140 filter types</summary>
 
 #### ActFiltersInput
 Fields: `and`, `createdAt`, `dateF`, `dateS`, `des`, `externalId`, `forums`, `fulfillment_step`, `handoffs`, `hashivut`, `id`, `isAssigned`, `link`, `locale`, `localizations`, `mesimabetahaliches`, `my`, `myIshur`, `naasa`, `negopendmissions`, `not`, `open_mission`, `or`, `order`, `order_line`, `partofs`, `pendm`, `project`, `publishedAt`, `shem`, `source`, `status`, `tafkidims`, `taskdis`, `timegrama`, `timers`, `updatedAt`, `userAndIshur`, `vali`, `valiIshur`
 
 #### ActtFiltersInput
 Fields: `and`, `createdAt`, `id`, `link`, `name`, `not`, `or`, `publishedAt`, `timegrama`, `updatedAt`
+
+#### AiKeyFiltersInput
+Fields: `and`, `cipher`, `createdAt`, `id`, `last4`, `not`, `or`, `provider`, `testedAt`, `updatedAt`, `userId`
 
 #### ApiKeyFiltersInput
 Fields: `allowed_origins`, `and`, `callback_url`, `createdAt`, `env`, `expiresAt`, `id`, `key_hash`, `key_prefix`, `lastUsedAt`, `name`, `not`, `or`, `project`, `quotaPerDay`, `revoked`, `scopes`, `updatedAt`, `users_permissions_user`, `webhook_events`
@@ -9602,12 +9630,12 @@ Fields: `allSubmited`, `and`, `createdAt`, `done`, `id`, `mesimabetahalich`, `no
 
 ---
 
-## 📦 Entity Response Types (533)
+## 📦 Entity Response Types (536)
 
 Wrapper types for GraphQL responses.
 
 <details>
-<summary>Click to expand all 533 response types</summary>
+<summary>Click to expand all 536 response types</summary>
 
 - **ActEntity**: `attributes: Maybe<Act>`, `id: Maybe<Scalars['ID']['output']>`
 - **ActEntityResponse**: `data: Maybe<ActEntity>`
@@ -9616,6 +9644,9 @@ Wrapper types for GraphQL responses.
 - **ActtEntity**: `attributes: Maybe<Actt>`, `id: Maybe<Scalars['ID']['output']>`
 - **ActtEntityResponse**: `data: Maybe<ActtEntity>`
 - **ActtEntityResponseCollection**: `data: Array<ActtEntity>`, `meta: ResponseCollectionMeta`
+- **AiKeyEntity**: `attributes: Maybe<AiKey>`, `id: Maybe<Scalars['ID']['output']>`
+- **AiKeyEntityResponse**: `data: Maybe<AiKeyEntity>`
+- **AiKeyEntityResponseCollection**: `data: Array<AiKeyEntity>`, `meta: ResponseCollectionMeta`
 - **ApiKeyEntity**: `attributes: Maybe<ApiKey>`, `id: Maybe<Scalars['ID']['output']>`
 - **ApiKeyEntityResponse**: `data: Maybe<ApiKeyEntity>`
 - **ApiKeyEntityResponseCollection**: `data: Array<ApiKeyEntity>`, `meta: ResponseCollectionMeta`
@@ -10388,7 +10419,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 26428 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 26515 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/
