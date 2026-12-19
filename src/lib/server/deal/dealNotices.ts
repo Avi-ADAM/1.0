@@ -14,6 +14,7 @@
 import { objectRun, type NoticeDoor } from '$lib/server/notices/door';
 import { fetchActiveDealRefs } from '$lib/server/deals/dealsQueries';
 import { readDealPieces } from '$lib/server/deal/dealPieces';
+import { withTrackReadAsService } from '$lib/server/sheirut/dealTrack';
 import { loadNoticePrefs, type NoticePrefs } from '$lib/server/notices/prefs';
 import { applyDismissals, compareNotices, dealNotices, type Notice } from '$lib/notices';
 
@@ -36,7 +37,8 @@ export async function loadDealNotices(
     const byId = new Map(refs.map((r) => [r.sheirutId, r]));
     const recent = [...byId.values()].sort((a, b) => Number(b.sheirutId) - Number(a.sheirutId)).slice(0, BELL_DEALS);
 
-    const run = objectRun(door, fetch);
+    // The pricing track (qid 472) is a server-only read; see withTrackReadAsService.
+    const run = withTrackReadAsService(objectRun(door, fetch), fetch);
     const lists = await Promise.all(
       recent.map(async (ref) => {
         const p = await readDealPieces(run, ref.sheirutId, me, 'deals bell');

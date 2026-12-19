@@ -2,6 +2,7 @@
 <script>
   import { nameOf } from '$lib/translation/memberName';
   import Tile from '$lib/celim/tile.svelte'
+  import { normalizeExternalUrl } from '$lib/links/externalUrl';
 
   let { onUser, onMesima, projectId } = $props();
 import { lang } from '$lib/stores/lang.js'
@@ -59,14 +60,16 @@ async function xyd () {
               }
             }
             vallues = vallues
-       linkP = a.linkToWebsite;
+       // Free text a member typed: a bare `my-cafe.co.il` would be a path on
+       // this site. normalizeExternalUrl adds https:// and refuses non-http(s).
+       linkP = normalizeExternalUrl(a.linkToWebsite);
         // The schema spells these all-lowercase (see STRAPI_SCHEMA_REFERENCE);
         // the camelCase reads here always resolved to undefined, so the icons
         // never appeared even for a rikma that has the links.
-        githublink = a.githublink;
-             fblink = a.fblink;
-              discordlink = a.discordlink;
-              twiterlink= a.twiterlink;
+        githublink = normalizeExternalUrl(a.githublink);
+             fblink = normalizeExternalUrl(a.fblink);
+              discordlink = normalizeExternalUrl(a.discordlink);
+              twiterlink= normalizeExternalUrl(a.twiterlink);
             // Strapi only generates a size when the upload is bigger than it, so
             // a small logo has a `thumbnail` and nothing else. Reading `.small`
             // unconditionally threw a TypeError, and the {:catch} then reported

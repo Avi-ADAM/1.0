@@ -23,6 +23,7 @@
   import { plainForTranslation } from '$lib/translation/richText.js';
   import { oneLine, ogImageFor } from '$lib/seo/shareMeta.js';
   import RikmaSkin from './RikmaSkin.svelte';
+  import { normalizeExternalUrl } from '$lib/links/externalUrl';
   import { CLASSIC_BLOCKS, CLASSIC_DOORS, ctaHref, isExternalHref } from '$lib/rikmaLook/look';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
 
@@ -84,13 +85,18 @@
       : null
   );
 
-  let linkP = $derived(project?.attributes?.linkToWebsite);
+  // These are free text a member typed. A bare `snakegadget.com` in an
+  // `<a href>` is a path on this site, so on /project/12 it opened
+  // /project/snakegadget.com — a "rikma" Strapi then failed to read as an id.
+  // normalizeExternalUrl adds https:// to a bare domain and refuses anything
+  // that is not http(s), as the support page already does.
+  let linkP = $derived(normalizeExternalUrl(project?.attributes?.linkToWebsite));
   // Strapi field names are all lowercase (49GetProjectById); the camelCase
   // spellings these once read were always undefined, so the icons never showed.
-  let githublink = $derived(project?.attributes?.githublink);
-  let fblink = $derived(project?.attributes?.fblink);
-  let discordlink = $derived(project?.attributes?.discordlink);
-  let twiterlink = $derived(project?.attributes?.twiterlink);
+  let githublink = $derived(normalizeExternalUrl(project?.attributes?.githublink));
+  let fblink = $derived(normalizeExternalUrl(project?.attributes?.fblink));
+  let discordlink = $derived(normalizeExternalUrl(project?.attributes?.discordlink));
+  let twiterlink = $derived(normalizeExternalUrl(project?.attributes?.twiterlink));
 
   let show = $state(false);
 
