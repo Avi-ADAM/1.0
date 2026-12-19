@@ -23,7 +23,6 @@ export {
   userUtils,
   productUtils,
   formUtils,
-  errorUtils,
   storageUtils
 } from '../utils/salesUtils.js';
 
