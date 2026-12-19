@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from 'vitest';
+import { mkdirSync } from 'node:fs';
 
 /**
  * `chatMemoryEnabled` is decided from env at module load, so every case here
@@ -16,6 +17,10 @@ async function loadWith(env: Record<string, string | undefined>) {
 const ORIGINAL = { ...process.env };
 
 describe('buildChatMemoryScope', () => {
+  // libsql opens file:./.mastra/test.db but does not create the folder, which is
+  // gitignored: on a fresh checkout every case below failed with ConnectionFailed.
+  beforeAll(() => mkdirSync('.mastra', { recursive: true }));
+
   beforeEach(() => {
     delete process.env.MASTRA_DB_URL;
     delete process.env.MASTRA_MEMORY;

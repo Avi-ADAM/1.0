@@ -564,6 +564,9 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
   };
 
   // בניית מערך קומפוננטות מעודכן
+  // Read from params like the decision and tosplit branches do: this branch used
+  // the name without declaring it, so every "pend" vote threw a ReferenceError.
+  const { existingComponentData } = params;
   const existingComponents = Array.isArray(existingComponentData)
     ? existingComponentData.map((comp: any) => {
       if (comp.data && comp.data.attributes) {

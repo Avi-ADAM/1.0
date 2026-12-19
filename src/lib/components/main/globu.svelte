@@ -120,7 +120,7 @@ onclick={sub} >
     />
   </T.Group  >
 
-  {:catch error}
+  {:catch err}
     {@render error?.({ error: err })}
   {/await}
 
