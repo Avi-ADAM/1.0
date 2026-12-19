@@ -1,11 +1,20 @@
+import { redirect } from '@sveltejs/kit';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
-export async function load({ locals, fetch, depends }) {
+export async function load({ locals, fetch, depends, url }) {
   depends(rtKey('sale:*'));
   depends(rtKey('deal:*'));
   const uid = locals.uid;
   const lang = locals.lang;
+
+  // deals/+layout.server.ts redirects a guest to /login, but SvelteKit runs a
+  // layout's load and the page's in parallel: the redirect won, and meanwhile
+  // this load still sent both reads with uid=false — two 403s "Principal kind
+  // anonymous" in the log for every guest visit. Same redirect, before any read.
+  if (!locals.tok || !uid) {
+    redirect(302, `/login?from=${url.pathname}`);
+  }
 
   let products = [];
   let projects = [];

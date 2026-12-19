@@ -2,6 +2,7 @@ import { redirect, error } from '@sveltejs/kit';
 import { fetchSingleDeal } from '$lib/server/deals/dealsQueries';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 import { NO_PIECES, readDealPieces } from '$lib/server/deal/dealPieces';
+import { withTrackReadAsService } from '$lib/server/sheirut/dealTrack';
 import { readDealStages } from '$lib/server/deal/dealChain';
 import type { DealStageView } from '$lib/sheirut/dealChain';
 import { readProgressUpdates, type DealProgressUpdate } from '$lib/sheirut/dealProgress';
@@ -23,7 +24,11 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
 
   try {
     const result = await fetchSingleDeal(fetch, String(uid), params.id, un);
-    const run = (qid: string, vars: Record<string, unknown>) => sendViaProxy(fetch as any, qid, vars);
+    // The pricing track (qid 472) is a server-only read; see withTrackReadAsService.
+    const run = withTrackReadAsService(
+      (qid: string, vars: Record<string, unknown>) => sendViaProxy(fetch as any, qid, vars),
+      fetch
+    );
 
     // Only for someone the deal already showed itself to, each piece best-effort:
     // what the deal owes and the open requests for more hours (C-14), the parts still

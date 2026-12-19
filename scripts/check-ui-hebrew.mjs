@@ -91,7 +91,7 @@ const FILES = [
     'src/routes/(reg)/hub/+page.svelte',
     'src/routes/(reg)/hub/opportunities/+page.svelte',
     'src/routes/(reg)/me/+page.svelte',
-    'src/routes/(regandnon)/project/[id]/join/+page.svelte',
+    'src/routes/(regandnon)/project/[id=integer]/join/+page.svelte',
     // The rikma partnerships tab (PLAN_RIKMA_AS_PARTNER K3).
     'src/routes/(reg)/moach/[projectId]/stakes/+page.svelte',
     // The homepage as the agreement center (PLAN_HOMEPAGE_AS_MANAGER), and
