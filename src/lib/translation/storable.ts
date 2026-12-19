@@ -1,7 +1,7 @@
 /**
  * What Strapi can *store*, which is not always what the site *renders*.
  *
- * The site renders seven locales (`$lib/translations/routes.js`). Two backend
+ * The site renders eight locales (`$lib/translations/routes.js`). Two backend
  * fields hold a locale as a GraphQL enum, and an enum rejects an unknown member
  * for the whole request rather than for one field:
  *
@@ -15,6 +15,7 @@
  * profile save leaves `lang` untouched while the `lang` cookie carries it.
  * `zh` was such a locale until both enums gained it (2026-12-07); `fr` was
  * one on the cache side until `text-translation` gained it (2026-12-09).
+ * `hi` went into all three enums together with the site (2026-12-18).
  *
  * The lists below are the `cache` / `profile` flags of the registry
  * (`$lib/i18n/locales.js`) and mirror the generated enums; `storable.test.ts`

@@ -119,7 +119,7 @@
 
       <section>
         <h3>{$t('ui.appearance.language')}</h3>
-        <LangSwitch />
+        <LangSwitch inline />
       </section>
 
       <section>

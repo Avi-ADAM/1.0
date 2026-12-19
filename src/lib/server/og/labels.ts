@@ -364,6 +364,46 @@ const LABELS: Record<OgLang, Labels> = {
     partnersWord: () => '位伙伴',
     joinRikmaLead: '欢迎加入 · 在里克玛签署之前不具约束力',
     rikmaLeadQuiet: '里克玛的每项决定都经由共识达成'
+  },
+  hi: {
+    brand: '1lev1',
+    kindMaagad: 'माँग समूह',
+    kindWish: 'इच्छा · कंसीयर्ज',
+    households: 'परिवार',
+    ofSigned: (min) => `/ ${min} ने हस्ताक्षर किए`,
+    daysLeft: (n) => `${n} दिन बाक़ी`,
+    lastDay: 'आख़िरी दिन',
+    until: (date) => `${date} तक`,
+    moreToGo: (n) => `${n} और चाहिए`,
+    thresholdReached: 'सीमा पूरी हुई',
+    activated: 'सक्रिय',
+    lookingForSupplier: 'आपूर्तिकर्ता की तलाश है — क्या आप यह दे सकते हैं?',
+    signIndividually: 'हर कोई अपने लिए हस्ताक्षर करता है · यह तभी होगा जब पर्याप्त लोग करें',
+    joinSoft: 'जुड़ना बाध्यकारी नहीं है और वापस लिया जा सकता है — आप प्रतिबद्ध तभी होते हैं जब किसी प्रस्ताव पर हस्ताक्षर करते हैं',
+    online: 'ऑनलाइन / वैश्विक',
+    frequency: { weekly: 'साप्ताहिक', biweekly: 'हर 2 सप्ताह', monthly: 'मासिक' },
+    per: { weekly: '/ सप्ताह', biweekly: '/ 2 सप्ताह', monthly: '/ महीना' },
+    offersN: (n) => `${n} प्रस्ताव`,
+    by: (name) => `${name} द्वारा`,
+    proposalsWord: () => 'मदद के प्रस्ताव',
+    noProposals: 'अभी कोई प्रस्ताव नहीं — पहले बनिए',
+    tasksN: (n) => `${n} काम`,
+    resourcesN: (n) => `${n} संसाधन`,
+    budget: 'बजट',
+    flexibleDate: 'लचीली तारीख़',
+    canYouHelp: 'कुछ योगदान देना है? प्रस्ताव कीजिए — बिना किसी प्रतिबद्धता के',
+    fulfilled: 'पूरा हुआ',
+    kindMission: 'खुला मिशन',
+    hoursWord: (n) => (n === 1 ? 'घंटा' : 'घंटे'),
+    worth: (amount) => `रिक्मा में हिस्से के रूप में ${amount} का मूल्य`,
+    inRikma: (name) => `रिक्मा ${name} में`,
+    applyLead: 'ख़ुद को प्रस्तुत कीजिए · रिक्मा के हस्ताक्षर तक कुछ भी बाध्यकारी नहीं',
+    kindRikma: 'रिक्मा',
+    openMissionsWord: (n) => (n === 1 ? 'खुला मिशन' : 'खुले मिशन'),
+    partnersN: (n) => `${n} साझेदार`,
+    partnersWord: () => 'साझेदार',
+    joinRikmaLead: 'जुड़िए · रिक्मा के हस्ताक्षर तक कुछ भी बाध्यकारी नहीं',
+    rikmaLeadQuiet: 'रिक्मा का हर निर्णय सहमति से होता है'
   }
 };
 
@@ -376,7 +416,8 @@ const INTL_LOCALE: Record<OgLang, string> = {
   ru: 'ru-RU',
   es: 'es-ES',
   fr: 'fr-FR',
-  zh: 'zh-CN'
+  zh: 'zh-CN',
+  hi: 'hi-IN'
 };
 
 /** `19 Jun` / `19 ביוני` — the day a deadline falls on, in the reader's language. */

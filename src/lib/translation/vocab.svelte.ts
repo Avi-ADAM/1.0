@@ -1,6 +1,6 @@
 /**
  * The shared catalog (skills, roles, work-ways, values) for readers Strapi has
- * no row for — `ar`, `ru`, `es` (PLAN_UGC_TRANSLATION §19).
+ * no row for — `ar`, `ru`, `es`, `fr`, `zh`, `hi` (PLAN_UGC_TRANSLATION §19).
  *
  * `he` reads Strapi's Hebrew localization and `en` the English base, as
  * before; nothing here changes either. For the other three the base name is
@@ -19,7 +19,7 @@
 import { browser } from '$app/environment';
 import { normalizeForHash } from './normalize.js';
 
-const LOCALES = ['ar', 'ru', 'es', 'fr', 'zh'] as const;
+const LOCALES = ['ar', 'ru', 'es', 'fr', 'zh', 'hi'] as const;
 type CatalogLocale = (typeof LOCALES)[number];
 
 const STORE_KEY = (l: string) => `vocabT:${l}`;

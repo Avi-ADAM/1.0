@@ -9,7 +9,7 @@
 
   let { username = '', profilePic = '' }: Props = $props();
 
-  const locales: Record<string, string> = { he: 'he-IL', en: 'en-US', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN' };
+  const locales: Record<string, string> = { he: 'he-IL', en: 'en-US', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', hi: 'hi-IN' };
 
   const now = new Date();
 

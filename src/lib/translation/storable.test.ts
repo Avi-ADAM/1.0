@@ -48,6 +48,12 @@ describe('profileLangFor', () => {
     expect(profileLangFor('fr', 'en')).toBe('fr');
   });
 
+  it('reads hi like any other language', () => {
+    expect(profileLangFor('he', 'hi')).toBe('he');
+    expect(profileLangFor('hi', 'en')).toBe('hi');
+    expect(isCacheLocale('hi')).toBe(true);
+  });
+
   it('does not take a value that is not a site locale', () => {
     expect(profileLangFor('en', undefined)).toBe('en');
     expect(profileLangFor('en', 'de')).toBe('en');

@@ -18,7 +18,7 @@
  */
 
 /** Every locale the site renders, in the order the switcher shows them. */
-export const CODES = /** @type {const} */ (['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh']);
+export const CODES = /** @type {const} */ (['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi']);
 
 /** @typedef {(typeof CODES)[number]} Locale */
 
@@ -49,7 +49,9 @@ export const LOCALE_INFO = {
     ru: { native: 'Русский', label: 'RU', dir: 'ltr', bcp47: 'ru-RU', intl: 'ru-RU', cache: true, profile: true },
     es: { native: 'Español', label: 'ES', dir: 'ltr', bcp47: 'es-ES', intl: 'es-ES', cache: true, profile: true },
     fr: { native: 'Français', label: 'FR', dir: 'ltr', bcp47: 'fr-FR', intl: 'fr-FR', cache: true, profile: true },
-    zh: { native: '中文', label: '中', dir: 'ltr', bcp47: 'zh-CN', intl: 'zh-CN', cache: true, profile: true }
+    zh: { native: '中文', label: '中', dir: 'ltr', bcp47: 'zh-CN', intl: 'zh-CN', cache: true, profile: true },
+    // Devanagari script; CLDR's default for hi is Latin digits, which the site keeps.
+    hi: { native: 'हिन्दी', label: 'हि', dir: 'ltr', bcp47: 'hi-IN', intl: 'hi-IN', cache: true, profile: true }
 };
 
 /** The site's default: the bare address, and the answer to a request with no language signal. */

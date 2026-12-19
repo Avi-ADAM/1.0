@@ -125,7 +125,8 @@ export async function POST({ request, fetch }) {
 							ru: 'Гость присоединился к встрече',
 							es: 'Un invitado entró a tu reunión',
 							fr: 'Un invité a rejoint votre réunion',
-							zh: '有访客加入了你的会议'
+							zh: '有访客加入了你的会议',
+							hi: 'एक अतिथि आपकी मीटिंग में शामिल हुए'
 						},
 						body: {
 							he: `${guest.name} נכנס/ה כאורח/ת לפגישה "${name}"`,
@@ -134,7 +135,8 @@ export async function POST({ request, fetch }) {
 							ru: `${guest.name} присоединился к «${name}» как гость`,
 							es: `${guest.name} entró a "${name}" como invitado`,
 							fr: `${guest.name} a rejoint « ${name} » en tant qu’invité`,
-							zh: `${guest.name} 以访客身份加入了“${name}”`
+							zh: `${guest.name} 以访客身份加入了“${name}”`,
+							hi: `${guest.name} अतिथि के रूप में "${name}" में शामिल हुए`
 						}
 					},
 					// Someone is waiting in their meeting; nothing needs an answer.

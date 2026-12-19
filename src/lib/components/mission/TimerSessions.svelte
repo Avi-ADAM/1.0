@@ -82,7 +82,9 @@
               ? 'fr-FR'
               : $lang === 'zh'
                 ? 'zh-CN'
-                : 'en-GB'
+                : $lang === 'hi'
+                  ? 'hi-IN'
+                  : 'en-GB'
   );
 
   /** @type {Intl.DateTimeFormatOptions} */

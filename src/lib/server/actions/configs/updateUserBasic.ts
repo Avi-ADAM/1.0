@@ -79,9 +79,9 @@ const handler: ActionExecutionHandler = async (params, context) => {
 
   // Enum fields — only emit if the value is a known member
   const FRD_VALUES = ['fri', 'mon', 'na', 'shabat', 'sun', 'teh', 'thu', 'wen'];
-  // Enum_Userspermissionsuser_Lang minus 'fr' (no site translations). `zh` is
-  // rendered but not in the enum yet: sending it would refuse the whole save,
-  // so it stays out and the `lang` cookie carries it ($lib/translation/storable).
+  // The site locales Enum_Userspermissionsuser_Lang holds. A locale the enum
+  // lacks would refuse the whole save, so it stays out and the `lang` cookie
+  // carries it ($lib/translation/storable).
   const LANG_VALUES = PROFILE_LANGS;
   if (params.frd !== undefined && FRD_VALUES.includes(params.frd)) {
     lines.push(`frd: ${params.frd}`);

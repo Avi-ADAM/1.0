@@ -152,7 +152,8 @@ export async function sendPartnerInvitationEmail(
           ru: 'Посмотреть рикму и присоединиться',
           es: 'Ver la rikma y unirme',
           fr: 'Voir la rikma et la rejoindre',
-          zh: '查看这个里克玛并加入'
+          zh: '查看这个里克玛并加入',
+          hi: 'रिक्मा देखें और जुड़ें'
         }
       },
       ...(recipient.id && recipient.id !== 'external' && (missionNames.length || resourceNames.length)
@@ -166,7 +167,8 @@ export async function sendPartnerInvitationEmail(
               ru: 'Открыть мои приглашения',
               es: 'Abrir mis invitaciones',
               fr: 'Ouvrir mes invitations',
-              zh: '打开我的邀请'
+              zh: '打开我的邀请',
+              hi: 'मेरे निमंत्रण खोलें'
             }
           }]
         : [])

@@ -14,7 +14,7 @@
 import type { OgNode } from './cards.js';
 import { OG_HEIGHT, OG_WIDTH } from './cards.js';
 import { ogFonts } from './fonts.js';
-import { loadCjkGlyphs, wantsCjk } from './cjkFonts.js';
+import { loadCjkGlyphs, loadDevanagariGlyphs, wantsCjk, wantsDevanagari } from './cjkFonts.js';
 
 export async function renderCardSvg(tree: OgNode): Promise<string> {
   const { default: satori } = await import('satori');
@@ -24,9 +24,13 @@ export async function renderCardSvg(tree: OgNode): Promise<string> {
     fonts: ogFonts() as any,
     // Chinese (the `zh` labels, or a member's own title) is not embedded:
     // fetched per run of text, see cjkFonts.ts. Any other script answers
-    // nothing, exactly as before.
+    // nothing, exactly as before. Hindi (Devanagari) takes the same path.
     loadAdditionalAsset: async (languageCode: string, segment: string) =>
-      wantsCjk(languageCode) ? ((await loadCjkGlyphs(segment)) as any) : []
+      wantsCjk(languageCode)
+        ? ((await loadCjkGlyphs(segment)) as any)
+        : wantsDevanagari(languageCode)
+          ? ((await loadDevanagariGlyphs(segment)) as any)
+          : []
   });
 }
 

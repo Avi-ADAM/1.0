@@ -20,6 +20,7 @@
  */
 
 import { glossaryFor } from '$lib/translation/glossary.js';
+import { CODES } from '$lib/i18n/locales.js';
 import { validateBatchShape, type EngineItem } from './validate.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
 
@@ -100,7 +101,8 @@ const LANG_NAMES: Record<Locale, string> = {
     ru: 'Russian',
     es: 'Spanish',
     fr: 'French',
-    zh: 'Simplified Chinese'
+    zh: 'Simplified Chinese',
+    hi: 'Hindi (Devanagari script)'
 };
 
 /**
@@ -143,7 +145,7 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
         '',
         'Rules:',
         '- Return every requested language for every item.',
-        '- Detect each item\'s source language and report it in "detected" as one of: he, en, ar, ru, es, zh.',
+        `- Detect each item's source language and report it in "detected" as one of: ${CODES.join(', ')}.`,
         '- When an item is already in a target language, repeat it unchanged for that language.',
         '- Translate only. Do not explain, apologise, comment, or offer alternatives.',
         '- Plain text only. No HTML, no markdown, no quotes around the result.',

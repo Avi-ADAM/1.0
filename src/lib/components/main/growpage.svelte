@@ -196,6 +196,16 @@
         {$t('home.languages.zh')}
       </button>
     {/if}
+    {#if $lang != 'hi'}
+      <button
+        type="button"
+        onclick={() => change('hi')}
+        title="change language to Hindi"
+        class="text-emerald-900 border-2 border-emerald-300 font-bold hover:text-amber-50 bg-amber-200 text-center hover:bg-emerald-700 px-1.5 py-0.5 rounded text-base sm:text-sm whitespace-nowrap"
+      >
+        {$t('home.languages.hi')}
+      </button>
+    {/if}
   {/if}
 {/snippet}
 
