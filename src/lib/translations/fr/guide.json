@@ -469,7 +469,7 @@
       "opportunities": { "title": "Ma boîte d’opportunités", "text": "Un endroit privé pour les opportunités : ce que vous avez collé et ce que votre agent a trouvé sur le web. Vous seul le voyez, et rien n’en est envoyé à personne." },
       "aiKey": { "title": "Votre propre clé IA", "text": "Vos échanges avec l’assistant peuvent passer par votre propre compte OpenAI, Anthropic ou Gemini. Testez-la, enregistrez-la et supprimez-la quand vous voulez." },
       "googleLogin": { "title": "Connexion avec Google", "text": "Les membres inscrits peuvent se connecter en un clic avec leur compte Google, sans mot de passe." },
-      "languages": { "title": "Sept langues", "text": "Le site parle hébreu, anglais, arabe, russe, espagnol, français et chinois. Changez de langue avec le bouton en haut de la page." },
+      "languages": { "title": "Huit langues", "text": "Le site parle hébreu, anglais, arabe, russe, espagnol, français, chinois et hindi. Changez de langue avec le bouton en haut de la page." },
       "shop": { "title": "Une vraie boutique pour la rikma", "text": "La gestion des ventes comprend maintenant les commandes, le stock, les envois et points de retrait, les promotions, et la connexion à une boutique prête ou à un site existant." },
       "leads": { "title": "Contacts et demandes", "text": "La question d’un client sur un produit arrive dans l’onglet En cours de la gestion des ventes. Répondez comme le client l’a demandé et enregistrez la vente directement depuis le contact." },
       "events": { "title": "Événements et webinaires", "text": "Chaque événement de la rikma a sa page, son inscription et ses rappels, et une liste d’attente quand les places sont prises." },

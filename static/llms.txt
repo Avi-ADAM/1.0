@@ -58,7 +58,7 @@ Free to start a rikma and invite partners. Joining takes one step: signing a sho
 
 ## Guide
 
-The user guide has a page for each chapter and for each "how do I" question, so you can send a member to the exact part they need. Pages default to Hebrew; add `?lang=en` (or ar, ru, es, fr, zh) for another language, for example https://1lev1.com/guid/how/timer?lang=en.
+The user guide has a page for each chapter and for each "how do I" question, so you can send a member to the exact part they need. Pages default to Hebrew; add `?lang=en` (or ar, ru, es, fr, zh, hi) for another language, for example https://1lev1.com/guid/how/timer?lang=en.
 
 - [The full guide](https://1lev1.com/guid): every chapter on one page
 - [How do I...?](https://1lev1.com/guid/how): short step-by-step answers, searchable

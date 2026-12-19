@@ -367,7 +367,7 @@
       "opportunities": { "title": "My opportunity box", "text": "A private place for opportunities: what you pasted and what your agent found on the web. Only you see it, and nothing in it is sent to anyone." },
       "aiKey": { "title": "Your own AI key", "text": "Your chats with the assistant can run on your own OpenAI, Anthropic or Gemini account. Test it, save it, and delete it whenever you like." },
       "googleLogin": { "title": "Sign in with Google", "text": "Registered members can sign in with one click using their Google account, with no password to type." },
-      "languages": { "title": "Seven languages", "text": "The site speaks Hebrew, English, Arabic, Russian, Spanish, French and Chinese. Switch language from the button at the top of the page." },
+      "languages": { "title": "Eight languages", "text": "The site speaks Hebrew, English, Arabic, Russian, Spanish, French, Chinese and Hindi. Switch language from the button at the top of the page." },
       "shop": { "title": "A full shop for the rikma", "text": "Sales management now has orders, stock, shipping and pickup points, promotions, and a connection to a ready-made shop or an existing site." },
       "leads": { "title": "Leads and enquiries", "text": "A customer's question about a product lands in the In progress tab of sales management. Answer the way the customer asked, and report the sale straight from the lead." },
       "events": { "title": "Events and webinars", "text": "Every rikma event has a landing page, registration and reminders, and a waiting list when the seats run out." },
