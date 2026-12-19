@@ -4,7 +4,8 @@
   import { SendToAdmin } from '$lib/server/sendToAdmin.js';
   // Server-only secret — this module is imported only by timegrama/+server.js.
   import { env } from '$env/dynamic/private';
-  import { pickRateRow, resolveRate, rowRate } from '$lib/timers/rate.js';
+  import { resolveRate } from '$lib/timers/rate.js';
+  import { fileApprovedHours } from '$lib/server/finiapruval/fileApproved';
   import { standingVotes } from '$lib/finiapruval/rounds.js';
   import { isHoursApproval } from '$lib/finiapruval/kind.js';
   import { tellMatured } from '$lib/server/notifications/matured';
@@ -16,14 +17,6 @@
   import { strapiClient } from '$lib/server/actions';
   import { execFromAdmin } from '$lib/server/archive/exec.js';
   import { askCustomerForOverrun, capApproval } from '$lib/server/sheirut/overCap.js';
-
-  // Free-text the user typed (`why`, `missname`) goes into an inline mutation
-  // string, so it has to be escaped. An unescaped quote or newline breaks the
-  // whole mutation — and because the input never changes, the retry breaks
-  // again every hour, forever. Same helper decision.svelte:17 already makes.
-  function gqlStr(s) {
-    return JSON.stringify(String(s ?? ''));
-  }
 
   /** Close the clock. Every path that decides not to act ends here. */
   async function markDone(taid, why) {
@@ -87,20 +80,34 @@
       // finish approval closes it. An hours approval from before `isTimerSave`
       // existed is still hours ($lib/finiapruval/kind.ts).
       const isTimerSave = isHoursApproval(fa);
-      const mba = fa.mesimabetahalich.data;
-      const mbaa = mba.attributes;
+
+      // Any relation can come back empty: its target was deleted, or an older
+      // flow never set it. Reading `.data.id` straight off one threw a TypeError
+      // on every run, so the clock never closed and was retried every ten
+      // minutes for good (finiapruval 129, December 2026). Read each one with
+      // care; the rikma can also be reached through the mission.
+      const mba = fa.mesimabetahalich?.data;
+      if (!mba) return markDone(taid, `finiapruval ${id} has no mission in progress`);
+      const mbaa = mba.attributes ?? {};
+      const projectId = fa.project?.data?.id ?? mbaa.project?.data?.id ?? null;
+      const userId = fa.users_permissions_user?.data?.id ?? null;
+      if (projectId == null || userId == null) {
+        // Without the rikma or the member the hours cannot be credited to anyone.
+        // Silence cannot mature it, so the clock closes; the approval itself is
+        // left exactly as it was, still open to an explicit vote.
+        console.error('[timegrama/finiapp] approval has no rikma or no member — not matured:', {
+          finiapruvalId: id,
+          projectId,
+          userId
+        });
+        return markDone(taid, `finiapruval ${id} has no ${projectId == null ? 'rikma' : 'member'}`);
+      }
       const noofhours = fa.noofhours ?? 0;
       // The rate the hours were worked at, not the mission's value now — the
       // whole reason silence-maturation can fire months later
       // (src/lib/timers/rate.ts).
       const perhour = resolveRate(fa.perhour, fa.timer?.data?.attributes?.rate, mbaa.perhour);
-      const fmRows = (mbaa.finnished_missions?.data ?? []).map((fm) => ({
-        id: String(fm.id),
-        noofhours: Number(fm.attributes?.noofhours ?? 0),
-        perhour: fm.attributes?.perhour == null ? null : Number(fm.attributes.perhour)
-      }));
-      const projectId = fa.project.data.id;
-      const userId = fa.users_permissions_user.data.id;
+      const run = (qid, vars) => strapiClient.execute(qid, vars);
 
       // A part of a customer's wish deal has a ceiling: the rikma's silence matures only
       // what fits under the price she agreed. The rest stays on the approval, held for her
@@ -109,7 +116,7 @@
       // not pass for "no customer": the clock stays open and the next run retries.
       let capped = null;
       try {
-        capped = await capApproval((qid, vars) => strapiClient.execute(qid, vars), mba.id, noofhours, perhour);
+        capped = await capApproval(run, mba.id, noofhours, perhour);
       } catch (e) {
         console.error('[timegrama/finiapp] could not read the deal behind this approval — clock left OPEN for retry:', {
           finiapruvalId: id,
@@ -120,87 +127,36 @@
       const heldHours = capped ? capped.split.overHours : 0;
       const fileNow = capped ? capped.split.inHours : noofhours;
 
-      let finnishedMissionMutation = '';
-
-      if (isTimerSave && fileNow <= 0) {
-        // Every hour of it waits above the ceiling: the books do not move.
-        finnishedMissionMutation = '';
-      } else if (isTimerSave) {
-        // Timer save: accumulate into the active FinnishedMission of this rate era
-        const targetRow = pickRateRow(fmRows, perhour);
-        const existingFm = targetRow
-          ? mbaa.finnished_missions?.data?.find((fm) => String(fm.id) === targetRow.id)
-          : null;
-
-        if (existingFm && targetRow) {
-          const newHours = (existingFm.attributes.noofhours ?? 0) + fileNow;
-          finnishedMissionMutation = `
-            updateFinnishedMission(id: "${existingFm.id}", data: {
-              noofhours: ${newHours},
-              total: ${newHours * rowRate(targetRow, perhour)}
-            }) { data { id } }
-            updateMesimabetahalich(id: "${mba.id}", data: {
-              totalHoursSaved: ${(mbaa.totalHoursSaved ?? 0) + fileNow}
-            }) { data { id } }
-          `;
-        } else {
-          finnishedMissionMutation = `
-            createFinnishedMission(data: {
-              missionName: ${gqlStr(fa.missname)},
-              why: ${gqlStr(fa.why ?? 'timer save')},
-              noofhours: ${fileNow},
-              mesimabetahalich: "${mba.id}",
-              mission: "${mbaa.mission.data.id}",
-              perhour: ${perhour},
-              total: ${fileNow * perhour},
-              project: "${projectId}",
-              users_permissions_user: "${userId}",
-              isNotFinished: true,
-              isFinished: false,
-              publishedAt: "${d.toISOString()}"
-            }) { data { id } }
-            updateMesimabetahalich(id: "${mba.id}", data: {
-              totalHoursSaved: ${(mbaa.totalHoursSaved ?? 0) + fileNow}
-            }) { data { id } }
-          `;
-        }
-      } else if (heldHours > 0 && fileNow <= 0) {
-        // A finish whose every hour waits above the ceiling: the claim "this is done"
-        // stands, the hours do not — no empty row, they are written when she signs.
-        finnishedMissionMutation = `
-          updateMesimabetahalich(id: "${mba.id}", data: { finnished: true, forappruval: false }) { data { id } }
-        `;
-      } else {
-        // Mission completion: create the final FinnishedMission + mark the
-        // mission done — `finnished: true` is what takes it off every board.
-        // The maturation before 140.2 (2026-05-07) created the row and archived
-        // the approval but never set it, so those missions stayed "in progress"
-        // with their finish already approved. Only the hours this completion adds — the accumulated
-        // rows from the timer saves are still on the books and still counted,
-        // so writing the running total here counted the whole history twice in
-        // every percentage the rikma has (docs/inprogress/FIXES.md §5). Same rule as
-        // closeFiniapruval.ts, which is the explicit-vote twin of this path.
-        finnishedMissionMutation = `
-          createFinnishedMission(data: {
-            missionName: ${gqlStr(fa.missname)},
-            why: ${gqlStr(fa.why ?? '')},
-            noofhours: ${fileNow},
-            mesimabetahalich: "${mba.id}",
-            mission: "${mbaa.mission.data.id}",
-            perhour: ${perhour},
-            total: ${fileNow * perhour},
-            project: "${projectId}",
-            users_permissions_user: "${userId}",
-            isFinished: true,
-            finiapruvals: "${id}",
-            publishedAt: "${d.toISOString()}"
-          }) { data { id } }
-          updateMesimabetahalich(id: "${mba.id}", data: { finnished: true, forappruval: false }) { data { id } }
-        `;
+      // The books are written by the same code an explicit vote uses
+      // ($lib/server/finiapruval/fileApproved): hours bank on the open row of their
+      // rate era, a finish writes its final row and marks the mission done. This
+      // path used to build its own copy of those writes, and the copy drifted — it
+      // read the mission link without care, which is optional on a mission started
+      // from a recipe, a deal or an ask with no template, and crashed on
+      // finiapruval 129 every run. The rikma falls back to the mission's, as above.
+      try {
+        await fileApprovedHours(run, {
+          finiapruvalId: String(id),
+          fa: fa.project?.data ? fa : { ...fa, project: { data: { id: projectId } } },
+          hours: fileNow,
+          perhour,
+          isTimerSave,
+          // A finish whose every hour waits above the ceiling: the claim "this is
+          // done" stands, the hours do not — no empty row, they are written when she signs.
+          writeEmptyFinal: heldHours === 0,
+          now: d
+        });
+      } catch (e) {
+        // Left open, so the next run tries again. Strapi has no transaction across
+        // these writes; a failure after the first one is logged loud enough to check.
+        console.error('[timegrama/finiapp] filing the approved hours failed — clock left OPEN for retry:', {
+          finiapruvalId: id,
+          error: e
+        });
+        return;
       }
 
       const closeMutation = `mutation {
-        ${finnishedMissionMutation}
         updateFiniapruval(id: "${id}", data: ${heldHours > 0 ? `{ noofhours: ${heldHours} }` : '{ archived: true }'}) { data { id } }
         updateTimegrama(id: ${taid}, data: { done: true }) { data { id } }
       }`;
