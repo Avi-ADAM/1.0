@@ -1,9 +1,9 @@
 # חבילת ההגשה ל-Muse · Muse submission package
 
-> **סטטוס:** טיוטה. הקוד ב-PR 124. **שום דבר לא הוגש.**
+> **סטטוס (20.12.2026):** הבקשה, אימות העסק ושאלון הנתונים הוגשו בפורטל של Meta. נשאר Technical details: משתמשי בדיקה, Test ו-MCP listing.
 > כל שדה שמסומן `⟪למלא⟫` הוא עובדה על החברה או החשבון שרק ברוך יודע. לא המצאנו אף אחד מהם.
 >
-> **Status:** draft. Code is in PR 124. **Nothing has been submitted.**
+> **Status (2026-12-20):** application, business verification and data questionnaire are submitted. Technical details remain: test users, Test and MCP listing.
 > Every field marked `⟪TO FILL⟫` is a company or account fact only the owner knows. None of them were made up.
 
 ---
@@ -53,8 +53,8 @@
 | Auth                                | OAuth 2.1 + PKCE. Authorization `https://api.1lev1.com/oauth/authorize`, token `https://api.1lev1.com/oauth/token`                 |
 | Protected resource metadata         | `https://api.1lev1.com/.well-known/oauth-protected-resource/api/mcp`                                                          |
 | Scopes                              | `mcp` (גישה מלאה כמו היום · full access, as today), `mcp:read` (קריאה בלבד · read-only)                                            |
-| Client registration                 | לקוח קבוע `meta-muse` (Muse לא תומך ב-DCR) · fixed pre-registered client `meta-muse`                                               |
-| Redirect URI                        | `https://agent.meta.ai/api/hatch/oauth/callback`                                                                                   |
+| Client registration                 | DCR: בטופס נבחר "Muse registers its own client" · the form uses DCR. הלקוח הקבוע `meta-muse` נשאר כגיבוי · the fixed client stays as a fallback                                               |
+| Redirect URI                        | `https://muse.ai/api/hatch/oauth/callback`, `https://agent.meta.ai/api/hatch/oauth/callback`                                                                                   |
 | Rate limits (לכל מפתח · per key)    | קריאה 120/דקה, כתיבה 20/דקה, AI ‏10/שעה · read 120/min, write 20/min, AI 10/hour. נאכף לכל מופע שרת · enforced per server instance |
 | ביטול גישה · Revocation             | הגדרות → חיבור סוכן AI (`/me/settings/mcp`) או מפתחות API · Settings → AI agent connection or API keys                             |
 | Annotations                         | `readOnlyHint` נגזר מהשכבה בקוד; `openWorldHint: true` רק ל-`uploadMediaFromUrlTool`                              |

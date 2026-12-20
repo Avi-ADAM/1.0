@@ -78,7 +78,9 @@ describe('meta-muse at /oauth/authorize', () => {
     expect(r.location).toMatch(/^\/login\?redirect=%2Fmcp-connect/);
   });
 
-  it('accepts only its one callback', async () => {
+  it('accepts only its two callbacks', async () => {
+    expect((await authorize({ redirect_uri: 'https://muse.ai/api/hatch/oauth/callback' })).status).toBe(302);
+    expect((await authorize({ redirect_uri: 'https://muse.ai/other' })).status).toBe(400);
     expect((await authorize({ redirect_uri: `${CB}/` })).status).toBe(400);
     expect((await authorize({ redirect_uri: 'https://agent.meta.ai/other' })).status).toBe(400);
     expect((await authorize({ redirect_uri: 'https://claude.ai/api/mcp/auth_callback' })).status).toBe(400);

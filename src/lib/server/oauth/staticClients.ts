@@ -26,7 +26,10 @@ const MIN_SECRET_LENGTH = 32;
 const DEFINITIONS: Record<string, Omit<StaticClient, 'secret'> & { secretEnv: string }> = {
   'meta-muse': {
     client_name: 'Meta Muse',
-    redirect_uris: ['https://agent.meta.ai/api/hatch/oauth/callback'],
+    redirect_uris: [
+      'https://muse.ai/api/hatch/oauth/callback',
+      'https://agent.meta.ai/api/hatch/oauth/callback'
+    ],
     grant_types: ['authorization_code', 'refresh_token'],
     secretEnv: 'OAUTH_CLIENT_META_MUSE_SECRET'
   }

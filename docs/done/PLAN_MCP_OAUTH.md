@@ -338,12 +338,13 @@ for a Client ID and Client Secret. Such clients live in `oauth/staticClients.ts`
 
 | client_id | redirect_uri | grants | secret |
 |---|---|---|---|
-| `meta-muse` | `https://agent.meta.ai/api/hatch/oauth/callback` | `authorization_code`, `refresh_token` | `OAUTH_CLIENT_META_MUSE_SECRET` |
+| `meta-muse` | `https://muse.ai/api/hatch/oauth/callback`, `https://agent.meta.ai/api/hatch/oauth/callback` | `authorization_code`, `refresh_token` | `OAUTH_CLIENT_META_MUSE_SECRET` |
 
-- The redirect is matched exactly. Since 20.12.2026 that one URI is also in the
-  self-registration allowlist (`redirects.ts`), because custom connectors in Muse
-  are reported to register themselves. No other path on `agent.meta.ai` can.
-  Not yet confirmed with a real Muse connection.
+- Redirects are matched exactly. Since 20.12.2026 both URIs are also in the
+  self-registration allowlist (`redirects.ts`). Muse's developer platform does
+  offer DCR ("Muse registers its own client"), and registered with the `muse.ai`
+  one; `agent.meta.ai` is what others report for custom connectors. No other
+  path on either host can register. A full sign-in from Muse is not yet tested.
 - The secret is required here, on top of PKCE. With the variable unset or shorter
   than 32 characters the client does not exist (400, as for any unknown id).
 - The refresh token wraps the same api-key and returns it while it is live. It
