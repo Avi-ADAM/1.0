@@ -27,6 +27,7 @@
 // or localStorage.SPACE_SYNC_ENABLED='1' as a developer override) — same
 // shadow pattern the consent plan used. Nothing here mutates Strapi state.
 
+import { createSyncRunner } from './syncRunner';
 import { browser } from '$app/environment';
 import { page } from '$app/state';
 import { decideSpaceSync } from './syncFlag';
@@ -147,7 +148,6 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
   });
 
   let hydratePromise: Promise<void> | null = null;
-  let syncInFlight: Promise<boolean> | null = null;
   // raw epoch keys, memory only — never persisted (re-derived after reload).
   // T11: keyed by ROTATE EVENT ID, not by epoch number — a raced epoch has
   // several candidate keys and every readable one must stay reachable.
@@ -256,80 +256,78 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
    */
   function sync(): Promise<boolean> {
     if (!browser) return Promise.resolve(false);
-    if (syncInFlight) return syncInFlight;
-    syncInFlight = (async () => {
-      await hydrate();
-      state.status = 'syncing';
-      try {
-        // Resume from the stored cursor; a relay restart (new epoch id)
-        // means seq numbering reset — refetch from 0, dedupe absorbs it.
-        const cursor = await idbGetCursor(spaceId);
-        const since = cursor?.seq ?? 0;
-
-        const pulled = await pullEvents(spaceId, since);
-        if (!pulled.ok) throw new Error(pulled.reason);
-        let page = pulled.data;
-        if (cursor && cursor.epoch !== page.epoch && since > 0) {
-          const refetch = await pullEvents(spaceId, 0);
-          if (!refetch.ok) throw new Error(refetch.reason);
-          page = refetch.data;
-        }
-
-        // Pass 1 — plaintext (includes epoch.rotate key distribution).
-        let newKeyMaterial = false;
-        for (const env of page.events) {
-          if (!env.event) continue;
-          const known = state.eventsById.has(env.event.id);
-          const ev = await ingestAndLink(env.event);
-          if (ev && !known && isKeyDistributionEvent(ev)) newKeyMaterial = true;
-        }
-        // A rotate or grant that arrives AFTER the envelopes it unlocks (a new
-        // member, a recovered device — T9a) would otherwise be useless: the
-        // cursor already moved past those envelopes, and pass 2 below only
-        // sees this page. New key material ⇒ walk the sealed history again
-        // from 0; id dedupe makes the already-open ones free.
-        let sealedPage = page.events;
-        if (newKeyMaterial && since > 0) {
-          const full = await pullEvents(spaceId, 0);
-          if (full.ok) sealedPage = full.data.events;
-        }
-        // Pass 2 — sealed, now that any new rotate events are ingested.
-        for (const env of sealedPage) {
-          if (!env.sealed) continue;
-          const opened = await openSealedEnvelope(env.sealed);
-          if (opened) await ingestAndLink(opened);
-          // Unopenable envelopes are simply skipped: wrong epoch for this
-          // device, or garbage. They remain on the relay; a device that CAN
-          // read them will. Nothing to retry locally without the key.
-        }
-        await idbPutCursor({ spaceId, epoch: page.epoch, seq: page.latestSeq });
-
-        // Push what the relay lacks. In an E2E space only key-distribution
-        // events (rotate, grant) may travel in plaintext — everything else
-        // went (or must go) through publishSealed, so pushing it would leak it.
-        const pushable = isE2E()
-          ? [...state.eventsById.values()].filter(isKeyDistributionEvent)
-          : [...state.eventsById.values()];
-        const missing = computeDiff(pushable, page.heads);
-        if (missing.length > 0) {
-          const pushRes = await pushEvents(spaceId, missing);
-          if (!pushRes.ok) throw new Error(pushRes.reason);
-        }
-
-        state.lastSyncAt = Date.now();
-        state.status = 'synced';
-        state.reason = undefined;
-        return true;
-      } catch (e) {
-        state.status = 'error';
-        state.reason = 'sync_' + (e as Error).message;
-        return false;
-      } finally {
-        syncInFlight = null;
-      }
-    })();
-    return syncInFlight;
+    return runner.run();
   }
+
+  const runner = createSyncRunner(async () => {
+    await hydrate();
+    state.status = 'syncing';
+    try {
+      // Resume from the stored cursor; a relay restart (new epoch id)
+      // means seq numbering reset — refetch from 0, dedupe absorbs it.
+      const cursor = await idbGetCursor(spaceId);
+      const since = cursor?.seq ?? 0;
+
+      const pulled = await pullEvents(spaceId, since);
+      if (!pulled.ok) throw new Error(pulled.reason);
+      let page = pulled.data;
+      if (cursor && cursor.epoch !== page.epoch && since > 0) {
+        const refetch = await pullEvents(spaceId, 0);
+        if (!refetch.ok) throw new Error(refetch.reason);
+        page = refetch.data;
+      }
+
+      // Pass 1 — plaintext (includes epoch.rotate key distribution).
+      let newKeyMaterial = false;
+      for (const env of page.events) {
+        if (!env.event) continue;
+        const known = state.eventsById.has(env.event.id);
+        const ev = await ingestAndLink(env.event);
+        if (ev && !known && isKeyDistributionEvent(ev)) newKeyMaterial = true;
+      }
+      // A rotate or grant that arrives AFTER the envelopes it unlocks (a new
+      // member, a recovered device — T9a) would otherwise be useless: the
+      // cursor already moved past those envelopes, and pass 2 below only
+      // sees this page. New key material ⇒ walk the sealed history again
+      // from 0; id dedupe makes the already-open ones free.
+      let sealedPage = page.events;
+      if (newKeyMaterial && since > 0) {
+        const full = await pullEvents(spaceId, 0);
+        if (full.ok) sealedPage = full.data.events;
+      }
+      // Pass 2 — sealed, now that any new rotate events are ingested.
+      for (const env of sealedPage) {
+        if (!env.sealed) continue;
+        const opened = await openSealedEnvelope(env.sealed);
+        if (opened) await ingestAndLink(opened);
+        // Unopenable envelopes are simply skipped: wrong epoch for this
+        // device, or garbage. They remain on the relay; a device that CAN
+        // read them will. Nothing to retry locally without the key.
+      }
+      await idbPutCursor({ spaceId, epoch: page.epoch, seq: page.latestSeq });
+
+      // Push what the relay lacks. In an E2E space only key-distribution
+      // events (rotate, grant) may travel in plaintext — everything else
+      // went (or must go) through publishSealed, so pushing it would leak it.
+      const pushable = isE2E()
+        ? [...state.eventsById.values()].filter(isKeyDistributionEvent)
+        : [...state.eventsById.values()];
+      const missing = computeDiff(pushable, page.heads);
+      if (missing.length > 0) {
+        const pushRes = await pushEvents(spaceId, missing);
+        if (!pushRes.ok) throw new Error(pushRes.reason);
+      }
+
+      state.lastSyncAt = Date.now();
+      state.status = 'synced';
+      state.reason = undefined;
+      return true;
+    } catch (e) {
+      state.status = 'error';
+      state.reason = 'sync_' + (e as Error).message;
+      return false;
+    }
+  });
 
   /**
    * Outer-verify + decrypt one sealed envelope. Null when unreadable.
@@ -595,7 +593,7 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
         state.lastSyncAt = Date.now();
         return true;
       }
-      return sync();
+      return runner.runFresh();
     }
 
     const local = computeHeads(state.eventsById.values());
@@ -608,7 +606,7 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
       }
       return true;
     }
-    return sync();
+    return runner.runFresh();
   }
 
   function projectFor(projectId: string): ProjectState {
