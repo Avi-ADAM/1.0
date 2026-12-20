@@ -179,3 +179,21 @@ describe('timerSave — the same hours are never filed twice', () => {
     expect(res).toMatchObject({ success: true, missionId: '42', filed: 'finnishedMission' });
   });
 });
+
+describe('timerSave — a timer caught in the middle of a write', () => {
+  const whole = [
+    { start: '2026-09-01T08:00:00.000Z', stop: '2026-09-01T09:00:00.000Z' },
+    { start: '2026-09-01T10:00:00.000Z', stop: '2026-09-01T11:00:00.000Z' }
+  ];
+  const reads = (timers: any[]) => ({
+    timer: { data: { attributes: { rate: 100, saved: false, isActive: false, totalHours: 2, timers, saveFiles: { data: [] } } } }
+  });
+
+  it('waits for the whole list instead of filing the part it read', async () => {
+    vi.mocked(run).mockResolvedValueOnce(reads([])).mockResolvedValueOnce(reads(whole.slice(0, 1))).mockResolvedValueOnce(reads(whole));
+    const strapi = fakeStrapi();
+    const res = await handler({ ...baseParams }, context, { strapi });
+    expect(timerWriteVars(strapi)).toMatchObject({ timers: whole, totalHours: 2 });
+    expect(res.hours).toBe(2);
+  });
+});

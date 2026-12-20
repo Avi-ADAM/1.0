@@ -21,6 +21,7 @@ import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { calcDeadlineMs } from '../actions/configs/actionUtils.js';
 import { hoursInMonth } from '$lib/recurring/missionMonths.js';
 import { roundHours, workValue } from '$lib/timers/precision.js';
+import { readSettled } from './settledRead.js';
 import { pickRateRow, resolveRate, rowRate, segmentHours, type RateRow } from '$lib/timers/rate.js';
 
 export interface FlushResult {
@@ -109,7 +110,15 @@ export async function flushHoursBeforeRateChange(
   { missionId, newRate, why = null, now = Date.now(), restimeMs = null }: FlushInput,
 ): Promise<FlushResult> {
   try {
-    const data = await run(exec, MISSION_QUERY(missionId), 'flushRate:read');
+    // Closing the books writes the interval list back, so it must be the whole one.
+    const { value: data, unsettled } = await readSettled(
+      () => run(exec, MISSION_QUERY(missionId), 'flushRate:read'),
+      (d: any) => {
+        const timer = d?.mesimabetahalich?.data?.attributes?.activeTimer?.data;
+        return timer?.id ? [{ id: String(timer.id), ...timer.attributes }] : [];
+      },
+    );
+    if (unsettled.size) throw new Error('the timer is still being written');
     const node = data?.mesimabetahalich?.data;
     if (!node) return { flushed: false };
     const at = node.attributes ?? {};

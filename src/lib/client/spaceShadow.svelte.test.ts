@@ -141,6 +141,26 @@ describe('acquireSpaceShadow', () => {
     });
   });
 
+  it('an unread log is not a difference: the gap shows only once Strapi was read for it', async () => {
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    r.state.status = 'synced';
+    await settle();
+    expect(session.comparisonIsCurrent).toBe(true);
+
+    // Offline: a signature lands in the local log, Strapi cannot be asked.
+    r.state.status = 'error';
+    r.addEvent();
+    await settle();
+    expect(session.comparisonIsCurrent).toBe(false);
+    expect(h.report).toHaveBeenCalledTimes(1);
+
+    r.state.status = 'synced';
+    await settle();
+    expect(session.comparisonIsCurrent).toBe(true);
+  });
+
   it('signs the split money only when the balances disagree, once per log size', async () => {
     const { session } = acquireSpaceShadow('5')!;
     const r = session.replica as unknown as ReturnType<typeof fakeReplica>;

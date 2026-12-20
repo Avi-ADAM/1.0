@@ -4,6 +4,7 @@
 // bounded however many timers the rikma has.
 
 import { closedIntervalsMs } from '$lib/consent/timerShadow';
+import type { TimerSnapshot } from '$lib/server/timers/settledRead';
 
 export const MAX_TIMER_IDS = 100;
 
@@ -23,11 +24,19 @@ export function timersQuery(projectId: string, ids: string[]): string {
     `filters[project][id][$eq]=${projectId}`,
     ...ids.map((id, i) => `filters[id][$in][${i}]=${id}`),
     'fields[0]=isActive',
+    'fields[1]=totalHours',
     'populate[timers][fields][0]=start',
     'populate[timers][fields][1]=stop',
     `pagination[pageSize]=${MAX_TIMER_IDS}`
   ];
   return `/api/timers?${q.join('&')}`;
+}
+
+/** The rows as the settled read wants them ($lib/server/timers/settledRead). */
+export function timerSnapshotsFromRest(body: unknown): TimerSnapshot[] {
+  const rows = (body as { data?: unknown })?.data;
+  if (!Array.isArray(rows)) return [];
+  return rows.filter((r) => r?.id != null).map((r) => ({ ...r.attributes, id: String(r.id) }));
 }
 
 export function timerTotalsFromRest(body: unknown): { id: string; ms: number }[] {

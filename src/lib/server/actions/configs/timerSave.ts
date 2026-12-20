@@ -9,6 +9,7 @@ import { roundHours } from '$lib/timers/precision.js';
 import { serializeSaveLinks } from '$lib/timers/saveLinks.js';
 import { saveFileIds } from '$lib/timers/saveFiles.js';
 import { fileHours } from '$lib/server/timers/fileHours.js';
+import { readSettled } from '$lib/server/timers/settledRead.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { restimeLabel, voteUrl } from './actionUtils.js';
 import { hoursClock } from '$lib/finiapruval/sessions.js';
@@ -35,11 +36,21 @@ async function readTimer(
     fileIds: string[];
 } | null> {
     try {
-        const data = await run(
-            execFromContext(context),
-            `{ timer(id: "${timerId}") { data { attributes { rate saved totalHours timers { start stop } saveFiles { data { id } } } } } }`,
-            'timerSave:timer',
+        // A timer mid-write reads back with part of its list, and this save would
+        // file only those hours and write the short list over the whole one.
+        const { value: data, unsettled } = await readSettled(
+            () => run(
+                execFromContext(context),
+                `{ timer(id: "${timerId}") { data { attributes { rate saved totalHours isActive timers { start stop } saveFiles { data { id } } } } } }`,
+                'timerSave:timer',
+            ),
+            (d: any) => {
+                const t = d?.timer?.data?.attributes;
+                // A saved timer is refused anyway — its list is not going to be filed.
+                return t && t.saved !== true ? [{ id: timerId, ...t }] : [];
+            },
         );
+        if (unsettled.size) throw new Error('the timer is still being written');
         const a = data?.timer?.data?.attributes;
         if (!a) return null;
         return {

@@ -11,6 +11,8 @@
    *   gray  (unsigned)   — projection empty; no signed events for this rikma yet
    *   green (signed)     — projection and GraphQL agree on the compared slice
    *   red   (unverified) — mismatch
+   *   amber (pending)    — Strapi was not read for the log as it stands (offline,
+   *                        or a moment after a signature): nothing to say yet
    *
    * and holds the genesis (T6) controls.
    *
@@ -42,8 +44,16 @@
     session?.comparison ?? { status: 'unsigned' as const, compared: 0, mismatches: [] }
   );
 
+  const status = $derived(
+    comparison.status !== 'unsigned' && !session?.comparisonIsCurrent
+      ? ('pending' as const)
+      : comparison.status
+  );
+
   const statusLabel = $derived(
-    comparison.status === 'unsigned'
+    status === 'pending'
+      ? 'ממתין להשוואה מול השרת - אין חיבור, או שנוספה חתימה עכשיו'
+      : comparison.status === 'unsigned'
       ? 'projection ריק - אין עדיין אירועים חתומים'
       : comparison.status === 'signed'
         ? 'ה-projection המקומי תואם את נתוני השרת'
@@ -100,7 +110,7 @@
     data-space-shadow={replica.spaceId}
   >
     <div class="flex flex-wrap items-center gap-3">
-      <ConsentBadge status={comparison.status} title={statusLabel} />
+      <ConsentBadge {status} title={statusLabel} />
       <span class="font-semibold text-zinc-700 dark:text-zinc-200">Space projection (shadow)</span>
       <span class="text-zinc-500 dark:text-zinc-400">
         {eventCount} אירועים · {projection.members.size} חברים ·
@@ -109,7 +119,7 @@
         סנכרון: {replica.state.status}
       </span>
     </div>
-    {#if comparison.mismatches.length > 0}
+    {#if status !== 'pending' && comparison.mismatches.length > 0}
       <ul class="mt-2 list-inside list-disc text-xs text-rose-600 dark:text-rose-400">
         {#each comparison.mismatches as m (m.kind + ':' + m.member)}
           <li>{m.kind === 'timer' ? 'טיימר ' : ''}{m.member}: chain={m.chain} strapi={m.strapi}</li>

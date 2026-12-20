@@ -100,6 +100,10 @@ export class SpaceShadowSession {
     compareShadow(this.projection, this.replica.state.eventsById.values(), this.strapi)
   );
 
+  /** False while Strapi has not been read for the log as it stands — offline, or
+   *  a moment after a signature. A gap seen then is lag, not a difference. */
+  readonly comparisonIsCurrent = $derived(this.strapiForEvents === this.eventCount);
+
   #readingFor = -1;
   #joinTried = false;
   #settledFor = -1;
@@ -147,9 +151,11 @@ export class SpaceShadowSession {
         });
       });
 
-      // Re-read Strapi whenever the synced log grows.
+      // Re-read Strapi whenever the synced log grows. A read that failed is
+      // tried again after the next successful round with the relay.
       $effect(() => {
         if (replica.state.status !== 'synced') return;
+        void replica.state.lastSyncAt;
         const at = this.eventCount;
         untrack(() => this.#readStrapi(at));
       });

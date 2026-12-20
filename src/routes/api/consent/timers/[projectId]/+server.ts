@@ -7,7 +7,8 @@ import type { RequestHandler } from '@sveltejs/kit';
 import { adminToken, strapiGet } from '$lib/server/consent/strapiRest';
 import { relayDenial } from '$lib/server/relay/access';
 import { spaceIdForProject } from '$lib/space/protocol';
-import { parseTimerIds, timersQuery, timerTotalsFromRest } from '$lib/server/consent/timersExport';
+import { parseTimerIds, timersQuery, timerSnapshotsFromRest, timerTotalsFromRest } from '$lib/server/consent/timersExport';
+import { readSettled } from '$lib/server/timers/settledRead';
 
 export const GET: RequestHandler = async ({ params, url, locals, fetch }) => {
   if (!locals.uid) throw error(401, 'Unauthorized');
@@ -19,6 +20,12 @@ export const GET: RequestHandler = async ({ params, url, locals, fetch }) => {
   if (ids.length === 0) return json({ ok: true, projectId, timers: [] });
   if (!adminToken()) throw error(503, 'mirror credentials not configured');
 
-  const timers = timerTotalsFromRest(await strapiGet(timersQuery(projectId, ids)));
+  // A timer still being written is left out: not compared now, rather than
+  // reported as a difference that is gone a second later.
+  const { value, unsettled } = await readSettled(
+    () => strapiGet(timersQuery(projectId, ids)),
+    timerSnapshotsFromRest
+  );
+  const timers = timerTotalsFromRest(value).filter((t) => !unsettled.has(t.id));
   return json({ ok: true, projectId, timers });
 };

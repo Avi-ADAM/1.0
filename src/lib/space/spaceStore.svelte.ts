@@ -601,7 +601,11 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
     const local = computeHeads(state.eventsById.values());
     if (sameHeads(local, remote.data.heads)) {
       state.lastSyncAt = Date.now();
-      if (state.status === 'local' || state.status === 'synced') state.status = 'synced';
+      // Reaching the relay and finding nothing missing also ends an earlier failure.
+      if (state.status === 'local' || state.status === 'error') {
+        state.status = 'synced';
+        state.reason = undefined;
+      }
       return true;
     }
     return sync();
@@ -789,11 +793,16 @@ export function startAutoSync(replica: SpaceReplica, intervalMs = 20_000): () =>
     })
     .catch(() => { /* no socket client — polling only */ });
 
+  // Back online: sync now rather than at the next poll, which can be minutes away.
+  const onOnline = () => { if (!stopped) void replica.sync(); };
+  window.addEventListener('online', onOnline);
+
   // First round is a full sync so a fresh device backfills immediately.
   replica.sync().then(() => { if (!stopped) timer = setTimeout(tick, delay()); });
 
   return () => {
     stopped = true;
+    window.removeEventListener('online', onOnline);
     if (timer) clearTimeout(timer);
     if (unsubSocket) unsubSocket();
   };
