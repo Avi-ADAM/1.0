@@ -22,6 +22,10 @@
   import { memberGives, monthIncome, ringLayout, waitingCandidates } from '$lib/moach/orbit';
   import AuthorityBadge from '$lib/components/ui/AuthorityBadge.svelte';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
+  import { navOf, doorTarget, type DoorId } from '$lib/moach/nav';
+  import { readLastDoors } from '$lib/moach/lastDoors';
+  import { customTool } from '$lib/plugins/toolset';
+  import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
 
   type Member = { id: string | number; attributes: Record<string, any> };
   type Forum = {
@@ -47,6 +51,7 @@
     toolBadges = {},
     pulse = null,
     imageUrl,
+    toolset = EMPTY_TOOLSET,
     onOpenTools
   }: {
     projectId: string;
@@ -59,8 +64,32 @@
     toolBadges?: Record<string, number>;
     pulse?: Promise<Pulse | null> | null;
     imageUrl: (url: string | undefined) => string;
+    /** What this rikma has, so a circle opens only tools it kept. */
+    toolset?: Toolset;
     onOpenTools: () => void;
   } = $props();
+
+  // ── where each circle leads: the tool last visited behind its door ───────
+  let nav = $derived(navOf(toolset));
+  let lastTools = $state<Record<string, string>>({});
+  $effect(() => {
+    lastTools = readLastDoors(String(projectId));
+  });
+  const doorOf = (id: DoorId) => nav.doors.find((d) => d.id === id);
+  /** The circle's link: the remembered tool, else the door's first. */
+  const doorHref = (id: DoorId, fallback: string) => {
+    const door = doorOf(id);
+    return `/moach/${projectId}/${(door && doorTarget(door, lastTools)) || fallback}`;
+  };
+  /** The tool the member last visited behind this door, if it still stands there. */
+  const visited = (id: DoorId) => {
+    const tool = lastTools[id];
+    return tool && doorOf(id)?.tools.includes(tool) ? tool : null;
+  };
+  /** A door's quick links, without the one already shown as last visited, and only tools it kept. */
+  const quick = (id: DoorId, tools: string[]) =>
+    tools.filter((tool) => tool !== visited(id) && (doorOf(id)?.tools.includes(tool) ?? true));
+  const toolName = (tool: string) => customTool(toolset, tool)?.name ?? $t(`moach.layout.${tool}`);
 
   const NO_FACE = 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
   /** Tailwind's `lg`: from here the circles stand around the ring, with more in each. */
@@ -181,8 +210,23 @@
 
 {#snippet toolLink(tool: string)}
   <a class="orb-link" href="/moach/{projectId}/{tool}"
-    >{$t(`moach.layout.${tool}`)}{(toolBadges[tool] ?? 0) > 0 ? ` (${toolBadges[tool]})` : ''}</a
+    ><bdi>{toolName(tool)}</bdi>{(toolBadges[tool] ?? 0) > 0 ? ` (${toolBadges[tool]})` : ''}</a
   >
+{/snippet}
+
+<!-- The tab last visited behind a door, so the circle is recognised at a glance; phone included. -->
+{#snippet lastVisited(id: DoorId)}
+  {@const tool = visited(id)}
+  {#if tool}
+    <div class="last-row">
+      <a class="orb-chip link last" href="/moach/{projectId}/{tool}" title={$t('moach.orbit.lastVisited')}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          ><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2" /></svg
+        >
+        <bdi>{toolName(tool)}</bdi>
+      </a>
+    </div>
+  {/if}
 {/snippet}
 
 <div class="stage">
@@ -294,18 +338,20 @@
 
     <div class="slot agree" data-moach-tour="door-agree">
       {#await pulse}
-        <MeOrb title={$t('moach.nav.door.agree')} accent="#ff0092" href="/moach/{projectId}/votes">
+        <MeOrb title={$t('moach.nav.door.agree')} accent="#ff0092" href={doorHref('agree', 'votes')}>
+          {@render lastVisited('agree')}
           <p class="orb-empty">{$t('moach.pulse.loading')}</p>
-          {#snippet actions()}{@render toolLink('votes')}{@render toolLink('wishes')}{/snippet}
+          {#snippet actions()}{#each quick('agree', ['votes', 'wishes']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
         </MeOrb>
       {:then state}
         {@const first = state?.waiting[0]}
         <MeOrb
           title={$t('moach.nav.door.agree')}
           accent="#ff0092"
-          href="/moach/{projectId}/votes"
+          href={doorHref('agree', 'votes')}
           count={state?.totalWaiting || null}
         >
+          {@render lastVisited('agree')}
           {#if !state}
             <p class="orb-empty">{$t('moach.pulse.failed')}</p>
           {:else if !first}
@@ -317,7 +363,7 @@
             {/if}
             <a class="orb-chip hot link" href={first.link}>{$t('moach.pulse.answer')}</a>
           {/if}
-          {#snippet actions()}{@render toolLink('votes')}{@render toolLink('wishes')}{/snippet}
+          {#snippet actions()}{#each quick('agree', ['votes', 'wishes']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
         </MeOrb>
       {/await}
     </div>
@@ -351,7 +397,8 @@
     </div>
 
     <div class="slot doing" data-moach-tour="door-doing">
-      <MeOrb title={$t('moach.nav.door.doing')} accent="#12b886" href="/moach/{projectId}/progress">
+      <MeOrb title={$t('moach.nav.door.doing')} accent="#12b886" href={doorHref('doing', 'progress')}>
+        {@render lastVisited('doing')}
         {#if running != null}
           <p class="orb-stat">{running}</p>
           <p class="orb-stat-label">{$t('moach.orbit.inProgress')}</p>
@@ -361,12 +408,13 @@
             >⏱ {$nameOf(workingNow[0].attributes)}{workingNow.length > 1 ? ` +${workingNow.length - 1}` : ''}</span
           >
         {/if}
-        {#snippet actions()}{@render toolLink('acts')}{@render toolLink('timers')}{/snippet}
+        {#snippet actions()}{#each quick('doing', ['acts', 'timers']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
       </MeOrb>
     </div>
 
     <div class="slot value" data-moach-tour="door-value">
-      <MeOrb title={$t('moach.nav.door.value')} accent="#d4af37" href="/moach/{projectId}/sales">
+      <MeOrb title={$t('moach.nav.door.value')} accent="#d4af37" href={doorHref('value', 'sales')}>
+        {@render lastVisited('value')}
         {#if income != null}
           <p class="orb-stat amount">{money(income, null, { fraction: 'whole' })}</p>
           <p class="orb-stat-label">{$t('moach.orbit.monthIncome')}</p>
@@ -374,12 +422,13 @@
         {#if myShare != null}
           <span class="orb-chip">{$t('moach.orbit.myShare', { percent: myShare })}</span>
         {/if}
-        {#snippet actions()}{@render toolLink('sales')}{@render toolLink('split')}{/snippet}
+        {#snippet actions()}{#each quick('value', ['sales', 'split']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
       </MeOrb>
     </div>
 
     <div class="slot people" data-moach-tour="door-people">
-      <MeOrb title={$t('moach.nav.door.people')} accent="#c8155f" href="/moach/{projectId}/open">
+      <MeOrb title={$t('moach.nav.door.people')} accent="#c8155f" href={doorHref('people', 'open')}>
+        {@render lastVisited('people')}
         {#if missions}
           {#if candidates}
             <a class="orb-chip hot link" href="/moach/{projectId}/open"
@@ -400,7 +449,7 @@
             <p class="orb-empty">{$t('moach.orbit.lookingForNone')}</p>
           {/if}
         {/if}
-        {#snippet actions()}{@render toolLink('resources')}{@render toolLink('events')}{/snippet}
+        {#snippet actions()}{#each quick('people', ['resources', 'events']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
       </MeOrb>
     </div>
   </div>
@@ -639,6 +688,23 @@
   }
   .slot .amount {
     font-size: 1.5em;
+  }
+  /* The last-visited tab: its own row, on top of what the circle holds. */
+  .last-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+  .last svg {
+    flex: none;
+    width: 0.95em;
+    height: 0.95em;
+  }
+  .last bdi {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .slot .clip {
     display: block;

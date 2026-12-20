@@ -560,17 +560,58 @@
     },
     "back": "All customers",
     "record": "Business details",
+    "steps": "Where this business stands",
+    "next": {
+      "label": "Next step:",
+      "go": "Go there",
+      "research": "Ask Claude to read their website and say why they could be a fit.",
+      "write": "Ask Claude to write them a message, or write it yourself.",
+      "approve": "Read the message, fix it if needed, and approve it.",
+      "send": "Send the approved message from your own email or WhatsApp, then mark it sent.",
+      "answer": "Record what they answered, and set when to get back to them.",
+      "lead": "They’re interested: move them to leads and go on to an offer.",
+      "customer": "They’re a customer of the rikma. The rest happens in sales."
+    },
+    "facts": {
+      "place": "Location",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyOf": "Copy {{field}}",
+      "empty": "No details yet. Claude fills them in when it researches, or press Edit and add them."
+    },
+    "send": {
+      "title": "How to send it",
+      "afterApproval": "The send buttons appear here once the message is approved.",
+      "approve": {
+        "title": "Approve the wording",
+        "body": "One member of the rikma is enough. Nothing goes out before that."
+      },
+      "send": {
+        "title": "Send it from your own email or WhatsApp",
+        "body": "The message opens ready; you only press send."
+      },
+      "mark": {
+        "title": "Mark it sent and record what they said",
+        "body": "And set when to get back to them."
+      }
+    },
     "research": {
       "title": "What Claude learned about them",
       "empty": "Not researched yet. Copy the request, and Claude will read their site and say why you may suit them.",
       "fit": "Why this may suit them",
-      "offers": "What to offer them"
+      "offers": "What to offer them",
+      "all": "All the research: services, area, contacts and what’s missing"
     },
     "message": {
       "title": "The message to them",
       "empty": "Ask Claude to write it, or write it here yourself.",
       "byClaude": "To send through Claude: if your mailbox is connected to it, copy it this request.",
-      "closedBody": "No messages and no follow-ups. To reopen, change the step and say why."
+      "closedBody": "No messages and no follow-ups. To reopen, change the step and say why.",
+      "draft": "Draft, not approved yet",
+      "to": "To:",
+      "edit": "Edit",
+      "preview": "Preview",
+      "another": "Ask Claude for another version"
     },
     "lead": {
       "title": "They are interested",

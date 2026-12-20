@@ -560,17 +560,58 @@
     },
     "back": "Tous les clients",
     "record": "Fiche de l’entreprise",
+    "steps": "Où en est ce commerce",
+    "next": {
+      "label": "Prochaine étape :",
+      "go": "Y aller",
+      "research": "Demandez à Claude de lire leur site et de dire pourquoi la rikma pourrait leur convenir.",
+      "write": "Demandez à Claude de leur écrire un message, ou écrivez-le vous-même.",
+      "approve": "Lisez le message, corrigez-le si besoin, et approuvez-le.",
+      "send": "Envoyez le message approuvé depuis votre e-mail ou WhatsApp, puis indiquez qu’il est parti.",
+      "answer": "Notez ce qu’ils ont répondu, et fixez quand les recontacter.",
+      "lead": "Ils sont intéressés : passez-les en leads et poursuivez vers une offre.",
+      "customer": "Ce sont des clients de la rikma. La suite se passe dans les ventes."
+    },
+    "facts": {
+      "place": "Lieu",
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyOf": "Copier {{field}}",
+      "empty": "Pas encore de détails. Claude les remplit en faisant ses recherches, ou appuyez sur Modifier pour les ajouter."
+    },
+    "send": {
+      "title": "Comment l’envoyer",
+      "afterApproval": "Les boutons d’envoi apparaissent ici une fois le message approuvé.",
+      "approve": {
+        "title": "Approuver le texte",
+        "body": "Un membre de la rikma suffit. Rien ne part avant."
+      },
+      "send": {
+        "title": "L’envoyer depuis votre e-mail ou WhatsApp",
+        "body": "Le message s’ouvre prêt ; il ne reste qu’à envoyer."
+      },
+      "mark": {
+        "title": "Indiquer qu’il est parti et noter la réponse",
+        "body": "Et fixer quand les recontacter."
+      }
+    },
     "research": {
       "title": "Ce que Claude a appris",
       "empty": "Pas encore étudiée. Copiez la demande : Claude lira leur site et dira en quoi vous pouvez leur convenir.",
       "fit": "Pourquoi cela peut leur convenir",
-      "offers": "Que leur proposer"
+      "offers": "Que leur proposer",
+      "all": "Toute la recherche : services, zone, contacts et ce qui manque"
     },
     "message": {
       "title": "Le message pour eux",
       "empty": "Demandez à Claude de l’écrire, ou écrivez-le ici vous-même.",
       "byClaude": "Pour envoyer avec Claude : si votre messagerie y est connectée, copiez-lui cette demande.",
-      "closedBody": "Ni message ni relance. Pour rouvrir, changez l’étape et dites pourquoi."
+      "closedBody": "Ni message ni relance. Pour rouvrir, changez l’étape et dites pourquoi.",
+      "draft": "Brouillon, pas encore approuvé",
+      "to": "À :",
+      "edit": "Modifier",
+      "preview": "Aperçu",
+      "another": "Demander une autre version à Claude"
     },
     "lead": {
       "title": "Ils sont intéressés",

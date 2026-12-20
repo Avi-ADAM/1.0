@@ -364,7 +364,8 @@
     "search": "Buscar rikma…",
     "clearSearch": "Borrar búsqueda",
     "noMatch": "Ninguna rikma coincide",
-    "showing": "Mostrando {{count}} de {{total}}"
+    "showing": "Mostrando {{count}} de {{total}}",
+    "count": "{{count}} rikmas"
   },
   "guide": {
     "header": "Guía del cerebro de la rikma",
@@ -866,6 +867,7 @@
     "seeAll": "Todo lo que aportó"
   },
   "orbit": {
+    "lastVisited": "Última pestaña que visitaste",
     "home": "A la página principal de la rikma",
     "inProgress": "misiones en curso",
     "monthIncome": "entró este mes",

@@ -639,6 +639,7 @@
             {toolBadges}
             pulse={page.data.pulse ?? null}
             imageUrl={getImageUrl}
+            {toolset}
             onOpenTools={() => (toolsOpen = true)}
           />
         </div>

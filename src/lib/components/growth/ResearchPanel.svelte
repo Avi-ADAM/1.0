@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte';
   import { locale, t } from '$lib/translations';
   import { errorKey, runGrowth } from '$lib/growth/client';
-  import type { Claim, Prospect } from '$lib/growth/types';
+  import type { Claim, Prospect, Research } from '$lib/growth/types';
 
   /**
    * Business intelligence (§4). Every claim shows whether its evidence was
@@ -72,7 +72,67 @@
   </div>
 {/snippet}
 
-<section class="gr-card sh-card" aria-labelledby="gr-research-h">
+{#snippet more(r: Research)}
+  {#if r.services.length}
+    <h3>{$t('growth.research.services')}</h3>
+    {#each r.services as c, i (i)}{@render claim(c)}{/each}
+  {/if}
+  {#if r.products.length}
+    <h3>{$t('growth.research.products')}</h3>
+    {#each r.products as c, i (i)}{@render claim(c)}{/each}
+  {/if}
+  {#if r.coverage}<h3>{$t('growth.research.coverage')}</h3>{@render claim(r.coverage)}{/if}
+
+  {#if r.contacts.length}
+    <h3>{$t('growth.research.contacts')}</h3>
+    <ul class="gr-list">
+      {#each r.contacts as c (c.value)}
+        {@const inUse = c.kind === 'email' ? prospect.email === c.value : prospect.phone === c.value}
+        <li class="gr-between">
+          <span dir="ltr">{c.value}</span>
+          {#if inUse}
+            <span class="sh-chip sh-chip-ok gr-small">{$t('growth.research.inUse')}</span>
+          {:else}
+            <button class="sh-btn sh-btn-quiet" onclick={() => useContact(c.kind, c.value, c.sourceUrl)}>{$t('growth.research.useContact')}</button>
+          {/if}
+        </li>
+      {/each}
+    </ul>
+    <p class="gr-muted gr-small">{$t('growth.research.contactsRule')}</p>
+  {/if}
+
+  <div class="gr-ai">
+    <p class="sh-section-label">{$t('growth.research.aiAnswers')}</p>
+    <!-- On a rikma's list the fit and the offers are read first, in FitCard. -->
+    {#if !customer && r.whyJoin}<h3>{$t('growth.research.whyJoin')}</h3><p dir="auto">{r.whyJoin}</p>{/if}
+    {#if !customer && r.requestsFulfilled.length}
+      <h3>{$t('growth.research.requests')}</h3>
+      <ul class="gr-list">{#each r.requestsFulfilled as q (q)}<li dir="auto">“{q}”</li>{/each}</ul>
+    {/if}
+    {#if r.collaboration}<h3>{$t('growth.research.collaboration')}</h3><p dir="auto">{r.collaboration}</p>{/if}
+    {#if r.complementary.length}
+      <h3>{$t('growth.research.complementary')}</h3>
+      <div class="gr-row">{#each r.complementary as c (c)}<span class="sh-chip sh-chip-plain">{c}</span>{/each}</div>
+    {/if}
+    {#if r.customers.length}
+      <h3>{$t('growth.research.customers')}</h3>
+      <div class="gr-row">{#each r.customers as c (c)}<span class="sh-chip sh-chip-muted">{c}</span>{/each}</div>
+    {/if}
+    {#if r.categories.length || r.keywords.length}
+      <h3>{$t('growth.research.keywords')}</h3>
+      <div class="gr-row">{#each [...r.categories, ...r.keywords] as c, i (i)}<span class="sh-chip sh-chip-muted">{c}</span>{/each}</div>
+    {/if}
+  </div>
+
+  {#if r.missing.length}
+    <h3>{$t('growth.research.missing')}</h3>
+    <ul class="gr-list gr-small">
+      {#each r.missing as m (m)}<li class="gr-muted">• {m.startsWith('missing:') ? $t(`growth.missing.${m.slice(8)}`) : m}</li>{/each}
+    </ul>
+  {/if}
+{/snippet}
+
+<section id="research" class="gr-card sh-card" aria-labelledby="gr-research-h">
   <div class="gr-between">
     <h2 id="gr-research-h">{$t(customer ? 'growth.customers.research.title' : 'growth.research.title')}</h2>
     {#if !customer}<button class="sh-btn {r ? 'sh-btn-quiet' : 'sh-btn-primary'}" onclick={research} disabled={busy || prospect.stage === 'doNotContact'}>
@@ -100,61 +160,24 @@
     {/if}
 
     {#if r.summary}<h3>{$t('growth.research.summary')}</h3>{@render claim(r.summary)}{/if}
-    {#if r.services.length}
-      <h3>{$t('growth.research.services')}</h3>
-      {#each r.services as c, i (i)}{@render claim(c)}{/each}
-    {/if}
-    {#if r.products.length}
-      <h3>{$t('growth.research.products')}</h3>
-      {#each r.products as c, i (i)}{@render claim(c)}{/each}
-    {/if}
-    {#if r.coverage}<h3>{$t('growth.research.coverage')}</h3>{@render claim(r.coverage)}{/if}
-
-    {#if r.contacts.length}
-      <h3>{$t('growth.research.contacts')}</h3>
-      <ul class="gr-list">
-        {#each r.contacts as c (c.value)}
-          {@const inUse = c.kind === 'email' ? prospect.email === c.value : prospect.phone === c.value}
-          <li class="gr-between">
-            <span dir="ltr">{c.value}</span>
-            {#if inUse}
-              <span class="sh-chip sh-chip-ok gr-small">{$t('growth.research.inUse')}</span>
-            {:else}
-              <button class="sh-btn sh-btn-quiet" onclick={() => useContact(c.kind, c.value, c.sourceUrl)}>{$t('growth.research.useContact')}</button>
-            {/if}
-          </li>
-        {/each}
-      </ul>
-      <p class="gr-muted gr-small">{$t('growth.research.contactsRule')}</p>
-    {/if}
-
-    <div class="gr-ai">
-      <p class="sh-section-label">{$t('growth.research.aiAnswers')}</p>
-      {#if r.whyJoin}<h3>{$t(customer ? 'growth.customers.research.fit' : 'growth.research.whyJoin')}</h3><p dir="auto">{r.whyJoin}</p>{/if}
-      {#if r.requestsFulfilled.length}
-        <h3>{$t(customer ? 'growth.customers.research.offers' : 'growth.research.requests')}</h3>
-        <ul class="gr-list">{#each r.requestsFulfilled as q (q)}<li dir="auto">{customer ? q : `“${q}”`}</li>{/each}</ul>
-      {/if}
-      {#if r.collaboration}<h3>{$t('growth.research.collaboration')}</h3><p dir="auto">{r.collaboration}</p>{/if}
-      {#if r.complementary.length}
-        <h3>{$t('growth.research.complementary')}</h3>
-        <div class="gr-row">{#each r.complementary as c (c)}<span class="sh-chip sh-chip-plain">{c}</span>{/each}</div>
-      {/if}
-      {#if r.customers.length}
-        <h3>{$t('growth.research.customers')}</h3>
-        <div class="gr-row">{#each r.customers as c (c)}<span class="sh-chip sh-chip-muted">{c}</span>{/each}</div>
-      {/if}
-      {#if r.categories.length || r.keywords.length}
-        <h3>{$t('growth.research.keywords')}</h3>
-        <div class="gr-row">{#each [...r.categories, ...r.keywords] as c, i (i)}<span class="sh-chip sh-chip-muted">{c}</span>{/each}</div>
-      {/if}
-    </div>
-
-    {#if r.missing.length}
-      <h3>{$t('growth.research.missing')}</h3>
-      <ul class="gr-list gr-small">
-        {#each r.missing as m (m)}<li class="gr-muted">• {m.startsWith('missing:') ? $t(`growth.missing.${m.slice(8)}`) : m}</li>{/each}
-      </ul>
+    {#if customer}
+      <details class="all">
+        <summary class="sh-section-label">{$t('growth.customers.research.all')}</summary>
+        <div class="all-body">{@render more(r)}</div>
+      </details>
+    {:else}
+      {@render more(r)}
     {/if}
   {/if}
 </section>
+
+<style>
+  summary {
+    cursor: pointer;
+  }
+  .all-body {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+  }
+</style>

@@ -364,7 +364,8 @@
     "search": "搜索里克玛…",
     "clearSearch": "清除搜索",
     "noMatch": "没有与这个名称匹配的里克玛",
-    "showing": "显示 {{total}} 个中的 {{count}} 个"
+    "showing": "显示 {{total}} 个中的 {{count}} 个",
+    "count": "{{count}} 个里克玛"
   },
   "guide": {
     "header": "里克玛大脑页面指南",
@@ -866,6 +867,7 @@
     "seeAll": "查看全部贡献"
   },
   "orbit": {
+    "lastVisited": "你上次访问的标签页",
     "home": "前往里克玛主页",
     "inProgress": "个任务进行中",
     "monthIncome": "本月收入",

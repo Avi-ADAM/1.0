@@ -364,7 +364,8 @@
     "search": "חיפוש רקמה…",
     "clearSearch": "ניקוי החיפוש",
     "noMatch": "אין רקמה בשם הזה",
-    "showing": "מציג {{count}} מתוך {{total}}"
+    "showing": "מציג {{count}} מתוך {{total}}",
+    "count": "{{count}} רקמות"
   },
   "guide": {
     "header": "מדריך למוח הרקמה",
@@ -866,6 +867,7 @@
     "seeAll": "מה נתרם לרקמה"
   },
   "orbit": {
+    "lastVisited": "הטאב האחרון שביקרת בו",
     "home": "לדף הבית של הרקמה",
     "inProgress": "משימות בעבודה",
     "monthIncome": "נכנסו החודש",

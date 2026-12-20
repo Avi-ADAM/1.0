@@ -9,7 +9,7 @@
 
 import { isFollowUpDue } from './insights';
 import { isClosed, type Stage } from './stages';
-import type { ProspectSummary } from './types';
+import type { Prospect, ProspectSummary } from './types';
 
 /** The stages a possible customer can be in; the rest belong to recruiting businesses. */
 export const CUSTOMER_STAGES: readonly Stage[] = [
@@ -71,4 +71,33 @@ const ATTENTION: Partial<Record<Stage, number>> = { interested: 4, invitationRea
 export function byAttention(rows: ProspectSummary[], now: number): ProspectSummary[] {
   const weight = (p: ProspectSummary) => (isFollowUpDue(p, now) ? 5 : isClosed(p.stage) ? -1 : (ATTENTION[p.stage] ?? 0));
   return [...rows].sort((a, b) => weight(b) - weight(a) || (a.updatedAt < b.updatedAt ? 1 : -1));
+}
+
+/** The way a possible customer walks, in order; `declined` / `doNotContact` step off it. */
+export const CUSTOMER_PATH: readonly Stage[] = CUSTOMER_STAGES.filter((s) => !isClosed(s));
+
+export type CustomerNextStep = 'research' | 'write' | 'approve' | 'send' | 'answer' | 'lead' | 'customer';
+
+/**
+ * The one thing a member should do now on a business's page, so the page can
+ * say it in a line at the top. `null` once the door is closed.
+ */
+export function customerNextStep(p: Pick<Prospect, 'stage' | 'research' | 'outreach'>): CustomerNextStep | null {
+  if (isClosed(p.stage)) return null;
+  switch (p.stage) {
+    case 'joined':
+      return 'customer';
+    case 'interested':
+      return 'lead';
+    case 'invitationSent':
+      return 'answer';
+    case 'invitationReady':
+      return 'send';
+    case 'awaitingApproval':
+      return p.outreach?.approved ? 'send' : 'approve';
+    default:
+      if (p.outreach?.approved) return 'send';
+      if (p.outreach?.variants.length) return 'approve';
+      return p.research ? 'write' : 'research';
+  }
 }

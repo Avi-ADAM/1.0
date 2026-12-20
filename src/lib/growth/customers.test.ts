@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { byAttention, customerCounts, CUSTOMER_STAGES, CUSTOMER_VIEWS, inCustomerView, isCustomerView } from './customers';
+import { byAttention, customerCounts, customerNextStep, CUSTOMER_PATH, CUSTOMER_STAGES, CUSTOMER_VIEWS, inCustomerView, isCustomerView } from './customers';
 import { activityKey, prospectHref, stageKey } from './labels';
 import { cleanInput, newProspect, setStage, summarize } from './prospect';
 import en from '$lib/translations/en/growth.json';
@@ -44,5 +44,34 @@ describe('labels', () => {
     expect(activityKey('note', '20')).toBe('growth.activity.note');
     expect(prospectHref('p1', '20')).toBe('/moach/20/prospects/p1');
     expect(prospectHref('p1', null)).toBe('/growth/b/p1');
+  });
+});
+
+describe('the next step on a business page', () => {
+  const at = (stage: any, research: any = null, outreach: any = null) => customerNextStep({ stage, research, outreach });
+  const draft = { generatedAt: NOW, variants: [{ kind: 'email', lang: 'he', body: 'x' }], approved: null } as any;
+  const approved = { ...draft, approved: { kind: 'email', lang: 'he', body: 'x', approvedAt: NOW, approvedBy: 'u' } };
+
+  it('walks research → write → approve → send → answer → lead → customer', () => {
+    expect(at('discovered')).toBe('research');
+    expect(at('researched', {})).toBe('write');
+    expect(at('researched', {}, draft)).toBe('approve');
+    expect(at('awaitingApproval', {}, draft)).toBe('approve');
+    expect(at('awaitingApproval', {}, approved)).toBe('send');
+    expect(at('invitationReady', {}, approved)).toBe('send');
+    expect(at('invitationSent')).toBe('answer');
+    expect(at('interested')).toBe('lead');
+    expect(at('joined')).toBe('customer');
+  });
+
+  it('a closed door has no next step, and is off the path', () => {
+    expect(at('declined')).toBeNull();
+    expect(at('doNotContact', {}, approved)).toBeNull();
+    expect(CUSTOMER_PATH).not.toContain('declined');
+    expect(CUSTOMER_PATH).toEqual(['discovered', 'researched', 'awaitingApproval', 'invitationReady', 'invitationSent', 'interested', 'joined']);
+  });
+
+  it('every step has its words', () => {
+    for (const s of ['research', 'write', 'approve', 'send', 'answer', 'lead', 'customer']) expect((en.customers.next as any)[s], s).toBeTruthy();
   });
 });

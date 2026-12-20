@@ -204,14 +204,29 @@ for v in JWT_SECRET SOCKET_BROADCAST_SECRET; do
   grep -q "^$v=." .env || { echo "$v is empty in .env - the server would refuse every request"; exit 1; }
 done
 
+# Keep what runs now, so -Rollback has somewhere to go. BEFORE the build: it
+# moves :latest to the new image, and the old one, left without a tag, can be
+# gone by the time it ends (2026-12-20: "No such image", nothing to roll back to).
+# It becomes :rollback only once the build succeeded, so a failed build does not
+# replace the last good :rollback with the version that is still running.
+CUR=$(docker inspect -f '{{.Config.Image}}' "$CONTAINER" 2>/dev/null || true)
+REPO="${CUR%%:*}"
+if [ -n "$CUR" ]; then
+  OLD_ID=$(docker inspect -f '{{.Image}}' "$CONTAINER")
+  if ! docker tag "$OLD_ID" "$REPO:previous"; then
+    echo "could not keep the running image as a backup - stopped, the running server was not touched"
+    echo "its image is gone from docker: recreate the container from $REPO:latest, then deploy again"
+    exit 1
+  fi
+fi
+
 echo "--- building (compose: $DC)"
 $DC -p "$PROJECT" build
 
-# Keep what runs now, so -Rollback has somewhere to go.
-CUR=$(docker inspect -f '{{.Config.Image}}' "$CONTAINER" 2>/dev/null || true)
 if [ -n "$CUR" ]; then
-  OLD_ID=$(docker inspect -f '{{.Image}}' "$CONTAINER")
-  docker tag "$OLD_ID" "${CUR%%:*}:rollback" && echo "previous image kept as ${CUR%%:*}:rollback"
+  docker tag "$REPO:previous" "$REPO:rollback"
+  docker rmi "$REPO:previous" >/dev/null
+  echo "previous image kept as $REPO:rollback"
 fi
 
 # compose v1 (this VPS) can crash RECREATING a container (KeyError:

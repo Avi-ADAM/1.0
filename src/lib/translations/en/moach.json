@@ -364,7 +364,8 @@
     "search": "Search rikma…",
     "clearSearch": "Clear search",
     "noMatch": "No rikma matches that name",
-    "showing": "Showing {{count}} of {{total}}"
+    "showing": "Showing {{count}} of {{total}}",
+    "count": "{{count}} rikmas"
   },
   "guide": {
     "header": "Rikma Brain Guide",
@@ -866,6 +867,7 @@
     "seeAll": "Everything they gave"
   },
   "orbit": {
+    "lastVisited": "Last tab you visited",
     "home": "To the rikma's home",
     "inProgress": "missions in progress",
     "monthIncome": "came in this month",

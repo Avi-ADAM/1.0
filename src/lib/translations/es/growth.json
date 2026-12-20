@@ -560,17 +560,58 @@
     },
     "back": "Todos los clientes",
     "record": "Datos del negocio",
+    "steps": "En qué paso está este negocio",
+    "next": {
+      "label": "Siguiente paso:",
+      "go": "Ir ahí",
+      "research": "Pídele a Claude que lea su web y diga por qué podría encajarles.",
+      "write": "Pídele a Claude que les escriba un mensaje, o escríbelo tú.",
+      "approve": "Lee el mensaje, corrígelo si hace falta y apruébalo.",
+      "send": "Envía el mensaje aprobado desde tu correo o WhatsApp y márcalo como enviado.",
+      "answer": "Anota qué respondieron y decide cuándo volver a contactarlos.",
+      "lead": "Les interesa: pásalos a leads y sigue con una oferta.",
+      "customer": "Son clientes de la rikma. Lo demás sigue en ventas."
+    },
+    "facts": {
+      "place": "Ubicación",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyOf": "Copiar {{field}}",
+      "empty": "Aún no hay datos. Claude los completa al investigar, o pulsa Editar y añádelos."
+    },
+    "send": {
+      "title": "Cómo enviarlo",
+      "afterApproval": "Los botones de envío aparecen aquí cuando el mensaje está aprobado.",
+      "approve": {
+        "title": "Aprobar el texto",
+        "body": "Basta con un miembro de la rikma. Nada sale antes."
+      },
+      "send": {
+        "title": "Enviarlo desde tu correo o WhatsApp",
+        "body": "El mensaje se abre listo; solo pulsas enviar."
+      },
+      "mark": {
+        "title": "Marcarlo como enviado y anotar la respuesta",
+        "body": "Y decidir cuándo volver a contactarlos."
+      }
+    },
     "research": {
       "title": "Lo que Claude averiguó",
       "empty": "Aún sin investigar. Copia la petición y Claude leerá su sitio y dirá por qué pueden servirles.",
       "fit": "Por qué puede servirles",
-      "offers": "Qué ofrecerles"
+      "offers": "Qué ofrecerles",
+      "all": "Toda la investigación: servicios, zona, contactos y lo que falta"
     },
     "message": {
       "title": "El mensaje para ellos",
       "empty": "Pídele a Claude que lo escriba, o escríbelo aquí.",
       "byClaude": "Para enviar con Claude: si tu correo está conectado, cópiale esta petición.",
-      "closedBody": "Sin mensajes ni seguimientos. Para reabrir, cambia el paso y di por qué."
+      "closedBody": "Sin mensajes ni seguimientos. Para reabrir, cambia el paso y di por qué.",
+      "draft": "Borrador, aún sin aprobar",
+      "to": "Para:",
+      "edit": "Editar",
+      "preview": "Vista previa",
+      "another": "Pedirle a Claude otra versión"
     },
     "lead": {
       "title": "Están interesados",

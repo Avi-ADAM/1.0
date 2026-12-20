@@ -364,7 +364,8 @@
     "search": "البحث عن ريكما…",
     "clearSearch": "مسح البحث",
     "noMatch": "لا توجد ريكما بهذا الاسم",
-    "showing": "عرض {{count}} من {{total}}"
+    "showing": "عرض {{count}} من {{total}}",
+    "count": "{{count}} ريكمات"
   },
   "guide": {
     "header": "دليل عقل الريكما",
@@ -866,6 +867,7 @@
     "seeAll": "كل ما قدّمه للريكما"
   },
   "orbit": {
+    "lastVisited": "آخر تبويب زرته",
     "home": "إلى الصفحة الرئيسية للريكما",
     "inProgress": "مهام قيد التنفيذ",
     "monthIncome": "دخل هذا الشهر",

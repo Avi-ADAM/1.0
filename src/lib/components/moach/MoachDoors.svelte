@@ -12,6 +12,7 @@
   import { t } from '$lib/translations';
   import { untrack } from 'svelte';
   import { navOf, doorOfTool, doorTarget, type Door } from '$lib/moach/nav';
+  import { readLastDoors, writeLastDoors } from '$lib/moach/lastDoors';
   import { customTool } from '$lib/plugins/toolset';
   import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
   import RikmaChatsButton from './RikmaChatsButton.svelte';
@@ -51,11 +52,7 @@
   let lastTools = $state<Record<string, string>>({});
   $effect(() => {
     if (!browser || !projectId) return;
-    try {
-      lastTools = JSON.parse(localStorage.getItem(`moachLastDoors_${projectId}`) || '{}');
-    } catch {
-      lastTools = {};
-    }
+    lastTools = readLastDoors(projectId);
   });
   $effect(() => {
     if (!browser || !projectId || !activeDoor) return;
@@ -64,7 +61,7 @@
     untrack(() => {
       if (lastTools[did] !== tool) {
         lastTools = { ...lastTools, [did]: tool };
-        localStorage.setItem(`moachLastDoors_${projectId}`, JSON.stringify(lastTools));
+        writeLastDoors(projectId, lastTools);
       }
     });
   });
