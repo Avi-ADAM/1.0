@@ -102,7 +102,7 @@ describe('enforceVoteIntegrity', () => {
     ).rejects.toMatchObject({ status: 409 });
   });
 
-  it('shadow-logs on an entity that is not enforced yet', async () => {
+  it('refuses it on every other entity too, and only logs under SEND_GUARD_MODE=log', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const doFetch = vi.fn(async () =>
       new Response(
@@ -110,15 +110,18 @@ describe('enforceVoteIntegrity', () => {
         { status: 200, headers: { 'Content-Type': 'application/json' } }
       )
     );
-    await expect(
+    const call = (mode: 'enforce' | 'log') =>
       enforceVoteIntegrity({
         ...base,
+        mode,
         queId: '120addVoteToAsk',
         targets: [{ op: 'update', entity: 'Ask', field: 'ask', idVar: 'id' }],
         variablesObject: { id: '5', vots: sent('4') },
         fetch: doFetch as any
-      })
-    ).resolves.toBeUndefined();
+      });
+    await expect(call('enforce')).rejects.toMatchObject({ status: 409 });
+    expect(warn).not.toHaveBeenCalled();
+    await expect(call('log')).resolves.toBeUndefined();
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
   });

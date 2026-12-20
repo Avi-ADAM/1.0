@@ -194,25 +194,19 @@ export const POST: RequestHandler = async ({
 
   // ── 2. Telegram notification ──────────────────────────────────────────────
   try {
-    const guestLabel = lang === 'he' ? 'אורח' : lang === 'ar' ? 'ضيف' : 'Guest';
-    const userLine = userId
-      ? `👤 ${userName || userId}`
-      : `👤 ${guestLabel}${userName ? ` · ${userName}` : ''}`;
-
-    const strapiLine = strapiId ? `\n🗄 Strapi #${strapiId}` : '';
-
+    // Telegram is outside our agreements with processors, so it gets no name,
+    // address or text - only that a report exists and where to read it. When
+    // the save failed the text goes along: this message is then the only copy.
+    const he = lang === 'he';
+    const path = String(page || '—').split(/[?#]/)[0];
     const msgParts = [
-      `${label.emoji} *${lang === 'he' ? label.he : label.en}* - 1💗1 Bot`,
+      `${label.emoji} ${he ? label.he : label.en} - 1💗1 Bot`,
       '',
-      userLine,
-      userEmail ? `📧 ${userEmail}` : null,
-      `📍 ${page || '—'}`,
+      `👤 ${locals.uid ? (he ? 'חבר רשום' : 'Member') : he ? 'אורח' : 'Guest'}`,
+      `📍 ${path}`,
       `🌐 ${lang}`,
-      strapiLine,
-      '',
-      `*${lang === 'he' ? 'תיאור' : 'Description'}:*`,
-      description,
-    ].filter((l) => l !== null).join('\n');
+      strapiId != null ? `🗄 Strapi #${strapiId}` : `⚠️ ${he ? 'לא נשמר' : 'Not saved'}:\n${description}`,
+    ].join('\n');
 
     const telegramUrl = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN_NEW}/sendMessage`;
     await fetch(telegramUrl, {
@@ -221,7 +215,6 @@ export const POST: RequestHandler = async ({
       body: JSON.stringify({
         chat_id: env.NEW_TELEGRAM,
         text: msgParts,
-        parse_mode: 'Markdown',
       }),
     });
     console.log('📨 Telegram notification sent for report type:', type);

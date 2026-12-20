@@ -3,7 +3,7 @@
  * (PLAN_PROXY_SECURITY §14.5): a guest gets the fixed template only, at most
  * once per address per day; a signed-in reporter is answered at the address
  * on their account (locals.uid), never at the one the body names. The report
- * itself — Strapi row, rikma mirror, Telegram — is unchanged.
+ * itself — Strapi row, rikma mirror — is unchanged; Telegram gets no personal data.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -241,12 +241,12 @@ describe('signed-in reporter', () => {
 });
 
 describe('the report itself is unchanged', () => {
-  it('saves the row and tells Telegram exactly what was sent', async () => {
+  it('saves the whole row, and tells Telegram only that it exists', async () => {
     const { ev } = event(
       {
         type: 'bug',
         description: SPAM,
-        page: '/lev',
+        page: '/lev?mail=typed@example.com',
         userId: '12',
         userName: 'Dana',
         userEmail: 'typed@example.com',
@@ -260,7 +260,7 @@ describe('the report itself is unchanged', () => {
     expect(strapiSaves[0].data).toMatchObject({
       type: 'bug',
       description: SPAM,
-      page: '/lev',
+      page: '/lev?mail=typed@example.com',
       userId: '12',
       userName: 'Dana',
       userEmail: 'typed@example.com',
@@ -268,8 +268,10 @@ describe('the report itself is unchanged', () => {
       status: 'new'
     });
     expect(mirrorSiteReport).toHaveBeenCalledTimes(1);
-    expect(telegramBodies[0].text).toContain(SPAM);
-    expect(telegramBodies[0].text).toContain('typed@example.com');
+    expect(telegramBodies[0].text).toContain('#77');
+    for (const personal of [SPAM, 'typed@example.com', 'Dana']) {
+      expect(telegramBodies[0].text).not.toContain(personal);
+    }
   });
 
   it('still refuses an empty description', async () => {

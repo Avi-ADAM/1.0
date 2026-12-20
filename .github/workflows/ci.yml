@@ -1,0 +1,50 @@
+name: CI
+
+# Tests and the repo's own lints on every push. `npm run check` (svelte-check)
+# is not here yet: it still reports errors in old components.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**/*.md']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx svelte-kit sync
+      - run: npm test
+
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:proxy
+      - run: npm run check:no-veto
+      - run: npm run check:i18n
+      - run: npm run check:locales
+      - run: npm run check:script
+      - run: npm run check:dir
+      # Only what reaches production; a dev-only advisory should not block.
+      - run: npm audit --omit=dev --audit-level=high

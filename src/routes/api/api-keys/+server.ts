@@ -2,7 +2,7 @@
 
 import { json, error }      from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { generateApiKey, mcpRikmaKey, opportunitiesAgentKey, MCP_READ_ONLY_SCOPES } from '$lib/server/apiKeys';
+import { generateApiKey, mcpRikmaKey, opportunitiesAgentKey, MCP_READ_ONLY_SCOPES, forgetApiKey, markApiKeyDeleted } from '$lib/server/apiKeys';
 import { webhookSecretForKey } from '$lib/server/webhooks/secret';
 import { invalidateWebhookTargets } from '$lib/server/webhooks/targets';
 import { normalizeOrigin, publicLeadKeyRefusal } from '$lib/server/leadsApi';
@@ -119,7 +119,8 @@ async function mintOpportunitiesKey(userId: number, jwt: string) {
   if (listRes.ok) {
     const { data: existing } = await listRes.json();
     for (const k of existing ?? []) {
-      await fetch(`${STRAPI_URL}/api/api-keys/${k.id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${jwt}` } });
+      const del = await fetch(`${STRAPI_URL}/api/api-keys/${k.id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${jwt}` } });
+      if (del.ok) markApiKeyDeleted(k.id);
     }
   }
   const { raw, hash, prefix } = generateApiKey(userId);
@@ -218,10 +219,11 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
   if (listRes.ok) {
     const { data: existingKeys } = await listRes.json();
     for (const k of existingKeys) {
-      await fetch(`${STRAPI_URL}/api/api-keys/${k.id}`, {
+      const del = await fetch(`${STRAPI_URL}/api/api-keys/${k.id}`, {
         method:  'DELETE',
         headers: { Authorization: `Bearer ${jwt}` },
       });
+      if (del.ok) markApiKeyDeleted(k.id);
     }
   }
 
@@ -359,6 +361,7 @@ export const PATCH: RequestHandler = async ({ request, url, cookies, locals }) =
     const b = await res.json().catch(() => ({}));
     throw error(res.status, b?.error?.message ?? 'Failed to update key');
   }
+  forgetApiKey(id); // narrowed origins apply now, not after the cache TTL
 
   const projectId = existing?.attributes?.project?.data?.id;
   if (projectId) invalidateWebhookTargets(String(projectId));
@@ -393,6 +396,7 @@ export const DELETE: RequestHandler = async ({ url, cookies, locals }) => {
   });
 
   if (!res.ok) throw error(res.status, 'Failed to delete key');
+  markApiKeyDeleted(id);
 
   const projectId = existing?.attributes?.project?.data?.id;
   if (projectId) invalidateWebhookTargets(String(projectId));

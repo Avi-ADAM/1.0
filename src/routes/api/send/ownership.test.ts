@@ -58,10 +58,9 @@ describe('ownership manifest', () => {
     expect(stale, 'dead ownership rules drift out of sync with the schema').toEqual([]);
   });
 
-  it('enforces the money core the audit named', () => {
-    for (const entity of ['haluka', 'tosplit', 'sale', 'sheirut', 'project']) {
-      expect(OWNERSHIP[entity]?.enforce, `${entity} must block, not shadow`).toBe(true);
-    }
+  it('blocks on every entity — a shadow rule is a hole that only writes to the log', () => {
+    const shadowed = Object.entries(OWNERSHIP).filter(([, r]) => r.shadow).map(([e]) => e);
+    expect(shadowed).toEqual([]);
   });
 });
 
@@ -208,24 +207,46 @@ describe('enforceOwnership', () => {
     ).rejects.toMatchObject({ status: 503 });
   });
 
-  it('shadow-logs instead of blocking for an entity that is not enforced yet', async () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const doFetch = vi.fn(async () =>
-      new Response(JSON.stringify({ data: { forum: { data: { id: '5', attributes: {} } } } }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' }
-      })
-    );
-    await expect(
+  it('blocks a stranger on an object outside the money core too', async () => {
+    const forum = {
+      data: {
+        forum: {
+          data: {
+            id: '5',
+            attributes: {
+              project: { data: { id: '1', attributes: { user_1s: { data: [{ id: '7' }] } } } }
+            }
+          }
+        }
+      }
+    };
+    const call = (callerId: string) =>
       enforceOwnership({
         ...base,
         queId: '92updateForumSubject',
-        callerId: '999',
-        targets: [{ op: 'update', entity: 'Forum', field: 'forum', idVar: 'id' }],
-        fetch: doFetch as any
-      })
+        callerId,
+        targets: [{ op: 'update', entity: 'Forum', field: 'forum', idVar: base.targets[0].idVar }],
+        fetch: vi.fn(async () => new Response(JSON.stringify(forum), { status: 200 })) as any
+      });
+    await expect(call('7')).resolves.toBeUndefined();
+    await expect(call('999')).rejects.toMatchObject({ status: 403 });
+  });
+
+  it('only logs for a rule marked shadow, and for SEND_GUARD_MODE=log', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const rule = OWNERSHIP[base.targets[0].field];
+    rule.shadow = true;
+    try {
+      await expect(
+        enforceOwnership({ ...base, callerId: '999', fetch: strapiReturning(owned) as any })
+      ).resolves.toBeUndefined();
+    } finally {
+      delete rule.shadow;
+    }
+    await expect(
+      enforceOwnership({ ...base, mode: 'log', callerId: '999', fetch: strapiReturning(owned) as any })
     ).resolves.toBeUndefined();
-    expect(warn).toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledTimes(2);
     warn.mockRestore();
   });
 

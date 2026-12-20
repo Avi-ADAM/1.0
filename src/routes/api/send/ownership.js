@@ -33,11 +33,12 @@
  *
  * ## Rollout
  *
- * `enforce: true` blocks. Anything else logs the would-be denial and lets the
- * request through, which is how the money core was promoted ahead of the rest:
- * the entities the audit actually named are enforced now, and the remainder is
- * in shadow until its logs are boring. `SEND_GUARD_MODE` (see `guardMode.js`)
- * is the switch above that.
+ * Every rule blocks. A rule marked `shadow: true` only logs the would-be denial
+ * and lets the request through - for a new entity whose flows are not known yet.
+ * The money core was enforced first (2026-09-03) and the rest ran in shadow;
+ * on 2026-12-20, after 30 days with no shadow line in the production logs and no
+ * screen left calling these mutations through the proxy, they were promoted.
+ * `SEND_GUARD_MODE=log` (see `guardMode.js`) is the rollback above that.
  */
 
 import { error } from '@sveltejs/kit';
@@ -51,59 +52,51 @@ const PROJECT_MEMBERS = 'user_1s';
  * @property {string[]} [users]     dotted paths to user relations on the row
  * @property {string[]} [projects]  dotted paths to project relations on the row
  * @property {string} [open]        reason this entity is deliberately unowned
- * @property {boolean} [enforce]    block (true) or shadow-log (default)
+ * @property {boolean} [shadow]     log instead of blocking (default: block)
  * @property {string} [note]        why the rule looks the way it does
  */
 
 /** @type {Record<string, OwnershipRule>} */
 export const OWNERSHIP = {
-  // ── The money core — enforced. These are the rows the audit named. ────────
+  // ── The money core — the rows the audit named. ────────
   haluka: {
     users: ['usersend', 'userrecive'],
     projects: ['project'],
-    enforce: true,
     note: 'A payout between two members of one rikma; nobody outside it has business here.'
   },
   tosplit: {
     projects: ['project'],
-    enforce: true,
     note: 'The rikma-wide split. Membership is the whole qualification.'
   },
   sale: {
     users: ['users_permissions_user'],
     projects: ['project'],
-    enforce: true,
     note: 'Reporter or a member. The holder-claim rules live in the sale flows.'
   },
   sheirut: {
     users: ['users_permissions_users', 'iCanGetMonay', 'iTransferedTo'],
     projects: ['project'],
-    enforce: true,
     note: '2aSetMoneyReceivers decides who gets paid — the audit\'s example.'
   },
   sheirutpend: {
     users: ['users_permissions_user'],
     projects: ['project'],
-    enforce: true,
     note: 'The customer, or the rikma serving them.'
   },
   siteShareContribution: {
     users: ['users_permissions_user'],
-    projects: ['project', 'recive_project'],
-    enforce: true
+    projects: ['project', 'recive_project']
   },
   project: {
     users: [PROJECT_MEMBERS],
-    enforce: true,
     note: 'Editing a rikma (details, picture, adding a member) is for its members.'
   },
   usersPermissionsUser: {
     users: ['id'],
-    enforce: true,
     note: 'A user row is only ever your own — `id` resolves to the row itself.'
   },
 
-  // ── Rikma objects — shadow until the logs are boring. ─────────────────────
+  // ── Rikma objects. ─────────────────────
   act: { users: ['my', 'vali'], projects: ['project'] },
   ask: { users: ['users_permissions_user'], projects: ['project'] },
   askm: {
@@ -138,7 +131,6 @@ export const OWNERSHIP = {
   missionOffer: { users: ['users_permissions_user'] },
   matchSuggestion: {
     users: ['user'],
-    enforce: true,
     note: 'A suggestion is addressed to exactly one member; nobody else dismisses it.'
   },
 
@@ -296,7 +288,7 @@ export async function enforceOwnership(ctx) {
       // through, or `updateUsersPermissionsUser($userId)` would go unguarded.
       const selfOnly = collectPrincipals({}, id, rule);
       if (callerId && selfOnly.has(String(callerId))) continue;
-      if (rule.enforce && mode === 'enforce') {
+      if (!rule.shadow && mode === 'enforce') {
         throw error(403, `Forbidden: not a party to this ${target.field}`);
       }
       console.warn(
@@ -322,7 +314,7 @@ export async function enforceOwnership(ctx) {
     if (!row) {
       // Missing, or invisible to this caller's own token. Either way it is not
       // theirs to write, and 404 says no more than that.
-      if (rule.enforce && mode === 'enforce') throw error(404, `${target.field} not found`);
+      if (!rule.shadow && mode === 'enforce') throw error(404, `${target.field} not found`);
       console.warn(`[ownership-shadow] ${queId}: ${target.field} ${id} not readable by ${callerId ?? '-'}`);
       continue;
     }
@@ -341,7 +333,7 @@ export async function enforceOwnership(ctx) {
       continue;
     }
 
-    if (rule.enforce && mode === 'enforce') {
+    if (!rule.shadow && mode === 'enforce') {
       throw error(403, `Forbidden: not a party to this ${target.field}`);
     }
     console.warn(

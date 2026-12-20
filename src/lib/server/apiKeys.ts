@@ -101,6 +101,27 @@ export interface VerifiedApiKey {
 
 const KEY_CACHE = new Map<string, { verified: VerifiedApiKey; expiresAt: number }>();
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 דקות
+/** Deleted key ids → when the note may be dropped. Closes the race where a
+ *  verification already in flight would cache a key again after its deletion. */
+const DELETED_KEYS = new Map<string, number>();
+
+/** Drop a key's cached verification, so a change to it applies on the next call. */
+export function forgetApiKey(keyId: string | number): void {
+  const id = String(keyId);
+  for (const [raw, entry] of KEY_CACHE) if (entry.verified.keyId === id) KEY_CACHE.delete(raw);
+}
+
+/**
+ * Call after a key was deleted: without it the key kept working for up to the
+ * cache TTL, which is exactly when somebody is deleting it because it leaked.
+ * The cache is per process; another instance still ages it out by TTL.
+ */
+export function markApiKeyDeleted(keyId: string | number): void {
+  const now = Date.now();
+  for (const [id, until] of DELETED_KEYS) if (until <= now) DELETED_KEYS.delete(id);
+  DELETED_KEYS.set(String(keyId), now + CACHE_TTL_MS);
+  forgetApiKey(keyId);
+}
 
 // ─── Scopes ──────────────────────────────────────────────────────
 // Op/project scopes narrow what a key may do on behalf of its owning user:
@@ -279,6 +300,8 @@ export async function verifyApiKeyDetailed(rawKey: string): Promise<VerifiedApiK
     allowedOrigins: Array.isArray(keyData.allowed_origins) ? keyData.allowed_origins : [],
     lastUsedAt: keyData.lastUsedAt ?? null
   };
+
+  if ((DELETED_KEYS.get(verified.keyId) ?? 0) > Date.now()) return null;
 
   KEY_CACHE.set(rawKey, { verified, expiresAt: Date.now() + CACHE_TTL_MS });
   return verified;
