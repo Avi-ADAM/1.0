@@ -44,7 +44,8 @@ import { env } from '$env/dynamic/private';
 //    and Zuora both allowlist it). Only this path: oauth.n8n.cloud is not a
 //    workspace host, so it gets no wildcard.
 //  - Meta Muse. The muse.ai callback is the one its developer platform
-//    registers with and tests (platform.muse.ai, 20.12.2026). The agent.meta.ai
+//    registers with (20.12.2026); its sign-in test adds the platform.muse.ai one
+//    to the same registration, so both have to be here. The agent.meta.ai
 //    one is what other MCP servers report for custom connectors
 //    (github.com/koala73/worldmonitor/issues/9527). The hand-registered
 //    `meta-muse` client (staticClients.ts) is separate and keeps its secret.
@@ -74,6 +75,7 @@ const DEFAULT_ALLOWED = [
   'https://callback.mistral.ai/v1/integrations_auth/oauth2_callback',
   'https://oauth.n8n.cloud/oauth2/callback',
   'https://muse.ai/api/hatch/oauth/callback',
+  'https://platform.muse.ai/oauth/credential-test/callback',
   'https://agent.meta.ai/api/hatch/oauth/callback'
 ].join(',');
 

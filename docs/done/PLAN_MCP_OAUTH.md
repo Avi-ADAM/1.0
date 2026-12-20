@@ -343,8 +343,10 @@ for a Client ID and Client Secret. Such clients live in `oauth/staticClients.ts`
 - Redirects are matched exactly. Since 20.12.2026 both URIs are also in the
   self-registration allowlist (`redirects.ts`). Muse's developer platform does
   offer DCR ("Muse registers its own client"), and registered with the `muse.ai`
-  one; `agent.meta.ai` is what others report for custom connectors. No other
-  path on either host can register. A full sign-in from Muse is not yet tested.
+  one; `agent.meta.ai` is what others report for custom connectors. Its sign-in
+  test also registers `https://platform.muse.ai/oauth/credential-test/callback`
+  (self-registration only, not on `meta-muse`). No other path on these hosts
+  can register. A full sign-in from Muse is not yet tested.
 - The secret is required here, on top of PKCE. With the variable unset or shorter
   than 32 characters the client does not exist (400, as for any unknown id).
 - The refresh token wraps the same api-key and returns it while it is live. It

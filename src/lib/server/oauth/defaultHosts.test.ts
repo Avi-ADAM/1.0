@@ -104,8 +104,9 @@ describe('default redirect allowlist', () => {
     expect(isAllowedRedirectUri('https://evil.consent.azure-apim.net/redirect/x')).toBe(false);
   });
 
-  it("accepts Meta Muse's two callbacks, and nothing else on Meta's hosts", () => {
+  it("accepts Meta Muse's three callbacks, and nothing else on Meta's hosts", () => {
     expect(isAllowedRedirectUri('https://muse.ai/api/hatch/oauth/callback')).toBe(true);
+    expect(isAllowedRedirectUri('https://platform.muse.ai/oauth/credential-test/callback')).toBe(true);
     expect(isAllowedRedirectUri('https://agent.meta.ai/api/hatch/oauth/callback')).toBe(true);
     for (const uri of [
       'http://agent.meta.ai/api/hatch/oauth/callback',
@@ -114,6 +115,8 @@ describe('default redirect allowlist', () => {
       'https://agent.meta.ai/other',
       'http://muse.ai/api/hatch/oauth/callback',
       'https://muse.ai/other',
+      'https://platform.muse.ai/other',
+      'http://platform.muse.ai/oauth/credential-test/callback',
       'https://evil.muse.ai/api/hatch/oauth/callback',
       'https://muse.ai.evil.com/api/hatch/oauth/callback',
       'https://agent.meta.ai.evil.com/api/hatch/oauth/callback',
