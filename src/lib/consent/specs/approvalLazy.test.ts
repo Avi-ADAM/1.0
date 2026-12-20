@@ -71,6 +71,31 @@ describe('planLazyApprovalSigns', () => {
     expect(planLazyApprovalSigns([silent, silent], chain, '45', 9000)).toHaveLength(2);
   });
 
+  describe('nobody answered, so no vote is on the chain', () => {
+    const genesis = asEvent({ action: 'snapshot.commit', subject: { type: 'project', id: '45' }, predicate: { upTo: 'genesis' } }, '258', 500);
+    const noVote = [genesis, ...chain.slice(0, 2)];
+    const actions = (row: Partial<MaturedApprovalRow>, events = noVote) =>
+      planLazyApprovalSigns([{ ...silent, ...row }], events, '45', 9000).map((j) => j.spec.action);
+
+    it('an approval opened after the opening state is signed', () => {
+      expect(actions({ kind: 'hours' })).toEqual(['consensus.timeout']);
+      expect(actions({})).toEqual(['consensus.timeout', 'mission.approve']);
+      const signed = derive(planLazyApprovalSigns([silent], noVote, '45', 9000)).map((t, i) => asEvent(t, '256', 600 + i));
+      expect(project([...noVote, ...signed], '45').missions.get('77')?.state).toBe('approved');
+      expect(planLazyApprovalSigns([silent], [...noVote, ...signed], '45', 9500)).toEqual([]);
+    });
+
+    it('one from before it, or of unknown age, is not', () => {
+      expect(actions({ roundStart: 400 })).toEqual([]);
+      expect(actions({ roundStart: null })).toEqual([]);
+      expect(actions({}, chain.slice(0, 2))).toEqual([]);
+    });
+
+    it('a finish whose mission the chain never saw gets no mission.approve', () => {
+      expect(actions({}, [genesis])).toEqual(['consensus.timeout']);
+    });
+  });
+
   it('acceptance: the mission is approved, the payee joins, balances do not move', () => {
     const before = project(chain, '45');
     expect(before.missions.get('77')?.state).not.toBe('approved');

@@ -51,14 +51,18 @@ export type MaturedApprovalRow = {
   counted: string[];
 };
 
-type ChainEvent = { action: string; subject: { type: string; id: string }; predicate?: unknown };
+type ChainEvent = { action: string; subject: { type: string; id: string }; predicate?: unknown; ts?: number };
 
 /**
  * In signing order: an approval's timeout before its mission.approve. Only
- * approvals the chain took part in — at least one mission.approve.vote on
- * finiapruval:<id> — are signed: one that closed before the rikma was on the
- * chain has nothing there to close, and a mission.approve for it would plant
- * a stub mission.
+ * approvals that belong to the chain are signed: someone voted on it there, or
+ * it was opened after the rikma's opening state (genesis). The second half is
+ * the pure silence case — the submitter's own consent is not an event, so when
+ * nobody else answers there is no vote to find. One that closed before the
+ * rikma was on the chain has nothing there to close.
+ *
+ * mission.approve also needs the mission's completion (or a vote) on the
+ * chain: without either it would plant a stub mission.
  */
 export function planLazyApprovalSigns(
   rows: MaturedApprovalRow[],
@@ -69,10 +73,17 @@ export function planLazyApprovalSigns(
   const voted = new Set<string>();
   const timedOut = new Set<string>();
   const approved = new Set<string>();
+  const completed = new Set<string>();
+  let genesisAt = Infinity;
   for (const e of events) {
     if (e.action === 'mission.approve.vote' && e.subject.type === 'finiapruval') voted.add(e.subject.id);
     else if (e.action === 'consensus.timeout' && e.subject.type === 'finiapruval') timedOut.add(e.subject.id);
-    else if (e.action === 'mission.approve') {
+    else if (e.action === 'mission.complete') completed.add(e.subject.id);
+    else if (e.action === 'snapshot.commit') {
+      // The first genesis is the one the projection imports.
+      const upTo = (e.predicate as { upTo?: unknown } | undefined)?.upTo;
+      if (upTo === 'genesis' && typeof e.ts === 'number') genesisAt = Math.min(genesisAt, e.ts);
+    } else if (e.action === 'mission.approve') {
       const f = (e.predicate as { finiapruvalId?: unknown } | undefined)?.finiapruvalId;
       if (f != null) approved.add(String(f));
     }
@@ -83,7 +94,8 @@ export function planLazyApprovalSigns(
   for (const r of rows) {
     if (!r || typeof r.finiapruvalId !== 'string' || seen.has(r.finiapruvalId)) continue;
     seen.add(r.finiapruvalId);
-    if (!voted.has(r.finiapruvalId)) continue;
+    const hasVote = voted.has(r.finiapruvalId);
+    if (!hasVote && !(r.roundStart !== null && r.roundStart > genesisAt)) continue;
 
     if (r.maturedBy === 'silence' && r.expectedEnd !== null && !timedOut.has(r.finiapruvalId)) {
       jobs.push({
@@ -99,7 +111,7 @@ export function planLazyApprovalSigns(
         }
       });
     }
-    if (r.kind === 'finish' && r.stageId && !approved.has(r.finiapruvalId)) {
+    if (r.kind === 'finish' && r.stageId && (hasVote || completed.has(r.stageId)) && !approved.has(r.finiapruvalId)) {
       jobs.push({
         spec: approveMissionConsentSpec,
         params: { projectId, missionId: r.stageId, payee: r.payee ?? undefined, finiapruvalId: r.finiapruvalId }
