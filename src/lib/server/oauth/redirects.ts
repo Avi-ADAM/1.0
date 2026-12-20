@@ -43,6 +43,10 @@ import { env } from '$env/dynamic/private';
 //    instead of the workspace's own /rest/oauth2-credential/callback (Pigment
 //    and Zuora both allowlist it). Only this path: oauth.n8n.cloud is not a
 //    workspace host, so it gets no wildcard.
+//  - Meta Muse's custom connectors. Meta does not document it; other MCP servers
+//    report Muse registering itself with this one callback
+//    (github.com/koala73/worldmonitor/issues/9527). The hand-registered
+//    `meta-muse` client (staticClients.ts) is separate and keeps its secret.
 // global.consent.azure-apim.net is Copilot Studio / Power Platform. Each
 // connector gets its own path under /redirect/, so it can only be a host.
 const DEFAULT_ALLOWED = [
@@ -67,7 +71,8 @@ const DEFAULT_ALLOWED = [
   'https://www.cursor.com/agents/mcp/oauth/callback',
   'cursor://anysphere.cursor-mcp/oauth/callback',
   'https://callback.mistral.ai/v1/integrations_auth/oauth2_callback',
-  'https://oauth.n8n.cloud/oauth2/callback'
+  'https://oauth.n8n.cloud/oauth2/callback',
+  'https://agent.meta.ai/api/hatch/oauth/callback'
 ].join(',');
 
 function allowedEntries(): string[] {

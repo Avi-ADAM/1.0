@@ -104,6 +104,20 @@ describe('default redirect allowlist', () => {
     expect(isAllowedRedirectUri('https://evil.consent.azure-apim.net/redirect/x')).toBe(false);
   });
 
+  it("accepts Meta Muse's one callback, and nothing else on Meta's hosts", () => {
+    expect(isAllowedRedirectUri('https://agent.meta.ai/api/hatch/oauth/callback')).toBe(true);
+    for (const uri of [
+      'http://agent.meta.ai/api/hatch/oauth/callback',
+      'https://agent.meta.ai/api/hatch/oauth/callback/x',
+      'https://agent.meta.ai/api/hatch/oauth/callback?x=1',
+      'https://agent.meta.ai/other',
+      'https://agent.meta.ai.evil.com/api/hatch/oauth/callback',
+      'https://meta.ai/api/hatch/oauth/callback'
+    ]) {
+      expect(isAllowedRedirectUri(uri)).toBe(false);
+    }
+  });
+
   it('still refuses lookalikes and deeper subdomains', () => {
     expect(isAllowedRedirectUri('https://chatgpt.com.evil.com/cb')).toBe(false);
     expect(isAllowedRedirectUri('https://a.b.chatgpt.com/cb')).toBe(false);

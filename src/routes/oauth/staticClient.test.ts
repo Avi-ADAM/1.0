@@ -97,8 +97,10 @@ describe('meta-muse at /oauth/authorize', () => {
     expect((await authorize()).status).toBe(400);
   });
 
-  it('does not open its host, or an inherited name, to anyone else', async () => {
-    expect(isAllowedRedirectUri(CB)).toBe(false);
+  it('opens only its callback, not its host, or an inherited name, to anyone else', async () => {
+    // The callback itself may self-register (Muse's custom connectors do); the rest of its host may not.
+    expect(isAllowedRedirectUri(CB)).toBe(true);
+    expect(isAllowedRedirectUri('https://agent.meta.ai/other')).toBe(false);
     expect((await authorize({ client_id: 'constructor' })).status).toBe(400);
     expect((await authorize({ client_id: 'someone@example.com' })).status).toBe(400);
   });
