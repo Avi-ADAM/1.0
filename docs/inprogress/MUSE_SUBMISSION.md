@@ -1,9 +1,9 @@
 # חבילת ההגשה ל-Muse · Muse submission package
 
-> **סטטוס (20.12.2026):** הבקשה, אימות העסק ושאלון הנתונים הוגשו בפורטל של Meta. נשאר Technical details: משתמשי בדיקה, Test ו-MCP listing.
+> **סטטוס (20.12.2026):** הוגש במלואו, **בבדיקה אצל Meta** (In review). Meta קראה 109 כלים, 15 משאבים ו-prompt אחד. אין לשנות סיסמה, לבטל מפתח `MCP · Muse` או למחוק את משתמשי הבדיקה (256, 258): הבודקים משתמשים בהם.
 > כל שדה שמסומן `⟪למלא⟫` הוא עובדה על החברה או החשבון שרק ברוך יודע. לא המצאנו אף אחד מהם.
 >
-> **Status (2026-12-20):** application, business verification and data questionnaire are submitted. Technical details remain: test users, Test and MCP listing.
+> **Status (2026-12-20):** fully submitted, **in review at Meta**. It listed 109 tools, 15 resources, 1 prompt. Do not change the password, revoke the `MCP · Muse` key or delete the test users (256, 258): reviewers use them.
 > Every field marked `⟪TO FILL⟫` is a company or account fact only the owner knows. None of them were made up.
 
 ---

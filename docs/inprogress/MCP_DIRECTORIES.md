@@ -16,7 +16,7 @@
 | Claude connector directory | הוגש, ממתין | רק דרך הפורטל |
 | awesome-remote-mcp-servers | PR לא נפתח | שלך |
 | ChatGPT app directory | חסר קוד דומיין | ראו שורה 1 בטבלה ב' |
-| Meta Muse | בעבודה (PR 124) | — |
+| Meta Muse | הוגש, בבדיקה (20.12.2026) | — |
 | Product Hunt | לא נעשה | — |
 
 ## ב. מקומות שפספסנו · Missed so far

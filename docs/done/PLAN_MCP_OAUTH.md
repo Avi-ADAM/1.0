@@ -346,7 +346,8 @@ for a Client ID and Client Secret. Such clients live in `oauth/staticClients.ts`
   one; `agent.meta.ai` is what others report for custom connectors. Its sign-in
   test also registers `https://platform.muse.ai/oauth/credential-test/callback`
   (self-registration only, not on `meta-muse`). No other path on these hosts
-  can register. A full sign-in from Muse is not yet tested.
+  can register. Two test users signed in
+  from the platform and Meta listed the tools (20.12.2026).
 - The secret is required here, on top of PKCE. With the variable unset or shorter
   than 32 characters the client does not exist (400, as for any unknown id).
 - The refresh token wraps the same api-key and returns it while it is live. It
