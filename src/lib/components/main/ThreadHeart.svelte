@@ -2,12 +2,19 @@
   ThreadHeart.svelte — the homepage's 3D scene: a rikma of light that closes
   into a heart. Mounted inside a <Canvas> in fpage.svelte's hero.
 
-  It tells the rikma in three acts, the storyboard on the design canvas:
+  It tells the rikma in four acts, the storyboard on the design canvas:
     1. loose threads — each one someone's contribution (time, money,
        equipment, knowledge), entering from outside the frame, apart;
     2. weaving — the threads cross over and under each other, a tissue;
     3. the heart — they close into one heart, and a fine tissue of cells lights
-       up inside it, the old scene's glowing network grown into the heart.
+       up inside it, the old scene's glowing network grown into the heart;
+    4. the page — a thread leaves the heart for every line beside it, so the
+       hero's own words hang on the heart instead of covering it.
+
+  The scene fills the hero, and the page tells it where things are: the heart
+  sits over `[data-heart]`, and a thread ends at every visible `[data-knot]`
+  (the attributes are a `Knot`, see home/heartThreads.js). Pointing at a
+  `[data-thread]` lights that strand and quiets the rest.
   Each thread's thickness is that partner's share of the sample rikma the split
   block below uses (`splitSeed.js`), so the picture and the numbers agree: the
   thick gold one is the 49.7%, the thin teal one the 8.5%.
@@ -33,6 +40,8 @@
     BufferGeometry,
     Color,
     Curve,
+    LinearSRGBColorSpace,
+    Mesh,
     NormalBlending,
     ShaderMaterial,
     TubeGeometry,
@@ -42,27 +51,46 @@
   import { sceneAnimates, motionSpeed } from '$lib/stores/motion.js';
   import { theme, resolvedMode, THEMES } from '$lib/stores/theme';
   import { seedShares } from './splitSeed.js';
+  import {
+    HEART_SCALE,
+    THREAD_COLORS,
+    frameHeart,
+    heart,
+    mirrorKnot,
+    pageToWorld,
+    radiusOf,
+    strandAngle,
+    strandInset,
+    writeTube
+  } from './home/heartThreads.js';
 
   /**
    * @typedef {Object} Props
+   * @property {HTMLElement} [root] the hero: holds the heart's box and the knots
+   * @property {boolean} [mirror] true on a left-to-right page (knots are
+   *   written for a right-to-left one)
    * @property {number} [scroll] 0..1, how far the hero has scrolled out of view
    * @property {boolean} [active] false while the stage is off-screen: the frame
    *   task stops, and with it every render - nobody is looking at the heart
    */
   /** @type {Props} */
-  let { scroll = 0, active = true } = $props();
+  let { root, mirror = false, scroll = 0, active = true } = $props();
 
   const STRANDS = 4;
   const SEGMENTS = 240;
   const RADIAL = 8;
-  const INTRO_MS = 3400;
+  const INTRO_MS = 2800;
   const INTRO_DELAY_MS = 350;
   const FOV = 34;
   const PULSES = 4; // per strand
   const TAIL = 7; // sprites per pulse
+  const MAX_TAILS = 9; // threads that leave the heart for the page
+  const TAIL_SEGMENTS = 64;
+  const TAIL_RADIAL = 6;
+  const TAIL_LIGHTS = 6; // sprites in the light that travels a tail
 
   // thickness = share: the same four partners the split card shows
-  const radii = seedShares(STRANDS).map(({ share }) => 0.0055 + 0.00032 * share);
+  const radii = seedShares(STRANDS).map(({ share }) => radiusOf(share));
 
   const clamp01 = (/** @type {number} */ x) => Math.min(1, Math.max(0, x));
   const smooth = (/** @type {number} */ x) => x * x * (3 - 2 * x);
@@ -73,15 +101,6 @@
   };
 
   /* --- the curves ---------------------------------------------------------- */
-
-  const HEART_SCALE = 1.12;
-  /** The classic parametric heart, centred on the origin. */
-  function heart(/** @type {number} */ t, /** @type {Vector3} */ out) {
-    const s = Math.sin(t);
-    const x = 16 * s * s * s;
-    const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-    return out.set((x / 16) * HEART_SCALE, (y / 16) * HEART_SCALE + 0.12, 0);
-  }
 
   /**
    * One strand: loose (act 1) → woven (act 2) → heart (act 3), for a morph
@@ -95,6 +114,8 @@
       this.i = i;
       this.e = e;
       this.h = new Vector3();
+      /** half the width of the loose act: it enters from beyond the frame */
+      this.half = 2.7;
     }
     /**
      * @param {number} u
@@ -107,12 +128,12 @@
       const { i, e } = this;
       const TAU = Math.PI * 2;
       // act 1: a loose wave that enters from beyond the frame's edge
-      const lx = -2.7 + 5.4 * u;
+      const lx = -this.half + 2 * this.half * u;
       const ly = (i - 1.5) * 0.55 + 0.2 * Math.sin(TAU * (u * 1.5 + i * 0.3));
       const lz = 0.3 * Math.sin(TAU * (u + i * 0.2));
       // act 3: the heart, each strand a little inside the last, phase-shifted
-      heart(TAU * (u + i * 0.25), this.h);
-      const inset = 1 - i * 0.045;
+      heart(strandAngle(u, i), this.h);
+      const inset = strandInset(i);
       const hx = this.h.x * inset;
       const hy = this.h.y * inset + i * 0.01;
       const hz = 0.1 * Math.sin(TAU * u * 7 + (i * Math.PI) / 2);
@@ -138,7 +159,9 @@
      view-facing middle is white-hot, the rim takes the partner's colour) and
      once pushed out along its normals as the halo, whose alpha falls off
      toward the silhouette - which is what makes it read as glow and not as a
-     thicker solid. `vU` runs along the thread and carries a slow shimmer. */
+     thicker solid. `vU` runs along the thread and carries a slow shimmer.
+     `uDim` quiets a strand while another is lit; `uEnds` fades an open tube's
+     halo out at both ends, where it would otherwise be cut flat. */
   const TUBE_VERT = /* glsl */ `
     uniform float uGrow;
     varying vec3 vN;
@@ -158,13 +181,16 @@
     uniform float uPower;
     uniform float uWhite;
     uniform float uTime;
+    uniform float uDim;
+    uniform float uEnds;
     varying vec3 vN;
     varying vec3 vV;
     varying float vU;
     void main() {
       float ndv = abs(dot(normalize(vN), normalize(vV)));
       float shimmer = 0.78 + 0.22 * sin(vU * 46.0 - uTime * 2.4);
-      float a = pow(ndv, uPower) * uOpacity * shimmer;
+      float ends = smoothstep(1.0, 0.86, vU) * smoothstep(0.0, 0.14, vU);
+      float a = pow(ndv, uPower) * uOpacity * shimmer * uDim * mix(1.0, ends, uEnds);
       vec3 c = mix(uColor, vec3(1.0), uWhite * pow(ndv, 3.0));
       gl_FragColor = vec4(c, a);
     }
@@ -212,7 +238,7 @@
     void main() { gl_FragColor = vec4(uColor, vA); }
   `;
 
-  /** @param {{ grow: number, power: number, white: number, opacity: number, halo: boolean }} o */
+  /** @param {{ grow: number, power: number, white: number, opacity: number, halo: boolean, ends?: number }} o */
   function tubeMaterial(o) {
     return new ShaderMaterial({
       vertexShader: TUBE_VERT,
@@ -223,7 +249,9 @@
         uOpacity: { value: o.opacity },
         uPower: { value: o.power },
         uWhite: { value: o.white },
-        uTime: { value: 0 }
+        uTime: { value: 0 },
+        uDim: { value: 1 },
+        uEnds: { value: o.ends ?? 0 }
       },
       transparent: true,
       depthWrite: !o.halo
@@ -240,6 +268,12 @@
 
   const cores = radii.map(() => tubeMaterial({ grow: 0, power: 0.5, white: 0.75, opacity: 1, halo: false }));
   const halos = radii.map((r) => tubeMaterial({ grow: r * 4.5, power: 2.2, white: 0, opacity: 0.4, halo: true }));
+
+  /* the same two layers for the threads that go out to the page */
+  const tailCores = radii.map(() => tubeMaterial({ grow: 0, power: 0.5, white: 0.7, opacity: 1, halo: false }));
+  const tailHalos = radii.map((r) =>
+    tubeMaterial({ grow: r * 4.5, power: 2.2, white: 0, opacity: 0.4, halo: true, ends: 1 })
+  );
 
   /* --- the threads, rebuilt only while the story is moving ---------------- */
 
@@ -358,58 +392,96 @@
     depthWrite: false
   });
 
+  /* --- the threads that go out to the page --------------------------------- */
+
+  /* They live outside the turning group: the heart's end follows it, the
+     page's end holds still at its bead. Each keeps one geometry whose
+     positions are rewritten in place (see writeTube). */
+  const straight = new TubeGeometry(undefined, TAIL_SEGMENTS, 1, TAIL_RADIAL, false);
+  const tails = Array.from({ length: MAX_TAILS }, () => {
+    const geometry = straight.clone();
+    // three ships no types here, and its inferred Mesh accepts only the default material
+    const halo = new Mesh(geometry, /** @type {any} */ (tailHalos[0]));
+    const core = new Mesh(geometry, /** @type {any} */ (tailCores[0]));
+    for (const m of [halo, core]) {
+      m.visible = false;
+      m.frustumCulled = false;
+    }
+    halo.renderOrder = 2;
+    core.renderOrder = 3;
+    return { geometry, halo, core };
+  });
+  straight.dispose();
+
+  const N_LIGHTS = MAX_TAILS * TAIL_LIGHTS;
+  const tPos = new Float32Array(N_LIGHTS * 3);
+  const tSize = new Float32Array(N_LIGHTS);
+  const tAlpha = new Float32Array(N_LIGHTS);
+  const tColor = new Float32Array(N_LIGHTS * 3);
+  const lightGeo = new BufferGeometry();
+  lightGeo.setAttribute('position', new BufferAttribute(tPos, 3));
+  lightGeo.setAttribute('aSize', new BufferAttribute(tSize, 1));
+  lightGeo.setAttribute('aAlpha', new BufferAttribute(tAlpha, 1));
+  lightGeo.setAttribute('aColor', new BufferAttribute(tColor, 3));
+
   onDestroy(() => {
     for (const g of tubes) g.dispose();
-    for (const m of [...cores, ...halos, sprites, lineMat]) m.dispose();
+    for (const { geometry } of tails) geometry.dispose();
+    for (const m of [...cores, ...halos, ...tailCores, ...tailHalos, sprites, lineMat]) m.dispose();
     spriteGeo.dispose();
+    lightGeo.dispose();
     lineGeo.dispose();
   });
 
   /* --- palette: theme × mode ---------------------------------------------- */
 
-  const PALETTES = {
-    personal: {
-      light: ['#b98510', '#d6247f', '#c9a032', '#15849c'],
-      dark: ['#f0c040', '#ff5cad', '#ffe7a0', '#3cc4de']
-    },
-    business: {
-      light: ['#1d4ed8', '#64748b', '#94a3b8', '#0e7490'],
-      dark: ['#60a5fa', '#cbd5e1', '#94a3b8', '#38bdf8']
-    }
-  };
   const TISSUE = {
     personal: { light: '#c08a1a', dark: '#f5d27a' },
     business: { light: '#3b5b9a', dark: '#93c5fd' }
   };
   let night = $derived($resolvedMode === 'dark');
   let kind = $derived($theme === THEMES.business ? 'business' : 'personal');
-  let colors = $derived(PALETTES[kind][night ? 'dark' : 'light']);
+  /** the travelling lights' colour, per strand
+   * @type {Color[]} */
+  let lights = [];
+  let colors = $derived(THREAD_COLORS[kind][night ? 'dark' : 'light']);
 
   /* Light adds up on a dark page and vanishes on a light one: at night the
      glow is additive, by day the same shapes are laid on with normal alpha.
      By day the halo is a paler tint of its thread - four deep halos stacked at
      normal alpha turn brown. */
   const WHITE = new Color('#ffffff');
+  /* These shaders write their colour straight to the screen. three hands out
+     linear values for a hex colour, so by day the gold came out brown and the
+     pink burgundy: by day the colour is taken as written. At night the deeper
+     linear value is what we want - additive light brightens it back, and it
+     keeps its hue where threads cross. */
+  const ink = (/** @type {string} */ hex) =>
+    night ? new Color(hex) : new Color().setStyle(hex, LinearSRGBColorSpace);
   $effect(() => {
     const blending = night ? AdditiveBlending : NormalBlending;
     colors.forEach((c, i) => {
-      cores[i].uniforms.uColor.value.set(c);
+      for (const m of [cores[i], tailCores[i]]) m.uniforms.uColor.value.copy(ink(c));
       cores[i].uniforms.uWhite.value = night ? 0.75 : 0;
-      halos[i].uniforms.uColor.value.set(c).lerp(WHITE, night ? 0 : 0.45);
-      halos[i].uniforms.uOpacity.value = night ? 0.42 : 0.14;
+      tailCores[i].uniforms.uWhite.value = night ? 0.7 : 0;
+      for (const m of [halos[i], tailHalos[i]]) {
+        m.uniforms.uColor.value.copy(ink(c)).lerp(WHITE, night ? 0 : 0.45);
+        m.uniforms.uOpacity.value = night ? 0.42 : 0.14;
+      }
     });
-    const tissue = new Color(TISSUE[kind][night ? 'dark' : 'light']);
+    const tissue = ink(TISSUE[kind][night ? 'dark' : 'light']);
     lineMat.uniforms.uColor.value.copy(tissue);
     sprites.uniforms.uWhite.value = night ? 0.8 : 0.5;
     for (let k = 0; k < N_SPRITES; k++) {
       const c =
         k < PULSE_COUNT
-          ? new Color(colors[Math.floor(k / (PULSES * TAIL))]).lerp(WHITE, night ? 0 : 0.2)
+          ? ink(colors[Math.floor(k / (PULSES * TAIL))]).lerp(WHITE, night ? 0 : 0.2)
           : tissue;
       sColor.set([c.r, c.g, c.b], k * 3);
     }
     spriteGeo.attributes.aColor.needsUpdate = true;
-    for (const m of [...cores, ...halos, sprites, lineMat]) {
+    lights = colors.map((c) => ink(c).lerp(WHITE, night ? 0 : 0.2));
+    for (const m of [...cores, ...halos, ...tailCores, ...tailHalos, sprites, lineMat]) {
       m.blending = blending;
       m.needsUpdate = true;
     }
@@ -417,16 +489,102 @@
 
   /* --- the story clock ---------------------------------------------------- */
 
-  const { size, dpr } = useThrelte();
+  const { size, dpr, canvas } = useThrelte();
   const tan = Math.tan(((FOV / 2) * Math.PI) / 180);
+
+  /** @type {(import('three').PerspectiveCamera & { position: import('three').Vector3 }) | undefined} */
+  let camera = $state.raw();
+  /** @type {(import('three').Group & { rotation: import('three').Euler, scale: import('three').Vector3 }) | undefined} */
+  let group = $state.raw();
+
+  /* --- where the page put things ------------------------------------------- */
+
+  /** @type {{ strand: number, u: number, dir: number, ax: number, ay: number, pull: number, pull2: number, x: number, y: number }[]} */
+  let knots = [];
+  let hot = -1;
+
+  /** Read the heart's box and the beads, and aim the camera at them. */
+  function measure() {
+    const box = root?.querySelector('[data-heart]');
+    if (!root || !box || !camera) return;
+    const c = canvas.getBoundingClientRect();
+    if (!c.width || !c.height) return;
+    const view = { w: c.width, h: c.height };
+    const b = box.getBoundingClientRect();
+    if (!b.width) return;
+    const cam = frameHeart(
+      view,
+      { x: b.left + b.width / 2 - c.left, y: b.top + b.height / 2 - c.top, w: b.width },
+      FOV
+    );
+    camera.position.set(cam.x, cam.y, cam.z);
+    const half = Math.max(2.7, Math.abs(cam.x) + view.w / cam.unit / 2 + 0.2);
+    for (const s of strands) s.half = half;
+
+    knots = [];
+    for (const el of /** @type {NodeListOf<HTMLElement>} */ (root.querySelectorAll('[data-knot]'))) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || knots.length === MAX_TAILS) continue; // hidden at this width
+      const d = el.dataset;
+      const written = {
+        strand: Number(d.knot),
+        u: Number(d.u),
+        dir: /** @type {1 | -1} */ (Number(d.dir)),
+        from: Number(d.from),
+        pull: Number(d.pull),
+        pull2: Number(d.pull2)
+      };
+      const k = mirror ? mirrorKnot(written) : written;
+      const [x, y] = pageToWorld(
+        view,
+        cam,
+        r.left + r.width / 2 - c.left,
+        r.top + r.height / 2 - c.top
+      );
+      const side = (k.from * Math.PI) / 180;
+      knots.push({ ...k, ax: Math.cos(side), ay: Math.sin(side), x, y });
+    }
+  }
+
+  /* Observed, not polled: the heart's box and the lines beside it are the only
+     things that move the beads (a resize, a font arriving, another language),
+     and the hero grows with whatever is below. */
+  $effect(() => {
+    const el = root;
+    if (!el || !camera) return;
+    void mirror;
+    void $size;
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    for (const part of el.querySelectorAll('[data-heart], [data-thread]')) ro.observe(part);
+    let gone = false;
+    document.fonts?.ready.then(() => gone || measure());
+
+    const strandAt = (/** @type {Event} */ e) => {
+      const line = /** @type {HTMLElement} */ (e.target).closest?.('[data-thread]');
+      hot = line ? Number(/** @type {HTMLElement} */ (line).dataset.thread) : -1;
+    };
+    const leave = () => (hot = -1);
+    el.addEventListener('pointerover', strandAt);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      gone = true;
+      ro.disconnect();
+      el.removeEventListener('pointerover', strandAt);
+      el.removeEventListener('pointerleave', leave);
+    };
+  });
 
   let story = 0;
   let started = /** @type {number | null} */ (null);
   let clock = 0;
-  let spin = $state(0);
-  let tilt = $state(0);
-  let beatScale = $state(1);
+  /** 0..1, how far the threads have grown out to the page */
+  let reach = 0;
+  const dim = radii.map(() => 1);
   const p = new Vector3();
+  const q = new Vector3();
+  const bezier = new Float32Array(12);
 
   /** Lub-dub: two soft beats, then rest. 0..1. */
   function beat(/** @type {number} */ t) {
@@ -437,10 +595,21 @@
   function frame(/** @type {number} */ speed) {
     const done = smooth(clamp01((story - 0.72) / 0.28));
     const b = beat(clock) * done * Math.min(1, speed);
-    beatScale = 1 + 0.022 * b;
-    for (const m of cores) m.uniforms.uTime.value = clock;
-    for (const m of halos) m.uniforms.uTime.value = clock;
-    halos.forEach((m, i) => (m.uniforms.uGrow.value = radii[i] * (4.5 + 2.2 * b)));
+    group?.scale.setScalar(1 + 0.022 * b);
+    // while they are loose the threads come out of nowhere; closed, they have no ends
+    const loose = 1 - smooth(clamp01((story - 0.45) / 0.4));
+    for (let i = 0; i < STRANDS; i++) {
+      cores[i].uniforms.uEnds.value = halos[i].uniforms.uEnds.value = loose;
+      const want = hot < 0 ? 1 : hot === i ? 1.25 : 0.28;
+      dim[i] += (want - dim[i]) * (speed ? 0.12 : 1);
+      for (const m of [cores[i], halos[i], tailCores[i], tailHalos[i]]) {
+        m.uniforms.uDim.value = dim[i];
+      }
+      cores[i].uniforms.uTime.value = halos[i].uniforms.uTime.value = clock;
+      // the shimmer on a tail runs toward the heart, like its light
+      tailCores[i].uniforms.uTime.value = tailHalos[i].uniforms.uTime.value = -clock;
+      halos[i].uniforms.uGrow.value = tailHalos[i].uniforms.uGrow.value = radii[i] * (4.5 + 2.2 * b);
+    }
 
     // pulses: light running along each thread, a short comet each
     const arrived = smooth(clamp01((story - 0.1) / 0.3));
@@ -453,7 +622,7 @@
           strands[i].getPoint(u, p);
           sPos.set([p.x, p.y, p.z], idx * 3);
           sSize[idx] = (radii[i] * 11 + 0.05) * (1 - j / TAIL) * (1 + 0.5 * b) * (night ? 1 : 0.7);
-          sAlpha[idx] = arrived * (1 - j / TAIL) * (night ? 1 : 0.9);
+          sAlpha[idx] = arrived * (1 - j / TAIL) * (night ? 1 : 0.9) * Math.min(1, dim[i]);
         }
       }
     }
@@ -493,10 +662,72 @@
     spriteGeo.attributes.aSize.needsUpdate = true;
     spriteGeo.attributes.aAlpha.needsUpdate = true;
     lineGeo.attributes.aAlpha.needsUpdate = true;
+    drawTails();
+  }
+
+  /** The threads between the turning heart and the still page. */
+  function drawTails() {
+    const grown = smooth(reach);
+    group?.updateMatrixWorld();
+    tails.forEach(({ geometry, halo, core }, k) => {
+      const knot = group && grown > 0.01 ? knots[k] : undefined;
+      halo.visible = core.visible = !!knot;
+      if (!knot || !group) {
+        for (let j = 0; j < TAIL_LIGHTS; j++) tAlpha[k * TAIL_LIGHTS + j] = 0;
+        return;
+      }
+      const i = knot.strand;
+      halo.material = /** @type {any} */ (tailHalos[i]);
+      core.material = /** @type {any} */ (tailCores[i]);
+
+      // leaves along the strand's own direction, so it peels off without a kink
+      strands[i].getPoint(knot.u, p).applyMatrix4(group.matrixWorld);
+      strands[i].getPoint(knot.u + 0.004 * knot.dir, q).applyMatrix4(group.matrixWorld);
+      q.sub(p).normalize();
+      const far = Math.hypot(knot.x - p.x, knot.y - p.y, p.z);
+      const out = far * knot.pull;
+      const back = far * knot.pull2;
+      bezier.set([p.x, p.y, p.z, p.x + q.x * out, p.y + q.y * out, p.z + q.z * out]);
+      bezier.set([knot.x + knot.ax * back, knot.y + knot.ay * back, 0, knot.x, knot.y, 0], 6);
+      const { position, normal } = geometry.attributes;
+      writeTube(
+        bezier,
+        radii[i] * 0.95,
+        TAIL_SEGMENTS,
+        TAIL_RADIAL,
+        /** @type {Float32Array} */ (position.array),
+        /** @type {Float32Array} */ (normal.array)
+      );
+      position.needsUpdate = true;
+      normal.needsUpdate = true;
+      geometry.setDrawRange(0, Math.round(TAIL_SEGMENTS * grown) * TAIL_RADIAL * 6);
+
+      // one light travels each thread, from the page into the heart: what
+      // each person brought
+      const head = 1 - ((clock * 0.16 + k * 0.27) % 1);
+      const c = lights[i] ?? WHITE;
+      for (let j = 0; j < TAIL_LIGHTS; j++) {
+        const idx = k * TAIL_LIGHTS + j;
+        const t = Math.min(1, head + j * 0.012);
+        const r = 1 - t;
+        const [w0, w1, w2, w3] = [r * r * r, 3 * r * r * t, 3 * r * t * t, t * t * t];
+        for (let a = 0; a < 3; a++) {
+          tPos[idx * 3 + a] =
+            w0 * bezier[a] + w1 * bezier[3 + a] + w2 * bezier[6 + a] + w3 * bezier[9 + a];
+        }
+        tColor.set([c.r, c.g, c.b], idx * 3);
+        tSize[idx] = (radii[i] * 11 + 0.05) * (1 - j / TAIL_LIGHTS) * (night ? 1 : 0.7);
+        tAlpha[idx] =
+          t <= grown ? (1 - j / TAIL_LIGHTS) * Math.min(1, dim[i]) * Math.sin(Math.PI * head) : 0;
+      }
+    });
+    for (const name of ['position', 'aSize', 'aAlpha', 'aColor']) {
+      lightGeo.attributes[name].needsUpdate = true;
+    }
   }
 
   // Nothing may move on its own: draw the last act straight away.
-  if (!$sceneAnimates) story = 1;
+  if (!$sceneAnimates) story = reach = 1;
   build(story);
   frame(0);
 
@@ -514,19 +745,25 @@
       }
       const speed = motionSpeed();
       clock += delta * speed;
-      frame(speed);
+      // the threads reach the page only once the heart has closed
+      if (!$sceneAnimates) reach = 1;
+      else if (story > 0.9) reach = clamp01(reach + delta / 1.1);
       // scroll turns the heart whether or not it may move on its own - it is
       // the visitor's own hand, not ambient motion
-      spin = Math.sin(clock * 0.45) * 0.32 + scroll * 1.1;
-      tilt = Math.sin(clock * 0.3) * 0.06 - scroll * 0.18;
+      group?.rotation.set(
+        Math.sin(clock * 0.3) * 0.06 - scroll * 0.18,
+        Math.sin(clock * 0.45) * 0.32 + scroll * 1.1,
+        0
+      );
+      frame(speed);
     },
     { running: () => active }
   );
 </script>
 
-<T.PerspectiveCamera makeDefault position={[0, 0, 6.2]} fov={FOV} />
+<T.PerspectiveCamera makeDefault bind:ref={camera} position={[0, 0, 6.2]} fov={FOV} />
 
-<T.Group rotation={[tilt, spin, 0]} scale={beatScale}>
+<T.Group bind:ref={group}>
   <T.LineSegments geometry={lineGeo} material={lineMat} renderOrder={1} />
   {#each tubes as geometry, i (i)}
     <T.Mesh {geometry} material={halos[i]} renderOrder={2} />
@@ -534,3 +771,9 @@
   {/each}
   <T.Points geometry={spriteGeo} material={sprites} renderOrder={4} frustumCulled={false} />
 </T.Group>
+
+{#each tails as { halo, core }, k (k)}
+  <T is={halo} />
+  <T is={core} />
+{/each}
+<T.Points geometry={lightGeo} material={sprites} renderOrder={4} frustumCulled={false} />

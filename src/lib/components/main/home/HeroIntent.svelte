@@ -61,11 +61,13 @@
   </div>
 
   <div class="hi-row">
+    <!-- dir="auto" reads an empty field as left-to-right and would push the
+         Hebrew example to the wrong side, so it waits for the first letter -->
     <input
       bind:this={input}
       id="{id}-text"
       type="text"
-      dir="auto"
+      dir={text ? 'auto' : undefined}
       autocomplete="off"
       maxlength={INTENT_MAX}
       bind:value={text}
@@ -210,6 +212,7 @@
     background: var(--hm-cta-bg);
     color: var(--hm-cta-ink);
     font: inherit;
+    font-family: var(--hm-btn-face, inherit);
     font-weight: 800;
     font-size: 17px;
     cursor: pointer;
@@ -241,7 +244,19 @@
   }
   @media (max-width: 520px) {
     .hi {
-      padding: 12px;
+      padding: 14px;
+    }
+    /* the three short chips share one line on a phone */
+    .hi-chip {
+      padding: 0 10px;
+      font-size: 13px;
+    }
+    .hi-chip-dot {
+      display: none;
+    }
+    .hi-row input {
+      padding: 0 14px;
+      font-size: 16px;
     }
     .hi-go {
       flex: 1 1 100%;

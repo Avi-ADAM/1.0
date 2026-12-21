@@ -1,24 +1,29 @@
 <!--
-  BriefCard.svelte — the hero's promise, drawn as the screen it promises.
+  BriefCard.svelte — the homepage's promise, drawn as the screen it promises.
 
   Shira's morning brief, the way /hub greets a member: what waits for her, what
-  silence will approve and when, her share in a rikma, and what Lev found. It
-  is an *example* and says so (the badge), and every word is HTML read through
-  $t(), so the server-rendered page carries it for crawlers and screen readers.
+  silence will approve and when, her share in a rikma, and what Lev found. Each
+  line starts with a bead in the colour of the heart's thread that ends there
+  (`--hm-t0..3`), so the card reads as the hero's drawing, arrived. It is an
+  *example* and says so (the badge), and every word is HTML read through $t(),
+  so the server-rendered page carries it for crawlers and screen readers.
 
-  The depth is real CSS 3D, not a picture: a stack of earlier agreements behind
-  the card, and three notes floating at their own distance in front of it — the
-  silence clock, the signatures, Lev's find. The rig turns toward the pointer
-  and drifts on its own while ambient motion is on; under reduced motion, a
-  calm or hidden scene, or the business theme's settled mode, it rests at one
-  still angle. Nothing in it is a control: the "button" is a span, the same
-  rule as the homepage's vote card.
+  The depth is real CSS 3D, not a picture: earlier agreements stacked behind
+  the card, and three things standing in front of it at their own distance - the
+  notification that just arrived (BriefMoments), the consent clock (BriefClock)
+  and Lev's find (BriefLev). The rig turns toward the pointer and drifts on its
+  own while ambient motion is on; under reduced motion, a calm or hidden scene,
+  or the business theme's settled mode, it rests at one still angle. Nothing in
+  it is a control: the "button" is a span, the same rule as the homepage's vote
+  card.
 -->
 <script>
   import { onMount } from 'svelte';
   import { t, isRtl } from '$lib/translations';
   import { sceneAnimates } from '$lib/stores/motion.js';
-  import { PALETTE } from '$lib/components/main/splitSeed.js';
+  import BriefMoments from './BriefMoments.svelte';
+  import BriefClock from './BriefClock.svelte';
+  import BriefLev from './BriefLev.svelte';
 
   /** @type {HTMLElement | undefined} */
   let root = $state();
@@ -34,15 +39,11 @@
   let side = $derived($isRtl ? 1 : -1);
   let live = $derived(mounted && $sceneAnimates && !reduced && onScreen);
 
-  let rx = $derived(7 - py * 7);
-  let ry = $derived(side * 11 + px * 12);
+  let rx = $derived(5 - py * 6);
+  let ry = $derived(side * 8 + px * 10);
   /* the sheen follows the pointer across the card's face */
   let gx = $derived(50 + px * 40);
   let gy = $derived(30 + py * 40);
-
-  /* The share ring: 18% of a circle of r=15. */
-  const RING_R = 15;
-  const RING_C = 2 * Math.PI * RING_R;
 
   onMount(() => {
     mounted = true;
@@ -113,113 +114,59 @@
   style:--gy="{gy}%"
 >
   <div class="bc-rig">
-    <!-- earlier agreements, stacked behind -->
-    <span class="bc-sheet bc-sheet-2" aria-hidden="true"></span>
-    <span class="bc-sheet bc-sheet-1" aria-hidden="true"></span>
+    <div class="bc-moments"><BriefMoments /></div>
 
-    <div class="bc-card">
-      <span class="bc-glare" aria-hidden="true"></span>
-      <div class="bc-head">
-        <span class="bc-mark" aria-hidden="true">
-          <svg viewBox="0 0 26 24" width="20" height="18">
-            <path
-              d="M13 22C6 17 2 13 2 8a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 24 8c0 5-4 9-11 14z"
-              fill="currentColor"
-            />
-          </svg>
-        </span>
-        <div class="bc-hello">
-          <p class="bc-greet">{$t('home.mgr.brief.greeting')}</p>
-          <p class="bc-sum"><span class="bc-pulse" aria-hidden="true"></span>{$t('home.mgr.brief.summary')}</p>
+    <div class="bc-stack">
+      <!-- earlier agreements, behind -->
+      <span class="bc-sheet bc-sheet-2" aria-hidden="true"></span>
+      <span class="bc-sheet bc-sheet-1" aria-hidden="true"></span>
+
+      <div class="bc-card">
+        <span class="bc-glare" aria-hidden="true"></span>
+        <div class="bc-head">
+          <div class="bc-hello">
+            <p class="bc-greet">{$t('home.mgr.brief.greeting')}</p>
+            <p class="bc-sum">{$t('home.mgr.brief.summary')}</p>
+          </div>
+          <span class="bc-sample">{$t('home.mgr.hero.sample')}</span>
         </div>
-        <span class="bc-sample">{$t('home.mgr.hero.sample')}</span>
+
+        <ul class="bc-rows">
+          <li style:--bead="var(--hm-t0)">
+            <span class="bc-bead" aria-hidden="true"></span>
+            <span class="bc-row-text">
+              <b>{$t('home.mgr.brief.r1Name')}</b>
+              <small>{$t('home.mgr.brief.r1Meta')}</small>
+            </span>
+            <span class="bc-num" dir="ltr">{$t('home.mgr.brief.r1Share')}</span>
+          </li>
+          <li style:--bead="var(--hm-t1)">
+            <span class="bc-bead" aria-hidden="true"></span>
+            <span class="bc-row-text">
+              <b>{$t('home.mgr.brief.r2Name')}</b>
+              <small>{$t('home.mgr.brief.r2Meta')}</small>
+            </span>
+          </li>
+          <li style:--bead="var(--hm-t2)">
+            <span class="bc-bead" aria-hidden="true"></span>
+            <span class="bc-row-text">
+              <b>{$t('home.mgr.brief.r3Name')}</b>
+              <small>{$t('home.mgr.brief.r3Meta')}</small>
+            </span>
+          </li>
+        </ul>
       </div>
-
-      <ul class="bc-rows">
-        <li>
-          <span class="bc-ring" aria-hidden="true">
-            <svg viewBox="0 0 40 40" width="40" height="40">
-              <circle cx="20" cy="20" r={RING_R} class="bc-ring-track" />
-              <circle
-                cx="20"
-                cy="20"
-                r={RING_R}
-                class="bc-ring-fill"
-                style:stroke-dasharray="{RING_C * 0.18} {RING_C}"
-              />
-            </svg>
-          </span>
-          <span class="bc-row-text">
-            <b>{$t('home.mgr.brief.r1Name')}</b>
-            <small>{$t('home.mgr.brief.r1Meta')}</small>
-          </span>
-          <span class="bc-num" dir="ltr">{$t('home.mgr.brief.r1Share')}</span>
-        </li>
-        <li class="bc-row-wait">
-          <span class="bc-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" />
-            </svg>
-          </span>
-          <span class="bc-row-text">
-            <b>{$t('home.mgr.brief.r2Name')}</b>
-            <small>{$t('home.mgr.brief.r2Meta')}</small>
-          </span>
-          <span class="bc-dot-wait" aria-hidden="true"></span>
-        </li>
-        <li>
-          <span class="bc-faces" aria-hidden="true">
-            <span style:background={PALETTE[1]}></span>
-            <span style:background={PALETTE[2]}></span>
-            <span style:background={PALETTE[3]}></span>
-          </span>
-          <span class="bc-row-text">
-            <b>{$t('home.mgr.brief.r3Name')}</b>
-            <small>{$t('home.mgr.brief.r3Meta')}</small>
-          </span>
-        </li>
-      </ul>
+      <div class="bc-clock"><BriefClock /></div>
     </div>
 
-    <!-- floating at their own depth, in front of the card -->
-    <div class="bc-float bc-clock">
-      <span class="bc-timer" class:bc-timer-run={live} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22">
-          <circle cx="12" cy="12" r="9" class="bc-timer-track" />
-          <circle cx="12" cy="12" r="9" class="bc-timer-fill" />
-        </svg>
-      </span>
-      {$t('home.mgr.brief.silence')}
-    </div>
-
-    <div class="bc-float bc-signed">
-      <span class="bc-faces bc-faces-sm" aria-hidden="true">
-        <span style:background={PALETTE[0]}></span>
-        <span style:background={PALETTE[1]}></span>
-        <span style:background={PALETTE[2]}></span>
-        <span class="bc-face-wait"></span>
-      </span>
-      {$t('home.mgr.brief.signed')}
-    </div>
-
-    <div class="bc-float bc-lev">
-      <span class="bc-lev-label">
-        <svg class="bc-lev-spark" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"
-          ><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8Z" fill="currentColor"
-          /></svg
-        >{$t('home.mgr.brief.levLabel')}
-      </span>
-      <p class="bc-lev-text">{$t('home.mgr.brief.levText')}</p>
-      <p class="bc-lev-why">{$t('home.mgr.brief.levWhy')}</p>
-      <span class="bc-lev-cta" aria-hidden="true">{$t('home.mgr.brief.levCta')}</span>
-    </div>
+    <div class="bc-lev"><BriefLev /></div>
   </div>
 </figure>
 
 <style>
   .bc {
     position: relative;
-    width: min(100%, 430px);
+    width: min(100%, 470px);
     margin: 0;
     perspective: 1300px;
     perspective-origin: 50% 40%;
@@ -237,22 +184,47 @@
     transition: none;
   }
 
-  /* --- the stack of earlier agreements -------------------------------- */
+  /* --- the earlier agreements ----------------------------------------- */
+  .bc-stack {
+    position: relative;
+    transform-style: preserve-3d;
+  }
   .bc-sheet {
     position: absolute;
     inset: 0;
     border-radius: var(--hm-radius-lg, 28px);
-    background: var(--hm-surface);
+    background: var(--hm-bg);
     border: 1px solid var(--hm-line);
   }
   .bc-sheet-1 {
-    transform: translateZ(-34px) translate(5%, 4%) rotate(3deg);
-    opacity: 0.85;
+    transform: translateZ(-34px) translate(-3%, 2.5%) rotate(-2.5deg);
+    opacity: 0.9;
   }
   .bc-sheet-2 {
-    transform: translateZ(-70px) translate(9%, 8%) rotate(6deg);
+    transform: translateZ(-70px) translate(-6%, 5%) rotate(-5deg);
     opacity: 0.6;
     background: var(--hm-gold);
+  }
+
+  /* --- in front of the card, each at its own distance ------------------- */
+  .bc-moments {
+    width: min(86%, 390px);
+    margin: 0 auto 38px;
+    transform: translateZ(56px);
+  }
+  .bc-clock {
+    position: absolute;
+    top: -20px;
+    inset-inline-end: -18px;
+    display: flex;
+    transform: translateZ(74px);
+  }
+  /* laid over the card's own bottom padding, never over a line of text */
+  .bc-lev {
+    position: relative;
+    margin-top: -46px;
+    margin-inline: 13% -24px;
+    transform: translateZ(92px);
   }
 
   /* --- the card itself ------------------------------------------------- */
@@ -261,13 +233,11 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-    padding: 22px 22px 26px;
+    padding: 32px 26px 56px;
     border-radius: var(--hm-radius-lg, 28px);
-    background: var(--hm-surface);
+    background: var(--hm-bg);
     border: 1px solid var(--hm-line);
-    box-shadow:
-      0 2px 0 color-mix(in srgb, var(--hm-ink) 4%, transparent),
-      0 40px 80px -20px rgb(43 33 16 / 0.35);
+    box-shadow: 0 30px 60px -28px rgb(43 33 16 / 0.35);
     overflow: hidden;
   }
   :global(html.dark) .bc-card {
@@ -289,17 +259,6 @@
     align-items: flex-start;
     gap: 12px;
   }
-  .bc-mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    border-radius: 14px;
-    background: var(--hm-accent-soft);
-    color: var(--hm-accent);
-  }
   .bc-hello {
     flex: 1;
     min-width: 0;
@@ -308,45 +267,22 @@
     margin: 0;
     font-family: var(--hm-display);
     font-weight: var(--hm-display-weight, 900);
-    font-size: 22px;
-    line-height: 1.15;
+    font-size: 25px;
+    line-height: 1.1;
   }
   .bc-sum {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    margin: 4px 0 0;
-    font-size: 13.5px;
-    line-height: 1.4;
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.45;
     color: var(--hm-muted);
-  }
-  .bc-pulse {
-    width: 7px;
-    height: 7px;
-    flex-shrink: 0;
-    border-radius: 999px;
-    background: var(--hm-accent);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--hm-accent) 50%, transparent);
-  }
-  .bc-live .bc-pulse {
-    animation: bc-pulse 2.4s ease-out infinite;
-  }
-  @keyframes bc-pulse {
-    0% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--hm-accent) 50%, transparent);
-    }
-    80%,
-    100% {
-      box-shadow: 0 0 0 9px transparent;
-    }
   }
   .bc-sample {
     flex-shrink: 0;
-    padding: 3px 10px;
+    padding: 3px 11px;
     border-radius: var(--hm-pill, 999px);
     border: 1px dashed var(--hm-muted);
     color: var(--hm-muted);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
   }
 
@@ -360,257 +296,47 @@
   .bc-rows li {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px 0;
+    gap: 14px;
+    padding: 14px 0;
     border-top: 1px solid var(--hm-line);
+  }
+  .bc-bead {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 3px solid var(--bead);
   }
   .bc-row-text {
     flex: 1;
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
   }
   .bc-row-text b {
-    font-size: 15.5px;
+    font-size: 17px;
     font-weight: 800;
-    line-height: 1.3;
+    line-height: 1.35;
   }
   .bc-row-text small {
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: 14px;
+    line-height: 1.4;
     color: var(--hm-muted);
   }
   .bc-num {
-    font-family: var(--hm-display);
-    font-weight: 700;
-    font-size: 22px;
+    font-weight: 800;
+    font-size: 26px;
     color: var(--hm-accent);
     font-variant-numeric: tabular-nums;
   }
-  .bc-ring {
-    flex-shrink: 0;
-    display: inline-flex;
-  }
-  .bc-ring svg {
-    transform: rotate(-90deg);
-  }
-  .bc-ring-track {
-    fill: none;
-    stroke: var(--hm-track);
-    stroke-width: 6;
-  }
-  .bc-ring-fill {
-    fill: none;
-    stroke: var(--hm-accent);
-    stroke-width: 6;
-    stroke-linecap: round;
-  }
-  .bc-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    flex-shrink: 0;
-    border-radius: 12px;
-    background: var(--hm-gold);
-    color: var(--hm-gold-ink);
-  }
-  .bc-dot-wait {
-    width: 10px;
-    height: 10px;
-    flex-shrink: 0;
-    border-radius: 999px;
-    background: var(--hm-night-gold, #f0c040);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--hm-night-gold, #f0c040) 25%, transparent);
-  }
-  .bc-faces {
-    display: flex;
-    flex-shrink: 0;
-    width: 40px;
-  }
-  .bc-faces span {
-    width: 22px;
-    height: 22px;
-    flex-shrink: 0;
-    border-radius: 999px;
-    border: 2px solid var(--hm-surface);
-  }
-  .bc-faces span + span {
-    margin-inline-start: -9px;
-  }
-  .bc-faces-sm {
-    width: auto;
-  }
-  .bc-faces-sm span {
-    width: 18px;
-    height: 18px;
-  }
-  .bc-faces .bc-face-wait {
-    background: var(--hm-chip);
-    border: 1.5px dashed var(--hm-muted);
-  }
 
-  /* --- the floating notes ------------------------------------------------ */
-  .bc-float {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 14px;
-    background: var(--hm-surface);
-    border: 1px solid var(--hm-line);
-    box-shadow: 0 18px 40px -12px rgb(43 33 16 / 0.35);
-    font-size: 13px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  :global(html.business) .bc-float,
   :global(html.business) .bc-card,
   :global(html.business) .bc-sheet {
     border-radius: 8px;
   }
-  .bc-clock {
-    top: -22px;
-    inset-inline-end: -14px;
-    transform: translateZ(70px);
-    background: var(--hm-ink);
-    color: var(--hm-bg);
-    border-color: transparent;
-  }
-  .bc-timer {
-    display: inline-flex;
-  }
-  .bc-timer svg {
-    transform: rotate(-90deg);
-  }
-  .bc-timer-track {
-    fill: none;
-    stroke: color-mix(in srgb, var(--hm-bg) 25%, transparent);
-    stroke-width: 3;
-  }
-  .bc-timer-fill {
-    fill: none;
-    stroke: var(--hm-night-gold, #f0c040);
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 56.5;
-    stroke-dashoffset: 16;
-  }
-  .bc-timer-run .bc-timer-fill {
-    animation: bc-timer 7s linear infinite;
-  }
-  @keyframes bc-timer {
-    from {
-      stroke-dashoffset: 56.5;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  /* hangs off the card's start edge, overlapping only the padding and the
-     icon column, so it never covers a line of text in any locale. It needs
-     room beside the card, so it shows only where the stage has some. */
-  .bc-signed {
-    top: 27%;
-    inset-inline-end: calc(100% - 40px);
-    transform: translateZ(46px);
-  }
-  @media (max-width: 759px), (min-width: 1000px) and (max-width: 1279px) {
-    .bc-signed {
-      display: none;
-    }
-  }
-  .bc-lev {
-    bottom: -132px;
-    inset-inline-start: 18%;
-    inset-inline-end: -22px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding: 14px 16px 16px;
-    border-radius: 18px;
-    white-space: normal;
-    transform: translateZ(96px);
-    background: var(--hm-night-bg, #1a130a);
-    color: var(--hm-night-ink, #fbf6ea);
-    border-color: color-mix(in srgb, var(--hm-night-gold, #f0c040) 35%, transparent);
-    box-shadow: 0 30px 60px -16px rgb(0 0 0 / 0.55);
-  }
-  .bc-lev-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.4px;
-    color: var(--hm-night-gold, #f0c040);
-  }
-  /* a drawn four-point star: the ✦ glyph shrinks to something that reads as ×,
-     and a cross is the one mark this page must not show */
-  .bc-lev-spark {
-    flex: none;
-    color: var(--hm-night-pink, #ff5cad);
-  }
-  .bc-live .bc-lev-spark {
-    animation: bc-spark 3s ease-in-out infinite;
-  }
-  @keyframes bc-spark {
-    0%,
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 0.5;
-      transform: scale(0.75) rotate(45deg);
-    }
-  }
-  .bc-lev-text {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-  .bc-lev-why {
-    margin: 0;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--hm-night-muted, #d9cca8);
-  }
-  .bc-lev-why::before {
-    content: '"';
-  }
-  .bc-lev-why::after {
-    content: '"';
-  }
-  .bc-lev-cta {
-    margin-top: 8px;
-    padding: 7px 14px;
-    border-radius: var(--hm-pill, 999px);
-    background: var(--hm-night-gold, #f0c040);
-    color: var(--hm-night-bg, #1a130a);
-    font-size: 13px;
-    font-weight: 800;
-  }
 
-  @media (max-width: 520px) {
-    .bc-card {
-      padding: 18px 16px 22px;
-    }
-    .bc-greet {
-      font-size: 19px;
-    }
-    .bc-clock {
-      inset-inline-end: 0;
-    }
-    .bc-lev {
-      inset-inline-start: 8%;
-      inset-inline-end: 0;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
     .bc-rig {
       transition: none;

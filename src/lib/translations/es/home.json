@@ -843,6 +843,16 @@
       "eyebrow": "Tu centro de acuerdos",
       "h1": "Donde lo que acordaste con la gente de verdad sucede",
       "lead": "Compras algo, construyes algo, trabajas con alguien: 1💗1 sostiene el acuerdo. Quién dio qué, qué le corresponde a cada uno, qué espera tu respuesta y qué encontró Lev para ti. La IA prepara, tú firmas.",
+      "inTitle": "Lo que entra",
+      "in1": "Compras algo",
+      "in2": "Construyes algo",
+      "in3": "Trabajas con alguien",
+      "outTitle": "Lo que 1💗1 sostiene",
+      "out1": "Quién dio qué",
+      "out2": "Qué le corresponde a cada uno",
+      "out3": "Qué espera tu respuesta",
+      "out4": "Qué encontró Lev para ti",
+      "heartAria": "Un corazón tejido con cuatro hilos: por un lado entra lo que la gente hace junta y por el otro sale lo que el acuerdo sostiene",
       "sample": "Ejemplo",
       "moment1": "Dana aprobó tu propuesta · hace 3 min",
       "moment2": "La votación del presupuesto de equipo cierra mañana. Silencio = consentimiento",
@@ -869,6 +879,10 @@
       "needHint": "Abierto sin registrarte. Nada sale sin tu aprobación.",
       "buildHint": "Lev convierte la idea en misiones, recursos y socios. Sin registrarte.",
       "businessHint": "Una ficha de proveedor en un minuto, antes de tener cuenta."
+    },
+    "morning": {
+      "title": "Y por la mañana, todos los hilos llegan a una sola pantalla",
+      "sub": "Qué te espera, qué se aprueba por silencio y cuándo, cuál es tu parte y qué encontró Lev mientras dormías."
     },
     "brief": {
       "aria": "Ejemplo: lo que Lev le resume a Shira por la mañana",

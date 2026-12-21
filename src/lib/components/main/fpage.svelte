@@ -6,7 +6,10 @@
    * happens (docs/tbd/PLAN_HOMEPAGE_AS_MANAGER.md). The page reads as one
    * argument, each act answering the question the previous one left:
    *
-   *   hero        the result — Shira's morning brief, and one field to start
+   *   hero        the promise as one drawing — what people do goes into the
+   *               heart, what the agreement holds comes out of it, and its tip
+   *               leads to the one field to start from
+   *   morning     the result — Shira's brief, where every thread arrives
    *   stitch      why you need it — agreements scattered over five places
    *   verbs       what it holds — what you buy, and what you build
    *   day         the same person on both sides — a request is someone's lead
@@ -26,8 +29,6 @@
    */
   import { locale, t, isRtl } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
-  import { fly } from 'svelte/transition';
-  import { cubicIn, cubicOut } from 'svelte/easing';
   import { Canvas } from '@threlte/core';
   import ThreadHeart from '$lib/components/main/ThreadHeart.svelte';
   import ProductPeek from '$lib/components/main/ProductPeek.svelte';
@@ -35,6 +36,10 @@
   import FormulaStory from '$lib/components/main/FormulaStory.svelte';
   import HeroIntent from '$lib/components/main/home/HeroIntent.svelte';
   import BriefCard from '$lib/components/main/home/BriefCard.svelte';
+  import BriefMoments from '$lib/components/main/home/BriefMoments.svelte';
+  import BriefClock from '$lib/components/main/home/BriefClock.svelte';
+  import BriefLev from '$lib/components/main/home/BriefLev.svelte';
+  import HeartStill from '$lib/components/main/home/HeartStill.svelte';
   import StitchStory from '$lib/components/main/home/StitchStory.svelte';
   import VideoModal from '$lib/components/main/VideoModal.svelte';
   import { VIDEO_HOW_IT_WORKS, VIDEO_CONCIERGE, VIDEO_SHOP_BUILD, VIDEO_IDEA_TO_RIKMA, videoFor } from '$lib/videos.js';
@@ -43,12 +48,13 @@
   import AppearanceMenu from '$lib/components/footer/AppearanceMenu.svelte';
   import StoreBadge from '$lib/components/download/StoreBadge.svelte';
   import ChromeTimerInvite from '$lib/components/timers/ChromeTimerInvite.svelte';
-  import { sceneVisible, ambientAnimates, noteMotionActivity } from '$lib/stores/motion.js';
+  import { sceneVisible, noteMotionActivity } from '$lib/stores/motion.js';
   import { lang } from '$lib/stores/lang';
   import { registerHref } from '$lib/nav/registerHref.js';
   import { seedShares, PALETTE } from '$lib/components/main/splitSeed.js';
   import { Head } from 'svead';
   import { onMount } from 'svelte';
+  import { browser } from '$app/environment';
   import { track } from '$lib/analytics/track.js';
   import { homeCtaOf } from '$lib/analytics/homeCta.js';
   import { sitePageImage } from '$lib/seo/shareMeta.js';
@@ -112,44 +118,63 @@
   let arrow = $derived($isRtl ? '←' : '→');
   let regHref = $derived(registerHref($locale));
 
-  /* --- hero: the moments --------------------------------------------------
-     The H1 is fixed (a rotation cannot be the H1: whichever line is mounted
-     when the crawler renders is the one it indexes). What turns is a
-     notification on the stage — each one a real thing the system does
-     (approve, silence clock, split, match, a counter version) — and it only
-     turns while ambient motion is allowed. */
-  let moments = $derived([
-    $t('home.mgr.hero.moment1'),
-    $t('home.mgr.hero.moment2'),
-    $t('home.mgr.hero.moment3'),
-    $t('home.mgr.hero.moment4'),
-    $t('home.mgr.hero.moment5')
-  ]);
-  let currentMoment = $state(0);
-  $effect(() => {
-    if (!$ambientAnimates) return;
-    const id = setInterval(() => {
-      currentMoment = (currentMoment + 1) % moments.length;
-    }, 3800);
-    return () => clearInterval(id);
-  });
+  /* --- hero: the heart and its threads ---------------------------------------
+     The hero is one drawing. A bead is where a thread of the heart meets a line
+     of the page: ThreadHeart reads the beads (`data-knot`) and the heart's box
+     (`data-heart`) and draws the threads between them. The values say where a
+     thread leaves the heart and which way it comes in; they are written for
+     right-to-left, and the scene mirrors them for left-to-right. */
+  /** @typedef {import('$lib/components/main/home/heartThreads.js').Knot} Knot */
+  /** What people do together: enters at the reading start.
+   * @type {(Knot & { key: string })[]} */
+  const COMES_IN = [
+    { key: 'in1', strand: 0, u: 0.165, dir: 1, from: 180, pull: 0.4, pull2: 0.5 },
+    { key: 'in2', strand: 1, u: 0.11, dir: -1, from: 180, pull: 0.3, pull2: 0.6 },
+    { key: 'in3', strand: 2, u: 0.925, dir: -1, from: 180, pull: 0.3, pull2: 0.6 }
+  ];
+  /** What the agreement holds: leaves on the other side.
+   * @type {(Knot & { key: string })[]} */
+  const HOLDS = [
+    { key: 'out1', strand: 0, u: 0.835, dir: -1, from: 0, pull: 0.4, pull2: 0.5 },
+    { key: 'out2', strand: 1, u: 0.4, dir: 1, from: 0, pull: 0.3, pull2: 0.6 },
+    { key: 'out3', strand: 2, u: 0.115, dir: 1, from: 0, pull: 0.3, pull2: 0.6 },
+    { key: 'out4', strand: 3, u: 0.82, dir: 1, from: 0, pull: 0.3, pull2: 0.6 }
+  ];
+  /** The heart's tip, down into the field.
+   * @type {Knot} */
+  const TIP = { strand: 1, u: 0.25, dir: 1, from: 90, pull: 0.1, pull2: 0.5 };
+  /* On a phone there is no room beside the heart: all four strands leave from
+     the tip, run behind the field, and end at the brief: three lines, and the
+     card with what Lev found. The nearest one takes the innermost thread, so
+     they never cross. */
+  /** @type {(Knot & { name: string, meta: string, clock?: boolean, share?: string })[]} */
+  const PHONE_ROWS = [
+    { strand: 1, u: 0.25, name: 'r2Name', meta: 'r2Meta' },
+    { strand: 2, u: 0, name: 'r3Name', meta: 'signed', clock: true },
+    { strand: 0, u: 0.5, name: 'r1Name', meta: 'r1Meta', share: 'r1Share' }
+  ].map((r) => ({ ...r, dir: 1, from: 90, pull: 0.12, pull2: 0.62 }));
+  /** @type {Knot} */
+  const PHONE_LEV = { strand: 3, u: 0.75, dir: 1, from: 90, pull: 0.12, pull2: 0.62 };
 
-  /* --- hero: the 3D stage ---------------------------------------------------- */
   /** @type {HTMLElement | undefined} */
   let heroEl = $state();
   /** 0..1, how far the hero has scrolled out of view - turns the heart. */
   let heroScroll = $state(0);
-  /** @type {HTMLElement | undefined} */
-  let stageEl = $state();
-  /* The scene stops drawing while its stage is off-screen: the rest of the
+  /** No WebGL here: the still heart takes the scene's place. */
+  let sceneFailed = $state(false);
+  let sceneOn = $derived($sceneVisible && !sceneFailed);
+  /* The canvas covers the whole hero, so its resolution is capped: past 2x the
+     threads look the same and a phone pays for every pixel. */
+  const sceneDpr = browser ? Math.min(2, window.devicePixelRatio || 1) : 1;
+  /* The scene stops drawing while the hero is off-screen: the rest of the
      page is long, and a WebGL loop nobody can see only costs battery. */
-  let stageOnScreen = $state(true);
+  let heroOnScreen = $state(true);
   $effect(() => {
-    if (!stageEl) return;
+    if (!heroEl) return;
     const io = new IntersectionObserver(([entry]) => {
-      stageOnScreen = entry.isIntersecting;
+      heroOnScreen = entry.isIntersecting;
     });
-    io.observe(stageEl);
+    io.observe(heroEl);
     return () => io.disconnect();
   });
 
@@ -302,10 +327,15 @@
 />
 
 <svelte:head>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&display=swap"
-    rel="stylesheet"
-  />
+  {#if $locale === 'he'}
+    <!-- the headline's own face, asked for before the stylesheet names it -->
+    <link rel="preload" href="/fonts/NbmSababaHL1-Bold.otf" as="font" type="font/otf" crossorigin="anonymous" />
+  {:else}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+  {/if}
 </svelte:head>
 
 <!-- Waking the scene is a page-wide concern, so it listens on the window:
@@ -332,7 +362,27 @@
   </span>
 {/snippet}
 
-<div bind:this={homeRoot} class="hm" class:hm-plaindisplay={$locale === 'ar'} dir={$isRtl ? 'rtl' : 'ltr'}>
+{#snippet bead(/** @type {Knot} */ k, /** @type {string} */ place = '')}
+  <span
+    class="hm-bead {place}"
+    aria-hidden="true"
+    style:--bead="var(--hm-t{k.strand})"
+    data-knot={k.strand}
+    data-u={k.u}
+    data-dir={k.dir}
+    data-from={k.from}
+    data-pull={k.pull}
+    data-pull2={k.pull2}
+  ></span>
+{/snippet}
+
+<div
+  bind:this={homeRoot}
+  class="hm"
+  class:hm-hebrew={$locale === 'he'}
+  class:hm-plaindisplay={$locale === 'ar'}
+  dir={$isRtl ? 'rtl' : 'ltr'}
+>
   <!-- ============ HEADER ============ -->
   <header class="hm-header">
     <a href="/" class="hm-home" aria-label={$t('home.nav.homeAria')}>{@render logo(28)}</a>
@@ -356,45 +406,110 @@
 
   <!-- ============ HERO ============ -->
   <section id="top" class="hm-hero" bind:this={heroEl}>
-    <div class="hm-hero-copy">
-      <span class="hm-not">
-        <svg viewBox="0 0 26 24" width="18" height="17" aria-hidden="true">
-          <path d="M13 22C6 17 2 13 2 8a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 24 8c0 5-4 9-11 14z" />
-        </svg>
-        {$t('home.mgr.hero.eyebrow')}
-      </span>
+    <!-- The scene (WebGL, decoration) lies under the whole hero and hangs the
+         words below on the heart. "Hide" in the motion control unmounts it; the
+         still heart takes its place, and every word stays. -->
+    <div class="hm-scene" aria-hidden="true">
+      {#if sceneOn}
+        <svelte:boundary onerror={() => (sceneFailed = true)}>
+          <Canvas dpr={sceneDpr}>
+            <ThreadHeart root={heroEl} mirror={!$isRtl} scroll={heroScroll} active={heroOnScreen} />
+          </Canvas>
+        </svelte:boundary>
+      {/if}
+    </div>
 
-      <h1 class="hm-h1">{$t('home.mgr.hero.h1')}</h1>
-      <svg class="hm-underline" viewBox="0 0 420 24" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          d="M4 14 C 60 2, 110 22, 170 12 S 280 2, 330 13 S 400 18, 416 8"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="3.2"
-          stroke-linecap="round"
-        />
+    <span class="hm-not">
+      <svg viewBox="0 0 26 24" width="18" height="17" aria-hidden="true">
+        <path d="M13 22C6 17 2 13 2 8a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 24 8c0 5-4 9-11 14z" />
       </svg>
+      {$t('home.mgr.hero.eyebrow')}
+    </span>
+    <h1 class="hm-h1">{$t('home.mgr.hero.h1')}</h1>
 
-      <p class="hm-lead">{$t('home.mgr.hero.lead')}</p>
-
-      <HeroIntent id="hero-intent" />
-
-      <div class="hm-cta-row">
-        <button type="button" data-cta="demo" class="hm-btn hm-btn-outline" onclick={() => (demoOpen = true)}>
-          {$t('demo.button')}
-        </button>
-        <a href={regHref} class="hm-textlink">
-          {$t('home.mgr.hero.startRikma')} <span aria-hidden="true">{arrow}</span>
-        </a>
-        <a href="#demo" class="hm-textlink">{$t('home.split.ctaSecondary')} ↓</a>
-        {#if ideaVideo}
-          <button type="button" class="hm-textlink hm-watch" onclick={watchIdea}>
-            <span aria-hidden="true">▶</span>
-            {$t('home.videos.ideaToRikmaCta')}
-          </button>
-        {/if}
+    <div class="hm-trio">
+      <div class="hm-side">
+        <p class="hm-side-title" id="hero-in">{$t('home.mgr.hero.inTitle')}</p>
+        <ul class="hm-lines hm-lines-in" aria-labelledby="hero-in">
+          {#each COMES_IN as line (line.key)}
+            <li data-thread={line.strand}>
+              <span>{$t(`home.mgr.hero.${line.key}`)}</span>
+              {@render bead(line)}
+            </li>
+          {/each}
+        </ul>
       </div>
+      <div class="hm-heart" data-heart role="img" aria-label={$t('home.mgr.hero.heartAria')}>
+        {#if !sceneOn}<HeartStill />{/if}
+      </div>
+      <div class="hm-side hm-side-out">
+        <p class="hm-side-title" id="hero-out">{$t('home.mgr.hero.outTitle')}</p>
+        <ul class="hm-lines" aria-labelledby="hero-out">
+          {#each HOLDS as line (line.key)}
+            <li data-thread={line.strand}>
+              {@render bead(line)}
+              <span>{$t(`home.mgr.hero.${line.key}`)}</span>
+            </li>
+          {/each}
+        </ul>
+      </div>
+    </div>
 
+    <div class="hm-field">
+      {@render bead(TIP, 'hm-bead-tip')}
+      <HeroIntent id="hero-intent" />
+    </div>
+
+    <!-- phones only: the brief, each part at the end of its thread, and the
+         sentence the two lists above say on a wide screen -->
+    <div class="hm-phone">
+      <BriefMoments />
+      <div class="hm-phone-head">
+        <p class="hm-phone-greet">{$t('home.mgr.brief.greeting')}</p>
+        <span class="hm-sample">{$t('home.mgr.hero.sample')}</span>
+      </div>
+      <ul>
+        {#each PHONE_ROWS as row, i (row.name)}
+          <li data-thread={row.strand} style:--lane={PHONE_ROWS.length - i}>
+            {@render bead(row, 'hm-bead-lane')}
+            <span class="hm-phone-text">
+              <b>{$t(`home.mgr.brief.${row.name}`)}</b>
+              <small>{$t(`home.mgr.brief.${row.meta}`)}</small>
+              {#if row.clock}<span class="hm-phone-clock"><BriefClock /></span>{/if}
+            </span>
+            {#if row.share}<span class="hm-phone-share" dir="ltr">{$t(`home.mgr.brief.${row.share}`)}</span>{/if}
+          </li>
+        {/each}
+      </ul>
+      <div class="hm-phone-lev" data-thread={PHONE_LEV.strand}>
+        {@render bead(PHONE_LEV, 'hm-bead-lane')}
+        <BriefLev bead={false} />
+      </div>
+      <p class="hm-soft">{$t('home.mgr.hero.lead')}</p>
+    </div>
+
+    <div class="hm-cta-row">
+      <button type="button" data-cta="demo" class="hm-btn hm-btn-outline" onclick={() => (demoOpen = true)}>
+        {$t('demo.button')}
+      </button>
+      <a href={regHref} class="hm-textlink">
+        {$t('home.mgr.hero.startRikma')} <span aria-hidden="true">{arrow}</span>
+      </a>
+      {#if ideaVideo}
+        <button type="button" class="hm-textlink hm-watch" onclick={watchIdea}>
+          <span aria-hidden="true">▶</span>
+          {$t('home.videos.ideaToRikmaCta')}
+        </button>
+      {/if}
+    </div>
+  </section>
+
+  <!-- ============ THE MORNING: where every thread arrives ============ -->
+  <section id="morning" class="hm-morning">
+    <div class="hm-morning-copy">
+      <h2 class="hm-h2 hm-h2-xl">{$t('home.mgr.morning.title')}</h2>
+      <p class="hm-soft">{$t('home.mgr.morning.sub')}</p>
+      <a href="#demo" class="hm-textlink">{$t('home.split.ctaSecondary')} ↓</a>
       {#if heroStats.length}
         <dl class="hm-stats">
           {#each heroStats as [count, key] (key)}
@@ -406,37 +521,8 @@
         </dl>
       {/if}
     </div>
-
-    <!-- The stage: the thread-heart (WebGL, decoration) behind, the brief card
-         (HTML, real text) in front of it, and one moment at a time arriving
-         above it like a notification. "Hide" in the motion control unmounts
-         the canvas; the card and its words stay. -->
-    <div class="hm-stage" bind:this={stageEl}>
-      <div class="hm-stage-glow" aria-hidden="true"></div>
-      <div class="hm-stage-canvas" aria-hidden="true">
-        {#if $sceneVisible}
-          <Canvas>
-            <ThreadHeart scroll={heroScroll} active={stageOnScreen} />
-          </Canvas>
-        {/if}
-      </div>
-
-      <div class="hm-moment" aria-live="off">
-        <span class="hm-dot" aria-hidden="true"></span>
-        <span class="hm-moment-text">
-          {#key currentMoment}
-            <span
-              in:fly={{ y: 14, duration: 420, easing: cubicOut }}
-              out:fly={{ y: -14, duration: 320, easing: cubicIn }}>{moments[currentMoment]}</span
-            >
-          {/key}
-        </span>
-        <span class="hm-moment-tag">{$t('home.mgr.hero.sample')}</span>
-      </div>
-
-      <div class="hm-brief">
-        <BriefCard />
-      </div>
+    <div class="hm-morning-card">
+      <BriefCard />
     </div>
   </section>
 
@@ -964,6 +1050,11 @@
 <style>
   /* ===== tokens: theme × mode ============================================ */
   .hm {
+    /* the heart's four threads - the same colours as THREAD_COLORS */
+    --hm-t0: #b98510;
+    --hm-t1: #d6247f;
+    --hm-t2: #c9a032;
+    --hm-t3: #15849c;
     --hm-bg: #fbf6ea;
     --hm-surface: #fffdf7;
     --hm-ink: #2b2110;
@@ -1000,9 +1091,15 @@
     --hm-shadow: 0 24px 60px rgb(87 64 16 / 0.1);
     --hm-display: 'Frank Ruhl Libre', 'Noto Serif', Georgia, serif;
     --hm-display-weight: 900;
+    /* the quiet voice under a headline */
+    --hm-soft: 'Bellefair', Georgia, serif;
     --hm-gutter: clamp(16px, 6vw, 120px);
   }
   :global(html.dark) .hm {
+    --hm-t0: #f0c040;
+    --hm-t1: #ff5cad;
+    --hm-t2: #ffe7a0;
+    --hm-t3: #3cc4de;
     --hm-bg: #150f08;
     --hm-surface: #211810;
     --hm-ink: #f6efd9;
@@ -1027,6 +1124,10 @@
     --hm-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
   }
   :global(html.business) .hm {
+    --hm-t0: #1d4ed8;
+    --hm-t1: #64748b;
+    --hm-t2: #94a3b8;
+    --hm-t3: #0e7490;
     --hm-bg: #f4f7fb;
     --hm-surface: #ffffff;
     --hm-ink: #0f172a;
@@ -1061,8 +1162,13 @@
     --hm-shadow: 0 1px 3px rgb(15 23 42 / 0.1), 0 12px 32px rgb(15 23 42 / 0.08);
     --hm-display: 'Heebo', sans-serif;
     --hm-display-weight: 800;
+    --hm-soft: 'Heebo', sans-serif;
   }
   :global(html.business.dark) .hm {
+    --hm-t0: #60a5fa;
+    --hm-t1: #cbd5e1;
+    --hm-t2: #94a3b8;
+    --hm-t3: #38bdf8;
     --hm-bg: #0b1220;
     --hm-surface: #111a2e;
     --hm-ink: #e2e8f0;
@@ -1090,6 +1196,27 @@
      of unknown quality, so Arabic keeps the body face for display too. */
   .hm.hm-plaindisplay {
     --hm-display: 'Heebo', sans-serif;
+  }
+  /* Hebrew headlines and buttons speak in Sababa, the brand's own hand. It is a
+     narrow face, drawn small on its em, so this copy of it is set larger: sizes
+     on the page stay the ones every other language uses. It has no Latin, so
+     "Lev" and prices fall through to Heebo. */
+  @font-face {
+    font-family: 'Sababa Home';
+    src: url('/fonts/NbmSababaHL1-Bold.otf') format('opentype');
+    font-weight: 700 900;
+    font-display: swap;
+    size-adjust: 112%;
+  }
+  :global(html:not(.business)) .hm.hm-hebrew {
+    --hm-display: 'Sababa Home', 'Heebo', sans-serif;
+    --hm-btn-face: 'Sababa Home', 'Heebo', sans-serif;
+  }
+  .hm.hm-hebrew .hm-h1 {
+    letter-spacing: 0;
+  }
+  :global(html:not(.business)) .hm.hm-hebrew .hm-hero .hm-h1 {
+    font-size: clamp(38px, 4.7vw, 68px);
   }
 
   /* ===== base ============================================================= */
@@ -1151,16 +1278,11 @@
   /* Cyrillic and Spanish run a third longer than the Hebrew this was set for */
   :global(html[lang='ru']) .hm-h1,
   :global(html[lang='es']) .hm-h1 {
-    font-size: clamp(34px, 4.4vw, 60px);
+    font-size: clamp(34px, 3.7vw, 54px);
   }
-  .hm-underline {
-    width: min(420px, 70%);
-    height: 18px;
-    margin-top: -14px;
-    color: #c9a646;
-  }
-  :global(html.business) .hm-underline {
-    color: var(--hm-accent);
+  /* Devanagari hangs its vowel signs above and below the line */
+  :global(html[lang='hi']) .hm-h1 {
+    line-height: 1.24;
   }
   .hm-h2 {
     margin: 0;
@@ -1186,12 +1308,14 @@
     font-size: 18px;
     line-height: 1.35;
   }
-  .hm-lead {
+  /* the quiet voice under a headline */
+  .hm-soft {
     margin: 0;
-    font-size: clamp(17px, 1.5vw, 21px);
-    line-height: 1.6;
+    font-family: var(--hm-soft);
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.5;
     color: var(--hm-ink2);
-    max-width: 540px;
+    max-width: 480px;
   }
   .hm-body {
     margin: 0;
@@ -1219,13 +1343,6 @@
     letter-spacing: 1.5px;
     color: var(--hm-goldink);
   }
-  .hm-dot {
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-    border-radius: 999px;
-    background: var(--hm-accent);
-  }
 
   /* buttons */
   .hm-btn {
@@ -1239,6 +1356,7 @@
     border: 1.5px solid transparent;
     background: transparent;
     font: inherit;
+    font-family: var(--hm-btn-face, inherit);
     font-weight: 700;
     font-size: 16px;
     line-height: 1.2;
@@ -1447,46 +1565,249 @@
   /* ===== hero ============================================================= */
   .hm-hero {
     position: relative;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 28px var(--hm-gutter) 72px;
-    background:
-      radial-gradient(ellipse 60% 70% at 22% 45%, var(--hm-glow-a) 0%, transparent 70%),
-      radial-gradient(ellipse 50% 60% at 80% 10%, var(--hm-glow-b) 0%, transparent 70%),
-      var(--hm-bg);
-  }
-  .hm-hero-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-start;
-    min-width: 0;
-  }
-  .hm-stage {
-    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
-    min-height: 560px;
-    padding-top: 8px;
+    gap: 14px;
+    padding: clamp(12px, 2.6vh, 24px) var(--hm-gutter) 44px;
+    background:
+      radial-gradient(ellipse 44% 520px at 50% 400px, var(--hm-glow-a) 0%, transparent 74%),
+      var(--hm-bg);
   }
-  @media (min-width: 1000px) {
+  /* app.postcss sets every div, p, span, label and input in Bellefair, by
+     element. These two sections are set in the page's own face; one class
+     and one element, so any rule that names a face of its own still wins. */
+  :global(.hm) :where(.hm-hero, .hm-morning) :global(:is(div, p, span, label, input)) {
+    font-family: inherit;
+  }
+  .hm-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+  .hm-hero > .hm-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .hm-hero .hm-h1 {
+    max-width: 1180px;
+    font-size: clamp(36px, 4.1vw, 60px);
+    text-align: center;
+  }
+
+  /* what goes in · the heart · what comes out. The heart gives way on a low
+     screen, so the field under it stays in the first view. */
+  .hm-trio {
+    --heart: clamp(270px, 46vh, 416px);
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) minmax(0, var(--heart)) minmax(250px, 1fr);
+    align-items: center;
+    column-gap: clamp(8px, 5vw, 90px);
+    width: 100%;
+    max-width: 1240px;
+    margin-top: clamp(4px, 2.4vh, 22px);
+  }
+  .hm-heart {
+    aspect-ratio: 1.105; /* HEART_RATIO */
+    min-width: 0;
+  }
+  .hm-side {
+    min-width: 0;
+  }
+  .hm-side-out {
+    justify-self: end;
+  }
+  .hm-side-title {
+    margin: 0 0 20px;
+    font-family: var(--hm-soft);
+    font-size: 21px;
+    line-height: 1.4;
+    color: var(--hm-muted);
+  }
+  .hm-lines {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hm-lines-in {
+    gap: 34px;
+  }
+  .hm-lines li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 800;
+    font-size: clamp(17px, 1.45vw, 20px);
+    line-height: 1.25;
+  }
+  /* where a thread meets the page */
+  .hm-bead {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    border: 3px solid var(--bead);
+    background: var(--hm-bg);
+  }
+  .hm-field {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 640px;
+    margin-top: clamp(22px, 4.2vh, 40px);
+  }
+  .hm-hero .hm-bead-tip {
+    position: absolute;
+    z-index: 2;
+    top: -9px;
+    inset-inline-start: calc(50% - 9px);
+  }
+  .hm-hero .hm-cta-row {
+    justify-content: center;
+  }
+  .hm-phone {
+    display: none;
+  }
+  /* a tablet: the heart over the two lists, its threads falling to them */
+  @media (max-width: 1023px) {
+    .hm-trio {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 28px 16px;
+    }
+    .hm-heart {
+      order: -1;
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, var(--heart));
+    }
+  }
+  /* a phone: the heart right under the headline, then the field, then the
+     brief's lines at the ends of the threads that pass behind it */
+  @media (max-width: 759px) {
     .hm-hero {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 12px;
+      padding-top: 16px;
+      background:
+        radial-gradient(ellipse 90% 330px at 50% 340px, var(--hm-glow-a) 0%, transparent 74%),
+        var(--hm-bg);
+    }
+    .hm-trio {
+      display: block;
+      margin-top: 6px;
+    }
+    .hm-side,
+    .hm-hero .hm-bead-tip {
+      display: none;
+    }
+    .hm-heart {
+      width: min(78%, 330px);
+      margin-inline: auto;
+    }
+    .hm-field {
+      margin-top: 22px;
+    }
+    .hm-phone {
+      display: block;
+      width: 100%;
+      margin-top: 22px;
+      --lanes: 62px;
+    }
+    .hm-phone-head {
+      display: flex;
       align-items: center;
-      gap: 56px;
-      min-height: calc(100vh - 68px);
-      padding-block: 40px 80px;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 34px;
+      padding-inline-start: var(--lanes);
     }
-    .hm-hero-copy {
-      gap: 24px;
+    .hm-phone-clock {
+      display: flex;
+      margin-top: 8px;
     }
-    .hm-stage {
-      min-height: 700px;
+    /* Lev's card reaches past the text edge, so its thread lands on it */
+    .hm-phone-lev {
+      position: relative;
+      margin-inline: -10px;
+      margin-bottom: 34px;
+    }
+    .hm-hero .hm-phone-lev .hm-bead-lane {
+      top: -8px;
+      inset-inline-start: 14px;
+      background: var(--hm-night-bg);
+    }
+    .hm-phone-greet {
+      margin: 0;
+      font-family: var(--hm-display);
+      font-weight: var(--hm-display-weight);
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    .hm-phone ul {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 18px 0 26px;
+      padding: 0;
+      list-style: none;
+    }
+    .hm-phone li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 48px;
+      padding-inline-start: var(--lanes);
+    }
+    .hm-hero .hm-bead-lane {
+      position: absolute;
+      top: 4px;
+      inset-inline-start: calc(2px + var(--lane) * 12px);
+      width: 16px;
+      height: 16px;
+    }
+    .hm-phone-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .hm-phone-text b {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .hm-phone-text small {
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--hm-muted);
+    }
+    .hm-phone-share {
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--hm-accent);
+    }
+    .hm-hero .hm-cta-row {
       justify-content: flex-start;
+      width: 100%;
     }
+  }
+  .hm-sample {
+    flex-shrink: 0;
+    padding: 3px 11px;
+    border-radius: var(--hm-pill);
+    border: 1px dashed var(--hm-muted);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--hm-muted);
   }
 
   /* "Your agreement center": the badge that names the place, right above the headline */
@@ -1513,113 +1834,66 @@
     align-items: center;
     gap: 6px 18px;
   }
+
+  /* ===== the morning ====================================================== */
+  .hm-morning {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: clamp(48px, 6.6vw, 96px) var(--hm-gutter) clamp(56px, 7.2vw, 104px);
+    background: var(--hm-surface);
+    border-top: 1px solid var(--hm-line);
+  }
+  .hm-morning-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    min-width: 0;
+  }
+  .hm-morning-card {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+  @media (min-width: 1000px) {
+    .hm-morning {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+    }
+    .hm-morning-copy {
+      padding-top: 24px;
+    }
+  }
+  /* on a phone the hero already told the brief, line by line */
+  @media (max-width: 759px) {
+    .hm-morning-card {
+      display: none;
+    }
+  }
   .hm-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 32px;
-    margin: 0;
-    padding-top: 18px;
+    gap: 20px 44px;
+    margin: 28px 0 0;
+    padding-top: 28px;
     border-top: 1px solid var(--hm-line);
   }
   .hm-stats div {
     display: flex;
     flex-direction: column-reverse;
-    gap: 2px;
+    gap: 4px;
   }
   .hm-stats dd {
     margin: 0;
-    font-family: var(--hm-display);
-    font-weight: 700;
-    font-size: 30px;
+    font-weight: 800;
+    font-size: clamp(30px, 2.8vw, 40px);
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
   .hm-stats dt {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--hm-muted);
-  }
-
-  /* the stage */
-  .hm-stage-glow {
-    position: absolute;
-    inset: 4% 4% 12%;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgb(240 192 64 / 0.3) 0%,
-      color-mix(in srgb, var(--hm-glow-a) 60%, transparent) 45%,
-      transparent 72%
-    );
-    pointer-events: none;
-  }
-  :global(html.business) .hm-stage-glow {
-    background: radial-gradient(circle, var(--hm-glow-a) 0%, transparent 70%);
-  }
-  /* The heart floats high and large behind the card: the weave the brief
-     comes out of. It is decoration; the card in front carries the words. */
-  .hm-stage-canvas {
-    position: absolute;
-    inset: -4% -8% 42%;
-    pointer-events: none;
-  }
-  .hm-moment {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    max-width: min(100%, 440px);
-    padding: 9px 10px 9px 14px;
-    border-radius: var(--hm-pill);
-    background: color-mix(in srgb, var(--hm-surface) 86%, transparent);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--hm-line);
-    box-shadow: 0 14px 34px -16px rgb(43 33 16 / 0.35);
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--hm-ink2);
-  }
-  .hm-moment-text {
-    display: grid;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-  }
-  .hm-moment-text > span {
-    grid-area: 1 / 1;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  .hm-moment-tag {
-    flex-shrink: 0;
-    padding: 2px 9px;
-    border-radius: var(--hm-pill);
-    border: 1px dashed var(--hm-muted);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--hm-muted);
-  }
-  .hm-brief {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 150px 28px 150px;
-  }
-  /* the moment arrives at the top of the stage, over the heart */
-  .hm-moment {
-    position: absolute;
-    top: 0;
-    inset-inline: 0;
-    margin-inline: auto;
-    width: fit-content;
-  }
-  @media (max-width: 520px) {
-    .hm-brief {
-      padding: 120px 8px 110px;
-    }
   }
 
   /* ===== two verbs ======================================================== */

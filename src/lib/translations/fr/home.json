@@ -842,6 +842,16 @@
       "eyebrow": "Votre centre d’accords",
       "h1": "Là où ce que vous avez convenu avec les gens se réalise vraiment",
       "lead": "Vous achetez quelque chose, construisez quelque chose, travaillez avec quelqu’un : 1💗1 tient l’accord. Qui a donné quoi, ce qui revient à chacun, ce qui attend votre réponse, et ce que Lev a trouvé pour vous. L’IA prépare, vous signez.",
+      "inTitle": "Ce qui entre",
+      "in1": "Vous achetez quelque chose",
+      "in2": "Vous construisez quelque chose",
+      "in3": "Vous travaillez avec quelqu’un",
+      "outTitle": "Ce que 1💗1 tient",
+      "out1": "Qui a donné quoi",
+      "out2": "Ce qui revient à chacun",
+      "out3": "Ce qui attend votre réponse",
+      "out4": "Ce que Lev a trouvé pour vous",
+      "heartAria": "Un cœur tissé de quatre fils : d’un côté entre ce que les gens font ensemble, de l’autre sort ce que l’accord tient",
       "sample": "Exemple",
       "moment1": "Dana a approuvé votre proposition · il y a 3 min",
       "moment2": "Le vote sur le budget matériel se clôt demain. Silence = consentement",
@@ -868,6 +878,10 @@
       "needHint": "Ouvert sans inscription. Rien ne part sans votre accord.",
       "buildHint": "Lev découpe l’idée en missions, ressources et partenaires. Sans inscription.",
       "businessHint": "Une fiche fournisseur en une minute, avant même d’avoir un compte."
+    },
+    "morning": {
+      "title": "Et le matin, tous les fils arrivent sur un seul écran",
+      "sub": "Ce qui vous attend, ce qui passe par silence et quand, quelle est votre part, et ce que Lev a trouvé pendant que vous dormiez."
     },
     "brief": {
       "aria": "Exemple : ce que Lev résume pour Shira le matin",

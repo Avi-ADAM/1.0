@@ -842,6 +842,16 @@
       "eyebrow": "Your agreement center",
       "h1": "Where what you agreed with people actually happens",
       "lead": "You buy something, build something, work with someone: 1💗1 holds the agreement. Who gave what, what each one is owed, what is waiting for your answer, and what Lev found for you. AI prepares, you sign.",
+      "inTitle": "What goes in",
+      "in1": "You buy something",
+      "in2": "You build something",
+      "in3": "You work with someone",
+      "outTitle": "What 1💗1 holds",
+      "out1": "Who gave what",
+      "out2": "What each one is owed",
+      "out3": "What is waiting for your answer",
+      "out4": "What Lev found for you",
+      "heartAria": "A heart woven of four threads: what people do together goes in on one side, and what the agreement holds comes out on the other",
       "sample": "Example",
       "moment1": "Dana approved your proposal · 3 min ago",
       "moment2": "The gear budget vote closes tomorrow. Silence = consent",
@@ -868,6 +878,10 @@
       "needHint": "Open without signing up. Nothing goes out without your approval.",
       "buildHint": "Lev breaks the idea into missions, resources and partners. No sign-up.",
       "businessHint": "A supplier card in a minute, before you even have an account."
+    },
+    "morning": {
+      "title": "And in the morning, every thread reaches one screen",
+      "sub": "What is waiting for you, what passes by silence and when, what your part is, and what Lev found while you slept."
     },
     "brief": {
       "aria": "Example: what Lev sums up for Shira in the morning",
