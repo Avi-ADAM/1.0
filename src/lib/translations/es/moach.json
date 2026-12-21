@@ -692,7 +692,37 @@
   },
   "space": {
     "genesisNotice": "Esta rikma ya se sincroniza en la cadena firmada y todavía no tiene un estado inicial firmado.",
-    "genesisCta": "Firmar el estado inicial"
+    "genesisCta": "Firmar el estado inicial",
+    "panel": {
+      "title": "Copia de la cadena firmada (sombra)",
+      "counts": "Eventos: {{events}} · Miembros: {{members}} · Misiones: {{missions}} · Repartos: {{splits}} · Temporizadores: {{timers}}",
+      "syncLabel": "Sincronización: {{state}}",
+      "sync": {
+        "idle": "sin iniciar",
+        "hydrating": "cargando",
+        "syncing": "sincronizando",
+        "synced": "sincronizado",
+        "local": "solo en este dispositivo",
+        "error": "error"
+      },
+      "status": {
+        "pending": "Pendiente de comparar con el servidor: no hay conexión o se acaba de añadir una firma",
+        "unsigned": "La copia de la cadena está vacía: aún no hay eventos firmados",
+        "signed": "La copia local de la cadena coincide con los datos del servidor",
+        "unverified": "La copia local de la cadena no coincide con los datos del servidor"
+      },
+      "timer": "Temporizador",
+      "mismatch": "{{who}}: cadena={{chain}} servidor={{server}}",
+      "propose": "Fundación: firmar el estado inicial del servidor",
+      "proposeHint": "Importa miembros y saldos como una instantánea firmada, el primer eslabón de la cadena",
+      "matured": "Fundación aprobada ✓",
+      "awaiting": "La fundación espera firmas",
+      "signed": "{{count}}/{{total}} han firmado",
+      "vote": "Verificar y firmar el estado inicial",
+      "proposeFailed": "La propuesta falló: {{reason}}",
+      "voteFailed": "La firma falló: {{reason}}",
+      "signedWithDiffs": "Firmado. Atención: difiere de los datos actuales: {{diffs}}"
+    }
   },
   "splitRule": {
     "title": "Cuándo dividimos",

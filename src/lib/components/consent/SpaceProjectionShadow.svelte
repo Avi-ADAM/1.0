@@ -21,6 +21,7 @@
    */
 
   import { browser } from '$app/environment';
+  import { t } from '$lib/translations';
   import { proposeGenesis, voteGenesis, genesisStatus } from '$lib/space/genesis';
   import { spaceShadowFor } from '$lib/client/spaceShadow.svelte';
   import ConsentBadge from './ConsentBadge.svelte';
@@ -50,15 +51,7 @@
       : comparison.status
   );
 
-  const statusLabel = $derived(
-    status === 'pending'
-      ? 'ממתין להשוואה מול השרת - אין חיבור, או שנוספה חתימה עכשיו'
-      : comparison.status === 'unsigned'
-      ? 'projection ריק - אין עדיין אירועים חתומים'
-      : comparison.status === 'signed'
-        ? 'ה-projection המקומי תואם את נתוני השרת'
-        : 'אי-התאמה בין ה-projection לנתוני השרת'
-  );
+  const statusLabel = $derived($t(`moach.space.panel.status.${status}`));
 
   // ---- T6: genesis migration controls ----------------------------------
   // The current user, same convention as shadowSignFromCookie.
@@ -85,7 +78,7 @@
     genesisBusy = true;
     genesisMsg = '';
     const res = await proposeGenesis(replica, myId, projectId);
-    if (!res.ok) genesisMsg = 'ההצעה נכשלה: ' + (res.reason ?? '');
+    if (!res.ok) genesisMsg = $t('moach.space.panel.proposeFailed', { reason: res.reason ?? '' });
     genesisBusy = false;
   }
 
@@ -94,10 +87,10 @@
     genesisBusy = true;
     genesisMsg = '';
     const res = await voteGenesis(replica, myId, genesis.eventId, true);
-    if (!res.ok) genesisMsg = 'החתימה נכשלה: ' + (res.reason ?? '');
+    if (!res.ok) genesisMsg = $t('moach.space.panel.voteFailed', { reason: res.reason ?? '' });
     else if (res.diffs && res.diffs.length > 0) {
       // Advisory: the balances moved since the proposal was signed.
-      genesisMsg = 'נחתם; שים לב - סטייה מהייצוא הנוכחי: ' + res.diffs.join(' · ');
+      genesisMsg = $t('moach.space.panel.signedWithDiffs', { diffs: res.diffs.join(' · ') });
     }
     genesisBusy = false;
   }
@@ -111,18 +104,25 @@
   >
     <div class="flex flex-wrap items-center gap-3">
       <ConsentBadge {status} title={statusLabel} />
-      <span class="font-semibold text-zinc-700 dark:text-zinc-200">Space projection (shadow)</span>
+      <span class="font-semibold text-zinc-700 dark:text-zinc-200">{$t('moach.space.panel.title')}</span>
       <span class="text-zinc-500 dark:text-zinc-400">
-        {eventCount} אירועים · {projection.members.size} חברים ·
-        {projection.missions.size} משימות · {projection.halukas.size} חלוקות ·
-        {projection.timers.size} טיימרים ·
-        סנכרון: {replica.state.status}
+        {$t('moach.space.panel.counts', {
+          events: eventCount,
+          members: projection.members.size,
+          missions: projection.missions.size,
+          splits: projection.halukas.size,
+          timers: projection.timers.size
+        })}
+        · {$t('moach.space.panel.syncLabel', { state: $t(`moach.space.panel.sync.${replica.state.status}`) })}
       </span>
     </div>
     {#if status !== 'pending' && comparison.mismatches.length > 0}
       <ul class="mt-2 list-inside list-disc text-xs text-rose-600 dark:text-rose-400">
         {#each comparison.mismatches as m (m.kind + ':' + m.member)}
-          <li>{m.kind === 'timer' ? 'טיימר ' : ''}{m.member}: chain={m.chain} strapi={m.strapi}</li>
+          <li>
+            {m.kind === 'timer' ? $t('moach.space.panel.timer') : ''}
+            {$t('moach.space.panel.mismatch', { who: m.member, chain: m.chain, server: m.strapi })}
+          </li>
         {/each}
       </ul>
     {/if}
@@ -136,17 +136,17 @@
           disabled={genesisBusy}
           onclick={onPropose}
         >
-          ייסוד (Genesis): חתום על מצב הפתיחה מ-Strapi
+          {$t('moach.space.panel.propose')}
         </button>
         <span class="text-zinc-500 dark:text-zinc-400">
-          מייבא חברים ויתרות כ-snapshot חתום - ההורה הראשון של השרשרת
+          {$t('moach.space.panel.proposeHint')}
         </span>
       {:else if genesis}
         <span class="font-semibold text-zinc-700 dark:text-zinc-200">
-          {genesis.matured ? 'ייסוד אושר ✓' : 'ייסוד ממתין לחתימות'}
+          {genesis.matured ? $t('moach.space.panel.matured') : $t('moach.space.panel.awaiting')}
         </span>
         <span class="text-zinc-500 dark:text-zinc-400">
-          {genesis.approvals.length}/{genesis.membersTotal} חתמו
+          {$t('moach.space.panel.signed', { count: genesis.approvals.length, total: genesis.membersTotal })}
         </span>
         {#if canVote}
           <button
@@ -154,7 +154,7 @@
             disabled={genesisBusy}
             onclick={onVote}
           >
-            אמת וחתום על מצב הפתיחה
+            {$t('moach.space.panel.vote')}
           </button>
         {/if}
       {/if}

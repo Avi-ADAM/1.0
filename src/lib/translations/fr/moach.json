@@ -692,7 +692,37 @@
   },
   "space": {
     "genesisNotice": "Cette rikma se synchronise désormais sur la chaîne signée, et elle n’a pas encore d’état d’ouverture signé.",
-    "genesisCta": "Signer l’état d’ouverture"
+    "genesisCta": "Signer l’état d’ouverture",
+    "panel": {
+      "title": "Copie de la chaîne signée (ombre)",
+      "counts": "Événements : {{events}} · Membres : {{members}} · Missions : {{missions}} · Partages : {{splits}} · Minuteurs : {{timers}}",
+      "syncLabel": "Synchronisation : {{state}}",
+      "sync": {
+        "idle": "pas commencée",
+        "hydrating": "chargement",
+        "syncing": "en cours",
+        "synced": "à jour",
+        "local": "sur cet appareil seulement",
+        "error": "erreur"
+      },
+      "status": {
+        "pending": "En attente de comparaison avec le serveur : pas de connexion, ou une signature vient d’être ajoutée",
+        "unsigned": "La copie de la chaîne est vide : aucun événement signé pour l’instant",
+        "signed": "La copie locale de la chaîne correspond aux données du serveur",
+        "unverified": "La copie locale de la chaîne ne correspond pas aux données du serveur"
+      },
+      "timer": "Minuteur",
+      "mismatch": "{{who}} : chaîne={{chain}} serveur={{server}}",
+      "propose": "Fondation : signer l’état d’ouverture du serveur",
+      "proposeHint": "Importe les membres et les soldes dans un instantané signé, le premier maillon de la chaîne",
+      "matured": "Fondation approuvée ✓",
+      "awaiting": "La fondation attend des signatures",
+      "signed": "{{count}}/{{total}} ont signé",
+      "vote": "Vérifier et signer l’état d’ouverture",
+      "proposeFailed": "La proposition a échoué : {{reason}}",
+      "voteFailed": "La signature a échoué : {{reason}}",
+      "signedWithDiffs": "Signé. Attention, il y a un écart avec les données actuelles : {{diffs}}"
+    }
   },
   "splitRule": {
     "title": "Quand nous partageons",
