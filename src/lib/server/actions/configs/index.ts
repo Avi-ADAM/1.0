@@ -53,6 +53,7 @@ import { updateProjectDetailsConfig } from './updateProjectDetails.js';
 import { proposeRikmaIdentityConfig } from './proposeRikmaIdentity.js';
 import { proposeSplitRuleConfig, counterSplitRuleConfig, counterTosplitDateConfig, getSplitCalendarConfig } from './splitSchedule.js';
 import { proposeRikmaToolsConfig } from './rikmaTools.js';
+import { listPluginRecordsConfig, putPluginRecordConfig, deletePluginRecordConfig } from './pluginRecords.js';
 import { deleteOwnAiKeyConfig, saveOwnAiKeyConfig, testOwnAiKeyConfig } from './ownAiKey.js';
 import { counterDecisionConfig } from './counterDecision.js';
 import { checkRikmaSlugConfig } from './checkRikmaSlug.js';
@@ -368,6 +369,10 @@ export function registerAllActions(): void {
   registerAction(counterSplitRuleConfig);
   // Which tools the rikma has (PLAN_PLUGINS)
   registerAction(proposeRikmaToolsConfig);
+  // What a rikma's own tool keeps (PLAN_PLUGINS, plugin-record)
+  registerAction(listPluginRecordsConfig);
+  registerAction(putPluginRecordConfig);
+  registerAction(deletePluginRecordConfig);
   registerAction(saveOwnAiKeyConfig);
   registerAction(testOwnAiKeyConfig);
   registerAction(deleteOwnAiKeyConfig);
@@ -778,6 +783,9 @@ export {
   proposeSplitRuleConfig,
   counterSplitRuleConfig,
   proposeRikmaToolsConfig,
+  listPluginRecordsConfig,
+  putPluginRecordConfig,
+  deletePluginRecordConfig,
   saveOwnAiKeyConfig,
   testOwnAiKeyConfig,
   deleteOwnAiKeyConfig,

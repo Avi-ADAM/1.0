@@ -77,5 +77,40 @@ export const pluginQids = {
     $negodes: [ComponentProjectsNegodesInput]
   ) {
     updateDecision(id: $id, data: { pluginChange: $change, vots: $vots, negodes: $negodes }) { data { id } }
+  }`,
+
+  // A rikma's own tool keeps its records here (plugin-record, 1.0b). Run only by
+  // $lib/server/plugins/records, after the frame token and the member were checked.
+  pluginRecordsList: `query PluginRecordsList($pid: ID!, $key: String!, $kind: String!, $start: Int!, $limit: Int!) {
+    pluginRecords(
+      filters: { project: { id: { eq: $pid } }, pluginKey: { eq: $key }, kind: { eq: $kind } }
+      sort: ["id:asc"]
+      pagination: { start: $start, limit: $limit }
+    ) { data { id attributes { recordId data updatedAt } } meta { pagination { total } } }
+  }`,
+
+  pluginRecordFind: `query PluginRecordFind($pid: ID!, $key: String!, $kind: String!, $rid: String!) {
+    pluginRecords(
+      filters: { project: { id: { eq: $pid } }, pluginKey: { eq: $key }, kind: { eq: $kind }, recordId: { eq: $rid } }
+      pagination: { limit: 2 }
+    ) { data { id } }
+  }`,
+
+  pluginRecordCount: `query PluginRecordCount($pid: ID!, $key: String!) {
+    pluginRecords(filters: { project: { id: { eq: $pid } }, pluginKey: { eq: $key } }, pagination: { limit: 1 }) {
+      meta { pagination { total } }
+    }
+  }`,
+
+  pluginRecordCreate: `mutation PluginRecordCreate($data: PluginRecordInput!) {
+    createPluginRecord(data: $data) { data { id attributes { updatedAt } } }
+  }`,
+
+  pluginRecordUpdate: `mutation PluginRecordUpdate($id: ID!, $data: PluginRecordInput!) {
+    updatePluginRecord(id: $id, data: $data) { data { id attributes { updatedAt } } }
+  }`,
+
+  pluginRecordDelete: `mutation PluginRecordDelete($id: ID!) {
+    deletePluginRecord(id: $id) { data { id } }
   }`
 };

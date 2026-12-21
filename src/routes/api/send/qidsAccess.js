@@ -1160,6 +1160,13 @@ export const qidsAccess = {
   'pluginDecisionCreate': { allow: ['serviceAdmin'] },
   'pluginDecisionRead': { allow: ['serviceAdmin'] },
   'pluginDecisionCounter': { allow: ['serviceAdmin'] },
+  // PLAN_PLUGINS plugin-record — server-only: $lib/server/plugins/records.
+  'pluginRecordsList': { allow: ['serviceAdmin'] },
+  'pluginRecordFind': { allow: ['serviceAdmin'] },
+  'pluginRecordCount': { allow: ['serviceAdmin'] },
+  'pluginRecordCreate': { allow: ['serviceAdmin'] },
+  'pluginRecordUpdate': { allow: ['serviceAdmin'] },
+  'pluginRecordDelete': { allow: ['serviceAdmin'] },
   // PLAN_OWN_AI_KEY — server-only: $lib/server/ai/ownKey/store. Never `user`: the read returns the envelope.
   'ownAiKeyRead': { allow: ['serviceAdmin'] },
   'ownAiKeyCreate': { allow: ['serviceAdmin'] },
