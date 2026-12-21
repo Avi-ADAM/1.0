@@ -217,9 +217,9 @@ describe('rate limiting', () => {
 });
 
 describe('clientIpOf', () => {
-  it('takes the first hop of x-forwarded-for', () => {
+  it('takes the hop nginx appended, not one the caller sent', () => {
     expect(
-      clientIpOf(request({ 'x-forwarded-for': '203.0.113.7, 10.0.0.1' }))
+      clientIpOf(request({ 'x-forwarded-for': '1.2.3.4, 203.0.113.7' }))
     ).toBe('203.0.113.7');
     expect(clientIpOf(request({ 'x-real-ip': '203.0.113.9' }))).toBe(
       '203.0.113.9'

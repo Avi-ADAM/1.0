@@ -14,7 +14,7 @@ vi.mock('../../concierge/searchProviders/gemini.js', () => ({
   geminiGroundingProvider: () => ({ id: 'gemini', available: () => true, search })
 }));
 
-const { fetchExternalOffersConfig, dismissExternalOfferConfig, __resetExternalLimiters } = await import(
+const { fetchExternalOffersConfig, saveFoundOffersConfig, dismissExternalOfferConfig, __resetExternalLimiters } = await import(
   './fetchExternalOffers'
 );
 
@@ -170,5 +170,68 @@ describe('fetchExternalOffers', () => {
     expect(rerun.status).toBe('ok');
     expect(search).toHaveBeenCalledTimes(2);
     expect(rerun.offers).toEqual([]);
+  });
+});
+
+describe('saveFoundOffers', () => {
+  const found = (over: Record<string, any> = {}) => ({
+    need: 'צלם אירועים',
+    title: 'סטודיו נגב',
+    url: 'https://studio-negev.co.il/events',
+    ...over
+  });
+  const save = (offers: any[], strapi: any, userId = OWNER) =>
+    run(saveFoundOffersConfig, { ratsonId: '55', offers }, strapi, userId);
+
+  it('saves what her agent found, with the paid search switched off, and buys nothing', async () => {
+    env.CONCIERGE_EXTERNAL = '';
+    const { strapi, writes } = mockStrapi(wishRow());
+    const out = await save([found({ price: 1200, currency: 'ILS', snippet: '<b>צילום</b> אירועים' })], strapi);
+    expect(out.saved).toEqual([{ need: 'צלם אירועים', title: 'סטודיו נגב', url: 'https://studio-negev.co.il/events' }]);
+    expect(out.openNeeds).toEqual([{ key: 'm:0', name: 'צלם אירועים' }]);
+    expect(search).not.toHaveBeenCalled();
+    const ext = writes[0].ai_meta.external;
+    expect(ext.offers[0]).toMatchObject({ provider: 'agent', price: 1200, snippet: 'צילום אירועים' });
+    expect(writes[0].ai_meta.enrichment.people).toHaveLength(1);
+  });
+
+  it('refuses anyone but the owner', async () => {
+    const { strapi, writes } = mockStrapi(wishRow());
+    await expect(save([found()], strapi, '99')).rejects.toThrow(/owner/);
+    expect(writes).toHaveLength(0);
+  });
+
+  it('says why it skipped: covered by a member, unknown part, not a web link, twice the same', async () => {
+    const { strapi, writes } = mockStrapi(wishRow());
+    const out = await save(
+      [
+        found({ need: 'm:1', url: 'https://food.co.il/' }),
+        found({ need: 'טיסה לירח', url: 'https://moon.example/' }),
+        found({ url: 'javascript:alert(1)' }),
+        found(),
+        found()
+      ],
+      strapi
+    );
+    expect(out.skipped.map((s: any) => s.reason).sort()).toEqual(['bad_link', 'covered', 'duplicate', 'unknown_need']);
+    expect(writes[0].ai_meta.external.offers).toHaveLength(1);
+  });
+
+  it('never brings back a card she dismissed', async () => {
+    const { strapi } = mockStrapi(wishRow());
+    await save([found()], strapi);
+    const id = (await run(fetchExternalOffersConfig, { ratsonId: '55' }, strapi)).offers[0].id;
+    await run(dismissExternalOfferConfig, { ratsonId: '55', offerId: id }, strapi);
+    const out = await save([found()], strapi);
+    expect(out.saved).toHaveLength(0);
+  });
+
+  it('stays on the wish when she later searches from the page', async () => {
+    const { strapi, writes } = mockStrapi(wishRow());
+    await save([found()], strapi);
+    vi.useFakeTimers({ now: Date.now() + 3_600_000 });
+    await run(fetchExternalOffersConfig, { ratsonId: '55', force: true }, strapi);
+    vi.useRealTimers();
+    expect(writes.at(-1).ai_meta.external.offers.map((o: any) => o.provider).sort()).toEqual(['agent', 'gemini']);
   });
 });

@@ -475,6 +475,7 @@ export type ActionKey =
   | 'setShiftPlanStatus'
   | 'releaseShiftAssignment'
   | 'getShiftWork'
+  | 'saveFoundOffers'
   | 'saveFulfillmentStep'
   | 'saveShippingConfig'
   | 'respondFulfillmentStep'

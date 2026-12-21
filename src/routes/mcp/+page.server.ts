@@ -104,9 +104,12 @@ function noAccountDoc(name: string, tool: any): ToolDoc {
 }
 
 export const load: PageServerLoad = ({ fetch }) => {
+  const open = noAccountTools('', fetch);
   const tools = Object.entries(MCP_TOOL_MANIFEST)
+    // Listed once, in the group that says they need no account.
+    .filter(([name]) => !(name in open))
     .filter(([, entry]) => entryEnabled(entry) && entryPublic(entry))
     .map(([name, entry]) => toolDoc(name, entry));
-  const noAccount = Object.entries(noAccountTools('', fetch)).map(([name, tool]) => noAccountDoc(name, tool));
+  const noAccount = Object.entries(open).map(([name, tool]) => noAccountDoc(name, tool));
   return { tools, noAccount, endpoint: MCP_ENDPOINT };
 };

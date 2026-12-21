@@ -17,12 +17,13 @@ import { strapiClient } from '$lib/server/actions/index.js';
 import { loadByShareKey } from '$lib/server/assistant/session.js';
 import { blueprintToRikmaView } from '$lib/assistant/rikmaView.js';
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const limiter = new RateLimiter();
 const HEADERS = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
-export const GET: RequestHandler = async ({ url, fetch, getClientAddress }) => {
-  const verdict = limiter.take(callerKey(undefined, getClientAddress()), 60, 60_000);
+export const GET: RequestHandler = async ({ request, url, fetch, getClientAddress }) => {
+  const verdict = limiter.take(callerKey(undefined, clientAddressOf({ request, getClientAddress })), 60, 60_000);
   if (!verdict.ok) {
     return json({ ok: false, reason: 'rate-limited' }, { status: 429, headers: { ...HEADERS, 'Retry-After': String(Math.ceil(verdict.retryAfterMs / 1000)) } });
   }

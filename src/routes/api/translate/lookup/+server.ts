@@ -30,6 +30,7 @@ import { CLIENT_SURFACES, type SurfaceKey } from '$lib/server/translation/config
 import { translateSurface } from '$lib/server/translation/surfaces.js';
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit.js';
 import { sanitizeGroups } from '$lib/server/translation/lookup.js';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const EMPTY = { translations: null, pending: [] };
 
@@ -52,7 +53,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals, cookies, ge
     const surface = body.surface as SurfaceKey;
     if (!CLIENT_SURFACES.includes(surface)) return json(EMPTY);
 
-    const verdict = lookupLimiter.take(callerKey(userId, getClientAddress()), PER_MINUTE, 60_000);
+    const verdict = lookupLimiter.take(callerKey(userId, clientAddressOf({ request, getClientAddress })), PER_MINUTE, 60_000);
     if (!verdict.ok) {
         return json(EMPTY, {
             status: 429,

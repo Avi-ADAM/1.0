@@ -29,6 +29,7 @@ import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
 import { buildExhibitMail, ExhibitMailThrottle } from '$lib/server/exhibit/visitorMail';
 import { sendMailSafe } from '$lib/server/mailer.js';
 import { handoffUrl } from '$lib/exhibit/handoff';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const SITE = 'https://www.1lev1.com';
 const HOUR = 60 * 60 * 1000;
@@ -50,7 +51,7 @@ export const POST: RequestHandler = async ({ request, cookies, fetch, getClientA
   if (via === 'kiosk') {
     if (!isExhibitPass(cookies.get(EXHIBIT_COOKIE))) return refuse('no-pass', 403);
     if (!stand.take('lead', 200, HOUR).ok) return refuse('busy', 429);
-  } else if (!perAddress.take(callerKey(undefined, getClientAddress()), 5, HOUR).ok) {
+  } else if (!perAddress.take(callerKey(undefined, clientAddressOf({ request, getClientAddress })), 5, HOUR).ok) {
     return refuse('rate-limited', 429);
   }
 

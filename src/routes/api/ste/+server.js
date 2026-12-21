@@ -17,6 +17,7 @@ import { env } from '$env/dynamic/private';
 import { rejectUnlessInternal } from '$lib/server/internalOnly.js';
 import { isInternalRequest } from '$lib/server/internalSecret.js';
 import { RateLimiter } from '$lib/server/translation/rateLimit';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const ROUTE = '/api/ste';
 
@@ -73,12 +74,7 @@ export const POST = async ({ request, getClientAddress }) => {
     // No ADMINMONTHER: treat as a browser, which is still allowed here.
   }
   if (!internal) {
-    let ip = 'unknown';
-    try {
-      ip = getClientAddress();
-    } catch {
-      // Some adapters have no client address; the shared bucket still limits.
-    }
+    const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
     // Per IP first: a refused attempt is not recorded, so one noisy address
     // that is over its own limit cannot keep eating the shared allowance.
     if (!limiter.take(`ip:${ip}`, PER_IP, WINDOW_MS).ok) return status(429);

@@ -69,6 +69,10 @@ const ROOTS = [
     'src/lib/components/growth',
     // "Supplier in a minute" (PLAN_SUPPLIER_GROWTH SG1), born localised.
     'src/routes/join',
+    // People's own AI agents (PLAN_CONCIERGE_AGENT_DISCOVERY A8), born localised.
+    'src/routes/ask-your-agent',
+    'src/routes/get-found-by-ai',
+    'src/lib/components/agentPages',
     // The homepage's own pieces (hero field, brief card, stitch story).
     'src/lib/components/main/home',
     // The hub as the member's personal manager (PLAN_DISCOVERY_NETWORK stage 1).
@@ -101,7 +105,9 @@ const FILES = [
     // The homepage as the agreement center (PLAN_HOMEPAGE_AS_MANAGER), and
     // the 50/50 pains it handed to /partnership.
     'src/lib/components/main/fpage.svelte',
-    'src/lib/components/main/SplitDepth.svelte'
+    'src/lib/components/main/SplitDepth.svelte',
+    // The signed-chain panel on a rikma's split page.
+    'src/lib/components/consent/SpaceProjectionShadow.svelte'
 ];
 
 /**

@@ -36,6 +36,7 @@ import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
 import { takeGuestAnalyze } from '$lib/server/assistant/publicQuota.js';
 import { readDocuments, realReadDeps, type UploadedDoc, type DocProblem } from '$lib/server/planning/readDocuments';
 import { env } from '$env/dynamic/private';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const MIN_TEXT = 50;
 const MAX_TEXT = 6000;
@@ -250,7 +251,7 @@ export const POST: RequestHandler = async ({ request, cookies, locals, getClient
   const guest = !locals.tok;
   if (guest) {
     if (env.ASSISTANT_MCP_ENABLED === 'false') throw error(401, 'Sign in to draft a rikma.');
-    const q = takeGuestAnalyze(getClientAddress());
+    const q = takeGuestAnalyze(clientAddressOf({ request, getClientAddress }));
     if (!q.ok) {
       return json(
         { ok: false, reason: 'rate-limited', message: 'Too many drafts - try again later.' },
@@ -258,7 +259,7 @@ export const POST: RequestHandler = async ({ request, cookies, locals, getClient
       );
     }
   } else {
-    const who = callerKey(locals.uid || undefined, getClientAddress());
+    const who = callerKey(locals.uid || undefined, clientAddressOf({ request, getClientAddress }));
     for (const [key, max, win] of [
       [`h:${who}`, PER_HOUR, HOUR],
       [`d:${who}`, PER_DAY, 24 * HOUR]

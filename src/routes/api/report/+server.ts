@@ -20,6 +20,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { mirrorSiteReport } from '$lib/server/siteReportMirror.js';
 import { resolveConfirmationTarget, type ConfirmationTarget } from '$lib/server/reportConfirmation.js';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const TYPE_LABELS: Record<string, { emoji: string; he: string; en: string }> = {
   bug:         { emoji: '🐛', he: 'תקלה',     en: 'Bug Report' },
@@ -174,12 +175,7 @@ export const POST: RequestHandler = async ({
   // (PLAN_PROXY_SECURITY §14.5). The body's userId is only a label for the row
   // above — the session is locals.uid, from the signed JWT.
   if (typeof userEmail === 'string' && userEmail.trim()) {
-    let ip = 'unknown';
-    try {
-      ip = getClientAddress();
-    } catch {
-      // No client address behind some adapters — one shared bucket then.
-    }
+    const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
     sideErrands.push(
       resolveConfirmationTarget(
         { uid: locals.uid, requestedEmail: userEmail, description, ip },

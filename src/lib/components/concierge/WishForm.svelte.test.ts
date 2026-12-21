@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { readable } from 'svelte/store';
@@ -142,5 +142,55 @@ describe('WishForm — readiness & required fields checklist', () => {
 
     const pubBtn = container.querySelector('.pub-btn') as HTMLButtonElement;
     expect(pubBtn.disabled).toBe(false);
+  });
+});
+
+describe('WishForm — a request the visitor\'s agent wrote', () => {
+  const TEXT = 'A birthday for forty people up north <b>please</b>';
+  const open = () =>
+    window.history.replaceState({}, '', `/wish/new?via=agent#title=Mum%2060&text=${encodeURIComponent(TEXT)}`);
+  const titleOf = (c: Element) => (c.querySelector('#wish-title-inp') as HTMLInputElement).value;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, json: async () => ({}) })));
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.mocked(localStorage.getItem).mockReset?.();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('fills the form, clears the address bar, and runs nothing until she touches the page', async () => {
+    open();
+    const { container, getByTestId } = render(WishForm as any, { props: { data: {}, anon: true } });
+    await tick();
+    expect(titleOf(container)).toBe('Mum 60');
+    expect(getByTestId('agent-note').textContent).toContain('concierge.new.agentWish.filledTitle');
+    expect(window.location.hash).toBe('');
+
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(fetch).not.toHaveBeenCalled();
+    await fireEvent.pointerDown(window);
+    await vi.advanceTimersByTimeAsync(1500);
+    expect(fetch).toHaveBeenCalledWith('/api/concierge-extract', expect.anything());
+    // The agent's words, with its markup still text.
+    const sent = vi.mocked(fetch).mock.calls.find(([u]) => u === '/api/concierge-extract');
+    expect(String((sent?.[1] as RequestInit).body)).toContain('up north');
+    expect(container.querySelector('.ProseMirror b, .ProseMirror strong')).toBeNull();
+  });
+
+  it('keeps a request she already started, and lets her choose', async () => {
+    vi.mocked(localStorage.getItem).mockReturnValue(
+      JSON.stringify({ title: 'My own request', body: '<p>mine</p>', savedAt: Date.now() })
+    );
+    open();
+    const { container, getByText } = render(WishForm as any, { props: { data: {}, anon: true } });
+    await tick();
+    expect(titleOf(container)).toBe('My own request');
+    await fireEvent.click(getByText('concierge.new.agentWish.use'));
+    expect(titleOf(container)).toBe('Mum 60');
   });
 });

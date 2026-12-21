@@ -7,7 +7,14 @@
  * fetches the result pages themselves (§3.2: no scraping).
  */
 
-export type ExternalProviderId = 'gemini' | 'tavily' | 'brave';
+export type SearchProviderId = 'gemini' | 'tavily' | 'brave';
+
+/**
+ * Who found an offer. `agent` is the wisher's own AI agent, which searched on
+ * its side and handed the results in (`saveFoundOffers`): no search is bought
+ * here, and nothing about the result was checked here either.
+ */
+export type ExternalProviderId = SearchProviderId | 'agent';
 
 /**
  * What leaves the platform for one need — and nothing else (§7). Built only
@@ -36,7 +43,7 @@ export interface RawExternalResult {
 }
 
 export interface ExternalSearchProvider {
-  id: ExternalProviderId;
+  id: SearchProviderId;
   /** Is it configured (has a key)? */
   available(): boolean;
   search(q: ExternalQuery): Promise<RawExternalResult[]>;

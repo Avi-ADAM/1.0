@@ -13,16 +13,9 @@ import { json, type RequestHandler } from '@sveltejs/kit';
 import { callWebMcpTool, describeSurface, webmcpMode } from '$lib/server/webmcp/index.js';
 import { sameOrigin } from '$lib/server/webmcp/sameOrigin.js';
 import { resolveChatIdentity } from '$lib/server/chatIdentity';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const MAX_BODY = 64 * 1024;
-
-function safeAddress(getClientAddress: () => string): string {
-  try {
-    return getClientAddress();
-  } catch {
-    return 'unknown';
-  }
-}
 
 const noStore = { 'cache-control': 'private, no-store' };
 
@@ -61,7 +54,7 @@ export const POST: RequestHandler = async ({ request, url, locals, fetch, getCli
   try {
     const out = await callWebMcpTool(
       { tool, input, path },
-      { userId, clientIp: safeAddress(getClientAddress), lang: (locals as any)?.lang || 'he', fetchInstance: fetch },
+      { userId, clientIp: clientAddressOf({ request, getClientAddress }) || 'unknown', lang: (locals as any)?.lang || 'he', fetchInstance: fetch },
       mode
     );
     return json(out.body, { status: out.status, headers: noStore });

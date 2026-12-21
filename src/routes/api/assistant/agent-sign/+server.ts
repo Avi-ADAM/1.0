@@ -31,9 +31,10 @@ import { countryIdsOf } from '$lib/data/signupCountries.js';
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
 import { issuedAt } from '$lib/server/assistant/signupToken.js';
 import { extendedIdOf, extendedRowOf, extendedSignatureFits } from '$lib/server/assistant/extendedSignature.js';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 export const POST: RequestHandler = async ({ request, fetch, cookies, url, getClientAddress }) => {
-  const quota = takeSign(getClientAddress());
+  const quota = takeSign(clientAddressOf({ request, getClientAddress }));
   if (!quota.ok) return json({ ok: false, reason: 'rate-limited' }, { status: 429 });
 
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;

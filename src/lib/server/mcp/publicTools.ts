@@ -12,7 +12,9 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { SITE_CONTEXT } from '$lib/bot/context';
 import { MCP_INSTRUCTIONS } from './instructions';
-import { MCP_DOCS_URL, mcpAnnotations } from './toolManifest';
+import { MCP_DOCS_URL, MCP_TOOL_MANIFEST, mcpAnnotations, mcpDescription } from './toolManifest';
+import { wrapMcpTool } from './guard';
+import { runWithMcpContext } from '../mcpContext.js';
 import { assistantMcpEnabled, makePrepareSignupTool } from '../../../mastra/tools/assistantTools';
 
 export const getPlatformInfoTool = createTool({
@@ -32,19 +34,44 @@ export const getPlatformInfoTool = createTool({
 });
 
 /**
+ * Manifest tools that need no account: the public directories anyone can browse
+ * on the site, and the link to an already-written request. Same names, faces
+ * and guard as for a member - only the caller is an address, not a person.
+ */
+export const OPEN_MANIFEST_TOOLS = ['searchCatalogTool', 'searchRikmasTool', 'prepareWishTool'] as const;
+
+function openTool(name: string, clientIp: string, fetchFn: typeof fetch) {
+  const entry = MCP_TOOL_MANIFEST[name];
+  const face = { description: mcpDescription(name, entry), annotations: { ...mcpAnnotations(entry) } };
+  const guarded: any = wrapMcpTool(entry.tool, entry, face);
+  return createTool({
+    id: guarded.id,
+    description: face.description,
+    inputSchema: guarded.inputSchema,
+    mcp: { annotations: face.annotations },
+    execute: (input: any, context: any) =>
+      runWithMcpContext(
+        { userId: '', fetchInstance: fetchFn, rateKey: `mcp:ip:${clientIp || 'unknown'}` },
+        () => guarded.execute(input, context)
+      )
+  } as any);
+}
+
+/**
  * The account-free tools, built per request: prepareSignup's rate limit keys
  * on the caller's address. prepareSignup exists only while
  * ASSISTANT_MCP_ENABLED is on.
  */
 export function noAccountTools(clientIp: string, fetchFn: typeof fetch): Record<string, any> {
   const tools: Record<string, any> = { getPlatformInfo: getPlatformInfoTool };
+  for (const name of OPEN_MANIFEST_TOOLS) tools[name] = openTool(name, clientIp, fetchFn);
   if (assistantMcpEnabled()) tools.prepareSignup = makePrepareSignupTool(clientIp, fetchFn);
   return tools;
 }
 
 /** What an anonymous caller may call under lazy auth; every other tools/call is the 401. */
 export function noAccountToolNames(): Set<string> {
-  const names = new Set(['getPlatformInfo']);
+  const names = new Set<string>(['getPlatformInfo', ...OPEN_MANIFEST_TOOLS]);
   if (assistantMcpEnabled()) names.add('prepareSignup');
   return names;
 }

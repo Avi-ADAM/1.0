@@ -90,7 +90,7 @@ import { approveMatanotConfig } from './approveMatanot.js';
 import { createRatsonConfig } from './createRatson.js';
 import { matchRatsonConfig } from './matchRatson.js';
 import { refreshWishMatchesConfig } from './refreshWishMatches.js';
-import { fetchExternalOffersConfig, dismissExternalOfferConfig } from './fetchExternalOffers.js';
+import { fetchExternalOffersConfig, saveFoundOffersConfig, dismissExternalOfferConfig } from './fetchExternalOffers.js';
 import {
   quoteSheirutpendConfig,
   acceptSheirutQuoteConfig,
@@ -494,6 +494,7 @@ export function registerAllActions(): void {
   registerAction(matchRatsonConfig);
   registerAction(refreshWishMatchesConfig);
   registerAction(fetchExternalOffersConfig);
+  registerAction(saveFoundOffersConfig);
   registerAction(dismissExternalOfferConfig);
 
   // Price quotes on product requests (PLAN_CONCIERGE_LOCAL_PROVIDERS §6)
@@ -837,6 +838,7 @@ export {
   matchRatsonConfig,
   refreshWishMatchesConfig,
   fetchExternalOffersConfig,
+  saveFoundOffersConfig,
   dismissExternalOfferConfig,
   quoteSheirutpendConfig,
   acceptSheirutQuoteConfig,

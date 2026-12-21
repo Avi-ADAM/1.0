@@ -71,7 +71,10 @@ export function internalNamesOf(enrichment: Partial<WishEnrichment> | null | und
 
 /** What /concierge/[id] renders for the "מהרשת" sections. */
 export interface ExternalPanel {
+  /** Something to show: the paid search is on, or the wisher's agent handed offers in. */
   enabled: boolean;
+  /** The paid web search may run (`CONCIERGE_EXTERNAL=on`). */
+  canSearch: boolean;
   /** Coverage of every row that is not covered, by row key (`m:2`). */
   gaps: Record<string, Exclude<Coverage, 'covered'>>;
   /** Fresh, not dismissed, still on their row. */
@@ -85,6 +88,7 @@ export interface ExternalPanel {
 
 export const DISABLED_PANEL: ExternalPanel = {
   enabled: false,
+  canSearch: false,
   gaps: {},
   offers: [],
   fetchedAt: null,
@@ -102,17 +106,22 @@ export function externalPanel(input: {
   aiMetaExternal: unknown;
   now?: Date;
 }): ExternalPanel {
-  if (!input.enabled) return DISABLED_PANEL;
+  const cache = readCache(input.aiMetaExternal);
   const now = input.now ?? new Date();
   const gaps: ExternalPanel['gaps'] = {};
   for (const c of detectGaps(input.needs, input.enrichment, input.proposals, input.place)) {
     if (c.coverage !== 'covered') gaps[c.key] = c.coverage;
   }
-  const cache = readCache(input.aiMetaExternal);
   const rows = input.needs.map((n) => ({ key: needKey(n.kind, n.idx), name: n.name }));
-  const offers = visibleOffers(cache, rows, input.ttlHours, now).filter((o) => o.matchedNeed.key in gaps);
+  const offers = visibleOffers(cache, rows, input.ttlHours, now).filter(
+    (o) => o.matchedNeed.key in gaps && (input.enabled || o.provider === 'agent')
+  );
   return {
-    enabled: true,
+    // The switch is about buying searches. What her own agent found costs
+    // nothing and is hers, so it shows either way - and so do the gaps, which
+    // are what she can send her agent to look for.
+    enabled: input.enabled || offers.length > 0,
+    canSearch: input.enabled,
     gaps,
     offers,
     fetchedAt: cache?.fetchedAt ?? null,

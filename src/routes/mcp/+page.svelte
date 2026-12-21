@@ -139,6 +139,7 @@
       />
     </a>
   </p>
+  <p><a href="/ask-your-agent">{$t('agentPages.found.other')}</a> · <a href="/get-found-by-ai">{$t('agentPages.ask.other')}</a></p>
 </main>
 
 <style>

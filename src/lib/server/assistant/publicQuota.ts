@@ -60,3 +60,28 @@ export function takeGuestAnalyze(ip: string): { ok: boolean; retryAfterSeconds?:
   if (!d.ok) return { ok: false, retryAfterSeconds: Math.ceil(d.retryAfterMs / 1000) };
   return { ok: true };
 }
+
+/*
+ * Lev's live breakdown of a wish while it is written (/api/concierge-extract).
+ * Every pause in typing is a model run, so the per-visitor allowance has to fit
+ * a person composing slowly; the daily ceiling on guests is what bounds spend.
+ * Over it the composer still works - the wish is just not broken down live.
+ */
+export const EXTRACT_PER_MINUTE = { guest: 8, member: 20 };
+export const EXTRACT_PER_HOUR = { guest: 60, member: 200 };
+export const GUEST_EXTRACT_PER_DAY = 1500;
+
+export function takeExtract(userId: string | undefined, ip: string): { ok: boolean; retryAfterSeconds?: number } {
+  const who = userId ? 'member' : 'guest';
+  const key = callerKey(userId, ip);
+  const steps: [RateLimiter, string, number, number][] = [
+    [perAddress, `extractMin:${key}`, EXTRACT_PER_MINUTE[who], 60_000],
+    [perAddress, `extractHour:${key}`, EXTRACT_PER_HOUR[who], HOUR]
+  ];
+  if (!userId) steps.push([platform, 'extract:guests', GUEST_EXTRACT_PER_DAY, DAY]);
+  for (const [limiter, k, limit, window] of steps) {
+    const v = limiter.take(k, limit, window);
+    if (!v.ok) return { ok: false, retryAfterSeconds: Math.ceil(v.retryAfterMs / 1000) };
+  }
+  return { ok: true };
+}

@@ -16,6 +16,10 @@
  * an error, so the page can say why in the wisher's language:
  *   disabled · no_gaps · no_provider · cached · too_soon · quota · error · ok
  *
+ * `saveFoundOffers` is the same shelf filled from the other side: the wisher's
+ * own AI agent searched, and hands in what it found. No search is bought, so it
+ * works with the switch off; the cards say who found them.
+ *
  * `dismissExternalOffer` removes one card ("not relevant / broken link") from
  * the saved run; a dismissed card never returns on a later run of this wish.
  */
@@ -23,11 +27,14 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { selectGaps, detectGaps } from '../../concierge/coverage.js';
 import {
+  acceptFoundOffers,
   ageHours,
+  dedupeAgainstInternal,
   readCache,
   searchExternalOffers,
   visibleOffers,
-  type ExternalCache
+  type ExternalCache,
+  type FoundOffer
 } from '../../concierge/externalOffers.js';
 import {
   internalNamesOf,
@@ -153,7 +160,14 @@ const fetchHandler: ActionExecutionHandler = async (params, context, { strapi })
     provider: provider.id,
     queries: run.queries.map((q) => ({ key: q.key, need: q.need, locationLabel: q.locationLabel })),
     gaps: gaps.map((g) => ({ key: g.key, coverage: g.coverage as 'weak' | 'uncovered' })),
-    offers: run.offers.filter((o) => !dismissed.includes(o.id)),
+    // What her own agent handed in stays beside a bought search.
+    offers: dedupeAgainstInternal(
+      [
+        ...run.offers,
+        ...(prev?.offers ?? []).filter((o) => o.provider === 'agent' && ageHours(o, now) <= cfg.ttlHours)
+      ].filter((o) => !dismissed.includes(o.id)),
+      internalNamesOf(enrichment, proposalNames)
+    ),
     dismissed
   };
 
@@ -178,6 +192,66 @@ const fetchHandler: ActionExecutionHandler = async (params, context, { strapi })
     fetchedAt: cache.fetchedAt,
     searched: run.queries.length,
     failed: run.failed.length
+  };
+};
+
+/** One call's worth; the caps per row and in total are `dedupeAgainstInternal`'s. */
+export const FOUND_MAX = 15;
+
+const saveFoundHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+  const { ratsonId, offers } = params as { ratsonId: string; offers: FoundOffer[] };
+  if (!ratsonId) throw new Error('ratsonId is required');
+  if (!Array.isArray(offers) || offers.length === 0) throw new Error('offers are required');
+
+  const cfg = externalConfig();
+  const { res, attrs, aiMeta } = await loadOwnedWish(strapi, ratsonId, context);
+  const now = new Date();
+  const prev = readCache(aiMeta.external);
+  const enrichment = aiMeta.enrichment && typeof aiMeta.enrichment === 'object' ? aiMeta.enrichment : {};
+  const proposalNodes = res?.data?.ratsonProposals?.data ?? [];
+  const rows = detectGaps(
+    needsOf(attrs.extracted_missions, attrs.extracted_resources),
+    enrichment,
+    proposalsFromRaw(proposalNodes),
+    wishPlaceOf(attrs)
+  );
+  const result = acceptFoundOffers(offers.slice(0, FOUND_MAX), {
+    rows,
+    prev,
+    ttlHours: cfg.ttlHours,
+    internalNames: internalNamesOf(
+      enrichment,
+      proposalNodes
+        .map((p: any) => p?.attributes?.project?.data?.attributes?.projectName)
+        .filter((n: unknown): n is string => typeof n === 'string')
+    ),
+    blocklist: cfg.blocklist,
+    now
+  });
+
+  if (result.saved.length > 0) {
+    const cache: ExternalCache = {
+      version: 1,
+      fetchedAt: now.toISOString(),
+      provider: prev?.provider ?? 'agent',
+      queries: prev?.queries ?? [],
+      gaps: prev?.gaps ?? [],
+      offers: result.offers,
+      dismissed: prev?.dismissed ?? []
+    };
+    await strapi.execute(
+      '100updateRatson',
+      { id: ratsonId, ai_meta: { ...aiMeta, external: cache } },
+      context.jwt,
+      context.fetch
+    );
+  }
+
+  return {
+    success: true,
+    saved: result.saved.map((o) => ({ need: o.matchedNeed.name, title: o.title, url: o.url })),
+    skipped: result.skipped,
+    openNeeds: rows.filter((r) => r.coverage !== 'covered').map((r) => ({ key: r.key, name: r.name }))
   };
 };
 
@@ -208,6 +282,24 @@ export const fetchExternalOffersConfig: ActionConfig = {
   },
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to search the web for a wish' }],
   updateStrategy: { type: 'none' }
+};
+
+export const saveFoundOffersConfig: ActionConfig = {
+  key: 'saveFoundOffers',
+  description:
+    "Owner's own AI agent hands in outside offers it found on the web for the parts of her wish nobody here answers; saved as links on the wish, contacting nobody.",
+  graphqlOperation: saveFoundHandler,
+  paramSchema: {
+    ratsonId: { type: 'string', required: true },
+    offers: { type: 'array', required: true }
+  },
+  authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to add offers to a wish' }],
+  updateStrategy: { type: 'none' },
+
+  realtime: {
+    scopes: (p) => scopeList([scope('wish', p.ratsonId)]),
+    audience: 'self'
+  }
 };
 
 export const dismissExternalOfferConfig: ActionConfig = {

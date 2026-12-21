@@ -15,6 +15,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { rephraseWish } from '$lib/server/ai/rephraseWish';
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const limiter = new RateLimiter();
 const WINDOW_MS = 60_000;
@@ -26,7 +27,7 @@ export const POST: RequestHandler = async ({ request, locals, getClientAddress }
 
   const userId = (locals as { uid?: string | number }).uid;
   const verdict = limiter.take(
-    callerKey(userId ? String(userId) : undefined, getClientAddress()),
+    callerKey(userId ? String(userId) : undefined, clientAddressOf({ request, getClientAddress })),
     userId ? 10 : 4,
     WINDOW_MS
   );

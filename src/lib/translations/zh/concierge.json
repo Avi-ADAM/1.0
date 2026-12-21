@@ -372,6 +372,14 @@
       "draftKept": "您注册前写的请求正在这里等您，已作为草稿保存在您的账户中。继续编辑，准备好后再发送。",
       "dismiss": "关闭"
     },
+    "agentWish": {
+      "filledTitle": "您的请求已经写好了",
+      "filledBody": "这是您的智能助手起草的。请读一遍，按需要修改。在您点击发送之前，什么都不会发出。",
+      "choiceTitle": "这里已有一个您开始写的请求",
+      "choiceBody": "您的智能助手起草了一个新请求。要继续哪一个？",
+      "use": "助手写的请求",
+      "keep": "我开始写的请求"
+    },
     "autoSend": {
       "title": "正在发送您的请求…",
       "sub": "这是您注册前写的请求。稍后您就会看到方案围绕它逐渐成形。"
@@ -430,6 +438,11 @@
   "ext_no_provider": "网络搜索目前不可用",
   "ext_weak_hint": "上方也有社区的报价",
   "ext_fetched_at": "收集于 {{date}}",
+  "ext_badge_agent": "由您的智能助手找到，1lev1 未核实",
+  "ext_disclaimer_agent": "这些是您的智能助手在网上为社区中暂时无人承接的部分找到的。1lev1 未作核实，交易在外部网站完成，不通过 1lev1。",
+  "ext_agent_ask": "🤖 用我的智能助手搜索",
+  "ext_agent_prompt": "请为我在 1lev1 礼宾的请求 {{id}} 寻找供应商。用 getWishDetailsTool 阅读它，在网上搜索 openNeeds 中列出的部分，并把结果给我看。我同意后，用 saveWishWebOffersTool 保存链接。",
+  "ext_agent_copied": "已复制。请粘贴到已连接 1lev1 的智能助手。",
   "ext_stale": "网络结果已过时——值得重新搜索",
   "rikma_pic_title": "里克玛的图片",
   "rikma_pic_hint": "可选。如果跳过，我们会用礼宾服务徽章和您所订购内容的名称为您生成一张。",

@@ -19,6 +19,7 @@ import { actionService, strapiClient } from '$lib/server/actions/index.js';
 import { adminToken } from '$lib/server/adminToken.js';
 import { checkRateLimit } from '$lib/server/apiPublic/http.js';
 import { acceptedChoice, CONTACT_VIA_KEY } from '$lib/leads/contact';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const PER_IP_HOUR = 5;
 const HOUR = 60 * 60 * 1000;
@@ -30,12 +31,7 @@ const str = (v: unknown, max: number): string | null => {
 };
 
 export const POST: RequestHandler = async ({ request, fetch, getClientAddress, locals }) => {
-  let ip = 'unknown';
-  try {
-    ip = getClientAddress();
-  } catch {
-    /* no address behind some adapters — a shared bucket is still a limit */
-  }
+  const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
   if (!checkRateLimit(`leads:ask:${ip}`, PER_IP_HOUR, HOUR).allowed) {
     return json({ success: false, error: 'too many requests' }, { status: 429 });
   }

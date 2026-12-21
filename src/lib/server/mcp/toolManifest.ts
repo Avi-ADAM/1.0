@@ -48,6 +48,8 @@ import {
 import {
   searchCatalogTool,
   searchRikmasTool,
+  prepareWishTool,
+  saveWishWebOffersTool,
   listMyWishesTool,
   getWishDetailsTool,
   listMyWishOffersTool,
@@ -297,6 +299,8 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // --- concierge reads (M7). No projectId: a wish belongs to a person, not to a
   // rikma, so each tool keys itself to the caller or checks the viewer inside.
   searchCatalogTool: { tool: searchCatalogTool, title: "Search the catalog", tier: 'read' },
+  // A link with the request already written; saves nothing (PLAN_CONCIERGE_AGENT_DISCOVERY A2).
+  prepareWishTool: { tool: prepareWishTool, title: "Prepare a concierge request", tier: 'prepare', pure: true },
   // --- a way in (PLAN_MCP_PARTNER_INTEGRATION P0.5–P0.7) ---
   // The public rikma directory, minus the hidden QA rikmas.
   searchRikmasTool: { tool: searchRikmasTool, title: "Search rikmas", tier: 'read' },
@@ -338,6 +342,8 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   // some rikmas sees only their items: `waiting` rows carry projectId (wish/deal rows have none).
   // scopedKeyNeeds: the rikma is passed down, so totals count only its items too.
   getMyUpdatesTool: { tool: getMyUpdatesTool, title: "What's waiting for me", tier: 'read', project: 'scope', scopedKeyNeeds: 'projectId', scopedOutput: ['waiting'] },
+  // Links the caller's agent found, onto the caller's own wish: contacts nobody (A7).
+  saveWishWebOffersTool: { tool: saveWishWebOffersTool, title: "Save suppliers found on the web", personal: true, tier: 'selfWrite' },
   // Behind CONCIERGE_MCP_WRITE: one run costs Gemini tokens, the other writes a row.
   previewWishTool: { tool: previewWishTool, title: "Preview a wish breakdown", tier: 'read', ai: true, enabled: conciergeWriteEnabled },
   draftWishTool: { tool: draftWishTool, title: "Save a draft wish", personal: true, tier: 'selfWrite', enabled: conciergeWriteEnabled },

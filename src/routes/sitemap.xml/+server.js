@@ -112,6 +112,9 @@ const PAGES = [
   { path: '/freelance', lastmod: '2026-11-14T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
   // The concierge, for customers who come to order something made for them.
   { path: '/made-for-you', lastmod: '2026-09-23T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
+  // People's own AI agents (PLAN_CONCIERGE_AGENT_DISCOVERY A8): asking, and being found.
+  { path: '/ask-your-agent', lastmod: '2026-12-21T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
+  { path: '/get-found-by-ai', lastmod: '2026-12-21T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
   // "Supplier in a minute" (PLAN_SUPPLIER_GROWTH SG1): the supplier's public door.
   { path: '/join/supplier', lastmod: '2026-11-23T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/shop', lastmod: '2026-10-20T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },

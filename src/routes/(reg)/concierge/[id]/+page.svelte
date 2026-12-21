@@ -704,7 +704,7 @@
    * `fetchExternalOffers` action — run once on its own when this wish was
    * never searched, and again only from the button. ── */
   const EXT = $derived(
-    data?.external ?? { enabled: false, gaps: {}, offers: [], fetchedAt: null, stale: false, never: true }
+    data?.external ?? { enabled: false, canSearch: false, gaps: {}, offers: [], fetchedAt: null, stale: false, never: true }
   );
   const EXT_GAP_COUNT = $derived(Object.keys(EXT.gaps ?? {}).length);
   /** Offers found by a search on this page; null = use what the loader saved. */
@@ -770,10 +770,20 @@
 
   $effect(() => {
     if (extAutoRan || !isOwner) return;
-    if (!EXT.enabled || !EXT.never || EXT_GAP_COUNT === 0) return;
+    if (!EXT.canSearch || !EXT.never || EXT_GAP_COUNT === 0) return;
     extAutoRan = true;
     fetchExternal(false);
   });
+
+  /** Her own agent can do the searching: one line to paste into it. */
+  async function copyAgentSearch() {
+    try {
+      await navigator.clipboard.writeText($t('concierge.ext_agent_prompt', { id: String(wishId) }));
+      toast.success($t('concierge.ext_agent_copied'));
+    } catch {
+      toast.error($t('concierge.wp.err_generic'));
+    }
+  }
 
   async function dismissExternal(offer) {
     if (!wishId || extRowBusy[offer.id]) return;
@@ -2075,7 +2085,14 @@
                 onclick={refreshMatches}
                 >{refreshBusy ? $t('concierge.wp.searching') : $t('concierge.wp.research')}</button
               >
-              {#if EXT.enabled && EXT_GAP_COUNT > 0}
+              {#if EXT_GAP_COUNT > 0}
+                <button
+                  class="btn-ghost"
+                  style="padding:8px 14px;font-size:12px"
+                  onclick={copyAgentSearch}>{$t('concierge.ext_agent_ask')}</button
+                >
+              {/if}
+              {#if EXT.canSearch && EXT_GAP_COUNT > 0}
                 <button
                   class="btn-ghost"
                   style="padding:8px 14px;font-size:12px"
@@ -2094,7 +2111,13 @@
           {#if EXT.enabled && EXT_GAP_COUNT > 0 && (EXT_OFFERS.length > 0 || extBusy || EXT.stale)}
             <div class="ext-note">
               <div class="ext-note-h">✶ {$t('concierge.ext_title')}</div>
-              <div class="ext-note-b">{$t('concierge.ext_disclaimer')}</div>
+              <div class="ext-note-b">
+                {$t(
+                  EXT_OFFERS.length > 0 && EXT_OFFERS.every((o) => o.provider === 'agent')
+                    ? 'concierge.ext_disclaimer_agent'
+                    : 'concierge.ext_disclaimer'
+                )}
+              </div>
               {#if extBusy}
                 <div class="ext-note-s">⏳ {$t('concierge.ext_searching')}</div>
               {:else if EXT.stale && !extFound}

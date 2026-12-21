@@ -19,6 +19,7 @@ import { prepareSignup } from '$lib/server/assistant/prepareSignup.js';
 import { takePrepare } from '$lib/server/assistant/publicQuota.js';
 import { SupplierJoinSchema, withServiceArea, sitePath } from '$lib/assistant/supplierJoin.js';
 import { env } from '$env/dynamic/private';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 export const POST: RequestHandler = async ({ request, fetch, getClientAddress, locals }) => {
   if (env.ASSISTANT_MCP_ENABLED === 'false') return json({ ok: false, reason: 'disabled' }, { status: 404 });
@@ -28,7 +29,7 @@ export const POST: RequestHandler = async ({ request, fetch, getClientAddress, l
   const parsed = SupplierJoinSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return json({ ok: false, reason: 'invalid' }, { status: 400 });
 
-  const quota = takePrepare(getClientAddress());
+  const quota = takePrepare(clientAddressOf({ request, getClientAddress }));
   if (!quota.ok) {
     return json(
       { ok: false, reason: 'rate-limited' },

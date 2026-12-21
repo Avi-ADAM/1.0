@@ -42,6 +42,7 @@ import { boardsToVisionPreview, isEmptyPreview, type VisionPreview } from '$lib/
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
 import { EXHIBIT_COOKIE, isExhibitPass } from '$lib/server/exhibit/pass';
 import type { createModelChain as CreateModelChain } from '../../../mastra/lib/createModel';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 // Not exported: a +server module may export only its handlers.
 const MIN_TEXT = 60;
@@ -117,7 +118,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress, cookies 
   if (text.length > MAX_TEXT) return refuse('too-long', 400);
 
   if (isPlay) {
-    const who = callerKey(undefined, getClientAddress());
+    const who = callerKey(undefined, clientAddressOf({ request, getClientAddress }));
     const hour = playPerAddress.take(`h:${who}`, PLAY_PER_HOUR, HOUR);
     if (!hour.ok) return refuse('rate-limited', 429, hour.retryAfterMs);
     const day = playPerAddress.take(`d:${who}`, PLAY_PER_DAY, DAY);
@@ -130,7 +131,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress, cookies 
     const day = exhibit.take('exhibit:d', EXHIBIT_PER_DAY, DAY);
     if (!day.ok) return refuse('busy', 429, day.retryAfterMs);
   } else {
-    const who = callerKey(undefined, getClientAddress());
+    const who = callerKey(undefined, clientAddressOf({ request, getClientAddress }));
     const hour = perAddress.take(`h:${who}`, PER_HOUR, HOUR);
     if (!hour.ok) return refuse('rate-limited', 429, hour.retryAfterMs);
     const day = perAddress.take(`d:${who}`, PER_DAY, DAY);

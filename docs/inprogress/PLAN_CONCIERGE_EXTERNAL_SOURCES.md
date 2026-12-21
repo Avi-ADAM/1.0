@@ -1,6 +1,8 @@
 # תכנית: השלמת היצע ממקורות חיצוניים לקונסיירז' (External Offers)
 
 > נכתב: 2026-07-29. **E0–E2 בנויים (2026-09-26), מאחורי `CONCIERGE_EXTERNAL=on`, כבוי כברירת מחדל.**
+> **2026-12-21:** גם הסוכן של הלקוח יכול למלא את אותו מדף (`saveFoundOffers`), בלי חיפוש בתשלום ובלי
+> המתג — [PLAN_CONCIERGE_AGENT_DISCOVERY](./PLAN_CONCIERGE_AGENT_DISCOVERY.md) A7.
 > משלים את [PLAN_CONCIERGE.md](../done/PLAN_CONCIERGE.md) — לא מחליף. מניח היכרות עם
 > הפייפליין הקיים: `extractWish` → `enrichWish` → מסך הגיבוש `/concierge/[id]`.
 

@@ -321,6 +321,76 @@ export async function searchExternalOffers(input: {
   return { queries, offers, failed };
 }
 
+// ── Offers the wisher's own agent found ────────────────────────────────────
+
+/** One result an agent hands in, with the plan row it is for (key or name). */
+export interface FoundOffer extends RawExternalResult {
+  need: string;
+}
+
+export type FoundSkip = 'unknown_need' | 'covered' | 'bad_link' | 'duplicate';
+
+export const FOUND_URL_MAX = 600;
+
+/** The row an agent meant: its key (`m:0`), its exact name, or the closest name. */
+export function rowForNeed(rows: NeedCoverage[], need: string): NeedCoverage | null {
+  const n = plainText(need).toLowerCase();
+  if (!n) return null;
+  const exact = rows.find((r) => r.key === n || r.name.trim().toLowerCase() === n);
+  if (exact) return exact;
+  const best = rows
+    .map((r) => ({ r, score: textRelevance(r.name, n) }))
+    .sort((a, b) => b.score - a.score)[0];
+  return best && best.score >= 0.5 ? best.r : null;
+}
+
+/**
+ * The same gate a bought search passes: pointer-only cards, gaps only, no
+ * double of an inside provider. What was refused comes back with why, so the
+ * agent can say so instead of guessing.
+ */
+export function acceptFoundOffers(
+  found: FoundOffer[],
+  opts: {
+    rows: NeedCoverage[];
+    prev: ExternalCache | null;
+    ttlHours: number;
+    internalNames?: string[];
+    blocklist?: string[];
+    now?: Date;
+  }
+): { offers: ExternalOffer[]; saved: ExternalOffer[]; skipped: { url: string; reason: FoundSkip }[] } {
+  const now = opts.now ?? new Date();
+  const dismissed = new Set(opts.prev?.dismissed ?? []);
+  const skipped: { url: string; reason: FoundSkip }[] = [];
+  const fresh: ExternalOffer[] = [];
+  for (const f of found) {
+    const url = String(f?.url ?? '').trim();
+    const row = rowForNeed(opts.rows, String(f?.need ?? ''));
+    if (!row) skipped.push({ url, reason: 'unknown_need' });
+    else if (row.coverage === 'covered') skipped.push({ url, reason: 'covered' });
+    else {
+      const [offer] =
+        url.length > FOUND_URL_MAX
+          ? []
+          : normalizeResults([f], {
+              provider: 'agent',
+              need: { key: row.key, kind: row.kind, name: row.name },
+              blocklist: opts.blocklist,
+              now
+            });
+      if (!offer) skipped.push({ url, reason: 'bad_link' });
+      else if (dismissed.has(offer.id)) skipped.push({ url, reason: 'duplicate' });
+      else fresh.push(offer);
+    }
+  }
+  const kept = (opts.prev?.offers ?? []).filter((o) => ageHours(o, now) <= opts.ttlHours && !dismissed.has(o.id));
+  const offers = dedupeAgainstInternal([...fresh, ...kept], opts.internalNames ?? []);
+  const saved = fresh.filter((o) => offers.includes(o));
+  for (const o of fresh) if (!saved.includes(o)) skipped.push({ url: o.url, reason: 'duplicate' });
+  return { offers, saved, skipped };
+}
+
 // ── The cache ──────────────────────────────────────────────────────────────
 
 /** A saved run, if the value is one — ai_meta is free JSON. */
@@ -339,7 +409,7 @@ export function readCache(v: unknown): ExternalCache | null {
   };
 }
 
-export function ageHours(cache: Pick<ExternalCache, 'fetchedAt'>, now: Date = new Date()): number {
+export function ageHours(cache: { fetchedAt: string }, now: Date = new Date()): number {
   const t = Date.parse(cache.fetchedAt);
   return Number.isFinite(t) ? (now.getTime() - t) / 3_600_000 : Infinity;
 }
@@ -361,6 +431,8 @@ export function visibleOffers(
   return cache.offers.filter(
     (o) =>
       !dismissed.has(o.id) &&
+      // Offers from different runs share one list, so each has its own age.
+      ageHours(o, now) <= ttlHours &&
       names.get(o.matchedNeed?.key) === String(o.matchedNeed?.name ?? '').trim().toLowerCase()
   );
 }

@@ -16,7 +16,9 @@
  *  - listMyWishes / listMyWishOffers are keyed to the caller's own id;
  *  - getWishDetails is for the wish's owner or someone who proposed on it;
  *    anybody else gets the public card an open wish already shows at /wish/[id];
- *  - searchCatalog is the public directories, minus the hidden QA rikmas.
+ *  - searchCatalog is the public directories, minus the hidden QA rikmas;
+ *  - saveWishWebOffers writes links onto the caller's own wish (the action checks the owner);
+ *  - prepareWish reads and writes nothing: it turns text into a link.
  */
 
 import { createTool } from '@mastra/core/tools';
@@ -27,6 +29,10 @@ import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
 import { describeStrapiFailure } from '../../lib/server/mcp/strapiErrors.js';
 import { normalizeProjectCard } from '../../lib/server/discovery/normalizeCards.js';
 import { byRecentActivity, isJunkText, isPastEnd, openingKey } from '../../lib/server/discovery/publicListing.js';
+import { buildWishLink } from '../../lib/concierge/wishLink';
+import { isLocale } from '../../lib/i18n/locales.js';
+import { detectGaps } from '../../lib/server/concierge/coverage';
+import { needsOf, proposalsFromRaw } from '../../lib/server/concierge/externalView';
 import { env } from '$env/dynamic/private';
 
 const SITE = 'https://www.1lev1.com';
@@ -163,12 +169,54 @@ export const searchCatalogTool = createTool({
         query,
         totalFound: items.length,
         items,
-        openAWishAt: `${SITE}/concierge/new`
+        openAWishAt: `${SITE}/wish/new`
       };
     } catch (error) {
       console.error('[searchCatalog] failed:', error);
       return { success: false, message: 'Could not search the catalog right now. Try again shortly.' };
     }
+  }
+});
+
+/** More than this makes a link some chat clients cut: a Hebrew letter is six characters in a URL. */
+const PREPARE_TEXT_MAX = 2000;
+
+/**
+ * Open to a caller with no account (PLAN_CONCIERGE_AGENT_DISCOVERY A2), so it
+ * takes no name and no email, saves nothing and runs no model.
+ */
+export const prepareWishTool = createTool({
+  id: 'prepareWish',
+  description:
+    'Use this when someone needs something made, arranged or supplied that takes several people or parts, or does not ' +
+    'exist ready-made: an event, a renovation, a custom gift, a planned trip, regular help. Returns a link to a 1lev1 ' +
+    'concierge request filled in with their words; they read it, change it and send it themselves, and offers come from ' +
+    'members of the platform. Nothing is saved or sent by this call, and no account is needed to open the link. ' +
+    'Not for buying an off-the-shelf product, booking a flight or hotel, or anything needed today. ' +
+    'Leave out names, phone numbers and addresses of private people.',
+  inputSchema: z.object({
+    text: z
+      .string()
+      .trim()
+      .min(20)
+      .max(PREPARE_TEXT_MAX)
+      .describe(
+        "The request in the person's own language and words: what they need, for whom, when, where, and the budget with " +
+          'its currency if they gave one. Do not add details they did not say. A blank line splits paragraphs.'
+      ),
+    title: z.string().trim().max(120).optional().describe('A short title. Optional.'),
+    lang: z.string().max(5).optional().describe('Language of the page: he, en, ar, ru, es, fr, zh or hi.')
+  }),
+  execute: async ({ text: wish, title, lang }) => {
+    const pageLang = [lang, getMcpContext()?.lang].find((l) => isLocale(l));
+    return {
+      success: true,
+      url: buildWishLink({ text: wish, title, lang: pageLang, via: 'mcp' }),
+      next:
+        'Give the person this link exactly as it is. It opens the request already written; they review it and press ' +
+        'send. Sending asks a new person to sign a short agreement and sign up. Whether offers arrive depends on who ' +
+        'is on the platform for this need and area, so do not promise any. searchCatalog shows what is already offered.'
+    };
   }
 });
 
@@ -321,6 +369,20 @@ export function shapeWishDetails(data: any, viewerId: string) {
     coverageScore: a.fulfillment_score ?? null,
     startDate: a.startDate ?? null,
     finnishDate: a.finnishDate ?? null,
+    // The parts nobody here answers yet: what is worth looking for outside.
+    ...(isOwner
+      ? {
+          place: a.isOnline ? 'online' : text(a.location_hint) || null,
+          openNeeds: detectGaps(
+            needsOf(a.extracted_missions ?? [], a.extracted_resources ?? []),
+            a.ai_meta?.enrichment ?? {},
+            proposalsFromRaw(proposals),
+            { lat: a.lat ?? null, lng: a.lng ?? null, radius: a.radius ?? null, isOnline: !!a.isOnline }
+          )
+            .filter((n) => n.coverage !== 'covered')
+            .map((n) => ({ key: n.key, name: n.name, importance: n.importance }))
+        }
+      : {}),
     missionsNeeded: (a.extracted_missions ?? []).map((m: any) => ({
       id: String(m?.id ?? ''),
       name: text(m?.name),
@@ -382,6 +444,63 @@ export const getWishDetailsTool = createTool({
     } catch (error) {
       console.error('[getWishDetails] failed:', error);
       return { success: false, message: 'Could not load the wish right now. Try again shortly.' };
+    }
+  }
+});
+
+/**
+ * The caller's agent searched the web on its own side; what it found lands on
+ * the wish as links (PLAN_CONCIERGE_AGENT_DISCOVERY A7). No model and no search
+ * is paid for here, and no business is contacted.
+ */
+export const saveWishWebOffersTool = createTool({
+  id: 'saveWishWebOffers',
+  description:
+    "Save suppliers you found on the web onto the caller's own concierge request, for the parts listed in openNeeds of " +
+    'getWishDetails. Use it when the user asks to find suppliers outside 1lev1 for a request of theirs. Each one is a ' +
+    'link the user sees beside that part, marked as found by their agent and not checked by 1lev1. Nobody is contacted ' +
+    'and nothing is ordered. Send only pages you actually opened or that came back from a search, and a price only if ' +
+    'it is published there. Search with the need and the town only, never with the person\'s name, address or contact details. ' +
+    'Parts that a member already covers are skipped, and the answer says which.',
+  inputSchema: z.object({
+    wishId: z.string().describe('Wish id, from listMyWishes.'),
+    offers: z
+      .array(
+        z.object({
+          need: z.string().min(1).max(200).describe('Which part it answers: the key (such as m:0) or name from openNeeds.'),
+          title: z.string().min(2).max(200).describe('Name of the business or offer.'),
+          url: z.string().url().max(600).describe('The page it was found on.'),
+          snippet: z.string().max(400).optional().describe('One factual sentence about it. Not copied page text.'),
+          price: z.number().positive().optional().describe('Only a price published on the page.'),
+          currency: z.string().length(3).optional().describe('ISO code of that price, such as ILS.'),
+          locationLabel: z.string().max(60).optional().describe('Town or area it serves.')
+        })
+      )
+      .min(1)
+      .max(15)
+  }),
+  execute: async ({ wishId, offers }) => {
+    const ctx = getMcpContext();
+    if (!ctx?.userId || !ctx.fetchInstance) return { success: false, message: 'Not authenticated.' };
+    try {
+      const [{ actionService }, { adminToken }] = await Promise.all([
+        import('../../lib/server/actions/index.js'),
+        import('../../lib/server/adminToken.js')
+      ]);
+      const result = await actionService.executeAction(
+        'saveFoundOffers',
+        { ratsonId: String(wishId), offers },
+        { userId: ctx.userId, jwt: adminToken(), lang: ctx.lang ?? 'he', fetch: ctx.fetchInstance }
+      );
+      if (!result.success) {
+        console.error('[saveWishWebOffers] action failed:', result.error);
+        return { success: false, message: `Nothing was saved. Check that wish ${wishId} is the user's own.` };
+      }
+      const { saved, skipped, openNeeds } = result.data as any;
+      return { success: true, saved, skipped, openNeeds, url: `${SITE}/concierge/${wishId}` };
+    } catch (error) {
+      console.error('[saveWishWebOffers] failed:', error);
+      return { success: false, message: 'Could not save them right now. Try again shortly.' };
     }
   }
 });

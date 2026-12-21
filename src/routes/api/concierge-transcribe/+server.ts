@@ -14,13 +14,14 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { transcribe, TRANSCRIBE_MAX_BYTES } from '$lib/server/ai/transcribe';
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const limiter = new RateLimiter();
 
 export const POST: RequestHandler = async ({ request, locals, getClientAddress }) => {
   const userId = (locals as { uid?: string | number }).uid;
   const verdict = limiter.take(
-    callerKey(userId ? String(userId) : undefined, getClientAddress()),
+    callerKey(userId ? String(userId) : undefined, clientAddressOf({ request, getClientAddress })),
     userId ? 20 : 6,
     60_000
   );

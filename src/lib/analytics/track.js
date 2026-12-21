@@ -17,6 +17,12 @@
 export const EVENTS = Object.freeze({
   /** A click on the home page — the step after "arrived and left without one". */
   home_cta: ['cta'],
+  /** /ask-your-agent: copied the text for their own agent; with a need written or not. */
+  agent_prompt_copy: ['filled'],
+  /** A request opened from a link an agent built (`via` = agent | mcp). Never its words. */
+  wish_link_open: ['via'],
+  /** Such a request was sent. */
+  wish_link_sent: ['via'],
   /** Left /hascama for the extended agreement on agreement.1lev1.com. */
   agreement_out: ['from'],
   /** Came back from it (`?agreed=true` on /hascama), to sign here. */

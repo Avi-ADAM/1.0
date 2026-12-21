@@ -39,6 +39,7 @@ import { fillTranslations, isStorableSource, type FillInput } from '$lib/server/
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { warmLimiter, callerKey } from '$lib/server/translation/rateLimit.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const LOCALES: Locale[] = [...CODES];
 const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
@@ -68,7 +69,7 @@ export const POST: RequestHandler = async ({ request, fetch, locals, getClientAd
 
     const rules = warmLimits(!!userId);
     const verdict = warmLimiter.take(
-        callerKey(userId, getClientAddress()),
+        callerKey(userId, clientAddressOf({ request, getClientAddress })),
         rules.perWindow,
         rules.windowMs
     );

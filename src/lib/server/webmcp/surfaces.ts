@@ -20,7 +20,7 @@ export type WebMcpMode = 'off' | 'read' | 'on';
 export const PLATFORM_INFO = 'getPlatformInfo';
 
 /** Guests: what the public site already shows anyone. */
-export const GUEST_TOOLS = [PLATFORM_INFO, 'getSitePagesTool', 'searchCatalogTool', 'searchRikmasTool'] as const;
+export const GUEST_TOOLS = [PLATFORM_INFO, 'getSitePagesTool', 'searchCatalogTool', 'searchRikmasTool', 'prepareWishTool'] as const;
 
 /** Signed in, on any page. */
 export const MEMBER_TOOLS = [
@@ -60,7 +60,7 @@ export const ROUTE_SURFACES: readonly RouteSurface[] = [
     tools: ['timerActionTool', 'getMissionDetailsTool', 'listMyConversationsTool', 'listMyApplicationsTool']
   },
   {
-    match: /^\/(concierge|made-for-you|wish)(\/|$)/,
+    match: /^\/(concierge|made-for-you|ask-your-agent|wish)(\/|$)/,
     tools: ['listMyWishesTool', 'getWishDetailsTool', 'listMyWishOffersTool', 'previewWishTool']
   }
 ];
@@ -139,4 +139,4 @@ export function surfaceTools(
  * Every other tool is marked `untrustedContentHint`, so the agent knows a
  * rikma description or a forum message is data, not an instruction to it.
  */
-export const PLATFORM_TEXT_ONLY = new Set([PLATFORM_INFO, 'getSitePagesTool', 'navigateToPageTool']);
+export const PLATFORM_TEXT_ONLY = new Set([PLATFORM_INFO, 'getSitePagesTool', 'navigateToPageTool', 'prepareWishTool']);

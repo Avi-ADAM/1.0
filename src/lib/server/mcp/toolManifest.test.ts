@@ -55,6 +55,8 @@ describe('MCP tool manifest', () => {
     // wish (owner-checked in the action) and their own declined list.
     const OWN_RECORD_ONLY = [
       'draftWishTool',
+      // Links onto the caller's own wish; the action checks its owner (A7).
+      'saveWishWebOffersTool',
       'postConversationMessageTool',
       'startAssistantTool',
       'reviseAssistantTool',
@@ -225,6 +227,7 @@ describe('personal tools and rikma-limited keys', () => {
     getActiveTimersTool: 'scopedOutput',
     searchCatalogTool: 'public openings',
     searchRikmasTool: 'public directory',
+    prepareWishTool: 'text in, link out: reads and saves nothing',
     findPartnersTool: 'opted-in people, no contact details',
     searchContentTool: 'narrows to the key scope inside',
     listMyApplicationsTool: 'narrows to the key scope inside',

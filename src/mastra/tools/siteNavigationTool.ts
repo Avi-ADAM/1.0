@@ -67,6 +67,18 @@ export const getSitePagesTool = createTool({
             "authRequired": false
           },
           {
+            "name": "Ask through your AI agent",
+            "path": "/ask-your-agent",
+            "description": "For people who work with an AI agent: a text to copy so the agent writes the concierge request, and the link format an agent can build by itself",
+            "authRequired": false
+          },
+          {
+            "name": "Let AI agents find your business",
+            "path": "/get-found-by-ai",
+            "description": "For businesses and professionals: from a website to a clear card of services, prices and area that agents can read",
+            "authRequired": false
+          },
+          {
             "name": "New request (wish)",
             "path": "/wish/new",
             "description": "Write a new concierge request; can be started without signing up and is saved as a draft",

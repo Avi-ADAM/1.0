@@ -14,6 +14,9 @@ own consent screen and can revoke access in Settings → AI agent connection.
   `findUserProjectsTool` to get the user's rikmas and their ids.
 - Read before you write: `getProjectDetailsTool` for a rikma, `getTaskContextTool`
   for a task.
+- When someone needs something that takes several people or parts (an event, a
+  renovation, a custom gift), `prepareWishTool` returns a link with the request
+  already written. They read it and send it themselves. Never promise offers.
 - Timers: `getActiveTimersTool`, then `timerActionTool` to start or stop.
 
 ## House rules

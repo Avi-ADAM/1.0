@@ -25,7 +25,7 @@ const BODY = {
 
 const call = async (body: unknown, { ip = '203.0.113.1', uid = null as string | null } = {}) => {
   const res = (await POST({
-    request: { json: async () => body } as any,
+    request: { headers: new Headers(), json: async () => body } as any,
     fetch: vi.fn(),
     getClientAddress: () => ip,
     locals: { uid }

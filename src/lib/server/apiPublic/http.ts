@@ -16,6 +16,7 @@
 
 import crypto from 'node:crypto';
 import { requestId } from '$lib/server/log.js';
+import { pickClientAddress } from '$lib/server/clientAddress';
 import {
   verifyApiKeyDetailed,
   assertScope,
@@ -148,17 +149,16 @@ export function resetRateLimits(): void {
 }
 
 /**
- * The caller's address, as far as we can trust it.
- *
- * The app runs behind nginx (`adapter-node`, no `ADDRESS_HEADER` configured),
- * so `x-forwarded-for`'s first hop is what nginx saw. It is trivially
- * spoofable by anything reaching the app directly — which is exactly why the
- * anonymous limit is a blunt instrument, not a security boundary.
+ * The caller's address: the last hop of `x-forwarded-for`, which nginx itself
+ * appends ($lib/server/clientAddress). The earlier hops are the caller's own
+ * words — reading the first one let anyone pick a fresh bucket per request.
  */
 export function clientIpOf(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return request.headers.get('x-real-ip') || 'local';
+  return (
+    pickClientAddress('', request.headers.get('x-forwarded-for')) ||
+    request.headers.get('x-real-ip') ||
+    'local'
+  );
 }
 
 // ─── authentication ─────────────────────────────────────────────────────────

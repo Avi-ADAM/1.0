@@ -372,6 +372,14 @@
       "draftKept": "La demande que vous avez écrite avant de vous inscrire vous attend ici, enregistrée comme brouillon dans votre compte. Continuez à la modifier et envoyez-la quand elle est prête.",
       "dismiss": "Fermer"
     },
+    "agentWish": {
+      "filledTitle": "Votre demande est déjà écrite",
+      "filledBody": "Votre agent l'a rédigée. Relisez-la et changez ce que vous voulez. Rien n'est envoyé tant que vous n'appuyez pas sur envoyer.",
+      "choiceTitle": "Vous avez déjà commencé une demande ici",
+      "choiceBody": "Votre agent en a rédigé une nouvelle. Avec laquelle continuer ?",
+      "use": "La demande de l'agent",
+      "keep": "Celle que j'ai commencée"
+    },
     "autoSend": {
       "title": "Envoi de votre demande…",
       "sub": "C’est la demande que vous avez écrite avant de vous inscrire. Dans un instant, vous verrez le plan prendre forme autour d’elle."
@@ -430,6 +438,11 @@
   "ext_no_provider": "La recherche web n’est pas disponible pour l’instant",
   "ext_weak_hint": "Il y a aussi des offres de la communauté plus haut",
   "ext_fetched_at": "Collecté le {{date}}",
+  "ext_badge_agent": "Trouvé par votre agent, non vérifié par 1lev1",
+  "ext_disclaimer_agent": "Votre agent les a trouvés sur le web pour les parties que personne dans la communauté ne couvre encore. 1lev1 ne les a pas vérifiés, et l’accord se fait avec le site externe, pas par 1lev1.",
+  "ext_agent_ask": "🤖 Chercher avec mon agent",
+  "ext_agent_prompt": "Trouve des prestataires pour ma demande {{id}} à la conciergerie 1lev1. Lis-la avec getWishDetailsTool, cherche sur le web les parties listées dans openNeeds et montre-moi ce que tu as trouvé. Après mon accord, enregistre les liens avec saveWishWebOffersTool.",
+  "ext_agent_copied": "Copié. Collez-le dans un agent connecté à 1lev1.",
   "ext_stale": "Les résultats web sont périmés — mieux vaut chercher à nouveau",
   "rikma_pic_title": "Image pour la rikma",
   "rikma_pic_hint": "Facultatif. Si vous passez, nous en créerons une à partir du badge de la conciergerie et du nom de ce que vous avez commandé.",

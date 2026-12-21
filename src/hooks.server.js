@@ -4,6 +4,7 @@
 import { env } from '$env/dynamic/private';
 import { getInternalSecret, INTERNAL_HEADER } from '$lib/server/internalSecret.js';
 import { ssrApiBase, rewriteToApiBase } from '$lib/server/ssrApiBase.js';
+import { clientAddressOf } from '$lib/server/clientAddress';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
@@ -100,7 +101,7 @@ function applyCorsHeaders(headers, origin, request) {
 /**
  * Route the server's own `/api/*` calls and prove they are server-originated.
  *
- * Two things happen here, both only for same-origin `/api/*`:
+ * Three things happen here, all only for same-origin `/api/*`:
  *
  * 1. **Re-point at the API instance.** When `SSR_API_BASE` is set (the page
  *    replicas), a load's relative `/api/send` is sent to the API instance
@@ -112,6 +113,9 @@ function applyCorsHeaders(headers, origin, request) {
  * 2. **Stamp the internal secret.** Browser fetches never reach this hook, so
  *    the header cannot be forged by a client. This is what lets /api/send and
  *    /api/action trust a request's `isSer` flag.
+ * 3. **Name the visitor.** The API instance sees this server's address, so the
+ *    visitor's goes along in X-Forwarded-For; without it every page render
+ *    shares one per-address limit there ($lib/server/clientAddress).
  *
  * @type {import('@sveltejs/kit').HandleFetch}
  */
@@ -126,6 +130,8 @@ export async function handleFetch({ event, request, fetch }) {
 				if (cookie) request.headers.set('cookie', cookie);
 			}
 			request.headers.set(INTERNAL_HEADER, getInternalSecret());
+			const visitor = clientAddressOf(event);
+			if (visitor) request.headers.set('x-forwarded-for', visitor);
 		}
 	} catch (e) {
 		log.error('handleFetch: failed to route the internal API call', { err: e });
@@ -318,13 +324,8 @@ export async function handle({ event, resolve }) {
 
 /** @param {import('@sveltejs/kit').RequestEvent} event */
 function clientIp(event) {
-  try {
-    return event.getClientAddress();
-  } catch {
-    // adapter-node throws when the request arrived without the expected
-    // forwarding header; an unknown IP must never cost us the whole log line.
-    return null;
-  }
+  // An unknown address is null in the log line, never an error.
+  return clientAddressOf(event) || null;
 }
 
 /** @type {import('@sveltejs/kit').Handle} */

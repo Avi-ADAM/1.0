@@ -17,6 +17,8 @@
     saveGuestDraft,
     WISH_PREFILL_KEY
   } from '$lib/concierge/wishDraft.js';
+  import { parseWishLink } from '$lib/concierge/wishLink';
+  import { track } from '$lib/analytics/track.js';
   import { CONCIERGE_INTENT } from '$lib/concierge/regIntent.js';
   import { budgetFields, parsePricingTrack, refuseBudget } from '$lib/sheirut/pricingTrack';
   import { pricingTracksEnabled } from '$lib/sheirut/pricingTracksFlag';
@@ -63,8 +65,64 @@
   /** Their pre-registration wish is back in the form. */
   let restoredGuestDraft = $state(false);
 
+  /* ===== A wish the visitor's own agent wrote (wishLink.ts) =====
+     It fills the form and stops there. If something is already written here -
+     a draft, or the wish of an earlier visit - that stays, and she chooses. */
+  let agentWish = $state(/** @type {import('$lib/concierge/wishLink').WishLink | null} */ (null));
+  /** 'filled' - the agent's words are in the form; 'choice' - hers are, the agent's wait. */
+  let agentNote = $state(/** @type {'filled' | 'choice' | null} */ (null));
+  /** Which door the wish came through - kept with it, so we can count them. */
+  let via = $state(/** @type {'agent' | 'mcp' | null} */ (null));
+  /** Opening a link is not yet writing: Lev's (paid) reading waits for a first touch. */
+  let awaitingTouch = $state(false);
+
+  function useAgentWish() {
+    if (!agentWish) return;
+    // A saved draft stays as it is in the account; this is a new wish.
+    if (draftId) {
+      draftId = null;
+      draftSavedAt = null;
+      lastAutosaved = '';
+      const url = new URL(window.location.href);
+      url.searchParams.delete('draft');
+      replaceState(url, {});
+    }
+    title = agentWish.title;
+    body = textToHtml(agentWish.text);
+    startDate = '';
+    finnishDate = '';
+    budgetAmount = null;
+    pricingTrack = null;
+    joinKind = 'solo';
+    location = {
+      location_mode: 'unspecified',
+      isOnline: false,
+      lat: null,
+      lng: null,
+      radius: 15,
+      location_hint: ''
+    };
+    // What Lev found belongs to the wish that was here before.
+    extractedMissions = [];
+    extractedResources = [];
+    extractedSkills = [];
+    extractedCategories = [];
+    matchedPeople = [];
+    matchedMissions = [];
+    matchedResources = [];
+    matchedEnrichment = null;
+    via = agentWish.via;
+    agentNote = 'filled';
+  }
+
   onMount(() => {
     welcome = !anon && !!data.welcome;
+    agentWish = parseWishLink(window.location);
+    if (agentWish) {
+      track('wish_link_open', { via: agentWish.via });
+      // Out of the address bar, so it is not in a shared or bookmarked link.
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
     if (!anon) {
       if (data.draft) applyServerDraft(data.draft);
       else resumeGuestDraft();
@@ -78,6 +136,15 @@
         restoreDraftFields(d);
         restoredGuestDraft = true;
       }
+    }
+    if (agentWish) {
+      if (data.draft || restoredGuestDraft || (!anon && readGuestDraft())) {
+        agentNote = 'choice';
+      } else {
+        useAgentWish();
+        awaitingTouch = true;
+      }
+      return;
     }
     // `?seed=gift` — an idea picked on /made-for-you. Never over a draft.
     const seedKey = new URLSearchParams(window.location.search).get('seed');
@@ -117,6 +184,7 @@
     if (d.extractedResources.length) extractedResources = d.extractedResources;
     const meta = d.aiMeta ?? {};
     if (meta.invitePartners) invitePartners = meta.invitePartners;
+    if (meta.via === 'agent' || meta.via === 'mcp') via = meta.via;
     if (Array.isArray(meta.skills)) {
       extractedSkills = meta.skills.map((name) => ({ name }));
     }
@@ -172,6 +240,7 @@
       if (typeof d.maxJoiners === 'number') maxJoiners = d.maxJoiners;
       if (d.joinDeadline) joinDeadline = d.joinDeadline;
       if (d.location) location = d.location;
+      if (d.via === 'agent' || d.via === 'mcp') via = d.via;
       // What Lev had found, so a send right after registration carries the
       // same breakdown and matches the guest saw. Extraction also re-runs by
       // itself once `body` is set (debounced $effect).
@@ -262,6 +331,7 @@
       matchedEnrichment = null;
       return;
     }
+    if (awaitingTouch) return;
     // Read the place here so a changed location re-grounds the suggestions:
     // providers that cannot reach her drop out, the rest come nearest first.
     const place = {
@@ -1032,6 +1102,7 @@
       maxJoiners,
       joinDeadline,
       location,
+      via,
       extractedMissions,
       extractedResources,
       extractedSkills,
@@ -1083,6 +1154,7 @@
     }));
     const aiMeta = {
       ...(invitePartners !== 'lev' ? { invitePartners } : {}),
+      ...(via ? { via } : {}),
       skills: extractedSkills.map((s) => s.name),
       categories: extractedCategories,
       suggestedPeople: matchedPeople.map((p) => p.id),
@@ -1269,6 +1341,7 @@
         ratsonId = created.ratsonId;
         if (!ratsonId) throw new Error('Failed to create wish');
       }
+      if (via) track('wish_link_sent', { via });
       clearGuestDraft();
 
       // Give matching a few seconds so the review page opens with the products
@@ -1453,7 +1526,13 @@
   }
 </script>
 
-<svelte:window onkeydown={handleWindowKeydown} />
+<svelte:window
+  onkeydown={(e) => {
+    awaitingTouch = false;
+    handleWindowKeydown(e);
+  }}
+  onpointerdown={() => (awaitingTouch = false)}
+/>
 
 {#if autoSending}
   <!-- The wish they pressed "send" on before registering, going out now. -->
@@ -1593,6 +1672,31 @@
             class="welcome-close"
             aria-label={$t('concierge.new.welcome.dismiss')}
             onclick={() => (welcome = false)}>×</button
+          >
+        </div>
+      {/if}
+
+      {#if agentNote}
+        <div class="welcome-note anim" role="status" data-testid="agent-note">
+          <span class="welcome-icon"><EntityIcon kind="concierge" size={18} /></span>
+          <div>
+            <div class="welcome-title">{$t(`concierge.new.agentWish.${agentNote}Title`)}</div>
+            <div class="welcome-sub">{$t(`concierge.new.agentWish.${agentNote}Body`)}</div>
+            {#if agentNote === 'choice'}
+              <div class="agent-choice">
+                <button class="btn-ghost btn-xs" disabled={draftSaving} onclick={useAgentWish}
+                  >{$t('concierge.new.agentWish.use')}</button
+                >
+                <button class="btn-ghost btn-xs" onclick={() => (agentNote = null)}
+                  >{$t('concierge.new.agentWish.keep')}</button
+                >
+              </div>
+            {/if}
+          </div>
+          <button
+            class="welcome-close"
+            aria-label={$t('concierge.new.welcome.dismiss')}
+            onclick={() => (agentNote = null)}>×</button
           >
         </div>
       {/if}
@@ -4275,6 +4379,12 @@
     font-size: 13px;
     line-height: 1.5;
     color: var(--cg-ink2b);
+  }
+  .agent-choice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
   }
   .welcome-close {
     margin-inline-start: auto;

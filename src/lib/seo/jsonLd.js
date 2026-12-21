@@ -29,6 +29,8 @@
 export function jsonLdBody(data) {
   return JSON.stringify(data)
     .replace(/<\/(script)/gi, '<\\/$1')
+    // `<!--<script` in a member's text would swallow the real closing tag.
+    .replace(/<(?=!--|script)/gi, '\\u003c')
     .replace(/\u2028/g, '\\u2028')
     .replace(/\u2029/g, '\\u2029');
 }
@@ -81,5 +83,33 @@ export function breadcrumbs(trail) {
       name: step.name,
       item: step.url
     }))
+  };
+}
+
+/**
+ * One public product or service, as an agent or a search engine reads it.
+ *
+ * Only what the page itself shows: a price appears when it is a real, fixed
+ * one, and never for something priced by quote. No rating, no stock claim.
+ *
+ * @param {{
+ *   name: string, url: string, description?: string | null, image?: string | null,
+ *   price?: number | null, currency?: string | null, seller?: string | null
+ * }} p
+ * @returns {object}
+ */
+export function productLd(p) {
+  const seller = p.seller ? { seller: { '@type': 'Organization', name: p.seller } } : {};
+  const price = Number(p.price);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    url: p.url,
+    ...(p.description ? { description: p.description } : {}),
+    ...(p.image ? { image: p.image } : {}),
+    ...(price > 0 && p.currency
+      ? { offers: { '@type': 'Offer', url: p.url, price, priceCurrency: p.currency, ...seller } }
+      : {})
   };
 }

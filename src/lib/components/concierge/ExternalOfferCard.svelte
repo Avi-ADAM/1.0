@@ -15,7 +15,7 @@
    * @type {{
    *   offer: {
    *     id: string; title: string; snippet: string | null; url: string; domain: string;
-   *     price: number | null; currency: string | null; locationLabel: string | null; fetchedAt: string;
+   *     price: number | null; currency: string | null; locationLabel: string | null; fetchedAt: string; provider?: string;
    *   };
    *   canAct?: boolean;
    *   noteSaved?: boolean;
@@ -51,7 +51,7 @@
     </div>
     {#if offer.snippet}<div class="xo-snippet">{offer.snippet}</div>{/if}
     <div class="xo-badges">
-      <span class="xo-badge">{$t('concierge.ext_badge')}</span>
+      <span class="xo-badge">{$t(offer.provider === 'agent' ? 'concierge.ext_badge_agent' : 'concierge.ext_badge')}</span>
       {#if collected}<span class="xo-when">{$t('concierge.ext_fetched_at', { date: collected })}</span>{/if}
     </div>
     <div class="xo-actions">

@@ -19,6 +19,7 @@ import { strapiClient } from '$lib/server/actions/index.js';
 import { createExhibitDraft } from '$lib/server/exhibit/draft';
 import { EXHIBIT_COOKIE, isExhibitPass } from '$lib/server/exhibit/pass';
 import { RateLimiter, callerKey } from '$lib/server/translation/rateLimit';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
@@ -44,7 +45,7 @@ export const POST: RequestHandler = async ({ request, cookies, fetch, getClientA
 
   const play = body.mode === 'play';
   if (play) {
-    const who = callerKey(undefined, getClientAddress());
+    const who = callerKey(undefined, clientAddressOf({ request, getClientAddress }));
     const hour = perAddress.take(`h:${who}`, PLAY_PER_HOUR, HOUR);
     const day = hour.ok ? perAddress.take(`d:${who}`, PLAY_PER_DAY, DAY) : hour;
     if (!day.ok) return refuse('rate-limited', 429);

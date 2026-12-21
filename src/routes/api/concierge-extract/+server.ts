@@ -32,10 +32,14 @@ import {
 } from '$lib/server/ai/extractWish';
 import { enrichWish, EMPTY_ENRICHMENT, type WishEnrichment } from '$lib/server/ai/enrichWish';
 import type { WishPlace } from '$lib/server/concierge/localMatch';
+import { takeExtract } from '$lib/server/assistant/publicQuota';
+import { clientAddressOf } from '$lib/server/clientAddress';
 import { geocodePlace, type GeoPoint } from '$lib/server/geo/geocode';
 
 /** Below this length, grounding the wish in the DB is noise — skip enrichment. */
 const ENRICH_MIN_TEXT = 40;
+/** The model reads this much and no more: the endpoint is public and each run is paid for. */
+const MAX_TEXT = 8000;
 const LANGS = new Set<string>(CODES);
 
 function hasPoint(p: WishPlace | null): boolean {
@@ -71,9 +75,10 @@ function buildResponse(
   };
 }
 
-export const POST: RequestHandler = async ({ request, fetch }) => {
+export const POST: RequestHandler = async (event) => {
+  const { request, fetch, locals } = event;
   const body = await request.json().catch(() => ({}));
-  const text: string = body?.text ?? '';
+  const text: string = typeof body?.text === 'string' ? body.text.slice(0, MAX_TEXT) : '';
   const wantEnrich: boolean = body?.enrich !== false;
   const lang: string = LANGS.has(body?.lang) ? body.lang : 'he';
   const rawPlace = body?.place;
@@ -91,6 +96,17 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 
   if (!text || text.trim().length < 20) {
     return json(buildResponse(EMPTY_EXTRACTION, EMPTY_ENRICHMENT));
+  }
+
+  // Guests write here too, so the run is rationed. The composer reads any
+  // non-200 as "no breakdown this time" and keeps working.
+  const uid = (locals as { uid?: string | number }).uid;
+  const quota = takeExtract(uid ? String(uid) : undefined, clientAddressOf(event));
+  if (!quota.ok) {
+    return json(
+      { reason: 'rate-limited' },
+      { status: 429, headers: { 'Retry-After': String(quota.retryAfterSeconds) } }
+    );
   }
 
   // ── 1. Extract ────────────────────────────────────────────────────────────

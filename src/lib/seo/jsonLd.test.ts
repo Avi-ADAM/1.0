@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { jsonLdBody, faqPage, breadcrumbs } from './jsonLd.js';
+import { jsonLdBody, faqPage, breadcrumbs, productLd } from './jsonLd.js';
 
 describe('jsonLdBody', () => {
   it('neutralises a closing script tag inside a string value', () => {
@@ -71,4 +71,27 @@ describe('breadcrumbs', () => {
       item: 'https://1lev1.com/partnership'
     });
   });
+});
+
+describe('productLd', () => {
+  const base = { name: 'Album', url: 'https://www.1lev1.com/gift/7' };
+
+  it('states a real price with its currency and seller', () => {
+    expect(productLd({ ...base, price: 1200, currency: 'ILS', seller: 'Studio' })).toMatchObject({
+      '@type': 'Product',
+      offers: { price: 1200, priceCurrency: 'ILS', seller: { name: 'Studio' } }
+    });
+  });
+
+  it('makes no offer without a price', () => {
+    for (const price of [0, null, undefined]) {
+      expect(productLd({ ...base, price, currency: 'ILS' })).not.toHaveProperty('offers');
+    }
+  });
+});
+
+it('keeps an opened comment in a text from swallowing the closing tag', () => {
+  const body = jsonLdBody({ d: '<!--<script' });
+  expect(body).not.toMatch(/<!--|<script/);
+  expect(JSON.parse(body)).toEqual({ d: '<!--<script' });
 });

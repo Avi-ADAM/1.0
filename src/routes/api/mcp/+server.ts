@@ -39,6 +39,8 @@ import { integrationAllows, personalAllows, type McpKeyAccess } from '$lib/serve
 import { fetchUserLang, resolveMcpLang } from '$lib/server/mcp/lang';
 import { mcpAppResources, mcpUiMeta } from '$lib/server/mcp/apps';
 import { rikmaPrompts, rikmaResourceHandlers, worldAvailable } from '$lib/server/mcp/rikmaWorldServer';
+import { clientAddressOf } from '$lib/server/clientAddress';
+import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from '$lib/server/mcp/discoveryFiles';
 import { routeLegacyEnvelope } from '$lib/server/mcp/legacyEnvelope';
 
 // --- Public Tools for Unauthenticated Users ---
@@ -385,8 +387,8 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     try {
         mcpServer = new MCPServer({
             id: '1lev1-mcp-server',
-            name: '1lev1 Platform MCP',
-            version: '1.0.0',
+            name: MCP_SERVER_NAME,
+            version: MCP_SERVER_VERSION,
             description: user
                 ? '1lev1 Platform APIs with direct AI Agents and Context access over standard MCP'
                 : isRejected(verdict)
@@ -496,22 +498,13 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
 }
 
 // We expose both GET mapping and POST mapping requests directly connecting to the new MCP Server
-export const GET: RequestHandler = async ({ request, url, fetch, getClientAddress }) => {
-    return handleMcpRequest(request, url, fetch, safeAddress(getClientAddress));
+export const GET: RequestHandler = async (event) => {
+    return handleMcpRequest(event.request, event.url, event.fetch, clientAddressOf(event));
 };
 
-export const POST: RequestHandler = async ({ request, url, fetch, getClientAddress }) => {
-    return handleMcpRequest(request, url, fetch, safeAddress(getClientAddress));
+export const POST: RequestHandler = async (event) => {
+    return handleMcpRequest(event.request, event.url, event.fetch, clientAddressOf(event));
 };
-
-/** getClientAddress throws where the adapter cannot tell; the limiter then buckets by 'unknown'. */
-function safeAddress(get: () => string): string {
-    try {
-        return get();
-    } catch {
-        return '';
-    }
-}
 
 export const OPTIONS: RequestHandler = async () => {
     return new Response(null, {

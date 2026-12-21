@@ -2,7 +2,9 @@
   import Money from '$lib/components/money/Money.svelte';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
+  import { jsonLdBody, productLd } from '$lib/seo/jsonLd.js';
   import { nameOf } from '$lib/translation/memberName';
+  import { get } from 'svelte/store';
   import { isRtl, locale, t } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { Head } from 'svead';
@@ -186,6 +188,21 @@
     'https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png';
   let description = data.alld?.desc || $t('pages.gift.gift');
   let url = page.url.toString();
+  /* The same facts the page shows, for an agent looking for a supplier
+     (PLAN_CONCIERGE_AGENT_DISCOVERY A3). Not for what is hidden or archived. */
+  const seller = data.alld?.projectcreates?.data?.[0];
+  const ld =
+    data.alld?.name && !data.archived && !data.hiddenFromDiscovery
+      ? productLd({
+          name: data.alld.name,
+          url: `https://www.1lev1.com/gift/${data.mId}`,
+          description: String(data.alld.desc ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500),
+          image: data.alld.pic?.data?.attributes?.url,
+          price: byQuote ? null : (data.promo?.price ?? data.alld.price),
+          currency: seller ? rikmaCurrency(seller) : data.personalSeller?.currency,
+          seller: data.personalSeller ? get(nameOf)(data.personalSeller) : seller?.attributes?.projectName
+        })
+      : null;
 
   // Effects
   $effect(() => {
@@ -223,6 +240,7 @@
 <!-- Hidden from the directory: open by link, not indexed (PLAN_RIKMA_VISIBILITY S2). -->
 <svelte:head>
   {#if data.hiddenFromDiscovery}<meta name="robots" content="noindex, follow" />{/if}
+  {#if ld}{@html `<script type="application/ld+json">${jsonLdBody(ld)}<\/script>`}{/if}
 </svelte:head>
 
 {#if data.alld}

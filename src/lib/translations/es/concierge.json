@@ -373,6 +373,14 @@
       "draftKept": "El pedido que escribiste antes de registrarte te espera aquí, guardado como borrador en tu cuenta. Puedes seguir editándolo y enviarlo.",
       "dismiss": "Cerrar"
     },
+    "agentWish": {
+      "filledTitle": "Tu pedido ya está escrito",
+      "filledBody": "Lo redactó tu agente. Léelo y cambia lo que quieras. No se envía nada hasta que pulses enviar.",
+      "choiceTitle": "Aquí ya hay un pedido que empezaste",
+      "choiceBody": "Tu agente redactó uno nuevo. ¿Con cuál quieres seguir?",
+      "use": "El pedido del agente",
+      "keep": "El que empecé"
+    },
     "autoSend": {
       "title": "Enviando tu pedido…",
       "sub": "Es el pedido que escribiste antes de registrarte. En un momento verás el plan que se arma a su alrededor."
@@ -431,6 +439,11 @@
   "ext_no_provider": "La búsqueda web no está disponible ahora",
   "ext_weak_hint": "También hay ofertas de la comunidad más arriba",
   "ext_fetched_at": "Recopilado el {{date}}",
+  "ext_badge_agent": "Encontrado por tu agente, no revisado por 1lev1",
+  "ext_disclaimer_agent": "Tu agente los encontró en la web para las partes que nadie de la comunidad cubre todavía. 1lev1 no los ha revisado, y el trato se cierra con el sitio externo, no a través de 1lev1.",
+  "ext_agent_ask": "🤖 Buscar con mi agente",
+  "ext_agent_prompt": "Busca proveedores para mi pedido {{id}} en el concierge de 1lev1. Léelo con getWishDetailsTool, busca en la web las partes de openNeeds y muéstrame lo que encuentres. Cuando lo apruebe, guarda los enlaces con saveWishWebOffersTool.",
+  "ext_agent_copied": "Copiado. Pégalo en un agente conectado a 1lev1.",
   "ext_stale": "Los resultados de la web están desactualizados — conviene buscar de nuevo",
   "rikma_pic_title": "Imagen de la rikma",
   "rikma_pic_hint": "Opcional. Si no eliges ninguna, haremos una con el emblema del concierge y el nombre de lo que pediste.",

@@ -41,6 +41,7 @@ import { createDemoMeeting } from '$lib/server/demo/demoMeeting.js';
 import { recordDemoLead } from '$lib/server/demo/demoLead.js';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 const TRACKS = ['idea', 'partnership', 'provider', 'curious'] as const;
 const TIME_MODES = ['scheduled', 'flexible', 'callback', 'recorded'] as const;
@@ -154,13 +155,7 @@ async function notifyOwner(
 }
 
 export const POST: RequestHandler = async ({ request, fetch, getClientAddress }) => {
-  let ip = 'unknown';
-  try {
-    ip = getClientAddress();
-  } catch {
-    // Behind some adapters there is no client address to read; a shared bucket
-    // is still better than none.
-  }
+  const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
   if (!checkRateLimit(ip)) {
     return json({ success: false, error: 'too many requests' }, { status: 429 });
   }

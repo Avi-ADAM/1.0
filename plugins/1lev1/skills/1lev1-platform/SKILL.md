@@ -208,7 +208,8 @@ the rikma cannot see your chat.
 1. `searchCatalogTool` first - someone may already offer it.
 2. Then the concierge: `listMyWishesTool` / `getWishDetailsTool` for what the
    user asked for, `listMyWishOffersTool` for what others asked of them.
-3. A new wish is opened by the person at `/concierge/new`; accepting a proposal
+3. For a new request, `prepareWishTool` returns a link with it already written
+   in their words; they review it and send it themselves. Accepting a proposal
    is always their own click.
 
 ### Turning a repo or a business plan into a rikma

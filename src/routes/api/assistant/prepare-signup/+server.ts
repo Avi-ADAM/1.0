@@ -12,11 +12,12 @@ import { strapiClient } from '$lib/server/actions/index.js';
 import { prepareSignup } from '$lib/server/assistant/prepareSignup.js';
 import { takePrepare } from '$lib/server/assistant/publicQuota.js';
 import { env } from '$env/dynamic/private';
+import { clientAddressOf } from '$lib/server/clientAddress';
 
 export const POST: RequestHandler = async ({ request, fetch, getClientAddress }) => {
   if (env.ASSISTANT_MCP_ENABLED === 'false') return json({ ok: false, reason: 'disabled' }, { status: 404 });
 
-  const quota = takePrepare(getClientAddress());
+  const quota = takePrepare(clientAddressOf({ request, getClientAddress }));
   if (!quota.ok) {
     return json({ ok: false, reason: 'rate-limited' }, { status: 429, headers: { 'Retry-After': String(quota.retryAfterSeconds ?? 60) } });
   }

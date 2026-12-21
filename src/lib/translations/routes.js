@@ -71,6 +71,9 @@ export const ROUTED = {
     // track it opens: the agreement's "one step only" ribbon and the signup
     // and check-email screens' three-step wording (see regIntent.js).
     madeForYou: at('/made-for-you', '/hascama', '/signup'),
+    // The two pages about people's own AI agents (PLAN_CONCIERGE_AGENT_DISCOVERY A8).
+    // /made-for-you and /mcp link to them in their own words.
+    agentPages: at('/ask-your-agent', '/get-found-by-ai', '/made-for-you', '/mcp'),
     // The seller's screens (PLAN_SHOP_CUSTOMER_EXPERIENCE §7.3, UX_COPY_SHOP_SALES):
     // the sales page's orders banner and everything under sales/manage.
     shop: at(/\/moach\/[^/]+\/sales/),
