@@ -20,6 +20,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { ActionError } from '../errors.js';
 import { voteIntent, type NotificationIntent } from '../../notifications/intent.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { signObjectChange } from '$lib/server/archive/vote.js';
@@ -385,8 +386,22 @@ async function handlePromoVote(params: Record<string, any>, context: any, notifi
   };
 }
 
+/** Kinds with signers or rounds of their own: each has its branch at the top of the handler. */
+const OWN_BRANCH_KINDS = new Set([
+  'saleClaim',
+  'archiveObject',
+  'editObject',
+  'stipendProgram',
+  'stipendPledge',
+  'rikmaStake',
+  'promotion',
+  'promoPolicy',
+]);
+
 const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
-  const { decisionId, projectId, kind, newpicid, timegramaId } = params;
+  const { decisionId, projectId, newpicid, timegramaId } = params;
+  // Until the decision is read: which branch to take. From there on, the stored kind.
+  let kind = params.kind;
   const { userId } = context;
   const now = new Date();
 
@@ -438,6 +453,18 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
     throw new Error('Decision is already archived - voting is closed');
   }
 
+  // Both come from the client, and the members counted below are `projectId`'s:
+  // a decision of another rikma must not be closed by this one's quorum, and a
+  // wrong kind must not close it without applying what was approved.
+  const homes: string[] = (decisionData.attributes.projects?.data ?? []).map((p: any) => String(p.id));
+  if (homes.length && !homes.includes(String(projectId))) {
+    throw new ActionError('NOT_FOUND', 'This decision belongs to another rikma');
+  }
+  kind = decisionData.attributes.kind ?? kind;
+  if (OWN_BRANCH_KINDS.has(kind)) {
+    throw new ActionError('VALIDATION_FAILED', `A ${kind} decision is signed as what it is`);
+  }
+
   // 2. Fetch project members for consensus check
   const projectRes = await strapi.execute(
     '3projectJSONQue',
@@ -454,7 +481,7 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
     members.map((m: any) => String(m.id)),
     // The stored kind, never the client's: `kind: 'pic'` on a restime decision
     // must not drop the partner members from its count.
-    decisionData.attributes.kind ?? kind,
+    kind,
   );
   const totalMembers = memberIds.length;
   // The auth rule admits a partner member for any kind; an internal one is not theirs.
