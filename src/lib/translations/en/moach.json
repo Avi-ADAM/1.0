@@ -912,7 +912,11 @@
       "on": "Bring back the tool “{{name}}”",
       "off": "Put away the tool “{{name}}”",
       "add": "A tool of our own: “{{name}}”",
-      "none": "Keep the tools as they are today"
+      "none": "Keep the tools as they are today",
+      "install": "Add “{{name}}” from the catalog",
+      "list": "List “{{name}}” in the plugin catalog",
+      "suspend": "Suspend the plugin “{{name}}” in every rikma",
+      "restore": "Restore the plugin “{{name}}” to the catalog"
     },
     "off": {
       "explain": "The rikma put this tool away. Nothing was deleted, and whatever was already running in it goes on.",
@@ -943,6 +947,51 @@
       "newTab": "Open in a new tab",
       "blank": "Is the page blank? Some sites don’t allow being shown inside another site. You can open it in a new tab.",
       "missing": "The rikma has no such tool."
+    },
+    "catalog": {
+      "title": "Plugin catalog",
+      "register": "Built a plugin? Register it",
+      "explain": "Plugins that rikma 1 approved for every rikma. Add one with a click; adding goes to the rikma like any change to its tools.",
+      "suspended": "Suspended in the catalog",
+      "undo": "Undo",
+      "add": "Add",
+      "about": "About it",
+      "empty": "No plugins in the catalog yet.",
+      "safety": "A catalog plugin opens in the same closed frame as a tool of your own. It gets only a pass that names the rikma and the member, and keeps its data inside the rikma.",
+      "manage": "Managing the catalog",
+      "manageExplain": "This rikma decides what the catalog lists. Suspending a plugin turns it off in every rikma that added it, until it is restored.",
+      "listed": "Listed",
+      "suspend": "Suspend",
+      "restore": "Restore"
     }
+  },
+  "catalogPage": {
+    "title": "1lev1 plugin catalog",
+    "intro": "Register a plugin here, a page on your own site that opens inside a rikma, so any rikma can add it from its tools. A plugin joins the catalog once rikma 1 agrees.",
+    "unavailable": "The plugin catalog is not available on this server yet.",
+    "listed": "In the catalog now",
+    "howToAdd": "To add a plugin to a rikma: in “The rikma’s tools”, under “Plugin catalog”.",
+    "mine": "Plugins you registered",
+    "state": {
+      "pending": "Waiting for rikma 1",
+      "active": "Listed",
+      "suspended": "Suspended"
+    },
+    "registerTitle": "Register a plugin",
+    "registerExplain": "Paste the plugin’s address once. Registering opens a proposal in rikma 1; without an answer it is approved when the rikma’s response time ends.",
+    "slug": "Short name",
+    "slugHint": "Lowercase letters, digits and -, 3 to 30 characters. It stays the same.",
+    "icon": "Icon picture address (optional)",
+    "source": "A page about the plugin or its code (optional)",
+    "review": "Rikma 1 can suspend a plugin that harms rikmas, which turns it off in all of them.",
+    "send": "Send to rikma 1",
+    "badSlug": "The short name needs 3 to 30 lowercase letters, digits or -.",
+    "badPage": "A name and a full https address outside 1lev1 are needed.",
+    "taken": "This short name already belongs to another plugin.",
+    "tooMany": "You already have 3 plugins waiting for rikma 1. You can register more once it answers.",
+    "onTable": "Rikma 1 already has an open proposal about this plugin.",
+    "sent": "The plugin was sent to rikma 1 for approval",
+    "listedNow": "The plugin is in the catalog",
+    "unchanged": "The plugin is already listed exactly like this"
   }
 }

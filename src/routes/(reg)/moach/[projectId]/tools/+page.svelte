@@ -12,7 +12,7 @@
   import { BUILTIN_PLUGINS, CORE_TOOLS } from '$lib/plugins/builtin';
   import { customPageUrl, MAX_CUSTOM_TOOLS, newCustomKey, normalizeCustom } from '$lib/plugins/custom';
   import { describeChange, effectiveChanges, isPluginOn, tooManyCustom } from '$lib/plugins/toolset';
-  import { PLUGIN_DOORS, type CustomPlugin, type PluginChange } from '$lib/plugins/types';
+  import { PLUGIN_DOORS, type CatalogPlugin, type CustomPlugin, type PluginChange } from '$lib/plugins/types';
 
   let { data } = $props();
 
@@ -32,7 +32,7 @@
   const wanted = (key: string) => (staged[key] ? staged[key].op !== 'off' : isPluginOn(set, key));
 
   let own = $derived([
-    ...set.custom.map((c) => {
+    ...set.custom.filter((c) => c.from !== 'catalog').map((c) => {
       const step = staged[c.key];
       return step?.op === 'add' ? { ...step.manifest, on: c.on } : c;
     }),
@@ -44,6 +44,22 @@
     // A switch that goes back to what the rikma has is no step at all.
     if (next[key]) delete next[key];
     else next[key] = { op: isPluginOn(set, key) ? 'off' : 'on', key };
+    staged = next;
+  }
+
+  // ── the shared catalog ──
+  /** What the rikma added from the catalog, by key. */
+  let added = $derived(new Map(set.custom.filter((c) => c.from === 'catalog').map((c) => [c.key, c])));
+  /** Listed plugins, and the suspended ones this rikma had added (so it sees why they are off). */
+  let shelf = $derived((set.catalog ?? []).filter((c) => c.state === 'active' || added.has(c.key)));
+  const host = (url: string) => new URL(url).hostname;
+
+  /** The catalog rikma's own steps: suspend or restore a listed plugin. */
+  function stageCatalog(entry: CatalogPlugin) {
+    const op = entry.state === 'active' ? 'suspend' : 'restore';
+    const next = { ...staged };
+    if (next[entry.key]?.op === op) delete next[entry.key];
+    else next[entry.key] = { op, key: entry.key };
     staged = next;
   }
 
@@ -156,6 +172,84 @@
             </p>
             <a class="link self-start" href={voteHref(data.projectId, 'decision', p.id)}>{$t('moach.tools.toProposal')}</a>
           </article>
+        {/each}
+      </section>
+    {/if}
+
+    <section class="block">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3>{$t('moach.tools.catalog.title')}</h3>
+        <a class="link" href="/plugins">{$t('moach.tools.catalog.register')}</a>
+      </div>
+      <p class="muted">{$t('moach.tools.catalog.explain')}</p>
+      {#each shelf as entry (entry.key)}
+        {@const mine = added.get(entry.key)}
+        {@const table = onTable.get(entry.key)}
+        <div class="card row">
+          {#if entry.icon}<img class="icon" src={entry.icon} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />{/if}
+          <div class="min-w-0 flex-1">
+            <p class="font-bold" dir="auto">{entry.name}</p>
+            {#if entry.description}<p class="muted" dir="auto">{entry.description}</p>{/if}
+          </div>
+          {#if mine?.suspended || entry.state !== 'active'}
+            <span class="muted">{$t('moach.tools.catalog.suspended')}</span>
+          {:else if table}
+            <a class="link" href={voteHref(data.projectId, 'decision', table)}>{$t('moach.tools.onTable')}</a>
+          {:else if mine}
+            <button
+              type="button"
+              role="switch"
+              class="switch"
+              aria-checked={wanted(entry.key)}
+              aria-label={entry.name}
+              disabled={!data.available || sending}
+              onclick={() => toggle(entry.key)}><span></span></button
+            >
+          {:else if staged[entry.key]?.op === 'on'}
+            <button type="button" class="pill" disabled={sending} onclick={() => toggle(entry.key)}>{$t('moach.tools.catalog.undo')}</button>
+          {:else}
+            <button type="button" class="pill gold" disabled={!data.available || sending} onclick={() => toggle(entry.key)}>
+              + {$t('moach.tools.catalog.add')}
+            </button>
+          {/if}
+          <div class="flex w-full flex-wrap items-center gap-3">
+            <bdi class="muted" dir="ltr">{host(entry.page)}</bdi>
+            {#if mine?.on}<a class="link" href="/moach/{data.projectId}/x/{entry.key}">{$t('moach.tools.own.open')}</a>{/if}
+            {#if entry.source}<a class="link" href={entry.source} target="_blank" rel="noopener noreferrer">{$t('moach.tools.catalog.about')}</a>{/if}
+          </div>
+        </div>
+      {:else}
+        <p class="muted">{$t('moach.tools.catalog.empty')}</p>
+      {/each}
+      <p class="muted">{$t('moach.tools.catalog.safety')}</p>
+    </section>
+
+    {#if data.catalogRikma && (set.catalog ?? []).length}
+      <section class="block">
+        <h3>{$t('moach.tools.catalog.manage')}</h3>
+        <p class="muted">{$t('moach.tools.catalog.manageExplain')}</p>
+        {#each set.catalog as entry (entry.key)}
+          {@const table = onTable.get(entry.key)}
+          <div class="card row">
+            <div class="min-w-0 flex-1">
+              <p class="font-bold" dir="auto">{entry.name}</p>
+              <p class="muted">
+                <bdi dir="ltr">{host(entry.page)}</bdi> ·
+                {entry.state === 'active' ? $t('moach.tools.catalog.listed') : $t('moach.tools.catalog.suspended')}
+              </p>
+            </div>
+            {#if table}
+              <a class="link" href={voteHref(data.projectId, 'decision', table)}>{$t('moach.tools.onTable')}</a>
+            {:else}
+              <button type="button" class="pill" disabled={!data.available || sending} onclick={() => stageCatalog(entry)}>
+                {#if staged[entry.key]?.op === 'suspend' || staged[entry.key]?.op === 'restore'}
+                  {$t('moach.tools.catalog.undo')}
+                {:else}
+                  {entry.state === 'active' ? $t('moach.tools.catalog.suspend') : $t('moach.tools.catalog.restore')}
+                {/if}
+              </button>
+            {/if}
+          </div>
         {/each}
       </section>
     {/if}
@@ -290,6 +384,14 @@
     flex-flow: row wrap;
     align-items: center;
     gap: 0.5rem 0.75rem;
+  }
+  .icon {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    object-fit: cover;
+    background: var(--surface);
   }
   label {
     display: flex;

@@ -32,9 +32,9 @@ beforeEach(() => {
 describe('readToolset', () => {
   it('keeps every tool on when the backend refuses', async () => {
     const refused = runner({ pluginInstallsOfProject: () => ({ data: null, errors: [{ message: 'Cannot query field' }] }) });
-    expect(await readToolset(refused, '1')).toEqual({ off: [], custom: [] });
+    expect(await readToolset(refused, '1')).toEqual({ off: [], custom: [], catalog: [] });
     const down = runner({ pluginInstallsOfProject: () => Promise.reject(new Error('down')) });
-    expect(await readToolset(down, '2')).toEqual({ off: [], custom: [] });
+    expect(await readToolset(down, '2')).toEqual({ off: [], custom: [], catalog: [] });
   });
 
   it('remembers, re-reads when asked fresh, and forgets after a change', async () => {

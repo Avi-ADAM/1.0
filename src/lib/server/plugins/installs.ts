@@ -6,9 +6,11 @@
  * rikma as it always was. Changing is strict, and has one path: `applyChanges`,
  * called by the last signature, by silence and by a rikma of one alike.
  */
-import { resolveToolset, effectiveChanges, normalizeChanges, tooManyCustom } from '$lib/plugins/toolset';
+import { resolveToolset, effectiveChanges, normalizeChanges, tooManyCustom, touchesCatalog } from '$lib/plugins/toolset';
 import { normalizeCustom } from '$lib/plugins/custom';
-import { EMPTY_TOOLSET, type PluginChange, type PluginInstall, type Toolset } from '$lib/plugins/types';
+import { CATALOG_KEY } from '$lib/plugins/catalog';
+import { EMPTY_TOOLSET, isCatalogOp, type PluginChange, type PluginInstall, type Toolset } from '$lib/plugins/types';
+import { applyCatalogChanges, isCatalogRikma, readCatalog, readCatalogRows } from './catalog';
 
 /** Runs a qid as the service account. */
 export type Run = (qid: string, vars: Record<string, unknown>) => Promise<any>;
@@ -57,7 +59,8 @@ export async function readToolset(run: Run, projectId: string, opts: { fresh?: b
   const hit = cache.get(key);
   if (!opts.fresh && hit && hit.until > Date.now()) return hit.set;
   try {
-    return remember(key, resolveToolset(await readInstalls(run, key)), TTL_MS);
+    const [installs, catalog] = await Promise.all([readInstalls(run, key), readCatalog(run)]);
+    return remember(key, resolveToolset(installs, catalog ?? []), TTL_MS);
   } catch (e) {
     console.warn('[plugins] toolset unreadable — everything stays on:', { projectId: key, error: (e as Error)?.message });
     return remember(key, EMPTY_TOOLSET, FAILED_TTL_MS);
@@ -77,13 +80,27 @@ export async function applyChanges(
 ): Promise<PluginChange[]> {
   const changes = normalizeChanges(raw);
   if (!changes) throw new Error(`rikma ${projectId}: not a valid plugin change`);
+  if (touchesCatalog(changes) && !isCatalogRikma(projectId)) {
+    throw new Error(`rikma ${projectId}: only the catalog rikma changes the catalog`);
+  }
   const installs = await readInstalls(run, projectId);
-  const set = resolveToolset(installs);
+  // The catalog is read (strictly) only when a step is about it: whether a
+  // plugin may be added, or what the catalog rikma changes.
+  const catalog = changes.some((c) => CATALOG_KEY.test(c.key)) ? await readCatalogRows(run) : [];
+  const set = resolveToolset(installs, catalog);
   const todo = effectiveChanges(set, changes);
   if (tooManyCustom(set, todo)) throw new Error(`rikma ${projectId}: too many custom tools`);
   const rowOf = new Map(installs.map((i) => [i.key, i]));
+  const done: PluginChange[] = [];
   try {
+    const catalogSteps = todo.filter(isCatalogOp);
+    if (catalogSteps.length) {
+      done.push(...(await applyCatalogChanges(run, catalogSteps, { decisionId: by.decisionId }, now)));
+      // A suspension reaches every rikma: no rikma keeps an old answer.
+      clearToolsetCache();
+    }
     for (const c of todo) {
+      if (isCatalogOp(c)) continue;
       const data: Record<string, unknown> = {
         state: c.op === 'off' ? 'removed' : 'active',
         changedAt: now.toISOString(),
@@ -94,11 +111,12 @@ export async function applyChanges(
       const row = rowOf.get(c.key);
       if (row) await run('pluginInstallUpdate', { id: row.id, data });
       else await run('pluginInstallCreate', { data: { ...data, project: String(projectId), pluginKey: c.key } });
+      done.push(c);
     }
   } finally {
     clearToolsetCache(projectId);
   }
-  return todo;
+  return done;
 }
 
 /** The approved `plugin` Decision → the rikma's tools. Both consent paths call this. */

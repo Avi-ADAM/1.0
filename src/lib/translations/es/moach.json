@@ -912,7 +912,11 @@
       "on": "Recuperar la herramienta «{{name}}»",
       "off": "Dejar de lado la herramienta «{{name}}»",
       "add": "Una herramienta propia: «{{name}}»",
-      "none": "Dejar las herramientas como están hoy"
+      "none": "Dejar las herramientas como están hoy",
+      "install": "Añadir «{{name}}» desde el catálogo",
+      "list": "Incluir «{{name}}» en el catálogo de plugins",
+      "suspend": "Suspender el plugin «{{name}}» en todas las rikmas",
+      "restore": "Devolver el plugin «{{name}}» al catálogo"
     },
     "off": {
       "explain": "La rikma dejó de lado esta herramienta. No se borró nada, y lo que ya estaba en marcha continúa.",
@@ -943,6 +947,51 @@
       "newTab": "Abrir en otra pestaña",
       "blank": "¿La página está en blanco? Algunos sitios no permiten mostrarse dentro de otro. Puedes abrirla en otra pestaña.",
       "missing": "La rikma no tiene esa herramienta."
+    },
+    "catalog": {
+      "title": "Catálogo de plugins",
+      "register": "¿Tienes un plugin? Regístralo",
+      "explain": "Plugins que la rikma 1 aprobó para todas las rikmas. Se añaden con un clic, y la incorporación pasa por la rikma como cualquier cambio en sus herramientas.",
+      "suspended": "Suspendido en el catálogo",
+      "undo": "Deshacer",
+      "add": "Añadir",
+      "about": "Sobre el plugin",
+      "empty": "Todavía no hay plugins en el catálogo.",
+      "safety": "Un plugin del catálogo se abre en el mismo marco cerrado que una herramienta propia. Solo recibe un pase que identifica la rikma y al miembro, y guarda sus datos dentro de la rikma.",
+      "manage": "Gestión del catálogo",
+      "manageExplain": "Esta rikma decide qué entra en el catálogo. Suspender un plugin lo apaga en todas las rikmas que lo añadieron, hasta que se restaure.",
+      "listed": "En el catálogo",
+      "suspend": "Suspender",
+      "restore": "Restaurar"
     }
+  },
+  "catalogPage": {
+    "title": "Catálogo de plugins de 1lev1",
+    "intro": "Aquí se registra un plugin, una página en tu sitio que se abre dentro de una rikma, para que cualquier rikma pueda añadirlo desde sus herramientas. Un plugin entra en el catálogo cuando la rikma 1 está de acuerdo.",
+    "unavailable": "El catálogo de plugins aún no está disponible en este servidor.",
+    "listed": "En el catálogo ahora",
+    "howToAdd": "Para añadir un plugin a una rikma: en «Las herramientas de la rikma», sección «Catálogo de plugins».",
+    "mine": "Plugins que registraste",
+    "state": {
+      "pending": "Esperando a la rikma 1",
+      "active": "En el catálogo",
+      "suspended": "Suspendido"
+    },
+    "registerTitle": "Registrar un plugin",
+    "registerExplain": "Pega la dirección del plugin una vez. El registro abre una propuesta en la rikma 1; sin respuesta se aprueba al terminar el tiempo de respuesta de la rikma.",
+    "slug": "Nombre corto",
+    "slugHint": "Letras minúsculas, dígitos y -, de 3 a 30 caracteres. No cambia.",
+    "icon": "Dirección de la imagen del icono (opcional)",
+    "source": "Una página sobre el plugin o su código (opcional)",
+    "review": "La rikma 1 puede suspender un plugin que perjudique a las rikmas, y eso lo apaga en todas.",
+    "send": "Enviar a la rikma 1",
+    "badSlug": "El nombre corto necesita de 3 a 30 letras minúsculas, dígitos o -.",
+    "badPage": "Se necesitan un nombre y una dirección https completa fuera de 1lev1.",
+    "taken": "Este nombre corto ya pertenece a otro plugin.",
+    "tooMany": "Ya tienes 3 plugins esperando a la rikma 1. Podrás registrar más cuando responda.",
+    "onTable": "La rikma 1 ya tiene una propuesta abierta sobre este plugin.",
+    "sent": "El plugin se envió a la rikma 1 para su aprobación",
+    "listedNow": "El plugin está en el catálogo",
+    "unchanged": "El plugin ya está en el catálogo exactamente así"
   }
 }

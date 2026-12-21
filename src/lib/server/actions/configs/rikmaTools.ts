@@ -14,7 +14,9 @@ import { calcDeadlineMs } from './actionUtils.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { runAs } from '$lib/server/haluka/splitSchedule';
 import { applyChanges, readInstalls } from '$lib/server/plugins/installs';
-import { effectiveChanges, normalizeChanges, resolveToolset, tooManyCustom } from '$lib/plugins/toolset';
+import { effectiveChanges, normalizeChanges, resolveToolset, tooManyCustom, touchesCatalog } from '$lib/plugins/toolset';
+import { CATALOG_KEY } from '$lib/plugins/catalog';
+import { isCatalogRikma, readCatalogRows } from '$lib/server/plugins/catalog';
 
 const unavailable = (e: unknown) => {
   console.warn('[rikmaTools] backend refused — 1.0b not deployed?', (e as Error)?.message ?? '');
@@ -29,14 +31,19 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const asked = normalizeChanges(params.changes);
   if (!asked || asked.length === 0) throw new ActionError('VALIDATION_FAILED', 'Not a valid change to the tools');
+  // Listing, suspending and restoring a catalog plugin are the catalog rikma's alone.
+  if (touchesCatalog(asked) && !isCatalogRikma(projectId)) {
+    throw new ActionError('FORBIDDEN', 'Only the catalog rikma changes the plugin catalog');
+  }
 
   let set, rikma;
   try {
-    const [installs, res] = await Promise.all([
+    const [installs, res, catalog] = await Promise.all([
       readInstalls(run, projectId),
-      run('pluginRikmaRead', { pid: projectId })
+      run('pluginRikmaRead', { pid: projectId }),
+      asked.some((c) => CATALOG_KEY.test(c.key)) ? readCatalogRows(run) : Promise.resolve([])
     ]);
-    set = resolveToolset(installs);
+    set = resolveToolset(installs, catalog);
     rikma = res?.data?.project?.data?.attributes;
   } catch (e) {
     throw unavailable(e);
@@ -95,7 +102,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const proposeRikmaToolsConfig: ActionConfig = {
   key: 'proposeRikmaTools',
   description:
-    "Propose which tools the rikma has: changes = [{ op:'off'|'on', key }] to put a built-in or custom tool away or bring it back, and { op:'add', key, manifest:{ name, description, page, door } } for a tool of its own (an https page shown inside the rikma). Applied directly in a one-member rikma; otherwise opens a 'plugin' Decision that matures on consent or restime silence.",
+    "Propose which tools the rikma has: changes = [{ op:'off'|'on', key }] to put a built-in, custom or catalog (p-…) tool away or bring/add it, and { op:'add', key, manifest:{ name, description, page, door } } for a tool of its own (an https page shown inside the rikma). In the catalog rikma only: { op:'list', key, entry } to list a plugin in the shared catalog, { op:'suspend'|'restore', key } to turn one off in every rikma or back on. Applied directly in a one-member rikma; otherwise opens a 'plugin' Decision that matures on consent or restime silence.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },

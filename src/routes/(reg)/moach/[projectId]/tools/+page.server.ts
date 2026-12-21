@@ -4,6 +4,7 @@ import { rtKey } from '$lib/realtime/scopes.js';
 import { normalizeChanges } from '$lib/plugins/toolset';
 import { standingVotes, voterOf } from '$lib/decision/rounds';
 import type { PluginChange } from '$lib/plugins/types';
+import { isCatalogRikma } from '$lib/server/plugins/catalog';
 
 interface ToolsProposal {
   id: string;
@@ -31,5 +32,6 @@ export const load: PageServerLoad = async ({ params, fetch, parent, depends }) =
     deadline: d.attributes?.timegrama?.data?.attributes?.date ?? null
   }));
   // Before 1.0b is deployed the read is refused; the screen says so instead of failing on "send".
-  return { available: !!rikma, proposals };
+  // The catalog rikma also lists, suspends and restores the shared catalog's plugins.
+  return { available: !!rikma, proposals, catalogRikma: isCatalogRikma(params.projectId) };
 };

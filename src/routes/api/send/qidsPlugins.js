@@ -6,6 +6,7 @@
 // runs them, after the caller's own membership check.
 
 const INSTALL = `id attributes { pluginKey state manifest }`;
+const CATALOG = `id attributes { key name description page icon door source state registeredBy { data { id } } }`;
 
 export const pluginQids = {
   pluginInstallsOfProject: `query PluginInstallsOfProject($pid: ID!) {
@@ -112,5 +113,32 @@ export const pluginQids = {
 
   pluginRecordDelete: `mutation PluginRecordDelete($id: ID!) {
     deletePluginRecord(id: $id) { data { id } }
+  }`,
+
+  // The shared plugin catalog (the plugin collection, 1.0b). Run only by
+  // $lib/server/plugins/catalog and the registration action.
+  pluginCatalogList: `query PluginCatalogList {
+    plugins(sort: ["name:asc"], pagination: { limit: 500 }) { data { ${CATALOG} } }
+  }`,
+
+  pluginCatalogFind: `query PluginCatalogFind($key: String!) {
+    plugins(filters: { key: { eq: $key } }, pagination: { limit: 1 }) {
+      data { ${CATALOG} }
+    }
+  }`,
+
+  // A developer's own registrations: what waits for the catalog rikma, and what is listed.
+  pluginCatalogOfUser: `query PluginCatalogOfUser($uid: ID!) {
+    plugins(filters: { registeredBy: { id: { eq: $uid } } }, sort: ["id:desc"], pagination: { limit: 50 }) {
+      data { ${CATALOG} }
+    }
+  }`,
+
+  pluginCatalogCreate: `mutation PluginCatalogCreate($data: PluginInput!) {
+    createPlugin(data: $data) { data { id } }
+  }`,
+
+  pluginCatalogUpdate: `mutation PluginCatalogUpdate($id: ID!, $data: PluginInput!) {
+    updatePlugin(id: $id, data: $data) { data { id } }
   }`
 };

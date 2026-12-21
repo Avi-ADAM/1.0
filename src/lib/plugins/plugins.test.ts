@@ -19,7 +19,7 @@ describe('built-in plugins', () => {
 
   it('nothing is taken from a rikma that never chose', () => {
     const set = resolveToolset([]);
-    expect(set).toEqual({ off: [], custom: [] });
+    expect(set).toEqual({ off: [], custom: [], catalog: [] });
     for (const tool of ALL_TOOLS) expect(isToolOn(set, tool)).toBe(true);
   });
 });

@@ -399,6 +399,7 @@ export type ActionKey =
   // When the rikma splits its profits (PLAN_SPLIT_SCHEDULE)
   | 'proposeSplitRule'
   | 'proposeRikmaTools'
+  | 'registerCatalogPlugin'
   | 'counterSplitRule'
   | 'counterDecision'
   | 'getDecisionDetails'

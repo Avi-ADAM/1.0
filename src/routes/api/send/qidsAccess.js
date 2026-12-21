@@ -1160,6 +1160,12 @@ export const qidsAccess = {
   'pluginDecisionCreate': { allow: ['serviceAdmin'] },
   'pluginDecisionRead': { allow: ['serviceAdmin'] },
   'pluginDecisionCounter': { allow: ['serviceAdmin'] },
+  // PLAN_PLUGINS catalog — server-only: $lib/server/plugins/catalog and registerCatalogPlugin.
+  'pluginCatalogList': { allow: ['serviceAdmin'] },
+  'pluginCatalogFind': { allow: ['serviceAdmin'] },
+  'pluginCatalogOfUser': { allow: ['serviceAdmin'] },
+  'pluginCatalogCreate': { allow: ['serviceAdmin'] },
+  'pluginCatalogUpdate': { allow: ['serviceAdmin'] },
   // PLAN_PLUGINS plugin-record — server-only: $lib/server/plugins/records.
   'pluginRecordsList': { allow: ['serviceAdmin'] },
   'pluginRecordFind': { allow: ['serviceAdmin'] },
