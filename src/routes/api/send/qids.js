@@ -12,6 +12,7 @@ import { discoveryQids } from './qidsDiscovery.js';
 import { splitScheduleQids } from './qidsSplitSchedule.js';
 import { decisionRoundQids } from './qidsDecisionRounds.js';
 import { pluginQids } from './qidsPlugins.js';
+import { questionQids } from './qidsQuestions.js';
 import { ownAiKeyQids } from './qidsOwnAiKey.js';
 
 // The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
@@ -5220,6 +5221,7 @@ ${PROMO_DECISION_FIELDS}
                   id
                   attributes {
                     kind
+                    decisionName
                     createdAt
                     timegrama {
                       data {
@@ -13733,6 +13735,7 @@ export const qids = {
                   id
                   attributes {
                     kind
+                    decisionName
                     createdAt
                     timegrama {
                       data {
@@ -19806,6 +19809,7 @@ ${PROMO_DECISION_FIELDS}
   ...splitScheduleQids,
   ...decisionRoundQids,
   ...pluginQids,
+  ...questionQids,
   ...ownAiKeyQids
 };
 

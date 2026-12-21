@@ -400,6 +400,8 @@ export type ActionKey =
   | 'proposeSplitRule'
   | 'proposeRikmaTools'
   | 'registerCatalogPlugin'
+  // Something of a store plugin, brought to the rikma's decision
+  | 'proposeQuestion'
   // What a hosted store plugin keeps in a rikma (docs/HOWTO_ADD_PLUGIN.md)
   | 'saveHostedRecords'
   | 'deleteHostedRecord'

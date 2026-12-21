@@ -14,6 +14,8 @@
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   import { PUBLIC_API_ORIGIN } from '$lib/platform/index.js';
+  import { sitePrompt } from '$lib/plugins/agentPrompts';
+  import PromptCard from '$lib/components/plugins/PromptCard.svelte';
   import { toast } from 'svelte-sonner';
 
   /**
@@ -47,7 +49,9 @@
     'orders:read',
     'leads:create',
     'leads:read',
-    'leads:create:public'
+    'leads:create:public',
+    'decisions:create',
+    'decisions:read'
   ];
   // orders:* and leads:* move money or carry people's contact details — a
   // server's key, never a page's (§3.3; PLAN_LEADS §5.1). Each family has its
@@ -641,6 +645,9 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
         {:else if form.scopes.some((s) => s.startsWith('leads:'))}
           <p class="server-only">{$t('rikmaApi.leadsServerOnly')}</p>
         {/if}
+        {#if form.scopes.some((s) => s.startsWith('decisions:'))}
+          <p class="server-only">{$t('rikmaApi.decisionsServerOnly')}</p>
+        {/if}
       </fieldset>
       {#if formIsPublic}
         <label class="field">
@@ -682,6 +689,15 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
       <pre><code>{catalogSnippet}</code></pre>
     </div>
     <p class="hint">{$t('rikmaApi.catalogHint')}</p>
+  </section>
+
+  <!-- 2a ── The site's decisions, and members-only access (docs/HOWTO_CONNECT_SITE.md) -->
+  <section>
+    <PromptCard
+      title={$t('store.dev.prompt.site.title')}
+      text={$t('store.dev.prompt.site.text')}
+      prompt={sitePrompt({ api: PUBLIC_API_ORIGIN, rikma: projectId })}
+    />
   </section>
 
   <!-- 2b ── Leads: enquiries from the rikma's site (PLAN_LEADS §5) -->

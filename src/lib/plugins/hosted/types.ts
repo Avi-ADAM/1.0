@@ -9,6 +9,8 @@
  * qid and no action of its own just to keep something.
  */
 
+import type { Values } from '$lib/decision/question';
+
 /** A record as its plugin reads it: its own fields, with the id it chose. */
 export type HostedRecord = { id: string } & Record<string, unknown>;
 
@@ -30,6 +32,17 @@ export interface HostedPlugin {
   kinds: Readonly<Record<string, (raw: Record<string, unknown>) => HostedRecord | null>>;
   /** What goes away with a record. */
   dependents?: (ref: RecordRef, all: HostedData) => RecordRef[];
+  /**
+   * A plugin that brings things to the rikma's decision (`proposeQuestion`): the
+   * records to save once it was decided. `externalId` is the id it asked with,
+   * `go: false` means "leave it as it is". Pure, and it may run after the record
+   * it is about was deleted. The values are what the members agreed on, not
+   * what was asked, so read each one as you would any input.
+   */
+  onDecision?: (
+    decided: { externalId: string; go: boolean; values: Values },
+    all: HostedData
+  ) => { kind: string; data: HostedRecord }[];
 }
 
 /** How many records one call may save. */

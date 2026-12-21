@@ -93,6 +93,8 @@ export const GET: RequestHandler = async ({ request, fetch }) => {
         sales: `${prefix}/sales`,
         tasks: `${prefix}/tasks`,
         task: `${prefix}/tasks/{externalId}`,
+        decisions: `${prefix}/decisions`,
+        decision: `${prefix}/decisions/{externalId}`,
         me: '/api/v1/me'
       }
     }

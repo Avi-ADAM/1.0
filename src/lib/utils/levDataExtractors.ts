@@ -1369,7 +1369,12 @@ export function extractDecisions(
           timegramaId: decision.attributes.timegrama?.data?.id,
           timegramaDate: decision.attributes.timegrama?.data?.attributes?.date,
           newpic: decision.attributes.newpic?.data?.attributes?.url, // Matches hachla logic extracting url
-          newpicid: decision.attributes.newpic?.data?.id
+          newpicid: decision.attributes.newpic?.data?.id,
+          // What a tool or a site asked says its own name; every other kind is named by its label.
+          // Until a first member approves it, running out of time decides nothing: no deadline to show.
+          ...(kind === 'question'
+            ? { name: decision.attributes.decisionName ?? '', ...(vots.some((v: any) => v.what) ? {} : { timegramaDate: undefined }) }
+            : {})
         });
       }
     }

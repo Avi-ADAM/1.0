@@ -1488,5 +1488,19 @@
       "name": "Añadir tus habilidades",
       "hint": "Así las ofertas que te encajan llegarán aquí solas"
     }
+  },
+  "question": {
+    "askedBy": "Viene de {{name}}",
+    "see": "Verlo en {{host}}",
+    "leaveOnTable": "Sobre la mesa: dejarlo como está.",
+    "leave": "Dejarlo como está",
+    "go": "Seguir adelante",
+    "today": "Hoy: {{value}}",
+    "unset": "Sin definir",
+    "yes": "Sí",
+    "no": "No",
+    "counterIntro": "Aquí no hay un \"no\". Propón otra versión, o propón dejarlo como está. Eso también es una versión, y la rikma la firma como cualquier otra.",
+    "needsFirst": "Nadie lo ha aprobado todavía. El silencio cuenta como consentimiento solo después de la primera aprobación.",
+    "seeItem": "Verlo completo"
   }
 }

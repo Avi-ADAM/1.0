@@ -112,6 +112,8 @@ describe('GET /api/v1/me', () => {
       sales: '/api/v1/r/haohel/sales',
       tasks: '/api/v1/r/haohel/tasks',
       task: '/api/v1/r/haohel/tasks/{externalId}',
+      decisions: '/api/v1/r/haohel/decisions',
+      decision: '/api/v1/r/haohel/decisions/{externalId}',
       me: '/api/v1/me'
     });
   });

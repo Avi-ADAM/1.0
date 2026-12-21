@@ -10,20 +10,20 @@
   import { formatTime } from '../utils';
   import Lowbtn from '$lib/celim/lowbtn.svelte';
   import No from '../../../celim/no.svelte';
-  import { restim } from '$lib/func/restime.svelte';
   import { isMobileOrTablet } from '$lib/utilities/device';
   import CardHeader from './CardHeader.svelte';
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
   import VersionHistory from '$lib/components/conf/VersionHistory.svelte';
   import { getProjectData } from '$lib/stores/projectStore.js';
   import RichText from '$lib/celim/ui/richText.svelte';
+  import QuestionVersion from '../QuestionVersion.svelte';
+  import { standingOrder } from '$lib/decision/rounds';
 
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
    * @property {any} [projectName]
-   * @property {any} [restime]
    * @property {any} [src]
    * @property {any} [src2]
    * @property {any} [openmissionName]
@@ -45,6 +45,7 @@
    * @property {{ focus: string, hue: string | null, hue2: string | null, cover: string | null } | null} [lookProposal]
    * @property {string} [previewHref]
    * @property {string[] | null} [changeLines] - kind 'plugin': the steps of the proposal, in words
+   * @property {import('$lib/decision/question').Question | null} [question] - kind 'question': what a tool or a site asked
    * @property {boolean} [counterable]
    * @property {{ requesterId: any, requesterName: string, sheirutName: string, sheirutDescrip: string } | null} [askwant]
    * @property {any} [onNegotiate]
@@ -63,7 +64,6 @@
     low = false,
     isVisible = false,
     projectName,
-    restime,
     src,
     src2,
     openmissionName,
@@ -101,6 +101,7 @@
     /** @type {string} kind 'look': the public page rendered in the proposed look (members only) */
     previewHref = '',
     changeLines = null,
+    question = null,
     /** @type {boolean} a settings proposal answered with another version, never a no (PLAN_NEGOTIATION_EVERYWHERE N2) */
     counterable = false,
   } = $props();
@@ -126,7 +127,7 @@
     return (user_1s || []).filter((m) => ids.has(String(m.id)));
   });
   let effectiveActiveOrder = $derived(
-    kind === 'saleClaim' ? (saleClaim?.standingOrder ?? 1) : activeOrder
+    kind === 'saleClaim' ? (saleClaim?.standingOrder ?? 1) : counterable ? standingOrder(users) : activeOrder
   );
 
   // A missing translation resolves to the key itself (`headers.stipendProgram`),
@@ -273,11 +274,10 @@
   // Was `setInterval(…, 1)` with no clearInterval — one leaking 1ms timer per
   // mounted card. Now a single shared 100ms clock drives every countdown on the
   // page; `precise` keeps the tenths digit animating exactly as before. The
-  // deadline is still timegrama + restime, as it was.
-  let timegramaDeadline = $derived(
-    new Date(timegramaDate).getTime() + restim(restime)
-  );
-  let zman = $derived(msLeft(timegramaDeadline, { precise: true }));
+  // timegrama's date is the deadline itself: the server's clock settles at it.
+  let zman = $derived(msLeft(timegramaDate, { precise: true }));
+  // Nobody has approved what a site asked yet, so running out of time decides nothing.
+  let clockRuns = $derived(kind !== 'question' || !!noofusersOk);
 
 
   function hover(x) {
@@ -356,6 +356,7 @@
   </CardHeader>
 
   <!-- Timer Bar -->
+  {#if clockRuns}
   <div
     class="bg-gray-50 dark:bg-gray-900/60 border-b border-gray-100 dark:border-gray-700 py-2 flex justify-center items-center"
   >
@@ -370,6 +371,7 @@
       {formatTime(zman)}
     </span>
   </div>
+  {/if}
 
   <!-- Content Area -->
   <div
@@ -537,6 +539,11 @@
         {:else}
           <p class="text-sm text-gray-800 dark:text-gray-100">{$t('moach.tools.change.none')}</p>
         {/if}
+      </div>
+    {:else if kind === 'question' && question}
+      <div class="bg-gray-50 dark:bg-gray-900/50 text-gray-800 dark:text-gray-100 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+        <QuestionVersion {question} />
+        {#if !noofusersOk}<p class="mt-3 text-xs text-gray-600 dark:text-gray-400">{$t('lev.question.needsFirst')}</p>{/if}
       </div>
     {:else if kind === 'event' && (newValue || previewHref)}
       <!-- PLAN_EVENTS_WEBINARS: a page in the rikma's name is judged by reading it. -->
@@ -1137,6 +1144,7 @@
           <button
             class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/40 font-bold rounded-xl transition-all flex justify-center items-center"
             onmouseenter={() => hover($t('lev.hachlata.chatClarify'))}
+            aria-label={$t('lev.hachlata.chatClarify')}
             onmouseleave={() => hover('0')}
             onclick={chat}
           >
@@ -1163,9 +1171,10 @@
               />
             </svg>
           </button>
-        {:else if kind !== 'askwants'}
+        {:else if kind !== 'askwants' && kind !== 'question'}
           <!-- An askwant has no "no": without a member's yes it simply does not
-               mature (D2), and this button never recorded anything. -->
+               mature (D2), and this button never recorded anything. A question has
+               another version instead, once its details are read. -->
           <button
             class="flex-1 py-2 bg-white dark:bg-gray-800 border-2 border-red-500 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 font-bold rounded-xl transition-all flex justify-center items-center"
             onmouseenter={() => hover($t('lev.cards.confirmDecline'))}
@@ -1176,8 +1185,11 @@
           </button>
         {/if}
 
+        <!-- What was asked is read before it is approved. -->
         <button
-          class="flex-2 py-2 bg-gradient-to-r from-barbi to-mpink text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex justify-center items-center"
+          class="flex-2 py-2 bg-gradient-to-r from-barbi to-mpink text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex justify-center items-center disabled:opacity-50"
+          disabled={kind === 'question' && !question}
+          aria-label={$t('lev.cards.confirmApprove')}
           onmouseenter={() => hover($t('lev.cards.confirmApprove'))}
           onmouseleave={() => hover('0')}
           onclick={() => agree('f')}

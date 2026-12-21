@@ -10,6 +10,7 @@
   import { PROMO_KEY } from '$lib/plugins/hosted/promo/plugin';
   import PostCard from '$lib/components/promo/PostCard.svelte';
   import NewPost from '$lib/components/promo/NewPost.svelte';
+  import Approval from '$lib/components/promo/Approval.svelte';
   import TaggedLink from '$lib/components/promo/TaggedLink.svelte';
 
   let { data } = $props();
@@ -30,20 +31,24 @@
   });
   let busy = $state(false);
 
-  async function save(e: SubmitEvent) {
-    e.preventDefault();
-    if (busy || !form.title.trim()) return;
+  /** Keeps what the form says. The item as saved, or null when it was not. */
+  async function keep(): Promise<Item | null> {
+    if (busy || !form.title.trim()) return null;
     busy = true;
-    const id = item?.id ?? newId('i');
-    const record = { ...item, ...form, id, createdAt: item?.createdAt ?? new Date().toISOString() };
+    const record: Item = { ...item, ...form, id: item?.id ?? newId('i'), createdAt: item?.createdAt ?? new Date().toISOString() };
     const res = await saveRecords(data.projectId, PROMO_KEY, [{ kind: 'item', data: record }]);
     busy = false;
-    if (!res.success) {
-      toast.error($t('promo.saveFailed'));
-      return;
-    }
+    if (res.success) return record;
+    toast.error($t('promo.saveFailed'));
+    return null;
+  }
+
+  async function save(e: SubmitEvent) {
+    e.preventDefault();
+    const saved = await keep();
+    if (!saved) return;
     toast.success($t('promo.saved'));
-    if (isNew) await goto(`${base}/item/${encodeURIComponent(id)}`, { replaceState: true });
+    if (isNew) await goto(`${base}/item/${encodeURIComponent(saved.id)}`, { replaceState: true });
   }
 
   async function remove() {
@@ -95,6 +100,9 @@
           <button type="submit" class="btn gold" disabled={busy}>{$t(isNew ? 'promo.item.create' : 'promo.save')}</button>
           {#if item}<button type="button" class="link text-surfaceMuted" disabled={busy} onclick={remove}>{$t('promo.delete')}</button>{/if}
         </div>
+      {/if}
+      {#if item}
+        <Approval projectId={data.projectId} {item} decision={data.decisions[item.id]} canAsk={on && data.canDecide} save={keep} />
       {/if}
     </form>
 

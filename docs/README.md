@@ -165,7 +165,8 @@ AGENT_ACTION_MIGRATION_GUIDE · CARD_MODERNIZATION_GUIDE · LEV_CARD_CONVENTIONS
 HOWTO_ADD_LEV_OBJECT · HOWTO_LEV_QUANTUM_LOADING · HOWTO_SPACE_SYNC ·
 MOACH_AI_AGENT_GUIDE · DEPLOY_API_DOCKER · GITHUB_APP_SETUP · GOOGLE_LOGIN_SETUP ·
 [HOWTO_ADD_LOCALE](./HOWTO_ADD_LOCALE.md) (הוספת שפה לאתר, צעד אחר צעד) ·
-[HOWTO_ADD_PLUGIN](./HOWTO_ADD_PLUGIN.md) (כתיבת תוסף לחנות, באנגלית)
+[HOWTO_ADD_PLUGIN](./HOWTO_ADD_PLUGIN.md) (כתיבת תוסף לחנות, באנגלית) ·
+[HOWTO_CONNECT_SITE](./HOWTO_CONNECT_SITE.md) (חיבור אתר קיים לרקמה: החלטות וכניסה לחברים בלבד, באנגלית)
 
 **מפרטים נורמטיביים** — SPEC_CONSENT_FORMAT: פורמט הבייטים החתום של השכבה
 המבוזרת (JSON קנוני, חתימות, projection, state root, הצפנה). החוזה עצמו הוא

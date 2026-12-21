@@ -54,6 +54,7 @@ import { proposeRikmaIdentityConfig } from './proposeRikmaIdentity.js';
 import { proposeSplitRuleConfig, counterSplitRuleConfig, counterTosplitDateConfig, getSplitCalendarConfig } from './splitSchedule.js';
 import { proposeRikmaToolsConfig } from './rikmaTools.js';
 import { registerCatalogPluginConfig } from './pluginCatalog.js';
+import { proposeQuestionConfig, askRikmaConfig } from './questions.js';
 import { listPluginRecordsConfig, putPluginRecordConfig, deletePluginRecordConfig } from './pluginRecords.js';
 import { saveHostedRecordsConfig, deleteHostedRecordConfig, refreshPromoYoutubeConfig } from './hostedRecords.js';
 import { deleteOwnAiKeyConfig, saveOwnAiKeyConfig, testOwnAiKeyConfig } from './ownAiKey.js';
@@ -373,6 +374,9 @@ export function registerAllActions(): void {
   registerAction(proposeRikmaToolsConfig);
   // The shared plugin catalog (PLAN_PLUGINS, catalog)
   registerAction(registerCatalogPluginConfig);
+  // What a tool or a connected site asks the rikma (docs/HOWTO_CONNECT_SITE.md)
+  registerAction(proposeQuestionConfig);
+  registerAction(askRikmaConfig);
   // What a rikma's own tool keeps (PLAN_PLUGINS, plugin-record)
   registerAction(listPluginRecordsConfig);
   registerAction(putPluginRecordConfig);
@@ -791,6 +795,8 @@ export {
   counterSplitRuleConfig,
   proposeRikmaToolsConfig,
   registerCatalogPluginConfig,
+  proposeQuestionConfig,
+  askRikmaConfig,
   listPluginRecordsConfig,
   putPluginRecordConfig,
   saveHostedRecordsConfig,

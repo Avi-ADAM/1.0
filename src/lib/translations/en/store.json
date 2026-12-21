@@ -100,7 +100,26 @@
     "how": "The guide goes through it step by step, with the promo tracker as the example. Send the code as a pull request on GitHub; we read it and approve.",
     "guide": "Open the guide",
     "outsideTitle": "Already have a tool on your own site?",
-    "outsideText": "Register its address and it opens inside the rikma in a closed frame. This suits a tool that has to run on your side."
+    "outsideText": "Register its address and it opens inside the rikma in a closed frame. This suits a tool that has to run on your side.",
+    "prompt": {
+      "title": "Build it with an AI agent",
+      "text": "Press, paste it into your agent (Claude, Cursor or any other), and it knows what to ask and what to build.",
+      "copy": "Copy the prompt",
+      "copied": "Copied. Now paste it into your agent",
+      "read": "Read what it says",
+      "plugin": {
+        "title": "A new plugin",
+        "text": "A tool that runs on our server, keeps its data in the rikma and brings decisions to it."
+      },
+      "site": {
+        "title": "A site you already have",
+        "text": "The site stays on your server and database. The rikma settles its decisions, and only members enter the parts you choose."
+      }
+    },
+    "decisions": {
+      "title": "Shared decisions",
+      "text": "The plugin brings a question with parameters. Members approve or propose another version, and the plugin gets what was agreed."
+    }
   },
   "p": {
     "promo": {
@@ -124,9 +143,29 @@
         },
         "agents": {
           "title": "An agent that updates it for you",
-          "text": "Seven MCP tools. The agent reads the numbers from your accounts and records them here."
+          "text": "MCP tools for everything here. The agent reads the numbers from your accounts and records them here."
+        },
+        "decisions": {
+          "title": "The rikma approves before it goes up",
+          "text": "Bring a post to a vote with its date and text. A member who wants it otherwise proposes their own wording."
         }
       }
+    }
+  },
+  "siteLogin": {
+    "title": "Sign in to {{host}}",
+    "ask": "The site \"{{site}}\" is open to members of the rikma \"{{rikma}}\", and asks whether that includes you.",
+    "passed": "We pass the site only your member number and the rikma’s number. No name, no email, no password.",
+    "go": "Continue to {{host}}",
+    "cancel": "Not now",
+    "home": "To the home page",
+    "problem": {
+      "title": "You cannot continue from here",
+      "badLink": "The link that brought you here is incomplete. Go back to the site and try again.",
+      "noRikma": "The rikma that {{host}} points to was not found.",
+      "notMember": "{{host}} is open only to members of the rikma \"{{rikma}}\", and this account is not one of them.",
+      "notConnected": "{{host}} is not connected to the rikma \"{{rikma}}\" yet. Its members can add it on the tools screen.",
+      "unavailable": "Signing in to connected sites is not active on this server yet."
     }
   }
 }

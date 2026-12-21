@@ -66,6 +66,10 @@ export const RTL_CODES = CODES.filter((c) => LOCALE_INFO[c].dir === 'rtl');
 /** `{ he: 'עברית', … }` — what `lang.json` used to hold. */
 export const NATIVE_NAMES = Object.fromEntries(CODES.map((c) => [c, LOCALE_INFO[c].native]));
 
+/** The `Intl` locale of a code, for dates and numbers. */
+export const intlOf = (/** @type {string | null | undefined} */ code) =>
+    LOCALE_INFO[isLocale(code) ? code : DEFAULT_LOCALE].intl;
+
 /** `og:locale` form of a code: `fr` → `fr_FR`. */
 export const ogLocaleOf = (/** @type {string} */ code) =>
     (LOCALE_INFO[/** @type {Locale} */ (code)]?.bcp47 ?? 'he-IL').replace('-', '_');

@@ -168,6 +168,7 @@ import {
   listPromoItemsTool,
   getPromoItemTool,
   savePromoItemTool,
+  proposePromoItemTool,
   savePromoPublicationsTool,
   logPromoStatsTool,
   refreshPromoYoutubeTool
@@ -527,6 +528,8 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   listPromoItemsTool: { tool: listPromoItemsTool, title: 'Promo tracker: the items', tier: 'read', project: 'member' },
   getPromoItemTool: { tool: getPromoItemTool, title: 'Promo tracker: read an item', tier: 'read', project: 'member' },
   savePromoItemTool: { tool: savePromoItemTool, title: 'Promo tracker: add or edit an item', tier: 'rikmaWrite', destructive: true, project: 'member' },
+  // Opens a rikma-wide Decision that waits for the members, with the caller's own yes on it.
+  proposePromoItemTool: { tool: proposePromoItemTool, title: 'Promo tracker: bring an item to the rikma', tier: 'consentWrite', project: 'member' },
   savePromoPublicationsTool: { tool: savePromoPublicationsTool, title: 'Promo tracker: record published posts', tier: 'rikmaWrite', destructive: true, project: 'member' },
   logPromoStatsTool: { tool: logPromoStatsTool, title: 'Promo tracker: hand in numbers', tier: 'rikmaWrite', destructive: true, project: 'member' },
   refreshPromoYoutubeTool: { tool: refreshPromoYoutubeTool, title: 'Promo tracker: refresh YouTube numbers', tier: 'rikmaWrite', destructive: true, project: 'member' },

@@ -16,6 +16,7 @@ import { normalizeLicenseChange, effectiveLicense } from '$lib/codeLicense/codeL
 import { validateSlug } from '$lib/rikmaAddress/slug.js';
 import { normalizeChanges } from '$lib/plugins/toolset';
 import type { PluginChange } from '$lib/plugins/types';
+import { normalizeAnswer, readQuestion, type Answer } from './question';
 
 /** The kinds a member may counter from the decision card. */
 export const COUNTERABLE_KINDS = [
@@ -34,7 +35,9 @@ export const COUNTERABLE_KINDS = [
   'look',
   'playbook',
   // PLAN_PLUGINS: which tools the rikma has.
-  'plugin'
+  'plugin',
+  // What a tool or a connected site asks the rikma.
+  'question'
 ] as const;
 export type CounterableKind = (typeof COUNTERABLE_KINDS)[number];
 
@@ -50,13 +53,16 @@ export type Terms =
   | { ids: string[] }
   | { picId: string | null }
   | { look: unknown }
-  | { changes: PluginChange[] };
+  | { changes: PluginChange[] }
+  | { answer: Answer };
 
 /** How a kind's value is edited, which is what the counter form needs. */
 export function shapeOf(
   kind: CounterableKind
-): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'ids' | 'pic' | 'look' | 'plugins' {
+): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'ids' | 'pic' | 'look' | 'plugins' | 'question' {
   switch (kind) {
+    case 'question':
+      return 'question';
     case 'plugin':
       return 'plugins';
     case 'address':
@@ -143,6 +149,8 @@ export function termsFromDecision(kind: CounterableKind, a: Record<string, any>)
       return { look: a?.newLook ?? null };
     case 'plugin':
       return { changes: normalizeChanges(a?.pluginChange) ?? [] };
+    case 'question':
+      return { answer: readQuestion(a?.question)?.answer ?? { go: false, values: {} } };
     default:
       return { picId: relId(a?.newpic) };
   }
@@ -157,6 +165,7 @@ export function keepTerms(kind: CounterableKind, project: Record<string, any>, d
   if (kind === 'playbook') return { text: String(decision?.playbookDoc?.data?.attributes?.body ?? '') };
   if (kind === 'look') return { look: project?.look ?? null };
   if (kind === 'plugin') return { changes: [] }; // no step at all
+  if (kind === 'question') return { answer: { go: false, values: {} } };
   const pf = PROJECT_TEXT_FIELD[kind];
   if (pf) return { text: String(project?.[pf] ?? '') };
   switch (kind) {
@@ -175,10 +184,22 @@ export function keepTerms(kind: CounterableKind, project: Record<string, any>, d
   }
 }
 
-/** A counter's terms as sent by a client, validated; null = not valid for this kind. */
-export function normalizeTerms(kind: CounterableKind, raw: unknown): Terms | null {
+/**
+ * A counter's terms as sent by a client, validated; null = not valid for this kind.
+ * A question's fields are its own, so that kind reads the Decision.
+ */
+export function normalizeTerms(kind: CounterableKind, raw: unknown, decision?: Record<string, any>): Terms | null {
   const r: any = raw ?? {};
   const shape = shapeOf(kind);
+  if (shape === 'question') {
+    const q = readQuestion(decision?.question);
+    if (!q || !r.answer) return null;
+    try {
+      return { answer: normalizeAnswer(q.fields, r.answer) };
+    } catch {
+      return null;
+    }
+  }
   if (shape === 'slug') {
     // The address's form only; whether it is free is checked when it is applied.
     if (typeof r.text !== 'string') return null;
@@ -222,7 +243,11 @@ export function sameTerms(a: Terms, b: Terms): boolean {
 }
 
 /** The Decision fields a version is written to (variables of `decisionRoundCounter`). */
-export function termsToDecisionVars(kind: CounterableKind, terms: Terms): Record<string, unknown> {
+export function termsToDecisionVars(
+  kind: CounterableKind,
+  terms: Terms,
+  decision?: Record<string, any>
+): Record<string, unknown> {
   const t: any = terms;
   const tf = TEXT_FIELD[kind];
   if (tf) return { [tf]: t.text };
@@ -240,6 +265,8 @@ export function termsToDecisionVars(kind: CounterableKind, terms: Terms): Record
     case 'plugin':
       // Its own qid (`pluginDecisionCounter`), so the shared one works on a backend without the field.
       return { change: t.changes };
+    case 'question':
+      return { question: { ...decision?.question, answer: t.answer } };
     default:
       return { newpic: t.picId };
   }

@@ -101,6 +101,7 @@ Following a rikma's social posts (the promo tracker):
 - 1lev1 is connected to no social network. You publish and read numbers with the member's own tools (a YouTube, Meta or TikTok connector, a scheduler, a browser), and keep the record here for the whole rikma.
 - Start with getPromoOverviewTool: it says what is due to be measured and what is planned next. Read those numbers from the networks and hand them in with logPromoStatsTool; for YouTube, refreshPromoYoutubeTool reads the public ones itself.
 - After a post goes up, record it with savePromoPublicationsTool and its link. Keep ideas, scripts and planned dates with savePromoItemTool.
+- When the rikma should agree on a post before it goes up, bring it with proposePromoItemTool, on the member's request: it carries their yes. getPromoItemTool says where the vote stands; an item that was agreed is "ready", with the date and text the members agreed on.
 - Publishing to a network is the member's own act: show them the text and where it goes, and post only on their yes.`;
 
 /**

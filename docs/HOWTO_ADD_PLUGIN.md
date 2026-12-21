@@ -11,8 +11,11 @@ answer at the MCP address members already use.
 The promo tracker (`promo`) is the first store plugin and the example throughout.
 
 > Is your tool already running on a site of your own, and does it have to stay
-> there? That is the other kind: register its address at `/plugins/develop` and
-> it opens inside the rikma in a closed frame. See "An outside tool" at the end.
+> there? That is the other kind: see `HOWTO_CONNECT_SITE.md`, and "An outside tool"
+> at the end.
+>
+> Working with an AI agent? `/plugins/develop` has a button that copies this as a
+> prompt (`src/lib/plugins/agentPrompts.ts`).
 
 ## What the platform already does for you
 
@@ -21,6 +24,7 @@ The promo tracker (`promo`) is the first store plugin and the example throughout
 | Adding and removing by the rikma's consent (at once when a rikma has one member) | `proposeRikmaTools` |
 | Your screens and MCP tools closed in a rikma that did not add you | the moach layout, `mcp/guard.ts` |
 | Storage: no new collection, query or write action | `plugin-record`, `saveHostedRecords`, `deleteHostedRecord` |
+| Decisions: the vote, other versions, chat, silence as consent, notifications | `proposeQuestion` and your `onDecision` |
 | Screens that update when another member, or an agent, saves something | the `plugin:<rikma>-<key>` realtime scope |
 | A store page | the `store` part of your manifest |
 
@@ -99,7 +103,51 @@ Saving, from a screen: `saveRecords(projectId, key, records)` and
 Go through these functions only, never straight to Strapi. Where records live may
 change (`docs/inprogress/PLAN_PLUGINS.md`), and then your plugin will not have to.
 
-## 3. The screens
+## 3. Decisions
+
+What makes this a tool of a *rikma*, and not only a shared table: the members can
+decide together about what is in it. You bring the question, 1lev1 runs the vote,
+and your plugin gets what was agreed.
+
+A vote has no "no". Members approve, or put another version on the table, so bring
+**parameters** and not only a question: a date, a text, a sum. The kinds of field and
+their limits are in `HOWTO_CONNECT_SITE.md`, "Asking".
+
+**Bringing it**, from a screen, on a member's click:
+
+```ts
+executeAction('proposeQuestion', {
+  projectId, pluginKey: KEY,
+  externalId: item.id,                 // your id of the thing
+  question: { title, link, fields: [{ key: 'plannedOn', label, type: 'date', value: item.plannedOn }] },
+  again: true                          // may be asked anew once decided
+});
+```
+
+The member's yes is on it, and in a rikma of one it is decided at once. Titles and
+labels are stored as you send them, in the language of whoever asked. An agent brings
+it through an MCP tool of yours with `tier: 'consentWrite'`.
+
+**Getting it back**, in your `HostedPlugin`:
+
+```ts
+onDecision: ({ externalId, go, values }, all) => {
+  // go: false = "leave it as it is". values = what was agreed, maybe not what was asked.
+  return [{ kind: 'item', data: … }];   // the records to save
+}
+```
+
+It is pure, and runs once: at the last approval, or when silence completes the vote.
+Your record may have changed or gone by then.
+
+**Showing where it stands**: `listQuestions` and `questionView`
+(`$lib/server/decision/question`) in your loader, with
+`depends(rtKey('decision:decision:*'))` so a vote elsewhere updates the screen.
+
+The promo tracker does all of it in `hosted/promo/question.ts`,
+`components/promo/Approval.svelte` and `proposePromoItemTool`.
+
+## 4. The screens
 
 Copy the shape of `src/routes/(reg)/moach/[projectId]/promo/`.
 
@@ -111,7 +159,7 @@ Copy the shape of `src/routes/(reg)/moach/[projectId]/promo/`.
 - Layout is logical (`ms-`, `text-start`), never left or right: Hebrew and Arabic
   read from the right. `dir="auto"` goes only on text a member wrote.
 
-## 4. Tools for agents (optional)
+## 5. Tools for agents (optional)
 
 An MCP tool lets a member's own agent use the plugin. Write it with `createTool`
 (see `src/mastra/tools/promoTools.ts`), then add a row to `toolManifest.ts`:
@@ -128,7 +176,7 @@ getPromoOverviewTool: { tool: getPromoOverviewTool, title: 'Promo tracker: overv
 - Never ask for a member's password or token for another service. The agent uses
   the member's own connections and hands in the result, as the promo tracker does.
 
-## 5. The words
+## 6. The words
 
 Every word goes through `$t()`, in all eight languages
 (he, en, ar, ru, es, fr, zh, hi). Not a speaker? Write English, copy it to the
@@ -145,7 +193,7 @@ rest, and say so in the pull request.
 The partnership is called *rikma* in every language. See "Terminology" in
 `CLAUDE.md`.
 
-## 6. Before you send it
+## 7. Before you send it
 
 ```bash
 npm run check          # types
@@ -171,7 +219,8 @@ why it is read line by line, and why nothing is loaded that did not pass a revie
    reason in the pull request.
 4. **Consent.** Whatever puts work, money or an obligation on another member goes
    through the platform's existing actions and waits for them. A plugin never
-   votes, approves or pays.
+   votes, approves or pays: `proposeQuestion` carries the yes of the member who
+   pressed, and nobody else's.
 5. **Leaving.** The rikma can put it away at any time, and nothing breaks.
 
 An update is another pull request. Rikmas that added the plugin get it with the
@@ -187,4 +236,5 @@ It has to be on an origin other than 1lev1's, because the frame is allowed to ke
 its own cookies and storage; on our domain it would share the members' sign-in.
 The frame receives a short token (15 minutes) that says which rikma and member are
 looking, to be checked against `/.well-known/1lev1-plugin-keys.json`. With it the
-page can keep records at `/api/v1/plugin-records`, under the same limits.
+page can keep records at `/api/v1/plugin-records`, under the same limits, and bring
+decisions to the rikma at `/api/v1/r/<rikma>/decisions` (`HOWTO_CONNECT_SITE.md`).

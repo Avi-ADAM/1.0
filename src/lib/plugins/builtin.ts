@@ -70,6 +70,7 @@ export const BUILTIN_PLUGINS: readonly BuiltinPlugin[] = [
       'listPromoItemsTool',
       'getPromoItemTool',
       'savePromoItemTool',
+      'proposePromoItemTool',
       'savePromoPublicationsTool',
       'logPromoStatsTool',
       'refreshPromoYoutubeTool'
@@ -77,7 +78,7 @@ export const BUILTIN_PLUGINS: readonly BuiltinPlugin[] = [
     // Its records go through `saveHostedRecords`, which checks the plugin itself.
     startActions: ['refreshPromoYoutube'],
     byDefault: 'off',
-    store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', adds: ['board', 'publications', 'growth', 'agents'] }
+    store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', adds: ['board', 'decisions', 'publications', 'growth', 'agents'] }
   }
 ];
 

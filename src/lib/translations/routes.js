@@ -29,8 +29,8 @@ const at = (...paths) =>
  * @type {Record<string, RegExp[]>}
  */
 export const ROUTED = {
-    // The plugin store, a rikma's tools screen that shows it, and the tracker's copy button.
-    store: at('/plugins', /\/moach\/[^/]+\/(tools|promo)/),
+    // The plugin store, a rikma's tools screen that shows it, the tracker's copy button, the prompts on the API screen, and signing in to a connected site.
+    store: at('/plugins', '/site-login', /\/moach\/[^/]+\/(tools|promo|api)/),
     // The promo tracker (a store plugin, docs/HOWTO_ADD_PLUGIN.md).
     promo: at(/\/moach\/[^/]+\/promo/),
     // The public "about the agreement" page (PLAN_EN_READINESS stage 5.1):

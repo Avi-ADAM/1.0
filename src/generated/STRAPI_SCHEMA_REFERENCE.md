@@ -391,6 +391,8 @@ These are the main content types in the Strapi backend.
 | `projects` | `Maybe<ProjectRelationResponseCollection>` |
 | `promotion` | `Maybe<PromotionEntityResponse>` |
 | `publishedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `question` | `Maybe<Scalars['JSON']['output']>` |
+| `questionRef` | `Maybe<Scalars['String']['output']>` |
 | `receiptDeal` | `Maybe<SheirutEntityResponse>` |
 | `rikma_event` | `Maybe<RikmaEventEntityResponse>` |
 | `rikma_stake` | `Maybe<RikmaStakeEntityResponse>` |
@@ -6154,6 +6156,8 @@ Used for creating/updating content.
 | `projects` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `promotion` | `InputMaybe<Scalars['ID']['input']>` |
 | `publishedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `question` | `InputMaybe<Scalars['JSON']['input']>` |
+| `questionRef` | `InputMaybe<Scalars['String']['input']>` |
 | `receiptDeal` | `InputMaybe<Scalars['ID']['input']>` |
 | `rikma_event` | `InputMaybe<Scalars['ID']['input']>` |
 | `rikma_stake` | `InputMaybe<Scalars['ID']['input']>` |
@@ -9261,7 +9265,7 @@ Fields: `and`, `createdAt`, `desc`, `head`, `id`, `not`, `or`, `publishedAt`, `s
 Fields: `and`, `costumers`, `createdAt`, `id`, `not`, `or`, `publishedAt`, `salers`, `updatedAt`
 
 #### DecisionFiltersInput
-Fields: `and`, `archEndsMembership`, `archMashabetahalich`, `archMatanot`, `archMember`, `archMesimabetahalich`, `archOpenMashaabim`, `archOpenMission`, `archScope`, `archSource`, `archWhy`, `archived`, `createdAt`, `decisionName`, `discord`, `drive`, `forums`, `fulfillmentStep`, `github`, `id`, `kind`, `matanot`, `moreHours`, `negoarch`, `negodes`, `negom`, `negopromo`, `negos`, `negostip`, `newCodeLicense`, `newCodeLicenseYears`, `newDormancyDays`, `newFlink`, `newHours`, `newLook`, `newPlaybook`, `newPromoPolicy`, `newSlug`, `newSplitRule`, `newWlink`, `newname`, `newprides`, `newpubdes`, `not`, `or`, `playbookDoc`, `playbookRole`, `pluginChange`, `projects`, `promotion`, `publishedAt`, `receiptDeal`, `rikma_event`, `rikma_stake`, `sale`, `stipFunder`, `stipRecipient`, `stipendPledge`, `stipendProgram`, `swapDeadline`, `swapFrom`, `swapGive`, `swapPlan`, `swapSilence`, `swapStatus`, `swapTake`, `swapTo`, `targetKind`, `timegrama`, `timtoM`, `twitter`, `updatedAt`, `valluesadd`, `valluesles`, `votes`, `vots`, `whatsapp`
+Fields: `and`, `archEndsMembership`, `archMashabetahalich`, `archMatanot`, `archMember`, `archMesimabetahalich`, `archOpenMashaabim`, `archOpenMission`, `archScope`, `archSource`, `archWhy`, `archived`, `createdAt`, `decisionName`, `discord`, `drive`, `forums`, `fulfillmentStep`, `github`, `id`, `kind`, `matanot`, `moreHours`, `negoarch`, `negodes`, `negom`, `negopromo`, `negos`, `negostip`, `newCodeLicense`, `newCodeLicenseYears`, `newDormancyDays`, `newFlink`, `newHours`, `newLook`, `newPlaybook`, `newPromoPolicy`, `newSlug`, `newSplitRule`, `newWlink`, `newname`, `newprides`, `newpubdes`, `not`, `or`, `playbookDoc`, `playbookRole`, `pluginChange`, `projects`, `promotion`, `publishedAt`, `question`, `questionRef`, `receiptDeal`, `rikma_event`, `rikma_stake`, `sale`, `stipFunder`, `stipRecipient`, `stipendPledge`, `stipendProgram`, `swapDeadline`, `swapFrom`, `swapGive`, `swapPlan`, `swapSilence`, `swapStatus`, `swapTake`, `swapTo`, `targetKind`, `timegrama`, `timtoM`, `twitter`, `updatedAt`, `valluesadd`, `valluesles`, `votes`, `vots`, `whatsapp`
 
 #### DeffinitionFiltersInput
 Fields: `and`, `countries`, `createdAt`, `deffinitionName`, `free_people`, `id`, `locale`, `localizations`, `not`, `or`, `projects`, `publishedAt`, `updatedAt`

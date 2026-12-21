@@ -19,6 +19,7 @@ import { parseLook } from '$lib/rikmaLook/look.js';
 import { ruleOf } from '$lib/haluka/splitRule';
 import { standingOrder } from '$lib/decision/rounds';
 import { readToolset } from '$lib/server/plugins/installs';
+import { readQuestionRow } from '$lib/server/decision/question';
 import { decodeRounds, isCounterable, keepTerms, shapeOf, termsFromDecision, type CounterableKind } from '$lib/decision/terms';
 
 const RESTIME_LABELS: Record<string, { he: string; en: string }> = {
@@ -186,6 +187,18 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     };
   }
 
+  // What a tool or a connected site asked: its own title, its fields, and the version on the table.
+  if (kind === 'question') {
+    const read: Run = (qid, vars) => strapi.execute(qid, vars, undefined, context.fetch);
+    const [rounds, row] = await Promise.all([roundsOf(), readQuestionRow(read, String(decisionId)).catch(() => null)]);
+    if (row?.projectIds.includes(String(projectId))) {
+      return {
+        data: { kind: 'question', fieldLabel: row.question.title, currentValue: '', newValue: '', rounds, question: row.question },
+        updateStrategy: { type: 'none' },
+      };
+    }
+  }
+
   // PLAN_AGENT_WORK AW2 — the playbook as it is, and the text on the table.
   if (kind === 'playbook') {
     const pbRes = await strapi
@@ -306,6 +319,11 @@ async function readRounds(
     const p = await strapi.execute('pluginDecisionRead', { id: decisionId }, undefined, context.fetch).catch(() => null);
     if (!p) return null;
     d.pluginChange = p.data?.decision?.data?.attributes?.pluginChange;
+  }
+  if (kind === 'question') {
+    const row = await readQuestionRow((qid, vars) => strapi.execute(qid, vars, undefined, context.fetch), decisionId).catch(() => null);
+    if (!row) return null;
+    d.question = row.question;
   }
   // Names for every value id a version may mention: the proposal's own and
   // the rikma's current ones.

@@ -15,6 +15,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { describeActionError } from '../../lib/server/mcp/actionErrors';
 import { getMcpContext } from '../../lib/server/mcpContext';
+import { DEFAULT_LOCALE, isLocale } from '../../lib/i18n/locales.js';
 import {
   CHECKPOINTS,
   ITEM_TYPES,
@@ -33,6 +34,7 @@ import {
   type Publication
 } from '../../lib/plugins/hosted/promo/model';
 import { PROMO_KEY, promoData, promoPlugin } from '../../lib/plugins/hosted/promo/plugin';
+import { promoQuestion } from '../../lib/plugins/hosted/promo/question';
 import { planPublications, planStats } from '../../lib/plugins/hosted/promo/plan';
 
 const SITE = 'https://www.1lev1.com';
@@ -73,6 +75,25 @@ async function act(key: string, params: Record<string, unknown>): Promise<{ data
   const context = { userId: ctx.userId, jwt: adminToken(), lang: ctx.lang ?? 'he', fetch: ctx.fetchInstance };
   const out: any = await actionService.executeAction(key, params, context as any);
   return out?.success ? { data: out.data ?? {} } : { refusal: refuse(describeActionError(out?.error)) };
+}
+
+/** Where the rikma's vote on an item stands, or null when nobody brought it, or it cannot be read. */
+async function decisionOn(projectId: string, itemId: string) {
+  const ctx = getMcpContext()!;
+  const [{ sendToSer }, { findQuestion, questionView, rikmaOf }] = await Promise.all([
+    import('../../lib/send/sendToSer.js'),
+    import('../../lib/server/decision/question')
+  ]);
+  const run = (qid: string, vars: Record<string, unknown>) => sendToSer(vars, qid, 0, 0, true, ctx.fetchInstance);
+  const [row, rikma] = await Promise.all([findQuestion(run, projectId, { kind: 'plugin', key: PROMO_KEY }, itemId), rikmaOf(run, projectId)]).catch(() => [null, null]);
+  return row && rikma ? questionView(row, rikma.memberIds, projectId) : null;
+}
+
+/** The tracker's own words in the member's language: the decision is read by the whole rikma. */
+async function trackerWords(lang: string | undefined) {
+  const words = (await import(`../../lib/translations/${isLocale(lang) ? lang : DEFAULT_LOCALE}/promo.json`)).default;
+  return (key: string, vars: Record<string, unknown> = {}): string =>
+    String(key.split('.').slice(1).reduce((o: any, k) => o?.[k], words) ?? key).replace(/{{(\w+)}}/g, (_m, k) => String(vars[k] ?? ''));
 }
 
 const save = (projectId: string, records: { kind: string; data: unknown }[]) =>
@@ -187,7 +208,8 @@ export const getPromoItemTool = createTool({
   id: 'getPromoItem',
   description:
     'One item of the promo tracker in full: its script, hook and notes, and every post of it with its measurements over time ' +
-    `and its views at day ${CHECKPOINTS.join(', ')}. Read it before you write its text, publish it or compare how it did.`,
+    `and its views at day ${CHECKPOINTS.join(', ')}. "decision" is the rikma's vote on it, if it was brought to one: open with the ` +
+    'version on the table, or decided. Read it before you write its text, publish it or compare how it did.',
   inputSchema: z.object({ projectId, itemId }),
   execute: async ({ projectId, itemId }) => {
     const { data, refusal } = await read(projectId);
@@ -198,6 +220,7 @@ export const getPromoItemTool = createTool({
       success: true,
       note: NOTE,
       item,
+      decision: await decisionOn(projectId, item.id),
       publications: data.pubs
         .filter((p) => p.item === item.id)
         .map((p) => ({
@@ -252,6 +275,27 @@ export const savePromoItemTool = createTool({
     const out = await save(projectId, [{ kind: 'item', data: item }]);
     if (out.refusal) return out.refusal;
     return { success: true, itemId: item.id, created: !before, page: itemUrl(projectId, item.id) };
+  }
+});
+
+export const proposePromoItemTool = createTool({
+  id: 'proposePromoItem',
+  description:
+    "Bring an item of the promo tracker to the rikma's decision before it goes up: its planned date, opening line and text are on " +
+    'the table, and members approve or propose another version. It carries the yes of the member you act for, so show them the item ' +
+    'first and call this only when they ask for it. Once agreed, the item is "ready" with what was agreed. An item already on the ' +
+    'table returns that vote. Read where it stands with getPromoItemTool.',
+  inputSchema: z.object({ projectId, itemId }),
+  execute: async ({ projectId, itemId }) => {
+    const { data, refusal } = await read(projectId);
+    if (!data) return refusal!;
+    const item = data.items.find((i) => i.id === itemId);
+    if (!item) return refuse(`No item ${itemId} in this rikma's promo tracker.`);
+    if (item.status === 'published' || item.status === 'archived') return refuse(`This item is already ${item.status}.`);
+    const question = promoQuestion(item, await trackerWords(getMcpContext()?.lang), itemUrl(projectId, item.id));
+    const out = await act('proposeQuestion', { projectId, pluginKey: PROMO_KEY, externalId: item.id, question, again: true });
+    if (out.refusal) return out.refusal;
+    return { success: true, alreadyAsked: !out.data.created, decision: out.data.decision, page: itemUrl(projectId, item.id) };
   }
 });
 

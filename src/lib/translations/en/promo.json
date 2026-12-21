@@ -171,5 +171,21 @@
     "done": "{{count}} records saved",
     "nothing": "No new rows found here. There has to be a header row, and a link or a video id in every row.",
     "badJson": "This looks like JSON, but we could not read it."
+  },
+  "decide": {
+    "title": "The rikma’s approval",
+    "question": "Publish \"{{title}}\"",
+    "explain": "The members approve it, or propose another date, opening line or text. What you agree on is saved here, and the item moves to \"Ready to post\".",
+    "ask": "Bring it to the rikma",
+    "again": "Bring it to the rikma again",
+    "sent": "It is with the rikma, with your approval on it",
+    "approved": "Approved. The item is ready to post",
+    "failed": "We could not bring this to the rikma. You can try again.",
+    "open": "The vote is open. Approved so far: {{yes}} of {{members}}.",
+    "silence": "Whoever has not answered by {{date}} is counted as agreeing.",
+    "toVote": "To the vote",
+    "approvedOn": "The rikma approved on {{date}}.",
+    "leftOn": "On {{date}} the rikma decided to leave it as it is.",
+    "see": "See the decision"
   }
 }

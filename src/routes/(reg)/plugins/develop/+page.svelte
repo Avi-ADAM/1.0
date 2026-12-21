@@ -10,11 +10,14 @@
   import { executeAction } from '$lib/client/actionClient';
   import { catalogKey, normalizeCatalogEntry } from '$lib/plugins/catalog';
   import { PLUGIN_DOORS } from '$lib/plugins/types';
+  import { pluginPrompt, sitePrompt } from '$lib/plugins/agentPrompts';
+  import PromptCard from '$lib/components/plugins/PromptCard.svelte';
+  import { PUBLIC_API_ORIGIN } from '$lib/platform/index.js';
 
   let { data } = $props();
 
   const GUIDE = 'https://github.com/Avi-ADAM/1.0/blob/main/docs/HOWTO_ADD_PLUGIN.md';
-  const PARTS = ['screens', 'records', 'agents', 'consent'] as const;
+  const PARTS = ['screens', 'records', 'decisions', 'agents', 'consent'] as const;
 
   const EMPTY = { slug: '', name: '', description: '', page: '', icon: '', source: '', door: '' };
   let form = $state({ ...EMPTY });
@@ -77,6 +80,15 @@
       <h1 class="text-4xl font-extrabold leading-tight text-goldink sm:text-5xl">{$t('store.dev.title')}</h1>
       <p class="text-lg">{$t('store.dev.intro')}</p>
     </header>
+
+    <section class="flex flex-col gap-4">
+      <h2 class="text-2xl font-extrabold">{$t('store.dev.prompt.title')}</h2>
+      <p>{$t('store.dev.prompt.text')}</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <PromptCard title={$t('store.dev.prompt.plugin.title')} text={$t('store.dev.prompt.plugin.text')} prompt={pluginPrompt()} />
+        <PromptCard title={$t('store.dev.prompt.site.title')} text={$t('store.dev.prompt.site.text')} prompt={sitePrompt({ api: PUBLIC_API_ORIGIN })} />
+      </div>
+    </section>
 
     <section class="flex flex-col gap-4">
       <h2 class="text-2xl font-extrabold">{$t('store.dev.partsTitle')}</h2>

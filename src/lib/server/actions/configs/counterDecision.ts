@@ -24,6 +24,7 @@ import { ActionError } from '../errors.js';
 import { calcDeadlineMs } from './actionUtils.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { runAs } from '$lib/server/haluka/splitSchedule';
+import { questionView, readQuestionRow, rikmaOf } from '$lib/server/decision/question';
 import { nextOrder, standingOrder, standingVotes, voterOf } from '$lib/decision/rounds';
 import {
   encodeRound,
@@ -65,6 +66,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (kind === 'plugin') {
     d.pluginChange = (await run('pluginDecisionRead', { id: decisionId }))?.data?.decision?.data?.attributes?.pluginChange;
   }
+  if (kind === 'question') d.question = (await readQuestionRow(run, decisionId))?.question;
   const project = (d.projects?.data ?? []).find((p: any) => String(p.id) === projectId);
   if (!project) throw new ActionError('NOT_FOUND', 'The proposal is not of this rikma');
   const pa = project.attributes ?? {};
@@ -74,7 +76,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     throw new ActionError('FORBIDDEN', 'Only a member of the rikma may counter this proposal');
   }
 
-  const terms = params.keep === true ? keepTerms(kind, pa, d) : normalizeTerms(kind, params.terms);
+  const terms = params.keep === true ? keepTerms(kind, pa, d) : normalizeTerms(kind, params.terms, d);
   if (!terms) throw new ActionError('VALIDATION_FAILED', 'Not a valid version for this proposal');
 
   const standing = termsFromDecision(kind, d);
@@ -113,9 +115,10 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     }
   ];
 
-  await run(kind === 'plugin' ? 'pluginDecisionCounter' : 'decisionRoundCounter', {
+  const write = kind === 'plugin' ? 'pluginDecisionCounter' : kind === 'question' ? 'questionCounter' : 'decisionRoundCounter';
+  await run(write, {
     id: decisionId,
-    ...termsToDecisionVars(kind, terms),
+    ...termsToDecisionVars(kind, terms, d),
     vots: nextVots,
     negodes: history
   });
@@ -128,6 +131,14 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     await run('35updateTimeGrama', { id: String(tg.id), date: deadline.toISOString(), done: false });
   } else {
     await run('32createTimeGrama', { whatami: 'decision', decision: decisionId, date: deadline.toISOString() });
+  }
+
+  if (kind === 'question' && d.question?.source?.kind === 'site') {
+    // Not awaited: whether the site answers is nothing to the member who countered.
+    // Loaded here: the webhooks' module reaches the action registry, which holds this file.
+    void Promise.all([readQuestionRow(run, decisionId), rikmaOf(run, projectId), import('$lib/server/webhooks/questionEvents')])
+      .then(([row, rikma, { tellSite }]) => row && rikma && tellSite('decision.countered', projectId, questionView(row, rikma.memberIds, projectId), run, context.fetch))
+      .catch((e) => console.warn('[counterDecision] the site was not told:', e?.message));
   }
 
   return {
@@ -147,12 +158,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const counterDecisionConfig: ActionConfig = {
   key: 'counterDecision',
   description:
-    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook, tools) with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
+    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook, tools) or a tool's or site's question with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },
     decisionId: { type: 'string', required: true },
-    terms: { type: 'object', required: false, description: '{ text } | { restime } | { license, openYears } | { ids } | { picId } | { changes }' },
+    terms: { type: 'object', required: false, description: '{ text } | { restime } | { license, openYears } | { ids } | { picId } | { changes } | { answer: { go, values } }' },
     keep: { type: 'boolean', required: false, description: 'Counter with what the rikma has today' },
     why: { type: 'string', required: false, description: 'Why this version (shown to the rikma)' }
   },

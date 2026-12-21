@@ -122,6 +122,8 @@
   let counterOpen = $state(false);
   /** PLAN_PLUGINS: the rikma's tools, to name one of its own. */
   let decisionToolset = $state(null);
+  /** @type {import('$lib/decision/question').Question | null} what a tool or a site asked */
+  let decisionQuestion = $state(null);
   /** The steps of a tools proposal in words; null while this is not one, or is not read yet. */
   let changeLines = $derived(
     kind === 'plugin' && decisionRounds
@@ -190,6 +192,7 @@
             openmissionName = $t('lev.list.decision.plugin');
             decisionToolset = result.data.toolset ?? null;
           }
+          decisionQuestion = result.data.question ?? null;
           // PLAN_EVENTS_WEBINARS: an event page about to go public.
           if (kind === 'event') {
             openmissionName = $t('lev.list.decision.event');
@@ -536,7 +539,6 @@
 
   {askwant}
   {timegramaDate}
-  {restime}
   {deadline}
   {noofusersWaiting}
   {noofusersOk}
@@ -548,6 +550,7 @@
   lookProposal={decisionLook}
   previewHref={decisionPreviewHref}
   {changeLines}
+  question={decisionQuestion}
 />
 
 {#if counterOpen && decisionRounds}
@@ -555,6 +558,7 @@
     {kind}
     rounds={decisionRounds}
     toolset={decisionToolset}
+    question={decisionQuestion}
     decisionId={askId}
     {projectId}
     title={openmissionName}

@@ -171,5 +171,21 @@
     "done": "{{count}} registros guardados",
     "nothing": "No hemos encontrado filas nuevas. Hace falta una fila de cabecera y, en cada fila, un enlace o el id del vídeo.",
     "badJson": "Parece JSON, pero no hemos podido leerlo."
+  },
+  "decide": {
+    "title": "La aprobación de la rikma",
+    "question": "Publicar \"{{title}}\"",
+    "explain": "Los miembros lo aprueban, o proponen otra fecha, otra frase inicial u otro texto. Lo que acuerden se guarda aquí, y el elemento pasa a \"Listo para publicar\".",
+    "ask": "Llevarlo a la rikma",
+    "again": "Llevarlo de nuevo a la rikma",
+    "sent": "La propuesta está en la rikma, con tu aprobación",
+    "approved": "Aprobado. El elemento está listo para publicar",
+    "failed": "No pudimos llevar esto a la rikma. Puedes intentarlo de nuevo.",
+    "open": "La votación está abierta. Aprobaciones hasta ahora: {{yes}} de {{members}}.",
+    "silence": "Quien no responda antes del {{date}} se considera de acuerdo.",
+    "toVote": "Ir a la votación",
+    "approvedOn": "La rikma lo aprobó el {{date}}.",
+    "leftOn": "El {{date}} la rikma decidió dejarlo como está.",
+    "see": "Ver la decisión"
   }
 }

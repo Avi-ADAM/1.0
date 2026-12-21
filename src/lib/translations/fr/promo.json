@@ -171,5 +171,21 @@
     "done": "{{count}} fiches enregistrées",
     "nothing": "Aucune ligne nouvelle ici. Il faut une ligne d’en-têtes et, sur chaque ligne, un lien ou l’identifiant de la vidéo.",
     "badJson": "Cela ressemble à du JSON, mais nous n’avons pas pu le lire."
+  },
+  "decide": {
+    "title": "L’accord de la rikma",
+    "question": "Publier « {{title}} »",
+    "explain": "Les membres approuvent, ou proposent une autre date, une autre accroche ou un autre texte. Ce que vous convenez est enregistré ici, et l’élément passe à « Prêt à publier ».",
+    "ask": "Le soumettre à la rikma",
+    "again": "Le soumettre de nouveau à la rikma",
+    "sent": "La proposition est chez la rikma, avec votre accord",
+    "approved": "Approuvé. L’élément est prêt à publier",
+    "failed": "Impossible de soumettre cela à la rikma. Vous pouvez réessayer.",
+    "open": "Le vote est ouvert. Accords pour l’instant : {{yes}} sur {{members}}.",
+    "silence": "Qui n’a pas répondu d’ici le {{date}} est réputé d’accord.",
+    "toVote": "Voir le vote",
+    "approvedOn": "La rikma a donné son accord le {{date}}.",
+    "leftOn": "Le {{date}}, la rikma a décidé de laisser tel quel.",
+    "see": "Voir la décision"
   }
 }

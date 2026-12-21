@@ -32,6 +32,7 @@ import { signPromoDecision } from '$lib/server/promotions/decision';
 import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
 import { applySplitRuleDecision } from '$lib/server/haluka/splitSchedule';
 import { applyPluginDecision } from '$lib/server/plugins/installs';
+import { settleQuestion } from '$lib/server/decision/question';
 import { decisionToAmend, amendToStrapiWrite, type Amend } from '$lib/consent/specs/projectAmend';
 import { applyEventDecision } from '$lib/server/events/publish';
 import { applyPlaybookDecision } from '$lib/server/playbooks/store';
@@ -590,6 +591,19 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
         );
       } catch (e) {
         console.error('[voteOnDecision:plugin] approved but not applied:', { decisionId, error: e });
+      }
+    } else if (kind === 'question') {
+      // What a tool or a connected site asked — the same way back the restime-silence path uses.
+      try {
+        await settleQuestion(
+          (qid, vars) => strapi.execute(qid, vars as Record<string, any>, undefined, context.fetch),
+          String(decisionId),
+          String(projectId),
+          'vote',
+          { fetch: context.fetch, memberIds },
+        );
+      } catch (e) {
+        console.error('[voteOnDecision:question] decided, but the asker was not told:', { decisionId, error: e });
       }
     } else if (kind === 'event') {
       // PLAN_EVENTS_WEBINARS — the same applier the restime-silence path uses.

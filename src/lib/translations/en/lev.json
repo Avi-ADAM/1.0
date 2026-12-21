@@ -1487,5 +1487,19 @@
       "name": "Add your skills",
       "hint": "So offers that fit you arrive here by themselves"
     }
+  },
+  "question": {
+    "askedBy": "Brought by {{name}}",
+    "see": "See it at {{host}}",
+    "leaveOnTable": "On the table: leave it as it is.",
+    "leave": "Leave it as it is",
+    "go": "Go ahead with it",
+    "today": "Today: {{value}}",
+    "unset": "Not set",
+    "yes": "Yes",
+    "no": "No",
+    "counterIntro": "There is no \"no\" here. Propose another version, or propose leaving it as it is. That is a version too, and the rikma signs it like any other.",
+    "needsFirst": "Nobody has approved it yet. Silence counts as consent only after the first approval.",
+    "seeItem": "See it in full"
   }
 }

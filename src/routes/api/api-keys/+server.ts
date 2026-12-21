@@ -8,6 +8,7 @@ import { invalidateWebhookTargets } from '$lib/server/webhooks/targets';
 import { normalizeOrigin, publicLeadKeyRefusal } from '$lib/server/leadsApi';
 
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
+import { DECISIONS_CREATE_SCOPE, DECISIONS_READ_SCOPE } from '$lib/decision/scopes';
 
 // The original rikma-scoped key: one per (rikma, user), fixed name and scope.
 // Kept verbatim so the existing sales panel — which posts only `{ projectId }`
@@ -41,7 +42,11 @@ const GRANTABLE_SCOPES = [
   'leads:create',
   'leads:read',
   // A browser form's key (§5.2, L5): alone on its key, with the site's origins.
-  'leads:create:public'
+  'leads:create:public',
+  // A connected site asks the rikma to decide, and reads what it decided
+  // (docs/HOWTO_CONNECT_SITE.md) — a server's scopes.
+  DECISIONS_CREATE_SCOPE,
+  DECISIONS_READ_SCOPE
 ] as const;
 
 /** Callbacks must be absolute http(s) — a relative or exotic URL is a config bug. */

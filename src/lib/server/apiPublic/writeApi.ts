@@ -130,7 +130,7 @@ export interface WriteArgs {
  * order, throwing the same HttpErrors the endpoints always threw (so a legacy
  * caller sees no difference at all).
  */
-async function authenticateWrite(
+export async function authenticateWrite(
   request: Request,
   opts: {
     /** One scope, or several of which any one will do. */
@@ -197,7 +197,7 @@ function keyOrResponse(
  * read API's envelope (`{ error: { code } }`), which is what an integration
  * built against §5.6 already parses.
  */
-function assertPathTenant(
+export function assertPathTenant(
   key: VerifiedApiKey,
   pathProjectId: string | null | undefined
 ): Response | null {
@@ -240,7 +240,7 @@ function markLegacy(
   return new Response(response.body, { status: response.status, headers });
 }
 
-const actionContext = (
+export const actionContext = (
   userId: string,
   fetchFn?: typeof fetch
 ): ActionContext => ({

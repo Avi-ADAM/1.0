@@ -2,6 +2,7 @@
  * The promo tracker as a hosted plugin: what its three kinds of record may hold.
  */
 import type { HostedPlugin, HostedRecord } from '../types';
+import { agreedItem } from './question';
 import {
   ITEM_TYPES,
   METRICS,
@@ -127,6 +128,13 @@ export const promoPlugin: HostedPlugin = {
       ...snaps.map((s) => ({ kind: 'snap', id: s.id })),
       ...(ref.kind === 'item' ? pubs.map((p) => ({ kind: 'pub', id: p })) : [])
     ];
+  },
+  // An item was brought to the rikma under its own id (./question).
+  onDecision: ({ externalId, go, values }, all) => {
+    const item = promoData(all).items.find((i) => i.id === externalId);
+    const agreed = go && item ? agreedItem(item, values) : null;
+    const data = agreed && normalizeItem({ ...agreed });
+    return data ? [{ kind: 'item', data: record(data)! }] : [];
   }
 };
 

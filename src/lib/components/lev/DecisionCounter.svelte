@@ -13,7 +13,10 @@
   import { untrack } from 'svelte';
   import { Portal } from 'bits-ui';
   import { toast } from 'svelte-sonner';
-  import { t, isRtl } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { intlOf } from '$lib/i18n/locales.js';
+  import { answerText } from '$lib/decision/questionText';
+  import QuestionFields from './QuestionFields.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { describeChange } from '$lib/plugins/toolset';
   import RichText from '$lib/celim/ui/richText.svelte';
@@ -29,8 +32,8 @@
    * @typedef {{ shape: string, standingOrder: number, terms: any, keep: any, history: RoundRecord[], valueNames: Record<string, string> }} Rounds
    */
 
-  /** @type {{ kind: string, rounds: Rounds, toolset?: import('$lib/plugins/types').Toolset | null, decisionId: any, projectId: any, title?: string, onClose: () => void, onDone: (data: any) => void }} */
-  let { kind, rounds, toolset = null, decisionId, projectId, title = '', onClose, onDone } = $props();
+  /** @type {{ kind: string, rounds: Rounds, toolset?: import('$lib/plugins/types').Toolset | null, question?: import('$lib/decision/question').Question | null, decisionId: any, projectId: any, title?: string, onClose: () => void, onDone: (data: any) => void }} */
+  let { kind, rounds, toolset = null, question = null, decisionId, projectId, title = '', onClose, onDone } = $props();
 
   const RESTIMES = ['feh', 'sth', 'nsh', 'sevend'];
   const LICENSES = ['none', 'mit', 'apache', 'rikma', 'rikmaDelayed', 'rikmaShared', 'rikmaSharedDelayed'];
@@ -53,6 +56,14 @@
       )
     ).values()
   ]);
+  // A tool's or a site's question: its own fields. "Leave it" carries no values,
+  // so whoever answers it starts from the last version that had some.
+  let values = $state(
+    untrack(() => {
+      const versions = [rounds?.terms, ...[...(rounds?.history ?? [])].reverse().map((r) => r.terms)].map((v) => v?.answer);
+      return { ...versions.find((a) => a?.go)?.values };
+    })
+  );
   // Another logo: uploaded here, sent as its file id (N3).
   let picId = $state(/** @type {string | null} */ (null));
   let picUrl = $state('');
@@ -63,6 +74,10 @@
   let shape = $derived(rounds?.shape ?? 'text');
   let proposedIds = $derived(rounds?.terms?.ids ?? []);
   let previous = $derived([...(rounds?.history ?? [])].reverse());
+  /** Already on the table: "keep it as it is" is then answered with a yes. */
+  let left = $derived(rounds?.terms?.answer?.go === false);
+  /** A look has no form here, and a plain yes-or-no question has no parameter to change. */
+  let mayPropose = $derived(shape === 'question' ? left || !!question?.fields.length : shape !== 'look');
 
   function nameOfValue(/** @type {string} */ id) {
     return rounds?.valueNames?.[String(id)] ?? `#${id}`;
@@ -87,6 +102,7 @@
         ? terms.changes.map((/** @type {any} */ c) => describeChange($t, c, toolset)).join(' · ')
         : $t('moach.tools.change.none');
     }
+    if (terms.answer) return question ? answerText($t, question, terms.answer, intlOf($locale)) : '';
     if ('picId' in terms) return $t('lev.decisionCounter.logoVersion');
     if ('look' in terms) return $t('lev.decisionCounter.lookVersion');
     return '';
@@ -136,6 +152,8 @@
         return { license, openYears: isDelayedLicense(license) ? Number(openYears) : null };
       case 'ids':
         return { ids };
+      case 'question':
+        return { answer: { go: true, values: $state.snapshot(values) } };
       case 'plugins':
         return { changes: steps.filter((c) => keys.includes(c.key)) };
       default:
@@ -190,7 +208,7 @@
     <div class="dc-card" role="dialog" aria-modal="true" aria-labelledby="dc-title">
       <h3 id="dc-title" class="dc-title">{$t('lev.decisionCounter.title')}</h3>
       {#if title}<p class="dc-what">{title}</p>{/if}
-      <p class="dc-sub">{$t('lev.decisionCounter.intro')}</p>
+      <p class="dc-sub">{$t(shape === 'question' ? 'lev.question.counterIntro' : 'lev.decisionCounter.intro')}</p>
 
       {#if previous.length > 0}
         <details class="dc-history">
@@ -268,6 +286,8 @@
             </label>
           {/each}
         </fieldset>
+      {:else if shape === 'question' && question}
+        <QuestionFields fields={question.fields} bind:values />
       {:else if shape === 'pic'}
         <label class="dc-label">
           {uploading ? $t('lev.decisionCounter.picUploading') : $t('lev.decisionCounter.picUpload')}
@@ -287,12 +307,16 @@
 
       <div class="dc-actions">
         <button class="dc-btn dc-cancel" onclick={() => onClose?.()}>{$t('lev.decisionCounter.cancel')}</button>
-        <button class="dc-btn dc-keep" onclick={() => send(true)} disabled={busy}>
-          {$t('lev.decisionCounter.keep')}
-        </button>
-        {#if shape !== 'look'}
+        {#if !left}
+          <button class="dc-btn dc-keep" onclick={() => send(true)} disabled={busy}>
+            {$t('lev.decisionCounter.keep')}
+          </button>
+        {/if}
+        {#if mayPropose}
           <button class="dc-btn dc-send" onclick={() => send(false)} disabled={busy || uploading || (shape === 'pic' && !picId)}>
-            {busy ? $t('lev.decisionCounter.sending') : $t('lev.decisionCounter.send')}
+            {busy
+              ? $t('lev.decisionCounter.sending')
+              : $t(shape === 'question' && !question?.fields.length ? 'lev.question.go' : 'lev.decisionCounter.send')}
           </button>
         {/if}
       </div>

@@ -3077,6 +3077,8 @@ export type Decision = {
   projects?: Maybe<ProjectRelationResponseCollection>;
   promotion?: Maybe<PromotionEntityResponse>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  question?: Maybe<Scalars['JSON']['output']>;
+  questionRef?: Maybe<Scalars['String']['output']>;
   receiptDeal?: Maybe<SheirutEntityResponse>;
   rikma_event?: Maybe<RikmaEventEntityResponse>;
   rikma_stake?: Maybe<RikmaStakeEntityResponse>;
@@ -3263,6 +3265,8 @@ export type DecisionFiltersInput = {
   projects?: InputMaybe<ProjectFiltersInput>;
   promotion?: InputMaybe<PromotionFiltersInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
+  question?: InputMaybe<JsonFilterInput>;
+  questionRef?: InputMaybe<StringFilterInput>;
   receiptDeal?: InputMaybe<SheirutFiltersInput>;
   rikma_event?: InputMaybe<RikmaEventFiltersInput>;
   rikma_stake?: InputMaybe<RikmaStakeFiltersInput>;
@@ -3339,6 +3343,8 @@ export type DecisionInput = {
   projects?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   promotion?: InputMaybe<Scalars['ID']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  question?: InputMaybe<Scalars['JSON']['input']>;
+  questionRef?: InputMaybe<Scalars['String']['input']>;
   receiptDeal?: InputMaybe<Scalars['ID']['input']>;
   rikma_event?: InputMaybe<Scalars['ID']['input']>;
   rikma_stake?: InputMaybe<Scalars['ID']['input']>;
@@ -3846,6 +3852,7 @@ export enum Enum_Decision_Kind {
   PromoPolicy = 'promoPolicy',
   Promotion = 'promotion',
   Pubdes = 'pubdes',
+  Question = 'question',
   RikmaStake = 'rikmaStake',
   SaleClaim = 'saleClaim',
   ShiftSwap = 'shiftSwap',

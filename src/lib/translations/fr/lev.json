@@ -1487,5 +1487,19 @@
       "name": "Ajouter vos compétences",
       "hint": "Pour que les offres qui vous correspondent arrivent ici d’elles-mêmes"
     }
+  },
+  "question": {
+    "askedBy": "Vient de {{name}}",
+    "see": "Voir sur {{host}}",
+    "leaveOnTable": "Sur la table : laisser les choses telles quelles.",
+    "leave": "Laisser tel quel",
+    "go": "Le faire",
+    "today": "Aujourd’hui : {{value}}",
+    "unset": "Non défini",
+    "yes": "Oui",
+    "no": "Non",
+    "counterIntro": "Il n’y a pas de « non » ici. Proposez une autre version, ou proposez de laisser tel quel. C’est aussi une version, et la rikma la signe comme les autres.",
+    "needsFirst": "Personne n’a encore approuvé. Le silence vaut accord seulement après la première approbation.",
+    "seeItem": "Voir en entier"
   }
 }
