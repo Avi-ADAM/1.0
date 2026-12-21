@@ -266,7 +266,7 @@ export class ActionService {
           String(params.projectId)
         );
         if (!isPluginOn(tools, plugin)) {
-          throw new ActionError('TOOL_OFF', 'The rikma put this tool away. Propose bringing it back to start something new with it.', {
+          throw new ActionError('TOOL_OFF', 'This tool is not on in the rikma. Propose adding it, or bringing it back, to start something new with it.', {
             plugin,
             projectId: String(params.projectId)
           });

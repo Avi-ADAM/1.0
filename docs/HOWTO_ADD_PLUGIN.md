@@ -1,0 +1,190 @@
+# How to write a plugin for the 1lev1 store
+
+A **plugin** is a tool a rikma (a partnership on 1lev1) chooses to add. You write
+the code and send it as a pull request. Once 1lev1 approves it, it runs on our
+server and appears in the store at `/plugins`.
+
+**You need no server, no domain and no API key of your own.** Your plugin's
+screens are pages of the site, its data is kept in the rikma, and its MCP tools
+answer at the MCP address members already use.
+
+The promo tracker (`promo`) is the first store plugin and the example throughout.
+
+> Is your tool already running on a site of your own, and does it have to stay
+> there? That is the other kind: register its address at `/plugins/develop` and
+> it opens inside the rikma in a closed frame. See "An outside tool" at the end.
+
+## What the platform already does for you
+
+| You get | Because of |
+|---|---|
+| Adding and removing by the rikma's consent (at once when a rikma has one member) | `proposeRikmaTools` |
+| Your screens and MCP tools closed in a rikma that did not add you | the moach layout, `mcp/guard.ts` |
+| Storage: no new collection, query or write action | `plugin-record`, `saveHostedRecords`, `deleteHostedRecord` |
+| Screens that update when another member, or an agent, saves something | the `plugin:<rikma>-<key>` realtime scope |
+| A store page | the `store` part of your manifest |
+
+## The files
+
+For a plugin called `<key>` (short, lowercase, never changed after release):
+
+| File | What goes in it |
+|---|---|
+| `src/lib/plugins/builtin.ts` | the manifest: one entry |
+| `src/lib/plugins/hosted/<key>/plugin.ts` | what each kind of record may hold |
+| `src/lib/plugins/hosted/index.ts` | one line that registers it |
+| `src/lib/plugins/hosted/<key>/*.ts` | your own logic, pure and tested |
+| `src/routes/(reg)/moach/[projectId]/<tool>/` | the screens |
+| `src/lib/moach/nav.ts` | which door of the rikma your screen stands behind |
+| `src/mastra/tools/<key>Tools.ts` and `src/lib/server/mcp/toolManifest.ts` | MCP tools (optional) |
+| `src/lib/translations/<locale>/<key>.json`, `store.json`, `moach.json` | the words, in all 8 languages |
+
+## 1. The manifest
+
+```ts
+// src/lib/plugins/builtin.ts
+{
+  kind: 'builtin',
+  key: 'promo',
+  tools: ['promo'],                       // moach screens: /moach/<id>/promo
+  mcpTools: ['getPromoOverviewTool', …],  // answer only where the plugin is on
+  startActions: ['refreshPromoYoutube'],  // actions of your own that start something new
+  byDefault: 'off',                       // always, for a store plugin
+  store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', adds: ['board', 'publications', 'growth', 'agents'] }
+}
+```
+
+`startActions` lists only what **starts** something. An action that answers,
+closes or pays an existing commitment is never listed: putting a tool away must
+not strand anybody. Most plugins need no action of their own.
+
+## 2. The records
+
+A record is an `id` you choose, a `kind`, and up to 16 KB of JSON. A plugin may
+keep up to 20,000 records in a rikma. Say what each kind may hold:
+
+```ts
+// src/lib/plugins/hosted/<key>/plugin.ts
+// (shortened)
+export const promoPlugin: HostedPlugin = {
+  key: 'promo',
+  kinds: { item: normalizeItem, pub: normalizePublication, snap: normalizeSnapshot },
+  dependents: (ref, all) => …   // what is deleted together with a record
+};
+```
+
+Each function takes whatever was sent and returns a clean record, or `null` when
+it is not one. **It is the only gate**, and it runs on every write and every read:
+
+- build the result field by field; never spread the input into it;
+- cut long text, and check dates, numbers and enums;
+- accept only `http(s)` addresses (`webUrl` in `promo/plugin.ts`): a member will
+  click them;
+- it must accept its own output.
+
+Prefer many small records to one big one. Two members who save different records
+at the same moment never overwrite each other; two who save the same record do.
+
+Reading, on the server:
+
+```ts
+await parent();                                   // the moach layout refuses non-members
+depends(hostedKey(params.projectId, KEY));        // reload when somebody saves
+const all = await readHosted(run, params.projectId, myPlugin);
+```
+
+Saving, from a screen: `saveRecords(projectId, key, records)` and
+`deleteRecord(…)` from `$lib/plugins/hosted/client`.
+
+Go through these functions only, never straight to Strapi. Where records live may
+change (`docs/inprogress/PLAN_PLUGINS.md`), and then your plugin will not have to.
+
+## 3. The screens
+
+Copy the shape of `src/routes/(reg)/moach/[projectId]/promo/`.
+
+- Add the screen to a door in `src/lib/moach/nav.ts`.
+- A rikma may put your plugin away while somebody is reading. Take
+  `isPluginOn(data.toolset, KEY)` and hide what writes when it is off.
+- Use the theme's colors (`bg-surface`, `text-surfaceInk`, `text-goldink`, …), so
+  both themes and dark mode work.
+- Layout is logical (`ms-`, `text-start`), never left or right: Hebrew and Arabic
+  read from the right. `dir="auto"` goes only on text a member wrote.
+
+## 4. Tools for agents (optional)
+
+An MCP tool lets a member's own agent use the plugin. Write it with `createTool`
+(see `src/mastra/tools/promoTools.ts`), then add a row to `toolManifest.ts`:
+
+```ts
+getPromoOverviewTool: { tool: getPromoOverviewTool, title: 'Promo tracker: overview', tier: 'read', project: 'member' },
+```
+
+- `project: 'member'` makes the guard check that the caller belongs to the rikma
+  and that the rikma added the plugin. The tool must take a `projectId`.
+- Writes go through `saveHostedRecords`, with `tier: 'rikmaWrite'`.
+- Say in the description what the tool changes, and return refusals the agent can
+  act on ("link not found: …") instead of throwing.
+- Never ask for a member's password or token for another service. The agent uses
+  the member's own connections and hands in the result, as the promo tracker does.
+
+## 5. The words
+
+Every word goes through `$t()`, in all eight languages
+(he, en, ar, ru, es, fr, zh, hi). Not a speaker? Write English, copy it to the
+rest, and say so in the pull request.
+
+- `<key>.json`: your screens. Register the namespace in
+  `src/lib/translations/routes.js`, for your route only.
+- `store.json` → `p.<key>`: `title`, `tagline`, `about`, `ask` (what a member can
+  tell their agent), `agentNote`, and `adds.<name>.{title,text}` for each name in
+  the manifest's `adds`.
+- `moach.json` → `layout.<tool>` and `nav.desc.<tool>`: the name and the one-line
+  description in the rikma's menu.
+
+The partnership is called *rikma* in every language. See "Terminology" in
+`CLAUDE.md`.
+
+## 6. Before you send it
+
+```bash
+npm run check          # types
+npm test
+npm run check:i18n && npm run check:locales && npm run check:dir && npm run check:ui-hebrew
+```
+
+`src/lib/plugins/plugins.test.ts` fails when a screen belongs to no plugin, and
+`toolManifest.test.ts` when an MCP tool is not declared.
+
+Send a pull request to `main` that says what the plugin is for, what it keeps and
+which outside services it calls, if any.
+
+## What we look at when we approve
+
+Approved code runs on the server next to the platform's own credentials. That is
+why it is read line by line, and why nothing is loaded that did not pass a review.
+
+1. **Data.** Only this rikma's records, only through the functions above.
+2. **The network.** Every outside call is declared and has a timeout, a fixed host
+   and no member data that the rikma did not ask to send.
+3. **Secrets and packages.** No environment variable or new dependency without a
+   reason in the pull request.
+4. **Consent.** Whatever puts work, money or an obligation on another member goes
+   through the platform's existing actions and waits for them. A plugin never
+   votes, approves or pays.
+5. **Leaving.** The rikma can put it away at any time, and nothing breaks.
+
+An update is another pull request. Rikmas that added the plugin get it with the
+next release.
+
+## An outside tool
+
+A tool that must run on your side is registered by its address at
+`/plugins/develop`. It is listed after a decision in the 1lev1 rikma, and opens in
+a sandboxed frame at `/moach/<id>/x/<key>`.
+
+It has to be on an origin other than 1lev1's, because the frame is allowed to keep
+its own cookies and storage; on our domain it would share the members' sign-in.
+The frame receives a short token (15 minutes) that says which rikma and member are
+looking, to be checked against `/.well-known/1lev1-plugin-keys.json`. With it the
+page can keep records at `/api/v1/plugin-records`, under the same limits.

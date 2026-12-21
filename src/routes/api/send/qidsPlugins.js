@@ -13,16 +13,34 @@ export const pluginQids = {
     pluginInstalls(filters: { project: { id: { eq: $pid } } }, pagination: { limit: 200 }) { data { ${INSTALL} } }
   }`,
 
-  // What was put away in any of one member's rikmas — the MCP tool list hides a
-  // tool only when it is off in all of them.
-  pluginRemovedForUser: `query PluginRemovedForUser($uid: ID!) {
+  // What was put away or added in any of one member's rikmas — the MCP tool list
+  // hides a tool only when it is off in all of them.
+  pluginChoicesOfUser: `query PluginChoicesOfUser($uid: ID!) {
     usersPermissionsUser(id: $uid) { data { id attributes {
       projects_1s(pagination: { limit: -1 }) { data { id } }
     } } }
-    pluginInstalls(
-      filters: { state: { eq: "removed" }, project: { user_1s: { id: { eq: $uid } } } }
-      pagination: { limit: -1 }
-    ) { data { id attributes { pluginKey project { data { id } } } } }
+    pluginInstalls(filters: { project: { user_1s: { id: { eq: $uid } } } }, pagination: { limit: -1 }) {
+      data { id attributes { pluginKey state project { data { id } } } }
+    }
+  }`,
+
+  // The store page: the member's rikmas, what each one chose, and what is on the
+  // table there, so "add to a rikma" says where it already is.
+  pluginStoreOfUser: `query PluginStoreOfUser($uid: ID!) {
+    usersPermissionsUser(id: $uid) { data { id attributes {
+      projects_1s(pagination: { limit: -1 }) { data { id attributes {
+        projectName
+        profilePic { data { attributes { url formats } } }
+        user_1s(pagination: { limit: -1 }) { data { id } }
+      } } }
+    } } }
+    pluginInstalls(filters: { project: { user_1s: { id: { eq: $uid } } } }, pagination: { limit: -1 }) {
+      data { id attributes { pluginKey state project { data { id } } } }
+    }
+    decisions(
+      filters: { kind: { eq: "plugin" }, archived: { ne: true }, projects: { user_1s: { id: { eq: $uid } } } }
+      pagination: { limit: 100 }
+    ) { data { id attributes { pluginChange projects { data { id } } } } }
   }`,
 
   pluginInstallCreate: `mutation PluginInstallCreate($data: PluginInstallInput!) {
@@ -95,6 +113,14 @@ export const pluginQids = {
       filters: { project: { id: { eq: $pid } }, pluginKey: { eq: $key }, kind: { eq: $kind }, recordId: { eq: $rid } }
       pagination: { limit: 2 }
     ) { data { id } }
+  }`,
+
+  // Which of these records exist already — one read for a whole batch.
+  pluginRecordsByIds: `query PluginRecordsByIds($pid: ID!, $key: String!, $kind: String!, $rids: [String]!, $limit: Int!) {
+    pluginRecords(
+      filters: { project: { id: { eq: $pid } }, pluginKey: { eq: $key }, kind: { eq: $kind }, recordId: { in: $rids } }
+      pagination: { limit: $limit }
+    ) { data { id attributes { recordId } } }
   }`,
 
   pluginRecordCount: `query PluginRecordCount($pid: ID!, $key: String!) {

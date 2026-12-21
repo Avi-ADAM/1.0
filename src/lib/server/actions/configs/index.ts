@@ -55,6 +55,7 @@ import { proposeSplitRuleConfig, counterSplitRuleConfig, counterTosplitDateConfi
 import { proposeRikmaToolsConfig } from './rikmaTools.js';
 import { registerCatalogPluginConfig } from './pluginCatalog.js';
 import { listPluginRecordsConfig, putPluginRecordConfig, deletePluginRecordConfig } from './pluginRecords.js';
+import { saveHostedRecordsConfig, deleteHostedRecordConfig, refreshPromoYoutubeConfig } from './hostedRecords.js';
 import { deleteOwnAiKeyConfig, saveOwnAiKeyConfig, testOwnAiKeyConfig } from './ownAiKey.js';
 import { counterDecisionConfig } from './counterDecision.js';
 import { checkRikmaSlugConfig } from './checkRikmaSlug.js';
@@ -375,6 +376,9 @@ export function registerAllActions(): void {
   // What a rikma's own tool keeps (PLAN_PLUGINS, plugin-record)
   registerAction(listPluginRecordsConfig);
   registerAction(putPluginRecordConfig);
+  registerAction(saveHostedRecordsConfig);
+  registerAction(deleteHostedRecordConfig);
+  registerAction(refreshPromoYoutubeConfig);
   registerAction(deletePluginRecordConfig);
   registerAction(saveOwnAiKeyConfig);
   registerAction(testOwnAiKeyConfig);
@@ -789,6 +793,9 @@ export {
   registerCatalogPluginConfig,
   listPluginRecordsConfig,
   putPluginRecordConfig,
+  saveHostedRecordsConfig,
+  deleteHostedRecordConfig,
+  refreshPromoYoutubeConfig,
   deletePluginRecordConfig,
   saveOwnAiKeyConfig,
   testOwnAiKeyConfig,

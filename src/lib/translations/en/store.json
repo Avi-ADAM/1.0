@@ -1,0 +1,132 @@
+{
+  "title": "Plugin store",
+  "intro": "Every plugin is a tool a rikma chooses to add. Adding one is a shared decision, and the data stays with the rikma.",
+  "by": "By {{name}}",
+  "add": "Add to a rikma",
+  "look": "What is in it",
+  "toStore": "To the plugin store",
+  "back": "All plugins",
+  "sample": {
+    "caption": "How it looks, with sample data",
+    "a": "The drill that saved the building",
+    "b": "A day in a rikma",
+    "c": "Why without a boss",
+    "d": "Three partners, one product"
+  },
+  "included": {
+    "title": "Already in every rikma",
+    "text": "Nothing to add. On the rikma’s tools screen you can put away what you do not need."
+  },
+  "outside": {
+    "title": "Plugins that run on their author’s server",
+    "text": "They open inside the rikma from another address. Add them on the rikma’s tools screen.",
+    "about": "About it"
+  },
+  "builder": {
+    "title": "The next plugin can be yours",
+    "text": "You need no server and no domain. The code runs on ours.",
+    "cta": "How to write a plugin",
+    "write": {
+      "title": "Write it",
+      "text": "Screens, records and MCP tools, from one guide and a working example."
+    },
+    "review": {
+      "title": "Send it for review",
+      "text": "We read the code and approve it."
+    },
+    "run": {
+      "title": "Any rikma can add it",
+      "text": "The code runs on our server, and the data is kept in the rikma."
+    }
+  },
+  "gets": "What the rikma gets",
+  "agent": {
+    "title": "What to tell your agent",
+    "connect": "Connect an agent to 1lev1"
+  },
+  "pick": {
+    "title": "Add to a rikma",
+    "open": "Open",
+    "onTable": "Proposal open",
+    "add": "Add",
+    "propose": "Propose",
+    "adding": "One moment…",
+    "addTo": "Add to the rikma {{name}}",
+    "none": "You have no rikma yet.",
+    "create": "Create a rikma",
+    "explain": "In a rikma with several partners this opens a proposal, agreed on like any other decision.",
+    "proposed": "The proposal was sent to {{name}}",
+    "added": "The plugin was added to {{name}}",
+    "already": "This rikma already has an open proposal about this plugin."
+  },
+  "unavailable": "Plugins cannot be added right now. Try again later.",
+  "failed": "That did not work. You can try again.",
+  "copy": "Copy",
+  "copied": "Copied",
+  "facts": {
+    "code": {
+      "title": "The code",
+      "text": "Reviewed by us, and runs on 1lev1’s servers."
+    },
+    "data": {
+      "title": "The data",
+      "text": "Kept in the rikma, and seen only by its members."
+    },
+    "remove": {
+      "title": "Removing it",
+      "text": "You can put it away at any time. What was recorded stays."
+    }
+  },
+  "dev": {
+    "title": "Write a plugin for rikmas",
+    "intro": "A plugin is code that joins the 1lev1 repository and runs on our server. You need no server, domain or key of your own.",
+    "partsTitle": "What a plugin can bring",
+    "screens": {
+      "title": "Screens",
+      "text": "Pages inside the rikma, next to its other tools."
+    },
+    "records": {
+      "title": "Records",
+      "text": "What the plugin remembers is kept in the rikma. You say what a record holds; saving is already built."
+    },
+    "agents": {
+      "title": "Tools for agents",
+      "text": "MCP tools through which any member’s agent can read and write."
+    },
+    "consent": {
+      "title": "Consent",
+      "text": "The rikma decides together whether to add it, and can put it away at any time."
+    },
+    "how": "The guide goes through it step by step, with the promo tracker as the example. Send the code as a pull request on GitHub; we read it and approve.",
+    "guide": "Open the guide",
+    "outsideTitle": "Already have a tool on your own site?",
+    "outsideText": "Register its address and it opens inside the rikma in a closed frame. This suits a tool that has to run on your side."
+  },
+  "p": {
+    "promo": {
+      "title": "Promo tracker",
+      "tagline": "The rikma’s videos and posts, and their numbers over time",
+      "about": "Every video and post of the rikma, on every network, with the numbers over time. Update it by hand, or let your agent do it.",
+      "ask": "Check in 1lev1 which of the rikma’s posts are due to be measured, read the numbers from my accounts and record them.",
+      "agentNote": "1lev1 connects to no network and posts nothing. The agent does that with your own connections, once you approve.",
+      "adds": {
+        "board": {
+          "title": "A content board",
+          "text": "From idea, through the making, to published. With a script, an owner and a planned date."
+        },
+        "publications": {
+          "title": "Every post on every network",
+          "text": "The same video on YouTube, TikTok, Instagram and Facebook, side by side."
+        },
+        "growth": {
+          "title": "Growth over time",
+          "text": "Every measurement is kept. The rikma sees when to measure: at day 2, day 7 and day 30."
+        },
+        "agents": {
+          "title": "An agent that updates it for you",
+          "text": "Seven MCP tools. The agent reads the numbers from your accounts and records them here."
+        }
+      }
+    }
+  }
+}

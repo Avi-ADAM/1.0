@@ -251,6 +251,8 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     let lazy = false;
     // The find-customers tools are put away in every rikma of this caller.
     let customersOff = false;
+    // A rikma of this caller added the promo tracker from the store.
+    let promoOn = false;
 
     if (user) {
         // --- AUTHENTICATED MODE ---
@@ -302,6 +304,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             access.projects
         );
         customersOff = pluginsOff.has('prospects');
+        promoOn = !pluginsOff.has('promo');
         for (const [name, entry] of Object.entries(MCP_TOOL_MANIFEST)) {
             const plugin = pluginOfMcpTool(name);
             if (plugin && pluginsOff.has(plugin)) continue;
@@ -396,7 +399,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             instructions: isRejected(verdict)
                 ? undefined
                 : user
-                    ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), findCustomers: growthMcpEnabled() && !customersOff })
+                    ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), findCustomers: growthMcpEnabled() && !customersOff, promo: promoOn })
                     : lazy
                         ? mcpInstructions({ rikmaImport: assistantMcpEnabled(), publicSignup: assistantMcpEnabled(), lazySignIn: true, findCustomers: growthMcpEnabled() })
                         : mcpInstructions({ rikmaImport: false, publicSignup: assistantMcpEnabled() }),

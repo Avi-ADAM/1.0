@@ -72,7 +72,11 @@ const ROOTS = [
     // The homepage's own pieces (hero field, brief card, stitch story).
     'src/lib/components/main/home',
     // The hub as the member's personal manager (PLAN_DISCOVERY_NETWORK stage 1).
-    'src/lib/components/hub'
+    'src/lib/components/hub',
+    // The plugin store and its first plugin (PLAN_PLUGINS), born localised.
+    'src/routes/(reg)/plugins',
+    'src/lib/components/plugins',
+    'src/lib/components/promo'
 ];
 
 /**

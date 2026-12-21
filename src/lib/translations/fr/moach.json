@@ -207,7 +207,8 @@
     "edit": "Détails de la rikma",
     "look": "Apparence",
     "prospects": "Nouveaux clients",
-    "tools": "Les outils de la rikma"
+    "tools": "Les outils de la rikma",
+    "promo": "Suivi des publications"
   },
   "create": {
     "mission": "Créer une mission",
@@ -806,7 +807,8 @@
       "edit": "Nom, image, liens, horloge du consentement",
       "look": "Adresse, couleurs et design de la page publique",
       "prospects": "Votre Claude trouve des clients et leur écrit, vous approuvez",
-      "tools": "Ce que la rikma a, ce qu’elle a mis de côté et ses propres outils"
+      "tools": "Ce que la rikma a, ce qu’elle a mis de côté et ses propres outils",
+      "promo": "Vidéos et publications sur les réseaux, et leurs chiffres"
     }
   },
   "pulse": {
@@ -916,13 +918,17 @@
       "install": "Ajouter « {{name}} » depuis le catalogue",
       "list": "Inscrire « {{name}} » au catalogue des plugins",
       "suspend": "Suspendre le plugin « {{name}} » dans toutes les rikmas",
-      "restore": "Remettre le plugin « {{name}} » au catalogue"
+      "restore": "Remettre le plugin « {{name}} » au catalogue",
+      "fromStore": "Ajouter « {{name}} » depuis la boutique de modules"
     },
     "off": {
       "explain": "La rikma a mis cet outil de côté. Rien n’a été effacé, et ce qui y était déjà en cours continue.",
       "asked": "La proposition de le remettre attend la rikma.",
       "bringBack": "Proposer de le remettre",
-      "look": "Voir ce qu’il contient"
+      "look": "Voir ce qu’il contient",
+      "fromStore": "Ce module vient de la boutique et n’est pas actif dans la rikma pour le moment. Ce qui y a été noté est conservé.",
+      "addFromStore": "Ajouter à la rikma",
+      "aboutStore": "À propos du module"
     },
     "own": {
       "title": "Nos propres outils",
@@ -949,14 +955,10 @@
       "missing": "La rikma n’a pas cet outil."
     },
     "catalog": {
-      "title": "Catalogue des plugins",
-      "register": "Vous avez un plugin ? Inscrivez-le",
-      "explain": "Des plugins que la rikma 1 a approuvés pour toutes les rikmas. On en ajoute un en un clic, et l’ajout passe par la rikma comme tout changement de ses outils.",
       "suspended": "Suspendu dans le catalogue",
       "undo": "Annuler",
       "add": "Ajouter",
       "about": "À propos",
-      "empty": "Pas encore de plugins dans le catalogue.",
       "safety": "Un plugin du catalogue s’ouvre dans le même cadre fermé qu’un outil à vous. Il ne reçoit qu’un laissez-passer qui nomme la rikma et le membre, et garde ses données dans la rikma.",
       "manage": "Gérer le catalogue",
       "manageExplain": "Cette rikma décide de ce qu’inscrit le catalogue. Suspendre un plugin l’éteint dans toutes les rikmas qui l’ont ajouté, jusqu’à ce qu’il soit remis.",
@@ -966,11 +968,7 @@
     }
   },
   "catalogPage": {
-    "title": "Catalogue des plugins de 1lev1",
-    "intro": "Inscrivez ici un plugin, une page de votre site qui s’ouvre dans une rikma, pour que toute rikma puisse l’ajouter depuis ses outils. Un plugin entre au catalogue quand la rikma 1 est d’accord.",
     "unavailable": "Le catalogue des plugins n’est pas encore disponible sur ce serveur.",
-    "listed": "Au catalogue maintenant",
-    "howToAdd": "Pour ajouter un plugin à une rikma : dans « Les outils de la rikma », partie « Catalogue des plugins ».",
     "mine": "Vos plugins inscrits",
     "state": {
       "pending": "En attente de la rikma 1",

@@ -25,8 +25,7 @@
   import AllToolsDrawer from '$lib/components/moach/AllToolsDrawer.svelte';
   import ToolOff from '$lib/components/moach/ToolOff.svelte';
   import { DOORS, toolFromPath } from '$lib/moach/nav';
-  import { isToolOn } from '$lib/plugins/toolset';
-  import { EMPTY_TOOLSET } from '$lib/plugins/types';
+  import { isToolOn, unreadToolset } from '$lib/plugins/toolset';
   import { isBusiness } from '$lib/stores/theme.js';
   import RikmaOrbit from '$lib/components/moach/RikmaOrbit.svelte';
   import RikmaChatPill from '$lib/components/moach/RikmaChatPill.svelte';
@@ -265,7 +264,7 @@
   // PLAN_PLUGINS: the tools this rikma has. A tool that was put away keeps its
   // route — what already runs in it must stay reachable — behind a card that
   // says so and offers to bring it back.
-  let toolset = $derived(data.toolset ?? EMPTY_TOOLSET);
+  let toolset = $derived(data.toolset ?? unreadToolset());
   /** The put-away tool the member chose to look at anyway. */
   let lookedInto = $state('');
   let toolIsOff = $derived(!isToolOn(toolset, activeTool) && lookedInto !== `${projectId}/${activeTool}`);

@@ -24,6 +24,7 @@ import { consume, type McpBucket } from './rateLimit.js';
 import { audit } from './audit.js';
 import { readToolset } from '../plugins/installs';
 import { isPluginOn } from '$lib/plugins/toolset';
+import { isStorePlugin } from '$lib/plugins/builtin';
 
 /** A refusal raised inside the checks; the wrapper turns it into a result the agent reads. */
 export class McpDenied extends Error {
@@ -222,6 +223,12 @@ async function assertPluginOn(projectId: string, plugin: string): Promise<void> 
   const fetchInstance = getMcpContext()?.fetchInstance;
   const set = await readToolset((qid, vars) => sendToSer(vars, qid, 0, 0, true, fetchInstance), projectId);
   if (isPluginOn(set, plugin)) return;
+  if (isStorePlugin(plugin)) {
+    throw new McpDenied(
+      `Rikma ${projectId} does not have this tool. It comes from the 1lev1 plugin store, and a member can add it: ` +
+        `https://www.1lev1.com/plugins/${plugin}`
+    );
+  }
   throw new McpDenied(
     `Rikma ${projectId} put this tool away, so it is not available there. ` +
       `A member can propose bringing it back: https://www.1lev1.com/moach/${projectId}/tools`

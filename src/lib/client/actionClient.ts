@@ -400,6 +400,10 @@ export type ActionKey =
   | 'proposeSplitRule'
   | 'proposeRikmaTools'
   | 'registerCatalogPlugin'
+  // What a hosted store plugin keeps in a rikma (docs/HOWTO_ADD_PLUGIN.md)
+  | 'saveHostedRecords'
+  | 'deleteHostedRecord'
+  | 'refreshPromoYoutube'
   | 'counterSplitRule'
   | 'counterDecision'
   | 'getDecisionDetails'

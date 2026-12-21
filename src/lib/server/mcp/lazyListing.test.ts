@@ -3,6 +3,7 @@
  * signed-in, no-scope key sees, and it must never run a real tool.
  */
 import { describe, expect, it, vi } from 'vitest';
+import { isStorePlugin, pluginOfMcpTool } from '$lib/plugins/builtin';
 import { MCP_TOOL_MANIFEST, entryEnabled, mcpAnnotations, mcpDescription, tierAllowed } from './toolManifest';
 import { signInListing, signInToolNames, SIGN_IN_REQUIRED } from './lazyListing';
 import { mcpInstructions, LAZY_SIGN_IN_INSTRUCTIONS, PUBLIC_SIGNUP_INSTRUCTIONS, RIKMA_IMPORT_INSTRUCTIONS } from './instructions';
@@ -12,7 +13,8 @@ describe('lazy-auth listing', () => {
 
   it('lists exactly the tools a no-scope (OAuth) key is shown', () => {
     const expected = Object.entries(MCP_TOOL_MANIFEST)
-      .filter(([, e]) => entryEnabled(e) && tierAllowed(e.tier, []))
+      // A store plugin's tools come with the plugin, so nobody sees them before signing in.
+      .filter(([n, e]) => entryEnabled(e) && tierAllowed(e.tier, []) && !isStorePlugin(pluginOfMcpTool(n) ?? ''))
       .map(([n]) => n);
     expect(signInToolNames()).toEqual(expected);
     expect(Object.keys(listing)).toEqual(expected);

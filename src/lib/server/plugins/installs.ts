@@ -2,14 +2,15 @@
  * What tools a rikma has, read and changed (docs/inprogress/PLAN_PLUGINS.md).
  *
  * Reading never takes a tool away by accident: a backend that does not have the
- * collection yet, or does not answer, reads as "nothing was put away" — the
- * rikma as it always was. Changing is strict, and has one path: `applyChanges`,
+ * collection yet, or does not answer, reads as "nothing was put away, nothing
+ * was added" — the rikma as it always was. Changing is strict, and has one path: `applyChanges`,
  * called by the last signature, by silence and by a rikma of one alike.
  */
-import { resolveToolset, effectiveChanges, normalizeChanges, tooManyCustom, touchesCatalog } from '$lib/plugins/toolset';
+import { resolveToolset, effectiveChanges, normalizeChanges, tooManyCustom, touchesCatalog, unreadToolset } from '$lib/plugins/toolset';
+import { STORE_PLUGINS } from '$lib/plugins/builtin';
 import { normalizeCustom } from '$lib/plugins/custom';
 import { CATALOG_KEY } from '$lib/plugins/catalog';
-import { EMPTY_TOOLSET, isCatalogOp, type PluginChange, type PluginInstall, type Toolset } from '$lib/plugins/types';
+import { isCatalogOp, type PluginChange, type PluginInstall, type Toolset } from '$lib/plugins/types';
 import { applyCatalogChanges, isCatalogRikma, readCatalog, readCatalogRows } from './catalog';
 
 /** Runs a qid as the service account. */
@@ -62,8 +63,8 @@ export async function readToolset(run: Run, projectId: string, opts: { fresh?: b
     const [installs, catalog] = await Promise.all([readInstalls(run, key), readCatalog(run)]);
     return remember(key, resolveToolset(installs, catalog ?? []), TTL_MS);
   } catch (e) {
-    console.warn('[plugins] toolset unreadable — everything stays on:', { projectId: key, error: (e as Error)?.message });
-    return remember(key, EMPTY_TOOLSET, FAILED_TTL_MS);
+    console.warn('[plugins] toolset unreadable — the rikma as it came:', { projectId: key, error: (e as Error)?.message });
+    return remember(key, unreadToolset(), FAILED_TTL_MS);
   }
 }
 
@@ -134,10 +135,14 @@ export async function applyPluginDecision(run: Run, decisionId: string, projectI
 
 const offCache = new Map<string, { off: Set<string>; until: number }>();
 
+const STORE_KEYS = STORE_PLUGINS.map((p) => p.key);
+
 /**
  * Plugins that are off in every rikma in question: the key's own rikmas when it
- * is limited to some, else all the member's. Never throws; nothing is hidden
- * when it cannot be read.
+ * is limited to some, else all the member's. A plugin that comes with a rikma is
+ * off where somebody put it away; a store plugin is off until one of the rikmas
+ * added it. Never throws: when it cannot be read nothing that came with the
+ * rikma is hidden, and nothing from the store is shown.
  */
 export async function pluginsOffEverywhere(run: Run, userId: string, keyProjects?: string[]): Promise<Set<string>> {
   if (keyProjects?.length) {
@@ -146,22 +151,28 @@ export async function pluginsOffEverywhere(run: Run, userId: string, keyProjects
   }
   const hit = offCache.get(userId);
   if (hit && hit.until > Date.now()) return hit.off;
-  let off = new Set<string>();
+  let off = new Set<string>(STORE_KEYS);
   let ttl = TTL_MS;
   try {
-    const data = (await run('pluginRemovedForUser', { uid: String(userId) }))?.data;
+    const data = (await run('pluginChoicesOfUser', { uid: String(userId) }))?.data;
     const mine = (data?.usersPermissionsUser?.data?.attributes?.projects_1s?.data ?? []).map((p: any) => String(p.id));
     const where = new Map<string, Set<string>>();
+    const added = new Set<string>();
     for (const row of data?.pluginInstalls?.data ?? []) {
       const key = row?.attributes?.pluginKey;
       const pid = row?.attributes?.project?.data?.id;
       if (!key || !pid) continue;
+      if (row.attributes.state === 'active') {
+        added.add(key);
+        continue;
+      }
       if (!where.has(key)) where.set(key, new Set());
       where.get(key)!.add(String(pid));
     }
-    if (mine.length) off = new Set([...where].filter(([, pids]) => mine.every((p: string) => pids.has(p))).map(([k]) => k));
+    const away = mine.length ? [...where].filter(([, pids]) => mine.every((p: string) => pids.has(p))).map(([k]) => k) : [];
+    off = new Set([...away.filter((k) => !STORE_KEYS.includes(k)), ...STORE_KEYS.filter((k) => !added.has(k))]);
   } catch (e) {
-    console.warn('[plugins] removed tools unreadable — nothing hidden:', (e as Error)?.message);
+    console.warn('[plugins] chosen tools unreadable — the store stays hidden:', (e as Error)?.message);
     ttl = FAILED_TTL_MS;
   }
   if (offCache.size >= MAX_ENTRIES) offCache.clear();

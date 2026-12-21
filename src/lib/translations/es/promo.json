@@ -1,0 +1,175 @@
+{
+  "title": "Seguimiento de publicaciones",
+  "newItem": "Nuevo contenido",
+  "tab": {
+    "overview": "Resumen",
+    "items": "Todos los contenidos",
+    "prep": "En preparación",
+    "import": "Importar"
+  },
+  "readOnly": "El complemento no está activo en la rikma ahora. Se puede leer lo registrado, pero no cambiarlo.",
+  "unreadable": "No hemos podido leer los datos del complemento. Recargar la página puede ayudar.",
+  "save": "Guardar",
+  "saved": "Guardado",
+  "saveFailed": "No se ha guardado. Puedes intentarlo otra vez.",
+  "cancel": "Cancelar",
+  "delete": "Eliminar contenido",
+  "search": "Buscar",
+  "allSteps": "Todas las etapas",
+  "noMatch": "Ningún contenido coincide.",
+  "top": "Los más vistos",
+  "byPlatform": "Visualizaciones por red",
+  "noNumbers": "Aún no hay números. Registra una medición en la página de un contenido o pídeselo a tu agente.",
+  "next": "Lo próximo",
+  "noneHere": "No hay nada aquí por ahora.",
+  "growthOf": "{{name}}: {{views}} visualizaciones el {{date}}",
+  "total": {
+    "views": "Visualizaciones",
+    "publications": "Publicaciones en redes",
+    "published": "Contenidos publicados",
+    "inPrep": "Contenidos en preparación"
+  },
+  "due": {
+    "title": "Toca medir",
+    "day": "Medición del día {{count}}",
+    "measure": "Registrar",
+    "more": "Y {{count}} más",
+    "none": "Todo está medido. Una publicación se mide el día 2, el día 7 y el día 30."
+  },
+  "youtube": {
+    "pull": "Traer de YouTube",
+    "pulling": "Trayendo…",
+    "done": "Números registrados de {{count}} vídeos",
+    "failed": "Ahora no hemos podido leer de YouTube."
+  },
+  "agent": {
+    "title": "Tu agente puede actualizar esto",
+    "text": "Un agente conectado a 1lev1 lee y registra aquí por ti. Obtiene los números con tus propias conexiones a las redes.",
+    "ask": "Mira en 1lev1 qué publicaciones de la rikma «{{name}}» toca medir, lee los números en mis cuentas y regístralos.",
+    "connect": "Conectar un agente"
+  },
+  "empty": {
+    "title": "Aún no hay contenidos",
+    "text": "Un contenido es un vídeo, una publicación o una imagen. Empieza como idea, sale en las redes y sus números se reúnen aquí.",
+    "add": "Añadir el primero",
+    "import": "Importar de un archivo"
+  },
+  "platform": {
+    "youtube": "YouTube",
+    "youtube_shorts": "YouTube Shorts",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "site": "Sitio web"
+  },
+  "type": {
+    "video": "Vídeo largo",
+    "short": "Vídeo corto",
+    "image": "Imagen",
+    "carousel": "Carrusel",
+    "text": "Texto"
+  },
+  "status": {
+    "idea": "Idea",
+    "prep": "En preparación",
+    "ready": "Listo para publicar",
+    "published": "Publicado",
+    "archived": "Archivado"
+  },
+  "moveTo": {
+    "prep": "Empezar a prepararlo",
+    "ready": "Listo para publicar",
+    "published": "Ya se publicó",
+    "back": "Un paso atrás"
+  },
+  "field": {
+    "title": "Nombre",
+    "type": "Tipo",
+    "status": "Etapa",
+    "plannedOn": "Fecha prevista",
+    "owner": "Responsable",
+    "hook": "Frase de apertura",
+    "script": "Guion o texto",
+    "campaign": "Campaña",
+    "audience": "Para quién es",
+    "lang": "Código de idioma",
+    "notes": "Notas",
+    "url": "Enlace a la publicación",
+    "platform": "Red",
+    "publishedOn": "Se publicó el",
+    "account": "Cuenta",
+    "paid": "Promoción de pago",
+    "measuredOn": "Fecha de medición",
+    "source": "Origen"
+  },
+  "source": {
+    "manual": "A mano",
+    "api": "YouTube",
+    "csv": "Archivo",
+    "agent": "Agente",
+    "import": "Archivo"
+  },
+  "metric": {
+    "views": "Visualizaciones",
+    "reach": "Alcance",
+    "likes": "Me gusta",
+    "comments": "Comentarios",
+    "shares": "Compartidos",
+    "saves": "Guardados",
+    "watchMinutes": "Minutos vistos",
+    "avgViewPct": "% medio visto",
+    "linkClicks": "Clics en el enlace",
+    "followers": "Seguidores nuevos",
+    "engagement": "Interacción"
+  },
+  "item": {
+    "details": "El contenido",
+    "more": "Más detalles",
+    "create": "Añadir",
+    "posts": "Dónde se publicó",
+    "noPosts": "Aún no se ha publicado en ninguna red.",
+    "missing": "Este contenido ya no está aquí.",
+    "confirmDelete": "¿Eliminar este contenido con todas sus publicaciones y mediciones? No se puede deshacer."
+  },
+  "post": {
+    "add": "Añadir una publicación",
+    "open": "Abrir en {{name}}",
+    "upOn": "Publicado el {{date}}",
+    "noDate": "Sin fecha de publicación",
+    "measuredOn": "Medido el {{date}}",
+    "all": "Todas las mediciones ({{count}})",
+    "noNumbers": "Aún no hay mediciones.",
+    "measure": "Registrar una medición",
+    "totalsHint": "Escribe el total que muestra la red ahora, no el aumento.",
+    "moreNumbers": "Más números",
+    "needNumber": "Hace falta al menos un número.",
+    "badLink": "El enlace no es válido. Empieza por https.",
+    "delete": "Eliminar publicación",
+    "confirmDelete": "¿Eliminar de aquí la publicación y sus mediciones? En la red sigue publicada."
+  },
+  "tagged": {
+    "title": "Un enlace que dice de dónde llegan",
+    "text": "Ponlo en la publicación y las estadísticas de tu sitio mostrarán de qué red llegan.",
+    "target": "La dirección en tu sitio"
+  },
+  "import": {
+    "title": "Traer números de un archivo",
+    "text": "Un archivo CSV de YouTube Studio, TikTok Studio o Meta. No se guarda nada hasta que veas qué va a entrar.",
+    "platform": "Red, si el archivo no la indica",
+    "measuredOn": "Fecha de medición, si el archivo no la indica",
+    "file": "Archivo",
+    "paste": "O pega las filas",
+    "preview": "Ver qué va a entrar",
+    "plan": "Contenidos nuevos: {{items}} · Publicaciones nuevas: {{posts}} · Mediciones: {{numbers}}",
+    "skipped": "Filas no entendidas, que quedan fuera: {{count}}",
+    "unknown": "Columnas que quedan fuera:",
+    "save": "Guardar en la rikma",
+    "saving": "Guardando {{done}} de {{total}}",
+    "done": "{{count}} registros guardados",
+    "nothing": "No hemos encontrado filas nuevas. Hace falta una fila de cabecera y, en cada fila, un enlace o el id del vídeo.",
+    "badJson": "Parece JSON, pero no hemos podido leerlo."
+  }
+}

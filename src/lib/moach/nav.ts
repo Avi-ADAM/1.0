@@ -32,8 +32,8 @@ export const DOORS: readonly Door[] = [
   { id: 'chats', tools: [] },
   { id: 'doing', tools: ['progress', 'acts', 'timers', 'kanban', 'gantt', 'processes', 'shifts', 'chains'] },
   { id: 'value', tools: ['sales', 'split', 'stakes', 'stipend', 'demand'] },
-  // Reaching people: what the rikma is looking for, what it holds, its open events, possible customers.
-  { id: 'people', tools: ['open', 'resources', 'events', 'prospects'] }
+  // Reaching people: what the rikma is looking for, what it holds, its open events, possible customers, what it publishes.
+  { id: 'people', tools: ['open', 'resources', 'events', 'prospects', 'promo'] }
 ];
 
 /** The drawer's sections, in order. 'settings' has no door. */

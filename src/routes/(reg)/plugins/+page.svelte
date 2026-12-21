@@ -1,264 +1,173 @@
 <!--
-  The shared plugin catalog (PLAN_PLUGINS, catalog): what is listed, the
-  developer's own registrations, and the form that offers a new plugin to the
-  catalog rikma. A rikma adds a listed plugin from its own tools screen.
+  The plugin store's front: the plugins a rikma can add, what every rikma
+  already has, and the way in for whoever wants to write the next one.
+  Design: the "חנות התוספים של 1lev1" canvas in Claude Design.
 -->
 <script lang="ts">
-  import { invalidateAll } from '$app/navigation';
-  import { toast } from 'svelte-sonner';
   import { t } from '$lib/translations';
-  import { executeAction } from '$lib/client/actionClient';
-  import { catalogKey, normalizeCatalogEntry } from '$lib/plugins/catalog';
-  import { PLUGIN_DOORS } from '$lib/plugins/types';
+  import { INCLUDED_PLUGINS, STORE_PLUGINS } from '$lib/plugins/builtin';
+  import { doorOfTool } from '$lib/moach/nav';
+  import PluginGem from '$lib/components/plugins/PluginGem.svelte';
+  import { hueOfDoor } from '$lib/components/plugins/gem';
 
   let { data } = $props();
 
-  const EMPTY = { slug: '', name: '', description: '', page: '', icon: '', source: '', door: '' };
-  let form = $state({ ...EMPTY });
-  let problem = $state('');
-  let sending = $state(false);
-
+  /** The bars beside the first plugin: an example, and said to be one. */
+  const SAMPLE = [
+    { key: 'a', views: 4200 },
+    { key: 'b', views: 2850 },
+    { key: 'c', views: 1980 },
+    { key: 'd', views: 760 }
+  ];
+  const STEPS = ['write', 'review', 'run'] as const;
   const host = (url: string) => new URL(url).hostname;
-
-  async function register(e: SubmitEvent) {
-    e.preventDefault();
-    problem = '';
-    const key = catalogKey(form.slug);
-    if (!key) {
-      problem = $t('moach.catalogPage.badSlug');
-      return;
-    }
-    if (!normalizeCatalogEntry({ ...form, key })) {
-      problem = $t('moach.catalogPage.badPage');
-      return;
-    }
-    sending = true;
-    const res = await executeAction(
-      'registerCatalogPlugin',
-      { projectId: String(data.catalogRikma), ...form },
-      { showErrorToast: false }
-    ).catch(() => null);
-    sending = false;
-    if (res?.success) {
-      form = { ...EMPTY };
-      const d = res.data ?? {};
-      toast.success($t(d.unchanged ? 'moach.catalogPage.unchanged' : d.applied ? 'moach.catalogPage.listedNow' : 'moach.catalogPage.sent'));
-      await invalidateAll();
-      return;
-    }
-    const reason = res?.error?.details?.reason;
-    const code = res?.error?.code;
-    problem = $t(
-      reason === 'taken'
-        ? 'moach.catalogPage.taken'
-        : reason === 'tooMany'
-          ? 'moach.catalogPage.tooMany'
-          : reason === 'onTable'
-            ? 'moach.catalogPage.onTable'
-            : code === 'UNAVAILABLE'
-              ? 'moach.catalogPage.unavailable'
-              : code === 'VALIDATION_FAILED'
-                ? 'moach.catalogPage.badPage'
-                : 'moach.tools.failed'
-    );
-  }
 </script>
 
-<svelte:head><title>{$t('moach.catalogPage.title')}</title></svelte:head>
+<svelte:head><title>{$t('store.title')} · 1lev1</title></svelte:head>
 
-<section class="py-4 text-start">
-  <div class="panel">
-    <header>
-      <h2>{$t('moach.catalogPage.title')}</h2>
-      <p class="muted">{$t('moach.catalogPage.intro')}</p>
+<div class="min-h-screen bg-surface px-4 pb-32 pt-10 text-start text-surfaceInk sm:px-8 lg:pt-14">
+  <div class="mx-auto flex max-w-6xl flex-col gap-10 lg:gap-14">
+    <header class="flex max-w-3xl flex-col gap-3">
+      <h1 class="text-4xl font-extrabold leading-tight text-goldink sm:text-6xl">{$t('store.title')}</h1>
+      <p class="text-lg sm:text-xl">{$t('store.intro')}</p>
     </header>
 
-    {#if !data.available}
-      <p class="notice" role="alert">{$t('moach.catalogPage.unavailable')}</p>
-    {/if}
-
-    <section class="block">
-      <h3>{$t('moach.catalogPage.listed')}</h3>
-      <p class="muted">{$t('moach.catalogPage.howToAdd')}</p>
-      {#each data.listed as p (p.key)}
-        <div class="card row">
-          {#if p.icon}<img class="icon" src={p.icon} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />{/if}
-          <div class="min-w-0 flex-1">
-            <p class="font-bold" dir="auto">{p.name}</p>
-            {#if p.description}<p class="muted" dir="auto">{p.description}</p>{/if}
-            <p class="muted"><bdi dir="ltr">{host(p.page)}</bdi></p>
-          </div>
-          {#if p.source}<a class="link" href={p.source} target="_blank" rel="noopener noreferrer">{$t('moach.tools.catalog.about')}</a>{/if}
-        </div>
-      {:else}
-        <p class="muted">{$t('moach.tools.catalog.empty')}</p>
-      {/each}
-    </section>
-
-    {#if data.mine.length}
-      <section class="block">
-        <h3>{$t('moach.catalogPage.mine')}</h3>
-        {#each data.mine as p (p.key)}
-          <div class="card row">
-            <div class="min-w-0 flex-1">
-              <p class="font-bold" dir="auto">{p.name}</p>
-              <p class="muted"><bdi dir="ltr">{p.key} · {host(p.page)}</bdi></p>
+    <div class="flex flex-col gap-6">
+      {#each STORE_PLUGINS as plugin (plugin.key)}
+        <article class="grid overflow-hidden rounded-3xl border border-surfaceLine bg-surface2 lg:grid-cols-[1.15fr_1fr]">
+          <div class="flex flex-col items-start gap-5 p-6 sm:p-10">
+            <div class="flex items-center gap-4 sm:gap-5">
+              <span class="sm:hidden"><PluginGem hue={plugin.store?.shelf} glyph={plugin.store?.glyph} size={76} /></span>
+              <span class="hidden sm:block"><PluginGem hue={plugin.store?.shelf} glyph={plugin.store?.glyph} size={112} /></span>
+              <div>
+                <p class="font-bold text-goldink">{$t('store.by', { name: plugin.store?.author })}</p>
+                <h2 class="text-3xl font-extrabold leading-tight sm:text-4xl">{$t(`store.p.${plugin.key}.title`)}</h2>
+              </div>
             </div>
-            <span class="badge">{$t(`moach.catalogPage.state.${p.state}`)}</span>
+            <p class="max-w-prose text-lg">{$t(`store.p.${plugin.key}.about`)}</p>
+            <div class="flex flex-wrap gap-3">
+              <a class="cta gold" href="/plugins/{plugin.key}#add">{$t('store.add')}</a>
+              <a class="cta" href="/plugins/{plugin.key}">{$t('store.look')}</a>
+            </div>
           </div>
-        {/each}
+          {#if plugin.key === 'promo'}
+            <figure class="flex flex-col justify-center gap-4 border-t border-surfaceLine bg-surface p-6 sm:p-10 lg:border-s lg:border-t-0">
+              <figcaption class="text-surfaceMuted">{$t('store.sample.caption')}</figcaption>
+              {#each SAMPLE as s (s.key)}
+                <div>
+                  <p>{$t(`store.sample.${s.key}`)}</p>
+                  <div class="mt-1 flex items-center gap-3">
+                    <span class="h-3 flex-1"><span class="block h-3 rounded-e bg-barbi" style:width="{(s.views / 4200) * 100}%"></span></span>
+                    <span class="w-14 font-bold tabular-nums">{s.views.toLocaleString('en')}</span>
+                  </div>
+                </div>
+              {/each}
+            </figure>
+          {/if}
+        </article>
+      {/each}
+    </div>
+
+    {#if data.outside.length}
+      <section class="flex flex-col gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold sm:text-3xl">{$t('store.outside.title')}</h2>
+          <p class="text-surfaceMuted">{$t('store.outside.text')}</p>
+        </div>
+        <ul class="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          {#each data.outside as p (p.key)}
+            <li class="flex items-start gap-4 py-2">
+              {#if p.icon}
+                <img class="h-11 w-11 flex-none rounded-xl object-cover" src={p.icon} alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" />
+              {:else}<PluginGem glyph="puzzle" size={44} />{/if}
+              <div class="min-w-0">
+                <p class="font-bold" dir="auto">{p.name}</p>
+                {#if p.description}<p class="text-surfaceMuted" dir="auto">{p.description}</p>{/if}
+                <p class="text-surfaceMuted"><bdi dir="ltr">{host(p.page)}</bdi></p>
+                {#if p.source}<a class="font-bold underline underline-offset-4" href={p.source} target="_blank" rel="noopener noreferrer">{$t('store.outside.about')}</a>{/if}
+              </div>
+            </li>
+          {/each}
+        </ul>
       </section>
     {/if}
 
-    <section class="block">
-      <h3>{$t('moach.catalogPage.registerTitle')}</h3>
-      <p class="muted">{$t('moach.catalogPage.registerExplain')}</p>
-      <form class="card" onsubmit={register}>
-        <label>
-          {$t('moach.catalogPage.slug')}
-          <input dir="ltr" bind:value={form.slug} maxlength="30" placeholder="promo-tracker" required />
-          <span class="muted">{$t('moach.catalogPage.slugHint')}</span>
-        </label>
-        <label>
-          {$t('moach.tools.own.name')}
-          <input dir="auto" bind:value={form.name} maxlength="60" required />
-        </label>
-        <label>
-          {$t('moach.tools.own.description')}
-          <input dir="auto" bind:value={form.description} maxlength="300" />
-        </label>
-        <label>
-          {$t('moach.tools.own.page')}
-          <input type="url" dir="ltr" bind:value={form.page} placeholder="https://" maxlength="1000" required />
-        </label>
-        <label>
-          {$t('moach.catalogPage.icon')}
-          <input type="url" dir="ltr" bind:value={form.icon} placeholder="https://" maxlength="1000" />
-        </label>
-        <label>
-          {$t('moach.catalogPage.source')}
-          <input type="url" dir="ltr" bind:value={form.source} placeholder="https://" maxlength="1000" />
-        </label>
-        <label>
-          {$t('moach.tools.own.door')}
-          <select bind:value={form.door}>
-            <option value="">{$t('moach.tools.own.noDoor')}</option>
-            {#each PLUGIN_DOORS as door (door)}<option value={door}>{$t(`moach.nav.door.${door}`)}</option>{/each}
-          </select>
-        </label>
-        <p class="muted">{$t('moach.catalogPage.review')}</p>
-        {#if problem}<p class="notice" role="alert">{problem}</p>{/if}
-        <button type="submit" class="pill gold self-start" disabled={sending || !data.available}>
-          {$t('moach.catalogPage.send')}
-        </button>
-      </form>
+    <section class="flex flex-col gap-4">
+      <div>
+        <h2 class="text-2xl font-extrabold sm:text-3xl">{$t('store.included.title')}</h2>
+        <p class="text-surfaceMuted">{$t('store.included.text')}</p>
+      </div>
+      <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        {#each INCLUDED_PLUGINS as plugin (plugin.key)}
+          <li class="flex items-center gap-4 py-2.5">
+            <PluginGem hue={hueOfDoor(doorOfTool(plugin.tools[0])?.id)} size={44} />
+            <span>
+              <b class="block">{$t(`moach.layout.${plugin.tools[0]}`)}</b>
+              <span class="text-surfaceMuted">{$t(`moach.nav.desc.${plugin.tools[0]}`)}</span>
+            </span>
+          </li>
+        {/each}
+      </ul>
+    </section>
+
+    <section class="grid items-center gap-8 rounded-3xl border border-surfaceLine bg-surface2 p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
+      <div class="flex flex-col items-start gap-4">
+        <PluginGem glyph="puzzle" size={72} />
+        <h2 class="text-2xl font-extrabold sm:text-3xl">{$t('store.builder.title')}</h2>
+        <p>{$t('store.builder.text')}</p>
+        <a class="cta" href="/plugins/develop">{$t('store.builder.cta')}</a>
+      </div>
+      <ol class="divide-y divide-surfaceLine">
+        {#each STEPS as step, i (step)}
+          <li class="flex gap-4 py-4">
+            <span class="w-8 flex-none text-3xl font-extrabold leading-none text-goldink">{i + 1}</span>
+            <span>
+              <b class="block text-lg">{$t(`store.builder.${step}.title`)}</b>
+              <span class="text-surfaceMuted">{$t(`store.builder.${step}.text`)}</span>
+            </span>
+          </li>
+        {/each}
+      </ol>
     </section>
   </div>
-</section>
+</div>
 
 <style>
-  .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    max-width: 48rem;
-    margin-inline: auto;
-    padding: 1.25rem;
-    border-radius: 1rem;
-    background: var(--surface);
-    color: var(--surface-ink);
-    border: 1px solid var(--surface-line);
-  }
-  h2 {
-    font-size: 1.4rem;
-    font-weight: 800;
-  }
-  h3 {
-    font-size: 1.1rem;
-    font-weight: 800;
-  }
-  .muted {
-    color: var(--surface-muted);
-    font-size: 0.9rem;
-  }
-  .block {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--surface-line);
-  }
-  .card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding: 0.8rem 0.9rem;
-    border-radius: 0.75rem;
-    background: var(--surface-2);
-  }
-  .card.row {
-    flex-flow: row wrap;
+  .cta {
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem 0.75rem;
-  }
-  .icon {
-    flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.6rem;
-    object-fit: cover;
-    background: var(--surface);
-  }
-  label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.9rem;
-  }
-  input,
-  select {
-    padding: 0.5rem 0.65rem;
-    border-radius: 0.5rem;
-    background: var(--surface);
-    color: var(--surface-ink);
-    border: 1px solid var(--surface-line);
-    font: inherit;
-  }
-  .pill {
-    padding: 0.45rem 1rem;
+    min-height: 2.9rem;
+    padding-inline: 1.5rem;
     border-radius: 9999px;
     font-weight: 700;
-    font-size: 0.9rem;
+    box-shadow: inset 0 0 0 1px var(--surface-muted);
+    transition:
+      transform 0.2s,
+      box-shadow 0.2s;
   }
-  .pill.gold {
+  .cta.gold {
     background: var(--gold);
     color: #1a1408;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
   }
-  .pill:disabled {
-    opacity: 0.6;
+  /* In the business theme `gold` is the near-white side of the pair. */
+  :global(.business) .cta.gold {
+    background: var(--barbi-pink);
+    color: var(--gold);
   }
-  .badge {
-    padding: 0.2rem 0.6rem;
-    border-radius: 9999px;
-    background: var(--surface);
-    font-size: 0.8rem;
-    font-weight: 700;
+  .cta:hover {
+    transform: translateY(-1px);
   }
-  .link {
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: underline;
+  .cta.gold:hover {
+    box-shadow: 0 6px 22px rgb(240 192 64 / 0.35);
   }
-  .pill:focus-visible,
-  .link:focus-visible {
-    outline: 2px solid var(--gold);
+  .cta:focus-visible {
+    outline: 2px solid var(--goldink);
     outline-offset: 2px;
   }
-  .notice {
-    padding: 0.65rem 0.9rem;
-    border-radius: 0.6rem;
-    background: rgb(220 38 38 / 0.1);
-    border: 1px solid rgb(220 38 38 / 0.45);
-    font-size: 0.9rem;
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
   }
 </style>

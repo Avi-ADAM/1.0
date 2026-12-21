@@ -1,0 +1,175 @@
+{
+  "title": "推广追踪",
+  "newItem": "新建内容",
+  "tab": {
+    "overview": "概览",
+    "items": "全部内容",
+    "prep": "准备中",
+    "import": "导入"
+  },
+  "readOnly": "此插件目前未在里克玛中启用。可以查看已记录的内容，但不能修改。",
+  "unreadable": "无法读取插件数据。刷新页面可能有帮助。",
+  "save": "保存",
+  "saved": "已保存",
+  "saveFailed": "未能保存，可以再试一次。",
+  "cancel": "取消",
+  "delete": "删除内容",
+  "search": "搜索",
+  "allSteps": "所有阶段",
+  "noMatch": "没有匹配的内容。",
+  "top": "观看最多",
+  "byPlatform": "各平台观看次数",
+  "noNumbers": "还没有数据。可以在内容页面记录一次测量，或让智能体来做。",
+  "next": "接下来",
+  "noneHere": "目前没有内容。",
+  "growthOf": "{{name}}：{{date}} 观看 {{views}} 次",
+  "total": {
+    "views": "观看次数",
+    "publications": "平台帖子",
+    "published": "已发布内容",
+    "inPrep": "准备中的内容"
+  },
+  "due": {
+    "title": "待测量",
+    "day": "第 {{count}} 天测量",
+    "measure": "记录",
+    "more": "还有 {{count}} 项",
+    "none": "全部已测量。帖子在第 2、7、30 天测量。"
+  },
+  "youtube": {
+    "pull": "从 YouTube 获取",
+    "pulling": "获取中…",
+    "done": "已记录 {{count}} 个视频的数据",
+    "failed": "目前无法从 YouTube 读取。"
+  },
+  "agent": {
+    "title": "你的智能体可以在这里更新",
+    "text": "连接到 1lev1 的智能体可以替你在这里读取和记录。它通过你自己的平台连接获取数据。",
+    "ask": "在 1lev1 中查看里克玛“{{name}}”有哪些帖子需要测量，从我的账号读取数据并记录下来。",
+    "connect": "连接智能体"
+  },
+  "empty": {
+    "title": "还没有内容",
+    "text": "内容可以是视频、帖子或图片。它从想法开始，发布到各平台，数据汇集在这里。",
+    "add": "添加第一项",
+    "import": "从文件导入"
+  },
+  "platform": {
+    "youtube": "YouTube",
+    "youtube_shorts": "YouTube Shorts",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "site": "网站"
+  },
+  "type": {
+    "video": "长视频",
+    "short": "短视频",
+    "image": "图片",
+    "carousel": "轮播图",
+    "text": "文字"
+  },
+  "status": {
+    "idea": "想法",
+    "prep": "制作中",
+    "ready": "可以发布",
+    "published": "已发布",
+    "archived": "已归档"
+  },
+  "moveTo": {
+    "prep": "开始制作",
+    "ready": "可以发布",
+    "published": "已经发布",
+    "back": "退回一步"
+  },
+  "field": {
+    "title": "名称",
+    "type": "类型",
+    "status": "阶段",
+    "plannedOn": "计划日期",
+    "owner": "负责人",
+    "hook": "开场白",
+    "script": "脚本或文字",
+    "campaign": "活动",
+    "audience": "面向谁",
+    "lang": "语言代码",
+    "notes": "备注",
+    "url": "帖子链接",
+    "platform": "平台",
+    "publishedOn": "发布日期",
+    "account": "账号",
+    "paid": "付费推广",
+    "measuredOn": "测量日期",
+    "source": "来源"
+  },
+  "source": {
+    "manual": "手动",
+    "api": "YouTube",
+    "csv": "文件",
+    "agent": "智能体",
+    "import": "文件"
+  },
+  "metric": {
+    "views": "观看",
+    "reach": "触达",
+    "likes": "点赞",
+    "comments": "评论",
+    "shares": "分享",
+    "saves": "收藏",
+    "watchMinutes": "观看分钟数",
+    "avgViewPct": "平均观看百分比",
+    "linkClicks": "链接点击",
+    "followers": "新增关注",
+    "engagement": "互动率"
+  },
+  "item": {
+    "details": "内容",
+    "more": "更多信息",
+    "create": "添加",
+    "posts": "发布位置",
+    "noPosts": "尚未在任何平台发布。",
+    "missing": "此内容已不存在。",
+    "confirmDelete": "删除此内容及其所有帖子和测量？无法撤销。"
+  },
+  "post": {
+    "add": "添加帖子",
+    "open": "在 {{name}} 打开",
+    "upOn": "发布于 {{date}}",
+    "noDate": "没有发布日期",
+    "measuredOn": "测量于 {{date}}",
+    "all": "全部测量（{{count}}）",
+    "noNumbers": "还没有测量。",
+    "measure": "记录测量",
+    "totalsHint": "请输入平台当前显示的总数，而不是增量。",
+    "moreNumbers": "更多数据",
+    "needNumber": "至少填写一个数字。",
+    "badLink": "链接无效，应以 https 开头。",
+    "delete": "删除帖子",
+    "confirmDelete": "从这里删除此帖子及其测量？它在平台上仍会保留。"
+  },
+  "tagged": {
+    "title": "显示访客来源的链接",
+    "text": "把它放进帖子，网站统计就会显示访客来自哪个平台。",
+    "target": "你网站上的地址"
+  },
+  "import": {
+    "title": "从文件导入数据",
+    "text": "来自 YouTube Studio、TikTok Studio 或 Meta 的 CSV 文件。在你看到将导入的内容之前不会保存。",
+    "platform": "平台（文件未注明时）",
+    "measuredOn": "测量日期（文件未注明时）",
+    "file": "文件",
+    "paste": "或粘贴数据行",
+    "preview": "预览",
+    "plan": "新内容：{{items}} · 新帖子：{{posts}} · 测量：{{numbers}}",
+    "skipped": "无法识别而跳过的行：{{count}}",
+    "unknown": "未导入的列：",
+    "save": "保存到里克玛",
+    "saving": "正在保存 {{done}}/{{total}}",
+    "done": "已保存 {{count}} 条记录",
+    "nothing": "没有找到新的数据行。需要标题行，每行要有链接或视频 ID。",
+    "badJson": "看起来是 JSON，但无法读取。"
+  }
+}

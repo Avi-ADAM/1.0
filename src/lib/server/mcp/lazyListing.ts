@@ -15,6 +15,7 @@
  */
 
 import { createTool } from '@mastra/core/tools';
+import { isStorePlugin, pluginOfMcpTool } from '$lib/plugins/builtin';
 import {
   MCP_TOOL_MANIFEST,
   entryEnabled,
@@ -32,10 +33,14 @@ export const SIGN_IN_REQUIRED = {
     'then call it again.'
 } as const;
 
-/** Names of the tools a no-scope key sees — the set a sign-in unlocks. */
+/**
+ * Names of the tools a no-scope key sees — the set a sign-in unlocks. A store
+ * plugin's tools are not in it: they are there only for a member whose rikma
+ * added the plugin.
+ */
 export function signInToolNames(): string[] {
   return Object.entries(MCP_TOOL_MANIFEST)
-    .filter(([, entry]) => entryEnabled(entry) && entryPublic(entry) && tierAllowed(entry.tier, []))
+    .filter(([name, entry]) => entryEnabled(entry) && entryPublic(entry) && tierAllowed(entry.tier, []) && !isStorePlugin(pluginOfMcpTool(name) ?? ''))
     .map(([name]) => name);
 }
 

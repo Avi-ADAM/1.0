@@ -1,0 +1,132 @@
+{
+  "title": "Boutique de modules",
+  "intro": "Chaque module est un outil que la rikma choisit d’ajouter. L’ajout est une décision commune, et les données restent à la rikma.",
+  "by": "Par {{name}}",
+  "add": "Ajouter à une rikma",
+  "look": "Ce qu’il contient",
+  "toStore": "Vers la boutique de modules",
+  "back": "Tous les modules",
+  "sample": {
+    "caption": "Voici ce que cela donne, avec des données d’exemple",
+    "a": "La perceuse qui a sauvé l’immeuble",
+    "b": "Une journée dans une rikma",
+    "c": "Pourquoi sans patron",
+    "d": "Trois partenaires, un produit"
+  },
+  "included": {
+    "title": "Déjà dans chaque rikma",
+    "text": "Rien à ajouter. Sur l’écran des outils de la rikma, on peut mettre de côté ce qui ne sert pas."
+  },
+  "outside": {
+    "title": "Modules hébergés par leur auteur",
+    "text": "Ils s’ouvrent dans la rikma depuis une autre adresse. On les ajoute sur l’écran des outils de la rikma.",
+    "about": "À propos"
+  },
+  "builder": {
+    "title": "Le prochain module peut être le vôtre",
+    "text": "Ni serveur ni nom de domaine. Le code tourne chez nous.",
+    "cta": "Comment écrire un module",
+    "write": {
+      "title": "Vous l’écrivez",
+      "text": "Écrans, données et outils MCP, avec un guide et un exemple qui fonctionne."
+    },
+    "review": {
+      "title": "Vous l’envoyez en relecture",
+      "text": "Nous lisons le code et l’approuvons."
+    },
+    "run": {
+      "title": "Toute rikma peut l’ajouter",
+      "text": "Le code tourne sur notre serveur, et les données restent dans la rikma."
+    }
+  },
+  "gets": "Ce que la rikma reçoit",
+  "agent": {
+    "title": "Que dire à votre agent",
+    "connect": "Connecter un agent à 1lev1"
+  },
+  "pick": {
+    "title": "Ajouter à une rikma",
+    "open": "Ouvrir",
+    "onTable": "Proposition en cours",
+    "add": "Ajouter",
+    "propose": "Proposer",
+    "adding": "Un instant…",
+    "addTo": "Ajouter à la rikma {{name}}",
+    "none": "Vous n’avez pas encore de rikma.",
+    "create": "Créer une rikma",
+    "explain": "Dans une rikma à plusieurs partenaires, une proposition s’ouvre et se décide comme toutes les autres.",
+    "proposed": "La proposition a été envoyée à {{name}}",
+    "added": "Le module a été ajouté à {{name}}",
+    "already": "Cette rikma a déjà une proposition en cours sur ce module."
+  },
+  "unavailable": "Impossible d’ajouter un module pour le moment. Réessayez plus tard.",
+  "failed": "Cela n’a pas marché. Vous pouvez réessayer.",
+  "copy": "Copier",
+  "copied": "Copié",
+  "facts": {
+    "code": {
+      "title": "Le code",
+      "text": "Relu par nos soins, il tourne sur les serveurs de 1lev1."
+    },
+    "data": {
+      "title": "Les données",
+      "text": "Conservées dans la rikma, visibles de ses seuls membres."
+    },
+    "remove": {
+      "title": "Le retirer",
+      "text": "On peut le mettre de côté à tout moment. Ce qui a été noté est conservé."
+    }
+  },
+  "dev": {
+    "title": "Écrire un module pour les rikmas",
+    "intro": "Un module est du code qui rejoint le dépôt de 1lev1 et tourne sur notre serveur. Pas besoin de serveur, de domaine ni de clé à vous.",
+    "partsTitle": "Ce qu’un module peut apporter",
+    "screens": {
+      "title": "Des écrans",
+      "text": "Des pages dans la rikma, à côté de ses autres outils."
+    },
+    "records": {
+      "title": "Des données",
+      "text": "Ce que le module retient reste dans la rikma. Vous dites ce que contient une fiche, l’enregistrement est déjà prêt."
+    },
+    "agents": {
+      "title": "Des outils pour les agents",
+      "text": "Des outils MCP par lesquels l’agent de tout membre peut lire et écrire."
+    },
+    "consent": {
+      "title": "Le consentement",
+      "text": "La rikma décide ensemble de l’ajouter et peut le mettre de côté à tout moment."
+    },
+    "how": "Le guide l’explique pas à pas, avec le suivi des publications comme exemple. Envoyez le code en pull request sur GitHub, nous le lisons et l’approuvons.",
+    "guide": "Ouvrir le guide",
+    "outsideTitle": "Vous avez déjà un outil sur votre site ?",
+    "outsideText": "Enregistrez son adresse : il s’ouvrira dans la rikma, dans un cadre fermé. Cela convient à un outil qui doit tourner chez vous."
+  },
+  "p": {
+    "promo": {
+      "title": "Suivi des publications",
+      "tagline": "Les vidéos et publications de la rikma, et leurs chiffres dans le temps",
+      "about": "Chaque vidéo et publication de la rikma, sur tous les réseaux, avec les chiffres dans le temps. À la main, ou par votre agent.",
+      "ask": "Regarde dans 1lev1 quelles publications de la rikma sont à mesurer, lis les chiffres sur mes comptes et note-les.",
+      "agentNote": "1lev1 ne se connecte à aucun réseau et n’y publie rien. L’agent le fait avec vos connexions, après votre accord.",
+      "adds": {
+        "board": {
+          "title": "Un tableau de contenu",
+          "text": "De l’idée à la préparation, puis à la publication. Avec un script, un responsable et une date prévue."
+        },
+        "publications": {
+          "title": "Chaque publication sur chaque réseau",
+          "text": "La même vidéo sur YouTube, TikTok, Instagram et Facebook, côte à côte."
+        },
+        "growth": {
+          "title": "La progression dans le temps",
+          "text": "Chaque mesure est conservée. La rikma voit quand mesurer : au jour 2, au jour 7 et au jour 30."
+        },
+        "agents": {
+          "title": "Un agent qui la met à jour pour vous",
+          "text": "Sept outils MCP. L’agent lit les chiffres sur vos comptes et les note ici."
+        }
+      }
+    }
+  }
+}

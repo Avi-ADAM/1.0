@@ -1,0 +1,132 @@
+{
+  "title": "Tienda de complementos",
+  "intro": "Cada complemento es una herramienta que la rikma decide añadirse. Añadirla es una decisión compartida y los datos siguen siendo de la rikma.",
+  "by": "De {{name}}",
+  "add": "Añadir a una rikma",
+  "look": "Qué incluye",
+  "toStore": "A la tienda de complementos",
+  "back": "Todos los complementos",
+  "sample": {
+    "caption": "Así se ve, con datos de ejemplo",
+    "a": "El taladro que salvó el edificio",
+    "b": "Un día en una rikma",
+    "c": "Por qué sin jefe",
+    "d": "Tres socios, un producto"
+  },
+  "included": {
+    "title": "Ya está en todas las rikmas",
+    "text": "No hace falta añadirlo. En la pantalla de herramientas de la rikma se puede apartar lo que no se use."
+  },
+  "outside": {
+    "title": "Complementos que se ejecutan en el servidor de su autor",
+    "text": "Se abren dentro de la rikma desde otra dirección. Se añaden en la pantalla de herramientas de la rikma.",
+    "about": "Sobre el complemento"
+  },
+  "builder": {
+    "title": "El próximo complemento puede ser tuyo",
+    "text": "No hace falta servidor ni dominio. El código se ejecuta en los nuestros.",
+    "cta": "Cómo escribir un complemento",
+    "write": {
+      "title": "Lo escribes",
+      "text": "Pantallas, registros y herramientas MCP, con una guía y un ejemplo que funciona."
+    },
+    "review": {
+      "title": "Lo envías a revisión",
+      "text": "Leemos el código y lo aprobamos."
+    },
+    "run": {
+      "title": "Cualquier rikma puede añadirlo",
+      "text": "El código se ejecuta en nuestro servidor y los datos se guardan en la rikma."
+    }
+  },
+  "gets": "Qué recibe la rikma",
+  "agent": {
+    "title": "Qué decirle a tu agente",
+    "connect": "Conectar un agente a 1lev1"
+  },
+  "pick": {
+    "title": "Añadir a una rikma",
+    "open": "Abrir",
+    "onTable": "Hay una propuesta abierta",
+    "add": "Añadir",
+    "propose": "Proponer",
+    "adding": "Un momento…",
+    "addTo": "Añadir a la rikma {{name}}",
+    "none": "Aún no tienes una rikma.",
+    "create": "Crear una rikma",
+    "explain": "En una rikma con varios socios se abre una propuesta, que se acuerda como cualquier decisión.",
+    "proposed": "La propuesta se envió a {{name}}",
+    "added": "El complemento se añadió a {{name}}",
+    "already": "Esta rikma ya tiene una propuesta abierta sobre este complemento."
+  },
+  "unavailable": "Ahora no se pueden añadir complementos. Inténtalo más tarde.",
+  "failed": "No ha funcionado. Puedes intentarlo otra vez.",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "facts": {
+    "code": {
+      "title": "El código",
+      "text": "Revisado por nosotros y ejecutado en los servidores de 1lev1."
+    },
+    "data": {
+      "title": "Los datos",
+      "text": "Se guardan en la rikma y solo los ven sus miembros."
+    },
+    "remove": {
+      "title": "Quitarlo",
+      "text": "Se puede apartar en cualquier momento. Lo registrado se conserva."
+    }
+  },
+  "dev": {
+    "title": "Escribir un complemento para las rikmas",
+    "intro": "Un complemento es código que entra en el repositorio de 1lev1 y se ejecuta en nuestro servidor. No necesitas servidor, dominio ni clave propios.",
+    "partsTitle": "Qué puede aportar un complemento",
+    "screens": {
+      "title": "Pantallas",
+      "text": "Páginas dentro de la rikma, junto a sus demás herramientas."
+    },
+    "records": {
+      "title": "Registros",
+      "text": "Lo que el complemento recuerda se guarda en la rikma. Tú dices qué contiene un registro; el guardado ya está hecho."
+    },
+    "agents": {
+      "title": "Herramientas para agentes",
+      "text": "Herramientas MCP con las que el agente de cualquier miembro puede leer y escribir."
+    },
+    "consent": {
+      "title": "Consentimiento",
+      "text": "La rikma decide en común si añadirlo y puede apartarlo cuando quiera."
+    },
+    "how": "La guía lo explica paso a paso, con el seguimiento de publicaciones como ejemplo. Envía el código como pull request en GitHub; lo leemos y lo aprobamos.",
+    "guide": "Abrir la guía",
+    "outsideTitle": "¿Ya tienes una herramienta en tu propio sitio?",
+    "outsideText": "Registra su dirección y se abrirá dentro de la rikma en un marco cerrado. Sirve para una herramienta que tiene que ejecutarse en tu lado."
+  },
+  "p": {
+    "promo": {
+      "title": "Seguimiento de publicaciones",
+      "tagline": "Los vídeos y publicaciones de la rikma, y sus números a lo largo del tiempo",
+      "about": "Cada vídeo y publicación de la rikma, en todas las redes, con los números a lo largo del tiempo. Se actualiza a mano o lo hace tu agente.",
+      "ask": "Mira en 1lev1 qué publicaciones de la rikma toca medir, lee los números en mis cuentas y regístralos.",
+      "agentNote": "1lev1 no se conecta a las redes ni publica en ellas. Lo hace el agente con tus conexiones, cuando lo apruebas.",
+      "adds": {
+        "board": {
+          "title": "Un tablero de contenido",
+          "text": "De la idea a la preparación y a la publicación. Con guion, responsable y fecha prevista."
+        },
+        "publications": {
+          "title": "Cada publicación en cada red",
+          "text": "El mismo vídeo en YouTube, TikTok, Instagram y Facebook, uno al lado del otro."
+        },
+        "growth": {
+          "title": "Crecimiento en el tiempo",
+          "text": "Cada medición se guarda. La rikma ve cuándo medir: el día 2, el día 7 y el día 30."
+        },
+        "agents": {
+          "title": "Un agente que lo actualiza por ti",
+          "text": "Siete herramientas MCP. El agente lee los números de tus cuentas y los registra aquí."
+        }
+      }
+    }
+  }
+}

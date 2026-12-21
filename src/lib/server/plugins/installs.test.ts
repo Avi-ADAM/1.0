@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyChanges, applyPluginDecision, clearToolsetCache, pluginsOffEverywhere, readToolset } from './installs';
-import { BUILTIN_PLUGINS } from '$lib/plugins/builtin';
+import { BUILTIN_PLUGINS, STORE_PLUGINS } from '$lib/plugins/builtin';
+import { unreadToolset } from '$lib/plugins/toolset';
 import { proposeRikmaToolsConfig } from '../actions/configs/rikmaTools';
 import { counterDecisionConfig } from '../actions/configs/counterDecision';
 
@@ -16,6 +17,9 @@ const row = (id: string, pluginKey: string, state: string, manifest: unknown = n
 const installs = (...rows: unknown[]) => ({ data: { pluginInstalls: { data: rows } } });
 const OWN = { kind: 'custom', key: 'c-abcdef1234', name: 'Board', description: '', page: 'https://tools.example/board', door: null };
 
+/** What a rikma that added nothing has off. */
+const STORE = STORE_PLUGINS.map((p) => p.key);
+
 type Handlers = Record<string, (vars: any) => any>;
 const runner = (h: Handlers) =>
   vi.fn(async (qid: string, vars: any) => {
@@ -30,11 +34,11 @@ beforeEach(() => {
 });
 
 describe('readToolset', () => {
-  it('keeps every tool on when the backend refuses', async () => {
+  it('gives the rikma as it came when the backend refuses: nothing put away, nothing added', async () => {
     const refused = runner({ pluginInstallsOfProject: () => ({ data: null, errors: [{ message: 'Cannot query field' }] }) });
-    expect(await readToolset(refused, '1')).toEqual({ off: [], custom: [], catalog: [] });
+    expect(await readToolset(refused, '1')).toEqual(unreadToolset());
     const down = runner({ pluginInstallsOfProject: () => Promise.reject(new Error('down')) });
-    expect(await readToolset(down, '2')).toEqual({ off: [], custom: [], catalog: [] });
+    expect(await readToolset(down, '2')).toEqual(unreadToolset());
   });
 
   it('remembers, re-reads when asked fresh, and forgets after a change', async () => {
@@ -42,11 +46,11 @@ describe('readToolset', () => {
     const run = runner({ pluginInstallsOfProject: () => installs(...rows) });
     await readToolset(run, '1');
     rows = [row('9', 'gantt', 'removed')];
-    expect((await readToolset(run, '1')).off).toEqual([]);
-    expect((await readToolset(run, '1', { fresh: true })).off).toEqual(['gantt']);
+    expect((await readToolset(run, '1')).off).toEqual(STORE);
+    expect((await readToolset(run, '1', { fresh: true })).off).toEqual(['gantt', ...STORE]);
     rows = [];
     await applyChanges(run, '1', [{ op: 'off', key: 'kanban' }]);
-    expect((await readToolset(run, '1')).off).toEqual([]);
+    expect((await readToolset(run, '1')).off).toEqual(STORE);
   });
 });
 
@@ -96,25 +100,37 @@ describe('applyChanges', () => {
 });
 
 describe('pluginsOffEverywhere', () => {
-  const removed = (key: string, pid: string) => ({ id: `${key}${pid}`, attributes: { pluginKey: key, project: { data: { id: pid } } } });
-  it('names a plugin only when every rikma of the member put it away', async () => {
-    const run = runner({
-      pluginRemovedForUser: () => ({
+  const chose = (key: string, pid: string, state = 'removed') => ({ id: `${key}${pid}`, attributes: { pluginKey: key, state, project: { data: { id: pid } } } });
+  const member = (projects: string[], rows: unknown[]) =>
+    runner({
+      pluginChoicesOfUser: () => ({
         data: {
-          usersPermissionsUser: { data: { attributes: { projects_1s: { data: [{ id: '1' }, { id: '2' }] } } } },
-          pluginInstalls: { data: [removed('prospects', '1'), removed('prospects', '2'), removed('events', '1')] }
+          usersPermissionsUser: { data: { attributes: { projects_1s: { data: projects.map((id) => ({ id })) } } } },
+          pluginInstalls: { data: rows }
         }
       })
     });
-    expect([...(await pluginsOffEverywhere(run, 'u1'))]).toEqual(['prospects']);
+
+  it('names a plugin that comes with a rikma only when every rikma of the member put it away', async () => {
+    const run = member(['1', '2'], [chose('prospects', '1'), chose('prospects', '2'), chose('events', '1')]);
+    expect([...(await pluginsOffEverywhere(run, 'u1'))]).toEqual(['prospects', ...STORE]);
   });
-  it('hides nothing when it cannot be read', async () => {
-    expect((await pluginsOffEverywhere(runner({ pluginRemovedForUser: () => ({ data: null }) }), 'u2')).size).toBe(0);
+  it('shows a store plugin once one of the rikmas added it, and only then', async () => {
+    expect((await pluginsOffEverywhere(member(['1', '2'], []), 'u4')).has('promo')).toBe(true);
+    expect((await pluginsOffEverywhere(member(['1', '2'], [chose('promo', '2', 'active')]), 'u5')).has('promo')).toBe(false);
+    expect((await pluginsOffEverywhere(member(['1', '2'], [chose('promo', '2')]), 'u6')).has('promo')).toBe(true);
+    expect((await pluginsOffEverywhere(member([], []), 'u7')).has('promo')).toBe(true);
+  });
+  it('when it cannot be read, hides nothing a rikma came with and shows nothing from the store', async () => {
+    expect([...(await pluginsOffEverywhere(runner({ pluginChoicesOfUser: () => ({ data: null }) }), 'u2'))]).toEqual(STORE);
   });
   it('looks at the key’s own rikmas when it is limited to some', async () => {
-    const run = runner({ pluginInstallsOfProject: ({ pid }) => installs(...(pid === '1' ? [row('9', 'prospects', 'removed')] : [])) });
+    const run = runner({
+      pluginInstallsOfProject: ({ pid }) => installs(...(pid === '1' ? [row('9', 'prospects', 'removed'), row('7', 'promo', 'active')] : []))
+    });
     expect([...(await pluginsOffEverywhere(run, 'u3', ['1']))]).toEqual(['prospects']);
     expect([...(await pluginsOffEverywhere(run, 'u3', ['1', '2']))]).toEqual([]);
+    expect([...(await pluginsOffEverywhere(run, 'u3', ['2']))]).toEqual(STORE);
   });
 });
 

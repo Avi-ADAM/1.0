@@ -9,7 +9,8 @@
   import { t, locale } from '$lib/translations';
   import { executeAction } from '$lib/client/actionClient';
   import { voteHref } from '$lib/notices/links';
-  import { BUILTIN_PLUGINS, CORE_TOOLS } from '$lib/plugins/builtin';
+  import { CORE_TOOLS, INCLUDED_PLUGINS, STORE_PLUGINS } from '$lib/plugins/builtin';
+  import PluginGem from '$lib/components/plugins/PluginGem.svelte';
   import { customPageUrl, MAX_CUSTOM_TOOLS, newCustomKey, normalizeCustom } from '$lib/plugins/custom';
   import { describeChange, effectiveChanges, isPluginOn, tooManyCustom } from '$lib/plugins/toolset';
   import { PLUGIN_DOORS, type CatalogPlugin, type CustomPlugin, type PluginChange } from '$lib/plugins/types';
@@ -178,10 +179,18 @@
 
     <section class="block">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3>{$t('moach.tools.catalog.title')}</h3>
-        <a class="link" href="/plugins">{$t('moach.tools.catalog.register')}</a>
+        <h3>{$t('store.title')}</h3>
+        <a class="link" href="/plugins">{$t('store.toStore')}</a>
       </div>
-      <p class="muted">{$t('moach.tools.catalog.explain')}</p>
+      {#each STORE_PLUGINS as plugin (plugin.key)}
+        <div class="card row">
+          <PluginGem hue={plugin.store?.shelf} glyph={plugin.store?.glyph} size={44} />
+          {@render row(plugin.key, $t(`store.p.${plugin.key}.title`), $t(`store.p.${plugin.key}.tagline`), false)}
+          {#if isPluginOn(set, plugin.key)}
+            <a class="link w-full" href="/moach/{data.projectId}/{plugin.tools[0]}">{$t('store.pick.open')}</a>
+          {/if}
+        </div>
+      {/each}
       {#each shelf as entry (entry.key)}
         {@const mine = added.get(entry.key)}
         {@const table = onTable.get(entry.key)}
@@ -218,10 +227,8 @@
             {#if entry.source}<a class="link" href={entry.source} target="_blank" rel="noopener noreferrer">{$t('moach.tools.catalog.about')}</a>{/if}
           </div>
         </div>
-      {:else}
-        <p class="muted">{$t('moach.tools.catalog.empty')}</p>
       {/each}
-      <p class="muted">{$t('moach.tools.catalog.safety')}</p>
+      {#if shelf.length}<p class="muted">{$t('moach.tools.catalog.safety')}</p>{/if}
     </section>
 
     {#if data.catalogRikma && (set.catalog ?? []).length}
@@ -310,7 +317,7 @@
     <section class="block">
       <h3>{$t('moach.tools.builtin')}</h3>
       <p class="muted">{$t('moach.tools.commitmentsStay')}</p>
-      {#each BUILTIN_PLUGINS as plugin (plugin.key)}
+      {#each INCLUDED_PLUGINS as plugin (plugin.key)}
         <div class="card row">
           {@render row(plugin.key, $t(`moach.layout.${plugin.tools[0]}`), $t(`moach.nav.desc.${plugin.tools[0]}`), false)}
         </div>

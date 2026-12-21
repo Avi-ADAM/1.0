@@ -9,14 +9,15 @@
   import { t } from '$lib/translations';
   import { navOf, searchTools } from '$lib/moach/nav';
   import { customTool } from '$lib/plugins/toolset';
-  import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
+  import { unreadToolset } from '$lib/plugins/toolset';
+  import type { Toolset } from '$lib/plugins/types';
   import { tick } from 'svelte';
 
   let {
     projectId,
     activeTool = '',
     badges = {},
-    toolset = EMPTY_TOOLSET,
+    toolset = unreadToolset(),
     open = $bindable(false)
   }: {
     projectId: string;

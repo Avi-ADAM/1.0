@@ -115,3 +115,74 @@ export async function deleteRecord(run: Run, s: Scope, recordId: string): Promis
   await run('pluginRecordDelete', { id: row });
   return true;
 }
+
+/** How many rows are written at once for one batch. */
+const WRITES_AT_ONCE = 6;
+
+async function inTurns<T>(list: readonly T[], work: (x: T) => Promise<unknown>): Promise<void> {
+  let next = 0;
+  const worker = async () => {
+    while (next < list.length) await work(list[next++]);
+  };
+  await Promise.all(Array.from({ length: Math.min(WRITES_AT_ONCE, list.length) }, worker));
+}
+
+/**
+ * Create or replace several records of one kind: one read finds which exist,
+ * then a write a record. The last word on an id wins. A failure part-way throws;
+ * saving the same batch again is safe, because every record has its own id.
+ */
+export async function putRecords(
+  run: Run,
+  s: Scope,
+  records: readonly { id: string; data: Record<string, unknown> }[],
+  userId: string
+): Promise<{ created: number; updated: number }> {
+  const byId = new Map(records.map((r) => [r.id, r.data]));
+  if (!byId.size) return { created: 0, updated: 0 };
+  const res = await run('pluginRecordsByIds', {
+    pid: s.projectId,
+    key: s.pluginKey,
+    kind: s.kind,
+    rids: [...byId.keys()],
+    limit: byId.size
+  });
+  const rows = res?.data?.pluginRecords?.data;
+  if (!Array.isArray(rows)) throw new Error('plugin records unreadable');
+  const rowOf = new Map<string, string>(rows.map((r: any) => [String(r?.attributes?.recordId ?? ''), String(r.id)]));
+  const fresh = [...byId.keys()].filter((id) => !rowOf.has(id));
+  if (fresh.length) {
+    const count = await run('pluginRecordCount', { pid: s.projectId, key: s.pluginKey });
+    const total = Number(count?.data?.pluginRecords?.meta?.pagination?.total ?? 0);
+    if (total + fresh.length > MAX_RECORDS_PER_TOOL) {
+      throw new RecordLimitError('This tool keeps as many records as it may in this rikma');
+    }
+  }
+  await inTurns([...byId], async ([recordId, data]) => {
+    const row = rowOf.get(recordId);
+    if (row) await run('pluginRecordUpdate', { id: row, data: { data, updatedByUser: userId } });
+    else
+      await run('pluginRecordCreate', {
+        data: { project: s.projectId, pluginKey: s.pluginKey, kind: s.kind, recordId, data, updatedByUser: userId }
+      });
+  });
+  return { created: fresh.length, updated: byId.size - fresh.length };
+}
+
+/** Delete several records of one kind; the ones that are not there are skipped. */
+export async function deleteRecords(run: Run, s: Scope, ids: readonly string[]): Promise<number> {
+  let gone = 0;
+  await inTurns([...new Set(ids)], async (id) => {
+    if (await deleteRecord(run, s, id)) gone++;
+  });
+  return gone;
+}
+
+/** Every record of a kind: the first page says how many there are, the rest are read together. */
+export async function listAllRecords(run: Run, s: Scope): Promise<PluginRecord[]> {
+  const first = await listRecords(run, s);
+  const starts: number[] = [];
+  for (let at = first.next; at !== null && at < first.total; at += PAGE_LIMIT) starts.push(at);
+  const rest = await Promise.all(starts.map((start) => listRecords(run, s, start)));
+  return [first, ...rest].flatMap((p) => p.records);
+}

@@ -32,7 +32,9 @@ export const SCOPE_ENTITIES = [
   'user',
   // A rikma's planning board (PlanBoards) and an entry in its shared library (/docs).
   'plan',
-  'doc'
+  'doc',
+  // What a hosted plugin keeps in one rikma: `plugin:<rikma>-<key>` ($lib/plugins/hosted).
+  'plugin'
 ] as const;
 
 export type ScopeEntity = (typeof SCOPE_ENTITIES)[number];

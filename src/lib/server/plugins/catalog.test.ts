@@ -49,7 +49,8 @@ describe('reading', () => {
     clearCatalogCache();
     const set = await readToolset(run, '40');
     expect(set.custom).toEqual([]);
-    expect(set.off).toEqual(['kanban']);
+    // 'promo' is a store plugin nobody added here.
+    expect(set.off).toEqual(['kanban', 'promo']);
   });
 });
 

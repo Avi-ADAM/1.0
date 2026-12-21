@@ -92,6 +92,18 @@ Finding customers for a rikma (you need to be able to search the web):
 - A message goes out only after a member read and approved it, one business at a time - never a bulk mailing. The member sends it from their own mail or WhatsApp, or tells you to send it with a mail tool of theirs; then logProspectActivityTool.`;
 
 /**
+ * Appended for a member whose rikma added the promo tracker (a store plugin) —
+ * the same reason as above.
+ */
+export const PROMO_INSTRUCTIONS = `
+
+Following a rikma's social posts (the promo tracker):
+- 1lev1 is connected to no social network. You publish and read numbers with the member's own tools (a YouTube, Meta or TikTok connector, a scheduler, a browser), and keep the record here for the whole rikma.
+- Start with getPromoOverviewTool: it says what is due to be measured and what is planned next. Read those numbers from the networks and hand them in with logPromoStatsTool; for YouTube, refreshPromoYoutubeTool reads the public ones itself.
+- After a post goes up, record it with savePromoPublicationsTool and its link. Keep ideas, scripts and planned dates with savePromoItemTool.
+- Publishing to a network is the member's own act: show them the text and where it goes, and post only on their yes.`;
+
+/**
  * Appended for a client with no account while prepareSignup is exposed
  * (PLAN_AI_SIGNUP_CONCIERGE §5.1).
  */
@@ -111,7 +123,7 @@ export const LAZY_SIGN_IN_INSTRUCTIONS = `
 Signing in:
 - This connection is not signed in to a 1lev1 account yet. getPlatformInfo works as is. The other tools act on the person's own account: when they ask for something that needs it, call the tool - they are asked to connect 1lev1 (sign in, or sign up in the same window) and the call continues once they do.`;
 
-export function mcpInstructions(opts: { rikmaImport: boolean; publicSignup?: boolean; lazySignIn?: boolean; findCustomers?: boolean }): string {
+export function mcpInstructions(opts: { rikmaImport: boolean; publicSignup?: boolean; lazySignIn?: boolean; findCustomers?: boolean; promo?: boolean }): string {
   const customers = opts.findCustomers ? FIND_CUSTOMERS_INSTRUCTIONS : '';
   if (opts.lazySignIn) {
     return (
@@ -123,5 +135,5 @@ export function mcpInstructions(opts: { rikmaImport: boolean; publicSignup?: boo
     );
   }
   if (opts.publicSignup) return MCP_INSTRUCTIONS + PUBLIC_SIGNUP_INSTRUCTIONS;
-  return MCP_INSTRUCTIONS + (opts.rikmaImport ? RIKMA_IMPORT_INSTRUCTIONS : '') + customers;
+  return MCP_INSTRUCTIONS + (opts.rikmaImport ? RIKMA_IMPORT_INSTRUCTIONS : '') + customers + (opts.promo ? PROMO_INSTRUCTIONS : '');
 }

@@ -29,6 +29,10 @@ const at = (...paths) =>
  * @type {Record<string, RegExp[]>}
  */
 export const ROUTED = {
+    // The plugin store, a rikma's tools screen that shows it, and the tracker's copy button.
+    store: at('/plugins', /\/moach\/[^/]+\/(tools|promo)/),
+    // The promo tracker (a store plugin, docs/HOWTO_ADD_PLUGIN.md).
+    promo: at(/\/moach\/[^/]+\/promo/),
     // The public "about the agreement" page (PLAN_EN_READINESS stage 5.1):
     // one long-form page, its own namespace, routed to that page alone.
     about: at('/about'),

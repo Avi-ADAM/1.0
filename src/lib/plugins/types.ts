@@ -32,6 +32,30 @@ export interface BuiltinPlugin {
    * an install row.
    */
   byDefault: 'on' | 'off';
+  /**
+   * A store plugin: it does not come with a rikma, a rikma adds it from
+   * /plugins. Always `byDefault: 'off'`. Its words are `store.p.<key>.*`.
+   */
+  store?: StoreListing;
+}
+
+/** The shelves of the store, in the order they stand. */
+export const STORE_SHELVES = ['reach', 'work', 'money', 'knowledge'] as const;
+export type StoreShelf = (typeof STORE_SHELVES)[number];
+
+/**
+ * How a store plugin is shown. Its code is in this repo and runs on this
+ * server: whoever wrote it needs no server, no domain and no key of their own.
+ * It got here through a reviewed pull request, which is what 1lev1 approves.
+ */
+export interface StoreListing {
+  shelf: StoreShelf;
+  /** Who wrote it, as shown. */
+  author: string;
+  /** Picks the drawing in the plugin's medallion ($lib/components/plugins/PluginGem). */
+  glyph: 'broadcast' | 'puzzle';
+  /** Keys of `store.p.<key>.adds.*`: what a rikma gets, one line each. */
+  adds: readonly string[];
 }
 
 /** A rikma's own tool. Kept whole on its install row. */
@@ -118,5 +142,3 @@ export interface Toolset {
   /** The catalog as every rikma sees it: listed and suspended plugins (never pending ones). */
   catalog: CatalogPlugin[];
 }
-
-export const EMPTY_TOOLSET: Toolset = { off: [], custom: [], catalog: [] };

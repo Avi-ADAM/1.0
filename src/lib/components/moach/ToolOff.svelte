@@ -9,7 +9,7 @@
   import { executeAction } from '$lib/client/actionClient';
   import { moachBaseKey } from '$lib/stores/moachRealtime.js';
   import { voteHref } from '$lib/notices/links';
-  import { pluginOfTool } from '$lib/plugins/builtin';
+  import { isStorePlugin, pluginOfTool } from '$lib/plugins/builtin';
   import { customTool } from '$lib/plugins/toolset';
   import type { Toolset } from '$lib/plugins/types';
 
@@ -18,6 +18,8 @@
 
   let own = $derived(customTool(toolset, tool));
   let key = $derived(own?.key ?? pluginOfTool(tool));
+  /** From the store, and this rikma has not added it (or put it away): the same one step. */
+  let inStore = $derived(!!key && !own && isStorePlugin(key));
   let busy = $state(false);
   let decisionId = $state('');
 
@@ -41,7 +43,7 @@
   <h2 class="text-xl font-extrabold">
     {#if own}<bdi>{own.name}</bdi>{:else}{$t(`moach.layout.${tool}`)}{/if}
   </h2>
-  <p class="mt-2 text-surfaceMuted">{$t('moach.tools.off.explain')}</p>
+  <p class="mt-2 text-surfaceMuted">{$t(inStore ? 'moach.tools.off.fromStore' : 'moach.tools.off.explain')}</p>
   {#if decisionId}
     <p class="mt-4" role="status">
       {$t('moach.tools.off.asked')}
@@ -52,9 +54,9 @@
     {#if !decisionId && key}
       <button
         type="button"
-        class="rounded-full bg-gold px-4 py-2 text-sm font-bold text-slate-900 disabled:opacity-60"
+        class="rounded-full bg-gold px-4 py-2 text-sm font-bold text-slate-900 [.business_&]:bg-barbi [.business_&]:text-gold disabled:opacity-60"
         disabled={busy}
-        onclick={bringBack}>{$t('moach.tools.off.bringBack')}</button
+        onclick={bringBack}>{$t(inStore ? 'moach.tools.off.addFromStore' : 'moach.tools.off.bringBack')}</button
       >
     {/if}
     <button
@@ -62,6 +64,9 @@
       class="rounded-full border border-surfaceLine bg-surface2 px-4 py-2 text-sm font-bold text-surfaceInk"
       onclick={onLook}>{$t('moach.tools.off.look')}</button
     >
+    {#if inStore}
+      <a class="rounded-full px-4 py-2 text-sm font-bold underline" href="/plugins/{key}">{$t('moach.tools.off.aboutStore')}</a>
+    {/if}
     <a class="rounded-full px-4 py-2 text-sm font-bold underline" href="/moach/{projectId}/tools"
       >{$t('moach.layout.tools')}</a
     >

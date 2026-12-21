@@ -207,7 +207,8 @@
     "edit": "Rikma details",
     "look": "Look",
     "prospects": "New customers",
-    "tools": "The rikma's tools"
+    "tools": "The rikma's tools",
+    "promo": "Promo tracker"
   },
   "create": {
     "mission": "Create Mission",
@@ -806,7 +807,8 @@
       "edit": "Name, picture, links, consent clock",
       "look": "Address, colours and public page design",
       "prospects": "Your Claude finds customers and writes to them, you approve",
-      "tools": "What the rikma has, what it put away, and tools of its own"
+      "tools": "What the rikma has, what it put away, and tools of its own",
+      "promo": "Videos and posts on the networks, and their numbers"
     }
   },
   "pulse": {
@@ -916,13 +918,17 @@
       "install": "Add “{{name}}” from the catalog",
       "list": "List “{{name}}” in the plugin catalog",
       "suspend": "Suspend the plugin “{{name}}” in every rikma",
-      "restore": "Restore the plugin “{{name}}” to the catalog"
+      "restore": "Restore the plugin “{{name}}” to the catalog",
+      "fromStore": "Add “{{name}}” from the plugin store"
     },
     "off": {
       "explain": "The rikma put this tool away. Nothing was deleted, and whatever was already running in it goes on.",
       "asked": "The proposal to bring it back is waiting for the rikma.",
       "bringBack": "Propose bringing it back",
-      "look": "See what is in it"
+      "look": "See what is in it",
+      "fromStore": "This plugin is from the plugin store, and it is not active in the rikma right now. What was already recorded in it is kept.",
+      "addFromStore": "Add to the rikma",
+      "aboutStore": "About the plugin"
     },
     "own": {
       "title": "Our own tools",
@@ -949,14 +955,10 @@
       "missing": "The rikma has no such tool."
     },
     "catalog": {
-      "title": "Plugin catalog",
-      "register": "Built a plugin? Register it",
-      "explain": "Plugins that rikma 1 approved for every rikma. Add one with a click; adding goes to the rikma like any change to its tools.",
       "suspended": "Suspended in the catalog",
       "undo": "Undo",
       "add": "Add",
       "about": "About it",
-      "empty": "No plugins in the catalog yet.",
       "safety": "A catalog plugin opens in the same closed frame as a tool of your own. It gets only a pass that names the rikma and the member, and keeps its data inside the rikma.",
       "manage": "Managing the catalog",
       "manageExplain": "This rikma decides what the catalog lists. Suspending a plugin turns it off in every rikma that added it, until it is restored.",
@@ -966,11 +968,7 @@
     }
   },
   "catalogPage": {
-    "title": "1lev1 plugin catalog",
-    "intro": "Register a plugin here, a page on your own site that opens inside a rikma, so any rikma can add it from its tools. A plugin joins the catalog once rikma 1 agrees.",
     "unavailable": "The plugin catalog is not available on this server yet.",
-    "listed": "In the catalog now",
-    "howToAdd": "To add a plugin to a rikma: in “The rikma’s tools”, under “Plugin catalog”.",
     "mine": "Plugins you registered",
     "state": {
       "pending": "Waiting for rikma 1",

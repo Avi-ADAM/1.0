@@ -55,8 +55,8 @@ describe('moach nav model', () => {
     expect(searchTools('kanban zzz', f)).toEqual([]);
   });
 
-  it('is the same navigation for a rikma that never chose', () => {
-    const nav = navOf({ off: [], custom: [] });
+  it('is the same navigation for a rikma that put nothing away', () => {
+    const nav = navOf({ off: [], custom: [], catalog: [] });
     expect(nav.doors).toEqual(DOORS);
     expect(nav.sections).toEqual(SECTIONS);
   });
@@ -64,7 +64,7 @@ describe('moach nav model', () => {
   it('leaves out what the rikma put away and adds its own tools', () => {
     const own = (key: string, door: any, on = true) =>
       ({ kind: 'custom' as const, key, name: key, description: '', page: 'https://a.example/', door, on });
-    const nav = navOf({ off: ['kanban', 'code'], custom: [own('c-aaaaaa', 'doing'), own('c-bbbbbb', null), own('c-cccccc', 'doing', false)] });
+    const nav = navOf({ off: ['kanban', 'code'], custom: [own('c-aaaaaa', 'doing'), own('c-bbbbbb', null), own('c-cccccc', 'doing', false)], catalog: [] });
     const doing = nav.doors.find((d) => d.id === 'doing')!;
     expect(doing.tools).not.toContain('kanban');
     expect(doing.tools.at(-1)).toBe('x/c-aaaaaa');

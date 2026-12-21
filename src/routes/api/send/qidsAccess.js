@@ -1153,7 +1153,8 @@ export const qidsAccess = {
   'splitCalendarRead': { allow: ['serviceAdmin'] },
   // PLAN_PLUGINS — server-only: $lib/server/plugins/installs.
   'pluginInstallsOfProject': { allow: ['serviceAdmin'] },
-  'pluginRemovedForUser': { allow: ['serviceAdmin'] },
+  'pluginChoicesOfUser': { allow: ['serviceAdmin'] },
+  'pluginStoreOfUser': { allow: ['serviceAdmin'] },
   'pluginInstallCreate': { allow: ['serviceAdmin'] },
   'pluginInstallUpdate': { allow: ['serviceAdmin'] },
   'pluginRikmaRead': { allow: ['serviceAdmin'] },
@@ -1169,6 +1170,7 @@ export const qidsAccess = {
   // PLAN_PLUGINS plugin-record — server-only: $lib/server/plugins/records.
   'pluginRecordsList': { allow: ['serviceAdmin'] },
   'pluginRecordFind': { allow: ['serviceAdmin'] },
+  'pluginRecordsByIds': { allow: ['serviceAdmin'] },
   'pluginRecordCount': { allow: ['serviceAdmin'] },
   'pluginRecordCreate': { allow: ['serviceAdmin'] },
   'pluginRecordUpdate': { allow: ['serviceAdmin'] },

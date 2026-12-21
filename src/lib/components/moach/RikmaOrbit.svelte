@@ -25,7 +25,8 @@
   import { navOf, doorTarget, type DoorId } from '$lib/moach/nav';
   import { readLastDoors } from '$lib/moach/lastDoors';
   import { customTool } from '$lib/plugins/toolset';
-  import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
+  import { unreadToolset } from '$lib/plugins/toolset';
+  import type { Toolset } from '$lib/plugins/types';
 
   type Member = { id: string | number; attributes: Record<string, any> };
   type Forum = {
@@ -51,7 +52,7 @@
     toolBadges = {},
     pulse = null,
     imageUrl,
-    toolset = EMPTY_TOOLSET,
+    toolset = unreadToolset(),
     onOpenTools
   }: {
     projectId: string;

@@ -163,6 +163,15 @@ import {
   submitProspectMessageTool,
   logProspectActivityTool
 } from '../../../mastra/tools/customerTools';
+import {
+  getPromoOverviewTool,
+  listPromoItemsTool,
+  getPromoItemTool,
+  savePromoItemTool,
+  savePromoPublicationsTool,
+  logPromoStatsTool,
+  refreshPromoYoutubeTool
+} from '../../../mastra/tools/promoTools';
 
 export interface McpManifestEntry extends McpToolPolicy {
   tool: { id: string; [k: string]: any };
@@ -510,6 +519,17 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   submitProspectResearchTool: { tool: submitProspectResearchTool, title: 'Find customers: hand in research', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
   submitProspectMessageTool: { tool: submitProspectMessageTool, title: 'Find customers: draft or approve a message', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
   logProspectActivityTool: { tool: logProspectActivityTool, title: 'Find customers: log contact or response', tier: 'rikmaWrite', destructive: true, project: 'member', enabled: growthMcpEnabled },
+
+  // --- The promo tracker (a store plugin, PLAN_PLUGINS): the rikma's social posts and their
+  // numbers. Listed only to a member whose rikma added it; the guard checks each rikma again.
+  // It keeps a record and posts nothing: the agent publishes with the member's own tools.
+  getPromoOverviewTool: { tool: getPromoOverviewTool, title: 'Promo tracker: overview', tier: 'read', project: 'member' },
+  listPromoItemsTool: { tool: listPromoItemsTool, title: 'Promo tracker: the items', tier: 'read', project: 'member' },
+  getPromoItemTool: { tool: getPromoItemTool, title: 'Promo tracker: read an item', tier: 'read', project: 'member' },
+  savePromoItemTool: { tool: savePromoItemTool, title: 'Promo tracker: add or edit an item', tier: 'rikmaWrite', destructive: true, project: 'member' },
+  savePromoPublicationsTool: { tool: savePromoPublicationsTool, title: 'Promo tracker: record published posts', tier: 'rikmaWrite', destructive: true, project: 'member' },
+  logPromoStatsTool: { tool: logPromoStatsTool, title: 'Promo tracker: hand in numbers', tier: 'rikmaWrite', destructive: true, project: 'member' },
+  refreshPromoYoutubeTool: { tool: refreshPromoYoutubeTool, title: 'Promo tracker: refresh YouTube numbers', tier: 'rikmaWrite', destructive: true, project: 'member' },
 
   // --- Growth Agent (PLAN_GROWTH_AGENT §8.5): the platform team's business-acquisition
   // pipeline. No projectId input — the rikma is GROWTH_PROJECT_ID — so each tool checks

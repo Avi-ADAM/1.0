@@ -84,7 +84,8 @@ const MOACH_BY_ENTITY: Record<string, MoachSection[]> = {
   stipend: ['financials'],
   // Their screens listen for themselves; no cached moach section shows them.
   plan: [],
-  doc: []
+  doc: [],
+  plugin: []
 };
 
 const MOACH_BY_DECISION_KIND: Record<string, MoachSection[]> = {

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_TOOLS } from '$lib/moach/nav';
-import { BUILTIN_PLUGINS, CORE_TOOLS, pluginOfTool } from './builtin';
+import { BUILTIN_PLUGINS, CORE_TOOLS, INCLUDED_PLUGINS, STORE_PLUGINS, pluginOfTool } from './builtin';
 import { customPageUrl, newCustomKey, normalizeCustom } from './custom';
-import { describeChange, effectiveChanges, isToolOn, normalizeChanges, resolveToolset, tooManyCustom } from './toolset';
+import { describeChange, effectiveChanges, isToolOn, normalizeChanges, resolveToolset, tooManyCustom, unreadToolset } from './toolset';
 import type { PluginInstall } from './types';
 
 const KEY = 'c-abc1234567';
@@ -17,10 +17,26 @@ describe('built-in plugins', () => {
     expect([...all].sort()).toEqual([...ALL_TOOLS].sort());
   });
 
-  it('nothing is taken from a rikma that never chose', () => {
+  it('nothing is taken from a rikma that never chose, and nothing from the store is given to it', () => {
     const set = resolveToolset([]);
-    expect(set).toEqual({ off: [], custom: [], catalog: [] });
-    for (const tool of ALL_TOOLS) expect(isToolOn(set, tool)).toBe(true);
+    const inStore = STORE_PLUGINS.flatMap((p) => p.tools);
+    expect(set).toEqual({ off: STORE_PLUGINS.map((p) => p.key), custom: [], catalog: [] });
+    expect(unreadToolset()).toEqual(set);
+    for (const tool of ALL_TOOLS) expect(isToolOn(set, tool), tool).toBe(!inStore.includes(tool));
+  });
+
+  it('a plugin is off by default exactly when it comes from the store', () => {
+    for (const p of STORE_PLUGINS) expect(p.byDefault, p.key).toBe('off');
+    for (const p of INCLUDED_PLUGINS) expect(p.byDefault, p.key).toBe('on');
+  });
+
+  it('a rikma adds a store plugin and puts it away with the same two steps as any other', () => {
+    expect(effectiveChanges(resolveToolset([]), [{ op: 'on', key: 'promo' }])).toHaveLength(1);
+    expect(effectiveChanges(resolveToolset([]), [{ op: 'off', key: 'promo' }])).toEqual([]);
+    const added = resolveToolset([row('promo', 'active')]);
+    expect(isToolOn(added, 'promo')).toBe(true);
+    expect(effectiveChanges(added, [{ op: 'off', key: 'promo' }])).toHaveLength(1);
+    expect(isToolOn(resolveToolset([row('promo', 'removed')]), 'promo')).toBe(false);
   });
 });
 
@@ -108,5 +124,7 @@ describe('changes', () => {
     const tr = (k: string, v?: any) => `${k}:${v?.name ?? ''}`;
     expect(describeChange(tr, { op: 'add', key: KEY, manifest })).toContain('sheets.example.com');
     expect(describeChange(tr, { op: 'off', key: 'kanban' })).toBe('moach.tools.change.off:moach.layout.kanban:');
+    // A store plugin was never in the rikma: "add from the store", not "bring back".
+    expect(describeChange(tr, { op: 'on', key: 'promo' })).toMatch(/^moach\.tools\.change\.fromStore:/);
   });
 });

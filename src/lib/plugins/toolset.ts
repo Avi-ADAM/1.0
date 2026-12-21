@@ -1,7 +1,7 @@
 /**
  * What is on in a rikma, and what a proposal would change — pure.
  */
-import { BUILTIN_PLUGINS, builtinPlugin, pluginOfTool } from './builtin';
+import { BUILTIN_PLUGINS, builtinPlugin, pluginOfTool, isStorePlugin } from './builtin';
 import { CUSTOM_KEY, MAX_CUSTOM_TOOLS, normalizeCustom } from './custom';
 import { CATALOG_KEY, normalizeCatalogEntry, sameEntry } from './catalog';
 import { isCatalogOp, type CatalogPlugin, type CustomPlugin, type FramedTool, type PluginChange, type PluginInstall, type Toolset } from './types';
@@ -50,6 +50,12 @@ export function resolveToolset(installs: readonly PluginInstall[], catalog: read
     .map(({ kind, key, name, description, page, icon, door, source, state }) => ({ kind, key, name, description, page, icon, door, source, state }));
   return { off, custom, catalog: visible };
 }
+
+/**
+ * The answer when a rikma's tools could not be read: everything that comes with
+ * a rikma is on, and nothing from the store is.
+ */
+export const unreadToolset = (): Toolset => resolveToolset([]);
 
 export function isPluginOn(set: Toolset, key: string): boolean {
   if (builtinPlugin(key)) return !set.off.includes(key);
@@ -159,7 +165,8 @@ export function describeChange(
             set?.catalog?.find((c) => c.key === change.key)?.name ??
             change.key);
   // Adding a catalog plugin reads "add from the catalog", not "bring back".
-  const op = change.op === 'on' && CATALOG_KEY.test(change.key) && !set?.custom.some((c) => c.key === change.key) ? 'install' : change.op;
+  const fromCatalog = CATALOG_KEY.test(change.key) && !set?.custom.some((c) => c.key === change.key);
+  const op = change.op !== 'on' ? change.op : fromCatalog ? 'install' : isStorePlugin(change.key) ? 'fromStore' : 'on';
   const text = tr(`moach.tools.change.${op}`, { name });
   if (change.op === 'add') return `${text} (${new URL(change.manifest.page).hostname})`;
   if (change.op === 'list') return `${text} (${new URL(change.entry.page).hostname})`;

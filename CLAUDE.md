@@ -84,6 +84,12 @@ const result = await actionService.executeAction('actionKey', params, context);
   authenticated `context.userId` (from the cookie), so a client cannot act on
   another user's behalf.
 
+**A rikma's tools are plugins** (`src/lib/plugins/`, `docs/inprogress/PLAN_PLUGINS.md`).
+A *store* plugin (`store` in its manifest, `byDefault: 'off'`) is code in this repo
+that a rikma adds from `/plugins` by decision; its records go through
+`src/lib/server/plugins/hosted.ts` (rows of `plugin-record`), never a collection,
+qid or action of its own. Writing one: `docs/HOWTO_ADD_PLUGIN.md`.
+
 **Server→Strapi fetch** is globally patched in `hooks.server.js` to stamp the
 `x-strapi-gate` secret (nginx blocks ungated requests) and CORS for the
 `api.1lev1.com` instance. Use `STRAPI_URL` from `src/lib/server/strapiUrl.js` in
@@ -172,7 +178,7 @@ routes listed there.
 > localised in `docs/inprogress/PLAN_EN_READINESS.md` and fails on Hebrew left
 > there. Add a screen to its `ROOTS` when you finish localising it, so it stays
 > clean; a single finished component in a folder that is not clean yet goes in
-> `FILES`. It now covers 242 components in 30 roots plus eleven
+> `FILES`. It now covers 289 components in 35 roots plus twelve
 > single files.
 
 **Direction is not text.** The text goes through `$t()`; the layout direction

@@ -14,7 +14,8 @@
   import { navOf, doorOfTool, doorTarget, type Door } from '$lib/moach/nav';
   import { readLastDoors, writeLastDoors } from '$lib/moach/lastDoors';
   import { customTool } from '$lib/plugins/toolset';
-  import { EMPTY_TOOLSET, type Toolset } from '$lib/plugins/types';
+  import { unreadToolset } from '$lib/plugins/toolset';
+  import type { Toolset } from '$lib/plugins/types';
   import RikmaChatsButton from './RikmaChatsButton.svelte';
 
   let {
@@ -24,7 +25,7 @@
     pendingTool = null,
     toolBadges = {},
     orbs = false,
-    toolset = EMPTY_TOOLSET,
+    toolset = unreadToolset(),
     onOpenTools
   }: {
     projectId: string;

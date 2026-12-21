@@ -1,0 +1,175 @@
+{
+  "title": "Promo tracker",
+  "newItem": "New item",
+  "tab": {
+    "overview": "Overview",
+    "items": "All items",
+    "prep": "In the making",
+    "import": "Import"
+  },
+  "readOnly": "The plugin is not active in the rikma right now. You can read what was recorded, but not change it.",
+  "unreadable": "We could not read the plugin’s data. Reloading the page may help.",
+  "save": "Save",
+  "saved": "Saved",
+  "saveFailed": "That was not saved. You can try again.",
+  "cancel": "Cancel",
+  "delete": "Delete item",
+  "search": "Search",
+  "allSteps": "All steps",
+  "noMatch": "No item matches.",
+  "top": "Most viewed",
+  "byPlatform": "Views by network",
+  "noNumbers": "No numbers yet. Record a measurement on an item’s page, or ask your agent.",
+  "next": "Coming up",
+  "noneHere": "Nothing here right now.",
+  "growthOf": "{{name}}: {{views}} views on {{date}}",
+  "total": {
+    "views": "Views",
+    "publications": "Posts on networks",
+    "published": "Items published",
+    "inPrep": "Items in the making"
+  },
+  "due": {
+    "title": "Due to be measured",
+    "day": "Day {{count}} measurement",
+    "measure": "Record",
+    "more": "And {{count}} more",
+    "none": "Everything is measured. A post is measured at day 2, day 7 and day 30."
+  },
+  "youtube": {
+    "pull": "Get from YouTube",
+    "pulling": "Getting…",
+    "done": "Numbers recorded for {{count}} videos",
+    "failed": "We could not read from YouTube right now."
+  },
+  "agent": {
+    "title": "Your agent can update this",
+    "text": "An agent connected to 1lev1 reads and records here for you. It gets the numbers through your own connections to the networks.",
+    "ask": "Check in 1lev1 which posts of the rikma “{{name}}” are due to be measured, read the numbers from my accounts and record them.",
+    "connect": "Connect an agent"
+  },
+  "empty": {
+    "title": "No items yet",
+    "text": "An item is a video, a post or a picture. It starts as an idea, goes up on the networks, and its numbers gather here.",
+    "add": "Add the first item",
+    "import": "Import from a file"
+  },
+  "platform": {
+    "youtube": "YouTube",
+    "youtube_shorts": "YouTube Shorts",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "site": "Website"
+  },
+  "type": {
+    "video": "Long video",
+    "short": "Short video",
+    "image": "Picture",
+    "carousel": "Carousel",
+    "text": "Text"
+  },
+  "status": {
+    "idea": "Idea",
+    "prep": "In the making",
+    "ready": "Ready to post",
+    "published": "Published",
+    "archived": "Archived"
+  },
+  "moveTo": {
+    "prep": "Start making it",
+    "ready": "Ready to post",
+    "published": "It went up",
+    "back": "One step back"
+  },
+  "field": {
+    "title": "Name",
+    "type": "Type",
+    "status": "Step",
+    "plannedOn": "Planned date",
+    "owner": "Owner",
+    "hook": "Opening line",
+    "script": "Script or text",
+    "campaign": "Campaign",
+    "audience": "Who it is for",
+    "lang": "Language code",
+    "notes": "Notes",
+    "url": "Link to the post",
+    "platform": "Network",
+    "publishedOn": "Went up on",
+    "account": "Account",
+    "paid": "Paid promotion",
+    "measuredOn": "Measured on",
+    "source": "Source"
+  },
+  "source": {
+    "manual": "By hand",
+    "api": "YouTube",
+    "csv": "File",
+    "agent": "Agent",
+    "import": "File"
+  },
+  "metric": {
+    "views": "Views",
+    "reach": "Reach",
+    "likes": "Likes",
+    "comments": "Comments",
+    "shares": "Shares",
+    "saves": "Saves",
+    "watchMinutes": "Minutes watched",
+    "avgViewPct": "Average % viewed",
+    "linkClicks": "Link clicks",
+    "followers": "New followers",
+    "engagement": "Engagement"
+  },
+  "item": {
+    "details": "The item",
+    "more": "More details",
+    "create": "Add",
+    "posts": "Where it went up",
+    "noPosts": "Not posted on any network yet.",
+    "missing": "This item is no longer here.",
+    "confirmDelete": "Delete this item with all its posts and measurements? It cannot be undone."
+  },
+  "post": {
+    "add": "Add a post",
+    "open": "Open on {{name}}",
+    "upOn": "Went up on {{date}}",
+    "noDate": "No publishing date",
+    "measuredOn": "Measured on {{date}}",
+    "all": "All measurements ({{count}})",
+    "noNumbers": "No measurements yet.",
+    "measure": "Record a measurement",
+    "totalsHint": "Enter the total the network shows now, not the change.",
+    "moreNumbers": "More numbers",
+    "needNumber": "Enter at least one number.",
+    "badLink": "That link is not valid. It starts with https.",
+    "delete": "Delete post",
+    "confirmDelete": "Delete this post and its measurements from here? It stays up on the network itself."
+  },
+  "tagged": {
+    "title": "A link that tells where people came from",
+    "text": "Put it in the post, and your site’s statistics will show which network visitors came from.",
+    "target": "The address on your site"
+  },
+  "import": {
+    "title": "Bring numbers from a file",
+    "text": "A CSV file from YouTube Studio, TikTok Studio or Meta. Nothing is saved before you see what will go in.",
+    "platform": "Network, if the file does not say",
+    "measuredOn": "Measured on, if the file does not say",
+    "file": "File",
+    "paste": "Or paste the rows",
+    "preview": "See what will go in",
+    "plan": "New items: {{items}} · New posts: {{posts}} · Measurements: {{numbers}}",
+    "skipped": "Rows not understood, left out: {{count}}",
+    "unknown": "Columns left out:",
+    "save": "Save to the rikma",
+    "saving": "Saving {{done}} of {{total}}",
+    "done": "{{count}} records saved",
+    "nothing": "No new rows found here. There has to be a header row, and a link or a video id in every row.",
+    "badJson": "This looks like JSON, but we could not read it."
+  }
+}

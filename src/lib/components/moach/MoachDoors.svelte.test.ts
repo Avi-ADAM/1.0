@@ -105,7 +105,7 @@ describe('AllToolsDrawer', () => {
 
 describe('a rikma that chose its tools (PLAN_PLUGINS)', () => {
   const own = { kind: 'custom' as const, key: 'c-abcdef1234', name: 'לוח שלנו', description: 'מה שבנינו', page: 'https://tools.example/', on: true };
-  const toolset = { off: ['gantt'], custom: [{ ...own, door: 'doing' as const }] };
+  const toolset = { off: ['gantt'], custom: [{ ...own, door: 'doing' as const }], catalog: [] };
 
   it('the door’s row has its own tool by name, and not the one it put away', () => {
     render(MoachDoors, { projectId: '7', activeTool: 'kanban', toolset, onOpenTools: () => {} });
@@ -115,7 +115,7 @@ describe('a rikma that chose its tools (PLAN_PLUGINS)', () => {
   });
 
   it('a tool with no door is found in the drawer, by its members’ words', async () => {
-    render(AllToolsDrawer, { projectId: '7', open: true, toolset: { off: [], custom: [{ ...own, door: null }] } });
+    render(AllToolsDrawer, { projectId: '7', open: true, toolset: { off: [], custom: [{ ...own, door: null }], catalog: [] } });
     expect(document.body.textContent).toContain('moach.nav.section.custom');
     await fireEvent.input(document.querySelector('[role="dialog"] input')!, { target: { value: 'שבנינו' } });
     expect([...document.querySelectorAll('[role="dialog"] a')].map((a) => a.getAttribute('href'))).toEqual([
