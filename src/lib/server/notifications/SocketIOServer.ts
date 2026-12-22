@@ -15,7 +15,7 @@ export interface BroadcastRequest {
   notification: NotificationData | Record<string, unknown>;
   /**
    * Socket event to emit (`notification` when absent). `rt:changed` carries
-   * screen invalidations (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.3); a socket
+   * screen invalidations (docs/done/PLAN_REALTIME_MIGRATION.md §3.3); a socket
    * server older than that ignores the field and emits `notification`.
    */
   event?: 'notification' | 'rt:changed';

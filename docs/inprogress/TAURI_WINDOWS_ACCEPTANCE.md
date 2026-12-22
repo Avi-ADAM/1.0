@@ -22,7 +22,7 @@ installer CI, deploy the website environment variable, and test both Windows
 versions. Their values/configuration have not been inspected by this session;
 CI preflight remains the source of truth. Do not generate a replacement key.
 Implementation is not evidence that an installer works. Never mark §10 of
-[`PLAN_TAURI_WINDOWS.md`](../tbd/PLAN_TAURI_WINDOWS.md) complete from unit tests,
+[`PLAN_TAURI_WINDOWS.md`](../done/PLAN_TAURI_WINDOWS.md) complete from unit tests,
 `cargo check`, or a build alone.
 
 ## Constraints preserved

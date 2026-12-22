@@ -8,7 +8,7 @@ import { readShippingConfig } from './shippingConfig.js';
 export { readShippingConfig, shippingSchemaLive, type RikmaShipping } from './shippingConfig.js';
 
 /**
- * The quoting half of shipping (docs/inprogress/PLAN_SHOP_SHIPPING.md): turn a
+ * The quoting half of shipping (docs/done/PLAN_SHOP_SHIPPING.md): turn a
  * cart into the facts a quote needs, and quote it. Reading the config is
  * `./shippingConfig.ts` — import that one from action configs (this module
  * reaches the catalog).

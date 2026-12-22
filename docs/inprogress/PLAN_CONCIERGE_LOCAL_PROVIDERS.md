@@ -3,7 +3,7 @@
 > נכתב: 2026-09-23. המקרה שהוליד את המסמך: בעל מכולת שעושה משלוחים עד הבית באזור
 > טבריה. לקוחה מחפשת בקונסיירז' "משלוח עד הבית מאזור טבריה". מה הוא צריך לעשות כדי
 > שהקונסיירז' יציע אותו, ואיפה הוא יקבל על זה התראה.
-> משלים את [PLAN_CONCIERGE.md](../done/PLAN_CONCIERGE.md), [PLAN_USER_OFFERINGS.md](../done/PLAN_USER_OFFERINGS.md),
+> משלים את [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md), [PLAN_USER_OFFERINGS.md](../done/PLAN_USER_OFFERINGS.md),
 > [PLAN_LOCATION_MAPS.md](../done/PLAN_LOCATION_MAPS.md) ו-[PLAN_DAILY_DIGEST.md](./PLAN_DAILY_DIGEST.md). לא מחליף אותם.
 
 ---

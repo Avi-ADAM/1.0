@@ -4,7 +4,7 @@
 > (`api.1lev1.com/api/mcp`), ועוד שני דברים שהוספת: הסבר על הפלטפורמה בתוך
 > ה-MCP, והקונסיירז' שחסר שם לגמרי.
 > משלים את [PLAN_MCP_OAUTH.md](../done/PLAN_MCP_OAUTH.md) ו-[PLAN_MCP_SKILL.md](../done/PLAN_MCP_SKILL.md),
-> [PLAN_CONCIERGE.md](../done/PLAN_CONCIERGE.md), [PLAN_API_PERMISSIONS.md](../done/PLAN_API_PERMISSIONS.md).
+> [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md), [PLAN_API_PERMISSIONS.md](../done/PLAN_API_PERMISSIONS.md).
 
 ---
 
@@ -416,7 +416,8 @@
    ולהציג תגית "נכתב דרך סוכן" בצ'אט.
 2. ~~**התראות לצ'אט הרקמה** — דייג'סט במקום הודעה-להודעה, לפני שנותנים לו כניסה ב-UI.~~
    נעשה ב-2026-12-13, ראו הסעיף למטה.
-3. **G9** — `POST /api/concierge-extract` בלי בדיקת session: כל בקשה היא ריצת Gemini.
+3. ~~**G9** — `POST /api/concierge-extract` בלי בדיקת session.~~ סגור: הוא נשאר ציבורי בכוונה,
+   עם מכסה לכל פונה ואורך טקסט מוגבל (נבדק בקוד ב-2026-12-22).
 4. **P8** — לעדכן את ה-skill `1lev1-platform` ואת `PLAN_MCP_SKILL` לכלים החדשים.
 5. **הרשאות ל-API token של Strapi** — ראו §9. בלעדיהן השיחות, התהליכים והצעות המשאלה
    לא עובדות ב-MCP.

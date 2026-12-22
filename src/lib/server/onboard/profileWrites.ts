@@ -1,6 +1,6 @@
 /**
  * Profile writes shared by the onboarding save (/api/onboard/save) and the
- * profile assistant's apply (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §6.1): new
+ * profile assistant's apply (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §6.1): new
  * vocabulary in the default locale, and the member's resources as `sp` rows
  * linked to their mashaabim template. Moved here unchanged from the route.
  */

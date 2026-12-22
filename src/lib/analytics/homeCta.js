@@ -1,6 +1,6 @@
 /**
  * Which home-page control a click landed on, as a short label for the
- * `home_cta` event (docs/inprogress/PLAN_INHOUSE_ANALYTICS.md §2, step 2).
+ * `home_cta` event (docs/done/PLAN_INHOUSE_ANALYTICS.md §2, step 2).
  *
  * One delegated listener on the home root calls this, instead of an onclick on
  * each of the ~50 links: a new CTA is counted the day it is added. A control

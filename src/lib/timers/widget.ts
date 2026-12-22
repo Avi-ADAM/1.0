@@ -2,7 +2,7 @@
  * The timer widget's view of a member's missions (the Chrome extension,
  * `extensions/chrome-timer`, through `/api/timer-widget`). Pure.
  *
- * Read from `8getMissionsOnProgress` — the member's own missions in progress,
+ * Read from `myMissionClocks` — the member's own missions in progress,
  * so a mission found here is one they hold, and the extension can only ever
  * start or stop their own clock.
  */
@@ -37,7 +37,7 @@ function openStart(timers: unknown): string | null {
   return null;
 }
 
-/** The raw mission rows of `8getMissionsOnProgress`. */
+/** The raw mission rows of `myMissionClocks`. */
 export function missionRowsOf(res: any): any[] {
   return res?.data?.usersPermissionsUser?.data?.attributes?.mesimabetahaliches?.data ?? [];
 }

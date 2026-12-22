@@ -1,5 +1,5 @@
 /**
- * Actions: when a rikma splits its profits (docs/inprogress/PLAN_SPLIT_SCHEDULE.md).
+ * Actions: when a rikma splits its profits (docs/done/PLAN_SPLIT_SCHEDULE.md).
  *
  *  - `proposeSplitRule`   — put a rule to the rikma (a `splitRule` Decision);
  *                           a rikma of one sets it directly.

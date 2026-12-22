@@ -17,7 +17,7 @@
   /**
    * One task (act) — the page every task link lands on: the MCP task tools,
    * the "waiting for you" notices and the validator's "ready for you to check"
-   * (docs/tbd/PLAN_AGENT_WORK.md AW1). Its actions are the task table's own
+   * (docs/inprogress/PLAN_AGENT_WORK.md AW1). Its actions are the task table's own
    * (`ActQuickActions`), so accept / done / validate / "not yet" behave here
    * exactly as they do there. What the doer reported is in the task's thread.
    */

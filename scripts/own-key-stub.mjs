@@ -1,5 +1,5 @@
 // A stand-in for OpenAI, Anthropic and Gemini, to try the member's-own-key chat
-// locally without a real key (docs/inprogress/PLAN_OWN_AI_KEY.md):
+// locally without a real key (docs/done/PLAN_OWN_AI_KEY.md):
 //
 //   node scripts/own-key-stub.mjs            # http://127.0.0.1:4899
 //   OWN_KEY_STUB_URL=http://127.0.0.1:4899   # in the dev server's environment

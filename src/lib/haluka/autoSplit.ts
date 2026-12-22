@@ -1,5 +1,5 @@
 /**
- * The split a scheduled run makes on its own (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §3).
+ * The split a scheduled run makes on its own (docs/done/PLAN_SPLIT_SCHEDULE.md §3).
  *
  * Pure. It is `splitPreview` — the same port of the split screen's arithmetic
  * the sales page already shows — run over exactly the sales the split screen

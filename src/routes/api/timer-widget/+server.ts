@@ -26,7 +26,7 @@ import { missionRowsOf, planWidgetAction, widgetState, type WidgetAction } from 
 const NO_STORE = { 'cache-control': 'no-store' };
 
 async function loadRows(uid: string, fetch: typeof globalThis.fetch) {
-  const res: any = await sendToSer({ id: uid }, '8getMissionsOnProgress', 0, 0, false, fetch);
+  const res: any = await sendToSer({ id: uid }, 'myMissionClocks', 0, 0, false, fetch);
   if (res?.errors?.length && !res?.data) throw new Error('read failed');
   return missionRowsOf(res);
 }

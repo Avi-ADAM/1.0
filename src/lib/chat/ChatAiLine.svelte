@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Who is answering this chat: the site's models, or the member's own provider
-   * (docs/inprogress/PLAN_OWN_AI_KEY.md). Empty where connecting a key is not
+   * (docs/done/PLAN_OWN_AI_KEY.md). Empty where connecting a key is not
    * available, so the chat looks as it always did.
    */
   import { t } from '$lib/translations';

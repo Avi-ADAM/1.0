@@ -1,6 +1,6 @@
 /**
  * The review screen's edits → the session's ops
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.5).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.5).
  *
  * The screen holds what the owner typed as raw form values (strings and
  * checkboxes). Here they become the same `rename` / `setSpec` / `setField` ops

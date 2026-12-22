@@ -1,6 +1,6 @@
 /**
  * Rikma tabs adapter: a change about rikma `pid` re-reads the cached sections
- * it touches (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.4). `missions` /
+ * it touches (docs/done/PLAN_REALTIME_MIGRATION.md §3.4). `missions` /
  * `financials` through `moachStore.refresh` (debounced, and only when the tab
  * holds them), `base` through the layout load's dependency key. A resync
  * re-reads all three.

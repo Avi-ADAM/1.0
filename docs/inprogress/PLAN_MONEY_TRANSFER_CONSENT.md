@@ -1,10 +1,10 @@
 # העברת כסף בין שני אנשים: שעון, איחור, ו"משהו לא תקין"
 
 > מצב: **inprogress**. נכתב 2026-11-30. T0–T2 דולקים, T3 נבנה 2026-12-04 (בלי התזכורות). הבא: T4.
-> נולד מ-[PLAN_NEGOTIATION_EVERYWHERE.md](../tbd/PLAN_NEGOTIATION_EVERYWHERE.md) §1.3 ושלב N4 ("לא קיבלתי" ב-`didiget`).
+> נולד מ-[PLAN_NEGOTIATION_EVERYWHERE.md](./PLAN_NEGOTIATION_EVERYWHERE.md) §1.3 ושלב N4 ("לא קיבלתי" ב-`didiget`).
 > נקרא לפני: `CLAUDE.md` §"Consent & decisions", [PLAN_STIPEND.md](../done/PLAN_STIPEND.md) §6 (התקדים הקיים),
 > [PLAN_DEADLOCK_PREVENTION.md](../tbd/PLAN_DEADLOCK_PREVENTION.md), [PLAN_MONEY_RAILS.md](../tbd/PLAN_MONEY_RAILS.md),
-> [PLAN_NEGOTIATION_POLARITY.md](./PLAN_NEGOTIATION_POLARITY.md).
+> [PLAN_NEGOTIATION_POLARITY.md](../tbd/PLAN_NEGOTIATION_POLARITY.md).
 
 ---
 

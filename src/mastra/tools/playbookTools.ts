@@ -1,6 +1,6 @@
 /**
  * Playbook tools — the written layer of the rikma context
- * (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+ * (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
  *
  * getPlaybook reads the rikma-wide playbook and a role's, the proposals still
  * on the table, and — when there is none yet — the outline a first one

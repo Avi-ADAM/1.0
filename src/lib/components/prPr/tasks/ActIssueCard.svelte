@@ -6,7 +6,7 @@
   import { parseGithubIssueExternalId } from '$lib/github/refs';
 
   /**
-   * The task and its GitHub issue (docs/tbd/PLAN_AGENT_WORK.md AW4). Shown only
+   * The task and its GitHub issue (docs/inprogress/PLAN_AGENT_WORK.md AW4). Shown only
    * in a rikma with a connected repository. A task that is not linked yet can
    * be opened there as an issue; from then on the existing sync runs (done →
    * a comment on the issue, the PR that closes it → the hours).

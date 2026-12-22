@@ -8,7 +8,7 @@
  * and took nothing away.
  */
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
   execute: vi.fn(),
@@ -120,6 +120,10 @@ const status = async (p: Promise<unknown>) => {
   }
 };
 
+// Before the Sunset date, whenever this is run: from it on the address is 410.
+beforeEach(() => void vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-22T12:00:00Z') }));
+afterEach(() => void vi.useRealTimers());
+
 beforeEach(() => {
   mocks.execute.mockReset();
   mocks.executeAction.mockReset();
@@ -195,5 +199,16 @@ describe('POST /api/v1/sales — the deprecated address', () => {
   it('still answers 404 for a product of another rikma', async () => {
     mocks.execute.mockImplementation(fakeStrapi({ productInRikma: false }));
     expect(await status(post())).toBe(404);
+  });
+});
+
+describe('after the Sunset date', () => {
+  it('answers 410 with the caller\'s new address, and records no sale', async () => {
+    vi.setSystemTime(new Date('2027-01-14T00:00:00Z'));
+    const response = await post();
+    expect(response.status).toBe(410);
+    expect(response.headers.get('Link')).toBe('</api/v1/r/57/sales>; rel="successor-version"');
+    expect((await response.json()).error.code).toBe('GONE');
+    expect(mocks.executeAction).not.toHaveBeenCalled();
   });
 });

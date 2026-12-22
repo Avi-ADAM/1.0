@@ -1,6 +1,6 @@
 /**
  * What "create" on the blueprint review screen actually runs
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.5) — decided here, purely, so the
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.5) — decided here, purely, so the
  * order and every param are tested without a server.
  *
  * Nothing new is invented on the write side: each step is one of the actions

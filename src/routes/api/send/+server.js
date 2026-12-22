@@ -13,6 +13,10 @@ import { applyAuthz } from '$lib/server/authz/authorize.js'
 import { runSendGuards, filterSendResponse } from './guards.js'
 import { stampAuthor } from './authorIdentity.js'
 import { fetchWithConnectRetry } from '$lib/server/connectRetry.js'
+import { isPublicRead, readPublic } from '$lib/server/publicReadCache'
+
+/** A Strapi answer slower than this is named in the log. */
+const SLOW_MS = 5000;
 
 function normalizeSecret(value, name) {
 	let normalized = String(value ?? '').replace(/\s+/g, '');
@@ -263,35 +267,54 @@ export async function POST({ request, cookies, locals }) {
 	await runSendGuards({ queId, query, isSer, keyValueObject, variablesObject, identity, callerId: idL, bearer1, ep });
 
 	// ── Standard GraphQL fetch ───────────────────────────────────────────────
-	const controller = new AbortController();
-	const timeoutId = setTimeout(() => controller.abort(), 30000);
 	const fetchStartedAt = Date.now();
 
-	try {
-		// One more try when the connection never opened — nothing was sent, so it is safe
-		// even for a mutation (src/lib/server/connectRetry.js).
-		const res = await fetchWithConnectRetry(
-			fetch,
-			ep,
-			{
-				method: 'POST',
-				credentials: 'include',
-				body: JSON.stringify({ query, variables: variablesObject || {} }),
-				headers: {
-					'Content-Type': 'application/json',
-					Authorization: bearer1
+	const askStrapi = async () => {
+		const controller = new AbortController();
+		const timeoutId = setTimeout(() => controller.abort(), 30000);
+		const askedAt = Date.now();
+		try {
+			// One more try when the connection never opened — nothing was sent, so it is safe
+			// even for a mutation (src/lib/server/connectRetry.js).
+			const res = await fetchWithConnectRetry(
+				fetch,
+				ep,
+				{
+					method: 'POST',
+					credentials: 'include',
+					body: JSON.stringify({ query, variables: variablesObject || {} }),
+					headers: {
+						'Content-Type': 'application/json',
+						Authorization: bearer1
+					},
+					signal: controller.signal
 				},
-				signal: controller.signal
-			},
-			{ onRetry: (err) => { const e = /** @type {any} */ (err); console.warn(`[${queId}] Strapi connect failed (${e?.cause?.code ?? e?.code}) — retrying once`); } }
-		);
+				{ onRetry: (err) => { const e = /** @type {any} */ (err); console.warn(`[${queId}] Strapi connect failed (${e?.cause?.code ?? e?.code}) — retrying once`); } }
+			);
 
-		clearTimeout(timeoutId);
-		const elapsedMs = Date.now() - fetchStartedAt;
-		if (elapsedMs > 10000) {
-			console.warn(`[${queId}] Slow Strapi response: ${elapsedMs}ms (idL=${idL ?? 'n/a'}, isSer=${isSer})`);
+			clearTimeout(timeoutId);
+			const elapsedMs = Date.now() - askedAt;
+			if (elapsedMs > SLOW_MS) {
+				console.warn(`[${queId}] Slow Strapi response: ${elapsedMs}ms (idL=${idL ?? 'n/a'}, isSer=${isSer})`);
+			}
+			const reply = await res.json();
+			// Data *and* errors: the page renders with a hole in it and nobody is
+			// told. Strapi names neither the field nor the path, so the qid is the
+			// only lead to the missing permission.
+			if (reply?.data && reply.errors?.length) {
+				console.warn(`[${queId}] Strapi answered in part (isSer=${isSer}): ${reply.errors.length}× ${String(reply.errors[0]?.message ?? '').slice(0, 200)}`);
+			}
+			return reply;
+		} finally {
+			clearTimeout(timeoutId);
 		}
-		const newd = await res.json();
+	};
+
+	try {
+		// The public lists are the same for every guest: one read a minute, not one a visitor.
+		const newd = isPublicRead({ queId, isSer, variables: /** @type {Record<string, unknown>} */ (variablesObject) })
+			? /** @type {any} */ (await readPublic(queId, askStrapi))
+			: await askStrapi();
 
 		if (newd.data) {
 			// Post-execution response filters (e.g. a private negotiation reaches
@@ -347,7 +370,6 @@ export async function POST({ request, cookies, locals }) {
 		return json({ error: 'Unexpected response from server', reqId }, { status: 500 });
 
 	} catch (e) {
-		clearTimeout(timeoutId);
 		if (e.name === 'AbortError') {
 			console.error(`[${queId}] Fetch to Strapi timed out after ${Date.now() - fetchStartedAt}ms (idL=${idL ?? 'n/a'}, isSer=${isSer})`);
 			throw error(504, 'Gateway Timeout: The server did not respond in time.');

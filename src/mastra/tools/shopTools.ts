@@ -1132,7 +1132,7 @@ export const updateRikmaOrderStatusTool = createTool({
 });
 
 // ═══════════════════════════════════════════════════════════════════════════════
-//  READ — shipping (docs/inprogress/PLAN_SHOP_SHIPPING.md)
+//  READ — shipping (docs/done/PLAN_SHOP_SHIPPING.md)
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /**

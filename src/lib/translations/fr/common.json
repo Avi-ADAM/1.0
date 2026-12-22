@@ -289,6 +289,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "Membre",
+  "tooManyActions": "Trop d’actions en peu de temps. Réessayez dans une minute.",
   "someoneInitials": "Moi",
   "wishNotFound": "Souhait introuvable",
   "wishNotPublic": "Ce souhait n’est pas ouvert au public",

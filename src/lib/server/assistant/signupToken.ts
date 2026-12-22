@@ -1,6 +1,6 @@
 /**
  * The token in an agent-prepared signup link, /hascama?agent=<token>
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.6).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.6).
  *
  * AES-256-GCM, the envelope the OAuth codes use, under a key of its own. It
  * carries only what the one signup screen prefills — the person's name, email,

@@ -68,7 +68,7 @@ export const updateMissionStatusConfig: ActionConfig = {
     metadata: { type: 'missionStatus', url: 'lev' },
   },
 
-  // The first action on realtime scopes (docs/inprogress/PLAN_REALTIME_MIGRATION.md):
+  // The first action on realtime scopes (docs/done/PLAN_REALTIME_MIGRATION.md):
   // the heart page re-reads its mission slices, the rikma tabs their `missions`.
   realtime: {
     scopes: (params) => scopeList([scope('project', params.projectId), scope('mission', params.mId)]),

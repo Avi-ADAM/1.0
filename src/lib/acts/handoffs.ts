@@ -1,5 +1,5 @@
 /**
- * An act's work log — `Act.handoffs` (docs/tbd/PLAN_AGENT_WORK.md, AW3).
+ * An act's work log — `Act.handoffs` (docs/inprogress/PLAN_AGENT_WORK.md, AW3).
  *
  * AW1 writes every report into the act's thread, for people. The log is the
  * same report as structure, for machines: an agent starting a task tomorrow

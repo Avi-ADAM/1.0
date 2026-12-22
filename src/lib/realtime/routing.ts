@@ -1,7 +1,7 @@
 /**
  * Where a change lands on the client — the one table between "what an action
  * says changed" (scopes) and "what each screen shows"
- * (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.4). Pure: the bus and the
+ * (docs/done/PLAN_REALTIME_MIGRATION.md §3.4). Pure: the bus and the
  * adapters call it, the tests pin it.
  *
  * Three consumers:

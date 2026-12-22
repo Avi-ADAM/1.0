@@ -1,4 +1,4 @@
-// Rikma playbooks — the written "how we work here" (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+// Rikma playbooks — the written "how we work here" (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
 // Spread into `qids` in qids.js; dependency-free for the same reason qids.js is
 // (the scripts import it under plain node).
 //

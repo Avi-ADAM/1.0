@@ -249,7 +249,7 @@ onMessage(messaging, (payload) => {
       socketClient.connect(data.id);
       // Screens follow what actions change (`rt:changed`); the notifications
       // below are for people — the toast, chat lines and the profile patch
-      // (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.4).
+      // (docs/done/PLAN_REALTIME_MIGRATION.md §3.4).
       realtimeBus.start();
 
       // Listen for notifications

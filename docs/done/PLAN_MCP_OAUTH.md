@@ -1,5 +1,7 @@
 # PLAN — OAuth for the MCP server (cloud connectors)
 
+> **Checked against the code and production, 2026-12-22:** live. Tokens are being issued in production, so the "waiting on one env var" line below is history.
+
 Status: **deployed to production, waiting on one env var.** Every route below
 answers on `www.1lev1.com` today; `/api/mcp` still returns 200 to an
 unauthenticated caller because `MCP_OAUTH_ENABLED` is not yet `true` there, and

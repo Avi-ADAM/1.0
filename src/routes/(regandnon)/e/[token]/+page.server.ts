@@ -7,7 +7,7 @@ import { googleCalendarUrl, outlookCalendarUrl } from '$lib/events/ics';
 import { adminToken } from '$lib/server/adminToken.js';
 
 /**
- * "My registration" — the registrant's own page (docs/inprogress/PLAN_EVENTS_WEBINARS.md
+ * "My registration" — the registrant's own page (docs/done/PLAN_EVENTS_WEBINARS.md
  * §4.3). No account: the token in the URL is the key, and every email links
  * here instead of to the room itself. The room link is never in this payload
  * either — "join" is a separate request that opens it only while the session

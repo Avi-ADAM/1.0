@@ -108,9 +108,10 @@ const CORS_GET = {
 
 /**
  * When the old addresses stop answering (§9.12: 90 days from the migration).
- * Sent as `Sunset`, and the only place the date is written — the removal is a
- * deploy that deletes the three legacy routes, and this header is how callers
- * get told before it happens.
+ * Sent as `Sunset`, and the only place the date is written. From that moment
+ * the three old routes answer `410 Gone` with the address to move to, by
+ * themselves: a caller was promised a date, not the day of our next deploy.
+ * Deleting the routes afterwards is housekeeping.
  */
 export const LEGACY_SUNSET = 'Thu, 14 Jan 2027 00:00:00 GMT';
 
@@ -240,6 +241,32 @@ function markLegacy(
   return new Response(response.body, { status: response.status, headers });
 }
 
+/**
+ * The answer of a retired address, or null while it still serves. After the key
+ * was checked, so the address named is the caller's own — and so an unknown
+ * caller still reads 401, not where a rikma lives.
+ */
+function retired(
+  legacy: boolean | undefined,
+  args: Parameters<typeof markLegacy>[1] & { cors: Record<string, string> }
+): Response | null {
+  if (!legacy || Date.now() < Date.parse(LEGACY_SUNSET)) return null;
+  const successor = args.successor.replace('{rikma}', String(args.key.project!.id));
+  return markLegacy(
+    json(
+      {
+        success: false,
+        error: {
+          code: 'GONE',
+          message: `This address was retired on ${LEGACY_SUNSET}. Send the same request to ${successor}`
+        }
+      },
+      { status: 410, headers: args.cors }
+    ),
+    args
+  );
+}
+
 export const actionContext = (
   userId: string,
   fetchFn?: typeof fetch
@@ -290,6 +317,15 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
 
   const mismatch = assertPathTenant(key, pathProjectId);
   if (mismatch) return mismatch;
+
+  const gone = retired(legacy, {
+    request,
+    key,
+    legacyPath: '/api/v1/sales',
+    successor: '/api/v1/r/{rikma}/sales',
+    cors: CORS_POST
+  });
+  if (gone) return gone;
 
   const projectId = String(key.project!.id);
   const reporterId = String(key.user.id);
@@ -621,6 +657,15 @@ export async function handleTaskCreatePost(args: WriteArgs): Promise<Response> {
   const mismatch = assertPathTenant(key, pathProjectId);
   if (mismatch) return mismatch;
 
+  const gone = retired(legacy, {
+    request,
+    key,
+    legacyPath: '/api/v1/tasks',
+    successor: '/api/v1/r/{rikma}/tasks',
+    cors: CORS_POST
+  });
+  if (gone) return gone;
+
   const projectId = String(key.project!.id);
   const creatorId = String(key.user.id);
 
@@ -797,6 +842,15 @@ export async function handleTaskStatusGet(args: {
 
   const mismatch = assertPathTenant(key, pathProjectId);
   if (mismatch) return mismatch;
+
+  const gone = retired(legacy, {
+    request,
+    key,
+    legacyPath: '/api/v1/tasks/{externalId}',
+    successor: `/api/v1/r/{rikma}/tasks/${encodeURIComponent(String(args.externalId ?? '').trim())}`,
+    cors: CORS_GET
+  });
+  if (gone) return gone;
 
   const externalId = String(args.externalId ?? '').trim();
   if (!externalId) throw error(400, 'externalId is required');

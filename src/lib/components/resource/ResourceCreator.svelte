@@ -18,7 +18,7 @@
   import LocationPicker from '$lib/components/location/LocationPicker.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import InviteResultCard from '$lib/components/prPr/InviteResultCard.svelte';
-  // Same layout as the mission form (docs/tbd/PLAN_MISSION_FORM_REDESIGN.md).
+  // Same layout as the mission form (docs/done/PLAN_MISSION_FORM_REDESIGN.md).
   import FormSection from '$lib/components/prPr/missionForm/FormSection.svelte';
   import OptionRow from '$lib/components/prPr/missionForm/OptionRow.svelte';
   import MissionSummary from '$lib/components/prPr/missionForm/MissionSummary.svelte';
@@ -47,7 +47,7 @@
    * @property {string} [projectName]    - שם הרקמה, להודעת השיתוף של ההזמנה
    * @property {string} [restime]       - זמן תגובה לחישוב Timegrama (לדוגמה: "7d")
    * @property {Array<{id: string|number, attributes?: {username?: string}}>} [members]
-   *   - חברי הרקמה, להצעת המשאב לחבר/ה אחר/ת (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md).
+   *   - חברי הרקמה, להצעת המשאב לחבר/ה אחר/ת (docs/done/PLAN_RESOURCE_ASSIGNMENT.md).
    *     ריק = האפשרות מוסתרת.
    * @property {boolean} [specMode]     - מצב "ספק" (PLAN_CONCIERGE §5.3): הלקוחה מנסחת מפרט משאב
    *                                      ולא יוצרת רשומה — handleSubmit מחזיר את המפרט ל-onSpec.
@@ -137,7 +137,7 @@
   let createNewSp = $state(false); // יצירת Sp חדש
   let loadingSpOptions = $state(false);
 
-  // --- Offer to another member (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md) ---
+  // --- Offer to another member (docs/done/PLAN_RESOURCE_ASSIGNMENT.md) ---
   // They answer on their heart page: choose one of their resources or create
   // one, then agree. Their silence is not consent.
   const otherMembers = $derived(
@@ -686,7 +686,7 @@
   // Self-assigning was solo-only. In a rikma that votes the server has always
   // taken it as a self-proposal: one double vote, on the resource and on the
   // proposer bringing it (pmash + askm), like a self-assigned mission. So it is
-  // open for every resource (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md).
+  // open for every resource (docs/done/PLAN_RESOURCE_ASSIGNMENT.md).
   const canAssignSelf = $derived(!specMode && !publishMode);
   /** Offer it to another member — a rikma with someone else in it. */
   const canAssignMember = $derived(inProject && !isSingleUser && otherMembers.length > 0);

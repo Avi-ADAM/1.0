@@ -14,8 +14,8 @@
 > proposes 10 hours instead of 8", with approve · another version) placed
 > between the messages.
 > Related: [PLAN_OBJECT_ARCHIVAL](../done/PLAN_OBJECT_ARCHIVAL.md),
-> [PLAN_NEGOTIATION_EVERYWHERE](../tbd/PLAN_NEGOTIATION_EVERYWHERE.md),
-> [PLAN_REALTIME_MIGRATION](./PLAN_REALTIME_MIGRATION.md),
+> [PLAN_NEGOTIATION_EVERYWHERE](./PLAN_NEGOTIATION_EVERYWHERE.md),
+> [PLAN_REALTIME_MIGRATION](../done/PLAN_REALTIME_MIGRATION.md),
 > [PLAN_MCP_TOOLS_V2](./PLAN_MCP_TOOLS_V2.md) §M4b,
 > [PLAN_rikma_as_state_machine](./PLAN_rikma_as_state_machine.md),
 > `src/lib/components/process/PROCESS_DATA_MODEL.md`.

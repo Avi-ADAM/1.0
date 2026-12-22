@@ -6,7 +6,7 @@
 
 ## Windows
 
-התכנית: [`PLAN_TAURI_WINDOWS.md`](../docs/tbd/PLAN_TAURI_WINDOWS.md).
+התכנית: [`PLAN_TAURI_WINDOWS.md`](../docs/done/PLAN_TAURI_WINDOWS.md).
 הוראות מפתחות, CI, פרסום ובדיקות הקבלה:
 [`TAURI_WINDOWS_ACCEPTANCE.md`](../docs/inprogress/TAURI_WINDOWS_ACCEPTANCE.md).
 **אין עדיין אישור קבלה על Windows 10/11 — לא להפיץ כגרסה שנבדקה.**

@@ -11,7 +11,7 @@ import { translateSurface, eventPageGroups } from '$lib/server/translation/surfa
 import { markTranslated } from '$lib/server/seo/ugcIndex.js';
 
 /**
- * A rikma event's landing page (docs/inprogress/PLAN_EVENTS_WEBINARS.md §3).
+ * A rikma event's landing page (docs/done/PLAN_EVENTS_WEBINARS.md §3).
  *
  * Public, server-rendered, in the rikma's look. The event is read with the
  * service token and handed to the page through `toEventView` *without*

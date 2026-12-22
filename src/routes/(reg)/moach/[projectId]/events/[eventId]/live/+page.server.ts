@@ -5,7 +5,7 @@ import { liveRows, pickLiveSession } from '$lib/events/live';
 import { isSignupLink } from '$lib/events/model';
 
 /**
- * The host's screen while the event runs (docs/inprogress/PLAN_EVENTS_WEBINARS.md
+ * The host's screen while the event runs (docs/done/PLAN_EVENTS_WEBINARS.md
  * §6, W4): for one date, who is in the room, who opened an account, who
  * finished setting it up — so the host can call on whoever is stuck by name.
  * Members only (the `[projectId]` layout); the page re-reads itself every 20 s.

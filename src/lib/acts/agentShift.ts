@@ -1,5 +1,5 @@
 /**
- * "Seeing the shift happen" (docs/tbd/PLAN_AGENT_WORK.md, AW6): in a rikma,
+ * "Seeing the shift happen" (docs/inprogress/PLAN_AGENT_WORK.md, AW6): in a rikma,
  * how much of the work now goes through agents, and whether it costs quality.
  * Read from the acts' work logs (AW3); pure.
  *

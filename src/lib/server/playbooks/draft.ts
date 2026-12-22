@@ -1,6 +1,6 @@
 /**
  * "Draft with AI" — the site's model writes a playbook draft for a member's
- * editor (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3).
+ * editor (docs/inprogress/PLAN_AGENT_WORK.md, AW2 wave 3).
  *
  * Reads the rikma through the same agentView the context tab shows — so the
  * model knows exactly what a connected agent would know, and a non-member

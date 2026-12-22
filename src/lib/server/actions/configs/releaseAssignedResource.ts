@@ -2,7 +2,7 @@
  * Action: releaseAssignedResource
  *
  * The other answers of a member a resource was offered to
- * (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md), beside bringing it
+ * (docs/done/PLAN_RESOURCE_ASSIGNMENT.md), beside bringing it
  * (provideAssignedResource) and countering its terms (candidateCounterOnAskm):
  *
  *   - `withdraw` — "not me". Nobody vetoes anything here: it lifts an obligation

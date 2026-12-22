@@ -1,6 +1,6 @@
 <script>
   /**
-   * A rikma event's landing page (docs/inprogress/PLAN_EVENTS_WEBINARS.md §3.1):
+   * A rikma event's landing page (docs/done/PLAN_EVENTS_WEBINARS.md §3.1):
    * hero → what you get → who it is for → agenda → hosts → pick a date + form
    * → questions → a last call. Registration posts to the public endpoint and
    * moves the visitor to their own page, /e/<token>.

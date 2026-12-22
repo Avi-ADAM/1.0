@@ -162,7 +162,7 @@
     negopendmissions = [],
     orderon = 0,
     selfNomination = false,
-    // A resource offered TO a member (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md).
+    // A resource offered TO a member (docs/done/PLAN_RESOURCE_ASSIGNMENT.md).
     assignedOffer = false,
     awaitingMyResource = false,
     omMashaabimId = null,

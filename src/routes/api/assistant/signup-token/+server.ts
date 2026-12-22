@@ -1,6 +1,6 @@
 /**
  * GET /api/assistant/signup-token?t=<token> — what /hascama?agent= prefills
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.3). The token's key lives only here on
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.3). The token's key lives only here on
  * the VPS; www asks, never decrypts.
  *
  * Returns the fields the person will see and can change anyway — never the

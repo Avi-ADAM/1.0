@@ -129,9 +129,9 @@ Much of the detailed product and implementation documentation is in Hebrew; this
 - **[Contributor instructions](AGENTS.md) and [architecture/domain guide](CLAUDE.md):** code conventions, generated types, security, translations, and consent rules.
 - **[Moach guide](docs/MOACH_AI_AGENT_GUIDE.md):** workspace terminology, entity routes, and agent interaction rules.
 - **[Action migration guide](docs/AGENT_ACTION_MIGRATION_GUIDE.md):** using the Unified Action System.
-- **[Planning boards](docs/done/PLAN_PROJECT_PLANNING_BOARDS.md) and [concierge](docs/done/PLAN_CONCIERGE.md):** AI-assisted planning and wish-to-work flows.
+- **[Planning boards](docs/done/PLAN_PROJECT_PLANNING_BOARDS.md) and [concierge](docs/inprogress/PLAN_CONCIERGE.md):** AI-assisted planning and wish-to-work flows.
 - **[External tasks API](docs/done/PLAN_EXTERNAL_TASKS_API.md), [external sales API](docs/done/PLAN_EXTERNAL_SALES_API.md), and [MCP OAuth](docs/done/PLAN_MCP_OAUTH.md):** integration architecture and setup.
-- **[Real-time migration](docs/inprogress/PLAN_REALTIME_MIGRATION.md) and [smart notifications](docs/inprogress/PLAN_SMART_NOTICES.md):** current synchronization and notification work.
+- **[Real-time migration](docs/done/PLAN_REALTIME_MIGRATION.md) and [smart notifications](docs/inprogress/PLAN_SMART_NOTICES.md):** current synchronization and notification work.
 - **[Distributed execution roadmap](docs/inprogress/PLAN_DISTRIBUTED_EXECUTION.md), [Space sync guide](docs/HOWTO_SPACE_SYNC.md), and [consent format](docs/SPEC_CONSENT_FORMAT.md):** the distributed layer's active queue, usage, and normative specification.
 - **[API deployment](docs/DEPLOY_API_DOCKER.md) and [Tauri setup](src-tauri/README.md):** deployment-specific instructions.
 

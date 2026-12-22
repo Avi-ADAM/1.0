@@ -1,5 +1,5 @@
 /**
- * "X is typing…" in a forum (1.0main docs/inprogress/SPEC_SOCKET_REALTIME.md stage 5).
+ * "X is typing…" in a forum (1.0main docs/done/SPEC_SOCKET_REALTIME.md stage 5).
  *
  * A member with a forum open sits in `typing:<forumId>`, seated by a forum
  * ticket the main app minted after its own participant check

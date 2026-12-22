@@ -1,6 +1,6 @@
 /**
  * When a rikma may still say a plain "no" to someone from outside it
- * (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N5).
+ * (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N5).
  *
  * A product request from a customer, a candidate for a mission, a resource
  * offered for a need: the proposal comes from outside. While no member of the

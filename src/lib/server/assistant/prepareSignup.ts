@@ -1,5 +1,5 @@
 /**
- * An agent prepares a signup (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1).
+ * An agent prepares a signup (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1).
  *
  * Someone talking to Claude has no 1lev1 account yet. Claude already knows
  * their name, email, why they came — and often has the rikma drafted. This

@@ -8,7 +8,7 @@
  * reader, and no other check notices — `check:script` only looks for words that
  * mix alphabets.
  *
- * Stages 1–3 of docs/inprogress/PLAN_EN_READINESS.md cleaned these screens by
+ * Stages 1–3 of docs/done/PLAN_EN_READINESS.md cleaned these screens by
  * hand. This is what keeps them clean: the walker below reads only the markup
  * half of each `.svelte` file (a Hebrew string inside `<script>` is a data
  * comparison — `status === 'הושלם'` — or a value that is indexed by the

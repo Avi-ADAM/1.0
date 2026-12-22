@@ -74,7 +74,7 @@
 
   onMount(load);
 
-  // Another member changed something this tab shows (docs/inprogress/PLAN_REALTIME_MIGRATION.md, R5).
+  // Another member changed something this tab shows (docs/done/PLAN_REALTIME_MIGRATION.md, R5).
   useRealtime(['stipend:*'], (b) => {
     if (batchTouchesRikma(b, projectId)) load();
   });

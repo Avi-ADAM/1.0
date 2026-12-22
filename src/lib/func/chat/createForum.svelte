@@ -6,7 +6,7 @@
    * (`ensureHalukaForum` — its sender or receiver only) or a mission's
    * (`ensureMissionForum` — a member of its rikma). Through the actions, not
    * /api/send, so who may open which conversation is checked on the server
-   * (docs/inprogress/PLAN_REALTIME_MIGRATION.md B9).
+   * (docs/done/PLAN_REALTIME_MIGRATION.md B9).
    *
    * @returns {Promise<string | 'error'>} the new forum's id
    */

@@ -1924,7 +1924,7 @@ export function extractAskedResources(userData: any): AskedResourceData[] {
         ani: 'askedm',
         azmi: 'ziruf',
         // A resource offered TO a member carries no Sp until they choose what
-        // they bring (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md). Their own card
+        // they bring (docs/done/PLAN_RESOURCE_ASSIGNMENT.md). Their own card
         // asks them to; the others' cards say whom it waits for.
         assignedOffer: !askAttributes.sp?.data?.id && !askAttributes.isSelfProposal,
         awaitingMyResource:

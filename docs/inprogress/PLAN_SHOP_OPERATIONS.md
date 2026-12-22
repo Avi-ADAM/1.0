@@ -2,7 +2,7 @@
 
 > **מצב (2026-10-21): T1, T2, A1, A2 ו-A3 בנויים בקוד, לא נפרסו ולא הורצו מול
 > Strapi** — ראו "מצב הביצוע" בסוף §7 (שם גם הסכמה ל-1.0b של A2+A3). שאר השלבים בתכנון. נכתב 2026-10-19 כהמשך ל-
-> [PLAN_SHOP_CUSTOMER_EXPERIENCE](../inprogress/PLAN_SHOP_CUSTOMER_EXPERIENCE.md)
+> [PLAN_SHOP_CUSTOMER_EXPERIENCE](../done/PLAN_SHOP_CUSTOMER_EXPERIENCE.md)
 > (S1–S6 בנויים וממתינים לפריסה), אחרי קריאת הקוד: `createSheirutFromPending.ts`,
 > `createPaidOrder.ts`, `orderLifecycle.ts`, `createTask.ts`, והסכמה המיוצאת
 > (`Act`, `Mashabetahalich`, `Rikmash`, `MatanotRecipe*`, `Order`, `maagad-member`).
@@ -20,7 +20,7 @@
 > אותו למוצר פשוט, וראש ב' מזין אותו מה-BOM. לא שני מנגנונים.
 >
 > **משלים:**
-> [PLAN_COMPLEX_PRODUCTS](../done/PLAN_COMPLEX_PRODUCTS.md) (ה-BOM, Mashabetahalich/Maap/Rikmash),
+> [PLAN_COMPLEX_PRODUCTS](./PLAN_COMPLEX_PRODUCTS.md) (ה-BOM, Mashabetahalich/Maap/Rikmash),
 > [PLAN_POOL_PRODUCT](../inprogress/PLAN_POOL_PRODUCT.md) (מחיר צף),
 > [PLAN_SHARED_PURCHASE](../inprogress/PLAN_SHARED_PURCHASE.md) (מאגד),
 > [PLAN_DIRECT_OFFER](../inprogress/PLAN_DIRECT_OFFER.md) (מסך העסקה),
@@ -527,14 +527,14 @@ S1–S6 בנויים ולא נפרסו. כל שלב כאן נשען על `order`
 
 **A2 — בנוי (2026-10-21), לא נפרס.** ההסכמה בשתיקה, שרשרת, תנאים, ייצור
 ליחידה, ניתוב, "העבר לאחר", תזכורת וגל — כולל התנאים שתכנית המשלוחים
-([PLAN_SHOP_SHIPPING](PLAN_SHOP_SHIPPING.md)) פתחה. מה נבנה:
+([PLAN_SHOP_SHIPPING](../done/PLAN_SHOP_SHIPPING.md)) פתחה. מה נבנה:
 
 | מה | איפה |
 |---|---|
 | **`Decision kind:'fulfillmentRule'`** — כל עריכה של כלל שנוחת על אחר פותחת סבב חדש (`vots.order`) על ה-Decision של הכלל: "כן" של העורך, שורה `what:null` לכל מי שנשאל, ושעון `restime` (timegrama `decision`). כשהשעון נגמר: `consentedBy ∪= נשאלו ∩ מי שהכלל נוחת עליו − מתנגדים`. עריכה של מי שהכלל נוחת עליו = **הצעה נגדית**: נשארת `proposed`, הסבב שואל גם את מחבר הכלל, השעון מתאפס, ואפשר לצרף `why`. יעד שמשהה כותב `what:false` — שתיקה לא תחזיר אותו. ה-Decision לא מקושר ל-`projects` (אחרת הלב היה מציג אותו לכל הרקמה כהצבעה). **עד הפריסה** — חוזר להסכמה המפורשת של A1, בלי לשבור דבר | `src/lib/fulfillment/consent.ts` (טהור, בדיקות), `src/lib/server/fulfillment/consent.ts`, `timegrama/decision.svelte` |
 | **שרשרת** `when.after` — שלב נפתח כשכל קודמיו "סגורים" להזמנה הזו: המטלות שלהם בוצעו, או שהם לא חלים עליה וקודמיהם סגורים (שלב לא ידוע / בארכיון = סגור). מועד השלב נספר מרגע הפתיחה. בשמירה: `chainProblem` (`UNKNOWN_STEP`/`NOT_ORDER_STEP`/`SELF`/`CYCLE`). השלמת מטלה מריצה שוב את המנוע (`runChain`) — הוא פותח רק מה שהגיע זמנו | `plan.ts`, `apply.ts` (`doneStepsOf`), `configs/fulfillment.ts` |
 | **תנאים** — `deliveryPreference`, קטגוריה (`fulfillmentOrderCategories`, נקרא רק כשכלל מבקש), מוצר (`scope:'product'` + `matanots`), ומתכנית המשלוחים: `shippingZones`, **`shippingMethods`** (`m:<zone>:<method>`, כמו שההזמנה מדווחת את הבחירה) ו-**`pickupPoints`**. בשמירה כל מזהה נבדק מול ה-config של הרקמה | `plan.ts` (`stepMatches`, `linesInScope`), `rows.ts` (`whenOf`) |
-| **סטטוס שזז במקום אחר** — "נשלח" ממסך ההזמנות, ממפתח API או מסוכן (`updateRikmaOrderStatus` של [PLAN_SHOP_MCP_TOOLS](PLAN_SHOP_MCP_TOOLS.md)): מטלת הזמנה (`per:'order'`) שכל עניינה היה השינוי הזה נסגרת דרך `updateTask`, והשרשרת ממשיכה — שלב שמחכה למשלוח לא מחכה לכרטיס ישן. מטלות לשורה וליחידה הן עבודה בפני עצמה ונשארות. בלי להתעקש: אם `updateTask` נדחה, המטלה נשארת פתוחה והכרטיס עדיין סוגר אותה | `apply.ts` (`settleEffectActs`), `ActionService.runFulfillment` |
+| **סטטוס שזז במקום אחר** — "נשלח" ממסך ההזמנות, ממפתח API או מסוכן (`updateRikmaOrderStatus` של [PLAN_SHOP_MCP_TOOLS](../done/PLAN_SHOP_MCP_TOOLS.md)): מטלת הזמנה (`per:'order'`) שכל עניינה היה השינוי הזה נסגרת דרך `updateTask`, והשרשרת ממשיכה — שלב שמחכה למשלוח לא מחכה לכרטיס ישן. מטלות לשורה וליחידה הן עבודה בפני עצמה ונשארות. בלי להתעקש: אם `updateTask` נדחה, המטלה נשארת פתוחה והכרטיס עדיין סוגר אותה | `apply.ts` (`settleEffectActs`), `ActionService.runFulfillment` |
 | **`per:'unit'`** (ייצור) — מטלה לכל יחידה, עד `UNIT_CAP`=12 לשורה (האחרונה נושאת את השאר); `externalId` `order:<ref>:step:<id>:line:<pos>:unit:<k>` | `plan.ts` |
 | **ניתוב** `roundRobin` (המחזיק המסכים הבא אחרי האחרון שקיבל) ו-`leastOpen` (הכי מעט מטלות אוטומטיות פתוחות; שוויון — לפי התור), מתוך `fulfillmentRoutingActs`. `onShift` מתנהג כ-`single` עד A6 | `plan.ts` (`pickHolder`), `apply.ts` (`routingStateOf`) |
 | **"העבר לאחר"** (`handOffFulfillmentAct`) — למחזיק מסכים בשם, או לבא בתור לפי הניתוב; אין כזה ⇒ המטלה נפתחת לתפקיד (או לתפקידי המשימה, או לכל הרקמה). אין לתפקיד מחזיק אחר ⇒ הרקמה מקבלת הצעה לפרסם **משימה פתוחה** בתפקיד, עם קישור ישיר (`moach/<pid>/create?action=createmission&name=&roles=&fromAct=`), וגם המעביר/ה רואה אותו ב-toast. מטלה שפתוחה לכולם — כל חבר לוקח | `configs/fulfillment.ts`, `FulfillCard.svelte` |

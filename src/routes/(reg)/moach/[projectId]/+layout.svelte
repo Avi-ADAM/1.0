@@ -142,7 +142,7 @@
 
   // What actions declare they changed (`realtime` scopes) about this rikma
   // re-reads what its tabs show. Re-subscribes when the layout moves to another
-  // rikma (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.4).
+  // rikma (docs/done/PLAN_REALTIME_MIGRATION.md §3.4).
   $effect(() => {
     const pid = projectId;
     if (!browser || !pid) return;

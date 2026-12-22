@@ -1,7 +1,7 @@
 /**
  * Shipping — a rikma's delivery zones, their rates, its pickup points, and
  * the one function that prices a cart's delivery from them
- * (docs/inprogress/PLAN_SHOP_SHIPPING.md).
+ * (docs/done/PLAN_SHOP_SHIPPING.md).
  *
  * Pure and client-safe: the server quotes with it (`/api/v1/r/{rikma}/shipping/quote`,
  * and again when an order is reported), and the shipping tab previews an

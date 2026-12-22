@@ -1,6 +1,6 @@
 /**
  * A member's own AI provider key for the site chat
- * (docs/inprogress/PLAN_OWN_AI_KEY.md): what both the browser and the server
+ * (docs/done/PLAN_OWN_AI_KEY.md): what both the browser and the server
  * need to know about it. No secrets and no server imports here.
  */
 

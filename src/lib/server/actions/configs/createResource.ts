@@ -156,7 +156,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
     endDate,
     // Self-assignment params
     isAssigned: isAssignedParam = false,
-    // Offer the resource to a member (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md).
+    // Offer the resource to a member (docs/done/PLAN_RESOURCE_ASSIGNMENT.md).
     // Self → the self-assignment flow; another member → an Askm they answer.
     assignedUserId,
     isReceived = false,
@@ -1024,7 +1024,7 @@ export const createResourceAction: ActionConfig = {
     assignedUserId: {
       type: 'string',
       required: false,
-      description: 'Offer the resource to this member. Self → same as isAssigned; another member → an archived OpenMashaabim + an Askm with no Sp that they answer by choosing or creating their resource (provideAssignedResource). Their silence is not consent. Not with invite — docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md'
+      description: 'Offer the resource to this member. Self → same as isAssigned; another member → an archived OpenMashaabim + an Askm with no Sp that they answer by choosing or creating their resource (provideAssignedResource). Their silence is not consent. Not with invite — docs/done/PLAN_RESOURCE_ASSIGNMENT.md'
     },
     isReceived: {
       type: 'boolean',
@@ -1060,7 +1060,7 @@ export const createResourceAction: ActionConfig = {
     invite: {
       type: 'object',
       required: false,
-      description: 'Invite someone new to this open resource: { email? }. Solo rikma → sent now, returns invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } — it is sent when the pmash matures. Cannot be combined with isAssigned — docs/inprogress/PLAN_INVITE_PARTNER_TO_MISSION.md'
+      description: 'Invite someone new to this open resource: { email? }. Solo rikma → sent now, returns invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } — it is sent when the pmash matures. Cannot be combined with isAssigned — docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md'
     }
   },
   

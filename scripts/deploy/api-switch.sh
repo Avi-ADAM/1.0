@@ -2,7 +2,7 @@
 # api-switch.sh <image-tag>
 #
 # Zero-downtime replacement of the SvelteKit API on the VPS
-# (docs/inprogress/PLAN_VPS_ONLY.md V2). deploy-api.ps1 uploads this next to
+# (docs/done/PLAN_VPS_ONLY.md V2). deploy-api.ps1 uploads this next to
 # docker-compose.api.yml and runs it after the image is on GHCR (or loaded
 # from a tarball).
 #

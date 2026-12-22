@@ -3,7 +3,7 @@
  * check-no-veto — stop a new "no" that closes someone else's proposal.
  *
  * The platform has no absolute "no" (CLAUDE.md §"Consent & decisions",
- * docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md §1.4 / N0). A member answers what
+ * docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md §1.4 / N0). A member answers what
  * needs their consent with approve · chat · counter-proposal. The only "no"
  * that stays is a *sovereign* one — giving up the speaker's own commitment
  * (declineOpenMission, withdrawCandidacy, declineWishOffer, …).
@@ -138,7 +138,7 @@ for (const name of [...SOVEREIGN, ...Object.keys(DEBT)]) {
 if (problems.length) {
     console.error(`check:no-veto — ${problems.length} problem(s):\n`);
     for (const p of problems) console.error('  ' + p);
-    console.error('\nSee docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md §1.4.');
+    console.error('\nSee docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md §1.4.');
     process.exit(1);
 }
 const debts = Object.keys(DEBT).length + Object.values(WHAT_FALSE).filter(([, w]) => w.startsWith('DEBT')).length;

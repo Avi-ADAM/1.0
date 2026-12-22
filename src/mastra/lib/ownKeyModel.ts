@@ -1,5 +1,5 @@
 /**
- * The models a member's own key runs on (docs/inprogress/PLAN_OWN_AI_KEY.md).
+ * The models a member's own key runs on (docs/done/PLAN_OWN_AI_KEY.md).
  * Only the provider the key belongs to is ever called.
  */
 import { createAnthropic } from '@ai-sdk/anthropic';

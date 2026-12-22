@@ -1,6 +1,6 @@
 /**
  * Ratchet: every writing action says what it changed (`ActionConfig.realtime`,
- * docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.5), so every screen that shows it can
+ * docs/done/PLAN_REALTIME_MIGRATION.md §3.5), so every screen that shows it can
  * follow without a reload.
  *
  * Every writing action declares it. The legacy allowlist emptied with R4

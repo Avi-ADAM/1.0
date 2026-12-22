@@ -1019,7 +1019,7 @@
     }
     return location.location_hint?.trim() || ml.selected;
   }
-  // ── Redesigned layout (docs/tbd/PLAN_MISSION_FORM_REDESIGN.md) ─────────────
+  // ── Redesigned layout (docs/done/PLAN_MISSION_FORM_REDESIGN.md) ─────────────
   // Presentation only: every field still reads and writes `miData[0]`, and
   // `increment` builds the exact same payload as before.
   import FormSection from './missionForm/FormSection.svelte';

@@ -182,7 +182,7 @@ routes listed there.
 >
 > A fifth failure has no key to check at all: text typed straight into the
 > template. `npm run check:ui-hebrew` reads the markup half of the screens
-> localised in `docs/inprogress/PLAN_EN_READINESS.md` and fails on Hebrew left
+> localised in `docs/done/PLAN_EN_READINESS.md` and fails on Hebrew left
 > there. Add a screen to its `ROOTS` when you finish localising it, so it stays
 > clean; a single finished component in a folder that is not clean yet goes in
 > `FILES`. It now covers 289 components in 35 roots plus twelve
@@ -277,8 +277,8 @@ says which.
   cache or profile write path — use these. A new locale: backend enums first,
   `npm run types:update`, then `storable.ts` (`storable.test.ts` fails in
   between). `zh` went through this on 2026-12-07
-  (`docs/inprogress/PLAN_ZH_LOCALE.md`), `fr` on 2026-12-09
-  (`docs/inprogress/PLAN_FR_LOCALE.md`).
+  (`docs/done/PLAN_ZH_LOCALE.md`), `fr` on 2026-12-09
+  (`docs/done/PLAN_FR_LOCALE.md`).
 
 ## Terminology — the group is a **rikma**, in every language
 
@@ -365,7 +365,7 @@ them. Change them only deliberately.
   it is approve · chat · another version. `npm run
   check:no-veto` fails on a new `what: false` or a new `reject*`/`decline*`
   action; the existing ones are listed there as debts that only shrink
-  (`docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md` §1.4).
+  (`docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md` §1.4).
 
 - **Silence is consent, at the rikma's pace.** Any standing claim stays open for
   the project's `restime` (via `timegrama`). No response in time ⇒ the last

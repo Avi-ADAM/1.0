@@ -6,7 +6,7 @@
 # compose`); the old v1 `docker-compose` is no longer supported here.
 #
 # The API runs as TWO colours, sveltekit-api-a and sveltekit-api-b, of which
-# only one is up between deploys (docs/inprogress/PLAN_VPS_ONLY.md V2). Both
+# only one is up between deploys (docs/done/PLAN_VPS_ONLY.md V2). Both
 # carry the network alias `sveltekit-api`, so nginx (`set $api_backend
 # "sveltekit-api:3000"`, re-resolved every 10s) and the scheduler reach
 # whichever one is live with no change on their side. A deploy starts the
@@ -121,7 +121,7 @@ services:
     container_name: sveltekit-api-b
     profiles: ["b"]
 
-  # ---- The pages: www.1lev1.com off the VPS (docs/inprogress/PLAN_VPS_ONLY.md V3) ----
+  # ---- The pages: www.1lev1.com off the VPS (docs/done/PLAN_VPS_ONLY.md V3) ----
   # What serves the site. Same image as the API (one
   # build, one tag — a deploy can never split the pages from the API), two
   # replicas behind nginx's `web_pool` upstream (1.0b default.conf.template),
@@ -190,7 +190,7 @@ services:
   # containers on app-network can reach it, as `postgres:5432` /
   # `mastra-postgres:5432`.
   #
-  # Sized for vps2 (6 vCPU, 11GB), docs/inprogress/PLAN_VPS_ONLY.md V0. The connection
+  # Sized for vps2 (6 vCPU, 11GB), docs/done/PLAN_VPS_ONLY.md V0. The connection
   # budget is the part that breaks first: every Strapi replica holds a knex pool
   # of up to DATABASE_POOL_MAX (default 10), three replicas plus a rolling-deploy
   # spare are 40, and barbi, Mastra and psql need room beside them. 25 — the old
@@ -231,7 +231,7 @@ services:
       - app-network
 
   # ---- Web analytics (Umami) ----
-  # In-house, docs/inprogress/PLAN_INHOUSE_ANALYTICS.md.
+  # In-house, docs/done/PLAN_INHOUSE_ANALYTICS.md.
   # Cookieless (a session is a daily-salted hash of IP+UA), so it needs no
   # consent banner and is not a third party in the privacy page. It keeps its
   # data in its own `umami` database on the postgres service above — created

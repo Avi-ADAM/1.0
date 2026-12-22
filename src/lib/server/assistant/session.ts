@@ -1,6 +1,6 @@
 /**
  * The `assistant-session` row: load, create, save with a version check
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §3.3).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §3.3).
  *
  * Every read and write goes through the service token (qids 363–366 are
  * serviceAdmin-only) — the callers are the assistant actions, which decide

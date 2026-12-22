@@ -1,5 +1,5 @@
 /**
- * Reading and writing rikma events (docs/inprogress/PLAN_EVENTS_WEBINARS.md).
+ * Reading and writing rikma events (docs/done/PLAN_EVENTS_WEBINARS.md).
  *
  * Every call runs under the service token: the event qids are serviceAdmin
  * only, because a session row carries the join link and a registration a

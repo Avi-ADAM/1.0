@@ -1,6 +1,6 @@
 <script>
   /**
-   * Pick when a rikma splits its profits (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §2).
+   * Pick when a rikma splits its profits (docs/done/PLAN_SPLIT_SCHEDULE.md §2).
    * A controlled picker: `rule` is bound, and always a valid rule
    * (normalizeSplitRule accepts every value it produces).
    */

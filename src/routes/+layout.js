@@ -13,7 +13,7 @@ if (isMobileBuild) {
   installMobileFetchPatch();
 } else {
   installApiBasePatch(); // no-op unless VITE_API_BASE is set at build time
-  // In-house analytics (docs/inprogress/PLAN_INHOUSE_ANALYTICS.md). The
+  // In-house analytics (docs/done/PLAN_INHOUSE_ANALYTICS.md). The
   // id is public by nature (it is in every page),
   // and the tracker's data-domains ignores any host but 1lev1.com, so dev and
   // previews send nothing. PUBLIC_UMAMI_WEBSITE_ID overrides it; '' turns it off.

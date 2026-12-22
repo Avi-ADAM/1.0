@@ -1,6 +1,6 @@
 /**
  * The extended agreement, signed on the long path of an agent-prepared signup
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.3).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.3).
  *
  * The agent screen, /hascama?agent=<token>, links to agreement.1lev1.com. The
  * person reads and signs the extended agreement there — which creates a

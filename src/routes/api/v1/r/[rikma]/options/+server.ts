@@ -19,7 +19,7 @@ import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 /**
  * GET /api/v1/r/{rikma}/options — the rikma's option axes and their values,
  * each with the number of products a shopper would find behind it
- * (docs/tbd/PLAN_SHOP_CUSTOMER_EXPERIENCE.md §5.3).
+ * (docs/done/PLAN_SHOP_CUSTOMER_EXPERIENCE.md §5.3).
  *
  * It exists so a storefront can render its filter bar — "מידה: S · M · L",
  * "צבע: אדום · כחול" — from one cached call, instead of pulling every product

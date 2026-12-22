@@ -1,7 +1,7 @@
 <script>
   /**
    * When a split proposal's amounts close, and the counter "close later"
-   * (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §4).
+   * (docs/done/PLAN_SPLIT_SCHEDULE.md §4).
    *
    * In a rikma with no schedule the negotiation on a proposal is about the
    * date: a member whose share grows with next week's sales may answer "a week

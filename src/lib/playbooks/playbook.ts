@@ -1,6 +1,6 @@
 /**
  * Rikma playbooks — the written layer of the rikma context
- * (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+ * (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
  *
  * Most of what an agent needs is derived from the data and never written down.
  * A playbook holds what the data cannot say: how things are done here, why,

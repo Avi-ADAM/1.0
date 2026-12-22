@@ -183,6 +183,7 @@ describe('runSendGuards — 170getMyCoMembers', () => {
 // Same pin as the guards above, on the variable each qid actually takes.
 for (const [queId, variable] of [
   ['8getMissionsOnProgress', 'id'],
+  ['myMissionClocks', 'id'],
   ['64getUserProjectList', 'uid'],
   ['saleCenterUserProducts', 'uid']
 ] as const) {

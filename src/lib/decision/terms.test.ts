@@ -9,7 +9,7 @@ import {
   termsToDecisionVars
 } from './terms';
 
-// N3 (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md): address, look, playbook and an
+// N3 (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md): address, look, playbook and an
 // uploaded logo are answered with another version, never a "no".
 describe('N3 kinds', () => {
   it('are counterable', () => {

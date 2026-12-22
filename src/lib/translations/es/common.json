@@ -290,6 +290,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "Miembro",
+  "tooManyActions": "Demasiadas acciones en poco tiempo. Vuelve a intentarlo en un minuto.",
   "someoneInitials": "Mi",
   "wishNotFound": "Deseo no encontrado",
   "wishNotPublic": "Este deseo no está abierto al público",

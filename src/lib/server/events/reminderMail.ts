@@ -1,5 +1,5 @@
 /**
- * Every mail after the confirmation (docs/inprogress/PLAN_EVENTS_WEBINARS.md
+ * Every mail after the confirmation (docs/done/PLAN_EVENTS_WEBINARS.md
  * §5.2, W3): tomorrow, in an hour, we've started, thanks / you missed it, the
  * date moved, the date was cancelled, a seat opened, a new date opened.
  *

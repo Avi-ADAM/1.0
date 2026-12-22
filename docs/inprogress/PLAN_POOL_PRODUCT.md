@@ -3,7 +3,7 @@
 > מצב: **inprogress** — P0–P3 בנויים (P3 הושלם 2026-10-28); הבא P3.5. ראה §13.
 > נכתב 2026-10-13.
 > נשען על `docs/inprogress/PLAN_SHARED_PURCHASE.md` (מאגד, מסלולים B/C) ועל
-> `docs/done/PLAN_COMPLEX_PRODUCTS.md` (BOM). משנה במפורש עיקרון אחד של
+> `docs/inprogress/PLAN_COMPLEX_PRODUCTS.md` (BOM). משנה במפורש עיקרון אחד של
 > PLAN_SHARED_PURCHASE — ראה §2.
 
 ---

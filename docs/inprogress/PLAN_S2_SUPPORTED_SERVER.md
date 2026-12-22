@@ -7,7 +7,7 @@
 > המשימות כאן רשומות בתור שם (§3), והפרוטוקול לסשן (§0 שם) חל עליהן במלואו,
 > כולל הכללים הקשיחים (freeze של vectors, שום דגל בפרודקשן, commit של הקבצים שלך בלבד).
 > רקע: [PLAN_serverless_p2p_data](./PLAN_serverless_p2p_data.md) §1 (סולם ההדחה),
-> [RUNBOOK_SPACE_PILOT](./RUNBOOK_SPACE_PILOT.md), [HANDOFF_DISTRIBUTED_DB](./HANDOFF_DISTRIBUTED_DB.md).
+> [RUNBOOK_SPACE_PILOT](../done/RUNBOOK_SPACE_PILOT.md), [HANDOFF_DISTRIBUTED_DB](./HANDOFF_DISTRIBUTED_DB.md).
 
 ---
 

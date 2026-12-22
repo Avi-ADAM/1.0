@@ -1,7 +1,7 @@
 /**
  * GET / POST /api/assistant/studio — behind-the-scenes draft studio for a
  * pending rikma prepared via `prepareForSomeoneElse` or `prepareSignup`
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
  *
  * Runs on the VPS like every `/api` route; the www page under
  * `/preview/rikma/studio/[token]` only calls this endpoint (PLAN §1.2).

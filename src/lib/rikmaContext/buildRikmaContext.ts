@@ -1,5 +1,5 @@
 /**
- * The rikma as a world an agent walks into — docs/tbd/PLAN_AGENT_WORK.md, AW2.
+ * The rikma as a world an agent walks into — docs/inprogress/PLAN_AGENT_WORK.md, AW2.
  *
  * Almost everything an agent needs to know about a rikma is already in the
  * data, and fresher than any document someone would write. So this module

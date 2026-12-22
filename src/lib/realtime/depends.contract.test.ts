@@ -1,6 +1,6 @@
 /**
  * Every realtime key a screen declares is one the bus can match
- * (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.5) — a typo such as
+ * (docs/done/PLAN_REALTIME_MIGRATION.md §3.5) — a typo such as
  * `depends('rt:missions:*')` or `useRealtime(['pend:3'], …)` would compile,
  * pass every other check, and simply never fire.
  *

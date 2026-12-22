@@ -1,7 +1,7 @@
 /**
  * Which channels a notification goes out on — decided here, once, from what
  * the notification asks of the person reading it. A config states its
- * `intent`; it does not pick channels (docs/inprogress/PLAN_REALTIME_MIGRATION.md §6).
+ * `intent`; it does not pick channels (docs/done/PLAN_REALTIME_MIGRATION.md §6).
  *
  * The tiers follow the consent rule: silence is consent, so a notification
  * that waits for someone's answer — almost always with a silence clock

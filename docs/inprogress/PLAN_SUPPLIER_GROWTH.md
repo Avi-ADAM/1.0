@@ -2,10 +2,10 @@
 
 > נכתב: 2026-11-23. סטטוס: **SG0 + SG1 בנויים (2026-11-23), ממתינים ל-deploy ולבדיקת עשן** — ראו §7.
 > נולד מהשוואה ל-simcha-events.co.il (אינדקס ספקי אירועים שאוסף מאות ספקים).
-> נשען על ולא מחליף: [PLAN_AI_SIGNUP_CONCIERGE](../inprogress/PLAN_AI_SIGNUP_CONCIERGE.md) ·
+> נשען על ולא מחליף: [PLAN_AI_SIGNUP_CONCIERGE](../done/PLAN_AI_SIGNUP_CONCIERGE.md) ·
 > [PLAN_CONCIERGE_LOCAL_PROVIDERS](../inprogress/PLAN_CONCIERGE_LOCAL_PROVIDERS.md) ·
 > [PLAN_CONCIERGE_EXTERNAL_SOURCES](../inprogress/PLAN_CONCIERGE_EXTERNAL_SOURCES.md) ·
-> [PLAN_LEADS](../inprogress/PLAN_LEADS.md) · [PLAN_INHOUSE_ANALYTICS](../inprogress/PLAN_INHOUSE_ANALYTICS.md) ·
+> [PLAN_LEADS](../inprogress/PLAN_LEADS.md) · [PLAN_INHOUSE_ANALYTICS](../done/PLAN_INHOUSE_ANALYTICS.md) ·
 > [PLAN_DAILY_DIGEST](../inprogress/PLAN_DAILY_DIGEST.md).
 
 ---

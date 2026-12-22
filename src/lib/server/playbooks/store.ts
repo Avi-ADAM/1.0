@@ -1,5 +1,5 @@
 /**
- * Reading and writing rikma playbooks (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+ * Reading and writing rikma playbooks (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
  *
  * `applyPlaybookDecision` is the one applier: the last yes (voteOnDecision)
  * and restime silence (/api/timegrama/decision) both end here, so the two

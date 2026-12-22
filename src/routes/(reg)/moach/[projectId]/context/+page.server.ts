@@ -9,7 +9,7 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { lastTwoMonths, shiftActOf, shiftByMonth } from '$lib/acts/agentShift';
 
 /**
- * The rikma's context tab (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3): the
+ * The rikma's context tab (docs/inprogress/PLAN_AGENT_WORK.md, AW2 wave 3): the
  * playbooks members wrote, the proposals still on the table, what an agent
  * connected to this rikma is handed, and the door to connect one.
  *

@@ -13,7 +13,7 @@ be probed from the audit sandbox (outbound proxy refused `*.1lev1.com`), so ever
 
 Builds on [PLAN_MCP_OAUTH](../done/PLAN_MCP_OAUTH.md),
 [PLAN_MCP_TOOLS_V2](../inprogress/PLAN_MCP_TOOLS_V2.md),
-[PLAN_AI_SIGNUP_CONCIERGE](../inprogress/PLAN_AI_SIGNUP_CONCIERGE.md),
+[PLAN_AI_SIGNUP_CONCIERGE](../done/PLAN_AI_SIGNUP_CONCIERGE.md),
 [PLAN_MATCH_SUGGESTIONS](../done/PLAN_MATCH_SUGGESTIONS.md) and
 [PLAN_API_PERMISSIONS](../done/PLAN_API_PERMISSIONS.md).
 

@@ -2,7 +2,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 /**
  * A member a resource was offered to steps back or passes it on
- * (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md). Neither is a veto: stepping
+ * (docs/done/PLAN_RESOURCE_ASSIGNMENT.md). Neither is a veto: stepping
  * back opens the resource to everyone; passing it on starts the vote over.
  */
 

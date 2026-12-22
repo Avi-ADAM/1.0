@@ -1,5 +1,5 @@
 /**
- * The silence clock on a task's validation — docs/tbd/PLAN_AGENT_WORK.md, AW1 (ש1).
+ * The silence clock on a task's validation — docs/inprogress/PLAN_AGENT_WORK.md, AW1 (ש1).
  *
  * "Done" hands a task to its validator. If they say nothing within the rikma's
  * restime, the task is validated: silence is consent, at the rikma's pace, as

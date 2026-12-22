@@ -1,6 +1,6 @@
 /**
  * "Connect your agent to this rikma" over plain MCP — the prompt and the
- * resources (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3).
+ * resources (docs/inprogress/PLAN_AGENT_WORK.md, AW2 wave 3).
  *
  * The tools already carry everything; these are two more doors into the same
  * room, for clients that open a conversation from a prompt (Claude Desktop's

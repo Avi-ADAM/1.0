@@ -1,5 +1,7 @@
 # PLAN_EXTERNAL_SUBSCRIPTIONS — מנויים של מערכת חיצונית על גבי הרקמה
 
+> **מצב לפי בדיקה מול הקוד והפרודקשן, 2026-12-22:** S1–S6 בנויים ונפרסו (`Sale.customerRef` קיים בסכמה). לפי התנאי שבסוף המסמך התוכנית נשארת כאן עד שהמערכת החיצונית תתייג את המכירה הראשונה; ב-30 הימים האחרונים עוד לא היה תיוג.
+
 **מקור:** בקשה של Page by Click (רקמה 59, "Event by Click"), 2026-12-06. הם מוכרים מנויים
 לדפי נחיתה ורוצים ש-1lev1 יהיה המקום היחיד שבו רשום כסף: המחירון = מוצרי הרקמה, וכל תשלום =
 הזמנה דרך `POST /api/v1/r/59/orders` עם `payment:"paid"`. אצלם נשאר רק החישוב "עד מתי המנוי בתוקף".
@@ -124,5 +126,5 @@ webhook `order.paid` ומייל "שולם" לקונה — כרגיל.
 S1+S2 (1.0b + Vercel יחד) → S5 → S4 (קודם טסט) → S3 → S6 (לפי בקשה, לתיוג מכירות קיימות) — **כולם נבנו**.
 
 **פתוח:** פריסת 1.0b (‏`Sale.customerRef`) + `npm run types:update`; להודיע ל-Page by Click על `delivered`,
-`grant`, `holderUserId` ו-`GET`/`PATCH /sales` (מתועדים ב-`docs/tbd/api/rikma-v1.openapi.yaml`). אחרי שתיוג
+`grant`, `holderUserId` ו-`GET`/`PATCH /sales` (מתועדים ב-`docs/inprogress/api/rikma-v1.openapi.yaml`). אחרי שתיוג
 העבר עובד בפרודקשן — להעביר את התוכנית ל-`done/`.

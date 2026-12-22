@@ -1,5 +1,6 @@
 
 // hooks.server.(js|ts)
+import { isRedirect, redirect } from '@sveltejs/kit';
 //import * as Sentry from '@sentry/sveltekit';
 import { env } from '$env/dynamic/private';
 import { getInternalSecret, INTERNAL_HEADER } from '$lib/server/internalSecret.js';
@@ -9,8 +10,10 @@ import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
 import { restoreIdCookie } from '$lib/server/sessionCookies.js';
+import { guestLoginPath } from '$lib/server/memberRoutes.js';
 import { log, requestId } from '$lib/server/log.js';
 import { csrfRejection } from '$lib/server/csrf.js';
+import { CSP_REPORT_ONLY } from '$lib/server/csp.js';
 import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
 import { CODES, LOCALE_INFO, ogLocaleOf } from '$lib/i18n/locales.js';
 import { dirOf } from '$lib/translations/dir.js';
@@ -234,9 +237,9 @@ function getThemeClass(event, theme) {
   return event.cookies.get('mode') === 'dark' ? `${theme} dark` : theme;
 }
 
-// Baseline security headers applied to every response. A full Content-Security-Policy
-// is intentionally NOT set here — it needs a dedicated, tested pass to whitelist all
-// external origins (Cloudinary, MapLibre, Google, Telegram, fonts, socket, etc.).
+// Baseline security headers applied to every response. Pages also carry a
+// Content-Security-Policy in report-only ($lib/server/csp.js): it blocks nothing,
+// and its reports are what the enforced one will be written from.
 function applySecurityHeaders(response, isSecure) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
@@ -306,6 +309,8 @@ export async function handle({ event, resolve }) {
     }
     return response;
   } catch (err) {
+    // A redirect thrown before the page ran is an answer, not a failure.
+    if (isRedirect(err)) throw err;
     // handleError() reports the error itself; this line is what ties it to a
     // request that produced no response at all.
     event.locals.log.error('request failed', {
@@ -527,6 +532,15 @@ async function handleRequest({ event, resolve }) {
     return response;
   }
 
+  // Thrown, not built by hand: kit then answers a client-side navigation in its
+  // own format, and keeps the cookies set above.
+  const signIn = guestLoginPath({
+    routeId: event.route?.id,
+    tok: event.locals.tok,
+    pathname: event.url.pathname
+  });
+  if (signIn) redirect(303, signIn);
+
   const themeClass = getThemeClass(event, appearance.theme);
   // og:url used to be the hardcoded homepage on every page, so every share of
   // an inner page resolved back to "/" . Build it from the request instead —
@@ -634,9 +648,11 @@ async function handleRequest({ event, resolve }) {
   // Without `?lang=` the same address answers in the reader's language, picked
   // from the cookie or Accept-Language. Say so, or a shared cache hands the
   // first reader's language to everyone after them.
-  if (!validAskedLang && (response.headers.get('content-type') ?? '').includes('text/html')) {
+  const isPage = (response.headers.get('content-type') ?? '').includes('text/html');
+  if (!validAskedLang && isPage) {
     response.headers.append('Vary', 'Cookie, Accept-Language');
   }
+  if (isPage && !dev) response.headers.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
   return applySecurityHeaders(response, isSecure);
 }
 

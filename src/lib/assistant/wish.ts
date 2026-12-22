@@ -1,5 +1,5 @@
 /**
- * A wish's breakdown as a living list (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §7):
+ * A wish's breakdown as a living list (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §7):
  * the missions and resources the concierge extracted, refined in words — in
  * the site's panel or through the person's agent.
  *

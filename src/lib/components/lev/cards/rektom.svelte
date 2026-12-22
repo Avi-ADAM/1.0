@@ -120,7 +120,7 @@
     onDismiss = null,
     // The candidate's user id — opens a golden meeting with them.
     candidateId = null,
-    // A resource offered TO a member (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md):
+    // A resource offered TO a member (docs/done/PLAN_RESOURCE_ASSIGNMENT.md):
     // nothing is registered until they choose what they bring and agree.
     assignedOffer = false,
     awaitingMyResource = false,

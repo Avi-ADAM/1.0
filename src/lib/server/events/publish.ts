@@ -1,5 +1,5 @@
 /**
- * Publishing an event (docs/inprogress/PLAN_EVENTS_WEBINARS.md §1.3).
+ * Publishing an event (docs/done/PLAN_EVENTS_WEBINARS.md §1.3).
  *
  * The public page speaks for every member, so it rides the same road as the
  * rikma's address and look: a rikma of one publishes directly; a larger one

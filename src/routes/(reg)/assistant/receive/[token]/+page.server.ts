@@ -3,7 +3,7 @@ import { isSafeLanding } from '$lib/assistant/landing.js';
 import type { PageServerLoad } from './$types';
 
 /**
- * A rikma another member prepared for this account (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.7).
+ * A rikma another member prepared for this account (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.7).
  * The token sits in the path, not the query: the (reg) guard sends a guest to
  * /login?from=<pathname>, and only the path survives that round trip.
  * www may only call /api (PLAN §1.2) — the token's key lives on the VPS.

@@ -1,6 +1,6 @@
 /**
  * A member's own AI provider key for the site chat
- * (docs/inprogress/PLAN_OWN_AI_KEY.md): save (also replaces), test, delete.
+ * (docs/done/PLAN_OWN_AI_KEY.md): save (also replaces), test, delete.
  *
  * The raw key comes in once, as a parameter, and is sealed before it is stored.
  * It must never appear in an error, a result or a log line, so everything thrown

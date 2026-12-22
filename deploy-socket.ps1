@@ -17,7 +17,7 @@
     registry package or PAT. Why it ships the working tree instead of
     'git pull' on the server: a push
     to main deploys nothing, and the socket server has to go out BEFORE the app relies on it
-    (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.3 — 'rt:changed').
+    (docs/done/PLAN_REALTIME_MIGRATION.md §3.3 — 'rt:changed').
 
     Layout on the VPS (ubuntu@91.90.82.93):
       /home/ubuntu/socket/1.0/socket-server  legacy git clone the container was

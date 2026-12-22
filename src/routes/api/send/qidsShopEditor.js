@@ -1,4 +1,4 @@
-// The seller's product editor (docs/inprogress/PLAN_SHOP_CUSTOMER_EXPERIENCE.md
+// The seller's product editor (docs/done/PLAN_SHOP_CUSTOMER_EXPERIENCE.md
 // §7 S4). Spread into `qids` in qids.js; dependency-free for the same reason
 // qids.js is (the scripts import it under plain node).
 //

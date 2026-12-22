@@ -1,6 +1,6 @@
 /**
  * Publishes what an action changed to every screen that may show it — the
- * second flow of docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.1, apart from the
+ * second flow of docs/done/PLAN_REALTIME_MIGRATION.md §3.1, apart from the
  * notifications that talk to people. Socket only, fire-and-forget: an
  * unreachable socket server never fails the action.
  */

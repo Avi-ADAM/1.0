@@ -1,5 +1,5 @@
 /**
- * Scheduled and agreed-date profit splits (docs/inprogress/PLAN_SPLIT_SCHEDULE.md).
+ * Scheduled and agreed-date profit splits (docs/done/PLAN_SPLIT_SCHEDULE.md).
  *
  * A rikma's next split, when its rule is periodic, is a Tosplit row that
  * already exists: `trigger:'scheduled', planState:'waiting'`, `closesAt` = the

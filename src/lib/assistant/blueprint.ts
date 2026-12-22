@@ -1,6 +1,6 @@
 /**
  * Rikma blueprint — a rikma, its products, missions, resources and partners,
- * before any of it exists (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.2).
+ * before any of it exists (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.2).
  *
  * The same shape serves three tracks: a business being imported (the products
  * are what matter — that is how the concierge finds it), an existing

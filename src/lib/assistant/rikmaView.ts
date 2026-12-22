@@ -1,6 +1,6 @@
 /**
  * A rikma blueprint as the read-only page a preview link shows
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.4) — "this is how your partnership
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.4) — "this is how your partnership
  * would look on 1lev1", before anything exists.
  *
  * Pure, and deliberately a *projection*: only what a stranger holding the link

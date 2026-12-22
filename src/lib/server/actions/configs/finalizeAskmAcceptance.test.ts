@@ -184,7 +184,7 @@ describe('voteOnAskm', () => {
 });
 
 describe('finalizeAskmAcceptance — a resource assigned to a member (no Sp yet)', () => {
-  // docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md: member 2 offered resource 60 to member 9.
+  // docs/done/PLAN_RESOURCE_ASSIGNMENT.md: member 2 offered resource 60 to member 9.
   it('never registers it on the members’ yes alone — the assignee has not answered', async () => {
     const w = world({ vots: [v('2'), v('3')], sp: { data: null } });
     const res: any = await finalize(

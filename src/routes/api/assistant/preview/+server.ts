@@ -1,6 +1,6 @@
 /**
  * GET /api/assistant/preview?k=<shareKey> — the read-only projection of a
- * shared rikma draft (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.4).
+ * shared rikma draft (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.4).
  *
  * Public on purpose: the link is sent to partners who may have no account.
  * What it returns is `blueprintToRikmaView` — no session id, no keys, no email,

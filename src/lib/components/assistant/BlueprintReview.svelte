@@ -2,7 +2,7 @@
   import { useFormatMoney } from '$lib/money/context.svelte';
   /**
    * The one prefilled control & approval screen of a rikma import
-   * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.5, §5.7).
+   * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.5, §5.7).
    *
    * Serves both:
    *   1. Registered members on `/moach/import/[sessionId]` (one click runs

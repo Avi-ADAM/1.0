@@ -1,4 +1,4 @@
-// An act as an outside agent works it (docs/tbd/PLAN_AGENT_WORK.md, AW1).
+// An act as an outside agent works it (docs/inprogress/PLAN_AGENT_WORK.md, AW1).
 // Spread into `qids` in qids.js; dependency-free for the same reason qids.js is
 // (the scripts import it under plain node).
 //

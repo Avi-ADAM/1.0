@@ -1,6 +1,6 @@
 /**
  * The client side of realtime — the one listener on `rt:changed`
- * (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.4).
+ * (docs/done/PLAN_REALTIME_MIGRATION.md §3.4).
  *
  * 1. Drops the echo of the tab that ran the action (`originClientId`): it
  *    already has the result. The user's other tabs and devices keep it.

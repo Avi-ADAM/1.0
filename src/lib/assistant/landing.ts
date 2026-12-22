@@ -1,6 +1,6 @@
 /**
  * Where a person lands after signing up through an agent
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1): straight into what was prepared in
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1): straight into what was prepared in
  * the conversation, never the generic onboarding when there is something
  * better waiting.
  */

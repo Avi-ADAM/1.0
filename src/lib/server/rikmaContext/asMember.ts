@@ -1,5 +1,5 @@
 /**
- * The in-app bot reading the rikma context (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+ * The in-app bot reading the rikma context (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
  *
  * The bot runs as `isInternalBot`: its tools use the member's JWT, and the
  * guard steps aside. The rikma context and the playbooks are service queries

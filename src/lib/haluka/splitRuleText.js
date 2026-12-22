@@ -1,6 +1,6 @@
 /**
  * A split rule in words, for the calendar and the vote card
- * (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §2). Every word comes from
+ * (docs/done/PLAN_SPLIT_SCHEDULE.md §2). Every word comes from
  * `moach.splitRule.*`, which loads on every route.
  */
 import { ruleOf } from './splitRule';

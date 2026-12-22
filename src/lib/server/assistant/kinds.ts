@@ -1,6 +1,6 @@
 /**
  * The Strapi / model side of profile and wish sessions
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §6, §7). The list logic is pure in
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §6, §7). The list logic is pure in
  * $lib/assistant/{profile,wish,revise}.ts; this file only reads, writes and
  * calls the model — the actions in configs/assistantSessions.ts decide who may.
  */

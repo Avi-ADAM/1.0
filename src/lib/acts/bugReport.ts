@@ -1,5 +1,5 @@
 /**
- * The "bug" template of a task (docs/tbd/PLAN_AGENT_WORK.md, AW4): what
+ * The "bug" template of a task (docs/inprogress/PLAN_AGENT_WORK.md, AW4): what
  * happened · what should have happened · where (page, device). It is what an
  * agent needs so as not to guess, so it is written into the act's `des` in a
  * fixed shape — no schema of its own — and read back as structure by the task

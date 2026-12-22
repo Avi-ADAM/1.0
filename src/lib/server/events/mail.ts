@@ -1,5 +1,5 @@
 /**
- * The registration email (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.2).
+ * The registration email (docs/done/PLAN_EVENTS_WEBINARS.md §5.2).
  *
  * Written in the *registrant's* language — the one place a `{ he, en, … }`
  * table is right (CLAUDE.md i18n: `$t()` follows the reader of a page; an

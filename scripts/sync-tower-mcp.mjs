@@ -2,7 +2,7 @@
 /**
  * Vendor Ivory Tower's agent tools: build them in the sibling checkout and copy
  * the bundle to src/lib/server/tower/vendor/towerMcp.js, which /api/mcp/tower
- * serves (docs/tbd/PLAN_MCP_GATEWAY.md). The bundle is committed here, so the
+ * serves (docs/inprogress/PLAN_MCP_GATEWAY.md). The bundle is committed here, so the
  * VPS image needs no second repository at build time.
  *
  *   npm run tower:sync                       (expects ../Ivory-Tower)

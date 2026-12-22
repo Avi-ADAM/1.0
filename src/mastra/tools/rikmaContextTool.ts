@@ -1,6 +1,6 @@
 /**
  * getRikmaContext — the rikma as a world an agent walks into
- * (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+ * (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
  *
  * One call, one focus, and the agent knows what world the work lives in: who
  * the rikma is, what waits and what moved this week, and the slice that

@@ -1,6 +1,6 @@
 /**
  * When a rikma splits its profits — the rule and its dates
- * (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §2).
+ * (docs/done/PLAN_SPLIT_SCHEDULE.md §2).
  *
  * The single source of truth for "when is the next split". Pure: no clock is
  * read here, every function takes `from` explicitly, so the cron, the calendar

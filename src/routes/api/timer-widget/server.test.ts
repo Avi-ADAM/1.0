@@ -50,7 +50,7 @@ describe('/api/timer-widget', () => {
     expect(r.status).toBe(200);
     const [vars, qid, , , isSer] = mocks.sendToSer.mock.calls[0];
     expect(vars).toEqual({ id: '7' });
-    expect(qid).toBe('8getMissionsOnProgress');
+    expect(qid).toBe('myMissionClocks');
     expect(isSer).toBe(false);
     expect((await r.json()).missions[0].missionId).toBe('1');
   });

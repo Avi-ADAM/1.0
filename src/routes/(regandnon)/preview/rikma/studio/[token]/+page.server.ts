@@ -4,7 +4,7 @@ import type { PageServerLoad } from './$types';
 
 /**
  * Behind-the-scenes studio for a pending rikma draft
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
  *
  * On www this runs on a page replica, so it calls only `/api/assistant/studio` —
  * token decryption and Strapi reads live exclusively on the API instance (PLAN §1.2).

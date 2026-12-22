@@ -27,11 +27,11 @@
 > [PLAN_DEMO_SIGNUP](../done/PLAN_DEMO_SIGNUP.md) — **התקדים**: `demo-request` הוא כבר טבלת לידים
 > (של הרקמה המרכזית בלבד) עם סטטוס ושתי מטלות לכל ליד.
 > [PLAN_EXTERNAL_TASKS_API](../done/PLAN_EXTERNAL_TASKS_API.md) — המטלה שנפתחת לכל ליד.
-> [PLAN_SHOP_CUSTOMER_EXPERIENCE](../inprogress/PLAN_SHOP_CUSTOMER_EXPERIENCE.md) — הזמנות,
+> [PLAN_SHOP_CUSTOMER_EXPERIENCE](../done/PLAN_SHOP_CUSTOMER_EXPERIENCE.md) — הזמנות,
 > S3b (בקשת רכש ל-`quote`), לשונית "לקוחות" (§7.3).
 > [PLAN_SALE_CUSTOMER_LINK](../done/PLAN_SALE_CUSTOMER_LINK.md) — לקוח↔מכירה דרך `Sheirut`.
-> [PLAN_HEADLESS_PRODUCTS_API](../tbd/PLAN_HEADLESS_PRODUCTS_API.md) — הכתובת היא הרקמה, מפתחות, webhooks.
-> [UX_COPY_SHOP_SALES](../tbd/UX_COPY_SHOP_SALES.md) — נוסח מסך המכירות.
+> [PLAN_HEADLESS_PRODUCTS_API](./PLAN_HEADLESS_PRODUCTS_API.md) — הכתובת היא הרקמה, מפתחות, webhooks.
+> [UX_COPY_SHOP_SALES](../done/UX_COPY_SHOP_SALES.md) — נוסח מסך המכירות.
 
 ---
 

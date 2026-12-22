@@ -99,7 +99,7 @@ const notifier = new NotificationOrchestrator(strapiClient);
  * and the email fallback all decided in one place (PLAN_REALTIME_MIGRATION §6, N7).
  */
 export const serverNotifier = notifier;
-// Screens, not people (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.3).
+// Screens, not people (docs/done/PLAN_REALTIME_MIGRATION.md §3.3).
 const realtime = realtimeFor(notifier, strapiClient);
 /** The same broadcaster, for server code that writes outside an action (timegrama, B9). */
 export const realtimeBroadcaster = realtime;

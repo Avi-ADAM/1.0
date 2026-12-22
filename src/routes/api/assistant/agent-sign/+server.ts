@@ -1,6 +1,6 @@
 /**
  * POST /api/assistant/agent-sign — the signature on the agent-prepared signup
- * screen (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.3, §5.4).
+ * screen (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.3, §5.4).
  *
  * Does what /api/chezin's `create` does — the signatory row and the four
  * signup cookies /signup reads — and one more thing: ties the row to the

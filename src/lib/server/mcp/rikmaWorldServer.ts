@@ -1,5 +1,5 @@
 /**
- * The MCP prompt and resources of a rikma (docs/tbd/PLAN_AGENT_WORK.md, AW2
+ * The MCP prompt and resources of a rikma (docs/inprogress/PLAN_AGENT_WORK.md, AW2
  * wave 3) — the server half of `rikmaWorld.ts`.
  *
  * Nothing here reads Strapi: every answer comes from the same *wrapped* tools a

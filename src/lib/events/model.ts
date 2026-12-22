@@ -1,6 +1,6 @@
 /**
  * Rikma events — webinars, workshops, open meetings
- * (docs/inprogress/PLAN_EVENTS_WEBINARS.md). Pure: shared by the public page, the
+ * (docs/done/PLAN_EVENTS_WEBINARS.md). Pure: shared by the public page, the
  * registration action, the member editor and the tests.
  *
  * A Strapi row becomes an `EventView` here and nowhere else, so no screen

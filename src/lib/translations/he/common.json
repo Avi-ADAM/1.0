@@ -289,6 +289,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "משתמש/ת",
+  "tooManyActions": "יותר מדי פעולות בזמן קצר. אפשר לנסות שוב בעוד דקה.",
   "someoneInitials": "מש",
   "wishNotFound": "משאלה לא נמצאה",
   "wishNotPublic": "משאלה זו אינה פתוחה לציבור",

@@ -15,7 +15,7 @@
 >
 > מסמכים משיקים שצריך לקרוא לצידו:
 > [`PLAN_TIMEGRAMA.md`](./PLAN_TIMEGRAMA.md) (§4.6 — הכרעת ה-VPS),
-> [`TIMEGRAMA_REMINDERS.md`](../tbd/TIMEGRAMA_REMINDERS.md) (R4 — תזכורת לפני
+> [`TIMEGRAMA_REMINDERS.md`](./TIMEGRAMA_REMINDERS.md) (R4 — תזכורת לפני
 > פקיעת שעון, חופפת לבריף), [`PLAN_MATCH_SUGGESTIONS.md`](../done/PLAN_MATCH_SUGGESTIONS.md),
 > [`DEPLOY_API_DOCKER.md`](../DEPLOY_API_DOCKER.md),
 > [`PLAN_PROXY_SECURITY.md`](../done/PLAN_PROXY_SECURITY.md).

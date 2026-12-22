@@ -246,7 +246,7 @@
   // what is on the table is *when* it closes (counterTosplitDate). A member
   // who thinks the numbers are wrong talks — the error is fixed where it came
   // from (the hours, the sale), not by voting the split down
-  // (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N4).
+  // (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N4).
   function nego() {
     masa = true;
     isOpen = true;

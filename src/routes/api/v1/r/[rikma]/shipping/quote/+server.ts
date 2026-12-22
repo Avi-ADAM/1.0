@@ -5,7 +5,7 @@ import { quoteForRikma } from '$lib/server/shop/shipping.js';
 
 /**
  * POST /api/v1/r/{rikma}/shipping/quote — every way this cart can reach this
- * address, priced (docs/inprogress/PLAN_SHOP_SHIPPING.md §4).
+ * address, priced (docs/done/PLAN_SHOP_SHIPPING.md §4).
  *
  * A storefront asks it on the cart page as the buyer types the city, and
  * again on its server right before the payment page — the second answer is

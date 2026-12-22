@@ -1,6 +1,6 @@
 /**
  * POST /api/assistant/prepare-signup — an agent prepares a signup for someone
- * without an account (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1). The same thing
+ * without an account (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1). The same thing
  * the public MCP tool `prepareSignup` does, for agents that speak HTTP.
  *
  * Returns only the links; the person does everything that matters on them.

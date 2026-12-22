@@ -103,14 +103,14 @@
 חלוקות/פיצולים (`/splits`), טיימרים (`/timers`).
 
 **3.2 מנוע ההוגנות וההון:** הנוסחה `(זמן+משאבים)=% ברווחים` ממומשת (haluka, splits,
-productAggregation), שקיפות מלאה (action registry, voting — `docs/tbd/SPEC_VOTING_SYSTEM.md`),
+productAggregation), שקיפות מלאה (action registry, voting — `docs/done/SPEC_VOTING_SYSTEM.md`),
 חלוקה מורכבת (`createComplexMatanot`, `approveHaluka`).
 
 **3.3 AI וסוכנים — היתרון המבדל:** בוט AI מובנה (Mastra: intent/navigation/timer/help/reg/non‑reg);
 **אינטגרציית MCP** (`/api/mcp`, `/mcp-connect`) — סוכנים חיצוניים מתפעלים את הרקמה; בוט טלגרם;
 אונבורדינג חכם (`analyze-cv`, `analyze-business`, embeddings Pinecone+Gemini).
 
-**3.4 שיתוף פעולה וזמן‑אמת:** צ'אט/פורומים, Socket.IO (`docs/inprogress/SPEC_SOCKET_REALTIME.md`), התראות
+**3.4 שיתוף פעולה וזמן‑אמת:** צ'אט/פורומים, Socket.IO (`docs/done/SPEC_SOCKET_REALTIME.md`), התראות
 רב‑ערוציות (Push/טלגרם/מייל), קונסיירז' (ר' §7), מו"מ מבוסס AI (`/negotiation`).
 
 **3.5 צמיחה ויראלית:** עמודים ציבוריים (`gift`, `wish`, `project`, `meeting`, `availableMission`,
@@ -415,8 +415,8 @@ mock/מתוכננת** (M3–M9 ב‑`PLAN_CONCIERGE.md`). לנסח הבטחה **
 - קונסיירז': כותרות/CTA קיימים ב‑`/concierge/*` ובמסמך זה (§7.5).
 
 ### 13.5 מסמכי מקור למיצוי תוכן
-`docs/done/PLAN_CONCIERGE.md`, `PLAN_CONCIERGE.md`, `PLAN_COMPLEX_PRODUCTS.md`,
-`docs/inprogress/PLAN_SHARED_PURCHASE.md`, `docs/tbd/SPEC_VOTING_SYSTEM.md`, `docs/inprogress/SPEC_SOCKET_REALTIME.md`,
+`docs/inprogress/PLAN_CONCIERGE.md`, `PLAN_CONCIERGE.md`, `PLAN_COMPLEX_PRODUCTS.md`,
+`docs/inprogress/PLAN_SHARED_PURCHASE.md`, `docs/done/SPEC_VOTING_SYSTEM.md`, `docs/done/SPEC_SOCKET_REALTIME.md`,
 `docs/done/PLAN_central_page.md`, `MOACH_*`.
 
 ---

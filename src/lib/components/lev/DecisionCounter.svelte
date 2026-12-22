@@ -1,7 +1,7 @@
 <script>
   /**
    * Counter-proposal on a rikma-settings Decision — the button that exists
-   * instead of a "no" (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N2).
+   * instead of a "no" (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N2).
    *
    * The member puts another version of the name / description / link /
    * restime / code license / values / logo / address / playbook on the table,

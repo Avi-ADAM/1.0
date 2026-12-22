@@ -2,7 +2,7 @@ import { placeKey, placeKeys } from '$lib/shop/shipping';
 
 /**
  * Israel's localities and streets, from the CBS lists on data.gov.il
- * (docs/inprogress/PLAN_SHOP_SHIPPING.md §3).
+ * (docs/done/PLAN_SHOP_SHIPPING.md §3).
  *
  * Two uses: a buyer's address is typed against real names (autocomplete), and
  * a city is resolved to its district (נפה) on the server, so a zone defined

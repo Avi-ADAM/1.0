@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Shipping — how the rikma's products reach buyers
-   * (docs/inprogress/PLAN_SHOP_SHIPPING.md §6).
+   * (docs/done/PLAN_SHOP_SHIPPING.md §6).
    *
    * One draft of the whole config, edited in place and saved at once: zones
    * (first match wins, so they can be moved), each with priced methods;

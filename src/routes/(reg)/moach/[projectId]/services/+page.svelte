@@ -13,7 +13,7 @@
   let projectId = $derived(page.params.projectId);
   let projectBase = $derived(moachStore.state.projects[projectId]?.base);
 
-  // Another member changed something this tab shows (docs/inprogress/PLAN_REALTIME_MIGRATION.md, R5).
+  // Another member changed something this tab shows (docs/done/PLAN_REALTIME_MIGRATION.md, R5).
   useRealtime(['deal:*'], (b) => {
     if (batchTouchesRikma(b, projectId)) invalidate(moachBaseKey(projectId));
   });

@@ -467,6 +467,7 @@ export const READ_QIDS = [
   "mrsFindCustomer",
   "mrsGetCycleForReport",
   "mrsListRecurringSaleEngines",
+  "myMissionClocks",
   "myOpportunities",
   "nameScriptsFor",
   "offsiteDealLead",

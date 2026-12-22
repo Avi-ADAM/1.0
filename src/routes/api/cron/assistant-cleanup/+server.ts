@@ -1,6 +1,6 @@
 /**
  * GET /api/cron/assistant-cleanup?key=<CRON_SECRET>
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.4, M13)
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.4, M13)
  *
  * An agent-prepared signup that nobody finished leaves a `pending` session with
  * someone's name, email and words in it, and no owner. After `claimExpiresAt`

@@ -1,6 +1,6 @@
 NAS DEMO — VOICE-OVER (about 2:20)
 Read in your own voice. Lines in [brackets] are what is on screen, not read aloud.
-Script source: docs/tbd/PLAN_NAS_DEMO.md section 3. Data: docs/marketing/NAS_DEMO_DATA.md.
+Script source: docs/inprogress/PLAN_NAS_DEMO.md section 3. Data: docs/marketing/NAS_DEMO_DATA.md.
 
 
 0:00 – 0:12   [You, on camera]

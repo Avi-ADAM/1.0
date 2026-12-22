@@ -1,6 +1,6 @@
 # Nas demo — the data, and the order to make it in
 
-Runbook for §5.5 of [PLAN_NAS_DEMO](../tbd/PLAN_NAS_DEMO.md). All of this is real
+Runbook for §5.5 of [PLAN_NAS_DEMO](../inprogress/PLAN_NAS_DEMO.md). All of this is real
 data on production, made through the real flows. Nothing is seeded behind the API,
 so every call in the video reads what a real member would see.
 

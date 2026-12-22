@@ -1,7 +1,7 @@
 <script>
   /**
    * The line under a transfer card that came from a split that ran by itself
-   * (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §3.1–3.2). The split itself has
+   * (docs/done/PLAN_SPLIT_SCHEDULE.md §3.1–3.2). The split itself has
    * nothing left to approve or contest — the rikma agreed on the rule or the
    * date — so the only action is the transfer above it; this says why, and
    * where the split's details are.

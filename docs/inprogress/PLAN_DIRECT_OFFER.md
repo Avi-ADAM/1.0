@@ -1,7 +1,7 @@
 # PLAN: הצעה אישית — ספק פונה ללקוחה, ואיחוד מסכי המשאלה והעסקה
 
 > נכתב: 2026-10-05. מצב: P1, P2, P3, P4, P8 בוצעו (2026-10-06/07). הבא: בדיקת קבלה חיה עם חשבון לקוחה, ואז P5 (הצעה בשם רקמה).
-> נשען על [PLAN_CONCIERGE.md](../done/PLAN_CONCIERGE.md), [PLAN_COMPLEX_PRODUCTS.md](../done/PLAN_COMPLEX_PRODUCTS.md),
+> נשען על [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md), [PLAN_COMPLEX_PRODUCTS.md](./PLAN_COMPLEX_PRODUCTS.md),
 > [PLAN_SALE_CUSTOMER_LINK.md](../done/PLAN_SALE_CUSTOMER_LINK.md), [PLAN_CONCIERGE_LOCAL_PROVIDERS.md](./PLAN_CONCIERGE_LOCAL_PROVIDERS.md) (§6, הצעות מחיר)
 > ו-[QA_CONCIERGE_E2E_2026-10.md](./QA_CONCIERGE_E2E_2026-10.md) (C-9, C-14, C-17, C-19, C-21). לא מחליף אף אחד מהם.
 
