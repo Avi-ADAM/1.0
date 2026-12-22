@@ -82,7 +82,7 @@
 
 | מסמך | מה נשאר |
 | - | - |
-| [PLAN_HEADLESS_PRODUCTS_API](./inprogress/PLAN_HEADLESS_PRODUCTS_API.md) | `/api/v1/r/{rikma}/…`: Phase 0–1b בנויים ([OpenAPI](./inprogress/api/rikma-v1.openapi.yaml)). **הכתובות הישנות נסגרות ב-2027-01-14.** Phase 2–4 פתוחים |
+| [PLAN_HEADLESS_PRODUCTS_API](./inprogress/PLAN_HEADLESS_PRODUCTS_API.md) | `/api/v1/r/{rikma}/…`: Phase 0–1b בנויים ([OpenAPI](./inprogress/api/rikma-v1.openapi.yaml)). **הכתובות הישנות נסגרות מעצמן ב-2027-01-14.** Phase 2–4 פתוחים |
 | [PLAN_SHOP_OPERATIONS](./inprogress/PLAN_SHOP_OPERATIONS.md) | T1, T2 ו-A1–A3 בנויים. נשארו A4–A6 ומוצר מורכב בקופה |
 | [PLAN_SHOP_PROMOTIONS](./inprogress/PLAN_SHOP_PROMOTIONS.md) | P1–P5 בנויים. P6 (קופונים, "מחיר לפני", דוח) פתוח |
 | [PLAN_EXTERNAL_SUBSCRIPTIONS](./inprogress/PLAN_EXTERNAL_SUBSCRIPTIONS.md) | S1–S6 בנויים. ממתין שהמערכת החיצונית תתייג מכירה ראשונה |
@@ -132,7 +132,7 @@
 | - | - |
 | [PLAN_SECURITY_BASELINE](./inprogress/PLAN_SECURITY_BASELINE.md) | פערים מול ISO/IEC 27001. שלב 0 ושלב 1 בוצעו חלקית |
 | [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | P0 (4.26.2) הושלם. P1 והמעבר עצמו פתוחים |
-| [IMPROVEMENT_POINTS](./inprogress/IMPROVEMENT_POINTS.md) | פתוחים: הגבלת קצב ב-`/api/action`, פיצול `actionClient.ts` ו-`addVote.ts` |
+| [IMPROVEMENT_POINTS](./inprogress/IMPROVEMENT_POINTS.md) | פתוחים: פיצול `actionClient.ts` ו-`addVote.ts` |
 | [MIGRATION_TRACKING](./inprogress/MIGRATION_TRACKING.md) · [PLAN_action_migration_vs_p2p](./inprogress/PLAN_action_migration_vs_p2p.md) | המיגרציה ל-Action System: הכתיבות הושלמו, קריאות GET נשארו |
 | [SPEC_CUSTOM_EMAIL](./inprogress/SPEC_CUSTOM_EMAIL.md) | ה-`NotificationOrchestrator` קיים; חלק מהתבניות עוד נשלחות ישירות |
 | [PLAN_TAURI_MOBILE](./inprogress/PLAN_TAURI_MOBILE.md) | מעטפת לאתר החי; ה-SPA כמסלול המשך |
