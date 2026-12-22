@@ -34,24 +34,54 @@
  * @param {{ jwt: string, user: { id: string | number, name?: string | null, username?: string | null }, email: string }} session
  */
 export function setSessionCookies(cookies, url, { jwt, user, email }) {
-  const onOwnDomain = url.hostname === '1lev1.com' || url.hostname.endsWith('.1lev1.com');
-  const options = {
-    path: '/',
-    expires: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
-    secure: import.meta.env.PROD,
-    sameSite: /** @type {'lax'} */ ('lax'),
-    domain: onOwnDomain ? '.1lev1.com' : undefined
-  };
-
-  for (const name of ['jwt', 'id', 'un', 'when', 'email']) {
-    for (const scope of [{ path: '/' }, { path: '/', domain: 'www.1lev1.com' }]) {
-      cookies.delete(name, scope);
-    }
-  }
+  const options = sessionCookieOptions(url);
+  for (const name of ['jwt', 'id', 'un', 'when', 'email']) dropOldScopes(cookies, name);
 
   cookies.set('jwt', jwt, { ...options, httpOnly: true });
   cookies.set('id', String(user.id), { ...options, httpOnly: false });
   cookies.set('un', String(user.name || user.username || ''), { ...options, httpOnly: false });
   cookies.set('when', Date.now().toString(), { ...options, httpOnly: false });
   cookies.set('email', email, { ...options, httpOnly: false });
+}
+
+/**
+ * Put back an `id` cookie that is missing or names someone else, from the
+ * member the signed token names. The page reads `id` to know whose key signs
+ * and whose copy the device keeps, so a session that lost it (the token alone
+ * keeps the member signed in on the server) would sign nothing and hold no
+ * ledger, with nobody told.
+ *
+ * @param {import('@sveltejs/kit').Cookies} cookies
+ * @param {URL} url
+ * @param {string | number} id  the verified member (`resolveEventIdentity`)
+ * @returns {boolean} whether it was put back
+ */
+export function restoreIdCookie(cookies, url, id) {
+  if (cookies.get('id') === String(id)) return false;
+  dropOldScopes(cookies, 'id');
+  cookies.set('id', String(id), { ...sessionCookieOptions(url), httpOnly: false });
+  return true;
+}
+
+/** @param {URL} url */
+function sessionCookieOptions(url) {
+  const onOwnDomain = url.hostname === '1lev1.com' || url.hostname.endsWith('.1lev1.com');
+  return {
+    path: '/',
+    expires: new Date(new Date().setFullYear(new Date().getFullYear() + 1)),
+    secure: import.meta.env.PROD,
+    sameSite: /** @type {'lax'} */ ('lax'),
+    domain: onOwnDomain ? '.1lev1.com' : undefined
+  };
+}
+
+/**
+ * The scopes the SET does not touch, only (see CRITICAL above).
+ * @param {import('@sveltejs/kit').Cookies} cookies
+ * @param {string} name
+ */
+function dropOldScopes(cookies, name) {
+  for (const scope of [{ path: '/' }, { path: '/', domain: 'www.1lev1.com' }]) {
+    cookies.delete(name, scope);
+  }
 }

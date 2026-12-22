@@ -148,7 +148,7 @@
     <!-- T2 (HANDOFF_DISTRIBUTED_DB): local projection beside the GraphQL data,
          shadow-only — renders nothing unless SPACE_SYNC_ENABLED. -->
     {#key projectId}
-      <SpaceProjectionShadow {projectId} {users} />
+      <SpaceProjectionShadow {projectId} />
     {/key}
 
     {#if hasValue}

@@ -1,5 +1,5 @@
 import { algoParams, chooseAlgorithm, type SigAlgo } from './algorithm';
-import { idbGet, idbPut } from './keystore';
+import { idbClearSpaces, idbGet, idbPut } from './keystore';
 import { b64urlEncode } from './b64';
 
 export type IdentityRecord = {
@@ -16,6 +16,8 @@ export type IdentityRecord = {
 export async function ensureIdentity(userId: string): Promise<IdentityRecord> {
   const existing = await idbGet<IdentityRecord>('identity', 'self');
   if (existing && existing.userId === userId) return existing;
+  // Another member's key was here: their rikmas' chains leave with it.
+  if (existing) await idbClearSpaces().catch(() => {});
 
   const algo = await chooseAlgorithm();
   const params = algoParams(algo);

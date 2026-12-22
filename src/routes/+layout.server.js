@@ -1,6 +1,9 @@
 
 import { loadTranslations } from '$lib/translations';
 import { clientRates } from '$lib/server/fx/index.js';
+import { dev } from '$app/environment';
+import { env } from '$env/dynamic/private';
+import { spaceSyncIsOff } from '$lib/space/syncFlag';
 
 export const load = async ({ url, locals }) => {
   const { pathname } = url;
@@ -37,6 +40,9 @@ export const load = async ({ url, locals }) => {
     currency,
     currencyChosen,
     fx,
+    // The signed ledger runs for every rikma; SPACE_SYNC=off stops it here, on
+    // every page at once ($lib/space/syncFlag).
+    spaceSyncOff: spaceSyncIsOff(env.SPACE_SYNC, dev),
     // Set once, on the request where the dead cookie was found and cleared, so
     // the layout can show "your session expired — sign in again" instead of
     // letting a long-absent member think they were never logged in.

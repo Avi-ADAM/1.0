@@ -1,40 +1,35 @@
-// Who runs on the Space (A1, PLAN_DISTRIBUTED_EXECUTION). The pilot is a
-// RIKMA, not a browser: the server's SPACE_SYNC_PROJECTS names the rikmas
-// whose members sign into and sync their project Space. The old
-// localStorage.SPACE_SYNC_ENABLED='1' stays as the developer override — on
-// for every space in that browser, exactly as before.
+// Who runs on the Space: every rikma. The pilot allowlist (SPACE_SYNC_PROJECTS)
+// is gone since 2026-12-22 — the ledger we promise is everyone's, so there is
+// no list to be on (docs/inprogress/PLAN_DISTRIBUTED_EXECUTION.md).
+//
+// What is left is one switch, SPACE_SYNC on the server: `off` stops every
+// browser at once, `on` turns it on where it is off by default — a dev server,
+// whose in-memory relay would otherwise found rikmas of its own next to the
+// real ones. localStorage.SPACE_SYNC_ENABLED='1' stays the developer override.
 //
 // Pure, so the decision is testable without IndexedDB, a browser or SvelteKit.
 
 /** The developer override value in localStorage.SPACE_SYNC_ENABLED. */
 export const SPACE_SYNC_OVERRIDE_ON = '1';
 
-const PROJECT_ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
-
-/**
- * SPACE_SYNC_PROJECTS → project ids. Comma- or whitespace-separated; empty
- * or unset is an empty list (= off). Anything that is not a plain id is
- * dropped rather than trusted — the list travels to every client.
- */
-export function parseSpaceSyncProjects(raw: string | null | undefined): string[] {
-  if (!raw) return [];
-  const out = new Set<string>();
-  for (const token of raw.split(/[\s,]+/)) {
-    if (PROJECT_ID_RE.test(token)) out.add(token);
-  }
-  return [...out];
+/** SPACE_SYNC → is the Space off here? Unset: on in production, off in dev. */
+export function spaceSyncIsOff(raw: string | null | undefined, dev = false): boolean {
+  const v = (raw ?? '').trim().toLowerCase();
+  if (v === 'off') return true;
+  if (v === 'on') return false;
+  return dev;
 }
 
 /**
- * The decision. The override turns everything on; otherwise only a project
- * on the server's list, and nothing without a project context.
+ * The decision. The override turns everything on; otherwise every rikma,
+ * unless the server said off — and nothing without a rikma (a vault space).
  */
 export function decideSpaceSync(opts: {
   override: string | null | undefined;
   projectId?: string | number | null;
-  allowlist: readonly string[] | null | undefined;
+  off: boolean;
 }): boolean {
   if (opts.override === SPACE_SYNC_OVERRIDE_ON) return true;
   if (opts.projectId === null || opts.projectId === undefined || opts.projectId === '') return false;
-  return (opts.allowlist ?? []).includes(String(opts.projectId));
+  return !opts.off;
 }

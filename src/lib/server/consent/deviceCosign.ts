@@ -3,13 +3,14 @@
 // the member's devices to sign it. The ask is a web push — the member sees
 // that their clock moved and from where, and the service worker signs.
 //
-// Only rikmas on the Space (SPACE_SYNC_PROJECTS, A1) are asked: elsewhere a
-// signed tick would have no log to land in. Best effort — never throws, and a
+// Only while the Space is on (SPACE_SYNC): otherwise a signed tick would have
+// no log to land in. Best effort — never throws, and a
 // device that does not answer only leaves the gap that existed before.
 
 import { env } from '$env/dynamic/private';
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { parseSpaceSyncProjects } from '$lib/space/syncFlag';
+import { dev } from '$app/environment';
+import { spaceSyncIsOff } from '$lib/space/syncFlag';
 import {
   buildCosignRequests,
   COSIGN_ACTION_KEYS,
@@ -131,17 +132,17 @@ export async function requestDeviceCosign(opts: {
   userId: string;
   via: CosignVia;
   fetch: Fetch;
-  /** Injected in tests; the env list otherwise. */
-  spaceProjects?: readonly string[];
+  /** Injected in tests; SPACE_SYNC otherwise. */
+  spaceOff?: boolean;
 }): Promise<{ asked: number; devices: number }> {
   const none = { asked: 0, devices: 0 };
   if (!COSIGN_ACTION_KEYS.has(opts.actionKey)) return none;
   try {
-    const onSpace = opts.spaceProjects ?? parseSpaceSyncProjects(env.SPACE_SYNC_PROJECTS);
+    if (opts.spaceOff ?? spaceSyncIsOff(env.SPACE_SYNC, dev)) return none;
     const requests = buildCosignRequests(opts.actionKey, opts.params, opts.result, {
       userId: opts.userId,
       via: opts.via
-    }).filter((r) => onSpace.includes(r.projectId));
+    });
     if (requests.length === 0) return none;
 
     const res: any = await sendToSer({ uid: opts.userId }, '24userJSONQue', 0, 0, true, opts.fetch);

@@ -691,10 +691,8 @@
     "empty": "Aún no hay votos"
   },
   "space": {
-    "genesisNotice": "Esta rikma ya se sincroniza en la cadena firmada y todavía no tiene un estado inicial firmado.",
-    "genesisCta": "Firmar el estado inicial",
     "panel": {
-      "title": "Copia de la cadena firmada (sombra)",
+      "title": "El libro mayor distribuido de la rikma",
       "counts": "Eventos: {{events}} · Miembros: {{members}} · Misiones: {{missions}} · Repartos: {{splits}} · Temporizadores: {{timers}}",
       "syncLabel": "Sincronización: {{state}}",
       "sync": {
@@ -713,13 +711,10 @@
       },
       "timer": "Temporizador",
       "mismatch": "{{who}}: cadena={{chain}} servidor={{server}}",
-      "propose": "Fundación: firmar el estado inicial del servidor",
-      "proposeHint": "Importa miembros y saldos como una instantánea firmada, el primer eslabón de la cadena",
       "matured": "Fundación aprobada ✓",
       "awaiting": "La fundación espera firmas",
       "signed": "{{count}}/{{total}} han firmado",
       "vote": "Verificar y firmar el estado inicial",
-      "proposeFailed": "La propuesta falló: {{reason}}",
       "voteFailed": "La firma falló: {{reason}}",
       "signedWithDiffs": "Firmado. Atención: difiere de los datos actuales: {{diffs}}"
     }

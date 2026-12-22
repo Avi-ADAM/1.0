@@ -259,6 +259,31 @@ describe('genesisStatus — two genesis proposals (A4 pilot, 2026-12-11)', () =>
     const { gA, gB } = await pair();
     expect(genesisStatus(project([gB, gA], 'p54'))?.eventId).toBe('gA');
   });
+
+  it('silence closes it: a restime with nobody objecting is agreement', async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { gA } = await pair(); // ts 10, three members, nobody voted
+    const p = project([gA], 'p54');
+    const restimeMs = 1000;
+    expect(genesisStatus(p)?.matured).toBe(false); // no clock known: signatures only
+    expect(genesisStatus(p, { restimeMs, now: 1009 })?.matured).toBe(false);
+    expect(genesisStatus(p, { restimeMs, now: 1010 })?.matured).toBe(true);
+  });
+
+  it('a standing objection holds the clock, and a later yes releases it', async () => {
+    const { genesisStatus } = await import('$lib/space/genesis');
+    const { gA } = await pair();
+    const say = (id: string, ts: number, what: boolean) =>
+      ev({
+        id, ts, actor: 'u3', action: 'snapshot.vote',
+        subject: { type: 'snapshot', id: 'gA' },
+        predicate: { what, order: what ? 1 : 0 },
+        parents: ['gA']
+      });
+    const late = { restimeMs: 1000, now: 1_000_000 };
+    expect(genesisStatus(project([gA, say('n', 20, false)], 'p54'), late)?.matured).toBe(false);
+    expect(genesisStatus(project([gA, say('n', 20, false), say('y', 30, true)], 'p54'), late)?.matured).toBe(true);
+  });
 });
 
 describe('genesis with the same content proposed twice (rikma 43, 2026-12-11)', () => {

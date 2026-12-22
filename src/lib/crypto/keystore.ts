@@ -117,7 +117,13 @@ export async function idbBySubject<T = unknown>(
 // --- Space sync helpers (v2 stores) ---
 
 export type SpaceIndexRow = { key: string; spaceId: string; eventId: string };
-export type SpaceCursor = { spaceId: string; epoch: string; seq: number };
+export type SpaceCursor = {
+  spaceId: string;
+  epoch: string;
+  seq: number;
+  /** Events this device held when it got here (resumeSeq). Absent on old rows. */
+  held?: number;
+};
 
 export async function idbSpaceLink(spaceId: string, eventId: string): Promise<void> {
   await idbPut('spaceIndex', { key: `${spaceId}|${eventId}`, spaceId, eventId } satisfies SpaceIndexRow);
@@ -165,6 +171,25 @@ export async function idbPutSpaceSnapshot(row: SpaceSnapshotRow): Promise<void> 
 export async function idbSpaceUnlink(spaceId: string, eventId: string): Promise<void> {
   await idbDelete('spaceIndex', `${spaceId}|${eventId}`);
   await idbDelete('events', eventId);
+}
+
+/**
+ * Forget every rikma's chain on this device — on sign-out, and when another
+ * member signs in here: like the read cache and the bundles, the copy belongs
+ * to one member at a time. Keys stay. The relay and the other members' devices
+ * hold the chain; the next visit pulls it again.
+ */
+export async function idbClearSpaces(): Promise<void> {
+  if (typeof indexedDB === 'undefined') return;
+  const stores: StoreName[] = ['events', 'spaceIndex', 'spaceCursors', 'spaceSnapshots'];
+  const db = await openDb();
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(stores, 'readwrite');
+    for (const s of stores) tx.objectStore(s).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
 }
 
 export async function resetDb(): Promise<void> {

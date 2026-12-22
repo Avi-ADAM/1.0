@@ -691,10 +691,8 @@
     "empty": "Pas encore de votes"
   },
   "space": {
-    "genesisNotice": "Cette rikma se synchronise désormais sur la chaîne signée, et elle n’a pas encore d’état d’ouverture signé.",
-    "genesisCta": "Signer l’état d’ouverture",
     "panel": {
-      "title": "Copie de la chaîne signée (ombre)",
+      "title": "Le registre distribué de la rikma",
       "counts": "Événements : {{events}} · Membres : {{members}} · Missions : {{missions}} · Partages : {{splits}} · Minuteurs : {{timers}}",
       "syncLabel": "Synchronisation : {{state}}",
       "sync": {
@@ -713,13 +711,10 @@
       },
       "timer": "Minuteur",
       "mismatch": "{{who}} : chaîne={{chain}} serveur={{server}}",
-      "propose": "Fondation : signer l’état d’ouverture du serveur",
-      "proposeHint": "Importe les membres et les soldes dans un instantané signé, le premier maillon de la chaîne",
       "matured": "Fondation approuvée ✓",
       "awaiting": "La fondation attend des signatures",
       "signed": "{{count}}/{{total}} ont signé",
       "vote": "Vérifier et signer l’état d’ouverture",
-      "proposeFailed": "La proposition a échoué : {{reason}}",
       "voteFailed": "La signature a échoué : {{reason}}",
       "signedWithDiffs": "Signé. Attention, il y a un écart avec les données actuelles : {{diffs}}"
     }

@@ -68,6 +68,11 @@ export async function signAndPublish(
 
   const event = await buildAndSignEvent(identity, { ...partial, actor: userId });
 
+  return mirrorSignedEvent(event);
+}
+
+/** Ship an already signed event to the mirror; queued in IDB when it cannot go now. */
+export async function mirrorSignedEvent(event: ConsentEvent): Promise<PublishResult> {
   if (!browser) return { ok: false, reason: 'not_browser', event };
 
   try {

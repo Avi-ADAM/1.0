@@ -691,10 +691,8 @@
     "empty": "No votes yet"
   },
   "space": {
-    "genesisNotice": "This rikma now syncs on the signed chain, and it has no signed opening state yet.",
-    "genesisCta": "Sign the opening state",
     "panel": {
-      "title": "Signed-chain copy (shadow)",
+      "title": "The rikma’s distributed ledger",
       "counts": "Events: {{events}} · Members: {{members}} · Missions: {{missions}} · Splits: {{splits}} · Timers: {{timers}}",
       "syncLabel": "Sync: {{state}}",
       "sync": {
@@ -713,13 +711,10 @@
       },
       "timer": "Timer",
       "mismatch": "{{who}}: chain={{chain}} server={{server}}",
-      "propose": "Founding: sign the opening state from the server",
-      "proposeHint": "Imports members and balances as a signed snapshot, the first link of the chain",
       "matured": "Founding approved ✓",
       "awaiting": "Founding is waiting for signatures",
       "signed": "{{count}}/{{total}} signed",
       "vote": "Verify and sign the opening state",
-      "proposeFailed": "The proposal failed: {{reason}}",
       "voteFailed": "Signing failed: {{reason}}",
       "signedWithDiffs": "Signed. Note that it differs from the current data: {{diffs}}"
     }

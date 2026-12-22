@@ -22,6 +22,7 @@ import { fetchRikmaSplitRows } from '$lib/server/consent/rikmaBalancesExport';
 import { adminToken, strapiGet } from '$lib/server/consent/strapiRest';
 import { relayDenial } from '$lib/server/relay/access';
 import { spaceIdForProject } from '$lib/space/protocol';
+import { restimeToMs } from '$lib/server/actions/configs/saleClaimShared.js';
 
 type UserRow = { id: string | number };
 
@@ -35,7 +36,7 @@ export const GET: RequestHandler = async ({ params, locals, fetch }) => {
   if (!adminToken()) throw error(503, 'mirror credentials not configured');
 
   const body = await strapiGet(
-    `/api/projects/${projectId}?fields[0]=projectName&populate[user_1s][fields][0]=username`
+    `/api/projects/${projectId}?fields[0]=projectName&fields[1]=restime&populate[user_1s][fields][0]=username`
   );
   const attrs = (body as { data?: { attributes?: Record<string, unknown> } })?.data?.attributes;
   if (!attrs) throw error(404, 'project not found');
@@ -54,6 +55,9 @@ export const GET: RequestHandler = async ({ params, locals, fetch }) => {
     projectId,
     projectName: (attrs.projectName as string) ?? null,
     balanceSource: 'rikma-splits',
+    // The rikma's consent clock: an opening state nobody objected to for this
+    // long is agreed (genesisStatus).
+    restimeMs: restimeToMs(attrs.restime as string | null),
     members: rows
   });
 };

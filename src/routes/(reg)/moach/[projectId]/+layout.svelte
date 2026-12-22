@@ -37,7 +37,6 @@
   import { browser } from '$app/environment';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { acquireSpaceShadow } from '$lib/client/spaceShadow.svelte';
-  import { genesisStatus } from '$lib/space/genesis';
   import { refreshBundle } from '$lib/offline/bundle/refreshBundle';
   import { BundleRoom } from '$lib/offline/bundle/bundleRoom';
 
@@ -133,21 +132,11 @@
     }
   });
   // F1 (PLAN_S2_SUPPORTED_SERVER): the rikma's Space syncs on every page of
-  // it, not only on split. One session per rikma per tab; null (and no
-  // request at all) unless the Space is on for this rikma.
-  let spaceShadow = $state(null);
+  // it, not only on split. One session per rikma per tab.
   $effect(() => {
     const held = acquireSpaceShadow(projectId, { memberIds: () => data?.memberIds });
-    spaceShadow = held?.session ?? null;
     return () => held?.release();
   });
-  // The chain is in and has no opening snapshot yet: point at the panel on split.
-  let spaceNeedsGenesis = $derived(
-    !!spaceShadow &&
-      spaceShadow.replica.state.status === 'synced' &&
-      !genesisStatus(spaceShadow.projection) &&
-      !currentPath.startsWith(`/moach/${projectId}/split`)
-  );
 
   // What actions declare they changed (`realtime` scopes) about this rikma
   // re-reads what its tabs show. Re-subscribes when the layout moves to another
@@ -788,15 +777,6 @@
     </div>
 
     <main class="max-w-7xl mx-auto p-4">
-      {#if spaceNeedsGenesis}
-        <a
-          href="/moach/{projectId}/split#space-genesis"
-          class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-surfaceLine bg-surface2 px-4 py-2 text-sm text-surfaceMuted"
-        >
-          <span>{$t('moach.space.genesisNotice')}</span>
-          <span class="font-semibold text-surfaceInk">{$t('moach.space.genesisCta')}</span>
-        </a>
-      {/if}
       {#if toolIsOff}
         {#key activeTool}
           <ToolOff

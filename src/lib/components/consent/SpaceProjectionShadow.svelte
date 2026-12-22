@@ -1,12 +1,12 @@
 <script lang="ts">
   /**
-   * SpaceProjectionShadow — T2 of HANDOFF_DISTRIBUTED_DB (S2b showcase).
+   * The rikma's distributed ledger, as this device holds it: how many signed
+   * events, and does the chain agree with the server.
    *
-   * Shadow-mode panel over the rikma's Space session. Since F1
-   * (PLAN_S2_SUPPORTED_SERVER) the session itself — replica, auto-sync, the
-   * comparison against Strapi, the A3 telemetry, the lazy settings signatures —
-   * is $lib/client/spaceShadow.svelte, started by the moach layout for every
-   * page of the rikma. This panel only shows it, ConsentBadge-style:
+   * The session itself — replica, auto-sync, founding, the comparison against
+   * Strapi, the telemetry, the lazy signatures — is
+   * $lib/client/spaceShadow.svelte, started by the moach layout for every page
+   * of the rikma. This panel only shows it, ConsentBadge-style:
    *
    *   gray  (unsigned)   — projection empty; no signed events for this rikma yet
    *   green (signed)     — projection and GraphQL agree on the compared slice
@@ -14,28 +14,22 @@
    *   amber (pending)    — Strapi was not read for the log as it stands (offline,
    *                        or a moment after a signature): nothing to say yet
    *
-   * and holds the genesis (T6) controls.
+   * The opening state is signed by the members' devices on their own
+   * ($lib/client/founding). The one press left here is for a member whose
+   * device found a difference and signed nothing: they see it and decide.
    *
-   * Renders nothing unless the Space is on for this rikma — the server's
-   * SPACE_SYNC_PROJECTS, or localStorage.SPACE_SYNC_ENABLED === '1' (dev).
+   * Renders nothing while the server has the Space switched off (SPACE_SYNC).
    */
 
   import { browser } from '$app/environment';
   import { t } from '$lib/translations';
-  import { proposeGenesis, voteGenesis, genesisStatus } from '$lib/space/genesis';
+  import { voteGenesis } from '$lib/space/genesis';
   import { spaceShadowFor } from '$lib/client/spaceShadow.svelte';
   import ConsentBadge from './ConsentBadge.svelte';
 
-  type GqlUserRow = { id: string | number; attributes?: { hervachti?: number | null } };
+  type Props = { projectId: string };
 
-  type Props = {
-    projectId: string;
-    /** base.user_1s.data — the rikma's members (gates the genesis button).
-     * Its `hervachti` is NOT compared: that one sums every rikma. */
-    users?: GqlUserRow[];
-  };
-
-  let { projectId, users = [] }: Props = $props();
+  let { projectId }: Props = $props();
 
   const session = $derived(spaceShadowFor(projectId));
   const replica = $derived(session?.replica ?? null);
@@ -53,16 +47,13 @@
 
   const statusLabel = $derived($t(`moach.space.panel.status.${status}`));
 
-  // ---- T6: genesis migration controls ----------------------------------
+  // ---- The opening state ------------------------------------------------
   // The current user, same convention as shadowSignFromCookie.
   const myId = browser
     ? document.cookie.split('; ').find((r) => r.startsWith('id='))?.split('=')[1] ?? null
     : null;
 
-  const genesis = $derived(projection ? genesisStatus(projection) : null);
-  const canPropose = $derived(
-    Boolean(replica && projection && !genesis && myId && users.length > 0)
-  );
+  const genesis = $derived(session?.genesis ?? null);
   const canVote = $derived(
     Boolean(
       genesis && myId && !genesis.matured &&
@@ -72,15 +63,6 @@
 
   let genesisBusy = $state(false);
   let genesisMsg = $state('');
-
-  async function onPropose() {
-    if (!replica || !myId || genesisBusy) return;
-    genesisBusy = true;
-    genesisMsg = '';
-    const res = await proposeGenesis(replica, myId, projectId);
-    if (!res.ok) genesisMsg = $t('moach.space.panel.proposeFailed', { reason: res.reason ?? '' });
-    genesisBusy = false;
-  }
 
   async function onVote() {
     if (!replica || !myId || !genesis || genesisBusy) return;
@@ -98,7 +80,7 @@
 
 {#if replica && projection}
   <section
-    class="rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-4 text-sm dark:border-zinc-600 dark:bg-zinc-800"
+    class="rounded-xl border border-zinc-300 bg-zinc-50 p-4 text-sm dark:border-zinc-600 dark:bg-zinc-800"
     id="space-genesis"
     data-space-shadow={replica.spaceId}
   >
@@ -127,40 +109,29 @@
       </ul>
     {/if}
 
-    <!-- T6: genesis migration — import the project's present (members +
-         balances) from Strapi as a quorum-signed opening snapshot. -->
-    <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-dashed border-zinc-300 pt-3 text-xs dark:border-zinc-600">
-      {#if canPropose}
-        <button
-          class="rounded-lg bg-zinc-700 px-3 py-1.5 font-semibold text-white hover:bg-zinc-600 disabled:opacity-50 dark:bg-zinc-200 dark:text-zinc-900"
-          disabled={genesisBusy}
-          onclick={onPropose}
-        >
-          {$t('moach.space.panel.propose')}
-        </button>
-        <span class="text-zinc-500 dark:text-zinc-400">
-          {$t('moach.space.panel.proposeHint')}
-        </span>
-      {:else if genesis}
-        <span class="font-semibold text-zinc-700 dark:text-zinc-200">
-          {genesis.matured ? $t('moach.space.panel.matured') : $t('moach.space.panel.awaiting')}
-        </span>
-        <span class="text-zinc-500 dark:text-zinc-400">
-          {$t('moach.space.panel.signed', { count: genesis.approvals.length, total: genesis.membersTotal })}
-        </span>
-        {#if canVote}
-          <button
-            class="rounded-lg bg-emerald-700 px-3 py-1.5 font-semibold text-white hover:bg-emerald-600 disabled:opacity-50"
-            disabled={genesisBusy}
-            onclick={onVote}
-          >
-            {$t('moach.space.panel.vote')}
-          </button>
+    {#if genesis || genesisMsg}
+      <div class="mt-3 flex flex-wrap items-center gap-3 border-t border-dashed border-zinc-300 pt-3 text-xs dark:border-zinc-600">
+        {#if genesis}
+          <span class="font-semibold text-zinc-700 dark:text-zinc-200">
+            {genesis.matured ? $t('moach.space.panel.matured') : $t('moach.space.panel.awaiting')}
+          </span>
+          <span class="text-zinc-500 dark:text-zinc-400">
+            {$t('moach.space.panel.signed', { count: genesis.approvals.length, total: genesis.membersTotal })}
+          </span>
+          {#if canVote}
+            <button
+              class="rounded-lg bg-emerald-700 px-3 py-1.5 font-semibold text-white hover:bg-emerald-600 disabled:opacity-50"
+              disabled={genesisBusy}
+              onclick={onVote}
+            >
+              {$t('moach.space.panel.vote')}
+            </button>
+          {/if}
         {/if}
-      {/if}
-      {#if genesisMsg}
-        <span class="text-amber-600 dark:text-amber-400">{genesisMsg}</span>
-      {/if}
-    </div>
+        {#if genesisMsg}
+          <span class="text-amber-600 dark:text-amber-400">{genesisMsg}</span>
+        {/if}
+      </div>
+    {/if}
   </section>
 {/if}

@@ -85,9 +85,8 @@ PQ  עמידות קוונטית (היברידי)           ✗           KEM = �
   מילוי מ-`/api/consent/keys/[userId]`) + `fetchKemRecipients`.
 - `spaceStore.svelte.ts` — הרפליקה: `hydrate()` (טעינה מיידית מ-IDB),
   `sync()`, `publish()`, `publishSealed()`, `rotateEpoch()`,
-  `startAutoSync()`. דגל: `spaceSyncEnabled(projectId)` — לפי רקמה מ-env
-  `SPACE_SYNC_PROJECTS` (A1, `syncFlag.ts`), או `localStorage.SPACE_SYNC_ENABLED='1'`
-  כ-override של מפתח.
+  `startAutoSync()`. דגל: `spaceSyncEnabled(projectId)` — דלוק
+  לכל הרקמות מאז 2026-12-22; `SPACE_SYNC=off` בשרת מכבה (`syncFlag.ts`).
 
 **הצפנה קבוצתית (S3a)** — `src/lib/space/e2e/`
 
@@ -242,8 +241,8 @@ ConsentBadge (אפור=projection ריק, ירוק=תואם, אדום=לא תו�
 hervachti ברזולוציית אגורות (chain agorot מול Strapi שקלים×100). אי-התאמות
 נשלחות לשרת (A3, `POST /api/consent/telemetry`, שורת `[space-shadow-telemetry]`
 ודוח ב-`scripts/space-shadow-report.mjs`) — זה הבסיס לקריטריון
-היציאה מ-shadow שמוגדר למטה. מוצג רק כשה-Space דלוק לרקמה (A1 — רשימת
-`SPACE_SYNC_PROJECTS`, או override `SPACE_SYNC_ENABLED='1'`).
+היציאה מ-shadow שמוגדר למטה. מוצג בכל רקמה, אלא אם
+`SPACE_SYNC=off`.
 
 **גשר T2↔T4 (יולי 2026)**: חתימות הצל זורמות עכשיו אל ה-Space, לא רק למראה.
 `signActionShadow` (‏`src/lib/client/shadowSign.ts`) גוזר projectId מה-params

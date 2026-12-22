@@ -1,5 +1,10 @@
 # Runbook — פיילוט ה-Space על רקמה אחת (A4)
 
+> **היסטורי.** מאז 2026-12-22 ה-Space פועל לכל הרקמות והייסוד אוטומטי, ואין יותר
+> `SPACE_SYNC_PROJECTS`. כיבוי: `SPACE_SYNC=off`
+> ([PLAN_DISTRIBUTED_EXECUTION](./PLAN_DISTRIBUTED_EXECUTION.md)). הדוח ב-§4 והטבלה
+> של אי-ההתאמות עדיין נכונים. אישור ייסוד בשתיקה, שנזכר כאן, עובד רק מאז אותו תאריך.
+
 > נכתב 2026-11-06 עבור A4 ב-[PLAN_DISTRIBUTED_EXECUTION](PLAN_DISTRIBUTED_EXECUTION.md).
 > ה-Space עדיין **shadow**: Strapi נשאר מקור האמת, וה-Space רק נמדד מולו. שום דף לא
 > קורא ממנו עד A5. כיבוי מחזיר את המצב לקדמותו, בלי מיגרציה.

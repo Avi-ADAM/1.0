@@ -691,10 +691,8 @@
     "empty": "还没有投票"
   },
   "space": {
-    "genesisNotice": "这个里克玛现在在签名链上同步，但它还没有经过签名的初始状态。",
-    "genesisCta": "签署初始状态",
     "panel": {
-      "title": "签名链副本（影子）",
+      "title": "里克玛的分布式账本",
       "counts": "事件：{{events}} · 成员：{{members}} · 任务：{{missions}} · 分配：{{splits}} · 计时器：{{timers}}",
       "syncLabel": "同步：{{state}}",
       "sync": {
@@ -713,13 +711,10 @@
       },
       "timer": "计时器",
       "mismatch": "{{who}}：链={{chain}} 服务器={{server}}",
-      "propose": "创立：签署来自服务器的初始状态",
-      "proposeHint": "将成员和余额导入为已签名的快照，即链的第一环",
       "matured": "创立已通过 ✓",
       "awaiting": "创立正在等待签名",
       "signed": "{{count}}/{{total}} 已签名",
       "vote": "核实并签署初始状态",
-      "proposeFailed": "提议失败：{{reason}}",
       "voteFailed": "签名失败：{{reason}}",
       "signedWithDiffs": "已签名。请注意，与当前数据存在差异：{{diffs}}"
     }

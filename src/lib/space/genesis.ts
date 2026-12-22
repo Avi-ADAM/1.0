@@ -12,18 +12,25 @@ import {
   diffGenesisAgainstExport,
   type GenesisMemberRow
 } from '$lib/consent/genesis';
-import { isMarkMatured, markApprovals, type SnapshotPredicate } from './compaction';
+import { isMarkMatured, markApprovals, markObjected, type SnapshotPredicate } from './compaction';
 
 export type GenesisExport =
-  | { ok: true; members: GenesisMemberRow[]; projectName?: string | null; reason?: undefined }
-  | { ok: false; reason: string; members?: undefined };
+  | {
+      ok: true;
+      members: GenesisMemberRow[];
+      projectName?: string | null;
+      /** the rikma's restime, in ms */
+      restimeMs?: number | null;
+      reason?: undefined;
+    }
+  | { ok: false; reason: string; members?: undefined; restimeMs?: undefined };
 
 export async function fetchGenesisExport(projectId: string): Promise<GenesisExport> {
   try {
     const res = await fetch(`/api/consent/genesis/${projectId}`, { credentials: 'include' });
     if (!res.ok) return { ok: false, reason: `http_${res.status}` };
     const body = await res.json();
-    return { ok: true, members: body.members ?? [], projectName: body.projectName };
+    return { ok: true, members: body.members ?? [], projectName: body.projectName, restimeMs: body.restimeMs ?? null };
   } catch (e) {
     return { ok: false, reason: 'network_' + (e as Error).message };
   }
@@ -32,12 +39,14 @@ export async function fetchGenesisExport(projectId: string): Promise<GenesisExpo
 /**
  * Propose the genesis: fetch the export, sign a parentless snapshot.commit
  * carrying it, and cast the proposer's own snapshot.vote (proposing IS
- * agreeing — the commit alone doesn't enter the stage tally).
+ * agreeing — the commit alone doesn't enter the stage tally). `why` marks a
+ * vote the device cast by itself ($lib/client/founding).
  */
 export async function proposeGenesis(
   replica: SpaceReplica,
   userId: string,
-  projectId: string
+  projectId: string,
+  why?: string
 ): Promise<{ ok: boolean; eventId?: string; reason?: string }> {
   const exp = await fetchGenesisExport(projectId);
   if (!exp.ok) return { ok: false, reason: 'export:' + exp.reason };
@@ -54,7 +63,7 @@ export async function proposeGenesis(
   });
   if (!res.ok) return { ok: false, eventId: res.event.id, reason: res.reason };
 
-  const vote = await voteGenesis(replica, userId, res.event.id, true);
+  const vote = await voteGenesis(replica, userId, res.event.id, true, why);
   return { ok: vote.ok, eventId: res.event.id, reason: vote.reason };
 }
 
@@ -68,7 +77,8 @@ export async function voteGenesis(
   replica: SpaceReplica,
   userId: string,
   genesisEventId: string,
-  what: boolean
+  what: boolean,
+  why?: string
 ): Promise<{ ok: boolean; reason?: string; diffs?: string[] }> {
   const ev = replica.state.eventsById.get(genesisEventId);
   if (!ev) return { ok: false, reason: 'genesis_event_not_found' };
@@ -83,7 +93,7 @@ export async function voteGenesis(
   const res = await replica.publish(userId, {
     action: 'snapshot.vote',
     subject: { type: 'snapshot', id: genesisEventId },
-    predicate: { what, order: 0 }
+    predicate: { what, order: 0, ...(why ? { why } : {}) }
   });
   return { ok: res.ok, reason: res.reason, diffs };
 }
@@ -111,15 +121,28 @@ export type GenesisStatus = {
  * Two proposals with the SAME content (same export ⇒ same root) are one mark
  * in the projection; the reducer keeps the other's id in `sameAs`, and the
  * approvals and maturity here count votes on every copy (`markApprovals`).
+ *
+ * Silence is consent: with `restimeMs`, an opening state that stood that long
+ * with nobody objecting is agreed too. Nobody signs a consensus.timeout for it,
+ * and without this rule one member who never comes back would leave the rikma
+ * unfounded forever. It is each device's own reading of the clock and never
+ * enters the state root (marks do not).
  */
-export function genesisStatus(projection: ProjectState): GenesisStatus | null {
+export function genesisStatus(
+  projection: ProjectState,
+  clock: { restimeMs?: number | null; now?: number } = {}
+): GenesisStatus | null {
   const marks = projection.snapshots.filter((s) => s.upTo === GENESIS_UP_TO);
   if (marks.length === 0) return null;
-  const mark = marks.find((m) => isMarkMatured(projection, m)) ?? marks[0];
+  const now = clock.now ?? Date.now();
+  const agreed = (m: (typeof marks)[number]) =>
+    isMarkMatured(projection, m) ||
+    (!!clock.restimeMs && now - m.ts >= clock.restimeMs && !markObjected(projection, m));
+  const mark = marks.find(agreed) ?? marks[0];
   return {
     eventId: mark.eventId,
     proposedBy: mark.by,
-    matured: isMarkMatured(projection, mark),
+    matured: agreed(mark),
     approvals: markApprovals(projection, mark),
     membersTotal: projection.members.size
   };

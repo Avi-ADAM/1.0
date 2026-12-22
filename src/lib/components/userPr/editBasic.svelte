@@ -9,6 +9,7 @@
   import { clearReadCache } from '$lib/offline/readCache';
   import { clearSwReadCache } from '$lib/offline/swBridge';
   import { clearBundles } from '$lib/offline/bundle/bundleStore';
+  import { idbClearSpaces } from '$lib/crypto/keystore';
   import { onMount, type Snippet } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
   import { toast } from 'svelte-sonner';
@@ -287,8 +288,9 @@
       console.error('logout request failed', e);
     }
     // The device read cache ($lib/offline/readCache, and the service worker's
-    // copy of whole pages, swBridge) holds this member's screens; the next member on this device must not inherit them.
-    await Promise.all([clearReadCache(), clearSwReadCache(), clearBundles()]);
+    // copy of whole pages, swBridge), the bundles and the signed chains hold
+    // this member's rikmas; the next member on this device must not inherit them.
+    await Promise.all([clearReadCache(), clearSwReadCache(), clearBundles(), idbClearSpaces().catch(() => {})]);
     try {
       localStorage.clear();
       sessionStorage.clear();

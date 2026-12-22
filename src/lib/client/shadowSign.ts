@@ -218,6 +218,16 @@ async function publishViaSpace(
       ? await replica.publishSealed(userId, partial)
       : await replica.publish(userId, partial);
 
+  // The relay takes members only. A customer or a candidate who signs something
+  // in a rikma they are not in (confirming a transfer from /deals) keeps the
+  // path they always had: the mirror, with the same signed event.
+  if (!res.ok && res.reason === 'http_403' && replica.state.epoch < 0) {
+    const { mirrorSignedEvent } = await import('$lib/consent/publish');
+    const mirrored = await mirrorSignedEvent(res.event);
+    return mirrored.ok
+      ? { ok: true, event: res.event }
+      : { ok: false, reason: 'publish_failed:' + mirrored.reason };
+  }
   if (!res.ok) return { ok: false, reason: 'space_publish:' + (res.reason ?? 'unknown') };
   return { ok: true, event: res.event };
 }

@@ -23,11 +23,10 @@
 // re-derives them from the rotate events + the KEM private key in IDB.
 //
 // This layer runs in parallel to the existing Strapi/GraphQL flow and is
-// gated per rikma by spaceSyncEnabled() (the server's SPACE_SYNC_PROJECTS,
-// or localStorage.SPACE_SYNC_ENABLED='1' as a developer override) — same
-// shadow pattern the consent plan used. Nothing here mutates Strapi state.
+// on for every rikma (spaceSyncEnabled; the server's SPACE_SYNC=off stops it
+// everywhere). Nothing here mutates Strapi state.
 
-import { createSyncRunner } from './syncRunner';
+import { createSyncRunner, resumeSeq } from './syncRunner';
 import { browser } from '$app/environment';
 import { page } from '$app/state';
 import { decideSpaceSync } from './syncFlag';
@@ -80,28 +79,26 @@ import {
 import { sealEvent, openSealed, type SealedEnvelope } from './e2e/seal';
 import { validateKeyEvent, type KeyGuardContext } from './rotateGuard';
 
-/** Last allowlist the (reg) layout delivered — survives a hop to a route
- * outside (reg), whose page.data does not carry it. */
-let knownSpaceSyncProjects: readonly string[] = [];
+/** What the root layout last said about the switch (page.data.spaceSyncOff). */
+let knownOff = false;
 
 /**
- * A1: is the Space on for this rikma? The server's SPACE_SYNC_PROJECTS
- * (delivered as page.data.spaceSyncProjects by the (reg) layout) names the
- * pilot rikmas; localStorage.SPACE_SYNC_ENABLED='1' stays the developer
- * override, on for every space in that browser. No projectId = only the
- * override can say yes.
+ * Is the Space on for this rikma? Yes for every rikma, unless the server
+ * switched it off (SPACE_SYNC, $lib/space/syncFlag);
+ * localStorage.SPACE_SYNC_ENABLED='1' stays the developer override, on for
+ * every space in that browser. No projectId = only the override can say yes.
  */
 export function spaceSyncEnabled(projectId?: string | number | null): boolean {
   if (!browser) return false;
-  const delivered = page.data?.spaceSyncProjects;
-  if (Array.isArray(delivered)) knownSpaceSyncProjects = delivered;
+  const delivered = page.data?.spaceSyncOff;
+  if (typeof delivered === 'boolean') knownOff = delivered;
   let override: string | null = null;
   try {
     override = localStorage.getItem('SPACE_SYNC_ENABLED');
   } catch {
-    // storage blocked (private mode) — the server list still decides
+    // storage blocked (private mode) — the server switch still decides
   }
-  return decideSpaceSync({ override, projectId, allowlist: knownSpaceSyncProjects });
+  return decideSpaceSync({ override, projectId, off: knownOff });
 }
 
 export type SpaceStatus =
@@ -266,7 +263,7 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
       // Resume from the stored cursor; a relay restart (new epoch id)
       // means seq numbering reset — refetch from 0, dedupe absorbs it.
       const cursor = await idbGetCursor(spaceId);
-      const since = cursor?.seq ?? 0;
+      const since = resumeSeq(cursor, state.eventsById.size);
 
       const pulled = await pullEvents(spaceId, since);
       if (!pulled.ok) throw new Error(pulled.reason);
@@ -304,7 +301,7 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
         // device, or garbage. They remain on the relay; a device that CAN
         // read them will. Nothing to retry locally without the key.
       }
-      await idbPutCursor({ spaceId, epoch: page.epoch, seq: page.latestSeq });
+      await idbPutCursor({ spaceId, epoch: page.epoch, seq: page.latestSeq, held: state.eventsById.size });
 
       // Push what the relay lacks. In an E2E space only key-distribution
       // events (rotate, grant) may travel in plaintext — everything else
@@ -686,6 +683,9 @@ export function createSpaceReplica(spaceId: string, opts: SpaceReplicaOptions = 
     for (const id of prunable) next.delete(id);
     state.eventsById = next;
     baseState = restored.state;
+    // Pruned on purpose, so not a hole (resumeSeq).
+    const cursor = await idbGetCursor(spaceId);
+    if (cursor) await idbPutCursor({ ...cursor, held: next.size });
     return prunable.size;
   }
 
@@ -753,7 +753,7 @@ const SOCKET_FALLBACK_POLL_MS = 3 * 60_000;
 /**
  * Background loop for a replica. Call from onMount of a page that opted in;
  * returns a stop function for onDestroy. No-op unless the Space is on for
- * this replica's rikma (spaceSyncEnabled — server list or dev override).
+ * this replica's rikma (spaceSyncEnabled).
  *
  * T1: when the Socket.io client is available, the replica also subscribes to
  * 'space:changed' wake-ups — a push in another tab/device triggers a pull

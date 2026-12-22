@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({ env: { SPACE_SYNC_PROJECTS: '' } }));
+vi.mock('$env/dynamic/private', () => ({ env: {} }));
 
 import { requestDeviceCosign, cosignPushMessage } from './deviceCosign';
 import { judgeCosignRequest } from '$lib/consent/cosign';
@@ -50,7 +50,7 @@ const base = { actionKey: 'timerStop', params: stopParams, result: null, userId:
 describe('requestDeviceCosign', () => {
   it('pushes one signable request to every device of the member', async () => {
     const { fn, pushes } = fakeFetch([{ id: '1', jsoni: '{"endpoint":"a"}' }, { id: '2', jsoni: '{"endpoint":"b"}' }]);
-    const res = await requestDeviceCosign({ ...base, fetch: fn, spaceProjects: ['7'] });
+    const res = await requestDeviceCosign({ ...base, fetch: fn, spaceOff: false });
     expect(res).toEqual({ asked: 1, devices: 2 });
     expect(pushes.map((p) => p.machshirId)).toEqual(['1', '2']);
     expect(pushes[0].ttl).toBe(3600);
@@ -63,24 +63,24 @@ describe('requestDeviceCosign', () => {
     expect(judgeCosignRequest(m.cosign, { deviceUserId: '256', now: NOW }).ok).toBe(true);
   });
 
-  it('asks nothing for a rikma that is not on the Space', async () => {
+  it('asks nothing while the Space is switched off', async () => {
     const { fn, pushes } = fakeFetch([{ id: '1', jsoni: '{}' }]);
-    expect(await requestDeviceCosign({ ...base, fetch: fn, spaceProjects: ['8'] })).toEqual({ asked: 0, devices: 0 });
+    expect(await requestDeviceCosign({ ...base, fetch: fn, spaceOff: true })).toEqual({ asked: 0, devices: 0 });
     expect(pushes).toEqual([]);
   });
 
   it('asks nothing for an action outside the clock', async () => {
     const { fn } = fakeFetch([{ id: '1', jsoni: '{}' }]);
-    await requestDeviceCosign({ ...base, actionKey: 'createMission', fetch: fn, spaceProjects: ['7'] });
+    await requestDeviceCosign({ ...base, actionKey: 'createMission', fetch: fn, spaceOff: false });
     expect(fn).not.toHaveBeenCalled();
   });
 
   it('skips devices with no push subscription and never throws', async () => {
     const { fn, pushes } = fakeFetch([{ id: '1' }]);
-    expect(await requestDeviceCosign({ ...base, fetch: fn, spaceProjects: ['7'] })).toEqual({ asked: 1, devices: 0 });
+    expect(await requestDeviceCosign({ ...base, fetch: fn, spaceOff: false })).toEqual({ asked: 1, devices: 0 });
     expect(pushes).toEqual([]);
     const broken = (async () => { throw new Error('down'); }) as unknown as typeof fetch;
-    expect(await requestDeviceCosign({ ...base, fetch: broken, spaceProjects: ['7'] })).toEqual({ asked: 0, devices: 0 });
+    expect(await requestDeviceCosign({ ...base, fetch: broken, spaceOff: false })).toEqual({ asked: 0, devices: 0 });
   });
 });
 

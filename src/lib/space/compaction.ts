@@ -132,6 +132,15 @@ export function isSnapshotMatured(state: ProjectState, snapshotEventId: string):
  * another. Deterministic for any arrival order.
  */
 export function markApprovals(state: ProjectState, mark: SnapshotMark): string[] {
+  return [...latestMarkVotes(state, mark)].filter(([, v]) => v.what).map(([m]) => m).sort(compareIds);
+}
+
+/** Does anyone's latest vote on the mark's content say no? */
+export function markObjected(state: ProjectState, mark: SnapshotMark): boolean {
+  return [...latestMarkVotes(state, mark).values()].some((v) => !v.what);
+}
+
+function latestMarkVotes(state: ProjectState, mark: SnapshotMark) {
   const latest = new Map<string, { what: boolean; ts: number; eventId: string }>();
   for (const id of [mark.eventId, ...(mark.sameAs ?? [])]) {
     const tally = state.stageVotes.get(subjectKey('snapshot', id));
@@ -143,7 +152,7 @@ export function markApprovals(state: ProjectState, mark: SnapshotMark): string[]
       }
     }
   }
-  return [...latest.entries()].filter(([, v]) => v.what).map(([m]) => m).sort(compareIds);
+  return latest;
 }
 
 /**

@@ -14,6 +14,8 @@
  *   - once synced, signs the settings that matured unsigned (A2b P3) and the
  *     profit splits and finish approvals the server closed unsigned (F3) —
  *     once per page session, the lazy signers keep that;
+ *   - once synced, founds the chain if it has no first link, or co-signs a
+ *     standing one after checking it (./founding);
  *   - once synced and the genesis matured, signs the member's own project.join
  *     if the chain does not count them yet (F3 batch 4, option B);
  *   - whenever the synced log grows, re-reads Strapi's side (balances in this
@@ -24,9 +26,8 @@
  *     when Strapi's numbers were read for the current log size, since a gap
  *     that is only lag is not a mismatch. sendShadowReport dedupes.
  *
- * Nothing happens unless the Space is on for this rikma (spaceSyncEnabled:
- * the server's SPACE_SYNC_PROJECTS, or the localStorage dev override) — then
- * acquire returns null and no request is made.
+ * The Space is on for every rikma (spaceSyncEnabled). While the server has it
+ * switched off, acquire returns null and no request is made.
  */
 
 import { browser } from '$app/environment';
@@ -37,6 +38,7 @@ import { spaceIdForProject } from '$lib/space/protocol';
 import { fetchGenesisExport, genesisStatus } from '$lib/space/genesis';
 import { planLazyJoin } from '$lib/consent/specs/joinLazy';
 import { shadowSignFromCookie } from './shadowSign';
+import { foundRikma } from './founding';
 import { sendShadowReport } from './shadowTelemetry';
 import { signMaturedSettings } from './settingsLazySign';
 import { signMaturedSplits, signMaturedApprovals } from './splitsLazySign';
@@ -93,6 +95,8 @@ export class SpaceShadowSession {
   strapi = $state<StrapiSide | null>(null);
   /** the log size `strapi` was read for; -1 = never */
   strapiForEvents = $state(-1);
+  /** the rikma's consent clock, from the same read; null until then */
+  restimeMs = $state<number | null>(null);
 
   readonly projection = $derived.by(() => this.replica.projectFor(this.projectId));
   readonly eventCount = $derived.by(() => this.replica.state.eventsById.size);
@@ -100,12 +104,17 @@ export class SpaceShadowSession {
     compareShadow(this.projection, this.replica.state.eventsById.values(), this.strapi)
   );
 
+  /** The opening state: proposed, signed by, agreed (by signatures or by silence). */
+  readonly genesis = $derived.by(() => genesisStatus(this.projection, { restimeMs: this.restimeMs }));
+
   /** False while Strapi has not been read for the log as it stands — offline, or
    *  a moment after a signature. A gap seen then is lag, not a difference. */
   readonly comparisonIsCurrent = $derived(this.strapiForEvents === this.eventCount);
 
   #readingFor = -1;
   #joinTried = false;
+  #foundingSettled = false;
+  #foundingCheckedAt = -1;
   #settledFor = -1;
   #stop: () => void;
 
@@ -128,16 +137,32 @@ export class SpaceShadowSession {
         });
       });
 
+      // The first link: signed or co-signed by this device. A failed try goes
+      // again after the next round; a difference waits for the log to grow.
+      $effect(() => {
+        if (replica.state.status !== 'synced') return;
+        void replica.state.lastSyncAt;
+        const at = this.eventCount;
+        untrack(() => {
+          const me = cookieUserId();
+          if (!me || this.#foundingSettled || this.#foundingCheckedAt === at) return;
+          void foundRikma(replica, projectId, me).then((outcome) => {
+            if (outcome === 'differs') this.#foundingCheckedAt = at;
+            else if (outcome !== 'not-now') this.#foundingSettled = true;
+          });
+        });
+      });
+
       // F3 batch 4 (option B): the joiner signs their own project.join.
       // Once per session; re-checked as the log grows until it has run.
       $effect(() => {
         if (replica.state.status !== 'synced') return;
         void this.eventCount;
+        void this.restimeMs; // silence may have closed the genesis
         untrack(() => {
           if (this.#joinTried) return;
           const projection = this.projection;
-          const genesis = projection ? genesisStatus(projection) : null;
-          if (!genesis?.matured) return; // wait: a later sync may bring the genesis
+          if (!this.genesis?.matured) return; // wait: a later sync may bring the genesis
           this.#joinTried = true;
           const job = planLazyJoin({
             projectId,
@@ -207,6 +232,7 @@ export class SpaceShadowSession {
       if (!exp.ok) return;
       // A late answer for an older log must not overwrite a newer one.
       if (at < this.strapiForEvents) return;
+      this.restimeMs = exp.restimeMs ?? null;
       this.strapi = { balances: exportBalancesToAgorot(exp.members), timers, settings };
       this.strapiForEvents = at;
     });

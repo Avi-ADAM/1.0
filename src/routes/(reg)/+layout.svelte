@@ -71,6 +71,19 @@ onMount(async () => {
       if (data.uid) bootstrapConsentIdentity(data.uid).catch(() => { /* noop */ });
     }
 });
+
+// The distributed ledger: this device keeps the signed chain and the bundle of
+// every rikma of the member, not only the ones they open. Late and in the
+// background, so it never competes with the page they came for.
+const LEDGER_KEEPER_DELAY_MS = 15_000;
+onMount(() => {
+    if (!data.tok || !data.uid) return;
+    const uid = String(data.uid);
+    const timer = setTimeout(() => {
+      import('$lib/client/ledgerKeeper').then((m) => m.keepMyLedgers(uid)).catch(() => { /* next visit */ });
+    }, LEDGER_KEEPER_DELAY_MS);
+    return () => clearTimeout(timer);
+});
 function reg (){
   if ($lang && $lang == "he"){
     goto("/",)

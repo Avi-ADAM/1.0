@@ -8,6 +8,7 @@ import { clientAddressOf } from '$lib/server/clientAddress';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
+import { restoreIdCookie } from '$lib/server/sessionCookies.js';
 import { log, requestId } from '$lib/server/log.js';
 import { csrfRejection } from '$lib/server/csrf.js';
 import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
@@ -380,6 +381,9 @@ async function handleRequest({ event, resolve }) {
   const identity = sessionExpired ? null : await resolveEventIdentity(event);
   event.locals.uid = identity?.id || false;
   event.locals.un = identity?.username || false;
+  if (identity?.id && event.request.method === 'GET' && !event.url.pathname.startsWith('/api/')) {
+    restoreIdCookie(event.cookies, event.url, identity.id);
+  }
   event.locals.email = event.cookies.get('email') || false;
   const isSecure = event.url.protocol === 'https:';
 

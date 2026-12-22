@@ -23,7 +23,11 @@ const h = vi.hoisted(() => ({
   signApprovals: vi.fn(async () => 0),
   signSettled: vi.fn(async () => 0),
   genesisMatured: false,
-  signJoin: vi.fn(async (_spec: any, _params: any) => ({ ok: true }))
+  signJoin: vi.fn(async (_spec: any, _params: any) => ({ ok: true })),
+  restimeMs: null as number | null,
+  genesisClock: [] as any[],
+  outcome: 'done' as string,
+  found: vi.fn()
 }));
 
 vi.mock('$app/environment', () => ({ browser: true }));
@@ -41,9 +45,18 @@ vi.mock('$lib/space/spaceStore.svelte', () => ({
 vi.mock('$lib/space/genesis', () => ({
   fetchGenesisExport: async () => {
     h.exportCalls++;
-    return { ok: true, members: [{ id: 7, hervachti: h.balance }] };
+    return { ok: true, members: [{ id: 7, hervachti: h.balance }], restimeMs: h.restimeMs };
   },
-  genesisStatus: () => (h.genesisMatured ? { matured: true } : null)
+  genesisStatus: (_p: unknown, clock: any) => {
+    h.genesisClock.push(clock);
+    return h.genesisMatured ? { matured: true } : null;
+  }
+}));
+vi.mock('./founding', () => ({
+  foundRikma: async (_replica: unknown, pid: string, uid: string) => {
+    h.found(pid, uid);
+    return h.outcome;
+  }
 }));
 vi.mock('./shadowSign', () => ({ shadowSignFromCookie: h.signJoin }));
 vi.mock('./shadowTelemetry', () => ({ sendShadowReport: h.report }));
@@ -69,14 +82,17 @@ beforeEach(() => {
   h.enabled = true;
   h.balance = 10;
   h.genesisMatured = false;
+  h.restimeMs = null;
+  h.genesisClock = [];
+  h.outcome = 'done';
   h.exportCalls = 0;
   h.replicas.clear();
   h.replicas.set('project:5', fakeReplica('project:5', 1000n));
-  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signJoin, fetchMock]) f.mockClear();
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signJoin, h.found, fetchMock]) f.mockClear();
 });
 
 describe('acquireSpaceShadow', () => {
-  it('is off for a rikma outside the list: no replica, no request', async () => {
+  it('switched off: no replica, no request', async () => {
     h.enabled = false;
     expect(acquireSpaceShadow('5')).toBeNull();
     await settle();
@@ -210,6 +226,41 @@ describe('acquireSpaceShadow', () => {
     r.addEvent();
     await settle();
     expect(h.signJoin).toHaveBeenCalledTimes(1); // once per session
+  });
+
+  it('founds the chain once synced; a failed try goes again, a settled one does not', async () => {
+    document.cookie = 'id=7';
+    h.outcome = 'not-now';
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    await settle();
+    expect(h.found).not.toHaveBeenCalled(); // a half-pulled log only looks unfounded
+
+    r.state.status = 'synced';
+    await settle();
+    expect(h.found).toHaveBeenCalledTimes(1);
+    expect(h.found).toHaveBeenCalledWith('5', '7');
+
+    h.outcome = 'proposed';
+    r.addEvent();
+    await settle();
+    expect(h.found).toHaveBeenCalledTimes(2);
+
+    r.addEvent();
+    await settle();
+    expect(h.found).toHaveBeenCalledTimes(2);
+  });
+
+  it("reads the rikma's restime for the founding clock", async () => {
+    h.restimeMs = 5000;
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    r.addEvent();
+    r.state.status = 'synced';
+    await settle();
+    expect(session.restimeMs).toBe(5000);
+    void session.genesis;
+    expect(h.genesisClock.at(-1)).toEqual({ restimeMs: 5000 });
   });
 
   it('never signs a join for someone the server does not list', async () => {

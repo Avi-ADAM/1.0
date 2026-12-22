@@ -24,3 +24,14 @@ export function createSyncRunner(round: () => Promise<boolean>) {
 
   return { run, runFresh };
 }
+
+/**
+ * Where to pull from. The saved position is good only while the events it
+ * stands on are here: sign-out clears a device's chains, and a round in flight
+ * at that moment saves its position after the events are gone. Fewer events
+ * than it stood on means a hole, so pull everything; ids dedupe the rest.
+ */
+export function resumeSeq(cursor: { seq: number; held?: number } | undefined, held: number): number {
+  if (!cursor) return 0;
+  return held < (cursor.held ?? 0) ? 0 : cursor.seq;
+}

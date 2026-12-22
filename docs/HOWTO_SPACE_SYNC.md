@@ -40,31 +40,26 @@ src/routes/api/relay/[spaceId]/+server.ts   # POST push / GET pull (?since=, ?he
   עצמם נשמרים דרך consentStore (זיכרון + מראת Strapi). restart של השרת מנפיק
   `epoch` חדש — לקוח שמזהה epoch שונה מסנכרן מ-0 וה-dedupe בולע את הכפילויות.
 
-## הפעלה (shadow, opt-in)
+## הפעלה
 
-ה-Space נדלק **לפי רקמה** (A1). `spaceSyncEnabled(projectId)` ב-`spaceStore.svelte.ts`
-מחליט, והלוגיקה הטהורה שלו נמצאת ב-`$lib/space/syncFlag.ts`:
+ה-Space פועל **לכל הרקמות** (מאז 2026-12-22). `spaceSyncEnabled(projectId)`
+ב-`spaceStore.svelte.ts` מחליט, והלוגיקה הטהורה שלו נמצאת ב-`$lib/space/syncFlag.ts`:
 
 | מצב | איך | מה דולק |
 |---|---|---|
-| כבוי (ברירת מחדל) | אין env, אין override | כלום — כמו לפני A1 |
-| פיילוט | `SPACE_SYNC_PROJECTS=12,40` בשרת | רק ה-Space של הרקמות האלה, לכל החברים שלהן |
+| ברירת מחדל בפרודקשן | אין env | כל הרקמות |
+| כיבוי חירום | `SPACE_SYNC=off` בשרת | כלום, אצל כולם |
+| שרת פיתוח | כבוי; `SPACE_SYNC=on` ב-`.env` מדליק | כל הרקמות בשרת הזה |
 | מפתח | `localStorage.SPACE_SYNC_ENABLED = '1'` בדפדפן | כל ה-spaces, בדפדפן הזה בלבד |
 
-- **איפה מגדירים את ה-env**: ה-`load` של `(reg)/+layout.server.js` קורא אותו
-  (`$env/dynamic/private`) ומעביר ללקוח `spaceSyncProjects`. ה-loads רצים
-  בקונטיינרים `sveltekit-web-*` על ה-VPS, ולכן בפרודקשן המשתנה נכנס ל-`~/api/.env`.
-  אחרי שינוי מריצים `bash ~/api/web-roll.sh`. בפיתוח המשתנה נכנס ל-`.env`.
+- ה-load של ה-layout הראשי קורא את ה-env ומעביר ללקוח `spaceSyncOff`, כך שזה חל
+  על כל דף באתר. אחרי שינוי ב-`~/api/.env` מריצים `bash ~/api/web-roll.sh` ויוצרים
+  מחדש את ה-API (`deviceCosign` קורא אותו שם).
 - **בלי הקשר רקמה** (קריאה בלי `projectId`, או space שאינו `project:`, למשל
   `vault:`) רק ה-override יכול להדליק.
-- הרשימה גלויה לכל לקוח מחובר. היא מכילה מזהי רקמות בלבד, וכל טוקן שאינו
-  מזהה פשוט נזרק.
-- דף מחוץ ל-`(reg)` לא מקבל את הרשימה ב-`page.data`; הלקוח זוכר את האחרונה
-  שקיבל בניווט.
-
-```js
-localStorage.SPACE_SYNC_ENABLED = '1';   // override של מפתח
-```
+- רקמה בלי ייסוד מיוסדת לבד על ידי המכשיר הראשון שמסנכרן אותה
+  (`$lib/client/founding.ts`), וכל מכשיר מחזיק ברקע את כל הרקמות של החבר
+  (`$lib/client/ledgerKeeper.ts`).
 
 שימוש מדף Svelte:
 

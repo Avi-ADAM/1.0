@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { createSyncRunner } from './syncRunner';
+import { createSyncRunner, resumeSeq } from './syncRunner';
 
 /** A relay of `latest` events; a round pulls what is there when it starts. */
 function setup() {
@@ -47,5 +47,19 @@ describe('createSyncRunner', () => {
     const fresh = r.runFresh();
     await expect(first).rejects.toThrow('down');
     expect(await fresh).toBe(true);
+  });
+});
+
+describe('resumeSeq', () => {
+  it('resumes where the last round ended', () => {
+    expect(resumeSeq({ seq: 40, held: 12 }, 12)).toBe(40);
+    expect(resumeSeq({ seq: 40, held: 12 }, 15)).toBe(40); // signed since
+    expect(resumeSeq({ seq: 40 }, 3)).toBe(40); // saved before positions carried a count
+    expect(resumeSeq(undefined, 0)).toBe(0);
+  });
+
+  it('events went missing (cleared at sign-out mid-round): pull everything', () => {
+    expect(resumeSeq({ seq: 40, held: 12 }, 0)).toBe(0);
+    expect(resumeSeq({ seq: 40, held: 12 }, 11)).toBe(0);
   });
 });
