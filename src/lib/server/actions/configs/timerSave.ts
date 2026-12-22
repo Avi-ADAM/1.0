@@ -237,7 +237,7 @@ async function saveTimerOnce(params: any, context: any, strapi: any) {
         filed: filed.filed,
         finiapruvalId,
         // Who hears about it: whoever signs the approval, or the rikma of one.
-        voterIds: filed.filed === 'approval' ? await approvalVoterIds(context, projectId, memberIds) : memberIds,
+        voterIds: filed.filed === 'approval' ? await approvalVoterIds(execFromContext(context), projectId, memberIds) : memberIds,
         hours: roundHours(sessionHoursTotal),
         missionName: at.name ?? '',
         saverName: at.users_permissions_user?.data?.attributes?.username ?? '',

@@ -103,6 +103,12 @@ describe('flushHoursBeforeRateChange', () => {
     expect(approval).toContain('users_permissions_user: "2"');
   });
 
+  it('hands back what the notice to the voters needs', async () => {
+    expect(await flush(fakeExec().exec)).toMatchObject({
+      finiapruvalId: '801', projectId: '5', missionName: 'עיצוב לוגו', memberIds: ['1', '2'], ownerId: '2', restime: 'feh'
+    });
+  });
+
   it('gives silence the same power it has everywhere else', async () => {
     const { exec, matching } = fakeExec();
     await flush(exec);

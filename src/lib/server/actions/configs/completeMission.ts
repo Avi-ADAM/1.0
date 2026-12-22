@@ -3,6 +3,7 @@ import { completeMissionConsentSpec } from '$lib/consent/specs/s2b';
 import { hoursStillToFile } from '$lib/server/timers/unfiledHours.js';
 import { roundHours, workValue } from '$lib/timers/precision.js';
 import { isFinishApproval } from '$lib/finiapruval/kind.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
 import { approvalVoterIds } from '$lib/server/finiapruval/voters.js';
 import { noticeSubject } from '$lib/notices/links';
 import { calcDeadlineMs, restimeLabel, voteUrl } from './actionUtils.js';
@@ -189,7 +190,7 @@ const completeMissionHandler: ActionExecutionHandler = async (params, context, {
 
     // 6. The vote is open: tell everyone who signs it, but the one who opened it
     if (notifier) {
-      const otherIds = (await approvalVoterIds(context, projectId, memberIds)).filter((id: string) => id !== String(userId));
+      const otherIds = (await approvalVoterIds(execFromContext(context), projectId, memberIds)).filter((id: string) => id !== String(userId));
       if (otherIds.length > 0) {
         await notifier.notify(
           {

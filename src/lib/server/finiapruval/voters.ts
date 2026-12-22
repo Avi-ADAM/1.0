@@ -8,17 +8,17 @@
  * would tell the member their save failed and invite a second one. If the
  * partner shares cannot be read, the rikma's own members are still told.
  */
-import { execFromContext } from '$lib/server/archive/exec.js';
+import type { Exec } from '$lib/server/archive/gql.js';
 import { quorumIds } from '$lib/server/stake/quorum';
 
 export async function approvalVoterIds(
-  context: { jwt?: unknown; fetch?: typeof fetch },
+  exec: Exec,
   projectId: string | number | null | undefined,
   hostMemberIds: readonly (string | number)[]
 ): Promise<string[]> {
   const members = hostMemberIds.map(String);
   try {
-    return [...new Set(await quorumIds(execFromContext(context), projectId, members, 'finiapruval'))];
+    return [...new Set(await quorumIds(exec, projectId, members, 'finiapruval'))];
   } catch (e) {
     console.warn('[finiapruval] partner signers not read — telling the rikma members only:', e);
     return members;
