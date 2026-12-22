@@ -506,7 +506,8 @@
   }
   @media (max-width: 860px) {
     .body {
-      grid-template-columns: 1fr;
+      /* minmax: a long title in the list must not widen the page past the phone */
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   .map-wrap {
