@@ -167,7 +167,9 @@ foreach ($f in $Files) { if (-not (Test-Path (Join-Path $SocketDir $f))) { Fail 
 $Expect = @(
     @{ File = "dist/broadcast-event.js"; Text = "rt:changed" },
     # A polling request used to crash the process (socket-path.ts).
-    @{ File = "dist/socket-path.js"; Text = "isSocketIoRequest" }
+    @{ File = "dist/socket-path.js"; Text = "isSocketIoRequest" },
+    # The rikma's kitchen (PLAN_RIKMA_VOICE.md): without it the button connects nobody.
+    @{ File = "dist/voice.js"; Text = "voice:join" }
 )
 
 $Tarball = Join-Path $env:TEMP "socket-server-$Tag.tgz"
