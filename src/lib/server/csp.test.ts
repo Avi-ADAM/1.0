@@ -7,6 +7,13 @@ describe('CSP_REPORT_ONLY', () => {
     expect(CSP_REPORT_ONLY).toContain(`report-uri ${CSP_REPORT_PATH}`);
     expect(CSP_REPORT_ONLY).toContain("object-src 'none'");
   });
+
+  it('knows what the site itself loads, or every page view is a report', () => {
+    const of = (name: string) => CSP_REPORT_ONLY.split('; ').find((d) => d.startsWith(name + ' ')) ?? '';
+    expect(of('script-src')).toContain('https://pulse.1lev1.com');
+    expect(of('script-src')).toContain('https://telegram.org');
+    expect(of('font-src')).toContain('https://res.cloudinary.com');
+  });
 });
 
 describe('readCspReport', () => {

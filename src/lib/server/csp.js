@@ -22,9 +22,23 @@ const DIRECTIVES = {
   'object-src': ["'none'"],
   'frame-ancestors': ["'self'"],
   'form-action': ["'self'", 'https://*.1lev1.com'],
-  'script-src': ["'self'", "'unsafe-inline'", "'wasm-unsafe-eval'"],
+  // pulse: our visit counter ($lib/analytics/track). telegram.org: the sign-in widget.
+  'script-src': [
+    "'self'",
+    "'unsafe-inline'",
+    "'wasm-unsafe-eval'",
+    'https://pulse.1lev1.com',
+    'https://telegram.org'
+  ],
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-  'font-src': ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://fonts.openmaptiles.org'],
+  // Cloudinary: the site's own Hebrew faces (app.postcss).
+  'font-src': [
+    "'self'",
+    'data:',
+    'https://res.cloudinary.com',
+    'https://fonts.gstatic.com',
+    'https://fonts.openmaptiles.org'
+  ],
   'img-src': ["'self'", 'data:', 'blob:', 'https:'],
   'media-src': ["'self'", 'data:', 'blob:', 'https:'],
   'connect-src': ["'self'", 'blob:', 'data:', 'https:', 'wss:'],
