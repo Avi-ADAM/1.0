@@ -22,6 +22,7 @@ import { dev } from '$app/environment';
 import { guessCurrency } from '$lib/money/guess.js';
 import { flashCookieHeader } from '$lib/analytics/flash.js';
 import { normalizeCode } from '$lib/money/currencies.js';
+import { manifestHref } from '$lib/server/pwa/manifest';
 import {
   SUPPORTED_LANGS,
   LOCALE_PATHS,
@@ -153,14 +154,6 @@ const myErrorHandler = ({ error, event }) => {
 // export const handleError = handleErrorWithSentry(myErrorHandler);
 // or alternatively, if you don't have a custom error handler:
 // export const handleError = handleErrorWithSentry();
-
-// The Hebrew manifest, and the English one for every other locale. Served
-// from static/ (they used to live on Cloudinary, out of reach of the repo), so
-// the app icon they name - static/brand/ - changes with a commit.
-const HE_MANIFEST = "/manifest-he.json?v=4";
-const EN_MANIFEST = "/manifest-en.json?v=4";
-/** @type {Record<string, string>} */
-const manifestLink = Object.fromEntries(CODES.map((l) => [l, l === 'he' ? HE_MANIFEST : EN_MANIFEST]));
 
 /* Site-wide <title>/description fallbacks, one per locale.
  *
@@ -633,7 +626,7 @@ async function handleRequest({ event, resolve }) {
         .replaceAll('%xdes%', desc[lang])
         .replaceAll('%desci%', desc[lang])
         .replaceAll('%cl%', cl[lang])
-        .replaceAll('%manifest%', manifestLink[lang])
+        .replaceAll('%manifest%', manifestHref(lang))
   });
   // Without `?lang=` the same address answers in the reader's language, picked
   // from the cookie or Accept-Language. Say so, or a shared cache hands the

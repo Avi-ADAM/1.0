@@ -99,8 +99,8 @@ capability מרוחקת.
 
 ## אייקון ומסך פתיחה
 
-**המקור לאייקון הוא `app-icon.png`** — המטבע של 1💗1, נמשך מה-`maskable_icon`
-שב-`static/manifest_with_new_routes.json`. לחידוש: `npx tauri icon src-tauri/app-icon.png`.
+**המקור לאייקון הוא `app-icon.png`** — המטבע של 1💗1, אותו סמל כמו
+`static/brand/icon-maskable-512.png`. לחידוש: `npx tauri icon src-tauri/app-icon.png`.
 
 `tauri icon` מקלקל שני דברים, ושניהם מתוקנים בקבצי XML (ולכן שורדים הרצה חוזרת
 רק אם לא דורסים אותם):

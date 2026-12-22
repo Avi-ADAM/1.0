@@ -15,7 +15,9 @@ const CACHE = `cache-${version}`;
 
 const ASSETS = [
   ...build, // the app itself
-  ...files // everything in `static`
+  // everything in `static`, except the pictures only the browser's own install
+  // dialog and jump list show ($lib/pwa/registry.js): no page ever asks for them
+  ...files.filter((f) => !f.startsWith('/pwa/'))
 ];
 const ASSET_SET = new Set(ASSETS);
 

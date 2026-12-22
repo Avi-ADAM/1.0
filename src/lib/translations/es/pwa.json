@@ -1,0 +1,21 @@
+{
+  "shortcuts": {
+    "lev": "Lo que te espera: propuestas, decisiones y novedades",
+    "moach": "Tus rikmas y todo lo que pasa en ellas",
+    "wish": "Escribe lo que necesitas y encuentra quién lo haga",
+    "timers": "Inicia y detén los temporizadores de tus misiones",
+    "calendar": "Tus misiones y horas en un calendario",
+    "hub": "Tu centro personal: lo que pide atención ahora",
+    "profile": "Tu perfil, tus habilidades y lo que ofreces"
+  },
+  "screenshots": {
+    "rikma": "Una rikma de un vistazo: personas, acuerdos, trabajo y valor",
+    "lev": "El corazón: todo lo que espera tu respuesta",
+    "missions": "Misiones abiertas que buscan quién las haga",
+    "map": "El mapa de demanda: qué se busca y se ofrece a tu alrededor",
+    "rikmas": "Descubre rikmas y encuentra una a la que unirte",
+    "products": "Productos y servicios de las rikmas",
+    "split": "Lo que dio cada uno y la parte que le corresponde",
+    "wish": "Di lo que necesitas y la conserjería encuentra quién lo haga"
+  }
+}

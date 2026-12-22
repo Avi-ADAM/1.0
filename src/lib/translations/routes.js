@@ -29,6 +29,9 @@ const at = (...paths) =>
  * @type {Record<string, RegExp[]>}
  */
 export const ROUTED = {
+    // The installed app's shortcuts and screenshot captions. Read on the server only
+    // ($lib/server/pwa/manifest.ts); gated to the manifest so no page downloads it.
+    pwa: at('/manifest-'),
     // The plugin store, a rikma's tools screen that shows it, the tracker's copy button, the prompts on the API screen, and signing in to a connected site.
     store: at('/plugins', '/site-login', /\/moach\/[^/]+\/(tools|promo|api)/),
     // The promo tracker (a store plugin, docs/HOWTO_ADD_PLUGIN.md).

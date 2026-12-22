@@ -1,0 +1,21 @@
+{
+  "shortcuts": {
+    "lev": "What is waiting for you: proposals, decisions and updates",
+    "moach": "Your rikmas and everything happening in them",
+    "wish": "Write what you need and find who can do it",
+    "timers": "Start and stop your mission timers",
+    "calendar": "Your missions and hours on a calendar",
+    "hub": "Your home base: what needs attention now",
+    "profile": "Your profile, skills and offerings"
+  },
+  "screenshots": {
+    "rikma": "A rikma at a glance: people, agreements, work and value",
+    "lev": "The heart: everything waiting for your answer",
+    "missions": "Open missions looking for someone to take them",
+    "map": "The demand map: what is wanted and offered around you",
+    "rikmas": "Discover rikmas and find one to join",
+    "products": "Products and services made by rikmas",
+    "split": "What each one gave, and the share it makes",
+    "wish": "Say what you need and the concierge finds who can do it"
+  }
+}

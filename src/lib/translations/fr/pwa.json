@@ -1,0 +1,21 @@
+{
+  "shortcuts": {
+    "lev": "Ce qui vous attend : propositions, décisions et nouvelles",
+    "moach": "Vos rikmas et tout ce qui s’y passe",
+    "wish": "Écrivez ce qu’il vous faut et trouvez qui peut le faire",
+    "timers": "Lancer et arrêter les minuteurs de vos missions",
+    "calendar": "Vos missions et vos heures sur un calendrier",
+    "hub": "Votre espace personnel : ce qui demande votre attention",
+    "profile": "Votre profil, vos compétences et ce que vous proposez"
+  },
+  "screenshots": {
+    "rikma": "Une rikma en un coup d’œil : personnes, accords, travail et valeur",
+    "lev": "Le cœur : tout ce qui attend votre réponse",
+    "missions": "Des missions ouvertes qui cherchent preneur",
+    "map": "La carte de la demande : ce qu’on cherche et propose autour de vous",
+    "rikmas": "Découvrez les rikmas et trouvez celle à rejoindre",
+    "products": "Les produits et services des rikmas",
+    "split": "Ce que chacun a apporté, et la part que cela représente",
+    "wish": "Dites ce qu’il vous faut, la conciergerie trouve qui peut le faire"
+  }
+}

@@ -288,7 +288,9 @@ for (const locale of LOCALES) {
 
 /* namespaces that exist on disk but nothing ever asks for */
 const usedAnywhere = new Set([...own.values()].flatMap((s) => [...s]));
-const orphanFiles = [...knownNs].filter((n) => !usedAnywhere.has(n)).sort();
+// …except what server code reads straight from the JSON: `pwa` ($lib/server/pwa/manifest.ts).
+const READ_BY_SERVER = new Set(['pwa']);
+const orphanFiles = [...knownNs].filter((n) => !usedAnywhere.has(n) && !READ_BY_SERVER.has(n)).sort();
 
 /* locale gaps: a namespace file missing from one locale */
 const localeGaps = [];
