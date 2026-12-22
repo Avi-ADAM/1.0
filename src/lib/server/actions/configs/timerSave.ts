@@ -9,6 +9,7 @@ import { roundHours } from '$lib/timers/precision.js';
 import { serializeSaveLinks } from '$lib/timers/saveLinks.js';
 import { saveFileIds } from '$lib/timers/saveFiles.js';
 import { fileHours } from '$lib/server/timers/fileHours.js';
+import { approvalVoterIds } from '$lib/server/finiapruval/voters.js';
 import { readSettled } from '$lib/server/timers/settledRead.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { restimeLabel, voteUrl } from './actionUtils.js';
@@ -124,7 +125,7 @@ async function saveTimerOnce(params: any, context: any, strapi: any) {
             timerId: params.timerId,
             missionId: mId
         });
-        return { success: true, missionId: mId, alreadySaved: true, voteUrl: `/lev?project=${params.projectId}` };
+        return { success: true, missionId: mId, alreadySaved: true, voterIds: [], voteUrl: `/lev?project=${params.projectId}` };
     }
 
     // The timer's own account of the work, closed. Saving used to write
@@ -229,11 +230,14 @@ async function saveTimerOnce(params: any, context: any, strapi: any) {
     // without a reload — and what the rikma's notice says about them.
     const projectId = String(at.project?.data?.id ?? params.projectId ?? '');
     const finiapruvalId = filed.filed === 'approval' ? filed.finiapruvalId : null;
+    const memberIds: string[] = (at.project?.data?.attributes?.user_1s?.data ?? []).map((u: any) => String(u.id));
     return {
         success: true,
         missionId: mId,
         filed: filed.filed,
         finiapruvalId,
+        // Who hears about it: whoever signs the approval, or the rikma of one.
+        voterIds: filed.filed === 'approval' ? await approvalVoterIds(context, projectId, memberIds) : memberIds,
         hours: roundHours(sessionHoursTotal),
         missionName: at.name ?? '',
         saverName: at.users_permissions_user?.data?.attributes?.username ?? '',
@@ -246,7 +250,7 @@ async function saveTimerOnce(params: any, context: any, strapi: any) {
 
 /**
  * The notice a partner's saved timer sends the rest of the rikma: who, how
- * long, on what — and that it needs nothing from them. The hours stand on the
+ * long, on what — and where to answer. The hours stand on the
  * vote page until the restime runs out, then they are approved by silence.
  */
 export function timerSaveReviewTemplates(r: any) {
@@ -312,8 +316,8 @@ export const timerSaveConfig: ActionConfig = {
 
     notification: {
         recipients: {
-            type: 'projectMembers',
-            config: { projectIdParam: 'projectId', excludeSender: false }
+            type: 'specificUsers',
+            config: { userIdsParam: 'voterIds', excludeSender: false }
         },
         // A rikma of one: the hours are on the mission already, and the only
         // recipient is the saver's own other tabs.
@@ -323,9 +327,10 @@ export const timerSaveConfig: ActionConfig = {
         },
         // Everyone else is asked to sign — worded as a request, not a result.
         templatesFor: (_p, r) => (r?.filed === 'approval' ? timerSaveReviewTemplates(r) : undefined),
-        // A saved timer waits for the rikma, with a silence clock — but it is
-        // routine, many times a week: one channel per member, not all four.
-        intent: (_p, r) => (r?.filed === 'approval' ? 'review' : 'outcome'),
+        // The approval opens here with a silence clock running, so every voter
+        // gets email and push while they can still answer (act 146, 2026-12-23;
+        // until then this was `review` — one channel per member).
+        intent: (_p, r) => (r?.filed === 'approval' ? 'consent' : 'outcome'),
         subject: (p, r) => noticeSubject('fini', r?.finiapruvalId, p.projectId),
         metadata: { priority: 'normal', type: 'timerUpdate', url: '{{voteUrl}}', originClientId: '{{originClientId}}' }
     },

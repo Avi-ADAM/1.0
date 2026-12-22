@@ -3,26 +3,10 @@ import { completeMissionConsentSpec } from '$lib/consent/specs/s2b';
 import { hoursStillToFile } from '$lib/server/timers/unfiledHours.js';
 import { roundHours, workValue } from '$lib/timers/precision.js';
 import { isFinishApproval } from '$lib/finiapruval/kind.js';
+import { approvalVoterIds } from '$lib/server/finiapruval/voters.js';
+import { noticeSubject } from '$lib/notices/links';
+import { calcDeadlineMs, restimeLabel, voteUrl } from './actionUtils.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
-
-/**
- * Calculate timegrama delay based on restime
- */
-function calcX(restime: string): number {
-  if (restime === 'feh') return 48 * 60 * 60 * 1000;
-  if (restime === 'sth') return 72 * 60 * 60 * 1000;
-  if (restime === 'nsh') return 96 * 60 * 60 * 1000;
-  if (restime === 'sevend') return 168 * 60 * 60 * 1000;
-  return 48 * 60 * 60 * 1000;
-}
-
-function restimeLabel(restime: string): { he: string; en: string } {
-  if (restime === 'feh') return { he: '48 שעות', en: '48 hours' };
-  if (restime === 'sth') return { he: '72 שעות', en: '72 hours' };
-  if (restime === 'nsh') return { he: '96 שעות', en: '96 hours' };
-  if (restime === 'sevend') return { he: '7 ימים', en: '7 days' };
-  return { he: '48 שעות', en: '48 hours' };
-}
 
 /**
  * Custom handler for completing a mission
@@ -189,7 +173,7 @@ const completeMissionHandler: ActionExecutionHandler = async (params, context, {
 
     // 5. Create timegrama for voting deadline
     if (createdId && restime) {
-      const x = calcX(restime);
+      const x = calcDeadlineMs(restime);
       const fd = new Date(Date.now() + x);
       await strapi.execute(
         '32createTimeGrama',
@@ -203,11 +187,10 @@ const completeMissionHandler: ActionExecutionHandler = async (params, context, {
       );
     }
 
-    // 6. Notify other project users about pending approval
+    // 6. The vote is open: tell everyone who signs it, but the one who opened it
     if (notifier) {
-      const otherIds = memberIds.filter((id: string) => id !== String(userId));
+      const otherIds = (await approvalVoterIds(context, projectId, memberIds)).filter((id: string) => id !== String(userId));
       if (otherIds.length > 0) {
-        const deadline = restimeLabel(restime ?? '');
         await notifier.notify(
           {
             recipients: {
@@ -217,18 +200,22 @@ const completeMissionHandler: ActionExecutionHandler = async (params, context, {
             templates: {
               title: {
                 he: 'סיום משימה בהצלחה ממתין לאישור',
-                en: 'Mission completion awaiting approval'
+                en: 'Mission completion awaiting approval',
+                ar: 'إنهاء مهمة بانتظار الموافقة'
               },
               body: {
-                he: `המשימה "${missionName}" הושלמה בפרויקט "${projectName}" וממתינה לאישורך. יש לך עד ${deadline.he} לעבור על הגשת הסיום ולאשר או לערער עליה.`,
-                en: `Mission "${missionName}" in project "${projectName}" has been completed and is awaiting your approval. You have ${deadline.en} to review the submission and approve or dispute it.`
+                he: `המשימה "${missionName}" הושלמה ברקמה "${projectName}" וממתינה לאישורך. יש לך עד ${restimeLabel(restime, 'he')} לעבור על הגשת הסיום ולאשר, לשוחח או להציע גרסה אחרת.`,
+                en: `Mission "${missionName}" in the rikma "${projectName}" has been completed and is awaiting your approval. You have ${restimeLabel(restime, 'en')} to review the submission and approve, discuss or propose another version.`,
+                ar: `اكتملت المهمة "${missionName}" في الريكما "${projectName}" وهي بانتظار موافقتك. لديك ${restimeLabel(restime, 'ar')} للموافقة أو النقاش أو اقتراح نسخة أخرى.`
               }
             },
             // The finish waits for the rikma's approval, with a silence clock.
             intent: 'consent',
+            // Says who finished what and until when, and links to this very vote.
+            subject: () => noticeSubject('fini', createdId, projectId),
             metadata: {
               type: 'finiappmi',
-              url: `/lev?project=${projectId}`,
+              url: createdId ? voteUrl(projectId, 'fini', createdId) : `/lev?project=${projectId}`,
               missionName,
               projectName,
               priority: 'normal'
