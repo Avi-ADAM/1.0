@@ -241,7 +241,10 @@ function applySecurityHeaders(response, isSecure) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
   response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
-  response.headers.set('Permissions-Policy', 'geolocation=(self), microphone=(), camera=()');
+  // microphone: this site's own pages only — dictation in the concierge and
+  // talking on the rikma's page. With `()` the browser refuses before it even
+  // asks the member. A framed plugin still gets none.
+  response.headers.set('Permissions-Policy', 'geolocation=(self), microphone=(self), camera=()');
   if (isSecure) {
     response.headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   }

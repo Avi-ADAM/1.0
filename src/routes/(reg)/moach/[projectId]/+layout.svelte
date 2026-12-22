@@ -31,7 +31,9 @@
   import RikmaChatPill from '$lib/components/moach/RikmaChatPill.svelte';
   import PresenceBar from '$lib/components/moach/PresenceBar.svelte';
   import GoldenMeetingMenu from '$lib/components/meetings/GoldenMeetingMenu.svelte';
+  import RikmaKitchen from '$lib/components/moach/RikmaKitchen.svelte';
   import { RikmaPresence } from '$lib/realtime/presence.svelte';
+  import { RikmaVoice } from '$lib/realtime/voice.svelte';
   import Dialog from '$lib/celim/ui/dialog.svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { browser } from '$app/environment';
@@ -165,9 +167,13 @@
   // the layout moves to another one. Shown as a mark on the member row below.
   /** @type {RikmaPresence | null} */
   let presence = $state(null);
+  // Derived, so a refreshed `data` with the same member in it changes nothing:
+  // reading `data.uid` in the effects would leave and re-enter the rikma (and
+  // cut a conversation) every time anything in it is re-read.
+  let myUid = $derived(data.uid ? String(data.uid) : '');
   $effect(() => {
     const pid = projectId;
-    const uid = data.uid;
+    const uid = myUid;
     if (!browser || !pid || !uid) return;
     const p = new RikmaPresence(pid, uid);
     presence = p;
@@ -178,6 +184,33 @@
     };
   });
   let viewing = $derived(new Set(presence?.others ?? []));
+
+  // The rikma's kitchen: talking to whoever is here (PLAN_RIKMA_VOICE). Lives
+  // in the layout, so a conversation goes on from tool to tool and ends when
+  // the member leaves the rikma's pages.
+  /** @type {RikmaVoice | null} */
+  let voice = $state(null);
+  $effect(() => {
+    const pid = projectId;
+    const uid = myUid;
+    if (!browser || !pid || !uid) return;
+    const v = new RikmaVoice(pid, uid);
+    voice = v;
+    const stop = untrack(() => v.start());
+    return () => {
+      stop();
+      if (voice === v) voice = null;
+    };
+  });
+  // It follows presence: whoever is seen sees who is in the kitchen; whoever
+  // hides is out of it.
+  $effect(() => {
+    const v = voice;
+    const status = presence?.status;
+    if (!v) return;
+    if (status === 'here') untrack(() => void v.look());
+    else if (status === 'hidden') untrack(() => v.hide());
+  });
 
   // G2/G3 (PLAN_DISTRIBUTED_EXECUTION track G): keep this rikma's signed
   // bundle on the device, and hand it to another member's device that asks
@@ -802,6 +835,15 @@
   />
   {#if docked}
     <RikmaChatPill {projectId} projectName={projectBase.projectName ?? ''} />
+  {/if}
+  {#if voice && (presence?.status === 'here' || voice.status !== 'out')}
+    <RikmaKitchen
+      {voice}
+      uid={myUid}
+      members={projectBase.user_1s?.data ?? []}
+      viewers={presence?.others.length ?? 0}
+      imageUrl={getImageUrl}
+    />
   {/if}
   <AllToolsDrawer {projectId} {activeTool} badges={toolBadges} {toolset} bind:open={toolsOpen} />
   <TaskModal
