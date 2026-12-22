@@ -1,6 +1,6 @@
 /**
  * Behind-the-scenes studio for a pending rikma draft before signup
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.1, §5.7).
  *
  * When a rikma is prepared for someone who has not registered yet (or before an
  * existing member claims it), two capability links exist side by side:

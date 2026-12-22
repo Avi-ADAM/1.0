@@ -45,7 +45,7 @@ export interface ActionConfig {
 
   /**
    * What this action changed, for every screen that shows it — separate from
-   * `notification`, which talks to people (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3).
+   * `notification`, which talks to people (docs/done/PLAN_REALTIME_MIGRATION.md §3).
    * Published on every success; the realtime contract test requires it of
    * every writing action not on its legacy list.
    */
@@ -274,7 +274,7 @@ export interface NotificationConfig {
 
   /**
    * Legacy: an explicit channel list. Ignored when `intent` is set. Being
-   * replaced action by action (docs/inprogress/PLAN_REALTIME_MIGRATION.md §6) — the
+   * replaced action by action (docs/done/PLAN_REALTIME_MIGRATION.md §6) — the
    * notifications contract test holds the list of files that still use it.
    */
   channels?: NotificationChannel[];

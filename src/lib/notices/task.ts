@@ -1,5 +1,5 @@
 /**
- * Tasks that wait on the viewer, as notices — docs/tbd/PLAN_AGENT_WORK.md AW1 (F2).
+ * Tasks that wait on the viewer, as notices — docs/inprogress/PLAN_AGENT_WORK.md AW1 (F2).
  *
  * Two of a task's lanes wait on one person, and only those become a notice:
  *   approve  — it was handed to them and waits for their yes;

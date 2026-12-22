@@ -2,7 +2,7 @@
   import { nameOf } from '$lib/translation/memberName';
   /**
    * The other answers of a member a resource was offered to, beside bringing it
-   * (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md): refine the terms (a candidate
+   * (docs/done/PLAN_RESOURCE_ASSIGNMENT.md): refine the terms (a candidate
    * counter round), pass it to another member, or step back from it. None of
    * them is a veto — stepping back lifts an obligation off yourself, and the
    * resource opens to everyone.

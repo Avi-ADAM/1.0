@@ -25,7 +25,7 @@ const QUERY = `query GetSiteStats {
 }`;
 
 // What the homepage counts as a manager: agreements, not audience
-// (docs/tbd/PLAN_HOMEPAGE_AS_MANAGER.md, move 9). Row counts only - closed
+// (docs/inprogress/PLAN_HOMEPAGE_AS_MANAGER.md, move 9). Row counts only - closed
 // decisions (`archived` on a decision means its vote closed), finished
 // missions, and profit splits both sides confirmed. Asked separately and on
 // its own failure path, so a schema change here can never cost the pages that

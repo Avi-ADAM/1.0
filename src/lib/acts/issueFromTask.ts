@@ -1,5 +1,5 @@
 /**
- * A task → a GitHub issue (docs/tbd/PLAN_AGENT_WORK.md, AW4): the reverse of
+ * A task → a GitHub issue (docs/inprogress/PLAN_AGENT_WORK.md, AW4): the reverse of
  * PLAN_CODE_RIKMA S3. Pure: what the issue says.
  *
  * The issue carries the member's own words and a link back to the task, which

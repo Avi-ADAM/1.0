@@ -1,6 +1,6 @@
 /**
  * The rikma context and playbook tools, as the in-app bot calls them
- * (docs/tbd/PLAN_AGENT_WORK.md, AW2).
+ * (docs/inprogress/PLAN_AGENT_WORK.md, AW2).
  *
  * Same input, same answer as the MCP tools of the same name: each call runs the
  * guarded MCP tool as the signed-in member (`runAsMember`), so the bot is held

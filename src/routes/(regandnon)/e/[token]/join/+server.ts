@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { adminToken } from '$lib/server/adminToken.js';
 
 /**
- * The "join" button (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.1): records that the
+ * The "join" button (docs/done/PLAN_EVENTS_WEBINARS.md §5.1): records that the
  * registrant came and sends them to the room — the Zoom link, or a guest link
  * into our meetings app minted for their email. Outside the session's window
  * it sends them back to their page, which says why.

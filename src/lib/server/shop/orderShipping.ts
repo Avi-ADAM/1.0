@@ -5,7 +5,7 @@ import { noteLine } from '$lib/shop/orderNotes.js';
 
 /**
  * How a reported order travels, priced again on our side
- * (docs/inprogress/PLAN_SHOP_SHIPPING.md §5).
+ * (docs/done/PLAN_SHOP_SHIPPING.md §5).
  *
  * The storefront charged a delivery fee; the rikma's config says what that
  * option costs. They should agree — the storefront asked the same quote a

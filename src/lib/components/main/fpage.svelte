@@ -3,7 +3,7 @@
    * The homepage — the root of the site.
    *
    * Your agreement center: the place where what people agreed actually
-   * happens (docs/tbd/PLAN_HOMEPAGE_AS_MANAGER.md). The page reads as one
+   * happens (docs/inprogress/PLAN_HOMEPAGE_AS_MANAGER.md). The page reads as one
    * argument, each act answering the question the previous one left:
    *
    *   hero        the promise as one drawing — what people do goes into the

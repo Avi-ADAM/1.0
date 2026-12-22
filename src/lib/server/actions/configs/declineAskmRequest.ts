@@ -1,6 +1,6 @@
 /**
  * declineAskmRequest — a rikma of one declines a resource offered by someone
- * from outside (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N5).
+ * from outside (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N5).
  *
  * While no member has backed the offer this plain "no" stays. Once the member
  * said yes to it or countered it (counterOnAskm), it is answered with another

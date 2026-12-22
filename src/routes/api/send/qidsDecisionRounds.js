@@ -1,4 +1,4 @@
-// Rounds on a rikma-settings Decision (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N2):
+// Rounds on a rikma-settings Decision (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N2):
 // a counter-proposal rewrites the version on the table (the Decision's `new*`
 // fields) and keeps the one it replaced in `negodes`. Every field here already
 // exists in 1.0b. Server-only (serviceAdmin in qidsAccess.js): counterDecision

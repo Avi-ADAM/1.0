@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * One form for a product, new or existing (docs/inprogress/PLAN_PRODUCT_FORM_UNIFIED.md).
+   * One form for a product, new or existing (docs/done/PLAN_PRODUCT_FORM_UNIFIED.md).
    *
    * Laid out like the mission form: numbered sections, "more options" rows,
    * and a summary beside it (below it on a phone, with a sticky save bar).

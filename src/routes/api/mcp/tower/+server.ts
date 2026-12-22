@@ -1,6 +1,6 @@
 /**
  * Ivory Tower's own MCP door: https://api.1lev1.com/api/mcp/tower
- * (docs/tbd/PLAN_MCP_GATEWAY.md). For someone who works only in Ivory Tower:
+ * (docs/inprogress/PLAN_MCP_GATEWAY.md). For someone who works only in Ivory Tower:
  * they sign in with their 1lev1 account and see Ivory Tower's tools alone.
  *
  * Runs on the VPS like /api/mcp (no serverless time limit). A static route, so

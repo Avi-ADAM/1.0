@@ -1,5 +1,5 @@
 // When a rikma splits its profits — the rule, the waiting run, the calendar
-// (docs/inprogress/PLAN_SPLIT_SCHEDULE.md). Every qid here touches a field 1.0b
+// (docs/done/PLAN_SPLIT_SCHEDULE.md). Every qid here touches a field 1.0b
 // adds (Tosplit.trigger/closesAt/planState, Project.splitRule,
 // Decision.newSplitRule), so each caller treats a refusal as "not deployed yet"
 // and falls back to the behaviour the rikma had before. All are server-only

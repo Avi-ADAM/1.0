@@ -1,5 +1,5 @@
 /**
- * "Draft with AI" for a playbook (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3).
+ * "Draft with AI" for a playbook (docs/inprogress/PLAN_AGENT_WORK.md, AW2 wave 3).
  *
  * The site's model writes a first draft into the member's editor — nothing is
  * saved; only the member's own "send to the rikma" opens a proposal. So the

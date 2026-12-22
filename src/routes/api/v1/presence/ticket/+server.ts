@@ -5,7 +5,7 @@ import { mintTicket, p2pTicketSecret } from '$lib/server/p2p/ticket.js';
 
 /**
  * POST /api/v1/presence/ticket — a seat in one rikma's presence room
- * ("who is here", docs/inprogress/PLAN_REALTIME_MIGRATION.md separate stage).
+ * ("who is here", docs/done/PLAN_REALTIME_MIGRATION.md separate stage).
  *
  * Body `{ projectId }`. Same ticket and secret as the P2P room — the claim is
  * the same, "this user may sit in this rikma's room until T" — after the same

@@ -2,7 +2,7 @@
 # web-roll.sh [image-tag]
 #
 # Rolling replacement of the page replicas, sveltekit-web-1 and -2
-# (docs/inprogress/PLAN_VPS_ONLY.md V3). They serve www.1lev1.com: nginx's `web_pool` upstream (1.0b
+# (docs/done/PLAN_VPS_ONLY.md V3). They serve www.1lev1.com: nginx's `web_pool` upstream (1.0b
 # default.conf.template) balances the two, so recreating one at a time never
 # leaves the pool empty.
 #

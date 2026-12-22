@@ -9,7 +9,7 @@ import { adminToken } from '$lib/server/adminToken.js';
 
 /**
  * `POST /api/v1/r/{rikma}/events/{slug}/register` — a visitor registers for a
- * date of a published event (docs/inprogress/PLAN_EVENTS_WEBINARS.md §4.1).
+ * date of a published event (docs/done/PLAN_EVENTS_WEBINARS.md §4.1).
  *
  * Anonymous, from the event page on this site — so the same defences as a
  * public lead form (PLAN_LEADS §5.2): a per-IP limit, a honeypot that answers

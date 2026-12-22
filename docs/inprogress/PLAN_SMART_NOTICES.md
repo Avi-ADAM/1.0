@@ -1,5 +1,9 @@
 # התראות חכמות — משפט אחד במקום קלף שלם (hub + קונסיירז')
 
+> **מצב לפי בדיקה מול הקוד והפרודקשן, 2026-12-22:** **לא טיוטה: שלבים 0–5 בנויים ונפרסו.** **נשאר:** שלב 6 (ערוצים חיצוניים) ו-7. ההמשך של ה-hub והלב מתנהל ב-[PLAN_INNER_PAGES](./PLAN_INNER_PAGES.md).
+
+<!-- -->
+
 > **סטטוס: טיוטה, עוד לא התחיל בקוד.** נכתב 2026-10-04; הכרעות §8 נסגרו
 > 2026-10-05 — **מתחילים מהקונסיירז'** (ו-deals), ה-hub אחריו.
 >
@@ -24,7 +28,7 @@
 >
 > מסמכים משיקים: [`PLAN_DAILY_DIGEST.md`](../inprogress/PLAN_DAILY_DIGEST.md)
 > (הבריף מסכם את אותם פריטים — אותו בונה משפטים צריך לשרת את שניהם),
-> [`TIMEGRAMA_REMINDERS.md`](../tbd/TIMEGRAMA_REMINDERS.md),
+> [`TIMEGRAMA_REMINDERS.md`](./TIMEGRAMA_REMINDERS.md),
 > [`PLAN_UGC_TRANSLATION.md`](../inprogress/PLAN_UGC_TRANSLATION.md) (שמות
 > שמשתמשים כתבו), [`QA_CONCIERGE_E2E_2026-10.md`](../inprogress/QA_CONCIERGE_E2E_2026-10.md).
 

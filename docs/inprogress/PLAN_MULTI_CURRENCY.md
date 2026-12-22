@@ -1,5 +1,9 @@
 # ריבוי מטבעות — "אני רושם במטבע שלי, כל אחד רואה במטבע שלו"
 
+> **מצב לפי בדיקה מול הקוד והפרודקשן, 2026-12-22:** C0–C11 בנויים ונפרסו ([דוחות הסבב](../done/currency-sweep/CURRENCY_SWEEP_BRIEF.md)). **נשאר:** C12 בלבד (קלט במטבע אחר במו"מ ובשאר הטפסים).
+
+<!-- -->
+
 > ממשיך את D-M1 ב-[PLAN_MONEY_RAILS.md](../tbd/PLAN_MONEY_RAILS.md) ("שקל בלבד בשלב
 > ראשון; ה-Money type כבר יודע code ליום שנרצה"). היום הזה הגיע: רקמות עם
 > שותפים מכמה מדינות צריכות לנהל כסף יחד, וכל אחד צריך לראות את הערכים במטבע
@@ -82,10 +86,10 @@
 | **C5** | `<MoneyInput>` + `normalizeEntry` ב-`createSale` (+API חיצוני), `createMission`, `createComplexMatanot`, `createResource` | ✅ |
 | **C6** | מטבע רקמה: `setRikmaCurrency` (עם נעילת D-C8), בחירה ביצירת רקמה, שורה בהגדרות | ✅ |
 | **C7** | מחרוזות i18n (26 מפתחות × 5 שפות) + הודעות שרת ⇒ סכום מעוצב | ✅ חלקי — ראה §6 |
-| **C8** | תצוגה: כל סכום שמוצג כמספר ערום ⇒ `<Money>` | ✅ מנות 1–4 — [batch4-report](./batch4-report.md) |
-| **C9** | מקור מטבע: `<Money>` מחוץ ל-moach שנופל בשקט לשקל | ✅ מנות 1–4 — [batch4-report](./batch4-report.md) |
-| **C10** | תוויות `(₪)` / `₪ לשעה` בקבצי ה-JSON ⇒ סמל המטבע ליד השדה | ✅ מנות 1–4 — [batch4-report](./batch4-report.md) |
-| **C11** | הודעות שרת, מיילים, בוט טלגרם | ✅ מנות 1–4 — [batch4-report](./batch4-report.md) |
+| **C8** | תצוגה: כל סכום שמוצג כמספר ערום ⇒ `<Money>` | ✅ מנות 1–4 — [batch4-report](../done/currency-sweep/batch4-report.md) |
+| **C9** | מקור מטבע: `<Money>` מחוץ ל-moach שנופל בשקט לשקל | ✅ מנות 1–4 — [batch4-report](../done/currency-sweep/batch4-report.md) |
+| **C10** | תוויות `(₪)` / `₪ לשעה` בקבצי ה-JSON ⇒ סמל המטבע ליד השדה | ✅ מנות 1–4 — [batch4-report](../done/currency-sweep/batch4-report.md) |
+| **C11** | הודעות שרת, מיילים, בוט טלגרם | ✅ מנות 1–4 — [batch4-report](../done/currency-sweep/batch4-report.md) |
 | **C12** | קלט במטבע אחר גם במשא-ומתן ובשאר הטפסים (`<MoneyInput>` + `normalizeEntry`) | ⏳ לא התחיל — §6.5, **לא לסוכן זול** |
 
 ## 5.1 סדר פריסה — **קודם Strapi**
@@ -122,7 +126,7 @@ C4 כ"החלפת ~100 מופעי ₪" — זה נכון, אבל רוב המסכ�
 ראתה אותם. אף פריט כאן לא שובר חישוב — `amount` תמיד במטבע הרקמה — אבל ברקמה
 שסופרת בדולרים המסכים האלה מראים מספר בלי מטבע, או שקל במקום דולר.
 
-ההנחיות לביצוע, עם רשימות הקבצים: [CURRENCY_SWEEP_BRIEF.md](./CURRENCY_SWEEP_BRIEF.md).
+ההנחיות לביצוע, עם רשימות הקבצים: [CURRENCY_SWEEP_BRIEF.md](../done/currency-sweep/CURRENCY_SWEEP_BRIEF.md).
 
 ### 6.1 C8 — מספר ערום במקום `<Money>`
 

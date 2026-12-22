@@ -1,6 +1,6 @@
 /**
  * "X is typing…" in one forum — the client half of socket-server/src/typing.ts
- * (docs/inprogress/SPEC_SOCKET_REALTIME.md stage 5).
+ * (docs/done/SPEC_SOCKET_REALTIME.md stage 5).
  *
  * The seat comes from `getForumTypingTicket` (participants only; nobody with
  * presence switched off). While the person types, a ping goes out at most

@@ -1,5 +1,5 @@
 // Shipping — a rikma's zones, rates and pickup points, and how an order
-// travels (docs/inprogress/PLAN_SHOP_SHIPPING.md). Spread into `qids` in
+// travels (docs/done/PLAN_SHOP_SHIPPING.md). Spread into `qids` in
 // qids.js; dependency-free for the same reason qids.js is (the scripts import
 // it under plain node).
 //

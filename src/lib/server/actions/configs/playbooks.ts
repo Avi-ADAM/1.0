@@ -1,5 +1,5 @@
 /**
- * proposePlaybookUpdate — docs/tbd/PLAN_AGENT_WORK.md, AW2.
+ * proposePlaybookUpdate — docs/inprogress/PLAN_AGENT_WORK.md, AW2.
  *
  * A playbook is what every agent of every member trusts, so nobody — member
  * or agent — rewrites it alone. A rikma of one writes directly; otherwise the

@@ -1,5 +1,5 @@
 /**
- * The events clock (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.2, W3).
+ * The events clock (docs/done/PLAN_EVENTS_WEBINARS.md §5.2, W3).
  *
  *   GET /api/cron/events            (x-cron-secret header or ?key=<CRON_SECRET>)
  *   GET /api/cron/events?dry=1      what would be sent, without claiming or sending

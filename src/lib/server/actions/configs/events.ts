@@ -1,6 +1,6 @@
 /**
  * Rikma events — webinars, workshops, open meetings
- * (docs/inprogress/PLAN_EVENTS_WEBINARS.md W2).
+ * (docs/done/PLAN_EVENTS_WEBINARS.md W2).
  *
  *  - saveEvent           a member writes the event (a draft, or edits a public one)
  *  - proposeEvent        a member asks to publish it — directly in a rikma of

@@ -1,5 +1,5 @@
 /**
- * The one way the app reports a funnel event (docs/inprogress/PLAN_INHOUSE_ANALYTICS.md).
+ * The one way the app reports a funnel event (docs/done/PLAN_INHOUSE_ANALYTICS.md).
  *
  * Events go to our own Umami (pulse.1lev1.com) and nowhere else. Nothing in the
  * app touches `window.umami` directly — only this.

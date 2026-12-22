@@ -1,6 +1,6 @@
 <script>
   /**
-   * The answer of a member a resource was offered to (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md):
+   * The answer of a member a resource was offered to (docs/done/PLAN_RESOURCE_ASSIGNMENT.md):
    * bring one of your resources, or create one from the need — and that is
    * your yes. Nothing is registered under your name without it; the rikma
    * registers it once every member agreed too (provideAssignedResource).

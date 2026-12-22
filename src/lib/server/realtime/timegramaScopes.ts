@@ -1,5 +1,5 @@
 /**
- * What a silence maturation changed (docs/inprogress/PLAN_REALTIME_MIGRATION.md B9).
+ * What a silence maturation changed (docs/done/PLAN_REALTIME_MIGRATION.md B9).
  *
  * The timegrama handlers write straight to Strapi, outside the Action System, so
  * nothing told an open screen that a vote matured, a split closed or a dormant

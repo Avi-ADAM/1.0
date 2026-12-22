@@ -1,5 +1,5 @@
 /**
- * The terms of a rikma-settings Decision — pure (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N2).
+ * The terms of a rikma-settings Decision — pure (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N2).
  *
  * The version on the table lives where it always did, in the Decision's own
  * `new*` fields, so every applier (projectAmend, the vote, the TIMEGRAMA)

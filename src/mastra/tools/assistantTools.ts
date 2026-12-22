@@ -1,5 +1,5 @@
 /**
- * Rikma import over MCP — the supply side (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4, §10).
+ * Rikma import over MCP — the supply side (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4, §10).
  *
  * The agent (Claude) already read the business's site or heard the person
  * describe their partnership or idea. These tools let it hand that over as a

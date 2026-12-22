@@ -1,7 +1,11 @@
 # שני מסלולים לעסקת משאלה: תשלום שקוף ומחיר סגור (ובתוכו מחיר סמלי)
 
+> **מצב לפי בדיקה מול הקוד והפרודקשן, 2026-12-22:** P0–P4, ‏P6 ו-P7 בנויים ונפרסו, והבחירה בין המסלולים **דלוקה כברירת מחדל** מ-2026-11-04 (`PUBLIC_PRICING_TRACKS=false` מכבה). השדה `pricingTrack` קיים בסכמה. **נשאר:** P5 (הלקוחה חותמת על שעות במסלול השקוף), P9 (שינוי היקף במחיר סגור), ועסקה אמיתית אחת מקצה לקצה.
+
+<!-- -->
+
 > **סטטוס: inprogress. כלל החריגה (§3.2) בנוי (§3.5), P0 (גילוי נאות, §4.1), P1 (השדה, §4.2; הסכמה עוד לא נפרסה) P2 (הבחירה והנגדית, §4.3, מאחורי מתג כבוי) P3 (מי חותם, §4.4), P4 (מה נגבה, §4.5), P6 (אישור קבלה, §4.6; הסכמה עוד לא נפרסה) P7 (מחיר סמלי ו-0, §4.7, בלי §5.3) ו"עבודה אצלך" (§3.4, §4.8; הסכמה עוד לא נפרסה); כל השאר עדיין תכנון.** ממשיך את
-> [`PLAN_SHARE_BASIS_HOURS_VS_PRICE`](./PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) (בסיס השווי של
+> [`PLAN_SHARE_BASIS_HOURS_VS_PRICE`](../tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) (בסיס השווי של
 > שותף) ואת §8 שם (הלקוחה משלמת לפי השעות שאושרו). המסמך ההוא שואל **כמה שווה החלק של
 > כל שותף**. המסמך הזה שואל **מה היחסים בין הלקוחה לרקמה**: מי חותם על מה, ומה רואה
 > הלקוחה בטופס.
@@ -115,7 +119,7 @@
   לשינוי (§3.3): היא נימוק במו"מ, לא כלל שקובע מי משלם.
 - **השתיקה שלה אינה הסכמה**, כמו בכל העלאה של מה שהיא משלמת. ההצעה נשארת פתוחה עם
   תזכורות (`TIMEGRAMA_REMINDERS`), ומו"מ שנתקע נופל לכללים של
-  [`PLAN_DEADLOCK_PREVENTION`](./PLAN_DEADLOCK_PREVENTION.md).
+  [`PLAN_DEADLOCK_PREVENTION`](../tbd/PLAN_DEADLOCK_PREVENTION.md).
 - **נגדית ל-0** היא "אני לא חושבת שהשעות האלה מגיעות לי לשלם". זו הצעה, לא וטו, והספק
   יכול להשיב עליה.
 - **עד שיש גרסה מוסכמת, שעות החריגה לא נכנסות לאחוזים.** כשהגרסה מבשילה, הן נכנסות
@@ -773,5 +777,5 @@ support   = max(0, planValue − price)                        // מה שהנו�
 - `src/lib/sheirut/dealDue.ts`, `src/lib/translations/he/deals.json`
 - `src/lib/server/nego/negoGate.ts`, `candidacyVote.ts`, `src/lib/server/sheirut/dealEdit.ts`
 - `closeFiniapruval.ts`, `counterFiniapruval.ts` (אין בהם חותם מצד הלקוחה)
-- `src/lib/server/wish/volunteerProposal.ts`, `docs/tbd/PLAN_VOLUNTEER_RIKMA.md`
+- `src/lib/server/wish/volunteerProposal.ts`, `docs/inprogress/PLAN_VOLUNTEER_RIKMA.md`
 - `docs/tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md`

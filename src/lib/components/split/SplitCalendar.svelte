@@ -1,6 +1,6 @@
 <script>
   /**
-   * The split screen's calendar (docs/inprogress/PLAN_SPLIT_SCHEDULE.md §5):
+   * The split screen's calendar (docs/done/PLAN_SPLIT_SCHEDULE.md §5):
    * when this rikma splits its profits, the next split and the ones after it,
    * the past splits as a timeline of cards — and the way to propose another
    * rule, or counter the one on the table.

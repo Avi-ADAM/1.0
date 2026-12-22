@@ -1,6 +1,6 @@
 /**
  * Which email a registration is owed right now
- * (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.2, W3). Pure — the cron asks it
+ * (docs/done/PLAN_EVENTS_WEBINARS.md §5.2, W3). Pure — the cron asks it
  * once per registration per run and sends at most one mail, the most urgent.
  *
  * `registration.sent` is the memory that makes this idempotent:

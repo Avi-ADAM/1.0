@@ -1,6 +1,6 @@
 /**
  * The rikma context as the in-app bot's per-call system message
- * (docs/tbd/PLAN_AGENT_WORK.md, AW2 — "one context for every agent").
+ * (docs/inprogress/PLAN_AGENT_WORK.md, AW2 — "one context for every agent").
  *
  * The same answer an external agent gets from getRikmaContextTool, fenced as
  * JSON and labelled as data before the model reads a word of it. Pure.

@@ -25,7 +25,7 @@ import { stockFlagsLive } from '$lib/server/shop/stockFlags.js';
 
 /**
  * GET /api/v1/r/{rikma}/products — the rikma's catalog
- * (docs/tbd/PLAN_HEADLESS_PRODUCTS_API.md §5.2, §5.5).
+ * (docs/inprogress/PLAN_HEADLESS_PRODUCTS_API.md §5.2, §5.5).
  *
  * The order of the checks is the contract (§5.0, §5.1):
  *

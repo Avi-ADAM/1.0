@@ -4,7 +4,7 @@
 > (`api.1lev1.com/api/mcp`), ועוד שני דברים שהוספת: הסבר על הפלטפורמה בתוך
 > ה-MCP, והקונסיירז' שחסר שם לגמרי.
 > משלים את [PLAN_MCP_OAUTH.md](../done/PLAN_MCP_OAUTH.md) ו-[PLAN_MCP_SKILL.md](../done/PLAN_MCP_SKILL.md),
-> [PLAN_CONCIERGE.md](../done/PLAN_CONCIERGE.md), [PLAN_API_PERMISSIONS.md](../done/PLAN_API_PERMISSIONS.md).
+> [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md), [PLAN_API_PERMISSIONS.md](../done/PLAN_API_PERMISSIONS.md).
 
 ---
 

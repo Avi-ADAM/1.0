@@ -1,7 +1,7 @@
 <script>
   /**
    * "This is how your partnership would look on 1lev1" — a rikma draft, before
-   * anything exists (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.4).
+   * anything exists (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.4).
    *
    * Fed by `blueprintToRikmaView` (read-only, nothing private in it). Drawn in
    * the public rikma page's language — the seal, the classic gold & pink doors,

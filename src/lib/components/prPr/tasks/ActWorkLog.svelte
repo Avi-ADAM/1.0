@@ -8,7 +8,7 @@
   import { handoffsOf, lastDone, followUpDescription } from '$lib/acts/handoffs';
 
   /**
-   * The act's work log (docs/tbd/PLAN_AGENT_WORK.md AW3): every report and
+   * The act's work log (docs/inprogress/PLAN_AGENT_WORK.md AW3): every report and
    * "not yet" in order, with what changed, the links, how to check it, and
    * what is left. The verify steps of the standing done report are put first
    * for the validator it waits on. What is left can be opened as a task of its

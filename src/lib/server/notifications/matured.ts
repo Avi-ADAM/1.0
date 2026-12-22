@@ -1,5 +1,5 @@
 /**
- * Telling people what a silence did (docs/inprogress/PLAN_REALTIME_MIGRATION.md
+ * Telling people what a silence did (docs/done/PLAN_REALTIME_MIGRATION.md
  * §6.5, N5).
  *
  * Silence is consent: when a clock runs out, the version on the table is

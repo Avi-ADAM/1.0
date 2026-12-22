@@ -1,5 +1,5 @@
 /**
- * "What the agent sees" (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3).
+ * "What the agent sees" (docs/inprogress/PLAN_AGENT_WORK.md, AW2 wave 3).
  *
  * The context tab shows a member exactly what an agent connected with *their*
  * key, scoped to this rikma, gets back — by running the same tools under the

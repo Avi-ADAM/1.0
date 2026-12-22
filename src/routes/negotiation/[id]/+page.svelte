@@ -6,7 +6,7 @@
   every negotiation runs there now: the app links out to it through
   $lib/func/negoBridge.js (`/negotiation/bridge`, `/negotiation/<id>` on the
   consensus host), never to this page. Do not wire new flows, realtime scopes or
-  notifications to it (docs/inprogress/REALTIME_TRACKING.md — skipped on purpose).
+  notifications to it (docs/done/REALTIME_TRACKING.md — skipped on purpose).
 -->
 
 <script>

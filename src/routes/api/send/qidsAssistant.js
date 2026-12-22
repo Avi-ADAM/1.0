@@ -1,4 +1,4 @@
-// Assistant sessions (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §8–9). Spread into
+// Assistant sessions (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §8–9). Spread into
 // `qids` in qids.js; dependency-free for the same reason qids.js is.
 //
 // Every one of these is serviceAdmin-only in qidsAccess.js. The collection is

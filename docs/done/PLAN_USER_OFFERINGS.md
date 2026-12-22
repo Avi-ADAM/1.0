@@ -1,8 +1,8 @@
 # תכנית היצע אישי — משאבים, משימות ומוצרים של משתמש יחיד (User Offerings)
 
 > תכנית בלבד — בלי קוד. נכתב: 2026-07-09.
-> משלים את [PLAN_ONBOARDING.md](./PLAN_ONBOARDING.md), [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md),
-> [PLAN_COMPLEX_PRODUCTS.md](./PLAN_COMPLEX_PRODUCTS.md) ו-[PLAN_DISCOVERY_MAP.md](./PLAN_DISCOVERY_MAP.md) — לא מחליף.
+> משלים את [PLAN_ONBOARDING.md](./PLAN_ONBOARDING.md), [PLAN_CONCIERGE.md](../inprogress/PLAN_CONCIERGE.md),
+> [PLAN_COMPLEX_PRODUCTS.md](../inprogress/PLAN_COMPLEX_PRODUCTS.md) ו-[PLAN_DISCOVERY_MAP.md](./PLAN_DISCOVERY_MAP.md) — לא מחליף.
 
 ---
 

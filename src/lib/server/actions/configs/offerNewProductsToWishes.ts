@@ -1,6 +1,6 @@
 /**
  * A new supplier's products → the open wishes they answer
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.6.5, M9).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.6.5, M9).
  *
  * Run by materializeRikmaBlueprint right after a rikma import created its
  * products, as the importing member. The products are re-read through a query

@@ -117,7 +117,7 @@ export function setMcpContext(ctx: McpContext): void {
  * Run `fn` under `ctx` and restore whatever context was there before when it
  * settles — for a call that needs a different identity than the surrounding
  * request (the in-app bot reading the rikma context as a guarded member,
- * docs/tbd/PLAN_AGENT_WORK.md AW2) without clobbering the bot's own context.
+ * docs/inprogress/PLAN_AGENT_WORK.md AW2) without clobbering the bot's own context.
  */
 export function runWithMcpContext<T>(ctx: McpContext, fn: () => Promise<T>): Promise<T> {
   return contextStore.run(ctx, fn);

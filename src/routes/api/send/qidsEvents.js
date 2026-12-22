@@ -1,5 +1,5 @@
 // Rikma events — webinars, workshops, open meetings
-// (docs/inprogress/PLAN_EVENTS_WEBINARS.md). Spread into `qids` in qids.js;
+// (docs/done/PLAN_EVENTS_WEBINARS.md). Spread into `qids` in qids.js;
 // dependency-free for the same reason qids.js is (the scripts import it under
 // plain node).
 //

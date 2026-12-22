@@ -1,7 +1,7 @@
 # איך מוסיפים שפה לאתר — מדריך לסשן
 
 > מדריך קבוע. נבנה מהמסלול של `zh` (2026-12-07), `fr` (2026-12-09) ו־`hi` (2026-12-18) —
-> [PLAN_ZH_LOCALE](./inprogress/PLAN_ZH_LOCALE.md) הוא המפה המלאה, [PLAN_FR_LOCALE](./inprogress/PLAN_FR_LOCALE.md)
+> [PLAN_ZH_LOCALE](./done/PLAN_ZH_LOCALE.md) הוא המפה המלאה, [PLAN_FR_LOCALE](./done/PLAN_FR_LOCALE.md)
 > הוא הגרסה הקצרה. **למה ובאיזה סדר** — [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md).
 >
 > **הרישום האחד:** `src/lib/i18n/locales.js`. כמעט כל רשימת שפות באתר נגזרת ממנו,

@@ -559,7 +559,7 @@ function printStatus() {
 /**
  * Is the clock actually running? Exit 0 when it is, 1 when not, with a line per
  * job either way. deploy's api-switch.sh runs this inside the container after
- * every API deploy (docs/inprogress/PLAN_VPS_ONLY.md V2), so a scheduler that
+ * every API deploy (docs/done/PLAN_VPS_ONLY.md V2), so a scheduler that
  * quietly stopped is found at the next deploy and not at the next missed month.
  *
  * Three ways to be broken, all read from the state file the loop writes:

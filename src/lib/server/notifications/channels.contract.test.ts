@@ -1,11 +1,11 @@
 /**
  * Ratchet: a notification states its `intent`, it does not pick channels
- * (`./intent.ts`, docs/inprogress/PLAN_REALTIME_MIGRATION.md §6).
+ * (`./intent.ts`, docs/done/PLAN_REALTIME_MIGRATION.md §6).
  *
  * LEGACY_CHANNEL_LISTS is every file that still writes a `channels: [...]`
  * literal. It only shrinks: a new file with a literal fails, and a listed file
  * that no longer has one fails too — take it off the list in the same change
- * (and mark the action in docs/inprogress/REALTIME_TRACKING.md).
+ * (and mark the action in docs/done/REALTIME_TRACKING.md).
  */
 
 import { describe, it, expect } from 'vitest';

@@ -52,7 +52,7 @@ function getActionService(): ActionService {
       strapiClient,
       notifier,
       undefined,
-      // Without it no browser-run action published realtime (docs/inprogress/PLAN_REALTIME_MIGRATION.md).
+      // Without it no browser-run action published realtime (docs/done/PLAN_REALTIME_MIGRATION.md).
       realtimeFor(notifier, strapiClient)
     );
   }

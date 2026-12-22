@@ -1,6 +1,6 @@
 /**
  * Limits for the assistant's public doors — prepareSignup and the agent signup
- * screen (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.6, §13.5). Anyone can call them,
+ * screen (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.6, §13.5). Anyone can call them,
  * so each address gets a few tries an hour and the whole platform a daily
  * ceiling; neither ever calls a model, so this bounds rows, not spend.
  *

@@ -2,7 +2,7 @@
  * Action: provideAssignedResource
  *
  * The answer of a member a resource was offered to (createResource
- * `assignedUserId`, docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md). Their Askm carries
+ * `assignedUserId`, docs/done/PLAN_RESOURCE_ASSIGNMENT.md). Their Askm carries
  * no Sp — what they bring is theirs to say — so agreeing *is* saying it: they
  * pick one of their own resources (`spId`) or create one from the need's terms
  * (`create`), and that same click is their yes to the standing round.

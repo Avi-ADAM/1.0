@@ -1,6 +1,6 @@
 /**
  * Action: counterDecision — the move that exists instead of a "no" on a rikma
- * settings Decision (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N2).
+ * settings Decision (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N2).
  *
  * A member who does not want the rikma's name, description, links, restime,
  * code license, values or logo changed the way it was proposed does not veto

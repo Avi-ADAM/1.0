@@ -1,6 +1,6 @@
 /**
  * Rikmas close to a person even when none of them has an open mission that
- * matches (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §6.2, decision §0.1).
+ * matches (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §6.2, decision §0.1).
  *
  * The match-suggestion engine only sees open missions and resources, so a
  * rikma that could use exactly this person — but has not written it down as a

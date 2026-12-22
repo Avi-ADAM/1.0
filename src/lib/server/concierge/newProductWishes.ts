@@ -1,5 +1,5 @@
 /**
- * A new supplier meets the open wishes (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.6.5,
+ * A new supplier meets the open wishes (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.6.5,
  * M9). A wish runs its own matching when it is published; a product created
  * after that was, until now, found only when the wisher pressed "refresh". Here
  * the other direction: the products a rikma import just created are scored

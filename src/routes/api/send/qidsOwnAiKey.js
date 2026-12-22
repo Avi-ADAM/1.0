@@ -1,4 +1,4 @@
-// A member's own AI key for the chat (docs/inprogress/PLAN_OWN_AI_KEY.md): the
+// A member's own AI key for the chat (docs/done/PLAN_OWN_AI_KEY.md): the
 // `ai-key` collection 1.0b adds. `cipher` is an AES-GCM envelope only the site's
 // server opens. Server-only (serviceAdmin in qidsAccess.js), run by
 // $lib/server/ai/ownKey/store — never through sendToSer, which prints answers.

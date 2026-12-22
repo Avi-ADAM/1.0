@@ -1,7 +1,7 @@
 <script>
   /**
    * What the inviter sees after creating a mission with "invite someone new"
-   * (docs/inprogress/PLAN_INVITE_PARTNER_TO_MISSION.md). Whatever happened to the
+   * (docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md). Whatever happened to the
    * email, the link always works — so the card always offers to send it by
    * hand, and never dead-ends. In a rikma that votes there is no link yet
    * (`pendingVote` / `notStored`): the card only says what happens next.

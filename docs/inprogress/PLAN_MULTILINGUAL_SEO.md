@@ -6,9 +6,9 @@
 > המסמך הזה אומר **למה**, **באיזה סדר**, ו**מה צריך לתקן קודם** כדי ששפה שמתווספת
 > גם תימצא בחיפוש, ולא רק תוצג למי שכבר הגיע.
 >
-> רקע: [PLAN_ZH_LOCALE](../inprogress/PLAN_ZH_LOCALE.md), [PLAN_FR_LOCALE](../inprogress/PLAN_FR_LOCALE.md),
-> [PLAN_UGC_TRANSLATION](../inprogress/PLAN_UGC_TRANSLATION.md), [PLAN_EN_READINESS](../inprogress/PLAN_EN_READINESS.md),
-> [PLAN_MARKETING_GLOBAL](./PLAN_MARKETING_GLOBAL.md) §6.1.
+> רקע: [PLAN_ZH_LOCALE](../done/PLAN_ZH_LOCALE.md), [PLAN_FR_LOCALE](../done/PLAN_FR_LOCALE.md),
+> [PLAN_UGC_TRANSLATION](../inprogress/PLAN_UGC_TRANSLATION.md), [PLAN_EN_READINESS](../done/PLAN_EN_READINESS.md),
+> [PLAN_MARKETING_GLOBAL](../tbd/PLAN_MARKETING_GLOBAL.md) §6.1.
 
 ---
 

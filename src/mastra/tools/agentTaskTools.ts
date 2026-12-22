@@ -1,5 +1,5 @@
 /**
- * The task loop for an outside agent — docs/tbd/PLAN_AGENT_WORK.md, AW1.
+ * The task loop for an outside agent — docs/inprogress/PLAN_AGENT_WORK.md, AW1.
  *
  * A developer tells their coding agent "there is a new task in the rikma, take
  * it": the agent lists what waits for them (listMyTasks), reads everything

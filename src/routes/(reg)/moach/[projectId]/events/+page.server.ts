@@ -6,7 +6,7 @@ import { eventPath } from '$lib/events/model';
 import { readRikmaIdentity } from '$lib/server/rikmaPublic/loadRikmaPage.js';
 
 /**
- * The rikma's events tab (docs/inprogress/PLAN_EVENTS_WEBINARS.md §7). Membership is
+ * The rikma's events tab (docs/done/PLAN_EVENTS_WEBINARS.md §7). Membership is
  * enforced by the `[projectId]` layout; the event qids are service-only, so
  * they are read here after `parent()`.
  */

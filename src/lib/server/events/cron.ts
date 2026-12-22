@@ -1,5 +1,5 @@
 /**
- * The events clock (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.2, W3) —
+ * The events clock (docs/done/PLAN_EVENTS_WEBINARS.md §5.2, W3) —
  * `/api/cron/events`, every 5 minutes.
  *
  * One pass:

@@ -159,7 +159,7 @@ describe('plainExcerpt', () => {
   });
 });
 
-// N5 (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md): the dates are terms of the
+// N5 (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md): the dates are terms of the
 // version, negotiated with the price.
 describe('dates on the table', () => {
   const S = '2026-12-10T00:00:00.000Z';

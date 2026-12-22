@@ -1,5 +1,5 @@
 /**
- * The profile as a living list (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §6):
+ * The profile as a living list (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §6):
  * skills, roles, ways of working, values and the resources a member brings.
  *
  * Seeded from what is already on the profile (`applied`) and from a text or CV

@@ -1,6 +1,6 @@
 /**
  * What each silence maturation says, and to whom (N5,
- * docs/inprogress/PLAN_REALTIME_MIGRATION.md §6.5). Pure — the timegrama
+ * docs/done/PLAN_REALTIME_MIGRATION.md §6.5). Pure — the timegrama
  * handlers call one of these with the names and ids they already read and pass
  * the result to `tellMatured`; the tests pin recipients and intents.
  *
@@ -476,7 +476,7 @@ export function maapSettled(p: { projectId: Id; name: string }): MaturedNotice {
 
 /**
  * A cycle whose clock ran out without the responsible member's signature (D1,
- * docs/tbd/TIMEGRAMA_REMINDERS.md R1). Nothing matured — only they know what
+ * docs/inprogress/TIMEGRAMA_REMINDERS.md R1). Nothing matured — only they know what
  * was spent, so their silence cannot settle it — and without this the cycle
  * just sits open with nobody aware it is waiting on them.
  */
@@ -567,7 +567,7 @@ export function askwantApproved(p: { requesterId: Id; name?: string | null; unan
 
 /**
  * A request to receive a service whose clock ran out with no member's yes
- * (D2, docs/tbd/TIMEGRAMA_REMINDERS.md R3). Nothing matured and nothing was
+ * (D2, docs/inprogress/TIMEGRAMA_REMINDERS.md R3). Nothing matured and nothing was
  * refused — the rikma just did not answer in time — so the door stays open:
  * the link is the requester's own page for the request, with "ask again".
  */

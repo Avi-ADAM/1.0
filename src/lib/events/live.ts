@@ -1,5 +1,5 @@
 /**
- * The host's live screen during the workshop (docs/inprogress/PLAN_EVENTS_WEBINARS.md
+ * The host's live screen during the workshop (docs/done/PLAN_EVENTS_WEBINARS.md
  * §6, W4). Pure: which date is "now", and who needs a hand first.
  */
 

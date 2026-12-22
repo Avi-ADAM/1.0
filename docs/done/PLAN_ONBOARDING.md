@@ -1,7 +1,7 @@
 # תכנית הרשמה ואונבורדינג — Fast Signup + Branched Onboarding
 
 > נכתב: 2026-05-19
-> משלים את [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md) ואת [PLAN_COMPLEX_PRODUCTS.md](./PLAN_COMPLEX_PRODUCTS.md) — לא מחליף.
+> משלים את [PLAN_CONCIERGE.md](../inprogress/PLAN_CONCIERGE.md) ואת [PLAN_COMPLEX_PRODUCTS.md](../inprogress/PLAN_COMPLEX_PRODUCTS.md) — לא מחליף.
 > מטרה: לפתוח את הדלת מהר ככל האפשר (פתיחת חשבון = מייל+סיסמה בלבד), ואז להפנות את המשתמש למסלול אונבורדינג מותאם לסוג הספק שהוא — כדי שהקונסיירז' יוכל לשדך אותו לפרויקטים ולקוחות תוך דקות, לא ימים.
 
 ---

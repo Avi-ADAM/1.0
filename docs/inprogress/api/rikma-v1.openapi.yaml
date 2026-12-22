@@ -1,0 +1,1944 @@
+# OpenAPI 3.1 — 1lev1 Rikma API (v1)
+#
+# DRAFT / הצעה בלבד — נכון ל-2026-10-18.
+# **ממומש:** /me, /r/{rikma}, /r/{rikma}/products(+{productId}), /categories,
+#   /r/{rikma}/options, /r/{rikma}/{sales,tasks}, ו-legacy /sales,/tasks.
+#   POST /r/{rikma}/orders, GET /orders/{ref}, POST /orders/{ref}/cancel
+#   (S3, 2026-10-18), ו-webhooks order.* / variant.stockChanged.
+#   GET /r/{rikma}/promotions, POST /r/{rikma}/cart/quote, `salePrice` /
+#   `promotion` על מוצר ווריאנט, `promotionId` על שורת הזמנה, ו-webhooks
+#   promotion.* (PLAN_SHOP_PROMOTIONS P4, 2026-10-25).
+#   `customerRef` על הזמנה + GET /r/{rikma}/orders?customerRef&updatedSince
+#   (PLAN_EXTERNAL_SUBSCRIPTIONS S1–S2, 2026-12-06; 503 CUSTOMER_REF_NOT_READY
+#   עד שהעמודה נפרסת ב-1.0b).
+#   `delivered`, `grant`, `holderUserId` על POST /orders (S3–S5, 2026-12-06).
+#   `customerRef` על מכירה: ב-POST /sales, GET /r/{rikma}/sales?customerRef|untagged,
+#   PATCH /r/{rikma}/sales/{saleId} לתיוג מכירות קיימות (S6, 2026-12-06; 503
+#   CUSTOMER_REF_NOT_READY עד שהעמודה נפרסת ב-1.0b).
+# **טרם ממומש:** /changes (Phase 2), /discover/products (Phase 3).
+# **Webhooks של הזמנות** (על `api-key.callback_url`, חתומים כמו של מטלות):
+#   order.paid · order.oversold · order.statusChanged · variant.stockChanged.
+#   הגוף: `{ event, at, projectId, data }`, ו-`data` הוא `Order` (בלי הקונה) או
+#   `{ productId, variantId, quant, changed }`. נשלחים רק למפתח עם `orders:*`
+#   (`variant.stockChanged` גם ל-`products:read`) — מנוי "לכל האירועים" של
+#   מפתח מטלות לא מתחיל לקבל מכירות.
+# **Webhooks של מבצעים:** promotion.started · promotion.paused · promotion.ended.
+#   הגוף: `{ event, at, projectId, data: { id, status, endedReason } }` — דחיפה
+#   לרענן את `GET /promotions` ואת עמודי המוצר, לא העתק של הקטלוג. נשלחים
+#   למפתח עם `products:read` או `orders:*`.
+# **/orders הוא הזמנה ששולמה** (PLAN_SHOP_CUSTOMER_EXPERIENCE החלטות 5–6):
+#   הקונה משלם באתר, והשרת של האתר מדווח אחרי אישור ספק התשלום. בקשת רכש
+#   למוצר `quote` (Sheirutpend + צ'אט) היא S3b ואינה חלק מהחוזה הזה.
+# מלווה את docs/inprogress/PLAN_HEADLESS_PRODUCTS_API.md ומשמש כמקור האמת לחוזה:
+# ממנו ייווצרו דף /docs/api, טיפוסי TypeScript ללקוח, ו-collection ל-Postman.
+#
+# הקובץ הזה מתאר את **כל** משטח ה-API של רקמה — קריאה (קטלוג) וגם כתיבה
+# (דיווח מכירות, מטלות), כי הכתובת של כולם אחת: /api/v1/r/{rikma}/…
+# הקובץ נקרא פעם products-v1; שונה-שם כשהסתבר שהמשטח אינו רק מוצרים.
+#
+# ── מורשת (legacy) — מיושן, נסגר §5.8 ──────────────────────────────────────
+# /api/v1/sales · /api/v1/tasks · /api/v1/tasks/{externalId} כבר רצים אצל
+# לקוחות, ומסומנים כאן `deprecated: true`. אנחנו שולטים בכל הצרכנים, ולכן הם
+# עוברים לכתובות הרקמה. **רק הכתובת משתנה** — payload, קודים, אידמפוטנטיות
+# והסכמת מחזיק-הכסף זהים. חלון: Deprecation/Sunset + wrapper שמגיש בפועל,
+# ואחריו 410 Gone עם Link ל-successor.
+#
+# ── העיקרון: הכתובת היא הרקמה, לא פילטר ────────────────────────────────────
+# רקמה היא ה-tenant, ה-scope של המפתח, והיחידה שמנהלת מוצרים. לכן משטח ה-delivery
+# יושב תחתיה — /api/v1/r/{rikma}/products — ולא כ-?rikma= על אוסף גלובלי.
+# שתי עדשות, בשמות מפורשים:
+#   • חנות  — /api/v1/r/{rikma}/…        (ראשי: האתר של הרקמה)
+#   • שוק    — /api/v1/discover/products (משני: כל המוצרים המפורסמים בפלטפורמה)
+#
+# ── כללי ברזל (מתוך המסמך) ─────────────────────────────────────────────────
+#   • projectId נגזר מהמפתח *וגם* מהנתיב; אי-התאמה ⇒ 403 (שני מקורות בלתי-תלויים).
+#   • מוצר שאינו של הרקמה שבנתיב ⇒ 404 (לא 403 — לא חושפים קיום).
+#   • כל תשובה עוברת דרך projector ציבורי (whitelist), לא מסננת GraphQL גלם.
+#   • אסור שייצאו: marginPct, estimatedPrice, entryCurrency/entryRate,
+#     המתכון (matanot_recipe_*), tosplits, holderStatus, ratson/nego/decision,
+#     hideFromDiscovery, appruved, status_of_voting, formerSlugs.
+#   • פתרון הכתובת זהה לזה של הדף: slugFromPath (301 על איות), findBySlug
+#     (301 על שם קודם), 404 אחרת. אותו קוד — לא שכפול.
+#     ⚠ 301 רק ב-GET. POST (sales/tasks/orders) לעולם לא מופנה — איות שונה או
+#     שם קודם של רקמת המפתח מוגשים כרגיל + X-1lev1-Rikma-Canonical.
+#   • רקמה שלא קיימת ⇒ 404 (קיום רקמה ציבורי ממילא). עם מפתח, רקמה קיימת
+#     שאינה רקמת המפתח ⇒ 403 RIKMA_MISMATCH. מפתח ברמת משתמש (בלי רקמה) ⇒
+#     403 KEY_NOT_SCOPED.
+#   • Cache-Control: public רק לבקשה אנונימית; עם מפתח ⇒ private, no-cache.
+#     תמיד Vary: Authorization, Origin.
+#   • חנות = דף הרקמה (כולל hideFromDiscovery); שוק = /gift (בלי). אין exposeToApi.
+#   • יומן התיקונים: PLAN_HEADLESS_PRODUCTS_API.md §12.
+#
+# ── v1.1 (וריאנטים, גלריה, אפשרויות, הזמנות) ──────────────────────────────
+# הצרכן של גרסה זו הוא חנות: הוא צריך לבחור מידה וצבע, לראות מחיר ומלאי
+# מתעדכנים, לקבל גלריה, לדעת מה מותר למכור בקופה שלו (`checkout`) ולדווח
+# הזמנה ששולמה. המקור: PLAN_SHOP_CUSTOMER_EXPERIENCE
+# (§5 לחוזה, §6 לסכמה ב-1.0b). שלוש הבטחות ששווה לבדוק:
+#   • תוספתי בלבד — `price` נשאר מחיר הבסיס, `quant` נשאר סמנטיקת המלאי,
+#     `images` היה מערך של תמונה אחת והוא נשאר מערך;
+#   • ה-DTO **מחשב** וריאנטים/זמינות מהשורות עצמן כשהועמסו, ונופל לשדות
+#     הנגזרים (`priceRange`, `availability`) כשלא — ולעולם לא ממציא מספר;
+#   • כל השדות החדשים ריקים כל עוד הסכמה לא נפרסה (הקוד מזהה זאת לבד),
+#     ולכן פריסת ה-API יכולה להקדים את פריסת Strapi.
+#
+# ── לשמור על מודעות (§11 במסמך) ────────────────────────────────────────────
+#   1. המחיר אינו סופי: pricingMode=quote ⇒ price=null; מוצר מורכב מתומחר לפי
+#      מתכון (hoursPerUnit/ratePerHour/costShape, priceMode=atCost) ולפי צריכה
+#      בפועל (SheirutFulfillment.atCostEntries / consumedMissionHours).
+#   2. מכירה מייצרת עבודה: אישור בקשת רכש (createSheirutFromPending) יוצר
+#      Mesimabetahalich + Act לחבר שאחראי, ו-Maap למשאבים — כלומר "הזמנה"
+#      היא טריגר ביצוע, לא שורת נתונים. webhooks עתידיים: fulfillment.*.
+#   אף אחד מהשניים אינו דורש שינוי ב-MVP — רק אסור שהחוזה יבטיח אחרת.
+
+openapi: 3.1.0
+info:
+  title: 1lev1 Rikma API
+  version: 1.1.0-draft
+  description: |
+    משטח ה-API של רקמה אחת: קריאת הקטלוג לשימוש באתר החיצוני שלה, דיווח
+    מכירות ומטלות פנימה. ציבורי לקריאה של מוצרים `published`; מפתח API
+    (scoped לרקמה) מרחיב מכסה, חושף טיוטות ומאפשר כתיבה.
+    פתוח גם גלובלי כמשטח משני (`/discover`), ו-`/me` לזיהוי המפתח.
+  contact:
+    name: 1lev1
+    url: https://www.1lev1.com
+servers:
+  - url: https://www.1lev1.com
+    description: Production
+  - url: https://{rikma}.1lev1.com
+    description: S2 — כתובת הרקמה (PLAN_RIKMA_SUBDOMAINS); אז הקידומת `/r/{rikma}` נעלמת
+    variables:
+      rikma:
+        default: haohel
+        description: ה-slug של הרקמה
+tags:
+  - name: shop
+    description: החנות של רקמה — המשטח הראשי
+  - name: sales
+    description: דיווח מכירות פנימה (מהאתר/הסליקה של הרקמה)
+  - name: tasks
+    description: מטלות — פתיחה חיצונית ומשיכת סטטוס
+  - name: leads
+    description: לידים — מי פנה לרקמה מהאתר, ומה קרה איתו (PLAN_LEADS)
+  - name: discover
+    description: השוק — כל המוצרים המפורסמים (משני)
+  - name: me
+    description: זיהוי המפתח
+  - name: legacy
+    description: מורשת — מיושן, עובר לכתובות הרקמה (§5.8)
+
+security:
+  - {}          # ציבורי — רק מוצרים published
+  - apiKey: []  # מפתח scoped לרקמה
+
+paths:
+  /api/v1/me:
+    get:
+      tags: [me]
+      summary: מי אני — הזהות וההרשאות של המפתח
+      security:
+        - apiKey: []
+      description: |
+        נקודת הפתיחה של כל אינטגרציה: הסוכן של הלקוח מקבל כאן את מזהה הרקמה,
+        ה-slug (ומכאן את כל הכתובות), ה-scopes והמכסה — בלי לשאול אדם.
+      responses:
+        '200':
+          description: זהות המפתח
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      user: { type: object, properties: { id: { type: string }, name: { type: string } } }
+                      rikma: { $ref: '#/components/schemas/RikmaRef' }
+                      scopes: { type: array, items: { type: string } }
+                      quota:
+                        type: object
+                        properties:
+                          limit: { type: integer }
+                          windowSeconds: { type: integer }
+                          remaining: { type: integer }
+                      endpoints: { type: object, additionalProperties: { type: string } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /api/v1/r/{rikma}:
+    get:
+      tags: [shop]
+      summary: הרקמה — הזהות הציבורית שלה, כולל המראה
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      responses:
+        '200':
+          description: הרקמה
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Rikma' }
+        '301': { $ref: '#/components/responses/MovedRikma' }
+        '404': { description: אין רקמה כזו }
+
+  /api/v1/r/{rikma}/products:
+    get:
+      tags: [shop]
+      summary: הקטלוג של הרקמה
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Query'
+        - $ref: '#/components/parameters/Seller'
+        - $ref: '#/components/parameters/Category'
+        - $ref: '#/components/parameters/MinPrice'
+        - $ref: '#/components/parameters/MaxPrice'
+        - $ref: '#/components/parameters/Currency'
+        - $ref: '#/components/parameters/Available'
+        - $ref: '#/components/parameters/HasVariants'
+        - $ref: '#/components/parameters/Sku'
+        - $ref: '#/components/parameters/OptionSize'
+        - $ref: '#/components/parameters/KindOf'
+        - $ref: '#/components/parameters/Lat'
+        - $ref: '#/components/parameters/Lng'
+        - $ref: '#/components/parameters/Radius'
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Fields'
+        - $ref: '#/components/parameters/Expand'
+        - $ref: '#/components/parameters/Status'
+        - $ref: '#/components/parameters/UpdatedSince'
+        - $ref: '#/components/parameters/Draft'
+      responses:
+        '200':
+          description: רשימת מוצרים של הרקמה
+          headers:
+            Cache-Control:
+              schema: { type: string }
+              example: public, s-maxage=60, stale-while-revalidate=300
+              description: |
+                `public, s-maxage=60, stale-while-revalidate=300` לבקשה אנונימית בלבד.
+                בקשה עם מפתח ⇒ `private, no-cache` (יכולה לכלול טיוטות).
+            Vary:
+              schema: { type: string }
+              example: Authorization, Origin
+            ETag:
+              schema: { type: string }
+            X-1lev1-Api-Version:
+              schema: { type: string }
+            X-1lev1-Rikma-Canonical:
+              schema: { type: string }
+              description: קיים כשהנתיב אינו הכתובת הקנונית (אחרי 301 ב-GET, או בהגשה ישירה ב-POST)
+            RateLimit-Remaining:
+              schema: { type: integer }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProductList' }
+        '301': { $ref: '#/components/responses/MovedRikma' }
+        '304': { description: לא השתנה (If-None-Match) }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/r/{rikma}/products/{productId}:
+    get:
+      tags: [shop]
+      summary: מוצר בודד בתוך הרקמה
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: productId
+          in: path
+          required: true
+          description: מזהה מספרי; בעתיד גם `externalKey` ידידותי (§9.10)
+          schema: { type: string }
+        - $ref: '#/components/parameters/Locale'
+        - $ref: '#/components/parameters/Expand'
+        - $ref: '#/components/parameters/PreviewToken'
+      responses:
+        '200':
+          description: |-
+            המוצר. כאן `variants[]` **תמיד** מלא (§5.1) — זה העמוד שהקונה בוחר
+            בו, וכל בחירה חייבת לעדכן מחיר, מלאי ותמונות בלי קריאה נוספת.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data: { $ref: '#/components/schemas/Product' }
+        '404': { description: 'אין מוצר כזה, או שאינו של הרקמה שבנתיב' }
+
+  /api/v1/r/{rikma}/categories:
+    get:
+      tags: [shop]
+      summary: הקטגוריות שיש להן מוצרים ברקמה
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: קטגוריות
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                        productsCount: { type: integer }
+
+  /api/v1/r/{rikma}/options:
+    get:
+      tags: [shop]
+      summary: צירי האפשרויות של הרקמה — מה שהחנות מציירת כסרגל סינון
+      description: |-
+        ציר וערכיו, עם מספר המוצרים שהקורא **רשאי לראות** מאחורי כל ערך.
+        ערך עם `products: 0` אינו מוחזר (סינון שמוביל לחנות ריקה הוא סינון
+        שבור), וציר בלי ערכים אינו מוחזר. המונים נספרים משורות הווריאנטים —
+        אותו מקור שהסינון `?option.<key>=<value>` קורא ממנו — כך שהמספר
+        שהקונה רואה הוא המספר שהוא יקבל.
+        אין פרמטרים: זו ניווט, לא משטח חיפוש.
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: הצירים והערכים
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [rikma, options]
+                properties:
+                  rikma: { $ref: '#/components/schemas/RikmaRef' }
+                  options:
+                    type: array
+                    items: { $ref: '#/components/schemas/OptionAxis' }
+        '301': { $ref: '#/components/responses/MovedRikma' }
+        '304': { description: לא השתנה (If-None-Match) }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: אין רקמה כזו }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/r/{rikma}/changes:
+    get:
+      tags: [shop]
+      summary: מה השתנה מאז — סנכרון אינקרמנטלי למטמון של הלקוח
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: since
+          in: query
+          required: true
+          schema: { type: string, format: date-time }
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: רשימת שינויים
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        change: { type: string, enum: [created, updated, published, archived, deleted] }
+                        changedFields: { type: array, items: { type: string } }
+                        updatedAt: { type: string, format: date-time }
+                        product: { $ref: '#/components/schemas/Product' }
+                  meta:
+                    type: object
+                    properties:
+                      nextSince: { type: string, format: date-time }
+
+  /api/v1/r/{rikma}/promotions:
+    get:
+      tags: [shop]
+      summary: המבצעים הפעילים והמתוזמנים של הרקמה
+      description: |-
+        לבאנר ולעמוד "מבצעים" באתר (PLAN_SHOP_PROMOTIONS §5.2). רק מה שהרקמה
+        הסכימה לו — הצעות, מבצעים מושהים ומבצעים שהסתיימו אינם כאן. המחיר של
+        מבצע על פריט הוא `salePrice` על המוצר; מה שעגלה משלמת — `POST /cart/quote`.
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      responses:
+        '200':
+          description: המבצעים
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  rikma: { $ref: '#/components/schemas/RikmaRef' }
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Promotion' }
+
+  /api/v1/r/{rikma}/cart/quote:
+    post:
+      tags: [shop]
+      summary: כמה העגלה עולה — מבצעים ומשלוח
+      description: |-
+        **1lev1 מתמחר, האתר שואל** (PLAN_SHOP_PROMOTIONS §5.2) — כדי שלא יהיו
+        שני מנועים שיסטו. מחירי המחירון נקראים מהשורות של הרקמה; `unitPrice`
+        שנשלח מתעלמים ממנו. שואלים בעמוד העגלה, ושוב בשרת של האתר רגע לפני
+        התשלום — התשובה השנייה היא מה שנגבה. את `promotionId` של כל שורה מחזירים
+        ב-`POST /orders`, כך שקונה שהתחיל לשלם רגע לפני סוף המבצע שומר על המחיר.
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [lines]
+              properties:
+                lines:
+                  type: array
+                  maxItems: 50
+                  items:
+                    type: object
+                    required: [productId, quantity]
+                    properties:
+                      productId: { type: string }
+                      variantId: { type: string }
+                      quantity: { type: integer, minimum: 1 }
+                      lineId: { type: string, maxLength: 64, description: מזהה שורת העגלה של האתר — חוזר כמו שהוא }
+                address:
+                  type: object
+                  properties:
+                    country: { type: string }
+                    city: { type: string }
+                    zip: { type: string }
+      responses:
+        '200':
+          description: העגלה מתומחרת
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CartQuote' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { description: 'PRODUCT_NOT_FOUND / VARIANT_NOT_FOUND — עם אינדקס השורה' }
+        '409': { description: 'NOT_CHECKOUTABLE / VARIANT_REQUIRED — אותם קודים של POST /orders' }
+
+  /api/v1/r/{rikma}/orders:
+    post:
+      tags: [shop]
+      summary: הזמנה ששולמה — מהשרת של האתר, אחרי אישור ספק התשלום (§5.4)
+      description: |-
+        הקונה שילם **באתר**, אצל ספק התשלום של האתר. רק אחרי שהספק אישר
+        (webhook / IPN), **השרת** של האתר מדווח כאן את ההזמנה: שורות עם מוצר
+        ווריאנט, מה שנגבה ליחידה, פרטי קונה ומשלוח. אנחנו לא סולקים.
+
+        מה נוצר, בפעולה אחת (`createPaidOrder`): `order` בסטטוס `paid` עם
+        `order-line` לכל שורה (snapshot של שם, וריאנט, SKU ותמונה); `Sale` לכל
+        שורה בסכום ששולם בפועל, `holderStatus:'self'` — בעל המפתח הוא מחזיק
+        הכסף, ולכן המכירה נספרת מיד בלי אישור ידני; והמלאי יורד (וריאנט ומוצר).
+
+        **מהשרת בלבד.** מפתח `orders:create` מייצר מכירות שמשנות יתרות ואחוזים;
+        בדפדפן הוא גלוי לכל אחד, ו-`allowed_origins` לא מגן מחוץ לדפדפן. לכן
+        בקשה עם כותרת `Origin` (דפדפן שולח אותה תמיד, `fetch` של שרת לא) נדחית
+        ב-`403 ORIGIN_NOT_ALLOWED`, ול-endpoint אין CORS ואין `OPTIONS`.
+
+        **מה במכוון לא נדחה** — הכסף כבר נגבה: מלאי שלא הספיק, וריאנט
+        `active=false`, כמות מחוץ ל-`minOrder`/`maxOrder`. ההזמנה נרשמת עם
+        `oversold: true` ו/או הערה, והרקמה מקבלת התראה. המלאי יכול לרדת מתחת לאפס.
+
+        אידמפוטנטיות: `externalId` (מזהה העסקה אצל ספק התשלום) + הרקמה. אותו
+        מזהה עם אותו גוף ⇒ 200 `duplicated:true`; עם גוף אחר ⇒ 409.
+        אטומיות: שורה אחת פסולה ⇒ שום דבר לא נכתב.
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OrderRequest' }
+      responses:
+        '201':
+          description: ההזמנה נרשמה
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderAccepted' }
+        '200':
+          description: "אותו `externalId` עם אותו גוף כבר נקלט — מוחזרת ההזמנה הקיימת עם `duplicated: true`"
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OrderAccepted' }
+        '400':
+          description: שגיאות שדה, עם `details.lines[]`
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404':
+          description: '`PRODUCT_NOT_FOUND` (לא של הרקמה / טיוטה / בארכיון) או `VARIANT_NOT_FOUND` (וריאנט שאינו של המוצר)'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '409':
+          description: |-
+            `NOT_CHECKOUTABLE` — מוצר שאינו `checkout` (`quote`/`estimated`);
+            `VARIANT_REQUIRED` — מוצר עם וריאנטים ושורה בלי `variantId`;
+            `EXTERNAL_ID_CONFLICT` — אותו `externalId` עם גוף אחר.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '502':
+          description: |-
+            `UPSTREAM_ERROR` — הכתיבה נעצרה באמצע. לשלוח שוב עם אותו `externalId`:
+            ההזמנה ממשיכה מהמקום שבו נעצרה, ושורה שכבר נרשמה לא נרשמת פעמיים.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '503':
+          description: '`SHOP_NOT_READY` — סכמת החנות עוד לא נפרסה בשרת הזה'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+    get:
+      tags: [shop]
+      summary: רשימת הזמנות — לפי לקוח ו/או לפי שינוי (scope orders:read)
+      description: |-
+        ההזמנות של הרקמה, מהשינוי הישן לחדש (`updatedAt`, ואז `id`). שני שימושים:
+
+        - **כל התשלומים של לקוח אחד:** `?customerRef=u_42` — מה שנשלח
+          ב-`customerRef` של `POST /orders`. כך מערכת מנויים מחשבת עד מתי המנוי בתוקף.
+        - **סנכרון:** `?updatedSince=<iso>` ואז `cursor` עד ש-`nextCursor` הוא null.
+          תופס ביטול / החזר / "שולם" שנעשו בתוך 1lev1 — גיבוי ל-webhook שלא הגיע.
+
+        `cursor` הוא keyset ולא offset: הזמנה שמשתנה באמצע הסנכרון עוברת לסוף,
+        ושום דבר לא מדולג. אותו מבנה של `GET /orders/{ref}` — בלי פרטי הקונה.
+        **מהשרת בלבד** (בקשה עם `Origin` נדחית).
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: customerRef
+          in: query
+          schema: { type: string, maxLength: 64 }
+        - name: updatedSince
+          in: query
+          schema: { type: string, format: date-time }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+          description: ה-`nextCursor` של העמוד הקודם
+      responses:
+        '200':
+          description: עמוד של הזמנות
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, nextCursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Order' }
+                  nextCursor: { type: [string, 'null'] }
+        '400': { description: 'VALIDATION — כל הבעיות בפרמטרים בבת אחת' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
+
+  /api/v1/r/{rikma}/orders/{ref}:
+    get:
+      tags: [shop]
+      summary: מעקב הזמנה (scope orders:read)
+      description: |-
+        סטטוס ושורות — **בלי פרטי הקונה** (שם, טלפון, מייל, כתובת): האתר כבר
+        יודע אותם, והם גלויים רק לחברי הרקמה במסך ההזמנות.
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - $ref: '#/components/parameters/OrderRef'
+      responses:
+        '200':
+          description: מצב ההזמנה
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: אין הזמנה כזו ברקמה הזו }
+
+  /api/v1/r/{rikma}/orders/{ref}/cancel:
+    post:
+      tags: [shop]
+      summary: ביטול / החזר (scope orders:create)
+      description: |-
+        האתר החזיר לקונה את הכסף. בעל המפתח הוא מחזיק ההזמנה, ולכן ההחזר שלו
+        לדווח (`cancelOrder`). מה קורה לכל מכירה של ההזמנה:
+        - **עוד לא בשום חלוקה** — המחזיק מתקן את הדיווח העצמי שלו ל-0 (סכום
+          ויחידות), והסכום המקורי נשמר בהערת המכירה. לא מחיקה.
+        - **כבר בחלוקה** (מוצעת או שאושרה) — לא משתנה בשקט. הרקמה מקבלת התראה
+          ומיישבת את ההחזר כמו כל החלטה אחרת (`refunds.leftForRikma`).
+        המלאי חוזר כברירת מחדל רק להזמנה שלא נשלחה (`restock` דורס).
+        בטוח לשלוח שוב: ביטול חוזר משלים את מה שחסר, מחזיר
+        `alreadyCancelled: true`, ולעולם לא מחזיר מלאי פעמיים.
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - $ref: '#/components/parameters/OrderRef'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: { type: string, description: לתצוגה במסך ההזמנות ובהערות המכירות }
+                restock:
+                  type: boolean
+                  description: להחזיר את הפריטים למלאי. ברירת מחדל — רק כשההזמנה עוד לא נשלחה
+      responses:
+        '200':
+          description: ההזמנה בוטלה (או כבר הייתה מבוטלת)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  orderRef: { type: string }
+                  status: { type: string, enum: [cancelled] }
+                  alreadyCancelled: { type: boolean, description: 'ביטול חוזר — שום דבר לא זז פעמיים' }
+                  restocked: { type: boolean }
+                  refunds:
+                    type: object
+                    properties:
+                      reset: { type: integer, description: מכירות שאופסו בידי המחזיק }
+                      leftForRikma: { type: integer, description: 'מכירות שכבר בחלוקה — הרקמה מיישבת' }
+        '403':
+          description: '`NOT_HOLDER` — רק מחזיק ההזמנה מחזיר את כספה; או כל סירוב של מפתח'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '404': { description: אין הזמנה כזו ברקמה הזו }
+        '409':
+          description: '`ORDER_CANCELLED` — לא אמור לקרות בביטול (ביטול חוזר הוא 200), שמור לשלמות'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/r/{rikma}/sales:
+    post:
+      tags: [sales]
+      summary: דיווח מכירה — מהאתר/הסליקה של הרקמה
+      description: |
+        אותו מסלול בדיוק כמו הדיווח הפנימי במוח: `createSale` — מפחית מלאי,
+        מטפל ב-`monter`, ומפעיל הסכמת מחזיק-הכסף (`saleClaim`) כשהמדווח אינו
+        מחזיק הכסף. `holderStatus:'open'` בתשובה אינו שגיאה אלא "ממתין להסכמה".
+        אידמפוטנטיות: אותו `externalId` ⇒ `duplicated:true` (סליקות עושות retry).
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SaleReport' }
+            examples:
+              simple:
+                value: { productId: '1842', holderUserId: '45', amount: 320, quantity: 1, externalId: 'order_8811' }
+              subscription:
+                value: { productId: '1842', holderUserId: '45', amount: 320, startDate: '2026-11-01T00:00:00Z', finishDate: '2027-11-01T00:00:00Z', externalId: 'sub_552' }
+      responses:
+        '201':
+          description: המכירה נרשמה
+          headers:
+            X-1lev1-Api-Version: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SaleReported' }
+        '200':
+          description: אותו externalId כבר דווח — לא נוצרה מכירה שנייה
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SaleReported' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: המוצר אינו של הרקמה שבנתיב }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — נשלח customerRef והעמודה עוד לא נפרסה' }
+    get:
+      tags: [sales]
+      summary: רשימת מכירות — לפי לקוח, לא מתויגות, או לפי שינוי (scope orders:read או sales:report)
+      description: |-
+        מכירות הרקמה, מהשינוי הישן לחדש (`updatedAt`, ואז `id`). כולל מכירות שדווחו
+        ידנית במוח — שאינן הזמנות ולכן לא מופיעות ב-`GET /orders`. בלי הכנסות
+        הפלטפורמה (site-share, stake) ובלי ההערה הפנימית של המכירה.
+
+        - **כל המכירות של לקוח אחד:** `?customerRef=u_42`.
+        - **מה שעוד לא שויך:** `?untagged=true` — ואז `PATCH /sales/{saleId}` לכל אחת.
+          בלי שורות של הזמנות: הלקוח שלהן הוא ה-`customerRef` של ההזמנה.
+
+        **בלי ספירה כפולה:** מכירה עם `orderRef` היא שורה בהזמנה, והתשלום שלה כבר
+        מופיע ב-`GET /orders`. חישוב תוקף = הזמנות מ-`/orders` + מכירות מ-`/sales`
+        עם `orderRef: null`. (`?updatedSince=` מחזיר את כל המכירות, גם של הזמנות.)
+        - **סנכרון:** `?updatedSince=<iso>` ואז `cursor` עד ש-`nextCursor` הוא null.
+
+        **מהשרת בלבד** (בקשה עם `Origin` נדחית).
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: customerRef
+          in: query
+          schema: { type: string, maxLength: 64 }
+        - name: untagged
+          in: query
+          schema: { type: boolean, default: false }
+          description: רק מכירות בלי customerRef ושאינן שורה בהזמנה. לא יחד עם customerRef
+        - name: updatedSince
+          in: query
+          schema: { type: string, format: date-time }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+        - name: cursor
+          in: query
+          schema: { type: string }
+          description: ה-`nextCursor` של העמוד הקודם
+      responses:
+        '200':
+          description: עמוד של מכירות
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, nextCursor]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Sale' }
+                  nextCursor: { type: [string, 'null'] }
+        '400': { description: 'VALIDATION — כל הבעיות בפרמטרים בבת אחת' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
+
+  /api/v1/r/{rikma}/sales/{saleId}:
+    patch:
+      tags: [sales]
+      summary: תיוג מכירה קיימת בלקוח (scope sales:report או orders:create)
+      description: |-
+        `{ "customerRef": "u_42" }` אומר של מי היה התשלום; `{ "customerRef": null }` מסיר.
+        תיוג מחדש = תיקון, ואותו ערך שוב לא משנה כלום (`changed:false`). רישום בלבד:
+        הסכום, המחזיק, הסכמת המחזיק והחלוקה לא נוגעים — ולכן לא נדרשת הסכמה של אף אחד.
+        המתייג הוא בעל המפתח, באותה פעולה (`setSaleCustomerRef`) שחבר ברקמה מפעיל
+        מטבלת המכירות במוח. מכירה של רקמה אחרת = 404. מכירה שהיא שורה בהזמנה = 409
+        `SALE_IN_ORDER` (עם `details.orderRef`) — הלקוח שלה הוא של ההזמנה, וההזמנה
+        כבר סופרת את התשלום. **מהשרת בלבד.**
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: saleId
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customerRef]
+              properties:
+                customerRef: { type: [string, 'null'], maxLength: 64, pattern: '^[A-Za-z0-9._:@-]+$' }
+      responses:
+        '200':
+          description: המכירה תויגה (או כבר הייתה מתויגת כך)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  saleId: { type: string }
+                  customerRef: { type: [string, 'null'] }
+                  previous: { type: [string, 'null'] }
+                  changed: { type: boolean }
+        '400': { description: VALIDATION }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: 'NOT_FOUND — אין מכירה כזאת ברקמה' }
+        '409': { description: 'SALE_IN_ORDER — המכירה היא שורה בהזמנה; details.orderRef' }
+        '503': { description: 'CUSTOMER_REF_NOT_READY — העמודה עוד לא נפרסה' }
+
+  /api/v1/r/{rikma}/tasks:
+    post:
+      tags: [tasks]
+      summary: פתיחת מטלה (מערכת חיצונית של הרקמה)
+      description: |
+        עובר ב-`createTask`: ההשמה ממתינה לאישור האדם (`myIshur:false`) —
+        שום דבר לא מתחייב בשקט. `projectId` אינו מתקבל מהלקוח; הנתיב והמפתח
+        חייבים להצביע על אותה רקמה.
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TaskDraft' }
+      responses:
+        '201':
+          description: המטלה נוצרה
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaskStatus' }
+        '200':
+          description: אותו externalId כבר קיים
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaskStatus' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: missionId/roleIds אינם של הרקמה שבנתיב }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/r/{rikma}/tasks/{externalId}:
+    get:
+      tags: [tasks]
+      summary: משיכת סטטוס מטלה (סנכרון "עצל", בלי מקבל webhook)
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: externalId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: הסטטוס
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaskStatus' }
+        '404': { description: אין מטלה עם externalId כזה ברקמה }
+
+  /api/v1/r/{rikma}/leads:
+    post:
+      tags: [leads]
+      summary: העברת פנייה של מתעניין (scope leads:create מהשרת, או leads:create:public מטופס בדף)
+      description: |
+        מישהו השאיר פרטים באתר של הרקמה; השרת של האתר מעביר אותם **עם נוסח ההסכמה
+        שהפונה אישר** (`consent` חובה). עובר ב-`createLead`: נשמר ליד, נרשם ביומן,
+        ונפתחת מטלת מעקב לחברי הרקמה (`externalId: lead:<id>`).
+
+        - אותו `externalId` שוב ⇒ `200` עם `duplicated: true, reason: "externalId"`.
+        - אותו טלפון או מייל כמו ליד פתוח ⇒ `200` עם `reason: "sameContact"` — לא נוצר
+          ליד שני; הפנייה נרשמת ביומן של הקיים.
+        - שמירת הליד היא הצעד היחיד שכישלונו מכשיל את הבקשה. מטלה שלא נפתחה מופיעה
+          ב-`warnings` (`TASK_NOT_CREATED`), והליד שמור.
+        - מפתח `leads:create` שנקרא מדפדפן (כותרת `Origin`) ⇒ `403 ORIGIN_NOT_ALLOWED`.
+        - **טופס בדף, בלי שרת** — מפתח `leads:create:public` (PLAN_LEADS §5.2): לבד על המפתח,
+          עם `allowedOrigins`. עובד רק מ-Origin שברשימה (אחרת `403 ORIGIN_NOT_ALLOWED`; מפתח
+          בלי כתובות ⇒ `403 PUBLIC_KEY_NEEDS_ORIGINS`), עד 10 פניות בשעה מכל IP
+          (`429 RATE_LIMITED`), תמיד `source: form`, ושדה `website` מלא (honeypot) ⇒ `201`
+          בלי לשמור. התשובה היא `201 { "success": true }` בלבד — בלי מזהה, בלי מטלה, ובלי לומר
+          אם האדם כבר פנה קודם. ל-endpoint יש `OPTIONS` (preflight) עבור הטופס הזה.
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LeadDraft' }
+      responses:
+        '201':
+          description: הליד נשמר
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeadCreated' }
+        '200':
+          description: אותו externalId, או אותו אדם שפונה שוב
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeadCreated' }
+        '400':
+          description: '`VALIDATION` (עם `details.field`) או `CONSENT_REQUIRED`'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: '`productId` אינו מוצר של הרקמה שבנתיב' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503':
+          description: '`LEADS_NOT_READY` — סכמת הלידים עוד לא נפרסה בשרת הזה'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /api/v1/r/{rikma}/leads/{externalId}:
+    get:
+      tags: [leads]
+      summary: האם חזרו לפונה (scope leads:read)
+      description: |-
+        סטטוס בלבד — **בלי פרטי קשר, בלי יומן ובלי שם האחראי**. מספיק לאתר כדי
+        להראות "פנו אליכם".
+      security:
+        - apiKey: []
+      parameters:
+        - $ref: '#/components/parameters/Rikma'
+        - name: externalId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: הסטטוס
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LeadStatus' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { description: אין ליד עם externalId כזה ברקמה }
+
+  /api/v1/discover/products:
+    get:
+      tags: [discover]
+      summary: השוק — כל המוצרים המפורסמים (מקביל ל-/gift)
+      description: |
+        עדשה משנית. כאן `rikma` הוא **פילטר** (בתוצאה תמיד), כי האוסף על-רקמתי.
+        אין לבנות על זה חנות של רקמה — לכך יש `/api/v1/r/{rikma}/products`.
+        ההבדל בתוכן: כאן מוחרגים מוצרים עם `hideFromDiscovery` (כמו `/gift`);
+        בחנות הם מופיעים (כמו דף הרקמה).
+      parameters:
+        - $ref: '#/components/parameters/RikmaFilter'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Query'
+        - $ref: '#/components/parameters/Category'
+        - $ref: '#/components/parameters/Lat'
+        - $ref: '#/components/parameters/Lng'
+        - $ref: '#/components/parameters/Radius'
+        - $ref: '#/components/parameters/Locale'
+      responses:
+        '200':
+          description: מוצרים
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Product'
+                        - type: object
+                          properties:
+                            rikma: { $ref: '#/components/schemas/RikmaRef' }
+
+  # ─── מורשת (legacy) — מיושן, נסגר לפי §5.8 ────────────────────────────────
+  # קיימים ופועלים היום. אינם מוסרים בבת אחת: ה-wrapper מגיש בפועל בזמן חלון
+  # ההתיישנות ומחזיר Deprecation/Sunset/Link; אחריו 410 Gone עם Link ל-successor.
+  # הצרכנים מועטים ובשליטתנו — לכן ההעברה היא תחזוקה, לא אירוע חיצוני.
+  /api/v1/sales:
+    post:
+      tags: [legacy]
+      deprecated: true
+      summary: '[מיושן] דיווח מכירה — עבר ל-/api/v1/r/{rikma}/sales'
+      description: |
+        זהה לחלוטין ל-`POST /api/v1/r/{rikma}/sales`: הרקמה נגזרת מהמפתח בלבד.
+        אין להטמיע אותו באינטגרציה חדשה; ה-snippets בפאנל כבר מצביעים ל-successor.
+      security:
+        - apiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SaleReport' }
+      responses:
+        '201':
+          description: המכירה נרשמה (עם כותרות ההתיישנות)
+          headers:
+            Deprecation: { $ref: '#/components/headers/Deprecation' }
+            Sunset: { $ref: '#/components/headers/Sunset' }
+            Link: { $ref: '#/components/headers/SuccessorLink' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SaleReported' }
+        '410': { $ref: '#/components/responses/LegacyMoved' }
+  /api/v1/tasks:
+    post:
+      tags: [legacy]
+      deprecated: true
+      summary: '[מיושן] פתיחת מטלה — עברה ל-/api/v1/r/{rikma}/tasks'
+      security:
+        - apiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/TaskDraft' }
+      responses:
+        '201':
+          description: המטלה נוצרה (עם כותרות ההתיישנות)
+          headers:
+            Deprecation: { $ref: '#/components/headers/Deprecation' }
+            Sunset: { $ref: '#/components/headers/Sunset' }
+            Link: { $ref: '#/components/headers/SuccessorLink' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaskStatus' }
+        '410': { $ref: '#/components/responses/LegacyMoved' }
+  /api/v1/tasks/{externalId}:
+    get:
+      tags: [legacy]
+      deprecated: true
+      summary: '[מיושן] סטטוס מטלה — עבר ל-/api/v1/r/{rikma}/tasks/{externalId}'
+      security:
+        - apiKey: []
+      parameters:
+        - name: externalId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: הסטטוס (עם כותרות ההתיישנות)
+          headers:
+            Deprecation: { $ref: '#/components/headers/Deprecation' }
+            Sunset: { $ref: '#/components/headers/Sunset' }
+            Link: { $ref: '#/components/headers/SuccessorLink' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaskStatus' }
+        '410': { $ref: '#/components/responses/LegacyMoved' }
+  # /api/v1/actions — רשימת-ההיתר ההיסטורית (createTask בלבד). המלצה (§5.8):
+  # לסגור יחד עם המעבר; אחרי ש-tasks עומדת בזכות עצמה ו-MCP מכסה סוכנים,
+  # אין לו תפקיד. אין צרכן שאינו שלנו.
+
+components:
+  headers:
+    Deprecation: { schema: { type: string }, example: 'true' }
+    Sunset: { schema: { type: string }, example: 'Thu, 15 Jan 2027 00:00:00 GMT' }
+    SuccessorLink: { schema: { type: string }, example: '</api/v1/r/haohel/sales>; rel="successor-version"' }
+
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      bearerFormat: 1lev1_api_key
+      description: |
+        מפתח `1lev1_...` עם scope `products:read` (ואופציונלית `products:read:draft`).
+        `POST /orders` ו-`POST /orders/{ref}/cancel` דורשים `orders:create` —
+        **מפתח של שרת בלבד**, לעולם לא ב-JavaScript של דפדפן;
+        `GET /orders/{ref}` דורש `orders:read`.
+        `POST /leads` דורש `leads:create` ו-`GET /leads/{externalId}` דורש `leads:read` —
+        גם הם **מפתח של שרת בלבד**: הם נושאים טלפונים ומיילים של אנשים.
+        המפתח מקובע לרקמה: פנייה לרקמה אחרת ⇒ 403 `RIKMA_MISMATCH`, גם אם בעליו חבר בשתיהן.
+        מפתח ברמת משתמש (בלי רקמה — מפתח פרופיל/MCP/OAuth) ⇒ 403 `KEY_NOT_SCOPED`,
+        גם ב-GET שעובד אנונימית, וגם ב-`/api/v1/me`.
+
+  parameters:
+    Rikma:
+      name: rikma
+      in: path
+      required: true
+      description: |
+        slug או מזהה. slug מעדיף: הוא יציב (slug קודם לא משתחרר, `formerSlugs`) ונקרא.
+        GET: איות שונה ⇒ 301 לגרסה המנורמלת; שם קודם ⇒ 301 לנוכחי.
+        POST: אין הפניה — איות שונה/שם קודם של רקמת המפתח מוגשים כרגיל,
+        עם `X-1lev1-Rikma-Canonical`. רקמה שלא קיימת ⇒ 404; עם מפתח, רקמה
+        קיימת שאינה רקמת המפתח ⇒ 403 `RIKMA_MISMATCH`.
+      schema: { type: string }
+      examples:
+        slug: { value: haohel }
+        id: { value: '57' }
+    RikmaFilter:
+      name: rikma
+      in: query
+      description: פילטר — רלוונטי רק ב-`/discover`. id או slug; ניתן לחזור.
+      schema: { type: string }
+    OrderRef:
+      name: ref
+      in: path
+      required: true
+      description: ה-`orderRef` שהוחזר ביצירה — `<rikmaId>:<externalId>`, למשל `57:pi_3Q8x`.
+      schema: { type: string }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+    Page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    Sort:
+      name: sort
+      in: query
+      schema: { type: string, default: '-updatedAt', example: '-updatedAt' }
+      description: |-
+        אחד מ-`price`, `priceMax`, `createdAt`, `updatedAt`, `name`, עם `-`
+        לסדר יורד. `price` ממופה ל-`priceMin` (המחיר הזול ביותר של המוצר),
+        ולכן הוא נכון גם למוצר עם וריאנטים.
+    Query: { name: q, in: query, schema: { type: string, maxLength: 100 } }
+    Seller: { name: seller, in: query, schema: { type: string }, example: 'person:88' , description: 'person:<id> או rikma:<id>' }
+    Category: { name: category, in: query, schema: { type: string }, description: id או שם; ניתן לחזור }
+    MinPrice:
+      name: minPrice
+      in: query
+      schema: { type: number }
+      description: |-
+        חפיפת טווחים, לא השוואה למחיר בודד: `minPrice` ⇒ `priceMax >= v`,
+        `maxPrice` ⇒ `priceMin <= v`. כך מוצר עם וריאנט ב-90 עונה ל-`maxPrice=100`
+        גם אם מחיר הבסיס שלו 300. שורה ישנה בלי נגזרים נבדקת מול `price`.
+    MaxPrice:
+      name: maxPrice
+      in: query
+      schema: { type: number }
+      description: ראו `minPrice` — אותה סמנטיקה מהצד השני.
+    Currency: { name: currency, in: query, schema: { type: string }, example: ILS }
+    Available:
+      name: available
+      in: query
+      schema: { type: boolean }
+      description: |-
+        `true` = יש מלאי. נקרא מ-`stockTotal` (נגזר) כשהוא קיים, אחרת מ-`quant`;
+        `-1` הוא "ללא הגבלה" ולכן עונה `true`. `inStock` הוא אותו פרמטר בשם אחר.
+    HasVariants:
+      name: hasVariants
+      in: query
+      schema: { type: boolean }
+      description: |-
+        `true` = רק מוצרים עם וריאנטים. כל עוד סכמת החנות לא נפרסה, התשובה היא
+        רשימה ריקה (ולא 400) — "אין כאן מוצרים שעונים על זה", שזה נכון.
+    Sku:
+      name: sku
+      in: query
+      schema: { type: string, maxLength: 64 }
+      description: |-
+        מקט"ט מדויק. סינון על הווריאנטים ⇒ מחזיר את **המוצר** של אותו SKU
+        (צרכן שקורא `expand=variants` רואה איזו שורה תאמה). רשימה ריקה לפני
+        שהסכמה נפרסה — כמו `hasVariants`.
+    OptionSize:
+      name: option.size
+      in: query
+      schema: { type: string, pattern: '^[a-z0-9][a-z0-9._-]{0,59}$' }
+      description: |-
+        בחירת ציר: `?option.size=m`, `?option.color=red`. הערך מנורמל לאותיות
+        קטנות (כמו `axisKey` שנכתב בשמירה); ריבוי צירים ⇒ **אותו** וריאנט צריך
+        לשאת את כולם (`?option.size=m&option.color=red` = M **וגם** אדום).
+        תו `|` או `:` בערך ⇒ 400 (הם המפרידים של `axisKey`).
+    KindOf: { name: kindOf, in: query, schema: { $ref: '#/components/schemas/KindOf' } }
+    Lat: { name: lat, in: query, schema: { type: number } }
+    Lng: { name: lng, in: query, schema: { type: number } }
+    Radius: { name: radius, in: query, schema: { type: integer }, description: מטרים }
+    Locale: { name: locale, in: query, schema: { type: string, enum: [he, en, ar, ru, es] } }
+    Fields: { name: fields, in: query, schema: { type: string }, example: 'id,name,price,currency' }
+    Expand:
+      name: expand
+      in: query
+      schema: { type: string, enum: [rikma, variants] }
+      description: |-
+        `rikma` = בלוק הרקמה, `variants` = שורות הווריאנטים המלאות. הערכים
+        המוכרים הם בדיוק אלה; ערך אחר ⇒ 400 (ולא "התעלמנו בשקט").
+        `variants` ברשימה הוא אופציה כי 24 מוצרים × 12 וריאנטים הוא payload
+        שאיש לא ביקש; בפרט מוצר הוא תמיד מוחזר.
+    Status:
+      name: status
+      in: query
+      schema: { type: string, enum: [published, draft, archived] }
+      description: דורש מפתח; `draft` דורש scope `products:read:draft`
+    UpdatedSince: { name: updatedSince, in: query, schema: { type: string, format: date-time } }
+    Draft: { name: draft, in: query, schema: { type: boolean }, description: דורש scope `products:read:draft` }
+    PreviewToken:
+      name: preview
+      in: query
+      schema: { type: string }
+      description: טוקן תצוגה מקדימה קצר-חיים (JWT חתום, מוצר+רקמה+exp)
+
+  responses:
+    MovedRikma:
+      description: הכתובת אינה הקנונית — איות שונה או שם קודם
+      headers:
+        Location: { schema: { type: string } }
+        X-1lev1-Rikma-Canonical: { schema: { type: string } }
+    BadRequest:
+      description: בקשה לא תקינה
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: מפתח חסר או פגום
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: scope חסר / Origin חסום / הרקמה בנתיב אינה הרקמה של המפתח (RIKMA_MISMATCH) / מפתח ברמת משתמש (KEY_NOT_SCOPED)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    RateLimited:
+      description: חריגה ממכסה
+      headers:
+        Retry-After: { schema: { type: integer } }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    LegacyMoved:
+      description: |
+        הנתיב הזה מיושן ועובר לכתובת הרקמה (§5.8). ה-wrapper מגיש בפועל **בזמן
+        חלון ההתיישנות** ומחזיר: `Deprecation: true`,
+        `Sunset: <תאריך>`, ו-`Link: </api/v1/r/{rikma}/sales>; rel="successor-version"`.
+        אחרי החלון: `410 Gone` עם אותו `Link`.
+      headers:
+        Deprecation: { $ref: '#/components/headers/Deprecation' }
+        Sunset: { $ref: '#/components/headers/Sunset' }
+        Link: { $ref: '#/components/headers/SuccessorLink' }
+
+  schemas:
+    SaleReport:
+      type: object
+      required: [productId, holderUserId, amount]
+      properties:
+        productId: { type: string, description: מזהה המוצר ברקמה (Matanot id) }
+        holderUserId: { type: string, description: אצל מי הכסף — חייב להיות חבר רקמה }
+        amount: { type: number, minimum: 0 }
+        quantity: { type: integer, default: 1 }
+        currency: { type: string, description: 'ISO; ברירת מחדל — מטבע הרקמה. המקור נשמר ב-entryCurrency/entryRate' }
+        saleDate: { type: string, format: date-time, description: 'ברירת מחדל: now' }
+        startDate: { type: [string, 'null'], format: date-time, description: מנויים }
+        finishDate: { type: [string, 'null'], format: date-time, description: מנויים }
+        externalId: { type: string, description: מזהה ההזמנה אצל הלקוח — אידמפוטנטיות (retry של סליקה) }
+        note: { type: string }
+        customerRef:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:@-]+$'
+          description: |-
+            המזהה שלכם של הלקוח ששילם (S6) — כמו ב-POST /orders. לא אימייל ולא טלפון.
+            retry של אותו `externalId` מתייג את המכירה הקיימת. אם המכירה נרשמה והתיוג
+            לא — ‏502 `CUSTOMER_REF_NOT_SAVED` עם `saleId`; שלחו שוב את אותה בקשה.
+    SaleReported:
+      type: object
+      required: [success]
+      properties:
+        success: { type: boolean }
+        duplicated: { type: boolean }
+        saleId: { type: [string, 'null'] }
+        holderStatus:
+          type: [string, 'null']
+          enum: [self, open, confirmed, null]
+          description: '`open` = הדיווח ממתין להסכמת מחזיק הכסף (saleClaim). זו שקיפות, לא שגיאה'
+        customerRef: { type: string, description: 'מוחזר רק כשנשלח' }
+    Sale:
+      type: object
+      description: מכירה כפי ש-GET /sales מחזיר — כסף, מוצר ותקופה; בלי פרטי אדם ובלי ההערה
+      properties:
+        saleId: { type: string }
+        externalId: { type: [string, 'null'] }
+        customerRef: { type: [string, 'null'] }
+        productId: { type: [string, 'null'] }
+        productName: { type: [string, 'null'] }
+        variantId: { type: [string, 'null'] }
+        orderRef: { type: [string, 'null'], description: 'ההזמנה שהמכירה היא שורה בה, אם הגיעה דרך POST /orders' }
+        amount: { type: number, description: במטבע הרקמה }
+        quantity: { type: [number, 'null'] }
+        entryCurrency: { type: [string, 'null'] }
+        saleDate: { type: [string, 'null'], format: date-time }
+        startDate: { type: [string, 'null'], format: date-time }
+        finishDate: { type: [string, 'null'], format: date-time }
+        recurring: { type: boolean }
+        source: { type: string, enum: [api, ui] }
+        holderStatus: { type: [string, 'null'], description: '`open` = ממתין להסכמת המחזיק, עוד לא נספר' }
+        holderUserId: { type: [string, 'null'] }
+        splited: { type: boolean }
+        updatedAt: { type: [string, 'null'], format: date-time }
+    TaskDraft:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        description: { type: string, default: '' }
+        link: { type: string, default: '' }
+        externalId: { type: string, description: מזהה הפריט אצל הלקוח — אידמפוטנטיות + מפתח לסנכרון }
+        missionId: { type: string, description: 'mesimabetahalich פעיל ברקמה; אחרת 404' }
+        assignedUserId: { type: string, description: 'חבר רקמה; אלטרנטיבי ל-roleIds. אחרת 403' }
+        roleIds:
+          type: array
+          items: { type: string }
+          description: תפקידים המוכרים לרקמה; אחרת 404. נשלחו שניהם ⇒ ההשמה האישית גוברת
+        urgency: { type: string, enum: [white, green, yellow, red], default: white }
+        dateS: { type: [string, 'null'], format: date-time }
+        dateF: { type: [string, 'null'], format: date-time }
+    TaskStatus:
+      type: object
+      properties:
+        success: { type: boolean }
+        duplicated: { type: boolean }
+        taskId: { type: string }
+        externalId: { type: [string, 'null'] }
+        status:
+          type: string
+          enum: [awaitingConsent, open, accepted, done]
+          description: |
+            המצב מנקודת מבט הסנכרון. `awaitingConsent` = הושמה, טרם אושרה
+            (myIshur:false) — האדם עדיין לא התחייב.
+        assignee:
+          type: [object, 'null']
+          properties:
+            id: { type: string }
+            username: { type: [string, 'null'] }
+    LeadDraft:
+      type: object
+      required: [name, consent]
+      description: '`email` או `phone` — לפחות אחד.'
+      properties:
+        name: { type: string, maxLength: 200 }
+        email: { type: string, format: email }
+        phone: { type: string, maxLength: 40 }
+        organization: { type: string, maxLength: 200, description: 'חברה / בניין / ארגון' }
+        city: { type: string, maxLength: 200 }
+        address: { type: string, maxLength: 200 }
+        message: { type: string, maxLength: 4000, description: מה הפונה כתב }
+        details:
+          type: object
+          description: שדות חופשיים של הטופס — עד 30 מפתחות, עד 4KB, ערכים פרימיטיביים בלבד
+          additionalProperties: { type: [string, number, boolean, 'null'] }
+        productId: { type: string, description: מוצר של הרקמה שהפונה שאל עליו }
+        externalId: { type: string, maxLength: 128, description: 'המזהה אצלכם — מפתח אידמפוטנטיות לרקמה' }
+        source: { type: string, enum: [api, form, shop, quote, bot, import], default: api }
+        sourceLabel: { type: string, maxLength: 200, description: '"טופס דף הבית"' }
+        sourceUrl: { type: string, format: uri }
+        utm:
+          type: object
+          properties:
+            source: { type: string }
+            medium: { type: string }
+            campaign: { type: string }
+            term: { type: string }
+            content: { type: string }
+        consent:
+          type: object
+          required: [text]
+          description: 'מה הפונה אישר ומתי. הנוסח צריך להזכיר שהפרטים עוברים לרקמה ב-1lev1.'
+          properties:
+            text: { type: string, maxLength: 4000 }
+            at: { type: string, format: date-time }
+        lang: { type: string, description: שפת הפונה }
+    LeadCreated:
+      type: object
+      properties:
+        success: { type: boolean }
+        duplicated: { type: boolean }
+        reason: { type: string, enum: [externalId, sameContact], description: רק כש-duplicated }
+        leadId: { type: string }
+        externalId: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/LeadStage' }
+        taskId: { type: [string, 'null'], description: מטלת המעקב ברקמה }
+        warnings:
+          type: array
+          items: { type: string, enum: [ACTIVITY_NOT_RECORDED, TASK_NOT_CREATED, TASK_NOT_LINKED, LEAD_NOT_TOUCHED] }
+    LeadStatus:
+      type: object
+      properties:
+        success: { type: boolean }
+        leadId: { type: string }
+        externalId: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/LeadStage' }
+        hasOwner: { type: boolean, description: חבר ברקמה לקח את הליד }
+        lastActivityAt: { type: [string, 'null'], format: date-time }
+    LeadStage:
+      type: string
+      enum: [new, contacted, talking, offered, won, paused, spam]
+      description: |
+        `new` מחכה שיחזרו אליו · `contacted` חזרו אליו · `talking` בשיחה ·
+        `offered` הצעה אצלו · `won` לקוח · `paused` לא עכשיו · `spam`.
+        אין "אבוד" — פנייה שנעצרה היא `paused`.
+    KindOf:
+      type: string
+      enum: [total, daily, monthly, yearly, unlimited]
+    Status:
+      type: string
+      enum: [draft, published, archived]
+      description: |
+        נגזר (בלי שינוי סכמה), עם מגיני NULL של מורשת. `appruved` אינו משתתף —
+        איש לא מדליק אותו (ראה המסמך §4.3, §12 #1).
+        archived  = archived=true || lifecycle in (archived, released) || status_of_voting=archived
+        draft     = !archived && status_of_voting in (draft, voting)
+        published = כל השאר: status_of_voting in (active, NULL) && lifecycle in (NULL, active, archiveProposed)
+        hideFromDiscovery אינו status: החנות מחזירה מוצרים כאלה (כמו דף הרקמה),
+        ו-/discover מחריג אותם (כמו /gift).
+    Availability:
+      type: object
+      properties:
+        unlimited: { type: boolean }
+        quantity: { type: [integer, 'null'] }
+      description: quantity = null כאשר unlimited=true
+    Image:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string, format: uri }
+        width: { type: [integer, 'null'] }
+        height: { type: [integer, 'null'] }
+        alt: { type: [string, 'null'] }
+    Seller:
+      type: object
+      properties:
+        type: { type: string, enum: [person, rikma] }
+        id: { type: string }
+        name: { type: [string, 'null'] }
+        url: { type: [string, 'null'] }
+        picUrl: { type: [string, 'null'] }
+    RikmaRef:
+      type: object
+      description: הרקמה כהפניה — מופיעה פעם אחת בראש התשובה, לא בכל שורה
+      properties:
+        id: { type: string }
+        slug: { type: [string, 'null'] }
+        name: { type: [string, 'null'] }
+        canonicalPath: { type: string, description: '/api/v1/r/haohel' }
+    Rikma:
+      allOf:
+        - $ref: '#/components/schemas/RikmaRef'
+        - type: object
+          properties:
+            about: { type: [string, 'null'] }
+            url: { type: string, description: הדף הציבורי — /r/haohel }
+            location: { type: [object, 'null'], additionalProperties: true }
+            look: { type: [object, 'null'], additionalProperties: true, description: פלטת המראה — כדי שאתר חיצוני ייראה אותו דבר }
+            supportPage: { type: [string, 'null'], enum: ['off', 'on', null] }
+            productsCount: { type: integer }
+    Product:
+      type: object
+      required: [id, name, status]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        descriptionHtml:
+          type: [string, 'null']
+          description: |
+            נבנה בשרת מה-rich text (JSON) ע"י serializer עם whitelist תגיות
+            (p, br, strong, em, ul, ol, li, h2–h4, blockquote, a) ו-`href` בלבד
+            (http/https/mailto). אין HTML גולמי, `style`, `on*` או `javascript:`.
+            עדיין תוכן משתמש — `descriptionText` הוא ברירת המחדל המומלצת.
+        descriptionText: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/Status' }
+        price:
+          type: [number, 'null']
+          description: |
+            מחיר מבוקש, כשהוא קיים. **אינו בהכרח המחיר הסופי** — ראה
+            docs/inprogress/PLAN_HEADLESS_PRODUCTS_API.md §11.א:
+            pricingMode=fixed ⇒ סופי; estimated ⇒ הערכה; quote ⇒ null (בקשת הצעה).
+            אסור להזרים שדה זה לסליקה כשהוא אינו fixed — `checkout` אומר את זה במפורש.
+        currency: { type: [string, 'null'] }
+        pricingMode:
+          type: string
+          enum: [fixed, estimated, quote]
+          description: |
+            צרכן חייב לבדוק את השדה הזה לפני שהוא מציג מחיר כ"סופי".
+            quote ⇒ price=null והמחיר ייקבע בהתאמה.
+        # ── עתידי (P3) — §11.א / §11.ב ────────────────────────────────────
+        # finalPrice, priceBreakdown, fulfillment{statusProcess, agreedPrice,
+        # atCost}, priceValidUntil. אין לממש לפני החלטה; מתועד כאן כדי
+        # שצרכן לא יניח שהמחיר תמיד סקלרי וסופי.
+        availability:
+          allOf: [{ $ref: '#/components/schemas/Availability' }]
+          description: |-
+            כשהמוצר עם וריאנטים והווריאנטים הועמסו — זה הסכום של הפעילים,
+            ולכן `unlimited` כשאחד מהם ללא הגבלה. אחרת: `stockTotal` הנגזר,
+            ואם אין — `quant` (כמו היום).
+        priceRange:
+          anyOf: [{ $ref: '#/components/schemas/PriceRange' }, { type: 'null' }]
+          description: מחושב על המחיר אחרי מבצע על פריט, כשיש (`salePrice`)
+        salePrice:
+          type: [number, 'null']
+          description: |-
+            מה שהקונה משלם היום תחת מבצע על פריט / על החנות. `price` נשאר המחיר
+            המאושר. `null` = אין מבצע שמתמחר את המוצר לבדו (חבילה, "1+1" וסף —
+            תלויים בעגלה, ומופיעים ב-`POST /cart/quote`). `sort=price` ומסנני
+            המחיר רצים על המחיר המאושר.
+        promotion:
+          anyOf: [{ $ref: '#/components/schemas/PromotionBadge' }, { type: 'null' }]
+        hasVariants:
+          type: boolean
+          description: 'Product-level flag; `variants[]` מלא רק בפרט או עם `expand=variants`'
+        checkout:
+          type: boolean
+          description: |-
+            מותר למכור את המוצר בקופה של האתר ולדווח אותו ב-`POST /orders`
+            (§3.2): `true` רק למוצר `published`, `pricingMode=fixed`, עם מחיר.
+            `false` ⇒ להפנות את הקונה ל-`buyUrl`; `POST /orders` על מוצר כזה
+            ⇒ `409 NOT_CHECKOUTABLE`.
+        variants:
+          type: array
+          items: { $ref: '#/components/schemas/Variant' }
+          description: ריק ברשימה אלא אם `expand=variants`; בפרט מוצר — תמיד
+        options:
+          type: array
+          items: { $ref: '#/components/schemas/Option' }
+          description: הצירים שהמוצר הזה משתמש בהם — מה שבורר הווריאנטים מצייר
+        unit: { type: [string, 'null'], example: ק"ג }
+        minOrder: { type: [number, 'null'] }
+        maxOrder: { type: [number, 'null'] }
+        leadTimeHours: { type: [integer, 'null'] }
+        delivery:
+          type: array
+          items: { $ref: '#/components/schemas/DeliveryOption' }
+        externalKey: { type: [string, 'null'], description: מזהה URL ידידותי (§9.10) }
+        kindOf: { $ref: '#/components/schemas/KindOf' }
+        categories:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              name: { type: string }
+        images:
+          type: array
+          items: { $ref: '#/components/schemas/Image' }
+        seller: { $ref: '#/components/schemas/Seller' }
+        geo:
+          type: object
+          properties:
+            lat: { type: [number, 'null'] }
+            lng: { type: [number, 'null'] }
+            radius: { type: [integer, 'null'] }
+            hint: { type: [string, 'null'] }
+            isOnline: { type: boolean }
+        dates:
+          type: object
+          properties:
+            startDate: { type: [string, 'null'], format: date-time }
+            finnishDate: { type: [string, 'null'], format: date-time }
+        attributes:
+          type: object
+          additionalProperties: true
+          description: שדות מותאמים פר-רקמה (§4.9) — P2
+        locale: { type: [string, 'null'] }
+        translated: { type: [boolean, 'null'] }
+        origin: { type: string, enum: [personal, project, wish] }
+        updatedAt: { type: string, format: date-time }
+        url: { type: string, description: הדף הציבורי — /gift/1842 }
+        buyUrl: { type: [string, 'null'] }
+    Pagination:
+      type: object
+      properties:
+        page: { type: integer }
+        limit: { type: integer }
+        total: { type: integer }
+        pages: { type: integer }
+    ProductList:
+      type: object
+      required: [rikma, data]
+      properties:
+        rikma: { $ref: '#/components/schemas/RikmaRef' }
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/Product' }
+        meta:
+          type: object
+          properties:
+            pagination: { $ref: '#/components/schemas/Pagination' }
+            locale: { type: string }
+            generatedAt: { type: string, format: date-time }
+        links:
+          type: object
+          properties:
+            self: { type: [string, 'null'] }
+            next: { type: [string, 'null'] }
+            prev: { type: [string, 'null'] }
+    # ── v1.1 — החנות ────────────────────────────────────────────────────
+    PromotionBadge:
+      type: object
+      required: [id, kind]
+      properties:
+        id: { type: string }
+        name: { type: [string, 'null'], example: סוף עונה }
+        kind: { type: string, enum: [item, store] }
+        endsAt: { type: [string, 'null'], format: date-time, description: לספירה לאחור }
+    Promotion:
+      type: object
+      required: [id, kind, status, scope, rule]
+      properties:
+        id: { type: string }
+        name: { type: [string, 'null'] }
+        kind: { type: string, enum: [item, bundle, bxgy, store, threshold] }
+        status: { type: string, enum: [scheduled, active] }
+        scope:
+          type: object
+          properties:
+            all: { type: boolean }
+            products: { type: array, items: { type: string } }
+            variants: { type: array, items: { type: string } }
+            categories: { type: array, items: { type: string } }
+            exclude: { type: array, items: { type: string }, description: כולל מוצרים שמבצע לא נוגע בהם (מאגד, הצעת מחיר, משאלה) }
+        rule:
+          type: object
+          description: |-
+            לפי `kind`: item `{pct}`|`{price}`|`{off}` · bundle `{qty, price, repeat}` ·
+            bxgy `{buy, get, getPct, cheapestFree}` · store `{pct}` · threshold `{minSubtotal, off}`|`{minSubtotal, pct}`
+        startsAt: { type: [string, 'null'], format: date-time }
+        endsAt:
+          type: [string, 'null']
+          format: date-time
+          description: ריק = למבצע אין תאריך סיום, והוא נגמר כשהתקרה (remaining) מוצתה (עד גמר המלאי)
+        remaining:
+          type: object
+          description: מה שנשאר מהתקרה; null = בלי תקרה. מבצע עם endsAt ריק נגמר כשהיחידות נגמרות
+          properties:
+            units: { type: [number, 'null'] }
+            orders: { type: [integer, 'null'] }
+        perOrderMax: { type: [integer, 'null'] }
+    CartQuote:
+      type: object
+      properties:
+        rikma: { $ref: '#/components/schemas/RikmaRef' }
+        currency: { type: [string, 'null'] }
+        pricedAt: { type: string, format: date-time }
+        lines:
+          type: array
+          items:
+            type: object
+            properties:
+              lineId: { type: [string, 'null'] }
+              productId: { type: string }
+              variantId: { type: [string, 'null'] }
+              quantity: { type: number }
+              listPrice: { type: number, description: המחיר המאושר ליחידה }
+              unitPrice: { type: number, description: ממוצע ליחידה אחרי מבצעים — לתצוגה; הסכום המחייב הוא lineTotal }
+              lineTotal: { type: number }
+              discount: { type: number }
+              promotionId: { type: [string, 'null'], description: להחזיר ב-POST /orders }
+              promotionIds: { type: array, items: { type: string } }
+        listTotal: { type: number }
+        subtotal: { type: number, description: אחרי מבצעי השורות, לפני סף }
+        thresholdDiscount: { type: number }
+        total: { type: number, description: לפני משלוח }
+        applied:
+          type: array
+          items:
+            type: object
+            properties:
+              promotionId: { type: string }
+              name: { type: [string, 'null'] }
+              kind: { type: string }
+              discount: { type: number }
+        hints:
+          type: array
+          description: '"חסרים 2 ל-5 ב-₪100", "עוד ₪40 ל-₪30 הנחה" — מובנה; הניסוח בתבנית'
+          items: { type: object }
+        shipping:
+          type: [object, 'null']
+          description: התשובה של /shipping/quote על השורות המוזלות; null כשלא חושב
+    PriceRange:
+      type: object
+      required: [min, max]
+      properties:
+        min: { type: number }
+        max: { type: number }
+        currency: { type: [string, 'null'] }
+      description: |-
+        הטווח שהקונה יראה כ"החל מ-". מחושב מהשדות הנגזרים כשהווריאנטים לא
+        הועמסו, ומהשורות עצמן כשהם כן. `null` = אין מה להציג (מוצר `quote`,
+        או מוצר שיש לו וריאנטים שטרם תומחרו) — לא אפס.
+    OptionValue:
+      type: object
+      required: [value]
+      properties:
+        value: { type: string, description: 'המזהה שבסינון — תמיד אותיות קטנות' }
+        label: { type: [string, 'null'], description: 'ריק ⇒ הקונה רואה את ה-value' }
+        hex: { type: [string, 'null'], description: 'ריבוע צבע; נפסל אם אינו צבע חוקי' }
+        image: { anyOf: [{ $ref: '#/components/schemas/Image' }, { type: 'null' }] }
+    Option:
+      type: object
+      required: [key]
+      properties:
+        key: { type: string, example: size }
+        name: { type: [string, 'null'], example: מידה }
+        values:
+          type: array
+          items: { $ref: '#/components/schemas/OptionValue' }
+    OptionAxis:
+      allOf:
+        - $ref: '#/components/schemas/Option'
+        - type: object
+          properties:
+            values:
+              type: array
+              items:
+                allOf:
+                  - $ref: '#/components/schemas/OptionValue'
+                  - type: object
+                    properties:
+                      products:
+                        type: integer
+                        description: מספר המוצרים שהקורא רשאי לראות מאחורי הערך
+    VariantOption:
+      type: object
+      properties:
+        key: { type: string }
+        value: { type: string }
+        label: { type: [string, 'null'] }
+    Variant:
+      type: object
+      required: [id, availability]
+      properties:
+        id: { type: string }
+        sku: { type: [string, 'null'], example: KER-M-RED }
+        name: { type: [string, 'null'], description: '"M / אדום"; נגזר מהערכים כשלא הוזן' }
+        optionValues:
+          type: array
+          items: { $ref: '#/components/schemas/VariantOption' }
+        price:
+          type: [number, 'null']
+          description: |-
+            המחיר שהקונה משלם על הצירוף הזה — כבר מחושב: וריאנט בלי מחיר משלו
+            מקבל כאן את מחיר המוצר, כך שאין לצרכן נפילה לממש. `null` רק כשלמוצר
+            אין מחיר (`pricingMode=quote`) — "המחיר ייקבע בהתאמה", כמו `price`.
+        compareAtPrice: { type: [number, 'null'], description: מחיר "לפני" — תצוגת מבצע }
+        salePrice: { type: [number, 'null'], description: המחיר של הצירוף הזה תחת מבצע על פריט; null כשאין }
+        promotion:
+          anyOf: [{ $ref: '#/components/schemas/PromotionBadge' }, { type: 'null' }]
+        availability: { $ref: '#/components/schemas/Availability' }
+        images:
+          type: array
+          items: { $ref: '#/components/schemas/Image' }
+          description: ריק ⇒ הגלריה של המוצר
+        active: { type: boolean, description: 'false ⇒ לא נבחר ולא נמכר (נשאר בהיסטוריה)' }
+        externalKey: { type: [string, 'null'], description: למזהה URL ידידותי }
+    DeliveryOption:
+      type: object
+      properties:
+        kind: { type: string, enum: [pickup, delivery, digital, contact] }
+        note: { type: [string, 'null'] }
+        fee: { type: [number, 'null'] }
+        currency: { type: [string, 'null'] }
+    OrderLine:
+      type: object
+      required: [productId, quantity, unitPrice]
+      properties:
+        productId: { type: string }
+        variantId: { type: string, description: 'חובה כשהמוצר עם וריאנטים — אחרת 409 VARIANT_REQUIRED' }
+        quantity: { type: number, exclusiveMinimum: 0 }
+        unitPrice:
+          type: number
+          minimum: 0
+          description: |-
+            מה שנגבה בפועל ליחידה. המכירה נרשמת על `unitPrice × quantity` —
+            קופון או הנחה של האתר הם עניין שלו. מחיר נמוך מהקטלוג ומהמבצעים
+            לא נדחה — ההזמנה נרשמת, השורה מקבלת `listPrice`/`discount`, והרקמה
+            מקבלת התראה עם הפער (`belowCatalog` בתשובה).
+        note: { type: string }
+        promotionId:
+          type: string
+          description: |-
+            המבצע שהשורה נמכרה תחתיו, כפי שהחזיר `POST /cart/quote`. מבצע שהסתיים
+            בזמנו או בתקרה עד 15 דקות לפני הדיווח עדיין מכסה את המחיר (§5.3).
+    OrderRequest:
+      type: object
+      required: [externalId, lines]
+      properties:
+        externalId:
+          type: string
+          description: מזהה העסקה אצל ספק התשלום — מפתח האידמפוטנטיות (יחד עם הרקמה)
+        customerRef:
+          type: string
+          maxLength: 64
+          pattern: '^[A-Za-z0-9._:@\-]+$'
+          example: u_42
+          description: |-
+            המזהה **שלכם** של הלקוח שההזמנה שלו (PLAN_EXTERNAL_SUBSCRIPTIONS S1) —
+            מזהה אטום, **לא** מייל ולא טלפון. חוזר ב-`GET /orders`, ב-`GET /orders/{ref}`
+            ובכל webhook של ההזמנה, ומאפשר `GET /orders?customerRef=`. retry של אותו
+            `externalId` עם `customerRef` אחר = ‏409 `EXTERNAL_ID_CONFLICT`. עד שהעמודה
+            נפרסת: 503 `CUSTOMER_REF_NOT_READY` (לנסות שוב עם אותו `externalId`).
+        delivered:
+          type: boolean
+          description: |-
+            האתר כבר מסר את ההזמנה (PLAN_EXTERNAL_SUBSCRIPTIONS S5) — למשל מנוי שהופעל.
+            ההזמנה נוצרת בסטטוס `fulfilled` ולא מחכה בתור "למסירה". רק עם
+            `delivery.preference:"digital"` ותשלום `paid` (אחרת 400). המכירה, ההתראה
+            והמייל לקונה — כרגיל; ה-webhook הוא `order.paid`.
+        grant:
+          type: boolean
+          description: |-
+            ניתן, לא נמכר (S4) — מנוי חינם, הארכה, פיצוי. כל `unitPrice` = 0 ו-`amount`
+            0 או חסר; רק `digital`. נרשמות ההזמנה והשורות **בלי Sale** — מכירה של 0
+            הייתה מזיזה את חלון ההכנסה שממנו מוערך שווי הרקמה. בלי מלאי, בלי התראה
+            לרקמה ובלי מייל לקונה. בתשובה `grant:true`, `saleId:null` לכל שורה.
+        holderUserId:
+          type: string
+          pattern: '^\d+$'
+          description: |-
+            אצל מי הכסף, כשזה לא בעל המפתח (S3). id של **חבר ברקמה** בלבד (403
+            `HOLDER_NOT_MEMBER` אחרת; לא אימייל). כל מכירה היא אז טענה על הכסף של
+            אדם אחר: `holderStatus:'open'` + הצבעה בילטרלית `saleClaim`, והיא נספרת
+            רק כשהוא מאשר או ששתיקה מבשילה ב-restime. לא עם `payment:"arranged"` ולא
+            עם `grant`. retry של אותו `externalId` עם מחזיק אחר = 409.
+        displayNumber:
+          type: string
+          maxLength: 40
+          example: '1042'
+          description: |-
+            מספר ההזמנה של האתר, כפי שהקונה קיבל אותו במייל האישור. כך נקראת
+            ההזמנה במסך ההזמנות ובהתראות לרקמה, וכשהקונה מתקשר המוכר מוצא
+            אותה. שורה אחת של טקסט, בלי `<`/`>`. בלי השדה — ההזמנה נקראת לפי
+            `orderId`.
+        paymentRef: { type: string, description: חופשי, לתצוגה במסך ההזמנות }
+        paymentMethod: { type: string, example: card }
+        amount:
+          type: number
+          description: |-
+            הסכום הכולל שנגבה. אם אינו שווה לסכום השורות + המשלוח — נרשם כפי
+            שנשלח, והפער נכתב להערת ההזמנה. לא סיבה לדחייה.
+        currency:
+          type: string
+          description: ISO 4217. ברירת מחדל — מטבע הרקמה (כמו `sales`, PLAN_MULTI_CURRENCY)
+        lines:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/OrderLine' }
+        buyer:
+          type: object
+          description: 'כשיש משלוח — לפחות `email` או `phone`, אחרת אין למי לחזור (400)'
+          properties:
+            name: { type: string }
+            email: { type: string }
+            phone: { type: string, description: 'PII — לא יוצא ב-webhook ולא ב-GET /orders/{ref}' }
+        delivery:
+          type: object
+          properties:
+            preference: { type: string, enum: [pickup, delivery, digital, contact] }
+            address: { type: object, additionalProperties: true, example: { city: נתניה, street: הרצל 1 } }
+            fee: { type: number, minimum: 0 }
+        note: { type: string }
+        locale: { type: string }
+    OrderStatus:
+      type: string
+      enum: [paid, shipped, fulfilled, cancelled]
+      description: |-
+        המסלול של הזמנה ששולמה (§3.4). `paid` נוצר עם ההזמנה; `shipped` /
+        `fulfilled` — חבר ברקמה, במסך ההזמנות; `cancelled` — `POST …/cancel`.
+        הצרכן צריך לטפל גם בערך שלא מוכר לו: בקשת הרכש של S3b תוסיף ערכים.
+    OrderLineResult:
+      type: object
+      properties:
+        productId: { type: string }
+        variantId: { type: [string, 'null'] }
+        quantity: { type: number }
+        name: { type: [string, 'null'], description: snapshot — מה שהקונה ראה }
+        optionLabel: { type: [string, 'null'], example: M / אדום }
+        unitPrice: { type: number }
+        promotionId: { type: [string, 'null'], description: המבצע שהשורה קושרה אליו }
+        saleId: { type: [string, 'null'], description: המכירה שנרשמה לשורה }
+    OrderAccepted:
+      type: object
+      required: [success, duplicated, orderRef, status]
+      properties:
+        success: { type: boolean }
+        duplicated: { type: boolean }
+        orderRef: { type: string, description: '`57:pi_3Q8x` — המזהה למעקב ולביטול' }
+        orderId: { type: string, description: 'מספר השורה אצלנו — מספר ההזמנה כשהאתר לא שלח `displayNumber`' }
+        displayNumber: { type: [string, 'null'], description: 'מה שנשלח ב-`displayNumber`; null אם לא נשלח' }
+        customerRef: { type: [string, 'null'], description: 'מה שנשלח ב-`customerRef`; null אם לא נשלח' }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        holderStatus:
+          type: [string, 'null']
+          enum: [self, open, null]
+          description: '`open` — המחזיק שנשלח ב-`holderUserId` עוד לא אישר (S3); null בהזמנה בתיאום או במתנה'
+        grant: { type: boolean, description: 'הזמנה ב-`grant:true` — בלי מכירות' }
+        oversold:
+          type: boolean
+          description: המלאי לא הספיק. ההזמנה נרשמה בכל זאת, והרקמה קיבלה התראה
+        total: { type: number }
+        currency: { type: [string, 'null'] }
+        belowCatalog:
+          type: [object, 'null']
+          description: שולם פחות ממחיר הקטלוג והמבצעים — נרשם כשולם, והרקמה קיבלה התראה. null כשלא
+          properties:
+            catalogTotal: { type: number }
+            by: { type: number }
+            pct: { type: number }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLineResult' }
+    Order:
+      type: object
+      description: 'ההזמנה כפי שהאתר רואה אותה — בלי פרטי הקונה'
+      properties:
+        orderRef: { type: string }
+        orderId: { type: string }
+        displayNumber:
+          type: [string, 'null']
+          description: 'מספר ההזמנה להצגה לקונה הוא `displayNumber ?? orderId`'
+        externalId: { type: string }
+        customerRef: { type: [string, 'null'], description: 'המזהה שלכם של הלקוח, כפי שנשלח' }
+        status: { $ref: '#/components/schemas/OrderStatus' }
+        oversold: { type: boolean }
+        total: { type: number }
+        currency: { type: [string, 'null'] }
+        paidAt: { type: [string, 'null'], format: date-time }
+        shippedAt: { type: [string, 'null'], format: date-time }
+        fulfilledAt: { type: [string, 'null'], format: date-time }
+        lines:
+          type: array
+          items: { $ref: '#/components/schemas/OrderLineResult' }
+        updatedAt: { type: string, format: date-time }
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              enum:
+                - VALIDATION
+                - VALIDATION_FAILED
+                - INVALID_KEY
+                - KEY_REVOKED
+                - KEY_REQUIRED
+                - UNAUTHORIZED
+                - SCOPE_MISSING
+                - KEY_NOT_SCOPED
+                - ORIGIN_NOT_ALLOWED
+                - RIKMA_MISMATCH
+                - RIKMA_NOT_FOUND
+                - PRODUCT_NOT_FOUND
+                - VARIANT_REQUIRED
+                - VARIANT_NOT_FOUND
+                - NOT_CHECKOUTABLE
+                - EXTERNAL_ID_CONFLICT
+                - SHOP_NOT_READY
+                - LEADS_NOT_READY
+                - PUBLIC_KEY_NEEDS_ORIGINS
+                - RATE_LIMITED
+                - CONSENT_REQUIRED
+                - NOT_HOLDER
+                - HOLDER_NOT_MEMBER
+                - ORDER_CANCELLED
+                - INVALID_TRANSITION
+                - NOT_FOUND
+                - RATE_LIMITED
+                - UPSTREAM_ERROR
+              description: |
+                הקודים שהמימוש מחזיר בפועל (`apiPublic/http.ts`, `query.ts`,
+                `writeApi.ts`). צרכן צריך לטפל גם בקוד שלא מוכר לו — הרשימה יכולה לגדול.
+            message: { type: string }
+            details: { type: object, additionalProperties: true }

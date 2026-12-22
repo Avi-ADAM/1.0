@@ -1,6 +1,6 @@
 /**
  * Free-text refinement: "that one is right, drop that, add …" → ops
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §3.2). The model never rewrites the list;
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §3.2). The model never rewrites the list;
  * it returns small ops that `applyOps` validates and applies, so what the
  * person sees is always what was actually applied.
  *

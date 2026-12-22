@@ -1,6 +1,6 @@
 /**
  * Invite a new partner to a mission or a resource from its creation form
- * (docs/inprogress/PLAN_INVITE_PARTNER_TO_MISSION.md, phase 1).
+ * (docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md, phase 1).
  *
  * An invite is never an assignment: the mission or resource is created open,
  * and the invitee offers themselves through the ordinary candidacy flow, which

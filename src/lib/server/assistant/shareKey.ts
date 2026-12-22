@@ -1,6 +1,6 @@
 /**
  * The key in a rikma preview link, /preview/rikma/<key>
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.4).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.4).
  *
  * `<sessionId>.<HMAC(sessionId | shareExpiresAt)>`. The row is loaded by id and
  * the signature checked against the expiry stored on it, so nothing is ever

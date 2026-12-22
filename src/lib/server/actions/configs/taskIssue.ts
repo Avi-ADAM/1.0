@@ -1,5 +1,5 @@
 /**
- * A task → a GitHub issue (docs/tbd/PLAN_AGENT_WORK.md, AW4).
+ * A task → a GitHub issue (docs/inprogress/PLAN_AGENT_WORK.md, AW4).
  *
  *   taskIssueRepos    — the rikma's live connected repositories, to pick from.
  *   openIssueFromTask — open the issue on one of them and link the task to it.

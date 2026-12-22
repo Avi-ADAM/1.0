@@ -4,7 +4,7 @@
 > ל‑**`/api/v1/r/{rikma}/sales`** — הכתובת הרקמה, כמו כל שאר משטח ה-API. ה-payload
 > וההתנהגות **זהים לחלוטין**; רק ה-URL משתנה. אל תעתיקו את הכתובת הישנה לאינטגרציה
 > חדשה. המסלול, חלון ההתיישנות (Deprecation/Sunset ⇒ 410) וה-alias:
-> [PLAN_HEADLESS_PRODUCTS_API §5.8](../tbd/PLAN_HEADLESS_PRODUCTS_API.md).
+> [PLAN_HEADLESS_PRODUCTS_API §5.8](../inprogress/PLAN_HEADLESS_PRODUCTS_API.md).
 
 > מסמך משלים בצד Strapi: `1.0b/docs/PLAN_EXTERNAL_SALES_API_BACKEND.md`
 > (שינויי הסכמה של `api-key` ו‑`sale`).
@@ -152,7 +152,7 @@ createSale.ts (ללא שינוי מהותי) → Strapi
 | `startDate` / `finishDate` | ✖ | — | מנויים; `Sale.startDate/finishDate` |
 | `externalId` | מומלץ מאוד | — | `Sale.externalId` (אידמפוטנטיות) |
 | `note` | ✖ | — | `Sale.note` |
-| `currency` | ✖ | מטבע הרקמה | קוד ISO (`USD`); `amount` מומר למטבע הרקמה לפי שער היום, והמקור נשמר ב-`Sale.entryCurrency/entryRate` ([PLAN_MULTI_CURRENCY](./PLAN_MULTI_CURRENCY.md)) |
+| `currency` | ✖ | מטבע הרקמה | קוד ISO (`USD`); `amount` מומר למטבע הרקמה לפי שער היום, והמקור נשמר ב-`Sale.entryCurrency/entryRate` ([PLAN_MULTI_CURRENCY](../inprogress/PLAN_MULTI_CURRENCY.md)) |
 
 `projectId` **לא** מתקבל מהלקוח — הוא נגזר מהמפתח. זה מה שהופך את המפתח
 ל"מוגדר רק לרקמה הזו".

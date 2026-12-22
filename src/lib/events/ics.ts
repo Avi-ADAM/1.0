@@ -1,5 +1,5 @@
 /**
- * "Add to calendar" for a registration (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.2).
+ * "Add to calendar" for a registration (docs/done/PLAN_EVENTS_WEBINARS.md §5.2).
  *
  * The UID is the registration's, not the session's, and it never changes:
  * a calendar that receives the same UID again (a moved date, a cancellation

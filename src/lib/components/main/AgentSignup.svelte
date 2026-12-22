@@ -1,6 +1,6 @@
 <script>
   /**
-   * The one signup screen an agent prepares (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md
+   * The one signup screen an agent prepares (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md
    * §5.3): the agreement and the password together, prefilled from what the
    * person told their agent — name, email, countries — and editable.
    *

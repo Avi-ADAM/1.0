@@ -1,5 +1,5 @@
 /**
- * Taking an act and reporting on it — docs/tbd/PLAN_AGENT_WORK.md, AW1.
+ * Taking an act and reporting on it — docs/inprogress/PLAN_AGENT_WORK.md, AW1.
  *
  *   claimTask  — "I'll do it": accept an act handed to me, or take one open to
  *                my role (or to nobody in particular), hung on one of my own

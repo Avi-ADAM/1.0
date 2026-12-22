@@ -814,7 +814,7 @@ export const createMissionConfig: ActionConfig = {
     stipendCostShare:   { type: 'number',  required: false, description: 'α — 1 (default) the recipient carries it and nobody is diluted, 0 the whole rikma does' },
     stipendMode:        { type: 'string',  required: false, description: 'equity (default) | gift' },
     stipendFunderId:    { type: 'string',  required: false, description: 'Member offering to fund it, when there already is one' },
-    invite:             { type: 'object',  required: false, description: 'Invite someone new to this open mission: { email? }. Solo rikma → sent now, data.invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } — it is sent when the pendm matures. Cannot be combined with assignedUserId — docs/inprogress/PLAN_INVITE_PARTNER_TO_MISSION.md' },
+    invite:             { type: 'object',  required: false, description: 'Invite someone new to this open mission: { email? }. Solo rikma → sent now, data.invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } — it is sent when the pendm matures. Cannot be combined with assignedUserId — docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md' },
   },
 
   authRules: [

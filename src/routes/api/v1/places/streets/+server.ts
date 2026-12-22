@@ -4,7 +4,7 @@ import { searchStreets } from '$lib/server/places/israel.js';
 
 /**
  * GET /api/v1/places/streets?city=<CBS code>[&q=] — the streets of one
- * locality (docs/inprogress/PLAN_SHOP_SHIPPING.md §3). Without `q`, all of
+ * locality (docs/done/PLAN_SHOP_SHIPPING.md §3). Without `q`, all of
  * them (a storefront completes in the browser); with `q`, the top matches.
  */
 export const GET: RequestHandler = async ({ url, request, fetch }) => {

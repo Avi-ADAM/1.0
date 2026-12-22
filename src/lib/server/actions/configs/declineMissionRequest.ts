@@ -1,6 +1,6 @@
 /**
  * declineMissionRequest — a rikma of one declines a candidate for its open
- * mission (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N5).
+ * mission (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N5).
  *
  * The candidate is from outside. While no member has backed the candidacy
  * this plain "no" stays. Once the member said yes to it or countered it

@@ -1,6 +1,6 @@
 /**
  * Run a rikma blueprint — the "create" button of the review screen
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.5).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.5).
  *
  * The plan (order, params) is decided purely in $lib/assistant/materializePlan;
  * this file only executes it, through the actions the site's own forms run, so

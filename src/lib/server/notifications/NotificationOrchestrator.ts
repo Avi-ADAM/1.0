@@ -378,7 +378,7 @@ export class NotificationOrchestrator {
           );
           // A list — even an empty one — is the answer: `[]` means nobody.
           // Falling through to the rikma turned "nobody" into "everyone" (N4,
-          // docs/inprogress/REALTIME_TRACKING.md), which for a consent notice is an
+          // docs/done/REALTIME_TRACKING.md), which for a consent notice is an
           // email to the whole rikma.
           return profiles.filter((p): p is UserProfile => p !== null);
         }

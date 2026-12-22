@@ -1,6 +1,6 @@
 /**
  * What a member may save as an event, and what a visitor may send as a
- * registration (docs/inprogress/PLAN_EVENTS_WEBINARS.md §2, §4). Pure — the action
+ * registration (docs/done/PLAN_EVENTS_WEBINARS.md §2, §4). Pure — the action
  * re-runs it on the server; the editor runs it to say what is wrong before
  * anything is sent.
  */

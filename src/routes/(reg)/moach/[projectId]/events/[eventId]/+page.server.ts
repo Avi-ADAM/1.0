@@ -9,7 +9,7 @@ import { readRikmaIdentity } from '$lib/server/rikmaPublic/loadRikmaPage.js';
 
 /**
  * One event of the rikma: the editor, the publish step and who registered
- * (docs/inprogress/PLAN_EVENTS_WEBINARS.md §7). `eventId = new` opens an empty draft.
+ * (docs/done/PLAN_EVENTS_WEBINARS.md §7). `eventId = new` opens an empty draft.
  * Members only (the `[projectId]` layout); the payload carries join links and
  * registrants' contacts, which is why it is never cached or shared.
  */

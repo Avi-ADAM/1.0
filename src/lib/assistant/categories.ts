@@ -1,6 +1,6 @@
 /**
  * Broad product domains → the platform's `Category` rows
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.6).
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.6).
  *
  * A wish carries 1-3 domain labels (`ai_meta.categories`) and `matchRatson`
  * scores a product by how its `Category` names meet them. An imported product

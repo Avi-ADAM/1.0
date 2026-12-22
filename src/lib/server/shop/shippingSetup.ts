@@ -1,6 +1,6 @@
 /**
  * What the "Shipping" tab of the sales screen reads
- * (docs/inprogress/PLAN_SHOP_SHIPPING.md §6): the rikma's config, its products
+ * (docs/done/PLAN_SHOP_SHIPPING.md §6): the rikma's config, its products
  * (for per-product rules), Israel's districts (for zones), and which
  * fulfilment rules already deliver to which zone.
  *

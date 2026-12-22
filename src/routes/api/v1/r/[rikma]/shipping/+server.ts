@@ -5,7 +5,7 @@ import { readShippingConfig } from '$lib/server/shop/shippingConfig.js';
 
 /**
  * GET /api/v1/r/{rikma}/shipping — the rikma's delivery zones, prices and
- * pickup points (docs/inprogress/PLAN_SHOP_SHIPPING.md §4).
+ * pickup points (docs/done/PLAN_SHOP_SHIPPING.md §4).
  *
  * What a storefront shows *before* it has an address: "free delivery over
  * ₪300", "pickup in the studio, Sun–Thu 10–18", the list of areas served.

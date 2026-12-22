@@ -1,5 +1,5 @@
 /**
- * Invites that wait on a vote (docs/inprogress/PLAN_INVITE_PARTNER_TO_MISSION.md, P2).
+ * Invites that wait on a vote (docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md, P2).
  *
  * In a rikma with more than one member a new mission is a `pendm` and a new
  * resource a `pmash`: nothing is open until the rikma agrees. Inviting someone

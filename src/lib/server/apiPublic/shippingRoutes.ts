@@ -14,7 +14,7 @@ import type { CartLine } from '$lib/server/shop/shipping.js';
 /**
  * The checks the shipping endpoints share with the catalog, in the catalog's
  * order: who is asking, which rikma, key ↔ path, does it exist
- * (docs/inprogress/PLAN_SHOP_SHIPPING.md §4).
+ * (docs/done/PLAN_SHOP_SHIPPING.md §4).
  */
 export type ShippingRouteStart =
   | { kind: 'ok'; auth: ApiAuth; run: ApiRun; projectId: string; rikma: ReturnType<typeof refOf> }

@@ -1,6 +1,6 @@
 <script>
   /**
-   * The event editor (docs/inprogress/PLAN_EVENTS_WEBINARS.md §7): the landing page's
+   * The event editor (docs/done/PLAN_EVENTS_WEBINARS.md §7): the landing page's
    * content, the dates, the registration form — then "publish", which in a
    * rikma of more than one member opens a decision every member sees in their
    * heart. Below: who registered.

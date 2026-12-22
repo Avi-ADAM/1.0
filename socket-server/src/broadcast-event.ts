@@ -3,7 +3,7 @@
  *
  * `notification` (the default, and all a request without `event` ever meant)
  * carries a message for people. `rt:changed` carries "these scopes changed"
- * for screens (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.3) — kept apart so a
+ * for screens (docs/done/PLAN_REALTIME_MIGRATION.md §3.3) — kept apart so a
  * client's toast handler never sees an invalidation and the other way round.
  *
  * Closed list: the endpoint is internal, but an event name is a capability on

@@ -1,6 +1,6 @@
 /**
  * A seat in one forum's "is typing" room (socket-server/src/typing.ts,
- * docs/inprogress/SPEC_SOCKET_REALTIME.md stage 5).
+ * docs/done/SPEC_SOCKET_REALTIME.md stage 5).
  *
  * The same participant rule that guards posting in the forum guards this, so
  * only someone who could write there hears who is writing. The ticket carries

@@ -1,7 +1,7 @@
 <script lang="ts">
   /**
    * Connect, test, replace or delete the member's own AI key for the chat
-   * (docs/inprogress/PLAN_OWN_AI_KEY.md). The typed key lives only in this
+   * (docs/done/PLAN_OWN_AI_KEY.md). The typed key lives only in this
    * page's state, until it is saved or the page is left.
    */
   import { invalidate } from '$app/navigation';

@@ -1,5 +1,5 @@
 /**
- * The rikma's shipping settings (docs/inprogress/PLAN_SHOP_SHIPPING.md):
+ * The rikma's shipping settings (docs/done/PLAN_SHOP_SHIPPING.md):
  * zones, rates, pickup points and per-product rules, one JSON on the project.
  *
  *   saveShippingConfig — any member, like marking an order shipped: delivery

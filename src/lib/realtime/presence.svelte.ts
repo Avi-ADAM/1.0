@@ -1,6 +1,6 @@
 /**
  * "Who is here" in a rikma — the client half of socket-server/src/presence.ts
- * (docs/inprogress/PLAN_REALTIME_MIGRATION.md, the separate stage).
+ * (docs/done/PLAN_REALTIME_MIGRATION.md, the separate stage).
  *
  * Decided 2026-10-12: visible to the rikma's members by default, anyone can
  * switch it off, and it is symmetric — whoever hides is not seen and does not

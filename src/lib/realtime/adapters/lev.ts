@@ -1,6 +1,6 @@
 /**
  * Heart page adapter: a change re-reads the lev slices it touches, scoped to
- * its rikma (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.4). Rides the
+ * its rikma (docs/done/PLAN_REALTIME_MIGRATION.md §3.4). Rides the
  * slice loader that `refetchScope` already uses, so the cards update in
  * place. A slice with no qid yet — or a resync after the socket was down —
  * falls back to one full load.

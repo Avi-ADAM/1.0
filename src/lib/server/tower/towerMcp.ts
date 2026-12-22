@@ -1,5 +1,5 @@
 /**
- * Ivory Tower (מגדל השן) served from this MCP — docs/tbd/PLAN_MCP_GATEWAY.md §4.
+ * Ivory Tower (מגדל השן) served from this MCP — docs/inprogress/PLAN_MCP_GATEWAY.md §4.
  *
  * The tools and every rule of the map live in the Ivory-Tower repo; this file
  * only supplies what they need from here, as `TowerCtx`:

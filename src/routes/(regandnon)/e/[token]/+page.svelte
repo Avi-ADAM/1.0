@@ -1,6 +1,6 @@
 <script>
   /**
-   * "My registration" (docs/inprogress/PLAN_EVENTS_WEBINARS.md §4.3): the date, add to
+   * "My registration" (docs/done/PLAN_EVENTS_WEBINARS.md §4.3): the date, add to
    * calendar, and — from 15 minutes before the start — the way into the room.
    */
   import { enhance } from '$app/forms';

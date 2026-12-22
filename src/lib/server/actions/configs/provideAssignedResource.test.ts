@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 /**
- * The answer of a member a resource was offered to (docs/inprogress/PLAN_RESOURCE_ASSIGNMENT.md):
+ * The answer of a member a resource was offered to (docs/done/PLAN_RESOURCE_ASSIGNMENT.md):
  * only they may give it, only with a resource of their own, and it goes on
  * through the same gate as every other yes (finalizeAskmAcceptance).
  */

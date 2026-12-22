@@ -1,5 +1,5 @@
 /**
- * The loader half of the claim (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §5.4), for
+ * The loader half of the claim (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.4), for
  * `+page.server` files on www: it may only call /api (PLAN §1.2), which
  * `handleFetch` sends to the VPS with the caller's session.
  *

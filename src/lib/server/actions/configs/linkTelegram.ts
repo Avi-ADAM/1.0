@@ -3,7 +3,7 @@
  * notices reach them there (src/lib/server/notifications/intent.ts).
  *
  * Replaces the Telegram login widget writing `6addTelegram` straight through
- * /api/send (docs/inprogress/PLAN_REALTIME_MIGRATION.md B9). The row written is
+ * /api/send (docs/done/PLAN_REALTIME_MIGRATION.md B9). The row written is
  * always the caller's own (`context.userId`), never one named by the client.
  *
  * Not done yet: verifying the widget's `hash` against the bot token. It needs

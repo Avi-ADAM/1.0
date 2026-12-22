@@ -1,6 +1,6 @@
 <script>
   /**
-   * One living list, edited in words or with a tap (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md
+   * One living list, edited in words or with a tap (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md
    * §3, §6, §7, §11): a member's profile, or a wish's breakdown.
    *
    * The same session an agent edits over MCP: every change is an op the server

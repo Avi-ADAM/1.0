@@ -1,6 +1,6 @@
 /**
  * The Strapi half of linking an imported product to its domains
- * (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.6). Matching is pure
+ * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.6). Matching is pure
  * ($lib/assistant/categories.ts); this reads the catalog once per run and
  * creates the few names that match nothing — in the default locale, published,
  * because a relation sees only that row (feedback: Strapi i18n).

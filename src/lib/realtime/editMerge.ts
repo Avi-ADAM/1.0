@@ -1,6 +1,6 @@
 /**
  * "It changed while you were editing" — a three-way merge per field
- * (docs/inprogress/PLAN_REALTIME_MIGRATION.md, the edit-page notice).
+ * (docs/done/PLAN_REALTIME_MIGRATION.md, the edit-page notice).
  *
  * An open form starts from a version of the object (`base`). When the object
  * changes underneath it — the realtime bus re-read the page's data because

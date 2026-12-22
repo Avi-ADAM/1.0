@@ -10,7 +10,7 @@
  * apart.
  *
  * It replaces the client writing `2forumCr` straight through /api/send
- * (docs/inprogress/PLAN_REALTIME_MIGRATION.md B9): here membership is checked,
+ * (docs/done/PLAN_REALTIME_MIGRATION.md B9): here membership is checked,
  * and so is that the mission belongs to the rikma named — otherwise a member of
  * one rikma could hang a forum of theirs on another rikma's mission.
  */

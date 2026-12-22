@@ -1,7 +1,11 @@
 # חלק האתר בעסקאות — האתר כשותף נותן־שירות (Site Share)
 
+> **מצב לפי בדיקה מול הקוד והפרודקשן, 2026-12-22:** הליבה (R0–R2 והמודל הפר-חבר) בנויה. R1.5 (תקרת מוצר ראשי), R3 ו-R4 לא נבנו ואף אחד לא עובד עליהם: עבודה עתידית.
+
+<!-- -->
+
 > תכנית בלבד — בלי קוד. בנוי על התשתית הקיימת של Tosplit/Haluka/Hervachti, ומשלים את
-> [PLAN_CONCIERGE.md](./PLAN_CONCIERGE.md) ו‑[PLAN_SHARED_PURCHASE.md](../inprogress/PLAN_SHARED_PURCHASE.md).
+> [PLAN_CONCIERGE.md](../inprogress/PLAN_CONCIERGE.md) ו‑[PLAN_SHARED_PURCHASE.md](../inprogress/PLAN_SHARED_PURCHASE.md).
 > נכתב: 2026-06-02
 >
 > **⚠️ עדכון מודל (2026-06-15):** §3–§6 (חלק‑אתר קולקטיבי, מנוכה מהקופה) **הוחלפו** במודל
@@ -32,7 +36,7 @@
 ### עיקרון שלישי — האתר הוא **מוצר לא־מתכלה** שכל הצרכנים חולקים
 
 זו ההבנה שמאחדת את חלק־האתר עם שתי התכניות הקיימות:
-[PLAN_COMPLEX_PRODUCTS.md](./PLAN_COMPLEX_PRODUCTS.md) (BOM — מוצר = מתכון של משימות×שעות +
+[PLAN_COMPLEX_PRODUCTS.md](../inprogress/PLAN_COMPLEX_PRODUCTS.md) (BOM — מוצר = מתכון של משימות×שעות +
 משאבים) ו‑[PLAN_SHARED_PURCHASE.md](../inprogress/PLAN_SHARED_PURCHASE.md) (מוצר אחד שנצרך יחד ע"י רבים).
 
 **1lev1 עצמה היא מוצר**, וכל הלקוחות יחד הם הצרכנים — בדיוק כמו רכישה משותפת אחת ענקית.
@@ -123,7 +127,7 @@
 ### 2.5 המוצר הראשי וההשקעה (Platform-as-Product) — מקור התקרה
 
 הרקמה הראשית (§2.1) היא הצד שמקבל את הכסף; **המוצר הראשי** הוא הצד שמסביר *כמה הושקע*.
-לפי [PLAN_COMPLEX_PRODUCTS.md](./PLAN_COMPLEX_PRODUCTS.md), מוצר מורכב = BOM: סכום של
+לפי [PLAN_COMPLEX_PRODUCTS.md](../inprogress/PLAN_COMPLEX_PRODUCTS.md), מוצר מורכב = BOM: סכום של
 (משימות × שעות × תעריף) + (משאבים × כמות × מחיר). **כבר קיים מוצר כזה** המייצג את האתר;
 נסמן אותו ובכך נחשוף את ההשקעה הכוללת ל‑UI.
 

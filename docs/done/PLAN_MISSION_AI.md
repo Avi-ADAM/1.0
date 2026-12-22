@@ -1,5 +1,7 @@
 # PLAN — יצירת משימה בסיוע AI (Mission AI Authoring)
 
+> **מצב לפי בדיקה מול הקוד והפרודקשן, 2026-12-22:** משימות 1–6 בנויות. משימה 7 (אשף האונבורדינג) לא נבנתה מכאן: את הצורך ממלאים [PLAN_ONBOARDING](./PLAN_ONBOARDING.md) ו-[PLAN_AI_SIGNUP_CONCIERGE](./PLAN_AI_SIGNUP_CONCIERGE.md).
+
 מטרה: לאפשר יצירת משימה (`mission.svelte`) בכל ארבעת המסלולים, כשכולם מתנקזים
 למנוע אחד משותף — בדיוק כמו `createProjectTool` אבל למשימה, ובתוספת אינטליגנציה
 בטופס עצמו.

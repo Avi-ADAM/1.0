@@ -1,6 +1,6 @@
 /**
  * A session held in our own meetings app instead of Zoom
- * (docs/inprogress/PLAN_EVENTS_WEBINARS.md §5.1, `room: 'meetings'`).
+ * (docs/done/PLAN_EVENTS_WEBINARS.md §5.1, `room: 'meetings'`).
  *
  * The room is a `Pgisha` opened when the session is saved, with the event's
  * hosts on it so it shows in their meeting list. A registrant walks in through

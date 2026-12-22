@@ -4,7 +4,7 @@ import { districtsOf, localities, searchLocalities } from '$lib/server/places/is
 
 /**
  * GET /api/v1/places/cities — Israel's localities with their district (נפה),
- * from the CBS list (docs/inprogress/PLAN_SHOP_SHIPPING.md §3).
+ * from the CBS list (docs/done/PLAN_SHOP_SHIPPING.md §3).
  *
  * Without `q` it is the whole list (~1,300 rows, cached a day): a storefront
  * fetches it once and completes the buyer's city in the browser, with no call

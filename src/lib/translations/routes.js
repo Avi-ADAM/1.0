@@ -170,7 +170,7 @@ export const ROUTED = {
     // /project/<id> and /r/<slug>, the editor under /moach, and the heart's
     // address/look decision cards.
     rikmaLook: at('/lev', /\/moach\/[^/]+/, '/project', '/r/'),
-    // Rikma events (docs/inprogress/PLAN_EVENTS_WEBINARS.md): the landing page under
+    // Rikma events (docs/done/PLAN_EVENTS_WEBINARS.md): the landing page under
     // /r/<rikma>/e/<event>, the registrant's own /e/<token> page, and the
     // rikma's events tab and editor under /moach.
     events: at('/r/', '/e/', /\/moach\/[^/]+\/events/),

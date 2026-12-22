@@ -1,5 +1,5 @@
 /**
- * Rounds on a rikma Decision — pure (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N1).
+ * Rounds on a rikma Decision — pure (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N1).
  *
  * A Decision is a sequence of versions. Every vote belongs to a round
  * (`vots.order`), and only the *standing* round — the latest — can mature:

@@ -1,6 +1,6 @@
 /**
  * Assistant sessions — the living list the site chat and an outside agent
- * both edit (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §3, §4, §9.2).
+ * both edit (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §3, §4, §9.2).
  *
  * This file carries the rikma-import half, the supply side that matters most:
  *

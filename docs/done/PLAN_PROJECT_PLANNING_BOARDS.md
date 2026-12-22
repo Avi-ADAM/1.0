@@ -5,7 +5,7 @@
 
 מסמכים קשורים: [`PLAN_AI_ERA.md`](../inprogress/PLAN_AI_ERA.md) (שלב 2 — דפוס הצעה+אישור),
 [`PLAN_MISSION_AI.md`](PLAN_MISSION_AI.md) (מנוע יצירת המשימה),
-[`PLAN_CONCIERGE.md`](PLAN_CONCIERGE.md) (אותו דפוס למשאלה אישית).
+[`PLAN_CONCIERGE.md`](../inprogress/PLAN_CONCIERGE.md) (אותו דפוס למשאלה אישית).
 
 ---
 

@@ -31,7 +31,7 @@
 
   onMount(reload);
 
-  // Another member changed something this tab shows (docs/inprogress/PLAN_REALTIME_MIGRATION.md, R5).
+  // Another member changed something this tab shows (docs/done/PLAN_REALTIME_MIGRATION.md, R5).
   useRealtime(['split:*', 'decision:tosplit:*'], (b) => {
     if (batchTouchesRikma(b, projectId)) reload();
   });

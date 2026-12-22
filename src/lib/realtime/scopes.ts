@@ -1,6 +1,6 @@
 /**
  * The realtime vocabulary — what an action says changed, and what a screen
- * says it is looking at (docs/inprogress/PLAN_REALTIME_MIGRATION.md §3.2).
+ * says it is looking at (docs/done/PLAN_REALTIME_MIGRATION.md §3.2).
  *
  * Pure and shared by server and client. A scope is `entity:id`; a decision
  * carries its kind too (`decision:pendm:12`). The server never knows which

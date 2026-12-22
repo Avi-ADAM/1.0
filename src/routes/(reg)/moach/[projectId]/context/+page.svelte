@@ -1,6 +1,6 @@
 <script>
   /**
-   * The rikma's context tab (docs/tbd/PLAN_AGENT_WORK.md, AW2 wave 3).
+   * The rikma's context tab (docs/inprogress/PLAN_AGENT_WORK.md, AW2 wave 3).
    *
    * Three things a member needs before trusting an agent in their rikma:
    *  1. the playbooks — what the members wrote about how work is done here,

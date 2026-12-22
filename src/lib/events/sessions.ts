@@ -1,6 +1,6 @@
 /**
  * Where a session stands in time, and whether one more person fits
- * (docs/inprogress/PLAN_EVENTS_WEBINARS.md §3.2, §4.3). Pure.
+ * (docs/done/PLAN_EVENTS_WEBINARS.md §3.2, §4.3). Pure.
  */
 
 import type { SessionView } from './model';

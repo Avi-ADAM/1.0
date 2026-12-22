@@ -1,10 +1,10 @@
 # PLAN — מבצעים בחנות: הנחה על פריט, "5 ב-100", מבצע על כל החנות — בהסכמה
 
 > **מצב: בתהליך. P1 (סכמה ב-`1.0b`) ו-P2 (המנוע) נבנו; P3 (ההסכמה), P4 (המשטחים) ו-P5 (ה-UI במוח + תבנית הפתיחה) נבנו 2026-10-25 — ראו הערות המימוש בסוף §9. הבא: P6.** נכתב 2026-10-23 אחרי קריאת תכניות החנות
-> ([PLAN_SHOP_CUSTOMER_EXPERIENCE](../inprogress/PLAN_SHOP_CUSTOMER_EXPERIENCE.md),
+> ([PLAN_SHOP_CUSTOMER_EXPERIENCE](../done/PLAN_SHOP_CUSTOMER_EXPERIENCE.md),
 > [PLAN_SHOP_OPERATIONS](../inprogress/PLAN_SHOP_OPERATIONS.md),
-> [PLAN_SHOP_SHIPPING](../inprogress/PLAN_SHOP_SHIPPING.md),
-> [PLAN_SHOP_MCP_TOOLS](../inprogress/PLAN_SHOP_MCP_TOOLS.md),
+> [PLAN_SHOP_SHIPPING](../done/PLAN_SHOP_SHIPPING.md),
+> [PLAN_SHOP_MCP_TOOLS](../done/PLAN_SHOP_MCP_TOOLS.md),
 > [PLAN_POOL_PRODUCT](../inprogress/PLAN_POOL_PRODUCT.md)) ושל הקוד שהן מתארות:
 > `createPaidOrder.ts`, `ordersApi.ts`, `archive/variantTerms.ts`,
 > `proposeObjectEdit.ts`, `apiPublic/shop.ts`, `shop/variantEditor.ts`.
@@ -425,7 +425,7 @@ promoPriceOf(product, variant, promos, now)
 | DTO: `salePrice` + `promotion` במוצר ובווריאנט, `priceRange` על המחיר המוזל, ETag שמשתנה כשמבצע מתחיל/נגמר | `apiPublic/promoCatalog.ts`, `dto.ts`, `shop.ts`, שני נתיבי המוצרים |
 | הזמנה ששולמה (§5.3) | `createPaidOrder.ts`, `confirmOrderPayment.ts`, `promotionId` אופציונלי בשורה (`ordersApi.ts`), `belowCatalog` בתשובה (`writeApi.ts`) |
 | webhooks `promotion.started / paused / ended` | `src/lib/server/webhooks/promotionEvents.ts` — מהפעולות, מההבשלה (חתימה ושתיקה), מהשעון, ומתקרה שהוצתה בהזמנה |
-| OpenAPI | `docs/tbd/api/rikma-v1.openapi.yaml` — שני הנתיבים, `Promotion`/`PromotionBadge`/`CartQuote`, השדות במוצר/וריאנט/שורה |
+| OpenAPI | `docs/inprogress/api/rikma-v1.openapi.yaml` — שני הנתיבים, `Promotion`/`PromotionBadge`/`CartQuote`, השדות במוצר/וריאנט/שורה |
 
 **הכרעות מימוש:**
 

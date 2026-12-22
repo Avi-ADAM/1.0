@@ -1,6 +1,6 @@
 /**
  * rejectSheirutpend — the rikma declines a product request from a customer
- * (docs/tbd/PLAN_NEGOTIATION_EVERYWHERE.md N5).
+ * (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N5).
  *
  * The request comes from outside the rikma. While no member has backed it,
  * this plain "no" stays: the rikma declines an order it never took up. Once a

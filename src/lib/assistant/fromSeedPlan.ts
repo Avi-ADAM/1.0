@@ -1,5 +1,5 @@
 /**
- * The site's own draft → a rikma blueprint (docs/inprogress/PLAN_AI_SIGNUP_CONCIERGE.md §4.3.2).
+ * The site's own draft → a rikma blueprint (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §4.3.2).
  *
  * `/api/analyze-business` reads a business's site (or its owner's paragraph)
  * into the rikma fields and a few starter planning boards. Until now those

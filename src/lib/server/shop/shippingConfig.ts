@@ -3,7 +3,7 @@ import { rikmaCurrency } from '$lib/money/resolve.js';
 import { emptyShippingConfig, normalizeShippingConfig, type ShippingConfig } from '$lib/shop/shipping';
 
 /**
- * A rikma's shipping config, read (docs/inprogress/PLAN_SHOP_SHIPPING.md).
+ * A rikma's shipping config, read (docs/done/PLAN_SHOP_SHIPPING.md).
  *
  * Its own module with no catalog import, so action configs can read it without
  * pulling the catalog — and, through it, the action registry — into a cycle.
