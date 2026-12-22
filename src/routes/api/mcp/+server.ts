@@ -42,6 +42,7 @@ import { rikmaPrompts, rikmaResourceHandlers, worldAvailable } from '$lib/server
 import { clientAddressOf } from '$lib/server/clientAddress';
 import { MCP_SERVER_NAME, MCP_SERVER_VERSION } from '$lib/server/mcp/discoveryFiles';
 import { routeLegacyEnvelope } from '$lib/server/mcp/legacyEnvelope';
+import { refuseListen, rpcLabel } from '$lib/server/mcp/listen';
 
 // --- Public Tools for Unauthenticated Users ---
 
@@ -209,6 +210,12 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
     // body sees what the MCP server will see.
     request = await routeLegacyEnvelope(request);
 
+    // Before anything is read or built: a listen stream here never says a word
+    // and never ends ($lib/server/mcp/listen).
+    const rpc = await peekJson(request);
+    const refusedListen = refuseListen(rpc);
+    if (refusedListen) return refusedListen;
+
     // 1. Extract API Key from Authorization Header (Optional for public info)
     const authHeader = request.headers.get('Authorization');
     let user = null;
@@ -235,16 +242,8 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
         console.log(`[MCP] Unauthenticated request to ${url.pathname} (${request.method})`);
     }
 
-    // Check if body is empty for POST requests
-    if (request.method === 'POST') {
-        const contentType = request.headers.get('content-type');
-        if (contentType?.includes('application/json')) {
-            // We can't easily read the body here without consuming it, 
-            // but we can at least log the content length
-            const contentLength = request.headers.get('content-length');
-            console.log(`[MCP] POST body content-length: ${contentLength}`);
-        }
-    }
+    // Method and tool name only — what was asked, never with what.
+    if (request.method === 'POST') console.log(`[MCP] POST ${rpcLabel(rpc)}`);
 
     let agentsToExpose: any = {};
     let workflowsToExpose: any = {};
@@ -342,7 +341,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
         // token is always the 401 — that is how an expired OAuth token refreshes.
         lazy = lazyAuthEnabled(url);
         if (lazy) {
-            if (isRejected(verdict) || needsSignIn(await peekJson(request), noAccountToolNames())) {
+            if (isRejected(verdict) || needsSignIn(rpc, noAccountToolNames())) {
                 return oauthChallenge(url, { force: true })!;
             }
         } else {

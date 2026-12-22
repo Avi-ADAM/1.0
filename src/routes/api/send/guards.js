@@ -321,6 +321,7 @@ const PRE_GUARDS = {
   // JWT caller (the timers store, the chat's timer editor, the internal bot)
   // asks for its own, and the bots that act for a member use the service path.
   '8getMissionsOnProgress': pinToCaller('id', 'Forbidden: Can only read your own missions in progress'),
+  'myMissionClocks': pinToCaller('id', 'Forbidden: Can only read your own missions in progress'),
 
   // Which rikmot a member belongs to. Every JWT caller (the moach index, the
   // internal bot's findUserProjects) asks for itself, so `uid` is pinned.

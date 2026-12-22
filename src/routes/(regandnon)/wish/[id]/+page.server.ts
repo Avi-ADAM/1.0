@@ -1,4 +1,5 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
+import { backendUnavailable, hasNoAnswer } from '$lib/server/sendReply.js';
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes';
@@ -22,11 +23,17 @@ function initials(name: string, tr: Tr): string {
   return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).slice(0, 2) || tr('common.someoneInitials');
 }
 
-export const load: PageServerLoad = async ({ params, locals, fetch, depends }) => {
+export const load: PageServerLoad = async ({ params, locals, fetch, depends, url }) => {
   // Runs again when an action says this wish or its proposals changed.
   depends(rtKey(`wish:${params.id}`));
   const uid = (locals as any)?.uid ?? null;
   const tr = serverTranslator((locals as any)?.lang);
+
+  // A wish is read with the reader's own session, and the read is refused to a
+  // guest — which came out as "not found" for every wish a guest was sent a link
+  // to. Until a wish is meant for the open web, the honest answer is: sign in,
+  // and come back here.
+  if (!(locals as any)?.tok) redirect(302, `/login?from=${url.pathname}`);
 
   let wish: any = null;
   let proposalsCount = 0;
@@ -42,6 +49,9 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
       false,
       fetch
     );
+
+    // No `data` at all means we could not ask — not that there is no such wish.
+    if (hasNoAnswer(res)) backendUnavailable();
 
     const node = res?.data?.ratson?.data;
     if (!node) {

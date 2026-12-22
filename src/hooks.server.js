@@ -1,5 +1,6 @@
 
 // hooks.server.(js|ts)
+import { isRedirect, redirect } from '@sveltejs/kit';
 //import * as Sentry from '@sentry/sveltekit';
 import { env } from '$env/dynamic/private';
 import { getInternalSecret, INTERNAL_HEADER } from '$lib/server/internalSecret.js';
@@ -9,6 +10,7 @@ import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
 import { restoreIdCookie } from '$lib/server/sessionCookies.js';
+import { guestLoginPath } from '$lib/server/memberRoutes.js';
 import { log, requestId } from '$lib/server/log.js';
 import { csrfRejection } from '$lib/server/csrf.js';
 import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
@@ -310,6 +312,8 @@ export async function handle({ event, resolve }) {
     }
     return response;
   } catch (err) {
+    // A redirect thrown before the page ran is an answer, not a failure.
+    if (isRedirect(err)) throw err;
     // handleError() reports the error itself; this line is what ties it to a
     // request that produced no response at all.
     event.locals.log.error('request failed', {
@@ -530,6 +534,15 @@ async function handleRequest({ event, resolve }) {
     if (corsAllowed) applyCorsHeaders(response.headers, origin, event.request);
     return response;
   }
+
+  // Thrown, not built by hand: kit then answers a client-side navigation in its
+  // own format, and keeps the cookies set above.
+  const signIn = guestLoginPath({
+    routeId: event.route?.id,
+    tok: event.locals.tok,
+    pathname: event.url.pathname
+  });
+  if (signIn) redirect(303, signIn);
 
   const themeClass = getThemeClass(event, appearance.theme);
   // og:url used to be the hardcoded homepage on every page, so every share of

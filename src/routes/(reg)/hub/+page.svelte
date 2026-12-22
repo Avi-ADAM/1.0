@@ -77,8 +77,10 @@
   onMount(() => {
     // Warm the lev stores while the user reads the hub — /lev is the main
     // destination from here and its full query takes a long time cold.
-    // Deferred to idle time so it never competes with the hub's own streamed
-    // load, and dynamically imported so the lev data pipeline stays out of
+    // It waits for the hub's own streamed reads and then for idle time: the
+    // browser is idle long before Strapi is, and the heart's query — the
+    // heaviest on the site — used to start beside the hub's own and hold them
+    // all back. Dynamically imported so the lev data pipeline stays out of
     // the hub bundle. initializeLevData dedupes against the lev page's own
     // load, so navigating mid-prefetch never doubles query 83.
     const schedule = (cb: () => void) =>
@@ -86,8 +88,9 @@
         ? window.requestIdleCallback(cb, { timeout: 4000 })
         : window.setTimeout(cb, 1500);
 
-    schedule(async () => {
-      if (!page.data.uid) return;
+    let gone = false;
+    const warmHeart = async () => {
+      if (gone || !page.data.uid) return;
       try {
         const { initializeLevData } = await import('$lib/utils/levDataLoader');
         // Fetched again even when warm from an earlier visit: the hub is where
@@ -98,7 +101,17 @@
       } catch (e) {
         console.warn('[hub] lev prefetch failed:', e?.message);
       }
+    };
+
+    const { summary, demand, brief, notices } = data.streamed;
+    void Promise.allSettled([summary, demand, brief, notices]).then(() => {
+      if (!gone) schedule(warmHeart);
     });
+
+    // Left before it started: /lev loads itself, any other page does not need it.
+    return () => {
+      gone = true;
+    };
   });
 </script>
 

@@ -115,6 +115,22 @@ const TIMELINE_FRAGMENTS = `
 const NOT_ARCHIVED = `{ or: [{ lifecycle: { null: true } }, { lifecycle: { ne: "archived" } }] }`;
 
 /**
+ * A sale (Sheirut) still in motion: published, not archived, and not both paid
+ * and delivered — the rows `extractSales` / `extractPurchases`
+ * (levDataExtractors.ts) keep. Asked for here rather than dropped there: every
+ * closed sale of every rikma used to be read with its buyers, conversation and
+ * transfers, only for the heart to throw it away. NULL arms as above.
+ */
+const SALE_IN_MOTION = `{ and: [
+  { isApruved: { eq: true } },
+  { or: [{ archived: { null: true } }, { archived: { eq: false } }] },
+  { or: [
+    { moneyTransfered: { null: true } }, { moneyTransfered: { eq: false } },
+    { productExepted: { null: true } }, { productExepted: { eq: false } }
+  ] }
+] }`;
+
+/**
  * A product the rikma still sells — the same three flags `productStatusOf`
  * (apiPublic/dto.ts) reads as "archived", so the sale form offers exactly the
  * products the manage table lists. Each branch keeps its NULL arm for the
@@ -774,6 +790,30 @@ const qids_base = {
         }
        }
 `,
+  // The clock and the name of each mission in progress — what the browser
+  // extension's timer button shows (/api/timer-widget). It asks every minute
+  // while a clock runs, and 8getMissionsOnProgress answers with every task,
+  // person, picture and file of every mission: ~110 KB read to show ~9.
+  // Same rows, same field names, so $lib/timers/widget reads either.
+  'myMissionClocks': `query MyMissionClocks($id: ID!) {
+    usersPermissionsUser(id: $id) {
+      data {
+        id
+        attributes {
+          mesimabetahaliches(filters: { and: [ { finnished: { ne: true }, forappruval: { ne: true } }, ${NOT_ARCHIVED} ] }) {
+            data {
+              id
+              attributes {
+                name
+                activeTimer { data { id attributes { start totalHours isActive saved timers { start stop } } } }
+                project { data { id attributes { projectName } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }`,
   '9startTimer': `mutation StartTimer($x: Float, $stname: String, $mId: ID!)
                         { 
  updateMesimabetahalich(
@@ -4653,38 +4693,7 @@ ${PROMO_DECISION_FIELDS}
                   }
                 }
               }
-              forums {
-                data {
-                  id
-                  attributes {
-                    messages(pagination: { limit: 100 }) {
-                      data {
-                        id
-                        attributes {
-                          content
-                          createdAt
-                          users_permissions_user {
-                            data {
-                              id
-                              attributes {
-                                username nameLatin nameArabic nameCyrillic nameHebrew
-                                profilePic {
-                                  data {
-                                    attributes {
-                                      url
-                                      formats
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
+              forums { data { id } }
             }
           }
         }
@@ -4963,7 +4972,7 @@ ${PROMO_DECISION_FIELDS}
                   }
                 }
               }
-              sheiruts {
+              sheiruts(filters: ${SALE_IN_MOTION}) {
                 data {
                   id
                   attributes {
@@ -5588,53 +5597,6 @@ ${PROMO_DECISION_FIELDS}
                   }
                 }
               }
-              open_mashaabims {
-                data {
-                  id
-                  attributes {
-                    name
-                    project {
-                      data {
-                        id
-                      }
-                    }
-                    mashaabim {
-                      data {
-                        attributes {
-                          sps {
-                            data {
-                              id
-                              attributes {
-                                name
-                                price
-                                kindOf
-                                spnot
-                                myp
-                                users_permissions_user {
-                                  data {
-                                    id
-                                    attributes {
-                                      username nameLatin nameArabic nameCyrillic nameHebrew
-                                      profilePic {
-                                        data {
-                                          attributes {
-                                            url
-                                            formats
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
               askwants(filters: { archived: { eq: false } }) {
                 data {
                   id
@@ -5894,30 +5856,9 @@ ${PROMO_DECISION_FIELDS}
                       data {
                         id
                         attributes {
-                          messages(pagination: { limit: 100 }) {
-                            data {
-                              id
-                              attributes {
-                                content
-                                createdAt
-                                users_permissions_user {
-                                  data {
-                                    id
-                                    attributes {
-                                      username nameLatin nameArabic nameCyrillic nameHebrew
-                                      profilePic {
-                                        data {
-                                          attributes {
-                                            url
-                                            formats
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
+                          # The opening message only — the earliest (askOpening).
+                          messages(sort: "createdAt:asc", pagination: { limit: 1 }) {
+                            data { id attributes { content createdAt users_permissions_user { data { id } } } }
                           }
                         }
                       }
@@ -6470,27 +6411,10 @@ ${PROMO_DECISION_FIELDS}
                   }
                 }
               }
-              open_missions(filters: { and: [ { archived: { eq: false } }, ${NOT_ARCHIVED} ] }) {
-                data {
-                  id
-                  attributes {
-                    declined {
-                      data {
-                        id
-                      }
-                    }
-                    users {
-                      data {
-                        id
-                      }
-                    }
-                  }
-                }
-              }
             }
           }
         }
-        sheiruts {
+        sheiruts(filters: ${SALE_IN_MOTION}) {
           data {
             id
             attributes {
@@ -13380,7 +13304,7 @@ export const qids = {
                   }
                 }
               }
-              sheiruts {
+              sheiruts(filters: ${SALE_IN_MOTION}) {
                 data {
                   id
                   attributes {
@@ -14618,7 +14542,7 @@ ${PROMO_DECISION_FIELDS}
             }
           }
         }
-        sheiruts(filters: { project: { id: { in: $pids } } }) {
+        sheiruts(filters: { and: [ { project: { id: { in: $pids } } }, ${SALE_IN_MOTION} ] }) {
           data {
             id
             attributes {

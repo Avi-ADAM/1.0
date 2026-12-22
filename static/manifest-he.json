@@ -77,7 +77,7 @@
             "name": "לוח השנה שלי",
             "short_name": "לוח שנה",
             "description": "עמוד לוח השנה האישי",
-            "url": "https://www.1lev1.com/myCalendar?source=pwa",
+            "url": "https://www.1lev1.com/myCalander?source=pwa",
             "icons": [
                 {
                     "src": "https://res.cloudinary.com/love1/image/upload/v1699831987/FX13_calendar2_jlxcn1.svg",

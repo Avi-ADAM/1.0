@@ -183,6 +183,7 @@ export const qidsAccess = {
   '6addTelegram': { allow: ['user', 'serviceAdmin'] },
   '7getTelegramIds': { allow: ['serviceAdmin'] }, // server-only callers
   '8getMissionsOnProgress': { allow: ['user', 'serviceAdmin'] },
+  'myMissionClocks': { allow: ['user'] },
   '9startTimer': { allow: ['serviceAdmin'] }, // unreferenced in codebase (2026-07-18) — tightened to serviceAdmin-only
   '10stopTimer': { allow: ['user', 'serviceAdmin'] },
   '11saveTimer': { allow: ['user', 'serviceAdmin'] },
