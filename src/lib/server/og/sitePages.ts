@@ -6,28 +6,32 @@
  * reader's language, and a copy edit to the page updates its card with it.
  * Emoji and ornaments are dropped (satori renders neither; see cards.ts).
  */
-import type { SiteCardCopy } from './cards.js';
+import type { PluginCardData, SiteCardCopy } from './cards.js';
 import type { OgLang } from './labels.js';
+import { STORE_PLUGINS } from '$lib/plugins/builtin';
+import { storePath } from '$lib/plugins/about';
 
-export const SITE_PAGES = ['home', 'consensus', 'partnership'] as const;
+export const SITE_PAGES = ['home', 'consensus', 'partnership', 'plugins'] as const;
 export type SitePage = (typeof SITE_PAGES)[number];
 
 /** Where each card's footer says the page lives (and the page that uses it). */
 export const SITE_PAGE_PATH: Record<SitePage, string> = {
   home: '',
   consensus: '/consensus',
-  partnership: '/partnership'
+  partnership: '/partnership',
+  plugins: '/plugins'
 };
 
 export const isSitePage = (v: string): v is SitePage => (SITE_PAGES as readonly string[]).includes(v);
 
 type Json = Record<string, any>;
-// Only the three namespaces the cards read, so the server bundle does not
+// Only the namespaces the cards read, so the server bundle does not
 // carry every translation file.
 const ALL = {
   ...import.meta.glob('/src/lib/translations/*/home.json', { eager: true, import: 'default' }),
   ...import.meta.glob('/src/lib/translations/*/consensus.json', { eager: true, import: 'default' }),
-  ...import.meta.glob('/src/lib/translations/*/partnership.json', { eager: true, import: 'default' })
+  ...import.meta.glob('/src/lib/translations/*/partnership.json', { eager: true, import: 'default' }),
+  ...import.meta.glob('/src/lib/translations/*/store.json', { eager: true, import: 'default' })
 } as Record<string, Json>;
 const read = (lang: OgLang, ns: string): Json =>
   ALL[`/src/lib/translations/${lang}/${ns}.json`] ?? ALL[`/src/lib/translations/en/${ns}.json`] ?? {};
@@ -57,10 +61,31 @@ export function siteCopy(page: SitePage, lang: OgLang): SiteCardCopy {
       sub: cleanForCard(p.meta?.description)
     };
   }
+  if (page === 'plugins') {
+    const s = read(lang, 'store');
+    return { kicker: '', title: cleanForCard(s.title), sub: cleanForCard(s.intro), gem: { hue: 'knowledge', glyph: 'puzzle' } };
+  }
   const h = read(lang, 'home');
   return {
     kicker: dropBrandPrefix(cleanForCard(h.meta?.title)),
     title: cleanForCard(h.hero?.h1),
     sub: cleanForCard(h.hero?.lead)
+  };
+}
+
+/** A store plugin's card, in the words of its page. Null for a key the store does not have. */
+export function pluginCopy(key: string, lang: OgLang): PluginCardData | null {
+  const plugin = STORE_PLUGINS.find((p) => p.key === key);
+  if (!plugin?.store) return null;
+  const s = read(lang, 'store');
+  const p = s.p?.[key] ?? {};
+  return {
+    path: storePath(key),
+    store: cleanForCard(s.title),
+    title: cleanForCard(p.title),
+    tagline: cleanForCard(p.tagline),
+    adds: plugin.store.adds.map((a) => cleanForCard(p.adds?.[a]?.title)).filter(Boolean),
+    hue: plugin.store.shelf,
+    glyph: plugin.store.glyph
   };
 }

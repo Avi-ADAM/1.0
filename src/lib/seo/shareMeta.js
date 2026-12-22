@@ -29,13 +29,13 @@ export function canonicalFor(pathname, lang) {
 
 /**
  * The share card for one object (`/api/og/<kind>/<id>.png`). `project` is a
- * rikma's page.
+ * rikma's page; a `plugin` of the store goes by its key.
  *
  * `version` is anything that changes when the card should: the chat apps
  * cache a preview by image URL, so a pool that went from 7 to 10 signatures
  * must become a *new* URL or every old share keeps showing 7.
  *
- * @param {'maagad'|'wish'|'mission'|'project'} kind
+ * @param {'maagad'|'wish'|'mission'|'project'|'plugin'} kind
  * @param {string|number} id
  * @param {string} lang
  * @param {string|number} [version]
@@ -50,7 +50,7 @@ export function ogImageFor(kind, id, lang, version) {
 
 /**
  * The card of a fixed page (`/api/og/site/<page>.png`), in the page's own words.
- * @param {'home'|'consensus'|'partnership'} page
+ * @param {'home'|'consensus'|'partnership'|'plugins'} page
  * @param {string} lang
  */
 export function sitePageImage(page, lang) {

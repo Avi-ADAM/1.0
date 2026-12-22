@@ -4,6 +4,9 @@ import { BUILTIN_PLUGINS, CORE_TOOLS, INCLUDED_PLUGINS, STORE_PLUGINS, pluginOfT
 import { customPageUrl, newCustomKey, normalizeCustom } from './custom';
 import { describeChange, effectiveChanges, isToolOn, normalizeChanges, resolveToolset, tooManyCustom, unreadToolset } from './toolset';
 import type { PluginInstall } from './types';
+import { CODES } from '$lib/i18n/locales.js';
+
+const WORDS = import.meta.glob('/src/lib/translations/*/store.json', { eager: true, import: 'default' }) as Record<string, any>;
 
 const KEY = 'c-abc1234567';
 const manifest = { kind: 'custom' as const, key: KEY, name: 'גיליון', description: '', page: 'https://sheets.example.com/a', door: null };
@@ -28,6 +31,16 @@ describe('built-in plugins', () => {
   it('a plugin is off by default exactly when it comes from the store', () => {
     for (const p of STORE_PLUGINS) expect(p.byDefault, p.key).toBe('off');
     for (const p of INCLUDED_PLUGINS) expect(p.byDefault, p.key).toBe('on');
+  });
+
+  it('a store plugin has every word its page, its share card and its vote need, in every language', () => {
+    for (const lang of CODES) {
+      for (const { key, store } of STORE_PLUGINS) {
+        const p = WORDS[`/src/lib/translations/${lang}/store.json`]?.p?.[key] ?? {};
+        const words = [p.title, p.tagline, p.about, p.meta?.title, p.meta?.description, ...store!.adds.flatMap((a) => [p.adds?.[a]?.title, p.adds?.[a]?.text])];
+        expect(words.every((w) => typeof w === 'string' && w.trim()), `${lang}/${key}`).toBe(true);
+      }
+    }
   });
 
   it('a rikma adds a store plugin and puts it away with the same two steps as any other', () => {

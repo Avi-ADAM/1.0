@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import coinDataUrl from './coin-128.png?inline';
 import { join } from 'node:path';
-import { rikmaCard, siteCard, type RikmaCardData } from './cards.js';
+import { pluginCard, rikmaCard, siteCard, type RikmaCardData } from './cards.js';
 import { labelsFor, OG_LANGS } from './labels.js';
-import { cleanForCard, SITE_PAGES, SITE_PAGE_PATH, siteCopy } from './sitePages.js';
+import { STORE_PLUGINS } from '$lib/plugins/builtin';
+import { cleanForCard, pluginCopy, SITE_PAGES, SITE_PAGE_PATH, siteCopy } from './sitePages.js';
 import { renderCardPng } from './render.js';
 
 // OG_PREVIEW_DIR=/some/folder writes every card for a human to look at.
@@ -59,6 +60,22 @@ describe('rikma and site cards', () => {
       }
     }
   }, 180_000);
+
+  it('renders a card for every store plugin in every language, from the words of its page', async () => {
+    for (const { key, store } of STORE_PLUGINS) {
+      for (const lang of OG_LANGS) {
+        const copy = pluginCopy(key, lang)!;
+        expect(copy).toMatchObject({ path: `/plugins/${key}`, hue: store!.shelf });
+        expect(copy.adds).toHaveLength(store!.adds.length);
+        const png = await renderCardPng(pluginCard(copy, lang));
+        keep(`plugin-${key}-${lang}`, png);
+        expect(pngSize(png)).toEqual({ w: 1200, h: 630 });
+      }
+    }
+    // Not in the store: a tool that comes with every rikma, or nothing at all.
+    expect(pluginCopy('kanban', 'en')).toBeNull();
+    expect(pluginCopy('nope', 'en')).toBeNull();
+  }, 120_000);
 
   it('the home kicker drops the brand the header already shows', () => {
     expect(siteCopy('home', 'he').kicker).not.toMatch(/^1/);

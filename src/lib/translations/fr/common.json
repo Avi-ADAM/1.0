@@ -141,7 +141,8 @@
     "why": "Pourquoi c’est important",
     "learnLabel": "Infos et guides",
     "back": "Retour",
-    "app": "Application Windows"
+    "app": "Application Windows",
+    "plugins": "Boutique de modules"
   },
   "quickCreate": {
     "open": "Création rapide",

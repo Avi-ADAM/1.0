@@ -1,6 +1,10 @@
 {
   "title": "Tienda de complementos",
   "intro": "Cada complemento es una herramienta que la rikma decide añadirse. Añadirla es una decisión compartida y los datos siguen siendo de la rikma.",
+  "meta": {
+    "title": "Tienda de complementos: herramientas para equipos y socios | 1💗1",
+    "description": "Kanban, Gantt y turnos ya vienen incluidos. Añade lo que falta, como el seguimiento de publicaciones en redes. Los socios acuerdan cada complemento y los datos siguen siendo suyos."
+  },
   "by": "De {{name}}",
   "add": "Añadir a una rikma",
   "look": "Qué incluye",
@@ -58,6 +62,16 @@
     "proposed": "La propuesta se envió a {{name}}",
     "added": "El complemento se añadió a {{name}}",
     "already": "Esta rikma ya tiene una propuesta abierta sobre este complemento."
+  },
+  "guest": {
+    "text": "Un complemento se añade a una rikma: una sociedad que decide en conjunto. Puedes abrir una gratis e invitar a socios.",
+    "join": "Unirme",
+    "login": "Ya tengo cuenta"
+  },
+  "card": {
+    "page": "Verlo en la tienda de complementos",
+    "address": "Ver su página",
+    "look": "Ver qué contiene hoy"
   },
   "unavailable": "Ahora no se pueden añadir complementos. Inténtalo más tarde.",
   "failed": "No ha funcionado. Puedes intentarlo otra vez.",
@@ -119,7 +133,12 @@
     "decisions": {
       "title": "Decisiones compartidas",
       "text": "El plugin trae una pregunta con parámetros. Los miembros aprueban o proponen otra versión, y el plugin recibe lo acordado."
-    }
+    },
+    "meta": {
+      "title": "Crea un complemento para 1lev1: guía y prompt para tu agente de IA | 1💗1",
+      "description": "Escribe una herramienta para socios sin servidor ni dominio propios: pantallas, registros, decisiones compartidas y MCP. Con guía, un ejemplo real y un prompt para Claude o Cursor."
+    },
+    "signIn": "Inicia sesión para registrar un complemento."
   },
   "p": {
     "promo": {
@@ -149,6 +168,10 @@
           "title": "La rikma aprueba antes de publicar",
           "text": "Lleva una publicación a votación con su fecha y su texto. Quien la quiera distinta propone su propia redacción."
         }
+      },
+      "meta": {
+        "title": "Seguimiento de publicaciones: tablero de contenido y visitas | 1💗1",
+        "description": "Planifica vídeos y publicaciones para YouTube, TikTok, Instagram y Facebook en un tablero y sigue sus visualizaciones. Los socios aprueban antes de publicar y tu agente de IA anota los números."
       }
     }
   },

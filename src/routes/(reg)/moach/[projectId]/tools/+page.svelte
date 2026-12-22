@@ -12,6 +12,7 @@
   import { CORE_TOOLS, INCLUDED_PLUGINS, STORE_PLUGINS } from '$lib/plugins/builtin';
   import PluginGem from '$lib/components/plugins/PluginGem.svelte';
   import { customPageUrl, MAX_CUSTOM_TOOLS, newCustomKey, normalizeCustom } from '$lib/plugins/custom';
+  import { storePath } from '$lib/plugins/about';
   import { describeChange, effectiveChanges, isPluginOn, tooManyCustom } from '$lib/plugins/toolset';
   import { PLUGIN_DOORS, type CatalogPlugin, type CustomPlugin, type PluginChange } from '$lib/plugins/types';
 
@@ -186,9 +187,12 @@
         <div class="card row">
           <PluginGem hue={plugin.store?.shelf} glyph={plugin.store?.glyph} size={44} />
           {@render row(plugin.key, $t(`store.p.${plugin.key}.title`), $t(`store.p.${plugin.key}.tagline`), false)}
-          {#if isPluginOn(set, plugin.key)}
-            <a class="link w-full" href="/moach/{data.projectId}/{plugin.tools[0]}">{$t('store.pick.open')}</a>
-          {/if}
+          <div class="flex w-full flex-wrap items-center gap-3">
+            {#if isPluginOn(set, plugin.key)}
+              <a class="link" href="/moach/{data.projectId}/{plugin.tools[0]}">{$t('store.pick.open')}</a>
+            {/if}
+            <a class="link" href={storePath(plugin.key)}>{$t('moach.tools.off.aboutStore')}</a>
+          </div>
         </div>
       {/each}
       {#each shelf as entry (entry.key)}

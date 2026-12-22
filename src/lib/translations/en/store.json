@@ -1,6 +1,10 @@
 {
   "title": "Plugin store",
   "intro": "Every plugin is a tool a rikma chooses to add. Adding one is a shared decision, and the data stays with the rikma.",
+  "meta": {
+    "title": "Plugin Store: Tools for Teams and Partnerships | 1💗1",
+    "description": "Kanban, Gantt and shifts come built in. Add what is missing, such as a tracker for your social posts. Partners agree on every plugin, and the data stays theirs."
+  },
   "by": "By {{name}}",
   "add": "Add to a rikma",
   "look": "What is in it",
@@ -58,6 +62,16 @@
     "proposed": "The proposal was sent to {{name}}",
     "added": "The plugin was added to {{name}}",
     "already": "This rikma already has an open proposal about this plugin."
+  },
+  "guest": {
+    "text": "A plugin is added to a rikma: a partnership that decides together. You can start one for free and invite partners.",
+    "join": "Join",
+    "login": "I have an account"
+  },
+  "card": {
+    "page": "See it in the plugin store",
+    "address": "See its page",
+    "look": "See what is in it today"
   },
   "unavailable": "Plugins cannot be added right now. Try again later.",
   "failed": "That did not work. You can try again.",
@@ -119,7 +133,12 @@
     "decisions": {
       "title": "Shared decisions",
       "text": "The plugin brings a question with parameters. Members approve or propose another version, and the plugin gets what was agreed."
-    }
+    },
+    "meta": {
+      "title": "Build a Plugin for 1lev1: Guide and AI Agent Prompt | 1💗1",
+      "description": "Write a tool for partnerships with no server or domain of your own: screens, records, shared decisions and MCP tools. With a guide, a working example and a prompt for Claude or Cursor."
+    },
+    "signIn": "Sign in to register a plugin."
   },
   "p": {
     "promo": {
@@ -149,6 +168,10 @@
           "title": "The rikma approves before it goes up",
           "text": "Bring a post to a vote with its date and text. A member who wants it otherwise proposes their own wording."
         }
+      },
+      "meta": {
+        "title": "Promo Tracker: Content Board and Post Analytics | 1💗1",
+        "description": "Plan videos and posts for YouTube, TikTok, Instagram and Facebook on one board and follow their views over time. Partners approve before it goes up, and an AI agent can log the numbers."
       }
     }
   },

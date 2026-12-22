@@ -19,6 +19,8 @@
  *     helpers below pick the side from the language.
  */
 import coinDataUrl from './coin-128.png?inline';
+import { FACETS, GEM_HUES, GLYPHS, PRONGS, TABLE } from '$lib/components/plugins/gem.js';
+import type { StoreListing } from '$lib/plugins/types.js';
 import { daysLeft as daysUntil } from '$lib/pooling/bestOffer.js';
 import { OG_FONT_FAMILY } from './fonts.js';
 import {
@@ -522,10 +524,16 @@ export function rikmaCard(d: RikmaCardData, lang: OgLang): OgNode {
 }
 
 /* ----------------------------------------------------------------------- */
-/* site pages (home, the consensus page, the partnership guide)             */
+/* site pages (home, the consensus page, the partnership guide, the store)  */
 /* ----------------------------------------------------------------------- */
 
-export type SiteCardCopy = { kicker: string; title: string; sub: string };
+export type SiteCardCopy = {
+  kicker: string;
+  title: string;
+  sub: string;
+  /** The plugin store's front carries a stone, like the plugins in it. */
+  gem?: Pick<PluginCardData, 'hue' | 'glyph'>;
+};
 
 /**
  * A fixed page of the site, in the page's own words (its title and lead, read
@@ -539,5 +547,62 @@ export function siteCard(copy: SiteCardCopy, path: string, lang: OgLang): OgNode
     text(copy.title, { fontSize: titleSize(copy.title), fontWeight: 700, lineHeight: 1.15 }, 2),
     copy.sub ? text(plain(copy.sub, 190), { fontSize: 30, color: C.muted, marginTop: 18, lineHeight: 1.35 }, 3) : null
   );
-  return k.frame(k.header(copy.kicker), body, k.footer('', path));
+  return k.frame(k.header(copy.kicker, null, copy.gem ? gem(copy.gem.hue, copy.gem.glyph, 170) : null), body, k.footer('', path));
+}
+
+/* ----------------------------------------------------------------------- */
+/* a plugin of the store                                                    */
+/* ----------------------------------------------------------------------- */
+
+export type PluginCardData = {
+  path: string;
+  /** The store's name, in the header. */
+  store: string;
+  title: string;
+  tagline: string;
+  /** What a rikma gets, one short line each. */
+  adds: string[];
+  hue: StoreListing['shelf'];
+  glyph: StoreListing['glyph'];
+};
+
+const shape = (type: string, props: Record<string, unknown>, ...children: OgNode[]): OgNode => ({
+  type,
+  props: { ...props, ...(children.length ? { children } : {}) }
+});
+
+/** The stone of PluginGem.svelte, for satori. */
+function gem(hue: StoreListing['shelf'], glyph: StoreListing['glyph'], size: number): OgNode {
+  const shades = GEM_HUES[hue];
+  const { path, dot } = GLYPHS[glyph];
+  return shape(
+    'svg',
+    { width: size, height: size, viewBox: '0 0 100 100' },
+    shape('circle', { cx: 50, cy: 50, r: 46.5, fill: '#1b1206', stroke: '#f0c040', strokeWidth: 2.4 }),
+    shape('circle', { cx: 50, cy: 50, r: 43.4, fill: 'none', stroke: '#aa771c', strokeWidth: 2 }),
+    ...FACETS.map((f) => shape('polygon', { points: f.points, fill: shades[f.shade] })),
+    shape('polygon', { points: TABLE, fill: shades[2] }),
+    ...PRONGS.map(([cx, cy]) => shape('circle', { cx, cy, r: 3, fill: '#f0c040' })),
+    ...(dot ? [shape('circle', { cx: 50, cy: 50, r: dot, fill: '#fff' })] : []),
+    shape('path', { d: path, fill: 'none', stroke: '#fff', strokeWidth: 3, strokeLinecap: 'round', strokeLinejoin: 'round' })
+  );
+}
+
+/** A store plugin's page: its stone, its name, and what a rikma gets from it. */
+export function pluginCard(d: PluginCardData, lang: OgLang): OgNode {
+  const k = kit(lang);
+  const GEM = 250;
+  const GAP = 48;
+  const body = row(
+    { width: '100%' },
+    gem(d.hue, d.glyph, GEM),
+    col(
+      { width: INNER_W - GEM - GAP, ...k.ms(GAP) },
+      // The column is narrower than a full card: a long name keeps to one line.
+      text(d.title, { fontSize: [...d.title].length > 18 ? 48 : 66, fontWeight: 700, lineHeight: 1.15 }, 2),
+      text(plain(d.tagline, 150), { fontSize: 30, color: C.muted, marginTop: 12, lineHeight: 1.35 }, 2),
+      row({ flexWrap: 'wrap', marginTop: 10 }, ...d.adds.slice(0, 3).map((a) => k.chip(a, { color: C.gold })))
+    )
+  );
+  return k.frame(k.header(d.store), body, k.footer('', d.path));
 }

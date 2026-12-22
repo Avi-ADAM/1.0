@@ -68,6 +68,8 @@ Free to start a rikma and invite partners. Joining takes one step: signing a sho
 - [Negotiation](https://www.1lev1.com/guid/principles?lang=en): how consent works without a veto
 - [The agreement](https://www.1lev1.com/hascama): the consent every member signs
 - [FAQ](https://www.1lev1.com/faq)
+- [Plugin store](https://www.1lev1.com/plugins): tools a rikma adds by consent, such as the [promo tracker](https://www.1lev1.com/plugins/promo) for posts and videos on social networks
+- [Write a plugin](https://www.1lev1.com/plugins/develop): for developers, with a prompt to give an AI agent
 - [MCP for agents](https://www.1lev1.com/mcp)
 
 ## Guide

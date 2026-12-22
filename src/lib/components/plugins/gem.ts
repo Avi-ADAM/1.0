@@ -2,7 +2,7 @@
  * The stone every store plugin is shown as: an eight-sided cut in a gold ring.
  * Pure geometry, so the drawing is the same in every size.
  */
-import type { StoreShelf } from '$lib/plugins/types';
+import type { StoreListing, StoreShelf } from '$lib/plugins/types';
 
 export type GemHue = StoreShelf;
 
@@ -25,6 +25,15 @@ const LIGHT = [0, 1, 3, 4, 4, 3, 2, 1];
 export const FACETS = LIGHT.map((shade, i) => ({ shade, points: `${at(39, i)} ${at(39, i + 1)} ${at(25, i + 1)} ${at(25, i)}` }));
 export const TABLE = LIGHT.map((_, i) => at(25, i)).join(' ');
 export const PRONGS = [0, 2, 4, 6].map((i) => at(43, i).split(',').map(Number) as [number, number]);
+
+/** The drawing on the table: white lines, and a filled dot where one is wanted. */
+export const GLYPHS: Record<StoreListing['glyph'], { path: string; dot?: number }> = {
+  broadcast: {
+    path: 'M41.5 58.5a12 12 0 0 1 0-17M58.5 41.5a12 12 0 0 1 0 17M36.3 63.7a19.4 19.4 0 0 1 0-27.4M63.7 36.3a19.4 19.4 0 0 1 0 27.4',
+    dot: 4.2
+  },
+  puzzle: { path: 'M39 42h7.2a4.6 4.6 0 1 1 7.6 0H61v7.2a4.6 4.6 0 1 1 0 7.6V64H39z' }
+};
 
 /** What the plugins that come with every rikma are about, for their stone's colour. */
 const HUE_OF_DOOR: Record<string, GemHue> = { doing: 'work', value: 'money', people: 'reach', agree: 'money', pulse: 'knowledge' };

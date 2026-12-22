@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { jsonLdBody, faqPage, breadcrumbs, productLd } from './jsonLd.js';
+import { jsonLdBody, faqPage, breadcrumbs, productLd, listPageLd, pluginLd } from './jsonLd.js';
 
 describe('jsonLdBody', () => {
   it('neutralises a closing script tag inside a string value', () => {
@@ -87,6 +87,22 @@ describe('productLd', () => {
     for (const price of [0, null, undefined]) {
       expect(productLd({ ...base, price, currency: 'ILS' })).not.toHaveProperty('offers');
     }
+  });
+});
+
+describe('pluginLd and listPageLd', () => {
+  const plugin = { name: 'Promo', description: 'd', url: 'https://www.1lev1.com/plugins/promo', image: 'i', lang: 'en', author: '1lev1', features: ['A board', ''] };
+
+  it('claims no price and no rating, and drops a feature without words', () => {
+    const doc = pluginLd(plugin);
+    expect(doc).toMatchObject({ '@type': 'SoftwareApplication', name: 'Promo', featureList: ['A board'], author: { name: '1lev1' } });
+    expect(doc).not.toHaveProperty('offers');
+    expect(doc).not.toHaveProperty('aggregateRating');
+  });
+
+  it('numbers the listed pages from one', () => {
+    const doc: any = listPageLd({ name: 'Store', url: 'u', items: [{ name: 'a', url: '/a' }, { name: 'b', url: '/b' }] });
+    expect(doc.mainEntity.itemListElement.map((x: any) => [x.position, x.url])).toEqual([[1, '/a'], [2, '/b']]);
   });
 });
 

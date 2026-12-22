@@ -47,7 +47,7 @@ const projectNode = {
   }
 };
 
-describe('GET /api/og/project|site', () => {
+describe('GET /api/og/project|site|plugin', () => {
   beforeEach(() => {
     sendToSer.mockReset();
     logoFetch.mockClear();
@@ -84,6 +84,15 @@ describe('GET /api/og/project|site', () => {
     await expect(call('site', 'admin.png')).rejects.toMatchObject({ status: 404 });
     await expect(call('site', '12.png')).rejects.toMatchObject({ status: 404 });
     await expect(call('project', 'abc.png')).rejects.toMatchObject({ status: 404 });
+    expect(sendToSer).not.toHaveBeenCalled();
+  });
+
+  it('draws a card for a store plugin, from its own words, and for no other tool', async () => {
+    const res: Response = await call('plugin', 'promo.png', '?lang=en');
+    expect(res.status).toBe(200);
+    expect(pngSize(new Uint8Array(await res.arrayBuffer()))).toEqual({ width: 1200, height: 630 });
+    await expect(call('plugin', 'kanban.png')).rejects.toMatchObject({ status: 404 });
+    await expect(call('plugin', 'nope.png')).rejects.toMatchObject({ status: 404 });
     expect(sendToSer).not.toHaveBeenCalled();
   });
 });

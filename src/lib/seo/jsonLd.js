@@ -113,3 +113,49 @@ export function productLd(p) {
       : {})
   };
 }
+
+/**
+ * A plugin of the store as the piece of software it is, part of 1lev1.
+ *
+ * No `offers` and no rating: the page states neither.
+ *
+ * @param {{ name: string, description: string, url: string, image: string,
+ *   lang: string, author: string, features: string[] }} p
+ * @returns {object}
+ */
+export function pluginLd(p) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${p.url}#plugin`,
+    name: p.name,
+    description: p.description,
+    url: p.url,
+    image: p.image,
+    inLanguage: p.lang,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web browser',
+    featureList: p.features.filter((f) => f?.trim()),
+    author: { '@type': 'Organization', name: p.author },
+    isPartOf: { '@type': 'WebSite', name: '1lev1', url: 'https://www.1lev1.com/' }
+  };
+}
+
+/**
+ * A page that lists things which have pages of their own, in the order shown.
+ *
+ * @param {{ name: string, url: string, items: { name: string, url: string }[] }} p
+ * @returns {object}
+ */
+export function listPageLd(p) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: p.name,
+    url: p.url,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: p.items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, url: item.url }))
+    }
+  };
+}

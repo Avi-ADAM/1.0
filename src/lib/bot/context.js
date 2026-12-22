@@ -56,11 +56,12 @@ What a rikma gets:
 - An online shop (/shop): a ready-made storefront deployed in one click from a starter template, or an existing site connected through an API - variants, stock, orders, shipping, promotions; buyers buy without signing up, and the rikma's partners run the shop by consent.
 - Each rikma counts money in its own currency.
 - Five languages: Hebrew, English, Arabic, Russian and Spanish. What members write (rikma names, descriptions, missions) can be shown translated, always marked as a translation with the original one tap away.
+- The plugin store (/plugins): tools a rikma adds to itself by a shared decision, each with a public page saying what it brings. The first is the promo tracker (/plugins/promo): the rikma's videos and posts on every network, with their numbers over time. Developers can write one (/plugins/develop).
 - AI: Lev the assistant on the site, a Telegram bot for timers and updates, and MCP access (/mcp) so outside agents such as Claude can work in a rikma on a member's behalf - they prepare things, and people approve them.
 
 Joining the platform: one step - signing a short agreement (/hascama) to act by consent: creating, working and resolving disagreements only by mutual agreement. It protects the customer exactly as it protects whoever serves her. Not sure yet? A free 20-minute personal demo, with no commitment.
 
-Useful public pages: home /, the concierge /made-for-you, a new request /wish/new, asking through your own AI agent /ask-your-agent, letting AI agents find your business /get-found-by-ai, how it all connects (an animated map of request, rikma, missions, resources, product, income and split) /structure, who it is for /uses, why /why, vision /vision, partnership and fair split calculator /partnership, the agreement /hascama, FAQ /faq, shop /shop, demand pools /demand, MCP /mcp, terms /terms, privacy /privacy.
+Useful public pages: home /, the concierge /made-for-you, a new request /wish/new, asking through your own AI agent /ask-your-agent, letting AI agents find your business /get-found-by-ai, how it all connects (an animated map of request, rikma, missions, resources, product, income and split) /structure, who it is for /uses, why /why, vision /vision, partnership and fair split calculator /partnership, the agreement /hascama, FAQ /faq, shop /shop, demand pools /demand, plugin store /plugins, MCP /mcp, terms /terms, privacy /privacy.
 
 Contact: baruch@1lev1.com
 `;

@@ -17,6 +17,7 @@
   import { getProjectData } from '$lib/stores/projectStore.js';
   import RichText from '$lib/celim/ui/richText.svelte';
   import QuestionVersion from '../QuestionVersion.svelte';
+  import ProposedChanges from '$lib/components/plugins/ProposedChanges.svelte';
   import { standingOrder } from '$lib/decision/rounds';
 
   /**
@@ -44,7 +45,8 @@
    * @property {(payload: { alr: any }) => void} [onDecline]
    * @property {{ focus: string, hue: string | null, hue2: string | null, cover: string | null } | null} [lookProposal]
    * @property {string} [previewHref]
-   * @property {string[] | null} [changeLines] - kind 'plugin': the steps of the proposal, in words
+   * @property {import('$lib/plugins/types').PluginChange[] | null} [toolChanges] - kind 'plugin': the steps of the proposal
+   * @property {import('$lib/plugins/types').Toolset | null} [toolset] - kind 'plugin': the rikma's tools, to name and describe one of its own
    * @property {import('$lib/decision/question').Question | null} [question] - kind 'question': what a tool or a site asked
    * @property {boolean} [counterable]
    * @property {{ requesterId: any, requesterName: string, sheirutName: string, sheirutDescrip: string } | null} [askwant]
@@ -100,7 +102,8 @@
     lookProposal = null,
     /** @type {string} kind 'look': the public page rendered in the proposed look (members only) */
     previewHref = '',
-    changeLines = null,
+    toolChanges = null,
+    toolset = null,
     question = null,
     /** @type {boolean} a settings proposal answered with another version, never a no (PLAN_NEGOTIATION_EVERYWHERE N2) */
     counterable = false,
@@ -526,20 +529,18 @@
           </a>
         {/if}
       </div>
-    {:else if kind === 'plugin' && changeLines}
-      <!-- PLAN_PLUGINS: the steps are answered together, so they are listed together. -->
-      <div class="space-y-3 bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-        {#if changeLines.length}
-          <ul class="list-disc ps-5 space-y-1 text-sm text-gray-800 dark:text-gray-100">
-            {#each changeLines as line, i (i)}
-              <li dir="auto" class="break-words">{line}</li>
-            {/each}
-          </ul>
+    {:else if kind === 'plugin' && toolChanges}
+      <!-- PLAN_PLUGINS: the steps are answered together, so they are shown together. -->
+      {#if toolChanges.length}
+        <ProposedChanges changes={toolChanges} {toolset} {projectId} />
+        {#if toolChanges.some((c) => c.op === 'off')}
           <p class="text-xs text-gray-600 dark:text-gray-400">{$t('moach.tools.commitmentsStay')}</p>
-        {:else}
-          <p class="text-sm text-gray-800 dark:text-gray-100">{$t('moach.tools.change.none')}</p>
         {/if}
-      </div>
+      {:else}
+        <p class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-xl border border-gray-200 dark:border-gray-700 text-sm text-gray-800 dark:text-gray-100">
+          {$t('moach.tools.change.none')}
+        </p>
+      {/if}
     {:else if kind === 'question' && question}
       <div class="bg-gray-50 dark:bg-gray-900/50 text-gray-800 dark:text-gray-100 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
         <QuestionVersion {question} />
