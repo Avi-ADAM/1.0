@@ -40,7 +40,7 @@ const TRACK_LANDING = {
  * (/lev, /moach) is not here: a new account returning there would skip the
  * onboarding for a screen that is empty without it.
  */
-const RETURN_PREFIXES = ['/project/', '/r/', '/availableMission/', '/gift/', '/wish/', '/maagad/'];
+const RETURN_PREFIXES = ['/project/', '/r/', '/availableMission/', '/gift/', '/wish/', '/maagad/', '/plugins/'];
 
 /**
  * Return pages that greet a member who has just signed up (`?joined=1`): an

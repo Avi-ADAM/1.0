@@ -16,6 +16,8 @@ import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
 import { CODES } from '$lib/i18n/locales.js';
 import { SITE } from '$lib/seo/shareMeta.js';
 import { GUIDE_PATHS } from '$lib/guide/registry.js';
+import { STORE_PLUGINS } from '$lib/plugins/builtin';
+import { storePath } from '$lib/plugins/about';
 
 
 const LOCALES = CODES;
@@ -118,6 +120,15 @@ const PAGES = [
   // "Supplier in a minute" (PLAN_SUPPLIER_GROWTH SG1): the supplier's public door.
   { path: '/join/supplier', lastmod: '2026-11-23T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/shop', lastmod: '2026-10-20T00:00:00+00:00', priority: '0.85', changefreq: 'monthly' },
+  // The plugin store: its front, a page for each plugin in it, and the way in for developers.
+  { path: '/plugins', lastmod: '2026-12-22T00:00:00+00:00', priority: '0.80', changefreq: 'weekly' },
+  ...STORE_PLUGINS.map((p) => ({
+    path: storePath(p.key),
+    lastmod: '2026-12-22T00:00:00+00:00',
+    priority: '0.75',
+    changefreq: 'monthly'
+  })),
+  { path: '/plugins/develop', lastmod: '2026-12-22T00:00:00+00:00', priority: '0.60', changefreq: 'monthly' },
   { path: '/mcp', lastmod: '2026-09-28T00:00:00+00:00', priority: '0.60', changefreq: 'monthly' },
   { path: '/privacy',lastmod: '2026-09-27T00:00:00+00:00', priority: '0.30', changefreq: 'yearly' },
   { path: '/support', lastmod: '2026-12-12T00:00:00+00:00', priority: '0.30', changefreq: 'yearly' },

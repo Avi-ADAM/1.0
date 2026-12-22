@@ -78,7 +78,7 @@ const ROOTS = [
     // The hub as the member's personal manager (PLAN_DISCOVERY_NETWORK stage 1).
     'src/lib/components/hub',
     // The plugin store and its first plugin (PLAN_PLUGINS), born localised.
-    'src/routes/(reg)/plugins',
+    'src/routes/(regandnon)/plugins',
     'src/lib/components/plugins',
     'src/lib/components/promo'
 ];

@@ -141,7 +141,8 @@
     "why": "Why this matters",
     "learnLabel": "Info & guides",
     "back": "Back",
-    "app": "Windows app"
+    "app": "Windows app",
+    "plugins": "Plugin store"
   },
   "quickCreate": {
     "open": "Quick create",

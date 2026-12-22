@@ -26,7 +26,8 @@ The promo tracker (`promo`) is the first store plugin and the example throughout
 | Storage: no new collection, query or write action | `plugin-record`, `saveHostedRecords`, `deleteHostedRecord` |
 | Decisions: the vote, other versions, chat, silence as consent, notifications | `proposeQuestion` and your `onDecision` |
 | Screens that update when another member, or an agent, saves something | the `plugin:<rikma>-<key>` realtime scope |
-| A store page | the `store` part of your manifest |
+| A public store page at `/plugins/<key>`, its search description, its place in the sitemap and the picture shown when its link is shared | the `store` part of your manifest, and your words in `store.json` |
+| Your plugin shown inside the vote that adds it: the gem, what it does, what the rikma gets, a link to its page | the same words (`ProposedChanges.svelte`) |
 
 ## The files
 
@@ -185,8 +186,13 @@ rest, and say so in the pull request.
 - `<key>.json`: your screens. Register the namespace in
   `src/lib/translations/routes.js`, for your route only.
 - `store.json` → `p.<key>`: `title`, `tagline`, `about`, `ask` (what a member can
-  tell their agent), `agentNote`, and `adds.<name>.{title,text}` for each name in
-  the manifest's `adds`.
+  tell their agent), `agentNote`, `adds.<name>.{title,text}` for each name in the
+  manifest's `adds`, and `meta.{title,description}` for search engines. The page is
+  read by people who have never heard of 1lev1, so `meta` names the thing they would
+  search for: title around 60 characters, description up to about 180 with what
+  matters in the first 120, since a search page cuts the rest. The first three
+  `adds` titles are printed on the share picture, so put the strongest first and
+  keep them short.
 - `moach.json` → `layout.<tool>` and `nav.desc.<tool>`: the name and the one-line
   description in the rikma's menu.
 
@@ -201,7 +207,8 @@ npm test
 npm run check:i18n && npm run check:locales && npm run check:dir && npm run check:ui-hebrew
 ```
 
-`src/lib/plugins/plugins.test.ts` fails when a screen belongs to no plugin, and
+`src/lib/plugins/plugins.test.ts` fails when a screen belongs to no plugin or a store
+plugin is missing one of its words in some language, and
 `toolManifest.test.ts` when an MCP tool is not declared.
 
 Send a pull request to `main` that says what the plugin is for, what it keeps and

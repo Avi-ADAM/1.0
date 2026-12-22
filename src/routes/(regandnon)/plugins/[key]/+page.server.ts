@@ -1,4 +1,7 @@
-/** One store plugin: what it adds, and where it stands in each of the member's rikmas. */
+/**
+ * One store plugin: what it adds, and where it stands in each of the member's
+ * rikmas. Public: a guest reads the same page, with the way in instead of the list.
+ */
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { sendToSer } from '$lib/send/sendToSer.js';

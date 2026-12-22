@@ -7,6 +7,7 @@ import {
   missionCard,
   pickOffer,
   plain,
+  pluginCard,
   rikmaCard,
   siteCard,
   wishCard,
@@ -17,7 +18,7 @@ import {
   type WishCardData
 } from '$lib/server/og/cards.js';
 import { ogLang, type OgLang } from '$lib/server/og/labels.js';
-import { isSitePage, siteCopy, SITE_PAGE_PATH } from '$lib/server/og/sitePages.js';
+import { isSitePage, pluginCopy, siteCopy, SITE_PAGE_PATH } from '$lib/server/og/sitePages.js';
 import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
 import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { renderCardPng } from '$lib/server/og/render.js';
@@ -26,7 +27,8 @@ import { rikmaCurrency } from '$lib/money/resolve.js';
 /**
  * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es|zh)
  * GET /api/og/mission/<id>.png · GET /api/og/project/<id>.png  (a rikma's page)
- * GET /api/og/site/<home|consensus|partnership>.png  (fixed pages, in their own words)
+ * GET /api/og/site/<home|consensus|partnership|plugins>.png  (fixed pages, in their own words)
+ * GET /api/og/plugin/<key>.png  (a plugin of the store, in the words of its page)
  *
  * The share card behind a public demand page's `og:image` — see
  * PLAN_MARKETING_GLOBAL §4 (loops 1 and 4) and `$lib/server/og/cards.ts`.
@@ -51,6 +53,12 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
     if (!isSitePage(page)) throw error(404, 'Not found');
     // Fixed words from the translation files: the same card until a deploy.
     return pngResponse(await renderCardPng(siteCard(siteCopy(page, lang), SITE_PAGE_PATH[page], lang)), true);
+  }
+
+  if (kind === 'plugin') {
+    const copy = pluginCopy(/^([a-z0-9-]{1,40})\.png$/.exec(params.file)?.[1] ?? '', lang);
+    if (!copy) throw error(404, 'Not found');
+    return pngResponse(await renderCardPng(pluginCard(copy, lang)), true);
   }
 
   const m = /^(\d{1,12})\.png$/.exec(params.file);

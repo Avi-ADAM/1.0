@@ -1,6 +1,10 @@
 {
   "title": "Boutique de modules",
   "intro": "Chaque module est un outil que la rikma choisit d’ajouter. L’ajout est une décision commune, et les données restent à la rikma.",
+  "meta": {
+    "title": "Boutique de modules : des outils pour équipes et associés | 1💗1",
+    "description": "Kanban, Gantt et plannings sont déjà inclus. Ajoutez ce qui manque, comme le suivi des publications sur les réseaux. Les associés valident chaque module, et les données restent à eux."
+  },
   "by": "Par {{name}}",
   "add": "Ajouter à une rikma",
   "look": "Ce qu’il contient",
@@ -58,6 +62,16 @@
     "proposed": "La proposition a été envoyée à {{name}}",
     "added": "Le module a été ajouté à {{name}}",
     "already": "Cette rikma a déjà une proposition en cours sur ce module."
+  },
+  "guest": {
+    "text": "Un module s’ajoute à une rikma : une association de partenaires qui décide ensemble. Vous pouvez en ouvrir une gratuitement et y inviter des associés.",
+    "join": "Rejoindre",
+    "login": "J’ai déjà un compte"
+  },
+  "card": {
+    "page": "Voir sa page dans la boutique",
+    "address": "Voir sa page",
+    "look": "Voir ce qu’il contient aujourd’hui"
   },
   "unavailable": "Impossible d’ajouter un module pour le moment. Réessayez plus tard.",
   "failed": "Cela n’a pas marché. Vous pouvez réessayer.",
@@ -119,7 +133,12 @@
     "decisions": {
       "title": "Décisions partagées",
       "text": "Le plugin apporte une question avec des paramètres. Les membres approuvent ou proposent une autre version, et le plugin reçoit ce qui a été convenu."
-    }
+    },
+    "meta": {
+      "title": "Créer un module pour 1lev1 : guide et prompt pour agent IA | 1💗1",
+      "description": "Écrivez un outil pour les associés sans serveur ni domaine à vous : écrans, fiches, décisions communes et outils MCP. Avec un guide, un exemple qui tourne et un prompt pour Claude ou Cursor."
+    },
+    "signIn": "Connectez-vous pour enregistrer un module."
   },
   "p": {
     "promo": {
@@ -149,6 +168,10 @@
           "title": "La rikma approuve avant la publication",
           "text": "Soumettez une publication au vote avec sa date et son texte. Qui la veut autrement propose sa propre version."
         }
+      },
+      "meta": {
+        "title": "Suivi des publications : tableau de contenu et vues | 1💗1",
+        "description": "Préparez vidéos et publications pour YouTube, TikTok, Instagram et Facebook sur un tableau et suivez leurs vues. Les associés approuvent avant publication, et votre agent IA note les chiffres."
       }
     }
   },

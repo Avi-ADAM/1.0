@@ -15,6 +15,8 @@ describe('signupFromOf', () => {
 
   it('returns to a public page, keeping its query', () => {
     expect(signupFromOf('/project/1?lang=en')).toEqual({ track: 'return', landing: '/project/1?lang=en' });
+    // Whoever joined for a plugin comes back to it, to add it.
+    expect(signupFromOf('/plugins/promo')).toEqual({ track: 'return', landing: '/plugins/promo' });
   });
 
   it('opens an open mission on its application for the new member (joined=1)', () => {

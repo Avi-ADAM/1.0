@@ -1,11 +1,15 @@
 <!--
   For whoever writes a plugin: how a plugin gets into the store, and the form
   for one that has to run on its own address (the shared catalog, PLAN_PLUGINS).
+  Public, so a developer finds it before having an account; registering needs one.
 -->
 <script lang="ts">
   import { invalidateAll } from '$app/navigation';
   import { toast } from 'svelte-sonner';
-  import { t } from '$lib/translations';
+  import { page } from '$app/state';
+  import { locale, t } from '$lib/translations';
+  import { breadcrumbs, jsonLdBody } from '$lib/seo/jsonLd.js';
+  import { SITE, askedLang, canonicalFor, sitePageImage } from '$lib/seo/shareMeta.js';
   import PluginGem from '$lib/components/plugins/PluginGem.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { catalogKey, normalizeCatalogEntry } from '$lib/plugins/catalog';
@@ -25,6 +29,15 @@
   let sending = $state(false);
 
   const host = (url: string) => new URL(url).hostname;
+
+  let lang = $derived(askedLang(page.url));
+  let crumbs = $derived(
+    breadcrumbs([
+      { name: $t('home.crumb.home'), url: `${SITE}/` },
+      { name: $t('store.title'), url: canonicalFor('/plugins', lang) },
+      { name: $t('store.dev.title'), url: canonicalFor('/plugins/develop', lang) }
+    ])
+  );
 
   async function register(e: SubmitEvent) {
     e.preventDefault();
@@ -70,7 +83,16 @@
   }
 </script>
 
-<svelte:head><title>{$t('store.dev.title')} · {$t('store.title')}</title></svelte:head>
+<svelte:head>
+  <title>{$t('store.dev.meta.title')}</title>
+  <meta name="description" content={$t('store.dev.meta.description')} />
+  <meta property="og:title" content="{$t('store.dev.title')} · 1lev1" />
+  <meta property="og:description" content={$t('store.dev.meta.description')} />
+  <meta property="og:image" content={sitePageImage('plugins', $locale)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  {@html `<script type="application/ld+json">${jsonLdBody(crumbs)}<\/script>`}
+</svelte:head>
 
 <div class="min-h-screen bg-surface px-4 pb-32 pt-8 text-start text-surfaceInk sm:px-8 lg:pt-12">
   <div class="mx-auto flex max-w-3xl flex-col gap-10">
@@ -130,45 +152,52 @@
     <section class="block">
       <h3>{$t('moach.catalogPage.registerTitle')}</h3>
       <p class="muted">{$t('moach.catalogPage.registerExplain')}</p>
-      <form class="card" onsubmit={register}>
-        <label>
-          {$t('moach.catalogPage.slug')}
-          <input dir="ltr" bind:value={form.slug} maxlength="30" placeholder="promo-tracker" required />
-          <span class="muted">{$t('moach.catalogPage.slugHint')}</span>
-        </label>
-        <label>
-          {$t('moach.tools.own.name')}
-          <input dir="auto" bind:value={form.name} maxlength="60" required />
-        </label>
-        <label>
-          {$t('moach.tools.own.description')}
-          <input dir="auto" bind:value={form.description} maxlength="300" />
-        </label>
-        <label>
-          {$t('moach.tools.own.page')}
-          <input type="url" dir="ltr" bind:value={form.page} placeholder="https://" maxlength="1000" required />
-        </label>
-        <label>
-          {$t('moach.catalogPage.icon')}
-          <input type="url" dir="ltr" bind:value={form.icon} placeholder="https://" maxlength="1000" />
-        </label>
-        <label>
-          {$t('moach.catalogPage.source')}
-          <input type="url" dir="ltr" bind:value={form.source} placeholder="https://" maxlength="1000" />
-        </label>
-        <label>
-          {$t('moach.tools.own.door')}
-          <select bind:value={form.door}>
-            <option value="">{$t('moach.tools.own.noDoor')}</option>
-            {#each PLUGIN_DOORS as door (door)}<option value={door}>{$t(`moach.nav.door.${door}`)}</option>{/each}
-          </select>
-        </label>
-        <p class="muted">{$t('moach.catalogPage.review')}</p>
-        {#if problem}<p class="notice" role="alert">{problem}</p>{/if}
-        <button type="submit" class="pill gold self-start" disabled={sending || !data.available}>
-          {$t('moach.catalogPage.send')}
-        </button>
-      </form>
+      {#if data.uid}
+        <form class="card" onsubmit={register}>
+          <label>
+            {$t('moach.catalogPage.slug')}
+            <input dir="ltr" bind:value={form.slug} maxlength="30" placeholder="promo-tracker" required />
+            <span class="muted">{$t('moach.catalogPage.slugHint')}</span>
+          </label>
+          <label>
+            {$t('moach.tools.own.name')}
+            <input dir="auto" bind:value={form.name} maxlength="60" required />
+          </label>
+          <label>
+            {$t('moach.tools.own.description')}
+            <input dir="auto" bind:value={form.description} maxlength="300" />
+          </label>
+          <label>
+            {$t('moach.tools.own.page')}
+            <input type="url" dir="ltr" bind:value={form.page} placeholder="https://" maxlength="1000" required />
+          </label>
+          <label>
+            {$t('moach.catalogPage.icon')}
+            <input type="url" dir="ltr" bind:value={form.icon} placeholder="https://" maxlength="1000" />
+          </label>
+          <label>
+            {$t('moach.catalogPage.source')}
+            <input type="url" dir="ltr" bind:value={form.source} placeholder="https://" maxlength="1000" />
+          </label>
+          <label>
+            {$t('moach.tools.own.door')}
+            <select bind:value={form.door}>
+              <option value="">{$t('moach.tools.own.noDoor')}</option>
+              {#each PLUGIN_DOORS as door (door)}<option value={door}>{$t(`moach.nav.door.${door}`)}</option>{/each}
+            </select>
+          </label>
+          <p class="muted">{$t('moach.catalogPage.review')}</p>
+          {#if problem}<p class="notice" role="alert">{problem}</p>{/if}
+          <button type="submit" class="pill gold self-start" disabled={sending || !data.available}>
+            {$t('moach.catalogPage.send')}
+          </button>
+        </form>
+      {:else}
+        <p class="card">
+          {$t('store.dev.signIn')}
+          <a class="self-start font-bold text-goldink underline underline-offset-4" href="/login?from=/plugins/develop">{$t('home.cta.login')}</a>
+        </p>
+      {/if}
     </section>
   </div>
 </div>

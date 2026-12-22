@@ -1011,6 +1011,7 @@
       <a href="/faq" data-sveltekit-prefetch>{$t('home.nav.faq')}</a>
       <a href="/guid" data-sveltekit-prefetch>{$t('home.nav.guide')}</a>
       <a href="/shop" data-sveltekit-prefetch>{$t('home.nav.shop')}</a>
+      <a href="/plugins" data-sveltekit-prefetch>{$t('common.footer.plugins')}</a>
       <a href="/its-yours" data-sveltekit-prefetch>{$t('home.nav.itsYours')}</a>
       <a href="/why" data-sveltekit-prefetch>{$t('home.nav.why')}</a>
       <a href="/structure" data-sveltekit-prefetch>{$t('home.nav.structure')}</a>

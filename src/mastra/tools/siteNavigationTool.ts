@@ -97,6 +97,18 @@ export const getSitePagesTool = createTool({
             "authRequired": false
           },
           {
+            "name": "Plugin store",
+            "path": "/plugins",
+            "description": "Tools a rikma can add to itself by a shared decision. Each has a public page at /plugins/[key], such as /plugins/promo (promo tracker)",
+            "authRequired": false
+          },
+          {
+            "name": "Write a plugin",
+            "path": "/plugins/develop",
+            "description": "For developers: what a plugin can bring, the guide and a prompt for an AI agent. Registering a plugin needs an account",
+            "authRequired": false
+          },
+          {
             "name": "Why 1lev1",
             "path": "/why",
             "description": "The reasoning: consent that is checked again at every step instead of given once",

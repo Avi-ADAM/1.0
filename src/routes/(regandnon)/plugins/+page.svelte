@@ -2,9 +2,14 @@
   The plugin store's front: the plugins a rikma can add, what every rikma
   already has, and the way in for whoever wants to write the next one.
   Design: the "חנות התוספים של 1lev1" canvas in Claude Design.
+  Public and indexed, like the plugins' own pages.
 -->
 <script lang="ts">
-  import { t } from '$lib/translations';
+  import { page } from '$app/state';
+  import { locale, t } from '$lib/translations';
+  import { storePath } from '$lib/plugins/about';
+  import { breadcrumbs, jsonLdBody, listPageLd } from '$lib/seo/jsonLd.js';
+  import { SITE, askedLang, canonicalFor, sitePageImage } from '$lib/seo/shareMeta.js';
   import { INCLUDED_PLUGINS, STORE_PLUGINS } from '$lib/plugins/builtin';
   import { doorOfTool } from '$lib/moach/nav';
   import PluginGem from '$lib/components/plugins/PluginGem.svelte';
@@ -21,9 +26,34 @@
   ];
   const STEPS = ['write', 'review', 'run'] as const;
   const host = (url: string) => new URL(url).hostname;
+
+  let lang = $derived(askedLang(page.url));
+  let url = $derived(canonicalFor('/plugins', lang));
+  let ld = $derived([
+    breadcrumbs([
+      { name: $t('home.crumb.home'), url: `${SITE}/` },
+      { name: $t('store.title'), url }
+    ]),
+    listPageLd({
+      name: $t('store.title'),
+      url,
+      items: STORE_PLUGINS.map((p) => ({ name: $t(`store.p.${p.key}.title`), url: canonicalFor(storePath(p.key), lang) }))
+    })
+  ]);
 </script>
 
-<svelte:head><title>{$t('store.title')} · 1lev1</title></svelte:head>
+<svelte:head>
+  <title>{$t('store.meta.title')}</title>
+  <meta name="description" content={$t('store.meta.description')} />
+  <meta property="og:title" content="{$t('store.title')} · 1lev1" />
+  <meta property="og:description" content={$t('store.intro')} />
+  <meta property="og:image" content={sitePageImage('plugins', $locale)} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  {#each ld as block, i (i)}
+    {@html `<script type="application/ld+json">${jsonLdBody(block)}<\/script>`}
+  {/each}
+</svelte:head>
 
 <div class="min-h-screen bg-surface px-4 pb-32 pt-10 text-start text-surfaceInk sm:px-8 lg:pt-14">
   <div class="mx-auto flex max-w-6xl flex-col gap-10 lg:gap-14">
@@ -46,8 +76,8 @@
             </div>
             <p class="max-w-prose text-lg">{$t(`store.p.${plugin.key}.about`)}</p>
             <div class="flex flex-wrap gap-3">
-              <a class="cta gold" href="/plugins/{plugin.key}#add">{$t('store.add')}</a>
-              <a class="cta" href="/plugins/{plugin.key}">{$t('store.look')}</a>
+              <a class="cta gold" href="{storePath(plugin.key)}#add">{$t('store.add')}</a>
+              <a class="cta" href={storePath(plugin.key)}>{$t('store.look')}</a>
             </div>
           </div>
           {#if plugin.key === 'promo'}
@@ -76,7 +106,7 @@
         </div>
         <ul class="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {#each data.outside as p (p.key)}
-            <li class="flex items-start gap-4 py-2">
+            <li id={p.key} class="flex scroll-mt-6 items-start gap-4 rounded-xl py-2 target:bg-surface2 target:px-3">
               {#if p.icon}
                 <img class="h-11 w-11 flex-none rounded-xl object-cover" src={p.icon} alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer" />
               {:else}<PluginGem glyph="puzzle" size={44} />{/if}
@@ -84,7 +114,7 @@
                 <p class="font-bold" dir="auto">{p.name}</p>
                 {#if p.description}<p class="text-surfaceMuted" dir="auto">{p.description}</p>{/if}
                 <p class="text-surfaceMuted"><bdi dir="ltr">{host(p.page)}</bdi></p>
-                {#if p.source}<a class="font-bold underline underline-offset-4" href={p.source} target="_blank" rel="noopener noreferrer">{$t('store.outside.about')}</a>{/if}
+                {#if p.source}<a class="font-bold underline underline-offset-4" href={p.source} target="_blank" rel="noopener noreferrer ugc">{$t('store.outside.about')}</a>{/if}
               </div>
             </li>
           {/each}

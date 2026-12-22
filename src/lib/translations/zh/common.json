@@ -141,7 +141,8 @@
     "why": "为什么这很重要",
     "learnLabel": "信息与指南",
     "back": "返回",
-    "app": "Windows 应用"
+    "app": "Windows 应用",
+    "plugins": "插件商店"
   },
   "quickCreate": {
     "open": "快速创建",

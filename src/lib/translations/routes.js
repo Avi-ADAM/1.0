@@ -32,8 +32,9 @@ export const ROUTED = {
     // The installed app's shortcuts and screenshot captions. Read on the server only
     // ($lib/server/pwa/manifest.ts); gated to the manifest so no page downloads it.
     pwa: at('/manifest-'),
-    // The plugin store, a rikma's tools screen that shows it, the tracker's copy button, the prompts on the API screen, and signing in to a connected site.
-    store: at('/plugins', '/site-login', /\/moach\/[^/]+\/(tools|promo|api)/),
+    // The plugin store; the card a member votes on adding a plugin with (ProposedChanges),
+    // in the heart and on every rikma page; and signing in to a connected site.
+    store: at('/plugins', '/site-login', '/lev', /\/moach\/[^/]+/),
     // The promo tracker (a store plugin, docs/HOWTO_ADD_PLUGIN.md).
     promo: at(/\/moach\/[^/]+\/promo/),
     // The public "about the agreement" page (PLAN_EN_READINESS stage 5.1):

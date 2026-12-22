@@ -2,7 +2,6 @@
   import Money from '$lib/components/money/Money.svelte';
   import { t, isRtl, locale } from '$lib/translations';
   import { splitRuleText } from '$lib/haluka/splitRuleText';
-  import { describeChange } from '$lib/plugins/toolset';
   import { get } from 'svelte/store';
   import { Portal } from 'bits-ui';
   import { executeAction } from '$lib/client/actionClient';
@@ -120,16 +119,12 @@
   /** PLAN_NEGOTIATION_EVERYWHERE N2: the versions of a settings proposal, when it can be countered. */
   let decisionRounds = $state(null);
   let counterOpen = $state(false);
-  /** PLAN_PLUGINS: the rikma's tools, to name one of its own. */
+  /** PLAN_PLUGINS: the rikma's tools, to name and describe one of its own. */
   let decisionToolset = $state(null);
   /** @type {import('$lib/decision/question').Question | null} what a tool or a site asked */
   let decisionQuestion = $state(null);
-  /** The steps of a tools proposal in words; null while this is not one, or is not read yet. */
-  let changeLines = $derived(
-    kind === 'plugin' && decisionRounds
-      ? (decisionRounds.terms?.changes ?? []).map((c) => describeChange($t, c, decisionToolset))
-      : null
-  );
+  /** The steps of a tools proposal; null while this is not one, or is not read yet. */
+  let toolChanges = $derived(kind === 'plugin' && decisionRounds ? (decisionRounds.terms?.changes ?? []) : null);
 
   onMount(async () => {
     console.log('HACHLATA!!!');
@@ -549,7 +544,8 @@
   newValue={decisionNewValue}
   lookProposal={decisionLook}
   previewHref={decisionPreviewHref}
-  {changeLines}
+  {toolChanges}
+  toolset={decisionToolset}
   question={decisionQuestion}
 />
 
