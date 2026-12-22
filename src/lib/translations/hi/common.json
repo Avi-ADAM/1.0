@@ -288,6 +288,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "सदस्य",
+  "tooManyActions": "थोड़े समय में बहुत ज़्यादा कार्रवाइयाँ। एक मिनट बाद फिर कोशिश करें।",
   "someoneInitials": "मैं",
   "wishNotFound": "इच्छा नहीं मिली",
   "wishNotPublic": "यह इच्छा सार्वजनिक रूप से खुली नहीं है",

@@ -30,6 +30,17 @@ import { getAction } from '$lib/server/actions/registry.js';
 import { statusForActionError } from '$lib/server/actions/httpStatus';
 import { normalizeVia } from '$lib/consent/cosign';
 import { requestDeviceCosign } from '$lib/server/consent/deviceCosign';
+import { RateLimiter } from '$lib/server/translation/rateLimit';
+import { translatorFor } from '$lib/translations';
+
+/**
+ * How many actions one member may run in a minute. The busiest real minute is
+ * around thirty; this stops a script or a loop, not a person. Per process, like
+ * the other limits. The server's own calls (bots, jobs) are not counted — each
+ * channel has its own limit.
+ */
+const ACTIONS_PER_MINUTE = 120;
+const actionLimiter = new RateLimiter();
 
 // Environment variables
 const STRAPI_ENDPOINT = STRAPI_URL + '/graphql';
@@ -111,6 +122,19 @@ export const POST: RequestHandler = async ({ request, cookies, fetch, locals }) 
     // Validate user authentication
     if (!userId || !jwt) {
       throw error(401, 'Authentication required. Please log in.');
+    }
+
+    if (!isInternalRequest(request)) {
+      const allowance = actionLimiter.take(String(userId), ACTIONS_PER_MINUTE, 60_000);
+      if (!allowance.ok) {
+        clearTimeout(timeoutId);
+        console.warn(`[action] user ${userId} passed ${ACTIONS_PER_MINUTE} actions a minute (${String(actionKey).slice(0, 60)})`);
+        const tr = await translatorFor(lang);
+        return json(
+          { success: false, error: { code: 'RATE_LIMITED', message: tr('common.tooManyActions') } },
+          { status: 429, headers: { 'Retry-After': String(Math.max(1, Math.ceil(allowance.retryAfterMs / 1000))) } }
+        );
+      }
     }
 
     // Static authorization: principal kind × action (see src/lib/server/authz).

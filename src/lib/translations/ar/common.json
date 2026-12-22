@@ -288,6 +288,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "عضو",
+  "tooManyActions": "إجراءات كثيرة جدًا في وقت قصير. حاولوا مجددًا بعد دقيقة.",
   "someoneInitials": "عض",
   "wishNotFound": "لم يتم العثور على الأمنية",
   "wishNotPublic": "هذه الأمنية غير مفتوحة للعامة",

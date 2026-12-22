@@ -288,6 +288,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "成员",
+  "tooManyActions": "短时间内操作过多，请一分钟后再试。",
   "someoneInitials": "我",
   "wishNotFound": "找不到心愿",
   "wishNotPublic": "这个心愿不对公众开放",

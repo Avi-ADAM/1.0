@@ -288,6 +288,7 @@
     "titleScoped": "{{scope}} · {{rikma}}"
   },
   "someone": "Member",
+  "tooManyActions": "Too many actions in a short time. Try again in a minute.",
   "someoneInitials": "Me",
   "wishNotFound": "Wish not found",
   "wishNotPublic": "This wish isn't open to the public",

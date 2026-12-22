@@ -13,6 +13,7 @@ import { restoreIdCookie } from '$lib/server/sessionCookies.js';
 import { guestLoginPath } from '$lib/server/memberRoutes.js';
 import { log, requestId } from '$lib/server/log.js';
 import { csrfRejection } from '$lib/server/csrf.js';
+import { CSP_REPORT_ONLY } from '$lib/server/csp.js';
 import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
 import { CODES, LOCALE_INFO, ogLocaleOf } from '$lib/i18n/locales.js';
 import { dirOf } from '$lib/translations/dir.js';
@@ -243,9 +244,9 @@ function getThemeClass(event, theme) {
   return event.cookies.get('mode') === 'dark' ? `${theme} dark` : theme;
 }
 
-// Baseline security headers applied to every response. A full Content-Security-Policy
-// is intentionally NOT set here — it needs a dedicated, tested pass to whitelist all
-// external origins (Cloudinary, MapLibre, Google, Telegram, fonts, socket, etc.).
+// Baseline security headers applied to every response. Pages also carry a
+// Content-Security-Policy in report-only ($lib/server/csp.js): it blocks nothing,
+// and its reports are what the enforced one will be written from.
 function applySecurityHeaders(response, isSecure) {
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
@@ -651,9 +652,11 @@ async function handleRequest({ event, resolve }) {
   // Without `?lang=` the same address answers in the reader's language, picked
   // from the cookie or Accept-Language. Say so, or a shared cache hands the
   // first reader's language to everyone after them.
-  if (!validAskedLang && (response.headers.get('content-type') ?? '').includes('text/html')) {
+  const isPage = (response.headers.get('content-type') ?? '').includes('text/html');
+  if (!validAskedLang && isPage) {
     response.headers.append('Vary', 'Cookie, Accept-Language');
   }
+  if (isPage && !dev) response.headers.set('Content-Security-Policy-Report-Only', CSP_REPORT_ONLY);
   return applySecurityHeaders(response, isSecure);
 }
 

@@ -542,4 +542,31 @@ describe('Action API Endpoint', () => {
       expect(response.status).toBe(403);
     });
   });
+
+  describe('Rate limit', () => {
+    it('answers 429 with when to come back once a member passes the minute\'s allowance', async () => {
+      const call = (uid: string) =>
+        POST({
+          request: new Request('http://localhost/api/action', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ actionKey: 'noSuchAction', params: {} })
+          }),
+          cookies: { get: (name: string) => (name === 'jwt' ? 'jwt' : name === 'lang' ? 'en' : undefined) },
+          locals: { uid, un: false },
+          fetch: vi.fn()
+        } as any);
+
+      for (let i = 0; i < 120; i++) expect((await call('busy')).status).toBe(404);
+      const refused = await call('busy');
+      expect(refused.status).toBe(429);
+      expect(Number(refused.headers.get('Retry-After'))).toBeGreaterThan(0);
+      const body = await refused.json();
+      expect(body.error.code).toBe('RATE_LIMITED');
+      expect(body.error.message).toMatch(/minute/);
+
+      // One member's loop is not another member's problem.
+      expect((await call('calm')).status).toBe(404);
+    });
+  });
 });
