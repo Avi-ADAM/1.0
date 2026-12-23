@@ -13,6 +13,7 @@
   import { readBackfillEntries } from '$lib/recurring/backfill';
   import { missionBackfillBook } from '$lib/recurring/missionBackfill';
   import { sendToSer } from '$lib/send/sendToSer.js';
+  import { cardRead } from '$lib/utils/limit';
 
   /**
    * @typedef {Object} Props
@@ -30,7 +31,10 @@
   $effect(() => {
     const id = String(openMissionId);
     let current = true;
-    sendToSer({ id }, 'getOpenMissionBackfill', 0, 0, false, fetch, { silent: true })
+    // Waits its turn; a card that is gone by then does not ask at all.
+    cardRead(async () =>
+      current ? sendToSer({ id }, 'getOpenMissionBackfill', 0, 0, false, fetch, { silent: true }) : null
+    )
       .then((res) => {
         if (current) backfill = res?.data?.openMission?.data?.attributes?.backfill ?? null;
       })

@@ -27,7 +27,7 @@
     anisForFocus,
     runnableSliceKeys
   } from '$lib/utils/levSliceRegistry';
-  import { dataMode } from '$lib/stores/levStores';
+  import { dataMode, levCopy } from '$lib/stores/levStores';
   import { get } from 'svelte/store';
   import {
     nowChatId,
@@ -380,6 +380,40 @@
     // The actual data update will come through socket or next refresh
   }
 
+  // Errors of a background refresh must not blank an already-rendered page —
+  // only an expired session needs action; the rest is said by the copy notice.
+  const handleBackgroundError = (e) => {
+    console.warn('[lev] Background full load failed:', e?.message);
+    if (e instanceof Error && e.message.includes('Authentication failed')) {
+      toast.error('Your session has expired. Please log in again.');
+      goto('/login?from=lev');
+    }
+  };
+
+  // A saved copy that is about to be replaced is worth a word only when it is
+  // old enough to mislead; one that could not be replaced always is.
+  const OLD_COPY_MS = 10 * 60 * 1000;
+  let retrying = $state(false);
+  // Closed by hand (on a phone it lies over the card's title); the next change shows again.
+  let closedNotice = $state.raw(null);
+  const copyNotice = $derived.by(() => {
+    const copy = $levCopy;
+    if (!copy || copy === closedNotice) return '';
+    if (copy.savedAt === null) return copy.failed ? $t('lev.page.loadIncomplete') : '';
+    if (!copy.failed && Date.now() - copy.savedAt < OLD_COPY_MS) return '';
+    const when = new Intl.DateTimeFormat($locale || undefined, {
+      dateStyle: 'short',
+      timeStyle: 'short'
+    }).format(new Date(copy.savedAt));
+    return $t(copy.failed ? 'lev.page.copyFailed' : 'lev.page.copyUpdating', { when });
+  });
+
+  async function retryLoad() {
+    retrying = true;
+    await initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
+    retrying = false;
+  }
+
   onMount(async () => {
     console.log('=== LEV PAGE MOUNTED (NEW ARCHITECTURE) ===');
 
@@ -447,16 +481,6 @@
     loadFulfillWork();
     loadMyApplications(focusAni === MY_REQUESTS_FOCUS);
 
-    // Errors of a background refresh must not blank an already-rendered page —
-    // only an expired session needs action.
-    const handleBackgroundError = (e) => {
-      console.warn('[lev] Background full load failed:', e?.message);
-      if (e instanceof Error && e.message.includes('Authentication failed')) {
-        toast.error('Your session has expired. Please log in again.');
-        goto('/login?from=lev');
-      }
-    };
-
     try {
       if (focusAni === MY_REQUESTS_FOCUS) {
         // My candidacies are the opening cards of query 83 (asks / askms) —
@@ -501,31 +525,20 @@
         loading = false;
         refresh.catch(handleBackgroundError);
       } else {
-        // Cold path (no snapshot, no focus): progressive first paint. Load the
-        // small vote-urgent slices first — the first one to land paints the
-        // page — then run the full query 83 in the background. Same pattern as
-        // the hub deep-link path, just with the 'votes' group and no filter.
-        const sliceKeys = sliceKeysForFocus('votes').filter((k) =>
-          runnableSliceKeys().includes(k)
-        );
-
-        let anySliceLoaded = false;
-        if (sliceKeys.length > 0) {
-          await Promise.allSettled(
-            sliceKeys.map((key) =>
-              loadLevSlice(key, page.data.uid, null, data.lang).then(() => {
-                anySliceLoaded = true;
-                loading = false; // first slice to arrive paints the page
-              })
-            )
-          );
-        }
-
-        if (anySliceLoaded) {
-          initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
-        } else {
-          // No runnable slices or all of them failed — original blocking load
+        // Cold path (no snapshot, no focus): the load itself comes in parts
+        // and fills the stores as they land — the first one paints the page.
+        const stop = dataMode.subscribe((mode) => {
+          if (mode !== 'none') loading = false;
+        });
+        try {
           await initializeLevData(page.data.uid, '', data.lang);
+        } catch (e) {
+          // Cards are already up: the notice says some are missing. Only a page
+          // with nothing on it becomes an error page.
+          if (get(dataMode) === 'none') throw e;
+          handleBackgroundError(e);
+        } finally {
+          stop();
         }
       }
 
@@ -533,14 +546,13 @@
       console.log('✅ LEV PAGE INITIALIZED SUCCESSFULLY');
     } catch (e) {
       console.error('❌ Failed to initialize lev page:', e);
-      error = e.message;
+      error = $t('lev.page.loadFailed'); // the technical reason is in the console
+      loading = false; // the error is behind the spinner otherwise
 
       // Handle authentication errors
       if (e instanceof Error && e.message.includes('Authentication failed')) {
         toast.error('Your session has expired. Please log in again.');
         await goto('/login?from=lev');
-      } else {
-        toast.error('Failed to load data. Please try again.');
       }
     }
   });
@@ -614,22 +626,42 @@
     </div>
   </DialogOverlay>
 
-  <!-- Focused-view chip: visible while a ?focus= deep-link filter is active -->
-  {#if focusFilter}
-    <div class="focus-chip">
-      <span>{$t('lev.page.focusChip')}</span>
-      <button type="button" onclick={clearFocus}>
-        {$t('lev.page.showAll')}
-      </button>
-    </div>
-  {:else if $dataMode !== 'full'}
-    <!-- Progressive load in progress: urgent cards are on screen, the full
-         dataset is still streaming in behind them -->
-    <div class="focus-chip" role="status">
-      <span class="loading-dot"></span>
-      <span>{$t('lev.page.stillLoading')}</span>
-    </div>
-  {/if}
+  <div class="chips">
+    <!-- Focused-view chip: visible while a ?focus= deep-link filter is active -->
+    {#if focusFilter}
+      <div class="focus-chip">
+        <span>{$t('lev.page.focusChip')}</span>
+        <button type="button" onclick={clearFocus}>
+          {$t('lev.page.showAll')}
+        </button>
+      </div>
+    {/if}
+    {#if copyNotice}
+      <!-- What is on screen is not the server's current answer: say since when -->
+      <div class="focus-chip" role="status">
+        {#if !$levCopy?.failed || retrying}<span class="loading-dot"></span>{/if}
+        <span>{copyNotice}</span>
+        {#if $levCopy?.failed}
+          <button type="button" onclick={retryLoad} disabled={retrying}>
+            {$t('common.retry')}
+          </button>
+        {/if}
+        <button
+          type="button"
+          class="chip-close"
+          aria-label={$t('common.close')}
+          onclick={() => (closedNotice = $levCopy)}>✕</button
+        >
+      </div>
+    {:else if !focusFilter && !$levCopy && $dataMode !== 'full'}
+      <!-- Progressive load in progress: the first cards are on screen, the rest
+           is still streaming in behind them -->
+      <div class="focus-chip" role="status">
+        <span class="loading-dot"></span>
+        <span>{$t('lev.page.stillLoading')}</span>
+      </div>
+    {/if}
+  </div>
   
   <!-- Main Content -->
   <Tooltip title={u} ispic={true}>
@@ -728,13 +760,20 @@
 {/if}
 
 <style>
-  .focus-chip {
+  .chips {
     position: fixed;
     /* Below the cards/coins switch, which owns top:1rem center (z-[1000]) */
     top: 4.5rem;
-    left: 50%;
-    transform: translateX(-50%);
+    inset-inline: 1rem;
     z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    pointer-events: none; /* the strip is wide, only the chips are pressed */
+  }
+  .focus-chip {
+    pointer-events: auto;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -775,6 +814,15 @@
     font-size: 0.7rem;
     font-weight: 600;
     cursor: pointer;
+    flex-shrink: 0;
+  }
+  .focus-chip .chip-close {
+    background: none;
+    padding: 0.15rem 0.3rem;
+  }
+  .focus-chip button:disabled {
+    opacity: 0.6;
+    cursor: default;
   }
 
   .loading-container {
@@ -788,8 +836,21 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
+    gap: 1rem;
     height: 100vh;
-    color: red;
+    padding-inline: 1rem;
+    text-align: center;
+    color: #fde68a;
+  }
+  .error-container button {
+    border: none;
+    border-radius: 9999px;
+    padding: 0.5rem 1.4rem;
+    background: #b38728;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   :global([data-svelte-dialog-content].user) {

@@ -109,6 +109,7 @@
         "askmap": "Resource Assignment Approvals ({{count}})",
         "hachla": "General Approvals ({{count}})",
         "sheirutp": "Service Requests ({{count}})",
+        "welc": "Welcomes ({{count}})",
         "purchases": "My Purchases ({{count}})"
       }
     },
@@ -811,6 +812,10 @@
     "focusChip": "Focused view",
     "showAll": "Show all",
     "stillLoading": "Loading the rest…",
+    "copyUpdating": "Showing a copy from {{when}} · updating…",
+    "copyFailed": "Showing a copy from {{when}}. We could not update it.",
+    "loadIncomplete": "Some cards did not load.",
+    "loadFailed": "We could not load your heart page. Please try again.",
     "diamondsHint": "1💗1 heart - click the diamonds to filter the actions",
     "studsHint": "1💗1 heart - click the counters to filter the actions",
     "heartTitle": "Heart of 1💗1",

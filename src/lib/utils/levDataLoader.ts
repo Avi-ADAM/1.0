@@ -37,6 +37,7 @@ import {
   clearSnapshot,
   getSnapshotVersion,
   dataMode,
+  levCopy,
   loadedScopes,
   type SnapshotData,
   type UserData
@@ -65,7 +66,7 @@ import {
   extractWishOffers
 } from './levDataExtractors';
 import {
-  fetchMainUserData,
+  fetchLevParts,
   fetchMatchSuggestions,
   fetchResourceMatchSuggestions,
   fetchHiddenWishProposalIds
@@ -76,9 +77,11 @@ import { readLastRefresh, shouldRefreshSuggestions, writeLastRefresh } from './s
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 
 // Single in-flight full load, keyed by user id — lets concurrent callers
-// (hub prefetch, lev page, focus-path background refresh) share one query 83.
+// (hub prefetch, lev page, focus-path background refresh) share one load.
 let inFlightLoad: { key: string; promise: Promise<void> } | null = null;
 
+// When the stores last held the server's own answer (this visit).
+let lastFreshAt: number | null = null;
 
 /**
  * Initialize lev data from snapshot or fetch fresh data from server
@@ -113,7 +116,7 @@ export function initializeLevData(
   lang: string
 ): Promise<void> {
   // Dedupe concurrent full loads (e.g. the hub prefetch racing the lev page's
-  // own load): query 83 is expensive — share the in-flight promise instead of
+  // own load): the load is expensive — share the in-flight promise instead of
   // firing it twice against the backend.
   if (inFlightLoad && inFlightLoad.key === String(userId)) {
     console.log('⏳ [levDataLoader] Full load already in flight, reusing it');
@@ -148,6 +151,7 @@ async function doInitializeLevData(
     console.log('📦 [levDataLoader] Valid snapshot found, restoring stores');
     try {
       restoreFromSnapshot(snapshot);
+      levCopy.set({ savedAt: snapshot.timestamp, failed: false });
       console.log('✅ [levDataLoader] Stores restored from snapshot');
     } catch (error) {
       console.error('❌ [levDataLoader] Failed to restore from snapshot:', error);
@@ -157,15 +161,13 @@ async function doInitializeLevData(
     console.log('ℹ️ [levDataLoader] No valid snapshot, will fetch fresh data');
   }
 
-  // Step 2: Fetch fresh data from server
+  // Step 2: Fetch fresh data from server — in parts, side by side. With nothing
+  // on screen yet (a new device), each part is shown as it lands; otherwise the
+  // saved copy stays up until the whole answer is here.
   console.log('🌐 [levDataLoader] Fetching fresh data from GraphQL');
+  const nothingShown = get(dataMode) === 'none';
   try {
-    const freshData = await fetchMainUserData(
-      import.meta.env.VITE_URL,
-      token,
-      userId,
-      lang
-    );
+    const freshData = await fetchLevParts(userId, lang, nothingShown ? showSoFar(userId) : undefined);
 
     // Check for GraphQL errors
     const gqlErrors = (freshData as any).errors;
@@ -187,6 +189,8 @@ async function doInitializeLevData(
     // Mark stores as fully loaded — must be set BEFORE saveCurrentSnapshot,
     // whose guard refuses to persist anything other than a full dataset.
     dataMode.set('full');
+    lastFreshAt = Date.now();
+    levCopy.set(null);
 
     // Step 3.5 + 4 run in the background: mission suggestions come from the
     // precomputed match-suggestion collection (qid 209) — a clean pull of
@@ -217,6 +221,12 @@ async function doInitializeLevData(
       }
     }
 
+    // Say so on the page: what it shows is older than it looks, or incomplete.
+    if (get(dataMode) !== 'none') {
+      const savedAt = get(dataMode) === 'full' ? (snapshot?.timestamp ?? lastFreshAt) : null;
+      levCopy.set({ savedAt, failed: true });
+    }
+
     // If we have snapshot data, we can continue with cached data
     if (snapshot) {
       console.warn('⚠️ [levDataLoader] Using cached data due to fetch failure');
@@ -226,6 +236,23 @@ async function doInitializeLevData(
     // No snapshot and fetch failed - this is a critical error
     throw error;
   }
+}
+
+/**
+ * Show a cold load as its parts arrive. The first one worth showing is the base
+ * part (without it no rikma has a name); `dataMode` stays 'partial', so nothing
+ * of this is ever saved as "everything". A failure here costs only the preview.
+ */
+function showSoFar(userId: string): (soFar: any) => void {
+  return (soFar) => {
+    if (soFar?.errors || !soFar?.data?.usersPermissionsUser?.data) return;
+    try {
+      populateStores(soFar, userId);
+      dataMode.update((mode) => (mode === 'full' ? 'full' : 'partial'));
+    } catch (err) {
+      console.warn('[levDataLoader] Could not show the parts so far', err);
+    }
+  };
 }
 
 /**
@@ -544,6 +571,8 @@ export function clearAllData(): void {
   // Clear snapshot and reset loading state
   clearSnapshot();
   dataMode.set('none');
+  levCopy.set(null);
+  lastFreshAt = null;
   loadedScopes.set({});
 
   console.log('✅ [levDataLoader] All data cleared');

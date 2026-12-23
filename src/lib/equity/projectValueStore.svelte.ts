@@ -7,6 +7,7 @@
  */
 
 import { sendToSer } from '$lib/send/sendToSer.js';
+import { cardRead } from '$lib/utils/limit';
 import { summarize, type ProjectValueSummary, type RawProjectValue } from './computeMissionEquity.js';
 
 /** How long a resolved summary stays fresh before we refetch. */
@@ -64,7 +65,9 @@ export function getProjectValueSummary(
   }
 
   const inflight = (async () => {
-    const res = await sendToSer({ pid: projectId }, 'getProjectValueSummary', 0, 0, isSer, fetchFn);
+    const res = await cardRead(() =>
+      sendToSer({ pid: projectId }, 'getProjectValueSummary', 0, 0, isSer, fetchFn)
+    );
     const summary = summarize(extractRaw(res));
     cache.set(projectId, { summary, resolvedAt: Date.now() });
     return summary;

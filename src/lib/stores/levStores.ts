@@ -652,6 +652,14 @@ export const wishOffersStore: Writable<WishOfferData[]> = writable([]);
 export const dataMode: Writable<'none' | 'partial' | 'full'> = writable('none');
 
 /**
+ * What the heart shows when it is *not* the server's current answer: the copy
+ * this device saved, or a load that stopped halfway. Null = the server's answer.
+ * `savedAt` is when that copy was true (null = some of it never arrived);
+ * `failed` tells "still updating" from "could not update".
+ */
+export const levCopy: Writable<{ savedAt: number | null; failed: boolean } | null> = writable(null);
+
+/**
  * Per-type record of which project IDs have been covered by a slice load.
  * typeKey → string[] of project IDs.  Merged (never replaced) by loadLevSlice.
  */

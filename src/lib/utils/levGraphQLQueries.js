@@ -5,6 +5,7 @@
  */
 
 import { goto } from '$app/navigation';
+import { LEV_PARTS, mergeLevParts } from './levParts.js';
 
 // GraphQL query builders for lev page
 // Native builders are now static in qids.js (83 and 84) to improve security.
@@ -59,6 +60,68 @@ export async function fetchMainUserData(baseUrl, token, idL, lang) {
     console.error('Error in fetchMainUserData:', error);
     throw error;
   }
+}
+
+/** One part of the heart's data, asked for once. */
+async function askLevPart(/** @type {string} */ qid, /** @type {string | number} */ idL) {
+  const response = await fetch('/api/send', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ data: { queId: qid, arg: { idL } } })
+  });
+  if (!response.ok) {
+    if (response.status === 401) goto('/login?from=lev');
+    throw Object.assign(new Error(`HTTP error! status: ${response.status}`), {
+      status: response.status
+    });
+  }
+  return response.json();
+}
+
+/**
+ * Everything the heart shows, asked for in parts side by side ($lib/utils/levParts)
+ * and handed back as one answer of `83levMainUserQuery`.
+ *
+ * All or nothing: a part that fails is asked for once more, and if it fails
+ * again this rejects — an answer with a part missing would read as "you have
+ * no sales". A 4xx is an answer, not a hiccup, and is not asked again.
+ *
+ * `onPart` gets what has arrived so far, merged, each time another part lands —
+ * for a page that has nothing on screen yet.
+ *
+ * @param {string | number} idL - The user ID (replaced with the cookie user on the server)
+ * @param {string} lang
+ * @param {(soFar: import('./levParts.js').LevAnswer) => void} [onPart]
+ * @returns {Promise<any>} The same shape `fetchMainUserData` returns
+ */
+export async function fetchLevParts(idL, lang, onPart) {
+  const qids = Object.keys(LEV_PARTS);
+  /** @type {Record<string, import('./levParts.js').LevAnswer>} */
+  const answers = {};
+  let missing = qids.length;
+  // Closed once this gives up: a part landing later must not paint over what
+  // the caller has moved on to.
+  let open = true;
+  try {
+    await Promise.all(
+      qids.map(async (qid) => {
+        answers[qid] = await askLevPart(qid, idL).catch((err) => {
+          if (err?.status >= 400 && err.status < 500) throw err;
+          console.warn(`[fetchLevParts] ${qid} failed, asking once more:`, err?.message);
+          return askLevPart(qid, idL);
+        });
+        missing -= 1;
+        if (open && missing > 0) onPart?.(mergeLevParts(answers));
+      })
+    );
+  } catch (err) {
+    open = false;
+    // 400 = "Unknown queId": this page is newer than the server that answered,
+    // for the minute a deploy takes to replace both web containers.
+    if (/** @type {any} */ (err)?.status === 400) return fetchMainUserData('', '', idL, lang);
+    throw err;
+  }
+  return mergeLevParts(answers);
 }
 
 /**

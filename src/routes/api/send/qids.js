@@ -1,4 +1,5 @@
 import { digestQids, serviceTwin } from './qidsDigest.js';
+import { levPartQids } from './qidsLevParts.js';
 import { assistantQids } from './qidsAssistant.js';
 import { shopEditorQids } from './qidsShopEditor.js';
 import { fulfillmentQids } from './qidsFulfillment.js';
@@ -19784,3 +19785,8 @@ qids['429hiddenWishProposalsFor'] = serviceTwin(qids['394hiddenWishProposals'], 
 qids['430myNoticePrefsFor'] = serviceTwin(qids['423myNoticePrefs'], 'MyNoticePrefsFor');
 qids['431dealsForUserFor'] = serviceTwin(qids['123dealsForUser'], 'DealsForUserFor');
 qids['462hubAsksFor'] = serviceTwin(qids['461hubAsks'], 'HubAsksFor');
+
+// The heart reads 83 in parts, side by side: seven answers of a few seconds each
+// where the one text took up to the 30 s limit. Cut out of 83 here, so the two
+// never drift; 83 itself stays for a browser still on an older version of the site.
+Object.assign(qids, levPartQids(qids['83levMainUserQuery']));

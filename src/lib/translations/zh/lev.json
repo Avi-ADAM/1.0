@@ -109,6 +109,7 @@
         "askmap": "资源分配审批（{{count}}）",
         "hachla": "一般审批（{{count}}）",
         "sheirutp": "服务请求（{{count}}）",
+        "welc": "欢迎（{{count}}）",
         "purchases": "我的购买（{{count}}）"
       }
     },
@@ -811,6 +812,10 @@
     "focusChip": "聚焦视图",
     "showAll": "显示全部",
     "stillLoading": "正在加载其余内容…",
+    "copyUpdating": "显示的是 {{when}} 的副本 · 正在更新…",
+    "copyFailed": "显示的是 {{when}} 的副本，未能更新。",
+    "loadIncomplete": "部分卡片未能加载。",
+    "loadFailed": "无法加载“心”页面，请重试。",
     "diamondsHint": "1💗1 之心——点击钻石来筛选行动",
     "studsHint": "1💗1 之心——点击计数器来筛选行动",
     "heartTitle": "1💗1 之心",

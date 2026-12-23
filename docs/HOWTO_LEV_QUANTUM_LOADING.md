@@ -14,14 +14,23 @@
 > This guide is written for an AI agent implementing the feature. Read
 > [HOWTO_ADD_LEV_OBJECT.md](./HOWTO_ADD_LEV_OBJECT.md) first — it documents the
 > existing pipeline this guide extends. **Nothing in the full-load path may
-> break**: query 83 stays the default for a cold `/lev` visit.
+> break**: the full load stays the default for a cold `/lev` visit.
 
 ---
+
+> **Since 2026-12 the full load is query 83 in seven parts.** `83levMainUserQuery`
+> is still the one place its fields are written, but the browser no longer sends
+> it: `qidsLevParts.js` cuts it into the `83levPart*` qids by the table
+> `LEV_PARTS` (`src/lib/utils/levParts.js`), `fetchLevParts` asks for them side by
+> side and merges the answers back into the exact shape of 83. A field added to
+> 83 needs a part in `LEV_PARTS` — `qidsLevParts.test.ts` fails otherwise.
+> A cold visit fills the page as the parts land (no slices stage); what is on
+> screen but is not the server's current answer is stated by `levCopy`.
 
 ## 1. The existing pipeline (what we plug into)
 
 ```
-fetchMainUserData (qid 83)        levGraphQLQueries.js   ← one giant request
+fetchLevParts (83 in 7 parts)     levGraphQLQueries.js   ← side by side, merged into the answer of 83
    ▼
 extractX(userData)                levDataExtractors.ts   ← walks usersPermissionsUser
    ▼                                                       → attributes → projects_1s
