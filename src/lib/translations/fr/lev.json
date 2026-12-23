@@ -273,10 +273,8 @@
       "head": "Suggestion de partager une ressource avec la rikma",
       "recurHead": "🔁 Ressource récurrente · offre de partager une ressource avec la rikma",
       "askedVal": "Valeur demandée",
-      "myval": "Ma valeur",
       "offerAtSource": "Proposer sur la page source",
       "withdrawSelfNomination": "Retirer votre auto-candidature - l’offre de ressource que vous avez rédigée est entièrement close",
-      "value": "Valeur",
       "acceptedVal": "valeur acceptée",
       "perCycleHint": "Coût estimé par cycle",
       "everyNMonths": "· tous les {{count; 1:{{count}} mois; default:{{count}} mois;}}",
@@ -284,8 +282,7 @@
       "totalInvest": "Investissement total estimé",
       "totalInvestHint": "Investissement total estimé sur toute la période",
       "noEndDate": "Sans date de fin - jusqu’à ce qu’elle soit marquée terminée",
-      "cycleApprovalNote": "Chaque cycle ouvre une charge que la rikma approuve selon la dépense réelle",
-      "rikmaValue": "Valeur de la rikma"
+      "cycleApprovalNote": "Chaque cycle ouvre une charge que la rikma approuve selon la dépense réelle"
     },
     "welcome": {
       "welcome": "Bienvenue {{username}} dans {{projectName}} !",
@@ -716,11 +713,7 @@
     "memberProposing": "Membre qui propose :",
     "resourceOfferedBy": "Ressource proposée par :",
     "cost": "Coût :",
-    "listedCost": "Coût indiqué",
     "offeredValue": "Valeur proposée :",
-    "submittedOffer": "Offre soumise",
-    "ourValue": "Notre valeur :",
-    "ourOffer": "Notre offre",
     "resourceDescription": "Description de la ressource :",
     "specialNotes": "Remarques particulières :",
     "exit": "Quitter",
@@ -729,7 +722,6 @@
     "closeSelfNomination": "Clore toute l’auto-candidature - le candidat reçoit un mot respectueux",
     "notNow": "Pas maintenant",
     "willJoinRikma": "L’approbation le fait aussi entrer dans la rikma",
-    "baselineTerms": "Les conditions de base de la rikma (l’offre en cours est au-dessus) :",
     "roundDates": "Dates de cette offre :",
     "perCycleHint": "Coût estimé par cycle",
     "perMonth": "par mois",
@@ -1308,6 +1300,22 @@
       "error": "Une erreur s’est produite — réessayez"
     },
     "datesUntilStock": "{{from}} jusqu’à épuisement du stock"
+  },
+  "agreed": {
+    "title": "Ce que la rikma enregistrera :",
+    "perCycle": "Le montant de chaque cycle :",
+    "asked": "Demande de {{name}} :",
+    "askedAnon": "Demande de la personne qui apporte la ressource :",
+    "askedMine": "Votre demande :",
+    "offered": "Offre de la rikma :",
+    "settled": "Montant convenu :",
+    "choose": "Quel montant voulez-vous envoyer ?",
+    "chooseMine": "Ma valeur pour la ressource",
+    "chooseOffer": "L’offre de la rikma",
+    "more": "C’est plus que l’offre de la rikma : les membres approuveront ce montant ou en proposeront un autre.",
+    "less": "C’est moins que l’offre de la rikma. Une fois approuvé, c’est ce montant qui est enregistré, pas plus.",
+    "noOffer": "La rikma n’a pas proposé de montant : les membres approuveront celui-ci ou en proposeront un autre.",
+    "fewerUnits": "{{count}} des {{total}} unités demandées par la rikma"
   },
   "provideAssigned": {
     "title": "Quelle ressource apporterez-vous à « {{name}} » ?",

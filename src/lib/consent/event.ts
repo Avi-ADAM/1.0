@@ -69,6 +69,10 @@ export const ACTIONS = {
   // Numbers of the value ledger (SPEC §6.9): subject = the project, each entry
   // continues its source's previous number.
   ledgerPost:      'ledger.post',
+  // The number behind a resource or a stipend (SPEC §6.10): evidence for the value
+  // ledger, read by ledgerAudit.ts. Reducer-less on purpose, so no root moves.
+  valueVote:       'value.vote',
+  valueTimeout:    'value.timeout',
   projectCreate:   'project.create',
   projectJoin:     'project.join',
   projectLeave:    'project.leave',

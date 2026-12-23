@@ -61,7 +61,11 @@
         const res = await executeAction(
           'voteOnMaap',
           signParams(c, projectId, view.isResponsible, figureOf(c)),
-          { showErrorToast: false, skipUpdateStrategy: true }
+          {
+            showErrorToast: false,
+            skipUpdateStrategy: true,
+            shown: { holder: view.responsible?.id, value: figureOf(c) }
+          }
         );
         if (res?.success) {
           status[c.id] = 'signed';
@@ -135,7 +139,7 @@
                 />
               </label>
             {:else}
-              <Money amount={c.amount} {projectId} />
+              <Money amount={c.amount} {projectId} fraction="full" />
             {/if}
             {#if status[c.id] === 'failed'}<span class="text-sm font-bold" aria-hidden="true">!</span>{/if}
           </span>

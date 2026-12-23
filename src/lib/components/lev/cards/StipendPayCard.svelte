@@ -28,7 +28,9 @@
   import { stipendPayablesStore, stipendTransfersStore, userStore } from '$lib/stores/levStores';
   import CardHeader from './CardHeader.svelte';
   import CycleFacts from '$lib/components/stipend/CycleFacts.svelte';
+  import EquityLines from '$lib/components/stipend/EquityLines.svelte';
   import OverCapBalance from '$lib/components/stipend/OverCapBalance.svelte';
+  import { stipendFigures } from '$lib/stipend/figures';
 
   let { buble, isFirst = false, onProj, onDone } = $props();
   const fmtMoney = useFormatMoney();
@@ -44,6 +46,8 @@
   let includeOverCap = $state(false);
   const overCap = $derived(Number(buble.overCap ?? 0));
   const due = $derived(Number(buble.amount ?? 0) + (includeOverCap ? overCap : 0));
+  /** What the sum about to be paid does to the shares, the extra hours included. */
+  const figures = $derived(stipendFigures(buble, Math.round(due * 100) / 100));
   const balance = $derived(buble.overCapBalance ?? null);
 
   /** The open balance was decided on — drop it, and the card if nothing else is due. */
@@ -66,11 +70,15 @@
     if (busy) return;
     busy = true;
     try {
-      const res = await executeAction('settleStipendCycle', {
-        pledgeId: String(buble.pledgeId),
-        transferred,
-        ...(includeOverCap && overCap > 0 ? { includeOverCap: true } : {})
-      });
+      const res = await executeAction(
+        'settleStipendCycle',
+        {
+          pledgeId: String(buble.pledgeId),
+          transferred,
+          ...(includeOverCap && overCap > 0 ? { includeOverCap: true } : {})
+        },
+        { shown: figures }
+      );
       if (res?.success === false) throw new Error(actionErrorText(res, $t('stipend.toast.error')));
       if (res?.data?.settled === false) {
         toast($t('stipend.pay.nothingThisCycle'));
@@ -100,6 +108,8 @@
               hours: Number(d.hours ?? buble.hours) || 0,
               stipendRate: Number(buble.stipendRate) || 0,
               mode: buble.mode ?? 'equity',
+              costShare: buble.costShare,
+              equityMultiplier: buble.equityMultiplier,
               cycleStart: d.cycleStart ?? buble.cycleStart ?? null,
               cycleEnd: d.cycleEnd ?? buble.cycleEnd ?? null,
               halukaId: d.halukaId ? String(d.halukaId) : null,
@@ -179,6 +189,7 @@
       mode={buble.mode}
       equityCredit={buble.equityCredit}
       equityDebit={buble.equityDebit}
+      otherName={buble.recipientName}
     />
 
     <p class="text-xs text-gray-600 dark:text-gray-300">
@@ -190,6 +201,7 @@
       <OverCapBalance
         pledgeId={buble.pledgeId}
         side="funder"
+        deal={buble}
         {balance}
         otherName={buble.recipientName}
         onDone={balanceDone}
@@ -224,6 +236,9 @@
             </span>
           </span>
         </label>
+        {#if includeOverCap}
+          <EquityLines side="funder" credit={figures.credit} debit={figures.debit} otherName={buble.recipientName} />
+        {/if}
       {/if}
       <div class="flex gap-2">
         <button

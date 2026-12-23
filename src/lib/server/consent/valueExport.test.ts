@@ -72,6 +72,7 @@ describe('valueSources', () => {
 
   it('a stipend moves both sides, and a row worth nothing is not listed', () => {
     expect(of('stipend-payment:7').map((r) => [r.account, r.amount])).toEqual([['value/user:2', '20000'], ['value/user:1', '-15000']]);
+    expect(of('stipend-payment:7').map((r) => r.because)).toEqual([['stipend-payment:7'], ['stipend-payment:7']]);
     expect(of('finnished-mission:59')).toEqual([]);
   });
 });

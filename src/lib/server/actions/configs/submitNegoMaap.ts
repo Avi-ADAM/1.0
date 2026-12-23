@@ -20,6 +20,7 @@ import { rikmaMoneyText } from '$lib/server/money/notifyMoney.js';
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { calcDeadlineMs } from './actionUtils.js';
+import { receiptValueOf } from '$lib/server/fulfillment/stock';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 function normalizeVote(v: any): Record<string, any> {
@@ -153,8 +154,22 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     console.error('submitNegoMaap: failed to post reason to forum', e);
   }
 
+  // What the proposer's yes stands behind, for their device to sign
+  // ($lib/consent/specs/valueTerms). On a supply portion the amount is units.
+  const receipt = await receiptValueOf(
+    (qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch),
+    String(askId),
+    proposed,
+    mashAttrs.pricePerUnit,
+  );
+  const terms = {
+    holder: mashAttrs.users_permissions_user?.data?.id,
+    value: receipt ? receipt.value : proposed,
+    ...(receipt ? { units: proposed, price: receipt.unitPrice } : {}),
+  };
+
   // Amount + vote round changed → refresh so every card reflects the new round.
-  return { data: { askId, newAmount: proposed, order: newOrder, consensus: false }, updateStrategy: { type: 'fullRefresh' } };
+  return { data: { askId, newAmount: proposed, order: newOrder, consensus: false, terms }, updateStrategy: { type: 'fullRefresh' } };
 };
 
 export const submitNegoMaapConfig: ActionConfig = {

@@ -35,6 +35,21 @@ function strapiWith(backfill: unknown) {
 
 const offered = { cycles: [{ key: '2026-02', amount: 100 }], forUser: '258' };
 
+describe('the price of a recurring resource', () => {
+  it('is the one agreed with whoever took it, not the proposal’s before the negotiation', async () => {
+    const strapi = strapiWith(null);
+    const answer = strapi.execute.getMockImplementation();
+    strapi.execute.mockImplementation(async (qid: string, vars: any) =>
+      qid === 'mrGetPmashRecurringTerms'
+        ? { data: { pmashes: { data: [{ id: '8', attributes: { recurring: true, kindOf: 'monthly', price: 70, easy: 80, sqadualed: '2026-01-15T10:00:00.000Z' } }] } } }
+        : answer(qid, vars)
+    );
+    await activateRecurringEngine(strapi, context, { ...args, acceptedUserId: '258' });
+    const created = strapi.execute.mock.calls.find(([qid]: any[]) => qid === 'mrCreateMashabetahalich');
+    expect(JSON.stringify(created[1])).toContain('"pricePerUnit":100');
+  });
+});
+
 describe('past cycles of a resource offered to another member', () => {
   beforeEach(() => {
     vi.mocked(settleBackfill).mockClear();

@@ -67,6 +67,9 @@ const QUORUM_POLICY: Partial<Record<ActionName, QuorumRequirement>> = {
   'tosplit.settle':    NOT_REQUIRED,
   // Same, for the value each member brought. Turns required in V4 of PLAN_VALUE_LEDGER.
   'ledger.post':       NOT_REQUIRED,
+  // The evidence such a proof would count, and the clock that stands in for it.
+  'value.vote':        NOT_REQUIRED,
+  'value.timeout':     NOT_REQUIRED,
 
   // A sale report is the reporter's sovereign attestation that opens a
   // bilateral holder-consent conversation (PLAN_sale_holder_consent). It is

@@ -291,7 +291,9 @@
     "equityTitle": "这对份额有何影响",
     "equityRecipient": "确认到账会让出您 {{count}} 的贡献价值——这就是津贴所换取的。",
     "equityRecipientNone": "您的份额不会变动：您不承担这项津贴的成本。",
-    "equityFunder": "一旦确认收款，您的贡献价值会增加 {{count}}。"
+    "equityFunder": "一旦确认收款，您的贡献价值会增加 {{count}}。",
+    "equityFunderOther": "{{name}} 的贡献价值会增加 {{count}}。",
+    "equityRecipientOther": "{{name}} 的贡献价值会减少 {{count}}。"
   },
   "payStatus": {
     "pending": "尚未发送",

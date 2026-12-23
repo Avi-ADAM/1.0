@@ -5,6 +5,8 @@ import {
   resolveOpenMashaabimName,
   runResourceAskmAcceptance,
 } from '../helpers/runResourceAskmAcceptance.js';
+import { writeFirstRound } from '../helpers/firstRound.js';
+import { askedOver } from '$lib/resources/value';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 /** Initial "in favor" vote when the requester is already a project member (reqtom / availiableResorce pattern). */
@@ -25,10 +27,20 @@ const createMashaabimRequestHandler: ActionExecutionHandler = async (params, con
     projectId,
     spId,
     missionName: missionNameParam,
+    value,
   } = params;
 
   const now = new Date();
   const requesterId = String(context.userId);
+  const run = (qid: string, vars: Record<string, unknown>) =>
+    strapi.execute(qid, vars, context.jwt, context.fetch);
+
+  // Before anything is written: what the giver asks for against what the rikma offered.
+  // A gap is not an agreement — it goes on the table as the application's first round.
+  const termsRes: any = await run('getResourceAskTerms', { openId: String(openMashaabimId), spId: String(spId) });
+  const open = termsRes?.data?.openMashaabim?.data?.attributes;
+  if (!open) throw new Error(`Open resource ${openMashaabimId} could not be read`);
+  const ask = askedOver({ open, sp: termsRes?.data?.sp?.data?.attributes, value });
 
   // Step 1: project members + restime
   const projectRes = await strapi.execute(
@@ -75,8 +87,20 @@ const createMashaabimRequestHandler: ActionExecutionHandler = async (params, con
   );
 
   const askmId = askmRes?.data?.createAskm?.data?.id;
-  if (askmId && dealGap) await notifyDealClients(notifier, context, dealGap, null);
   if (!askmId) throw new Error('Failed to create Askm');
+
+  if (ask) {
+    await writeFirstRound(run, {
+      askmId: String(askmId),
+      openMashaabimId: String(openMashaabimId),
+      userId: requesterId,
+      proposedBy: isProjectMember ? 'project' : 'candidate',
+      values: ask,
+      at: now.toISOString(),
+      undoOnFailure: true,
+    });
+  }
+  if (dealGap) await notifyDealClients(notifier, context, dealGap, null);
 
   await strapi.execute(
     '126updateSpDeclined',
@@ -115,6 +139,7 @@ const createMashaabimRequestHandler: ActionExecutionHandler = async (params, con
         isProjectMember: true,
         castInitialVote: true,
         autoFinalized: true,
+        ask,
       },
       recipientIds,
       updateStrategy: { type: 'none' },
@@ -154,6 +179,7 @@ const createMashaabimRequestHandler: ActionExecutionHandler = async (params, con
       isProjectMember,
       castInitialVote: isProjectMember,
       autoFinalized: false,
+      ask,
     },
     recipientIds,
     updateStrategy: { type: 'none' },
@@ -163,7 +189,7 @@ const createMashaabimRequestHandler: ActionExecutionHandler = async (params, con
 export const createMashaabimRequestConfig: ActionConfig = {
   key: 'createMashaabimRequest',
   description:
-    'Record a resource-offer request: creates Askm, marks Sp as applied, creates deadline Timegrama. Project members get an initial in-favor vote. Solo-member projects auto-approve (archived Askm + Maap + archive OM).',
+    'Record a resource-offer request: creates Askm, marks Sp as applied, creates deadline Timegrama. When the giver asks for another value (value, or their own resource\'s) than the rikma offered, that value is the first round and is what the members approve or counter. Project members get an initial in-favor vote. Solo-member projects auto-approve (archived Askm + Maap + archive OM).',
   graphqlOperation: createMashaabimRequestHandler,
 
   paramSchema: {
@@ -171,6 +197,11 @@ export const createMashaabimRequestConfig: ActionConfig = {
     projectId: { type: 'string', required: true },
     spId: { type: 'string', required: true },
     missionName: { type: 'string', required: false },
+    value: {
+      type: 'number',
+      required: false,
+      description: "What the giver asks for it (per unit / per month when it is counted so). Default: their own resource's value",
+    },
   },
 
   authRules: [{ type: 'jwt' }],

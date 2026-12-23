@@ -291,7 +291,9 @@
     "equityTitle": "מה זה עושה לאחוזים",
     "equityRecipient": "עם אישור הקבלה תוותר/י על {{count}} מערך התרומה שלך — זה מה שהמלגה קונה.",
     "equityRecipientNone": "האחוז שלך לא זז: את/ה לא נושא/ת בעלות המלגה הזו.",
-    "equityFunder": "אחרי שהקבלה תאושר, ערך התרומה שלך יגדל ב-{{count}}."
+    "equityFunder": "אחרי שהקבלה תאושר, ערך התרומה שלך יגדל ב-{{count}}.",
+    "equityFunderOther": "ערך התרומה של {{name}} יגדל ב-{{count}}.",
+    "equityRecipientOther": "ערך התרומה של {{name}} יקטן ב-{{count}}."
   },
   "payStatus": {
     "pending": "טרם נשלח",

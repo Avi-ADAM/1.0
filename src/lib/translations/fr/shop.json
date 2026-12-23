@@ -336,6 +336,7 @@
       "opening": "Un comptage initial — déjà crédité, aucune nouvelle valeur",
       "unitPrice": "Prix unitaire",
       "openingHint": "Va sur le rayon sans créditer de valeur — par exemple, ce qui s’y trouvait quand la ressource a été acceptée.",
+      "worth": "Valeur :",
       "receiveHint": "La valeur est créditée au donateur une fois que la rikma approuve — ou par le silence, après la signature du donateur.",
       "receiveSubmit": "Recevoir",
       "cancel": "Annuler",

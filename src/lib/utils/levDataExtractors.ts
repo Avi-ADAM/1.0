@@ -34,6 +34,7 @@ import { buildStipendDecisionView } from '$lib/stipend/decisionView.js';
 import { buildPromoDecisionView } from '$lib/shop/promoDecisionView';
 import { calculateScore } from './suggestionMatchers';
 import { isStockReceiptMaap, receiptPriceOf } from '$lib/fulfillment/stock';
+import { applicationTerms, byGiver, lastRound, sidesOf } from '$lib/resources/value';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 import { askOpening, askmOpening } from '$lib/candidacy/openingMessage';
 
@@ -774,6 +775,15 @@ export function extractWegets(userData: any): ResourceRequestData[] {
         const mashab = maap.attributes.mashabetahalich?.data;
         const mashabAttrs = mashab?.attributes;
         const isRecurringCycle = Boolean(mashab?.id);
+        // The very terms voteOnMaap files, from the same function: what was agreed,
+        // whether it answers an open resource or is a member's own proposal.
+        const agreed = isRecurringCycle
+          ? null
+          : applicationTerms({
+              sp: maap.attributes.sp?.data?.attributes,
+              open: maap.attributes.open_mashaabim?.data?.attributes,
+              pmash: maap.attributes.pmash?.data?.attributes
+            });
 
         wegets.push({
           id: maap.id,
@@ -794,16 +804,23 @@ export function extractWegets(userData: any): ResourceRequestData[] {
           // Extract fields from open_mashaabim
           easy: maap.attributes.open_mashaabim?.data?.attributes?.easy,
           price: maap.attributes.open_mashaabim?.data?.attributes?.price ?? mashabAttrs?.pricePerUnit,
-          sqadualed: maap.attributes.open_mashaabim?.data?.attributes?.sqadualed,
-          sqadualedf: maap.attributes.open_mashaabim?.data?.attributes?.sqadualedf,
+          sqadualed: agreed ? agreed.start : maap.attributes.open_mashaabim?.data?.attributes?.sqadualed,
+          sqadualedf: agreed ? agreed.end : maap.attributes.open_mashaabim?.data?.attributes?.sqadualedf,
           spnot: maap.attributes.open_mashaabim?.data?.attributes?.spnot,
-          kindOf: maap.attributes.open_mashaabim?.data?.attributes?.kindOf ?? mashabAttrs?.kindOf,
-          unit: maap.attributes.sp?.data?.attributes?.unit,
+          kindOf: agreed ? agreed.kindOf : (maap.attributes.open_mashaabim?.data?.attributes?.kindOf ?? mashabAttrs?.kindOf),
+          unit: agreed ? agreed.units : maap.attributes.sp?.data?.attributes?.unit,
           openName: maap.attributes.open_mashaabim?.data?.attributes?.name || mashabAttrs?.name,
           userId:
             maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.id ||
             mashabAttrs?.users_permissions_user?.data?.id,
           ...nameFieldsOf(maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.attributes), username: maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.attributes?.username,
+          // What both sides agreed on, and what the giver first asked for it (counted
+          // the same way, or it says nothing beside it).
+          standing: agreed,
+          asked:
+            agreed && [null, undefined, '', agreed.kindOf].includes(maap.attributes.sp?.data?.attributes?.kindOf)
+              ? Number(maap.attributes.sp?.data?.attributes?.myp) || null
+              : null,
           myp: maap.attributes.sp?.data?.attributes?.myp,
           myid: userData.id,
           // Recurring cycle fields (only present on recurring cycle Maaps)
@@ -1466,9 +1483,9 @@ function appendMyPendingAskmEntries(
   huca: ResourceSuggestionData[],
   seenOmIds: Set<string>
 ): void {
-  const spMypById = new Map<string, number | undefined>();
+  const mySpById = new Map<string, any>();
   for (const sp of userData?.attributes?.sps?.data || []) {
-    if (sp?.id) spMypById.set(String(sp.id), sp?.attributes?.myp);
+    if (sp?.id) mySpById.set(String(sp.id), sp?.attributes);
   }
 
   for (const askm of userData?.attributes?.askms?.data || []) {
@@ -1511,7 +1528,9 @@ function appendMyPendingAskmEntries(
       recurring: omAttrs.recurring === true,
       cycleSize: omAttrs.cycleSize ?? 1,
 
-      myp: spId ? spMypById.get(spId) : undefined,
+      hm: omAttrs.hm,
+      myp: spId ? mySpById.get(spId)?.myp : undefined,
+      mySp: spId ? mySpById.get(spId) ?? null : null,
       oid: spId,
       declineddarra: [],
       already: true,
@@ -1523,7 +1542,7 @@ function appendMyPendingAskmEntries(
 
       myAskId: askm.id,
       myAskUsers: attrs.vots || [],
-      myRoundProposedBy: latest?.proposedBy ?? null,
+      myRoundProposedBy: byGiver(latest) ? 'candidate' : (latest?.proposedBy ?? null),
       myOrdern: latest?.ordern ?? 0,
       myRound: latest,
 
@@ -1646,7 +1665,9 @@ export function extractResourceSuggestions(userData: any): ResourceSuggestionDat
           recurring: omAttrs.recurring === true,
           cycleSize: omAttrs.cycleSize ?? 1,
 
+          hm: omAttrs.hm,
           myp: myp,
+          mySp: sp.attributes,
           oid: spId,
           declineddarra: declinedIds,
           already: false,
@@ -1659,8 +1680,9 @@ export function extractResourceSuggestions(userData: any): ResourceSuggestionDat
           // Candidate's own pending application + rikma's latest response (Path B2).
           myAskId: myAskmByOm.get(String(om.id))?.id,
           myAskUsers: myAskmByOm.get(String(om.id))?.attributes?.vots || [],
-          myRoundProposedBy:
-            myAskmByOm.get(String(om.id))?.attributes?.nego_mashes?.data?.[0]?.attributes?.proposedBy ?? null,
+          myRoundProposedBy: byGiver(myAskmByOm.get(String(om.id))?.attributes?.nego_mashes?.data?.[0]?.attributes)
+            ? 'candidate'
+            : (myAskmByOm.get(String(om.id))?.attributes?.nego_mashes?.data?.[0]?.attributes?.proposedBy ?? null),
           myOrdern:
             myAskmByOm.get(String(om.id))?.attributes?.nego_mashes?.data?.[0]?.attributes?.ordern ?? 0,
           // Full latest round (terms the candidate / rikma actually proposed), so the
@@ -1777,7 +1799,9 @@ export function buildResourceSuggestionsFromMatchRecords(
       recurring: omAttrs.recurring === true,
       cycleSize: omAttrs.cycleSize ?? 1,
 
+      hm: omAttrs.hm,
       myp: mySp?.attributes?.myp,
+      mySp: mySp?.attributes ?? null,
       oid: spId,
       declineddarra: declinedIds,
       already: false,
@@ -1788,8 +1812,9 @@ export function buildResourceSuggestionsFromMatchRecords(
 
       myAskId: myAskm?.id,
       myAskUsers: myAskm?.attributes?.vots || [],
-      myRoundProposedBy:
-        myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes?.proposedBy ?? null,
+      myRoundProposedBy: byGiver(myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes)
+        ? 'candidate'
+        : (myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes?.proposedBy ?? null),
       myOrdern: myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes?.ordern ?? 0,
       myRound: myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes ?? null,
 
@@ -1899,6 +1924,20 @@ export function extractAskedResources(userData: any): AskedResourceData[] {
         hm: omData.hm,
         myp: spAttrs.myp || 0,
         kindOf: omData.kindOf,
+        // What is recorded if this is approved as it stands — the last round over the
+        // offer, from the same function the books use ($lib/resources/value) — and the
+        // number each side named.
+        standing: applicationTerms({
+          sp: spAttrs,
+          open: askAttributes.open_mashaabim?.data?.attributes,
+          pmash: pmashAttrs,
+          round: lastRound(askAttributes.nego_mashes?.data)
+        }),
+        ...sidesOf({
+          open: askAttributes.open_mashaabim?.data?.attributes ?? pmashAttrs,
+          sp: spAttrs,
+          rounds: askAttributes.nego_mashes?.data
+        }),
         spid: askAttributes.sp?.data?.id,
         deadline: omData.sqadualed,
         sqadualedf: omData.sqadualedf,

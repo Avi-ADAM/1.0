@@ -29,6 +29,8 @@
   import { dayLabel } from '$lib/shifts/format';
   import { whatsappHref } from '$lib/shop/manage';
   import { forgetFulfillActs } from '$lib/utils/levFulfill';
+  import { receiptValue } from '$lib/fulfillment/stock';
+  import Money from '$lib/components/money/Money.svelte';
   import CardHeader from './CardHeader.svelte';
 
   let { buble, isFirst = false, onProj, onDone } = $props();
@@ -62,6 +64,12 @@
   const prefLabel = $derived(buble.deliveryPreference ? $t(`lev.fulfill.pref.${buble.deliveryPreference}`) : '');
   const wa = $derived(whatsappHref(buble.buyerPhone, $t('lev.fulfill.waText', { order: buble.orderNumber })));
   const stock = $derived(buble.stock ?? null);
+  /** What the receipt on the form is worth: the number the reporter's yes signs. */
+  const receipt = $derived.by(() => {
+    const units = Number(qty) || 0;
+    const each = price != null && String(price) !== '' ? Number(price) : (stock?.pricePerUnit ?? 0);
+    return { holder: stock?.giverId, value: receiptValue(units, each, null), units, price: each };
+  });
   const fmt = (/** @type {number} */ n) => new Intl.NumberFormat(loc, { maximumFractionDigits: 3 }).format(n);
 
   function handleProjectClick() {
@@ -76,12 +84,13 @@
   /**
    * @param {Parameters<typeof executeAction>[0]} key
    * @param {Record<string, unknown>} [extra]
+   * @param {Parameters<typeof executeAction>[2]} [options]
    */
-  async function run(key, extra = {}) {
+  async function run(key, extra = {}, options = {}) {
     if (busy) return null;
     busy = true;
     try {
-      const res = await executeAction(key, { projectId: String(buble.projectId), ...extra });
+      const res = await executeAction(key, { projectId: String(buble.projectId), ...extra }, options);
       if (res?.success === false) throw new Error(actionErrorText(res, $t('lev.fulfill.error')));
       return res?.data ?? {};
     } catch (e) {
@@ -153,12 +162,16 @@
     e.preventDefault();
     const q = Number(qty);
     if (!(q > 0)) return;
-    const data = await run('receiveStock', {
-      resourceId: String(buble.resourceId),
-      quantity: q,
-      ...(price != null && String(price) !== '' ? { unitPrice: Number(price) } : {}),
-      actId: String(buble.actId)
-    });
+    const data = await run(
+      'receiveStock',
+      {
+        resourceId: String(buble.resourceId),
+        quantity: q,
+        ...(price != null && String(price) !== '' ? { unitPrice: Number(price) } : {}),
+        actId: String(buble.actId)
+      },
+      { shown: receipt }
+    );
     if (!data) return;
     const when = data.deadline ? formatWhen(data.deadline, clock.minutes, loc) : null;
     toast.success(
@@ -294,6 +307,11 @@
             bind:value={price}
           />
         </label>
+        {#if receipt.value > 0}
+          <p class="text-sm">
+            {$t('lev.weget.receiptWorth')} <Money amount={receipt.value} projectId={buble.projectId} fraction="full" class="font-bold" />
+          </p>
+        {/if}
         <p class="text-xs text-gray-600 dark:text-gray-300">{$t('lev.fulfill.receiveHint')}</p>
         <div class="flex gap-2">
           <button

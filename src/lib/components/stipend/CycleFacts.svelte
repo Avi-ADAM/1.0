@@ -16,6 +16,7 @@
    */
   import { t, locale } from '$lib/translations';
   import { cycleLabel } from '$lib/stipend/cycleLabel.js';
+  import EquityLines from './EquityLines.svelte';
   import { WELL, LABEL, BODY, MUTED, ACCENT, FAINT } from './ui.js';
 
   /**
@@ -37,6 +38,7 @@
    * @property {number} [equityDebit] - ₪ of equity the recipient gives up
    * @property {number} [equityCredit] - ₪ of equity the funder gains
    * @property {'funder'|'recipient'} [side] - whose card this is
+   * @property {string} [otherName] - the other party
    */
 
   /** @type {Props} */
@@ -57,7 +59,8 @@
     mode = 'equity',
     equityDebit = 0,
     equityCredit = 0,
-    side = 'funder'
+    side = 'funder',
+    otherName = ''
   } = $props();
 
   const period = $derived(cycleLabel(cycleStart, cycleEnd, $locale || 'he'));
@@ -116,7 +119,7 @@
     <span class={FAINT}>×</span>
     <span class={BODY}>{money(stipendRate)}</span>
     <span class={FAINT}>=</span>
-    <span class="text-lg font-bold {ACCENT}">{money(amount)}</span>
+    <span class="text-lg font-bold {ACCENT}">{fmtMoney(Number(amount ?? 0), null, { fraction: 'full' })}</span>
   </div>
 
   {#if cappedBy === 'monthlyCap' && capMonths > 1 && monthlyCap}
@@ -144,15 +147,7 @@
   {#if movesEquity}
     <div class="equity">
       <span class={LABEL}>{$t('stipend.cycle.equityTitle')}</span>
-      <p class="{MUTED} leading-relaxed">
-        {#if side === 'recipient'}
-          {equityDebit > 0
-            ? $t('stipend.cycle.equityRecipient', { count: money(equityDebit) })
-            : $t('stipend.cycle.equityRecipientNone')}
-        {:else}
-          {$t('stipend.cycle.equityFunder', { count: money(equityCredit) })}
-        {/if}
-      </p>
+      <EquityLines {side} credit={equityCredit} debit={equityDebit} {otherName} />
     </div>
   {:else if mode === 'gift'}
     <p class={MUTED}>{$t('stipend.mode.giftExplain')}</p>

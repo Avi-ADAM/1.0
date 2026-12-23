@@ -15,6 +15,8 @@
   import { t, locale } from '$lib/translations';
   import { executeAction, actionErrorText } from '$lib/client/actionClient';
   import { shopResourcesKey } from '$lib/shop/keys';
+  import Money from '$lib/components/money/Money.svelte';
+  import { receiptValue } from '$lib/fulfillment/stock';
   import { unitsCovered, type ResourceStockView } from '$lib/fulfillment/stockView';
   import type { ShopProductRow } from '$lib/shop/manage';
 
@@ -54,11 +56,23 @@
     }
   }
 
-  async function call(key: Parameters<typeof executeAction>[0], params: Record<string, unknown>): Promise<any | null> {
+  /** What the receipt on the form is worth: the number the reporter's yes signs. */
+  function receiptFigures(r: ResourceStockView) {
+    const typed = receive.price === '' || receive.price == null ? NaN : Number(receive.price);
+    const price = receive.opening ? 0 : Number.isFinite(typed) ? typed : (r.pricePerUnit ?? 0);
+    const units = Number(receive.quantity) || 0;
+    return { holder: r.giverId, value: receiptValue(units, price, null), units, price };
+  }
+
+  async function call(
+    key: Parameters<typeof executeAction>[0],
+    params: Record<string, unknown>,
+    options: Parameters<typeof executeAction>[2] = {}
+  ): Promise<any | null> {
     if (busy) return null;
     busy = true;
     try {
-      const res = await executeAction(key, { projectId, ...params });
+      const res = await executeAction(key, { projectId, ...params }, options);
       if (res?.success === false) throw new Error(actionErrorText(res, $t('shop.stock.res.error')));
       await invalidate(shopResourcesKey(projectId));
       return res?.data ?? {};
@@ -85,11 +99,15 @@
     const quantity = Number(receive.quantity);
     if (!(quantity > 0)) return;
     const price = receive.opening ? 0 : receive.price === '' ? null : Number(receive.price);
-    const data = await call('receiveStock', {
-      resourceId: r.id,
-      quantity,
-      ...(price != null && Number.isFinite(price) ? { unitPrice: price } : {})
-    });
+    const data = await call(
+      'receiveStock',
+      {
+        resourceId: r.id,
+        quantity,
+        ...(price != null && Number.isFinite(price) ? { unitPrice: price } : {})
+      },
+      { shown: receiptFigures(r) }
+    );
     if (!data) return;
     toast.success(
       data.settled
@@ -264,6 +282,9 @@
                   {$t('shop.stock.res.unitPrice')}
                   <input class="sh-input sh-num" type="number" min="0" step="any" inputmode="decimal" bind:value={receive.price} />
                 </label>
+              {/if}
+              {#if receiptFigures(r).value > 0}
+                <p>{$t('shop.stock.res.worth')} <strong><Money amount={receiptFigures(r).value} {projectId} fraction="full" /></strong></p>
               {/if}
               <p class="rs-muted">{receive.opening ? $t('shop.stock.res.openingHint') : $t('shop.stock.res.receiveHint')}</p>
               <div class="rs-actions">

@@ -12,24 +12,27 @@
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import { getProjectData } from '$lib/stores/projectStore';
+  import OfferGap from '$lib/components/resource/OfferGap.svelte';
+  import { receiptValue } from '$lib/fulfillment/stock';
 
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
    * @property {boolean} [isVisible]
    * @property {any} [agprice]
+   * @property {number | null} [asked] - what the giver first asked for it, when it is counted the same way
    * @property {any} [useraplyname]
    * @property {any} [src2]
    * @property {any} [missionBName]
    * @property {boolean} [already]
-   * @property {any} [yers]
+   * @property {number} [value] what a one-off resource is worth, as the rikma will file it ($lib/resources/value)
+   * @property {number | null} [periods] how many months or years it is given for
    * @property {any} [projectName]
    * @property {any} [src]
    * @property {any} [kindOf]
    * @property {any} [noofusersWaiting]
    * @property {any} [noofusersOk]
    * @property {any} [noofusersNo]
-   * @property {any} [monts]
    * @property {number} [hm]
    * @property {any} [spnot]
    * @property {boolean} [allr]
@@ -64,18 +67,19 @@
     low = false,
     isVisible = false,
     agprice,
+    asked = null,
     useraplyname,
     src2,
     missionBName,
     already = $bindable(false),
-    yers,
+    value = 0,
+    periods = null,
     projectName,
     src,
     kindOf,
     noofusersWaiting,
     noofusersOk,
     noofusersNo,
-    monts,
     hm = 1,
     spnot,
     allr = false,
@@ -136,16 +140,41 @@
   // לחודש הזה, ואספקה חד-פעמית לפי אותו חישוב שמוצג בשורת הכסף שמעליה.
   const equityValue = $derived(
     isStockReceipt
-      ? (Number(quantityDelivered) || 0) * (Number(receiptUnitPrice) || 0)
+      ? receiptValue(Number(quantityDelivered) || 0, receiptUnitPrice, null)
       : isRecurringCycle
-      ? Number(effectiveAmount) || 0
-      : kindOf === 'perUnit'
-        ? (Number(agprice) || 0) * (Number(hm) || 1)
+        ? Number(effectiveAmount) || 0
+        : value
+  );
+  /** The words of "price × how many", when the value is made of that. */
+  const per = $derived(
+    kindOf === 'perUnit'
+      ? {
+          count: Number(hm) || 0,
+          price: $t('lev.cards.dowegeot.perUnit'),
+          priceHint: $t('lev.cards.common.perUnitValue'),
+          countHint: $t('deals.metaQuantity'),
+          one: $t('lev.cards.dowegeot.oneUnit'),
+          many: $t('lev.cards.dowegeot.units')
+        }
+      : periods === null
+        ? null
         : kindOf === 'monthly'
-          ? (Number(agprice) || 0) * (Number(monts) || 1)
-          : kindOf === 'yearly'
-            ? (Number(agprice) || 0) * (Number(yers) || 1)
-            : Number(agprice) || 0
+          ? {
+              count: periods,
+              price: $t('lev.cards.dowegeot.perMonth'),
+              priceHint: $t('lev.cards.common.monthlyValue'),
+              countHint: $t('lev.cards.common.numMonths'),
+              one: $t('lev.cards.voteCard.oneMonth'),
+              many: $t('lev.cards.dowegeot.months')
+            }
+          : {
+              count: periods,
+              price: $t('lev.cards.voteCard.perYear'),
+              priceHint: $t('lev.cards.common.yearlyValue'),
+              countHint: $t('lev.cards.common.numYears'),
+              one: $t('lev.cards.voteCard.oneYear'),
+              many: $t('lev.cards.voteCard.years')
+            }
   );
   function report() {
     already = true;
@@ -266,7 +295,7 @@
             </span>
             {#if receiptUnitPrice > 0}
               <span class="text-sm text-gray-700 dark:text-gray-300">
-                {$t('lev.cards.dowegeot.receiptWorth')} <Money amount={(Number(quantityDelivered) || 0) * receiptUnitPrice} {projectId} />
+                {$t('lev.cards.dowegeot.receiptWorth')} <Money amount={equityValue} {projectId} fraction="full" />
               </span>
             {:else}
               <span class="text-sm text-gray-700 dark:text-gray-300">{$t('lev.cards.dowegeot.receiptOpening')}</span>
@@ -326,7 +355,7 @@
                   <span class="font-bold">{useraplyname}</span>:
                 </span>
                 <span style="color:var(--barbi-pink)" class="font-extrabold text-2xl">
-                  <Money amount={quantityDelivered} {projectId} />
+                  <Money amount={quantityDelivered} {projectId} fraction="full" />
                 </span>
                 <span class="text-xs text-gray-500">
                   {$t('lev.cards.dowegeot.forLabel')} {missionBName}{#if cycleIndex} · {$t('lev.cards.dowegeot.cycle')} #{cycleIndex}{/if}
@@ -339,114 +368,47 @@
               </span>
             {/if}
           </div>
-        {:else if kindOf === 'perUnit'}
+        {:else}
+          <!-- One-off: `value` is the very number the rikma files, and what a yes signs. -->
           <p>
+            <span class="block text-sm font-semibold">{$t('lev.agreed.title')}</span>
+            {#if per}
+              <span
+                onmouseenter={() => hover(per.priceHint)}
+                onmouseleave={() => hover('0')}
+                style="color:var(--barbi-pink)"
+              >
+                {agprice.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+                {per.price}
+              </span>
+              *
+              <span
+                onmouseenter={() => hover(per.countHint)}
+                onmouseleave={() => hover('0')}
+                style="color:var(--barbi-pink)"
+              >
+                {per.count === 1
+                  ? per.one
+                  : `${per.count.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${per.many}`}
+              </span>
+              =
+            {/if}
             <span
               onmouseenter={() =>
-                hover($t('lev.cards.common.perUnitValue'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {agprice.toLocaleString('en-US', { maximumFractionDigits: 2 })}
-              {$t('lev.cards.dowegeot.perUnit')}
-            </span>
-            *
-            <span
-              onmouseenter={() => hover($t('deals.metaQuantity'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {hm == 1 ? `${$t('lev.cards.dowegeot.oneUnit')}` : `${hm} ${$t('lev.cards.dowegeot.units')}`}
-            </span>
-            =
-            <span
-              onmouseenter={() => hover($t('lev.cards.voteCard.inTotal'))}
+                hover(per ? $t('lev.cards.voteCard.inTotal') : $t('lev.rektom.offeredValue'))}
               onmouseleave={() => hover('0')}
               class="font-bold"
+              style={per ? undefined : 'color:var(--barbi-pink)'}
             >
-              {(agprice * hm).toLocaleString('en-US', {
-                maximumFractionDigits: 2
-              })}
-              {$t('lev.cards.voteCard.inTotal')}
-            </span>
-          </p>
-        {:else if kindOf === 'total' || kindOf === 'rent'}
-          <p>
-            <span
-              onmouseenter={() =>
-                hover($t('lev.rektom.offeredValue'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {agprice.toLocaleString('en-US', { maximumFractionDigits: 2 })}
-            </span>
-          </p>
-        {:else if kindOf === 'monthly'}
-          <p>
-            <span
-              onmouseenter={() =>
-                hover($t('lev.cards.common.monthlyValue'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {agprice.toLocaleString('en-US', { maximumFractionDigits: 2 })}
-              {$t('lev.cards.dowegeot.perMonth')}
-            </span>
-            *
-            <span
-              onmouseenter={() =>
-                hover($t('lev.cards.common.numMonths'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {monts == 1 ? `${$t('lev.cards.voteCard.oneMonth')}` : `${monts} ${$t('lev.cards.dowegeot.months')}`}
-            </span>
-            =
-            <span
-              onmouseenter={() => hover($t('lev.cards.voteCard.inTotal'))}
-              onmouseleave={() => hover('0')}
-              class="font-bold"
-            >
-              {$t('lev.cards.voteCard.inTotal')}
-              {(agprice * monts).toLocaleString('en-US', {
-                maximumFractionDigits: 2
-              })}
-            </span>
-          </p>
-        {:else if kindOf === 'yearly'}
-          <p>
-            <span
-              onmouseenter={() =>
-                hover($t('lev.cards.common.yearlyValue'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {agprice.toLocaleString('en-US', { maximumFractionDigits: 2 })}
-              {$t('lev.cards.voteCard.perYear')}
-            </span>
-            *
-            <span
-              onmouseenter={() =>
-                hover($t('lev.cards.common.numYears'))}
-              onmouseleave={() => hover('0')}
-              style="color:var(--barbi-pink)"
-            >
-              {yers == 1 ? `${$t('lev.cards.voteCard.oneYear')}` : `${yers} ${$t('lev.cards.voteCard.years')}`}
-            </span>
-            =
-            <span
-              onmouseenter={() => hover($t('lev.cards.voteCard.inTotal'))}
-              onmouseleave={() => hover('0')}
-              class="font-bold"
-            >
-              {$t('lev.cards.voteCard.inTotal')}
-              {(agprice * yers).toLocaleString('en-US', {
-                maximumFractionDigits: 2
-              })}
+              <Money amount={value} {projectId} fraction="full" />
+              {#if per}{$t('lev.cards.voteCard.inTotal')}{/if}
             </span>
           </p>
         {/if}
       </div>
+      {#if !isStockReceipt && !isRecurringCycle}
+        <OfferGap {asked} offered={agprice} per={per?.price ?? ''} giverName={useraplyname} {projectId} agreed />
+      {/if}
 
       <!-- שווי צפוי ברקמה — מה החלק שהמשאב הזה מקנה ברקמה. מחזור של הוצאה
            מתחדשת כבר נמנה בזרימה החודשית של הרקמה (alreadyCountedIn="approved"),

@@ -276,6 +276,14 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
       timegramaId: recorded.timegramaId,
       equityCredit: recorded.equityCredit,
       equityDebit: recorded.equityDebit,
+      // What this yes stands behind ($lib/consent/specs/valueTerms).
+      terms: {
+        funder: pledge.funderId,
+        recipient: pledge.recipientId,
+        paid: amount,
+        credit: recorded.equityCredit,
+        debit: recorded.equityDebit
+      },
       scope: scopeKind,
       cycleStart: target.cycleStart,
       cycleEnd: target.cycleEnd,

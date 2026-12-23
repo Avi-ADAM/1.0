@@ -24,7 +24,9 @@
   import { stipendAccrualsStore } from '$lib/stores/levStores';
   import CardHeader from './CardHeader.svelte';
   import CycleFacts from '$lib/components/stipend/CycleFacts.svelte';
+  import EquityLines from '$lib/components/stipend/EquityLines.svelte';
   import OverCapBalance from '$lib/components/stipend/OverCapBalance.svelte';
+  import { stipendFigures } from '$lib/stipend/figures';
 
   let { buble, isFirst = false, onProj, onUser, onDone } = $props();
   const fmtMoney = useFormatMoney();
@@ -44,6 +46,7 @@
    */
   const most = $derived(due + Number(buble.overCap ?? 0));
   const receivedValid = $derived(Number.isFinite(receivedNum) && receivedNum > 0 && receivedNum <= most);
+  const figures = $derived(stipendFigures(buble, receivedValid ? receivedNum : 0));
   const balance = $derived(buble.overCapBalance ?? null);
 
   /** What the ceiling is holding back in this window — open, like the balance. */
@@ -84,10 +87,14 @@
     if (busy || !receivedValid) return;
     busy = true;
     try {
-      const res = await executeAction('settleStipendCycle', {
-        pledgeId: String(buble.pledgeId),
-        ...(otherAmount && receivedNum !== due ? { receivedAmount: receivedNum } : {})
-      });
+      const res = await executeAction(
+        'settleStipendCycle',
+        {
+          pledgeId: String(buble.pledgeId),
+          ...(otherAmount && receivedNum !== due ? { receivedAmount: receivedNum } : {})
+        },
+        { shown: figures }
+      );
       if (res?.success === false) throw new Error(actionErrorText(res, $t('stipend.toast.error')));
       if (res?.data?.settled === false) {
         toast($t('stipend.pay.nothingThisCycle'));
@@ -154,6 +161,8 @@
       monthlyCap={buble.monthlyCap ?? null}
       mode={buble.mode}
       equityDebit={buble.equityDebit}
+      equityCredit={buble.equityCredit}
+      otherName={buble.funderName}
     />
 
     {#if windowOver}
@@ -161,6 +170,7 @@
       <OverCapBalance
         pledgeId={buble.pledgeId}
         side="recipient"
+        deal={buble}
         scope="window"
         {due}
         balance={windowOver}
@@ -176,6 +186,7 @@
       <OverCapBalance
         pledgeId={buble.pledgeId}
         side="recipient"
+        deal={buble}
         {balance}
         otherName={buble.funderName}
         onDone={balanceDone}
@@ -219,6 +230,7 @@
             <span class="text-gray-600 dark:text-gray-300">{$t('stipend.overCap.receivedPastCeiling', { name: buble.funderName })}</span>
           {/if}
         </label>
+        <EquityLines side="recipient" credit={figures.credit} debit={figures.debit} otherName={buble.funderName} />
       {:else}
         <button
           type="button"

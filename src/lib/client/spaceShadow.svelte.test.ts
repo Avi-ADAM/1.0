@@ -23,6 +23,7 @@ const h = vi.hoisted(() => ({
   signApprovals: vi.fn(async () => 0),
   signSettled: vi.fn(async () => 0),
   signReported: vi.fn(async () => 0),
+  signSilent: vi.fn(async () => 0),
   ledger: vi.fn(async (..._a: any[]): Promise<any> => null),
   genesisMatured: false,
   signJoin: vi.fn(async (_spec: any, _params: any) => ({ ok: true })),
@@ -66,7 +67,8 @@ vi.mock('./settingsLazySign', () => ({ signMaturedSettings: h.signSettings }));
 vi.mock('./splitsLazySign', () => ({
   signMaturedSplits: h.signSplits,
   signMaturedApprovals: h.signApprovals,
-  signReportedHours: h.signReported
+  signReportedHours: h.signReported,
+  signSilentValue: h.signSilent
 }));
 vi.mock('./ledgerLazySign', () => ({ bringLedger: h.ledger }));
 vi.mock('./settleLazySign', () => ({ signSettledSplits: h.signSettled }));
@@ -95,7 +97,7 @@ beforeEach(() => {
   h.exportCalls = 0;
   h.replicas.clear();
   h.replicas.set('project:5', fakeReplica('project:5', 1000n));
-  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signReported, h.ledger, h.signJoin, h.found, fetchMock]) f.mockClear();
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signReported, h.signSilent, h.ledger, h.signJoin, h.found, fetchMock]) f.mockClear();
 });
 
 describe('acquireSpaceShadow', () => {

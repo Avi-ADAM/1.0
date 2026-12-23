@@ -3751,10 +3751,12 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
               attributes {
                 unit
                 myp
+                kindOf price sdate fdate
                 users_permissions_user { data { id } }
               }
             }
           }
+          pmash { data { id attributes { name kindOf hm easy price spnot sqadualed sqadualedf askm { data { attributes { nego_mashes { data { attributes { ordern kindOf hm easy price sqadualed sqadualedf } } } } } } } } }
           open_mashaabim {
             data {
               id
@@ -3762,6 +3764,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
                 name
                 easy
                 price
+                hm
                 sqadualed
                 sqadualedf
                 spnot
@@ -4817,6 +4820,7 @@ ${PROMO_DECISION_FIELDS}
             attributes {
               name
               unit
+              kindOf
               price
               myp
               mashaabim {
@@ -5459,6 +5463,7 @@ ${PROMO_DECISION_FIELDS}
                           name
                           myp
                           unit
+                          kindOf price sdate fdate
                           users_permissions_user {
                             data {
                               id
@@ -5478,6 +5483,7 @@ ${PROMO_DECISION_FIELDS}
                         }
                       }
                     }
+                    pmash { data { id attributes { name kindOf hm easy price spnot sqadualed sqadualedf askm { data { attributes { nego_mashes { data { attributes { ordern kindOf hm easy price sqadualed sqadualedf } } } } } } } } }
                     open_mashaabim {
                       data {
                         id
@@ -5488,6 +5494,8 @@ ${PROMO_DECISION_FIELDS}
                           kindOf
                           spnot
                           easy
+                          price
+                          hm
                         }
                       }
                     }
@@ -5775,6 +5783,10 @@ ${PROMO_DECISION_FIELDS}
                           descrip
                           price
                           myp
+                          unit
+                          kindOf
+                          sdate
+                          fdate
                           spnot
                           users_permissions_user {
                             data {
@@ -9912,6 +9924,14 @@ ${PROMO_DECISION_FIELDS}
     } } }
   }`,
 
+  // What an application to an open resource is measured against: the rikma's offer
+  // and the giver's own resource. When they differ, applying opens a round
+  // ($lib/resources/value askedOver).
+  'getResourceAskTerms': `query GetResourceAskTerms($openId: ID!, $spId: ID!) {
+    openMashaabim(id: $openId) { data { id attributes { easy price hm kindOf } } }
+    sp(id: $spId) { data { id attributes { myp unit kindOf } } }
+  }`,
+
   // At acceptance, flow the winning candidate's negotiated terms onto the
   // open resource (which is archived for this candidate right after), so the
   // existing downstream materialization picks up the agreed values.
@@ -10314,6 +10334,7 @@ ${PROMO_DECISION_FIELDS}
       vots { what order users_permissions_user { data { id } } }
       users_permissions_user { data { id } }
       sp { data { id } }
+      pmash { data { id } }
       project { data { id attributes { restime user_1s { data { id } } } } }
       open_mashaabim { data { id attributes { name askms { data { id } } } } }
       nego_mashes(sort: "ordern:desc") { data { id attributes { ordern proposedBy } } }
@@ -11433,7 +11454,7 @@ export const moachQids = {
           users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
           open_mashaabim { data { id attributes { price descrip spnot kindOf sqadualedf sqadualed linkto createdAt hm name easy recurring cycleSize backfill mashaabim { data { id } } } } }
           pmash { data { id attributes { name descrip spnot price easy hm kindOf sqadualed sqadualedf recurring cycleSize backfill } } }
-          sp { data { id attributes { name descrip price myp spnot users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } } } } }
+          sp { data { id attributes { name descrip price myp unit kindOf sdate fdate spnot users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } } } } }
         }
       }
     }
@@ -12849,6 +12870,9 @@ export const moachQids = {
               attributes {
                 name
                 panui
+                myp
+                unit
+                kindOf
               }
             }
           }
@@ -12869,6 +12893,9 @@ export const moachQids = {
               attributes {
                 name
                 panui
+                myp
+                unit
+                kindOf
               }
             }
           }
@@ -14083,6 +14110,7 @@ ${PROMO_DECISION_FIELDS}
                           name
                           myp
                           unit
+                          kindOf price sdate fdate
                           users_permissions_user {
                             data {
                               id
@@ -14102,6 +14130,7 @@ ${PROMO_DECISION_FIELDS}
                         }
                       }
                     }
+                    pmash { data { id attributes { name kindOf hm easy price spnot sqadualed sqadualedf askm { data { attributes { nego_mashes { data { attributes { ordern kindOf hm easy price sqadualed sqadualedf } } } } } } } } }
                     open_mashaabim {
                       data {
                         id
@@ -14112,6 +14141,8 @@ ${PROMO_DECISION_FIELDS}
                           kindOf
                           spnot
                           easy
+                          price
+                          hm
                         }
                       }
                     }
@@ -14304,6 +14335,10 @@ ${PROMO_DECISION_FIELDS}
                           descrip
                           price
                           myp
+                          unit
+                          kindOf
+                          sdate
+                          fdate
                           spnot
                           users_permissions_user {
                             data {

@@ -8,8 +8,7 @@
 //
 // Never throws, never blocks the action result.
 
-import { s2bShadowJobs } from '$lib/consent/specs/s2b';
-import type { ShownWork } from '$lib/consent/specs/workTerms';
+import { s2bShadowJobs, type Shown } from '$lib/consent/specs/s2b';
 import { shadowSignFromCookie } from './shadowSign';
 
 export function shadowSignForAction(
@@ -17,7 +16,7 @@ export function shadowSignForAction(
   params: Record<string, unknown>,
   resultData: unknown,
   /** what the member's screen showed — signed only if the server recorded the same */
-  shown?: ShownWork
+  shown?: Shown
 ): void {
   const deriver = s2bShadowJobs[actionKey];
   if (!deriver) return;

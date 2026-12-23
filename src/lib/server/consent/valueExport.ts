@@ -177,10 +177,12 @@ export function valueSources(rows: ValueRows): ValueSource[] {
     const source = `stipend-payment:${row.id}`;
     const [funder, recipient] = [person(a.funder), person(a.recipient)];
     const [credit, debit] = [agorot(a.equityCredit), agorot(a.equityDebit)];
-    if (funder === recipient) put(funder, source, credit - debit);
+    // The row is its own approval: the two sides say yes on the payment itself.
+    const because = evidence('stipend-payment', [String(row.id)]);
+    if (funder === recipient) put(funder, source, credit - debit, because);
     else {
-      put(funder, source, credit);
-      put(recipient, source, -debit);
+      put(funder, source, credit, because);
+      put(recipient, source, -debit, because);
     }
   }
   return out;

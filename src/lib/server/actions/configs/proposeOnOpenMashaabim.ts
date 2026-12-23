@@ -20,7 +20,7 @@
 import { noticeSubject } from '$lib/notices/links';
 import { loadOfferDeal, notifyDealClients } from '$lib/server/deal/offerDeal.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
-import { normalizeLocationInput } from './actionUtils.js';
+import { writeFirstRound } from '../helpers/firstRound.js';
 import {
   resolveOpenMashaabimName,
   runResourceAskmAcceptance,
@@ -87,36 +87,18 @@ export const openMashaabimProposalHandler: ActionExecutionHandler = async (param
   );
   const askmId = (askmRes as any)?.data?.createAskm?.data?.id;
   if (!askmId) throw new Error('Failed to create Askm');
-  if (askmId && dealGap) await notifyDealClients(notifier, context, dealGap, null);
 
   // 3. Proposed terms as a NegoMash round (proposedBy by membership). OpenMashaabim untouched.
-  const loc = normalizeLocationInput(newValues.location);
-  await strapi.execute(
-    'negoCreateNegoMashRound',
-    {
-      publishedAt: nowISO,
-      userId: requesterId,
-      open_mashaabim: openMashaabimId,
-      askm: askmId,
-      ordern: 0,
-      proposedBy,
-      status: 'proposed',
-      isOriginal: false,
-      name: newValues.name ?? null,
-      descrip: newValues.descrip ?? null,
-      spnot: newValues.spnot ?? null,
-      easy: newValues.easy ?? null,
-      hm: newValues.hm ?? null,
-      price: newValues.price ?? null,
-      kindOf: newValues.kindOf ?? null,
-      sqadualed: newValues.sqadualed ?? null,
-      sqadualedf: newValues.sqadualedf ?? null,
-      linkto: newValues.linkto ?? null,
-      location: loc ? [loc] : [],
-    },
-    context.jwt,
-    context.fetch
-  );
+  await writeFirstRound((qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch), {
+    askmId: String(askmId),
+    openMashaabimId: String(openMashaabimId),
+    userId: requesterId,
+    proposedBy,
+    values: newValues,
+    at: nowISO,
+    undoOnFailure: true,
+  });
+  if (dealGap) await notifyDealClients(notifier, context, dealGap, null);
 
   // 4. Mark the Sp as applied so it drops out of the suggestion feed.
   await strapi

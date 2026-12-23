@@ -12,12 +12,19 @@
  * too (or leaves it to restime silence — which, now that the assignee has
  * answered, may complete it). Their own silence never did: see
  * nego/askmAssigned.ts.
+ *
+ * They answer a number too (`value`): the standing one is a yes, another one is a
+ * round of their own. Only a number both sides said yes to is ever registered
+ * ($lib/resources/value).
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { ActionError } from '../errors.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
 import { askmSpId } from '../../nego/askmAssigned.js';
+import { assertStandingRound } from '../../nego/candidacyVote.js';
+import { writeFirstRound } from '../helpers/firstRound.js';
+import { lastRound, roundTerms, standingPrice } from '$lib/resources/value';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 async function gql(f: typeof fetch, jwt: string, query: string, variables: Record<string, unknown>) {
@@ -34,12 +41,16 @@ async function gql(f: typeof fetch, jwt: string, query: string, variables: Recor
 const READ_ASKM = `query ProvideAssignedReadAskm($id: ID!) {
   askm(id: $id) { data { id attributes {
     archived
+    vots { what order why zman ide users_permissions_user { data { id } } }
     users_permissions_user { data { id } }
     sp { data { id } }
     project { data { id } }
     open_mashaabim { data { id attributes {
       name descrip kindOf hm price easy spnot linkto sqadualed sqadualedf
       mashaabim { data { id } }
+    } } }
+    nego_mashes(sort: "ordern:desc") { data { id attributes {
+      ordern proposedBy name descrip spnot easy hm price kindOf sqadualed sqadualedf linkto
     } } }
   } } }
 }`;
@@ -56,8 +67,8 @@ const SET_ASKM_SP = `mutation ProvideAssignedSetSp($id: ID!, $sp: ID!) {
   updateAskm(id: $id, data: { sp: $sp }) { data { id } }
 }`;
 
-const handler: ActionExecutionHandler = async (params, context) => {
-  const { askmId, projectId, spId, create, expectRound } = params;
+const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
+  const { askmId, projectId, spId, create, value, expectRound } = params;
   const f = context.fetch as typeof fetch;
   const jwt = context.jwt as string;
   const userId = String(context.userId);
@@ -79,7 +90,18 @@ const handler: ActionExecutionHandler = async (params, context) => {
   }
 
   const om = attrs.open_mashaabim?.data;
-  const omAttrs = om?.attributes ?? {};
+  const rounds = attrs.nego_mashes?.data ?? [];
+  const round = lastRound(rounds);
+  const standingRound = Number(round?.ordern ?? 0);
+  assertStandingRound(expectRound, standingRound);
+  const omAttrs = { ...(om?.attributes ?? {}), ...roundTerms(round) } as Record<string, any>;
+  const standing = standingPrice(omAttrs);
+
+  // The number they were shown and sent. Another one than the terms standing is their
+  // version of them, not a yes to them.
+  const typed = value ?? (create as Record<string, unknown> | undefined)?.myp;
+  const typedValue = typed === null || typed === undefined || typed === '' ? NaN : Number(typed);
+  const asked = Number.isFinite(typedValue) && typedValue >= 0 ? typedValue : standing;
 
   let chosenSpId: string | null = null;
   if (spId != null && String(spId) !== '') {
@@ -93,7 +115,6 @@ const handler: ActionExecutionHandler = async (params, context) => {
     // A new resource of theirs, from the need's terms. What they value it at
     // is theirs (`myp`); everything else is what the rikma asked for.
     const c = create as Record<string, unknown>;
-    const myp = Number(c.myp);
     const created = await gql(f, jwt, CREATE_SP, {
       data: {
         name: String(c.name ?? '').trim() || omAttrs.name || '',
@@ -102,7 +123,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
         unit: omAttrs.hm != null ? omAttrs.hm : 1,
         spnot: typeof c.spnot === 'string' ? c.spnot : omAttrs.spnot || '',
         price: Number(omAttrs.price) || 0,
-        myp: Number.isFinite(myp) && myp >= 0 ? myp : Number(omAttrs.easy || omAttrs.price) || 0,
+        myp: asked,
         linkto: omAttrs.linkto || '',
         users_permissions_user: userId,
         ...(omAttrs.mashaabim?.data?.id ? { mashaabim: String(omAttrs.mashaabim.data.id) } : {}),
@@ -117,13 +138,52 @@ const handler: ActionExecutionHandler = async (params, context) => {
     throw new ActionError('VALIDATION_FAILED', 'Choose one of your resources (spId) or create one (create)');
   }
 
+  // Imported here, not at the top: the configs are loaded by the action index.
+  const { actionService } = await import('../index.js');
+
+  // Another number is a round before it is a yes — written first, so nothing can be
+  // registered under their name on the old one in between. Asking for less than an offer
+  // nobody countered leaves the members' yeses standing: they agreed to give more.
+  // Anything else is a new round everyone answers.
+  let ordern = standingRound;
+  if (asked !== standing) {
+    if (asked < standing && rounds.length === 0) {
+      await writeFirstRound((qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch), {
+        askmId: String(askmId),
+        openMashaabimId: String(om?.id ?? ''),
+        userId,
+        proposedBy: 'candidate',
+        values: { easy: asked },
+        at: new Date().toISOString()
+      });
+    } else {
+      const { price, ...said } = roundTerms(round);
+      const countered = await actionService.executeAction(
+        'candidateCounterOnAskm',
+        {
+          askmId: String(askmId),
+          projectId: String(projectId),
+          openMashaabimId: om?.id ? String(om.id) : undefined,
+          ordern: standingRound,
+          // Zero is their answer, so no price may stand behind it.
+          newValues: { ...said, ...(asked > 0 && Number(price) > 0 ? { price } : {}), easy: asked },
+          users: attrs.vots ?? []
+        },
+        context
+      );
+      if (!countered?.success) {
+        const err: any = countered?.error;
+        throw new ActionError(err?.code ?? 'VALIDATION_FAILED', err?.message ?? 'Sending your value failed');
+      }
+      ordern = standingRound + 1;
+    }
+  }
+
   await gql(f, jwt, SET_ASKM_SP, { id: String(askmId), sp: chosenSpId });
 
   // Their yes, at the standing round — and, when it is the last one missing,
   // the registration itself. One path for both, so the gate is the same one
   // every member's yes goes through.
-  // Imported here, not at the top: the configs are loaded by the action index.
-  const { actionService } = await import('../index.js');
   const result = await actionService.executeAction(
     'finalizeAskmAcceptance',
     {
@@ -134,7 +194,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
       spId: chosenSpId,
       missionName: omAttrs.name ?? undefined,
       acceptedUserId: userId,
-      ...(expectRound != null ? { expectRound: Number(expectRound) } : {})
+      expectRound: ordern
     },
     context
   );
@@ -147,6 +207,8 @@ const handler: ActionExecutionHandler = async (params, context) => {
     data: {
       askmId: String(askmId),
       spId: chosenSpId,
+      value: asked,
+      ordern,
       materialized: (result.data as any)?.materialized === true,
       pending: (result.data as any)?.pending ?? null
     },
@@ -160,7 +222,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
 export const provideAssignedResourceConfig: ActionConfig = {
   key: 'provideAssignedResource',
   description:
-    'Answer a resource offered to you in a rikma: bring one of your resources (spId) or create one from the need (create: { myp?, name?, descrip?, spnot? }). It is your yes to the standing terms; the rikma registers it once every member agreed too.',
+    'Answer a resource offered to you in a rikma: bring one of your resources (spId) or create one from the need (create: { myp?, name?, descrip?, spnot? }). It is your yes to the standing terms; the rikma registers it once every member agreed too. With another value it is your version of the terms, which the members approve or counter.',
   graphqlOperation: handler,
   paramSchema: {
     askmId: { type: 'string', required: true, description: 'The Askm offered to you' },
@@ -170,6 +232,11 @@ export const provideAssignedResourceConfig: ActionConfig = {
       type: 'object',
       required: false,
       description: 'Create a new resource of yours from the need: { myp?, name?, descrip?, spnot? }'
+    },
+    value: {
+      type: 'number',
+      required: false,
+      description: 'What it is recorded at (per unit / per month when it is counted so). Default: the terms standing'
     },
     expectRound: { type: 'number', required: false, description: 'The round you were shown' }
   },

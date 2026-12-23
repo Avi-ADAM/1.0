@@ -209,6 +209,51 @@ describe('auditLedger', () => {
     expect(audit(yes('1', '100000', 10), yes('2', '100000', 11), join('3', 30), value())).toEqual([100000, 100000]);
   });
 
+  // ── resources and stipends (V2ב, SPEC §6.10) ──
+  const says = (actor: string, ref: [string, string], terms: unknown, ts: number, order = 0, what = true) =>
+    ev(actor, 'value.vote', ref, { what, order, ...(terms ? { terms } : {}) }, ts);
+  const quiet = (ref: [string, string], order = 0) => ev('1', 'value.timeout', ref, { order, expectedEnd: 30, attestedNow: 40 }, 40);
+  const RES: [string, string] = ['maap', '12'];
+  const gives = (who: string, amount: string) => ({ moves: [{ account: `value/user:${who}`, amount }] });
+  const resource = (to = '70000') => post('1', [step('0', to, { source: 'rikmash:3', because: ['maap:12'] })], 50);
+
+  it('counts a resource everyone signed for its giver, and for nobody else', () => {
+    const both = (terms: unknown) => [says('1', RES, terms, 10), says('2', RES, terms, 11)];
+    expect(audit(...both(gives('1', '70000')), resource())).toEqual([70000, 70000]);
+    expect(audit(...both(gives('2', '70000')), resource())).toEqual([70000, 0]);
+    expect(audit(says('1', RES, gives('1', '70000'), 10), says('2', RES, gives('1', '60000'), 11), resource())).toEqual([70000, 0]);
+  });
+
+  it('a silent month counts on the round that stood, unless someone objected', () => {
+    const report = says('1', RES, gives('1', '70000'), 10);
+    expect(audit(report, resource())).toEqual([70000, 0]);
+    expect(audit(report, quiet(RES), resource())).toEqual([70000, 70000]);
+    expect(audit(report, quiet(RES, 1), resource())).toEqual([70000, 0]);
+    expect(audit(report, says('2', RES, null, 11, 0, false), quiet(RES), resource())).toEqual([70000, 0]);
+  });
+
+  const PAY: [string, string] = ['stipend-payment', '7'];
+  const deal = (paid: number) => ({
+    moves: [{ account: 'value/user:1', amount: String(paid * 2) }, { account: 'value/user:2', amount: String(-paid) }],
+    basis: { paid: String(paid), from: 'user:1', to: 'user:2' }
+  });
+  const paidRows = (paid: number) => post('1', [
+    step('0', '500000', { source: 'finnished-mission:55', account: 'value/user:2' }),
+    step('0', String(paid * 2), { source: 'stipend-payment:7', because: ['stipend-payment:7'] }),
+    step('0', String(-paid), { account: 'value/user:2', source: 'stipend-payment:7', because: ['stipend-payment:7'] })
+  ], 50);
+
+  it('a stipend rests on the one who received, or on their silence after the one who paid', () => {
+    const [sent, got] = [says('1', PAY, deal(100000), 10), says('2', PAY, deal(100000), 11)];
+    expect(audit(sent, paidRows(100000))).toEqual([600000, 0]);
+    expect(audit(got, paidRows(100000))).toEqual([600000, 200000]);
+    expect(audit(sent, quiet(PAY), paidRows(100000))).toEqual([600000, 200000]);
+  });
+
+  it('less arrived than was sent: the receiver’s number is the one that stands', () => {
+    expect(audit(says('1', PAY, deal(100000), 10), says('2', PAY, deal(40000), 11, 1), paidRows(40000))).toEqual([540000, 80000]);
+  });
+
   it('an empty ledger is zero', () => {
     expect(auditLedger(emptyState('5'), [])).toEqual({ total: 0n, signed: 0n });
   });

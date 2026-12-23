@@ -18,6 +18,8 @@
   import { executeAction, actionErrorText } from '$lib/client/actionClient';
   import { toast } from 'svelte-sonner';
   import { useFormatMoney } from '$lib/money/context.svelte';
+  import { stipendFigures } from '$lib/stipend/figures';
+  import EquityLines from './EquityLines.svelte';
   import { WELL, LABEL, BODY, MUTED, INPUT, BTN_PRIMARY, BTN_GHOST } from './ui.js';
 
   /**
@@ -26,13 +28,14 @@
    * @property {'funder'|'recipient'} side
    * @property {{hours: number, amount: number}} balance
    * @property {string} [otherName] - the other party
+   * @property {import('$lib/stipend/figures').StipendDeal | null} [deal] - the two sides and their terms
    * @property {(how: string) => void} [onDone] - called with what was done
    * @property {'balance'|'window'} [scope] - held back earlier, or by the window still open
    * @property {number} [due] - window only: what the open cycle pays within the ceiling
    */
 
   /** @type {Props} */
-  let { pledgeId, side, balance, otherName = '', onDone, scope = 'balance', due = 0 } = $props();
+  let { pledgeId, side, balance, otherName = '', deal = null, onDone, scope = 'balance', due = 0 } = $props();
   const inWindow = $derived(scope === 'window');
   const fmtMoney = useFormatMoney();
   const money = (n) => fmtMoney(Number(n ?? 0), null, { fraction: 'full' });
@@ -46,6 +49,11 @@
   const total = $derived(Number(balance?.amount ?? 0));
   const chosen = $derived(otherAmount ? Number(typed) : total);
   const chosenValid = $derived(Number.isFinite(chosen) && chosen > 0 && chosen <= total);
+  /** The whole payment this decision records: inside the open window it closes the cycle too. */
+  const paid = $derived(
+    Math.round(((inWindow && step === 'received' ? Number(due) : 0) + (chosenValid ? chosen : total)) * 100) / 100
+  );
+  const figures = $derived(stipendFigures(deal, paid));
 
   /**
    * @param {'pay'|'received'|'release'|'ask'} how
@@ -56,22 +64,26 @@
     if ((how === 'pay' || how === 'received') && !chosenValid) return;
     busy = true;
     try {
-      const extra = otherAmount && chosen < total ? chosen : total;
       // Inside the open window a receipt closes the whole cycle, past the
       // ceiling by what arrived for these hours — the settlement's own path.
       const res =
         inWindow && how === 'received'
-          ? await executeAction('settleStipendCycle', {
-              pledgeId: String(pledgeId),
-              receivedAmount: Math.round((Number(due) + extra) * 100) / 100
-            })
-          : await executeAction('resolveStipendOverCap', {
-        pledgeId: String(pledgeId),
-        how,
-        ...(inWindow ? { scope: 'window' } : {}),
-        ...(how === 'pay' ? { transferred } : {}),
-        ...((how === 'pay' || how === 'received') && otherAmount && chosen < total ? { amount: chosen } : {})
-      });
+          ? await executeAction(
+              'settleStipendCycle',
+              { pledgeId: String(pledgeId), receivedAmount: paid },
+              { shown: figures }
+            )
+          : await executeAction(
+              'resolveStipendOverCap',
+              {
+                pledgeId: String(pledgeId),
+                how,
+                ...(inWindow ? { scope: 'window' } : {}),
+                ...(how === 'pay' ? { transferred } : {}),
+                ...((how === 'pay' || how === 'received') && otherAmount && chosen < total ? { amount: chosen } : {})
+              },
+              { shown: figures }
+            );
       if (res?.success === false) throw new Error(actionErrorText(res, $t('stipend.toast.error')));
       if ((res?.data?.resolved === false && !res?.data?.asked) || res?.data?.settled === false) {
         toast($t('stipend.overCap.nothingOpen'));
@@ -125,6 +137,10 @@
           {$t('stipend.overCap.part')}
         </button>
       {/if}
+    {/if}
+
+    {#if step === 'pay' || step === 'received'}
+      <EquityLines {side} credit={figures.credit} debit={figures.debit} {otherName} />
     {/if}
 
     {#if step === 'pay'}

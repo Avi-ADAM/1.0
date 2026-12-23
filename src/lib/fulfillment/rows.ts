@@ -212,7 +212,7 @@ export interface FulfillWorkItem {
   kind: 'order' | 'stock';
   /** stock acts: the resource, read live beside the act. */
   resourceId: string | null;
-  stock: { name: string; onHand: number; lowStockAt: number | null; pricePerUnit: number | null } | null;
+  stock: { name: string; onHand: number; lowStockAt: number | null; pricePerUnit: number | null; giverId: string | null } | null;
   orderId: string | null;
   orderRef: string | null;
   orderNumber: string;

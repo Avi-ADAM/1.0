@@ -273,10 +273,8 @@
       "head": "与里克玛共享资源的建议",
       "recurHead": "🔁 定期资源 · 提议与里克玛共享一项资源",
       "askedVal": "要求的价值",
-      "myval": "我的价值",
       "offerAtSource": "在来源页面上报价",
       "withdrawSelfNomination": "撤回您的自荐——您发起的资源提议将完全关闭",
-      "value": "价值",
       "acceptedVal": "接受的价值",
       "perCycleHint": "每个周期的预估成本",
       "everyNMonths": "· 每 {{count}} 个月",
@@ -284,8 +282,7 @@
       "totalInvest": "预估总投入",
       "totalInvestHint": "整个期间的预估总投入",
       "noEndDate": "没有结束日期——直到被标记为完成",
-      "cycleApprovalNote": "每个周期都会开启一笔费用，由里克玛批准实际支出",
-      "rikmaValue": "里克玛价值"
+      "cycleApprovalNote": "每个周期都会开启一笔费用，由里克玛批准实际支出"
     },
     "welcome": {
       "welcome": "欢迎{{username}}加入{{projectName}}！",
@@ -716,11 +713,7 @@
     "memberProposing": "提议的团队成员：",
     "resourceOfferedBy": "资源提供者：",
     "cost": "成本：",
-    "listedCost": "列出的成本",
     "offeredValue": "提供的价值：",
-    "submittedOffer": "提交的报价",
-    "ourValue": "我们的价值：",
-    "ourOffer": "我们的报价",
     "resourceDescription": "资源描述：",
     "specialNotes": "特别备注：",
     "exit": "退出",
@@ -729,7 +722,6 @@
     "closeSelfNomination": "关闭整个自荐——候选人会收到一条礼貌的说明",
     "notNow": "暂不",
     "willJoinRikma": "批准也会把他们带进里克玛",
-    "baselineTerms": "里克玛的基准条款（当前报价在上方）：",
     "roundDates": "这份报价中的日期：",
     "perCycleHint": "每个周期的预估成本",
     "perMonth": "每月",
@@ -1308,6 +1300,22 @@
       "error": "出了点问题——请重试"
     },
     "datesUntilStock": "{{from}} 起，售完即止"
+  },
+  "agreed": {
+    "title": "里克玛将记录的金额：",
+    "perCycle": "每个周期的金额：",
+    "asked": "{{name}} 要求：",
+    "askedAnon": "提供资源的人要求：",
+    "askedMine": "您要求：",
+    "offered": "里克玛提出：",
+    "settled": "商定的金额：",
+    "choose": "您想发送哪个金额？",
+    "chooseMine": "我对该资源的估值",
+    "chooseOffer": "里克玛的提议",
+    "more": "这高于里克玛的提议，因此成员会批准这个金额或提出另一个。",
+    "less": "这低于里克玛的提议。批准后将记录这个金额，不会更多。",
+    "noOffer": "里克玛没有提出金额，因此成员会批准这个金额或提出另一个。",
+    "fewerUnits": "里克玛需要 {{total}} 件中的 {{count}} 件"
   },
   "provideAssigned": {
     "title": "您将为“{{name}}”提供哪项资源？",

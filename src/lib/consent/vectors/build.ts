@@ -907,6 +907,23 @@ const SCENARIOS: Scenario[] = [
     ]
   },
   {
+    name: 'value-approval-terms',
+    projectId: 'p-9',
+    description:
+      'SPEC §6.10: a yes on a resource or a stipend carries `terms` — which accounts move and by how much, in agorot. r03 is a giver reporting a delivery, r04 a counter by another member on the next round, r05 the clock closing that round. r06 is the payer of a stipend (credit 1.5 × paid, debit 1 × paid), r07 the receiver saying less arrived, on the next round. r08 is a yes that moves nobody (a gift), r09 an objection. No reducer reads either action: the state is the one the two joins give.',
+    steps: [
+      { label: 'r01', actor: 'alice', action: 'project.join', subject: ['project', 'p-9'], t: 0, parents: [] },
+      { label: 'r02', actor: 'bob', action: 'project.join', subject: ['project', 'p-9'], t: 1000 },
+      { label: 'r03', actor: 'alice', action: 'value.vote', subject: ['maap', '12'], predicate: { what: true, order: 0, terms: { moves: [{ account: `value/user:${userId('alice')}`, amount: '125000' }], basis: { units: 10, price: 125 } } }, t: 2000 },
+      { label: 'r04', actor: 'bob', action: 'value.vote', subject: ['maap', '12'], predicate: { what: true, why: 'one box was missing', order: 1, terms: { moves: [{ account: `value/user:${userId('alice')}`, amount: '112500' }], basis: { units: 9, price: 125 } } }, t: 3000 },
+      { label: 'r05', actor: 'bob', action: 'value.timeout', subject: ['maap', '12'], predicate: { order: 1, expectedEnd: T0 + 3500, attestedNow: T0 + 4000 }, t: 4000 },
+      { label: 'r06', actor: 'alice', action: 'value.vote', subject: ['stipend-payment', '7'], predicate: { what: true, order: 0, terms: { moves: [{ account: `value/user:${userId('alice')}`, amount: '150000' }, { account: `value/user:${userId('bob')}`, amount: '-100000' }], basis: { paid: '100000', from: `user:${userId('alice')}`, to: `user:${userId('bob')}` } } }, t: 5000 },
+      { label: 'r07', actor: 'bob', action: 'value.vote', subject: ['stipend-payment', '7'], predicate: { what: true, order: 1, terms: { moves: [{ account: `value/user:${userId('alice')}`, amount: '60000' }, { account: `value/user:${userId('bob')}`, amount: '-40000' }], basis: { paid: '40000', from: `user:${userId('alice')}`, to: `user:${userId('bob')}` } } }, t: 6000 },
+      { label: 'r08', actor: 'bob', action: 'value.vote', subject: ['stipend-payment', '8'], predicate: { what: true, order: 0, terms: { moves: [], basis: { paid: '5000', from: `user:${userId('alice')}`, to: `user:${userId('bob')}` } } }, t: 7000 },
+      { label: 'r09', actor: 'bob', action: 'value.vote', subject: ['maap', '13'], predicate: { what: false, order: 0 }, t: 8000 }
+    ]
+  },
+  {
     name: 'format-v2-mixed',
     projectId: 'p-5',
     formatV2: true,

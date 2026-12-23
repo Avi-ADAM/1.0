@@ -19,12 +19,13 @@
 
 import { quorumIds } from '$lib/server/stake/quorum';
 import { noticeSubject } from '$lib/notices/links';
-import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import type { ActionConfig, ActionContext, ActionExecutionHandler } from '../types.js';
 import { voteIntent } from '../../notifications/intent.js';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { gqlString } from './actionUtils.js';
 import { settleCycleMaap } from '$lib/server/recurring/settleCycleMaap';
 import { receiptValueOf } from '$lib/server/fulfillment/stock';
+import { applicationTerms, resourceValue } from '$lib/resources/value';
 import { bestEffort } from '$lib/server/resources/bookingStore.js';
 import { openGrantBooking } from '$lib/server/resources/grantBooking.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
@@ -43,22 +44,9 @@ function normalizeVote(v: any): Record<string, any> {
   return row;
 }
 
-// Compute Rikmash `total` server-side from kindOf + agprice + hm + optional date range
-function computeTotal(kindOf: string, agprice: number, hm: number, sqadualed?: string, sqadualedf?: string): number {
-  if (kindOf === 'perUnit') {
-    return agprice * hm;
-  } else if (kindOf === 'total' || kindOf === 'rent') {
-    return agprice;
-  } else if (kindOf === 'monthly' && sqadualed && sqadualedf) {
-    const msPerMonth = (1000 * 60 * 60 * 24 * 365.25) / 12;
-    const monts = (new Date(sqadualedf).getTime() - new Date(sqadualed).getTime()) / msPerMonth;
-    return agprice * monts;
-  } else if (kindOf === 'yearly' && sqadualed && sqadualedf) {
-    const msPerYear = 1000 * 60 * 60 * 24 * 365.25;
-    const yers = (new Date(sqadualedf).getTime() - new Date(sqadualed).getTime()) / msPerYear;
-    return agprice * yers;
-  }
-  return agprice;
+async function runAction(key: string, params: Record<string, any>, context: ActionContext) {
+  const { actionService } = await import('$lib/server/actions/index.js');
+  return actionService.executeAction(key, params, context);
 }
 
 /**
@@ -88,7 +76,6 @@ async function handleCycleMaapVote(
   const mashId = String(mashab.id);
   const mashAttrs = mashab.attributes ?? {};
   const responsibleId = String(mashAttrs.users_permissions_user?.data?.id ?? '');
-  const hasAmount = amount != null && !Number.isNaN(amount);
 
   // Two-card model: the responsible user reports the actual monthly spend, and
   // only then can the rest of the project approve that specific month.
@@ -96,6 +83,8 @@ async function handleCycleMaapVote(
   // a planned preview only). Reject any non-responsible vote until it's reported.
   const meId = String(context.userId);
   const isResponsible = meId === responsibleId;
+  // Only the responsible member reports. Anyone else changes the figure with a counter.
+  const hasAmount = isResponsible && amount != null && !Number.isNaN(amount);
   const alreadyReported = attrs.quantityDelivered != null;
   if (!isResponsible && !alreadyReported) {
     return {
@@ -133,6 +122,21 @@ async function handleCycleMaapVote(
     0,
   );
   const strUserId = String(context.userId);
+
+  // A round is one number. Correcting a figure someone already said yes to is a new
+  // version, or their yes would settle an amount they never saw.
+  const signedByOthers = existingVots.some(
+    (v: any) =>
+      v.what === true &&
+      (v.order ?? 0) === orderon &&
+      normalizeVote(v).users_permissions_user !== strUserId,
+  );
+  if (what === true && hasAmount && alreadyReported && spend !== Number(attrs.quantityDelivered) && signedByOthers) {
+    const countered = await runAction('submitNegoMaap', { askId, projectId, newAmount: spend }, context);
+    if (!countered.success) throw new Error(countered.error?.message ?? 'The corrected amount was not recorded');
+    return { data: { ...countered.data, askId, consensus: false }, updateStrategy: { type: 'fullRefresh' } };
+  }
+
   // Keep votes from prior rounds + this round's votes by other users.
   const previousVotes = existingVots
     .filter((v: any) => {
@@ -166,6 +170,22 @@ async function handleCycleMaapVote(
   const consensus = what === true && totalMembers > 0 && yesCount >= totalMembers;
   const timegramaId: string | null = attrs.timegrama?.data?.id ?? null;
 
+  // A supply portion (receiveStock, PLAN_SHOP_OPERATIONS A3): the shelf grows
+  // by the units, the giver's Rikmash by their value.
+  const receipt = await receiptValueOf(
+    (qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch),
+    String(askId),
+    Number(spend),
+    mashAttrs.pricePerUnit
+  );
+  // What this vote stands behind, for the voter's device to sign
+  // ($lib/consent/specs/valueTerms).
+  const terms = {
+    holder: responsibleId,
+    value: receipt ? receipt.value : spend,
+    ...(receipt ? { units: spend, price: receipt.unitPrice } : {})
+  };
+
   if (!consensus) {
     const data: Record<string, any> = { vots: allVots };
     // Mark the cycle as reported once the responsible user weighs in (with an
@@ -175,7 +195,7 @@ async function handleCycleMaapVote(
     return {
       // The responsible member's first report is what the rest of the rikma
       // now has to approve — the month's round opens here.
-      data: { askId, consensus: false, opensRound: !alreadyReported },
+      data: { askId, consensus: false, opensRound: !alreadyReported, order: orderon, terms },
       updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['wegets'] } },
     };
   }
@@ -183,14 +203,6 @@ async function handleCycleMaapVote(
   // ── Consensus: archive the month's spend as a delivery on the Rikmash ──────
   // Shared with the restime maturation in the timegrama finalizer so a month
   // settled by signature and one settled by silence cannot differ.
-  // A supply portion (receiveStock, PLAN_SHOP_OPERATIONS A3): the shelf grows
-  // by the units, the giver's Rikmash by their value.
-  const receipt = await receiptValueOf(
-    (qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch),
-    String(askId),
-    Number(spend),
-    mashAttrs.pricePerUnit
-  );
   const { rikmashId } = await settleCycleMaap(
     strapi,
     { jwt: context.jwt, fetch: context.fetch },
@@ -210,7 +222,7 @@ async function handleCycleMaapVote(
     }
   );
 
-  return { data: { askId, rikmashId, consensus: true }, updateStrategy: { type: 'fullRefresh' } };
+  return { data: { askId, rikmashId, consensus: true, order: orderon, terms }, updateStrategy: { type: 'fullRefresh' } };
 }
 
 const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -251,9 +263,25 @@ const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { stra
   const spId: string = sp.id;
 
   // Fields from Sp
-  const myp: number = sp.attributes?.myp ?? 0;
-  const hm: number = sp.attributes?.unit ?? 1;
   const applicantId: string = String(sp.attributes?.users_permissions_user?.data?.id ?? '');
+
+  // What the resource is worth, on every vote and not only the last one: each yes is
+  // a yes on this number. om (open_mashaabim) is absent on a member's own proposal;
+  // its terms are then on the pmash the rikma voted on.
+  const pmashAttrs = attrs.pmash?.data?.attributes;
+  const omAttrs = om?.attributes ?? pmashAttrs ?? {};
+  const agreed = applicationTerms({ sp: sp.attributes, open: om?.attributes, pmash: pmashAttrs });
+  const kindOf: string = agreed.kindOf ?? 'total';
+  const hm: number = agreed.units;
+  const sqadualed: string | undefined = agreed.start ?? undefined;
+  const sqadualedf: string | undefined = agreed.end ?? undefined;
+  const agprice = agreed.price;
+  const total = resourceValue(agreed);
+  const terms = {
+    holder: applicantId,
+    value: total,
+    ...(kindOf === 'perUnit' ? { units: hm, price: agprice } : {})
+  };
 
   // 2. Fetch project members for quorum
   const projectRes = await strapi.execute('3projectJSONQue', { pid: projectId }, context.jwt, context.fetch);
@@ -312,20 +340,10 @@ const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { stra
       // om (open_mashaabim) may be absent on Maaps created from Pmash/Sherut flows;
       // in that case we fall back to Sp data + Maap name. No om = no open_mashaabim link.
 
-      const omAttrs = om?.attributes ?? {};
-      const easy: number = omAttrs.easy ?? 0;
       const price: number = omAttrs.price ?? 0;
-      const kindOf: string = omAttrs.kindOf ?? 'total';
       const spnot: string = omAttrs.spnot ?? '';
       // Prefer om.name; fall back to the Maap's own name field
       const missionBName: string = (omAttrs.name ?? attrs.name ?? '') as string;
-      const sqadualed: string | undefined = omAttrs.sqadualed;
-      const sqadualedf: string | undefined = omAttrs.sqadualedf;
-
-      // agprice: average of applicant offer (myp) and project offer (easy).
-      // Without om, easy=0 so agprice = myp/2 would be wrong — use myp directly.
-      const agprice = om ? (myp + easy) / 2 : myp;
-      const total = computeTotal(kindOf, agprice, hm, sqadualed, sqadualedf);
 
       const strapiUrl = STRAPI_URL;
       const graphqlUrl = `${strapiUrl}/graphql`;
@@ -418,6 +436,7 @@ const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { stra
           askId,
           rikmashId,
           consensus: true,
+          terms,
         },
         updateStrategy: { type: 'fullRefresh' },
       };
@@ -429,7 +448,7 @@ const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { stra
 
   // Regular vote: broadcast the single new vote for live count updates everywhere.
   return {
-    data: { id: askId, newVote: strapiVote, consensus: false },
+    data: { id: askId, newVote: strapiVote, consensus: false, terms },
     updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['wegets'] } },
   };
 };

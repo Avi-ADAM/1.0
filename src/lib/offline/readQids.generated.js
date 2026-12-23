@@ -395,6 +395,7 @@ export const READ_QIDS = [
   "getProjectPeopleAndRoles",
   "getProjectValueSummary",
   "getProjectVotes",
+  "getResourceAskTerms",
   "getRolesHolders",
   "getSaleClaimDecision",
   "getTosplitForUpdate",

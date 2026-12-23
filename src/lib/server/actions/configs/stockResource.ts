@@ -265,6 +265,8 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
     quantity,
     unitPrice,
     value,
+    // What the reporter's yes stands behind ($lib/consent/specs/valueTerms).
+    terms: { holder: giverId, value, units: quantity, price: unitPrice },
     deadline: settled ? null : deadline,
     settled,
     waitingForGiver: !settled && !isGiver,

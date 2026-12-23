@@ -399,7 +399,8 @@
       already={buble.already}
       users={buble.users}
       askId={buble.askId}
-      myp={buble.myp}
+      agprice={buble.standing?.price}
+      asked={buble.asked ?? null}
       projectName={buble.projectName}
       useraplyname={$nameOf(buble)}
       userId={buble.uid}
@@ -421,7 +422,6 @@
       timegramaDone={buble.timegramaDone}
       spid={buble.spid}
       src={buble.src}
-      price={buble.price}
       hm={buble.hm}
       src2={buble.src2}
       missionBName={buble.openName}
@@ -431,10 +431,8 @@
       sqadualedf={buble.sqadualedf}
       sqadualed={buble.sqadualed}
       spnot={buble.spnot}
-      easy={buble.easy}
       missId={buble.missId}
       id={buble.id}
-      openMid={buble.omid}
       stylef={buble.stylef}
       st={buble.st}
       declined={buble.decid}
@@ -600,6 +598,10 @@
       noofpu={buble.noof}
       myp={buble.myp}
       easy={buble.easy}
+      standing={buble.standing ?? null}
+      asked={buble.asked ?? null}
+      offered={buble.offered ?? null}
+      nhours={buble.hm}
       spnot={buble.spnot}
       hearotMeyuchadot={buble.spnot}
       price={buble.price}
@@ -708,7 +710,8 @@
       myAskUsers={buble.myAskUsers ?? []}
       myRound={buble.myRound ?? null}
       price={buble.price}
-      myp={buble.myp}
+      hm={buble.hm}
+      mySp={buble.mySp ?? null}
       already={buble.already}
       restime={buble.restime}
       projectName={buble.projectName}

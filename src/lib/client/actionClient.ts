@@ -32,7 +32,7 @@
 
 import { browser } from '$app/env';
 import { invalidate } from '$app/navigation';
-import type { ShownWork } from '$lib/consent/specs/workTerms';
+import type { Shown } from '$lib/consent/specs/s2b';
 
 // ============================================================================
 // Type Definitions
@@ -84,9 +84,9 @@ export interface ExecuteActionOptions {
   /** Show error toast notification */
   showErrorToast?: boolean;
 
-  /** The hours and hourly value on the screen when the member pressed: what their
-   *  device signs for an hours report ($lib/consent/specs/workTerms). Not sent. */
-  shown?: ShownWork;
+  /** The numbers on the screen when the member pressed: what their device signs for
+   *  hours, a resource or a stipend ($lib/consent/specs/s2b). Not sent. */
+  shown?: Shown;
 }
 
 // ============================================================================

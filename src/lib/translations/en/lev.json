@@ -273,10 +273,8 @@
       "head": "Suggestion for sharing a resource with the rikma",
       "recurHead": "🔁 Recurring resource · offer to share a resource with the rikma",
       "askedVal": "Asked value",
-      "myval": "My value",
       "offerAtSource": "Offer on the source page",
       "withdrawSelfNomination": "Withdraw your self-nomination - the resource offer you authored closes entirely",
-      "value": "Value",
       "acceptedVal": "accepted value",
       "perCycleHint": "Estimated cost per cycle",
       "everyNMonths": "· every {{count; 1:{{count}} month; default:{{count}} months;}}",
@@ -284,8 +282,7 @@
       "totalInvest": "Estimated total investment",
       "totalInvestHint": "Estimated total investment over the whole period",
       "noEndDate": "No end date - until marked as completed",
-      "cycleApprovalNote": "Each cycle opens a charge for the rikma to approve the actual expense",
-      "rikmaValue": "Rikma value"
+      "cycleApprovalNote": "Each cycle opens a charge for the rikma to approve the actual expense"
     },
     "welcome": {
       "welcome": "Welcome {{username}} to {{projectName}}!",
@@ -716,11 +713,7 @@
     "memberProposing": "Team member proposing:",
     "resourceOfferedBy": "Resource offered by:",
     "cost": "Cost:",
-    "listedCost": "Listed cost",
     "offeredValue": "Offered value:",
-    "submittedOffer": "Submitted offer",
-    "ourValue": "Our value:",
-    "ourOffer": "Our offer",
     "resourceDescription": "Resource description:",
     "specialNotes": "Special notes:",
     "exit": "Exit",
@@ -729,7 +722,6 @@
     "closeSelfNomination": "Close the whole self-nomination - the candidate gets a respectful note",
     "notNow": "Not now",
     "willJoinRikma": "Approving also brings them into the rikma",
-    "baselineTerms": "The rikma's baseline terms (the live offer is above):",
     "roundDates": "Dates in this offer:",
     "perCycleHint": "Estimated cost per cycle",
     "perMonth": "per month",
@@ -1308,6 +1300,22 @@
       "error": "Something went wrong — try again"
     },
     "datesUntilStock": "{{from}} until stock runs out"
+  },
+  "agreed": {
+    "title": "What the rikma will record:",
+    "perCycle": "The amount for each cycle:",
+    "asked": "{{name}} asked for:",
+    "askedAnon": "The person bringing it asked for:",
+    "askedMine": "You asked for:",
+    "offered": "The rikma offered:",
+    "settled": "The amount agreed:",
+    "choose": "Which amount do you want to send?",
+    "chooseMine": "My value for the resource",
+    "chooseOffer": "The rikma's offer",
+    "more": "This is more than the rikma offered, so the members will approve this amount or suggest another.",
+    "less": "This is less than the rikma offered. Once approved, this amount is recorded, not more.",
+    "noOffer": "The rikma did not offer an amount, so the members will approve this one or suggest another.",
+    "fewerUnits": "{{count}} of the {{total}} units the rikma asked for"
   },
   "provideAssigned": {
     "title": "Which resource will you bring to \"{{name}}\"?",

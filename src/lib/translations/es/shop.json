@@ -336,6 +336,7 @@
       "opening": "Un recuento inicial — ya acreditado, sin valor nuevo",
       "unitPrice": "Precio por unidad",
       "openingHint": "Entra al estante sin acreditar valor — por ejemplo, lo que ya había cuando se aceptó el recurso.",
+      "worth": "Valor:",
       "receiveHint": "El valor se acredita a quien aporta el recurso cuando la rikma lo aprueba — o por silencio, después de su firma.",
       "receiveSubmit": "Recibir",
       "cancel": "Cancelar",

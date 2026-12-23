@@ -15,6 +15,9 @@
   import CandidacyStatus from './CandidacyStatus.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import DateOverlap from '$lib/components/resource/DateOverlap.svelte';
+  import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
+  import AskChoice from '$lib/components/resource/AskChoice.svelte';
+  import { applicationTerms, askedOver, askedPrice, byGiver, isBareAsk, resourceValue, sidesOf } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -23,9 +26,9 @@
    * @property {any} [projectId] - rikma id, forwarded to the equity preview
    * @property {any} [mashName]
    * @property {any} [easy]
-   * @property {any} [myp]
    * @property {any} [price]
-   * @property {any} [total]
+   * @property {any} [hm] - how many units the rikma asks for
+   * @property {Record<string, any> | null} [mySp] - my resource: myp, unit, kindOf
    * @property {any} [descrip]
    * @property {any} [projectName]
    * @property {any} [src]
@@ -45,7 +48,7 @@
    * @property {Function} [onProj]
    *
    * @property {(payload: { x: any }) => void} [onHover]
-   * @property {(payload: { alr: any, y: string }) => void} [onAgree]
+   * @property {(payload: { alr: any, y: string, value: number }) => void} [onAgree] - with the number I send
    * @property {(payload: { alr: any, y: string }) => void} [onDecline]
    * @property {(payload: { alr: any, y: string }) => void} [onNego]
    * @property {() => void} [onAccept]
@@ -67,9 +70,9 @@
     projectId = null,
     mashName,
     easy,
-    myp,
     price,
-    total,
+    hm,
+    mySp = null,
     descrip,
     projectName,
     src,
@@ -124,7 +127,7 @@
   }
   function agree(alr) {
     already = true;
-    onAgree?.({ alr: alr, y: 'a' });
+    onAgree?.({ alr: alr, y: 'a', value: askedPrice({ open, sp: mySp, value: chosen }) });
   }
   function decline(alr) {
     already = true;
@@ -141,8 +144,22 @@
   }
 
 
-  // Per-cycle amount for a recurring expense (value-for-calc, falling back to price).
-  let perCycle = $derived(Number(easy) > 0 ? Number(easy) : Number(price) || 0);
+  // The need as the rikma published it, and the number I send with my resource: mine
+  // unless I choose theirs. Once I applied, the terms are the ones standing.
+  const open = $derived({ easy, price, hm, kindOf, sqadualed: deadLine, sqadualedf });
+  let chosen = $state(/** @type {number | null} */ (null));
+  const applied = $derived(already === true || myRound != null || myRoundProposedBy != null);
+  const agreed = $derived(
+    applicationTerms({
+      open,
+      sp: mySp,
+      round: applied ? myRound : askedOver({ open, sp: mySp, value: chosen })
+    })
+  );
+  const sides = $derived(sidesOf({ open, sp: mySp, rounds: myRound ? [{ attributes: myRound }] : [] }));
+
+  // Per-cycle amount for a recurring expense.
+  let perCycle = $derived(agreed.price);
   // Number of cycles between start (deadLine) and end (sqadualedf). null when
   // open-ended (no end date) → total can't be computed.
   let cycleCount = $derived(
@@ -179,18 +196,9 @@
       : ''
   );
 
-  // Value V for the equity preview. On acceptance Rikmash.total is derived from
-  // the *accepted* value (agprice × quantity), so prefer the precomputed `total`,
-  // then the accepted value (price), then the asked value (easy). Recurring
+  // Value V for the equity preview: the number that will be recorded. Recurring
   // resources use the whole-window estimate (per-cycle when open-ended).
-  let equityValue = $derived(
-    recurring
-      ? (recurTotal ?? perCycle)
-      : Number(total) ||
-          Number(myRound?.price ?? price) ||
-          Number(myRound?.easy ?? easy) ||
-          0
-  );
+  let equityValue = $derived(recurring ? (recurTotal ?? perCycle) : resourceValue(agreed));
   // Open-ended recurring resource (no end date ⇒ no recurTotal): the equity
   // value above is a single cycle, so hand EquityPreview the ₪/month so it can
   // project 1/2/5 years instead of pricing one cycle forever.
@@ -242,14 +250,13 @@
       <CandidacyStatus {candidacy} />
     {/if}
     <!-- ההצעה שלי — מוצגת כשהגשתי התאמה אישית (סבב מו"מ על המועמדות שלי) -->
-    {#if myRound}
-      {@const byCandidate = myRound.proposedBy !== 'project'}
+    {#if myRound && !isBareAsk(myRound)}
+      {@const byCandidate = byGiver(myRound)}
       {@const roundDate = myRound.createdAt
         ? new Date(myRound.createdAt)
         : null}
       {@const descChanged = myRound.descrip && myRound.descrip !== descrip}
       {@const notesChanged = myRound.spnot && myRound.spnot !== spnot}
-      {@const easyChanged = myRound.easy != null && myRound.easy !== easy}
       {@const priceChanged = myRound.price != null && myRound.price !== price}
       <div
         class="rounded-xl border-2 p-3 space-y-2 {byCandidate
@@ -276,32 +283,11 @@
             </span>
           {/if}
         </div>
-        {#if myRound.easy != null || myRound.price != null}
-          <div
-            class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-100"
-          >
-            <img
-              style="width:1.5rem;"
-              src="https://res.cloudinary.com/love1/image/upload/v1653148344/Crashing-Money_n6qaqj.svg"
-              alt=""
-            />
-            <span
-              class={byCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}
-            >
-              <Money amount={myRound.easy ?? easy} {projectId} />
-              {$t('lev.cards.sugestma.askedVal')}
-              {#if myRound.price != null}
-                · <Money amount={myRound.price} {projectId} />
-                {$t('lev.cards.sugestma.acceptedVal')}
-              {/if}
-            </span>
-            {#if easyChanged || priceChanged}
-              <span class="text-xs text-gray-500 dark:text-gray-400">
-                ({$t('nego.rikmaReq')}: <Money amount={easy} {projectId} />{#if price} · <Money amount={price} {projectId} />{/if})
-              </span>
-            {/if}
+        {#if priceChanged}
+          <div class="text-xs text-gray-600 dark:text-gray-300">
+            <span class="font-medium">{$t('lev.cards.sugestma.acceptedVal')}</span>
+            <span class="text-gray-400 line-through mx-1"><Money amount={price} {projectId} /></span>
+            → <span class="font-semibold"><Money amount={myRound.price} {projectId} /></span>
           </div>
         {/if}
         {#if myRound.name && myRound.name !== mashName}
@@ -400,59 +386,24 @@
           </div>
         </div>
       {/if}
-      <div
-        class="flex items-center flex-wrap gap-2 text-sm sm:text-lg text-gray-700 dark:text-gray-200 bg-gray-100 dark:bg-gray-900/50 p-3 rounded-xl w-fit"
-      >
-        <img
-          style="width:2.5rem;"
-          src="https://res.cloudinary.com/love1/image/upload/v1653148344/Crashing-Money_n6qaqj.svg"
-          alt="howmuch"
-        />
-        <span
-          role="contentinfo"
-          onmouseenter={() => hover($t('lev.cards.sugestma.askedVal'))}
-          onmouseleave={() => hover('0')}
-          class="font-bold text-barbi"
-        >
-          <Money amount={easy} {projectId} />
-          {$t('lev.cards.sugestma.askedVal')}
-        </span>
-        <span class="text-gray-400 font-light">/</span>
-        <span
-          role="contentinfo"
-          onmouseenter={() => hover($t('lev.cards.sugestma.myval'))}
-          onmouseleave={() => hover('0')}
-          class="font-bold"
-        >
-          <Money amount={myp} {projectId} />
-          {$t('lev.cards.sugestma.myval')}
-        </span>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <h3
-          onmouseenter={() => hover($t('lev.cards.sugestma.value'))}
-          onmouseleave={() => hover('0')}
-          class="text-lg font-bold text-gray-900 dark:text-gray-100"
-        >
-          <Money amount={price} {projectId} />
-          <span class="text-sm font-normal text-gray-500 dark:text-gray-400"
-            >{$t('lev.cards.sugestma.acceptedVal')}</span
-          >
-        </h3>
-        {#if total}
-          <span class="text-gray-300 dark:text-gray-600">|</span>
-          <p
-            onmouseenter={() => hover($t('common.total'))}
-            onmouseleave={() => hover('0')}
-            class="font-semibold text-gray-700 dark:text-gray-300"
-          >
-            <Money amount={total} {projectId} />
+      <!-- מה יירשם, ואיזה מספר אני שולח/ת: זה שמופיע כאן הוא זה שהרקמה תאשר. -->
+      <div class="bg-gray-100 dark:bg-gray-900/50 p-3 rounded-xl">
+        {#if offerHref}
+          <p class="m-0 text-gray-900 dark:text-gray-100">
+            {$t('lev.cards.sugestma.askedVal')}
+            <strong><Money amount={agreed.price} {projectId} /></strong>
+          </p>
+        {:else if applied}
+          <AgreedValue terms={agreed} {projectId} {recurring} asked={sides.asked} offered={sides.offered} mine />
+        {:else}
+          <AskChoice {open} sp={mySp} {projectId} {recurring} bind:value={chosen} />
+        {/if}
+        {#if Number(price) > 0 && Number(price) !== agreed.price}
+          <p class="m-0 mt-2 text-sm text-gray-600 dark:text-gray-300">
+            {$t('lev.cards.sugestma.acceptedVal')}
+            <Money amount={price} {projectId} />
           </p>
         {/if}
-        <span class="text-emerald-700 dark:text-emerald-400 font-bold text-sm ms-1">
-          {$t('lev.cards.sugestma.rikmaValue')}
-        </span>
       </div>
 
       <!-- שווי צפוי ברקמה — משאב פתוח נמנה ב-open_mashaabims, כלומר הוא כבר

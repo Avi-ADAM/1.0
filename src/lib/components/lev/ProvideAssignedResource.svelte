@@ -18,7 +18,8 @@
    * @property {string|number} projectId
    * @property {string|number|null} [mashaabimId] - the need's template; finds your matching resources
    * @property {string} [name] - the need's name
-   * @property {number} [value] - the need's value, the default for a new resource
+   * @property {number} [value] - the number standing: what is recorded if they change nothing
+   * @property {number | null} [rikmaOffer] - what the rikma offered, to say when theirs differs
    * @property {number} [round] - the round you were shown
    * @property {(pick: { spId?: string, create?: { myp: number } }) => void} [onChoose] - the choice is part of a
    *   signature made elsewhere: hand it over instead of answering an Askm, and offer all your resources
@@ -27,7 +28,7 @@
    */
 
   /** @type {Props} */
-  let { askmId, projectId, mashaabimId = null, name = '', value = 0, round = 0, onChoose, onDone, onCancel } = $props();
+  let { askmId, projectId, mashaabimId = null, name = '', value = 0, rikmaOffer = null, round = 0, onChoose, onDone, onCancel } = $props();
 
   /** @type {Array<{id: string, attributes: {name: string}}>} */
   let mine = $state([]);
@@ -37,6 +38,9 @@
   let choice = $state('');
   // svelte-ignore state_referenced_locally
   let myValue = $state(Number(value) || 0);
+  /** What they answer with: the very number that is recorded once the members agree. */
+  const sent = $derived(Math.max(0, Number(myValue) || 0));
+  const offered = $derived(rikmaOffer ?? (Number(value) || 0));
 
   onMount(async () => {
     if (!mashaabimId && !onChoose) {
@@ -58,7 +62,7 @@
 
   async function submit() {
     if (onChoose) {
-      onChoose(choice ? { spId: choice } : { create: { myp: Math.max(0, Number(myValue) || 0) } });
+      onChoose(choice ? { spId: choice } : { create: { myp: sent } });
       return;
     }
     if (sending) return;
@@ -67,7 +71,8 @@
       const result = await executeAction('provideAssignedResource', {
         askmId: String(askmId),
         projectId: String(projectId),
-        ...(choice ? { spId: choice } : { create: { myp: Math.max(0, Number(myValue) || 0) } }),
+        ...(choice ? { spId: choice } : { create: {} }),
+        value: sent,
         expectRound: Number(round) || 0
       });
       if (!result.success) {
@@ -109,7 +114,8 @@
       </label>
     </fieldset>
 
-    {#if choice === ''}
+    <!-- One of mine in a signature made elsewhere is recorded at the number signed there. -->
+    {#if choice === '' || !onChoose}
       <label class="flex flex-col gap-1 text-sm">
         <span class="font-semibold">{$t('lev.provideAssigned.valueLabel')}</span>
         <input
@@ -120,6 +126,9 @@
           class="min-h-11 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 px-3"
         />
         <span class="text-xs text-gray-500 dark:text-gray-400">{$t('lev.provideAssigned.valueHint')}</span>
+        {#if !onChoose && offered > 0 && sent !== offered}
+          <span>{$t(sent > offered ? 'lev.agreed.more' : 'lev.agreed.less')}</span>
+        {/if}
       </label>
     {/if}
 

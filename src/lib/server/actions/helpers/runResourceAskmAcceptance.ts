@@ -4,6 +4,7 @@
  */
 
 import { cycleWindowIso, normalizeCycleSize } from '$lib/recurring/recurringPlan.js';
+import { lastRound, roundTerms, standingPrice } from '$lib/resources/value';
 import { backfillOwner, normalizeBackfill } from '$lib/recurring/backfill';
 import { settleBackfill, votsFromRequest } from '$lib/server/recurring/settleBackfill';
 import { bestEffort } from '$lib/server/resources/bookingStore.js';
@@ -114,7 +115,10 @@ export async function activateRecurringEngine(
   let pmash = res?.data?.pmashes?.data?.[0] ?? null;
   let termsFromPmash = Boolean(pmash);
 
-  if (!pmash && openMashaabimId) {
+  // The open resource holds what was agreed with whoever took it (the last round was
+  // written onto it), so the price is read from it even when the Pmash gives the rest.
+  let agreed: Record<string, any> | null = null;
+  if (openMashaabimId) {
     const omRes: any = await strapi.execute(
       'mrGetOpenMashaabimRecurringTerms',
       { id: String(openMashaabimId) },
@@ -122,8 +126,9 @@ export async function activateRecurringEngine(
       context.fetch
     );
     const om = omRes?.data?.openMashaabim?.data;
+    agreed = om?.attributes ?? null;
     // Read by id, so filter on recurring here rather than in the query.
-    if (om?.attributes?.recurring === true) {
+    if (!pmash && om?.attributes?.recurring === true) {
       pmash = om;
       termsFromPmash = false;
     }
@@ -134,9 +139,7 @@ export async function activateRecurringEngine(
   const pm = pmash.attributes ?? {};
   const kindOf = pm.kindOf === 'yearly' ? 'yearly' : 'monthly';
   const unit: 'month' | 'year' = kindOf === 'yearly' ? 'year' : 'month';
-  const negEasy = Number(pm.easy) || 0;
-  const negPrice = Number(pm.price) || 0;
-  const pricePerUnit = negEasy > 0 ? negEasy : negPrice;
+  const pricePerUnit = standingPrice(agreed ?? pm);
   const cycleSize = normalizeCycleSize(pm.cycleSize);
   const mashaabimId = pm.mashaabim?.data?.id;
   const now = new Date();
@@ -288,42 +291,25 @@ export async function runResourceAskmAcceptance(
   const fetchFn = context.fetch;
   const newnew = !existingMemberIds.map(String).includes(String(acceptedUserId));
 
-  // If the candidate negotiated parallel terms, flow the latest proposed round
-  // onto the (about-to-be-archived) open resource so the Maap + downstream
-  // materialization use the agreed values rather than the rikma baseline.
-  // Best-effort: a plain "agree" (no rounds) keeps the baseline terms.
-  try {
-    const roundsRes: any = await strapi.execute(
-      'getAskmNegoRounds',
-      { id: String(askmId) },
+  // The round standing on the table is what everyone agreed to: write it onto the
+  // (about-to-be-archived) open resource, which the receipt and the books read. No
+  // round = the rikma's own terms stand. Not best-effort: going on without the round
+  // would file a number nobody agreed to, so a failure here stops the acceptance and
+  // the caller (a member's yes, the clock) tries again.
+  const roundsRes: any = await strapi.execute(
+    'getAskmNegoRounds',
+    { id: String(askmId) },
+    jwt,
+    fetchFn
+  );
+  const agreed = roundTerms(lastRound(roundsRes?.data?.askm?.data?.attributes?.nego_mashes?.data));
+  if (Object.keys(agreed).length > 0) {
+    await strapi.execute(
+      'applyRoundToOpenMashaabim',
+      { id: String(openMashaabimId), data: agreed },
       jwt,
       fetchFn
     );
-    const rounds = roundsRes?.data?.askm?.data?.attributes?.nego_mashes?.data ?? [];
-    const latest = rounds[0]?.attributes; // sorted ordern:desc → [0] is the latest round
-    if (latest) {
-      const data: Record<string, any> = {};
-      if (latest.name != null) data.name = latest.name;
-      if (latest.descrip != null) data.descrip = latest.descrip;
-      if (latest.spnot != null) data.spnot = latest.spnot;
-      if (latest.easy != null) data.easy = latest.easy;
-      if (latest.hm != null) data.hm = latest.hm;
-      if (latest.price != null) data.price = latest.price;
-      if (latest.kindOf != null) data.kindOf = latest.kindOf;
-      if (latest.sqadualed != null) data.sqadualed = latest.sqadualed;
-      if (latest.sqadualedf != null) data.sqadualedf = latest.sqadualedf;
-      if (latest.linkto != null) data.linkto = latest.linkto;
-      if (Object.keys(data).length > 0) {
-        await strapi.execute(
-          'applyRoundToOpenMashaabim',
-          { id: String(openMashaabimId), data },
-          jwt,
-          fetchFn
-        );
-      }
-    }
-  } catch {
-    /* negotiated terms are best-effort; baseline materialization still works */
   }
 
   // A gap of a customer's deal (QA C-19) — read after the agreed round was written onto

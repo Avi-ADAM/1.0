@@ -504,6 +504,24 @@ describe('levDataExtractors', () => {
       expect(result[0].priority).toBe(6);
     });
 
+    // The card must show the number voteOnMaap files, or the yes is on another one.
+    it('reads the terms of a member’s own proposal from its pmash', () => {
+      const maap = {
+        id: 'm1',
+        attributes: {
+          name: 'chairs',
+          sp: { data: { id: 's1', attributes: { myp: 0, unit: 1 } } },
+          pmash: { data: { id: 'p1', attributes: { kindOf: 'perUnit', hm: 10, easy: 30 } } }
+        }
+      };
+      const userData = { attributes: { projects_1s: { data: [{ id: '1', attributes: { maaps: { data: [maap] } } }] } } };
+      expect(extractWegets(userData)[0]).toMatchObject({
+        kindOf: 'perUnit',
+        unit: 10,
+        standing: { kindOf: 'perUnit', price: 30, units: 10 }
+      });
+    });
+
     // Askms (resource offers received) are the asked-resources card's, not a weget.
     it('leaves askms to extractAskedResources', () => {
       const userData = {

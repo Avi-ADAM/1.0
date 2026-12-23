@@ -31,6 +31,8 @@ export type AcceptanceMaapInput = {
   spId: string | number;
   /** The open resource this acceptance answers; absent for a self-proposal. */
   openMashaabimId?: string | number | null;
+  /** A self-proposal's own pmash: where its agreed terms are ($lib/resources/value). */
+  pmashId?: string | number | null;
   name: string;
   publishedAt?: string;
 };
@@ -110,6 +112,7 @@ export async function ensureAcceptanceMaap(run: Run, input: AcceptanceMaapInput)
         publishedAt: input.publishedAt ?? new Date().toISOString(),
         isAcceptanceMaap: true,
         ...(om ? { open_mashaabim: om } : {}),
+        ...(!om && input.pmashId ? { pmash: String(input.pmashId) } : {}),
       },
     });
     const id = created?.data?.createMaap?.data?.id;

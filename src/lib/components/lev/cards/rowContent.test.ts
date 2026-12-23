@@ -311,6 +311,14 @@ describe('a resource offer reads its fields by what they mean', () => {
     expect(facts).not.toContainEqual({ key: 'qty', value: 5790 });
   });
 
+  it('says the number an approval records, when the terms are known', () => {
+    const standing = { kindOf: 'perUnit', price: 100, units: 3 };
+    const facts = rowContent({ ani: 'wegets', hm: 3, price: 60, easy: 60, standing }).facts;
+    expect(facts).toContainEqual({ key: 'amount', value: 300 });
+    const monthly = { ani: 'askedm', recurring: true, standing: { kindOf: 'monthly', price: 70, start: '2026-01-01', end: '2026-07-01' } };
+    expect(rowContent(monthly).facts).toContainEqual({ key: 'amount', value: 70 });
+  });
+
   it('never turns a huca offer into a quantity', () => {
     const facts = rowContent({ ani: 'huca', price: 700, myp: 1300, easy: 1400 }).facts;
     expect(facts.find((x) => x.key === 'qty')).toBeUndefined();

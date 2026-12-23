@@ -336,6 +336,7 @@
       "opening": "An opening count — already credited, no new value",
       "unitPrice": "Price per unit",
       "openingHint": "Goes on the shelf without crediting any value — for example, what was there when the resource was accepted.",
+      "worth": "Worth:",
       "receiveHint": "The value is credited to the giver once the rikma approves — or by silence, after the giver signed.",
       "receiveSubmit": "Receive",
       "cancel": "Cancel",

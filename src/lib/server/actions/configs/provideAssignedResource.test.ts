@@ -18,7 +18,7 @@ import type { ActionExecutionHandler } from '../types';
 const provide = provideAssignedResourceConfig.graphqlOperation as ActionExecutionHandler;
 
 /** Askm 40 of rikma 5 offers open-mashaabim 60 to member 9. Sp 77 is 9's, Sp 78 is someone else's. */
-function world({ taker = '9', sp = null as any, archived = false } = {}) {
+function world({ taker = '9', sp = null as any, archived = false, rounds = [] as any[], vots = [] as any[] } = {}) {
   const sent: { query: string; variables: any }[] = [];
   const fetch = vi.fn(async (_url: string, init: any) => {
     const body = JSON.parse(init.body);
@@ -32,6 +32,8 @@ function world({ taker = '9', sp = null as any, archived = false } = {}) {
             id: '40',
             attributes: {
               archived,
+              vots,
+              nego_mashes: { data: rounds.map((attributes) => ({ attributes })) },
               users_permissions_user: { data: { id: taker } },
               sp: { data: sp },
               project: { data: { id: '5' } },
@@ -58,7 +60,8 @@ function world({ taker = '9', sp = null as any, archived = false } = {}) {
   const ctx = (userId: string) => ({ userId, jwt: 'j', fetch }) as any;
   const setSp = () => sent.filter((b) => b.query.includes('ProvideAssignedSetSp')).map((b) => b.variables.sp);
   const created = () => sent.filter((b) => b.query.includes('ProvideAssignedCreateSp')).map((b) => b.variables.data);
-  return { ctx, setSp, created };
+  const strapi = { execute: vi.fn(async (_qid: string, _vars: any) => ({ data: {} })) };
+  return { ctx, setSp, created, strapi };
 }
 
 beforeEach(() => executeAction.mockClear());
@@ -77,10 +80,47 @@ describe('provideAssignedResource', () => {
 
   it('creates a resource of mine from the need, at the value I give it', async () => {
     const w = world();
-    await provide({ askmId: '40', projectId: '5', create: { myp: 200 } }, w.ctx('9'), {} as any);
+    await provide({ askmId: '40', projectId: '5', create: { myp: 200 } }, w.ctx('9'), { strapi: w.strapi } as any);
     const [data] = w.created();
     expect(data).toMatchObject({ name: 'Projector', myp: 200, price: 300, users_permissions_user: '9', mashaabim: '12' });
     expect(w.setSp()).toEqual(['90']);
+  });
+
+  it('less than an offer nobody countered closes on what they asked: their round beside the offer', async () => {
+    const w = world();
+    await provide({ askmId: '40', projectId: '5', spId: '77', value: 200 }, w.ctx('9'), { strapi: w.strapi } as any);
+    expect(w.strapi.execute).toHaveBeenCalledExactlyOnceWith(
+      'negoCreateNegoMashRound',
+      expect.objectContaining({ askm: '40', open_mashaabim: '60', ordern: 0, proposedBy: 'candidate', easy: 200 }),
+      'j',
+      expect.anything()
+    );
+    expect((executeAction.mock.calls as any[]).map(([key, p]) => [key, p.expectRound])).toEqual([['finalizeAskmAcceptance', 0]]);
+  });
+
+  it('more than the offer is a new round everyone answers, then their yes to it', async () => {
+    const vots = [{ what: true, order: 0, users_permissions_user: { data: { id: '1' } } }];
+    const w = world({ vots });
+    const res: any = await provide({ askmId: '40', projectId: '5', spId: '77', value: 400 }, w.ctx('9'), { strapi: w.strapi } as any);
+    const calls = executeAction.mock.calls as any[];
+    expect(calls.map(([key]) => key)).toEqual(['candidateCounterOnAskm', 'finalizeAskmAcceptance']);
+    expect(calls[0][1]).toMatchObject({ askmId: '40', openMashaabimId: '60', ordern: 0, newValues: { easy: 400 }, users: vots });
+    expect(calls[1][1].expectRound).toBe(1);
+    expect(res.data).toMatchObject({ value: 400, ordern: 1 });
+  });
+
+  it('agrees to the standing round, not to the offer it replaced', async () => {
+    const rounds = [{ ordern: 1, proposedBy: 'project', easy: 220 }];
+    const w = world({ rounds });
+    await provide({ askmId: '40', projectId: '5', create: {}, expectRound: 1 }, w.ctx('9'), { strapi: w.strapi } as any);
+    expect(w.created()[0]).toMatchObject({ myp: 220 });
+    expect((executeAction.mock.calls as any[]).map(([key]) => key)).toEqual(['finalizeAskmAcceptance']);
+    // Shown the first offer while a newer one stands: nothing is written.
+    executeAction.mockClear();
+    await expect(
+      provide({ askmId: '40', projectId: '5', create: {}, expectRound: 0 }, w.ctx('9'), { strapi: w.strapi } as any)
+    ).rejects.toThrow();
+    expect(executeAction).not.toHaveBeenCalled();
   });
 
   it('is only the assignee’s to answer', async () => {

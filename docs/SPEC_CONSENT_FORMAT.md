@@ -340,11 +340,29 @@ escType(s) = esc(s), then every : becomes \:
   חותם שאינו חבר (כשיש חברים ב-state) ו-`subject` שאינו `project`.
 - **`order`** = רגע החתימה במילישניות. הוא רק מבדיל בין אירועים של אותו חותם (§6.2); אין לו משמעות אחרת.
 - **`basis`** (`{ minutes, perhour }`) ו-**`because`** (האישורים שמאחורי הגדילה) לא נקראים בקיפול. ‏`src/lib/consent/ledgerAudit.ts`
-  משווה אותם ל-`terms` של ההצבעות (§6.8).
+  משווה אותם ל-`terms` של ההצבעות (§6.8, ‏§6.10).
 - **מגבלה ידועה**: בלי quorum, כמו `tosplit.settle`. חבר יכול לחתום על מספר שגוי; המכשיר הבא שמסתנכרן מחזיר אותו למה
   שבשרת. האכיפה היא V4.
 - קורא מלפני V2 מתעלם מהאירוע, וה-root שלו (v2) לא מושפע.
 - vector: `events.json › value-ledger`.
+
+### 6.10 המספר שאישור משאב או מלגה עומד מאחוריו — `value.vote`, ‏`value.timeout` (V2ב של PLAN_VALUE_LEDGER, דצמבר 2026)
+
+`subject` = `maap:<id>` (משאב, מחזור של משאב, קבלת מלאי) או `stipend-payment:<id>`. מקור יחיד: `src/lib/consent/specs/valueTerms.ts`.
+
+- **`value.vote`**: ‏`predicate = { what, why?, order, terms? }`, ‏`terms = { moves: [{ account, amount }], basis? }`.
+  - **`moves`** = איזה חשבון זז ובכמה: `account` הוא `value/user:<id>` ומופיע פעם אחת, `amount` הוא אגורות, מחרוזת של מספר שלם
+    שאינו 0 (שלילי = ויתור). רשימה ריקה = ה"כן" לא מזיז שווי: מתנה, ספירת פתיחה, "לא הגיע כלום".
+  - **`basis`** = ‏`{ units, price }` במשאב לפי יחידות, או `{ paid, from, to }` במלגה: כמה כסף עבר (אגורות), ממי ולמי (`user:<id>`).
+  - `terms` קיים רק עם `what: true`, ורק כשמה שהוצג לחבר זהה למה שהשרת רשם, כמו ב-§6.8.
+- **`value.timeout`**: ‏`predicate = { order, expectedEnd, attestedNow }`. הזמן של הסבב `order` עבר בלי תשובה. לא `consensus.timeout`:
+  ה-reducer שלו מחפש תביעת מכירה לפי המספר בלבד, ולמשאב ולהחלטה יכול להיות אותו מספר.
+- **סבבים**: הצעה נגדית על סכום היא "כן" בסבב הבא. במלגה, "הגיע פחות" הוא "כן" של המקבל בסבב 1.
+- **מתי זה אושר** (‏`ledgerAudit.ts`): רק הסבב האחרון, ורק כשכל המספרים בו זהים. במשאב: כל החברים חתמו עליו, או `value.timeout`
+  בלי התנגדות. במלגה: המקבל (`basis.to`) חתם, או שהמשלם (`basis.from`) חתם ויש `value.timeout`.
+- כל `move` הוא ראיה לשורה אחת בפנקס, פעם אחת, ורק באותו `account`.
+- אף reducer לא קורא אותם: ה-state וה-root לא זזים. קורא מלפני V2ב מתעלם.
+- vector: `events.json › value-approval-terms`.
 
 ## 7. State root
 

@@ -291,7 +291,9 @@
     "equityTitle": "Ce que cela fait aux parts",
     "equityRecipient": "Confirmer l’arrivée cède {{count}} de la valeur de votre contribution — c’est ce que l’allocation achète.",
     "equityRecipientNone": "Votre part ne bouge pas : vous ne portez pas le coût de cette allocation.",
-    "equityFunder": "Une fois la réception confirmée, la valeur de votre contribution augmente de {{count}}."
+    "equityFunder": "Une fois la réception confirmée, la valeur de votre contribution augmente de {{count}}.",
+    "equityFunderOther": "La valeur de la contribution de {{name}} augmente de {{count}}.",
+    "equityRecipientOther": "La valeur de la contribution de {{name}} diminue de {{count}}."
   },
   "payStatus": {
     "pending": "Pas encore envoyé",

@@ -49,7 +49,10 @@
    * @property {any} [publicklinks]
    * @property {any} [privatlinks]
    * @property {any} [hearotMeyuchadot]
-   * @property {number} [nhours]
+   * @property {number} [nhours] - how many units the resource is asked for
+   * @property {import('$lib/resources/value').ResourceTerms | null} [standing] - what is recorded if this is approved as it stands
+   * @property {number | null} [asked] - the last number the giver named
+   * @property {number | null} [offered] - the last number the rikma named
    * @property {number} [valph]
    * @property {any} [missId]
    * @property {any} [id]
@@ -132,6 +135,9 @@
     hearotMeyuchadot = '',
     spnot = '',
     nhours = 0,
+    standing = null,
+    asked = null,
+    offered = null,
     valph = 0,
     missId,
     id,
@@ -263,6 +269,7 @@
   }
 
   import { executeAction } from '$lib/client/actionClient';
+  import { byGiver } from '$lib/resources/value';
   import Nego from '../prPr/negoPend.svelte';
   import { getProjectData } from '$lib/stores/projectStore.js';
 
@@ -532,7 +539,8 @@
           {projectId}
           mashaabimId={omMashaabimId}
           name={openmissionName}
-          value={Number(easy) || Number(price) || 0}
+          value={standing?.price ?? (Number(easy) || Number(price) || 0)}
+          rikmaOffer={offered}
           round={orderon}
           onCancel={close}
           onDone={({ materialized }) => {
@@ -572,17 +580,17 @@
               onLoad={() => (negotiationLoading = true)}
               onClose={afternego}
               onSubmit={awaitingMyResource ? handleCandidateCounter : isRishon ? null : handleCounter}
-              candidateRound={!isRishon && !awaitingMyResource ? (negopendmissions?.find(r => r.attributes?.proposedBy === 'candidate')?.attributes ?? null) : null}
+              candidateRound={!isRishon && !awaitingMyResource ? (negopendmissions?.find(r => byGiver(r.attributes))?.attributes ?? null) : null}
               descrip={missionDetails}
               {projectName}
               name1={openmissionName}
               spnot={hearotMeyuchadot || spnot}
-              price={myp || price}
+              price={isRishon ? myp || price : price}
               easy={easy || 0}
               hm={nhours || 0}
               {timegramaId}
               {projectId}
-              total={myp || price}
+              total={isRishon ? myp || price : price}
               noofusers={noofpu}
               pendId={isRishon ? (pmashId ?? id) : id}
               linkto={''}
@@ -657,7 +665,9 @@
   {cycleSize}
   {backfill}
   easy={easy}
-  myp={myp}
+  {standing}
+  {asked}
+  {offered}
   price={price}
   {hearotMeyuchadot}
   {spnot}

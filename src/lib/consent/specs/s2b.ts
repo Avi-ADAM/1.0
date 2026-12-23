@@ -16,6 +16,15 @@ import { addVoteConsentSpec } from './addVote';
 import { encodeCounter } from '$lib/finiapruval/rounds';
 import { agreedTerms, finishTerms, type RecordedWork, type ShownWork, type WorkTerms } from './workTerms';
 import {
+  agreedValue,
+  resourceTerms,
+  stipendTerms,
+  valueVoteConsentSpec,
+  type ResourceFigures,
+  type StipendFigures,
+  type ValueSubject
+} from './valueTerms';
+import {
   isAmendPath,
   projectAmendConsentSpec,
   settingsDecisionCreateConsentSpec,
@@ -24,11 +33,14 @@ import {
 
 export type ShadowSignJob = { spec: ConsentSpec; params: Record<string, unknown> };
 
+/** What the member's screen showed when they pressed: hours, a resource or a stipend. */
+export type Shown = ShownWork & ResourceFigures & StipendFigures;
+
 export type ShadowJobDeriver = (
   params: Record<string, unknown>,
   resultData: Record<string, unknown>,
-  /** the hours and value on the member's screen — hours approvals only (./workTerms) */
-  shown?: ShownWork
+  /** signed only when the server recorded the same (./workTerms, ./valueTerms) */
+  shown?: Shown
 ) => ShadowSignJob[];
 
 // ---------------------------------------------------------------- mission
@@ -293,6 +305,30 @@ function reporterYes(projectId: unknown, finiapruvalId: unknown, terms: WorkTerm
 
 const recordedOf = (result: Record<string, unknown>) => result.terms as RecordedWork | undefined;
 
+type ValueVote = { id: unknown; projectId: unknown; what?: boolean; why?: unknown; order?: unknown };
+
+/** A yes on the value a resource or a stipend moves (./valueTerms). */
+function valueVote(subjectType: ValueSubject, v: ValueVote, shown: Shown | undefined, recorded: unknown): ShadowSignJob[] {
+  const subjectId = str(v.id);
+  if (!subjectId) return [];
+  const terms =
+    subjectType === 'maap'
+      ? agreedValue(resourceTerms(shown), resourceTerms(recorded as ResourceFigures))
+      : agreedValue(stipendTerms(shown), stipendTerms(recorded as StipendFigures));
+  return [{
+    spec: valueVoteConsentSpec,
+    params: {
+      projectId: v.projectId,
+      subjectType,
+      subjectId,
+      what: v.what !== false,
+      why: v.why,
+      order: typeof v.order === 'number' ? v.order : 0,
+      terms
+    }
+  }];
+}
+
 /**
  * actionKey → jobs. Only S2b actions live here — addVote / createSale /
  * counterSaleClaim keep their existing per-call-site signing (adding them
@@ -406,8 +442,8 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
   // never signed. They reuse addVoteConsentSpec on purpose: the event is then
   // byte-for-byte the shape an addVote vote on the same subject has (subject
   // type 'pend' / 'decision'), so the tally and the dedupe key are shared,
-  // and a vote signed twice folds into one. Not here: voteOnAskm / voteOnMaap
-  // / voteOnPmash (resource asks and proposals — no reducer reads them yet),
+  // and a vote signed twice folds into one. Not here: voteOnAskm / voteOnPmash
+  // (resource asks and proposals: terms to agree on, no value yet),
   // approveSheirutpend (a direct update, not a vote, and has no caller).
 
   voteOnPendm: (params, result) => {
@@ -545,6 +581,51 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
 
   claimGithubWork: (params, result, shown) =>
     reporterYes(params.projectId, result.finiapruvalId, agreedTerms(shown, recordedOf(result))),
+
+  // ── resources and stipends (V2ב) ────────────────────────────────────────
+  // Their yes moves value too, so it signs whose account and by how much.
+
+  voteOnMaap: (params, result, shown) =>
+    // awaitingReport: the month has no amount yet, and no vote was recorded.
+    result.awaitingReport === true || typeof params.what !== 'boolean'
+      ? []
+      : valueVote(
+          'maap',
+          { id: params.askId, projectId: params.projectId, what: params.what, why: params.why, order: result.order },
+          shown,
+          result.terms
+        ),
+
+  // Proposing an amount is agreeing to it, on the next round.
+  submitNegoMaap: (params, result, shown) =>
+    typeof result.order !== 'number'
+      ? []
+      : valueVote(
+          'maap',
+          { id: params.askId, projectId: params.projectId, why: params.reason, order: result.order },
+          shown,
+          result.terms
+        ),
+
+  receiveStock: (params, result, shown) =>
+    valueVote('maap', { id: result.maapId, projectId: params.projectId }, shown, result.terms),
+
+  // The funder's yes when they pay, the recipient's when they close it themselves.
+  settleStipendCycle: (_params, result, shown) =>
+    valueVote('stipend-payment', { id: result.paymentId, projectId: result.projectId }, shown, result.terms),
+
+  resolveStipendOverCap: (_params, result, shown) =>
+    valueVote('stipend-payment', { id: result.paymentId, projectId: result.projectId }, shown, result.terms),
+
+  // Less than what was sent is another number, so another round: the recipient's word
+  // on what arrived closes it.
+  confirmStipendPayment: (params, result, shown) =>
+    valueVote(
+      'stipend-payment',
+      { id: params.paymentId, projectId: result.projectId, order: Number(result.shortfall) > 0 ? 1 : 0 },
+      shown,
+      result.terms
+    ),
 
   timerStop: (params) => {
     const timerId = str(params.timerId);

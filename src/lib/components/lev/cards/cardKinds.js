@@ -12,6 +12,7 @@
  */
 
 import { formatWhen } from '$lib/time/formatWhen';
+import { resourceValue } from '$lib/resources/value';
 
 /**
  * `ani` → the milon key that gates it. Absent from the map means "no gate":
@@ -395,6 +396,13 @@ const f = (key, value) => (value == null ? null : { key, value });
 const chips = (...list) => list.filter(Boolean).slice(0, 3);
 
 /**
+ * What an approval of this resource records — the number its card shows, by the same
+ * function. A recurring one is agreed per cycle. Rows with no terms say the offer.
+ */
+export const recordedValue = (b) =>
+  b.standing ? (b.recurring === true ? b.standing.price : resourceValue(b.standing)) : b.easy;
+
+/**
  * Decision `kind`s that are a project-field change; each has its own label,
  * mirroring KIND_LABELS in the getDecisionDetails action. The full card fetches
  * the label from the server; a row cannot wait for a round-trip per row, so the
@@ -546,7 +554,7 @@ const ROW_CONTENT = {
   askedm: (b) => ({
     title: T(b.username) ?? T(b.useraplyname),
     subtitle: T(b.openName) ?? T(rowSubtitle(b)),
-    facts: chips(f('offered', n(b.myp)), f('qty', n(b.hm)), f('amount', n(b.easy)), f('price', n(b.price)))
+    facts: chips(f('offered', n(b.myp)), f('qty', n(b.hm)), f('amount', n(recordedValue(b))), f('price', n(b.price)))
   }),
 
   fiapp: (b) => ({
@@ -564,7 +572,7 @@ const ROW_CONTENT = {
     subtitle: b.username
       ? K('lev.list.sub.deliveredBy', { name: b.username })
       : T(rowSubtitle(b)),
-    facts: chips(f('qty', n(b.hm)), f('price', n(b.price)), f('amount', n(b.easy)))
+    facts: chips(f('qty', n(b.hm)), f('price', n(b.price)), f('amount', n(recordedValue(b))))
   }),
 
   walcomen: (b) => ({

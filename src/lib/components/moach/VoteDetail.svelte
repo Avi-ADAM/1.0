@@ -520,6 +520,10 @@
         noofpu={buble.noof}
         myp={buble.myp}
         easy={buble.easy}
+        standing={buble.standing ?? null}
+        asked={buble.asked ?? null}
+        offered={buble.offered ?? null}
+        nhours={buble.hm}
         spnot={buble.spnot}
         hearotMeyuchadot={buble.spnot}
         price={buble.price}

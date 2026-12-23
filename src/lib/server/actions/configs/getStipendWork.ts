@@ -158,6 +158,7 @@ const handler: ActionExecutionHandler = async (_params, context) => {
     payables.push({
       pledgeId: pledge.id,
       projectId: pledge.projectId,
+      funderId: pledge.funderId,
       recipientId: pledge.recipientId,
       recipientName: pledge.recipientName,
       hours: cycle.hours,
@@ -188,6 +189,9 @@ const handler: ActionExecutionHandler = async (_params, context) => {
       missions: pledge.missions ?? [],
       equityCredit: lines.equityCredit,
       equityDebit: lines.equityDebit,
+      // The terms, for a card that offers another sum than `amount` ($lib/stipend/figures).
+      costShare: pledge.terms.costShare,
+      equityMultiplier: pledge.terms.equityMultiplier,
       budgetLeft: cycle.remainingAfter ?? program?.remainingCap ?? null
     });
   }
@@ -239,6 +243,7 @@ const handler: ActionExecutionHandler = async (_params, context) => {
       projectName: pledge.projectName ?? '',
       funderId: pledge.funderId,
       funderName: pledge.funderName,
+      recipientId: pledge.recipientId,
       hours: cycle.hours,
       amount: cycle.amount,
       gross: cycle.gross,
@@ -258,6 +263,9 @@ const handler: ActionExecutionHandler = async (_params, context) => {
       cycleEnd: window.cycleEnd,
       missionNames: (pledge.missions ?? []).map((m: any) => m.name).filter(Boolean),
       missions: pledge.missions ?? [],
+      costShare: pledge.terms.costShare,
+      equityMultiplier: pledge.terms.equityMultiplier,
+      equityCredit: lines.equityCredit,
       equityDebit: lines.equityDebit
     });
   }
@@ -272,6 +280,7 @@ const handler: ActionExecutionHandler = async (_params, context) => {
       funderId: a.funder?.data?.id ? String(a.funder.data.id) : null,
       funderName: a.funder?.data?.attributes?.username ?? '',
       funderPic: a.funder?.data?.attributes?.profilePic?.data?.attributes?.url ?? null,
+      recipientId: userId,
       amount: Number(a.amount) || 0,
       hours: Number(a.hours) || 0,
       stipendRate: Number(a.stipendRate) || 0,

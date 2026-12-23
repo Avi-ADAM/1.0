@@ -19,6 +19,8 @@
     import { promptOpening } from '$lib/candidacy/openingPrompt';
     import Nego from '$lib/components/prPr/negoPend.svelte';
     import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
+    import AskChoice from '$lib/components/resource/AskChoice.svelte';
+    import { askedPrice, standingPrice } from '$lib/resources/value';
     import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
     import { fly } from 'svelte/transition';
     import { Head } from 'svead';
@@ -37,9 +39,18 @@
     let alrr = $state(false) 
     let tochoose = $state(false)
     let loading = $state(true)
-    // The value the resource is offered at. Set from the rikma's asking price;
-    // changing it is the counter-proposal (nego) dialog's job, not this page's.
+    // The value a new resource is offered at: the rikma's own number. Changing it is
+    // the counter-proposal (nego) dialog's job, not this page's.
     let offerValue = $state(0)
+    // One of my own resources: my value for it or the rikma's, whichever I choose.
+    // Another resource is another choice, so it starts over with each.
+    const picked = $derived(
+        mash.find((m) => String(m.id) === String(find_skill_id(selected, mash, "name")))?.attributes ?? null
+    )
+    let myNumber = $derived.by(() => {
+        void picked;
+        return /** @type {number | null} */ (null);
+    })
     let hovered = $state(false);
     let wid = $state();
 
@@ -77,7 +88,7 @@
     // only states the amount and asks for confirmation.
     function torange(){
         if (data && data.alld) {
-            offerValue = Number(data.alld.price) || 0
+            offerValue = standingPrice(data.alld)
             easychoose = true
         }
     }
@@ -163,7 +174,9 @@
                 openMashaabimId: String(data.mId),
                 projectId: String(inD.project.data.id),
                 spId: String(real),
-                missionName: inD.name != null ? String(inD.name) : undefined
+                missionName: inD.name != null ? String(inD.name) : undefined,
+                // The very number the page showed.
+                value: spId != 0 ? askedPrice({ open: inD, sp: picked, value: myNumber }) : offerValue
             });
             if (!result.success) {
                 toast.error(result.error?.message ?? $t('pages.availResource.askFailed'));
@@ -552,6 +565,9 @@
                                                         <p class="text-barbi text-center">{$t('pages.availResource.nomash')}</p>
                                                     {/if}
                                                     {#if selected.length>0}
+                                                        <div class="w-full rounded-2xl bg-white p-4 dark:bg-gray-800">
+                                                            <AskChoice open={data.alld} sp={picked} recurring={data.alld.recurring === true} bind:value={myNumber} />
+                                                        </div>
                                                         <div class="flex flex-wrap justify-center gap-2">
                                                             <button onclick={afterChoose} class="bg-gradient-to-br hover:from-gra hover:via-grb hover:via-gr-c hover:via-grd hover:to-gre from-barbi to-mpink  text-gold hover:text-barbi font-bold py-2 px-4 rounded-full">{$t('pages.availResource.ok')}</button>
                                                             <button onclick={afterChooseNego} class="border border-gold rounded-full text-gold hover:text-barbi hover:border-barbi font-bold py-2 px-4">{$t('lev.cards.proposeOther')}</button>

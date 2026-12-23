@@ -8,6 +8,8 @@
  * Decision's existing `negoarch` component with `mode: 'keep'`.
  */
 
+import { resourceValue } from '$lib/resources/value';
+
 export const STAKE_KINDS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'] as const;
 export type StakeKindOf = (typeof STAKE_KINDS)[number];
 
@@ -60,22 +62,13 @@ export function stakeTermsProblem(t: StakeTerms): string | null {
   return null;
 }
 
-const MS_PER_YEAR = 1000 * 60 * 60 * 24 * 365.25;
-
 /**
  * The value the resource adds to the host — the same arithmetic `voteOnMaap`
- * uses when any resource is received, so a rikma's resource and a person's
+ * uses when any resource is received ($lib/resources/value), so a rikma's resource and a person's
  * resource with the same terms are worth the same.
  */
 export function stakeValue(t: StakeTerms): number {
-  const price = Number(t.price) || 0;
-  if (t.kindOf === 'perUnit') return price * (Number(t.hm) || 0);
-  if ((t.kindOf === 'monthly' || t.kindOf === 'yearly') && t.start && t.end) {
-    const span = new Date(t.end).getTime() - new Date(t.start).getTime();
-    if (!(span > 0)) return 0;
-    return t.kindOf === 'monthly' ? price * (span / (MS_PER_YEAR / 12)) : price * (span / MS_PER_YEAR);
-  }
-  return price;
+  return resourceValue({ kindOf: t.kindOf, price: t.price, units: t.hm, start: t.start, end: t.end });
 }
 
 /** The round on the table: the highest `ordern` (1 when there is only the proposal). */

@@ -6,9 +6,9 @@
   import { fly } from 'svelte/transition';
   import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
   import { idPr } from './../../stores/idPr.js';
-  import { onMount } from 'svelte';
-  import moment from 'moment';
   import { executeAction } from '$lib/client/actionClient';
+  import { resourcePeriods, resourceValue } from '$lib/resources/value';
+  import { receiptValue } from '$lib/fulfillment/stock';
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
@@ -17,7 +17,8 @@
    * @property {any} [coinlapach]
    * @property {any} [mId]
    * @property {any} [kindOf]
-   * @property {number} [myp]
+   * @property {number | null} [asked] - what the giver first asked for it
+   * @property {number} [agprice] - what was agreed: the number that is filed (applicationTerms)
    * @property {any} [projectName]
    * @property {any} [missionBName]
    * @property {any} [useraplyname]
@@ -32,12 +33,8 @@
    * @property {number} [hm]
    * @property {number} [noofpu]
    * @property {any} [spnot]
-   * @property {number} [price]
-   * @property {number} [easy]
-   * @property {any} [agprice]
    * @property {any} [missId]
    * @property {any} [id]
-   * @property {any} [openMid]
    * @property {number} [st]
    * @property {any} [declined]
    * @property {any} [noofusersWaiting]
@@ -82,7 +79,8 @@
     coinlapach,
     mId,
     kindOf,
-    myp = 0,
+    asked = null,
+    agprice = 0,
     projectName,
     missionBName,
     useraplyname,
@@ -97,12 +95,8 @@
     hm = 1,
     noofpu = 0,
     spnot,
-    price = 0,
-    easy = 0,
-    agprice = (myp + easy) / 2,
     missId,
     id,
-    openMid,
     st = 188,
     declined = [],
     noofusersWaiting = $bindable(),
@@ -162,14 +156,34 @@
   // (lev data is client-side), so we optimistically override the shown amount.
   let amountOverride = $state(/** @type {number | null} */ (null));
   let shownAmount = $derived(amountOverride ?? quantityDelivered);
-  let resP = [];
-  let lang;
 
+  // A one-off resource: the very number voteOnMaap files, from the same function on
+  // the same fields. This is what a yes here signs.
+  const terms = $derived({
+    kindOf: kindOf ?? 'total',
+    price: Number(agprice) || 0,
+    units: hm ?? 1,
+    start: sqadualed,
+    end: sqadualedf
+  });
+  const value = $derived(resourceValue(terms));
+  const periods = $derived(resourcePeriods(terms));
+
+  /**
+   * A cycle's figures: a month's expense is its own value, a stock receipt's is units × price.
+   * @param {number} amount
+   */
+  const cycleFigures = (amount) =>
+    isStockReceipt
+      ? {
+          holder: responsibleUserId,
+          value: receiptValue(amount, receiptUnitPrice, null),
+          units: amount,
+          price: receiptUnitPrice
+        }
+      : { holder: responsibleUserId, value: amount };
 
   let error1;
-
-  let monts = $state(/** @type {number | string} */ (0));
-  let yers = $state();
 
   function percentage(partialValue, totalValue) {
     return (100 * partialValue) / totalValue;
@@ -224,12 +238,6 @@
       goto('/moach');
     }
   }
-  onMount(async () => {
-    var a = moment(sqadualedf);
-    var b = moment(sqadualed);
-    yers = a.diff(b, 'years', true).toFixed(2);
-    monts = a.diff(b, 'months', true).toFixed(2);
-  });
 
   async function agree() {
     // Members can't approve a recurring cycle before the responsible user
@@ -250,11 +258,17 @@
     noofusersWaiting -= 1;
     ser = xyz();
     try {
-      const result = await executeAction('voteOnMaap', {
-        askId: String(askId),
-        projectId: String(projectId),
-        what: true,
-      });
+      const result = await executeAction(
+        'voteOnMaap',
+        { askId: String(askId), projectId: String(projectId), what: true },
+        {
+          shown: {
+            holder: userId,
+            value,
+            ...(terms.kindOf === 'perUnit' ? { units: terms.units, price: terms.price } : {})
+          }
+        }
+      );
       if (result.success && result.data?.consensus) {
         onAcsept?.({ ani: 'finim', coinlapach });
       }
@@ -273,12 +287,17 @@
     noofusersWaiting -= 1;
     ser = xyz();
     try {
-      const result = await executeAction('voteOnMaap', {
-        askId: String(askId),
-        projectId: String(projectId),
-        what: true,
-        ...(isResponsible ? { amount: Number(amountInput) || 0 } : {}),
-      });
+      const amount = Number(isResponsible ? amountInput : shownAmount) || 0;
+      const result = await executeAction(
+        'voteOnMaap',
+        {
+          askId: String(askId),
+          projectId: String(projectId),
+          what: true,
+          ...(isResponsible ? { amount } : {})
+        },
+        { shown: cycleFigures(amount) }
+      );
       if (result.success && result.data?.consensus) {
         onAcsept?.({ ani: 'finim', coinlapach });
       }
@@ -315,19 +334,24 @@
     nego = false;
     // Optimistic: the card adopts the proposed amount and a fresh voting round
     // in which only the proposer's YES counts — everyone else must re-approve.
-    amountOverride = Number(negoAmount) || 0;
+    const amount = Number(negoAmount) || 0;
+    amountOverride = amount;
     already = true;
     noofusersOk = 1;
     noofusersNo = 0;
     noofusersWaiting = Math.max((noofpu || 0) - 1, 0);
     ser = xyz();
     try {
-      await executeAction('submitNegoMaap', {
-        askId: String(askId),
-        projectId: String(projectId),
-        newAmount: Number(negoAmount) || 0,
-        reason: negoReason.trim()
-      });
+      await executeAction(
+        'submitNegoMaap',
+        {
+          askId: String(askId),
+          projectId: String(projectId),
+          newAmount: amount,
+          reason: negoReason.trim()
+        },
+        { shown: cycleFigures(amount) }
+      );
     } catch (e) {
       error1 = e;
       console.log(error1);
@@ -441,7 +465,7 @@
             </p>
             {#if receiptUnitPrice > 0}
               <p style="font-size:0.9em; text-align:center;">
-                {$t('lev.weget.receiptWorth')} <Money amount={Number(shownAmount) * receiptUnitPrice} {projectId} />
+                {$t('lev.weget.receiptWorth')} <Money amount={cycleFigures(Number(shownAmount) || 0).value} {projectId} fraction="full" />
               </p>
             {:else}
               <p style="font-size:0.9em; text-align:center;">{$t('lev.weget.receiptOpening')}</p>
@@ -458,7 +482,7 @@
             <p style="font-size:0.9em; color:var(--surface-muted, #6b6156); text-align:center; margin:4px 0;">
               {useraplyname} {$t('lev.weget.reportedExpenseOf')}
             </p>
-            <p class="p" style="font-size:1.6em; font-weight:bold; color:var(--goldink)"><Money amount={shownAmount} {projectId} /></p>
+            <p class="p" style="font-size:1.6em; font-weight:bold; color:var(--goldink)"><Money amount={shownAmount} {projectId} fraction="full" /></p>
           {/if}
           <br />
           <button class="add" onclick={confirmRecurring}>{$t('lev.weget.confirmExpense')}</button>
@@ -489,7 +513,8 @@
             {missionBName}{#if cycleIndex} · {$t('lev.weget.cycleLabel')} #{cycleIndex}{/if}
           </p>
           <p style="font-size:0.85em; color:var(--surface-muted, #6b6156); text-align:center; margin:2px 0;">
-            {$t('lev.weget.reportedAmount')} <Money amount={quantityDelivered} {projectId} />
+            {$t('lev.weget.reportedAmount')}
+            {#if isStockReceipt}{$t('lev.weget.receiptUnits', { count: quantityDelivered })}{:else}<Money amount={quantityDelivered} {projectId} />{/if}
           </p>
           <label style="display:flex; align-items:center; gap:6px; margin:6px 0;">
             {$t('lev.weget.proposedAmount')}
@@ -500,8 +525,14 @@
               bind:value={negoAmount}
               placeholder={$t('lev.weget.amountYouPropose')}
             />
-            <CurrencySymbol />
+            {#if !isStockReceipt}<CurrencySymbol />{/if}
           </label>
+          {#if isStockReceipt && receiptUnitPrice > 0}
+            <!-- The counter is in units; what it is worth is what gets signed. -->
+            <p style="font-size:0.9em; text-align:center;">
+              {$t('lev.weget.receiptWorth')} <Money amount={cycleFigures(Number(negoAmount) || 0).value} {projectId} fraction="full" />
+            </p>
+          {/if}
           <input
             minlength="3"
             type="text"
@@ -533,22 +564,23 @@
   onHover={hoverc}
   {isVisible}
   {low}
-  agprice={agprice}
+  agprice={terms.price}
+  {asked}
+  {value}
+  {periods}
   {useraplyname}
   {src2}
   {projectId}
   {missionBName}
   {already}
-  {yers}
   {projectName}
   {src}
-  {kindOf}
+  kindOf={terms.kindOf}
   {noofusersWaiting}
   {noofusersOk}
   {noofusersNo}
-  {monts}
   {users}
-  {hm}
+  hm={terms.units}
   {spnot}
   {isRecurringCycle}
   {isStockReceipt}

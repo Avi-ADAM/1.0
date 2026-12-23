@@ -46,7 +46,7 @@ import { signMaturedSettings } from './settingsLazySign';
 import { signMaturedSplits, signMaturedApprovals } from './splitsLazySign';
 import { signSettledSplits } from './settleLazySign';
 import { bringLedger } from './ledgerLazySign';
-import { signReportedHours } from './splitsLazySign';
+import { signReportedHours, signSilentValue } from './splitsLazySign';
 import { freshTimerIds } from '$lib/consent/timerShadow';
 import { compareShadow, exportBalancesToAgorot, sourcesToTotals, type StrapiSide } from '$lib/consent/shadowCompare';
 import { withoutValues } from '$lib/consent/shadowTelemetry';
@@ -139,6 +139,8 @@ export class SpaceShadowSession {
           void signMaturedSplits(projectId, replica.state.eventsById.values());
           // F3 batch 2: finish/hours approvals closed without a signature.
           void signMaturedApprovals(projectId, replica.state.eventsById.values());
+          // V2b: resources and stipends the rikma's clock closed.
+          void signSilentValue(projectId, replica.state.eventsById.values());
           // Hours this member reported from outside the site (Telegram, an agent).
           void signReportedHours(projectId, replica.state.eventsById.values());
         });

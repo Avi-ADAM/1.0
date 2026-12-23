@@ -17,6 +17,7 @@ import {
   rowIsActionable,
   rowKindKey,
   rowTimegrama,
+  recordedValue,
   rowTitle
 } from '$lib/components/lev/cards/cardKinds.js';
 import { standingChanges } from '$lib/archive/decisionView';
@@ -62,7 +63,7 @@ const BUILDERS: Record<string, (b: any) => Built> = {
       item: item(b, b.openName),
       rikma: b.projectName
     }),
-    terms: terms(term('qty', b.myp), term('price', b.price), term('amount', b.easy))
+    terms: terms(term('qty', b.hm), term('price', b.price), term('amount', recordedValue(b)))
   }),
 
   fiapp: (b) => ({
@@ -80,7 +81,7 @@ const BUILDERS: Record<string, (b: any) => Built> = {
       item: item(b),
       rikma: b.projectName
     }),
-    terms: terms(term('qty', b.hm), term('price', b.price), term('amount', b.easy))
+    terms: terms(term('qty', b.hm), term('price', b.price), term('amount', recordedValue(b)))
   }),
 
   wishoffer: (b) => ({

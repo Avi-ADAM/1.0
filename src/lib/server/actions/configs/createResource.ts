@@ -34,6 +34,7 @@ import { settleBackfill } from '$lib/server/recurring/settleBackfill';
 import { bestEffort } from '$lib/server/resources/bookingStore.js';
 import { openGrantBooking } from '$lib/server/resources/grantBooking.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
+import { resourceValue, standingPrice } from '$lib/resources/value';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
 
@@ -685,20 +686,9 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
         });
       } else {
         // 4b-ii. Create Rikmash (resource already received) + mark Sp as taken
-        const easyVal = easy > 0 ? easy : price;
-        let total = easyVal;
-        if      (kindOf === 'perUnit')  total = easyVal * hm;
-        else if (kindOf === 'monthly' && startDate && endDate) {
-          const months =
-            (new Date(endDate).getTime() - new Date(startDate).getTime()) /
-            (1000 * 60 * 60 * 24 * 30.44);
-          total = +(easyVal * Math.max(months, 0)).toFixed(2);
-        } else if (kindOf === 'yearly' && startDate && endDate) {
-          const years =
-            (new Date(endDate).getTime() - new Date(startDate).getTime()) /
-            (1000 * 60 * 60 * 24 * 365.25);
-          total = +(easyVal * Math.max(years, 0)).toFixed(2);
-        }
+        // The one arithmetic every received resource is filed by ($lib/resources/value).
+        const easyVal = standingPrice({ easy, price });
+        const total = resourceValue({ kindOf, price: easyVal, units: hm, start: startDate, end: endDate });
 
         await gql(f, jwt, `
           mutation CreateRikmash($data: RikmashInput!) {

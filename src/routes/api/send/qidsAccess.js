@@ -495,6 +495,7 @@ export const qidsAccess = {
   'negoUpdatePmash': { allow: ['user', 'serviceAdmin'] },
   'negoCreateNegoMashRound': { allow: ['user', 'serviceAdmin'] },
   'getAskmNegoRounds': { allow: ['user', 'serviceAdmin'] },
+  'getResourceAskTerms': { allow: ['user', 'serviceAdmin'] },
   'applyRoundToOpenMashaabim': { allow: ['user', 'serviceAdmin'] },
   'negoCreateNegopendmissionRound': { allow: ['user', 'serviceAdmin'] },
   'getAskNegoRounds': { allow: ['user', 'serviceAdmin'] },

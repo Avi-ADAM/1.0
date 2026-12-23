@@ -3423,6 +3423,380 @@
       }
     },
     {
+      "name": "value-approval-terms",
+      "description": "SPEC §6.10: a yes on a resource or a stipend carries `terms` — which accounts move and by how much, in agorot. r03 is a giver reporting a delivery, r04 a counter by another member on the next round, r05 the clock closing that round. r06 is the payer of a stipend (credit 1.5 × paid, debit 1 × paid), r07 the receiver saying less arrived, on the next round. r08 is a yes that moves nobody (a gift), r09 an objection. No reducer reads either action: the state is the one the two joins give.",
+      "projectId": "p-9",
+      "labels": {
+        "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM": "r01",
+        "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4": "r02",
+        "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4": "r03",
+        "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA": "r04",
+        "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo": "r05",
+        "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc": "r06",
+        "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4": "r07",
+        "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8": "r08",
+        "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw": "r09"
+      },
+      "events": [
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-9"
+          },
+          "parents": [],
+          "ts": 1760000000000,
+          "nonce": "nQd7-Am8nZMBux32p_z92Q",
+          "sig": "oSm2AB5Ns-cP7FuR7AQciBKosIUq-sQ7-P9eRrryTf2-EkFEAfioXaZAx_mY-Y-c6gHwmNtTyJgBX9tYEE2MAA",
+          "id": "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-9"
+          },
+          "parents": [
+            "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM"
+          ],
+          "ts": 1760000001000,
+          "nonce": "MoGRw0jbSRQPvR6Ndr3NhQ",
+          "sig": "zk9m0OwkbmPt5iRWEnw58t7gjXwoES5T4FPqZXhiWNGYoId-FX0EFl4gty-EClbCOlbi2nqebOCf0H2_rDq6Dg",
+          "id": "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "value.vote",
+          "subject": {
+            "type": "maap",
+            "id": "12"
+          },
+          "predicate": {
+            "what": true,
+            "order": 0,
+            "terms": {
+              "moves": [
+                {
+                  "account": "value/user:u-alice",
+                  "amount": "125000"
+                }
+              ],
+              "basis": {
+                "units": 10,
+                "price": 125
+              }
+            }
+          },
+          "parents": [
+            "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4"
+          ],
+          "ts": 1760000002000,
+          "nonce": "0S7yECUom8jQ_Z8YsTkDig",
+          "sig": "gW8lH8b3UM0cFIwge7Wo1mcHERPFdg7r9vCTe1rAiM1I6_s55QTbYEQScpWqnhXf9tleoxojbmiwkVIfnXf5DQ",
+          "id": "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "value.vote",
+          "subject": {
+            "type": "maap",
+            "id": "12"
+          },
+          "predicate": {
+            "what": true,
+            "why": "one box was missing",
+            "order": 1,
+            "terms": {
+              "moves": [
+                {
+                  "account": "value/user:u-alice",
+                  "amount": "112500"
+                }
+              ],
+              "basis": {
+                "units": 9,
+                "price": 125
+              }
+            }
+          },
+          "parents": [
+            "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4"
+          ],
+          "ts": 1760000003000,
+          "nonce": "TRSgscKO5ui1u6jODhQvcA",
+          "sig": "yL0CQ_jw3bJOE1B8PG8le9vzquIP84lsEuTlJZFvG2DhOHVmXMvJnuoeECYQB5DAvwcUBLeEZTTYIrSIuKRfBQ",
+          "id": "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "value.timeout",
+          "subject": {
+            "type": "maap",
+            "id": "12"
+          },
+          "predicate": {
+            "order": 1,
+            "expectedEnd": 1760000003500,
+            "attestedNow": 1760000004000
+          },
+          "parents": [
+            "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA"
+          ],
+          "ts": 1760000004000,
+          "nonce": "Hy0ZafJHxmT23-0Xly5BbQ",
+          "sig": "PIn5lz8dV-UO1PX81XEt99WFhFkdma8Hw6icJOmxNYRCMZwgQjHHndT436g9LIWmKbpo0ld8-ZmvYFH4AmrBAg",
+          "id": "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "value.vote",
+          "subject": {
+            "type": "stipend-payment",
+            "id": "7"
+          },
+          "predicate": {
+            "what": true,
+            "order": 0,
+            "terms": {
+              "moves": [
+                {
+                  "account": "value/user:u-alice",
+                  "amount": "150000"
+                },
+                {
+                  "account": "value/user:u-bob",
+                  "amount": "-100000"
+                }
+              ],
+              "basis": {
+                "paid": "100000",
+                "from": "user:u-alice",
+                "to": "user:u-bob"
+              }
+            }
+          },
+          "parents": [
+            "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo"
+          ],
+          "ts": 1760000005000,
+          "nonce": "bO5URbKsoATZwUqZQy7rgA",
+          "sig": "MCUO2DKJlFM04znq-sINGtd-hhRT84HZ3pLqT-f1Gcl2geqdQ6fxKQ8o7V2iOjzErb8PfYD_hRFNVgVXOn0_Bw",
+          "id": "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "value.vote",
+          "subject": {
+            "type": "stipend-payment",
+            "id": "7"
+          },
+          "predicate": {
+            "what": true,
+            "order": 1,
+            "terms": {
+              "moves": [
+                {
+                  "account": "value/user:u-alice",
+                  "amount": "60000"
+                },
+                {
+                  "account": "value/user:u-bob",
+                  "amount": "-40000"
+                }
+              ],
+              "basis": {
+                "paid": "40000",
+                "from": "user:u-alice",
+                "to": "user:u-bob"
+              }
+            }
+          },
+          "parents": [
+            "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc"
+          ],
+          "ts": 1760000006000,
+          "nonce": "aWHL3y7ciIpnyA_1xYRmYg",
+          "sig": "GCH1wBKespHZEHJyANeWB_e4UKgTQyAU-sb_g26R4jZyuM60RuEjWud7HVxzFHxY3eVpixfrwiGb79sjtr-lCw",
+          "id": "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "value.vote",
+          "subject": {
+            "type": "stipend-payment",
+            "id": "8"
+          },
+          "predicate": {
+            "what": true,
+            "order": 0,
+            "terms": {
+              "moves": [],
+              "basis": {
+                "paid": "5000",
+                "from": "user:u-alice",
+                "to": "user:u-bob"
+              }
+            }
+          },
+          "parents": [
+            "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4"
+          ],
+          "ts": 1760000007000,
+          "nonce": "-d_gSGxZQzZXpA66a1U2Ug",
+          "sig": "xS8TyCoKrnji1lJ_Q4fo0xeze9TcaJreyq43wxELo4cB5webcHEm0_Kg8wPHn8OYkQG7_c0Thd_dQV5xuf8lDA",
+          "id": "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "value.vote",
+          "subject": {
+            "type": "maap",
+            "id": "13"
+          },
+          "predicate": {
+            "what": false,
+            "order": 0
+          },
+          "parents": [
+            "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8"
+          ],
+          "ts": 1760000008000,
+          "nonce": "yDElbfswdBddUyk4P-8Obg",
+          "sig": "e43BlQeXD61YD4YkDrljSvPwfj5CqXQfbXSAJuKEFcP429YgRk_TheGrL-1tQqRBGakIUEdV_FqIEX8Y62QMDw",
+          "id": "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw"
+        }
+      ],
+      "expect": {
+        "topoOrder": [
+          "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM",
+          "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4",
+          "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4",
+          "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA",
+          "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo",
+          "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc",
+          "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4",
+          "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8",
+          "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw"
+        ],
+        "dedupeKeys": {
+          "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM": "u-alice|project:p-9|project.join|0",
+          "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4": "u-bob|project:p-9|project.join|0",
+          "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4": "u-alice|maap:12|value.vote|0",
+          "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA": "u-bob|maap:12|value.vote|1",
+          "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo": "u-bob|maap:12|value.timeout|1",
+          "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc": "u-alice|stipend-payment:7|value.vote|0",
+          "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4": "u-bob|stipend-payment:7|value.vote|1",
+          "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8": "u-bob|stipend-payment:8|value.vote|0",
+          "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw": "u-bob|maap:13|value.vote|0"
+        },
+        "applied": [
+          "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM",
+          "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4",
+          "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4",
+          "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA",
+          "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo",
+          "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc",
+          "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4",
+          "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8",
+          "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw"
+        ],
+        "heads": [
+          "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw"
+        ],
+        "steps": [
+          {
+            "id": "DkE4wACk17FtKPo0w-kgg6rGB1Y_SCJSSCuMUxr_IfM",
+            "label": "r01",
+            "rootAfter": "CWSq4H5gUqXKiQnAKdUEu9mPz4mafngL_Z9QgfwiZG4"
+          },
+          {
+            "id": "0kJsujjqTJZZm2ibh-VflWrGg9ZqqVxzEC2ThzhQoB4",
+            "label": "r02",
+            "rootAfter": "kXelC2ZJ7FPgE9Tlb7hbMGnE240Ar3twa4EyzHRztkE"
+          },
+          {
+            "id": "LWf8NMKHAWyc225qlPc1AswtdNk-2d0NXEDDtILZLl4",
+            "label": "r03",
+            "rootAfter": "AKE29KkMvfSaRctkfn4lgeu58im_GeefK_RZUxXZAcU"
+          },
+          {
+            "id": "ButeoNZHBsZdoXB13ja9S4AeKPdFr2cQFa-eBYse9zA",
+            "label": "r04",
+            "rootAfter": "9AeoZGg5ha76v7SwQfpgAdox5yicGegjX5-fBPk8R_4"
+          },
+          {
+            "id": "JtzCRG_nROiA-0Ut9ZOTELdgn8-mdyL29apjKdbdmOo",
+            "label": "r05",
+            "rootAfter": "JdJaxmgtZSOZIMOY4OtpQKVoOcKRx9_vn27on9w-1VM"
+          },
+          {
+            "id": "qJgu4na5sWhNZ-yfUvZguIF93bVReIUTZ02sBoVXMDc",
+            "label": "r06",
+            "rootAfter": "Oo_jCsketpqLz2FD-afKnLxeH_NxXckwQNEbnEWI-Qw"
+          },
+          {
+            "id": "hRqtrLYdFxtXCQHtDWEhxvX1X1COmQGeZaovIwTjpN4",
+            "label": "r07",
+            "rootAfter": "8Dd1vvtlrVfEBhEVj71xTFvLh1D6_BWP4eAeQpDUIQA"
+          },
+          {
+            "id": "0aYtNhOSka6H-KPUm561m1Tv5yF__J1OXdhUUM18je8",
+            "label": "r08",
+            "rootAfter": "a4NZMOHhHt3qGFUYR8hPDK6-nP6FMigu2egQZv1c3Hc"
+          },
+          {
+            "id": "cbnfwOShbns7V698AK-Brpf1PPw5OJoThpCj2ETVdNw",
+            "label": "r09",
+            "rootAfter": "DEGUY7VwJd3fuUQu1wgFjE5-wddsYOS9wwTsRaob7_Q"
+          }
+        ],
+        "normalizedState": {
+          "v": 2,
+          "projectId": "p-9",
+          "asOf": 1760000008000,
+          "members": [
+            "u-alice",
+            "u-bob"
+          ],
+          "balances": [],
+          "tosplits": [],
+          "rounds": [],
+          "sales": [],
+          "saleClaims": [],
+          "missions": [],
+          "halukas": [],
+          "decisions": [],
+          "stageVotes": [],
+          "timers": [],
+          "forums": [],
+          "meetings": [],
+          "away": [],
+          "settings": []
+        },
+        "stateRoot": "DEGUY7VwJd3fuUQu1wgFjE5-wddsYOS9wwTsRaob7_Q"
+      }
+    },
+    {
       "name": "format-v2-mixed",
       "description": "B5 (SPEC §4, §6.5, §7): one chain of `v: 1` and `v: 2` events. A v2 event names its device by deviceId. `what: \"false\"` is a yes in v1 (Boolean, frozen) — and a re-vote in v2 by the same member replaces it, because the dedupe key is the same in both versions. The v2 vote m08 commits to the root it produces: under state root v3 (no vote eventId) that is possible, under v2 it never is. m09/m10 have keys that collided before the escape (O-5) — both are applied. Every root in `expect` that is not suffixed V3 is under state root v2, like every other scenario; `stateRootV3`, `normalizedStateV3` and `steps[i].rootAfterV3` are the same folds under v3.",
       "projectId": "p-5",

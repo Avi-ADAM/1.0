@@ -20,6 +20,8 @@
   import { stipendConfirmationsStore } from '$lib/stores/levStores';
   import CardHeader from './CardHeader.svelte';
   import CycleFacts from '$lib/components/stipend/CycleFacts.svelte';
+  import EquityLines from '$lib/components/stipend/EquityLines.svelte';
+  import { stipendFigures } from '$lib/stipend/figures';
 
   let { buble, isFirst = false, onProj, onUser, onDone } = $props();
   const fmtMoney = useFormatMoney();
@@ -31,6 +33,7 @@
   // the amount that was actually sent even if the card is re-bound.
   let received = $state(null);
   const correction = $derived(received == null ? Number(buble?.amount ?? 0) : Number(received));
+  const corrected = $derived(stipendFigures(buble, correction));
 
   function retire() {
     stipendConfirmationsStore.update((list) =>
@@ -43,10 +46,14 @@
     if (busy) return;
     busy = true;
     try {
-      const res = await executeAction('confirmStipendPayment', {
-        paymentId: String(buble.paymentId),
-        ...(amount != null ? { receivedAmount: Number(amount) } : {})
-      });
+      const res = await executeAction(
+        'confirmStipendPayment',
+        {
+          paymentId: String(buble.paymentId),
+          ...(amount != null ? { receivedAmount: Number(amount) } : {})
+        },
+        { shown: stipendFigures(buble, Number(amount ?? buble.amount)) }
+      );
       if (res?.success === false) throw new Error(actionErrorText(res, $t('stipend.toast.error')));
       toast.success(
         res?.data?.status === 'cancelled'
@@ -108,6 +115,7 @@
       mode={buble.mode}
       equityDebit={buble.equityDebit}
       equityCredit={buble.equityCredit}
+      otherName={buble.funderName}
     />
 
     <p class="text-xs text-gray-600 dark:text-gray-300">{$t('stipend.confirm.equityNote')}</p>
@@ -129,6 +137,7 @@
             class="rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-50 px-3 py-2"
           />
         </label>
+        <EquityLines side="recipient" credit={corrected.credit} debit={corrected.debit} otherName={buble.funderName} />
         <p class="text-xs text-gray-600 dark:text-gray-300">{$t('stipend.confirm.zeroNote')}</p>
         <button
           type="button"

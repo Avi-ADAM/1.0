@@ -272,6 +272,14 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
       cycleEnd: window.cycleEnd,
       equityCredit: lines.equityCredit,
       equityDebit: lines.equityDebit,
+      // What this yes stands behind ($lib/consent/specs/valueTerms).
+      terms: {
+        funder: pledge.funderId,
+        recipient: pledge.recipientId,
+        paid: amount,
+        credit: lines.equityCredit,
+        debit: lines.equityDebit
+      },
       // Who else shows this (realtime audience).
       projectId: pledge.projectId,
       pledgeId

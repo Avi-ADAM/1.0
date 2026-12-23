@@ -17,6 +17,8 @@
   import { getProjectData } from '$lib/stores/projectStore';
   import GoldenMeetingLink from '$lib/components/meetings/GoldenMeetingLink.svelte';
   import BackfillSummary from '$lib/components/resource/BackfillSummary.svelte';
+  import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
+  import { byGiver, isBareAsk } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -32,7 +34,9 @@
    * @property {any} [noofusersWaiting]
    * @property {any} [deadline]
    * @property {any} [easy]
-   * @property {any} [myp]
+   * @property {import('$lib/resources/value').ResourceTerms | null} [standing] - what is recorded if this is approved as it stands
+   * @property {number | null} [asked] - the last number the giver named
+   * @property {number | null} [offered] - the last number the rikma named
    * @property {any} [price]
    * @property {any} [sqadualedf]
    * @property {any} [kindOf]
@@ -89,7 +93,9 @@
     cycleSize = 1,
     backfill = null,
     easy,
-    myp,
+    standing = null,
+    asked = null,
+    offered = null,
     price,
     hearotMeyuchadot,
     spnot,
@@ -172,7 +178,7 @@
       ? negopendmissions[0].attributes
       : null
   );
-  const roundByCandidate = $derived(latestRound?.proposedBy === 'candidate');
+  const roundByCandidate = $derived(byGiver(latestRound));
   const roundDate = $derived(
     latestRound?.createdAt ? new Date(latestRound.createdAt) : null
   );
@@ -211,7 +217,10 @@
   // ── Recurring-expense breakdown (mirrors sugestma.svelte) ──
   // Per-cycle amount: the value-for-calc (easy), falling back to listed price.
   // Uses the negotiated terms — a stale baseline here would misprice the vote.
-  let perCycle = $derived(Number(effEasy) > 0 ? Number(effEasy) : Number(effPrice) || 0);
+  const agreed = $derived(
+    standing ?? { kindOf: effKindOf, price: Number(effEasy) || Number(effPrice) || 0, units: 1, start: effStart, end: effEnd }
+  );
+  let perCycle = $derived(agreed.price);
   // Cycles between start and end; null when open-ended.
   let cycleCount = $derived(
     (() => {
@@ -338,14 +347,13 @@
   >
     <!-- ההצעה החיה: סבב המו"מ האחרון על המועמדות הזו.
          בלעדיו חברי הרקמה רואים רק את תנאי הבסיס שלהם ולא את מה שהוצע בפועל. -->
-    {#if latestRound}
+    {#if latestRound && !isBareAsk(latestRound)}
       {@const nameChanged =
         latestRound.name && latestRound.name !== openmissionName}
       {@const descChanged =
         latestRound.descrip && latestRound.descrip !== missionDetails}
       {@const notesChanged =
         latestRound.spnot && latestRound.spnot !== (hearotMeyuchadot || spnot)}
-      {@const easyChanged = latestRound.easy != null && latestRound.easy !== easy}
       {@const priceChanged =
         latestRound.price != null && latestRound.price !== price}
       {@const startChanged =
@@ -389,32 +397,11 @@
           {/if}
         </div>
 
-        {#if latestRound.easy != null || latestRound.price != null}
-          <div
-            class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-100"
-          >
-            <img
-              style="width:1.5rem;"
-              src="https://res.cloudinary.com/love1/image/upload/v1653148344/Crashing-Money_n6qaqj.svg"
-              alt=""
-            />
-            <span
-              class={roundByCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}
-            >
-              {$t('lev.rektom.ourValue')}
-              {Number(effEasy || 0).toLocaleString()}
-              · {$t('lev.rektom.cost')}
-              {Number(effPrice || 0).toLocaleString()}
-            </span>
-            {#if easyChanged || priceChanged}
-              <span class="text-xs text-gray-500 dark:text-gray-400">
-                ({$t('nego.rikmaReq')}: {Number(easy || 0).toLocaleString()} · {Number(
-                  price || 0
-                ).toLocaleString()})
-              </span>
-            {/if}
+        {#if priceChanged}
+          <div class="text-xs text-gray-600 dark:text-gray-300">
+            <span class="font-medium">{$t('lev.rektom.cost')}</span>
+            <span class="text-gray-400 line-through mx-1"><Money amount={price} {projectId} /></span>
+            → <span class="font-semibold"><Money amount={latestRound.price} {projectId} /></span>
           </div>
         {/if}
 
@@ -592,12 +579,7 @@
     <div
       class="bg-gray-100 dark:bg-gray-900/50 p-4 rounded-xl space-y-3 border border-gray-200 dark:border-gray-700/50"
     >
-      {#if latestRound}
-        <!-- כשיש סבב פתוח, המספרים כאן הם בסיס הרקמה — ההצעה החיה למעלה. -->
-        <p class="text-xs text-gray-500 dark:text-gray-400">
-          {$t('lev.rektom.baselineTerms')}
-        </p>
-      {/if}
+      <!-- מה בדיוק מאשרים: המספר שיירשם בספרים, ומי הציע מה אם ההצעות שונות. -->
       <div class="flex items-center gap-3 flex-wrap">
         <img
           style="width:2.5rem;"
@@ -605,45 +587,22 @@
           alt="howmuch"
           class="flex-shrink-0"
         />
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 text-sm sm:text-base flex-1">
-          <div class="flex items-center gap-1">
-            <span class="text-xs text-gray-500 dark:text-gray-400">
+        <div class="flex flex-col gap-1 flex-1">
+          <AgreedValue
+            terms={agreed}
+            {projectId}
+            {recurring}
+            {asked}
+            {offered}
+            giverName={useraplyname}
+            mine={awaitingMyResource}
+          />
+          {#if Number(effPrice) > 0 && Number(effPrice) !== agreed.price}
+            <p class="m-0 text-sm text-gray-600 dark:text-gray-300">
               {$t('lev.rektom.cost')}
-            </span>
-            <span
-              onmouseenter={() => hover($t('lev.rektom.listedCost'))}
-              onmouseleave={() => hover('0')}
-              class="text-gray-900 dark:text-white font-bold"
-            >
-              <Money amount={price} {projectId} />
-            </span>
-          </div>
-          <span class="text-gray-400 hidden sm:inline">|</span>
-          <div class="flex items-center gap-1">
-            <span class="text-xs text-gray-500 dark:text-gray-400">
-              {$t('lev.rektom.offeredValue')}
-            </span>
-            <span
-              onmouseenter={() => hover($t('lev.rektom.submittedOffer'))}
-              onmouseleave={() => hover('0')}
-              class="text-barbi font-bold"
-            >
-              <Money amount={myp} {projectId} />
-            </span>
-          </div>
-          <span class="text-gray-400 hidden sm:inline">|</span>
-          <div class="flex items-center gap-1">
-            <span class="text-xs text-gray-500 dark:text-gray-400">
-              {$t('lev.rektom.ourValue')}
-            </span>
-            <span
-              onmouseenter={() => hover($t('lev.rektom.ourOffer'))}
-              onmouseleave={() => hover('0')}
-              class="text-gray-700 dark:text-gray-300 font-medium"
-            >
-              <Money amount={easy} {projectId} />
-            </span>
-          </div>
+              <Money amount={effPrice} {projectId} />
+            </p>
+          {/if}
         </div>
       </div>
     </div>

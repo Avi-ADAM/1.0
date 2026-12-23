@@ -291,7 +291,9 @@
     "equityTitle": "ماذا يفعل هذا بالنسب",
     "equityRecipient": "تأكيد الاستلام يتنازل عن {{count}} من قيمة مساهمتك — هذا ما تشتريه المنحة.",
     "equityRecipientNone": "نسبتك لا تتغيّر: أنت لا تتحمّل تكلفة هذه المنحة.",
-    "equityFunder": "بعد تأكيد الاستلام، ستزيد قيمة مساهمتك بمقدار {{count}}."
+    "equityFunder": "بعد تأكيد الاستلام، ستزيد قيمة مساهمتك بمقدار {{count}}.",
+    "equityFunderOther": "ستزيد قيمة مساهمة {{name}} بمقدار {{count}}.",
+    "equityRecipientOther": "ستنقص قيمة مساهمة {{name}} بمقدار {{count}}."
   },
   "payStatus": {
     "pending": "لم يُرسل بعد",

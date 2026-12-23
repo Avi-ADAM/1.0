@@ -536,7 +536,7 @@ const getWork: ActionExecutionHandler = async (_params, context, { strapi }) => 
       }
       for (const w of items) {
         const s = w.resourceId ? byId.get(w.resourceId) : null;
-        if (s && s.projectId === w.projectId) w.stock = { name: s.name, onHand: onHandOf(s), lowStockAt: s.lowStockAt, pricePerUnit: s.pricePerUnit };
+        if (s && s.projectId === w.projectId) w.stock = { name: s.name, onHand: onHandOf(s), lowStockAt: s.lowStockAt, pricePerUnit: s.pricePerUnit, giverId: s.responsibleId };
       }
     } catch {
       /* not deployed: the card reads the act's own text */

@@ -148,6 +148,7 @@ const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, con
     const { maapId, reused } = await ensureAcceptanceMaap(run, {
       projectId: String(projectId),
       spId: String(attrs.sp?.data?.id ?? spId ?? ''),
+      pmashId: attrs.pmash?.data?.id,
       name: String(missionName ?? ''),
       publishedAt: now.toISOString(),
     });

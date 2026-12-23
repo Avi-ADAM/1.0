@@ -27,7 +27,8 @@
     onProj?.({ id: projectId });
   }
 
-  async function agree(oid) {
+  /** @param {any} oid @param {number} [value] the number the card showed me I am sending */
+  async function agree(oid, value) {
     already = true;
     const ds = declineddarra;
     ds.push(`${id}`);
@@ -36,7 +37,8 @@
         openMashaabimId: String(id),
         projectId: String(projectId),
         spId: String(oid),
-        missionName: mashName != null ? String(mashName) : undefined
+        missionName: mashName != null ? String(mashName) : undefined,
+        value
       });
       if (result.success) {
         promptOpening(result, { name: mashName ?? '', projectName });
@@ -197,7 +199,8 @@
    * @property {string} [spnot]
    * @property {number} [easy]
    * @property {number} [price]
-   * @property {number} [myp]
+   * @property {number} [hm] - how many units the rikma asks for
+   * @property {Record<string, any> | null} [mySp] - my resource: myp, unit, kindOf
    * @property {number} [total]
    * @property {any} [askedarr]
    * @property {any} [declineddarra]
@@ -249,7 +252,8 @@
     spnot = '',
     easy = 0,
     price = 0,
-    myp = 0,
+    hm = 0,
+    mySp = null,
     total = 0,
     askedarr = [],
     declineddarra = [],
@@ -381,7 +385,7 @@
           name1={mashName}
           {spnot}
           {kindOf}
-          hm={0}
+          hm={hm || 0}
           {projectId}
           total={total}
           noofusers={1}
@@ -415,7 +419,7 @@
   </div>
 </DialogOverlay>
 <Cards
-  onAgree={() => agree(oid)}
+  onAgree={({ value }) => agree(oid, value)}
   onDecline={() => decline(oid)}
   onNego={() => nego(oid)}
   onAccept={() => acceptCounter()}
@@ -427,7 +431,8 @@
   {low}
   {mashName}
   easy={easy}
-  myp={myp}
+  {hm}
+  {mySp}
   {already}
   {deadLine}
   {sqadualedf}
@@ -435,7 +440,6 @@
   {recurring}
   {cycleSize}
   price={price}
-  total={total}
   {descrip}
   {projectName}
   {projectId}

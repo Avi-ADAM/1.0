@@ -188,6 +188,14 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
       status: nothingArrived ? 'cancelled' : 'confirmed',
       equityCredit: lines.equityCredit,
       equityDebit: lines.equityDebit,
+      // What this yes stands behind ($lib/consent/specs/valueTerms).
+      terms: {
+        funder: payment.funderId,
+        recipient: payment.recipientId,
+        paid: received,
+        credit: lines.equityCredit,
+        debit: lines.equityDebit
+      },
       // Who else shows this (realtime audience).
       projectId: payment.projectId ?? null,
       pledgeId: payment.pledgeId ?? null

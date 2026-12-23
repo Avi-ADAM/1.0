@@ -24,6 +24,7 @@
   import CardHeader from './CardHeader.svelte';
   import SheirutHalukaCard from './SheirutHalukaCard.svelte';
   import CycleFacts from '$lib/components/stipend/CycleFacts.svelte';
+  import { stipendFigures } from '$lib/stipend/figures';
 
   let { buble, isFirst = false, onProj, onDone } = $props();
   const fmtMoney = useFormatMoney();
@@ -59,9 +60,11 @@
   /** The recipient: it arrived. The only write that moves a percentage. */
   async function markArrived() {
     try {
-      const res = await executeAction('confirmStipendPayment', {
-        paymentId: String(buble.paymentId)
-      });
+      const res = await executeAction(
+        'confirmStipendPayment',
+        { paymentId: String(buble.paymentId) },
+        { shown: stipendFigures(buble, Number(buble.amount)) }
+      );
       if (res?.success === false) throw new Error(actionErrorText(res, $t('stipend.toast.error')));
       toast.success($t('stipend.confirm.done'));
       retire();
@@ -119,6 +122,7 @@
       mode={buble.mode}
       equityCredit={buble.equityCredit}
       equityDebit={buble.equityDebit}
+      otherName={other}
     />
 
     <!-- Chat + the two confirmations, on the Haluka that carries the money. -->

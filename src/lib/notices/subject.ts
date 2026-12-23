@@ -13,6 +13,7 @@
 import { k, term, terms, txt, type NoticeTerm, type NoticeText } from './types';
 import { ANI_OF, decisionAni, type SubjectKind } from './links';
 import { isHoursApproval } from '$lib/finiapruval/kind';
+import { applicationTerms } from '$lib/resources/value';
 
 export interface SubjectNotice {
   /** The heart card kind it is — a decision's depends on what it decides. */
@@ -119,9 +120,9 @@ export function subjectNoticeFrom(
           rikma
         }),
         terms: terms(
-          term('qty', n?.hm ?? om?.hm ?? pm?.hm ?? sp?.myp),
+          term('qty', n?.hm ?? om?.hm ?? pm?.hm),
           term('price', n?.price ?? om?.price ?? pm?.price ?? sp?.price),
-          term('amount', n?.easy ?? om?.easy ?? pm?.easy)
+          term('amount', applicationTerms({ sp, open: om, pmash: pm, round: n }).price)
         ),
         deadline: deadlineOf(e)
       };

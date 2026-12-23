@@ -291,7 +291,9 @@
     "equityTitle": "What this does to the shares",
     "equityRecipient": "Confirming it arrived gives up {{count}} of your contribution value — that is what the stipend buys.",
     "equityRecipientNone": "Your share does not move: you are not carrying the cost of this stipend.",
-    "equityFunder": "Once receipt is confirmed, your contribution value grows by {{count}}."
+    "equityFunder": "Once receipt is confirmed, your contribution value grows by {{count}}.",
+    "equityFunderOther": "{{name}}’s contribution value grows by {{count}}.",
+    "equityRecipientOther": "{{name}}’s contribution value drops by {{count}}."
   },
   "payStatus": {
     "pending": "Not sent yet",

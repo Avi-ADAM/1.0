@@ -291,7 +291,9 @@
     "equityTitle": "Qué hace esto con los porcentajes",
     "equityRecipient": "Confirmar la recepción cede {{count}} de tu valor aportado — eso es lo que compra la beca.",
     "equityRecipientNone": "Tu porcentaje no se mueve: no estás asumiendo el coste de esta beca.",
-    "equityFunder": "Una vez confirmada la recepción, tu valor aportado crece en {{count}}."
+    "equityFunder": "Una vez confirmada la recepción, tu valor aportado crece en {{count}}.",
+    "equityFunderOther": "El valor aportado de {{name}} crece en {{count}}.",
+    "equityRecipientOther": "El valor aportado de {{name}} baja en {{count}}."
   },
   "payStatus": {
     "pending": "Aún sin enviar",
