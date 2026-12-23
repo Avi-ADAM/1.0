@@ -252,7 +252,21 @@
 
       {#if error}<p class="error" role="alert">{error}</p>{/if}
 
-      <button class="submit" type="submit" disabled={busy}>
+      {#if extendedId}
+        <!-- The agreement signed over there says nothing about 1💗1; the short
+             one above does. Same line as on /signup. -->
+        <p class="pledge" id="agent-pledge">
+          <strong>{$t('reg.signup.pledgeTitle')}</strong>
+          {name.trim() ? $t('reg.signup.pledge', { name: name.trim() }) : $t('reg.signup.pledgeAnon')}
+        </p>
+      {/if}
+
+      <button
+        class="submit"
+        type="submit"
+        disabled={busy}
+        aria-describedby={extendedId ? 'agent-pledge' : undefined}
+      >
         {busy ? $t('home.amana.agent.sending') : $t('home.amana.agent.submit')}
       </button>
       <p class="fine">{$t('home.amana.agent.fine')}</p>
@@ -417,6 +431,20 @@
     background: rgba(239, 68, 68, 0.15);
     border: 1px solid rgba(239, 68, 68, 0.5);
     font-size: 0.85rem;
+  }
+  .pledge {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  .pledge strong {
+    display: block;
+    color: #ffd700;
   }
   .submit {
     padding: 0.85rem 1rem;

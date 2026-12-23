@@ -66,4 +66,18 @@ describe('AgentSignup', () => {
     expect((form.querySelector('input[name="password"]') as HTMLInputElement).value).toBe('Secret123');
     expect(document.cookie).toContain('reg_intent=agent');
   });
+
+  it('states the mutual-agreement line only to whoever comes back from the extended agreement', async () => {
+    const short = render(AgentSignup, { props: { token: 't', prefill } });
+    expect(short.container.querySelector('.pledge')).toBeNull();
+    short.unmount();
+
+    sessionStorage.setItem('agentExtended', JSON.stringify({ n: 'nonce-1234', t: 't' }));
+    const back = render(AgentSignup, { props: { token: 't', prefill, returned: { full: '77', xn: 'nonce-1234' } } });
+    await vi.waitFor(() =>
+      expect(back.container.querySelector('.pledge')?.textContent).toContain('reg.signup.pledge')
+    );
+    expect(back.container.querySelector('.pledge img')).toBeNull();
+    sessionStorage.clear();
+  });
 });

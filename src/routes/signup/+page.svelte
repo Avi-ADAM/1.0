@@ -173,10 +173,24 @@
         <p class="error-msg" in:fly={{ y: -6, duration: 300 }}>{form.errorKey ? $t(`reg.signup.err.${form.errorKey}`) : form.error}</p>
       {/if}
 
+      {#if data?.pledge}
+        <!-- What opening the account means here. Not a second signature: the
+             button below is the consent (see `pledge` in +page.server.js). -->
+        <div class="pledge" id="signup-pledge">
+          <strong>{$t('reg.signup.pledgeTitle')}</strong>
+          <p>
+            {displayName
+              ? $t('reg.signup.pledge', { name: displayName })
+              : $t('reg.signup.pledgeAnon')}
+          </p>
+        </div>
+      {/if}
+
       <button
         type="submit"
         class="btn btn-key submit-btn"
         disabled={!canSubmit || loading}
+        aria-describedby={data?.pledge ? 'signup-pledge' : undefined}
       >
         {#if loading}
           <span class="spin">⟳</span> {$t('reg.signup.wait')}
@@ -187,8 +201,11 @@
       </button>
 
       <div class="terms">
-        {$t('reg.signup.termsBefore')}<u>{$t('reg.signup.terms')}</u>{$t('reg.signup.termsMid')}<u
-          >{$t('reg.signup.privacy')}</u
+        <!-- A new tab, so reading them does not lose the password typed here. -->
+        {$t('reg.signup.termsBefore')}<a href="/terms" target="_blank" rel="noopener"
+          >{$t('reg.signup.terms')}</a
+        >{$t('reg.signup.termsMid')}<a href="/privacy" target="_blank" rel="noopener"
+          >{$t('reg.signup.privacy')}</a
         >{$t('reg.signup.termsAfter')}<br />
         {$t('reg.signup.termsTime')}
       </div>
@@ -280,12 +297,34 @@
     padding: 13px 22px;
     font-size: 16px;
   }
+  .pledge {
+    padding: 11px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(218, 165, 32, 0.55);
+    background: rgba(255, 215, 0, 0.1);
+    color: #5c4300;
+    text-align: center;
+    line-height: 1.55;
+  }
+  .pledge strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 14.5px;
+  }
+  .pledge p {
+    margin: 0;
+    font-size: 13.5px;
+  }
   .terms {
     font-size: 11.5px;
     color: #9a6b10;
     text-align: center;
     line-height: 1.55;
     margin-top: 4px;
+  }
+  .terms a {
+    color: inherit;
+    text-decoration: underline;
   }
   .footer {
     text-align: center;

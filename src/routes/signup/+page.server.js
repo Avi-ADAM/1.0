@@ -1,6 +1,8 @@
 import { redirect, fail } from '@sveltejs/kit';
 import { importInvitedMeeting } from '$lib/server/importInvitedMeeting.js';
 
+import { sendToSer } from '$lib/send/sendToSer.js';
+import { extendedIdOf, extendedRowOf } from '$lib/server/assistant/extendedSignature.js';
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
 import { EVENT_SIGNUP_COOKIE } from '$lib/server/events/signupCookie.js';
 import { REG_NEXT_COOKIE } from '$lib/concierge/regIntent.js';
@@ -59,10 +61,25 @@ export async function load({ cookies, url, fetch }) {
     }
   }
 
-  // Came from meetings.1lev1.com and will be sent back there after the email
-  // confirmation (see /hascama and /confirm-email): word the screen for that.
-  // The cookie is httpOnly, so it is read here and not in the page.
-  return { meetings: isMeetingsUrl(cookies.get(REG_NEXT_COOKIE)) };
+  // The agreement on agreement.1lev1.com says nothing about 1💗1, so whoever
+  // signed that one takes on the rule of this house (mutual agreement in every
+  // rikma) by opening the account: the screen states it above the button. The
+  // short agreement of /hascama already holds that clause, so its signatories
+  // are not asked twice. When the row cannot be read, the line is shown.
+  const signatureId = extendedIdOf(fpval);
+  const signature = signatureId
+    ? extendedRowOf(
+        await sendToSer({ id: signatureId }, '386getChezinForAgentSign', 0, 0, true, fetch).catch(() => null)
+      )
+    : null;
+
+  return {
+    // Came from meetings.1lev1.com and will be sent back there after the email
+    // confirmation (see /hascama and /confirm-email): word the screen for that.
+    // The cookie is httpOnly, so it is read here and not in the page.
+    meetings: isMeetingsUrl(cookies.get(REG_NEXT_COOKIE)),
+    pledge: signature?.fullAgreement !== false
+  };
 }
 
 export const actions = {
