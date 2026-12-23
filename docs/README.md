@@ -132,7 +132,8 @@
 | מסמך | מה נשאר |
 | - | - |
 | [PLAN_SECURITY_BASELINE](./inprogress/PLAN_SECURITY_BASELINE.md) | פערים מול ISO/IEC 27001. שלב 0 ושלב 1 בוצעו חלקית |
-| [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | P0 (4.26.2) הושלם. P1 והמעבר עצמו פתוחים |
+| **[PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md)** | יציאה מסטראפי למנוע משלנו, SQL במכשיר, והתחברות. שלב 0 (מצב צל לקריאות) בנוי וממתין ל-deploy |
+| [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | **הוחלף** על ידי PLAN_OWN_DATA_LAYER. נשאר כתוכנית חלופית. P0 (4.26.2) הושלם |
 | [IMPROVEMENT_POINTS](./inprogress/IMPROVEMENT_POINTS.md) | פתוחים: פיצול `actionClient.ts` ו-`addVote.ts` |
 | [MIGRATION_TRACKING](./inprogress/MIGRATION_TRACKING.md) · [PLAN_action_migration_vs_p2p](./inprogress/PLAN_action_migration_vs_p2p.md) | המיגרציה ל-Action System: הכתיבות הושלמו, קריאות GET נשארו |
 | [SPEC_CUSTOM_EMAIL](./inprogress/SPEC_CUSTOM_EMAIL.md) | ה-`NotificationOrchestrator` קיים; חלק מהתבניות עוד נשלחות ישירות |

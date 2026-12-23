@@ -19,6 +19,8 @@ const PRIVATE = [
   // Backend and its admin token
   'ADMINMONTHER', 'JWT_SECRET', 'SSR_API_BASE', 'STRAPI_API_NEW', 'STRAPI_GATE_KEY', 'STRAPI_TOKEN',
   'STRAPI_URL', 'VITE_URL',
+  // Our own data engine beside Strapi (PLAN_OWN_DATA_LAYER)
+  'DATA_DB_URL', 'DATA_ENGINE',
   // Guards on who may ask for what
   'API_KEY_NONCE', 'AUTHZ_MODE', 'CORS_ALLOWED_ORIGINS', 'CRON_SECRET', 'DEVICE_CERT_ENFORCE',
   'RECOVERY_ENFORCE', 'SEND_GUARD_MODE',

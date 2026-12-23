@@ -6,7 +6,8 @@ import { env } from '$env/dynamic/private';
 import { getInternalSecret, INTERNAL_HEADER } from '$lib/server/internalSecret.js';
 import { ssrApiBase, rewriteToApiBase } from '$lib/server/ssrApiBase.js';
 import { clientAddressOf } from '$lib/server/clientAddress';
-import { STRAPI_URL } from '$lib/server/strapiUrl.js';
+import { STRAPI_GRAPHQL, STRAPI_URL } from '$lib/server/strapiUrl.js';
+import { shadowOn, withShadow } from '$lib/server/dataLayer/shadow';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
 import { restoreIdCookie } from '$lib/server/sessionCookies.js';
@@ -82,6 +83,18 @@ if (STRAPI_GATE_KEY && !globalThis.__strapiGateFetchPatched) {
     }
     return baseFetch(input, init);
   };
+}
+
+// ── Our own data engine, in shadow ──────────────────────────────────────────
+// Strapi still answers everything; after it did, the engine that is to replace
+// it is asked the same read and the two are compared (docs/inprogress/
+// PLAN_OWN_DATA_LAYER.md §8). After the gate patch, so a re-check passes the gate.
+if (shadowOn() && !globalThis.__dataShadowPatched) {
+  globalThis.__dataShadowPatched = true;
+  globalThis.fetch = withShadow(globalThis.fetch.bind(globalThis), [
+    STRAPI_GRAPHQL,
+    ...(env.VITE_URL ? [`${env.VITE_URL.replace(/\/+$/, '')}/graphql`] : [])
+  ]);
 }
 
 // The frontend origins allowed to call /api/* cross-origin live in

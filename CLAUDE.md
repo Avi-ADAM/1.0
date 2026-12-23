@@ -21,7 +21,8 @@ SvelteKit + Svelte 5 app, npm, Node 22.
 | `npm run test:watch` | Vitest watch mode. |
 | `npx vitest run path/to/file.test.ts` | Run **one** test file. |
 | `npx vitest run -t "name"` | Run tests matching a name. |
-| `npm run types:update` | Regenerate GraphQL types after schema changes (`codegen` + `types:extract`). |
+| `npm run types:update` | Regenerate GraphQL types after schema changes (`codegen` + `types:extract` + `data:model`). |
+| `npm run check:data-model` | Fails when our own engine's model (`src/lib/dataLayer/model.generated.json`) is behind the Strapi repo; `npm run data:model` rebuilds it. |
 | `npm run validate:qids` | Validate every qid in `qids.js` against the Strapi schema. |
 | `npm run check:proxy` | Proxy-security lint (see `docs/done/PLAN_PROXY_SECURITY.md`). |
 | `npm run check:i18n` | Verifies every `$t('ns.…')` is reachable on the routes that use it (see i18n section). |
@@ -96,6 +97,12 @@ or a webhook. Code outside 1lev1 signs for nobody: until a first member approves
 silence completes nothing. Connecting a site: `docs/HOWTO_CONNECT_SITE.md`; the
 prompts developers copy into their agent are `src/lib/plugins/agentPrompts.ts`, and
 a change to the contract changes all three.
+
+**Strapi is on its way out** (`docs/inprogress/PLAN_OWN_DATA_LAYER.md`). `src/lib/dataLayer/` is our
+own read engine for the same GraphQL queries, on the same tables; with `DATA_DB_URL` set it runs in
+**shadow** (`src/lib/server/dataLayer/`): Strapi answers, the engine is asked after it, and
+differences are logged by place, never by value. Off: `DATA_ENGINE=off`. A new content-type needs a
+class in `classes.ts` (who may hold a copy of it); a test fails without one.
 
 **Server→Strapi fetch** is globally patched in `hooks.server.js` to stamp the
 `x-strapi-gate` secret (nginx blocks ungated requests) and CORS for the

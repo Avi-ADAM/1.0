@@ -72,7 +72,7 @@
 | תוכנית | מצב היום | מה יפתח אותה |
 | - | - | - |
 | השכבה המבוזרת ([PLAN_DISTRIBUTED_EXECUTION](./inprogress/PLAN_DISTRIBUTED_EXECUTION.md) והמסמכים שלצידה) | הפנקס החתום רץ לכל הרקמות | תקופה נקייה בלי אי-התאמות, ורקמה שמבקשת את זה. עד אז רק מנטרים |
-| [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | P0 הושלם | **לא להקפיא לגמרי:** זה פרויקט התשתית הראשון אחרי שלב 2, כי גרסה 4 כבר לא מקבלת תיקונים |
+| [PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md) (במקום השדרוג לסטראפי 5) | מצב צל בנוי | **לא להקפיא לגמרי:** זה פרויקט התשתית הראשון אחרי שלב 2, כי גרסה 4 כבר לא מקבלת תיקונים. מצב הצל רץ לבד בינתיים |
 | [PLAN_RIKMA_AS_PARTNER](./inprogress/PLAN_RIKMA_AS_PARTNER.md) K4+ | הכניסה והחותמים בנויים | שתי רקמות אמיתיות שרוצות בכך |
 | [PLAN_POOL_PRODUCT](./inprogress/PLAN_POOL_PRODUCT.md) P3.5+, [PLAN_SHARED_PURCHASE](./inprogress/PLAN_SHARED_PURCHASE.md) | הבסיס בנוי | מאגד ראשון עם אנשים |
 | [PLAN_MONEY_RAILS](./tbd/PLAN_MONEY_RAILS.md) | תכנון | כמה עסקאות שנסגרו ונתקעו בהעברת הכסף |
