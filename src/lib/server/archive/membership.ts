@@ -62,6 +62,10 @@ const LIVE = `{ or: [{ lifecycle: { null: true } }, { lifecycle: { notIn: ["arch
  * split (one still being voted on included). A row that is none of these is a
  * draft left by a split that was never sent, or that was redrawn — nobody owes
  * it, nothing deletes it, and it must not hold a membership open.
+ *
+ * A stipend's funder is covered here: every payment that moves money is written
+ * with an approved transfer of its own (`recordStipendPayment`), so their share
+ * needs no count.
  */
 const REAL_TRANSFER = `{ or: [
         { ushar: { eq: true } },

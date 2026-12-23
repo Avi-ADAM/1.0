@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parse, valueFromASTUntyped, type FieldNode, type OperationDefinitionNode } from 'graphql';
+import { recordStipendPayment, type PaymentState } from '$lib/server/stipend/recordPayment.js';
 import { assessMembership, endMembership } from './membership.js';
 import type { ArchiveTarget } from './targets.js';
 
@@ -192,6 +193,49 @@ describe('assessMembership — which rows count', () => {
   ])('does not count %s', async (_label, over) => {
     expect(passes(transfer(over), await filterOf('halukas', 'halukas'))).toBe(false);
   });
+
+  // A funder's share lives on the payment alone, so what keeps them a member is the transfer
+  // written beside it. This reads the real one, whatever `recordStipendPayment` makes of it.
+  it.each<PaymentState>(['pending', 'sent', 'confirmed'])(
+    'counts the transfer of a stipend payment (%s) for its funder',
+    async (state) => {
+      const sent: string[] = [];
+      await recordStipendPayment(
+        async (query) => {
+          sent.push(query);
+          const mutation = /(create\w+)\(/.exec(query)![1];
+          return { data: { [mutation]: { data: { id: '70' } } } };
+        },
+        {
+          pledge: {
+            id: '40',
+            projectId: '5',
+            funderId: '2',
+            recipientId: '1',
+            terms: { mode: 'equity', stipendRate: 40, costShare: 0, equityMultiplier: 1 },
+          },
+          amount: 400,
+          hours: 10,
+          cycleStart: '2026-11-01T00:00:00.000Z',
+          cycleEnd: '2026-12-01T00:00:00.000Z',
+          state,
+          note: '',
+          tag: 'test',
+        },
+      );
+      const mutation = parse(sent.find((q) => q.includes('createHaluka('))!).definitions[0] as OperationDefinitionNode;
+      const [create] = mutation.selectionSet.selections as FieldNode[];
+      const data = valueFromASTUntyped(create.arguments![0].value) as Record<string, any>;
+      const written = {
+        ...data,
+        project: { id: data.project },
+        usersend: { id: data.usersend },
+        userrecive: { id: data.userrecive },
+      };
+      expect(written.usersend.id).toBe('2');
+      expect(passes(written, await filterOf('halukas', 'halukas'))).toBe(true);
+    },
+  );
 
   it.each([
     ['a resource they brought', true, {}],
