@@ -17,6 +17,7 @@ const ALL: Array<[string, MaturedNotice[]]> = [
   ],
   ['askmAccepted', N.askmAccepted({ projectId: 7, name: 'R', takerId: 4 })],
   ['finiapprovalMatured', [N.finiapprovalMatured({ projectId: 7, name: 'M', hours: 3, isHours: true })]],
+  ['hoursOpenedByRateChange', [N.hoursOpenedByRateChange({ projectId: 7, finiapruvalId: 9, name: 'M', hours: 3, restime: 'feh', voterIds: [5] })]],
   ['objectChangeApplied', N.objectChangeApplied({ projectId: 7, decisionId: 9, decisionName: 'D', endedMemberId: 4 })],
   ['decisionAwaitsCustomer', [N.decisionAwaitsCustomer({ projectId: 7, decisionName: 'D', clientIds: [5] })]],
   ['decisionAwaitsOwner', [N.decisionAwaitsOwner({ projectId: 7, decisionId: 9, decisionName: 'D', ownerIds: [5] })]],

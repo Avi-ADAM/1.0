@@ -27,10 +27,10 @@
  * it is still warm, not only when the clock runs out. It is rare by design
  * (once per standing round of one request), so it cannot become noise.
  *
- * `review` is still a consent notice — a silence clock runs — so it must reach
- * every member; it just does not need to reach them twice. A partner's saved
- * timer is the case: it happens many times a week, and an email *and* a
- * telegram for each one teaches people to ignore both (`deliveryPlan`).
+ * `review` must reach every member too; it just does not need to reach them
+ * twice (`deliveryPlan`) — an order or a lead that waits for someone to handle
+ * it. A saved timer is not one of these: it opens a vote with a silence clock,
+ * so it is `consent` (it was `review` until act 146, 2026-12-23).
  */
 
 import type { NotificationChannel } from '../actions/types';

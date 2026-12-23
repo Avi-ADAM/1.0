@@ -14,6 +14,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
+import { tellRateFlush } from '$lib/server/timers/rateFlushNotice.js';
 import { signObjectChange } from '$lib/server/archive/vote.js';
 import { dealSignersFor, type DealSigners } from '$lib/server/sheirut/dealEdit.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
@@ -34,6 +35,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     }
     return signers;
   }, params.expectRound);
+  void tellRateFlush(execFromContext(context), outcome.applied?.rateFlush, context.fetch);
 
   const deal = (signers as DealSigners | null)?.deal;
   const recipe = (signers as DealSigners | null)?.recipe;

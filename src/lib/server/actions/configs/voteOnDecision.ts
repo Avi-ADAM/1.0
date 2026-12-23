@@ -46,6 +46,7 @@ import {
   type SaleClaim
 } from './saleClaimShared.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { tellRateFlush } from '$lib/server/timers/rateFlushNotice.js';
 import { rateFlushScopes } from '$lib/server/timers/flushRateChange.js';
 import { moveStock } from '$lib/shop/stock.js';
 import { readStockFlags, writeStock } from '$lib/server/shop/stockFlags.js';
@@ -218,6 +219,8 @@ async function handleObjectChangeVote(
     String(context.userId),
     dealSignersFor((qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch)),
   );
+  // Not awaited: mail must not hold up the vote's answer. It never throws.
+  void tellRateFlush(exec, outcome.applied?.rateFlush, context.fetch);
 
   // An empty `awaiting` must not reach specificUsers — it falls back to the
   // whole rikma (N4).

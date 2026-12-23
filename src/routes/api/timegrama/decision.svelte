@@ -5,6 +5,7 @@
   import { execFromAdmin } from '$lib/server/archive/exec.js';
   import { fetchObjectChangeDecision, standingOrder, standingRound } from '$lib/server/archive/read.js';
   import { applyStandingVersion, requiredSigners } from '$lib/server/archive/vote.js';
+  import { tellRateFlush } from '$lib/server/timers/rateFlushNotice.js';
   import { rateFlushScopes } from '$lib/server/timers/flushRateChange.js';
   import { strapiClient } from '$lib/server/actions';
   import { moveStock } from '$lib/shop/stock.js';
@@ -313,6 +314,8 @@
               console.error('[timegrama/decision] applied, but the deal did not follow:', { decisionId: id, error: e })
             );
           }
+          // …and the hours it held are a vote of their own now: ask whoever votes.
+          await tellRateFlush(exec, applied.rateFlush, fetch);
           console.log('[timegrama/decision] archive proposal matured on silence', {
             decisionId: id,
             lifecycle: applied.lifecycle,

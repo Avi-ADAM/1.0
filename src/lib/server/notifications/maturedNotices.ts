@@ -18,6 +18,7 @@
 import type { LanguageStrings } from '$lib/server/actions/types';
 import { levOf, type MaturedNotice } from './matured';
 import { moneyTextFor } from '$lib/server/money/notifyMoney';
+import { restimeLabel } from '$lib/server/actions/configs/actionUtils.js';
 import type { CurrencyCode } from '$lib/money/currencies.js';
 
 type Id = string | number | null | undefined;
@@ -254,6 +255,30 @@ export function finiapprovalMatured(p: { projectId: Id; name: string; hours: num
         : L('ולכן הסיום אושר והשעות נכנסו לחשבון.', 'so the finish is approved and the hours are counted.', 'لذلك أُقرّ الإنهاء واحتُسبت الساعات.')
     ),
     url: moach(p.projectId, 'progress')
+  };
+}
+
+/** An approved hourly value closed a timer; the hours on it are now a vote of their own. */
+export function hoursOpenedByRateChange(p: {
+  projectId: Id;
+  finiapruvalId: Id;
+  name: string;
+  hours: number;
+  restime?: string | null;
+  voterIds: Id[];
+}): MaturedNotice {
+  const h = Number(p.hours) || 0;
+  return {
+    kind: 'finiapruval',
+    intent: 'consent',
+    to: { userIds: p.voterIds },
+    title: L(`${h} שעות על "${p.name}" ממתינות לאישור`, `${h} hours on "${p.name}" await approval`, `${h} ساعة في «${p.name}» بانتظار الموافقة`),
+    body: L(
+      `שווי השעה במשימה השתנה, ולכן השעות שנצברו לפני השינוי הוגשו לאישור בשווי הקודם. אפשר לאשר, לשוחח או להציע גרסה אחרת. ללא תגובה תוך ${restimeLabel(p.restime, 'he')} הן יאושרו מעצמן.`,
+      `The mission's hourly value changed, so the hours logged before the change were filed for approval at the previous value. You can approve, discuss or propose another version. With no response within ${restimeLabel(p.restime, 'en')} they are approved on their own.`,
+      `تغيّرت قيمة الساعة في المهمة، لذلك قُدّمت الساعات المسجّلة قبل التغيير للموافقة بالقيمة السابقة. يمكنك الموافقة أو النقاش أو اقتراح نسخة أخرى. إذا لم يكن هناك رد خلال ${restimeLabel(p.restime, 'ar')} تتم الموافقة عليها تلقائيًا.`
+    ),
+    url: voteUrl(p.projectId, 'fini', p.finiapruvalId)
   };
 }
 

@@ -39,6 +39,11 @@ export interface FlushResult {
   /** Whose hours these are — the member whose open tab still shows the old timer. */
   ownerId?: string;
   missionId?: string;
+  /** Set with `finiapruvalId`: what the notice to its voters needs (rateFlushNotice.ts). */
+  projectId?: string;
+  missionName?: string;
+  memberIds?: string[];
+  restime?: string;
 }
 
 /**
@@ -217,6 +222,10 @@ export async function flushHoursBeforeRateChange(
         timerId: String(timerNode.id),
         restimeMs: restimeMs ?? calcDeadlineMs(at.project?.data?.attributes?.restime ?? 'feh'),
       });
+      if (projectId) result.projectId = projectId;
+      result.missionName = at.name ?? '';
+      result.memberIds = memberIds;
+      result.restime = at.project?.data?.attributes?.restime ?? 'feh';
     }
 
     // 3. Hand the timer back at the same instant it was taken, at the new
