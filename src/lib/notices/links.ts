@@ -11,7 +11,7 @@
  * be spelled two ways.
  */
 
-/** The kinds the rikma's vote page renders (`src/params/votekind.js`). */
+/** The kinds the rikma's vote page renders (`src/lib/paramMatchers/votekind.js`). */
 export const VOTE_KINDS = ['pendm', 'pmash', 'ask', 'askm', 'tosplit', 'decision', 'fini'] as const;
 export type VoteKind = (typeof VOTE_KINDS)[number];
 

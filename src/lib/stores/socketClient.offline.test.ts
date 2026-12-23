@@ -38,7 +38,7 @@ vi.mock('socket.io-client', () => ({
   })
 }));
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 
 async function fresh() {
   vi.resetModules();

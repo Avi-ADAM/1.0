@@ -19,7 +19,7 @@
     // url step, a sentence to describe, and that step takes the text.
     const prefill = peekPrefill(SUPPLIER_PREFILL_KEY);
     if (prefill) {
-      goto(looksLikeUrl(prefill) ? '/onboard/business/url' : '/onboard/business/describe', { replaceState: true });
+      goto(looksLikeUrl(prefill) ? '/onboard/business/url' : '/onboard/business/describe', { replace: true });
     }
   });
   onDestroy(() => showFoot.set(true));

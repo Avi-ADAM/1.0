@@ -15,7 +15,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { sendToSer } from '$lib/send/sendToSer.js';
   import Tile from '$lib/celim/tile.svelte';
   import { isRtl, t } from '$lib/translations';
@@ -266,7 +266,7 @@
         const newId = result.data.createNegotiation.data.id;
         isNewNegotiation = false;
         shareUrl = `${window.location.origin}/negotiation/${newId}`;
-        if (browser) goto(`/negotiation/${newId}`, { replaceState: true });
+        if (browser) goto(`/negotiation/${newId}`, { replace: true });
         showShareModal = true;
       }
     } catch (err) {

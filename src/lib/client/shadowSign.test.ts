@@ -227,7 +227,7 @@ describe('deriveConsentEventFromAction — addVote poly-action dispatch', () => 
 });
 
 describe('shadowSignFromCookie — convenience for call sites', () => {
-  // The test environment doesn't expose `browser` from $app/environment as
+  // The test environment doesn't expose `browser` from $app/env as
   // true, so the helper returns the SSR branch. This guarantees a callable
   // function that never throws even when called outside a browser context —
   // which is exactly the contract: callers can fire it after their action

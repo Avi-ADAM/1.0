@@ -11,5 +11,5 @@ import { MEETINGS_APP_URL } from '$lib/meetings/goldenMeeting.js';
  */
 export function redirectToMeetingsApp(url) {
   const origin = meetingsOrigin() || MEETINGS_APP_URL;
-  redirect(301, origin + url.pathname + url.search);
+  redirect(301, origin + url.pathname + url.search, { external: true });
 }

@@ -6,7 +6,7 @@
   import { t } from '$lib/translations';
   import Header from '$lib/components/header/header.svelte';
   import { goto } from '$app/navigation';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { lang } from '$lib/stores/lang.js';
   import Spinner from '$lib/celim/Spinner.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
@@ -265,7 +265,7 @@
           {#if attrs.githublink}<a class="social-dot" target="_blank" rel="noopener" href={attrs.githublink} title="GitHub"><GithubIcon width={18} /></a>{/if}
           {#if attrs.watsapplink}<a class="social-dot" target="_blank" rel="noopener" href={attrs.watsapplink} title="WhatsApp"><WhatsappIcon width={18} /></a>{/if}
           <ShareLink
-            path={`/project/${$page.params.id}/support`}
+            path={`/project/${page.params.id}/support`}
             title={attrs?.projectName ?? ''}
             desc={$t('ui.share.support')}
             hashtags={['1lev1', 'rikma']}

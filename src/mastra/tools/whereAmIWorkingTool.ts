@@ -9,7 +9,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { sendToSer } from '../../lib/send/sendToSer.js';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
-import { parseRepoRemote, repoFullName, rikmasForRepo } from '../../lib/github/remote';
+import { parseRepoRemote, repoFullName, rikmasForRepo } from '../../lib/github/repoRemote';
 import { openSegmentStart } from './missionTimers';
 import { taskAllowedByKey } from './agentTaskTools';
 

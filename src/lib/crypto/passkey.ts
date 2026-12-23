@@ -7,7 +7,7 @@
 // Gate lifetime is kept short (default 5 min) and stored in sessionStorage so it
 // doesn't survive a tab close.
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 const GATE_KEY = 'consent.gate.until';
 const DEFAULT_GATE_MS = 5 * 60_000;

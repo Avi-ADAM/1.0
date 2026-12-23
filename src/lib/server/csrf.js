@@ -10,7 +10,7 @@
 // got `403 Cross-site POST form submissions are forbidden` after the user had
 // already approved — see docs/done/PLAN_MCP_OAUTH.md.
 //
-// svelte.config.js sets `trustedOrigins: ['*']` to turn the built-in check off;
+// kit.config.js sets `trustedOrigins: ['*']` to turn the built-in check off;
 // `csrfRejection()` below reproduces it byte for byte for everything else.
 
 /** Content types a browser form can send cross-site without a preflight. */

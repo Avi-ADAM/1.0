@@ -1,5 +1,5 @@
 import { onMount } from 'svelte'
-import { tweened, type TweenedOptions } from 'svelte/motion'
+import { tweened, type TweenOptions } from 'svelte/motion'
 import { cubicInOut } from 'svelte/easing'
 import { interpolate } from 'd3-interpolate'
 
@@ -11,7 +11,7 @@ export function animate(fn: AnimationFn) {
 
 export function signal<TweenValues>(
   values: TweenValues,
-  options: TweenedOptions<TweenValues> = {
+  options: TweenOptions<TweenValues> = {
     duration: 1000,
     interpolate: interpolate,
     easing: cubicInOut,
@@ -24,7 +24,7 @@ export function signal<TweenValues>(
   function to(
     this: any,
     values: Partial<TweenValues>,
-    options: TweenedOptions<TweenValues> | undefined = undefined
+    options: TweenOptions<TweenValues> | undefined = undefined
   ) {
     tasks.push(() => update((prev) => ({ ...prev, ...values }), options))
     return this

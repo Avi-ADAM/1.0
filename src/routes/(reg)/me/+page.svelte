@@ -13,7 +13,7 @@
   import { profileLangFor } from '$lib/translation/storable';
   import { locale, t } from '$lib/translations';
   import { onMount, onDestroy, tick } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { executeAction } from '$lib/client/actionClient';
   import { hydrateUser } from '$lib/stores/userStore.js';
   import { draw } from 'svelte/transition';
@@ -67,7 +67,7 @@
   function closeCreate() {
     addP = false;
     if (page.url.searchParams.has('action')) {
-      goto('/me', { replaceState: true, noScroll: true, keepFocus: true });
+      goto('/me', { replace: true, reset: false });
     }
   }
   let st = $state(0);
@@ -435,11 +435,7 @@
       // Settings page sent us back here to resume the guided tour, whose
       // TourItems only exist on this page.
       await tick();
-      await goto('/me', {
-        replaceState: true,
-        noScroll: true,
-        keepFocus: true
-      });
+      await goto('/me', { replace: true, reset: false });
       guid();
     }
   })();

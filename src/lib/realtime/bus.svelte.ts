@@ -8,7 +8,7 @@
  *   (`adapters/lev.ts`, `adapters/moach.ts`).
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { invalidate } from '$app/navigation';
 import { socketClient } from '$lib/stores/socketClient';
 import { createRealtimeBus, type RealtimeHandler } from './bus';

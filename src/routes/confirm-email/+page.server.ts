@@ -173,7 +173,7 @@ export const actions: Actions = {
         if (body.user?.email) cookies.set('email', String(body.user.email), { ...signupCookieOptions(url), httpOnly: false });
         // No page of this route renders on success: the next one sends it.
         flashEvent(cookies, 'email_confirmed', url);
-        throw redirect(303, next);
+        throw redirect(303, next, { external: true });
       }
     }
     if (res && res.status === 400) return fail(400, { state: 'spent' as const });
@@ -194,7 +194,7 @@ export const actions: Actions = {
     // a valid single-use token proves the visitor holds the mailbox.
     if (email) cookies.set('email', email, { ...signupCookieOptions(url), httpOnly: false });
     flashEvent(cookies, 'email_confirmed', url);
-    if (cookies.get('jwt')) throw redirect(303, next);
+    if (cookies.get('jwt')) throw redirect(303, next, { external: true });
     throw redirect(303, loginFor(next));
   },
 

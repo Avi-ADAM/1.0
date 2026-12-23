@@ -5,7 +5,7 @@ import { get } from 'svelte/store';
 // on the server (nothing is animating during SSR) and the cookie/matchMedia
 // wiring is skipped. happy-dom gives us a real window, so tell them so —
 // otherwise every timing assertion below would pass trivially against 0.
-vi.mock('$app/environment', () => ({ browser: true, dev: true, building: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: true, building: false }));
 
 import { theme, THEMES } from './theme.js';
 import {

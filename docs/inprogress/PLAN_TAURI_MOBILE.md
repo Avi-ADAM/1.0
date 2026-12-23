@@ -40,7 +40,7 @@
 | Google Play | חשוף למדיניות "פונקציונליות מינימלית" | עומד בפני עצמו |
 
 התשתית של מסלול ה-SPA (`scripts/build-mobile.mjs`, `$lib/platform/index.js`,
-ענף `ADAPTER=mobile` ב-`svelte.config.js`) **נשארת במקומה**, ו-`src-tauri/tauri.spa.conf.json`
+ענף `ADAPTER=mobile` ב-`kit.config.js`) **נשארת במקומה**, ו-`src-tauri/tauri.spa.conf.json`
 מחזיק את ההפרש בקונפיגורציה. לחזרה למסלול הזה צריך להשלים את 1.1–1.3 ואת שלב 2.
 
 ---
@@ -50,7 +50,7 @@
 מה שכבר קיים ואומת (`cargo check` ירוק על src-tauri; ‏`npm run build:mobile` ירוק; ה-SPA נבדק בדפדפן):
 
 - `src-tauri/` — פרויקט Tauri v2 מינימלי: `tauri.conf.json` (identifier: `world.1lev1.app`, `frontendDist: ../build`), `Cargo.toml`, `lib.rs` עם `mobile_entry_point`, capability בסיסי, אייקוני placeholder.
-- `svelte.config.js` — ענף `ADAPTER === 'mobile'`: adapter-static עם `fallback: 'index.html'`, `strict: false`.
+- `kit.config.js` (עד SvelteKit 3: `svelte.config.js`) — ענף `ADAPTER === 'mobile'`: adapter-static עם `fallback: 'index.html'`, `strict: false`.
 - `scripts/build-mobile.mjs` — מגדיר `ADAPTER=mobile` + `VITE_TAURI=1` בצורה חוצת־פלטפורמות (עובד גם ב-Windows), ומזרים ערכי דמה למשתני `$env/static/private` חסרים (ה-bundle של השרת נבנה ונזרק ב-adapter-static — הסודות לא נכנסים לאפליקציה).
 - `src/lib/platform/index.js` — `isTauri`, `isMobileBuild`, `apiUrl()`, ו-`installMobileFetchPatch()` שמפנה `fetch('/api/...')` יחסי אל `VITE_URL`. כך ~80 קבצים שקוראים ל-API בנתיב יחסי עובדים ללא שינוי.
 - `src/routes/+layout.js` — `ssr = false` רק ב-build מובייל; שפה נופלת ל-cookie/עברית כשאין `+layout.server.js`.
@@ -122,7 +122,7 @@
 3. פיתוח על מכשיר: `npm run android:dev` (ה-`TAURI_DEV_HOST` כבר מטופל ב-vite.config).
 4. חתימה ל-release: ליצור keystore, להגדיר `src-tauri/gen/android/keystore.properties` (לא בגיט!) לפי התיעוד של Tauri v2 ל-signing.
 5. build חתום: `npm run android:build -- --apk` (לבדיקה) / `--aab` (ל-Play Store).
-6. **הסרת Capacitor** אחרי שה-APK של Tauri עובד: למחוק `android/`, `capacitor.config.ts`, ואת תלויות `@capacitor/*` מ-package.json (לא לפני!).
+6. ✅ **Capacitor הוסר** (2026-12-23): `android/`, `capacitor.config.ts` ותלויות `@capacitor/*` נמחקו. הפרויקט ההוא מעולם לא התקמפל, והכלי שלו הביא 58 התראות אבטחה.
 
 ### קריטריון קבלה
 APK מותקן על מכשיר אמיתי: התחברות, lev, צ'אט וסושיאל-פלואו מרכזי עובדים.
@@ -230,7 +230,7 @@ jobs:
 
 ## סיכונים / הערות
 
-- **`ADAPTER=static` הישן** ב-svelte.config מכיל `prerender: { default: true }` — אופציה שלא קיימת ב-SvelteKit 2 (ה-build ייכשל). הענף החדש `mobile` הוא המחליף; אפשר למחוק את ענף `static` כשנוח.
+- ✅ **`ADAPTER=static` הישן** נמחק עם המעבר ל-SvelteKit 3 (2026-12-23); `mobile` הוא המחליף.
 - שני lockfiles בריפו (npm + yarn). העדכונים כאן נעשו ב-`package-lock.json` (npm). כדאי למחוק את `yarn.lock` או להתמיד ב-npm.
 - ה-fetch patch הוא פתרון גורף; קריאות שמייצרות URL אבסולוטי ידנית עם `VITE_URL` ימשיכו לעבוד כרגיל (הן כבר אבסולוטיות).
 - SSR כבוי במובייל ⇒ אין SEO באפליקציה — לא רלוונטי; הווב לא מושפע.

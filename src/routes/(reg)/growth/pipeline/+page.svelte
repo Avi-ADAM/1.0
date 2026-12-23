@@ -37,10 +37,10 @@
   });
 
   function setParam(key: string, value: string) {
-    const u = new URL(page.url);
+    const u = new URL(page.url.href);
     if (value) u.searchParams.set(key, value);
     else u.searchParams.delete(key);
-    goto(u, { keepFocus: true, noScroll: true });
+    goto(u, { reset: false });
   }
 </script>
 

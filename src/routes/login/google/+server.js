@@ -25,5 +25,5 @@ export function GET({ url, cookies }) {
     secure: url.protocol === 'https:',
     maxAge: FLOW_MAX_AGE_S
   });
-  redirect(303, location);
+  redirect(303, location, { external: true });
 }

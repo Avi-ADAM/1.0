@@ -29,7 +29,7 @@
 // who left keeps what they already read — hence the change-these list), and
 // the relay sees the vault's size and write rhythm, never its content.
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { ACTIONS } from '$lib/consent/event';
 import { ensurePubkeyRegistered } from '$lib/consent/publish';
 import { ensureIdentity } from '$lib/crypto/identity';

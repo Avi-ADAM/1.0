@@ -48,5 +48,5 @@ export const GET: RequestHandler = async ({ params, url, locals, fetch, setHeade
       : downloadUrl(decision.key, { fileName: decision.fileName, mime: decision.mime }, ssrApiBase());
   if (!target) throw error(503, 'File storage is not configured here');
   if (url.searchParams.get('format') === 'json') return json({ url: target });
-  throw redirect(302, target);
+  throw redirect(302, target, { external: true });
 };

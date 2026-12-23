@@ -36,7 +36,7 @@
   import { RikmaVoice } from '$lib/realtime/voice.svelte';
   import Dialog from '$lib/celim/ui/dialog.svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { acquireSpaceShadow } from '$lib/client/spaceShadow.svelte';
   import { refreshBundle } from '$lib/offline/bundle/refreshBundle';

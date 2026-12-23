@@ -1,7 +1,7 @@
 <script>
   import { t } from '$lib/translations';
   import { goto } from '$app/navigation';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { isMobileBuild } from '$lib/platform';
   import { isOurDesktopApp } from '$lib/download/store.js';
 

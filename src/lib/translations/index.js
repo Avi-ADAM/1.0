@@ -22,9 +22,11 @@ import { customModifiers } from './modifiers.js';
 
 export { LOCALES };
 
-// Every ./<locale>/<namespace>.json.
+// Every ./<locale>/<namespace>.json — but `server`: those words are looked up on the
+// server only ($lib/server/notices/translate.ts), and SvelteKit refuses a file
+// named `server.*` in code the browser loads.
 const modules = /** @type {Record<string, () => Promise<{ default: Record<string, any> }>>} */ (
-    /** @type {unknown} */ (import.meta.glob('./*/*.json'))
+    /** @type {unknown} */ (import.meta.glob(['./*/*.json', '!./*/server.json']))
 );
 
 const NAMESPACES = [

@@ -1,8 +1,9 @@
 import { sveltekit } from '@sveltejs/kit/vite';
+import { alias, kitOptions } from './kit.config.js';
 
 import tailwindcss from "@tailwindcss/vite";
 import fs from 'fs'
-import path from 'path';
+import path from 'node:path';
 //import {defineConfig} from 'vite';
 import devtoolsJson from 'vite-plugin-devtools-json';
 
@@ -16,8 +17,10 @@ const tauriDevHost = process.env.TAURI_DEV_HOST;
 // its 60 s "transport invoke timed out" and the dev server never serves a page.
 // Vite merges these with its own defaults (.git, node_modules, cacheDir).
 const WATCH_IGNORED = [
+  // Full checkouts of other branches (.claude/worktrees). Anchored to this root: a
+  // `**/.claude/**` would also match every file of a dev server run inside one of them.
+  `${path.resolve('.claude').replaceAll('\\', '/')}/**`,
   '**/src-tauri/**',
-  '**/android/**',
   '**/remotion/**',
   '**/video-tutorials/**',
   '**/socket-server/**',
@@ -53,9 +56,7 @@ const config = {
     reportCompressedSize: false
   },
   resolve: {
-    alias: {
-      '$generated': path.resolve('./src/generated')
-    }
+    alias
   },
   ssr: {
     external: ['pdf-parse'],
@@ -92,7 +93,7 @@ const config = {
     ]
   },
   plugins: [
-    sveltekit(),
+    sveltekit(kitOptions()),
     tailwindcss(),
      devtoolsJson()
   ],

@@ -234,7 +234,7 @@
   $effect(() => {
     if (page.url.searchParams.get('joined') !== '1') return;
     justJoined = true;
-    const clean = new URL(page.url);
+    const clean = new URL(page.url.href);
     clean.searchParams.delete('joined');
     const href = clean.pathname + clean.search + clean.hash;
     try {

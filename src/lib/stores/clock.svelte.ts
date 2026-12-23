@@ -26,7 +26,7 @@
  * the tab is hidden — a phone in a pocket should not be counting.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /** Tick period. 100ms is the resolution of `formatTime`'s tenths digit. */
 const TICK_MS = 100;

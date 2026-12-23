@@ -1,3 +1,5 @@
+import { building } from '$app/env';
+import { InMemoryStore } from '@mastra/core/storage';
 import { LibSQLStore } from '@mastra/libsql';
 import { PostgresStore } from '@mastra/pg';
 
@@ -22,14 +24,20 @@ export const isPersistentStore = MASTRA_DB_URL !== ':memory:';
 // (telemetry / workflow snapshots) and chat Memory (threads / messages /
 // working memory) both use it, and two stores would mean two connection pools
 // against those 25 connections.
-export const mastraStorage = /^postgres(ql)?:\/\//.test(MASTRA_DB_URL)
-  ? new PostgresStore({
-      id: 'pg-storage',
-      connectionString: MASTRA_DB_URL,
-      max: 5,
-      idleTimeoutMillis: 30_000
-    })
-  : new LibSQLStore({
-      url: MASTRA_DB_URL,
-      id: 'libsql-storage'
-    });
+//
+// While `vite build` reads the routes no database is opened. SvelteKit does that in a
+// worker thread which it then closes, and libSQL left open in a closed worker takes
+// the whole build down on Windows (0xC0000005, with no message).
+export const mastraStorage = building
+  ? new InMemoryStore({ id: 'build-storage' })
+  : /^postgres(ql)?:\/\//.test(MASTRA_DB_URL)
+    ? new PostgresStore({
+        id: 'pg-storage',
+        connectionString: MASTRA_DB_URL,
+        max: 5,
+        idleTimeoutMillis: 30_000
+      })
+    : new LibSQLStore({
+        url: MASTRA_DB_URL,
+        id: 'libsql-storage'
+      });

@@ -44,5 +44,5 @@ export function wasRefused(res) {
  * @returns {never}
  */
 export function backendUnavailable() {
-  throw error(503, { message: 'The server did not answer in time', code: 'unreachable' });
+  throw error(503, 'The server did not answer in time', { code: 'unreachable' });
 }

@@ -27,7 +27,7 @@
 // everywhere). Nothing here mutates Strapi state.
 
 import { createSyncRunner, resumeSeq } from './syncRunner';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { page } from '$app/state';
 import { decideSpaceSync } from './syncFlag';
 import {

@@ -11,7 +11,7 @@
    * (or see exactly why it wasn't).
    */
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { page } from '$app/state';
   import { lang } from '$lib/stores/lang.js';
   import ConsentStatusBadge from '$lib/components/consent/ConsentStatusBadge.svelte';

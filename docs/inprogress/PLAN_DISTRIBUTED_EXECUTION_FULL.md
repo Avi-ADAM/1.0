@@ -137,7 +137,7 @@
 **למה**: היומן של ה-relay הוא in-memory (HANDOFF §7.2). על Vercel serverless
 כל cold start מנפיק `epoch` חדש ⇒ לקוחות מסנכרנים מ-0 שוב ושוב. לפני פיילוט
 צריך לדעת איפה `/api/relay/[spaceId]` רץ בפועל.
-**צעדים**: קרא `svelte.config.js` (בחירת adapter), `docker-compose.api.yml`,
+**צעדים**: קרא `kit.config.js` (בחירת adapter), `docker-compose.api.yml`,
 `Dockerfile`, `vercel.json` אם קיים, ו-`src/lib/server/relay/`. ענה: לאיזה host
 הדפדפן פונה עבור `/api/relay`, ומה קורה ליומן ולסמן הלקוח בכל אחד.
 **תוצר**: סעיף "A0 — ממצאים" בכרטיס הזה + המלצה (להצמיד את ה-relay ל-VPS /

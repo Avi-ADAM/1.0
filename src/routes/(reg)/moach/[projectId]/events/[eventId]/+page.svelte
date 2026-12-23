@@ -171,7 +171,7 @@
       else say($t('events.editor.saved'), 'ok');
       if (data.isNew && id) {
         loadedFor = String(id);
-        await goto(`/moach/${projectId}/events/${id}`, { replaceState: true });
+        await goto(`/moach/${projectId}/events/${id}`, { replace: true });
       } else {
         await invalidateAll();
       }

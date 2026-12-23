@@ -1,8 +1,9 @@
 <script lang="ts">
   import { tick, onMount } from 'svelte';
   import { goto } from '$app/navigation';
+  import { goToPath } from '$lib/func/goToPath';
   import { page } from '$app/state';
-  import { browser, dev } from '$app/environment';
+  import { browser, dev } from '$app/env';
   import { locale, t } from '$lib/translations';
   import { idPr } from '$lib/stores/idPr';
   import { chatMessages, lastKnownOwn, loadChatAi, noteChatAi, type BotMessage } from '$lib/stores/chatStore';
@@ -190,7 +191,7 @@
 
       // Handle navigation from agent tools
       if (data.navigation?.url) {
-        goto(data.navigation.url);
+        void goToPath(data.navigation.url);
         if (data.navigation?.idPr) {
           idPr.set(data.navigation.idPr);
         }

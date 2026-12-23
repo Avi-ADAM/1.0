@@ -15,7 +15,7 @@ const sock = vi.hoisted(() => {
     }
   };
 });
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 vi.mock('$lib/stores/socketClient', () => ({
   socketClient: {
     socketId: () => 'me',

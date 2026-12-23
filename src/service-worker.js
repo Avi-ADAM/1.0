@@ -1,7 +1,8 @@
 /// <reference types="@sveltejs/kit" />
 
 //TODO: push nutifiction, english menifast
-import { build, files, version } from '$service-worker';
+import { version } from '$app/env';
+import { assets, immutable } from '$app/manifest';
 import { signEventInSw, flushPending } from '$lib/crypto/swSign';
 import { cosignInSw } from '$lib/crypto/swCosign';
 import { createReadCacheHandler, requestKind } from '$lib/offline/swReadCache';
@@ -13,8 +14,11 @@ const sw = /** @type {any} */ (self);
 // Create a unique cache name for this deployment
 const CACHE = `cache-${version}`;
 
+// Manifest paths carry no leading slash; the site is served from the root.
+const files = assets.map((a) => `/${a.path}`);
+
 const ASSETS = [
-  ...build, // the app itself
+  ...immutable.map((a) => `/${a.path}`), // the app itself
   // everything in `static`, except the pictures only the browser's own install
   // dialog and jump list show ($lib/pwa/registry.js): no page ever asks for them
   ...files.filter((f) => !f.startsWith('/pwa/'))

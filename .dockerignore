@@ -11,7 +11,6 @@ build
 *.crt
 
 # unrelated sub-projects (deployed separately)
-android
 remotion
 socket-server
 # Tutorial recordings (out/ alone is ~720MB); nothing in the build reads them.

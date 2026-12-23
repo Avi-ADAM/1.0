@@ -1,7 +1,7 @@
 
 import { loadTranslations } from '$lib/translations';
 import { clientRates } from '$lib/server/fx/index.js';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { env } from '$env/dynamic/private';
 import { spaceSyncIsOff } from '$lib/space/syncFlag';
 

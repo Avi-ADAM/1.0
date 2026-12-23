@@ -14,7 +14,7 @@
  * the two share one replica.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { refreshBundle } from '$lib/offline/bundle/refreshBundle';
 import { openSpace, spaceSyncEnabled } from '$lib/space/spaceStore.svelte';

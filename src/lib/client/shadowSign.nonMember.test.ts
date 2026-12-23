@@ -10,7 +10,7 @@ const h = vi.hoisted(() => ({
   mirror: vi.fn(async (..._a: any[]) => ({ ok: true }) as any)
 }));
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 vi.mock('$lib/space/spaceStore.svelte', () => ({
   spaceSyncEnabled: () => true,
   openSpace: () => ({

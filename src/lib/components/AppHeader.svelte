@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import ConciergeBell from '$lib/components/concierge/ConciergeBell.svelte';
   // Tokens only (:root + html.* blocks) — the bell paints from them.
@@ -14,7 +14,7 @@
   // dead subtree. `undefined` = not here yet, so no bell flashes "nothing".
   let dealNotices: Notice[] | null | undefined = $state(undefined);
   $effect(() => {
-    const pending = $page.data?.dealNotices as Promise<Notice[] | null> | undefined;
+    const pending = page.data?.dealNotices as Promise<Notice[] | null> | undefined;
     if (!pending || typeof (pending as any).then !== 'function') return;
     let live = true;
     pending.then(
@@ -26,7 +26,7 @@
     };
   });
 
-  const user = $derived($page.data.user || $page.data);
+  const user = $derived(page.data.user || page.data);
   const userName = $derived(user?.username || user?.un || $t('header.guest'));
   const profilePic = $derived(user?.profilePic);
   

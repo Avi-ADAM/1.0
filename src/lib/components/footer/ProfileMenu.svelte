@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { DISCOVERY_LINKS } from './discoveryLinks.js';
   import { meetingsAppUrl } from '$lib/meetings/goldenMeeting.js';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { isMobileBuild } from '$lib/platform';
   import { isOurDesktopApp } from '$lib/download/store.js';
 

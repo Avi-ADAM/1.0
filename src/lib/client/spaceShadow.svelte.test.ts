@@ -30,7 +30,7 @@ const h = vi.hoisted(() => ({
   found: vi.fn()
 }));
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 vi.mock('$lib/space/spaceStore.svelte', () => ({
   spaceSyncEnabled: () => h.enabled,
   openSpace: (id: string) => {

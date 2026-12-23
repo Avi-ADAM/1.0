@@ -37,7 +37,7 @@ RUN --mount=type=cache,id=npm,target=/root/.npm \
 
 COPY . .
 
-# ADAPTER is unset -> svelte.config.js falls back to adapter-node (out: build)
+# ADAPTER is unset -> kit.config.js falls back to adapter-node (out: build)
 # Bump V8 heap: the vite build peaks past the default ~2GB old-space cap and OOMs.
 RUN --mount=type=secret,id=envfile,target=/app/.env \
     NODE_OPTIONS=--max-old-space-size=8192 npm run build

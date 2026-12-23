@@ -16,7 +16,7 @@
  *   there and what the browsers need to find each other.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { socketClient } from '$lib/stores/socketClient';
 import { VoicePeer, type LinkState, type VoiceSignal } from './voicePeer.js';
 

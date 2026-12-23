@@ -67,7 +67,7 @@
       <select
         class="rounded-lg bg-slate-900 border border-slate-600 px-3 py-2"
         value={data.session?.key}
-        onchange={(e) => goto(`?s=${e.currentTarget.value}`, { replaceState: true, keepFocus: true })}
+        onchange={(e) => goto(`?s=${e.currentTarget.value}`, { replace: true, reset: false })}
       >
         {#each data.sessions as s (s.key)}<option value={s.key}>{fmt(s.startsAt, s.timezone)}</option>{/each}
       </select>

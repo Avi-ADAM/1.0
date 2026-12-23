@@ -48,7 +48,7 @@
     const saved = await keep();
     if (!saved) return;
     toast.success($t('promo.saved'));
-    if (isNew) await goto(`${base}/item/${encodeURIComponent(saved.id)}`, { replaceState: true });
+    if (isNew) await goto(`${base}/item/${encodeURIComponent(saved.id)}`, { replace: true });
   }
 
   async function remove() {

@@ -12,7 +12,7 @@
  * ticket, re-joined after every socket reconnect, refreshed before it expires.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { socketClient } from '$lib/stores/socketClient';
 import { executeAction } from '$lib/client/actionClient';
 import { realtimeBus } from './bus.svelte';

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseRepoRemote, sameRepo, githublinkNames, rikmasForRepo } from './remote';
+import { parseRepoRemote, sameRepo, githublinkNames, rikmasForRepo } from './repoRemote';
 
 describe('parseRepoRemote', () => {
   const want = { owner: 'babay', name: 'one-lev' };

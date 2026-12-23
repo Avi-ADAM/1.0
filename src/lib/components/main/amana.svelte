@@ -25,7 +25,7 @@
   const { progress } = useProgress();
   import { Head } from 'svead';
   import { track } from '$lib/analytics/track.js';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   $effect(() => {
     console.log('amana', $progress);

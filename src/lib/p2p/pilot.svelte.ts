@@ -13,7 +13,7 @@
  * seeding, no telemetry — and files open the stage-1/2 way.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { socketClient } from '$lib/stores/socketClient';
 import { cacheUsage, clearCache, getCached, hasCached, putVerified } from './blobCache.js';
 import { isSha256Hex, verifySha256 } from './hash.js';

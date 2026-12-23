@@ -1,6 +1,7 @@
 import { sveltekit } from '@sveltejs/kit/vite';
 import { svelteTesting } from '@testing-library/svelte/vite';
 import { defineConfig } from 'vitest/config';
+import { alias, kitOptions } from './kit.config.js';
 
 /**
  * Two projects, because component rendering and server code want opposite
@@ -24,7 +25,8 @@ export default defineConfig({
   test: {
     projects: [
       {
-        plugins: [sveltekit()],
+        plugins: [sveltekit(kitOptions())],
+        resolve: { alias },
         test: {
           ...shared,
           name: 'unit',
@@ -36,8 +38,8 @@ export default defineConfig({
         }
       },
       {
-        plugins: [sveltekit(), svelteTesting()],
-        resolve: { conditions: ['browser'] },
+        plugins: [sveltekit(kitOptions()), svelteTesting()],
+        resolve: { alias, conditions: ['browser'] },
         test: {
           ...shared,
           name: 'components',

@@ -40,7 +40,7 @@ export const GET: RequestHandler = async ({ url, locals }) => {
   // From here the redirect_uri is trusted, so failures go back to the client
   // as OAuth errors rather than as a dead end in the user's browser.
   const bounce = (error: string, description: string) =>
-    redirect(302, redirectWith(redirectUri, { error, error_description: description }, state));
+    redirect(302, redirectWith(redirectUri, { error, error_description: description }, state), { external: true });
 
   if (q.get('response_type') !== 'code') {
     bounce('unsupported_response_type', 'Only response_type=code is supported');

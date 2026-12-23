@@ -70,5 +70,5 @@ export function POST({ cookies, url }) {
  */
 export function GET({ cookies, url }) {
   clearSession(cookies, url.hostname);
-  throw redirect(303, safeRedirectTarget(url.searchParams.get('to'), '/'));
+  throw redirect(303, safeRedirectTarget(url.searchParams.get('to'), '/'), { external: true });
 }

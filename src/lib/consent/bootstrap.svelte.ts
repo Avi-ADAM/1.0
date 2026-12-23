@@ -8,7 +8,7 @@
 // Exposed as a reactive module-level store via Svelte 5 runes ($state). Any
 // component can import { consentStatus } and observe the current state.
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { b64urlEncode } from '$lib/crypto/b64';
 import { ensureIdentity, loadIdentity, type IdentityRecord } from '$lib/crypto/identity';
 import { ensureKemKeypair } from '$lib/space/e2e/kem';

@@ -18,7 +18,7 @@ export async function load({ cookies, locals, url, request }) {
     if (locals.tok && !locals.sessionExpired) {
         const from = safeRedirectTarget(url.searchParams.get('from'), '');
         if (/^https?:\/\//i.test(from) && new URL(from).hostname !== url.hostname) {
-            redirect(303, from);
+            redirect(303, from, { external: true });
         }
     }
     return {

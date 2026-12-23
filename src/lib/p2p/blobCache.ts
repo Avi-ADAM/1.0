@@ -10,7 +10,7 @@
  * (private mode, old browser) simply means an always-empty cache.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { DEFAULT_CACHE_CAP_BYTES, planEviction, type CacheEntryMeta } from './cachePolicy.js';
 import { isSha256Hex } from './hash.js';
 

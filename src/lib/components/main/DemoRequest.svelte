@@ -26,7 +26,7 @@
   import { t, isRtl, locale } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { fly, fade } from 'svelte/transition';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   let {
     /** Two-way: the parent owns whether the dialog is showing. */
@@ -136,7 +136,7 @@
           goal: goal.trim() || null,
           preferredTime: preferredTime.trim() || null,
           lang: $locale,
-          page: $page.url.pathname,
+          page: page.url.pathname,
           source
         })
       });

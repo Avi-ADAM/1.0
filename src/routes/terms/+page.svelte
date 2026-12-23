@@ -78,7 +78,7 @@
     <p>
       Questions, concerns or reports can be sent to
       <a href="mailto:notifications@1lev1.com">notifications@1lev1.com</a>. Our handling of personal information
-      is described in the <a href={resolve('/privacy')}>Privacy Policy</a>.
+      is described in the <a href={resolve('privacy')}>Privacy Policy</a>.
     </p>
   </section>
 </article>

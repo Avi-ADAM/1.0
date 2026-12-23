@@ -35,10 +35,10 @@
   });
 
   function show(v: CustomerView) {
-    const u = new URL(page.url);
+    const u = new URL(page.url.href);
     if (v === 'all') u.searchParams.delete('view');
     else u.searchParams.set('view', v);
-    goto(u, { keepFocus: true, noScroll: true });
+    goto(u, { reset: false });
   }
 </script>
 

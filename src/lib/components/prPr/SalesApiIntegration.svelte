@@ -3,7 +3,7 @@
   // Lets a rikma member mint a rikma-scoped API key and copy ready-made
   // snippets + an AI-agent prompt for wiring their own shop to /api/v1/sales.
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   import { PUBLIC_API_ORIGIN } from '$lib/platform/index.js';

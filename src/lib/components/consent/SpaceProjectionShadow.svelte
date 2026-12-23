@@ -21,7 +21,7 @@
    * Renders nothing while the server has the Space switched off (SPACE_SYNC).
    */
 
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { t } from '$lib/translations';
   import { voteGenesis } from '$lib/space/genesis';
   import { spaceShadowFor } from '$lib/client/spaceShadow.svelte';

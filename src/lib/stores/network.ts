@@ -11,7 +11,7 @@
  */
 
 import { writable, get } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export const isOnline = writable<boolean>(browser ? navigator.onLine !== false : true);
 

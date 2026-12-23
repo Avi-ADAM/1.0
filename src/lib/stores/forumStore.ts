@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { SendTo } from '$lib/send/sendTo.svelte';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 

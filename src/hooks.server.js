@@ -21,7 +21,7 @@ import { ugcSeo } from '$lib/server/seo/ugcIndex.js';
 import { SITE } from '$lib/seo/shareMeta.js';
 import { localizeLinks } from '$lib/i18n/href.js';
 import { allowedCorsOrigins } from '$lib/server/corsOrigins.js';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { guessCurrency } from '$lib/money/guess.js';
 import { flashCookieHeader } from '$lib/analytics/flash.js';
 import { normalizeCode } from '$lib/money/currencies.js';
@@ -122,7 +122,7 @@ function applyCorsHeaders(headers, origin, request) {
  *    visitor's goes along in X-Forwarded-For; without it every page render
  *    shares one per-address limit there ($lib/server/clientAddress).
  *
- * @type {import('@sveltejs/kit').HandleFetch}
+ * @type {import('@sveltejs/kit/hooks').HandleFetch}
  */
 export async function handleFetch({ event, request, fetch }) {
 	try {
@@ -269,10 +269,10 @@ const LOG_SKIP = /^\/(api\/health|_app\/immutable|favicon|robots\.txt|sw\.js)/;
  * the API instance is one id end to end; it is echoed back on the response so a
  * user can quote it from devtools.
  *
- * @type {import('@sveltejs/kit').Handle}
+ * @type {import('@sveltejs/kit/hooks').Handle}
  */
 export async function handle({ event, resolve }) {
-  // Kit's built-in CSRF check is off (svelte.config.js) so this one can exempt
+  // Kit's built-in CSRF check is off (kit.config.js) so this one can exempt
   // /oauth/token. Like kit's, it does not run under vite dev.
   if (!dev) {
     const forbidden = csrfRejection(event.request, event.url);
@@ -330,7 +330,7 @@ function clientIp(event) {
   return clientAddressOf(event) || null;
 }
 
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 async function handleRequest({ event, resolve }) {
   // Per request, never module state: the page's own loaders make internal
   // `/api/send` requests through this same hook while it renders, and a shared
@@ -666,10 +666,17 @@ async function handleRequest({ event, resolve }) {
  * The raw message is logged, never localized here — the screen renders text
  * with `$t()` from the `auth` namespace.
  *
- * @type {import('@sveltejs/kit').HandleServerError}
+ * An error our own code threw with `error(…)` (`kind: 'app'`) is an answer, not a
+ * failure: it already says what the screen needs, so it passes through unlogged.
+ *
+ * @type {import('@sveltejs/kit/hooks').HandleServerError}
  */
-export function handleError({ error, event, status, message }) {
-  const raw = error instanceof Error ? error.message : String(error ?? '');
+export function handleError({ kind, error, event }) {
+  if (kind === 'app') return error;
+
+  // Kit's own errors (a 404, a 405) carry a status; anything else that got here is a 500.
+  const status = kind === 'unknown' ? 500 : error.status;
+  const raw = kind === 'unknown' ? (error instanceof Error ? error.message : String(error ?? '')) : error.message;
   const isAuth =
     status === 401 ||
     status === 403 ||
@@ -684,8 +691,8 @@ export function handleError({ error, event, status, message }) {
     err: error instanceof Error ? error : raw
   });
 
+  // `status` and `message` are left out: kit fills in its own safe ones.
   return {
-    message,
     code: isAuth ? 'auth' : 'server',
     // Where the visitor was trying to go, for the "sign in and come back" link.
     from: event.url.pathname.replace(/^\//, '') + event.url.search,

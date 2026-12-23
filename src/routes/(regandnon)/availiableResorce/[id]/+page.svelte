@@ -13,6 +13,7 @@
     import { t } from '$lib/translations';
   import Spinner from '$lib/celim/Spinner.svelte';
     import { goto } from '$app/navigation';
+    import { goToPath } from '$lib/func/goToPath';
     import { sendToSer } from '$lib/send/sendToSer.js';
     import { executeAction } from '$lib/client/actionClient';
     import { promptOpening } from '$lib/candidacy/openingPrompt';
@@ -56,9 +57,9 @@
         if ($lang == 'he') {
             goto('/');
         } else if ($lang == 'en') {
-            goto('/en');
+            goToPath('/en');
         } else if ($lang == 'ar') {
-            goto('/ar');
+            goToPath('/ar');
         } else {
             goto('/');
         }

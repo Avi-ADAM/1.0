@@ -22,7 +22,7 @@
   let hasFont = $derived(!!look && look.style.font !== 'default');
   let hasHeadingFont = $derived(!!look && look.style.headingFont !== 'default');
 
-  onMount(() => joinLookFrame(page.url));
+  onMount(() => joinLookFrame(new URL(page.url.href)));
 </script>
 
 <svelte:head>

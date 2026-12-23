@@ -3,7 +3,7 @@
 // locally (the point of the whole design) — the server only supplies bytes,
 // and a wrong key simply fails signature verification.
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { idbAll, idbGet, idbPut } from '$lib/crypto/keystore';
 import { findDevice, isDeviceFingerprint } from '$lib/crypto/deviceId';
 import { algoParams, type SigAlgo } from '$lib/crypto/algorithm';

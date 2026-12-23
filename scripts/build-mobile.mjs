@@ -3,7 +3,7 @@
  * Mobile (Tauri) frontend build.
  *
  * Works on Windows/macOS/Linux without cross-env:
- *   ADAPTER=mobile  -> svelte.config.js picks adapter-static in SPA mode (fallback: index.html)
+ *   ADAPTER=mobile  -> kit.config.js picks adapter-static in SPA mode (fallback: index.html)
  *   VITE_TAURI=1    -> client code compiles in mobile-only branches ($lib/platform)
  *
  * Output goes to ./build and is consumed by src-tauri (frontendDist: "../build").

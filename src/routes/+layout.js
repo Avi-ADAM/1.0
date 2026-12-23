@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { env as publicEnv } from '$env/dynamic/public';
 import { loadPulse, PULSE_WEBSITE_ID, track } from '$lib/analytics/track.js';
 import { takeFlash } from '$lib/analytics/flash.js';

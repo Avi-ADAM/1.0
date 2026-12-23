@@ -134,7 +134,7 @@
       // Nobody else holds the role: the way out is one tap away.
       data.suggestOpenMission && query
         ? {
-            action: { label: $t('lev.fulfill.openMission'), onClick: () => goto(resolve(`/moach/${buble.projectId}/create?${query}`)) },
+            action: { label: $t('lev.fulfill.openMission'), onClick: () => goto(resolve(`moach/${buble.projectId}/create?${query}`)) },
             duration: 10000
           }
         : undefined
@@ -349,15 +349,15 @@
         >
       {/if}
       {#if isStock}
-        <a class="text-center text-xs text-gray-600 underline dark:text-gray-300" href={resolve(`/moach/${buble.projectId}/sales/manage/stock`)}>
+        <a class="text-center text-xs text-gray-600 underline dark:text-gray-300" href={resolve(`moach/${buble.projectId}/sales/manage/stock`)}>
           {$t('lev.fulfill.openStock')}
         </a>
       {:else if !wave && buble.orderId}
-        <a class="text-center text-xs text-gray-600 underline dark:text-gray-300" href={resolve(`/moach/${buble.projectId}/sales/manage/orders/${buble.orderId}`)}>
+        <a class="text-center text-xs text-gray-600 underline dark:text-gray-300" href={resolve(`moach/${buble.projectId}/sales/manage/orders/${buble.orderId}`)}>
           {$t('lev.fulfill.openOrder')}
         </a>
       {:else}
-        <a class="text-center text-xs text-gray-600 underline dark:text-gray-300" href={resolve(`/moach/${buble.projectId}/sales/manage/orders`)}>
+        <a class="text-center text-xs text-gray-600 underline dark:text-gray-300" href={resolve(`moach/${buble.projectId}/sales/manage/orders`)}>
           {wave ? $t('lev.fulfill.openOrders') : $t('lev.fulfill.openOrder')}
         </a>
       {/if}

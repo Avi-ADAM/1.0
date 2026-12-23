@@ -24,9 +24,9 @@
   import IncomingInvites from '$lib/components/hub/opportunities/IncomingInvites.svelte';
 
   let peopleBox = $state<{ load: () => Promise<void> } | null>(null);
-  const prepared = $derived(parseInviteLink(page.url.searchParams));
+  const prepared = $derived(parseInviteLink(new URLSearchParams(page.url.search)));
   function closePrepared() {
-    goto('/hub/opportunities', { replaceState: true, noScroll: true, keepFocus: true });
+    goto('/hub/opportunities', { replace: true, reset: false });
   }
   function afterPrefs() {
     load();

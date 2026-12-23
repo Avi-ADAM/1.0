@@ -2,6 +2,7 @@
   import { t } from '$lib/translations';
 
 import { goto } from '$app/navigation';
+import { goToPath } from '$lib/func/goToPath';
   import { onMount } from 'svelte';
   import { Tour, TourTip } from 'svelte-tour';
 
@@ -88,9 +89,9 @@ function reg (){
   if ($lang && $lang == "he"){
     goto("/",)
   } else if ($lang == "en"){
-    goto("/en",)
+    goToPath("/en")
   } else if ($lang == "ar"){
-    goto("/ar",)
+    goToPath("/ar")
   } else {
     goto("/",)
   }

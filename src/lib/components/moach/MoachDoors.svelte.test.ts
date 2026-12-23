@@ -14,7 +14,7 @@ vi.mock('$lib/translations', () => ({
   isRtl: readable(true)
 }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 vi.mock('$lib/client/actionClient', () => ({ executeAction: vi.fn() }));
 vi.mock('$lib/translation/memberName', () => ({ nameOf: readable(() => '') }));
 

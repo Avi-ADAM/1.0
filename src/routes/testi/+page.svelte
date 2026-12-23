@@ -1,6 +1,7 @@
 <script>
   import { t } from '$lib/translations';
   import { goto } from "$app/navigation";
+  import { goToPath } from '$lib/func/goToPath';
   import Arrow from "$lib/celim/icons/arrow.svelte";
   import Spinner from '$lib/celim/Spinner.svelte';
   import LoginT from "$lib/func/telegram/loginT.svelte";
@@ -123,7 +124,7 @@ function change(lan){
 			<Spinner size="sm" />
 			{/if}
 			</button>
-			<button class="transition-all duration-300 text-barbi px-4 py-2 mx-2 my-4 text-2xl hover:text-slate-800 rounded-xl flex flex-row"onclick={()=>{goto(`${$lang == "he" ? "/hascama" : $lang == "ar" ? "/ar" : "/en"}`) 
+			<button class="transition-all duration-300 text-barbi px-4 py-2 mx-2 my-4 text-2xl hover:text-slate-800 rounded-xl flex flex-row"onclick={()=>{goToPath(`${$lang == "he" ? "/hascama" : $lang == "ar" ? "/ar" : "/en"}`) 
 			loading = true
 			fi = true
 		}}  class:button-perl={btnb ==  false} class:button-gold={btnb == true} onfocus={()=> btnb = true} onmouseover={()=>btnb = true} onmouseleave={()=> btnb = false}>{$t('home.cta.register')}

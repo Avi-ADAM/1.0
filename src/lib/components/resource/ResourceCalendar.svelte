@@ -77,14 +77,9 @@
   let gridModules = null;
 
   function loadGrid() {
-    gridModules ??= Promise.all([
-      import('@event-calendar/core'),
-      import('@event-calendar/day-grid'),
-      import('@event-calendar/time-grid'),
-      import('@event-calendar/interaction')
-    ]).then(([core, dayGrid, timeGrid, interaction]) => ({
-      Calendar: core.default,
-      plugins: [dayGrid.default, timeGrid.default, interaction.default]
+    gridModules ??= import('@event-calendar/core').then(({ Calendar, DayGrid, TimeGrid, Interaction }) => ({
+      Calendar,
+      plugins: [DayGrid, TimeGrid, Interaction]
     }));
     return gridModules;
   }

@@ -11,10 +11,10 @@
   import SveltyPicker from 'svelty-picker';
 
  const id = $props.id();
- let { outpot = $bindable<string | undefined>(), minDate } = $props<{
+ let { outpot = $bindable<string | undefined>(), minDate }: {
     outpot?: string | undefined;
     minDate?: CalendarDate;
- }>();
+ } = $props();
  let open = $state(false);
 const outputFormat = 'HH:mm dd/MM/yy';
    

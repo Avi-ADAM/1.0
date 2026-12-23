@@ -51,10 +51,10 @@
   );
 
   function setParam(key: string, value: string | null) {
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     if (value === null) url.searchParams.delete(key);
     else url.searchParams.set(key, value);
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    goto(url, { replace: true, reset: false });
   }
 
   function when(o: ShopOrder) {

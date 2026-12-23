@@ -23,7 +23,7 @@ vi.mock('socket.io-client', () => ({
 }));
 
 // Mock browser environment
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
   browser: true
 }));
 

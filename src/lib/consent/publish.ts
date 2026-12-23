@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { b64urlEncode } from '$lib/crypto/b64';
 import { ensureIdentity, type IdentityRecord } from '$lib/crypto/identity';
 import { ensureKemKeypair } from '$lib/space/e2e/kem';

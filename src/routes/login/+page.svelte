@@ -272,7 +272,7 @@
       class="auth-secondary google-button"
       href={googleHref}
       data-sveltekit-reload
-      data-sveltekit-preload-data="off"
+      data-sveltekit-preload-data="false"
     >
       <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
         <path

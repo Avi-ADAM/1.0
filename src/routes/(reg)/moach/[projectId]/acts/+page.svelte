@@ -31,9 +31,9 @@
   // another — would see an unchanged value and never reopen the dialog.
   function clearQuickCreateAction() {
     if (page.url.searchParams.get('action') !== 'createtask') return;
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     url.searchParams.delete('action');
-    void goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    void goto(url, { replace: true, reset: false });
   }
 
   function dismissCreate() {

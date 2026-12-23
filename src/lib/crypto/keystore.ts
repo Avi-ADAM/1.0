@@ -1,7 +1,7 @@
 // Thin IndexedDB wrapper for storing identity, events, and pending sync items.
 // CryptoKey objects are structured-cloned into IndexedDB and remain non-extractable.
 // No $app/* imports: the service worker loads this module (via swSign / swCosign),
-// and SvelteKit refuses to build a worker that imports $app/environment.
+// and SvelteKit refuses to build a worker that imports $app/env.
 
 const DB_NAME = 'freemates-crypto';
 const DB_VERSION = 3;

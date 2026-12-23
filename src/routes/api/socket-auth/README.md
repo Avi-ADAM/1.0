@@ -65,7 +65,7 @@ Socket.IO authentication uses cookies for automatic authentication. Currently, t
 ```svelte
 <script>
   import { socketClient } from '$lib/stores/socketClient';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   
   // Connect - JWT is read from cookie automatically
   if (browser && data?.id) {

@@ -76,6 +76,8 @@ function event(headers: Record<string, string> = {}) {
 }
 
 beforeEach(() => {
+  // spyOn on a live spy returns the same one, calls included.
+  vi.restoreAllMocks();
   h.env.TELEGRAM_WEBHOOK_SECRET = 'right-secret';
   h.handleUpdate = vi.fn(async () => {});
   h.sendToSer = vi.fn(async () => ({ data: { usersPermissionsUsers: { data: [] } } }));

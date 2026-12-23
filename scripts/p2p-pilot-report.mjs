@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Turn the P2P pilot's telemetry into the numbers docs/inprogress/PLAN_P2P_PILOT.md §3
  * decides on.

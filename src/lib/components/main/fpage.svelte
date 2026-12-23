@@ -54,7 +54,7 @@
   import { seedShares, PALETTE } from '$lib/components/main/splitSeed.js';
   import { Head } from 'svead';
   import { onMount } from 'svelte';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { track } from '$lib/analytics/track.js';
   import { homeCtaOf } from '$lib/analytics/homeCta.js';
   import { sitePageImage } from '$lib/seo/shareMeta.js';

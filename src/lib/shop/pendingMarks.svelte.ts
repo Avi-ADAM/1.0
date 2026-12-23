@@ -12,7 +12,7 @@
  * the order page back to the list, and a page that is being closed sends what
  * is still waiting (`keepalive`) instead of dropping it.
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { invalidate } from '$app/navigation';
 import { executeAction } from '$lib/client/actionClient';
 import type { OrderStatus, PrimaryAction, ShopOrder } from './manage.js';

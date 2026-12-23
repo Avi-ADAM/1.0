@@ -68,5 +68,5 @@ export async function GET({ url, cookies, fetch }) {
   // A `from` may be a path with no leading slash (`lev/123`); against this
   // route's own address it would resolve under /login/google/.
   const target = safeRedirectTarget(from, signInHome(cookies, DEFAULT_REDIRECT));
-  redirect(303, new URL(target, url.origin).href);
+  redirect(303, new URL(target, url.origin).href, { external: true });
 }

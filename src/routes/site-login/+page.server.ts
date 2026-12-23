@@ -44,6 +44,6 @@ export const actions: Actions = {
   default: async ({ url, locals, fetch }) => {
     const r = await check(url, locals.uid, fetch);
     if (r.ok === false) return fail(400, {});
-    redirect(303, siteLoginTarget(r.link, r.projectId, r.uid, r.tool.key, r.key));
+    redirect(303, siteLoginTarget(r.link, r.projectId, r.uid, r.tool.key, r.key), { external: true });
   }
 };

@@ -2,10 +2,11 @@
   import { fly } from 'svelte/transition';
   import { t, locale, isRtl} from '$lib/translations';
   import { goto } from '$app/navigation';
+  import { goToPath } from '$lib/func/goToPath';
   import { idPr } from '$lib/stores/idPr';
   import Spinner from '$lib/celim/Spinner.svelte';
-  import { browser, dev } from '$app/environment';
-  import { page } from '$app/stores';
+  import { browser, dev } from '$app/env';
+  import { page } from '$app/state';
   import { chatMessages, lastKnownOwn, loadChatAi, noteChatAi } from '$lib/stores/chatStore';
   import DemoRequest from '$lib/components/main/DemoRequest.svelte';
   import ChatComponents from '$lib/chat/ChatComponents.svelte';
@@ -14,7 +15,7 @@
 
   let { data } = $props();
   let user = $derived(data.uid ? true : false);
-  let isOnChatPage = $derived($page.url.pathname === '/chat');
+  let isOnChatPage = $derived(page.url.pathname === '/chat');
 
   let visible = $state(false);
 
@@ -115,7 +116,7 @@
           messages: apiMessages,
           userId: data.uid ?? null,
           lang: data.lang,
-          currentPath: $page.url.pathname,
+          currentPath: page.url.pathname,
           // Server-side conversation thread (Mastra memory) — same id as /chat,
           // so the popup and the full page continue one conversation.
           threadId: chatMessages.threadId(),
@@ -142,7 +143,7 @@
         });
       }
       if (responseData.navigation?.url) {
-        goto(responseData.navigation.url);
+        void goToPath(responseData.navigation.url);
         if (responseData.navigation?.idPr) {
           idPr.set(responseData.navigation.idPr);
         }

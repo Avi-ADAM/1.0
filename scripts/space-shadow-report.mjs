@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 /**
  * Turn the shadow-projection telemetry (A3, docs/inprogress/PLAN_DISTRIBUTED_EXECUTION.md)
  * into the T2 exit criterion, per pilot rikma: has it run long enough, on

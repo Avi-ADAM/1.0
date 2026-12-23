@@ -16,7 +16,7 @@
  * sentence. The catalog is ours, short, and reviewable as a list (§19).
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { normalizeForHash } from './normalize.js';
 
 const LOCALES = ['ar', 'ru', 'es', 'fr', 'zh', 'hi'] as const;

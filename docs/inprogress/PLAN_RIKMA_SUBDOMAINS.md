@@ -318,7 +318,7 @@ type BlockKey = 'cta' | 'about' | 'team' | 'values' | 'missions' | 'products';
   של 1lev1.com היום? Vercel מחייב את ה-nameservers שלו בשביל wildcard עם
   תעודה אוטומטית. אם ה-DNS אצל ספק אחר — האפשרויות: להעביר nameservers
   ל-Vercel; או להגיש את הסאב-דומיינים מה-VPS (adapter-node כבר קיים ב-
-  `svelte.config.js`) מאחורי nginx עם תעודת wildcard ב-DNS-01.
+  `kit.config.js`) מאחורי nginx עם תעודת wildcard ב-DNS-01.
 - רשומות קיימות (`api`, `consensus`, `agreement`, `meetings`, `dev`) הן רשומות
   מפורשות וגוברות על ה-wildcard — לא משתנות.
 

@@ -30,7 +30,7 @@
  * switched off, acquire returns null and no request is made.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
 import { openSpace, startAutoSync, spaceSyncEnabled, type SpaceReplica } from '$lib/space/spaceStore.svelte';

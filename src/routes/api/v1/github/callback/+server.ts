@@ -71,11 +71,11 @@ export const GET: RequestHandler = async ({ url, locals, cookies, fetch }) => {
       secure: url.protocol === 'https:',
       maxAge: Math.floor(STATE_TTL_MS / 1000)
     });
-    throw redirect(303, appInstallUrl(cfg, fresh.state.nonce));
+    throw redirect(303, appInstallUrl(cfg, fresh.state.nonce), { external: true });
   }
 
   const pick = pickToken ? `&pick=${encodeURIComponent(pickToken)}` : '';
-  throw redirect(303, `${back}?github=${outcome}${pick}`);
+  throw redirect(303, `${back}?github=${outcome}${pick}`, { external: true });
 
   async function settle(): Promise<string> {
     if (!locals.uid || String(locals.uid) !== state!.uid) return 'wrongUser';

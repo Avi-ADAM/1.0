@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
-vi.mock('$app/environment', () => ({ browser: true, dev: false, building: false, version: 'test' }));
+vi.mock('$app/env', () => ({ browser: true, dev: false, building: false, version: 'test' }));
 vi.mock('$app/state', () => ({ page: { data: { spaceSyncOff: false } } }));
 vi.mock('$lib/stores/socketClient', () => ({
   socketClient: { subscribeSpace: vi.fn(), unsubscribeSpace: vi.fn(), onSpaceChanged: () => () => {} }

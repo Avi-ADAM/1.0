@@ -102,6 +102,15 @@ a change to the contract changes all three.
 `api.1lev1.com` instance. Use `STRAPI_URL` from `src/lib/server/strapiUrl.js` in
 server code — never `import.meta.env.VITE_URL`.
 
+**SvelteKit 3** (since 2026-12-23). There is no `svelte.config.js`: the options are in
+`kit.config.js`, shared by `vite.config.js` and `vitest.config.js`. An environment variable
+read through `$env/dynamic/*` must be declared in `src/env.ts` — an undeclared one reads
+`undefined` with no error (`envDeclared.test.ts` catches it). A `redirect` that leaves this
+origin needs `{ external: true }`, and `goto` rejects an address with no page behind it:
+use `goToPath` (`$lib/func/goToPath`) for one that came from data. Files named `server.*`
+or `remote.*` are reserved. A module that opens a native handle on import (a database)
+must not do so while `building` — see `src/mastra/lib/storage.ts`.
+
 **Route groups** under `src/routes/`: `(reg)` = registered-user-only pages
 (`lev`, `moach`, `hub`, `me`, `onboard`, …); `(regandnon)` = public/mixed
 (`project`, `user`, `consensus`, `meeting`, …). `src/routes/api/` holds all

@@ -9,7 +9,7 @@
  * a lost "stopped" (a closed laptop) never leaves a ghost typing forever.
  */
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { socketClient } from '$lib/stores/socketClient';
 import { executeAction } from '$lib/client/actionClient';
 

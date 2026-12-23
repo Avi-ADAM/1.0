@@ -38,9 +38,9 @@
   let anyThreshold = $derived(products.some((p) => p.lowStockAt !== null));
 
   function setFilter(f: StockFilter) {
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     url.searchParams.set('f', f);
-    goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    goto(url, { replace: true, reset: false });
   }
 
   let sheetOpen = $state(false);

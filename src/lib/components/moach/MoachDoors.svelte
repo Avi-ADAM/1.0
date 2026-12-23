@@ -8,7 +8,7 @@
   doors are small circles in the colours they have on the rikma's home.
 -->
 <script lang="ts">
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { t } from '$lib/translations';
   import { untrack } from 'svelte';
   import { navOf, doorOfTool, doorTarget, type Door } from '$lib/moach/nav';

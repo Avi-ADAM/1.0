@@ -19,6 +19,6 @@ export const GET: RequestHandler = async ({ params, fetch, locals, setHeaders })
   const back = `/e/${encodeURIComponent(params.token)}`;
   if (!res?.success) redirect(303, back);
   const target = res.data?.url;
-  if (typeof target === 'string' && /^https?:\/\//.test(target)) redirect(303, target);
+  if (typeof target === 'string' && /^https?:\/\//.test(target)) redirect(303, target, { external: true });
   redirect(303, `${back}?notYet=${encodeURIComponent(String(res.data?.reason ?? 'upcoming'))}`);
 };

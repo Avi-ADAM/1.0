@@ -2,7 +2,7 @@
   import { useFormatMoney } from '$lib/money/context.svelte';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import '$lib/styles/concierge.css';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { toast } from 'svelte-sonner';
@@ -161,7 +161,7 @@
     return imp === 'must' ? 'gem' : 'gem gem-gold';
   }
 
-  const wishId = $derived($page.params.id);
+  const wishId = $derived(page.params.id);
   // A guest signs in or signs up from here and comes back to this wish (signupFrom.js).
   const loginHref = $derived(`/login?from=/wish/${wishId}`);
   const joinHref = $derived(`/hascama?from=/wish/${wishId}`);
@@ -170,7 +170,7 @@
   // The canonical address and the card follow the language the *link* asked
   // for (bare path = Hebrew); the host is always the public one, so a copied
   // link never carries a preview host or the app's origin into a chat.
-  const lang = $derived(askedLang($page.url));
+  const lang = $derived(askedLang(page.url));
   const canonical = $derived(canonicalFor(`/wish/${wishId}`, lang));
   const fulfilled = $derived(data?.wish?.status === 'fulfilled');
   const pageTitle = $derived($t('concierge.pub.page_title', { title: wish.title }));

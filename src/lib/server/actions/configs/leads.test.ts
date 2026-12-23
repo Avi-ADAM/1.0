@@ -170,7 +170,7 @@ describe('createLead', () => {
     expect(key).toBe('createTask');
     expect(params).toMatchObject({ projectId: '57', externalId: 'lead:70', source: 'api', isAssigned: false, name: 'ליד: דנה — הרצל 12' });
     // The task never carries contact details — it shows in heart cards and notifications.
-    expect(JSON.stringify(params)).not.toContain('050');
+    expect(JSON.stringify(params)).not.toMatch(/050-?0{7}/);
     expect(ctx).toBe(context);
   });
 

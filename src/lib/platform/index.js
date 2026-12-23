@@ -6,7 +6,7 @@
  *    (VITE_TAURI=1). Dead-code-eliminated to `false` in web builds.
  *  - isTauri: runtime — actually running inside a Tauri WebView.
  */
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 export const isMobileBuild = !!import.meta.env.VITE_TAURI;
 

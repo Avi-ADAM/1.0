@@ -9,7 +9,7 @@
 // a valid signature; Phase 2 will swap the action's storage path entirely.
 // Until then: belt + suspenders. Both happen.
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import type { ConsentSpec } from '$lib/server/actions/types';
 import type { ConsentEvent, ActionName } from '$lib/consent/event';
 

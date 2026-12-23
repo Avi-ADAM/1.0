@@ -112,7 +112,7 @@
       >
       <a
         class="rounded-xl border border-gray-300 py-2 text-center text-sm font-semibold dark:border-gray-600"
-        href={resolve(`/moach/${buble.projectId}/sales/manage/fulfillment?step=${buble.stepId}`)}>{$t('lev.fulfillRule.counter')}</a
+        href={resolve(`moach/${buble.projectId}/sales/manage/fulfillment?step=${buble.stepId}`)}>{$t('lev.fulfillRule.counter')}</a
       >
       <p class="text-center text-xs text-gray-600 dark:text-gray-300">{$t('lev.fulfillRule.noReject')}</p>
     </div>

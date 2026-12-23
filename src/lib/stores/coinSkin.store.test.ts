@@ -4,7 +4,7 @@ import { get } from 'svelte/store';
 // `levStores` and `theme` both branch on `browser`; happy-dom gives us a real
 // window, so tell them we are in one — otherwise the theme never reaches the
 // store and every assertion below passes trivially.
-vi.mock('$app/environment', () => ({ browser: true, dev: true, building: false }));
+vi.mock('$app/env', () => ({ browser: true, dev: true, building: false }));
 
 /*
  * The rule this covers: the coins' face is the *theme's* until the member picks

@@ -25,9 +25,10 @@ onMessage(messaging, (payload) => {
   import { locale, isRtl, t } from '$lib/translations';
   import { dirOf } from '$lib/translations/dir.js';
   import { goto, beforeNavigate, invalidate } from '$app/navigation';
+  import { goToPath } from '$lib/func/goToPath';
   import { startSwReadCache, tellSwOwner } from '$lib/offline/swBridge';
   import { navigating, page } from '$app/state';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import SessionExpiredBanner from '$lib/components/screens/SessionExpiredBanner.svelte';
   import OfflineBanner from '$lib/components/screens/OfflineBanner.svelte';
   import MobileFooter from '$lib/components/footer/mobileFooter.svelte';
@@ -230,10 +231,10 @@ onMessage(messaging, (payload) => {
       let user;
       if ($lang != 'he' && $lang != 'ar' && x == null && user == 0) {
         console.log('after', $lang);
-        goto('/en');
+        goToPath('/en');
       } else if ($lang == 'ar' && x == null && user == 0) {
         console.log('Registration', $lang);
-        goto('/ar');
+        goToPath('/ar');
       }
     }
 
@@ -303,7 +304,7 @@ onMessage(messaging, (payload) => {
           // rikma's vote page, the heart filtered to it) — one button each, so
           // the member picks. The words come labelled from the server.
           const links = Array.isArray(notification.links) ? notification.links : [];
-          const button = (l) => ({ label: pick(l.label), onClick: () => goto(l.href) });
+          const button = (l) => ({ label: pick(l.label), onClick: () => goToPath(l.href) });
           const url = notification.metadata?.url;
           toast.info(title, {
             description: body,
@@ -315,7 +316,7 @@ onMessage(messaging, (payload) => {
                     label: $t('common.buttons.view'),
                     // A legacy url may be a bare segment ('lev'); from any page
                     // other than / that would resolve relative to it.
-                    onClick: () => goto(String(url).startsWith('/') ? url : `/${url}`)
+                    onClick: () => goToPath(String(url).startsWith('/') ? url : `/${url}`)
                   }
                 : undefined,
             cancel: links[1] ? button(links[1]) : undefined

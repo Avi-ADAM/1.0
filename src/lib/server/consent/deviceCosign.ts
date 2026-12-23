@@ -9,7 +9,7 @@
 
 import { env } from '$env/dynamic/private';
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { dev } from '$app/environment';
+import { dev } from '$app/env';
 import { spaceSyncIsOff } from '$lib/space/syncFlag';
 import {
   buildCosignRequests,

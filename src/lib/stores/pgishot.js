@@ -1,7 +1,7 @@
 import { sendToSer } from "$lib/send/sendToSer.js";
 import { writable, get } from "svelte/store";
 import { socketClient } from './socketClient';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { t as translateStore } from '$lib/translations';
 
 // Stores

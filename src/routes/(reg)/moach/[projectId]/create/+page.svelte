@@ -258,11 +258,11 @@
   function clearQuickCreateAction() {
     const action = page.url.searchParams.get('action');
     if (action !== 'createmission' && action !== 'createresource') return;
-    const url = new URL(page.url);
+    const url = new URL(page.url.href);
     url.searchParams.delete('action');
     // Not `replaceState`: it leaves `page.url` stale, so the next Quick Create
     // (same `?action=`) would not change what the consumer effect reads.
-    void goto(url, { replaceState: true, noScroll: true, keepFocus: true });
+    void goto(url, { replace: true, reset: false });
   }
 
   function closeM() {
@@ -307,12 +307,12 @@
     addN = false;
     resourcePrefill = null;
     try {
-      const here = new URL(page.url);
+      const here = new URL(page.url.href);
       here.search = boardId ? `?board=${encodeURIComponent(String(boardId))}` : '';
       if (here.href !== page.url.href) {
-        await goto(here, { replaceState: true, noScroll: true, keepFocus: true });
+        await goto(here, { replace: true, reset: false });
       }
-      await goto(href, { invalidateAll: true });
+      await goto(href, { refreshAll: true });
     } finally {
       openingCreated = false;
     }

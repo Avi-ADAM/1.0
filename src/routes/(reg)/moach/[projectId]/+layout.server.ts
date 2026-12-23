@@ -26,7 +26,7 @@ export const load: LayoutServerLoad = async ({ params, fetch, depends }) => {
   const projectData = res.data.project?.data;
 
   if (!me?.id) {
-    throw error(401, { message: 'Unauthorized', code: 'auth' });
+    throw error(401, 'Unauthorized', { code: 'auth' });
   }
   if (!projectData) {
     throw error(404, 'Project not found');

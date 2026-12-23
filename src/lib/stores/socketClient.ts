@@ -24,7 +24,7 @@
 
 import { writable, get } from 'svelte/store';
 import { io, type Socket } from 'socket.io-client';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { onBackOnline } from './network';
 
 /**

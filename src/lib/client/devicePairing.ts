@@ -7,7 +7,7 @@
 //                    approvePairing(code) — signs a DeviceCert locally and
 //                    submits it; the server verifies + registers.
 
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { b64urlEncode } from '$lib/crypto/b64';
 import { ensureIdentity, loadIdentity } from '$lib/crypto/identity';
 import { signCanonical } from '$lib/crypto/sign';

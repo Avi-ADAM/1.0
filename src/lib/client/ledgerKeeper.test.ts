@@ -12,7 +12,7 @@ const h = vi.hoisted(() => ({
   found: vi.fn(async (..._a: any[]) => 'done')
 }));
 
-vi.mock('$app/environment', () => ({ browser: true }));
+vi.mock('$app/env', () => ({ browser: true }));
 vi.mock('$lib/send/sendToSer.js', () => ({
   sendToSer: async () =>
     h.ids

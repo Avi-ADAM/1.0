@@ -29,6 +29,9 @@ const at = (...paths) =>
  * @type {Record<string, RegExp[]>}
  */
 export const ROUTED = {
+    // What an action answers the person who ran it. No page can read it (index.js leaves
+    // it out), so it is gated to nowhere: a `$t('server.…')` in a component fails check:i18n.
+    server: [],
     // The installed app's shortcuts and screenshot captions. Read on the server only
     // ($lib/server/pwa/manifest.ts); gated to the manifest so no page downloads it.
     pwa: at('/manifest-'),

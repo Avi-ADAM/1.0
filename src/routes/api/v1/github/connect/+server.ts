@@ -64,12 +64,12 @@ export const GET: RequestHandler = async ({ url, locals, cookies, fetch }) => {
   // callback with that installation's id, straight to the picker. Pressing back
   // instead loses nothing: they came to change something and chose not to.
   if (intent === 'install' && url.searchParams.get('manage') === '1') {
-    throw redirect(303, appInstallUrl(cfg, state.nonce));
+    throw redirect(303, appInstallUrl(cfg, state.nonce), { external: true });
   }
 
   const authorize = new URL('https://github.com/login/oauth/authorize');
   authorize.searchParams.set('client_id', cfg.clientId);
   authorize.searchParams.set('redirect_uri', `${url.origin}/api/v1/github/callback`);
   authorize.searchParams.set('state', state.nonce);
-  throw redirect(303, authorize.toString());
+  throw redirect(303, authorize.toString(), { external: true });
 };
