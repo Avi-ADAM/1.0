@@ -144,6 +144,7 @@
 | מסמך | מה נשאר |
 | - | - |
 | **[PLAN_DISTRIBUTED_EXECUTION](./inprogress/PLAN_DISTRIBUTED_EXECUTION.md)** | **נקודת הכניסה:** מה פועל לכל הרקמות, מה הלאה, ומתג הכיבוי. היומן הישן: [PLAN_DISTRIBUTED_EXECUTION_FULL](./inprogress/PLAN_DISTRIBUTED_EXECUTION_FULL.md) |
+| **[PLAN_VALUE_LEDGER](./inprogress/PLAN_VALUE_LEDGER.md)** | פנקס הערך: שרשרת מספרים שממנה כל מכשיר מחשב שווי, כסף וכמה מגיע לכל חבר, וסדר שלבים אחד עם PLAN_OWN_DATA_LAYER. V1 (האישור חותם על המספרים) בנוי; נשארו V2–V4 |
 | [PLAN_S2_SUPPORTED_SERVER](./inprogress/PLAN_S2_SUPPORTED_SERVER.md) | F1–F4 בנויים. F5 (דפים מהשרשרת) ו-F6 (היפוך הכתיבה) פתוחים |
 | [PLAN_T9_SOCIAL_RECOVERY](./inprogress/PLAN_T9_SOCIAL_RECOVERY.md) | T9a ו-T9b בנויים; `RECOVERY_ENFORCE` כבוי. T9c נדחה |
 | [PLAN_P2P_PILOT](./inprogress/PLAN_P2P_PILOT.md) | בנוי; המדידה עצמה עוד לא סוכמה |

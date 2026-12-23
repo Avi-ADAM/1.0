@@ -22,10 +22,11 @@ function unwrapTimerResult(res) {
  * @param {string} actionType - 'timerStart', 'timerStop', or 'timerSave'
  * @param {Object} params - Action parameters
  * @param {Function} [fetchFn] - Optional fetch function
- * @param {{ timeoutMs?: number, via?: string }} [options] - `timeoutMs` gives up on an answer
+ * @param {{ timeoutMs?: number, via?: string, shown?: { hours?: unknown, perhour?: unknown } }} [options] - `timeoutMs` gives up on an answer
  *   that never comes, so the caller can show an error instead of a ⏳ that
  *   spins forever. Only for actions that are safe to retry. `via` names the
- *   channel of a server-side caller ($lib/consent/cosign COSIGN_VIAS).
+ *   channel of a server-side caller ($lib/consent/cosign COSIGN_VIAS). `shown` is
+ *   the hours and value the member saw, for the signature on a save.
  * @returns {Promise<Object|null>} - The resulting data or null on failure
  */
 async function executeTimerAction(actionType, params, fetchFn = null, options = {}) {
@@ -80,7 +81,7 @@ async function executeTimerAction(actionType, params, fetchFn = null, options = 
       // it here (A2 batch 2, time.tick). Fire-and-forget; never blocks the clock.
       if (browser) {
         import('$lib/client/shadowSignRegistry')
-          .then(({ shadowSignForAction }) => shadowSignForAction(actionType, params, result.data))
+          .then(({ shadowSignForAction }) => shadowSignForAction(actionType, params, result.data, options.shown))
           .catch(() => {});
       }
       return result.data;
@@ -234,6 +235,27 @@ export async function stopTimer(timer, fetch, isSer = false, projectId = '', use
 }
 
 /**
+ * What an hour on this row of the timers store is worth: the value stamped on the
+ * running timer, else the mission's — the server's own order ($lib/timers/rate).
+ * undefined when the store does not know, so nobody signs a guessed price.
+ * @param {any} row - a row of the timers store
+ */
+export function reportedRate(row) {
+  const a = row?.attributes;
+  return a?.activeTimer?.data?.attributes?.rate ?? a?.perhour ?? undefined;
+}
+
+/**
+ * What an hour of one of my missions is worth today, from the timers store — for a
+ * report that opens a timer of its own (a finished shift, a GitHub claim).
+ * @param {any[] | null | undefined} rows
+ * @param {unknown} missionId
+ */
+export function missionRate(rows, missionId) {
+  return rows?.find?.((r) => String(r?.mId) === String(missionId))?.attributes?.perhour ?? undefined;
+}
+
+/**
  * Saves the timer and updates the mission with total hours
  * @param {Object} timer - The timer object (from store)
  * @param {string} missionID - Mission ID
@@ -315,7 +337,10 @@ export async function saveTimer(timer, missionID, fetch, isSer = false, tasks = 
 
     // Retry-safe since timerSave refuses a timer that is saved or still being
     // saved, so a save that never answers can be given up on.
-    return await executeTimerAction('timerSave', params, fetch, { timeoutMs: 60000 });
+    return await executeTimerAction('timerSave', params, fetch, {
+      timeoutMs: 60000,
+      shown: { hours: sessionHours, perhour: reportedRate(timer) }
+    });
   } catch (error) {
     console.error("Error in saveTimer:", error);
     return null;

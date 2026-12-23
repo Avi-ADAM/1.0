@@ -856,6 +856,20 @@ const SCENARIOS: Scenario[] = [
     ]
   },
   {
+    name: 'hours-approval-terms',
+    projectId: 'p-7',
+    description:
+      'SPEC §6.8: a yes on work hours carries `terms` — whole minutes, the value of an hour, and the amount in agorot as a decimal string. h03 is the reporter\'s own yes on round 0, h04 a counter (a yes on the next round, on other hours), h05 the reporter\'s yes on it. h06 is a vote without terms, as every vote before V1. No reducer reads `terms`: the state is the one the same votes give without it.',
+    steps: [
+      { label: 'h01', actor: 'alice', action: 'project.join', subject: ['project', 'p-7'], t: 0, parents: [] },
+      { label: 'h02', actor: 'bob', action: 'project.join', subject: ['project', 'p-7'], t: 1000 },
+      { label: 'h03', actor: 'bob', action: 'mission.approve.vote', subject: ['finiapruval', 'fa-7'], predicate: { what: true, order: 0, terms: { minutes: 480, perhour: 62.5, amount: '50000' } }, t: 2000 },
+      { label: 'h04', actor: 'alice', action: 'mission.approve.vote', subject: ['finiapruval', 'fa-7'], predicate: { what: true, why: '⇄ 8→5.333333 | two sessions overlap', order: 1, terms: { minutes: 320, perhour: 62.5, amount: '33333' } }, t: 3000 },
+      { label: 'h05', actor: 'bob', action: 'mission.approve.vote', subject: ['finiapruval', 'fa-7'], predicate: { what: true, order: 1, terms: { minutes: 320, perhour: 62.5, amount: '33333' } }, t: 4000 },
+      { label: 'h06', actor: 'alice', action: 'mission.approve.vote', subject: ['finiapruval', 'fa-8'], predicate: { what: true, order: 0 }, t: 5000 }
+    ]
+  },
+  {
     name: 'format-v2-mixed',
     projectId: 'p-5',
     formatV2: true,

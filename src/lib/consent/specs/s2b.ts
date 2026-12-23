@@ -14,6 +14,7 @@
 import type { ConsentSpec } from '$lib/server/actions/types';
 import { addVoteConsentSpec } from './addVote';
 import { encodeCounter } from '$lib/finiapruval/rounds';
+import { agreedTerms, finishTerms, type RecordedWork, type ShownWork, type WorkTerms } from './workTerms';
 import {
   isAmendPath,
   projectAmendConsentSpec,
@@ -25,7 +26,9 @@ export type ShadowSignJob = { spec: ConsentSpec; params: Record<string, unknown>
 
 export type ShadowJobDeriver = (
   params: Record<string, unknown>,
-  resultData: Record<string, unknown>
+  resultData: Record<string, unknown>,
+  /** the hours and value on the member's screen — hours approvals only (./workTerms) */
+  shown?: ShownWork
 ) => ShadowSignJob[];
 
 // ---------------------------------------------------------------- mission
@@ -222,7 +225,10 @@ export const finiapruvalVoteConsentSpec: ConsentSpec = {
     why: params.why != null && params.why !== '' ? String(params.why) : undefined,
     // The negotiation round the vote was cast on ($lib/finiapruval/rounds.ts):
     // a counter re-opens signing at round+1, and dedupe folds by order.
-    order: typeof params.round === 'number' ? params.round : 0
+    order: typeof params.round === 'number' ? params.round : 0,
+    // The hours, value and amount this yes stands behind (./workTerms, SPEC §6.8).
+    // Absent on a vote whose screen and record disagreed, and on every vote before V1.
+    terms: params.vote === true ? (params.terms as WorkTerms | undefined) : undefined
   })
 };
 
@@ -275,6 +281,19 @@ function idList(x: unknown): string[] {
 }
 
 /**
+ * Whoever reports hours says yes to their own report: the server stores that yes
+ * on round 0 when it opens the approval, and this signs it. Without it a unanimous
+ * approval is always one signature short on the chain.
+ */
+function reporterYes(projectId: unknown, finiapruvalId: unknown, terms: WorkTerms | undefined): ShadowSignJob[] {
+  const id = str(finiapruvalId);
+  if (!id) return []; // a rikma of one files straight away: there is no approval to sign
+  return [{ spec: finiapruvalVoteConsentSpec, params: { projectId, finiapruvalId: id, vote: true, round: 0, terms } }];
+}
+
+const recordedOf = (result: Record<string, unknown>) => result.terms as RecordedWork | undefined;
+
+/**
  * actionKey → jobs. Only S2b actions live here — addVote / createSale /
  * counterSaleClaim keep their existing per-call-site signing (adding them
  * here would double-sign).
@@ -296,15 +315,17 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
     }];
   },
 
-  completeMission: (params, result) => {
+  completeMission: (params, result, shown) => {
     if (params.missionId == null) return [];
     // The client call site doesn't know the project; the action result does
     // — inject it so the shadow event routes into the project's Space.
     const projectId = str(result.projectId);
-    return [{
-      spec: completeMissionConsentSpec,
-      params: projectId ? { ...params, projectId } : params
-    }];
+    return [
+      { spec: completeMissionConsentSpec, params: projectId ? { ...params, projectId } : params },
+      ...(result.createdType === 'finiapruval'
+        ? reporterYes(projectId, result.createdId, finishTerms(shown, recordedOf(result)))
+        : [])
+    ];
   },
 
   createHaluka: (params, result) => {
@@ -462,7 +483,7 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
     return jobs;
   },
 
-  closeFiniapruval: (params, result) => {
+  closeFiniapruval: (params, result, shown) => {
     const finiapruvalId = str(params.finiapruvalId);
     // alreadyArchived: nothing was recorded, so nothing is signed.
     if (!finiapruvalId || result.success !== true || result.alreadyArchived) return [];
@@ -474,7 +495,8 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
         finiapruvalId,
         vote: params.vote === true,
         why: params.why,
-        round: typeof result.round === 'number' ? result.round : 0
+        round: typeof result.round === 'number' ? result.round : 0,
+        terms: agreedTerms(shown, recordedOf(result))
       }
     }];
     const stageId = str(result.missionStageId);
@@ -487,7 +509,7 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
     return jobs;
   },
 
-  counterFiniapruval: (params, result) => {
+  counterFiniapruval: (params, result, shown) => {
     // F3 batch 2: a counter is the proposer's YES on the next round — proposing
     // a version is agreeing to it ($lib/finiapruval/rounds). Same event, same
     // dedupe, as a vote cast through closeFiniapruval; its `why` is the very
@@ -504,10 +526,25 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
         finiapruvalId,
         vote: true,
         why: encodeCounter({ from: data.from, to: data.hours, note: params.note }),
-        round
+        round,
+        // The hours are the ones the member typed; the value is the one on the card.
+        terms: agreedTerms({ hours: params.hours, perhour: shown?.perhour }, recordedOf(data))
       }
     }];
   },
+
+  // ── hours reports (V1) ──────────────────────────────────────────────────
+  // Three doors open the same approval: a saved timer, a finished shift, a claim
+  // for GitHub work.
+
+  timerSave: (params, result, shown) =>
+    reporterYes(params.projectId, result.finiapruvalId, agreedTerms(shown, recordedOf(result))),
+
+  logShiftHours: (_params, result, shown) =>
+    reporterYes(result.projectId, result.finiapruvalId, agreedTerms(shown, recordedOf(result))),
+
+  claimGithubWork: (params, result, shown) =>
+    reporterYes(params.projectId, result.finiapruvalId, agreedTerms(shown, recordedOf(result))),
 
   timerStop: (params) => {
     const timerId = str(params.timerId);

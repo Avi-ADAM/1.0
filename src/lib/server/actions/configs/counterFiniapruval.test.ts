@@ -122,6 +122,14 @@ describe('counterFiniapruval — the version I would sign', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
+  it('answers with the version it recorded: what the member’s device may sign', async () => {
+    const w = world();
+    const countered = await asCounter(w, '2', 3);
+    expect(countered.data).toMatchObject({ order: 1, terms: { hours: 3, perhour: 100 } });
+    // a vote after the counter is cast on the new hours, whatever the voter's card still shows
+    expect(await asVote(w, '3')).toMatchObject({ closed: false, round: 1, terms: { hours: 3, perhour: 100 } });
+  });
+
   it('opens the next round with the new hours, and the proposer signs it', async () => {
     const w = world();
     const out: any = await asCounter(w, '2', 3);

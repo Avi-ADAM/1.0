@@ -12,6 +12,9 @@
   import { executeAction } from '$lib/client/actionClient';
   import { CLAIM_MAX_HOURS } from '$lib/github/pulls';
   import type { Contribution } from '$lib/github/contributions';
+  import { get } from 'svelte/store';
+  import { timers } from '$lib/stores/timers';
+  import { missionRate } from '$lib/func/timers.js';
 
   let { projectId }: { projectId: string } = $props();
 
@@ -101,7 +104,7 @@
       kind: c.kind,
       hours: Number(hours),
       note
-    });
+    }, { shown: { hours: Number(hours), perhour: missionRate(get(timers), missionId) } });
     submitting = false;
     if (res.success) {
       claimedNow = { ...claimedNow, [keyOf(c)]: (res.data as any)?.filed ?? 'approval' };

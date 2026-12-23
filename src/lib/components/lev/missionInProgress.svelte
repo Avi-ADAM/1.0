@@ -436,7 +436,10 @@
         why: why ?? '',
         what: newwhat ? String(newwhat) : undefined,
         hoursdon: hoursdon
-      }, { showErrorToast: false }); // the dialog shows its own error (error1)
+      }, {
+        showErrorToast: false, // the dialog shows its own error (error1)
+        shown: { hours: hoursdon, perhour }
+      });
       console.log('completeMission action result', result);
 
       if (!result.success) {

@@ -144,7 +144,13 @@ const logShiftHours: ActionExecutionHandler = async (params, context) => {
   );
   if (!saved?.success) throw new Error(saved?.error?.message ?? 'Saving the hours failed');
   await updateAssignment(exec, a.id, { state: 'done' });
-  return { data: { logged: true, timerId, hours, projectId, missionId: a.mesimabetahalichId }, updateStrategy: { type: 'fullRefresh' } };
+  // The approval it opened and what was filed: the reporter's device signs them
+  // ($lib/consent/specs/workTerms).
+  const { finiapruvalId = null, terms } = (saved.data ?? {}) as Record<string, any>;
+  return {
+    data: { logged: true, timerId, hours, projectId, missionId: a.mesimabetahalichId, finiapruvalId, terms },
+    updateStrategy: { type: 'fullRefresh' }
+  };
 };
 
 export const logShiftHoursConfig: ActionConfig = {

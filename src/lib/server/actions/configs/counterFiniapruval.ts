@@ -25,6 +25,7 @@ import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { calcDeadlineMs, voteUrl } from './actionUtils.js';
 import { roundHours } from '$lib/timers/precision.js';
+import { resolveRate } from '$lib/timers/rate.js';
 import {
   encodeCounter,
   hasSigned,
@@ -181,9 +182,22 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     }
   }
 
+  // The version on the table now — signed by the proposer's device if their card
+  // showed the same value ($lib/consent/specs/workTerms). Same rate rule as the vote.
+  const perhour = resolveRate(
+    fa.perhour,
+    fa.timer?.data?.attributes?.rate,
+    fa.mesimabetahalich?.data?.attributes?.perhour
+  );
   return {
     success: true,
-    data: { finiapruvalId: String(finiapruvalId), hours: newHours, from: current, order: newOrder },
+    data: {
+      finiapruvalId: String(finiapruvalId),
+      hours: newHours,
+      from: current,
+      order: newOrder,
+      terms: { hours: newHours, perhour }
+    },
     updateStrategy: { type: 'none' as const }
   };
 };

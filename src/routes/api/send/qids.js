@@ -780,11 +780,11 @@ const qids_base = {
               telegramId
               lang 
               mesimabetahaliches(filters:{ and: [ { finnished:{ne: true },forappruval: { ne: true } }, ${NOT_ARCHIVED} ] }) {data{id
-               attributes{name stname timer howmanyhoursalready hoursassinged
+               attributes{name stname timer howmanyhoursalready hoursassinged perhour
               users_permissions_user{data{id}}
               acts{data{id attributes{shem myIshur link hashivut valiIshur des dateF dateS status naasa}}}
                activeTimer{data{id
-                attributes{start totalHours timers{start stop} acts{data{id}} isActive saved saveText saveLinks
+                attributes{start totalHours rate timers{start stop} acts{data{id}} isActive saved saveText saveLinks
                 saveFiles{data{id attributes{url name mime size}}}}}}
                 project{data{id attributes{projectName profilePic{data{attributes{formats url}}}}}} }}}
             }

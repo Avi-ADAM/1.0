@@ -176,7 +176,7 @@ describe('timerSave — the same hours are never filed twice', () => {
 
   it('says where the hours went', async () => {
     const res = await handler({ ...baseParams }, context, { strapi: fakeStrapi() });
-    expect(res).toMatchObject({ success: true, missionId: '42', filed: 'finnishedMission' });
+    expect(res).toMatchObject({ success: true, missionId: '42', filed: 'finnishedMission', terms: { hours: 2, perhour: 100 } });
   });
 });
 

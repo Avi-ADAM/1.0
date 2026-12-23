@@ -10,11 +10,13 @@ import { readable } from 'svelte/store';
  */
 
 const noop = () => {};
+const shadowSignForAction = vi.fn();
 const toast = { success: vi.fn(), error: vi.fn(), message: vi.fn() };
 
 // happy-dom has no Web Animations; the dialog's `fly` would call element.animate.
 vi.mock('svelte/transition', () => ({ fly: () => ({ duration: 0 }) }));
 vi.mock('svelte-sonner', () => ({ toast }));
+vi.mock('$lib/client/shadowSignRegistry', () => ({ shadowSignForAction }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), invalidateAll: vi.fn() }));
 vi.mock('$app/state', () => ({ page: { url: new URL('http://localhost/lev') } }));
 vi.mock('$lib/translations', () => ({
@@ -138,6 +140,9 @@ describe('fiappru — disagreeing is a counter, never a veto', () => {
     });
     await waitFor(() => expect(onDecline).toHaveBeenCalledWith({ ani: 'fini', coinlapach: 'fiapp-77', finalized: false }));
     expect(toast.success).toHaveBeenCalled();
+    // the device signs at the value the card showed
+    await waitFor(() => expect(shadowSignForAction).toHaveBeenCalled());
+    expect(shadowSignForAction.mock.calls[0][3]).toEqual({ perhour: 100 });
   });
 
   it('shows the server’s own words when the counter is refused, and keeps the form', async () => {

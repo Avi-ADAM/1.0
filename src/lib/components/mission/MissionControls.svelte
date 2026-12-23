@@ -351,7 +351,7 @@
           why: why ?? '',
           what: uploadedId ? String(uploadedId) : undefined
         },
-        { showErrorToast: false }
+        { showErrorToast: false, shown: { hours: accruedHours, perhour } }
       );
       if (!result.success) throw new Error(result.error?.message ?? 'failed');
       finishOpen = false;

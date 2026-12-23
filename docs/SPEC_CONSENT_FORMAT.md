@@ -309,6 +309,20 @@ escType(s) = esc(s), then every : becomes \:
   רושמת אותו; לפני שהשרשרת תהיה המקור, השלב צריך QuorumProof.
 - vector: `events.json › split-settled`.
 
+### 6.8 המספרים שאישור שעות עומד מאחוריהם — `terms` (V1 של PLAN_VALUE_LEDGER, דצמבר 2026)
+
+`mission.approve.vote` על `finiapruval:<id>`: ‏`predicate = { what, why?, order, terms? }`,
+‏`terms = { minutes, perhour, amount }`. מקור יחיד: `src/lib/consent/specs/workTerms.ts`.
+
+- **`minutes`** = מספר שלם ≥ 0. **`perhour`** = שווי שעה, מספר ≥ 0. **`amount`** = אגורות, מחרוזת של
+  מספר שלם, במטבע הרקמה: `round(h × perhour × 100)`, כש-`h` הוא `minutes / 60` מעוגל ל-6 ספרות (‏`workValue`).
+- **נחתם מה שהוצג לחבר**, ורק אם השרת רשם אותו דבר. כשהם לא זהים `terms` חסר, וההצבעה תקפה כמו
+  כל הצבעה בלי `terms`. ‏`terms` קיים רק עם `what: true`.
+- **בסיום משימה** `minutes` הוא מה שעוד לא דווח קודם, לרוב 0, ולא סך השעות של המשימה.
+- **`order: 0` של מי שדיווח** הוא ה"כן" שלו על הדיווח שלו. הצעה נגדית היא "כן" בסבב הבא על שעות אחרות.
+- אף reducer לא קורא את `terms`: ה-state וה-root זהים עם השדה ובלעדיו. קורא לא דוחה אירוע בגללו.
+- vector: `events.json › hours-approval-terms`.
+
 ## 7. State root
 
 `src/lib/consent/stateRoot.ts`. שתי גרסאות, תקפות לנצח: **v2**, ו-**v3** (B5) = v2 בלי

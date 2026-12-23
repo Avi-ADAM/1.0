@@ -57,8 +57,9 @@ type ChainEvent = { action: string; subject: { type: string; id: string }; predi
  * In signing order: an approval's timeout before its mission.approve. Only
  * approvals that belong to the chain are signed: someone voted on it there, or
  * it was opened after the rikma's opening state (genesis). The second half is
- * the pure silence case — the submitter's own consent is not an event, so when
- * nobody else answers there is no vote to find. One that closed before the
+ * the pure silence case: a report from the browser signs its own yes (s2b,
+ * reporterYes), but one from Telegram or MCP does not, so when nobody else
+ * answers there may be no vote to find. One that closed before the
  * rikma was on the chain has nothing there to close.
  *
  * mission.approve also needs the mission's completion (or a vote) on the

@@ -32,6 +32,7 @@
 
 import { browser } from '$app/env';
 import { invalidate } from '$app/navigation';
+import type { ShownWork } from '$lib/consent/specs/workTerms';
 
 // ============================================================================
 // Type Definitions
@@ -82,6 +83,10 @@ export interface ExecuteActionOptions {
 
   /** Show error toast notification */
   showErrorToast?: boolean;
+
+  /** The hours and hourly value on the screen when the member pressed: what their
+   *  device signs for an hours report ($lib/consent/specs/workTerms). Not sent. */
+  shown?: ShownWork;
 }
 
 // ============================================================================
@@ -1053,7 +1058,7 @@ export async function executeAction<K extends ActionKey>(
     if (browser) {
       import('./shadowSignRegistry')
         .then(({ shadowSignForAction }) =>
-          shadowSignForAction(actionKey, params as Record<string, unknown>, result.data)
+          shadowSignForAction(actionKey, params as Record<string, unknown>, result.data, options.shown)
         )
         .catch(() => {});
     }

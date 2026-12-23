@@ -185,6 +185,9 @@
 
   let error1;
   async function callCloseFiniapruval(vote, whyText) {
+    // What this card showed when it was pressed: the numbers the vote signs for
+    // ($lib/consent/specs/workTerms). Taken now — a refresh may move the props.
+    const shown = { hours: nhours, perhour: valph };
     const params = {
       finiapruvalId: String(askId),
       timegramaId: timegramaId ? String(timegramaId) : undefined,
@@ -206,7 +209,7 @@
       // Fire-and-forget; never blocks the vote.
       if (data?.success && data?.data?.success) {
         import('$lib/client/shadowSignRegistry')
-          .then(({ shadowSignForAction }) => shadowSignForAction('closeFiniapruval', params, data.data))
+          .then(({ shadowSignForAction }) => shadowSignForAction('closeFiniapruval', params, data.data, shown))
           .catch(() => {});
       }
       return data;
@@ -272,6 +275,7 @@
     if (counterBusy || counterRefusal) return;
     counterBusy = true;
     counterError = '';
+    const shown = { perhour: valph }; // the hours are the ones typed here
     try {
       const params = {
         finiapruvalId: String(askId),
@@ -291,7 +295,7 @@
       // Like the vote above: this card posts itself, so the shadow-sign hook is
       // wired here (F3 batch 2 — the counter is a yes on the next round).
       import('$lib/client/shadowSignRegistry')
-        .then(({ shadowSignForAction }) => shadowSignForAction('counterFiniapruval', params, data.data))
+        .then(({ shadowSignForAction }) => shadowSignForAction('counterFiniapruval', params, data.data, shown))
         .catch(() => {});
       already = true;
       isOpen = false;

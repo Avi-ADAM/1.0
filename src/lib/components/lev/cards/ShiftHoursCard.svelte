@@ -21,6 +21,7 @@
   import { shiftWorkStore } from '$lib/utils/levShifts';
   import { timers } from '$lib/stores/timers';
   import { startMissionTimer } from '$lib/timers/timerControls.js';
+  import { missionRate } from '$lib/func/timers.js';
   import CardHeader from './CardHeader.svelte';
 
   let { buble, isFirst = false, onProj, onDone } = $props();
@@ -67,7 +68,11 @@
     if (busy) return;
     busy = true;
     try {
-      const res = await executeAction('logShiftHours', { assignmentId: String(buble.assignmentId), worked });
+      const res = await executeAction(
+        'logShiftHours',
+        { assignmentId: String(buble.assignmentId), worked },
+        { shown: { hours: buble.hours, perhour: missionRate(get(timers), buble.missionId) } }
+      );
       if (res?.success === false) throw new Error(describeShiftError(actionErrorText(res, ''), $t, $t('shifts.cards.error')));
       toast.success(worked ? $t('shifts.hours.logged') : $t('shifts.hours.notWorkedDone'));
       dropCard();

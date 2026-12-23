@@ -87,7 +87,7 @@ export async function claimGithubWork(
   input: ClaimInput,
   ctx: ClaimContext,
   strapi: Strapi
-): Promise<FileHoursResult & { hours: number; timerId: string | null }> {
+): Promise<FileHoursResult & { hours: number; timerId: string | null; terms: { hours: number; perhour: number } }> {
   const cfg = githubAppConfig();
   if (!cfg) throw new ClaimError('notConfigured');
 
@@ -189,5 +189,5 @@ export async function claimGithubWork(
     timerId: String(timerId)
   });
 
-  return { ...filed, hours, timerId: String(timerId) };
+  return { ...filed, hours, timerId: String(timerId), terms: { hours, perhour: rate } };
 }

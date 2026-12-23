@@ -239,7 +239,10 @@ const completeMissionHandler: ActionExecutionHandler = async (params, context, {
       noofpu,
       projectId,
       hoursdon: finalHoursdon,
-      runningTotal
+      runningTotal,
+      // What this finish files, for the reporter's own signature
+      // ($lib/consent/specs/workTerms).
+      terms: { hours: finalHoursdon, perhour }
     },
     updateStrategy: {
       type: 'partialUpdate',

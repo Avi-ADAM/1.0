@@ -83,21 +83,6 @@ export const closeFiniapruvalConfig: ActionConfig = {
                 : !allVots.some((v: any) => v.what === false) &&
                   allVots.filter((v: any) => v.what === true).length >= 1;
 
-        if (!allVotedYes) {
-            // Just record the vote, not yet closing
-            await strapi.execute('118updateFiniapruvalVots', {
-                id: finiapruvalId,
-                vots: allVots
-            }, context.jwt, context.fetch);
-            return { success: true, closed: false, round: standing };
-        }
-
-        // All voted yes — close based on type. Hours (a timer save, a month)
-        // bank on the mission and leave it running; only a finish approval
-        // closes it. An hours approval filed before `isTimerSave` existed is
-        // still hours ($lib/finiapruval/kind.ts) — reading it as a finish would
-        // end a running mission.
-        const isTimerSave: boolean = isHoursApproval(fa);
         // Whole minutes, priced to the agora ($lib/timers/precision.ts); an approval
         // filed before that rule still carries its seconds.
         const noofhours: number = roundHours(fa.noofhours ?? 0);
@@ -112,6 +97,25 @@ export const closeFiniapruvalConfig: ActionConfig = {
             fa.timer?.data?.attributes?.rate,
             mbaa?.perhour,
         );
+        // The version this vote was cast on. The voter's device signs it only if it
+        // is also what their card showed ($lib/consent/specs/workTerms).
+        const terms = { hours: noofhours, perhour };
+
+        if (!allVotedYes) {
+            // Just record the vote, not yet closing
+            await strapi.execute('118updateFiniapruvalVots', {
+                id: finiapruvalId,
+                vots: allVots
+            }, context.jwt, context.fetch);
+            return { success: true, closed: false, round: standing, terms };
+        }
+
+        // All voted yes — close based on type. Hours (a timer save, a month)
+        // bank on the mission and leave it running; only a finish approval
+        // closes it. An hours approval filed before `isTimerSave` existed is
+        // still hours ($lib/finiapruval/kind.ts) — reading it as a finish would
+        // end a running mission.
+        const isTimerSave: boolean = isHoursApproval(fa);
 
         const run = (qid: string, vars: Record<string, unknown>) =>
             strapi.execute(qid, vars, context.jwt, context.fetch);
@@ -177,6 +181,7 @@ export const closeFiniapruvalConfig: ActionConfig = {
                 success: true,
                 closed: false,
                 round: standing,
+                terms,
                 isTimerSave,
                 heldForCustomer: { hours: heldHours, amount: capped.split.overValue, filed: fileNow, decisionId: asked.decisionId }
             };
@@ -203,6 +208,7 @@ export const closeFiniapruvalConfig: ActionConfig = {
             closed: true,
             isTimerSave,
             round: standing,
+            terms,
             missionStageId: mba?.id != null ? String(mba.id) : undefined,
             payee: fa.users_permissions_user?.data?.id != null ? String(fa.users_permissions_user.data.id) : undefined
         };
