@@ -323,6 +323,29 @@ escType(s) = esc(s), then every : becomes \:
 - אף reducer לא קורא את `terms`: ה-state וה-root זהים עם השדה ובלעדיו. קורא לא דוחה אירוע בגללו.
 - vector: `events.json › hours-approval-terms`.
 
+### 6.9 פנקס הערך — `ledger.post` (V2 של PLAN_VALUE_LEDGER, דצמבר 2026)
+
+`subject = project:<id>`, `predicate = { order, entries: [{ account, source, from, to, basis?, because? }] }`.
+מקור יחיד: `src/lib/consent/ledger.ts`.
+
+- **`account`** = `value/user:<id>`, `value/rikma:<id>` (רקמה שותפה) או `value/none` (הבעלים כבר לא קיים).
+  הקידומת היא הספר; `held/` שמור ל-V3. ‏`source` = השורה שממנה בא המספר: `finnished-mission:55`, ‏`rikmash:12`, ‏`stipend-payment:7`.
+- **`from`, `to`** = אגורות, מחרוזת קנונית של מספר שלם (`^(0|-?[1-9]\d{0,17})$`), ושונים זה מזה.
+- **רשומה נספרת רק אם `from` הוא בדיוק מה שיש כרגע לאותו מקור באותו חשבון** (מקור שלא נראה = 0). אז הוא נהיה
+  `to`. רשומה שלא ממשיכה מדולגת לבדה, והאחרות באותו אירוע נספרות. לכן אותה גדילה שנחתמה בשני מכשירים נספרת
+  פעם אחת, ותיקון הוא רשומה נוספת עם `to` נמוך יותר.
+- **סכום החשבון** = סכום המקורות שלו. **שווי הרקמה** = סכום כל חשבונות `value/`.
+- מקור שהגיע ל-0 נמחק מה-state, וחשבון בלי מקורות נמחק גם הוא.
+- **הכל או כלום רק לצורה**: רשימה ריקה, שדה פגום או מקור שחוזר פעמיים באותו חשבון ⇒ האירוע לא עושה דבר. כך גם
+  חותם שאינו חבר (כשיש חברים ב-state) ו-`subject` שאינו `project`.
+- **`order`** = רגע החתימה במילישניות. הוא רק מבדיל בין אירועים של אותו חותם (§6.2); אין לו משמעות אחרת.
+- **`basis`** (`{ minutes, perhour }`) ו-**`because`** (האישורים שמאחורי הגדילה) לא נקראים בקיפול. ‏`src/lib/consent/ledgerAudit.ts`
+  משווה אותם ל-`terms` של ההצבעות (§6.8).
+- **מגבלה ידועה**: בלי quorum, כמו `tosplit.settle`. חבר יכול לחתום על מספר שגוי; המכשיר הבא שמסתנכרן מחזיר אותו למה
+  שבשרת. האכיפה היא V4.
+- קורא מלפני V2 מתעלם מהאירוע, וה-root שלו (v2) לא מושפע.
+- vector: `events.json › value-ledger`.
+
 ## 7. State root
 
 `src/lib/consent/stateRoot.ts`. שתי גרסאות, תקפות לנצח: **v2**, ו-**v3** (B5) = v2 בלי
@@ -345,6 +368,8 @@ meetings, away, settings`.
 - `snapshots` **לא** נכלל (attestation על root לא יכול להיות חלק ממנו).
 - הצורה המדויקת של כל ערך: `normalizedState` ב-`events.json`.
 - **כל שינוי מבני ⇒ bump ל-`STATE_ROOT_VERSION` + `stateRestore.ts`.**
+- **v3 נושא גם `ledger`** (§6.9): `[[account, [[source, amount]]]]`, ממוין, ומושמט כשהוא ריק. נוסף לפני שמשהו נחתם
+  ב-v3, ולכן בלי bump. ‏v2 לא מכיר אותו בכלל: replica ששוחזר מ-snapshot v2 מתחיל בלי פנקס, והמכשירים פותחים אותו מחדש.
 
 ### 7.2 מה האירוע מתחייב אליו
 - `parentStateRoots[i]` = root של הקיפול על **סגור האבות** של `parents[i]`.

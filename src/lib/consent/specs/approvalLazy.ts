@@ -12,7 +12,8 @@
 // mission.approve there would close a running mission in the projection.
 
 import type { ConsentSpec } from '$lib/server/actions/types';
-import { approveMissionConsentSpec } from './s2b';
+import { approveMissionConsentSpec, finiapruvalVoteConsentSpec } from './s2b';
+import { workTerms, type RecordedWork } from './workTerms';
 import type { LazySignJob } from './splitLazy';
 
 /** consensus.timeout on a finiapruval — silence is consent (PLAN_restime §3.2). */
@@ -120,4 +121,41 @@ export function planLazyApprovalSigns(
     }
   }
   return jobs;
+}
+
+/** One row of /api/consent/approvals/[projectId]?reported=1. */
+export type ReportedHoursRow = { finiapruvalId: string; reporter: string; recorded: RecordedWork };
+
+/** The mark of a signature a device gave after checking the server, not on a press ($lib/client/founding). */
+const DEVICE_MATCH = 'device-match';
+
+/**
+ * A member who reports hours from Telegram or through an agent said yes to them
+ * there, and nothing signed it. Their own device signs it at its next sync, with
+ * the numbers of their own report, and says that it was the device that signed.
+ *
+ * Only reports the chain has no yes for from this member, on any round.
+ */
+export function planReportedHoursSigns(
+  rows: ReportedHoursRow[],
+  events: Iterable<ChainEvent & { actor?: string }>,
+  projectId: string
+): LazySignJob[] {
+  const signed = new Set<string>();
+  for (const e of events) {
+    if (e.action === 'mission.approve.vote' && e.subject.type === 'finiapruval') signed.add(`${e.actor}|${e.subject.id}`);
+  }
+  return rows
+    .filter((r) => typeof r?.finiapruvalId === 'string' && !signed.has(`${r.reporter}|${r.finiapruvalId}`))
+    .map((r) => ({
+      spec: finiapruvalVoteConsentSpec,
+      params: {
+        projectId,
+        finiapruvalId: r.finiapruvalId,
+        vote: true,
+        round: 0,
+        why: DEVICE_MATCH,
+        terms: workTerms(r.recorded?.hours, r.recorded?.perhour) ?? undefined
+      }
+    }));
 }

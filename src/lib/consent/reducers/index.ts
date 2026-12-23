@@ -3,6 +3,7 @@ import type { ProjectState } from '../projection';
 import { tosplitCreate } from './tosplitCreate';
 import { tosplitVote } from './tosplitVote';
 import { tosplitSettle } from './tosplitSettle';
+import { ledgerPost } from './ledgerPost';
 import { projectJoin } from './projectJoin';
 import { projectLeave } from './projectLeave';
 import { proposalCounter } from './proposalCounter';
@@ -30,6 +31,7 @@ export const reducers: Record<string, Reducer> = {
   'tosplit.create':       tosplitCreate,
   'tosplit.vote':         tosplitVote,
   'tosplit.settle':       tosplitSettle,
+  'ledger.post':          ledgerPost,
   'project.create':       projectCreate,
   'project.join':         projectJoin,
   'project.leave':        projectLeave,

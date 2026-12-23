@@ -745,6 +745,9 @@
         "unverified": "The local signed-chain copy does not match the server’s data"
       },
       "timer": "Timer",
+      "value": "Member's value",
+      "stake": "Partner rikma's value",
+      "valueLine": "The rikma's value by the chain: {{total}} · resting on signed approvals: {{signed}}",
       "mismatch": "{{who}}: chain={{chain}} server={{server}}",
       "matured": "Founding approved ✓",
       "awaiting": "Founding is waiting for signatures",

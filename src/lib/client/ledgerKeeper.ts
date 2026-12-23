@@ -5,7 +5,8 @@
  * lately lived on the server alone — a distributed ledger in name. This walks
  * all of the member's rikmas in the background, one at a time, and for each
  * keeps the signed bundle (G2) and the signed chain, founding the chain where
- * it has no first link yet ($lib/client/founding).
+ * it has no first link yet ($lib/client/founding) and bringing its value ledger
+ * up to date ($lib/client/ledgerLazySign).
  *
  * Started by the (reg) layout once the page is quiet. Each rikma at most once in
  * KEEP_EVERY_MS per member per browser, in one tab; a visit too short for all of
@@ -20,6 +21,8 @@ import { refreshBundle } from '$lib/offline/bundle/refreshBundle';
 import { openSpace, spaceSyncEnabled } from '$lib/space/spaceStore.svelte';
 import { spaceIdForProject } from '$lib/space/protocol';
 import { foundRikma } from './founding';
+import { bringLedger } from './ledgerLazySign';
+import { signReportedHours } from './splitsLazySign';
 
 export const KEEP_EVERY_MS = 6 * 60 * 60_000;
 /** Between rikmas, so the walk never competes with the page the member is on. */
@@ -114,5 +117,8 @@ async function keepOne(projectId: string, uid: string): Promise<boolean> {
   const replica = openSpace(spaceIdForProject(projectId));
   if (!(await replica.sync())) return false;
   await foundRikma(replica, projectId, uid);
+  await bringLedger(projectId, uid, replica);
+  // Whoever reports hours from Telegram may not open the rikma before its clock runs out.
+  await signReportedHours(projectId, replica.state.eventsById.values());
   return true;
 }

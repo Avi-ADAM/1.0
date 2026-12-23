@@ -745,6 +745,9 @@
         "unverified": "La copie locale de la chaîne ne correspond pas aux données du serveur"
       },
       "timer": "Minuteur",
+      "value": "Valeur d’un membre",
+      "stake": "Valeur d’une rikma partenaire",
+      "valueLine": "Valeur de la rikma selon la chaîne : {{total}} · appuyée sur des approbations signées : {{signed}}",
       "mismatch": "{{who}} : chaîne={{chain}} serveur={{server}}",
       "matured": "Fondation approuvée ✓",
       "awaiting": "La fondation attend des signatures",

@@ -66,6 +66,9 @@ export const ACTIONS = {
   // The money one phase of a split moved (SPEC §6.7): subject = the tosplit,
   // `order` = the phase ('approved' | 'received'). Counted once per phase.
   tosplitSettle:   'tosplit.settle',
+  // Numbers of the value ledger (SPEC §6.9): subject = the project, each entry
+  // continues its source's previous number.
+  ledgerPost:      'ledger.post',
   projectCreate:   'project.create',
   projectJoin:     'project.join',
   projectLeave:    'project.leave',

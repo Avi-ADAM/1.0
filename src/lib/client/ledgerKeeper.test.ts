@@ -9,7 +9,9 @@ const h = vi.hoisted(() => ({
   synced: new Map<string, boolean>(),
   bundle: vi.fn(async (_pid: string) => 'taken'),
   sync: vi.fn(),
-  found: vi.fn(async (..._a: any[]) => 'done')
+  found: vi.fn(async (..._a: any[]) => 'done'),
+  ledger: vi.fn(async (..._a: any[]) => null),
+  reported: vi.fn(async (..._a: any[]) => 0)
 }));
 
 vi.mock('$app/env', () => ({ browser: true }));
@@ -24,6 +26,7 @@ vi.mock('$lib/space/spaceStore.svelte', () => ({
   spaceSyncEnabled: () => h.on,
   openSpace: (spaceId: string) => ({
     spaceId,
+    state: { eventsById: new Map() },
     sync: async () => {
       h.sync(spaceId);
       return h.synced.get(spaceId) ?? true;
@@ -31,6 +34,8 @@ vi.mock('$lib/space/spaceStore.svelte', () => ({
   })
 }));
 vi.mock('./founding', () => ({ foundRikma: h.found }));
+vi.mock('./ledgerLazySign', () => ({ bringLedger: h.ledger }));
+vi.mock('./splitsLazySign', () => ({ signReportedHours: h.reported }));
 
 // The shared setup mocks localStorage with no memory; the stamp needs one.
 const store = new Map<string, string>();
@@ -48,7 +53,7 @@ beforeEach(() => {
   h.ids = ['5', '6', '7'];
   h.on = true;
   h.synced.clear();
-  for (const f of [h.bundle, h.sync, h.found]) f.mockClear();
+  for (const f of [h.bundle, h.sync, h.found, h.ledger, h.reported]) f.mockClear();
 });
 
 describe('keepMyLedgers', () => {
@@ -57,6 +62,8 @@ describe('keepMyLedgers', () => {
     expect(h.bundle.mock.calls.map((c) => c[0])).toEqual(['5', '6', '7']);
     expect(h.sync.mock.calls.map((c) => c[0])).toEqual(['project:5', 'project:6', 'project:7']);
     expect(h.found.mock.calls.map((c) => [c[1], c[2]])).toEqual([['5', '9'], ['6', '9'], ['7', '9']]);
+    expect(h.reported.mock.calls.map((c) => c[0])).toEqual(['5', '6', '7']);
+    expect(h.ledger.mock.calls.map((c) => [c[0], c[1]])).toEqual([['5', '9'], ['6', '9'], ['7', '9']]);
   });
 
   it('runs once in a while per member', async () => {

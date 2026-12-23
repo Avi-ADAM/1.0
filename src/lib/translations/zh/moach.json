@@ -745,6 +745,9 @@
         "unverified": "本地签名链副本与服务器数据不一致"
       },
       "timer": "计时器",
+      "value": "成员的价值",
+      "stake": "伙伴里克玛的价值",
+      "valueLine": "链上记录的里克玛价值：{{total}} · 其中有签名批准为据：{{signed}}",
       "mismatch": "{{who}}：链={{chain}} 服务器={{server}}",
       "matured": "创立已通过 ✓",
       "awaiting": "创立正在等待签名",

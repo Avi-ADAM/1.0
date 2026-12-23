@@ -25,6 +25,8 @@
   import { t } from '$lib/translations';
   import { voteGenesis } from '$lib/space/genesis';
   import { spaceShadowFor } from '$lib/client/spaceShadow.svelte';
+  import { auditLedger } from '$lib/consent/ledgerAudit';
+  import { useFormatMoney } from '$lib/money/context.svelte';
   import ConsentBadge from './ConsentBadge.svelte';
 
   type Props = { projectId: string };
@@ -44,6 +46,15 @@
       ? ('pending' as const)
       : comparison.status
   );
+
+  // What every member brought, summed by this device from the chain alone.
+  const fmtMoney = useFormatMoney();
+  const value = $derived(
+    replica && projection && projection.ledger.size > 0
+      ? auditLedger(projection, replica.state.eventsById.values())
+      : null
+  );
+  const money = (agorot: bigint) => fmtMoney(Number(agorot) / 100, null, { fraction: 'full' });
 
   const statusLabel = $derived($t(`moach.space.panel.status.${status}`));
 
@@ -98,11 +109,18 @@
         · {$t('moach.space.panel.syncLabel', { state: $t(`moach.space.panel.sync.${replica.state.status}`) })}
       </span>
     </div>
+    {#if value}
+      <p class="mt-2 text-zinc-700 dark:text-zinc-200">
+        {$t('moach.space.panel.valueLine', { total: money(value.total), signed: money(value.signed) })}
+      </p>
+    {/if}
     {#if status !== 'pending' && comparison.mismatches.length > 0}
       <ul class="mt-2 list-inside list-disc text-xs text-rose-600 dark:text-rose-400">
         {#each comparison.mismatches as m (m.kind + ':' + m.member)}
           <li>
-            {m.kind === 'timer' ? $t('moach.space.panel.timer') : ''}
+            {m.kind === 'timer' || m.kind === 'value' || m.kind === 'stake'
+              ? $t(`moach.space.panel.${m.kind}`)
+              : ''}
             {$t('moach.space.panel.mismatch', { who: m.member, chain: m.chain, server: m.strapi })}
           </li>
         {/each}

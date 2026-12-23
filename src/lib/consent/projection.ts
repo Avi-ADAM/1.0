@@ -2,6 +2,7 @@ import type { ConsentEvent } from './event';
 import { dedupeKey } from './event';
 import { compareIds } from './ids';
 import { reducers } from './reducers';
+import type { Ledger } from './ledger';
 
 export type TosplitView = {
   id: string;
@@ -260,6 +261,9 @@ export type ProjectState = {
   away: Map<string, AwayMark>;
   /** Keyed by settings path — project.amend value.set entries. */
   settings: Map<string, unknown>;
+  /** The value ledger (ledger.post): account → source → agorot. Part of the state
+   *  root from v3 on, and only when it is not empty; a v2 root never sees it. */
+  ledger: Ledger;
   asOf: number;
 };
 
@@ -282,6 +286,7 @@ export function emptyState(projectId: string | null = null): ProjectState {
     meetings: new Map(),
     away: new Map(),
     settings: new Map(),
+    ledger: new Map(),
     asOf: 0
   };
 }

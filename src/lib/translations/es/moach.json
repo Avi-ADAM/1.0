@@ -745,6 +745,9 @@
         "unverified": "La copia local de la cadena no coincide con los datos del servidor"
       },
       "timer": "Temporizador",
+      "value": "Valor de un miembro",
+      "stake": "Valor de una rikma asociada",
+      "valueLine": "Valor de la rikma según la cadena: {{total}} · respaldado por aprobaciones firmadas: {{signed}}",
       "mismatch": "{{who}}: cadena={{chain}} servidor={{server}}",
       "matured": "Fundación aprobada ✓",
       "awaiting": "La fundación espera firmas",

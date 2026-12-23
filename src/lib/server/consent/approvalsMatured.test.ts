@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { approvalsMaturedQuery, maturedApprovalsFromRest } from './approvalsMatured';
+import {
+  approvalsMaturedQuery,
+  maturedApprovalsFromRest,
+  reportedHoursFromRest,
+  reportedHoursQuery
+} from './approvalsMatured';
 
 const members = ['256', '258'];
 const vote = (id: number, what = true, order?: number) => ({
@@ -79,5 +84,42 @@ describe('maturedApprovalsFromRest', () => {
     expect(q).toContain('filters[mesimabetahalich][project][id][$eq]=45');
     expect(q).toContain('filters[archived][$eq]=true');
     expect(q).toContain('sort[0]=updatedAt:desc');
+  });
+});
+
+describe('reportedHoursFromRest', () => {
+  const clock = (date: string) => ({ data: { attributes: { date } } });
+  const open = (over: Record<string, unknown> = {}) => ({
+    noofhours: 2.5, perhour: null, vots: [vote(258)],
+    timer: { data: { attributes: { rate: 120 } } },
+    timegrama: clock('2026-11-05T00:00:00.000Z'),
+    ...over
+  });
+
+  it('lists a report only its reporter answered, at the value it was filed at', () => {
+    expect(reportedHoursFromRest({ data: [row(5, open())] }, T3)).toEqual([
+      { finiapruvalId: '5', reporter: '258', recorded: { hours: 2.5, perhour: 120 } }
+    ]);
+  });
+
+  it('leaves out every report whose row may say something else by now', () => {
+    const moved = [
+      open({ archived: true }),
+      open({ vots: [vote(258), vote(256)] }),
+      open({ vots: [vote(256)] }),
+      open({ vots: [vote(258, true, 1)] }),
+      open({ vots: [] }),
+      open({ timegrama: clock('2026-11-02T00:00:00.000Z') }), // the clock ran out
+      open({ timegrama: { data: null } }),
+      open({ noofhours: null })
+    ];
+    expect(reportedHoursFromRest({ data: moved.map((a, i) => row(i + 1, a)) }, T3)).toEqual([]);
+    expect(reportedHoursFromRest({}, T3)).toEqual([]);
+  });
+
+  it('asks for this member’s reports in this rikma', () => {
+    const q = reportedHoursQuery('43', '258');
+    expect(q).toContain('filters[mesimabetahalich][project][id][$eq]=43');
+    expect(q).toContain('filters[users_permissions_user][id][$eq]=258');
   });
 });

@@ -98,6 +98,9 @@ export function restoreState(normalized: unknown): RestoreResult {
   for (const [k, v] of entries(n.settings)) {
     state.settings.set(k, v);
   }
+  for (const [account, sources] of entries(n.ledger)) {
+    state.ledger.set(account, new Map(entries(sources).map(([s, v]) => [s, BigInt(v as string)])));
+  }
   // state.snapshots stays [] on purpose: marks are attestations ABOUT roots,
   // excluded from the root itself (stateRoot.ts) — pre-snapshot marks are
   // part of what compaction prunes.

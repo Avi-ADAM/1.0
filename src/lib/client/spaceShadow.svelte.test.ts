@@ -22,6 +22,8 @@ const h = vi.hoisted(() => ({
   signSplits: vi.fn(async () => 0),
   signApprovals: vi.fn(async () => 0),
   signSettled: vi.fn(async () => 0),
+  signReported: vi.fn(async () => 0),
+  ledger: vi.fn(async (..._a: any[]): Promise<any> => null),
   genesisMatured: false,
   signJoin: vi.fn(async (_spec: any, _params: any) => ({ ok: true })),
   restimeMs: null as number | null,
@@ -61,7 +63,12 @@ vi.mock('./founding', () => ({
 vi.mock('./shadowSign', () => ({ shadowSignFromCookie: h.signJoin }));
 vi.mock('./shadowTelemetry', () => ({ sendShadowReport: h.report }));
 vi.mock('./settingsLazySign', () => ({ signMaturedSettings: h.signSettings }));
-vi.mock('./splitsLazySign', () => ({ signMaturedSplits: h.signSplits, signMaturedApprovals: h.signApprovals }));
+vi.mock('./splitsLazySign', () => ({
+  signMaturedSplits: h.signSplits,
+  signMaturedApprovals: h.signApprovals,
+  signReportedHours: h.signReported
+}));
+vi.mock('./ledgerLazySign', () => ({ bringLedger: h.ledger }));
 vi.mock('./settleLazySign', () => ({ signSettledSplits: h.signSettled }));
 
 const { fakeReplica } = await import('./spaceShadow.fixture.svelte');
@@ -88,7 +95,7 @@ beforeEach(() => {
   h.exportCalls = 0;
   h.replicas.clear();
   h.replicas.set('project:5', fakeReplica('project:5', 1000n));
-  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signJoin, h.found, fetchMock]) f.mockClear();
+  for (const f of [h.stop, h.startAutoSync, h.openSpace, h.report, h.signSettings, h.signSplits, h.signApprovals, h.signSettled, h.signReported, h.ledger, h.signJoin, h.found, fetchMock]) f.mockClear();
 });
 
 describe('acquireSpaceShadow', () => {
@@ -175,6 +182,28 @@ describe('acquireSpaceShadow', () => {
     r.state.status = 'synced';
     await settle();
     expect(session.comparisonIsCurrent).toBe(true);
+  });
+
+  it('compares the value ledger only when nothing was left to sign, and reports no sum', async () => {
+    const { session } = acquireSpaceShadow('5')!;
+    const r = session.replica as unknown as ReturnType<typeof fakeReplica>;
+    const rows = [{ account: 'value/user:7', source: 'rikmash:1', amount: '900' }];
+    r.projectFor = (() => {
+      const base = r.projectFor;
+      return (pid: string) => ({ ...base(pid), ledger: new Map([['value/user:7', new Map([['rikmash:1', 500n]])]]) });
+    })();
+    h.ledger.mockResolvedValueOnce({ rows, signed: 1 });
+    r.addEvent();
+    r.state.status = 'synced';
+    await settle();
+    expect(h.ledger).toHaveBeenCalledTimes(1);
+    expect(session.comparison.mismatches).toEqual([]); // just signed: the gap is lag
+
+    h.ledger.mockResolvedValueOnce({ rows, signed: 0 });
+    r.addEvent();
+    await settle();
+    expect(session.comparison.mismatches).toEqual([{ kind: 'value', member: '7', chain: '500', strapi: '900' }]);
+    expect(h.report.mock.calls.at(-1)![0].mismatches).toEqual([{ kind: 'value', member: '7', chain: '0', strapi: '1' }]);
   });
 
   it('signs the split money only when the balances disagree, once per log size', async () => {

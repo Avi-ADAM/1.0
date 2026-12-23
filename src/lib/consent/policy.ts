@@ -65,6 +65,8 @@ const QUORUM_POLICY: Partial<Record<ActionName, QuorumRequirement>> = {
   // States what an already agreed split paid. Quorum-free for the same reason
   // and until the same wave: today Strapi decided it and the chain records it.
   'tosplit.settle':    NOT_REQUIRED,
+  // Same, for the value each member brought. Turns required in V4 of PLAN_VALUE_LEDGER.
+  'ledger.post':       NOT_REQUIRED,
 
   // A sale report is the reporter's sovereign attestation that opens a
   // bilateral holder-consent conversation (PLAN_sale_holder_consent). It is

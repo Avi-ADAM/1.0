@@ -2966,6 +2966,463 @@
       }
     },
     {
+      "name": "value-ledger",
+      "description": "SPEC §6.9: ledger.post, each entry continuing its source. v03 opens two accounts (hours with their basis and approval, a resource, and a partner rikma); v04 is the same opening by another device and moves nothing; v05 grows one row and corrects another down; v06 has one entry that continues nothing (skipped alone) beside one that does; v07 repeats a source, so the whole list is malformed; v08 is signed by someone who is not a member; v09 takes a source to zero, which removes it. The ledger is in the v3 root only: under v2 the state is the one the two joins give.",
+      "projectId": "p-8",
+      "labels": {
+        "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw": "v01",
+        "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y": "v02",
+        "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0": "v03",
+        "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o": "v04",
+        "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY": "v05",
+        "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA": "v06",
+        "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM": "v07",
+        "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E": "v08",
+        "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE": "v09"
+      },
+      "events": [
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "parents": [],
+          "ts": 1760000000000,
+          "nonce": "M6zesSXd92IEmBo7J4jR-w",
+          "sig": "b7X6UDVjP3Q0oO1wCTtdgVftmigkne5zEc4SpEp_i7hyTW8XqN8vS3FPm7Xq9kLZQWqzcqo845ac91SXojO5Cw",
+          "id": "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "parents": [
+            "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw"
+          ],
+          "ts": 1760000001000,
+          "nonce": "CcUwTTXCm5XCqkwAVPuz9w",
+          "sig": "Kv6u0bKf9D5NN1nFmTroKEoVdns3TKut9Bx6BMjX6_Unlek6-XO__q0QNZ1Rp7D5yRTm_Xj6wDcXd0zgX07bDg",
+          "id": "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 1,
+            "entries": [
+              {
+                "account": "value/rikma:12",
+                "source": "rikmash:4",
+                "from": "0",
+                "to": "70000"
+              },
+              {
+                "account": "value/user:u-bob",
+                "source": "finnished-mission:55",
+                "from": "0",
+                "to": "50000",
+                "basis": {
+                  "minutes": 480,
+                  "perhour": 62.5
+                },
+                "because": [
+                  "finiapruval:7"
+                ]
+              },
+              {
+                "account": "value/user:u-bob",
+                "source": "rikmash:3",
+                "from": "0",
+                "to": "1250"
+              }
+            ]
+          },
+          "parents": [
+            "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y"
+          ],
+          "ts": 1760000002000,
+          "nonce": "vKiqbLYgLiJLwz1lhR1hUw",
+          "sig": "NDyOGzYouRa_IRrxGE_tQMMl5fXKEAacGm8CuijkCKwAeBFi1u_5-t3slUQ5fYc22l6RGBLmrtvtDpLlQ3ZqDg",
+          "id": "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 1,
+            "entries": [
+              {
+                "account": "value/user:u-bob",
+                "source": "finnished-mission:55",
+                "from": "0",
+                "to": "50000"
+              }
+            ]
+          },
+          "parents": [
+            "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0"
+          ],
+          "ts": 1760000003000,
+          "nonce": "oMYg7NnH5h4Ec_vbvI1kBw",
+          "sig": "n2U-5s_P5d878Uj6m0Pp3cpVcM9AXCKX351FrBb0G3kpI_jCoeMAlxJdEFT1_brT6LuNMsw5X5HEKjDbufHZAQ",
+          "id": "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 2,
+            "entries": [
+              {
+                "account": "value/rikma:12",
+                "source": "rikmash:4",
+                "from": "70000",
+                "to": "65000"
+              },
+              {
+                "account": "value/user:u-bob",
+                "source": "finnished-mission:55",
+                "from": "50000",
+                "to": "83333",
+                "because": [
+                  "finiapruval:9"
+                ]
+              }
+            ]
+          },
+          "parents": [
+            "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o"
+          ],
+          "ts": 1760000004000,
+          "nonce": "UnprN0O59yIRW3oxHJ_OpQ",
+          "sig": "d64hOepLs2AmPHUdgD6umJONkXM3Xsnp8wGuPxfMLmfi7PfjTN7Y1YBR2j46vTXwZEZ9GOjzANSvhWcvfmvIDw",
+          "id": "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 2,
+            "entries": [
+              {
+                "account": "value/user:u-alice",
+                "source": "stipend-payment:2",
+                "from": "0",
+                "to": "-15000"
+              },
+              {
+                "account": "value/user:u-bob",
+                "source": "finnished-mission:55",
+                "from": "50000",
+                "to": "99999"
+              }
+            ]
+          },
+          "parents": [
+            "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY"
+          ],
+          "ts": 1760000005000,
+          "nonce": "wdiohpzyoO1IxXWR84YG-A",
+          "sig": "ezuqTsoy-C1xwa9ISsbszNVcrY0YodJZb4PLtBLYXwuTDeZ6Q-y89xOSVLvGcWHne8yLUWMvqoD3YgxlKFm8Bg",
+          "id": "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 3,
+            "entries": [
+              {
+                "account": "value/none",
+                "source": "rikmash:9",
+                "from": "0",
+                "to": "1"
+              },
+              {
+                "account": "value/none",
+                "source": "rikmash:9",
+                "from": "1",
+                "to": "2"
+              }
+            ]
+          },
+          "parents": [
+            "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA"
+          ],
+          "ts": 1760000006000,
+          "nonce": "waXuelSTQeeWup-4I9jhiw",
+          "sig": "LOcWcBXFQoGYefVBjSHZHN9L3QR67jOKqbTmywWfVxRc-k6fZ2VIl2hcFcsm9Jm4llPnvpghNFl_pdHIT7h1DA",
+          "id": "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM"
+        },
+        {
+          "v": 1,
+          "actor": "u-carol",
+          "device": "MCowBQYDK2VwAyEAsstdtAKx6uNVNkciaL63LhA505Nlz4IcwVXgFN4GSsI",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 1,
+            "entries": [
+              {
+                "account": "value/user:u-carol",
+                "source": "rikmash:8",
+                "from": "0",
+                "to": "1000000"
+              }
+            ]
+          },
+          "parents": [
+            "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM"
+          ],
+          "ts": 1760000007000,
+          "nonce": "m78-tSvm7iTW-klJ5Xfv6w",
+          "sig": "e31zJJU44DdSD1ffSZGX-goSb93JuTPwNx7PQM1c36uu6V_whybat16BOYh8yyiPfPMl1HgTBTEP_tQ3I_jQDQ",
+          "id": "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-8"
+          },
+          "predicate": {
+            "order": 3,
+            "entries": [
+              {
+                "account": "value/user:u-bob",
+                "source": "rikmash:3",
+                "from": "1250",
+                "to": "0"
+              }
+            ]
+          },
+          "parents": [
+            "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E"
+          ],
+          "ts": 1760000008000,
+          "nonce": "Ka9sd3Zfxpd_sJO5s8MfWA",
+          "sig": "_0wK2RR-31YbIPSUP41AjpVl1FzMdN0UKfvrz9-AwIvgT9OeDlGh7G7e62gX-Dk28ULf0nVPd9awVYFhAHg5DQ",
+          "id": "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE"
+        }
+      ],
+      "expect": {
+        "topoOrder": [
+          "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw",
+          "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y",
+          "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0",
+          "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o",
+          "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY",
+          "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA",
+          "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM",
+          "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E",
+          "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE"
+        ],
+        "dedupeKeys": {
+          "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw": "u-alice|project:p-8|project.join|0",
+          "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y": "u-bob|project:p-8|project.join|0",
+          "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0": "u-alice|project:p-8|ledger.post|1",
+          "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o": "u-bob|project:p-8|ledger.post|1",
+          "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY": "u-bob|project:p-8|ledger.post|2",
+          "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA": "u-alice|project:p-8|ledger.post|2",
+          "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM": "u-alice|project:p-8|ledger.post|3",
+          "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E": "u-carol|project:p-8|ledger.post|1",
+          "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE": "u-bob|project:p-8|ledger.post|3"
+        },
+        "applied": [
+          "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw",
+          "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y",
+          "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0",
+          "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o",
+          "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY",
+          "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA",
+          "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM",
+          "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E",
+          "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE"
+        ],
+        "heads": [
+          "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE"
+        ],
+        "steps": [
+          {
+            "id": "lpaWVlQovamGQ8avwQDW8ln1wmAqqV9C9IwMPcEtAtw",
+            "label": "v01",
+            "rootAfter": "odHVVXxFGDXwGkKEqY2BFX5gIf8ukQpHpkbFu7_dtuI",
+            "rootAfterV3": "GEpmgRy-4WfLAtU626IHJ0fke8iztTUnlpxVOlRs7DE"
+          },
+          {
+            "id": "D1ivcIKjRe9RFDruI7blATgB7hVN7DMola8dPV54I2Y",
+            "label": "v02",
+            "rootAfter": "5jmtIwLtebWltDnRmAtHeWPc9EWWsHi_F5-OpXjPmss",
+            "rootAfterV3": "IiP1zrs0PXxalv341K2gBhUUqN7orF1cZklNE5PTM_o"
+          },
+          {
+            "id": "_St0zrwwlCZm1ovdYaAYT3MnPBQEqje4UWnt8XMlTM0",
+            "label": "v03",
+            "rootAfter": "fCY6xfHDYJtBiq3eiuMvinJc2vo2_3LvNB4351GGc-Q",
+            "rootAfterV3": "Vxc_iRDE7vbxN2a9RnWUdyuClNydETSGtZAzHhXscnI"
+          },
+          {
+            "id": "EGKf_XMe8XC7ySrHaOGJmWwN2ja4xR6hBEbeF0yje7o",
+            "label": "v04",
+            "rootAfter": "uqjbtZXy3eKdTOed3b_7MoJYLyFe6mQbAn6qywOPDvA",
+            "rootAfterV3": "fawaQA5DnoNR7d9bJSK4ItareWEec-vykyqdPjDdL8A"
+          },
+          {
+            "id": "lyJbBd6ZUlYQZzKwsqPgOkE4ktxOl9nLLRcU7CQS3VY",
+            "label": "v05",
+            "rootAfter": "OvbVGODp5IVUkGXYvlvuxQNj0QuL3j0les34-ULnaq0",
+            "rootAfterV3": "UVDXHFL19XKFIZBv_CzpqukmEWvMc9wK2DIAQ4cG1TE"
+          },
+          {
+            "id": "p8kWRbZRyAJQ8pFzzJq8QOzia8r0G58b2DSRcTJQ8mA",
+            "label": "v06",
+            "rootAfter": "QA52zFxJjANmrgNcMhJnz4WaJUDRWXqfHb20EAJT5Tc",
+            "rootAfterV3": "KgMrDRt2gvpQgr5gCJcSxR3-GRkLoQ-BCn7dfOoykqI"
+          },
+          {
+            "id": "tM9PtJGyOg9u_CxJRkWj5CnaXegFGe5yqzYQ-g-1WnM",
+            "label": "v07",
+            "rootAfter": "mSULvPWWw8DJg_rB__xOme17ILmCGhqrV2p1bZh8TgY",
+            "rootAfterV3": "mRdLne563XQxTEnKt3VlIqAbYsJofKtIUtXmN0Gtf7M"
+          },
+          {
+            "id": "RjDiHBJgO1HaCH4r37SSB1hoDc1aM18KwhZLt48Wj3E",
+            "label": "v08",
+            "rootAfter": "arlWMoXgOThoq-_c5H1Um4mn3rIzvO1RLekeTYHItI0",
+            "rootAfterV3": "MNWFVU0CJISJliMu0XdXUUElmfIm3nmevp8fNm84xgg"
+          },
+          {
+            "id": "1yMvFIyecVamUbdzTjRnxiIa27SY91QR0zNlV5Ww2uE",
+            "label": "v09",
+            "rootAfter": "t87QHI8BeBtvP0Nj7J9uEgUYT5z7r3HEiNqt2-UuWh0",
+            "rootAfterV3": "yIXDtZ9DSEFASrVpsU_Y73qg2qONXpqcY0QRvfKD6tA"
+          }
+        ],
+        "normalizedState": {
+          "v": 2,
+          "projectId": "p-8",
+          "asOf": 1760000008000,
+          "members": [
+            "u-alice",
+            "u-bob"
+          ],
+          "balances": [],
+          "tosplits": [],
+          "rounds": [],
+          "sales": [],
+          "saleClaims": [],
+          "missions": [],
+          "halukas": [],
+          "decisions": [],
+          "stageVotes": [],
+          "timers": [],
+          "forums": [],
+          "meetings": [],
+          "away": [],
+          "settings": []
+        },
+        "stateRoot": "t87QHI8BeBtvP0Nj7J9uEgUYT5z7r3HEiNqt2-UuWh0",
+        "normalizedStateV3": {
+          "v": 3,
+          "projectId": "p-8",
+          "asOf": 1760000008000,
+          "members": [
+            "u-alice",
+            "u-bob"
+          ],
+          "balances": [],
+          "tosplits": [],
+          "rounds": [],
+          "sales": [],
+          "saleClaims": [],
+          "missions": [],
+          "halukas": [],
+          "decisions": [],
+          "stageVotes": [],
+          "timers": [],
+          "forums": [],
+          "meetings": [],
+          "away": [],
+          "settings": [],
+          "ledger": [
+            [
+              "value/rikma:12",
+              [
+                [
+                  "rikmash:4",
+                  "65000"
+                ]
+              ]
+            ],
+            [
+              "value/user:u-alice",
+              [
+                [
+                  "stipend-payment:2",
+                  "-15000"
+                ]
+              ]
+            ],
+            [
+              "value/user:u-bob",
+              [
+                [
+                  "finnished-mission:55",
+                  "83333"
+                ]
+              ]
+            ]
+          ]
+        },
+        "stateRootV3": "yIXDtZ9DSEFASrVpsU_Y73qg2qONXpqcY0QRvfKD6tA"
+      }
+    },
+    {
       "name": "format-v2-mixed",
       "description": "B5 (SPEC §4, §6.5, §7): one chain of `v: 1` and `v: 2` events. A v2 event names its device by deviceId. `what: \"false\"` is a yes in v1 (Boolean, frozen) — and a re-vote in v2 by the same member replaces it, because the dedupe key is the same in both versions. The v2 vote m08 commits to the root it produces: under state root v3 (no vote eventId) that is possible, under v2 it never is. m09/m10 have keys that collided before the escape (O-5) — both are applied. Every root in `expect` that is not suffixed V3 is under state root v2, like every other scenario; `stateRootV3`, `normalizedStateV3` and `steps[i].rootAfterV3` are the same folds under v3.",
       "projectId": "p-5",

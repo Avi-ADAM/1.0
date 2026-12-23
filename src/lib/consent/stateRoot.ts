@@ -45,6 +45,11 @@ import type {
 // never commit to the root it produces. Nothing reads that field from a root.
 // v2 stays verifiable forever: a `v: 1` event commits under v2, a `v: 2`
 // event under v3, and a snapshot names its own (`stateV`). SPEC §7.
+//
+// v3 also carries `ledger` (ledger.post, V2 of PLAN_VALUE_LEDGER), added before
+// anything was ever signed under v3 and omitted while empty, so no v3 root of a log
+// without it moved. A v2 root leaves the whole ledger out, never half of it: a
+// replica restored from a v2 snapshot has no ledger and the devices open it again.
 
 export type StateRootVersion = 2 | 3;
 export const STATE_ROOT_VERSIONS: readonly StateRootVersion[] = [2, 3];
@@ -80,6 +85,7 @@ export function stateVersionForEvent(ev: Pick<ConsentEvent, 'v'>): StateRootVers
  */
 export function normalizeState(state: ProjectState, version: StateRootVersion = STATE_ROOT_VERSION): JsonValue {
   const withIds = version === 2;
+  const withLedger = version >= 3 && state.ledger.size > 0;
   return {
     v: version,
     projectId: state.projectId,
@@ -104,7 +110,10 @@ export function normalizeState(state: ProjectState, version: StateRootVersion = 
     forums: sortedEntries(state.forums, normalizeForum),
     meetings: sortedEntries(state.meetings, normalizeMeeting),
     away: sortedEntries(state.away, normalizeAway),
-    settings: sortedEntries(state.settings, (v) => (v ?? null) as JsonValue)
+    settings: sortedEntries(state.settings, (v) => (v ?? null) as JsonValue),
+    ...(withLedger
+      ? { ledger: sortedEntries(state.ledger, (sources) => sortedEntries(sources, (v) => v.toString())) }
+      : {})
   } as unknown as JsonValue;
 }
 

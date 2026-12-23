@@ -9,7 +9,7 @@ import { deriveConsentEventFromAction, type SignableConsentEvent } from '$lib/cl
 import { project } from '../projection';
 import type { ConsentEvent } from '../event';
 import { s2bShadowJobs, approveMissionConsentSpec } from './s2b';
-import { planLazyApprovalSigns, approvalTimeoutConsentSpec, type MaturedApprovalRow } from './approvalLazy';
+import { planLazyApprovalSigns, approvalTimeoutConsentSpec, type MaturedApprovalRow, planReportedHoursSigns } from './approvalLazy';
 import type { LazySignJob } from './splitLazy';
 
 let seq = 0;
@@ -104,5 +104,23 @@ describe('planLazyApprovalSigns', () => {
     expect(after.missions.get('77')).toMatchObject({ state: 'approved' });
     expect(after.members.has('258')).toBe(true);
     expect(after.balances.size).toBe(0);
+  });
+});
+
+describe('planReportedHoursSigns', () => {
+  const rows = [
+    { finiapruvalId: '5', reporter: '258', recorded: { hours: 2.5, perhour: 120 } },
+    { finiapruvalId: '6', reporter: '258', recorded: { hours: 1, perhour: 120 } }
+  ];
+  const vote = (actor: string, id: string) => ({ actor, action: 'mission.approve.vote', subject: { type: 'finiapruval', id } });
+
+  it('signs the reporter’s own yes with its numbers, and says the device did it', () => {
+    const jobs = planReportedHoursSigns(rows, [vote('258', '6'), vote('256', '5')], '43');
+    expect(jobs).toHaveLength(1);
+    const { spec, params } = jobs[0];
+    expect(params).toMatchObject({ projectId: '43', finiapruvalId: '5' });
+    expect(spec.predicateFromParams!(params)).toEqual({
+      what: true, order: 0, why: 'device-match', terms: { minutes: 150, perhour: 120, amount: '30000' }
+    });
   });
 });

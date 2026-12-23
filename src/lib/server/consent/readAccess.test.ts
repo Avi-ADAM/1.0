@@ -19,6 +19,7 @@ import { _resetRelayAccess } from '$lib/server/relay/access';
 import { GET as genesis } from '../../../routes/api/consent/genesis/[projectId]/+server';
 import { GET as timers } from '../../../routes/api/consent/timers/[projectId]/+server';
 import { GET as settlements } from '../../../routes/api/consent/settlements/[projectId]/+server';
+import { GET as value } from '../../../routes/api/consent/value/[projectId]/+server';
 import { GET as events } from '../../../routes/api/consent/events/+server';
 import { GET as eventById } from '../../../routes/api/consent/events/[id]/+server';
 
@@ -44,6 +45,7 @@ describe('a cookie that did not verify', () => {
     await expect(call(genesis, false, { projectId: '43' })).rejects.toMatchObject({ status: 401 });
     await expect(call(timers, false, { projectId: '43' }, 'ids=1')).rejects.toMatchObject({ status: 401 });
     await expect(call(settlements, false, { projectId: '43' })).rejects.toMatchObject({ status: 401 });
+    await expect(call(value, false, { projectId: '43' })).rejects.toMatchObject({ status: 401 });
     await expect(call(events, false, {}, 'subjectType=decision&subjectId=1')).rejects.toMatchObject({ status: 401 });
     await expect(call(eventById, false, { id: 'a' })).rejects.toMatchObject({ status: 401 });
   });
@@ -54,6 +56,7 @@ describe('balances and timers', () => {
     await expect(call(genesis, '9', { projectId: '43' })).rejects.toMatchObject({ status: 403 });
     await expect(call(timers, '9', { projectId: '43' }, 'ids=1')).rejects.toMatchObject({ status: 403 });
     await expect(call(settlements, '9', { projectId: '43' })).rejects.toMatchObject({ status: 403 });
+    await expect(call(value, '9', { projectId: '43' })).rejects.toMatchObject({ status: 403 });
     expect(strapiGet).not.toHaveBeenCalled();
   });
 

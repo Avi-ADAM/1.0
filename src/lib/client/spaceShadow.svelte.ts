@@ -22,6 +22,8 @@
  *     rikma, fresh timers, settings) and compares ($lib/consent/shadowCompare);
  *   - when the balances disagree, signs the split money the chain is missing
  *     (settleLazy); the log grows, and the comparison runs again;
+ *   - keeps the value ledger where the server's rows stand (ledgerLazySign), and
+ *     compares it only once there is nothing left to sign;
  *   - reports each distinct comparison to /api/consent/telemetry (A3) — only
  *     when Strapi's numbers were read for the current log size, since a gap
  *     that is only lag is not a mismatch. sendShadowReport dedupes.
@@ -43,8 +45,11 @@ import { sendShadowReport } from './shadowTelemetry';
 import { signMaturedSettings } from './settingsLazySign';
 import { signMaturedSplits, signMaturedApprovals } from './splitsLazySign';
 import { signSettledSplits } from './settleLazySign';
+import { bringLedger } from './ledgerLazySign';
+import { signReportedHours } from './splitsLazySign';
 import { freshTimerIds } from '$lib/consent/timerShadow';
-import { compareShadow, exportBalancesToAgorot, type StrapiSide } from '$lib/consent/shadowCompare';
+import { compareShadow, exportBalancesToAgorot, sourcesToTotals, type StrapiSide } from '$lib/consent/shadowCompare';
+import { withoutValues } from '$lib/consent/shadowTelemetry';
 import type { AmendPath, AmendValue } from '$lib/consent/specs/projectAmend';
 
 /** Strapi's totals for the given timers; empty on any failure (nothing compared). */
@@ -134,6 +139,8 @@ export class SpaceShadowSession {
           void signMaturedSplits(projectId, replica.state.eventsById.values());
           // F3 batch 2: finish/hours approvals closed without a signature.
           void signMaturedApprovals(projectId, replica.state.eventsById.values());
+          // Hours this member reported from outside the site (Telegram, an agent).
+          void signReportedHours(projectId, replica.state.eventsById.values());
         });
       });
 
@@ -212,7 +219,7 @@ export class SpaceShadowSession {
           pid: projectId,
           events: this.eventCount,
           compared: c.compared,
-          mismatches: c.mismatches
+          mismatches: withoutValues(c.mismatches)
         };
         untrack(() => sendShadowReport(report));
       });
@@ -226,14 +233,21 @@ export class SpaceShadowSession {
     void Promise.all([
       fetchGenesisExport(this.projectId),
       fetchTimerTotals(this.projectId, fresh),
-      fetchSettings(this.projectId)
-    ]).then(([exp, timers, settings]) => {
+      fetchSettings(this.projectId),
+      bringLedger(this.projectId, cookieUserId(), this.replica)
+    ]).then(([exp, timers, settings, ledger]) => {
       if (this.#readingFor === at) this.#readingFor = -1;
       if (!exp.ok) return;
       // A late answer for an older log must not overwrite a newer one.
       if (at < this.strapiForEvents) return;
       this.restimeMs = exp.restimeMs ?? null;
-      this.strapi = { balances: exportBalancesToAgorot(exp.members), timers, settings };
+      this.strapi = {
+        balances: exportBalancesToAgorot(exp.members),
+        timers,
+        settings,
+        // Right after signing, the gap is lag: the log has grown and is read again.
+        value: ledger && ledger.signed === 0 ? sourcesToTotals(ledger.rows) : null
+      };
       this.strapiForEvents = at;
     });
   }

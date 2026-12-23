@@ -18,6 +18,7 @@
 
 import { allSigned, standingOrder, standingVotes, voterId } from '$lib/finiapruval/rounds';
 import { isHoursApproval } from '$lib/finiapruval/kind';
+import { resolveRate } from '$lib/timers/rate';
 
 /** How many recent closed approvals one read covers. */
 export const MATURED_APPROVALS_PAGE = 50;
@@ -99,6 +100,62 @@ export function maturedApprovalsFromRest(body: unknown, members: string[]): Matu
       maturedAt: ms(a.updatedAt),
       expectedEnd: ms(a.timegrama?.data?.attributes?.date),
       counted: sortIds(counted)
+    });
+  }
+  return out;
+}
+
+/** Hours a member reported from outside the site: their own yes, which no device signed. */
+export type ReportedHours = {
+  finiapruvalId: string;
+  reporter: string;
+  recorded: { hours: number; perhour: number };
+};
+
+export function reportedHoursQuery(projectId: string, userId: string): string {
+  const q = [
+    `filters[mesimabetahalich][project][id][$eq]=${projectId}`,
+    `filters[users_permissions_user][id][$eq]=${userId}`,
+    'fields[0]=noofhours',
+    'fields[1]=perhour',
+    'fields[2]=archived',
+    'populate[timer][fields][0]=rate',
+    'populate[timegrama][fields][0]=date',
+    'populate[mesimabetahalich][fields][0]=perhour',
+    'populate[users_permissions_user][fields][0]=username',
+    'populate[vots][populate][users_permissions_user][fields][0]=username',
+    'sort[0]=createdAt:desc',
+    `pagination[pageSize]=${MATURED_APPROVALS_PAGE}`
+  ];
+  return `/api/finiapruvals?${q.join('&')}`;
+}
+
+/**
+ * The reports whose only vote is still the reporter's own yes, with the clock
+ * running. Later the row may not say what was reported any more: a counter rewrites
+ * `noofhours`, and so does a deal's ceiling when the approval closes.
+ */
+export function reportedHoursFromRest(body: unknown, now: number): ReportedHours[] {
+  const rows = (body as { data?: unknown })?.data;
+  if (!Array.isArray(rows)) return [];
+  const out: ReportedHours[] = [];
+  for (const row of rows as Row[]) {
+    const a = row?.attributes;
+    const reporter = relId(a?.users_permissions_user);
+    if (row?.id == null || !a || !reporter) continue;
+    const vots = Array.isArray(a.vots) ? a.vots : [];
+    const deadline = ms(a.timegrama?.data?.attributes?.date);
+    const own = vots.length === 1 && vots[0]?.what === true && !vots[0].order && voterId(vots[0]) === reporter;
+    if (!own || a.archived === true || a.noofhours == null || deadline === null || deadline <= now) continue;
+    const perhour = resolveRate(
+      a.perhour,
+      a.timer?.data?.attributes?.rate,
+      a.mesimabetahalich?.data?.attributes?.perhour
+    );
+    out.push({
+      finiapruvalId: String(row.id),
+      reporter,
+      recorded: { hours: Number(a.noofhours), perhour }
     });
   }
   return out;

@@ -114,7 +114,8 @@ function mergeGenesis(state: ProjectState, genesis: ProjectState): ProjectState 
     forums: fillMissing(genesis.forums, state.forums),
     meetings: fillMissing(genesis.meetings, state.meetings),
     away: fillMissing(genesis.away, state.away),
-    settings: fillMissing(genesis.settings, state.settings)
+    settings: fillMissing(genesis.settings, state.settings),
+    ledger: fillMissing(genesis.ledger, state.ledger)
   };
 }
 

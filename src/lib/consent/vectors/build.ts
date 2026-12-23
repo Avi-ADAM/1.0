@@ -870,6 +870,43 @@ const SCENARIOS: Scenario[] = [
     ]
   },
   {
+    name: 'value-ledger',
+    projectId: 'p-8',
+    formatV2: true,
+    description:
+      'SPEC §6.9: ledger.post, each entry continuing its source. v03 opens two accounts (hours with their basis and approval, a resource, and a partner rikma); v04 is the same opening by another device and moves nothing; v05 grows one row and corrects another down; v06 has one entry that continues nothing (skipped alone) beside one that does; v07 repeats a source, so the whole list is malformed; v08 is signed by someone who is not a member; v09 takes a source to zero, which removes it. The ledger is in the v3 root only: under v2 the state is the one the two joins give.',
+    steps: [
+      { label: 'v01', actor: 'alice', action: 'project.join', subject: ['project', 'p-8'], t: 0, parents: [] },
+      { label: 'v02', actor: 'bob', action: 'project.join', subject: ['project', 'p-8'], t: 1000 },
+      { label: 'v03', actor: 'alice', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 1, entries: [
+        { account: 'value/rikma:12', source: 'rikmash:4', from: '0', to: '70000' },
+        { account: `value/user:${userId('bob')}`, source: 'finnished-mission:55', from: '0', to: '50000', basis: { minutes: 480, perhour: 62.5 }, because: ['finiapruval:7'] },
+        { account: `value/user:${userId('bob')}`, source: 'rikmash:3', from: '0', to: '1250' }
+      ] }, t: 2000 },
+      { label: 'v04', actor: 'bob', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 1, entries: [
+        { account: `value/user:${userId('bob')}`, source: 'finnished-mission:55', from: '0', to: '50000' }
+      ] }, t: 3000 },
+      { label: 'v05', actor: 'bob', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 2, entries: [
+        { account: 'value/rikma:12', source: 'rikmash:4', from: '70000', to: '65000' },
+        { account: `value/user:${userId('bob')}`, source: 'finnished-mission:55', from: '50000', to: '83333', because: ['finiapruval:9'] }
+      ] }, t: 4000 },
+      { label: 'v06', actor: 'alice', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 2, entries: [
+        { account: `value/user:${userId('alice')}`, source: 'stipend-payment:2', from: '0', to: '-15000' },
+        { account: `value/user:${userId('bob')}`, source: 'finnished-mission:55', from: '50000', to: '99999' }
+      ] }, t: 5000 },
+      { label: 'v07', actor: 'alice', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 3, entries: [
+        { account: 'value/none', source: 'rikmash:9', from: '0', to: '1' },
+        { account: 'value/none', source: 'rikmash:9', from: '1', to: '2' }
+      ] }, t: 6000 },
+      { label: 'v08', actor: 'carol', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 1, entries: [
+        { account: `value/user:${userId('carol')}`, source: 'rikmash:8', from: '0', to: '1000000' }
+      ] }, t: 7000 },
+      { label: 'v09', actor: 'bob', action: 'ledger.post', subject: ['project', 'p-8'], predicate: { order: 3, entries: [
+        { account: `value/user:${userId('bob')}`, source: 'rikmash:3', from: '1250', to: '0' }
+      ] }, t: 8000 }
+    ]
+  },
+  {
     name: 'format-v2-mixed',
     projectId: 'p-5',
     formatV2: true,

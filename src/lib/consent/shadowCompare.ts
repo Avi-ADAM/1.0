@@ -9,6 +9,7 @@ import type { ProjectState } from './projection';
 import type { ShadowMismatch } from './shadowTelemetry';
 import { freshTimerIds, compareTimers } from './timerShadow';
 import { amendedPaths, compareSettings } from './settingsShadow';
+import { VALUE_BOOK, ledgerTotals } from './ledger';
 import type { AmendPath, AmendValue } from './specs/projectAmend';
 
 export type ShadowStatus = 'unsigned' | 'signed' | 'unverified';
@@ -26,6 +27,9 @@ export type StrapiSide = {
   timers: Map<string, number>;
   /** the rikma's settings in the chain's vocabulary; null = not read */
   settings: Map<AmendPath, AmendValue> | null;
+  /** what each account brought, in agorot, `value/user:5` → amount; null = not read,
+   *  or the chain is being brought up to it right now ($lib/client/ledgerLazySign) */
+  value?: Map<string, bigint> | null;
 };
 
 const EMPTY: ShadowComparison = { status: 'unsigned', compared: 0, mismatches: [] };
@@ -64,7 +68,30 @@ export function compareShadow(
   compared += st.compared;
   mismatches.push(...st.mismatches);
 
+  // The value ledger, account by account, once the chain has one.
+  if (strapi.value && projection.ledger.size > 0) {
+    const chain = ledgerTotals(projection.ledger);
+    for (const account of new Set([...chain.keys(), ...strapi.value.keys()])) {
+      compared++;
+      const [c, s] = [chain.get(account) ?? 0n, strapi.value.get(account) ?? 0n];
+      if (c !== s) mismatches.push({ ...accountOf(account), chain: String(c), strapi: String(s) });
+    }
+  }
+
   return { status: mismatches.length === 0 ? 'signed' : 'unverified', compared, mismatches };
+}
+
+/** `value/user:5` → a member, `value/rikma:12` → a partner rikma, `value/none` → member 0. */
+function accountOf(account: string): Pick<ShadowMismatch, 'kind' | 'member'> {
+  const [holder, id] = account.slice(VALUE_BOOK.length).split(':');
+  return { kind: holder === 'rikma' ? 'stake' : 'value', member: id ?? '0' };
+}
+
+/** The server's rows summed per account, for the comparison above. */
+export function sourcesToTotals(rows: ReadonlyArray<{ account: string; amount: string }>): Map<string, bigint> {
+  const m = new Map<string, bigint>();
+  for (const r of rows) m.set(r.account, (m.get(r.account) ?? 0n) + BigInt(r.amount));
+  return m;
 }
 
 /** The genesis export's shekel balances, rounded to agorot, keyed by member id. */
