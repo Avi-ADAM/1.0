@@ -269,7 +269,7 @@
   },
   "publicLinks": "Public links",
   "assignToMe": "assign to me",
-  "sessionCheckFailed": "We couldn't check your session just now — probably a brief network problem. You're still signed in; please try again.",
+  "sessionCheckFailed": "There's a problem with the network connection. You're still signed in.",
   "retry": "Try again",
   "goldenMeeting": {
     "label": "Golden meeting",

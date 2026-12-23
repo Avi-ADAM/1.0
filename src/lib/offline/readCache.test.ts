@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { get } from 'svelte/store';
 import {
   __setReadCacheBackendForTests,
+  askCopiesAgain,
   clearReadCache,
   recallRead,
   rememberRead,
@@ -132,7 +133,7 @@ describe('sendToSer with the device cache', () => {
     });
     const res = await sendToSer({ pid: 7 }, READ, 0, 0, false, down as unknown as typeof fetch);
     expect(res).toEqual(GOOD);
-    expect(get(servedFromCache)?.queId).toBe(READ);
+    expect(get(servedFromCache)?.failures).toBe(1);
 
     await sendToSer({ pid: 7 }, READ, 0, 0, false, ok(GOOD) as unknown as typeof fetch);
     expect(get(servedFromCache)).toBeNull();
@@ -146,7 +147,51 @@ describe('sendToSer with the device cache', () => {
     await sendToSer({}, READ, 0, 0, false, down as unknown as typeof fetch);
     const OTHER = READ_QIDS[1];
     await sendToSer({}, OTHER, 0, 0, false, ok(GOOD) as unknown as typeof fetch);
-    expect(get(servedFromCache)?.queId).toBe(READ);
+    expect(get(servedFromCache)?.failures).toBe(1);
+  });
+
+  describe('asking again for what is shown from a copy', () => {
+    /** The server is down until `answer` is set. */
+    let answer: unknown;
+    const server = vi.fn(async () => {
+      if (answer === undefined) throw new TypeError('Failed to fetch');
+      return new Response(JSON.stringify(answer), { status: 200 });
+    }) as unknown as typeof fetch;
+    const read = (pid: number) => sendToSer({ pid }, READ, 0, 0, false, server);
+
+    beforeEach(async () => {
+      answer = undefined;
+      await rememberRead(READ, { pid: 7 }, GOOD);
+      await rememberRead(READ, { pid: 8 }, GOOD);
+    });
+
+    it('several reads failing together are one failure; each round without an answer is one more', async () => {
+      await Promise.all([read(7), read(8)]);
+      expect(get(servedFromCache)?.failures).toBe(1);
+      expect(await askCopiesAgain()).toEqual([]);
+      expect(await askCopiesAgain()).toEqual([]);
+      expect(get(servedFromCache)?.failures).toBe(3);
+    });
+
+    it('an answer that changed is named, keeps the new copy, and ends the count', async () => {
+      await read(7);
+      await askCopiesAgain();
+      answer = { data: { project: { id: '7', name: 'new' } } };
+      expect(await askCopiesAgain()).toHaveLength(1);
+      expect(get(servedFromCache)).toBeNull();
+      await vi.waitFor(async () => expect((await recallRead(READ, { pid: 7 }))?.data).toEqual(answer));
+
+      answer = undefined;
+      await read(7);
+      expect(get(servedFromCache)?.failures).toBe(1);
+    });
+
+    it('the same answer again needs no refresh', async () => {
+      await read(7);
+      answer = GOOD;
+      expect(await askCopiesAgain()).toEqual([]);
+      expect(get(servedFromCache)).toBeNull();
+    });
   });
 
   it('serves the copy on a 502 from nginx', async () => {

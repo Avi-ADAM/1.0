@@ -25,7 +25,10 @@
 > side and merges the answers back into the exact shape of 83. A field added to
 > 83 needs a part in `LEV_PARTS` — `qidsLevParts.test.ts` fails otherwise.
 > A cold visit fills the page as the parts land (no slices stage); what is on
-> screen but is not the server's current answer is stated by `levCopy`.
+> screen but is not the server's current answer is stated by `levCopy`. A load
+> that fails is tried again by itself (`$lib/offline/retry.ts`): the page says
+> "still loading, data from <hour>", and calls it a connection problem, with a
+> retry button, only from the third failure in a row (`levCopy.failures`).
 
 ## 1. The existing pipeline (what we plug into)
 

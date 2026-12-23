@@ -10,14 +10,16 @@
  *
  * And it listens: the worker says when it handed this tab a saved copy, and
  * when the server is answering again — the banner reads `servedFromCache`.
+ * Until then the page asks for itself again, past the worker (`askPageAgain`).
  * On entering a rikma the worker paints the saved copy first (G1c) and asks
  * the server behind it; when the answer differs it says `readcache.updated`
  * with the layout's dependency key, and the page re-runs that load alone.
  */
 
-import { currentUid, servedFromCache } from './readCache';
+import { currentUid, serverAnswered, showingCopy, type AskedAgain } from './readCache';
+import { PROBE_HEADER, dataLoadFailed } from './swReadCache';
 
-/** `queId` the banner state carries when the copy was a page, not a qid. */
+/** The key of a copy that was a page, not a qid. */
 export const SW_PAGE = 'page';
 
 function controller(): ServiceWorker | null {
@@ -54,17 +56,24 @@ export function clearSwReadCache(): Promise<void> {
   });
 }
 
-/** What a message from the worker means for the banner. Pure, for the test. */
-export function bannerFromSwMessage(
-  data: unknown,
-  current: { savedAt: number; queId: string } | null
-): { savedAt: number; queId: string } | null | undefined {
+/** What a message from the worker means: a page copy saved then, the server's answer (null), or neither. */
+export function pageCopyFromSwMessage(data: unknown): number | null | undefined {
   const m = (data ?? {}) as { type?: string; savedAt?: unknown };
-  if (m.type === 'readcache.served' && typeof m.savedAt === 'number' && m.savedAt > 0) {
-    return { savedAt: m.savedAt, queId: SW_PAGE };
-  }
-  if (m.type === 'readcache.fresh' && current?.queId === SW_PAGE) return null;
-  return undefined; // not ours, or nothing to change
+  if (m.type === 'readcache.served' && typeof m.savedAt === 'number' && m.savedAt > 0) return m.savedAt;
+  if (m.type === 'readcache.fresh') return null;
+  return undefined;
+}
+
+/** Would the page on screen load now? Its data, asked past the worker and its copies. */
+export async function askPageAgain(): Promise<AskedAgain> {
+  const { pathname, search } = window.location;
+  const res = await fetch(`${pathname.replace(/\/$/, '')}/__data.json${search}`, {
+    headers: { [PROBE_HEADER]: '1' }
+  });
+  if (res.status >= 500) return 'down';
+  // A streamed answer is one JSON per line, and the first says how the loads went.
+  const [first] = (await res.text()).split('\n');
+  return dataLoadFailed(JSON.parse(first)) ? 'down' : 'new';
 }
 
 /** The dependency key a `readcache.updated` asks the page to re-run, if any. Pure, for the test. */
@@ -79,11 +88,10 @@ export function updatedKeyFromSwMessage(data: unknown): string | null {
 export function startSwReadCache(onUpdated?: (key: string) => void): () => void {
   if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return () => {};
   const sw = navigator.serviceWorker;
-  let current: { savedAt: number; queId: string } | null = null;
-  const unsub = servedFromCache.subscribe((v) => (current = v));
   const onMessage = (ev: MessageEvent) => {
-    const next = bannerFromSwMessage(ev.data, current);
-    if (next !== undefined) servedFromCache.set(next);
+    const savedAt = pageCopyFromSwMessage(ev.data);
+    if (savedAt === null) serverAnswered(SW_PAGE);
+    else if (savedAt !== undefined) showingCopy(SW_PAGE, { savedAt, askAgain: askPageAgain });
     const key = updatedKeyFromSwMessage(ev.data);
     if (key) onUpdated?.(key);
   };
@@ -94,7 +102,6 @@ export function startSwReadCache(onUpdated?: (key: string) => void): () => void 
   sw.startMessages?.();
   tellSwOwner();
   return () => {
-    unsub();
     sw.removeEventListener('message', onMessage);
     sw.removeEventListener('controllerchange', tellSwOwner);
   };

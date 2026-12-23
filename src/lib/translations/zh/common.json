@@ -269,7 +269,7 @@
   },
   "publicLinks": "公开链接",
   "assignToMe": "分配给我",
-  "sessionCheckFailed": "我们暂时无法检查您的会话——可能是短暂的网络问题。您仍处于登录状态；请重试。",
+  "sessionCheckFailed": "网络连接有问题。您仍处于登录状态。",
   "retry": "重试",
   "goldenMeeting": {
     "label": "黄金会议",

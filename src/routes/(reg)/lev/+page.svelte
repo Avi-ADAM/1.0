@@ -3,7 +3,7 @@
   import { provideProjectCurrencies } from '$lib/money/context.svelte';
   import { onMount, onDestroy } from 'svelte';
   import { page } from '$app/state';
-  import { goto } from '$app/navigation';
+  import { goto, invalidateAll } from '$app/navigation';
   import { toast } from 'svelte-sonner';
   import Spinner from '$lib/celim/Spinner.svelte';
 
@@ -28,6 +28,9 @@
     runnableSliceKeys
   } from '$lib/utils/levSliceRegistry';
   import { dataMode, levCopy } from '$lib/stores/levStores';
+  import { TROUBLE_AFTER, retryDelay, retryIn, savedWhen } from '$lib/offline/retry';
+  import { servedFromCache } from '$lib/offline/readCache';
+  import { isOnline } from '$lib/stores/network';
   import { get } from 'svelte/store';
   import {
     nowChatId,
@@ -79,6 +82,9 @@
   // UI State
   let loading = $state(true);
   let error = $state(null);
+  // Nothing on screen yet and the first try failed: the spinner says it is still at it.
+  let slow = $state(false);
+  let gone = false;
   let unsubscribeRealtime = null;
   let unsubscribeFulfill = null;
   let timerCleanup = null;
@@ -391,27 +397,115 @@
   };
 
   // A saved copy that is about to be replaced is worth a word only when it is
-  // old enough to mislead; one that could not be replaced always is.
+  // old enough to mislead. One the server did not replace is asked for again by
+  // itself, and is called a problem only once that has failed a few times in a row.
   const OLD_COPY_MS = 10 * 60 * 1000;
   let retrying = $state(false);
-  // Closed by hand (on a phone it lies over the card's title); the next change shows again.
-  let closedNotice = $state.raw(null);
+  const failures = $derived($levCopy?.failures ?? 0);
+  const trouble = $derived(failures >= TROUBLE_AFTER);
+  // Closed by hand (on a phone it lies over the card's title). The retries behind
+  // it stay quiet; it shows again when "still loading" turns into a problem.
+  /** @type {boolean | null} */
+  let closedAtTrouble = $state(null);
+  $effect(() => {
+    if (!$levCopy) closedAtTrouble = null;
+  });
   const copyNotice = $derived.by(() => {
     const copy = $levCopy;
-    if (!copy || copy === closedNotice) return '';
-    if (copy.savedAt === null) return copy.failed ? $t('lev.page.loadIncomplete') : '';
-    if (!copy.failed && Date.now() - copy.savedAt < OLD_COPY_MS) return '';
-    const when = new Intl.DateTimeFormat($locale || undefined, {
-      dateStyle: 'short',
-      timeStyle: 'short'
-    }).format(new Date(copy.savedAt));
-    return $t(copy.failed ? 'lev.page.copyFailed' : 'lev.page.copyUpdating', { when });
+    if (!copy || closedAtTrouble === trouble) return '';
+    // The site's own strip on top is already saying it.
+    if (!$isOnline || $servedFromCache) return '';
+    if (copy.savedAt === null) {
+      if (trouble) return `${$t('ui.offline.trouble')} ${$t('lev.page.loadIncomplete')}`;
+      return copy.failures ? $t('lev.page.stillLoading') : '';
+    }
+    if (!copy.failures && Date.now() - copy.savedAt < OLD_COPY_MS) return '';
+    const { today, when } = savedWhen(copy.savedAt, $locale);
+    const state = $t(trouble ? 'ui.offline.trouble' : 'ui.offline.stillLoading');
+    return `${state} ${$t(today ? 'ui.offline.shownToday' : 'ui.offline.shownSince', { when })}`;
   });
 
   async function retryLoad() {
     retrying = true;
     await initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
     retrying = false;
+  }
+
+  $effect(() => {
+    if (failures > 0 && page.data.uid) return retryIn(failures, retryLoad);
+  });
+
+  /** @param {number} tries how many have failed so far */
+  const beforeNextTry = (tries) => {
+    slow = true;
+    return new Promise((resolve) => setTimeout(resolve, retryDelay(tries)));
+  };
+
+  /**
+   * Put the first cards on screen. Throws when it could not.
+   * @param {string | null} focusAni
+   * @param {string | null} focusProject
+   */
+  async function firstLoad(focusAni, focusProject) {
+    if (focusAni === MY_REQUESTS_FOCUS) {
+      // My candidacies are the opening cards of query 83 (asks / askms) —
+      // no slice serves them, so this view waits for the main load.
+      if (get(dataMode) === 'full') {
+        initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
+      } else {
+        await initializeLevData(page.data.uid, '', data.lang);
+      }
+      loading = false;
+    } else if (focusAni && get(dataMode) !== 'full') {
+      // Quantum (fast) path: load only the requested slice(s), then kick off
+      // the full query 83 in the background so the page becomes complete
+      // quietly. Skipped when full data is already in memory (client-side
+      // nav back from hub) — nothing to speed up.
+      const sliceKeys = sliceKeysForFocus(focusAni).filter((k) =>
+        runnableSliceKeys().includes(k)
+      );
+
+      if (sliceKeys.length > 0) {
+        // Load slice(s) first — shows cards immediately with one small request
+        await Promise.all(
+          sliceKeys.map((key) =>
+            loadLevSlice(key, page.data.uid, focusProject ? [focusProject] : null, data.lang)
+          )
+        );
+
+        loading = false; // show cards right away
+
+        // Full load in background — stores will update reactively when done
+        initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
+      } else {
+        // Focus type not yet sliceable — fall through to full load
+        await initializeLevData(page.data.uid, '', data.lang);
+      }
+    } else if (get(dataMode) === 'full' || hasValidSnapshot()) {
+      // Warm path: full data already in memory (client-side nav back) or a
+      // valid localStorage snapshot exists. initializeLevData restores the
+      // snapshot synchronously before its network fetch, so the page can
+      // render immediately and the fresh query 83 streams in behind it.
+      const refresh = initializeLevData(page.data.uid, '', data.lang);
+      loading = false;
+      refresh.catch(handleBackgroundError);
+    } else {
+      // Cold path (no snapshot, no focus): the load itself comes in parts
+      // and fills the stores as they land — the first one paints the page.
+      const stop = dataMode.subscribe((mode) => {
+        if (mode !== 'none') loading = false;
+      });
+      try {
+        await initializeLevData(page.data.uid, '', data.lang);
+      } catch (e) {
+        // Cards are already up: the notice says some are missing. Only a page
+        // with nothing on it becomes an error page.
+        if (get(dataMode) === 'none') throw e;
+        handleBackgroundError(e);
+      } finally {
+        stop();
+      }
+    }
   }
 
   onMount(async () => {
@@ -423,10 +517,20 @@
     langUs.set(data.lang);
     doesLang.set(true);
 
+    // A network blip while checking the session is not a sign-out (QA C-4):
+    // check again before saying anything.
+    for (let tries = 1; !page.data.uid && page.data.identityUnreachable && tries < TROUBLE_AFTER; tries++) {
+      await beforeNextTry(tries);
+      if (gone) return;
+      const back = await fetch('/api/whoami').then((r) => r.ok, () => false);
+      if (back) await invalidateAll();
+      if (gone) return;
+    }
+
     // Check authentication (uid is provided by server if session is valid)
     if (!page.data.uid) {
-      // A network blip while checking the session is not a sign-out (QA C-4):
-      // say so and offer a retry instead of throwing the member to /login.
+      // Still not checked: say so and offer a retry instead of throwing the
+      // member to /login.
       if (page.data.identityUnreachable) {
         error = $t('common.sessionCheckFailed');
         loading = false;
@@ -481,83 +585,34 @@
     loadFulfillWork();
     loadMyApplications(focusAni === MY_REQUESTS_FOCUS);
 
-    try {
-      if (focusAni === MY_REQUESTS_FOCUS) {
-        // My candidacies are the opening cards of query 83 (asks / askms) —
-        // no slice serves them, so this view waits for the main load.
-        if (get(dataMode) === 'full') {
-          initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
-        } else {
-          await initializeLevData(page.data.uid, '', data.lang);
-        }
+    for (let tries = 1; ; tries++) {
+      try {
+        await firstLoad(focusAni, focusProject);
         loading = false;
-      } else if (focusAni && get(dataMode) !== 'full') {
-        // Quantum (fast) path: load only the requested slice(s), then kick off
-        // the full query 83 in the background so the page becomes complete
-        // quietly. Skipped when full data is already in memory (client-side
-        // nav back from hub) — nothing to speed up.
-        const sliceKeys = sliceKeysForFocus(focusAni).filter((k) =>
-          runnableSliceKeys().includes(k)
-        );
+        console.log('✅ LEV PAGE INITIALIZED SUCCESSFULLY');
+        return;
+      } catch (e) {
+        console.error('❌ Failed to initialize lev page:', e);
 
-        if (sliceKeys.length > 0) {
-          // Load slice(s) first — shows cards immediately with one small request
-          await Promise.all(
-            sliceKeys.map((key) =>
-              loadLevSlice(key, page.data.uid, focusProject ? [focusProject] : null, data.lang)
-            )
-          );
-
-          loading = false; // show cards right away
-
-          // Full load in background — stores will update reactively when done
-          initializeLevData(page.data.uid, '', data.lang).catch(handleBackgroundError);
-        } else {
-          // Focus type not yet sliceable — fall through to full load
-          await initializeLevData(page.data.uid, '', data.lang);
+        // Handle authentication errors
+        if (e instanceof Error && e.message.includes('Authentication failed')) {
+          toast.error('Your session has expired. Please log in again.');
+          await goto('/login?from=lev');
+          return;
         }
-      } else if (get(dataMode) === 'full' || hasValidSnapshot()) {
-        // Warm path: full data already in memory (client-side nav back) or a
-        // valid localStorage snapshot exists. initializeLevData restores the
-        // snapshot synchronously before its network fetch, so the page can
-        // render immediately and the fresh query 83 streams in behind it.
-        const refresh = initializeLevData(page.data.uid, '', data.lang);
-        loading = false;
-        refresh.catch(handleBackgroundError);
-      } else {
-        // Cold path (no snapshot, no focus): the load itself comes in parts
-        // and fills the stores as they land — the first one paints the page.
-        const stop = dataMode.subscribe((mode) => {
-          if (mode !== 'none') loading = false;
-        });
-        try {
-          await initializeLevData(page.data.uid, '', data.lang);
-        } catch (e) {
-          // Cards are already up: the notice says some are missing. Only a page
-          // with nothing on it becomes an error page.
-          if (get(dataMode) === 'none') throw e;
-          handleBackgroundError(e);
-        } finally {
-          stop();
+        if (tries >= TROUBLE_AFTER) {
+          error = $t('ui.offline.trouble'); // the technical reason is in the console
+          loading = false; // the error is behind the spinner otherwise
+          return;
         }
       }
-
-      loading = false;
-      console.log('✅ LEV PAGE INITIALIZED SUCCESSFULLY');
-    } catch (e) {
-      console.error('❌ Failed to initialize lev page:', e);
-      error = $t('lev.page.loadFailed'); // the technical reason is in the console
-      loading = false; // the error is behind the spinner otherwise
-
-      // Handle authentication errors
-      if (e instanceof Error && e.message.includes('Authentication failed')) {
-        toast.error('Your session has expired. Please log in again.');
-        await goto('/login?from=lev');
-      }
+      await beforeNextTry(tries);
+      if (gone) return;
     }
   });
 
   onDestroy(() => {
+    gone = true;
     unsubscribeRealtime?.();
     unsubscribeFulfill?.();
     // Clean up timer listener
@@ -577,6 +632,7 @@
 {#if loading}
   <div class="loading-container">
     <Spinner size="lg" />
+    {#if slow}<p role="status">{$t('ui.offline.stillLoading')}</p>{/if}
   </div>
 {:else if error}
   <div class="error-container">
@@ -639,9 +695,9 @@
     {#if copyNotice}
       <!-- What is on screen is not the server's current answer: say since when -->
       <div class="focus-chip" role="status">
-        {#if !$levCopy?.failed || retrying}<span class="loading-dot"></span>{/if}
+        {#if !trouble || retrying}<span class="loading-dot"></span>{/if}
         <span>{copyNotice}</span>
-        {#if $levCopy?.failed}
+        {#if trouble}
           <button type="button" onclick={retryLoad} disabled={retrying}>
             {$t('common.retry')}
           </button>
@@ -650,7 +706,7 @@
           type="button"
           class="chip-close"
           aria-label={$t('common.close')}
-          onclick={() => (closedNotice = $levCopy)}>✕</button
+          onclick={() => (closedAtTrouble = trouble)}>✕</button
         >
       </div>
     {:else if !focusFilter && !$levCopy && $dataMode !== 'full'}
@@ -827,9 +883,12 @@
 
   .loading-container {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 1rem;
     height: 100vh;
+    color: #fde68a;
   }
 
   .error-container {

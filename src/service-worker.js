@@ -5,7 +5,7 @@ import { version } from '$app/env';
 import { assets, immutable } from '$app/manifest';
 import { signEventInSw, flushPending } from '$lib/crypto/swSign';
 import { cosignInSw } from '$lib/crypto/swCosign';
-import { createReadCacheHandler, requestKind } from '$lib/offline/swReadCache';
+import { createReadCacheHandler, requestKind, PROBE_HEADER } from '$lib/offline/swReadCache';
 
 // The worker's global scope. Typed loosely on purpose: a `lib="webworker"` reference here
 // would leak into the whole program and clash with the DOM lib every page uses.
@@ -191,6 +191,8 @@ sw.addEventListener('fetch', (event) => {
   const request = event.request;
   // ignore POST requests etc
   if (request.method !== 'GET') return;
+  // "is the server back?" — a saved copy would be the wrong answer to that
+  if (request.headers.has(PROBE_HEADER)) return;
 
   const url = new URL(request.url);
   // Another origin (Strapi, Cloudinary, the socket server…) or a non-http
