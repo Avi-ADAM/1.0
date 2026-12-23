@@ -4538,6 +4538,12 @@ export enum Enum_Plugininstall_State {
   Removed = 'removed'
 }
 
+export enum Enum_Plugin_State {
+  Active = 'active',
+  Pending = 'pending',
+  Suspended = 'suspended'
+}
+
 export enum Enum_Pmash_Kindof {
   Monthly = 'monthly',
   PerUnit = 'perUnit',
@@ -6105,7 +6111,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | AiKey | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | PluginInstall | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | AiKey | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Plugin | PluginInstall | PluginRecord | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -10003,7 +10009,9 @@ export type Mutation = {
   createPgishauser?: Maybe<PgishauserEntityResponse>;
   createPgishauserpend?: Maybe<PgishauserpendEntityResponse>;
   createPledge?: Maybe<PledgeEntityResponse>;
+  createPlugin?: Maybe<PluginEntityResponse>;
   createPluginInstall?: Maybe<PluginInstallEntityResponse>;
+  createPluginRecord?: Maybe<PluginRecordEntityResponse>;
   createPmash?: Maybe<PmashEntityResponse>;
   createPosition?: Maybe<PositionEntityResponse>;
   createPricePoint?: Maybe<PricePointEntityResponse>;
@@ -10159,7 +10167,9 @@ export type Mutation = {
   deletePgishauser?: Maybe<PgishauserEntityResponse>;
   deletePgishauserpend?: Maybe<PgishauserpendEntityResponse>;
   deletePledge?: Maybe<PledgeEntityResponse>;
+  deletePlugin?: Maybe<PluginEntityResponse>;
   deletePluginInstall?: Maybe<PluginInstallEntityResponse>;
+  deletePluginRecord?: Maybe<PluginRecordEntityResponse>;
   deletePmash?: Maybe<PmashEntityResponse>;
   deletePosition?: Maybe<PositionEntityResponse>;
   deletePricePoint?: Maybe<PricePointEntityResponse>;
@@ -10312,7 +10322,9 @@ export type Mutation = {
   updatePgishauser?: Maybe<PgishauserEntityResponse>;
   updatePgishauserpend?: Maybe<PgishauserpendEntityResponse>;
   updatePledge?: Maybe<PledgeEntityResponse>;
+  updatePlugin?: Maybe<PluginEntityResponse>;
   updatePluginInstall?: Maybe<PluginInstallEntityResponse>;
+  updatePluginRecord?: Maybe<PluginRecordEntityResponse>;
   updatePmash?: Maybe<PmashEntityResponse>;
   updatePosition?: Maybe<PositionEntityResponse>;
   updatePricePoint?: Maybe<PricePointEntityResponse>;
@@ -10904,8 +10916,18 @@ export type MutationCreatePledgeArgs = {
 };
 
 
+export type MutationCreatePluginArgs = {
+  data: PluginInput;
+};
+
+
 export type MutationCreatePluginInstallArgs = {
   data: PluginInstallInput;
+};
+
+
+export type MutationCreatePluginRecordArgs = {
+  data: PluginRecordInput;
 };
 
 
@@ -11738,7 +11760,17 @@ export type MutationDeletePledgeArgs = {
 };
 
 
+export type MutationDeletePluginArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeletePluginInstallArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeletePluginRecordArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -12587,8 +12619,20 @@ export type MutationUpdatePledgeArgs = {
 };
 
 
+export type MutationUpdatePluginArgs = {
+  data: PluginInput;
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationUpdatePluginInstallArgs = {
   data: PluginInstallInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdatePluginRecordArgs = {
+  data: PluginRecordInput;
   id: Scalars['ID']['input'];
 };
 
@@ -15650,6 +15694,74 @@ export type PledgeRelationResponseCollection = {
   data: Array<PledgeEntity>;
 };
 
+export type Plugin = {
+  __typename?: 'Plugin';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  decision?: Maybe<DecisionEntityResponse>;
+  description?: Maybe<Scalars['String']['output']>;
+  door?: Maybe<Scalars['String']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  page: Scalars['String']['output'];
+  registeredBy?: Maybe<UsersPermissionsUserEntityResponse>;
+  source?: Maybe<Scalars['String']['output']>;
+  state: Enum_Plugin_State;
+  stateChangedAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PluginEntity = {
+  __typename?: 'PluginEntity';
+  attributes?: Maybe<Plugin>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type PluginEntityResponse = {
+  __typename?: 'PluginEntityResponse';
+  data?: Maybe<PluginEntity>;
+};
+
+export type PluginEntityResponseCollection = {
+  __typename?: 'PluginEntityResponseCollection';
+  data: Array<PluginEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type PluginFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<PluginFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  decision?: InputMaybe<DecisionFiltersInput>;
+  description?: InputMaybe<StringFilterInput>;
+  door?: InputMaybe<StringFilterInput>;
+  icon?: InputMaybe<StringFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  key?: InputMaybe<StringFilterInput>;
+  name?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<PluginFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<PluginFiltersInput>>>;
+  page?: InputMaybe<StringFilterInput>;
+  registeredBy?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  source?: InputMaybe<StringFilterInput>;
+  state?: InputMaybe<StringFilterInput>;
+  stateChangedAt?: InputMaybe<DateTimeFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type PluginInput = {
+  decision?: InputMaybe<Scalars['ID']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  door?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  page?: InputMaybe<Scalars['String']['input']>;
+  registeredBy?: InputMaybe<Scalars['ID']['input']>;
+  source?: InputMaybe<Scalars['String']['input']>;
+  state?: InputMaybe<Enum_Plugin_State>;
+  stateChangedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
 export type PluginInstall = {
   __typename?: 'PluginInstall';
   changedAt?: Maybe<Scalars['DateTime']['output']>;
@@ -15710,6 +15822,59 @@ export type PluginInstallInput = {
   project?: InputMaybe<Scalars['ID']['input']>;
   settings?: InputMaybe<Scalars['JSON']['input']>;
   state?: InputMaybe<Enum_Plugininstall_State>;
+};
+
+export type PluginRecord = {
+  __typename?: 'PluginRecord';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  data?: Maybe<Scalars['JSON']['output']>;
+  kind: Scalars['String']['output'];
+  pluginKey: Scalars['String']['output'];
+  project?: Maybe<ProjectEntityResponse>;
+  recordId: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  updatedByUser?: Maybe<UsersPermissionsUserEntityResponse>;
+};
+
+export type PluginRecordEntity = {
+  __typename?: 'PluginRecordEntity';
+  attributes?: Maybe<PluginRecord>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type PluginRecordEntityResponse = {
+  __typename?: 'PluginRecordEntityResponse';
+  data?: Maybe<PluginRecordEntity>;
+};
+
+export type PluginRecordEntityResponseCollection = {
+  __typename?: 'PluginRecordEntityResponseCollection';
+  data: Array<PluginRecordEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type PluginRecordFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<PluginRecordFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  data?: InputMaybe<JsonFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  kind?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<PluginRecordFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<PluginRecordFiltersInput>>>;
+  pluginKey?: InputMaybe<StringFilterInput>;
+  project?: InputMaybe<ProjectFiltersInput>;
+  recordId?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  updatedByUser?: InputMaybe<UsersPermissionsUserFiltersInput>;
+};
+
+export type PluginRecordInput = {
+  data?: InputMaybe<Scalars['JSON']['input']>;
+  kind?: InputMaybe<Scalars['String']['input']>;
+  pluginKey?: InputMaybe<Scalars['String']['input']>;
+  project?: InputMaybe<Scalars['ID']['input']>;
+  recordId?: InputMaybe<Scalars['String']['input']>;
+  updatedByUser?: InputMaybe<Scalars['ID']['input']>;
 };
 
 export type Pmash = {
@@ -17866,8 +18031,12 @@ export type Query = {
   pgishausers?: Maybe<PgishauserEntityResponseCollection>;
   pledge?: Maybe<PledgeEntityResponse>;
   pledges?: Maybe<PledgeEntityResponseCollection>;
+  plugin?: Maybe<PluginEntityResponse>;
   pluginInstall?: Maybe<PluginInstallEntityResponse>;
   pluginInstalls?: Maybe<PluginInstallEntityResponseCollection>;
+  pluginRecord?: Maybe<PluginRecordEntityResponse>;
+  pluginRecords?: Maybe<PluginRecordEntityResponseCollection>;
+  plugins?: Maybe<PluginEntityResponseCollection>;
   pmash?: Maybe<PmashEntityResponse>;
   pmashes?: Maybe<PmashEntityResponseCollection>;
   position?: Maybe<PositionEntityResponse>;
@@ -19005,6 +19174,11 @@ export type QueryPledgesArgs = {
 };
 
 
+export type QueryPluginArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
 export type QueryPluginInstallArgs = {
   id?: InputMaybe<Scalars['ID']['input']>;
 };
@@ -19012,6 +19186,25 @@ export type QueryPluginInstallArgs = {
 
 export type QueryPluginInstallsArgs = {
   filters?: InputMaybe<PluginInstallFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryPluginRecordArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryPluginRecordsArgs = {
+  filters?: InputMaybe<PluginRecordFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryPluginsArgs = {
+  filters?: InputMaybe<PluginFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
@@ -19841,6 +20034,7 @@ export type Ratson = {
   frequency?: Maybe<Scalars['String']['output']>;
   fulfilled?: Maybe<Scalars['Boolean']['output']>;
   fulfillment_score?: Maybe<Scalars['Float']['output']>;
+  guestView?: Maybe<Scalars['Boolean']['output']>;
   isOnline?: Maybe<Scalars['Boolean']['output']>;
   joinDeadline?: Maybe<Scalars['DateTime']['output']>;
   joinKind?: Maybe<Enum_Ratson_Joinkind>;
@@ -20090,6 +20284,7 @@ export type RatsonFiltersInput = {
   frequency?: InputMaybe<StringFilterInput>;
   fulfilled?: InputMaybe<BooleanFilterInput>;
   fulfillment_score?: InputMaybe<FloatFilterInput>;
+  guestView?: InputMaybe<BooleanFilterInput>;
   id?: InputMaybe<IdFilterInput>;
   isOnline?: InputMaybe<BooleanFilterInput>;
   joinDeadline?: InputMaybe<DateTimeFilterInput>;
@@ -20169,6 +20364,7 @@ export type RatsonInput = {
   frequency?: InputMaybe<Scalars['String']['input']>;
   fulfilled?: InputMaybe<Scalars['Boolean']['input']>;
   fulfillment_score?: InputMaybe<Scalars['Float']['input']>;
+  guestView?: InputMaybe<Scalars['Boolean']['input']>;
   isOnline?: InputMaybe<Scalars['Boolean']['input']>;
   joinDeadline?: InputMaybe<Scalars['DateTime']['input']>;
   joinKind?: InputMaybe<Enum_Ratson_Joinkind>;

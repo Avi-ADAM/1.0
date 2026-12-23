@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-12-19
+> Last updated: 2026-12-23
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -23,7 +23,7 @@ import type { StrapiEntity, StrapiCollection, StrapiMedia } from '$lib/types/str
 
 ---
 
-## 🏗️ Content Type Entities (153)
+## 🏗️ Content Type Entities (155)
 
 These are the main content types in the Strapi backend.
 
@@ -1494,7 +1494,9 @@ These are the main content types in the Strapi backend.
 | `createPgishauser` | `Maybe<PgishauserEntityResponse>` |
 | `createPgishauserpend` | `Maybe<PgishauserpendEntityResponse>` |
 | `createPledge` | `Maybe<PledgeEntityResponse>` |
+| `createPlugin` | `Maybe<PluginEntityResponse>` |
 | `createPluginInstall` | `Maybe<PluginInstallEntityResponse>` |
+| `createPluginRecord` | `Maybe<PluginRecordEntityResponse>` |
 | `createPmash` | `Maybe<PmashEntityResponse>` |
 | `createPosition` | `Maybe<PositionEntityResponse>` |
 | `createPricePoint` | `Maybe<PricePointEntityResponse>` |
@@ -1648,7 +1650,9 @@ These are the main content types in the Strapi backend.
 | `deletePgishauser` | `Maybe<PgishauserEntityResponse>` |
 | `deletePgishauserpend` | `Maybe<PgishauserpendEntityResponse>` |
 | `deletePledge` | `Maybe<PledgeEntityResponse>` |
+| `deletePlugin` | `Maybe<PluginEntityResponse>` |
 | `deletePluginInstall` | `Maybe<PluginInstallEntityResponse>` |
+| `deletePluginRecord` | `Maybe<PluginRecordEntityResponse>` |
 | `deletePmash` | `Maybe<PmashEntityResponse>` |
 | `deletePosition` | `Maybe<PositionEntityResponse>` |
 | `deletePricePoint` | `Maybe<PricePointEntityResponse>` |
@@ -1795,7 +1799,9 @@ These are the main content types in the Strapi backend.
 | `updatePgishauser` | `Maybe<PgishauserEntityResponse>` |
 | `updatePgishauserpend` | `Maybe<PgishauserpendEntityResponse>` |
 | `updatePledge` | `Maybe<PledgeEntityResponse>` |
+| `updatePlugin` | `Maybe<PluginEntityResponse>` |
 | `updatePluginInstall` | `Maybe<PluginInstallEntityResponse>` |
+| `updatePluginRecord` | `Maybe<PluginRecordEntityResponse>` |
 | `updatePmash` | `Maybe<PmashEntityResponse>` |
 | `updatePosition` | `Maybe<PositionEntityResponse>` |
 | `updatePricePoint` | `Maybe<PricePointEntityResponse>` |
@@ -2400,6 +2406,23 @@ These are the main content types in the Strapi backend.
 | `status` | `Maybe<Enum_Pledge_Status>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 
+### Plugin
+| Field | Type |
+|-------|------|
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `decision` | `Maybe<DecisionEntityResponse>` |
+| `description` | `Maybe<Scalars['String']['output']>` |
+| `door` | `Maybe<Scalars['String']['output']>` |
+| `icon` | `Maybe<Scalars['String']['output']>` |
+| `key` | `Scalars['String']['output']` |
+| `name` | `Scalars['String']['output']` |
+| `page` | `Scalars['String']['output']` |
+| `registeredBy` | `Maybe<UsersPermissionsUserEntityResponse>` |
+| `source` | `Maybe<Scalars['String']['output']>` |
+| `state` | `Enum_Plugin_State` |
+| `stateChangedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+
 ### PluginInstall
 | Field | Type |
 |-------|------|
@@ -2414,6 +2437,18 @@ These are the main content types in the Strapi backend.
 | `settings` | `Maybe<Scalars['JSON']['output']>` |
 | `state` | `Enum_Plugininstall_State` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+
+### PluginRecord
+| Field | Type |
+|-------|------|
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `data` | `Maybe<Scalars['JSON']['output']>` |
+| `kind` | `Scalars['String']['output']` |
+| `pluginKey` | `Scalars['String']['output']` |
+| `project` | `Maybe<ProjectEntityResponse>` |
+| `recordId` | `Scalars['String']['output']` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `updatedByUser` | `Maybe<UsersPermissionsUserEntityResponse>` |
 
 ### Pmash
 | Field | Type |
@@ -2933,8 +2968,12 @@ These are the main content types in the Strapi backend.
 | `pgishausers` | `Maybe<PgishauserEntityResponseCollection>` |
 | `pledge` | `Maybe<PledgeEntityResponse>` |
 | `pledges` | `Maybe<PledgeEntityResponseCollection>` |
+| `plugin` | `Maybe<PluginEntityResponse>` |
 | `pluginInstall` | `Maybe<PluginInstallEntityResponse>` |
 | `pluginInstalls` | `Maybe<PluginInstallEntityResponseCollection>` |
+| `pluginRecord` | `Maybe<PluginRecordEntityResponse>` |
+| `pluginRecords` | `Maybe<PluginRecordEntityResponseCollection>` |
+| `plugins` | `Maybe<PluginEntityResponseCollection>` |
 | `pmash` | `Maybe<PmashEntityResponse>` |
 | `pmashes` | `Maybe<PmashEntityResponseCollection>` |
 | `position` | `Maybe<PositionEntityResponse>` |
@@ -3084,6 +3123,7 @@ These are the main content types in the Strapi backend.
 | `frequency` | `Maybe<Scalars['String']['output']>` |
 | `fulfilled` | `Maybe<Scalars['Boolean']['output']>` |
 | `fulfillment_score` | `Maybe<Scalars['Float']['output']>` |
+| `guestView` | `Maybe<Scalars['Boolean']['output']>` |
 | `isOnline` | `Maybe<Scalars['Boolean']['output']>` |
 | `joinDeadline` | `Maybe<Scalars['DateTime']['output']>` |
 | `joinKind` | `Maybe<Enum_Ratson_Joinkind>` |
@@ -5755,7 +5795,7 @@ These are Strapi components (reusable field groups).
 
 ---
 
-## 📝 Input Types (151)
+## 📝 Input Types (153)
 
 Used for creating/updating content.
 
@@ -7676,6 +7716,21 @@ Used for creating/updating content.
 | `publishedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `status` | `InputMaybe<Enum_Pledge_Status>` |
 
+### PluginInput
+| Field | Type |
+|-------|------|
+| `decision` | `InputMaybe<Scalars['ID']['input']>` |
+| `description` | `InputMaybe<Scalars['String']['input']>` |
+| `door` | `InputMaybe<Scalars['String']['input']>` |
+| `icon` | `InputMaybe<Scalars['String']['input']>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `name` | `InputMaybe<Scalars['String']['input']>` |
+| `page` | `InputMaybe<Scalars['String']['input']>` |
+| `registeredBy` | `InputMaybe<Scalars['ID']['input']>` |
+| `source` | `InputMaybe<Scalars['String']['input']>` |
+| `state` | `InputMaybe<Enum_Plugin_State>` |
+| `stateChangedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+
 ### PluginInstallInput
 | Field | Type |
 |-------|------|
@@ -7688,6 +7743,16 @@ Used for creating/updating content.
 | `project` | `InputMaybe<Scalars['ID']['input']>` |
 | `settings` | `InputMaybe<Scalars['JSON']['input']>` |
 | `state` | `InputMaybe<Enum_Plugininstall_State>` |
+
+### PluginRecordInput
+| Field | Type |
+|-------|------|
+| `data` | `InputMaybe<Scalars['JSON']['input']>` |
+| `kind` | `InputMaybe<Scalars['String']['input']>` |
+| `pluginKey` | `InputMaybe<Scalars['String']['input']>` |
+| `project` | `InputMaybe<Scalars['ID']['input']>` |
+| `recordId` | `InputMaybe<Scalars['String']['input']>` |
+| `updatedByUser` | `InputMaybe<Scalars['ID']['input']>` |
 
 ### PmashInput
 | Field | Type |
@@ -8048,6 +8113,7 @@ Used for creating/updating content.
 | `frequency` | `InputMaybe<Scalars['String']['input']>` |
 | `fulfilled` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `fulfillment_score` | `InputMaybe<Scalars['Float']['input']>` |
+| `guestView` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `isOnline` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `joinDeadline` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `joinKind` | `InputMaybe<Enum_Ratson_Joinkind>` |
@@ -9203,12 +9269,12 @@ Used for creating/updating content.
 
 ---
 
-## 🔍 Filter Input Types (140)
+## 🔍 Filter Input Types (142)
 
 Used for querying/filtering content. Each content type has a corresponding filter input.
 
 <details>
-<summary>Click to expand all 140 filter types</summary>
+<summary>Click to expand all 142 filter types</summary>
 
 #### ActFiltersInput
 Fields: `and`, `createdAt`, `dateF`, `dateS`, `des`, `externalId`, `forums`, `fulfillment_step`, `handoffs`, `hashivut`, `id`, `isAssigned`, `link`, `locale`, `localizations`, `mesimabetahaliches`, `my`, `myIshur`, `naasa`, `negopendmissions`, `not`, `open_mission`, `or`, `order`, `order_line`, `partofs`, `pendm`, `project`, `publishedAt`, `shem`, `source`, `status`, `tafkidims`, `taskdis`, `timegrama`, `timers`, `updatedAt`, `userAndIshur`, `vali`, `valiIshur`
@@ -9441,8 +9507,14 @@ Fields: `and`, `approved`, `archived`, `createdAt`, `id`, `not`, `or`, `pgisha`,
 #### PledgeFiltersInput
 Fields: `amount`, `and`, `createdAt`, `donors`, `expiry`, `id`, `matbea`, `not`, `open_missions`, `or`, `project`, `publishedAt`, `status`, `updatedAt`
 
+#### PluginFiltersInput
+Fields: `and`, `createdAt`, `decision`, `description`, `door`, `icon`, `id`, `key`, `name`, `not`, `or`, `page`, `registeredBy`, `source`, `state`, `stateChangedAt`, `updatedAt`
+
 #### PluginInstallFiltersInput
 Fields: `and`, `changedAt`, `createdAt`, `decision`, `grantedScopes`, `id`, `installedBy`, `manifest`, `not`, `or`, `pluginKey`, `project`, `settings`, `state`, `updatedAt`
+
+#### PluginRecordFiltersInput
+Fields: `and`, `createdAt`, `data`, `id`, `kind`, `not`, `or`, `pluginKey`, `project`, `recordId`, `updatedAt`, `updatedByUser`
 
 #### PmashFiltersInput
 Fields: `and`, `archived`, `as_project`, `askm`, `backfill`, `createdAt`, `cycleSize`, `descrip`, `diun`, `dormancyDays`, `easy`, `entryCurrency`, `entryRate`, `forums`, `hm`, `id`, `isMaap`, `isMust`, `isSelfProposal`, `isYesod`, `kindOf`, `linkto`, `location`, `maap`, `mashaabim`, `mashabetahaliches`, `matanot_recipe_resources`, `name`, `nego_mashes`, `negom`, `not`, `open_mashaabim`, `or`, `partofs`, `pendingInvites`, `price`, `project`, `publishedAt`, `recurring`, `selfProposalUser`, `sheirut_fulfillments`, `spnot`, `sqadualed`, `sqadualedf`, `timegrama`, `updatedAt`, `users`
@@ -9478,7 +9550,7 @@ Fields: `and`, `capOrders`, `capUnits`, `code`, `createdAt`, `currencyCode`, `de
 Fields: `ai_meta`, `and`, `archived`, `avg_rating`, `bio_raw`, `createdAt`, `display_name`, `id`, `lat`, `lng`, `location`, `not`, `or`, `owner_id`, `owner_type`, `pinecone_id`, `publishedAt`, `radius_km`, `updatedAt`
 
 #### RatsonFiltersInput
-Fields: `access_mode`, `age_group`, `aggregation_opt_out`, `ai_meta`, `allowJoin`, `and`, `assistant_sessions`, `bounti`, `categories`, `chat_forum`, `claimed_at`, `consensusRule`, `createdAt`, `derivedComplexMatanot`, `desc`, `entryCurrency`, `entryRate`, `extracted_missions`, `extracted_resources`, `finnishDate`, `frequency`, `fulfilled`, `fulfillment_score`, `id`, `isOnline`, `joinDeadline`, `joinKind`, `language`, `last_matched_at`, `lat`, `link`, `lng`, `locale`, `localizations`, `location`, `location_hint`, `lockedAt`, `longDes`, `maagad`, `mashaabims`, `matanots`, `matanots_offered`, `maxJoiners`, `minJoiners`, `missions`, `name`, `not`, `offer_email_lock`, `offer_expires_at`, `offer_link_at`, `offer_recipient_hint`, `offered_by`, `offered_by_project`, `open_mashaabims`, `open_missions`, `or`, `partialConsensusFallback`, `pinecone_id`, `pricingTrack`, `process`, `publishedAt`, `radius`, `ratson_match_jobs`, `ratson_proposals`, `ratson_shares`, `restime`, `share_status`, `sheiruts`, `startDate`, `status_ratson`, `sub_category`, `terms_digest`, `totalbounti`, `updatedAt`, `users_permissions_users`, `vallues`, `votes`, `willingnessModel`
+Fields: `access_mode`, `age_group`, `aggregation_opt_out`, `ai_meta`, `allowJoin`, `and`, `assistant_sessions`, `bounti`, `categories`, `chat_forum`, `claimed_at`, `consensusRule`, `createdAt`, `derivedComplexMatanot`, `desc`, `entryCurrency`, `entryRate`, `extracted_missions`, `extracted_resources`, `finnishDate`, `frequency`, `fulfilled`, `fulfillment_score`, `guestView`, `id`, `isOnline`, `joinDeadline`, `joinKind`, `language`, `last_matched_at`, `lat`, `link`, `lng`, `locale`, `localizations`, `location`, `location_hint`, `lockedAt`, `longDes`, `maagad`, `mashaabims`, `matanots`, `matanots_offered`, `maxJoiners`, `minJoiners`, `missions`, `name`, `not`, `offer_email_lock`, `offer_expires_at`, `offer_link_at`, `offer_recipient_hint`, `offered_by`, `offered_by_project`, `open_mashaabims`, `open_missions`, `or`, `partialConsensusFallback`, `pinecone_id`, `pricingTrack`, `process`, `publishedAt`, `radius`, `ratson_match_jobs`, `ratson_proposals`, `ratson_shares`, `restime`, `share_status`, `sheiruts`, `startDate`, `status_ratson`, `sub_category`, `terms_digest`, `totalbounti`, `updatedAt`, `users_permissions_users`, `vallues`, `votes`, `willingnessModel`
 
 #### RatsonMatchJobFiltersInput
 Fields: `and`, `createdAt`, `error`, `finished_at`, `id`, `mode`, `not`, `or`, `proposals_created`, `publishedAt`, `ratson`, `started_at`, `updatedAt`
@@ -9634,12 +9706,12 @@ Fields: `allSubmited`, `and`, `createdAt`, `done`, `id`, `mesimabetahalich`, `no
 
 ---
 
-## 📦 Entity Response Types (536)
+## 📦 Entity Response Types (542)
 
 Wrapper types for GraphQL responses.
 
 <details>
-<summary>Click to expand all 536 response types</summary>
+<summary>Click to expand all 542 response types</summary>
 
 - **ActEntity**: `attributes: Maybe<Act>`, `id: Maybe<Scalars['ID']['output']>`
 - **ActEntityResponse**: `data: Maybe<ActEntity>`
@@ -9935,9 +10007,15 @@ Wrapper types for GraphQL responses.
 - **PledgeEntityResponse**: `data: Maybe<PledgeEntity>`
 - **PledgeEntityResponseCollection**: `data: Array<PledgeEntity>`, `meta: ResponseCollectionMeta`
 - **PledgeRelationResponseCollection**: `data: Array<PledgeEntity>`
+- **PluginEntity**: `attributes: Maybe<Plugin>`, `id: Maybe<Scalars['ID']['output']>`
+- **PluginEntityResponse**: `data: Maybe<PluginEntity>`
+- **PluginEntityResponseCollection**: `data: Array<PluginEntity>`, `meta: ResponseCollectionMeta`
 - **PluginInstallEntity**: `attributes: Maybe<PluginInstall>`, `id: Maybe<Scalars['ID']['output']>`
 - **PluginInstallEntityResponse**: `data: Maybe<PluginInstallEntity>`
 - **PluginInstallEntityResponseCollection**: `data: Array<PluginInstallEntity>`, `meta: ResponseCollectionMeta`
+- **PluginRecordEntity**: `attributes: Maybe<PluginRecord>`, `id: Maybe<Scalars['ID']['output']>`
+- **PluginRecordEntityResponse**: `data: Maybe<PluginRecordEntity>`
+- **PluginRecordEntityResponseCollection**: `data: Array<PluginRecordEntity>`, `meta: ResponseCollectionMeta`
 - **PmashEntity**: `attributes: Maybe<Pmash>`, `id: Maybe<Scalars['ID']['output']>`
 - **PmashEntityResponse**: `data: Maybe<PmashEntity>`
 - **PmashEntityResponseCollection**: `data: Array<PmashEntity>`, `meta: ResponseCollectionMeta`
@@ -10181,10 +10259,10 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (222)
+## 🔢 Enum Types (223)
 
 <details>
-<summary>Click to expand all 222 enum types</summary>
+<summary>Click to expand all 223 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
@@ -10312,6 +10390,7 @@ Wrapper types for GraphQL responses.
 - **Enum_Pendm_Stipendmode**: 
 - **Enum_Pledge_Status**: 
 - **Enum_Plugininstall_State**: 
+- **Enum_Plugin_State**: 
 - **Enum_Pmash_Kindof**: 
 - **Enum_Position_Authortype**: 
 - **Enum_Position_Kind**: 
@@ -10423,7 +10502,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 26515 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 26718 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/
