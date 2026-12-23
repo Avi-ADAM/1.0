@@ -29,6 +29,7 @@ import { assessMembership, endMembership } from './membership.js';
 import { flushHoursBeforeRateChange, type FlushResult } from '../timers/flushRateChange.js';
 import { pickRateRow, rowRate } from '$lib/timers/rate.js';
 import { roundHours, workValue } from '$lib/timers/precision.js';
+import { carryRisk } from '$lib/missions/riskRate';
 import {
   notifyRenegotiatedCandidates,
   readOfferSnapshot,
@@ -144,15 +145,25 @@ export async function setLifecycle(
 
 const MATANOT_KINDS = ['total', 'monthly', 'yearly', 'daily', 'unlimited'] as const;
 
+/**
+ * An edit names the whole hourly value and says nothing of the risk in it, so the
+ * agreed premium stays the same sum (riskRate.ts). A mission without one writes nothing.
+ */
+function baseRateField(target: ArchiveTarget, price: number | null | undefined): string | null {
+  if (price == null || target.baseRate == null) return null;
+  return `baseRate: ${carryRisk(target, price)}`;
+}
+
 /** Field mapping for a surviving object, per collection. */
-function editFragment(kind: TargetKind, round: StandingRound): string {
-  switch (kind) {
+function editFragment(target: ArchiveTarget, round: StandingRound): string {
+  switch (target.kind) {
     case 'openMission':
       return fields(
         strField('name', round.name),
         strField('descrip', round.descrip),
         numField('noofhours', round.hm),
         numField('perhour', round.price),
+        baseRateField(target, round.price),
         dateField('sqadualed', round.sqadualed),
         dateField('dates', round.sqadualedf),
         numField('howMeny', round.howMany),
@@ -163,6 +174,7 @@ function editFragment(kind: TargetKind, round: StandingRound): string {
         strField('descrip', round.descrip),
         numField('hoursassinged', round.hm),
         numField('perhour', round.price),
+        baseRateField(target, round.price),
         dateField('start', round.sqadualed),
         dateField('dates', round.sqadualedf),
         numField('shiftsMin', round.shiftsMin),
@@ -483,7 +495,7 @@ export async function applyObjectChange(
     // straight back, stamped with the new rate.
     const rateFlush = await flushRateEra(exec, target, round, why);
 
-    const frag = editFragment(target.kind, round);
+    const frag = editFragment(target, round);
     const data = fields(frag || null, enumField('lifecycle', 'active', LIFECYCLES));
     await run(
       exec,

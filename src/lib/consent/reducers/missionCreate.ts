@@ -12,6 +12,7 @@ import type { ProjectState, MissionView } from '../projection';
  * predicate shape:
  *   {
  *     name?, hours?, perhour?, assignee?,
+ *     baseRate?,            // what of `perhour` is not for the risk; folded nowhere
  *     branch?: 'pend' | 'ask' | 'open' | 'self',
  *     stageIds?: string[]   // legacy Strapi stage-entity ids (pendm/ask/
  *                           // mesimabetahalich) so stage votes can link back

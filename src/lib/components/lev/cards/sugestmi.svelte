@@ -17,6 +17,8 @@
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
+  import { baseAfterRound } from '$lib/missions/riskRate';
 
   /**
    * @typedef {Object} Props
@@ -33,6 +35,7 @@
     acts,
     src,
     perhour,
+    baseRate = null,
     noOfHours,
     // A mission published with a stipend attached (PLAN_STIPEND §13). Shown as
     // its own block: what the work is worth and what someone will pay you to
@@ -195,7 +198,7 @@
             </span>
           {/if}
         </div>
-        {#if myRound.noofhours != null || myRound.perhour != null}
+        {#if myRound.noofhours != null || myRound.perhour != null || myRound.baseRate != null}
           <div
             class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-100"
           >
@@ -214,6 +217,12 @@
               × <Money amount={myRound.perhour ?? perhour} {projectId} />
               = <Money amount={(myRound.noofhours ?? noOfHours) * (myRound.perhour ?? perhour)} {projectId} />
             </span>
+            <RiskPart
+              perhour={myRound.perhour ?? perhour}
+              baseRate={baseAfterRound({ perhour, baseRate }, myRound)}
+              {projectId}
+              class="text-xs"
+            />
             {#if hoursChanged}
               <span class="text-xs text-gray-500 dark:text-gray-400">
                 ({$t('nego.rikmaReq')}: {noOfHours} × <Money amount={perhour} {projectId} /> = <Money amount={noOfHours * perhour} {projectId} />)
@@ -308,6 +317,7 @@
       >
         <Money amount={perhour} {projectId} /> {$t('lev.cards.common.perHour')}
       </span>
+      <RiskPart {perhour} {baseRate} {projectId} class="text-sm font-medium opacity-80" />
       <span class="text-gray-400 mx-1">*</span>
       <span
         role="contentinfo"

@@ -383,7 +383,10 @@
       descrip: '',
       id: 0,
       missionName: '',
+      // What an hour is worth without the risk; `risk` is what is added for it
+      // ($lib/missions/riskRate). The mission is published at the two together.
       valph: 50,
+      risk: 0,
       nhours: 1,
       // How many people the mission needs (PLAN_SHIFTS §2). `nhours` is per
       // person, so the rikma's real commitment is nhours × valph × howMeny.
@@ -427,10 +430,19 @@
   const seats = $derived(
     miData[0].myM === true ? 1 : Math.max(1, Math.floor(Number(miData[0].howMeny) || 1))
   );
-  /** One person's value — `nhours` is per person (PLAN_SHIFTS §2.5). */
-  const perPersonValue = $derived(
-    (Number(miData[0].nhours) || 0) * (Number(miData[0].valph) || 0)
+  /** The risk premium, when the member opened it — only a rikma has someone to agree on it. */
+  let riskOpen = $state(false);
+  const risk = $derived(
+    riskOpen && projectId && !specMode && !publishMode ? Math.max(0, Number(miData[0].risk) || 0) : 0
   );
+  /** The whole value of an hour, risk included: what the mission is counted at. */
+  const hourValue = $derived(
+    risk > 0
+      ? Math.round(((Number(miData[0].valph) || 0) + risk) * 100) / 100
+      : Number(miData[0].valph) || 0
+  );
+  /** One person's value — `nhours` is per person (PLAN_SHIFTS §2.5). */
+  const perPersonValue = $derived((Number(miData[0].nhours) || 0) * hourValue);
 
   let error1 = null;
   let gloading = $state(false);
@@ -807,7 +819,8 @@
         workwayIds: work_ways.map(String),
         vallueIds: (vallues || []).map(String),
         nhours: Number(element.nhours),
-        valph: Number(element.valph),
+        valph: hourValue,
+        baseRate: risk > 0 ? Number(element.valph) || 0 : undefined,
         entryCurrency: entryCurrency !== rikmaCur ? entryCurrency : undefined,
         iskvua: element.iskvua,
         // An assigned mission is an offer to one named person — the server
@@ -1089,7 +1102,7 @@
   const backfillBook = $derived(
     missionBackfillBook(
       backfillRows.map((r) => ({ amount: Number(r.hours) || 0 })),
-      miData[0].valph
+      hourValue
     )
   );
 
@@ -1122,12 +1135,12 @@
   const formulaText = $derived(
     seats > 1
       ? $trans('mission.form2.formulaSeats', {
-          rate: moneyText(miData[0].valph),
+          rate: moneyText(hourValue),
           hours: fmtNum(miData[0].nhours),
           count: seats
         })
       : $trans('mission.form2.formula', {
-          rate: moneyText(miData[0].valph),
+          rate: moneyText(hourValue),
           hours: fmtNum(miData[0].nhours)
         })
   );
@@ -1148,7 +1161,7 @@
     },
     {
       label: $trans('mission.form2.checkValue'),
-      done: Number(miData[0].valph) > 0 && Number(miData[0].nhours) > 0
+      done: hourValue > 0 && Number(miData[0].nhours) > 0
     },
     {
       label: $trans('mission.form2.checkWho'),
@@ -1591,7 +1604,7 @@
           <div class="grid items-end gap-3 {showHeadcount ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2'}">
             <div class={showHeadcount ? 'col-span-2 sm:col-span-1' : ''}>
               <div class="mb-2 flex min-h-6 items-center justify-between gap-2">
-                <label for="mission-valph" class="whitespace-nowrap text-sm font-bold text-[#2a1420]">{$trans('mission.form2.ratePerHour')}</label>
+                <label for="mission-valph" class="text-sm font-bold text-[#2a1420]">{riskOpen && inProject ? $trans('mission.risk.base') : $trans('mission.form2.ratePerHour')}</label>
                 {#if inProject}
                   <CurrencyPicker bind:value={entryCurrency} compact />
                 {/if}
@@ -1652,10 +1665,49 @@
             </p>
           {/if}
 
+          {#if inProject}
+            <!-- The risk premium (PLAN_COVER_THEN_SURPLUS §11): a number of its own, so
+                 everyone who votes sees how much of the hour is for the risk. -->
+            {#if riskOpen}
+              <div class="rounded-2xl border border-[#efe6d3] bg-[#fffdf8] p-4">
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <label for="mission-risk" class="text-sm font-bold text-[#2a1420]">{$trans('mission.risk.label')}</label>
+                  <button
+                    type="button"
+                    onclick={() => (riskOpen = false)}
+                    class="min-h-6 text-sm font-semibold text-[#6b5560] underline"
+                  >{$trans('mission.risk.remove')}</button>
+                </div>
+                <div class="{fieldBox} flex h-[52px] items-center overflow-hidden">
+                  <input
+                    id="mission-risk"
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    bind:value={miData[0].risk}
+                    aria-describedby="mission-risk-hint"
+                    class="h-full w-full min-w-0 flex-1 border-0 bg-transparent px-3.5 text-xl font-bold outline-none"
+                  />
+                  <span class="flex-none pe-3.5 text-lg font-bold text-[#6b5560]">
+                    <CurrencySymbol currency={entryCurrency} />
+                  </span>
+                </div>
+                <p id="mission-risk-hint" class="mb-0 mt-2 text-[13px] text-[#6b5560]">{$trans('mission.risk.hint')}</p>
+              </div>
+            {:else}
+              <button
+                type="button"
+                onclick={() => (riskOpen = true)}
+                class="min-h-6 self-start text-sm font-semibold text-[#6b5560] underline"
+              >{$trans('mission.risk.add')}</button>
+            {/if}
+          {/if}
+
           <div
             class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-[#eee2a6] bg-[#fdf9ea] px-4 py-3.5"
           >
-            <span class="text-[15px] text-[#5a4a2a]" dir="auto">{formulaText}</span>
+            <span class="text-[15px] text-[#5a4a2a]" dir="auto">{formulaText}{#if risk > 0}<span class="block text-[13px]">{$trans('mission.risk.part', { amount: moneyText(risk) })}</span>{/if}</span>
             <strong class="text-2xl font-extrabold text-[#2a1420]" dir="auto">{totalText}</strong>
           </div>
 
@@ -1666,7 +1718,7 @@
               bind:rate={miData[0].stipendRate}
               bind:costShare={miData[0].stipendCostShare}
               bind:mode={miData[0].stipendMode}
-              marketRate={Number(miData[0].valph) || 0}
+              marketRate={hourValue}
               hours={Number(miData[0].nhours) || 0}
               iskvua={miData[0].iskvua}
             />

@@ -331,6 +331,15 @@
     "pendingVoteResource": "La invitación quedó guardada. Se enviará por email en cuanto la rikma apruebe el recurso.",
     "notStored": "La propuesta se creó, pero no pudimos guardar la invitación. Puedes invitar de nuevo cuando la rikma la apruebe."
   },
+  "risk": {
+    "add": "Añadir una prima de riesgo",
+    "remove": "Sin prima de riesgo",
+    "label": "Prima de riesgo por hora",
+    "base": "Valor por hora sin el riesgo",
+    "part": "de los cuales {{amount}} son por el riesgo",
+    "sum": "{{total}} por hora en total",
+    "hint": "Cuando aún no es seguro que haya ingresos, se puede acordar que la hora valga más. Quien vota ve qué parte del valor es por el riesgo. Solo cuenta para las horas de esta misión."
+  },
   "form2": {
     "backfill": {
       "toggle": "El trabajo ya comenzó - ingresar {{count}} meses anteriores",

@@ -280,6 +280,7 @@ describe('applyObjectChange — an edit under a pending candidacy', () => {
     ownerId: null,
     hoursAlready: 0,
     perhour: 50,
+    baseRate: null,
     hoursAssigned: null,
     finnishedMissionIds: [],
     hasActiveTimer: false,

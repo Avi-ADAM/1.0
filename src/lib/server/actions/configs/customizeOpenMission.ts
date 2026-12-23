@@ -24,7 +24,7 @@ export const customizeOpenMissionConfig: ActionConfig = {
     newValues: {
       type: 'object',
       required: false,
-      description: 'Customized terms: name, descrip, hearotMeyuchadot, noofhours, perhour, skillIds, roleIds, workwayIds, sqadualed, dates, location',
+      description: 'Customized terms: name, descrip, hearotMeyuchadot, noofhours, perhour, baseRate (perhour without its risk premium), skillIds, roleIds, workwayIds, sqadualed, dates, location',
     },
   },
 

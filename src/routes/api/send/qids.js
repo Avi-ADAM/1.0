@@ -2351,6 +2351,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           work_ways { data { attributes { workWayName localizations { data { attributes { workWayName } } } } } }
           noofhours
           perhour
+          baseRate
           stipendRate
           stipendCostShare
           stipendMode
@@ -3158,6 +3159,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
     $openmissionName: String!,
     $missionDetails: String,
     $nhours: Float!,
+    $baseRate: Float,
     $valph: Float!,
     $iskvua: Boolean,
     $hearotMeyuchadot: String,
@@ -3182,6 +3184,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
       descrip: $missionDetails,
       hoursassinged: $nhours,
       perhour: $valph,
+      baseRate: $baseRate,
       iskvua: $iskvua,
       privatlinks: $privatlinks,
       publicklinks: $publicklinks,
@@ -3553,7 +3556,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
       data {
         id
         attributes {
-          name descrip hearotMeyuchadot noofhours perhour iskvua privatlinks publicklinks sqadualed dates
+          name descrip hearotMeyuchadot noofhours perhour baseRate iskvua privatlinks publicklinks sqadualed dates
           howMeny isshift
           stipendRate stipendCostShare stipendMode
           stipendFunder { data { id } }
@@ -4658,6 +4661,7 @@ ${PROMO_DECISION_FIELDS}
                     hearotMeyuchadot
                     noofhours
                     perhour
+                    baseRate
                     date
                     dates
                     createdAt
@@ -5847,6 +5851,7 @@ ${PROMO_DECISION_FIELDS}
                           hearotMeyuchadot
                           noofhours
                           perhour
+                          baseRate
                           date
                           dates
                           createdAt
@@ -5912,6 +5917,7 @@ ${PROMO_DECISION_FIELDS}
                                 proposedBy
                                 noofhours
                                 perhour
+                                baseRate
                                 isOriginal
                                 date
                                 dates
@@ -6041,6 +6047,7 @@ ${PROMO_DECISION_FIELDS}
                           }
                           noofhours
                           perhour
+                          baseRate
                           privatlinks
                           descrip
                           hearotMeyuchadot
@@ -6216,6 +6223,7 @@ ${PROMO_DECISION_FIELDS}
                     descrip
                     noofhours
                     perhour
+                    baseRate
                     sqadualed
                     privatlinks
                     publicklinks
@@ -6256,6 +6264,7 @@ ${PROMO_DECISION_FIELDS}
                           proposedBy
                           noofhours
                           perhour
+                          baseRate
                           isOriginal
                           date
                           dates
@@ -6711,6 +6720,7 @@ ${PROMO_DECISION_FIELDS}
         }
         noofhours
         perhour
+        baseRate
         source
         ratson {
           data {
@@ -9645,6 +9655,7 @@ ${PROMO_DECISION_FIELDS}
     $vallues: [ID]
     $noofhours: Float
     $perhour: Float
+    $baseRate: Float
     $iskvua: Boolean
     $howMeny: Long
     $isshift: Boolean
@@ -9674,6 +9685,7 @@ ${PROMO_DECISION_FIELDS}
       vallues: $vallues
       noofhours: $noofhours
       perhour: $perhour
+      baseRate: $baseRate
       iskvua: $iskvua
       howMeny: $howMeny
       isshift: $isshift
@@ -9707,6 +9719,7 @@ ${PROMO_DECISION_FIELDS}
     $vallues: [ID]
     $noofhours: Float
     $perhour: Float
+    $baseRate: Float
     $iskvua: Boolean
     $howMeny: Long
     $isshift: Boolean
@@ -9738,6 +9751,7 @@ ${PROMO_DECISION_FIELDS}
       vallues: $vallues
       noofhours: $noofhours
       perhour: $perhour
+      baseRate: $baseRate
       iskvua: $iskvua
       howMeny: $howMeny
       isshift: $isshift
@@ -9793,7 +9807,7 @@ ${PROMO_DECISION_FIELDS}
     $publishedAt: DateTime!, $userId: ID!,
     $pendm: ID, $open_mission: ID,
     $isOriginal: Boolean, $isMonth: Boolean,
-    $noofhours: Float, $perhour: Float, $howMany: Long,
+    $noofhours: Float, $perhour: Float, $baseRate: Float, $howMany: Long,
     $hearotMeyuchadot: String, $descrip: String, $name: String,
     $skills: [ID], $tafkidims: [ID], $work_ways: [ID],
     $sqadualed: DateTime, $dates: DateTime, $acts: [ID],
@@ -9808,6 +9822,7 @@ ${PROMO_DECISION_FIELDS}
       isMonth: $isMonth
       noofhours: $noofhours
       perhour: $perhour
+      baseRate: $baseRate
       howMany: $howMany
       hearotMeyuchadot: $hearotMeyuchadot
       descrip: $descrip
@@ -10264,7 +10279,7 @@ ${PROMO_DECISION_FIELDS}
     $pendm: ID, $open_mission: ID, $ask: ID,
     $ordern: Int, $proposedBy: ENUM_NEGOPENDMISSION_PROPOSEDBY, $status: ENUM_NEGOPENDMISSION_STATUS,
     $isOriginal: Boolean,
-    $noofhours: Float, $perhour: Float,
+    $noofhours: Float, $perhour: Float, $baseRate: Float,
     $hearotMeyuchadot: String, $descrip: String, $name: String,
     $skills: [ID], $tafkidims: [ID], $work_ways: [ID],
     $sqadualed: DateTime, $dates: DateTime, $acts: [ID],
@@ -10282,6 +10297,7 @@ ${PROMO_DECISION_FIELDS}
       isOriginal: $isOriginal
       noofhours: $noofhours
       perhour: $perhour
+      baseRate: $baseRate
       hearotMeyuchadot: $hearotMeyuchadot
       descrip: $descrip
       name: $name
@@ -10304,11 +10320,11 @@ ${PROMO_DECISION_FIELDS}
       archived
       vots { what why zman ide order users_permissions_user { data { id } } }
       users_permissions_user { data { id } }
-      open_mission { data { id attributes { isRishon } } }
+      open_mission { data { id attributes { isRishon perhour baseRate } } }
       project { data { id attributes { user_1s { data { id } } } } }
       negopendmissions(sort: "ordern:desc") { data { id attributes {
         ordern proposedBy status name descrip hearotMeyuchadot
-        noofhours perhour date dates
+        noofhours perhour baseRate date dates
         skills { data { id } }
         tafkidims { data { id } }
         work_ways { data { id } }
@@ -11138,7 +11154,7 @@ export const moachQids = {
               id
               attributes {
                 missionName start finish createdAt why total descrip hearotMeyuchadot noofhours perhour
-                mesimabetahalich { data { id attributes { createdAt } } }
+                mesimabetahalich { data { id attributes { createdAt perhour baseRate } } }
                 users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
               }
             }
@@ -11326,7 +11342,7 @@ export const moachQids = {
         id
         attributes {
           project { data { id } }
-          name createdAt iskvua hearotMeyuchadot descrip noofhours perhour sqadualed privatlinks publicklinks dates
+          name createdAt iskvua hearotMeyuchadot descrip noofhours perhour baseRate sqadualed privatlinks publicklinks dates
           howMeny isshift
           location { location_mode lat lng radius location_hint }
           rishon { data { id } }
@@ -11339,7 +11355,7 @@ export const moachQids = {
           work_ways { data { id attributes { workWayName localizations { data { attributes { workWayName } } } } } }
           negopendmissions(sort: "ordern:desc") {
             data { id attributes {
-              name hearotMeyuchadot descrip createdAt ordern proposedBy noofhours perhour isOriginal date dates isMonth howMany
+              name hearotMeyuchadot descrip createdAt ordern proposedBy noofhours perhour baseRate isOriginal date dates isMonth howMany
               location { location_mode lat lng radius location_hint }
               users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
               skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
@@ -11390,7 +11406,7 @@ export const moachQids = {
           vots { what why zman order id users_permissions_user { data { id } } }
           timegrama { data { id attributes { date done } } }
           negopendmissions(sort: "ordern:desc") {
-            data { id attributes { ordern proposedBy status name descrip hearotMeyuchadot noofhours perhour date dates createdAt
+            data { id attributes { ordern proposedBy status name descrip hearotMeyuchadot noofhours perhour baseRate date dates createdAt
               acts { data { id attributes { shem link des dateF dateS } } } } }
           }
           createdAt
@@ -11402,7 +11418,7 @@ export const moachQids = {
               mission { data { id } }
               negopendmissions(sort: "ordern:desc") {
                 data { id attributes {
-                  name hearotMeyuchadot descrip createdAt ordern proposedBy noofhours perhour isOriginal date dates isMonth
+                  name hearotMeyuchadot descrip createdAt ordern proposedBy noofhours perhour baseRate isOriginal date dates isMonth
                   users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
                   skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
                   tafkidims { data { id attributes { roleDescription localizations { data { attributes { roleDescription } } } } } }
@@ -11415,7 +11431,7 @@ export const moachQids = {
               skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
               work_ways { data { id attributes { workWayName localizations { data { attributes { workWayName } } } } } }
               tafkidims { data { id attributes { roleDescription localizations { data { attributes { roleDescription } } } } } }
-              noofhours perhour privatlinks descrip hearotMeyuchadot name
+              noofhours perhour baseRate privatlinks descrip hearotMeyuchadot name
             } }
           }
           users_permissions_user {
@@ -13819,6 +13835,7 @@ ${PROMO_DECISION_FIELDS}
                     descrip
                     noofhours
                     perhour
+                    baseRate
                     sqadualed
                     privatlinks
                     publicklinks
@@ -13859,6 +13876,7 @@ ${PROMO_DECISION_FIELDS}
                           proposedBy
                           noofhours
                           perhour
+                          baseRate
                           isOriginal
                           date
                           dates
@@ -17724,6 +17742,7 @@ ${PROMO_DECISION_FIELDS}
                 hearotMeyuchadot
                 noofhours
                 perhour
+                baseRate
                 stipendRate
                 stipendCostShare
                 stipendMode

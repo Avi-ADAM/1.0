@@ -33,6 +33,7 @@
 import { noticeSubject } from '$lib/notices/links';
 import { ENTRY_CURRENCY_PARAM, entryFields, normalizeEntry } from '$lib/server/money/normalizeEntry.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
+import { storedBase } from '$lib/missions/riskRate';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { calcDeadlineMs, restimeLabel, voteUrl } from './actionUtils.js';
 import { createMissionConsentSpec } from '$lib/consent/specs/s2b';
@@ -95,6 +96,9 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     vallueIds = [],
     nhours = 0,
     valph: valphTyped = 0,
+    // How much of `valph` the hour is worth without the risk (riskRate.ts): the
+    // rikma votes on both numbers. Absent = no premium.
+    baseRate: baseRateTyped,
     iskvua = false,
     howMeny,              // how many people the mission needs (PLAN_SHIFTS §2)
     dateStart,
@@ -221,6 +225,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const entry = await normalizeEntry({
     amounts: {
       valph: Number(valphTyped) || 0,
+      baseRate: baseRateTyped != null ? Number(baseRateTyped) : null,
       stipendRate: Number(stipendRateTyped) > 0 ? Number(stipendRateTyped) : null
     },
     entryCurrency: params.entryCurrency,
@@ -230,6 +235,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     rikmaCurrency: rikmaCurrency(projAttrs)
   });
   const valph = entry.values.valph ?? 0;
+  const baseRate = storedBase(valph, entry.values.baseRate);
   const stipendRate = entry.values.stipendRate;
 
   // A stipend rate above the mission's own market rate would drive the
@@ -280,6 +286,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     vallues: vallueIds,
     noofhours: nhours > 0 ? nhours : null,
     perhour: valph > 0 ? valph : null,
+    baseRate,
     iskvua,
     // An assigned mission is an offer to ONE named person (branch 2): its
     // OpenMission is created archived and is never offered to anyone else, so
@@ -450,6 +457,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
         missionDetails: descrip ?? null,
         nhours: nhours > 0 ? nhours : 0,
         valph: valph > 0 ? valph : 0,
+        baseRate,
         iskvua,
         hearotMeyuchadot: spnot ?? null,
         privatlinks: privatlinks ?? null,
@@ -792,6 +800,7 @@ export const createMissionConfig: ActionConfig = {
     vallueIds:          { type: 'array',   required: false, description: 'Vallue entity IDs from project' },
     nhours:             { type: 'number',  required: false, description: 'Number of hours' },
     valph:              { type: 'number',  required: false, description: 'Value per hour' },
+    baseRate:           { type: 'number',  required: false, description: 'What of `valph` the hour is worth without the risk premium agreed for this mission (< valph). Omit when there is no premium' },
     entryCurrency:      ENTRY_CURRENCY_PARAM,
     iskvua:             { type: 'boolean', required: false, description: 'Is recurring mission' },
     backfill:           { type: 'array',   required: false, description: 'Recurring mission only, at creation only, assigned to a member only (the creator, or another member who must agree explicitly): the hours of each past month, [{ key: "YYYY-MM", amount }]. Signed with the mission and booked on activation — src/lib/recurring/missionBackfill.ts' },

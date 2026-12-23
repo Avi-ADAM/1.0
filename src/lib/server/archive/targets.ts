@@ -80,6 +80,8 @@ export interface ArchiveTarget {
   /** Accrued value (in-progress objects). */
   hoursAlready: number;
   perhour: number | null;
+  /** What `perhour` is without the risk premium agreed for it; null = none. */
+  baseRate: number | null;
   hoursAssigned: number | null;
   finnishedMissionIds: string[];
   /**
@@ -112,7 +114,7 @@ const PROJECT_FRAGMENT = `project { data { id attributes {
 
 const QUERIES: Record<TargetKind, (id: string) => string> = {
   openMission: (id) => `{ openMission(id: ${id}) { data { id attributes {
-    name lifecycle archiveEffectiveFrom dormancyDays updatedAt
+    name perhour baseRate lifecycle archiveEffectiveFrom dormancyDays updatedAt
     mission { data { id } }
     asks(filters: { archived: { eq: false } }) { data { id } }
     ${PROJECT_FRAGMENT}
@@ -121,7 +123,7 @@ const QUERIES: Record<TargetKind, (id: string) => string> = {
 
   missionInProgress: (id) => `{ mesimabetahalich(id: ${id}) { data { id attributes {
     name lifecycle archiveEffectiveFrom dormancyDays updatedAt
-    howmanyhoursalready hoursassinged perhour totalHoursSaved finnished
+    howmanyhoursalready hoursassinged perhour baseRate totalHoursSaved finnished
     users_permissions_user { data { id } }
     activeTimer { data { id } }
     finnished_missions(filters: { isNotFinished: { eq: true } }) {
@@ -217,6 +219,7 @@ export async function fetchTarget(
     ownerId: firstId(a.users_permissions_user ?? a.owner_user),
     hoursAlready: num(a.howmanyhoursalready) ?? 0,
     perhour: num(a.perhour),
+    baseRate: num(a.baseRate),
     hoursAssigned: num(a.hoursassinged ?? a.hoursassigned),
     finnishedMissionIds: ids(a.finnished_missions),
     finnishedMissionRows: (a.finnished_missions?.data ?? []).map((fm: any) => ({

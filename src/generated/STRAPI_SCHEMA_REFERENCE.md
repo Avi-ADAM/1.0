@@ -1249,6 +1249,7 @@ These are the main content types in the Strapi backend.
 | `admaticedai` | `Maybe<Scalars['DateTime']['output']>` |
 | `archiveEffectiveFrom` | `Maybe<Scalars['DateTime']['output']>` |
 | `archive_decisions` | `Maybe<DecisionRelationResponseCollection>` |
+| `baseRate` | `Maybe<Scalars['Float']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `dates` | `Maybe<Scalars['DateTime']['output']>` |
 | `decisions` | `Maybe<DecisionRelationResponseCollection>` |
@@ -1929,6 +1930,7 @@ These are the main content types in the Strapi backend.
 |-------|------|
 | `acts` | `Maybe<ActRelationResponseCollection>` |
 | `ask` | `Maybe<AskEntityResponse>` |
+| `baseRate` | `Maybe<Scalars['Float']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `date` | `Maybe<Scalars['DateTime']['output']>` |
 | `dates` | `Maybe<Scalars['DateTime']['output']>` |
@@ -2073,6 +2075,7 @@ These are the main content types in the Strapi backend.
 | `archived` | `Scalars['Boolean']['output']` |
 | `asks` | `Maybe<AskRelationResponseCollection>` |
 | `backfill` | `Maybe<Scalars['JSON']['output']>` |
+| `baseRate` | `Maybe<Scalars['Float']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `dates` | `Maybe<Scalars['DateTime']['output']>` |
 | `declined` | `Maybe<UsersPermissionsUserEntityResponse>` |
@@ -2297,6 +2300,7 @@ These are the main content types in the Strapi backend.
 |-------|------|
 | `acts` | `Maybe<ActRelationResponseCollection>` |
 | `archived` | `Maybe<Scalars['Boolean']['output']>` |
+| `baseRate` | `Maybe<Scalars['Float']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `dates` | `Maybe<Scalars['DateTime']['output']>` |
 | `descrip` | `Maybe<Scalars['String']['output']>` |
@@ -7100,6 +7104,7 @@ Used for creating/updating content.
 | `admaticedai` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `archiveEffectiveFrom` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `archive_decisions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `baseRate` | `InputMaybe<Scalars['Float']['input']>` |
 | `dates` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `decisions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `descrip` | `InputMaybe<Scalars['String']['input']>` |
@@ -7293,6 +7298,7 @@ Used for creating/updating content.
 |-------|------|
 | `acts` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `ask` | `InputMaybe<Scalars['ID']['input']>` |
+| `baseRate` | `InputMaybe<Scalars['Float']['input']>` |
 | `date` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `dates` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `descrip` | `InputMaybe<Scalars['String']['input']>` |
@@ -7425,6 +7431,7 @@ Used for creating/updating content.
 | `archived` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `asks` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `backfill` | `InputMaybe<Scalars['JSON']['input']>` |
+| `baseRate` | `InputMaybe<Scalars['Float']['input']>` |
 | `dates` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `declined` | `InputMaybe<Scalars['ID']['input']>` |
 | `descrip` | `InputMaybe<Scalars['String']['input']>` |
@@ -7619,6 +7626,7 @@ Used for creating/updating content.
 |-------|------|
 | `acts` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `archived` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `baseRate` | `InputMaybe<Scalars['Float']['input']>` |
 | `dates` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `descrip` | `InputMaybe<Scalars['String']['input']>` |
 | `diun` | `InputMaybe<Array<InputMaybe<ComponentProjectsVotsInput>>>` |
@@ -9436,7 +9444,7 @@ Fields: `and`, `code`, `createdAt`, `halukas`, `id`, `locale`, `localizations`, 
 Fields: `and`, `createdAt`, `id`, `kind`, `matchedOn`, `not`, `notifiedAt`, `open_mashaabim`, `open_mission`, `or`, `score`, `source`, `status`, `updatedAt`, `user`
 
 #### MesimabetahalichFiltersInput
-Fields: `activeTimer`, `acts`, `admaticedai`, `and`, `archiveEffectiveFrom`, `archive_decisions`, `createdAt`, `dates`, `decisions`, `descrip`, `dormancyDays`, `entryCurrency`, `entryRate`, `finiapruvals`, `finnished`, `finnished_missions`, `forappruval`, `forums`, `hearotMeyuchadot`, `hoursassinged`, `howmanyhoursalready`, `id`, `isMust`, `isYesod`, `isglobal`, `iskvua`, `lifecycle`, `matanot_recipe_missions`, `mission`, `monter`, `monters`, `name`, `not`, `open_missions`, `or`, `partofs`, `perhour`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `seeders`, `sheirut_fulfillments`, `shiftRules`, `shiftRulesAt`, `shiftsMax`, `shiftsMin`, `start`, `status`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `stipend_pledges`, `stname`, `tafkidims`, `timegramas`, `timer`, `timers`, `totalHoursSaved`, `updatedAt`, `users_permissions_user`, `zohars`
+Fields: `activeTimer`, `acts`, `admaticedai`, `and`, `archiveEffectiveFrom`, `archive_decisions`, `baseRate`, `createdAt`, `dates`, `decisions`, `descrip`, `dormancyDays`, `entryCurrency`, `entryRate`, `finiapruvals`, `finnished`, `finnished_missions`, `forappruval`, `forums`, `hearotMeyuchadot`, `hoursassinged`, `howmanyhoursalready`, `id`, `isMust`, `isYesod`, `isglobal`, `iskvua`, `lifecycle`, `matanot_recipe_missions`, `mission`, `monter`, `monters`, `name`, `not`, `open_missions`, `or`, `partofs`, `perhour`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `seeders`, `sheirut_fulfillments`, `shiftRules`, `shiftRulesAt`, `shiftsMax`, `shiftsMin`, `start`, `status`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `stipend_pledges`, `stname`, `tafkidims`, `timegramas`, `timer`, `timers`, `totalHoursSaved`, `updatedAt`, `users_permissions_user`, `zohars`
 
 #### MessageFiltersInput
 Fields: `and`, `archived`, `content`, `createdAt`, `editHistory`, `fid`, `forum`, `guestName`, `id`, `not`, `or`, `publishedAt`, `raplyTo`, `replys`, `seen`, `updatedAt`, `users_permissions_user`, `via`, `when`
@@ -9460,7 +9468,7 @@ Fields: `acceptedAt`, `and`, `createdAt`, `decision`, `des`, `fixprice`, `id`, `
 Fields: `and`, `askm`, `createdAt`, `cycleSize`, `descrip`, `easy`, `hm`, `id`, `isOriginal`, `kindOf`, `linkto`, `location`, `name`, `not`, `open_mashaabim`, `or`, `ordern`, `pmash`, `price`, `proposedBy`, `publishedAt`, `recurring`, `spnot`, `sqadualed`, `sqadualedf`, `status`, `updatedAt`, `users`, `users_permissions_user`
 
 #### NegopendmissionFiltersInput
-Fields: `acts`, `and`, `ask`, `createdAt`, `date`, `dates`, `descrip`, `filds`, `hearotMeyuchadot`, `howMany`, `id`, `isMonth`, `isOriginal`, `isRishon`, `location`, `name`, `noofhours`, `not`, `open_mission`, `or`, `ordern`, `pendm`, `perhour`, `proposedBy`, `publishedAt`, `shiftPattern`, `shiftsMax`, `shiftsMin`, `skills`, `status`, `tafkidims`, `total`, `updatedAt`, `users_permissions_user`, `vots`, `work_ways`
+Fields: `acts`, `and`, `ask`, `baseRate`, `createdAt`, `date`, `dates`, `descrip`, `filds`, `hearotMeyuchadot`, `howMany`, `id`, `isMonth`, `isOriginal`, `isRishon`, `location`, `name`, `noofhours`, `not`, `open_mission`, `or`, `ordern`, `pendm`, `perhour`, `proposedBy`, `publishedAt`, `shiftPattern`, `shiftsMax`, `shiftsMin`, `skills`, `status`, `tafkidims`, `total`, `updatedAt`, `users_permissions_user`, `vots`, `work_ways`
 
 #### NegotiationFiltersInput
 Fields: `and`, `arguments`, `clauses`, `createdAt`, `createdByEmail`, `creator`, `cuntries`, `currentRound`, `description`, `id`, `isLocal`, `issues`, `maxRounds`, `not`, `or`, `ownerExternalId`, `participants`, `positions`, `publishedAt`, `resolution`, `scaleMax`, `scaleMin`, `shareToken`, `sourceId`, `sourceMeta`, `sourceType`, `status`, `topic`, `updatedAt`, `visibility`
@@ -9475,7 +9483,7 @@ Fields: `and`, `createdAt`, `id`, `lastSeenAt`, `milon`, `mutedProjects`, `not`,
 Fields: `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `askms`, `backfill`, `createdAt`, `cycleSize`, `declinedsps`, `descrip`, `dormancyDays`, `easy`, `entryCurrency`, `entryRate`, `extractedKey`, `haamadapruvs`, `haamadas`, `hm`, `howMeny`, `id`, `isMust`, `isYesod`, `kindOf`, `lifecycle`, `linkto`, `locale`, `localizations`, `location`, `maagad`, `maap`, `mashaabim`, `match_suggestions`, `name`, `nego_mashes`, `not`, `or`, `partofs`, `pmash`, `price`, `project`, `publishedAt`, `ratson`, `ratson_proposal`, `recurring`, `rikmashes`, `source`, `splited`, `spnot`, `sps`, `sqadualed`, `sqadualedf`, `stipend_program`, `timegrama`, `updatedAt`, `users`
 
 #### OpenMissionFiltersInput
-Fields: `acts`, `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `asks`, `backfill`, `createdAt`, `dates`, `declined`, `descrip`, `dormancyDays`, `entryCurrency`, `entryRate`, `extractedKey`, `hatzaas`, `hearotMeyuchadot`, `howMeny`, `id`, `isMust`, `isRishon`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `lifecycle`, `locale`, `localizations`, `location`, `maagad`, `match_suggestions`, `mesimabetahaliches`, `mission`, `name`, `negopendmissions`, `noofhours`, `not`, `or`, `partofs`, `pendm`, `perhour`, `pledges`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `ratson`, `ratson_proposals`, `rishon`, `rishonves`, `skills`, `source`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `stipend_pledges`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `usersNotRelevant`, `vallues`, `work_ways`
+Fields: `acts`, `and`, `archiveEffectiveFrom`, `archive_decisions`, `archived`, `asks`, `backfill`, `baseRate`, `createdAt`, `dates`, `declined`, `descrip`, `dormancyDays`, `entryCurrency`, `entryRate`, `extractedKey`, `hatzaas`, `hearotMeyuchadot`, `howMeny`, `id`, `isMust`, `isRishon`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `lifecycle`, `locale`, `localizations`, `location`, `maagad`, `match_suggestions`, `mesimabetahaliches`, `mission`, `name`, `negopendmissions`, `noofhours`, `not`, `or`, `partofs`, `pendm`, `perhour`, `pledges`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `ratson`, `ratson_proposals`, `rishon`, `rishonves`, `skills`, `source`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `stipend_pledges`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `usersNotRelevant`, `vallues`, `work_ways`
 
 #### OpportunityFiltersInput
 Fields: `agentName`, `and`, `budgetMax`, `budgetMin`, `canonicalUrl`, `compensation`, `contactPolicy`, `contentHash`, `contentKey`, `convertedTo`, `createdAt`, `currency`, `expiresAt`, `feedback`, `feedbackAt`, `fitAt`, `fitReasons`, `fitScore`, `id`, `importedBy`, `kind`, `locationText`, `not`, `or`, `project`, `reasonLang`, `reasonText`, `remote`, `seenAt`, `skillWords`, `source`, `sourceName`, `sourceRef`, `sourceUrl`, `status`, `summary`, `title`, `trust`, `updatedAt`, `urlKey`, `visibility`
@@ -9493,7 +9501,7 @@ Fields: `and`, `createdAt`, `from`, `id`, `inviteResult`, `kind`, `not`, `note`,
 Fields: `acts`, `and`, `askms`, `asks`, `createdAt`, `default`, `finiapruvals`, `forums`, `id`, `maaps`, `mashabetahaliches`, `matanot`, `matanot_recipe_missions`, `matanots`, `mesimabetahaliches`, `not`, `open_mashaabims`, `open_missions`, `or`, `pendms`, `pmashes`, `ratson`, `sheirut_fulfillments`, `updatedAt`
 
 #### PendmFiltersInput
-Fields: `acts`, `and`, `archived`, `createdAt`, `dates`, `descrip`, `diun`, `dormancyDays`, `entryCurrency`, `entryRate`, `forums`, `hearotMeyuchadot`, `howMeny`, `id`, `isLast`, `isMust`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `location`, `matanot_recipe_missions`, `mission`, `name`, `nego`, `negopendmissions`, `noofhours`, `not`, `open_mission`, `or`, `partofs`, `pendingInvites`, `perhour`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `rishon`, `rishonves`, `skills`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `vallues`, `work_ways`
+Fields: `acts`, `and`, `archived`, `baseRate`, `createdAt`, `dates`, `descrip`, `diun`, `dormancyDays`, `entryCurrency`, `entryRate`, `forums`, `hearotMeyuchadot`, `howMeny`, `id`, `isLast`, `isMust`, `isYesod`, `isglobal`, `iskvua`, `isshift`, `location`, `matanot_recipe_missions`, `mission`, `name`, `nego`, `negopendmissions`, `noofhours`, `not`, `open_mission`, `or`, `partofs`, `pendingInvites`, `perhour`, `privatlinks`, `project`, `publicklinks`, `publishedAt`, `rishon`, `rishonves`, `skills`, `sqadualed`, `stipendCostShare`, `stipendFunder`, `stipendMode`, `stipendRate`, `tafkidims`, `timegrama`, `updatedAt`, `users`, `vallues`, `work_ways`
 
 #### PgishaFiltersInput
 Fields: `and`, `archived`, `available`, `createdAt`, `desc`, `forum`, `guests`, `id`, `isLive`, `locale`, `localizations`, `meeting`, `meetingStartedAt`, `name`, `not`, `or`, `pendingStart`, `pgishauserpends`, `pgishausers`, `publishedAt`, `set`, `startRequestedAt`, `startRequestedBy`, `startedBy`, `updatedAt`, `videoLink`
@@ -10502,7 +10510,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 26718 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 26730 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

@@ -38,6 +38,7 @@
    * @property {any} [hearotMeyuchadot]
    * @property {number} [nhours]
    * @property {number} [valph]
+   * @property {number | null} [baseRate] - valph without its risk premium
    * @property {any} [missId]
    * @property {any} [id]
    * @property {any} [openMid]
@@ -119,6 +120,7 @@
     hearotMeyuchadot,
     nhours = 0,
     valph = 0,
+    baseRate = null,
     missId,
     id,
     openMid,
@@ -646,6 +648,7 @@
               {hearotMeyuchadot}
               noofhours={nhours}
               perhour={valph}
+              {baseRate}
               {projectId}
               total={nhours * valph}
               ordern={orderon}
@@ -718,6 +721,7 @@
   {src2}
   noofhours={nhours}
   perhour={valph}
+  {baseRate}
   {openmissionName}
   {iskvua}
   {isRishon}

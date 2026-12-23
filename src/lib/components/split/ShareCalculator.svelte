@@ -6,21 +6,24 @@
    */
   import { t } from '$lib/translations';
   import { useFormatMoney } from '$lib/money/context.svelte';
+  import { shareIncome } from '$lib/revenue/coverSplit';
 
   /**
    * @typedef {Object} Props
    * @property {Array<{ uid: string|number, username: string, p: number, color: string, photo: string|null, initial: string }>} members
+   * @property {import('$lib/revenue/memberShares').MemberSharesResult} shares
    * @property {string} salesHref
    */
 
   /** @type {Props} */
-  let { members, salesHref } = $props();
+  let { members, shares, salesHref } = $props();
 
   const fmt = useFormatMoney();
   /** @type {number|null} */
   let amount = $state(null);
   let has = $derived(Number(amount) > 0);
   let shown = $derived(members.filter((m) => m.p > 0));
+  let split = $derived(shareIncome(Number(amount) || 0, shares));
 </script>
 
 <div class="sc">
@@ -46,7 +49,7 @@
           </span>
           <span class="sc-name">{$nameOf(m)}</span>
           <span class="sc-p">{m.p.toFixed(2)}%</span>
-          <b class="sc-amt">{fmt((m.p / 100) * Number(amount))}</b>
+          <b class="sc-amt">{fmt(split.ofMember(m.uid).amount)}</b>
         </li>
       {/each}
     </ul>

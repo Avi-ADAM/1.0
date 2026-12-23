@@ -372,7 +372,8 @@ describe('Creation', () => {
     // Each partner's cut follows their share of the rikma.
     for (const r of rows) {
       const share = sb.shares.rows.find((x) => x.uid === r.uid)!.p;
-      expect(r.x).toBeCloseTo((share / 100) * sb.firstSale, 5);
+      // To the cent: a split comes out in whole cents.
+      expect(Math.abs(r.x - (share / 100) * sb.firstSale)).toBeLessThan(0.0101);
     }
     // The visitor holds the money, so every transfer leaves from them.
     const me = rows.find((r) => r.uid === ME)!;

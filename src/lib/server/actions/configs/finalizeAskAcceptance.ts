@@ -19,6 +19,7 @@ import { gqlString } from './actionUtils.js';
 import { loadCandidacyDeal, fillOfferIntoDeal } from '$lib/server/deal/offerDeal.js';
 import { settleOpenMissionBackfill } from '$lib/server/missions/settleMissionBackfill';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { baseAfterRound, storedBase } from '$lib/missions/riskRate';
 
 /** A wish need may carry no mission template; never write the string "undefined" as a relation. */
 const hasMissionTemplate = (id: unknown) => id != null && id !== '' && id !== 'undefined' && id !== 'null';
@@ -177,6 +178,15 @@ const finalizeAskAcceptanceHandler: ActionExecutionHandler = async (params, cont
   // current round) — the client's array is not trusted.
   const votesStr = formatVotesForInline(check.vots);
 
+  // How much of the hourly value is for the risk, as the same round left it.
+  const baseRate = storedBase(
+    finalValph,
+    baseAfterRound(
+      askAttributes?.open_mission?.data?.attributes ?? {},
+      askAttributes?.negopendmissions?.data?.[0]?.attributes
+    )
+  );
+
   const dateFragment = finalDeadline ? `admaticedai: "${finalDeadline}"` : '';
   const sdateFragment = finalSqedualed ? `start: "${finalSqedualed}"` : '';
   const tafkidimsStr = finalTafkidims.join(',');
@@ -206,6 +216,7 @@ const finalizeAskAcceptanceHandler: ActionExecutionHandler = async (params, cont
       descrip: ${gqlString(finalMissionDetails)},
       hoursassinged: ${finalNhours},
       perhour: ${finalValph},
+      ${baseRate != null ? `baseRate: ${baseRate},` : ''}
       iskvua: ${iskvua},
       privatlinks: ${gqlString(privatlinks)},
       publicklinks: ${gqlString(publicklinks)},

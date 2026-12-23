@@ -67,6 +67,7 @@ function missionInProgress(over: Partial<ArchiveTarget> = {}): ArchiveTarget {
     ownerId: '2',
     hoursAlready: 12,
     perhour: 50,
+    baseRate: null,
     hoursAssigned: 20,
     finnishedMissionIds: [],
     finnishedMissionRows: [],

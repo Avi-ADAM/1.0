@@ -25,6 +25,7 @@
    * @property {number} [noofhours]
    * @property {string} [src]
    * @property {number} [perhour]
+   * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {any} [projectId]
    * @property {any} [uids]
    * @property {any} [what]
@@ -83,6 +84,7 @@
     noofhours = 0,
     src = 'coin.png',
     perhour = 0,
+    baseRate = null,
     projectId,
     uids = [],
     what = [],
@@ -551,6 +553,7 @@
               {hearotMeyuchadot}
               {noofhours}
               perhour={perhour}
+              {baseRate}
               {projectId}
               total={total}
               {ordern}
@@ -664,6 +667,7 @@
   {pendId}
   {noofhours}
   perhour={perhour}
+  {baseRate}
   {hearotMeyuchadot}
   {already}
   {projectName}

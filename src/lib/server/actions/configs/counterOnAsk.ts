@@ -55,6 +55,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
       isOriginal: false,
       noofhours: newValues.noofhours ?? null,
       perhour: newValues.perhour ?? null,
+      baseRate: newValues.baseRate ?? null,
       hearotMeyuchadot: newValues.hearotMeyuchadot ?? null,
       descrip: newValues.descrip ?? null,
       name: newValues.name ?? null,
@@ -148,7 +149,7 @@ export const counterOnAskConfig: ActionConfig = {
     newValues: {
       type: 'object',
       required: false,
-      description: 'Counter terms: name, descrip, hearotMeyuchadot, noofhours, perhour, skillIds, roleIds, workwayIds, sqadualed, dates, location',
+      description: 'Counter terms: name, descrip, hearotMeyuchadot, noofhours, perhour, baseRate (perhour without its risk premium), skillIds, roleIds, workwayIds, sqadualed, dates, location',
     },
     newActs: { type: 'array', required: false, description: 'Checklist items added in this round: [{shem, des?, link?, dateS?, dateF?}]' },
     existingActsIds: { type: 'array', required: false, description: 'Ids of the checklist items this round keeps' },

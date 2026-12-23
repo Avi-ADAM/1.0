@@ -7,6 +7,7 @@ import { loadPlanForPendm, setPendmPlan } from '$lib/server/shifts/store.js';
 import { canonicalPattern, isStaffable, samePattern } from '$lib/shifts/pattern.js';
 import type { ShiftPattern } from '$lib/shifts/types.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { storedBase } from '$lib/missions/riskRate';
 
 interface NewAct {
   shem: string;
@@ -120,6 +121,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     isMonth: orig.isMonth ?? null,
     noofhours: orig.noofhours ?? null,
     perhour: orig.perhour ?? null,
+    baseRate: orig.baseRate ?? null,
     howMany: orig.howMany ?? null,
     hearotMeyuchadot: orig.hearotMeyuchadot ?? null,
     descrip: orig.descrip ?? null,
@@ -182,6 +184,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (nv.hearotMeyuchadot != null) entityData.hearotMeyuchadot = nv.hearotMeyuchadot;
   if (nv.noofhours   != null) entityData.noofhours          = nv.noofhours;
   if (nv.perhour     != null) entityData.perhour             = nv.perhour;
+  // A base equal to the value is the round saying "no risk premium" (riskRate.ts).
+  if (nv.baseRate    != null) entityData.baseRate            = storedBase(nv.perhour ?? orig.perhour, nv.baseRate);
   if (nv.skillIds    != null) entityData.skills              = nv.skillIds;
   if (nv.roleIds     != null) entityData.tafkidims           = nv.roleIds;
   if (nv.workwayIds  != null) entityData.work_ways           = nv.workwayIds;
@@ -231,6 +235,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     if (nv.hearotMeyuchadot != null) patch.hearotMeyuchadot = nv.hearotMeyuchadot;
     if (nv.noofhours        != null) patch.noofhours        = nv.noofhours;
     if (nv.perhour          != null) patch.perhour          = nv.perhour;
+    if (nv.baseRate         != null) patch.baseRate         = entityData.baseRate;
     if (nv.sqadualed        != null) patch.sqadualed        = nv.sqadualed;
     if (nv.dates            != null) patch.dates            = nv.dates;
     if (nv.iskvua           != null) patch.iskvua           = nv.iskvua;
@@ -268,6 +273,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     isOriginal: false,
     noofhours: nv.noofhours ?? null,
     perhour: nv.perhour ?? null,
+    baseRate: nv.baseRate ?? null,
     hearotMeyuchadot: nv.hearotMeyuchadot ?? null,
     descrip: nv.descrip ?? null,
     name: nv.name ?? null,

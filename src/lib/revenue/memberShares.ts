@@ -62,6 +62,9 @@ export type MemberSharesResult = {
 
 const idOf = (r: Rel) => r?.data?.id;
 
+/** A partner rikma's id in a list that also holds members: no member id can equal it. */
+export const rikmaKey = (projectId: string | number): string => `rikma:${projectId}`;
+
 export function memberShares(input: {
   users: readonly ShareUser[];
   fmiData?: readonly ShareContribution[];

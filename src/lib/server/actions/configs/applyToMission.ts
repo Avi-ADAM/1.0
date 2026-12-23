@@ -138,6 +138,7 @@ const applyToMissionHandler: ActionExecutionHandler = async (params, context, { 
         descrip: ${gqlString(omAttrs.descrip)},
         hoursassinged: ${omAttrs.noofhours ?? 0},
         perhour: ${omAttrs.perhour ?? 0},
+        ${omAttrs.baseRate != null ? `baseRate: ${Number(omAttrs.baseRate)},` : ''}
         iskvua: ${iskvua},
         privatlinks: ${gqlString(omAttrs.privatlinks)},
         publicklinks: ${gqlString(omAttrs.publicklinks)},

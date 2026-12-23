@@ -20,6 +20,7 @@
   import { executeAction } from '$lib/client/actionClient';
   import { promptOpening } from '$lib/candidacy/openingPrompt';
   import NegoM from '$lib/components/prPr/negoM.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
   import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
@@ -671,6 +672,7 @@
                     >
                       <Money amount={data.alld.attributes.perhour ?? 0} />
                       {$t('pages.availMission.perho')}
+                      <RiskPart perhour={data.alld.attributes.perhour} baseRate={data.alld.attributes.baseRate} />
                     </span>
                     *
                     <span
@@ -969,6 +971,7 @@
                           hearotMeyuchadot={data.alld.attributes.hearotMeyuchadot}
                           noofhours={data.alld.attributes.noofhours}
                           perhour={data.alld.attributes.perhour}
+                          baseRate={data.alld.attributes.baseRate}
                           projectId={String(data.alld.attributes.project.data.id)}
                           total={(data.alld.attributes.noofhours || 0) *
                             (data.alld.attributes.perhour || 0)}

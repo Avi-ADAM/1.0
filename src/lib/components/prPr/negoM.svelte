@@ -26,7 +26,9 @@
   import ShiftPlanForm, { emptyShiftPlan } from '$lib/components/shifts/ShiftPlanForm.svelte';
   import { isStaffable, samePattern } from '$lib/shifts/pattern';
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
   import { useFormatMoney, useProjectCurrency } from '$lib/money/context.svelte';
+  import { riskPart, storedBase } from '$lib/missions/riskRate';
   /**
    * @typedef {Object} Props
    * @property {any} [negopendmissions]
@@ -36,6 +38,7 @@
    * @property {any} [hearotMeyuchadot]
    * @property {number} [noofhours]
    * @property {number} [perhour]
+   * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {any} [projectId]
    * @property {any} [uids]
    * @property {any} [what]
@@ -85,6 +88,7 @@
     hearotMeyuchadot,
     noofhours = 0,
     perhour = 0,
+    baseRate = null,
     projectId,
     uids = [],
     what = [],
@@ -183,7 +187,16 @@
   let hearotMeyuchadot2 = hearotMeyuchadot;
   let privatlinks2 = $state(privatlinks);
   let noofhours2 = $state(noofhours);
-  let perhour2 = $state(perhour);
+  // The hourly value is negotiated in its two parts ($lib/missions/riskRate): what
+  // the hour is worth, and what is added for the risk. Without a premium there is
+  // one part, and the form is what it always was.
+  const base0 = storedBase(perhour, baseRate) ?? perhour;
+  const risk0 = riskPart(perhour, baseRate);
+  let base2 = $state(storedBase(perhour, baseRate) ?? perhour);
+  let riskTyped = $state(riskPart(perhour, baseRate));
+  let riskOpen = $state(riskPart(perhour, baseRate) > 0);
+  const risk2 = $derived(riskOpen ? Math.max(0, +riskTyped || 0) : 0);
+  const perhour2 = $derived(risk2 > 0 ? Math.round(((+base2 || 0) + risk2) * 100) / 100 : base2);
   // Headcount is a term of a mission *proposal* (pendm) like hours and rate.
   // A candidate's round on an open mission is always one person, so there the
   // field is neither shown nor sent.
@@ -327,11 +340,19 @@
         { key: 'descrip', label: $t('moach.tables.description'), kind: 'text', original: descrip ?? null, proposed: descrip2 ?? null },
         { key: 'noofhours', label: $t('common.noofhours'), kind: 'number', original: noofhours || 0, proposed: noofhours2 || 0 },
         { key: 'perhour', label: $t('common.valph'), kind: 'number', original: perhour || 0, proposed: perhour2 || 0 },
+        ...riskBridgeField(),
         { key: 'startDate', label: $t('moach.tables.startDate'), kind: 'date', original: toIsoDateString(mdate) ?? null, proposed: toIsoDateString(mdate2) ?? null },
         { key: 'finishDate', label: $t('moach.tables.endDate'), kind: 'date', original: toIsoDateString(mdates) ?? null, proposed: toIsoDateString(mdates2) ?? null },
         ...headcountBridgeField()
       ]
     });
+  }
+
+  /** @returns {import('$lib/func/negoBridge.js').BridgeField[]} */
+  function riskBridgeField() {
+    return riskOpen
+      ? [{ key: 'riskPart', label: $t('mission.risk.label'), kind: 'number', original: risk0, proposed: risk2 }]
+      : [];
   }
 
   /** @returns {import('$lib/func/negoBridge.js').BridgeField[]} */
@@ -348,7 +369,12 @@
     if (v.name != null) name2 = String(v.name);
     if (v.descrip != null) descrip2 = String(v.descrip);
     if (v.noofhours != null) noofhours2 = +v.noofhours;
-    if (v.perhour != null) perhour2 = +v.perhour;
+    if (v.riskPart != null) {
+      riskTyped = Math.max(0, +v.riskPart || 0);
+      riskOpen = riskTyped > 0;
+    }
+    // The agreed value is the whole of it; the risk is a part inside.
+    if (v.perhour != null) base2 = Math.max(0, +v.perhour - risk2);
     if (v.howMeny != null && pendmFlow) seats2 = Math.max(1, Math.floor(+v.howMeny || 1));
     if (v.startDate != null) {
       const m = moment(v.startDate);
@@ -454,6 +480,12 @@
     if (perhour !== perhour2) {
       newValues.perhour = perhour2;
       originalValues.perhour = perhour;
+      hasChanges = true;
+    }
+    // Both parts go together: a base equal to the value says "no premium".
+    if ((risk0 > 0 || risk2 > 0) && (risk2 !== risk0 || +base2 !== +base0)) {
+      newValues.baseRate = +base2 || 0;
+      originalValues.baseRate = base0;
       hasChanges = true;
     }
     if (pendmFlow && seatsNow !== seats) {
@@ -688,7 +720,8 @@
             <span>{$t('nego.cand.hours')} <strong>{candidateRound.noofhours}</strong></span>
           {/if}
           {#if candidateRound.perhour != null}
-            <span>{$t('nego.cand.perHour')} <strong><Money amount={candidateRound.perhour} {projectId} /></strong></span>
+            <span>{$t('nego.cand.perHour')} <strong><Money amount={candidateRound.perhour} {projectId} /></strong>
+              <RiskPart perhour={candidateRound.perhour} baseRate={candidateRound.baseRate} {projectId} class="text-xs" /></span>
           {/if}
           {#if candTot > 0}
             <span class="font-bold">{$t('nego.cand.total')} <strong><Money amount={candTot} {projectId} /></strong></span>
@@ -719,11 +752,34 @@
       <p class="text-xs text-barbi/70 px-2 -mt-1 mb-1 inline-flex items-center gap-1"><EntityIcon kind="idea" size={12} /> {$t('nego.cand.candidateProposed')} <strong>{candidateRound.noofhours}</strong></p>
     {/if}
     <Number
-      old={negopendmissions.map((c) => c?.attributes?.perhour)}
-      number={perhour}
-      bind:numberb={perhour2}
-      lebel={$t('mission.hourlyVallue')}
+      old={negopendmissions.map((c) => (riskOpen ? c?.attributes?.baseRate : null) ?? c?.attributes?.perhour)}
+      number={base0}
+      bind:numberb={base2}
+      lebel={riskOpen ? $t('mission.risk.base') : $t('mission.hourlyVallue')}
     />
+    {#if riskOpen}
+      <Number
+        old={negopendmissions.map((c) =>
+          c?.attributes?.baseRate == null
+            ? null
+            : riskPart(c.attributes.perhour ?? perhour, c.attributes.baseRate)
+        )}
+        number={risk0}
+        bind:numberb={riskTyped}
+        lebel={$t('mission.risk.label')}
+      />
+      <p class="px-2 text-center text-sm">
+        <strong>{$t('mission.risk.sum', { total: fmtMoney(perhour2, resolvedCur) })}</strong>
+      </p>
+      <p class="px-2 text-center text-xs opacity-80">{$t('mission.risk.hint')}</p>
+    {/if}
+    <button
+      type="button"
+      class="mx-2 mb-2 text-sm font-semibold text-barbi underline"
+      onclick={() => (riskOpen = !riskOpen)}
+    >
+      {riskOpen ? $t('mission.risk.remove') : $t('mission.risk.add')}
+    </button>
     {#if onSubmit && candidateRound?.perhour != null && candidateRound.perhour !== perhour}
       <p class="text-xs text-barbi/70 px-2 -mt-1 mb-1 inline-flex items-center gap-1"><EntityIcon kind="idea" size={12} /> {$t('nego.cand.candidateProposed')} <strong><Money amount={candidateRound.perhour} {projectId} /></strong></p>
     {/if}

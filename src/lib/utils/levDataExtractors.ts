@@ -83,6 +83,7 @@ export function extractPends(userData: any): PendMissionData[] {
         descrip: pend.attributes.descrip || '',
         noofhours: pend.attributes.noofhours || 0,
         perhour: pend.attributes.perhour || 0,
+        baseRate: pend.attributes.baseRate ?? null,
         sqadualed: pend.attributes.sqadualed || '',
         privatlinks: pend.attributes.privatlinks || '',
         publicklinks: pend.attributes.publicklinks || '',
@@ -493,6 +494,7 @@ export function extractSuggestions(userData: any): SuggestionData[] {
       hearotMeyuchadot: mission.attributes.hearotMeyuchadot || '',
       noofhours: mission.attributes.noofhours || 0,
       perhour: mission.attributes.perhour || 0,
+      baseRate: mission.attributes.baseRate ?? null,
       sqadualed: mission.attributes.sqadualed || '',
       dates: mission.attributes.dates || '',
 
@@ -596,6 +598,7 @@ export function buildSuggestionsFromMatchRecords(
       hearotMeyuchadot: mission.attributes?.hearotMeyuchadot || '',
       noofhours: mission.attributes?.noofhours || 0,
       perhour: mission.attributes?.perhour || 0,
+      baseRate: mission.attributes?.baseRate ?? null,
       // The stipend the mission was published with (PLAN_STIPEND §13). Two
       // different numbers reach the card: what the work is worth (perhour) and
       // what someone will pay you to live on while you do it (stipendRate).

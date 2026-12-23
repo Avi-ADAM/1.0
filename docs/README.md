@@ -77,6 +77,7 @@
 | [PLAN_LEADS](./inprogress/PLAN_LEADS.md) | L0–L6 בנויים. נשאר L7 |
 | [PLAN_RIKMA_AS_PARTNER](./inprogress/PLAN_RIKMA_AS_PARTNER.md) | K0–K3 ו-K5 בנויים, לא נבדקו חי. הבא: K4 (כסף) |
 | [PLAN_VOLUNTEER_RIKMA](./inprogress/PLAN_VOLUNTEER_RIKMA.md) | P1–P3 בנויים חלקית (דף תמיכה, תרומה ידנית). P4–P8 לא התחילו |
+| [PLAN_COVER_THEN_SURPLUS](./inprogress/PLAN_COVER_THEN_SURPLUS.md) | חלוקה בשני שלבים: קודם מכסים את מה שכל אחד הביא, אחר כך העודף לפי כל הצבירה. כולל תוספת סיכון למשימות. שלבים 1 ו-2 בנויים, מחכים להעלאה |
 
 ### חנות, API ותוספים
 

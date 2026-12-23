@@ -103,6 +103,7 @@ export const openMissionProposalHandler: ActionExecutionHandler = async (params,
       isOriginal: false,
       noofhours: newValues.noofhours ?? null,
       perhour: newValues.perhour ?? null,
+      baseRate: newValues.baseRate ?? null,
       hearotMeyuchadot: newValues.hearotMeyuchadot ?? null,
       descrip: newValues.descrip ?? null,
       name: newValues.name ?? null,
@@ -161,7 +162,7 @@ export const proposeOnOpenMissionConfig: ActionConfig = {
       type: 'object',
       required: false,
       description:
-        'Proposed terms: name, descrip, hearotMeyuchadot, noofhours, perhour, skillIds, roleIds, workwayIds, sqadualed, dates, location',
+        'Proposed terms: name, descrip, hearotMeyuchadot, noofhours, perhour, baseRate (perhour without its risk premium), skillIds, roleIds, workwayIds, sqadualed, dates, location',
     },
     originalValues: {
       type: 'object',

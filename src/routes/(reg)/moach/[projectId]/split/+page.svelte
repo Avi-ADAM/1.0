@@ -202,7 +202,7 @@
 
       <section class="rounded-2xl border border-surfaceLine bg-surface text-surfaceInk text-start p-5 sm:p-6 shadow-sm">
         <h2 class="text-xl font-bold text-surfaceInk mb-4">{$t('moach.split.calc')}</h2>
-        <ShareCalculator {members} salesHref="/moach/{projectId}/sales" />
+        <ShareCalculator {members} {shares} salesHref="/moach/{projectId}/sales" />
       </section>
 
       <section

@@ -8,6 +8,7 @@
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   import { useFormatMoney } from '$lib/money/context.svelte';
+  import { riskPart } from '$lib/missions/riskRate';
 
   /**
    * @typedef {{ uid: string|number, username: string, color: string }} Member
@@ -56,6 +57,7 @@
       .map((f) => {
         const a = f.attributes ?? {};
         const uid = a.users_permissions_user?.data?.id ?? null;
+        const from = a.mesimabetahalich?.data?.attributes ?? {};
         return {
           id: f.id,
           uid,
@@ -63,6 +65,9 @@
           total: Number(a.total) || 0,
           hours: Number(a.noofhours) || 0,
           rate: Number(a.perhour) || 0,
+          // The split of the value is the mission's, so it speaks only for hours filed
+          // at the mission's value, not for those of an earlier rate.
+          risk: Number(from.perhour) === Number(a.perhour) ? riskPart(from.perhour, from.baseRate) : 0,
           when: a.finish || a.createdAt,
           member: who(uid) ?? { username: $nameOf(a.users_permissions_user?.data?.attributes) || '', color: GREY },
           notes: [a.descrip, a.why, a.hearotMeyuchadot].filter(Boolean)
@@ -172,6 +177,9 @@
                 <span class="vb-who"><span class="vb-dot"></span>{$nameOf(m.member)}</span>
                 {#if m.hours > 0}
                   <span>{$t('moach.split.hoursRate', { hours: num(m.hours), rate: fmt(m.rate) })}</span>
+                {/if}
+                {#if m.risk > 0}
+                  <span>{$t('mission.risk.part', { amount: fmt(m.risk) })}</span>
                 {/if}
                 {#if date(m.when)}<span>{date(m.when)}</span>{/if}
               </span>

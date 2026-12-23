@@ -222,6 +222,7 @@ const voteOnPendmHandler: ActionExecutionHandler = async (params, context, { str
         vallues: [${vallueIds.join(',')}],
         noofhours: ${attrs.noofhours ?? 0},
         perhour: ${attrs.perhour ?? 0},
+        ${attrs.baseRate != null ? `baseRate: ${Number(attrs.baseRate)},` : ''}
         privatlinks: ${gqlString(attrs.privatlinks)},
         publicklinks: ${gqlString(attrs.publicklinks)},
         pendm: "${pendId}",

@@ -7,6 +7,7 @@
   import { t } from '$lib/translations';
   import { get } from 'svelte/store';
   import { useFormatMoney, useProjectCurrency } from '$lib/money/context.svelte';
+  import { riskPart } from '$lib/missions/riskRate';
 
   /**
    * @typedef {Object} Props
@@ -14,6 +15,7 @@
    * @property {string} openmissionName - Original mission name
    * @property {number} noofhours - Original number of hours
    * @property {number} perhour - Original per hour rate
+   * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {string} missionDetails - Original mission details
    * @property {string} [hearotMeyuchadot] - Original special notes
    * @property {Object} [acts] - Original acts/tasks
@@ -29,6 +31,7 @@
     openmissionName,
     noofhours,
     perhour,
+    baseRate = null,
     missionDetails,
     hearotMeyuchadot,
     acts,
@@ -72,6 +75,8 @@
         {@const new_hours = isCandidateFlow ? (attrs.noofhours ?? noofhours) : noofhours}
         {@const old_perhour = isCandidateFlow ? perhour : (attrs.perhour ?? perhour)}
         {@const new_perhour = isCandidateFlow ? (attrs.perhour ?? perhour) : perhour}
+        {@const risk_now = riskPart(perhour, baseRate)}
+        {@const risk_round = attrs.baseRate == null ? risk_now : riskPart(attrs.perhour ?? perhour, attrs.baseRate)}
         {@const old_name = isCandidateFlow ? openmissionName : attrs.name}
         {@const new_name = isCandidateFlow ? attrs.name : openmissionName}
         {@const old_loc = isCandidateFlow ? locationSummary(location) : locationSummary(prevLoc)}
@@ -123,6 +128,14 @@
                 label={$t('common.perhourLabel')}
                 oldValue={fmt(old_perhour, cur)}
                 newValue={fmt(new_perhour, cur)}
+              />
+            {/if}
+
+            {#if risk_round !== risk_now}
+              <ComparisonDisplay
+                label={$t('mission.risk.label')}
+                oldValue={fmt(isCandidateFlow ? risk_now : risk_round, cur)}
+                newValue={fmt(isCandidateFlow ? risk_round : risk_now, cur)}
               />
             {/if}
 

@@ -55,6 +55,8 @@ export const createMissionConsentSpec: ConsentSpec = {
     name: params.missionName != null ? String(params.missionName) : undefined,
     hours: typeof params.nhours === 'number' && params.nhours > 0 ? params.nhours : undefined,
     perhour: typeof params.valph === 'number' && params.valph > 0 ? params.valph : undefined,
+    // What of `perhour` is not for the risk; absent = no premium in the proposal.
+    baseRate: typeof params.baseRate === 'number' ? params.baseRate : undefined,
     // The currency `perhour` was typed in (PLAN_MULTI_CURRENCY); absent = the rikma's.
     currency: params.entryCurrency != null ? String(params.entryCurrency) : undefined,
     assignee: params.assignedUserId != null ? String(params.assignedUserId) : undefined,

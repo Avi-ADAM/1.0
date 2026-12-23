@@ -19,6 +19,7 @@ import { gqlString } from './actionUtils.js';
 import { loadCandidacyDeal, fillOfferIntoDeal } from '$lib/server/deal/offerDeal.js';
 import { settleOpenMissionBackfill } from '$lib/server/missions/settleMissionBackfill';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { baseAfterRound, storedBase } from '$lib/missions/riskRate';
 
 /** A wish need may carry no mission template; never write the string "undefined" as a relation. */
 const hasMissionTemplate = (id: unknown) => id != null && id !== '' && id !== 'undefined' && id !== 'null';
@@ -203,6 +204,12 @@ const finalizeJoinAcceptanceHandler: ActionExecutionHandler = async (params, con
     if (latest.dates != null) fDates = latest.dates;
   }
 
+  // How much of the hourly value is for the risk, as the same round left it.
+  const baseRate = storedBase(
+    fPer,
+    baseAfterRound(askAttributes?.open_mission?.data?.attributes ?? {}, latest)
+  );
+
   const dateFragment = fDates ? `admaticedai: "${fDates}"` : '';
   const sdateFragment = fStart ? `start: "${fStart}"` : '';
   const tafkidimsStr = Array.isArray(fTafkidims) ? fTafkidims.join(',') : '';
@@ -250,6 +257,7 @@ const finalizeJoinAcceptanceHandler: ActionExecutionHandler = async (params, con
       descrip: ${gqlString(fDescrip)},
       hoursassinged: ${fHours},
       perhour: ${fPer},
+      ${baseRate != null ? `baseRate: ${baseRate},` : ''}
       iskvua: ${iskvua},
       privatlinks: ${gqlString(privatlinks)},
       publicklinks: ${gqlString(publicklinks)},

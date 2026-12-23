@@ -1039,6 +1039,7 @@ export function processAsked(
       hearotMeyuchadot: omData.hearotMeyuchadot,
       nhours: omData.noofhours,
       perhour: omData.perhour,
+      baseRate: omData.baseRate ?? null,
       openName: omData.name,
       omid: omData.id ?? ask.openMissionId,
       iskvua: omData.iskvua,

@@ -1,5 +1,6 @@
 ﻿<script>
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
   import { useFormatMoney, useProjectCurrency } from '$lib/money/context.svelte';
   import { isRtl } from '$lib/translations';
   import Chaticon from '../../../celim/chaticon.svelte';
@@ -36,6 +37,7 @@
    * @property {any} [hearotMeyuchadot]
    * @property {any} [mypos]
    * @property {any} [perhour]
+   * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {any} [noofhours]
    * @property {any} [skills]
    * @property {boolean} [isKavua]
@@ -70,6 +72,7 @@
     hearotMeyuchadot,
     mypos,
     perhour,
+    baseRate = null,
     noofhours,
     skills = /** @type {any} */ ([]),
     isKavua = false,
@@ -267,6 +270,12 @@
             >
           </div>
         </div>
+        <RiskPart
+          {perhour}
+          {baseRate}
+          {projectId}
+          class="mt-2 block text-center text-sm sm:text-base font-semibold text-gray-600 dark:text-gray-300"
+        />
         {#if seats > 1}
           <p
             class="mt-2 text-center text-sm sm:text-base font-bold text-blue-700 dark:text-blue-300"
@@ -433,6 +442,7 @@
         openmissionName={name}
         {noofhours}
         {perhour}
+        {baseRate}
         howMeny={seats}
         missionDetails={descrip}
         {hearotMeyuchadot}

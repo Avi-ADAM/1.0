@@ -9041,6 +9041,7 @@ export type Mesimabetahalich = {
   admaticedai?: Maybe<Scalars['DateTime']['output']>;
   archiveEffectiveFrom?: Maybe<Scalars['DateTime']['output']>;
   archive_decisions?: Maybe<DecisionRelationResponseCollection>;
+  baseRate?: Maybe<Scalars['Float']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   dates?: Maybe<Scalars['DateTime']['output']>;
   decisions?: Maybe<DecisionRelationResponseCollection>;
@@ -9260,6 +9261,7 @@ export type MesimabetahalichFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<MesimabetahalichFiltersInput>>>;
   archiveEffectiveFrom?: InputMaybe<DateTimeFilterInput>;
   archive_decisions?: InputMaybe<DecisionFiltersInput>;
+  baseRate?: InputMaybe<FloatFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   dates?: InputMaybe<DateTimeFilterInput>;
   decisions?: InputMaybe<DecisionFiltersInput>;
@@ -9325,6 +9327,7 @@ export type MesimabetahalichInput = {
   admaticedai?: InputMaybe<Scalars['DateTime']['input']>;
   archiveEffectiveFrom?: InputMaybe<Scalars['DateTime']['input']>;
   archive_decisions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  baseRate?: InputMaybe<Scalars['Float']['input']>;
   dates?: InputMaybe<Scalars['DateTime']['input']>;
   decisions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   descrip?: InputMaybe<Scalars['String']['input']>;
@@ -13314,6 +13317,7 @@ export type Negopendmission = {
   __typename?: 'Negopendmission';
   acts?: Maybe<ActRelationResponseCollection>;
   ask?: Maybe<AskEntityResponse>;
+  baseRate?: Maybe<Scalars['Float']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   date?: Maybe<Scalars['DateTime']['output']>;
   dates?: Maybe<Scalars['DateTime']['output']>;
@@ -13413,6 +13417,7 @@ export type NegopendmissionFiltersInput = {
   acts?: InputMaybe<ActFiltersInput>;
   and?: InputMaybe<Array<InputMaybe<NegopendmissionFiltersInput>>>;
   ask?: InputMaybe<AskFiltersInput>;
+  baseRate?: InputMaybe<FloatFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   date?: InputMaybe<DateTimeFilterInput>;
   dates?: InputMaybe<DateTimeFilterInput>;
@@ -13451,6 +13456,7 @@ export type NegopendmissionFiltersInput = {
 export type NegopendmissionInput = {
   acts?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   ask?: InputMaybe<Scalars['ID']['input']>;
+  baseRate?: InputMaybe<Scalars['Float']['input']>;
   date?: InputMaybe<Scalars['DateTime']['input']>;
   dates?: InputMaybe<Scalars['DateTime']['input']>;
   descrip?: InputMaybe<Scalars['String']['input']>;
@@ -14022,6 +14028,7 @@ export type OpenMission = {
   archived: Scalars['Boolean']['output'];
   asks?: Maybe<AskRelationResponseCollection>;
   backfill?: Maybe<Scalars['JSON']['output']>;
+  baseRate?: Maybe<Scalars['Float']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   dates?: Maybe<Scalars['DateTime']['output']>;
   declined?: Maybe<UsersPermissionsUserEntityResponse>;
@@ -14244,6 +14251,7 @@ export type OpenMissionFiltersInput = {
   archived?: InputMaybe<BooleanFilterInput>;
   asks?: InputMaybe<AskFiltersInput>;
   backfill?: InputMaybe<JsonFilterInput>;
+  baseRate?: InputMaybe<FloatFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   dates?: InputMaybe<DateTimeFilterInput>;
   declined?: InputMaybe<UsersPermissionsUserFiltersInput>;
@@ -14311,6 +14319,7 @@ export type OpenMissionInput = {
   archived?: InputMaybe<Scalars['Boolean']['input']>;
   asks?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   backfill?: InputMaybe<Scalars['JSON']['input']>;
+  baseRate?: InputMaybe<Scalars['Float']['input']>;
   dates?: InputMaybe<Scalars['DateTime']['input']>;
   declined?: InputMaybe<Scalars['ID']['input']>;
   descrip?: InputMaybe<Scalars['String']['input']>;
@@ -15096,6 +15105,7 @@ export type Pendm = {
   __typename?: 'Pendm';
   acts?: Maybe<ActRelationResponseCollection>;
   archived?: Maybe<Scalars['Boolean']['output']>;
+  baseRate?: Maybe<Scalars['Float']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   dates?: Maybe<Scalars['DateTime']['output']>;
   descrip?: Maybe<Scalars['String']['output']>;
@@ -15263,6 +15273,7 @@ export type PendmFiltersInput = {
   acts?: InputMaybe<ActFiltersInput>;
   and?: InputMaybe<Array<InputMaybe<PendmFiltersInput>>>;
   archived?: InputMaybe<BooleanFilterInput>;
+  baseRate?: InputMaybe<FloatFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   dates?: InputMaybe<DateTimeFilterInput>;
   descrip?: InputMaybe<StringFilterInput>;
@@ -15316,6 +15327,7 @@ export type PendmFiltersInput = {
 export type PendmInput = {
   acts?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   archived?: InputMaybe<Scalars['Boolean']['input']>;
+  baseRate?: InputMaybe<Scalars['Float']['input']>;
   dates?: InputMaybe<Scalars['DateTime']['input']>;
   descrip?: InputMaybe<Scalars['String']['input']>;
   diun?: InputMaybe<Array<InputMaybe<ComponentProjectsVotsInput>>>;

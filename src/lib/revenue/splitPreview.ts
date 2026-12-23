@@ -5,12 +5,13 @@
  * It is a read-only port of the arithmetic in `prPr/whowhat.svelte`
  * (`cal` → `buildBase` → `distribute`, the peer path; the collective site
  * share is off there, `COLLECTIVE_SITE_SHARE = false`). The split screen stays
- * the only place a proposal is built and sent; this never feeds an action. If
- * you change the math there, change it here too — the test pins the two
- * against the same worked example.
+ * the only place a proposal is built and sent; this never feeds an action. What
+ * each one gets is `shareIncome` in both; the test pins the rest against the
+ * same worked example.
  */
 
 import { memberShares } from './memberShares';
+import { shareIncome } from './coverSplit';
 
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 
@@ -64,8 +65,9 @@ export function splitPreview(input: {
   }
 
   // buildBase(): each member's share of the rikma's value.
-  const { rows: shares } = memberShares({ users, fmiData, rikmashes, stipendPayments });
-  const rows: PreviewRow[] = shares.map(({ uid, username, p }) => ({
+  const value = memberShares({ users, fmiData, rikmashes, stipendPayments });
+  const share = shareIncome(revach, value);
+  const rows: PreviewRow[] = value.rows.map(({ uid, username, p }) => ({
     uid,
     username,
     p,
@@ -78,7 +80,7 @@ export function splitPreview(input: {
 
   // distribute(): fair share → surplus / deficit → greedy matching.
   for (const r of rows) {
-    r.x = revach > 0 ? (r.p / 100) * revach : 0;
+    r.x = share.ofMember(r.uid).amount;
     const surplus = r.ihave - r.x;
     if (surplus < -0.000001) {
       r.meca = -surplus;

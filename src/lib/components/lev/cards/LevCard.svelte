@@ -359,6 +359,7 @@
       noofusersOk={buble.noofusersOk}
       total={buble.noofhours * buble.perhour}
       perhour={buble.perhour}
+      baseRate={buble.baseRate}
       noofusersNo={buble.noofusersNo}
       already={buble.already}
       noofusers={buble.noofusers}
@@ -545,6 +546,7 @@
       privatlinks={buble.privatlinks}
       hearotMeyuchadot={buble.hearotMeyuchadot}
       valph={buble.perhour}
+      baseRate={buble.baseRate}
       nhours={buble.nhours}
       deadline={buble.deadline}
       sqedualed={buble.sqedualed}
@@ -670,6 +672,7 @@
       workways={buble.work_ways}
       noOfHours={buble.noofhours}
       perhour={buble.perhour}
+      baseRate={buble.baseRate}
       total={buble.noofhours * buble.perhour}
       stipendRate={buble.stipendRate ?? 0}
       stipendCostShare={buble.stipendCostShare ?? 1}

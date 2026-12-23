@@ -330,6 +330,15 @@
     "pendingVoteResource": "L’invitation est enregistrée. Elle sera envoyée par e-mail dès que la rikma aura approuvé la ressource.",
     "notStored": "La proposition a été créée, mais nous n’avons pas pu enregistrer l’invitation. Vous pourrez inviter à nouveau une fois que la rikma aura approuvé."
   },
+  "risk": {
+    "add": "Ajouter une prime de risque",
+    "remove": "Sans prime de risque",
+    "label": "Prime de risque par heure",
+    "base": "Valeur d’une heure sans le risque",
+    "part": "dont {{amount}} pour le risque",
+    "sum": "{{total}} par heure au total",
+    "hint": "Quand les revenus ne sont pas encore certains, on peut convenir qu’une heure vaut plus. Chaque personne qui vote voit quelle part de la valeur correspond au risque. La prime ne compte que pour les heures de cette mission."
+  },
   "form2": {
     "backfill": {
       "toggle": "Le travail a déjà commencé - saisir {{count}} mois passés",

@@ -49,7 +49,7 @@ export async function Pend(id,taid,fetchFn){
                 //cr openm
                 let qua = `{
   pendm (id:${id}) {data{ id attributes{
-    name hearotMeyuchadot descrip noofhours perhour sqadualed privatlinks publicklinks
+    name hearotMeyuchadot descrip noofhours perhour baseRate sqadualed privatlinks publicklinks
     iskvua isMust isYesod isshift howMeny
         project{data{id attributes{restime}}}
       skills {data{ id}}
@@ -67,7 +67,7 @@ export async function Pend(id,taid,fetchFn){
         console.log(res2.data,"pend  res2 data");
         let d = new Date()
          const date = (res2.data.pendm.data.attributes.sqadualed !== undefined && res2.data.pendm.data.attributes.sqadualed !== "undefined" && res2.data.pendm.data.attributes.sqadualed !== null) ? `sqadualed: "${res2.data.pendm.data.attributes.sqadualed}",` : ``;
-        const dates = (res2.data.pendm.data.attributes.dates !== undefined && res2.data.pendm.data.attributes.dates !== "undefined" && res2.data.pendm.data.attributes.dates !== null) ? `dates: "${res2.data.pendm.data.attributes.sqadualed.dates}",` : ``;
+        const dates = (res2.data.pendm.data.attributes.dates !== undefined && res2.data.pendm.data.attributes.dates !== "undefined" && res2.data.pendm.data.attributes.dates !== null) ? `dates: "${res2.data.pendm.data.attributes.dates}",` : ``;
         // An assigned proposal keeps its offer closed (archived) and carries the
         // assignment onto the OpenMission, exactly like createMission branch 2.
         const assigned = assigneeId != null
@@ -93,6 +93,7 @@ export async function Pend(id,taid,fetchFn){
              vallues:  [${res2.data.pendm.data.attributes.vallues.data.map(c => c.id)}],
              noofhours: ${res2.data.pendm.data.attributes.noofhours},
              perhour: ${res2.data.pendm.data.attributes.perhour},
+             ${res2.data.pendm.data.attributes.baseRate != null ? `baseRate: ${Number(res2.data.pendm.data.attributes.baseRate)},` : ''}
              privatlinks: """${sanitizeUserInput(res2.data.pendm.data.attributes.privatlinks)}""",
              publicklinks: """${sanitizeUserInput(res2.data.pendm.data.attributes.publicklinks)}""",
             ${assigned}

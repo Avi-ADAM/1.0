@@ -12,6 +12,7 @@
   import { tellMatured } from '$lib/server/notifications/matured';
   import { askAccepted, askOfferLapsed } from '$lib/server/notifications/maturedNotices';
   import { settleOpenMissionBackfill } from '$lib/server/missions/settleMissionBackfill';
+  import { baseAfterRound } from '$lib/missions/riskRate';
   import { touchDormancy } from '$lib/server/archive/dormancyClock.js';
   import { execFromAdmin } from '$lib/server/archive/exec.js';
 
@@ -32,7 +33,7 @@
     users_permissions_user{data{id attributes{username nameLatin nameArabic nameCyrillic nameHebrew}}}
     open_mission{data{id attributes{name isRishon rishon{data{id}}}}}
     negopendmissions(sort: "ordern:desc"){data{attributes{
-      ordern proposedBy name descrip hearotMeyuchadot noofhours perhour date dates
+      ordern proposedBy name descrip hearotMeyuchadot noofhours perhour baseRate date dates
       tafkidims{data{id}}
       acts{data{id}}
     }}}
@@ -135,7 +136,7 @@
 
       let qua = `{ask (id:${id}) {data{ id attributes{
     open_mission{data{id attributes{hearotMeyuchadot
-       tafkidims{data{id}} name privatlinks sqadualed dates howMeny publicklinks descrip noofhours perhour iskvua mission{data{id}}
+       tafkidims{data{id}} name privatlinks sqadualed dates howMeny publicklinks descrip noofhours perhour baseRate iskvua mission{data{id}}
        acts{data{id}}}}}
         }}}
          }`;
@@ -153,6 +154,8 @@
       let fHearot = om.hearotMeyuchadot;
       let fHours = om.noofhours;
       let fPer = om.perhour;
+      // How much of it is for the risk, as the same round left it (riskRate.ts).
+      const fBase = baseAfterRound(om, latest);
       let fTafkidims = (om.tafkidims?.data || []).map((c) => c.id);
       let fStart = om.sqadualed;
       let fDates = om.dates;
@@ -200,6 +203,7 @@
              descrip: """${fDescrip}""",
              hoursassinged: ${fHours},
              perhour: ${fPer},
+             ${fBase != null ? `baseRate: ${fBase},` : ''}
              iskvua:${om.iskvua},
              privatlinks: """${om.privatlinks}""",
              publicklinks: """${om.publicklinks}""",

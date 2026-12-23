@@ -3436,6 +3436,7 @@ export interface ApiMesimabetahalichMesimabetahalich
     admaticedai: Attribute.DateTime;
     howmanyhoursalready: Attribute.Float;
     perhour: Attribute.Decimal;
+    baseRate: Attribute.Decimal;
     hoursassinged: Attribute.Decimal;
     hearotMeyuchadot: Attribute.Text;
     descrip: Attribute.Text;
@@ -3925,6 +3926,7 @@ export interface ApiNegopendmissionNegopendmission
     descrip: Attribute.Text;
     hearotMeyuchadot: Attribute.Text;
     perhour: Attribute.Decimal;
+    baseRate: Attribute.Decimal;
     noofhours: Attribute.Decimal;
     isOriginal: Attribute.Boolean;
     tafkidims: Attribute.Relation<
@@ -4320,6 +4322,12 @@ export interface ApiOpenMissionOpenMission extends Schema.CollectionType {
           localized: true;
         };
       }>;
+    baseRate: Attribute.Decimal &
+      Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     publicklinks: Attribute.Text &
       Attribute.SetPluginOptions<{
         i18n: {
@@ -4612,6 +4620,7 @@ export interface ApiPendmPendm extends Schema.CollectionType {
     >;
     noofhours: Attribute.Decimal;
     perhour: Attribute.Decimal;
+    baseRate: Attribute.Decimal;
     publicklinks: Attribute.Text;
     privatlinks: Attribute.Text;
     archived: Attribute.Boolean & Attribute.DefaultTo<false>;

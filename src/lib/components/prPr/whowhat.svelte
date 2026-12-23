@@ -10,6 +10,8 @@
   import { SITE_SHARE_FLAGS, DEFAULT_SITE_SHARE_CONFIG } from '$lib/revenue/config.js';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { isSiteShareNote } from '$lib/revenue/parseSiteShareNote';
+  import { memberShares } from '$lib/revenue/memberShares';
+  import { shareIncome } from '$lib/revenue/coverSplit';
   import { toast } from 'svelte-sonner';
   import Spinner from '$lib/celim/Spinner.svelte';
   import SiteShareDecision from '$lib/components/revenue/SiteShareDecision.svelte';
@@ -68,6 +70,14 @@
    */
   let isSoloRikma = $derived((users?.length ?? 0) === 1);
   let ulist = $state([]);
+  /** Who brought how much (`memberShares`): what `distribute()` divides the money by. */
+  let shares = null;
+
+  /**
+   * Amounts a cent apart are the same amount: a proposal opened before splits
+   * came out in whole cents was rounded one transfer at a time.
+   */
+  const differs = (a, b) => Math.abs(a - b) > 0.015;
   // Display preference: card grid (default) or the legacy spreadsheet table.
   // Both render the same ulist + platform site-share, just different layouts.
   let viewMode = $state('cards'); // 'cards' | 'table'
@@ -100,7 +110,7 @@
 
       if (existingHervachti) {
         // Check if the amount has changed
-        if (Math.abs(existingHervachti.amount - currentUser.x) > 0.01) {
+        if (differs(existingHervachti.amount, currentUser.x)) {
           hasChanges = true;
           break;
         }
@@ -148,8 +158,7 @@
 
           if (
             !existingTransfer ||
-            Math.abs(existingTransfer.attributes.amount - transfer.amount) >
-              0.01
+            differs(existingTransfer.attributes.amount, transfer.amount)
           ) {
             hasChanges = true;
             break;
@@ -185,10 +194,7 @@
         (h) => h.users_permissions_user.data.id == currentUser.uid
       );
 
-      if (
-        existingUser &&
-        Math.abs(existingUser.amount - currentUser.x) > 0.01
-      ) {
+      if (existingUser && differs(existingUser.amount, currentUser.x)) {
         changes.push(
           `${$nameOf(currentUser)}: ${existingUser.amount.toFixed(2)} → ${currentUser.x.toFixed(2)}`
         );
@@ -985,6 +991,8 @@
       }
     }
 
+    shares = memberShares({ users, fmiData, rikmashes, stipendPayments });
+
     // Calculate net total
     for (let j = 0; j < fmiData.length; j++) {
       if ('net' in dictid) {
@@ -1066,9 +1074,10 @@
     // Partners split what's left AFTER the platform takes its share.
     const netBase = Math.max(0, revach - (active ? siteShareFinal : 0));
 
-    // Per-user fair share on the net base → surplus (noten) / deficit (meca).
+    // What each one gets of the net base → surplus (noten) / deficit (meca).
+    const share = shareIncome(netBase, shares);
     for (let i = 0; i < ulist.length; i++) {
-      ulist[i].x = revach > 0 ? (ulist[i].p / 100) * netBase : 0;
+      ulist[i].x = share.ofMember(ulist[i].uid).amount;
       const surplus = ulist[i].ihave - ulist[i].x;
       if (surplus < -0.000001) {
         ulist[i].meca = -surplus;

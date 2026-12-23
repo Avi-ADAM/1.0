@@ -13,6 +13,8 @@
   import NegotiationHistory from '../../ui/NegotiationHistory.svelte';
   import MissionBackfillSummary from '../../mission/MissionBackfillSummary.svelte';
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
+  import { baseAfterRound } from '$lib/missions/riskRate';
   import OpeningMessageQuote from '$lib/components/candidacy/OpeningMessageQuote.svelte';
   import RequirementCompare from '$lib/components/candidacy/RequirementCompare.svelte';
   /**
@@ -41,6 +43,7 @@
    * @property {boolean} [already]
    * @property {any} [src2]
    * @property {number} [perhour]
+   * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {any} [sqedualed]
    * @property {any} [dates]
    * @property {number} [noofhours]
@@ -89,6 +92,7 @@
     already = $bindable(false),
     src2,
     perhour = 0,
+    baseRate = null,
     sqedualed,
     dates,
     noofhours = 0,
@@ -264,7 +268,7 @@
               </span>
             {/if}
           </div>
-          {#if latestRound?.noofhours || latestRound?.perhour}
+          {#if latestRound?.noofhours || latestRound?.perhour || latestRound?.baseRate != null}
             <div class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-100">
               <img style="width:1.5rem;" src="https://res.cloudinary.com/love1/image/upload/v1653148344/Crashing-Money_n6qaqj.svg" alt="" />
               <span class="{byCandidate ? 'text-barbi' : 'text-yellow-700 dark:text-yellow-400'}">
@@ -272,6 +276,12 @@
                 × <Money amount={latestRound.perhour ?? perhour} {projectId} />
                 = <Money amount={(latestRound.noofhours ?? noofhours) * (latestRound.perhour ?? perhour)} {projectId} />
               </span>
+              <RiskPart
+                perhour={latestRound.perhour ?? perhour}
+                baseRate={baseAfterRound({ perhour, baseRate }, latestRound)}
+                {projectId}
+                class="text-xs"
+              />
               {#if latestRound?.noofhours !== noofhours || latestRound?.perhour !== perhour}
                 <span class="text-xs text-gray-500 dark:text-gray-400">
                   ({$trans('nego.rikmaReq')}: {noofhours} × <Money amount={perhour} {projectId} /> = <Money amount={noofhours * perhour} {projectId} />)
@@ -329,6 +339,7 @@
           >
             <Money amount={perhour} {projectId} /> {$trans('common.perhour')}
           </span>
+          <RiskPart {perhour} {baseRate} {projectId} class="text-sm text-gray-600 dark:text-gray-300" />
           <span class="text-gray-600 dark:text-gray-400">*</span>
           <span
             class="font-bold text-gray-800 dark:text-gray-200"
@@ -427,6 +438,7 @@
       {openmissionName}
       {noofhours}
       perhour={perhour}
+      {baseRate}
       {missionDetails}
       {hearotMeyuchadot}
       {acts}
