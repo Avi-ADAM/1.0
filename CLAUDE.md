@@ -438,11 +438,11 @@ or `endOfCycle` for a recurring commitment, which schedules
 
 **Membership follows the last commitment.** If the archived/released object was
 a member's only tie to the rikma **and nothing accrued** (no hours, no
-finnished-mission, no sale, no haluka, no open offer), their membership ends
-with it — otherwise they keep counting toward every future quorum in a rikma
-they have no stake in. The consequence is stated on the Decision
-(`archEndsMembership` + `archMember`) *before* anyone signs, re-checked at
-maturation, and never removes the rikma's last member.
+finnished-mission, no received resource (`rikmash`), no sale, no haluka, no open
+offer), their membership ends with it — otherwise they keep counting toward
+every future quorum in a rikma they have no stake in. The consequence is stated
+on the Decision (`archEndsMembership` + `archMember`) *before* anyone signs,
+re-checked at maturation, and never removes the rikma's last member.
 
 **Dormancy is a rikma parameter**, `Project.dormancyDays` with a per-mission
 override (urgent missions want a tighter clock). When it runs out the system

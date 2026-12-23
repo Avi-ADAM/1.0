@@ -27,6 +27,7 @@ function fakeExec(counts: Record<string, number> = {}, projectMembers = ['1', '2
         otherMissions: meta(counts.otherMissions ?? 0),
         otherResources: meta(counts.otherResources ?? 0),
         finnishedMissions: meta(counts.finnishedMissions ?? 0),
+        receivedResources: meta(counts.receivedResources ?? 0),
         sales: meta(counts.sales ?? 0),
         halukas: meta(counts.halukas ?? 0),
         openAsks: meta(counts.openAsks ?? 0),
@@ -96,6 +97,7 @@ describe('assessMembership — what keeps a member', () => {
     ['another live mission', { otherMissions: 1 }],
     ['another live resource', { otherResources: 1 }],
     ['work already finished', { finnishedMissions: 1 }],
+    ['a resource the rikma already received', { receivedResources: 1 }],
     ['money they hold', { sales: 1 }],
     ['a distribution', { halukas: 1 }],
     ['an offer waiting for them', { openAsks: 1 }],
@@ -141,7 +143,7 @@ describe('assessMembership — what keeps a member', () => {
   });
 });
 
-describe('assessMembership — which transfers count', () => {
+describe('assessMembership — which rows count', () => {
   /** Does the row pass the filter? Strapi's and / or / eq / notNull, through relations. */
   const passes = (row: any, filter: any): boolean =>
     Object.entries(filter).every(([key, test]: [string, any]) => {
@@ -152,17 +154,18 @@ describe('assessMembership — which transfers count', () => {
       return passes(row?.[key], test);
     });
 
-  /** The assessment's own filter on transfers, read off the document it sends. */
-  async function transferFilter() {
+  /** The assessment's own filter for one tie, read off the document it sends. */
+  async function filterOf(alias: string, collection: string) {
     const { exec, sent } = fakeExec();
     await assessMembership(exec, target(), '1');
     const query = parse(sent[0]).definitions[0] as OperationDefinitionNode;
-    const field = query.selectionSet.selections.find((s) => (s as FieldNode).alias?.value === 'halukas') as FieldNode;
+    const field = query.selectionSet.selections.find((s) => (s as FieldNode).alias?.value === alias) as FieldNode;
+    expect(field.name.value).toBe(collection);
     return valueFromASTUntyped(field.arguments!.find((a) => a.name.value === 'filters')!.value);
   }
 
   // The member whose membership is in question is '2', in rikma '5'.
-  const row = (over: Record<string, unknown> = {}) => ({
+  const transfer = (over: Record<string, unknown> = {}) => ({
     project: { id: '5' },
     usersend: { id: '1' },
     userrecive: { id: '2' },
@@ -178,7 +181,7 @@ describe('assessMembership — which transfers count', () => {
     ['one in a split still being voted on', { tosplit: { id: '9' } }],
     ['one they send', { ushar: true, usersend: { id: '2' }, userrecive: { id: '1' } }],
   ])('counts %s', async (_label, over) => {
-    expect(passes(row(over), await transferFilter())).toBe(true);
+    expect(passes(transfer(over), await filterOf('halukas', 'halukas'))).toBe(true);
   });
 
   it.each([
@@ -187,7 +190,18 @@ describe('assessMembership — which transfers count', () => {
     ['a transfer between two others', { ushar: true, userrecive: { id: '3' } }],
     ['a transfer in another rikma', { ushar: true, project: { id: '6' } }],
   ])('does not count %s', async (_label, over) => {
-    expect(passes(row(over), await transferFilter())).toBe(false);
+    expect(passes(transfer(over), await filterOf('halukas', 'halukas'))).toBe(false);
+  });
+
+  it.each([
+    ['a resource they brought', true, {}],
+    ['a resource another member brought', false, { users_permissions_user: { id: '1' } }],
+    ['a resource they brought to another rikma', false, { project: { id: '6' } }],
+    // A partner rikma's stake is held by the rikma, not by any one person.
+    ['a resource a partner rikma brought', false, { users_permissions_user: null, owner_project: { id: '8' } }],
+  ])('%s: counted = %s', async (_label, counted, over) => {
+    const resource = { project: { id: '5' }, users_permissions_user: { id: '2' }, owner_project: null, ...over };
+    expect(passes(resource, await filterOf('receivedResources', 'rikmashes'))).toBe(counted);
   });
 });
 

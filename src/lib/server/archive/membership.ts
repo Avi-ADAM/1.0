@@ -9,9 +9,9 @@
  *
  * So the archival flow states the consequence up front and, when it matures,
  * ends the membership too. The 0-hours condition is what makes this safe: a
- * member with logged hours, a FinnishedMission, a sale or a haluka has accrued
- * value in the rikma, and *that* is a tie — such a member is never removed by
- * this path.
+ * member with logged hours, a FinnishedMission, a received resource, a sale or
+ * a haluka has accrued value in the rikma, and *that* is a tie — such a member
+ * is never removed by this path.
  */
 
 import { gqlStr, run, type Exec } from './gql.js';
@@ -28,6 +28,8 @@ export interface MembershipAssessment {
   otherMissions: number;
   otherResources: number;
   finnishedMissions: number;
+  /** Resources of theirs the rikma already received (`Rikmash`) — a share, like finished work. */
+  receivedResources: number;
   sales: number;
   halukas: number;
   openOffers: number;
@@ -43,6 +45,7 @@ export const NO_MEMBERSHIP_EFFECT: MembershipAssessment = {
   otherMissions: 0,
   otherResources: 0,
   finnishedMissions: 0,
+  receivedResources: 0,
   sales: 0,
   halukas: 0,
   openOffers: 0,
@@ -124,6 +127,11 @@ export async function assessMembership(
       { users_permissions_user: { id: { eq: ${uid} } } }
     ] }, ${one}) { ${meta} }
 
+    receivedResources: rikmashes(filters: { and: [
+      { project: { id: { eq: ${pid} } } },
+      { users_permissions_user: { id: { eq: ${uid} } } }
+    ] }, ${one}) { ${meta} }
+
     sales: sales(filters: { and: [
       { project: { id: { eq: ${pid} } } },
       { users_permissions_user: { id: { eq: ${uid} } } }
@@ -156,13 +164,20 @@ export async function assessMembership(
   const otherMissions = total(data?.otherMissions);
   const otherResources = total(data?.otherResources);
   const finnishedMissions = total(data?.finnishedMissions);
+  const receivedResources = total(data?.receivedResources);
   const sales = total(data?.sales);
   const halukas = total(data?.halukas);
   const openOffers = total(data?.openAsks) + total(data?.openAskms);
   const isOnlyMember = target.memberIds.length <= 1;
 
   const anythingElse =
-    otherMissions + otherResources + finnishedMissions + sales + halukas + openOffers;
+    otherMissions +
+    otherResources +
+    finnishedMissions +
+    receivedResources +
+    sales +
+    halukas +
+    openOffers;
 
   return {
     projectId: target.projectId,
@@ -171,6 +186,7 @@ export async function assessMembership(
     otherMissions,
     otherResources,
     finnishedMissions,
+    receivedResources,
     sales,
     halukas,
     openOffers,
