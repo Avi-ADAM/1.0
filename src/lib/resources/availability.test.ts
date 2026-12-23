@@ -334,6 +334,37 @@ describe('conflictingHolds — approving one proposal releases the other', () =>
     const other = booking('2026-04-08', '2026-04-15', { id: 'B', status: 'hold' });
     expect(conflictingHolds(template, [winner, other], winner, { now })).toEqual([]);
   });
+
+  describe('several holds beside one winner', () => {
+    const three: ResourceLike = { id: '4', kindOf: 'perUnit', capacity: 3, leadTimeHours: 0 };
+    const ids = (losers: BookingLike[]) => losers.map((b) => b.id);
+
+    it('counts a hold it keeps against the next one', () => {
+      // Found by fast-check (seed -1278730690): each hold fits beside the winner
+      // alone, and keeping both put 4 units out of 3 on 1 April.
+      const winner = booking('2026-04-01', '2026-04-02', { id: '1', quantity: 1 });
+      const a = booking('2026-04-01', '2026-04-02', { id: '2', status: 'hold', quantity: 1 });
+      const b = booking('2026-03-31', null, { id: '3', status: 'hold', quantity: 2 });
+      expect(ids(conflictingHolds(three, [winner, a, b], winner, { now }))).toEqual(['3']);
+    });
+
+    it('keeps the earliest claim, whatever order the ledger arrives in', () => {
+      // '9' was opened before '10'; as text it would sort after it.
+      const winner = booking('2026-04-01', '2026-04-02', { id: '1', quantity: 1 });
+      const older = booking('2026-04-01', '2026-04-02', { id: '9', status: 'hold', quantity: 2 });
+      const newer = booking('2026-03-31', '2026-04-03', { id: '10', status: 'hold', quantity: 1 });
+      expect(ids(conflictingHolds(three, [newer, winner, older], winner, { now }))).toEqual(['10']);
+      expect(ids(conflictingHolds(three, [older, winner, newer], winner, { now }))).toEqual(['10']);
+    });
+
+    it('leaves alone holds that compete only on days the winner does not touch', () => {
+      const two: ResourceLike = { ...three, capacity: 2 };
+      const winner = booking('2026-04-03', '2026-04-04', { id: '1', quantity: 1 });
+      const elsewhere = booking('2026-04-01', '2026-04-03', { id: '2', status: 'hold', quantity: 2 });
+      const long = booking('2026-04-01', null, { id: '3', status: 'hold', quantity: 1 });
+      expect(conflictingHolds(two, [winner, elsewhere, long], winner, { now })).toEqual([]);
+    });
+  });
 });
 
 describe('usageProfile + hasFutureAvailability', () => {

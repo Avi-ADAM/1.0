@@ -481,6 +481,20 @@ export function roundToGranularity(range: Range, granularity: Granularity | stri
  *
  * Only `hold` rows are returned. A `confirmed` or `active` booking is somebody
  * else's standing agreement and is never cancelled by this path.
+ *
+ * Holds are also weighed against each other, not only against the winner: two
+ * that each fit beside it can still exceed capacity together. So a hold that
+ * stays takes its units before the next one is asked, and the order matters:
+ *
+ *  - **The earliest claim stays.** Age is read from `id`, which Strapi hands
+ *    out in creation order; callers pass no `createdAt`, and the ledger itself
+ *    arrives sorted by start date, which says nothing about who asked first.
+ *    `holdExpiresAt` is not used: it is optional, and it follows each rikma's
+ *    `restime`, so it would reward a short clock rather than an early claim.
+ *    Rows without a numeric id come last, in the order given.
+ *  - **Only on the winner's days.** Two holds that compete on days the winner
+ *    does not touch were competing before it was confirmed, and choosing
+ *    between them is still the holder's decision, so neither is released.
  */
 export function conflictingHolds(
   resource: ResourceLike | null | undefined,
@@ -492,41 +506,59 @@ export function conflictingHolds(
   const now = options.now ?? new Date();
   const capacity = capacityOf(resource);
   const lead = Math.max(0, num(resource?.leadTimeHours, 0));
+  const leadMs = lead * MS_PER_HOUR;
   const winnerRange: Range = {
     start: new Date(winner.start),
     end: winner.end == null ? null : new Date(winner.end)
   };
-  const winnerQty = Math.max(0, num(winner.quantity, 1)) || 1;
+  const winnerSpan = span(winnerRange.start, winnerRange.end);
   const winnerId = winner.id == null ? null : String(winner.id);
 
-  // Everything that stays: the winner plus every non-hold live booking.
-  const surviving: BookingLike[] = [winner];
+  // What stays no matter what: the winner plus every non-hold live booking.
+  const signed: BookingLike[] = [winner];
+  const holds: BookingLike[] = [];
   for (const booking of bookings ?? []) {
     if (!booking || !isHolding(booking, now)) continue;
     if (winnerId != null && String(booking.id) === winnerId) continue;
-    if (String(booking.status ?? 'confirmed') !== 'hold') surviving.push(booking);
+    if (String(booking.status ?? 'confirmed') === 'hold') holds.push(booking);
+    else signed.push(booking);
   }
+  holds.sort(byCreation);
 
+  const kept: BookingLike[] = [];
   const losers: BookingLike[] = [];
-  for (const booking of bookings ?? []) {
-    if (!booking || !isHolding(booking, now)) continue;
-    if (winnerId != null && String(booking.id) === winnerId) continue;
-    if (String(booking.status ?? 'confirmed') !== 'hold') continue;
-
+  for (const booking of holds) {
     const other: Range = {
       start: new Date(booking.start),
       end: booking.end == null ? null : new Date(booking.end)
     };
     if (!overlaps(winnerRange, other, lead)) continue;
 
-    // A pool with room for both keeps both — only a real collision releases.
-    const qty = Math.max(0, num(booking.quantity, 1)) || 1;
-    const peak = peakBookedQuantity(surviving, other, { now, leadTimeHours: lead });
-    if (peak + qty <= capacity) continue;
+    // The part of this hold that falls on the winner's days, gap included.
+    const otherSpan = span(other.start, other.end);
+    const shared: Range = {
+      start: new Date(Math.max(otherSpan.s, winnerSpan.s - leadMs)),
+      end: toDate(Math.min(otherSpan.e, winnerSpan.e + leadMs))
+    };
 
-    losers.push(booking);
+    // A pool with room for all of them keeps them all — only a real collision
+    // releases.
+    const qty = Math.max(0, num(booking.quantity, 1)) || 1;
+    const fitsBeside = (standing: BookingLike[], range: Range) =>
+      peakBookedQuantity(standing, range, { now, leadTimeHours: lead }) + qty <= capacity;
+
+    if (fitsBeside(signed, other) && fitsBeside([...signed, ...kept], shared)) kept.push(booking);
+    else losers.push(booking);
   }
   return losers;
+}
+
+/** Oldest first, by Strapi's incrementing id; ids that are not numbers go last. */
+function byCreation(a: BookingLike, b: BookingLike): number {
+  const age = (id: BookingLike['id']) => (id == null || id === '' ? INF : num(id, INF));
+  const A = age(a.id);
+  const B = age(b.id);
+  return A === B ? 0 : A < B ? -1 : 1;
 }
 
 /** Convenience: is `panui` still a truthful cache for this resource? */

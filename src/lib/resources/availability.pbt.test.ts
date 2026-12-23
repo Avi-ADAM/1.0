@@ -19,7 +19,6 @@ import {
   deriveAvailability,
   freeWindows,
   isHolding,
-  overlaps,
   peakBookedQuantity,
   rangeDays
 } from './availability.js';
@@ -211,36 +210,47 @@ describe('conflictingHolds — properties', () => {
         if (qty > capacity) return true;
 
         const ledger = [...bookings, winner];
-        const losers = new Set(conflictingHolds(resource, ledger, winner, { now: NOW }).map((b) => String(b.id)));
+        // Compared by identity: two generated rows may share an id.
+        const losers = new Set(conflictingHolds(resource, ledger, winner, { now: NOW }));
+        const survivors = ledger.filter((b) => !losers.has(b));
+        const leadTimeHours = resource.leadTimeHours ?? 0;
 
-        // Anything released must have been a *live* hold — never a signed
-        // agreement, and never a row that was already dead.
-        for (const booking of ledger) {
-          if (!losers.has(String(booking.id))) continue;
-          if (String(booking.status) !== 'hold') return false;
-          if (!isHolding(booking, NOW)) return false;
+        for (const loser of losers) {
+          // Anything released must have been a *live* hold — never a signed
+          // agreement, and never a row that was already dead.
+          if (String(loser.status) !== 'hold') return false;
+          if (!isHolding(loser, NOW)) return false;
+
+          // And it really had no room: put back, it would not fit.
+          const its = {
+            start: new Date(loser.start),
+            end: loser.end == null ? null : new Date(loser.end)
+          };
+          const peak = peakBookedQuantity(survivors, its, { now: NOW, leadTimeHours });
+          if (peak + Number(loser.quantity ?? 1) <= capacity) return false;
         }
 
-        // And once they are gone, every hold still standing on the winner's
-        // days genuinely fits alongside it. A hold elsewhere on the calendar is
-        // none of the winner's business, however oversized it is.
-        const survivors = ledger.filter((b) => !losers.has(String(b.id)));
-        for (const booking of survivors) {
-          if (String(booking.id) === 'winner') continue;
-          if (String(booking.status) !== 'hold' || !isHolding(booking, NOW)) continue;
-          const its = {
-            start: new Date(booking.start),
-            end: booking.end == null ? null : new Date(booking.end)
-          };
-          if (!overlaps(its, { start: request.start, end: request.end }, resource.leadTimeHours ?? 0)) {
-            continue;
-          }
-          const others = survivors.filter((b) => String(b.id) !== String(booking.id));
-          const peak = peakBookedQuantity(others, its, {
-            now: NOW,
-            leadTimeHours: resource.leadTimeHours ?? 0
-          });
-          if (peak + Number(booking.quantity ?? 1) > capacity) return false;
+        // Once they are gone, every hold still standing on the winner's days
+        // fits there. Holds competing on other days are none of the winner's
+        // business. Counted here directly rather than through the module: a
+        // unit is out from `start` until `leadTimeHours` after `end`, so the
+        // most units are out at the moment some booking starts.
+        const live = survivors
+          .filter((b) => isHolding(b, NOW))
+          .map((b) => ({
+            from: new Date(b.start).getTime(),
+            until: b.end == null ? Infinity : new Date(b.end).getTime() + leadTimeHours * 60 * 60 * 1000,
+            quantity: Number(b.quantity ?? 1),
+            hold: b.status === 'hold'
+          }));
+        const from = request.start.getTime();
+        const until = request.end.getTime() + leadTimeHours * 60 * 60 * 1000;
+        for (const t of [from, ...live.map((b) => b.from)]) {
+          if (t < from || t >= until) continue;
+          const out = live.filter((b) => b.from <= t && t < b.until);
+          // Signed agreements alone may exceed capacity; that is not ours to fix.
+          if (!out.some((b) => b.hold)) continue;
+          if (out.reduce((sum, b) => sum + b.quantity, 0) > capacity) return false;
         }
         return true;
       })
