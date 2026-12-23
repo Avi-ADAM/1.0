@@ -2070,10 +2070,11 @@ const qids_base = {
     }
   `,
 
-  // arg: {}  — returns all Cuntry records as "places"
+  // arg: {}  — returns all Cuntry records as "places". The limit is spelled out:
+  // there are more than the 250 rows a list gets when it names none.
   'ListPlaces': `
     query ListPlaces {
-      cuntries {
+      cuntries(sort: "id:asc", pagination: { limit: -1 }) {
         data {
           id
           attributes { name }
@@ -18455,13 +18456,14 @@ ${PROMO_DECISION_FIELDS}
    * The /love map: how many people signed per country. Public data, but it is
    * read with the service token because the page is anonymous — no cookie, so
    * no user principal to run it as. `ListPlaces` is not a substitute; this one
-   * needs the signer count.
+   * needs the signer count. Both lists ask for everything: a list that names no
+   * limit stops at 250, and there are more countries than that.
    */
   '305loveCountryAgreement': `query LoveCountryAgreement {
-    cuntries {
+    cuntries(sort: "id:asc", pagination: { limit: -1 }) {
       data {
         id
-        attributes { name free_people { data { id } } }
+        attributes { name free_people(pagination: { limit: -1 }) { data { id } } }
       }
     }
   }`,
