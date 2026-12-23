@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { parse, valueFromASTUntyped, type FieldNode, type OperationDefinitionNode } from 'graphql';
 import { assessMembership, endMembership } from './membership.js';
 import type { ArchiveTarget } from './targets.js';
 
@@ -137,6 +138,56 @@ describe('assessMembership — what keeps a member', () => {
     const { exec } = fakeExec();
     expect((await assessMembership(exec, target({ ownerId: null }), '1')).isLastTie).toBe(false);
     expect((await assessMembership(exec, target({ projectId: null }), '1')).isLastTie).toBe(false);
+  });
+});
+
+describe('assessMembership — which transfers count', () => {
+  /** Does the row pass the filter? Strapi's and / or / eq / notNull, through relations. */
+  const passes = (row: any, filter: any): boolean =>
+    Object.entries(filter).every(([key, test]: [string, any]) => {
+      if (key === 'and') return test.every((f: any) => passes(row, f));
+      if (key === 'or') return test.some((f: any) => passes(row, f));
+      if ('eq' in test) return row?.[key] === test.eq;
+      if ('notNull' in test) return (row?.[key] != null) === test.notNull;
+      return passes(row?.[key], test);
+    });
+
+  /** The assessment's own filter on transfers, read off the document it sends. */
+  async function transferFilter() {
+    const { exec, sent } = fakeExec();
+    await assessMembership(exec, target(), '1');
+    const query = parse(sent[0]).definitions[0] as OperationDefinitionNode;
+    const field = query.selectionSet.selections.find((s) => (s as FieldNode).alias?.value === 'halukas') as FieldNode;
+    return valueFromASTUntyped(field.arguments!.find((a) => a.name.value === 'filters')!.value);
+  }
+
+  // The member whose membership is in question is '2', in rikma '5'.
+  const row = (over: Record<string, unknown> = {}) => ({
+    project: { id: '5' },
+    usersend: { id: '1' },
+    userrecive: { id: '2' },
+    ushar: false,
+    confirmed: false,
+    tosplit: null,
+    ...over,
+  });
+
+  it.each([
+    ['an approved transfer', { ushar: true }],
+    ['one that was received, even with no approval recorded', { ushar: null, confirmed: true }],
+    ['one in a split still being voted on', { tosplit: { id: '9' } }],
+    ['one they send', { ushar: true, usersend: { id: '2' }, userrecive: { id: '1' } }],
+  ])('counts %s', async (_label, over) => {
+    expect(passes(row(over), await transferFilter())).toBe(true);
+  });
+
+  it.each([
+    ['a draft no split holds', {}],
+    ['a draft older than the approval field', { ushar: null }],
+    ['a transfer between two others', { ushar: true, userrecive: { id: '3' } }],
+    ['a transfer in another rikma', { ushar: true, project: { id: '6' } }],
+  ])('does not count %s', async (_label, over) => {
+    expect(passes(row(over), await transferFilter())).toBe(false);
   });
 });
 

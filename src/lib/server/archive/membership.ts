@@ -54,6 +54,18 @@ const IN_PROGRESS_KINDS: readonly TargetKind[] = ['missionInProgress', 'resource
 /** `lifecycle` is new, so live rows are the NULL ones plus the explicit states. */
 const LIVE = `{ or: [{ lifecycle: { null: true } }, { lifecycle: { notIn: ["archived", "released"] } }] }`;
 
+/**
+ * A transfer that ties someone to the rikma: approved, received, or part of a
+ * split (one still being voted on included). A row that is none of these is a
+ * draft left by a split that was never sent, or that was redrawn — nobody owes
+ * it, nothing deletes it, and it must not hold a membership open.
+ */
+const REAL_TRANSFER = `{ or: [
+        { ushar: { eq: true } },
+        { confirmed: { eq: true } },
+        { tosplit: { id: { notNull: true } } }
+      ] }`;
+
 function total(node: any): number {
   return Number(node?.meta?.pagination?.total ?? 0);
 }
@@ -122,7 +134,8 @@ export async function assessMembership(
       { or: [
         { userrecive: { id: { eq: ${uid} } } },
         { usersend: { id: { eq: ${uid} } } }
-      ] }
+      ] },
+      ${REAL_TRANSFER}
     ] }, ${one}) { ${meta} }
 
     openAsks: asks(filters: { and: [
