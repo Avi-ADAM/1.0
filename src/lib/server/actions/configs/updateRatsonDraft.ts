@@ -19,6 +19,7 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { writeWishRestime } from '$lib/server/wish/clock.js';
 import { writeWishTrack } from '$lib/server/wish/pricingTrack';
+import { writeGuestView } from '$lib/server/wish/guestView.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const VALID_ACCESS = new Set(['personal', 'free_threshold', 'pay_to_access']);
@@ -107,6 +108,16 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     }
   }
 
+  // Published under the wording that says anyone may open it (createRatson does the same).
+  // Only on publishing: nobody but the owner reads a draft, whatever it says.
+  if (publish && p.guestView === true && (vars.access_mode ?? node.attributes?.access_mode) === 'free_threshold') {
+    try {
+      await writeGuestView(strapi, context, ratsonId, true);
+    } catch (err) {
+      console.warn('[updateRatsonDraft] could not open the wish to guests (non-fatal):', err);
+    }
+  }
+
   return {
     success: true,
     ratsonId,
@@ -132,6 +143,7 @@ export const updateRatsonDraftConfig: ActionConfig = {
     totalbounti: { type: 'number', required: false },
     pricingTrack: { type: 'string', required: false, description: 'atCost | fixed | null ("not sure"); omit to keep' },
     access_mode: { type: 'string', required: false },
+    guestView: { type: 'boolean', required: false, description: 'On publish: the owner agreed that people without an account may open the page' },
     isOnline: { type: 'boolean', required: false },
     lat: { type: 'number', required: false },
     lng: { type: 'number', required: false },

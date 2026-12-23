@@ -231,8 +231,8 @@
         "hint": "Only you see it. The wish stays off the public board."
       },
       "free_threshold": {
-        "label": "Open to the community",
-        "hint": "Appears on the community wish board for every registered member."
+        "label": "Open to everyone",
+        "hint": "The wish appears on the community wish board, and anyone on the web can open its page, with or without an account: the description, your name, the area, the date and the budget. You can limit it to registered members at any time, on the wish page."
       },
       "pay_to_access": {
         "label": "Paid access",
@@ -512,6 +512,12 @@
   "pace_hint": "Silence is consent — but only once the two sides are already negotiating: after a counter-proposal, if the other side does not answer the terms on the table within this time, they are approved automatically. A first proposal nobody has answered yet stays open. Every counter-proposal restarts the clock.",
   "pace_saved": "Pace updated",
   "pace_error": "Could not update the pace",
+  "guest_view_title": "Who can open the wish page",
+  "guest_view_everyone": "Everyone, no account needed",
+  "guest_view_members": "Registered members only",
+  "guest_view_hint": "While the page is open to everyone, whoever gets the link sees the description, your name, the area, the date and the budget without logging in, and the wish may appear on the public map and in search engines. Offering help requires logging in. Of the proposals you received, only their number is shown.",
+  "guest_view_saved": "Updated who can open the page",
+  "guest_view_error": "Could not update. The page stays as it was.",
   "pub_failed": "Publishing failed",
   "pub_not_published": "Not published yet",
   "pub_skills_unavailable": "We couldn't read the skill list just now, so the mission wasn't published. Try again in a moment.",
@@ -725,6 +731,8 @@
     "published_days": "Published {{count; 1:{{count}} day; default:{{count}} days;}} ago",
     "published_weeks": "Published {{count; 1:{{count}} week; default:{{count}} weeks;}} ago",
     "access_note": "Public wish · visible to every visitor",
+    "access_note_members": "Community wish · visible to registered members only",
+    "access_note_private": "Private wish · visible only to its creator and those taking part in it",
     "page_title": "{{title}} · Wish · 1💗1",
     "desc_count": "{{count; 1:{{count}} proposal; default:{{count}} proposals;}}",
     "desc_fallback": "A wish open to the community on 1💗1 — each part can be taken on separately.",

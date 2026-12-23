@@ -623,6 +623,9 @@ export const qidsAccess = {
   '387counterRatsonProposal': { allow: ['serviceAdmin'] }, // server-only: counterRatsonProposal checks party + turn
   '388getRatsonRestime': { allow: ['user', 'serviceAdmin'] }, // the wish's pace — read by whoever sees its proposals
   '389setRatsonRestime': { allow: ['serviceAdmin'] }, // server-only: setWishRestime checks the owner
+  'wishGuestView': { allow: ['serviceAdmin'] }, // server-only: a guest's read of the page and its card, and the owner's own page
+  'setRatsonGuestView': { allow: ['serviceAdmin'] }, // server-only: setWishGuestView checks the owner
+  'guestOpenWishes': { allow: ['serviceAdmin'] }, // the public map and the sitemap; ids only
   '390createTimegramaForRatsonProposal': { allow: ['serviceAdmin'] }, // server-only: the actions that sign a version arm the clock
   '391ratsonOfProposal': { allow: ['serviceAdmin'] }, // the silence cron
   '392getOpenMissionArchived': { allow: ['serviceAdmin'] }, // the silence cron

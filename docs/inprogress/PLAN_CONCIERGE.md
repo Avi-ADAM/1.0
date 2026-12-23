@@ -410,6 +410,22 @@ ratson_proposal.status='accepted' (סופי) + ratson.status_ratson='fulfilled' 
 
 ---
 
+## 5.4. דף המשאלה לאורחים (2026-12-23)
+
+> **מצב:** בנוי, ממתין לפריסה. **סדר הפריסה:** קודם 1.0b (השדה `Ratson.guestView`), אחריו `npm run types:update` כאן, ורק אז האתר. עד שהשדה קיים כל משאלה נשארת לרשומים בלבד, המתג של בעלי המשאלה מחזיר שגיאה, והמפה וה-sitemap לא מראים לאורחים משאלות.
+
+מי שפרסם משאלה "לקהילה" לפני השינוי קיבל הבטחה שהיא נראית **לכל הרשומים**. לכן ההרשאה היא שדה נפרד ולא פירוש חדש של `access_mode`:
+
+- **הכלל** (`openToGuests` ב-`src/lib/server/wish/guestView.ts`): `guestView === true`, וגם `access_mode === 'free_threshold'`, וגם המשאלה פורסמה ולא בוטלה או פגה. `null`, `false` או קריאה שנכשלה פירושם רשומים בלבד.
+- **משאלה חדשה** שמתפרסמת לקהילה נפתחת גם לאורחים, והטופס אומר את זה.
+- **משאלה קיימת** נשארת לרשומים בלבד עד שבעליה פותחים אותה.
+- **המתג** נמצא ב-`/concierge/[id]` ורק לבעלי המשאלה (`setWishGuestView`). אפשר לסגור בכל רגע.
+- **הכלל חל על כל מה שאורח רואה:** `/wish/[id]`, תמונת השיתוף (`/api/og/wish/…`), המפה הציבורית וה-sitemap. תצוגה ציבורית חדשה של משאלות צריכה לעבור דרך אותו קובץ.
+- אורח שמגיע למשאלה סגורה, פרטית או לא קיימת מקבל אותה תשובה: התחברות, וחזרה למשאלה אחריה.
+- תמונת שיתוף של משאלה שנסגרה יכולה להישאר במטמון עד שעה, ובאפליקציות שכבר שמרו אותה גם יותר.
+
+---
+
 ## 6. אלגוריתם Matching (M3 → M6.5)
 
 ### 6.1 שלב Keyword (M3)
@@ -482,7 +498,7 @@ USER:   longDes של המשאלה
 
 1. **LLM hallucination** — extraction יכול להמציא משימות שאין. **פתרון**: human‑in‑the‑loop חובה (M6 — `WishExtractionView`), חתימה דיגיטלית של המשתמש לפני matchRatson.
 2. **Spam של הצעות** — ספקים יכולים להציף משאלה. **פתרון**: rate‑limit ב‑`createRatsonProposal` (3 ביום פר‑user, configurable פר‑project), `proposer_user.reputation_score`.
-3. **פרטיות משאלות** — חלק רוצים שיתפרסם, חלק רק לחברים. **פתרון**: `access_mode` כבר קיים ב‑schema. ערכים: `private`, `project_only`, `friends`, `public`. `/wish/[id]` הציבורי בודק לפני render.
+3. **פרטיות משאלות** — חלק רוצים שיתפרסם, חלק רק לחברים. **פתרון**: `access_mode` כבר קיים ב‑schema. ערכים: `private`, `project_only`, `friends`, `public`. `/wish/[id]` הציבורי בודק לפני render. אורחים: §5.4.
 4. **עלויות AI** — `analyzeRatson` ו‑embed לכל משאלה. **פתרון**: M6 opt‑in (`useAI: boolean` ב‑form), cache embeddings, debounce match jobs (max 1 בשעה פר‑ratson).
 5. **Sync של multi‑provider deals** — אם provider A מתחיל ו‑provider B מתעכב, ה‑deal "נתקע". **פתרון**: M8 — sheirut‑fulfillment.status='partial' + תזכורות אוטומטיות, אופציה לפיצול לדילים נפרדים.
 6. **תאימות אחורה ל‑Ratson קיים** — אם כבר יש Ratsons ב‑DB (לבדוק) הם יקבלו `status_ratson='draft'`, `extracted_missions=[]`. ה‑UI החדש יעבוד עליהם אבל בלי AI features.

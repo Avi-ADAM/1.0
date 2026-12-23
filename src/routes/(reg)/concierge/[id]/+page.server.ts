@@ -27,6 +27,7 @@ import { readWishPricing, type WishPricing } from '$lib/server/wish/pricingTrack
 import { pricingTracksEnabled } from '$lib/sheirut/pricingTracksFlag';
 import { buildWishPoolPanel, volumeOf, type WishPoolPanel } from '$lib/server/maagad/wishPool';
 import { memberName } from '$lib/translation/displayName';
+import { guestMayOpenWish } from '$lib/server/wish/guestView';
 
 type PublishedNeed = { name: string; extractedKey: string | null };
 
@@ -276,6 +277,11 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
     { kind: 'wish', id: String(params.id) },
     'concierge/:id'
   );
+  // Whether people without an account may open its public page (the owner's switch).
+  const guestOpenP =
+    wish?.accessMode === 'free_threshold' && !['cancelled', 'expired'].includes(wish.status)
+      ? guestMayOpenWish(params.id, fetch)
+      : null;
 
   // ── Auto-extract on load ──────────────────────────────────────────────────
   //    A wish that loaded without a structured breakdown (created outside
@@ -578,5 +584,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
     ? await readWishPricing({ execute: (qid, vars) => sendToSer(vars, qid, 0, 0, false, fetch) }, {}, params.id)
     : null;
 
-  return { pricing, wish, proposals, loadOk, uid, isOwner, enrichment, forumMessages, missionTemplates, external, bell, notices, published, gaps, stages, partLines, pool };
+  // null — not a community wish, or one that is over, so there is no choice to show.
+  const guestOpen: boolean | null = await guestOpenP;
+
+  return { guestOpen, pricing, wish, proposals, loadOk, uid, isOwner, enrichment, forumMessages, missionTemplates, external, bell, notices, published, gaps, stages, partLines, pool };
 };

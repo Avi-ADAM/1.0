@@ -744,6 +744,7 @@ export type ActionKey =
   | 'setSaleCustomerRef'
   | 'setShopStock'
   | 'setWishRestime'
+  | 'setWishGuestView'
   | 'settleDeparturePrices'
   | 'signBomAssignment'
   | 'signDealEdit'

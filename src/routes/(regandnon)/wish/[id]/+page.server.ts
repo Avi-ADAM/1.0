@@ -4,6 +4,7 @@ import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes';
 import { serverTranslator } from '$lib/server/notices/translate';
+import { guestMayOpenWish } from '$lib/server/wish/guestView';
 
 function shortCode(id: string | number): string {
   const s = String(id).padStart(6, '0');
@@ -29,11 +30,13 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
   const uid = (locals as any)?.uid ?? null;
   const tr = serverTranslator((locals as any)?.lang);
 
-  // A wish is read with the reader's own session, and the read is refused to a
-  // guest — which came out as "not found" for every wish a guest was sent a link
-  // to. Until a wish is meant for the open web, the honest answer is: sign in,
-  // and come back here.
-  if (!(locals as any)?.tok) redirect(302, `/login?from=${url.pathname}`);
+  // A member reads with their own session; a guest has none, so what they may
+  // see is asked first and only then read, with the service token. Anything else
+  // — members only, private, a draft, no such wish — gets one and the same
+  // answer: sign in, and come back here.
+  const guest = !(locals as any)?.tok;
+  const guestOpen = guestMayOpenWish(params.id, fetch);
+  if (guest && !(await guestOpen)) redirect(302, `/login?from=${url.pathname}`);
 
   let wish: any = null;
   let proposalsCount = 0;
@@ -46,7 +49,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
       '105queryRatsonWithProposals',
       0,
       0,
-      false,
+      guest,
       fetch
     );
 
@@ -109,6 +112,9 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
       finnishDate: a.finnishDate ?? null,
       totalBounti: typeof a.totalbounti === 'number' ? a.totalbounti : null,
       accessMode: a.access_mode ?? 'public',
+      // Who else can open this page — said at the bottom of it.
+      audience: a.access_mode === 'personal' ? 'private' : (await guestOpen) ? 'everyone' : 'members',
+      createdAt: a.createdAt ?? null,
       locationHint: a.location_hint ?? null,
       ownerName,
       ownerAvatar: initials(ownerName, tr),
@@ -166,6 +172,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
   } catch (e: any) {
     if (e?.status) throw e;
     console.error('[wish/:id] 105queryRatsonWithProposals failed', e);
+    // Never the demo wish in place of the one the link names.
+    backendUnavailable();
   }
 
   return { wish, proposalsCount, myProposals, uid, isLoggedIn: !!uid, loadOk };

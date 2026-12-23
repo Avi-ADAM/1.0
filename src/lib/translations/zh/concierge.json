@@ -231,8 +231,8 @@
         "hint": "只有您能看到。心愿不会出现在公共看板上。"
       },
       "free_threshold": {
-        "label": "向社区开放",
-        "hint": "出现在社区心愿看板上，所有注册成员都能看到。"
+        "label": "向所有人开放",
+        "hint": "心愿会出现在社区心愿看板上，网上任何人无需注册也能打开它的页面，看到描述、您的名字、地区、日期和预算。您可以随时在心愿页面上改为仅限注册成员。"
       },
       "pay_to_access": {
         "label": "付费访问",
@@ -512,6 +512,12 @@
   "pace_hint": "沉默即同意——但只在双方已经开始协商之后：在一次反提议之后，如果对方在这段时间内没有回答桌面上的条款，这些条款会自动获批。还没有人回答的第一份提议会保持开放。每一次反提议都会重新开始计时。",
   "pace_saved": "节奏已更新",
   "pace_error": "无法更新节奏",
+  "guest_view_title": "谁可以打开心愿页面",
+  "guest_view_everyone": "所有人，无需注册",
+  "guest_view_members": "仅限注册成员",
+  "guest_view_hint": "页面向所有人开放时，收到链接的人无需登录即可看到描述、您的名字、地区、日期和预算，心愿也可能出现在公共地图和搜索引擎中。提供帮助需要登录。您收到的提议只显示数量。",
+  "guest_view_saved": "已更新谁可以打开页面",
+  "guest_view_error": "无法更新，页面保持原样。",
   "pub_failed": "发布失败",
   "pub_not_published": "尚未发布",
   "pub_skills_unavailable": "我们刚才无法读取技能列表，所以任务没有发布。请稍后再试。",
@@ -725,6 +731,8 @@
     "published_days": "发布于 {{count}} 天前",
     "published_weeks": "发布于 {{count}} 周前",
     "access_note": "公开心愿 · 所有访客可见",
+    "access_note_members": "社区心愿 · 仅注册成员可见",
+    "access_note_private": "私密心愿 · 仅创建者和参与者可见",
     "page_title": "{{title}} · 心愿 · 1💗1",
     "desc_count": "{{count}} 份提议",
     "desc_fallback": "1💗1 上一个向社区开放的心愿——每一部分都可以单独承接。",

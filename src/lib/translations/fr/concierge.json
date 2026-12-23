@@ -231,8 +231,8 @@
         "hint": "Vous seul le voyez. Le souhait reste hors du tableau public."
       },
       "free_threshold": {
-        "label": "Ouvert à la communauté",
-        "hint": "Apparaît sur le tableau des souhaits de la communauté pour chaque membre inscrit."
+        "label": "Ouvert à tous",
+        "hint": "Le souhait apparaît sur le tableau des souhaits de la communauté, et n’importe qui sur le web peut ouvrir sa page, même sans inscription : la description, votre nom, la zone, la date et le budget. Vous pouvez le limiter aux membres inscrits à tout moment, sur la page du souhait."
       },
       "pay_to_access": {
         "label": "Accès payant",
@@ -512,6 +512,12 @@
   "pace_hint": "Le silence vaut consentement — mais seulement une fois que les deux parties négocient déjà : après une contre-proposition, si l’autre partie ne répond pas aux conditions sur la table dans ce délai, elles sont approuvées automatiquement. Une première proposition à laquelle personne n’a encore répondu reste ouverte. Chaque contre-proposition relance le compte à rebours.",
   "pace_saved": "Rythme mis à jour",
   "pace_error": "Impossible de mettre à jour le rythme",
+  "guest_view_title": "Qui peut ouvrir la page du souhait",
+  "guest_view_everyone": "Tout le monde, même sans inscription",
+  "guest_view_members": "Membres inscrits uniquement",
+  "guest_view_hint": "Tant que la page est ouverte à tous, la personne qui reçoit le lien voit la description, votre nom, la zone, la date et le budget sans se connecter, et le souhait peut apparaître sur la carte publique et dans les moteurs de recherche. Pour proposer de l’aide, il faut se connecter. Des propositions reçues, seul le nombre est affiché.",
+  "guest_view_saved": "Mis à jour : qui peut ouvrir la page",
+  "guest_view_error": "Mise à jour impossible. La page reste comme avant.",
   "pub_failed": "La publication a échoué",
   "pub_not_published": "Pas encore publié",
   "pub_skills_unavailable": "Nous n’avons pas pu lire la liste des compétences à l’instant, la mission n’a donc pas été publiée. Réessayez dans un moment.",
@@ -725,6 +731,8 @@
     "published_days": "Publié il y a {{count; 1:{{count}} jour; default:{{count}} jours;}}",
     "published_weeks": "Publié il y a {{count; 1:{{count}} semaine; default:{{count}} semaines;}}",
     "access_note": "Souhait public · visible par chaque visiteur",
+    "access_note_members": "Souhait pour la communauté · visible uniquement par les membres inscrits",
+    "access_note_private": "Souhait privé · visible uniquement par la personne qui l’a créé et celles qui y participent",
     "page_title": "{{title}} · Souhait · 1💗1",
     "desc_count": "{{count; 1:{{count}} proposition; default:{{count}} propositions;}}",
     "desc_fallback": "Un souhait ouvert à la communauté sur 1💗1 — chaque partie peut être prise séparément.",

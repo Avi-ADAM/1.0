@@ -9189,6 +9189,39 @@ ${PROMO_DECISION_FIELDS}
     }
   }`,
 
+  // Whether someone without an account may open the wish ($lib/server/wish/guestView). On
+  // their own for the same reason as the pace: Ratson.guestView exists only once 1.0b is
+  // deployed, and until then every wish simply reads as members only.
+  'wishGuestView': `query WishGuestView($id: ID!) {
+    ratson(id: $id) {
+      data { id attributes { guestView access_mode status_ratson } }
+    }
+  }`,
+
+  'setRatsonGuestView': `mutation SetRatsonGuestView($id: ID!, $open: Boolean!) {
+    updateRatson(id: $id, data: { guestView: $open }) {
+      data { id }
+    }
+  }`,
+
+  // Of the wishes 220 puts on the map, the ones a guest may see. Ids only.
+  'guestOpenWishes': `query GuestOpenWishes {
+    ratsons(
+      filters: {
+        and: [
+          { guestView: { eq: true } }
+          { access_mode: { eq: "free_threshold" } }
+          { status_ratson: { in: ["open", "matching"] } }
+          { or: [{ allowJoin: { eq: true } }, { joinKind: { notIn: ["solo"] } }] }
+        ]
+      }
+      pagination: { limit: 250 }
+      sort: "createdAt:desc"
+    ) {
+      data { id }
+    }
+  }`,
+
   // The silence clock of a wish proposal. The whatami is the relation's own name —
   // the timegrama dispatcher reads attributes[whatami] — exactly as for roster_period.
   '390createTimegramaForRatsonProposal': `mutation CreateTimegramaForRatsonProposal($date: DateTime, $ratson_proposal: ID) {

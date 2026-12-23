@@ -232,8 +232,8 @@
         "hint": "Solo tú lo ves. El deseo no aparecerá en el tablón público."
       },
       "free_threshold": {
-        "label": "Abierto a la comunidad",
-        "hint": "Aparece en el tablón de deseos de la comunidad para todos los registrados."
+        "label": "Abierto a todos",
+        "hint": "El deseo aparece en el tablón de deseos de la comunidad y cualquier persona en la web puede abrir su página, también sin registrarse: la descripción, tu nombre, la zona, la fecha y el presupuesto. Puedes limitarlo a personas registradas en cualquier momento, en la página del deseo."
       },
       "pay_to_access": {
         "label": "Acceso de pago",
@@ -513,6 +513,12 @@
   "pace_hint": "El silencio es consentimiento, pero solo cuando las dos partes ya están negociando: tras una contrapropuesta, si la otra parte no responde a las condiciones sobre la mesa en este tiempo, se aprueban automáticamente. Una primera propuesta sin responder sigue abierta. Cada contrapropuesta reinicia el reloj.",
   "pace_saved": "Ritmo actualizado",
   "pace_error": "No se pudo actualizar el ritmo",
+  "guest_view_title": "Quién puede abrir la página del deseo",
+  "guest_view_everyone": "Todos, también sin registrarse",
+  "guest_view_members": "Solo personas registradas",
+  "guest_view_hint": "Mientras la página está abierta a todos, quien recibe el enlace ve la descripción, tu nombre, la zona, la fecha y el presupuesto sin iniciar sesión, y el deseo puede aparecer en el mapa público y en los buscadores. Para ofrecer ayuda hay que iniciar sesión. De las propuestas que recibiste solo se muestra cuántas son.",
+  "guest_view_saved": "Se actualizó quién puede abrir la página",
+  "guest_view_error": "No se pudo actualizar. La página sigue como estaba.",
   "pub_failed": "No se pudo publicar",
   "pub_not_published": "Aún no publicado",
   "pub_skills_unavailable": "No pudimos leer la lista de habilidades ahora mismo, así que la misión no se publicó. Inténtalo de nuevo en un momento.",
@@ -726,6 +732,8 @@
     "published_days": "Publicado hace {{count}} días",
     "published_weeks": "Publicado hace {{count}} semanas",
     "access_note": "Deseo público · visible para cualquier visitante",
+    "access_note_members": "Deseo para la comunidad · visible solo para personas registradas",
+    "access_note_private": "Deseo privado · visible solo para quien lo creó y quienes participan en él",
     "page_title": "{{title}} · Deseo · 1💗1",
     "desc_count": "{{count}} propuestas",
     "desc_fallback": "Un deseo abierto a la comunidad en 1💗1: cada parte se puede asumir por separado.",

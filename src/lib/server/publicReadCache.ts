@@ -19,6 +19,7 @@
 /** Public lists: the same rows for every guest. Adding one with variables does nothing. */
 export const PUBLIC_READS: ReadonlySet<string> = new Set([
   '220mapJoinableRatsons',
+  'guestOpenWishes',
   '221mapOpenMissions',
   '222mapOpenMashaabims',
   '223mapMaagadim',

@@ -16,6 +16,7 @@ import {
   normalizeOpenMission,
   normalizeProduct
 } from './normalizeMapItems.js';
+import { guestOpenWishIds } from '$lib/server/wish/guestView.js';
 import type { MapItem } from '$lib/map/discoveryTypes';
 
 export interface DiscoveryMapData {
@@ -38,12 +39,14 @@ function nodesOf(result: PromiseSettledResult<any>, key: string): any[] {
  * the original /demand load).
  *
  * @param svc read with the service token (anonymous visitors) instead of the
- *            caller's JWT — see the note in /demand/+page.server.ts.
+ *            caller's JWT — see the note in /demand/+page.server.ts. A guest
+ *            gets only the wishes whose owners opened them to guests.
  */
 export async function loadDiscoveryMapData(
   fetch: typeof globalThis.fetch,
   svc: boolean
 ): Promise<DiscoveryMapData> {
+  const guestOpen = svc ? guestOpenWishIds(fetch) : null;
   const [wishesRes, missionsRes, resourcesRes, maagadimRes, productsRes] =
     await Promise.allSettled([
       sendToSer({}, '220mapJoinableRatsons', 0, 0, svc, fetch),
@@ -53,9 +56,10 @@ export async function loadDiscoveryMapData(
       sendToSer({}, '269mapProducts', 0, 0, svc, fetch)
     ]);
 
+  const shown = await guestOpen;
   const wishes = nodesOf(wishesRes, 'ratsons')
     .map(normalizeJoinableRatson)
-    .filter((x): x is MapItem => x !== null);
+    .filter((x): x is MapItem => x !== null && (!shown || shown.has(x.id)));
   const missions = nodesOf(missionsRes, 'openMissions')
     .map(normalizeOpenMission)
     .filter((x): x is MapItem => x !== null);

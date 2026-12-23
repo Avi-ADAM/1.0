@@ -20,10 +20,11 @@
   import { lineIsPart } from '$lib/wish/lineNames';
   import WishTermsEditor from '$lib/components/concierge/WishTermsEditor.svelte';
   import WishPoolCard from '$lib/components/concierge/WishPoolCard.svelte';
+  import ShareLink from '$lib/components/share/ShareLink.svelte';
   import { tick } from 'svelte';
   import { page } from '$app/state';
 
-  /** @type {{ data: { wish: any | null; proposals: any[]; loadOk: boolean; uid?: string; isOwner: boolean; enrichment?: any; forumMessages?: any[]; missionTemplates?: any[]; external?: any; bell?: { id: string; name: string; count: number }[]; notices?: import('$lib/notices').Notice[] | null; published?: { missions: { name: string; extractedKey: string | null }[]; resources: { name: string; extractedKey: string | null }[] }; gaps?: { label: string; imp: 'must' | 'nice' }[] | null; stages?: import('$lib/sheirut/dealChain').DealStageView[]; partLines?: Record<string, string[]> | null; pool?: import('$lib/server/maagad/wishPool').WishPoolPanel | null; pricing?: import('$lib/server/wish/pricingTrack').WishPricing | null } }} */
+  /** @type {{ data: { wish: any | null; proposals: any[]; loadOk: boolean; uid?: string; isOwner: boolean; guestOpen?: boolean | null; enrichment?: any; forumMessages?: any[]; missionTemplates?: any[]; external?: any; bell?: { id: string; name: string; count: number }[]; notices?: import('$lib/notices').Notice[] | null; published?: { missions: { name: string; extractedKey: string | null }[]; resources: { name: string; extractedKey: string | null }[] }; gaps?: { label: string; imp: 'must' | 'nice' }[] | null; stages?: import('$lib/sheirut/dealChain').DealStageView[]; partLines?: Record<string, string[]> | null; pool?: import('$lib/server/maagad/wishPool').WishPoolPanel | null; pricing?: import('$lib/server/wish/pricingTrack').WishPricing | null } }} */
   let { data } = $props();
   provideRikmaCurrency(() => data.wish?.currency);
 
@@ -1362,6 +1363,35 @@
     }
   }
 
+  /* ===== Who may open the wish's page =====
+   * A community wish published before the page opened to the web was promised to
+   * registered members only, so it starts closed here and its owner decides. */
+  let guestBusy = $state(false);
+
+  async function changeGuestView(e) {
+    const select = e.currentTarget;
+    const open = select.value === 'everyone';
+    if (!wishId || guestBusy || open === !!data?.guestOpen) return;
+    guestBusy = true;
+    try {
+      const res = await fetch('/api/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ actionKey: 'setWishGuestView', params: { ratsonId: String(wishId), open } })
+      });
+      const out = await res.json();
+      if (!out?.success) throw new Error(out?.error?.message || 'setWishGuestView failed');
+      toast.success($t('concierge.guest_view_saved'));
+      await invalidateAll();
+    } catch (err) {
+      console.error('[concierge/[id]] setWishGuestView failed:', err);
+      toast.error($t('concierge.guest_view_error'));
+      select.value = data?.guestOpen ? 'everyone' : 'members'; // the page still says what is true
+    } finally {
+      guestBusy = false;
+    }
+  }
+
   /** "Sat, 12 Oct, 14:30" in the reader's language — the runtime has the words. */
   function fmtDeadline(iso) {
     const d = new Date(iso);
@@ -2046,6 +2076,32 @@
                 {/each}
               </select>
               <small>{$t('concierge.pace_hint')}</small>
+            </div>
+          {/if}
+
+          {#if isOwner && data?.guestOpen != null}
+            <div class="pace">
+              <label for="guest-view-sel">{$t('concierge.guest_view_title')}</label>
+              <select
+                id="guest-view-sel"
+                value={data.guestOpen ? 'everyone' : 'members'}
+                onchange={changeGuestView}
+                disabled={guestBusy}
+              >
+                <option value="everyone">{$t('concierge.guest_view_everyone')}</option>
+                <option value="members">{$t('concierge.guest_view_members')}</option>
+              </select>
+              {#if data.guestOpen}
+                <ShareLink
+                  path={`/wish/${wishId}`}
+                  title={WISH_TEXT}
+                  desc={$t('ui.share.wish')}
+                  hashtags={['1lev1', 'wish']}
+                  size={22}
+                  align="start"
+                />
+              {/if}
+              <small>{$t('concierge.guest_view_hint')}</small>
             </div>
           {/if}
 

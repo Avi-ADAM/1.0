@@ -121,6 +121,7 @@ import { requestWishMissionConfig } from './requestWishMission.js';
 import { requestWishResourceConfig } from './requestWishResource.js';
 import { counterRatsonProposalConfig } from './counterRatsonProposal.js';
 import { setWishRestimeConfig } from './setWishRestime.js';
+import { setWishGuestViewConfig } from './setWishGuestView.js';
 import { updateWishTermsConfig } from './updateWishTerms.js';
 import { draftDirectOfferConfig } from './draftDirectOffer.js';
 import {
@@ -529,6 +530,7 @@ export function registerAllActions(): void {
   registerAction(counterRatsonProposalConfig);
   // the wish's own pace — how long the other side has before silence answers for them
   registerAction(setWishRestimeConfig);
+  registerAction(setWishGuestViewConfig);
   registerAction(updateWishTermsConfig);
   // Direct offers (PLAN_DIRECT_OFFER P3–P4)
   registerAction(draftDirectOfferConfig);

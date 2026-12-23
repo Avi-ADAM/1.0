@@ -413,6 +413,7 @@ export const READ_QIDS = [
   "growthRikmaActivity",
   "growthRikmaProspectKeys",
   "growthRikmaProspects",
+  "guestOpenWishes",
   "ivoryWorkStatus",
   "lapsedAskForRevival",
   "leadAskProduct",
@@ -585,5 +586,6 @@ export const READ_QIDS = [
   "timelineMissionByProgress",
   "timelineMissionByProposal",
   "typingNameFor",
-  "valueNoticeSeenFor"
+  "valueNoticeSeenFor",
+  "wishGuestView"
 ];

@@ -23,6 +23,7 @@ import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
 import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { renderCardPng } from '$lib/server/og/render.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
+import { guestMayOpenWish } from '$lib/server/wish/guestView.js';
 
 /**
  * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es|zh)
@@ -37,7 +38,7 @@ import { rikmaCurrency } from '$lib/money/resolve.js';
  * Slack fetch it with no cookie. It shows only what the page itself shows a
  * guest — aggregate counts, the offer's figures, the wish's title — and reads
  * with the service token the way the pages do for anonymous visitors. A wish
- * that is private or still a draft, or an id that does not exist, gets the
+ * its owner has not opened to guests, or an id that does not exist, gets the
  * brand card: a 200 so the unfurl is still branded, nothing about the object.
  *
  * The pages put a version token in the image URL (signatures, members, offers)
@@ -87,10 +88,10 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
   const found = !!tree;
   if (!tree) tree = genericCard(lang, kind);
 
-  return pngResponse(await renderCardPng(tree), found);
+  return pngResponse(await renderCardPng(tree), found, kind === 'wish');
 };
 
-function pngResponse(png: Buffer, found: boolean): Response {
+function pngResponse(png: Buffer, found: boolean, closable = false): Response {
   // A fresh Uint8Array over an ArrayBuffer: Node's Buffer is typed over
   // ArrayBufferLike, which the Fetch BodyInit type does not accept.
   const body = new Uint8Array(png);
@@ -101,9 +102,13 @@ function pngResponse(png: Buffer, found: boolean): Response {
       'Content-Length': String(png.length),
       // The URL carries a version token, so a long shared-cache life is safe;
       // the fallback stays short so a pool that appears is picked up quickly.
-      'Cache-Control': found
-        ? 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800'
-        : 'public, max-age=300',
+      // An owner can close a wish to guests, and a shared cache must not go on
+      // showing it for a week after that.
+      'Cache-Control': !found
+        ? 'public, max-age=300'
+        : closable
+          ? 'public, max-age=3600'
+          : 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
       'X-Content-Type-Options': 'nosniff'
     }
   });
@@ -185,13 +190,12 @@ async function loadMission(id: string, fetch: typeof globalThis.fetch, lang: str
 }
 
 async function loadWish(id: string, fetch: typeof globalThis.fetch): Promise<WishCardData | null> {
+  // Same gate as /wish/[id] for a guest.
+  if (!(await guestMayOpenWish(id, fetch))) return null;
   const res: any = await sendToSer({ id }, '105queryRatsonWithProposals', 0, 0, true, fetch);
   const node = res?.data?.ratson?.data;
   if (!node) return null;
   const a = node.attributes ?? {};
-  // Same gate as /wish/[id]: a draft is not a wish yet, `personal` is private.
-  if (a.status_ratson === 'draft' || a.access_mode === 'personal') return null;
-
   const owner = a.users_permissions_users?.data?.[0];
   const ownerName = owner?.attributes?.username ?? owner?.username ?? '';
 

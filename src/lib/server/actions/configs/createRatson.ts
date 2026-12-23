@@ -22,6 +22,7 @@ import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { WISH_RESTIME_DEFAULT, normalizeRestime } from '$lib/wish/restime.js';
 import { writeWishRestime } from '$lib/server/wish/clock.js';
 import { writeWishTrack } from '$lib/server/wish/pricingTrack';
+import { writeGuestView } from '$lib/server/wish/guestView.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 type ExtractedMissionInput = {
@@ -238,6 +239,16 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     console.warn('[createRatson] could not set the pricing track (non-fatal):', err);
   }
 
+  // Published under the wording that says anyone may open it. Best-effort: a wish without
+  // it is read by members only, and its own page says so and lets the owner open it.
+  if ((params as any).guestView === true && access === 'free_threshold' && status !== 'draft') {
+    try {
+      await writeGuestView(strapi, context, ratsonId, true);
+    } catch (err) {
+      console.warn('[createRatson] could not open the wish to guests (non-fatal):', err);
+    }
+  }
+
   // ── 2. Create process anchor + chat forum (best-effort) ──────────────────
   let processId: string | null = null;
   let chatForumId: string | null = null;
@@ -325,6 +336,7 @@ export const createRatsonConfig: ActionConfig = {
     mashaabims: { type: 'array', required: false },
     status_ratson: { type: 'string', required: false },
     access_mode: { type: 'string', required: false },
+    guestView: { type: 'boolean', required: false, description: 'The owner agreed that people without an account may open the page (community wishes only)' },
     sub_category: { type: 'string', required: false },
     language: { type: 'string', required: false },
     lat: { type: 'number', required: false },

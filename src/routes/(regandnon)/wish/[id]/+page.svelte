@@ -17,6 +17,17 @@
   const fmtMoney = useFormatMoney();
 
   const isLoggedIn = $derived(!!data?.isLoggedIn);
+  // Who else can open this page; the notes about it say only what is true.
+  const audience = $derived(data?.wish?.audience ?? 'everyone');
+  const accessNote = $derived(
+    $t(
+      audience === 'members'
+        ? 'concierge.pub.access_note_members'
+        : audience === 'private'
+          ? 'concierge.pub.access_note_private'
+          : 'concierge.pub.access_note'
+    )
+  );
   const myProposals = $derived(data?.myProposals ?? []);
 
 
@@ -90,12 +101,12 @@
           author: data.wish.ownerName,
           avatar: data.wish.ownerAvatar,
           project: data.wish.locationHint || '',
-          publishedAt: relativePublishedAt(data.wish.startDate) || '',
+          publishedAt: relativePublishedAt(data.wish.createdAt) || '',
           when: fmtDate(data.wish.startDate),
           where: data.wish.locationHint || '',
           budget: fmtBudget(data.wish.totalBounti),
           proposalsCount: data.proposalsCount ?? 0,
-          accessNote: $t('concierge.pub.access_note')
+          accessNote
         }
       : MOCK_WISH
   );
@@ -151,6 +162,9 @@
   }
 
   const wishId = $derived($page.params.id);
+  // A guest signs in or signs up from here and comes back to this wish (signupFrom.js).
+  const loginHref = $derived(`/login?from=/wish/${wishId}`);
+  const joinHref = $derived(`/hascama?from=/wish/${wishId}`);
 
   // ── Share layer ─────────────────────────────────────────────────────────────
   // The canonical address and the card follow the language the *link* asked
@@ -269,7 +283,9 @@
       <div class="hdr-brand">
         <span class="hdr-dot"></span>
         <span class="hdr-name">Concierge</span>
-        <span class="hdr-sub hide-xs">{$t('concierge.pub.hdr_sub')}</span>
+        {#if audience === 'everyone'}
+          <span class="hdr-sub hide-xs">{$t('concierge.pub.hdr_sub')}</span>
+        {/if}
       </div>
     </div>
 
@@ -283,8 +299,8 @@
         <a href="/lev" class="btn-ghost btn-xs">{$t('concierge.pub.my_heart')}</a>
         <a href="/deals" class="btn-ghost btn-xs hide-xs">{$t('concierge.pub.deals')}</a>
       {:else}
-        <a href="/login" class="btn-ghost btn-xs">{$t('concierge.pub.login')}</a>
-        <a href="/signup" class="btn-ghost btn-xs hide-xs">{$t('concierge.pub.join')}</a>
+        <a href={loginHref} class="btn-ghost btn-xs">{$t('concierge.pub.login')}</a>
+        <a href={joinHref} class="btn-ghost btn-xs hide-xs">{$t('concierge.pub.join')}</a>
       {/if}
     </div>
   </header>
@@ -360,7 +376,7 @@
                 <button class="btn-jewel" onclick={() => (offerOpen = true)}><EntityIcon kind="support" size={14} /> {$t('concierge.pub.i_can_help')}</button>
               {/if}
             {:else}
-              <a href={`/login?next=/wish/${wishId}`} class="btn-jewel"><EntityIcon kind="support" size={14} /> {$t('concierge.pub.i_can_help')}</a>
+              <a href={loginHref} class="btn-jewel"><EntityIcon kind="support" size={14} /> {$t('concierge.pub.i_can_help')}</a>
             {/if}
           </div>
         </div>
@@ -468,7 +484,7 @@
                 <button class="btn-jewel" onclick={() => (offerOpen = true)}><EntityIcon kind="support" size={14} /> {$t('concierge.pub.i_can_help')}</button>
               {/if}
             {:else}
-              <a href={`/login?next=/wish/${wishId}`} class="btn-jewel"><EntityIcon kind="support" size={14} /> {$t('concierge.pub.i_can_help')}</a>
+              <a href={loginHref} class="btn-jewel"><EntityIcon kind="support" size={14} /> {$t('concierge.pub.i_can_help')}</a>
             {/if}
             <a href="/concierge" class="btn-ghost">{$t('concierge.pub.other_wishes')}</a>
           </div>

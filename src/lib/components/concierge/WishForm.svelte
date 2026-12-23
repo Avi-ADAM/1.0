@@ -1181,6 +1181,9 @@
       desc: name,
       longDes: body.trim(),
       access_mode: whoCanSee,
+      // The words of this option say that people without an account can open the
+      // page; the server takes it only when the wish is published.
+      guestView: whoCanSee === 'free_threshold',
       allowJoin: whoCanOffer,
       // With tracks, a fixed price of 0 is an answer (help), not "no amount" (§8.3).
       ...(TRACKS

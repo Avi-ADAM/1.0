@@ -90,12 +90,18 @@ describe('GET /api/og/[kind]/[file]', () => {
     expect(pngSize(bytes)).toEqual({ width: 1200, height: 630 });
   });
 
-  it('never draws a private or draft wish, and survives a failing backend', async () => {
-    sendToSer.mockResolvedValueOnce({
-      data: { ratson: { data: { id: 3, attributes: { name: 'סודי', access_mode: 'personal' } } } }
-    });
-    const priv: Response = await call('wish', '3.png');
-    expect(priv.headers.get('cache-control')).toBe('public, max-age=300');
+  it('never draws a wish that is not open to guests, and survives a failing backend', async () => {
+    // private, and a community wish published to registered members only
+    for (const attributes of [
+      { guestView: true, access_mode: 'personal', status_ratson: 'open' },
+      { guestView: null, access_mode: 'free_threshold', status_ratson: 'open' }
+    ]) {
+      sendToSer.mockReset();
+      sendToSer.mockResolvedValueOnce({ data: { ratson: { data: { id: 3, attributes } } } });
+      const closed: Response = await call('wish', '3.png');
+      expect(closed.headers.get('cache-control')).toBe('public, max-age=300');
+      expect(sendToSer.mock.calls.map((c) => c[1])).toEqual(['wishGuestView']);
+    }
 
     sendToSer.mockRejectedValueOnce(new Error('strapi down'));
     const down: Response = await call('wish', '4.png', '?lang=ar');
@@ -103,7 +109,14 @@ describe('GET /api/og/[kind]/[file]', () => {
     expect(down.headers.get('content-type')).toBe('image/png');
   });
 
-  it('renders a public wish with its proposals count', async () => {
+  it('renders a wish open to guests, cached briefly: its owner can close it', async () => {
+    sendToSer.mockResolvedValueOnce({
+      data: {
+        ratson: {
+          data: { id: 7, attributes: { guestView: true, access_mode: 'free_threshold', status_ratson: 'open' } }
+        }
+      }
+    });
     sendToSer.mockResolvedValueOnce({
       data: {
         ratson: {
@@ -113,7 +126,7 @@ describe('GET /api/og/[kind]/[file]', () => {
               name: 'יום חופש לאמא ליום הולדתה',
               longDes: '<p>ספא, ארוחה, בייביסיטר</p>',
               status_ratson: 'open',
-              access_mode: 'public',
+              access_mode: 'free_threshold',
               startDate: new Date(Date.now() + 10 * 86_400_000).toISOString(),
               location_hint: 'חיפה',
               totalbounti: 850,
@@ -128,8 +141,8 @@ describe('GET /api/og/[kind]/[file]', () => {
     });
     const res: Response = await call('wish', '7.png');
     expect(res.status).toBe(200);
-    expect(res.headers.get('cache-control')).toContain('s-maxage=86400');
-    expect(sendToSer.mock.calls[0][1]).toBe('105queryRatsonWithProposals');
+    expect(res.headers.get('cache-control')).toBe('public, max-age=3600');
+    expect(sendToSer.mock.calls.map((c) => c[1])).toEqual(['wishGuestView', '105queryRatsonWithProposals']);
   });
 });
 
