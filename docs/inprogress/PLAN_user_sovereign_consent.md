@@ -238,8 +238,10 @@ type DeviceCert = {
 `approveHaluka` → `approveMatanot` → `approveSheirutpend` →
 `projectJoin/leave` → `completeMission` → שאר ה-actions בתיקיית configs.
 
-### Phase 5 — verifiability ציבורית (אופציונלי)
-`GET /v/:eventId` — דף ללא login שמאמת מול pubkey מפורסם. שימושי למחלוקות.
+### Phase 5 — verifiability ציבורית (ראשון בתור מ-22.12.2026)
+דף ללא login שמאמת מול pubkey מפורסם. שימושי למחלוקות, והבסיס לאמון בשכבת ההסכמות.
+במקור תוכנן כ-`GET /v/:eventId`; עכשיו הדף מאמת חבילה שמביאים אליו ולא מחפש לפי מזהה.
+הכרטיסים: [PLAN_DISTRIBUTED_EXECUTION](./PLAN_DISTRIBUTED_EXECUTION.md), H0 ו-H1.
 
 ---
 
