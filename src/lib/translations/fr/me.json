@@ -58,6 +58,18 @@
     "newWish": "Nouvelle demande",
     "customerHint": "Toutes vos commandes, brouillons et offres - au même endroit"
   },
+  "crown": {
+    "title": "Votre couronne",
+    "money": "Gagné à ce jour",
+    "hours": "Mes heures de travail approuvées",
+    "people": "Partenaires avec qui je construis",
+    "waiting": "Décisions qui attendent ma parole",
+    "done": "Missions que j’ai accomplies",
+    "next": "Chiffre suivant",
+    "empty": "Chaque pierre de la couronne s’allume quand elle a quelque chose à montrer",
+    "emptyPlain": "Vos chiffres apparaîtront ici",
+    "tourPlain": "Vos chiffres : ce que vous avez gagné, les heures approuvées, vos partenaires, les décisions qui vous attendent et les missions accomplies"
+  },
   "orbit": {
     "settings": "Réglages",
     "photo": "Photo",

@@ -1,7 +1,7 @@
 /**
  * orbitLayout — where the profile page's circles sit around the badge.
  *
- * `/me` is the member's badge (wreath, avatar, name, diamond) with everything
+ * `/me` is the member's badge (crown, photo, name, diamond) with everything
  * else they have orbiting it as large circles, the way the heart's coin view
  * orbits the heart. Each circle holds a whole list — skills, rikmas, products —
  * so it has to be big enough to read: a circle is a hostile text box, and one
@@ -22,7 +22,7 @@
  * Pure and DOM-free, so `orbitLayout.test.ts` can assert the packing directly.
  */
 
-/** ProfileBadge draws in a 500×700 viewBox. */
+/** The regalia in the middle are 500 × 700 units (`regaliaGeometry.ts`). */
 export const BADGE_ASPECT = 5 / 7;
 
 /** Vertical pitch of a hex lattice, as a fraction of the horizontal pitch. */

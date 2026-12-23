@@ -15,6 +15,7 @@ import { decisionRoundQids } from './qidsDecisionRounds.js';
 import { pluginQids } from './qidsPlugins.js';
 import { questionQids } from './qidsQuestions.js';
 import { ownAiKeyQids } from './qidsOwnAiKey.js';
+import { regaliaQids } from './qidsRegalia.js';
 
 // The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
 const TIMELINE_PERSON =
@@ -19768,7 +19769,8 @@ ${PROMO_DECISION_FIELDS}
   ...decisionRoundQids,
   ...pluginQids,
   ...questionQids,
-  ...ownAiKeyQids
+  ...ownAiKeyQids,
+  ...regaliaQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for

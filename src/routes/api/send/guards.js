@@ -249,8 +249,23 @@ function noPricingTrackFromClient({ isSer, variablesObject }) {
   }
 }
 
+/**
+ * The crown's figures on /me: hours, who the member builds with, and what each
+ * split earned them. `uid` comes from the client, so it is pinned to the caller.
+ * @param {SendGuardContext} ctx
+ */
+function ownRegaliaOnly({ isSer, callerId, variablesObject }) {
+  if (isSer) return;
+  if (!callerId) throw error(401, 'Unauthorized: No caller id');
+  if (String(variablesObject.uid) !== String(callerId)) {
+    throw error(403, 'Forbidden: Can only read your own figures');
+  }
+}
+
 /** @type {Record<string, (ctx: SendGuardContext) => void | Promise<void>>} */
 const PRE_GUARDS = {
+  '495myRegalia': ownRegaliaOnly,
+  '496myEarningsBySplit': ownRegaliaOnly,
   '41CreatePosition': privateNegotiationWrite,
   '213updateSheirut': noPricingTrackFromClient,
   '87createSheirut': noPricingTrackFromClient,

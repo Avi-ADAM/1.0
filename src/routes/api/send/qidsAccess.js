@@ -98,6 +98,8 @@ export const qidsAccess = {
   '265listMyPersonalMatanots': { allow: ['user', 'serviceAdmin'] },
   '276myOfferingsViaUser': { allow: ['user', 'serviceAdmin'] },
   '277myMissionOffersViaUser': { allow: ['user', 'serviceAdmin'] },
+  '495myRegalia': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
+  '496myEarningsBySplit': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '308myResourcesViaUser': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '309myResourceOccupancy': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '310projectResourceOccupancy': { allow: ['user', 'serviceAdmin'] }, // members only — PRE guard in guards.js

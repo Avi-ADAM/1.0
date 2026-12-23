@@ -58,6 +58,18 @@
     "newWish": "New request",
     "customerHint": "All your orders, drafts and offers - in one place"
   },
+  "crown": {
+    "title": "Your crown",
+    "money": "Earned so far",
+    "hours": "My approved work hours",
+    "people": "Partners I build with",
+    "waiting": "Decisions waiting for my word",
+    "done": "Missions I completed",
+    "next": "Next figure",
+    "empty": "Each stone in the crown lights up when it has something to show",
+    "emptyPlain": "Your figures will appear here",
+    "tourPlain": "Your figures: what you earned, approved hours, partners, decisions waiting for you and missions you completed"
+  },
   "orbit": {
     "settings": "Settings",
     "photo": "Photo",

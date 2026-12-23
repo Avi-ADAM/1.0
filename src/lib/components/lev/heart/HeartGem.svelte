@@ -24,6 +24,7 @@
   import { GEMS } from './heartGems.js';
   import { CROWN, CROWN_FRONT, DEPTH, PORTRAIT, VIEW_H, VIEW_W, heartOutline, surfaceDepth } from './heartGeometry.js';
   import { BLEED, PERSPECTIVE, beatScale, createHeartRenderer } from './heartRenderer.js';
+  import { BEAT_EVERY, BEAT_MS, pulse, spring, step as move } from '../../gold/spring.js';
 
   /**
    * @typedef {Object} Props
@@ -110,12 +111,6 @@
     say('lev.page.diamondsHint');
   }
 
-  const BEAT_EVERY = 5200;
-  const BEAT_MS = 1150;
-  /** Lub-dub: two soft bumps. @param {number} s seconds into the beat */
-  const pulse = (s) =>
-    Math.exp(-(((s - 0.16) / 0.09) ** 2)) + 0.6 * Math.exp(-(((s - 0.46) / 0.12) ** 2));
-
   onMount(() => {
     let gl = createHeartRenderer(canvas);
     flat = !gl;
@@ -128,7 +123,6 @@
     let stand = { x: 0, y: 0 };
     let hovering = false;
 
-    const spring = (v = 0) => ({ v, d: 0 });
     const tiltX = spring();
     const tiltY = spring();
     const lightX = spring();
@@ -144,22 +138,13 @@
     let beatTimer = 0;
     let wave = { x: 0, y: 0, at: -Infinity, power: 0 };
 
-    /** Moves a spring towards `to`; true while it is still on its way. */
-    function step(/** @type {{ v: number, d: number }} */ s, /** @type {number} */ to, /** @type {number} */ dt, k = 120, c = 15) {
-      if (still) {
-        s.v = to;
-        s.d = 0;
-        return false;
-      }
-      s.d += ((to - s.v) * k - s.d * c) * dt;
-      s.v += s.d * dt;
-      if (Math.abs(to - s.v) < 0.0008 && Math.abs(s.d) < 0.004) {
-        s.v = to;
-        s.d = 0;
-        return false;
-      }
-      return true;
-    }
+    const step = (
+      /** @type {import('../../gold/spring.js').Spring} */ s,
+      /** @type {number} */ to,
+      /** @type {number} */ dt,
+      /** @type {number} */ k = 120,
+      /** @type {number} */ c = 15
+    ) => move(s, to, dt, still, k, c);
 
     function fit() {
       // Hovering scales the whole heart up by half, so it is drawn that much finer.

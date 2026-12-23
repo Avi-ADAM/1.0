@@ -67,6 +67,23 @@ describe('runSendGuards — 307myIncomeHistory', () => {
   });
 });
 
+describe.each(['495myRegalia', '496myEarningsBySplit'])('runSendGuards — %s', (queId) => {
+  const q = { ...base, queId };
+
+  it('answers only about the caller', async () => {
+    for (const uid of ['7', 7])
+      await expect(
+        runSendGuards({ ...q, callerId: '7', variablesObject: { uid } })
+      ).resolves.toBeUndefined();
+    for (const variablesObject of [{ uid: '8' }, {}]) {
+      const r = await statusOf(() => runSendGuards({ ...q, callerId: '7', variablesObject }));
+      expect((r as any).status).toBe(403);
+    }
+    const guest = await statusOf(() => runSendGuards({ ...q, variablesObject: { uid: '7' } }));
+    expect((guest as any).status).toBe(401);
+  });
+});
+
 describe('runSendGuards — 308myResourcesViaUser', () => {
   const q = { ...base, queId: '308myResourcesViaUser' };
 

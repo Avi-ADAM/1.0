@@ -59,6 +59,18 @@
     "newWish": "Nuevo pedido",
     "customerHint": "Todos tus pedidos, borradores y propuestas, en un solo lugar"
   },
+  "crown": {
+    "title": "Tu corona",
+    "money": "Ganado hasta hoy",
+    "hours": "Mis horas de trabajo aprobadas",
+    "people": "Socios con los que construyo",
+    "waiting": "Decisiones que esperan mi palabra",
+    "done": "Misiones que completé",
+    "next": "Siguiente dato",
+    "empty": "Cada piedra de la corona se enciende cuando tiene algo que mostrar",
+    "emptyPlain": "Tus datos aparecerán aquí",
+    "tourPlain": "Tus datos: lo que ganaste, las horas aprobadas, tus socios, las decisiones que te esperan y las misiones que completaste"
+  },
   "orbit": {
     "settings": "Ajustes",
     "photo": "Foto",

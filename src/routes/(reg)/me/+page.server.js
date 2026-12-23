@@ -118,6 +118,7 @@ export async function load({ locals, fetch, depends }) {
       concierge,
       // The GitHub connect flow runs on the API host (settings page card).
       githubConnectBase: ssrApiBase(),
+      business: locals.theme === 'business',
       loadError: false
     };
   } catch (e) {
@@ -137,6 +138,7 @@ export async function load({ locals, fetch, depends }) {
       total: 0,
       showGuide: false,
       concierge: null,
+      business: locals.theme === 'business',
       loadError: true
     };
   }

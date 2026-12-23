@@ -241,6 +241,8 @@ export const READ_QIDS = [
   "491meetingGuests",
   "493digestBacked",
   "494digestBackedFor",
+  "495myRegalia",
+  "496myEarningsBySplit",
   "49GetProjectById",
   "50GetOpenMashaabimById",
   "51GetOpenMissionById",
