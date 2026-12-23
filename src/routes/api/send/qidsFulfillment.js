@@ -451,7 +451,7 @@ export const fulfillmentQids = {
   // A product (and its variants) of the rikma — the link form names one.
   'stockProduct': `query StockProduct($pid: ID!, $id: ID!) {
     matanots(filters: { and: [ { id: { eq: $id } }, { projectcreates: { id: { eq: $pid } } } ] }) {
-      data { id attributes { name product_variants(pagination: { limit: 100 }) { data { id } } } }
+      data { id attributes { name variants(pagination: { limit: 100 }) { data { id } } } }
     }
   }`,
 

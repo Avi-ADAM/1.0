@@ -95,7 +95,7 @@ const strapi = {
             matanots: {
               data:
                 p && p.project === vars.pid
-                  ? [{ id: vars.id, attributes: { name: p.name, product_variants: { data: (p.variants ?? []).map((v: string) => ({ id: v })) } } }]
+                  ? [{ id: vars.id, attributes: { name: p.name, variants: { data: (p.variants ?? []).map((v: string) => ({ id: v })) } } }]
                   : []
             }
           }

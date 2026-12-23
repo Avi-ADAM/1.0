@@ -335,7 +335,7 @@ const linkProduct: ActionExecutionHandler = async (params, context, { strapi }) 
   const product = productRes?.data?.matanots?.data?.[0];
   if (!product) throw new ActionError('NOT_FOUND', 'That product is not of this rikma');
   if (variantId) {
-    const variants = (product.attributes?.product_variants?.data ?? []).map((v: any) => String(v.id));
+    const variants = (product.attributes?.variants?.data ?? []).map((v: any) => String(v.id));
     if (!variants.includes(variantId)) throw new ActionError('NOT_FOUND', 'That variant is not of this product');
   }
 
