@@ -3,6 +3,10 @@
  * ring round their photo, a ribbon for their name, and where every stone goes.
  * The gold is made with the same bench as the heart's (`components/gold`).
  *
+ * The crown is painted after the drawn one that stood here first: turquoise
+ * enamel paling to blush at the foot of its points, a fleur-de-lis on every
+ * point, and orchids. Here the heart and the stones are the fleurs' middle leaf.
+ *
  * Units: the badge's box is 500 × 700, measured from its middle, y down and z at
  * the viewer. The page gives the badge a 5:7 box (`BADGE_ASPECT`).
  */
@@ -12,9 +16,12 @@ import {
   crownWall,
   GOLD,
   goldsmith,
+  cross,
+  PEARL,
   unit,
   WINE,
   type CrownSpec,
+  type Vec2,
   type Vec3
 } from '../../gold/shapes.js';
 import type { StoneKey } from '$lib/me/regalia.js';
@@ -23,6 +30,24 @@ export const VIEW = { w: 500, h: 700 };
 
 export const FACE = { x: 0, y: -28, r: 134 };
 const RING = { major: 144, r: 12 };
+
+/** The drawn crown's own colours. */
+const MINT: Vec3 = [0.1, 0.84, 0.68];
+const AQUA: Vec3 = [0.36, 0.95, 0.86];
+const BLUSH: Vec3 = [0.98, 0.86, 0.98];
+const ORCHID: Vec3 = [1, 0.4, 0.92];
+const TEAL: Vec3 = [0.01, 0.56, 0.54];
+const ROYAL: Vec3 = [0.04, 0.26, 0.58];
+const PLUM: Vec3 = [0.46, 0.06, 0.5];
+
+/** From the first colour to the last, evenly. */
+const blend =
+  (...stops: Vec3[]) =>
+  (t: number): Vec3 => {
+    const at = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+    const i = Math.min(stops.length - 2, Math.floor(at));
+    return stops[i].map((v, k) => v + (stops[i + 1][k] - v) * (at - i)) as Vec3;
+  };
 
 /** Ten points; the front one carries the heart and its neighbours a stone each. */
 export const CROWN: CrownSpec = {
@@ -40,10 +65,12 @@ export const CROWN: CrownSpec = {
   flare: 0.2,
   rims: [
     { y: 0, r: 5.5 },
-    { y: 47, r: 7 }
+    { y: 47, r: 7, twists: 22, strand: AQUA }
   ],
   wire: 2.6,
-  pearl: (k) => (k === 0 || k === 1 || k === 9 ? 0 : 7.5)
+  // A fleur-de-lis is on every one of them instead.
+  pearl: () => 0,
+  paint: { band: blend(TEAL, ROYAL, PLUM), point: blend(BLUSH, AQUA, MINT, MINT), velvet: [0.5, 0.02, 0.4] }
 };
 
 type Seat = { x: number; y: number; z: number };
@@ -74,6 +101,148 @@ export const RIBBON_FRONT = RIBBON.z + 34;
 
 const LEAVES = 13;
 const LEAF = 52;
+
+type Smith = ReturnType<typeof goldsmith>;
+/** A flat place to work on: across it, up it, and out of it. */
+type Bench = { o: Vec3; across: Vec3; up: Vec3; out: Vec3 };
+const on = ({ o, across, up, out }: Bench, x: number, y: number, z: number): Vec3 => [
+  o[0] + across[0] * x + up[0] * y + out[0] * z,
+  o[1] + across[1] * x + up[1] * y + out[1] * z,
+  o[2] + across[2] * x + up[2] * y + out[2] * z
+];
+
+/** The crown's own surface at `a` round it, `h` above the band, standing `off` it. */
+function benchAt(a: number, h: number, off = 0): Bench {
+  // The points lean out; the band below them stands straight.
+  const wall = (b: number, k: number) =>
+    crownWall(CROWN, b, CROWN.top - k, 1 + (Math.max(0, k) / CROWN.rise) * CROWN.flare);
+  const toward = (p: Vec3, q: Vec3) => unit([q[0] - p[0], q[1] - p[1], q[2] - p[2]]);
+  const across = toward(wall(a - 0.01, h), wall(a + 0.01, h));
+  const up = toward(wall(a, h), wall(a, h + 1));
+  const out = unit(cross(up, across));
+  const o = wall(a, h);
+  return { o: [o[0] + out[0] * off, o[1] + out[1] * off, o[2] + out[2] * off], across, up, out };
+}
+
+/**
+ * A petal of enamel along `spine`, round on both sides, `wide` across its middle
+ * at each step; `wire` is the gold along its two edges, and `steps` how finely it
+ * is made: there are many of them and most are small.
+ */
+function petal(
+  smith: Smith,
+  bench: Bench,
+  spine: (t: number) => Vec2,
+  wide: (t: number) => number,
+  { thick, color, wire, steps }: { thick: number; color: (t: number) => Vec3; wire: number; steps: number }
+) {
+  const flat: Bench = { ...bench, o: [0, 0, 0] };
+  // The surface and both wires ask for the same few places again and again.
+  const known = new Map<number, { x: number; y: number; ax: number; ay: number; w: number; t: number; u: Vec3 }>();
+  /** At `s` of its length: where, which way is across, and how wide it is there. */
+  const at = (s: number) => {
+    const had = known.get(s);
+    if (had) return had;
+    // Closer steps towards the end, which is where it is round. `tube` looks half
+    // a step past both ends to find its slope there, so it is held to 0..1.
+    const t = 1 - (1 - Math.max(0, Math.min(1, s))) ** 1.6;
+    const [x, y] = spine(t);
+    const [a, b] = [spine(Math.max(0, t - 0.01)), spine(Math.min(1, t + 0.01))];
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const [ax, ay] = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
+    const place = { x, y, ax, ay, w: wide(t), t, u: on(flat, ax, ay, 0) };
+    known.set(s, place);
+    return place;
+  };
+  const SIDES = 8;
+  smith.cover(steps, SIDES, (i, j) => {
+    const { x, y, ax, ay, w, t } = at(i / steps);
+    const b = (j / SIDES) * Math.PI * 2;
+    const [c, s] = [Math.cos(b), Math.sin(b)];
+    const deep = Math.min(thick, w);
+    const side = (c * deep) / (w || 1);
+    return {
+      p: on(bench, x + ax * c * w, y + ay * c * w, s * deep),
+      n: unit(on(flat, ax * side, ay * side, s)),
+      c: color(t),
+      finish: 0.12
+    };
+  });
+  if (!wire) return;
+  for (const edge of [-1, 1])
+    smith.tube(
+      (s) => {
+        const { x, y, ax, ay, w, u } = at(s);
+        return { mid: on(bench, x + ax * w * edge, y + ay * w * edge, 0), u, v: bench.out };
+      },
+      { steps, sides: 4, r: wire }
+    );
+}
+
+const curve = ([a, b, c, d]: Vec2[], t: number): Vec2 => {
+  const u = 1 - t;
+  return [0, 1].map(
+    (k) => u * u * u * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t * t * t * d[k]
+  ) as Vec2;
+};
+/** A fleur's side petal: up and out, over, and curled back in. */
+const CURL: Vec2[][] = [
+  [[0.04, -0.1], [0.16, 0.5], [0.5, 0.98], [0.9, 0.8]],
+  [[0.9, 0.8], [1.26, 0.62], [1.22, 0.1], [0.84, 0.18]]
+];
+
+/**
+ * The lily on point `k`, standing `off` it; `leaf` is its middle one, where no
+ * heart or stone is.
+ */
+function fleur(smith: Smith, k: number, size: number, { leaf = false, off = -1 } = {}) {
+  const bench = benchAt((k / CROWN.points) * Math.PI * 2, CROWN.rise * CROWN.peak(k) - 3, off);
+  const wire = 1.5;
+  const steps = Math.round(4 + size * 0.45);
+  for (const side of [-1, 1])
+    petal(
+      smith,
+      bench,
+      (t) => {
+        const [x, y] = t < 0.5 ? curve(CURL[0], t * 2) : curve(CURL[1], t * 2 - 1);
+        return [x * size * side, y * size];
+      },
+      // Slim where it is tied, full over the top, and its end rounded off.
+      (t) =>
+        size *
+        (0.06 + 0.17 * Math.sin(Math.PI * t * 0.9) ** 0.8) *
+        Math.sqrt(1 - Math.min(1, Math.max(0, (t - 0.86) / 0.14)) ** 2),
+      { thick: 3.6, color: blend(MINT, AQUA, MINT), wire, steps }
+    );
+  if (leaf) {
+    const tall = size * 1.45;
+    petal(smith, bench, (t) => [0, tall * t], (t) => size * 0.3 * Math.sin(Math.PI * t ** 0.75), {
+      thick: 4.5,
+      color: blend(MINT, AQUA, ORCHID),
+      wire,
+      steps: 9
+    });
+  }
+  // The knot that ties the petals to the point.
+  smith.ball(on(bench, 0, 1, 1 - off), 4.6, GOLD);
+}
+
+/** An orchid lying on the crown: six petals, pale in the middle, and a pearl. */
+function orchid(smith: Smith, a: number, h: number, size: number, turn = 0) {
+  const bench = benchAt(a, h, 1.5);
+  for (let i = 0; i < 6; i++) {
+    const way = turn + (i / 6) * Math.PI * 2;
+    const [c, s] = [Math.sin(way), Math.cos(way)];
+    petal(
+      smith,
+      bench,
+      (t) => [c * size * (0.12 + 0.88 * t), s * size * (0.12 + 0.88 * t)],
+      (t) => size * 0.25 * Math.sin(Math.PI * t ** 0.8),
+      { thick: 2.4, color: blend(BLUSH, ORCHID, ORCHID), wire: 0, steps: 6 }
+    );
+  }
+  smith.ball(on(bench, 0, 0, 2), size * 0.2, PEARL);
+}
 
 /**
  * Everything but the stones, as loose triangles. The heart starts at vertex
@@ -163,6 +332,22 @@ export function buildRegalia(): { data: Float32Array; heartFrom: number } {
     );
 
   smith.crown(CROWN);
+  // Behind the heart, so its petals open from under it.
+  fleur(smith, 0, 35, { off: -9 });
+  for (const side of [-1, 1]) {
+    fleur(smith, side, 27, { off: -4 });
+    fleur(smith, side * 2, 25, { leaf: true });
+    fleur(smith, side * 3, 17, { leaf: true });
+    fleur(smith, side * 4, 17, { leaf: true });
+  }
+  fleur(smith, CROWN.points / 2, 17, { leaf: true });
+  // One under the heart between the two stones of the band, and one past each.
+  orchid(smith, 0, -23.5, 17);
+  orchid(smith, 0, 19, 11);
+  for (const side of [-1, 1]) {
+    orchid(smith, side * 1.02, -23.5, 13, 0.3);
+    orchid(smith, (side * Math.PI * 2) / CROWN.points, 16, 9);
+  }
 
   // The heart: the lev page's own outline, puffed up, with a gold edge.
   const heartFrom = smith.count();

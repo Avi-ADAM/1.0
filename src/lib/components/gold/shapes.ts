@@ -91,12 +91,17 @@ export type CrownSpec = {
   peak: (k: number) => number;
   /** How much the points lean out at `rise`. */
   flare: number;
-  /** Gold round the band: where, how thick, and twisted with rose or not. */
-  rims: { y: number; r: number; twists?: number }[];
+  /** Gold round the band: where, how thick, and twisted with rose (or `strand`) or not. */
+  rims: { y: number; r: number; twists?: number; strand?: Vec3 }[];
   /** The wire along the points' edge. */
   wire: number;
   /** The pearl on point `k`; 0 where something else sits. */
   pearl: (k: number) => number;
+  /**
+   * Its enamel. Without it: a wine band, points of plain gold and rose velvet.
+   * `band` runs 0..1 down the band, `point` 0..1 from the foot of a point up.
+   */
+  paint?: { band: (down: number) => Vec3; point: (up: number) => Vec3; velvet: Vec3 };
 };
 
 /** A place on a crown's wall: `a` round it from the front, `y` down, `flare` outwards. */
@@ -146,11 +151,18 @@ export function goldsmith() {
 
   /**
    * A tube along a path. `frame` gives the path's middle and the two directions
-   * across it. With `twists`, it is a gold strand and a rose one wound together.
+   * across it. With `twists`, it is a gold strand and a rose one (or one of
+   * `strand`) wound together.
    */
   const tube = (
     frame: (t: number) => { mid: Vec3; u: Vec3; v: Vec3 },
-    { steps, sides, r, twists = 0 }: { steps: number; sides: number; r: number; twists?: number }
+    {
+      steps,
+      sides,
+      r,
+      twists = 0,
+      strand = ROSE
+    }: { steps: number; sides: number; r: number; twists?: number; strand?: Vec3 }
   ) => {
     const at = (i: number, j: number): Vec3 => {
       const { mid, u, v } = frame(i / steps);
@@ -165,8 +177,8 @@ export function goldsmith() {
       const round: Vec3 = [0, 1, 2].map((k) => u[k] * Math.cos(b) + v[k] * Math.sin(b)) as Vec3;
       const n = unit(cross(sub(at(i + 0.5, j), at(i - 0.5, j)), sub(at(i, j + 0.5), at(i, j - 0.5))));
       const inward = n[0] * round[0] + n[1] * round[1] + n[2] * round[2] < 0;
-      const rose = twists > 0 && Math.cos(b + ((i / steps) * Math.PI * 2 * twists) / 2) <= 0;
-      return { p: at(i, j), n: inward ? [-n[0], -n[1], -n[2]] : n, c: rose ? ROSE : GOLD, finish: 1 };
+      const second = twists > 0 && Math.cos(b + ((i / steps) * Math.PI * 2 * twists) / 2) <= 0;
+      return { p: at(i, j), n: inward ? [-n[0], -n[1], -n[2]] : n, c: second ? strand : GOLD, finish: 1 };
     });
   };
 
@@ -204,12 +216,12 @@ export function goldsmith() {
     });
 
   /**
-   * A real crown, all the way round: a band of wine enamel between its rims, its
+   * A real crown, all the way round: a band of enamel between its rims, its
    * points with a pearl on each, and velvet inside. Its rims are arcs and its far
    * points show between the near ones.
    */
   const crown = (spec: CrownSpec) => {
-    const { half, reach, points, rise, top, bottom } = spec;
+    const { half, reach, points, rise, top, bottom, paint } = spec;
     const wall = (a: number, y: number, flare = 1) => crownWall(spec, a, y, flare);
     const facing = (a: number): Vec3 => unit([Math.sin(a) / half, 0, Math.cos(a) / reach]);
     const round = (t: number) => t * Math.PI * 2;
@@ -221,18 +233,18 @@ export function goldsmith() {
       return {
         p: wall(a, top + ((bottom - top) * j) / 6),
         n: unit([n[0], (j / 3 - 1) * 0.9, n[2]]),
-        c: WINE,
+        c: paint ? paint.band(j / 6) : WINE,
         finish: 0
       };
     });
     // Only the near side of its rims: the far one is behind something either way.
-    for (const { y, r, twists } of spec.rims)
+    for (const { y, r, twists, strand } of spec.rims)
       tube(
         (t) => {
           const a = round((t - 0.5) * 0.56);
           return { mid: wall(a, y), u: facing(a), v: [0, 1, 0] };
         },
-        { steps: 100, sides: 8, r, twists }
+        { steps: 100, sides: 8, r, twists, strand }
       );
 
     // The points: each a leaf with a ridge down its middle, so its two halves
@@ -245,6 +257,8 @@ export function goldsmith() {
       return 7 + (rise * spec.peak(k) - 7) * (1 - off) ** 1.7;
     };
     const flareAt = (h: number) => 1 + (h / rise) * spec.flare;
+    // Enamel changes colour on its way up, so it needs corners on the way.
+    const ROWS = paint ? 6 : 1;
     for (let i = 0; i < points * CELLS; i++) {
       const [a0, a1] = [i, i + 1].map((k) => round((k - CELLS / 2) / (points * CELLS)));
       const lean = i % CELLS < CELLS / 2 ? -0.75 : 0.75;
@@ -254,12 +268,15 @@ export function goldsmith() {
         return {
           p: wall(a, top - h, flareAt(h)),
           n: unit([n[0] + Math.cos(a) * lean, n[1] - 0.25, n[2] - Math.sin(a) * lean]),
-          c: GOLD,
-          finish: 1
+          c: paint ? paint.point(h / rise) : GOLD,
+          finish: paint ? 0.12 : 1
         };
       };
-      const q = [corner(a0, 0), corner(a1, 0), corner(a1, 1), corner(a0, 1)];
-      for (const k of [0, 1, 2, 0, 2, 3]) put(q[k]);
+      for (let row = 0; row < ROWS; row++) {
+        const [lo, hi] = [row / ROWS, (row + 1) / ROWS];
+        const q = [corner(a0, lo), corner(a1, lo), corner(a1, hi), corner(a0, hi)];
+        for (const k of [0, 1, 2, 0, 2, 3]) put(q[k]);
+      }
     }
     // Gold wire along their edge, and a pearl at each tip.
     tube(
@@ -283,7 +300,7 @@ export function goldsmith() {
       return {
         p: [x, y - Math.sin(b) * rise * 0.62, z],
         n: unit([Math.sin(a) * Math.cos(b), -Math.sin(b) * 0.9, Math.cos(a) * Math.cos(b)]),
-        c: VELVET,
+        c: paint?.velvet ?? VELVET,
         finish: 0
       };
     });

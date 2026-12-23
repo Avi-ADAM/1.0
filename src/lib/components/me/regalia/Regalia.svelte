@@ -301,6 +301,8 @@
     };
   });
 
+  /** The painted crown's lilies: where, and how big. */
+  const FLAT_FLEURS = [-118, -262, 0.8, 118, -262, 0.8, -72, -274, 1, 72, -274, 1, 0, -270, 1.35];
   const FLAT_CROWN = '-104,-150 -118,-262 -78,-212 -72,-280 -34,-214 0,-300 34,-214 72,-280 78,-212 118,-262 104,-150';
 </script>
 
@@ -364,8 +366,42 @@
 
     {#if flat}
       <svg class="painted" viewBox="{-VIEW.w / 2} {-VIEW.h / 2} {VIEW.w} {VIEW.h}" aria-hidden="true">
-        <polygon points={FLAT_CROWN} fill="url(#me-crown-gold)" stroke="#fff3c9" stroke-width="3" stroke-linejoin="round" />
-        <rect x="-108" y="-198" width="216" height="46" rx="6" fill="#6b0340" stroke="#ffd34d" stroke-width="5" />
+        <defs>
+          <linearGradient id="me-crown-enamel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0.1" stop-color="#22d3ae" />
+            <stop offset="0.45" stop-color="#7df5dc" />
+            <stop offset="0.72" stop-color="#fbe3fb" />
+          </linearGradient>
+          <linearGradient id="me-crown-band" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b9a95" />
+            <stop offset="0.5" stop-color="#1450a0" />
+            <stop offset="1" stop-color="#7a148a" />
+          </linearGradient>
+          <g id="me-crown-orchid" fill="#ff6af0">
+            {#each [0, 60, 120, 180, 240, 300] as turn (turn)}
+              <ellipse cy="-10" rx="4" ry="7" transform="rotate({turn})" />
+            {/each}
+            <circle r="3.4" fill="#fff" />
+          </g>
+        </defs>
+        {#each { length: FLAT_FLEURS.length / 3 }, i}
+          <g
+            transform="translate({FLAT_FLEURS[i * 3]} {FLAT_FLEURS[i * 3 + 1]}) scale({FLAT_FLEURS[i * 3 + 2]})"
+            fill="none"
+            stroke-linecap="round"
+          >
+            {#each [{ stroke: '#e8a82a', width: 12 }, { stroke: '#3fe0c0', width: 8 }] as { stroke, width } (stroke)}
+              <path
+                d="M2,8 C5,-10 14,-22 23,-18 C33,-13 31,0 22,-2 M-2,8 C-5,-10 -14,-22 -23,-18 C-33,-13 -31,0 -22,-2"
+                {stroke}
+                stroke-width={width}
+              />
+            {/each}
+          </g>
+        {/each}
+        <polygon points={FLAT_CROWN} fill="url(#me-crown-enamel)" stroke="#e8a82a" stroke-width="4" stroke-linejoin="round" />
+        <rect x="-108" y="-198" width="216" height="46" rx="6" fill="url(#me-crown-band)" stroke="#ffd34d" stroke-width="5" />
+        <use href="#me-crown-orchid" y="-175" />
         <path
           transform="translate({HEART.x} {HEART.y})"
           d="M0,26 C-46,-4 -24,-36 0,-16 C24,-36 46,-4 0,26Z"
