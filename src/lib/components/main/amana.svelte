@@ -5,6 +5,7 @@
   import { Canvas } from '@threlte/core';
   import Scene from './globu.svelte';
   import { locale, t, isRtl} from '$lib/translations';
+  import { loveMapUrl } from '$lib/i18n/loveMap.js';
   import { goto } from '$app/navigation';
   import Maze from './maze.svelte';
   import MultiSelect from 'svelte-multiselect';
@@ -706,7 +707,7 @@
             {$t('home.amana.nav.explanation')}
           </button>
           <a href="/about" class="card-link">{$t('home.nav.about')}</a>
-          <a href="/love" class="card-link">{$t('home.nav.agreementMap')}</a>
+          <a href={loveMapUrl($locale)} class="card-link">{$t('home.nav.agreementMap')}</a>
           <button type="button" onclick={sell} class="card-link">
             {$t('home.amana.nav.changeRequest')}
           </button>

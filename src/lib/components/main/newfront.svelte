@@ -1,5 +1,6 @@
 ﻿<script>
   import { locale, t, isRtl} from '$lib/translations';
+  import { loveMapUrl } from '$lib/i18n/loveMap.js';
   import { AnimatedHeadline } from 'svelte-animated-headline';
   import { goto } from '$app/navigation';
   import Arrow from '$lib/celim/icons/arrow.svelte';
@@ -489,8 +490,7 @@
     {/if}
     <a
       class="text-barbi border-2 border-lturk text-bold hover:text-gold text-center bg-gold hover:bg-barbi px-1 py-0.5"
-      data-sveltekit-prefetch
-      href="/love">{$t('home.cta.agreementMap')}</a
+      href={loveMapUrl($locale)}>{$t('home.cta.agreementMap')}</a
     >
   {/if}
 </div>
@@ -700,7 +700,7 @@
         >
           {$t('home.cta.agree')}<a
             class="text-gold hover:text-lturk font-bold underline"
-            href="/love">{$t('home.cta.agreementMap')}</a
+            href={loveMapUrl($locale)}>{$t('home.cta.agreementMap')}</a
           >
           {$t('home.cta.agreeEnd')}
         </h2>

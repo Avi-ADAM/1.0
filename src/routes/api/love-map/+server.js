@@ -3,9 +3,9 @@
  * "1-1" sister site).
  *
  * That page used to POST to Strapi's /graphql directly with VITE_URL,
- * unauthenticated, which Strapi no longer answers. This route runs the same
- * query this site's own /love page uses (305loveCountryAgreement) as the
- * service, and returns only counts — not the signers' ids.
+ * unauthenticated, which Strapi no longer answers. This route runs the query
+ * (305loveCountryAgreement) as the service, and returns only counts — not the
+ * signers' ids. This site's own /love now only forwards there.
  */
 import { json } from '@sveltejs/kit';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';

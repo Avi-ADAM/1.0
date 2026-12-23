@@ -18453,8 +18453,9 @@ ${PROMO_DECISION_FIELDS}
   }`,
 
   /**
-   * The /love map: how many people signed per country. Public data, but it is
-   * read with the service token because the page is anonymous — no cookie, so
+   * The signers' map (/api/love-map, shown on agreement.1lev1.com): how many
+   * people signed per country. Public data, but it is read with the service
+   * token because the caller is anonymous — no cookie, so
    * no user principal to run it as. `ListPlaces` is not a substitute; this one
    * needs the signer count. Both lists ask for everything: a list that names no
    * limit stops at 250, and there are more countries than that.

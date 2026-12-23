@@ -1,6 +1,7 @@
 <script>
   import { page } from '$app/state';
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
+  import { loveMapUrl } from '$lib/i18n/loveMap.js';
   import { GUIDE_SECTIONS, sectionBySlug } from '$lib/guide/registry.js';
   import { jsonLdBody, breadcrumbs } from '$lib/seo/jsonLd.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
@@ -102,7 +103,7 @@
     faq: { href: '/faq', icon: 'faq' },
     consensus: { href: '/consensus', icon: 'maagad' },
     agreement: { href: 'https://agreement.1lev1.com', icon: 'agreement', external: true },
-    love: { href: '/love', icon: 'world' },
+    love: { href: loveMapUrl($locale), icon: 'world', external: true },
     opportunities: { href: '/hub/opportunities', icon: 'opportunity' },
     myShifts: { href: '/me/shifts', icon: 'calendar' },
     moachShop: { href: moachTab('sales/manage'), icon: 'store' },

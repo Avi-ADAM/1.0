@@ -8,6 +8,7 @@ import { ssrApiBase, rewriteToApiBase } from '$lib/server/ssrApiBase.js';
 import { clientAddressOf } from '$lib/server/clientAddress';
 import { STRAPI_GRAPHQL, STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { shadowOn, withShadow } from '$lib/server/dataLayer/shadow';
+import { withReadRetry } from '$lib/server/strapiRetry';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
 import { restoreIdCookie } from '$lib/server/sessionCookies.js';
@@ -40,14 +41,19 @@ import {
   normalizeTheme
 } from '$lib/theme/themeParam.js';
 
+// The dev server gets a fresh `fetch` from SvelteKit on every reload, so what is
+// already wrapped is remembered on the function: a flag on globalThis outlived
+// it, and after one edit of a server file Strapi refused everything.
+const WRAPPED = Symbol.for('1lev1.fetchWrapped');
+const fetchIsBare = !(/** @type {any} */ (globalThis.fetch)[WRAPPED]);
+
 // ── Strapi gate: stamp every server→Strapi request with a shared secret ─────
 // tovmeod's nginx blocks requests without x-strapi-gate once the gate is
 // closed (`strapi-gate close` on the VPS — see docs/done/PLAN_PROXY_SECURITY.md §10).
 // Patching the global fetch here covers every call site (SSR loads, /api
 // routes, actions) without touching them. No-op unless STRAPI_GATE_KEY is set.
 const STRAPI_GATE_KEY = env.STRAPI_GATE_KEY || '';
-if (STRAPI_GATE_KEY && !globalThis.__strapiGateFetchPatched) {
-  globalThis.__strapiGateFetchPatched = true;
+if (STRAPI_GATE_KEY && fetchIsBare) {
   // STRAPI_URL covers the runtime address (strapi-green on the api container);
   // env.VITE_URL covers code paths still building URLs off the public tovmeod
   // address. Both get stamped — an extra header is harmless.
@@ -85,17 +91,26 @@ if (STRAPI_GATE_KEY && !globalThis.__strapiGateFetchPatched) {
   };
 }
 
+// ── A read whose connection to Strapi was dropped is asked once more ────────
+if (fetchIsBare) {
+  globalThis.fetch = withReadRetry(
+    globalThis.fetch.bind(globalThis),
+    [STRAPI_URL, env.VITE_URL].flatMap((u) => (u && URL.canParse(u) ? [new URL(u).origin] : []))
+  );
+}
+
 // ── Our own data engine, in shadow ──────────────────────────────────────────
 // Strapi still answers everything; after it did, the engine that is to replace
 // it is asked the same read and the two are compared (docs/inprogress/
 // PLAN_OWN_DATA_LAYER.md §8). After the gate patch, so a re-check passes the gate.
-if (shadowOn() && !globalThis.__dataShadowPatched) {
-  globalThis.__dataShadowPatched = true;
+if (shadowOn() && fetchIsBare) {
   globalThis.fetch = withShadow(globalThis.fetch.bind(globalThis), [
     STRAPI_GRAPHQL,
     ...(env.VITE_URL ? [`${env.VITE_URL.replace(/\/+$/, '')}/graphql`] : [])
   ]);
 }
+
+/** @type {any} */ (globalThis.fetch)[WRAPPED] = true;
 
 // The frontend origins allowed to call /api/* cross-origin live in
 // $lib/server/corsOrigins.js, shared with the GitHub connect flow.

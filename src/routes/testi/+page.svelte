@@ -1,5 +1,6 @@
 <script>
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { loveMapUrl } from '$lib/i18n/loveMap.js';
   import { goto } from "$app/navigation";
   import { goToPath } from '$lib/func/goToPath';
   import Arrow from "$lib/celim/icons/arrow.svelte";
@@ -79,7 +80,7 @@ function change(lan){
 {#if $lang == "he"}
       <a class="text-barbi border-2 border-lturk text-bold hover:text-gold bg-gold text-center hover:bg-barbi px-1 py-0.5 " title=" 1💗1 אודות "   data-sveltekit-prefetch href="/about" > אודות</a>
     {/if}
-	  <a class="text-barbi border-2 border-lturk text-bold hover:text-gold text-center bg-gold hover:bg-barbi px-1 py-0.5 "  data-sveltekit-prefetch href="/love">{$t('home.cta.agreementMap')}</a>
+	  <a class="text-barbi border-2 border-lturk text-bold hover:text-gold text-center bg-gold hover:bg-barbi px-1 py-0.5 "  href={loveMapUrl($locale)}>{$t('home.cta.agreementMap')}</a>
           {/if}
           </div>
 <div dir={$lang === "he" || $lang == "ar" ? "rtl" : "ltr"} class="h-screen w-screen  flex flex-col-reverse sm:flex-row button-whitegold overflow-hidden bg-[length:200%_auto] animate-gradientx">

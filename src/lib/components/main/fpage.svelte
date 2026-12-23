@@ -28,6 +28,7 @@
    * (HeroIntent, BriefCard, StitchStory) read the same tokens.
    */
   import { locale, t, isRtl } from '$lib/translations';
+  import { loveMapUrl } from '$lib/i18n/loveMap.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { Canvas } from '@threlte/core';
   import ThreadHeart from '$lib/components/main/ThreadHeart.svelte';
@@ -960,7 +961,7 @@
       <a href="/login" class="hm-textlink">{$t('home.cta.login')}</a>
     </div>
     <p class="hm-final-note">{$t('demo.reassure')}</p>
-    <a href="/love" class="hm-textlink" data-sveltekit-prefetch>
+    <a href={loveMapUrl($locale)} class="hm-textlink">
       {$t('home.sections.proofTitle')} · {$t('home.sections.mapCta')}
     </a>
     <a href="/project/1" class="hm-textlink" data-sveltekit-prefetch>
@@ -1019,7 +1020,7 @@
       {#if $lang == 'he'}
         <a href="https://agreement.1lev1.com" target="_blank" rel="noopener">{$t('home.nav.about')}</a>
       {/if}
-      <a href="https://agreement.1lev1.com/love" target="_blank" rel="noopener"
+      <a href={loveMapUrl($locale)} target="_blank" rel="noopener"
         >{$t('home.nav.agreementMap')}</a
       >
       <a href="/download" data-sveltekit-prefetch>{$t('common.footer.app')}</a>

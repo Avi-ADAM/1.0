@@ -86,7 +86,6 @@ const PAGES = [
   { path: '/faq', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/about', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
   { path: '/grow', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
-  { path: '/love', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.70', changefreq: 'daily' },
   // Written, live, linked from the homepage - and missing from this list until
   // now, so nothing pointed a crawler at roughly 700 lines of copy. /solution
   // and /kir are deliberately NOT here: both are still placeholder drafts, and
@@ -235,12 +234,6 @@ export async function GET({ fetch }) {
             <lastmod>2023-06-29T20:57:22+00:00</lastmod>
             <changefreq>weekly</changefreq>
             <priority>0.99</priority>
-            </url>
-            <url>
-            <loc>https://www.1lev1.com/love</loc>
-            <lastmod>2023-06-29T20:57:22+00:00</lastmod>
-            <priority>0.85</priority>
-            <changefreq>daily</changefreq>
             </url>
             <url>
             <loc>https://www.1lev1.com/about</loc>
