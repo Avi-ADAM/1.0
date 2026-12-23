@@ -59,7 +59,7 @@ pop-them-one-by-one feeling is the point and must survive.
 | File | Lines | Status |
 |---|---:|---|
 | `lev/newcoinui.svelte` | 1104 → **722** | **live** — the coin view. `/newlev` now redirects here (Stage 0); the 15 per-kind branches are gone (Stage 3) |
-| `lev/midi.svelte` + `lev/sv.svelte` | 299 + 3325 | **live** — the centre piece (the user's own coin + the kind filter) |
+| `lev/midi.svelte` + `lev/heart/` | — | **live** — the centre piece: the 3D heart (the user's own coin + the kind filter). Replaced the 380KB drawing in `lev/sv.svelte`, which nothing imports any more |
 | `lev/ProductRequestCoin.svelte` | 66 | **dead as of Stage 3** — `LevCoin` renders every kind |
 | `lev/coinui.svelte` | 1478 | **dead** — nothing imports it |
 | `lev/mid.svelte` | 3299 | **dead** — nothing imports it (holds a `setInterval`) |

@@ -2,8 +2,8 @@
   /**
    * MidiPro — the heart's centre, in the professional ("business") identity.
    *
-   * `sv.svelte` is a 380KB hand-drawn SVG: a beating heart ringed by twelve
-   * faceted diamonds, each one a filter. It is the personal identity's whole
+   * `heart/HeartGem.svelte` is a gold-and-pink heart in 3D, set with eleven
+   * cut diamonds, each one a filter. It is the personal identity's whole
    * personality and it should stay exactly as it is — but it is also the one
    * element on the lev page that cannot be talked into looking like a business
    * tool by swapping CSS variables, which is how every other surface switches
@@ -43,7 +43,7 @@
   /**
    * @typedef {Object} Props
    * @property {any} [picLink] - the member's profile picture
-   * @property {any} [pic] - fallback image, shared with sv.svelte
+   * @property {any} [pic] - fallback image, shared with the heart
    * @property {string} [name]
    * @property {number} [sug]
    * @property {number} [pen]
@@ -87,7 +87,7 @@
   } = $props();
 
   /**
-   * The eleven diamonds, in one table instead of twelve `if/else` branches.
+   * The eleven diamonds, in one table.
    * `key` is the `milon` key the filter toggles on; `hint` is the sentence the
    * matching diamond puts in the tooltip when the pointer is over it.
    */
@@ -106,9 +106,8 @@
       { key: 'askmap', count: askma, hint: 'lev.diamonds.onlyJoinAndInvestRequests' }
     ]
       .filter((s) => Number(s.count) > 0)
-      /* Placed by trigonometry rather than by a hand-tuned transform per stud —
-         which is what the twelve `translate(…)` strings in midi.svelte are —
-         so a heart with three live kinds is as evenly spaced as one with
+      /* Placed by trigonometry rather than by a hand-picked place per stud, which
+         is what the heart's own diamonds have (`heart/heartGems.ts`), so a heart with three live kinds is as evenly spaced as one with
          eleven. Clockwise from twelve o'clock, the diamonds' own order. */
       .map((s, i, all) => {
         const angle = -Math.PI / 2 + (i * 2 * Math.PI) / all.length;
