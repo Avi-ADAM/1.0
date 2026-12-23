@@ -171,7 +171,7 @@
     "three": "^0.168.0",
     "topojson-client": "^3.1.0",
     "vaul-svelte": "^1.0.0-next.7",
-    "web-push": "^3.6.7",
+    "web-push": "^4.0.0",
     "yootils": "^0.3.1",
     "yup": "^1.4.0",
     "zod": "^4.4.3"
