@@ -94,16 +94,16 @@ describe('signupReturnTarget (the reg_next cookie)', () => {
 
 describe('signupHrefFor (the sign-up button on /login)', () => {
   it('sends a meetings visitor to the agreement, remembering where to return', () => {
-    expect(signupHrefFor(MEETINGS, WWW)).toBe(`/hascama?next=${encodeURIComponent(MEETINGS)}`);
+    expect(signupHrefFor(MEETINGS, WWW)).toBe(`/signup?next=${encodeURIComponent(MEETINGS)}`);
   });
 
   it('keeps the OAuth consent case', () => {
-    expect(signupHrefFor('/mcp-connect?r=1', WWW)).toBe(`/hascama?next=${encodeURIComponent('/mcp-connect?r=1')}`);
+    expect(signupHrefFor('/mcp-connect?r=1', WWW)).toBe(`/signup?next=${encodeURIComponent('/mcp-connect?r=1')}`);
   });
 
   it('sends a guest from a public page to the agreement with where they were', () => {
-    expect(signupHrefFor('/project/1', WWW)).toBe(`/hascama?from=${encodeURIComponent('/project/1')}`);
-    expect(signupHrefFor('availableMission/291', WWW)).toBe(`/hascama?from=${encodeURIComponent('availableMission/291')}`);
+    expect(signupHrefFor('/project/1', WWW)).toBe(`/signup?from=${encodeURIComponent('/project/1')}`);
+    expect(signupHrefFor('availableMission/291', WWW)).toBe(`/signup?from=${encodeURIComponent('availableMission/291')}`);
   });
 
   it('leaves everyone else on the home page route', () => {

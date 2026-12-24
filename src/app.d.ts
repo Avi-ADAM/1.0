@@ -76,6 +76,8 @@ declare global {
     interface PageState {
       /** The moach sales page's split screen (`prPr/hamatanot.svelte`). */
       salesSplit?: boolean;
+      /** The declaration, the second screen of /signup. */
+      declaration?: boolean;
     }
   }
 }

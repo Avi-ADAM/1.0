@@ -1,0 +1,45 @@
+{
+  "pageTitle": "My declaration · 1💗1",
+  "title": "My declaration",
+  "worldTitle": "The world I want",
+  "world": "I, {{name}}, want to live in a world without violence and without coercion. No money and no interest can justify harming a person or coercing them by force.",
+  "hereTitle": "It starts here",
+  "hereIntro": "On 1💗1 we can already live this way today. Everything happens by agreement:",
+  "nego": {
+    "name": "Negotiation:",
+    "text": "when we don't agree, we will offer version against version until we do."
+  },
+  "ai": {
+    "name": "AI mediation:",
+    "text": "when it is hard to move forward on our own, we will turn to the mediation on the Consensus site. It only proposes; the agreement is ours alone."
+  },
+  "split": {
+    "name": "Regular splits:",
+    "text": "we can split every day, week or month, so that no large sum builds up to fight over."
+  },
+  "silence": {
+    "name": "Silence:",
+    "text": "so that we can move forward without delays, in most decisions silence counts as agreement once the response time has passed. If something matters to me, I will respond in time."
+  },
+  "hardTitle": "And if we reach the hard moment after all",
+  "hard": "Even then I will not use physical force to coerce anyone, whether in a partnership, in supplying or in buying. Not through a court either, because behind a court ruling stands physical force. I will keep looking for agreement, and if none is found, I will give up the money. Not because it isn't owed to me, but because I don't want violence.",
+  "mutual": "Every account on 1💗1 opens with this same declaration, and so the promise is mutual.",
+  "confirm": "This is my agreement",
+  "next": "To my declaration",
+  "nextNote": "The declaration comes next. The account opens only once you confirm it.",
+  "back": "Back to my details",
+  "sub": "Name, email and password, then the declaration",
+  "subConcierge": "Name, email and password, then the declaration, and straight to your request",
+  "subMeetings": "Name, email and password, then the declaration, and straight back to your meetings",
+  "journeyDetails": "Step 1 · Account",
+  "journeyDeclaration": "Step 1 · Declaration",
+  "step1of3": "Step 1 of 3 · Account",
+  "step2of3": "Step 2 of 3 · Declaration",
+  "errDeclaration": "The account opens only after the declaration is confirmed. You can continue to it from here.",
+  "amanaTitle": "There is a worldwide agreement too",
+  "amanaText": "Your declaration applies here, on 1💗1. The full agreement, on a separate site, extends the idea to the whole world. It is a choice, not a requirement.",
+  "amanaLink": "Read the worldwide agreement",
+  "memberTitle": "A new wording for our agreement",
+  "memberIntro": "The 1💗1 agreement has been reworded. Every new account opens with it, and so that the promise is mutual it is shown once to you as well.",
+  "later": "Later"
+}

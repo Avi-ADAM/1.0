@@ -325,6 +325,7 @@ export const READ_QIDS = [
   "dealRecipeEdits",
   "dealsCustomerPendingCycles",
   "decisionRoundRead",
+  "declarationFor",
   "discoveryCandidates",
   "discoveryPerson",
   "discoveryPrefFor",

@@ -252,13 +252,13 @@ export function eventPath(rikma: { slug?: string | null; id: string | number }, 
 
 /**
  * The event's "next step" link, carrying the registrant's token when it is our
- * own signup (`/hascama`): an account opened through it is linked back to the
+ * own signup (`/signup`, or its older address `/hascama`): an account opened through it is linked back to the
  * registration and the lead (W4, `linkEventSignup`). Any other link is left
  * exactly as the member wrote it — the token is never handed to another site.
  */
 export function withEventRef(afterUrl: string | null, token: string | null): string | null {
   if (!afterUrl) return null;
-  if (!token || !/^\/hascama(?:[/?#]|$)/.test(afterUrl)) return afterUrl;
+  if (!token || !isSignupLink(afterUrl)) return afterUrl;
   const [pathAndQuery, hash = ''] = afterUrl.split('#');
   const [path, query = ''] = pathAndQuery.split('?');
   const params = new URLSearchParams(query);
@@ -268,7 +268,7 @@ export function withEventRef(afterUrl: string | null, token: string | null): str
 
 /** True for our own signup link — where a registrant who already has an account has nothing to do. */
 export function isSignupLink(afterUrl: string | null): boolean {
-  return !!afterUrl && /^\/hascama(?:[/?#]|$)/.test(afterUrl);
+  return !!afterUrl && /^\/(?:signup|hascama)(?:[?#]|$)/.test(afterUrl);
 }
 
 /**

@@ -19783,6 +19783,21 @@ ${PROMO_DECISION_FIELDS}
   'valueNoticeSeenFor': `query ValueNoticeSeenFor($uid: ID!) {
     usersPermissionsUser(id: $uid) { data { id attributes { valueNoticeSeen } } }
   }`,
+  // The personal declaration ($lib/server/declaration.ts): which wording a person
+  // confirmed, when and in which language. Read and written apart from everything
+  // else, so that until the fields are deployed only these two fail.
+  'declarationFor': `query DeclarationFor($uid: ID!) {
+    usersPermissionsUser(id: $uid) { data { id attributes { declarationVersion } } }
+  }`,
+  'declarationConfirm': `mutation DeclarationConfirm($uid: ID!, $version: String, $at: DateTime, $lang: String) {
+    updateUsersPermissionsUser(id: $uid, data: {
+      declarationVersion: $version
+      declarationAt: $at
+      declarationLang: $lang
+    }) {
+      data { id }
+    }
+  }`,
   // A member's own spelling of their name per script (PLAN_UGC_TRANSLATION §18).
   // Separate from meProfile for the same reason as findableByAgentsFor: until
   // the fields are deployed this read fails alone, and /me/settings hides the

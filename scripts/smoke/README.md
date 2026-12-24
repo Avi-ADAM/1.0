@@ -192,7 +192,7 @@ node scripts/smoke/flows/signup.mjs --yes
 node scripts/smoke/flows/signup.mjs --confirm '<link from the email>'
 ```
 
-Walks `/hascama` → `/signup` → email confirmation → `/login` → onboarding → a
+Walks `/signup` (reached through its old address `/hascama`) → the declaration → email confirmation → `/login` → onboarding → a
 profile that produces match suggestions. This is the path every member walks
 exactly once, which is why it rots unnoticed: nobody on the team signs up again.
 `docs/done/QA_NEW_USER_WALKTHROUGH_2026-08.md` found nine defects along it, three of
@@ -207,11 +207,10 @@ a `+tag` on the test account's own mailbox, so the mail arrives somewhere you ca
 read — `SMOKE_SIGNUP_EMAIL` overrides it for a provider without `+` addressing.
 
 Phase one is worth running on its own even without the mail: its five steps
-cover the consent screen, the registration itself, and the cookie and socket
+cover the declaration, the registration itself, and the cookie and socket
 state immediately after it, which is where three of the nine findings lived.
 
-Leaves one account, which cannot be deleted, and one signature on the global
-agreement, per run.
+Leaves one account, which cannot be deleted, per run.
 
 ## Writing a new check
 

@@ -96,8 +96,8 @@ done
 
 # A page through the pool, the way nginx will serve it. Plain HTTP on the
 # internal network: the TLS block only exists once the certificate does.
-code=$(docker exec sveltekit-web-1 node -e "fetch('http://sveltekit-web-2:3000/hascama',{redirect:'manual'}).then(r=>{console.log(r.status)}).catch(()=>console.log(0))")
-echo "  GET /hascama on sveltekit-web-2 -> $code"
+code=$(docker exec sveltekit-web-1 node -e "fetch('http://sveltekit-web-2:3000/signup',{redirect:'manual'}).then(r=>{console.log(r.status)}).catch(()=>console.log(0))")
+echo "  GET /signup on sveltekit-web-2 -> $code"
 case "$code" in
     2*|3*) ;;
     *) echo "ERROR: a page did not render"; exit 1 ;;

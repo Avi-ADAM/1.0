@@ -1,0 +1,45 @@
+{
+  "pageTitle": "Ma déclaration · 1💗1",
+  "title": "Ma déclaration",
+  "worldTitle": "Le monde que je veux",
+  "world": "Moi, {{name}}, je veux vivre dans un monde sans violence et sans contrainte. Aucun argent, aucun intérêt ne justifie de blesser une personne ou de la contraindre par la force.",
+  "hereTitle": "Cela commence ici",
+  "hereIntro": "Sur 1💗1, nous pouvons déjà vivre ainsi aujourd’hui. Tout se passe par accord :",
+  "nego": {
+    "name": "Négociation :",
+    "text": "quand nous ne serons pas d’accord, nous proposerons version contre version jusqu’à l’être."
+  },
+  "ai": {
+    "name": "Médiation par IA :",
+    "text": "quand il sera difficile d’avancer par nos propres moyens, nous ferons appel à la médiation du site Consensus. La proposition vient d’elle, l’accord n’appartient qu’à nous."
+  },
+  "split": {
+    "name": "Partage régulier :",
+    "text": "nous pouvons partager chaque jour, chaque semaine ou chaque mois, pour qu’aucune grosse somme ne s’accumule et ne devienne un sujet de dispute."
+  },
+  "silence": {
+    "name": "Silence :",
+    "text": "pour avancer sans retard, dans la plupart des décisions, le silence vaut accord une fois le délai de réponse passé. Si quelque chose compte pour moi, je répondrai à temps."
+  },
+  "hardTitle": "Et si nous arrivons malgré tout au moment difficile",
+  "hard": "Même alors, je ne contraindrai personne par la force physique, ni dans un partenariat, ni dans une fourniture, ni dans un achat. Pas non plus par un tribunal, car derrière un jugement se tient la force physique. Je continuerai à chercher un accord et, s’il ne se trouve pas, je renoncerai à l’argent. Non parce qu’il ne me revient pas, mais parce que je ne veux pas de violence.",
+  "mutual": "Chaque compte 1💗1 s’ouvre avec cette même déclaration, et c’est pourquoi la promesse est mutuelle.",
+  "confirm": "C’est mon accord",
+  "next": "Vers ma déclaration",
+  "nextNote": "La déclaration est l’étape suivante. Le compte ne s’ouvre qu’après sa confirmation.",
+  "back": "Revenir à mes informations",
+  "sub": "Nom, e-mail et mot de passe, puis la déclaration",
+  "subConcierge": "Nom, e-mail et mot de passe, puis la déclaration, et directement à votre demande",
+  "subMeetings": "Nom, e-mail et mot de passe, puis la déclaration, et retour direct à vos réunions",
+  "journeyDetails": "Étape 1 · Compte",
+  "journeyDeclaration": "Étape 1 · Déclaration",
+  "step1of3": "Étape 1 sur 3 · Compte",
+  "step2of3": "Étape 2 sur 3 · Déclaration",
+  "errDeclaration": "Le compte ne s’ouvre qu’après la confirmation de la déclaration. Vous pouvez y aller d’ici.",
+  "amanaTitle": "Il existe aussi un accord mondial",
+  "amanaText": "Votre déclaration vaut ici, sur 1💗1. L’accord complet, sur un site séparé, étend l’idée au monde entier. C’est un choix, pas une obligation.",
+  "amanaLink": "Lire l’accord mondial",
+  "memberTitle": "Une nouvelle formulation de notre accord",
+  "memberIntro": "L’accord de 1💗1 a été reformulé. Chaque nouveau compte s’ouvre avec lui et, pour que la promesse soit mutuelle, il vous est aussi présenté une fois.",
+  "later": "Plus tard"
+}

@@ -1,7 +1,7 @@
 /**
  * Sign-in with Google, for members who already have an account.
  *
- * Never a signup: joining goes through the agreement (/hascama). The browser
+ * Never a signup: joining goes through the declaration (/signup). The browser
  * goes /login/google → Google → /login/google/callback; the callback trades the
  * code for an ID token and hands it to Strapi (`/api/auth/google-login`, a
  * route of 1.0b), which verifies it and issues the session only for an address

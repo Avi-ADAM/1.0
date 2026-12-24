@@ -56,9 +56,9 @@ function urlEntry({ path, lastmod, priority, changefreq, i18n = true }) {
 }
 
 const PAGES = [
-  // Landing + the agreement/consensus entry points
+  // Landing + the signup (with its declaration) and consensus
   { path: '/', lastmod: '2026-08-13T00:00:00+00:00', priority: '1.00', changefreq: 'weekly' },
-  { path: '/hascama', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.90', changefreq: 'monthly' },
+  { path: '/signup', lastmod: '2026-12-24T00:00:00+00:00', priority: '0.90', changefreq: 'monthly' },
   { path: '/consensus', lastmod: '2026-07-15T00:00:00+00:00', priority: '0.90', changefreq: 'weekly' },
 
   // Discovery — the public listings the homepage links into

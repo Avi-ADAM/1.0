@@ -1152,6 +1152,9 @@ export const qidsAccess = {
   'mcpMyApplications': { allow: ['serviceAdmin'] }, // MCP listMyApplicationsTool; the tool passes the key owner
   'findableByAgentsFor': { allow: ['serviceAdmin'] }, // /me/settings/mcp loader, with locals.uid
   'valueNoticeSeenFor': { allow: ['serviceAdmin'] }, // /api/value-notice, with locals.uid
+  // The personal declaration. Server-only: a client must not write that someone agreed.
+  'declarationFor': { allow: ['serviceAdmin'] }, // $lib/server/declaration, with locals.uid
+  'declarationConfirm': { allow: ['serviceAdmin'] }, // same; the uid of a new account, or locals.uid
   'nameScriptsFor': { allow: ['serviceAdmin'] }, // /me/settings loader, with locals.uid
   'mcpPartnerTerms': { allow: ['serviceAdmin'] }, // MCP findPartnersTool step 1; catalogue ids only, no people
   'mcpFindPartners': { allow: ['serviceAdmin'] }, // MCP findPartnersTool; names only of the opted-in

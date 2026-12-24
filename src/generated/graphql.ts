@@ -24960,6 +24960,9 @@ export type UsersPermissionsUser = {
   cv_extraction?: Maybe<Scalars['JSON']['output']>;
   cv_url?: Maybe<UploadFileRelationResponseCollection>;
   deals?: Maybe<DealRelationResponseCollection>;
+  declarationAt?: Maybe<Scalars['DateTime']['output']>;
+  declarationLang?: Maybe<Scalars['String']['output']>;
+  declarationVersion?: Maybe<Scalars['String']['output']>;
   declined?: Maybe<OpenMissionRelationResponseCollection>;
   declinedByP?: Maybe<OpenMissionRelationResponseCollection>;
   declinedm?: Maybe<OpenMashaabimRelationResponseCollection>;
@@ -25790,6 +25793,9 @@ export type UsersPermissionsUserFiltersInput = {
   cv_extracted_at?: InputMaybe<DateTimeFilterInput>;
   cv_extraction?: InputMaybe<JsonFilterInput>;
   deals?: InputMaybe<DealFiltersInput>;
+  declarationAt?: InputMaybe<DateTimeFilterInput>;
+  declarationLang?: InputMaybe<StringFilterInput>;
+  declarationVersion?: InputMaybe<StringFilterInput>;
   declined?: InputMaybe<OpenMissionFiltersInput>;
   declinedByP?: InputMaybe<OpenMissionFiltersInput>;
   declinedm?: InputMaybe<OpenMashaabimFiltersInput>;
@@ -25946,6 +25952,9 @@ export type UsersPermissionsUserInput = {
   cv_extraction?: InputMaybe<Scalars['JSON']['input']>;
   cv_url?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   deals?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  declarationAt?: InputMaybe<Scalars['DateTime']['input']>;
+  declarationLang?: InputMaybe<Scalars['String']['input']>;
+  declarationVersion?: InputMaybe<Scalars['String']['input']>;
   declined?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   declinedByP?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   declinedm?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
