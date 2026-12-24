@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Manifesto: why 1💗1 splits money this way | 1💗1",
+    "description": "Why a rikma first covers what each partner brought, and only then splits the surplus by everything each gave since day one: the background, the alternatives, the reasoning and simulations on thousands of rikmas."
+  },
+  "hero": {
+    "eyebrow": "◈ Manifesto ◈",
+    "title": "Why 1💗1 splits money this way",
+    "subtitle": "First we cover what each partner brought. What is left is split by everything you gave since the start. Here is the full explanation, for anyone who wants to go deeper.",
+    "byline": "The 1💗1 team",
+    "date": "December 2026"
+  },
+  "bg": {
+    "kicker": "Background",
+    "title": "How people work together and split money",
+    "lead": "Every way of working is a deal: what you give, what you get, who keeps the surplus and who carries the risk. Before deciding how a rikma splits money, it helps to see what already exists and what each way costs.",
+    "colModel": "Model",
+    "colHow": "How the money is split",
+    "colWeak": "The weak point when a group builds something together",
+    "rows": {
+      "employ": {
+        "name": "Employment",
+        "how": "A fixed wage. The surplus stays with the owners of capital, and the risk falls mostly on the employer.",
+        "weak": "The worker shares neither the surplus nor the decisions. Elizabeth Anderson describes the workplace as a regime with wide authority."
+      },
+      "freelance": {
+        "name": "Self-employment and freelancing",
+        "how": "Everything that comes in is yours.",
+        "weak": "All the risk is yours, alone."
+      },
+      "gig": {
+        "name": "The gig economy",
+        "how": "Pay per task. The surplus stays with the platform.",
+        "weak": "No ownership, and pricing and ratings are in the hands of an algorithm (Hatim Rahman, 2024)."
+      },
+      "half": {
+        "name": "A 50/50 partnership",
+        "how": "Equal shares, whatever each partner brought.",
+        "weak": "This is also the default rule in US partnership law. About a third of founding teams split equally, and their first-round valuation is lower."
+      },
+      "money": {
+        "name": "By money invested",
+        "how": "Whoever put in 70% of the money gets 70% of the profit.",
+        "weak": "Hours of work count for nothing."
+      },
+      "vesting": {
+        "name": "Fixed percentages with vesting",
+        "how": "Percentages are set on day one and usually vest over 4 years with a one-year cliff.",
+        "weak": "The percentages are set before anyone knows who will do what. Vesting helps against someone who leaves, not against someone who stays and does less."
+      },
+      "esop": {
+        "name": "Profit sharing and employee ownership",
+        "how": "In about two thirds of ESOPs in the US, shares are allocated by relative pay.",
+        "weak": "The share follows the pay the employer set, not an agreed contribution."
+      },
+      "coop": {
+        "name": "Cooperative",
+        "how": "Limited compensation on capital, and the surplus in proportion to each member's activity. At Mondragon the ratio between the highest and lowest pay is 3:1 to 9:1, 5:1 on average.",
+        "weak": "Money is rewarded less than work. In a rikma, money and hours stand at the same rank and at full risk."
+      },
+      "kibbutz": {
+        "name": "Communism and the classic kibbutz",
+        "how": "\"From each according to his ability, to each according to his needs\" (Marx, 1875).",
+        "weak": "Reward is not tied to contribution. By the end of 2009, 72% of kibbutzim (188) had moved to differential pay and 25% stayed collective."
+      },
+      "dynamic": {
+        "name": "Dynamic equity (Slicing Pie)",
+        "how": "The share updates by contribution in real time, with a fixed risk multiplier: 2x on work and 4x on cash.",
+        "weak": "The multipliers are fixed, not agreed between the partners. That is exactly the kind of arbitrary number a rikma avoids."
+      },
+      "shapley": {
+        "name": "The Shapley value (game theory)",
+        "how": "Each person gets their average marginal contribution (Lloyd Shapley, 1951).",
+        "weak": "You need to know what every subgroup of partners would have earned, and in a real business nobody knows that."
+      }
+    },
+    "standTitle": "Where the rikma stands",
+    "stand": "It is closest to dynamic equity: the share follows what each partner actually brought, and updates by itself. Two things set it apart. Every value is a number the partners agreed on, risk premium included, not a fixed multiplier. And whoever leaves keeps what they built up.",
+    "marx": "Marx, too, described a stage where each person \"receives back from society, after the deductions have been made, exactly what he gives to it\". That resembles the cover step. The difference: in a rikma there is also a surplus after the cover, and it is split by everything each partner brought.",
+    "bridge": "From here on, the question is the one that remains once you choose a rikma: exactly how it splits money."
+  },
+  "rule": {
+    "kicker": "The conclusion",
+    "title": "Cover first, then split the surplus",
+    "lead": "Every income of a rikma is split in two steps. The decision was closed in December 2026, after simulations on thousands of random rikmas.",
+    "s1t": "Cover.",
+    "s1": "Income first covers what each partner brought and has not yet received: hours at the agreed rate, money and resources at the agreed value. All at the same rank, with no \"principal first\". If there is not enough, everyone gets the same percentage of what they are owed, and the rest is remembered for the next split.",
+    "s2t": "Surplus.",
+    "s2": "What remains after the cover is split by everything each partner brought since the rikma's first day.",
+    "extraTitle": "Four rules that complete it",
+    "x1t": "A shortfall is remembered until it is covered. A surplus never counts as cover.",
+    "x1": "Whoever received a profit does not \"pay it back\" with their next hours.",
+    "x2t": "Nobody is left owing.",
+    "x2": "Value that was not covered in a rikma that closed is simply not paid.",
+    "x3t": "The agreed value includes the agreed risk premium,",
+    "x3": "and it counts in both steps. Such a premium is set on the hours of a specific mission, and all partners see it and approve it.",
+    "x4t": "This is one rule for the whole site.",
+    "x4": "There is no rikma setting and no vote on the rule. The consent is on the numbers: whoever proposes a split shows how much each partner gets, and everyone approves or opens a conversation.",
+    "exTitle": "Example",
+    "exLede": "Dana brought 8,000 ₪ and Avi 4,000 ₪, and between splits they keep working. In each cell: Dana · Avi.",
+    "colSplit": "Split",
+    "colIncome": "Income",
+    "colMissing": "Owed before it",
+    "colCover": "Cover",
+    "colSurplus": "Surplus",
+    "colTotal": "Total",
+    "colOld": "Under the earlier rule",
+    "r1": "1",
+    "r2": "2, Avi worked another 3,000",
+    "r3": "3, Dana added 1,000 and Avi 3,000",
+    "oneLine": "In one sentence: first we cover what each partner brought. What is left is split by everything you gave since the start."
+  },
+  "problem": {
+    "kicker": "The problem",
+    "title": "The earlier rule punished newcomers and paid those who left",
+    "p1": "Until the decision, every income was split in full by each partner's share of everything brought since the founding. A recorded value stayed recorded even after the partner was paid for it, so it kept drawing a share of every future sale, forever.",
+    "p2": "The problem came up in a case study of a rikma that trades in second-hand devices. The rikma's agent argued that a partner who joins late gets almost nothing, and the simulation confirmed it:",
+    "colWho": "Under the earlier rule",
+    "colBrought": "Brought",
+    "colGot": "Received",
+    "newTech": "A new technician in the third year, replacing the previous one",
+    "leaver": "The technician who left, in the same year, without working",
+    "p3": "By the same simulation, the new technician would reach 100 ₪ an hour only after about 27.6 years. Growth only softened this.",
+    "p4": "The opposite problem is familiar from the experience of many founders: in the first year people put in hours and resources of high value, and almost no money comes in. Any method has to hold both situations: not forget whoever built when there was no money, and not let the past swallow the hours of whoever works today."
+  },
+  "principles": {
+    "kicker": "The principles",
+    "title": "Simplicity, consent, and nothing arbitrary",
+    "lead": "The method was tested against four principles. Any alternative that broke one of them was ruled out.",
+    "p1t": "Simplicity and consent, nothing arbitrary.",
+    "p1": "In the words of 1💗1's founder: \"The moment you say half, that is something arbitrary\". A number enters the calculation only if the partners agreed on it.",
+    "p2t": "Whoever gives, gives at full risk.",
+    "p2": "Money comes in like hours, at the same rank. There are no loans, no principal that comes back first, and nobody is left owing.",
+    "p3t": "We build a business together.",
+    "p3": "The partners build a shared brand over time, rather than working as freelancers where every month stands alone.",
+    "p4t": "Do not put the decision on the users.",
+    "p4": "In the founder's words: \"I don't want to let the customers decide, because that is a burden on them\". So there is one rule, and the consent is on the numbers.",
+    "whyTitle": "Why a shortfall is remembered and a surplus is not",
+    "whyLead": "This is the question that decided it: if we remember how much a partner is owed, why not also remember how much extra they received?",
+    "w1t": "A shortfall is a promise not yet kept.",
+    "w1": "A price was agreed for the hours and it was not paid, so it is remembered until it is covered.",
+    "w2t": "A surplus is not a debt.",
+    "w2": "Remembering it against a partner means that whoever received a profit now owes free hours. That is a loan.",
+    "w3t": "You cannot collect from someone who left.",
+    "w3": "If a surplus counted as cover, only those who stayed to work would \"pay it back\".",
+    "w4t": "This is not a reset of the rikma, and not rounds.",
+    "w4": "Only the shortfall resets. What each partner brought stays recorded forever, and sets their share of the surplus.",
+    "chosenTitle": "What follows and what was chosen",
+    "derived": "Most of the method follows directly from the agreed prices: cover by them, when money is short everyone gets the same percentage, a shortfall is remembered, and a surplus does not become a debt.",
+    "chosen": "The only real choice is what the surplus is split by. In the month Noa joins an established rikma (see the tests) there are 25,000 ₪ of surplus. By the whole accumulation Dana gets 13,462, Avi 11,264 and Noa 275. By this month alone, each would get 8,333.",
+    "chosenWhy": "The accumulation since day one was chosen. The profit exists thanks to what was built when no money came in, and this is the reward for the first year. It does not come at the expense of Noa's hours, because they were already covered in the first step."
+  },
+  "alts": {
+    "kicker": "The alternatives",
+    "title": "What was considered and why it was turned down",
+    "lead": "During the discussion ten other ways were examined, in the order they came up.",
+    "colAlt": "Alternative",
+    "colSays": "What it says",
+    "colWhy": "Why it was turned down",
+    "rows": {
+      "a1": {
+        "name": "The earlier rule",
+        "says": "Every income is split by the accumulation since day one",
+        "why": "A new partner gets 6,258 ₪ for 27,000 ₪ of work, and whoever left gets 22,321 ₪. In 27.9% of work-months someone who worked got less than their hours, even when there was money for everyone."
+      },
+      "a2": {
+        "name": "Purchase money comes back first, and expenses come off before the split",
+        "says": "The trading rikma's own proposal",
+        "why": "That is a loan, not giving at full risk. An expense is a resource of whoever brings it, not a deduction."
+      },
+      "a3": {
+        "name": "A 12-month window",
+        "says": "Split only by what was brought in the last year",
+        "why": "It erases the large work of the beginning."
+      },
+      "a4": {
+        "name": "Rounds, or every month and device on its own",
+        "says": "Each period stands alone",
+        "why": "Partners build a business over time. A closed round erases whoever built when no money came in."
+      },
+      "a5": {
+        "name": "Half the surplus to the founders",
+        "says": "A fixed share for whoever started",
+        "why": "An arbitrary number. Instead, an agreed risk premium on specific hours, which everyone sees and approves."
+      },
+      "a6": {
+        "name": "A separate brand in its own rikma",
+        "says": "The brand serves the rikmas of device groups",
+        "why": "It stays an option for a rikma that wants it, not a rule."
+      },
+      "a7": {
+        "name": "\"Everything counts\"",
+        "says": "A surplus received also counts as cover",
+        "why": "It cancels itself: after about 23 months nobody is \"owed\" and it falls back to the earlier rule. In 14.5% of months someone who worked got less than their hours."
+      },
+      "a8": {
+        "name": "\"Symmetric\"",
+        "says": "Everyone is pulled to the same ratio between what they received and what they brought",
+        "why": "After an excellent year, a veteran who worked 10,000 ₪ gets 1,667 ₪ and the newcomer 18,333 ₪. In 1.9% of months someone who worked got less than their hours, and at worst nothing."
+      },
+      "a9": {
+        "name": "A rule each rikma chooses, or a proposal to switch",
+        "says": "Each rikma votes on its own split rule",
+        "why": "It puts on people a question that took years to think through."
+      },
+      "a10": {
+        "name": "Surplus by the current month only",
+        "says": "The surplus is split by what was brought in that period",
+        "why": "This is the only real choice. The accumulation since day one was chosen, to reward whoever built in the first year."
+      }
+    },
+    "note": "One idea sounded like an alternative and turned out to be the chosen method: cover only what is not yet covered, and give the surplus without counting it further. There was a worry that this is a \"reset\" or rounds. The answer is in the principles: only the shortfall resets, and the accumulation stays."
+  },
+  "tests": {
+    "kicker": "The numbers",
+    "title": "The simulations: method and numbers",
+    "lead": "The main test ran the rules on 3,000 random rikmas. Only under the chosen rule did no partner who worked get less than the value of their work, in the months when there was money for everyone.",
+    "ran": "The simulations ran in December 2026. The numbers here are copied from their output, and four of the scripts are in 1💗1's code repository, so anyone can run them again.",
+    "rulesTitle": "The four rules compared",
+    "apart": "Apart",
+    "apartD": "The chosen rule. Cover the shortfall, the surplus by the whole accumulation, and a surplus does not count as cover.",
+    "merged": "Everything counts",
+    "mergedD": "The same, but everything received counts as cover.",
+    "equal": "Symmetric",
+    "equalD": "The ratio between what each partner received and brought is pulled to one number for everyone.",
+    "today": "The earlier rule",
+    "todayD": "Every income by the accumulation.",
+    "t1Title": "Test 1: properties of the formula, 20,000 random cases",
+    "t1Lead": "A prototype of the rule, in whole agorot, ran on 20,000 random cases without a single failure:",
+    "t1a": "The amount split always equals the income. Nobody gets a negative amount, and nobody is covered beyond what they brought.",
+    "t1b": "A rikma's first split is identical to the earlier rule (largest difference 0 agorot). The difference starts with the second split.",
+    "t1c": "The same income in one split or in two, with no new value between them, gives the same result (largest difference one agora). So nobody can gain by timing the split.",
+    "t2Title": "Test 2: did whoever worked get at least their hours? 3,000 random rikmas",
+    "t2Lead": "The method, as written in the script:",
+    "m1": "3,000 rikmas, each with its own random seed (0 to 2,999), so the result can be reproduced. Each rikma lives 36 months.",
+    "m2": "Each rikma has 2 to 5 partners. The first starts in the first month, and each of the others joins in a random month up to the 21st.",
+    "m3": "About a third of the partners leave in a random month, at least three months after they joined. The rest stay.",
+    "m4": "Each partner brings a fixed value per month, between 3,000 and 30,000 ₪.",
+    "m5": "Income: in the first eight months, 0% to 40% of the value brought that month. From then on, 80% to 220%.",
+    "m6": "Only months in which the income covers everything owed to everyone are measured. The shortfall is measured the same way under every rule.",
+    "m7": "The question: did everyone who worked that month get at least the value of their work that month?",
+    "t2Count": "A rikma with a month in which no partner works is not counted. 2,791 rikmas and 136,772 partner work-months were counted:",
+    "rowLess": "Got less than the value of their work",
+    "rowWorst": "The worst case, out of the value of the work",
+    "t3Title": "Test 3: edge cases built by hand",
+    "million": "A million shekels with no income. In the first year Dana brought 600,000 ₪ and Avi 400,000 ₪. One shekel came in, and under every rule Dana gets 60 agorot and Avi 40. From the second year 95,000 ₪ come in each month, and by month 35 everything is covered. What happens in month 37:",
+    "colMonth": "One month, in ₪",
+    "noaJoins": "Noa joins (each worked 25,000, 100,000 came in): Dana",
+    "avi": "Avi",
+    "noa": "Noa",
+    "aviLeaves": "Or Avi leaves (Dana worked 25,000, 35,000 came in): Dana",
+    "aviIdle": "Avi, who did not work",
+    "great": "After an excellent year. A veteran brought 100,000 and received 200,000. Then they and a new partner each work 10,000, and 20,000 come in.",
+    "veteran": "The veteran",
+    "newcomer": "The newcomer",
+    "t4Title": "Test 4: how much it matters whether you split monthly or yearly",
+    "t4": "200 runs of a rikma with three partners over 36 months: one steady, one who leaves after 18 months and one who joins in month 13. Each brings 10,000 ₪ a month, and each month's income is chosen at random from 5,000, 15,000, 25,000, 35,000 or 50,000 ₪. The change in the total each partner received:",
+    "colMedian": "Median",
+    "col90": "90th percentile",
+    "colMax": "Maximum",
+    "t5Title": "Test 5: the case study, a second-hand devices rikma",
+    "t5": "The device prices come from the rikma's own document: sold for 1,990 ₪, with about 1,850 ₪ of value going into it. The other assumptions were added in the discussion and are not real data: a website of 100 hours at 100 ₪ before the first sale, 5 hours of management a month, growth from 10 to 30 devices a month, and one partner who funds all purchases.",
+    "colItem": "In ₪",
+    "tech1": "Technician, year 1",
+    "tech2": "Technician, year 2",
+    "newTech3": "New technician in year 3 (brought 27,000)",
+    "leaver3": "Whoever left, year 3",
+    "founders1": "Website and management founders, year 1 (brought 16,000)",
+    "coverLead": "How much of the income goes to cover in the same rikma, when a surplus does or does not count as cover:",
+    "month": "Month {{num}}",
+    "monthOn": "Month {{num}} on",
+    "x1": "A risk premium for the founders: at 200 ₪ per setup hour instead of 100 they get 26,781 ₪ in year 1, and at 300 ₪ they get 36,296 ₪. If everyone adds 10%, nobody gains.",
+    "x2": "A loss: three months at a price of 1,650 ₪ per device gave everyone 92% of what they brought, and the gap closed by month 19.",
+    "x3": "A large investment midway: 50,000 ₪ in month 25 lowered the technician from 107 to 56 ₪ an hour, and everything was covered by month 38."
+  },
+  "costs": {
+    "kicker": "What is still open",
+    "title": "The costs of the method and open questions",
+    "lead": "The method is settled, but it has known costs, and the research behind it is not complete.",
+    "c1t": "The order of the months matters.",
+    "c1": "Dana worked alone for 10,000 and 15,000 came in. The next month Dana and Avi each worked 5,000 and 5,000 came in, and Avi got 2,500. Had the weak month come first, he would have got 5,000. The difference is remembered, but it is lost if the rikma closes before it is covered.",
+    "c2t": "The promise to whoever leaves becomes weaker.",
+    "c2": "Whoever left gets what they brought and was not yet covered, and after that only a share of the surplus. What is true to say: what you brought is covered first, even if you left, and your share of the profit stays.",
+    "c3t": "Founders get less from success,",
+    "c3": "unless a risk premium was agreed for them. The reward for early risk depends on the partners agreeing to the premium.",
+    "c4t": "The surplus leans toward whoever funds purchases,",
+    "c4": "because they bring most of the value. This was true under the earlier rule too.",
+    "c5t": "A large investment midway lowers everyone's cover for a few months.",
+    "c5": "When such a resource is proposed, it is worth everyone seeing this in advance.",
+    "c6t": "Approving hours and rates matters more,",
+    "c6": "because they are covered first. Hours still awaiting approval at a split wait for the next split.",
+    "gapsTitle": "Gaps in the research",
+    "g1t": "The case-study simulation cannot be reproduced from here.",
+    "g1": "It relies on a file that was not saved in the repository. The four scripts behind tests 2 to 4 are in the repository and were run again with the same results.",
+    "g2t": "There is no test on real data yet.",
+    "g2": "The real rikmas checked have not split money yet, and the case-study assumptions were written in the discussion.",
+    "g3t": "The method is exactly as fair as the rate.",
+    "g3": "Hours are measured at the agreed rate, and a resource's value is a number that was agreed, not an average between two offers."
+  },
+  "sources": {
+    "title": "Sources",
+    "own": "1💗1's internal discussion of the business model, December 2026, and the simulation scripts in the code repository.",
+    "hw": "Hellmann & Wasserman, The First Deal: The Division of Founder Equity in New Ventures, NBER, 2011.",
+    "upa": "Uniform Partnership Act, as adopted in Iowa, section 486A.401.",
+    "carta": "Carta, Vesting: A guide to schedules, cliffs, and acceleration.",
+    "nceo": "NCEO, How is stock allocated in an ESOP.",
+    "ica": "International Cooperative Alliance, Cooperative identity, values & principles.",
+    "mondragon": "Mondragon Corporation, Wikipedia.",
+    "marx": "Karl Marx, Critique of the Gotha Programme, 1875.",
+    "kibbutz": "University of Haifa, kibbutz survey by Dr. Shlomo Getz, 2010.",
+    "pie": "Slicing Pie, Multipliers.",
+    "shapley": "Shapley value, Wikipedia.",
+    "books": "Elizabeth Anderson, Private Government, 2017, and Hatim Rahman, Inside the Invisible Cage, 2024, as cited in the article \"The Deal That Broke\"."
+  },
+  "close": {
+    "consensus": "Back to the agreement engine",
+    "brokenDeal": "Also: The Deal That Broke"
+  }
+}
