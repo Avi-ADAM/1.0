@@ -10,6 +10,9 @@ import {
 import { readWishPricing } from '$lib/server/wish/pricingTrack';
 import { pricingTracksEnabled } from '$lib/sheirut/pricingTracksFlag';
 import type { PricingTrack } from '$lib/sheirut/pricingTrack';
+import { planMark } from '$lib/wishPlan/link';
+import { planOnWish } from '$lib/server/wishPlan/store';
+import { strapiClient } from '$lib/server/actions/index.js';
 import type { PageServerLoad } from './$types';
 
 /** What the composer needs to resume a saved draft — its own form fields. */
@@ -35,6 +38,8 @@ export type ServerWishDraft = {
   extractedMissions: { name: string; imp: 'must' | 'nice' }[];
   extractedResources: { name: string; imp: 'must' | 'nice' }[];
   aiMeta: Record<string, any> | null;
+  /** The plan its list is developed in (PLAN_LIVING_WISH §3.2): its address, and the rows someone already does. */
+  plan: { path: string | null; taken: string[] } | null;
 };
 
 /** Dates arrive as ISO; the composer's date inputs want `yyyy-mm-dd`. */
@@ -66,6 +71,8 @@ async function loadDraft(
       ? await readWishPricing({ execute: (qid, vars) => sendToSer(vars, qid, 0, 0, false, fetch) }, {}, id)
       : null;
 
+    const asRead = { attrs: a, proposals: res?.data?.ratsonProposals?.data ?? [] };
+    const plan = await planOnWish(String(node.id), a.ai_meta, uid, { strapi: strapiClient, fetch }, asRead);
     const hasPoint = typeof a.lat === 'number' && typeof a.lng === 'number';
     return {
       id: String(node.id),
@@ -93,7 +100,8 @@ async function loadDraft(
         name: r?.name || '',
         imp: r?.importance === 'must' ? 'must' : 'nice'
       })),
-      aiMeta: a.ai_meta && typeof a.ai_meta === 'object' ? a.ai_meta : null
+      aiMeta: a.ai_meta && typeof a.ai_meta === 'object' ? a.ai_meta : null,
+      plan: plan && { path: plan.board ? `/concierge/${node.id}#plan` : null, taken: planMark(a.ai_meta)?.taken ?? [] }
     };
   } catch (e) {
     console.error('[concierge/new] draft load failed', e);

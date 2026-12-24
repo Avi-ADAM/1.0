@@ -318,9 +318,9 @@
   function openWish(id) {
     goto(`/concierge/${id}`);
   }
-  /** A draft is finished in the composer, not reviewed. */
+  /** To the composer, or to its plan when people are working on it together. */
   function openDraft(id) {
-    goto(`/concierge/new?draft=${id}`);
+    goto(`/concierge/${id}`);
   }
   function newWish() {
     goto('/concierge/new');
@@ -410,6 +410,8 @@
                 </button>
               {/if}
             </div>
+
+            <p class="plan-link"><a href="/concierge/new?together=1">{$t('concierge.plan_link')}</a></p>
 
             <div class="seed-row">
               {#each SAMPLE_SEEDS as seed (seed.label)}
@@ -1300,6 +1302,14 @@
     margin-top: 22px;
   }
 
+  .plan-link {
+    margin: 0 0 1rem;
+  }
+  .plan-link a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .seed-row {
     display: flex;
     flex-wrap: wrap;

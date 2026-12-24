@@ -1,0 +1,188 @@
+{
+  "page": {
+    "kicker": "What it takes",
+    "by": "By {{date}}",
+    "estimate": "An estimate, not a quote. Nobody has committed to this price yet.",
+    "noRange": "No prices yet.",
+    "unpriced1": "One row has no price yet.",
+    "unpriced": "{{count}} rows have no price yet.",
+    "first": "The range has narrowed. It started at {{range}}.",
+    "sketch": "An idea to think with, not a construction drawing.",
+    "ownTitle": "Have an idea of your own?",
+    "ownBody": "Write what you want to happen and get a page like this: what it takes, what it may cost and what is still missing."
+  },
+  "missing": {
+    "title": "Still missing",
+    "answer1": "one answer",
+    "answers": "{{count}} answers",
+    "hand1": "someone for one thing",
+    "hands": "someone for {{count}} things",
+    "choice": "a choice between the options",
+    "none": "Everything is filled in. It can go ahead."
+  },
+  "options": {
+    "title": "There is more than one way",
+    "choose": "Choose this way",
+    "chosen": "The way you chose",
+    "unchoose": "Reopen the choice"
+  },
+  "questions": {
+    "title": "What we need to find out",
+    "answered": "What we already know"
+  },
+  "rows": {
+    "title": "What needs doing and bringing",
+    "extras": "Nice to have"
+  },
+  "gap": {
+    "who": "Who may know: {{who}}",
+    "how": "How to find out: {{how}}",
+    "blocks": "Waiting for the answer: {{names}}",
+    "answeredBy": "The answer will come from: {{name}}",
+    "hours": "Hours: {{count}}",
+    "quantity": "Quantity: {{count}}",
+    "waits": "Waits for an answer",
+    "taken": "{{name}} is on it",
+    "found": "Someone was found through the concierge",
+    "answered": "There is already an offer for this row, so it is renamed or removed only on the request's page.",
+    "waiting1": "One answer is waiting for the organisers",
+    "waitingMany": "{{count}} answers are waiting for the organisers"
+  },
+  "who": {
+    "skilled": "Needs experience",
+    "licensed": "Licensed professionals only"
+  },
+  "basis": {
+    "guess": "A guess",
+    "said": "Said by someone taking part",
+    "published": "A published price",
+    "confirmed": "Confirmed by a professional"
+  },
+  "act": {
+    "answer": "I have an answer",
+    "me": "I'm on it",
+    "someone": "I know someone",
+    "ask": "Ask someone"
+  },
+  "form": {
+    "answerLabel": "The answer",
+    "meLabel": "Anything they should know? (optional)",
+    "someoneLabel": "Who, and why are they a good fit?",
+    "name": "First name",
+    "contact": "Phone or email",
+    "contactNote": "Only the organisers see this.",
+    "licensed": "This part needs a licence. Write which one you hold. We do not check it.",
+    "send": "Send to the organisers",
+    "cancel": "Cancel",
+    "sent": "Thank you. It is waiting for the organisers.",
+    "own": "Start a plan of my own"
+  },
+  "err": {
+    "text": "The text is missing.",
+    "name": "A first name is missing.",
+    "contact": "Add a way to reach you.",
+    "full": "Many answers are already waiting here. Try again once the organisers have read them.",
+    "gone": "This row is no longer in the plan. Refresh the page.",
+    "limited": "Too many tries. Wait a little and try again.",
+    "failed": "That was not saved. Try again.",
+    "copy": "Copying did not work. Select the text and copy it."
+  },
+  "ask": {
+    "title": "The message, change it as you like",
+    "tip": "Asking one person works better than writing to a whole group.",
+    "msgQuestion": "Hi, we're working on \"{{title}}\" and we're missing one thing: {{gap}}\nYou can answer here, no sign-up:",
+    "msgRow": "Hi, we're working on \"{{title}}\" and looking for someone to take on: {{gap}}\nAll the details are here, no sign-up:",
+    "msgAll": "We're working on \"{{title}}\". Here is what we know and what is still missing. You can fill in a part, no sign-up:",
+    "whatsapp": "Send on WhatsApp",
+    "copy": "Copy",
+    "copied": "Copied",
+    "close": "Close"
+  },
+  "owner": {
+    "share": "Send the whole plan",
+    "keepTitle": "This plan is not in an account yet",
+    "keepBody": "It will be deleted on {{date}}. Keeping it in an account saves it, and you hear about every answer.",
+    "keep": "Keep it in my account",
+    "kept": "The plan is in your account",
+    "signup": "Sign up and keep it",
+    "login": "I have an account",
+    "offers": "What people offered",
+    "putIn": "Add to the plan",
+    "aside": "Not now",
+    "back": "Bring back",
+    "takeOut": "Take out",
+    "inPlan": "In the plan",
+    "assign": "I found someone",
+    "clearAnswer": "Reopen the question",
+    "clearTaken": "Look for someone again",
+    "edit": "Edit",
+    "name": "Name",
+    "low": "Price from",
+    "high": "to",
+    "save": "Save",
+    "remove": "Take off the plan",
+    "removed": "Taken off the plan",
+    "addTitle": "Add to the plan",
+    "addQuestion": "A question",
+    "addWork": "Work to do",
+    "addThing": "A thing to bring",
+    "why": "Why does it matter? (optional)",
+    "add": "Add",
+    "conflict": "Someone added something meanwhile. This is the new version, try again.",
+    "wish": "Find people through 1💗1",
+    "wishBody": "The whole list opens as a draft request in the concierge. We look for people only for the rows nobody does yet. Nothing is published until you publish it yourself.",
+    "wishLive": "This is the same list as in your request in the concierge. A change in one shows in the other.",
+    "wishDo": "Open a draft request",
+    "wishOpen": "Go to the request",
+    "chooseFirst": "Choose one of the ways first.",
+    "nothingLeft": "The plan has nothing to do or bring yet.",
+    "close": "Close the link",
+    "closeSure": "Once closed, nobody can open this plan again, you included. Close it?"
+  },
+  "agent": {
+    "title": "Answer through an AI agent",
+    "body": "Paste this page's link into your agent and ask how you can help. An agent that is not connected to 1lev1 can build a link with the answer written in, and you send it:"
+  },
+  "new": {
+    "title": "Let's plan it together · 1💗1",
+    "desc": "Write what you want to happen, send one link to everyone and find out together what it takes: who does what, what it may cost and what is still missing. No sign-up to answer.",
+    "h1": "Let's plan it together",
+    "lead": "A party, a renovation, a trip or a community garden. Write what you want to happen, send one link to everyone who is part of it, and find out together what it really takes.",
+    "label": "What do you want to happen?",
+    "placeholder": "An end-of-year party for the class, 60 children and parents, early July, with food and music",
+    "start": "Start planning",
+    "note": "You continue in our concierge. No account is needed to start, and nothing is published until you publish it yourself.",
+    "howTitle": "How it works",
+    "how": {
+      "writeTitle": "Write what you want",
+      "writeBody": "A few sentences are enough. You get a list of what needs doing, what needs bringing and what is still to find out.",
+      "sendTitle": "Send a link",
+      "sendBody": "To family, neighbours, the other parents. Everyone answers what they know or offers to take something, no sign-up. You decide what goes into the list.",
+      "seeTitle": "Look for what is left",
+      "seeBody": "When the list is clear you can publish it in the concierge. We look for people only for what nobody does yet."
+    },
+    "example": {
+      "title": "An example, halfway through planning",
+      "name": "End-of-year party for the class",
+      "question": "Where will it be?",
+      "answer": "In the school yard",
+      "work": "Bring the tables and take them back",
+      "who": "Noa",
+      "thing": "Speakers and a microphone",
+      "open": "Nobody to bring it yet"
+    },
+    "mine": "My plans",
+    "agentTitle": "With your own AI agent",
+    "agentLead": "An agent connected to 1lev1 can look at photos, break the idea into parts, look up prices and open the page, leaving what it could not know as open questions.",
+    "agentPrompt": "I want this to happen: {{need}}\nHelp me break it down: what needs doing and what needs bringing, a cost range for each part and what it is based on, and what we still have to find out. Ask me about what is missing. Whatever we do not know stays an open question. When we are done, open a shared plan on 1lev1 (startWishPlan) and give me the link.",
+    "agentCopy": "Copy for my agent",
+    "agentCopied": "Copied. Paste it into your agent.",
+    "agentConnect": "How to connect an agent to 1lev1"
+  },
+  "inWish": {
+    "title": "Planning together",
+    "lead": "This is the wish's own list. Anyone with the link can answer and offer, and you decide what goes in.",
+    "rest": "The rows in the plan",
+    "closeSure": "Once it is closed, nobody can open the link. The list stays in the wish. Close it?"
+  }
+}

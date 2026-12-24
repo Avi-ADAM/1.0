@@ -24,12 +24,17 @@ import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { renderCardPng } from '$lib/server/og/render.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { guestMayOpenWish } from '$lib/server/wish/guestView.js';
+import { strapiClient } from '$lib/server/actions/index.js';
+import { serverTranslator } from '$lib/server/notices/translate';
+import { openPlan } from '$lib/server/wishPlan/store.js';
+import { missingLine } from '$lib/wishPlan/view.js';
 
 /**
  * GET /api/og/maagad/<id>.png · GET /api/og/wish/<id>.png  (?lang=he|en|ar|ru|es|zh)
  * GET /api/og/mission/<id>.png · GET /api/og/project/<id>.png  (a rikma's page)
  * GET /api/og/site/<home|consensus|partnership|plugins>.png  (fixed pages, in their own words)
  * GET /api/og/plugin/<key>.png  (a plugin of the store, in the words of its page)
+ * GET /api/og/plan/<share key>.png  (a living wish: its title and what is still missing)
  *
  * The share card behind a public demand page's `og:image` — see
  * PLAN_MARKETING_GLOBAL §4 (loops 1 and 4) and `$lib/server/og/cards.ts`.
@@ -60,6 +65,15 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
     const copy = pluginCopy(/^([a-z0-9-]{1,40})\.png$/.exec(params.file)?.[1] ?? '', lang);
     if (!copy) throw error(404, 'Not found');
     return pngResponse(await renderCardPng(pluginCard(copy, lang)), true);
+  }
+
+  if (kind === 'plan') {
+    // By its share key, like the page: what the card says is what is still missing.
+    const key = /^(\d{1,12}\.[A-Za-z0-9_-]{43})\.png$/.exec(params.file)?.[1] ?? '';
+    const plan = await openPlan(key, {}, { strapi: strapiClient, fetch }).catch(() => null);
+    const tr = serverTranslator(lang);
+    const card = siteCard({ kicker: tr('wishPlan.page.kicker'), title: plan?.view.title || tr('wishPlan.page.kicker'), sub: plan ? missingLine(plan.view, tr) : '' }, '/plan', lang);
+    return pngResponse(await renderCardPng(card), !!plan, true);
   }
 
   const m = /^(\d{1,12})\.png$/.exec(params.file);

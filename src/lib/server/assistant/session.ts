@@ -9,6 +9,7 @@
  */
 
 import { LIMITS, type AssistantKind, type AssistantState, type AssistantVia, type Revision } from '$lib/assistant/types.js';
+import { outsideWay } from '$lib/wishPlan/view.js';
 import { mintShareKey, shareKeyId, verifyShareKey } from './shareKey.js';
 
 export interface StrapiLike {
@@ -242,19 +243,20 @@ export async function findPendingByChezin(
 
 /**
  * A live preview link → its session, or null (unknown, forged, replaced,
- * expired, not a rikma). Loaded by the id in the key, then held to the
+ * expired, another kind). Loaded by the id in the key, then held to the
  * signature — a malformed key never reaches Strapi.
  */
 export async function loadByShareKey(
   strapi: StrapiLike,
   key: string,
   now: Date = new Date(),
-  fetchFn?: typeof fetch
+  fetchFn?: typeof fetch,
+  kind: AssistantKind = 'rikma'
 ): Promise<SessionRow | null> {
   const id = shareKeyId(key);
   if (!id) return null;
   const row = await loadSession(strapi, id, fetchFn);
-  if (!row || row.kind !== 'rikma' || !verifyShareKey(key, row)) return null;
+  if (!row || row.kind !== kind || !verifyShareKey(key, row)) return null;
   if (new Date(row.shareExpiresAt!).getTime() <= now.getTime()) return null;
   return row;
 }
@@ -274,7 +276,8 @@ export function publicView(row: SessionRow, recentRevisions = 5) {
     projectName: row.projectName,
     fields: row.state.fields ?? {},
     questions: row.state.questions ?? [],
-    items: row.state.items.map(({ droppedFrom: _d, ...it }) => it),
+    // A living wish keeps the rows of a way not chosen; its wish does not have them.
+    items: row.state.items.filter((it) => !outsideWay(row.state, it)).map(({ droppedFrom: _d, ...it }) => it),
     recent: row.revisions.slice(-recentRevisions).map(({ changes: _c, ...r }) => r)
   };
 }

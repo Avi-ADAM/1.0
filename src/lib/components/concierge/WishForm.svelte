@@ -13,12 +13,15 @@
   import { toast } from 'svelte-sonner';
   import {
     clearGuestDraft,
+    PLAN_PREFILL_KEY,
     readGuestDraft,
     saveGuestDraft,
     WISH_PREFILL_KEY
   } from '$lib/concierge/wishDraft.js';
   import { parseWishLink } from '$lib/concierge/wishLink';
   import { track } from '$lib/analytics/track.js';
+  import { planCall, rememberManage } from '$lib/wishPlan/client';
+  import { goToPath } from '$lib/func/goToPath';
   import { CONCIERGE_INTENT } from '$lib/concierge/regIntent.js';
   import { budgetFields, parsePricingTrack, refuseBudget } from '$lib/sheirut/pricingTrack';
   import { pricingTracksEnabled } from '$lib/sheirut/pricingTracksFlag';
@@ -76,6 +79,24 @@
   /** Opening a link is not yet writing: Lev's (paid) reading waits for a first touch. */
   let awaitingTouch = $state(false);
 
+  /* ===== A list that came with the draft =====
+     Someone already worked on it: the assistant, or people together in the wish's plan
+     (docs/inprogress/PLAN_LIVING_WISH.md §3.2). Lev still reads the text and finds
+     matches, but does not swap that list for its own. */
+  /** The plan this wish's list is developed in, and which of its rows someone already does. */
+  let plan = $state(/** @type {{ path: string | null, taken: string[] } | null} */ (null));
+  /** They came to plan it with others (/plan/new), or pressed that before writing. */
+  let wantsPlan = $state(false);
+  let planning = $state(false);
+  /** The text the saved list was written for (plain - not tracked). */
+  let listedText = /** @type {string | null} */ (null);
+  const plainText = (/** @type {string} */ html) =>
+    html
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  const keepsList = (/** @type {string} */ text) => !!plan || text === listedText;
+
   function useAgentWish() {
     if (!agentWish) return;
     // A saved draft stays as it is in the account; this is a new wish.
@@ -103,6 +124,8 @@
       location_hint: ''
     };
     // What Lev found belongs to the wish that was here before.
+    plan = null;
+    listedText = null;
     extractedMissions = [];
     extractedResources = [];
     extractedSkills = [];
@@ -122,6 +145,14 @@
       track('wish_link_open', { via: agentWish.via });
       // Out of the address bar, so it is not in a shared or bookmarked link.
       history.replaceState(history.state, '', window.location.pathname + window.location.search);
+    }
+    wantsPlan = new URLSearchParams(window.location.search).has('together');
+    // What they wrote on /plan/new a moment ago is what they came with. A wish kept on
+    // this device from another day stays there for the next visit.
+    const toPlan = data.draft || agentWish ? '' : takePlanText();
+    if (toPlan) {
+      body = textToHtml(toPlan);
+      return;
     }
     if (!anon) {
       if (data.draft) applyServerDraft(data.draft);
@@ -168,6 +199,16 @@
     }
   });
 
+  function takePlanText() {
+    try {
+      const text = sessionStorage.getItem(PLAN_PREFILL_KEY) ?? '';
+      sessionStorage.removeItem(PLAN_PREFILL_KEY);
+      return text.slice(0, 4000);
+    } catch {
+      return '';
+    }
+  }
+
   /** @param {NonNullable<typeof data.draft>} d */
   function applyServerDraft(d) {
     draftId = d.id;
@@ -182,6 +223,8 @@
     location = { ...location, ...d.location };
     if (d.extractedMissions.length) extractedMissions = d.extractedMissions;
     if (d.extractedResources.length) extractedResources = d.extractedResources;
+    plan = d.plan ?? null;
+    if (d.extractedMissions.length || d.extractedResources.length) listedText = plainText(d.body);
     const meta = d.aiMeta ?? {};
     if (meta.invitePartners) invitePartners = meta.invitePartners;
     if (meta.via === 'agent' || meta.via === 'mcp') via = meta.via;
@@ -314,13 +357,12 @@
 
   /** Debounced AI extraction — fires 1.2s after user stops typing */
   $effect(() => {
-    const text = body
-      .replace(/<[^>]*>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const text = plainText(body);
     if (text.length < 20) {
-      extractedMissions = [];
-      extractedResources = [];
+      if (!keepsList(text)) {
+        extractedMissions = [];
+        extractedResources = [];
+      }
       extractedSkills = [];
       extractedCategories = [];
       extractedHints = [];
@@ -353,8 +395,10 @@
         });
         if (res.ok) {
           const data = await res.json();
-          extractedMissions = data.missions ?? [];
-          extractedResources = data.resources ?? [];
+          if (!keepsList(text)) {
+            extractedMissions = data.missions ?? [];
+            extractedResources = data.resources ?? [];
+          }
           extractedSkills = data.skills ?? [];
           extractedCategories = data.categories ?? [];
           extractedHints = data.hints ?? [];
@@ -1208,8 +1252,10 @@
         isGroupKind && joinDeadline
           ? new Date(joinDeadline).toISOString()
           : null,
-      extracted_missions: extractedMissionsParam,
-      extracted_resources: extractedResourcesParam,
+      // The rows of a wish with a plan are the plan's; this form only shows them.
+      ...(plan
+        ? {}
+        : { extracted_missions: extractedMissionsParam, extracted_resources: extractedResourcesParam }),
       ai_meta: aiMeta,
       // the wish's pace, only when the owner chose one
       ...(restimeTouched || restime !== 'feh' ? { restime } : {})
@@ -1312,6 +1358,63 @@
     return () => clearTimeout(timer);
   });
 
+  /**
+   * "Plan it together": the list Lev read gets a link that others fill in, before anything
+   * is published (PLAN_LIVING_WISH C2). With an account the wish is saved as a draft and
+   * its own page opens on the plan; a guest gets the plan by itself, to keep once they
+   * sign up. Pressed before there is anything to plan, it leads to the writing.
+   */
+  async function planTogether() {
+    if (planning) return;
+    wantsPlan = true;
+    if (!bodyOk) {
+      // The banner is far below the writing, so its words come along.
+      toast.info($t('concierge.new.together.first'));
+      return focusRequiredField('body');
+    }
+    planning = true;
+    // An autosave on its way holds the draft for a moment.
+    for (let i = 0; draftSaving && i < 40; i++) await new Promise((resolve) => setTimeout(resolve, 200));
+    const questions = extractedHints.filter((h) => h.kind === 'question').map((h) => h.text);
+    /** @type {{ ok: boolean, path?: string, reason?: string, manage?: string | null }} */
+    let r = { ok: false };
+    if (anon) r = await planCall({ op: 'start', lang: $locale, ...guestPlan(questions) });
+    else if (await saveDraft({ quiet: true })) r = await planCall({ op: 'together', wish: draftId, questions, lang: $locale });
+    if (!r.ok || !r.path) {
+      planning = false;
+      toast.error($t(r.reason === 'limited' ? 'concierge.new.together.limited' : 'concierge.new.together.failed'));
+      return;
+    }
+    if (r.manage) rememberManage(r.path.split('/').pop() ?? '', r.manage);
+    // The wish is in the plan now; kept here too, it would come back as a second one.
+    if (anon && restoredGuestDraft) clearGuestDraft();
+    track('plan_start', { via: 'concierge', guest: anon });
+    await goToPath(r.path);
+  }
+
+  /** What a guest's plan starts from: the list on the screen, or the text while Lev has not read it. */
+  function guestPlan(/** @type {string[]} */ questions) {
+    const text = htmlToText(body);
+    if (!extractedMissions.length && !extractedResources.length) return { text };
+    const row = (/** @type {'work' | 'thing'} */ kind) => (/** @type {{ name: string, imp: string }} */ x) => ({
+      kind,
+      name: x.name.slice(0, 200),
+      must: x.imp === 'must'
+    });
+    const goBy = finnishDate || startDate;
+    return {
+      plan: {
+        title: (title.trim() || bodyText).slice(0, 80),
+        summary: text.slice(0, 1500),
+        currency: rikmaCurrency() ?? DEFAULT_CURRENCY,
+        ...(location.location_hint?.trim() ? { place: location.location_hint.trim().slice(0, 80) } : {}),
+        ...(goBy ? { goBy } : {}),
+        rows: [...extractedMissions.map(row('work')), ...extractedResources.map(row('thing'))].filter((x) => x.name.trim().length > 1).slice(0, 60),
+        questions: questions.filter((q) => q.trim().length > 3).slice(0, 10).map((q) => ({ ask: q.slice(0, 200) }))
+      }
+    };
+  }
+
   /** @returns {Promise<boolean>} whether the wish went out */
   async function publish() {
     if (!isReady) return false;
@@ -1353,12 +1456,15 @@
       const matching = fetch('/api/action', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          actionKey: 'matchRatson',
-          params: { ratsonId, mode: 'keyword' }
-        })
+        body: JSON.stringify(
+          // What Lev matched here was for its own reading of the text. A plan's rows
+          // are matched from the saved wish.
+          plan
+            ? { actionKey: 'refreshWishMatches', params: { ratsonId, rematch: true } }
+            : { actionKey: 'matchRatson', params: { ratsonId, mode: 'keyword' } }
+        )
       }).catch((err) =>
-        console.warn('[concierge/new] matchRatson dispatch failed:', err)
+        console.warn('[concierge/new] matching dispatch failed:', err)
       );
       await Promise.race([
         matching,
@@ -1971,6 +2077,30 @@
             {/each}
           </div>
 
+          <!-- PLANNING TOGETHER — still the first step, just before they go on; at the top it crowded the opening -->
+          <div class="together anim anim-d4" class:together-on={wantsPlan || !!plan?.path}>
+            <span class="seed-icon"><EntityIcon kind="community" size={20} /></span>
+            <div class="together-txt">
+              <h2>{$t(plan?.path ? 'concierge.new.together.onTitle' : 'concierge.new.together.title')}</h2>
+              <p>
+                {$t(
+                  plan?.path
+                    ? 'concierge.plan.note'
+                    : wantsPlan && !bodyOk
+                      ? 'concierge.new.together.first'
+                      : 'concierge.new.together.body'
+                )}
+              </p>
+            </div>
+            {#if plan?.path}
+              <a class="btn-ghost" href={plan.path}>{$t('concierge.plan.open')}</a>
+            {:else}
+              <button type="button" class={wantsPlan && bodyOk ? 'btn-jewel' : 'btn-ghost'} disabled={planning || publishing} onclick={planTogether}
+                >{$t(planning ? 'concierge.new.together.busy' : 'concierge.new.together.go')}</button
+              >
+            {/if}
+          </div>
+
           <!-- PUBLISH BAR -->
           <div class="publish-bar" class:publish-bar-ready={formReady}>
             <div
@@ -2073,16 +2203,16 @@
                     : $t('concierge.new.saveDraft')}</button
                 >
                 <button
-                  class="btn-jewel pub-btn"
+                  class={['pub-btn', wantsPlan && !plan ? 'btn-ghost' : 'btn-jewel']}
                   disabled={!isReady}
                   onclick={publish}
-                  style="opacity:{isReady ? 1 : 0.5};background:{isReady
+                  style={wantsPlan && !plan ? undefined : `opacity:${isReady ? 1 : 0.5};background:${isReady
                     ? 'linear-gradient(135deg,var(--cg-g-metal-a),var(--cg-g-metal-b) 30%,var(--cg-g-metal-c) 60%,var(--cg-g-metal-d))'
-                    : 'linear-gradient(135deg,var(--cg-g-pinkd),var(--cg-g-pink))'};color:{isReady
+                    : 'linear-gradient(135deg,var(--cg-g-pinkd),var(--cg-g-pink))'};color:${isReady
                     ? 'var(--cg-on-metal)'
-                    : 'var(--cg-on-cta)'};text-shadow:{isReady
+                    : 'var(--cg-on-cta)'};text-shadow:${isReady
                     ? '1px 1px 0 var(--cg-on-metal-glow)'
-                    : 'none'}"
+                    : 'none'}`}
                   >{anon
                     ? $t('concierge.new.publishRegister')
                     : publishing
@@ -2166,7 +2296,7 @@
             </span>
           </div>
 
-          {#if extracting}
+          {#if extracting && !plan}
             <div
               style="padding:14px 12px;border-radius:10px;background:rgb(var(--cg-fg-rgb) / calc(.02 * var(--cg-fg-k)));border:1px dashed rgb(var(--cg-fg-rgb) / calc(.08 * var(--cg-fg-k)));font-family:'Bellefair',serif;font-size:12.5px;color:var(--cg-muted);line-height:1.55;text-align:center"
             >
@@ -2182,13 +2312,14 @@
                     {$t('concierge.new.lev.missions')}
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:5px">
-                    {#each extractedMissions as m (m.name)}
+                    {#each extractedMissions as m, i (i)}
+                      {@const taken = plan?.taken.includes(`m:${i}`)}
                       <span
-                        class="chip {m.imp}"
+                        class="chip {taken ? '' : m.imp}"
                         style="font-size:11.5px;padding:3px 9px"
                       >
                         <span class={gemCls(m.imp)} style="width:5px;height:5px"
-                        ></span>{m.name}
+                        ></span>{m.name}{#if taken}<span style="opacity:.75">&nbsp;· {$t('concierge.plan.taken')}</span>{/if}
                       </span>
                     {/each}
                   </div>
@@ -2200,17 +2331,26 @@
                     {$t('concierge.new.lev.resources')}
                   </div>
                   <div style="display:flex;flex-wrap:wrap;gap:5px">
-                    {#each extractedResources as r (r.name)}
+                    {#each extractedResources as r, i (i)}
+                      {@const taken = plan?.taken.includes(`r:${i}`)}
                       <span
-                        class="chip {r.imp}"
+                        class="chip {taken ? '' : r.imp}"
                         style="font-size:11.5px;padding:3px 9px"
                       >
                         <span class={gemCls(r.imp)} style="width:5px;height:5px"
-                        ></span>{r.name}
+                        ></span>{r.name}{#if taken}<span style="opacity:.75">&nbsp;· {$t('concierge.plan.taken')}</span>{/if}
                       </span>
                     {/each}
                   </div>
                 </div>
+              {/if}
+              {#if plan}
+                <p style="font-family:'Bellefair',serif;font-size:12.5px;color:var(--cg-muted);line-height:1.55;margin:0">
+                  {$t('concierge.plan.note')}
+                  {#if plan.path}
+                    <a href={plan.path} style="color:var(--cg-goldhi);text-decoration:underline">{$t('concierge.plan.open')}</a>
+                  {/if}
+                </p>
               {/if}
             </div>
           {:else if bodyText.length > 0}
@@ -4352,6 +4492,47 @@
   }
 
   /* ── Customer track: welcome after signup + the automatic send ── */
+  /* planning with others: the last thing on the first step, right above publishing */
+  .together {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 32px;
+    padding: 16px 22px;
+    border: 1px solid rgb(var(--cg-mint-rgb) / 0.3);
+    border-radius: 22px;
+    background: rgb(var(--cg-mint-rgb) / 0.05);
+  }
+  .together + .publish-bar {
+    margin-top: 16px;
+  }
+  .together-on {
+    border-color: rgb(var(--cg-goldhi-rgb) / 0.55);
+    background: rgb(var(--cg-amber-rgb) / 0.12);
+  }
+  .together-txt {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+  .together h2 {
+    margin: 0;
+    background: none;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cg-ink);
+  }
+  .together p {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--cg-ink2);
+  }
+  .together .btn-ghost {
+    border-color: rgb(var(--cg-mint-rgb) / 0.45);
+    color: var(--cg-ink);
+  }
   .welcome-note {
     display: flex;
     align-items: flex-start;

@@ -117,7 +117,9 @@
           id: m.id,
           name: m.name,
           hours: m.hoursEst ?? 0,
-          imp: m.importance === 'must' ? 'must' : 'nice'
+          imp: m.importance === 'must' ? 'must' : 'nice',
+          taken: !!m.taken,
+          off: !!m.off
         }))
       : MOCK_MISSIONS
   );
@@ -127,10 +129,15 @@
           id: r.id,
           name: r.name,
           qty: r.quantityEst ?? 1,
-          imp: r.importance === 'must' ? 'must' : 'nice'
+          imp: r.importance === 'must' ? 'must' : 'nice',
+          taken: !!r.taken,
+          off: !!r.off
         }))
       : MOCK_RESOURCES
   );
+  /** What a supplier may offer on: the parts nobody does yet. */
+  const OPEN_MISSIONS = $derived(MISSIONS.filter((m) => !m.taken && !m.off));
+  const OPEN_RESOURCES = $derived(RESOURCES.filter((r) => !r.taken && !r.off));
   const VALUES = $derived(
     data?.wish ? (data.wish.values ?? []) : MOCK_VALUES
   );
@@ -398,11 +405,11 @@
           <div>
             <div class="extcol-lbl">{$t('concierge.wp.missions')}</div>
             <div class="chips">
-              {#each MISSIONS as m (m.name)}
-                <span class="chip {m.imp}">
+              {#each MISSIONS.filter((m) => !m.off) as m, i (i)}
+                <span class="chip {m.taken ? '' : m.imp}">
                   <span class={gemCls(m.imp)} style="width:6px;height:6px"
                   ></span>
-                  {m.name} · <span style="opacity:.7">{$t('concierge.wp.hours_short', { count: m.hours })}</span>
+                  {m.name}{#if m.taken || m.hours}&nbsp;· <span style="opacity:.7">{m.taken ? $t('concierge.plan.taken') : $t('concierge.wp.hours_short', { count: m.hours })}</span>{/if}
                 </span>
               {/each}
             </div>
@@ -410,12 +417,12 @@
           <div>
             <div class="extcol-lbl">{$t('concierge.wp.resources')}</div>
             <div class="chips">
-              {#each RESOURCES as r (r.name)}
-                <span class="chip {r.imp}">
+              {#each RESOURCES.filter((r) => !r.off) as r, i (i)}
+                <span class="chip {r.taken ? '' : r.imp}">
                   <span class={gemCls(r.imp)} style="width:6px;height:6px"
                   ></span>
                   {r.name}
-                  {r.qty ? `· ×${r.qty}` : ''}
+                  {r.taken ? `· ${$t('concierge.plan.taken')}` : r.qty ? `· ×${r.qty}` : ''}
                 </span>
               {/each}
             </div>
@@ -588,10 +595,10 @@
       </div>
       <p class="ofr-intro">{$t('concierge.pub.ofr_intro')}</p>
 
-      {#if MISSIONS.length}
+      {#if OPEN_MISSIONS.length}
         <div class="ofr-section-lbl">{$t('concierge.wp.missions')}</div>
         <div class="ofr-chips">
-          {#each MISSIONS as m (m.name)}
+          {#each OPEN_MISSIONS as m, i (i)}
             <button
               class="ofr-chip {offerSelected.has(String(m.id ?? m.name)) ? 'ofr-chip--sel' : ''}"
               onclick={() => toggleMission(String(m.id ?? m.name))}
@@ -603,10 +610,10 @@
         </div>
       {/if}
 
-      {#if RESOURCES.length}
+      {#if OPEN_RESOURCES.length}
         <div class="ofr-section-lbl" style="margin-top:12px">{$t('concierge.wp.resources')}</div>
         <div class="ofr-chips">
-          {#each RESOURCES as r (r.name)}
+          {#each OPEN_RESOURCES as r, i (i)}
             <button
               class="ofr-chip {offerResourceSelected.has(String(r.id ?? r.name)) ? 'ofr-chip--sel' : ''}"
               onclick={() => toggleResource(String(r.id ?? r.name))}

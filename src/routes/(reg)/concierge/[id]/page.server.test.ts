@@ -17,6 +17,9 @@ vi.mock('$lib/server/ai/enrichWish', () => ({
   EMPTY_ENRICHMENT: { skills: [], missions: [], people: [], resources: [], products: [] }
 }));
 vi.mock('$lib/server/ai/extractWish', () => ({ extractWish: vi.fn() }));
+const planOnWish = vi.hoisted(() => vi.fn(async (): Promise<any> => null));
+vi.mock('$lib/server/wishPlan/store', () => ({ planOnWish }));
+vi.mock('$lib/server/wishPlan/store.js', () => ({ planOnWish }));
 vi.mock('$env/dynamic/private', () => ({ env: { GEMINI_API_KEY: 'test' } }));
 vi.mock('$lib/server/concierge/bell', () => ({ loadBell: async () => [] }));
 vi.mock('$lib/server/concierge/externalConfig', () => ({
@@ -205,5 +208,36 @@ describe('/concierge/[id] loader — what the owner chose to hide (C-10)', () =>
       return wishNode({}, [p('1')]);
     });
     expect(((await load(event())) as any).proposals).toHaveLength(1);
+  });
+});
+
+describe('/concierge/[id] loader: a draft', () => {
+  const plan = { session: '9', taken: ['m:0'], off: [] };
+  beforeEach(() => {
+    sendToSer.mockReset();
+    planOnWish.mockReset().mockResolvedValue(null);
+  });
+
+  it('is finished in the composer when nobody plans it', async () => {
+    answer(wishNode({ status_ratson: 'draft' }));
+    await expect(load(event())).rejects.toMatchObject({ status: 302, location: '/concierge/new?draft=16' });
+  });
+
+  it('opens on its plan when people plan it together, and looks for nobody', async () => {
+    const { enrichWish } = await import('$lib/server/ai/enrichWish');
+    vi.mocked(enrichWish).mockClear();
+    const board = { key: '9.abc', role: 'owner' };
+    planOnWish.mockResolvedValue({ path: '/plan/9.abc', names: { 'm:0': 'Noa' }, board });
+    answer(wishNode({ status_ratson: 'draft', ai_meta: { plan } }));
+    const data = (await load(event())) as any;
+    expect(data.wish).toMatchObject({ status: 'draft', plan: { board, mine: true, taken: ['m:0'], names: { 'm:0': 'Noa' } } });
+    expect(data.proposals).toEqual([]);
+    expect(enrichWish).not.toHaveBeenCalled();
+  });
+
+  it('goes back to the composer once its link was closed', async () => {
+    planOnWish.mockResolvedValue({ path: null, names: {}, board: null });
+    answer(wishNode({ status_ratson: 'draft', ai_meta: { plan } }));
+    await expect(load(event())).rejects.toMatchObject({ location: '/concierge/new?draft=16' });
   });
 });

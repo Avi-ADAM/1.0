@@ -30,6 +30,11 @@ describe('wishGaps', () => {
     expect(wishGaps({ extractedMissions, extractedResources, proposals }).map((x) => x.key)).toEqual(['13', '21']);
   });
 
+  it('a part someone from the plan already does is not looked for, and the others keep their place', () => {
+    const gaps = wishGaps({ extractedMissions: [{ id: '7', name: 'A' }, { id: '8', name: 'B' }], extractedResources: [{ id: '9', name: 'C' }], held: new Set(['m:0', 'r:0']) });
+    expect(gaps.map((g) => [g.name, g.idx])).toEqual([['B', 1]]);
+  });
+
   it('an invited provider holds a BOM line named after the part — that part is taken', () => {
     const recipeMissions = [
       { id: '70', attributes: { notes: 'assembly', assignedMember: { data: { id: '256' } }, pendm: { data: null } } },

@@ -67,6 +67,7 @@ const PAGES = [
   { path: '/availiableResorce', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.90', changefreq: 'daily' },
   { path: '/gift', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.90', changefreq: 'daily' },
   { path: '/demand', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.90', changefreq: 'daily' },
+  { path: '/plan/new', lastmod: '2026-12-23T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
   { path: '/quorum', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'weekly' },
 
   // Explanatory pages

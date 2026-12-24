@@ -35,6 +35,7 @@ import {
   type WishPlace
 } from '../../concierge/localMatch.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { heldRows, rowKey } from '$lib/wishPlan/link.js';
 
 export const W = {
   text: 0.45,
@@ -129,10 +130,12 @@ export type WishFacts = Parameters<typeof scoreCandidate>[1];
  * What matching needs from a saved wish: its plan rows as needs, its place, its
  * category labels (the AI's, and any linked Category) and its values. Shared
  * with offerNewProductsToWishes so a new supplier is scored exactly like a
- * wish's own matching run.
+ * wish's own matching run. A row someone from the wish's plan already does is
+ * not a need; the others keep their positions.
  */
 export function wishFactsOf(ratAttrs: any): WishFacts {
   const aiMeta = ratAttrs?.ai_meta && typeof ratAttrs.ai_meta === 'object' ? ratAttrs.ai_meta : {};
+  const held = heldRows(aiMeta);
   return {
     needs: [
       ...(ratAttrs?.extracted_missions ?? []).map((m: any, idx: number) => ({
@@ -145,7 +148,7 @@ export function wishFactsOf(ratAttrs: any): WishFacts {
         isResource: true,
         idx
       }))
-    ].filter((n: WishNeed) => n.name.trim().length > 0),
+    ].filter((n: WishNeed) => n.name.trim().length > 0 && !held.has(rowKey(n.isResource ? 'resource' : 'mission', n.idx))),
     place: {
       lat: ratAttrs?.lat ?? null,
       lng: ratAttrs?.lng ?? null,

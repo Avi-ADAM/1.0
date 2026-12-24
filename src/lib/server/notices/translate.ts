@@ -25,7 +25,7 @@ const parser = parserDefault({ customModifiers });
 // (PLAN_EN_READINESS stage 4.1); `shop` holds the order notes the server
 // writes and the shop screens render. Both are platform words, in five
 // locales, so they belong here rather than in a `{ he, en }` object.
-const files = import.meta.glob('../../translations/*/{notices,lev,common,server,shop}.json', {
+const files = import.meta.glob('../../translations/*/{notices,lev,common,server,shop,wishPlan}.json', {
   eager: true,
   import: 'default'
 }) as Record<string, Record<string, unknown>>;

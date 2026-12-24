@@ -227,6 +227,7 @@
     <!-- The other side of the same concierge: whoever answers these wishes. -->
     <a href="/join/supplier" class="mfy-link mfy-supplier">{$t('madeForYou.final.supplier')}</a>
     <a href="/ask-your-agent" class="mfy-link mfy-supplier">{$t('agentPages.found.other')}</a>
+    <a href="/plan/new" class="mfy-link mfy-supplier">{$t('agentPages.plan')}</a>
   </section>
 </main>
 

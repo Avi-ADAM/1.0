@@ -98,6 +98,12 @@ describe('beforeSend', () => {
     });
     expect(p).toEqual({ url: '/signup', referrer: 'https://agreement.1lev1.com/hascama' });
   });
+
+  it('never sends the key of a page only its link opens, nor what the page is called', () => {
+    const key = `12.${'a'.repeat(43)}`;
+    expect(beforeSend('pageview', { url: `/plan/${key}?gap=w1`, referrer: '', title: 'Dana’s party' })).toEqual({ url: '/plan/:key', referrer: '', title: '' });
+    expect(beforeSend('pageview', { url: '/plan/new', title: 'What it takes' })).toEqual({ url: '/plan/new', title: 'What it takes' });
+  });
 });
 
 describe('loadPulse', () => {

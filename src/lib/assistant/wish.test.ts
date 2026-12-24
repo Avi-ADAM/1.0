@@ -21,7 +21,7 @@ const proposals = [
 describe('wish as a list', () => {
   it('knows which rows someone already answered (by position; dismissed ones do not count)', () => {
     const c = committedRows(proposals);
-    expect([...c.missions]).toEqual([1]);
+    expect([...c.missions.keys()]).toEqual([1]);
     const s = wishToState(ratson, proposals);
     expect(s.items.map((i) => [i.key, i.label, !!i.committed, i.spec?.idx])).toEqual([
       ['w1', 'צלם', false, 0],

@@ -33,6 +33,7 @@ import { buildWishLink } from '../../lib/concierge/wishLink';
 import { isLocale } from '../../lib/i18n/locales.js';
 import { detectGaps } from '../../lib/server/concierge/coverage';
 import { needsOf, proposalsFromRaw } from '../../lib/server/concierge/externalView';
+import { heldRows, rowKey } from '../../lib/wishPlan/link.js';
 import { env } from '$env/dynamic/private';
 
 const SITE = 'https://www.1lev1.com';
@@ -363,6 +364,7 @@ export function shapeWishDetails(data: any, viewerId: string) {
     return { ...base, visible: true };
   }
 
+  const held = heldRows(a.ai_meta);
   return {
     ...base,
     visible: true,
@@ -374,7 +376,7 @@ export function shapeWishDetails(data: any, viewerId: string) {
       ? {
           place: a.isOnline ? 'online' : text(a.location_hint) || null,
           openNeeds: detectGaps(
-            needsOf(a.extracted_missions ?? [], a.extracted_resources ?? []),
+            needsOf(a.extracted_missions ?? [], a.extracted_resources ?? [], held),
             a.ai_meta?.enrichment ?? {},
             proposalsFromRaw(proposals),
             { lat: a.lat ?? null, lng: a.lng ?? null, radius: a.radius ?? null, isOnline: !!a.isOnline }
@@ -383,17 +385,20 @@ export function shapeWishDetails(data: any, viewerId: string) {
             .map((n) => ({ key: n.key, name: n.name, importance: n.importance }))
         }
       : {}),
-    missionsNeeded: (a.extracted_missions ?? []).map((m: any) => ({
+    missionsNeeded: (a.extracted_missions ?? []).map((m: any, i: number) => ({
       id: String(m?.id ?? ''),
       name: text(m?.name),
       importance: text(m?.importance) || null,
-      hoursEstimate: m?.hoursEst ?? null
+      hoursEstimate: m?.hoursEst ?? null,
+      // Someone from the plan already does it: nobody else is looked for.
+      ...(held.has(rowKey('mission', i)) ? { taken: true } : {})
     })),
-    resourcesNeeded: (a.extracted_resources ?? []).map((r: any) => ({
+    resourcesNeeded: (a.extracted_resources ?? []).map((r: any, i: number) => ({
       id: String(r?.id ?? ''),
       name: text(r?.name),
       importance: text(r?.importance) || null,
-      quantityEstimate: r?.quantityEst ?? null
+      quantityEstimate: r?.quantityEst ?? null,
+      ...(held.has(rowKey('resource', i)) ? { taken: true } : {})
     })),
     proposals: proposals.map((p) => {
       const pa = p?.attributes ?? {};

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { scoreCandidate } from './matchRatson';
+import { scoreCandidate, wishFactsOf } from './matchRatson';
 import { productPlace } from '../../concierge/localMatch';
 
 const TIBERIAS = { lat: 32.7922, lng: 35.5312 };
@@ -69,5 +69,16 @@ describe('matchRatson scoreCandidate', () => {
     // The same words in the name still rank above keywords alone.
     const named = scoreCandidate(cand('משלוח עד הבית, מצרכים, קניות לשבוע', place), wish)!;
     expect(named.textScore).toBeGreaterThan(s.textScore);
+  });
+});
+
+describe('a wish developed in a plan', () => {
+  it('looks for nobody for a row someone already does, and the rest keep their positions', () => {
+    const facts = wishFactsOf({
+      extracted_missions: [{ name: 'DJ' }, { name: 'Photos' }],
+      extracted_resources: [{ name: 'Sound' }],
+      ai_meta: { plan: { session: '9', taken: ['m:0'], off: ['r:0'] } }
+    });
+    expect(facts.needs).toEqual([{ name: 'Photos', isResource: false, idx: 1 }]);
   });
 });

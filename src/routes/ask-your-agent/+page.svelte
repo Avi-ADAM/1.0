@@ -49,6 +49,7 @@
     </div>
   {/snippet}
   {#snippet extra()}
+    <p><a href="/plan/new">{$t('agentPages.plan')}</a></p>
     <h2>{$t('agentPages.ask.botTitle')}</h2>
     <p>{$t('agentPages.ask.botBody')}</p>
     <p class="ap-pre ap-code" dir="ltr">{linkFormat}</p>

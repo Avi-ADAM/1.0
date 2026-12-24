@@ -6,12 +6,16 @@
  * the edited `extracted_missions` / `extracted_resources` components back onto
  * the Ratson via `100updateRatson`.
  *
+ * A wish developed in a plan takes the plan along (`planFollowsWish`): the list is
+ * one, wherever it is edited.
+ *
  * Owner-only. Re-matching is left to the caller (fire `matchRatson` after a
  * meaningful edit) so a single keystroke fix doesn't trigger a match sweep.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { planFollowsWish } from '$lib/server/wishPlan/store.js';
 
 type ExtractedMissionInput = {
   name: string;
@@ -85,6 +89,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     context.jwt,
     context.fetch
   );
+  await planFollowsWish(String(ratsonId), ratsonNode.attributes?.ai_meta, { strapi, fetch: context.fetch ?? fetch });
 
   return {
     success: true,

@@ -1,0 +1,188 @@
+{
+  "page": {
+    "kicker": "Qué hace falta para que ocurra",
+    "by": "Antes del {{date}}",
+    "estimate": "Una estimación, no un presupuesto. Nadie se ha comprometido aún con este precio.",
+    "noRange": "Aún no hay precios.",
+    "unpriced1": "Una línea aún no tiene precio.",
+    "unpriced": "{{count}} líneas aún no tienen precio.",
+    "first": "El margen se ha reducido. Empezó en {{range}}.",
+    "sketch": "Una idea para pensar, no un plano de obra.",
+    "ownTitle": "¿Tienes una idea propia?",
+    "ownBody": "Escribe qué quieres que ocurra y obtén una página como esta: qué hace falta, cuánto puede costar y qué falta todavía."
+  },
+  "missing": {
+    "title": "Todavía falta",
+    "answer1": "una respuesta",
+    "answers": "{{count}} respuestas",
+    "hand1": "alguien para una cosa",
+    "hands": "alguien para {{count}} cosas",
+    "choice": "elegir entre las opciones",
+    "none": "Está todo completo. Ya se puede empezar."
+  },
+  "options": {
+    "title": "Hay más de una manera",
+    "choose": "Elegir esta manera",
+    "chosen": "La manera elegida",
+    "unchoose": "Volver a abrir la elección"
+  },
+  "questions": {
+    "title": "Qué hay que averiguar",
+    "answered": "Qué sabemos ya"
+  },
+  "rows": {
+    "title": "Qué hay que hacer y traer",
+    "extras": "Extras opcionales"
+  },
+  "gap": {
+    "who": "Quién puede saberlo: {{who}}",
+    "how": "Cómo averiguarlo: {{how}}",
+    "blocks": "Esperan la respuesta: {{names}}",
+    "answeredBy": "La respuesta vendrá de: {{name}}",
+    "hours": "Horas: {{count}}",
+    "quantity": "Cantidad: {{count}}",
+    "waits": "Espera una respuesta",
+    "taken": "{{name}} se encarga",
+    "found": "Se encontró a alguien a través del concierge",
+    "answered": "Ya hay una oferta para esta línea, así que solo se cambia de nombre o se quita en la página de la petición.",
+    "waiting1": "Una respuesta espera a quienes organizan",
+    "waitingMany": "{{count}} respuestas esperan a quienes organizan"
+  },
+  "who": {
+    "skilled": "Requiere experiencia",
+    "licensed": "Solo profesionales con licencia"
+  },
+  "basis": {
+    "guess": "Una suposición",
+    "said": "Lo dijo alguien que participa",
+    "published": "Precio publicado",
+    "confirmed": "Confirmado por un profesional"
+  },
+  "act": {
+    "answer": "Tengo la respuesta",
+    "me": "Me encargo yo",
+    "someone": "Conozco a alguien",
+    "ask": "Preguntar a alguien"
+  },
+  "form": {
+    "answerLabel": "La respuesta",
+    "meLabel": "¿Algo que deban saber? (opcional)",
+    "someoneLabel": "¿Quién es y por qué encaja?",
+    "name": "Nombre de pila",
+    "contact": "Teléfono o correo",
+    "contactNote": "Solo lo ven quienes organizan.",
+    "licensed": "Esta parte requiere licencia. Escribe cuál tienes. Nosotros no la comprobamos.",
+    "send": "Enviar a quienes organizan",
+    "cancel": "Cancelar",
+    "sent": "Gracias. Ya espera a quienes organizan.",
+    "own": "Empezar mi propio plan"
+  },
+  "err": {
+    "text": "Falta el texto.",
+    "name": "Falta el nombre.",
+    "contact": "Añade una forma de contacto.",
+    "full": "Aquí ya esperan muchas respuestas. Inténtalo cuando las hayan leído.",
+    "gone": "Esta línea ya no está en el plan. Actualiza la página.",
+    "limited": "Demasiados intentos. Espera un poco y vuelve a probar.",
+    "failed": "No se ha guardado. Inténtalo de nuevo.",
+    "copy": "No se pudo copiar. Selecciona el texto y cópialo."
+  },
+  "ask": {
+    "title": "El mensaje, cámbialo como quieras",
+    "tip": "Preguntar a una persona funciona mejor que escribir a todo un grupo.",
+    "msgQuestion": "Hola, estamos con \"{{title}}\" y nos falta una cosa: {{gap}}\nPuedes responder aquí, sin registrarte:",
+    "msgRow": "Hola, estamos con \"{{title}}\" y buscamos a alguien que se encargue de: {{gap}}\nTodos los detalles están aquí, sin registrarte:",
+    "msgAll": "Estamos con \"{{title}}\". Aquí se ve qué sabemos y qué falta. Puedes completar una parte, sin registrarte:",
+    "whatsapp": "Enviar por WhatsApp",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "close": "Cerrar"
+  },
+  "owner": {
+    "share": "Enviar todo el plan",
+    "keepTitle": "Este plan aún no está en una cuenta",
+    "keepBody": "Se borrará el {{date}}. Si lo guardas en una cuenta, se conserva y te avisamos de cada respuesta.",
+    "keep": "Guardarlo en mi cuenta",
+    "kept": "El plan está en tu cuenta",
+    "signup": "Registrarme y guardarlo",
+    "login": "Ya tengo cuenta",
+    "offers": "Qué han ofrecido",
+    "putIn": "Añadir al plan",
+    "aside": "Ahora no",
+    "back": "Recuperar",
+    "takeOut": "Sacar",
+    "inPlan": "En el plan",
+    "assign": "He encontrado a alguien",
+    "clearAnswer": "Volver a abrir la pregunta",
+    "clearTaken": "Volver a buscar a alguien",
+    "edit": "Editar",
+    "name": "Nombre",
+    "low": "Precio desde",
+    "high": "hasta",
+    "save": "Guardar",
+    "remove": "Quitar del plan",
+    "removed": "Quitado del plan",
+    "addTitle": "Añadir al plan",
+    "addQuestion": "Una pregunta",
+    "addWork": "Un trabajo",
+    "addThing": "Algo que traer",
+    "why": "¿Por qué importa? (opcional)",
+    "add": "Añadir",
+    "conflict": "Alguien ha añadido algo entretanto. Esta es la nueva versión, inténtalo otra vez.",
+    "wish": "Encontrar gente con 1💗1",
+    "wishBody": "Toda la lista se abre como borrador de petición en el concierge. Buscamos gente solo para las líneas que aún no tienen a nadie. No se publica nada hasta que lo publiques tú.",
+    "wishLive": "Es la misma lista que en tu petición del concierge. Un cambio en una se ve en la otra.",
+    "wishDo": "Abrir un borrador de petición",
+    "wishOpen": "Ir a la petición",
+    "chooseFirst": "Primero elige una de las maneras.",
+    "nothingLeft": "El plan aún no tiene nada que hacer ni que traer.",
+    "close": "Cerrar el enlace",
+    "closeSure": "Una vez cerrado, nadie podrá volver a abrir este plan, tú tampoco. ¿Cerrarlo?"
+  },
+  "agent": {
+    "title": "Responder con un agente de IA",
+    "body": "Pega el enlace de esta página en tu agente y pregúntale cómo puedes ayudar. Un agente que no esté conectado a 1lev1 puede crear un enlace con la respuesta escrita, y tú la envías:"
+  },
+  "new": {
+    "title": "Planeémoslo juntos · 1💗1",
+    "desc": "Escribe qué quieres que ocurra, envía un solo enlace a todos y descubrid juntos qué hace falta: quién hace qué, cuánto puede costar y qué falta todavía. Para responder no hay que registrarse.",
+    "h1": "Planeémoslo juntos",
+    "lead": "Una fiesta, una reforma, un viaje o un huerto comunitario. Escribe qué quieres que ocurra, envía un solo enlace a quienes participan y descubrid juntos qué hace falta de verdad.",
+    "label": "¿Qué quieres que ocurra?",
+    "placeholder": "Una fiesta de fin de curso para la clase, 60 niños y padres, a principios de julio, con comida y música",
+    "start": "Empezar a planear",
+    "note": "Sigues en nuestro concierge. No hace falta una cuenta para empezar, y no se publica nada hasta que lo publiques tú.",
+    "howTitle": "Cómo funciona",
+    "how": {
+      "writeTitle": "Escribe lo que quieres",
+      "writeBody": "Bastan unas frases. Recibes una lista de lo que hay que hacer, lo que hay que traer y lo que falta por averiguar.",
+      "sendTitle": "Envía un enlace",
+      "sendBody": "A la familia, a los vecinos, a los demás padres. Cada persona responde lo que sabe o se ofrece a encargarse de algo, sin registrarse. Tú decides qué entra en la lista.",
+      "seeTitle": "Busca lo que queda",
+      "seeBody": "Cuando la lista está clara, puedes publicarla en el concierge. Buscamos gente solo para lo que aún no hace nadie."
+    },
+    "example": {
+      "title": "Un ejemplo, a mitad de la planificación",
+      "name": "Fiesta de fin de curso de la clase",
+      "question": "¿Dónde será?",
+      "answer": "En el patio del colegio",
+      "work": "Traer las mesas y devolverlas",
+      "who": "Noa",
+      "thing": "Altavoces y un micrófono",
+      "open": "Aún nadie lo trae"
+    },
+    "mine": "Mis planes",
+    "agentTitle": "Con tu propio agente de IA",
+    "agentLead": "Un agente conectado a 1lev1 puede mirar fotos, dividir la idea en partes, buscar precios y abrir la página, dejando como preguntas abiertas lo que no pudo saber.",
+    "agentPrompt": "Quiero que esto ocurra: {{need}}\nAyúdame a dividirlo: qué hay que hacer y qué hay que traer, un margen de precio para cada parte y en qué se basa, y qué falta por averiguar. Pregúntame lo que falte. Lo que no sepamos queda como pregunta abierta. Al terminar, abre un plan compartido en 1lev1 (startWishPlan) y dame el enlace.",
+    "agentCopy": "Copiar para mi agente",
+    "agentCopied": "Copiado. Pégalo en tu agente.",
+    "agentConnect": "Cómo conectar un agente a 1lev1"
+  },
+  "inWish": {
+    "title": "Planeando juntos",
+    "lead": "Esta es la lista del propio deseo. Quien tenga el enlace puede responder y ofrecer, y tú decides qué entra.",
+    "rest": "Las líneas del plan",
+    "closeSure": "Cuando lo cierres, nadie podrá abrir el enlace. La lista se queda en el deseo. ¿Cerrarlo?"
+  }
+}

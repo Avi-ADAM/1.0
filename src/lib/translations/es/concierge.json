@@ -1,6 +1,7 @@
 {
   "_review": true,
   "title": "Conserjería · 1💗1",
+  "plan_link": "¿Hacen falta más personas para que ocurra? Empieza un plan compartido",
   "my_overview": "Mi resumen",
   "wishes": "Deseos",
   "deals": "Acuerdos",
@@ -408,6 +409,16 @@
     "meta": {
       "title": "Una nueva solicitud al conserje · cuéntanos qué necesitas | 1💗1",
       "description": "Describe en una frase lo que necesitas. El conserje lo divide en misiones y recursos, una rikma de socios se forma a su alrededor y tú firmas lo que pagas."
+    },
+    "together": {
+      "title": "También puedes planearlo con otros",
+      "body": "Escribe qué necesitas y lo convertimos en una lista con un enlace. Quien lo reciba puede responder, añadir y ofrecerse para algo, sin registrarse. Quien tenga el enlace puede leerlo todo, así que sin teléfonos ni direcciones.",
+      "first": "Primero escribe unas palabras sobre lo que necesitas y luego vuelve a pulsar.",
+      "go": "Planearlo juntos",
+      "busy": "Abriendo el plan…",
+      "onTitle": "Esto lo planeáis juntos",
+      "limited": "Aquí se han abierto muchos planes en poco tiempo. Inténtalo de nuevo dentro de un rato.",
+      "failed": "No hemos podido abrir el plan. Inténtalo de nuevo."
     }
   },
   "no_wishes_found_title": "No se encontraron deseos",
@@ -598,6 +609,18 @@
     "expired": "El deseo venció",
     "cancelled": "El deseo fue cancelado",
     "active": "Activo"
+  },
+  "plan": {
+    "note": "Es la misma lista que en tu plan. Un cambio en una se ve en la otra.",
+    "open": "Ir al plan",
+    "taken": "ya hay alguien",
+    "takenBy": "{{name}} se encarga",
+    "release": "Volver a buscar a alguien",
+    "draft": "En planificación",
+    "publishTitle": "¿La lista está lista?",
+    "publishBody": "Revisa los detalles y publica. Solo entonces empezamos a buscar gente para lo que falta.",
+    "publishGo": "Ir a los detalles y publicar",
+    "invite": "Envía un enlace a quienes participan. Pueden responder, añadir y ofrecerse para algo, sin registrarse. Quien tenga el enlace puede leer el deseo."
   },
   "wp": {
     "badge_auto": "Coincidencia automática",

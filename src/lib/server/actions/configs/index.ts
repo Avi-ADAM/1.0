@@ -67,6 +67,8 @@ import { agentTaskActions } from './agentTasks.js';
 import { playbookActions } from './playbooks.js';
 import { taskIssueActions } from './taskIssue.js';
 import { assistantActions } from './assistantSessions.js';
+import { wishPlanAnsweredConfig } from './wishPlanAnswered.js';
+import { saveWishFromPlanConfig } from './saveWishFromPlan.js';
 import { maagadActions } from './maagad.js';
 import { departurePricingActions } from './departurePricing.js';
 
@@ -407,6 +409,8 @@ export function registerAllActions(): void {
 
   // Assistant sessions — rikma import, living lists (PLAN_AI_SIGNUP_CONCIERGE)
   assistantActions.forEach(registerAction);
+  registerAction(wishPlanAnsweredConfig);
+  registerAction(saveWishFromPlanConfig);
   maagadActions.forEach(registerAction);
   // A departure's moving price (PLAN_POOL_PRODUCT §4.2)
   departurePricingActions.forEach(registerAction);

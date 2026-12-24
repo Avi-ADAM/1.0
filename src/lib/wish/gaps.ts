@@ -11,10 +11,14 @@
  *     two keys proposals have used (see `buildTotalLines` on the wish page); or
  *   - an assigned line of the product carries its name. An invitation proposal points at
  *     the BOM line it created, not at the extracted part, so the name is the only bridge
- *     from that line back to the plan.
+ *     from that line back to the plan; or
+ *   - someone from the plan it was developed in is already doing it (`heldRows`). That is
+ *     a name beside a row, not a commitment: it is simply not looked for.
  *
  * Pure: `materializeWish` and its tests share it.
  */
+
+import { rowKey } from '../wishPlan/link.js';
 
 export type GapKind = 'mission' | 'resource';
 
@@ -39,6 +43,8 @@ export interface WishGapsInput {
   /** The product's BOM lines as qid 168 returns them. */
   recipeMissions?: any[] | null;
   recipeResources?: any[] | null;
+  /** Rows nobody is looked for, by place (`heldRows` of the wish's `ai_meta`). */
+  held?: Set<string> | null;
 }
 
 const norm = (s: unknown) => String(s ?? '').trim().toLowerCase();
@@ -77,7 +83,7 @@ export function wishGaps(input: WishGapsInput): WishGap[] {
     (items ?? []).forEach((item, idx) => {
       const key = item?.id != null ? String(item.id) : '';
       if ((key && covered.has(key)) || covered.has(String(idx))) return;
-      if (names.has(norm(item?.name))) return;
+      if (names.has(norm(item?.name)) || input.held?.has(rowKey(kind, idx))) return;
       gaps.push({
         kind,
         key,

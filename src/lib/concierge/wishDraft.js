@@ -28,6 +28,8 @@ export const DRAFT_TTL_MS = 14 * 24 * 60 * 60 * 1000;
  * visitor typed there, waiting for /wish/new to pick it up as the title.
  */
 export const WISH_PREFILL_KEY = 'wishPrefill';
+/** The same, from /plan/new: what they want to plan together, for the text itself. */
+export const PLAN_PREFILL_KEY = 'planPrefill';
 
 /**
  * @typedef {Record<string, any> & { savedAt?: number, sendOnReturn?: boolean }} WishDraft

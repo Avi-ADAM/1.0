@@ -61,7 +61,7 @@ What a rikma gets:
 
 Joining the platform: one step - signing a short agreement (/hascama) to act by consent: creating, working and resolving disagreements only by mutual agreement. It protects the customer exactly as it protects whoever serves her. Not sure yet? A free 20-minute personal demo, with no commitment.
 
-Useful public pages: home /, the concierge /made-for-you, a new request /wish/new, asking through your own AI agent /ask-your-agent, letting AI agents find your business /get-found-by-ai, how it all connects (an animated map of request, rikma, missions, resources, product, income and split) /structure, who it is for /uses, why /why, vision /vision, partnership and fair split calculator /partnership, the agreement /hascama, FAQ /faq, shop /shop, demand pools /demand, plugin store /plugins, MCP /mcp, terms /terms, privacy /privacy.
+Useful public pages: home /, the concierge /made-for-you, a new request /wish/new, planning a request together with others, who complete the list by a link (starts in the concierge) /plan/new, asking through your own AI agent /ask-your-agent, letting AI agents find your business /get-found-by-ai, how it all connects (an animated map of request, rikma, missions, resources, product, income and split) /structure, who it is for /uses, why /why, vision /vision, partnership and fair split calculator /partnership, the agreement /hascama, FAQ /faq, shop /shop, demand pools /demand, plugin store /plugins, MCP /mcp, terms /terms, privacy /privacy.
 
 Contact: baruch@1lev1.com
 `;

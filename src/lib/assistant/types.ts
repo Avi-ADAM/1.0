@@ -8,6 +8,8 @@
  * the server, the review screen and the tests.
  */
 
+import type { PlanMeta } from '../wishPlan/types.js';
+
 export type AssistantKind = 'profile' | 'rikma' | 'wish';
 
 /**
@@ -20,7 +22,8 @@ export type ItemStatus = 'proposed' | 'kept' | 'dropped' | 'applied';
 
 export const PROFILE_GROUPS = ['skills', 'roles', 'methods', 'vallues', 'missions', 'resources'] as const;
 export const RIKMA_GROUPS = ['products', 'rikmaMissions', 'rikmaResources', 'partners'] as const;
-export const WISH_GROUPS = ['wishMissions', 'wishResources'] as const;
+/** `wishQuestions`: what still has to be found out — a living wish only ($lib/wishPlan). */
+export const WISH_GROUPS = ['wishMissions', 'wishResources', 'wishQuestions'] as const;
 
 export type ProfileGroup = (typeof PROFILE_GROUPS)[number];
 export type RikmaGroup = (typeof RIKMA_GROUPS)[number];
@@ -72,7 +75,7 @@ export interface AssistantItem {
   /** Kind-specific details: price, kindOf, hours, skills, holder, recipe… */
   spec?: Record<string, unknown>;
   /** wish: a supplier already answered this row — changing it is a conversation, not an edit. */
-  committed?: { proposalId?: string; bomRowId?: string };
+  committed?: { proposalId?: string; bomRowId?: string; /** The owner chose that supplier. */ accepted?: boolean };
   /** rikma: created by materialize. From then on it is edited on the site, not here. */
   createdRef?: { type: string; id: string };
 }
@@ -81,6 +84,8 @@ export interface AssistantState {
   items: AssistantItem[];
   fields?: Record<string, unknown>;
   questions?: string[];
+  /** wish: this list is a living wish, opened by a link others can answer ($lib/wishPlan). */
+  plan?: PlanMeta;
 }
 
 export type AssistantOp =

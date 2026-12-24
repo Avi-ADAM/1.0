@@ -46,7 +46,9 @@ import { geminiGroundingProvider } from '../../concierge/searchProviders/gemini.
 import { externalConfig } from '../../concierge/externalConfig.js';
 import { RateLimiter } from '../../translation/rateLimit.js';
 import { wishPlaceOf } from './refreshWishMatches.js';
+import { freshAiMeta } from '../../concierge/aiMeta.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { heldRows } from '$lib/wishPlan/link.js';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -77,7 +79,7 @@ async function loadOwnedWish(strapi: any, ratsonId: string, context: any) {
 }
 
 function rowsOf(attrs: any) {
-  return needsOf(attrs.extracted_missions, attrs.extracted_resources).map((n) => ({
+  return needsOf(attrs.extracted_missions, attrs.extracted_resources, heldRows(attrs.ai_meta)).map((n) => ({
     key: `${n.kind === 'mission' ? 'm' : 'r'}:${n.idx}`,
     name: n.name
   }));
@@ -112,7 +114,7 @@ const fetchHandler: ActionExecutionHandler = async (params, context, { strapi })
   const enrichment = aiMeta.enrichment && typeof aiMeta.enrichment === 'object' ? aiMeta.enrichment : {};
   const proposalNodes = res?.data?.ratsonProposals?.data ?? [];
   const coverages = detectGaps(
-    needsOf(attrs.extracted_missions, attrs.extracted_resources),
+    needsOf(attrs.extracted_missions, attrs.extracted_resources, heldRows(attrs.ai_meta)),
     enrichment,
     proposalsFromRaw(proposalNodes),
     place
@@ -174,7 +176,7 @@ const fetchHandler: ActionExecutionHandler = async (params, context, { strapi })
   try {
     await strapi.execute(
       '100updateRatson',
-      { id: ratsonId, ai_meta: { ...aiMeta, external: cache } },
+      { id: ratsonId, ai_meta: { ...(await freshAiMeta(strapi, ratsonId, context, aiMeta)), external: cache } },
       context.jwt,
       context.fetch
     );
@@ -210,7 +212,7 @@ const saveFoundHandler: ActionExecutionHandler = async (params, context, { strap
   const enrichment = aiMeta.enrichment && typeof aiMeta.enrichment === 'object' ? aiMeta.enrichment : {};
   const proposalNodes = res?.data?.ratsonProposals?.data ?? [];
   const rows = detectGaps(
-    needsOf(attrs.extracted_missions, attrs.extracted_resources),
+    needsOf(attrs.extracted_missions, attrs.extracted_resources, heldRows(attrs.ai_meta)),
     enrichment,
     proposalsFromRaw(proposalNodes),
     wishPlaceOf(attrs)
@@ -241,7 +243,7 @@ const saveFoundHandler: ActionExecutionHandler = async (params, context, { strap
     };
     await strapi.execute(
       '100updateRatson',
-      { id: ratsonId, ai_meta: { ...aiMeta, external: cache } },
+      { id: ratsonId, ai_meta: { ...(await freshAiMeta(strapi, ratsonId, context, aiMeta)), external: cache } },
       context.jwt,
       context.fetch
     );
@@ -264,7 +266,7 @@ const dismissHandler: ActionExecutionHandler = async (params, context, { strapi 
   if (!cache.dismissed.includes(String(offerId))) cache.dismissed.push(String(offerId));
   await strapi.execute(
     '100updateRatson',
-    { id: ratsonId, ai_meta: { ...aiMeta, external: cache } },
+    { id: ratsonId, ai_meta: { ...(await freshAiMeta(strapi, ratsonId, context, aiMeta)), external: cache } },
     context.jwt,
     context.fetch
   );

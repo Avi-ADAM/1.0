@@ -14,6 +14,11 @@
  *
  * Owner-only, and only while the Ratson is still a draft: a published wish is
  * edited on /concierge/[id], never rewritten from the composer.
+ *
+ * The composer sends a row as a name and an importance, and nothing else. Hours, a
+ * quantity or a note that came from elsewhere (the assistant, an offer) stay with the
+ * row of that name. The rows of a wish developed in a plan are the plan's
+ * (docs/inprogress/PLAN_LIVING_WISH.md §3.2): this action does not touch them.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
@@ -21,18 +26,25 @@ import { writeWishRestime } from '$lib/server/wish/clock.js';
 import { writeWishTrack } from '$lib/server/wish/pricingTrack';
 import { writeGuestView } from '$lib/server/wish/guestView.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { keepMark, planMark } from '$lib/wishPlan/link.js';
 
 const VALID_ACCESS = new Set(['personal', 'free_threshold', 'pay_to_access']);
 
-type ImportanceInput = { name: string; importance?: 'must' | 'nice' };
+const DETAILS = {
+  extracted_missions: ['hoursEst', 'notes'],
+  extracted_resources: ['quantityEst', 'kindOf', 'notes']
+} as const;
 
-function cleanComponents(list: unknown): { name: string; importance: 'must' | 'nice' }[] {
+/** What was sent, over what the saved row of the same name already says. */
+function cleanComponents(list: unknown, saved: any[] | null | undefined, group: keyof typeof DETAILS): Record<string, unknown>[] {
   if (!Array.isArray(list)) return [];
-  return (list as ImportanceInput[])
-    .map((m) => ({
-      name: String(m?.name || '').trim(),
-      importance: (m?.importance === 'must' ? 'must' : 'nice') as 'must' | 'nice'
-    }))
+  return list
+    .map((m) => {
+      const name = String(m?.name || '').trim();
+      const was = (saved ?? []).find((r) => String(r?.name ?? '').trim() === name);
+      const details = DETAILS[group].map((k) => [k, m && k in m ? m[k] : was?.[k]] as const).filter(([, v]) => v != null && v !== '');
+      return { name, importance: m?.importance === 'must' ? 'must' : 'nice', ...Object.fromEntries(details) };
+    })
     .filter((m) => m.name);
 }
 
@@ -82,9 +94,13 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     if (key in p) vars[key] = typeof p[key] === 'number' ? p[key] : null;
   }
   if ('location_hint' in p) vars.location_hint = p.location_hint || null;
-  if (p.ai_meta && typeof p.ai_meta === 'object') vars.ai_meta = p.ai_meta;
-  if ('extracted_missions' in p) vars.extracted_missions = cleanComponents(p.extracted_missions);
-  if ('extracted_resources' in p) vars.extracted_resources = cleanComponents(p.extracted_resources);
+  const saved = node.attributes ?? {};
+  if (p.ai_meta && typeof p.ai_meta === 'object') vars.ai_meta = keepMark(p.ai_meta, saved.ai_meta);
+  if (!planMark(saved.ai_meta)) {
+    for (const group of ['extracted_missions', 'extracted_resources'] as const) {
+      if (group in p) vars[group] = cleanComponents(p[group], saved[group], group);
+    }
+  }
   if (publish) vars.status_ratson = 'open';
 
   await strapi.execute('100updateRatson', vars, context.jwt, context.fetch);

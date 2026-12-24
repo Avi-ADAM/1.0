@@ -22,8 +22,8 @@ interface NeedLike {
   importance?: string | null;
 }
 
-/** The plan rows of a wish, as coverage needs. */
-export function needsOf(missions: NeedLike[] = [], resources: NeedLike[] = []): CoverageNeed[] {
+/** The plan rows of a wish, as coverage needs. `held`: rows someone already does (`heldRows`), left out. */
+export function needsOf(missions: NeedLike[] = [], resources: NeedLike[] = [], held?: Set<string>): CoverageNeed[] {
   const mk = (kind: 'mission' | 'resource') => (it: NeedLike, idx: number): CoverageNeed => ({
     kind,
     idx,
@@ -31,7 +31,7 @@ export function needsOf(missions: NeedLike[] = [], resources: NeedLike[] = []): 
     importance: it?.importance === 'must' ? 'must' : 'nice',
     componentId: it?.id ?? null
   });
-  return [...(missions ?? []).map(mk('mission')), ...(resources ?? []).map(mk('resource'))];
+  return [...(missions ?? []).map(mk('mission')), ...(resources ?? []).map(mk('resource'))].filter((n) => !held?.has(needKey(n.kind, n.idx)));
 }
 
 /** `ratsonProposals` nodes from qid 105. */

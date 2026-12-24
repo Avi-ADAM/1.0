@@ -65,6 +65,9 @@ export const ROUTED = {
     discover: at('/demand', '/project', '/r/', '/gift', '/availableMission', '/availiableResorce'),
     // /deals/offers: the offer's terms are edited with the wish's own editor (WishTermsEditor).
     concierge: at('/concierge', '/wish', '/deals/offers'),
+    // A living wish, "what it takes" (PLAN_LIVING_WISH): the shared page and the page that opens one.
+    // The board is also part of the wish's own page (/concierge/[id]).
+    wishPlan: at('/plan', '/concierge'),
     // Direct offers (PLAN_DIRECT_OFFER): the provider's pages under /deals, the link's own
     // page, and the wish page's "an offer from …" line.
     directOffer: at('/deals', '/offer', '/concierge'),

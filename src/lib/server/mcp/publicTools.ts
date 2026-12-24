@@ -40,6 +40,15 @@ export const getPlatformInfoTool = createTool({
  */
 export const OPEN_MANIFEST_TOOLS = ['searchCatalogTool', 'searchRikmasTool', 'prepareWishTool'] as const;
 
+/**
+ * The living wish (PLAN_LIVING_WISH): a plan is opened, read and answered by its
+ * link, so none of it needs an account. Two of the four save something, and what
+ * keeps that safe without one is not the manifest's tier but the plan itself: a
+ * new one is counted per address and per day (`takePlanStart`) and deleted if
+ * nobody keeps it, and changing one takes the private edit link.
+ */
+export const OPEN_PLAN_TOOLS = ['startWishPlanTool', 'getWishPlanTool', 'answerWishPlanTool', 'updateWishPlanTool'] as const;
+
 function openTool(name: string, clientIp: string, fetchFn: typeof fetch) {
   const entry = MCP_TOOL_MANIFEST[name];
   const face = { description: mcpDescription(name, entry), annotations: { ...mcpAnnotations(entry) } };
@@ -65,13 +74,16 @@ function openTool(name: string, clientIp: string, fetchFn: typeof fetch) {
 export function noAccountTools(clientIp: string, fetchFn: typeof fetch): Record<string, any> {
   const tools: Record<string, any> = { getPlatformInfo: getPlatformInfoTool };
   for (const name of OPEN_MANIFEST_TOOLS) tools[name] = openTool(name, clientIp, fetchFn);
-  if (assistantMcpEnabled()) tools.prepareSignup = makePrepareSignupTool(clientIp, fetchFn);
+  if (assistantMcpEnabled()) {
+    for (const name of OPEN_PLAN_TOOLS) tools[name] = openTool(name, clientIp, fetchFn);
+    tools.prepareSignup = makePrepareSignupTool(clientIp, fetchFn);
+  }
   return tools;
 }
 
 /** What an anonymous caller may call under lazy auth; every other tools/call is the 401. */
 export function noAccountToolNames(): Set<string> {
   const names = new Set<string>(['getPlatformInfo', ...OPEN_MANIFEST_TOOLS]);
-  if (assistantMcpEnabled()) names.add('prepareSignup');
+  if (assistantMcpEnabled()) for (const name of ['prepareSignup', ...OPEN_PLAN_TOOLS]) names.add(name);
   return names;
 }

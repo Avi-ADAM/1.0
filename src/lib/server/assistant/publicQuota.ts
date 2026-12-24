@@ -39,6 +39,21 @@ export function takePrepareFor(userId: string): { ok: boolean; retryAfterSeconds
   return { ok: true };
 }
 
+/**
+ * One living wish opened (docs/inprogress/PLAN_LIVING_WISH.md): a row, no model call. A member is
+ * counted by account; without one, by address and under a daily ceiling.
+ */
+export const PLAN_PER_HOUR = 10;
+export const GUEST_PLANS_PER_DAY = 300;
+
+export function takePlanStart(userId: string | null | undefined, ip: string): { ok: boolean; retryAfterSeconds?: number } {
+  const a = perAddress.take(`plan:${callerKey(userId || undefined, ip)}`, PLAN_PER_HOUR, HOUR);
+  if (!a.ok) return { ok: false, retryAfterSeconds: Math.ceil(a.retryAfterMs / 1000) };
+  if (userId) return { ok: true };
+  const d = platform.take('plan:guests', GUEST_PLANS_PER_DAY, DAY);
+  return d.ok ? { ok: true } : { ok: false, retryAfterSeconds: Math.ceil(d.retryAfterMs / 1000) };
+}
+
 /** One signature from the agent screen (a chezin row). */
 export function takeSign(ip: string): { ok: boolean; retryAfterSeconds?: number } {
   const a = perAddress.take(`sign:${callerKey(undefined, ip)}`, SIGN_PER_HOUR, HOUR);

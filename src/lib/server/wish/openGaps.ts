@@ -20,6 +20,7 @@
  */
 
 import { wishGaps, type WishGap } from '$lib/wish/gaps.js';
+import { heldRows } from '$lib/wishPlan/link.js';
 import { matchOpenMissionToUsers, matchOpenMashaabimToUsers } from '$lib/server/matching/engine';
 
 type Strapi = { execute: (qid: string, vars: any, jwt?: string, fetch?: any) => Promise<any> };
@@ -63,7 +64,8 @@ export async function openWishGaps(strapi: Strapi, context: Ctx, args: OpenGapsA
     extractedResources: args.ratAttrs?.extracted_resources,
     proposals: args.proposals,
     recipeMissions: args.recipeMissions,
-    recipeResources: args.recipeResources
+    recipeResources: args.recipeResources,
+    held: heldRows(args.ratAttrs?.ai_meta)
   });
   const out: OpenGapsResult = { opened: 0, moved: 0, failed: 0, gaps };
   if (gaps.length === 0) return out;

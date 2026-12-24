@@ -228,6 +228,8 @@ describe('personal tools and rikma-limited keys', () => {
     searchCatalogTool: 'public openings',
     searchRikmasTool: 'public directory',
     prepareWishTool: 'text in, link out: reads and saves nothing',
+    getWishPlanTool: 'whoever holds the link; a limited key never reads it as the owner',
+    answerWishPlanTool: 'text in, link out: reads and saves nothing',
     findPartnersTool: 'opted-in people, no contact details',
     searchContentTool: 'narrows to the key scope inside',
     listMyApplicationsTool: 'narrows to the key scope inside',

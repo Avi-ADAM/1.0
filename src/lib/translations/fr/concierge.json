@@ -1,5 +1,6 @@
 {
   "title": "Conciergerie · 1💗1",
+  "plan_link": "Il faut d’autres personnes pour que ça se fasse ? Ouvrez un plan partagé",
   "my_overview": "Ma vue d’ensemble",
   "wishes": "Souhaits",
   "deals": "Accords",
@@ -407,6 +408,16 @@
     "meta": {
       "title": "Une nouvelle demande à la conciergerie · dites ce qu’il vous faut | 1💗1",
       "description": "Décrivez en une phrase ce dont vous avez besoin. La conciergerie le découpe en missions et ressources, une rikma d’associés se forme autour, et vous cosignez ce que vous payez."
+    },
+    "together": {
+      "title": "Vous pouvez aussi le planifier à plusieurs",
+      "body": "Écrivez ce qu’il vous faut et nous en faisons une liste avec un lien. Toute personne qui le reçoit peut répondre, ajouter et proposer de prendre quelque chose, sans inscription. Qui a le lien peut tout lire, donc pas de téléphones ni d’adresses.",
+      "first": "Écrivez d’abord quelques mots sur ce qu’il vous faut, puis appuyez de nouveau.",
+      "go": "Planifier ensemble",
+      "busy": "Ouverture du plan…",
+      "onTitle": "Vous le planifiez ensemble",
+      "limited": "Beaucoup de plans ont été ouverts ici en peu de temps. Réessayez dans un moment.",
+      "failed": "Nous n’avons pas pu ouvrir le plan. Réessayez."
     }
   },
   "no_wishes_found_title": "Aucun souhait trouvé",
@@ -597,6 +608,18 @@
     "expired": "Le souhait a expiré",
     "cancelled": "Le souhait a été annulé",
     "active": "Actif"
+  },
+  "plan": {
+    "note": "C’est la même liste que dans votre plan. Un changement dans l’une se voit dans l’autre.",
+    "open": "Voir le plan",
+    "taken": "quelqu’un s’en charge",
+    "takenBy": "{{name}} s’en charge",
+    "release": "Chercher à nouveau quelqu’un",
+    "draft": "En préparation",
+    "publishTitle": "La liste est prête ?",
+    "publishBody": "Relisez les détails et publiez. C’est seulement ensuite que nous cherchons des gens pour ce qui manque.",
+    "publishGo": "Aux détails et à la publication",
+    "invite": "Envoyez un lien aux personnes concernées. Elles peuvent répondre, ajouter et proposer de prendre quelque chose, sans inscription. Qui a le lien peut lire le souhait."
   },
   "wp": {
     "badge_auto": "Correspondance automatique",

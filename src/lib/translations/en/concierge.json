@@ -1,5 +1,6 @@
 {
   "title": "Concierge · 1💗1",
+  "plan_link": "Need other people to make it happen? Start a shared plan",
   "my_overview": "My Overview",
   "wishes": "Wishes",
   "deals": "Deals",
@@ -407,6 +408,16 @@
     "meta": {
       "title": "A new concierge request · say what you need | 1💗1",
       "description": "Describe what you need in one sentence. The concierge breaks it into missions and resources, a rikma of partners forms around it, and you co-sign what you pay for."
+    },
+    "together": {
+      "title": "You can also plan it together",
+      "body": "Write what you need and we turn it into a list with a link. Anyone you send it to can answer, add and offer to take something, no sign-up. Whoever has the link can read all of it, so no phone numbers or addresses.",
+      "first": "First write a few words about what you need, then press again.",
+      "go": "Plan it together",
+      "busy": "Opening the plan…",
+      "onTitle": "You are planning this together",
+      "limited": "Many plans were opened here in a short time. Try again in a while.",
+      "failed": "We could not open the plan. Please try again."
     }
   },
   "no_wishes_found_title": "No wishes found",
@@ -597,6 +608,18 @@
     "expired": "The wish expired",
     "cancelled": "The wish was cancelled",
     "active": "Active"
+  },
+  "plan": {
+    "note": "This is the same list as in your plan. A change in one shows in the other.",
+    "open": "Open the plan",
+    "taken": "someone is on it",
+    "takenBy": "{{name}} is on it",
+    "release": "Look for someone again",
+    "draft": "Being planned",
+    "publishTitle": "Is the list ready?",
+    "publishBody": "Go over the details and publish. Only then do we start looking for people for what is missing.",
+    "publishGo": "To details and publishing",
+    "invite": "Send a link to everyone who is part of it. They can answer, add and offer to take something, no sign-up. Whoever has the link can read the wish."
   },
   "wp": {
     "badge_auto": "Automatic match",

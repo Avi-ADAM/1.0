@@ -19,6 +19,9 @@ import {
 } from '$lib/server/concierge/externalView';
 import type { PageServerLoad } from './$types';
 import { wishGaps } from '$lib/wish/gaps';
+import { heldRows, planMark, rowKey } from '$lib/wishPlan/link';
+import { planOnWish } from '$lib/server/wishPlan/store';
+import { strapiClient } from '$lib/server/actions/index.js';
 import { lineNames } from '$lib/wish/lineNames';
 import { readDealStages } from '$lib/server/deal/dealChain';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
@@ -265,9 +268,23 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
     throw redirect(302, `/wish/${params.id}`);
   }
 
-  // A draft has no plan to review yet — it is finished in the composer.
-  if (wish && wish.status === 'draft') {
-    throw redirect(302, `/concierge/new?draft=${params.id}`);
+  // The plan its list is developed in (docs/inprogress/PLAN_LIVING_WISH.md §3.2): which rows
+  // someone already does, who that is, and the board the owner works on it with.
+  const mark = planMark(wish.aiMeta);
+  if (mark) {
+    const asRead = { attrs: rawRatson?.ratson?.data?.attributes ?? {}, proposals: rawRatson?.ratsonProposals?.data ?? [] };
+    const plan = await planOnWish(String(wish.id), wish.aiMeta, String(uid), { strapi: strapiClient, fetch }, asRead).catch((e) => {
+      console.warn('[concierge/:id] the plan of this wish did not load (non-fatal):', e);
+      return null;
+    });
+    wish.plan = { names: plan?.names ?? {}, mine: !!plan, taken: mark.taken, off: mark.off, board: plan?.board ?? null };
+  }
+
+  // A draft people plan together is worked on here, with nobody looked for yet. Any other
+  // draft has nothing to review: it is finished in the composer.
+  if (wish.status === 'draft') {
+    if (!wish.plan?.board) throw redirect(302, `/concierge/new?draft=${params.id}`);
+    return { wish, proposals: [], loadOk, uid, isOwner, bell: await bellPending, notices: await noticesPending };
   }
 
   // The deal's stages (PLAN_DIRECT_OFFER P1): the requests and deals this wish
@@ -451,12 +468,13 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
       // compute for this render; still best-effort.
       try {
         const aiSkills: string[] = Array.isArray(wish.aiMeta?.skills) ? wish.aiMeta.skills : [];
+        const held = heldRows(wish.aiMeta);
         const extraction: WishExtraction = {
-          missions: wish.extractedMissions.map((m: any) => ({
+          missions: wish.extractedMissions.filter((_: any, i: number) => !held.has(rowKey('mission', i))).map((m: any) => ({
             name: m.name,
             imp: m.importance === 'must' ? 'must' : 'nice'
           })),
-          resources: wish.extractedResources.map((r: any) => ({
+          resources: wish.extractedResources.filter((_: any, i: number) => !held.has(rowKey('resource', i))).map((r: any) => ({
             name: r.name,
             imp: r.importance === 'must' ? 'must' : 'nice'
           })),
@@ -481,7 +499,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
     external = externalPanel({
       enabled: cfg.enabled,
       ttlHours: cfg.ttlHours,
-      needs: needsOf(wish.extractedMissions, wish.extractedResources),
+      needs: needsOf(wish.extractedMissions, wish.extractedResources, heldRows(wish.aiMeta)),
       enrichment,
       proposals: proposalsFromLoader(proposals),
       place: wishPlace,
@@ -513,7 +531,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
           extractedResources: ra.extracted_resources,
           proposals: rawRatson?.ratsonProposals?.data ?? [],
           recipeMissions: m.matanot_recipe_missions?.data ?? [],
-          recipeResources: m.matanot_recipe_resources?.data ?? []
+          recipeResources: m.matanot_recipe_resources?.data ?? [],
+          held: heldRows(ra.ai_meta)
         }).map((g) => ({ label: g.name, imp: g.isMust ? 'must' : 'nice' }));
       }
     } catch {

@@ -18,6 +18,10 @@
   import ConciergeBell from '$lib/components/concierge/ConciergeBell.svelte';
   import DealStages from '$lib/components/deals/DealStages.svelte';
   import { lineIsPart } from '$lib/wish/lineNames';
+  import { planCall } from '$lib/wishPlan/client';
+  import { track } from '$lib/analytics/track.js';
+  import PlanBoard from '$lib/components/wishPlan/PlanBoard.svelte';
+  import PlanShell from '$lib/components/wishPlan/PlanShell.svelte';
   import WishTermsEditor from '$lib/components/concierge/WishTermsEditor.svelte';
   import WishPoolCard from '$lib/components/concierge/WishPoolCard.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
@@ -57,15 +61,30 @@
   const WISH_AUTHOR = $derived(data?.wish?.ownerName ?? '');
   const WISH_CODE = $derived(data?.wish?.code ?? '');
 
+  /* The plan this wish's list is developed in (PLAN_LIVING_WISH §3.2): rows someone
+   * already does are part of the list, and nobody is looked for. A row that is `off` only
+   * holds a place for the ones after it. */
+  const PLAN = $derived(data?.wish?.plan ?? null);
+  /** Still being planned together: nobody is looked for, so there is nothing to compare. */
+  const DRAFT = $derived(data?.wish?.status === 'draft');
+  const OVER = $derived(['fulfilled', 'cancelled', 'expired'].includes(data?.wish?.status));
+  const placeOf = (isResource, idx) => `${isResource ? 'r' : 'm'}:${idx}`;
+  const isTaken = (isResource, idx) => !!PLAN?.taken.includes(placeOf(isResource, idx));
+  const isOff = (isResource, idx) => !!PLAN?.off.includes(placeOf(isResource, idx));
+
   const MISSIONS = $derived(
-    (data?.wish?.extractedMissions ?? []).map((m) => ({
+    (data?.wish?.extractedMissions ?? []).map((m, i) => ({
+      taken: isTaken(false, i),
+      off: isOff(false, i),
       name: m.name,
       hours: m.hoursEst ?? 0,
       imp: m.importance === 'must' ? 'must' : 'nice'
     }))
   );
   const RESOURCES = $derived(
-    (data?.wish?.extractedResources ?? []).map((r) => ({
+    (data?.wish?.extractedResources ?? []).map((r, i) => ({
+      taken: isTaken(true, i),
+      off: isOff(true, i),
       name: r.name,
       qty: r.quantityEst ?? 1,
       imp: r.importance === 'must' ? 'must' : 'nice'
@@ -91,6 +110,9 @@
       lineIsPart(data?.partLines, isResource ? 'r' : 'm', key, item.name)
     );
   }
+
+  /** @param {string | null | undefined} name */
+  const takenText = (name) => (name ? $t('concierge.plan.takenBy', { name }) : $t('concierge.plan.taken'));
 
   function buildPlanRows(wish, proposals) {
     if (!wish) return [];
@@ -158,6 +180,10 @@
           notes: item.notes || '',
           kind: kindHe,
           isResource,
+          place: placeOf(isResource, idx),
+          taken: isTaken(isResource, idx),
+          takenBy: PLAN?.names[placeOf(isResource, idx)] ?? null,
+          off: isOff(isResource, idx),
           // Source position in the extracted_* array (per kind) — lets the
           // edit/delete handlers map a row back to its component to persist.
           idx,
@@ -182,7 +208,7 @@
     (wish.extractedResources ?? []).forEach((r, i) =>
       rows.push(mkRow(r, i, $t('concierge.wp.kind_resource'), true))
     );
-    return rows;
+    return rows.filter((r) => !r.need.off || r.providers.length > 0);
   }
   function buildHarmony(wish, proposals) {
     if (!wish) return [];
@@ -223,12 +249,16 @@
             (c) => coversPart(c, idx, item, isResource)
           )
         : null;
+      if (!matching && isOff(isResource, idx)) return;
+      const taken = !matching && isTaken(isResource, idx);
       lines.push({
         label: item.name,
         imp: item.importance === 'must' ? 'must' : 'nice',
         provider: matching
           ? `${matching.proposerName}${matching.proposerProject?.name ? ' · ' + matching.proposerProject.name : ''}`
-          : null,
+          : taken
+            ? takenText(PLAN?.names[placeOf(isResource, idx)])
+            : null,
         price: line?.price ?? matching?.totalPrice ?? 0,
         currency: matching?.currencyCode ?? wish.currency,
         status: matching
@@ -237,7 +267,9 @@
             : matching.status === 'rejected' || matching.status === 'expired'
               ? 'rejected'
               : 'pending'
-          : 'open'
+          : taken
+            ? 'taken'
+            : 'open'
       });
     };
 
@@ -966,6 +998,31 @@
     }
   }
 
+  /** "Look for someone again": the row goes back to the ones people are found for. */
+  async function releaseNeed(row) {
+    const key = `free-${row.need.place}`;
+    if (!wishId || rowBusy[key]) return;
+    rowBusy = { ...rowBusy, [key]: true };
+    const r = await planCall({ op: 'release', wish: String(wishId), row: row.need.place, lang: $locale });
+    if (r.ok) await invalidateAll();
+    else toast.error($t('concierge.wp.err_save'));
+    rowBusy = { ...rowBusy, [key]: false };
+  }
+
+  /** A plan over this wish's list, for the people it is sent to; or a new link for one that ended. */
+  let planning = $state(false);
+  async function planTogether() {
+    if (!wishId || planning) return;
+    planning = true;
+    const r = await planCall({ op: 'together', wish: String(wishId), lang: $locale });
+    if (r.ok) {
+      track('plan_start', { via: 'concierge', guest: false });
+      await invalidateAll();
+      document.getElementById('plan')?.scrollIntoView({ block: 'start' });
+    } else toast.error($t('concierge.new.together.failed'));
+    planning = false;
+  }
+
   /** @type {{ isResource:boolean, idx:number, initialSpec:any } | null} */
   let editTarget = $state(null);
 
@@ -1532,7 +1589,7 @@
   // The server's count when it has one: it also sees the BOM lines an invited
   // supplier already holds (C-19). The page's own count otherwise.
   const UNFILLED = $derived(
-    Array.isArray(data?.gaps) ? data.gaps : TOTAL_LINES.filter((l) => l.status !== 'accepted')
+    Array.isArray(data?.gaps) ? data.gaps : TOTAL_LINES.filter((l) => l.status !== 'accepted' && l.status !== 'taken')
   );
   const UNFILLED_MUST = $derived(UNFILLED.filter((l) => l.imp === 'must'));
   let confirmingClose = $state(false);
@@ -1658,7 +1715,7 @@
     cancelled: 'status_cancelled'
   };
   const WISH_STATUS = $derived(
-    $t(`concierge.${STATUS_KEYS[data?.wish?.status] ?? 'status_open'}`)
+    DRAFT ? $t('concierge.plan.draft') : $t(`concierge.${STATUS_KEYS[data?.wish?.status] ?? 'status_open'}`)
   );
   /** When / where / budget — a fact the wisher did not give is simply not shown. */
   const HERO_METAS = $derived.by(() => {
@@ -1708,7 +1765,7 @@
 
   /* ===== Derived ===== */
   const wishCurrency = $derived(normalizeCode(data.wish?.currency) ?? DEFAULT_CURRENCY);
-  const planCurrencies = $derived(new Set(TOTAL_LINES.filter((line) => line.status !== 'open').map((line) => normalizeCode(line.currency) ?? wishCurrency)));
+  const planCurrencies = $derived(new Set(TOTAL_LINES.filter((line) => line.status !== 'open' && line.status !== 'taken').map((line) => normalizeCode(line.currency) ?? wishCurrency)));
   const planCurrency = $derived(planCurrencies.size > 1 ? null : [...planCurrencies][0] ?? wishCurrency);
   const grandTotal = $derived(TOTAL_LINES.reduce((s, l) => s + l.price, 0));
   const coveredPct = $derived(
@@ -1771,6 +1828,24 @@
   }
 </script>
 
+<svelte:head>
+  <title>{data?.wish?.name ? `${data.wish.name} · 1💗1` : $t('concierge.title')}</title>
+</svelte:head>
+
+{#snippet board()}
+  <!-- The plan people fill in by its link, as its owner works on it (PLAN_LIVING_WISH C3). -->
+  <PlanShell embedded id="plan">
+    {#key PLAN.board.key}
+      <PlanBoard
+        plan={PLAN.board}
+        signedIn
+        wish={DRAFT ? 'draft' : 'live'}
+        onchange={(closed) => (closed || !DRAFT) && invalidateAll()}
+      />
+    {/key}
+  </PlanShell>
+{/snippet}
+
 <!-- ===================================================================
      MAIN SCREEN — Concierge deal detail (mock, design-only)
      =================================================================== -->
@@ -1827,7 +1902,7 @@
           <div class="hero-body">
             <div class="hero-meta">
               <span class="badge-open">{WISH_STATUS}</span>
-              {#if WHEN_PUBLISHED}
+              {#if WHEN_PUBLISHED && !DRAFT}
                 <span class="dim">·</span>
                 <span class="muted"
                   >{$t('concierge.hero_published', { when: WHEN_PUBLISHED })}</span
@@ -1854,7 +1929,7 @@
                 sml={true}
               />
             </div>
-            {#if isOwner && data?.wish && !['fulfilled', 'cancelled', 'expired'].includes(data.wish.status)}
+            {#if isOwner && data?.wish && !OVER && !DRAFT}
               <!-- Changing the terms is part of the negotiation (PLAN_DIRECT_OFFER §4.3). -->
               <WishTermsEditor wish={data.wish} />
             {/if}
@@ -1879,6 +1954,17 @@
         {/if}
       </div>
 
+      {#if DRAFT}
+        <!-- PLANNING STAGE: the list is developed with others, and publishing is its own step -->
+        <div class="plan-stage">{@render board()}</div>
+        <div class="plan-next">
+          <div>
+            <h2>{$t('concierge.plan.publishTitle')}</h2>
+            <p>{$t('concierge.plan.publishBody')}</p>
+          </div>
+          <a href={`/concierge/new?draft=${wishId}`} class="btn-jewel">{$t('concierge.plan.publishGo')}</a>
+        </div>
+      {:else}
       <!-- EXTRACTION STRIP -->
       <div class="extstrip anim anim-d2">
         <div class="extstrip-hdr">
@@ -2021,13 +2107,13 @@
                 {#if MISSIONS.length === 0}<span class="muted"
                     >{$t('concierge.breakdown_none')}</span
                   >{/if}
-                {#each MISSIONS as m (m.name)}
-                  <span class="chip {m.imp}">
+                {#each MISSIONS.filter((m) => !m.off) as m, i (i)}
+                  <span class="chip {m.taken ? '' : m.imp}">
                     <span class={gemCls(m.imp)} style="width:6px;height:6px"
                     ></span>
                     {m.name}{m.hours ? ` · ` : ''}{#if m.hours}<span
                         style="opacity:.7">{$t('concierge.wp.hours_short', { count: m.hours })}</span
-                      >{/if}
+                      >{/if}{#if m.taken}<span style="opacity:.7">&nbsp;· {$t('concierge.plan.taken')}</span>{/if}
                   </span>
                 {/each}
               </div>
@@ -2038,12 +2124,13 @@
                 {#if RESOURCES.length === 0}<span class="muted"
                     >{$t('concierge.breakdown_none')}</span
                   >{/if}
-                {#each RESOURCES as r (r.name)}
-                  <span class="chip {r.imp}">
+                {#each RESOURCES.filter((r) => !r.off) as r, i (i)}
+                  <span class="chip {r.taken ? '' : r.imp}">
                     <span class={gemCls(r.imp)} style="width:6px;height:6px"
                     ></span>
                     {r.name}
                     {r.qty ? `· ×${r.qty}` : ''}
+                    {#if r.taken}<span style="opacity:.7">· {$t('concierge.plan.taken')}</span>{/if}
                   </span>
                 {/each}
               </div>
@@ -2061,6 +2148,20 @@
               ><span class="gem"></span>{PLAN_TITLE}</span
             >
           </div>
+
+          {#if isOwner && PLAN?.board}
+            {@render board()}
+          {:else if isOwner && !OVER && (!PLAN || PLAN.mine)}
+            <div class="plan-next">
+              <div>
+                <h2>{$t('concierge.new.together.title')}</h2>
+                <p>{$t('concierge.plan.invite')}</p>
+              </div>
+              <button type="button" class="btn-ghost" disabled={planning} onclick={planTogether}
+                >{$t(planning ? 'concierge.new.together.busy' : 'concierge.new.together.go')}</button
+              >
+            </div>
+          {/if}
 
           {#if isOwner}
             <div class="pace">
@@ -2209,8 +2310,8 @@
             </div>
           {/if}
 
-          {#each PLAN_ROWS as row, ri (row.need.title)}
-            {@const met = row.providers.some(
+          {#each PLAN_ROWS as row, ri (row.need.place)}
+            {@const met = row.need.taken || row.providers.some(
               (p) => p.status === 'accepted' || p.status === 'pending'
             )}
             {@const shown = shownProviders(row)}
@@ -2261,7 +2362,7 @@
                         <span style="font-size:11px;color:var(--cg-mint)"
                           >{$t('concierge.wp.published')}</span
                         >
-                      {:else}
+                      {:else if !row.need.taken}
                         <button
                           class="btn-ghost"
                           style="padding:4px 10px;font-size:11px"
@@ -2277,7 +2378,22 @@
                 </div>
               </div>
               <div class="opt-grid">
-                {#if activeTab === 'active' && shown.length === 0}
+                {#if activeTab === 'active' && shown.length === 0 && row.need.taken}
+                  <div class="no-prov">
+                    <span class="gem gem-green"></span>
+                    <p dir="auto" style="margin:0;font-family:'Bellefair',serif;font-size:15px;color:var(--cg-ink)">
+                      {takenText(row.need.takenBy)}
+                    </p>
+                    {#if isOwner && PLAN?.mine}
+                      <button
+                        class="btn-ghost"
+                        style="padding:6px 14px;font-size:12px"
+                        disabled={rowBusy[`free-${row.need.place}`]}
+                        onclick={() => releaseNeed(row)}>{$t('concierge.plan.release')}</button
+                      >
+                    {/if}
+                  </div>
+                {:else if activeTab === 'active' && shown.length === 0}
                   {@const sugP = peopleForNeed(row.need)}
                   {@const sugR = resourcesForNeed(row.need)}
                   {@const sugM = productsForNeed(row.need)}
@@ -3086,7 +3202,7 @@
             <div
               style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"
             >
-              {#each TOTAL_LINES as line (line.label)}
+              {#each TOTAL_LINES as line, i (i)}
                 <div
                   style="display:flex;align-items:center;justify-content:space-between;gap:12px"
                 >
@@ -3094,7 +3210,7 @@
                     style="display:flex;align-items:center;gap:9px;min-width:0"
                   >
                     <span
-                      class="gem {line.status === 'accepted'
+                      class="gem {line.status === 'accepted' || line.status === 'taken'
                         ? 'gem-green'
                         : line.status === 'pending'
                           ? 'gem-blue'
@@ -3126,7 +3242,7 @@
                       ? 'var(--cg-dim)'
                       : 'var(--cg-goldhi)'};white-space:nowrap"
                   >
-                    {#if line.status === 'open'}—{:else}<Money amount={line.price} currency={line.currency} />{/if}
+                    {#if line.status === 'open' || line.status === 'taken'}—{:else}<Money amount={line.price} currency={line.currency} />{/if}
                   </div>
                 </div>
               {/each}
@@ -3264,7 +3380,7 @@
                   </div>
                 {/if}
                 <ul class="close-gaps-list">
-                  {#each UNFILLED as line (line.label)}
+                  {#each UNFILLED as line, i (i)}
                     <li>
                       {line.label}
                       {#if line.imp === 'must'}<span class="chip must">{$t('concierge.consent_gaps_chip')}</span>{/if}
@@ -3360,6 +3476,7 @@
         </aside>
       </div>
       <!-- /layout -->
+      {/if}
     </div>
     <!-- /wrap -->
   </div>
@@ -4261,6 +4378,42 @@
     outline-offset: 2px;
   }
 
+  /* what comes next for the plan: opening one, or publishing what was planned */
+  .plan-stage {
+    margin-top: 1.4rem;
+  }
+  .plan-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 20px;
+    margin: 0 0 14px;
+    padding: 16px 18px;
+    border: 1px solid rgb(var(--cg-gold-rgb) / 0.25);
+    border-radius: 16px;
+    background: rgb(var(--cg-gold-rgb) / 0.04);
+  }
+  .plan-next > div {
+    flex: 1 1 260px;
+  }
+  .plan-next .btn-ghost {
+    border-color: rgb(var(--cg-gold-rgb) / 0.45);
+    color: var(--cg-ink);
+  }
+  .plan-next h2 {
+    margin: 0;
+    background: none;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cg-ink);
+  }
+  .plan-next p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--cg-ink2);
+  }
   /* the wish's pace — owner only, above the plan's tabs (C-9) */
   .pace {
     display: flex;

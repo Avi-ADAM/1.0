@@ -5,6 +5,7 @@ import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes';
 import { serverTranslator } from '$lib/server/notices/translate';
 import { guestMayOpenWish } from '$lib/server/wish/guestView';
+import { planMark, rowKey } from '$lib/wishPlan/link';
 
 function shortCode(id: string | number): string {
   const s = String(id).padStart(6, '0');
@@ -63,11 +64,11 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
 
     const a = node.attributes || {};
 
-    // A draft is not a wish yet: only its owner sees it, in the composer.
+    // A draft is not a wish yet: only its owner sees it, in the concierge.
     if (a.status_ratson === 'draft') {
       const owners = a.users_permissions_users?.data ?? [];
       if (owners.some((o: any) => String(o.id) === String(uid))) {
-        throw redirect(302, `/concierge/new?draft=${params.id}`);
+        throw redirect(302, `/concierge/${params.id}`);
       }
       throw error(404, tr('common.wishNotFound'));
     }
@@ -101,6 +102,14 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
       throw redirect(302, `/concierge/${params.id}`);
     }
 
+    // Rows someone from its plan already does, or that only hold a place: shown as such,
+    // never by whom, and nobody is asked to offer on them.
+    const mark = planMark(a.ai_meta);
+    const standing = (kind: 'mission' | 'resource', i: number) => ({
+      taken: !!mark?.taken.includes(rowKey(kind, i)),
+      off: !!mark?.off.includes(rowKey(kind, i))
+    });
+
     wish = {
       id: node.id,
       code: shortCode(node.id),
@@ -120,13 +129,15 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
       ownerAvatar: initials(ownerName, tr),
       values: (a.vallues?.data ?? []).map((v: any) => v.attributes?.valueName).filter(Boolean),
       categories: (a.categories?.data ?? []).map((c: any) => c.attributes?.name).filter(Boolean),
-      extractedMissions: (a.extracted_missions ?? []).map((e: any) => ({
+      extractedMissions: (a.extracted_missions ?? []).map((e: any, i: number) => ({
+        ...standing('mission', i),
         id: e.id,
         name: e.name,
         hoursEst: e.hoursEst ?? null,
         importance: e.importance || 'nice',
       })),
-      extractedResources: (a.extracted_resources ?? []).map((e: any) => ({
+      extractedResources: (a.extracted_resources ?? []).map((e: any, i: number) => ({
+        ...standing('resource', i),
         id: e.id,
         name: e.name,
         quantityEst: e.quantityEst ?? null,

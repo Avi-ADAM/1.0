@@ -40,6 +40,9 @@ const ROOTS = [
     'src/lib/components/exhibit',
     'src/routes/(reg)/concierge',
     'src/routes/(regandnon)/wish',
+    // A living wish (PLAN_LIVING_WISH): clean from its first commit.
+    'src/routes/(regandnon)/plan',
+    'src/lib/components/wishPlan',
     'src/routes/(reg)/moach',
     'src/routes/(reg)/lev',
     'src/routes/(reg)/timers',

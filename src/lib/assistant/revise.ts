@@ -22,7 +22,8 @@ const GROUP_HELP: Record<string, string> = {
   rikmaResources: 'things the rikma needs',
   partners: 'partners',
   wishMissions: 'work the wish needs done',
-  wishResources: 'things the wish needs'
+  wishResources: 'things the wish needs',
+  wishQuestions: 'what still has to be found out'
 };
 
 function compactItem(it: AssistantState['items'][number]): string {
@@ -39,7 +40,8 @@ export function buildRevisePrompt(input: {
   instruction: string;
   lang: string;
 }): { system: string; user: string } {
-  const groups = GROUPS_BY_KIND[input.kind];
+  // Only a living wish has questions; on any other list nobody would see them.
+  const groups = GROUPS_BY_KIND[input.kind].filter((g) => g !== 'wishQuestions' || !!input.state.plan);
   const fields = FIELDS_BY_KIND[input.kind];
   const system = [
     `You edit one list on the 1lev1 platform for the person you are talking to, by returning small operations.`,

@@ -176,6 +176,8 @@ import {
   refreshPromoYoutubeTool
 } from '../../../mastra/tools/promoTools';
 
+import { answerWishPlanTool, getWishPlanTool, startWishPlanTool, updateWishPlanTool } from '../../../mastra/tools/wishPlanTools';
+
 export interface McpManifestEntry extends McpToolPolicy {
   tool: { id: string; [k: string]: any };
   /** Feature flag. Absent ⇒ always exposed; false ⇒ the tool does not exist for the client. */
@@ -301,6 +303,13 @@ export const MCP_TOOL_MANIFEST: Record<string, McpManifestEntry> = {
   searchCatalogTool: { tool: searchCatalogTool, title: "Search the catalog", tier: 'read' },
   // A link with the request already written; saves nothing (PLAN_CONCIERGE_AGENT_DISCOVERY A2).
   prepareWishTool: { tool: prepareWishTool, title: "Prepare a concierge request", tier: 'prepare', pure: true },
+  // --- the living wish (PLAN_LIVING_WISH): a breakdown others complete by its link. ---
+  // Whoever holds the link reads it and may answer; starting and changing one is the
+  // person's own draft, so a key limited to some rikmas does neither.
+  startWishPlanTool: { tool: startWishPlanTool, title: "Open a shared plan", personal: true, tier: 'prepare', enabled: assistantMcpEnabled },
+  getWishPlanTool: { tool: getWishPlanTool, title: "Read a shared plan", tier: 'read', enabled: assistantMcpEnabled },
+  answerWishPlanTool: { tool: answerWishPlanTool, title: "Prepare an answer to a shared plan", tier: 'prepare', pure: true, enabled: assistantMcpEnabled },
+  updateWishPlanTool: { tool: updateWishPlanTool, title: "Change my shared plan", destructive: true, personal: true, tier: 'prepare', enabled: assistantMcpEnabled },
   // --- a way in (PLAN_MCP_PARTNER_INTEGRATION P0.5–P0.7) ---
   // The public rikma directory, minus the hidden QA rikmas.
   searchRikmasTool: { tool: searchRikmasTool, title: "Search rikmas", tier: 'read' },

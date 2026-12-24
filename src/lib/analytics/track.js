@@ -23,6 +23,20 @@ export const EVENTS = Object.freeze({
   wish_link_open: ['via'],
   /** Such a request was sent. */
   wish_link_sent: ['via'],
+  // A living wish (docs/inprogress/PLAN_LIVING_WISH.md §5.13). `gap` = answer | hands | all, never
+  // the question itself. What matters is `plan_answer`: a second person added something.
+  /** From the landing page on to the concierge; with something written or not. */
+  plan_landing: ['filled'],
+  /** One was opened on the site (an agent opens one without a page). */
+  plan_start: ['via', 'guest'],
+  /** Someone copied or sent the message about one gap, or the whole plan. */
+  plan_ask: ['gap', 'how'],
+  /** The page was opened; `gap` = through a link to one gap. */
+  plan_open: ['gap', 'guest'],
+  /** An answer or an offer was sent. */
+  plan_answer: ['gap', 'guest'],
+  /** The last thing missing was filled in. */
+  plan_ready: [],
   /** Left /hascama for the extended agreement on agreement.1lev1.com. */
   agreement_out: ['from'],
   /** Came back from it (`?agreed=true` on /hascama), to sign here. */
@@ -142,6 +156,9 @@ export function track(name, props) {
   }
 }
 
+/** The signed key of a page only its link opens (/plan/…, /preview/rikma/…): whoever has it can open the page. */
+const SHARE_KEY = /\/\d{1,12}\.[A-Za-z0-9_-]{43}(?=\/|$)/;
+
 /**
  * Umami's `data-before-send` hook. The script tag already strips the query
  * and the hash; this is the second lock, because `/signup?…&un=` and the
@@ -149,13 +166,17 @@ export function track(name, props) {
  * referrer's query for the same reason.
  *
  * @param {string} _type
- * @param {{ url?: string, referrer?: string }} payload
+ * @param {{ url?: string, referrer?: string, title?: string }} payload
  */
 export function beforeSend(_type, payload) {
   try {
     for (const key of /** @type {const} */ (['url', 'referrer'])) {
       const v = payload?.[key];
-      if (typeof v === 'string') payload[key] = v.replace(/[?#].*$/, '');
+      if (typeof v !== 'string') continue;
+      const bare = v.replace(/[?#].*$/, '');
+      payload[key] = bare.replace(SHARE_KEY, '/:key');
+      // Such a page is titled with what someone called their own plan or rikma.
+      if (key === 'url' && payload[key] !== bare) payload.title = '';
     }
     return payload;
   } catch {

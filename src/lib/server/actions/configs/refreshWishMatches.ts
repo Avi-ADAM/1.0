@@ -21,7 +21,9 @@ import { enrichWish, placeKey } from '../../ai/enrichWish.js';
 import type { WishExtraction } from '../../ai/extractWish.js';
 import type { WishPlace } from '../../concierge/localMatch.js';
 import { matchRatsonConfig } from './matchRatson.js';
+import { freshAiMeta } from '../../concierge/aiMeta.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { heldRows, rowKey } from '$lib/wishPlan/link.js';
 
 /** The place a wish row describes, in the shape enrichWish filters by. */
 export function wishPlaceOf(attrs: any): WishPlace {
@@ -33,16 +35,18 @@ export function wishPlaceOf(attrs: any): WishPlace {
   };
 }
 
-/** The extraction a saved wish implies — its needs plus the AI's skills. */
+/** The extraction a saved wish implies — the needs still open plus the AI's skills. */
 export function extractionOf(attrs: any): WishExtraction {
   const aiMeta = attrs?.ai_meta && typeof attrs.ai_meta === 'object' ? attrs.ai_meta : {};
   const skills: string[] = Array.isArray(aiMeta.skills) ? aiMeta.skills : [];
+  const held = heldRows(aiMeta);
+  const open = (kind: 'mission' | 'resource') => (_r: unknown, i: number) => !held.has(rowKey(kind, i));
   return {
-    missions: (attrs?.extracted_missions ?? []).map((m: any) => ({
+    missions: (attrs?.extracted_missions ?? []).filter(open('mission')).map((m: any) => ({
       name: String(m?.name ?? ''),
       imp: m?.importance === 'must' ? 'must' : 'nice'
     })),
-    resources: (attrs?.extracted_resources ?? []).map((r: any) => ({
+    resources: (attrs?.extracted_resources ?? []).filter(open('resource')).map((r: any) => ({
       name: String(r?.name ?? ''),
       imp: r?.importance === 'must' ? 'must' : 'nice'
     })),
@@ -76,7 +80,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   const place = wishPlaceOf(attrs);
   const enrichment = await enrichWish(extraction, context.fetch, { place });
 
-  const aiMeta = attrs.ai_meta && typeof attrs.ai_meta === 'object' ? attrs.ai_meta : {};
+  const aiMeta = await freshAiMeta(strapi, ratsonId, context, attrs.ai_meta);
   const snapshot = { ...enrichment, place: placeKey(place), computedAt: new Date().toISOString() };
   try {
     await strapi.execute(

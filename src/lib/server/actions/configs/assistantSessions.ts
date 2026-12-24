@@ -637,7 +637,10 @@ const startHandler: ActionExecutionHandler = async (params, context, { strapi })
       if (!ratsonId) throw new Error(r?.error?.message || 'Could not save the wish');
     }
     const wish = await k.loadOwnedWish(strapi, ratsonId, uid, context.jwt, context.fetch);
-    const existing = await findLatestSession(strapi, uid, 'wish', context.fetch);
+    // A wish developed in a plan has its list already: a second one would drift from it.
+    const { planOf } = await import('$lib/server/wishPlan/store.js');
+    const plan = await planOf(ratsonId, wish.attrs?.ai_meta, uid, { strapi, fetch: context.fetch ?? fetch });
+    const existing = plan ?? (await findLatestSession(strapi, uid, 'wish', context.fetch));
     if (existing && existing.ratsonId === ratsonId) {
       return { data: { ...publicView(existing), siteUrl: SITE_WISH(ratsonId) }, updateStrategy: { type: 'none' as const } };
     }
@@ -771,6 +774,18 @@ const applyHandler: ActionExecutionHandler = async (params, context, { strapi })
 
   // wish
   if (!row.ratsonId) throw new Error('This list is not tied to a wish');
+  if (row.state.plan) {
+    // A living wish: its own store writes both sides, in the plan's turn.
+    const { savePlanToWish } = await import('$lib/server/wishPlan/store.js');
+    const { wishSaver } = await import('$lib/server/wishPlan/saveWish.js');
+    const fetchFn = context.fetch ?? fetch;
+    const out = await savePlanToWish(row.id, row.version, uid, { strapi, fetch: fetchFn, saveWish: wishSaver(fetchFn, langOf(context)) });
+    if (!out) throw new Error('The list changed meanwhile. Open it again');
+    return {
+      data: { ...publicView(out.row), applied: out.applied, keptBecauseAnswered: 0, siteUrl: SITE_WISH(row.ratsonId), conflict: false },
+      updateStrategy: { type: 'none' as const }
+    };
+  }
   const { planWishApply, wishToState } = await import('$lib/assistant/wish.js');
   const wish = await k.loadOwnedWish(strapi, row.ratsonId, uid, context.jwt, context.fetch);
   const plan = planWishApply(row.state, wish.attrs);

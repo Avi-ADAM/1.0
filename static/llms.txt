@@ -60,6 +60,7 @@ Free to start a rikma and invite partners. Joining takes one step: signing a sho
 
 - [Home](https://www.1lev1.com/): the circle, the profit-split formula, the concierge
 - [Made for you, the concierge](https://www.1lev1.com/made-for-you): asking for something that does not exist yet
+- [A shared plan, what it takes](https://www.1lev1.com/plan/new): for something several people must answer, do or pay for; one page with the estimate and what is still missing, completed by anyone with its link
 - [Ask through your AI agent](https://www.1lev1.com/ask-your-agent): how a person's own agent writes the request
 - [Let AI agents find your business](https://www.1lev1.com/get-found-by-ai): for suppliers and professionals
 - [How it all connects](https://www.1lev1.com/structure): an animated map of request, rikma, missions, resources, product, income and split

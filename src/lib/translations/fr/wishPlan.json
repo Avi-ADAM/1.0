@@ -1,0 +1,188 @@
+{
+  "page": {
+    "kicker": "Ce qu’il faut pour que ça se fasse",
+    "by": "Avant le {{date}}",
+    "estimate": "Une estimation, pas un devis. Personne ne s’est encore engagé sur ce prix.",
+    "noRange": "Pas encore de prix.",
+    "unpriced1": "Une ligne n’a pas encore de prix.",
+    "unpriced": "{{count}} lignes n’ont pas encore de prix.",
+    "first": "La fourchette s’est resserrée. Au départ : {{range}}.",
+    "sketch": "Une idée pour réfléchir, pas un plan de chantier.",
+    "ownTitle": "Vous avez une idée à vous ?",
+    "ownBody": "Écrivez ce que vous voulez voir se faire et obtenez une page comme celle-ci : ce qu’il faut, combien cela peut coûter et ce qui manque encore."
+  },
+  "missing": {
+    "title": "Il manque encore",
+    "answer1": "une réponse",
+    "answers": "{{count}} réponses",
+    "hand1": "quelqu’un pour une chose",
+    "hands": "quelqu’un pour {{count}} choses",
+    "choice": "un choix entre les options",
+    "none": "Tout est complet. On peut se lancer."
+  },
+  "options": {
+    "title": "Il y a plusieurs façons de faire",
+    "choose": "Choisir celle-ci",
+    "chosen": "La façon choisie",
+    "unchoose": "Rouvrir le choix"
+  },
+  "questions": {
+    "title": "Ce qu’il faut trouver",
+    "answered": "Ce que l’on sait déjà"
+  },
+  "rows": {
+    "title": "Ce qu’il faut faire et apporter",
+    "extras": "En plus, si possible"
+  },
+  "gap": {
+    "who": "Qui peut savoir : {{who}}",
+    "how": "Comment le savoir : {{how}}",
+    "blocks": "En attente de la réponse : {{names}}",
+    "answeredBy": "La réponse viendra de : {{name}}",
+    "hours": "Heures : {{count}}",
+    "quantity": "Quantité : {{count}}",
+    "waits": "Attend une réponse",
+    "taken": "{{name}} s’en charge",
+    "found": "Quelqu’un a été trouvé par la conciergerie",
+    "answered": "Il y a déjà une offre pour cette ligne : on la renomme ou on la retire uniquement sur la page de la demande.",
+    "waiting1": "Une réponse attend les organisateurs",
+    "waitingMany": "{{count}} réponses attendent les organisateurs"
+  },
+  "who": {
+    "skilled": "Demande de l’expérience",
+    "licensed": "Professionnels agréés uniquement"
+  },
+  "basis": {
+    "guess": "Une supposition",
+    "said": "Dit par un participant",
+    "published": "Prix publié",
+    "confirmed": "Confirmé par un professionnel"
+  },
+  "act": {
+    "answer": "J’ai la réponse",
+    "me": "Je m’en charge",
+    "someone": "Je connais quelqu’un",
+    "ask": "Demander à quelqu’un"
+  },
+  "form": {
+    "answerLabel": "La réponse",
+    "meLabel": "Quelque chose à savoir ? (facultatif)",
+    "someoneLabel": "Qui, et pourquoi cette personne ?",
+    "name": "Prénom",
+    "contact": "Téléphone ou e-mail",
+    "contactNote": "Seuls les organisateurs le voient.",
+    "licensed": "Cette partie demande un agrément. Indiquez lequel vous avez. Nous ne le vérifions pas.",
+    "send": "Envoyer aux organisateurs",
+    "cancel": "Annuler",
+    "sent": "Merci. Les organisateurs vont le voir.",
+    "own": "Ouvrir mon propre plan"
+  },
+  "err": {
+    "text": "Il manque le texte.",
+    "name": "Il manque un prénom.",
+    "contact": "Ajoutez un moyen de vous joindre.",
+    "full": "Beaucoup de réponses attendent déjà ici. Réessayez quand elles auront été lues.",
+    "gone": "Cette ligne n’est plus dans le plan. Actualisez la page.",
+    "limited": "Trop d’essais. Patientez un peu et réessayez.",
+    "failed": "Ce n’est pas enregistré. Réessayez.",
+    "copy": "La copie n’a pas marché. Sélectionnez le texte et copiez-le."
+  },
+  "ask": {
+    "title": "Le message, à modifier librement",
+    "tip": "Demander à une seule personne marche mieux qu’écrire à tout un groupe.",
+    "msgQuestion": "Bonjour, on travaille sur « {{title}} » et il nous manque une chose : {{gap}}\nOn peut répondre ici, sans inscription :",
+    "msgRow": "Bonjour, on travaille sur « {{title}} » et on cherche quelqu’un pour : {{gap}}\nTous les détails sont ici, sans inscription :",
+    "msgAll": "On travaille sur « {{title}} ». Voici ce qu’on sait et ce qui manque encore. On peut compléter une partie, sans inscription :",
+    "whatsapp": "Envoyer sur WhatsApp",
+    "copy": "Copier",
+    "copied": "Copié",
+    "close": "Fermer"
+  },
+  "owner": {
+    "share": "Envoyer tout le plan",
+    "keepTitle": "Ce plan n’est pas encore dans un compte",
+    "keepBody": "Il sera supprimé le {{date}}. Dans un compte, il est conservé et vous êtes prévenu de chaque réponse.",
+    "keep": "Le garder dans mon compte",
+    "kept": "Le plan est dans votre compte",
+    "signup": "M’inscrire et le garder",
+    "login": "J’ai un compte",
+    "offers": "Ce qui a été proposé",
+    "putIn": "Ajouter au plan",
+    "aside": "Pas maintenant",
+    "back": "Remettre",
+    "takeOut": "Retirer",
+    "inPlan": "Dans le plan",
+    "assign": "J’ai trouvé quelqu’un",
+    "clearAnswer": "Rouvrir la question",
+    "clearTaken": "Chercher à nouveau quelqu’un",
+    "edit": "Modifier",
+    "name": "Nom",
+    "low": "Prix de",
+    "high": "à",
+    "save": "Enregistrer",
+    "remove": "Retirer du plan",
+    "removed": "Retiré du plan",
+    "addTitle": "Ajouter au plan",
+    "addQuestion": "Une question",
+    "addWork": "Un travail à faire",
+    "addThing": "Une chose à apporter",
+    "why": "Pourquoi est-ce important ? (facultatif)",
+    "add": "Ajouter",
+    "conflict": "Quelqu’un a ajouté quelque chose entre-temps. Voici la nouvelle version, réessayez.",
+    "wish": "Trouver des gens avec 1💗1",
+    "wishBody": "Toute la liste s’ouvre comme brouillon de demande dans la conciergerie. Nous cherchons des gens seulement pour les lignes qui n’ont encore personne. Rien n’est publié tant que vous ne le publiez pas vous-même.",
+    "wishLive": "C’est la même liste que dans votre demande à la conciergerie. Un changement dans l’une se voit dans l’autre.",
+    "wishDo": "Ouvrir un brouillon de demande",
+    "wishOpen": "Voir la demande",
+    "chooseFirst": "Choisissez d’abord une des façons de faire.",
+    "nothingLeft": "Le plan ne contient encore rien à faire ni à apporter.",
+    "close": "Fermer le lien",
+    "closeSure": "Une fois le lien fermé, plus personne ne pourra ouvrir ce plan, vous non plus. Le fermer ?"
+  },
+  "agent": {
+    "title": "Répondre avec un agent IA",
+    "body": "Collez le lien de cette page dans votre agent et demandez comment aider. Un agent qui n’est pas connecté à 1lev1 peut créer un lien avec la réponse déjà écrite, et c’est vous qui l’envoyez :"
+  },
+  "new": {
+    "title": "Planifions-le ensemble · 1💗1",
+    "desc": "Écrivez ce que vous voulez voir se faire, envoyez un seul lien à tout le monde et trouvez ensemble ce qu’il faut : qui fait quoi, combien cela peut coûter et ce qui manque encore. Pour répondre, pas besoin de s’inscrire.",
+    "h1": "Planifions-le ensemble",
+    "lead": "Une fête, des travaux, un voyage ou un jardin partagé. Écrivez ce que vous voulez voir se faire, envoyez un seul lien à toutes les personnes concernées et trouvez ensemble ce qu’il faut vraiment.",
+    "label": "Que voulez-vous voir se faire ?",
+    "placeholder": "Une fête de fin d’année pour la classe, 60 enfants et parents, début juillet, avec à manger et de la musique",
+    "start": "Commencer à planifier",
+    "note": "Vous continuez dans notre conciergerie. Pas besoin de compte pour commencer, et rien n’est publié tant que vous ne le publiez pas vous-même.",
+    "howTitle": "Comment ça marche",
+    "how": {
+      "writeTitle": "Écrivez ce que vous voulez",
+      "writeBody": "Quelques phrases suffisent. Vous obtenez une liste de ce qu’il faut faire, de ce qu’il faut apporter et de ce qu’il reste à trouver.",
+      "sendTitle": "Envoyez un lien",
+      "sendBody": "À la famille, aux voisins, aux autres parents. Chacun répond à ce qu’il sait ou propose de prendre quelque chose, sans inscription. C’est vous qui décidez ce qui entre dans la liste.",
+      "seeTitle": "Cherchez ce qui reste",
+      "seeBody": "Quand la liste est claire, vous pouvez la publier dans la conciergerie. Nous cherchons des gens seulement pour ce que personne ne fait encore."
+    },
+    "example": {
+      "title": "Un exemple, au milieu de la préparation",
+      "name": "Fête de fin d’année de la classe",
+      "question": "Où est-ce que ça se passe ?",
+      "answer": "Dans la cour de l’école",
+      "work": "Apporter les tables et les rapporter",
+      "who": "Noa",
+      "thing": "Enceintes et micro",
+      "open": "Encore personne pour l’apporter"
+    },
+    "mine": "Mes plans",
+    "agentTitle": "Avec votre propre agent IA",
+    "agentLead": "Un agent connecté à 1lev1 peut regarder des photos, découper l’idée, chercher des prix et ouvrir la page, en laissant en questions ouvertes ce qu’il n’a pas pu savoir.",
+    "agentPrompt": "Je veux que cela se fasse : {{need}}\nAide-moi à le découper : ce qu’il faut faire et ce qu’il faut apporter, une fourchette de prix pour chaque partie et sur quoi elle repose, et ce qu’il reste à trouver. Pose-moi des questions sur ce qui manque. Ce que nous ne savons pas reste une question ouverte. À la fin, ouvre un plan partagé sur 1lev1 (startWishPlan) et donne-moi le lien.",
+    "agentCopy": "Copier pour mon agent",
+    "agentCopied": "Copié. Collez-le dans votre agent.",
+    "agentConnect": "Comment connecter un agent à 1lev1"
+  },
+  "inWish": {
+    "title": "On planifie ensemble",
+    "lead": "C’est la liste du souhait lui-même. Toute personne qui a le lien peut répondre et proposer, et vous décidez ce qui y entre.",
+    "rest": "Les lignes du plan",
+    "closeSure": "Une fois le lien fermé, personne ne pourra plus l’ouvrir. La liste reste dans le souhait. Fermer ?"
+  }
+}

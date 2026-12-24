@@ -67,6 +67,12 @@ export const getSitePagesTool = createTool({
             "authRequired": false
           },
           {
+            "name": "Plan it together",
+            "path": "/plan/new",
+            "description": "Explains planning something with other people, and starts it in the concierge: write what you want to happen, send one link, and find out together what needs doing, what it may cost and what is still missing. Anyone with the link fills in a part without an account",
+            "authRequired": false
+          },
+          {
             "name": "Ask through your AI agent",
             "path": "/ask-your-agent",
             "description": "For people who work with an AI agent: a text to copy so the agent writes the concierge request, and the link format an agent can build by itself",

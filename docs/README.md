@@ -72,6 +72,7 @@
 | [PLAN_COMPLEX_PRODUCTS](./inprogress/PLAN_COMPLEX_PRODUCTS.md) | היצירה, הרכישה ו-`/deals` בנויים. לא נבנו: סיום הצבעה על מוצר (M5), תצוגת התקדמות (M7), מו"מ על מחיר (M8) |
 | [PLAN_MULTI_CURRENCY](./inprogress/PLAN_MULTI_CURRENCY.md) | C0–C11 בנויים. נשאר C12: קלט במטבע אחר במו"מ ובשאר הטפסים |
 | [PLAN_SHARED_PURCHASE](./inprogress/PLAN_SHARED_PURCHASE.md) | ה-maagad בנוי, הצעות-סף עוד לא |
+| [PLAN_LIVING_WISH](./inprogress/PLAN_LIVING_WISH.md) | "מה צריך כדי שזה יקרה": שלב העבודה המשותף של משאלה בקונסיירז'. L1 ורוב L2 בנויים, ממתינים ל-deploy; גם החיבור לקונסיירז': רשימה אחת (C1), דף נחיתה שמוביל לקונסיירז' (C2) ולוח בדף המשאלה (C3). נשאר פיתוח ביחד (C4), ואחריו חמש תוכניות אמיתיות (L0), שכפול (L3), קוורום (L4) וגשר לוועד (L5) |
 | [PLAN_POOL_PRODUCT](./inprogress/PLAN_POOL_PRODUCT.md) | P0–P3 בנויים. הבא: P3.5, ממתינות ומימון ההפרש |
 | [PLAN_OFFSITE_CLIENT](./inprogress/PLAN_OFFSITE_CLIENT.md) | P1 בנוי (`startOffsiteDeal`). P2 (תצוגה לראווה) ו-P3 (קישור ללקוח) פתוחים |
 | [PLAN_LEADS](./inprogress/PLAN_LEADS.md) | L0–L6 בנויים. נשאר L7 |
@@ -161,6 +162,7 @@
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
 | [PLAN_SHARE_BASIS_HOURS_VS_PRICE](./tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) | שווי שותפות: שעות שאושרו מול המחיר שסוכם. מחכה להחלטה (`valueBasis`) |
 | [PLAN_MONEY_RAILS](./tbd/PLAN_MONEY_RAILS.md) | מסילות תשלום |
+| [PLAN_GROUP_BUYERS](./tbd/PLAN_GROUP_BUYERS.md) | כמה קונים לדבר אחד: מי חותם לפני שיוצאים לספקים, ומו"מ, קבלה ותשלום מולם. ההמשך של PLAN_LIVING_WISH C4 ו-L4 |
 | [PLAN_MASTRA_NEXT](./tbd/PLAN_MASTRA_NEXT.md) | אישור אדם לכלים שכותבים, streaming בצ׳אט, evals בעברית ובערבית |
 | [PLAN_VIDEO_GALLERY](./tbd/PLAN_VIDEO_GALLERY.md) | עמוד `/videos` מעל יוטיוב |
 | [PLAN_SERIES_RIKMA](./tbd/PLAN_SERIES_RIKMA.md) | סדרה כרקמה: שווי שעה במו"מ, זכויות, חלוקה לפי יצירה |
