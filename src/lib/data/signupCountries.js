@@ -348,3 +348,31 @@ export function countryIdsOf(input) {
   }
   return out;
 }
+
+/**
+ * What a visitor typed into the country search but never picked from the list
+ * → the one country it can only mean, or null. A typed "ישראל" or "isr" that
+ * was left in the box used to count as "no country" and stopped the signature
+ * (every `sign_invalid` in Pulse, Dec 2026, was `field: country`).
+ *
+ * An exact name (English any case, Hebrew, Arabic) wins; then a name that
+ * starts with the text, then one that contains it — each only when exactly one
+ * country fits. Two or more fits are a guess, and a guess is not made.
+ *
+ * @param {string} text
+ * @returns {(typeof SIGNUP_COUNTRIES)[number] | null}
+ */
+export function countryFromTyped(text) {
+  const q = String(text ?? '').trim().toLowerCase();
+  if (q.length < 2) return null;
+  /** @param {(typeof SIGNUP_COUNTRIES)[number]} c */
+  const names = (c) => [c.label, c.heb, c.ar].filter(Boolean).map((n) => String(n).toLowerCase());
+  const exact = SIGNUP_COUNTRIES.filter((c) => names(c).includes(q));
+  if (exact.length === 1) return exact[0];
+  for (const test of [(/** @type {string} */ n) => n.startsWith(q), (/** @type {string} */ n) => n.includes(q)]) {
+    const hits = SIGNUP_COUNTRIES.filter((c) => names(c).some(test));
+    if (hits.length === 1) return hits[0];
+    if (hits.length > 1) return null;
+  }
+  return null;
+}
