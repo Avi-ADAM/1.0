@@ -53,7 +53,7 @@ export const getSitePagesTool = createTool({
           {
             "name": "Sign up",
             "path": "/signup",
-            "description": "Opening an account: name, email and password, then the personal declaration every member confirms - acting by consent and without coercion, resolving disagreements only by mutual agreement",
+            "description": "Opening an account: name, email and password, then the personal declaration every member confirms - acting by consent and free will, resolving disagreements only by mutual agreement",
             "authRequired": false
           },
           {

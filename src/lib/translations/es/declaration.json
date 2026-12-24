@@ -2,27 +2,27 @@
   "pageTitle": "Mi declaración · 1💗1",
   "title": "Mi declaración",
   "worldTitle": "El mundo que quiero",
-  "world": "Yo, {{name}}, quiero vivir en un mundo sin violencia y sin coacción. Ningún dinero ni interés justifica hacer daño a una persona o coaccionarla por la fuerza.",
+  "world": "Yo, {{name}}, quiero vivir en un mundo que se guía por la reciprocidad, el respeto y la libre voluntad. Las personas y su libertad valen para mí más que todo el dinero.",
   "hereTitle": "Empieza aquí",
   "hereIntro": "En 1💗1 ya podemos vivir así hoy. Todo sucede por acuerdo:",
   "nego": {
     "name": "Negociación:",
-    "text": "cuando no estemos de acuerdo, propondremos versión frente a versión hasta que lo estemos."
+    "text": "cada propuesta abre una conversación. Propondremos versión frente a versión hasta ponernos de acuerdo."
   },
   "ai": {
     "name": "Mediación con IA:",
-    "text": "cuando sea difícil avanzar por nuestra cuenta, acudiremos a la mediación del sitio Consensus. La propuesta es suya; el acuerdo es solo nuestro."
+    "text": "cuando queramos ayuda para avanzar, acudiremos a la mediación del sitio Consensus. La propuesta es suya; el acuerdo es nuestro."
   },
   "split": {
     "name": "Reparto periódico:",
-    "text": "podemos repartir cada día, semana o mes, para que no se acumule una suma grande por la que pelear."
+    "text": "podemos repartir cada día, semana o mes, y así la cuenta entre nosotros sigue siendo pequeña, clara y al día."
   },
   "silence": {
     "name": "Silencio:",
-    "text": "para poder avanzar sin demoras, en la mayoría de las decisiones el silencio cuenta como acuerdo cuando pasa el tiempo de respuesta. Si algo me importa, responderé a tiempo."
+    "text": "para avanzar a buen ritmo, en la mayoría de las decisiones el silencio cuenta como acuerdo cuando pasa el tiempo de respuesta. Cuando algo me importe, responderé a tiempo."
   },
-  "hardTitle": "Y si aun así llegamos al momento difícil",
-  "hard": "Tampoco entonces coaccionaré a nadie con la fuerza física, ni en una asociación, ni en un suministro, ni en una compra. Tampoco a través de un tribunal, porque detrás de una sentencia está la fuerza física. Seguiré buscando un acuerdo y, si no aparece, renunciaré al dinero. No porque no me corresponda, sino porque no quiero violencia.",
+  "hardTitle": "Y en los momentos que nos piden más",
+  "hard": "También entonces, en una asociación, en un suministro y en una compra, seguiré buscando un acuerdo. Incluso cuando un tribunal pueda decidir a mi favor, elegiré el camino del acuerdo. Y si seguimos en desacuerdo, renunciaré al dinero aunque me corresponda, porque la libre voluntad de cada persona vale para mí más que él.",
   "mutual": "Cada cuenta de 1💗1 se abre con esta misma declaración, y por eso la promesa es mutua.",
   "confirm": "Este es mi acuerdo",
   "next": "Ir a mi declaración",

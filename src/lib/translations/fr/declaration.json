@@ -2,27 +2,27 @@
   "pageTitle": "Ma déclaration · 1💗1",
   "title": "Ma déclaration",
   "worldTitle": "Le monde que je veux",
-  "world": "Moi, {{name}}, je veux vivre dans un monde sans violence et sans contrainte. Aucun argent, aucun intérêt ne justifie de blesser une personne ou de la contraindre par la force.",
+  "world": "Moi, {{name}}, je veux vivre dans un monde qui repose sur la réciprocité, le respect et la libre volonté. Les personnes et leur liberté me sont plus chères que tout l’argent.",
   "hereTitle": "Cela commence ici",
   "hereIntro": "Sur 1💗1, nous pouvons déjà vivre ainsi aujourd’hui. Tout se passe par accord :",
   "nego": {
     "name": "Négociation :",
-    "text": "quand nous ne serons pas d’accord, nous proposerons version contre version jusqu’à l’être."
+    "text": "chaque proposition ouvre une conversation. Nous proposerons version contre version jusqu’à être d’accord."
   },
   "ai": {
     "name": "Médiation par IA :",
-    "text": "quand il sera difficile d’avancer par nos propres moyens, nous ferons appel à la médiation du site Consensus. La proposition vient d’elle, l’accord n’appartient qu’à nous."
+    "text": "quand nous voudrons de l’aide pour avancer, nous ferons appel à la médiation du site Consensus. La proposition vient d’elle, l’accord vient de nous."
   },
   "split": {
     "name": "Partage régulier :",
-    "text": "nous pouvons partager chaque jour, chaque semaine ou chaque mois, pour qu’aucune grosse somme ne s’accumule et ne devienne un sujet de dispute."
+    "text": "nous pouvons partager chaque jour, chaque semaine ou chaque mois, et ainsi le compte entre nous reste petit, clair et à jour."
   },
   "silence": {
     "name": "Silence :",
-    "text": "pour avancer sans retard, dans la plupart des décisions, le silence vaut accord une fois le délai de réponse passé. Si quelque chose compte pour moi, je répondrai à temps."
+    "text": "pour avancer à un bon rythme, dans la plupart des décisions, le silence vaut accord une fois le délai de réponse passé. Quand quelque chose compte pour moi, je répondrai à temps."
   },
-  "hardTitle": "Et si nous arrivons malgré tout au moment difficile",
-  "hard": "Même alors, je ne contraindrai personne par la force physique, ni dans un partenariat, ni dans une fourniture, ni dans un achat. Pas non plus par un tribunal, car derrière un jugement se tient la force physique. Je continuerai à chercher un accord et, s’il ne se trouve pas, je renoncerai à l’argent. Non parce qu’il ne me revient pas, mais parce que je ne veux pas de violence.",
+  "hardTitle": "Et dans les moments qui nous demandent davantage",
+  "hard": "Même alors, dans un partenariat, une fourniture ou un achat, je continuerai à chercher un accord. Même quand un tribunal pourrait trancher en ma faveur, je choisirai la voie de l’accord. Et si nous restons partagés, je renoncerai à l’argent, même quand il me revient, car la libre volonté de chaque personne m’est plus chère que lui.",
   "mutual": "Chaque compte 1💗1 s’ouvre avec cette même déclaration, et c’est pourquoi la promesse est mutuelle.",
   "confirm": "C’est mon accord",
   "next": "Vers ma déclaration",
