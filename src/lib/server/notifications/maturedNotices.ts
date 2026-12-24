@@ -76,14 +76,20 @@ export function pendmOfferedToAssignee(p: { projectId: Id; name: string; assigne
   ];
 }
 
-export function pmashOpened(p: { projectId: Id; name: string }): MaturedNotice {
+/** `given`: the member who proposed it brings it, so nobody is looked for. */
+export function pmashOpened(p: { projectId: Id; name: string; given?: boolean }): MaturedNotice {
   return {
     kind: 'pmash',
     intent: 'outcome',
     to: { projectId: p.projectId },
     title: L(`המשאב "${p.name}" אושר בשתיקה`, `The resource "${p.name}" was approved by silence`, `تمت الموافقة على المورد «${p.name}» بالصمت`),
-    body: after(SILENT, L('ולכן ההצעה אושרה. הרקמה מחפשת עכשיו מי שיביא אותו.', 'so the proposal stands. The rikma is now looking for someone to bring it.', 'لذلك أُقرّ الاقتراح. تبحث الريكما الآن عمّن يوفّره.')),
-    url: moach(p.projectId, 'open')
+    body: after(
+      SILENT,
+      p.given
+        ? L('ולכן ההצעה אושרה. מי שהציע/ה אותו גם מביא/ה אותו, ולכן לא מחפשים מישהו אחר.', 'so the proposal stands. The member who proposed it also brings it, so nobody else is looked for.', 'لذلك أُقرّ الاقتراح. من اقترحه هو من يوفّره، لذا لا يُبحث عن شخص آخر.')
+        : L('ולכן ההצעה אושרה. הרקמה מחפשת עכשיו מי שיביא אותו.', 'so the proposal stands. The rikma is now looking for someone to bring it.', 'لذلك أُقرّ الاقتراح. تبحث الريكما الآن عمّن يوفّره.')
+    ),
+    url: moach(p.projectId, p.given ? 'votes' : 'open')
   };
 }
 

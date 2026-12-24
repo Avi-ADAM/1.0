@@ -3590,6 +3590,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
         attributes {
           name descrip spnot kindOf hm price easy linkto sqadualed sqadualedf recurring cycleSize
           mashaabim { data { id } }
+          askm { data { id } }
+          maap { data { id } }
           timegrama { data { id } }
           users {
             what order ide zman why

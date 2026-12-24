@@ -8,7 +8,7 @@
  *  2. Fetches project members to determine quorum
  *  3. Calculates `orderon` from DB — not trusted from client
  *  4. Adds / replaces the caller's vote at the current orderon
- *  5. On full YES consensus → creates OpenMashaabim + archives pmash + marks timegrama done
+ *  5. On full YES consensus → creates OpenMashaabim (unless its proposer brings it) + archives pmash + marks timegrama done
  *     On full NO consensus  → archives pmash
  *     Otherwise             → saves the updated vote array
  *
@@ -23,6 +23,7 @@ import { voteIntent } from '../../notifications/intent.js';
 import { matchOpenMashaabimToUsers } from '$lib/server/matching/engine';
 import { firePendingInvites } from '$lib/server/invites/pendingInvites.js';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
+import { hasGiver } from '$lib/resources/giver';
 import { gqlString } from './actionUtils.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
@@ -166,8 +167,10 @@ const voteOnPmashHandler: ActionExecutionHandler = async (params, context, { str
       ? `updateTimegrama(id: "${timegramaId}", data: { done: true }) { data { id } }`
       : '';
 
-    const combinedMutation = `mutation {
-      createOpenMashaabim(data: {
+    // Somebody already brings it: approving the proposal opens nothing for others.
+    const openFrag = hasGiver(attrs)
+      ? ''
+      : `createOpenMashaabim(data: {
         project: "${projectId}",
         spnot: ${gqlString(attrs.spnot)},
         name: ${gqlString(attrs.name)},
@@ -183,7 +186,10 @@ const voteOnPmashHandler: ActionExecutionHandler = async (params, context, { str
         ${sqadualedFrag}
         ${sqadualefFrag}
         ${recurringFrag}
-      }) { data { id attributes { project { data { id } } } } }
+      }) { data { id attributes { project { data { id } } } } }`;
+
+    const combinedMutation = `mutation {
+      ${openFrag}
 
       updatePmash(id: "${pmashId}", data: {
         archived: true,
@@ -222,7 +228,7 @@ const voteOnPmashHandler: ActionExecutionHandler = async (params, context, { str
       );
     }
 
-    // Consensus archives the pmash and creates an OpenMashaabim — refresh everywhere.
+    // Consensus archives the pmash and may open the resource — refresh everywhere.
     return {
       data: { pmashId, consensus: true },
       updateStrategy: { type: 'fullRefresh' },

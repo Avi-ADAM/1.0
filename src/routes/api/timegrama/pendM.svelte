@@ -6,6 +6,7 @@
      import { matchOpenMashaabimToUsers } from '$lib/server/matching/engine';
      import { firePendingInvites } from '$lib/server/invites/pendingInvites.js';
      import { tellMatured } from '$lib/server/notifications/matured';
+     import { hasGiver } from '$lib/resources/giver';
      import { pmashOpened } from '$lib/server/notifications/maturedNotices';
 
 /** Close the clock. Every path that decides not to act ends here. */
@@ -51,6 +52,7 @@ export async function PendM(id,taid,fetchFn){
    isYesod isMust name spnot kindOf linkto price descrip easy hm sqadualed sqadualedf recurring cycleSize
         project{data{id}}
                             mashaabim {data{ id}}
+        askm{data{id}} maap{data{id}}
   }}}
                 }`
  try {
@@ -64,7 +66,9 @@ export async function PendM(id,taid,fetchFn){
         // Carry recurring-expense terms onto the auto-created OpenMashaabim so the
         // suggestion / available-resource views can flag it as recurring.
         const recur = (res2.data.pmash.data.attributes.recurring === true) ? `recurring: true, cycleSize: ${parseInt(res2.data.pmash.data.attributes.cycleSize ?? 1, 10) || 1},` : ``;
-                let qub = `mutation { createOpenMashaabim(
+        // Somebody already brings it: silence approves the proposal and opens nothing for others.
+        const given = hasGiver(res2.data.pmash.data.attributes);
+                let qub = `mutation { ${given ? '' : `createOpenMashaabim(
       data: {project: "${res2.data.pmash.data.attributes.project.data.id}",
              spnot: """${res2.data.pmash.data.attributes.spnot}""",
              name: """${res2.data.pmash.data.attributes.name}""",
@@ -83,7 +87,7 @@ export async function PendM(id,taid,fetchFn){
              ${dates}
              ${recur}
             }
-  ) {data{ id attributes {project{data{ id} }}}}
+  ) {data{ id attributes {project{data{ id} }}}}`}
   updatePmash(
    id: ${res2.data.pmash.data.id}
       data: { 
@@ -119,7 +123,8 @@ export async function PendM(id,taid,fetchFn){
               await tellMatured(
                 pmashOpened({
                   projectId: res2.data.pmash.data.attributes.project.data.id,
-                  name: res2.data.pmash.data.attributes.name ?? ''
+                  name: res2.data.pmash.data.attributes.name ?? '',
+                  given
                 }),
                 fetchFn || fetch
               );

@@ -5,7 +5,7 @@ import type { MaturedNotice } from './matured';
 const ALL: Array<[string, MaturedNotice[]]> = [
   ['pendmOpened', [N.pendmOpened({ projectId: 7, name: 'M' })]],
   ['pendmOfferedToAssignee', N.pendmOfferedToAssignee({ projectId: 7, name: 'M', assigneeId: 4 })],
-  ['pmashOpened', [N.pmashOpened({ projectId: 7, name: 'R' })]],
+  ['pmashOpened', [N.pmashOpened({ projectId: 7, name: 'R' }), N.pmashOpened({ projectId: 7, name: 'R', given: true })]],
   ['askAccepted', N.askAccepted({ projectId: 7, name: 'M', takerId: 4, takerName: 'dana' })],
   ['askOfferLapsed', N.askOfferLapsed({ projectId: 7, name: 'M', takerId: 4 })],
   [
