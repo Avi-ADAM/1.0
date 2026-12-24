@@ -1503,6 +1503,7 @@
   },
   "question": {
     "askedBy": "来自：{{name}}",
+    "broughtBy": "{{name}} 的提议",
     "see": "在 {{host}} 查看",
     "leaveOnTable": "目前的提议：保持现状。",
     "leave": "保持现状",

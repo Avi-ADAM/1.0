@@ -1503,6 +1503,7 @@
   },
   "question": {
     "askedBy": "הגיע מ: {{name}}",
+    "broughtBy": "ההצעה של {{name}}",
     "see": "לראות באתר {{host}}",
     "leaveOnTable": "ההצעה שעל השולחן: להשאיר כמו שזה.",
     "leave": "להשאיר כמו שזה",

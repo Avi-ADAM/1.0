@@ -97,6 +97,28 @@
     "finishApprovals": "Aprobaciones de cierre y horas",
     "hoursApproval": "aprobación de horas"
   },
+  "bring": {
+    "title": "Llevar a consentimiento",
+    "intro": "Nada tiene que pasar por aquí. Este es el lugar para un cambio que quieres que toda la rikma vea y acuerde.",
+    "what": "¿Qué propones?",
+    "whatExample": "Por ejemplo: un nuevo paquete de acompañamiento para pequeños negocios",
+    "why": "Qué cambiará y por qué",
+    "whyHint": "Con palabras que se entiendan sin conocer el tema. Esto es lo que se acuerda.",
+    "link": "Un enlace, si lo hay",
+    "linkHint": "Un documento, un diseño o una solicitud de fusión (PR)",
+    "terms": "Qué se acuerda exactamente",
+    "termsHint": "Opcional. Los demás pueden proponer otra versión de lo que marques aquí. Sin esto pueden aprobar, hablarlo o proponer dejarlo como está.",
+    "wording": "Texto",
+    "price": "Precio",
+    "date": "Fecha",
+    "clock": "Tu aprobación ya está en la propuesta. Si nadie propone otra versión en {{time}}, queda acordada.",
+    "alone": "En una rikma de una sola persona se acuerda al momento y queda por escrito.",
+    "send": "Llevarlo a la rikma",
+    "sending": "Enviando…",
+    "sent": "La propuesta llegó a la rikma",
+    "decided": "Acordado, y queda por escrito",
+    "failed": "La propuesta no se ha enviado. Puedes intentarlo de nuevo; lo que escribiste sigue aquí."
+  },
   "main": {
     "vap": "Valores del proyecto"
   },

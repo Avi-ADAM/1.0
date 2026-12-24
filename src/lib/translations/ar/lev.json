@@ -1503,6 +1503,7 @@
   },
   "question": {
     "askedBy": "جاء من: {{name}}",
+    "broughtBy": "اقتراح من {{name}}",
     "see": "عرضه في {{host}}",
     "leaveOnTable": "المطروح الآن: إبقاء الأمر كما هو.",
     "leave": "إبقاؤه كما هو",
