@@ -42,7 +42,9 @@ export function halukaMemberRows(hervach, halukot, usernameFor = () => null) {
     const amount = a.amount || 0;
     if (amount <= 0.001) continue;
     const giver = rows.get(fromId);
-    const receiver = rows.get(toId);
+    // A partner rikma's share leaves the members' accounts, even when the member
+    // who holds it for that rikma is in this one too.
+    const receiver = a.recive_project?.data ? undefined : rows.get(toId);
     if (giver) giver.given += amount;
     if (receiver) receiver.received += amount;
   }

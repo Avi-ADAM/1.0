@@ -58,7 +58,7 @@
 {/if}
 <select
   {id}
-  class="rounded-lg border border-zinc-300 dark:border-zinc-600 bg-surface px-2 py-1.5 text-sm {className}"
+  class="rounded-lg border border-zinc-300 dark:border-zinc-600 bg-surface text-surfaceInk px-2 py-1.5 text-sm {className}"
   aria-label={label ? undefined : (ariaLabel ?? $t('money.currency'))}
   {disabled}
   bind:value

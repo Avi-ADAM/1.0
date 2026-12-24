@@ -10,7 +10,7 @@
 
   /**
    * @typedef {Object} Props
-   * @property {Array<{ uid: string|number, username: string, p: number, color: string, photo: string|null, initial: string }>} members
+   * @property {Array<{ uid: string|number, username: string, p: number, color: string, photo: string|null, initial: string, rikmaId?: string }>} members
    * @property {import('$lib/revenue/memberShares').MemberSharesResult} shares
    * @property {string} salesHref
    */
@@ -24,6 +24,7 @@
   let has = $derived(Number(amount) > 0);
   let shown = $derived(members.filter((m) => m.p > 0));
   let split = $derived(shareIncome(Number(amount) || 0, shares));
+  const gets = (m) => (m.rikmaId ? split.ofPartner(m.rikmaId) : split.ofMember(m.uid)).amount;
 </script>
 
 <div class="sc">
@@ -49,7 +50,7 @@
           </span>
           <span class="sc-name">{$nameOf(m)}</span>
           <span class="sc-p">{m.p.toFixed(2)}%</span>
-          <b class="sc-amt">{fmt(split.ofMember(m.uid).amount)}</b>
+          <b class="sc-amt">{fmt(gets(m))}</b>
         </li>
       {/each}
     </ul>

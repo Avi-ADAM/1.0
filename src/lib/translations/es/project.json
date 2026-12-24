@@ -166,7 +166,12 @@
     "viewOnSite": "Ver en el sitio",
     "viewOnSiteTitle": "Abre el sitio web de la rikma en una pestaña nueva",
     "createdAddVariants": "Producto creado",
-    "addVariants": "Variantes y fotos"
+    "addVariants": "Variantes y fotos",
+    "stakeIncome": {
+      "label": "Parte de las ganancias de {{name}}",
+      "labelNameless": "Parte de las ganancias de una rikma en la que participamos",
+      "received": "Recibido: {{amount}}"
+    }
   },
   "newmatana": {
     "unlimited": "ilimitado",

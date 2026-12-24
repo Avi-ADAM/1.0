@@ -13,11 +13,13 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
-  import { isRtl, t } from '$lib/translations';
+  import { isRtl, locale, t } from '$lib/translations';
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { reconstructMissionChains, reconstructResourceChains } from '$lib/utils/reconstructChains.js';
   import { findChainByRef, mediaUrl, reconstructSaleChains, saleEffective } from '$lib/utils/processLifecycle';
   import { parseSiteShareNote } from '$lib/revenue/parseSiteShareNote';
+  import { isStakeIncomeNote, parseStakeIncomeNote } from '$lib/stake/income';
+  import { stakeIncomeLabel, stakePaid } from '$lib/stake/incomeText';
   import { OBJECT_TYPES, objectRef } from '$lib/components/process/lifecycle/objectTypes.js';
   import VoteRounds from '$lib/components/process/lifecycle/VoteRounds.svelte';
   import TimersPanel from '$lib/components/process/lifecycle/TimersPanel.svelte';
@@ -151,6 +153,12 @@
         if (parsed?.paid != null) add($t('moach.objectDetail.paid'), parsed.paid);
         if (parsed?.fromProjectId) add($t('moach.objectDetail.fromRikma'), `#${parsed.fromProjectId}`);
       }
+      const stake = parseStakeIncomeNote(attrs.note);
+      if (stake) {
+        add($t('moach.objectDetail.kind'), stakeIncomeLabel(stake, $t));
+        add($t('moach.objectDetail.paid'), stakePaid(stake, $locale));
+        if (stake.fromName || stake.fromProjectId) add($t('moach.objectDetail.fromRikma'), stake.fromName ?? `#${stake.fromProjectId}`);
+      }
       add($t('moach.objectDetail.start'), formatDate(attrs.date));
     }
     if (type === 'matanot') {
@@ -164,9 +172,9 @@
   let owner = $derived(attrs?.users_permissions_user?.data ?? attrs?.rishon?.data ?? null);
   let description = $derived(
     type === 'sale'
-      ? // a site-share note is a structured string — rendered as parsed facts
-        // above, never as raw text
-        (attrs?.isSiteShareIncome ? '' : attrs?.note || '')
+      ? // a site-share or stake-income note is a structured string — rendered as
+        // parsed facts above, never as raw text
+        (attrs?.isSiteShareIncome || isStakeIncomeNote(attrs?.note) ? '' : attrs?.note || '')
       : attrs?.descrip || attrs?.des || attrs?.hearotMeyuchadot || attrs?.spnot || attrs?.why || ''
   );
 

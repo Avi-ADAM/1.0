@@ -13,7 +13,8 @@
  *   2. every linked Sale becomes `splited`;
  *   3. every Haluka becomes `ushar` — the transfers are now owed — and its pay
  *      clock starts (PLAN_MONEY_TRANSFER_CONSENT T3), when there is a transport
- *      for it (`ctx.exec`, or the caller's JWT);
+ *      for it (`ctx.exec`, or the caller's JWT). A partner rikma's share has no one to
+ *      pay yet: its members are asked who holds it, and its clock starts then;
  *   4. hervachti (earnings balance) deltas land on the participants who are
  *      neither the giver nor the receiver of a transfer.
  *
@@ -42,6 +43,11 @@ export interface TosplitExecCtx {
    * clock — the legacy behaviour.
    */
   exec?: (query: string) => Promise<any>;
+  /**
+   * For telling a partner rikma its share waits (`announceShares`). The service routes have no
+   * caller's `fetch` in `fetch` — that one also carries the writes — so they pass it here.
+   */
+  notifyFetch?: typeof globalThis.fetch;
 }
 
 export interface TosplitVote {
@@ -146,6 +152,11 @@ export async function applyTosplitApproval(
         console.error(`[tosplit] haluka ${halukaId} pay clock not opened:`, e);
       }
     }
+  }
+
+  if (clockExec && Array.isArray(halukot) && halukot.length) {
+    const { announceShares } = await import('$lib/server/stake/shares');
+    await announceShares(clockExec, halukot.map(idOf).filter((id): id is string => id != null), ctx.notifyFetch ?? ctx.fetch);
   }
 
   for (const upd of Array.isArray(hervachUpdates) ? hervachUpdates : []) {

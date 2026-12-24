@@ -165,7 +165,12 @@
     "viewOnSite": "साइट पर देखें",
     "viewOnSiteTitle": "रिक्मा की वेबसाइट नए टैब में खोलता है",
     "createdAddVariants": "उत्पाद बन गया",
-    "addVariants": "वेरिएंट और तस्वीरें"
+    "addVariants": "वेरिएंट और तस्वीरें",
+    "stakeIncome": {
+      "label": "{{name}} के मुनाफ़े में हिस्सा",
+      "labelNameless": "जिस रिक्मा में हम साझेदार हैं, उसके मुनाफ़े में हिस्सा",
+      "received": "मिला: {{amount}}"
+    }
   },
   "newmatana": {
     "unlimited": "असीमित",

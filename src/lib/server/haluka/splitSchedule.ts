@@ -295,7 +295,9 @@ export async function runPlannedSplit(
   tosplitId: string,
   now = new Date(),
   /** Raw transport for the transfers' pay clocks (the admin one, from the cron). */
-  exec?: (query: string) => Promise<any>
+  exec?: (query: string) => Promise<any>,
+  /** For telling a partner rikma its share waits for someone to hold it. */
+  notifyFetch?: typeof globalThis.fetch
 ): Promise<RunOutcome> {
   const plan = await readPlan(run, tosplitId);
   if (!plan) return { outcome: 'skipped', reason: 'plan not readable' };
@@ -333,7 +335,8 @@ export async function runPlannedSplit(
   const scheduleNext = async () =>
     plan.trigger === 'scheduled' ? reconcileSchedule(run, plan.projectId!, rule, now) : null;
 
-  if (auto.revach <= 0 || auto.hervachti.length === 0) {
+  // With every share held by partner rikmas there are transfers and no member earnings — that is a split.
+  if (auto.revach <= 0 || (auto.hervachti.length === 0 && auto.transfers.length === 0)) {
     await run('splitPlanUpdate', {
       id: plan.id,
       data: { planState: 'empty', finished: true, closesAt: closesAt.toISOString(), halukas: [], sales: [] }
@@ -350,7 +353,9 @@ export async function runPlannedSplit(
         data: {
           project: plan.projectId,
           usersend: t.from,
-          userrecive: t.to,
+          // A partner rikma's share waits for one of its members to take it (PLAN_RIKMA_AS_PARTNER
+          // §1.3): the row names the rikma and no person.
+          ...(t.toProject != null ? { recive_project: t.toProject } : { userrecive: t.to }),
           amount: t.amount,
           matbea: '2',
           confirmed: false,
@@ -361,7 +366,7 @@ export async function runPlannedSplit(
       if (id) halukaIds.push(String(id));
     } catch (e) {
       if (halukaIds.length === 0) throw e; // nothing written yet — retry the whole run
-      console.error(`[splitSchedule] transfer ${t.from}→${t.to} of split ${plan.id} not created:`, e);
+      console.error(`[splitSchedule] transfer ${t.from}→${t.toProject != null ? `rikma ${t.toProject}` : t.to} of split ${plan.id} not created:`, e);
     }
   }
 
@@ -383,7 +388,7 @@ export async function runPlannedSplit(
     }
   }
 
-  await applyTosplitApproval(strapi, { exec }, {
+  await applyTosplitApproval(strapi, { exec, notifyFetch }, {
     tosplitId: plan.id,
     // A scheduled run has no signatures; an agreed-date one keeps the ones it got.
     vots: plan.vots,

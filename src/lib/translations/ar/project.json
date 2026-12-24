@@ -165,7 +165,12 @@
     "viewOnSite": "عرض في الموقع",
     "viewOnSiteTitle": "يفتح موقع الريكما في علامة تبويب جديدة",
     "createdAddVariants": "تم إنشاء المنتج",
-    "addVariants": "المتغيرات والصور"
+    "addVariants": "المتغيرات والصور",
+    "stakeIncome": {
+      "label": "حصة في أرباح {{name}}",
+      "labelNameless": "حصة في أرباح ريكما نحن شركاء فيها",
+      "received": "وصل {{amount}}"
+    }
   },
   "newmatana": {
     "unlimited": "غير محدود",

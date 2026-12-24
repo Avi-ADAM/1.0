@@ -8,7 +8,7 @@
   import Spinner from '$lib/celim/Spinner.svelte';
   import { lang } from '$lib/stores/lang.js';
   import pic from '$lib/celim/pic.js';
-  import { memberShares } from '$lib/revenue/memberShares';
+  import { memberShares, partnersIn, rikmaKey } from '$lib/revenue/memberShares';
   import ContributionMap from '$lib/components/split/ContributionMap.svelte';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { isBusiness } from '$lib/stores/theme.js';
@@ -49,9 +49,9 @@
   let rikmashes = $derived(financials?.rikmashes?.data || []);
   let stipendPayments = $derived(financials?.stipend_payments?.data || []);
 
-  let shares = $derived(memberShares({ users, fmiData, rikmashes, stipendPayments }));
+  let shares = $derived(memberShares({ users, fmiData, rikmashes, stipendPayments, partners: partnersIn(rikmashes) }));
 
-  /** The rikma's members, largest share first, each with a colour and a face. */
+  /** The rikma's members and the rikmas holding a share in it, largest share first, each with a colour and a face. */
   let members = $derived.by(() => {
     const urls = users.map((u) => {
       const p = u.attributes?.profilePic?.data?.attributes;
@@ -64,7 +64,10 @@
     const picOf = new Map(
       urls.map(([id, url]) => [id, url && url !== pic && seen.get(url) === 1 ? url : null])
     );
-    return [...shares.rows]
+    const partners = shares.partnerRows
+      .filter((r) => r.total > 0)
+      .map((r) => ({ uid: rikmaKey(r.pid), username: r.projectName, total: r.total, p: r.p, rikmaId: String(r.pid) }));
+    return [...shares.rows, ...partners]
       .sort((a, b) => b.total - a.total)
       .map((r, i) => ({
         ...r,

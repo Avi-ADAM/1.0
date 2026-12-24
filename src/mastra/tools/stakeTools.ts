@@ -15,13 +15,17 @@
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
-import { memberShares } from '../../lib/revenue/memberShares';
+import { memberShares, partnersIn } from '../../lib/revenue/memberShares';
 
 const SITE = 'https://www.1lev1.com';
 const rows = (rel: any): any[] => (Array.isArray(rel?.data) ? rel.data : []);
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const ownerOf = (node: any): string | null => {
   const id = node?.attributes?.users_permissions_user?.data?.id;
+  return id != null ? String(id) : null;
+};
+const rikmaOf = (node: any): string | null => {
+  const id = node?.attributes?.owner_project?.data?.id;
   return id != null ? String(id) : null;
 };
 const round2 = (n: number) => Math.round(n * 100) / 100;
@@ -38,7 +42,13 @@ export function shapeStake(peopleData: any, financialsData: any, callerId: strin
   const rikmashes = rows(fin.rikmashes);
   const stipendPayments = rows(fin.stipend_payments);
 
-  const { net, rows: shares, others } = memberShares({ users, fmiData, rikmashes, stipendPayments });
+  const { net, rows: shares, partnerRows, others } = memberShares({
+    users,
+    fmiData,
+    rikmashes,
+    stipendPayments,
+    partners: partnersIn(rikmashes)
+  });
 
   const members = shares.map((s) => {
     const uid = String(s.uid);
@@ -51,7 +61,8 @@ export function shapeStake(peopleData: any, financialsData: any, callerId: strin
         value: Number(f.attributes?.total) || 0
       }));
     const resources = rikmashes
-      .filter((r) => ownerOf(r) === uid)
+      // A resource of a partner rikma is counted for that rikma, below.
+      .filter((r) => ownerOf(r) === uid && rikmaOf(r) == null)
       .map((r) => ({ name: text(r.attributes?.name), value: Number(r.attributes?.total) || 0 }));
     return {
       userId: uid,
@@ -74,7 +85,17 @@ export function shapeStake(peopleData: any, financialsData: any, callerId: strin
     // so the members' shares sum to less than 100% by exactly this much.
     formerMembersValue: round2(others),
     you: you ? { sharePercent: you.sharePercent, value: you.value, approvedHours: you.approvedHours } : null,
-    members
+    members,
+    // Rikmas that brought a resource here and hold a share of their own.
+    partnerRikmas: partnerRows.map((r) => ({
+      rikmaId: String(r.pid),
+      name: r.projectName,
+      sharePercent: round2(r.p),
+      value: round2(r.total),
+      resources: rikmashes
+        .filter((x) => rikmaOf(x) === String(r.pid))
+        .map((x) => ({ name: text(x.attributes?.name), value: Number(x.attributes?.total) || 0 }))
+    }))
   };
 }
 

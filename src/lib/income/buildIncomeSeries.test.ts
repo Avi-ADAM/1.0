@@ -12,6 +12,7 @@ const payout = (over: Partial<RawPayout> = {}): RawPayout => ({
   id: `h${seq++}`,
   amount: 100,
   confirmed: true,
+  ushar: true,
   createdAt: '2025-01-15T10:00:00.000Z',
   projectId: '1',
   projectName: 'Rikma A',
@@ -46,12 +47,36 @@ describe('what counts', () => {
     expect(primary?.pending).toEqual({ amount: 200, count: 1 });
   });
 
+  it('does not call a transfer pending before its split was approved', () => {
+    // A draft of a split that was never sent, and a row older than the field.
+    const drafts = [payout({ confirmed: false, ushar: false }), payout({ confirmed: false, ushar: null })];
+    expect(buildIncomeSeries(drafts).empty).toBe(true);
+
+    const { primary } = buildIncomeSeries([payout({ amount: 200, confirmed: false }), ...drafts]);
+    expect(primary?.pending).toEqual({ amount: 200, count: 1 });
+  });
+
+  it('counts what was received even when its approval was never recorded', () => {
+    const { primary } = buildIncomeSeries([payout({ amount: 300, ushar: null })]);
+    expect(primary?.total).toBe(300);
+  });
+
   it('excludes the site-share cut', () => {
     const { primary } = buildIncomeSeries([
       payout({ amount: 300 }),
       payout({ amount: 50, isSiteShare: true })
     ]);
     expect(primary?.total).toBe(300);
+  });
+
+  it("excludes money held for a partner rikma, received or still on its way", () => {
+    const { primary } = buildIncomeSeries([
+      payout({ amount: 300 }),
+      payout({ amount: 400, receiveProjectId: '77' }),
+      payout({ amount: 90, confirmed: false, receiveProjectId: '77' })
+    ]);
+    expect(primary?.total).toBe(300);
+    expect(primary?.pending.count).toBe(0);
   });
 
   it('skips rows with no amount, no date, or a non-positive amount', () => {

@@ -77,7 +77,8 @@ describe('stateOf — reading a Haluka that predates the clock', () => {
   const base: HalukaTransfer = {
     id: '7', amount: 1000, senderId: '1', receiverId: '2', projectId: '5', projectName: 'R', restime: 'feh',
     currency: 'ILS', tosplitId: '30', matbeaId: null, entryCurrency: null, entryRate: null, confirmed: false,
-    senderconf: false, createdAt: T0, timegramaId: null, timegramaDone: false, stored: null
+    senderconf: false, createdAt: T0, timegramaId: null, timegramaDone: false, stored: null,
+    receiveProjectId: null, receiveProjectName: '', receiveCurrency: null, isSiteShare: false, ushar: true
   };
   it('untouched ⇒ due; marked sent ⇒ sent with a receipt clock from now; received ⇒ settled', () => {
     expect(stateOf(base, T0 + DAY).status).toBe('due');

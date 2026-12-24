@@ -205,7 +205,8 @@
         "delayLabel": "حتى متى؟",
         "statusDelayMine": "اقترحتَ الدفع حتى {{due}}. دون ردّ حتى {{date}}، يُعتمد هذا الموعد.",
         "statusDelayTheirs": "اقتُرح الدفع حتى {{due}}. دون ردّ حتى {{date}}، يُعتمد هذا الموعد."
-      }
+      },
+      "waitsForHolder": "هذا المال هو حصة الريكما {{name}}. لا أحد من أعضائها يحفظه بعد، فلا شيء لإرساله الآن. ستصلك رسالة عندما يتولى أحدهم ذلك."
     },
     "customerSale": {
       "seller": "البائع:",
@@ -812,7 +813,9 @@
     "studsHint": "قلب النظام، اضغط على العدادات لتصفية الإجراءات",
     "heartTitle": "قلب النظام",
     "toggleCoinsCards": "تغيير العرض من العملات إلى البطاقات",
-    "negotiationLocation": "الموقع"
+    "negotiationLocation": "الموقع",
+    "shareWaits": "حصة {{partner}} في أرباح {{host}} تنتظر من يحفظها",
+    "shareMine": "حصة {{partner}} في أرباح {{host}} في طريقها إليك"
   },
   "diamonds": {
     "onlySuggestedMissions": "عرض اقتراحات المهام فقط",

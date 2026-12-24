@@ -205,7 +205,8 @@
         "delayLabel": "By when?",
         "statusDelayMine": "You proposed paying by {{due}}. With no answer by {{date}}, that date is set.",
         "statusDelayTheirs": "Paying by {{due}} was proposed. With no answer by {{date}}, that date is set."
-      }
+      },
+      "waitsForHolder": "This money is the share of the rikma {{name}}. None of its members holds it yet, so there is nothing to send for now. You will be told when someone takes it on."
     },
     "customerSale": {
       "seller": "Seller:",
@@ -812,7 +813,9 @@
     "studsHint": "1💗1 heart - click the counters to filter the actions",
     "heartTitle": "Heart of 1💗1",
     "toggleCoinsCards": "Switch the view from coins to cards",
-    "negotiationLocation": "Location"
+    "negotiationLocation": "Location",
+    "shareWaits": "{{partner}}'s share of the profits of {{host}} waits for someone to hold it",
+    "shareMine": "{{partner}}'s share of the profits of {{host}} is coming to you"
   },
   "diamonds": {
     "onlySuggestedMissions": "Show only mission suggestions",

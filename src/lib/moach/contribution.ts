@@ -5,6 +5,8 @@
  * the share the pie shows.
  */
 
+import { rikmaKey } from '$lib/revenue/memberShares';
+
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 type Row = { id: string | number; attributes?: Record<string, any> | null };
 const idOf = (r: Rel) => (r?.data?.id == null ? null : String(r.data.id));
@@ -33,7 +35,7 @@ export type Contribution = {
   funding: number;
 };
 
-/** Contributions by member id. `running` is qid getProjectMissions' mesimabetahaliches. */
+/** Contributions by member id — a partner rikma's by `rikmaKey`. `running` is qid getProjectMissions' mesimabetahaliches. */
 export function memberContributions(input: {
   fmiData?: readonly Row[];
   rikmashes?: readonly Row[];
@@ -96,9 +98,10 @@ export function memberContributions(input: {
   }
   for (const r of rikmashes) {
     const a = r.attributes ?? {};
-    const uid = idOf(a.users_permissions_user);
     // Owned by a partner rikma: credited to it, never to the member recorded on it.
-    if (!uid || idOf(a.owner_project)) continue;
+    const rikma = idOf(a.owner_project);
+    const uid = rikma ? rikmaKey(rikma) : idOf(a.users_permissions_user);
+    if (!uid) continue;
     const c = of(uid);
     c.resources += num(a.total);
     c.items.push({

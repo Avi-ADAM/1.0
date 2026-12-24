@@ -131,7 +131,11 @@
     "amount": "Importe",
     "reasonRequired": "Motivo (obligatorio)",
     "reasonOptional": "Motivo (opcional)",
-    "whyPh": "¿Por qué?"
+    "whyPh": "¿Por qué?",
+    "partnerRikma": "Rikma asociada",
+    "partnerWaits": "El dinero llega a la rikma a través de uno de sus miembros, cuando el reparto se apruebe y alguno se haga cargo.",
+    "partnerFailed": "No pudimos registrar la parte de {{name}}, así que el reparto no se envió. Actualiza la página e inténtalo de nuevo.",
+    "transferFailed": "No pudimos registrar la transferencia de {{from}} a {{to}}, así que el reparto no se envió. Pulsa el botón otra vez para reintentarlo."
   },
   "actsTable": {
     "newTask": "Nueva tarea",

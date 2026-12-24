@@ -24,12 +24,21 @@ import {
 import { dateField, enumField, fields, gqlStr, jsonField, numField, run, strField, type Exec } from '$lib/server/archive/gql';
 import { calcDeadlineMs } from '$lib/server/actions/configs/actionUtils';
 import { finishReceipt, type FinishReceiptResult, type RunQid } from '$lib/server/haluka/finishReceipt';
+import { recordStakeIncome, type StakeIncomeResult } from '$lib/server/stake/income';
 
 export interface HalukaTransfer {
   id: string;
   amount: number;
   senderId: string | null;
+  /** Who holds the money at the other end. Null on a partner rikma's share until one of its members takes it. */
   receiverId: string | null;
+  /** The rikma this money is for, when it is a rikma's share and not a person's (PLAN_RIKMA_AS_PARTNER §1.3). */
+  receiveProjectId: string | null;
+  receiveProjectName: string;
+  receiveCurrency: string | null;
+  isSiteShare: boolean;
+  /** The split was agreed — the transfer is owed. */
+  ushar: boolean;
   projectId: string | null;
   projectName: string;
   restime: string | null;
@@ -52,9 +61,10 @@ export function clocksFor(restime: string | null): TransferClocks {
 }
 
 const READ = (id: string) => `{ haluka(id: ${gqlStr(id)}) { data { id attributes {
-  amount confirmed senderconf createdAt transferStatus transfer entryCurrency entryRate
+  amount confirmed senderconf createdAt transferStatus transfer entryCurrency entryRate isSiteShare ushar
   usersend { data { id } }
   userrecive { data { id } }
+  recive_project { data { id attributes { projectName currencyCode } } }
   matbea { data { id } }
   tosplit { data { id } }
   timegrama { data { id attributes { done } } }
@@ -69,11 +79,17 @@ export async function readTransfer(exec: Exec, id: string): Promise<HalukaTransf
   if (!h) return null;
   const a = h.attributes ?? {};
   const p = a.project?.data?.attributes ?? {};
+  const rp = a.recive_project?.data?.attributes ?? {};
   return {
     id: String(h.id),
     amount: Number(a.amount ?? 0),
     senderId: idOf(a.usersend),
     receiverId: idOf(a.userrecive),
+    receiveProjectId: idOf(a.recive_project),
+    receiveProjectName: rp.projectName ?? '',
+    receiveCurrency: rp.currencyCode ?? null,
+    isSiteShare: a.isSiteShare === true,
+    ushar: a.ushar === true,
     projectId: idOf(a.project),
     projectName: p.projectName ?? '',
     restime: p.restime ?? null,
@@ -90,6 +106,20 @@ export async function readTransfer(exec: Exec, id: string): Promise<HalukaTransf
     stored: isState(a.transfer) ? (a.transfer as TransferState) : null
   };
 }
+
+/**
+ * A partner rikma's share of a split (PLAN_RIKMA_AS_PARTNER §1.3). A site-share leg also names
+ * a receiving rikma, and settles through its own decision — it is never one of these.
+ */
+export const isStakeLeg = (h: Pick<HalukaTransfer, 'receiveProjectId' | 'isSiteShare'>): boolean =>
+  h.receiveProjectId != null && !h.isSiteShare;
+
+/** The share waits: nobody in the partner rikma took it on themselves to hold the money yet. */
+export const awaitsHolder = (h: HalukaTransfer): boolean => isStakeLeg(h) && h.receiverId == null;
+
+/** Where the receiving side acts on this transfer: a holder may not be a member of the host at all. */
+export const receiverUrlOf = (h: HalukaTransfer): string | undefined =>
+  isStakeLeg(h) ? `/moach/${h.receiveProjectId}/stakes` : undefined;
 
 function isState(v: unknown): boolean {
   const s = v as TransferState;
@@ -167,6 +197,8 @@ async function openTopUp(exec: Exec, h: HalukaTransfer, fx: TransferEffect, now:
     `mutation { createHaluka(data: { ${fields(
       strField('usersend', h.senderId),
       strField('userrecive', h.receiverId),
+      strField('recive_project', h.receiveProjectId),
+      isStakeLeg(h) && h.ushar ? 'ushar: true' : null,
       strField('project', h.projectId),
       strField('tosplit', h.tosplitId),
       strField('matbea', h.matbeaId),
@@ -194,10 +226,14 @@ async function openTopUp(exec: Exec, h: HalukaTransfer, fx: TransferEffect, now:
  * Idempotent and conservative: a row that already carries a state, or that either side already
  * touched the legacy way (`senderconf` / `confirmed`), is left as it is. Returns whether a clock
  * was opened.
+ *
+ * A partner rikma's share has nobody to pay until one of its members agrees to hold the money, so
+ * its clock starts then (`holdStakeTransfer`), never at the approval: the giver would be marked
+ * late for a transfer that has no address.
  */
 export async function openPayClock(exec: Exec, halukaId: string, now = Date.now()): Promise<boolean> {
   const h = await readTransfer(exec, halukaId);
-  if (!h || h.stored || h.confirmed || h.senderconf || !(h.amount > 0)) return false;
+  if (!h || h.stored || h.confirmed || h.senderconf || !(h.amount > 0) || awaitsHolder(h)) return false;
   const s = createTransfer(h.amount, now, clocksFor(h.restime));
   await run(
     exec,
@@ -214,6 +250,8 @@ export interface TransactResult {
   state: TransferState;
   topUps: { id: string | null; amount: number }[];
   receipt: FinishReceiptResult | null;
+  /** The income this receipt recorded in the partner rikma; null when the leg is not a rikma's share. */
+  stakeIncome: StakeIncomeResult | null;
 }
 
 /**
@@ -254,5 +292,15 @@ export async function transact(
   if (state.status === 'settled' && before.status !== 'settled') {
     receipt = await finishReceipt(deps.runQid, h.id);
   }
-  return { haluka: h, before, state, topUps, receipt };
+  let stakeIncome: StakeIncomeResult | null = null;
+  if (receipt && isStakeLeg(h)) {
+    try {
+      stakeIncome = await recordStakeIncome(deps.exec, h, state, now);
+    } catch (e) {
+      // The money is received either way. The partner rikma's page shows a received share with no
+      // income beside it, and `confirmStakeIncome` on it writes the missing row.
+      console.error(`[transfer] haluka ${h.id} is received but rikma ${h.receiveProjectId}'s income was not recorded:`, e);
+    }
+  }
+  return { haluka: h, before, state, topUps, receipt, stakeIncome };
 }

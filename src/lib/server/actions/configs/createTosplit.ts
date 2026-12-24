@@ -23,6 +23,8 @@ import { calcDeadlineMs } from './actionUtils.js';
 import { ActionError } from '../errors.js';
 import { applyTosplitApproval, hervachDeltasFrom } from '$lib/server/haluka/applyTosplitApproval';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
+import { quorumIds } from '$lib/server/stake/quorum';
 
 /** Read the rikma's members and restime. `null` when the read itself failed. */
 async function readRikma(strapi: any, pid: string, context: any) {
@@ -51,6 +53,10 @@ async function readRikma(strapi: any, pid: string, context: any) {
  * clock is opened. Whether the rikma is solo is read from Strapi, never taken
  * from the client (docs/inprogress/QA_SOLO_RIKMA_2026-08.md B1).
  *
+ * One member is not one signer: while another rikma holds a share in this one, its
+ * members sign the split too (PLAN_RIKMA_AS_PARTNER §2.1), so the proposal waits for
+ * them and its clock like any other.
+ *
  * Returns the raw `70.5createTosplit` result, as the qid did (callers read
  * `data.createTosplit.data.id`), plus `soloClosed: true` when it was closed.
  */
@@ -60,14 +66,15 @@ const createTosplitHandler: ActionExecutionHandler = async (params, context, { s
   const siteShareHalukas: unknown[] = Array.isArray(params.data?.siteShareHalukas) ? params.data.siteShareHalukas : [];
 
   const rikma = await readRikma(strapi, pid, context);
-  const solo = rikma?.memberIds.length === 1;
+  const oneMember = rikma?.memberIds.length === 1;
+  const solo = oneMember && (await quorumIds(execFromContext(context), pid, rikma!.memberIds, 'tosplit')).length === 1;
 
   // No transfers is the normal result only where the money cannot be anywhere
   // but with its owner. In a rikma of several members a proposal that moves
   // nothing was not built — it must not be put to a vote, nor be closable by
   // silence. A proposal whose only transfer is the platform's site-share keeps
   // it outside the gating `halukas` set, so it still moves money.
-  if (halukas.length === 0 && siteShareHalukas.length === 0 && !solo) {
+  if (halukas.length === 0 && siteShareHalukas.length === 0 && !oneMember) {
     throw new ActionError(
       'VALIDATION_FAILED',
       rikma

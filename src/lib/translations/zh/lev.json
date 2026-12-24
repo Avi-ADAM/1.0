@@ -205,7 +205,8 @@
         "delayLabel": "截止到什么时候？",
         "statusDelayMine": "您提议在 {{due}} 之前付款。如果到 {{date}} 仍无回复，就定为这个日期。",
         "statusDelayTheirs": "有人提议在 {{due}} 之前付款。如果到 {{date}} 仍无回复，就定为这个日期。"
-      }
+      },
+      "waitsForHolder": "这笔钱是里克玛 {{name}} 的份额。目前还没有成员保管它，所以暂时无需转账。有人接手后，您会收到通知。"
     },
     "customerSale": {
       "seller": "卖家：",
@@ -812,7 +813,9 @@
     "studsHint": "1💗1 之心——点击计数器来筛选行动",
     "heartTitle": "1💗1 之心",
     "toggleCoinsCards": "将视图从硬币切换为卡片",
-    "negotiationLocation": "地点"
+    "negotiationLocation": "地点",
+    "shareWaits": "{{partner}} 在 {{host}} 利润中的份额正等待有人保管",
+    "shareMine": "{{partner}} 在 {{host}} 利润中的份额正转给您"
   },
   "diamonds": {
     "onlySuggestedMissions": "只显示任务推荐",

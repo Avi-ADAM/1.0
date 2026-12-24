@@ -87,6 +87,8 @@ export function readDealCarriage(res: any): DealCarriage {
       for (const h of ts?.attributes?.halukas?.data ?? []) {
         const ha = h?.attributes ?? {};
         if (transfers.has(String(h.id))) continue;
+        // A partner rikma's share is that rikma's income, whoever holds it — never a provider's part.
+        if (id(ha.recive_project) != null) continue;
         transfers.set(String(h.id), {
           id: String(h.id),
           amount: Number(ha.amount) || 0,

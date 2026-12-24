@@ -205,7 +205,8 @@
         "delayLabel": "Pour quand ?",
         "statusDelayMine": "Vous avez proposé de payer d’ici le {{due}}. Sans réponse d’ici le {{date}}, cette date est retenue.",
         "statusDelayTheirs": "Il a été proposé de payer d’ici le {{due}}. Sans réponse d’ici le {{date}}, cette date est retenue."
-      }
+      },
+      "waitsForHolder": "Cet argent est la part de la rikma {{name}}. Aucun de ses membres ne le garde encore, il n’y a donc rien à envoyer pour l’instant. Vous serez prévenu dès que quelqu’un s’en charge."
     },
     "customerSale": {
       "seller": "Vendeur :",
@@ -812,7 +813,9 @@
     "studsHint": "Cœur de 1💗1 - cliquez sur les compteurs pour filtrer les actions",
     "heartTitle": "Cœur de 1💗1",
     "toggleCoinsCards": "Passer de la vue pièces à la vue cartes",
-    "negotiationLocation": "Lieu"
+    "negotiationLocation": "Lieu",
+    "shareWaits": "La part de {{partner}} dans les bénéfices de {{host}} attend que quelqu’un la garde",
+    "shareMine": "La part de {{partner}} dans les bénéfices de {{host}} arrive chez vous"
   },
   "diamonds": {
     "onlySuggestedMissions": "Afficher uniquement les suggestions de missions",

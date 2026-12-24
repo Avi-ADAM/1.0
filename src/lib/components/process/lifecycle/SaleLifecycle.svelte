@@ -10,7 +10,9 @@
   import LifecycleStation from './LifecycleStation.svelte';
   import { mediaUrl, saleEffective } from '$lib/utils/processLifecycle';
   import { parseSiteShareNote } from '$lib/revenue/parseSiteShareNote';
-  import { isRtl, t } from '$lib/translations';
+  import { parseStakeIncomeNote } from '$lib/stake/income';
+  import { stakeIncomeLabel, stakeIncomeReceived } from '$lib/stake/incomeText';
+  import { isRtl, locale, t } from '$lib/translations';
   import { lang as uiLang } from '$lib/stores/lang.js';
   import Money from '$lib/components/money/Money.svelte';
 
@@ -183,6 +185,7 @@
           {@const attrs = sale.attributes ?? {}}
           {@const holder = attrs.users_permissions_user?.data}
           {@const siteShare = attrs.isSiteShareIncome ? parseSiteShareNote(attrs.note) : null}
+          {@const stake = parseStakeIncomeNote(attrs.note)}
           {@const badge = saleBadge(attrs)}
           <div class="pl-card" class:pl-card--pending={!saleEffective(attrs)}>
             <div class="pl-card-head">
@@ -216,6 +219,8 @@
                   · {siteShare.reason}
                 {/if}
               </p>
+            {:else if stake}
+              <p class="pl-note">{stakeIncomeLabel(stake, $t)} · {stakeIncomeReceived(stake, $t, $locale)}</p>
             {:else if attrs.note && !attrs.isSiteShareIncome}
               <p class="pl-note">{attrs.note}</p>
             {/if}

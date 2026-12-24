@@ -130,7 +130,11 @@
     "amount": "Montant",
     "reasonRequired": "Raison (obligatoire)",
     "reasonOptional": "Raison (facultatif)",
-    "whyPh": "Pourquoi ?"
+    "whyPh": "Pourquoi ?",
+    "partnerRikma": "Rikma partenaire",
+    "partnerWaits": "L’argent arrive à la rikma par l’un de ses membres, une fois la répartition approuvée et dès que l’un d’eux s’en charge.",
+    "partnerFailed": "Nous n’avons pas pu inscrire la part de {{name}}, la répartition n’a donc pas été envoyée. Actualisez la page et réessayez.",
+    "transferFailed": "Nous n’avons pas pu inscrire le virement de {{from}} à {{to}}, la répartition n’a donc pas été envoyée. Appuyez de nouveau sur le bouton pour réessayer."
   },
   "actsTable": {
     "newTask": "Nouvelle tâche",

@@ -234,6 +234,8 @@
       sendname={buble.sendname}
       respropic={buble.respropic}
       resname={buble.resname}
+      toRikma={buble.toRikma ?? null}
+      awaitsHolder={buble.awaitsHolder === true}
       kind={buble.kind}
       amount={buble.amount}
       sendcon={buble.senderconf}

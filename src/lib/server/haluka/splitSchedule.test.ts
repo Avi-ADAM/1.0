@@ -127,6 +127,36 @@ describe('runPlannedSplit', () => {
     expect(f.of('32createTimeGrama')[0].vars).toMatchObject({ whatami: 'tosplit', date: '2027-01-01T06:00:00.000Z' });
   });
 
+  it('pays a partner rikma its exact share, to the rikma and to nobody in it', async () => {
+    const fin = financials([{ id: '11', attributes: { in: 1000, users_permissions_user: by('1') } }]);
+    // The stake that brought it may have ended; the resource it left in the ledger is what counts.
+    (fin.data.project.data.attributes.rikmashes as any) = {
+      data: [{ attributes: { total: 1000, users_permissions_user: { data: null }, owner_project: { data: { id: '77', attributes: { projectName: 'Site' } } } } }]
+    };
+    const f = fake({ splitPlanRead: planRow(), splitRunFinancials: fin, splitWaitingOfProject: { data: { tosplits: { data: [] } } } });
+    expect((await runPlannedSplit(f.run, f.strapi, '40', NOW)).outcome).toBe('ran');
+
+    const rows = f.of('69createHaluka').map((c) => c.vars.data);
+    const toRikma = rows.filter((r) => r.recive_project);
+    expect(toRikma).toHaveLength(1);
+    expect(toRikma[0]).toMatchObject({ project: '7', usersend: '1', recive_project: '77', amount: 500 });
+    expect(toRikma[0]).not.toHaveProperty('userrecive');
+    expect(rows.filter((r) => !r.recive_project).map((r) => [r.usersend, r.userrecive, r.amount])).toEqual([['1', '2', 250]]);
+    // 250 stays with noa, 250 goes to yossi, 500 to the rikma: the whole 1000.
+    const kept = f.of('splitPlanUpdate')[0].vars.data.hervachti.find((h: any) => h.users_permissions_user === 1).amount;
+    expect(kept + rows.reduce((s, r) => s + r.amount, 0)).toBe(1000);
+  });
+
+  it('a rikma whose whole value is a partner’s still splits: the money goes there, not into an empty run', async () => {
+    const fin = financials([{ id: '11', attributes: { in: 1000, users_permissions_user: by('1') } }]);
+    const a = fin.data.project.data.attributes as any;
+    a.finnished_missions = { data: [] };
+    a.rikmashes = { data: [{ attributes: { total: 10, users_permissions_user: { data: null }, owner_project: { data: { id: '77' } } } }] };
+    const f = fake({ splitPlanRead: planRow(), splitRunFinancials: fin, splitWaitingOfProject: { data: { tosplits: { data: [] } } } });
+    expect((await runPlannedSplit(f.run, f.strapi, '40', NOW)).outcome).toBe('ran');
+    expect(f.of('69createHaluka').map((c) => [c.vars.data.recive_project, c.vars.data.amount])).toEqual([['77', 1000]]);
+  });
+
   it('closes an empty run without transfers and still opens the next one', async () => {
     const f = fake({
       splitPlanRead: planRow(),

@@ -1072,6 +1072,10 @@ export function extractTransfers(userData: any): TransferData[] {
       if (sendId === myid || recId === myid) {
         const sendDetails = sendId ? projectUsers.get(sendId) : null;
         const recDetails = recId ? projectUsers.get(recId) : null;
+        // A partner rikma's share (PLAN_RIKMA_AS_PARTNER §1.3): paid to the rikma,
+        // through the member who holds it for them — nobody yet, until one does.
+        const toRikma = !attrs.isSiteShare && attrs.recive_project?.data ? attrs.recive_project.data.attributes?.projectName || '' : null;
+        const holderName = attrs.userrecive?.data?.attributes?.username || '';
 
         transfers.push({
           id: el.id,
@@ -1087,7 +1091,9 @@ export function extractTransfers(userData: any): TransferData[] {
           sendname: sendDetails?.name || '',
           sendpropic: sendDetails?.pic || 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png',
 
-          resname: recDetails?.name || '',
+          resname: toRikma !== null ? [holderName, toRikma].filter(Boolean).join(' · ') : recDetails?.name || holderName,
+          toRikma,
+          awaitsHolder: toRikma !== null && !recId,
           respropic: recDetails?.pic || 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png',
 
           projectName: project.attributes.projectName || '',

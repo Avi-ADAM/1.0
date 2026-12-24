@@ -929,7 +929,8 @@
     "cycles": "Ciclos: {{count}}",
     "runningNote": "En curso, aún no cuenta en la parte",
     "details": "Desglose completo",
-    "seeAll": "Todo lo que aportó"
+    "seeAll": "Todo lo que aportó",
+    "rikmaPage": "Página de la rikma"
   },
   "orbit": {
     "lastVisited": "Última pestaña que visitaste",

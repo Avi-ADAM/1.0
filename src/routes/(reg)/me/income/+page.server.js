@@ -25,8 +25,10 @@ function toPayout(node) {
     id: String(node?.id ?? ''),
     amount: a.amount,
     confirmed: a.confirmed,
+    ushar: a.ushar,
     createdAt: a.createdAt,
     isSiteShare: a.isSiteShare,
+    receiveProjectId: a.recive_project?.data?.id ? String(a.recive_project.data.id) : null,
     projectId: a.project?.data?.id ? String(a.project.data.id) : null,
     projectName: a.project?.data?.attributes?.projectName ?? null,
     // An ISO code (PLAN_MULTI_CURRENCY D-C1). A haluka's amount is in its

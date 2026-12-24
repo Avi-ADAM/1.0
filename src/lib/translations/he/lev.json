@@ -205,7 +205,8 @@
         "delayLabel": "עד מתי?",
         "statusDelayMine": "הצעת לשלם עד {{due}}. בלי תשובה עד {{date}}, המועד הזה נקבע.",
         "statusDelayTheirs": "הוצע לשלם עד {{due}}. בלי תשובה עד {{date}}, המועד הזה נקבע."
-      }
+      },
+      "waitsForHolder": "הכסף הזה הוא החלק של הרקמה {{name}}. עוד אין שם מי שיחזיק אותו, אז בינתיים אין מה להעביר. כשמישהו ייקח את זה על עצמו תגיע אליך הודעה."
     },
     "customerSale": {
       "seller": "מוכר:",
@@ -812,7 +813,9 @@
     "studsHint": "לב המערכת, לחיצה על המונים לסינון הפעולות",
     "heartTitle": "לב המערכת",
     "toggleCoinsCards": "שינוי התצוגה ממטבעות לקלפים",
-    "negotiationLocation": "מיקום"
+    "negotiationLocation": "מיקום",
+    "shareWaits": "החלק של {{partner}} ברווחים של {{host}} מחכה למי שיחזיק אותו",
+    "shareMine": "החלק של {{partner}} ברווחים של {{host}} עובר אליך"
   },
   "diamonds": {
     "onlySuggestedMissions": "הצגת הצעות לרקמות בלבד",

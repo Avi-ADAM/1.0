@@ -64,6 +64,24 @@
   "alreadySigned": "Vous avez signé cette version. En attente des autres.",
   "notSigner": "Vous ne faites pas partie des signataires de cette proposition.",
   "chatSoon": "Une discussion sur la proposition arrive bientôt. En attendant, vous pouvez proposer une autre version.",
+  "shares": {
+    "title": "La part de la rikma dans les bénéfices d’autres rikmas",
+    "intro": "Quand une rikma dont nous détenons une part répartit ses bénéfices, notre part revient à la rikma, pas à une personne. Un membre se propose pour garder l’argent. Quand il confirme ce qui est arrivé, la somme est inscrite comme revenu de la rikma et partagée entre tous à la répartition suivante.",
+    "from": "Part des bénéfices de {{host}}",
+    "waiting": "Personne ne garde encore cet argent. Il attend, et d’ici là il ne va à personne.",
+    "hold": "Je garde l’argent",
+    "heldBy": "L’argent passe par {{name}}",
+    "iHold": "L’argent arrive chez vous. Quand il sera là, confirmez ici combien est arrivé.",
+    "leg": "De {{name}} : {{amount}}",
+    "release": "Laisser quelqu’un d’autre le garder",
+    "notRecorded": "L’argent a été reçu, mais n’est pas encore inscrit comme revenu de la rikma.",
+    "record": "Inscrire le revenu",
+    "heldToast": "C’est noté. La personne qui envoie l’argent sait qu’il arrive chez vous",
+    "releasedToast": "C’est noté. L’argent attend de nouveau que quelqu’un le garde",
+    "savedToast": "Enregistré",
+    "recordedToast": "Réception confirmée et inscrite comme revenu de la rikma",
+    "notRecordedToast": "Réception confirmée, mais le revenu n’est pas encore inscrit. Vous pourrez réessayer ici plus tard"
+  },
   "errors": {
     "nameRequired": "Indiquez ce que la rikma apporte",
     "priceRequired": "Le prix doit être supérieur à zéro",
@@ -74,6 +92,10 @@
     "cycle": "Cela créerait un cycle : l’autre rikma détient déjà une part dans celle-ci, directement ou par d’autres",
     "exists": "Il existe déjà un partenariat ouvert ou actif entre ces deux rikmas",
     "hostRequired": "Choisissez une rikma",
+    "noShare": "Cette part n’attend plus ici",
+    "notHolder": "Seule la personne qui reçoit l’argent peut le faire",
+    "alreadySent": "L’argent vous a déjà été envoyé, il ne peut donc plus passer à quelqu’un d’autre",
+    "held": "Un autre membre de la rikma s’en est déjà chargé",
     "generic": "Un problème est survenu. Réessayez."
   }
 }

@@ -1,6 +1,6 @@
 <script>
   import { nameOf } from '$lib/translation/memberName';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
   import Money from '$lib/components/money/Money.svelte';
   const moachStore = getMoachStore();
   import { page } from '$app/state';
@@ -11,11 +11,15 @@
   import Spinner from '$lib/celim/Spinner.svelte';
   import { useRealtime } from '$lib/realtime/bus.svelte';
   import { batchTouchesRikma } from '$lib/realtime/routing';
+  import { parseStakeIncomeNote } from '$lib/stake/income';
+  import { stakeIncomeLabel, stakeIncomeReceived } from '$lib/stake/incomeText';
 
   let projectId = $derived(page.params.projectId);
   let saleId = $derived(page.params.saleId);
 
   let sale = $state(null);
+  // A partner rikma's income carries a structured note (PLAN_RIKMA_AS_PARTNER §1.3): read, never printed.
+  let stake = $derived(parseStakeIncomeNote(sale?.attributes?.note));
   let loading = $state(true);
 
   async function reload() {
@@ -96,7 +100,9 @@
       </div>
       <div>
         <p class="text-sm text-gray-500">{$t('moach.sale.note')}</p>
-        <p class="text-gray-700">{sale.attributes.note || 'No note.'}</p>
+        <p class="text-gray-700">{stake
+            ? `${stakeIncomeLabel(stake, $t)} · ${stakeIncomeReceived(stake, $t, $locale)}`
+            : sale.attributes.note || 'No note.'}</p>
       </div>
       <div>
         <p class="text-sm text-gray-500">{$t('moach.sale.status')}</p>

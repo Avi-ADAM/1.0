@@ -16,7 +16,8 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
-import { readTransfer, roleOf, stateOf, transact } from '$lib/server/money/transfer.js';
+import { awaitsHolder, isStakeLeg, readTransfer, receiverUrlOf, roleOf, stateOf, transact } from '$lib/server/money/transfer.js';
+import { shareReceived } from '$lib/server/stake/shareNotices.js';
 import { transferNotices } from '$lib/server/money/transferNotices.js';
 import { tellMatured } from '$lib/server/notifications/matured.js';
 import { eventFor, viewOf, type TransferAct } from '$lib/money/transfer/view.js';
@@ -42,13 +43,33 @@ const getTransferHandler: ActionExecutionHandler = async (params, context) => {
   const role = roleOf(h, context.userId);
   if (!role) throw new Error('Only the two sides of a transfer can read its state');
   const now = Date.now();
+  const view = viewOf(stateOf(h, now), role, now);
+  // A partner rikma's share nobody there holds yet: there is no one to pay, so nothing is offered.
+  const waiting = awaitsHolder(h);
   return {
-    data: { enabled: true, halukaId: h.id, currency: h.currency, view: viewOf(stateOf(h, now), role, now) },
+    data: {
+      enabled: true,
+      halukaId: h.id,
+      currency: h.currency,
+      view: waiting ? { ...view, acts: [], clockUntil: null } : view,
+      awaitsHolder: waiting,
+      toRikma: isStakeLeg(h) ? { id: h.receiveProjectId, name: h.receiveProjectName } : null
+    },
     updateStrategy: { type: 'none' as const }
   };
 };
 
-export const transferActHandler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
+/**
+ * `as: 'receiver'` is for the member who holds a partner rikma's share (`confirmStakeIncome`): the
+ * same person can also be the giver, as a member of both rikmas, and `roleOf` would then read every
+ * act of theirs as the giver's. The caller has already checked they are the receiver.
+ */
+export const actOnTransfer = async (
+  params: Record<string, any>,
+  context: Parameters<ActionExecutionHandler>[1],
+  { strapi, notifier }: Parameters<ActionExecutionHandler>[2],
+  as?: 'receiver'
+) => {
   const act = String(params.act) as TransferAct;
   if (!ACTS.includes(act)) throw new Error(`Unknown act "${act}"`);
   const amount = params.amount == null || params.amount === '' ? undefined : Number(params.amount);
@@ -67,8 +88,9 @@ export const transferActHandler: ActionExecutionHandler = async (params, context
   let event: TransferEvent | null = null;
   try {
     const res = await transact({ exec, runQid }, String(params.halukaId), (s, h) => {
-      role = roleOf(h, context.userId);
+      role = as === 'receiver' && h.receiverId === String(context.userId) ? 'receiver' : roleOf(h, context.userId);
       if (!role) throw new Error('Only the two sides of a transfer can act on it');
+      if (awaitsHolder(h)) throw new Error('transfer_refused:no_holder');
       event = eventFor(s, role, act, { amount, why, evidence, dueAt });
       return event;
     });
@@ -79,11 +101,23 @@ export const transferActHandler: ActionExecutionHandler = async (params, context
       currency: res.haluka.currency,
       senderId: res.haluka.senderId,
       receiverId: res.haluka.receiverId,
+      receiverUrl: receiverUrlOf(res.haluka),
       event: event!,
       before: res.before,
       after: res.state,
       topUps: res.topUps
     });
+    if (res.stakeIncome && !res.stakeIncome.already) {
+      notices.push(
+        shareReceived({
+          partnerId: res.stakeIncome.partnerId,
+          hostName: res.haluka.projectName,
+          amount: res.stakeIncome.amount,
+          currency: res.stakeIncome.currency,
+          holderId: res.haluka.receiverId
+        })
+      );
+    }
     tellMatured(notices, context.fetch, notifier).catch(() => {});
 
     const now = Date.now();
@@ -96,7 +130,9 @@ export const transferActHandler: ActionExecutionHandler = async (params, context
         view: viewOf(res.state, role!, now),
         topUps: res.topUps,
         consensus: res.receipt?.consensus ?? false,
-        dealParts: res.receipt?.dealParts ?? []
+        dealParts: res.receipt?.dealParts ?? [],
+        partnerId: isStakeLeg(res.haluka) ? res.haluka.receiveProjectId : null,
+        stakeIncome: res.stakeIncome
       },
       updateStrategy: { type: 'none' as const }
     };
@@ -105,6 +141,8 @@ export const transferActHandler: ActionExecutionHandler = async (params, context
     throw e;
   }
 };
+
+export const transferActHandler: ActionExecutionHandler = (params, context, deps) => actOnTransfer(params, context, deps);
 
 const auth: ActionConfig['authRules'] = [
   { type: 'jwt' },
@@ -149,6 +187,8 @@ export const transferActConfig: ActionConfig = {
         scope('project', p.projectId),
         scope('split', p.halukaId),
         scope('split', r?.data?.tosplitId),
+        // A partner rikma's share: its own page follows what the giver does here.
+        scope('project', r?.data?.partnerId),
         ...((r?.data?.dealParts ?? []) as Array<{ sheirutId?: string }>).map((d) => scope('deal', d.sheirutId))
       ])
   }

@@ -20,6 +20,7 @@ import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { splitPreview } from '../../lib/revenue/splitPreview';
 import { parseSiteShareNote } from '../../lib/revenue/parseSiteShareNote';
 import { parseDonationNote } from '../../lib/revenue/parseDonationNote';
+import { parseStakeIncomeNote } from '../../lib/stake/income';
 
 const SITE = 'https://www.1lev1.com';
 const rows = (rel: any): any[] => (Array.isArray(rel?.data) ? rel.data : []);
@@ -39,6 +40,9 @@ export function isEffectiveSale(sale: any): boolean {
 function saleSource(a: any) {
   const site = parseSiteShareNote(a?.note);
   if (site) return { source: 'siteShare' as const, fromRikmaId: site.fromProjectId };
+  // Its share of what a rikma it is a partner in split (PLAN_RIKMA_AS_PARTNER §1.3).
+  const stake = parseStakeIncomeNote(a?.note);
+  if (stake) return { source: 'partnerRikma' as const, fromRikmaId: stake.fromProjectId, fromRikma: stake.fromName };
   const don = parseDonationNote(a?.note);
   if (don) return { source: 'donation' as const, from: don.from, via: don.via };
   // Sale.matanot is a single relation ({ data: {…} }), not a list.
@@ -46,6 +50,12 @@ function saleSource(a: any) {
   const product = Array.isArray(rel) ? rel[0] : rel;
   return { source: 'product' as const, product: product ? text(product.attributes?.name) : null };
 }
+
+/** A transfer to a rikma that holds a share here: `to` is whoever holds it for them, null until someone does. */
+const partnerOf = (ha: any) => {
+  const rikma = ha?.recive_project?.data;
+  return rikma ? { toRikma: { rikmaId: String(rikma.id), name: text(rikma.attributes?.projectName) } } : {};
+};
 
 /**
  * Pure: getProjectPeopleAndRoles + getProjectFinancials → the ledger an agent reads.
@@ -99,6 +109,7 @@ export function shapeLedger(peopleData: any, financialsData: any, callerId: stri
       return {
         from: from ? nameOf.get(from) ?? null : null,
         to: to ? nameOf.get(to) ?? null : null,
+        ...partnerOf(ha),
         amount: money(ha.amount),
         confirmed: ha.confirmed === true,
         involvesYou: from === String(callerId) || to === String(callerId)
@@ -126,6 +137,7 @@ export function shapeLedger(peopleData: any, financialsData: any, callerId: stri
         splitName: text(ts.attributes?.name),
         from: from ? nameOf.get(from) ?? null : null,
         to: to ? nameOf.get(to) ?? null : null,
+        ...partnerOf(ha),
         amount: money(ha.amount),
         // The sender said it was sent; only the receiver's confirmation closes it.
         senderSaysSent: ha.senderconf === true,
@@ -152,6 +164,13 @@ export function shapeLedger(peopleData: any, financialsData: any, callerId: stri
       wouldTransfer: (me?.le ?? []).map((t) => ({ to: t.toName, amount: money(t.amount) })),
       wouldReceive: owedToYou
     },
+    // Rikmas holding a share here, and what each would receive if this one split now.
+    partnerRikmas: preview.partners.map((r) => ({
+      rikmaId: r.pid,
+      name: r.projectName,
+      sharePercent: Math.round(r.p * 100) / 100,
+      fairShareOfUnsplit: money(r.x)
+    })),
     sales,
     openSplits,
     transfersToConfirm

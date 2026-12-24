@@ -20,7 +20,7 @@
   import 'dayjs/locale/ru.js';
   import 'dayjs/locale/es.js';
   import { lang } from '$lib/stores/lang.js';
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
   import { get } from 'svelte/store';
   import { idPr } from '$lib/stores/idPr.js';
   import { page } from '$app/state';
@@ -33,6 +33,8 @@
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import { toast } from 'svelte-sonner';
   import { isSiteShareNote, parseSiteShareNote } from '$lib/revenue/parseSiteShareNote';
+  import { parseStakeIncomeNote } from '$lib/stake/income';
+  import { stakeIncomeLabel, stakeIncomeReceived } from '$lib/stake/incomeText';
   import { executeAction } from '$lib/client/actionClient';
   import {
     chartSeries,
@@ -46,6 +48,7 @@
     stageSummary
   } from '$lib/shop/salesOverview';
   import { splitPreview } from '$lib/revenue/splitPreview';
+  import { partnersIn } from '$lib/revenue/memberShares';
 
   const fmtMoney = useFormatMoney();
 
@@ -256,6 +259,8 @@
     if (isSiteShareNote(sale?.attributes?.note)) {
       return $t('project.hamatanot.siteShare.label');
     }
+    const stake = parseStakeIncomeNote(sale?.attributes?.note);
+    if (stake) return stakeIncomeLabel(stake, $t);
     return get(t)('project.hamatanot.unknownProduct');
   }
   const holderOf = (sale) => sale?.attributes?.users_permissions_user?.data;
@@ -282,10 +287,10 @@
   let summary = $derived(stageSummary(salee));
   let shares = $derived(stageShares(summary));
   let proposal = $derived(trili?.[0] ?? null);
-  // One member: everything sold is theirs, so the page has nothing to say about
+  // One member and no partner rikma: everything sold is theirs, so the page has nothing to say about
   // splitting. A proposal still open (left from when there were more members)
   // keeps the split visible, or nobody could reach it to close it.
-  let soloRikma = $derived(projectUsers.length === 1 && !proposal);
+  let soloRikma = $derived(projectUsers.length === 1 && !proposal && partnersIn(rikmashes).length === 0);
   let proposalYes = $derived(
     (proposal?.attributes?.vots ?? []).filter((v) => v?.what === true).length
   );
@@ -297,6 +302,8 @@
   let flows = $derived(
     preview && preview.revach > 0.01 ? preview.rows.filter((r) => r.x > 0.01 || r.ihave > 0.01) : []
   );
+  // The rikmas that hold a share here are paid by the same split.
+  let partnerFlows = $derived(preview && preview.revach > 0.01 ? preview.partners.filter((r) => r.x > 0.01) : []);
 
   // ── the chart ──
   /** @type {'daily' | 'monthly' | 'yearly'} */
@@ -577,6 +584,13 @@
                   {/if}
                 </div>
               {/each}
+              {#each partnerFlows as r (r.pid)}
+                <div class="sp-flow">
+                  <span class="sp-av" aria-hidden="true">{initialOf(r.projectName)}</span>
+                  <span class="sp-flow-name"><bdi>{r.projectName}</bdi> <span class="sp-muted">· {r.p.toFixed(0)}% · {$t('mission.whowhat.partnerRikma')}</span></span>
+                  <span class="sh-chip sh-chip-ok">{$t('shop.sp.receive', { amount: fmtMoney(r.x) })}</span>
+                </div>
+              {/each}
             </div>
           {/if}
 
@@ -703,6 +717,8 @@
                 </div>
                 {#if isSiteShareNote(s.attributes.note)}
                   <p class="sp-note">{siteShareSummary(s.attributes.note)}</p>
+                {:else if parseStakeIncomeNote(s.attributes.note)}
+                  <p class="sp-note">{stakeIncomeReceived(parseStakeIncomeNote(s.attributes.note), $t, $locale)}</p>
                 {:else if s.attributes.note}
                   <p class="sp-note">{s.attributes.note}</p>
                 {/if}

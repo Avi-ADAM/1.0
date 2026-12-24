@@ -68,7 +68,7 @@
     const plan = await readPlan(run, String(id));
     if (isWaitingRun(plan)) {
       try {
-        const out = await runPlannedSplit(run, strapi, String(id), new Date(), adminExec);
+        const out = await runPlannedSplit(run, strapi, String(id), new Date(), adminExec, fetch);
         if (out.outcome === 'notYet') return; // fired early — the next pass runs it
         console.log('[timegrama/tosplit] planned split', { tosplitId: id, outcome: out.outcome });
         if (out.outcome === 'ran') {
@@ -126,7 +126,7 @@
       await applyTosplitApproval(
         strapi,
         // The admin transport starts each transfer's pay clock (PLAN_MONEY_TRANSFER_CONSENT T3).
-        { exec: adminExec },
+        { exec: adminExec, notifyFetch: fetch },
         {
           tosplitId: String(id),
           // Only real signatures — see the header note.

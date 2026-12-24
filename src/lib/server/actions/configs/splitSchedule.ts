@@ -351,7 +351,11 @@ const calendarHandler: ActionExecutionHandler = async (params, context, { strapi
       date: a.closesAt ?? (state === 'done' ? a.updatedAt : a.createdAt) ?? null,
       trigger: a.trigger ?? 'manual',
       state,
-      total: round2((a.hervachti ?? []).reduce((s: number, h: any) => s + (Number(h?.amount) || 0), 0)),
+      // What the members earned, and what a partner rikma did (PLAN_RIKMA_AS_PARTNER §1.3).
+      total: round2(
+        (a.hervachti ?? []).reduce((s: number, h: any) => s + (Number(h?.amount) || 0), 0) +
+          halukas.reduce((s: number, h: any) => s + (h?.attributes?.recive_project?.data ? Number(h.attributes.amount) || 0 : 0), 0)
+      ),
       transfers: halukas.length,
       confirmed: halukas.filter((h: any) => h?.attributes?.confirmed).length,
       clockAt: clock && !clock.done ? clock.date ?? null : null

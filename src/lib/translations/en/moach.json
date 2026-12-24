@@ -929,7 +929,8 @@
     "cycles": "Cycles: {{count}}",
     "runningNote": "In progress, not in the share yet",
     "details": "Full breakdown",
-    "seeAll": "Everything they gave"
+    "seeAll": "Everything they gave",
+    "rikmaPage": "Rikma page"
   },
   "orbit": {
     "lastVisited": "Last tab you visited",

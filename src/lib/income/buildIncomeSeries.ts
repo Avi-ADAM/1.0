@@ -8,14 +8,21 @@
  * only version of the claim that is checkable — so it is deliberately literal.
  * Every number here comes from a `Haluka` the member actually received.
  *
- * Three rules decide what counts, and each one exists because the opposite
+ * Five rules decide what counts, and each one exists because the opposite
  * would overstate the number:
  *
  *   • **Confirmed only.** An unconfirmed haluka is a transfer someone says they
  *     made. It is reported separately as `pending`, never inside the total —
  *     the same rule a `Sale` follows while its holder claim is open.
+ *   • **Pending only once it is owed.** A transfer is written before its split
+ *     goes to the vote, and stays behind when the split was never sent or was
+ *     redrawn. Until the rikma approves it (`ushar`) nobody owes that money, so
+ *     it is not on its way. What was received counts either way.
  *   • **Site-share excluded.** `isSiteShare` rows are the platform's cut of a
  *     split, not the member's income.
+ *   • **A partner rikma's share excluded.** Its member only holds that money
+ *     (PLAN_RIKMA_AS_PARTNER §1.3); it is the rikma's income, and reaches the
+ *     member as their own row when that rikma splits.
  *   • **One currency, one series.** Amounts in different currencies are never
  *     added together and never converted; each currency gets its own series and
  *     the UI shows the largest one first.
@@ -32,8 +39,12 @@ export interface RawPayout {
   id: string;
   amount: number | null | undefined;
   confirmed?: boolean | null;
+  /** The transfer is owed: its split was approved, or it never needed a vote. */
+  ushar?: boolean | null;
   createdAt?: string | null;
   isSiteShare?: boolean | null;
+  /** The rikma the money is for, when it is for one and not for the member. */
+  receiveProjectId?: string | null;
   projectId?: string | null;
   projectName?: string | null;
   /** Currency symbol, e.g. '₪'. */
@@ -94,7 +105,7 @@ export interface IncomeSeries {
   afterWorkShare: number;
   /** The most rikmas that paid in a single month — the "several at once" claim. */
   concurrentPeak: number;
-  /** Money reported as sent but not yet confirmed. Never part of `total`. */
+  /** Money owed to the member and not yet confirmed. Never part of `total`. */
   pending: { amount: number; count: number };
 }
 
@@ -175,7 +186,7 @@ interface Counted {
 /**
  * Build one series per currency.
  *
- * @param payouts halukas the member received (confirmed and not)
+ * @param payouts halukas written to the member (confirmed and not)
  * @param work    the member's finished missions, for the "after the work" split
  */
 export function buildIncomeSeries(
@@ -191,7 +202,8 @@ export function buildIncomeSeries(
   >();
 
   for (const payout of payouts ?? []) {
-    if (payout?.isSiteShare === true) continue;
+    if (payout?.isSiteShare === true || payout?.receiveProjectId) continue;
+    if (payout?.confirmed !== true && payout?.ushar !== true) continue;
     const amount = Number(payout?.amount);
     if (!Number.isFinite(amount) || amount <= 0) continue;
     const at = parseDate(payout?.createdAt);

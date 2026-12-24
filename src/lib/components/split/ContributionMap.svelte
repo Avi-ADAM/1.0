@@ -28,6 +28,8 @@
   type Member = {
     uid: string | number;
     username: string;
+    /** A rikma holding a share here, not a person. */
+    rikmaId?: string;
     total: number;
     p: number;
     color: string;
@@ -293,7 +295,7 @@
       </div>
 
       <footer>
-        <a href="/user/{chosen.uid}">{$t('moach.orbit.profile')}</a>
+        <a href={chosen.rikmaId ? `/project/${chosen.rikmaId}` : `/user/${chosen.uid}`}>{$t(chosen.rikmaId ? 'moach.give.rikmaPage' : 'moach.orbit.profile')}</a>
         {#if mine.work || mine.resources || mine.funding}
           <button type="button" onclick={() => onDetails(chosen.uid)}>{$t('moach.give.details')}</button>
         {/if}

@@ -65,12 +65,37 @@ const idOf = (r: Rel) => r?.data?.id;
 /** A partner rikma's id in a list that also holds members: no member id can equal it. */
 export const rikmaKey = (projectId: string | number): string => `rikma:${projectId}`;
 
+/**
+ * The partner rikmas a list of resources belongs to, each once, in order.
+ *
+ * Read off the resources themselves and not off the stakes: a stake that ended
+ * leaves its value behind (PLAN_RIKMA_AS_PARTNER §7), so the rikma goes on
+ * being paid for it. A rikma whose name was not selected comes back nameless,
+ * never missing.
+ */
+export function partnersIn(rikmashes: readonly ShareContribution[] | null | undefined): SharePartner[] {
+  const found = new Map<string, SharePartner>();
+  for (const r of rikmashes ?? []) {
+    const owner = r?.attributes?.owner_project?.data as
+      | { id?: string | number | null; attributes?: { projectName?: string | null } | null }
+      | null
+      | undefined;
+    if (owner?.id == null) continue;
+    const key = String(owner.id);
+    const projectName = owner.attributes?.projectName ?? '';
+    const known = found.get(key);
+    if (!known) found.set(key, { id: key, attributes: { projectName } });
+    else if (!known.attributes.projectName && projectName) known.attributes.projectName = projectName;
+  }
+  return [...found.values()];
+}
+
 export function memberShares(input: {
   users: readonly ShareUser[];
   fmiData?: readonly ShareContribution[];
   rikmashes?: readonly ShareContribution[];
   stipendPayments?: readonly ShareStipend[];
-  /** Rikmas holding a stake in this one (active or ended — an ended stake keeps its value). */
+  /** Rikmas holding a stake in this one (active or ended — an ended stake keeps its value): `partnersIn(rikmashes)`. */
   partners?: readonly SharePartner[];
 }): MemberSharesResult {
   const { users, fmiData = [], rikmashes = [], stipendPayments = [], partners = [] } = input;

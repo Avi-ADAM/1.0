@@ -1606,7 +1606,7 @@
               <div class="mb-2 flex min-h-6 items-center justify-between gap-2">
                 <label for="mission-valph" class="text-sm font-bold text-[#2a1420]">{riskOpen && inProject ? $trans('mission.risk.base') : $trans('mission.form2.ratePerHour')}</label>
                 {#if inProject}
-                  <CurrencyPicker bind:value={entryCurrency} compact />
+                  <CurrencyPicker bind:value={entryCurrency} compact class="!border-[#e4d9c4] !bg-[#fffdf8] !text-[#2a1420]" />
                 {/if}
               </div>
               <div class="{fieldBox} flex h-[52px] items-center overflow-hidden">

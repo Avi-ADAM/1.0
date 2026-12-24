@@ -165,7 +165,12 @@
     "viewOnSite": "在网站上查看",
     "viewOnSiteTitle": "在新标签页中打开里克玛的网站",
     "createdAddVariants": "产品已创建",
-    "addVariants": "变体与图片"
+    "addVariants": "变体与图片",
+    "stakeIncome": {
+      "label": "{{name}} 利润中的份额",
+      "labelNameless": "我们参与的里克玛的利润份额",
+      "received": "已收到 {{amount}}"
+    }
   },
   "newmatana": {
     "unlimited": "不限",

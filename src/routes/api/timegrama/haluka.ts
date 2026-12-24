@@ -13,7 +13,8 @@
 
 import { TransferError } from '$lib/money/transfer/state';
 import { execFromAdmin } from '$lib/server/archive/exec';
-import { readTransfer, stateOf, transact } from '$lib/server/money/transfer';
+import { readTransfer, receiverUrlOf, stateOf, transact } from '$lib/server/money/transfer';
+import { shareReceived } from '$lib/server/stake/shareNotices';
 import { transferNotices } from '$lib/server/money/transferNotices';
 import { tellMatured } from '$lib/server/notifications/matured';
 import { SendToAdmin } from '$lib/server/sendToAdmin.js';
@@ -46,6 +47,7 @@ export async function HalukaClock(id: string | number, taid: string | number, fe
         currency: h.currency,
         senderId: h.senderId,
         receiverId: h.receiverId,
+        receiverUrl: receiverUrlOf(h),
         event,
         before: res.before,
         after: res.state,
@@ -53,6 +55,18 @@ export async function HalukaClock(id: string | number, taid: string | number, fe
       }),
       fetch
     );
+    if (res.stakeIncome && !res.stakeIncome.already) {
+      await tellMatured(
+        shareReceived({
+          partnerId: res.stakeIncome.partnerId,
+          hostName: h.projectName,
+          amount: res.stakeIncome.amount,
+          currency: res.stakeIncome.currency,
+          holderId: h.receiverId
+        }),
+        fetch
+      );
+    }
     console.log('[timegrama/haluka] matured', { halukaId: id, clock: event.kind, status: res.state.status });
   } catch (e) {
     if (e instanceof TransferError) {

@@ -31,13 +31,26 @@ type TosplitAttrs = {
     mekabel?: boolean | null;
     users_permissions_user?: RestRelation<RestRow<unknown>>;
   } | null> | null;
-  halukas?: RestRelation<Array<RestRow<{ confirmed?: boolean | null; updatedAt?: string | null }>>>;
+  halukas?: RestRelation<
+    Array<
+      RestRow<{
+        confirmed?: boolean | null;
+        updatedAt?: string | null;
+        isSiteShare?: boolean | null;
+        recive_project?: RestRelation<RestRow<unknown>>;
+      }>
+    >
+  >;
 };
 
 const ms = (x: unknown): number | null => {
   const t = typeof x === 'string' ? Date.parse(x) : NaN;
   return Number.isFinite(t) ? t : null;
 };
+
+/** A partner rikma's share (PLAN_RIKMA_AS_PARTNER §1.3): it waits for that rikma, and the members' own transfers close without it. */
+const toPartnerRikma = (h: { attributes?: { isSiteShare?: boolean | null; recive_project?: RestRelation<RestRow<unknown>> } }) =>
+  h.attributes?.isSiteShare !== true && h.attributes?.recive_project?.data?.id != null;
 
 /** The latest write to the split or to any of its transfers. */
 const lastWrite = (a: TosplitAttrs): number | null => {
@@ -63,7 +76,7 @@ export function splitRowsFromRest(body: unknown): DatedSplitRow[] {
           noten: e.noten ?? null,
           mekabel: e.mekabel ?? null
         })),
-      halukasConfirmed: (a.halukas?.data ?? []).map((h) => h.attributes?.confirmed === true)
+      halukasConfirmed: (a.halukas?.data ?? []).filter((h) => !toPartnerRikma(h)).map((h) => h.attributes?.confirmed === true)
     };
   });
 }
@@ -77,7 +90,8 @@ export function tosplitsQuery(projectId: string, page: number): string {
     '&populate[hervachti][fields][2]=mekabel' +
     // a relation needs one real field to populate; only its id is read
     '&populate[hervachti][populate][users_permissions_user][fields][0]=username' +
-    '&populate[halukas][fields][0]=confirmed&populate[halukas][fields][1]=updatedAt' +
+    '&populate[halukas][fields][0]=confirmed&populate[halukas][fields][1]=updatedAt&populate[halukas][fields][2]=isSiteShare' +
+    '&populate[halukas][populate][recive_project][fields][0]=projectName' +
     `&pagination[page]=${page}&pagination[pageSize]=${PAGE_SIZE}`
   );
 }

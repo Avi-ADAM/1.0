@@ -294,6 +294,7 @@ import { proposeStipendProgramConfig } from './proposeStipendProgram.js';
 import { counterStipendTermsConfig } from './counterStipendTerms.js';
 import { proposeRikmaStakeConfig, signRikmaStakeConfig, counterRikmaStakeConfig } from './rikmaStake.js';
 import { getRikmaStakesConfig } from './getRikmaStakes.js';
+import { createStakeTransferConfig, holdStakeTransferConfig, confirmStakeIncomeConfig, getStakeIncomeConfig } from './stakeShare.js';
 import { settleStipendCycleConfig } from './settleStipendCycle.js';
 import { resolveStipendOverCapConfig } from './resolveStipendOverCap.js';
 import { confirmStipendPaymentConfig } from './confirmStipendPayment.js';
@@ -755,6 +756,10 @@ export function registerAllActions(): void {
   registerAction(signRikmaStakeConfig);
   registerAction(counterRikmaStakeConfig);
   registerAction(getRikmaStakesConfig);
+  registerAction(createStakeTransferConfig);
+  registerAction(holdStakeTransferConfig);
+  registerAction(confirmStakeIncomeConfig);
+  registerAction(getStakeIncomeConfig);
   registerAction(settleStipendCycleConfig);
   registerAction(resolveStipendOverCapConfig);
   registerAction(confirmStipendPaymentConfig);

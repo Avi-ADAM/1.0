@@ -23,6 +23,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
+import { rikmaKey } from '$lib/revenue/memberShares';
 
 interface Transfer {
   toId: string;
@@ -126,18 +127,24 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
       const toId = toNode?.id ? String(toNode.id) : '';
       const amount = Number(ha.amount) || 0;
       if (amount <= 0.001) continue;
+      // A partner rikma's share (PLAN_RIKMA_AS_PARTNER §1.3) is part of what was
+      // split, and is not in hervachti: that list is the members'.
+      const rikma = ha.recive_project?.data ?? null;
+      if (rikma) splitTotal += amount;
 
       const giver = rowsByUid.get(fromId);
       const receiver = rowsByUid.get(toId);
       if (giver) {
         giver.noten += amount;
         giver.transfers.push({
-          toId,
-          toName: receiver?.username || toNode?.attributes?.username || '—',
+          toId: rikma ? rikmaKey(rikma.id) : toId,
+          toName: rikma
+            ? rikma.attributes?.projectName || '—'
+            : receiver?.username || toNode?.attributes?.username || '—',
           amount: round2(amount),
         });
       }
-      if (receiver) receiver.meca += amount;
+      if (receiver && !rikma) receiver.meca += amount;
     }
 
     // 3. בפועל = מגיע + נתן − קיבל (exactly as the haluka card computes it).

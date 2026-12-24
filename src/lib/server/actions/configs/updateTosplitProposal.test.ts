@@ -32,6 +32,17 @@ describe('planTransfers — the rules the client applied, unchanged', () => {
     expect(plan.create).toEqual([w('b', 'a', 10)]);
   });
 
+  it('matches a partner rikma’s share by the rikma, whoever holds it — and never by the holder’s own id', () => {
+    const held = { ...ex('1', 'a', 'b', 100), toProject: '77' };
+    const plan = planTransfers([held, ex('2', 'a', 'b', 30)], [{ from: 'a', toProject: '77', amount: 80 }, w('a', 'b', 30)]);
+    expect(plan).toEqual({ keep: ['1', '2'], update: [{ id: '1', amount: 80 }], create: [] });
+    expect(planTransfers([ex('3', 'a', '77', 10)], [{ from: 'a', toProject: '77', amount: 10 }])).toEqual({
+      keep: [],
+      update: [],
+      create: [{ from: 'a', toProject: '77', amount: 10 }]
+    });
+  });
+
   it('matches ids as strings', () => {
     expect(planTransfers([ex('1', '5', '7', 10)], [{ from: 5 as any, to: 7 as any, amount: 10 }]).create).toEqual([]);
   });

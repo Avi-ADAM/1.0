@@ -32,6 +32,8 @@ describe('memberContributions', () => {
       const c = by[String(r.uid)];
       expect(c.work + c.resources + c.funding).toBe(r.total);
     }
+    // The partner rikma's own circle holds what it brought, and nothing of it is in a member's.
+    expect(by['rikma:77']).toMatchObject({ resources: 500, work: 0 });
   });
 
   it('a recurring mission is one item with its cycles added up', () => {

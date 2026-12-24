@@ -165,7 +165,12 @@
     "viewOnSite": "Открыть сайт",
     "viewOnSiteTitle": "Открывает сайт рикмы в новой вкладке",
     "createdAddVariants": "Товар создан",
-    "addVariants": "Варианты и фото"
+    "addVariants": "Варианты и фото",
+    "stakeIncome": {
+      "label": "Доля в прибыли: {{name}}",
+      "labelNameless": "Доля в прибыли рикмы, где мы партнёры",
+      "received": "Получено: {{amount}}"
+    }
   },
   "newmatana": {
     "unlimited": "За единицу - без ограничений",

@@ -3,7 +3,7 @@
   import DidigetCard from './cards/didigetCard.svelte';
   import AutoSplitNote from './AutoSplitNote.svelte';
   import { executeAction } from '$lib/client/actionClient';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
 
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
@@ -29,6 +29,8 @@
    * @property {string} [sendname]
    * @property {string} [respropic]
    * @property {string} [resname]
+   * @property {string | null} [toRikma] - The partner rikma this money goes to (PLAN_RIKMA_AS_PARTNER §1.3)
+   * @property {boolean} [awaitsHolder] - None of its members has taken it on yet: nothing to send
    * @property {string} [projectId]
    * @property {string} [kind]
    * @property {string} [projectName]
@@ -66,6 +68,8 @@
     sendname = '',
     respropic = '',
     resname = '',
+    toRikma = null,
+    awaitsHolder = false,
     projectId = '',
     kind = '',
     projectName = '',
@@ -146,6 +150,7 @@
   /** @type {string | null} */
   let transferCurrency = $state(null);
   let transferBusy = $state(false);
+  let waiting = $state(untrack(() => awaitsHolder));
 
   onMount(async () => {
     if (!pendId || !projectId) return;
@@ -155,6 +160,8 @@
         transfer = res.data.view;
         transferCurrency = res.data.currency ?? null;
       }
+      // Someone may have taken it on since the heart was read.
+      if (res?.success && typeof res.data?.awaitsHolder === 'boolean') waiting = res.data.awaitsHolder;
     } catch (e) {
       console.warn('[didiget] transfer state unavailable — keeping the old buttons', e);
     }
@@ -324,6 +331,7 @@
   {sendname}
   {respropic}
   {resname}
+  waitsForHolderOf={waiting ? (toRikma ?? '') : null}
   {projectId}
   {kind}
   amount={amount}

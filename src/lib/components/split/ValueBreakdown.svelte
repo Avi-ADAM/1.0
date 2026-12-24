@@ -1,5 +1,6 @@
 <script>
   import { nameOf } from '$lib/translation/memberName';
+  import { rikmaKey } from '$lib/revenue/memberShares';
   /**
    * Where each partner's value came from: completed missions, received
    * resources and stipend funding, one readable row each. Selecting a partner
@@ -79,7 +80,8 @@
   let resources = $derived(
     rikmashes.map((r) => {
       const a = r.attributes ?? {};
-      const uid = a.users_permissions_user?.data?.id ?? null;
+      const rikma = a.owner_project?.data;
+      const uid = rikma ? rikmaKey(rikma.id) : (a.users_permissions_user?.data?.id ?? null);
       return {
         id: r.id,
         uid,

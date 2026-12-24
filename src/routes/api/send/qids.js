@@ -2816,6 +2816,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
                       senderconf
                       usersend { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } }
                       userrecive { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } }
+                      recive_project { data { id attributes { projectName } } }
                     }
                   }
                 }
@@ -3321,6 +3322,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           amount confirmed
           usersend { data { id } }
           userrecive { data { id } }
+          recive_project { data { id } }
         } } }
         siteShareHalukas { data { id attributes {
           amount confirmed
@@ -3804,6 +3806,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
         attributes {
           usersend { data { id } }
           userrecive { data { id } }
+          recive_project { data { id } }
+          isSiteShare
           senderconf
           confirmed
           tosplit {
@@ -3815,6 +3819,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
                     id
                     attributes {
                       confirmed
+                      isSiteShare
+                      recive_project { data { id } }
                     }
                   }
                 }
@@ -5320,6 +5326,7 @@ ${PROMO_DECISION_FIELDS}
                           confirmed
                           usersend { data { id } }
                           userrecive { data { id } }
+                          recive_project { data { id attributes { projectName } } }
                         }
                       }
                     }
@@ -5404,8 +5411,11 @@ ${PROMO_DECISION_FIELDS}
                     userrecive {
                       data {
                         id
+                        attributes { username nameLatin nameArabic nameCyrillic nameHebrew }
                       }
                     }
+                    isSiteShare
+                    recive_project { data { id attributes { projectName } } }
                     tosplit {
                       data {
                         id
@@ -10225,6 +10235,7 @@ ${PROMO_DECISION_FIELDS}
             amount confirmed senderconf
             usersend { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
             userrecive { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
+            recive_project { data { id } }
             forum { data { id } }
           } } }
         } } }
@@ -11118,7 +11129,7 @@ export const moachQids = {
             data {
               id
               attributes {
-                name prectentage halukas { data { id attributes { confirmed userrecive { data { id } } amount usersend { data { id } } } } }
+                name prectentage halukas { data { id attributes { confirmed userrecive { data { id } } recive_project { data { id attributes { projectName } } } amount usersend { data { id } } } } }
                 hervachti { users_permissions_user { data { id attributes { hervachti } } } noten mekabel amount }
                 vots { what users_permissions_user { data { id } } }
                 sales { data { id } }
@@ -11149,6 +11160,7 @@ export const moachQids = {
               id
               attributes {
                 name kindOf total hm price agprice sp { data { id } } spnot
+                owner_project { data { id attributes { projectName } } }
                 users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
               }
             }
@@ -11506,6 +11518,7 @@ export const moachQids = {
                 confirmed
                 usersend { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
                 userrecive { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
+                recive_project { data { id attributes { projectName } } }
               }
             }
           }
@@ -11571,6 +11584,7 @@ export const moachQids = {
           amount senderconf
           usersend { data { id } }
           userrecive { data { id } }
+          recive_project { data { id attributes { projectName } } }
         } } }
       } } }
     } } }
@@ -14445,6 +14459,7 @@ ${PROMO_DECISION_FIELDS}
                           confirmed
                           usersend { data { id } }
                           userrecive { data { id } }
+                          recive_project { data { id attributes { projectName } } }
                         }
                       }
                     }
@@ -18283,6 +18298,7 @@ ${PROMO_DECISION_FIELDS}
         amount
         usersend { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
         userrecive { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
+        recive_project { data { id attributes { projectName } } }
         project { data { id attributes {
           projectName profilePic { data { attributes { url formats } } }
         } } }
@@ -18574,7 +18590,8 @@ ${PROMO_DECISION_FIELDS}
   // per rikma, so the page can separate "paid for what I just did" from money
   // that kept arriving long after. Confirmed/unconfirmed is returned as-is and
   // split client-side by `$lib/income/buildIncomeSeries` (an unconfirmed
-  // transfer is reported as pending, never counted).
+  // transfer is reported as pending, never counted, and only once it is owed:
+  // `ushar`).
   //
   // `uid` is pinned to the caller on the JWT path by a guard in guards.js — the
   // rows are one person's whole financial history and nobody else's business.
@@ -18589,8 +18606,10 @@ ${PROMO_DECISION_FIELDS}
               attributes {
                 amount
                 confirmed
+                ushar
                 createdAt
                 isSiteShare
+                recive_project { data { id } }
                 matbea { data { id attributes { name simbol code } } }
                 project { data { id attributes { projectName currencyCode } } }
               }

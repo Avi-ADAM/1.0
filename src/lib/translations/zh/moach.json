@@ -929,7 +929,8 @@
     "cycles": "周期：{{count}}",
     "runningNote": "进行中，尚未计入份额",
     "details": "完整明细",
-    "seeAll": "查看全部贡献"
+    "seeAll": "查看全部贡献",
+    "rikmaPage": "里克玛页面"
   },
   "orbit": {
     "lastVisited": "你上次访问的标签页",

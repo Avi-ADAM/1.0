@@ -149,11 +149,13 @@
       if (amount <= 0.001) continue;
 
       const giver = rows.get(fromId);
-      const receiver = rows.get(toId);
+      // A partner rikma's share: the rikma is paid, whoever holds it for them.
+      const rikma = a.recive_project?.data ?? null;
+      const receiver = rikma ? undefined : rows.get(toId);
       if (giver) {
         giver.noten += amount;
         giver.le.push({
-          le: $nameOf(receiver) || getProjectData(projectId, 'un', toId) || '—',
+          le: rikma?.attributes?.projectName || $nameOf(receiver) || getProjectData(projectId, 'un', toId) || '—',
           leid: toId,
           cama: amount
         });

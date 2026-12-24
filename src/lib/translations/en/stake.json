@@ -64,6 +64,24 @@
   "alreadySigned": "You signed this version. Waiting for the others.",
   "notSigner": "You are not among the signers of this proposal.",
   "chatSoon": "A discussion on the proposal is coming. Meanwhile you can propose a different version.",
+  "shares": {
+    "title": "The rikma's share of other rikmas' profits",
+    "intro": "When a rikma we hold a share in splits its profits, our part goes to the rikma, not to a person. One member takes it on to hold the money. Once they confirm what arrived, it is recorded as the rikma's income and shared by everyone in the next split.",
+    "from": "Share of the profits of {{host}}",
+    "waiting": "Nobody holds this money yet. It waits, and goes to no one until then.",
+    "hold": "I'll hold the money",
+    "heldBy": "The money goes through {{name}}",
+    "iHold": "The money is coming to you. Once it arrives, confirm here how much did.",
+    "leg": "From {{name}}: {{amount}}",
+    "release": "Let someone else hold it",
+    "notRecorded": "The money was received, but is not recorded as the rikma's income yet.",
+    "record": "Record the income",
+    "heldToast": "Done. Whoever sends the money was told it goes to you",
+    "releasedToast": "Done. The money waits again for someone to hold it",
+    "savedToast": "Saved",
+    "recordedToast": "Receipt confirmed, and recorded as the rikma's income",
+    "notRecordedToast": "Receipt confirmed, but the income is not recorded yet. You can try again from here later"
+  },
   "errors": {
     "nameRequired": "Say what the rikma brings",
     "priceRequired": "The price has to be above zero",
@@ -74,6 +92,10 @@
     "cycle": "That would make a cycle: the other rikma already holds a share in this one, directly or through others",
     "exists": "There already is an open or active partnership between these two rikmas",
     "hostRequired": "Choose a rikma",
+    "noShare": "This share is no longer waiting here",
+    "notHolder": "Only the member the money goes to can do this",
+    "alreadySent": "The money was already sent to you, so it cannot be passed to someone else",
+    "held": "Another member of the rikma already took this on",
     "generic": "Something went wrong. Try again."
   }
 }

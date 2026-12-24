@@ -2,27 +2,45 @@
  * "Who transfers to whom, if we split now" — the preview the main sales page
  * shows before anyone opens the split screen (canvas "DesktopOverview").
  *
- * It is a read-only port of the arithmetic in `prPr/whowhat.svelte`
- * (`cal` → `buildBase` → `distribute`, the peer path; the collective site
- * share is off there, `COLLECTIVE_SITE_SHARE = false`). The split screen stays
- * the only place a proposal is built and sent; this never feeds an action. What
- * each one gets is `shareIncome` in both; the test pins the rest against the
- * same worked example.
+ * The arithmetic of `prPr/whowhat.svelte` (the peer path; the collective site
+ * share is off there, `COLLECTIVE_SITE_SHARE = false`), over the same three
+ * functions it uses: `memberShares` for who holds how much of the rikma,
+ * `shareIncome` for what each one gets of the money, and `matchTransfers` for
+ * who hands money to whom. The scheduled run
+ * (`planAutoSplit`) writes these numbers.
+ *
+ * A rikma that brought a resource here (`owner_project`) gets a row in
+ * `partners` and its own transfers, marked `toProject`: its share is paid like
+ * anybody's, and is not left with whoever holds the money.
  */
 
-import { memberShares } from './memberShares';
+import { memberShares, partnersIn, rikmaKey } from './memberShares';
+import { matchTransfers } from './matchTransfers';
 import { shareIncome } from './coverSplit';
 
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 
 export type PreviewUser = { id: string | number; attributes: { username: string } };
-export type PreviewContribution = { attributes: { total?: number | null; users_permissions_user?: Rel } };
+export type PreviewContribution = {
+  attributes: {
+    total?: number | null;
+    users_permissions_user?: Rel;
+    owner_project?: { data?: { id?: string | number | null; attributes?: { projectName?: string | null } | null } | null } | null;
+  };
+};
 export type PreviewStipend = {
   attributes?: { funder?: Rel; recipient?: Rel; equityCredit?: number | string | null; equityDebit?: number | string | null };
 };
 export type PreviewSale = { attributes: { in: number | string | null; splited?: boolean | null; users_permissions_user?: Rel } };
 
-export type PreviewTransfer = { toId: string | number; toName: string; amount: number };
+export type PreviewTransfer = {
+  /** The member paid — or `rikma:<id>` for a partner rikma, which no member id can equal. */
+  toId: string | number;
+  toName: string;
+  amount: number;
+  /** The partner rikma this leg goes to; absent on a leg to a member. */
+  toProject?: string;
+};
 export type PreviewRow = {
   uid: string | number;
   username: string;
@@ -38,6 +56,14 @@ export type PreviewRow = {
   meca: number;
   le: PreviewTransfer[];
 };
+export type PreviewPartner = {
+  pid: string;
+  projectName: string;
+  /** Percent of the rikma's value. */
+  p: number;
+  /** Its share of what is being split. */
+  x: number;
+};
 
 const idOf = (r: Rel) => r?.data?.id;
 
@@ -47,7 +73,7 @@ export function splitPreview(input: {
   rikmashes?: readonly PreviewContribution[];
   stipendPayments?: readonly PreviewStipend[];
   sales: readonly PreviewSale[];
-}): { revach: number; rows: PreviewRow[] } {
+}): { revach: number; rows: PreviewRow[]; partners: PreviewPartner[] } {
   const { users, fmiData = [], rikmashes = [], stipendPayments = [], sales } = input;
   const unsplit = sales.filter((s) => !s.attributes.splited);
   // whowhat's `allin`: every unsplit sale, whoever holds it.
@@ -65,7 +91,13 @@ export function splitPreview(input: {
   }
 
   // buildBase(): each member's share of the rikma's value.
-  const value = memberShares({ users, fmiData, rikmashes, stipendPayments });
+  const value = memberShares({
+    users,
+    fmiData,
+    rikmashes,
+    stipendPayments,
+    partners: partnersIn(rikmashes)
+  });
   const share = shareIncome(revach, value);
   const rows: PreviewRow[] = value.rows.map(({ uid, username, p }) => ({
     uid,
@@ -90,25 +122,31 @@ export function splitPreview(input: {
       r.meca = 0;
     }
   }
-  const recv = rows
-    .map((u, idx) => ({ idx, need: u.meca }))
-    .filter((r) => r.need > 0.01)
-    .sort((a, b) => b.need - a.need);
-  const givers = rows
-    .map((u, idx) => ({ idx, give: u.noten }))
-    .filter((g) => g.give > 0.01)
-    .sort((a, b) => b.give - a.give);
-  for (const g of givers) {
-    let remaining = g.give;
-    for (const r of recv) {
-      if (remaining <= 0.01 || r.need <= 0.01) continue;
-      if (g.idx === r.idx) continue;
-      const amount = Math.min(remaining, r.need);
-      if (amount <= 0.01) continue;
-      rows[g.idx].le.push({ toId: rows[r.idx].uid, toName: rows[r.idx].username, amount });
-      remaining -= amount;
-      r.need -= amount;
-    }
-  }
-  return { revach, rows };
+  const partners: PreviewPartner[] = value.partnerRows
+    .filter((r) => r.total > 0)
+    .map((r) => ({ pid: String(r.pid), projectName: r.projectName, p: r.p, x: share.ofPartner(r.pid).amount }));
+
+  const legs = matchTransfers<PreviewRow, Omit<PreviewTransfer, 'amount'>>(
+    rows.map((r) => ({ of: r, id: r.uid, give: r.noten })),
+    [
+      ...rows.map((r) => ({ of: { toId: r.uid, toName: r.username }, id: r.uid, need: r.meca })),
+      ...partners.map((r) => ({
+        of: { toId: rikmaKey(r.pid), toName: r.projectName, toProject: r.pid },
+        id: r.pid,
+        need: r.x,
+        outside: true
+      }))
+    ]
+  );
+  for (const leg of legs) leg.from.le.push({ ...leg.to, amount: leg.amount });
+  return { revach, rows, partners };
 }
+
+/**
+ * Does this giver hand money to a *member*? Their line of the split then waits
+ * for the members' transfers to arrive (`finishReceipt`). A giver who pays only
+ * partner rikmas waits for nobody here: a rikma may take its time to choose who
+ * holds its money, and that must not hold up what the host's members earned.
+ */
+export const givesToMember = (r: { noten: number; le: readonly { toProject?: string | null }[] }): boolean =>
+  r.noten > 0 && !(r.le.length > 0 && r.le.every((l) => l.toProject != null));

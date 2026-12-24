@@ -228,16 +228,18 @@
           {$t('lev.cards.didiget.transfer.reaffirm')}
         </button>
       {/if}
-      <button
-        class={secondary + ' flex items-center justify-center gap-2'}
-        onclick={(e) => {
-          e.stopPropagation();
-          onChat?.();
-        }}
-      >
-        <span class="w-6 h-6"><Chaticon /></span>
-        <span>{$t(view.status === 'settled' ? 'lev.cards.didiget.viewHistory' : 'lev.cards.didiget.openChatClarify')}</span>
-      </button>
+      {#if onChat}
+        <button
+          class={secondary + ' flex items-center justify-center gap-2'}
+          onclick={(e) => {
+            e.stopPropagation();
+            onChat();
+          }}
+        >
+          <span class="w-6 h-6"><Chaticon /></span>
+          <span>{$t(view.status === 'settled' ? 'lev.cards.didiget.viewHistory' : 'lev.cards.didiget.openChatClarify')}</span>
+        </button>
+      {/if}
     </div>
   {/if}
 </div>

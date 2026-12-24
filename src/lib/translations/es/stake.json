@@ -64,6 +64,24 @@
   "alreadySigned": "Firmaste esta versión. Esperando a los demás.",
   "notSigner": "No estás entre los firmantes de esta propuesta.",
   "chatSoon": "Pronto habrá una conversación sobre la propuesta. Mientras tanto puedes proponer otra versión.",
+  "shares": {
+    "title": "La parte de la rikma en las ganancias de otras rikmas",
+    "intro": "Cuando una rikma en la que tenemos participación reparte sus ganancias, nuestra parte va a la rikma y no a una persona. Un miembro se ofrece a guardar el dinero. Cuando confirma lo que llegó, se registra como ingreso de la rikma y se reparte entre todos en el siguiente reparto.",
+    "from": "Parte de las ganancias de {{host}}",
+    "waiting": "Todavía nadie guarda este dinero. Espera, y mientras tanto no va a nadie.",
+    "hold": "Yo guardo el dinero",
+    "heldBy": "El dinero pasa por {{name}}",
+    "iHold": "El dinero va hacia ti. Cuando llegue, confirma aquí cuánto llegó.",
+    "leg": "De {{name}}: {{amount}}",
+    "release": "Que lo guarde otra persona",
+    "notRecorded": "El dinero se recibió, pero aún no está registrado como ingreso de la rikma.",
+    "record": "Registrar el ingreso",
+    "heldToast": "Listo. Avisamos a quien envía el dinero de que va hacia ti",
+    "releasedToast": "Listo. El dinero vuelve a esperar a que alguien lo guarde",
+    "savedToast": "Guardado",
+    "recordedToast": "Recepción confirmada y registrada como ingreso de la rikma",
+    "notRecordedToast": "Recepción confirmada, pero el ingreso aún no está registrado. Puedes intentarlo de nuevo desde aquí más tarde"
+  },
   "errors": {
     "nameRequired": "Di qué aporta la rikma",
     "priceRequired": "El precio tiene que ser mayor que cero",
@@ -74,6 +92,10 @@
     "cycle": "Eso crearía un ciclo: la otra rikma ya tiene una parte en esta, directamente o a través de otras",
     "exists": "Ya hay una asociación abierta o activa entre estas dos rikmas",
     "hostRequired": "Elige una rikma",
+    "noShare": "Esta parte ya no está esperando aquí",
+    "notHolder": "Solo puede hacerlo quien recibe el dinero",
+    "alreadySent": "El dinero ya se te envió, así que no se puede pasar a otra persona",
+    "held": "Otro miembro de la rikma ya se hizo cargo",
     "generic": "Algo salió mal. Inténtalo de nuevo."
   }
 }

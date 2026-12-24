@@ -25,6 +25,11 @@ export interface TransferNoticeInput {
   event: TransferEvent;
   before: TransferState;
   after: TransferState;
+  /**
+   * Where the receiver acts, when it is not the heart of this rikma: whoever holds a partner
+   * rikma's share may not be a member here at all.
+   */
+  receiverUrl?: string;
   /** Gaps opened as their own legs by this step. */
   topUps: { amount: number }[];
 }
@@ -41,7 +46,7 @@ export function transferNotices(p: TransferNoticeInput): MaturedNotice[] {
     to: to(who),
     title,
     body,
-    url
+    url: p.receiverUrl && who === p.receiverId ? p.receiverUrl : url
   });
   const { before: b, after: a, event: ev } = p;
   const total = m(b.amount);

@@ -253,7 +253,12 @@ export async function initialForum (all = false,ids = [],myId = 0){
                         const forumo = haluka.attributes.forum.data;
                         const project = haluka.attributes.project.data;
                         const senderId = haluka.attributes.usersend.data.id;
-                        const receiverId = haluka.attributes.userrecive.data.id;
+                        // Nobody yet, on a partner rikma's share whose holder stepped back.
+                        const receiverId = haluka.attributes.userrecive?.data?.id;
+                        const receiverName =
+                          haluka.attributes.userrecive?.data?.attributes?.username ??
+                          haluka.attributes.recive_project?.data?.attributes?.projectName ??
+                          '';
                         
                         if (forumo.id in currentForums) {
                           currentForums[forumo.id].loading = true;
@@ -266,7 +271,7 @@ export async function initialForum (all = false,ids = [],myId = 0){
                             halukId: haluka.id,
                             transferDetails: get(translateStore)('common.chat.sendingTo', {
                               amount: haluka.attributes.amount,
-                              name: haluka.attributes.userrecive.data.attributes.username
+                              name: receiverName
                             }),
                             senderId: senderId,
                             receiverId: receiverId,
@@ -284,7 +289,7 @@ export async function initialForum (all = false,ids = [],myId = 0){
                               halukId: haluka.id,
                               transferDetails: get(translateStore)('common.chat.sendingTo', {
                                 amount: haluka.attributes.amount,
-                                name: haluka.attributes.userrecive.data.attributes.username
+                                name: receiverName
                               }),
                               senderId: senderId,
                               receiverId: receiverId,

@@ -22,10 +22,14 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
+import { execFromContext } from '$lib/server/archive/exec.js';
+import { assertPartnerRikmas } from '$lib/server/stake/shares';
 
+/** To a member (`to`), or to a partner rikma (`toProject`) — then nobody in it is named yet. */
 export interface WantedTransfer {
   from: string;
-  to: string;
+  to?: string | null;
+  toProject?: string | null;
   amount: number;
 }
 
@@ -33,6 +37,8 @@ export interface ExistingTransfer {
   id: string;
   from: string;
   to: string;
+  /** Set on a partner rikma's share; `to` is then whoever volunteered to hold it, or ''. */
+  toProject?: string | null;
   amount: number;
   confirmed: boolean;
 }
@@ -46,12 +52,20 @@ export interface TransferPlan {
   create: WantedTransfer[];
 }
 
+/** Who a transfer is for. A partner rikma's share is the rikma's whoever holds the money. */
+const target = (t: { to?: string | null; toProject?: string | null }) =>
+  t.toProject != null && t.toProject !== '' ? `rikma:${t.toProject}` : String(t.to ?? '');
+
 /** The client's reconciliation, pure — see the header for the rules. */
 export function planTransfers(existing: ExistingTransfer[], wanted: WantedTransfer[]): TransferPlan {
-  const remaining = wanted.map((w) => ({ ...w, from: String(w.from), to: String(w.to) }));
+  const remaining: WantedTransfer[] = wanted.map((w) =>
+    w.toProject != null && w.toProject !== ''
+      ? { from: String(w.from), toProject: String(w.toProject), amount: w.amount }
+      : { from: String(w.from), to: String(w.to), amount: w.amount }
+  );
   const plan: TransferPlan = { keep: [], update: [], create: [] };
   for (const ex of existing) {
-    const idx = remaining.findIndex((w) => w.from === String(ex.from) && w.to === String(ex.to));
+    const idx = remaining.findIndex((w) => w.from === String(ex.from) && target(w) === target(ex));
     if (idx !== -1) {
       const match = remaining[idx];
       if (!ex.confirmed && Math.abs(Number(ex.amount ?? 0) - match.amount) > 0.01) {
@@ -67,11 +81,15 @@ export function planTransfers(existing: ExistingTransfer[], wanted: WantedTransf
   return plan;
 }
 
-const rows = (list: any): ExistingTransfer[] =>
+/** A site-share leg names a receiving rikma too, but is matched by its person — `siteShare` rows never set `toProject`. */
+const rows = (list: any, siteShare = false): ExistingTransfer[] =>
   (list?.data ?? []).map((h: any) => ({
     id: String(h.id),
     from: String(h.attributes?.usersend?.data?.id ?? ''),
     to: String(h.attributes?.userrecive?.data?.id ?? ''),
+    ...(!siteShare && h.attributes?.recive_project?.data?.id != null
+      ? { toProject: String(h.attributes.recive_project.data.id) }
+      : {}),
     amount: Number(h.attributes?.amount ?? 0),
     confirmed: h.attributes?.confirmed === true
   }));
@@ -80,7 +98,10 @@ const validTransfers = (v: unknown) =>
   Array.isArray(v) &&
   v.every(
     (t: any) =>
-      t && t.from != null && t.to != null && String(t.from) !== String(t.to) &&
+      t && t.from != null &&
+      (t.toProject != null && t.toProject !== ''
+        ? t.to == null
+        : t.to != null && String(t.from) !== String(t.to)) &&
       Number.isFinite(Number(t.amount)) && Number(t.amount) > 0
   );
 
@@ -102,12 +123,14 @@ const updateTosplitProposalHandler: ActionExecutionHandler = async (params, cont
 
   // Partner transfers — the gating set.
   const partners = planTransfers(rows(a.halukas), wanted);
+  await assertPartnerRikmas(execFromContext(context), String(projectId), partners.create);
   for (const u of partners.update) await run('70updateHaluka', { id: u.id, amount: u.amount });
   const halukaIds = [...partners.keep];
   for (const t of partners.create) {
     const created = await run('69createHaluka', {
       data: {
-        project: String(projectId), usersend: t.from, userrecive: t.to, amount: t.amount,
+        project: String(projectId), usersend: t.from, amount: t.amount,
+        ...(t.toProject ? { recive_project: t.toProject } : { userrecive: t.to }),
         matbea: '2', confirmed: false, publishedAt
       }
     });
@@ -119,7 +142,7 @@ const updateTosplitProposalHandler: ActionExecutionHandler = async (params, cont
   const ss = params.siteShare as
     | { active?: boolean; transfers?: WantedTransfer[]; reciveProject?: string; proposedAmount?: number | null; adjustDirection?: string | null; adjustReason?: string | null }
     | undefined;
-  const existingPlatform = rows(a.siteShareHalukas);
+  const existingPlatform = rows(a.siteShareHalukas, true);
   const platformHalukaIds: string[] = [];
   if (ss?.active) {
     const plan = planTransfers(existingPlatform, (ss.transfers ?? []).map((t) => ({ ...t, amount: money(t.amount) })));
@@ -180,7 +203,7 @@ export const updateTosplitProposalConfig: ActionConfig = {
   paramSchema: {
     tosplitId: { type: 'string', required: true, description: 'The standing tosplit' },
     projectId: { type: 'string', required: true, description: 'Its rikma' },
-    transfers: { type: 'array', required: true, validate: validTransfers, description: 'Partner transfers of the recomputed split: { from, to, amount }' },
+    transfers: { type: 'array', required: true, validate: validTransfers, description: 'Transfers of the recomputed split: { from, to, amount }, or { from, toProject, amount } for a partner rikma' },
     hervachti: {
       type: 'array',
       required: true,

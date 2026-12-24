@@ -8,6 +8,10 @@
  *  3. this Haluka is marked received (and sent: money that arrived was sent);
  *  4. the deal parts the split carries follow (`settlePartsFromSplit`).
  *
+ * A partner rikma's share (`recive_project`, PLAN_RIKMA_AS_PARTNER §1.3) is received on its own:
+ * it is another rikma's income, not a member's earnings, so it neither moves anybody's hervachti
+ * nor holds back the split's own distribution while the partner looks for someone to hold it.
+ *
  * Idempotent: a Haluka already received is left alone. Before this, a double click on
  * "received" on the last transfer of a split ran step 2 twice.
  */
@@ -24,6 +28,9 @@ export interface FinishReceiptResult {
   dealParts: { sheirutId: string; paid: boolean; becamePaid: boolean }[];
 }
 
+/** A transfer to a partner rikma. A site-share leg names a receiving rikma too, and is not one. */
+const isStakeLeg = (a: any): boolean => a?.recive_project?.data?.id != null && a?.isSiteShare !== true;
+
 export async function finishReceipt(runQid: RunQid, halukaId: string): Promise<FinishReceiptResult> {
   const getRes = await runQid('155getHalukaForReceive', { id: halukaId });
   const halukaData = getRes?.data?.haluka?.data;
@@ -32,11 +39,13 @@ export async function finishReceipt(runQid: RunQid, halukaId: string): Promise<F
   const receiverId = a.userrecive?.data?.id != null ? String(a.userrecive.data.id) : null;
   if (a.confirmed) return { already: true, consensus: false, receiverId, dealParts: [] };
 
-  const tosplit = a.tosplit?.data;
-  let allSP = true;
+  // A partner rikma's share carries no part of the split's own distribution or deals.
+  const tosplit = isStakeLeg(a) ? null : a.tosplit?.data;
+  let allSP = !isStakeLeg(a);
   if (tosplit) {
     const siblings: any[] = tosplit.attributes?.halukas?.data ?? [];
     for (const sibling of siblings) {
+      if (isStakeLeg(sibling.attributes)) continue;
       if (String(sibling.id) !== String(halukaId) && !sibling.attributes?.confirmed) {
         allSP = false;
         break;

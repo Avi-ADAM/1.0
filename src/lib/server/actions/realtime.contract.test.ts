@@ -38,6 +38,7 @@ const READ_ONLY = new Set([
   'getRikmaSplitsArchive',
   'getSplitCalendar',
   'getRikmaStakes',
+  'getStakeIncome',
   'getSheirutpendQuote',
   'getShiftWork',
   'getFulfillmentWork',

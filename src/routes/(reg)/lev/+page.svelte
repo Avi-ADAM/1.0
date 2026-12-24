@@ -62,6 +62,7 @@
   import { fly } from 'svelte/transition';
   import Levchat from '$lib/components/lev/levchat.svelte';
   import LevDemandPanel from '$lib/components/lev/LevDemandPanel.svelte';
+  import StakeShareChip from '$lib/components/stake/StakeShareChip.svelte';
   import Hevel from '$lib/components/lev/hevel.svelte';
   import Rikma from '$lib/components/lev/rikma.svelte';
   import Mesima from '$lib/components/lev/mesima.svelte';
@@ -661,6 +662,7 @@
         <span>{$t('lev.page.stillLoading')}</span>
       </div>
     {/if}
+    <StakeShareChip />
   </div>
   
   <!-- Main Content -->

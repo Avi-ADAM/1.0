@@ -10,8 +10,12 @@
   import { SITE_SHARE_FLAGS, DEFAULT_SITE_SHARE_CONFIG } from '$lib/revenue/config.js';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { isSiteShareNote } from '$lib/revenue/parseSiteShareNote';
-  import { memberShares } from '$lib/revenue/memberShares';
+  import { memberShares, partnersIn, rikmaKey } from '$lib/revenue/memberShares';
+  import { matchTransfers } from '$lib/revenue/matchTransfers';
   import { shareIncome } from '$lib/revenue/coverSplit';
+  import { givesToMember } from '$lib/revenue/splitPreview';
+  import { parseStakeIncomeNote } from '$lib/stake/income';
+  import { stakeIncomeLabel } from '$lib/stake/incomeText';
   import { toast } from 'svelte-sonner';
   import Spinner from '$lib/celim/Spinner.svelte';
   import SiteShareDecision from '$lib/components/revenue/SiteShareDecision.svelte';
@@ -58,33 +62,30 @@
   function confirm(id) {
     console.log(id);
   }
-  // A rikma with no accrued value yet has a zero denominator; 0/0 renders as
-  // "NaN%" on screen, which is the first thing a brand-new rikma shows.
-  function percentage(partialValue, totalValue) {
-    if (!totalValue) return 0;
-    return (100 * partialValue) / totalValue;
-  }
-  /**
-   * One-member rikma: there is no second voter, so a split proposal is
-   * unanimous the moment it is created (see the solo branch in `ask()`).
-   */
-  let isSoloRikma = $derived((users?.length ?? 0) === 1);
   let ulist = $state([]);
+  /**
+   * The rikmas that brought a resource here (docs/inprogress/PLAN_RIKMA_AS_PARTNER.md
+   * §1.3): each is paid its share like anybody, by a transfer to the rikma.
+   * Kept out of `ulist`, which is the members — their votes, their earnings.
+   * @type {{ pid: string, name: string, p: number, x: number }[]}
+   */
+  let partners = $state([]);
   /** Who brought how much (`memberShares`): what `distribute()` divides the money by. */
   let shares = null;
+  // The amounts are known: until then a press would propose a split of zeros.
+  let ready = $state(false);
+  // Display preference: card grid (default) or the legacy spreadsheet table.
+  // Both render the same ulist + platform site-share, just different layouts.
+  let viewMode = $state('cards'); // 'cards' | 'table'
+  let dictidi = {};
+  let hal = false;
+  let error1 = null;
 
   /**
    * Amounts a cent apart are the same amount: a proposal opened before splits
    * came out in whole cents was rounded one transfer at a time.
    */
   const differs = (a, b) => Math.abs(a - b) > 0.015;
-  // Display preference: card grid (default) or the legacy spreadsheet table.
-  // Both render the same ulist + platform site-share, just different layouts.
-  let viewMode = $state('cards'); // 'cards' | 'table'
-  let dictid = {};
-  let dictidi = {};
-  let hal = false;
-  let error1 = null;
 
   function checkSplitChanges() {
     if (
@@ -134,6 +135,7 @@
             currentTransfers.push({
               from: ulist[i].uid,
               to: ulist[i].le[j].leid,
+              toProject: ulist[i].le[j].toProject,
               amount: ulist[i].le[j].cama
             });
           }
@@ -152,8 +154,13 @@
         for (let transfer of currentTransfers) {
           const existingTransfer = unconfirmedHalukas.find(
             (h) =>
-              h.attributes.usersend.data.id == transfer.from &&
-              h.attributes.userrecive.data.id == transfer.to
+              h.attributes.usersend?.data?.id == transfer.from &&
+              // A partner rikma's share is matched by the rikma: whoever holds
+              // it for them is not part of the split.
+              (transfer.toProject
+                ? h.attributes.recive_project?.data?.id == transfer.toProject
+                : !h.attributes.recive_project?.data &&
+                  h.attributes.userrecive?.data?.id == transfer.to)
           );
 
           if (
@@ -265,12 +272,13 @@
       for (let i = 0; i < ulist.length; i++) {
         if (ulist[i].noten > 0 && ulist[i].le) {
           for (let x = 0; x < ulist[i].le.length; x++) {
+            const { leid, toProject, cama, platform } = ulist[i].le[x];
             const leg = {
               from: String(ulist[i].uid),
-              to: String(ulist[i].le[x].leid),
-              amount: parseFloat(ulist[i].le[x].cama.toFixed(2))
+              ...(toProject ? { toProject } : { to: String(leid) }),
+              amount: parseFloat(cama.toFixed(2))
             };
-            (ulist[i].le[x].platform === true ? platformTransfers : transfers).push(leg);
+            (platform === true ? platformTransfers : transfers).push(leg);
           }
         }
       }
@@ -285,7 +293,7 @@
             users_permissions_user: parseInt(user),
             amount: amount,
             mekabel: ulist[c].meca > 0,
-            noten: ulist[c].noten > 0
+            noten: givesToMember(ulist[c])
           });
         }
       }
@@ -366,6 +374,30 @@
     }
   }
 
+  // Transfers an earlier press wrote before it had to stop, by what they say.
+  // They are linked to no split and nothing ever deletes them, so the next press
+  // links these and writes only the rest.
+  const drafted = new Map();
+
+  /** The id of the transfer that says `terms`: drafted already, or written now. */
+  async function draftOnce(terms, write) {
+    const key = JSON.stringify(terms);
+    if (!drafted.has(key)) {
+      const id = await write();
+      if (!id) return null;
+      drafted.set(key, id);
+    }
+    return drafted.get(key);
+  }
+
+  /** Nothing was proposed: say why, and leave the button open for another press. */
+  function stopBeforeProposal(message) {
+    toast.error(message);
+    isLoading = false;
+    isError = true;
+    already = false;
+  }
+
   async function ask() {
     // A discount ("pay less") must carry a reason (PLAN §4).
     if (
@@ -391,11 +423,15 @@
     
     if (!cookieValueId) {
       console.error('User ID not found in cookies');
-      toast.error(get(t)('mission.whowhat.userIdNotFound'));
-      isLoading = false;
-      isError = true;
+      stopBeforeProposal(get(t)('mission.whowhat.userIdNotFound'));
       return;
     }
+
+    // Once the transfers are written, a failure no longer proves that nothing
+    // was proposed (a write can land and its answer be lost), and a second split
+    // of the same sales could pay everyone twice. From there the button stays
+    // closed; a refresh shows what is really there.
+    let mayBeProposed = false;
 
     try {
       // Step 1: Create all halukot using the new action system.
@@ -405,9 +441,40 @@
       // member's confirmation would gate the partners' split completion.
       let halukaIds = [];
       let platformHalukaIds = [];
+
+      // A partner rikma's share first: if it cannot be written there is no
+      // split to propose, because the money would silently stay with whoever
+      // holds it. The row names the rikma and no person; one of its members
+      // takes it on after the split is agreed (holdStakeTransfer).
+      for (const giver of ulist) {
+        for (const leg of giver.le) {
+          if (!leg.toProject) continue;
+          const terms = {
+            projectId: String($idPr),
+            partnerId: leg.toProject,
+            senderId: String(giver.uid),
+            amount: leg.cama
+          };
+          const id = await draftOnce(terms, async () => {
+            const res = await executeAction('createStakeTransfer', terms, { showErrorToast: false });
+            if (res?.success && res.data?.halukaId) return res.data.halukaId;
+            console.error('[split] createStakeTransfer failed:', res?.error);
+            return null;
+          });
+          if (!id) {
+            stopBeforeProposal(get(t)('mission.whowhat.partnerFailed', { name: leg.le }));
+            return;
+          }
+          halukaIds.push(id);
+        }
+      }
+
+      // The same rule for a member's transfer: a split without it would tell the
+      // rikma what that member earned and never pay it.
       for (let i = 0; i < ulist.length; i++) {
         if (ulist[i].noten > 0) {
           for (let x = 0; x < ulist[i].le.length; x++) {
+            if (ulist[i].le[x].toProject) continue; // written above
             const isPlatform = ulist[i].le[x].platform === true;
             const halukaData = {
               project: $idPr,
@@ -415,8 +482,7 @@
               userrecive: String(ulist[i].le[x].leid),
               amount: parseFloat(ulist[i].le[x].cama.toFixed(2)),
               matbea: '2',
-              confirmed: false,
-              publishedAt: d.toISOString()
+              confirmed: false
             };
 
             // Cross-rikma tagging for the platform transfer — only when the
@@ -436,21 +502,29 @@
               });
             }
 
-            const result = await executeAction('createHaluka', { data: halukaData });
-            const newHalukaId = result?.data?.createHaluka?.data?.id;
-
-            if (result.success && newHalukaId) {
-              if (isPlatform) {
-                platformHalukaIds.push(newHalukaId);
-              } else {
-                halukaIds.push(newHalukaId);
-              }
-            } else {
-              console.error('Failed to create haluka:', result.error);
+            const id = await draftOnce(halukaData, async () => {
+              const result = await executeAction(
+                'createHaluka',
+                { data: { ...halukaData, publishedAt: d.toISOString() } },
+                { showErrorToast: false }
+              );
+              const newHalukaId = result?.data?.createHaluka?.data?.id;
+              if (result?.success && newHalukaId) return newHalukaId;
+              console.error('[split] createHaluka failed:', result?.error);
+              return null;
+            });
+            if (!id) {
+              stopBeforeProposal(
+                get(t)('mission.whowhat.transferFailed', { from: ulist[i].username, to: ulist[i].le[x].le })
+              );
+              return;
             }
+            (isPlatform ? platformHalukaIds : halukaIds).push(id);
           }
         }
       }
+
+      mayBeProposed = true;
 
       // Step 2: Build hervachti array
       let hervachtiArray = [];
@@ -462,7 +536,7 @@
             users_permissions_user: parseInt(user),
             amount: amount,
             mekabel: ulist[c].meca > 0,
-            noten: ulist[c].noten > 0,
+            noten: givesToMember(ulist[c]),
             nirsham: false // Add missing required field
           });
         }
@@ -606,11 +680,13 @@
       // park the money for 48h waiting on a vote that can never arrive, so we
       // finalize immediately — the same call halukaask makes when the last
       // member approves. See docs/inprogress/QA_SOLO_RIKMA_2026-08.md B1.
-      // The server reads the members itself and normally closes it inside
-      // createTosplit (`soloClosed`); approving again would add the hervachti
-      // twice, so the call below is only the fallback for when it could not.
+      // The server reads who signs and closes it inside createTosplit:
+      // `soloClosed` is true when it did, false when it tried and could not
+      // (the call below is the fallback for that alone — approving twice would
+      // add the hervachti twice), and absent when somebody else signs too: a
+      // second member, or the members of a rikma that holds a share here.
       const soloClosed = tosplitResult.data?.soloClosed === true;
-      if (soloClosed || isSoloRikma) {
+      if (typeof tosplitResult.data?.soloClosed === 'boolean') {
         const soloRes = soloClosed ? { success: true } : await executeAction('approveHaluka', {
           tosplitId: String(tosplitId),
           userId: cookieValueId,
@@ -669,6 +745,7 @@
       toast.error(get(t)('mission.whowhat.errorCreatingSplit'));
       isLoading = false;
       isError = true;
+      already = mayBeProposed;
     }
   }
 
@@ -895,6 +972,7 @@
 
     // Now split the remainder among partners + route the site share to the platform.
     distribute();
+    ready = true;
 
     if (trili.length > 0) {
       const vots = currentTosplit.attributes.vots;
@@ -940,110 +1018,38 @@
   // per-user split amounts and transfers are computed in distribute(), which can
   // re-run whenever the platform's share changes (so partners split the remainder).
   function buildBase() {
-    // Calculate totals for each user
-    for (let i = 0; i < users.length; i++) {
-      for (let j = 0; j < fmiData.length; j++) {
-        if (
-          fmiData[j].attributes.users_permissions_user.data.id === users[i].id
-        ) {
-          if (fmiData[j].attributes.users_permissions_user.data.id in dictid) {
-            dictid[fmiData[j].attributes.users_permissions_user.data.id] +=
-              fmiData[j].attributes.total;
-          } else {
-            dictid[fmiData[j].attributes.users_permissions_user.data.id] =
-              fmiData[j].attributes.total;
-          }
-        }
-      }
-      for (let j = 0; j < rikmashes.length; j++) {
-        if (
-          rikmashes[j].attributes.users_permissions_user.data.id === users[i].id
-        ) {
-          if (
-            rikmashes[j].attributes.users_permissions_user.data.id in dictid
-          ) {
-            dictid[rikmashes[j].attributes.users_permissions_user.data.id] +=
-              rikmashes[j].attributes.total;
-          } else {
-            dictid[rikmashes[j].attributes.users_permissions_user.data.id] =
-              rikmashes[j].attributes.total;
-          }
-        }
-      }
-    }
-    
-    // Subsistence stipends (PLAN_STIPEND §5). The funder's contribution grows
-    // by k·P, the recipient's shrinks by α·P — a single ledger row with two
-    // signs, so the two books can never come apart. Only CONFIRMED payments
-    // reach here (the query filters on status), because an unconfirmed one has
-    // not moved anybody's share yet.
-    for (const p of stipendPayments) {
-      const a = p?.attributes ?? {};
-      const funderId = a.funder?.data?.id;
-      const recipientId = a.recipient?.data?.id;
-      const credit = Number(a.equityCredit) || 0;
-      const debit = Number(a.equityDebit) || 0;
-      if (funderId != null && credit !== 0) {
-        dictid[funderId] = (dictid[funderId] || 0) + credit;
-      }
-      if (recipientId != null && debit !== 0) {
-        dictid[recipientId] = (dictid[recipientId] || 0) - debit;
-      }
-    }
+    // Who brought how much of the rikma's value: missions, resources, confirmed
+    // stipends. A resource of a partner rikma counts for that rikma.
+    shares = memberShares({
+      users,
+      fmiData,
+      rikmashes,
+      stipendPayments,
+      partners: partnersIn(rikmashes)
+    });
+    const { rows, partnerRows } = shares;
 
-    shares = memberShares({ users, fmiData, rikmashes, stipendPayments });
-
-    // Calculate net total
-    for (let j = 0; j < fmiData.length; j++) {
-      if ('net' in dictid) {
-        dictid['net'] += fmiData[j].attributes.total;
-      } else {
-        dictid['net'] = fmiData[j].attributes.total;
-      }
-    }
-    for (let j = 0; j < rikmashes.length; j++) {
-      if ('net' in dictid) {
-        dictid['net'] += rikmashes[j].attributes.total;
-      } else {
-        dictid['net'] = rikmashes[j].attributes.total;
-      }
-    }
-    // The rikma total moves by exactly (k − α)·P — zero for a plain bilateral
-    // stipend, which is precisely why that case needs nobody else's consent.
-    for (const p of stipendPayments) {
-      const a = p?.attributes ?? {};
-      const net = (Number(a.equityCredit) || 0) - (Number(a.equityDebit) || 0);
-      if (net !== 0) dictid['net'] = (dictid['net'] || 0) + net;
-    }
+    partners = partnerRows
+      .filter((r) => r.total > 0)
+      .map((r) => ({ pid: String(r.pid), name: r.projectName, p: r.p, x: 0 }));
 
     // Build ulist for ALL users
     let counter = 0;
     let pmcounter = 0;
-    
+
     for (let i = 0; i < users.length; i++) {
       counter += 1;
-      
-      const userId = users[i].id;
-      const userTotal = dictid[userId] || 0; // Default to 0 if no data
-      const userIhave = dictidi[userId] || 0; // Default to 0 if no data
-      const userPercentage = dictid['net'] > 0 ? percentage(userTotal, dictid['net']) : 0;
-      
-      let src22 = ``;
-      if (users[i].attributes.profilePic.data !== null) {
-        src22 = users[i].attributes.profilePic.data.attributes.url;
-      } else {
-        src22 = pic;
-      }
-      
+
+      const { total, p } = rows[i];
       ulist.push({
-        ihave: userIhave,
-        total: userTotal,
-        uid: userId,
+        ihave: dictidi[users[i].id] || 0,
+        total,
+        uid: users[i].id,
         username: $nameOf(users[i].attributes),
-        src: src22,
-        p: userPercentage,
+        src: users[i].attributes.profilePic?.data?.attributes?.url ?? pic,
+        p,
         un: $nameOf(users[i]),
-        s: userPercentage,
+        s: p,
         s2: 100,
         d: pmcounter,
         o: 'visible',
@@ -1059,15 +1065,17 @@
         kibal: false,
         latet: 0
       });
-      
-      pmcounter -= userPercentage;
+
+      pmcounter -= p;
     }
   }
 
   // distribute: split the (possibly net) base among partners and match givers to
-  // receivers. The platform (1💗1) is added as an extra RECEIVER — kept out of
-  // `ulist` so the voting/hervachti machinery for project members is untouched —
-  // so the site share is routed to it as an ordinary giver→platform Haluka.
+  // receivers — `matchTransfers`, the same matching the preview and the
+  // scheduled run use. A partner rikma is a receiver of its whole share (it
+  // holds none of this rikma's sales). The platform (1💗1) is added as an extra
+  // RECEIVER too — kept out of `ulist` so the voting/hervachti machinery for
+  // project members is untouched.
   // Re-runnable: called on mount and whenever the payer adjusts the site share.
   function distribute() {
     const active = platformActive();
@@ -1094,53 +1102,30 @@
       ulist[i].kibal = false;
       ulist[i].latet = ulist[i].noten;
     }
+    for (const r of partners) r.x = share.ofPartner(r.pid).amount;
 
-    // Receivers: each partner's deficit + the platform's site share (idx = -1).
-    // We match on copies of the "need" so ulist[i].meca stays the full deficit
-    // for display, and ulist column order never changes between recomputes.
-    const recv = ulist
-      .map((u, idx) => ({ idx, need: u.meca, platform: false }))
-      .concat(active ? [{ idx: -1, need: siteShareFinal, platform: true }] : [])
-      .filter((r) => r.need > 0.01)
-      .sort((a, b) => b.need - a.need);
-
-    const givers = ulist
-      .map((u, idx) => ({ idx, give: u.noten }))
-      .filter((g) => g.give > 0.01)
-      .sort((a, b) => b.give - a.give);
-
+    // `meca` stays each member's full deficit for display: the matching works on
+    // its own copies, and ulist order never changes between recomputes.
+    const legs = matchTransfers(
+      ulist.map((u, idx) => ({ of: idx, id: u.uid, give: u.noten })),
+      [
+        ...ulist.map((u) => ({ of: { le: u.username, leid: u.uid }, id: u.uid, need: u.meca })),
+        ...partners.map((r) => ({
+          of: { le: r.name, leid: rikmaKey(r.pid), toProject: r.pid },
+          id: r.pid,
+          need: r.x,
+          outside: true
+        })),
+        ...(active
+          ? [{ of: { le: '1💗1', leid: platformInfo?.memberId, platform: true }, id: 'platform', need: siteShareFinal, outside: true }]
+          : [])
+      ]
+    );
     platformTransfers = [];
-    for (const g of givers) {
-      let remaining = g.give;
-      for (const r of recv) {
-        if (remaining <= 0.01 || r.need <= 0.01) continue;
-        if (!r.platform && g.idx === r.idx) continue; // can't transfer to self
-        const amount = Math.min(remaining, r.need);
-        if (amount <= 0.01) continue;
-
-        if (r.platform) {
-          // Cross-rikma transfer: this partner funds part of the site share.
-          ulist[g.idx].le.push({
-            le: '1💗1',
-            leid: platformInfo?.memberId,
-            cama: amount,
-            platform: true
-          });
-          platformTransfers.push({
-            fromId: ulist[g.idx].uid,
-            fromName: ulist[g.idx].username,
-            amount
-          });
-        } else {
-          ulist[g.idx].le.push({
-            le: ulist[r.idx].username,
-            leid: ulist[r.idx].uid,
-            cama: amount
-          });
-        }
-
-        remaining -= amount;
-        r.need -= amount;
+    for (const { from, to, amount } of legs) {
+      ulist[from].le.push({ ...to, cama: amount });
+      if ('platform' in to) {
+        platformTransfers.push({ fromId: ulist[from].uid, fromName: ulist[from].username, amount });
       }
     }
 
@@ -1201,6 +1186,9 @@
   let includedSales = $derived(
     currentTosplit ? salee.filter((s) => proposalSaleIds.has(String(s.id))) : unsplitedSales
   );
+  /** The members whose transfers make up a partner rikma's share. */
+  const fundersOf = (pid) =>
+    ulist.flatMap((u) => u.le.filter((l) => l.toProject === pid).map((l) => `${$nameOf(u)} · ${fmtMoney(l.cama)}`));
   let openClaims = $derived(
     salee.filter((s) => s.attributes.holderStatus === 'open' && !s.attributes.splited).length
   );
@@ -1208,6 +1196,8 @@
     const linked = s?.attributes?.matanot?.data?.attributes?.name;
     if (linked) return linked;
     if (isSiteShareNote(s?.attributes?.note)) return $t('project.hamatanot.siteShare.label');
+    const stake = parseStakeIncomeNote(s?.attributes?.note);
+    if (stake) return stakeIncomeLabel(stake, $t);
     return $t('project.hamatanot.unknownProduct');
   }
 </script>
@@ -1289,6 +1279,25 @@
             </article>
           {/each}
 
+          {#each partners as r (r.pid)}
+            <article class="sh-card-2 ww-card ww-partner">
+              <div class="ww-card-head">
+                <span class="ww-av" aria-hidden="true">{initialOf(r.name)}</span>
+                <div class="ww-id">
+                  <strong dir="auto">{r.name}</strong>
+                  <span class="ww-muted">{r.p.toFixed(1)}% · {$t('mission.whowhat.partnerRikma')}</span>
+                </div>
+                {#if revach > 0 && r.x > 0.01}
+                  <span class="sh-chip sh-chip-ok">{$t('shop.sp.receive', { amount: fmtMoney(r.x) })}</span>
+                {/if}
+              </div>
+              {#if fundersOf(r.pid).length > 0}
+                <span class="ww-muted">{$t('mission.whowhat.fundedBy')} {fundersOf(r.pid).join(', ')}</span>
+                <p class="ww-note">{$t('mission.whowhat.partnerWaits')}</p>
+              {/if}
+            </article>
+          {/each}
+
           {#if showPlatformCol}
             <article class="sh-card-2 ww-card ww-platform">
               <div class="ww-card-head">
@@ -1321,6 +1330,7 @@
                     <span class="ww-th"><span class="ww-av ww-av-sm" aria-hidden="true">{initialOf($nameOf(data))}</span>{$nameOf(data)}</span>
                   </th>
                 {/each}
+                {#each partners as r (r.pid)}<th scope="col"><span dir="auto">{r.name}</span></th>{/each}
                 {#if showPlatformCol}<th scope="col" class="ww-gold">1💗1</th>{/if}
               </tr>
             </thead>
@@ -1328,11 +1338,13 @@
               <tr>
                 <th scope="row">{$t('mission.whowhat.profitShare')}</th>
                 {#each ulist as data (data.uid)}<td class="sh-num ww-share"><bdi>{fmtMoney(revach > 0 ? data.x : 0)}</bdi></td>{/each}
+                {#each partners as r (r.pid)}<td class="sh-num ww-share"><bdi>{fmtMoney(r.x)}</bdi></td>{/each}
                 {#if showPlatformCol}<td class="sh-num ww-plat-cell"><bdi>{fmtMoney(siteShareFinal)}</bdi></td>{/if}
               </tr>
               <tr>
                 <th scope="row">{$t('mission.whowhat.myAmount')}</th>
                 {#each ulist as data (data.uid)}<td class="sh-num"><bdi>{fmtMoney(data.ihave || 0)}</bdi></td>{/each}
+                {#each partners as r (r.pid)}<td>—</td>{/each}
                 {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
               </tr>
               <tr>
@@ -1342,6 +1354,7 @@
                     {#if revach > 0 && data.noten > 0.01}<bdi>{fmtMoney(data.noten)}</bdi>{:else}—{/if}
                   </td>
                 {/each}
+                {#each partners as r (r.pid)}<td>—</td>{/each}
                 {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
               </tr>
               <tr>
@@ -1353,6 +1366,7 @@
                     {:else}—{/if}
                   </td>
                 {/each}
+                {#each partners as r (r.pid)}<td>—</td>{/each}
                 {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
               </tr>
               <tr>
@@ -1362,11 +1376,15 @@
                     {#if revach > 0 && data.meca > 0.01}<bdi>{fmtMoney(data.meca)}</bdi>{:else}—{/if}
                   </td>
                 {/each}
+                {#each partners as r (r.pid)}
+                  <td class="sh-num" class:ww-get={r.x > 0.01}>{#if r.x > 0.01}<bdi>{fmtMoney(r.x)}</bdi>{:else}—{/if}</td>
+                {/each}
                 {#if showPlatformCol}<td class="sh-num ww-plat-cell"><bdi>{fmtMoney(siteShareFinal)}</bdi></td>{/if}
               </tr>
               <tr>
                 <th scope="row">{$t('mission.whowhat.percentageInRikma')}</th>
                 {#each ulist as data (data.uid)}<td class="sh-num">{data.p.toFixed(2)}</td>{/each}
+                {#each partners as r (r.pid)}<td class="sh-num">{r.p.toFixed(2)}</td>{/each}
                 {#if showPlatformCol}<td class="sh-num ww-plat-cell">{revach > 0 ? ((siteShareFinal / revach) * 100).toFixed(2) : '0'}</td>{/if}
               </tr>
             </tbody>
@@ -1502,7 +1520,7 @@
           type="button"
           class="sh-btn sh-btn-primary sh-btn-lg ww-confirm-btn"
           onclick={ask}
-          disabled={isLoading || isSuccess || already}
+          disabled={!ready || isLoading || isSuccess || already}
           aria-busy={isLoading}
         >
           {#if isLoading}<Spinner size="sm" />{/if}

@@ -106,7 +106,7 @@ export const splitScheduleQids = {
       tosplits(pagination: { limit: 200 }, sort: ["createdAt:desc"]) { data { id attributes {
         createdAt updatedAt finished trigger closesAt planState
         hervachti { amount }
-        halukas { data { id attributes { amount confirmed usersend { data { id } } userrecive { data { id } } } } }
+        halukas { data { id attributes { amount confirmed usersend { data { id } } userrecive { data { id } } recive_project { data { id } } } } }
         timegrama { data { attributes { date done } } }
       } } }
     } } }

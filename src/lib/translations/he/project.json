@@ -165,7 +165,12 @@
     "viewOnSite": "לצפייה באתר",
     "viewOnSiteTitle": "פותח את אתר הרקמה בלשונית חדשה",
     "createdAddVariants": "המוצר נוצר",
-    "addVariants": "וריאציות ותמונות"
+    "addVariants": "וריאציות ותמונות",
+    "stakeIncome": {
+      "label": "חלק ברווחים של {{name}}",
+      "labelNameless": "חלק ברווחים של רקמה שאנחנו שותפים בה",
+      "received": "התקבלו {{amount}}"
+    }
   },
   "newmatana": {
     "unlimited": "ליחידה - ללא הגבלה",

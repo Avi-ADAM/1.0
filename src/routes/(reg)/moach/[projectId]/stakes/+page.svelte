@@ -17,6 +17,7 @@
   import { nameOf } from '$lib/translation/memberName';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
+  import StakeShares from '$lib/components/stake/StakeShares.svelte';
   import { useRealtime } from '$lib/realtime/bus.svelte';
   import { batchTouchesRikma } from '$lib/realtime/routing';
   import { STAKE_KINDS, normalizeStakeTerms, stakeTermsProblem, stakeValue } from '$lib/stake/terms';
@@ -248,6 +249,9 @@
     <p class="{BODY} text-sm">{$t('stake.intro')}</p>
     <p class={FAINT}>{$t('stake.legal')}</p>
   </header>
+
+  <!-- What the rikmas we hold a share in split with us (K4): waits for a holder, or for the holder's word. -->
+  {#key projectId}<StakeShares {projectId} />{/key}
 
   {#if loading}
     <div class="flex justify-center py-10"><Spinner size="md" /></div>

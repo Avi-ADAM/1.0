@@ -76,6 +76,24 @@ describe('approveHaluka — finalizing a split', () => {
   });
 });
 
+/** Raw GraphQL, as the quorum reads it: no rikma holds a share in this one. */
+const noPartners = async () => ({ ok: true, json: async () => ({ data: { rikmaStakes: { data: [] } } }) });
+
+/** Rikma 77 (members 256 and 300) holds a share in rikma 82. */
+const onePartner = async (_url: string, init: any) => {
+  const query: string = JSON.parse(init.body).query;
+  const data = query.includes('rikmaStakes')
+    ? {
+        rikmaStakes: {
+          data: query.includes('"82"')
+            ? [{ id: '1', attributes: { status: 'active', host: { data: { id: '82' } }, partner: { data: { id: '77' } } } }]
+            : []
+        }
+      }
+    : { projects: { data: [{ id: '77', attributes: { projectName: 'Site', restime: 'feh', user_1s: { data: [{ id: '256' }, { id: '300' }] } } }] } };
+  return { ok: true, json: async () => ({ data }) };
+};
+
 describe('createTosplit — the writes that belong to the proposal (B9)', () => {
   function strapiWith(members: string[], restime = 'feh') {
     const calls: Array<[string, any]> = [];
@@ -150,7 +168,7 @@ describe('createTosplit — a rikma of one closes its split at once (B1)', () =>
     };
     return { strapi: { execute }, calls };
   }
-  const ctx = { jwt: 'j', fetch: () => {}, userId: '256' };
+  const ctx = { jwt: 'j', fetch: noPartners, userId: '256' };
   const run = (strapi: any, halukas: unknown[], extra: Record<string, unknown> = {}) =>
     (createTosplitConfig.graphqlOperation as any)(
       { data: { ...base, halukas, sales: [104, 105], ...extra } },
@@ -217,5 +235,26 @@ describe('createTosplit — a rikma of one closes its split at once (B1)', () =>
     expect(res.data.createTosplit.data.id).toBe('31');
     expect(qids(calls)).toContain('32createTimeGrama');
     expect(qids(calls)).not.toContain('79approveTosplit');
+  });
+
+  it('one member, but another rikma holds a share: its members sign too, so nothing closes at once', async () => {
+    const { strapi, calls } = strapiWith(['256']);
+    const res = await (createTosplitConfig.graphqlOperation as any)(
+      { data: { ...base, halukas: ['7'], sales: [104, 105] } },
+      { ...ctx, fetch: onePartner },
+      { strapi }
+    );
+    expect(res.soloClosed).toBeUndefined();
+    expect(qids(calls)).not.toContain('79approveTosplit');
+    expect(qids(calls)).toContain('32createTimeGrama');
+  });
+
+  it('who signs could not be read: nothing is written, and the split is not closed over their heads', async () => {
+    const { strapi, calls } = strapiWith(['256']);
+    const down = async () => ({ ok: false, status: 500, statusText: 'down', text: async () => '' });
+    await expect(
+      (createTosplitConfig.graphqlOperation as any)({ data: { ...base, halukas: ['7'], sales: [] } }, { ...ctx, fetch: down }, { strapi })
+    ).rejects.toThrow(/hold a share/);
+    expect(qids(calls)).toEqual(['saleClaimProjectInfo']);
   });
 });

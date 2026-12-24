@@ -135,6 +135,15 @@ describe('splitRowsFromRest — the Strapi v4 REST shape', () => {
     ]);
   });
 
+  it("a partner rikma's share still waiting does not hold the members' receipts back", () => {
+    const halukas = [
+      { id: 11, attributes: { confirmed: true } },
+      { id: 12, attributes: { confirmed: null, recive_project: { data: { id: 77 } } } }
+    ];
+    const [row] = splitRowsFromRest({ data: [{ id: 7, attributes: { halukas: { data: halukas } } }] });
+    expect(row.halukasConfirmed).toEqual([true]);
+  });
+
   it('survives an empty or broken body', () => {
     expect(splitRowsFromRest(null)).toEqual([]);
     expect(splitRowsFromRest({})).toEqual([]);
@@ -145,6 +154,7 @@ describe('splitRowsFromRest — the Strapi v4 REST shape', () => {
     expect(q).toContain('filters[project][id][$eq]=45');
     expect(q).toContain('pagination[page]=2');
     expect(q).toContain('populate[halukas][fields][0]=confirmed');
+    expect(q).toContain('populate[halukas][populate][recive_project]');
   });
 
   it('walks every page', async () => {

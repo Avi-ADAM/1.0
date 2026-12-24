@@ -934,7 +934,7 @@
                 >{publishMode ? rc('minValue') : rc('price')}</label
               >
               {#if inProject}
-                <CurrencyPicker id="resource-currency" bind:value={entryCurrency} compact />
+                <CurrencyPicker id="resource-currency" bind:value={entryCurrency} compact class="!border-[#e4d9c4] !bg-[#fffdf8] !text-[#2a1420]" />
               {/if}
             </div>
             <div class="{fieldBox} flex h-[52px] items-center overflow-hidden">

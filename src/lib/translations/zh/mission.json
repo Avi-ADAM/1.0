@@ -130,7 +130,11 @@
     "amount": "金额",
     "reasonRequired": "原因（必填）",
     "reasonOptional": "原因（可选）",
-    "whyPh": "为什么？"
+    "whyPh": "为什么？",
+    "partnerRikma": "伙伴里克玛",
+    "partnerWaits": "分配获批并有成员接手后，这笔钱会经由该成员转给里克玛。",
+    "partnerFailed": "无法记录 {{name}} 的份额，因此分配方案未发送。请刷新页面后重试。",
+    "transferFailed": "无法记录从 {{from}} 到 {{to}} 的转账，因此分配方案未发送。请再次点击按钮重试。"
   },
   "actsTable": {
     "newTask": "新待办",

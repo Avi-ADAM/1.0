@@ -82,7 +82,7 @@
           <div class="space-y-3">
             {#each split.attributes.halukas?.data || [] as haluka}
               <div class="flex justify-between p-3 bg-gray-50 rounded">
-                <span>{$nameOf(haluka.attributes.userrecive?.data?.attributes)}</span>
+                <span dir="auto">{haluka.attributes.recive_project?.data?.attributes?.projectName || $nameOf(haluka.attributes.userrecive?.data?.attributes)}</span>
                 <span class="font-bold"><Money amount={haluka.attributes.amount} /></span>
               </div>
             {/each}

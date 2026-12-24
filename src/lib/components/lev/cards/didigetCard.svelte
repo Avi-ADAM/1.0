@@ -15,6 +15,7 @@
    * @property {string} sendname
    * @property {string} respropic
    * @property {string} resname
+   * @property {string | null} [waitsForHolderOf] - Name of the partner rikma none of whose members holds this yet; then there is nothing to do here
    * @property {string} projectId
    * @property {string} kind - 'send' or 'recive'
    * @property {string} projectName
@@ -46,6 +47,7 @@
     sendname = '',
     respropic = '',
     resname = '',
+    waitsForHolderOf = null,
     projectId = '',
     kind = '',
     projectName = '',
@@ -252,7 +254,12 @@
     <div
       class="p-4 rounded-xl bg-gray-100 dark:bg-gray-900/40 border border-gray-200 dark:border-gray-700/50"
     >
-      {#if !sendcon && !confirmed}
+      {#if waitsForHolderOf !== null}
+        <!-- חלק של רקמה שותפה שעוד אין מי שיחזיק אותו -->
+        <p class="text-center text-gray-700 dark:text-gray-300 text-sm font-medium">
+          {$t('lev.cards.didiget.waitsForHolder', { name: waitsForHolderOf })}
+        </p>
+      {:else if !sendcon && !confirmed}
         <!-- מצב התחלתי - אף אחד עדיין לא אישר -->
         <p
           class="text-center text-gray-700 dark:text-gray-300 text-sm font-medium"
@@ -295,6 +302,7 @@
 
   <!-- Actions Footer -->
   <div
+    class:hidden={waitsForHolderOf !== null}
     class="p-4 bg-gray-50 dark:bg-gray-900/50 flex gap-3 border-t border-gray-100 dark:border-gray-700"
   >
     {#if low == false && transfer}

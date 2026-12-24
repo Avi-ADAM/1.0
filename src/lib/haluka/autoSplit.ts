@@ -8,7 +8,7 @@
  * and pressed "propose" would have sent these numbers.
  */
 
-import { splitPreview, type PreviewContribution, type PreviewStipend, type PreviewUser } from '$lib/revenue/splitPreview';
+import { givesToMember, splitPreview, type PreviewContribution, type PreviewStipend, type PreviewUser } from '$lib/revenue/splitPreview';
 
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 
@@ -25,7 +25,10 @@ export type AutoSplitSale = {
   };
 };
 
-export type AutoSplitTransfer = { from: string; to: string; amount: number };
+/** To a member (`to`), or to a partner rikma (`toProject`) whose holder is not known yet. */
+export type AutoSplitTransfer =
+  | { from: string; to: string; toProject?: undefined; amount: number }
+  | { from: string; to: null; toProject: string; amount: number };
 
 export type AutoSplitHervach = {
   users_permissions_user: number;
@@ -90,7 +93,9 @@ export function planAutoSplit(input: {
   for (const r of rows) {
     for (const t of r.le) {
       const amount = round2(t.amount);
-      if (amount > 0) transfers.push({ from: String(r.uid), to: String(t.toId), amount });
+      if (amount <= 0) continue;
+      if (t.toProject != null) transfers.push({ from: String(r.uid), to: null, toProject: t.toProject, amount });
+      else transfers.push({ from: String(r.uid), to: String(t.toId), amount });
     }
   }
 
@@ -102,7 +107,7 @@ export function planAutoSplit(input: {
       users_permissions_user: Number(r.uid),
       amount: r.x,
       mekabel: r.meca > 0,
-      noten: r.noten > 0,
+      noten: givesToMember(r),
       nirsham: false as const
     }));
 
