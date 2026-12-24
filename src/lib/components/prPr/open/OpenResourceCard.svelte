@@ -101,7 +101,7 @@
         <strong class="text-base leading-tight"><Money amount={totals.total} {currency} {projectId} /></strong>
         {#if totals.cycles !== null}
           <span class="whitespace-nowrap text-[0.65rem] opacity-80">
-            {fmtNum(totals.cycles)} × <Money amount={totals.price} {currency} {projectId} />
+            {fmtNum(totals.cycles)} ×{#if totals.quantity !== null}{' '}{fmtNum(totals.quantity)} ×{/if} <Money amount={totals.price} {currency} {projectId} />
           </span>
         {:else if totals.quantity !== null}
           <span class="whitespace-nowrap text-[0.65rem] opacity-80">

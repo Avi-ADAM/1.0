@@ -4,7 +4,7 @@
  */
 
 import { cycleWindowIso, normalizeCycleSize } from '$lib/recurring/recurringPlan.js';
-import { lastRound, roundTerms, standingPrice } from '$lib/resources/value';
+import { cycleValue, lastRound, roundTerms, standingPrice } from '$lib/resources/value';
 import { backfillOwner, normalizeBackfill } from '$lib/recurring/backfill';
 import { settleBackfill, votsFromRequest } from '$lib/server/recurring/settleBackfill';
 import { bestEffort } from '$lib/server/resources/bookingStore.js';
@@ -139,7 +139,9 @@ export async function activateRecurringEngine(
   const pm = pmash.attributes ?? {};
   const kindOf = pm.kindOf === 'yearly' ? 'yearly' : 'monthly';
   const unit: 'month' | 'year' = kindOf === 'yearly' ? 'year' : 'month';
-  const pricePerUnit = standingPrice(agreed ?? pm);
+  // The engine's price is one cycle of the whole resource, so all its units.
+  const standing = agreed ?? pm;
+  const pricePerUnit = cycleValue({ kindOf, price: standingPrice(standing), units: standing.hm });
   const cycleSize = normalizeCycleSize(pm.cycleSize);
   const mashaabimId = pm.mashaabim?.data?.id;
   const now = new Date();

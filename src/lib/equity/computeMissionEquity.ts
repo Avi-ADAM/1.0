@@ -8,6 +8,8 @@
  *   rikma current value = Σ finnished_missions.total + Σ rikmashes.total
  */
 
+import { cycleValue, resourceValue, type ResourceTerms } from '$lib/resources/value';
+
 /** A rikma's value broken into the buckets the scenarios need. */
 export interface ProjectValueSummary {
   /** Σ finnished_missions.total + Σ rikmashes.total — matches split page. */
@@ -425,46 +427,25 @@ export interface RawResourceTerms {
   sqadualedf?: string | null;
 }
 
-/** Average days per month / per year — matches `createResource.ts`'s divisors. */
-const DAYS_PER_MONTH = 30.44;
-const DAYS_PER_YEAR = 365.25;
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
+/** The terms as the books read them ($lib/resources/value). */
+const bookTerms = (terms: RawResourceTerms | null | undefined): ResourceTerms => ({
+  kindOf: terms?.kindOf,
+  price: Math.max(0, num(terms?.easy) || num(terms?.price)),
+  units: terms?.hm ?? 1,
+  start: terms?.sqadualed,
+  end: terms?.sqadualedf
+});
 
 /**
- * How many cycles a dated resource window spans (1 when undated or one-off).
- * `montsi()` (the UI helper) computes the same figure with moment; the tiny
- * difference on partial months is invisible here — these cycles only ever
- * aggregate *other* resources into the rikma's totals, never the previewed one,
- * whose value its host component supplies directly.
- */
-export function resourceCycles(terms: RawResourceTerms | null | undefined): number {
-  const kind = terms?.kindOf ?? 'total';
-  if (kind !== 'monthly' && kind !== 'yearly' && kind !== 'rent') return 1;
-  const start = terms?.sqadualed ? new Date(terms.sqadualed) : null;
-  const end = terms?.sqadualedf ? new Date(terms.sqadualedf) : null;
-  if (!start || !end || Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
-    return 1;
-  }
-  const days = (end.getTime() - start.getTime()) / MS_PER_DAY;
-  if (!(days > 0)) return 1;
-  const cycles = days / (kind === 'yearly' ? DAYS_PER_YEAR : DAYS_PER_MONTH);
-  return cycles > 0 ? cycles : 1;
-}
-
-/**
- * A resource's planned value: asked price × quantity × cycles. Mirrors what the
- * cards show (`price × hm × montsi(…)`) and what lands in `Rikmash.total` on
- * acceptance.
+ * A resource's planned value: exactly what lands in `Rikmash.total` on acceptance,
+ * by the same function.
  *
  * An **open-ended recurring** resource (recurring, no end date) has no total to
  * speak of — it bills forever — so it is priced at a single cycle here, and the
  * horizon rows are what give the honest long-run picture.
  */
 export function computeResourceValue(terms: RawResourceTerms | null | undefined): number {
-  const perCycle = num(terms?.easy) || num(terms?.price);
-  if (perCycle <= 0) return 0;
-  const quantity = Math.max(1, num(terms?.hm) || 1);
-  return perCycle * quantity * resourceCycles(terms);
+  return resourceValue(bookTerms(terms));
 }
 
 /**
@@ -478,12 +459,9 @@ export function computeResourceMonthlyValue(
 ): number {
   const kind = terms?.kindOf ?? '';
   if (kind !== 'monthly' && kind !== 'yearly') return 0;
-  const perCycle = num(terms?.easy) || num(terms?.price);
-  if (perCycle <= 0) return 0;
-  const quantity = Math.max(1, num(terms?.hm) || 1);
   const cycleMonths =
     Math.max(1, num(terms?.cycleSize) || 1) * (kind === 'yearly' ? 12 : 1);
-  return (perCycle * quantity) / cycleMonths;
+  return cycleValue(bookTerms(terms)) / cycleMonths;
 }
 
 /**

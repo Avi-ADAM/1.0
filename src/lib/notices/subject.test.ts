@@ -64,6 +64,14 @@ describe('subjectNoticeFrom — the heart notice sentence, from the server read'
     expect(n.terms).toEqual([{ kind: 'qty', value: 2 }]);
   });
 
+  it('a resource says what approving it records: units and months, or one cycle when it recurs', () => {
+    const van = { name: 'Van', hm: 5, easy: 500, kindOf: 'monthly', sqadualed: '2026-01-01', sqadualedf: '2028-01-01' };
+    const amount = (attrs: any) =>
+      subjectNoticeFrom('askm', { project, askm: rel({ open_mashaabim: rel(attrs) }) })!.terms.find((x) => x.kind === 'amount');
+    expect(amount(van)).toEqual({ kind: 'amount', value: 60_000 });
+    expect(amount({ ...van, recurring: true })).toEqual({ kind: 'amount', value: 2500 });
+  });
+
   it('a saved timer is an hours report, not "the mission is done"', () => {
     const hours = subjectNoticeFrom('fini', {
       project,

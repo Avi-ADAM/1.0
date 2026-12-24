@@ -5,7 +5,6 @@ import {
   computeMonthlyIncome,
   computeResourceValue,
   computeResourceMonthlyValue,
-  resourceCycles,
   buildEquityBreakdown,
   buildHorizonBreakdown,
   summarize,
@@ -327,16 +326,16 @@ describe('resource value terms', () => {
       sqadualed: '2026-01-01T00:00:00Z',
       sqadualedf: '2026-07-01T00:00:00Z'
     });
-    expect(value).toBeGreaterThan(550); // ~6 months
-    expect(value).toBeLessThan(650);
+    expect(value).toBe(600);
   });
 
   it('an open-ended recurring resource is priced at a single cycle', () => {
-    expect(resourceCycles({ kindOf: 'monthly', sqadualed: '2026-01-01T00:00:00Z' })).toBe(1);
+    expect(computeResourceValue({ easy: 100, kindOf: 'monthly', sqadualed: '2026-01-01T00:00:00Z' })).toBe(100);
     expect(computeResourceValue({ easy: 100, kindOf: 'monthly', recurring: true })).toBe(100);
+    expect(computeResourceValue({ easy: 100, hm: 3, kindOf: 'monthly', recurring: true })).toBe(300);
   });
 
-  it('an end date before the start does not produce a negative value', () => {
+  it('an end date before the start is worth nothing, as the books record it', () => {
     expect(
       computeResourceValue({
         easy: 100,
@@ -344,12 +343,13 @@ describe('resource value terms', () => {
         sqadualed: '2026-07-01T00:00:00Z',
         sqadualedf: '2026-01-01T00:00:00Z'
       })
-    ).toBe(100);
+    ).toBe(0);
   });
 
   it('₪/month spreads a cycle over its months', () => {
     expect(computeResourceMonthlyValue({ easy: 300, kindOf: 'monthly', cycleSize: 3 })).toBe(100);
     expect(computeResourceMonthlyValue({ easy: 1200, kindOf: 'yearly', cycleSize: 1 })).toBe(100);
+    expect(computeResourceMonthlyValue({ easy: 100, hm: 5, kindOf: 'monthly' })).toBe(500);
     expect(computeResourceMonthlyValue({ easy: 500, kindOf: 'total' })).toBe(0);
     expect(computeResourceMonthlyValue({ easy: 0, kindOf: 'monthly' })).toBe(0);
   });
@@ -357,7 +357,7 @@ describe('resource value terms', () => {
   it('garbage terms are 0, not NaN', () => {
     expect(computeResourceValue(null)).toBe(0);
     expect(computeResourceValue({ easy: Number.NaN, kindOf: 'total' })).toBe(0);
-    expect(computeResourceValue({ easy: 100, hm: -5, kindOf: 'perUnit' })).toBe(100);
+    expect(computeResourceValue({ easy: 100, hm: -5, kindOf: 'perUnit' })).toBe(0);
   });
 });
 

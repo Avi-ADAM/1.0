@@ -13,7 +13,7 @@
 import { k, term, terms, txt, type NoticeTerm, type NoticeText } from './types';
 import { ANI_OF, decisionAni, type SubjectKind } from './links';
 import { isHoursApproval } from '$lib/finiapruval/kind';
-import { applicationTerms } from '$lib/resources/value';
+import { applicationTerms, cycleValue, resourceValue } from '$lib/resources/value';
 
 export interface SubjectNotice {
   /** The heart card kind it is — a decision's depends on what it decides. */
@@ -113,6 +113,7 @@ export function subjectNoticeFrom(
       const om = one(e.open_mashaabim);
       const pm = one(e.pmash);
       const sp = one(e.sp);
+      const standing = applicationTerms({ sp, open: om, pmash: pm, round: n });
       return {
         ani: ANI_OF.askm,
         sentence: said('notices.lev.askedm', username(e.users_permissions_user), {
@@ -122,7 +123,8 @@ export function subjectNoticeFrom(
         terms: terms(
           term('qty', n?.hm ?? om?.hm ?? pm?.hm),
           term('price', n?.price ?? om?.price ?? pm?.price ?? sp?.price),
-          term('amount', applicationTerms({ sp, open: om, pmash: pm, round: n }).price)
+          // What an approval records, as the card says it (recordedValue).
+          term('amount', (om ?? pm)?.recurring === true ? cycleValue(standing) : resourceValue(standing))
         ),
         deadline: deadlineOf(e)
       };

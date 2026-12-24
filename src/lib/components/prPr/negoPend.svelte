@@ -9,7 +9,8 @@
   import LocationNego from '$lib/components/conf/locationNego.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import { lang } from '$lib/stores/lang';
-  import { montsi, toIsoDateString } from '$lib/func/montsi.svelte';
+  import { toIsoDateString } from '$lib/func/montsi.svelte';
+  import { countsUnits, cycleValue, resourceUnits, resourceValue } from '$lib/resources/value';
   import { toast } from 'svelte-sonner';
   import Rich from '../conf/rich.svelte';
   import { submitNegoMash } from '$lib/client/actionClient';
@@ -369,35 +370,30 @@
       toast.error($t('toasts.er') ?? 'Error');
     }
   }
-  const effectiveHmNew = $derived(
-    kindOfb === 'total' ? 1 : Number(hm2) || 0
-  );
-  const effectiveHmOrig = $derived(
-    kindOf === 'total' ? 1 : Number(hm) || 0
-  );
+  const effectiveHmNew = $derived(resourceUnits({ kindOf: kindOfb, units: hm2 }));
+  const effectiveHmOrig = $derived(resourceUnits({ kindOf, units: hm }));
 
-  // For a recurring expense the negotiated price IS the per-cycle (monthly /
-  // yearly) cost, so we never multiply by the number of months — each cycle is
-  // approved separately. Fixed-term resources keep multiplying over the period.
-  const montsiNew = $derived(
-    recurring2 ? 1 : Number(montsi(kindOfb, sqadualed2, sqadualedf2)) || 1
-  );
-  const montsiOrig = $derived(
-    recurring ? 1 : Number(montsi(kindOf, sqadualed, sqadualedf)) || 1
-  );
+  /**
+   * What the rikma would record on these terms, from the books' own function. A
+   * recurring expense is one cycle of all its units: each cycle is approved separately.
+   */
+  function worth(each, on) {
+    const terms = {
+      kindOf: on.kindOf,
+      price: Number(each) || 0,
+      units: on.units,
+      start: toIsoDateString(on.start),
+      end: toIsoDateString(on.end)
+    };
+    return on.recurring ? cycleValue(terms) : resourceValue(terms);
+  }
+  const newTerms = $derived({ kindOf: kindOfb, units: hm2, start: sqadualed2, end: sqadualedf2, recurring: recurring2 });
+  const origTerms = $derived({ kindOf, units: hm, start: sqadualed, end: sqadualedf, recurring });
 
-  const totalNew = $derived(
-    Number(price2) * effectiveHmNew * montsiNew
-  );
-  const totalEasyNew = $derived(
-    Number(easy2) * effectiveHmNew * montsiNew
-  );
-  const totalOrig = $derived(
-    Number(price) * effectiveHmOrig * montsiOrig
-  );
-  const totalEasyOrig = $derived(
-    Number(easy) * effectiveHmOrig * montsiOrig
-  );
+  const totalNew = $derived(worth(price2, newTerms));
+  const totalEasyNew = $derived(worth(easy2, newTerms));
+  const totalOrig = $derived(worth(price, origTerms));
+  const totalEasyOrig = $derived(worth(easy, origTerms));
 
   // שווי המשאב לצורך "שווי צפוי ברקמה": השווי המבוקש (easy) הוא מה שנרשם על
   // המשאב, ואם לא הוצע — השווי המלא. הוצאה מתחדשת נמדדת במחזור אחד (totalNew
@@ -464,7 +460,13 @@
 
   <!-- Candidate proposal context — shown only in counter-proposal flow -->
   {#if onSubmit && candidateRound}
-    {@const candTotal = (candidateRound.hm ?? hm) * (candidateRound.easy ?? candidateRound.price ?? easy ?? price)}
+    {@const candTotal = worth(candidateRound.easy ?? candidateRound.price ?? easy ?? price, {
+      kindOf: candidateRound.kindOf ?? kindOf,
+      units: candidateRound.hm ?? hm,
+      start: candidateRound.sqadualed ?? sqadualed,
+      end: candidateRound.sqadualedf ?? sqadualedf,
+      recurring
+    })}
     <div class="mx-2 my-2 rounded-lg border border-barbi/50 bg-barbi/8 p-3 text-sm space-y-1">
       <p class="font-bold text-barbi text-base">
         <EntityIcon kind="idea" size={13} /> {$t('nego.cand.proposalRef')}
@@ -517,7 +519,7 @@
     <Text text={linkto} bind:textb={linkto2} lebel={$t('mash.linkto')} />
     <KindOfnego {kindOf} bind:kindOfb lebel={$t('mash.kindof')} />
 
-    {#if !(kindOf == 'total' && kindOfb == 'total')}
+    {#if countsUnits(kindOf) || countsUnits(kindOfb)}
       <NumberField number={hm} bind:numberb={hm2} lebel={$t('mash.noof')} />
       {#if onSubmit && candidateRound?.hm != null && candidateRound.hm !== hm}
         <p class="text-xs text-barbi/70 px-2 -mt-1 mb-1 inline-flex items-center gap-1"><EntityIcon kind="idea" size={12} /> {$t('nego.cand.candidateProposed')} <strong>{candidateRound.hm}</strong></p>

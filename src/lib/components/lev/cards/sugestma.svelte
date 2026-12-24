@@ -8,7 +8,6 @@
   import No from '../../../celim/no.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { isMobileOrTablet } from '$lib/utilities/device';
-  import moment from 'moment';
 
   // רכיבים מודרניים חדשים
   import CardHeader from './CardHeader.svelte';
@@ -17,7 +16,7 @@
   import DateOverlap from '$lib/components/resource/DateOverlap.svelte';
   import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
   import AskChoice from '$lib/components/resource/AskChoice.svelte';
-  import { applicationTerms, askedOver, askedPrice, byGiver, isBareAsk, resourceValue, sidesOf } from '$lib/resources/value';
+  import { applicationTerms, askedOver, askedPrice, byGiver, cycleValue, isBareAsk, resourcePeriods, resourceValue, sidesOf } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -158,21 +157,14 @@
   );
   const sides = $derived(sidesOf({ open, sp: mySp, rounds: myRound ? [{ attributes: myRound }] : [] }));
 
-  // Per-cycle amount for a recurring expense.
-  let perCycle = $derived(agreed.price);
-  // Number of cycles between start (deadLine) and end (sqadualedf). null when
-  // open-ended (no end date) → total can't be computed.
-  let cycleCount = $derived(
-    (() => {
-      if (!recurring || !deadLine || !sqadualedf) return null;
-      const unit = kindOf === 'yearly' ? 'years' : 'months';
-      const n = moment(sqadualedf).diff(moment(deadLine), unit, true);
-      return n > 0 ? n : null;
-    })()
-  );
+  // Per-cycle amount for a recurring expense, all its units.
+  let perCycle = $derived(cycleValue(agreed));
+  // Number of cycles between start and end. null when open-ended (no end date)
+  // → total can't be computed.
+  let cycleCount = $derived((recurring && resourcePeriods(agreed)) || null);
   // Estimated total investment over the whole window.
   let recurTotal = $derived(
-    cycleCount != null ? Math.round(perCycle * cycleCount) : null
+    cycleCount != null ? Math.round(resourceValue(agreed)) : null
   );
   let unitWord = $derived(
     kindOf === 'yearly'

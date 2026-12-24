@@ -51,6 +51,16 @@ describe('AskChoice', () => {
 });
 
 describe('AgreedValue', () => {
+  it('shows the units beside the months, and one cycle of them all when it recurs', () => {
+    const terms = { kindOf: 'monthly', price: 500, units: 5, start: '2026-01-01', end: '2028-01-01' };
+    const whole = render(AgreedValue, { props: { terms } });
+    expect(numbers(whole.container)).toEqual([60000, 500, 5, 24]);
+    whole.unmount();
+    const cycle = render(AgreedValue, { props: { terms, recurring: true } });
+    expect(numbers(cycle.container)).toEqual([2500, 500, 5]);
+    cycle.unmount();
+  });
+
   it('names who offered what beside the one number, and only when they differ', () => {
     const terms = { kindOf: 'perUnit', price: 20, units: 4 };
     const { container, unmount } = render(AgreedValue, { props: { terms, asked: 30, offered: 20, giverName: 'Noa' } });

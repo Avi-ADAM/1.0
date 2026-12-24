@@ -20,11 +20,10 @@
     import Nego from '$lib/components/prPr/negoPend.svelte';
     import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
     import AskChoice from '$lib/components/resource/AskChoice.svelte';
-    import { askedPrice, standingPrice } from '$lib/resources/value';
+    import { askedPrice, countsUnits, cycleValue, resourcePeriods, resourceUnits, resourceValue, standingPrice } from '$lib/resources/value';
     import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
     import { fly } from 'svelte/transition';
     import { Head } from 'svead';
-    import { montsi } from '$lib/func/montsi.svelte';
     import { MultiSelect } from 'svelte-multiselect';
     import { find_skill_id } from '$lib/func/findSkillId.svelte';
     import Translated from '$lib/components/ui/Translated.svelte';
@@ -284,32 +283,35 @@
     let pageHit = $derived(tr.firstReal(data.alld?.name, data.alld?.descrip, projectName));
 
     // ── שווי צפוי ברקמה ─────────────────────────────────────────────────
-    // אותו חישוב שמוצג בשורת הכסף למעלה: השווי המבוקש × כמות × מספר המחזורים.
+    // אותו חישוב של הספרים ושל שורת הכסף למעלה: השווי המבוקש × כמות × מספר המחזורים.
     // משאב מתחדש בלי תאריך סיום מתומחר במחזור אחד, ושורות ה-1/2/5 שנים הן שנותנות
     // את התמונה הארוכה.
     let isOpenEnded = $derived(!!data.alld?.recurring && !data.alld?.sqadualedf);
     let perCycleValue = $derived(
         Number(data.alld?.easy) > 0 ? Number(data.alld.easy) : Number(data.alld?.price) || 0
     );
-    // hm הוא מונה *יחידות למחזור* — לא משך. המשך מגיע תמיד מהתאריכים דרך montsi,
-    // ולכן שורת הכסף למטה משתמשת באותו `units` ולא ב-hm הגולמי: רשומה ישנה עם
-    // hm ריק הציגה "סה"כ 0", ורשומה שכתבה לתוכו חודשים הכפילה את המשך פעמיים.
-    let units = $derived(Math.max(1, Number(data.alld?.hm) || 1));
-    let cycles = $derived(
-        Number(montsi(data.alld?.kindOf, data.alld?.sqadualed, data.alld?.sqadualedf, true)) || 1
-    );
-    let equityValue = $derived(perCycleValue * units * (isOpenEnded ? 1 : cycles));
+    // hm הוא מונה *יחידות למחזור* — לא משך. המשך מגיע תמיד מהתאריכים.
+    const termsAt = (price) => ({
+        kindOf: data.alld?.kindOf,
+        price: Number(price) || 0,
+        units: data.alld?.hm ?? 1,
+        start: data.alld?.sqadualed,
+        end: data.alld?.sqadualedf
+    });
+    let units = $derived(resourceUnits(termsAt(0)));
+    let cycles = $derived(resourcePeriods(termsAt(0)));
+    let equityValue = $derived(resourceValue(termsAt(perCycleValue)));
     // ₪ לחודש — רק למשאב מתחדש בלי תאריך סיום, שממשיך לחייב ללא הגבלה.
     let equityMonthlyValue = $derived(
         isOpenEnded && perCycleValue > 0
-            ? (perCycleValue * units) /
+            ? cycleValue(termsAt(perCycleValue)) /
                   (Math.max(1, Number(data.alld?.cycleSize) || 1) *
                       (data.alld?.kindOf === 'yearly' ? 12 : 1))
             : null
     );
     // מה שהמשאב שווה בסך הכל בהצעה — אותו חישוב של שורת הכסף, על השווי המוצע.
     // משאב מתחדש בלי תאריך סיום נספר במחזור אחד, כמו למעלה.
-    let offerTotal = $derived(offerValue * units * (isOpenEnded ? 1 : cycles));
+    let offerTotal = $derived(resourceValue(termsAt(offerValue)));
 </script>
 
 {#await data.alld}
@@ -470,22 +472,22 @@
                                                 <span class="text-gold"> {data.alld.kindOf == "yearly" ? $t('pages.availResource.perY') : $t('pages.availResource.perM')}</span>
                                             {/if}
                                         </span>
-                                        {#if data.alld.kindOf != "total" && units > 1}
+                                        {#if units !== 1}
                                             <span> ✖️ {units} {$t('pages.availResource.units')}</span>
                                         {/if}
-                                        {#if (data.alld.kindOf == "monthly" || data.alld.kindOf == "years" || data.alld.kindOf == "yearly" || data.alld.kindOf == "rent") && !(data.alld.recurring && !data.alld.sqadualedf)}
-                                            <span> ✖️ {cycles}
-                                                {#if data.alld.kindOf == "monthly" || data.alld.kindOf == "rent"}
+                                        {#if cycles !== null}
+                                            <span> ✖️ {cycles.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+                                                {#if data.alld.kindOf == "monthly"}
                                                     <span>{$t('pages.availResource.monts')}</span>
-                                                {:else if data.alld.kindOf == "years" || data.alld.kindOf == "yearly"}
+                                                {:else}
                                                     <span>{$t('pages.availResource.years')}</span>
                                                 {/if}
                                             </span>
                                         {/if}
-                                        {#if data.alld.kindOf != "total" && !(data.alld.recurring && !data.alld.sqadualedf)}
-                                            <span>  =  <Money amount={(Number(data.alld.price) || 0) * units * cycles} />
+                                        {#if countsUnits(data.alld.kindOf) && !isOpenEnded}
+                                            <span>  =  <Money amount={resourceValue(termsAt(data.alld.price))} />
                                                 {#if data.alld.price != data.alld.easy}
-                                                    <span> ↔️ <Money amount={(Number(data.alld.easy) || 0) * units * cycles} /></span>
+                                                    <span> ↔️ <Money amount={resourceValue(termsAt(data.alld.easy))} /></span>
                                                 {/if}
                                                 {$t('pages.availResource.total')}
                                             </span>

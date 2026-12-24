@@ -9,6 +9,7 @@
   import { isMobileOrTablet } from '$lib/utilities/device';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { secondsLeft } from '$lib/stores/clock.svelte';
+  import { cycleValue, resourcePeriods, resourceUnits, resourceValue } from '$lib/resources/value';
 
   // רכיבים מודרניים
   import CardHeader from './CardHeader.svelte';
@@ -32,8 +33,6 @@
    * @property {any} [kindOf]
    * @property {any} [easy]
    * @property {any} [price]
-   * @property {any} [monts]
-   * @property {any} [yers]
    * @property {any} [sqadualed]
    * @property {any} [sqadualedf]
    * @property {any} [hm]
@@ -77,8 +76,6 @@
     kindOf,
     easy,
     price,
-    monts,
-    yers,
     sqadualed = null,
     sqadualedf = null,
     hm,
@@ -260,29 +257,18 @@
   let hasEndDate = $derived(isValidDate(sqadualedf));
   let hasDateRange = $derived(hasStartDate && hasEndDate);
   let isYearlyResource = $derived(kindOf === 'yearly');
-  let unitPrice = $derived(
-    pricePerUnit > 0 ? pricePerUnit : easy > 0 ? easy : price
-  );
-
-  let periodCount = $derived.by(() => {
-    if (!hasDateRange) return 0;
-    const start = new Date(sqadualed).getTime();
-    const end = new Date(sqadualedf).getTime();
-    if (end <= start) return 0;
-    const diff = end - start;
-    if (isYearlyResource) {
-      return diff / (1000 * 60 * 60 * 24 * 365.25);
-    }
-    return diff / ((1000 * 60 * 60 * 24 * 365.25) / 12);
+  // The number the rikma would record on these terms, from the books' own function.
+  let terms = $derived({
+    kindOf,
+    price: pricePerUnit > 0 ? pricePerUnit : easy > 0 ? easy : price,
+    units: hm,
+    start: hasDateRange ? sqadualed : null,
+    end: hasDateRange ? sqadualedf : null
   });
-
-  let dateRangeTotal = $derived.by(() => {
-    if (!hasDateRange || periodCount <= 0) return null;
-    if (recurring || kindOf === 'monthly' || kindOf === 'yearly') {
-      return unitPrice * periodCount;
-    }
-    return null;
-  });
+  let units = $derived(resourceUnits(terms));
+  let periods = $derived(resourcePeriods(terms));
+  let total = $derived(resourceValue(terms));
+  const count = (n) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
   let showResourcePeriod = $derived(
     hasStartDate ||
@@ -338,6 +324,19 @@
           ? '2, 255, 187'
           : '2, 255, 187'}
 >
+  {#snippet unitsPart()}
+    {#if units !== 1}
+      <span class="text-gray-400">×</span>
+      <span
+        onmouseenter={() => hover($t('mash.noof'))}
+        onmouseleave={() => hover('0')}
+        class="text-barbi dark:text-pink-400 font-bold"
+      >
+        {count(units)} {$t('lev.cards.dowegeot.units')}
+      </span>
+    {/if}
+  {/snippet}
+
   <!-- Header המודרני -->
   <CardHeader
     logoSrc={src}
@@ -407,12 +406,7 @@
             onmouseleave={() => hover('0')}
             class="text-barbi dark:text-pink-400 font-bold"
           >
-            {(pricePerUnit > 0
-              ? pricePerUnit
-              : easy > 0
-                ? easy
-                : price
-            ).toLocaleString()}
+            {count(cycleValue(terms))}
             <CurrencySymbol /> {kindOf === 'yearly'
               ? $t('lev.cards.common.perYear')
               : $t('lev.cards.common.perMonth')}
@@ -442,7 +436,7 @@
             onmouseleave={() => hover('0')}
             class="text-barbi dark:text-pink-400 font-bold"
           >
-            {hm == 1 ? $t('lev.cards.dowegeot.oneUnit') : `${hm.toLocaleString()} ${$t('lev.cards.dowegeot.units')}`}
+            {units === 1 ? $t('lev.cards.dowegeot.oneUnit') : `${count(units)} ${$t('lev.cards.dowegeot.units')}`}
           </span>
           <span class="text-gray-400">=</span>
           <span
@@ -450,7 +444,7 @@
             onmouseleave={() => hover('0')}
             class="font-black text-gray-900 dark:text-white"
           >
-            <Money amount={easy > 0 ? easy * hm : price * hm} {projectId} />
+            <Money amount={total} {projectId} />
           </span>
         {:else if kindOf === 'total' || kindOf === 'rent'}
           <span
@@ -468,21 +462,24 @@
           >
             <Money amount={easy > 0 ? easy : price} {projectId} /> {$t('lev.cards.common.perMonth')}
           </span>
-          <span class="text-gray-400">×</span>
-          <span
-            onmouseenter={() => hover($t('lev.cards.common.numMonths'))}
-            onmouseleave={() => hover('0')}
-            class="text-barbi dark:text-pink-400 font-bold"
-          >
-            {monts == 1 ? $t('lev.cards.voteCard.oneMonth') : `${monts.toLocaleString()} ${$t('lev.cards.common.months')}`}
-          </span>
+          {@render unitsPart()}
+          {#if periods !== null}
+            <span class="text-gray-400">×</span>
+            <span
+              onmouseenter={() => hover($t('lev.cards.common.numMonths'))}
+              onmouseleave={() => hover('0')}
+              class="text-barbi dark:text-pink-400 font-bold"
+            >
+              {periods === 1 ? $t('lev.cards.voteCard.oneMonth') : `${count(periods)} ${$t('lev.cards.common.months')}`}
+            </span>
+          {/if}
           <span class="text-gray-400">=</span>
           <span
             onmouseenter={() => hover($t('lev.cards.voteCard.inTotal'))}
             onmouseleave={() => hover('0')}
             class="font-black text-gray-900 dark:text-white"
           >
-            <Money amount={easy > 0 ? easy * monts : price * monts} {projectId} />
+            <Money amount={total} {projectId} />
           </span>
         {:else if kindOf === 'yearly'}
           <span
@@ -492,21 +489,24 @@
           >
             <Money amount={easy > 0 ? easy : price} {projectId} /> {$t('lev.cards.common.perYear')}
           </span>
-          <span class="text-gray-400">×</span>
-          <span
-            onmouseenter={() => hover($t('lev.cards.common.numYears'))}
-            onmouseleave={() => hover('0')}
-            class="text-barbi dark:text-pink-400 font-bold"
-          >
-            {yers === 1 ? $t('lev.cards.voteCard.oneYear') : `${yers.toLocaleString()} ${$t('lev.cards.voteCard.years')}`}
-          </span>
+          {@render unitsPart()}
+          {#if periods !== null}
+            <span class="text-gray-400">×</span>
+            <span
+              onmouseenter={() => hover($t('lev.cards.common.numYears'))}
+              onmouseleave={() => hover('0')}
+              class="text-barbi dark:text-pink-400 font-bold"
+            >
+              {periods === 1 ? $t('lev.cards.voteCard.oneYear') : `${count(periods)} ${$t('lev.cards.voteCard.years')}`}
+            </span>
+          {/if}
           <span class="text-gray-400">=</span>
           <span
             onmouseenter={() => hover($t('lev.cards.voteCard.inTotal'))}
             onmouseleave={() => hover('0')}
             class="font-black text-gray-900 dark:text-white"
           >
-            <Money amount={easy > 0 ? easy * yers : price * yers} {projectId} />
+            <Money amount={total} {projectId} />
           </span>
         {/if}
       </div>
@@ -588,7 +588,7 @@
             </div>
           {/if}
 
-          {#if dateRangeTotal != null}
+          {#if periods}
             <div
               class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-gray-900 dark:text-white"
             >
@@ -599,9 +599,9 @@
               >
                 {$t('lev.cards.voteCard.inTotal')}:
               </span>
-              <span><Money amount={Math.round(dateRangeTotal)} {projectId} /></span>
+              <span><Money amount={total} {projectId} /></span>
               <span class="text-gray-400 font-normal text-xs">
-                (<Money amount={unitPrice} {projectId} /> × {periodCount.toFixed(1)}
+                (<Money amount={cycleValue(terms)} {projectId} /> × {count(periods)}
                 {isYearlyResource
                   ? $t('lev.cards.voteCard.years')
                   : $t('lev.cards.resourcePeriod.months')})

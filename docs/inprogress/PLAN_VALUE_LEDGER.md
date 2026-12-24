@@ -169,6 +169,16 @@ entries = [{ account: value/user:5, source: finnished-mission:55,
 - **הכרטיס מראה את המספר שיירשם**, וכשההצעות היו שונות גם מי הציע כמה (`src/lib/components/resource/AgreedValue.svelte`).
 - המסלול המלא, מההצעה עד הספרים, נבדק ב-[resourceAgreement.test.ts](../../src/lib/server/actions/configs/resourceAgreement.test.ts).
 
+**תוקן: כמה יחידות של משאב לפי חודש או שנה.** הדף הציבורי הכפיל ביחידות והספרים לא: חמש יחידות ב-500 לחודש לשנתיים היו 60,000
+בדף ו-12,000 ברישום. הוחלט (2026-12-24) להכפיל, ועכשיו כל מסך, ההתראה והרישום קוראים ל-[value.ts](../../src/lib/resources/value.ts):
+
+- **יחידות נספרות ב-`perUnit`, ‏`monthly` ו-`yearly`** (`countsUnits`). ב-`total` וב-`rent` המחיר הוא לכל העסקה, ולא מוכפל ביחידות
+  או בחודשים.
+- **חודשים נספרים לפי לוח השנה**, כמו שהטפסים ספרו: 1.1.2026 עד 1.1.2028 הם 24 חודשים. קודם הרישום ספר חודש ממוצע ויצא 23.98.
+- **משאב מתחדש מסוכם למחזור אחד**, על כל היחידות שלו (`cycleValue`).
+- אותו מספר בשלושת המסכים נבדק ב-[unitsOnScreens.svelte.test.ts](../../src/lib/components/resource/unitsOnScreens.svelte.test.ts).
+  שורות שכבר נרשמו לא שונו.
+
 ## 4. איפה זה פוגש את שכבת הנתונים
 
 | ב-PLAN_OWN_DATA_LAYER | מה הפנקס מוסיף או דורש |

@@ -39,6 +39,12 @@ describe('openResourceTotals', () => {
     expect(r.price).toBe(100);
   });
 
+  it('multiplies a monthly resource by its units too, and says how many', () => {
+    const r = openResourceTotals({ kindOf: 'monthly', price: 500, easy: 600, hm: 5, sqadualed: '2026-01-01', sqadualedf: '2028-01-01' });
+    expect(r).toMatchObject({ cycles: 24, quantity: 5, total: 60_000, maxTotal: 72_000 });
+    expect(openResourceTotals({ kindOf: 'monthly', price: 500, hm: 1 }).quantity).toBeNull();
+  });
+
   it('multiplies a perUnit resource by its quantity', () => {
     const r = openResourceTotals({ kindOf: 'perUnit', price: 25, easy: 30, hm: 4 });
     expect(r.quantity).toBe(4);

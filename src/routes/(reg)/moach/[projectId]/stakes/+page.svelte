@@ -64,11 +64,14 @@
   // ── terms form (propose + counter share it) ─────────────────────────────
   const emptyTerms = () => ({ name: '', descrip: '', kindOf: 'total', price: '', hm: '', start: '', end: '', why: '' });
 
+  /** The form asks how many only by the unit, so a number left from another kind does not count. */
+  const formTerms = (f) =>
+    normalizeStakeTerms({ ...f, price: Number(f.price), hm: f.kindOf === 'perUnit' && f.hm !== '' ? Number(f.hm) : null });
   function termsProblemKey(f) {
-    const p = stakeTermsProblem(normalizeStakeTerms({ ...f, price: Number(f.price), hm: f.hm === '' ? null : Number(f.hm) }));
+    const p = stakeTermsProblem(formTerms(f));
     return p ? `stake.errors.${p}` : null;
   }
-  const previewValue = (f) => stakeValue(normalizeStakeTerms({ ...f, price: Number(f.price), hm: f.hm === '' ? null : Number(f.hm) }));
+  const previewValue = (f) => stakeValue(formTerms(f));
   const needsPeriod = (k) => k === 'monthly' || k === 'yearly';
   const termsParams = (f) => ({
     name: f.name.trim(),

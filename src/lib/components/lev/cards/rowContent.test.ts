@@ -317,6 +317,9 @@ describe('a resource offer reads its fields by what they mean', () => {
     expect(facts).toContainEqual({ key: 'amount', value: 300 });
     const monthly = { ani: 'askedm', recurring: true, standing: { kindOf: 'monthly', price: 70, start: '2026-01-01', end: '2026-07-01' } };
     expect(rowContent(monthly).facts).toContainEqual({ key: 'amount', value: 70 });
+    const several = { ...monthly, standing: { ...monthly.standing, units: 5 } };
+    expect(rowContent(several).facts).toContainEqual({ key: 'amount', value: 350 });
+    expect(rowContent({ ...several, recurring: false }).facts).toContainEqual({ key: 'amount', value: 2100 });
   });
 
   it('never turns a huca offer into a quantity', () => {

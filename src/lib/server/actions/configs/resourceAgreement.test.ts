@@ -217,6 +217,14 @@ describe('from the offer to the books', () => {
     expect(await r.receive()).toEqual(all(120));
   });
 
+  it('per month: the price agreed times the units and the months, on the card and in the books', async () => {
+    r = rikma({ offer: { kindOf: 'monthly', easy: 500, hm: 5, sqadualed: '2026-01-01', sqadualedf: '2028-01-01' }, mine: { kindOf: 'monthly', myp: 500 } });
+    await r.apply();
+    await r.approve('1');
+    await r.approve('2');
+    expect(await r.receive()).toEqual(all(60_000));
+  });
+
   it('an application whose number could not be written does not stand on another', async () => {
     r = rikma({ offer: { easy: 60 }, mine: { myp: 100 } });
     r.breakRounds();

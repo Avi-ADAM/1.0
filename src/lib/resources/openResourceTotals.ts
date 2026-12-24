@@ -4,21 +4,21 @@
  * The same arithmetic used to live inline in `mashmam.svelte`, mutating the
  * Strapi nodes it was handed (`meData[i].total = …`). It is pure here so the
  * open-for-partners board, the create page and any future consumer agree on
- * one answer, and so the cycle counting can be tested.
+ * one answer; the arithmetic itself is the books' ($lib/resources/value).
  *
  * `price` is what the rikma expects to pay; `easy` is the ceiling it is willing
  * to count for that resource inside the rikma (שווי מקסימלי). Time-based kinds
- * multiply both by the number of cycles between the two scheduled dates.
+ * multiply both by the units and by the number of cycles between the two scheduled dates.
  */
 
-import moment from 'moment';
+import { resourcePeriods, resourceUnits, resourceValue } from './value';
 
 export type OpenResourceTotals = {
   kind: string | null;
   /** Cycles between the scheduled dates — months for `monthly`, years for `yearly`. */
   cycles: number | null;
   cycleUnit: 'monthly' | 'yearly' | null;
-  /** Units, for `perUnit`. */
+  /** Units, for `perUnit`; for `monthly` / `yearly` when there is more than one. */
   quantity: number | null;
   price: number | null;
   maxPrice: number | null;
@@ -43,48 +43,28 @@ function num(v: unknown): number | null {
   return typeof n === 'number' && Number.isFinite(n) ? n : null;
 }
 
-/** Fractional cycles between two dates, rounded to 2 decimals — null if either date is missing/invalid. */
-function cyclesBetween(
-  from: string | null | undefined,
-  to: string | null | undefined,
-  unit: 'months' | 'years'
-): number | null {
-  if (!from || !to) return null;
-  const a = moment(from);
-  const b = moment(to);
-  if (!a.isValid() || !b.isValid()) return null;
-  const diff = b.diff(a, unit, true);
-  if (!Number.isFinite(diff)) return null;
-  return Math.round(diff * 100) / 100;
-}
-
-const mul = (a: number | null, b: number | null): number | null =>
-  a === null || b === null ? null : a * b;
-
 export function openResourceTotals(attrs: ResourceAttrs): OpenResourceTotals {
   const kind = attrs?.kindOf ?? null;
   const price = num(attrs?.price);
   const maxPrice = num(attrs?.easy);
   const quantity = num(attrs?.hm);
+  const terms = { kindOf: kind, units: quantity, start: attrs?.sqadualed, end: attrs?.sqadualedf };
+  const worth = (each: number | null): number | null => (each === null ? null : resourceValue({ ...terms, price: each }));
 
   if (kind === 'monthly' || kind === 'yearly') {
-    const cycleUnit = kind;
-    const cycles = cyclesBetween(
-      attrs?.sqadualed,
-      attrs?.sqadualedf,
-      kind === 'monthly' ? 'months' : 'years'
-    );
+    const cycles = resourcePeriods(terms);
+    const units = resourceUnits(terms);
     return {
       kind,
       cycles,
-      cycleUnit,
-      quantity: null,
+      cycleUnit: kind,
+      quantity: units === 1 ? null : units,
       price,
       maxPrice,
       // Without both dates there is no period to multiply by — the per-cycle
       // price is all we can honestly show.
-      total: cycles === null ? null : mul(cycles, price),
-      maxTotal: cycles === null ? null : mul(cycles, maxPrice),
+      total: cycles === null ? null : worth(price),
+      maxTotal: cycles === null ? null : worth(maxPrice),
       hasPeriod: true
     };
   }
@@ -97,8 +77,8 @@ export function openResourceTotals(attrs: ResourceAttrs): OpenResourceTotals {
       quantity,
       price,
       maxPrice,
-      total: mul(quantity, price),
-      maxTotal: mul(quantity, maxPrice),
+      total: quantity === null ? null : worth(price),
+      maxTotal: quantity === null ? null : worth(maxPrice),
       hasPeriod: false
     };
   }

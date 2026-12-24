@@ -10555,7 +10555,7 @@ export const moachQids = {
       pagination: { limit: 1 }
     ) {
       data { id attributes {
-        recurring cycleSize easy price kindOf sqadualed sqadualedf backfill
+        recurring cycleSize easy price hm kindOf sqadualed sqadualedf backfill
         mashaabim { data { id } }
         selfProposalUser { data { id } }
         users { what why order users_permissions_user { data { id } } }
@@ -10570,7 +10570,7 @@ export const moachQids = {
   'mrGetOpenMashaabimRecurringTerms': `query MrGetOpenMashaabimRecurringTerms($id: ID!) {
     openMashaabim(id: $id) {
       data { id attributes {
-        recurring cycleSize easy price kindOf sqadualed sqadualedf backfill
+        recurring cycleSize easy price hm kindOf sqadualed sqadualedf backfill
         mashaabim { data { id } }
       } }
     }
@@ -11636,10 +11636,10 @@ export const moachQids = {
       data { id attributes {
         users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
         timegrama { data { attributes { date } } }
-        open_mashaabim { data { attributes { name hm price easy } } }
-        pmash { data { attributes { name hm price easy } } }
-        sp { data { attributes { name myp price } } }
-        nego_mashes(sort: "ordern:desc", pagination: { limit: 1 }) { data { attributes { name hm price easy } } }
+        open_mashaabim { data { attributes { name hm price easy kindOf sqadualed sqadualedf recurring } } }
+        pmash { data { attributes { name hm price easy kindOf sqadualed sqadualedf recurring } } }
+        sp { data { attributes { name myp price kindOf unit sdate fdate } } }
+        nego_mashes(sort: "ordern:desc", pagination: { limit: 1 }) { data { attributes { name hm price easy kindOf sqadualed sqadualedf } } }
       } }
     }
     finiapruval(id: $id) @include(if: $isFini) {

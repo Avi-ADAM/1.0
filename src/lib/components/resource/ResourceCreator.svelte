@@ -35,7 +35,7 @@
     UserCheck,
     X
   } from '@lucide/svelte';
-  import moment from 'moment';
+  import { resourcePeriods, resourceValue } from '$lib/resources/value';
   import { pastCycleWindows, backfillTotal, MAX_BACKFILL_CYCLES } from '$lib/recurring/backfill';
 
   /**
@@ -196,50 +196,11 @@
     if (!canBeRecurring && isRecurring) isRecurring = false;
   });
 
-  // חישוב סה"כ בזמן אמת
-  let totalPrice = $derived(
-    kindOf === 'perUnit'
-      ? price * hm
-      : kindOf === 'monthly' && startDate && endDate
-        ? +(
-            price *
-            Math.max(moment(endDate).diff(moment(startDate), 'months', true), 0)
-          ).toFixed(2)
-        : kindOf === 'yearly' && startDate && endDate
-          ? +(
-              price *
-              Math.max(
-                moment(endDate).diff(moment(startDate), 'years', true),
-                0
-              )
-            ).toFixed(2)
-          : price
-  );
-
-  let totalMax = $derived(
-    (() => {
-      const mx = maxInvestment > 0 ? maxInvestment : price;
-      return kindOf === 'perUnit'
-        ? mx * hm
-        : kindOf === 'monthly' && startDate && endDate
-          ? +(
-              mx *
-              Math.max(
-                moment(endDate).diff(moment(startDate), 'months', true),
-                0
-              )
-            ).toFixed(2)
-          : kindOf === 'yearly' && startDate && endDate
-            ? +(
-                mx *
-                Math.max(
-                  moment(endDate).diff(moment(startDate), 'years', true),
-                  0
-                )
-              ).toFixed(2)
-            : mx;
-    })()
-  );
+  // הסכום שיירשם ברקמה, מאותו חישוב של הספרים. הכמות נשלחת רק כשמחשבים לפי יחידה.
+  const worth = (each) =>
+    +resourceValue({ kindOf, price: each, units: showQuantity ? hm : 1, start: startDate, end: endDate }).toFixed(2);
+  let totalPrice = $derived(worth(price));
+  let totalMax = $derived(worth(maxInvestment > 0 ? maxInvestment : price));
 
   // ₪ לחודש עבור הצגת השווי ברקמה — רק להוצאה מתחדשת בלי תאריך סיום, שממשיכה
   // לחייב ללא הגבלה ולכן נמדדת בזרימה חודשית ולא בסכום חד-פעמי.
@@ -731,7 +692,7 @@
   const cycles = $derived(Math.max(1, Number(cycleSize) || 1));
   const spanCount = $derived(
     showDates && startDate && endDate
-      ? Math.max(moment(endDate).diff(moment(startDate), kindOf === 'yearly' ? 'years' : 'months', true), 0)
+      ? resourcePeriods({ kindOf, start: startDate, end: endDate })
       : null
   );
   const formulaText = $derived.by(() => {

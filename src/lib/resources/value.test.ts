@@ -1,5 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { applicationTerms, askedOver, askedPrice, resourcePeriods, resourceValue, roundTerms, sidesOf } from './value';
+import { applicationTerms, askedOver, askedPrice, cycleValue, resourcePeriods, resourceValue, roundTerms, sidesOf } from './value';
+import { openResourceTotals } from './openResourceTotals';
+import { computeResourceValue } from '$lib/equity/computeMissionEquity';
+import { stakeValue } from '$lib/stake/terms';
 
 const year = { start: '2026-01-01T00:00:00Z', end: '2027-01-01T06:00:00Z' }; // 365.25 days
 
@@ -19,6 +22,42 @@ describe('what a resource is worth', () => {
     expect(resourceValue({ kindOf: 'perUnit', price: 70, units: null })).toBe(0);
   });
 
+  const cars = { kindOf: 'monthly', price: 500, units: 5, start: '2026-01-01T00:00:00Z', end: '2028-01-01T00:00:00Z' };
+
+  it('by the month and by the year the units count too: 5 × 500 × 24 months', () => {
+    expect(resourceValue(cars)).toBe(60_000);
+    expect(resourceValue({ ...cars, kindOf: 'yearly' })).toBe(5000);
+    expect(cycleValue(cars)).toBe(2500);
+    // never asked how many: one
+    for (const units of [undefined, null, 0]) expect(resourceValue({ ...cars, units })).toBe(12_000);
+    // the need names none, the giver happens to have five: one, as the need's page says
+    const open = { kindOf: 'monthly', easy: 500, sqadualed: cars.start, sqadualedf: cars.end };
+    expect(resourceValue(applicationTerms({ sp: { unit: 5 }, open }))).toBe(12_000);
+    // a price for the whole of it stays one price, however many and however long
+    for (const kindOf of ['total', 'rent']) expect(resourceValue({ ...cars, kindOf })).toBe(500);
+  });
+
+  it('counts calendar months, the same on every clock', () => {
+    const months = (start: string, end: string) => resourcePeriods({ kindOf: 'monthly', start, end });
+    expect(months('2026-01-01', '2026-07-01')).toBe(6);
+    expect(months('2026-01-31', '2026-02-28')).toBe(1);
+    expect(months('2026-01-01', '2026-01-16')).toBeCloseTo(15 / 31, 9);
+    expect(months('2026-02-20', '2026-03-10')).toBeCloseTo(18 / 28, 9);
+    // midnight in Israel, winter to summer; midnight in New York
+    expect(months('2026-01-14T22:00:00Z', '2026-07-14T21:00:00Z')).toBe(6);
+    expect(months('2026-01-15T05:00:00Z', '2026-07-15T04:00:00Z')).toBe(6);
+    expect(months('nonsense', '2026-07-01')).toBeNull();
+  });
+
+  it('every screen says what the books record', () => {
+    for (const kindOf of ['total', 'rent', 'perUnit', 'monthly', 'yearly']) {
+      const row = { kindOf, easy: 500, price: 400, hm: 5, sqadualed: cars.start, sqadualedf: cars.end };
+      const recorded = resourceValue(applicationTerms({ sp: null, open: row }));
+      expect(computeResourceValue(row), kindOf).toBe(recorded);
+      expect(openResourceTotals(row).maxTotal, kindOf).toBe(recorded);
+      expect(stakeValue({ name: 'a', kindOf: kindOf as any, price: 500, hm: 5, start: cars.start, end: cars.end }), kindOf).toBe(recorded);
+    }
+  });
 });
 
 describe('the number that is recorded is one somebody offered and the other side approved', () => {

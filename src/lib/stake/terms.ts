@@ -17,9 +17,9 @@ export type StakeTerms = {
   name: string;
   descrip?: string | null;
   kindOf: StakeKindOf;
-  /** Price — per unit / per month / per year, or the whole value for `total` and `rent`. */
+  /** Price — of one unit, per month / per year when counted so; the whole value for `total` and `rent`. */
   price: number;
-  /** Quantity, for `perUnit`. */
+  /** Quantity. Required for `perUnit`; none is one for `monthly` and `yearly`. */
   hm?: number | null;
   /** Period, for `monthly` and `yearly`. */
   start?: string | null;

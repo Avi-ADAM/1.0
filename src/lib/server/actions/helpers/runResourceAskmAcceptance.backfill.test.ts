@@ -11,7 +11,7 @@ import { activateRecurringEngine } from './runResourceAskmAcceptance';
 const context = { jwt: 'j', fetch: vi.fn() } as any;
 const args = { projectId: '7', resourceName: 'Rent', maapId: '40', openMashaabimId: '55' };
 
-function strapiWith(backfill: unknown) {
+function strapiWith(backfill: unknown, terms: Record<string, unknown> = {}) {
   return {
     execute: vi.fn(async (qid: string) => {
       if (qid === 'mrGetPmashRecurringTerms') return { data: { pmashes: { data: [] } } };
@@ -21,7 +21,7 @@ function strapiWith(backfill: unknown) {
             openMashaabim: {
               data: {
                 id: '55',
-                attributes: { recurring: true, kindOf: 'monthly', price: 100, sqadualed: '2026-01-15T10:00:00.000Z', backfill }
+                attributes: { recurring: true, kindOf: 'monthly', price: 100, sqadualed: '2026-01-15T10:00:00.000Z', backfill, ...terms }
               }
             }
           }
@@ -47,6 +47,13 @@ describe('the price of a recurring resource', () => {
     await activateRecurringEngine(strapi, context, { ...args, acceptedUserId: '258' });
     const created = strapi.execute.mock.calls.find(([qid]: any[]) => qid === 'mrCreateMashabetahalich');
     expect(JSON.stringify(created[1])).toContain('"pricePerUnit":100');
+  });
+
+  it('is one month of all the units', async () => {
+    const strapi = strapiWith(null, { hm: 5 });
+    await activateRecurringEngine(strapi, context, { ...args, acceptedUserId: '258' });
+    const created = strapi.execute.mock.calls.find(([qid]: any[]) => qid === 'mrCreateMashabetahalich');
+    expect(JSON.stringify(created[1])).toContain('"pricePerUnit":500');
   });
 });
 

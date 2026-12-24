@@ -9,8 +9,6 @@
   import { invalidate } from '$app/navigation';
   import { updatePmashesStore } from '$lib/utils/levVotePatch';
   import { idPr } from '../../stores/idPr.js';
-  import moment from 'moment';
-  import { onMount } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
   import Cards from './cards/pma.svelte';
@@ -124,7 +122,6 @@
   let error1;
   let no = $state(false);
   let masa = $state(false);
-  let monts = $state(/** @type {number | string} */ (0));
   let diunm = $state(false);
 
   $effect(() => {
@@ -193,15 +190,6 @@
       toast.warning($t('lev.pmas.error'));
     }
   }
-
-  let yers = $state();
-
-  onMount(async () => {
-    var a = moment(sqadualedf);
-    var b = moment(sqadualed);
-    yers = a.diff(b, 'years', true).toFixed(2);
-    monts = a.diff(b, 'months', true).toFixed(2);
-  });
 
   function coinLapach() {
     isOpen = false;
@@ -583,8 +571,6 @@ diunim = ` ${diu},`
   {low}
   {kindOf}
   {hm}
-  {monts}
-  {yers}
   easy={easy}
   price={price}
   {hearotMeyuchadot}

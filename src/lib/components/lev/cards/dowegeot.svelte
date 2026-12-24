@@ -14,6 +14,7 @@
   import { getProjectData } from '$lib/stores/projectStore';
   import OfferGap from '$lib/components/resource/OfferGap.svelte';
   import { receiptValue } from '$lib/fulfillment/stock';
+  import { resourceUnits } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -145,6 +146,7 @@
         ? Number(effectiveAmount) || 0
         : value
   );
+  const unitCount = $derived(resourceUnits({ kindOf, units: hm }));
   /** The words of "price × how many", when the value is made of that. */
   const per = $derived(
     kindOf === 'perUnit'
@@ -382,6 +384,17 @@
                 {per.price}
               </span>
               *
+              {#if kindOf !== 'perUnit' && unitCount !== 1}
+                <span
+                  onmouseenter={() => hover($t('deals.metaQuantity'))}
+                  onmouseleave={() => hover('0')}
+                  style="color:var(--barbi-pink)"
+                >
+                  {unitCount.toLocaleString('en-US', { maximumFractionDigits: 2 })}
+                  {$t('lev.cards.dowegeot.units')}
+                </span>
+                *
+              {/if}
               <span
                 onmouseenter={() => hover(per.countHint)}
                 onmouseleave={() => hover('0')}

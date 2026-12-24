@@ -5,31 +5,67 @@
  * (PLAN_VALUE_LEDGER V2ב), so the card and the books must never compute it apart.
  */
 
-const MS_PER_YEAR = 1000 * 60 * 60 * 24 * 365.25;
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 export type ResourceTerms = {
   /** total | rent | perUnit | monthly | yearly; anything else counts as a whole price */
   kindOf?: string | null;
-  /** per unit / per month / per year, or the whole value */
+  /** for one unit (per month / per year when it is counted so), or the whole value */
   price: number;
   units?: number | null;
   start?: string | null;
   end?: string | null;
 };
 
+/**
+ * The nearest UTC midnight. A date picked as local midnight is stored a few hours off it,
+ * and differently in summer and in winter; to the day, every device and the server agree.
+ */
+const wholeDay = (iso: string): Date => new Date(Math.round(new Date(iso).getTime() / MS_PER_DAY) * MS_PER_DAY);
+
+/** `months` later, on the last day of the month when it has no such day. */
+function monthsLater(from: Date, months: number): number {
+  const [y, m] = [from.getUTCFullYear(), from.getUTCMonth() + months];
+  return Date.UTC(y, m, Math.min(from.getUTCDate(), new Date(Date.UTC(y, m + 1, 0)).getUTCDate()));
+}
+
+/** Calendar months: 1 January to 1 July is six, and a part of a month is its share of that month. */
+function calendarMonths(from: Date, to: Date): number {
+  let whole = (to.getUTCFullYear() - from.getUTCFullYear()) * 12 + to.getUTCMonth() - from.getUTCMonth();
+  if (monthsLater(from, whole) > to.getTime()) whole -= 1;
+  const reached = monthsLater(from, whole);
+  return whole + (to.getTime() - reached) / (monthsLater(from, whole + 1) - reached);
+}
+
 /** How many months or years a time-bound resource is given for; null when it is not, or its dates are missing. */
 export function resourcePeriods(t: Pick<ResourceTerms, 'kindOf' | 'start' | 'end'>): number | null {
   if ((t.kindOf !== 'monthly' && t.kindOf !== 'yearly') || !t.start || !t.end) return null;
-  const span = new Date(t.end).getTime() - new Date(t.start).getTime();
-  if (!(span > 0)) return 0;
-  return span / (t.kindOf === 'monthly' ? MS_PER_YEAR / 12 : MS_PER_YEAR);
+  const [from, to] = [wholeDay(t.start), wholeDay(t.end)];
+  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return null;
+  if (to <= from) return 0;
+  return calendarMonths(from, to) / (t.kindOf === 'yearly' ? 12 : 1);
 }
 
-export function resourceValue(t: ResourceTerms): number {
-  const price = Number(t.price) || 0;
-  if (t.kindOf === 'perUnit') return price * (Number(t.units) || 0);
-  return price * (resourcePeriods(t) ?? 1);
+/** The kinds whose price is for one unit, so how many there are changes the value. */
+export const countsUnits = (kindOf: string | null | undefined): boolean =>
+  kindOf === 'perUnit' || kindOf === 'monthly' || kindOf === 'yearly';
+
+/**
+ * How many units the price is multiplied by. By the unit, none is nothing. By the month
+ * or the year a missing or zero count is one: most of those rows were never asked.
+ */
+export function resourceUnits(t: Pick<ResourceTerms, 'kindOf' | 'units'>): number {
+  if (!countsUnits(t.kindOf)) return 1;
+  const units = Number(t.units);
+  return units > 0 ? units : t.kindOf === 'perUnit' ? 0 : 1;
 }
+
+/** One month or year of all the units; for a resource not counted by time, the whole of it. */
+export const cycleValue = (t: Pick<ResourceTerms, 'kindOf' | 'price' | 'units'>): number =>
+  (Number(t.price) || 0) * resourceUnits(t);
+
+/** Price × units × months or years, each only where the kind counts it. */
+export const resourceValue = (t: ResourceTerms): number => cycleValue(t) * (resourcePeriods(t) ?? 1);
 
 type Fields = Record<string, any> | null | undefined;
 
@@ -91,10 +127,12 @@ export function applicationTerms(from: {
   const sp = from.sp ?? {};
   if (from.open) {
     const o: Record<string, any> = { ...from.open, ...roundTerms(from.round) };
+    const kindOf = first(o.kindOf, 'total');
     return {
-      kindOf: first(o.kindOf, 'total'),
+      kindOf,
       price: standingPrice(o),
-      units: Number(first(o.hm, sp.unit, 1)),
+      // By the month a need that names no units is for one, as its page says; how many the giver has is not asked.
+      units: Number(first(o.hm, kindOf === 'perUnit' ? sp.unit : null, 1)),
       start: first(o.sqadualed),
       end: first(o.sqadualedf)
     };

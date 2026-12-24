@@ -9,7 +9,6 @@
   import { isMobileOrTablet } from '$lib/utilities/device';
   import RichText from '$lib/celim/ui/richText.svelte';
   import Chaticon from '$lib/celim/chaticon.svelte';
-  import moment from 'moment';
 
   // ייבוא רכיבים מודרניים
   import CardHeader from './CardHeader.svelte';
@@ -18,7 +17,7 @@
   import GoldenMeetingLink from '$lib/components/meetings/GoldenMeetingLink.svelte';
   import BackfillSummary from '$lib/components/resource/BackfillSummary.svelte';
   import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
-  import { byGiver, isBareAsk } from '$lib/resources/value';
+  import { byGiver, cycleValue, isBareAsk, resourcePeriods, resourceValue } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -215,23 +214,16 @@
   );
 
   // ── Recurring-expense breakdown (mirrors sugestma.svelte) ──
-  // Per-cycle amount: the value-for-calc (easy), falling back to listed price.
+  // Per-cycle amount: the value-for-calc (easy), falling back to listed price, × units.
   // Uses the negotiated terms — a stale baseline here would misprice the vote.
   const agreed = $derived(
     standing ?? { kindOf: effKindOf, price: Number(effEasy) || Number(effPrice) || 0, units: 1, start: effStart, end: effEnd }
   );
-  let perCycle = $derived(agreed.price);
+  let perCycle = $derived(cycleValue(agreed));
   // Cycles between start and end; null when open-ended.
-  let cycleCount = $derived(
-    (() => {
-      if (!recurring || !effStart || !effEnd) return null;
-      const unit = effKindOf === 'yearly' ? 'years' : 'months';
-      const n = moment(effEnd).diff(moment(effStart), unit, true);
-      return n > 0 ? n : null;
-    })()
-  );
+  let cycleCount = $derived((recurring && resourcePeriods(agreed)) || null);
   let recurTotal = $derived(
-    cycleCount != null ? Math.round(perCycle * cycleCount) : null
+    cycleCount != null ? Math.round(resourceValue(agreed)) : null
   );
   let unitWord = $derived(
     effKindOf === 'yearly'

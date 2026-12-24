@@ -34,7 +34,7 @@ import { settleBackfill } from '$lib/server/recurring/settleBackfill';
 import { bestEffort } from '$lib/server/resources/bookingStore.js';
 import { openGrantBooking } from '$lib/server/resources/grantBooking.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
-import { resourceValue, standingPrice } from '$lib/resources/value';
+import { cycleValue, resourceValue, standingPrice } from '$lib/resources/value';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
 
@@ -331,7 +331,8 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   // live in $lib/recurring/recurringPlan (pure + tested).
   const plan = resolveRecurringPlan({ recurring, kindOf, isPmash, isAssigned, cycleSize });
   const { isRecurring, unit: cycleUnit, cycleEvery } = plan;
-  const pricePerUnit = (easy && easy > 0 ? easy : price) || 0;
+  // One cycle of the whole resource, so all its units.
+  const pricePerUnit = cycleValue({ kindOf, price: easy && easy > 0 ? easy : price, units: hm });
 
   // ── 2. Build the main resource payload ──────────────────────────────────
   const resourceData: Record<string, unknown> = {

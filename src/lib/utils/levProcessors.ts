@@ -36,6 +36,7 @@ import { counterHistory, standingOrder, standingVotes, voterId } from '$lib/fini
 import { claimSessions } from '$lib/finiapruval/sessions';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 import { waitsOnOthers } from '$lib/notices/fold';
+import { cycleValue, resourceValue } from '$lib/resources/value';
 
 /** Translator callback (`$t` from `$lib/translations`), passed in by reactive stores so processors stay pure. */
 export type TranslateFn = (key: string, payload?: Record<string, any>) => string;
@@ -1604,17 +1605,29 @@ export function processPmashes(
           negoMsg += `<br>⚙️ ${escHtml(t('lev.feed.diffResOffered', { current: pmash.easy ?? 0, previous: negoAttrs.easy ?? 0 }))}`;
         }
 
+        // Totals by the books' own function ($lib/resources/value): the terms now, and before.
+        const worth = (each: any, terms: any) => {
+          const at = {
+            kindOf: terms.kindOf || pmash.resourceType,
+            price: Number(each) || 0,
+            units: terms.hm || pmash.hm,
+            start: terms.sqadualed || pmash.sqadualed,
+            end: terms.sqadualedf || pmash.sqadualedf
+          };
+          return Math.round(100 * (pmash.recurring ? cycleValue(at) : resourceValue(at))) / 100;
+        };
+
         // Total price calculation
         if (negoAttrs.price !== pmash.price || negoAttrs.hm !== pmash.hm) {
-          const currentTotal = (pmash.price || 0) * 1 * (pmash.hm || 0);
-          const negoTotal = (negoAttrs.price || pmash.price || 0) * 1 * (negoAttrs.hm || pmash.hm || 0);
+          const currentTotal = worth(pmash.price, {});
+          const negoTotal = worth(negoAttrs.price || pmash.price, negoAttrs);
           negoMsg += `<br>⚙️ ${escHtml(t('lev.feed.diffResTotal', { current: currentTotal, previous: negoTotal }))}`;
         }
 
         // Total easy calculation
         if (negoAttrs.easy !== pmash.easy || negoAttrs.hm !== pmash.hm) {
-          const currentEasyTotal = (pmash.easy || 0) * 1 * (negoAttrs.hm || pmash.hm || 0);
-          const negoEasyTotal = (negoAttrs.easy || pmash.easy || 0) * 1 * (negoAttrs.hm || pmash.hm || 0);
+          const currentEasyTotal = worth(pmash.easy, {});
+          const negoEasyTotal = worth(negoAttrs.easy || pmash.easy, negoAttrs);
           negoMsg += `<br>⚙️ ${escHtml(t('lev.feed.diffTotal', { current: currentEasyTotal, previous: negoEasyTotal }))}`;
         }
 

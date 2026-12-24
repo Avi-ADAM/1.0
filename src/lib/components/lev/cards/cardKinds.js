@@ -12,7 +12,7 @@
  */
 
 import { formatWhen } from '$lib/time/formatWhen';
-import { resourceValue } from '$lib/resources/value';
+import { cycleValue, resourceValue } from '$lib/resources/value';
 
 /**
  * `ani` → the milon key that gates it. Absent from the map means "no gate":
@@ -400,7 +400,7 @@ const chips = (...list) => list.filter(Boolean).slice(0, 3);
  * function. A recurring one is agreed per cycle. Rows with no terms say the offer.
  */
 export const recordedValue = (b) =>
-  b.standing ? (b.recurring === true ? b.standing.price : resourceValue(b.standing)) : b.easy;
+  b.standing ? (b.recurring === true ? cycleValue(b.standing) : resourceValue(b.standing)) : b.easy;
 
 /**
  * Decision `kind`s that are a project-field change; each has its own label,
