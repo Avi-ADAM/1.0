@@ -1,5 +1,5 @@
 ﻿<script>
-  import { SIGNUP_COUNTRIES } from '$lib/data/signupCountries.js';
+  import { SIGNUP_COUNTRIES, countryFromTyped } from '$lib/data/signupCountries.js';
   import { liUN } from '$lib/stores/liUN.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import { Canvas } from '@threlte/core';
@@ -107,6 +107,34 @@
     login: false
   });
   let selected = $state([]);
+  /** What is typed in the country search box, picked from the list or not. */
+  let locationSearch = $state('');
+
+  /**
+   * A country typed into the search box but never picked from the list
+   * counted as "no country", and the form stopped there with the message far
+   * below the screen it scrolled to. Every failed signature in Pulse (Dec 2026)
+   * was that. When the typed text can only mean one country, take it.
+   */
+  function pickTypedCountry() {
+    if (selected.length > 0) return;
+    const hit = countryFromTyped(locationSearch);
+    if (!hit) return;
+    selected = [$locale === 'he' ? hit.heb : hit.label];
+    locationSearch = '';
+  }
+
+  /**
+   * Leaving the box with text still in it. Waits a moment, so a tap on an
+   * option in the list (which also blurs the input) lands first and this
+   * finds the country already picked.
+   * @param {FocusEvent} event
+   */
+  function onLocationBlur(event) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && locationField?.contains(next)) return;
+    setTimeout(pickTypedCountry, 150);
+  }
 
   /**
    * svelte-multiselect puts `role="searchbox"` on its outer div and gives that
@@ -155,6 +183,7 @@
       valid = false;
     }
 
+    pickTypedCountry();
     if (selected.length < 1) {
       erorims = true;
       valid = false;
@@ -180,6 +209,32 @@
     if (erorims) return 'country';
     if (formErrors.agreement) return 'terms';
     return 'other';
+  }
+
+  /** The control each `firstInvalidField()` answer points at. */
+  const FIELD_ELEMENT_ID = {
+    name: 'name',
+    email: 'email',
+    country: 'location',
+    terms: 'agree-basic'
+  };
+
+  /**
+   * Bring the field that stopped the form, and its message, into view and put
+   * the cursor in it. Scrolling to the top of the page left the country and
+   * terms messages below the fold, so visitors pressed again and again.
+   * @param {string} field
+   */
+  function showInvalidField(field) {
+    setTimeout(() => {
+      const el = document.getElementById(FIELD_ELEMENT_ID[field] ?? '');
+      if (!el) {
+        animateScroll.scrollToTop();
+        return;
+      }
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.focus({ preventScroll: true });
+    }, 0);
   }
 
   // Function to navigate to agreement site
@@ -249,10 +304,9 @@
     nameuse = false;
 
     if (!validate()) {
-      track('sign_invalid', { field: firstInvalidField() });
-      setTimeout(() => {
-        animateScroll.scrollToTop();
-      }, 0);
+      const field = firstInvalidField();
+      track('sign_invalid', { field });
+      showInvalidField(field);
       return;
     }
 
@@ -396,14 +450,6 @@
   function erorer() {
     a = 5;
   }
-
-  $effect(() => {
-    if (formErrors.name || formErrors.email) {
-      setTimeout(() => {
-        animateScroll.scrollToTop();
-      }, 0);
-    }
-  });
 
   // Restore form data when returning from agreement site
   onMount(() => {
@@ -553,6 +599,9 @@
             <div class="multiselect-wrapper" bind:this={locationField}>
               <MultiSelect
                 bind:selected
+                bind:searchText={locationSearch}
+                closeDropdownOnSelect={true}
+                onblur={onLocationBlur}
                 id="location"
                 outerDivClass="custom-multiselect-outer"
                 inputClass="custom-multiselect-input"
@@ -631,6 +680,7 @@
 
               <label class="checkbox-label">
                 <input
+                  id="agree-basic"
                   type="checkbox"
                   bind:checked={agreeToBasicTerms}
                   class="checkbox-input"
