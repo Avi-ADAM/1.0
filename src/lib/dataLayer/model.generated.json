@@ -3071,6 +3071,7 @@
       "file": {"t":"media","of":"plugin::upload.file","many":false},
       "url": {"t":"string","c":"url"},
       "storageKey": {"t":"string","c":"storage_key"},
+      "showTo": {"t":"enumeration","c":"show_to"},
       "fileName": {"t":"string","c":"file_name"},
       "mime": {"t":"string","c":"mime"},
       "size": {"t":"integer","c":"size"},

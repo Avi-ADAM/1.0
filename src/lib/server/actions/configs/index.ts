@@ -60,6 +60,7 @@ import { saveHostedRecordsConfig, deleteHostedRecordConfig, refreshPromoYoutubeC
 import { deleteOwnAiKeyConfig, saveOwnAiKeyConfig, testOwnAiKeyConfig } from './ownAiKey.js';
 import { counterDecisionConfig } from './counterDecision.js';
 import { checkRikmaSlugConfig } from './checkRikmaSlug.js';
+import { previewLinkConfig } from './previewLink.js';
 import { setRikmaCurrencyConfig } from './setRikmaCurrency.js';
 import { completeMissionConfig } from './completeMission.js';
 import { chatActions } from './chat.js';
@@ -741,6 +742,7 @@ export function registerAllActions(): void {
   registerAction(createSpaceDocConfig);
   registerAction(updateSpaceDocConfig);
   registerAction(archiveSpaceDocConfig);
+  registerAction(previewLinkConfig);
 
   // Object archival & edit consent flow (PLAN_OBJECT_ARCHIVAL)
   registerAction(proposeObjectArchiveConfig);
@@ -822,6 +824,7 @@ export {
   counterTosplitDateConfig,
   getSplitCalendarConfig,
   checkRikmaSlugConfig,
+  previewLinkConfig,
   setRikmaCurrencyConfig,
   createProcessConfig,
   createConsensusDiscussionConfig,

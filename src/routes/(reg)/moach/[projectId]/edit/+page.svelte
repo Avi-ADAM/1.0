@@ -25,6 +25,7 @@
       {projectBase}
       {projectId}
       {memberCount}
+      links={data.rikmaLinks}
       onSuccess={close}
       onCancel={close}
     />

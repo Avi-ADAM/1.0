@@ -21,9 +21,10 @@
   import { executeAction } from '$lib/client/actionClient';
   import { formatSize } from '$lib/spaceDocs/spaceDocs.js';
   import { saveBlob } from '$lib/p2p/pilot.svelte.js';
+  import LinkPicture from '$lib/components/rikmaLinks/LinkPicture.svelte';
 
   /** `pilot` — the rikma's P2P session (docs/inprogress/PLAN_P2P_PILOT.md), or null. */
-  let { doc, projectId, pilot = null, onChanged } = $props();
+  let { doc, projectId, pilot = null, showTo = undefined, onChanged } = $props();
 
   // Through the pilot only when this device joined and the row carries the
   // hash every copy is checked against; everything else opens as before.
@@ -138,7 +139,11 @@
       </div>
     </div>
   {:else}
-    <span class="tile" aria-hidden="true">{icon}</span>
+    {#if doc.picture}
+      <LinkPicture src={doc.picture} name={doc.name} class="h-10 w-10" />
+    {:else}
+      <span class="tile" aria-hidden="true">{icon}</span>
+    {/if}
 
     <div class="main">
       <a class="name" href={doc.href} target="_blank" rel="external noopener noreferrer" onclick={openViaPilot}>
@@ -152,6 +157,10 @@
         {#if sizeLabel}<span>{sizeLabel}</span>{/if}
         {#if $nameOf(doc.uploadedBy)}<span>{$nameOf(doc.uploadedBy)}</span>{/if}
         {#if dateLabel}<span>{dateLabel}</span>{/if}
+        {#if doc.kind === 'link' && showTo}
+          <!-- Who sees it, its picture and its address are set with the rikma's other links. -->
+          <span><a class="underline" href="/moach/{projectId}/edit#links">{$t('rikmaLinks.where')}: {$t(`rikmaLinks.show.${showTo}`)}</a></span>
+        {/if}
         {#if doc.privateFile}<span class="private">🔒 {$t('rikmaDocs.row.private')}</span>{/if}
         {#if source}<span class="source source-{source}">{$t(`rikmaDocs.p2p.source.${source}`)}</span>{/if}
       </p>

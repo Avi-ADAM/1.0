@@ -57,6 +57,8 @@ const READ_ONLY = new Set([
   'testOwnAiKey',
   // The member's own opportunity box, read (PLAN_DISCOVERY_NETWORK stage 2).
   'listMyOpportunities',
+  // Reads a public web page for a link being added; stores nothing.
+  'previewLink',
   'getDiscoveryPrefs',
   // Members finding members, read (stage 4). The draft writes nothing either.
   'getPeopleForMe',

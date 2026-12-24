@@ -1,0 +1,44 @@
+{
+  "title": "More links",
+  "intro": "Analytics, a pixel, Slack or any other address. Each link has a name, a picture and a choice of who sees it. Saved at once, without a vote.",
+  "label": "The rikma's links",
+  "more": "More links",
+  "unreadable": "We couldn't read the links just now. Try refreshing the page.",
+  "add": "Add a link",
+  "edit": "Edit",
+  "remove": "Remove",
+  "removeConfirm": "Remove “{{name}}”? It leaves the shared library too.",
+  "url": "Address",
+  "urlInvalid": "This address can't be linked to. A valid one looks like https://example.com",
+  "urlTooLong": "The address is too long (up to {{max}} characters).",
+  "readSite": "Take the name and picture from the site",
+  "reading": "Reading the site…",
+  "nothingFound": "No picture was found on the site. You can upload one.",
+  "name": "Name",
+  "picture": "Picture",
+  "pic": {
+    "keep": "Current picture",
+    "icon": "Site icon",
+    "share": "The site's share picture",
+    "upload": "Your upload",
+    "none": "No picture"
+  },
+  "uploadPicture": "Upload a picture",
+  "uploadFailed": "The upload failed. JPG, PNG or WebP, up to {{max}}MB.",
+  "where": "Who sees it",
+  "show": {
+    "members": "The rikma's members",
+    "public": "Everyone",
+    "library": "Not shown"
+  },
+  "showHint": {
+    "members": "At the top of the rikma's pages",
+    "public": "Also on the rikma's public page",
+    "library": "Stays in the shared library only"
+  },
+  "save": "Save",
+  "saving": "Saving…",
+  "cancel": "Cancel",
+  "saveFailed": "It wasn't saved. Try again.",
+  "pictureFailed": "The link was saved, but its picture couldn't be copied. Edit the link to choose another."
+}

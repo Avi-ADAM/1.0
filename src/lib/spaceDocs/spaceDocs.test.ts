@@ -93,6 +93,15 @@ describe('normalizeSpaceDocs', () => {
     expect(docs).toEqual([]);
   });
 
+  it('gives a link its picture, and not the size of that picture', () => {
+    const [doc] = normalizeSpaceDocs(
+      [row('5', { name: 'Slack', kind: 'link', url: 'https://app.slack.com/', file: { data: { attributes: { url: '/uploads/i.png', size: 28 } } } })],
+      resolve
+    );
+    expect(doc.picture).toBe(resolve('/uploads/i.png'));
+    expect(doc.size).toBe(0);
+  });
+
   it('falls back to the uploaded file name when the row has no name', () => {
     const [doc] = normalizeSpaceDocs(
       [row('4', { name: '  ', kind: 'image', file: { data: { attributes: { url: '/uploads/a.png', name: 'a.png' } } } })],

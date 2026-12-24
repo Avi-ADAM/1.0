@@ -3,19 +3,28 @@ import { backendUnavailable, hasNoAnswer } from '$lib/server/sendReply.js';
 import { error } from '@sveltejs/kit';
 import { moachBaseKey } from '$lib/stores/moachRealtime.js';
 import { readToolset } from '$lib/server/plugins/installs';
+import { readRikmaLinks } from '$lib/server/links/rikmaLinks';
+import { rtKey } from '$lib/realtime/scopes';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ params, fetch, depends }) => {
   const { projectId } = params;
   // The moach realtime adapter re-reads `base` through this ($lib/realtime/adapters/moach.ts).
   depends(moachBaseKey(projectId));
+  // A link is a row of the shared library, which announces itself as a doc.
+  depends(rtKey('doc:*'));
 
-  // Which tools this rikma has (PLAN_PLUGINS) is read beside it: it never throws,
-  // and nothing of it leaves this load for anyone the checks below refuse.
-  const [res, toolset]: [any, Awaited<ReturnType<typeof readToolset>>] = await Promise.all([
-    sendToSer({ pid: projectId }, 'getProjectBaseInfoWithAuth', 0, 0, false, fetch),
-    readToolset((qid, vars) => sendToSer(vars, qid, 0, 0, true, fetch), projectId, { fresh: true })
-  ]);
+  const asService = (qid: string, vars: Record<string, unknown>) => sendToSer(vars, qid, 0, 0, true, fetch);
+
+  // Which tools this rikma has (PLAN_PLUGINS) and the links it named are read
+  // beside it: neither throws, and nothing of them leaves this load for anyone
+  // the checks below refuse.
+  const [res, toolset, rikmaLinks]: [any, Awaited<ReturnType<typeof readToolset>>, Awaited<ReturnType<typeof readRikmaLinks>>] =
+    await Promise.all([
+      sendToSer({ pid: projectId }, 'getProjectBaseInfoWithAuth', 0, 0, false, fetch),
+      readToolset(asService, projectId, { fresh: true }),
+      readRikmaLinks(asService, projectId, 'members')
+    ]);
 
   // Every moach tab runs this on a direct load or a reload (client navigation
   // between tabs does not), so a Strapi timeout here used to read as "this
@@ -47,6 +56,8 @@ export const load: LayoutServerLoad = async ({ params, fetch, depends }) => {
     // Members only ever see this (the 403 above): the vault's key guard needs
     // the member set before it accepts any key event (PLAN_RIKMA_SHARED_INFO §3.2).
     memberIds: members.map((u) => String(u.id)),
-    toolset
+    toolset,
+    /** Every link of the rikma, public or not. Null = could not be read. */
+    rikmaLinks
   };
 };

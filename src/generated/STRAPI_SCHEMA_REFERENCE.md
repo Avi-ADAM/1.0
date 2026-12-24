@@ -3774,6 +3774,7 @@ These are the main content types in the Strapi backend.
 | `project` | `Maybe<ProjectEntityResponse>` |
 | `sha256` | `Maybe<Scalars['String']['output']>` |
 | `size` | `Maybe<Scalars['Int']['output']>` |
+| `showTo` | `Maybe<Enum_Spacedoc_Showto>` |
 | `storageKey` | `Maybe<Scalars['String']['output']>` |
 | `tafkidim` | `Maybe<TafkidimEntityResponse>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
@@ -8699,6 +8700,7 @@ Used for creating/updating content.
 | `size` | `InputMaybe<Scalars['Int']['input']>` |
 | `storageKey` | `InputMaybe<Scalars['String']['input']>` |
 | `tafkidim` | `InputMaybe<Scalars['ID']['input']>` |
+| `showTo` | `InputMaybe<Enum_Spacedoc_Showto>` |
 | `uploadedBy` | `InputMaybe<Scalars['ID']['input']>` |
 | `url` | `InputMaybe<Scalars['String']['input']>` |
 
@@ -9639,7 +9641,7 @@ Fields: `and`, `createdAt`, `deas`, `id`, `not`, `or`, `publishedAt`, `updatedAt
 Fields: `and`, `archived`, `askms`, `availability`, `capacity`, `createdAt`, `declinedm`, `descrip`, `fdate`, `granularity`, `id`, `kindOf`, `leadTimeHours`, `linkto`, `locale`, `localizations`, `location`, `maaps`, `mashaabim`, `matanot`, `mode`, `myp`, `name`, `not`, `offerScope`, `openask`, `or`, `panui`, `price`, `project`, `publishedAt`, `resource_bookings`, `rikmash`, `sdate`, `splited`, `spnot`, `unit`, `updatedAt`, `users_permissions_user`, `yat`
 
 #### SpaceDocFiltersInput
-Fields: `and`, `archived`, `body`, `createdAt`, `fileName`, `folder`, `id`, `kind`, `mime`, `name`, `not`, `note`, `or`, `project`, `sha256`, `size`, `storageKey`, `tafkidim`, `updatedAt`, `uploadedBy`, `url`
+Fields: `and`, `archived`, `body`, `createdAt`, `fileName`, `folder`, `id`, `kind`, `mime`, `name`, `not`, `note`, `or`, `project`, `sha256`, `showTo`, `size`, `storageKey`, `tafkidim`, `updatedAt`, `uploadedBy`, `url`
 
 #### StipendPaymentFiltersInput
 Fields: `amount`, `and`, `confirmedAt`, `confirmedBy`, `costShare`, `createdAt`, `cycleEnd`, `cycleStart`, `entryCurrency`, `entryRate`, `equityCredit`, `equityDebit`, `equityMultiplier`, `funder`, `haluka`, `hours`, `id`, `matbea`, `mode`, `not`, `note`, `or`, `project`, `publishedAt`, `recipient`, `repaid`, `status`, `stipendRate`, `stipend_pledge`, `stipend_program`, `timegrama`, `updatedAt`
@@ -10267,10 +10269,10 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (223)
+## 🔢 Enum Types (224)
 
 <details>
-<summary>Click to expand all 223 enum types</summary>
+<summary>Click to expand all 224 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
@@ -10468,6 +10470,7 @@ Wrapper types for GraphQL responses.
 - **Enum_Sp_Granularity**: 
 - **Enum_Sp_Kindof**: 
 - **Enum_Sp_Offerscope**: 
+- **Enum_Spacedoc_Showto**: 
 - **Enum_Stipendpayment_Confirmedby**: 
 - **Enum_Stipendpayment_Mode**: 
 - **Enum_Stipendpayment_Status**: 
@@ -10510,7 +10513,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 26730 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 26739 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

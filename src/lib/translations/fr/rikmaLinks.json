@@ -1,0 +1,44 @@
+{
+  "title": "Autres liens",
+  "intro": "Analytics, un pixel, Slack ou toute autre adresse. Chaque lien a un nom, une image et un choix de qui le voit. Enregistré aussitôt, sans vote.",
+  "label": "Les liens de la rikma",
+  "more": "Autres liens",
+  "unreadable": "Impossible de lire les liens pour le moment. Essayez d’actualiser la page.",
+  "add": "Ajouter un lien",
+  "edit": "Modifier",
+  "remove": "Retirer",
+  "removeConfirm": "Retirer « {{name}} » ? Il quittera aussi la bibliothèque partagée.",
+  "url": "Adresse",
+  "urlInvalid": "Impossible de créer un lien vers cette adresse. Exemple d’adresse valide : https://example.com",
+  "urlTooLong": "L’adresse est trop longue ({{max}} caractères maximum).",
+  "readSite": "Reprendre le nom et l’image du site",
+  "reading": "Lecture du site…",
+  "nothingFound": "Aucune image trouvée sur le site. Vous pouvez en importer une.",
+  "name": "Nom",
+  "picture": "Image",
+  "pic": {
+    "keep": "Image actuelle",
+    "icon": "Icône du site",
+    "share": "Image de partage du site",
+    "upload": "Votre image",
+    "none": "Sans image"
+  },
+  "uploadPicture": "Importer une image",
+  "uploadFailed": "L’import a échoué. JPG, PNG ou WebP, {{max}} Mo maximum.",
+  "where": "Qui le voit",
+  "show": {
+    "members": "Les membres de la rikma",
+    "public": "Tout le monde",
+    "library": "Non affiché"
+  },
+  "showHint": {
+    "members": "En haut des pages de la rikma",
+    "public": "Aussi sur la page publique de la rikma",
+    "library": "Reste seulement dans la bibliothèque partagée"
+  },
+  "save": "Enregistrer",
+  "saving": "Enregistrement…",
+  "cancel": "Annuler",
+  "saveFailed": "L’enregistrement a échoué. Réessayez.",
+  "pictureFailed": "Le lien est enregistré, mais son image n’a pas pu être copiée. Modifiez-le pour en choisir une autre."
+}

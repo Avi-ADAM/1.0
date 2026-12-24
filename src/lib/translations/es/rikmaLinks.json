@@ -1,0 +1,44 @@
+{
+  "title": "Más enlaces",
+  "intro": "Analytics, un píxel, Slack o cualquier otra dirección. Cada enlace tiene un nombre, una imagen y quién lo ve. Se guarda al momento, sin votación.",
+  "label": "Los enlaces de la rikma",
+  "more": "Más enlaces",
+  "unreadable": "No hemos podido leer los enlaces. Prueba a recargar la página.",
+  "add": "Añadir un enlace",
+  "edit": "Editar",
+  "remove": "Quitar",
+  "removeConfirm": "¿Quitar «{{name}}»? También saldrá de la biblioteca compartida.",
+  "url": "Dirección",
+  "urlInvalid": "No se puede enlazar a esta dirección. Una válida es, por ejemplo, https://example.com",
+  "urlTooLong": "La dirección es demasiado larga (hasta {{max}} caracteres).",
+  "readSite": "Tomar el nombre y la imagen del sitio",
+  "reading": "Leyendo el sitio…",
+  "nothingFound": "No se ha encontrado ninguna imagen en el sitio. Puedes subir una.",
+  "name": "Nombre",
+  "picture": "Imagen",
+  "pic": {
+    "keep": "Imagen actual",
+    "icon": "Icono del sitio",
+    "share": "Imagen para compartir del sitio",
+    "upload": "Tu imagen",
+    "none": "Sin imagen"
+  },
+  "uploadPicture": "Subir una imagen",
+  "uploadFailed": "No se ha podido subir. JPG, PNG o WebP, hasta {{max}} MB.",
+  "where": "Quién lo ve",
+  "show": {
+    "members": "Miembros de la rikma",
+    "public": "Todo el mundo",
+    "library": "No se muestra"
+  },
+  "showHint": {
+    "members": "En la parte superior de las páginas de la rikma",
+    "public": "También en la página pública de la rikma",
+    "library": "Solo queda en la biblioteca compartida"
+  },
+  "save": "Guardar",
+  "saving": "Guardando…",
+  "cancel": "Cancelar",
+  "saveFailed": "No se ha guardado. Inténtalo de nuevo.",
+  "pictureFailed": "El enlace se ha guardado, pero no hemos podido copiar su imagen. Edítalo para elegir otra."
+}

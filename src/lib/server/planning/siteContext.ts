@@ -103,7 +103,7 @@ export function normalizeSiteUrl(raw: string | null | undefined): URL | null {
 const DROP_TAGS = /<(script|style|noscript|template|svg|iframe|head)\b[^>]*>[\s\S]*?<\/\1>/gi;
 
 /** `&amp;` → `&`, and the numeric forms, without pulling in a parser. */
-function decodeEntities(s: string): string {
+export function decodeEntities(s: string): string {
   return s
     .replace(/&(?:nbsp|#160);/gi, ' ')
     .replace(/&(?:amp|#38);/gi, '&')
@@ -364,10 +364,19 @@ export async function fetchSiteWithKeyPages(
   };
 }
 
-/** One page's HTML, with every safety rule of the module header. Never throws. */
-async function fetchSiteHtml(
+/**
+ * One page's HTML, with every safety rule of the module header. Never throws.
+ * `vet` is a further check of every address before it is fetched, redirects
+ * included (`safePublicUrl` in media/mediaStore also resolves the name).
+ */
+export async function fetchSiteHtml(
   rawUrl: string | null | undefined,
-  options: { fetchImpl?: typeof fetch; timeoutMs?: number; maxBytes?: number } = {}
+  options: {
+    fetchImpl?: typeof fetch;
+    timeoutMs?: number;
+    maxBytes?: number;
+    vet?: (href: string) => Promise<URL | null>;
+  } = {}
 ): Promise<{ ok: boolean; url: string; html: string; error?: string }> {
   const url = normalizeSiteUrl(rawUrl);
   if (!url) {
@@ -384,6 +393,9 @@ async function fetchSiteHtml(
     let res: Response | null = null;
 
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      if (options.vet && !(await options.vet(current.href))) {
+        return { url: current.href, ok: false, html: '', error: 'unusable-url' };
+      }
       res = await doFetch(current.href, {
         method: 'GET',
         redirect: 'manual',

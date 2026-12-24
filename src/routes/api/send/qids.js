@@ -18978,12 +18978,31 @@ ${PROMO_DECISION_FIELDS}
           data { id attributes {
             name note kind url folder archived createdAt updatedAt
             storageKey fileName mime size sha256
-            file { data { id attributes { url name mime size ext } } }
+            file { data { id attributes { url name mime size ext formats } } }
             uploadedBy { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } }
           } }
         }
       } }
     }
+  }`,
+
+  // The links a rikma named itself (src/lib/rikmaLinks): a library row of kind
+  // `link`, with where it is shown and its picture. Two queries on purpose, so
+  // the public page cannot receive a members' link even by mistake. Apart from
+  // 325 because `showTo` is new: until 1.0b has it, only these two fail.
+  'rikmaLinks': `query RikmaLinks($pid: ID!) {
+    spaceDocs(
+      filters: { project: { id: { eq: $pid } }, kind: { eq: "link" }, or: [{ archived: { null: true } }, { archived: { eq: false } }] }
+      pagination: { limit: 300 }
+      sort: "createdAt:asc"
+    ) { data { id attributes { name url showTo file { data { attributes { url formats } } } } } }
+  }`,
+  'rikmaPublicLinks': `query RikmaPublicLinks($pid: ID!) {
+    spaceDocs(
+      filters: { project: { id: { eq: $pid } }, kind: { eq: "link" }, showTo: { eq: "public" }, or: [{ archived: { null: true } }, { archived: { eq: false } }] }
+      pagination: { limit: 100 }
+      sort: "createdAt:asc"
+    ) { data { id attributes { name url showTo file { data { attributes { url formats } } } } } }
   }`,
 
   // Ivory Tower (the sister argument-map site) records the work a branch led to

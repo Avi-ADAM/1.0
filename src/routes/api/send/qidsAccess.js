@@ -104,6 +104,8 @@ export const qidsAccess = {
   '309myResourceOccupancy': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '310projectResourceOccupancy': { allow: ['user', 'serviceAdmin'] }, // members only — PRE guard in guards.js
   '325projectSpaceDocs': { allow: ['user', 'serviceAdmin'] }, // members only — PRE guard in guards.js
+  'rikmaLinks': { allow: ['serviceAdmin'] }, // any rikma's links, members' ones too → the moach layout checks membership
+  'rikmaPublicLinks': { allow: ['serviceAdmin'] }, // server-only: the public rikma page
   'ivoryWorkStatus': { allow: ['user'] }, // Ivory Tower, as the member; members only — PRE guard in guards.js
   '326spaceDocForServe': { allow: ['serviceAdmin'] }, // any doc id → the serve endpoint decides membership against locals.uid
   '278myMissionsViaUser': { allow: ['user', 'serviceAdmin'] },

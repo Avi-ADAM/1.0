@@ -161,6 +161,8 @@ export const ROUTED = {
     rikmaCode: at(/\/moach\/[^/]+\/code/, '/me'),
     // The rikma's shared library — one route, one namespace, nowhere else.
     rikmaDocs: at(/\/moach\/[^/]+\/docs/),
+    // The links a rikma names itself: its header and forms under /moach, its public page.
+    rikmaLinks: at(/\/moach\/[^/]+/, '/project', '/r/'),
     // The rikma's context tab — playbooks, what an agent sees, connecting one (PLAN_AGENT_WORK AW2).
     rikmaContext: at(/\/moach\/[^/]+\/context/),
     // The "connect your AI agent" guide, plus the banner that points at it from

@@ -2,6 +2,8 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 const { env } = vi.hoisted(() => ({ env: {} as Record<string, string> }));
 vi.mock('$env/dynamic/private', () => ({ env }));
+const storeLinkPicture = vi.hoisted(() => vi.fn());
+vi.mock('$lib/server/links/linkPreview', () => ({ storeLinkPicture }));
 
 import {
   archiveSpaceDocConfig,
@@ -40,8 +42,14 @@ const ownedBy = (projectId: string | null) => ({
   data: { spaceDoc: { data: projectId == null ? null : { id: '5', attributes: { project: { data: { id: projectId } } } } } }
 });
 
+/** What the service reads answer: the uploaded file a link's picture points at. */
+const uploads: Record<string, string> = { '70': 'image/png', '71': 'application/pdf' };
+const strapi = {
+  execute: async (_qid: string, { id }: any) => ({ data: { uploadFile: { data: uploads[id] ? { id, attributes: { mime: uploads[id] } } : null } } })
+};
+
 const run = (config: any, params: any, fetchFn: any) =>
-  (config.graphqlOperation as any)(params, context(fetchFn));
+  (config.graphqlOperation as any)(params, context(fetchFn), { strapi });
 
 describe('safeUrl', () => {
   it('passes an ordinary https link through', () => {
@@ -274,5 +282,66 @@ describe('createSpaceDoc — private bucket (stage 2)', () => {
     for (const k of Object.keys(env)) delete env[k];
     const { fetchFn } = fakeStrapi([]);
     await expect(run(createSpaceDocConfig, params, fetchFn)).rejects.toThrow(/not configured/);
+  });
+});
+
+describe('a link with a picture and a place', () => {
+  const link = { projectId: '3', name: 'Slack', kind: 'link', url: 'https://app.slack.com/' };
+  const created = () => fakeStrapi([{ data: { createSpaceDoc: { data: { id: '42' } } } }]);
+  const owned = (kind: string) => {
+    const owner = ownedBy('3');
+    (owner.data.spaceDoc.data!.attributes as any).kind = kind;
+    return fakeStrapi([owner, { data: { updateSpaceDoc: { data: { id: '5' } } } }]);
+  };
+  // In braces: what a beforeEach returns is run as its cleanup, and mockReset returns the mock.
+  beforeEach(() => {
+    storeLinkPicture.mockReset();
+  });
+
+  it('copies the site’s picture and saves who sees the link', async () => {
+    storeLinkPicture.mockResolvedValue({ uploadId: '88' });
+    const { fetchFn, sent } = created();
+    const res = await run(createSpaceDocConfig, { ...link, showTo: 'public', pictureFrom: 'https://a.test/i.png' }, fetchFn);
+    expect(res.data).toEqual({ spaceDocId: '42', kind: 'link' });
+    expect(sent[0]).toContain('showTo: public');
+    expect(sent[0]).toContain('file: "88"');
+  });
+
+  it('is never public unless it was asked for', async () => {
+    const { fetchFn, sent } = created();
+    await run(createSpaceDocConfig, link, fetchFn);
+    expect(sent[0]).not.toContain('showTo');
+  });
+
+  it('saves the link and says so when the picture could not be copied', async () => {
+    storeLinkPicture.mockRejectedValue(new Error('gone'));
+    const { fetchFn, sent } = created();
+    const res = await run(createSpaceDocConfig, { ...link, pictureFrom: 'https://a.test/i.png' }, fetchFn);
+    expect(res.data).toMatchObject({ spaceDocId: '42', pictureFailed: true });
+    expect(sent[0]).not.toContain('file:');
+  });
+
+  it('changes and clears the picture of a link', async () => {
+    const set = owned('link');
+    await run(updateSpaceDocConfig, { docId: '5', projectId: '3', pictureId: '70', showTo: 'members' }, set.fetchFn);
+    expect(set.sent[1]).toContain('file: "70"');
+    expect(set.sent[1]).toContain('showTo: members');
+    const off = owned('link');
+    await run(updateSpaceDocConfig, { docId: '5', projectId: '3', pictureId: '' }, off.fetchFn);
+    expect(off.sent[1]).toContain('file: null');
+  });
+
+  it('refuses an upload that is not a picture, an unknown place and an endless address', async () => {
+    const { fetchFn, sent } = fakeStrapi([]);
+    await expect(run(createSpaceDocConfig, { ...link, pictureId: '71' }, fetchFn)).rejects.toThrow(/JPG, PNG or WebP/);
+    await expect(run(createSpaceDocConfig, { ...link, showTo: 'everyone' }, fetchFn)).rejects.toThrow(/showTo/);
+    await expect(run(createSpaceDocConfig, { ...link, url: `https://a.test/${'x'.repeat(300)}` }, fetchFn)).rejects.toThrow(/too long/);
+    expect(sent).toHaveLength(0);
+  });
+
+  it('never touches the file of a document through a link’s fields', async () => {
+    const { fetchFn, sent } = owned('file');
+    await expect(run(updateSpaceDocConfig, { docId: '5', projectId: '3', pictureId: '' }, fetchFn)).rejects.toThrow(/Only a link/);
+    expect(sent).toHaveLength(1);
   });
 });

@@ -12,6 +12,7 @@ import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
 import { parseLook } from '$lib/rikmaLook/look.js';
 import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { rtKey } from '$lib/realtime/scopes';
+import { readRikmaLinks } from '$lib/server/links/rikmaLinks';
 import { applyHiddenProducts, hiddenIdsOf, isRikmaMember } from './hiddenProducts';
 
 /** Service read — the address and the look are public, like the page itself. */
@@ -82,10 +83,11 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
   depends(rtKey(`project:${projectId}`));
   const isRegisteredUser = tok != false;
 
-  const [rawProject, ident, hiddenRes] = await Promise.all([
+  const [rawProject, ident, hiddenRes, links] = await Promise.all([
     awaitapi(projectId, tok, fetch),
     identity ? Promise.resolve(identity) : readRikmaIdentity(projectId),
-    read('rikmaHiddenProductIds', { pid: String(projectId) }).catch(() => null)
+    read('rikmaHiddenProductIds', { pid: String(projectId) }).catch(() => null),
+    readRikmaLinks(read, String(projectId), 'public')
   ]);
 
   // Products the sellers hid from the directory leave this page too, for anyone
@@ -119,6 +121,8 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
     isRegisteredUser,
     translations,
     pending,
+    // The links the rikma chose to show everyone. Members' links never reach this page.
+    links: links ?? [],
     slug: ident.slug,
     look: preview !== undefined ? preview : ident.look,
     lookPreview: preview !== undefined,

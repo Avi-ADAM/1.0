@@ -21,10 +21,12 @@
   } from '$lib/codeLicense/codeLicense.js';
   import { openVotesByField, sameRichText } from '$lib/projectDetails/detailProposals';
   import { voteHref } from '$lib/notices/links';
+  import RikmaLinksEditor from '$lib/components/rikmaLinks/RikmaLinksEditor.svelte';
 
 
 
-  let { projectBase, projectId, memberCount = 1, onSuccess, onCancel } = $props();
+  // `links`: the ones the rikma named itself; null = could not be read, undefined = not asked for.
+  let { projectBase, projectId, memberCount = 1, links = undefined, onSuccess, onCancel } = $props();
 
   // Form state initialized from projectBase
   let projectName = $state(projectBase?.projectName ?? '');
@@ -595,6 +597,11 @@
     <label class="field-label" for="epd-whatsapp">{$t('project.editDetails.whatsapp')}</label>
     <input id="epd-whatsapp" class="field-input" type="url" bind:value={watsapplink} />
   </div>
+
+  <!-- The rikma's own links: saved by themselves, not with this form. -->
+  {#if links !== undefined}
+    <RikmaLinksEditor {projectId} {links} />
+  {/if}
 
   <!-- Response time -->
   <div class="field-group">

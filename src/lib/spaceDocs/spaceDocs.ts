@@ -9,6 +9,7 @@
  */
 
 import { isSha256Hex } from '$lib/p2p/hash.js';
+import { linkPicture } from '$lib/rikmaLinks/rikmaLinks';
 
 export type SpaceDocKind = 'file' | 'image' | 'link';
 
@@ -22,6 +23,8 @@ export interface SpaceDoc {
    * url for a stage-1 file/image, the stored url for a link.
    */
   href: string;
+  /** A link's own picture, or ''. */
+  picture: string;
   /** Stored in the private bucket — opened only through the members check. */
   privateFile: boolean;
   /** Content address recorded at upload ('' for older rows) — the P2P pilot's key. */
@@ -115,13 +118,15 @@ export function normalizeSpaceDocs(
         note: String(a.note ?? '').trim(),
         kind,
         href,
+        picture: kind === 'link' ? linkPicture(a.file, resolve) : '',
         privateFile,
         sha256: isSha256Hex(a.sha256) ? a.sha256 : '',
         folder: String(a.folder ?? '').trim(),
         fileName: String((privateFile ? a.fileName : media?.name) ?? '').trim(),
         mime: String((privateFile ? a.mime : media?.mime) ?? '').trim(),
         // The bucket row stores bytes; Strapi media reports kilobytes.
-        size: privateFile ? Math.max(0, Number(a.size) || 0) : toBytes(media?.size),
+        // A link's `file` is its picture, whose size says nothing about the link.
+        size: kind === 'link' ? 0 : privateFile ? Math.max(0, Number(a.size) || 0) : toBytes(media?.size),
         uploadedBy: user
           ? {
               id: String(user.id),

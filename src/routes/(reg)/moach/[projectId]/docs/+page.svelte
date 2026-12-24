@@ -44,6 +44,8 @@
   let adding = $state(false);
 
   let docs = $derived(data.docs ?? []);
+  // Which links are also shown outside the library (read by the layout).
+  let shownTo = $derived(new Map((data.rikmaLinks ?? []).map((l) => [l.id, l.showTo])));
   let shown = $derived(filter === 'all' ? docs : docs.filter((d) => d.kind === filter));
   let groups = $derived(groupByFolder(shown));
   let folders = $derived(folderNames(docs));
@@ -154,7 +156,7 @@
           </h3>
           <ul class="rows">
             {#each group.docs as doc (doc.id)}
-              <SpaceDocRow {doc} projectId={data.projectId} {pilot} onChanged={refresh} />
+              <SpaceDocRow {doc} projectId={data.projectId} {pilot} showTo={shownTo.get(doc.id)} onChanged={refresh} />
             {/each}
           </ul>
         </section>

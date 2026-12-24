@@ -193,7 +193,7 @@ async function readCapped(res: Response, maxBytes: number): Promise<Uint8Array> 
 /** Download a picture from a public URL; every redirect hop is re-checked. */
 export async function fetchPublicImage(
   raw: string,
-  opts: { fetch?: FetchLike; resolve?: Resolver; maxBytes?: number } = {}
+  opts: { fetch?: FetchLike; resolve?: Resolver; maxBytes?: number; timeoutMs?: number } = {}
 ): Promise<{ bytes: Uint8Array; declared: string | null; fileName: string }> {
   const doFetch = opts.fetch ?? fetch;
   let current = await safePublicUrl(raw, opts.resolve);
@@ -201,7 +201,7 @@ export async function fetchPublicImage(
     throw new MediaRefused('url', 'That URL cannot be fetched: it must be a public http(s) address (no internal hosts, no custom ports).');
   }
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? FETCH_TIMEOUT_MS);
   try {
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       let res: Response;

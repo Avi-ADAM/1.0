@@ -7,6 +7,7 @@
   import { moachBaseKey } from '$lib/stores/moachRealtime.js';
   import AuthorityBadge from '$lib/components/ui/AuthorityBadge.svelte';
   import RikmaRepoLink from '$lib/components/ui/RikmaRepoLink.svelte';
+  import RikmaLinkRow from '$lib/components/rikmaLinks/RikmaLinkRow.svelte';
   import RikmaLicenseBadge from '$lib/components/ui/RikmaLicenseBadge.svelte';
   import Pub from '$lib/celim/icons/pub.svelte';
   import {
@@ -118,6 +119,8 @@
   }
   let projectBase = $derived(data.projectBase);
   let currentPath = $derived(page.url.pathname);
+  /** The links the rikma named itself, without those kept in the library only. */
+  let namedLinks = $derived((data.rikmaLinks ?? []).filter((l) => l.showTo !== 'library'));
 
   // Sync legacy store and seed cache whenever projectId changes.
   // untrack prevents updateProjectData's internal $state reads from becoming
@@ -317,7 +320,7 @@
 </script>
 
 
-{#snippet rikmaLinks(/** @type {string} */ icon, /** @type {string} */ pad)}
+{#snippet rikmaLinks(/** @type {string} */ icon, /** @type {string} */ pad, /** @type {boolean} */ named = false)}
           {#if projectBase.discordlink}
             <a
               href={projectBase.discordlink}
@@ -412,6 +415,7 @@
               />
             </a>
           {/if}
+          <RikmaLinkRow links={namedLinks} {icon} {pad} {named} />
           <button
             onclick={() => goto(`/project/${projectId}`)}
             class="{pad} hover:bg-white rounded-full transition-colors text-barbi"
@@ -589,7 +593,7 @@
               >⋯</summary>
               <div class="absolute end-0 top-full z-40 mt-2 flex w-max max-w-[80vw] flex-col items-center gap-3 rounded-2xl border border-gold/30 bg-slate-950/95 p-3 shadow-xl">
                 <div class="flex flex-wrap items-center justify-center gap-1">
-                  {@render rikmaLinks('w-6 h-6', 'p-2')}
+                  {@render rikmaLinks('w-6 h-6', 'p-2', true)}
                 </div>
                 <GoldenMeetingMenu
                   {projectId}
@@ -676,7 +680,7 @@
           </div>
         {/if}
         <div class="flex flex-wrap items-center justify-center gap-1 lg:hidden" data-moach-tour="tools">
-          {@render rikmaLinks('w-6 h-6', 'p-2')}
+          {@render rikmaLinks('w-6 h-6', 'p-2', true)}
         </div>
         {#if presence}
           <PresenceBar {presence} memberCount={projectBase.user_1s?.data?.length ?? 0} />
@@ -764,7 +768,7 @@
               >⋯</summary>
               <div class="absolute start-1/2 top-full z-40 mt-2 flex w-max max-w-[80vw] -translate-x-1/2 flex-col items-center gap-3 rounded-2xl border border-gold/30 bg-slate-950/95 p-3 shadow-xl rtl:translate-x-1/2">
                 <div class="flex flex-wrap items-center justify-center gap-1">
-                  {@render rikmaLinks('w-6 h-6', 'p-2')}
+                  {@render rikmaLinks('w-6 h-6', 'p-2', true)}
                 </div>
                 <GoldenMeetingMenu
                   {projectId}

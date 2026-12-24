@@ -16,6 +16,7 @@
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import WhatsAppGroupButton from '$lib/components/share/WhatsAppGroupButton.svelte';
   import RikmaRepoLink from '$lib/components/ui/RikmaRepoLink.svelte';
+  import RikmaLinkRow from '$lib/components/rikmaLinks/RikmaLinkRow.svelte';
   import RikmaLicenseBadge from '$lib/components/ui/RikmaLicenseBadge.svelte';
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
@@ -658,6 +659,13 @@
               />
             </div>
           </div>
+
+          <!-- The links the rikma named itself and chose to show everyone. -->
+          {#if data.links?.length}
+            <nav class="relative z-20 mb-6 flex max-w-2xl flex-wrap justify-center gap-2" aria-label={$t('rikmaLinks.label')}>
+              <RikmaLinkRow links={data.links} named />
+            </nav>
+          {/if}
 
           <!-- The two doors. Without a look: support (PLAN_VOLUNTEER_RIKMA §3)
                and self-nomination (PLAN_SELF_NOMINATION §4); a look picks what

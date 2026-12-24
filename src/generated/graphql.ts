@@ -4978,6 +4978,12 @@ export enum Enum_Spacedoc_Kind {
   Playbook = 'playbook'
 }
 
+export enum Enum_Spacedoc_Showto {
+  Library = 'library',
+  Members = 'members',
+  Public = 'public'
+}
+
 export enum Enum_Sp_Availability {
   Consumable = 'consumable',
   Exclusive = 'exclusive',
@@ -23223,6 +23229,7 @@ export type SpaceDoc = {
   size?: Maybe<Scalars['Int']['output']>;
   storageKey?: Maybe<Scalars['String']['output']>;
   tafkidim?: Maybe<TafkidimEntityResponse>;
+  showTo?: Maybe<Enum_Spacedoc_Showto>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   uploadedBy?: Maybe<UsersPermissionsUserEntityResponse>;
   url?: Maybe<Scalars['String']['output']>;
@@ -23264,6 +23271,7 @@ export type SpaceDocFiltersInput = {
   size?: InputMaybe<IntFilterInput>;
   storageKey?: InputMaybe<StringFilterInput>;
   tafkidim?: InputMaybe<TafkidimFiltersInput>;
+  showTo?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   uploadedBy?: InputMaybe<UsersPermissionsUserFiltersInput>;
   url?: InputMaybe<StringFilterInput>;
@@ -23284,6 +23292,7 @@ export type SpaceDocInput = {
   size?: InputMaybe<Scalars['Int']['input']>;
   storageKey?: InputMaybe<Scalars['String']['input']>;
   tafkidim?: InputMaybe<Scalars['ID']['input']>;
+  showTo?: InputMaybe<Enum_Spacedoc_Showto>;
   uploadedBy?: InputMaybe<Scalars['ID']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };

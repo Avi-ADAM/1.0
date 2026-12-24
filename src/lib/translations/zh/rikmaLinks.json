@@ -1,0 +1,44 @@
+{
+  "title": "更多链接",
+  "intro": "数据分析、像素、Slack 或任何其他网址。每个链接都有名称、图片，并可选择谁能看到。立即保存，无需表决。",
+  "label": "里克玛的链接",
+  "more": "更多链接",
+  "unreadable": "暂时无法读取链接，请刷新页面重试。",
+  "add": "添加链接",
+  "edit": "编辑",
+  "remove": "移除",
+  "removeConfirm": "移除“{{name}}”？它也会从共享资料库中移除。",
+  "url": "网址",
+  "urlInvalid": "无法链接到此网址。正确的示例：https://example.com",
+  "urlTooLong": "网址太长（最多 {{max}} 个字符）。",
+  "readSite": "从网站获取名称和图片",
+  "reading": "正在读取网站…",
+  "nothingFound": "网站上没有找到图片，您可以上传一张。",
+  "name": "名称",
+  "picture": "图片",
+  "pic": {
+    "keep": "当前图片",
+    "icon": "网站图标",
+    "share": "网站的分享图片",
+    "upload": "您上传的图片",
+    "none": "不用图片"
+  },
+  "uploadPicture": "上传图片",
+  "uploadFailed": "上传失败。支持 JPG、PNG 或 WebP，最大 {{max}}MB。",
+  "where": "谁能看到",
+  "show": {
+    "members": "里克玛成员",
+    "public": "所有人",
+    "library": "不显示"
+  },
+  "showHint": {
+    "members": "显示在里克玛页面顶部",
+    "public": "也显示在里克玛的公开页面",
+    "library": "仅保留在共享资料库中"
+  },
+  "save": "保存",
+  "saving": "正在保存…",
+  "cancel": "取消",
+  "saveFailed": "未能保存，请重试。",
+  "pictureFailed": "链接已保存，但图片未能复制。您可以编辑链接，另选一张。"
+}

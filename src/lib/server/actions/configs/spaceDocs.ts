@@ -38,6 +38,9 @@ import { confirmStored, isProjectKey, storageKind } from '$lib/server/storage/in
 import { ALLOWED_MIME } from '$lib/uploads/policy.js';
 import { isSha256Hex } from '$lib/p2p/hash.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { LINK_URL_MAX, SHOW_TO, isShowTo, type ShowTo } from '$lib/rikmaLinks/rikmaLinks';
+import { storeLinkPicture } from '$lib/server/links/linkPreview';
+import { isImageMime } from '$lib/media/imagePolicy';
 
 const KINDS = ['file', 'image', 'link'] as const;
 type DocKind = (typeof KINDS)[number];
@@ -70,7 +73,45 @@ export function safeUrl(value: unknown): string {
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     throw new Error('Only http(s) links can be stored');
   }
-  return parsed.toString();
+  const url = parsed.toString();
+  if (url.length > LINK_URL_MAX) throw new Error(`The link is too long (up to ${LINK_URL_MAX} characters)`);
+  return url;
+}
+
+/** Where a link is shown besides the library. */
+function showToOf(value: unknown): ShowTo {
+  if (!isShowTo(value)) throw new Error(`showTo must be one of: ${SHOW_TO.join(', ')}`);
+  return value;
+}
+
+/**
+ * The picture a link should carry: `undefined` = nothing was asked, `null` =
+ * take it off, otherwise a media id. `pictureFrom` (an address `previewLink`
+ * gave) is copied into our own library, so opening a rikma's page never reports
+ * its visitors to the linked site.
+ */
+async function linkPictureId(
+  params: Record<string, any>,
+  strapi: { execute: (qid: string, vars: Record<string, unknown>) => Promise<any> }
+): Promise<{ id: string | null | undefined; failed: boolean }> {
+  const from = clean(params.pictureFrom);
+  if (from) {
+    try {
+      return { id: (await storeLinkPicture(from)).uploadId, failed: false };
+    } catch (e) {
+      // The link itself is good: it is saved, and the member is told.
+      console.warn('[spaceDocs] link picture not stored', (e as Error)?.message);
+      return { id: undefined, failed: true };
+    }
+  }
+  if (params.pictureId === undefined) return { id: undefined, failed: false };
+  const id = clean(params.pictureId);
+  if (!id) return { id: null, failed: false };
+  const file = await strapi.execute('rikmaUploadFile', { id });
+  if (!isImageMime(file?.data?.uploadFile?.data?.attributes?.mime)) {
+    throw new Error('Only JPG, PNG or WebP pictures can be used');
+  }
+  return { id, failed: false };
 }
 
 /** `file`/`image` need an uploaded file; `link` needs a url. Neither substitutes. */
@@ -87,34 +128,35 @@ export function normaliseKind(kind: unknown): DocKind {
  * the caller turns that into the same "not yours" error as a mismatch, so a
  * probe cannot tell a deleted doc from another rikma's doc.
  */
-async function ownerProjectOf(exec: ReturnType<typeof execFromContext>, docId: string) {
+async function ownerProjectOf(exec: ReturnType<typeof execFromContext>, docId: string): Promise<{ projectId: string | null; kind: string } | null> {
   const data = await run(
     exec,
     `query SpaceDocOwner { spaceDoc(id: ${gqlStr(docId)}) {
-       data { id attributes { project { data { id } } } }
+       data { id attributes { kind project { data { id } } } }
      } }`,
     'spaceDocOwner'
   );
   const node = data?.spaceDoc?.data;
   if (!node) return null;
-  return node.attributes?.project?.data?.id ?? null;
+  return { projectId: node.attributes?.project?.data?.id ?? null, kind: String(node.attributes?.kind ?? 'file') };
 }
 
-/** Throw unless `docId` belongs to `projectId` (see rule 2 in the header). */
+/** Throw unless `docId` belongs to `projectId` (see rule 2 in the header). Returns its kind. */
 async function assertDocInProject(
   exec: ReturnType<typeof execFromContext>,
   docId: string,
   projectId: string
-) {
+): Promise<string> {
   const owner = await ownerProjectOf(exec, docId);
-  if (owner == null || String(owner) !== String(projectId)) {
+  if (owner?.projectId == null || String(owner.projectId) !== String(projectId)) {
     throw new Error('Forbidden: that document does not belong to this rikma');
   }
+  return owner.kind;
 }
 
 // ─── create ────────────────────────────────────────────────────────────────
 
-const createSpaceDocHandler: ActionExecutionHandler = async (params, context) => {
+const createSpaceDocHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { projectId, name, note, folder } = params;
   const kind = normaliseKind(params.kind);
 
@@ -153,6 +195,9 @@ const createSpaceDocHandler: ActionExecutionHandler = async (params, context) =>
     stored = { fileName, mime, size: head.size };
   }
 
+  const showTo = kind === 'link' && params.showTo !== undefined ? showToOf(params.showTo) : null;
+  const picture = kind === 'link' ? await linkPictureId(params, strapi) : { id: undefined, failed: false };
+
   const exec = execFromContext(context);
   const data = await run(
     exec,
@@ -170,6 +215,8 @@ const createSpaceDocHandler: ActionExecutionHandler = async (params, context) =>
       stored ? numField('size', stored.size) : null,
       kind !== 'link' && sha256 ? strField('sha256', sha256) : null,
       strField('url', url),
+      enumField('showTo', showTo, SHOW_TO),
+      picture.id ? `file: ${gqlStr(picture.id)}` : null,
       'archived: false'
     )} }) { data { id } } }`,
     'createSpaceDoc'
@@ -178,7 +225,10 @@ const createSpaceDocHandler: ActionExecutionHandler = async (params, context) =>
   const id = data?.createSpaceDoc?.data?.id;
   if (!id) throw new Error('Failed to create the document record');
 
-  return { data: { spaceDocId: String(id), kind }, updateStrategy: { type: 'fullRefresh' } };
+  return {
+    data: { spaceDocId: String(id), kind, ...(picture.failed ? { pictureFailed: true } : {}) },
+    updateStrategy: { type: 'fullRefresh' }
+  };
 };
 
 export const createSpaceDocConfig: ActionConfig = {
@@ -197,6 +247,9 @@ export const createSpaceDocConfig: ActionConfig = {
     mime: { type: 'string', required: false, description: 'Content type the object was uploaded with' },
     sha256: { type: 'string', required: false, description: 'Hex sha256 of the file, computed in the browser (P2P pilot)' },
     url: { type: 'string', required: false, description: 'http(s) address — required for link' },
+    showTo: { type: 'string', required: false, description: "Links: 'library' (default) | 'members' — also in the rikma's header | 'public' — also on its public page" },
+    pictureFrom: { type: 'string', required: false, description: 'Links: a picture address from previewLink, copied to our library' },
+    pictureId: { type: 'string', required: false, description: 'Links: an uploaded picture (Strapi upload id)' },
     note: { type: 'string', required: false, description: 'Free description' },
     folder: { type: 'string', required: false, description: 'Logical path, e.g. "contracts/2026"' }
   },
@@ -221,11 +274,13 @@ export const createSpaceDocConfig: ActionConfig = {
 
 // ─── update ────────────────────────────────────────────────────────────────
 
-const updateSpaceDocHandler: ActionExecutionHandler = async (params, context) => {
+const updateSpaceDocHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { docId, projectId } = params;
 
   const exec = execFromContext(context);
-  await assertDocInProject(exec, String(docId), String(projectId));
+  const kind = await assertDocInProject(exec, String(docId), String(projectId));
+  const linkOnly = ['showTo', 'pictureFrom', 'pictureId'].filter((k) => params[k] !== undefined);
+  if (linkOnly.length && kind !== 'link') throw new Error(`Only a link has ${linkOnly.join(', ')}`);
 
   // Only the fields actually sent are written — an omitted `note` means "leave
   // it alone", not "clear it". Clearing is an explicit empty string, which
@@ -239,9 +294,15 @@ const updateSpaceDocHandler: ActionExecutionHandler = async (params, context) =>
   if ('note' in params) parts.push(`note: ${gqlStr(clean(params.note) ?? '')}`);
   if ('folder' in params) parts.push(`folder: ${gqlStr(clean(params.folder) ?? '')}`);
   if ('url' in params) parts.push(`url: ${gqlStr(safeUrl(params.url))}`);
+  if (params.showTo !== undefined) parts.push(enumField('showTo', showToOf(params.showTo), SHOW_TO));
+  const picture = await linkPictureId(params, strapi);
+  if (picture.id !== undefined) parts.push(picture.id ? `file: ${gqlStr(picture.id)}` : 'file: null');
 
   if (parts.filter(Boolean).length === 0) {
-    return { data: { spaceDocId: String(docId), unchanged: true }, updateStrategy: { type: 'none' } };
+    return {
+      data: { spaceDocId: String(docId), unchanged: true, ...(picture.failed ? { pictureFailed: true } : {}) },
+      updateStrategy: { type: 'none' }
+    };
   }
 
   await run(
@@ -252,7 +313,10 @@ const updateSpaceDocHandler: ActionExecutionHandler = async (params, context) =>
     'updateSpaceDoc'
   );
 
-  return { data: { spaceDocId: String(docId) }, updateStrategy: { type: 'fullRefresh' } };
+  return {
+    data: { spaceDocId: String(docId), ...(picture.failed ? { pictureFailed: true } : {}) },
+    updateStrategy: { type: 'fullRefresh' }
+  };
 };
 
 export const updateSpaceDocConfig: ActionConfig = {
@@ -267,7 +331,10 @@ export const updateSpaceDocConfig: ActionConfig = {
     name: { type: 'string', required: false, description: 'New display name' },
     note: { type: 'string', required: false, description: 'New description ("" clears it)' },
     folder: { type: 'string', required: false, description: 'New logical path ("" clears it)' },
-    url: { type: 'string', required: false, description: 'New http(s) address, for links' }
+    url: { type: 'string', required: false, description: 'New http(s) address, for links' },
+    showTo: { type: 'string', required: false, description: "Links: 'library' | 'members' | 'public'" },
+    pictureFrom: { type: 'string', required: false, description: 'Links: a picture address from previewLink' },
+    pictureId: { type: 'string', required: false, description: 'Links: an uploaded picture ("" takes the picture off)' }
   },
 
   authRules: [
