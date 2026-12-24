@@ -158,6 +158,7 @@
 | מסמך | |
 | - | - |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
+| [PLAN_BRING_TO_CONSENT](./tbd/PLAN_BRING_TO_CONSENT.md) | "להביא להסכמה": כל מי שברקמה מביא מבחירה הצעה, מסמך או PR, עם קישור חכם. ארבעה שלבים, וחמש החלטות פתוחות ב-§6 |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
 | [PLAN_SHARE_BASIS_HOURS_VS_PRICE](./tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) | שווי שותפות: שעות שאושרו מול המחיר שסוכם. מחכה להחלטה (`valueBasis`) |
