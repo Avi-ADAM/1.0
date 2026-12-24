@@ -153,8 +153,10 @@
     "title": "Sin conexión a internet",
     "body": "Lo que ves puede no estar actualizado. Lo actualizaremos solos cuando vuelva la conexión.",
     "back": "Conexión recuperada: actualizando lo que cambió mientras tanto",
-    "cachedTitle": "El servidor no responde en este momento.",
-    "cachedBody": "Ves lo que este dispositivo guardó el {{when}}. Lo actualizaremos solos cuando vuelva.",
+    "stillLoading": "Todavía se está cargando.",
+    "trouble": "Hay un problema con la conexión a la red.",
+    "shownToday": "Mientras tanto, ves los datos de hoy, {{when}}.",
+    "shownSince": "Mientras tanto, ves los datos del {{when}}.",
     "snapshot": {
       "title": "El servidor no responde: esta es la rikma tal como se guardó por última vez",
       "when": "Firmada por 1lev1 el {{when}}. Lo que cambió desde entonces no aparece aquí.",

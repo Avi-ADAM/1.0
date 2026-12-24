@@ -144,7 +144,7 @@ describe('initializeLevData', () => {
   it('says nothing about a copy once the server has answered', async () => {
     saved(1000);
     const load = initializeLevData('1', '', 'he');
-    expect(get(levCopy)).toEqual({ savedAt: 1000, failed: false });
+    expect(get(levCopy)).toEqual({ savedAt: 1000, failures: 0 });
     await load;
     expect(get(levCopy)).toBeNull();
     expect(ids()).toEqual(['7', '8']);
@@ -154,9 +154,34 @@ describe('initializeLevData', () => {
     saved(1000);
     replies['83levPartSales'] = { status: 504 };
     await initializeLevData('1', '', 'he');
-    expect(get(levCopy)).toEqual({ savedAt: 1000, failed: true });
+    expect(get(levCopy)).toEqual({ savedAt: 1000, failures: 1 });
     expect(ids()).toEqual(['old']);
     expect(loadSnapshot()?.timestamp).toBe(1000);
+  });
+
+  it('counts the failures in a row, and starts over once the server answers', async () => {
+    saved(1000);
+    replies['83levPartSales'] = { status: 504 };
+    await initializeLevData('1', '', 'he');
+    await initializeLevData('1', '', 'he');
+    expect(get(levCopy)).toEqual({ savedAt: 1000, failures: 2 });
+
+    replies = {};
+    await initializeLevData('1', '', 'he');
+    expect(get(levCopy)).toBeNull();
+
+    replies['83levPartSales'] = { status: 504 };
+    await initializeLevData('1', '', 'he');
+    expect(get(levCopy)?.failures).toBe(1);
+  });
+
+  it('asking again leaves what the member did meanwhile on screen', async () => {
+    saved(1000);
+    replies['83levPartSales'] = { status: 504 };
+    await initializeLevData('1', '', 'he');
+    projectsStore.set([]); // she answered the card
+    await initializeLevData('1', '', 'he');
+    expect(ids()).toEqual([]);
   });
 
   it('a first visit shows what has arrived, and says when the rest did not', async () => {
@@ -164,7 +189,7 @@ describe('initializeLevData', () => {
     await expect(initializeLevData('1', '', 'he')).rejects.toThrow('504');
     expect(ids()).toEqual(['7', '8']);
     expect(get(dataMode)).toBe('partial');
-    expect(get(levCopy)).toEqual({ savedAt: null, failed: true });
+    expect(get(levCopy)).toEqual({ savedAt: null, failures: 1 });
     expect(loadSnapshot()).toBeNull();
   });
 

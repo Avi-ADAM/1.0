@@ -1,5 +1,5 @@
-import { isCacheableQid, servesFromCache } from '$lib/offline/readCachePolicy';
-import { recallRead, rememberRead, servedFromCache } from '$lib/offline/readCache';
+import { isCacheableQid, servesFromCache, stableStringify } from '$lib/offline/readCachePolicy';
+import { copyKey, recallRead, rememberRead, serverAnswered, showingCopy } from '$lib/offline/readCache';
 
 /**
  * @typedef {import('$lib/types/strapiTypes').StrapiResponse} StrapiResponse
@@ -65,25 +65,38 @@ export async function sendToSer(arg = {}, queId = "", me = 0, project = 0, isSer
   const cacheable =
     typeof window !== 'undefined' && !isSer && options.cache !== false && isCacheableQid(queId);
 
-  /** @returns {Promise<any>} the saved answer, or undefined on a miss */
-  const fromCache = async () => {
-    if (!cacheable) return undefined;
-    const hit = await recallRead(queId, arg);
-    if (!hit) return undefined;
-    console.warn(`[readCache] ${queId}: server did not answer, showing the copy from ${new Date(hit.savedAt).toISOString()}`);
-    servedFromCache.set({ savedAt: hit.savedAt, queId });
-    return hit.data;
-  };
-
-  let res;
-  try {
-    res = await fetch("/api/send", {
+  const ask = () =>
+    fetch("/api/send", {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(datau),
     });
+
+  /** @returns {Promise<any>} the saved answer, or undefined on a miss */
+  const fromCache = async () => {
+    if (!cacheable) return undefined;
+    const hit = await recallRead(queId, arg);
+    if (!hit) return undefined;
+    console.warn(`[readCache] ${queId}: server did not answer, showing the copy from ${new Date(hit.savedAt).toISOString()}`);
+    showingCopy(copyKey(queId, arg), {
+      savedAt: hit.savedAt,
+      askAgain: async () => {
+        const again = await ask();
+        if (servesFromCache({ status: again.status })) return 'down';
+        if (!again.ok) return 'new'; // a refusal: the page's own re-read meets it
+        const answer = await again.json();
+        void rememberRead(queId, arg, answer);
+        return stableStringify(answer) === stableStringify(hit.data) ? 'same' : 'new';
+      }
+    });
+    return hit.data;
+  };
+
+  let res;
+  try {
+    res = await ask();
   } catch (error) {
     const saved = await fromCache();
     if (saved !== undefined) return saved;
@@ -122,7 +135,7 @@ export async function sendToSer(arg = {}, queId = "", me = 0, project = 0, isSer
   if (cacheable && res.ok) {
     // The banner goes when the read it was raised for is answered again —
     // not when some other read is (a page can be half fresh, half saved).
-    servedFromCache.update((cur) => (cur && cur.queId === queId ? null : cur));
+    serverAnswered(copyKey(queId, arg));
     void rememberRead(queId, arg, da);
   }
 

@@ -655,9 +655,9 @@ export const dataMode: Writable<'none' | 'partial' | 'full'> = writable('none');
  * What the heart shows when it is *not* the server's current answer: the copy
  * this device saved, or a load that stopped halfway. Null = the server's answer.
  * `savedAt` is when that copy was true (null = some of it never arrived);
- * `failed` tells "still updating" from "could not update".
+ * `failures` is how many loads in a row did not complete (0 = the first is still running).
  */
-export const levCopy: Writable<{ savedAt: number | null; failed: boolean } | null> = writable(null);
+export const levCopy: Writable<{ savedAt: number | null; failures: number } | null> = writable(null);
 
 /**
  * Per-type record of which project IDs have been covered by a slice load.

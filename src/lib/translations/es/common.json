@@ -270,7 +270,7 @@
   },
   "publicLinks": "Enlaces públicos",
   "assignToMe": "Lo hago yo",
-  "sessionCheckFailed": "No pudimos comprobar tu sesión ahora mismo — probablemente un fallo breve de red. Sigues conectado; inténtalo de nuevo.",
+  "sessionCheckFailed": "Hay un problema con la conexión a la red. Tu sesión sigue abierta.",
   "retry": "Intentar de nuevo",
   "goldenMeeting": {
     "label": "Reunión de oro",

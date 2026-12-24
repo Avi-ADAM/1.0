@@ -32,6 +32,8 @@ export type ReqKind = 'asset' | 'data' | 'page' | 'other';
 export const USER_CACHE_PREFIX = 'user:';
 export const SAVED_AT_HEADER = 'x-lev-saved-at';
 export const GUEST = 'guest';
+/** On a request that asks whether the server is back: the worker lets it through untouched. */
+export const PROBE_HEADER = 'x-lev-probe';
 
 /** The route a page or its `__data.json` belongs to: `/moach/__data.json?…` → `/moach`. */
 export function routeOf(url: string): string {
