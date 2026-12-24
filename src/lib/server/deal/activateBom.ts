@@ -11,13 +11,22 @@
  * - a line without one opens a mission in progress for whoever committed to it
  *   (`pendm.rishon`), or for `fallbackSellerId`, plus a reminder act;
  * - a line whose `pendm` is still an open vote is skipped — the rikma has not
- *   agreed to that work yet;
+ *   agreed to that work yet. A part of a wish is not one: no rikma votes on its spec,
+ *   and its provider agreed to it (`wishProvider`), so its mission opens for them;
  * - `consumeExisting` lines are left to their own flow (M5.5);
- * - a resource line with a `pmash` and no `mashabetahalich` opens a maap.
+ * - a resource line opens a maap only when somebody agreed to bring it and nothing
+ *   else registers that (`agreedGiver`): the provider of a wish's part. A resource of
+ *   the rikma's own product comes through its open resource, whose candidacy opens
+ *   the maap with the `Sp` of whoever takes it. A maap with nobody behind it could
+ *   never be approved (voteOnMaap).
  *
  * Every write is best-effort, as it always was: a failed line is logged and the
  * rest go on. Returns the in-progress mission of every mission line it reached.
  */
+
+import { hasGiver } from '$lib/resources/giver';
+import { countsUnits, standingPrice } from '$lib/resources/value';
+import { ensureAcceptanceMaap } from '$lib/server/resources/acceptanceMaap';
 
 type Exec = (qid: string, vars: Record<string, unknown>) => Promise<any>;
 
@@ -29,6 +38,59 @@ export interface ActivateBomInput {
   fallbackSellerId: string | null | undefined;
   /** false: no reminder act on a line that already had its mission (default: remind, as before). */
   remindExisting?: boolean;
+}
+
+/**
+ * The provider who agreed to this part of a wish, or null when the line is not one.
+ *
+ * A part of a wish stands on a spec of no rikma (`requestWishMission` / `…Resource`,
+ * `draftDirectOffer`), and its line gets a member only when both sides approved the
+ * terms (`acceptWishOffer`, `acceptRatsonProposal`). Strapi writes `archived: false` on
+ * that spec, which on a rikma's own proposal means "still being voted on". On a rikma's
+ * own product `assignedMember` is only whom the proposer had in mind, so it is nobody's
+ * yes. A spec opened to others is taken through its open mission or resource.
+ */
+function wishProvider(line: Record<string, any>, spec: Record<string, any> | null | undefined): string | null {
+  if (!spec || spec.project?.data?.id || spec.open_mission?.data?.id || spec.open_mashaabim?.data?.id) return null;
+  const provider = line.assignedMember?.data?.id;
+  return provider ? String(provider) : null;
+}
+
+/**
+ * Who agreed to bring this line's resource, when this deal is what registers it. One that
+ * already has a candidacy or a maap (an earlier deal of this product) has its own way in.
+ */
+function agreedGiver(line: Record<string, any>): string | null {
+  const spec = line.pmash?.data?.attributes;
+  return hasGiver(spec) ? null : wishProvider(line, spec);
+}
+
+/**
+ * The provider's part of the wish, waiting for the rikma to confirm it arrived. What
+ * they agreed to is a price for each unit of an amount, so a kind that does not count
+ * units is written per unit when the amount is not one: it would file one unit's price.
+ */
+async function openAgreedResource(exec: Exec, projectId: string, giverId: string, pmash: any, name: string): Promise<void> {
+  const spec = pmash.attributes ?? {};
+  const units = Number(spec.hm) || 1;
+  const authored = spec.kindOf || 'total';
+  const kindOf = units === 1 || countsUnits(authored) ? authored : 'perUnit';
+  if (kindOf !== authored) {
+    const res = await exec('negoUpdatePmash', { id: String(pmash.id), data: { kindOf } });
+    if (res?.errors?.length) throw new Error(JSON.stringify(res.errors).slice(0, 300));
+  }
+  const created = await exec('218createSelfNomSp', {
+    name,
+    descrip: spec.descrip || '',
+    price: standingPrice(spec),
+    unit: units,
+    kindOf,
+    userId: giverId,
+    publishedAt: new Date().toISOString()
+  });
+  const spId = created?.data?.createSp?.data?.id;
+  if (!spId) throw new Error('the resource of its giver was not created');
+  await ensureAcceptanceMaap(exec, { projectId, spId: String(spId), pmashId: String(pmash.id), name });
 }
 
 export async function activateBom(exec: Exec, input: ActivateBomInput): Promise<{ missionIds: string[] }> {
@@ -45,13 +107,11 @@ export async function activateBom(exec: Exec, input: ActivateBomInput): Promise<
     const existingMesima = attrs.mesimabetahalich?.data;
     const pendm = attrs.pendm?.data;
     let mesimaId: string | null = existingMesima?.id ? String(existingMesima.id) : null;
-    // The seller (rishon on pendm) who committed to doing this mission, not the
-    // client who ordered the product.
-    const sellerId = pendm?.attributes?.rishon?.data?.id
-      ? String(pendm.attributes.rishon.data.id)
-      : fallbackSellerId
-        ? String(fallbackSellerId)
-        : null;
+    // Who committed to doing this mission (the wish's provider, or rishon on the
+    // pendm), not the client who ordered the product.
+    const provider = wishProvider(attrs, pendm?.attributes);
+    const committedId = provider ?? pendm?.attributes?.rishon?.data?.id ?? fallbackSellerId;
+    const sellerId = committedId ? String(committedId) : null;
     const lineName = pendm?.attributes?.name || attrs.notes || '';
 
     // The line's mission is still being voted on: the rikma has not agreed to
@@ -59,7 +119,7 @@ export async function activateBom(exec: Exec, input: ActivateBomInput): Promise<
     // under the proposer's name — that is how a running timer and an open vote
     // for the same mission came to stand side by side. It opens when the vote
     // matures. `archived` null is legacy (decided) and proceeds as before.
-    if (!mesimaId && pendm?.id && pendm?.attributes?.archived === false) {
+    if (!mesimaId && !provider && pendm?.id && pendm?.attributes?.archived === false) {
       console.warn(`[activateBom] line ${rm.id ?? '?'}: its pendm ${pendm.id} is still open — no mission opened`);
       continue;
     }
@@ -115,23 +175,12 @@ export async function activateBom(exec: Exec, input: ActivateBomInput): Promise<
     if (attrs.mode === 'consumeExisting' || attrs.mashabetahalich?.data?.id) continue;
     const pmash = attrs.pmash?.data;
     if (!pmash?.id) continue;
-    // Still being voted on — the rikma has not agreed to this resource yet.
-    if (pmash.attributes?.archived === false) {
-      console.warn(`[activateBom] resource line ${rr.id ?? '?'}: its pmash ${pmash.id} is still open — no maap opened`);
-      continue;
-    }
+    const giverId = agreedGiver(attrs);
+    if (!giverId) continue;
     try {
-      await exec('141createMaap', {
-        data: {
-          project: projectId,
-          name: pmash.attributes?.name || `${matanot.name} - משאב`,
-          pmash: String(pmash.id),
-          archived: false,
-          publishedAt: now
-        }
-      });
+      await openAgreedResource(exec, projectId, giverId, pmash, pmash.attributes?.name || `${matanot.name} - משאב`);
     } catch (err) {
-      console.warn('[activateBom] createMaap failed:', err);
+      console.warn(`[activateBom] resource line ${rr.id ?? '?'}: no maap opened:`, err);
     }
   }
 

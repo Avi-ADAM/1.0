@@ -3462,7 +3462,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
                       stepCapacity
                       mode
                       notes
-                      pendm { data { id attributes { name descrip noofhours perhour archived rishon { data { id } } mission { data { id } } } } }
+                      assignedMember { data { id } }
+                      pendm { data { id attributes { name descrip noofhours perhour archived project { data { id } } open_mission { data { id } } rishon { data { id } } mission { data { id } } } } }
                       mesimabetahalich { data { id attributes { name howmanyhoursalready hoursassinged } } }
                     }
                   }
@@ -3478,7 +3479,8 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
                       stepCapacity
                       mode
                       notes
-                      pmash { data { id attributes { name price hm kindOf descrip archived } } }
+                      assignedMember { data { id } }
+                      pmash { data { id attributes { name price easy hm kindOf descrip archived project { data { id } } open_mashaabim { data { id } } askm { data { id } } maap { data { id } } } } }
                       mashabetahalich { data { id attributes { name pricePerUnit kindOf descrip } } }
                     }
                   }
@@ -16602,14 +16604,16 @@ ${PROMO_DECISION_FIELDS}
         matanot_recipe_missions {
           data { id attributes {
             hoursPerUnit ratePerHour mode notes
-            pendm { data { id attributes { name descrip archived rishon { data { id } } mission { data { id } } } } }
+            assignedMember { data { id } }
+            pendm { data { id attributes { name descrip archived project { data { id } } open_mission { data { id } } rishon { data { id } } mission { data { id } } } } }
             mesimabetahalich { data { id } }
           } }
         }
         matanot_recipe_resources {
           data { id attributes {
             mode
-            pmash { data { id attributes { name archived } } }
+            assignedMember { data { id } }
+            pmash { data { id attributes { name price easy hm kindOf descrip archived project { data { id } } open_mashaabim { data { id } } askm { data { id } } maap { data { id } } } } }
             mashabetahalich { data { id } }
           } }
         }

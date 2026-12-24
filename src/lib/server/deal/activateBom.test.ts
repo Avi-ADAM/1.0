@@ -45,17 +45,22 @@ describe('activateBom', () => {
     expect(exec.mock.calls.filter(([q]) => q === '139createMesimabetahalich')).toHaveLength(2);
   });
 
-  it('opens no maap for a resource line whose pmash is still open', async () => {
-    const exec = vi.fn(async () => ({}));
-    await activateBom(exec, {
-      projectId: '51',
-      matanot: { id: '80', attributes: { name: 'x', matanot_recipe_missions: { data: [] }, matanot_recipe_resources: { data: [
-        { id: 'r1', attributes: { mode: 'createNew', pmash: { data: { id: 'q1', attributes: { name: 'a', archived: false } } }, mashabetahalich: { data: null } } },
-        { id: 'r2', attributes: { mode: 'createNew', pmash: { data: { id: 'q2', attributes: { name: 'b', archived: true } } }, mashabetahalich: { data: null } } }
-      ] } } },
-      fallbackSellerId: '1'
-    });
-    expect(exec.mock.calls.map(([q, v]: any) => [q, v.data.pmash])).toEqual([['141createMaap', 'q2']]);
+  it('opens a part of a wish for the provider who agreed, though its spec is stored archived: false', async () => {
+    const { exec, out } = run([line('5', { archived: false, project: { data: null }, rishon: { data: null } }, { assignedMember: { data: { id: '7' } } })]);
+    expect((await out).missionIds).toEqual(['901']);
+    const [mission, act] = exec.mock.calls.map(([, v]: any) => v.data);
+    expect(mission).toMatchObject({ users_permissions_user: '7', hoursassinged: 20, perhour: 100 });
+    expect(act).toMatchObject({ my: '7', mesimabetahaliches: '901' });
+  });
+
+  it.each([
+    ['a member only named on a proposal of the rikma', { project: { data: { id: '51' } } }, { assignedMember: { data: { id: '7' } } }],
+    ['a part of a wish nobody took', { project: { data: null } }, { assignedMember: { data: null } }],
+    ['a part opened to others', { project: { data: null }, open_mission: { data: { id: '60' } } }, { assignedMember: { data: { id: '7' } } }]
+  ])('still opens nothing for %s', async (_name, spec, over) => {
+    const { exec, out } = run([line('6', { archived: false, ...spec }, over)]);
+    expect((await out).missionIds).toEqual([]);
+    expect(exec).not.toHaveBeenCalled();
   });
 
   it('keeps the mission a line already holds, even if its pendm reads open', async () => {
