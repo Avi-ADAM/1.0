@@ -411,8 +411,6 @@
               {/if}
             </div>
 
-            <p class="plan-link"><a href="/concierge/new?together=1">{$t('concierge.plan_link')}</a></p>
-
             <div class="seed-row">
               {#each SAMPLE_SEEDS as seed (seed.label)}
                 <button class="seed-mini" onclick={newWish}>
@@ -757,6 +755,17 @@
                 {/each}
               </div>
             {/if}
+          {/if}
+
+          {#if activeTab !== 'browse'}
+            <!-- After their own wishes: first what they want, then what else is possible -->
+            <div class="together">
+              <div class="together-txt">
+                <h2>{$t('concierge.new.together.title')}</h2>
+                <p>{$t('concierge.plan_link')}</p>
+              </div>
+              <a class="btn-ghost" href="/concierge/new?together=1">{$t('concierge.new.together.go')}</a>
+            </div>
           {/if}
         </main>
 
@@ -1302,13 +1311,39 @@
     margin-top: 22px;
   }
 
-  .plan-link {
-    margin: 0 0 1rem;
+  /* planning with others: the same banner as at the end of the wish form */
+  .together {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 32px;
+    padding: 16px 22px;
+    border: 1px solid rgb(var(--cg-mint-rgb) / 0.3);
+    border-radius: 22px;
+    background: rgb(var(--cg-mint-rgb) / 0.05);
   }
-  .plan-link a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  .together-txt {
+    flex: 1 1 260px;
+    min-width: 0;
+  }
+  .together h2 {
+    margin: 0;
+    background: none;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cg-ink);
+  }
+  .together p {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--cg-ink2);
+  }
+  .together .btn-ghost {
+    border-color: rgb(var(--cg-mint-rgb) / 0.45);
+    color: var(--cg-ink);
   }
   .seed-row {
     display: flex;
