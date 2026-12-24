@@ -134,7 +134,9 @@
     "partnerRikma": "Partner rikma",
     "partnerWaits": "The money goes to the rikma through one of its members, once the split is approved and one of them takes it on.",
     "partnerFailed": "We could not record the share of {{name}}, so the split was not sent. Refresh the page and try again.",
-    "transferFailed": "We could not record the transfer from {{from}} to {{to}}, so the split was not sent. Press the button again to retry."
+    "transferFailed": "We could not record the transfer from {{from}} to {{to}}, so the split was not sent. Press the button again to retry.",
+    "numbersMoved": "The numbers changed since this screen was opened, and we updated them here. Go over them and send again.",
+    "updateFailed": "We could not update the proposal. Refresh the page and check what was saved before trying again."
   },
   "actsTable": {
     "newTask": "New Task",

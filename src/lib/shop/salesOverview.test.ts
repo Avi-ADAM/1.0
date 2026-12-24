@@ -25,6 +25,10 @@ describe('saleStage / holderState', () => {
     expect(saleStage(sale({ in: 1, pending: true }))).toBe('voting');
     expect(saleStage(sale({ in: 1 }))).toBe('waiting');
   });
+  it('a sale linked to a split is not waiting, even when it was never marked pending', () => {
+    expect(saleStage(sale({ in: 1, tosplits: { data: [{ id: '9' }] } }))).toBe('voting');
+    expect(saleStage(sale({ in: 1, tosplits: { data: [] } }))).toBe('waiting');
+  });
   it('tells silence from an explicit yes, and null from everything', () => {
     expect(holderState(sale({ in: 1, holderStatus: 'self' }))).toBe('self');
     expect(holderState(sale({ in: 1, holderStatus: 'open' }))).toBe('open');
@@ -41,17 +45,18 @@ describe('stageSummary / stageShares', () => {
     sale({ in: 3000 }),
     sale({ in: 960, holderStatus: 'open' })
   ];
-  it('buckets every sale once; waiting + voting is everything not yet split', () => {
+  it('buckets every sale once; money its holder has not agreed to is not waiting to be split', () => {
     const s = stageSummary(sales);
     expect(s.split).toEqual({ amount: 6540, count: 1 });
     expect(s.voting).toEqual({ amount: 860, count: 1 });
-    expect(s.waiting).toEqual({ amount: 3960, count: 2 });
+    expect(s.waiting).toEqual({ amount: 3000, count: 1 });
+    expect(s.claims).toEqual({ amount: 960, count: 1 });
     expect(s.total).toEqual({ amount: 11360, count: 4 });
   });
   it('bar widths sum to 100', () => {
     const w = stageShares(stageSummary(sales));
     expect(w.split + w.voting + w.waiting).toBeCloseTo(100);
-    expect(w.waiting).toBeCloseTo((3960 / 11360) * 100);
+    expect(w.waiting).toBeCloseTo((3000 / 10400) * 100);
   });
   it('nothing sold draws nothing (no NaN widths)', () => {
     expect(stageShares(stageSummary([]))).toEqual({ split: 0, voting: 0, waiting: 0 });

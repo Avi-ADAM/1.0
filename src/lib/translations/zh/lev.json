@@ -503,7 +503,10 @@
       "pending": "等待中",
       "membersGave": "成员迄今的付出",
       "decided": "已决定",
-      "to1lev1": "给 1💗1"
+      "to1lev1": "给 1💗1",
+      "cover": "补足",
+      "surplus": "盈余",
+      "coverRule": "先补足每个人带来的价值。剩下的按大家从一开始付出的全部来分。"
     }
   },
   "reqtom": {

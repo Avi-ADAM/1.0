@@ -4,7 +4,8 @@
  * number here is a sum of what `getProjectFinancials` already returned, cut the
  * same way `hamatanot.svelte` always cut it: a sale is split (`splited`), in a
  * vote (`pending`), or waiting. Nothing here decides what a split contains;
- * that stays in `whowhat.svelte` and the actions behind it.
+ * that is `freeSale` (`$lib/haluka/autoSplit`), and the amount that waits here
+ * is the amount it lets into the next split.
  */
 import dayjs from 'dayjs';
 
@@ -17,6 +18,7 @@ export type SaleLike = {
     splited?: boolean | null;
     holderStatus?: string | null;
     confirmedBy?: string | null;
+    tosplits?: { data?: Array<{ id: string | number }> | null } | null;
   };
 };
 
@@ -25,7 +27,7 @@ export type StageFilter = Stage | 'all';
 
 export function saleStage(s: SaleLike): Stage {
   if (s.attributes.splited) return 'split';
-  if (s.attributes.pending) return 'voting';
+  if (s.attributes.pending || s.attributes.tosplits?.data?.length) return 'voting';
   return 'waiting';
 }
 
@@ -49,22 +51,25 @@ const amountOf = (s: SaleLike) => {
 };
 
 export type Bucket = { amount: number; count: number };
-export type StageSummary = Record<Stage | 'total', Bucket>;
+export type StageSummary = Record<Stage | 'claims' | 'total', Bucket>;
 
 /**
- * Waiting + voting is the page's old "awaiting split" (every sale not yet
- * split); `total` is every sale.
+ * `waiting` is what the next split would divide. A sale whose holder has not
+ * agreed that the money is with them is no part of it: it is in `claims`, though
+ * the list still shows it among the waiting. `total` is every sale.
  */
 export function stageSummary(sales: readonly SaleLike[]): StageSummary {
   const out: StageSummary = {
     waiting: { amount: 0, count: 0 },
     voting: { amount: 0, count: 0 },
     split: { amount: 0, count: 0 },
+    claims: { amount: 0, count: 0 },
     total: { amount: 0, count: 0 }
   };
   for (const s of sales) {
     const a = amountOf(s);
-    const b = out[saleStage(s)];
+    const stage = saleStage(s);
+    const b = out[stage === 'waiting' && holderState(s) === 'open' ? 'claims' : stage];
     b.amount += a;
     b.count += 1;
     out.total.amount += a;

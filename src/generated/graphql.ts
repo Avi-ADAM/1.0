@@ -16514,6 +16514,7 @@ export type Project = {
   codeLicenseOpenYears?: Maybe<Scalars['Int']['output']>;
   codeLicenseSince?: Maybe<Scalars['DateTime']['output']>;
   countries?: Maybe<CuntryRelationResponseCollection>;
+  coverOpening?: Maybe<Scalars['JSON']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   currencyCode?: Maybe<Scalars['String']['output']>;
   deals?: Maybe<DealRelationResponseCollection>;
@@ -17195,6 +17196,7 @@ export type ProjectFiltersInput = {
   codeLicenseOpenYears?: InputMaybe<IntFilterInput>;
   codeLicenseSince?: InputMaybe<DateTimeFilterInput>;
   countries?: InputMaybe<CuntryFiltersInput>;
+  coverOpening?: InputMaybe<JsonFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   currencyCode?: InputMaybe<StringFilterInput>;
   deals?: InputMaybe<DealFiltersInput>;
@@ -17326,6 +17328,7 @@ export type ProjectInput = {
   codeLicenseOpenYears?: InputMaybe<Scalars['Int']['input']>;
   codeLicenseSince?: InputMaybe<Scalars['DateTime']['input']>;
   countries?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  coverOpening?: InputMaybe<Scalars['JSON']['input']>;
   currencyCode?: InputMaybe<Scalars['String']['input']>;
   deals?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   decisions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
@@ -23226,10 +23229,10 @@ export type SpaceDoc = {
   note?: Maybe<Scalars['String']['output']>;
   project?: Maybe<ProjectEntityResponse>;
   sha256?: Maybe<Scalars['String']['output']>;
+  showTo?: Maybe<Enum_Spacedoc_Showto>;
   size?: Maybe<Scalars['Int']['output']>;
   storageKey?: Maybe<Scalars['String']['output']>;
   tafkidim?: Maybe<TafkidimEntityResponse>;
-  showTo?: Maybe<Enum_Spacedoc_Showto>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   uploadedBy?: Maybe<UsersPermissionsUserEntityResponse>;
   url?: Maybe<Scalars['String']['output']>;
@@ -23268,10 +23271,10 @@ export type SpaceDocFiltersInput = {
   or?: InputMaybe<Array<InputMaybe<SpaceDocFiltersInput>>>;
   project?: InputMaybe<ProjectFiltersInput>;
   sha256?: InputMaybe<StringFilterInput>;
+  showTo?: InputMaybe<StringFilterInput>;
   size?: InputMaybe<IntFilterInput>;
   storageKey?: InputMaybe<StringFilterInput>;
   tafkidim?: InputMaybe<TafkidimFiltersInput>;
-  showTo?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   uploadedBy?: InputMaybe<UsersPermissionsUserFiltersInput>;
   url?: InputMaybe<StringFilterInput>;
@@ -23289,10 +23292,10 @@ export type SpaceDocInput = {
   note?: InputMaybe<Scalars['String']['input']>;
   project?: InputMaybe<Scalars['ID']['input']>;
   sha256?: InputMaybe<Scalars['String']['input']>;
+  showTo?: InputMaybe<Enum_Spacedoc_Showto>;
   size?: InputMaybe<Scalars['Int']['input']>;
   storageKey?: InputMaybe<Scalars['String']['input']>;
   tafkidim?: InputMaybe<Scalars['ID']['input']>;
-  showTo?: InputMaybe<Enum_Spacedoc_Showto>;
   uploadedBy?: InputMaybe<Scalars['ID']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
 };
@@ -24341,6 +24344,7 @@ export type TimerRelationResponseCollection = {
 export type Tosplit = {
   __typename?: 'Tosplit';
   closesAt?: Maybe<Scalars['DateTime']['output']>;
+  cover?: Maybe<Scalars['JSON']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   finished?: Maybe<Scalars['Boolean']['output']>;
   halukas?: Maybe<HalukaRelationResponseCollection>;
@@ -24446,6 +24450,7 @@ export type TosplitEntityResponseCollection = {
 export type TosplitFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<TosplitFiltersInput>>>;
   closesAt?: InputMaybe<DateTimeFilterInput>;
+  cover?: InputMaybe<JsonFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   finished?: InputMaybe<BooleanFilterInput>;
   halukas?: InputMaybe<HalukaFiltersInput>;
@@ -24475,6 +24480,7 @@ export type TosplitFiltersInput = {
 
 export type TosplitInput = {
   closesAt?: InputMaybe<Scalars['DateTime']['input']>;
+  cover?: InputMaybe<Scalars['JSON']['input']>;
   finished?: InputMaybe<Scalars['Boolean']['input']>;
   halukas?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   hervachti?: InputMaybe<Array<InputMaybe<ComponentProjectsHervachtiInput>>>;

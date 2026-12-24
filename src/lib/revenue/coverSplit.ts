@@ -10,8 +10,8 @@
  *    future hours, owed only by whoever stays (§2.1).
  *
  * With nothing covered before, the two steps together are exactly
- * `share × income`. No caller passes `covered` yet, so every split comes out as
- * it always has; recording the cover is the plan's next stage (§12).
+ * `share × income`. What was covered before is `coveredBefore` (`covered.ts`);
+ * a caller that has none to pass gets the split as it always was.
  *
  * Amounts come out in whole cents that add up to the income.
  */
@@ -90,7 +90,11 @@ export function coverSplit(input: { income: number; rows: readonly CoverSplitRow
 }
 
 const memberKey = (uid: string | number) => `user:${uid}`;
-/** Value of people no longer in the rikma: its part of the income belongs to nobody here, as it always did. */
+/**
+ * Value of people no longer in the rikma: its part of the income belongs to
+ * nobody here, as it always did. It is covered like anyone's, so that it does
+ * not go on taking from what the others are missing for good.
+ */
 const OTHERS = 'others';
 const NOTHING: CoverSplitShare = { who: '', cover: 0, surplus: 0, amount: 0 };
 
@@ -102,14 +106,14 @@ export function shareIncome(
   covered: Readonly<Record<string, number>> = {}
 ) {
   const row = (who: string, value: number) => ({ who, value, covered: covered[who] });
-  const split = coverSplit({
-    income,
-    rows: [
-      ...shares.rows.map((r) => row(memberKey(r.uid), r.total)),
-      ...shares.partnerRows.map((r) => row(rikmaKey(r.pid), r.total)),
-      row(OTHERS, shares.others)
-    ]
-  });
+  const here = [
+    ...shares.rows.map((r) => row(memberKey(r.uid), r.total)),
+    ...shares.partnerRows.map((r) => row(rikmaKey(r.pid), r.total))
+  ];
+  // Whoever left is one of the others now, with what was covered for them by name.
+  const names = new Set(here.map((r) => r.who));
+  const gone = Object.entries(covered).reduce((sum, [who, amount]) => (names.has(who) ? sum : sum + amount), 0);
+  const split = coverSplit({ income, rows: [...here, { who: OTHERS, value: shares.others, covered: gone }] });
   const by = new Map(split.rows.map((r) => [r.who, r]));
   return {
     ...split,

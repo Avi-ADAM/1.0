@@ -31,6 +31,41 @@ export const splitScheduleQids = {
     } } }
   }`,
 
+  // What every split of the rikma covered, and where the count opened
+  // (PLAN_COVER_THEN_SURPLUS §4). On its own, and read only while COVER_FIRST
+  // is on: in a query everyone uses, a 1.0b without these fields would refuse
+  // the whole query.
+  splitCoverRead: `query SplitCoverRead($pid: ID!) {
+    project(id: $pid) { data { id attributes {
+      coverOpening
+      tosplits(pagination: { limit: -1 }) { data { id attributes { planState cover } } }
+    } } }
+  }`,
+
+  // Hours and finishes the rikma has not signed yet, as its votes page lists
+  // them: what a split made now would leave to the next one.
+  splitHoursWaiting: `query SplitHoursWaiting($pid: ID!) {
+    finiapruvals(
+      filters: { project: { id: { eq: $pid } }, archived: { eq: false } }
+      pagination: { limit: -1 }
+    ) { data { id attributes {
+      noofhours perhour
+      users_permissions_user { data { id } }
+      timer { data { attributes { rate } } }
+      mesimabetahalich { data { attributes { perhour } } }
+    } } }
+  }`,
+
+  // The transfers a proposal links, to check them against the computed split.
+  splitLegsRead: `query SplitLegsRead($ids: [ID]) {
+    halukas(filters: { id: { in: $ids } }, pagination: { limit: -1 }) { data { id attributes {
+      amount
+      usersend { data { id } }
+      userrecive { data { id } }
+      recive_project { data { id } }
+    } } }
+  }`,
+
   // One tosplit's plan fields — read before maturing it, to tell a waiting run
   // from an ordinary proposal.
   splitPlanRead: `query SplitPlanRead($id: ID!) {

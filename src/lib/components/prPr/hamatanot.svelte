@@ -48,6 +48,8 @@
     stageSummary
   } from '$lib/shop/salesOverview';
   import { splitPreview } from '$lib/revenue/splitPreview';
+  import { freeSale } from '$lib/haluka/autoSplit';
+  import CoverBar from '$lib/components/split/CoverBar.svelte';
   import { partnersIn } from '$lib/revenue/memberShares';
 
   const fmtMoney = useFormatMoney();
@@ -110,6 +112,8 @@
     projectUsers = [],
     /** @type {any} */
     restime,
+    /** Reads the rikma's books again into these props: the split screen checks them before it proposes. @type {(() => Promise<boolean>) | null} */
+    refresh = null,
     /** The signed-in member — "the money is with you". @type {string | null} */
     uid = null,
     /** @type {string} */
@@ -294,14 +298,45 @@
   let proposalYes = $derived(
     (proposal?.attributes?.vots ?? []).filter((v) => v?.what === true).length
   );
+  // What the split screen would divide: the same sales, by the same rule.
+  let splitSales = $derived(salee.filter((s) => freeSale(s, proposal?.id)));
+  /**
+   * What earlier splits covered: `null` where the money goes by the shares
+   * alone, `undefined` until it is known — no numbers are shown before that.
+   * @type {Record<string, number> | null | undefined}
+   */
+  let covered = $state.raw(undefined);
+  $effect(() => {
+    const pid = projectId;
+    // Read again when a proposal opens or closes: closing one covers more.
+    const standing = proposal?.id;
+    if (standing || soloRikma) return;
+    let live = true;
+    covered = undefined;
+    executeAction('getSplitCover', { projectId: String(pid) }, { showErrorToast: false }).then((res) => {
+      if (live && res?.success) covered = res.data?.covered ?? null;
+    });
+    return () => {
+      live = false;
+    };
+  });
   let preview = $derived(
-    proposal
+    proposal || covered === undefined
       ? null
-      : splitPreview({ users: projectUsers, fmiData, rikmashes, stipendPayments, sales: salee })
+      : splitPreview({
+          users: projectUsers,
+          fmiData,
+          rikmashes,
+          stipendPayments,
+          sales: splitSales,
+          ...(covered ? { covered } : {})
+        })
   );
   let flows = $derived(
     preview && preview.revach > 0.01 ? preview.rows.filter((r) => r.x > 0.01 || r.ihave > 0.01) : []
   );
+  /** The preview knows a member by username only; the list shows them as everywhere else. */
+  const memberName = (row) => $nameOf(projectUsers.find((u) => String(u.id) === String(row.uid))) || row.username;
   // The rikmas that hold a share here are paid by the same split.
   let partnerFlows = $derived(preview && preview.revach > 0.01 ? preview.partners.filter((r) => r.x > 0.01) : []);
 
@@ -372,7 +407,7 @@
   let shownSales = $derived(showAll ? filtered : filtered.slice(0, FIRST));
   /** @type {Array<{ id: 'waiting' | 'voting' | 'split' | 'all', label: string, count: number }>} */
   let filters = $derived([
-    { id: 'waiting', label: $t('project.hamatanot.awaiting'), count: summary.waiting.count },
+    { id: 'waiting', label: $t('project.hamatanot.awaiting'), count: summary.waiting.count + summary.claims.count },
     { id: 'voting', label: $t('project.hamatanot.pending'), count: summary.voting.count },
     { id: 'split', label: $t('project.hamatanot.split'), count: summary.split.count },
     { id: 'all', label: $t('shop.sp.filterAll'), count: summary.total.count }
@@ -467,7 +502,7 @@
           <button type="button" class="sp-crumb-link" onclick={closeSplit}>{$t('shop.page.title')}</button> › <span>{$t('shop.sp.splitTitle')}</span>
         </nav>
         <span class="sp-sub">
-          {$t('shop.sp.splitSub', { count: summary.waiting.count + summary.voting.count, partners: projectUsers.length })}
+          {$t('shop.sp.splitSub', { count: splitSales.length, partners: projectUsers.length })}
         </span>
         <h1 class="sh-title sp-h1">{$t('shop.sp.splitTitle')}</h1>
       </div>
@@ -475,7 +510,7 @@
     <Halu
       {trili}
       {salee}
-      allin={summary.waiting.amount + summary.voting.amount}
+      {refresh}
       {fmiData}
       users={projectUsers}
       {rikmashes}
@@ -547,6 +582,9 @@
           <span class="sp-big-value"><bdi>{fmtMoney(summary.waiting.amount)}</bdi></span>
           <span class="sp-muted">{salesN(summary.waiting.count)}</span>
         </div>
+        {#if summary.claims.count > 0}
+          <p class="sp-claims">{$t('shop.sp.claimsNote', { amount: fmtMoney(summary.claims.amount) })}</p>
+        {/if}
         {#if summary.total.count > 0}
           <div
             class="sp-stack"
@@ -568,13 +606,17 @@
             <div><span class="sp-key"><i class="sp-dot sp-seg-split"></i>{$t('project.hamatanot.split')}</span><strong><bdi>{fmtMoney(summary.split.amount)}</bdi></strong></div>
           </div>
 
+          {#if covered && preview && preview.revach > 0.01}
+            <CoverBar steps={preview.steps} format={fmtMoney} compact />
+          {/if}
+
           {#if flows.length > 0}
             <div class="sp-flows">
               <span class="sh-section-label">{$t('shop.sp.flowsTitle')}</span>
               {#each flows as f (f.uid)}
                 <div class="sp-flow">
-                  <span class="sp-av" aria-hidden="true">{initialOf($nameOf(f))}</span>
-                  <span class="sp-flow-name">{$nameOf(f)} <span class="sp-muted">· {f.p.toFixed(0)}%</span></span>
+                  <span class="sp-av" aria-hidden="true">{initialOf(memberName(f))}</span>
+                  <span class="sp-flow-name">{memberName(f)} <span class="sp-muted">· {f.p.toFixed(0)}%</span></span>
                   {#if f.noten > 0.01}
                     <span class="sh-chip sh-chip-accent">{$t('shop.sp.give', { amount: fmtMoney(f.noten) })}</span>
                   {:else if f.meca > 0.01}
@@ -1030,6 +1072,12 @@
     height: 8px;
     border-radius: 2px;
     flex-shrink: 0;
+  }
+  .sp-claims {
+    text-align: start;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--sh-muted);
   }
   .sp-flows {
     display: none;

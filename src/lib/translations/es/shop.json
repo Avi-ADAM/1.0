@@ -523,6 +523,30 @@
       "creatorSkipped": "Elegiste no dar esta vez; se guardará al crear el reparto.",
       "creatorGives": "Tu aporte ({{amount}}) se guardará al crear el reparto.",
       "sent": "Propuesta enviada a la rikma"
+    },
+    "claimsNote": "Otros {{amount}} esperan el consentimiento de quien tiene el dinero y solo entrarán en el reparto después.",
+    "cover": {
+      "title": "Cobertura y excedente",
+      "rule": "Primero cubrimos lo que aportó cada persona. Lo que queda se reparte según todo lo que habéis dado desde el principio.",
+      "cover": "Cobertura",
+      "surplus": "Excedente",
+      "short": "Este ingreso cubre el {{percent}}% de lo que falta. Todos reciben el mismo porcentaje y el resto pasa al siguiente reparto.",
+      "exact": "Este ingreso cubre exactamente todo lo que faltaba, así que esta vez no hay excedente.",
+      "over": "Todo lo invertido está cubierto. Quedan {{amount}}, que se reparten según todo lo que cada persona aportó desde el principio.",
+      "covered": "Todo lo invertido ya se cubrió en repartos anteriores, así que todo este ingreso es excedente. Se reparte según todo lo que cada persona aportó desde el principio.",
+      "parts": "{{cover}} de cobertura · {{surplus}} de excedente",
+      "allCover": "Todo es cobertura",
+      "allSurplus": "Todo es excedente",
+      "how": "Cómo se calculó",
+      "brought": "Valor de todo lo aportado",
+      "before": "Ya cubierto",
+      "missing": "Falta",
+      "now": "Se cubre ahora",
+      "ofItCover": "De ello, cobertura",
+      "ofItSurplus": "De ello, excedente",
+      "hoursWait": "Hay horas que esperan la aprobación de la rikma: {{who}}. Si repartís ahora, se cubrirán solo en el siguiente reparto.",
+      "hoursLink": "Aprobar las horas",
+      "unread": "No pudimos leer cuánto cubrieron ya los repartos anteriores, así que todavía no hay cifras que mostrar."
     }
   },
   "pay": {

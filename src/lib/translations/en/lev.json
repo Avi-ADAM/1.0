@@ -503,7 +503,10 @@
       "pending": "Pending",
       "membersGave": "Members gave so far",
       "decided": "decided",
-      "to1lev1": "to 1💗1"
+      "to1lev1": "to 1💗1",
+      "cover": "cover",
+      "surplus": "surplus",
+      "coverRule": "First we cover what each one brought. What is left is split by everything you gave since the beginning."
     }
   },
   "reqtom": {

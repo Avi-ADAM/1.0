@@ -242,6 +242,31 @@
       myShare > 0
   );
 
+  /**
+   * How much of each share covers what they brought, as the proposal wrote it
+   * down; the rest of the share is surplus. `null` on a split that divides by
+   * the shares alone (PLAN_COVER_THEN_SURPLUS §7.2).
+   * @type {Record<string, { cover: number, surplus: number }> | null}
+   */
+  let cover = $state.raw(null);
+  /** @param {string} uid */
+  function partsOf(uid) {
+    const c = cover?.[`user:${uid}`];
+    if (!c) return [];
+    return [
+      c.cover > 0 ? `${$t('lev.haluka.table.cover')} ${c.cover.toFixed(2)}` : '',
+      c.surplus > 0 ? `${$t('lev.haluka.table.surplus')} ${c.surplus.toFixed(2)}` : ''
+    ].filter(Boolean);
+  }
+  async function loadCover() {
+    const res = await executeAction(
+      'getSplitCover',
+      { projectId: String(projectId), tosplitId: String(tosplitId) },
+      { showErrorToast: false }
+    );
+    if (res?.success) cover = res.data?.cover ?? null;
+  }
+
   // ── Consensus bridge (deep discussion + signed decision) ─────────────────
   // A haluka dispute is "who gets how much": per member the fair share ("מגיע")
   // vs. the outcome of the proposed transfers ("בפועל"). Each member becomes a
@@ -315,6 +340,7 @@
     fetchBridgeResolution('tosplit', tosplitId).then((found) => {
       bridgeInfo = found;
     });
+    if (projectId) loadCover();
     // Prefill from any existing decision so re-opening shows the prior choice,
     // and load the running aggregate for the "members gave ₪X" line.
     try {
@@ -517,6 +543,9 @@
                   <div class="font-semibold text-barbi dark:text-pink-400">
                     {user.x.toFixed(2)}
                   </div>
+                  {#each partsOf(user.uid) as part}
+                    <div class="text-gray-500 dark:text-gray-400">{part}</div>
+                  {/each}
                 </div>
                 <div
                   class="bg-white dark:bg-gray-800 border dark:border-gray-600 rounded-lg p-2"
@@ -656,9 +685,12 @@
                     class="p-3 font-bold text-barbi dark:text-pink-400 border-s border-gray-200 dark:border-gray-700"
                     >{$nameOf(user)}</td
                   >
-                  <td class="p-3 font-mono text-gray-800 dark:text-gray-200"
-                    >{user.x.toFixed(2)}</td
-                  >
+                  <td class="p-3 text-gray-800 dark:text-gray-200">
+                    <span class="font-mono">{user.x.toFixed(2)}</span>
+                    {#each partsOf(user.uid) as part}
+                      <span class="-mx-2 block whitespace-nowrap text-xs text-gray-500 dark:text-gray-400">{part}</span>
+                    {/each}
+                  </td>
                   <td
                     class="p-3 font-mono font-bold text-green-600 dark:text-green-400"
                     >{user.ihave.toFixed(2)}</td
@@ -744,6 +776,10 @@
           </table>
         </div>
       </div>
+    {/if}
+
+    {#if cover}
+      <p class="text-xs text-gray-500 dark:text-gray-400">{$t('lev.haluka.table.coverRule')}</p>
     {/if}
 
     {#if showAggregate}

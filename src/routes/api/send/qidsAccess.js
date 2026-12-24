@@ -295,11 +295,13 @@ export const qidsAccess = {
   '281createTikunolam': { allow: ['serviceAdmin'] }, // server-only callers
   '282createTranslate': { allow: ['serviceAdmin'] }, // server-only callers
   '283getSkillsRolesWorkways': { allow: ['user', 'serviceAdmin'] },
-  '68updateTosplit': { allow: ['user', 'serviceAdmin'] },
+  // Take a whole TosplitInput, `cover` included, which only the server may compute
+  // (PLAN_COVER_THEN_SURPLUS §4): the actions run them, no screen does.
+  '68updateTosplit': { allow: ['serviceAdmin'] },
   '71createSheirutpend': { allow: ['user', 'serviceAdmin'] },
   '69createHaluka': { allow: ['user', 'serviceAdmin'] },
   '70updateHaluka': { allow: ['user', 'serviceAdmin'] },
-  '70.5createTosplit': { allow: ['user', 'serviceAdmin'] },
+  '70.5createTosplit': { allow: ['serviceAdmin'] }, // as 68updateTosplit
   '71updateSaleSplited': { allow: ['user', 'serviceAdmin'] },
   '71.5getHaluka': { allow: ['user', 'serviceAdmin'] },
   '71.6confirmHaluka': { allow: ['user', 'serviceAdmin'] },
@@ -1158,6 +1160,9 @@ export const qidsAccess = {
   'mcpCountPartners': { allow: ['serviceAdmin'] }, // MCP findPartnersTool fallback; a count, no people
   // PLAN_SPLIT_SCHEDULE — server-only: the split-rule actions and the TIMEGRAMA run.
   'splitRunFinancials': { allow: ['serviceAdmin'] },
+  'splitCoverRead': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
+  'splitLegsRead': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
+  'splitHoursWaiting': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
   'splitPlanRead': { allow: ['serviceAdmin'] },
   'splitPlanUpdate': { allow: ['serviceAdmin'] },
   'splitWaitingOfProject': { allow: ['serviceAdmin'] },

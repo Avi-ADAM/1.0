@@ -4,7 +4,7 @@
   import { get } from 'svelte/store';
   import pic from './../../celim/pic.js';
   import { idPr } from '../../stores/idPr.js';
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { executeAction } from '$lib/client/actionClient.js';
   import { computeSiteShare } from '$lib/revenue/computeSiteShare.js';
   import { SITE_SHARE_FLAGS, DEFAULT_SITE_SHARE_CONFIG } from '$lib/revenue/config.js';
@@ -14,6 +14,9 @@
   import { matchTransfers } from '$lib/revenue/matchTransfers';
   import { shareIncome } from '$lib/revenue/coverSplit';
   import { givesToMember } from '$lib/revenue/splitPreview';
+  import { coverLine } from '$lib/revenue/coverView';
+  import { freeSale } from '$lib/haluka/autoSplit';
+  import CoverBar from '$lib/components/split/CoverBar.svelte';
   import { parseStakeIncomeNote } from '$lib/stake/income';
   import { stakeIncomeLabel } from '$lib/stake/incomeText';
   import { toast } from 'svelte-sonner';
@@ -26,7 +29,7 @@
    * @property {any} [stipendPayments]
    * @property {boolean} [hagdel]
    * @property {any} [salee]
-   * @property {number} [allin]
+   * @property {(() => Promise<boolean>) | null} [refresh] Reads the rikma's books again into these props.
    * @property {any} [restime]
    * @property {any} [trili]
    * @property {any} [users]
@@ -40,13 +43,32 @@
     stipendPayments = [],
     hagdel = false,
     salee = [],
-    allin = 0,
+    refresh = null,
     restime,
     trili,
     users,
     already = $bindable(false)
   } = $props();
-  let revach = allin;
+  /**
+   * The sales this split divides — all of them, and no other money. The amount,
+   * who holds what, the list on the screen and the sales sent with the proposal
+   * all come from here: money that is counted and not sent stays unsplit in the
+   * books, and the next split pays it out again.
+   */
+  const salesNow = () => salee.filter((s) => freeSale(s, trili?.[0]?.id));
+  let splitSales = $state.raw(salesNow());
+  let revach = $derived(splitSales.reduce((sum, s) => sum + (Number(s.attributes.in) || 0), 0));
+  /**
+   * What earlier splits covered, by `user:<id>` / `rikma:<id>` (getSplitCover);
+   * `null` where this rikma divides by the shares alone.
+   * @type {Record<string, number> | null}
+   */
+  let covered = $state.raw(null);
+  /** @type {import('$lib/revenue/coverView').CoverSteps | null} */
+  let steps = $state.raw(null);
+  /** Hours the rikma has not approved yet: `{ uid, amount }`. @type {{ uid: string, amount: number }[]} */
+  let waitingHours = $state.raw([]);
+  let coverFailed = $state(false);
   let x = [];
   let meca = [];
   let miDatan = [];
@@ -67,7 +89,7 @@
    * The rikmas that brought a resource here (docs/inprogress/PLAN_RIKMA_AS_PARTNER.md
    * §1.3): each is paid its share like anybody, by a transfer to the rikma.
    * Kept out of `ulist`, which is the members — their votes, their earnings.
-   * @type {{ pid: string, name: string, p: number, x: number }[]}
+   * @type {{ pid: string, name: string, p: number, total: number, x: number, cover: number }[]}
    */
   let partners = $state([]);
   /** Who brought how much (`memberShares`): what `distribute()` divides the money by. */
@@ -213,24 +235,8 @@
       }
     }
 
-    // Check for new sales. A sale that is already in voting (`pending`) or already
-    // linked to THIS tosplit is part of the active proposal — NOT a new addition.
-    // Only a sale that is neither splited, nor pending, nor linked to any tosplit
-    // counts as genuinely new. (Without the `pending` guard a sale that lost its
-    // tosplit link during an update reappears here as a phantom "new sale".)
-    const existingSalesIds = currentTosplit.attributes.sales?.data?.map(s => s.id) || [];
-    const newSales = salee
-      .filter(s =>
-        // Only *effective* sales enter a tosplit. A sale whose holder hasn't
-        // consented yet (holderStatus:'open') is not counted in any balance
-        // until it matures (PLAN_sale_holder_consent). null/self/confirmed pass.
-        s.attributes.holderStatus !== 'open' &&
-        !s.attributes.splited &&
-        !s.attributes.pending &&
-        !existingSalesIds.includes(s.id) &&
-        (!s.attributes.tosplits?.data || s.attributes.tosplits.data.length === 0)
-      )
-      .map(s => s.id);
+    // The sales that came in since: free to be split, and not in this proposal yet.
+    const newSales = newSaleIds();
 
     if (newSales.length > 0) {
       hasChanges = true;
@@ -238,8 +244,8 @@
       changes.push(`${newSales.length} ${newSalesText}`);
       changesForDisplay.push({
         label: get(t)('mission.whowhat.newSalesLabel'),
-        oldValue: existingSalesIds.length.toString(),
-        newValue: (existingSalesIds.length + newSales.length).toString()
+        oldValue: proposalSaleIds.size.toString(),
+        newValue: (proposalSaleIds.size + newSales.length).toString()
       });
     }
 
@@ -262,6 +268,7 @@
     }
 
     let d = new Date();
+    updating = true;
 
     try {
       // The recomputed split, as transfers. Platform (site-share) legs are kept
@@ -309,7 +316,7 @@
         projectId: String($idPr),
         transfers,
         hervachti: hervachtiArray,
-        newSaleIds: unsplitedSales.map((sale) => String(sale.id)),
+        newSaleIds: newSaleIds(),
         siteShare: siteShareActive
           ? {
               active: true,
@@ -320,9 +327,16 @@
               adjustReason: siteShareReason || null
             }
           : { active: false }
-      });
+      }, { showErrorToast: false });
       if (!res?.success) {
         console.error('Error updating tosplit:', res?.error);
+        // Refused before a thing was written: the books moved under the screen.
+        if (res?.error?.code === 'SPLIT_CHANGED') {
+          await reload();
+          sayMoved();
+        } else {
+          toast.error(get(t)('mission.whowhat.updateFailed'));
+        }
         return;
       }
       const platformHalukaIds = res.data?.platformHalukaIds ?? [];
@@ -369,8 +383,12 @@
 
       showUpdateSuggestion = false;
       splitChanged = false;
+      await reload();
     } catch (e) {
       console.error('Error updating tosplit:', e);
+      toast.error(get(t)('mission.whowhat.updateFailed'));
+    } finally {
+      updating = false;
     }
   }
 
@@ -395,7 +413,14 @@
     toast.error(message);
     isLoading = false;
     isError = true;
-    already = false;
+    already = hatzaa;
+  }
+
+  /** The books moved while the screen was open: the new numbers are on it now, to be read before another press. */
+  function sayMoved() {
+    toast.error(get(t)('mission.whowhat.numbersMoved'), { duration: 10000 });
+    isLoading = false;
+    already = hatzaa;
   }
 
   async function ask() {
@@ -425,6 +450,20 @@
       console.error('User ID not found in cookies');
       stopBeforeProposal(get(t)('mission.whowhat.userIdNotFound'));
       return;
+    }
+
+    // The books as they are now, before a transfer is written: what the member
+    // read on the screen is what they are about to propose.
+    if (refresh) {
+      const read = onScreen();
+      if (!(await reload())) {
+        stopBeforeProposal(get(t)('mission.whowhat.errorCreatingSplit'));
+        return;
+      }
+      if (onScreen() !== read) {
+        sayMoved();
+        return;
+      }
     }
 
     // Once the transfers are written, a failure no longer proves that nothing
@@ -572,8 +611,8 @@
         }
       }
 
-      // Step 3: Get all unsplited sales IDs
-      const salesIds = unsplitedSales.map(sale => parseInt(sale.id));
+      // Step 3: the sales it divides
+      const salesIds = splitSales.map(sale => parseInt(sale.id));
 
       // Step 4: Create tosplit using the new action system
       // This will automatically send notifications to all project members!
@@ -609,6 +648,12 @@
 
       if (!tosplitResult.success || !tosplitResult.data?.createTosplit?.data?.id) {
         console.error('[split] createTosplit failed:', tosplitResult.error);
+        // The server's own check, before it wrote anything: safe to press again.
+        if (tosplitResult.error?.code === 'SPLIT_CHANGED') {
+          await reload();
+          sayMoved();
+          return;
+        }
         toast.error(get(t)('mission.whowhat.errorCreatingSplit'));
         isLoading = false;
         isError = true;
@@ -758,13 +803,12 @@
   let showUpdateSuggestion = $state(false);
   let changeDetails = $state('');
   let changesList = $state([]);
-  let unsplitedSales = $state([]);
+  let updating = $state(false);
   
   // Button states
   let isLoading = $state(false);
   let isSuccess = $state(false);
   let isError = $state(false);
-  let availableForNewSplit = $state(0); // Count of truly available sales (not pending)
 
   // Site share — display-time preview of the platform's service line.
   // siteShareProposed is what the system suggests; the payer may keep it, pay
@@ -917,104 +961,92 @@
   }
 
   onMount(async () => {
-    // Filter sales: include pending sales OR unsplited sales (exclude only fully splited)
-    // This ensures pending sales appear in the table
-    // Exclude sales still awaiting holder consent (holderStatus:'open') — they
-    // are not counted in any balance until they mature (PLAN_sale_holder_consent).
-    unsplitedSales = salee.filter(sale =>
-      sale.attributes.holderStatus !== 'open' &&
-      !sale.attributes.splited &&
-      (!sale.attributes.tosplits?.data || sale.attributes.tosplits.data.length === 0)
-    );
-
-    // Count truly available sales (not open/pending, not splited)
-    availableForNewSplit = salee.filter(sale =>
-      sale.attributes.holderStatus !== 'open' &&
-      !sale.attributes.splited &&
-      !sale.attributes.pending
-    ).length;
-
-    cal();
-
-    // Build the per-user base (totals, percentages) once.
-    buildBase();
+    myId = readIdCookie();
 
     // Resolve the platform's service line BEFORE distributing, so partners split
     // the NET base (revach − site share) and the deducted amount is routed to the
     // platform as a real transfer. Shows in the proposal table, not only on submit.
     await resolveSiteShare();
 
-    // M2 per-member layer: identify the creator + resolve the platform project so
-    // the personal contribution prompt (gate 1) can render. Independent of the
-    // collective switch above.
-    myId = readIdCookie();
-    await resolvePersonalSiteShare();
+    // M2 per-member layer: the platform project, so the personal contribution
+    // prompt (gate 1) can render. Independent of the collective switch above.
+    await Promise.all([resolvePersonalSiteShare(), load()]);
+  });
+
+  /** Read the rikma's books again, and compute the screen from them. False when they could not be read. */
+  async function reload() {
+    if (refresh) {
+      if (!(await refresh())) return false;
+      await tick(); // the new books are in the props
+    }
+    return load();
+  }
+
+  /** What the member reads and is about to propose, to tell whether it moved. */
+  const onScreen = () =>
+    JSON.stringify([
+      currentTosplit?.id ?? null,
+      splitSales.map((s) => String(s.id)).sort(),
+      [...ulist.map((u) => [String(u.uid), u.x, u.noten]), ...partners.map((r) => [r.pid, r.x])].map(([who, ...n]) => [
+        who,
+        ...n.map((v) => v.toFixed(2))
+      ])
+    ]);
+
+  /**
+   * Compute the whole screen from the books in the props. False when what
+   * earlier splits covered could not be read: the server would refuse any
+   * numbers computed without it, so none are shown.
+   */
+  async function load() {
+    const res = await executeAction(
+      'getSplitCover',
+      { projectId: String($idPr), ...(trili[0] ? { tosplitId: String(trili[0].id) } : {}) },
+      { showErrorToast: false }
+    );
+    coverFailed = !res?.success;
+    if (coverFailed) return false;
+
+    // From here to the end in one step, so the screen never mixes two readings.
+    covered = res.data?.covered ?? null;
+    waitingHours = res.data?.waiting ?? [];
+    currentTosplit = trili[0] ?? null;
+    hatzaa = currentTosplit != null;
+    if (hatzaa) already = true;
+    splitSales = salesNow();
+    cal();
+    buildBase();
 
     // View mode: an existing proposal already has the site-share baked into its
     // stored hervachti (the partners split the NET base). Reconstruct that exact
     // amount so distribute() reproduces the same split + platform transfers —
     // otherwise the recompute (which would re-derive a fresh suggestion) drifts
     // from what was stored and the UI falsely flags "split changed".
-    if (trili.length > 0) {
-      already = true;
-      hatzaa = true;
-      currentTosplit = trili[0];
-      if (platformInfo?.configured) {
-        const stored = currentTosplit.attributes.hervachti || [];
-        const sumStored = stored.reduce((s, h) => s + (h.amount || 0), 0);
-        const inferred = revach - sumStored; // = the site-share that was deducted
-        // Pin the proposal to the stored amount: covers as-is AND adjusted
-        // (less/more) splits, and 0 for old splits that predate site-share.
-        siteShareProposed = inferred > 0.01 ? inferred : 0;
-        siteShareDirection = 'as_is';
-      }
+    if (currentTosplit && platformInfo?.configured) {
+      const stored = currentTosplit.attributes.hervachti || [];
+      const sumStored = stored.reduce((s, h) => s + (h.amount || 0), 0);
+      const inferred = revach - sumStored; // = the site-share that was deducted
+      // Pin the proposal to the stored amount: covers as-is AND adjusted
+      // (less/more) splits, and 0 for old splits that predate site-share.
+      siteShareProposed = inferred > 0.01 ? inferred : 0;
+      siteShareDirection = 'as_is';
     }
 
     // Now split the remainder among partners + route the site share to the platform.
     distribute();
     ready = true;
+    return true;
+  }
 
-    if (trili.length > 0) {
-      const vots = currentTosplit.attributes.vots;
-      for (let i = 0; i < vots.length; i++) {
-        if (vots[i].what == true) {
-          noofok += 1;
-        } else {
-          noofno += 1;
-        }
-      }
-      noofw = ulist.length - vots.length;
-
-      // Check if split has changed
-      checkSplitChanges();
-    }
-  });
+  /** How much of the split's money each member holds. */
   function cal() {
-    // Calculate with all non-splited sales (including pending ones)
-    // This ensures pending sales appear in the table
-    const unsplitedOnly = salee.filter(s => !s.attributes.splited);
-    
-    for (let i = 0; i < users.length; i++) {
-      for (let j = 0; j < unsplitedOnly.length; j++) {
-        if (
-          unsplitedOnly[j].attributes.users_permissions_user.data.id === users[i].id
-        ) {
-          if (unsplitedOnly[j].attributes.users_permissions_user.data.id in dictidi) {
-            dictidi[unsplitedOnly[j].attributes.users_permissions_user.data.id] +=
-              unsplitedOnly[j].attributes.in;
-          } else {
-            dictidi[unsplitedOnly[j].attributes.users_permissions_user.data.id] =
-              unsplitedOnly[j].attributes.in;
-          }
-        }
-      }
-      if (users[i].id in dictidi) {
-      } else {
-        dictidi[users[i].id] = 0;
-      }
+    dictidi = {};
+    for (const s of splitSales) {
+      const holder = s.attributes.users_permissions_user?.data?.id;
+      if (holder != null) dictidi[holder] = (dictidi[holder] ?? 0) + (Number(s.attributes.in) || 0);
     }
   }
-  // buildBase: compute each user's totals + percentage-of-rikma once. The actual
+  // buildBase: compute each user's totals + percentage-of-rikma. The actual
   // per-user split amounts and transfers are computed in distribute(), which can
   // re-run whenever the platform's share changes (so partners split the remainder).
   function buildBase() {
@@ -1031,9 +1063,10 @@
 
     partners = partnerRows
       .filter((r) => r.total > 0)
-      .map((r) => ({ pid: String(r.pid), name: r.projectName, p: r.p, x: 0 }));
+      .map((r) => ({ pid: String(r.pid), name: r.projectName, p: r.p, total: r.total, x: 0, cover: 0 }));
 
     // Build ulist for ALL users
+    ulist = [];
     let counter = 0;
     let pmcounter = 0;
 
@@ -1055,9 +1088,8 @@
         o: 'visible',
         c: `url(#img${counter})`,
         imid: `img${counter}`,
-        // Safe defaults so the template can render before distribute() runs
-        // (resolveSiteShare awaits in between → a render happens with x undefined).
         x: 0,
+        cover: 0, // how much of `x` covers what they brought; the rest is surplus
         meca: 0,
         noten: 0,
         cama: 0,
@@ -1083,9 +1115,12 @@
     const netBase = Math.max(0, revach - (active ? siteShareFinal : 0));
 
     // What each one gets of the net base → surplus (noten) / deficit (meca).
-    const share = shareIncome(netBase, shares);
+    const share = shareIncome(netBase, shares, covered ?? undefined);
+    steps = covered ? { need: share.need, cover: share.cover, surplus: share.surplus } : null;
     for (let i = 0; i < ulist.length; i++) {
-      ulist[i].x = share.ofMember(ulist[i].uid).amount;
+      const mine = share.ofMember(ulist[i].uid);
+      ulist[i].x = mine.amount;
+      ulist[i].cover = mine.cover;
       const surplus = ulist[i].ihave - ulist[i].x;
       if (surplus < -0.000001) {
         ulist[i].meca = -surplus;
@@ -1102,7 +1137,11 @@
       ulist[i].kibal = false;
       ulist[i].latet = ulist[i].noten;
     }
-    for (const r of partners) r.x = share.ofPartner(r.pid).amount;
+    for (const r of partners) {
+      const theirs = share.ofPartner(r.pid);
+      r.x = theirs.amount;
+      r.cover = theirs.cover;
+    }
 
     // `meca` stays each member's full deficit for display: the matching works on
     // its own copies, and ulist order never changes between recomputes.
@@ -1184,8 +1223,25 @@
   // the ones ask() would link.
   let proposalSaleIds = $derived(new Set((currentTosplit?.attributes?.sales?.data ?? []).map((s) => String(s.id))));
   let includedSales = $derived(
-    currentTosplit ? salee.filter((s) => proposalSaleIds.has(String(s.id))) : unsplitedSales
+    currentTosplit ? salee.filter((s) => proposalSaleIds.has(String(s.id))) : splitSales
   );
+  /** Sales the open proposal does not have yet. */
+  const newSaleIds = () => splitSales.map((s) => String(s.id)).filter((id) => !proposalSaleIds.has(id));
+  /** Whose hours wait for approval, and what they are worth. */
+  let waitingLine = $derived(
+    waitingHours
+      .map((w) => `${$nameOf(ulist.find((u) => String(u.uid) === w.uid)) || '—'} · ${fmtMoney(w.amount)}`)
+      .join(', ')
+  );
+  /** How much of a share covers what they brought, and how much is surplus. */
+  const partsOf = (x, cover) =>
+    x - cover < 0.005
+      ? $t('shop.sp.cover.allCover')
+      : cover < 0.005
+        ? $t('shop.sp.cover.allSurplus')
+        : $t('shop.sp.cover.parts', { cover: fmtMoney(cover), surplus: fmtMoney(x - cover) });
+  /** One line of the calculation: `who` is a key of `covered`. */
+  const lineOf = (who, total) => coverLine(total, covered?.[who]);
   /** The members whose transfers make up a partner rikma's share. */
   const fundersOf = (pid) =>
     ulist.flatMap((u) => u.le.filter((l) => l.toProject === pid).map((l) => `${$nameOf(u)} · ${fmtMoney(l.cama)}`));
@@ -1201,6 +1257,27 @@
     return $t('project.hamatanot.unknownProduct');
   }
 </script>
+
+<!-- Under a share: what it is made of, and the arithmetic for whoever wants to check it. -->
+{#snippet made(who, row)}
+  {#if covered}
+    {@const line = lineOf(who, row.total)}
+    {#if row.x > 0}<span class="ww-muted ww-parts">{partsOf(row.x, row.cover)}</span>{/if}
+    <details class="ww-how">
+      <summary>{$t('shop.sp.cover.how')}</summary>
+      <dl class="ww-rows">
+        <dt>{$t('shop.sp.cover.brought')}</dt>
+        <dd><bdi>{fmtMoney(line.value)}</bdi></dd>
+        <dt>{$t('shop.sp.cover.before')}</dt>
+        <dd><bdi>{fmtMoney(line.before)}</bdi></dd>
+        <dt>{$t('shop.sp.cover.missing')}</dt>
+        <dd><bdi>{fmtMoney(line.missing)}</bdi></dd>
+        <dt>{$t('shop.sp.cover.now')}</dt>
+        <dd><bdi>{fmtMoney(row.cover)}</bdi></dd>
+      </dl>
+    </details>
+  {/if}
+{/snippet}
 
 <div class="ww">
   <div class="ww-main">
@@ -1221,12 +1298,38 @@
           </ul>
         {/if}
         <div class="ww-row">
-          <button type="button" class="sh-btn sh-btn-warn" onclick={updateTosplit}>{$t('mission.whowhat.updateSplit')}</button>
+          <button type="button" class="sh-btn sh-btn-warn" onclick={updateTosplit} disabled={updating} aria-busy={updating}>{$t('mission.whowhat.updateSplit')}</button>
           <button type="button" class="sh-btn sh-btn-quiet" onclick={() => (showUpdateSuggestion = false)}>{$t('shop.sp.ww.keepAsIs')}</button>
         </div>
       </section>
     {/if}
 
+    {#if coverFailed}
+      <section class="ww-change" role="alert">
+        <p>{$t('shop.sp.cover.unread')}</p>
+        <div class="ww-row">
+          <button type="button" class="sh-btn sh-btn-warn" onclick={reload}>{$t('project.hamatanot.tryAgain')}</button>
+        </div>
+      </section>
+    {:else if !ready}
+      <div class="ww-wait"><Spinner /></div>
+    {/if}
+
+    {#if ready && steps}
+      <section class="sh-card-2 ww-steps" aria-label={$t('shop.sp.cover.title')}>
+        <CoverBar {steps} format={fmtMoney} />
+      </section>
+    {/if}
+    {#if ready && waitingHours.length > 0}
+      <section class="sh-card-2 ww-steps ww-hours">
+        <p>{$t('shop.sp.cover.hoursWait', { who: waitingLine })}</p>
+        <div class="ww-row">
+          <a class="sh-btn sh-btn-quiet" href="/moach/{$idPr}/votes">{$t('shop.sp.cover.hoursLink')}</a>
+        </div>
+      </section>
+    {/if}
+
+    {#if ready}
     <section class="ww-calc" aria-labelledby="ww-calc-title">
       <div class="ww-calc-head">
         <h2 id="ww-calc-title" class="sh-section-label">{$t('mission.whowhat.calculationTable')}</h2>
@@ -1264,6 +1367,7 @@
                 <dt>{$t('shop.sp.ww.held', { name: $nameOf(data) })}</dt>
                 <dd class="ww-hold"><bdi>{fmtMoney(data.ihave || 0)}</bdi></dd>
               </dl>
+              {@render made(`user:${data.uid}`, data)}
               {#if data.le && data.le.length > 0}
                 <div class="ww-transfers">
                   <span class="ww-muted">{$t('mission.whowhat.giveTo')}</span>
@@ -1291,6 +1395,7 @@
                   <span class="sh-chip sh-chip-ok">{$t('shop.sp.receive', { amount: fmtMoney(r.x) })}</span>
                 {/if}
               </div>
+              {@render made(rikmaKey(r.pid), r)}
               {#if fundersOf(r.pid).length > 0}
                 <span class="ww-muted">{$t('mission.whowhat.fundedBy')} {fundersOf(r.pid).join(', ')}</span>
                 <p class="ww-note">{$t('mission.whowhat.partnerWaits')}</p>
@@ -1341,6 +1446,25 @@
                 {#each partners as r (r.pid)}<td class="sh-num ww-share"><bdi>{fmtMoney(r.x)}</bdi></td>{/each}
                 {#if showPlatformCol}<td class="sh-num ww-plat-cell"><bdi>{fmtMoney(siteShareFinal)}</bdi></td>{/if}
               </tr>
+              {#if covered}
+                {@const people = [
+                  ...ulist.map((u) => ({ who: `user:${u.uid}`, x: u.x, cover: u.cover, ...lineOf(`user:${u.uid}`, u.total) })),
+                  ...partners.map((r) => ({ who: rikmaKey(r.pid), x: r.x, cover: r.cover, ...lineOf(rikmaKey(r.pid), r.total) }))
+                ]}
+                {#each [
+                  { name: $t('shop.sp.cover.ofItCover'), of: (/** @type {typeof people[0]} */ w) => w.cover },
+                  { name: $t('shop.sp.cover.ofItSurplus'), of: (/** @type {typeof people[0]} */ w) => w.x - w.cover },
+                  { name: $t('shop.sp.cover.brought'), of: (/** @type {typeof people[0]} */ w) => w.value },
+                  { name: $t('shop.sp.cover.before'), of: (/** @type {typeof people[0]} */ w) => w.before },
+                  { name: $t('shop.sp.cover.missing'), of: (/** @type {typeof people[0]} */ w) => w.missing }
+                ] as row (row.name)}
+                  <tr>
+                    <th scope="row">{row.name}</th>
+                    {#each people as w (w.who)}<td class="sh-num"><bdi>{fmtMoney(row.of(w))}</bdi></td>{/each}
+                    {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
+                  </tr>
+                {/each}
+              {/if}
               <tr>
                 <th scope="row">{$t('mission.whowhat.myAmount')}</th>
                 {#each ulist as data (data.uid)}<td class="sh-num"><bdi>{fmtMoney(data.ihave || 0)}</bdi></td>{/each}
@@ -1392,6 +1516,7 @@
         </div>
       {/if}
     </section>
+    {/if}
 
     {#if includedSales.length > 0 || openClaims > 0}
       <section class="sh-card ww-included" aria-labelledby="ww-included-title">
@@ -1514,7 +1639,7 @@
       </section>
     {/if}
 
-    {#if availableForNewSplit > 0 && revach > 0 && !hatzaa}
+    {#if splitSales.length > 0 && revach > 0 && !hatzaa && !coverFailed}
       <div class="ww-confirm">
         <button
           type="button"
@@ -1545,13 +1670,19 @@
   .ww-side {
     display: contents;
   }
+  /* The moach layout centres everything; a calculation reads from the start. */
+  .ww-main {
+    text-align: start;
+  }
   .ww-totals {
     order: 1;
   }
   .ww-pending {
     order: 2;
   }
-  .ww-change {
+  .ww-change,
+  .ww-steps,
+  .ww-wait {
     order: 3;
   }
   .ww-calc {
@@ -1818,6 +1949,37 @@
   }
   .ww-hold {
     color: var(--sh-accent-ink);
+  }
+  .ww-steps {
+    padding: 14px;
+  }
+  .ww-hours {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-color: var(--sh-gold);
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .ww-wait {
+    display: flex;
+    justify-content: center;
+    padding: 32px 0;
+  }
+  .ww-parts {
+    font-size: 13px;
+  }
+  .ww-how {
+    font-size: 13px;
+  }
+  .ww-how summary {
+    cursor: pointer;
+    padding: 4px 0;
+    color: var(--sh-accent-ink);
+    font-weight: 600;
+  }
+  .ww-how .ww-rows {
+    padding-top: 6px;
   }
   .ww-transfers {
     display: flex;

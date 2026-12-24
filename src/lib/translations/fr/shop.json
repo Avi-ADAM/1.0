@@ -523,6 +523,30 @@
       "creatorSkipped": "Vous avez choisi de ne pas donner - enregistré à la création du partage.",
       "creatorGives": "Votre contribution ({{amount}}) sera enregistrée à la création du partage.",
       "sent": "Proposition envoyée à la rikma"
+    },
+    "claimsNote": "{{amount}} de plus attendent l’accord de la personne qui détient l’argent et n’entreront dans le partage qu’ensuite.",
+    "cover": {
+      "title": "Couverture et excédent",
+      "rule": "On couvre d’abord ce que chacun a apporté. Ce qui reste se partage selon tout ce que vous avez donné depuis le début.",
+      "cover": "Couverture",
+      "surplus": "Excédent",
+      "short": "Ce revenu couvre {{percent}}% de ce qui manque. Chacun reçoit le même pourcentage, et le reste passe au prochain partage.",
+      "exact": "Ce revenu couvre exactement tout ce qui manquait : il n’y a donc pas d’excédent cette fois.",
+      "over": "Tout ce qui a été investi est couvert. Il reste {{amount}}, partagés selon tout ce que chacun a apporté depuis le début.",
+      "covered": "Tout ce qui a été investi a déjà été couvert par les partages précédents : tout ce revenu est donc un excédent. Il se partage selon tout ce que chacun a apporté depuis le début.",
+      "parts": "{{cover}} de couverture · {{surplus}} d’excédent",
+      "allCover": "Tout est couverture",
+      "allSurplus": "Tout est excédent",
+      "how": "Comment c’est calculé",
+      "brought": "Valeur de tout ce qui a été apporté",
+      "before": "Déjà couvert",
+      "missing": "Manque",
+      "now": "Couvert maintenant",
+      "ofItCover": "Dont couverture",
+      "ofItSurplus": "Dont excédent",
+      "hoursWait": "Des heures attendent l’approbation de la rikma : {{who}}. Si vous partagez maintenant, elles ne seront couvertes qu’au prochain partage.",
+      "hoursLink": "Approuver les heures",
+      "unread": "Nous n’avons pas pu lire ce que les partages précédents ont déjà couvert : il n’y a donc pas encore de chiffres à afficher."
     }
   },
   "pay": {

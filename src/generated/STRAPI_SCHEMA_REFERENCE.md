@@ -2597,6 +2597,7 @@ These are the main content types in the Strapi backend.
 | `codeLicenseOpenYears` | `Maybe<Scalars['Int']['output']>` |
 | `codeLicenseSince` | `Maybe<Scalars['DateTime']['output']>` |
 | `countries` | `Maybe<CuntryRelationResponseCollection>` |
+| `coverOpening` | `Maybe<Scalars['JSON']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `currencyCode` | `Maybe<Scalars['String']['output']>` |
 | `deals` | `Maybe<DealRelationResponseCollection>` |
@@ -3773,8 +3774,8 @@ These are the main content types in the Strapi backend.
 | `note` | `Maybe<Scalars['String']['output']>` |
 | `project` | `Maybe<ProjectEntityResponse>` |
 | `sha256` | `Maybe<Scalars['String']['output']>` |
-| `size` | `Maybe<Scalars['Int']['output']>` |
 | `showTo` | `Maybe<Enum_Spacedoc_Showto>` |
+| `size` | `Maybe<Scalars['Int']['output']>` |
 | `storageKey` | `Maybe<Scalars['String']['output']>` |
 | `tafkidim` | `Maybe<TafkidimEntityResponse>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
@@ -4005,6 +4006,7 @@ These are the main content types in the Strapi backend.
 | Field | Type |
 |-------|------|
 | `closesAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `cover` | `Maybe<Scalars['JSON']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `finished` | `Maybe<Scalars['Boolean']['output']>` |
 | `halukas` | `Maybe<HalukaRelationResponseCollection>` |
@@ -7894,6 +7896,7 @@ Used for creating/updating content.
 | `codeLicenseOpenYears` | `InputMaybe<Scalars['Int']['input']>` |
 | `codeLicenseSince` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `countries` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `coverOpening` | `InputMaybe<Scalars['JSON']['input']>` |
 | `currencyCode` | `InputMaybe<Scalars['String']['input']>` |
 | `deals` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `decisions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
@@ -8697,10 +8700,10 @@ Used for creating/updating content.
 | `note` | `InputMaybe<Scalars['String']['input']>` |
 | `project` | `InputMaybe<Scalars['ID']['input']>` |
 | `sha256` | `InputMaybe<Scalars['String']['input']>` |
+| `showTo` | `InputMaybe<Enum_Spacedoc_Showto>` |
 | `size` | `InputMaybe<Scalars['Int']['input']>` |
 | `storageKey` | `InputMaybe<Scalars['String']['input']>` |
 | `tafkidim` | `InputMaybe<Scalars['ID']['input']>` |
-| `showTo` | `InputMaybe<Enum_Spacedoc_Showto>` |
 | `uploadedBy` | `InputMaybe<Scalars['ID']['input']>` |
 | `url` | `InputMaybe<Scalars['String']['input']>` |
 
@@ -8932,6 +8935,7 @@ Used for creating/updating content.
 | Field | Type |
 |-------|------|
 | `closesAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `cover` | `InputMaybe<Scalars['JSON']['input']>` |
 | `finished` | `InputMaybe<Scalars['Boolean']['input']>` |
 | `halukas` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
 | `hervachti` | `InputMaybe<Array<InputMaybe<ComponentProjectsHervachtiInput>>>` |
@@ -9542,7 +9546,7 @@ Fields: `active`, `and`, `archived`, `createdAt`, `id`, `key`, `locale`, `locali
 Fields: `active`, `and`, `axisKey`, `barcode`, `compareAtPrice`, `createdAt`, `externalKey`, `id`, `matanot`, `matanot_recipe_resources`, `name`, `not`, `optionValues`, `or`, `position`, `price`, `project`, `quant`, `sales`, `sku`, `unlimited`, `updatedAt`, `weightGrams`
 
 #### ProjectFiltersInput
-Fields: `acts`, `addHoursManualy`, `and`, `api_keys`, `askms`, `askms_as`, `asks`, `askwants`, `assistant_sessions`, `city`, `codeLicense`, `codeLicenseOpenYears`, `codeLicenseSince`, `countries`, `createdAt`, `currencyCode`, `deals`, `decisions`, `deffinitions`, `descripFor`, `discordlink`, `dormancyDays`, `drivelink`, `fblink`, `finiapruvals`, `finnishedM72HForDecline`, `finnishedMAllApruve`, `finnished_missions`, `formerSlugs`, `forums`, `githublink`, `haamadapruvs`, `haamadas`, `halukas`, `halukas_recive`, `id`, `isMachzikim`, `isMachzikimPublik`, `isOt`, `isPlatform`, `joinPolicy`, `leadSettings`, `leads`, `linkToWebsite`, `locale`, `localizations`, `location`, `look`, `maaps`, `machshirs`, `mashaabims`, `mashabetahaliches`, `mashabetahaliches_owned`, `matanotofs`, `mesimabetahaliches`, `missions`, `newMeMissionOuto72ho`, `newOpenMissionAllApruve`, `newOpenMotoAfter72hoursWithnono`, `newmeOpenAllapruve`, `not`, `open_mashaabims`, `open_missions`, `opportunities`, `or`, `outreaches`, `pendms`, `pledges`, `pmashes`, `pmashes_as`, `projectName`, `project_plan_boards`, `project_repos`, `promoPolicy`, `promotions`, `publicDescription`, `publishedAt`, `ratson_proposals`, `ratsons_offered`, `resource_bookings`, `restime`, `rikma_events`, `rikmashes`, `rikmashes_owned`, `sales`, `sales_source`, `sheirutpends`, `sheiruts`, `sheiruts_sourced`, `shiftCloseOffsetHours`, `shiftCycleDays`, `shiftDraftWindowHours`, `shift_plans`, `shipping`, `site_share_contributions`, `slug`, `space_docs`, `spirit`, `splitRule`, `sps`, `stakes_held`, `stakes_hosted`, `stipendDefaultCostShare`, `stipendDefaultRate`, `stipendPolicy`, `stipend_payments`, `stipend_pledges`, `stipend_programs`, `supportPage`, `tafkidims`, `timeToP`, `timerOnlyTOrAlsoManuallyF`, `timers`, `tosplits`, `totalinyearone`, `totalinyearsec`, `totalmaxyearone`, `totalmaxyearsec`, `totalminyearone`, `totalminyearsec`, `twiterlink`, `updatedAt`, `user_1s`, `usersOfP`, `vallues`, `watsapplink`, `welcom_tops`, `work_ways`, `zohars`
+Fields: `acts`, `addHoursManualy`, `and`, `api_keys`, `askms`, `askms_as`, `asks`, `askwants`, `assistant_sessions`, `city`, `codeLicense`, `codeLicenseOpenYears`, `codeLicenseSince`, `countries`, `coverOpening`, `createdAt`, `currencyCode`, `deals`, `decisions`, `deffinitions`, `descripFor`, `discordlink`, `dormancyDays`, `drivelink`, `fblink`, `finiapruvals`, `finnishedM72HForDecline`, `finnishedMAllApruve`, `finnished_missions`, `formerSlugs`, `forums`, `githublink`, `haamadapruvs`, `haamadas`, `halukas`, `halukas_recive`, `id`, `isMachzikim`, `isMachzikimPublik`, `isOt`, `isPlatform`, `joinPolicy`, `leadSettings`, `leads`, `linkToWebsite`, `locale`, `localizations`, `location`, `look`, `maaps`, `machshirs`, `mashaabims`, `mashabetahaliches`, `mashabetahaliches_owned`, `matanotofs`, `mesimabetahaliches`, `missions`, `newMeMissionOuto72ho`, `newOpenMissionAllApruve`, `newOpenMotoAfter72hoursWithnono`, `newmeOpenAllapruve`, `not`, `open_mashaabims`, `open_missions`, `opportunities`, `or`, `outreaches`, `pendms`, `pledges`, `pmashes`, `pmashes_as`, `projectName`, `project_plan_boards`, `project_repos`, `promoPolicy`, `promotions`, `publicDescription`, `publishedAt`, `ratson_proposals`, `ratsons_offered`, `resource_bookings`, `restime`, `rikma_events`, `rikmashes`, `rikmashes_owned`, `sales`, `sales_source`, `sheirutpends`, `sheiruts`, `sheiruts_sourced`, `shiftCloseOffsetHours`, `shiftCycleDays`, `shiftDraftWindowHours`, `shift_plans`, `shipping`, `site_share_contributions`, `slug`, `space_docs`, `spirit`, `splitRule`, `sps`, `stakes_held`, `stakes_hosted`, `stipendDefaultCostShare`, `stipendDefaultRate`, `stipendPolicy`, `stipend_payments`, `stipend_pledges`, `stipend_programs`, `supportPage`, `tafkidims`, `timeToP`, `timerOnlyTOrAlsoManuallyF`, `timers`, `tosplits`, `totalinyearone`, `totalinyearsec`, `totalmaxyearone`, `totalmaxyearsec`, `totalminyearone`, `totalminyearsec`, `twiterlink`, `updatedAt`, `user_1s`, `usersOfP`, `vallues`, `watsapplink`, `welcom_tops`, `work_ways`, `zohars`
 
 #### ProjectPlanBoardFiltersInput
 Fields: `ai_meta`, `and`, `createdAt`, `creator`, `descrip`, `expandedAt`, `forums`, `id`, `items`, `not`, `or`, `order`, `origin`, `project`, `publishedAt`, `rationale`, `revisionNote`, `sourceText`, `status`, `title`, `updatedAt`
@@ -9668,7 +9672,7 @@ Fields: `act`, `actt`, `and`, `ask`, `askm`, `askwant`, `createdAt`, `date`, `de
 Fields: `activeMesimabetahalich`, `acts`, `and`, `appruved`, `createdAt`, `finiapruvals`, `finnish`, `forApruve`, `id`, `isActive`, `locale`, `localizations`, `mashabetahalich`, `mesimabetahalich`, `not`, `or`, `project`, `rate`, `saveLinks`, `saveText`, `saved`, `start`, `timegrama`, `timers`, `totalHours`, `updatedAt`, `users_permissions_user`, `votes`
 
 #### TosplitFiltersInput
-Fields: `and`, `closesAt`, `createdAt`, `finished`, `halukas`, `hervachti`, `id`, `locale`, `localizations`, `name`, `not`, `or`, `planState`, `prectentage`, `project`, `publishedAt`, `ratson_proposal`, `sales`, `sheiruts`, `siteShareHalukas`, `site_share_contributions`, `split_origin`, `timegrama`, `trigger`, `updatedAt`, `vots`, `whynow`
+Fields: `and`, `closesAt`, `cover`, `createdAt`, `finished`, `halukas`, `hervachti`, `id`, `locale`, `localizations`, `name`, `not`, `or`, `planState`, `prectentage`, `project`, `publishedAt`, `ratson_proposal`, `sales`, `sheiruts`, `siteShareHalukas`, `site_share_contributions`, `split_origin`, `timegrama`, `trigger`, `updatedAt`, `vots`, `whynow`
 
 #### TranslateFiltersInput
 Fields: `amort`, `amortf`, `amorth`, `amorts`, `amortt`, `and`, `createdAt`, `email`, `from`, `id`, `lang`, `name`, `not`, `notes`, `or`, `publishedAt`, `updatedAt`
@@ -10466,11 +10470,11 @@ Wrapper types for GraphQL responses.
 - **Enum_Sitesharecontribution_Des_Status**: 
 - **Enum_Sitesharecontribution_Direction**: 
 - **Enum_Spacedoc_Kind**: 
+- **Enum_Spacedoc_Showto**: 
 - **Enum_Sp_Availability**: 
 - **Enum_Sp_Granularity**: 
 - **Enum_Sp_Kindof**: 
 - **Enum_Sp_Offerscope**: 
-- **Enum_Spacedoc_Showto**: 
 - **Enum_Stipendpayment_Confirmedby**: 
 - **Enum_Stipendpayment_Mode**: 
 - **Enum_Stipendpayment_Status**: 
@@ -10513,7 +10517,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 26739 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 26745 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

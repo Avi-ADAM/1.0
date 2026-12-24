@@ -54,6 +54,11 @@ function strapiWith(tosplit: any) {
     calls.push([qid, vars]);
     if (qid === 'getTosplitForUpdate') return { data: { tosplit: { data: tosplit } } };
     if (qid === '69createHaluka') return { data: { createHaluka: { data: { id: `new-${calls.length}` } } } };
+    // The books: s1 is linked to this proposal, s2 came in since.
+    if (qid === 'splitRunFinancials') {
+      const sale = (id: string, own: boolean) => ({ id, attributes: { in: 50, pending: own, tosplits: { data: own ? [{ id: '9' }] : [] } } });
+      return { data: { project: { data: { attributes: { sales: { data: [sale('s1', true), sale('s2', false)] } } } } } };
+    }
     return { data: {} };
   });
   return { strapi: { execute }, calls };

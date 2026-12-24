@@ -15,6 +15,7 @@
  */
 
 import { applyTosplitApproval, hervachDeltasFrom, type TosplitStrapi, type TosplitVote } from './applyTosplitApproval';
+import { booksOf, coveredForRun } from './coverFirst';
 import { planAutoSplit, type AutoSplitPlan } from '$lib/haluka/autoSplit';
 import { isPeriodic, nextSplitAt, normalizeSplitRule, ruleOf, type SplitRule } from '$lib/haluka/splitRule';
 import { computeSiteShare } from '$lib/revenue/computeSiteShare';
@@ -319,16 +320,10 @@ export async function runPlannedSplit(
     return { outcome: 'cancelled', projectId: plan.projectId };
   }
 
-  const users = (p.user_1s?.data ?? []).map((u: any) => ({ id: String(u.id), attributes: { username: u.attributes?.username ?? '' } }));
-  const auto = planAutoSplit({
-    users,
-    fmiData: p.finnished_missions?.data ?? [],
-    rikmashes: p.rikmashes?.data ?? [],
-    stipendPayments: p.stipend_payments?.data ?? [],
-    sales: (p.sales?.data ?? []).map((s: any) => ({ id: s.id, attributes: s.attributes ?? {} })),
-    closesAt,
-    ownTosplitId: plan.id
-  });
+  // An agreed-date split runs on the day's numbers, by the day's rule: what it
+  // was proposed with does not count against it.
+  const covered = await coveredForRun(run, plan.projectId, plan.id);
+  const auto = planAutoSplit({ ...booksOf(p), closesAt, ownTosplitId: plan.id, covered: covered ?? undefined });
 
   // From now, not from closesAt: a run that fired late (the clock was down)
   // must not leave a trail of past dates that would all fire at once.
@@ -375,6 +370,7 @@ export async function runPlannedSplit(
     data: {
       halukas: halukaIds,
       hervachti: auto.hervachti,
+      ...(covered ? { cover: auto.cover } : {}),
       sales: auto.saleIds,
       planState: 'ran',
       closesAt: closesAt.toISOString()

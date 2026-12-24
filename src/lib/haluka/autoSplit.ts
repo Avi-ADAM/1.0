@@ -9,6 +9,7 @@
  */
 
 import { givesToMember, splitPreview, type PreviewContribution, type PreviewStipend, type PreviewUser } from '$lib/revenue/splitPreview';
+import type { CoverRecord } from '$lib/revenue/covered';
 
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 
@@ -44,6 +45,8 @@ export type AutoSplitPlan = {
   saleIds: string[];
   transfers: AutoSplitTransfer[];
   hervachti: AutoSplitHervach[];
+  /** For `Tosplit.cover`. Meaningful only where `covered` was given. */
+  cover: CoverRecord;
 };
 
 const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -51,10 +54,10 @@ const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 /**
  * A sale enters a split only when it is effective (its holder consented —
  * `holderStatus` `open` is still a claim), not yet split, and not already in
- * another proposal. `ownTosplitId` lets the run count the sales its own
- * proposal (an agreed-date split) had already linked.
+ * another proposal. `ownTosplitId` lets a split count the sales it had already
+ * linked itself.
  */
-export function eligibleSale(sale: AutoSplitSale, closesAt: Date, ownTosplitId?: string | null): boolean {
+export function freeSale(sale: AutoSplitSale, ownTosplitId?: string | null): boolean {
   const a = sale.attributes ?? ({} as AutoSplitSale['attributes']);
   if (a.holderStatus === 'open') return false;
   if (a.splited) return false;
@@ -62,7 +65,13 @@ export function eligibleSale(sale: AutoSplitSale, closesAt: Date, ownTosplitId?:
   const own = ownTosplitId != null ? String(ownTosplitId) : null;
   const foreign = links.filter((id) => id !== own);
   if (foreign.length > 0) return false;
-  if (a.pending && !(own && links.includes(own))) return false;
+  return !(a.pending && !(own && links.includes(own)));
+}
+
+/** A free sale the scheduled run takes: money that came in by the closing instant. */
+export function eligibleSale(sale: AutoSplitSale, closesAt: Date, ownTosplitId?: string | null): boolean {
+  if (!freeSale(sale, ownTosplitId)) return false;
+  const a = sale.attributes;
   if (a.date) {
     const d = new Date(a.date);
     if (!Number.isNaN(d.getTime()) && d.getTime() > closesAt.getTime()) return false;
@@ -78,10 +87,13 @@ export function planAutoSplit(input: {
   sales: readonly AutoSplitSale[];
   closesAt: Date;
   ownTosplitId?: string | null;
+  /** What earlier splits covered (`coveredBefore`). */
+  covered?: Readonly<Record<string, number>>;
 }): AutoSplitPlan {
   const sales = input.sales.filter((s) => eligibleSale(s, input.closesAt, input.ownTosplitId));
-  const { revach, rows } = splitPreview({
+  const { revach, rows, cover } = splitPreview({
     users: input.users,
+    covered: input.covered,
     fmiData: input.fmiData,
     rikmashes: input.rikmashes,
     stipendPayments: input.stipendPayments,
@@ -111,5 +123,5 @@ export function planAutoSplit(input: {
       nirsham: false as const
     }));
 
-  return { revach: round2(revach), saleIds: sales.map((s) => String(s.id)), transfers, hervachti };
+  return { revach: round2(revach), saleIds: sales.map((s) => String(s.id)), transfers, hervachti, cover };
 }

@@ -76,6 +76,16 @@ describe('approveHaluka — finalizing a split', () => {
   });
 });
 
+/** The rikma's books the server checks a split against: two free sales, and the transfers as they were asked for. */
+const booksRead = (qid: string, vars: any) => {
+  if (qid === 'splitRunFinancials') {
+    const sale = (id: string) => ({ id, attributes: { in: 250, users_permissions_user: { data: { id: '256' } } } });
+    return { data: { project: { data: { attributes: { sales: { data: [sale('104'), sale('105')] } } } } } };
+  }
+  if (qid === 'splitLegsRead') return { data: { halukas: { data: vars.ids.map((id: string) => ({ id, attributes: { amount: 1 } })) } } };
+  return null;
+};
+
 /** Raw GraphQL, as the quorum reads it: no rikma holds a share in this one. */
 const noPartners = async () => ({ ok: true, json: async () => ({ data: { rikmaStakes: { data: [] } } }) });
 
@@ -102,7 +112,7 @@ describe('createTosplit — the writes that belong to the proposal (B9)', () => 
       if (qid === '70.5createTosplit') return { data: { createTosplit: { data: { id: '31' } } } };
       if (qid === 'saleClaimProjectInfo')
         return { data: { project: { data: { attributes: { restime, user_1s: { data: members.map((id) => ({ id })) } } } } } };
-      return { data: {} };
+      return booksRead(qid, vars) ?? { data: {} };
     };
     return { strapi: { execute }, calls };
   }
@@ -163,7 +173,7 @@ describe('createTosplit — a rikma of one closes its split at once (B1)', () =>
         case '167getUserHervachti':
           return { data: { usersPermissionsUser: { data: { attributes: { hervachti: opts.hervachti ?? 100 } } } } };
         default:
-          return { data: {} };
+          return booksRead(qid, vars) ?? { data: {} };
       }
     };
     return { strapi: { execute }, calls };

@@ -135,7 +135,9 @@
     "partnerRikma": "Rikma asociada",
     "partnerWaits": "El dinero llega a la rikma a través de uno de sus miembros, cuando el reparto se apruebe y alguno se haga cargo.",
     "partnerFailed": "No pudimos registrar la parte de {{name}}, así que el reparto no se envió. Actualiza la página e inténtalo de nuevo.",
-    "transferFailed": "No pudimos registrar la transferencia de {{from}} a {{to}}, así que el reparto no se envió. Pulsa el botón otra vez para reintentarlo."
+    "transferFailed": "No pudimos registrar la transferencia de {{from}} a {{to}}, así que el reparto no se envió. Pulsa el botón otra vez para reintentarlo.",
+    "numbersMoved": "Las cifras cambiaron desde que se abrió esta pantalla y las hemos actualizado aquí. Revísalas y envía de nuevo.",
+    "updateFailed": "No pudimos actualizar la propuesta. Recarga la página y comprueba qué se guardó antes de volver a intentarlo."
   },
   "actsTable": {
     "newTask": "Nueva tarea",

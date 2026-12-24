@@ -63,14 +63,19 @@
     };
   });
 
+  /** Read the rikma's books into the store. False when they did not arrive. */
+  async function readFinancials() {
+    const res = await sendToSer({ pid: projectId }, 'getProjectFinancials', null, null, false, fetch);
+    const books = res?.data?.project?.data?.attributes;
+    if (books) moachStore.updateProjectData(projectId, 'financials', books);
+    return !!books;
+  }
+
   onMount(async () => {
     if (!moachStore.isDataFresh(projectId, 'financials')) {
       loading = true;
       try {
-        const res = await sendToSer({ pid: projectId }, 'getProjectFinancials', null, null, false, fetch);
-        if (res?.data?.project?.data?.attributes) {
-          moachStore.updateProjectData(projectId, 'financials', res.data.project.data.attributes);
-        }
+        await readFinancials();
       } finally {
         loading = false;
       }
@@ -104,6 +109,7 @@
       rikmashes={financials.rikmashes?.data || []}
       salee={financials.sales?.data || []}
       stipendPayments={financials.stipend_payments?.data || []}
+      refresh={readFinancials}
       restime={base?.restime}
       projectUsers={base?.user_1s?.data || []}
       bmiData={financials.matanotofs?.data || []}

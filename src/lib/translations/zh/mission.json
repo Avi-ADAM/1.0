@@ -134,7 +134,9 @@
     "partnerRikma": "伙伴里克玛",
     "partnerWaits": "分配获批并有成员接手后，这笔钱会经由该成员转给里克玛。",
     "partnerFailed": "无法记录 {{name}} 的份额，因此分配方案未发送。请刷新页面后重试。",
-    "transferFailed": "无法记录从 {{from}} 到 {{to}} 的转账，因此分配方案未发送。请再次点击按钮重试。"
+    "transferFailed": "无法记录从 {{from}} 到 {{to}} 的转账，因此分配方案未发送。请再次点击按钮重试。",
+    "numbersMoved": "打开此页面后数字有变化，我们已在这里更新。请查看后重新发送。",
+    "updateFailed": "无法更新提案。请刷新页面，确认已保存的内容，然后再试。"
   },
   "actsTable": {
     "newTask": "新待办",

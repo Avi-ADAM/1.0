@@ -64,6 +64,6 @@ describe('planAutoSplit', () => {
 
   it('has nothing to do when nothing was sold', () => {
     const plan = planAutoSplit({ users, fmiData, sales: [], closesAt });
-    expect(plan).toEqual({ revach: 0, saleIds: [], transfers: [], hervachti: [] });
+    expect(plan).toEqual({ revach: 0, saleIds: [], transfers: [], hervachti: [], cover: {} });
   });
 });

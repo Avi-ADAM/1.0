@@ -48,7 +48,7 @@ describe('a split with a partner rikma', () => {
       rikmashes: [partnerResource('77', 400, 'Site')],
       sales: [sale('1', 1000)]
     });
-    expect(partners).toEqual([{ pid: '77', projectName: 'Site', p: 40, x: 400 }]);
+    expect(partners).toEqual([{ pid: '77', projectName: 'Site', p: 40, x: 400, cover: 400 }]);
     expect(rows.map((r) => r.x)).toEqual([400, 200]);
     expect(rows[0].le).toEqual([
       { toId: 'rikma:77', toName: 'Site', toProject: '77', amount: 400 },

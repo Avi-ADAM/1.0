@@ -9,6 +9,10 @@
  * And what a press does when a transfer cannot be written: the split used to go
  * to the vote without it, telling the rikma what a member earned and paying
  * them nothing.
+ *
+ * And the money itself: the split divides the sales it sends and no other, by
+ * what earlier splits covered (docs/inprogress/PLAN_COVER_THEN_SURPLUS.md §7.1),
+ * from the books as they are when the button is pressed.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, waitFor, fireEvent } from '@testing-library/svelte';
@@ -58,7 +62,6 @@ const props = (over: Record<string, unknown> = {}) => ({
   fmiData: [work('1', 400), work('2', 200)],
   rikmashes: [partnerResource(400)],
   salee: [sale('11', '1', 1000)],
-  allin: 1000,
   trili: [],
   restime: 'feh',
   ...over
@@ -132,6 +135,185 @@ describe('split screen with a partner rikma', () => {
     await waitFor(() => expect(executeAction.mock.calls.some(([k]) => k === 'createStakeTransfer')).toBe(true));
     await new Promise((r) => setTimeout(r, 20));
     expect(executeAction.mock.calls.some(([k]) => k === 'createTosplit' || k === 'createHaluka')).toBe(false);
+  });
+});
+
+describe('the money a split divides', () => {
+  const calls = (key: string) => executeAction.mock.calls.filter(([k]) => k === key).map(([, p]) => p);
+  const two = (over: Record<string, unknown> = {}) => props({ rikmashes: [], fmiData: [work('1', 500), work('2', 500)], ...over });
+  const odd = (id: string, attributes: Record<string, unknown>) => ({ id, attributes: { ...sale(id, '1', 700).attributes, ...attributes } });
+  const toSplit = (c: HTMLElement) => c.querySelector('.ww-tot-gold strong')!.textContent;
+
+  /** A server that answers `covered`, and says `split` to a proposal. */
+  function server({ covered = null, waiting = [], split }: { covered?: unknown; waiting?: unknown[]; split?: unknown } = {}) {
+    let next = 100;
+    executeAction.mockImplementation(async (key: string) => {
+      if (key === 'getSplitCover') return { success: true, data: { covered, cover: null, waiting } };
+      if (key === 'createHaluka') return { success: true, data: { createHaluka: { data: { id: String(next++) } } } };
+      if (key === 'createTosplit') return split ?? { success: true, data: { createTosplit: { data: { id: '900' } } } };
+      return { success: true, data: { configured: false } };
+    });
+  }
+
+  it('counts only the sales it sends: not a claim, not a sale of another split, not one already divided', async () => {
+    server();
+    const { container } = render(
+      Whowhat,
+      two({
+        salee: [
+          sale('11', '1', 1000),
+          odd('12', { holderStatus: 'open' }),
+          odd('13', { tosplits: { data: [{ id: '5' }] } }),
+          odd('14', { pending: true }),
+          odd('15', { splited: true })
+        ]
+      })
+    );
+    await fireEvent.click(await confirmButton(container));
+    await waitFor(() => expect(calls('createTosplit')).toHaveLength(1));
+    expect(toSplit(container)).toBe('1000');
+    const { sales, hervachti } = calls('createTosplit')[0].data;
+    expect(sales).toEqual([11]);
+    expect(hervachti.map((h: any) => h.amount)).toEqual([500, 500]);
+    expect(calls('createHaluka').map((p) => p.data.amount)).toEqual([500]);
+  });
+
+  it('covers first where the rikma goes by it, and says how much of each share is cover', async () => {
+    // noa was covered in full, yossi for 100 of 500: 400 to yossi, and 600 left for both.
+    server({ covered: { 'user:1': 500, 'user:2': 100 }, waiting: [{ uid: '2', amount: 1200 }] });
+    const { container } = render(Whowhat, two());
+    await waitFor(() => expect(container.querySelectorAll('.ww-card')).toHaveLength(2));
+    const [noa, yossi] = [...container.querySelectorAll('.ww-card')].map((c) => c.textContent);
+    expect(noa).toContain('shop.sp.cover.allSurplus');
+    expect(yossi).toContain('shop.sp.cover.parts 400 300');
+    expect(container.querySelector('.ww-steps')!.textContent).toContain('shop.sp.cover.over 600');
+    expect(container.textContent).toContain('shop.sp.cover.hoursWait yossi · 1200');
+    await fireEvent.click(await confirmButton(container));
+    await waitFor(() => expect(calls('createTosplit')).toHaveLength(1));
+    expect(calls('createTosplit')[0].data.hervachti.map((h: any) => h.amount)).toEqual([300, 700]);
+  });
+
+  it('by the shares alone, the screen says nothing about cover', async () => {
+    server();
+    const { container } = render(Whowhat, two());
+    await waitFor(() => expect(container.querySelectorAll('.ww-card')).toHaveLength(2));
+    expect(container.textContent).not.toContain('shop.sp.cover');
+  });
+
+  it('shows no numbers and proposes nothing until it knows what was covered', async () => {
+    executeAction.mockImplementation(async (key: string) => (key === 'getSplitCover' ? { success: false } : { success: true, data: {} }));
+    const { container } = render(Whowhat, two());
+    await waitFor(() => expect(container.textContent).toContain('shop.sp.cover.unread'));
+    expect(container.querySelectorAll('.ww-card')).toHaveLength(0);
+    expect(container.textContent).not.toContain('mission.whowhat.confirmSplit');
+
+    server();
+    await fireEvent.click([...container.querySelectorAll('button')].find((b) => b.textContent === 'project.hamatanot.tryAgain')!);
+    await confirmButton(container);
+  });
+
+  it('the books moved under the open screen: shows the new numbers and writes nothing until the next press', async () => {
+    server();
+    let books = two();
+    const refresh = vi.fn(async () => {
+      await view.rerender(books);
+      return true;
+    });
+    const view = render(Whowhat, { ...books, refresh });
+    const button = await confirmButton(view.container);
+
+    books = two({ salee: [sale('11', '1', 1000), sale('12', '2', 200)] });
+    await fireEvent.click(button);
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('mission.whowhat.numbersMoved', expect.anything()));
+    expect(toSplit(view.container)).toBe('1200');
+    expect(calls('createHaluka')).toHaveLength(0);
+    expect(calls('createTosplit')).toHaveLength(0);
+
+    await fireEvent.click(await confirmButton(view.container));
+    await waitFor(() => expect(calls('createTosplit')).toHaveLength(1));
+    expect(calls('createTosplit')[0].data.sales).toEqual([11, 12]);
+  });
+
+  it('someone proposed meanwhile: the screen turns to their proposal and does not add a second one', async () => {
+    server();
+    let books = two();
+    const refresh = vi.fn(async () => {
+      await view.rerender(books);
+      return true;
+    });
+    const view = render(Whowhat, { ...books, refresh });
+    const button = await confirmButton(view.container);
+    books = two({
+      salee: [odd('11', { in: 1000, pending: true, tosplits: { data: [{ id: '30' }] } })],
+      trili: [{ id: '30', attributes: { sales: { data: [{ id: '11' }] }, halukas: { data: [] }, vots: [], hervachti: [] } }]
+    });
+    await fireEvent.click(button);
+    await waitFor(() => expect(view.container.textContent).toContain('shop.sp.ww.pendingTitle'));
+    expect(view.container.textContent).not.toContain('mission.whowhat.confirmSplit');
+    expect(calls('createTosplit')).toHaveLength(0);
+  });
+
+  it('refused by the server because the numbers changed: says so, and the button opens again', async () => {
+    server({ split: { success: false, error: { code: 'SPLIT_CHANGED', message: 'x' } } });
+    const { container } = render(Whowhat, two());
+    await fireEvent.click(await confirmButton(container));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('mission.whowhat.numbersMoved', expect.anything()));
+    await confirmButton(container);
+  });
+});
+
+describe('a standing proposal', () => {
+  const calls = (key: string) => executeAction.mock.calls.filter(([k]) => k === key).map(([, p]) => p);
+  /** Proposed when only sale 11 was in; 12 came since, 13 is a claim. */
+  const standing = () =>
+    props({
+      rikmashes: [],
+      fmiData: [work('1', 500), work('2', 500)],
+      salee: [
+        { id: '11', attributes: { ...sale('11', '1', 1000).attributes, pending: true, tosplits: { data: [{ id: '30' }] } } },
+        sale('12', '1', 200),
+        { id: '13', attributes: { ...sale('13', '1', 700).attributes, holderStatus: 'open' } }
+      ],
+      trili: [
+        {
+          id: '30',
+          attributes: {
+            sales: { data: [{ id: '11' }] },
+            halukas: { data: [{ id: '100', attributes: { amount: 500, confirmed: false, usersend: by('1'), userrecive: by('2') } }] },
+            vots: [{ what: true, users_permissions_user: by('1') }],
+            hervachti: [
+              { users_permissions_user: by('1'), amount: 500 },
+              { users_permissions_user: by('2'), amount: 500 }
+            ]
+          }
+        }
+      ]
+    });
+  const update = (c: HTMLElement) =>
+    waitFor(() => {
+      const b = [...c.querySelectorAll('button')].find((x) => x.textContent === 'mission.whowhat.updateSplit');
+      expect(b).toBeTruthy();
+      return b!;
+    });
+
+  it('is updated with the sale that came in, and with no money of a claim', async () => {
+    executeAction.mockImplementation(async () => ({ success: true, data: {} }));
+    const { container } = render(Whowhat, standing());
+    await fireEvent.click(await update(container));
+    await waitFor(() => expect(calls('updateTosplitProposal')).toHaveLength(1));
+    const sent = calls('updateTosplitProposal')[0];
+    expect(sent.newSaleIds).toEqual(['12']);
+    expect(sent.hervachti.map((h: any) => h.amount)).toEqual([600, 600]);
+    expect(calls('getSplitCover')[0]).toMatchObject({ tosplitId: '30' });
+  });
+
+  it('says it when the update did not go through', async () => {
+    executeAction.mockImplementation(async (key: string) =>
+      key === 'updateTosplitProposal' ? { success: false, error: { code: 'STRAPI_ERROR' } } : { success: true, data: {} }
+    );
+    const { container } = render(Whowhat, standing());
+    await fireEvent.click(await update(container));
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('mission.whowhat.updateFailed'));
   });
 });
 

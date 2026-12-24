@@ -25,6 +25,8 @@ import { applyTosplitApproval, hervachDeltasFrom } from '$lib/server/haluka/appl
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { quorumIds } from '$lib/server/stake/quorum';
+import { checkedCover, readLegs } from '$lib/server/haluka/coverFirst';
+import { runAs } from '$lib/server/haluka/splitSchedule';
 
 /** Read the rikma's members and restime. `null` when the read itself failed. */
 async function readRikma(strapi: any, pid: string, context: any) {
@@ -57,6 +59,10 @@ async function readRikma(strapi: any, pid: string, context: any) {
  * members sign the split too (PLAN_RIKMA_AS_PARTNER §2.1), so the proposal waits for
  * them and its clock like any other.
  *
+ * What each one was covered is the server's own computation, never the
+ * client's: `checkedCover` refuses numbers the rikma's books do not give
+ * (PLAN_COVER_THEN_SURPLUS §4).
+ *
  * Returns the raw `70.5createTosplit` result, as the qid did (callers read
  * `data.createTosplit.data.id`), plus `soloClosed: true` when it was closed.
  */
@@ -83,11 +89,19 @@ const createTosplitHandler: ActionExecutionHandler = async (params, context, { s
     );
   }
 
-  const created = await strapi.execute('70.5createTosplit', { data: params.data }, context.jwt, context.fetch);
+  const saleIds: string[] = (params.data?.sales ?? []).map((s: unknown) => String(s));
+  const service = runAs(strapi, context.fetch);
+  const cover = await checkedCover(service, {
+    projectId: pid,
+    saleIds,
+    hervachti: params.data?.hervachti ?? [],
+    legs: () => readLegs(service, halukas)
+  });
+  const { cover: _sent, ...data } = params.data;
+  const created = await strapi.execute('70.5createTosplit', { data: cover ? { ...data, cover } : data }, context.jwt, context.fetch);
   const tosplitId = created?.data?.createTosplit?.data?.id;
   if (!tosplitId) return created;
 
-  const saleIds: string[] = (params.data?.sales ?? []).map((s: unknown) => String(s));
   for (const saleId of saleIds) {
     try {
       await strapi.execute(

@@ -134,7 +134,9 @@
     "partnerRikma": "Rikma partenaire",
     "partnerWaits": "L’argent arrive à la rikma par l’un de ses membres, une fois la répartition approuvée et dès que l’un d’eux s’en charge.",
     "partnerFailed": "Nous n’avons pas pu inscrire la part de {{name}}, la répartition n’a donc pas été envoyée. Actualisez la page et réessayez.",
-    "transferFailed": "Nous n’avons pas pu inscrire le virement de {{from}} à {{to}}, la répartition n’a donc pas été envoyée. Appuyez de nouveau sur le bouton pour réessayer."
+    "transferFailed": "Nous n’avons pas pu inscrire le virement de {{from}} à {{to}}, la répartition n’a donc pas été envoyée. Appuyez de nouveau sur le bouton pour réessayer.",
+    "numbersMoved": "Les chiffres ont changé depuis l’ouverture de cet écran, et nous les avons mis à jour ici. Relisez-les et renvoyez.",
+    "updateFailed": "Nous n’avons pas pu mettre à jour la proposition. Actualisez la page et vérifiez ce qui a été enregistré avant de réessayer."
   },
   "actsTable": {
     "newTask": "Nouvelle tâche",

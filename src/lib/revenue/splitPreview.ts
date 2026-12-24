@@ -17,6 +17,8 @@
 import { memberShares, partnersIn, rikmaKey } from './memberShares';
 import { matchTransfers } from './matchTransfers';
 import { shareIncome } from './coverSplit';
+import type { CoverSteps } from './coverView';
+import { coverRecord, type CoverRecord } from './covered';
 
 type Rel = { data?: { id?: string | number | null } | null } | null | undefined;
 
@@ -50,6 +52,8 @@ export type PreviewRow = {
   ihave: number;
   /** Their fair share of what is being split. */
   x: number;
+  /** How much of `x` covers what they brought; the rest is their part of the surplus. */
+  cover: number;
   /** Surplus to hand on. */
   noten: number;
   /** Deficit to receive. */
@@ -63,6 +67,8 @@ export type PreviewPartner = {
   p: number;
   /** Its share of what is being split. */
   x: number;
+  /** How much of `x` covers what it brought. */
+  cover: number;
 };
 
 const idOf = (r: Rel) => r?.data?.id;
@@ -73,10 +79,22 @@ export function splitPreview(input: {
   rikmashes?: readonly PreviewContribution[];
   stipendPayments?: readonly PreviewStipend[];
   sales: readonly PreviewSale[];
-}): { revach: number; rows: PreviewRow[]; partners: PreviewPartner[] } {
-  const { users, fmiData = [], rikmashes = [], stipendPayments = [], sales } = input;
+  /** What earlier splits covered (`coveredBefore`). Without it the money goes by the shares alone. */
+  covered?: Readonly<Record<string, number>>;
+}): {
+  revach: number;
+  rows: PreviewRow[];
+  partners: PreviewPartner[];
+  /** What the split writes down (`Tosplit.cover`); its amounts add up to `revach`. */
+  cover: CoverRecord;
+  /** What everyone was missing, and how the money went: to cover it, and beyond it. */
+  steps: CoverSteps;
+} {
+  const { users, fmiData = [], rikmashes = [], stipendPayments = [], sales, covered } = input;
   const unsplit = sales.filter((s) => !s.attributes.splited);
-  // whowhat's `allin`: every unsplit sale, whoever holds it.
+  // Every unsplit sale, whoever holds it. The caller passes only sales that may
+  // go into a split (`freeSale`): money counted here and not linked to the
+  // split would be divided again by the next one.
   const revach = unsplit.reduce((t, s) => t + Number(s.attributes.in ?? 0), 0);
 
   // cal(): what each member holds.
@@ -98,13 +116,14 @@ export function splitPreview(input: {
     stipendPayments,
     partners: partnersIn(rikmashes)
   });
-  const share = shareIncome(revach, value);
+  const share = shareIncome(revach, value, covered);
   const rows: PreviewRow[] = value.rows.map(({ uid, username, p }) => ({
     uid,
     username,
     p,
     ihave: dictidi[uid] || 0,
     x: 0,
+    cover: 0,
     noten: 0,
     meca: 0,
     le: []
@@ -112,7 +131,9 @@ export function splitPreview(input: {
 
   // distribute(): fair share → surplus / deficit → greedy matching.
   for (const r of rows) {
-    r.x = share.ofMember(r.uid).amount;
+    const mine = share.ofMember(r.uid);
+    r.x = mine.amount;
+    r.cover = mine.cover;
     const surplus = r.ihave - r.x;
     if (surplus < -0.000001) {
       r.meca = -surplus;
@@ -124,7 +145,10 @@ export function splitPreview(input: {
   }
   const partners: PreviewPartner[] = value.partnerRows
     .filter((r) => r.total > 0)
-    .map((r) => ({ pid: String(r.pid), projectName: r.projectName, p: r.p, x: share.ofPartner(r.pid).amount }));
+    .map((r) => {
+      const { amount, cover } = share.ofPartner(r.pid);
+      return { pid: String(r.pid), projectName: r.projectName, p: r.p, x: amount, cover };
+    });
 
   const legs = matchTransfers<PreviewRow, Omit<PreviewTransfer, 'amount'>>(
     rows.map((r) => ({ of: r, id: r.uid, give: r.noten })),
@@ -139,7 +163,8 @@ export function splitPreview(input: {
     ]
   );
   for (const leg of legs) leg.from.le.push({ ...leg.to, amount: leg.amount });
-  return { revach, rows, partners };
+  const steps = { need: share.need, cover: share.cover, surplus: share.surplus };
+  return { revach, rows, partners, cover: coverRecord(share.rows), steps };
 }
 
 /**

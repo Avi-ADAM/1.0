@@ -24,6 +24,8 @@ import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { assertPartnerRikmas } from '$lib/server/stake/shares';
+import { checkedCover } from '$lib/server/haluka/coverFirst';
+import { runAs } from '$lib/server/haluka/splitSchedule';
 
 /** To a member (`to`), or to a partner rikma (`toProject`) — then nobody in it is named yet. */
 export interface WantedTransfer {
@@ -120,6 +122,17 @@ const updateTosplitProposalHandler: ActionExecutionHandler = async (params, cont
 
   const publishedAt = new Date().toISOString();
   const wanted = (params.transfers as WantedTransfer[]).map((t) => ({ ...t, amount: money(t.amount) }));
+  const existingSaleIds = (a.sales?.data ?? []).map((s: any) => String(s.id));
+  const saleIds = [...new Set<string>([...existingSaleIds, ...((params.newSaleIds as unknown[]) ?? []).map(String)])];
+
+  // The numbers sent, against the rikma's own books — before anything is written.
+  const cover = await checkedCover(runAs(strapi, context.fetch), {
+    projectId: String(projectId),
+    tosplitId: String(tosplitId),
+    saleIds,
+    hervachti: params.hervachti as Array<{ users_permissions_user?: unknown; amount?: unknown }>,
+    legs: async () => wanted
+  });
 
   // Partner transfers — the gating set.
   const partners = planTransfers(rows(a.halukas), wanted);
@@ -166,15 +179,13 @@ const updateTosplitProposalHandler: ActionExecutionHandler = async (params, cont
     }
   }
 
-  const existingSaleIds = (a.sales?.data ?? []).map((s: any) => String(s.id));
-  const saleIds = [...new Set([...existingSaleIds, ...((params.newSaleIds as unknown[]) ?? []).map(String)])];
-
   const updated = await run('68updateTosplit', {
     id: String(tosplitId),
     data: {
       halukas: halukaIds,
       hervachti: params.hervachti,
       sales: saleIds,
+      ...(cover ? { cover } : {}),
       ...(ss?.active ? { siteShareHalukas: platformHalukaIds } : {})
     }
   });

@@ -504,7 +504,10 @@
       "pending": "Pendiente",
       "membersGave": "Los miembros dieron hasta ahora",
       "decided": "decidido",
-      "to1lev1": "a 1💗1"
+      "to1lev1": "a 1💗1",
+      "cover": "cobertura",
+      "surplus": "excedente",
+      "coverRule": "Primero cubrimos lo que aportó cada persona. Lo que queda se reparte según todo lo que habéis dado desde el principio."
     }
   },
   "reqtom": {
