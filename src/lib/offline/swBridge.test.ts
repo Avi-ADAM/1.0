@@ -1,25 +1,48 @@
-import { describe, it, expect } from 'vitest';
-import { bannerFromSwMessage, updatedKeyFromSwMessage, SW_PAGE } from './swBridge';
+import { afterEach, describe, it, expect, vi } from 'vitest';
+import { askPageAgain, pageCopyFromSwMessage, updatedKeyFromSwMessage } from './swBridge';
 import { moachBaseKey } from '$lib/stores/moachRealtime.js';
-import { swrRouteOf } from './swReadCache';
+import { PROBE_HEADER, swrRouteOf } from './swReadCache';
 
-describe('bannerFromSwMessage', () => {
-  it('a served page raises the banner with its date', () => {
-    expect(bannerFromSwMessage({ type: 'readcache.served', savedAt: 5 }, null)).toEqual({
-      savedAt: 5,
-      queId: SW_PAGE
-    });
-  });
-
-  it('fresh lowers only a banner the worker raised', () => {
-    expect(bannerFromSwMessage({ type: 'readcache.fresh' }, { savedAt: 5, queId: SW_PAGE })).toBeNull();
-    expect(bannerFromSwMessage({ type: 'readcache.fresh' }, { savedAt: 5, queId: '23myUserMeeting' })).toBeUndefined();
+describe('pageCopyFromSwMessage', () => {
+  it('a served page is a copy from its date, a fresh one is none', () => {
+    expect(pageCopyFromSwMessage({ type: 'readcache.served', savedAt: 5 })).toBe(5);
+    expect(pageCopyFromSwMessage({ type: 'readcache.fresh' })).toBeNull();
   });
 
   it('ignores other messages and malformed dates', () => {
-    expect(bannerFromSwMessage({ type: 'consent.sign' }, null)).toBeUndefined();
-    expect(bannerFromSwMessage({ type: 'readcache.served', savedAt: 'x' }, null)).toBeUndefined();
-    expect(bannerFromSwMessage(null, null)).toBeUndefined();
+    expect(pageCopyFromSwMessage({ type: 'consent.sign' })).toBeUndefined();
+    expect(pageCopyFromSwMessage({ type: 'readcache.served', savedAt: 'x' })).toBeUndefined();
+    expect(pageCopyFromSwMessage(null)).toBeUndefined();
+  });
+});
+
+describe('askPageAgain', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const answers = (body: string, status = 200) => {
+    const fetch = vi.fn(async (_url: string, _init: RequestInit) => new Response(body, { status }));
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  };
+  const loaded = JSON.stringify({ type: 'data', nodes: [{ type: 'data', data: [] }] });
+
+  it('asks for the data of the page on screen, past the worker', async () => {
+    const fetch = answers(loaded);
+    expect(await askPageAgain()).toBe('new');
+    const [url, init] = fetch.mock.calls[0];
+    expect(url).toBe(`${location.pathname.replace(/\/$/, '')}/__data.json${location.search}`);
+    expect(init.headers).toHaveProperty(PROBE_HEADER);
+  });
+
+  it('reads a streamed answer by its first line', async () => {
+    answers(loaded + '\n' + JSON.stringify({ type: 'chunk', id: 1, data: [] }) + '\n');
+    expect(await askPageAgain()).toBe('new');
+  });
+
+  it('a 5xx, or a load that failed inside a 200, is still down', async () => {
+    answers('bad gateway', 502);
+    expect(await askPageAgain()).toBe('down');
+    answers(JSON.stringify({ type: 'data', nodes: [{ type: 'error', error: {} }] }));
+    expect(await askPageAgain()).toBe('down');
   });
 });
 

@@ -152,8 +152,10 @@
     "title": "Pas de connexion internet",
     "body": "Ce que vous voyez n’est peut-être plus à jour. Nous l’actualiserons de nous-mêmes dès que vous serez de nouveau en ligne.",
     "back": "De nouveau en ligne — actualisation de ce qui a changé entre-temps",
-    "cachedTitle": "Le serveur ne répond pas pour le moment.",
-    "cachedBody": "Vous voyez ce que cet appareil a enregistré le {{when}}. Nous actualiserons de nous-mêmes dès son retour.",
+    "stillLoading": "Toujours en cours de chargement.",
+    "trouble": "Il y a un problème de connexion au réseau.",
+    "shownToday": "En attendant, vous voyez les données de {{when}}.",
+    "shownSince": "En attendant, vous voyez les données du {{when}}.",
     "snapshot": {
       "title": "Le serveur ne répond pas — voici la rikma telle qu’enregistrée en dernier",
       "when": "Signé par 1lev1 le {{when}}. Ce qui a changé depuis n’est pas affiché.",

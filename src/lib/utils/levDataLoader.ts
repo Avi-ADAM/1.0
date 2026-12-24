@@ -83,6 +83,9 @@ let inFlightLoad: { key: string; promise: Promise<void> } | null = null;
 // When the stores last held the server's own answer (this visit).
 let lastFreshAt: number | null = null;
 
+// Full loads in a row that did not complete — see levCopy.failures.
+let failuresInARow = 0;
+
 /**
  * Initialize lev data from snapshot or fetch fresh data from server
  * 
@@ -147,11 +150,15 @@ async function doInitializeLevData(
   // Step 1: Try to load from snapshot first
   const snapshot = loadSnapshot();
 
-  if (snapshot && snapshot.version === getSnapshotVersion()) {
+  if (failuresInARow > 0 && get(dataMode) === 'full') {
+    // Asking again: the copy is already up, with whatever the member did since.
+    // Restoring it once more would bring back a card they have just answered.
+    console.log('🔁 [levDataLoader] Trying again behind the copy on screen');
+  } else if (snapshot && snapshot.version === getSnapshotVersion()) {
     console.log('📦 [levDataLoader] Valid snapshot found, restoring stores');
     try {
       restoreFromSnapshot(snapshot);
-      levCopy.set({ savedAt: snapshot.timestamp, failed: false });
+      levCopy.set({ savedAt: snapshot.timestamp, failures: failuresInARow });
       console.log('✅ [levDataLoader] Stores restored from snapshot');
     } catch (error) {
       console.error('❌ [levDataLoader] Failed to restore from snapshot:', error);
@@ -190,6 +197,7 @@ async function doInitializeLevData(
     // whose guard refuses to persist anything other than a full dataset.
     dataMode.set('full');
     lastFreshAt = Date.now();
+    failuresInARow = 0;
     levCopy.set(null);
 
     // Step 3.5 + 4 run in the background: mission suggestions come from the
@@ -222,9 +230,10 @@ async function doInitializeLevData(
     }
 
     // Say so on the page: what it shows is older than it looks, or incomplete.
+    failuresInARow += 1;
     if (get(dataMode) !== 'none') {
       const savedAt = get(dataMode) === 'full' ? (snapshot?.timestamp ?? lastFreshAt) : null;
-      levCopy.set({ savedAt, failed: true });
+      levCopy.set({ savedAt, failures: failuresInARow });
     }
 
     // If we have snapshot data, we can continue with cached data
@@ -573,6 +582,7 @@ export function clearAllData(): void {
   dataMode.set('none');
   levCopy.set(null);
   lastFreshAt = null;
+  failuresInARow = 0;
   loadedScopes.set({});
 
   console.log('✅ [levDataLoader] All data cleared');

@@ -22,7 +22,8 @@ import {
   isCacheableQid,
   isFresh,
   isGoodAnswer,
-  readCacheKey
+  readCacheKey,
+  stableStringify
 } from './readCachePolicy';
 
 export type ReadCacheRow = {
@@ -46,11 +47,64 @@ export interface ReadCacheBackend {
   setOwner(uid: string): Promise<void>;
 }
 
+/** What asking the server again gave: no answer, what is already shown, or something else. */
+export type AskedAgain = 'down' | 'same' | 'new';
+
+type Copy = { savedAt: number; askAgain: () => Promise<AskedAgain> };
+
+/** Every saved answer now on screen because the server did not answer, by read. */
+const copies = new Map<string, Copy>();
+let failures = 0;
+
 /**
- * When a page was last given a saved answer because the server did not
- * answer — the banner reads it. Cleared by the next read the server answers.
+ * Is any part of the screen a saved copy, from when (the oldest one), and how
+ * many times in a row the server did not answer — the banner reads it. Null
+ * once the server has answered each of those reads.
  */
-export const servedFromCache = writable<{ savedAt: number; queId: string } | null>(null);
+export const servedFromCache = writable<{ savedAt: number; failures: number } | null>(null);
+
+function publish(): void {
+  if (copies.size === 0) failures = 0;
+  servedFromCache.set(
+    copies.size === 0
+      ? null
+      : { savedAt: Math.min(...[...copies.values()].map((c) => c.savedAt)), failures }
+  );
+}
+
+/** One read, whatever the order of its arguments. */
+export function copyKey(queId: string, arg: unknown): string {
+  return `${queId}|${stableStringify(arg ?? {})}`;
+}
+
+/** The screen was given a saved copy of `key`. Many at once are one failure, not many. */
+export function showingCopy(key: string, copy: Copy): void {
+  copies.set(key, copy);
+  failures = Math.max(failures, 1);
+  publish();
+}
+
+/** The server answered `key`: its copy is no longer what the screen shows. */
+export function serverAnswered(key: string): void {
+  if (copies.delete(key)) publish();
+}
+
+/** Ask for everything shown from a copy again. Returns the reads whose answer is a new one. */
+export async function askCopiesAgain(): Promise<string[]> {
+  const asked = [...copies];
+  const results = await Promise.all(asked.map(([, c]) => c.askAgain().catch(() => 'down' as const)));
+  asked.forEach(([key, c], i) => {
+    if (results[i] !== 'down' && copies.get(key) === c) copies.delete(key);
+  });
+  if (results.includes('down')) failures += 1;
+  publish();
+  return asked.filter((_, i) => results[i] === 'new').map(([key]) => key);
+}
+
+function forgetCopies(): void {
+  copies.clear();
+  publish();
+}
 
 /** Run a sweep (TTL + byte cap) once every this many writes. */
 const SWEEP_EVERY = 20;
@@ -61,7 +115,7 @@ let backend: ReadCacheBackend | null = null;
 export function __setReadCacheBackendForTests(b: ReadCacheBackend | null): void {
   backend = b;
   writesSinceSweep = SWEEP_EVERY;
-  servedFromCache.set(null);
+  forgetCopies();
 }
 
 /** The signed-in member as the browser sees them (the non-HttpOnly `id` cookie). */
@@ -143,7 +197,7 @@ export async function recallRead(
 
 /** Forget everything — sign-out calls this before it leaves the page. */
 export async function clearReadCache(): Promise<void> {
-  servedFromCache.set(null);
+  forgetCopies();
   try {
     const b = getBackend();
     if (b) await b.clear();

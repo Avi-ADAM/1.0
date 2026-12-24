@@ -52,6 +52,8 @@ export interface RealtimeBus {
   receive(raw: unknown): void;
   /** Flush now instead of at the end of the window. */
   flush(): Promise<void>;
+  /** What is on screen may be behind the server: refresh all of it. */
+  resync(): Promise<void>;
 }
 
 /** A change as it arrives — kept only if it is one, with only known scopes. */
@@ -155,6 +157,7 @@ export function createRealtimeBus(deps: RealtimeBusDeps): RealtimeBus {
       };
     },
     receive,
-    flush
+    flush,
+    resync
   };
 }

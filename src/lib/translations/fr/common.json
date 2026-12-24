@@ -269,7 +269,7 @@
   },
   "publicLinks": "Liens publics",
   "assignToMe": "me l’attribuer",
-  "sessionCheckFailed": "Nous n’avons pas pu vérifier votre session à l’instant — probablement un bref problème réseau. Vous êtes toujours connecté ; veuillez réessayer.",
+  "sessionCheckFailed": "Il y a un problème de connexion au réseau. Votre session est toujours ouverte.",
   "retry": "Réessayer",
   "goldenMeeting": {
     "label": "Réunion dorée",
