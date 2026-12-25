@@ -157,6 +157,32 @@ describe('once it is decided', () => {
     expect(tellSite).not.toHaveBeenCalled();
   });
 
+  it('what a member brought stays written, and no site is told', async () => {
+    const b = backend();
+    const { decisionId } = await openQuestion(
+      b.run,
+      {
+        projectId: '5',
+        source: { kind: 'member', key: '1', name: 'Noa' },
+        externalId: 'a1',
+        draft: { ...draft, link: 'https://docs.example/plan' },
+        preview: { name: 'The plan' },
+        signedBy: '1',
+        rikma: two
+      },
+      now
+    );
+    const view = await settleQuestion(b.run, decisionId, '5', 'silence', { memberIds: two.memberIds }, now);
+    expect(view).toMatchObject({ externalId: 'a1', status: 'decided', go: true, decidedBy: 'silence' });
+    expect((await readQuestionRow(b.run, decisionId))!.question).toMatchObject({
+      source: { kind: 'member', name: 'Noa' },
+      preview: { name: 'The plan' },
+      settled: { by: 'silence' }
+    });
+    expect(tellSite).not.toHaveBeenCalled();
+    expect(b.records).toEqual([]);
+  });
+
   it('is refused for another rikma', async () => {
     const b = backend();
     const { decisionId } = await openQuestion(b.run, { projectId: '5', source: site, externalId: '7', draft, signedBy: null, rikma: two }, now);

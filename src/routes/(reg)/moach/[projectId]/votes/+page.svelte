@@ -128,7 +128,12 @@
 </svelte:head>
 
 <div class="votes-page space-y-8">
-  <h1 class="text-2xl font-bold text-primary">{$trans('moach.votes.title')}</h1>
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold text-primary">{$trans('moach.votes.title')}</h1>
+    <a href="/moach/{projectId}/votes/bring" class="rounded-full bg-gold px-5 py-2 font-bold text-slate-900 hover:brightness-105">
+      {$trans('moach.bring.title')}
+    </a>
+  </header>
 
   {#if loading}
     <div class="flex justify-center p-12"><Spinner /></div>

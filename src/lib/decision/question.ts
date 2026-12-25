@@ -1,6 +1,7 @@
 /**
- * A question a tool or a site puts to the rikma — pure (docs/HOWTO_ADD_PLUGIN.md,
- * docs/HOWTO_CONNECT_SITE.md).
+ * A question a member, a tool or a site puts to the rikma — pure
+ * (docs/HOWTO_ADD_PLUGIN.md, docs/HOWTO_CONNECT_SITE.md,
+ * docs/inprogress/PLAN_BRING_TO_CONSENT.md).
  *
  * 1lev1 does not know what a plugin keeps, or what somebody's site decides about.
  * It knows how a rikma agrees. So the asker brings a question with parameters,
@@ -53,11 +54,12 @@ export interface QuestionDraft {
 }
 
 /**
- * Who asked. `plugin` — a store plugin, about one of its records; `tool` — a tool
- * in a frame, by its token; `site` — a server, by the rikma's API key.
+ * Who asked. `member` — somebody of the rikma, by choice (`key` is their user id);
+ * `plugin` — a store plugin, about one of its records; `tool` — a tool in a
+ * frame, by its token; `site` — a server, by the rikma's API key.
  */
 export interface QuestionSource {
-  kind: 'plugin' | 'tool' | 'site';
+  kind: 'member' | 'plugin' | 'tool' | 'site';
   key: string;
   name: string;
 }
@@ -67,9 +69,20 @@ export interface Settled {
   at: string;
 }
 
+/**
+ * What the linked page says about itself. Read by our server when the question
+ * was opened, never taken from the asker (`normalizeDraft` drops it).
+ */
+export interface LinkCard {
+  name: string;
+  /** In our own media library, so a reader never loads it from that site. */
+  picture?: string;
+}
+
 /** As it is kept on the Decision (`question`). */
 export interface Question extends QuestionDraft {
   source: QuestionSource;
+  preview?: LinkCard;
   settled?: Settled;
 }
 
@@ -229,17 +242,30 @@ export function normalizeDraft(raw: unknown): QuestionDraft {
   return draft;
 }
 
+/** A picture's address as the media library gives it: absolute, or a path on it. */
+const pictureAddress = (v: unknown): string | null =>
+  typeof v === 'string' && /^\/(?![/\\])/.test(v) && v.length <= MAX.url ? v : webAddress(v);
+
+function readLinkCard(raw: unknown): LinkCard | null {
+  const r = isObject(raw) ? raw : {};
+  const name = line(r.name, MAX.label);
+  const picture = pictureAddress(r.picture);
+  return name ? { name, ...(picture ? { picture } : {}) } : null;
+}
+
 /** A stored question, or null. Read leniently: a Decision row is JSON somebody once wrote. */
 export function readQuestion(raw: unknown): Question | null {
   try {
     const r = isObject(raw) ? raw : {};
     const draft = normalizeDraft(r);
     const s = isObject(r.source) ? r.source : {};
-    const kind = s.kind === 'plugin' || s.kind === 'tool' ? s.kind : 'site';
+    const kind = s.kind === 'member' || s.kind === 'plugin' || s.kind === 'tool' ? s.kind : 'site';
     const settled = isObject(r.settled) ? r.settled : null;
+    const preview = draft.link ? readLinkCard(r.preview) : null;
     return {
       ...draft,
       source: { kind, key: line(s.key, 60), name: line(s.name, 80) },
+      ...(preview ? { preview } : {}),
       ...(settled ? { settled: { by: settled.by === 'silence' ? ('silence' as const) : ('vote' as const), at: String(settled.at ?? '') } } : {})
     };
   } catch {
@@ -249,7 +275,7 @@ export function readQuestion(raw: unknown): Question | null {
 
 /** The id a Decision is found by: who asked, and their own id of it. */
 export const questionRef = (source: Pick<QuestionSource, 'kind' | 'key'>, externalId: string): string =>
-  `${source.kind === 'site' ? 'site' : source.key}:${externalId}`;
+  `${source.kind === 'site' || source.kind === 'member' ? source.kind : source.key}:${externalId}`;
 
 /** The asker's own id, out of a stored ref. */
 export const externalIdOf = (ref: unknown): string | null => {

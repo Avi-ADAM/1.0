@@ -49,7 +49,7 @@ const KIND_WORDS: Record<string, string> = {
   event: 'Publish a rikma event',
   playbook: "Update the rikma's playbook (getPlaybookTool shows it)",
   plugin: "Change which tools the rikma has",
-  question: 'Something a tool or a connected site asks the rikma to decide',
+  question: 'Something a member, a tool or a connected site brought to the rikma to decide',
   archiveObject: 'Remove a rikma object',
   editObject: 'Change a rikma object',
   saleClaim: 'Confirm who holds the money of a sale',
@@ -233,7 +233,7 @@ export const getDecisionTool = createTool({
     'One decision (vote) of a rikma as structure: what it proposes, the round on the table, who has signed it and ' +
     'who has not yet, and the deadline - when the deadline passes with no counter-proposal, silence approves it. ' +
     'For a proposed change or removal of a mission, resource or product (editObject / archiveObject), objectChange ' +
-    'lists each proposed term with the value it replaces (from -> to). For a question a tool or a connected site brought ' +
+    'lists each proposed term with the value it replaces (from -> to). For a question a member, a tool or a connected site brought ' +
     '(kind question), `question` has its parameters and the version on the table. ' +
     'Members only; a sale-holder claim is visible only to its two parties. Read-only: it never votes. To sign, ' +
     'discuss or counter, give the user `url`. The decision ids come from getMyUpdatesTool.',
@@ -277,7 +277,7 @@ export const getDecisionTool = createTool({
         const { readQuestionRow } = await import('../../lib/server/decision/question');
         const q = (await readQuestionRow(run, String(decisionId)).catch(() => null))?.question;
         if (q) {
-          decision.question = { text: q.text ?? null, link: q.link ?? null, askedBy: q.source.name || q.source.key, fields: q.fields, go: q.answer.go, values: q.answer.values };
+          decision.question = { text: q.text ?? null, link: q.link ?? null, askedBy: q.source.name || (q.source.kind === 'member' ? null : q.source.key), fields: q.fields, go: q.answer.go, values: q.answer.values };
         }
       }
 

@@ -4,6 +4,9 @@ const applied = vi.fn();
 vi.mock('$lib/server/plugins/installs', async (original) => ({ ...(await original<object>()), applyPluginDecision: (...a: unknown[]) => applied(...a) }));
 vi.mock('$lib/server/stake/quorum', () => ({ quorumIds: async (_run: unknown, _pid: string, ids: string[]) => ids }));
 
+const settled = vi.hoisted(() => vi.fn());
+vi.mock('$lib/server/decision/question', () => ({ settleQuestion: settled }));
+
 import { voteOnDecisionConfig } from './voteOnDecision';
 
 /** Decision 50 stands in rikma 7 (members 1 and 2; 1 has agreed). Rikma 9 is member 2's alone. */
@@ -58,5 +61,23 @@ describe('voteOnDecision trusts the stored decision, not the caller', () => {
     const { calls, run } = vote({ kind: 'pic' }, { kind: 'saleClaim' });
     await expect(run).rejects.toThrow(/saleClaim/);
     expect(calls).not.toContain('160archiveDecision');
+  });
+});
+
+describe('a question that was decided is told in its own words', () => {
+  const said = async (go: boolean) => {
+    settled.mockResolvedValue({ title: 'New package', go });
+    const result = await vote({ kind: 'question' }, { kind: 'question' }).run;
+    return voteOnDecisionConfig.notification!.templatesFor!({}, result)?.title.en;
+  };
+
+  it('what was agreed, also when it is to leave it as it is', async () => {
+    expect(await said(true)).toBe('The rikma agreed: New package');
+    expect(await said(false)).toBe('It stays as it is: New package');
+  });
+
+  it('every other kind keeps the general words', async () => {
+    const result = await vote({}).run;
+    expect(voteOnDecisionConfig.notification!.templatesFor!({}, result)).toBeUndefined();
   });
 });

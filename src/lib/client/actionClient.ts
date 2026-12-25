@@ -405,6 +405,8 @@ export type ActionKey =
   | 'proposeSplitRule'
   | 'proposeRikmaTools'
   | 'registerCatalogPlugin'
+  // Whatever a member chooses to bring to the rikma's consent
+  | 'bringToConsent'
   // Something of a store plugin, brought to the rikma's decision
   | 'proposeQuestion'
   // What a hosted store plugin keeps in a rikma (docs/HOWTO_ADD_PLUGIN.md)

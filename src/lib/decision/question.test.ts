@@ -68,3 +68,29 @@ it('a ref keeps the asker’s own id, whatever is in it', () => {
   expect(questionRef({ kind: 'site', key: 'whatever' }, '7')).toBe('site:7');
   expect(externalIdOf('nothing')).toBeNull();
 });
+
+describe('brought by a member', () => {
+  const stored = {
+    title: 'A new package',
+    text: 'Three meetings instead of one',
+    link: 'https://docs.example/plan',
+    source: { kind: 'member', key: '7', name: 'Noa' },
+    preview: { name: 'The plan', picture: '/uploads/plan.png' }
+  };
+
+  it('is kept as brought, with what our server read of the link', () => {
+    expect(readQuestion(stored)).toMatchObject({ source: stored.source, preview: stored.preview, answer: { go: true, values: {} } });
+    expect(readQuestion(readQuestion(stored))).toEqual(readQuestion(stored));
+  });
+
+  it('is found under the members, never as a site’s or a plugin’s', () => {
+    expect(questionRef({ kind: 'member', key: '7' }, 'a1')).toBe('member:a1');
+  });
+
+  it('no asker names the linked page itself, and a picture is only a web address or a path of ours', () => {
+    expect(normalizeDraft(stored)).not.toHaveProperty('preview');
+    const picture = (p: unknown) => readQuestion({ ...stored, preview: { name: 'x', picture: p } })?.preview?.picture;
+    expect(picture('https://media.example/a.png')).toBe('https://media.example/a.png');
+    for (const bad of ['javascript:alert(1)', '//evil.example/a.png', '/\\evil.example', 'data:image/svg+xml,x', 5]) expect(picture(bad)).toBeUndefined();
+  });
+});
