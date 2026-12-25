@@ -15,8 +15,9 @@
    * turns "a partnership keeps paying" from a slogan into something they watched
    * happen.
    *
-   * Time runs left→right in every language (`dir="ltr"` on the plot). A mirrored
-   * time axis is not a convention anywhere, and the tick labels are digits.
+   * Time runs left→right in every language (`dir="ltr"` on the plot, and on the
+   * slider that moves along it). A mirrored time axis is not a convention
+   * anywhere, and the tick labels are digits.
    */
   import { t } from '$lib/translations';
   import { motionMode, MOTION_MODES } from '$lib/stores/motion.js';
@@ -294,6 +295,7 @@
     <input
       id="income-stop-year"
       type="range"
+      dir="ltr"
       min="2"
       max={YEARS}
       step="1"
