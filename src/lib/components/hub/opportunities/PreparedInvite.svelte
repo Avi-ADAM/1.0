@@ -6,7 +6,8 @@
    * composer opens filled in. Nothing goes until I send it.
    */
   import { onMount } from 'svelte';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import type { InvitablePerson } from '$lib/server/discovery/people';
   import type { InvitePreset } from '$lib/opportunities/inviteLink';
@@ -46,7 +47,7 @@
       <div class="mt-2 flex items-center gap-2">
         <a href="/user/{person.id}" dir="auto" class="text-sm font-bold text-white no-underline">{person.username}</a>
         {#if person.skills.length}
-          <span dir="auto" class="text-[11px] text-white/55 truncate">{person.skills.slice(0, 4).join(' · ')}</span>
+          <span dir="auto" class="text-[11px] text-white/55 truncate">{person.skills.slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
         {/if}
       </div>
       {#if person.seeking}

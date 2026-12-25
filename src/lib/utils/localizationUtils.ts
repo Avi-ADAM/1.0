@@ -1,15 +1,14 @@
 /**
  * Localization utility functions.
  *
- * Vocabulary entries (skills, roles, workways, values) are stored in Strapi's
- * default locale — English — and `localizations.data[0]` holds the Hebrew
- * version. A Hebrew reader gets that localization, an English reader the base
- * name, and ar/ru/es the translation-cache catalog (PLAN_UGC_TRANSLATION §19,
- * $lib/translation/vocab.svelte.ts) with the base name as fallback.
+ * Vocabulary entries (skills, roles, workways, values) are stored the way they
+ * were typed, in whatever language that was, and every reader's language comes
+ * from the translation cache (PLAN_UGC_TRANSLATION §19,
+ * $lib/translation/vocab.svelte.ts).
  */
 import { get } from 'svelte/store';
 import { lang as langStore } from '$lib/stores/lang.js';
-import { isCatalogLocale, vocabName } from '$lib/translation/vocab.svelte';
+import { localizeVocab } from '$lib/translation/vocab.svelte';
 
 const FIELDS = ['skillName', 'roleDescription', 'workWayName', 'valueName'] as const;
 
@@ -41,44 +40,7 @@ export function applyLocalization(entityContainer: any, lang?: string): any {
 
     const readerLang = lang ?? get(langStore);
 
-    // ar / ru / es: Strapi has no row; the translation-cache catalog does
-    // (PLAN_UGC_TRANSLATION §19), with the English base name as fallback.
-    if (isCatalogLocale(readerLang)) {
-        const translated = items.map((item) => {
-            if (!item?.attributes) return item;
-            const newAttributes = { ...item.attributes };
-            for (const field of FIELDS) {
-                if (typeof newAttributes[field] === 'string') {
-                    newAttributes[field] = vocabName(newAttributes[field], readerLang);
-                }
-            }
-            return { ...item, attributes: newAttributes };
-        });
-        return isWrapper ? { data: translated } : translated;
-    }
-
-    // The only localization these queries carry is Hebrew; English reads the base name.
-    if (readerLang !== 'he') {
-        return isWrapper ? { data: items } : items;
-    }
-
-    const localizedItems = items.map(item => {
-        if (!item?.attributes) return item;
-
-        const newAttributes = { ...item.attributes };
-        const localizedAttrs = newAttributes.localizations?.data?.[0]?.attributes;
-
-        if (localizedAttrs) {
-            for (const field of FIELDS) {
-                if (localizedAttrs[field]) newAttributes[field] = localizedAttrs[field];
-            }
-        }
-
-        return {
-            ...item,
-            attributes: newAttributes
-        };
-    });
-
-    return isWrapper ? { data: localizedItems } : localizedItems;
+    // A row carries one of these fields; the other passes leave it alone.
+    const localized = FIELDS.reduce((rows, field) => localizeVocab(rows, field, readerLang), items);
+    return isWrapper ? { data: localized } : localized;
 }

@@ -331,7 +331,7 @@ const maagadSource: BackfillSource = {
  */
 const VOCAB_SOURCES: BackfillSource[] = VOCAB_KINDS.map((kind) => ({
     key: `vocab:${kind.entityKey}`,
-    label: `catalog — ${kind.collection} (${kind.field}), for ar/ru/es readers`,
+    label: `catalog — ${kind.collection} (${kind.field})`,
     qid: kind.qid,
     surfaces: ['vocabulary'],
     tier: 1,

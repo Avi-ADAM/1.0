@@ -198,7 +198,6 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   // 2. The catalogue template. `missionName` is unique there, so a name that
   //    already exists reuses its template instead of failing the whole publish.
   let missionId: string;
-  let templateCreated = false;
   if (existingMissionId) {
     missionId = String(existingMissionId);
   } else {
@@ -215,7 +214,6 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
       context.fetch,
     );
     missionId = template.id;
-    templateCreated = template.created;
   }
 
   const locationInput = buildLocationInput(isOnline, lat, lng, radius, location_hint);
@@ -260,19 +258,6 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
           stipendMode === 'gift' || stipendMode === 'advance' ? 'gift' : 'equity',
         ...(stipendFunderId ? { stipendFunder: String(stipendFunderId) } : {}),
       };
-
-  // 2b. Fire-and-forget: create Strapi localizations for newly created Mission entries
-  if (templateCreated && missionId) {
-    const sourceLocale = (context as any).lang ?? 'he';
-    // Use the request-scoped fetch so the request carries auth cookies
-    (context.fetch('/api/translations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contentType: 'missions', entryId: Number(missionId), sourceLocale }),
-    }).catch((e: unknown) => {
-      console.warn('[createMission] localization trigger failed:', e);
-    })) as Promise<void>;
-  }
 
   // Common fields for OpenMission / Pendm
   const commonFields: Record<string, unknown> = {

@@ -749,6 +749,7 @@ export type ActionKey =
   | 'requestSuggestion'
   | 'requestWishMission'
   | 'requestWishResource'
+  | 'reviewTranslations'
   | 'revokeDirectOfferLink'
   | 'saveProductOptions'
   | 'saveProductVariants'

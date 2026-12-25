@@ -4,7 +4,7 @@
  */
 
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { langAdjast } from '$lib/func/langAdjast.svelte';
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import { isAuthFailure } from '$lib/server/session.js';
 import { translateSurface, missionDetailGroups } from '$lib/server/translation/surfaces.js';
 import { markTranslated } from '$lib/server/seo/ugcIndex.js';
@@ -31,15 +31,14 @@ async function readMission(mId, isSer, fetch) {
  * `authExpired` telling the component to offer sign-in.
  *
  * @param {string} mId - Mission ID to fetch
- * @param {string} lang - Language code ('he' or 'en')
  * @param {string | false} tok - Authentication token or false for server-side
  * @param {typeof globalThis.fetch} fetch - Fetch function from SvelteKit
  * @returns {Promise<{ alld: any | null, authExpired: boolean, loadError: 'auth'|'notfound'|'server'|null }>}
  *
  * @example
- * const { alld, authExpired } = await awaitapi('123', 'he', token, fetch);
+ * const { alld, authExpired } = await awaitapi('123', token, fetch);
  */
-async function awaitapi(mId, lang, tok, fetch) {
+async function awaitapi(mId, tok, fetch) {
   let isSer = tok === false;
   let authExpired = false;
   /** @type {any} */
@@ -76,8 +75,7 @@ async function awaitapi(mId, lang, tok, fetch) {
   try {
     const node = res?.data?.openMission?.data;
     if (node) {
-      const langd = langAdjast(node, lang);
-      const alld = { ...langd };
+      const alld = { ...node };
       const projectName = alld.attributes.project?.data?.attributes?.projectName;
 
       // Source identity (PLAN_HUB_LEV_DEMAND_SYNC round 2): a need can come
@@ -145,6 +143,7 @@ async function awaitapi(mId, lang, tok, fetch) {
  *   mId: string,
  *   tok: boolean,
  *   alld: any | null,
+ *   vocab: import('$lib/server/translation/vocabMap.js').VocabPayload,
  *   roleRules: import('$lib/fulfillment/ruleTerms').RoleRuleView[],
  *   myAskId: string | null,
  *   authExpired: boolean,
@@ -180,7 +179,7 @@ export async function load({ locals, params, fetch, cookies, depends }) {
   /** @type {boolean} */
   const fullfild = false;
 
-  const { alld, authExpired, loadError } = await awaitapi(mId, lang, tok, fetch);
+  const { alld, authExpired, loadError } = await awaitapi(mId, tok, fetch);
 
   // The rikma's automation rules that come with this mission's roles — terms of
   // the assignment, shown before applying (PLAN_SHOP_OPERATIONS §2.3). Only for
@@ -250,6 +249,8 @@ export async function load({ locals, params, fetch, cookies, depends }) {
     // let `authExpired` explain why and offer the way back in.
     tok: tok !== false && !authExpired,
     alld,
+    // Skills, roles and work-ways in the reader's language, for the first render.
+    vocab: await vocabFor({ source: alld }, lang, fetch),
     roleRules,
     myAskId,
     authExpired,

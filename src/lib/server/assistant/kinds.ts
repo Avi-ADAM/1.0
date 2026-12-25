@@ -86,12 +86,12 @@ export async function applyProfile(
           else leftovers.push(n);
         });
         if (leftovers.length) {
-          const created = await resolveIds(group, leftovers.map((n) => ({ name: n.name })), ctx.jwt, lang);
+          const created = await resolveIds(group, leftovers.map((n) => ({ name: n.name })), ctx.jwt, ctx.fetch);
           leftovers.forEach((n, i) => (created[i] ? (newIds[n.key] = created[i]) : unresolved.push(n.name)));
         }
       } catch {
         // Vocabulary service down: the onboarding's own create path.
-        const created = await resolveIds(group, rel.newNames.map((n) => ({ name: n.name })), ctx.jwt, lang);
+        const created = await resolveIds(group, rel.newNames.map((n) => ({ name: n.name })), ctx.jwt, ctx.fetch);
         rel.newNames.forEach((n, i) => (created[i] ? (newIds[n.key] = created[i]) : unresolved.push(n.name)));
       }
       for (const n of rel.newNames) if (newIds[n.key] && !ids.includes(newIds[n.key])) ids.push(newIds[n.key]);
@@ -105,7 +105,7 @@ export async function applyProfile(
     written.push(...Object.keys(data));
   }
   if (plan.newResources.length) {
-    const spIds = await createSps(plan.newResources.map((r) => ({ name: r.name, descrip: r.descrip })), String(uid), ctx.jwt, lang);
+    const spIds = await createSps(plan.newResources.map((r) => ({ name: r.name, descrip: r.descrip })), String(uid), ctx.jwt);
     plan.newResources.forEach((r, i) => spIds[i] && (newIds[r.key] = spIds[i]));
     if (spIds.length) written.push('sps');
   }

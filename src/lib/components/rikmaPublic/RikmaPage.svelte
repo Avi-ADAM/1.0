@@ -27,6 +27,7 @@
   import { normalizeExternalUrl } from '$lib/links/externalUrl';
   import { CLASSIC_BLOCKS, CLASSIC_DOORS, ctaHref, isExternalHref } from '$lib/rikmaLook/look';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
+  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
 
   /**
    * A rikma's public page, at /project/<id> or /r/<slug>.
@@ -40,6 +41,7 @@
    * is exactly what it has always been.
    */
   let { data } = $props();
+  primeVocab(() => data.vocab);
   // Derived so navigating between /project/A and /project/B (same component
   // instance, reused by SvelteKit) keeps these current.
   let projectId = $derived(data.projectId);
@@ -101,20 +103,7 @@
 
   let show = $state(false);
 
-  // Values, re-synced from the (possibly re-fetched) project and translated for he.
-  let vallues = $state([]);
-  $effect(() => {
-    const base = data.projectData?.attributes?.vallues?.data || [];
-    if ($lang == 'he') {
-      for (let i = 0; i < base.length; i++) {
-        const loc = base[i]?.attributes?.localizations?.data;
-        if (loc && loc.length > 0) {
-          base[i].attributes.valueName = loc[0].attributes.valueName;
-        }
-      }
-    }
-    vallues = base;
-  });
+  let vallues = $derived(data.projectData?.attributes?.vallues?.data || []);
 
   function us(x) {
     goto(`/user/${x}`);
@@ -343,7 +332,7 @@
       <div class="flex flex-wrap justify-center gap-2">
         {#each vallues as vallue}
           <div class="transform hover:scale-105 transition-transform">
-            <Tile bg="gold" sm={true} big={true} word={vallue.attributes.valueName} />
+            <Tile bg="gold" sm={true} big={true} word={vocabLabel(vallue, 'valueName', $lang)} />
           </div>
         {/each}
       </div>

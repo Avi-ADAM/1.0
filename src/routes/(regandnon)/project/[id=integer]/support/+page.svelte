@@ -21,8 +21,10 @@
   import RikmaSkin from '$lib/components/rikmaPublic/RikmaSkin.svelte';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
   import { EXTERNAL_LINK_REL, normalizeExternalUrl } from '$lib/links/externalUrl';
+  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
 
   let { data } = $props();
+  primeVocab(() => data.vocab);
   const fmtMoney = useFormatMoney();
   // Amounts on this page are stored in the rikma's currency (PLAN_MULTI_CURRENCY D-C2).
   provideRikmaCurrency(() => data.projectData?.attributes?.currencyCode);
@@ -104,24 +106,13 @@
     new Map((data.stipendMissions || []).map((m) => [String(m.id), m]))
   );
 
-  // Values, translated for he like the main project page does.
-  let vallues = $derived.by(() => {
-    const base = attrs?.vallues?.data || [];
-    return base.map((v) => {
-      const loc = v?.attributes?.localizations?.data;
-      const name =
-        $lang === 'he' && loc?.length > 0
-          ? loc[0].attributes.valueName
-          : v?.attributes?.valueName;
-      return name;
-    }).filter(Boolean);
-  });
+  // Each name once: two rows can read the same in a language, and the list is keyed by it.
+  let vallues = $derived([
+    ...new Set((attrs?.vallues?.data || []).map((v) => vocabLabel(v, 'valueName', $lang)).filter(Boolean))
+  ]);
 
   function skillName(skill) {
-    const loc = skill?.attributes?.localizations?.data;
-    return $lang === 'he' && loc?.length > 0
-      ? loc[0].attributes.skillName
-      : skill?.attributes?.skillName;
+    return vocabLabel(skill, 'skillName', $lang);
   }
 
   let coveragePct = $derived(

@@ -3,6 +3,7 @@
   import ValueSelector from '$lib/components/ui/ValueSelector.svelte';
   import { userName } from '../../stores/store.js';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
   import { show } from './store-show.js';
   import { valluss } from './valluss.js';
   import { valluesStore } from '$lib/components/prPr/mi.js';
@@ -34,15 +35,7 @@
     const ids = $valluss;
     if (!ids || ids.length === 0 || !$valluesStore || $valluesStore.length === 0) return;
     const mapped = ids
-      .map((vallueId) => {
-        const v = $valluesStore.find((item) => item.id == vallueId);
-        if (!v) return null;
-        let name = v.attributes?.valueName || '';
-        if ($lang === 'he' && v.attributes?.localizations?.data?.length > 0) {
-          name = v.attributes.localizations.data[0].attributes.valueName;
-        }
-        return name;
-      })
+      .map((vallueId) => vocabLabel($valluesStore.find((item) => item.id == vallueId), 'valueName', $lang))
       .filter(Boolean);
     if (mapped.length === 0) return;
     selected = [...new Set(mapped)];
@@ -50,21 +43,7 @@
   });
 
   function find_value_id(value_name_arr) {
-    var arr = [];
-    for (let j = 0; j < value_name_arr.length; j++) {
-      for (let i = 0; i < $valluesStore.length; i++) {
-        let name = $valluesStore[i].attributes?.valueName || '';
-        let heName = name;
-        if ($valluesStore[i].attributes?.localizations?.data?.length > 0) {
-          heName = $valluesStore[i].attributes.localizations.data[0].attributes.valueName;
-        }
-        if (name === value_name_arr[j] || heName === value_name_arr[j]) {
-          arr.push($valluesStore[i].id);
-          break;
-        }
-      }
-    }
-    return arr;
+    return value_name_arr.map((name) => findVocabRow($valluesStore, 'valueName', name, $lang)?.id).filter(Boolean);
   }
 
   function saveToStore() {

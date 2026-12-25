@@ -1066,6 +1066,7 @@ export const qidsAccess = {
   // through the `cacheTranslations` action (PLAN_UGC_TRANSLATION §5.4).
   '313translationsByKeys': { allow: ['serviceAdmin'] },
   '314createTextTranslation': { allow: ['serviceAdmin'] },
+  '501reviewTextTranslation': { allow: ['serviceAdmin'] }, // the reviewTranslations action
   // The backfill walker's corpus query (PLAN_UGC_TRANSLATION §15.3). Same
   // rows the public directory already shows, but paged over the whole corpus —
   // a batch job's query, not a page's, so it stays closed to members.

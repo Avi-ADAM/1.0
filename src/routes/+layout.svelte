@@ -121,8 +121,8 @@ onMessage(messaging, (payload) => {
     void syncWebMcp(path, signedIn);
   });
 
-  // Skills / roles / work-ways / values for ar·ru·es readers come from the
-  // translation-cache catalog (PLAN_UGC_TRANSLATION §19); no-op for he/en.
+  // Skills / roles / work-ways / values, in every reader's language, come from
+  // the translation-cache catalog (PLAN_UGC_TRANSLATION §19).
   $effect(() => {
     ensureVocab($lang);
   });

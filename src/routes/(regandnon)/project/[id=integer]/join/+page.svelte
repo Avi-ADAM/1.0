@@ -11,8 +11,10 @@
   import { promptOpening } from '$lib/candidacy/openingPrompt';
   import RikmaSkin from '$lib/components/rikmaPublic/RikmaSkin.svelte';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
+  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
 
   let { data } = $props();
+  primeVocab(() => data.vocab);
   provideRikmaCurrency(() => rikmaCurrency(data.projectData));
 
   let projectId = $derived(data.projectId);
@@ -43,17 +45,10 @@
     )
   );
 
-  let vallues = $derived.by(() => {
-    const base = attrs?.vallues?.data || [];
-    return base
-      .map((v) => {
-        const loc = v?.attributes?.localizations?.data;
-        return $lang === 'he' && loc?.length > 0
-          ? loc[0].attributes.valueName
-          : v?.attributes?.valueName;
-      })
-      .filter(Boolean);
-  });
+  // Each name once: two rows can read the same in a language, and the list is keyed by it.
+  let vallues = $derived([
+    ...new Set((attrs?.vallues?.data || []).map((v) => vocabLabel(v, 'valueName', $lang)).filter(Boolean))
+  ]);
   let restimeLabel = $derived($t(`pages.restime.${attrs?.restime ?? 'feh'}`));
 
   /**
@@ -86,10 +81,7 @@
 
   /** @param {any} sk */
   function skillName(sk) {
-    const loc = sk?.attributes?.localizations?.data;
-    return $lang === 'he' && loc?.length > 0
-      ? loc[0].attributes.skillName
-      : sk?.attributes?.skillName;
+    return vocabLabel(sk, 'skillName', $lang);
   }
 
   /** @type {'mission' | 'resource'} */

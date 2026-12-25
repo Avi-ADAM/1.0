@@ -7,6 +7,7 @@
   let { onUser, onMesima, projectId } = $props();
 import { lang } from '$lib/stores/lang.js'
 import { t } from '$lib/translations';
+import { vocabLabel } from '$lib/translation/vocab.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
@@ -51,15 +52,6 @@ async function xyd () {
             projectUsers = a.user_1s?.data ?? [];
             projecto = a.open_missions?.data ?? [];
             vallues = a.vallues?.data ?? [];
-            if ($lang == "he"){
-              for (var i = 0; i < vallues.length; i++){
-                const loc = vallues[i]?.attributes?.localizations?.data ?? [];
-                if (loc.length > 0){
-                vallues[i].attributes.valueName = loc[0].attributes.valueName
-                }
-              }
-            }
-            vallues = vallues
        // Free text a member typed: a bare `my-cafe.co.il` would be a path on
        // this site. normalizeExternalUrl adds https:// and refuses non-http(s).
        linkP = normalizeExternalUrl(a.linkToWebsite);
@@ -194,7 +186,7 @@ async function xyd () {
      <h2 class="mt-2 text-sm text-barbi text-center " style="text-shadow: 1px 1px var(--gold);">{$t('lev.rikma.valuesAndObjectives')}</h2>
             <div class="border border-gold flex sm:flex-row flex-wrap justify-center align-middle d cd p-2 m-1"> 
                 {#each vallues as vallue}<p onmouseenter={()=>hover($t('lev.cards.common.wwneed'))} onmouseleave={()=>hover("0")} class="m-0" style="text-shadow:none;" >
-              <Tile bg="gold"   word={vallue.attributes.valueName}/></p>{/each}
+              <Tile bg="gold"   word={vocabLabel(vallue, 'valueName', $lang)}/></p>{/each}
     </div>
     </div>
     {/if}

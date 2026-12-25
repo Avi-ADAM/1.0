@@ -28,14 +28,6 @@ function inc() {
       try {
           const res = await fetch(`/api/vocab/list?kind=roles&lang=${$lang}`).then((r) => r.json());
             roles1 = res?.data ?? []
-                       if ($lang == "he" ){
-              for (var i = 0; i < roles1.length; i++){
-                if (roles1[i].attributes.localizations?.data?.length > 0){
-                roles1[i].attributes.roleDescription = roles1[i].attributes.localizations.data[0].attributes.roleDescription
-                }
-              }
-            }
-            roles1 = roles1
             loading = false
       } catch (e) {
           error1 = e

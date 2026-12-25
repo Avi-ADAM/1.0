@@ -3,6 +3,7 @@
   import SkillSelector from '$lib/components/ui/SkillSelector.svelte';
   import { userName } from '../../stores/store.js';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
   import { show } from './store-show.js';
   import { skills1 } from './skills1.js';
   import { onMount } from 'svelte';
@@ -23,15 +24,7 @@
     const ids = $skills1;
     if (!ids || ids.length === 0 || !$skil || $skil.length === 0) return;
     const mapped = ids
-      .map((skillId) => {
-        const s = $skil.find((item) => item.id == skillId);
-        if (!s) return null;
-        let name = s.attributes?.skillName || '';
-        if ($lang === 'he' && s.attributes?.localizations?.data?.length > 0) {
-          name = s.attributes.localizations.data[0].attributes.skillName;
-        }
-        return name;
-      })
+      .map((skillId) => vocabLabel($skil.find((item) => item.id == skillId), 'skillName', $lang))
       .filter(Boolean);
     if (mapped.length === 0) return;
     selected = mapped;
@@ -39,21 +32,7 @@
   });
 
   function find_skill_id(skill_name_arr) {
-    var arr = [];
-    for (let j = 0; j < skill_name_arr.length; j++) {
-      for (let i = 0; i < $skil.length; i++) {
-        let name = $skil[i].attributes?.skillName || '';
-        let heName = name;
-        if ($skil[i].attributes?.localizations?.data?.length > 0) {
-          heName = $skil[i].attributes.localizations.data[0].attributes.skillName;
-        }
-        if (name === skill_name_arr[j] || heName === skill_name_arr[j]) {
-          arr.push($skil[i].id);
-          break;
-        }
-      }
-    }
-    return arr;
+    return skill_name_arr.map((name) => findVocabRow($skil, 'skillName', name, $lang)?.id).filter(Boolean);
   }
 
   function saveToStore() {

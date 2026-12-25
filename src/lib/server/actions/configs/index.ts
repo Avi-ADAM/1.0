@@ -122,6 +122,7 @@ import {
   seedPlanBoardsAction
 } from './planningRuns.js';
 import { cacheTranslationsConfig } from './cacheTranslations.js';
+import { reviewTranslationsConfig } from './reviewTranslations.js';
 import { requestSuggestionConfig } from './requestSuggestion.js';
 import { requestWishMissionConfig } from './requestWishMission.js';
 import { requestWishResourceConfig } from './requestWishResource.js';
@@ -538,6 +539,7 @@ export function registerAllActions(): void {
 
   // UGC translation cache (PLAN_UGC_TRANSLATION P2) - service principal only
   registerAction(cacheTranslationsConfig);
+  registerAction(reviewTranslationsConfig);
   registerAction(requestSuggestionConfig);
   registerAction(requestWishMissionConfig);
   registerAction(requestWishResourceConfig);
@@ -881,5 +883,6 @@ export {
   proposeSheirutConfig,
   requestSheirutJoinConfig,
   renewSheirutJoinConfig,
-  cacheTranslationsConfig
+  cacheTranslationsConfig,
+  reviewTranslationsConfig
 };

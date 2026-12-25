@@ -26,8 +26,10 @@
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
   import { layoutRing } from '$lib/user/ringLayout';
+  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
 
   let { data } = $props();
+  primeVocab(() => data.vocab);
 
   const DEFAULT_AVATAR =
     'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
@@ -35,12 +37,8 @@
   let user = $derived(data.userData?.attributes ?? null);
   let avatar = $derived(user?.profilePic?.data?.attributes?.url ?? DEFAULT_AVATAR);
 
-  /** A vocabulary item's name, in Hebrew from its localization when there is one. */
-  function localName(item, field) {
-    const loc = item.attributes.localizations?.data?.[0]?.attributes?.[field];
-    return $lang == 'he' && loc ? loc : item.attributes[field];
-  }
-  const names = (list, field) => (list ?? []).map((it) => localName(it, field));
+  /** Catalog names (skills, roles, values, work-ways) in the reader's language. */
+  const names = (list, field) => (list ?? []).map((it) => vocabLabel(it, field, $lang));
 
   /** Finished missions, one chip per mission name with how many times. */
   let doneMissions = $derived.by(() => {

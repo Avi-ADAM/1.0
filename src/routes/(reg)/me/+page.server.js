@@ -5,24 +5,18 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { summarizeRatsonNodes, withNoticeUpdates } from '$lib/concierge/summary.js';
 import { loadWishNotices } from '$lib/server/concierge/notices';
 import { rtKey } from '$lib/realtime/scopes.js';
+import { localizeVocabRows } from '$lib/server/translation/vocabMap.js';
 
 const DEFAULT_PIC =
   'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
 
-/**
- * Flatten Strapi localizations for he: when an item has a he localization,
- * surface its localized field value onto the base attribute (matches the old
- * client-side behaviour that the page used to do inline).
- */
-function localizeList(list, field) {
-  const items = list?.data ?? [];
-  for (const item of items) {
-    const loc = item?.attributes?.localizations?.data;
-    if (loc && loc.length > 0 && loc[0]?.attributes?.[field] != null) {
-      item.attributes[field] = loc[0].attributes[field];
-    }
-  }
-}
+/** The member's own skills, roles, values and work-ways, named in the language they read. */
+const VOCAB_FIELDS = {
+  skills: 'skillName',
+  tafkidims: 'roleDescription',
+  vallues: 'valueName',
+  work_ways: 'workWayName'
+};
 
 /**
  * Build the (transformed) avatar url + the plain small url used for the uPic
@@ -89,13 +83,11 @@ export async function load({ locals, fetch, depends }) {
 
     const meData = userData.attributes;
 
-    // Localize he variants (always fetched; flattened only for he)
-    if (lang === 'he') {
-      localizeList(meData.skills, 'skillName');
-      localizeList(meData.tafkidims, 'roleDescription');
-      localizeList(meData.vallues, 'valueName');
-      localizeList(meData.work_ways, 'workWayName');
-    }
+    await Promise.all(
+      Object.entries(VOCAB_FIELDS).map(async ([key, field]) => {
+        if (meData[key]?.data) meData[key].data = await localizeVocabRows(meData[key].data, field, lang, fetch);
+      })
+    );
 
     // selected2 scratch arrays the Edit component expects
     for (const key of ['skills', 'tafkidims', 'sps', 'vallues', 'work_ways']) {

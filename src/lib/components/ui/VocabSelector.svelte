@@ -8,8 +8,10 @@
    * - Live semantic duplicate detection (vector embeddings) warns before a user
    *   creates something that already exists, and offers the existing item.
    * - New items are created server-side via /api/vocab/create, which moderates,
-   *   indexes the vector, and notifies the owner. Translation to all locales is
-   *   then fired from here. No direct Strapi access from the client.
+   *   indexes the vector, notifies the owner, and has the name translated. No
+   *   direct Strapi access from the client.
+   * - Every name is shown in the reader's language (`vocabLabel`), and a chip is
+   *   led back to its row by the name as shown or as typed (`isVocabRow`).
    */
   import { isRtl } from '$lib/translations';
   import MultiSelect, { fuzzy_match } from 'svelte-multiselect';
@@ -18,6 +20,7 @@
   import { liUN } from '$lib/stores/liUN.js';
   import { checkDuplicate } from '$lib/embed/vocab-creation';
   import { VOCAB_KINDS } from '$lib/vocab/vocabKinds';
+  import { isVocabRow, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
   import { onMount } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
   import { get } from 'svelte/store';
@@ -48,36 +51,29 @@
   let items = $state([]);
   $effect(() => store.subscribe((v) => (items = v || [])));
 
-  /** Display name for an entry, preferring the he localization when in Hebrew. */
+  /** Display name for an entry, in the reader's language. */
   function entryName(c) {
-    let name = c.attributes?.[meta.nameField] || '';
-    if ($lang === 'he' && c.attributes?.localizations?.data?.length > 0) {
-      name = c.attributes.localizations.data[0].attributes[meta.nameField];
-    }
-    return name;
+    return vocabLabel(c, meta.nameField, $lang);
   }
 
   let options = $derived([...new Set(items.map(entryName).filter(Boolean))]);
 
-  // Locale-agnostic catalog membership test: matches the master name OR any
-  // localization. Used to decide whether a user-added label is genuinely new
-  // (and must be created) vs. an existing item picked under any language.
+  // Catalog membership test: the name as shown, or as it was typed. Used to
+  // decide whether a user-added label is genuinely new (and must be created)
+  // vs. an existing item picked under any language.
   function existsInCatalog(name) {
-    return items.some((c) => {
-      if (c.attributes?.[meta.nameField] === name) return true;
-      const locs = c.attributes?.localizations?.data;
-      return Array.isArray(locs) && locs.some((l) => l?.attributes?.[meta.nameField] === name);
-    });
+    return items.some((c) => isVocabRow(c, meta.nameField, name, $lang));
   }
 
-  // Fetch the catalog once (through the proxy), then rely on the store.
+  // Fetch the catalog once per language (through the proxy), then rely on the
+  // store. The rows arrive with their names already in that language.
   onMount(async () => {
     const current = get(store) || [];
-    if (current.length > 0 && !current[0]?._fresh) {
+    if (current.length > 0 && current[0]?._fresh !== $lang) {
       try {
         const res = await fetch(`/api/vocab/list?kind=${kind}&lang=${$lang}`).then((r) => r.json());
         if (res?.data?.length) {
-          res.data[0]._fresh = true;
+          res.data[0]._fresh = $lang;
           store.set(res.data);
         }
       } catch (e) {
@@ -92,14 +88,14 @@
   let debounceTimer;
   let searchText = $state('');
 
-  // The duplicate check returns the DEFAULT-locale label (e.g. English) plus the
-  // Strapi id. The catalog store already holds each entry with its localizations,
-  // so we resolve the match's id → the current-language name locally — no extra
-  // request, and the suggestion reads the same as every other option.
+  // The duplicate check returns the label as it was typed plus the Strapi id.
+  // The catalog store already holds each entry in the reader's language, so we
+  // resolve the match's id → its name locally — no extra request, and the
+  // suggestion reads the same as every other option.
   function localizedMatchName() {
     if (!dupMatch) return null;
     const hit = items.find((c) => String(c.id) === String(dupMatch.id));
-    return (hit && entryName(hit)) || dupMatch.label;
+    return (hit && entryName(hit)) || vocabName(dupMatch.label, $lang);
   }
 
   // The semantically-matched existing item, surfaced INSIDE the dropdown as a
@@ -187,7 +183,7 @@
       if (dupMatch.id && !items.some((c) => String(c.id) === String(dupMatch.id))) {
         store.update((curr) => [
           ...curr,
-          { id: dupMatch.id, attributes: { [meta.nameField]: picked } }
+          { id: dupMatch.id, attributes: { [meta.nameField]: picked, baseName: dupMatch.label } }
         ]);
       }
       searchText = '';
@@ -231,14 +227,6 @@
       // Add to the shared store so it appears everywhere immediately.
       store.update((curr) => [...curr, { id: res.item.id, attributes: res.item.attributes }]);
 
-      // Fire auto-translation (background, browser-kept so it isn't cut short).
-      if (res.translate) {
-        fetch('/api/translations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(res.translate)
-        }).catch((e) => console.warn('Localization fail:', e));
-      }
     } catch (e) {
       console.warn(`[VocabSelector] create ${kind} failed:`, e);
       selected = selected.filter((s) => s !== label);

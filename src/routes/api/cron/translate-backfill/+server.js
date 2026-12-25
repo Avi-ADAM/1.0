@@ -45,6 +45,8 @@ import { loadBackfillState, saveBackfillState } from '$lib/server/translation/ba
 import { BACKFILL_SOURCES, activeSources } from '$lib/server/translation/backfillSources.js';
 import { compactDemand, demandByLocale, readDemand, serverDemandLog } from '$lib/server/translation/demand.js';
 import { CACHE_LOCALES } from '$lib/translation/storable.js';
+import { importReviewedVocab } from '$lib/server/translation/vocabImport.js';
+import { clearVocabMaps } from '$lib/server/translation/vocabMap.js';
 
 /** Optional, and enforced only when present — same guard as /api/cron/maagad. */
 const CRON_SECRET = env.CRON_SECRET || '';
@@ -110,6 +112,20 @@ export async function GET({ url, fetch }) {
   const only = list(url.searchParams.get('only'));
   const wanted = list(url.searchParams.get('locales')).filter((l) => LOCALES.includes(/** @type {any} */ (l)));
   const locales = wanted.length ? /** @type {any} */ (wanted) : LOCALES;
+
+  // The catalog's reviewed translations go in first, so the machine never buys
+  // a name a person already translated (§19). `?reviewed=1` runs only this
+  // part: it spends nothing and needs no Gemini key.
+  const reviewedOnly = url.searchParams.has('reviewed');
+  const vocabReviewed =
+    readsCache('vocabulary') && (reviewedOnly || only.length === 0) ? await importReviewedVocab(fetch, { dry }) : null;
+  if (reviewedOnly) {
+    return json(
+      vocabReviewed
+        ? { ok: !vocabReviewed.error, dry, vocabReviewed }
+        : { ok: false, error: 'TRANSLATE_SURFACES does not include vocabulary' }
+    );
+  }
 
   const state = loadBackfillState(dir);
   const lines = /** @type {string[]} */ ([]);
@@ -200,6 +216,7 @@ export async function GET({ url, fetch }) {
   // would start the same page again tomorrow forever.
   if (!dry) {
     saveBackfillState(dir, report.state);
+    clearVocabMaps();
     // Demand that is now filled has been answered; keeping it would make every
     // future run re-prioritise strings that are already cache hits.
     if (report.covered.length > 0) {
@@ -212,6 +229,7 @@ export async function GET({ url, fetch }) {
     ranAt: new Date().toISOString(),
     dry,
     ...report,
+    vocabReviewed,
     // The cursor is in the state file; echoing every pair it filled would be
     // the response's whole weight for no reader.
     covered: report.covered.length,

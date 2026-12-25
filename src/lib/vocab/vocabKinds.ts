@@ -24,8 +24,6 @@ export interface VocabKindMeta {
 	descriptionField?: string;
 	/** Whitelisted relation fields the create endpoint may set ([ID] lists) */
 	relationFields?: string[];
-	/** contentType passed to /api/translations (Strapi REST plural id). Omit to skip auto-translation. */
-	translationContentType?: string;
 	/** Suffix for selector.* i18n keys: identical<Suffix> / similar<Suffix> (selector kinds only) */
 	i18nSuffix?: 'Skill' | 'Value' | 'Role' | 'Workway';
 	/** selector.* i18n key for the search placeholder (selector kinds only) */
@@ -42,7 +40,6 @@ export const VOCAB_KINDS: Record<VocabKind, VocabKindMeta> = {
 		pineconeNamespace: 'skills',
 		descriptionField: 'descrip',
 		relationFields: ['tafkidims'],
-		translationContentType: 'skills',
 		i18nSuffix: 'Skill',
 		searchKey: 'searchSkills',
 		telemetryVerb: 'יצר כישור חדש דרך multiselect בשם:'
@@ -53,7 +50,6 @@ export const VOCAB_KINDS: Record<VocabKind, VocabKindMeta> = {
 		createMutation: 'createVallue',
 		pineconeNamespace: 'vallues',
 		descriptionField: 'descrip',
-		translationContentType: 'vallues',
 		i18nSuffix: 'Value',
 		searchKey: 'searchValues',
 		telemetryVerb: 'יצר ערך חדש דרך multiselect בשם:'
@@ -65,7 +61,6 @@ export const VOCAB_KINDS: Record<VocabKind, VocabKindMeta> = {
 		pineconeNamespace: 'roles',
 		descriptionField: 'descrip',
 		relationFields: ['skills'],
-		translationContentType: 'tafkidims',
 		i18nSuffix: 'Role',
 		searchKey: 'searchRoles',
 		telemetryVerb: 'יצר תפקיד חדש דרך multiselect בשם:'
@@ -75,7 +70,7 @@ export const VOCAB_KINDS: Record<VocabKind, VocabKindMeta> = {
 		nameField: 'workWayName',
 		createMutation: 'createWorkWay',
 		pineconeNamespace: 'work_ways',
-		// no description / no relations / no auto-translation (matches legacy behavior)
+		// no description / no relations (matches legacy behavior)
 		i18nSuffix: 'Workway',
 		searchKey: 'searchWorkways',
 		telemetryVerb: 'יצר דרך יצירה חדשה בשם:'

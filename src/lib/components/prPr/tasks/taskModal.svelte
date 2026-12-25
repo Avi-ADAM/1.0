@@ -1,6 +1,7 @@
 <script>
   import { nameOf } from '$lib/translation/memberName';
   import { t, locale, isRtl } from '$lib/translations';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { page } from '$app/state';
 
   /**
@@ -33,7 +34,7 @@
   const creator = $derived(act?.vali?.data?.attributes ?? null);
   const hasRole = $derived((act?.mesimabetahaliches?.data?.length ?? 0) > 0);
   const roles = $derived(
-    act?.tafkidims?.data?.map((r) => r.attributes?.roleDescription) ?? []
+    act?.tafkidims?.data?.map((r) => vocabLabel(r, 'roleDescription', $locale)) ?? []
   );
 
   /**

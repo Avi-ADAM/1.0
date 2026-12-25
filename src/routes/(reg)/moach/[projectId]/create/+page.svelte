@@ -4,6 +4,7 @@
   import { untrack } from 'svelte';
   import { tick } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import Hand from '$lib/components/prPr/hand.svelte';
   import Handd from '$lib/components/prPr/handd.svelte';
   import ProcessCreator from '$lib/components/process/ProcessCreator.svelte';
@@ -220,7 +221,7 @@
       for (const role of bmi.attributes?.tafkidims?.data ?? []) {
         if (!seen.has(role.id)) {
           seen.add(role.id);
-          roles.push({ id: role.id, name: role.attributes?.roleDescription ?? '' });
+          roles.push({ id: role.id, name: vocabLabel(role, 'roleDescription', $lang) });
         }
       }
     }

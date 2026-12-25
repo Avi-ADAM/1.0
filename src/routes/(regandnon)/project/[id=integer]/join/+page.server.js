@@ -1,3 +1,4 @@
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { readRikmaIdentity } from '$lib/server/rikmaPublic/loadRikmaPage.js';
 import { rtKey } from '$lib/realtime/scopes.js';
@@ -53,6 +54,8 @@ export const load = async ({ locals, params, fetch, depends }) => {
       projectRes.status === 'fulfilled' ? (projectRes.value?.data?.project?.data ?? null) : null,
     // The board is a nice-to-have: an empty list must never keep the offer
     // form off the page.
+    // Values and skills in the reader's language, for the first render.
+    vocab: await vocabFor({ source: [projectAttrs?.vallues, boardAttrs?.open_missions] }, locals.lang, fetch),
     openMissions: boardAttrs?.open_missions?.data ?? [],
     openResources: boardAttrs?.open_mashaabims?.data ?? [],
     hasSupportPage,

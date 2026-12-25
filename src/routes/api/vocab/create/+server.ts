@@ -7,9 +7,10 @@
  * moderation impossible to bypass.
  *
  * Flow: create → moderate (archive + owner alert if flagged) → if clean, upsert
- * the semantic vector + ping the owner channel. Translation to all locales is
- * triggered by the client after this returns (kept browser-side so the slow job
- * isn't cut short by the server response).
+ * the semantic vector + ping the owner channel, and have the name translated to
+ * every language (`warmVocab`, not awaited: until it is done the name shows as
+ * it was typed). The row itself is stored exactly as typed, whatever language
+ * that is (PLAN_UGC_TRANSLATION §19).
  */
 
 import { json, error } from '@sveltejs/kit';
@@ -19,6 +20,7 @@ import { VOCAB_KINDS, isVocabKind } from '$lib/vocab/vocabKinds';
 import { embedText } from '$lib/embed/gemini-embeddings';
 import { upsertVectors } from '$lib/embed/pinecone';
 import { moderateVocabItem } from '$lib/server/vocab/moderation';
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
 
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
 
@@ -37,7 +39,7 @@ function sanitize(label: string): string {
 
 export const POST: RequestHandler = async ({ request, fetch }) => {
 	const body = await request.json().catch(() => ({}));
-	const { kind, lang } = body;
+	const { kind } = body;
 	const label = sanitize(body?.label);
 	const createdBy = body?.createdBy ? String(body.createdBy) : undefined;
 	const description =
@@ -78,7 +80,6 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 				id
 				attributes {
 					${meta.nameField}
-					localizations { data { attributes { ${meta.nameField} } } }
 				}
 			}
 		}
@@ -111,6 +112,8 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 
 	// 3 — clean items only: index for semantic dup-detection + ping owner channel
 	if (!moderation.flagged) {
+		void warmVocab([label], fetch);
+
 		try {
 			const vector = await embedText(label);
 			await upsertVectors(meta.pineconeNamespace, [
@@ -133,12 +136,9 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
 
 	return json({
 		success: true,
-		item: { id, label, attributes: created.attributes },
-		// the client fires /api/translations only for clean items that have an
-		// auto-translation content type (workways, like legacy, has none)
-		translate: !moderation.flagged && meta.translationContentType
-			? { contentType: meta.translationContentType, entryId: id, sourceLocale: lang }
-			: null,
+		// `baseName` marks the name as already the one to show: whoever just typed
+		// it goes on seeing their own word.
+		item: { id, label, attributes: { ...created.attributes, baseName: label } },
 		moderation
 	});
 };

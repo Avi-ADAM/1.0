@@ -4,6 +4,7 @@
  * cannot render two different pages.
  */
 
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { translateSurface, projectDetailGroups } from '$lib/server/translation/surfaces.js';
 import { markTranslated } from '$lib/server/seo/ugcIndex.js';
@@ -118,6 +119,8 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
     lang,
     tok: tok == false ? false : true,
     projectData,
+    // The rikma's values in the reader's language, for the first render.
+    vocab: await vocabFor({ source: projectData?.attributes?.vallues }, lang, fetch),
     isRegisteredUser,
     translations,
     pending,

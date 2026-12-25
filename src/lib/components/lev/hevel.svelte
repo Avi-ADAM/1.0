@@ -2,6 +2,7 @@
  import { nameOf } from '$lib/translation/memberName';
  import { lang } from '$lib/stores/lang.js'
  import { t } from '$lib/translations';
+ import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { onMount } from 'svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
   let { userId, onProj } = $props();
@@ -58,42 +59,10 @@ let error1 = null;
         fmm = fmm
             ur =  user.tafkidims.data;
               val = user.vallues.data;
-            if ($lang == "he"){
-              for (let i = 0; i < val.length; i++){
-                if (val[i].attributes.localizations.data.length > 0){
-                val[i].attributes.valueName = val[i].attributes.localizations.data[0].attributes.valueName
-                }
-              }
-            }
-            val = val
             uskill = user.skills.data;
-              if ($lang == "he"){
-              for (let i = 0; i < uskill.length; i++){
-                if (uskill[i].attributes.localizations.data.length > 0){
-                uskill[i].attributes.skillName = uskill[i].attributes.localizations.data[0].attributes.skillName
-                }
-              }
-            }       
-            uskill = uskill   
             ur = user.tafkidims.data;
-                        if ($lang == "he"){
-              for (let i = 0; i < ur.length; i++){
-                if (ur[i].attributes.localizations.data.length > 0){
-                ur[i].attributes.roleDescription = ur[i].attributes.localizations.data[0].attributes.roleDescription
-                }
-              }
-            }
-            ur = ur
             mash = user.sps.data;
             uww = user.work_ways.data;  
-            if ($lang == "he"){
-              for (let i = 0; i < uww.length; i++){
-                if (uww[i].attributes.localizations.data.length > 0){
-                uww[i].attributes.workWayName = uww[i].attributes.localizations.data[0].attributes.workWayName
-                }
-              }
-            }    
-              uww = uww
               if (user.profilePic.data !=null){
             srcU =user.profilePic.data.attributes.formats.thumbnail.url
             srcU =user.profilePic.data.attributes.formats.small.url
@@ -140,7 +109,7 @@ let viewBox="460 0 1000 1080"//1450
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.skills')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
     {#each uskill as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.skillName}</span>
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'skillName', $lang)}</span>
        {/each}
       </div>
       </div>
@@ -150,7 +119,7 @@ let viewBox="460 0 1000 1080"//1450
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.roles')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
     {#each ur as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.roleDescription}</span>
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'roleDescription', $lang)}</span>
        {/each}
       </div>
       </div>
@@ -172,7 +141,7 @@ let viewBox="460 0 1000 1080"//1450
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.waysOfCreation')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
     {#each uww as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.workWayName}</span>
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'workWayName', $lang)}</span>
        {/each}
       </div>
       </div>
@@ -182,7 +151,7 @@ let viewBox="460 0 1000 1080"//1450
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.values')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
     {#each val as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.valueName}</span>
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'valueName', $lang)}</span>
        {/each}
       </div>
       </div>

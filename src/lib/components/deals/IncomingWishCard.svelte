@@ -3,6 +3,7 @@
   import { isRtl } from '$lib/translations';
   import { t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { invalidateAll } from '$app/navigation';
   import AcceptWishOffer from '$lib/components/concierge/AcceptWishOffer.svelte';
   import type { IncomingWishInvitation } from '$lib/server/deals/dealsQueries';
@@ -91,7 +92,7 @@
   <div class="chips">
     <span class="chip kind">{kindLabel}</span>
     {#each wish.values.slice(0, 2) as v (v)}
-      <span class="chip">{v}</span>
+      <span class="chip">{vocabName(v, $lang)}</span>
     {/each}
   </div>
 

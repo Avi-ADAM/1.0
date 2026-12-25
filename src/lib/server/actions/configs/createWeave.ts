@@ -11,6 +11,7 @@
  * same-origin internal endpoint with no token involved.
  */
 
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
 import { normalizeCode } from '$lib/money/currencies.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { actionTranslator, moderationReasons } from '../actionErrors.js';
@@ -57,6 +58,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
 
   // 1) Create any new vallues the user typed, collect every resolved id.
   const resolvedVallueIds: string[] = vallueIds.map(String);
+  const addedVallues: string[] = [];
   for (const name of newVallueNames) {
     const trimmed = String(name).trim();
     if (!trimmed) continue;
@@ -68,11 +70,15 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
         context.fetch
       );
       const id = vRes?.data?.createVallue?.data?.id;
-      if (id) resolvedVallueIds.push(String(id));
+      if (id) {
+        resolvedVallueIds.push(String(id));
+        addedVallues.push(trimmed);
+      }
     } catch (e) {
       console.warn('[createWeave] createVallue failed (skipped):', trimmed, e);
     }
   }
+  if (addedVallues.length) void warmVocab(addedVallues, context.fetch as typeof fetch);
 
   // 2) Create the project (weave) with the creator as the sole member.
   const pRes = await strapi.execute(
