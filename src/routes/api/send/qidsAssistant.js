@@ -230,7 +230,7 @@ export const assistantQids = {
   // A partner named in a rikma import: exact address only (no enumeration),
   // and only the fields the "new suggestion" email needs.
   '370findUserForInvite': `query FindUserForInvite($email: String!) {
-    usersPermissionsUsers(filters: { email: { eq: $email } }, pagination: { limit: 1 }) {
+    usersPermissionsUsers(filters: { email: { eq: $email } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew email lang noMail } }
     }
   }`

@@ -13,11 +13,14 @@
 import type { DocumentNode } from 'graphql';
 import { env } from '$env/dynamic/private';
 import { log } from '$lib/server/log.js';
+import { decodeJwtPayload } from '$lib/server/session.js';
 import type { Verdict } from '$lib/dataLayer/compare';
 
 type Fetch = typeof globalThis.fetch;
 type Caller = 'service' | 'member' | 'public';
-type Outcome = Verdict['is'] | 'raced' | 'failed' | 'unsupported' | 'refused' | 'skipped';
+type Outcome = Verdict['is'] | 'raced' | 'failed' | 'unsupported' | 'refused' | 'skipped' | 'dropped';
+/** The two answers were held side by side, whatever came of it. */
+const COMPARED = new Set<Outcome>(['same', 'order', 'withheld', 'different', 'raced']);
 
 /** The first answers of a query are all checked, then one in ten. */
 const ALWAYS = 20;
@@ -32,6 +35,8 @@ const REPEAT = 3;
 
 const seen = new Map<string, number>();
 const told = new Map<string, number>();
+/** Every read that came by, and whether it was ever compared. */
+const met = new Map<string, boolean>();
 const totals = new Map<Outcome, number>();
 const time = { strapi: 0, ours: 0, n: 0 };
 let running = 0;
@@ -90,35 +95,75 @@ function tell(outcome: Outcome, query: string, caller: Caller, detail: Record<st
 }
 
 /**
+ * One line when a read is first seen, and one more when it is first compared.
+ * Together they say which reads production really makes and which of them are
+ * still unchecked: the condition for moving reads over (§8).
+ */
+function meet(query: string, caller: Caller, outcome: Outcome) {
+  const key = `${caller}|${query}`;
+  const before = met.get(key);
+  const compared = COMPARED.has(outcome);
+  if (before || (before === false && !compared)) return;
+  met.set(key, compared);
+  log.info('data-shadow query', { query, caller, outcome });
+}
+
+/**
  * What went wrong, without what it went wrong on: a parser quotes the text it
  * choked on, and so does Postgres, while the name and the code say enough.
  */
 function reasonOf(e: unknown): string {
-  const { code, name, message } = e as { code?: string; name?: string; message?: string };
-  return code ?? (name === 'SyntaxError' ? name : String(message).slice(0, 120));
+  const { code, name, message } = e as { code?: string | number; name?: string; message?: string };
+  if (typeof code === 'string') return code;
+  // TimeoutError is Strapi's: it did not answer the second time it was asked.
+  return name === 'SyntaxError' || name === 'TimeoutError' ? name : String(message).slice(0, 120);
 }
 /** The database is out of reach: one finding, not one for every query. */
 const unreachable = (reason: string) => /^(E[A-Z]+|28\w{3}|3D\w{3}|53\w{3}|57\w{3}|timeout.*connect.*)$/i.test(reason);
 
-/** A member's token is a JWT; the service tokens are not. Only the kind is kept. */
-function callerOf(headers: HeadersInit | undefined): Caller {
+/**
+ * A member's token is a JWT; the service tokens are not. Only the kind is kept.
+ * `id` answers `me`: Strapi checked the token by answering, so it is only read here.
+ */
+function callerOf(headers: HeadersInit | undefined): { caller: Caller; id?: string | number } {
   const auth = new Headers(headers).get('authorization') ?? '';
-  if (!auth) return 'public';
-  return auth.split('.').length === 3 ? 'member' : 'service';
+  if (!auth) return { caller: 'public' };
+  if (auth.split('.').length !== 3) return { caller: 'service' };
+  return { caller: 'member', id: decodeJwtPayload(auth)?.id };
 }
 
-/** Strapi's answer to one read, checked against ours. Exported for the tests. */
-export async function check(ask: () => Promise<Response>, answer: Response, init: RequestInit, strapiMs: number): Promise<Outcome> {
-  const { parse, compareAnswers, Unsupported, engine, names } = await tools();
+/** The read a request makes, by name; null for a write. */
+async function readOf(init: RequestInit) {
+  const { parse, names } = await tools();
   const { query, variables } = JSON.parse(init.body as string) as { query: string; variables?: Record<string, unknown> };
   const doc = parse(query, { noLocation: true });
   const op = doc.definitions.find((d) => d.kind === 'OperationDefinition');
-  if (op?.operation !== 'query') return 'skipped';
-
+  if (op?.operation !== 'query') return null;
   // A query written in the code rather than in qids.js: by its name, or by what it asks for.
   const roots = op.selectionSet.selections.map((x) => (x.kind === 'Field' ? x.name.value : '…')).join('+');
-  const name = names.get(query) ?? `inline:${op.name?.value ?? roots}`;
-  const caller = callerOf(init.headers);
+  return { doc, variables: variables ?? {}, name: names.get(query) ?? `inline:${op.name?.value ?? roots}`, ...callerOf(init.headers) };
+}
+type Read = NonNullable<Awaited<ReturnType<typeof readOf>>>;
+
+/** Strapi's answer to one read, checked against ours. Exported for the tests. */
+export async function check(ask: () => Promise<Response>, answer: Response, init: RequestInit, strapiMs: number): Promise<Outcome> {
+  const asked = await readOf(init);
+  if (!asked) return 'skipped';
+  const outcome = await compared(asked, ask, answer, strapiMs);
+  meet(asked.name, asked.caller, outcome);
+  return outcome;
+}
+
+/** There was no room to check this one: say so, or it would pass for a read nobody makes. */
+async function drop(init: RequestInit) {
+  const asked = await readOf(init);
+  if (!asked) return;
+  count('dropped');
+  meet(asked.name, asked.caller, 'dropped');
+}
+
+async function compared({ doc, variables, name, caller, id }: Read, ask: () => Promise<Response>, answer: Response, strapiMs: number): Promise<Outcome> {
+  const { compareAnswers, Unsupported, engine } = await tools();
   const seenKey = `${caller}|${name}`;
   const times = (seen.get(seenKey) ?? 0) + 1;
   seen.set(seenKey, times);
@@ -130,7 +175,7 @@ export async function check(ask: () => Promise<Response>, answer: Response, init
     const { data, errors } = JSON.parse(text) as { data?: unknown; errors?: { message?: string }[] };
     if (!data) return null;
     // Through JSON, so a Date or an undefined of ours reads as it would on the wire.
-    const ours = JSON.parse(JSON.stringify(await engine.read(doc, variables ?? {})));
+    const ours = JSON.parse(JSON.stringify(await engine.read(doc, variables, id)));
     return compareAnswers(data, ours, Boolean(errors?.some((e) => /forbidden/i.test(e.message ?? ''))));
   };
 
@@ -172,7 +217,9 @@ export function withShadow(inner: Fetch, graphqlUrls: string[]): Fetch {
     const res = await inner(input, init);
     try {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : null;
-      if (url && watched.has(url) && res.ok && typeof init?.body === 'string' && running < AT_ONCE) {
+      const ours = url && watched.has(url) && res.ok && typeof init?.body === 'string';
+      if (ours && running >= AT_ONCE) void drop(init).catch(() => {});
+      else if (ours) {
         const { signal: _, ...again } = init; // the caller's timeout is not ours
         const copy = res.clone();
         running++;

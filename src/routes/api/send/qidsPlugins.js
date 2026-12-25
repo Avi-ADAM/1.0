@@ -148,7 +148,7 @@ export const pluginQids = {
   }`,
 
   pluginCatalogFind: `query PluginCatalogFind($key: String!) {
-    plugins(filters: { key: { eq: $key } }, pagination: { limit: 1 }) {
+    plugins(filters: { key: { eq: $key } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { ${CATALOG} }
     }
   }`,

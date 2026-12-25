@@ -53,6 +53,7 @@ const OPS: Record<string, Op> = {
   endsWith: like((v) => `%${v}`)
 };
 const TAKES_LIST = new Set(['in', 'notIn', 'between']);
+const isOne = (v: unknown) => v === null || typeof v !== 'object';
 
 const forColumn = (type: ScalarType | 'id', op: string) => (v: unknown) =>
   type === 'datetime' && v !== null && op !== 'null' && op !== 'notNull' && !/contains|With|i$/.test(op)
@@ -64,6 +65,8 @@ export function where(m: Model, alias: string, filters: unknown, b: Binds): stri
   if (Array.isArray(filters)) {
     return filters.length ? `(${filters.map((f) => where(m, alias, f, b)).join(' and ')})` : '1 = 1';
   }
+  // A bare value has no fields to walk, and would pass for a filter that asks nothing.
+  if (typeof filters !== 'object') throw new Error(`Wrong filter on ${m.type}`);
   const parts: string[] = [];
   for (const [key, value] of Object.entries(filters as Args)) {
     if (value === undefined) continue;
@@ -97,19 +100,16 @@ function onField(m: Model, alias: string, key: string, value: unknown, b: Binds)
     ];
   }
   if (attr.t !== 'id' && !isScalar(attr)) throw new Error(`Cannot filter by ${m.type}.${key}`);
+  if (typeof (value ?? {}) !== 'object') throw new Error(`Wrong filter on ${m.type}.${key}`);
   const column = `${alias}.${quote(attr.c)}`;
   const parts: string[] = [];
   for (const [op, v] of Object.entries((value ?? {}) as Args)) {
     if (v === undefined) continue;
     const run = Object.hasOwn(OPS, op) ? OPS[op] : undefined;
     if (!run) throw new Error(`Unknown operator ${op}`);
-    const bind = (x: unknown) => b.add(forColumn(attr.t, op)(x));
-    // `eq: [1, 2]` means either of them.
-    parts.push(
-      Array.isArray(v) && !TAKES_LIST.has(op)
-        ? `(${v.map((x) => run(column, x, bind, b.dialect)).join(' or ') || '1 = 0'})`
-        : run(column, v, bind, b.dialect)
-    );
+    // GraphQL refuses `eq: [1, 2]`; read as "either of them" it would widen the filter.
+    if (!(TAKES_LIST.has(op) ? list(v).every(isOne) : isOne(v))) throw new Error(`Wrong value for ${m.type}.${key}.${op}`);
+    parts.push(run(column, v, (x) => b.add(forColumn(attr.t, op)(x)), b.dialect));
   }
   return parts;
 }

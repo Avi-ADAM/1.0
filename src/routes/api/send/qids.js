@@ -910,6 +910,7 @@ const qids_base = {
   '171findUserByExact': `query FindUserByExact($q: String!) {
   usersPermissionsUsers(
     filters: { or: [ { username: { eq: $q } }, { email: { eq: $q } } ] }
+    sort: ["id:asc"]
     pagination: { limit: 1 }
   ) {
     data {
@@ -1947,7 +1948,7 @@ const qids_base = {
   // arg: { token } — the same, found by the share token of its link.
   'mcpConsensusDiscussionByToken': `
     query McpConsensusDiscussionByToken($token: String!) {
-      negotiations(filters: { shareToken: { eq: $token } }, pagination: { limit: 1 }) {
+      negotiations(filters: { shareToken: { eq: $token } }, sort: ["id:asc"], pagination: { limit: 1 }) {
         data { id attributes { ${MCP_CONSENSUS_DISCUSSION_FIELDS} } }
       }
     }
@@ -2519,7 +2520,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
   }`,
 
   "205getPlatformProject": `query GetPlatformProject {
-    projects(filters: { isPlatform: { eq: true } }, pagination: { limit: 1 }) {
+    projects(filters: { isPlatform: { eq: true } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data {
         id
         attributes {
@@ -2578,6 +2579,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
         { users_permissions_user: { id: { eq: $user } } },
         { tosplit: { id: { eq: $tosplit } } }
       ] },
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data {
@@ -2645,6 +2647,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
         { source_tosplit: { id: { eq: $tosplit } } },
         { isSiteShareIncome: { eq: true } }
       ] },
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data {
@@ -2896,7 +2899,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
   }`,
 
   "chezinEmailHasAccount": `query ChezinEmailHasAccount($email: String!) {
-    usersPermissionsUsers(filters: { email: { eqi: $email } }, pagination: { limit: 1 }) {
+    usersPermissionsUsers(filters: { email: { eqi: $email } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id }
     }
   }`,
@@ -15322,6 +15325,7 @@ ${PROMO_DECISION_FIELDS}
   '231queryMyMaagadMember': `query QueryMyMaagadMember($maagadId: ID!, $userId: ID!) {
     maagadMembers(
       filters: { maagad: { id: { eq: $maagadId } }, user: { id: { eq: $userId } } }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes {
@@ -15547,7 +15551,7 @@ ${PROMO_DECISION_FIELDS}
   }`,
 
   '261findMissionByName': `query FindMissionByName($name: String!) {
-    missions(filters: { missionName: { eqi: $name } }, pagination: { limit: 1 }) {
+    missions(filters: { missionName: { eqi: $name } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes { missionName } }
     }
   }`,
@@ -16369,6 +16373,7 @@ ${PROMO_DECISION_FIELDS}
   'mrsFindCustomer': `query MrsFindCustomer($q: String!) {
     usersPermissionsUsers(
       filters: { or: [ { username: { eq: $q } }, { email: { eq: $q } } ] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } }
@@ -16437,6 +16442,7 @@ ${PROMO_DECISION_FIELDS}
   'leadByExternalId': `query LeadByExternalId($pid: ID!, $externalId: String!) {
     leads(
       filters: { project: { id: { eq: $pid } }, externalId: { eq: $externalId } }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes { status externalId lastActivityAt act { data { id } } owner { data { id } } } }
@@ -16448,6 +16454,7 @@ ${PROMO_DECISION_FIELDS}
   'leadOrderLinks': `query LeadOrderLinks($pid: ID!, $ref: String!) {
     orders(
       filters: { and: [ { project: { id: { eq: $pid } } }, { ref: { eq: $ref } } ] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes { status buyerEmail buyerPhone leads { data { id } } } }
@@ -16474,7 +16481,7 @@ ${PROMO_DECISION_FIELDS}
 
   // GET /api/v1/r/{rikma}/leads/{externalId} answers 503 until this reads.
   'rikmaApiLeadsSchema': `query RikmaApiLeadsSchema {
-    leads(pagination: { limit: 1 }) { data { id } }
+    leads(sort: ["id:asc"], pagination: { limit: 1 }) { data { id } }
   }`,
 
   // Leads of this rikma whose dedupeKey shares a contact part (§2.4). The
@@ -16690,7 +16697,7 @@ ${PROMO_DECISION_FIELDS}
         } } }
       } }
     }
-    leads(filters: { sheirut: { id: { eq: $sid } } }, pagination: { limit: 1 }) {
+    leads(filters: { sheirut: { id: { eq: $sid } } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes { name organization } }
     }
   }`,
@@ -16714,7 +16721,7 @@ ${PROMO_DECISION_FIELDS}
   // A lead's conversation (L4) — the lead row is the authority for who is in it.
   // Which lead points to this forum, and who asked (forumAccess.leadOfForum).
   'leadOfForum': `query LeadOfForum($forumId: ID!) {
-    leads(filters: { forum: { id: { eq: $forumId } } }, pagination: { limit: 1 }) {
+    leads(filters: { forum: { id: { eq: $forumId } } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes {
         status
         project { data { id } }
@@ -17335,7 +17342,7 @@ ${PROMO_DECISION_FIELDS}
   // rikma it belongs to, the installation it must arrive through, and who
   // connected it (the fallback author of the task an issue becomes).
   'githubRepoByRepoId': `query GithubRepoByRepoId($repoId: String!) {
-    projectRepos(filters: { repoId: { eq: $repoId } }, pagination: { limit: 1 }) {
+    projectRepos(filters: { repoId: { eq: $repoId } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data {
         id
         attributes {
@@ -19166,7 +19173,7 @@ ${PROMO_DECISION_FIELDS}
   }`,
 
   '323projectGeneralForum': `query ProjectGeneralForum($pid: ID!, $subject: String!) {
-    forums(filters: { project: { id: { eq: $pid } }, subject: { eq: $subject } }, pagination: { limit: 1 }) {
+    forums(filters: { project: { id: { eq: $pid } }, subject: { eq: $subject } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes { subject } }
     }
   }`,
@@ -19229,6 +19236,7 @@ ${PROMO_DECISION_FIELDS}
   'rikmaApiProduct': `query RikmaApiProduct($pid: ID!, $productId: ID!) {
     matanots(
       filters: { and: [ { id: { eq: $productId } }, { projectcreates: { id: { eq: $pid } } } ] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes { ${API_PRODUCT_ATTRS} } }
@@ -19286,7 +19294,7 @@ ${PROMO_DECISION_FIELDS}
   // Is the shop schema there? `hasVariants` is the cheapest field that exists
   // if and only if the shop schema was deployed. One row is enough.
   'rikmaApiShopSchema': `query RikmaApiShopSchema {
-    matanots(pagination: { limit: 1 }) { data { id attributes { hasVariants } } }
+    matanots(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { hasVariants } } }
   }`,
 
   // Gallery, denormalized aggregates, options, unit, delivery — for the
@@ -19396,13 +19404,13 @@ ${PROMO_DECISION_FIELDS}
   // A missing field fails validation; an empty table answers `[]` (catalog.ts
   // `ordersSchemaLive`).
   'rikmaApiOrdersSchema': `query RikmaApiOrdersSchema {
-    orders(pagination: { limit: 1 }) { data { id attributes { displayNumber } } }
+    orders(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { displayNumber } } }
   }`,
 
   // Is `Order.customerRef` deployed (PLAN_EXTERNAL_SUBSCRIPTIONS S1)? Same test
   // as above: the probe answering at all is the verdict (catalog.ts).
   'rikmaApiOrdersCustomerRefSchema': `query RikmaApiOrdersCustomerRefSchema {
-    orders(pagination: { limit: 1 }) { data { id attributes { customerRef } } }
+    orders(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { customerRef } } }
   }`,
 
   // A page of the rikma's orders, oldest change first — `GET /orders` (S1–S2)
@@ -19432,7 +19440,7 @@ ${PROMO_DECISION_FIELDS}
   // ── Sale.customerRef (PLAN_EXTERNAL_SUBSCRIPTIONS S6) ─────────────────────
   // Is the column deployed? The probe answering at all is the verdict (catalog.ts).
   'rikmaApiSalesCustomerRefSchema': `query RikmaApiSalesCustomerRefSchema {
-    sales(pagination: { limit: 1 }) { data { id attributes { customerRef } } }
+    sales(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { customerRef } } }
   }`,
 
   // A page of the rikma's sales, oldest change first — `GET /sales`. `$f` is
@@ -19484,6 +19492,7 @@ ${PROMO_DECISION_FIELDS}
   'rikmaApiOrderByRef': `query RikmaApiOrderByRef($pid: ID!, $ref: String!) {
     orders(
       filters: { and: [ { project: { id: { eq: $pid } } }, { ref: { eq: $ref } } ] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes {
@@ -19511,6 +19520,7 @@ ${PROMO_DECISION_FIELDS}
   'orderMailByRef': `query OrderMailByRef($pid: ID!, $ref: String!) {
     orders(
       filters: { and: [ { project: { id: { eq: $pid } } }, { ref: { eq: $ref } } ] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes {
@@ -19591,8 +19601,8 @@ ${PROMO_DECISION_FIELDS}
    * ───────────────────────────────────────────────────────────────────── */
 
   'stockFlagsSchema': `query StockFlagsSchema {
-    productVariants(pagination: { limit: 1 }) { data { id attributes { unlimited } } }
-    matanots(pagination: { limit: 1 }) { data { id attributes { unlimited stockUnlimited } } }
+    productVariants(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { unlimited } } }
+    matanots(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { unlimited stockUnlimited } } }
   }`,
 
   'stockFlagsVariants': `query StockFlagsVariants($ids: [ID]) {

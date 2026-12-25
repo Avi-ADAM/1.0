@@ -17,13 +17,14 @@ const OPPORTUNITY_FIELDS = `kind title summary sourceUrl canonicalUrl sourceName
 export const opportunityQids = {
   // Is the collection deployed? A missing type fails validation; an empty table answers [].
   'opportunitiesSchema': `query OpportunitiesSchema {
-    opportunities(pagination: { limit: 1 }) { data { id } }
+    opportunities(sort: ["id:asc"], pagination: { limit: 1 }) { data { id } }
   }`,
 
   // The duplicate check: the same text, or the same page, already held by this member.
   'opportunityByKeys': `query OpportunityByKeys($contentKey: String!, $urlKey: String!) {
     opportunities(
       filters: { or: [{ contentKey: { eq: $contentKey } }, { urlKey: { eq: $urlKey } }] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data { id attributes { status importedBy { data { id } } } }
@@ -62,7 +63,7 @@ export const opportunityQids = {
 
   // What the member seeks and offers, for their own agent.
   'discoveryPrefFor': `query DiscoveryPrefFor($uid: ID!) {
-    discoveryPrefs(filters: { user: { id: { eq: $uid } } }, pagination: { limit: 1 }) {
+    discoveryPrefs(filters: { user: { id: { eq: $uid } } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data {
         id
         attributes {
@@ -107,7 +108,7 @@ export const opportunityQids = {
         }
       }
     }
-    discoveryPrefs(filters: { user: { id: { eq: $uid } } }, pagination: { limit: 1 }) {
+    discoveryPrefs(filters: { user: { id: { eq: $uid } } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { attributes { seeking offering compensationAccept } }
     }
   }`,

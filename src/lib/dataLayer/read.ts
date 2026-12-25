@@ -13,15 +13,20 @@ import { parse, type DocumentNode, type FragmentDefinitionNode, type SelectionSe
 import { decode, quote, type Dialect, type Row, type Run } from './dialect';
 import { Binds, orderBy, pageOf, scope as rowScope, where, type Page } from './filters';
 import { isScalar, modelOf, ROOTS, type Model } from './model';
-import { argsOf, fieldsOf, type Args, type Field, type Scope } from './values';
+import { argsOf, fieldsOf, Unsupported, type Args, type Field, type Scope } from './values';
+import { variablesOf } from './variables';
+
+export { Unsupported };
 
 type Json = Record<string, unknown>;
 const LIST_ARGS = ['filters', 'pagination', 'sort', 'publicationState', 'locale'];
+/** What `me` tells a caller about themselves. */
+const ME = ['id', 'username', 'email', 'confirmed', 'blocked'];
 
-/** A query this engine does not answer (yet): the caller goes on asking Strapi. */
-export class Unsupported extends Error {}
-
-export type Engine = { read: (query: string | DocumentNode, variables?: Args) => Promise<Json> };
+export type Engine = {
+  /** @param caller the user id behind the request, once the server has verified it: whom `me` is about. */
+  read: (query: string | DocumentNode, variables?: Args, caller?: string | number | null) => Promise<Json>;
+};
 
 export function createEngine(run: Run, d: Dialect): Engine {
   const q = quote;
@@ -166,6 +171,21 @@ export function createEngine(run: Run, d: Dialect): Engine {
     });
   }
 
+  /** Null for a guest, and for a blocked member, whose token Strapi does not accept either. */
+  async function me(f: Field, caller: string | number | null | undefined, s: Scope): Promise<Json | null> {
+    const m = modelOf('plugin::users-permissions.user');
+    const fields = fieldsOf(f.sub, s);
+    for (const x of fields) if (!ME.includes(x.name)) throw new Unsupported(`me.${x.name}`);
+    const id = Number(caller ?? NaN);
+    if (!Number.isSafeInteger(id)) return null;
+    const b = new Binds(d);
+    const cols = columns(m, f.sub, s).map((c) => `t.${q(c)}`).join(', ');
+    const [row] = await run(`select ${cols} from ${q(m.table)} t where t.id = ${b.add(id)} and t.blocked is not true`, b.values);
+    if (!row) return null;
+    const values = await Promise.all(fields.map((x) => (x.name === 'id' ? [String(row.id)] : fieldValues(m, [row], x, s))));
+    return Object.fromEntries(fields.map((x, i) => [x.key, values[i][0]]));
+  }
+
   async function root(f: Field, s: Scope): Promise<unknown> {
     const entry = ROOTS.get(f.name);
     if (!entry) throw new Unsupported(`Query.${f.name}`);
@@ -227,25 +247,17 @@ export function createEngine(run: Run, d: Dialect): Engine {
   }
 
   return {
-    async read(query, variables = {}) {
+    async read(query, variables = {}, caller) {
       const doc = typeof query === 'string' ? parse(query, { noLocation: true }) : query;
       const ops = doc.definitions.filter((x) => x.kind === 'OperationDefinition');
       const op = ops[0];
       if (ops.length !== 1 || op.operation !== 'query') throw new Unsupported('Only a single query');
-      const vars: Args = {};
-      for (const v of op.variableDefinitions ?? []) {
-        const name = v.variable.name.value;
-        const given = variables[name];
-        if (given !== undefined) vars[name] = given;
-        else if (v.defaultValue) vars[name] = argsOf([{ kind: 'Argument', name: v.variable.name, value: v.defaultValue } as never], {}, [name])[name];
-        else if (v.type.kind === 'NonNullType') throw new Error(`Variable $${name} is required`);
-      }
       const fragments = new Map(
         doc.definitions.filter((x): x is FragmentDefinitionNode => x.kind === 'FragmentDefinition').map((x) => [x.name.value, x])
       );
-      const s: Scope = { vars, fragments };
+      const s: Scope = { vars: variablesOf(op, variables), fragments };
       const fields = fieldsOf([op.selectionSet], s);
-      const values = await Promise.all(fields.map((f) => root(f, s)));
+      const values = await Promise.all(fields.map((f) => (f.name === 'me' ? me(f, caller, s) : root(f, s))));
       return Object.fromEntries(fields.map((f, i) => [f.key, values[i]]));
     }
   };

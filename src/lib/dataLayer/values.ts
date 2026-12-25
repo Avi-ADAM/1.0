@@ -3,6 +3,9 @@ import type {
   ArgumentNode, DirectiveNode, FieldNode, FragmentDefinitionNode, SelectionSetNode, ValueNode
 } from 'graphql';
 
+/** A query this engine does not answer (yet): the caller goes on asking Strapi. */
+export class Unsupported extends Error {}
+
 export type Args = Record<string, unknown>;
 export type Scope = { vars: Args; fragments: Map<string, FragmentDefinitionNode> };
 
@@ -10,6 +13,8 @@ export type Scope = { vars: Args; fragments: Map<string, FragmentDefinitionNode>
 export function valueOf(node: ValueNode, vars: Args): unknown {
   switch (node.kind) {
     case 'Variable':
+      // A filter on a name nobody declared would quietly not be there at all.
+      if (!Object.hasOwn(vars, node.name.value)) throw new Error(`Variable $${node.name.value} is not declared`);
       return vars[node.name.value];
     case 'NullValue':
       return null;

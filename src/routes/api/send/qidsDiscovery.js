@@ -12,7 +12,7 @@ const NAMES = (field) => `data { attributes { ${field} localizations { data { at
 
 export const discoveryQids = {
   'outreachSchema': `query OutreachSchema {
-    outreaches(pagination: { limit: 1 }) { data { id } }
+    outreaches(sort: ["id:asc"], pagination: { limit: 1 }) { data { id } }
   }`,
 
   // Members who chose to be found (mode passive or active), with what they wrote
@@ -162,6 +162,7 @@ export const discoveryQids = {
   'discoveryPerson': `query DiscoveryPerson($id: ID!) {
     discoveryPrefs(
       filters: { mode: { in: ["passive", "active"] }, user: { id: { eq: $id }, blocked: { ne: true } } }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) {
       data {

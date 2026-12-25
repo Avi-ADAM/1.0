@@ -7,7 +7,7 @@
 
 export const ownAiKeyQids = {
   ownAiKeyRead: `query OwnAiKeyRead($userId: String!) {
-    aiKeys(filters: { userId: { eq: $userId } }, pagination: { limit: 1 }) {
+    aiKeys(filters: { userId: { eq: $userId } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes { userId provider cipher last4 testedAt } }
     }
   }`,

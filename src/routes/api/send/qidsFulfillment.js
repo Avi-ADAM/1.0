@@ -464,6 +464,7 @@ export const fulfillmentQids = {
         { or: [ { archived: { null: true } }, { archived: { eq: false } } ] }
         { mashabetahalich: { project: { id: { eq: $pid } } } }
       ] }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) { data { id } }
   }`,

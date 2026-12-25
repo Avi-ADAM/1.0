@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { parse, print } from 'graphql';
 import { qids } from '../../routes/api/send/qids.js';
 import { CLASS_OF } from './classes';
 import { compareAnswers } from './compare';
@@ -39,21 +40,62 @@ describe('the model', () => {
 });
 
 describe('reading', () => {
-  it('answers every read qid, apart from the three that ask who is calling', async () => {
+  it('answers every read qid', async () => {
     const left: string[] = [];
+    const sample = (type: string) =>
+      /Input/.test(type) ? {} : /Int/.test(type) ? 1 : /Boolean/.test(type) ? true : /DateTime/.test(type) ? '2026-01-01T00:00:00.000Z' : '1';
     for (const [name, text] of Object.entries(qids as Record<string, string>)) {
       if (/^\s*mutation\b/.test(text)) continue;
-      const given = Object.fromEntries(
-        [...text.matchAll(/\$(\w+)\s*:\s*([^,)=$]*)/g)].map((m) => [m[1], /Filters?Input/.test(m[2]) ? {} : '1'])
-      );
-      // The values are nonsense, so some are refused; what matters is that no field is unknown.
-      await fake().engine.read(text, given).catch((e) => {
-        if (e instanceof Unsupported || /Cannot query|Unknown (filter|operator|argument|fragment)/.test(e.message)) left.push(`${name}: ${e.message}`);
-      });
+      const given = Object.fromEntries([...text.matchAll(/\$(\w+)\s*:\s*([^,)=$]*)/g)].map((m) => [m[1], m[1] === 'sort' ? 'id:asc' : sample(m[2])]));
+      await fake((sql) => (sql.includes('count(*)') ? [{ n: '0' }] : [])).engine.read(text, given, 1).catch((e) => left.push(`${name}: ${e.message}`));
     }
-    expect(left.sort()).toEqual([
-      '206getSpForEdit: Query.me', '257getSpForEditWithOffer: Query.me', 'getProjectBaseInfoWithAuth: Query.me'
-    ]);
+    expect(left.sort()).toEqual([]);
+  });
+
+  it('names an order wherever it takes one row of a list, so both engines take the same one', () => {
+    const left: string[] = [];
+    for (const [name, text] of Object.entries(qids as Record<string, string>)) {
+      const op = parse(text).definitions.find((x) => x.kind === 'OperationDefinition');
+      if (op?.operation !== 'query') continue;
+      for (const f of op.selectionSet.selections) {
+        if (f.kind !== 'Field') continue;
+        const args = new Map((f.arguments ?? []).map((a) => [a.name.value, print(a.value)]));
+        const rows = f.selectionSet?.selections.some((x) => x.kind === 'Field' && x.name.value === 'data');
+        if (rows && !args.has('sort') && /\b(limit|pageSize): 1\b/.test(args.get('pagination') ?? '')) left.push(`${name}: ${f.name.value}`);
+      }
+    }
+    expect(left).toEqual([]);
+  });
+
+  it('tells a caller who they are, and a guest nothing', async () => {
+    const { engine, asked } = fake(() => [{ id: '7', username: 'dana' }]);
+    expect(await engine.read('{ me { id username } }', {}, 7)).toEqual({ me: { id: '7', username: 'dana' } });
+    expect(asked[0].params).toEqual([7]);
+    expect(await engine.read('{ me { id } }')).toEqual({ me: null });
+    expect(asked).toHaveLength(1);
+    await expect(engine.read('{ me { password } }', {}, 7)).rejects.toThrow(Unsupported);
+  });
+
+  it('refuses a variable that is not what it was declared to be, without repeating it', async () => {
+    const { engine, asked } = fake();
+    const ask = (type: string, v: unknown) =>
+      engine.read(`query($v: ${type}) { projects(filters: { id: { in: [$v] } }) { data { id } } }`, { v });
+    await expect(ask('ID!', ['1', '2'])).rejects.toThrow('Variable $v is not a valid ID!');
+    await expect(ask('ID!', { ne: 'secret' })).rejects.toThrow(/^Variable \$v is not a valid ID!$/);
+    await expect(ask('ID!', null)).rejects.toThrow('not a valid');
+    await expect(ask('ID!', undefined)).rejects.toThrow('required');
+    await expect(ask('Int', '5')).rejects.toThrow('not a valid');
+    await expect(ask('DateTime', '2026')).rejects.toThrow('not a valid');
+    await expect(ask('Mystery', 1)).rejects.toThrow(Unsupported);
+    await expect(engine.read('{ projects(filters: { id: { eq: $gone } }) { data { id } } }')).rejects.toThrow('not declared');
+    // Inside a filter object, where the declared type says nothing about the values.
+    const filter = (f: unknown) => engine.read('query($f: ProjectFiltersInput) { projects(filters: $f) { data { id } } }', { f });
+    await expect(filter({ id: { eq: [1, 2] } })).rejects.toThrow('Wrong value');
+    await expect(filter({ projectName: 5 })).rejects.toThrow('Wrong filter');
+    await expect(filter({ sales: 5 })).rejects.toThrow('Wrong filter');
+    expect(asked).toEqual([]);
+    await ask('ID!', 5);
+    expect(asked[0].params).toContain('5');
   });
 
   it('asks once for a relation, however many parents it has', async () => {
@@ -75,7 +117,7 @@ describe('reading', () => {
     expect(asked[0].params).toContain(evil);
     expect(asked[0].sql).not.toContain('drop');
     const ask = (filters: unknown, sort?: string) =>
-      engine.read('query($f: X, $s: [String]) { projects(filters: $f, sort: $s) { data { id } } }', { f: filters, s: sort });
+      engine.read('query($f: ProjectFiltersInput, $s: [String]) { projects(filters: $f, sort: $s) { data { id } } }', { f: filters, s: sort });
     await expect(ask({ 'id" or 1=1 --': { eq: 1 } })).rejects.toThrow('Unknown filter');
     await expect(ask({ id: { constructor: 1 } })).rejects.toThrow('Unknown operator');
     await expect(ask({}, 'id;drop:asc')).rejects.toThrow('Cannot sort');

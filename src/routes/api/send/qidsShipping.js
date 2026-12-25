@@ -12,8 +12,8 @@
 export const shippingQids = {
   // Are both columns deployed? A missing field fails validation; empty tables answer [].
   'rikmaApiShippingSchema': `query RikmaApiShippingSchema {
-    projects(pagination: { limit: 1 }) { data { id attributes { shipping } } }
-    orders(pagination: { limit: 1 }) { data { id attributes { shipping } } }
+    projects(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { shipping } } }
+    orders(sort: ["id:asc"], pagination: { limit: 1 }) { data { id attributes { shipping } } }
   }`,
 
   'shippingConfigGet': `query ShippingConfigGet($pid: ID!) {

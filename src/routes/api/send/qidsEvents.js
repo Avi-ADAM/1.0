@@ -34,7 +34,7 @@ const REGISTRATION_FIELDS = `
 export const eventsQids = {
   // Are the collections deployed? A missing type fails validation; an empty table answers [].
   'eventsSchemaLive': `query EventsSchemaLive {
-    rikmaEvents(pagination: { limit: 1 }) { data { id } }
+    rikmaEvents(sort: ["id:asc"], pagination: { limit: 1 }) { data { id } }
   }`,
 
   'eventById': `query EventById($id: ID!) {
@@ -44,6 +44,7 @@ export const eventsQids = {
   'eventBySlug': `query EventBySlug($pid: ID!, $slug: String!) {
     rikmaEvents(
       filters: { project: { id: { eq: $pid } }, slug: { eq: $slug } }
+      sort: ["id:asc"]
       pagination: { limit: 1 }
     ) { data { id attributes { ${EVENT_FIELDS} } } }
   }`,
@@ -93,7 +94,7 @@ export const eventsQids = {
 
   // The registrant's own page: everything is reached through the token.
   'eventRegistrationByToken': `query EventRegistrationByToken($token: String!) {
-    eventRegistrations(filters: { token: { eq: $token } }, pagination: { limit: 1 }) {
+    eventRegistrations(filters: { token: { eq: $token } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes {
         ${REGISTRATION_FIELDS}
         event { data { id attributes { ${EVENT_FIELDS} } } }

@@ -18,7 +18,7 @@ const PROSPECT_FIELDS = `uid rikmaId name website email phone country city regio
 export const growthQids = {
   // Is the collection deployed? A missing type fails validation; an empty table answers [].
   'growthProspectsSchema': `query GrowthProspectsSchema {
-    growthProspects(pagination: { limit: 1 }) { data { id } }
+    growthProspects(sort: ["id:asc"], pagination: { limit: 1 }) { data { id } }
   }`,
 
   // One page of the platform team's pipeline. The repository walks the pages.
@@ -36,7 +36,7 @@ export const growthQids = {
   }`,
 
   'growthProspectByUid': `query GrowthProspectByUid($uid: String!) {
-    growthProspects(filters: { uid: { eq: $uid } }, pagination: { limit: 1 }) {
+    growthProspects(filters: { uid: { eq: $uid } }, sort: ["id:asc"], pagination: { limit: 1 }) {
       data { id attributes { ${PROSPECT_FIELDS} } }
     }
   }`,
