@@ -33,6 +33,7 @@ import {
 } from '$lib/server/stake/decision';
 import { applyStandingStake, StakeCycleError } from '$lib/server/stake/apply';
 import { loadStakeEdges } from '$lib/server/stake/graph';
+import { sidesAwaited } from '$lib/server/stake/mature';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 const termsFrom = (p: Record<string, any>) =>
@@ -161,8 +162,8 @@ const proposeHandler: ActionExecutionHandler = async (params, context, { notifie
     decisionId,
     { he: 'רקמה מבקשת להיכנס כשותפה', en: 'A rikma proposes to become a partner' },
     {
-      he: `${parties.partner.projectName} מציעה להביא ל-${parties.host.projectName} את "${terms.name}" ולהחזיק בה חלק. אפשר לאשר, לפתוח שיחה או להציע נוסח אחר. שתיקה היא הסכמה.`,
-      en: `${parties.partner.projectName} proposes to bring "${terms.name}" into ${parties.host.projectName} and hold a share in it. Approve, discuss, or propose a different version. Silence is consent.`
+      he: `${parties.partner.projectName} מציעה להביא ל-${parties.host.projectName} את "${terms.name}" ולהחזיק בה חלק. אפשר לאשר, לפתוח שיחה או להציע נוסח אחר. צריך לפחות "כן" אחד מ-${parties.host.projectName}, ומשם שתיקה היא הסכמה.`,
+      en: `${parties.partner.projectName} proposes to bring "${terms.name}" into ${parties.host.projectName} and hold a share in it. Approve, discuss, or propose a different version. It needs a yes from at least one member of ${parties.host.projectName}; from there, silence is consent.`
     },
     'consent'
   );
@@ -238,6 +239,24 @@ const signHandler: ActionExecutionHandler = async (params, context, { notifier }
   const nowSigned = new Set([...signed, userId]);
   const awaiting = signerIds.filter((id) => !nowSigned.has(id));
   if (awaiting.length) {
+    // The time ran out while a rikma had not said yes, and this yes completes the
+    // two sides: from here the others' silence counts, so they get their time again.
+    if (decision.timegramaDone && sidesAwaited(parties, [...nowSigned]).length === 0) {
+      await resetClock(exec, decision.decisionId, null, parties.deadlineMs);
+      tell(
+        notifier,
+        context,
+        awaiting,
+        decision.hostId,
+        decision.decisionId,
+        { he: 'השותפות בין הרקמות קיבלה "כן"', en: 'The partnership between the rikmas got a yes' },
+        {
+          he: `יש "כן" משתי הרקמות לכניסה של ${parties.partner.projectName} ל-${parties.host.projectName} עם "${round.name}". זמן התגובה התחיל מחדש, ומעכשיו שתיקה היא הסכמה.`,
+          en: `Both rikmas have a yes for ${parties.partner.projectName} entering ${parties.host.projectName} with "${round.name}". The response time started again, and from now silence is consent.`
+        },
+        'consent'
+      );
+    }
     return { data: { decisionId: decision.decisionId, hostId: decision.hostId, partnerId: decision.partnerId, order: round.ordern, consensus: false, awaiting }, updateStrategy: { type: 'fullRefresh' as const } };
   }
 

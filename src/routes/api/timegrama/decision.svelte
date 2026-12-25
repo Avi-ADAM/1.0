@@ -39,11 +39,12 @@
     rikmaDecisionApplied,
     saleClaimMatured,
     stakeApplied,
+    stakeAwaitsYes,
     stipendApplied,
     stipendAwaitsFunder
   } from '$lib/server/notifications/maturedNotices';
-  import { fetchStakeDecision, stakeParties } from '$lib/server/stake/decision';
-  import { applyStandingStake, StakeCycleError } from '$lib/server/stake/apply';
+  import { matureStake } from '$lib/server/stake/mature';
+  import { StakeCycleError } from '$lib/server/stake/apply';
 
   // GraphQL string-literal escaping for values interpolated into an inline
   // (non-parameterized) query — SendToAdmin takes a raw query string, no
@@ -413,30 +414,25 @@
         return markDone();
       }
 
-      // A rikma entering another as a partner (PLAN_RIKMA_AS_PARTNER §2.2)
-      // matures on silence into exactly what the last signature would have
-      // produced — the same applyStandingStake. The proposer always signed
-      // round 1 and a counter-proposer signs their own round, so the standing
-      // round always carries at least one explicit yes.
+      // A rikma entering another as a partner (PLAN_RIKMA_AS_PARTNER §2.2): silence
+      // completes it only once a member of each rikma said yes to the version on
+      // the table ($lib/server/stake/mature). Without that it stays open and says
+      // who it waits for.
       if (a.kind === 'rikmaStake') {
         const exec = execFromAdmin(SendToAdmin, env.ADMINMONTHER);
-        const decision = await fetchStakeDecision(exec, String(id));
-        if (!decision) {
-          console.warn(`[timegrama/decision] stake decision ${id} could not be read`);
-          return markDone();
-        }
         try {
-          const applied = await applyStandingStake(exec, decision);
-          console.log('[timegrama/decision] rikma stake matured on silence', { decisionId: id, ...applied });
-          const parties = await stakeParties(exec, decision.hostId, decision.partnerId).catch(() => null);
-          if (parties) {
+          const out = await matureStake(exec, String(id));
+          console.log('[timegrama/decision] rikma stake clock ran out', { decisionId: id, outcome: out.outcome });
+          if (out.outcome === 'awaits') {
+            for (const side of out.sides) {
+              await tellMatured(
+                stakeAwaitsYes({ projectId: out.hostId, decisionId: id, decisionName: out.decisionName, rikmaName: side.name, memberIds: side.memberIds }),
+                fetch
+              );
+            }
+          } else if (out.outcome === 'applied') {
             await tellMatured(
-              stakeApplied({
-                projectId: decision.hostId,
-                decisionId: id,
-                decisionName: decision.decisionName,
-                signerIds: parties.signers.map((s) => s.userId)
-              }),
+              stakeApplied({ projectId: out.hostId, decisionId: id, decisionName: out.decisionName, signerIds: out.signerIds }),
               fetch
             );
           }
