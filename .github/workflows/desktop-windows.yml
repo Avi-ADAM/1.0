@@ -143,7 +143,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node scripts/desktop/verify-release.mjs scratch/desktop/release
       - name: Preserve installers, manifest, signatures and SHA256 evidence
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-installers-${{ env.DESKTOP_RELEASE_TAG }}
           path: scratch/desktop/release/
@@ -173,7 +173,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve MSIX package evidence
         if: ${{ vars.MSIX_PACKAGE_NAME != '' && vars.MSIX_PUBLISHER != '' && vars.MSIX_PUBLISHER_DISPLAY_NAME != '' && vars.MSIX_DISPLAY_NAME != '' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-msix-${{ env.DESKTOP_RELEASE_TAG }}
           path: scratch/desktop/msix/
@@ -216,7 +216,7 @@ jobs:
           node scripts/desktop/package-msix.mjs --exe src-tauri/target/x86_64-pc-windows-msvc/release/app.exe --out "scratch/desktop/msix/1lev1-$version-x64.msix"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Preserve MSIX package as an Actions artifact (no Release changes)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-msix-x64
           path: scratch/desktop/msix/
@@ -237,7 +237,7 @@ jobs:
         env:
           TAURI_UPDATER_PUBLIC_KEY: ${{ vars.TAURI_UPDATER_PUBLIC_KEY || secrets.TAURI_UPDATER_PUBLIC_KEY }}
         run: node scripts/desktop/check-public-release.mjs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: desktop-public-evidence
           path: scratch/desktop/public-release/public-evidence.json
