@@ -5,7 +5,7 @@ vi.mock('$env/dynamic/private', () => ({ env }));
 
 const { fetchServerLines, readLine } = await import('./serverLines');
 const { reportsUpkeep } = await import('./upkeep');
-const { mayHandleReports } = await import('./access');
+const { forgetHandlers, mayHandleReports } = await import('./access');
 
 const line = (more: Record<string, unknown>) => JSON.stringify({ level: 'info', time: '2026-12-25T15:20:37Z', msg: 'request', reqId: 'req-12345678', ...more });
 const asked = new Set(['req-12345678']);
@@ -14,6 +14,7 @@ const axiom = (...raw: string[]) =>
 
 beforeEach(() => {
   for (const k of Object.keys(env)) delete env[k];
+  forgetHandlers();
 });
 
 describe("the server's lines", () => {
@@ -80,17 +81,50 @@ describe('upkeep', () => {
 });
 
 describe('who may read reports', () => {
-  const strapi = (member: boolean) => ({
-    execute: vi.fn(async () => ({ data: { usersPermissionsUser: { data: { attributes: { projects_1s: { data: member ? [{ id: '1' }] : [] } } } } } }))
+  const mission = (id: string, noofhours: number, total: number) => ({ attributes: { noofhours, total, users_permissions_user: { data: { id } } } });
+  /** 1 worked; 2 brought a resource only; 3 is a member and nothing more; 4 worked for no value; 5 worked and left. */
+  const strapi = (over: { members?: string[]; financials?: () => unknown } = {}) => {
+    const members = over.members ?? ['1', '2', '3', '4'];
+    return {
+      execute: vi.fn(async (qid: string, vars: any) => {
+        if (qid === '65checkProjectMembership')
+          return { data: { usersPermissionsUser: { data: { attributes: { projects_1s: { data: members.includes(vars.uid) ? [{ id: '1' }] : [] } } } } } };
+        if (qid === 'getProjectPeopleAndRoles')
+          return { data: { project: { data: { id: '1', attributes: { user_1s: { data: members.map((id) => ({ id, attributes: { username: id } })) } } } } } };
+        if (over.financials) return over.financials();
+        return {
+          data: {
+            project: {
+              data: {
+                attributes: {
+                  finnished_missions: { data: [mission('1', 5, 500), mission('4', 3, 0), mission('5', 9, 900)] },
+                  rikmashes: { data: [{ attributes: { total: 200, users_permissions_user: { data: { id: '2' } } } }] }
+                }
+              }
+            }
+          }
+        };
+      })
+    };
+  };
+  const may = (id: string | null, s = strapi()) => mayHandleReports(id, 'j', fetch, s);
+
+  it('a member who finished a mission and holds a share, and nobody else', async () => {
+    const s = strapi();
+    const answers = [];
+    for (const id of ['1', '2', '3', '4', '5', null]) answers.push(await may(id, s));
+    expect(answers).toEqual([true, false, false, false, false, false]);
   });
 
-  it('a member of the central rikma, and only those named when some are', async () => {
-    expect(await mayHandleReports('12', 'j', fetch, strapi(true))).toBe(true);
-    expect(await mayHandleReports('12', 'j', fetch, strapi(false))).toBe(false);
-    expect(await mayHandleReports(null, 'j', fetch, strapi(true))).toBe(false);
-    env.REPORT_HANDLER_IDS = '7, 8';
-    expect(await mayHandleReports('12', 'j', fetch, strapi(true))).toBe(false);
-    expect(await mayHandleReports('7', 'j', fetch, strapi(false))).toBe(false);
-    expect(await mayHandleReports('7', 'j', fetch, strapi(true))).toBe(true);
+  it('leaving the rikma ends it at once, though the shares are kept for a while', async () => {
+    expect(await may('1')).toBe(true);
+    expect(await may('1', strapi({ members: ['2', '3', '4'] }))).toBe(false);
+  });
+
+  it('shares that cannot be read open it to nobody, and are asked again', async () => {
+    const down = strapi({ financials: () => { throw new Error('no answer'); } });
+    expect(await may('1', down)).toBe(false);
+    expect(await may('1', strapi({ financials: () => ({ data: { project: null } }) }))).toBe(false);
+    expect(await may('1')).toBe(true);
   });
 });
