@@ -722,7 +722,7 @@
   },
   "curves": {
     "title": "Three ways to make a living — and what happens the day you stop",
-    "lead": "One decade, three tracks. Move the year you stop working and see what is left.",
+    "lead": "The same {{years}} years, three tracks. Move the year you stop working and see what is left.",
     "baseline": "starting salary",
     "axisYears": "years",
     "stopMark": "you stop working",
@@ -733,7 +733,7 @@
     "note": "The numbers are relative to a starting salary (100%), not amounts. An employee draws unemployment pay for three months and then nothing; a freelancer stops the same day; a partner opens no new rikmas after stopping, and their share of the existing ones thins too — whoever keeps contributing grows the denominator. So their income falls, but it settles on a floor rather than on zero: what you brought is covered first, even if you left, and your share of the profit stays. The graph assumes that half of a partner's income covers current work and half is a share of the profit.",
     "employee": {
       "name": "Employee",
-      "d": "The salary barely moves across a decade — a little seniority, a little adjustment. What actually happens to it is the day the job ends: three months of unemployment pay, then zero."
+      "d": "The salary moves slowly over the years — a little seniority, a little adjustment. What actually happens to it is the day the job ends: three months of unemployment pay, then zero."
     },
     "freelancer": {
       "name": "Freelancer",
@@ -743,7 +743,7 @@
       "name": "Partner in a rikma",
       "d": "The slowest start of the three — a first rikma almost never pays in month one. But you can be a partner in several at once, and they add up. And when you stop, what you already built keeps paying."
     },
-    "decade": "Across the whole decade: a freelancer takes home {{freelancer}}× what the employee did, and a partner {{partner}}×."
+    "total": "Across all {{years}} years: a freelancer takes home {{freelancer}}× what the employee did, and a partner {{partner}}×."
   },
   "why": {
     "eyebrow": "Why we are building this",

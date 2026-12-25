@@ -723,7 +723,7 @@
   },
   "curves": {
     "title": "Tres formas de ganarse la vida — y qué pasa el día en que paras",
-    "lead": "Una misma década, tres trayectorias. Mueve el año en que dejas de trabajar y mira qué queda.",
+    "lead": "Los mismos {{years}} años, tres trayectorias. Mueve el año en que dejas de trabajar y mira qué queda.",
     "baseline": "salario inicial",
     "axisYears": "años",
     "stopMark": "dejas de trabajar",
@@ -734,7 +734,7 @@
     "note": "Las cifras son relativas a un salario inicial (100%), no importes. Quien es empleado cobra paro tres meses y después nada; quien trabaja por su cuenta se detiene ese mismo día; quien es socio no abre nuevas rikmas tras parar, y su parte en las que ya tiene también se diluye, porque quien sigue aportando agranda el denominador. Su ingreso baja, pero se asienta en un suelo y no en cero: lo que aportaste se cubre primero, aunque te hayas ido, y tu parte en las ganancias se queda. El gráfico supone que la mitad del ingreso de un socio cubre el trabajo en curso y la otra mitad es parte de las ganancias.",
     "employee": {
       "name": "Empleado/a",
-      "d": "El sueldo apenas se mueve en una década: algo de antigüedad, algo de revisión. Lo que de verdad le pasa es el día en que el trabajo termina: tres meses de paro y luego cero."
+      "d": "El sueldo se mueve despacio con los años: algo de antigüedad, algo de revisión. Lo que de verdad le pasa es el día en que el trabajo termina: tres meses de paro y luego cero."
     },
     "freelancer": {
       "name": "Autónomo/a",
@@ -744,7 +744,7 @@
       "name": "Socio/a en una rikma",
       "d": "El arranque más lento de los tres: una primera rikma casi nunca paga el primer mes. Pero puedes ser socio de varias a la vez, y se suman. Y cuando paras, lo ya construido sigue pagando."
     },
-    "decade": "En toda la década: quien trabaja por su cuenta se lleva {{freelancer}}× lo del empleado, y quien es socio {{partner}}×."
+    "total": "En el total de los {{years}} años: quien trabaja por su cuenta se lleva {{freelancer}}× lo del empleado, y quien es socio {{partner}}×."
   },
   "why": {
     "eyebrow": "Por qué construimos esto",

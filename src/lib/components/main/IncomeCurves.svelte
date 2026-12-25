@@ -1,6 +1,6 @@
 <script>
   /**
-   * IncomeCurves — the homepage graph: what a living looks like over ten years
+   * IncomeCurves — the homepage graph: what a living looks like over the years
    * as an employee, as a freelancer, and as a partner in a rikma.
    *
    * The whole argument is in the shape, not in the numbers, so the y-axis is
@@ -24,6 +24,7 @@
     CLIFF_EPSILON,
     EMPLOYEE_BASE,
     PARTNERSHIPS,
+    YEARS,
     buildAllCurves,
     curvesMax,
     employeeAt,
@@ -32,7 +33,6 @@
     partnerAt
   } from '$lib/income/incomeCurves.js';
 
-  const YEARS = 10;
   const DEFAULT_STOP = 7;
   /** How long after the stop the "and then?" column looks. */
   const LOOK_AHEAD = 3;
@@ -94,26 +94,26 @@
       /** What they were earning the day before they stopped. */
       before: Math.round(fn(stopYear - CLIFF_EPSILON, stopYear)),
       /**
-       * And three years later. Deliberately not clamped to the plotted decade:
+       * And three years later. Deliberately not clamped to the plotted years:
        * the model is defined past the axis, and clamping made "three years
-       * later" mean "the day you stopped" once the slider reached year 10.
+       * later" mean "the day you stopped" once the slider reached the last one.
        */
       after: Math.round(fn(stopYear + LOOK_AHEAD, stopYear)),
-      /** Everything earned across the whole decade — the area under the line. */
-      decade: lifetimeTotal(curves[key])
+      /** Everything earned across all the years — the area under the line. */
+      total: lifetimeTotal(curves[key])
     }))
   );
 
   /**
-   * The decade totals, as multiples of what the employee took home over the
-   * same ten years. A ratio survives the "but those are made-up numbers"
+   * The totals, as multiples of what the employee took home over the same
+   * years. A ratio survives the "but those are made-up numbers"
    * objection better than the numbers themselves do — it is the same objection
    * applied to both sides of the fraction.
    */
-  let decadeRatio = $derived.by(() => {
-    const base = rows.find((r) => r.key === 'employee')?.decade ?? 0;
+  let totalRatio = $derived.by(() => {
+    const base = rows.find((r) => r.key === 'employee')?.total ?? 0;
     const of = (/** @type {string} */ key) => {
-      const total = rows.find((r) => r.key === key)?.decade ?? 0;
+      const total = rows.find((r) => r.key === key)?.total ?? 0;
       return base > 0 ? (total / base).toFixed(1) : '—';
     };
     return { freelancer: of('freelancer'), partner: of('partner') };
@@ -133,9 +133,11 @@
     focused === null || focused === 'partner' ? partnershipDots : []
   );
 
+  let nearEnd = $derived(stopYear > YEARS - 3);
+
   let animate = $derived($motionMode === MOTION_MODES.full);
 
-  const xTicks = [0, 2, 4, 6, 8, 10];
+  const xTicks = [0, 3, 6, 9, 12, 15];
 
   let summary = $derived(
     rows
@@ -158,7 +160,7 @@
     {$t('home.curves.title')}
   </h3>
   <p class="text-center text-slate-700 text-base sm:text-sm mb-4">
-    {$t('home.curves.lead')}
+    {$t('home.curves.lead', { years: YEARS })}
   </p>
 
   <!-- Legend doubles as the key for the numbers below it, so it stays above
@@ -249,10 +251,11 @@
         stroke-width="1.5"
         stroke-dasharray="5 4"
       />
+      <!-- Near the last year a centred label would run off the edge. -->
       <text
-        x={x(stopYear)}
+        x={nearEnd ? x(stopYear) + PAD.right : x(stopYear)}
         y={PAD.top - 5}
-        text-anchor="middle"
+        text-anchor={nearEnd ? 'end' : 'middle'}
         class="fill-rose-700 font-bold"
         style="font-size:12px">{$t('home.curves.stopMark')}</text
       >
@@ -338,9 +341,10 @@
   </div>
 
   <p class="text-center text-slate-700 text-sm mt-3 leading-relaxed">
-    {$t('home.curves.decade', {
-      freelancer: decadeRatio.freelancer,
-      partner: decadeRatio.partner
+    {$t('home.curves.total', {
+      years: YEARS,
+      freelancer: totalRatio.freelancer,
+      partner: totalRatio.partner
     })}
   </p>
 

@@ -6,6 +6,7 @@ import {
   POST_STOP_FLOOR,
   UNEMPLOYMENT_RATE,
   UNEMPLOYMENT_YEARS,
+  YEARS,
   buildAllCurves,
   buildCurve,
   curvesMax,
@@ -145,17 +146,18 @@ describe('buildCurve', () => {
 });
 
 describe('totals', () => {
-  // Over the whole decade the freelancer may come out ahead: a stopped partner
-  // keeps a share of the surplus, not of every income. What the graph promises
-  // is what comes in after stopping.
-  it('gives the partner more than the employee, and the most after stopping', () => {
-    const stopYear = 7;
-    const curves = buildAllCurves({ stopYear, years: 10 });
+  it('gives the partner the largest total when everyone stops at year seven', () => {
+    const curves = buildAllCurves({ stopYear: 7 });
     expect(lifetimeTotal(curves.partner)).toBeGreaterThan(lifetimeTotal(curves.employee));
-    const after = (points: typeof curves.partner) =>
-      lifetimeTotal(points.filter((p) => p.year >= stopYear));
-    expect(after(curves.partner)).toBeGreaterThan(after(curves.employee));
-    expect(after(curves.partner)).toBeGreaterThan(after(curves.freelancer));
+    expect(lifetimeTotal(curves.partner)).toBeGreaterThan(lifetimeTotal(curves.freelancer));
+  });
+
+  it('gives the partner more than the freelancer, whichever year the visitor picks', () => {
+    // Not "more than the employee": after two years a partner has barely started.
+    for (let stopYear = 2; stopYear <= YEARS; stopYear++) {
+      const curves = buildAllCurves({ stopYear });
+      expect(lifetimeTotal(curves.partner)).toBeGreaterThan(lifetimeTotal(curves.freelancer));
+    }
   });
 
   it('curvesMax covers every plotted point', () => {

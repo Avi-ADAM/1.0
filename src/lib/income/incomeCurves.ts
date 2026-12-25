@@ -10,10 +10,10 @@
  *
  * The three shapes, and where each one comes from:
  *
- *   employee   — flat with seniority steps, then a cliff. The salary barely
- *                moves over a decade; what actually happens to it is the day the
- *                job ends, when it becomes unemployment pay for a few months and
- *                then nothing.
+ *   employee   — flat with seniority steps, then a cliff. The salary moves
+ *                slowly; what actually happens to it is the day the job ends,
+ *                when it becomes unemployment pay for a few months and then
+ *                nothing.
  *   freelancer — a graded climb (reputation, a returning client base) and the
  *                same cliff, minus the few months of cover: stop working, stop
  *                earning, same day.
@@ -40,13 +40,20 @@ export interface CurvePoint {
   value: number;
 }
 
+/**
+ * How many years the graph spans. Long enough to show what comes in after the
+ * stop: on ten years, a partner who stopped at seven had three years left to
+ * show, and what stays for life was mostly past the edge.
+ */
+export const YEARS = 15;
+
 export interface CurveOptions {
   /**
    * The year the person stops working. Everything before it is identical for
    * all three tracks; the whole point of the graph is what happens after.
    */
   stopYear: number;
-  /** How many years the x-axis spans. */
+  /** How many years the x-axis spans. Defaults to {@link YEARS}. */
   years?: number;
   /** Sampling resolution in years. */
   step?: number;
@@ -207,7 +214,7 @@ const TRACK_FNS: Record<Track, (year: number, stopYear: number) => number> = {
  * diagonal reads as "it tapers off", which is exactly what it does not do.
  */
 export function buildCurve(track: Track, options: CurveOptions): CurvePoint[] {
-  const { stopYear, years = 10, step = 0.25 } = options;
+  const { stopYear, years = YEARS, step = 0.25 } = options;
   const fn = TRACK_FNS[track];
 
   const marks = new Set<number>();

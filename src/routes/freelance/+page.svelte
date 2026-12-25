@@ -191,7 +191,7 @@
   </section>
 
   <!-- The homepage's employee / solo / rikma table - the same three paths
-       the curves below then draw over ten years. -->
+       the curves below then draw over the years. -->
   <section class="w-full max-w-xl mt-12">
     <h2 class="text-rose-700 dark:text-gold font-bold text-2xl sm:text-xl mb-1 text-center">
       {$t('home.sections.oldWayTitle')}

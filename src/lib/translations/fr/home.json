@@ -722,7 +722,7 @@
   },
   "curves": {
     "title": "Trois façons de gagner sa vie — et ce qui se passe le jour où vous arrêtez",
-    "lead": "Une décennie, trois trajectoires. Déplacez l’année où vous arrêtez de travailler et voyez ce qui reste.",
+    "lead": "Les mêmes {{years}} années, trois trajectoires. Déplacez l’année où vous arrêtez de travailler et voyez ce qui reste.",
     "baseline": "salaire de départ",
     "axisYears": "ans",
     "stopMark": "vous arrêtez de travailler",
@@ -733,7 +733,7 @@
     "note": "Les chiffres sont relatifs à un salaire de départ (100 %), pas des montants. Un salarié touche des allocations chômage pendant trois mois puis plus rien ; un freelance s’arrête le jour même ; un associé n’ouvre plus de nouvelles rikmas après l’arrêt, et sa part dans les existantes s’amincit aussi — ceux qui continuent à contribuer font grossir le dénominateur. Son revenu baisse donc, mais il se stabilise sur un plancher plutôt qu’à zéro : ce que vous avez apporté est couvert en premier, même si vous êtes parti, et votre part des bénéfices reste. Le graphique suppose que la moitié du revenu d’un associé couvre le travail en cours et que l’autre moitié est une part des bénéfices.",
     "employee": {
       "name": "Salarié",
-      "d": "Le salaire bouge à peine en une décennie — un peu d’ancienneté, un peu de rattrapage. Ce qui lui arrive vraiment, c’est le jour où l’emploi s’arrête : trois mois d’allocations chômage, puis zéro."
+      "d": "Le salaire bouge lentement au fil des années — un peu d’ancienneté, un peu de rattrapage. Ce qui lui arrive vraiment, c’est le jour où l’emploi s’arrête : trois mois d’allocations chômage, puis zéro."
     },
     "freelancer": {
       "name": "Freelance",
@@ -743,7 +743,7 @@
       "name": "Associé dans une rikma",
       "d": "Le départ le plus lent des trois — une première rikma ne rapporte presque jamais dès le premier mois. Mais vous pouvez être associé dans plusieurs à la fois, et elles s’additionnent. Et quand vous arrêtez, ce que vous avez déjà construit continue de rapporter."
     },
-    "decade": "Sur toute la décennie : un freelance gagne {{freelancer}}× ce qu’a gagné le salarié, et un associé {{partner}}×."
+    "total": "Sur l’ensemble des {{years}} ans : un freelance gagne {{freelancer}}× ce qu’a gagné le salarié, et un associé {{partner}}×."
   },
   "why": {
     "eyebrow": "Pourquoi nous construisons cela",
