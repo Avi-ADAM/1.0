@@ -211,7 +211,7 @@
       "barLabel": "Part du partage entre associés",
       "punch": "Même travail, même argent - juste un partage qui correspond à ce qui s’est réellement passé.",
       "empty": "Ajoutez une mission ou de l’argent/du matériel pour voir le partage.",
-      "note": "C’est exactement la formule qu’applique le système : la valeur que vous avez donnée divisée par la valeur que tous ont donnée. Dans une vraie rikma, chaque ligne de ce type est enregistrée et approuvée par les associés - rien n’est saisi à la main.",
+      "note": "C’est exactement la formule qu’applique le système au premier partage : la valeur que vous avez donnée divisée par la valeur que tous ont donnée. Dans une vraie rikma, chaque ligne de ce type est enregistrée et approuvée par les associés - rien n’est saisi à la main.",
       "tasksTitle": "Missions effectuées",
       "costsTitle": "Argent et matériel investis",
       "salesTitle": "Ce que la rikma a vendu",
@@ -250,7 +250,11 @@
         "task": "Nouvelle mission",
         "cost": "Nouvelle dépense",
         "sale": "Nouveau produit"
-      }
+      },
+      "stepsNote": "Sur ce revenu, {{cover}} couvrent ce que vous avez apporté et {{surplus}} sont un excédent. Au premier partage, les deux suivent le même pourcentage.",
+      "nextBtn": "Et le mois prochain ?",
+      "nextIntro": "Disons que le mois prochain {{name}} donne la même chose, que les autres se reposent et que le même revenu arrive :",
+      "nextClose": "On couvre d’abord ceux à qui il manque encore quelque chose. Tous participent à l’excédent, même ceux qui se sont reposés ce mois-ci."
     },
     "depthCta": "L’explication complète de la méthode",
     "previewSub": "Données d’exemple d’une rikma - import et vente en ligne.",
@@ -726,7 +730,7 @@
     "afterLabel": "{{years; 1:{{years}} an; default:{{years}} ans;}} plus tard",
     "beforeLabel": "avant l’arrêt",
     "partnershipDot": "un autre partenariat s’est ouvert ici",
-    "note": "Les chiffres sont relatifs à un salaire de départ (100 %), pas des montants. Un salarié touche des allocations chômage pendant trois mois puis plus rien ; un freelance s’arrête le jour même ; un associé n’ouvre plus de nouvelles rikmas après l’arrêt, et sa part dans les existantes s’amincit aussi — ceux qui continuent à contribuer font grossir le dénominateur. Son revenu baisse donc, mais il se stabilise sur un plancher plutôt qu’à zéro : ce que vous avez déjà donné reste pour de bon au numérateur.",
+    "note": "Les chiffres sont relatifs à un salaire de départ (100 %), pas des montants. Un salarié touche des allocations chômage pendant trois mois puis plus rien ; un freelance s’arrête le jour même ; un associé n’ouvre plus de nouvelles rikmas après l’arrêt, et sa part dans les existantes s’amincit aussi — ceux qui continuent à contribuer font grossir le dénominateur. Son revenu baisse donc, mais il se stabilise sur un plancher plutôt qu’à zéro : ce que vous avez apporté est couvert en premier, même si vous êtes parti, et votre part des bénéfices reste. Le graphique suppose que la moitié du revenu d’un associé couvre le travail en cours et que l’autre moitié est une part des bénéfices.",
     "employee": {
       "name": "Salarié",
       "d": "Le salaire bouge à peine en une décennie — un peu d’ancienneté, un peu de rattrapage. Ce qui lui arrive vraiment, c’est le jour où l’emploi s’arrête : trois mois d’allocations chômage, puis zéro."
@@ -812,7 +816,7 @@
     "s1": "Dans une rikma, tout ce que vous apportez compte : matériel, loyer, factures et heures de travail. Tout dans la même monnaie.",
     "s2": "Aucun nombre n’est fixé par une seule personne. Vous proposez, l’autre partie renvoie une offre plus précise, jusqu’à ce que tout le monde signe la même version.",
     "s3": "Tout ce qui est entré, ensemble, c’est la valeur de la rikma. Votre partie de celle-ci est votre part de la rikma.",
-    "s4": "Le client accepte aussi le prix. Et chaque vente est partagée selon les parts.",
+    "s4": "Le client accepte aussi le prix. Chaque vente couvre d’abord ce que vous avez apporté, et le reste est partagé selon les parts.",
     "kindOnce": "Apporté une fois : la valeur convenue",
     "kindMonthly": "Chaque mois à nouveau : mois × coût mensuel",
     "kindHours": "Travail : heures × valeur horaire convenue",
@@ -829,7 +833,7 @@
     "replay": "Depuis le début",
     "step": "Étape {{step}} sur {{total}}",
     "cta": "Essayez avec vos propres chiffres",
-    "alt": "Animation : trois associés apportent du matériel, un loyer, des factures et des heures de travail. Chaque contribution se transforme en cubes dans une seule pile, la pile est la valeur de la rikma, et chaque vente est partagée selon la part de chaque associé."
+    "alt": "Animation : trois associés apportent du matériel, un loyer, des factures et des heures de travail. Chaque contribution se transforme en cubes dans une seule pile, la pile est la valeur de la rikma, et la première vente est partagée selon la part de chaque associé."
   },
   "mgr": {
     "nav": {
@@ -939,7 +943,7 @@
       "do1": "Lev propose des missions et ressources ouvertes qui correspondent à vos compétences et rôles",
       "do2": "Chaque prospect, d’où qu’il vienne, et ce qui a été convenu avec lui",
       "do3": "Heures, argent, matériel et savoir-faire deviennent un pourcentage convenu",
-      "do4": "Une vente se répartit selon ce que chacun a apporté, y compris une boutique pour la rikma",
+      "do4": "Une vente couvre d’abord ce que chacun a apporté, puis l’excédent se partage, y compris une boutique pour la rikma",
       "doCta": "Lancer une rikma",
       "shopCta": "Une boutique pour la rikma",
       "close": "Et les deux arrivent sur le même écran le matin."
@@ -975,7 +979,7 @@
       "s4": "Comptabilisé",
       "s4d": "Heures, argent, matériel et savoir-faire deviennent une valeur convenue.",
       "s5": "Réparti",
-      "s5d": "Chaque shekel qui entre se répartit selon ce que chacun a apporté.",
+      "s5d": "Chaque shekel qui entre couvre d’abord ce que chacun a apporté, et le reste se partage.",
       "s6": "Résumé",
       "s6d": "À chaque connexion : ce qui a changé et ce qui attend. Et dans chaque rikma : quelle part vous revient.",
       "s6cta": "Retour au résumé"

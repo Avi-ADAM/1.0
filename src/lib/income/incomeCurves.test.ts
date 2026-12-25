@@ -145,15 +145,17 @@ describe('buildCurve', () => {
 });
 
 describe('totals', () => {
-  it('gives the partner the largest decade total, the employee the smallest', () => {
-    const curves = buildAllCurves({ stopYear: 7, years: 10 });
-    const totals = {
-      employee: lifetimeTotal(curves.employee),
-      freelancer: lifetimeTotal(curves.freelancer),
-      partner: lifetimeTotal(curves.partner)
-    };
-    expect(totals.partner).toBeGreaterThan(totals.freelancer);
-    expect(totals.partner).toBeGreaterThan(totals.employee);
+  // Over the whole decade the freelancer may come out ahead: a stopped partner
+  // keeps a share of the surplus, not of every income. What the graph promises
+  // is what comes in after stopping.
+  it('gives the partner more than the employee, and the most after stopping', () => {
+    const stopYear = 7;
+    const curves = buildAllCurves({ stopYear, years: 10 });
+    expect(lifetimeTotal(curves.partner)).toBeGreaterThan(lifetimeTotal(curves.employee));
+    const after = (points: typeof curves.partner) =>
+      lifetimeTotal(points.filter((p) => p.year >= stopYear));
+    expect(after(curves.partner)).toBeGreaterThan(after(curves.employee));
+    expect(after(curves.partner)).toBeGreaterThan(after(curves.freelancer));
   });
 
   it('curvesMax covers every plotted point', () => {

@@ -25,7 +25,7 @@ Vocabulary:
 - mission: equity-bearing work a partner takes on. Open mission (looking for someone) -> in progress (someone holds it, logs hours with a timer) -> finished (hours approved by the rikma).
 - act (task, מטלה): a chore inside a running mission or for a role. Carries no equity of its own.
 - resource (mashaabim): something a partner brings - equipment, money, a service, a space. Open resource = needed; in progress = someone provides it.
-- product (matanot): what the rikma sells. A sale is income; a haluka is a profit split between partners.
+- product (matanot): what the rikma sells. A sale is income; a haluka is a profit split between partners: it first covers what each one brought, and what is left goes by everything they brought since the beginning.
 - decision: a vote of the rikma. restime is the rikma's consent clock.
 - process: something the rikma is pursuing that is not a mission yet - approaching an organisation, preparing a launch. It is a named thread with its own conversation, and the open missions and resources that come out of it are attached to it.
 - conversation (forum): the thread attached to one mission, act, decision, profit split or wish proposal, plus one general conversation per rikma (openRikmaConversationTool) for talk that belongs to no single thing.

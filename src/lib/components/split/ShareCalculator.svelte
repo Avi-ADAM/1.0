@@ -1,30 +1,33 @@
 <script>
   import { nameOf } from '$lib/translation/memberName';
   /**
-   * "If we split this much, who gets what" at today's shares. Only a
-   * calculation — the actual split is opened from the sales page.
+   * "If we split this much, who gets what" at today's shares, by the rule a real
+   * split goes by. Only a calculation — the split is opened from the sales page.
    */
   import { t } from '$lib/translations';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { shareIncome } from '$lib/revenue/coverSplit';
+  import CoverBar from './CoverBar.svelte';
 
   /**
    * @typedef {Object} Props
    * @property {Array<{ uid: string|number, username: string, p: number, color: string, photo: string|null, initial: string, rikmaId?: string }>} members
    * @property {import('$lib/revenue/memberShares').MemberSharesResult} shares
+   * @property {Record<string, number>|null|undefined} covered  what earlier splits covered; null: by the shares alone; undefined: not read
+   * @property {boolean} [failed]  it could not be read
    * @property {string} salesHref
    */
 
   /** @type {Props} */
-  let { members, shares, salesHref } = $props();
+  let { members, shares, covered, failed = false, salesHref } = $props();
 
   const fmt = useFormatMoney();
   /** @type {number|null} */
   let amount = $state(null);
   let has = $derived(Number(amount) > 0);
   let shown = $derived(members.filter((m) => m.p > 0));
-  let split = $derived(shareIncome(Number(amount) || 0, shares));
-  const gets = (m) => (m.rikmaId ? split.ofPartner(m.rikmaId) : split.ofMember(m.uid)).amount;
+  let split = $derived(shareIncome(Number(amount) || 0, shares, covered ?? {}));
+  const gets = (m) => (m.rikmaId ? split.ofPartner(m.rikmaId) : split.ofMember(m.uid));
 </script>
 
 <div class="sc">
@@ -41,16 +44,31 @@
     />
   </label>
 
-  {#if has}
+  {#if failed}
+    <p class="sc-empty">{$t('moach.cover.unread')}</p>
+  {:else if has && covered !== undefined}
+    {#if covered}<CoverBar steps={split} format={fmt} />{/if}
     <ul class="sc-list">
       {#each shown as m (m.uid)}
+        {@const got = gets(m)}
         <li class="sc-row" style="--c: {m.color}">
           <span class="sc-ava" class:initial={!m.photo}>
             {#if m.photo}<img src={m.photo} alt="" loading="lazy" />{:else}{m.initial}{/if}
           </span>
-          <span class="sc-name">{$nameOf(m)}</span>
-          <span class="sc-p">{m.p.toFixed(2)}%</span>
-          <b class="sc-amt">{fmt(gets(m))}</b>
+          <span class="sc-name"
+            >{$nameOf(m)}
+            {#if covered && got.amount > 0}
+              <small class="sc-parts"
+                >{got.surplus <= 0
+                  ? $t('moach.cover.allCover')
+                  : got.cover <= 0
+                    ? $t('moach.cover.allSurplus')
+                    : $t('moach.cover.parts', { cover: fmt(got.cover), surplus: fmt(got.surplus) })}</small
+              >
+            {/if}
+          </span>
+          {#if !covered}<span class="sc-p">{m.p.toFixed(2)}%</span>{/if}
+          <b class="sc-amt">{fmt(got.amount)}</b>
         </li>
       {/each}
     </ul>
@@ -142,6 +160,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  .sc-parts {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--surface-muted);
+    white-space: normal;
   }
   .sc-p {
     font-size: 0.8rem;

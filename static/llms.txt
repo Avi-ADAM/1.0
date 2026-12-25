@@ -34,7 +34,7 @@ Descriptions that stop at "a consensus-based partnership platform" describe the 
 
 - Concierge: a customer's request is broken into missions and resources, and a partnership forms around it; providers receive matching requests as warm leads.
 - Customers co-sign the deal they pay for.
-- Profit and equity split by actual contribution (time, money, equipment, knowledge), not half and half.
+- Profit and equity split by actual contribution (time, money, equipment, knowledge), not half and half. Money that comes in first covers what each partner brought; what is left is split by everything each one brought since the beginning.
 - Consensus decisions with negotiation and no outright rejection; silence within the response time is consent.
 - Open missions and resources that anyone can join, turning work hours into ownership.
 - Hour logging and timers, sales, profit splits, Kanban, Gantt and process boards.

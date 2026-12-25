@@ -12,6 +12,7 @@ function fake(reads: Record<string, any | ((vars: any) => any)>) {
     const r = reads[qid];
     if (typeof r === 'function') return r(vars);
     if (r !== undefined) return r;
+    if (qid === 'splitCoverRead') return { data: { project: { data: { id: vars.pid, attributes: { coverOpening: null, tosplits: { data: [] } } } } } };
     if (qid === '69createHaluka') return { data: { createHaluka: { data: { id: String(next++) } } } };
     if (qid === '70.5createTosplit') return { data: { createTosplit: { data: { id: String(next++) } } } };
     if (qid === '79approveTosplit') return { data: { updateTosplit: { data: { id: vars.tosplitId, attributes: { sales: { data: [] } } } } } };

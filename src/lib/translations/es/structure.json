@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "1💗1 · Cómo se conecta todo: de un pedido a una rikma, ingreso y reparto",
-    "description": "Un mapa animado de 1💗1: clienta y pedido, fundador y sueño, rikma, las misiones y recursos con los que se construye un producto, ingreso y reparto según la participación de cada socio en la rikma. Mira cómo se conecta todo y por dónde entras."
+    "description": "Un mapa animado de 1💗1: clienta y pedido, fundador y sueño, rikma, las misiones y recursos con los que se construye un producto, ingreso y reparto según lo que aportó cada socio. Mira cómo se conecta todo y por dónde entras."
   },
   "hero": {
     "eyebrow": "◈ El mapa de una rikma ◈",
@@ -48,7 +48,7 @@
     },
     "partners": {
       "label": "Socio A, socio B",
-      "desc": "El socio A tomó una misión y el socio B aportó un recurso. Ninguno es jefe ni empleado del otro: los dos son socios de la rikma, y cada uno recibe una parte del ingreso según su participación en la rikma."
+      "desc": "El socio A tomó una misión y el socio B aportó un recurso. Ninguno es jefe ni empleado del otro: los dos son socios de la rikma, y cada uno recibe una parte del ingreso según lo que aportó."
     },
     "mission": {
       "label": "Misión",
@@ -68,7 +68,7 @@
     },
     "split": {
       "label": "Reparto",
-      "desc": "El dinero que entra se reparte entre los socios según la participación de cada uno en la rikma, no a medias. El reparto también se cierra por consenso."
+      "desc": "El dinero que entra cubre primero lo que aportó cada socio. Lo que queda se reparte según la participación de cada uno en la rikma, no a medias. El reparto también se cierra por consenso."
     },
     "partnerA": {
       "label": "Socio A",
@@ -80,7 +80,7 @@
     },
     "share": {
       "label": "Participación en la rikma",
-      "desc": "Todo lo que da un socio, horas de trabajo aprobadas, dinero, equipo o conocimiento, se registra como su valor en la rikma. Ese valor como parte del valor de todos es su porcentaje, y cada ingreso se reparte según él."
+      "desc": "Todo lo que da un socio, horas de trabajo aprobadas, dinero, equipo o conocimiento, se registra como su valor en la rikma. Ese valor como parte del valor de todos es su porcentaje, y según él se reparte lo que queda del ingreso cuando lo aportado por todos ya está cubierto."
     },
     "consent": {
       "label": "Consenso",
@@ -95,7 +95,7 @@
     "s3": "Cada parte es una misión (trabajo) o un recurso (equipo, dinero, un servicio, un espacio). El socio A toma la misión, el socio B aporta el recurso, y los dos se vuelven socios de la rikma.",
     "s4": "Con la misión y el recurso se construye el producto: está hecho justo del trabajo del socio A y del recurso del socio B. Lo que dio cada uno se registra como su valor en la rikma.",
     "s5": "Una clienta compra el producto, firma el trato y paga. El dinero entra a la rikma, y ese es el ingreso.",
-    "s6": "El ingreso pasa al reparto, y desde ahí llega al socio A y al socio B, a cada uno según su participación en la rikma, no a medias.",
+    "s6": "El ingreso pasa al reparto, y desde ahí llega al socio A y al socio B, primero lo que aportó cada uno, y el resto según su participación en la rikma, no a medias.",
     "s7": "Y cada paso del camino se cierra por consenso, también con la clienta. Desde ahí la rikma sigue al próximo pedido."
   },
   "controls": {

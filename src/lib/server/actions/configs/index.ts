@@ -184,6 +184,7 @@ import { getSiteSharePayablesConfig } from './getSiteSharePayables.js';
 import { getSiteShareArchiveConfig } from './getSiteShareArchive.js';
 import { getRikmaSplitsArchiveConfig } from './getRikmaSplitsArchive.js';
 import { getSplitCoverConfig } from './getSplitCover.js';
+import { getRikmaMissingConfig } from './getRikmaMissing.js';
 import { createWorkWayConfig } from './createWorkWay.js';
 import { createMissionConfig } from './createMission.js';
 import { submitNegoMissionConfig } from './submitNegoMission.js';
@@ -587,6 +588,7 @@ export function registerAllActions(): void {
   // M5: comprehensive distribution archive — all tosplits + per-member all-time totals
   registerAction(getRikmaSplitsArchiveConfig);
   registerAction(getSplitCoverConfig);
+  registerAction(getRikmaMissingConfig);
 
   // Mission creation (all 4 branches) + supporting read/create actions
   registerAction(getMissionForEditConfig);

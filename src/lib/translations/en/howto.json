@@ -186,7 +186,7 @@
     },
     "split": {
       "q": "How do I split profits?",
-      "a": "Each member gets a share according to what they really brought.",
+      "a": "First we cover what each member really brought. What is left is split by everything you gave since the beginning.",
       "s1": "In the rikma brain, open Split.",
       "s2": "Create a split proposal and check what makes up each person's share.",
       "s3": "Members approve or propose another version. Then mark the transfers.",

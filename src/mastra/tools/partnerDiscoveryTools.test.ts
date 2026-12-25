@@ -6,7 +6,9 @@ import { memberShares } from '../../lib/revenue/memberShares';
 const execute = vi.fn();
 const sendToSer = vi.fn();
 const getMcpContext = vi.fn();
+const coveredNow = vi.fn();
 
+vi.mock('../lib/coveredNow', () => ({ coveredNow: () => coveredNow(), SPLIT_RULE: 'the rule' }));
 vi.mock('../../lib/server/actions/index.js', () => ({ strapiClient: { execute } }));
 vi.mock('../../lib/send/sendToSer', () => ({ sendToSer: (...a: any[]) => sendToSer(...a) }));
 vi.mock('../../lib/server/mcpContext.js', () => ({ getMcpContext: () => getMcpContext() }));
@@ -198,12 +200,23 @@ describe('shapeStake', () => {
   });
 });
 
+describe('shapeStake where splits cover first', () => {
+  it('says how much of each value was covered, and leaves it out when that was not read', () => {
+    const stake = shapeStake(people, financials, '42', { 'user:42': 400 });
+    expect(stake.you).toEqual({ sharePercent: 33.33, value: 1000, covered: 400, uncovered: 600, approvedHours: 10 });
+    expect(stake.members.find((m) => m.username === 'dana')).toMatchObject({ covered: 0, uncovered: stake.members.find((m) => m.username === 'dana')!.value });
+    expect(shapeStake(people, financials, '42', 'unread').you).not.toHaveProperty('uncovered');
+  });
+});
+
 describe('getMyStake', () => {
   it('reads people and financials for the asked rikma', async () => {
     execute.mockImplementation(async (qid: string) => (qid === 'getProjectPeopleAndRoles' ? { data: people } : { data: financials }));
+    coveredNow.mockResolvedValue('unread');
     const res: any = await run(getMyStakeTool, { projectId: '7' });
     expect(execute.mock.calls.map((c) => c[0]).sort()).toEqual(['getProjectFinancials', 'getProjectPeopleAndRoles']);
-    expect(res).toMatchObject({ success: true, rikmaName: 'Garden' });
+    // What was covered is a read of its own: the shares stand without it, and say so.
+    expect(res).toMatchObject({ success: true, rikmaName: 'Garden', unavailable: ['covered', 'uncovered'] });
     expect(res.splitPageUrl).toMatch(/\/moach\/7\/split$/);
   });
 

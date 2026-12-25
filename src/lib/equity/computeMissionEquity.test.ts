@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   computeEquityScenarios,
   computeEquityHorizons,
+  computeCoverOutlook,
   computeMonthlyIncome,
   computeResourceValue,
   computeResourceMonthlyValue,
@@ -37,6 +38,36 @@ function byBaseline(scenarios: ReturnType<typeof computeEquityScenarios>) {
     pipeline: scenarios.find((s) => s.baseline === 'pipeline')!
   };
 }
+
+describe('computeCoverOutlook — cover first, by today’s income', () => {
+  const summary = { ...emptySummary, currentValue: 9000, missing: 3000, monthlyIncomeEstimate: 1000 };
+
+  it('covers this value together with what the others are missing, by the same percent', () => {
+    // 1,000 a month on 4,000 missing: a quarter of everyone's, 250 of this 1,000.
+    expect(computeCoverOutlook(summary, 1000)).toEqual({ need: 4000, monthly: 250, months: 4 });
+  });
+
+  it('never pays a value more than once, and says when the first month is enough', () => {
+    expect(computeCoverOutlook({ ...summary, missing: 0 }, 400)).toEqual({ need: 400, monthly: 400, months: 1 });
+  });
+
+  it('standing monthly work slows the pace, and may leave no date at all', () => {
+    // Missing 4,000, 500 of new work every month: 4,000 + 500·(n−1) ≤ 1,000·n.
+    expect(computeCoverOutlook({ ...summary, recurringMonthlyValue: 500 }, 1000)?.months).toBe(7);
+    expect(computeCoverOutlook({ ...summary, recurringMonthlyValue: 500 }, 1000, { monthlyValue: 600 })?.months).toBeNull();
+    // Already part of the standing work: not added twice.
+    expect(
+      computeCoverOutlook({ ...summary, recurringMonthlyValue: 500 }, 1000, { monthlyValue: 500, alreadyCountedIn: 'approved' })?.months
+    ).toBe(7);
+  });
+
+  it('no income: no pace. Not known, or shares alone: no outlook, and no money is promised either', () => {
+    expect(computeCoverOutlook({ ...summary, monthlyIncomeEstimate: null }, 1000)).toEqual({ need: 4000, monthly: null, months: null });
+    for (const missing of [null, undefined]) expect(computeCoverOutlook({ ...summary, missing }, 1000)).toBeNull();
+    for (const missing of [0, 3000, undefined])
+      expect(computeEquityScenarios({ ...summary, missing }, 1000)[0].monthlyEstimate).toBeNull();
+  });
+});
 
 describe('computeEquityScenarios', () => {
   it('empty rikma → mission is 100% of every baseline', () => {
@@ -127,8 +158,8 @@ describe('computeEquityScenarios', () => {
     expect(s.approved.sharePct).toBeGreaterThanOrEqual(s.pipeline.sharePct);
   });
 
-  it('monthlyEstimate = sharePct × monthlyIncomeEstimate when present', () => {
-    const summary: ProjectValueSummary = { ...emptySummary, currentValue: 1000, monthlyIncomeEstimate: 4000 };
+  it('monthlyEstimate = sharePct × monthlyIncomeEstimate where the shares alone divide the income', () => {
+    const summary: ProjectValueSummary = { ...emptySummary, currentValue: 1000, monthlyIncomeEstimate: 4000, missing: null };
     const s = byBaseline(computeEquityScenarios(summary, 1000)); // current 50%
     expect(s.current.sharePct).toBeCloseTo(50, 5);
     expect(s.current.monthlyEstimate).toBeCloseTo(2000, 5);
@@ -225,7 +256,8 @@ describe('computeEquityHorizons', () => {
       currentValue: 120_000,
       approvedInProgressValue: 24_000,
       recurringMonthlyValue: 24_000,
-      monthlyIncomeEstimate: 10_000
+      monthlyIncomeEstimate: 10_000,
+      missing: null
     };
     const h = byMonths(computeEquityHorizons(summary, 6000));
     expect(h.y1.sharePct).toBeCloseTo(15, 5);

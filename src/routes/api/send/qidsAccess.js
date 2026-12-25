@@ -1161,6 +1161,7 @@ export const qidsAccess = {
   // PLAN_SPLIT_SCHEDULE — server-only: the split-rule actions and the TIMEGRAMA run.
   'splitRunFinancials': { allow: ['serviceAdmin'] },
   'splitCoverRead': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
+  'splitOpeningWrite': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
   'splitLegsRead': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
   'splitHoursWaiting': { allow: ['serviceAdmin'] }, // $lib/server/haluka/coverFirst
   'splitPlanRead': { allow: ['serviceAdmin'] },

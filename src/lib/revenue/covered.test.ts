@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { coveredBefore, type CoveringSplit } from './covered';
+import { coveredBefore, openingPoint, type CoveringSplit, type OldSplit } from './covered';
 import { splitPreview } from './splitPreview';
 
 const by = (id: string) => ({ data: { id } });
@@ -20,7 +20,7 @@ describe('coveredBefore', () => {
   it('is the opening point plus the cover of every split; surplus never counts', () => {
     expect(
       coveredBefore({
-        opening: { 'user:1': 100.1, 'rikma:7': 40 },
+        opening: { splits: [], covered: { 'user:1': 100.1, 'rikma:7': 40 } },
         splits: [
           split('1', { 'user:1': { cover: 0.2, surplus: 900 }, 'user:2': { cover: 5, surplus: 0 } }),
           split('2', { 'rikma:7': { cover: 10, surplus: 3 } })
@@ -48,9 +48,48 @@ describe('coveredBefore', () => {
   it('a rikma that divided before the rule is not known until its opening point is written', () => {
     const old = [split('1', null), split('2', null, 'ran')];
     expect(coveredBefore({ splits: old })).toBeNull();
-    expect(coveredBefore({ splits: old, opening: { 'user:1': 30 } })).toEqual({ 'user:1': 30 });
+    expect(coveredBefore({ splits: old, opening: { splits: ['1', '2'], covered: { 'user:1': 30 } } })).toEqual({ 'user:1': 30 });
     // Everyone's opening may be zero; it was still written.
-    expect(coveredBefore({ splits: old, opening: {} })).toEqual({});
+    expect(coveredBefore({ splits: old, opening: { splits: ['1', '2'], covered: {} } })).toEqual({});
+    // Another one was made while the rule was off: the opening point does not know of it.
+    expect(coveredBefore({ splits: old, opening: { splits: ['1'], covered: { 'user:1': 30 } } })).toBeNull();
+  });
+});
+
+describe('openingPoint', () => {
+  const VALUE: Record<string, number> = { 'user:1': 1000, 'user:2': 300, 'rikma:9': 100 };
+  /** One old split: `due` of each, and all but the first are paid by transfer. */
+  const oldSplit = (id: string, due: [string, number][], over: Partial<OldSplit> = {}): OldSplit => {
+    const rows = due.map(([who, amount]) => ({ who, amount }));
+    return { id, finished: true, due: rows, received: rows.slice(1), ...over };
+  };
+  const sold = (amount: number, ...splits: string[]) => ({ amount, divided: true, splits });
+  const open = (splits: OldSplit[], sales: ReturnType<typeof sold>[]) => openingPoint({ splits, sales, valueOf: (w) => VALUE[w] ?? 0 });
+
+  it('what the old splits gave is cover, up to what each one brought', () => {
+    expect(
+      open([oldSplit('1', [['user:1', 200], ['user:2', 250]]), oldSplit('2', [['user:1', 200], ['user:2', 150], ['rikma:9', 40]])], [sold(450, '1'), sold(390, '2')])
+    ).toEqual({ splits: ['1', '2'], covered: { 'user:1': 400, 'user:2': 300, 'rikma:9': 40 } });
+  });
+
+  it('money divided twice is counted once: off whoever was holding it, not off those who were paid', () => {
+    // 100 went into both splits and is linked to the second alone.
+    const splits = [oldSplit('1', [['user:1', 240], ['user:2', 60]]), oldSplit('2', [['user:1', 80], ['user:2', 20]])];
+    expect(open(splits, [sold(200, '1'), sold(100, '2')]).covered).toEqual({ 'user:1': 220, 'user:2': 80 });
+  });
+
+  it('cents lost to rounding are not money divided twice', () => {
+    expect(open([oldSplit('1', [['user:1', 66.67], ['user:2', 33.34]])], [sold(100, '1')]).covered).toEqual({ 'user:1': 66.67, 'user:2': 33.34 });
+  });
+
+  it('leaves out what divided nothing yet, and the sales that wait for it', () => {
+    const agreed = oldSplit('2', [['user:1', 70]], { finished: false, closesAt: '2027-01-01T00:00:00Z' });
+    const waiting = oldSplit('3', [['user:1', 70]], { planState: 'waiting' });
+    const byTheRule = oldSplit('4', [['user:1', 70]], { cover: { 'user:1': { cover: 70, surplus: 0 } } });
+    expect(open([oldSplit('1', [['user:1', 50]]), agreed, waiting, byTheRule], [sold(50, '1'), sold(70, '2'), sold(70, '4')])).toEqual({
+      splits: ['1', '2'],
+      covered: { 'user:1': 50 }
+    });
   });
 });
 

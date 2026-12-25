@@ -62,7 +62,8 @@
     "hoursRate": "{{hours}} h × {{rate}}",
     "qtyPrice": "{{qty}} × {{price}}",
     "noItems": "Nothing recorded for this partner",
-    "more": "Details"
+    "more": "Details",
+    "surplusShare": "The percent is each one's part of the surplus."
   },
   "process": {
     "title": "Detailed process page",
@@ -949,7 +950,8 @@
     "resourceOne": "1 resource",
     "givesNothingYet": "No missions or resources yet",
     "profile": "Profile",
-    "allMembers": "All members of the rikma"
+    "allMembers": "All members of the rikma",
+    "notCovered": "Not covered yet for you: {{amount}}"
   },
   "tools": {
     "intro": "Choose which tools the rikma has. Changes gather below and go out as one proposal, agreed on like any other decision.",
@@ -1055,5 +1057,30 @@
     "sent": "The plugin was sent to rikma 1 for approval",
     "listedNow": "The plugin is in the catalog",
     "unchanged": "The plugin is already listed exactly like this"
+  },
+  "cover": {
+    "title": "Cover and surplus",
+    "rule": "First we cover what each one brought. What is left is split by everything you gave since the beginning.",
+    "cover": "Cover",
+    "surplus": "Surplus",
+    "short": "This income covers {{percent}}% of what is still missing. Everyone gets the same percent, and the rest carries on to the next split.",
+    "exact": "This income covers exactly what was missing, so there is no surplus this time.",
+    "over": "Everything invested is covered. {{amount}} is left, split by everything each one brought since the beginning.",
+    "covered": "Everything invested was already covered by earlier splits, so all of this income is surplus. It is split by everything each one brought since the beginning.",
+    "parts": "{{cover}} cover · {{surplus}} surplus",
+    "allCover": "All cover",
+    "allSurplus": "All surplus",
+    "how": "How it was calculated",
+    "brought": "Value of everything brought",
+    "before": "Already covered",
+    "missing": "Missing",
+    "now": "Covered now",
+    "ofItCover": "Of which cover",
+    "ofItSurplus": "Of which surplus",
+    "hoursWait": "Some hours are waiting for the rikma's approval: {{who}}. If you split now, they will be covered only in the next split.",
+    "hoursLink": "Approve the hours",
+    "unread": "We could not read how much earlier splits already covered, so there are no numbers to show yet.",
+    "missingOf": "Not covered yet: {{amount}}",
+    "allCovered": "All covered"
   }
 }

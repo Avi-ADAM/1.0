@@ -9,6 +9,8 @@
   import { lang } from '$lib/stores/lang.js';
   import pic from '$lib/celim/pic.js';
   import { memberShares, partnersIn, rikmaKey } from '$lib/revenue/memberShares';
+  import { coverKeyOf, coverLine } from '$lib/revenue/coverView';
+  import { executeAction } from '$lib/client/actionClient';
   import ContributionMap from '$lib/components/split/ContributionMap.svelte';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { isBusiness } from '$lib/stores/theme.js';
@@ -51,6 +53,27 @@
 
   let shares = $derived(memberShares({ users, fmiData, rikmashes, stipendPayments, partners: partnersIn(rikmashes) }));
 
+  /**
+   * What earlier splits covered, by `user:<id>` / `rikma:<id>`. `null` where the
+   * money goes by the shares alone; `undefined` until it is read, and when it
+   * could not be: no amount is computed without it.
+   * @type {Record<string, number> | null | undefined}
+   */
+  let covered = $state.raw(undefined);
+  let coverFailed = $state(false);
+  $effect(() => {
+    const pid = String(projectId);
+    let live = true;
+    covered = undefined;
+    coverFailed = false;
+    executeAction('getSplitCover', { projectId: pid }, { showErrorToast: false, skipUpdateStrategy: true }).then((res) => {
+      if (!live) return;
+      if (res?.success) covered = res.data?.covered ?? null;
+      else coverFailed = true;
+    });
+    return () => (live = false);
+  });
+
   /** The rikma's members and the rikmas holding a share in it, largest share first, each with a colour and a face. */
   let members = $derived.by(() => {
     const urls = users.map((u) => {
@@ -71,6 +94,8 @@
       .sort((a, b) => b.total - a.total)
       .map((r, i) => ({
         ...r,
+        /** Brought, covered before and still missing; null where that is not known or not the rule. */
+        line: covered ? coverLine(r.total, covered[coverKeyOf(r)]) : null,
         color: COLORS[i % COLORS.length],
         photo: picOf.get(r.uid) ?? null,
         initial: ($nameOf(r) || '?').trim().charAt(0).toUpperCase()
@@ -171,6 +196,7 @@
           <div>
             <h2 class="text-xl font-bold text-gold">{$t('moach.give.title')}</h2>
             <p class="text-sm text-slate-300">{$t('moach.split.totalValue')}: <b>{fmt(shares.net)}</b></p>
+            {#if covered}<p class="mt-1 text-sm text-slate-300">{$t('moach.cover.rule')} {$t('moach.split.surplusShare')}</p>{/if}
           </div>
           {@render viewSwitch()}
         </div>
@@ -198,14 +224,17 @@
           <h2 class="text-xl font-bold text-surfaceInk">{$t('moach.split.shares')}</h2>
           {#if !$isBusiness}{@render viewSwitch()}{/if}
         </div>
-        <p class="text-sm text-surfaceMuted mb-5">{$t('moach.split.sharesSub')}</p>
+        <p class="text-sm text-surfaceMuted mb-5">
+          {$t('moach.split.sharesSub')}
+          {#if covered}{$t('moach.cover.rule')} {$t('moach.split.surplusShare')}{/if}
+        </p>
         <SharesPie {members} net={shares.net} others={shares.others} bind:active bind:selected />
       </section>
       {/if}
 
       <section class="rounded-2xl border border-surfaceLine bg-surface text-surfaceInk text-start p-5 sm:p-6 shadow-sm">
         <h2 class="text-xl font-bold text-surfaceInk mb-4">{$t('moach.split.calc')}</h2>
-        <ShareCalculator {members} {shares} salesHref="/moach/{projectId}/sales" />
+        <ShareCalculator {members} {shares} {covered} failed={coverFailed} salesHref="/moach/{projectId}/sales" />
       </section>
 
       <section

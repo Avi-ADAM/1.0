@@ -98,8 +98,8 @@
     "s4_b": "Un socio que ve una necesidad propone una nueva misión, un recurso o un contacto con un actor externo, y la rikma lo aprueba. El negocio avanza aunque no estés presente.",
     "s5_t": "Se decide por consenso, al ritmo que fijaste",
     "s5_b": "Se puede aprobar, conversar o hacer una contrapropuesta. Una propuesta que nadie respondió en el plazo que fijaste queda aprobada. Sin reuniones interminables.",
-    "s6_t": "Cuando llegan ingresos, se reparten según la aportación",
-    "s6_b": "Cada venta se registra, y la ganancia se reparte entre los socios según las participaciones acumuladas. Sin discusiones sobre el cincuenta y cincuenta."
+    "s6_t": "Cuando llegan ingresos, cubren primero lo que aportasteis",
+    "s6_b": "Cada venta se registra. Primero cubre lo que aportó cada socio, y lo que queda se reparte según las participaciones acumuladas. Sin discusiones sobre el cincuenta y cincuenta."
   },
   "examples": {
     "title": "Cómo se ve en distintos sectores",

@@ -184,10 +184,10 @@ describe('the money a split divides', () => {
     const { container } = render(Whowhat, two());
     await waitFor(() => expect(container.querySelectorAll('.ww-card')).toHaveLength(2));
     const [noa, yossi] = [...container.querySelectorAll('.ww-card')].map((c) => c.textContent);
-    expect(noa).toContain('shop.sp.cover.allSurplus');
-    expect(yossi).toContain('shop.sp.cover.parts 400 300');
-    expect(container.querySelector('.ww-steps')!.textContent).toContain('shop.sp.cover.over 600');
-    expect(container.textContent).toContain('shop.sp.cover.hoursWait yossi · 1200');
+    expect(noa).toContain('moach.cover.allSurplus');
+    expect(yossi).toContain('moach.cover.parts 400 300');
+    expect(container.querySelector('.ww-steps')!.textContent).toContain('moach.cover.over 600');
+    expect(container.textContent).toContain('moach.cover.hoursWait yossi · 1200');
     await fireEvent.click(await confirmButton(container));
     await waitFor(() => expect(calls('createTosplit')).toHaveLength(1));
     expect(calls('createTosplit')[0].data.hervachti.map((h: any) => h.amount)).toEqual([300, 700]);
@@ -197,13 +197,13 @@ describe('the money a split divides', () => {
     server();
     const { container } = render(Whowhat, two());
     await waitFor(() => expect(container.querySelectorAll('.ww-card')).toHaveLength(2));
-    expect(container.textContent).not.toContain('shop.sp.cover');
+    expect(container.textContent).not.toContain('moach.cover');
   });
 
   it('shows no numbers and proposes nothing until it knows what was covered', async () => {
     executeAction.mockImplementation(async (key: string) => (key === 'getSplitCover' ? { success: false } : { success: true, data: {} }));
     const { container } = render(Whowhat, two());
-    await waitFor(() => expect(container.textContent).toContain('shop.sp.cover.unread'));
+    await waitFor(() => expect(container.textContent).toContain('moach.cover.unread'));
     expect(container.querySelectorAll('.ww-card')).toHaveLength(0);
     expect(container.textContent).not.toContain('mission.whowhat.confirmSplit');
 

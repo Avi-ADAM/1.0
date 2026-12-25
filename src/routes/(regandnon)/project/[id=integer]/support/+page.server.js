@@ -1,5 +1,8 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { computeCoverage } from '$lib/revenue/computeCoverage';
+import { strapiClient } from '$lib/server/actions/index.js';
+import { coverTotals } from '$lib/server/haluka/coverFirst';
+import { runAs } from '$lib/server/haluka/splitSchedule';
 import { readRikmaIdentity } from '$lib/server/rikmaPublic/loadRikmaPage.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
@@ -87,7 +90,12 @@ export const load = async ({ locals, params, fetch, depends }) => {
     };
   }
 
+  const splits = await coverTotals(runAs(strapiClient, fetch), projectId).catch((e) => {
+    console.error(`[support] what the splits of rikma ${projectId} covered was not read:`, e);
+    return null;
+  });
   const coverage = computeCoverage({
+    splits,
     finishedMissions: (attrs.finnished_missions?.data ?? []).map(
       (d) => d.attributes ?? {}
     ),

@@ -12,7 +12,7 @@
   import { riskPart } from '$lib/missions/riskRate';
 
   /**
-   * @typedef {{ uid: string|number, username: string, color: string }} Member
+   * @typedef {{ uid: string|number, username: string, color: string, line?: { value: number, before: number, missing: number }|null }} Member
    * @typedef {Object} Props
    * @property {Member[]} members
    * @property {any[]} fmiData
@@ -116,6 +116,13 @@
   );
 
   const mine = (uid) => selected == null || uid === selected;
+  /** Brought, covered, missing: of the partner picked, or of all of them. */
+  let sums = $derived.by(() => {
+    const lines = members.filter((m) => mine(m.uid)).map((m) => m.line);
+    if (!lines.length || lines.some((l) => !l)) return null;
+    const of = (key) => lines.reduce((sum, l) => sum + l[key], 0);
+    return { value: of('value'), before: of('before'), missing: of('missing') };
+  });
   let fMissions = $derived(missions.filter((m) => mine(m.uid)));
   let fResources = $derived(resources.filter((r) => mine(r.uid)));
   let fStipends = $derived(stipends.filter((s) => mine(s.fid) || mine(s.rid)));
@@ -162,6 +169,14 @@
           </button>
         {/each}
       </div>
+    {/if}
+
+    {#if sums && sums.value > 0}
+      <dl class="vb-sums">
+        <div><dt>{$t('moach.cover.brought')}</dt><dd>{fmt(sums.value)}</dd></div>
+        <div><dt>{$t('moach.cover.before')}</dt><dd>{fmt(sums.before)}</dd></div>
+        <div><dt>{$t('moach.cover.missing')}</dt><dd>{fmt(sums.missing)}</dd></div>
+      </dl>
     {/if}
 
     {#if shownCount === 0}
@@ -252,6 +267,26 @@
 </div>
 
 <style>
+  .vb-sums {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+  }
+  .vb-sums > div {
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.75rem;
+    background: var(--surface-2);
+  }
+  .vb-sums dt {
+    font-size: 0.8rem;
+    color: var(--surface-muted);
+  }
+  .vb-sums dd {
+    margin: 0;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
   .vb {
     color: var(--surface-ink);
   }

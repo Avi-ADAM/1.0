@@ -155,6 +155,15 @@
                         {/if}
                       </span>
                     </div>
+                    {#if a.parts && a.amount > 0}
+                      <p class="sa-muted">
+                        {a.parts.surplus <= 0
+                          ? $t('moach.cover.allCover')
+                          : a.parts.cover <= 0
+                            ? $t('moach.cover.allSurplus')
+                            : $t('moach.cover.parts', { cover: fmt(a.parts.cover), surplus: fmt(a.parts.surplus) })}
+                      </p>
+                    {/if}
                     {#if a.transfers.length > 0}
                       <div class="sa-xfers">
                         {#each a.transfers as x (x.toId + '-' + x.amount)}

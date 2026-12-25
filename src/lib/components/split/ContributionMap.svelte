@@ -35,6 +35,8 @@
     color: string;
     photo: string | null;
     initial: string;
+    /** What of it is covered (`coverLine`), where the rikma covers first. */
+    line?: { missing: number } | null;
   };
 
   let {
@@ -259,7 +261,12 @@
         </span>
         <div>
           <h3 dir="auto">{$nameOf(chosen)}</h3>
-          <p class="muted">{fmt(chosen.total)}</p>
+          <p class="muted">
+            {fmt(chosen.total)}{#if chosen.line && chosen.total > 0}
+              · {chosen.line.missing > 0
+                ? $t('moach.cover.missingOf', { amount: fmt(chosen.line.missing) })
+                : $t('moach.cover.allCovered')}{/if}
+          </p>
         </div>
         <b class="big" dir="ltr">{pct(chosen.p)}%</b>
       </header>

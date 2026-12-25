@@ -48,7 +48,7 @@
     "many_t": "Plusieurs rikmas à la fois",
     "many_d": "Vous pouvez être associé dans plusieurs rikmas en même temps. Chacune ajoute une source de revenu, et ce que vous avez déjà donné reste au compteur même quand vous passez au projet suivant.",
     "shop_t": "La boutique et les ventes de la rikma",
-    "shop_d": "Une rikma peut avoir des produits et services, une boutique, des commandes et un stock. Chaque vente est enregistrée et partagée selon les parts, si bien que la vente suivante ne dépend pas de vous seul."
+    "shop_d": "Une rikma peut avoir des produits et services, une boutique, des commandes et un stock. Chaque vente est enregistrée et couvre d’abord ce que chacun a apporté, et le reste est partagé selon les parts, si bien que la vente suivante ne dépend pas de vous seul."
   },
   "compare": {
     "title": "Et les autres options ?",
@@ -67,7 +67,7 @@
     "equity_n": "Travailler contre des parts dans une startup",
     "equity_good": "Une part de propriété au lieu d’honoraires complets.",
     "equity_same": "Le pourcentage est fixé d’avance, en une seule négociation, et ne bouge pas même si vous en avez fait trois fois plus. Et si l’entreprise n’est jamais vendue, le pourcentage ne vaut rien.",
-    "equity_here": "Votre part se met à jour à chaque heure approuvée et est versée sur chaque vente, pas seulement le jour où l’entreprise est vendue.",
+    "equity_here": "Votre part se met à jour à chaque heure approuvée et chaque vente couvre d’abord vos heures. Votre part du bénéfice au-delà est versée à chaque fois aussi, pas seulement le jour où l’entreprise est vendue.",
     "agency_n": "Créer un studio ou une agence",
     "agency_good": "Un contrôle total, et vous pouvez prendre de grands projets.",
     "agency_same": "Tout le risque est pour vous : recouvrement, marketing, et salaires du personnel avant que le client ait payé.",
@@ -78,7 +78,7 @@
     "s1": "Inscrivez-vous et ajoutez vos compétences à votre profil. C’est ce qui vous amène demandes et suggestions.",
     "s2": "Proposez-vous pour une mission ouverte dans une rikma existante, ou ouvrez une rikma avec des personnes avec qui vous travaillez déjà.",
     "s3": "Enregistrez vos heures, et les associés les approuvent. Votre part commence à s’accumuler dès la première heure.",
-    "s4": "Quand une vente arrive, elle est partagée selon les parts. Pendant ce temps, vos clients continuent comme d’habitude."
+    "s4": "Quand une vente arrive, elle couvre d’abord les heures et tout ce que chacun a apporté, et le reste est partagé selon les parts. Pendant ce temps, vos clients continuent comme d’habitude."
   },
   "honest": {
     "title": "Ce qu’il faut savoir avant de commencer",
@@ -106,7 +106,7 @@
     "q2_q": "Et si je travaille plus que les autres ?",
     "q2_a": "Alors votre part est plus grande. Le partage évolue avec les heures et ressources approuvées, et ne reste pas figé sur ce qui a été convenu le premier jour.",
     "q3_q": "Puis-je amener un de mes clients dans la rikma ?",
-    "q3_a": "Oui. Il entre dans le tableau des prospects de la rikma, et le revenu du travail pour lui est partagé selon les parts. Si vous voulez que l’apport du client compte aussi, vous le proposez comme contribution, et les associés l’approuvent ou proposent une autre valeur. Les clients que vous servez seul restent les vôtres : seul ce qui se fait dans la rikma est partagé.",
+    "q3_a": "Oui. Il entre dans le tableau des prospects de la rikma, et le revenu du travail pour lui est partagé comme tout revenu : il couvre d’abord ce que chacun a apporté, et le reste va selon les parts. Si vous voulez que l’apport du client compte aussi, vous le proposez comme contribution, et les associés l’approuvent ou proposent une autre valeur. Les clients que vous servez seul restent les vôtres : seul ce qui se fait dans la rikma est partagé.",
     "q4_q": "Combien ça coûte ?",
     "q4_a": "Aucune obligation de payer pour l’instant. 1lev1 invite chacun à donner ce qu’il peut, et quand la plateforme reçoit une partie d’un accord, c’est en tant qu’associé ayant fourni un service, selon la décision de chaque membre sur sa part. Ce n’est pas une commission prélevée d’avance.",
     "q5_q": "N’est-ce pas juste une autre plateforme qui va prendre mes clients ?",

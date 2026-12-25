@@ -4,6 +4,7 @@
    * brought, how much is left beyond that, and one sentence saying what it means
    * (docs/inprogress/PLAN_COVER_THEN_SURPLUS.md §7.1). On the sales page only the
    * sentence (`compact`): a bar of its own already stands right above it there.
+   * Outside the shop's screens (`--sh-*`) it takes the page's own colours.
    */
   import { t } from '$lib/translations';
   import { coverPercent, coverStage, type CoverSteps } from '$lib/revenue/coverView';
@@ -16,7 +17,7 @@
 </script>
 
 <div class={['cb', compact && 'cb-compact']}>
-  {#if !compact}<p class="cb-rule">{$t('shop.sp.cover.rule')}</p>{/if}
+  {#if !compact}<p class="cb-rule">{$t('moach.cover.rule')}</p>{/if}
   {#if income > 0}
     {#if !compact}
       <div class="cb-bar" aria-hidden="true">
@@ -24,15 +25,15 @@
         {#if steps.surplus > 0}<span class="cb-surplus" style:flex-grow={steps.surplus}></span>{/if}
       </div>
       <div class="cb-legend">
-        <span><i class="cb-dot cb-cover"></i>{$t('shop.sp.cover.cover')} <strong><bdi>{format(steps.cover)}</bdi></strong></span>
-        <span><i class="cb-dot cb-surplus"></i>{$t('shop.sp.cover.surplus')} <strong><bdi>{format(steps.surplus)}</bdi></strong></span>
+        <span><i class="cb-dot cb-cover"></i>{$t('moach.cover.cover')} <strong><bdi>{format(steps.cover)}</bdi></strong></span>
+        <span><i class="cb-dot cb-surplus"></i>{$t('moach.cover.surplus')} <strong><bdi>{format(steps.surplus)}</bdi></strong></span>
       </div>
     {/if}
     <p class="cb-say">
-      {#if stage === 'short'}{$t('shop.sp.cover.short', { percent: coverPercent(steps) })}
-      {:else if stage === 'exact'}{$t('shop.sp.cover.exact')}
-      {:else if stage === 'over'}{$t('shop.sp.cover.over', { amount: format(steps.surplus) })}
-      {:else}{$t('shop.sp.cover.covered')}{/if}
+      {#if stage === 'short'}{$t('moach.cover.short', { percent: coverPercent(steps) })}
+      {:else if stage === 'exact'}{$t('moach.cover.exact')}
+      {:else if stage === 'over'}{$t('moach.cover.over', { amount: format(steps.surplus) })}
+      {:else}{$t('moach.cover.covered')}{/if}
     </p>
   {/if}
 </div>
@@ -65,18 +66,18 @@
     min-width: 4px;
   }
   .cb-cover {
-    background: var(--sh-gold);
+    background: var(--sh-gold, var(--goldink));
   }
   /* The same family as the cover: both are the partner's share of the income. */
   .cb-surplus {
-    background: color-mix(in srgb, var(--sh-gold) 38%, var(--sh-card));
+    background: color-mix(in srgb, var(--sh-gold, var(--goldink)) 38%, var(--sh-card, var(--surface)));
   }
   .cb-legend {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 16px;
     font-size: 12px;
-    color: var(--sh-muted);
+    color: var(--sh-muted, var(--surface-muted));
   }
   .cb-legend > span {
     display: inline-flex;
@@ -84,7 +85,7 @@
     gap: 6px;
   }
   .cb-legend strong {
-    color: var(--sh-ink);
+    color: var(--sh-ink, var(--surface-ink));
   }
   .cb-dot {
     width: 8px;

@@ -62,7 +62,8 @@
     "hoursRate": "{{hours}} 小时 × {{rate}}",
     "qtyPrice": "{{qty}} × {{price}}",
     "noItems": "这位伙伴没有记录",
-    "more": "详情"
+    "more": "详情",
+    "surplusShare": "百分比是每个人在盈余中的份额。"
   },
   "process": {
     "title": "流程详情页",
@@ -949,7 +950,8 @@
     "resourceOne": "1 项资源",
     "givesNothingYet": "还没有任务或资源",
     "profile": "个人资料",
-    "allMembers": "里克玛的所有成员"
+    "allMembers": "里克玛的所有成员",
+    "notCovered": "您尚未补足的部分：{{amount}}"
   },
   "tools": {
     "intro": "在这里选择里克玛使用哪些工具。更改会汇集在下方，作为一个提案发出，像其他决定一样由里克玛达成一致。",
@@ -1055,5 +1057,30 @@
     "sent": "插件已发送给里克玛 1 审批",
     "listedNow": "插件已进入目录",
     "unchanged": "插件已以完全相同的方式收录"
+  },
+  "cover": {
+    "title": "补足与盈余",
+    "rule": "先补足每个人带来的价值。剩下的按大家从一开始付出的全部来分。",
+    "cover": "补足",
+    "surplus": "盈余",
+    "short": "这笔收入补足了缺口的 {{percent}}%。每个人得到相同的比例，其余的留到下一次分配。",
+    "exact": "这笔收入正好补足了全部缺口，所以这次没有盈余。",
+    "over": "所有投入都已补足。还剩 {{amount}}，按每个人从一开始带来的全部来分。",
+    "covered": "所有投入在之前的分配中已经补足，所以这笔收入全部是盈余，按每个人从一开始带来的全部来分。",
+    "parts": "{{cover}} 补足 · {{surplus}} 盈余",
+    "allCover": "全部是补足",
+    "allSurplus": "全部是盈余",
+    "how": "计算方式",
+    "brought": "带来的全部价值",
+    "before": "已补足",
+    "missing": "缺口",
+    "now": "本次补足",
+    "ofItCover": "其中补足",
+    "ofItSurplus": "其中盈余",
+    "hoursWait": "有工时正在等待里克玛批准：{{who}}。如果现在分配，这些工时要到下一次分配才会补足。",
+    "hoursLink": "去批准工时",
+    "unread": "无法读取之前的分配已经补足了多少，所以暂时没有数字可以显示。",
+    "missingOf": "尚未补足：{{amount}}",
+    "allCovered": "已全部补足"
   }
 }

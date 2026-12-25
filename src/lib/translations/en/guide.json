@@ -201,7 +201,7 @@
       "split": {
         "name": "Split",
         "code": "Tosplit · Haluka · hervachti",
-        "what": "A split is the moment what accrued gets divided among the members. The system computes each member's share from what they actually contributed - approved hours, resources they provided, products sold - and puts the proposal to everyone, not only to whoever created it. If 1lev1 itself took part as a service-providing partner, it too receives a share by exactly the same rules and with the same transparency.",
+        "what": "A split is the moment what accrued gets divided among the members. The system computes each member's share from what they actually contributed - approved hours, resources they provided, products sold - and puts the proposal to everyone, not only to whoever created it. First it covers what each one brought and has not had covered yet, and what is left is split by everything given since the beginning. If 1lev1 itself took part as a service-providing partner, it too receives a share by exactly the same rules and with the same transparency.",
         "stages": "Value accrues → create a split proposal → a personal share per member → approve, chat or counter-proposal → split closed → actual transfer",
         "where": "Brain → Value → Split. A split waiting for your signature appears in Lev.",
         "do": "Create a split, see what makes up each person's share, approve, propose a different split, and mark transfers as done."

@@ -1,6 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { planTransfers, updateTosplitProposalConfig } from './updateTosplitProposal';
 
+// These proposals carry round amounts, not the ones their books give. The numbers are coverFirst.test.ts's subject.
+vi.mock('$env/dynamic/private', async (real) => ({ env: { ...(await real<{ env: object }>()).env, COVER_FIRST: 'off' } }));
+
 const ex = (id: string, from: string, to: string, amount: number, confirmed = false) => ({ id, from, to, amount, confirmed });
 const w = (from: string, to: string, amount: number) => ({ from, to, amount });
 

@@ -109,6 +109,18 @@ describe('computeCoverage', () => {
     expect(r.missions[0].funded).toBe(true);
   });
 
+  it('by the splits: money its holder kept as their share was divided too, and resources are missing like hours', () => {
+    const r = computeCoverage(
+      base({
+        finishedMissions: [{ total: 300 }],
+        sales: [{ in: 500 }],
+        halukas: [{ amount: 120, confirmed: true }],
+        splits: { divided: 300, missing: 150 }
+      })
+    );
+    expect([r.paidOut, r.backlog, r.pool, r.availableForFuture]).toEqual([300, 150, 200, 50]);
+  });
+
   it('splits planned value by assignment and never funds zero-value missions', () => {
     const r = computeCoverage(
       base({

@@ -210,6 +210,7 @@
     </div>
 
     <p class="sp-panel-close">{$t('splitProfits.example.close')}</p>
+    <p>{$t('splitProfits.example.next')}</p>
   </section>
 
   <!-- ─── Hard to measure ──────────────────────────────────── -->

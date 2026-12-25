@@ -1236,10 +1236,10 @@
   /** How much of a share covers what they brought, and how much is surplus. */
   const partsOf = (x, cover) =>
     x - cover < 0.005
-      ? $t('shop.sp.cover.allCover')
+      ? $t('moach.cover.allCover')
       : cover < 0.005
-        ? $t('shop.sp.cover.allSurplus')
-        : $t('shop.sp.cover.parts', { cover: fmtMoney(cover), surplus: fmtMoney(x - cover) });
+        ? $t('moach.cover.allSurplus')
+        : $t('moach.cover.parts', { cover: fmtMoney(cover), surplus: fmtMoney(x - cover) });
   /** One line of the calculation: `who` is a key of `covered`. */
   const lineOf = (who, total) => coverLine(total, covered?.[who]);
   /** The members whose transfers make up a partner rikma's share. */
@@ -1264,15 +1264,15 @@
     {@const line = lineOf(who, row.total)}
     {#if row.x > 0}<span class="ww-muted ww-parts">{partsOf(row.x, row.cover)}</span>{/if}
     <details class="ww-how">
-      <summary>{$t('shop.sp.cover.how')}</summary>
+      <summary>{$t('moach.cover.how')}</summary>
       <dl class="ww-rows">
-        <dt>{$t('shop.sp.cover.brought')}</dt>
+        <dt>{$t('moach.cover.brought')}</dt>
         <dd><bdi>{fmtMoney(line.value)}</bdi></dd>
-        <dt>{$t('shop.sp.cover.before')}</dt>
+        <dt>{$t('moach.cover.before')}</dt>
         <dd><bdi>{fmtMoney(line.before)}</bdi></dd>
-        <dt>{$t('shop.sp.cover.missing')}</dt>
+        <dt>{$t('moach.cover.missing')}</dt>
         <dd><bdi>{fmtMoney(line.missing)}</bdi></dd>
-        <dt>{$t('shop.sp.cover.now')}</dt>
+        <dt>{$t('moach.cover.now')}</dt>
         <dd><bdi>{fmtMoney(row.cover)}</bdi></dd>
       </dl>
     </details>
@@ -1306,7 +1306,7 @@
 
     {#if coverFailed}
       <section class="ww-change" role="alert">
-        <p>{$t('shop.sp.cover.unread')}</p>
+        <p>{$t('moach.cover.unread')}</p>
         <div class="ww-row">
           <button type="button" class="sh-btn sh-btn-warn" onclick={reload}>{$t('project.hamatanot.tryAgain')}</button>
         </div>
@@ -1316,15 +1316,15 @@
     {/if}
 
     {#if ready && steps}
-      <section class="sh-card-2 ww-steps" aria-label={$t('shop.sp.cover.title')}>
+      <section class="sh-card-2 ww-steps" aria-label={$t('moach.cover.title')}>
         <CoverBar {steps} format={fmtMoney} />
       </section>
     {/if}
     {#if ready && waitingHours.length > 0}
       <section class="sh-card-2 ww-steps ww-hours">
-        <p>{$t('shop.sp.cover.hoursWait', { who: waitingLine })}</p>
+        <p>{$t('moach.cover.hoursWait', { who: waitingLine })}</p>
         <div class="ww-row">
-          <a class="sh-btn sh-btn-quiet" href="/moach/{$idPr}/votes">{$t('shop.sp.cover.hoursLink')}</a>
+          <a class="sh-btn sh-btn-quiet" href="/moach/{$idPr}/votes">{$t('moach.cover.hoursLink')}</a>
         </div>
       </section>
     {/if}
@@ -1452,11 +1452,11 @@
                   ...partners.map((r) => ({ who: rikmaKey(r.pid), x: r.x, cover: r.cover, ...lineOf(rikmaKey(r.pid), r.total) }))
                 ]}
                 {#each [
-                  { name: $t('shop.sp.cover.ofItCover'), of: (/** @type {typeof people[0]} */ w) => w.cover },
-                  { name: $t('shop.sp.cover.ofItSurplus'), of: (/** @type {typeof people[0]} */ w) => w.x - w.cover },
-                  { name: $t('shop.sp.cover.brought'), of: (/** @type {typeof people[0]} */ w) => w.value },
-                  { name: $t('shop.sp.cover.before'), of: (/** @type {typeof people[0]} */ w) => w.before },
-                  { name: $t('shop.sp.cover.missing'), of: (/** @type {typeof people[0]} */ w) => w.missing }
+                  { name: $t('moach.cover.ofItCover'), of: (/** @type {typeof people[0]} */ w) => w.cover },
+                  { name: $t('moach.cover.ofItSurplus'), of: (/** @type {typeof people[0]} */ w) => w.x - w.cover },
+                  { name: $t('moach.cover.brought'), of: (/** @type {typeof people[0]} */ w) => w.value },
+                  { name: $t('moach.cover.before'), of: (/** @type {typeof people[0]} */ w) => w.before },
+                  { name: $t('moach.cover.missing'), of: (/** @type {typeof people[0]} */ w) => w.missing }
                 ] as row (row.name)}
                   <tr>
                     <th scope="row">{row.name}</th>

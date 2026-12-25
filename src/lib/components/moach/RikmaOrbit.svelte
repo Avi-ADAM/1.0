@@ -19,6 +19,8 @@
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { getMoachStore } from '$lib/stores/moachStore.svelte.js';
   import { memberShares } from '$lib/revenue/memberShares';
+  import { memberKey } from '$lib/revenue/coverSplit';
+  import { coverLine } from '$lib/revenue/coverView';
   import { memberGives, monthIncome, ringLayout, waitingCandidates } from '$lib/moach/orbit';
   import AuthorityBadge from '$lib/components/ui/AuthorityBadge.svelte';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
@@ -132,7 +134,16 @@
   ]);
   let candidates = $derived(waitingCandidates(missions));
   let income = $derived(financials ? monthIncome(financials.sales) : null);
-  let myShare = $derived.by(() => {
+  /** What earlier splits covered (`getSplitCover`); null until read, and where money goes by the shares alone. */
+  let covered = $state.raw<Record<string, number> | null>(null);
+  $effect(() => {
+    const pid = String(projectId);
+    covered = null;
+    executeAction('getSplitCover', { projectId: pid }, { showErrorToast: false, skipUpdateStrategy: true }).then((res: any) => {
+      if (pid === String(projectId) && res?.success) covered = res.data?.covered ?? null;
+    });
+  });
+  let mine = $derived.by(() => {
     if (!financials) return null;
     const { net, rows } = memberShares({
       users: members as any,
@@ -140,9 +151,10 @@
       rikmashes: financials.rikmashes?.data ?? [],
       stipendPayments: financials.stipend_payments?.data ?? []
     });
-    const mine = rows.find((r) => String(r.uid) === String(uid));
-    return net > 0 && mine ? Math.round(mine.p * 10) / 10 : null;
+    return net > 0 ? (rows.find((r) => String(r.uid) === String(uid)) ?? null) : null;
   });
+  let myShare = $derived(mine ? Math.round(mine.p * 10) / 10 : null);
+  let myMissing = $derived(mine && covered ? coverLine(mine.total, covered[memberKey(uid)]).missing : 0);
   /** Whoever has a timer running, for the "doing" circle. */
   let workingNow = $derived(members.filter((m) => activeUserIds.has(String(m.id))));
 
@@ -422,6 +434,9 @@
         {/if}
         {#if myShare != null}
           <span class="orb-chip">{$t('moach.orbit.myShare', { percent: myShare })}</span>
+        {/if}
+        {#if myMissing >= 1}
+          <span class="orb-chip">{$t('moach.orbit.notCovered', { amount: money(myMissing, null, { fraction: 'whole' }) })}</span>
         {/if}
         {#snippet actions()}{#each quick('value', ['sales', 'split']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
       </MeOrb>

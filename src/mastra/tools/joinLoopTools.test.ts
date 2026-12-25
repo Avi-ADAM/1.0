@@ -7,12 +7,14 @@ const execute = vi.fn();
 const executeAction = vi.fn();
 const getMcpContext = vi.fn();
 const loadOfferDeal = vi.fn();
+const coveredNow = vi.fn();
 const env: Record<string, string> = {};
 
 vi.mock('../../lib/server/actions/index.js', () => ({
   strapiClient: { execute },
   actionService: { executeAction: (...a: any[]) => executeAction(...a) }
 }));
+vi.mock('../lib/coveredNow', () => ({ coveredNow: () => coveredNow(), SPLIT_RULE: 'the rule' }));
 vi.mock('../../lib/server/mcpContext.js', () => ({ getMcpContext: () => getMcpContext() }));
 vi.mock('../../lib/server/adminToken.js', () => ({ adminToken: () => 'admin' }));
 vi.mock('../../lib/server/deal/offerDeal', () => ({ loadOfferDeal: (...a: any[]) => loadOfferDeal(...a) }));
@@ -35,6 +37,7 @@ beforeEach(() => {
   execute.mockReset();
   executeAction.mockReset();
   loadOfferDeal.mockReset().mockResolvedValue(null);
+  coveredNow.mockReset().mockResolvedValue(null);
   getMcpContext.mockReset().mockReturnValue({ userId: '42', fetchInstance: vi.fn() });
   delete env.MCP_APPLY_ENABLED;
 });
@@ -355,9 +358,20 @@ describe('shapeLedger', () => {
     const effective = financials.project.data.attributes.sales.data.filter(isEffectiveSale);
     const p = splitPreview({ users: peopleData.project.data.attributes.user_1s.data, fmiData: [fmi('42', 300), fmi('43', 100)], sales: effective });
     const me = p.rows.find((r) => r.uid === '42')!;
-    expect(l.you.fairShareOfUnsplit).toBeCloseTo(me.x, 2);
+    expect((l.you as { fairShareOfUnsplit?: number }).fairShareOfUnsplit).toBeCloseTo(me.x, 2);
     expect(l.you.holdingUnsplit).toBe(450);
     expect(l.you.wouldReceive).toEqual([{ from: 'dan', amount: Math.round(me.meca * 100) / 100 }]);
+  });
+
+  it('covers first what earlier splits did not, and leaves out money already in a proposed split', () => {
+    const fin = structuredClone(financials);
+    (fin.project.data.attributes.sales.data as any[]).push(sale('5', '43', 7000, { holderStatus: 'self', pending: true, tosplits: coll([{ id: '8' }]) }));
+    // Brought 300 and 100, 100 of maya's covered: 1,450 covers 200 + 100, and 1,150 goes 3 : 1.
+    const l = shapeLedger(peopleData, fin, '42', null, { 'user:42': 100 });
+    expect(l.you).toMatchObject({ fairShareOfUnsplit: 1062.5, ofItCover: 200, ofItSurplus: 862.5 });
+    // Not read: no amount is worked out by the shares alone.
+    const unread = shapeLedger(peopleData, fin, '42', null, 'unread');
+    expect(unread.you).toEqual({ sharePercent: 75, holdingUnsplit: 450 });
   });
 });
 
@@ -419,6 +433,11 @@ describe('getRikmaLedgerTool', () => {
     const partial = await run(getRikmaLedgerTool, { projectId: '5' });
     expect(partial.success).toBe(true);
     expect(partial.unavailable).toEqual(['transfersToConfirm']);
+
+    coveredNow.mockResolvedValue('unread');
+    const noCover = await run(getRikmaLedgerTool, { projectId: '5' });
+    expect(noCover.unavailable).toEqual(['transfersToConfirm', 'fairShareOfUnsplit', 'wouldTransfer', 'wouldReceive']);
+    expect(noCover.you).not.toHaveProperty('wouldTransfer');
   });
 });
 

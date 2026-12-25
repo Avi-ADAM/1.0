@@ -99,7 +99,7 @@
     "cycle1": "Les associés prennent des missions et apportent des ressources.",
     "cycle2": "Les heures approuvées et les ressources reçues deviennent la part de chaque associé dans la rikma.",
     "cycle3": "Les ventes et revenus sont enregistrés dans la rikma.",
-    "cycle4": "Le partage : {{rule}} — chacun reçoit selon sa part.",
+    "cycle4": "Le partage : {{rule}}. Il couvre d’abord ce que chacun a apporté, et le reste va selon les parts.",
     "cycle5": "Celui qui détient plus que sa part transfère aux autres, et chacun confirme son propre transfert.",
     "pvSplit": "Partage des bénéfices"
   },

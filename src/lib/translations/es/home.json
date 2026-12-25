@@ -212,7 +212,7 @@
       "barLabel": "Reparto de porcentajes entre los socios",
       "punch": "El mismo trabajo, el mismo dinero: solo un reparto que refleja lo que de verdad pasó.",
       "empty": "Añade una misión o dinero/equipo para ver el reparto.",
-      "note": "Esta es exactamente la fórmula que ejecuta el sistema: el valor que diste dividido entre el valor que dieron todos. En una rikma real cada una de estas líneas se registra y la aprueban los socios; no hay que teclear nada a mano.",
+      "note": "Esta es exactamente la fórmula que ejecuta el sistema en el primer reparto: el valor que diste dividido entre el valor que dieron todos. En una rikma real cada una de estas líneas se registra y la aprueban los socios; no hay que teclear nada a mano.",
       "tasksTitle": "Misiones realizadas",
       "costsTitle": "Dinero y equipo aportados",
       "salesTitle": "Lo que vendió la rikma",
@@ -251,7 +251,11 @@
         "task": "Nueva misión",
         "cost": "Nuevo gasto",
         "sale": "Nuevo producto"
-      }
+      },
+      "stepsNote": "De este ingreso, {{cover}} cubren lo que aportasteis y {{surplus}} son excedente. En el primer reparto, los dos van según el mismo porcentaje.",
+      "nextBtn": "¿Y el mes que viene?",
+      "nextIntro": "Supongamos que el mes que viene {{name}} da lo mismo otra vez, los demás descansan y entra el mismo ingreso:",
+      "nextClose": "Primero cubrimos a quien todavía le falta algo. En el excedente participan todos, también quienes descansaron este mes."
     },
     "depthCta": "La explicación completa del método",
     "previewSub": "Datos de ejemplo de una rikma: importación y venta en línea.",
@@ -727,7 +731,7 @@
     "afterLabel": "{{years}} años después",
     "beforeLabel": "antes de parar",
     "partnershipDot": "aquí se abrió otra sociedad",
-    "note": "Las cifras son relativas a un salario inicial (100%), no importes. Quien es empleado cobra paro tres meses y después nada; quien trabaja por su cuenta se detiene ese mismo día; quien es socio no abre nuevas rikmas tras parar, y su parte en las que ya tiene también se diluye, porque quien sigue aportando agranda el denominador. Su ingreso baja, pero se asienta en un suelo y no en cero: lo que ya diste se queda en el numerador para siempre.",
+    "note": "Las cifras son relativas a un salario inicial (100%), no importes. Quien es empleado cobra paro tres meses y después nada; quien trabaja por su cuenta se detiene ese mismo día; quien es socio no abre nuevas rikmas tras parar, y su parte en las que ya tiene también se diluye, porque quien sigue aportando agranda el denominador. Su ingreso baja, pero se asienta en un suelo y no en cero: lo que aportaste se cubre primero, aunque te hayas ido, y tu parte en las ganancias se queda. El gráfico supone que la mitad del ingreso de un socio cubre el trabajo en curso y la otra mitad es parte de las ganancias.",
     "employee": {
       "name": "Empleado/a",
       "d": "El sueldo apenas se mueve en una década: algo de antigüedad, algo de revisión. Lo que de verdad le pasa es el día en que el trabajo termina: tres meses de paro y luego cero."
@@ -813,7 +817,7 @@
     "s1": "En la rikma cuenta todo lo que aportas: equipo, alquiler, facturas y horas de trabajo. Todo en la misma moneda.",
     "s2": "Ningún número lo fija una sola persona. Propones, la otra parte responde con una oferta más precisa, hasta que todos firman la misma versión.",
     "s3": "Todo lo aportado, junto, es el valor de la rikma. Tu parte de ese total es tu parte de la rikma.",
-    "s4": "La clienta también acuerda el precio. Y cada ingreso se reparte según las partes.",
+    "s4": "La clienta también acuerda el precio. Cada ingreso cubre primero lo que aportasteis, y el resto se reparte según las partes.",
     "kindOnce": "Aportado una vez: el valor que acordamos",
     "kindMonthly": "Cada mes de nuevo: meses × coste por mes",
     "kindHours": "Trabajo: horas × valor acordado por hora",
@@ -830,7 +834,7 @@
     "replay": "Desde el inicio",
     "step": "Paso {{step}} de {{total}}",
     "cta": "Pruébalo con tus números",
-    "alt": "Animación: tres socios aportan equipo, alquiler, facturas y horas de trabajo. Cada aporte se convierte en cubos en una sola pila, la pila es el valor de la rikma, y cada venta se reparte según la parte de cada socio."
+    "alt": "Animación: tres socios aportan equipo, alquiler, facturas y horas de trabajo. Cada aporte se convierte en cubos en una sola pila, la pila es el valor de la rikma, y la primera venta se reparte según la parte de cada socio."
   },
   "mgr": {
     "nav": {
@@ -940,7 +944,7 @@
       "do1": "Lev te sugiere misiones y recursos abiertos que encajan con tus habilidades y roles",
       "do2": "Cada oportunidad, venga de donde venga, y lo que se acordó con ella",
       "do3": "Horas, dinero, equipo y conocimiento se vuelven un porcentaje acordado",
-      "do4": "Una venta se reparte según lo que dio cada uno, incluida una tienda para la rikma",
+      "do4": "Una venta cubre primero lo que dio cada uno y luego se reparte el excedente, incluida una tienda para la rikma",
       "doCta": "Empezar una rikma",
       "shopCta": "Una tienda para la rikma",
       "close": "Y los dos llegan a la misma pantalla por la mañana."
@@ -976,7 +980,7 @@
       "s4": "Contado",
       "s4d": "Horas, dinero, equipo y conocimiento se vuelven un valor acordado.",
       "s5": "Repartido",
-      "s5d": "Cada shekel que entra se reparte según lo que dio cada uno.",
+      "s5d": "Cada shekel que entra cubre primero lo que dio cada uno, y el resto se reparte.",
       "s6": "Resumido",
       "s6d": "Cada vez que entras: qué cambió y qué espera. Y en cada rikma: cuánto de ella es tuyo.",
       "s6cta": "Volver al resumen"

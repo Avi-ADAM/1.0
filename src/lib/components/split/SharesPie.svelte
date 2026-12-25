@@ -14,7 +14,7 @@
   import { useFormatMoney } from '$lib/money/context.svelte';
 
   /**
-   * @typedef {{ uid: string|number, username: string, total: number, p: number, color: string, photo: string|null, initial: string }} Member
+   * @typedef {{ uid: string|number, username: string, total: number, p: number, color: string, photo: string|null, initial: string, line?: { missing: number }|null }} Member
    * @typedef {Object} Props
    * @property {Member[]} members  sorted, largest share first
    * @property {number} net        the rikma's whole value
@@ -202,7 +202,12 @@
             </span>
             {#if !none}
               <span class="sp-bar"><span style="width: {Math.min(100, m.p)}%"></span></span>
-              <span class="sp-v">{fmt(m.total)}</span>
+              <span class="sp-v"
+                >{fmt(m.total)}{#if m.line}
+                  · {m.line.missing > 0
+                    ? $t('moach.cover.missingOf', { amount: fmt(m.line.missing) })
+                    : $t('moach.cover.allCovered')}{/if}</span
+              >
             {/if}
           </span>
         </button>

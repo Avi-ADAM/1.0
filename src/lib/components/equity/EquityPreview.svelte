@@ -15,6 +15,7 @@
   import {
     computeEquityScenarios,
     computeEquityHorizons,
+    computeCoverOutlook,
     buildEquityBreakdown,
     buildHorizonBreakdown,
     formatSharePct,
@@ -152,7 +153,32 @@
       ? $t('equity.estimateNoteCommitments')
       : $t('equity.estimateNote', { months: INCOME_WINDOW_MONTHS })
   );
-  const showEstimateNote = $derived(fetched?.monthlyIncomeEstimate != null);
+
+  // Cover first, then the shares (PLAN_COVER_THEN_SURPLUS §7.2): when this value
+  // comes back, before what part of the surplus it is. Null `missing` is a rikma
+  // that divides by the shares alone.
+  const coversFirst = $derived(!!fetched && fetched.missing !== null);
+  const outlook = $derived(
+    fetched ? computeCoverOutlook(fetched, value, { alreadyCountedIn, monthlyValue: perMonth }) : null
+  );
+  const whole = (n) => fmtMoney(n, null, { fraction: 'whole' });
+  const paceText = $derived.by(() => {
+    if (!outlook) return '';
+    if (outlook.monthly == null) return $t('equity.coverNoIncome');
+    const { months } = outlook;
+    return [
+      $t('equity.coverPace', { amount: whole(outlook.monthly) }),
+      months == null
+        ? $t('equity.coverGrows')
+        : months <= 1
+          ? $t('equity.coverSoon')
+          : months > 60
+            ? $t('equity.coverFar')
+            : $t('equity.coverMonths', { months })
+    ].join(' ');
+  });
+  // Only where a money figure is shown.
+  const showEstimateNote = $derived(coversFirst ? outlook?.monthly != null : fetched?.monthlyIncomeEstimate != null);
 
   function hover(x) {
     onHover?.(x);
@@ -252,6 +278,14 @@
         <EntityIcon kind="equity" size={15} />
         <span>{heading}</span>
       </div>
+
+      {#if coversFirst}
+        <div class="space-y-1 text-gray-700 dark:text-gray-200">
+          <p>{outlook ? $t('equity.coverFirst', { need: whole(outlook.need) }) : $t('equity.coverFirstPlain')}</p>
+          {#if paceText}<p class="text-emerald-700 dark:text-emerald-400">{paceText}</p>{/if}
+          <p>{$t('equity.coverThen')}</p>
+        </div>
+      {/if}
 
       <!-- Rows 1–3 double as the chart's selector: picking one redraws the
            donut for that scenario. They stay readable on their own. -->

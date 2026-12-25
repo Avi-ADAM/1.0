@@ -1,6 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { createTosplitConfig } from './createTosplit';
 import { approveHalukaConfig } from './approveHaluka';
+
+// These proposals carry round amounts, not the ones their books give. The numbers are coverFirst.test.ts's subject.
+vi.mock('$env/dynamic/private', async (real) => ({ env: { ...(await real<{ env: object }>()).env, COVER_FIRST: 'off' } }));
 
 /**
  * A split proposal carries two lists: `hervachti` (who earned what — the

@@ -45,7 +45,7 @@
       "title": "By actual contribution",
       "body": "Instead of guessing up front, you count. Each partner records what they put in: hours of work (your sweat equity), cash, equipment. Each kind of contribution gets a value you agreed on in advance. Each partner's share is simply:",
       "formula": "What you contributed, divided by what everyone contributed.",
-      "works": "Almost always, and especially in small businesses, side projects and partnerships without an investor. The split updates by itself as contributions change, and you don't have to renegotiate everything when a third partner joins.",
+      "works": "Almost always, and especially in small businesses, side projects and partnerships without an investor. The split updates by itself as contributions change, and you don't have to renegotiate everything when a third partner joins. When you split again and again, first you cover what each one put in and has not had covered yet, and the rest goes by the shares.",
       "cost": "You have to keep a record. With no record, there is nothing to calculate."
     }
   },
@@ -73,7 +73,8 @@
     "ofB": "$4,000",
     "equalA": "$5,000",
     "equalB": "$5,000",
-    "close": "With 50/50, Maya would hand Josh $1,000 without either of them meaning to. Split by contribution, Josh gets credit for the cash he put in, and Maya for her hours. Nobody has to argue about who worked harder. The numbers already say it."
+    "close": "With 50/50, Maya would hand Josh $1,000 without either of them meaning to. Split by contribution, Josh gets credit for the cash he put in, and Maya for her hours. Nobody has to argue about who worked harder. The numbers already say it.",
+    "next": "And the second month? Only Maya worked, another 50 hours worth $1,250, and the profit was $7,250. The first month already covered everything they had both put in, so first Maya gets $1,250 for her new hours. $6,000 is left, and it is split by everything each one brought since the beginning, $5,000 against $2,500: $4,000 to Maya and $2,000 to Josh."
   },
   "hard": {
     "title": "What about things that are hard to measure?",
@@ -94,7 +95,7 @@
   "faq": {
     "title": "Frequently asked questions",
     "q1": "How do you calculate a profit split between partners?",
-    "a1": "Add up everything each partner contributed (hours times an agreed hourly value, plus cash and equipment), then divide each partner's total by everyone's total. That's their percentage of the profit.",
+    "a1": "Add up everything each partner contributed (hours times an agreed hourly value, plus cash and equipment), then divide each partner's total by everyone's total. That's their percentage of the profit. If you split every month, first cover what each one put in and has not had covered yet, and split what is left by the percentages.",
     "q2": "How do you value sweat equity?",
     "a2": "Agree on an hourly value, either one rate for everyone or a different rate for each kind of work, and multiply it by the hours each partner logs. Once it's written down, sweat equity counts in the same unit as cash.",
     "q3": "Can we switch from 50/50 to a contribution-based split partway through?",

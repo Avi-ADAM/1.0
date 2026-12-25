@@ -524,30 +524,7 @@
       "creatorGives": "Your contribution ({{amount}}) will be saved when the split is created.",
       "sent": "Proposal sent to the rikma"
     },
-    "claimsNote": "{{amount}} more is waiting for the consent of whoever holds the money, and joins the split only after that.",
-    "cover": {
-      "title": "Cover and surplus",
-      "rule": "First we cover what each one brought. What is left is split by everything you gave since the beginning.",
-      "cover": "Cover",
-      "surplus": "Surplus",
-      "short": "This income covers {{percent}}% of what is still missing. Everyone gets the same percent, and the rest carries on to the next split.",
-      "exact": "This income covers exactly what was missing, so there is no surplus this time.",
-      "over": "Everything invested is covered. {{amount}} is left, split by everything each one brought since the beginning.",
-      "covered": "Everything invested was already covered by earlier splits, so all of this income is surplus. It is split by everything each one brought since the beginning.",
-      "parts": "{{cover}} cover · {{surplus}} surplus",
-      "allCover": "All cover",
-      "allSurplus": "All surplus",
-      "how": "How it was calculated",
-      "brought": "Value of everything brought",
-      "before": "Already covered",
-      "missing": "Missing",
-      "now": "Covered now",
-      "ofItCover": "Of which cover",
-      "ofItSurplus": "Of which surplus",
-      "hoursWait": "Some hours are waiting for the rikma's approval: {{who}}. If you split now, they will be covered only in the next split.",
-      "hoursLink": "Approve the hours",
-      "unread": "We could not read how much earlier splits already covered, so there are no numbers to show yet."
-    }
+    "claimsNote": "{{amount}} more is waiting for the consent of whoever holds the money, and joins the split only after that."
   },
   "pay": {
     "action": "Payment received",

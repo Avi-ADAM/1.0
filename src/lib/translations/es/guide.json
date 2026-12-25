@@ -202,7 +202,7 @@
       "split": {
         "name": "Reparto",
         "code": "Tosplit · Haluka · hervachti",
-        "what": "El reparto es el momento en que lo acumulado se divide entre los miembros. El sistema calcula la parte de cada uno según lo que aportó realmente - horas aprobadas, recursos aportados, productos vendidos - y presenta la propuesta a todos, no solo a quien la creó. Si la propia 1lev1 participó como socia prestadora de servicio, también recibe una parte con exactamente las mismas reglas y la misma transparencia.",
+        "what": "El reparto es el momento en que lo acumulado se divide entre los miembros. El sistema calcula la parte de cada uno según lo que aportó realmente - horas aprobadas, recursos aportados, productos vendidos - y presenta la propuesta a todos, no solo a quien la creó. Primero se cubre lo que cada uno aportó y aún no está cubierto, y lo que queda se reparte según todo lo dado desde el principio. Si la propia 1lev1 participó como socia prestadora de servicio, también recibe una parte con exactamente las mismas reglas y la misma transparencia.",
         "stages": "Acumulación de valor → crear una propuesta de reparto → parte personal de cada miembro → aprobar, conversar o contraproponer → reparto cerrado → transferencia real",
         "where": "Cerebro → Valor → Reparto. Un reparto que espera tu firma aparece en Lev.",
         "do": "Crear un reparto, ver de qué se compone la parte de cada uno, aprobar, proponer otro reparto y marcar las transferencias hechas."

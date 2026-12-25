@@ -7,6 +7,7 @@
  */
 
 import { sendToSer } from '$lib/send/sendToSer.js';
+import { executeAction } from '$lib/client/actionClient';
 import { cardRead } from '$lib/utils/limit';
 import { summarize, type ProjectValueSummary, type RawProjectValue } from './computeMissionEquity.js';
 
@@ -29,6 +30,18 @@ function extractRaw(res: unknown): RawProjectValue | null {
   const attrs = (res as { data?: { project?: { data?: { attributes?: RawProjectValue } } } })
     ?.data?.project?.data?.attributes;
   return attrs ?? null;
+}
+
+/** What the rikma still has to cover; `undefined` when it could not be read, and the widget then speaks of shares alone. */
+async function readMissing(projectId: string): Promise<number | null | undefined> {
+  try {
+    const res: any = await cardRead(() =>
+      executeAction('getRikmaMissing', { projectId }, { showErrorToast: false, skipUpdateStrategy: true })
+    );
+    return res?.success ? (res.data?.missing ?? null) : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export interface GetProjectValueOptions {
@@ -65,10 +78,11 @@ export function getProjectValueSummary(
   }
 
   const inflight = (async () => {
-    const res = await cardRead(() =>
-      sendToSer({ pid: projectId }, 'getProjectValueSummary', 0, 0, isSer, fetchFn)
-    );
-    const summary = summarize(extractRaw(res));
+    const [res, missing] = await Promise.all([
+      cardRead(() => sendToSer({ pid: projectId }, 'getProjectValueSummary', 0, 0, isSer, fetchFn)),
+      readMissing(projectId)
+    ]);
+    const summary: ProjectValueSummary = { ...summarize(extractRaw(res)), missing };
     cache.set(projectId, { summary, resolvedAt: Date.now() });
     return summary;
   })();

@@ -5,7 +5,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const env = vi.hoisted(() => ({ COVER_FIRST: 'on' }) as Record<string, string | undefined>);
+const env = vi.hoisted(() => ({}) as Record<string, string | undefined>);
 vi.mock('$env/dynamic/private', () => ({ env }));
 
 import { createTosplitConfig } from '$lib/server/actions/configs/createTosplit';
@@ -37,6 +37,7 @@ function rikma(over: { hours?: any[]; opening?: unknown; splits?: any[]; sales?:
       case 'splitRunFinancials':
         return { data: { project: { data: { id: '7', attributes: books } } } };
       case 'splitCoverRead':
+        if (over.coverRead instanceof Error) throw over.coverRead;
         return over.coverRead ?? { data: { project: { data: { id: '7', attributes: { coverOpening: over.opening ?? null, tosplits: { data: splits } } } } } };
       case 'splitHoursWaiting':
         return { data: { finiapruvals: { data: over.hours ?? [] } } };
@@ -61,9 +62,23 @@ function rikma(over: { hours?: any[]; opening?: unknown; splits?: any[]; sales?:
     }
   };
   const of = (qid: string) => calls.filter((c) => c.qid === qid);
-  const wrote = () => calls.filter((c) => !/^(split(Run|Cover|Legs|Plan)|saleClaim|getTosplit)/.test(c.qid) || c.qid === 'splitPlanUpdate').map((c) => c.qid);
+  const wrote = () => calls.filter((c) => !/^(split(Run|Cover|Legs|Plan|Hours)|saleClaim|getTosplit)/.test(c.qid) || c.qid === 'splitPlanUpdate').map((c) => c.qid);
   return { strapi: { execute }, calls, of, wrote };
 }
+
+/** A split from before the rule: who got what of 15,000 that dana held. */
+const old = ({ id = '30', due = [['1', 8000], ['2', 7000]] }: { id?: string; due?: [string, number][] } = {}) => ({
+  id,
+  attributes: {
+    planState: null,
+    finished: true,
+    cover: null,
+    hervachti: due.map(([uid, amount]) => ({ amount, users_permissions_user: by(uid) })),
+    halukas: { data: due.filter(([uid]) => uid !== '1').map(([uid, amount]) => ({ attributes: { amount, userrecive: by(uid), recive_project: by(null) } })) }
+  }
+});
+const soldThen = { id: '10', attributes: { in: 15000, splited: true, tosplits: { data: [{ id: '30' }] }, users_permissions_user: by('1') } };
+const sold = { id: '11', attributes: { in: 12000, users_permissions_user: by('1') } };
 
 const COVER = { 'user:1': { cover: 1000, surplus: 3789.47 }, 'user:2': { cover: 3000, surplus: 4210.53 } };
 const hervachti = (dana = 4789.47, avi = 7210.53) => [
@@ -72,7 +87,7 @@ const hervachti = (dana = 4789.47, avi = 7210.53) => [
 ];
 
 beforeEach(() => {
-  env.COVER_FIRST = 'on';
+  env.COVER_FIRST = undefined;
 });
 
 describe('createTosplit', () => {
@@ -117,10 +132,40 @@ describe('createTosplit', () => {
     expect(r.wrote()).toEqual([]);
   });
 
-  it('a rikma that divided before the rule, with no opening point: the split goes as it was sent', async () => {
-    const r = rikma({ splits: [{ id: '30', attributes: { planState: null, cover: null } }] });
+  it('a rikma that divided before the rule opens where its old splits left it, and that is written with its first split', async () => {
+    const r = rikma({ splits: [old()], sales: [soldThen, sold] });
+    await propose(r);
+    expect(r.of('splitOpeningWrite')[0].vars).toEqual({ id: '7', opening: { splits: ['30'], covered: { 'user:1': 8000, 'user:2': 7000 } } });
+    expect(r.of('70.5createTosplit')[0].vars.data.cover).toEqual(COVER);
+  });
+
+  it('is not written again, nor with a split that was refused', async () => {
+    const opening = { splits: ['30'], covered: { 'user:1': 8000, 'user:2': 7000 } };
+    const again = rikma({ splits: [old()], opening });
+    await propose(again);
+    expect(again.of('splitOpeningWrite')).toEqual([]);
+    expect(again.of('70.5createTosplit')[0].vars.data.cover).toEqual(COVER);
+
+    const refused = rikma({ splits: [old()], sales: [soldThen, sold] });
+    await expect(propose(refused, { hervachti: hervachti(5684.21, 6315.79) })).rejects.toMatchObject({ code: 'SPLIT_CHANGED' });
+    expect(refused.wrote()).toEqual([]);
+  });
+
+  it('a split made while the rule was off joins the opening point', async () => {
+    const opening = { splits: ['29'], covered: { 'user:1': 8000 } };
+    const r = rikma({ splits: [old({ id: '29', due: [['1', 8000]] }), old({ due: [['2', 7000]] })], opening, sales: [soldThen, sold] });
+    await propose(r);
+    expect(r.of('splitOpeningWrite')[0].vars.opening).toEqual({ splits: ['29', '30'], covered: { 'user:1': 8000, 'user:2': 7000 } });
+  });
+
+  it('a 1.0b without the new fields: divides by the shares alone, and writes none of them', async () => {
+    const refusal = Object.assign(new Error('HTTP 400: Bad Request'), {
+      errors: [{ message: 'HTTP 400: Bad Request', extensions: { responseBody: { errors: [{ message: 'Cannot query field "coverOpening" on type "Project".' }] } } }]
+    });
+    const r = rikma({ coverRead: refusal });
     await propose(r, { hervachti: hervachti(5684.21, 6315.79) });
     expect(r.of('70.5createTosplit')[0].vars.data).not.toHaveProperty('cover');
+    await expect(propose(rikma({ coverRead: new Error('fetch failed') }))).rejects.toThrow('fetch failed');
   });
 
   // Money divided twice: counted by the split and left out of its sales, or in two splits.
@@ -132,14 +177,14 @@ describe('createTosplit', () => {
     ['more money than its sales brought in', { sales: [{ id: '11', attributes: { in: 11000, users_permissions_user: by('1') } }] }, {}, 'amounts'],
     ['a split with no sales at all', {}, { sales: undefined }, 'amounts']
   ])('off too, it refuses %s', async (_, over, data, what) => {
-    env.COVER_FIRST = undefined;
+    env.COVER_FIRST = 'off';
     const r = rikma(over as any);
     await expect(propose(r, data)).rejects.toMatchObject({ code: 'SPLIT_CHANGED', details: { what } });
     expect(r.wrote()).toEqual([]);
   });
 
   it('off: no new field is read or written, and what a client sends as cover is dropped', async () => {
-    env.COVER_FIRST = undefined;
+    env.COVER_FIRST = 'off';
     const r = rikma();
     await propose(r, { hervachti: hervachti(1, 2), cover: COVER });
     expect(r.of('splitCoverRead')).toHaveLength(0);
@@ -183,9 +228,11 @@ describe('updateTosplitProposal', () => {
   });
 
   it('a proposal opened by the old rule closes by it', async () => {
-    const r = rikma({ standing, sales, opening: {}, splits: splits(null) });
+    const r = rikma({ standing, sales, opening: { splits: ['30'], covered: { 'user:1': 5 } }, splits: splits(null) });
     await edit(r, hervachti(5684.21, 6315.79));
     expect(r.of('68updateTosplit')[0].vars.data).not.toHaveProperty('cover');
+    // The opening point spoke for its old amounts.
+    expect(r.of('splitOpeningWrite').map((c) => c.vars)).toEqual([{ id: '7', opening: null }]);
   });
 });
 
@@ -217,14 +264,18 @@ describe('getSplitCover', () => {
     expect(await read(r, { tosplitId: '30' })).toEqual({ covered: { 'user:1': 8000 }, cover: COVER, waiting: [] });
   });
 
-  it('a proposal of the old rule, and a rikma with no opening point: divide by the shares alone', async () => {
-    const old = [{ id: '30', attributes: { planState: null, cover: null } }];
-    expect(await read(rikma({ splits: old, opening: {} }), { tosplitId: '30' })).toEqual({ covered: null, cover: null, waiting: [] });
-    expect(await read(rikma({ splits: old, hours }))).toEqual({ covered: null, cover: null, waiting: [] });
+  it('a proposal of the old rule: divide by the shares alone', async () => {
+    expect(await read(rikma({ splits: [old()] }), { tosplitId: '30' })).toEqual({ covered: null, cover: null, waiting: [] });
+  });
+
+  it('after old splits: says where the rikma opens, and leaves the writing to its first split', async () => {
+    const r = rikma({ splits: [old()], sales: [soldThen, sold] });
+    expect((await read(r)).covered).toEqual({ 'user:1': 8000, 'user:2': 7000 });
+    expect(r.wrote()).toEqual([]);
   });
 
   it('off: answers without reading a thing', async () => {
-    env.COVER_FIRST = undefined;
+    env.COVER_FIRST = 'off';
     const r = rikma({ hours });
     expect(await read(r)).toEqual({ covered: null, cover: null, waiting: [] });
     expect(r.calls).toEqual([]);
@@ -248,6 +299,13 @@ describe('the scheduled run', () => {
     expect(r.of('69createHaluka')[0].vars.data).toMatchObject({ usersend: '1', userrecive: '2', amount: 7210.53 });
   });
 
+  it('writes the opening point of a rikma that divided before the rule', async () => {
+    const r = rikma({ plan, splits: [old(), { id: '40', attributes: { planState: 'waiting', cover: null } }], sales: [soldThen, sold] });
+    await runPlannedSplit((qid: string, vars: any) => r.strapi.execute(qid, vars), r.strapi, '40', NOW);
+    expect(r.of('splitOpeningWrite')[0].vars.opening.covered).toEqual({ 'user:1': 8000, 'user:2': 7000 });
+    expect(r.of('splitPlanUpdate')[0].vars.data.cover).toEqual(COVER);
+  });
+
   it('what was covered could not be read: nothing is written, and the clock tries again', async () => {
     const r = rikma({ plan, coverRead: { data: { project: { data: null } } } });
     const run = (qid: string, vars: any) => r.strapi.execute(qid, vars);
@@ -256,7 +314,7 @@ describe('the scheduled run', () => {
   });
 
   it('off: it divides as it always did', async () => {
-    env.COVER_FIRST = undefined;
+    env.COVER_FIRST = 'off';
     const r = rikma({ plan });
     const run = (qid: string, vars: any) => r.strapi.execute(qid, vars);
     await runPlannedSplit(run, r.strapi, '40', NOW);

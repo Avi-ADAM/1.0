@@ -2,8 +2,9 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 
 // Mock the network helper before importing the store. `vi.hoisted` keeps the
 // spy accessible to both the (hoisted) mock factory and the test bodies.
-const { sendToSer } = vi.hoisted(() => ({ sendToSer: vi.fn() }));
+const { sendToSer, executeAction } = vi.hoisted(() => ({ sendToSer: vi.fn(), executeAction: vi.fn() }));
 vi.mock('$lib/send/sendToSer.js', () => ({ sendToSer }));
+vi.mock('$lib/client/actionClient', () => ({ executeAction }));
 
 import {
   getProjectValueSummary,
@@ -31,6 +32,7 @@ function payload(finished: number, rikmash: number) {
 describe('projectValueStore', () => {
   beforeEach(() => {
     sendToSer.mockReset();
+    executeAction.mockReset().mockResolvedValue({ success: true, data: { missing: 700 } });
     __clearProjectValueCache();
   });
 
@@ -52,6 +54,15 @@ describe('projectValueStore', () => {
     await getProjectValueSummary('9');
     await getProjectValueSummary('9');
     expect(sendToSer).toHaveBeenCalledTimes(1);
+  });
+
+  it('carries what the rikma still has to cover; a failed read is not "nothing"', async () => {
+    sendToSer.mockResolvedValue(payload(200, 0));
+    expect((await getProjectValueSummary('9')).missing).toBe(700);
+    executeAction.mockResolvedValue({ success: true, data: { missing: null } });
+    expect((await getProjectValueSummary('10')).missing).toBeNull();
+    executeAction.mockResolvedValue({ success: false });
+    expect((await getProjectValueSummary('11')).missing).toBeUndefined();
   });
 
   it('refetches after invalidateProjectValue', async () => {

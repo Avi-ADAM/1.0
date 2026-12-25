@@ -99,7 +99,7 @@
     "cycle1": "Los socios toman misiones y aportan recursos.",
     "cycle2": "Las horas aprobadas y los recursos recibidos se convierten en la parte de cada uno en la rikma.",
     "cycle3": "Las ventas e ingresos se registran en la rikma.",
-    "cycle4": "La división: {{rule}} — cada uno recibe según su parte.",
+    "cycle4": "La división: {{rule}}. Primero cubre lo que aportó cada uno, y el resto va según las partes.",
     "cycle5": "Quien tiene más que su parte transfiere a los demás, y cada uno confirma su propia transferencia.",
     "pvSplit": "División de ganancias"
   },

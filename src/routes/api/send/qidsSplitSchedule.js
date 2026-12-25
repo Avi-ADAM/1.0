@@ -32,14 +32,24 @@ export const splitScheduleQids = {
   }`,
 
   // What every split of the rikma covered, and where the count opened
-  // (PLAN_COVER_THEN_SURPLUS §4). On its own, and read only while COVER_FIRST
-  // is on: in a query everyone uses, a 1.0b without these fields would refuse
-  // the whole query.
+  // (PLAN_COVER_THEN_SURPLUS §4, §6), with what the splits from before the rule
+  // gave. On its own: in a query everyone uses, a 1.0b without `cover` and
+  // `coverOpening` would refuse the whole query.
   splitCoverRead: `query SplitCoverRead($pid: ID!) {
     project(id: $pid) { data { id attributes {
       coverOpening
-      tosplits(pagination: { limit: -1 }) { data { id attributes { planState cover } } }
+      tosplits(pagination: { limit: -1 }) { data { id attributes {
+        planState finished closesAt cover
+        hervachti { amount users_permissions_user { data { id } } }
+        halukas(pagination: { limit: -1 }) { data { id attributes {
+          amount userrecive { data { id } } recive_project { data { id } }
+        } } }
+      } } }
     } } }
+  }`,
+
+  splitOpeningWrite: `mutation SplitOpeningWrite($id: ID!, $opening: JSON) {
+    updateProject(id: $id, data: { coverOpening: $opening }) { data { id } }
   }`,
 
   // Hours and finishes the rikma has not signed yet, as its votes page lists

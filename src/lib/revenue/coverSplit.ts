@@ -89,7 +89,8 @@ export function coverSplit(input: { income: number; rows: readonly CoverSplitRow
   };
 }
 
-const memberKey = (uid: string | number) => `user:${uid}`;
+/** A member, in the value ledger's keys; a rikma is `rikmaKey`. */
+export const memberKey = (uid: string | number) => `user:${uid}`;
 /**
  * Value of people no longer in the rikma: its part of the income belongs to
  * nobody here, as it always did. It is covered like anyone's, so that it does

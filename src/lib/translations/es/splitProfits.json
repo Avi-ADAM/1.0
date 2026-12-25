@@ -45,7 +45,7 @@
       "title": "Según la aportación real",
       "body": "En lugar de adivinar de antemano, se cuenta. Cada socio anota lo que aporta: horas de trabajo, dinero, equipo. Cada cosa recibe un valor que acordasteis antes. La parte de cada uno es simplemente:",
       "formula": "Lo que aportaste, dividido entre lo que aportaron todos.",
-      "works": "Casi siempre, sobre todo en pequeños negocios, proyectos paralelos y sociedades sin inversor. El reparto se actualiza solo cuando cambian las aportaciones, y no hay que renegociarlo todo cuando entra un tercer socio.",
+      "works": "Casi siempre, sobre todo en pequeños negocios, proyectos paralelos y sociedades sin inversor. El reparto se actualiza solo cuando cambian las aportaciones, y no hay que renegociarlo todo cuando entra un tercer socio. Cuando se reparte una y otra vez, primero se cubre lo que cada uno puso y aún no está cubierto, y el resto va según las partes.",
       "cost": "Hay que llevar un registro. Sin registro, no hay nada que calcular."
     }
   },
@@ -73,7 +73,8 @@
     "ofB": "4.000 €",
     "equalA": "5.000 €",
     "equalB": "5.000 €",
-    "close": "Con mitad y mitad, Lucía le pasaría 1.000 € a Diego sin que ninguno de los dos lo quisiera. Con el reparto según la aportación, Diego recibe crédito por el dinero que puso y Lucía por sus horas. Nadie tiene que discutir quién trabajó más. Los números ya lo dicen."
+    "close": "Con mitad y mitad, Lucía le pasaría 1.000 € a Diego sin que ninguno de los dos lo quisiera. Con el reparto según la aportación, Diego recibe crédito por el dinero que puso y Lucía por sus horas. Nadie tiene que discutir quién trabajó más. Los números ya lo dicen.",
+    "next": "¿Y el segundo mes? Solo trabajó Lucía, otras 50 horas que valen 1.250 €, y las ganancias fueron de 7.250 €. El primer mes ya cubrió todo lo que habían puesto los dos, así que primero Lucía recibe 1.250 € por sus horas nuevas. Quedan 6.000 €, que se reparten según todo lo que cada uno aportó desde el principio, 5.000 € frente a 2.500 €: 4.000 € para Lucía y 2.000 € para Diego."
   },
   "hard": {
     "title": "¿Y lo que es difícil de medir?",
@@ -94,7 +95,7 @@
   "faq": {
     "title": "Preguntas frecuentes",
     "q1": "¿Cómo se calcula el reparto de ganancias entre socios?",
-    "a1": "Se suma todo lo que aportó cada socio (horas por un valor por hora acordado, más dinero y equipo) y se divide el total de cada uno entre el total de todos. Ese es su porcentaje de las ganancias.",
+    "a1": "Se suma todo lo que aportó cada socio (horas por un valor por hora acordado, más dinero y equipo) y se divide el total de cada uno entre el total de todos. Ese es su porcentaje de las ganancias. Si se reparte cada mes, primero se cubre lo que cada uno puso y aún no está cubierto, y lo que queda se reparte según los porcentajes.",
     "q2": "¿Cómo se valoran las horas de trabajo de un socio?",
     "a2": "Acordad un valor por hora, igual para todos o distinto según el tipo de trabajo, y multiplicadlo por las horas que anota cada socio. Una vez anotadas, las horas cuentan en la misma unidad que el dinero.",
     "q3": "¿Podemos pasar de mitad y mitad a un reparto según la aportación a mitad de camino?",

@@ -211,7 +211,7 @@
       "barLabel": "Share of the split between partners",
       "punch": "Same work, same money - just a split that matches what actually happened.",
       "empty": "Add a mission or money/equipment to see the split.",
-      "note": "This is exactly the formula the system runs: the value you gave divided by the value everyone gave. In a real rikma every line like this is recorded and approved by the partners - nothing is typed in by hand.",
+      "note": "This is exactly the formula the system runs in a first split: the value you gave divided by the value everyone gave. In a real rikma every line like this is recorded and approved by the partners - nothing is typed in by hand.",
       "tasksTitle": "Missions done",
       "costsTitle": "Money & equipment put in",
       "salesTitle": "What the rikma sold",
@@ -250,7 +250,11 @@
         "task": "New mission",
         "cost": "New expense",
         "sale": "New product"
-      }
+      },
+      "stepsNote": "Of this income, {{cover}} covers what you brought and {{surplus}} is surplus. In a first split both go by the same percent.",
+      "nextBtn": "And next month?",
+      "nextIntro": "Say that next month {{name}} gives the same again, the others rest, and the same income comes in:",
+      "nextClose": "First we cover whoever is still missing something. Everyone shares the surplus, also those who rested this month."
     },
     "depthCta": "The full explanation of the method",
     "previewSub": "Sample data from one rikma - importing and selling online.",
@@ -726,7 +730,7 @@
     "afterLabel": "{{years; 1:{{years}} year; default:{{years}} years;}} later",
     "beforeLabel": "before stopping",
     "partnershipDot": "another partnership opened here",
-    "note": "The numbers are relative to a starting salary (100%), not amounts. An employee draws unemployment pay for three months and then nothing; a freelancer stops the same day; a partner opens no new rikmas after stopping, and their share of the existing ones thins too — whoever keeps contributing grows the denominator. So their income falls, but it settles on a floor rather than on zero: what you already gave stays in the numerator for good.",
+    "note": "The numbers are relative to a starting salary (100%), not amounts. An employee draws unemployment pay for three months and then nothing; a freelancer stops the same day; a partner opens no new rikmas after stopping, and their share of the existing ones thins too — whoever keeps contributing grows the denominator. So their income falls, but it settles on a floor rather than on zero: what you brought is covered first, even if you left, and your share of the profit stays. The graph assumes that half of a partner's income covers current work and half is a share of the profit.",
     "employee": {
       "name": "Employee",
       "d": "The salary barely moves across a decade — a little seniority, a little adjustment. What actually happens to it is the day the job ends: three months of unemployment pay, then zero."
@@ -812,7 +816,7 @@
     "s1": "In a rikma everything you bring counts: equipment, rent, bills and hours of work. All in the same currency.",
     "s2": "No number is set by one person. You propose, the other side returns a more precise offer, until everyone signs the same version.",
     "s3": "Everything that went in, together, is the rikma's value. Your part of it is your share of the rikma.",
-    "s4": "The customer agrees to the price too. And every sale is split by the shares.",
+    "s4": "The customer agrees to the price too. Every sale first covers what you brought, and the rest is split by the shares.",
     "kindOnce": "Brought once: the value we agreed on",
     "kindMonthly": "Every month again: months × cost per month",
     "kindHours": "Work: hours × agreed hourly value",
@@ -829,7 +833,7 @@
     "replay": "From the start",
     "step": "Step {{step}} of {{total}}",
     "cta": "Try it with your own numbers",
-    "alt": "Animation: three partners bring equipment, rent, bills and hours of work. Each contribution turns into cubes in one pile, the pile is the rikma's value, and every sale is split by each partner's share."
+    "alt": "Animation: three partners bring equipment, rent, bills and hours of work. Each contribution turns into cubes in one pile, the pile is the rikma's value, and the first sale is split by each partner's share."
   },
   "mgr": {
     "nav": {
@@ -939,7 +943,7 @@
       "do1": "Lev suggests open missions and resources that fit your skills and roles",
       "do2": "Every lead, wherever it came from, and what was agreed with it",
       "do3": "Hours, money, gear and know-how turn into an agreed percentage",
-      "do4": "A sale splits by what each one gave, including a shop for the rikma",
+      "do4": "A sale first covers what each one gave, then the surplus is split. Including a shop for the rikma",
       "doCta": "Start a rikma",
       "shopCta": "A shop for the rikma",
       "close": "And both land on the same screen in the morning."
@@ -975,7 +979,7 @@
       "s4": "Counted",
       "s4d": "Hours, money, gear and know-how become an agreed value.",
       "s5": "Split",
-      "s5d": "Every shekel that comes in splits by what each one gave.",
+      "s5d": "Every shekel that comes in first covers what each one gave, and the rest is split.",
       "s6": "Summed up",
       "s6d": "Every time you log in: what changed and what is waiting. And in every rikma: how much of it is yours.",
       "s6cta": "Back to the brief"

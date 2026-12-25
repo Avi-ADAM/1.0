@@ -48,7 +48,7 @@
     "many_t": "Several rikmas at once",
     "many_d": "You can be a partner in several rikmas at the same time. Each one adds another source of income, and what you have already given stays on the counter even when you move on to the next project.",
     "shop_t": "The rikma's shop and sales",
-    "shop_d": "A rikma can have products and services, a shop, orders and stock. Every sale is recorded and split by the shares, so the next sale doesn't depend on you alone."
+    "shop_d": "A rikma can have products and services, a shop, orders and stock. Every sale is recorded, covers what each one brought first, and the rest is split by the shares, so the next sale doesn't depend on you alone."
   },
   "compare": {
     "title": "And what about the other options?",
@@ -67,7 +67,7 @@
     "equity_n": "Working for equity in a startup",
     "equity_good": "A stake in ownership instead of a full fee.",
     "equity_same": "The percentage is fixed up front, in one negotiation, and doesn't move even if you did three times as much. And if the company is never sold, the percentage is worth nothing.",
-    "equity_here": "Your share updates with every approved hour and is paid out of every sale, not only on the day the company is sold.",
+    "equity_here": "Your share updates with every approved hour and every sale covers your hours first. Your part of the profit beyond that is paid each time too, not only on the day the company is sold.",
     "agency_n": "Starting a studio or an agency",
     "agency_good": "Full control, and you can take on large projects.",
     "agency_same": "All the risk is yours: collections, marketing, and salaries for staff before the client has paid.",
@@ -78,7 +78,7 @@
     "s1": "Sign up and add your skills to your profile. That is what brings requests and suggestions to you.",
     "s2": "Offer yourself for an open mission in an existing rikma, or open a rikma with people you already work with.",
     "s3": "Log your hours, and the partners approve them. Your share starts accruing from the first hour.",
-    "s4": "When a sale comes in, it is split by the shares. Meanwhile, your clients carry on as usual."
+    "s4": "When a sale comes in, it first covers the hours and whatever else each one brought, and the rest is split by the shares. Meanwhile, your clients carry on as usual."
   },
   "honest": {
     "title": "What to know before you start",
@@ -106,7 +106,7 @@
     "q2_q": "What if I work more than the others?",
     "q2_a": "Then your share is bigger. The split moves with the approved hours and resources, and doesn't stay stuck on what was agreed on day one.",
     "q3_q": "Can I bring a client of mine into the rikma?",
-    "q3_a": "Yes. They go into the rikma's leads table, and the income from the work for them is split by the shares. If you want bringing the client to count as well, you propose it as a contribution, and the partners approve it or propose a different value. Clients you serve on your own stay yours: only what is done inside the rikma is split.",
+    "q3_a": "Yes. They go into the rikma's leads table, and the income from the work for them is split like any income: first it covers what each one brought, and the rest goes by the shares. If you want bringing the client to count as well, you propose it as a contribution, and the partners approve it or propose a different value. Clients you serve on your own stay yours: only what is done inside the rikma is split.",
     "q4_q": "How much does it cost?",
     "q4_a": "There is no obligation to pay right now. 1lev1 invites everyone to give what they can, and when the platform receives part of a deal, it does so as a partner that provided a service, by each member's own decision about their share. It is not a fee deducted up front.",
     "q5_q": "Isn't this just another platform that will take my clients?",

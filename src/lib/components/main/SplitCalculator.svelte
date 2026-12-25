@@ -13,6 +13,7 @@
    * הערכה בדיעבד), וההכנסה מפורטת למכירות מאותה סיבה.
    */
   import { t, locale } from '$lib/translations';
+  import { coverSplit } from '$lib/revenue/coverSplit';
   // The seed rikma, the palette and the formula live in one module so the
   // homepage's comparison card and this calculator can never disagree.
   import {
@@ -93,6 +94,29 @@
       };
     })
   );
+
+  /**
+   * The rikma's own rule (`coverSplit`): this income, and then a second month
+   * where only the first partner works. One month alone cannot show it, because
+   * in a first split cover and surplus go by the same percent.
+   */
+  let month = $derived(
+    coverSplit({
+      income: revenue,
+      rows: rows.map((r) => ({ who: String(r.p.id), value: r.value }))
+    })
+  );
+  let nextMonth = $derived(
+    coverSplit({
+      income: revenue,
+      rows: rows.map((r, i) => ({
+        who: String(r.p.id),
+        value: i === 0 ? r.value * 2 : r.value,
+        covered: month.rows[i].cover
+      }))
+    })
+  );
+  let showNext = $state(false);
 
   /**
    * `style: 'currency'` and not "number + symbol": it is the only way the
@@ -482,6 +506,63 @@
     >
       {$t('home.split.calc.punch')}
     </p>
+
+    {#if revenue > 0}
+      <p
+        class="mt-2 text-center text-slate-700 text-sm sm:text-xs leading-relaxed"
+      >
+        {$t('home.split.calc.stepsNote', {
+          cover: money.format(month.cover),
+          surplus: money.format(month.surplus)
+        })}
+      </p>
+      <div class="mt-3 text-center">
+        <button
+          type="button"
+          onclick={() => (showNext = !showNext)}
+          aria-expanded={showNext}
+          aria-controls="calc-next"
+          class="bg-gold hover:bg-barbi hover:text-gold text-barbi font-bold text-base sm:text-sm px-4 py-2 rounded-xl shadow transition-colors"
+        >
+          {$t('home.split.calc.nextBtn')}
+        </button>
+      </div>
+      <div id="calc-next">
+        {#if showNext}
+          <div
+            class="mt-3 rounded-xl border-2 border-gold bg-white px-3 py-3 text-slate-800 text-sm"
+          >
+            <p class="leading-relaxed">
+              {$t('home.split.calc.nextIntro', { name: rows[0].label })}
+            </p>
+            <ul class="mt-2 flex flex-col gap-1.5">
+              {#each rows as row, i (row.p.id)}
+                {@const got = nextMonth.rows[i]}
+                <li
+                  class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-lg border border-gold/50 px-2 py-1.5"
+                >
+                  <span class="font-bold truncate" style="color: {row.ink};"
+                    >{row.label}</span
+                  >
+                  <span class="text-slate-600 text-xs">
+                    {$t('moach.cover.cover')}
+                    <span class="tabular-nums">{money.format(got.cover)}</span>
+                    · {$t('moach.cover.surplus')}
+                    <span class="tabular-nums">{money.format(got.surplus)}</span>
+                  </span>
+                  <strong class="ms-auto tabular-nums text-rose-700"
+                    >{money.format(got.amount)}</strong
+                  >
+                </li>
+              {/each}
+            </ul>
+            <p class="mt-2 leading-relaxed">
+              {$t('home.split.calc.nextClose')}
+            </p>
+          </div>
+        {/if}
+      </div>
+    {/if}
   {:else}
     <p class="mt-4 text-center text-slate-600 text-base sm:text-sm">
       {$t('home.split.calc.empty')}

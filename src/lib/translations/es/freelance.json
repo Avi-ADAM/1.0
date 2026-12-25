@@ -48,7 +48,7 @@
     "many_t": "Varias rikmas a la vez",
     "many_d": "Puedes ser socio de varias rikmas al mismo tiempo. Cada una añade otra fuente de ingresos, y lo que ya aportaste se queda en el contador aunque pases al siguiente proyecto.",
     "shop_t": "La tienda y las ventas de la rikma",
-    "shop_d": "Una rikma puede tener productos y servicios, una tienda, pedidos y existencias. Cada venta se registra y se reparte según las partes, así que la próxima venta no depende solo de ti."
+    "shop_d": "Una rikma puede tener productos y servicios, una tienda, pedidos y existencias. Cada venta se registra y cubre primero lo que aportó cada uno, y el resto se reparte según las partes, así que la próxima venta no depende solo de ti."
   },
   "compare": {
     "title": "¿Y las otras soluciones?",
@@ -67,7 +67,7 @@
     "equity_n": "Trabajar a cambio de participaciones en una startup",
     "equity_good": "Una parte de la propiedad en lugar de la tarifa completa.",
     "equity_same": "El porcentaje se fija de antemano, en una sola negociación, y no se mueve aunque hayas hecho el triple. Y si la empresa nunca se vende, el porcentaje no vale nada.",
-    "equity_here": "Tu parte se actualiza con cada hora aprobada y se cobra de cada venta, no solo el día en que se vende la empresa.",
+    "equity_here": "Tu parte se actualiza con cada hora aprobada y cada venta cubre primero tus horas. Tu parte de las ganancias más allá de eso también se cobra cada vez, no solo el día en que se vende la empresa.",
     "agency_n": "Montar un estudio o una agencia",
     "agency_good": "Control total, y puedes aceptar proyectos grandes.",
     "agency_same": "Todo el riesgo es tuyo: cobros, marketing y sueldos del equipo antes de que el cliente haya pagado.",
@@ -78,7 +78,7 @@
     "s1": "Regístrate y añade tus habilidades a tu perfil. Eso es lo que te trae peticiones y sugerencias.",
     "s2": "Ofrécete para una misión abierta en una rikma existente, o abre una rikma con personas con las que ya trabajas.",
     "s3": "Registra tus horas, y los socios las aprueban. Tu parte empieza a acumularse desde la primera hora.",
-    "s4": "Cuando entra una venta, se reparte según las partes. Mientras tanto, tus clientes siguen como siempre."
+    "s4": "Cuando entra una venta, cubre primero las horas y lo demás que aportó cada uno, y el resto se reparte según las partes. Mientras tanto, tus clientes siguen como siempre."
   },
   "honest": {
     "title": "Lo que conviene saber antes de empezar",
@@ -106,7 +106,7 @@
     "q2_q": "¿Y si trabajo más que los demás?",
     "q2_a": "Entonces tu parte es mayor. El reparto se mueve con las horas y los recursos aprobados, y no se queda atascado en lo que se acordó el primer día.",
     "q3_q": "¿Puedo traer a la rikma a un cliente mío?",
-    "q3_a": "Sí. Entra en la tabla de contactos de la rikma, y los ingresos del trabajo para él se reparten según las partes. Si quieres que también cuente haber traído al cliente, lo propones como una aportación, y los socios lo aprueban o proponen otro valor. Los clientes que atiendes por tu cuenta siguen siendo tuyos: solo se reparte lo que se hace dentro de la rikma.",
+    "q3_a": "Sí. Entra en la tabla de contactos de la rikma, y los ingresos del trabajo para él se reparten como cualquier ingreso: primero cubren lo que aportó cada uno, y el resto va según las partes. Si quieres que también cuente haber traído al cliente, lo propones como una aportación, y los socios lo aprueban o proponen otro valor. Los clientes que atiendes por tu cuenta siguen siendo tuyos: solo se reparte lo que se hace dentro de la rikma.",
     "q4_q": "¿Cuánto cuesta?",
     "q4_a": "Ahora mismo no hay obligación de pagar. 1lev1 invita a cada uno a dar lo que pueda, y cuando la plataforma recibe una parte de una operación, lo hace como socia que prestó un servicio, por decisión de cada miembro sobre su propia parte. No es una comisión que se descuenta de antemano.",
     "q5_q": "¿No es otra plataforma más que se quedará con mis clientes?",

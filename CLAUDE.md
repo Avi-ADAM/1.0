@@ -432,6 +432,23 @@ products to several customers needs no new model. A wish deal reads **paid**
 their part in full (`Sheirut.iGotMoney`, `$lib/sheirut/partsReceived`). The customer's
 payment covering what she owes moves only `iTransferMoney`.
 
+## How money is split: cover first, then surplus
+
+See `docs/inprogress/PLAN_COVER_THEN_SURPLUS.md`. One rule for the whole site, never a
+rikma setting. An income first **covers** what each one brought and has not had
+covered yet, at the agreed value (short of money: everyone gets the same percent of
+what they are missing). What is left, the **surplus**, goes by everything each one
+brought since day one. Only the first split equals `share × income`, so never compute
+an amount that way: `src/lib/revenue/coverSplit.ts` is the single source of truth, and
+`shareIncome` / `splitPreview` are how a screen asks it.
+
+What was covered is `Tosplit.cover` + `Project.coverOpening`, written only by the
+server (`src/lib/server/haluka/coverFirst.ts`), which computes every proposal again and
+answers `SPLIT_CHANGED` when the books moved. A screen reads it through `getSplitCover`:
+`covered: null` is "by the shares alone" (the rule is off, or an older proposal), while
+*unread* means no amount may be shown. `COVER_FIRST=off` is for an emergency only. In
+copy, a member's percent is their part **of the surplus**, not of every sale.
+
 ## Object archival & edit (`kind: 'archiveObject' | 'editObject'`)
 
 See `docs/done/PLAN_OBJECT_ARCHIVAL.md`. Removing or changing a rikma object

@@ -45,7 +45,7 @@
       "title": "Selon l’apport réel",
       "body": "Au lieu de deviner à l’avance, on compte. Chaque associé note ce qu’il apporte : heures de travail, argent, matériel. Chaque apport reçoit une valeur convenue à l’avance. La part de chacun est simplement :",
       "formula": "Ce que vous avez apporté, divisé par ce que tout le monde a apporté.",
-      "works": "Presque toujours, surtout dans les petites entreprises, les projets annexes et les associations sans investisseur. Le partage se met à jour tout seul quand les apports changent, et il n’y a pas à tout renégocier quand un troisième associé arrive.",
+      "works": "Presque toujours, surtout dans les petites entreprises, les projets annexes et les associations sans investisseur. Le partage se met à jour tout seul quand les apports changent, et il n’y a pas à tout renégocier quand un troisième associé arrive. Quand on partage encore et encore, on couvre d’abord ce que chacun a mis et qui n’est pas encore couvert, et le reste va selon les parts.",
       "cost": "Il faut tenir un registre. Sans registre, rien à calculer."
     }
   },
@@ -73,7 +73,8 @@
     "ofB": "4 000 €",
     "equalA": "5 000 €",
     "equalB": "5 000 €",
-    "close": "En moitié-moitié, Camille donnerait 1 000 € à Hugo sans que ni l’un ni l’autre ne le veuille. Avec un partage selon l’apport, Hugo est crédité de l’argent qu’il a mis, et Camille de ses heures. Personne n’a à se disputer pour savoir qui a le plus travaillé. Les chiffres le disent déjà."
+    "close": "En moitié-moitié, Camille donnerait 1 000 € à Hugo sans que ni l’un ni l’autre ne le veuille. Avec un partage selon l’apport, Hugo est crédité de l’argent qu’il a mis, et Camille de ses heures. Personne n’a à se disputer pour savoir qui a le plus travaillé. Les chiffres le disent déjà.",
+    "next": "Et le deuxième mois ? Seule Camille a travaillé, 50 heures de plus qui valent 1 250 €, et le bénéfice a été de 7 250 €. Le premier mois a déjà couvert tout ce qu’ils avaient mis tous les deux : Camille reçoit donc d’abord 1 250 € pour ses nouvelles heures. Il reste 6 000 €, partagés selon tout ce que chacun a apporté depuis le début, 5 000 € contre 2 500 € : 4 000 € pour Camille et 2 000 € pour Hugo."
   },
   "hard": {
     "title": "Et ce qui est difficile à mesurer ?",
@@ -94,7 +95,7 @@
   "faq": {
     "title": "Questions fréquentes",
     "q1": "Comment calculer le partage des bénéfices entre associés ?",
-    "a1": "On additionne tout ce que chaque associé a apporté (heures multipliées par une valeur horaire convenue, plus argent et matériel), puis on divise le total de chacun par le total de tous. C’est son pourcentage des bénéfices.",
+    "a1": "On additionne tout ce que chaque associé a apporté (heures multipliées par une valeur horaire convenue, plus argent et matériel), puis on divise le total de chacun par le total de tous. C’est son pourcentage des bénéfices. Si l’on partage chaque mois, on couvre d’abord ce que chacun a mis et qui n’est pas encore couvert, puis on partage ce qui reste selon les pourcentages.",
     "q2": "Comment valoriser les heures de travail d’un associé ?",
     "a2": "Convenez d’une valeur horaire, la même pour tous ou différente selon le type de travail, et multipliez-la par les heures que chacun note. Une fois notées, les heures comptent dans la même unité que l’argent.",
     "q3": "Peut-on passer du moitié-moitié à un partage selon l’apport en cours de route ?",

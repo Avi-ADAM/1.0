@@ -98,8 +98,8 @@
     "s4_b": "Un associé qui voit un besoin propose une nouvelle mission, une ressource ou une démarche auprès d’un tiers, et la rikma approuve. L’entreprise avance même quand vous n’êtes pas dans la pièce.",
     "s5_t": "Décidez par consentement, au rythme que vous fixez",
     "s5_b": "Vous pouvez approuver, en discuter ou faire une contre-proposition. Une proposition à laquelle personne n’a répondu dans le délai que vous avez fixé est approuvée. Pas de réunions interminables.",
-    "s6_t": "Quand le revenu arrive, il est partagé selon les contributions",
-    "s6_b": "Chaque vente est enregistrée, et le bénéfice est réparti entre les associés selon les parts qu’ils ont constituées. Pas de dispute sur le moitié-moitié."
+    "s6_t": "Quand le revenu arrive, il couvre d’abord ce que vous avez apporté",
+    "s6_b": "Chaque vente est enregistrée. Elle couvre d’abord ce que chaque associé a apporté, et ce qui reste est réparti selon les parts qu’ils ont constituées. Pas de dispute sur le moitié-moitié."
   },
   "examples": {
     "title": "À quoi ça ressemble dans différents domaines",

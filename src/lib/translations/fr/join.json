@@ -45,7 +45,7 @@
     "q1_q": "Combien d’heures dois-je m’engager à donner ?",
     "q1_a": "Autant que vous le souhaitez. Le système compte les heures, pas la présence - quelqu’un qui a donné trois heures reçoit la part de trois heures. Vous pouvez commencer petit à côté de votre travail actuel et augmenter si ça marche.",
     "q2_q": "Que se passe-t-il si je pars en cours de route ?",
-    "q2_a": "Ce que vous avez déjà apporté reste enregistré et reste à vous - la part que vous avez accumulée n’est pas effacée quand vous arrêtez. Elle se dilue avec le temps, car celui qui continue à contribuer fait grandir le dénominateur, mais elle ne tombe pas à zéro.",
+    "q2_a": "Ce que vous avez apporté est couvert en premier, même si vous êtes parti, et votre part des bénéfices reste. La part que vous avez accumulée n’est pas effacée quand vous arrêtez. Elle se dilue avec le temps, car ceux qui continuent à contribuer font grandir le total, mais elle ne tombe pas à zéro.",
     "q3_q": "Y a-t-il un revenu garanti ?",
     "q3_a": "Non, et c’est la différence avec le travail que vous connaissez. Il n’y a pas de salaire fixe - il y a une part des bénéfices si et quand la rikma gagne de l’argent. C’est pourquoi cela convient comme complément à un revenu existant, pas comme son remplacement immédiat."
   },

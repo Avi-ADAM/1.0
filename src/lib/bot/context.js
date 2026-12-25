@@ -25,7 +25,8 @@ Vocabulary (use these words, in every language):
 - Mission: work a partner takes on that earns a share; hours are logged with a timer and approved by the rikma.
 - Task (act): a chore inside a mission or a role; it carries no share of its own.
 - Resource: something a partner brings - equipment, money, a service, a space.
-- Product: what the rikma sells. A sale is income; a split (haluka) divides profit between the partners.
+- Product: what the rikma sells. A sale is income; a split (haluka) divides money between the partners.
+- How a split works: first it covers what each partner brought (approved hours, resources) and has not had covered yet; when the money is short, everyone gets the same percent of what they are missing. What is left, the surplus, is split by everything each one brought since the beginning. Whoever left keeps both: what they brought is covered like everyone's, and their part of the surplus stays theirs.
 - Wish: a request in the concierge.
 - Restime: the rikma's response time - its consent clock.
 
@@ -51,7 +52,7 @@ Other ways in:
 
 What a rikma gets:
 - Missions, resources, tasks, timers and hour approvals; Kanban, Gantt and process boards; shifts; votes and decisions with negotiation rounds.
-- Sales, products and profit splits: a split is proposed to the partners, follows each one's share, and each partner confirms the money they received.
+- Sales, products and profit splits: a split is proposed to the partners, covers what each one brought before it shares the surplus, and each partner confirms the money they received.
 - A subsistence stipend: one partner can fund another's living costs while the work still earns its share.
 - An online shop (/shop): a ready-made storefront deployed in one click from a starter template, or an existing site connected through an API - variants, stock, orders, shipping, promotions; buyers buy without signing up, and the rikma's partners run the shop by consent.
 - Each rikma counts money in its own currency.

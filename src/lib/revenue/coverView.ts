@@ -4,6 +4,9 @@
  * `coverSplit`'s.
  */
 
+import { memberKey } from './coverSplit';
+import { rikmaKey } from './memberShares';
+
 export type CoverSteps = {
   /** What everyone together was missing before this income. */
   need: number;
@@ -32,6 +35,10 @@ export function coverPercent({ need, cover }: CoverSteps): number {
   const p = (100 * cover) / need;
   return p >= 10 ? Math.floor(p) : Number(p.toPrecision(2));
 }
+
+/** Whose key in `covered` a row of the shares page is: a member's, or a partner rikma's. */
+export const coverKeyOf = (m: { uid: string | number; rikmaId?: string | null }): string =>
+  m.rikmaId ? rikmaKey(m.rikmaId) : memberKey(m.uid);
 
 /** One person's line of the calculation: brought, covered before, still missing. */
 export function coverLine(value: number, before: number | undefined) {

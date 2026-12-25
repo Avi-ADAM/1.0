@@ -5,8 +5,8 @@
  * already have: how much of what each one brought earlier splits covered, what
  * a standing proposal wrote down, and the hours still waiting for approval.
  *
- * `covered: null` says "divide by the shares alone": the rule is off, the rikma
- * has no opening point yet, or the proposal was opened before the rule.
+ * `covered: null` says "divide by the shares alone": the rule is off
+ * (`COVER_FIRST=off`), or the proposal was opened before the rule.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';

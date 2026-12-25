@@ -132,18 +132,26 @@ export function freelancerAt(year: number, stopYear: number): number {
 }
 
 /**
- * How far a partner's income settles after they stop contributing, as a
- * fraction of what it was on the day they stopped.
+ * What a partner's income is made of, and what happens to each part after they
+ * stop. It is the platform's own rule run forward (`$lib/revenue/coverSplit`):
+ * an income first covers what each one brought, and only the surplus goes by
+ * everything given since day one.
  *
- * This is not a hand-wave: it is the platform's own split formula run forward.
- * A member's share of a split is the value they gave over the value everyone
- * gave. Stop contributing and your numerator freezes while the denominator
- * keeps growing, so your percentage thins — but it never reaches zero, because
- * what you already gave stays in the numerator forever. The floor is where the
- * thinning settles; the tau is how fast it gets there.
+ * - Cover pays for work as it is done. Whoever stops is covered for what is
+ *   still missing, and then this part ends: `COVER_TAU`.
+ * - The share of the surplus stays. Their numerator freezes while the
+ *   denominator keeps growing, so it thins (`SURPLUS_TAU`) down to
+ *   `SURPLUS_FLOOR` of itself, never to zero.
+ *
+ * Half and half is an assumption, and the graph's note says so
+ * (`home.curves.note`): change it here and there together.
  */
-export const POST_STOP_FLOOR = 0.45;
-const POST_STOP_TAU = 2.5;
+const SURPLUS_PART = 0.5;
+const COVER_TAU = 0.5;
+const SURPLUS_FLOOR = 0.45;
+const SURPLUS_TAU = 2.5;
+/** Where a stopped partner's income settles, of what it was the day they stopped. */
+export const POST_STOP_FLOOR = SURPLUS_PART * SURPLUS_FLOOR;
 
 /** Everything the already-open partnerships have accrued by `year`. */
 function accruedAt(year: number, stopYear: number): number {
@@ -162,9 +170,10 @@ function accruedAt(year: number, stopYear: number): number {
  */
 export function residualShare(yearsSinceStop: number): number {
   if (yearsSinceStop <= 0) return 1;
-  return (
-    POST_STOP_FLOOR + (1 - POST_STOP_FLOOR) * Math.exp(-yearsSinceStop / POST_STOP_TAU)
-  );
+  const cover = (1 - SURPLUS_PART) * Math.exp(-yearsSinceStop / COVER_TAU);
+  const surplus =
+    SURPLUS_PART * (SURPLUS_FLOOR + (1 - SURPLUS_FLOOR) * Math.exp(-yearsSinceStop / SURPLUS_TAU));
+  return cover + surplus;
 }
 
 /**

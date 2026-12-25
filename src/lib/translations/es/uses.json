@@ -11,7 +11,7 @@
     "sales": {
       "title": "Un programa de socios para vender",
       "who": "Tienes un producto y quieres que otras personas lo vendan y se lleven parte del beneficio.",
-      "how": "Aquí no hay comisión por cliente. Lo que se registra es lo que pusisteis: el dinero gastado en publicidad queda anotado como recurso, y las horas en llamadas con clientes potenciales como misión, ambos con el acuerdo de los socios. De ahí se deriva vuestra parte en la rikma, y el dinero que entra por ventas se reparte según ella. Quien invirtió más este mes se lleva más, y vuestra inversión ya está registrada antes de que se cierre la primera venta.",
+      "how": "Aquí no hay comisión por cliente. Lo que se registra es lo que pusisteis: el dinero gastado en publicidad queda anotado como recurso, y las horas en llamadas con clientes potenciales como misión, ambos con el acuerdo de los socios. El dinero que entra por ventas cubre primero lo que puso cada uno, y lo que queda se reparte según la parte de cada uno en la rikma. Quien invirtió más este mes se lleva más, y vuestra inversión ya está registrada antes de que se cierre la primera venta.",
       "cta": "Crear una rikma de ventas"
     },
     "team": {

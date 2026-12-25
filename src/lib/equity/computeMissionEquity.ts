@@ -42,6 +42,52 @@ export interface ProjectValueSummary {
    * estimate from standing monthly product commitments; null = no estimate.
    */
   monthlyIncomeSource: 'sales' | 'commitments' | null;
+  /**
+   * What the partners brought and has not been covered yet, all together
+   * (`getRikmaMissing`). Null: the rikma divides every income by the shares
+   * alone. Absent: it was not read, and no money may be promised.
+   */
+  missing?: number | null;
+}
+
+/** When a mission's or a resource's value comes back, by the split rule (PLAN_COVER_THEN_SURPLUS §1). */
+export interface CoverOutlook {
+  /** What everyone is missing once this is done, its own value included. */
+  need: number;
+  /** ₪ of a month's income that covers this, null without an income estimate. */
+  monthly: number | null;
+  /**
+   * Months until everything is covered at today's pace. Null when there is no
+   * income to go by, or when the rikma adds more every month than comes in.
+   */
+  months: number | null;
+}
+
+/**
+ * Cover comes first, in one rank: this value is covered together with whatever
+ * the others are still missing, everyone by the same percent. The rikma's
+ * standing monthly work joins what is missing every month, so it slows the
+ * pace. An estimate at today's income, never a promise. Null when the rikma's
+ * `missing` is not known or does not apply.
+ */
+export function computeCoverOutlook(
+  summary: ProjectValueSummary,
+  missionValue: number,
+  opts: ComputeEquityOptions & { monthlyValue?: number | null } = {}
+): CoverOutlook | null {
+  if (summary?.missing == null) return null;
+  const V = num(missionValue);
+  const need = num(summary.missing) + V;
+  const income = num(summary.monthlyIncomeEstimate);
+  if (!(income > 0) || !(need > 0)) return { need, monthly: null, months: null };
+  const joins = opts.alreadyCountedIn === 'approved' ? 0 : num(opts.monthlyValue);
+  const added = num(summary.recurringMonthlyValue) + joins;
+  return {
+    need,
+    monthly: Math.min(V, (income * V) / need),
+    // The first month's work is in `need`; every later month adds its own.
+    months: need <= income ? 1 : income > added ? Math.ceil((need - added) / (income - added)) : null
+  };
 }
 
 export type EquityBaseline = 'current' | 'approved' | 'pipeline';
@@ -52,7 +98,10 @@ export interface EquityScenario {
   base: number;
   /** 0..100 */
   sharePct: number;
-  /** ₪/month = sharePct × monthlyIncomeEstimate, null when no estimate. */
+  /**
+   * ₪/month = sharePct × monthlyIncomeEstimate. Null when there is no estimate,
+   * and where income covers before it is shared (`computeCoverOutlook` then).
+   */
   monthlyEstimate: number | null;
 }
 
@@ -91,6 +140,10 @@ function num(value: unknown): number {
   const n = Number(value);
   return Number.isFinite(n) && n > 0 ? n : 0;
 }
+
+/** The month's income, where a share of it is what one gets: only where the shares alone divide it. */
+const shareOnlyIncome = (summary: ProjectValueSummary): number | null =>
+  summary?.missing === null ? (summary.monthlyIncomeEstimate ?? null) : null;
 
 /** share = V / base, clamped to [0, 100]; base ≤ 0 with V > 0 ⇒ 100%. */
 function shareOf(missionValue: number, base: number): number {
@@ -140,7 +193,7 @@ export function computeEquityScenarios(
   const alreadyCountedIn = opts.alreadyCountedIn ?? 'none';
   const V = num(missionValue);
 
-  const estimate = summary?.monthlyIncomeEstimate ?? null;
+  const estimate = shareOnlyIncome(summary);
   const monthly = (pct: number): number | null =>
     estimate != null && Number.isFinite(estimate) ? (pct / 100) * estimate : null;
 
@@ -195,7 +248,7 @@ export function computeEquityHorizons(
   // approved recurring one; otherwise joining it adds to the flow.
   const rikmaMonthly = recurring + (alreadyCountedIn === 'approved' ? 0 : monthly);
 
-  const estimate = summary?.monthlyIncomeEstimate ?? null;
+  const estimate = shareOnlyIncome(summary);
 
   return HORIZON_MONTHS.map((months) => {
     const cumulativeValue = monthly * months;

@@ -62,7 +62,8 @@
     "hoursRate": "{{hours}} h × {{rate}}",
     "qtyPrice": "{{qty}} × {{price}}",
     "noItems": "Nada registrado para este socio",
-    "more": "Detalles"
+    "more": "Detalles",
+    "surplusShare": "El porcentaje es la parte de cada persona en el excedente."
   },
   "process": {
     "title": "Página detallada del proceso",
@@ -949,7 +950,8 @@
     "resourceOne": "1 recurso",
     "givesNothingYet": "Aún sin misiones ni recursos",
     "profile": "Perfil",
-    "allMembers": "Todos los miembros de la rikma"
+    "allMembers": "Todos los miembros de la rikma",
+    "notCovered": "Aún sin cubrir para ti: {{amount}}"
   },
   "tools": {
     "intro": "Aquí se elige qué herramientas tiene la rikma. Los cambios se reúnen abajo y salen como una sola propuesta, que se acuerda como cualquier decisión.",
@@ -1055,5 +1057,30 @@
     "sent": "El plugin se envió a la rikma 1 para su aprobación",
     "listedNow": "El plugin está en el catálogo",
     "unchanged": "El plugin ya está en el catálogo exactamente así"
+  },
+  "cover": {
+    "title": "Cobertura y excedente",
+    "rule": "Primero cubrimos lo que aportó cada persona. Lo que queda se reparte según todo lo que habéis dado desde el principio.",
+    "cover": "Cobertura",
+    "surplus": "Excedente",
+    "short": "Este ingreso cubre el {{percent}}% de lo que falta. Todos reciben el mismo porcentaje y el resto pasa al siguiente reparto.",
+    "exact": "Este ingreso cubre exactamente todo lo que faltaba, así que esta vez no hay excedente.",
+    "over": "Todo lo invertido está cubierto. Quedan {{amount}}, que se reparten según todo lo que cada persona aportó desde el principio.",
+    "covered": "Todo lo invertido ya se cubrió en repartos anteriores, así que todo este ingreso es excedente. Se reparte según todo lo que cada persona aportó desde el principio.",
+    "parts": "{{cover}} de cobertura · {{surplus}} de excedente",
+    "allCover": "Todo es cobertura",
+    "allSurplus": "Todo es excedente",
+    "how": "Cómo se calculó",
+    "brought": "Valor de todo lo aportado",
+    "before": "Ya cubierto",
+    "missing": "Falta",
+    "now": "Se cubre ahora",
+    "ofItCover": "De ello, cobertura",
+    "ofItSurplus": "De ello, excedente",
+    "hoursWait": "Hay horas que esperan la aprobación de la rikma: {{who}}. Si repartís ahora, se cubrirán solo en el siguiente reparto.",
+    "hoursLink": "Aprobar las horas",
+    "unread": "No pudimos leer cuánto cubrieron ya los repartos anteriores, así que todavía no hay cifras que mostrar.",
+    "missingOf": "Aún sin cubrir: {{amount}}",
+    "allCovered": "Todo cubierto"
   }
 }

@@ -37,6 +37,7 @@ const READ_ONLY = new Set([
   'getPlatformProject',
   'getRikmaSplitsArchive',
   'getSplitCover',
+  'getRikmaMissing',
   'getSplitCalendar',
   'getRikmaStakes',
   'getStakeIncome',

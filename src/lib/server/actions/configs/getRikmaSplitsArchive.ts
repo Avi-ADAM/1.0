@@ -24,6 +24,9 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 import { rikmaKey } from '$lib/revenue/memberShares';
+import { memberKey } from '$lib/revenue/coverSplit';
+import { coverRecords } from '$lib/server/haluka/coverFirst';
+import { runAs } from '$lib/server/haluka/splitSchedule';
 
 interface Transfer {
   toId: string;
@@ -36,6 +39,8 @@ interface Allocation {
   username: string;
   pic: string | null;
   amount: number; // מגיע — fair share
+  /** How `amount` divides (PLAN_COVER_THEN_SURPLUS §4); null on a split from before the rule. */
+  parts: { cover: number; surplus: number } | null;
   noten: number; // total given away (real transfers)
   meca: number; // total received (real transfers)
   actual: number; // בפועל = amount + noten − meca
@@ -82,6 +87,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const rows = res?.data?.project?.data?.attributes?.tosplits?.data ?? [];
 
+  // The archive stands without it: a split then shows one sum, like the old ones.
+  const covers = await coverRecords(runAs(strapi, context.fetch), String(projectId)).catch((e) => {
+    console.error(`[getRikmaSplitsArchive] what the splits of rikma ${projectId} covered was not read:`, e);
+    return {} as Awaited<ReturnType<typeof coverRecords>>;
+  });
+
   const splits: SplitRow[] = [];
   const members = new Map<string, MemberTotal>();
   let totalDistributed = 0;
@@ -107,6 +118,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
         username,
         pic,
         amount,
+        parts: covers[String(row.id)]?.[memberKey(uid)] ?? null,
         noten: 0,
         meca: 0,
         actual: 0,

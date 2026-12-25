@@ -457,6 +457,7 @@ export type ActionKey =
   | 'getSiteShareArchive'
   | 'getRikmaSplitsArchive'
   | 'getSplitCover'
+  | 'getRikmaMissing'
   | 'toggleGuideStatus'
   | 'registerPushDevice'
   | 'createMissionTemplate'

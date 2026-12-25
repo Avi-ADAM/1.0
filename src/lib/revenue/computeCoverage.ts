@@ -58,6 +58,12 @@ export interface CoverageInput {
   sales: CoverageSale[];
   halukas: CoverageHaluka[];
   openMissions: CoverageOpenMission[];
+  /**
+   * What the rikma's splits say (`coverTotals`). The transfers alone miss
+   * whoever held the money and kept their own share, so without it the page
+   * shows more missing than there is.
+   */
+  splits?: { missing: number; divided: number } | null;
 }
 
 export interface CoverageMissionStatus {
@@ -81,7 +87,7 @@ export interface SupporterEntry {
 export interface CoverageResult {
   /** Σ value of all completed work (the ledger's "done & invested"). */
   doneValue: number;
-  /** Σ confirmed halukas — value already paid out to members. */
+  /** What the splits divided so far; Σ confirmed halukas when that is not known. */
   paidOut: number;
   /** done value not yet paid out (the backlog donations cover first). */
   backlog: number;
@@ -134,10 +140,12 @@ export function computeCoverage(input: CoverageInput): CoverageResult {
     return sum + (total > 0 ? total : missionValue(fm));
   }, 0);
 
-  const paidOut = input.halukas.reduce(
-    (sum, h) => sum + (h.confirmed ? num(h.amount) : 0),
-    0
-  );
+  const paidOut =
+    input.splits?.divided ??
+    input.halukas.reduce(
+      (sum, h) => sum + (h.confirmed ? num(h.amount) : 0),
+      0
+    );
 
   let donationIncome = 0;
   let productIncome = 0;
@@ -171,7 +179,7 @@ export function computeCoverage(input: CoverageInput): CoverageResult {
   const coverageRatio =
     doneValue > 0 ? Math.min(1, incomeTotal / doneValue) : 0;
 
-  const backlog = Math.max(0, doneValue - paidOut);
+  const backlog = input.splits?.missing ?? Math.max(0, doneValue - paidOut);
   const pool = Math.max(0, incomeTotal - paidOut);
   const availableForFuture = Math.max(0, pool - backlog);
 

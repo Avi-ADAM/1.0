@@ -303,7 +303,7 @@
       "split": {
         "name": "Partage",
         "code": "Tosplit · Haluka · hervachti",
-        "what": "Un partage est le moment où ce qui s’est accumulé est divisé entre les membres. Le système calcule la part de chaque membre à partir de ce qu’il a réellement apporté - heures approuvées, ressources fournies, produits vendus - et soumet la proposition à tous, pas seulement à celui qui l’a créée. Si 1lev1 elle-même y a pris part comme associée prestataire de services, elle reçoit aussi une part selon exactement les mêmes règles et avec la même transparence.",
+        "what": "Un partage est le moment où ce qui s’est accumulé est divisé entre les membres. Le système calcule la part de chaque membre à partir de ce qu’il a réellement apporté - heures approuvées, ressources fournies, produits vendus - et soumet la proposition à tous, pas seulement à celui qui l’a créée. On couvre d’abord ce que chacun a apporté et qui n’est pas encore couvert, et ce qui reste se partage selon tout ce qui a été donné depuis le début. Si 1lev1 elle-même y a pris part comme associée prestataire de services, elle reçoit aussi une part selon exactement les mêmes règles et avec la même transparence.",
         "stages": "La valeur s’accumule → créer une proposition de partage → une part personnelle par membre → approuver, discuter ou contre-proposer → partage clos → virement effectif",
         "where": "Cerveau → Valeur → Partage. Un partage qui attend votre signature apparaît dans Lev.",
         "do": "Créer un partage, voir ce qui compose la part de chacun, approuver, proposer un autre partage, et marquer les virements comme effectués."
