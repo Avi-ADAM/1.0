@@ -103,22 +103,6 @@
     "cycle5": "Whoever holds more than their share transfers to the others, and each one confirms their own transfer.",
     "pvSplit": "Profit split"
   },
-  "addNewNeed": {
-    "hekind": "Kind of value",
-    "val": "Monetary value",
-    "sho": "Short description",
-    "blib": "Link to product details, price or purchase",
-    "cen": "Cancel",
-    "nena": "Resource name",
-    "adn": "Add a resource that is not on the list",
-    "adni": "Add a new resource",
-    "ot": "One-time cost",
-    "py": "Per unit",
-    "pm": "Monthly",
-    "pye": "Yearly",
-    "re": "Rent for a fixed period",
-    "crn": "Create a new resource"
-  },
   "addNewSkill": {
     "cencel": "Cancel",
     "adds": "Add new skill",

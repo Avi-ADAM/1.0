@@ -31,15 +31,11 @@
     meData.id = id;
     meData.offerScope = meData.offerScope || 'rikma';
     initialScope = meData.offerScope;
-    meData.hm = meData.hm || 1;
-    meData.dates = meData.sdate
-      ? new Date(meData.sdate).toISOString().slice(0, -1)
-      : new Date().toISOString().slice(0, -1);
-    meData.datef = meData.fdate
-      ? new Date(meData.fdate).toISOString().slice(0, -1)
-      : new Date(new Date().setFullYear(new Date().getFullYear() + 2))
-          .toISOString()
-          .slice(0, -1);
+    // `unit` is the saved quantity; without it every edit put the quantity back to 1.
+    meData.hm = meData.unit || 1;
+    // No dates means "at any time": they stay empty rather than becoming two years from today.
+    meData.dates = meData.sdate ? new Date(meData.sdate).toISOString().slice(0, -1) : '';
+    meData.datef = meData.fdate ? new Date(meData.fdate).toISOString().slice(0, -1) : '';
     ready = true;
   });
 
