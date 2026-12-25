@@ -1494,6 +1494,10 @@ an English reader of `/user/278` read Hebrew. So:
   in `VocabSelector`: a picked one is never taken for a new name. When two rows
   read the same in a language ("Svelte" and "סוולט" in English), a picker keeps
   the second as typed (`vocabClashes`).
+- **Finding a name that already exists** (`/api/vocab/check-duplicate`,
+  `resolveMissionSpec`): first the same name in any of the eight languages
+  (`findVocabByName`), then the semantic search in Pinecone, as before, for names
+  that are only close. The vectors and their ids did not change.
 - **A name just added** is translated right away in one request, out of the
   on-demand budget (`warmVocab`); with no budget the next backfill buys it.
 - **No "machine translation" mark on a chip.** §9.1 is about a member's words;

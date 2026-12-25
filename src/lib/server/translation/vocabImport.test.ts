@@ -14,7 +14,7 @@ vi.mock('./config.js', () => ({
 }));
 
 const { importReviewedVocab, reviewedVocabRows, warmVocab } = await import('./vocabImport.js');
-const { clearVocabMaps, getVocabMap, localizeVocabRows, vocabFor, vocabNames } = await import('./vocabMap.js');
+const { clearVocabMaps, findVocabByName, getVocabMap, localizeVocabRows, vocabFor, vocabNames } = await import('./vocabMap.js');
 const { VOCAB_REVIEWED } = await import('./vocab.js');
 const { hashSource } = await import('$lib/translation/normalize.js');
 
@@ -132,5 +132,25 @@ describe('the map on the server', () => {
         expect(await localizeVocabRows(SKILLS, 'skillName', 'ar', fetch)).toEqual(SKILLS);
         const he = await localizeVocabRows(SKILLS, 'skillName', 'he', fetch);
         expect(he.map((r) => r.attributes.skillName)).toEqual(['אריגת זזז', 'סריגת זזז', 'קליעת זזז']);
+    });
+});
+
+describe('finding a name that is already in the catalog', () => {
+    const fetch = globalThis.fetch;
+
+    it('finds it in every language, whatever it was typed in', async () => {
+        const words = { en: 'Zzz knitting', ar: 'حياكة', ru: 'Вязание', es: 'Tejido zzz', fr: 'Tricot zzz', zh: '编织', hi: 'बुनाई' };
+        cached = Object.fromEntries(Object.entries(words).map(([l, text]) => [l, { 'סריגת זזז': text }]));
+        for (const text of [...Object.values(words), 'סריגת זזז', '  zzz   KNITTING ']) {
+            expect(await findVocabByName('skillName', text, fetch), text).toEqual({ id: '2', label: 'סריגת זזז' });
+        }
+        expect((await findVocabByName('skillName', 'אריגת זזז', fetch))?.id).toBe('1');
+    });
+
+    it('leaves the rest, and everything while the surface is off, to the semantic search', async () => {
+        expect(await findVocabByName('skillName', 'Crochet', fetch)).toBeNull();
+        expect(await findVocabByName('roleDescription', 'סריגת זזז', fetch)).toBeNull();
+        on.value = false;
+        expect(await findVocabByName('skillName', 'סריגת זזז', fetch)).toBeNull();
     });
 });

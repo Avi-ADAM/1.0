@@ -6,6 +6,7 @@
   import { lang } from '$lib/stores/lang.js';
   import { liUN } from '$lib/stores/liUN.js';
   import { checkDuplicate } from '$lib/embed/vocab-creation';
+  import { vocabName } from '$lib/translation/vocab.svelte';
 
   // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -266,7 +267,7 @@
       {#if dupStatus === 'found' && dupMatch}
         <div class="dup-banner dup-exact">
           <span>{$t('addnew.addNewSkill.dup.found')}</span>
-          <strong>"{dupMatch.label}"</strong>
+          <strong>"{vocabName(dupMatch.label, $lang)}"</strong>
           <small>({pct(dupMatch.similarity)})</small>
         </div>
       {/if}
@@ -275,7 +276,7 @@
       {#if dupStatus === 'similar' && dupMatch && !dupOverride}
         <div class="dup-banner dup-similar">
           <span>{$t('addnew.addNewSkill.dup.similar')}</span>
-          <strong>"{dupMatch.label}"</strong>
+          <strong>"{vocabName(dupMatch.label, $lang)}"</strong>
           <small>({pct(dupMatch.similarity)})</small>
           <button class="override-btn" onclick={() => (dupOverride = true)}>
             {$t('addnew.addNewSkill.dup.override')}

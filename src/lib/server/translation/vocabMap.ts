@@ -17,6 +17,7 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { readsCache } from './config.js';
 import { readTranslationCache } from './store.js';
 import {
+    VOCAB_CACHE_LOCALES,
     VOCAB_KINDS,
     composeVocabMap,
     isVocabCacheLocale,
@@ -54,6 +55,8 @@ const building = new Map<Locale, Promise<VocabMap>>();
 /** After an import or a new translation: the next reader gets a fresh map. */
 export function clearVocabMaps(): void {
     memo.clear();
+    catalogKept = null;
+    index = null;
 }
 
 /** Every row of one catalog collection, with its localizations. */
@@ -77,12 +80,26 @@ async function readHits(strings: TranslatableString[], locale: Locale, fetch: Fe
     return hits;
 }
 
+type Catalog = Array<{ kind: VocabKind; rows: unknown[] }>;
+let catalogKept: { at: number; value: Promise<Catalog> } | null = null;
+
+/** All four collections. One read serves every language built around the same time. */
+function wholeCatalog(fetch: Fetch): Promise<Catalog> {
+    if (catalogKept && Date.now() - catalogKept.at < TTL_MS) return catalogKept.value;
+    const value = Promise.all(VOCAB_KINDS.map(async (kind) => ({ kind, rows: await readCatalog(kind, fetch) })));
+    const kept = { at: Date.now(), value };
+    catalogKept = kept;
+    value.catch(() => {
+        if (catalogKept === kept) catalogKept = null;
+    });
+    return value;
+}
+
 async function build(locale: Locale, fetch: Fetch): Promise<VocabMap> {
     const strings = new Map<string, TranslatableString>();
     const hebrew: Record<string, string> = {};
     const kindSources: string[][] = [];
-    for (const kind of VOCAB_KINDS) {
-        const rows = await readCatalog(kind, fetch);
+    for (const { kind, rows } of await wholeCatalog(fetch)) {
         for (const s of vocabStrings(kind, rows)) if (!strings.has(s.hash)) strings.set(s.hash, s);
         for (const [source, he] of Object.entries(strapiHebrew(kind, rows))) hebrew[source] ??= he;
         kindSources.push([
@@ -128,6 +145,62 @@ async function soon(locale: unknown, fetch: Fetch, ms = PAGE_WAIT_MS): Promise<V
     });
     try {
         return await Promise.race([getVocabMap(locale, fetch), late]);
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+/** How long "is there already one like this?" waits for the index before it goes on without it. */
+const INDEX_WAIT_MS = 2500;
+const looksLike = (s: unknown) => normalizeForHash(s as string).toLowerCase();
+
+type VocabIndex = Map<string, Map<string, { id: string; label: string }>>;
+let index: { at: number; value: Promise<VocabIndex> } | null = null;
+
+async function buildIndex(fetch: Fetch): Promise<VocabIndex> {
+    const maps = await Promise.all(VOCAB_CACHE_LOCALES.map((l) => getVocabMap(l, fetch)));
+    const out: VocabIndex = new Map();
+    for (const { kind, rows } of await wholeCatalog(fetch)) {
+        const names = new Map<string, { id: string; label: string }>();
+        const nodes = rows
+            .map((r: any) => ({ id: String(r?.id ?? ''), label: normalizeForHash(r?.attributes?.[kind.field]) }))
+            .filter((n) => n.id && n.label);
+        const add = (text: string | undefined, node: { id: string; label: string }) => {
+            const key = looksLike(text);
+            if (key && !names.has(key)) names.set(key, node);
+        };
+        // What was typed names a row more surely than a translation of another one does.
+        for (const n of nodes) add(n.label, n);
+        for (const n of nodes) for (const { map } of maps) add(map[n.label], n);
+        out.set(kind.field, names);
+    }
+    return out;
+}
+
+/**
+ * The catalog row that already has this name, in any of the languages: typed in
+ * French, it finds the one typed in Hebrew. It runs before the semantic search
+ * (Pinecone), which goes on finding the names that are only close. Null when
+ * there is none, when the surface is off, or when it would take too long.
+ */
+export async function findVocabByName(field: string, name: unknown, fetch: Fetch): Promise<{ id: string; label: string } | null> {
+    const key = looksLike(name);
+    if (!key || !readsCache('vocabulary')) return null;
+    if (!index || Date.now() - index.at >= TTL_MS) {
+        const kept = { at: Date.now(), value: buildIndex(fetch) };
+        index = kept;
+        kept.value.catch(() => {
+            if (index === kept) index = null;
+        });
+    }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const late = new Promise<null>((resolve) => {
+        timer = setTimeout(() => resolve(null), INDEX_WAIT_MS);
+    });
+    try {
+        return (await Promise.race([index.value, late]))?.get(field)?.get(key) ?? null;
+    } catch {
+        return null;
     } finally {
         clearTimeout(timer);
     }
