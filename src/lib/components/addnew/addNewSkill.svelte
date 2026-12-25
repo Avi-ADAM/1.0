@@ -6,6 +6,7 @@
   import { lang } from '$lib/stores/lang.js';
   import { liUN } from '$lib/stores/liUN.js';
   import { checkDuplicate } from '$lib/embed/vocab-creation';
+  import { vocabName } from '$lib/translation/vocab.svelte';
 
   // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -66,17 +67,6 @@
     try {
       const res = await fetch(`/api/vocab/list?kind=roles&lang=${$lang}`).then((r) => r.json());
       roles1 = res?.data ?? [];
-
-      if ($lang === 'he') {
-        for (let i = 0; i < roles1.length; i++) {
-          if (roles1[i].attributes.localizations?.data?.length > 0) {
-            roles1[i].attributes.roleDescription =
-              roles1[i].attributes.localizations.data[0].attributes.roleDescription;
-          }
-        }
-      }
-
-      roles1 = roles1;
     } catch (e) {
       error1 = e;
     }
@@ -165,7 +155,7 @@
     tafkidimslist = find_role_id(selected);
 
     try {
-      // Single server-side path: create → moderate → vector + translate.
+      // Single server-side path: create → moderate → vector + translation.
       const res = await fetch('/api/vocab/create', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -190,15 +180,6 @@
       if (res.moderation?.flagged) {
         saveError = $lang === 'he' ? 'נשלח לבדיקת מנהל' : 'Submitted for review';
         return;
-      }
-
-      // Fire auto-translation (background) for clean items.
-      if (res.translate) {
-        fetch('/api/translations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(res.translate)
-        }).catch((e) => console.warn('תרגום אוטומטי נכשל:', e));
       }
 
       id = res.item.id;
@@ -286,7 +267,7 @@
       {#if dupStatus === 'found' && dupMatch}
         <div class="dup-banner dup-exact">
           <span>{$t('addnew.addNewSkill.dup.found')}</span>
-          <strong>"{dupMatch.label}"</strong>
+          <strong>"{vocabName(dupMatch.label, $lang)}"</strong>
           <small>({pct(dupMatch.similarity)})</small>
         </div>
       {/if}
@@ -295,7 +276,7 @@
       {#if dupStatus === 'similar' && dupMatch && !dupOverride}
         <div class="dup-banner dup-similar">
           <span>{$t('addnew.addNewSkill.dup.similar')}</span>
-          <strong>"{dupMatch.label}"</strong>
+          <strong>"{vocabName(dupMatch.label, $lang)}"</strong>
           <small>({pct(dupMatch.similarity)})</small>
           <button class="override-btn" onclick={() => (dupOverride = true)}>
             {$t('addnew.addNewSkill.dup.override')}

@@ -2,6 +2,7 @@
 import Tile from '$lib/celim/tile.svelte'
 import { lang } from '$lib/stores/lang.js'
 import { t } from '$lib/translations'
+import { vocabLabel } from '$lib/translation/vocab.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import RichText from '$lib/celim/ui/richText.svelte';
@@ -14,25 +15,6 @@ async function xyd () {
         try {
             const res = await sendToSer({ id: missionId }, "51GetOpenMissionById", 0, 0, false, fetch);
             datar = res.data.openMission.data.attributes;
-  if ($lang != "en" ){
-              for (let i = 0; i < datar.skills.data.length; i++){
-                if (datar.skills.data[i].attributes.localizations.data.length > 0){
-                datar.skills.data[i].attributes.skillName = datar.skills.data[i].attributes.localizations.data[0].attributes.skillName
-                }
-              }
-              for (let i = 0; i < datar.tafkidims.data.length; i++){
-                if (datar.tafkidims.data[i].attributes.localizations.data.length > 0){
-                datar.tafkidims.data[i].attributes.roleDescription = datar.tafkidims.data[i].attributes.localizations.data[0].attributes.roleDescription
-                }
-              }
-              for (let i = 0; i < datar.work_ways.data.length; i++){
-                if (datar.work_ways.data[i].attributes.localizations.data.length > 0){
-                datar.work_ways.data[i].attributes.workWayName = datar.work_ways.data[i].attributes.localizations.data[0].attributes.workWayName
-                }
-              }
-            }
-            datar = datar
-
             console.log(data)
         } catch (e) {
             error1 = e
@@ -84,7 +66,7 @@ async function xyd () {
             <small class="text-barbi text-sm ">{$t('lev.cards.common.skneed')}</small>
             <div class="border border-gold flex sm:flex-row flex-wrap justify-center align-middle d cd p-2 ">
                {#each data.skills.data as skill}<p onmouseenter={()=>hover($t('lev.cards.common.skneed'))} onmouseleave={()=>hover("0")}  >
-                <Tile pink={true} word={skill.attributes.skillName}/></p>
+                <Tile pink={true} word={vocabLabel(skill, 'skillName', $lang)}/></p>
                 {/each}
     </div>
     {/if}
@@ -92,12 +74,12 @@ async function xyd () {
             <div class="border border-gold flex flex-row  flex-wrap justify-center align-middle d  cd p-2">
               {#each data.tafkidims.data as rol}
               <p onmouseenter={()=>hover($t('lev.cards.common.rneed'))} onmouseleave={()=>hover("0")} class="m-0" style="text-shadow:none;" >
-        <Tile word={rol.attributes.roleDescription} wow={true}/></p>{/each}
+        <Tile word={vocabLabel(rol, 'roleDescription', $lang)} wow={true}/></p>{/each}
     </div>{/if}
     {#if data.work_ways.data.length > 0}  <small class="text-sm text-barbi">{$t('lev.cards.common.wwneed')}</small>
             <div class="border border-gold flex sm:flex-row flex-wrap justify-center align-middle d cd p-2 ">
                 {#each data.work_ways.data as rol}<p onmouseenter={()=>hover($t('lev.cards.common.wwneed'))} onmouseleave={()=>hover("0")} class="m-0" style="text-shadow:none;" >
-              <Tile bg="gold"   word={rol.attributes.workWayName}/></p>{/each}
+              <Tile bg="gold"   word={vocabLabel(rol, 'workWayName', $lang)}/></p>{/each}
     </div>{/if}
            <button onclick={()=>project(data.project.data.id)} class="px-4 hover:text-barbi text-gold bg-gradient-to-br hover:from-gra hover:via-grb hover:via-gr-c hover:via-grd hover:to-gre from-barbi to-mpink rounded text-sm mt-2 border-2 border-gold" >{$t('lev.cards.common.watchpr')}</button >
 

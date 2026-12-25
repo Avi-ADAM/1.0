@@ -8,6 +8,7 @@
    * to act is at the source.
    */
   import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { fitBand } from '$lib/opportunities/fit';
   import type { OpportunityRow } from '$lib/server/opportunities/ingest';
 
@@ -101,7 +102,7 @@
     {#if item.remote}<span class="rounded-full bg-white/10 px-2 py-0.5">{$t('hub.opps.remote')}</span>{/if}
     {#if item.location}<span dir="auto" class="rounded-full bg-white/10 px-2 py-0.5">{item.location}</span>{/if}
     {#each item.skills.slice(0, 5) as s (s)}
-      <span dir="auto" class="rounded-full bg-white/5 border border-white/10 px-2 py-0.5">{s}</span>
+      <span dir="auto" class="rounded-full bg-white/5 border border-white/10 px-2 py-0.5">{vocabName(s, $locale)}</span>
     {/each}
   </div>
 

@@ -10,6 +10,7 @@
    * status badge and the primary link differ.
    */
   import { t, locale } from '$lib/translations';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
   import Tile from '$lib/celim/tile.svelte';
   import Share from '$lib/components/share/ShareLink.svelte';
@@ -38,13 +39,13 @@
   let perhour = $derived(Number(a.perhour) || 0);
   let value = $derived(hours * perhour);
 
-  let skills = $derived((a.skills?.data ?? []).map((s) => s.attributes?.skillName).filter(Boolean));
-  let roles = $derived(
-    (a.tafkidims?.data ?? []).map((r) => r.attributes?.roleDescription).filter(Boolean)
-  );
-  let workWays = $derived(
-    (a.work_ways?.data ?? []).map((w) => w.attributes?.workWayName).filter(Boolean)
-  );
+  /** Each name once: two rows can read the same in a language, and the lists are keyed by it. */
+  const names = (rel, field) => [
+    ...new Set((rel?.data ?? []).map((row) => vocabLabel(row, field, $locale)).filter(Boolean))
+  ];
+  let skills = $derived(names(a.skills, 'skillName'));
+  let roles = $derived(names(a.tafkidims, 'roleDescription'));
+  let workWays = $derived(names(a.work_ways, 'workWayName'));
   let acts = $derived(a.acts?.data ?? []);
 
   /** Candidates who asked to join and were not withdrawn — the vote-worthy ones. */

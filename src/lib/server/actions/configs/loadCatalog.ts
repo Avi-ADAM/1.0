@@ -1,5 +1,6 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { localizeVocabRows } from '$lib/server/translation/vocabMap.js';
 
 const CATALOG: Record<string, string> = {
   mashaabims: 'name',
@@ -33,7 +34,10 @@ const handler: ActionExecutionHandler = async (params, context) => {
   });
   const json = await res.json();
   if (json.errors) throw new Error(json.errors[0].message);
-  return json.data[linkp as string].data;
+  const rows = json.data[linkp as string].data;
+  // Skills, roles, work-ways and values read in the member's language, like
+  // everywhere else; the resource templates are not part of that catalog.
+  return linkp === 'mashaabims' ? rows : localizeVocabRows(rows, field, lang, f);
 };
 
 export const loadCatalogConfig: ActionConfig = {
@@ -42,7 +46,7 @@ export const loadCatalogConfig: ActionConfig = {
   graphqlOperation: handler,
   paramSchema: {
     linkp: { type: 'string', required: true,  description: 'Collection name (whitelisted)' },
-    lang:  { type: 'string', required: false, description: 'Language code (he for Hebrew localizations)' }
+    lang:  { type: 'string', required: false, description: 'Language the names are returned in' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'You must be logged in to load catalog data' }],
   updateStrategy: { type: 'none' }

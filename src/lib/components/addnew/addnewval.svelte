@@ -31,14 +31,6 @@ if (rn.includes(name_value)){
             if (!res?.success || !res.item) { error1 = 'create failed'; return; }
             if (res.moderation?.flagged) { addS = false; return; }
 
-            if (res.translate) {
-              fetch('/api/translations', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(res.translate)
-              }).catch((e) => console.warn('תרגום נכשל:', e));
-            }
-
             dispatchvall({ id: res.item.id, attributes: res.item.attributes });
                   }
       catch(error) {

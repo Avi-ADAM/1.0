@@ -12,12 +12,13 @@
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
-  import { vocabName, vocabState } from '$lib/translation/vocab.svelte';
+  import { primeVocab, vocabName } from '$lib/translation/vocab.svelte';
   import { isBusiness } from '$lib/stores/theme';
   import { onMount, tick } from 'svelte';
   import '$lib/components/discovery/board.css';
 
   let { data } = $props();
+  primeVocab(() => data.vocab);
 
   type MissionCard = (typeof data.missions)[number];
 
@@ -58,16 +59,10 @@
   const mapMounted = $derived(!hydrated || $isBusiness || mapOpen);
 
   /**
-   * A skill or role in the reader's language. The cards carry Strapi's English
-   * base names (one vocabulary to filter on); Hebrew comes from the loader's
-   * map of Strapi localizations, ar/ru/es/fr/zh from the shared catalog.
+   * A skill or role in the reader's language. The cards carry the names as they
+   * were typed (one vocabulary to filter on), so this is only for showing.
    */
-  const catalogName = $derived.by(() => {
-    void vocabState.version;
-    const lang = $locale;
-    const he = (data.heCatalog ?? {}) as Record<string, string>;
-    return (base: string) => (lang === 'he' ? (he[base] ?? base) : vocabName(base, lang));
-  });
+  const catalogName = (base: string) => vocabName(base, $locale);
 
   /** The most common skills across all open missions — quick-filter chips. */
   const topSkills = $derived.by(() => {

@@ -1,0 +1,2514 @@
+{
+	"keep": [
+		".NET",
+		".NET Core",
+		"adobe illustrator",
+		"Adobe InDesign",
+		"Adobe Photoshop",
+		"Agile Scrum",
+		"alibaba",
+		"Angular",
+		"API",
+		"Aws",
+		"blender",
+		"boxy svg",
+		"c#",
+		"c++",
+		"canva",
+		"Capacitor",
+		"chatGPT",
+		"claude",
+		"CRM",
+		"css",
+		"D3",
+		"Dapper",
+		"devops",
+		"Docker",
+		"docker",
+		"dotNET",
+		"Drizzle ORM",
+		"elementor",
+		"ERM",
+		"ESG",
+		"ETL",
+		"Figma",
+		"FloQast",
+		"Flutter",
+		"FP&A",
+		"Git",
+		"google antigravity",
+		"graphQl",
+		"HTML",
+		"html",
+		"HTML/CSS",
+		"Javascript",
+		"Jenkins",
+		"Jira api",
+		"Koa",
+		"langChain",
+		"LARAVEL",
+		"Leaflet",
+		"Linux",
+		"lovable",
+		"MapLibre GL JS",
+		"mastra",
+		"MongoDB",
+		"MS SQL",
+		"MySQL",
+		"n8n",
+		"neo4j",
+		"netlify",
+		"NetSuite",
+		"next.js",
+		"Nginx",
+		"NodeJs",
+		"notebooklm",
+		"O2C",
+		"openMontage",
+		"Oracle Cloud",
+		"P2P",
+		"PHP",
+		"pinecone",
+		"postgreSQL",
+		"PWA",
+		"python",
+		"QA",
+		"R2R",
+		"Raspberry pi",
+		"React",
+		"RPA",
+		"RTL",
+		"ruby",
+		"Ruby on rails",
+		"rust",
+		"SAP",
+		"Service Workers",
+		"SFDC",
+		"SOX",
+		"strapi",
+		"Strapi 5",
+		"Svelte",
+		"Svelte 5 runes",
+		"SvelteKit",
+		"Sveltekit",
+		"svg",
+		"Swiper",
+		"Tableau",
+		"Tailwind CSS",
+		"tailwindCss",
+		"three.js",
+		"threlte",
+		"Trello api",
+		"TypeScript",
+		"Ubuntu",
+		"UI",
+		"Ui",
+		"Umbraco",
+		"UX/UI",
+		"Vercel",
+		"vercel",
+		"vibe code",
+		"vibe-coding",
+		"Vue",
+		"WCF",
+		"Webrtc",
+		"Wix",
+		"Wix Studio",
+		"WordPress",
+		"wordpress",
+		"WPF",
+		"דניאל טוהר הויזר"
+	],
+	"names": {
+		"2d animation": {
+			"es": "Animación 2D",
+			"fr": "Animation 2D",
+			"zh": "二维动画",
+			"hi": "2D एनिमेशन"
+		},
+		"3D": {
+			"he": "תלת־ממד"
+		},
+		"3d builder": {
+			"he": "בנייה בתלת־ממד",
+			"en": "3D building",
+			"ar": "بناء نماذج ثلاثية الأبعاد",
+			"ru": "3D-моделирование",
+			"es": "Modelado 3D",
+			"fr": "Modélisation 3D",
+			"zh": "三维建模",
+			"hi": "3D मॉडलिंग"
+		},
+		"A creative community": {
+			"fr": "Une communauté créative",
+			"zh": "富有创造力的社区",
+			"hi": "एक रचनात्मक समुदाय"
+		},
+		"A few hours a week": {
+			"fr": "Quelques heures par semaine",
+			"zh": "每周几小时",
+			"hi": "हफ़्ते में कुछ घंटे"
+		},
+		"accessibility": {
+			"he": "נגישות",
+			"ar": "إمكانية الوصول للجميع",
+			"fr": "accessibilité",
+			"zh": "无障碍",
+			"hi": "सुलभता"
+		},
+		"Acting": {
+			"hi": "अभिनय"
+		},
+		"actor": {
+			"fr": "Acteur",
+			"zh": "演员",
+			"hi": "अभिनेता"
+		},
+		"Advanced website building": {
+			"ar": "بناء مواقع متقدم",
+			"ru": "Продвинутая разработка сайтов",
+			"fr": "Création de sites web avancés",
+			"zh": "高级网站建设",
+			"hi": "उन्नत वेबसाइट निर्माण"
+		},
+		"Advertising": {
+			"fr": "Publicité",
+			"zh": "广告",
+			"hi": "विज्ञापन"
+		},
+		"Advertising on social networks": {
+			"fr": "Publicité sur les réseaux sociaux",
+			"zh": "社交媒体广告",
+			"hi": "सोशल मीडिया पर विज्ञापन"
+		},
+		"AI": {
+			"he": "בינה מלאכותית",
+			"ru": "ИИ",
+			"es": "IA",
+			"fr": "IA",
+			"zh": "人工智能"
+		},
+		"altroisem": {
+			"he": "אלטרואיזם",
+			"en": "altruism",
+			"fr": "altruisme",
+			"zh": "利他",
+			"hi": "परोपकार"
+		},
+		"anarchy": {
+			"he": "אנרכיה",
+			"ar": "لاسلطوية",
+			"fr": "anarchie",
+			"zh": "无政府",
+			"hi": "अराजकता"
+		},
+		"Around the world": {
+			"fr": "Autour du monde",
+			"zh": "世界各地",
+			"hi": "दुनिया भर में"
+		},
+		"at weekends": {
+			"fr": "Le week-end",
+			"zh": "周末",
+			"hi": "वीकेंड पर"
+		},
+		"automation": {
+			"he": "אוטומציה",
+			"fr": "automatisation",
+			"zh": "自动化",
+			"hi": "ऑटोमेशन"
+		},
+		"Backend Developer": {
+			"he": "פיתוח צד שרת",
+			"ru": "Бэкенд-разработчик",
+			"fr": "Développeur backend",
+			"zh": "后端开发人员",
+			"hi": "बैकएंड डेवलपर"
+		},
+		"Backend Development": {
+			"he": "פיתוח צד שרת",
+			"fr": "Développement backend",
+			"zh": "后端开发",
+			"hi": "बैकएंड डेवलपमेंट"
+		},
+		"Barista, Coffee making": {
+			"hi": "बरिस्ता, कॉफ़ी बनाना"
+		},
+		"Beauty": {
+			"fr": "Beauté",
+			"zh": "美",
+			"hi": "सुंदरता"
+		},
+		"Blockchain": {
+			"he": "בלוקצ'יין",
+			"hi": "ब्लॉकचेन"
+		},
+		"bore": {
+			"hi": "बोर करना"
+		},
+		"Building landing pages": {
+			"fr": "Création de landing pages",
+			"zh": "落地页制作",
+			"hi": "लैंडिंग पेज बनाना"
+		},
+		"Business Administration": {
+			"ru": "Управление бизнесом",
+			"fr": "Gestion d'entreprise",
+			"zh": "工商管理",
+			"hi": "व्यवसाय प्रशासन"
+		},
+		"Business development and sales": {
+			"fr": "Développement commercial et ventes",
+			"zh": "业务发展与销售",
+			"hi": "बिज़नेस डेवलपमेंट और बिक्री"
+		},
+		"Business development manager": {
+			"fr": "Responsable du développement commercial",
+			"zh": "业务发展经理",
+			"hi": "बिज़नेस डेवलपमेंट मैनेजर"
+		},
+		"calm": {
+			"fr": "sérénité",
+			"zh": "平静",
+			"hi": "शांत मन"
+		},
+		"Car driving license": {
+			"fr": "Permis de conduire",
+			"hi": "कार ड्राइविंग लाइसेंस"
+		},
+		"Carpentry": {
+			"fr": "Menuiserie",
+			"zh": "木工",
+			"hi": "बढ़ईगीरी"
+		},
+		"Choosing suitable products for cooking": {
+			"fr": "Choix des produits pour la cuisine",
+			"zh": "挑选合适的烹饪食材",
+			"hi": "खाना पकाने के लिए सही सामग्री चुनना"
+		},
+		"clustering": {
+			"he": "קיבוץ לאשכולות",
+			"fr": "Regroupement (clustering)",
+			"zh": "聚类",
+			"hi": "क्लस्टरिंग"
+		},
+		"community": {
+			"fr": "communauté",
+			"zh": "社区",
+			"hi": "समुदाय"
+		},
+		"Community Manager": {
+			"ru": "Комьюнити-менеджер",
+			"es": "Gestor de comunidad",
+			"fr": "Community manager",
+			"zh": "社区经理",
+			"hi": "कम्युनिटी मैनेजर"
+		},
+		"compassion": {
+			"zh": "慈悲",
+			"hi": "करुणा"
+		},
+		"Completely lacking in talent": {
+			"he": "חסר כישרון לגמרי",
+			"ar": "بلا أي موهبة",
+			"fr": "Complètement dépourvu de talent",
+			"hi": "बिल्कुल भी प्रतिभा नहीं"
+		},
+		"Concept": {
+			"he": "קונספט",
+			"hi": "कॉन्सेप्ट"
+		},
+		"consensus": {
+			"zh": "共识",
+			"hi": "आम सहमति",
+			"es": "consenso"
+		},
+		"content": {
+			"fr": "Contenu",
+			"zh": "内容",
+			"hi": "कंटेंट"
+		},
+		"Cook": {
+			"fr": "Cuisinier",
+			"zh": "厨师",
+			"hi": "रसोइया"
+		},
+		"Cooking Hummus": {
+			"ar": "تحضير الحمص",
+			"fr": "Préparation de houmous",
+			"zh": "制作鹰嘴豆泥",
+			"hi": "हम्मस बनाना"
+		},
+		"cooking Indian food": {
+			"zh": "烹饪印度菜",
+			"hi": "भारतीय खाना बनाना"
+		},
+		"correction": {
+			"en": "repair",
+			"ar": "إصلاح",
+			"es": "reparación",
+			"fr": "réparation",
+			"zh": "修复",
+			"hi": "सुधार"
+		},
+		"Course creator": {
+			"he": "יצירת קורסים",
+			"fr": "Créateur de cours",
+			"zh": "课程创作者",
+			"hi": "कोर्स क्रिएटर"
+		},
+		"Course video editing": {
+			"he": "עריכת סרטוני קורסים",
+			"ar": "مونتاج فيديوهات الدورات",
+			"fr": "Montage de vidéos de cours",
+			"zh": "课程视频剪辑",
+			"hi": "कोर्स वीडियो एडिटिंग"
+		},
+		"Creating a music for videos": {
+			"en": "Creating music for videos",
+			"fr": "Création de musique pour vidéos",
+			"zh": "为视频创作音乐",
+			"hi": "वीडियो के लिए संगीत बनाना"
+		},
+		"Creation": {
+			"ar": "الإبداع",
+			"ru": "Творчество",
+			"fr": "Création",
+			"zh": "创造",
+			"hi": "सृजन"
+		},
+		"Creative": {
+			"ar": "التصميم الإبداعي (كرييتيف)",
+			"fr": "Création publicitaire",
+			"zh": "创意",
+			"hi": "क्रिएटिव"
+		},
+		"Database": {
+			"fr": "Bases de données",
+			"zh": "数据库",
+			"hi": "डेटाबेस"
+		},
+		"Deep learning": {
+			"he": "למידה עמוקה",
+			"fr": "Apprentissage profond",
+			"hi": "डीप लर्निंग"
+		},
+		"democracy": {
+			"fr": "démocratie",
+			"zh": "民主",
+			"hi": "लोकतंत्र"
+		},
+		"Design": {
+			"zh": "设计",
+			"hi": "डिज़ाइन"
+		},
+		"dialog": {
+			"he": "דיאלוג",
+			"en": "dialogue",
+			"fr": "dialogue",
+			"zh": "对话",
+			"hi": "संवाद"
+		},
+		"Digital marketing": {
+			"fr": "Marketing digital",
+			"zh": "数字营销",
+			"hi": "डिजिटल मार्केटिंग"
+		},
+		"diving": {
+			"he": "צלילה",
+			"fr": "Plongée",
+			"zh": "潜水",
+			"hi": "गोताखोरी"
+		},
+		"Dress design": {
+			"hi": "ड्रेस डिज़ाइन"
+		},
+		"Driving": {
+			"fr": "Conduite",
+			"zh": "驾驶",
+			"hi": "ड्राइविंग"
+		},
+		"Driving a motorcycle": {
+			"zh": "骑摩托车",
+			"hi": "मोटरसाइकिल चलाना"
+		},
+		"Driving within the city": {
+			"ru": "Поездки по городу",
+			"es": "Desplazamientos dentro de la ciudad",
+			"fr": "Trajets en ville",
+			"zh": "市内驾驶",
+			"hi": "शहर के भीतर ड्राइविंग"
+		},
+		"dynamic": {
+			"fr": "dynamique",
+			"zh": "灵活多变",
+			"hi": "गतिशील"
+		},
+		"dynamism": {
+			"he": "דינמיות",
+			"fr": "dynamisme",
+			"zh": "活力",
+			"hi": "गतिशीलता"
+		},
+		"ecology": {
+			"ar": "الحفاظ على البيئة",
+			"fr": "écologie",
+			"zh": "生态",
+			"hi": "पारिस्थितिकी"
+		},
+		"efficiency": {
+			"he": "יעילות",
+			"fr": "efficacité",
+			"zh": "高效",
+			"hi": "दक्षता"
+		},
+		"electronic technician": {
+			"en": "Electronics technician",
+			"ru": "Техник по электронике",
+			"fr": "Technicien en électronique",
+			"zh": "电子技术员",
+			"hi": "इलेक्ट्रॉनिक्स तकनीशियन"
+		},
+		"Entrepreneurship": {
+			"fr": "Entrepreneuriat",
+			"zh": "创业",
+			"hi": "उद्यमिता"
+		},
+		"Event Management": {
+			"fr": "Gestion d'événements",
+			"hi": "इवेंट मैनेजमेंट"
+		},
+		"Event Production": {
+			"fr": "Production d'événements",
+			"zh": "活动制作与执行",
+			"hi": "इवेंट प्रोडक्शन"
+		},
+		"Facebook Advertising": {
+			"he": "פרסום בפייסבוק",
+			"hi": "फ़ेसबुक विज्ञापन"
+		},
+		"Facebook Group's management": {
+			"en": "Facebook group management",
+			"fr": "Gestion de groupes Facebook",
+			"zh": "Facebook 群组管理",
+			"hi": "फ़ेसबुक ग्रुप मैनेजमेंट"
+		},
+		"Facebook page management": {
+			"zh": "Facebook 主页管理",
+			"hi": "फ़ेसबुक पेज मैनेजमेंट"
+		},
+		"Fashion Design": {
+			"fr": "Création de mode",
+			"zh": "时装设计",
+			"hi": "फ़ैशन डिज़ाइन"
+		},
+		"flexibility": {
+			"he": "גמישות",
+			"fr": "flexibilité",
+			"zh": "灵活",
+			"hi": "लचीलापन"
+		},
+		"flexible": {
+			"zh": "灵活",
+			"hi": "लचीला"
+		},
+		"flexible schedule": {
+			"he": "שעות גמישות",
+			"ar": "ساعات عمل مرنة",
+			"fr": "Horaires flexibles",
+			"zh": "弹性时间",
+			"hi": "लचीला समय"
+		},
+		"football": {
+			"hi": "फ़ुटबॉल"
+		},
+		"Freedom": {
+			"fr": "Liberté",
+			"zh": "自由",
+			"hi": "आज़ादी"
+		},
+		"freelance": {
+			"he": "פרילנס",
+			"ar": "عمل حر",
+			"zh": "自由职业",
+			"hi": "फ़्रीलांस"
+		},
+		"FreeMates planning on 1💗1": {
+			"he": "תכנון רקמה באתר 1💗1",
+			"en": "Planning a rikma on 1💗1",
+			"ar": "تخطيط ريكما على 1💗1",
+			"ru": "Планирование рикмы на 1💗1",
+			"es": "Planificación de una rikma en 1💗1",
+			"fr": "Planification d'une rikma sur 1💗1",
+			"zh": "在 1💗1 上规划里克玛",
+			"hi": "1💗1 पर रिक्मा की योजना बनाना"
+		},
+		"from home": {
+			"fr": "de chez soi",
+			"zh": "在家",
+			"hi": "घर से"
+		},
+		"From the business": {
+			"en": "At the business premises",
+			"ar": "من مقر العمل",
+			"ru": "На территории бизнеса",
+			"es": "Desde el local del negocio",
+			"fr": "Depuis les locaux de l'entreprise",
+			"zh": "在经营场所",
+			"hi": "व्यवसाय की जगह से"
+		},
+		"From the Internet": {
+			"en": "Over the internet",
+			"ar": "عبر الإنترنت",
+			"ru": "Через интернет",
+			"es": "Por Internet",
+			"fr": "Par Internet",
+			"zh": "通过互联网",
+			"hi": "इंटरनेट के ज़रिए"
+		},
+		"Frontend Developer": {
+			"he": "פיתוח צד לקוח",
+			"ar": "مطور واجهات أمامية",
+			"ru": "Фронтенд-разработчик",
+			"fr": "Développeur frontend",
+			"zh": "前端开发人员",
+			"hi": "फ्रंटएंड डेवलपर"
+		},
+		"Frontend Development": {
+			"he": "פיתוח צד לקוח",
+			"fr": "Développement frontend",
+			"zh": "前端开发",
+			"hi": "फ्रंटएंड डेवलपमेंट"
+		},
+		"fulfillment": {
+			"ar": "تحقيق الذات",
+			"ru": "самореализация",
+			"es": "realización",
+			"fr": "accomplissement",
+			"zh": "实现自我",
+			"hi": "आत्म-पूर्ति"
+		},
+		"Full Stack Developer": {
+			"he": "פיתוח Full Stack",
+			"ru": "Фулстек-разработчик",
+			"fr": "Développeur full stack",
+			"zh": "全栈开发人员",
+			"hi": "फुल स्टैक डेवलपर"
+		},
+		"Full Stack Development": {
+			"he": "פיתוח Full Stack"
+		},
+		"Full-time": {
+			"fr": "Temps plein",
+			"zh": "全职",
+			"hi": "पूर्णकालिक"
+		},
+		"Fullstack Developer": {
+			"he": "פיתוח Full Stack",
+			"ar": "مطور Full Stack",
+			"ru": "Фулстек-разработчик",
+			"es": "Desarrollador Full Stack",
+			"fr": "Développeur full stack",
+			"zh": "全栈开发人员",
+			"hi": "फुल स्टैक डेवलपर"
+		},
+		"Fullstack Development": {
+			"he": "פיתוח Full Stack",
+			"fr": "Développement full stack",
+			"zh": "全栈开发",
+			"hi": "फुल स्टैक डेवलपमेंट"
+		},
+		"github workflow": {
+			"he": "תהליכי עבודה ב-GitHub",
+			"en": "GitHub workflow",
+			"ar": "سير العمل في GitHub",
+			"ru": "Рабочий процесс в GitHub",
+			"es": "Flujo de trabajo en GitHub",
+			"fr": "Workflow GitHub",
+			"zh": "GitHub 工作流",
+			"hi": "GitHub वर्कफ़्लो"
+		},
+		"giving": {
+			"ru": "щедрость",
+			"fr": "don de soi",
+			"zh": "给予",
+			"hi": "देने की भावना"
+		},
+		"good": {
+			"en": "goodness",
+			"ar": "الخير",
+			"ru": "добро",
+			"es": "el bien",
+			"fr": "le bien",
+			"zh": "善",
+			"hi": "भलाई"
+		},
+		"good taste": {
+			"zh": "好品味",
+			"hi": "अच्छी पसंद",
+			"es": "buen gusto",
+			"fr": "bon goût"
+		},
+		"Google advertising": {
+			"he": "פרסום בגוגל",
+			"hi": "गूगल विज्ञापन"
+		},
+		"grace": {
+			"en": "kindness",
+			"ar": "إحسان",
+			"ru": "милосердие",
+			"es": "bondad",
+			"fr": "bienveillance",
+			"zh": "仁爱",
+			"hi": "कृपा"
+		},
+		"Graphic design": {
+			"fr": "Design graphique",
+			"zh": "平面设计",
+			"hi": "ग्राफ़िक डिज़ाइन"
+		},
+		"Growth": {
+			"he": "צמיחה",
+			"fr": "Croissance",
+			"zh": "成长",
+			"hi": "विकास"
+		},
+		"Guidance": {
+			"ru": "Наставничество и ведение групп",
+			"fr": "Accompagnement",
+			"zh": "指导",
+			"hi": "मार्गदर्शन"
+		},
+		"Hair Design": {
+			"ru": "Дизайн причёсок",
+			"es": "Peluquería y estilismo",
+			"fr": "Coiffure",
+			"hi": "हेयर डिज़ाइन"
+		},
+		"health": {
+			"fr": "santé",
+			"zh": "健康",
+			"hi": "स्वास्थ्य"
+		},
+		"Healthy humanity": {
+			"ar": "إنسانية سويّة",
+			"ru": "Здоровая человечность",
+			"fr": "Humanité saine",
+			"zh": "健康的人性",
+			"hi": "स्वस्थ मानवता"
+		},
+		"Hebrew to English translation": {
+			"zh": "希伯来语英语翻译",
+			"hi": "हिब्रू से अंग्रेज़ी अनुवाद"
+		},
+		"Helping Others": {
+			"fr": "Aider les autres",
+			"zh": "帮助他人",
+			"hi": "दूसरों की मदद"
+		},
+		"here and there": {
+			"en": "All sorts of things",
+			"ar": "أشياء متنوعة",
+			"ru": "Всего понемногу",
+			"es": "Un poco de todo",
+			"fr": "Un peu de tout",
+			"zh": "各种杂事",
+			"hi": "थोड़ा-थोड़ा सब कुछ"
+		},
+		"Hope": {
+			"fr": "Espoir",
+			"zh": "希望",
+			"hi": "आशा"
+		},
+		"Imagination and time": {
+			"fr": "Imagination et temps",
+			"zh": "想象力与时间",
+			"hi": "कल्पना और समय"
+		},
+		"In the field": {
+			"ru": "На выезде",
+			"es": "En terreno",
+			"fr": "Sur le terrain",
+			"zh": "现场外勤",
+			"hi": "फ़ील्ड में"
+		},
+		"In the office": {
+			"fr": "Au bureau",
+			"zh": "在办公室",
+			"hi": "ऑफ़िस में"
+		},
+		"increasing awareness": {
+			"he": "הגברת מודעות",
+			"ar": "رفع مستوى الوعي",
+			"es": "Concienciación",
+			"fr": "Sensibilisation",
+			"zh": "提升公众意识",
+			"hi": "जागरूकता बढ़ाना"
+		},
+		"Innovation": {
+			"zh": "创新",
+			"hi": "नवाचार"
+		},
+		"instagram advertising": {
+			"he": "פרסום באינסטגרם",
+			"ru": "Реклама в Instagram",
+			"zh": "Instagram 广告",
+			"hi": "इंस्टाग्राम विज्ञापन"
+		},
+		"Intense madness": {
+			"zh": "疯狂至极",
+			"hi": "ज़बरदस्त पागलपन"
+		},
+		"Interior architecture": {
+			"ru": "Архитектура интерьера",
+			"fr": "Architecture d'intérieur",
+			"zh": "室内建筑设计",
+			"hi": "इंटीरियर आर्किटेक्चर"
+		},
+		"Interior design": {
+			"hi": "इंटीरियर डिज़ाइन"
+		},
+		"jewelry design": {
+			"hi": "आभूषण डिज़ाइन"
+		},
+		"Join of hearts": {
+			"en": "Bringing hearts together",
+			"ar": "تقريب القلوب",
+			"ru": "Сближение сердец",
+			"es": "Acercar los corazones",
+			"fr": "Rapprocher les cœurs",
+			"zh": "拉近人心",
+			"hi": "दिलों को जोड़ना"
+		},
+		"Joint research": {
+			"ru": "Совместное исследование",
+			"fr": "Recherche commune",
+			"zh": "联合研究",
+			"hi": "संयुक्त शोध"
+		},
+		"Joy": {
+			"fr": "Joie",
+			"zh": "喜悦",
+			"hi": "खुशी"
+		},
+		"knowledge": {
+			"ru": "знания",
+			"fr": "savoir",
+			"zh": "知识",
+			"hi": "ज्ञान"
+		},
+		"lecturer": {
+			"fr": "Conférencier",
+			"zh": "讲师",
+			"hi": "व्याख्याता"
+		},
+		"life": {
+			"fr": "vie",
+			"zh": "生命",
+			"hi": "जीवन"
+		},
+		"Literary writing": {
+			"ru": "Литературное творчество",
+			"hi": "साहित्यिक लेखन"
+		},
+		"Logo Design": {
+			"hi": "लोगो डिज़ाइन"
+		},
+		"Long-distance drive": {
+			"en": "Intercity driving",
+			"ar": "التنقل بين المدن",
+			"ru": "Междугородние поездки",
+			"es": "Viajes interurbanos",
+			"fr": "Trajets interurbains",
+			"zh": "城际驾驶",
+			"hi": "शहरों के बीच ड्राइविंग"
+		},
+		"Love": {
+			"fr": "Amour",
+			"zh": "爱",
+			"hi": "प्रेम"
+		},
+		"Making tiktok videos": {
+			"fr": "Création de vidéos TikTok",
+			"zh": "制作 TikTok 视频",
+			"hi": "टिकटॉक वीडियो बनाना"
+		},
+		"Management": {
+			"fr": "Gestion",
+			"zh": "管理",
+			"hi": "प्रबंधन"
+		},
+		"Market Research": {
+			"fr": "Étude de marché",
+			"zh": "市场调研",
+			"hi": "मार्केट रिसर्च"
+		},
+		"Marketing writing": {
+			"hi": "मार्केटिंग लेखन"
+		},
+		"Money": {
+			"fr": "Argent",
+			"zh": "金钱",
+			"hi": "पैसा"
+		},
+		"music": {
+			"hi": "संगीत"
+		},
+		"mutuality": {
+			"fr": "réciprocité",
+			"zh": "互助互惠",
+			"hi": "पारस्परिकता"
+		},
+		"Nail construction": {
+			"en": "Nail extensions",
+			"ar": "تركيب الأظافر",
+			"es": "Extensiones de uñas",
+			"fr": "Extensions d'ongles",
+			"zh": "美甲延长",
+			"hi": "नेल एक्सटेंशन"
+		},
+		"nature hikes guide": {
+			"ar": "إرشاد رحلات المشي في الطبيعة",
+			"ru": "Проведение пеших походов на природе",
+			"es": "Guía de caminatas en la naturaleza",
+			"fr": "Guide de randonnées nature",
+			"zh": "自然徒步向导",
+			"hi": "प्रकृति में पैदल यात्रा का मार्गदर्शन"
+		},
+		"Non-discrimination": {
+			"ru": "Недопущение дискриминации",
+			"zh": "不歧视",
+			"hi": "भेदभाव न करना"
+		},
+		"nurture food": {
+			"en": "Cooking with love",
+			"ar": "الطبخ بحب",
+			"ru": "Готовить с любовью",
+			"es": "Cocinar con amor",
+			"fr": "Cuisiner avec amour",
+			"zh": "用心做美食",
+			"hi": "प्यार से खाना बनाना"
+		},
+		"Online courses": {
+			"he": "קורסים מקוונים",
+			"fr": "Cours en ligne",
+			"zh": "在线课程",
+			"hi": "ऑनलाइन कोर्स"
+		},
+		"onsite": {
+			"he": "באתר",
+			"fr": "sur site",
+			"zh": "现场",
+			"hi": "साइट पर"
+		},
+		"Open Data": {
+			"he": "נתונים פתוחים",
+			"hi": "ओपन डेटा"
+		},
+		"Organic Marketing Facebook": {
+			"en": "Organic marketing on Facebook",
+			"ar": "التسويق العضوي على فيسبوك",
+			"fr": "Marketing organique sur Facebook",
+			"zh": "Facebook 自然流量营销",
+			"hi": "फ़ेसबुक पर ऑर्गेनिक मार्केटिंग"
+		},
+		"painter": {
+			"ar": "رسّام",
+			"fr": "Peintre",
+			"zh": "画家",
+			"hi": "चित्रकार"
+		},
+		"painting": {
+			"hi": "चित्रकारी"
+		},
+		"Part time": {
+			"fr": "Temps partiel",
+			"zh": "兼职",
+			"hi": "अंशकालिक"
+		},
+		"patience": {
+			"zh": "耐心",
+			"hi": "धैर्य"
+		},
+		"Peace": {
+			"fr": "Paix",
+			"zh": "和平",
+			"hi": "शांति"
+		},
+		"personal trainer": {
+			"fr": "Coaching sportif",
+			"hi": "पर्सनल ट्रेनर"
+		},
+		"Photographer": {
+			"fr": "Photographe",
+			"zh": "摄影师",
+			"hi": "फ़ोटोग्राफ़र"
+		},
+		"Photographer, stills": {
+			"en": "Stills photographer",
+			"ar": "مصور فوتوغرافي",
+			"ru": "Фотограф",
+			"es": "Fotógrafo de fotografía fija",
+			"fr": "Photographe",
+			"zh": "静态摄影师",
+			"hi": "स्टिल फ़ोटोग्राफ़र"
+		},
+		"Photography, stills": {
+			"en": "Still photography",
+			"ar": "التصوير الفوتوغرافي",
+			"ru": "Фотосъёмка",
+			"es": "Fotografía fija",
+			"fr": "Photographie",
+			"zh": "静态摄影",
+			"hi": "स्टिल फ़ोटोग्राफ़ी"
+		},
+		"planning": {
+			"hi": "योजना बनाना"
+		},
+		"Planning trips in India": {
+			"ru": "Планирование поездок по Индии",
+			"hi": "भारत में यात्राओं की योजना"
+		},
+		"pleasantness": {
+			"fr": "douceur",
+			"zh": "和善",
+			"hi": "मधुरता"
+		},
+		"porterage": {
+			"en": "Moving and carrying",
+			"ar": "حمل الأغراض ونقلها",
+			"ru": "Работа грузчиком",
+			"es": "Carga y mudanzas",
+			"fr": "Manutention et portage",
+			"zh": "搬运",
+			"hi": "सामान ढोना"
+		},
+		"Preparation of homemade jam": {
+			"fr": "Confiture maison",
+			"zh": "自制果酱",
+			"hi": "घर का जैम बनाना"
+		},
+		"product": {
+			"he": "מוצר",
+			"fr": "Produit",
+			"zh": "产品",
+			"hi": "प्रोडक्ट"
+		},
+		"Product Manager": {
+			"he": "ניהול מוצר",
+			"fr": "Chef de produit",
+			"zh": "产品经理",
+			"hi": "प्रोडक्ट मैनेजर"
+		},
+		"Production and project management": {
+			"fr": "Production et gestion de projets",
+			"zh": "制作与项目管理",
+			"hi": "प्रोडक्शन और प्रोजेक्ट प्रबंधन"
+		},
+		"Programming": {
+			"fr": "Programmation",
+			"zh": "编程",
+			"hi": "प्रोग्रामिंग"
+		},
+		"recognition": {
+			"en": "appreciation",
+			"ar": "تقدير",
+			"ru": "признательность",
+			"es": "agradecimiento",
+			"fr": "reconnaissance",
+			"zh": "感谢与认可",
+			"hi": "सराहना"
+		},
+		"redemption": {
+			"ar": "خلاص",
+			"es": "redención",
+			"fr": "rédemption",
+			"zh": "救赎",
+			"hi": "मुक्ति"
+		},
+		"remote": {
+			"he": "מרחוק",
+			"fr": "à distance",
+			"zh": "远程",
+			"hi": "रिमोट"
+		},
+		"Remotiom": {
+			"he": "Remotion",
+			"en": "Remotion",
+			"ar": "Remotion",
+			"ru": "Remotion",
+			"es": "Remotion",
+			"fr": "Remotion",
+			"zh": "Remotion",
+			"hi": "Remotion"
+		},
+		"Research": {
+			"hi": "शोध"
+		},
+		"Responsibility": {
+			"he": "אחריות",
+			"fr": "Responsabilité",
+			"zh": "责任",
+			"hi": "ज़िम्मेदारी"
+		},
+		"Sales": {
+			"fr": "Ventes",
+			"zh": "销售",
+			"hi": "बिक्री"
+		},
+		"scalability": {
+			"he": "סקיילביליות",
+			"fr": "évolutivité",
+			"zh": "可扩展性",
+			"hi": "स्केलेबिलिटी"
+		},
+		"Security Specialist": {
+			"he": "מומחיות באבטחה",
+			"fr": "Spécialiste en sécurité",
+			"zh": "安全专家",
+			"hi": "सुरक्षा विशेषज्ञ"
+		},
+		"Server side programming": {
+			"fr": "Programmation côté serveur",
+			"zh": "服务器端编程",
+			"hi": "सर्वर-साइड प्रोग्रामिंग"
+		},
+		"Short projects": {
+			"fr": "Projets courts",
+			"zh": "短期项目",
+			"hi": "छोटे प्रोजेक्ट"
+		},
+		"Singer": {
+			"he": "שירה",
+			"fr": "Chanteur",
+			"zh": "歌手",
+			"hi": "गायक"
+		},
+		"singing": {
+			"hi": "गायन"
+		},
+		"Smartphones' laboratory fixing": {
+			"en": "Smartphone lab repair",
+			"ar": "إصلاح الهواتف الذكية في المختبر",
+			"ru": "Ремонт смартфонов в мастерской",
+			"es": "Reparación de smartphones en taller",
+			"fr": "Réparation de smartphones en atelier",
+			"zh": "智能手机维修",
+			"hi": "स्मार्टफ़ोन लैब रिपेयर"
+		},
+		"Social events, cultural and art events, emotional connection, creation": {
+			"fr": "Événements sociaux, culturels et artistiques, lien émotionnel, création",
+			"zh": "社交活动、文化艺术活动、情感联结、创作",
+			"hi": "सामाजिक, सांस्कृतिक और कला कार्यक्रम, भावनात्मक जुड़ाव, सृजन"
+		},
+		"Software Engineer": {
+			"he": "הנדסת תוכנה",
+			"fr": "Ingénieur logiciel",
+			"zh": "软件工程师",
+			"hi": "सॉफ़्टवेयर इंजीनियर"
+		},
+		"Speech": {
+			"ar": "الكلام",
+			"es": "El habla",
+			"fr": "La parole",
+			"zh": "说话",
+			"hi": "बोलना"
+		},
+		"spirituality": {
+			"fr": "spiritualité",
+			"zh": "灵性",
+			"hi": "आध्यात्मिकता"
+		},
+		"startup": {
+			"zh": "创业公司",
+			"hi": "स्टार्टअप"
+		},
+		"Submission to funds": {
+			"en": "Grant applications",
+			"ar": "تقديم طلبات التمويل إلى الصناديق",
+			"ru": "Подача заявок на гранты",
+			"es": "Solicitudes de subvenciones",
+			"fr": "Demandes de subventions",
+			"zh": "基金申请",
+			"hi": "फ़ंड के लिए आवेदन"
+		},
+		"Sustainability": {
+			"fr": "Durabilité",
+			"zh": "可持续性",
+			"hi": "टिकाऊपन"
+		},
+		"telegram bot development": {
+			"he": "פיתוח בוטים לטלגרם",
+			"fr": "Développement de bots Telegram",
+			"zh": "Telegram 机器人开发",
+			"hi": "टेलीग्राम बॉट डेवलपमेंट"
+		},
+		"the guest": {
+			"he": "התארחות",
+			"en": "Guest",
+			"ar": "ضيف",
+			"es": "Huésped",
+			"fr": "Invité",
+			"zh": "嘉宾",
+			"hi": "मेहमान"
+		},
+		"Tiktok page management": {
+			"fr": "Gestion de page TikTok",
+			"zh": "TikTok 主页管理",
+			"hi": "टिकटॉक पेज मैनेजमेंट"
+		},
+		"To understand": {
+			"en": "Understanding",
+			"ar": "الفهم",
+			"ru": "Понимание",
+			"es": "Comprensión",
+			"fr": "Compréhension",
+			"zh": "理解",
+			"hi": "समझ"
+		},
+		"Translation": {
+			"fr": "Traduction",
+			"zh": "翻译",
+			"hi": "अनुवाद"
+		},
+		"Travel Guide": {
+			"ar": "إرشاد سياحي",
+			"ru": "Экскурсовод",
+			"es": "Guía turístico",
+			"fr": "Guide touristique",
+			"zh": "导游",
+			"hi": "टूर गाइड"
+		},
+		"Truth": {
+			"fr": "Vérité",
+			"zh": "真理",
+			"hi": "सत्य"
+		},
+		"Ux User experience": {
+			"en": "UX (user experience)",
+			"ru": "UX (пользовательский опыт)",
+			"es": "UX (experiencia de usuario)",
+			"fr": "UX (expérience utilisateur)",
+			"zh": "用户体验（UX）",
+			"hi": "यूएक्स (यूज़र एक्सपीरियंस)"
+		},
+		"Vector Database.": {
+			"he": "מסד נתונים וקטורי",
+			"en": "Vector database",
+			"ar": "قاعدة بيانات متجهية",
+			"ru": "Векторная база данных",
+			"es": "Base de datos vectorial",
+			"fr": "Base de données vectorielle",
+			"zh": "向量数据库",
+			"hi": "वेक्टर डेटाबेस"
+		},
+		"Vegan and vegetarian and gluten free cooking": {
+			"en": "Vegan, vegetarian and gluten-free cooking",
+			"ar": "طبخ نباتي صرف ونباتي وخالٍ من الغلوتين",
+			"fr": "Cuisine végane, végétarienne et sans gluten",
+			"zh": "纯素、素食及无麸质烹饪",
+			"hi": "वीगन, शाकाहारी और ग्लूटेन-मुक्त खाना बनाना"
+		},
+		"Versatility": {
+			"he": "ורסטיליות",
+			"ar": "تنوّع القدرات",
+			"fr": "Polyvalence",
+			"zh": "多面能力",
+			"hi": "बहुमुखी प्रतिभा"
+		},
+		"Video editor": {
+			"he": "עריכת וידאו",
+			"fr": "Monteur vidéo",
+			"zh": "视频剪辑师",
+			"hi": "वीडियो एडिटर"
+		},
+		"video for youtube": {
+			"he": "סרטונים ליוטיוב",
+			"en": "Videos for YouTube",
+			"ar": "فيديوهات ليوتيوب",
+			"ru": "Видео для YouTube",
+			"es": "Videos para YouTube",
+			"fr": "Vidéos pour YouTube",
+			"zh": "YouTube 视频制作",
+			"hi": "यूट्यूब के लिए वीडियो"
+		},
+		"Video shooting": {
+			"hi": "वीडियो शूटिंग"
+		},
+		"volunteering": {
+			"fr": "bénévolat",
+			"zh": "志愿服务",
+			"hi": "स्वयंसेवा"
+		},
+		"Web Developer": {
+			"he": "פיתוח אתרים",
+			"fr": "Développeur web",
+			"zh": "网页开发人员",
+			"hi": "वेब डेवलपर"
+		},
+		"Web Development": {
+			"he": "פיתוח אתרים"
+		},
+		"Web Scraping": {
+			"he": "איסוף נתונים מאתרים",
+			"ru": "Сбор данных с сайтов",
+			"es": "Extracción de datos web",
+			"fr": "Extraction de données web",
+			"hi": "वेब स्क्रैपिंग"
+		},
+		"Website building": {
+			"fr": "Création de sites web",
+			"zh": "网站建设",
+			"hi": "वेबसाइट बनाना"
+		},
+		"Websites Design": {
+			"en": "Website design",
+			"fr": "Design de sites web",
+			"zh": "网站设计",
+			"hi": "वेबसाइट डिज़ाइन"
+		},
+		"When I want without commitment": {
+			"en": "When I want, no commitment",
+			"ar": "عندما أريد وبدون التزام",
+			"ru": "Когда хочется, без обязательств",
+			"fr": "Quand je veux, sans engagement",
+			"zh": "随我意愿，无需承诺",
+			"hi": "जब मन हो, बिना प्रतिबद्धता"
+		},
+		"whitewasher": {
+			"en": "House painting",
+			"ar": "دهان المنازل",
+			"ru": "Малярные работы",
+			"es": "Pintura de casas",
+			"fr": "Peinture en bâtiment",
+			"zh": "房屋粉刷",
+			"hi": "घर की पुताई"
+		},
+		"with people": {
+			"fr": "avec des gens",
+			"zh": "与人打交道",
+			"hi": "लोगों के साथ"
+		},
+		"Working with children and horses": {
+			"fr": "Travail avec des enfants et des chevaux",
+			"zh": "与儿童和马匹相处的工作",
+			"hi": "बच्चों और घोड़ों के साथ काम"
+		},
+		"writing": {
+			"fr": "Écriture",
+			"zh": "写作",
+			"hi": "लेखन"
+		},
+		"Writing a script": {
+			"ar": "كتابة سيناريو",
+			"hi": "पटकथा लेखन"
+		},
+		"Writing business plans": {
+			"hi": "बिज़नेस प्लान लिखना"
+		},
+		"Writing content": {
+			"hi": "कंटेंट लेखन"
+		},
+		"Yoga instruction": {
+			"fr": "Enseignement du yoga",
+			"hi": "योग सिखाना"
+		},
+		"NLP בעברית": {
+			"en": "Hebrew NLP",
+			"ru": "Обработка текста на иврите (NLP)",
+			"es": "PLN en hebreo",
+			"hi": "हिब्रू में NLP"
+		},
+		"אבחון תקלות": {
+			"en": "Fault diagnosis",
+			"ar": "تشخيص الأعطال",
+			"es": "Diagnóstico de fallas",
+			"fr": "Diagnostic de pannes",
+			"zh": "故障诊断",
+			"hi": "खराबी का निदान"
+		},
+		"אומן עץ": {
+			"en": "Woodcraft artisan",
+			"fr": "Artisan du bois",
+			"zh": "木艺工匠",
+			"hi": "लकड़ी का कारीगर"
+		},
+		"אומנות": {
+			"en": "Art",
+			"fr": "Art",
+			"zh": "艺术",
+			"hi": "कला"
+		},
+		"אימות נתונים": {
+			"en": "Data validation",
+			"hi": "डेटा सत्यापन"
+		},
+		"אינטגרציות API": {
+			"en": "API integrations",
+			"hi": "API इंटीग्रेशन"
+		},
+		"אינטגרציית M&A": {
+			"en": "M&A integration",
+			"ar": "تكامل عمليات الاندماج والاستحواذ (M&A)",
+			"ru": "Интеграция при слияниях и поглощениях (M&A)",
+			"es": "Integración de fusiones y adquisiciones (M&A)",
+			"fr": "Intégration de fusions-acquisitions (M&A)",
+			"zh": "并购整合（M&A）",
+			"hi": "M&A इंटीग्रेशन"
+		},
+		"אלגוריתמיקה": {
+			"en": "Algorithms",
+			"ru": "Алгоритмы",
+			"es": "Algoritmos",
+			"fr": "Algorithmique",
+			"zh": "算法",
+			"hi": "एल्गोरिदम"
+		},
+		"אמון": {
+			"en": "Trust",
+			"fr": "Confiance",
+			"zh": "信任",
+			"hi": "भरोसा"
+		},
+		"ארדואינו": {
+			"en": "Arduino",
+			"ar": "أردوينو",
+			"ru": "Arduino",
+			"fr": "Arduino",
+			"zh": "Arduino",
+			"hi": "Arduino"
+		},
+		"אתיקה": {
+			"en": "Ethics",
+			"hi": "नैतिकता"
+		},
+		"באופן חד פעמי": {
+			"en": "One-time",
+			"ar": "لمرة واحدة",
+			"ru": "Разово",
+			"es": "Una sola vez",
+			"fr": "Ponctuellement",
+			"zh": "一次性",
+			"hi": "एक बार के लिए"
+		},
+		"באתר": {
+			"en": "On site",
+			"fr": "Sur site",
+			"zh": "现场",
+			"hi": "साइट पर"
+		},
+		"בדיקות אוטומטיות": {
+			"en": "Automated testing",
+			"hi": "ऑटोमेटेड टेस्टिंग"
+		},
+		"בודק תוכנה": {
+			"en": "Software tester",
+			"fr": "Testeur logiciel",
+			"zh": "软件测试员",
+			"hi": "सॉफ़्टवेयर टेस्टर"
+		},
+		"בזרימה": {
+			"en": "Going with the flow",
+			"ar": "بانسيابية",
+			"es": "Fluyendo",
+			"fr": "Au fil de l'eau",
+			"zh": "顺其自然",
+			"hi": "सहज प्रवाह में"
+		},
+		"בטיחות בדרכים": {
+			"en": "Road safety",
+			"zh": "道路交通安全",
+			"hi": "सड़क सुरक्षा"
+		},
+		"ביורוקרטיה": {
+			"en": "Bureaucracy and paperwork",
+			"ar": "المعاملات الورقية والبيروقراطية",
+			"ru": "Бюрократия и оформление документов",
+			"es": "Trámites y burocracia",
+			"fr": "Démarches administratives",
+			"zh": "行政手续",
+			"hi": "काग़ज़ी कार्रवाई"
+		},
+		"ביטחון": {
+			"en": "Security",
+			"fr": "Sécurité",
+			"zh": "安全",
+			"hi": "सुरक्षा"
+		},
+		"בינה מלאכותית": {
+			"en": "Artificial intelligence",
+			"fr": "Intelligence artificielle",
+			"zh": "人工智能",
+			"hi": "कृत्रिम बुद्धिमत्ता"
+		},
+		"בניה": {
+			"en": "Construction",
+			"fr": "Construction",
+			"zh": "建筑施工",
+			"hi": "निर्माण"
+		},
+		"בניית אפליקציות": {
+			"en": "App development",
+			"fr": "Développement d'applications",
+			"zh": "应用开发",
+			"hi": "ऐप डेवलपमेंट"
+		},
+		"בקר פיננסי": {
+			"en": "Financial controller",
+			"fr": "Contrôleur financier",
+			"zh": "财务总监",
+			"hi": "वित्तीय नियंत्रक"
+		},
+		"בשעות הערב": {
+			"en": "In the evenings",
+			"ru": "По вечерам",
+			"es": "Por la noche",
+			"fr": "En soirée",
+			"zh": "晚间",
+			"hi": "शाम के समय"
+		},
+		"גאוקידוד": {
+			"en": "Geocoding",
+			"fr": "Géocodage",
+			"hi": "जियोकोडिंग"
+		},
+		"גיאופנסינג": {
+			"en": "Geofencing",
+			"es": "Geocercas",
+			"fr": "Géorepérage",
+			"hi": "जियोफ़ेंसिंग"
+		},
+		"גידול ירקות": {
+			"en": "Growing vegetables",
+			"fr": "Culture de légumes",
+			"zh": "种植蔬菜",
+			"hi": "सब्ज़ियाँ उगाना"
+		},
+		"גיוס קהילתי": {
+			"he": "הובלה והנעה של קהילה",
+			"en": "Community mobilization",
+			"ar": "قيادة المجتمع وتحفيزه",
+			"ru": "Мобилизация сообщества",
+			"es": "Movilización comunitaria",
+			"fr": "Mobilisation de la communauté",
+			"zh": "社区动员",
+			"hi": "समुदाय को संगठित और प्रेरित करना"
+		},
+		"דיאלוג": {
+			"en": "Dialogue",
+			"fr": "Dialogue",
+			"zh": "对话",
+			"hi": "संवाद"
+		},
+		"דיוק": {
+			"en": "Precision",
+			"fr": "Précision",
+			"zh": "精准",
+			"hi": "सटीकता"
+		},
+		"דירקטור SOX וביקורת פנימית": {
+			"en": "Director of SOX and Internal Audit",
+			"fr": "Directeur SOX et audit interne",
+			"zh": "SOX 与内部审计总监",
+			"hi": "SOX और आंतरिक ऑडिट निदेशक"
+		},
+		"דירקטור בכיר לאסטרטגיית סיכונים, SOX ו-ESG": {
+			"en": "Senior Director of Risk Strategy, SOX and ESG",
+			"fr": "Directeur principal de la stratégie des risques, SOX et ESG",
+			"zh": "风险战略、SOX 与 ESG 高级总监",
+			"hi": "जोखिम रणनीति, SOX और ESG के वरिष्ठ निदेशक"
+		},
+		"הגנת הפרטיות": {
+			"en": "Privacy protection",
+			"hi": "गोपनीयता की सुरक्षा"
+		},
+		"הגשת דו&quot;ח שנתי לרשות המיסים": {
+			"he": "הגשת דו\"ח שנתי לרשות המיסים",
+			"en": "Filing the annual report to the Tax Authority",
+			"ar": "تقديم التقرير السنوي إلى سلطة الضرائب",
+			"ru": "Подача годового отчёта в налоговое управление",
+			"es": "Presentación del informe anual a la autoridad fiscal",
+			"fr": "Dépôt de la déclaration annuelle à l'administration fiscale",
+			"zh": "向税务局提交年度报告",
+			"hi": "कर प्राधिकरण को वार्षिक रिपोर्ट जमा करना"
+		},
+		"הובלה": {
+			"en": "Moving and transport",
+			"es": "Mudanzas y transporte",
+			"fr": "Déménagement et transport",
+			"zh": "搬家与运输",
+			"hi": "ढुलाई और परिवहन",
+			"ar": "نقل الأثاث والبضائع",
+			"ru": "Переезды и перевозки"
+		},
+		"הטמעה": {
+			"en": "Implementation",
+			"fr": "Mise en œuvre",
+			"zh": "落地实施",
+			"hi": "कार्यान्वयन"
+		},
+		"הנדימן": {
+			"en": "Handyman",
+			"es": "Reparaciones del hogar",
+			"fr": "Bricolage et petits travaux",
+			"zh": "家庭维修",
+			"hi": "घर की छोटी-मोटी मरम्मत"
+		},
+		"הנדסת אלקטרוניקה": {
+			"en": "Electronics engineering",
+			"fr": "Génie électronique",
+			"zh": "电子工程",
+			"hi": "इलेक्ट्रॉनिक्स इंजीनियरिंग"
+		},
+		"הנדסת חשמל": {
+			"en": "Electrical engineering",
+			"fr": "Génie électrique",
+			"zh": "电气工程",
+			"hi": "इलेक्ट्रिकल इंजीनियरिंग"
+		},
+		"הנדסת תנועה": {
+			"en": "Traffic engineering",
+			"ru": "Организация дорожного движения",
+			"hi": "यातायात इंजीनियरिंग"
+		},
+		"הנחייה": {
+			"en": "Group facilitation",
+			"ar": "تيسير المجموعات",
+			"ru": "Ведение групп",
+			"es": "Facilitación de grupos",
+			"fr": "Animation de groupes",
+			"zh": "小组引导",
+			"hi": "समूह संचालन"
+		},
+		"הסכמה": {
+			"en": "Consent",
+			"ar": "التراضي",
+			"fr": "Consentement",
+			"zh": "同意",
+			"hi": "सहमति"
+		},
+		"העלאת מדיה": {
+			"en": "Media upload",
+			"ar": "رفع الوسائط",
+			"fr": "Mise en ligne de médias",
+			"hi": "मीडिया अपलोड"
+		},
+		"הפקת מסמכים": {
+			"en": "Document production",
+			"hi": "दस्तावेज़ तैयार करना"
+		},
+		"הצגה ושכנוע": {
+			"en": "Presenting and persuading",
+			"fr": "Présentation et persuasion",
+			"hi": "प्रस्तुति और मनाने की कला"
+		},
+		"הקשבה": {
+			"en": "Listening",
+			"ru": "Умение слушать",
+			"fr": "Écoute",
+			"zh": "倾听",
+			"hi": "सुनना"
+		},
+		"הרכבת מחשבים": {
+			"en": "Computer assembly",
+			"ar": "تجميع الحواسيب",
+			"es": "Ensamblaje de computadoras",
+			"fr": "Montage d'ordinateurs",
+			"zh": "组装电脑",
+			"hi": "कंप्यूटर असेंबली"
+		},
+		"התאמה אישית": {
+			"en": "Personalization",
+			"ru": "Индивидуальный подход",
+			"fr": "Personnalisation",
+			"zh": "个性化",
+			"hi": "व्यक्तिगत अनुकूलन"
+		},
+		"ויזואליזציה": {
+			"en": "Visualization",
+			"ar": "التصوير المرئي",
+			"fr": "Visualisation",
+			"hi": "विज़ुअलाइज़ेशन"
+		},
+		"זמינות": {
+			"en": "Availability",
+			"ar": "التوفّر",
+			"es": "Disponibilidad",
+			"fr": "Disponibilité",
+			"zh": "随时可及",
+			"hi": "उपलब्धता"
+		},
+		"חומרה": {
+			"en": "Hardware",
+			"ar": "عتاد الحاسوب",
+			"fr": "Matériel informatique",
+			"zh": "硬件",
+			"hi": "हार्डवेयर"
+		},
+		"חופש המידע": {
+			"en": "Freedom of information",
+			"fr": "Accès à l'information",
+			"hi": "सूचना की स्वतंत्रता"
+		},
+		"חירות": {
+			"en": "Liberty",
+			"fr": "Liberté",
+			"zh": "自由自主",
+			"hi": "स्वतंत्रता"
+		},
+		"חשבונאות": {
+			"en": "Accounting",
+			"fr": "Comptabilité",
+			"zh": "会计",
+			"hi": "लेखांकन"
+		},
+		"חשמלאות": {
+			"en": "Electrical work",
+			"fr": "Électricité",
+			"zh": "电工",
+			"hi": "बिजली का काम"
+		},
+		"טיפוגרפיה": {
+			"en": "Typography",
+			"ar": "تصميم الحروف (تيبوغرافيا)",
+			"fr": "Typographie",
+			"zh": "字体排印",
+			"hi": "टाइपोग्राफ़ी"
+		},
+		"טכנאי מחשבים": {
+			"en": "Computer technician",
+			"fr": "Technicien informatique",
+			"zh": "电脑技术员",
+			"hi": "कंप्यूटर तकनीशियन"
+		},
+		"יום יומיים בשבוע": {
+			"en": "A day or two a week",
+			"fr": "Un ou deux jours par semaine",
+			"zh": "每周一两天",
+			"hi": "हफ़्ते में एक-दो दिन"
+		},
+		"יועץ": {
+			"en": "Consultant",
+			"fr": "Consultant",
+			"zh": "顾问",
+			"hi": "सलाहकार"
+		},
+		"יועץ משפטי": {
+			"en": "Legal adviser",
+			"fr": "Conseiller juridique",
+			"zh": "法律顾问",
+			"hi": "कानूनी सलाहकार"
+		},
+		"יזם": {
+			"en": "Entrepreneur",
+			"fr": "Entrepreneur",
+			"zh": "创业者",
+			"hi": "उद्यमी"
+		},
+		"יזמות": {
+			"en": "Entrepreneurship",
+			"fr": "Entrepreneuriat",
+			"zh": "创业",
+			"hi": "उद्यमिता"
+		},
+		"יח\"צ": {
+			"en": "PR (public relations)",
+			"ar": "علاقات عامة",
+			"ru": "Связи с общественностью (PR)",
+			"es": "Relaciones públicas",
+			"fr": "Relations publiques",
+			"zh": "公关",
+			"hi": "जनसंपर्क"
+		},
+		"יחסי אנוש": {
+			"en": "People skills",
+			"fr": "Relations humaines",
+			"zh": "人际交往",
+			"hi": "लोगों से मेलजोल"
+		},
+		"יחסי אנוש טובים": {
+			"en": "Good people skills",
+			"fr": "Bonnes relations humaines",
+			"zh": "良好的人际交往",
+			"hi": "लोगों से अच्छा मेलजोल"
+		},
+		"ייעוץ": {
+			"en": "Consulting",
+			"es": "Consultoría",
+			"fr": "Conseil",
+			"zh": "咨询",
+			"hi": "परामर्श"
+		},
+		"יציבות": {
+			"en": "Stability",
+			"fr": "Stabilité",
+			"zh": "稳定",
+			"hi": "स्थिरता"
+		},
+		"יצירת אמון": {
+			"en": "Building trust",
+			"fr": "Création de confiance",
+			"zh": "建立信任",
+			"hi": "भरोसा बनाना"
+		},
+		"יצירתיות": {
+			"en": "Creativity",
+			"ar": "الإبداع",
+			"ru": "креативность",
+			"fr": "Créativité",
+			"zh": "创造力",
+			"hi": "रचनात्मकता"
+		},
+		"כל הזמן": {
+			"en": "All the time",
+			"fr": "Tout le temps",
+			"zh": "随时",
+			"hi": "हर समय"
+		},
+		"כתיבה טכנית": {
+			"en": "Technical writing",
+			"ru": "Техническая документация",
+			"es": "Redacción técnica",
+			"fr": "Rédaction technique",
+			"zh": "技术写作",
+			"hi": "तकनीकी लेखन"
+		},
+		"כתיבה משפטית": {
+			"en": "Legal writing",
+			"ru": "Составление юридических текстов",
+			"es": "Redacción jurídica",
+			"fr": "Rédaction juridique",
+			"hi": "कानूनी लेखन"
+		},
+		"ליטוש": {
+			"en": "Polishing",
+			"fr": "Polissage",
+			"zh": "打磨抛光",
+			"hi": "पॉलिश करना"
+		},
+		"למידה מהירה": {
+			"en": "Fast learning",
+			"ru": "Быстрая обучаемость",
+			"fr": "Apprentissage rapide",
+			"zh": "快速学习",
+			"hi": "तेज़ी से सीखना"
+		},
+		"למידה מתמדת": {
+			"en": "Continuous learning",
+			"fr": "Apprentissage continu",
+			"zh": "持续学习",
+			"hi": "निरंतर सीखना"
+		},
+		"לפי הצורך": {
+			"en": "As needed",
+			"fr": "Selon les besoins",
+			"zh": "按需",
+			"hi": "ज़रूरत के अनुसार"
+		},
+		"לק ג'ל": {
+			"en": "Gel nail polish",
+			"fr": "Vernis gel",
+			"zh": "凝胶美甲",
+			"hi": "जेल नेल पॉलिश"
+		},
+		"מאפיינת UX": {
+			"en": "UX designer",
+			"fr": "Conceptrice UX",
+			"zh": "用户体验设计师",
+			"hi": "यूएक्स डिज़ाइनर"
+		},
+		"מארח": {
+			"en": "Host",
+			"ru": "Ведущий",
+			"fr": "Hôte",
+			"zh": "主持人",
+			"hi": "मेज़बान"
+		},
+		"מדידות": {
+			"en": "Measurements",
+			"fr": "Mesures",
+			"zh": "测量",
+			"hi": "माप लेना"
+		},
+		"מדריך טכנולוגי": {
+			"en": "Technology instructor",
+			"es": "Instructor de tecnología",
+			"fr": "Formateur en technologie",
+			"zh": "技术培训师",
+			"hi": "टेक्नोलॉजी प्रशिक्षक"
+		},
+		"מוביל": {
+			"en": "Mover",
+			"ar": "عامل نقل الأثاث",
+			"ru": "Перевозчик",
+			"es": "Transportista de mudanzas",
+			"fr": "Déménageur",
+			"zh": "搬家工人",
+			"hi": "सामान शिफ्ट करने वाला"
+		},
+		"מוביל טכני": {
+			"en": "Tech lead",
+			"fr": "Responsable technique",
+			"zh": "技术负责人",
+			"hi": "टेक्निकल लीड"
+		},
+		"מוביל צוותים": {
+			"en": "Team leader",
+			"fr": "Chef d'équipe",
+			"zh": "团队负责人",
+			"hi": "टीम लीडर"
+		},
+		"מוזיקה עם suno": {
+			"en": "Music with Suno",
+			"es": "Música con Suno",
+			"fr": "Musique avec Suno",
+			"zh": "用 Suno 制作音乐",
+			"hi": "Suno के साथ संगीत"
+		},
+		"מוכנות להנפקה": {
+			"en": "IPO readiness",
+			"es": "Preparación para salida a bolsa",
+			"fr": "Préparation à l'introduction en bourse",
+			"zh": "上市准备",
+			"hi": "IPO की तैयारी"
+		},
+		"מומחה GIS": {
+			"en": "GIS expert"
+		},
+		"מחקר ופיתוח": {
+			"en": "Research and development",
+			"fr": "Recherche et développement",
+			"zh": "研发",
+			"hi": "अनुसंधान और विकास"
+		},
+		"מיידי": {
+			"en": "Immediate",
+			"fr": "Immédiat",
+			"zh": "即时",
+			"hi": "तुरंत"
+		},
+		"מייסדת": {
+			"en": "Founder",
+			"ar": "مؤسِّسة",
+			"fr": "Fondatrice",
+			"zh": "创始人",
+			"hi": "संस्थापक"
+		},
+		"ממשל בינה מלאכותית": {
+			"en": "AI governance",
+			"ru": "Управление ИИ",
+			"es": "Gobernanza de la IA",
+			"fr": "Gouvernance de l'IA",
+			"zh": "人工智能治理",
+			"hi": "AI गवर्नेंस"
+		},
+		"ממשל נתונים": {
+			"en": "Data governance",
+			"fr": "Gouvernance des données",
+			"zh": "数据治理",
+			"hi": "डेटा गवर्नेंस"
+		},
+		"מנהל SOX וציות": {
+			"en": "SOX and compliance manager",
+			"fr": "Responsable SOX et conformité",
+			"zh": "SOX 与合规经理",
+			"hi": "SOX और अनुपालन प्रबंधक"
+		},
+		"מנהל תוכן": {
+			"en": "Content manager",
+			"fr": "Responsable de contenu",
+			"zh": "内容经理",
+			"hi": "कंटेंट मैनेजर"
+		},
+		"מנהלת קייטנות": {
+			"en": "Summer camp manager",
+			"ru": "Руководитель детских лагерей",
+			"fr": "Directrice de centres aérés",
+			"zh": "夏令营负责人",
+			"hi": "समर कैंप मैनेजर"
+		},
+		"מנכלית Event by Click": {
+			"en": "CEO of Event by Click",
+			"ar": "الرئيسة التنفيذية لـ Event by Click",
+			"fr": "PDG d'Event by Click",
+			"zh": "Event by Click 首席执行官",
+			"hi": "Event by Click की CEO"
+		},
+		"מסורת": {
+			"en": "Tradition",
+			"ar": "التقاليد",
+			"fr": "Tradition",
+			"zh": "传统",
+			"hi": "परंपरा"
+		},
+		"מעצב": {
+			"en": "Designer",
+			"hi": "डिज़ाइनर"
+		},
+		"מפתח": {
+			"en": "Developer"
+		},
+		"מפתח Svelte": {
+			"en": "Svelte developer"
+		},
+		"מפתח בקאנד": {
+			"en": "Backend developer",
+			"ar": "مطور واجهات خلفية",
+			"fr": "Développeur backend",
+			"zh": "后端开发人员",
+			"hi": "बैकएंड डेवलपर"
+		},
+		"מפתח ווב": {
+			"en": "Web developer",
+			"fr": "Développeur web",
+			"zh": "网页开发人员",
+			"hi": "वेब डेवलपर"
+		},
+		"מפתח מובייל": {
+			"en": "Mobile developer",
+			"ar": "مطور تطبيقات جوال",
+			"ru": "Разработчик мобильных приложений",
+			"fr": "Développeur mobile",
+			"zh": "移动开发人员",
+			"hi": "मोबाइल डेवलपर"
+		},
+		"מצוינות תפעולית": {
+			"en": "Operational excellence",
+			"ru": "Операционное совершенство",
+			"es": "Excelencia operativa",
+			"fr": "Excellence opérationnelle",
+			"zh": "卓越运营",
+			"hi": "परिचालन उत्कृष्टता"
+		},
+		"מקומיות": {
+			"en": "Being local",
+			"ar": "الانتماء المحلي",
+			"ru": "Местное, своё",
+			"es": "Lo local",
+			"fr": "Ancrage local",
+			"zh": "立足本地",
+			"hi": "स्थानीयता"
+		},
+		"מרחוק": {
+			"en": "Remote",
+			"fr": "À distance",
+			"zh": "远程",
+			"hi": "रिमोट"
+		},
+		"משאבי אנוש": {
+			"en": "Human resources",
+			"ar": "الموارد البشرية",
+			"ru": "Кадры (HR)",
+			"fr": "Ressources humaines",
+			"zh": "人力资源",
+			"hi": "मानव संसाधन"
+		},
+		"משווק": {
+			"en": "Marketer",
+			"fr": "Responsable marketing",
+			"zh": "营销人员",
+			"hi": "मार्केटर"
+		},
+		"משמעות חברתית": {
+			"en": "Social meaning",
+			"ar": "المعنى الاجتماعي",
+			"es": "Sentido social",
+			"fr": "Utilité sociale",
+			"zh": "社会意义",
+			"hi": "सामाजिक सार्थकता"
+		},
+		"משפט מנהלי": {
+			"en": "Administrative law",
+			"hi": "प्रशासनिक कानून"
+		},
+		"משרת אם": {
+			"en": "Parent-friendly hours",
+			"ar": "دوام ملائم للأهل",
+			"ru": "График, удобный для родителей",
+			"es": "Horario compatible con la crianza",
+			"fr": "Horaires adaptés aux parents",
+			"zh": "适合家长的工作时间",
+			"hi": "माता-पिता के अनुकूल समय"
+		},
+		"מתאמת גורמים": {
+			"en": "Stakeholder coordinator",
+			"ar": "منسقة بين الجهات",
+			"ru": "Координатор участников",
+			"fr": "Coordinatrice des parties prenantes",
+			"zh": "多方协调员",
+			"hi": "हितधारक समन्वयक"
+		},
+		"נגישות": {
+			"en": "Accessibility",
+			"fr": "Accessibilité",
+			"hi": "सुलभता"
+		},
+		"נגישות ו-WCAG": {
+			"en": "Accessibility and WCAG",
+			"ar": "إمكانية الوصول (WCAG)",
+			"hi": "सुलभता और WCAG"
+		},
+		"נגר": {
+			"en": "Carpenter",
+			"ru": "Столяр",
+			"fr": "Menuisier",
+			"zh": "木匠",
+			"hi": "बढ़ई"
+		},
+		"נגרות": {
+			"en": "Carpentry",
+			"fr": "Menuiserie",
+			"zh": "木工",
+			"hi": "बढ़ईगीरी"
+		},
+		"נהיגה באוטובוס": {
+			"en": "Bus driving",
+			"fr": "Conduite de bus",
+			"zh": "驾驶公交车",
+			"hi": "बस चलाना"
+		},
+		"ניהול": {
+			"en": "Management",
+			"fr": "Gestion",
+			"zh": "管理",
+			"hi": "प्रबंधन"
+		},
+		"ניהול וארגון רשימת באגים": {
+			"en": "Managing and organizing a bug list",
+			"fr": "Gestion et organisation de la liste des bugs",
+			"zh": "管理和整理缺陷列表",
+			"hi": "बग सूची का प्रबंधन"
+		},
+		"ניהול חשבונות": {
+			"en": "Bookkeeping",
+			"ar": "مسك الدفاتر",
+			"es": "Teneduría de libros",
+			"fr": "Tenue de comptes",
+			"zh": "簿记",
+			"hi": "बहीखाता"
+		},
+		"ניהול כבלים": {
+			"en": "Cable management",
+			"ru": "Укладка кабелей",
+			"es": "Organización de cables",
+			"fr": "Gestion des câbles",
+			"zh": "线缆整理",
+			"hi": "केबल प्रबंधन"
+		},
+		"ניהול תהליכים": {
+			"en": "Process management",
+			"hi": "प्रक्रिया प्रबंधन"
+		},
+		"ניטור": {
+			"en": "Monitoring",
+			"fr": "Surveillance (monitoring)",
+			"zh": "监控",
+			"hi": "मॉनिटरिंग"
+		},
+		"ניקיון": {
+			"en": "Cleaning",
+			"fr": "Ménage",
+			"zh": "清洁",
+			"hi": "सफ़ाई"
+		},
+		"ניתוחים סטטיסטיים- SPSS": {
+			"en": "Statistical analysis (SPSS)",
+			"fr": "Analyses statistiques (SPSS)",
+			"zh": "统计分析（SPSS）",
+			"hi": "सांख्यिकीय विश्लेषण (SPSS)"
+		},
+		"סאונד": {
+			"en": "Sound",
+			"fr": "Son",
+			"zh": "音响",
+			"hi": "साउंड"
+		},
+		"סאונד דיגיטלי": {
+			"en": "Digital sound",
+			"fr": "Son numérique",
+			"zh": "数字音频",
+			"hi": "डिजिटल साउंड"
+		},
+		"סבתא שלי": {
+			"en": "My grandmother",
+			"fr": "Ma grand-mère",
+			"zh": "我的奶奶",
+			"hi": "मेरी दादी"
+		},
+		"סדר": {
+			"en": "Order",
+			"ar": "نظام",
+			"fr": "Ordre",
+			"zh": "秩序",
+			"hi": "व्यवस्था"
+		},
+		"סוולט": {
+			"en": "Svelte",
+			"ar": "Svelte",
+			"zh": "Svelte",
+			"hi": "Svelte"
+		},
+		"סוולטקיט": {
+			"en": "SvelteKit",
+			"ar": "SvelteKit",
+			"ru": "SvelteKit",
+			"fr": "SvelteKit",
+			"zh": "SvelteKit",
+			"hi": "SvelteKit"
+		},
+		"סמים": {
+			"en": "Drugs",
+			"fr": "Drogues",
+			"zh": "毒品",
+			"hi": "नशीले पदार्थ"
+		},
+		"סקירת קוד": {
+			"en": "Code review"
+		},
+		"עבודה אופליין": {
+			"en": "Working offline",
+			"hi": "ऑफ़लाइन काम"
+		},
+		"עבודה עם עץ": {
+			"en": "Woodworking",
+			"fr": "Travail du bois",
+			"zh": "木工制作",
+			"hi": "लकड़ी का काम"
+		},
+		"עבודת יד": {
+			"en": "Handmade work",
+			"es": "Trabajo hecho a mano",
+			"fr": "Fait main",
+			"zh": "手工制作",
+			"hi": "हस्तकला"
+		},
+		"עבודת צוות": {
+			"en": "Teamwork",
+			"fr": "Travail d'équipe",
+			"zh": "团队合作",
+			"hi": "टीमवर्क"
+		},
+		"עומק אנושי": {
+			"en": "Human depth",
+			"ar": "عمق إنساني",
+			"fr": "Profondeur humaine",
+			"zh": "人性深度",
+			"hi": "मानवीय गहराई"
+		},
+		"עיבוד טקסט": {
+			"en": "Text processing",
+			"fr": "Traitement de texte",
+			"zh": "文本处理",
+			"hi": "टेक्स्ट प्रोसेसिंग"
+		},
+		"עיצוב ויזואליזציית נתונים": {
+			"en": "Data visualization design",
+			"ar": "تصميم العرض المرئي للبيانات",
+			"fr": "Conception de visualisations de données",
+			"zh": "数据可视化设计",
+			"hi": "डेटा विज़ुअलाइज़ेशन डिज़ाइन"
+		},
+		"עצמאית": {
+			"en": "Self-employed",
+			"ar": "عمل مستقل",
+			"ru": "Самозанятость",
+			"fr": "À son compte",
+			"zh": "独立从业",
+			"hi": "स्वरोज़गार"
+		},
+		"ערבוב בטון": {
+			"en": "Mixing concrete",
+			"ru": "Замешивание бетона",
+			"es": "Mezcla de concreto",
+			"fr": "Malaxage du béton",
+			"zh": "搅拌混凝土",
+			"hi": "कंक्रीट मिलाना"
+		},
+		"עריכה": {
+			"en": "Editing",
+			"hi": "संपादन"
+		},
+		"עריכת וידאו": {
+			"en": "Video editing",
+			"fr": "Montage vidéo",
+			"zh": "视频剪辑",
+			"hi": "वीडियो एडिटिंग"
+		},
+		"פגישות זום": {
+			"en": "Zoom meetings",
+			"fr": "Réunions Zoom",
+			"zh": "Zoom 会议",
+			"hi": "ज़ूम मीटिंग"
+		},
+		"פוטושופ": {
+			"en": "Photoshop",
+			"ar": "Photoshop",
+			"ru": "Photoshop",
+			"fr": "Photoshop",
+			"zh": "Photoshop",
+			"hi": "Photoshop"
+		},
+		"פיתוח מקצה לקצה (SDLC)": {
+			"en": "End-to-end development (SDLC)",
+			"fr": "Développement de bout en bout (SDLC)",
+			"zh": "端到端开发（SDLC）",
+			"hi": "एंड-टू-एंड डेवलपमेंट (SDLC)"
+		},
+		"פיתוח עסקי": {
+			"en": "Business development",
+			"hi": "बिज़नेस डेवलपमेंट"
+		},
+		"פסיכואנליזה": {
+			"en": "Psychoanalysis",
+			"ar": "التحليل النفسي",
+			"fr": "Psychanalyse",
+			"zh": "精神分析",
+			"hi": "मनोविश्लेषण"
+		},
+		"פסיכואנליטיקאי": {
+			"en": "Psychoanalyst",
+			"fr": "Psychanalyste",
+			"zh": "精神分析师",
+			"hi": "मनोविश्लेषक"
+		},
+		"צביעת עץ": {
+			"en": "Painting wood",
+			"fr": "Peinture sur bois",
+			"zh": "木材上漆",
+			"hi": "लकड़ी की रंगाई"
+		},
+		"צניעות": {
+			"en": "Modesty",
+			"fr": "Modestie",
+			"zh": "谦逊",
+			"hi": "विनम्रता"
+		},
+		"קשרי ארגונים": {
+			"en": "Relations with organizations",
+			"ar": "العلاقات مع المؤسسات",
+			"ru": "Связи с организациями",
+			"es": "Relaciones con organizaciones",
+			"fr": "Relations avec les organisations",
+			"zh": "与各组织的联络",
+			"hi": "संगठनों से संपर्क"
+		},
+		"קשרי עסקים מקומיים": {
+			"en": "Local business relations",
+			"ar": "العلاقات مع المصالح التجارية المحلية",
+			"ru": "Связи с местным бизнесом",
+			"es": "Relaciones con negocios locales",
+			"fr": "Relations avec les commerces locaux",
+			"zh": "与本地商家的联络",
+			"hi": "स्थानीय व्यवसायों से संपर्क"
+		},
+		"ראיונות משתמשים": {
+			"en": "User interviews",
+			"hi": "यूज़र इंटरव्यू"
+		},
+		"ראיית חשבון": {
+			"en": "Certified accounting",
+			"ar": "المحاسبة القانونية",
+			"ru": "Аудит и бухгалтерский учёт",
+			"es": "Contaduría pública",
+			"fr": "Expertise comptable",
+			"zh": "注册会计",
+			"hi": "चार्टर्ड अकाउंटेंसी"
+		},
+		"רגולציה": {
+			"en": "Regulation",
+			"ar": "الأنظمة والامتثال",
+			"fr": "Réglementation",
+			"hi": "विनियमन"
+		},
+		"רגישות": {
+			"en": "Sensitivity",
+			"ar": "حساسية",
+			"ru": "Чуткость",
+			"es": "Sensibilidad",
+			"fr": "Sensibilité",
+			"zh": "细腻体贴",
+			"hi": "संवेदनशीलता"
+		},
+		"ריקוד": {
+			"en": "Dance",
+			"ar": "الرقص",
+			"ru": "Танцы",
+			"fr": "Danse",
+			"zh": "舞蹈",
+			"hi": "नृत्य"
+		},
+		"רעות": {
+			"en": "Camaraderie",
+			"ar": "رفقة",
+			"fr": "Camaraderie",
+			"zh": "情谊",
+			"hi": "साथीपन"
+		},
+		"שוקולטייר": {
+			"en": "Chocolatier",
+			"fr": "Chocolatier",
+			"zh": "巧克力师",
+			"hi": "चॉकलेट बनाना"
+		},
+		"שותפות הוגנת": {
+			"en": "Fair partnership",
+			"es": "Colaboración justa",
+			"fr": "Partenariat équitable",
+			"zh": "公平合作",
+			"hi": "निष्पक्ष साझेदारी"
+		},
+		"שחקן": {
+			"en": "Actor",
+			"fr": "Acteur",
+			"zh": "演员",
+			"hi": "अभिनेता"
+		},
+		"שידרוג": {
+			"he": "שדרוג",
+			"en": "Upgrading",
+			"ar": "تطوير وتحسين",
+			"ru": "Улучшение",
+			"es": "Mejora",
+			"fr": "Amélioration",
+			"zh": "升级提升",
+			"hi": "बेहतरी"
+		},
+		"שיווק": {
+			"en": "Marketing",
+			"hi": "मार्केटिंग"
+		},
+		"שיווק ממומן בפייסבוק אינסטגרם טיקטוק": {
+			"en": "Paid marketing on Facebook, Instagram and TikTok",
+			"es": "Publicidad pagada en Facebook, Instagram y TikTok",
+			"fr": "Publicité payante sur Facebook, Instagram et TikTok",
+			"zh": "Facebook、Instagram 和 TikTok 付费推广",
+			"hi": "फ़ेसबुक, इंस्टाग्राम और टिकटॉक पर पेड मार्केटिंग"
+		},
+		"שימור לקוחות": {
+			"en": "Customer retention",
+			"fr": "Fidélisation des clients",
+			"zh": "客户维系",
+			"hi": "ग्राहक बनाए रखना"
+		},
+		"שימוש בכלי עבודה": {
+			"en": "Using hand tools",
+			"ar": "استخدام عُدّة العمل",
+			"ru": "Работа с инструментами",
+			"es": "Uso de herramientas",
+			"fr": "Utilisation d'outils",
+			"zh": "使用工具",
+			"hi": "औज़ारों का इस्तेमाल"
+		},
+		"שינוע": {
+			"en": "Transporting goods",
+			"ar": "نقل البضائع",
+			"ru": "Перевозка грузов",
+			"es": "Transporte de mercancías",
+			"fr": "Transport de marchandises",
+			"zh": "货物运输",
+			"hi": "माल ढुलाई"
+		},
+		"שירות לקוחות": {
+			"en": "Customer service",
+			"ar": "خدمة العملاء",
+			"ru": "Обслуживание клиентов",
+			"es": "Atención al cliente",
+			"fr": "Service client",
+			"zh": "客户服务",
+			"hi": "ग्राहक सेवा"
+		},
+		"שיתופי פעולה": {
+			"en": "Collaborations",
+			"ar": "التعاون والشراكات",
+			"ru": "Сотрудничество",
+			"es": "Colaboraciones",
+			"fr": "Collaborations",
+			"zh": "合作",
+			"hi": "सहयोग"
+		},
+		"שלום ואהבה": {
+			"en": "Peace and love",
+			"fr": "Paix et amour",
+			"zh": "和平与爱",
+			"hi": "शांति और प्रेम"
+		},
+		"שלמות": {
+			"en": "Perfection",
+			"ar": "الكمال",
+			"ru": "Совершенство",
+			"es": "Perfección",
+			"fr": "Perfection",
+			"zh": "完美",
+			"hi": "परिपूर्णता"
+		},
+		"שף": {
+			"en": "Chef",
+			"fr": "Chef cuisinier",
+			"zh": "厨师",
+			"hi": "शेफ़"
+		},
+		"תחזוקה": {
+			"en": "Maintenance",
+			"ru": "Техническое обслуживание",
+			"fr": "Maintenance",
+			"zh": "维护",
+			"hi": "रखरखाव"
+		},
+		"תיאום": {
+			"en": "Coordination",
+			"fr": "Coordination",
+			"zh": "协调",
+			"hi": "समन्वय"
+		},
+		"תיקון אינסטלציה": {
+			"en": "Plumbing repairs",
+			"fr": "Réparations de plomberie",
+			"zh": "水管维修",
+			"hi": "प्लंबिंग की मरम्मत"
+		},
+		"תיקון מחשבים": {
+			"en": "Computer repair",
+			"fr": "Réparation d'ordinateurs",
+			"zh": "电脑维修",
+			"hi": "कंप्यूटर की मरम्मत"
+		},
+		"תיקון מחשבים נייחים": {
+			"en": "Desktop computer repair"
+		},
+		"תכנון הנדסי": {
+			"en": "Engineering design",
+			"ar": "التصميم الهندسي",
+			"es": "Diseño de ingeniería",
+			"fr": "Conception technique",
+			"zh": "工程设计",
+			"hi": "इंजीनियरिंग डिज़ाइन"
+		},
+		"תכנון כבישים": {
+			"en": "Road planning",
+			"ru": "Проектирование дорог",
+			"es": "Planificación de carreteras",
+			"fr": "Conception de routes",
+			"hi": "सड़क योजना"
+		},
+		"תמיכה טכנית": {
+			"en": "Technical support",
+			"fr": "Support technique",
+			"zh": "技术支持",
+			"hi": "तकनीकी सहायता"
+		},
+		"תסריטאות": {
+			"en": "Screenwriting",
+			"ru": "Сценарное мастерство",
+			"es": "Escritura de guiones",
+			"fr": "Écriture de scénarios",
+			"zh": "编剧",
+			"hi": "पटकथा लेखन"
+		},
+		"תקשורת ציבורית": {
+			"en": "Public communications",
+			"ar": "التواصل مع الجمهور",
+			"es": "Comunicación pública",
+			"hi": "सार्वजनिक संचार"
+		}
+	}
+}

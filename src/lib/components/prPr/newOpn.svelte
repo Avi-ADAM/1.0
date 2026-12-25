@@ -8,11 +8,11 @@
    *     "open for partners" board uses (`OpenMissionCard`).
    *
    * The previous version filtered and localized inside `onMount`, mutating the
-   * `omiData` prop: data that arrived after mount was never filtered, and
-   * `langAdjast` threw on nodes whose skills carry no `localizations` (which is
-   * every node `getProjectMissions` returns). Both are derivations now.
+   * `omiData` prop: data that arrived after mount was never filtered. Both are
+   * derivations now.
    */
   import { t, locale } from '$lib/translations';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import Tile from '$lib/celim/tile.svelte';
@@ -114,7 +114,7 @@
             <small class="text-sm text-barbi lg:text-xl">{$t('project.newOpn.requireSkills')}</small>
             <div class="flex flex-wrap items-center justify-center gap-1 rounded border border-gold p-2 lg:p-4">
               {#each skills as skill (skill.id)}
-                <Tile sm={wid > 555} big={wid > 555} pink={true} word={skill.attributes?.skillName} />
+                <Tile sm={wid > 555} big={wid > 555} pink={true} word={vocabLabel(skill, 'skillName', $locale)} />
               {/each}
             </div>
           </div>
@@ -125,7 +125,7 @@
             <small class="text-sm text-barbi lg:text-xl">{$t('project.newOpn.requiredRoles')}</small>
             <div class="flex flex-wrap items-center justify-center gap-1 rounded border border-gold p-2 lg:p-4">
               {#each roles as rol (rol.id)}
-                <Tile sm={wid > 555} big={wid > 555} wow={true} word={rol.attributes?.roleDescription} />
+                <Tile sm={wid > 555} big={wid > 555} wow={true} word={vocabLabel(rol, 'roleDescription', $locale)} />
               {/each}
             </div>
           </div>
@@ -136,7 +136,7 @@
             <small class="text-sm text-barbi lg:text-xl">{$t('project.newOpn.requiredWW')}</small>
             <div class="flex flex-wrap items-center justify-center gap-1 rounded border border-gold p-2 lg:p-4">
               {#each workWays as ww (ww.id)}
-                <Tile bg="gold" sm={wid > 555} big={wid > 555} word={ww.attributes?.workWayName} />
+                <Tile bg="gold" sm={wid > 555} big={wid > 555} word={vocabLabel(ww, 'workWayName', $locale)} />
               {/each}
             </div>
           </div>

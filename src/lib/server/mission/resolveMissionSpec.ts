@@ -17,6 +17,7 @@
 
 import { matchCategory } from '$lib/embed/matcher.js';
 import type { MatchResult } from '$lib/embed/matcher.js';
+import { findVocabByName } from '$lib/server/translation/vocabMap.js';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -169,6 +170,9 @@ async function createVocabEntry(
   }
 }
 
+/** The field that names a row, by vector namespace. */
+const NAME_FIELD = { skills: 'skillName', roles: 'roleDescription', work_ways: 'workWayName', vallues: 'valueName' } as const;
+
 // ── Resolve one category ───────────────────────────────────────────────────────
 
 async function resolveCategory(
@@ -181,13 +185,21 @@ async function resolveCategory(
     return { ids: [], resolved: [], suggestions: [], newlyCreated: [], unresolved: [] };
   }
 
-  const results = await safeMatchCategory(inputs, namespace);
+  // The same name in any of the site's languages is the catalogue's own entry;
+  // only the rest needs the semantic match.
+  const same = await Promise.all(inputs.map((input) => findVocabByName(NAME_FIELD[namespace], input, fetchFn)));
+  const exact: MatchResult[] = inputs.flatMap((input, i) =>
+    same[i] ? [{ input, status: 'matched' as const, existingId: same[i].id, existingLabel: same[i].label, similarity: 1 }] : []
+  );
+  const rest = inputs.filter((_, i) => !same[i]);
+  const near = rest.length ? await safeMatchCategory(rest, namespace) : [];
+  const results = near && [...exact, ...near];
   const resolved: ResolvedTerm[] = [];
   const suggestions: MatchResult[] = [];
   const newlyCreated: string[] = [];
   const unresolved: string[] = [];
 
-  const toProcess = results ?? inputs.map((input) => ({ input, status: 'new' as const }));
+  const toProcess = results ?? [...exact, ...rest.map((input) => ({ input, status: 'new' as const }))];
 
   for (const r of toProcess) {
     if (r.status === 'matched' && r.existingId) {

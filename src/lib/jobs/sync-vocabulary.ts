@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
 import { embedBatch } from '../embed/gemini-embeddings';
 import { upsertVectors, fetchExistingIds, type VocabNamespace } from '../embed/pinecone';
+import reviewed from '../server/translation/vocabReviewed.json';
 
 // process.env (not $env) — this file also runs standalone via `npx tsx`.
 // STRAPI_URL is the runtime address (internal docker net on the VPS); VITE_URL is the dev fallback.
@@ -47,11 +48,16 @@ function saveCache(namespace: VocabNamespace, entries: CacheEntry[]) {
 
 // ─── Localization helper ──────────────────────────────────────────────────────
 
+// Strapi no longer gets new localizations (PLAN_UGC_TRANSLATION §19), so the
+// Hebrew and English of a name come from the reviewed list too.
+const REVIEWED = reviewed.names as Record<string, { he?: string; en?: string }>;
+
 type Localized = { data: { attributes: Record<string, string> }[] };
 
 function allLocales(primary: string, localizations: Localized | undefined, field: string): string[] {
     const extras = localizations?.data.map(l => l.attributes[field]).filter(Boolean) ?? [];
-    return [...new Set([primary, ...extras])].filter(s => s?.trim());
+    const known = REVIEWED[primary?.trim()];
+    return [...new Set([primary, ...extras, known?.he ?? '', known?.en ?? ''])].filter(s => s?.trim());
 }
 
 // ─── Types ────────────────────────────────────────────────────────────────────

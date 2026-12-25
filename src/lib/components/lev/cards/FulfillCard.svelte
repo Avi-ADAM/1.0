@@ -19,6 +19,7 @@
    *     the void (handOffFulfillmentAct).
    */
   import { t, isRtl, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { toast } from 'svelte-sonner';
@@ -276,7 +277,7 @@
       <p class="rounded-lg bg-amber-100 p-2 text-sm text-amber-900">
         {buble.openToAll
           ? $t('lev.fulfill.openToAll')
-          : $t('lev.fulfill.openToRole', { role: buble.roleName || $t('lev.fulfill.yourRole') })}
+          : $t('lev.fulfill.openToRole', { role: vocabName(buble.roleName, $locale) || $t('lev.fulfill.yourRole') })}
       </p>
     {:else if buble.missionName}
       <p class="text-xs text-gray-500 dark:text-gray-400">{$t('lev.fulfill.inMission', { mission: buble.missionName })}</p>

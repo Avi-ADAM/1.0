@@ -2,6 +2,8 @@
  import { nameOf } from '$lib/translation/memberName';
  import { lang } from '$lib/stores/lang.js'
  import { t } from '$lib/translations';
+ import { vocabLabel } from '$lib/translation/vocab.svelte';
+ import { isHiddenRow } from '$lib/translation/vocabHidden';
   import { onMount } from 'svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
   let { userId, onProj } = $props();
@@ -23,6 +25,10 @@ let fmm = $state([]);
 let ur = $state([]);
 let val = $state([]);
 let mash = $state([])
+// The same hidden names, behind the same button, as on the profile page.
+let showHidden = $state(false);
+/** @param {any[]} rows @param {string} field */
+const shown = (rows, field) => (showHidden ? rows : rows.filter((r) => !isHiddenRow(r, field)));
 let error1 = null;
 
     onMount(async () => {
@@ -58,42 +64,10 @@ let error1 = null;
         fmm = fmm
             ur =  user.tafkidims.data;
               val = user.vallues.data;
-            if ($lang == "he"){
-              for (let i = 0; i < val.length; i++){
-                if (val[i].attributes.localizations.data.length > 0){
-                val[i].attributes.valueName = val[i].attributes.localizations.data[0].attributes.valueName
-                }
-              }
-            }
-            val = val
             uskill = user.skills.data;
-              if ($lang == "he"){
-              for (let i = 0; i < uskill.length; i++){
-                if (uskill[i].attributes.localizations.data.length > 0){
-                uskill[i].attributes.skillName = uskill[i].attributes.localizations.data[0].attributes.skillName
-                }
-              }
-            }       
-            uskill = uskill   
             ur = user.tafkidims.data;
-                        if ($lang == "he"){
-              for (let i = 0; i < ur.length; i++){
-                if (ur[i].attributes.localizations.data.length > 0){
-                ur[i].attributes.roleDescription = ur[i].attributes.localizations.data[0].attributes.roleDescription
-                }
-              }
-            }
-            ur = ur
             mash = user.sps.data;
             uww = user.work_ways.data;  
-            if ($lang == "he"){
-              for (let i = 0; i < uww.length; i++){
-                if (uww[i].attributes.localizations.data.length > 0){
-                uww[i].attributes.workWayName = uww[i].attributes.localizations.data[0].attributes.workWayName
-                }
-              }
-            }    
-              uww = uww
               if (user.profilePic.data !=null){
             srcU =user.profilePic.data.attributes.formats.thumbnail.url
             srcU =user.profilePic.data.attributes.formats.small.url
@@ -118,6 +92,13 @@ let viewBox="460 0 1000 1080"//1450
 
 
   </script>
+{#snippet hiddenToggle(rows, field)}
+  {#if rows.some((r) => isHiddenRow(r, field))}
+    <button type="button" class="text-barbi underline my-1" style="font-size:18px;" aria-expanded={showHidden} onclick={() => (showHidden = !showHidden)}>
+      {showHidden ? $t('lev.hevel.hideHidden') : $t('lev.hevel.showHidden')}
+    </button>
+  {/if}
+{/snippet}
  <span style=" position:absolute;
         height:100vh;
         width:100vw; top:0; left:0; z-index:-1;" bind:clientHeight="{h}" bind:clientWidth="{w}"></span>
@@ -139,8 +120,9 @@ let viewBox="460 0 1000 1080"//1450
   <div class="  h-full  max-w-full flex-row  bg-gradient-to-br from-gra via-grb via-gr-c via-grd to-gre" style="padding: 0 10px; text-align:center;  border-radius:50%; border: 2px solid var(--gold);" >
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.skills')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
-    {#each uskill as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.skillName}</span>
+    {@render hiddenToggle(uskill, 'skillName')}
+    {#each shown(uskill, 'skillName') as dat, i}
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'skillName', $lang)}</span>
        {/each}
       </div>
       </div>
@@ -149,8 +131,9 @@ let viewBox="460 0 1000 1080"//1450
   <div class="  h-full  max-w-full flex-row bg-gradient-to-br from-gra via-grb via-gr-c via-grd to-gre " style="padding: 0 10px;  text-align:center;  border-radius:50%; border: 2px solid var(--gold);" >
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.roles')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
-    {#each ur as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.roleDescription}</span>
+    {@render hiddenToggle(ur, 'roleDescription')}
+    {#each shown(ur, 'roleDescription') as dat, i}
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'roleDescription', $lang)}</span>
        {/each}
       </div>
       </div>
@@ -171,8 +154,9 @@ let viewBox="460 0 1000 1080"//1450
   <div class="  h-full  max-w-full flex-row bg-gradient-to-br from-gra via-grb via-gr-c via-grd to-gre " style="padding: 0 10px; text-align:center;  border-radius:50%; border: 2px solid var(--gold);" >
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.waysOfCreation')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
-    {#each uww as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.workWayName}</span>
+    {@render hiddenToggle(uww, 'workWayName')}
+    {#each shown(uww, 'workWayName') as dat, i}
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'workWayName', $lang)}</span>
        {/each}
       </div>
       </div>
@@ -181,8 +165,9 @@ let viewBox="460 0 1000 1080"//1450
   <div class="  h-full  max-w-full flex-row bg-gradient-to-br from-gra via-grb via-gr-c via-grd to-gre " style="padding: 0 10px;  text-align:center;  border-radius:50%; border: 2px solid var(--gold);" >
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.values')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
-    {#each val as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.valueName}</span>
+    {@render hiddenToggle(val, 'valueName')}
+    {#each shown(val, 'valueName') as dat, i}
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabLabel(dat, 'valueName', $lang)}</span>
        {/each}
       </div>
       </div>

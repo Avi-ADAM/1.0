@@ -2,6 +2,7 @@
   import { nameOf } from '$lib/translation/memberName';
   import Money from '$lib/components/money/Money.svelte';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { t } from '$lib/translations';
   import MissionDetailsModal from './MissionDetailsModal.svelte';
   import CostShapePicker from './CostShapePicker.svelte';
@@ -97,16 +98,6 @@
     });
   }
 
-  function localized<T extends Record<string, unknown>>(
-    attrs: T & { localizations?: { data?: Array<{ attributes: Record<string, unknown> }> } },
-    key: string
-  ): string {
-    if ($lang === 'he' && attrs.localizations?.data?.[0]) {
-      return String(attrs.localizations.data[0].attributes[key] ?? '');
-    }
-    return String(attrs[key] ?? '');
-  }
-
   function hydrateFromTemplate(i: number, value: string) {
     const v = value.trim();
     if (!v) return;
@@ -116,13 +107,13 @@
     if (!template) return;
     const attrs = template.attributes;
     const skills = (attrs.skills?.data || []).map((s) =>
-      localized(s.attributes, 'skillName')
+      vocabLabel(s, 'skillName', $lang)
     );
     const roles = (attrs.tafkidims?.data || []).map((r) =>
-      localized(r.attributes, 'roleDescription')
+      vocabLabel(r, 'roleDescription', $lang)
     );
     const workways = (attrs.work_ways?.data || []).map((w) =>
-      localized(w.attributes, 'workWayName')
+      vocabLabel(w, 'workWayName', $lang)
     );
     const descripRich = attrs.descrip || '';
 

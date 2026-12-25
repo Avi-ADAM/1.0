@@ -2,7 +2,8 @@
   import { isRtl, t } from '$lib/translations';
   import { page } from '$app/state';
   import { lang } from '$lib/stores/lang.js';
-  import { sendToSer } from '$lib/send/sendToSer.js';
+  import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
   import { executeAction } from '$lib/client/actionClient.js';
   import { invalidateAll } from '$app/navigation';
   import MultiSelect from 'svelte-multiselect';
@@ -48,13 +49,7 @@
   // Values selection
   let allVallues = $state([]);
 
-  function localizedVallueName(v) {
-    if ($lang === 'he') {
-      const loc = v.attributes.localizations?.data?.[0]?.attributes?.valueName;
-      if (loc) return loc;
-    }
-    return v.attributes.valueName;
-  }
+  const localizedVallueName = (v) => vocabLabel(v, 'valueName', $lang);
 
   let selectedVallueNames = $state(
     (projectBase?.vallues?.data ?? []).map(localizedVallueName)
@@ -255,7 +250,10 @@
   // merge needs history (`baseline`) — it writes a newer version *into* local
   // state only where the member had not touched it.
   $effect(() => {
-    const theirs = fromBase(projectBase);
+    // Only a new version of the rikma re-runs this: the names of its values are
+    // also read here, and those changing language is nobody's edit.
+    void projectBase;
+    const theirs = untrack(() => fromBase(projectBase));
     untrack(() => {
       const r = mergeRemote(baseline, current(), theirs, MERGE_FIELDS);
       baseline = theirs;
@@ -282,15 +280,8 @@
 
   onMount(async () => {
     try {
-      const res = await sendToSer({}, 'getAllVallues', 0, 0, false, fetch);
-      let vallues = res?.data?.vallues?.data ?? [];
-      if ($lang === 'he') {
-        vallues = vallues.map((v) => {
-          const loc = v.attributes.localizations?.data?.[0]?.attributes?.valueName;
-          return loc ? { ...v, attributes: { ...v.attributes, valueName: loc } } : v;
-        });
-      }
-      allVallues = vallues;
+      const res = await fetch(`/api/vocab/list?kind=vallues&lang=${$lang}`).then((r) => r.json());
+      allVallues = res?.data ?? [];
     } catch (e) {
       console.error('Failed to load vallues', e);
     }
@@ -304,9 +295,9 @@
       // allVallues not loaded yet — keep original to avoid wiping the relation
       return originalVallueIds;
     }
-    return names
-      .map((name) => allVallues.find((v) => v.attributes.valueName === name)?.id)
-      .filter(Boolean);
+    // The rikma's own rows first, so a value it already has stays the same row.
+    const rows = [...(projectBase?.vallues?.data ?? []), ...allVallues];
+    return names.map((name) => findVocabRow(rows, 'valueName', name, $lang)?.id).filter(Boolean);
   }
 
   async function handleUpload(event) {
@@ -624,7 +615,7 @@
       <MultiSelect
         disabled={locked('vallues')}
         bind:selected={selectedVallueNames}
-        options={allVallues.map((v) => v.attributes.valueName)}
+        options={allVallues.filter((v) => !isHiddenRow(v, 'valueName')).map((v) => v.attributes.valueName)}
         placeholder={$t('project.editDetails.addValue')}
         --sms-li-selected-bg="var(--barbi-pink)"
         outerDivClass="!bg-surface2 !text-surfaceInk !border-surfaceLine"

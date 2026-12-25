@@ -10,6 +10,7 @@
  *   name, pubdes, prides, newFlink, newWlink, timtoM, vallueadd, vallueles, pic
  */
 
+import { vocabNames } from '$lib/server/translation/vocabMap.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { effectiveLicense, isDelayedLicense } from '$lib/codeLicense/codeLicense.js';
 import { readIdentity, type Run } from '$lib/server/rikmaIdentity/identity.js';
@@ -213,7 +214,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
           fieldLabel: KIND_LABELS.playbook,
           currentValue: String(d.playbookDoc?.data?.attributes?.body ?? ''),
           newValue: String(d.newPlaybook ?? ''),
-          roleName: d.playbookRole?.data?.attributes?.roleDescription ?? null,
+          roleName: (await vocabNames([d.playbookRole?.data], 'roleDescription', context.lang, context.fetch as typeof fetch))[0] ?? null,
           rounds: await roundsOf(),
         },
         updateStrategy: { type: 'none' },
@@ -260,15 +261,14 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
     case 'vallueadd': {
       const adding: any[] = decAttrs.valluesadd?.data ?? [];
-      newValue = adding.map((v: any) => v.attributes?.valueName ?? v.id).join(', ');
+      newValue = (await vocabNames(adding, 'valueName', context.lang, context.fetch as typeof fetch)).join(', ');
       currentValue = '';
       break;
     }
 
     case 'vallueles': {
       const removing: any[] = decAttrs.valluesles?.data ?? [];
-      const removing_names = removing.map((v: any) => v.attributes?.valueName ?? v.id).join(', ');
-      currentValue = removing_names;
+      currentValue = (await vocabNames(removing, 'valueName', context.lang, context.fetch as typeof fetch)).join(', ');
       newValue = '';  // removing → no "new" value
       break;
     }

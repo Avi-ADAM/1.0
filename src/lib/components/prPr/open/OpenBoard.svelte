@@ -11,7 +11,8 @@
    * Proposals still awaiting a vote (`pendms`, `pmashes`) are a separate,
    * opt-in section — they are not yet open to anyone outside the rikma.
    */
-  import { t, isRtl } from '$lib/translations';
+  import { t, locale, isRtl } from '$lib/translations';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { htmlExcerpt } from '$lib/text/htmlExcerpt';
   import { page } from '$app/state';
   import { openCardId } from '$lib/moach/createdHref';
@@ -62,9 +63,9 @@
       a.name,
       htmlExcerpt(a.descrip, 4000),
       htmlExcerpt(a.hearotMeyuchadot, 2000),
-      ...(a.skills?.data ?? []).map((s) => s.attributes?.skillName),
-      ...(a.tafkidims?.data ?? []).map((r) => r.attributes?.roleDescription),
-      ...(a.work_ways?.data ?? []).map((w) => w.attributes?.workWayName)
+      ...(a.skills?.data ?? []).map((s) => vocabLabel(s, 'skillName', $locale)),
+      ...(a.tafkidims?.data ?? []).map((r) => vocabLabel(r, 'roleDescription', $locale)),
+      ...(a.work_ways?.data ?? []).map((w) => vocabLabel(w, 'workWayName', $locale))
     ]
       .filter(Boolean)
       .join(' ')

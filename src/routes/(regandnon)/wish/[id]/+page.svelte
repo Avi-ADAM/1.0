@@ -7,6 +7,7 @@
   import { executeAction } from '$lib/client/actionClient';
   import { toast } from 'svelte-sonner';
   import { t, locale } from '$lib/translations';
+  import { primeVocab, vocabName } from '$lib/translation/vocab.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import SharePrompt from '$lib/components/share/SharePrompt.svelte';
   import { jsonLdBody } from '$lib/seo/jsonLd.js';
@@ -14,6 +15,7 @@
 
   /** @type {{ data: { wish: any | null; proposalsCount: number; myProposals: any[]; uid: string | null; isLoggedIn: boolean; loadOk: boolean } }} */
   let { data } = $props();
+  primeVocab(() => data.vocab);
   const fmtMoney = useFormatMoney();
 
   const isLoggedIn = $derived(!!data?.isLoggedIn);
@@ -139,7 +141,7 @@
   const OPEN_MISSIONS = $derived(MISSIONS.filter((m) => !m.taken && !m.off));
   const OPEN_RESOURCES = $derived(RESOURCES.filter((r) => !r.taken && !r.off));
   const VALUES = $derived(
-    data?.wish ? (data.wish.values ?? []) : MOCK_VALUES
+    data?.wish ? [...new Set((data.wish.values ?? []).map((v) => vocabName(v, $locale)))] : MOCK_VALUES
   );
 
   const SUPPORTERS = $derived([

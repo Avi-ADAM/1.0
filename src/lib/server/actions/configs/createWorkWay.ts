@@ -10,6 +10,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { workWayName } = params;
@@ -24,6 +25,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const created = res?.data?.createWorkWay?.data;
   if (!created) throw new Error('Failed to create WorkWay');
+  void warmVocab([created.attributes.workWayName], context.fetch as typeof fetch);
 
   return {
     data: {
