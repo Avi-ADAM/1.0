@@ -1,9 +1,8 @@
 /**
  * Anonymous pre-signup proxy for the "chezin" (agreement signatory) flow.
  *
- * amana.svelte (and hascama/+page.svelte) run BEFORE login/signup, so there
- * is no JWT cookie to authenticate with — they used to call Strapi's
- * /graphql directly with VITE_URL, unauthenticated.
+ * A signature of the worldwide agreement comes BEFORE login/signup, so there
+ * is no JWT cookie to authenticate with.
  * This route runs the same two operations server-side via sendToSer's isSer
  * path (internal secret injected automatically by hooks.server.js handleFetch
  * on this server-side fetch), so the client never talks to Strapi directly.
@@ -83,8 +82,7 @@ export const POST: RequestHandler = async ({ request, fetch, cookies, url }) => 
 
     // Seat the /signup handshake from the server. A Set-Cookie survives where
     // the page's own document.cookie write does not (iOS Safari, in-app
-    // browsers), and /signup's load redirects back to /hascama without
-    // `fpval`. The agreement site (cross-origin, same site) stores them too
+    // browsers), and /signup ties the account to the signature by `fpval`. The agreement site (cross-origin, same site) stores them too
     // when it calls with credentials — see corsHeaders.
     const chezinId = result?.data?.createChezin?.data?.id;
     if (chezinId) {

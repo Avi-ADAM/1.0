@@ -80,6 +80,7 @@ if (fixedButStillListed.length) {
 // These routes must go through fetch('/api/…') instead.
 const WWW_ONLY_ROUTES = [
 	'src/routes/hascama',
+	'src/routes/declaration',
 	'src/routes/confirm-email',
 	'src/routes/(reg)/onboard/+page.server.ts',
 	'src/routes/(reg)/onboard/assistant',

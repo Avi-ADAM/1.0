@@ -4,11 +4,24 @@ import { importInvitedMeeting } from '$lib/server/importInvitedMeeting.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { extendedIdOf, extendedRowOf } from '$lib/server/assistant/extendedSignature.js';
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
+import { keepSignupParams, sendMemberOn } from '$lib/server/signupEntry.js';
+import { recordDeclaration, settleDeclaration } from '$lib/server/declaration.js';
+import { isCurrentDeclaration } from '$lib/declaration/version.js';
 import { EVENT_SIGNUP_COOKIE } from '$lib/server/events/signupCookie.js';
-import { REG_NEXT_COOKIE } from '$lib/concierge/regIntent.js';
+import { REG_NEXT_COOKIE, setAgentIntent } from '$lib/concierge/regIntent.js';
 import { isMeetingsUrl } from '$lib/auth/redirectTarget.js';
 
-export async function load({ cookies, url, fetch }) {
+/**
+ * The signup: name, email and password, then the personal declaration on a
+ * screen of its own. The account opens only once the declaration is confirmed
+ * (the action refuses without it), and which wording was confirmed is kept with
+ * the account ($lib/server/declaration.ts).
+ *
+ * The worldwide agreement on agreement.1lev1.com is not a step here. Whoever
+ * signed it first arrives with `fpval`, the id of their signature, and the
+ * action ties it to the account when the email matches.
+ */
+export async function load({ cookies, url, fetch, locals }) {
   const opts = signupCookieOptions(url);
 
   // The signed link from the "continue your signup" mail. Seats everything,
@@ -24,7 +37,7 @@ export async function load({ cookies, url, fetch }) {
     const signature = res?.ok ? await res.json().catch(() => null) : null;
 
     if (!signature?.ok) {
-      throw redirect(303, signature?.reason === 'registered' ? '/login' : '/hascama');
+      throw redirect(303, signature?.reason === 'registered' ? '/login' : '/signup');
     }
     const countries = signature.countries.join(',');
     cookies.set('fpval', signature.id, { ...opts, httpOnly: true });
@@ -36,21 +49,21 @@ export async function load({ cookies, url, fetch }) {
     throw redirect(303, `/signup?${next}`);
   }
 
-  // /hascama also passes the signatory id (and name/countries) in the URL,
-  // because a cookie written by the browser does not always survive the hop —
-  // see signupCookies.js. Re-seat whatever is missing so the action below and
-  // the page's own cookie readers find it.
-  let fpval = cookies.get('fpval');
-  const fromUrl = url.searchParams.get('fp');
-  if (!fpval && fromUrl) {
-    fpval = fromUrl;
-    cookies.set('fpval', fromUrl, { ...opts, httpOnly: true });
-  }
+  const agentToken = url.searchParams.get('agent');
+  if (locals?.uid && !agentToken) sendMemberOn(url);
 
-  if (!fpval) {
-    throw redirect(302, '/hascama');
+  // The agreement site passes the signatory id (and name/countries) in the URL
+  // too, because a cookie does not always survive the hop (signupCookies.js).
+  const fromUrl = extendedIdOf(url.searchParams.get('fp'));
+  if (fromUrl) {
+    // Signed the worldwide agreement right after opening an account here, and
+    // it sent them back: the account is waiting for its email, not for a form.
+    const opened = Number(cookies.get('when'));
+    if (cookies.get('id') && opened > Date.now() - 1000 * 60 * 60 * 24) {
+      throw redirect(303, '/signup/check-email');
+    }
+    if (!cookies.get('fpval')) cookies.set('fpval', fromUrl, { ...opts, httpOnly: true });
   }
-
   for (const [param, name] of [
     ['un', 'un'],
     ['con', 'country']
@@ -61,25 +74,65 @@ export async function load({ cookies, url, fetch }) {
     }
   }
 
-  // The agreement on agreement.1lev1.com says nothing about 1💗1, so whoever
-  // signed that one takes on the rule of this house (mutual agreement in every
-  // rikma) by opening the account: the screen states it above the button. The
-  // short agreement of /hascama already holds that clause, so its signatories
-  // are not asked twice. When the row cannot be read, the line is shown.
-  const signatureId = extendedIdOf(fpval);
-  const signature = signatureId
-    ? extendedRowOf(
-        await sendToSer({ id: signatureId }, '386getChezinForAgentSign', 0, 0, true, fetch).catch(() => null)
-      )
-    : null;
+  // An agent-prepared signup (PLAN_AI_SIGNUP_CONCIERGE §5.3): the same two
+  // screens, with what the person told their agent already filled in. The token
+  // is opened on the VPS (its key lives only there); an expired or broken one
+  // simply means the ordinary signup, and the screen says so.
+  let agent = null;
+  if (agentToken) {
+    const res = await fetch(`/api/assistant/signup-token?t=${encodeURIComponent(agentToken)}`).catch(() => null);
+    const body = res?.ok ? await res.json().catch(() => null) : null;
+    if (body?.ok) {
+      const { name = '', email = '', intent = '' } = body.prefill ?? {};
+      agent = { token: agentToken, name, email, intent };
+    }
+  }
 
   return {
+    ...keepSignupParams({ url, cookies, agent: !!agent }),
+    agent,
+    agentExpired: !!agentToken && !agent,
+    prefill: {
+      name: agent?.name || cookies.get('un') || '',
+      email: agent?.email || cookies.get('email') || ''
+    },
     // Came from meetings.1lev1.com and will be sent back there after the email
-    // confirmation (see /hascama and /confirm-email): word the screen for that.
-    // The cookie is httpOnly, so it is read here and not in the page.
-    meetings: isMeetingsUrl(cookies.get(REG_NEXT_COOKIE)),
-    pledge: signature?.fullAgreement !== false
+    // confirmation (see /confirm-email): word the screen for that. The cookie
+    // is httpOnly, so it is read here and not in the page.
+    meetings: isMeetingsUrl(cookies.get(REG_NEXT_COOKIE))
   };
+}
+
+/**
+ * The signature of the worldwide agreement this browser holds, when it may be
+ * tied to the account being opened: signed with this very email, and nobody
+ * else's yet. Anything else opens the account without it, because the
+ * agreement is a choice and not a condition.
+ *
+ * @param {string} id
+ * @param {string} email
+ * @param {typeof globalThis.fetch} fetch
+ */
+async function signatureFor(id, email, fetch) {
+  const signatureId = extendedIdOf(id);
+  if (!signatureId) return null;
+  const row = extendedRowOf(
+    await sendToSer({ id: signatureId }, '386getChezinForAgentSign', 0, 0, true, fetch).catch(() => null)
+  );
+  return row?.email && row.email.trim().toLowerCase() === email && !row.userId ? signatureId : null;
+}
+
+/**
+ * Strapi says "Email or Username are already taken" for both. The person needs
+ * to know which one to change.
+ *
+ * @param {string} email
+ * @param {typeof globalThis.fetch} fetch
+ */
+async function takenField(email, fetch) {
+  const res = await sendToSer({ email }, 'chezinEmailHasAccount', 0, 0, true, fetch).catch(() => null);
+  const rows = res?.data?.usersPermissionsUsers?.data;
+  return Array.isArray(rows) && rows.length === 0 ? 'nameTaken' : 'emailTaken';
 }
 
 export const actions = {
@@ -89,38 +142,66 @@ export const actions = {
       .trim()
       .toLowerCase();
     const password = String(data.get('password') || '');
-    const displayName = String(
-      data.get('displayName') || cookies.get('un') || ''
-    ).trim();
+    const displayName = String(data.get('displayName') || '').trim().slice(0, 80);
+    const lang = locals?.lang || cookies.get('lang') || 'he';
+
+    // Name and email go back with a refusal, for a browser that posted the form
+    // without scripts. Never the password.
+    const refuse = (/** @type {string} */ errorKey) => fail(400, { errorKey, name: displayName, email });
+
+    if (!displayName) return refuse('nameRequired');
+    if (!email || !password) return refuse('missing');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return refuse('emailInvalid');
+    if (password.length < 8 || !/[A-Z]/.test(password)) {
+      return refuse('weakPassword');
+    }
+    // No account without the declaration, whatever posted the form.
+    if (!isCurrentDeclaration(data.get('declaration'))) {
+      return refuse('declaration');
+    }
+
+    // Prepared by the person's agent: what it prepared is claimed through a
+    // signatory row tied to it. When that does not work out the account still
+    // opens; only the prepared draft is not waiting in it.
+    let signature = null;
+    const agentToken = String(data.get('agent') || '');
+    if (agentToken) {
+      const res = await fetch('/api/assistant/agent-sign', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ t: agentToken, name: displayName, email, declaration: data.get('declaration') })
+      }).catch(() => null);
+      const signed = res?.ok ? await res.json().catch(() => null) : null;
+      if (signed?.ok) {
+        signature = String(signed.chezinId);
+        cookies.set('fpval', signature, { ...signupCookieOptions(url), httpOnly: true });
+        // After the email confirmation: continue into what was prepared.
+        if (signed.tied) setAgentIntent(cookies, url);
+      }
+    }
 
     // The form posts back to this same URL, so the ?fp=/&con= fallback from
     // load() is still available if the cookie never stuck.
-    const fpval = cookies.get('fpval') || url.searchParams.get('fp') || '';
-    const countryCookie =
-      cookies.get('country') || url.searchParams.get('con') || '';
-    const countries = countryCookie
-      ? countryCookie
+    let countries = /** @type {string[]} */ ([]);
+    if (!signature) {
+      signature = await signatureFor(cookies.get('fpval') || url.searchParams.get('fp') || '', email, fetch);
+      if (signature) {
+        countries = (cookies.get('country') || url.searchParams.get('con') || '')
           .split(',')
           .map((id) => id.trim())
-          .filter(Boolean)
-      : [];
-
-    if (!email || !password) {
-      return fail(400, { errorKey: 'missing' });
+          .filter(Boolean);
+      }
     }
-
-    if (password.length < 8 || !/[A-Z]/.test(password)) {
-      return fail(400, { errorKey: 'weakPassword' });
-    }
-
-    const username = displayName
-      ? displayName.trim()
-      : `${(email.split('@')[0] || 'u').trim()}_${Math.floor(Math.random() * 9999)}`;
 
     try {
-      const registerBody = { username, email, password };
-      if (displayName) registerBody.name = displayName;
-      if (fpval) registerBody.chezin = fpval;
+      const registerBody = /** @type {Record<string, unknown>} */ ({
+        // Strapi asks a username for three characters; a name may have two.
+        username: displayName.length < 3 ? `${displayName}_${Math.floor(Math.random() * 9999)}` : displayName,
+        name: displayName,
+        email,
+        password
+      });
+      if (signature) registerBody.chezin = signature;
       if (countries.length > 0) registerBody.cuntries = countries;
 
       // Through our own auth proxy — never straight at Strapi. As an internal
@@ -135,16 +216,11 @@ export const actions = {
       if (!res.ok) {
         const err = await res.json();
         const msg = err?.error?.message || '';
-        // The only upstream message we act on is a duplicate email; everything
-        // else is a technical Strapi/JS sentence. Log it, never show it: the
-        // screen answers with `reg.signup.err.*` in all five languages.
+        // The only upstream message we act on is a duplicate; everything else
+        // is a technical Strapi/JS sentence. Log it, never show it: the screen
+        // answers in its own words, in every language.
         console.error('[signup] registration failed:', msg || err);
-        return fail(400, {
-          errorKey:
-            msg.toLowerCase().includes('already taken') || msg.toLowerCase().includes('already exist')
-              ? 'emailTaken'
-              : 'failed'
-        });
+        return refuse(/already (taken|exist)/i.test(msg) ? await takenField(email, fetch) : 'failed');
       }
 
       const { jwt, user } = await res.json();
@@ -179,8 +255,13 @@ export const actions = {
       cookies.set('email', email, { ...cookieOptions, httpOnly: false });
       cookies.set('guidMe', 'again', { ...cookieOptions, httpOnly: false });
 
+      // Best-effort: the account is open, and a field that is not deployed yet
+      // must not turn that into an error (see declaration.ts).
+      const uid = String(user.id);
+      settleDeclaration(cookies, url, uid, await recordDeclaration({ uid, lang }, fetch));
+
       // If the user arrived from an email-bound meeting invitation
-      // (/hascama?invite=<token>), import that meeting into the new account.
+      // (?invite=<token>), import that meeting into the new account.
       // Best-effort: signup must not fail if the import does.
       const inviteToken = cookies.get('invite_token');
       if (inviteToken) {
@@ -207,7 +288,7 @@ export const actions = {
           await actionService.executeAction(
             'linkEventSignup',
             { token: eventToken, userId: String(user.id) },
-            { userId: '', jwt: adminToken(), lang: locals?.lang || cookies.get('lang') || 'he', fetch }
+            { userId: '', jwt: adminToken(), lang, fetch }
           );
         } catch (err) {
           console.error('[signup] event registration link failed:', err);
@@ -222,7 +303,7 @@ export const actions = {
       // signing up should read. It belongs in the log; the screen shows its
       // own translated `unknown` line (PLAN_EN_READINESS stage 4.4).
       console.error('[signup] unexpected error:', err);
-      return fail(400, { errorKey: 'unknown' });
+      return refuse('unknown');
     }
   }
 };

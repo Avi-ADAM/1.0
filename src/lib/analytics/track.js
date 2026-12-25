@@ -37,35 +37,35 @@ export const EVENTS = Object.freeze({
   plan_answer: ['gap', 'guest'],
   /** The last thing missing was filled in. */
   plan_ready: [],
-  /** Left /hascama for the extended agreement on agreement.1lev1.com. */
+  /** Left for the worldwide agreement on agreement.1lev1.com; `from` = after_signup. */
   agreement_out: ['from'],
-  /** Came back from it (`?agreed=true` on /hascama), to sign here. */
-  agreement_back: [],
   /**
    * Signed there and came back: the agreement site returns to
    * `/hascama?ref=true`, which hooks.server.js answers with a redirect to
    * /signup, so it is sent from /signup (flash.js). PLAN_CONVERSION_FUNNEL M1.
    */
   agreement_back_signed: [],
-  /** Pressed sign on /hascama. */
-  sign_try: ['full'],
-  /** The form stopped them, and where. */
-  sign_invalid: ['field'],
-  /** /api/chezin accepted the signature. */
-  sign_ok: ['full'],
 
-  // After the signature (docs/inprogress/PLAN_CONVERSION_FUNNEL.md §5.2 M2). The
-  // pages are pageviews already (/signup, /signup/check-email, /confirm-email,
-  // /onboard, /onboard/done); these say what a pageview cannot. `door` =
-  // main | concierge | meetings.
-  /** Pressed "create account" on /signup. */
+  // The signup (docs/inprogress/PLAN_CONVERSION_FUNNEL.md §5.2). /signup is one
+  // pageview with two screens, so the second one is an event. The pages after it
+  // are pageviews already (/signup/check-email, /confirm-email, /onboard,
+  // /onboard/done). `door` = main | concierge | meetings | agent.
+  /** The details were filled in and the declaration opened. */
+  declaration_view: ['door'],
+  /** Pressed "this is my agreement": the declaration confirmed, the account asked for. */
   signup_submit: ['door'],
-  /** The signup action refused it: missing | weakpassword | emailtaken | failed | unknown. */
+  /**
+   * Something stopped them: a detail, on the first screen (namerequired | emailinvalid |
+   * weakpassword) or from the action (those, nametaken | emailtaken | missing |
+   * declaration | failed | unknown).
+   */
   signup_invalid: ['field'],
   /** The account was created (the action moved on to /signup/check-email). */
   signup_ok: ['door'],
   /** The confirmation link signed them in. Sent from the next page (flash.js). */
   email_confirmed: [],
+  /** A member from before the declaration met it; `step` = view | confirm | later. */
+  declaration_member: ['step'],
 
   // The supplier funnel (docs/inprogress/PLAN_SUPPLIER_GROWTH.md SG0). `entry` names
   // the door: `join` = the public /join/supplier, `onboard` = signed in.
@@ -110,8 +110,8 @@ export function sanitize(name, props = {}) {
 
 /**
  * Events fired before the tracker script finished loading. An event sent from
- * `onMount` of a page reached by a full load — `agreement_back`, the return
- * from agreement.1lev1.com — runs before the deferred script has defined
+ * `onMount` of a page reached by a full load — `agreement_back_signed`, the
+ * return from agreement.1lev1.com — runs before the deferred script has defined
  * `window.umami`, and used to be dropped without a trace. They wait here and
  * go out from the script's `load` handler. Capped: a script that never loads
  * (blocked) must not grow this forever.

@@ -464,11 +464,11 @@ async function handleRequest({ event, resolve }) {
 
   // Redirect logic based on authentication
   if (event.url.pathname === '/convention' || event.url.pathname === '/aitifaqia') {
-    // Keep the query: `?intent=concierge` / `?invite=` have to reach /hascama's
-    // load, and for en/ar readers this redirect is the only way there.
+    // Old addresses of the signup. Keep the query: `?intent=concierge` /
+    // `?invite=` have to reach its load.
     return pinTheme(new Response('Redirect', {
       status: 303,
-      headers: { Location: `/hascama${event.url.search}` }
+      headers: { Location: `/signup${event.url.search}` }
     }));
   }
 
@@ -509,7 +509,7 @@ async function handleRequest({ event, resolve }) {
     }
 
     // The same values in the URL, for a browser that drops these cookies:
-    // /signup's load seats them again, as it does for the /hascama form.
+    // /signup's load seats them again.
     if (id && /^\d{1,12}$/.test(id)) {
       const handoff = new URLSearchParams({ fp: id });
       if (un) handoff.set('un', un);

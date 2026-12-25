@@ -1,0 +1,45 @@
+{
+  "pageTitle": "Mi declaración · 1💗1",
+  "title": "Mi declaración",
+  "worldTitle": "El mundo que quiero",
+  "world": "Yo, {{name}}, quiero vivir en un mundo que se guía por la reciprocidad, el respeto y la libre voluntad. Las personas y su libertad valen para mí más que todo el dinero.",
+  "hereTitle": "Empieza aquí",
+  "hereIntro": "En 1💗1 ya podemos vivir así hoy. Todo sucede por acuerdo:",
+  "nego": {
+    "name": "Negociación:",
+    "text": "cada propuesta abre una conversación. Propondremos versión frente a versión hasta ponernos de acuerdo."
+  },
+  "ai": {
+    "name": "Mediación con IA:",
+    "text": "cuando queramos ayuda para avanzar, acudiremos a la mediación del sitio Consensus. La propuesta es suya; el acuerdo es nuestro."
+  },
+  "split": {
+    "name": "Reparto periódico:",
+    "text": "podemos repartir cada día, semana o mes, y así la cuenta entre nosotros sigue siendo pequeña, clara y al día."
+  },
+  "silence": {
+    "name": "Silencio:",
+    "text": "para avanzar a buen ritmo, en la mayoría de las decisiones el silencio cuenta como acuerdo cuando pasa el tiempo de respuesta. Cuando algo me importe, responderé a tiempo."
+  },
+  "hardTitle": "Y en los momentos que nos piden más",
+  "hard": "También entonces, en una asociación, en un suministro y en una compra, seguiré buscando un acuerdo. Incluso cuando un tribunal pueda decidir a mi favor, elegiré el camino del acuerdo. Y si seguimos en desacuerdo, renunciaré al dinero aunque me corresponda, porque la libre voluntad de cada persona vale para mí más que él.",
+  "mutual": "Cada cuenta de 1💗1 se abre con esta misma declaración, y por eso la promesa es mutua.",
+  "confirm": "Este es mi acuerdo",
+  "next": "Ir a mi declaración",
+  "nextNote": "El siguiente paso es la declaración. La cuenta se abre solo después de confirmarla.",
+  "back": "Volver a mis datos",
+  "sub": "Nombre, correo y contraseña, y después la declaración",
+  "subConcierge": "Nombre, correo y contraseña, después la declaración, y directo a tu solicitud",
+  "subMeetings": "Nombre, correo y contraseña, después la declaración, y de vuelta a tus reuniones",
+  "journeyDetails": "Paso 1 · Cuenta",
+  "journeyDeclaration": "Paso 1 · Declaración",
+  "step1of3": "Paso 1 de 3 · Cuenta",
+  "step2of3": "Paso 2 de 3 · Declaración",
+  "errDeclaration": "La cuenta se abre solo después de confirmar la declaración. Puedes continuar hacia ella desde aquí.",
+  "amanaTitle": "También hay un acuerdo mundial",
+  "amanaText": "Tu declaración vale aquí, en 1💗1. El acuerdo completo, en un sitio aparte, extiende la idea al mundo entero. Es una elección, no un requisito.",
+  "amanaLink": "Leer el acuerdo mundial",
+  "memberTitle": "Una nueva redacción de nuestro acuerdo",
+  "memberIntro": "Hemos vuelto a redactar el acuerdo de 1💗1. Cada cuenta nueva se abre con él y, para que la promesa sea mutua, también se te muestra a ti una vez.",
+  "later": "Más tarde"
+}

@@ -121,9 +121,9 @@ export function signupReturnTarget(value, ownHostname) {
  * Where /login's "sign up" button goes, given its already-checked `from`.
  *
  * A visitor who must come back somewhere — an agent's OAuth consent page, or
- * a sister site — goes to the agreement with `?next=`, which /hascama stores
- * in a cookie that the email confirmation reads (the chain crosses a client
- * `goto`, a form post and a mailbox, so a query parameter would not survive).
+ * a sister site — goes to the signup with `?next=`, which its load stores
+ * in a cookie that the email confirmation reads (the chain crosses a
+ * form post and a mailbox, so a query parameter would not survive).
  * Anyone else keeps the old route through the home page.
  *
  * @param {string} from - output of safeRedirectTarget (may be '')
@@ -131,13 +131,13 @@ export function signupReturnTarget(value, ownHostname) {
  */
 export function signupHrefFor(from, ownHostname) {
   if (from && (from.startsWith('/mcp-connect') || sisterReturnTarget(from, ownHostname))) {
-    return `/hascama?next=${encodeURIComponent(from)}`;
+    return `/signup?next=${encodeURIComponent(from)}`;
   }
   // A guest who was reading a public page (a rikma, an open mission) or a
-  // track page: the agreement reads `from` itself and lands them back there,
+  // track page: the signup reads `from` itself and lands them back there,
   // or in their track, after the email confirmation (signupFrom.js). Through
   // the home page it was dropped.
-  if (signupFromOf(from)) return `/hascama?from=${encodeURIComponent(from)}`;
+  if (signupFromOf(from)) return `/signup?from=${encodeURIComponent(from)}`;
   return `/${from ? `?from=${encodeURIComponent(from)}` : ''}`;
 }
 
