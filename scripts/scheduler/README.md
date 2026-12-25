@@ -16,6 +16,7 @@ until this existed both ran only when somebody remembered to call them:
 | `orders` | `GET /api/cron/orders` | every hour | cancels arranged-payment orders still `pendingPayment` past their `expiresAt` |
 | `signup-nudge` | `GET /api/cron/signup-nudge` | every hour | one thank-you mail, with a signed link to continue, to whoever signed on the way into the site and stopped before an account. Reports only until `SIGNUP_NUDGE_SEND=true`. Needs `CRON_SECRET` (fails closed) |
 | `assistant-cleanup` | `GET /api/cron/assistant-cleanup` | daily at 06:00 | deletes agent-prepared signups nobody claimed within 14 days |
+| `reports` | `GET /api/cron/reports` | every 30 minutes | adds the server's log lines to new error reports and deletes what was attached to reports after 90 days (PLAN_REPORTS). Needs `CRON_SECRET` (fails closed) |
 | `opportunity-precision` | `GET /api/cron/opportunity-precision` | weekly, Monday from 08:00 | precision of the opportunity fit from members' "fits / doesn't fit" (PLAN_DISCOVERY_NETWORK §5.3). Counts only, writes nothing. Needs `CRON_SECRET` (fails closed) |
 | `discovery-queue` | `GET /api/cron/discovery-queue` | every 6 hours | sends member invitations that waited for the recipient's weekly cap, after checking again that the recipient is open, the sender still in the rikma and the items still open; expires the rest (PLAN_DISCOVERY_NETWORK stage 4b). Needs `CRON_SECRET` (fails closed) |
 | `growth-active` | `GET /api/cron/growth-active` | daily at 07:00 | Growth Agent: records each recruited rikma's totals, `joined` → `activeProvider` when it is active (PLAN_GROWTH_AGENT §10.4) |
@@ -100,7 +101,7 @@ node scheduler.mjs --run monthi --dry
 ```
 
 `--dry` is dry for every job. `monthi` and `translate-backfill` run against
-`?dry=1`; `timegrama`, `maagad`, `shifts`, `assistant-cleanup` and `growth-active` have no preview mode, so they are logged and
+`?dry=1`; `timegrama`, `maagad`, `shifts`, `assistant-cleanup`, `reports` and `growth-active` have no preview mode, so they are logged and
 **not called** rather than quietly matured for real. And a dry run never marks a month closed, so previewing
 the close cannot make the real one skip itself.
 

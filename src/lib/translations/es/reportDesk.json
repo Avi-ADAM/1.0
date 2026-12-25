@@ -1,0 +1,24 @@
+{
+  "title": "Informes",
+  "one": "Informe {{number}}",
+  "none": "Todavía no hay informes.",
+  "member": "Miembro {{id}}",
+  "guest": "Visitante",
+  "answerTo": "Responder a",
+  "browser": "Qué pasó en el navegador",
+  "server": "Qué registró el servidor",
+  "serverNone": "El servidor no registró nada sobre estas solicitudes.",
+  "serverNotYet": "Los registros del servidor aún no se han añadido.",
+  "until": "El adjunto se borra el {{date}}.",
+  "type": {
+    "bug": "Fallo",
+    "feature": "Idea de mejora",
+    "partnership": "Colaboración",
+    "contact": "Mensaje al equipo"
+  },
+  "status": {
+    "new": "Nuevo",
+    "in_review": "En curso",
+    "resolved": "Cerrado"
+  }
+}

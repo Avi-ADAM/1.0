@@ -77,6 +77,20 @@ describe('handleFetch', () => {
     // A visitor's address never leaves for another site.
     expect(sent[1].headers.get('x-forwarded-for')).toBeNull();
   });
+
+  it("gives the call the id of the request it serves, and tells no other site", async () => {
+    const { handleFetch } = await import('../../hooks.server.js');
+    const sent: Request[] = [];
+    const page = event('203.0.113.7');
+    for (const url of ['https://www.1lev1.com/api/send', 'https://elsewhere.example/api/x'])
+      await handleFetch({
+        event: { ...page, url: new URL('https://www.1lev1.com/me'), locals: { reqId: 'req-12345678' } },
+        request: new Request(url),
+        fetch: async (r: Request) => (sent.push(r), new Response())
+      } as any);
+    expect(sent[0].headers.get('x-request-id')).toBe('req-12345678');
+    expect(sent[1].headers.get('x-request-id')).toBeNull();
+  });
 });
 
 it('no server code keys on the raw socket address', () => {

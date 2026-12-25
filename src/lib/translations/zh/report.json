@@ -1,0 +1,62 @@
+{
+  "open": "反馈",
+  "error": {
+    "missing": "还需要填写：{{fields}}",
+    "invalid": "请再检查一下：{{fields}}",
+    "form": "表单中有内容未被接受。可以检查后重试。",
+    "server": "没有成功，问题出在我们这边。可以稍后重试。",
+    "offline": "目前没有网络连接。已填写的内容还在这里。",
+    "signedOut": "登录已过期。重新登录后可以从这里继续。",
+    "changed": "无法完成。可能期间有什么发生了变化。"
+  },
+  "fields": {
+    "name": "名称",
+    "description": "描述",
+    "price": "价格",
+    "amount": "金额",
+    "hours": "工时",
+    "rate": "费率",
+    "start": "开始日期",
+    "end": "结束日期",
+    "kind": "类型",
+    "quantity": "数量",
+    "place": "地点",
+    "responseTime": "回应时间",
+    "reason": "原因",
+    "email": "邮箱",
+    "link": "链接",
+    "text": "文字"
+  },
+  "bot": {
+    "hint": "帮助与反馈",
+    "trouble": "有什么没有正常工作？可以在这里反馈",
+    "bug": "有什么不能用",
+    "idea": "想法或留言"
+  },
+  "dialog": {
+    "menuTitle": "想说说什么？",
+    "bugTitle": "有什么不能用",
+    "ideaTitle": "给团队的想法或留言",
+    "close": "关闭",
+    "whatLabel": "发生了什么？本来应该怎样？",
+    "ideaLabel": "有什么想让我们知道的？",
+    "optional": "选填",
+    "attach": "附上页面上发生的情况",
+    "preview": "查看将要发送的内容（{{count}}）",
+    "empty": "最近几分钟没有可附上的内容。",
+    "attachNote": "会发送操作和字段的名称、错误代码、浏览器版本，以及服务器对这些操作的记录。您输入的内容不会发送。只有处理反馈的人能看到，附件在 90 天后删除。",
+    "replyMe": "可以通过邮件回复我",
+    "replyGuest": "如需回复，请留下邮箱",
+    "emailLabel": "邮箱地址",
+    "emailInvalid": "这看起来不像邮箱地址",
+    "send": "发送",
+    "sending": "正在发送…",
+    "sentTitle": "已收到您的反馈，谢谢",
+    "sentNumber": "反馈编号：{{number}}",
+    "sentBody": "已送达负责网站的人。",
+    "done": "完成",
+    "needWords": "写几句话有助于我们理解",
+    "tooMany": "短时间内发送了多条反馈。可以一小时后重试。",
+    "failed": "反馈未发送。文字还在这里，可以重试。"
+  }
+}

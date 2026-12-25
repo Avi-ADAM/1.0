@@ -1,0 +1,24 @@
+{
+  "title": "Reports",
+  "one": "Report {{number}}",
+  "none": "No reports yet.",
+  "member": "Member {{id}}",
+  "guest": "Guest",
+  "answerTo": "Reply to",
+  "browser": "What happened in the browser",
+  "server": "What the server recorded",
+  "serverNone": "The server recorded nothing about these requests.",
+  "serverNotYet": "The server's records have not been added yet.",
+  "until": "The attachment is deleted on {{date}}.",
+  "type": {
+    "bug": "Bug",
+    "feature": "Improvement idea",
+    "partnership": "Partnership",
+    "contact": "Message to the team"
+  },
+  "status": {
+    "new": "New",
+    "in_review": "In progress",
+    "resolved": "Closed"
+  }
+}

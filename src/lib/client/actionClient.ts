@@ -1044,7 +1044,14 @@ export async function executeAction<K extends ActionKey>(
     const result: ActionResponse = await response.json();
 
     if (!response.ok || !result.success) {
+      // The door itself refuses with `{ message }` and no `error` (a session that ended, an
+      // address that may not). Without one the caller, and the person, were told nothing.
+      result.error ??= {
+        code: response.status === 401 ? 'SIGNED_OUT' : response.status === 403 ? 'FORBIDDEN' : 'INTERNAL_ERROR',
+        message: String((result as { message?: unknown }).message ?? '')
+      };
       console.error(`[ActionClient] Action failed:`, result.error);
+      if (browser) noteTrouble(result.error);
 
       // Show error toast if requested
       if (options.showErrorToast !== false) {
@@ -1093,7 +1100,8 @@ export async function executeAction<K extends ActionKey>(
     const errorResponse: ActionResponse = {
       success: false,
       error: {
-        code: 'NETWORK_ERROR',
+        // An answer that is not JSON came from something in front of the site, not from no network.
+        code: error instanceof SyntaxError ? 'BAD_ANSWER' : 'NETWORK_ERROR',
         message: error instanceof Error ? error.message : 'Unknown network error'
       }
     };
@@ -1458,29 +1466,31 @@ export async function submitNegoMash(
 // ============================================================================
 
 /**
- * Helper to display action errors to the user
- * 
- * Uses toast notifications if available, falls back to console.error and alert.
- * Provides user-friendly error messages based on error codes.
- * 
+ * Tells the person that an action failed: in their language, naming the field where there is
+ * one, with a way to report it (docs/inprogress/PLAN_REPORTS.md §4.1).
+ *
+ * The browser's own `alert()` is only for when the message itself could not be loaded.
+ *
  * @param error - Error object from action response
  */
 export function displayActionError(error: ActionResponse['error']): void {
   if (!error) return;
-
-  // Get user-friendly error message
-  const message = getUserFriendlyErrorMessage(error);
-
-  // Try to use toast if available
-  if (browser && (window as any).toast) {
-    (window as any).toast.error(message);
-  } else {
-    console.error('[ActionClient]', message);
-    // Fallback to alert in browser
-    if (browser) {
-      alert(message);
-    }
+  if (!browser) {
+    console.error('[ActionClient]', error.code, error.message);
+    return;
   }
+  import('$lib/report/showActionError')
+    .then(({ showActionError }) => showActionError(error))
+    .catch(() => alert(getUserFriendlyErrorMessage(error)));
+}
+
+/** Marks the bot, also where the caller shows the failure itself. */
+function noteTrouble(error: ActionResponse['error']): void {
+  Promise.all([import('$lib/report/actionError'), import('$lib/report/state.svelte')])
+    .then(([{ explain }, { troubleHappened }]) => {
+      if (explain(error, 'en').stay) troubleHappened();
+    })
+    .catch(() => {});
 }
 
 /**

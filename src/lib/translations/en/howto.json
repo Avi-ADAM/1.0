@@ -70,6 +70,14 @@
       "s3": "Save. Your offerings show on the discovery pages and in matches.",
       "go": "To my offerings"
     },
+    "report": {
+      "q": "How do I report something that isn't working?",
+      "a": "The small question mark on the bot says that help and reports are in there.",
+      "s1": "Press the bot in the corner of the screen and choose \"Something isn't working\". When an action fails a message comes up, and you can press \"Report\" in it.",
+      "s2": "Write what happened. What happened on the page is attached by itself, and you can see it before sending or turn it off.",
+      "s3": "Send it and get a report number. You can ask for a reply by email.",
+      "go": "To the support page"
+    },
     "openRikma": {
       "q": "How do I open a rikma?",
       "a": "A rikma opens in a minute, and AI can fill the form from a free description.",

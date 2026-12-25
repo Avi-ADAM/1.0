@@ -22716,6 +22716,8 @@ export type SidurInput = {
 
 export type SiteReport = {
   __typename?: 'SiteReport';
+  context?: Maybe<Scalars['JSON']['output']>;
+  contextUntil?: Maybe<Scalars['DateTime']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   lang?: Maybe<Scalars['String']['output']>;
@@ -22748,6 +22750,8 @@ export type SiteReportEntityResponseCollection = {
 
 export type SiteReportFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<SiteReportFiltersInput>>>;
+  context?: InputMaybe<JsonFilterInput>;
+  contextUntil?: InputMaybe<DateTimeFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   description?: InputMaybe<StringFilterInput>;
   id?: InputMaybe<IdFilterInput>;
@@ -22765,6 +22769,8 @@ export type SiteReportFiltersInput = {
 };
 
 export type SiteReportInput = {
+  context?: InputMaybe<Scalars['JSON']['input']>;
+  contextUntil?: InputMaybe<Scalars['DateTime']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   lang?: InputMaybe<Scalars['String']['input']>;
   page?: InputMaybe<Scalars['String']['input']>;

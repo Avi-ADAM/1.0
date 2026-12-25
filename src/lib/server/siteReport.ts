@@ -90,10 +90,10 @@ export function buildTaskName(report: SiteReportInput): string {
 }
 
 /**
- * The description a rikma member actually needs: what happened, where, in which
- * language, and who to answer. The reporter's email is included on purpose —
- * without it "we'll get back to you" is a promise nobody can keep — and it goes
- * no further than the rikma that is handling the report.
+ * The description a rikma member actually needs: what happened, where, and in which
+ * language. Not who to answer: every member of the rikma reads a task, so the
+ * reporter's name and address stay on the report's own page (/reports/<id>), and the
+ * task says only that somebody waits for an answer.
  */
 export function buildTaskDescription(report: SiteReportInput): string {
   const lines = [String(report.description ?? '').trim()];
@@ -101,8 +101,7 @@ export function buildTaskDescription(report: SiteReportInput): string {
   if (report.page) meta.push(`עמוד: ${report.page}`);
   if (report.lang) meta.push(`שפה: ${report.lang}`);
   meta.push(report.userId ? `משתמש רשום #${report.userId}` : 'אורח');
-  if (report.userName) meta.push(String(report.userName));
-  if (report.userEmail) meta.push(`להשיב אל: ${report.userEmail}`);
+  if (report.userEmail) meta.push('ביקשו תשובה, הכתובת בדף הדיווח');
   if (meta.length) lines.push('', meta.join(' · '));
   return lines.join('\n').slice(0, 4000);
 }

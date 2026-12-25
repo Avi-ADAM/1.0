@@ -2967,6 +2967,8 @@
       "userEmail": {"t":"string","c":"user_email"},
       "lang": {"t":"string","c":"lang"},
       "status": {"t":"enumeration","c":"status"},
+      "context": {"t":"json","c":"context"},
+      "contextUntil": {"t":"datetime","c":"context_until"},
       "createdAt": {"t":"datetime","c":"created_at"},
       "updatedAt": {"t":"datetime","c":"updated_at"},
       "publishedAt": {"t":"datetime","c":"published_at"}
