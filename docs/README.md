@@ -163,6 +163,8 @@
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
 | [PLAN_SHARE_BASIS_HOURS_VS_PRICE](./tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) | שווי שותפות: שעות שאושרו מול המחיר שסוכם. מחכה להחלטה (`valueBasis`) |
 | [PLAN_MONEY_RAILS](./tbd/PLAN_MONEY_RAILS.md) | מסילות תשלום |
+| [PLAN_SELLER_LEADS](./tbd/PLAN_SELLER_LEADS.md) | מוכר יחיד: מוצר אישי, השארת פרטים בלי חשבון, ורישום מכירה ידני. מתי רקמת הבית נעשית גלויה. מחכה להחלטה |
+| [PLAN_AUTO_RECEIPTS](./tbd/PLAN_AUTO_RECEIPTS.md) | קבלה יוצאת מתוכנת החשבוניות כשנרשמת מכירה, בלי סוכן פעיל. מחכה לבחירת תוכנה |
 | [PLAN_GROUP_BUYERS](./tbd/PLAN_GROUP_BUYERS.md) | כמה קונים לדבר אחד: מי חותם לפני שיוצאים לספקים, ומו"מ, קבלה ותשלום מולם. ההמשך של PLAN_LIVING_WISH C4 ו-L4 |
 | [PLAN_MASTRA_NEXT](./tbd/PLAN_MASTRA_NEXT.md) | אישור אדם לכלים שכותבים, streaming בצ׳אט, evals בעברית ובערבית |
 | [PLAN_VIDEO_GALLERY](./tbd/PLAN_VIDEO_GALLERY.md) | עמוד `/videos` מעל יוטיוב |
