@@ -1,6 +1,6 @@
 <script>
   import { useMoney } from '$lib/money/context.svelte';
-  import { formatMoney, currencyName } from '$lib/money/format.js';
+  import { formatMoney, currencyName, intlLocale } from '$lib/money/format.js';
   /**
    * /me/income — the homepage's "three ways to earn a living" graph, drawn from
    * the member's own rows.
@@ -32,7 +32,7 @@
   let monthName = $derived((/** @type {string | null} */ key) => {
     if (!key) return '';
     const [y, m] = key.split('-').map(Number);
-    return new Intl.DateTimeFormat($isRtl ? 'he' : 'en', {
+    return new Intl.DateTimeFormat(intlLocale(reader.lang), {
       month: 'short',
       year: 'numeric'
     }).format(new Date(Date.UTC(y, m - 1, 1)));

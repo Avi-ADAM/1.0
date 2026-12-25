@@ -100,5 +100,105 @@
     "stale": "Pas de connexion - affichage des données enregistrées",
     "connectionProblem": "Il semble y avoir un problème de connexion, veuillez réessayer",
     "deleteResourceConfirm": "La ressource {{name}} sera supprimée. Continuer ?"
+  },
+  "month": {
+    "title": "Mon mois",
+    "back": "Retour au profil",
+    "choose": "Choisir un mois",
+    "prev": "Mois précédent",
+    "next": "Mois suivant",
+    "now": "Aller au mois en cours",
+    "accrued": "Valeur accumulée ce mois-ci",
+    "accruedIn": "Valeur accumulée en {{month}}",
+    "fromWork": "Par le travail",
+    "fromResources": "Par les ressources",
+    "nothingYet": "Aucune valeur accumulée ce mois-ci pour l’instant",
+    "unpriced": "{{hours}} heures concernent des missions sans valeur horaire et ne sont donc pas dans le montant.",
+    "soFar": {
+      "more": "{{amount}} de plus qu’au même jour en {{month}}",
+      "less": "{{amount}} de moins qu’au même jour en {{month}}",
+      "same": "Autant qu’au même jour en {{month}}"
+    },
+    "whole": {
+      "more": "{{amount}} de plus qu’en {{month}}",
+      "less": "{{amount}} de moins qu’en {{month}}",
+      "same": "Autant qu’en {{month}}"
+    },
+    "tile": {
+      "hours": "Heures travaillées",
+      "days": "Jours travaillés",
+      "missions": "Missions",
+      "resources": "Ressources dans des rikmas",
+      "received": "Argent reçu"
+    },
+    "note": {
+      "hours": "Maximum : {{day}}, {{hours}} h",
+      "days": "{{hours}} h par jour en moyenne",
+      "missions": "Rikmas : {{count}}"
+    },
+    "calendar": "Calendrier",
+    "viewLabel": "Vue du calendrier",
+    "view": {
+      "month": "Mois",
+      "week": "Semaine",
+      "list": "Liste"
+    },
+    "showLabel": "Que montrer",
+    "show": {
+      "all": "Tout",
+      "work": "Travail",
+      "resources": "Ressources"
+    },
+    "whichResource": "Quelle ressource montrer",
+    "allResources": "Toutes les ressources",
+    "thisResource": "Cette ressource",
+    "free": "{{name}} : libre. Aucune rikma ne la détient.",
+    "threadKey": "Ressource dans une rikma",
+    "moreThreads": "Afficher {{count}} ressources de plus",
+    "fewerThreads": "Afficher moins de ressources",
+    "pickDay": "Appuyez sur un jour pour voir ce qu’il contient.",
+    "emptyDay": "Ni heures ni ressources enregistrées ce jour-là.",
+    "emptyMonth": "Ni heures ni ressources enregistrées ce mois-ci.",
+    "hoursShort": "{{hours}} h",
+    "hoursLong": "{{hours}} heures",
+    "noMission": "Mission sans nom",
+    "noRate": "Sans valeur horaire",
+    "since": "Depuis le {{date}}",
+    "recorded": "{{name}} : {{amount}} enregistrés dans {{rikma}}",
+    "state": {
+      "running": "Le minuteur tourne en ce moment",
+      "open": "Pas encore envoyées à la rikma",
+      "waiting": "En attente de l’accord de la rikma",
+      "filed": "Enregistrées"
+    },
+    "standing": "Où en sont les heures",
+    "toTimers": "Aller aux minuteurs",
+    "today": "Aujourd’hui",
+    "prevWeek": "Semaine précédente",
+    "nextWeek": "Semaine suivante",
+    "loading": "Chargement de la semaine…",
+    "weekFailed": "La vue semaine ne s’est pas chargée. Le mois et la liste restent disponibles.",
+    "byRikma": "Par rikma",
+    "byMission": "Par mission",
+    "value": "Valeur",
+    "allMissions": "Afficher les {{count}} missions",
+    "fewerMissions": "Afficher moins de missions",
+    "trend": "Heures des 12 derniers mois",
+    "method": "Les heures sont celles qu’un minuteur a mesurées, à la valeur horaire fixée pour chaque mission. Elles comprennent celles qui attendent encore un accord. Les ressources comptent pour ce que la rikma a enregistré.",
+    "failed": "Certaines données ne se sont pas chargées et ne sont pas dans les montants : {{parts}}.",
+    "retry": "Réessayer",
+    "part": {
+      "work": "heures travaillées",
+      "resources": "ressources dans des rikmas",
+      "mine": "ma liste de ressources",
+      "received": "argent reçu"
+    },
+    "start": {
+      "title": "Votre mois s’affichera ici",
+      "body": "Dès que vous lancez un minuteur sur une mission, ou qu’une rikma reçoit une ressource de votre part, les heures et leur valeur s’enregistrent ici.",
+      "missions": "Voir les missions ouvertes"
+    },
+    "open": "Mon mois",
+    "openHint": "Vos heures, votre valeur et vos ressources du mois, sur un calendrier"
   }
 }

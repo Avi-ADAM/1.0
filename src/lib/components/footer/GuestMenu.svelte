@@ -9,7 +9,7 @@
    * The footer's "more" menu for a visitor who is not signed in.
    *
    * It is deliberately *not* `ProfileMenu`: every entry there (/me, /myacts,
-   * /timers, /myCalander, /deals/*) sits behind the `(reg)` layout's server
+   * /timers, /me/calendar, /deals/*) sits behind the `(reg)` layout's server
    * guard, so a guest tapping one would only ever land on /login. This menu
    * lists the pages a guest can actually open, plus the two tabs the bar sheds
    * below 400px (guide, login) so nothing becomes unreachable.

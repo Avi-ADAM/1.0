@@ -101,5 +101,105 @@
     "stale": "Sin conexión: se muestran datos guardados",
     "connectionProblem": "Parece que hay un problema de conexión, inténtalo de nuevo",
     "deleteResourceConfirm": "El recurso {{name}} se eliminará. ¿Continuar?"
+  },
+  "month": {
+    "title": "Mi mes",
+    "back": "Volver al perfil",
+    "choose": "Elegir un mes",
+    "prev": "Mes anterior",
+    "next": "Mes siguiente",
+    "now": "Ir a este mes",
+    "accrued": "Valor que acumulé este mes",
+    "accruedIn": "Valor que acumulé en {{month}}",
+    "fromWork": "Por trabajo",
+    "fromResources": "Por recursos",
+    "nothingYet": "Este mes aún no se ha acumulado valor",
+    "unpriced": "{{hours}} horas son de misiones sin valor por hora, así que no están en el importe.",
+    "soFar": {
+      "more": "{{amount}} más que hasta el mismo día de {{month}}",
+      "less": "{{amount}} menos que hasta el mismo día de {{month}}",
+      "same": "Lo mismo que hasta este día de {{month}}"
+    },
+    "whole": {
+      "more": "{{amount}} más que en {{month}}",
+      "less": "{{amount}} menos que en {{month}}",
+      "same": "Lo mismo que en {{month}}"
+    },
+    "tile": {
+      "hours": "Horas trabajadas",
+      "days": "Días trabajados",
+      "missions": "Misiones",
+      "resources": "Recursos en rikmas",
+      "received": "Dinero recibido"
+    },
+    "note": {
+      "hours": "Máximo: {{day}}, {{hours}} h",
+      "days": "{{hours}} h al día de media",
+      "missions": "Rikmas: {{count}}"
+    },
+    "calendar": "Calendario",
+    "viewLabel": "Vista del calendario",
+    "view": {
+      "month": "Mes",
+      "week": "Semana",
+      "list": "Lista"
+    },
+    "showLabel": "Qué mostrar",
+    "show": {
+      "all": "Todo",
+      "work": "Trabajo",
+      "resources": "Recursos"
+    },
+    "whichResource": "Qué recurso mostrar",
+    "allResources": "Todos los recursos",
+    "thisResource": "Este recurso",
+    "free": "{{name}}: libre. Ninguna rikma lo tiene.",
+    "threadKey": "Recurso en una rikma",
+    "moreThreads": "Mostrar {{count}} recursos más",
+    "fewerThreads": "Mostrar menos recursos",
+    "pickDay": "Pulsa un día para ver qué hubo en él.",
+    "emptyDay": "Ese día no se registraron horas ni recursos.",
+    "emptyMonth": "Este mes no se registraron horas ni recursos.",
+    "hoursShort": "{{hours}} h",
+    "hoursLong": "{{hours}} horas",
+    "noMission": "Misión sin nombre",
+    "noRate": "Sin valor por hora",
+    "since": "Desde el {{date}}",
+    "recorded": "{{name}}: {{amount}} registrados en {{rikma}}",
+    "state": {
+      "running": "El temporizador está en marcha",
+      "open": "Aún sin enviar a la rikma",
+      "waiting": "Esperan la aprobación de la rikma",
+      "filed": "Registradas"
+    },
+    "standing": "En qué estado están las horas",
+    "toTimers": "Ir a los temporizadores",
+    "today": "Hoy",
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente",
+    "loading": "Cargando la semana…",
+    "weekFailed": "La vista semanal no se cargó. El mes y la lista están disponibles.",
+    "byRikma": "Por rikma",
+    "byMission": "Por misión",
+    "value": "Valor",
+    "allMissions": "Mostrar las {{count}} misiones",
+    "fewerMissions": "Mostrar menos misiones",
+    "trend": "Horas en los últimos 12 meses",
+    "method": "Las horas son las que midió un temporizador, al valor por hora fijado para cada misión. Incluyen las que aún esperan aprobación. Los recursos cuentan por lo que registró la rikma.",
+    "failed": "Algunos datos no se cargaron y no están en los importes: {{parts}}.",
+    "retry": "Reintentar",
+    "part": {
+      "work": "horas trabajadas",
+      "resources": "recursos en rikmas",
+      "mine": "mi lista de recursos",
+      "received": "dinero recibido"
+    },
+    "start": {
+      "title": "Aquí aparecerá tu mes",
+      "body": "Cuando pongas en marcha un temporizador en una misión, o una rikma reciba un recurso tuyo, las horas y su valor se registrarán aquí.",
+      "missions": "Ver misiones abiertas"
+    },
+    "open": "Mi mes",
+    "openHint": "Tus horas, tu valor y tus recursos de este mes, en un calendario"
   }
 }

@@ -15,10 +15,11 @@
    * @property {Shown[]} figures
    * @property {boolean} [ready]
    * @property {import('svelte').Snippet} [actions]
+   * @property {import('svelte').Snippet} [month] - the way to "my month", under the figures
    */
 
   /** @type {Props} */
-  let { name = '', photo, figures, ready = false, actions } = $props();
+  let { name = '', photo, figures, ready = false, actions, month } = $props();
 
   let lit = $derived(figures.filter((f) => f.lines.length));
 </script>
@@ -48,6 +49,8 @@
       <p>{$t('me.crown.emptyPlain')}</p>
     {/if}
   </TourItem>
+
+  {@render month?.()}
 
   <div class="actions">
     {@render actions?.()}

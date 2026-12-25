@@ -238,9 +238,9 @@ export const getSitePagesTool = createTool({
             "authRequired": true
           },
           {
-            "name": "My Calendar",
-            "path": "/myCalander",
-            "description": "Calendar showing all completed timers (registered users only)",
+            "name": "My month",
+            "path": "/me/calendar",
+            "description": "What I accrued this month: hours, their value, missions and money received, on one calendar with my resources and who holds them (?show=resources for the resources alone) (registered users only)",
             "authRequired": true
           },
           {

@@ -760,7 +760,7 @@ console.log("skillslist",skillslist);
         <p class="text-center">
           <a
             class="inline-flex items-center gap-1 text-sm text-gold hover:text-barbi underline"
-            href="/me/resources"
+            href="/me/calendar?show=resources"
           >
             <CalendarDays size={16} aria-hidden="true" />
             {$t('resources.page.title')}
@@ -830,7 +830,7 @@ console.log("skillslist",skillslist);
                     class="inline-flex hover:bg-gold text-barbi rounded-full"
                     title={$t('resources.page.title')}
                     aria-label={$t('resources.page.title')}
-                    href={`/me/resources?sp=${da.id}`}
+                    href={`/me/calendar?show=resources&sp=${da.id}`}
                   >
                     <CalendarDays size={17} aria-hidden="true" />
                   </a>

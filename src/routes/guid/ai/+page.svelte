@@ -122,7 +122,7 @@
         ['/me/offerings', 'The user’s personal offering'],
         ['/myacts', 'The user’s act list across rikmas'],
         ['/timers', 'Timer control and history'],
-        ['/myCalander', 'Shifts and dates'],
+        ['/me/calendar', 'My month: hours, their value and resources on one calendar'],
         ['https://meetings.1lev1.com/meeting', 'Golden meetings (separate meetings site; /meeting here redirects there)'],
         ['/deals', 'Deals overview'],
         ['/deals/sales-center', 'Sales reporting, customers, recurring sales'],

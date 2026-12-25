@@ -24,7 +24,7 @@ export const STONES: readonly StoneKey[] = ['money', 'hours', 'people', 'waiting
 /** Where a figure is broken down. Nothing lists a member's partners yet. */
 export const STONE_HREF: Record<StoneKey, string | null> = {
   money: '/me/income',
-  hours: '/me/offerings',
+  hours: '/me/calendar',
   people: null,
   waiting: '/lev?focus=votes',
   done: '/me/offerings'

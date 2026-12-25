@@ -29,7 +29,7 @@ export const SHORTCUTS = [
   { key: 'moach', path: '/moach', label: 'nav.moach', icon: 'boxes' },
   { key: 'wish', path: '/wish/new', label: 'footer.newWish', icon: 'sparkles' },
   { key: 'timers', path: '/timers', label: 'footer.timers', icon: 'timer' },
-  { key: 'calendar', path: '/myCalander', label: 'footer.calendar', icon: 'calendar-days' },
+  { key: 'calendar', path: '/me/calendar', label: 'footer.calendar', icon: 'calendar-days' },
   { key: 'hub', path: '/hub', label: 'nav.hub', icon: 'compass' },
   { key: 'profile', path: '/me', label: 'footer.profile', icon: 'user' }
 ];

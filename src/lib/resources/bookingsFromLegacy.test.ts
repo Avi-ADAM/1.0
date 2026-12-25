@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { bookingsFromLegacy, resourcesFromSps } from './bookingsFromLegacy.js';
+import { bookingsFromLegacy, resourcesFromSps, withOwnResources } from './bookingsFromLegacy.js';
 
 const NOW = new Date('2026-04-10T00:00:00Z');
 
@@ -56,6 +56,25 @@ function payload(engines: any[] = [], archives: any[] = []) {
 }
 
 describe('bookingsFromLegacy', () => {
+  it('knows an engine and its archive as one when the query brings only their ids', () => {
+    // 309 and 310 select `rikmash { data { id } }`, nothing more.
+    const eng = engine(5, { rikmash: { data: { id: '9' } } });
+    const views = bookingsFromLegacy(payload([eng], [archive(9)]), { now: NOW });
+    expect(views.map((v) => v.id)).toEqual(['mash:5']);
+    expect(views[0].spId).not.toBeNull();
+    const back = archive(9, { mashabetahalich: { data: { id: '5' } } });
+    expect(bookingsFromLegacy(payload([engine(5)], [back]), { now: NOW }).map((v) => v.id)).toEqual(['mash:5']);
+  });
+
+  it('a resource given for good is the day it was given, not a loan that never ends', () => {
+    const given = archive(9, { kindOf: 'total', sqadualed: '2026-03-01T00:00:00.000Z', sqadualef: null });
+    const [mine] = bookingsFromLegacy(payload([], [given]), { now: NOW });
+    expect(mine).toMatchObject({ handedOver: true, status: 'done', end: mine.start });
+    // The rikma does still have it.
+    const [theirs] = bookingsFromLegacy(payload([], [given]), { now: NOW, perspective: 'project' });
+    expect(theirs).toMatchObject({ status: 'active', end: null });
+  });
+
   it('turns a live engine into an active booking', () => {
     const [booking] = bookingsFromLegacy(payload([engine(5)]), { now: NOW });
     expect(booking).toMatchObject({
@@ -179,5 +198,19 @@ describe('resourcesFromSps', () => {
       })
     ).toEqual([{ id: '3', name: 'רכב', kindOf: 'rent' }]);
     expect(resourcesFromSps(null)).toEqual([]);
+  });
+});
+
+describe('withOwnResources', () => {
+  const bookings = bookingsFromLegacy(payload([engine(5)]), { now: NOW });
+
+  it('knows a resource by its name until its first month is settled', () => {
+    expect(bookings[0].spId).toBeNull();
+    expect(withOwnResources(bookings, [{ id: '3', name: 'מקרן' }])[0].spId).toBe('3');
+  });
+
+  it('does not guess between two of the same name', () => {
+    const two = [{ id: '3', name: 'מקרן' }, { id: '4', name: 'מקרן' }];
+    expect(withOwnResources(bookings, two)[0].spId).toBeNull();
   });
 });

@@ -338,6 +338,9 @@ const PRE_GUARDS = {
   '8getMissionsOnProgress': pinToCaller('id', 'Forbidden: Can only read your own missions in progress'),
   'myMissionClocks': pinToCaller('id', 'Forbidden: Can only read your own missions in progress'),
 
+  // Every hour a member ever clocked, what each is worth and what they wrote about it.
+  '37getUserTimers': pinToCaller('id', 'Forbidden: Can only read your own timers'),
+
   // Which rikmot a member belongs to. Every JWT caller (the moach index, the
   // internal bot's findUserProjects) asks for itself, so `uid` is pinned.
   '64getUserProjectList': pinToCaller('uid', 'Forbidden: Can only list your own rikmot'),

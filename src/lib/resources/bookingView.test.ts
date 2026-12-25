@@ -169,6 +169,7 @@ describe('bookingColor', () => {
     expect(bookingColor({ status: 'confirmed', source: 'blackout' })).toEqual({
       background: 'var(--surface-muted)',
       border: 'var(--surface-line)',
+      ink: 'var(--surface)',
       dashed: true
     });
   });
@@ -190,6 +191,25 @@ describe('toCalendarEvents', () => {
     expect(events[0].end).toBe('2026-12-31T00:00:00.000Z');
     expect(events[0].extendedProps.booking.end).toBeNull();
     expect(events[0].title).toBe('מקרן');
+  });
+
+  it('draws a loan of days as a bar over them, and one of hours inside its day', () => {
+    // As a timed event, two weeks of a van filled every hour of every column of the week.
+    const options = { title: (b: BookingView) => b.spName, openEndedUntil: new Date('2027-01-01T00:00:00.000Z') };
+    const [days, hours] = toCalendarEvents(
+      [
+        view({ start: '2026-04-05T00:00:00.000Z', end: '2026-04-19T00:00:00.000Z' }),
+        view({ start: '2026-04-05T09:00:00.000Z', end: '2026-04-05T12:00:00.000Z' })
+      ],
+      options
+    );
+    expect([days.allDay, hours.allDay]).toEqual([true, false]);
+  });
+
+  it('never writes white on a pale bar', () => {
+    for (const status of ['hold', 'confirmed', 'done'] as const) {
+      expect(bookingColor({ status, source: 'rikma' }).ink).not.toBe('#fff');
+    }
   });
 });
 

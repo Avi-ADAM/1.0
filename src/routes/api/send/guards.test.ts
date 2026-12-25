@@ -201,6 +201,7 @@ describe('runSendGuards — 170getMyCoMembers', () => {
 for (const [queId, variable] of [
   ['8getMissionsOnProgress', 'id'],
   ['myMissionClocks', 'id'],
+  ['37getUserTimers', 'id'],
   ['64getUserProjectList', 'uid'],
   ['saleCenterUserProducts', 'uid']
 ] as const) {

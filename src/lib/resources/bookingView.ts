@@ -23,6 +23,11 @@ export interface BookingView extends BookingLike {
   status: BookingStatus;
   source: BookingSource;
   note: string | null;
+  /**
+   * Given for good on `start`, not lent: nobody is waiting for it back, so it
+   * is one day in the calendar and not a loan that never ends.
+   */
+  handedOver?: boolean;
   /** The resource this booking sits on. */
   spId: string | null;
   spName: string;
@@ -48,6 +53,7 @@ export interface BookingFilters {
   liveOnly?: boolean;
 }
 
+const DAY_MS = 86_400_000;
 const LIVE: BookingStatus[] = ['hold', 'confirmed', 'active'];
 
 function pick(node: any): any {
@@ -179,21 +185,29 @@ export function filterBookings(bookings: BookingView[], filters: BookingFilters 
 export function bookingColor(booking: Pick<BookingView, 'status' | 'source'>): {
   background: string;
   border: string;
+  /** What is written on `background`: the calendar's own ink is white, and half of these are pale. */
+  ink: string;
   dashed: boolean;
 } {
   if (booking.source === 'blackout') {
-    return { background: 'var(--surface-muted)', border: 'var(--surface-line)', dashed: true };
+    return { background: 'var(--surface-muted)', border: 'var(--surface-line)', ink: 'var(--surface)', dashed: true };
   }
   switch (booking.status) {
     case 'hold':
-      return { background: 'var(--surface-2)', border: 'var(--gold)', dashed: true };
+      return { background: 'var(--surface-2)', border: 'var(--gold)', ink: 'var(--surface-ink)', dashed: true };
     case 'active':
-      return { background: 'var(--barbi-pink)', border: 'var(--mpink)', dashed: false };
+      return { background: 'var(--barbi-pink)', border: 'var(--mpink)', ink: 'var(--gold)', dashed: false };
     case 'confirmed':
-      return { background: 'var(--gold)', border: 'var(--goldink)', dashed: false };
+      // --gold is the light side in every theme, so its ink is dark in every theme.
+      return { background: 'var(--gold)', border: 'var(--goldink)', ink: '#2b2620', dashed: false };
     default:
-      return { background: 'var(--surface-2)', border: 'var(--surface-line)', dashed: true };
+      return { background: 'var(--surface-2)', border: 'var(--surface-line)', ink: 'var(--surface-ink)', dashed: true };
   }
+}
+
+/** Translation key for a booking's chip: something given for good has no status to wait on. */
+export function chipKey(booking: Pick<BookingView, 'status' | 'handedOver'>): string {
+  return booking.handedOver ? 'resources.status.handed_over' : statusKey(booking.status);
 }
 
 /** Translation key for a status chip. */
@@ -212,7 +226,10 @@ export interface CalendarEvent {
   start: string;
   end: string;
   title: string;
+  /** Lent for a day or more: a bar across the top of the days, not a block that fills their hours. */
+  allDay: boolean;
   backgroundColor: string;
+  textColor: string;
   extendedProps: { booking: BookingView };
 }
 
@@ -235,7 +252,9 @@ export function toCalendarEvents(
       start: booking.start,
       end,
       title: options.title(booking),
+      allDay: new Date(end).getTime() - new Date(booking.start).getTime() >= DAY_MS,
       backgroundColor: color.background,
+      textColor: color.ink,
       extendedProps: { booking }
     };
   });

@@ -209,7 +209,7 @@
             </span>
           </button>
           <button
-            onclick={() => navigateTo('/myCalander')}
+            onclick={() => navigateTo('/me/calendar')}
             class={itemCls}
             role="menuitem"
           >

@@ -339,6 +339,10 @@ onSelect, onPickDate }`. שלוש תצוגות — `list` / `month` / `week`; צ
 
 ### 6.2 עמוד חדש: `/me/resources` — "לוח המשאבים שלי"
 
+> **מ-2026-12-25** הלוח הזה הוא חלק מ-`/me/calendar` ("החודש שלי",
+> [`PLAN_MY_MONTH.md`](./PLAN_MY_MONTH.md)). `/me/resources` מפנה לשם, כולל `?sp=<id>`,
+> והקבצים `routes/(reg)/me/resources/+page.*` שמוזכרים בהמשך כבר לא קיימים.
+
 - נגיש מכפתור 📅 ליד כל משאב ב‑`#my-resources` שבעמוד הפרופיל
   ([`userPr/edit.svelte`](../../src/lib/components/userPr/edit.svelte), הבלוק
   שמרונדר עם `datan={'mash'}`), וגם מקישור אחד "לוח כל המשאבים" בראש הקטגוריה.

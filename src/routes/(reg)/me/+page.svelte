@@ -342,6 +342,7 @@
   import MeOrb from '$lib/components/me/MeOrb.svelte';
   import CreateProductFlow from '$lib/components/offerings/CreateProductFlow.svelte';
   import { layoutOrbit } from '$lib/me/orbitLayout';
+  import CalendarDays from '@lucide/svelte/icons/calendar-days';
   import { readOfferings } from '$lib/offerings/counts.js';
   import CrNewProject from '$lib/celim/icons/crNewProject.svelte';
   import Grow from '$lib/celim/icons/grow.svelte';
@@ -671,11 +672,15 @@
     workways: 'workWayName'
   };
 
+  /** Room for the "my month" button under the badge, in px. */
+  const MONTH_LINK = 48;
+
   let layout = $derived(
     layoutOrbit({
       width: vw,
       height: vh,
-      reserveBottom: footPx,
+      // The footer, and the way to "my month" that hangs under the badge.
+      reserveBottom: footPx + MONTH_LINK,
       count: orbs.length,
       rtl: $isRtl
     })
@@ -740,7 +745,7 @@
         <a
           class="orb-chip link"
           class:muted={invested}
-          href="/me/resources?sp={item.id}"
+          href="/me/calendar?show=resources&sp={item.id}"
           dir="auto"
           title={invested ? $t('pages.editPic.onin') : $t('me.orbit.available')}
         >
@@ -1091,6 +1096,12 @@
               </TourItem>
             {/if}
           {/snippet}
+          {#snippet month()}
+            <a class="month-link" href="/me/calendar" title={$t('me.month.openHint')} data-sveltekit-preload-data>
+              <CalendarDays size="18" aria-hidden="true" />
+              {$t('me.month.open')}
+            </a>
+          {/snippet}
           <!-- The business theme gets the same figures with nothing around them. -->
           <Centre
             name={meData.username}
@@ -1099,6 +1110,7 @@
             {figures}
             ready={crownReady}
             {actions}
+            {month}
           />
         </div>
 
@@ -1400,6 +1412,41 @@
     border: 1px solid var(--border);
     background: var(--card);
     color: var(--card-foreground);
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  /* The way to the numbers behind the badge: the one filled button by it. */
+  .month-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 38px;
+    padding: 0 1.15em;
+    border-radius: 999px;
+    border: 2px solid var(--gold);
+    background: var(--barbi-pink);
+    color: var(--gold);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 3px 12px rgba(122, 16, 80, 0.28);
+    transition: transform 0.15s;
+  }
+  .month-link:hover {
+    transform: scale(1.05);
+  }
+  .month-link:focus-visible {
+    outline: 3px solid var(--surface-accent);
+    outline-offset: 2px;
+  }
+  :global(.business) .month-link {
+    border: 0;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-size: 14px;
     font-weight: 600;
     box-shadow: none;
   }
@@ -1725,6 +1772,10 @@
     position: relative;
     width: min(78vw, 380px, calc((100dvh - var(--foot-h, 0px)) * 0.6 * 5 / 7));
     aspect-ratio: 5 / 7;
+  }
+  /* The way to "my month" hangs under the badge. */
+  .stack .me-center:has(:global(.below)) {
+    margin-bottom: 3.5rem;
   }
   .stack .me-orbs {
     width: 100%;

@@ -32,6 +32,11 @@ function pick(node: any): any {
   return node?.data?.attributes ? node.data : null;
 }
 
+/** The row on the other end of a link. The queries ask for its id alone. */
+function linkedId(node: any): string | null {
+  return node?.data?.id == null ? null : String(node.data.id);
+}
+
 /**
  * Who the *other* side is depends on who is looking.
  *
@@ -96,8 +101,8 @@ function fromEngine(
   const start = a.start ?? null;
   if (!start) return null;
 
-  const rikmashId = pick(a.rikmash)?.id;
-  const sp = rikmashId ? spByRikmash.get(str(rikmashId)) : undefined;
+  const rikmashId = linkedId(a.rikmash);
+  const sp = rikmashId ? spByRikmash.get(rikmashId) : undefined;
 
   // The engine carries its own lifecycle, so prefer it over the dates.
   let status: BookingStatus;
@@ -134,6 +139,28 @@ function fromArchive(node: any, now: Date, perspective: Perspective): BookingVie
 
   const sp = pick(a.sp);
   const quantity = Number(a.hm);
+
+  // Given whole, for a price of its own, and with no date to return on: it went
+  // over that day and is not coming back. On its holder's calendar that is a
+  // day, not a loan "in use, with no end date" for ever. A rikma does still
+  // hold it, so on the rikma's calendar nothing changes.
+  if (perspective === 'holder' && a.kindOf === 'total' && a.sqadualef == null) {
+    const day = str(start);
+    return {
+      id: `rikmash:${str(node.id)}`,
+      start: day,
+      end: day,
+      quantity: Number.isFinite(quantity) && quantity > 0 ? quantity : 1,
+      status: new Date(day).getTime() > now.getTime() ? 'confirmed' : 'done',
+      holdExpiresAt: null,
+      source: sourceOf(a.project),
+      note: null,
+      handedOver: true,
+      spId: sp ? str(sp.id) : null,
+      spName: str(sp?.attributes?.name || a.name),
+      counterparty: counterpartyOf(a, perspective)
+    };
+  }
 
   return {
     id: `rikmash:${str(node.id)}`,
@@ -178,8 +205,8 @@ export function bookingsFromLegacy(
   const spByRikmash = new Map<string, { id: string; name: string }>();
   const engineRikmashIds = new Set<string>();
   for (const engine of engines) {
-    const rikmashId = pick(engine?.attributes?.rikmash)?.id;
-    if (rikmashId != null) engineRikmashIds.add(str(rikmashId));
+    const rikmashId = linkedId(engine?.attributes?.rikmash);
+    if (rikmashId) engineRikmashIds.add(rikmashId);
   }
   for (const archive of archives) {
     const sp = pick(archive?.attributes?.sp);
@@ -193,8 +220,7 @@ export function bookingsFromLegacy(
   }
   for (const archive of archives) {
     const id = str(archive?.id);
-    const linkedEngine = pick(archive?.attributes?.mashabetahalich);
-    if (linkedEngine || engineRikmashIds.has(id)) continue;
+    if (linkedId(archive?.attributes?.mashabetahalich) || engineRikmashIds.has(id)) continue;
     const view = fromArchive(archive, now, perspective);
     if (view) out.push(view);
   }
@@ -254,4 +280,21 @@ export function resourcesFromSps(data: any): { id: string; name: string; kindOf:
     name: str(node.attributes?.name),
     kindOf: node.attributes?.kindOf ?? null
   }));
+}
+
+/**
+ * A resource paid by the month has no archive row until its first month is
+ * settled, and only that row says which resource it is. Until then its name
+ * does, when just one of the holder's resources has it; otherwise the page of
+ * that one resource would say it is free while a rikma is using it.
+ */
+export function withOwnResources(
+  bookings: BookingView[],
+  resources: { id: string; name: string }[]
+): BookingView[] {
+  return bookings.map((booking) => {
+    if (booking.spId || !booking.spName) return booking;
+    const named = resources.filter((r) => r.name === booking.spName);
+    return named.length === 1 ? { ...booking, spId: named[0].id } : booking;
+  });
 }

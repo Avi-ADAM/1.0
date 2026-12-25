@@ -539,7 +539,7 @@
                   class="text-gray-400 hover:text-barbi transition-colors"
                   title={$t('resources.page.title')}
                   aria-label={$t('resources.page.title')}
-                  href={`/me/resources?sp=${sp.id}`}
+                  href={`/me/calendar?show=resources&sp=${sp.id}`}
                 >
                   <CalendarDays size={18} aria-hidden="true" />
                 </a>
@@ -579,7 +579,7 @@
     {#if bookings.length > 0}
       <a
         class="inline-flex items-center gap-1.5 text-xs text-barbi hover:underline"
-        href="/me/resources"
+        href="/me/calendar?show=resources"
       >
         <CalendarDays size={14} aria-hidden="true" />
         {$t('resources.page.title')}
