@@ -1,4 +1,4 @@
-import webPush from "web-push";
+import * as webPush from 'web-push';
 import { env } from '$env/dynamic/private';
 
 export async function POST({ request, fetch }) {
