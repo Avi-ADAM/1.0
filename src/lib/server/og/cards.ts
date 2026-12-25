@@ -91,7 +91,7 @@ const col = (style: Style, ...children: Kid[]) => el('div', { flexDirection: 'co
 
 /** Strip tags and collapse whitespace — descriptions arrive as rich text. */
 export const plain = (html: string | null | undefined, max = 180): string => {
-  const s = String(html ?? '')
+  const s = unescapeMarkup(String(html ?? ''))
     // Block-level tags separate words; inline ones (<b>, <a>…) must not, or
     // "<b>farmer</b>," reads "farmer ,".
     .replace(/<\/?(?:p|div|br|li|ul|ol|h[1-6]|blockquote|tr|td|th|section|article)\b[^>]*>/gi, ' ')
@@ -104,6 +104,7 @@ export const plain = (html: string | null | undefined, max = 180): string => {
     .replace(/&#39;/g, "'")
     .replace(/\s+/g, ' ')
     .trim();
+  if (isJunkText(s)) return '';
   return [...s].length > max ? [...s].slice(0, max - 1).join('') + '…' : s;
 };
 

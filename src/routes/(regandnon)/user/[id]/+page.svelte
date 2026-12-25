@@ -20,7 +20,8 @@
    * public page an empty circle says nothing about the person.
    */
   import { onMount } from 'svelte';
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
+  import { registerHref } from '$lib/nav/registerHref.js';
   import { lang } from '$lib/stores/lang.js';
   import Header from '$lib/components/header/header.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
@@ -234,7 +235,7 @@
   {#if !data.isRegisteredUser}
     <div class="join-pill">
       <span>{$t('lev.hevel.joinCta')}</span>
-      <a href="/">{$t('lev.hevel.joinBtn')}</a>
+      <a href={registerHref($locale)}>{$t('lev.hevel.joinBtn')}</a>
     </div>
   {/if}
 

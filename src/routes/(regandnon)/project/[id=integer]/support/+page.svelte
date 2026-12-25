@@ -14,6 +14,7 @@
   import DonateDialog from '$lib/components/revenue/DonateDialog.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import { htmlExcerpt } from '$lib/text/htmlExcerpt';
+  import { isJunkText } from '$lib/text/junkText';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import DiscordIcon from '$lib/celim/icons/discord.svelte';
   import GithubIcon from '$lib/celim/icons/github.svelte';
@@ -187,7 +188,7 @@
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         {#if gate === 'members' && !isRegisteredUser}
-          <a href="/" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
+          <a href="/login?from={encodeURIComponent(`/project/${projectId}/support`)}" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
         {/if}
         <a href="/project/{projectId}" class="btn-ghost">{$t('pages.projectSupport.toFullPage')}</a>
       </div>
@@ -514,7 +515,7 @@
       {/if}
 
       <!-- ═══════════ 7. ABOUT / VALUES / TEAM ═══════════ -->
-      {#if attrs.publicDescription}
+      {#if !isJunkText(attrs.publicDescription)}
         <section class="glass rounded-3xl p-6 sm:p-10 mb-10">
           <h2 class="text-2xl font-bold text-white mb-4">{$t('pages.projectSupport.aboutTitle')}</h2>
           <div class="text-white/80 leading-relaxed">
@@ -566,7 +567,7 @@
         <p class="text-white/70 max-w-lg mx-auto mb-6">{$t('pages.projectSupport.joinDesc')}</p>
         <div class="flex flex-wrap justify-center gap-3">
           {#if !isRegisteredUser}
-            <a href="/" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
+            <a href="/login?from={encodeURIComponent(`/project/${projectId}/support`)}" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
           {/if}
           <a href="/project/{projectId}" class="btn-ghost">{$t('pages.projectSupport.toFullPage')}</a>
         </div>

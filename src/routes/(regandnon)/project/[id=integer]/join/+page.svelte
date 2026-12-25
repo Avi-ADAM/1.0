@@ -3,8 +3,12 @@
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import CurrencySymbol from '$lib/components/money/CurrencySymbol.svelte';
   import Money from '$lib/components/money/Money.svelte';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
   import Header from '$lib/components/header/header.svelte';
+  import { registerHref } from '$lib/nav/registerHref.js';
+  import Translated from '$lib/components/ui/Translated.svelte';
+  import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
+  import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
   import { lang } from '$lib/stores/lang.js';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { executeAction } from '$lib/client/actionClient';
@@ -83,6 +87,18 @@
   let openResources = $derived(data.openResources ?? []);
   let hasBoard = $derived(openMissions.length > 0 || openResources.length > 0);
   let hasSupportPage = $derived(data.hasSupportPage === true);
+
+  // The board is what members typed, shown in the reader's language when the
+  // cache has it, with one line under the list that says it was translated.
+  const tr = pageTranslations(() => data, () => $locale);
+  let boardHit = $derived(
+    tr.firstReal(
+      ...[...openMissions, ...openResources].flatMap((o) => [
+        o.attributes.name,
+        o.attributes.descrip
+      ])
+    )
+  );
 
   /** @param {any} sk */
   function skillName(sk) {
@@ -302,11 +318,30 @@
                 <div class="grid gap-2 sm:grid-cols-2 mb-5">
                   {#each openMissions as om (om.id)}
                     <a href="/availableMission/{om.id}" class="open-item">
-                      <span class="open-name">{om.attributes.name}</span>
+                      <span class="open-name"
+                        ><Translated
+                          text={om.attributes.name}
+                          hit={tr.hitFor(om.attributes.name)}
+                          showNote={false}
+                        /></span
+                      >
                       {#if om.attributes.descrip}
-                        <span class="open-desc">{om.attributes.descrip}</span>
+                        <span class="open-desc"
+                          ><Translated
+                            text={om.attributes.descrip}
+                            hit={tr.hitFor(om.attributes.descrip)}
+                            showNote={false}
+                          /></span
+                        >
                       {/if}
                       <span class="open-meta">
+                        {#if om.seats > 1}
+                          <span class="chip"
+                            >{$t('discover.missions_seats', {
+                              count: om.seats
+                            })}</span
+                          >
+                        {/if}
                         {#if om.attributes.noofhours}
                           <span class="chip"
                             >{om.attributes.noofhours}
@@ -329,9 +364,21 @@
                 <div class="grid gap-2 sm:grid-cols-2">
                   {#each openResources as omr (omr.id)}
                     <a href="/availiableResorce/{omr.id}" class="open-item">
-                      <span class="open-name">{omr.attributes.name}</span>
+                      <span class="open-name"
+                        ><Translated
+                          text={omr.attributes.name}
+                          hit={tr.hitFor(omr.attributes.name)}
+                          showNote={false}
+                        /></span
+                      >
                       {#if omr.attributes.descrip}
-                        <span class="open-desc">{omr.attributes.descrip}</span>
+                        <span class="open-desc"
+                          ><Translated
+                            text={omr.attributes.descrip}
+                            hit={tr.hitFor(omr.attributes.descrip)}
+                            showNote={false}
+                          /></span
+                        >
                       {/if}
                       <span class="open-meta">
                         {#if omr.attributes.price}
@@ -358,6 +405,7 @@
                 </div>
               {/if}
 
+              <TranslatedNote hit={boardHit} class="mt-3" />
               <p class="text-white/50 text-sm mt-5">
                 {isMember
                   ? $t('pages.projectJoin.boardOrOwnMember')
@@ -549,9 +597,20 @@
                   <p class="text-white/60 text-sm mb-4 max-w-md mx-auto">
                     {$t('pages.projectJoin.guestBody')}
                   </p>
-                  <a href="/" class="btn-primary"
-                    >{$t('pages.projectJoin.login')}</a
-                  >
+                  <!-- Both come back to this page: the offer is why they came. -->
+                  <div class="flex flex-wrap justify-center gap-3">
+                    <a
+                      href={registerHref($locale, `/project/${projectId}/join`)}
+                      class="btn-primary"
+                      >{$t('pages.availMission.registratio')}</a
+                    >
+                    <a
+                      href="/login?from={encodeURIComponent(
+                        `/project/${projectId}/join`
+                      )}"
+                      class="btn-ghost">{$t('pages.availMission.logi')}</a
+                    >
+                  </div>
                 </div>
               {/if}
             </div>

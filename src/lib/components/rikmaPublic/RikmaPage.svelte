@@ -25,6 +25,7 @@
   import { oneLine, ogImageFor } from '$lib/seo/shareMeta.js';
   import RikmaSkin from './RikmaSkin.svelte';
   import { normalizeExternalUrl } from '$lib/links/externalUrl';
+  import { isJunkText } from '$lib/text/junkText';
   import { CLASSIC_BLOCKS, CLASSIC_DOORS, ctaHref, isExternalHref } from '$lib/rikmaLook/look';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
 
@@ -182,7 +183,7 @@
 
   /** Which panels have something to show — an empty panel is skipped, not drawn empty. */
   let has = $derived({
-    about: !!project?.attributes?.publicDescription,
+    about: !isJunkText(project?.attributes?.publicDescription),
     team: projectUsers.length > 0,
     values: vallues.length > 0,
     missions: true,

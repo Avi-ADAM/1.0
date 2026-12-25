@@ -9,14 +9,7 @@
  * seats. Members still see everything in their own rikma.
  */
 
-const JUNK = new Set(['undefined', 'null', 'nan', '[object object]']);
-
-/** Text nobody wrote: what a broken form saved instead of nothing. */
-export function isJunkText(text: unknown): boolean {
-  if (typeof text !== 'string') return true;
-  const s = text.trim().toLowerCase();
-  return s === '' || JUNK.has(s);
-}
+export { isJunkText } from '../../text/junkText.js';
 
 /**
  * An open mission past its end date. `OpenMission.dates` is the date the

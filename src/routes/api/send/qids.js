@@ -15762,7 +15762,7 @@ ${PROMO_DECISION_FIELDS}
             sort: "createdAt:desc"
           ) {
             data { id attributes {
-              name descrip noofhours perhour
+              name descrip noofhours perhour dates
               skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
             } }
           }
