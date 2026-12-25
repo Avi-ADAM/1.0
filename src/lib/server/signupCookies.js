@@ -1,12 +1,12 @@
 /**
- * Cookie options for the pre-account handshake: /hascama (chezin) → /signup.
+ * Cookie options for the pre-account handshake: a signature of the worldwide
+ * agreement (chezin) → /signup.
  *
  * These four values (`fpval`, `un`, `email`, `country`) used to be written
  * only from the browser with `document.cookie` and no attributes at all.
  * iOS Safari, in-app webviews (WhatsApp/Instagram/Facebook) and "block all
- * cookies" drop such writes silently — and `/signup`'s load refuses to run
- * without `fpval`, so the signatory bounced straight back to /hascama and got
- * stuck on an empty screen. Writing them from the server survives more of
+ * cookies" drop such writes silently, and the account then opens with no tie to
+ * the signature. Writing them from the server survives more of
  * those cases; the URL fallback in /signup's load covers the rest.
  *
  * @param {URL} url the request URL — decides `secure` and the cookie domain.

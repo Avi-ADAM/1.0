@@ -8,7 +8,8 @@ function el(html: string) {
 }
 
 describe('homeCtaOf', () => {
-  it('names every consent route "join"', () => {
+  it('names every address of the signup "join"', () => {
+    expect(homeCtaOf(el('<a href="/signup?from=%2Fjoin">x</a>'))).toBe('join');
     expect(homeCtaOf(el('<a href="/hascama">x</a>'))).toBe('join');
     expect(homeCtaOf(el('<a href="/convention?from=%2Fconcierge">x</a>'))).toBe('join');
     expect(homeCtaOf(el('<a href="/aitifaqia">x</a>'))).toBe('join');

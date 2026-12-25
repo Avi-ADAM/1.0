@@ -1,0 +1,45 @@
+{
+  "pageTitle": "My declaration · 1💗1",
+  "title": "My declaration",
+  "worldTitle": "The world I want",
+  "world": "I, {{name}}, want to live in a world that runs on mutuality, on respect and on free will. People and their freedom are dearer to me than any money.",
+  "hereTitle": "It starts here",
+  "hereIntro": "On 1💗1 we can already live this way today. Everything happens by agreement:",
+  "nego": {
+    "name": "Negotiation:",
+    "text": "every offer opens a conversation. We will offer version against version until we agree."
+  },
+  "ai": {
+    "name": "AI mediation:",
+    "text": "when we want help moving forward, we will turn to the mediation on the Consensus site. The proposal is its own; the agreement is ours."
+  },
+  "split": {
+    "name": "Regular splits:",
+    "text": "we can split every day, week or month, and so the account between us stays small, clear and up to date."
+  },
+  "silence": {
+    "name": "Silence:",
+    "text": "so that we move forward at a good pace, in most decisions silence counts as agreement once the response time has passed. When something matters to me, I will respond in time."
+  },
+  "hardTitle": "And in the moments that ask more of us",
+  "hard": "Then too, in partnership, in supplying and in buying, I will keep looking for agreement. Even when a court could rule in my favor, I will choose the way of agreement. And if we remain divided, I will give up the money even when it is owed to me, because every person's free will is dearer to me than the money.",
+  "mutual": "Every account on 1💗1 opens with this same declaration, and so the promise is mutual.",
+  "confirm": "This is my agreement",
+  "next": "To my declaration",
+  "nextNote": "The declaration comes next. The account opens only once you confirm it.",
+  "back": "Back to my details",
+  "sub": "Name, email and password, then the declaration",
+  "subConcierge": "Name, email and password, then the declaration, and straight to your request",
+  "subMeetings": "Name, email and password, then the declaration, and straight back to your meetings",
+  "journeyDetails": "Step 1 · Account",
+  "journeyDeclaration": "Step 1 · Declaration",
+  "step1of3": "Step 1 of 3 · Account",
+  "step2of3": "Step 2 of 3 · Declaration",
+  "errDeclaration": "The account opens only after the declaration is confirmed. You can continue to it from here.",
+  "amanaTitle": "There is a worldwide agreement too",
+  "amanaText": "Your declaration applies here, on 1💗1. The full agreement, on a separate site, extends the idea to the whole world. It is a choice, not a requirement.",
+  "amanaLink": "Read the worldwide agreement",
+  "memberTitle": "A new wording for our agreement",
+  "memberIntro": "The 1💗1 agreement has been reworded. Every new account opens with it, and so that the promise is mutual it is shown once to you as well.",
+  "later": "Later"
+}

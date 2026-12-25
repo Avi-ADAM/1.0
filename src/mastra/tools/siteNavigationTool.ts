@@ -7,7 +7,7 @@ const PageSchema = z.object({
     description: z.string().describe('A detailed description of the page, its purpose, and any special requirements.'),
     authRequired: z.boolean().describe('Indicates if the user must be registered to access this page.'),
     params: z.array(z.string()).optional().describe('A list of dynamic parameters required in the path (e.g., [id]).'),
-    aliases: z.record(z.string(), z.string()).optional().describe('Alternative paths for different languages (e.g., { "he": "/hascama" }).'),
+    aliases: z.record(z.string(), z.string()).optional().describe('Alternative paths for different languages (e.g., { "he": "/he/example" }).'),
 });
 
 export const getSitePagesTool = createTool({
@@ -51,14 +51,10 @@ export const getSitePagesTool = createTool({
             "params": ["id"]
           },
           {
-            "name": "Convention",
-            "path": "/convention",
-            "description": "The agreement every member signs: acting by consent, resolving disagreements only by mutual agreement",
-            "authRequired": false,
-            "aliases": {
-              "he": "/hascama",
-              "ar": "/aitifaqia"
-            }
+            "name": "Sign up",
+            "path": "/signup",
+            "description": "Opening an account: name, email and password, then the personal declaration every member confirms - acting by consent and free will, resolving disagreements only by mutual agreement",
+            "authRequired": false
           },
           {
             "name": "Personal concierge (Made for you)",

@@ -84,9 +84,8 @@ export const assistantQids = {
     chezin(id: $id) { data { id attributes { email createdAt } } }
   }`,
 
-  // The extended-agreement signature a person brings back to the agent screen
-  // from agreement.1lev1.com (§5.3): agent-sign checks it is fresh, theirs,
-  // really the extended one, and nobody's yet before it is used.
+  // A signatory row before it is tied to an account (/signup, agent-sign) or
+  // resumed (/api/chezin): whose email it holds, and whether anyone holds it.
   '386getChezinForAgentSign': `query GetChezinForAgentSign($id: ID!) {
     chezin(id: $id) { data { id attributes {
       email fullAgreement createdAt

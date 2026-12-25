@@ -7,12 +7,16 @@
   import JourneyStrip from '$lib/components/onboard/JourneyStrip.svelte';
   import Plaque from '$lib/components/onboard/Plaque.svelte';
   import LangSwitch from '$lib/components/onboard/LangSwitch.svelte';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { track } from '$lib/analytics/track.js';
   import {
     CONCIERGE_LANDING,
     hasConciergeIntentCookie
   } from '$lib/concierge/regIntent.js';
   import { readGuestDraft } from '$lib/concierge/wishDraft.js';
+
+  /** @type {{ data: { offerAgreement?: boolean } }} */
+  let { data } = $props();
 
   let email = $state('');
   let resent = $state(false);
@@ -145,10 +149,52 @@
         class="link">{$t('reg.checkEmail.clickToLogin')}</a
       >
     </div>
+
+    {#if data?.offerAgreement}
+      <aside class="amana" aria-labelledby="amana-title">
+        <h2 id="amana-title">{$t('declaration.amanaTitle')}</h2>
+        <p>{$t('declaration.amanaText')}</p>
+        <a
+          href="https://agreement.1lev1.com/hascama?lang={$locale}"
+          target="_blank"
+          rel="noopener"
+          onclick={() => track('agreement_out', { from: 'after_signup' })}>{$t('declaration.amanaLink')}</a
+        >
+      </aside>
+    {/if}
   </div>
 </ScreenFrame>
 
 <style>
+  .amana {
+    width: 100%;
+    max-width: 380px;
+    margin-top: 10px;
+    padding: 14px 18px;
+    border: 1px solid #c9a550;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fcf3dd, #f8e9c6);
+    color: #2a1708;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .amana h2 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .amana p {
+    margin: 0 0 8px;
+  }
+  .amana a {
+    display: inline-block;
+    padding: 6px 4px;
+    color: #a3003f;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
   .check-lang-row {
     width: 100%;
     display: flex;

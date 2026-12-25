@@ -58,6 +58,8 @@ export const ROUTED = {
     // The short, searchable "How do I...?" guide that sits beside the full guide.
     howto: at('/guid/how'),
     faq: at('/faq'),
+    // The personal declaration: the signup, and the page that shows a member a new wording.
+    declaration: at('/signup', '/declaration'),
     me: at('/me'),
     // A member's own AI key for the chat (/me/settings/ai, and its row on /me/settings).
     aiKey: at('/me'),
@@ -78,7 +80,7 @@ export const ROUTED = {
     // The concierge landing page for customers, plus the short registration
     // track it opens: the agreement's "one step only" ribbon and the signup
     // and check-email screens' three-step wording (see regIntent.js).
-    madeForYou: at('/made-for-you', '/hascama', '/signup'),
+    madeForYou: at('/made-for-you', '/signup'),
     // The two pages about people's own AI agents (PLAN_CONCIERGE_AGENT_DISCOVERY A8).
     // /made-for-you and /mcp link to them in their own words.
     agentPages: at('/ask-your-agent', '/get-found-by-ai', '/made-for-you', '/mcp'),

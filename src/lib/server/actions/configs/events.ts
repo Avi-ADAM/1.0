@@ -506,7 +506,7 @@ export const joinEventSessionConfig: ActionConfig = {
 
 /**
  * The workshop half of a webinar (W4, §6): a registrant opened a 1lev1
- * account from the event's "next step" link (`/hascama?event=<token>`). The
+ * account from the event's "next step" link (`/signup?event=<token>`). The
  * signup action calls this once the account exists: the registration and the
  * lead learn who that person is now, and the lead's log says so — which is how
  * the host's live screen and the rikma's follow-up see it.
@@ -547,7 +547,7 @@ export const linkEventSignupConfig: ActionConfig = {
   description: 'Link a new 1lev1 account to the event registration it was opened from (server only — the signup action)',
   graphqlOperation: linkEventSignup,
   paramSchema: {
-    token: { type: 'string', required: true, description: "The registrant's token, carried from /hascama?event=" },
+    token: { type: 'string', required: true, description: "The registrant's token, carried from /signup?event=" },
     userId: { type: 'string', required: true, description: 'The account just created' }
   },
   access: ['serviceAdmin'],

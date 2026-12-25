@@ -1,12 +1,19 @@
 import { redirect } from '@sveltejs/kit';
+import { needsDeclaration } from '$lib/server/declaration.js';
 
-export function load({ locals, url }) {
+export async function load({ locals, url, cookies, fetch }) {
     const tok = locals.tok;
 
     // Server-side auth guard: redirect unauthenticated users to login
     // before the page renders, eliminating the login-wall flash/loop.
     if (!tok) {
         throw redirect(303, `/login?from=${url.pathname}`);
+    }
+
+    // Every account opens with the personal declaration. A member from before it
+    // meets it once on the way in, and goes on to this same page either way.
+    if (locals.uid && (await needsDeclaration({ uid: String(locals.uid), cookies, url }, fetch))) {
+        throw redirect(303, `/declaration?from=${encodeURIComponent(url.pathname + url.search)}`);
     }
 
     const userAgent = locals.userAgent;
