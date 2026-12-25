@@ -57,6 +57,7 @@
 | [PLAN_TIMEGRAMA](./inprogress/PLAN_TIMEGRAMA.md) | שלבים 0, 1, 4 הושלמו; השאר פתוח |
 | [TIMEGRAMA_REMINDERS](./inprogress/TIMEGRAMA_REMINDERS.md) | R1–R3 בנויים. נשארו R4 (תזכורת לפני שהשעון פג) ו-R5 |
 | [PLAN_TIMER_SESSION_NEGOTIATION](./inprogress/PLAN_TIMER_SESSION_NEGOTIATION.md) | שלב 1 בנוי. שלב 2 (הצעה לכל מקטע זמן) לא התחיל |
+| [PLAN_BRING_TO_CONSENT](./inprogress/PLAN_BRING_TO_CONSENT.md) | "להביא להסכמה": שלב 1 בנוי (`/moach/<id>/votes/bring`), ממתין ל-deploy. לשלבים 2–3 (PR חכם, סוכן, נעילה) ממשיכים רק אחרי שימוש אמיתי אחד (§6) |
 | [PLAN_SELF_NOMINATION](./inprogress/PLAN_SELF_NOMINATION.md) | מומש חלקית |
 
 ### עסקאות וכסף
@@ -158,7 +159,6 @@
 | מסמך | |
 | - | - |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
-| [PLAN_BRING_TO_CONSENT](./tbd/PLAN_BRING_TO_CONSENT.md) | "להביא להסכמה": כל מי שברקמה מביא מבחירה הצעה, מסמך או PR, עם קישור חכם. ארבעה שלבים, וחמש החלטות פתוחות ב-§6 |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
 | [PLAN_SHARE_BASIS_HOURS_VS_PRICE](./tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) | שווי שותפות: שעות שאושרו מול המחיר שסוכם. מחכה להחלטה (`valueBasis`) |

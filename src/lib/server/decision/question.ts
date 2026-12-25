@@ -1,6 +1,7 @@
 /**
- * A question a tool or a site puts to the rikma: opened, read and settled
- * (docs/HOWTO_CONNECT_SITE.md, docs/HOWTO_ADD_PLUGIN.md "Decisions").
+ * A question a member, a tool or a site puts to the rikma: opened, read and
+ * settled (docs/HOWTO_CONNECT_SITE.md, docs/HOWTO_ADD_PLUGIN.md "Decisions",
+ * docs/inprogress/PLAN_BRING_TO_CONSENT.md).
  *
  * It is a Decision like any other — rounds, chat, the rikma's clock, silence is
  * consent — so nothing here counts votes on its own. What is new is the way
@@ -18,6 +19,7 @@ import {
   externalIdOf,
   questionRef,
   readQuestion,
+  type LinkCard,
   type Question,
   type QuestionDraft,
   type QuestionSource,
@@ -173,6 +175,8 @@ export async function openQuestion(
     source: QuestionSource;
     externalId: string;
     draft: QuestionDraft;
+    /** What our server read at `draft.link`. */
+    preview?: LinkCard | null;
     signedBy: string | null;
     rikma: { memberIds: string[]; restime: string };
   },
@@ -183,7 +187,7 @@ export async function openQuestion(
     projectIds: [p.projectId],
     publishedAt: now.toISOString(),
     name: p.draft.title,
-    question: { ...p.draft, source: p.source },
+    question: { ...p.draft, source: p.source, ...(p.preview ? { preview: p.preview } : {}) },
     ref: questionRef(p.source, p.externalId),
     archived: alone,
     vots: p.signedBy ? [yesOf(p.signedBy, now)] : []
@@ -201,7 +205,8 @@ export async function openQuestion(
 /**
  * The rikma has decided. Both consent paths call this, after the Decision was
  * closed: how it was decided is kept on it, a store plugin's own records follow,
- * and a site that asked is told (`$lib/server/webhooks/questionEvents`).
+ * and a site that asked is told (`$lib/server/webhooks/questionEvents`). A member
+ * who asked hears it with the whole rikma ($lib/server/notifications/questionDecided).
  *
  * A second call changes nothing.
  */

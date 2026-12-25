@@ -27,6 +27,10 @@ const ALL: Array<[string, MaturedNotice[]]> = [
   ['stipendApplied', [N.stipendApplied({ projectId: 7, decisionName: 'D' })]],
   ['stakeApplied', [N.stakeApplied({ projectId: 7, decisionId: 9, decisionName: 'D', signerIds: [4, 5] })]],
   ['rikmaDecisionApplied', [N.rikmaDecisionApplied({ projectId: 7, decisionId: 9, decisionName: null })]],
+  [
+    'questionMatured',
+    [true, false].map((go) => N.questionMatured({ projectId: 7, decisionId: 9, decided: { title: 'T', go } }))
+  ],
   ['saleClaimMatured', [N.saleClaimMatured({ projectId: 7, holderId: 4, reporterId: 5 })]],
   ['tosplitMatured', [N.tosplitMatured({ projectId: 7 })]],
   ['scheduledSplitRan', [N.scheduledSplitRan({ projectId: 7, transfers: 2 }), N.scheduledSplitRan({ projectId: 7, transfers: 0 })]],
@@ -81,6 +85,13 @@ describe('who is told, and what is asked of them', () => {
       expect(n.intent).toBe('outcome');
       expect(to(n)).toEqual({ projectId: 7 });
     }
+  });
+
+  it('a question the rikma left as it is is not announced as approved', () => {
+    const say = (go: boolean) => N.questionMatured({ projectId: 7, decisionId: 9, decided: { title: 'New package', go } });
+    expect(say(true).title.en).toBe('The rikma agreed: New package');
+    expect(say(false).title.en).toBe('It stays as it is: New package');
+    expect(say(true)).toMatchObject({ intent: 'outcome', to: { projectId: 7 }, url: '/moach/7/votes/decision/9' });
   });
 
   it("an assigned mission asks its assignee — their silence is not a yes — and the rest hear it once", () => {

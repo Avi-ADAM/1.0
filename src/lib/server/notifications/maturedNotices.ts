@@ -17,6 +17,7 @@
 
 import type { LanguageStrings } from '$lib/server/actions/types';
 import { levOf, type MaturedNotice } from './matured';
+import { questionDecidedWords, type DecidedQuestion } from './questionDecided';
 import { moneyTextFor } from '$lib/server/money/notifyMoney';
 import { restimeLabel } from '$lib/server/actions/configs/actionUtils.js';
 import type { CurrencyCode } from '$lib/money/currencies.js';
@@ -417,6 +418,17 @@ export function rikmaDecisionApplied(p: { projectId: Id; decisionId: Id; decisio
       ? L(`"${name}" אושרה בשתיקה`, `"${name}" was approved by silence`, `تمت الموافقة على «${name}» بالصمت`)
       : L('הצעה לשינוי ברקמה אושרה בשתיקה', 'A change to the rikma was approved by silence', 'تمت الموافقة على تغيير في الريكما بالصمت'),
     body: after(SILENT, L('ולכן השינוי נכנס לתוקף.', 'so the change takes effect.', 'لذلك أصبح التغيير ساريًا.')),
+    url: voteUrl(p.projectId, 'decision', p.decisionId)
+  };
+}
+
+/** A question a member, a tool or a site brought to the rikma. */
+export function questionMatured(p: { projectId: Id; decisionId: Id; decided: DecidedQuestion }): MaturedNotice {
+  return {
+    kind: 'question',
+    intent: 'outcome',
+    to: { projectId: p.projectId },
+    ...questionDecidedWords(p.decided, 'silence'),
     url: voteUrl(p.projectId, 'decision', p.decisionId)
   };
 }

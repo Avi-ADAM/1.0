@@ -158,7 +158,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const counterDecisionConfig: ActionConfig = {
   key: 'counterDecision',
   description:
-    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook, tools) or a tool's or site's question with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
+    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook, tools) or a member's, a tool's or a site's question with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },

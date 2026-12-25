@@ -98,6 +98,28 @@
     "finishApprovals": "Approbations de fin et d’heures",
     "hoursApproval": "approbation des heures"
   },
+  "bring": {
+    "title": "Soumettre au consentement",
+    "intro": "Rien n’est obligé de passer par ici. C’est l’endroit pour un changement que vous voulez montrer à toute la rikma et décider avec elle.",
+    "what": "Que proposez-vous ?",
+    "whatExample": "Par exemple : une nouvelle offre d’accompagnement pour les petites entreprises",
+    "why": "Ce qui va changer, et pourquoi",
+    "whyHint": "Avec des mots clairs même sans connaître le sujet. C’est sur cela que l’on s’accorde.",
+    "link": "Un lien, s’il y en a un",
+    "linkHint": "Un document, un design ou une demande de fusion (PR)",
+    "terms": "Sur quoi exactement on s’accorde",
+    "termsHint": "Facultatif. Les autres pourront proposer une autre version de ce que vous cochez ici. Sinon, ils peuvent approuver, en discuter ou proposer de laisser tel quel.",
+    "wording": "Texte",
+    "price": "Prix",
+    "date": "Date",
+    "clock": "Votre accord est déjà sur la proposition. Si aucune autre version n’est proposée sous {{time}}, elle est adoptée.",
+    "alone": "Dans une rikma d’une seule personne, c’est adopté tout de suite et cela reste écrit.",
+    "send": "Soumettre à la rikma",
+    "sending": "Envoi…",
+    "sent": "La proposition est arrivée à la rikma",
+    "decided": "Adopté, et cela reste écrit",
+    "failed": "La proposition n’a pas été envoyée. Vous pouvez réessayer ; votre texte est toujours là."
+  },
   "main": {
     "vap": "Valeurs du projet"
   },
