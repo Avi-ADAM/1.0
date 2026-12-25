@@ -161,7 +161,7 @@
 | מסמך | |
 | - | - |
 | [PLAN_ONE_HOME](./tbd/PLAN_ONE_HOME.md) | איחוד הדפים האישיים: בית אחד (`/hub`), והלב הוא "הצג הכול" שלו. מפרט את P4 ו-P6 של PLAN_INNER_PAGES. ההחלטות התקבלו (§8), השלב הראשון עוד לא התחיל |
-| [PLAN_STRANGER_REVIEW](./tbd/PLAN_STRANGER_REVIEW.md) | מה עוצר אדם זר בדפים החיצוניים של 1lev1 ושל האמנה, ומה מחליטים: שתיקה ושותפים (הוכרע), אישור שעות, נוסח סעיף 1 של האמנה והסדר לתרגום אחד, הוכחה, משפט הפתיחה. **D-S10 (שעות) קודם למיזוג של PR 151** |
+| [PLAN_STRANGER_REVIEW](./tbd/PLAN_STRANGER_REVIEW.md) | מה עוצר אדם זר בדפים החיצוניים של 1lev1 ושל האמנה, ומה מחליטים: שתיקה ושותפים (הוכרע), אישור שעות, נוסח סעיף 1 של האמנה, איך הציבור מוצא אותו והסדר לתרגום אחד, הוכחה, משפט הפתיחה. **D-S10 (שעות) קודם למיזוג של PR 151** |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
