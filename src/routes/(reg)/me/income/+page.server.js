@@ -1,7 +1,7 @@
-import { matbeaCode, rikmaCurrency } from '$lib/money/resolve.js';
 import { redirect } from '@sveltejs/kit';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 import { buildIncomeSeries } from '$lib/income/buildIncomeSeries.js';
+import { toPayout } from '$lib/income/payout.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
 /**
@@ -17,28 +17,6 @@ import { rtKey } from '$lib/realtime/scopes.js';
  * `uid` comes from the cookie, never from the URL, and the qid's guard in
  * `src/routes/api/send/guards.js` pins it to the caller besides.
  */
-
-/** Flatten one Strapi haluka node into the shape buildIncomeSeries expects. */
-function toPayout(node) {
-  const a = node?.attributes ?? {};
-  return {
-    id: String(node?.id ?? ''),
-    amount: a.amount,
-    confirmed: a.confirmed,
-    ushar: a.ushar,
-    createdAt: a.createdAt,
-    isSiteShare: a.isSiteShare,
-    receiveProjectId: a.recive_project?.data?.id ? String(a.recive_project.data.id) : null,
-    projectId: a.project?.data?.id ? String(a.project.data.id) : null,
-    projectName: a.project?.data?.attributes?.projectName ?? null,
-    // An ISO code (PLAN_MULTI_CURRENCY D-C1). A haluka's amount is in its
-    // rikma's currency; the legacy `matbea` relation only ever said "shekel".
-    currency: a.project?.data?.attributes?.currencyCode
-      ? rikmaCurrency(a.project.data.attributes)
-      : (matbeaCode(a.matbea) ?? rikmaCurrency(null)),
-    currencyName: null
-  };
-}
 
 /**
  * Finished missions are here only to date the member's last work per rikma.

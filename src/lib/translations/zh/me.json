@@ -100,5 +100,105 @@
     "stale": "没有连接——显示已保存的数据",
     "connectionProblem": "似乎有连接问题，请重试",
     "deleteResourceConfirm": "资源“{{name}}”将被删除。是否继续？"
+  },
+  "month": {
+    "title": "我的本月",
+    "back": "返回个人资料",
+    "choose": "选择月份",
+    "prev": "上个月",
+    "next": "下个月",
+    "now": "回到本月",
+    "accrued": "我本月积累的价值",
+    "accruedIn": "我在{{month}}积累的价值",
+    "fromWork": "来自工作",
+    "fromResources": "来自资源",
+    "nothingYet": "这个月还没有积累价值",
+    "unpriced": "有 {{hours}} 小时属于没有设定每小时价值的任务，因此不计入金额。",
+    "soFar": {
+      "more": "比{{month}}同一天时多 {{amount}}",
+      "less": "比{{month}}同一天时少 {{amount}}",
+      "same": "与{{month}}同一天时相同"
+    },
+    "whole": {
+      "more": "比{{month}}多 {{amount}}",
+      "less": "比{{month}}少 {{amount}}",
+      "same": "与{{month}}相同"
+    },
+    "tile": {
+      "hours": "工作小时",
+      "days": "工作天数",
+      "missions": "任务",
+      "resources": "在里克玛中的资源",
+      "received": "收到的款项"
+    },
+    "note": {
+      "hours": "最多：{{day}}，{{hours}} 小时",
+      "days": "平均每天 {{hours}} 小时",
+      "missions": "里克玛：{{count}}"
+    },
+    "calendar": "日历",
+    "viewLabel": "日历视图",
+    "view": {
+      "month": "月",
+      "week": "周",
+      "list": "列表"
+    },
+    "showLabel": "显示内容",
+    "show": {
+      "all": "全部",
+      "work": "工作",
+      "resources": "资源"
+    },
+    "whichResource": "显示哪个资源",
+    "allResources": "所有资源",
+    "thisResource": "这个资源",
+    "free": "{{name}}：空闲。没有里克玛在使用它。",
+    "threadKey": "在里克玛中的资源",
+    "moreThreads": "再显示 {{count}} 个资源",
+    "fewerThreads": "显示较少资源",
+    "pickDay": "点击某一天，查看当天的内容。",
+    "emptyDay": "这一天没有记录小时或资源。",
+    "emptyMonth": "这个月没有记录小时或资源。",
+    "hoursShort": "{{hours}} 小时",
+    "hoursLong": "{{hours}} 小时",
+    "noMission": "未命名的任务",
+    "noRate": "没有每小时价值",
+    "since": "自 {{date}} 起",
+    "recorded": "{{name}}：在里克玛 {{rikma}} 记录了 {{amount}}",
+    "state": {
+      "running": "计时器正在运行",
+      "open": "尚未提交给里克玛",
+      "waiting": "等待里克玛批准",
+      "filed": "已记录"
+    },
+    "standing": "这些小时的状态",
+    "toTimers": "前往计时器",
+    "today": "今天",
+    "prevWeek": "上一周",
+    "nextWeek": "下一周",
+    "loading": "正在加载本周…",
+    "weekFailed": "周视图未能加载。月视图和列表仍可使用。",
+    "byRikma": "按里克玛",
+    "byMission": "按任务",
+    "value": "价值",
+    "allMissions": "显示全部 {{count}} 个任务",
+    "fewerMissions": "显示较少任务",
+    "trend": "最近 12 个月的小时数",
+    "method": "小时数由计时器测得，按每个任务设定的每小时价值计算，其中包括仍在等待批准的小时。资源按里克玛的记录计算。",
+    "failed": "部分数据未能加载，未计入金额：{{parts}}。",
+    "retry": "重试",
+    "part": {
+      "work": "工作小时",
+      "resources": "在里克玛中的资源",
+      "mine": "我的资源列表",
+      "received": "收到的款项"
+    },
+    "start": {
+      "title": "你的本月会显示在这里",
+      "body": "当你在任务上启动计时器，或里克玛收到你的资源时，小时和价值就会记录在这里。",
+      "missions": "查看开放任务"
+    },
+    "open": "我的本月",
+    "openHint": "你本月的小时、价值和资源，都在日历上"
   }
 }

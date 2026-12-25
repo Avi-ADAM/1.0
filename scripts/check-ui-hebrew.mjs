@@ -29,6 +29,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Screens localised in stages 1–3 of PLAN_EN_READINESS. */
 const ROOTS = [
+    // "My month" (/me/calendar): clean from its first commit.
+    'src/routes/(reg)/me/calendar',
+    'src/lib/components/me/month',
     // "How it all connects" (/structure): clean from its first commit.
     'src/routes/structure',
     'src/lib/components/structure',

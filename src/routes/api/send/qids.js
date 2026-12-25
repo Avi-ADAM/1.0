@@ -1309,20 +1309,27 @@ const qids_base = {
   }
 }
 `,
+  // A member's own timers, for "my month" (/me/calendar, docs/inprogress/PLAN_MY_MONTH.md).
+  // Newest first and with a limit of its own: Strapi's default is 250 rows in no order,
+  // so a busy member's latest work was the part that went missing.
+  // Self-only: `id` is pinned to the caller in guards.js.
   '37getUserTimers': `query GetUserTimers($id: ID!) {
   usersPermissionsUser(id: $id) {
     data{
       id
       attributes{
-       timers{
+       timers(sort: ["createdAt:desc"], pagination: { limit: 2000 }){
         data{
           id
           attributes{
-          start totalHours timers{start stop} isActive saved 
+          start finnish totalHours rate isActive saved saveText saveLinks
+          timers{start stop}
+          acts(pagination: { limit: 20 }){data{id attributes{shem}}}
+          finiapruvals(pagination: { limit: 20 }){data{id attributes{archived}}}
           mesimabetahalich{data{id
-         attributes{name  howmanyhoursalready hoursassinged
+         attributes{name perhour howmanyhoursalready hoursassinged
 }}}
-          project{data{id attributes{projectName profilePic{data{attributes{formats url}}}}}} 
+          project{data{id attributes{projectName currencyCode profilePic{data{attributes{formats url}}}}}} 
           }
           }
        }
@@ -15672,15 +15679,16 @@ ${PROMO_DECISION_FIELDS}
             name start end status_mashab finnished kindOf recurring
             quantityAssigned lifecycle
             mashaabim { data { id attributes { name } } }
-            project { data { id attributes { projectName profilePic { data { attributes { url } } } } } }
+            project { data { id attributes { projectName currencyCode profilePic { data { attributes { url } } } } } }
             rikmash { data { id } }
           } }
         }
         rikmashes(pagination: { limit: 200 }, sort: "createdAt:desc") {
           data { id attributes {
             name kindOf hm sqadualed sqadualef createdAt
+            total agprice price deliveries { cycleIndex deliveredAt quantity }
             sp { data { id attributes { name kindOf sdate fdate unit panui availability capacity leadTimeHours granularity } } }
-            project { data { id attributes { projectName profilePic { data { attributes { url } } } } } }
+            project { data { id attributes { projectName currencyCode profilePic { data { attributes { url } } } } } }
             mashabetahalich { data { id } }
           } }
         }

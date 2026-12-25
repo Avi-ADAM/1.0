@@ -45,6 +45,7 @@
 | [PLAN_HOMEPAGE_AS_MANAGER](./inprogress/PLAN_HOMEPAGE_AS_MANAGER.md) | הדף באוויר. נשארו `/`→`/hub` למחוברים וכותרת הספירות ב-`/demand` |
 | [PLAN_HOMEPAGE_MASTER](./inprogress/PLAN_HOMEPAGE_MASTER.md) · [PLAN_HOMEPAGE_SECTIONS](./inprogress/PLAN_HOMEPAGE_SECTIONS.md) · [PLAN_SITE_ARCHITECTURE_FROM_ZERO](./inprogress/PLAN_SITE_ARCHITECTURE_FROM_ZERO.md) | רקע. מה שחי מהם ממשיך ב-HOMEPAGE_AS_MANAGER וב-INNER_PAGES; ב-SECTIONS §6 יש החלטות פתוחות |
 | [PLAN_RIKMA_TIMELINE_CHAT](./inprogress/PLAN_RIKMA_TIMELINE_CHAT.md) | T0–T2 בנויים. נשארו QA של שני חברים, T3 ו-T4 |
+| [PLAN_MY_MONTH](./inprogress/PLAN_MY_MONTH.md) | "החודש שלי" (`/me/calendar`): לוח הטיימרים, לוח המשאבים והסטטיסטיקות האישיות בדף אחד. בנוי, ממתין ל-deploy |
 | [PLAN_LEV_TIMESTAMPS](./inprogress/PLAN_LEV_TIMESTAMPS.md) | T1–T2 בנויים; T3–T5 פתוחים |
 | [PLAN_LEV_COINS](./inprogress/PLAN_LEV_COINS.md) | שלבים 6–7 |
 | [PLAN_EXHIBITION_MODE](./inprogress/PLAN_EXHIBITION_MODE.md) | `/exhibit` ו-`/play` באוויר. נשארו E5 והגדרת העמדה (§8) |

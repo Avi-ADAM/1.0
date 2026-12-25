@@ -1,11 +1,7 @@
 {
   "page": {
     "title": "我的资源日历",
-    "sub": "每项资源何时被占用、由谁占用",
-    "all": "所有资源",
-    "single": "单项资源",
     "block_dates": "封锁日期",
-    "back_to_profile": "返回个人资料",
     "project_title": "里克玛的资源日历",
     "project_sub": "里克玛持有什么、持有到何时，以及向外提供什么"
   },
@@ -33,7 +29,8 @@
     "confirmed": "已批准",
     "active": "使用中",
     "done": "已结束",
-    "cancelled": "已取消"
+    "cancelled": "已取消",
+    "handed_over": "已交付"
   },
   "source": {
     "rikma": "里克玛",

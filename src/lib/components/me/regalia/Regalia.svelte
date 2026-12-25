@@ -41,10 +41,11 @@
    * @property {Shown[]} figures - all five, the dark ones with no lines
    * @property {boolean} [ready] - every figure that is coming has come
    * @property {import('svelte').Snippet} [actions] - what the member can change here
+   * @property {import('svelte').Snippet} [month] - the way to "my month", under the diamond
    */
 
   /** @type {Props} */
-  let { name = '', photo, figures, ready = false, actions } = $props();
+  let { name = '', photo, figures, ready = false, actions, month } = $props();
 
   /** @type {Record<StoneKey, [number, number, number]>} */
   const COLOR = {
@@ -504,6 +505,9 @@
   {#if actions}
     <div class="actions">{@render actions()}</div>
   {/if}
+  {#if month}
+    <div class="below">{@render month()}</div>
+  {/if}
 </div>
 
 <style>
@@ -694,6 +698,15 @@
   }
   .actions > :global(*) {
     pointer-events: auto;
+  }
+
+  /* Under the badge itself; the page keeps this strip clear. */
+  .below {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 6px);
+    display: flex;
+    justify-content: center;
   }
 
   /* No WebGL2: the same layout, painted flat. */

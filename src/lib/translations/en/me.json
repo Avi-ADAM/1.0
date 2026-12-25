@@ -100,5 +100,105 @@
     "stale": "No connection - showing saved data",
     "connectionProblem": "Seems there is a connection problem, please try again",
     "deleteResourceConfirm": "The resource {{name}} will be deleted. Continue?"
+  },
+  "month": {
+    "title": "My month",
+    "back": "Back to profile",
+    "choose": "Choose a month",
+    "prev": "Previous month",
+    "next": "Next month",
+    "now": "Go to this month",
+    "accrued": "Value I accrued this month",
+    "accruedIn": "Value I accrued in {{month}}",
+    "fromWork": "From work",
+    "fromResources": "From resources",
+    "nothingYet": "No value accrued this month yet",
+    "unpriced": "{{hours}} hours are on missions with no hourly value, so they are not in the amount.",
+    "soFar": {
+      "more": "{{amount}} more than by the same day in {{month}}",
+      "less": "{{amount}} less than by the same day in {{month}}",
+      "same": "The same as by this day in {{month}}"
+    },
+    "whole": {
+      "more": "{{amount}} more than in {{month}}",
+      "less": "{{amount}} less than in {{month}}",
+      "same": "The same as in {{month}}"
+    },
+    "tile": {
+      "hours": "Hours worked",
+      "days": "Days worked",
+      "missions": "Missions",
+      "resources": "Resources with rikmas",
+      "received": "Money received"
+    },
+    "note": {
+      "hours": "Most: {{day}}, {{hours}} h",
+      "days": "{{hours}} h a day on average",
+      "missions": "Rikmas: {{count}}"
+    },
+    "calendar": "Calendar",
+    "viewLabel": "Calendar view",
+    "view": {
+      "month": "Month",
+      "week": "Week",
+      "list": "List"
+    },
+    "showLabel": "What to show",
+    "show": {
+      "all": "All",
+      "work": "Work",
+      "resources": "Resources"
+    },
+    "whichResource": "Which resource to show",
+    "allResources": "All resources",
+    "thisResource": "This resource",
+    "free": "{{name}}: free. No rikma is holding it.",
+    "threadKey": "Resource with a rikma",
+    "moreThreads": "Show {{count}} more resources",
+    "fewerThreads": "Show fewer resources",
+    "pickDay": "Press a day to see what was in it.",
+    "emptyDay": "No hours or resources were recorded on this day.",
+    "emptyMonth": "No hours or resources were recorded this month.",
+    "hoursShort": "{{hours}} h",
+    "hoursLong": "{{hours}} hours",
+    "noMission": "Unnamed mission",
+    "noRate": "No hourly value",
+    "since": "Since {{date}}",
+    "recorded": "{{name}}: {{amount}} recorded in {{rikma}}",
+    "state": {
+      "running": "The timer is running now",
+      "open": "Not sent to the rikma yet",
+      "waiting": "Waiting for the rikma's approval",
+      "filed": "Recorded"
+    },
+    "standing": "Where the hours stand",
+    "toTimers": "Go to timers",
+    "today": "Today",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "loading": "Loading the week…",
+    "weekFailed": "The week view did not load. The month and the list are available.",
+    "byRikma": "By rikma",
+    "byMission": "By mission",
+    "value": "Value",
+    "allMissions": "Show all {{count}} missions",
+    "fewerMissions": "Show fewer missions",
+    "trend": "Hours in the last 12 months",
+    "method": "Hours are the ones a timer measured, valued at the hourly value set for each mission. They include hours still waiting for approval. Resources count for what the rikma recorded.",
+    "failed": "Some of the data did not load and is not in the amounts: {{parts}}.",
+    "retry": "Try again",
+    "part": {
+      "work": "hours worked",
+      "resources": "resources with rikmas",
+      "mine": "my list of resources",
+      "received": "money received"
+    },
+    "start": {
+      "title": "Your month will show here",
+      "body": "Once you run a timer on a mission, or a rikma receives a resource from you, the hours and their value are recorded here.",
+      "missions": "See open missions"
+    },
+    "open": "My month",
+    "openHint": "Your hours, value and resources this month, on a calendar"
   }
 }

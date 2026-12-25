@@ -4,10 +4,10 @@
   import {
     agendaGroups,
     bookingColor,
+    chipKey,
     filterBookings,
     resourcesInBookings,
     sourceKey,
-    statusKey,
     toCalendarEvents
   } from '$lib/resources/bookingView.js';
   import '@event-calendar/core/index.css';
@@ -106,6 +106,8 @@
       ...text,
       today: $t('resources.calendar.today')
     }),
+    // Loans of a day or more run along the top; the library's own word for it is English.
+    allDayContent: '',
     eventClick: (/** @type {any} */ info) => onSelect?.(info.event.extendedProps.booking),
     dateClick: (/** @type {any} */ info) => onPickDate?.(info.date)
   });
@@ -127,6 +129,7 @@
 
   /** @param {BookingView} booking */
   function rangeLabel(booking) {
+    if (booking.handedOver) return day(booking.start);
     if (!booking.end) return `${day(booking.start)} · ${$t('resources.calendar.open_ended')}`;
     return `${day(booking.start)} – ${day(booking.end)}`;
   }
@@ -268,7 +271,7 @@
                       class="shrink-0 rounded-full px-1.5 py-0.5 border"
                       style:border-color={color.border}
                     >
-                      {$t(statusKey(booking.status))}
+                      {$t(chipKey(booking))}
                     </span>
                   </span>
                 </span>

@@ -1,11 +1,7 @@
 {
   "page": {
     "title": "Mon calendrier des ressources",
-    "sub": "Quand chaque ressource est prise, et par qui",
-    "all": "Toutes les ressources",
-    "single": "Une ressource",
     "block_dates": "Bloquer des dates",
-    "back_to_profile": "Retour au profil",
     "project_title": "Le calendrier des ressources de la rikma",
     "project_sub": "Ce que la rikma détient, jusqu’à quand, et ce qu’elle fournit à l’extérieur"
   },
@@ -33,7 +29,8 @@
     "confirmed": "Approuvée",
     "active": "En usage",
     "done": "Terminée",
-    "cancelled": "Annulée"
+    "cancelled": "Annulée",
+    "handed_over": "Remise"
   },
   "source": {
     "rikma": "Rikma",

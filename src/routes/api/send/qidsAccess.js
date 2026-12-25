@@ -220,7 +220,7 @@ export const qidsAccess = {
   '34UpdateTimer': { allow: ['user', 'serviceAdmin'] },
   '35updateTimeGrama': { allow: ['user', 'serviceAdmin'] },
   '36getMissionTimer': { allow: ['user', 'serviceAdmin'] },
-  '37getUserTimers': { allow: ['user', 'serviceAdmin'] },
+  '37getUserTimers': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '38getProjectTimers': { allow: ['user', 'serviceAdmin'] },
   '39GetNegotiation': { allow: ['user', 'serviceConsensus'] }, // consensus
   '40CreateNegotiation': { allow: ['user', 'serviceConsensus'] }, // consensus

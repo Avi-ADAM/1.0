@@ -153,7 +153,7 @@ export function statusOfGrant(
  *    a migration's.
  *  - **`done` and `cancelled` rows are written too.** They hold no capacity,
  *    but they are the calendar's history, and without them a holder opening
- *    `/me/resources` sees a blank past.
+ *    `/me/calendar` sees a blank past.
  */
 export function planBackfill(
   nodes: any[],
