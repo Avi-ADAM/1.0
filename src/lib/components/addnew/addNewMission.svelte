@@ -7,6 +7,7 @@ let addskil = false;
 import Addnewro from './addNewRole.svelte';
 let addro = false;
 import MultiSelect from 'svelte-multiselect';
+import { isHiddenRow } from '$lib/translation/vocabHidden';
 import { onMount } from 'svelte';
 //import ChoosRole from './choosRole.svelte';
 /**
@@ -142,7 +143,7 @@ selectedrole = newSele;
     <lebel for="selectskill">{$t('addnew.addNewMission.chsk')}</lebel>
         <MultiSelect
       bind:selected
-      options={skills2.map(c => c.attributes.skillName)}
+      options={skills2.filter(c => !isHiddenRow(c, 'skillName')).map(c => c.attributes.skillName)}
       id="selectskill"
       placeholder={$t('addnew.addNewMission.placeholder')}
       loading={loading}

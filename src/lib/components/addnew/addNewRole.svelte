@@ -8,6 +8,7 @@ import axios from 'axios';
 import { idr } from '../../stores/idr.js';
 import Addnewskil from './addNewSkillToRole.svelte';
 import MultiSelect from 'svelte-multiselect';
+import { isHiddenRow } from '$lib/translation/vocabHidden';
 let idro;
 idr.subscribe(newwork => {
 idro = newwork;
@@ -176,7 +177,7 @@ class=" hover:bg-barbi hover:text-mturk text-gold font-bold rounded-full"
         noMatchingOptionsMsg={$t('addnew.addNewRole.nom')}
       bind:selected
       {placeholder}
-      options={skills2.map(c => c.attributes.skillName)}
+      options={skills2.filter(c => !isHiddenRow(c, 'skillName')).map(c => c.attributes.skillName)}
       />
      </div>
      <div>

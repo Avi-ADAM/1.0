@@ -731,6 +731,7 @@ export type ActionKey =
   | 'markOrderShipped'
   | 'matchRatson'
   | 'materializeWish'
+  | 'mergeVocab'
   | 'nominateSelfMission'
   | 'nominateSelfResource'
   | 'noteSheirutpend'

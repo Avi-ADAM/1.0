@@ -12,6 +12,7 @@
   import RikmaSkin from '$lib/components/rikmaPublic/RikmaSkin.svelte';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
   import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
 
   let { data } = $props();
   primeVocab(() => data.vocab);
@@ -47,7 +48,7 @@
 
   // Each name once: two rows can read the same in a language, and the list is keyed by it.
   let vallues = $derived([
-    ...new Set((attrs?.vallues?.data || []).map((v) => vocabLabel(v, 'valueName', $lang)).filter(Boolean))
+    ...new Set((attrs?.vallues?.data || []).filter((v) => !isHiddenRow(v, 'valueName')).map((v) => vocabLabel(v, 'valueName', $lang)).filter(Boolean))
   ]);
   let restimeLabel = $derived($t(`pages.restime.${attrs?.restime ?? 'feh'}`));
 

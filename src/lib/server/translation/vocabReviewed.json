@@ -116,7 +116,8 @@
 		"Wix Studio",
 		"WordPress",
 		"wordpress",
-		"WPF"
+		"WPF",
+		"דניאל טוהר הויזר"
 	],
 	"names": {
 		"2d animation": {
@@ -879,6 +880,15 @@
 			"zh": "不歧视",
 			"hi": "भेदभाव न करना"
 		},
+		"nurture food": {
+			"en": "Cooking with love",
+			"ar": "الطبخ بحب",
+			"ru": "Готовить с любовью",
+			"es": "Cocinar con amor",
+			"fr": "Cuisiner avec amour",
+			"zh": "用心做美食",
+			"hi": "प्यार से खाना बनाना"
+		},
 		"Online courses": {
 			"he": "קורסים מקוונים",
 			"fr": "Cours en ligne",
@@ -1475,13 +1485,14 @@
 			"hi": "सब्ज़ियाँ उगाना"
 		},
 		"גיוס קהילתי": {
+			"he": "הובלה והנעה של קהילה",
 			"en": "Community mobilization",
-			"ar": "حشد المجتمع",
-			"ru": "Привлечение сообщества",
+			"ar": "قيادة المجتمع وتحفيزه",
+			"ru": "Мобилизация сообщества",
 			"es": "Movilización comunitaria",
 			"fr": "Mobilisation de la communauté",
 			"zh": "社区动员",
-			"hi": "समुदाय को जोड़ना"
+			"hi": "समुदाय को संगठित और प्रेरित करना"
 		},
 		"דיאלוג": {
 			"en": "Dialogue",
@@ -1507,9 +1518,6 @@
 			"zh": "风险战略、SOX 与 ESG 高级总监",
 			"hi": "जोखिम रणनीति, SOX और ESG के वरिष्ठ निदेशक"
 		},
-		"דניאל טוהר הויזר": {
-			"en": "Daniel Tohar Hoizer"
-		},
 		"הגנת הפרטיות": {
 			"en": "Privacy protection",
 			"hi": "गोपनीयता की सुरक्षा"
@@ -1529,7 +1537,9 @@
 			"es": "Mudanzas y transporte",
 			"fr": "Déménagement et transport",
 			"zh": "搬家与运输",
-			"hi": "ढुलाई और परिवहन"
+			"hi": "ढुलाई और परिवहन",
+			"ar": "نقل الأثاث والبضائع",
+			"ru": "Переезды и перевозки"
 		},
 		"הטמעה": {
 			"en": "Implementation",
@@ -1828,13 +1838,13 @@
 			"hi": "टेक्नोलॉजी प्रशिक्षक"
 		},
 		"מוביל": {
-			"en": "Leading",
-			"ar": "قيادة",
-			"ru": "Руководство",
-			"es": "Liderazgo",
-			"fr": "Leadership",
-			"zh": "带领",
-			"hi": "नेतृत्व"
+			"en": "Mover",
+			"ar": "عامل نقل الأثاث",
+			"ru": "Перевозчик",
+			"es": "Transportista de mudanzas",
+			"fr": "Déménageur",
+			"zh": "搬家工人",
+			"hi": "सामान शिफ्ट करने वाला"
 		},
 		"מוביל טכני": {
 			"en": "Tech lead",
@@ -2423,13 +2433,13 @@
 			"hi": "शांति और प्रेम"
 		},
 		"שלמות": {
-			"en": "Wholeness",
-			"ar": "اكتمال",
-			"ru": "Целостность",
-			"es": "Plenitud",
-			"fr": "Plénitude",
-			"zh": "圆满",
-			"hi": "पूर्णता"
+			"en": "Perfection",
+			"ar": "الكمال",
+			"ru": "Совершенство",
+			"es": "Perfección",
+			"fr": "Perfection",
+			"zh": "完美",
+			"hi": "परिपूर्णता"
 		},
 		"שף": {
 			"en": "Chef",

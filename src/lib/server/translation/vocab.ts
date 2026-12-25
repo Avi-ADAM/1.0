@@ -56,7 +56,7 @@ export const VOCAB_KINDS: VocabKind[] = [
 
 /**
  * The reviewed list (`vocabReviewed.json`). `keep` are product and technology
- * names that read the same in every language ("Docker", "lovable"); left to
+ * names, and one person's own name, that read the same in every language ("Docker", "lovable"); left to
  * the machine they became "folleto" and "encantador". `names` are reviewed
  * renderings, only for the languages where one was missing or wrong. A name
  * may carry its own language too, which corrects how it is spelled on screen

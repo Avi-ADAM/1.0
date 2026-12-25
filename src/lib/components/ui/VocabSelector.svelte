@@ -21,6 +21,7 @@
   import { checkDuplicate } from '$lib/embed/vocab-creation';
   import { VOCAB_KINDS } from '$lib/vocab/vocabKinds';
   import { isVocabRow, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
   import { onMount } from 'svelte';
   import { SvelteSet } from 'svelte/reactivity';
   import { get } from 'svelte/store';
@@ -56,7 +57,10 @@
     return vocabLabel(c, meta.nameField, $lang);
   }
 
-  let options = $derived([...new Set(items.map(entryName).filter(Boolean))]);
+  // A hidden name is not offered; whoever already chose it keeps it.
+  let options = $derived([
+    ...new Set(items.filter((c) => !isHiddenRow(c, meta.nameField)).map(entryName).filter(Boolean))
+  ]);
 
   // Catalog membership test: the name as shown, or as it was typed. Used to
   // decide whether a user-added label is genuinely new (and must be created)

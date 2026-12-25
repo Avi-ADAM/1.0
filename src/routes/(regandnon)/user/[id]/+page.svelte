@@ -27,6 +27,7 @@
   import MeOrb from '$lib/components/me/MeOrb.svelte';
   import { layoutRing } from '$lib/user/ringLayout';
   import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
 
   let { data } = $props();
   primeVocab(() => data.vocab);
@@ -39,6 +40,15 @@
 
   /** Catalog names (skills, roles, values, work-ways) in the reader's language. */
   const names = (list, field) => (list ?? []).map((it) => vocabLabel(it, field, $lang));
+
+  /** Jokes and tries in the catalog (`vocabHidden.ts`) wait behind a button in their own circle. */
+  let showHidden = $state(false);
+  const catalogOrb = (key, title, accent, icon, list, field) => {
+    const rows = list ?? [];
+    const hidden = rows.filter((it) => isHiddenRow(it, field));
+    const shown = showHidden ? rows : rows.filter((it) => !hidden.includes(it));
+    return { key, title, accent, icon, items: names(shown, field).map((name) => ({ name })), hidden: hidden.length, body: chipsOrb };
+  };
 
   /** Finished missions, one chip per mission name with how many times. */
   let doneMissions = $derived.by(() => {
@@ -129,12 +139,12 @@
         body: chipsOrb
       },
       chips('missions', $t('lev.hevel.doneMissions'), '#7c3aed', '🛠️', doneMissions.map((name) => ({ name }))),
-      chips('skills', $t('lev.hevel.skills'), '#16a34a', '🧠', names(user.skills?.data, 'skillName').map((name) => ({ name }))),
-      chips('roles', $t('lev.hevel.roles'), '#db2777', '🎭', names(user.tafkidims?.data, 'roleDescription').map((name) => ({ name }))),
+      catalogOrb('skills', $t('lev.hevel.skills'), '#16a34a', '🧠', user.skills?.data, 'skillName'),
+      catalogOrb('roles', $t('lev.hevel.roles'), '#db2777', '🎭', user.tafkidims?.data, 'roleDescription'),
       chips('resources', $t('lev.hevel.resources'), '#8a9a0b', '🧰', (user.sps?.data ?? []).map((s) => ({ name: s.attributes.name }))),
-      chips('values', $t('lev.hevel.values'), '#c026d3', '💛', names(user.vallues?.data, 'valueName').map((name) => ({ name }))),
-      chips('workways', $t('lev.hevel.waysOfCreation'), '#0d9488', '🌿', names(user.work_ways?.data, 'workWayName').map((name) => ({ name })))
-    ].filter((o) => o.items.length > 0);
+      catalogOrb('values', $t('lev.hevel.values'), '#c026d3', '💛', user.vallues?.data, 'valueName'),
+      catalogOrb('workways', $t('lev.hevel.waysOfCreation'), '#0d9488', '🌿', user.work_ways?.data, 'workWayName')
+    ].filter((o) => o.items.length > 0 || o.hidden > 0);
   });
 
   let socials = $derived(
@@ -193,6 +203,11 @@
       <span class="orb-chip" dir="auto">{it.name}</span>
     {/if}
   {/each}
+  {#if orb.hidden}
+    <button type="button" class="orb-chip muted u-hidden-toggle" aria-expanded={showHidden} onclick={() => (showHidden = !showHidden)}>
+      {showHidden ? $t('lev.hevel.hideHidden') : $t('lev.hevel.showHidden')}
+    </button>
+  {/if}
 {/snippet}
 
 {#snippet orderOrb(orb)}
@@ -392,6 +407,9 @@
   .u-center,
   .u-orb-slot {
     position: absolute;
+  }
+  .u-hidden-toggle {
+    cursor: pointer;
   }
   .u-orbs {
     opacity: 0;

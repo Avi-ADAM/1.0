@@ -3,6 +3,7 @@
   import { page } from '$app/state';
   import { lang } from '$lib/stores/lang.js';
   import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
   import { executeAction } from '$lib/client/actionClient.js';
   import { invalidateAll } from '$app/navigation';
   import MultiSelect from 'svelte-multiselect';
@@ -614,7 +615,7 @@
       <MultiSelect
         disabled={locked('vallues')}
         bind:selected={selectedVallueNames}
-        options={allVallues.map((v) => v.attributes.valueName)}
+        options={allVallues.filter((v) => !isHiddenRow(v, 'valueName')).map((v) => v.attributes.valueName)}
         placeholder={$t('project.editDetails.addValue')}
         --sms-li-selected-bg="var(--barbi-pink)"
         outerDivClass="!bg-surface2 !text-surfaceInk !border-surfaceLine"

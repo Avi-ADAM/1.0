@@ -8,6 +8,7 @@
   import { onMount } from 'svelte';
   import { t, locale } from '$lib/translations';
   import { vocabName } from '$lib/translation/vocab.svelte';
+  import { isHiddenVocab } from '$lib/translation/vocabHidden';
   import { executeAction } from '$lib/client/actionClient';
   import type { PersonCard } from '$lib/server/discovery/people';
   import InviteComposer from './InviteComposer.svelte';
@@ -65,7 +66,7 @@
             <div class="flex items-center gap-2">
               <a href="/user/{p.id}" dir="auto" class="text-sm font-bold text-white no-underline">{p.username}</a>
               {#if p.skills.length}
-                <span dir="auto" class="text-[11px] text-white/55 truncate">{p.skills.slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
+                <span dir="auto" class="text-[11px] text-white/55 truncate">{p.skills.filter((s) => !isHiddenVocab(s)).slice(0, 4).map((s) => vocabName(s, $locale)).join(' · ')}</span>
               {/if}
             </div>
 

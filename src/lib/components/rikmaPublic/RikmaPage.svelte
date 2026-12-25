@@ -28,6 +28,7 @@
   import { CLASSIC_BLOCKS, CLASSIC_DOORS, ctaHref, isExternalHref } from '$lib/rikmaLook/look';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
   import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
 
   /**
    * A rikma's public page, at /project/<id> or /r/<slug>.
@@ -103,7 +104,7 @@
 
   let show = $state(false);
 
-  let vallues = $derived(data.projectData?.attributes?.vallues?.data || []);
+  let vallues = $derived((data.projectData?.attributes?.vallues?.data || []).filter((v) => !isHiddenRow(v, 'valueName')));
 
   function us(x) {
     goto(`/user/${x}`);

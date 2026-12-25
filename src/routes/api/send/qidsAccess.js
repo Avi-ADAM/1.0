@@ -1067,6 +1067,15 @@ export const qidsAccess = {
   '313translationsByKeys': { allow: ['serviceAdmin'] },
   '314createTextTranslation': { allow: ['serviceAdmin'] },
   '501reviewTextTranslation': { allow: ['serviceAdmin'] }, // the reviewTranslations action
+  // Two rows of the catalog into one (the mergeVocab action): moves names between members' profiles.
+  '502skillLinks': { allow: ['serviceAdmin'] },
+  '503roleLinks': { allow: ['serviceAdmin'] },
+  '504workWayLinks': { allow: ['serviceAdmin'] },
+  '505valueLinks': { allow: ['serviceAdmin'] },
+  '506updateSkillLinks': { allow: ['serviceAdmin'] },
+  '507updateRoleLinks': { allow: ['serviceAdmin'] },
+  '508updateWorkWayLinks': { allow: ['serviceAdmin'] },
+  '509updateValueLinks': { allow: ['serviceAdmin'] },
   // The backfill walker's corpus query (PLAN_UGC_TRANSLATION §15.3). Same
   // rows the public directory already shows, but paged over the whole corpus —
   // a batch job's query, not a page's, so it stays closed to members.

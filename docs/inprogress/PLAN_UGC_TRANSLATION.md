@@ -1498,6 +1498,14 @@ an English reader of `/user/278` read Hebrew. So:
   `resolveMissionSpec`): first the same name in any of the eight languages
   (`findVocabByName`), then the semantic search in Pinecone, as before, for names
   that are only close. The vectors and their ids did not change.
+- **Duplicates** are merged by `GET /api/cron/vocab-merge` (`vocabMerge.ts`, the
+  `mergeVocab` action): a dry run by default, `?run=1` merges, always with
+  `x-cron-secret`. The duplicate's links move to the row that stays, the row is
+  read again, and only then is the duplicate emptied and unpublished (never
+  deleted), with its vector removed from Pinecone. The answer lists what moved.
+- **Hidden names** (`vocabHidden.ts`): jokes and tries stay in the catalog and on
+  whoever chose them. A profile shows them behind a button; short lists, public
+  rikma pages and pickers leave them out.
 - **A name just added** is translated right away in one request, out of the
   on-demand budget (`warmVocab`); with no budget the next backfill buys it.
 - **No "machine translation" mark on a chip.** §9.1 is about a member's words;
