@@ -22,6 +22,7 @@ import coinDataUrl from './coin-128.png?inline';
 import { FACETS, GEM_HUES, GLYPHS, PRONGS, TABLE } from '$lib/components/plugins/gem.js';
 import type { StoreListing } from '$lib/plugins/types.js';
 import { daysLeft as daysUntil } from '$lib/pooling/bestOffer.js';
+import { isJunkText, unescapeMarkup } from '$lib/text/junkText';
 import { OG_FONT_FAMILY } from './fonts.js';
 import {
   fmtDay,
