@@ -166,6 +166,8 @@
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
 | [PLAN_SHARE_BASIS_HOURS_VS_PRICE](./tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) | שווי שותפות: שעות שאושרו מול המחיר שסוכם. מחכה להחלטה (`valueBasis`) |
 | [PLAN_MONEY_RAILS](./tbd/PLAN_MONEY_RAILS.md) | מסילות תשלום |
+| [PLAN_SELLER_LEADS](./tbd/PLAN_SELLER_LEADS.md) | מוכר יחיד: מוצר אישי, השארת פרטים בלי חשבון, ורישום מכירה ידני. הרקמה של מוכר יחיד ממותגת ומוצגת על הפרופיל |
+| [PLAN_AUTO_RECEIPTS](./tbd/PLAN_AUTO_RECEIPTS.md) | קבלה יוצאת מתוכנת החשבוניות כשנרשמת מכירה, בלי סוכן פעיל. מחכה לבחירת תוכנה |
 | [PLAN_MASTRA_NEXT](./tbd/PLAN_MASTRA_NEXT.md) | אישור אדם לכלים שכותבים, streaming בצ׳אט, evals בעברית ובערבית |
 | [PLAN_VIDEO_GALLERY](./tbd/PLAN_VIDEO_GALLERY.md) | עמוד `/videos` מעל יוטיוב |
 | [PLAN_SERIES_RIKMA](./tbd/PLAN_SERIES_RIKMA.md) | סדרה כרקמה: שווי שעה במו"מ, זכויות, חלוקה לפי יצירה |
