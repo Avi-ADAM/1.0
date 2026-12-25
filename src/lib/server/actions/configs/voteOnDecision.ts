@@ -33,6 +33,7 @@ import { applyIdentityDecision } from '$lib/server/rikmaIdentity/identity.js';
 import { applySplitRuleDecision } from '$lib/server/haluka/splitSchedule';
 import { applyPluginDecision } from '$lib/server/plugins/installs';
 import { settleQuestion } from '$lib/server/decision/question';
+import { questionDecidedWords, type DecidedQuestion } from '../../notifications/questionDecided.js';
 import { decisionToAmend, amendToStrapiWrite, type Amend } from '$lib/consent/specs/projectAmend';
 import { applyEventDecision } from '$lib/server/events/publish';
 import { applyPlaybookDecision } from '$lib/server/playbooks/store';
@@ -541,6 +542,7 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
     // in /api/timegrama/decision and with the client that signs project.amend —
     // so the write, the silence and the signature cannot drift apart (A2b).
     let amend: Amend | null = null;
+    let decided: DecidedQuestion | null = null;
     if (kind === 'address' || kind === 'look') {
       // PLAN_RIKMA_SUBDOMAINS — the same applier the restime-silence path uses,
       // which re-validates the address (it may have been taken meanwhile) and
@@ -596,15 +598,16 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
         console.error('[voteOnDecision:plugin] approved but not applied:', { decisionId, error: e });
       }
     } else if (kind === 'question') {
-      // What a tool or a connected site asked — the same way back the restime-silence path uses.
+      // What a member, a tool or a connected site asked — the same way back the restime-silence path uses.
       try {
-        await settleQuestion(
+        const view = await settleQuestion(
           (qid, vars) => strapi.execute(qid, vars as Record<string, any>, undefined, context.fetch),
           String(decisionId),
           String(projectId),
           'vote',
           { fetch: context.fetch, memberIds },
         );
+        decided = { title: view.title, go: view.go };
       } catch (e) {
         console.error('[voteOnDecision:question] decided, but the asker was not told:', { decisionId, error: e });
       }
@@ -653,7 +656,7 @@ const voteOnDecisionHandler: ActionExecutionHandler = async (params, context, { 
     // Consensus archives the Decision and applies the project change — refresh everywhere.
     return {
       // `amend` is what took effect — the client signs it as project.amend.
-      data: { decisionId, consensus: true, kind, ...(amend ? { amend } : {}) },
+      data: { decisionId, consensus: true, kind, ...(amend ? { amend } : {}), ...(decided ? { decided } : {}) },
       updateStrategy: { type: 'fullRefresh' },
     };
   } else {
@@ -757,6 +760,7 @@ export const voteOnDecisionConfig: ActionConfig = {
       title: { he: 'הצבעה על החלטת פרויקט', en: 'Project decision vote' },
       body: { he: 'חבר הצביע על שינוי בפרויקט', en: 'A member voted on a project change' },
     },
+    templatesFor: (_params, result) => (result?.data?.decided ? questionDecidedWords(result.data.decided, 'vote') : undefined),
     // saleClaim / archive / edit / stipend votes tell their own audience inline
     // (a sale claim is bilateral, never the whole rikma) — here they only move
     // screens. Every other kind: a plain vote stays on the site, maturing is an outcome.

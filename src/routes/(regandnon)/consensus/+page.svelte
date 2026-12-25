@@ -434,6 +434,8 @@
     </a>
   </section>
 
+  <p class="cp-manifesto"><a href="/manifesto">{$t('consensus.manifestoLink')}</a></p>
+
   <footer class="cp-footer">{$t('consensus.footer')}</footer>
 </div>
 
@@ -1243,6 +1245,14 @@
     padding: 14px 32px;
     border-radius: 999px;
     transition: transform 160ms ease;
+  }
+  .cp-manifesto {
+    margin: 0 auto 8px;
+    text-align: center;
+    font-size: 14px;
+  }
+  .cp-manifesto a {
+    color: #7a6a52;
   }
   .cp-maincta-btn:hover {
     transform: translateY(-2px);

@@ -136,6 +136,9 @@ export const ROUTED = {
     // namespace each. They lead to the calculator at /partnership.
     splitProfits: at('/split-profits'),
     partnerNotContributing: at('/partner-not-contributing'),
+    // The manifesto on how a rikma splits money - one route, one namespace.
+    // Not in the menu or footer; the consent-engine page links to it once.
+    manifesto: at('/manifesto'),
     // The privacy policy - one route, one namespace. The menu link's label
     // lives in `common` so it renders everywhere.
     privacy: at('/privacy'),

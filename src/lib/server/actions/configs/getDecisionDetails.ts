@@ -187,7 +187,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     };
   }
 
-  // What a tool or a connected site asked: its own title, its fields, and the version on the table.
+  // What a member, a tool or a connected site asked: its own title, its fields, and the version on the table.
   if (kind === 'question') {
     const read: Run = (qid, vars) => strapi.execute(qid, vars, undefined, context.fetch);
     const [rounds, row] = await Promise.all([roundsOf(), readQuestionRow(read, String(decisionId)).catch(() => null)]);

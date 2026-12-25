@@ -35,6 +35,7 @@
     fulfillmentRuleMatured,
     dealReceiptMatured,
     objectChangeApplied,
+    questionMatured,
     rikmaDecisionApplied,
     saleClaimMatured,
     stakeApplied,
@@ -58,8 +59,10 @@
   // voted no, restime silence from the rest counts as consent. Mirrors the
   // consensus branch of src/lib/server/actions/configs/voteOnDecision.ts so
   // a timed-out approval has the same effect as an explicit unanimous vote.
+  // Returns the notice the rikma is told with.
   async function applyDecisionKind(decisionId, a) {
     const projectId = a.projects?.data?.[0]?.id;
+    let notice = rikmaDecisionApplied({ projectId, decisionId, decisionName: a.decisionName });
     if (!projectId) {
       console.warn(`[timegrama/decision] decision ${decisionId} has no linked project`);
     } else if (a.kind === 'address' || a.kind === 'look') {
@@ -100,9 +103,10 @@
         console.error('[timegrama/decision] tools proposal matured but was not applied:', { decisionId, error: e });
       }
     } else if (a.kind === 'question') {
-      // What a tool or a connected site asked — the same way back as the unanimous-vote path.
+      // What a member, a tool or a connected site asked — the same way back as the unanimous-vote path.
       try {
-        await settleQuestion((qid, vars) => strapiClient.execute(qid, vars), String(decisionId), String(projectId), 'silence');
+        const decided = await settleQuestion((qid, vars) => strapiClient.execute(qid, vars), String(decisionId), String(projectId), 'silence');
+        notice = questionMatured({ projectId, decisionId, decided });
       } catch (e) {
         console.error('[timegrama/decision] question matured, but the asker was not told:', { decisionId, error: e });
       }
@@ -134,6 +138,7 @@
       `mutation { updateDecision(id: ${decisionId}, data: { archived: true }) { data { id } } }`,
       env.ADMINMONTHER
     );
+    return notice;
   }
 
   export async function Decision(id, taid, fetch, scopes = []) {
@@ -461,11 +466,7 @@
       // does not hold against the one on the table now.
       if (a.kind !== 'saleClaim') {
         if (standingVerdict(a.vots || []) === 'apply') {
-          await applyDecisionKind(id, a);
-          await tellMatured(
-            rikmaDecisionApplied({ projectId: a.projects?.data?.[0]?.id, decisionId: id, decisionName: a.decisionName }),
-            fetch
-          );
+          await tellMatured(await applyDecisionKind(id, a), fetch);
         }
         return markDone();
       }

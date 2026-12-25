@@ -1,0 +1,319 @@
+{
+  "meta": {
+    "title": "Manifiesto: por qué 1💗1 reparte el dinero así | 1💗1",
+    "description": "Por qué una rikma cubre primero lo que aportó cada socio, y solo después reparte el excedente según todo lo que cada uno dio desde el primer día: el contexto, las alternativas, el razonamiento y simulaciones sobre miles de rikmas."
+  },
+  "hero": {
+    "eyebrow": "◈ Manifiesto ◈",
+    "title": "Por qué 1💗1 reparte el dinero así",
+    "subtitle": "Primero cubrimos lo que aportó cada socio. Lo que queda se reparte según todo lo que disteis desde el inicio. Aquí está la explicación completa, para quien quiera profundizar.",
+    "byline": "El equipo de 1💗1",
+    "date": "Diciembre de 2026"
+  },
+  "bg": {
+    "kicker": "Contexto",
+    "title": "Cómo trabaja la gente junta y reparte el dinero",
+    "lead": "Toda forma de trabajo es un trato: qué das, qué recibes, quién se queda el excedente y quién carga el riesgo. Antes de decidir cómo reparte una rikma, conviene ver lo que ya existe y lo que cuesta cada camino.",
+    "colModel": "Modelo",
+    "colHow": "Cómo se reparte el dinero",
+    "colWeak": "El punto débil cuando un grupo construye algo junto",
+    "rows": {
+      "employ": {
+        "name": "Empleo asalariado",
+        "how": "Un salario fijo. El excedente queda en manos de los dueños del capital, y el riesgo recae sobre todo en el empleador.",
+        "weak": "El trabajador no comparte ni el excedente ni las decisiones. Elizabeth Anderson describe el lugar de trabajo como un régimen de amplia autoridad."
+      },
+      "freelance": {
+        "name": "Autónomos y freelance",
+        "how": "Todo lo que entra es tuyo.",
+        "weak": "Todo el riesgo es tuyo, en solitario."
+      },
+      "gig": {
+        "name": "La economía de plataformas",
+        "how": "Pago por tarea. El excedente queda en la plataforma.",
+        "weak": "No hay propiedad, y los precios y las valoraciones están en manos de un algoritmo (Hatim Rahman, 2024)."
+      },
+      "half": {
+        "name": "Sociedad al 50/50",
+        "how": "Partes iguales, aporte lo que aporte cada socio.",
+        "weak": "También es la regla por defecto del derecho de sociedades de EE. UU. Alrededor de un tercio de los equipos fundadores reparte a partes iguales, y su valoración en la primera ronda es menor."
+      },
+      "money": {
+        "name": "Según el dinero invertido",
+        "how": "Quien puso el 70% del dinero recibe el 70% del beneficio.",
+        "weak": "Las horas de trabajo no cuentan nada."
+      },
+      "vesting": {
+        "name": "Porcentajes fijos con vesting",
+        "how": "Los porcentajes se fijan el primer día y suelen consolidarse durante 4 años con un \"cliff\" de un año.",
+        "weak": "Los porcentajes se fijan antes de saber quién hará qué. El vesting ayuda frente a quien se va, no frente a quien se queda y hace menos."
+      },
+      "esop": {
+        "name": "Participación en beneficios y propiedad de los empleados",
+        "how": "En cerca de dos tercios de los ESOP de EE. UU. las acciones se asignan según el salario relativo.",
+        "weak": "La parte sigue al salario que fijó el empleador, no a una aportación acordada."
+      },
+      "coop": {
+        "name": "Cooperativa",
+        "how": "Compensación limitada al capital, y el excedente en proporción a la actividad de cada socio. En Mondragón la relación entre el salario más alto y el más bajo va de 3:1 a 9:1, 5:1 de media.",
+        "weak": "El dinero se recompensa menos que el trabajo. En una rikma, dinero y horas están al mismo nivel y a pleno riesgo."
+      },
+      "kibbutz": {
+        "name": "El comunismo y el kibutz clásico",
+        "how": "\"De cada cual según sus capacidades, a cada cual según sus necesidades\" (Marx, 1875).",
+        "weak": "La recompensa no depende de la aportación. A finales de 2009, el 72% de los kibutzim (188) había pasado a salarios diferenciados y el 25% seguía siendo colectivo."
+      },
+      "dynamic": {
+        "name": "Participación dinámica (Slicing Pie)",
+        "how": "La parte se actualiza según la aportación en tiempo real, con un multiplicador de riesgo fijo: x2 sobre el trabajo y x4 sobre el dinero.",
+        "weak": "Los multiplicadores son fijos y no se acuerdan entre los socios. Es justo el tipo de número arbitrario que una rikma evita."
+      },
+      "shapley": {
+        "name": "El valor de Shapley (teoría de juegos)",
+        "how": "Cada uno recibe su aportación marginal media (Lloyd Shapley, 1951).",
+        "weak": "Hay que saber cuánto habría ganado cada subgrupo de socios, y en un negocio real nadie lo sabe."
+      }
+    },
+    "standTitle": "Dónde se sitúa la rikma",
+    "stand": "Es lo más parecido a la participación dinámica: la parte sigue a lo que cada socio aportó de verdad, y se actualiza sola. Dos cosas la distinguen. Cada valor es un número que los socios acordaron, prima de riesgo incluida, no un multiplicador fijo. Y quien se va conserva lo que acumuló.",
+    "marx": "También Marx describió una etapa en la que cada uno \"recibe de la sociedad, después de hechas las deducciones, exactamente lo que ha dado\". Se parece al paso de cobertura. La diferencia: en una rikma, después de la cobertura también hay un excedente, y se reparte según todo lo que cada socio aportó.",
+    "bridge": "A partir de aquí, la pregunta es la que queda una vez elegida la rikma: cómo reparte exactamente el dinero."
+  },
+  "rule": {
+    "kicker": "La conclusión",
+    "title": "Primero cubrir, después repartir el excedente",
+    "lead": "Cada ingreso de una rikma se reparte en dos pasos. La decisión se cerró en diciembre de 2026, tras simulaciones sobre miles de rikmas aleatorias.",
+    "s1t": "Cobertura.",
+    "s1": "El ingreso cubre primero lo que cada socio aportó y aún no ha recibido: horas a la tarifa acordada, dinero y recursos al valor acordado. Todo al mismo nivel, sin \"primero el capital\". Si no alcanza, todos reciben el mismo porcentaje de lo que se les debe, y el resto se recuerda para el siguiente reparto.",
+    "s2t": "Excedente.",
+    "s2": "Lo que queda tras la cobertura se reparte según todo lo que cada socio aportó desde el primer día de la rikma.",
+    "extraTitle": "Cuatro reglas que lo completan",
+    "x1t": "Un faltante se recuerda hasta que se cubre. Un excedente nunca cuenta como cobertura.",
+    "x1": "Quien recibió un beneficio no lo \"devuelve\" con sus siguientes horas.",
+    "x2t": "Nadie queda debiendo.",
+    "x2": "El valor que no se cubrió en una rikma que cerró simplemente no se paga.",
+    "x3t": "El valor acordado incluye la prima de riesgo acordada,",
+    "x3": "y cuenta en ambos pasos. Esa prima se fija sobre las horas de una misión concreta, y todos los socios la ven y la aprueban.",
+    "x4t": "Es una sola regla para todo el sitio.",
+    "x4": "No hay ajuste por rikma ni votación sobre la regla. El consentimiento es sobre los números: quien propone un reparto muestra cuánto recibe cada socio, y todos aprueban o abren una conversación.",
+    "exTitle": "Ejemplo",
+    "exLede": "Dana aportó 8.000 ₪ y Avi 4.000 ₪, y entre repartos siguen trabajando. En cada celda: Dana · Avi.",
+    "colSplit": "Reparto",
+    "colIncome": "Ingreso",
+    "colMissing": "Debido antes",
+    "colCover": "Cobertura",
+    "colSurplus": "Excedente",
+    "colTotal": "Total",
+    "colOld": "Con la regla anterior",
+    "r1": "1",
+    "r2": "2, Avi trabajó otros 3.000",
+    "r3": "3, Dana añadió 1.000 y Avi 3.000",
+    "oneLine": "En una frase: primero cubrimos lo que aportó cada socio. Lo que queda se reparte según todo lo que disteis desde el inicio."
+  },
+  "problem": {
+    "kicker": "El problema",
+    "title": "La regla anterior castigaba a quien llegaba y pagaba a quien se iba",
+    "p1": "Hasta la decisión, cada ingreso se repartía entero según la parte de cada socio en todo lo aportado desde la fundación. Un valor registrado seguía registrado aun después de que el socio cobrara por él, así que seguía llevándose una parte de cada venta futura, para siempre.",
+    "p2": "El problema surgió en un caso de estudio de una rikma que comercia con dispositivos de segunda mano. El agente de la rikma sostuvo que un socio que llega tarde casi no recibe nada, y la simulación lo confirmó:",
+    "colWho": "Con la regla anterior",
+    "colBrought": "Aportó",
+    "colGot": "Recibió",
+    "newTech": "Un técnico nuevo en el tercer año, que sustituye al anterior",
+    "leaver": "El técnico que se fue, ese mismo año, sin trabajar",
+    "p3": "Según la misma simulación, el técnico nuevo llegaría a 100 ₪ la hora solo después de unos 27,6 años. El crecimiento solo lo suavizaba.",
+    "p4": "El problema opuesto lo conocen muchos fundadores: el primer año la gente pone horas y recursos de mucho valor, y casi no entra dinero. Cualquier método tiene que sostener ambas situaciones: no olvidar a quien construyó cuando no había dinero, y no dejar que el pasado se trague las horas de quien trabaja hoy."
+  },
+  "principles": {
+    "kicker": "Los principios",
+    "title": "Sencillez, consentimiento y nada arbitrario",
+    "lead": "El método se puso a prueba frente a cuatro principios. Toda alternativa que rompía alguno quedó descartada.",
+    "p1t": "Sencillez y consentimiento, nada arbitrario.",
+    "p1": "En palabras del fundador de 1💗1: \"En cuanto dices la mitad, eso es algo arbitrario\". Un número entra en el cálculo solo si los socios lo acordaron.",
+    "p2t": "Quien da, da a pleno riesgo.",
+    "p2": "El dinero entra como las horas, al mismo nivel. No hay préstamos, ni capital que vuelve primero, y nadie queda debiendo.",
+    "p3t": "Construimos un negocio juntos.",
+    "p3": "Los socios construyen una marca común a lo largo del tiempo, en lugar de trabajar como freelance donde cada mes va por separado.",
+    "p4t": "No cargar la decisión sobre los usuarios.",
+    "p4": "En palabras del fundador: \"No quiero dejar que los clientes decidan, porque es cargarles\". Por eso hay una sola regla, y el consentimiento es sobre los números.",
+    "whyTitle": "Por qué se recuerda el faltante y no el excedente",
+    "whyLead": "Esta es la pregunta que lo decidió: si recordamos cuánto se le debe a un socio, ¿por qué no recordar también cuánto recibió de más?",
+    "w1t": "Un faltante es una promesa aún no cumplida.",
+    "w1": "Se acordó un precio por las horas y no se pagó, así que se recuerda hasta cubrirlo.",
+    "w2t": "Un excedente no es una deuda.",
+    "w2": "Recordarlo en contra de un socio significa que quien recibió un beneficio ahora debe horas gratis. Eso es un préstamo.",
+    "w3t": "No se puede cobrar a quien se fue.",
+    "w3": "Si un excedente contara como cobertura, solo quienes se quedaron a trabajar lo \"devolverían\".",
+    "w4t": "No es un reinicio de la rikma, ni rondas.",
+    "w4": "Solo se reinicia el faltante. Lo que aportó cada socio queda registrado para siempre, y fija su parte del excedente.",
+    "chosenTitle": "Qué se deduce y qué se eligió",
+    "derived": "Casi todo el método se deduce directamente de los precios acordados: se cubre según ellos, cuando falta dinero todos reciben el mismo porcentaje, el faltante se recuerda y el excedente no se convierte en deuda.",
+    "chosen": "La única elección real es según qué se reparte el excedente. El mes en que Noa entra en una rikma ya establecida (ver las pruebas) hay 25.000 ₪ de excedente. Según toda la acumulación, Dana recibe 13.462, Avi 11.264 y Noa 275. Solo según ese mes, cada uno recibiría 8.333.",
+    "chosenWhy": "Se eligió la acumulación desde el primer día. El beneficio existe gracias a lo que se construyó cuando no entraba dinero, y esta es la recompensa por el primer año. No va a costa de las horas de Noa, porque ya se cubrieron en el primer paso."
+  },
+  "alts": {
+    "kicker": "Las alternativas",
+    "title": "Qué se consideró y por qué se descartó",
+    "lead": "Durante la discusión se examinaron otras diez vías, en el orden en que surgieron.",
+    "colAlt": "Alternativa",
+    "colSays": "Qué dice",
+    "colWhy": "Por qué se descartó",
+    "rows": {
+      "a1": {
+        "name": "La regla anterior",
+        "says": "Cada ingreso se reparte según la acumulación desde el primer día",
+        "why": "Un socio nuevo recibe 6.258 ₪ por 27.000 ₪ de trabajo, y quien se fue recibe 22.321 ₪. En el 27,9% de los meses de trabajo alguien que trabajó recibió menos que sus horas, aun habiendo dinero para todos."
+      },
+      "a2": {
+        "name": "El dinero de compra vuelve primero, y los gastos se descuentan antes del reparto",
+        "says": "La propia propuesta de la rikma comercial",
+        "why": "Eso es un préstamo, no dar a pleno riesgo. Un gasto es un recurso de quien lo aporta, no un descuento."
+      },
+      "a3": {
+        "name": "Una ventana de 12 meses",
+        "says": "Repartir solo según lo aportado en el último año",
+        "why": "Borra el gran trabajo del principio."
+      },
+      "a4": {
+        "name": "Rondas, o cada mes y cada dispositivo por separado",
+        "says": "Cada periodo va por su cuenta",
+        "why": "Los socios construyen un negocio a lo largo del tiempo. Una ronda cerrada borra a quien construyó cuando no entraba dinero."
+      },
+      "a5": {
+        "name": "La mitad del excedente para los fundadores",
+        "says": "Una parte fija para quien empezó",
+        "why": "Un número arbitrario. En su lugar, una prima de riesgo acordada sobre horas concretas, que todos ven y aprueban."
+      },
+      "a6": {
+        "name": "Una marca aparte en su propia rikma",
+        "says": "La marca da servicio a las rikmas de grupos de dispositivos",
+        "why": "Sigue siendo una opción para la rikma que la quiera, no una regla."
+      },
+      "a7": {
+        "name": "\"Todo cuenta\"",
+        "says": "El excedente recibido también cuenta como cobertura",
+        "why": "Se anula a sí misma: tras unos 23 meses a nadie \"le falta\" y se vuelve a la regla anterior. En el 14,5% de los meses alguien que trabajó recibió menos que sus horas."
+      },
+      "a8": {
+        "name": "\"Simétrico\"",
+        "says": "Todos tienden a la misma relación entre lo que recibieron y lo que aportaron",
+        "why": "Tras un año excelente, un veterano que trabajó 10.000 ₪ recibe 1.667 ₪ y el nuevo 18.333 ₪. En el 1,9% de los meses alguien que trabajó recibió menos que sus horas, y en el peor caso nada."
+      },
+      "a9": {
+        "name": "Una regla que elige cada rikma, o una propuesta para cambiar",
+        "says": "Cada rikma vota su propia regla de reparto",
+        "why": "Carga a la gente con una pregunta que llevó años pensar."
+      },
+      "a10": {
+        "name": "Excedente solo según el mes actual",
+        "says": "El excedente se reparte según lo aportado en ese periodo",
+        "why": "Es la única elección real. Se eligió la acumulación desde el primer día, para recompensar a quien construyó el primer año."
+      }
+    },
+    "note": "Una idea sonaba a alternativa y resultó ser el método elegido: cubrir solo lo que aún no está cubierto, y dar el excedente sin contarlo después. Surgió la duda de si era un \"reinicio\" o rondas. La respuesta está en los principios: solo se reinicia el faltante, y la acumulación se mantiene."
+  },
+  "tests": {
+    "kicker": "Los números",
+    "title": "Las simulaciones: método y números",
+    "lead": "La prueba principal aplicó las reglas a 3.000 rikmas aleatorias. Solo con la regla elegida ningún socio que trabajó recibió menos que el valor de su trabajo, en los meses en que había dinero para todos.",
+    "ran": "Las simulaciones se ejecutaron en diciembre de 2026. Los números de aquí se copian de su salida, y cuatro de los scripts están en el repositorio de código de 1💗1, así que cualquiera puede volver a ejecutarlos.",
+    "rulesTitle": "Las cuatro reglas comparadas",
+    "apart": "Separado",
+    "apartD": "La regla elegida. Se cubre el faltante, el excedente según toda la acumulación, y el excedente no cuenta como cobertura.",
+    "merged": "Todo cuenta",
+    "mergedD": "Lo mismo, pero todo lo recibido cuenta como cobertura.",
+    "equal": "Simétrico",
+    "equalD": "La relación entre lo que cada socio recibió y aportó tiende a un mismo número para todos.",
+    "today": "La regla anterior",
+    "todayD": "Cada ingreso según la acumulación.",
+    "t1Title": "Prueba 1: propiedades de la fórmula, 20.000 casos aleatorios",
+    "t1Lead": "Un prototipo de la regla, en agorot enteros, se ejecutó sobre 20.000 casos aleatorios sin un solo fallo:",
+    "t1a": "La cantidad repartida siempre es igual al ingreso. Nadie recibe una cantidad negativa, y a nadie se le cubre más de lo que aportó.",
+    "t1b": "El primer reparto de una rikma es idéntico a la regla anterior (diferencia máxima de 0 agorot). La diferencia empieza con el segundo reparto.",
+    "t1c": "El mismo ingreso en un reparto o en dos, sin valor nuevo entre ellos, da el mismo resultado (diferencia máxima de un agorá). Así nadie gana eligiendo el momento del reparto.",
+    "t2Title": "Prueba 2: ¿recibió quien trabajó al menos sus horas? 3.000 rikmas aleatorias",
+    "t2Lead": "El método, tal como está escrito en el script:",
+    "m1": "3.000 rikmas, cada una con su propia semilla aleatoria (de 0 a 2.999), para que el resultado pueda reproducirse. Cada rikma vive 36 meses.",
+    "m2": "Cada rikma tiene de 2 a 5 socios. El primero empieza el primer mes, y cada uno de los demás entra en un mes aleatorio hasta el 21.",
+    "m3": "Alrededor de un tercio de los socios se va en un mes aleatorio, al menos tres meses después de entrar. El resto se queda.",
+    "m4": "Cada socio aporta un valor fijo al mes, de entre 3.000 y 30.000 ₪.",
+    "m5": "Ingresos: en los primeros ocho meses, del 0% al 40% del valor aportado ese mes. A partir de ahí, del 80% al 220%.",
+    "m6": "Solo se miden los meses en que el ingreso cubre todo lo que se debe a todos. El faltante se mide igual con cada regla.",
+    "m7": "La pregunta: ¿recibió cada uno de los que trabajaron ese mes al menos el valor de su trabajo de ese mes?",
+    "t2Count": "No se cuenta una rikma que tenga un mes sin ningún socio trabajando. Se contaron 2.791 rikmas y 136.772 meses de trabajo de socios:",
+    "rowLess": "Recibió menos que el valor de su trabajo",
+    "rowWorst": "El peor caso, sobre el valor del trabajo",
+    "t3Title": "Prueba 3: casos límite construidos a mano",
+    "million": "Un millón de shékels sin ingresos. El primer año Dana aportó 600.000 ₪ y Avi 400.000 ₪. Entró un shékel, y con todas las reglas Dana recibe 60 agorot y Avi 40. Desde el segundo año entran 95.000 ₪ al mes, y en el mes 35 todo está cubierto. Qué pasa en el mes 37:",
+    "colMonth": "Un mes, en ₪",
+    "noaJoins": "Noa entra (cada uno trabajó 25.000, entraron 100.000): Dana",
+    "avi": "Avi",
+    "noa": "Noa",
+    "aviLeaves": "O Avi se va (Dana trabajó 25.000, entraron 35.000): Dana",
+    "aviIdle": "Avi, que no trabajó",
+    "great": "Tras un año excelente. Un veterano aportó 100.000 y recibió 200.000. Después él y un socio nuevo trabajan 10.000 cada uno, y entran 20.000.",
+    "veteran": "El veterano",
+    "newcomer": "El nuevo",
+    "t4Title": "Prueba 4: cuánto importa repartir cada mes o una vez al año",
+    "t4": "200 ejecuciones de una rikma con tres socios durante 36 meses: uno fijo, uno que se va a los 18 meses y uno que entra en el mes 13. Cada uno aporta 10.000 ₪ al mes, y el ingreso de cada mes se elige al azar entre 5.000, 15.000, 25.000, 35.000 o 50.000 ₪. El cambio en el total que recibió cada socio:",
+    "colMedian": "Mediana",
+    "col90": "Percentil 90",
+    "colMax": "Máximo",
+    "t5Title": "Prueba 5: el caso de estudio, una rikma de dispositivos de segunda mano",
+    "t5": "Los precios de un dispositivo salen del propio documento de la rikma: se vende por 1.990 ₪ y lleva unos 1.850 ₪ de valor. Los demás supuestos se añadieron en la discusión y no son datos reales: un sitio web de 100 horas a 100 ₪ antes de la primera venta, 5 horas de gestión al mes, crecimiento de 10 a 30 dispositivos al mes, y un socio que financia todas las compras.",
+    "colItem": "En ₪",
+    "tech1": "Técnico, año 1",
+    "tech2": "Técnico, año 2",
+    "newTech3": "Técnico nuevo en el año 3 (aportó 27.000)",
+    "leaver3": "Quien se fue, año 3",
+    "founders1": "Fundadores del sitio y de la gestión, año 1 (aportaron 16.000)",
+    "coverLead": "Qué parte del ingreso va a cobertura en esa misma rikma, cuando el excedente cuenta o no cuenta como cobertura:",
+    "month": "Mes {{num}}",
+    "monthOn": "Mes {{num}} en adelante",
+    "x1": "Una prima de riesgo para los fundadores: con 200 ₪ por hora de puesta en marcha en lugar de 100, reciben 26.781 ₪ el año 1, y con 300 ₪ reciben 36.296 ₪. Si todos añaden un 10%, nadie gana.",
+    "x2": "Una pérdida: tres meses a un precio de 1.650 ₪ por dispositivo dieron a todos el 92% de lo que aportaron, y la brecha se cerró en el mes 19.",
+    "x3": "Una gran inversión a mitad de camino: 50.000 ₪ en el mes 25 bajaron al técnico de 107 a 56 ₪ la hora, y todo quedó cubierto en el mes 38."
+  },
+  "costs": {
+    "kicker": "Lo que sigue abierto",
+    "title": "Los costes del método y preguntas abiertas",
+    "lead": "El método está decidido, pero tiene costes conocidos, y la investigación detrás aún no está completa.",
+    "c1t": "El orden de los meses importa.",
+    "c1": "Dana trabajó sola por 10.000 y entraron 15.000. Al mes siguiente Dana y Avi trabajaron 5.000 cada uno y entraron 5.000, y Avi recibió 2.500. Si el mes flojo hubiera ido primero, habría recibido 5.000. La diferencia se recuerda, pero se pierde si la rikma cierra antes de cubrirla.",
+    "c2t": "La promesa a quien se va se debilita.",
+    "c2": "Quien se fue recibe lo que aportó y aún no se cubrió, y después solo una parte del excedente. Lo cierto es: lo que aportaste se cubre primero, aunque te hayas ido, y tu parte del beneficio se mantiene.",
+    "c3t": "Los fundadores reciben menos del éxito,",
+    "c3": "salvo que se les haya acordado una prima de riesgo. La recompensa por el riesgo temprano depende de que los socios acuerden la prima.",
+    "c4t": "El excedente se inclina hacia quien financia las compras,",
+    "c4": "porque aporta la mayor parte del valor. Esto también pasaba con la regla anterior.",
+    "c5t": "Una gran inversión a mitad de camino baja la cobertura de todos durante unos meses.",
+    "c5": "Cuando se propone un recurso así, conviene que todos lo vean de antemano.",
+    "c6t": "Aprobar horas y tarifas importa más,",
+    "c6": "porque se cubren primero. Las horas que esperan aprobación en un reparto esperan al siguiente.",
+    "gapsTitle": "Lagunas de la investigación",
+    "g1t": "La simulación del caso de estudio no se puede reproducir desde aquí.",
+    "g1": "Se basa en un archivo que no se guardó en el repositorio. Los cuatro scripts de las pruebas 2 a 4 están en el repositorio y se volvieron a ejecutar con los mismos resultados.",
+    "g2t": "Aún no hay una prueba con datos reales.",
+    "g2": "Las rikmas reales revisadas aún no han repartido dinero, y los supuestos del caso de estudio se escribieron en la discusión.",
+    "g3t": "El método es exactamente tan justo como la tarifa.",
+    "g3": "Las horas se miden a la tarifa acordada, y el valor de un recurso es un número acordado, no una media entre dos ofertas."
+  },
+  "sources": {
+    "title": "Fuentes",
+    "own": "La discusión interna de 1💗1 sobre el modelo de negocio, diciembre de 2026, y los scripts de simulación del repositorio de código.",
+    "hw": "Hellmann & Wasserman, The First Deal: The Division of Founder Equity in New Ventures, NBER, 2011.",
+    "upa": "Uniform Partnership Act, tal como se adoptó en Iowa, sección 486A.401.",
+    "carta": "Carta, Vesting: A guide to schedules, cliffs, and acceleration.",
+    "nceo": "NCEO, How is stock allocated in an ESOP.",
+    "ica": "Alianza Cooperativa Internacional, Cooperative identity, values & principles.",
+    "mondragon": "Mondragon Corporation, Wikipedia.",
+    "marx": "Karl Marx, Crítica del Programa de Gotha, 1875.",
+    "kibbutz": "Universidad de Haifa, encuesta sobre los kibutzim del Dr. Shlomo Getz, 2010.",
+    "pie": "Slicing Pie, Multipliers.",
+    "shapley": "Valor de Shapley, Wikipedia.",
+    "books": "Elizabeth Anderson, Private Government, 2017, y Hatim Rahman, Inside the Invisible Cage, 2024, tal como se citan en el artículo \"El trato que se rompió\"."
+  },
+  "close": {
+    "consensus": "Volver al motor de acuerdos",
+    "brokenDeal": "También: El trato que se rompió"
+  }
+}

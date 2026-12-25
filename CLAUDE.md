@@ -94,7 +94,8 @@ What a plugin, a tool in its frame or a connected site asks the rikma is a
 `Decision` of kind `question` (`src/lib/decision/question.ts`): fields the members
 can counter, and the result goes back through `onDecision`, `/api/v1/r/<rikma>/decisions`
 or a webhook. Code outside 1lev1 signs for nobody: until a first member approves,
-silence completes nothing. Connecting a site: `docs/HOWTO_CONNECT_SITE.md`; the
+silence completes nothing. A member brings one by choice with `bringToConsent`
+(`/moach/<id>/votes/bring`, `docs/inprogress/PLAN_BRING_TO_CONSENT.md`). Connecting a site: `docs/HOWTO_CONNECT_SITE.md`; the
 prompts developers copy into their agent are `src/lib/plugins/agentPrompts.ts`, and
 a change to the contract changes all three.
 

@@ -1507,6 +1507,7 @@
   },
   "question": {
     "askedBy": "Vient de {{name}}",
+    "broughtBy": "Proposition de {{name}}",
     "see": "Voir sur {{host}}",
     "leaveOnTable": "Sur la table : laisser les choses telles quelles.",
     "leave": "Laisser tel quel",

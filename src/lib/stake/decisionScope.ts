@@ -54,7 +54,7 @@ export const DECISION_KIND_SCOPE = {
   playbook: 'internal',
   /** Which tools the rikma's own screens show. */
   plugin: 'internal',
-  /** What a tool or a connected site asks: the members run them, partners do not. */
+  /** What a member, a tool or a connected site asks: the members run them, partners do not. */
   question: 'internal',
   promotion: 'internal',
   promoPolicy: 'internal',

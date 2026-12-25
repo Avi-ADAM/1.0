@@ -98,6 +98,28 @@
     "finishApprovals": "Finish & hours approvals",
     "hoursApproval": "hours approval"
   },
+  "bring": {
+    "title": "Bring to consent",
+    "intro": "Nothing has to go through here. This is the place for a change you want the whole rikma to see and agree on.",
+    "what": "What do you propose?",
+    "whatExample": "For example: a new support package for small businesses",
+    "why": "What will change, and why",
+    "whyHint": "In words that make sense without a background in the field. This is what everyone agrees to.",
+    "link": "A link, if there is one",
+    "linkHint": "A document, a design or a pull request (PR)",
+    "terms": "What exactly is agreed",
+    "termsHint": "Optional. Others can propose another version of whatever you tick here. Without it they can approve, talk it over, or propose leaving it as it is.",
+    "wording": "Wording",
+    "price": "Price",
+    "date": "Date",
+    "clock": "Your approval is already on the proposal. If no other version is proposed within {{time}}, it is agreed.",
+    "alone": "In a rikma of one this is agreed at once, and stays written.",
+    "send": "Bring it to the rikma",
+    "sending": "Sending…",
+    "sent": "The proposal reached the rikma",
+    "decided": "Agreed, and it stays written",
+    "failed": "The proposal was not sent. You can try again; what you wrote is still here."
+  },
   "main": {
     "vap": "Project Values"
   },
