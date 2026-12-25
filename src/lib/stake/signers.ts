@@ -93,3 +93,19 @@ export function stakeEntrySigners(input: {
 export function stakeEntryRestimeMs(hostMs: number | null | undefined, partnerMs: number | null | undefined): number {
   return Math.max(Number(hostMs) || 0, Number(partnerMs) || 0);
 }
+
+/**
+ * The rikmas whose own members have not said yes to the standing version. While
+ * there is one, silence approves nothing (§2.2): a new partner needs the explicit
+ * yes of at least one member of the rikma it enters, and the terms it enters on
+ * need one of its own. The same two sides `computeNegoGate` asks of a candidacy.
+ * One person who is a member of both rikmas speaks for both.
+ */
+export function sidesWithoutYes(input: {
+  signed: readonly StakeId[];
+  host: { id: StakeId; memberIds: readonly StakeId[] };
+  partner: { id: StakeId; memberIds: readonly StakeId[] };
+}): string[] {
+  const signed = new Set(input.signed.map(sid));
+  return [input.host, input.partner].filter((r) => !r.memberIds.some((u) => signed.has(sid(u)))).map((r) => sid(r.id));
+}
