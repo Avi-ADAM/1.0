@@ -7,7 +7,7 @@
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { t, isRtl, locale } from '$lib/translations';
   import { CalendarDays } from '@lucide/svelte';
-  import Newsp from '$lib/components/userPr/newsp.svelte';
+  import PersonalResourceForm from './PersonalResourceForm.svelte';
   import Edsp from '$lib/components/userPr/editsp.svelte';
   import { bookingsFromLegacy } from '$lib/resources/bookingsFromLegacy.js';
   import {
@@ -21,11 +21,11 @@
    * (PLAN_USER_OFFERINGS §4.1.1, PLAN_ONBOARDING M5).
    *
    * Lists the member's existing personal resources (Sp) and authors new ones
-   * with the SAME form the profile uses (`userPr/newsp.svelte`), so a resource
+   * with the SAME form the profile uses (`PersonalResourceForm`), so a resource
    * added here is immediately editable from /me and vice versa. Every resource
    * hangs off a `mashaabim` template — that relation is the only thing the
-   * match engine keys on (`src/lib/server/matching/engine.ts`), so a resource
-   * without one is invisible to every rikma looking for it.
+   * match engine keys on (`src/lib/server/matching/engine.ts`) — and the action
+   * behind the form ties it to one, so nobody is asked about it here.
    *
    * Occupancy comes from the shared availability engine
    * (docs/inprogress/PLAN_RESOURCE_CALENDAR.md §1, §3): "free" is *computed* from the
@@ -46,27 +46,12 @@
   let resources = $state([]);
   /** @type {import('$lib/resources/bookingView').BookingView[]} */
   let bookings = $state([]);
-  /** @type {any[]} */
-  let catalog = $state([]);
   let loading = $state(true);
   let error1 = $state(null);
   let busyId = $state(null);
 
-  // Picker state
-  let picking = $state(false);
-  let search = $state('');
-  let creatingTemplate = $state(false);
-  /** @type {{ id: string, name: string }[]} */
-  let chosen = $state([]);
-
-  // Form state — `formNodes` are FRESH template nodes from qid 205 every time
-  // the form opens. newsp.svelte flattens `node.attributes` into the node on
-  // mount, so handing it an array it already chewed on would blank the fields.
-  /** @type {any[]} */
-  let formNodes = $state([]);
-  let formKey = $state(0);
-  let expected = $state(0);
-  let saved = $state(0);
+  /** The form of a new resource, open with this as its starting point. @type {{ name?: string, descrip?: string } | null} */
+  let adding = $state(null);
 
   onMount(load);
 
@@ -77,15 +62,10 @@
     loading = true;
     error1 = null;
     try {
-      const [mine, cat] = await Promise.all([
-        sendToSer({ uid: String(uid) }, '308myResourcesViaUser', 0, 0, false, fetch),
-        executeAction('loadCatalog', { linkp: 'mashaabims', lang: $locale })
-      ]);
+      const mine = await sendToSer({ uid: String(uid) }, '308myResourcesViaUser', 0, 0, false, fetch);
       userCurrency = mine?.data?.usersPermissionsUser?.data?.attributes?.currency ?? null;
       resources =
         mine?.data?.usersPermissionsUser?.data?.attributes?.sps?.data ?? [];
-      catalog = cat.success ? localizeCatalog(cat.data ?? []) : [];
-      if (!cat.success) error1 = cat.error?.message || $t('offerings.resources.catalog_failed');
     } catch (e) {
       error1 = e?.message || String(e);
     }
@@ -114,169 +94,11 @@
     }
   }
 
-  /** Templates carry their translation as a localization, exactly as in edit.svelte. */
-  function localizeCatalog(rows) {
-    if ($locale === 'en') return rows;
-    return rows.map((r) => {
-      const loc = r.attributes?.localizations?.data?.[0]?.attributes?.name;
-      return loc ? { ...r, attributes: { ...r.attributes, name: loc } } : r;
-    });
-  }
-
   const norm = (s) => String(s ?? '').trim().toLowerCase();
 
-  let takenTemplateIds = $derived(
-    new Set(
-      resources
-        .map((r) => r.attributes?.mashaabim?.data?.id)
-        .filter(Boolean)
-        .map(String)
-    )
-  );
-
-  let matches = $derived.by(() => {
-    const q = norm(search);
-    const picked = new Set(chosen.map((c) => String(c.id)));
-    return catalog
-      .filter((c) => !picked.has(String(c.id)))
-      .filter((c) => (q ? norm(c.attributes?.name).includes(q) : true))
-      .slice(0, q ? 12 : 8);
-  });
-
-  let exactMatch = $derived(
-    !!search.trim() &&
-      catalog.some((c) => norm(c.attributes?.name) === norm(search))
-  );
-
-  function pick(row) {
-    const id = String(row.id);
-    if (chosen.some((c) => c.id === id)) return;
-    chosen = [...chosen, { id, name: row.attributes?.name ?? '' }];
-    search = '';
-  }
-
-  function unpick(id) {
-    chosen = chosen.filter((c) => c.id !== String(id));
-  }
-
-  /** No template for what the member owns? Create one, then select it. */
-  async function createTemplate(name) {
-    const clean = String(name ?? '').trim();
-    if (!clean || creatingTemplate) return;
-    // Never mint a second template for a name the catalog already holds —
-    // matching is by template identity, so two "3D printer" rows split the
-    // people who own one into two pools that never see each other's requests.
-    const dupe = catalog.find((c) => norm(c.attributes?.name) === norm(clean));
-    if (dupe) {
-      pick(dupe);
-      return;
-    }
-    creatingTemplate = true;
-    error1 = null;
-    try {
-      const result = await executeAction('createMashaabim', { name: clean });
-      if (!result.success) {
-        error1 = result.error?.message || $t('offerings.resources.template_failed');
-      } else {
-        catalog = [...catalog, result.data];
-        pick(result.data);
-      }
-    } catch (e) {
-      error1 = e?.message || String(e);
-    }
-    creatingTemplate = false;
-  }
-
-  /**
-   * A CV suggestion is just a name: reuse the matching template when one
-   * exists so two members who own the same thing land on the same template,
-   * and only mint a new one when nothing matches.
-   */
-  async function useProposed(p) {
-    const hit = catalog.find((c) => norm(c.attributes?.name) === norm(p.name));
-    if (hit) {
-      openPicker();
-      pick(hit);
-      return;
-    }
-    openPicker();
-    await createTemplate(p.name);
-  }
-
-  function openPicker() {
-    picking = true;
-    error1 = null;
-  }
-
-  function closePicker() {
-    picking = false;
-    search = '';
-    chosen = [];
-  }
-
-  /** Chosen templates → the shared details form. */
-  async function toForm() {
-    if (chosen.length === 0) return;
-    error1 = null;
-    try {
-      const res = await sendToSer(
-        { ids: chosen.map((c) => c.id) },
-        '205getMashaabimsByIds',
-        0,
-        0,
-        false,
-        fetch
-      );
-      const nodes = res?.data?.mashaabims?.data ?? [];
-      if (nodes.length === 0) {
-        error1 = $t('offerings.resources.template_failed');
-        return;
-      }
-      formNodes = nodes;
-      expected = nodes.length;
-      saved = 0;
-      formKey += 1;
-      picking = false;
-      search = '';
-      chosen = [];
-    } catch (e) {
-      error1 = e?.message || String(e);
-    }
-  }
-
-  /**
-   * newsp fires onClose once per created resource. Count them: the form is
-   * done only when every selected template produced one, so a failure part-way
-   * leaves the form open with its own error instead of silently swallowing it.
-   */
-  async function onCreated() {
-    saved += 1;
-    if (saved >= expected) {
-      formNodes = [];
-      expected = 0;
-      saved = 0;
-      await load();
-    }
-  }
-
-  /**
-   * Dropping a card mid-form. Re-fetch the survivors rather than reusing the
-   * array newsp already flattened — feeding it back would blank every field.
-   */
-  async function onFormRemove(event) {
-    const dropped = String(event.id);
-    const keep = formNodes.map((n) => String(n.id)).filter((id) => id !== dropped);
-    if (keep.length === 0) {
-      formNodes = [];
-      expected = 0;
-      saved = 0;
-      return;
-    }
-    const res = await sendToSer({ ids: keep }, '205getMashaabimsByIds', 0, 0, false, fetch);
-    formNodes = res?.data?.mashaabims?.data ?? [];
-    expected = formNodes.length;
-    saved = 0;
-    formKey += 1;
+  async function onAdded() {
+    adding = null;
+    await load();
   }
 
   // Editing goes through the same node+component the profile uses (qid 257
@@ -440,7 +262,7 @@
     </div>
     <button
       class="shrink-0 px-3 py-1.5 bg-white/15 hover:bg-white/25 rounded-full text-sm font-bold transition-colors"
-      onclick={openPicker}
+      onclick={() => (adding = {})}
     >
       ➕ {$t('offerings.resources.add')}
     </button>
@@ -467,8 +289,7 @@
           {#each openProposals as p (p.name)}
             <button
               class="text-xs px-2.5 py-1 rounded-full border border-barbi text-barbi hover:bg-barbi hover:text-white transition-colors"
-              onclick={() => useProposed(p)}
-              disabled={creatingTemplate}
+              onclick={() => (adding = { name: p.name, descrip: p.descrip })}
             >
               ➕ {p.name}
             </button>
@@ -588,134 +409,13 @@
   </div>
 </div>
 
-<!-- Step 1 — which thing? (the mashaabim template the match engine keys on) -->
-{#if picking}
-  <div
-    class="fixed inset-0 z-[1200] bg-black/60 flex items-start justify-center overflow-y-auto p-3"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div
-      dir={$isRtl ? 'rtl' : 'ltr'}
-      class="w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl overflow-hidden my-6"
-    >
-      <div
-        class="px-4 py-3 flex items-center justify-between bg-gradient-to-l from-barbi to-mpink text-white"
-      >
-        <div>
-          <span class="font-bold">{$t('offerings.resources.pick_title')}</span>
-          <p class="text-xs opacity-80">{$t('offerings.resources.pick_note')}</p>
-        </div>
-        <button class="text-xl leading-none" onclick={closePicker} aria-label="✕">✕</button>
-      </div>
-
-      <div class="p-3 space-y-3">
-        {#if error1}
-          <p
-            class="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 rounded-xl px-3 py-2"
-          >
-            {error1}
-          </p>
-        {/if}
-
-        {#if chosen.length > 0}
-          <div class="flex flex-wrap gap-1.5">
-            {#each chosen as c (c.id)}
-              <span
-                class="text-xs px-2.5 py-1 rounded-full bg-barbi text-white flex items-center gap-1.5"
-              >
-                {c.name}
-                <button
-                  onclick={() => unpick(c.id)}
-                  aria-label={$t('offerings.resource.remove')}
-                  class="leading-none">✕</button
-                >
-              </span>
-            {/each}
-          </div>
-        {/if}
-
-        <input
-          type="text"
-          bind:value={search}
-          placeholder={$t('offerings.resources.search_placeholder')}
-          class="w-full rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-gray-100 focus:border-barbi focus:outline-none"
-        />
-
-        <div class="max-h-56 overflow-y-auto space-y-1.5">
-          {#each matches as row (row.id)}
-            <button
-              class="w-full text-start rounded-xl border border-gray-200 dark:border-gray-600 px-3 py-2 hover:border-barbi transition-colors flex items-center justify-between gap-2"
-              onclick={() => pick(row)}
-            >
-              <span class="text-sm text-gray-900 dark:text-gray-100"
-                >{row.attributes?.name}</span
-              >
-              {#if takenTemplateIds.has(String(row.id))}
-                <span class="text-[11px] text-gray-400"
-                  >{$t('offerings.resources.already_have')}</span
-                >
-              {/if}
-            </button>
-          {/each}
-        </div>
-
-        {#if search.trim() && !exactMatch}
-          <button
-            class="w-full rounded-xl border-2 border-dashed border-barbi px-3 py-2 text-sm font-semibold text-barbi hover:bg-barbi/5 transition-colors"
-            onclick={() => createTemplate(search)}
-            disabled={creatingTemplate}
-          >
-            {creatingTemplate
-              ? $t('offerings.resources.creating')
-              : $t('offerings.resources.create_new', { name: search.trim() })}
-          </button>
-        {/if}
-      </div>
-
-      <div
-        class="p-3 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-100 dark:border-gray-700"
-      >
-        <button
-          class="w-full py-2.5 bg-gradient-to-r from-barbi to-mpink text-white font-extrabold rounded-xl shadow-md disabled:opacity-50"
-          onclick={toForm}
-          disabled={chosen.length === 0}
-        >
-          {$t('offerings.resources.pick_continue')}
-        </button>
-      </div>
-    </div>
-  </div>
-{/if}
-
-<!-- Step 2 — the details, in the very form the profile uses -->
-{#if formNodes.length > 0}
-  <div
-    class="fixed inset-0 z-[1200] bg-black/60 flex items-start justify-center overflow-y-auto p-3"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="w-full max-w-md my-6">
-      {#key formKey}
-        <Newsp
-          needr={[]}
-          meData={formNodes}
-          onClose={onCreated}
-          onRemove={onFormRemove}
-        />
-      {/key}
-      <button
-        class="mt-2 w-full text-center text-sm text-white/80 underline"
-        onclick={() => {
-          formNodes = [];
-          expected = 0;
-          saved = 0;
-        }}
-      >
-        {$t('offerings.resources.pick_cancel')}
-      </button>
-    </div>
-  </div>
+{#if adding}
+  <PersonalResourceForm
+    initial={adding}
+    currency={userCurrency}
+    onCreated={onAdded}
+    onClose={() => (adding = null)}
+  />
 {/if}
 
 <!-- Editing an existing resource — the profile's own form, unchanged -->

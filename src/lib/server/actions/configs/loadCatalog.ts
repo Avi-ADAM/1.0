@@ -17,7 +17,11 @@ const handler: ActionExecutionHandler = async (params, context) => {
   const jwt = context.jwt  as string;
   const f   = context.fetch as typeof fetch;
 
-  const more = lang !== 'en' ? `localizations { data { attributes { ${field} } } }` : '';
+  // A resource template also completes the form it is picked in
+  // ($lib/resources/personalResource), so its row carries what it can fill.
+  const extra = linkp === 'mashaabims' ? 'descrip kindOf price linkto' : '';
+  const said = linkp === 'mashaabims' ? `locale ${field} descrip` : field;
+  const more = lang !== 'en' ? `localizations { data { attributes { ${said} } } }` : '';
 
   const res = await f(STRAPI_GRAPHQL, {
     method: 'POST',
@@ -28,7 +32,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
       // catalog — and a member whose resource sat past the cut-off would
       // "create" a duplicate template for something that already existed.
       // 500 matches qid 204getAllMashaabims, which reads the same collection.
-      query: `query { ${linkp}(pagination: { limit: 500 }) { data { id attributes { ${field} ${more} } } } }`
+      query: `query { ${linkp}(pagination: { limit: 500 }) { data { id attributes { ${field} ${extra} ${more} } } } }`
     })
   });
   const json = await res.json();

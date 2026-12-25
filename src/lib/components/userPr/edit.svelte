@@ -12,7 +12,6 @@
   import { lang } from '$lib/stores/lang.js';
   // import AddSkil from './addSkil.svelte';
   import { skillsNew } from '../../stores/skillsNew.js';
-  import MultiSelect from 'svelte-multiselect';
   import SkillSelector from '../ui/SkillSelector.svelte';
   import ValueSelector from '../ui/ValueSelector.svelte';
   import RoleSelector from '../ui/RoleSelector.svelte';
@@ -20,8 +19,6 @@
   import { skil, role, valluesStore, ww } from '$lib/components/prPr/mi.js';
   import Addnewv from '../addnew/addnewval.svelte';
   import Addnewr from '../addnew/addNewRole.svelte';
-  import Addnewn from '../addnew/addNewNeed.svelte';
-  import Newsp from './newsp.svelte';
   import Edsp from './editsp.svelte';
   import Button from '$lib/celim/ui/button.svelte';
   import { CalendarDays } from '@lucide/svelte';
@@ -32,30 +29,8 @@
 
   let newskillslist;
 
-  //for the options of multiselect
-  let allvn = $state([]);
   let listt = [];
   let error1 = null;
-  async function get() {
-    try {
-      const result = await executeAction('loadCatalog', { linkp, lang: $lang });
-      if (!result.success) { console.log('loadCatalog error:', result.error); return; }
-      meData = result.data;
-      if ($lang !== 'en') {
-        for (let i = 0; i < meData.length; i++) {
-          if (meData[i].attributes.localizations?.data?.length > 0) {
-            meData[i].attributes[valc] = meData[i].attributes.localizations.data[0].attributes[valc];
-          }
-        }
-      }
-      meData = meData;
-      allvn = meData.map((c) => c.attributes[valc]);
-      newcontent = false;
-    } catch (e) {
-      error1 = e;
-      console.log(error1);
-    }
-  }
 
   skillsNew.subscribe((newwork) => {
     newskillslist = newwork;
@@ -70,8 +45,6 @@ if (index > -1) {
 console.log("skillslist",skillslist);
 };    */
   let g = $state(false);
-  let needr = $state([]);
-
   async function increment() {
     g = true;
     if (datan !== 'mash') {
@@ -115,7 +88,7 @@ console.log("skillslist",skillslist);
             ? $role
             : datan === 'work'
               ? $ww
-              : meData;
+              : [];
     // Combine with current data to ensure we don't lose items already in sync
     const sourceData = [...baseSource, ...data];
     const nameField =
@@ -160,18 +133,6 @@ console.log("skillslist",skillslist);
     }
     return arr;
   }
-  function find_name(arra) {
-    var arr = [];
-    for (let j = 0; j < arra.length; j++) {
-      for (let i = 0; i < meData.length; i++) {
-        if (meData[i].id === arra[j]) {
-          arr.push(meData[i].attributes[valc]);
-        }
-      }
-    }
-    return arr;
-  }
-
   const filterByReference = (allob, id) => {
     let res = [];
     res = allob.filter((el) => {
@@ -196,44 +157,6 @@ console.log("skillslist",skillslist);
         ? { ...o, attributes: { ...o.attributes, [nameField]: loc } }
         : o;
     });
-  }
-
-  function handleAdd() {
-    console.log(data);
-    if (datan !== 'mash') {
-      addSK(data.selected2);
-    }
-  }
-
-  function addSK(id) {
-    if (datan !== 'mash') {
-      yy = 1;
-      console.log(data);
-      listt = data;
-      const oldob = data;
-      const old = oldob.map((c) => c.id); //.map(String)
-      const neww = find_id(id);
-      let array3 = old.concat(neww);
-      array3 = [...new Set([...old, ...neww])];
-
-      const sourceData = datan === 'skil' ? $skil : meData;
-      const resp = filterByReference(sourceData, array3);
-      const datana = resp;
-      onAdd?.({
-        data: datana,
-        linkp: kish,
-        valc: valc,
-        a: datan
-      });
-    }
-  }
-
-  function adm(id) {
-    if (datan === 'mash' && id.length > 0) {
-      const neww = find_id(id);
-      needr = neww;
-      updi();
-    }
   }
 
   function min(id, nj) {
@@ -268,7 +191,6 @@ console.log("skillslist",skillslist);
     // each session at yy=0 with listt snapshotting the current items.
     yy = 0;
     listt = data;
-    get();
     onOpen?.({
       linkp: linkp
     });
@@ -289,23 +211,6 @@ console.log("skillslist",skillslist);
       linkp: linkp,
       list
     });
-  }
-
-  function addnewM(event) {
-    const id = event.id;
-    const skob = event.skob;
-
-    // Add new mashaabim to catalog so find_id can resolve it
-    meData = [...meData, skob];
-    allvn = meData.map((c) => c.attributes[valc]);
-
-    // Add new name to selection
-    if (!data.selected2) data.selected2 = [];
-    data.selected2 = [...data.selected2, event.name];
-
-    needr = [...new Set([...needr, String(id)])];
-
-    updi();
   }
 
   function addnew(event) {
@@ -329,26 +234,11 @@ console.log("skillslist",skillslist);
       linkp: kish
     });
   }
-  let meDatamm = $state([]);
   function bitulm() {
     masss = false;
     onMassss?.({
       mass: false
     });
-    needr = [];
-    data.selected2 = [];
-    meDatamm = [];
-  }
-  async function updi() {
-    try {
-      const result = await sendToSer({ ids: needr }, '205getMashaabimsByIds', 0, 0, false, fetch);
-      meDatamm = result.data?.mashaabims?.data ?? [];
-      g = false;
-      masss = true;
-      onMassss?.({ mass: true });
-    } catch (e) {
-      console.log(e);
-    }
   }
   function clodd(event) {
     const id = event.id;
@@ -372,68 +262,6 @@ console.log("skillslist",skillslist);
     });
   }
 
-  function clohh(event) {
-    const id = event.id;
-    const name = event.name;
-    const skob = event.skob;
-    const oldob = data;
-    const old = oldob.map((c) => c.id).map(String);
-    const neww = find_id(id);
-    let array3 = old.concat(neww);
-    array3 = [...new Set([...old, ...neww])];
-
-    const resp = filterByReference(meData, array3);
-    const datana = resp;
-
-    // Snapshot the full list BEFORE onAdd can reset the parent binding
-    const listWithNew = [...data, skob];
-
-    onAdd?.({
-      data: datana,
-      linkp: kish,
-      valc: valc,
-      a: datan
-    });
-
-    console.log(id);
-    masss = false;
-    addSl = false;
-    onClose?.({
-      linkp: linkp,
-      list: listWithNew
-    });
-    onMassss?.({
-      mass: false
-    });
-  }
-  async function wdwd(event) {
-    const miDatanew = event.data;
-    const y = miDatanew.map((c) => c.id);
-    const id = event.id;
-    const index = y.indexOf(id);
-    if (index > -1) {
-      miDatanew.splice(index, 1);
-    }
-    if (miDatanew.length > 0) {
-      masss = false;
-      meDatamm = miDatanew;
-      needr = meDatamm.map((c) => c.id);
-      const old = data.selected2;
-      const tor = find_name(event.id);
-      const indexd = old.indexOf(tor);
-      if (index > -1) {
-        old.splice(indexd, 1);
-      }
-      data.selected2 = old;
-      masss = true;
-    } else {
-      masss = false;
-      onMassss?.({
-        mass: false
-      });
-    }
-  }
-  let newcontent = $state(true);
   let xd = $state(/** @type {any} */ ([]));
   let ed = $state(false);
   async function edit(id) {
@@ -456,14 +284,11 @@ console.log("skillslist",skillslist);
       console.log(error1);
     }
   }
-  let searchText = $state(``);
-
   /**
    * @typedef {Object} Props
    * @property {string} [bgi] - export let addNs;
    * @property {string} [valc]
    * @property {any} [data]
-   * @property {any} [meData]
    * @property {string} [datan]
    * @property {boolean} [addS]
    * @property {any} [kish]
@@ -482,6 +307,7 @@ console.log("skillslist",skillslist);
    * @property {(payload: { data: any[], linkp: any }) => void} [onRemove]
    * @property {(payload: { linkp: any }) => void} [onOpen]
    * @property {(payload: { mass: boolean }) => void} [onMassss]
+   * @property {() => void} [onNewResource] - resources only: open the form of a new one
    * @property {(payload: { id: any[], data: any[], skob: any, linkp: any }) => void} [onAddnew]
    */
 
@@ -490,7 +316,6 @@ console.log("skillslist",skillslist);
     bgi = 'wow',
     valc = 'skillName',
     data = $bindable([]),
-    meData = $bindable([]),
     datan = '',
     kish,
     linkp = 'skills',
@@ -506,6 +331,7 @@ console.log("skillslist",skillslist);
     onRemove,
     onOpen,
     onMassss,
+    onNewResource,
     onAddnew
   } = $props();
 
@@ -566,10 +392,6 @@ console.log("skillslist",skillslist);
       }
     }
   });
-
-  let filteredAllvn = $derived(
-    allvn.filter((v) => !data.some((d) => d.attributes[valc] === v))
-  );
 
   let anim = $derived(
     datan == 'work' || datan == 'val' ? -(width / 2) : width / 2
@@ -683,9 +505,7 @@ console.log("skillslist",skillslist);
         />
       </svg></button
     >
-    {#if ed === false}
-      <Newsp {needr} meData={meDatamm} onClose={clohh} onRemove={wdwd} />
-    {:else if ed === true}
+    {#if ed === true}
       <Edsp meData={xd} onClose={clodd} />
     {/if}
   </div>
@@ -873,29 +693,6 @@ console.log("skillslist",skillslist);
         {/if}
       {/if}
       <br />
-      {#if datan != 'skil' && datan != 'val' && datan != 'taf' && datan != 'work'}
-        <div>
-          <h3 class="text-center text-sm text-barbi">
-            {$t('pages.editPic.chooseMoreThing', { name: Valname })}
-          </h3>
-          <div class="flex justify-center">
-            <MultiSelect
-              bind:selected={data.selected2}
-              outerDivClass="!bg-gold !text-barbi"
-              inputClass="!bg-gold !text-barbi"
-              liSelectedClass="!bg-barbi !text-gold"
-              bind:searchText
-              noMatchingOptionsMsg={$t('pages.editPic.addn', { searchText })}
-              {placeholder}
-              options={filteredAllvn}
-              --sms-width={'200px'}
-              loading={newcontent}
-              onadd={handleAdd}
-            />
-          </div>
-        </div>
-        <!--      allowUserOptions={"append"}-->
-      {/if}
       {#if datan == 'skil'}
         <SkillSelector
           bind:selectedSkills={data.selected2}
@@ -945,15 +742,12 @@ console.log("skillslist",skillslist);
           autoCreate={true}
         />
       {:else if datan == 'mash'}
-        <Addnewn rr={13} onNewn={addnewM} />
+        <div class="flex justify-center">
+          <Button text={$t('offerings.resources.add')} onClick={() => onNewResource?.()} />
+        </div>
       {/if}
     </div>
     <br />
-    {#if datan === 'mash' && data?.selected2?.length > 0}
-      <Button onClick={() => adm(data.selected2)} text={$t('pages.editPic.save')}
-        >✅</Button
-      >
-    {/if}
     {#if datan !== 'mash' && yy > 0}
       <Button
         size="default"
