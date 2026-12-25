@@ -997,6 +997,14 @@ export const qidsAccess = {
   // carries the reporter's email, so it is never reachable with a user JWT.
   'siteReportStatus': { allow: ['serviceAdmin'] },
   'updateSiteReportStatus': { allow: ['serviceAdmin'] },
+  'createSiteReport': { allow: ['serviceAdmin'] },
+  'createSiteReportWithContext': { allow: ['serviceAdmin'] },
+  'siteReportsList': { allow: ['serviceAdmin'] },
+  'siteReportFull': { allow: ['serviceAdmin'] },
+  'siteReportsWithContext': { allow: ['serviceAdmin'] },
+  'siteReportsPastContext': { allow: ['serviceAdmin'] },
+  'setSiteReportContext': { allow: ['serviceAdmin'] },
+  'clearSiteReportContext': { allow: ['serviceAdmin'] },
   'centralRikmaMembers': { allow: ['serviceAdmin'] },
 
   // Planning boards (PLAN_PROJECT_PLANNING_BOARDS). Reads are done by project

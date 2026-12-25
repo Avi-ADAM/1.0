@@ -17019,6 +17019,46 @@ ${PROMO_DECISION_FIELDS}
     }
   }`,
 
+  // Reports themselves (PLAN_REPORTS): written by /api/report, read by /reports after its own
+  // check. A report carries its sender's address, so none of these is open to a user's token.
+  'createSiteReport': `mutation CreateSiteReport($type: ENUM_SITEREPORT_TYPE, $description: String, $page: String, $userId: String, $userName: String, $userEmail: String, $lang: String, $now: DateTime) {
+    createSiteReport(data: { type: $type, description: $description, page: $page, userId: $userId, userName: $userName, userEmail: $userEmail, lang: $lang, status: new, publishedAt: $now }) { data { id } }
+  }`,
+
+  'createSiteReportWithContext': `mutation CreateSiteReportWithContext($type: ENUM_SITEREPORT_TYPE, $description: String, $page: String, $userId: String, $userName: String, $userEmail: String, $lang: String, $now: DateTime, $context: JSON, $contextUntil: DateTime) {
+    createSiteReport(data: { type: $type, description: $description, page: $page, userId: $userId, userName: $userName, userEmail: $userEmail, lang: $lang, status: new, publishedAt: $now, context: $context, contextUntil: $contextUntil }) { data { id } }
+  }`,
+
+  'siteReportsList': `query SiteReportsList($limit: Int!) {
+    siteReports(sort: "createdAt:desc", pagination: { limit: $limit }) {
+      data { id attributes { type status description page createdAt } }
+    }
+  }`,
+
+  'siteReportFull': `query SiteReportFull($id: ID!) {
+    siteReport(id: $id) {
+      data { id attributes { type status description page lang userId userName userEmail createdAt context contextUntil } }
+    }
+  }`,
+
+  'siteReportsWithContext': `query SiteReportsWithContext($since: DateTime!) {
+    siteReports(filters: { createdAt: { gt: $since }, contextUntil: { notNull: true } }, sort: "createdAt:desc", pagination: { limit: 50 }) {
+      data { id attributes { userId createdAt context } }
+    }
+  }`,
+
+  'siteReportsPastContext': `query SiteReportsPastContext($now: DateTime!) {
+    siteReports(filters: { contextUntil: { lt: $now } }, pagination: { limit: 100 }) { data { id } }
+  }`,
+
+  'setSiteReportContext': `mutation SetSiteReportContext($id: ID!, $context: JSON!) {
+    updateSiteReport(id: $id, data: { context: $context }) { data { id } }
+  }`,
+
+  'clearSiteReportContext': `mutation ClearSiteReportContext($id: ID!) {
+    updateSiteReport(id: $id, data: { context: null, contextUntil: null }) { data { id } }
+  }`,
+
   // Members of a rikma, used to pick who a mirrored site report is filed by.
   // Deliberately tiny — this runs on a path that must not get expensive.
   'centralRikmaMembers': `query CentralRikmaMembers($pid: ID!) {

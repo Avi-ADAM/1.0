@@ -1,0 +1,24 @@
+{
+  "title": "反馈",
+  "one": "反馈 {{number}}",
+  "none": "还没有反馈。",
+  "member": "会员 {{id}}",
+  "guest": "访客",
+  "answerTo": "回复至",
+  "browser": "浏览器中发生的情况",
+  "server": "服务器的记录",
+  "serverNone": "服务器没有关于这些请求的记录。",
+  "serverNotYet": "服务器记录尚未添加。",
+  "until": "附件将于 {{date}} 删除。",
+  "type": {
+    "bug": "故障",
+    "feature": "改进建议",
+    "partnership": "合作",
+    "contact": "给团队的留言"
+  },
+  "status": {
+    "new": "新",
+    "in_review": "处理中",
+    "resolved": "已关闭"
+  }
+}

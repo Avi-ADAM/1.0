@@ -72,7 +72,9 @@ describe('buildTaskDescription', () => {
     expect(d).toContain('לא נשמר');
     expect(d).toContain('/lev');
     expect(d).toContain('משתמש רשום #45');
-    expect(d).toContain('dana@example.com');
+    // Every member reads a task; whom to answer is on the report's own page.
+    expect(d).toContain('ביקשו תשובה');
+    expect(d).not.toContain('dana');
   });
 
   it('says "guest" when there is no user id', () => {

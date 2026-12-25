@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Privacy policy",
     "title": "Your information, and what we do with it",
-    "updated": "Last updated: December 17, 2026",
+    "updated": "Last updated: December 25, 2026",
     "lede": "1lev1 is built on consent between partners. The same rule applies to your information: it is used to run your partnerships, it is shown to the people you work with, and it is not sold."
   },
   "short": {
@@ -29,7 +29,8 @@
     "li3": "What you create on the platform: rikmas, missions, tasks, resources, products, votes, conversation messages, wishes, and files you upload to a rikma's library.",
     "li4": "Work and money records: hours you log with a timer, their approvals, sales, profit splits and shares. These are records you keep together with your partners.",
     "li5": "Technical data: IP address, browser and device type, and server logs. Page visits are counted with aggregate analytics that do not build a profile of you.",
-    "li6": "If you turn them on: a push notification token, and the public keys of devices you pair with your account."
+    "li6": "If you turn them on: a push notification token, and the public keys of devices you pair with your account.",
+    "li7": "If you report a problem: what you wrote and, unless you unticked it, up to the last 10 minutes on the site: names of pages, actions and fields, error codes, your browser's version, and the server's records of those same actions. What you typed into fields is not included. The attachment is deleted after 90 days. Separately, an error that happens in your browser is sent to us by itself as one line, with no text and nothing that identifies you."
   },
   "agents": {
     "title": "AI assistants and the API",

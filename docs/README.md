@@ -136,6 +136,7 @@
 
 | מסמך | מה נשאר |
 | - | - |
+| [PLAN_REPORTS](./inprogress/PLAN_REPORTS.md) | דיווח על שגיאה בנוי: הודעה שקופצת, חלון מהבוט, רצף מהדפדפן ושורות השרת, ודף טיפול. נשאר דיווח על תוכן (שלב 3), אחרי שנבחר מי מטפל |
 | [PLAN_SECURITY_BASELINE](./inprogress/PLAN_SECURITY_BASELINE.md) | פערים מול ISO/IEC 27001. שלב 0 ושלב 1 בוצעו חלקית |
 | **[PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md)** | יציאה מסטראפי למנוע משלנו, SQL במכשיר, והתחברות. שלב 0 (מצב צל לקריאות) רץ בפרודקשן מ-2026-12-23; הקריאות, הכתיבות, ההתחברות והעותק שבמכשיר בנויים מאחורי מתגים וממתינים ל-deploy |
 | [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | **הוחלף** על ידי PLAN_OWN_DATA_LAYER. נשאר כתוכנית חלופית. P0 (4.26.2) הושלם |
