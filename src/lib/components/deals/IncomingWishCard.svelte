@@ -128,6 +128,7 @@
     {negotiation}
     pricingTrack={wish.pricingTrack ?? null}
     helpAmount={wish.helpAmount ?? null}
+    payers={wish.payers}
     onClose={() => (showOffer = false)}
     {onDone}
   />

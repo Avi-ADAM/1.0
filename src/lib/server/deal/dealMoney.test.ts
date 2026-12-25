@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+vi.mock('$lib/sheirut/pricingTracksFlag', () => ({ pricingTracksEnabled: () => true }));
+
 import { NotADealReceiverError, receiveDealMoney } from './dealMoney';
 
 /**
@@ -9,7 +11,12 @@ import { NotADealReceiverError, receiveDealMoney } from './dealMoney';
 
 const user = (id: string, n: string) => ({ data: { id, attributes: { username: n } } });
 
-function world(opts: { transfers?: any[]; partsConfirmed?: string[]; wish?: boolean } = {}) {
+const done = (id: string, uid: string, name: string, total: number, noofhours: number) => ({
+  id,
+  attributes: { name, finnished: true, hoursassinged: noofhours, perhour: total / noofhours, users_permissions_user: { data: { id: uid } }, finnished_missions: { data: [{ attributes: { total, noofhours } }] } }
+});
+
+function world(opts: { transfers?: any[]; partsConfirmed?: string[]; wish?: boolean; customers?: string[]; fixed?: boolean; closed?: boolean } = {}) {
   const calls: { qid: string; vars: any }[] = [];
   const transfers = opts.transfers ?? [
     { id: '40', attributes: { amount: 2750, senderconf: true, confirmed: false, usersend: { data: { id: '261' } }, userrecive: { data: { id: '258' } } } }
@@ -24,7 +31,7 @@ function world(opts: { transfers?: any[]; partsConfirmed?: string[]; wish?: bool
               id: '9',
               attributes: {
                 total: 2750,
-                users_permissions_users: { data: [{ id: '261' }] },
+                users_permissions_users: { data: (opts.customers ?? ['261']).map((id) => ({ id })) },
                 halukas: { data: transfers },
                 sales: { data: [] },
                 matanot: {
@@ -43,13 +50,14 @@ function world(opts: { transfers?: any[]; partsConfirmed?: string[]; wish?: bool
                     }
                   }
                 },
-                project: { data: { id: '92', attributes: { user_1s: { data: [{ id: '256' }, { id: '258' }] }, mesimabetahaliches: { data: [] } } } }
+                project: { data: { id: '92', attributes: { user_1s: { data: [{ id: '256' }, { id: '258' }] }, mesimabetahaliches: { data: opts.closed ? [done('90', '258', 'table', 2250, 15), done('91', '256', 'pc', 500, 2)] : [] } } } }
               }
             }
           }
         }
       };
     }
+    if (qid === '472sheirutPricingTracks' && opts.fixed) return { data: { sheiruts: { data: [{ id: '9', attributes: { pricingTrack: 'fixed' } }] } } };
     if (qid === '418dealPartsReceived') {
       return {
         data: {
@@ -132,6 +140,32 @@ describe('receiveDealMoney', () => {
     const out = await receiveDealMoney(w2.run, '9', '300');
     expect(out.transfers.map((t) => t.id)).toEqual(['42']);
     expect(out.part).toBeNull();
+  });
+
+  it('on a fixed price there are no parts: a provider who received the payment settles it', async () => {
+    const w = world({ fixed: true });
+    const out = await receiveDealMoney(w.run, '9', '258', { halukaId: '40' });
+    expect(out.transfers.map((t) => t.id)).toEqual(['40']);
+    expect(out.part).toBeNull();
+    await expect(receiveDealMoney(world({ fixed: true }).run, '9', '258', { requireProvider: true })).rejects.toThrow();
+  });
+
+  it('two customers: the receipt of one settles only theirs, and the part waits for the whole price', async () => {
+    const sent = (id: string, from: string, amount: number, confirmed: boolean) => ({
+      id,
+      attributes: { amount, senderconf: true, confirmed, usersend: { data: { id: from } }, userrecive: { data: { id: '258' } } }
+    });
+    const customers = ['261', '262'];
+    const first = world({ closed: true, customers, transfers: [sent('40', '261', 1750, false), sent('41', '262', 1000, false)] });
+    const a = await receiveDealMoney(first.run, '9', '258', { halukaId: '40' });
+    expect(a.transfers.map((t) => t.id)).toEqual(['40']);
+    expect(first.calls.filter((c) => c.qid === '71.6confirmHaluka').map((c) => c.vars.id)).toEqual(['40']);
+    expect(a.part).toBeNull();
+
+    const last = world({ closed: true, customers, transfers: [sent('40', '261', 1750, true), sent('41', '262', 1000, false)] });
+    const b = await receiveDealMoney(last.run, '9', '258', { halukaId: '41' });
+    expect(b.transfers.map((t) => t.id)).toEqual(['41']);
+    expect(b.part!.state.confirmed).toEqual(['258']);
   });
 
   it('a stranger, the customer, or a non-wish deal is refused', async () => {

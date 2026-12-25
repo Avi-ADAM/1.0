@@ -179,16 +179,21 @@ function buildParties(s: SaleData, kind: DealKind, t: TranslateFn): Party[] {
   const parties: Party[] = [];
   const myId = String(s.myid || '');
 
-  parties.push({
-    name:
-      String(s.customerId) === myId
-        ? `${s.customerName || t('deals.service.you')} ${t('deals.service.youCustomerSuffix')}`
-        : `${s.customerName || t('deals.service.customer')} ${t('deals.service.customerSuffix')}`,
-    initials: initials(s.customerName || t('deals.service.customer')),
-    role: kind === 'purchase' ? t('deals.service.roleYouCustomer') : t('deals.service.roleCustomerOfDeal'),
-    avatarStyle: pickAvatarStyle(String(s.customerId || s.customerName || 'c')),
-    status: 'active'
-  });
+  // Several people can pay for one deal: the one this view is about, then the others.
+  const first = String(s.customerId ?? '');
+  const others = (s.customers ?? []).filter((c) => c.id !== first);
+  for (const c of [{ id: first, username: s.customerName }, ...others]) {
+    const isMe = c.id === myId;
+    parties.push({
+      name: isMe
+        ? `${c.username || t('deals.service.you')} ${t('deals.service.youCustomerSuffix')}`
+        : `${c.username || t('deals.service.customer')} ${t('deals.service.customerSuffix')}`,
+      initials: initials(c.username || t('deals.service.customer')),
+      role: kind === 'purchase' && c.id === first ? t('deals.service.roleYouCustomer') : t('deals.service.roleCustomerOfDeal'),
+      avatarStyle: pickAvatarStyle(String(c.id || c.username || 'c')),
+      status: 'active'
+    });
+  }
 
   const members = Array.isArray((s as any).members) ? (s as any).members : [];
   for (const m of members) {

@@ -9,6 +9,7 @@
 import { buildDealLines, computeDealDue, type DealDue } from '$lib/sheirut/dealDue.js';
 import { readPartEntries } from '$lib/sheirut/partsReceived.js';
 import { PAYMENT_KEY_PREFIX } from '$lib/sheirut/splitCarriage.js';
+import type { CustomerPart } from '$lib/wish/payers.js';
 import { loadDealTrack } from './dealTrack.js';
 
 /** Every customer payment's `Sale.externalId` starts with this (`./paymentSale`). */
@@ -19,6 +20,8 @@ export type QidRunner = (qid: string, vars: Record<string, unknown>) => Promise<
 
 export interface LoadedDealDue extends DealDue {
   sheirutId: string;
+  /** The wish it was made of. */
+  ratsonId: string;
   /** `Sheirut.total` / `quant` — what the deal was agreed at, and for how many units. */
   dealTotal: number;
   quant: number;
@@ -27,6 +30,8 @@ export interface LoadedDealDue extends DealDue {
   memberIds: string[];
   /** The customer's transfers on this deal (`Haluka`s), as `../deal/dealMoney` confirms them. */
   transfers: DealTransfer[];
+  /** What each customer owes, when several pay for it (`$lib/server/wish/payerShares` adds it). */
+  customerParts?: CustomerPart[];
 }
 
 export interface DealTransfer {
@@ -89,6 +94,7 @@ export async function loadDealDue(run: QidRunner, sheirutId: string): Promise<Lo
       settled: sh.moneyTransfered === true
     }),
     sheirutId: String(node.id ?? sheirutId),
+    ratsonId: String(product.attributes.ratson.data.id),
     dealTotal: Number(sh.total) || 0,
     quant: Number(sh.quant) > 0 ? Number(sh.quant) : 1,
     projectId: project?.id != null ? String(project.id) : null,

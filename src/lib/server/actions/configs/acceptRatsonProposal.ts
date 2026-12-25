@@ -24,6 +24,8 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { requireOnePayer } from '$lib/server/wish/payers.js';
+import { passBuyers } from '$lib/server/wish/buyersSide.js';
 import { requestWishMissionConfig } from './requestWishMission.js';
 import { openingPrice, plainExcerpt } from '$lib/sheirut/quoteState';
 import { loadQuote, postToRequestChat } from '../../sheirut/quote.js';
@@ -114,10 +116,13 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   if (String(context.userId) !== wisherUserId) {
     throw new Error('Only the ratson owner may accept its proposals');
   }
-
   // …and only the version the volunteer put on the table: if the wisher countered,
   // she waits for the volunteer's answer rather than approving her own terms.
-  if (slotPath === 'volunteer') {
+  let joint = false;
+  let made = async () => {};
+  if (slotPath !== 'volunteer') {
+    await requireOnePayer(strapi, context, String(ratsonId), ratsonAttrs);
+  } else {
     const ref = {
       wisherIds: owners.map((o: any) => String(o.id)),
       proposerIds,
@@ -132,6 +137,15 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
           : "You countered the volunteer's terms — it is their turn to answer"
       );
     }
+    // Several may pay: it is approved once it is inside what all of them signed.
+    const passed = await passBuyers(
+      strapi,
+      context,
+      { ratsonId: String(ratsonId), proposalId: String(proposalId), round: st.round, attrs: ratsonAttrs, proposals: propsNodes },
+      { do: 'approve', silent: auto, ...coveredVersion(pa).version }
+    );
+    if ('held' in passed) return passed.held;
+    ({ joint, made } = passed);
   }
 
   const now = new Date().toISOString();
@@ -233,6 +247,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
             da: now,
             mes: auto
               ? `הצעת המתנדב/ת למשימה "${missionName}" אושרה אוטומטית — לא נענתה בזמן שנקבע למשאלה.`
+              : joint
+                ? `הצד המזמין בחר בהצעה למשימה "${missionName}".`
               : note
                 ? `בחרתי מתנדב/ת למשימה "${missionName}". ${note}`
                 : `בחרתי מתנדב/ת למשימה "${missionName}".`
@@ -244,6 +260,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
         console.warn('[acceptRatsonProposal] chat seed message failed:', err);
       }
     }
+
+    await made();
 
     // Notify the chosen volunteer. The action-level config targets the proposer
     // rikma, which a volunteer does not have, so dispatch explicitly. Fire & forget.

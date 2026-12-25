@@ -39,6 +39,12 @@
   "paidSoFar": "Payé jusqu’ici",
   "remaining": "Reste",
   "inTransit": "Envoyé, en attente de la confirmation des prestataires",
+  "payers": {
+    "title": "Qui paie quoi",
+    "you": "Votre part",
+    "waiting": "pas encore envoyé",
+    "sent": "envoyé"
+  },
   "pendingApproval": "En attente d’approbation",
   "paid": "Payé",
   "balance": "Solde",
@@ -148,6 +154,7 @@
   "negSentTitle": "Proposition envoyée",
   "negSentBody": "Le demandeur approuvera vos conditions ou en proposera d’autres. Vous serez prévenu.",
   "negWaiting": "Votre proposition a été envoyée — en attente de la réponse du demandeur",
+  "payersMany": "{{count}} personnes paient cela ensemble. Chacune ne doit que sa part.",
   "negApproveTheirs": "J’en suis - approuver ces conditions",
   "negError": "Impossible d’envoyer la proposition",
   "negDeadlineYou": "Vous avez jusqu’au {{when}} pour répondre — sans réponse, les conditions sur la table sont approuvées automatiquement",

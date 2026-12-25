@@ -3243,6 +3243,7 @@ These are the main content types in the Strapi backend.
 | `publishedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `ratson` | `Maybe<RatsonEntityResponse>` |
 | `role` | `Maybe<Enum_Ratsonshare_Role>` |
+| `signedVersion` | `Maybe<Scalars['String']['output']>` |
 | `status_share` | `Maybe<Enum_Ratsonshare_Status_Share>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `users_permissions_user` | `Maybe<UsersPermissionsUserEntityResponse>` |
@@ -8232,6 +8233,7 @@ Used for creating/updating content.
 | `publishedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `ratson` | `InputMaybe<Scalars['ID']['input']>` |
 | `role` | `InputMaybe<Enum_Ratsonshare_Role>` |
+| `signedVersion` | `InputMaybe<Scalars['String']['input']>` |
 | `status_share` | `InputMaybe<Enum_Ratsonshare_Status_Share>` |
 | `users_permissions_user` | `InputMaybe<Scalars['ID']['input']>` |
 

@@ -1375,6 +1375,7 @@
       });
       const out = await res.json();
       if (!out?.success) throw new Error(out?.error?.message || out?.error || $t('concierge.wp.err_action'));
+      if (out.data?.held) return void (await waitsForPayers());
       // Soft refresh — reload the page to pick up new server state.
       window.location.reload();
     } catch (err) {
@@ -1384,6 +1385,17 @@
       proposalBusy = { ...proposalBusy, [proposalId]: null };
     }
   }
+  /** Several pay, and it is outside what they signed: the supplier hears nothing yet (PLAN_GROUP_BUYERS §3). */
+  async function waitsForPayers() {
+    toast.info($t('concierge.neg_held'));
+    counterFor = null;
+    await invalidateAll();
+    boardDrawn += 1;
+  }
+  /** The plan's board keeps its own copy of the plan; one more draws it from what was just read. */
+  let boardDrawn = $state(0);
+  /** What the people who pay see of this offer; null when one person pays. */
+  const askOf = (proposalId) => PLAN?.board?.pay?.asks?.find((a) => a.id === String(proposalId)) ?? null;
   const acceptProposal = (id) => callProposalAction('acceptRatsonProposal', id);
   // There is no flat "no" to a stranger's proposal (C-10): a first-contact one can only be
   // hidden — nothing is decided and the provider is told nothing. One being negotiated is
@@ -1554,6 +1566,7 @@
       });
       const out = await res.json();
       if (!out?.success) throw new Error(out?.error?.message || $t('concierge.neg_error'));
+      if (out.data?.held) return void (await waitsForPayers());
       toast.success($t('concierge.neg_sent'));
       // Reload, like every other answer to a proposal, to pick up the new round.
       window.location.reload();
@@ -1835,7 +1848,7 @@
 {#snippet board()}
   <!-- The plan people fill in by its link, as its owner works on it (PLAN_LIVING_WISH C3). -->
   <PlanShell embedded id="plan">
-    {#key PLAN.board.key}
+    {#key `${PLAN.board.key}/${boardDrawn}`}
       <PlanBoard
         plan={PLAN.board}
         signedIn
@@ -2726,7 +2739,8 @@
                       </div>
                     {/if}
 
-                    {#if p.negotiation?.canCounter && p.negotiation.deadlineAt}
+                    {#if askOf(p.proposalId)?.held}<p class="neg-deadline">{$t('concierge.neg_held')}</p>{/if}
+                    {#if p.negotiation?.canCounter && p.negotiation.deadlineAt && (!askOf(p.proposalId) || askOf(p.proposalId).until)}
                       <p class="neg-deadline">
                         {$t(
                           p.negotiation.yourTurn

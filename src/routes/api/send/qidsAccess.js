@@ -1151,6 +1151,10 @@ export const qidsAccess = {
   '485vocabValues': { allow: ['serviceAdmin'] },
   '486backfillRatsons': { allow: ['serviceAdmin'] },
   '487backfillMaagadim': { allow: ['serviceAdmin'] },
+  '497wishPayers': { allow: ['serviceAdmin'] }, // $lib/server/wish/payers; others' ceilings
+  '498createWishPayer': { allow: ['serviceAdmin'] },
+  '499updateWishPayer': { allow: ['serviceAdmin'] },
+  '500wishPayerCounts': { allow: ['serviceAdmin'] }, // counts alone reach a supplier
   'mcpMyApplications': { allow: ['serviceAdmin'] }, // MCP listMyApplicationsTool; the tool passes the key owner
   'findableByAgentsFor': { allow: ['serviceAdmin'] }, // /me/settings/mcp loader, with locals.uid
   'valueNoticeSeenFor': { allow: ['serviceAdmin'] }, // /api/value-notice, with locals.uid

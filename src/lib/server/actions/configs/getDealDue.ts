@@ -10,22 +10,25 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { loadDealDue } from '$lib/server/sheirut/dealDue.js';
+import { dealPartsFor } from '$lib/server/wish/payerShares.js';
+import { owedBy } from '$lib/wish/payers.js';
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { sheirutId } = params as { sheirutId: string };
   if (!sheirutId) throw new Error('sheirutId is required');
 
-  const due = await loadDealDue(
+  const deal = await loadDealDue(
     (qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch),
     String(sheirutId)
   );
-  if (due) {
-    const me = String(context.userId);
-    if (!due.customerIds.includes(me) && !due.memberIds.includes(me)) {
+  const me = String(context.userId);
+  if (deal) {
+    if (!deal.customerIds.includes(me) && !deal.memberIds.includes(me)) {
       throw new Error('Only the customer of this deal and the members of its rikma can see what it costs');
     }
   }
 
+  const due = deal && owedBy(await dealPartsFor(deal, strapi, context.fetch), me);
   return { success: true, data: { due }, updateStrategy: { type: 'none' as const } };
 };
 

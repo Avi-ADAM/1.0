@@ -23,9 +23,23 @@ export type Basis = (typeof BASES)[number];
 export const WHO = ['anyone', 'skilled', 'licensed'] as const;
 export type Who = (typeof WHO)[number];
 
-/** answer = to a question; me = "I'm on it"; someone = "I know someone". */
-export const OFFER_KINDS = ['answer', 'me', 'someone'] as const;
+/** What fills a gap. answer = to a question; me = "I'm on it"; someone = "I know someone". */
+export const FILL_KINDS = ['answer', 'me', 'someone'] as const;
+/** What changes the list itself (C4): a row's name or price, taking it off, or a new one. */
+export const EDIT_KINDS = ['change', 'drop', 'add'] as const;
+export const OFFER_KINDS = [...FILL_KINDS, ...EDIT_KINDS] as const;
 export type OfferKind = (typeof OFFER_KINDS)[number];
+
+export const PLAN_GROUPS = ['wishQuestions', 'wishMissions', 'wishResources'] as const;
+export type PlanGroup = (typeof PLAN_GROUPS)[number];
+
+/** What a `change` or an `add` asks for. Only what differs from the row is kept. */
+export interface PlanProposal {
+  group?: PlanGroup;
+  label?: string;
+  low?: number;
+  high?: number;
+}
 
 /**
  * - `new`   — waiting for the owner; counted, never shown to others
@@ -36,9 +50,10 @@ export type OfferStatus = 'new' | 'in' | 'aside';
 
 export interface PlanOffer {
   id: string;
-  /** The key of the question or row it answers. */
+  /** The key of the question or row it answers. Empty for an `add` nobody put in yet. */
   gap: string;
   kind: OfferKind;
+  propose?: PlanProposal;
   text: string;
   /** First name, as they wrote it. */
   name: string;
@@ -48,6 +63,25 @@ export interface PlanOffer {
   /** Set when they were signed in. */
   uid?: string;
   status: OfferStatus;
+}
+
+/** A message in the conversation beside a row. Everyone with the link reads it. */
+export interface PlanTalk {
+  id: string;
+  gap: string;
+  name: string;
+  text: string;
+  at: string;
+  uid?: string;
+  /** Written by someone who edits the plan, so the page can say so. */
+  by?: 'owner' | 'editor';
+}
+
+/** Someone the owner chose to edit beside them. Their link stops working once they are off this list. */
+export interface PlanEditor {
+  id: string;
+  name: string;
+  at: string;
 }
 
 export interface PlanRange {
@@ -60,6 +94,24 @@ export interface PlanOption {
   note?: string;
 }
 
+/**
+ * An answer to a supplier that is outside what everyone who pays signed
+ * (docs/inprogress/PLAN_GROUP_BUYERS.md §2.3). It waits here, and the supplier knows nothing
+ * of it, until the signatures cover it. One for each proposal: a later answer replaces it.
+ */
+export interface PlanAsk {
+  /** The proposal it answers. */
+  id: string;
+  do: 'approve' | 'counter';
+  amount: number | null;
+  price: number | null;
+  track?: string;
+  note?: string;
+  /** The round it answers. Once the supplier moved, it answers nothing. */
+  round: number;
+  at: string;
+}
+
 export interface PlanMeta {
   v: 1;
   summary?: string;
@@ -70,6 +122,11 @@ export interface PlanMeta {
   /** The range when the plan was opened, so the page can say how far it narrowed. */
   first?: PlanRange;
   offers?: PlanOffer[];
+  talk?: PlanTalk[];
+  editors?: PlanEditor[];
+  asks?: PlanAsk[];
+  /** The range the people who helped were last told of, and when. */
+  told?: PlanRange & { at: string };
 }
 
 export const PLAN_LIMITS = {
@@ -86,5 +143,9 @@ export const PLAN_LIMITS = {
   offersPerGap: 20,
   offerText: 600,
   offerName: 40,
-  offerContact: 120
+  offerContact: 120,
+  talk: 300,
+  talkPerGap: 60,
+  talkText: 500,
+  editors: 10
 } as const;

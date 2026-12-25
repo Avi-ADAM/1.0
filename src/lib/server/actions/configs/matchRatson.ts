@@ -25,6 +25,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { requirePayers } from '$lib/server/wish/payers.js';
 import {
   bestNeedFor,
   labelOverlap,
@@ -261,6 +262,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (!owners.some((o: any) => String(o.id) === String(context.userId))) {
     throw new Error('Only the ratson owner may run matching on it');
   }
+  await requirePayers(strapi, context, String(ratsonId), ratAttrs);
 
   const wishFacts = wishFactsOf(ratAttrs);
 

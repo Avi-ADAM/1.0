@@ -1,5 +1,7 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { loadDealDue } from '$lib/server/sheirut/dealDue.js';
+import { dealPartsFor } from '$lib/server/wish/payerShares.js';
+import { owedBy } from '$lib/wish/payers.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const createSheirutHalukaHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -17,7 +19,9 @@ const createSheirutHalukaHandler: ActionExecutionHandler = async (params, contex
   // follow, so the split hands each of them exactly what was approved on their work. The
   // amount is the server's, not the browser's, and it exists only once every part of the
   // deal is closed: before that nobody knows it.
-  const owed = await loadDealDue((qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch), String(sheirutId));
+  const deal = await loadDealDue((qid, vars) => strapi.execute(qid, vars, context.jwt, context.fetch), String(sheirutId));
+  // Where several pay for it, each sends their own part.
+  const owed = deal && owedBy(await dealPartsFor(deal, strapi, context.fetch), String(userId));
   if (owed) {
     if (!owed.final) {
       throw new Error(

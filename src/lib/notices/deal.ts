@@ -16,6 +16,7 @@ import { isUrgent } from '$lib/digest/hubSummary.js';
 import type { DealOffersView } from '$lib/sheirut/dealOffers.js';
 import type { DealEditView } from '$lib/sheirut/dealEdit.js';
 import type { PartsView } from '$lib/sheirut/partsReceived.js';
+import { owedBy, type CustomerPart } from '$lib/wish/payers.js';
 import { figuresStamp, k, terms, term, txt, type Notice } from './types';
 
 export interface DealNoticeInput {
@@ -24,7 +25,7 @@ export interface DealNoticeInput {
   offers?: DealOffersView | null;
   edits?: DealEditView[] | null;
   /** `loadDealDue` — only what a notice reads. */
-  due?: { remaining: number; customerIds: string[] } | null;
+  due?: { remaining: number; customerIds: string[]; customerParts?: CustomerPart[] } | null;
   parts?: PartsView | null;
 }
 
@@ -105,7 +106,7 @@ export function dealNotices(input: DealNoticeInput, now: number = Date.now()): N
   }
 
   // ── What she still owes. Paying happens in the world, not in a tap. ──
-  const due = input.due;
+  const due = input.due && owedBy(input.due, me);
   if (due && due.remaining > 0 && due.customerIds.map(String).includes(me)) {
     const list = terms(term('amount', due.remaining));
     out.push({

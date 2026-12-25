@@ -13,6 +13,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { requirePayers } from '$lib/server/wish/payers.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -60,6 +61,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const owners = ratAttrs.users_permissions_users?.data ?? [];
   const isOwner = owners.some((o: any) => String(o.id) === String(context.userId));
   if (!isOwner) throw new Error('Only the wish owner may author an offer');
+  // Building the plan binds nobody; asking a person does.
+  if (targetUserId) await requirePayers(strapi, context, String(ratsonId), ratAttrs, { kind: 'resource', name, price: unitPrice * qty });
 
   const processId = ratAttrs.process?.data?.id ? String(ratAttrs.process.data.id) : null;
   const wishName = ratAttrs.name || 'משאלה';

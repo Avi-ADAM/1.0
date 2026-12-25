@@ -16,6 +16,7 @@ import { pluginQids } from './qidsPlugins.js';
 import { questionQids } from './qidsQuestions.js';
 import { ownAiKeyQids } from './qidsOwnAiKey.js';
 import { regaliaQids } from './qidsRegalia.js';
+import { payersQids } from './qidsPayers.js';
 
 // The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
 const TIMELINE_PERSON =
@@ -2507,6 +2508,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
         id
       }
     }
+    sheirut(id: $sheirutId) { data { id attributes { users_permissions_users { data { id } } } } }
   }`,
 
   "66getProjectsCount": `query GetProjectsCount {
@@ -19881,7 +19883,8 @@ ${PROMO_DECISION_FIELDS}
   ...pluginQids,
   ...questionQids,
   ...ownAiKeyQids,
-  ...regaliaQids
+  ...regaliaQids,
+  ...payersQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for

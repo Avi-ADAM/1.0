@@ -33,8 +33,12 @@ export const EVENTS = Object.freeze({
   plan_ask: ['gap', 'how'],
   /** The page was opened; `gap` = through a link to one gap. */
   plan_open: ['gap', 'guest'],
-  /** An answer or an offer was sent. */
+  /** An answer or an offer was sent; `gap: 'list'` = a change to the list itself. */
   plan_answer: ['gap', 'guest'],
+  /** Someone wrote in the conversation beside a row. */
+  plan_talk: ['guest'],
+  /** Someone who pays for it with others signed, left, or was gone on without. */
+  plan_pay: ['step'],
   /** The last thing missing was filled in. */
   plan_ready: [],
   /** Left /hascama for the extended agreement on agreement.1lev1.com. */

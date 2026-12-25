@@ -8,23 +8,30 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/server/concierge/rikmaPicture.js', () => ({ resolveRikmaPictureId: async () => null }));
+const told = vi.hoisted(() => vi.fn());
+vi.mock('$lib/server/wishPlan/tell.js', async (real) => ({ ...(await real<object>()), planTeller: () => told }));
 
 import type { ActionExecutionHandler } from '../types';
 import { acceptWishOfferConfig } from './acceptWishOffer';
 import { materializeWishConfig } from './materializeWish';
 import { requestWishMissionConfig } from './requestWishMission';
 import { requestWishResourceConfig } from './requestWishResource';
+import { buyersVersion } from '$lib/server/wish/payers';
 
 const WISHER = '10';
 const BUILDER = '20';
 const LENDER = '21';
+const NEIGHBOUR = '11';
 const WEAVE = '300';
+/** The wish, planned together: whoever pays joined by the plan's link. */
+const WISH = { name: 'חתונה בחצר', ai_meta: { plan: { session: '9', taken: [], off: [] } } };
 const rel = (id: unknown, attributes: any = {}) => ({ data: id == null ? null : { id: String(id), attributes } });
 
 function world() {
   let next = 100;
   const t = { pendm: {}, pmash: {}, missionLine: {}, resourceLine: {}, proposal: {} } as Record<string, Record<string, any>>;
-  const made = { missions: [] as any[], acts: [] as any[], sps: [] as any[], maaps: [] as any[], members: [] as string[] };
+  const made = { missions: [] as any[], acts: [] as any[], sps: [] as any[], maaps: [] as any[], members: [] as string[], deals: [] as any[] };
+  const payers: { userId: string; ceiling: number; signed: string }[] = [];
   const add = (table: string, row: any) => {
     const id = String(next++);
     t[table][id] = { ...row };
@@ -62,7 +69,7 @@ function world() {
       case '105queryRatsonWithProposals':
         return {
           data: {
-            ratson: rel('16', { name: 'חתונה בחצר', status_ratson: 'negotiating', users_permissions_users: { data: [{ id: WISHER }] }, derivedComplexMatanot: rel('7') }),
+            ratson: rel('16', { ...WISH, status_ratson: 'negotiating', users_permissions_users: { data: [{ id: WISHER }] }, derivedComplexMatanot: rel('7') }),
             ratsonProposals: {
               data: Object.entries(t.proposal).map(([id, p]) => ({ id, attributes: { ...p, proposer_users: { data: p.proposer_users.map((u: string) => ({ id: u })) } } }))
             }
@@ -105,7 +112,19 @@ function world() {
         return answer('createSheirutpend', '42');
       case '72getSheirutpendById':
         return { data: { sheirutpend: rel('42', { price: 900, total: 900, quant: 1, matanots: { data: [{ id: '7', attributes: product() }] } }) } };
+      case '497wishPayers':
+        return {
+          data: {
+            ratsonShares: {
+              data: payers.map((p, i) => ({
+                id: String(800 + i),
+                attributes: { maxContribution: p.ceiling, signedVersion: p.signed, users_permissions_user: rel(p.userId, { username: `u${p.userId}` }) }
+              }))
+            }
+          }
+        };
       case '87createSheirut':
+        made.deals.push(v.data ?? v);
         return answer('createSheirut', '77');
       case '139createMesimabetahalich':
         made.missions.push(v.data);
@@ -125,7 +144,7 @@ function world() {
   });
   const run = async (cfg: any, params: any, userId: string) =>
     ((await (cfg.graphqlOperation as ActionExecutionHandler)(params, { userId, jwt: 'j', fetch: undefined, lang: 'he' } as any, { strapi: { execute } } as any)) as any).data;
-  return { t, made, run };
+  return { t, made, run, payers };
 }
 
 describe('closing a wish opens the work its providers agreed to', () => {
@@ -162,5 +181,36 @@ describe('closing a wish opens the work its providers agreed to', () => {
     await expect(w.run(materializeWishConfig, { ratsonId: '16' }, WISHER)).rejects.toThrow();
     expect(w.made.missions).toEqual([]);
     expect(w.made.members).toEqual([]);
+  });
+
+  // 900 in all: 6 hours at 100, and 30 chairs at 10.
+  describe('when two people pay for it', () => {
+    const signed = buyersVersion(WISH);
+    beforeEach(async () => {
+      told.mockClear();
+      const m = await w.run(requestWishMissionConfig, mission, WISHER);
+      const r = await w.run(requestWishResourceConfig, resource, WISHER);
+      await w.run(acceptWishOfferConfig, { ratsonId: '16', proposalId: m.proposalId }, BUILDER);
+      await w.run(acceptWishOfferConfig, { ratsonId: '16', proposalId: r.proposalId }, LENDER);
+    });
+
+    it('both are its customers, and the one who did not close it hears', async () => {
+      w.payers.push({ userId: NEIGHBOUR, ceiling: 400, signed }, { userId: WISHER, ceiling: 500, signed });
+      await w.run(materializeWishConfig, { ratsonId: '16' }, WISHER);
+      expect(w.made.deals).toHaveLength(1);
+      expect(w.made.deals[0].users_permissions_users).toEqual([WISHER, NEIGHBOUR]);
+      expect(told).toHaveBeenCalledWith(expect.objectContaining({ what: 'closed', uids: [NEIGHBOUR], path: '/deals/77' }));
+    });
+
+    it.each([
+      ['their ceilings do not reach the price', 399, signed, { waiting: 0, short: 1 }],
+      ['one signed another version', 400, 'b1:older', { waiting: 1 }]
+    ])('nothing is created while %s', async (_why, ceiling, version, details) => {
+      w.payers.push({ userId: WISHER, ceiling: 500, signed }, { userId: NEIGHBOUR, ceiling, signed: version });
+      await expect(w.run(materializeWishConfig, { ratsonId: '16' }, WISHER)).rejects.toMatchObject({ code: 'PAYERS_NOT_READY', details });
+      expect(w.made.deals).toEqual([]);
+      expect(w.made.members).toEqual([]);
+      expect(w.made.missions).toEqual([]);
+    });
   });
 });

@@ -19,7 +19,7 @@ export async function WishProposal(id: string | number, taid: string | number, f
       fetch,
       runAction: async (key, params, userId) => {
         const res = await actionService.executeAction(key, params, serviceContext(userId, fetch));
-        return { success: !!res.success, error: (res as any).error };
+        return { success: !!res.success, error: (res as any).error, held: !!(res as any).data?.held };
       },
       closeClock: async (t) => {
         await SendToAdmin(`mutation { updateTimegrama(id: ${t}, data: { done: true }) { data { id } } }`, env.ADMINMONTHER);

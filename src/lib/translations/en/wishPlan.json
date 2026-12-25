@@ -45,8 +45,8 @@
     "taken": "{{name}} is on it",
     "found": "Someone was found through the concierge",
     "answered": "There is already an offer for this row, so it is renamed or removed only on the request's page.",
-    "waiting1": "One answer is waiting for the organisers",
-    "waitingMany": "{{count}} answers are waiting for the organisers"
+    "waiting1": "One suggestion is waiting for the organisers",
+    "waitingMany": "{{count}} suggestions are waiting for the organisers"
   },
   "who": {
     "skilled": "Needs experience",
@@ -62,7 +62,9 @@
     "answer": "I have an answer",
     "me": "I'm on it",
     "someone": "I know someone",
-    "ask": "Ask someone"
+    "ask": "Ask someone",
+    "change": "Suggest a change",
+    "drop": "Suggest taking it off"
   },
   "form": {
     "answerLabel": "The answer",
@@ -75,7 +77,9 @@
     "send": "Send to the organisers",
     "cancel": "Cancel",
     "sent": "Thank you. It is waiting for the organisers.",
-    "own": "Start a plan of my own"
+    "own": "Start a plan of my own",
+    "changeLabel": "Why? (optional)",
+    "dropLabel": "Why can it go?"
   },
   "err": {
     "text": "The text is missing.",
@@ -85,7 +89,10 @@
     "gone": "This row is no longer in the plan. Refresh the page.",
     "limited": "Too many tries. Wait a little and try again.",
     "failed": "That was not saved. Try again.",
-    "copy": "Copying did not work. Select the text and copy it."
+    "copy": "Copying did not work. Select the text and copy it.",
+    "label": "A name is missing.",
+    "same": "Nothing has changed yet.",
+    "talkFull": "This conversation is full."
   },
   "ask": {
     "title": "The message, change it as you like",
@@ -97,6 +104,29 @@
     "copy": "Copy",
     "copied": "Copied",
     "close": "Close"
+  },
+  "offer": {
+    "me": "I'm on it",
+    "someone": "I know someone",
+    "change": "Suggests a change",
+    "drop": "Suggests taking it off",
+    "add": "Suggests adding",
+    "doChange": "Change it to this",
+    "additions": "What people suggest adding",
+    "addTitle": "Is something missing?",
+    "addLead": "You can suggest a question, some work or a thing to bring. The organisers decide what goes in.",
+    "waiting1": "One addition is waiting for the organisers",
+    "waitingMany": "{{count}} additions are waiting for the organisers"
+  },
+  "talk": {
+    "open": "Talk about it",
+    "count": "Conversation ({{count}})",
+    "label": "What do you want to say?",
+    "public": "Everyone with the link to the plan reads this.",
+    "send": "Send",
+    "remove": "Remove",
+    "owner": "organiser",
+    "editor": "editor"
   },
   "owner": {
     "share": "Send the whole plan",
@@ -138,6 +168,61 @@
     "nothingLeft": "The plan has nothing to do or bring yet.",
     "close": "Close the link",
     "closeSure": "Once closed, nobody can open this plan again, you included. Close it?"
+  },
+  "editors": {
+    "title": "Who edits with you",
+    "lead": "Whoever you add gets a link of their own and changes the rows without waiting for a yes. Taking suggestions in, choosing a way, publishing and closing stay yours alone.",
+    "add": "Add an editor",
+    "copy": "Copy their link",
+    "copied": "Copied. Whoever gets this link can edit.",
+    "remove": "Stop editing",
+    "you": "{{name}}, you can change the rows here. Only the organisers take suggestions in, publish and close.",
+    "paused": "The request is already published, so only the organisers change it. You can suggest changes from here."
+  },
+  "pay": {
+    "title": "Paying together",
+    "openLead": "Buying this with other people? Everyone who pays signs what is bought and the most they would pay. Suppliers are asked only after everyone signed.",
+    "open": "Open it for paying together",
+    "onlyYou": "So far only you pay. Send the link to this page to whoever pays with you; they join here.",
+    "one": "One person pays for this so far.",
+    "many": "{{count}} people pay for this together.",
+    "signedOf": "Signed what is written here now: {{signed}} of {{count}}.",
+    "ready": "Everyone signed and the amounts are enough. Suppliers can be asked.",
+    "readyNoPrice": "Everyone signed, and suppliers can be asked. There is no estimate yet, so the amounts are checked against the price before anything is closed.",
+    "short": "{{amount}} is missing to reach the high estimate. Someone can raise their amount, another person can join, or a row can come off.",
+    "yourMax": "Your most: {{amount}}.",
+    "partYou": "Your part of the high estimate: {{amount}}.",
+    "partJoin": "An equal part of the high estimate, if you join: {{amount}}.",
+    "join": "Join in paying",
+    "account": "Signing needs an account.",
+    "what": "What you sign",
+    "whatRows": "Every row on this page, with its hours and quantities.",
+    "when": "When",
+    "where": "Where",
+    "online": "Online",
+    "max": "The most I will pay",
+    "maxHint": "The others do not see this amount.",
+    "maxHintOwner": "The others do not see this amount. If you only organise it, write 0.",
+    "note": "Signing is not a payment, and you can leave until the deal with the suppliers is closed.",
+    "sign": "Sign",
+    "signOpen": "Sign and open",
+    "changed": "What is bought changed since you signed. Go over it and sign again.",
+    "edit": "Change my amount",
+    "leave": "Leave the shared payment",
+    "leaveSure": "Leave the shared payment? You can join again by signing.",
+    "close": "Close the shared payment",
+    "closeSure": "Close the shared payment? The request goes on with one payer.",
+    "has": "Signed",
+    "waits": "Waiting for a signature",
+    "without": "Go on without them",
+    "withoutSure": "Go on without {{name}}? They will be told, and can join again by signing.",
+    "err": {
+      "ceiling": "Write an amount above zero.",
+      "changed": "What is bought changed while you were reading. Go over it and try again.",
+      "full": "There are many payers already, and no more can be added.",
+      "notAlone": "Others still pay for it, so it cannot be closed.",
+      "signed": "They signed already, so you cannot go on without them."
+    }
   },
   "agent": {
     "title": "Answer through an AI agent",
@@ -184,5 +269,31 @@
     "lead": "This is the wish's own list. Anyone with the link can answer and offer, and you decide what goes in.",
     "rest": "The rows in the plan",
     "closeSure": "Once it is closed, nobody can open the link. The list stays in the wish. Close it?"
+  },
+  "suppliers": {
+    "title": "Suppliers waiting for your answer",
+    "offer": "A supplier’s offer",
+    "hours": "{{count}} hours",
+    "quantity": "Quantity: {{count}}",
+    "inside": "This is inside what you signed, so an answer from any of you goes out at once.",
+    "until": "Without an answer by {{when}}, it is approved.",
+    "short": "{{amount}} is missing beyond the amounts you set.",
+    "unsigned": "Not everyone who pays signed what is bought now.",
+    "outside": "An answer goes to the supplier only once the signatures cover it, and silence is not a yes.",
+    "part": "With it, your part of the whole purchase is up to {{amount}}.",
+    "heldApprove": "Your side approved it.",
+    "heldCounter": "Your side proposed: {{terms}}.",
+    "heldWaits": "The supplier does not know yet. It goes out by itself once the signatures cover it.",
+    "approve": "Approve",
+    "counter": "Propose another version",
+    "raise": "Raise my amount",
+    "hoursLabel": "Hours",
+    "quantityLabel": "Quantity",
+    "priceLabel": "Price",
+    "why": "Why? The supplier will read this",
+    "send": "Send",
+    "sent": "The answer went to the supplier.",
+    "same": "These are the same terms. To keep them, approve.",
+    "moved": "Someone already answered the supplier, or the offer changed. This is how it stands now."
   }
 }

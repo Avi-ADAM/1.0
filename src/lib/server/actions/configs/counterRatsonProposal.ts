@@ -19,6 +19,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { offeredToBuyers, passBuyers } from '$lib/server/wish/buyersSide.js';
 import {
   isTurnOf,
   otherParty,
@@ -91,6 +92,19 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   if (refusal && !(refusal === 'same' && trackChanged)) throw new Error(REFUSALS[refusal]);
   const next = resolveVersion(p.version, proposed);
 
+  // Several may pay: the provider sees it only as the position of all of them.
+  let made = async () => {};
+  if (party === 'wisher') {
+    const passed = await passBuyers(
+      strapi,
+      context,
+      { ratsonId: String(ratsonId), proposalId: String(proposalId), round: p.standing.round, attrs: p.ratsonAttrs, proposals: p.nodes },
+      { do: 'counter', ...next, note, track: trackChanged ? nextTrack : null }
+    );
+    if ('held' in passed) return passed.held;
+    made = passed.made;
+  }
+
   const covered =
     p.slot.kind === 'mission'
       ? {
@@ -139,6 +153,9 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 
   // The other side's time to answer starts now (the wish's pace, 48 h unless its owner chose otherwise).
   await armProposalClock(strapi, context, { proposalId: String(proposalId), ratsonId: String(ratsonId) });
+
+  if (party === 'wisher') await made();
+  else await offeredToBuyers(strapi, context, p.ratsonAttrs, String(ratsonId), String(proposalId));
 
   // The other side: the ball is theirs.
   const toParty = otherParty(party);

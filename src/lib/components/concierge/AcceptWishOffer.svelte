@@ -52,6 +52,7 @@
     negotiation = null,
     pricingTrack = null,
     helpAmount = null,
+    payers = 1,
     onClose,
     onDone
   }: {
@@ -65,6 +66,8 @@
     pricingTrack?: PricingTrack | null;
     /** A request for help: what she can pay for the whole wish, below this part (PLAN_DEAL_PRICING_TRACKS §5). */
     helpAmount?: number | null;
+    /** How many people pay for it together (PLAN_GROUP_BUYERS §6). */
+    payers?: number;
     onClose?: () => void;
     onDone?: (result: { accepted: boolean }) => void;
   } = $props();
@@ -233,7 +236,10 @@
         </div>
       {/if}
 
-      {#if deadlineText}
+      {#if payers > 1}<p class="ofr-payers">{$tr('deals.payersMany', { count: payers })}</p>{/if}
+      <!-- Of several who pay, silence says yes only inside what all of them signed. That is
+           between them, so no time is promised here. -->
+      {#if deadlineText && (myTurn || payers < 2)}
         <!-- Silence is consent, at the pace of the wish: say when it answers. -->
         <p class="ofr-deadline">
           {$tr(myTurn ? 'deals.negDeadlineYou' : 'deals.negDeadlineThem', { when: deadlineText })}
@@ -455,6 +461,7 @@
     border-radius: 10px;
   }
   .ofr-neg-log p { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--tm, #9a8f80); }
+  .ofr-payers { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; }
   .ofr-deadline { margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--tm, #9a8f80); }
   .ofr-waiting { margin: 0 0 6px; font-size: 13.5px; color: var(--gold-l, #e8d59a); }
   .ofr-changed {

@@ -3,7 +3,7 @@
    * A living wish as everyone with the link sees it (docs/inprogress/PLAN_LIVING_WISH.md):
    * what is missing first, then what is known. The owner has the same page with
    * the answers that came and the tools to take them in, inside the wish's own page
-   * once there is one (`wish`).
+   * once there is one (`wish`). Someone the owner chose edits the rows here too.
    */
   import { onMount, tick, untrack } from 'svelte';
   import { afterNavigate, replaceState } from '$app/navigation';
@@ -14,10 +14,13 @@
   import { track } from '$lib/analytics/track.js';
   import { formatMoney, intlLocale } from '$lib/money/format.js';
   import { missingParts, narrowed, type OpenedPlan } from '$lib/wishPlan/view.js';
-  import type { PlanRange } from '$lib/wishPlan/types.js';
+  import type { PlanGroup, PlanRange } from '$lib/wishPlan/types.js';
   import type { PlanOp } from '$lib/wishPlan/ops.js';
-  import { planCall, readHash, recallManage, rememberManage, type Prefill } from '$lib/wishPlan/client.js';
+  import { planCall, readHash, recallKey, rememberKey, type PayMove, type Prefill } from '$lib/wishPlan/client.js';
+  import PlanEditors from './PlanEditors.svelte';
   import PlanGap from './PlanGap.svelte';
+  import PlanOffers from './PlanOffers.svelte';
+  import PlanPayers from './PlanPayers.svelte';
   import AskSomeone from './AskSomeone.svelte';
 
   interface Props {
@@ -36,19 +39,27 @@
 
   // The page owns the plan from here: every answer and edit returns the new one.
   let plan = $state.raw(untrack(() => opened));
-  let manage = $state<string | null>(null);
+  /** What this browser may edit with, beyond being signed in: `m` = the plan's own key, `e` = an editor's. */
+  let keys = $state.raw<{ m: string | null; e: string | null }>({ m: null, e: null });
   let prefill = $state.raw<Prefill | null>(null);
   /** The hash is read in the browser only; the gaps are drawn again once it is. */
   let ready = $state(false);
   let busy = $state(false);
   let askAll = $state(false);
-  let adding = $state<'' | 'wishQuestions' | 'wishMissions' | 'wishResources'>('');
+  let adding = $state<'' | PlanGroup>('');
   let newLabel = $state('');
+  let newBy = $state(untrack(() => me));
+  let website = $state('');
+  let addError = $state('');
+  let addSent = $state(false);
   let restOpen = $state(false);
   let newWhy = $state('');
 
   const v = $derived(plan.view);
   const owner = $derived(plan.role === 'owner');
+  const edits = $derived(owner || plan.role === 'editor');
+  const myName = $derived(plan.editor?.name || me);
+  const additions = $derived(v.additions.offers ?? []);
   const path = $derived(`/plan/${plan.key}`);
   const openQuestions = $derived(v.questions.filter((q) => !q.answer));
   const known = $derived(v.questions.filter((q) => q.answer));
@@ -76,7 +87,7 @@
     if (wish) {
       ready = true;
       // From the message about an answer. The row may be folded, where no scroll reaches it.
-      const at = /^#(gap-\w+)$/.exec(location.hash)?.[1];
+      const at = /^#(gap-\w+|plan-pay)$/.exec(location.hash)?.[1];
       if (!at) return;
       restOpen = true;
       await tick();
@@ -85,21 +96,32 @@
     }
     const fromLink = readHash(location.hash);
     if (location.hash) replaceState(location.pathname + location.search, page.state);
-    if (fromLink.manage) rememberManage(plan.key, fromLink.manage);
-    manage = fromLink.manage ?? recallManage(plan.key);
+    if (fromLink.manage) rememberKey('m', plan.key, fromLink.manage);
+    if (fromLink.edit) rememberKey('e', plan.key, fromLink.edit);
+    keys = { m: fromLink.manage ?? recallKey('m', plan.key), e: fromLink.edit ?? recallKey('e', plan.key) };
     prefill = fromLink.prefill;
+    // Something to add belongs to no row: its form is at the foot of the page.
+    if (prefill?.kind === 'add' && plan.role === 'guest') {
+      adding = prefill.group ?? 'wishQuestions';
+      newLabel = prefill.label ?? '';
+      newWhy = prefill.text;
+    }
     ready = true;
     track('plan_open', { gap: !!gap, guest: !signedIn });
 
-    if (manage && plan.role !== 'owner') {
-      const r = await planCall({ op: 'open', k: plan.key, m: manage });
-      // Kept in an account meanwhile, or expired: the key opens nothing any more.
-      if (r.ok && r.plan.role === 'owner') plan = r.plan;
-      else if (r.ok) rememberManage(plan.key, (manage = null));
+    if ((keys.m || keys.e) && plan.role !== 'owner') {
+      const r = await planCall({ op: 'open', k: plan.key, ...keys });
+      if (r.ok) {
+        plan = r.plan;
+        // Kept in an account meanwhile, or taken off the list: the key opens nothing any more.
+        if (keys.m && r.plan.role !== 'owner') rememberKey('m', plan.key, null);
+        if (keys.e && !r.plan.editor) rememberKey('e', plan.key, null);
+        keys = { m: r.plan.role === 'owner' ? keys.m : null, e: r.plan.editor ? keys.e : null };
+      }
     }
-    if (gap) {
+    if (gap || prefill?.kind === 'add') {
       await tick();
-      document.getElementById(`gap-${gap}`)?.scrollIntoView({ block: 'center' });
+      document.getElementById(gap ? `gap-${gap}` : 'plan-add')?.scrollIntoView({ block: 'center' });
     }
   });
 
@@ -115,32 +137,56 @@
     // Back from the message they sent, or from another tab: what changed meanwhile.
     const again = async () => {
       if (document.visibilityState !== 'visible' || busy) return;
-      const r = await planCall({ op: 'open', k: plan.key, m: manage });
-      if (r.ok && r.plan.version > plan.version) plan = r.plan;
+      const r = await planCall({ op: 'open', k: plan.key, ...keys });
+      // A signature does not change the plan itself.
+      if (r.ok && (r.plan.version > plan.version || JSON.stringify(r.plan.pay) !== JSON.stringify(plan.pay))) plan = r.plan;
     };
     document.addEventListener('visibilitychange', again);
     return () => document.removeEventListener('visibilitychange', again);
   });
 
-  const why = (reason?: string) => (['text', 'name', 'contact', 'full', 'gone', 'limited'].includes(reason ?? '') ? reason! : 'failed');
+  const why = (reason?: string) => (['text', 'name', 'contact', 'full', 'gone', 'limited', 'label', 'same', 'talkFull'].includes(reason ?? '') ? reason! : 'failed');
 
-  async function offer(key: string, o: { kind: string; text: string; name: string; contact: string; website: string }): Promise<string | null> {
+  async function offer(key: string, o: { kind: string; text: string; name: string; contact?: string; website: string; propose?: unknown }): Promise<string | null> {
     busy = true;
-    const r = await planCall({ op: 'answer', k: plan.key, gap: key, lang: $locale, ...o });
+    const r = await planCall({ op: 'answer', k: plan.key, ...keys, gap: key, lang: $locale, ...o });
     busy = false;
     if (!r.ok) return why(r.reason);
     if (r.view) plan = { ...plan, view: r.view, version: plan.version + 1 };
-    track('plan_answer', { gap: o.kind === 'answer' ? 'answer' : 'hands', guest: !signedIn });
+    track('plan_answer', { gap: o.kind === 'answer' ? 'answer' : o.kind === 'me' || o.kind === 'someone' ? 'hands' : 'list', guest: !signedIn });
+    return null;
+  }
+
+  async function sayOn(key: string, m: { text: string; name: string; website: string }): Promise<string | null> {
+    busy = true;
+    const r = await planCall({ op: 'say', k: plan.key, ...keys, gap: key, lang: $locale, ...m });
+    busy = false;
+    if (!r.ok) return why(r.reason);
+    if (r.plan) plan = r.plan;
+    track('plan_talk', { guest: !signedIn });
+    return null;
+  }
+
+  async function pay(move: PayMove): Promise<string | null> {
+    busy = true;
+    const r = await planCall({ op: 'pay', k: plan.key, lang: $locale, ...move });
+    // Refused: what they read is not what it is any more.
+    const now = r.ok ? r : await planCall({ op: 'open', k: plan.key, ...keys });
+    busy = false;
+    if (now.ok) plan = now.plan;
+    if (!r.ok) return r.reason ?? 'failed';
+    track('plan_pay', { step: move.step });
+    onchange?.(false);
     return null;
   }
 
   async function run(ops: PlanOp[]): Promise<boolean> {
     busy = true;
     const wasReady = v.ready;
-    const r = await planCall({ op: 'edit', k: plan.key, m: manage, ops, expectedVersion: plan.version });
+    const r = await planCall({ op: 'edit', k: plan.key, ...keys, ops, expectedVersion: plan.version });
     busy = false;
     if (!r.ok) {
-      toast.error($t('wishPlan.err.failed'));
+      toast.error($t(r.reason === 'notOwner' ? 'wishPlan.editors.paused' : 'wishPlan.err.failed'));
       return false;
     }
     plan = r.plan;
@@ -150,12 +196,21 @@
     }
     if (plan.view.ready && !wasReady) track('plan_ready');
     if (r.applied > 0) onchange?.(false);
+    else toast.error($t(r.rejected?.[0]?.reason === 'committed' ? 'wishPlan.gap.answered' : 'wishPlan.err.failed'));
     return r.applied > 0;
   }
 
   async function add(e: SubmitEvent) {
     e.preventDefault();
     if (!adding) return;
+    if (!edits) {
+      const failed = await offer('', { kind: 'add', text: newWhy, name: newBy, website, propose: { group: adding, label: newLabel, low: prefill?.low, high: prefill?.high } });
+      addError = failed ? $t(`wishPlan.err.${failed}`) : '';
+      if (failed) return;
+      addSent = true;
+      newLabel = newWhy = adding = '';
+      return;
+    }
     if (await run([{ op: 'add', group: adding, label: newLabel, why: newWhy, spec: { importance: 'must' } }])) {
       newLabel = '';
       newWhy = '';
@@ -165,11 +220,12 @@
 
   async function keep() {
     busy = true;
-    const r = await planCall({ op: 'keep', k: plan.key, m: manage });
+    const r = await planCall({ op: 'keep', k: plan.key, m: keys.m });
     busy = false;
     if (!r.ok) return void toast.error($t('wishPlan.err.failed'));
     plan = r.plan;
-    rememberManage(plan.key, (manage = null));
+    rememberKey('m', plan.key, null);
+    keys = { ...keys, m: null };
     toast.success($t('wishPlan.owner.kept'));
   }
 
@@ -183,7 +239,7 @@
 
   async function close() {
     if (!confirm($t(wish ? 'wishPlan.inWish.closeSure' : 'wishPlan.owner.closeSure'))) return;
-    const r = await planCall({ op: 'close', k: plan.key, m: manage });
+    const r = await planCall({ op: 'close', k: plan.key, m: keys.m });
     if (r.ok && wish) onchange?.(true);
     else if (r.ok) await goToPath('/plan/new');
     else toast.error($t('wishPlan.err.failed'));
@@ -195,9 +251,9 @@
     {#each items as g (`${g.key}${ready}`)}
       <PlanGap
         gap={g}
-        {owner}
+        {edits}
         {signedIn}
-        {me}
+        me={myName}
         title={v.title}
         {path}
         currency={v.currency}
@@ -206,9 +262,44 @@
         {busy}
         onoffer={(o) => offer(g.key, o)}
         onops={run}
+        onsay={(m) => sayOn(g.key, m)}
+        onunsay={owner ? (id) => void run([{ op: 'unsay', id }]) : undefined}
       />
     {/each}
   </ul>
+{/snippet}
+
+{#snippet payers(p: NonNullable<OpenedPlan['pay']>)}
+  <PlanPayers pay={p} currency={v.currency} {owner} {signedIn} {signup} {login} {busy} onstep={pay} />
+{/snippet}
+
+{#snippet addForm()}
+  <form onsubmit={add}>
+    <label><span>{$t(adding === 'wishQuestions' ? 'wishPlan.owner.addQuestion' : adding === 'wishMissions' ? 'wishPlan.owner.addWork' : 'wishPlan.owner.addThing')}</span>
+      <input dir="auto" maxlength="200" minlength="2" required bind:value={newLabel} /></label>
+    <label><span>{$t('wishPlan.owner.why')}</span><input dir="auto" maxlength="300" bind:value={newWhy} /></label>
+    {#if !edits}
+      <label><span>{$t('wishPlan.form.name')}</span><input dir="auto" autocomplete="given-name" maxlength="40" required bind:value={newBy} /></label>
+      <!-- Left empty by people; filled by the scripts that fill everything. -->
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" bind:value={website} />
+      {#if addError}<p class="warn" role="alert">{addError}</p>{/if}
+    {/if}
+    <div class="row">
+      <button class="btn small" disabled={busy}>{$t(edits ? 'wishPlan.owner.add' : 'wishPlan.form.send')}</button>
+      <button type="button" class="link-btn" onclick={() => (adding = '')}>{$t('wishPlan.form.cancel')}</button>
+    </div>
+  </form>
+{/snippet}
+
+{#snippet addButtons(rows: boolean)}
+  <div class="row">
+    <button type="button" class="btn small quiet" aria-expanded={adding === 'wishQuestions'} onclick={() => (adding = 'wishQuestions')}>{$t('wishPlan.owner.addQuestion')}</button>
+    {#if rows}
+      <button type="button" class="btn small quiet" aria-expanded={adding === 'wishMissions'} onclick={() => (adding = 'wishMissions')}>{$t('wishPlan.owner.addWork')}</button>
+      <button type="button" class="btn small quiet" aria-expanded={adding === 'wishResources'} onclick={() => (adding = 'wishResources')}>{$t('wishPlan.owner.addThing')}</button>
+    {/if}
+  </div>
+  {#if adding}{@render addForm()}{/if}
 {/snippet}
 
 {#if wish}
@@ -244,6 +335,10 @@
   </aside>
 {/if}
 
+{#if plan.editor}
+  <p class="keep">{plan.editor.paused ? $t('wishPlan.editors.paused') : $t('wishPlan.editors.you', { name: plan.editor.name })}</p>
+{/if}
+
 <section class="status" aria-label={$t('wishPlan.missing.title')}>
   {#if v.ready}
     <p class="big ok">{$t('wishPlan.missing.none')}</p>
@@ -270,6 +365,10 @@
   </div>
   {#if askAll}<AskSomeone {path} title={v.title} onclose={() => (askAll = false)} />{/if}
 </section>
+
+{#if plan.pay?.count}
+  <section id="plan-pay">{@render payers(plan.pay)}</section>
+{/if}
 
 {#if v.summary && !wish}<p class="summary" dir="auto">{v.summary}</p>{/if}
 
@@ -305,6 +404,19 @@
         </li>
       {/each}
     </ul>
+  </section>
+{/if}
+
+{#if additions.length}
+  <section>
+    <h2>{$t('wishPlan.offer.additions')}</h2>
+    <PlanOffers
+      offers={additions}
+      label={$t('wishPlan.offer.additions')}
+      currency={v.currency}
+      {busy}
+      onsettle={(o, to) => void run([{ op: 'settle', id: o.id, to }])}
+    />
   </section>
 {/if}
 
@@ -351,28 +463,11 @@
   </section>
 {/if}
 
-{#if owner}
+{#if edits}
   <section class="tools">
     <h2>{$t('wishPlan.owner.addTitle')}</h2>
-    <div class="row">
-      <button type="button" class="btn small quiet" aria-expanded={adding === 'wishQuestions'} onclick={() => (adding = 'wishQuestions')}>{$t('wishPlan.owner.addQuestion')}</button>
-      <!-- A published wish has its own buttons for these, with hours and prices. -->
-      {#if wish !== 'live'}
-        <button type="button" class="btn small quiet" aria-expanded={adding === 'wishMissions'} onclick={() => (adding = 'wishMissions')}>{$t('wishPlan.owner.addWork')}</button>
-        <button type="button" class="btn small quiet" aria-expanded={adding === 'wishResources'} onclick={() => (adding = 'wishResources')}>{$t('wishPlan.owner.addThing')}</button>
-      {/if}
-    </div>
-    {#if adding}
-      <form onsubmit={add}>
-        <label><span>{$t(adding === 'wishQuestions' ? 'wishPlan.owner.addQuestion' : adding === 'wishMissions' ? 'wishPlan.owner.addWork' : 'wishPlan.owner.addThing')}</span>
-          <input dir="auto" maxlength="200" minlength="2" required bind:value={newLabel} /></label>
-        <label><span>{$t('wishPlan.owner.why')}</span><input dir="auto" maxlength="300" bind:value={newWhy} /></label>
-        <div class="row">
-          <button class="btn small" disabled={busy}>{$t('wishPlan.owner.add')}</button>
-          <button type="button" class="link-btn" onclick={() => (adding = '')}>{$t('wishPlan.form.cancel')}</button>
-        </div>
-      </form>
-    {/if}
+    <!-- A published wish has its own buttons for rows, with hours and prices. -->
+    {@render addButtons(wish !== 'live')}
 
     {#if v.aside.length}
       <h3>{$t('wishPlan.owner.removed')}</h3>
@@ -382,7 +477,26 @@
         {/each}
       </ul>
     {/if}
+  </section>
+{:else}
+  <section class="tools" id="plan-add">
+    <h2>{$t('wishPlan.offer.addTitle')}</h2>
+    <p>{$t('wishPlan.offer.addLead')}</p>
+    {#if v.additions.waiting}
+      <p class="meta">{v.additions.waiting === 1 ? $t('wishPlan.offer.waiting1') : $t('wishPlan.offer.waitingMany', { count: v.additions.waiting })}</p>
+    {/if}
+    {#if addSent}<p class="ok" role="status">{$t('wishPlan.form.sent')}</p>{/if}
+    {@render addButtons(true)}
+  </section>
+{/if}
 
+{#if owner}
+  {#if plan.pay && !plan.pay.count}<section class="tools" id="plan-pay">{@render payers(plan.pay)}</section>{/if}
+  <!-- Once it is published, suppliers answer the rows and its owner alone changes them. -->
+  {#if wish !== 'live' && plan.editors}
+    <section class="tools"><PlanEditors editors={plan.editors} {busy} onops={run} /></section>
+  {/if}
+  <section class="tools">
     {#if signedIn && !plan.keepBy && !wish}
       <h2>{$t('wishPlan.owner.wish')}</h2>
       <p>{$t(plan.wishPath ? 'wishPlan.owner.wishLive' : 'wishPlan.owner.wishBody')}</p>
@@ -406,7 +520,7 @@
   <details class="agent">
     <summary>{$t('wishPlan.agent.title')}</summary>
     <p>{$t('wishPlan.agent.body')}</p>
-    <p class="code" dir="ltr">https://www.1lev1.com{path}?gap=KEY#kind=answer|me|someone&amp;text=TEXT</p>
+    <p class="code" dir="ltr">https://www.1lev1.com{path}?gap=KEY#kind=answer|me|someone|change|drop|say&amp;text=TEXT</p>
     <ul>
       {#each [...openQuestions, ...inPlan.filter((r) => !r.takenBy && !r.found)] as g (g.key)}<li><code>{g.key}</code> <span dir="auto">{g.name}</span></li>{/each}
     </ul>
@@ -453,6 +567,23 @@
   }
   .big.ok {
     color: var(--leaf);
+  }
+  .tools .ok {
+    margin-top: 0.7rem;
+    font-weight: 600;
+    color: var(--leaf);
+  }
+  .warn {
+    margin: 0.3rem 0 0.5rem;
+    color: var(--rose);
+    font-weight: 600;
+  }
+  .hp {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
   }
   .money {
     margin: 0.9rem 0;

@@ -1,8 +1,9 @@
 <script lang="ts">
   /**
    * One question or one row of a living wish, with what a visitor can do about it
-   * and — for its owner — what people offered and the row's own figures.
-   * Everything said here is an offer until the owner puts it in.
+   * and — for whoever edits the plan — the row's own figures, and for its owner what
+   * people offered. What a visitor sends is an offer until the owner puts it in; what
+   * they write in the row's conversation is read by everyone at once.
    */
   import { untrack } from 'svelte';
   import { t, locale } from '$lib/translations';
@@ -10,18 +11,24 @@
   import type { PlanOp } from '$lib/wishPlan/ops.js';
   import type { OfferView, QuestionView, RowView } from '$lib/wishPlan/view.js';
   import type { Prefill } from '$lib/wishPlan/client.js';
+  import type { PlanProposal } from '$lib/wishPlan/types.js';
   import AskSomeone from './AskSomeone.svelte';
+  import PlanOffers from './PlanOffers.svelte';
+  import PlanTalk from './PlanTalk.svelte';
 
+  const FORMS = ['answer', 'me', 'someone', 'change', 'drop'] as const;
   interface Offered {
-    kind: 'answer' | 'me' | 'someone';
+    kind: (typeof FORMS)[number];
     text: string;
     name: string;
     contact: string;
     website: string;
+    propose?: PlanProposal;
   }
   interface Props {
     gap: RowView | QuestionView;
-    owner: boolean;
+    /** Changes the rows here: the owner, or someone they chose. */
+    edits: boolean;
     signedIn: boolean;
     /** The visitor's own first name, when they are signed in. */
     me?: string;
@@ -35,8 +42,11 @@
     /** Resolves to an error key, or null when it was taken in. */
     onoffer: (o: Offered) => Promise<string | null>;
     onops: (ops: PlanOp[]) => Promise<boolean>;
+    onsay: (m: { text: string; name: string; website: string }) => Promise<string | null>;
+    /** The owner alone takes a message off the page. */
+    onunsay?: (id: string) => void;
   }
-  let { gap, owner, signedIn, me = '', title, path, currency, focused = false, prefill = null, busy, onoffer, onops }: Props = $props();
+  let { gap, edits, signedIn, me = '', title, path, currency, focused = false, prefill = null, busy, onoffer, onops, onsay, onunsay }: Props = $props();
 
   const row = $derived('takenBy' in gap ? gap : null);
   const question = $derived('answer' in gap ? gap : null);
@@ -44,9 +54,18 @@
   const money = (n: number) => formatMoney(n, currency, $locale, { fraction: 'whole' });
   const price = $derived(!row || row.low === null || row.high === null ? '' : row.low === row.high ? money(row.low) : `${money(row.low)}\u00a0–\u00a0${money(row.high)}`);
 
-  let open = $state<'' | Offered['kind'] | 'ask' | 'edit'>(
+  /** What the link asked for, when this row can take it. */
+  function asked(): '' | Offered['kind'] | 'talk' {
+    if (!focused) return '';
+    if (prefill?.kind === 'say') return 'talk';
+    if (edits) return '';
+    if (prefill?.kind === 'change' || prefill?.kind === 'drop') return prefill.kind;
+    if (filled) return '';
+    return prefill && prefill.kind !== 'add' ? prefill.kind : question ? 'answer' : '';
+  }
+  let open = $state<'' | Offered['kind'] | 'ask' | 'edit' | 'talk'>(
     // Someone sent this person here for this one thing: the form is already open.
-    untrack(() => (focused && !owner && !filled ? (prefill?.kind ?? (question ? 'answer' : '')) : ''))
+    untrack(asked)
   );
   let text = $state(untrack(() => (focused && prefill ? prefill.text : '')));
   let name = $state(untrack(() => me));
@@ -55,24 +74,26 @@
   let error = $state('');
   let sent = $state(false);
 
-  let low = $state<number | null>(null);
-  let high = $state<number | null>(null);
-  let label = $state('');
+  let low = $state<number | null>(untrack(() => (focused ? prefill?.low : undefined) ?? row?.low ?? null));
+  let high = $state<number | null>(untrack(() => (focused ? prefill?.high : undefined) ?? row?.high ?? null));
+  let label = $state(untrack(() => (focused ? prefill?.label : '') || gap.name));
 
   function show(what: typeof open) {
     open = open === what ? '' : what;
     error = '';
-    if (what === 'edit') {
+    if (what === 'edit' || what === 'change') {
       label = gap.name;
       low = row?.low ?? null;
       high = row?.high ?? null;
     }
   }
+  const num = (v: number | null) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
 
   async function send(e: SubmitEvent) {
     e.preventDefault();
-    if (open !== 'answer' && open !== 'me' && open !== 'someone') return;
-    if (owner) {
+    const kind = FORMS.find((f) => f === open);
+    if (!kind) return;
+    if (edits) {
       const op: PlanOp = question ? { op: 'answer', key: gap.key, text, by: name } : { op: 'assign', key: gap.key, name };
       if (await onops([op])) {
         open = '';
@@ -80,7 +101,8 @@
       }
       return;
     }
-    const failed = await onoffer({ kind: open, text, name, contact, website });
+    const propose = kind === 'change' ? { label, low: num(low) ?? undefined, high: num(high) ?? undefined } : undefined;
+    const failed = await onoffer({ kind, text, name, contact, website, propose });
     error = failed ? $t(`wishPlan.err.${failed}`) : '';
     if (!failed) {
       sent = true;
@@ -93,13 +115,12 @@
     e.preventDefault();
     const ops: PlanOp[] = [];
     if (label.trim() && label.trim() !== gap.name) ops.push({ op: 'rename', key: gap.key, label });
-    const num = (v: number | null) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
     // The figure is now the owner's word, not the agent's guess.
     if (row && (num(low) !== row.low || num(high) !== row.high)) ops.push({ op: 'setSpec', key: gap.key, spec: { low: num(low), high: num(high), basis: 'said', sourceUrl: null } });
     if (!ops.length || (await onops(ops))) open = '';
   }
 
-  const settle = (o: OfferView, to: 'in' | 'aside' | 'new') => onops([{ op: 'settle', id: o.id, to }]);
+  const settle = (o: OfferView, to: 'in' | 'aside' | 'new') => void onops([{ op: 'settle', id: o.id, to }]);
 </script>
 
 <li class={['gap', { filled, focused }]} id={`gap-${gap.key}`}>
@@ -140,34 +161,12 @@
     </ul>
   {/if}
 
-  {#if gap.waiting && !owner}
+  {#if gap.waiting && !gap.offers}
     <p class="meta">{gap.waiting === 1 ? $t('wishPlan.gap.waiting1') : $t('wishPlan.gap.waitingMany', { count: gap.waiting })}</p>
   {/if}
 
-  {#if owner && gap.offers?.length}
-    <ul class="offers" aria-label={$t('wishPlan.owner.offers')}>
-      {#each gap.offers as o (o.id)}
-        <li class={{ dim: o.status === 'aside' }}>
-          <p>
-            <strong dir="auto">{o.name}</strong>
-            {#if o.kind !== 'answer'}<span class="meta">{$t(`wishPlan.act.${o.kind}`)}</span>{/if}
-          </p>
-          {#if o.text}<p dir="auto">{o.text}</p>{/if}
-          {#if o.contact}<p class="contact"><bdi>{o.contact}</bdi></p>{/if}
-          <div class="row">
-            {#if o.status === 'in'}
-              <span class="meta">{$t('wishPlan.owner.inPlan')}</span>
-              <button type="button" class="link-btn" disabled={busy} onclick={() => settle(o, 'new')}>{$t('wishPlan.owner.takeOut')}</button>
-            {:else}
-              <button type="button" class="btn small" disabled={busy} onclick={() => settle(o, 'in')}>{$t('wishPlan.owner.putIn')}</button>
-              <button type="button" class="link-btn" disabled={busy} onclick={() => settle(o, o.status === 'aside' ? 'new' : 'aside')}>
-                {o.status === 'aside' ? $t('wishPlan.owner.back') : $t('wishPlan.owner.aside')}
-              </button>
-            {/if}
-          </div>
-        </li>
-      {/each}
-    </ul>
+  {#if gap.offers?.length}
+    <PlanOffers offers={gap.offers} label={$t('wishPlan.owner.offers')} {currency} {busy} onsettle={settle} />
   {/if}
 
   {#if sent}
@@ -179,14 +178,17 @@
       {#if question}
         <button type="button" class="btn small" aria-expanded={open === 'answer'} onclick={() => show('answer')}>{$t('wishPlan.act.answer')}</button>
       {:else}
-        <button type="button" class="btn small" aria-expanded={open === 'me'} onclick={() => show('me')}>{$t(owner ? 'wishPlan.owner.assign' : 'wishPlan.act.me')}</button>
-        {#if !owner}
+        <button type="button" class="btn small" aria-expanded={open === 'me'} onclick={() => show('me')}>{$t(edits ? 'wishPlan.owner.assign' : 'wishPlan.act.me')}</button>
+        {#if !edits}
           <button type="button" class="btn small quiet" aria-expanded={open === 'someone'} onclick={() => show('someone')}>{$t('wishPlan.act.someone')}</button>
         {/if}
       {/if}
       <button type="button" class="btn small quiet" aria-expanded={open === 'ask'} onclick={() => show('ask')}>{$t('wishPlan.act.ask')}</button>
     {/if}
-    {#if owner}
+    <button type="button" class="link-btn" aria-expanded={open === 'talk'} onclick={() => show('talk')}>
+      {gap.talk.length ? $t('wishPlan.talk.count', { count: gap.talk.length }) : $t('wishPlan.talk.open')}
+    </button>
+    {#if edits}
       {#if row?.takenBy || question?.answer}
         <button
           type="button"
@@ -198,11 +200,15 @@
         </button>
       {/if}
       <button type="button" class="link-btn" aria-expanded={open === 'edit'} onclick={() => show('edit')}>{$t('wishPlan.owner.edit')}</button>
+    {:else}
+      <button type="button" class="link-btn" aria-expanded={open === 'change'} onclick={() => show('change')}>{$t('wishPlan.act.change')}</button>
     {/if}
   </div>
 
   {#if open === 'ask'}
     <AskSomeone {path} {title} gap={{ key: gap.key, name: gap.name, question: !!question }} onclose={() => (open = '')} />
+  {:else if open === 'talk'}
+    <PlanTalk talk={gap.talk} {me} draft={prefill?.kind === 'say' && focused ? prefill.text : ''} {busy} {onsay} onremove={onunsay} onclose={() => (open = '')} />
   {:else if open === 'edit'}
     <form onsubmit={saveEdit}>
       {#if row?.answered}<p class="meta">{$t('wishPlan.gap.answered')}</p>
@@ -221,28 +227,39 @@
     </form>
   {:else if open}
     <form onsubmit={send}>
-      {#if !owner && row?.who === 'licensed'}<p class="warn">{$t('wishPlan.form.licensed')}</p>{/if}
-      {#if !(owner && row)}
+      {#if !edits && row?.who === 'licensed' && (open === 'me' || open === 'someone')}<p class="warn">{$t('wishPlan.form.licensed')}</p>{/if}
+      {#if open === 'change'}
+        {#if row?.answered}<p class="meta">{$t('wishPlan.gap.answered')}</p>
+        {:else}<label><span>{$t(question ? 'wishPlan.owner.addQuestion' : 'wishPlan.owner.name')}</span><input dir="auto" maxlength="200" minlength="2" required bind:value={label} /></label>{/if}
+        {#if row}
+          <div class="two">
+            <label><span>{$t('wishPlan.owner.low')}</span><input type="number" min="0" inputmode="decimal" bind:value={low} /></label>
+            <label><span>{$t('wishPlan.owner.high')}</span><input type="number" min="0" inputmode="decimal" bind:value={high} /></label>
+          </div>
+        {/if}
+      {/if}
+      {#if !(edits && row)}
         <label>
           <span>{$t(`wishPlan.form.${open}Label`)}</span>
-          <textarea rows="2" dir="auto" maxlength="600" required={open !== 'me'} bind:value={text}></textarea>
+          <textarea rows="2" dir="auto" maxlength="600" required={open !== 'me' && open !== 'change'} bind:value={text}></textarea>
         </label>
       {/if}
       <div class="two">
         <label><span>{$t('wishPlan.form.name')}</span><input dir="auto" autocomplete="given-name" maxlength="40" required bind:value={name} /></label>
-        {#if !owner && open !== 'answer'}
+        {#if !edits && (open === 'me' || open === 'someone')}
           <label>
             <span>{$t('wishPlan.form.contact')}</span>
             <input dir="auto" maxlength="120" required={!signedIn} aria-describedby={`c-${gap.key}`} bind:value={contact} />
           </label>
         {/if}
       </div>
-      {#if !owner && open !== 'answer'}<p class="meta" id={`c-${gap.key}`}>{$t('wishPlan.form.contactNote')}</p>{/if}
+      {#if !edits && (open === 'me' || open === 'someone')}<p class="meta" id={`c-${gap.key}`}>{$t('wishPlan.form.contactNote')}</p>{/if}
       <!-- Left empty by people; filled by the scripts that fill everything. -->
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" bind:value={website} />
       {#if error}<p class="warn" role="alert">{error}</p>{/if}
       <div class="row">
-        <button class="btn small" disabled={busy}>{$t(owner ? 'wishPlan.owner.save' : 'wishPlan.form.send')}</button>
+        <button class="btn small" disabled={busy}>{$t(edits ? 'wishPlan.owner.save' : 'wishPlan.form.send')}</button>
+        {#if open === 'change' && !row?.answered}<button type="button" class="link-btn" onclick={() => (open = 'drop')}>{$t('wishPlan.act.drop')}</button>{/if}
         <button type="button" class="link-btn" onclick={() => (open = '')}>{$t('wishPlan.form.cancel')}</button>
       </div>
     </form>
@@ -299,8 +316,7 @@
     color: var(--ink-soft);
   }
   .facts,
-  .chips,
-  .offers {
+  .chips {
     margin: 0.45rem 0 0;
     padding: 0;
     list-style: none;
@@ -315,23 +331,6 @@
   .chips .strong {
     font-weight: 700;
     color: var(--rose);
-  }
-  .offers {
-    display: grid;
-    gap: 0.6rem;
-    color: var(--ink);
-  }
-  .offers li {
-    padding: 0.75rem 0.9rem;
-    border-radius: 12px;
-    background: var(--wash);
-  }
-  .offers .dim {
-    opacity: 0.75;
-  }
-  .contact {
-    overflow-wrap: anywhere;
-    user-select: all;
   }
   .acts {
     margin-top: 0.75rem;

@@ -5,6 +5,7 @@ import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes';
 import { serverTranslator } from '$lib/server/notices/translate';
 import { guestMayOpenWish } from '$lib/server/wish/guestView';
+import { payerCounts } from '$lib/server/wish/payerShares';
 import { planMark, rowKey } from '$lib/wishPlan/link';
 
 function shortCode(id: string | number): string {
@@ -105,6 +106,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
     // Rows someone from its plan already does, or that only hold a place: shown as such,
     // never by whom, and nobody is asked to offer on them.
     const mark = planMark(a.ai_meta);
+    // Several people join a payment only from a plan, so a wish without one is not asked about.
+    const payers = mark ? (await payerCounts([String(node.id)], fetch)).get(String(node.id)) : undefined;
     const standing = (kind: 'mission' | 'resource', i: number) => ({
       taken: !!mark?.taken.includes(rowKey(kind, i)),
       off: !!mark?.off.includes(rowKey(kind, i))
@@ -127,6 +130,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
       locationHint: a.location_hint ?? null,
       ownerName,
       ownerAvatar: initials(ownerName, tr),
+      payers: payers ?? 1,
       values: (a.vallues?.data ?? []).map((v: any) => v.attributes?.valueName).filter(Boolean),
       categories: (a.categories?.data ?? []).map((c: any) => c.attributes?.name).filter(Boolean),
       extractedMissions: (a.extracted_missions ?? []).map((e: any, i: number) => ({

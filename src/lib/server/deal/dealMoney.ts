@@ -32,6 +32,11 @@ export interface ReceiveDealMoneyOptions {
   recordSale?: (transfer: DealTransfer) => Promise<unknown>;
   /** The deal page's "my part" button: refuse a non-provider before anything is written. */
   requireProvider?: boolean;
+  /**
+   * The one transfer that was confirmed. Where several customers pay, only it is settled, and
+   * the receiver's own part is received once what arrived covers the whole deal.
+   */
+  halukaId?: string;
 }
 
 export interface ReceiveDealMoneyResult {
@@ -53,8 +58,11 @@ export async function receiveDealMoney(
   const due = await loadDealDue(run, String(sheirutId));
   if (!due) throw new NotADealReceiverError('Only a deal made from a wish is confirmed this way');
 
-  const pending = due.transfers.filter((t) => t.receiverId === me && !t.confirmed);
+  const one = due.customerIds.length > 1 ? opts.halukaId : undefined;
+  const pending = due.transfers.filter((t) => t.receiverId === me && !t.confirmed && (!one || t.id === one));
   const isProvider = providerParts(due.lines).some((p) => p.providerId === me);
+  const arrived = due.transfers.reduce((s, t) => s + (t.confirmed || t.id === one ? t.amount : 0), 0);
+  const covered = !one || (due.final && arrived >= due.due - 0.005);
   if (opts.requireProvider && !isProvider) {
     throw new NotADealReceiverError('Only a provider of this deal can confirm receiving their part');
   }
@@ -66,7 +74,8 @@ export async function receiveDealMoney(
   // A part that travels through the rikma's split is received on its split transfers
   // (PART_VIA_SPLIT): the deal page refuses, the customer's transfer card still settles hers.
   let part: ReceiveDealMoneyResult['part'] = null;
-  if (isProvider) {
+  // On a fixed price there are no parts: the rikma received the price, and its split shares it.
+  if (isProvider && covered && (due.track !== 'fixed' || opts.requireProvider)) {
     try {
       part = await confirmPartReceived(run, String(sheirutId), me, opts.expectAmount);
     } catch (err) {

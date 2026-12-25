@@ -8,7 +8,7 @@ import { keysFrom } from './keys.js';
 import { saveWishFromPlanConfig } from '../actions/configs/saveWishFromPlan.js';
 import { updateRatsonDraftConfig } from '../actions/configs/updateRatsonDraft.js';
 import { updateRatsonExtractionConfig } from '../actions/configs/updateRatsonExtraction.js';
-import { answerPlan, closePlan, draftFromText, editPlan, keepPlan, myPlans, openPlan, planForWish, planOnWish, planToWish, releaseRow, savePlanToWish, startPlan, type PlanDeps } from './store.js';
+import { answerPlan, closePlan, draftFromText, editPlan, keepPlan, myPlans, openPlan, planForWish, planOnWish, planToWish, releaseRow, savePlanToWish, sayOnPlan, startPlan, type PlanDeps, type PlanNews } from './store.js';
 
 /** The four session queries, over a map, and one wish. */
 function fakeStrapi() {
@@ -430,5 +430,89 @@ describe('the site’s own ways in', () => {
       details: { dateTo: '2027-07-02' }
     }));
     expect(ok).toMatchObject({ title: 'Class party', goBy: '2027-07-02', rows: [{ kind: 'work', must: true }], questions: [{ ask: 'How many children?' }] });
+  });
+});
+
+describe('developing it together (C4)', () => {
+  const edit = async (key: string, viewer: any, ops: unknown[]) => {
+    const p = (await openPlan(key, viewer, deps))!;
+    return editPlan(key, viewer, { ops, expectedVersion: p.version }, deps);
+  };
+  const invite = async (key: string, name = 'Dan') => {
+    const r: any = await edit(key, { uid: '7' }, [{ op: 'invite', name }]);
+    return keysFrom(r.editors.at(-1).link).edit!;
+  };
+
+  it('someone the owner chose edits the rows by their own link, until taken off the list', async () => {
+    const p = await start('7');
+    const dan = await invite(p.key);
+    expect(dan).toHaveLength(52);
+    const mine = (await openPlan(p.key, { edit: dan }, deps))!;
+    expect(mine).toMatchObject({ role: 'editor', editor: { name: 'Dan', paused: false }, wishPath: null });
+    expect(mine.editors).toBeUndefined();
+
+    const row = mine.view.rows[0].key;
+    expect(await edit(p.key, { edit: dan }, [{ op: 'rename', key: row, label: 'Coordinating' }])).toMatchObject({ ok: true, role: 'editor', applied: 1 });
+    expect(await edit(p.key, { edit: dan }, [{ op: 'invite', name: 'More' }])).toMatchObject({ applied: 0, rejected: [{ reason: 'notAllowed' }] });
+    expect(await closePlan(p.key, { edit: dan }, deps)).toBe(false);
+
+    const list = (await openPlan(p.key, { uid: '7' }, deps))!.editors!;
+    await edit(p.key, { uid: '7' }, [{ op: 'uninvite', id: list[0].id }]);
+    expect((await openPlan(p.key, { edit: dan }, deps))?.role).toBe('guest');
+    expect(await edit(p.key, { edit: dan }, [{ op: 'drop', key: row }])).toEqual({ ok: false, reason: 'notOwner' });
+  });
+
+  it('one plan’s editor key does not open another', async () => {
+    const a = await start('7');
+    const b = await start('7');
+    expect((await openPlan(b.key, { edit: await invite(a.key) }, deps))?.role).toBe('guest');
+  });
+
+  it('an editor edits the draft of a wish, and only proposes once it is published', async () => {
+    const p = await start('7');
+    const dan = await invite(p.key);
+    strapi.rows.get('1').ratson = { data: { id: '5' } };
+    strapi.wish = { status_ratson: 'draft', extracted_missions: [{ name: 'Coordination' }], extracted_resources: [{ name: 'Sound' }], ai_meta: { plan: { session: '1', taken: [], off: [] } } };
+    deps.saveWish = vi.fn(async () => true);
+    const row = (await openPlan(p.key, { edit: dan }, deps))!.view.rows[0].key;
+    expect(await edit(p.key, { edit: dan }, [{ op: 'rename', key: row, label: 'Coordinating' }])).toMatchObject({ applied: 1 });
+    // To the wish as its owner's, whoever edited.
+    expect(deps.saveWish).toHaveBeenCalledWith(expect.objectContaining({ ratsonId: '5' }), '7');
+
+    strapi.wish.status_ratson = 'open';
+    expect(await openPlan(p.key, { edit: dan }, deps)).toMatchObject({ role: 'guest', editor: { name: 'Dan', paused: true } });
+    expect(await edit(p.key, { edit: dan }, [{ op: 'rename', key: row, label: 'Again' }])).toEqual({ ok: false, reason: 'notOwner' });
+  });
+
+  it('a message is on the page at once, and the owner is told', async () => {
+    const p = await start('7');
+    const news: PlanNews[] = [];
+    deps.tell = (n) => void news.push(n);
+    const gap = await gapKey(p.key);
+    const r: any = await sayOnPlan(p.key, { gap, name: 'Noa', text: 'I can call them' }, {}, deps);
+    expect(r.plan).toMatchObject({ role: 'guest' });
+    expect((await openPlan(p.key, {}, deps))!.view.questions[0].talk).toMatchObject([{ name: 'Noa', text: 'I can call them', by: null }]);
+    expect(news).toEqual([{ kind: 'said', uids: ['7'], path: `/plan/${p.key}?gap=${gap}`, who: 'Noa', what: 'Until when is the hall open?' }]);
+
+    // The owner answers: nobody with an account is there to tell.
+    await sayOnPlan(p.key, { gap, name: 'Me', text: 'Please do' }, { uid: '7' }, deps);
+    expect(news).toHaveLength(1);
+    expect((await openPlan(p.key, {}, deps))!.view.questions[0].talk[1].by).toBe('owner');
+  });
+
+  it('whoever helped hears once that the range got tighter', async () => {
+    const p = await start('7');
+    const news: PlanNews[] = [];
+    deps.tell = (n) => void news.push(n);
+    const gap = await gapKey(p.key);
+    await answerPlan(p.key, { gap, kind: 'answer', text: 'Ten', name: 'Noa' }, { uid: '8' }, deps);
+    const v = (await openPlan(p.key, { uid: '7' }, deps))!.view;
+    await edit(p.key, { uid: '7' }, [{ op: 'settle', id: v.questions[0].offers![0].id, to: 'in' }]);
+    expect(news).toEqual([]);
+    const sound = v.rows.find((r) => r.name === 'Sound')!.key;
+    await edit(p.key, { uid: '7' }, [{ op: 'setSpec', key: sound, spec: { low: 700, high: 900 } }]);
+    expect(news).toEqual([{ kind: 'moved', uids: ['8'], path: `/plan/${p.key}`, title: 'Class party', currency: 'ILS', from: { low: 600, high: 2200 }, now: { low: 700, high: 1300 } }]);
+    await edit(p.key, { uid: '7' }, [{ op: 'setSpec', key: sound, spec: { low: 800, high: 800 } }]);
+    expect(news).toHaveLength(1);
   });
 });

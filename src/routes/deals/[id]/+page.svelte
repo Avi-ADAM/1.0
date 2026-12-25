@@ -25,6 +25,7 @@
   import { isChatOpen } from '$lib/stores/pendMisMes.js';
   import type { SplitTransfer } from '$lib/sheirut/splitCarriage';
   import { paymentState } from '$lib/sheirut/paymentState';
+  import { owedBy } from '$lib/wish/payers';
   import { saleToDealDetail } from '$lib/services/dealsService';
   import { missionsFromDue, missionCounts, workProgressPct } from '$lib/sheirut/dealProgress';
   import { displayHours } from '$lib/timers/precision';
@@ -63,7 +64,9 @@
   $effect.pre(() => {
     payDeal = sale ? { ...sale } : null;
   });
-  const pay = $derived(sale ? paymentState(sale, due, kind === 'purchase') : null);
+  // Where several people pay for it, this is what is left of the viewer's own part.
+  const myDue = $derived(due && owedBy(due, data.viewerId));
+  const pay = $derived(sale ? paymentState(sale, myDue, kind === 'purchase') : null);
 
   const pendingCost = $derived(
     deal ? deal.pendingApprovals.reduce((sum, a) => sum + a.cost, 0) : 0
@@ -524,12 +527,14 @@
             {pendingCost}
             remaining={due ? due.remaining : null}
             inTransit={due ? due.inTransit : 0}
+            payers={due?.customerParts}
+            viewerId={data.viewerId}
             {pay}
           >
             {#snippet payment()}
               {#if payDeal}<CustomerPayment
                 buble={payDeal}
-                {due}
+                due={myDue}
                 myId={data.viewerId}
                 myName={data.viewerName}
                 onAskChat={() => forumPanel?.focus()}

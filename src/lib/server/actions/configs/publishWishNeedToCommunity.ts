@@ -17,6 +17,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { requirePayers } from '$lib/server/wish/payers.js';
 import { ActionError } from '../errors.js';
 import { matchOpenMissionToUsers, matchOpenMashaabimToUsers } from '$lib/server/matching/engine';
 import { resolveMissionSpec } from '$lib/server/mission/resolveMissionSpec.js';
@@ -127,6 +128,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const owners = ratAttrs.users_permissions_users?.data ?? [];
   const isOwner = owners.some((o: any) => String(o.id) === String(context.userId));
   if (!isOwner) throw new Error('Only the wish owner may publish a need to the community');
+  await requirePayers(strapi, context, String(ratsonId), ratAttrs);
 
   // Build a location component. Prefer an explicit override coming from the
   // resource form; otherwise fall back to the wish's own flat location fields.

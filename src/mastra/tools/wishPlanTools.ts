@@ -10,8 +10,10 @@
  *   startWishPlan    the breakdown → a shared page
  *   getWishPlan      what it says now and what is missing; the next agent, the
  *                    neighbour's included, continues from there
- *   answerWishPlan   an answer, ready to send — the person presses send
- *   updateWishPlan   the owner's changes, and their yes to an answer that came
+ *   answerWishPlan   an answer, a suggestion or a message, ready to send — the
+ *                    person presses send
+ *   updateWishPlan   the owner's changes, and their yes to what came; and the row
+ *                    edits of someone the owner chose to edit
  *
  * All four work without an account. A plan opened that way comes with a private
  * edit link and is deleted after two weeks unless its owner keeps it.
@@ -22,7 +24,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { PlanInputSchema } from '../../lib/wishPlan/build.js';
-import { BASES, PLAN_LIMITS } from '../../lib/wishPlan/types.js';
+import { BASES, PLAN_GROUPS, PLAN_LIMITS } from '../../lib/wishPlan/types.js';
 import { keysFrom } from '../../lib/server/wishPlan/keys.js';
 import { editPlan, openPlan, planPath, PLAN_CLAIM_DAYS, PLAN_SITE, startPlan, type OpenedPlan, type PlanDeps } from '../../lib/server/wishPlan/store.js';
 
@@ -34,8 +36,17 @@ const NOT_SAVED = { success: false as const, message: 'Could not save the change
 async function caller() {
   const ctx = getMcpContext();
   if (!ctx?.fetchInstance) return null;
-  const [{ strapiClient }, { wishSaver }] = await Promise.all([import('../../lib/server/actions/index.js'), import('../../lib/server/wishPlan/saveWish.js')]);
-  const deps: PlanDeps = { strapi: strapiClient, fetch: ctx.fetchInstance, saveWish: wishSaver(ctx.fetchInstance, ctx.lang) };
+  const [{ strapiClient }, { wishSaver }, { planTeller }] = await Promise.all([
+    import('../../lib/server/actions/index.js'),
+    import('../../lib/server/wishPlan/saveWish.js'),
+    import('../../lib/server/wishPlan/tell.js')
+  ]);
+  const deps: PlanDeps = {
+    strapi: strapiClient,
+    fetch: ctx.fetchInstance,
+    saveWish: wishSaver(ctx.fetchInstance, ctx.lang),
+    tell: planTeller(ctx.fetchInstance, ctx.userId, ctx.lang)
+  };
   // A key limited to some rikmas is not the person's own voice: it reads a plan
   // as anyone with the link does.
   const uid = ctx.userId && !ctx.keyProjects?.length ? ctx.userId : null;
@@ -107,14 +118,15 @@ export const getWishPlanTool = createTool({
   description:
     'Read a shared 1lev1 plan from its link (https://www.1lev1.com/plan/...): what it is, the cost range so far, each ' +
     'row and question, and what is still missing. Use it when the user pastes such a link and asks what it is or how ' +
-    'they can help, and to continue a plan of their own. For its owner it also returns the answers waiting for them.',
+    'they can help, and to continue a plan of their own. Each row comes with the conversation beside it (talk). For its ' +
+    'owner it also returns the answers and suggestions waiting for them.',
   inputSchema: z.object({ link: LINK }),
   execute: async ({ link }) => {
     const me = await caller();
-    const { key, manage } = keysFrom(link);
+    const { key, manage, edit } = keysFrom(link);
     if (!me || !key) return NOT_FOUND;
     try {
-      const p = await openPlan(key, { uid: me.uid, manage }, me.deps);
+      const p = await openPlan(key, { uid: me.uid, manage, edit }, me.deps);
       if (!p) return NOT_FOUND;
       return {
         success: true,
@@ -123,9 +135,12 @@ export const getWishPlanTool = createTool({
         next:
           p.role === 'owner'
             ? 'This is the user\'s own plan. Offers with status "new" wait for them: show each one, and on their yes put an ' +
-              'answer in with updateWishPlanTool (settle), then narrow the ranges it affects. Who does a row they choose on the page.'
-            : 'The user can fill a gap. If they know an answer, or can do a row or know someone who can, answerWishPlanTool ' +
-              'returns a link with it written; they send it themselves.'
+              'answer or a suggestion in with updateWishPlanTool (settle), then narrow the ranges it affects. Who does a row they choose on the page.'
+            : p.role === 'editor'
+              ? 'The plan\'s owner chose the user to edit it: with this link updateWishPlanTool changes the rows and questions. What ' +
+                'people offered, choosing a way and publishing are the owner\'s.'
+              : 'The user can fill a gap. If they know an answer, or can do a row or know someone who can, answerWishPlanTool ' +
+              'returns a link with it written; so it does for a suggested change, something to add, or a message beside a row. They send it themselves.'
       };
     } catch (error) {
       console.error('[getWishPlan] failed:', error);
@@ -138,21 +153,35 @@ export const answerWishPlanTool = createTool({
   id: 'answerWishPlan',
   description:
     'Prepare the user\'s own contribution to a shared 1lev1 plan: an answer to one of its questions, "I will do this ' +
-    'row", or "I know someone". Returns a link that opens the plan on that row with their words filled in; they add ' +
+    'row", "I know someone", a suggested change to a row (its name or price range), taking one off, adding one, or a ' +
+    'message in the conversation beside a row. Returns a link that opens the plan with their words filled in; they add ' +
     'their name and send it themselves. Nothing is saved or sent by this call. Write what the user told you, not what you assume.',
   inputSchema: z.object({
     link: LINK,
-    gap: z.string().regex(/^[a-z]{1,2}\d{1,4}$/i).describe('key of the question or row, from getWishPlanTool.'),
-    kind: z.enum(['answer', 'me', 'someone']).describe('answer = to a question; me = the user does the row; someone = they know who could.'),
-    text: z.string().trim().max(PLAN_LIMITS.offerText).optional().describe("In the user's own words.")
+    gap: z.string().regex(/^[a-z]{1,2}\d{1,4}$/i).optional().describe('key of the question or row, from getWishPlanTool. Every kind but add needs it.'),
+    kind: z
+      .enum(['answer', 'me', 'someone', 'change', 'drop', 'add', 'say'])
+      .describe(
+        'answer = to a question; me = the user does the row; someone = they know who could; change = another name or price range; ' +
+          'drop = the plan does not need it; add = something is missing from the plan; say = a message everyone with the link reads.'
+      ),
+    text: z.string().trim().max(PLAN_LIMITS.offerText).optional().describe("In the user's own words. For change, drop and add: why."),
+    label: z.string().trim().max(PLAN_LIMITS.label).optional().describe('change: the new name, only if it changes. add: the name of the row or the question.'),
+    group: z.enum(PLAN_GROUPS).optional().describe('add: a question, work, or a thing to bring.'),
+    low: z.number().min(0).max(999_999_999).optional().describe('change / add: the price range in the plan\'s currency.'),
+    high: z.number().min(0).max(999_999_999).optional()
   }),
-  execute: async ({ link, gap, kind, text }) => {
+  execute: async ({ link, gap, kind, ...words }) => {
     const { key } = keysFrom(link);
     if (!key) return NOT_FOUND;
-    const hash = new URLSearchParams({ kind, ...(text ? { text } : {}) }).toString().replace(/\+/g, '%20');
+    if (kind === 'add' ? !words.group || !words.label : !gap) {
+      return { success: false, message: kind === 'add' ? 'add needs a group and a label.' : 'Pass gap: the key of the row or question from getWishPlanTool.' };
+    }
+    const said = Object.entries(words).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => [k, String(v)]);
+    const hash = new URLSearchParams([['kind', kind], ...said]).toString().replace(/\+/g, '%20');
     return {
       success: true,
-      url: `${PLAN_SITE}${planPath(key)}?gap=${encodeURIComponent(gap)}#${hash}`,
+      url: `${PLAN_SITE}${planPath(key)}${kind === 'add' ? '' : `?gap=${encodeURIComponent(gap!)}`}#${hash}`,
       next: 'Give the user this link exactly as it is. It opens the plan with their answer written; they check it, add their first name and press send.'
     };
   }
@@ -160,7 +189,7 @@ export const answerWishPlanTool = createTool({
 
 const OpSchema = z.object({
   op: z.enum(['settle', 'answer', 'assign', 'choose', 'summary', 'add', 'rename', 'setSpec', 'setField', 'drop', 'restore']),
-  id: z.string().optional().describe('settle: the offer id from getWishPlanTool. Only answers to questions; who does a row the person chooses on the page.'),
+  id: z.string().optional().describe('settle: the offer id from getWishPlanTool: an answer to a question, or a suggested change, removal or addition. Who does a row the person chooses on the page.'),
   to: z.enum(['in', 'aside', 'new']).optional().describe('settle: put it in the plan, set it aside for now, or back to waiting.'),
   key: z.string().optional().describe('answer / assign / rename / setSpec / drop / restore: the row or question.'),
   text: z.string().max(PLAN_LIMITS.summary).optional().describe('answer: what the user found out. summary: the new summary.'),
@@ -182,25 +211,27 @@ const OpSchema = z.object({
 export const updateWishPlanTool = createTool({
   id: 'updateWishPlan',
   description:
-    "Change the user's OWN shared plan: put in an answer that came, narrow a range now that something is known, add a " +
-    'row or a question, set a row aside. Works for the account the plan belongs to, or with the private edit link. ' +
+    "Change the user's OWN shared plan: put in an answer or a suggestion that came, narrow a range now that something is " +
+    'known, add a row or a question, set a row aside. Works for the account the plan belongs to, or with the private edit ' +
+    "link. With a link its owner gave the user to edit (#e=...) it changes the rows and questions of that owner's plan, and nothing else. " +
     'Pass the version from getWishPlanTool; conflict:true means someone answered meanwhile - show the user what is ' +
     'new and ask again. When an answer settles a question, update the ranges that waited for it, or the plan does not ' +
     'show that it got closer. Everyone with the link sees the change at once.',
   inputSchema: z.object({ link: LINK, expectedVersion: z.number().int(), ops: z.array(OpSchema).min(1).max(40) }),
   execute: async ({ link, expectedVersion, ops }) => {
     const me = await caller();
-    const { key, manage } = keysFrom(link);
+    const { key, manage, edit } = keysFrom(link);
     if (!me || !key) return NOT_FOUND;
-    const viewer = { uid: me.uid, manage };
+    const viewer = { uid: me.uid, manage, edit };
     try {
       const p = await openPlan(key, viewer, me.deps);
       if (!p) return NOT_FOUND;
-      if (p.role !== 'owner') {
+      if (p.role === 'guest') {
+        if (p.editor?.paused) return { success: false, message: 'The wish is already published, so its owner alone changes the rows. Suggest the change with answerWishPlanTool.' };
         return { success: false, message: 'Only its owner changes a plan. With a plan opened without an account, pass the private edit link. To add something to someone else\'s plan use answerWishPlanTool.' };
       }
       // Whose hands a row is in is the person's own choice, on the page.
-      const hands = new Set(p.view.rows.flatMap((r) => (r.offers ?? []).map((o) => o.id)));
+      const hands = new Set(p.view.rows.flatMap((r) => (r.offers ?? []).filter((o) => o.kind === 'me' || o.kind === 'someone').map((o) => o.id)));
       const mayRun = (ops as any[]).filter((o) => !(o.op === 'settle' && hands.has(o.id)));
       const r = await editPlan(key, viewer, { ops: mayRun, expectedVersion, via: 'agent' }, me.deps);
       if (!('view' in r)) return r.reason === 'failed' ? NOT_SAVED : NOT_FOUND;

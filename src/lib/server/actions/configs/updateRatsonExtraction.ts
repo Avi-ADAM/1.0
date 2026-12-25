@@ -15,7 +15,9 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { signaturesFollow } from '$lib/server/wish/payers.js';
 import { planFollowsWish } from '$lib/server/wishPlan/store.js';
+import { planMark } from '$lib/wishPlan/link.js';
 
 type ExtractedMissionInput = {
   name: string;
@@ -90,6 +92,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     context.fetch
   );
   await planFollowsWish(String(ratsonId), ratsonNode.attributes?.ai_meta, { strapi, fetch: context.fetch ?? fetch });
+  // Only a wish with a plan has people who signed; its mark moved with the rows just now.
+  if (planMark(ratsonNode.attributes?.ai_meta)) {
+    const now = await strapi.execute('105queryRatsonWithProposals', { id: ratsonId }, context.jwt, context.fetch);
+    const after = now?.data?.ratson?.data?.attributes;
+    if (after) await signaturesFollow(strapi, context, String(ratsonId), ratsonNode.attributes, after);
+  }
 
   return {
     success: true,

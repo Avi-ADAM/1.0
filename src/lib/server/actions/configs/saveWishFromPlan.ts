@@ -8,6 +8,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { signaturesFollow } from '$lib/server/wish/payers.js';
 import { heldRows, planMark, rowKey } from '$lib/wishPlan/link.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
@@ -25,7 +26,7 @@ function openNames(missions: any[], resources: any[], aiMeta: unknown): string[]
 }
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
-  const p = params as { ratsonId: string; extracted_missions: any[]; extracted_resources: any[]; plan: unknown };
+  const p = params as { ratsonId: string; extracted_missions: any[]; extracted_resources: any[]; plan: unknown; by?: string };
   const plan = planMark({ plan: p.plan });
   if (!plan) throw new Error('A plan is required');
 
@@ -52,6 +53,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   }));
   const saved = await strapi.execute('100updateRatson', { id: String(p.ratsonId), extracted_missions, extracted_resources, ai_meta: aiMeta }, context.jwt, context.fetch);
   if (!saved?.data?.updateRatson?.data?.id) throw new Error('Could not save the wish');
+  await signaturesFollow(strapi, context, String(p.ratsonId), attrs, { ...attrs, extracted_missions, extracted_resources, ai_meta: aiMeta }, p.by === 'editor' ? 'editor' : 'owner');
 
   const before = new Set(openNames(attrs.extracted_missions, attrs.extracted_resources, attrs.ai_meta));
   return {
@@ -70,7 +72,8 @@ export const saveWishFromPlanConfig: ActionConfig = {
     ratsonId: { type: 'string', required: true },
     extracted_missions: { type: 'array', required: true },
     extracted_resources: { type: 'array', required: true },
-    plan: { type: 'object', required: true, description: 'ai_meta.plan: the session, and the places nobody is looked for' }
+    plan: { type: 'object', required: true, description: 'ai_meta.plan: the session, and the places nobody is looked for' },
+    by: { type: 'string', required: false, description: 'editor = the change was made by someone the owner chose, not by the owner' }
   },
   access: ['serviceAdmin'],
   authRules: [{ type: 'jwt' }],

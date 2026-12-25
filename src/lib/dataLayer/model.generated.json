@@ -2438,6 +2438,7 @@
       "users_permissions_user": {"t":"relation","of":"plugin::users-permissions.user","link":"ratson_shares_users_permissions_user_links","from":"ratson_share_id","to":"user_id","ord":null,"many":false},
       "role": {"t":"enumeration","c":"role"},
       "maxContribution": {"t":"decimal","c":"max_contribution"},
+      "signedVersion": {"t":"string","c":"signed_version"},
       "matbea": {"t":"relation","of":"api::matbea.matbea","link":"ratson_shares_matbea_links","from":"ratson_share_id","to":"matbea_id","ord":null,"many":false},
       "joinedAt": {"t":"datetime","c":"joined_at"},
       "leftAt": {"t":"datetime","c":"left_at"},

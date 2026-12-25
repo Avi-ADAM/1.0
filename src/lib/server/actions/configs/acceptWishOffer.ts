@@ -28,6 +28,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { passBuyers } from '$lib/server/wish/buyersSide.js';
 import { isTurnOf } from '$lib/wish/proposalRounds.js';
 import { assertTermsSeen, entryInput, loadWishProposal, requireParty } from '$lib/server/wish/proposal.js';
 import { syncSlotToVersion } from '$lib/server/wish/placement.js';
@@ -73,6 +74,19 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   // Your move only if the other side signed last.
   if (!isTurnOf(party, p.standing)) {
     throw new Error("You already stand behind the current terms — it is the other side's turn");
+  }
+  // On the wisher's side everyone who pays stands behind it, also when silence approves.
+  let joint = false;
+  let made = async () => {};
+  if (party === 'wisher' && p.path === 'invite') {
+    const passed = await passBuyers(
+      strapi,
+      context,
+      { ratsonId: String(ratsonId), proposalId: String(proposalId), round: p.standing.round, attrs: p.ratsonAttrs, proposals: p.nodes },
+      { do: 'approve', silent: auto, ...p.version }
+    );
+    if ('held' in passed) return passed.held;
+    ({ joint, made } = passed);
   }
 
   const { kind, idx } = p.slot;
@@ -246,7 +260,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
       `/concierge/${ratsonId}`
     );
   } else {
-    await say(auto ? AUTO_CHAT : 'אישרתי את הגרסה שהוצעה — ההשמה נסגרה.');
+    await say(auto ? AUTO_CHAT : joint ? 'הצד המזמין אישר את הגרסה שהוצעה — ההשמה נסגרה.' : 'אישרתי את הגרסה שהוצעה — ההשמה נסגרה.');
+    await made();
     await tellSilent('wisher');
     await tell(
       p.proposerIds.filter((id) => id !== me),

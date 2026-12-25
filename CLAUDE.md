@@ -103,14 +103,23 @@ breakdown others complete by its link: an `assistant-session` of kind `wish` wit
 *estimate, never a quote*. The person's own agent does the thinking over MCP
 (`src/mastra/tools/wishPlanTools.ts`, no account needed); who may read, offer and edit is decided only in
 `src/lib/server/wishPlan/store.ts`, and `planView` (`src/lib/wishPlan/view.ts`) is the only way out of its
-state — an offer's words and contact are the owner's alone. What a visitor sends waits until the owner
-puts it in: no votes, and setting aside tells nobody.
+state — an offer's words and contact are the owner's alone. What a visitor sends (an answer or a change to a
+row) waits until the owner puts it in: no votes, and setting aside tells nobody. The talk beside a row is read by
+everyone with the link. An editor the owner chose changes rows through a personal link, and nothing else.
 `/plan/new` is only the landing page: the work starts in the concierge ("plan it together" → `planForWish`), and its owner
 works on the board inside `/concierge/<id>` (`home` on the opened plan); `/plan/<key>` is for the people it was sent to.
 A plan is the working stage of a wish in the concierge, and the two hold **one list**: the wish has every row
 of the chosen way, and `ai_meta.plan` marks by position the rows someone already does (`src/lib/wishPlan/link.ts`).
 Whatever looks for people skips `heldRows(aiMeta)`. A plan edit writes the wish through `saveWishFromPlan`; code that
 rewrites a wish's rows calls `planFollowsWish`, and code that rewrites its `ai_meta` keeps the mark (`keepMark`, `freshAiMeta`).
+
+**Several people paying for one thing** (`docs/inprogress/PLAN_GROUP_BUYERS.md`): each payer is a `ratson-share` row, never
+another owner of the wish, and signs a version of it with their own ceiling. Every road from a wish to a provider, and
+its closing, passes `requirePayers` (`src/lib/server/wish/payers.ts`), and so must a new one; code that changes what was
+signed calls `signaturesFollow`. An answer to a provider (approve, counter, silence) goes through `passBuyers`
+(`src/lib/server/wish/buyersSide.ts`): inside what was signed it goes out at once, outside it is held and the provider
+is told nothing until the signatures cover it. A deal can have several customers: each owes only their own part (`payerShares.ts`), and
+who is a customer is `isSheirutCustomer`, never "the one who sent the request" or `users_permissions_users.data[0]`.
 
 **Strapi is on its way out** (`docs/inprogress/PLAN_OWN_DATA_LAYER.md`). `src/lib/dataLayer/` is our
 own read engine for the same GraphQL queries, on the same tables; with `DATA_DB_URL` set it runs in

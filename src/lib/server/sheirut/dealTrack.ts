@@ -17,10 +17,12 @@ import type { QidRunner } from './dealDue.js';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
 
 const TRACKS_QID = '472sheirutPricingTracks';
+/** Read by the server alone: the track, and what each of a deal's customers agreed to pay. */
+const AS_SERVICE = new Set([TRACKS_QID, '497wishPayers']);
 
 /**
  * A runner bound to a member's session (the deal page, the deals bell) with the
- * track read moved onto the service token.
+ * server-only reads (`AS_SERVICE`) moved onto the service token.
  *
  * 472 is serviceAdmin-only at /api/send (qidsAccess.js). Through a session runner
  * every read answered 403 "Principal kind user", and the fail-safe above turned
@@ -30,7 +32,7 @@ const TRACKS_QID = '472sheirutPricingTracks';
  * server request (handleFetch stamps the internal secret), so nothing widens.
  */
 export function withTrackReadAsService(run: QidRunner, fetch: typeof globalThis.fetch): QidRunner {
-  return (qid, vars) => (qid === TRACKS_QID ? sendViaProxy(fetch as any, qid, vars, { isSer: true }) : run(qid, vars));
+  return (qid, vars) => (AS_SERVICE.has(qid) ? sendViaProxy(fetch as any, qid, vars, { isSer: true }) : run(qid, vars));
 }
 
 /** By sheirut id. Every id asked for is in the answer. */

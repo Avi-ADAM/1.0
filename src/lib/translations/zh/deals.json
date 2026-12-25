@@ -39,6 +39,12 @@
   "paidSoFar": "已付金额",
   "remaining": "剩余",
   "inTransit": "已发送，等待提供者确认",
+  "payers": {
+    "title": "各自付款",
+    "you": "你的部分",
+    "waiting": "尚未发送",
+    "sent": "已发送"
+  },
   "pendingApproval": "等待批准",
   "paid": "已付",
   "balance": "余额",
@@ -148,6 +154,7 @@
   "negSentTitle": "提议已发送",
   "negSentBody": "许愿者会批准您的条款或提出其他条款。届时您会收到通知。",
   "negWaiting": "您的提议已发送——等待许愿者的回复",
+  "payersMany": "{{count}} 人一起为此付款，每人只欠自己的那部分。",
   "negApproveTheirs": "我加入——批准这些条款",
   "negError": "无法发送提议",
   "negDeadlineYou": "您可以在 {{when}} 之前回答——如果没有回答，桌面上的条款会自动获批",

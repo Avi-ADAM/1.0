@@ -4,11 +4,26 @@
  * One projection for everyone who opens the link, and the only door out of the
  * session's state: it copies named, type-checked values, so nothing an agent
  * put in `spec`, no contact detail and no uid can reach a page by accident. The
- * owner gets the same view plus what people offered.
+ * owner gets the same view plus what people offered; someone the owner chose to edit
+ * gets it plus the rows that came off, and not the offers.
  */
 
+import type { PayView } from '$lib/wish/payers.js';
 import type { AssistantItem, AssistantState } from '$lib/assistant/types.js';
-import { BASES, WHO, type Basis, type OfferKind, type OfferStatus, type PlanMeta, type PlanOffer, type PlanRange, type Who } from './types.js';
+import {
+  BASES,
+  PLAN_GROUPS,
+  WHO,
+  type Basis,
+  type OfferKind,
+  type OfferStatus,
+  type PlanMeta,
+  type PlanOffer,
+  type PlanProposal,
+  type PlanRange,
+  type PlanTalk,
+  type Who
+} from './types.js';
 
 export interface OfferView {
   id: string;
@@ -18,6 +33,17 @@ export interface OfferView {
   contact: string | null;
   at: string;
   status: OfferStatus;
+  /** What a proposed change or addition would make of the row. */
+  propose: PlanProposal | null;
+}
+
+/** One message beside a row, as everyone reads it. */
+export interface TalkView {
+  id: string;
+  name: string;
+  text: string;
+  at: string;
+  by: 'owner' | 'editor' | null;
 }
 
 interface GapView {
@@ -29,6 +55,7 @@ interface GapView {
   /** Offers waiting for the owner. Everyone sees the number, only the owner what they say. */
   waiting: number;
   offers?: OfferView[];
+  talk: TalkView[];
 }
 
 export interface RowView extends GapView {
@@ -79,8 +106,10 @@ export interface PlanView {
   choice: string | null;
   rows: RowView[];
   questions: QuestionView[];
-  /** Set aside by the owner; listed to the owner alone. */
+  /** Taken off the plan; listed to whoever may bring it back. */
   aside: { key: string; name: string }[];
+  /** Additions people proposed, waiting for the owner. What they are, the owner alone sees. */
+  additions: { waiting: number; offers?: OfferView[] };
   /** The range of the whole plan: of the chosen option, or across the options. */
   range: PlanRange | null;
   unpriced: number;
@@ -92,7 +121,7 @@ export interface PlanView {
 /** A plan as one visitor gets it from the server. */
 export interface OpenedPlan {
   view: PlanView;
-  role: 'owner' | 'guest';
+  role: 'owner' | 'editor' | 'guest';
   /** The share key: /plan/<key>. */
   key: string;
   version: number;
@@ -102,6 +131,13 @@ export interface OpenedPlan {
   wishPath: string | null;
   /** Where its owner works on it, when that is not this link: the page of its open wish. */
   home?: string;
+  /** Who edits beside the owner, each with their own link. For the owner alone. */
+  editors?: { id: string; name: string; link: string }[];
+  /** The visitor holds an editor's link: their name, and whether it only proposes for now. */
+  editor?: { name: string; paused: boolean };
+  /** The people who pay for it together (docs/inprogress/PLAN_GROUP_BUYERS.md). Nobody does yet
+   *  when its `count` is 0: its owner alone gets it then, to open it. */
+  pay?: PayView;
 }
 
 const str = (v: unknown, max = 2000): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -184,6 +220,15 @@ function totals(state: AssistantState) {
 }
 
 export const headlineRange = (state: AssistantState): PlanRange | null => totals(state).range;
+/** The headline, and how many must rows it leaves out for having no price. */
+export function estimate(state: AssistantState): { range: PlanRange | null; unpriced: number } {
+  const { range, unpriced } = totals(state);
+  return { range, unpriced };
+}
+
+/** What a row adds to the high end of the headline: nothing when it is optional, off, or of a way nobody chose. */
+export const addsToHigh = (state: AssistantState, it: AssistantItem): number =>
+  live(it) && must(it) && !outsideWay(state, it) ? (rowRange(it)?.high ?? 0) : 0;
 
 const answerOf = (it: AssistantItem): QuestionView['answer'] => {
   const a = it.spec?.answer as Record<string, unknown> | undefined;
@@ -215,10 +260,28 @@ const offerView = (o: PlanOffer): OfferView => ({
   name: str(o.name, 40),
   contact: str(o.contact, 120) || null,
   at: str(o.at, 40),
-  status: o.status
+  status: o.status,
+  propose: proposal(o.propose)
 });
 
-export function planView(state: AssistantState, opts: { owner?: boolean } = {}): PlanView {
+function proposal(p: PlanProposal | undefined): PlanProposal | null {
+  if (!p) return null;
+  const group = pick(p.group, PLAN_GROUPS);
+  const label = str(p.label, 200);
+  const low = num(p.low);
+  const high = num(p.high);
+  return { ...(group ? { group } : {}), ...(label ? { label } : {}), ...(low !== null ? { low } : {}), ...(high !== null ? { high } : {}) };
+}
+
+const talkView = (m: PlanTalk): TalkView => ({
+  id: String(m.id),
+  name: str(m.name, 40),
+  text: str(m.text, 500),
+  at: str(m.at, 40),
+  by: pick(m.by, ['owner', 'editor'] as const)
+});
+
+export function planView(state: AssistantState, opts: { owner?: boolean; editor?: boolean } = {}): PlanView {
   const meta = planMeta(state);
   const fields = state.fields ?? {};
   const { rows, names, choice, perOption, range, unpriced } = totals(state);
@@ -226,6 +289,8 @@ export function planView(state: AssistantState, opts: { owner?: boolean } = {}):
   const open = new Set(questions.filter((q) => !answerOf(q)).map((q) => q.key));
   const nameOf = new Map(rows.map((r) => [r.key, r.label]));
   const offers = Array.isArray(meta.offers) ? meta.offers : [];
+  const talk = Array.isArray(meta.talk) ? meta.talk : [];
+  const additions = offers.filter((o) => o.kind === 'add' && o.status !== 'in');
 
   const gap = (it: AssistantItem): GapView => {
     const mine = offers.filter((o) => o.gap === it.key);
@@ -235,7 +300,8 @@ export function planView(state: AssistantState, opts: { owner?: boolean } = {}):
       note: str(it.why, 300),
       must: must(it),
       waiting: mine.filter((o) => o.status === 'new').length,
-      ...(opts.owner ? { offers: mine.map(offerView) } : {})
+      ...(opts.owner ? { offers: mine.map(offerView) } : {}),
+      talk: talk.filter((m) => m.gap === it.key).map(talkView)
     };
   };
   const waits = (it: AssistantItem): string[] =>
@@ -289,9 +355,11 @@ export function planView(state: AssistantState, opts: { owner?: boolean } = {}):
     choice,
     rows: rowViews,
     questions: questionViews,
-    aside: opts.owner
-      ? state.items.filter((it) => !live(it) && (isRow(it) || isQuestion(it))).map((it) => ({ key: it.key, name: str(it.label, 200) }))
-      : [],
+    aside:
+      opts.owner || opts.editor
+        ? state.items.filter((it) => !live(it) && (isRow(it) || isQuestion(it))).map((it) => ({ key: it.key, name: str(it.label, 200) }))
+        : [],
+    additions: { waiting: additions.filter((o) => o.status === 'new').length, ...(opts.owner ? { offers: additions.map(offerView) } : {}) },
     range,
     unpriced,
     first: meta.first && num(meta.first.low) !== null && num(meta.first.high) !== null ? { low: meta.first.low, high: meta.first.high } : null,

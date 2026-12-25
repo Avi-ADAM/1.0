@@ -47,7 +47,7 @@
   let sentAmount = $state<number | null>(null);
 
   const halukaAmount = $derived(
-    sentAmount ?? buble.transferHalukas?.[0]?.amount ?? buble.total ?? buble.price
+    sentAmount ?? buble.transferHalukas?.find((h: any) => h.id === buble.halukaId)?.amount ?? buble.total ?? buble.price
   );
 
   /** The receiver picked, waiting for her "yes" (QA C-22: one tap on a name used to

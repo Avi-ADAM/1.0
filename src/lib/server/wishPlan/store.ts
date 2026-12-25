@@ -6,9 +6,11 @@
  * Nothing here runs a model, except `draftFromText`, which the site's own form
  * uses for someone who came without an agent.
  *
- * Who may do what is decided here and nowhere else (`roleOf`): anyone with the
- * link reads and offers; the account it belongs to — or, before it belongs to
- * one, whoever holds the manage key — edits.
+ * Who may do what is decided here and nowhere else (`seatOf`): anyone with the
+ * link reads, offers and talks; the account it belongs to — or, before it belongs
+ * to one, whoever holds the manage key — is its owner. Someone the owner chose edits
+ * the rows with a link of their own, until the wish is published: from there on
+ * suppliers answer what the list says, so its owner alone changes it.
  *
  * Writes to one plan go one after another (`inTurn`): a link sent to a whole group
  * gets several answers in the same second, and the session's version check alone
@@ -26,11 +28,15 @@ import { committedRows, placeRows, planWishApply, wishToState, type Row } from '
 import type { AssistantState, AssistantVia } from '$lib/assistant/types.js';
 import { buildPlan, type PlanInput } from '$lib/wishPlan/build.js';
 import { markOf, planMark, rowAt, takenNames, type PlanMark } from '$lib/wishPlan/link.js';
-import { applyPlanOps, carryPlan, contribute, type ContributeError, type Contribution } from '$lib/wishPlan/ops.js';
-import { planView, type OpenedPlan, type PlanView } from '$lib/wishPlan/view.js';
+import { applyPlanOps, carryPlan, contribute, hearers, helpers, say, worthTelling, type ContributeError, type Contribution, type SayError } from '$lib/wishPlan/ops.js';
+import type { PlanAsk, PlanEditor, PlanRange } from '$lib/wishPlan/types.js';
+import { planMeta, planView, type OpenedPlan, type PlanView } from '$lib/wishPlan/view.js';
 import { createSession, loadByShareKey, loadSession, ownsSession, rowFromNode, saveSession, setShare, type SessionRow, type StrapiLike } from '../assistant/session.js';
 import { mintShareKey, nextShareExpiry } from '../assistant/shareKey.js';
-import { manageKeyOk, mintManageKey } from './keys.js';
+import type { PayNews } from '../actions/configs/wishPayNews.js';
+import { PAY_AT, planBehind, takePayStep, viewPayers, type PayError, type PayScene, type PayStep } from '../wish/payers.js';
+import { readSuppliers } from '../wish/suppliers.js';
+import { editorOf, manageKeyOk, mintEditKey, mintEditorId, mintManageKey } from './keys.js';
 
 export const PLAN_SITE = 'https://www.1lev1.com';
 /** A plan nobody kept is deleted after this (the assistant-cleanup cron). */
@@ -45,7 +51,15 @@ export interface PlanDeps {
   now?: () => Date;
   /** Writes a plan's rows to its wish, as the wish's owner. False = it was not saved. */
   saveWish?: (change: WishRows, ownerId: string) => Promise<boolean>;
+  /** Tells accounts what moved. Not waited for: what it speaks of is already saved. */
+  tell?: (news: PlanNews) => void;
 }
+
+export type PlanNews = { uids: string[]; path: string } & (
+  | { kind: 'said'; who: string; what: string }
+  | { kind: 'moved'; title: string; currency: string; from: PlanRange; now: PlanRange }
+  | { kind: 'pay'; what: PayNews; title: string; who?: string; terms?: string }
+);
 
 /** The rows of a wish as its plan has them. A row that was there keeps its id: published needs point at it. */
 export interface WishRows {
@@ -53,11 +67,14 @@ export interface WishRows {
   extracted_missions: Row[];
   extracted_resources: Row[];
   plan: PlanMark;
+  /** Someone the owner chose made the change, so the owner did not sign for it. */
+  by?: 'editor';
 }
 
 export interface Viewer {
   uid?: string | null;
   manage?: string | null;
+  edit?: string | null;
 }
 
 export type { OpenedPlan };
@@ -73,7 +90,7 @@ const wishPathOf = (row: SessionRow): string | null => (row.ratsonId ? wishHome(
 const turns = new Map<string, Promise<unknown>>();
 
 /** Run one write to a plan after the ones already waiting. In-process: one API container today. */
-function inTurn<T>(key: string, write: () => Promise<T>): Promise<T> {
+export function inTurn<T>(key: string, write: () => Promise<T>): Promise<T> {
   const id = key.split('.')[0];
   const run = (turns.get(id) ?? Promise.resolve()).then(write, write);
   const settled = run.catch(() => undefined);
@@ -82,7 +99,8 @@ function inTurn<T>(key: string, write: () => Promise<T>): Promise<T> {
   return run;
 }
 
-async function load(key: string, deps: PlanDeps): Promise<SessionRow | null> {
+/** The plan a link leads to. */
+export async function planByKey(key: string, deps: PlanDeps): Promise<SessionRow | null> {
   const now = nowOf(deps);
   const row = await loadByShareKey(deps.strapi, key, now, deps.fetch, 'wish');
   if (!row?.state.plan || row.status === 'closed') return null;
@@ -91,18 +109,33 @@ async function load(key: string, deps: PlanDeps): Promise<SessionRow | null> {
   return row;
 }
 
-function roleOf(row: SessionRow, viewer: Viewer, now: Date): Role {
-  return ownsSession(row, viewer.uid) || manageKeyOk(viewer.manage, row, now) ? 'owner' : 'guest';
+/** Where someone sits at this plan. `paused` = an editor of a list that suppliers already answer. */
+interface Seat {
+  role: Role;
+  editor?: PlanEditor;
+  paused?: boolean;
 }
 
-function opened(row: SessionRow, key: string, role: Role): OpenedPlan {
+function seatOf(row: SessionRow, viewer: Viewer, now: Date): Seat {
+  const own: boolean = ownsSession(row, viewer.uid) || manageKeyOk(viewer.manage, row, now);
+  if (own) return { role: 'owner' };
+  const editor = editorOf(viewer.edit, row.id, planMeta(row.state).editors ?? []);
+  return editor ? { role: 'editor', editor } : { role: 'guest' };
+}
+
+function opened(row: SessionRow, key: string, seat: Seat): OpenedPlan {
+  const role = seat.paused ? 'guest' : seat.role;
   return {
-    view: planView(row.state, { owner: role === 'owner' }),
+    view: planView(row.state, { owner: role === 'owner', editor: role === 'editor' }),
     role,
     key,
     version: row.version,
     keepBy: row.status === 'pending' ? row.claimExpiresAt : null,
-    wishPath: role === 'owner' ? wishPathOf(row) : null
+    wishPath: role === 'owner' ? wishPathOf(row) : null,
+    ...(role === 'owner'
+      ? { editors: (planMeta(row.state).editors ?? []).map((e) => ({ id: e.id, name: e.name, link: `${PLAN_SITE}${planPath(key)}#e=${mintEditKey(row.id, e.id)}` })) }
+      : {}),
+    ...(seat.editor ? { editor: { name: seat.editor.name, paused: !!seat.paused } } : {})
   };
 }
 
@@ -167,17 +200,55 @@ export async function draftFromText(text: string, extract: (t: string) => Promis
 // ── read ───────────────────────────────────────────────────────────────────
 
 export async function openPlan(key: string, viewer: Viewer, deps: PlanDeps): Promise<OpenedPlan | null> {
-  const row = await load(key, deps);
+  const row = await planByKey(key, deps);
   if (!row) return null;
-  const role = roleOf(row, viewer, nowOf(deps));
-  if (!row.ratsonId) return opened(row, key, role);
+  const seat = seatOf(row, viewer, nowOf(deps));
+  if (!row.ratsonId) return opened(row, key, seat);
   // Its owner works on it in the wish's page (C3); a wish that is over, or did not load, has none.
   // A row someone was found for in the concierge is not missing hands here either. The
   // page opens without that too.
   const wish = await readWish(row.ratsonId, deps).catch(() => null);
   const counts = !!wish?.attrs.status_ratson && !['cancelled', 'expired'].includes(wish.attrs.status_ratson);
-  const plan = opened(counts && wish ? { ...row, state: withWish(row.state, wish) } : row, key, role);
-  return wish && !isOver(wish) && ownsSession(row, viewer.uid) ? { ...plan, home: wishHome(row.ratsonId) } : plan;
+  if (seat.editor) seat.paused = !wish || isLive(wish);
+  const plan = opened(counts && wish ? { ...row, state: withWish(row.state, wish) } : row, key, seat);
+  if (!wish || isOver(wish)) return plan;
+  return { ...plan, ...(await payOf(row, wish, viewer, deps)), ...(ownsSession(row, viewer.uid) ? { home: wishHome(row.ratsonId) } : {}) };
+}
+
+/** What the people who pay for it together signed. The page opens without it when it could not be read. */
+async function payOf(row: SessionRow, wish: SavedWish, viewer: Viewer, deps: PlanDeps): Promise<Pick<OpenedPlan, 'pay'>> {
+  const uid = viewer.uid ? String(viewer.uid) : null;
+  const pay = await viewPayers(deps.strapi, sceneOf(row, wish, deps), { uid, owner: ownsSession(row, uid) }, deps.fetch).catch((e) => {
+    console.warn('[wishPlan] the payers were not read:', e);
+    return undefined;
+  });
+  return pay ? { pay } : {};
+}
+
+const sceneOf = (row: SessionRow, wish: SavedWish, deps: PlanDeps): PayScene => ({
+  ...wish,
+  ratsonId: row.ratsonId!,
+  ownerId: row.userId,
+  suppliers: () => readSuppliers(deps.strapi, wish, row.state, deps.fetch),
+  asks: planMeta(row.state).asks ?? []
+});
+
+/** What the buyers answered and still waits for signatures. False: the plan is gone, so there is nowhere to keep it. */
+export async function writeAsks(ratsonId: string, aiMeta: unknown, next: (asks: PlanAsk[]) => PlanAsk[], deps: PlanDeps): Promise<boolean> {
+  const mark = planMark(aiMeta);
+  if (!mark) return false;
+  return inTurn(mark.session, async () => {
+    for (let i = 0; i < 4; i++) {
+      const row = await planBehind(deps.strapi, ratsonId, aiMeta, deps.fetch);
+      if (!row) return false;
+      const was = planMeta(row.state).asks ?? [];
+      const asks = next(was);
+      if (same(asks, was)) return true;
+      const saved = await saveSession(deps.strapi, row, { state: { ...row.state, plan: { ...planMeta(row.state), asks } }, expectedVersion: row.version }, deps.fetch);
+      if (!('conflict' in saved)) return true;
+    }
+    throw new Error('The answer could not be kept');
+  });
 }
 
 /** The plans in an account, latest first. */
@@ -203,28 +274,84 @@ export const answerPlan = (key: string, input: Contribution, viewer: Viewer, dep
   inTurn(key, () => answer(key, input, viewer, deps));
 
 async function answer(key: string, input: Contribution, viewer: Viewer, deps: PlanDeps): Promise<AnswerResult> {
-  const now = nowOf(deps);
-  const stamp = { id: crypto.randomBytes(9).toString('base64url'), at: now.toISOString(), uid: viewer.uid };
+  const stamp = stampOf(viewer, deps);
+  const r = await append(key, deps, (row) => contribute(row.state, input, stamp));
+  if (!('row' in r)) return r;
+  return {
+    ok: true,
+    view: (await openPlan(key, viewer, deps))?.view ?? planView(r.row.state),
+    ownerId: r.row.userId,
+    sessionId: r.row.id,
+    gapName: r.row.state.items.find((it) => it.key === r.offer.gap)?.label ?? r.offer.propose?.label ?? '',
+    offerer: r.offer.name
+  };
+}
+
+const stampOf = (viewer: Viewer, deps: PlanDeps) => ({ id: crypto.randomBytes(9).toString('base64url'), at: nowOf(deps).toISOString(), uid: viewer.uid });
+
+type Refused<R> = { ok: false; reason: R | 'notFound' | 'busy' };
+
+/** Add one thing to what people wrote on a plan. In its turn already. */
+async function append<T extends { ok: true; state: AssistantState }, R>(
+  key: string,
+  deps: PlanDeps,
+  make: (row: SessionRow) => T | { ok: false; reason: R }
+): Promise<(T & { row: SessionRow }) | Refused<R>> {
   // The list may still be written from outside this file (the owner's agent,
-  // setAssistantItems): the offer is then applied again on what was left.
+  // setAssistantItems): what was written is then applied again on what was left.
   for (let i = 0; i < 4; i++) {
-    const row = await load(key, deps);
+    const row = await planByKey(key, deps);
     if (!row) return { ok: false, reason: 'notFound' };
-    const r = contribute(row.state, input, stamp);
-    if (!('state' in r)) return { ok: false, reason: r.reason };
-    const saved = await saveSession(deps.strapi, row, { state: r.state, expectedVersion: row.version }, deps.fetch);
-    if ('conflict' in saved) continue;
-    return {
-      ok: true,
-      view: planView(saved.row.state),
-      ownerId: saved.row.userId,
-      sessionId: saved.row.id,
-      gapName: row.state.items.find((it) => it.key === r.offer.gap)?.label ?? '',
-      offerer: r.offer.name
-    };
+    const made = make(row);
+    if (!('state' in made)) return made;
+    const saved = await saveSession(deps.strapi, row, { state: made.state, expectedVersion: row.version }, deps.fetch);
+    if (!('conflict' in saved)) return { ...made, row: saved.row };
   }
   return { ok: false, reason: 'busy' };
 }
+
+// ── the conversation beside a row ──────────────────────────────────────────
+
+export type SayResult = { ok: true; plan: OpenedPlan } | Refused<SayError>;
+
+/** Someone wrote beside a row. Everyone with the link reads it; the accounts in that conversation are told. */
+export const sayOnPlan = (key: string, input: { gap: string; name?: unknown; text?: unknown }, viewer: Viewer, deps: PlanDeps): Promise<SayResult> =>
+  inTurn(key, async () => {
+    const stamp = stampOf(viewer, deps);
+    const r = await append(key, deps, (row) => {
+      const { role, editor } = seatOf(row, viewer, nowOf(deps));
+      return say(row.state, { ...input, name: input.name || editor?.name }, { ...stamp, ...(role === 'guest' ? {} : { by: role }) });
+    });
+    if (!('row' in r)) return r;
+    const uids = hearers(r.row.state, r.note, r.row.userId);
+    const what = r.row.state.items.find((it) => it.key === r.note.gap)?.label ?? '';
+    if (uids.length) deps.tell?.({ kind: 'said', uids, path: `${planPath(key)}?gap=${r.note.gap}`, who: r.note.name, what });
+    const plan = await openPlan(key, viewer, deps);
+    return plan ? { ok: true, plan } : { ok: false, reason: 'notFound' };
+  });
+
+// ── paying for it together ─────────────────────────────────────────────────
+
+/** `waiting` = answers to suppliers wait for signatures, and this step may have covered them. */
+export type PayResult = { ok: true; plan: OpenedPlan; ready: boolean; live: boolean; waiting: boolean; wish: { id: string; ownerId: string } } | { ok: false; reason: PayError | 'notFound' };
+
+/** Join, sign, leave, or go on without someone. What each may do is decided in `$lib/server/wish/payers`. */
+export const payOnPlan = (key: string, step: PayStep, viewer: Viewer, deps: PlanDeps): Promise<PayResult> =>
+  inTurn(key, async () => {
+    const row = await planByKey(key, deps);
+    if (!row?.ratsonId || !row.userId || !viewer.uid) return { ok: false, reason: 'notFound' };
+    const wish = await readWish(row.ratsonId, deps);
+    if (isOver(wish)) return { ok: false, reason: 'gone' };
+    const uid = String(viewer.uid);
+    const done = await takePayStep(deps.strapi, sceneOf(row, wish, deps), step, uid, nowOf(deps), deps.fetch);
+    if ('reason' in done) return { ok: false, reason: done.reason };
+    // The owner hears of the others' steps, and whoever the others go on without hears of that.
+    const uids = [done.did === 'without' ? done.userId : row.userId].filter((id) => id !== uid);
+    if (uids.length) deps.tell?.({ kind: 'pay', what: done.did, uids, path: planPath(key) + PAY_AT, title: String(wish.attrs.name ?? ''), who: done.who });
+    const plan = await openPlan(key, viewer, deps);
+    const waiting = !!planMeta(row.state).asks?.length;
+    return plan ? { ok: true, plan, ready: done.ready, live: isLive(wish), waiting, wish: { id: row.ratsonId, ownerId: row.userId } } : { ok: false, reason: 'notFound' };
+  });
 
 // ── the wish this plan is the list of ──────────────────────────────────────
 
@@ -242,6 +369,9 @@ async function readWish(ratsonId: string, deps: PlanDeps): Promise<SavedWish> {
 
 /** A wish that closed, or is gone, is a record; its plan goes on by itself. */
 const isOver = (w: SavedWish): boolean => !w.attrs.status_ratson || !!w.attrs.fulfilled || ['fulfilled', 'cancelled', 'expired'].includes(w.attrs.status_ratson);
+
+/** Published and still open: suppliers answer the rows as they are written. */
+const isLive = (w: SavedWish): boolean => !isOver(w) && w.attrs.status_ratson !== 'draft';
 
 /** The plan with whatever was changed on its wish meanwhile. */
 const withWish = (state: AssistantState, w: SavedWish): AssistantState => carryPlan(state, wishToState(w.attrs, w.proposals));
@@ -324,7 +454,10 @@ export async function planOnWish(ratsonId: string, aiMeta: unknown, uid: string,
   const row = await planOf(ratsonId, aiMeta, uid, deps);
   if (!row) return null;
   const key = linkOpen(row, nowOf(deps)) ? mintShareKey(row.id, row.shareExpiresAt!) : null;
-  const board = key && wish && !isOver(wish) ? opened({ ...row, state: withWish(row.state, wish) }, key, 'owner') : null;
+  const board =
+    key && wish && !isOver(wish)
+      ? { ...opened({ ...row, state: withWish(row.state, wish) }, key, { role: 'owner' }), ...(await payOf(row, wish, { uid }, deps)) }
+      : null;
   return { path: key && planPath(key), names: takenNames(row.state), board };
 }
 
@@ -473,7 +606,7 @@ export async function releaseRow(ratsonId: string, place: string, uid: string, d
   });
 }
 
-// ── the owner ──────────────────────────────────────────────────────────────
+// ── the owner, and whoever they chose to edit ──────────────────────────────
 
 export type EditResult =
   | (OpenedPlan & { ok: true; conflict: boolean; applied: number; rejected: unknown[] })
@@ -489,36 +622,46 @@ export const editPlan = (key: string, viewer: Viewer, input: PlanChange, deps: P
   inTurn(key, () => edit(key, viewer, input, deps));
 
 async function edit(key: string, viewer: Viewer, input: PlanChange, deps: PlanDeps): Promise<EditResult> {
-  const row = await load(key, deps);
+  const row = await planByKey(key, deps);
   if (!row) return { ok: false, reason: 'notFound' };
-  if (roleOf(row, viewer, nowOf(deps)) !== 'owner') return { ok: false, reason: 'notOwner' };
-  const r = await change(row, input, deps);
+  const seat = seatOf(row, viewer, nowOf(deps));
+  if (seat.role === 'guest') return { ok: false, reason: 'notOwner' };
+  const r = await change(row, input, deps, seat.editor);
   if (!('row' in r)) return r;
-  const { row: after, ...rest } = r;
-  return { ok: true, ...opened(after, key, 'owner'), ...rest };
+  const { row: after, wish, ...rest } = r;
+  return { ok: true, ...opened(after, key, seat), ...(wish ? await payOf(after, wish, viewer, deps) : {}), ...rest };
 }
 
-type Changed = { row: SessionRow; conflict: boolean; applied: number; rejected: unknown[] } | { ok: false; reason: 'failed' };
+/** `wish` = its open wish, as it now is. */
+type Changed = { row: SessionRow; conflict: boolean; applied: number; rejected: unknown[]; wish?: SavedWish } | { ok: false; reason: 'failed' | 'notOwner' };
 
-/** Apply the owner's ops to a plan and, when it has a wish, to the wish. In its turn already. */
-async function change(row: SessionRow, input: PlanChange, deps: PlanDeps): Promise<Changed> {
+/** Apply ops to a plan and, when it has a wish, to the wish. In its turn already. `editor` = they are not the owner's. */
+async function change(row: SessionRow, input: PlanChange, deps: PlanDeps, editor?: PlanEditor): Promise<Changed> {
   const now = nowOf(deps);
   const via = input.via ?? 'site';
   const read = row.ratsonId ? await readWish(row.ratsonId, deps) : null;
   const wish = read && !isOver(read) ? read : null;
+  if (editor && wish && isLive(wish)) return { ok: false, reason: 'notOwner' };
   const base = wish ? withWish(row.state, wish) : row.state;
 
-  const r = applyPlanOps(base, input.ops, via === 'agent' ? 'agent' : 'manual', now);
-  if (!r.applied) return { row: { ...row, state: base }, conflict: false, applied: 0, rejected: r.rejected };
-  if (row.version !== input.expectedVersion) return { row, conflict: true, applied: 0, rejected: [] };
+  const r = applyPlanOps(base, input.ops, via === 'agent' ? 'agent' : 'manual', now, { editor: !!editor, mint: mintEditorId });
+  let after = wish ?? undefined;
+  if (!r.applied) return { row: { ...row, state: base }, conflict: false, applied: 0, rejected: r.rejected, wish: after };
+  if (row.version !== input.expectedVersion) return { row, conflict: true, applied: 0, rejected: [], wish: after };
 
   let state = r.state;
   if (wish && row.ratsonId && row.userId && deps.saveWish) {
     const laid = layOut(row.id, row.ratsonId, state, wish);
     // The wish first: a plan ahead of its wish would show people a list nobody is asked for.
-    if (laid.change && !(await deps.saveWish(laid.change, row.userId))) return { ok: false, reason: 'failed' };
+    if (laid.change && !(await deps.saveWish({ ...laid.change, ...(editor ? { by: 'editor' as const } : {}) }, row.userId))) return { ok: false, reason: 'failed' };
     state = laid.state;
+    if (laid.change) {
+      const { extracted_missions, extracted_resources, plan } = laid.change;
+      after = { ...wish, attrs: { ...wish.attrs, extracted_missions, extracted_resources, ai_meta: { ...(wish.attrs.ai_meta ?? {}), plan } } };
+    }
   }
+  const news = movedNews(row, base, state, now);
+  if (news) state = { ...state, plan: { ...planMeta(state), told: { ...news.now, at: now.toISOString() } } };
   const saved = await saveSession(
     deps.strapi,
     row,
@@ -526,32 +669,43 @@ async function change(row: SessionRow, input: PlanChange, deps: PlanDeps): Promi
       state,
       expectedVersion: input.expectedVersion,
       // Only row changes go in the undo log; the offers have their own way back.
-      revision: { at: now.toISOString(), via, ops: [], changes: diffStates(row.state, state) }
+      revision: { at: now.toISOString(), via, ...(editor ? { instruction: `edited by ${editor.name}` } : {}), ops: [], changes: diffStates(row.state, state) }
     },
     deps.fetch
   );
-  if ('conflict' in saved) return { row: saved.conflict, conflict: true, applied: 0, rejected: [] };
-  return { row: saved.row, conflict: false, applied: r.applied, rejected: r.rejected };
+  if ('conflict' in saved) return { row: saved.conflict, conflict: true, applied: 0, rejected: [], wish: after };
+  if (news) deps.tell?.(news);
+  return { row: saved.row, conflict: false, applied: r.applied, rejected: r.rejected, wish: after };
+}
+
+/** What to tell the people who helped, when this edit is one worth telling (§5.6). */
+function movedNews(row: SessionRow, before: AssistantState, after: AssistantState, now: Date): Extract<PlanNews, { kind: 'moved' }> | null {
+  const range = linkOpen(row, now) ? worthTelling(before, after, now) : null;
+  const uids = range ? helpers(after, row.userId) : [];
+  if (!range || !uids.length) return null;
+  const { told, first } = planMeta(after);
+  const { title, currency } = planView(after);
+  return { kind: 'moved', uids, path: planPath(mintShareKey(row.id, row.shareExpiresAt!)), title, currency, from: (told ?? first)!, now: { low: range.low, high: range.high } };
 }
 
 /** "Keep it": a plan opened without an account becomes this account's. */
 export const keepPlan = (key: string, viewer: Viewer, deps: PlanDeps): Promise<OpenedPlan | null> => inTurn(key, () => keep(key, viewer, deps));
 
 async function keep(key: string, viewer: Viewer, deps: PlanDeps): Promise<OpenedPlan | null> {
-  const row = await load(key, deps);
+  const row = await planByKey(key, deps);
   if (!row || !viewer.uid) return null;
-  if (ownsSession(row, viewer.uid)) return opened(row, key, 'owner');
+  if (ownsSession(row, viewer.uid)) return opened(row, key, { role: 'owner' });
   if (!manageKeyOk(viewer.manage, row, nowOf(deps))) return null;
   const saved = await saveSession(deps.strapi, row, { patch: { userId: String(viewer.uid), status: 'active' } }, deps.fetch);
-  return 'row' in saved ? opened(saved.row, key, 'owner') : null;
+  return 'row' in saved ? opened(saved.row, key, { role: 'owner' }) : null;
 }
 
 /** End the link. The plan stays the owner's record, but no address opens it. */
 export const closePlan = (key: string, viewer: Viewer, deps: PlanDeps): Promise<boolean> => inTurn(key, () => close(key, viewer, deps));
 
 async function close(key: string, viewer: Viewer, deps: PlanDeps): Promise<boolean> {
-  const row = await load(key, deps);
-  if (!row || roleOf(row, viewer, nowOf(deps)) !== 'owner') return false;
+  const row = await planByKey(key, deps);
+  if (!row || seatOf(row, viewer, nowOf(deps)).role !== 'owner') return false;
   await saveSession(deps.strapi, row, { patch: { status: 'closed' } }, deps.fetch);
   await setShare(deps.strapi, row.id, null, deps.fetch);
   return true;
@@ -570,7 +724,7 @@ export const planToWish = (key: string, uid: string, create: CreateWish, deps: P
 type CreateWish = (params: Record<string, unknown>) => Promise<string | null>;
 
 async function toWish(key: string, uid: string, create: CreateWish, deps: PlanDeps): Promise<WishResult> {
-  const row = await load(key, deps);
+  const row = await planByKey(key, deps);
   if (!row || !ownsSession(row, uid)) return { ok: false, reason: 'notFound' };
   if (row.ratsonId) return { ok: true, path: wishHome(row.ratsonId) };
   const view = planView(row.state);

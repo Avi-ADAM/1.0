@@ -6,6 +6,8 @@
   import type { CostBreakdown } from '$lib/types';
   import type { Snippet } from 'svelte';
   import type { PaymentState } from '$lib/sheirut/paymentState';
+  import type { CustomerPart } from '$lib/wish/payers';
+  import { nameOf } from '$lib/translation/memberName';
 
   let {
     totalCost,
@@ -16,6 +18,8 @@
     inTransit = 0,
     pay = null,
     payment = undefined,
+    payers = [],
+    viewerId = '',
   }: {
     totalCost:     number;
     paid:          number;
@@ -29,6 +33,9 @@
     pay?:          PaymentState | null;
     /** The customer's payment flow itself (CustomerPayment), opened by the button. */
     payment?:      Snippet;
+    /** Who pays which part, when several people pay for the deal (PLAN_GROUP_BUYERS). */
+    payers?:       CustomerPart[];
+    viewerId?:     string;
   } = $props();
 
   let payOpen = $state(false);
@@ -81,6 +88,21 @@
       </div>
     {/if}
   </div>
+
+  {#if payers.length > 1}
+    <div class="rows payers">
+      <p class="l">{$t('deals.payers.title')}</p>
+      {#each payers.filter((p) => p.part > 0) as p (p.userId)}
+        <div class="row">
+          <span class="l">{p.userId === viewerId ? $t('deals.payers.you') : $nameOf(p.user)}</span>
+          <span class={['v', p.left > 0 ? 'pending' : 'paid']}>
+            <Money amount={p.part} />
+            <span class="l">{$t(p.left > 0 ? 'deals.payers.waiting' : 'deals.payers.sent')}</span>
+          </span>
+        </div>
+      {/each}
+    </div>
+  {/if}
 
   <!-- Progress -->
   <div class="prog-section">
@@ -143,6 +165,8 @@
   .v.pending  { color: var(--gold-l); }
   .v.approval { color: var(--pink-l); }
   .divider { height: 1px; background: var(--border-g); margin: 4px 0; }
+
+  .payers { margin-top: 18px; }
 
   .prog-section { margin-top: 18px; }
   .prog-track {

@@ -489,6 +489,13 @@ export interface ActionContext {
    * no details (PLAN_OFFSITE_CLIENT) — it widens nothing but that one check.
    */
   intake?: 'publicProduct' | 'offsiteDeal';
+
+  /**
+   * Set only by the server: who, of the people paying for a wish together, made this
+   * move (PLAN_GROUP_BUYERS §3). Towards the supplier the buyers are one side, so the
+   * action runs as the wish's owner; this is who not to tell of it.
+   */
+  payer?: string;
 }
 
 /**

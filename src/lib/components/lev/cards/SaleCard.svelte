@@ -609,7 +609,7 @@
         receiverName={$nameOf(buble.iTransferedTo) || ''}
         senderPic={buble.customerSrc}
         receiverPic={buble.iTransferedTo?.profilePic}
-        amount={buble.total ?? buble.price}
+        amount={buble.transferHalukas?.find((h) => h.id === buble.halukaId)?.amount ?? buble.total ?? buble.price}
         bind:forumId={buble.halukaForumId}
         bind:senderconf={buble.senderconf}
         bind:confirmed={buble.halukaConfirmed}

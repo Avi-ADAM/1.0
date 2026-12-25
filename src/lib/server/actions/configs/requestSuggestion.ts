@@ -22,6 +22,7 @@
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { requireOnePayer, requirePayers } from '$lib/server/wish/payers.js';
 import { openingPrice, plainExcerpt } from '$lib/sheirut/quoteState';
 import { loadQuote, postToRequestChat } from '../../sheirut/quote.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
@@ -85,6 +86,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const owners = ratAttrs.users_permissions_users?.data ?? [];
   const isOwner = owners.some((o: any) => String(o.id) === String(context.userId));
   if (!isOwner) throw new Error('Only the ratson owner may reach out on its needs');
+  if (kind === 'matanot') await requireOnePayer(strapi, context, String(ratsonId), ratAttrs);
+  else await requirePayers(strapi, context, String(ratsonId), ratAttrs);
 
   const ratsonStart = ratAttrs.startDate ?? null;
   const ratsonFinish = ratAttrs.finnishDate ?? null;

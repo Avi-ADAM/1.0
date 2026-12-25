@@ -125,6 +125,7 @@ const confirmSheirutHalukaHandler: ActionExecutionHandler = async (params, conte
           sheirutId,
           String(userId),
           {
+            halukaId: String(halukaId),
             recordSale: async (t) => {
               recorded = (await recordWishPaymentSale(strapi, context, {
                 sheirutId, halukaId: t.id, senderId: String(t.senderId ?? senderId), receiverId, amount: t.amount

@@ -11,6 +11,7 @@
  */
 
 import { loadDealDue, type LoadedDealDue, type QidRunner } from '$lib/server/sheirut/dealDue';
+import { withCustomerParts } from '$lib/server/wish/payerShares';
 import { readDealEdits, readDealRecipeEdits, type DealEditView, type DealRecipeView } from '$lib/sheirut/dealEdit';
 import { readDealOffers } from '$lib/server/deal/dealOffers';
 import type { DealOffersView } from '$lib/sheirut/dealOffers';
@@ -56,7 +57,9 @@ export async function readDealPieces(run: QidRunner, sheirutId: string, viewerId
   const track = loadDealTrack(run, sheirutId);
 
   const [due, offers, parts] = await Promise.all([
-    loadDealDue(run, sheirutId).catch(warn('what the deal owes')),
+    loadDealDue(run, sheirutId)
+      .then((d) => withCustomerParts(d, run))
+      .catch(warn('what the deal owes')),
     run('417dealOpenOffers', { id: sheirutId })
       .then(async (res) => {
         const t = await track;

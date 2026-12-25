@@ -39,6 +39,12 @@
   "paidSoFar": "Paid So Far",
   "remaining": "Remaining",
   "inTransit": "Sent, awaiting the providers’ confirmation",
+  "payers": {
+    "title": "Who pays what",
+    "you": "Your part",
+    "waiting": "not sent yet",
+    "sent": "sent"
+  },
   "pendingApproval": "Pending Approval",
   "paid": "Paid",
   "balance": "Balance",
@@ -148,6 +154,7 @@
   "negSentTitle": "Proposal sent",
   "negSentBody": "The wisher will approve your terms or propose others. You will be notified.",
   "negWaiting": "Your proposal was sent — waiting for the wisher’s answer",
+  "payersMany": "{{count}} people pay for this together. Each owes only their own part.",
   "negApproveTheirs": "I'm in - approve these terms",
   "negError": "Could not send the proposal",
   "negDeadlineYou": "You have until {{when}} to answer — without an answer the terms on the table are approved automatically",

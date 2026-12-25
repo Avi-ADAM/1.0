@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { AssistantState } from '$lib/assistant/types.js';
 import { placeRows, planWishApply, wishToState } from '$lib/assistant/wish.js';
 import { buildPlan, cleanSvg } from './build.js';
-import { applyPlanOps, carryPlan, contribute, type Contribution } from './ops.js';
+import { applyPlanOps, carryPlan, contribute, hearers, helpers, say, worthTelling, type Contribution } from './ops.js';
 import { heldRows, keepMark, markOf } from './link.js';
 import { narrowed, planView } from './view.js';
 
@@ -266,5 +266,163 @@ describe('a plan that became a wish', () => {
   it('leaves an ordinary wish list alone', () => {
     const rebuilt = wishToState({ extracted_missions: [{ name: 'A' }] });
     expect(carryPlan({ items: [] }, rebuilt)).toBe(rebuilt);
+  });
+});
+
+describe('changes people propose to the list (C4)', () => {
+  const s = build(input);
+  const sound = keyOf(s, 'Sound for 60');
+  const settle = (state: AssistantState, id = 'o1', to: 'in' | 'aside' = 'in') => applyPlanOps(state, [{ op: 'settle', id, to }]);
+
+  it('a change waits, then becomes the row, with its price as something people said', () => {
+    const after = must(offer(s, { gap: sound, kind: 'change', propose: { label: 'Sound for 80', high: 2500, low: 900 }, name: 'Dan', text: 'More families came' }));
+    expect(planView(after).rows.find((r) => r.key === sound)).toMatchObject({ name: 'Sound for 60', waiting: 1 });
+    // Others see that something waits, not what.
+    expect(JSON.stringify(planView(after))).not.toContain('Sound for 80');
+    const v = planView(settle(after).state);
+    expect(v.rows.find((r) => r.key === sound)).toMatchObject({ name: 'Sound for 80', low: 900, high: 2500, basis: 'said' });
+  });
+
+  it('a change that changes nothing, and one with no reason to remove, are sent back', () => {
+    expect(offer(s, { gap: sound, kind: 'change', propose: { label: 'Sound for 60', low: 600, high: 1800 }, name: 'Dan' })).toMatchObject({ reason: 'same' });
+    expect(offer(s, { gap: sound, kind: 'drop', name: 'Dan' })).toMatchObject({ reason: 'text' });
+    expect(offer(s, { kind: 'add', propose: { group: 'wishMissions', label: 'x' }, name: 'Dan' })).toMatchObject({ reason: 'label' });
+    expect(offer(s, { kind: 'add', propose: { group: 'products', label: 'Tables' }, name: 'Dan' })).toMatchObject({ reason: 'kind' });
+  });
+
+  it('an addition belongs to no row until it is put in', () => {
+    const after = must(offer(s, { kind: 'add', propose: { group: 'wishMissions', label: 'Clear up', low: 100 }, name: 'Dan', text: 'Someone has to' }));
+    expect(planView(after).additions).toEqual({ waiting: 1 });
+    expect(planView(after, { owner: true }).additions.offers?.[0]).toMatchObject({ propose: { group: 'wishMissions', label: 'Clear up', low: 100, high: 100 } });
+    const v = planView(settle(after).state, { owner: true });
+    expect(v.additions).toEqual({ waiting: 0, offers: [] });
+    const row = v.rows.find((r) => r.name === 'Clear up')!;
+    expect(row).toMatchObject({ low: 100, high: 100, note: 'Someone has to', kind: 'work' });
+    expect(row.offers?.[0]).toMatchObject({ name: 'Dan', status: 'in' });
+  });
+
+  it('a removal takes the row off, where it can come back; the offer itself is not undone', () => {
+    const off = settle(must(offer(s, { gap: sound, kind: 'drop', name: 'Dan', text: 'The hall has sound' }))).state;
+    const v = planView(off, { owner: true });
+    expect(v.rows.some((r) => r.key === sound)).toBe(false);
+    expect(v.aside).toContainEqual({ key: sound, name: 'Sound for 60' });
+    expect(settle(off, 'o1', 'aside').applied).toBe(0);
+  });
+
+  it('a change put in does not take the place of whoever does the row', () => {
+    let state = must(offer(s, { gap: sound, kind: 'me', name: 'Noa', contact: 'n@x.il' }, 'hands'));
+    state = settle(state, 'hands').state;
+    state = settle(must(offer(state, { gap: sound, kind: 'change', propose: { low: 700, high: 900 }, name: 'Dan' }))).state;
+    const row = planView(state, { owner: true }).rows.find((r) => r.key === sound)!;
+    expect(row).toMatchObject({ takenBy: 'Noa', low: 700, high: 900 });
+    expect(row.offers?.map((o) => o.status)).toEqual(['in', 'in']);
+  });
+
+  it('a row a supplier answered keeps its name, and a proposal to rename it goes nowhere', () => {
+    const answered: AssistantState = { ...s, items: s.items.map((it) => (it.key === sound ? { ...it, committed: { proposalId: '1' } as any } : it)) };
+    expect(offer(answered, { gap: sound, kind: 'drop', name: 'Dan', text: 'no need' })).toMatchObject({ reason: 'kind' });
+    const renamed = must(offer(s, { gap: sound, kind: 'change', propose: { label: 'Other' }, name: 'Dan' }));
+    const later: AssistantState = { ...renamed, items: answered.items };
+    expect(settle(later)).toMatchObject({ applied: 0, rejected: [{ reason: 'committed' }] });
+  });
+});
+
+describe('someone the owner chose to edit', () => {
+  const s = build(input);
+  const sound = keyOf(s, 'Sound for 60');
+  it('changes the rows and nothing else', () => {
+    const r = applyPlanOps(
+      s,
+      [
+        { op: 'rename', key: sound, label: 'Sound for 80' },
+        { op: 'add', group: 'wishMissions', label: 'Clear up' },
+        { op: 'summary', text: 'mine now' },
+        { op: 'settle', id: 'o1', to: 'in' },
+        { op: 'invite', name: 'Friend' },
+        { op: 'setField', field: 'title', value: 'x' }
+      ],
+      'manual',
+      new Date(),
+      { editor: true, mint: () => 'abcdefgh' }
+    );
+    expect(r.applied).toBe(2);
+    expect(r.rejected.map((x) => x.reason)).toEqual(['notAllowed', 'notAllowed', 'notAllowed', 'notAllowed']);
+  });
+  it('sees what came off, and not what people offered', () => {
+    const v = planView(applyPlanOps(must(offer(s, { gap: sound, kind: 'me', name: 'Noa', contact: '050-1' })), [{ op: 'drop', key: sound }]).state, { editor: true });
+    expect(v.aside).toHaveLength(1);
+    expect(JSON.stringify(v)).not.toContain('050-1');
+  });
+});
+
+describe('the conversation beside a row', () => {
+  const s = build(input);
+  const sound = keyOf(s, 'Sound for 60');
+  const put = (state: AssistantState, id: string, at: string, uid?: string, by?: 'owner') => {
+    const r = say(state, { gap: sound, name: `n${id}`, text: `t${id}` }, { id, at, uid, by });
+    if (!('note' in r)) throw new Error(r.reason);
+    return r;
+  };
+
+  it('is read by everyone at once, without the account behind it', () => {
+    const v = planView(put(s, '1', '2026-12-23T10:00:00Z', '77').state);
+    expect(v.rows.find((r) => r.key === sound)?.talk).toEqual([{ id: '1', name: 'n1', text: 't1', at: '2026-12-23T10:00:00Z', by: null }]);
+    expect(JSON.stringify(v)).not.toContain('"77"');
+  });
+
+  it('the owner takes a message off', () => {
+    const { state } = put(s, '1', '2026-12-23T10:00:00Z');
+    expect(planView(applyPlanOps(state, [{ op: 'unsay', id: '1' }]).state).rows.find((r) => r.key === sound)?.talk).toEqual([]);
+  });
+
+  it('tells the owner and whoever is in it, once for a run of messages', () => {
+    const a = put(s, '1', '2026-12-23T10:00:00Z', '8');
+    expect(hearers(a.state, a.note, '7')).toEqual(['7']);
+    const b = put(a.state, '2', '2026-12-23T10:05:00Z', '9');
+    // The owner has an unread message from five minutes ago; 8 has heard nothing back yet.
+    expect(hearers(b.state, b.note, '7')).toEqual(['8']);
+    const c = put(b.state, '3', '2026-12-23T10:06:00Z', '7', 'owner');
+    expect(hearers(c.state, c.note, '7')).toEqual(['9']);
+    const d = put(c.state, '4', '2026-12-23T10:07:00Z', '9');
+    expect(hearers(d.state, d.note, '7')).toEqual(['7']);
+    const e = put(d.state, '5', '2026-12-23T11:00:00Z');
+    expect(hearers(e.state, e.note, '7').sort()).toEqual(['7', '8', '9']);
+  });
+});
+
+describe('telling the people who helped', () => {
+  const now = new Date('2026-12-23T10:00:00Z');
+  const s = build(input);
+  const sound = keyOf(s, 'Sound for 60');
+  const narrow = (state: AssistantState, low: number, high: number) => applyPlanOps(state, [{ op: 'setSpec', key: sound, spec: { low, high } }]).state;
+
+  it('only when the range got clearly tighter, and once a day', () => {
+    // 600–2200 at first: a width of 1600.
+    expect(worthTelling(s, narrow(s, 700, 1800), now)).toBeNull();
+    const tight = narrow(s, 900, 1200);
+    expect(worthTelling(s, tight, now)).toEqual({ low: 900, high: 1600 });
+    const told: AssistantState = { ...tight, plan: { ...tight.plan!, told: { low: 900, high: 1600, at: '2026-12-23T08:00:00Z' } } };
+    expect(worthTelling(told, narrow(told, 1000, 1000), now)).toBeNull();
+    expect(worthTelling(told, narrow(told, 1000, 1000), new Date('2026-12-25T10:00:00Z'))).toEqual({ low: 1000, high: 1400 });
+  });
+
+  it('not when a price was only taken off', () => {
+    expect(worthTelling(s, applyPlanOps(s, [{ op: 'setSpec', key: sound, spec: { low: null, high: null } }]).state, now)).toBeNull();
+  });
+
+  it('reaches the accounts whose words are in the plan, never the owner', () => {
+    const hall = keyOf(s, 'Until when is the hall open?');
+    let state = must(offer(s, { gap: hall, kind: 'answer', text: 'Ten', name: 'Noa' }, 'a', '8'));
+    state = must(offer(state, { gap: sound, kind: 'me', name: 'Dan' }, 'b', '9'));
+    expect(helpers(applyPlanOps(state, [{ op: 'settle', id: 'a', to: 'in' }]).state, '7')).toEqual(['8']);
+    expect(helpers(applyPlanOps(state, [{ op: 'settle', id: 'a', to: 'in' }]).state, '8')).toEqual([]);
+  });
+
+  it('a plan that opened with no prices is measured from its first whole estimate', () => {
+    const bare = build({ title: 'Trip', rows: [{ kind: 'work', name: 'Drive' }, { kind: 'thing', name: 'Bus' }] });
+    const [a, b] = bare.items.map((it) => it.key);
+    const half = applyPlanOps(bare, [{ op: 'setSpec', key: a, spec: { low: 10, high: 20 } }]).state;
+    expect(planView(half).first).toBeNull();
+    expect(planView(applyPlanOps(half, [{ op: 'setSpec', key: b, spec: { low: 100, high: 300 } }]).state).first).toEqual({ low: 110, high: 320 });
   });
 });

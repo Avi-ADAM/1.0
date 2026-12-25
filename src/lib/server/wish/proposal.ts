@@ -47,6 +47,8 @@ export interface WishProposal {
   signDigest: string;
   /** The wish's other proposals: their status and price (what the plan is worth so far). */
   siblings: Array<{ id: string; status: string | null; price: number }>;
+  /** All the wish's proposals, as qid 105 returns them. */
+  nodes: any[];
 }
 
 /**
@@ -142,7 +144,8 @@ export async function loadWishProposal(
         id: String(n.id),
         status: n?.attributes?.status_proposal ?? null,
         price: Number(n?.attributes?.total_price) || 0
-      }))
+      })),
+    nodes: res?.data?.ratsonProposals?.data ?? []
   };
 }
 

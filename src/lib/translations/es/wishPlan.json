@@ -45,8 +45,8 @@
     "taken": "{{name}} se encarga",
     "found": "Se encontró a alguien a través del concierge",
     "answered": "Ya hay una oferta para esta línea, así que solo se cambia de nombre o se quita en la página de la petición.",
-    "waiting1": "Una respuesta espera a quienes organizan",
-    "waitingMany": "{{count}} respuestas esperan a quienes organizan"
+    "waiting1": "Una propuesta espera a quienes organizan",
+    "waitingMany": "{{count}} propuestas esperan a quienes organizan"
   },
   "who": {
     "skilled": "Requiere experiencia",
@@ -62,7 +62,9 @@
     "answer": "Tengo la respuesta",
     "me": "Me encargo yo",
     "someone": "Conozco a alguien",
-    "ask": "Preguntar a alguien"
+    "ask": "Preguntar a alguien",
+    "change": "Proponer un cambio",
+    "drop": "Proponer quitarlo"
   },
   "form": {
     "answerLabel": "La respuesta",
@@ -75,7 +77,9 @@
     "send": "Enviar a quienes organizan",
     "cancel": "Cancelar",
     "sent": "Gracias. Ya espera a quienes organizan.",
-    "own": "Empezar mi propio plan"
+    "own": "Empezar mi propio plan",
+    "changeLabel": "¿Por qué? (opcional)",
+    "dropLabel": "¿Por qué se puede quitar?"
   },
   "err": {
     "text": "Falta el texto.",
@@ -85,7 +89,10 @@
     "gone": "Esta línea ya no está en el plan. Actualiza la página.",
     "limited": "Demasiados intentos. Espera un poco y vuelve a probar.",
     "failed": "No se ha guardado. Inténtalo de nuevo.",
-    "copy": "No se pudo copiar. Selecciona el texto y cópialo."
+    "copy": "No se pudo copiar. Selecciona el texto y cópialo.",
+    "label": "Falta el nombre.",
+    "same": "Todavía no has cambiado nada.",
+    "talkFull": "Esta conversación está llena."
   },
   "ask": {
     "title": "El mensaje, cámbialo como quieras",
@@ -97,6 +104,29 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "close": "Cerrar"
+  },
+  "offer": {
+    "me": "Me encargo yo",
+    "someone": "Conozco a alguien",
+    "change": "Propone un cambio",
+    "drop": "Propone quitarlo",
+    "add": "Propone añadir",
+    "doChange": "Cambiarlo así",
+    "additions": "Qué proponen añadir",
+    "addTitle": "¿Falta algo aquí?",
+    "addLead": "Puedes proponer una pregunta, un trabajo o algo que traer. Quienes organizan deciden qué entra.",
+    "waiting1": "Una propuesta de añadir espera a quienes organizan",
+    "waitingMany": "{{count}} propuestas de añadir esperan a quienes organizan"
+  },
+  "talk": {
+    "open": "Hablar de esto",
+    "count": "Conversación ({{count}})",
+    "label": "¿Qué quieres decir?",
+    "public": "Lo lee cualquiera que tenga el enlace del plan.",
+    "send": "Enviar",
+    "remove": "Quitar",
+    "owner": "organiza",
+    "editor": "edita"
   },
   "owner": {
     "share": "Enviar todo el plan",
@@ -138,6 +168,61 @@
     "nothingLeft": "El plan aún no tiene nada que hacer ni que traer.",
     "close": "Cerrar el enlace",
     "closeSure": "Una vez cerrado, nadie podrá volver a abrir este plan, tú tampoco. ¿Cerrarlo?"
+  },
+  "editors": {
+    "title": "Quién edita contigo",
+    "lead": "Quien añadas recibe un enlace propio y cambia las líneas sin esperar aprobación. Aceptar propuestas, elegir la manera, publicar y cerrar solo puedes hacerlo tú.",
+    "add": "Añadir a la edición",
+    "copy": "Copiar su enlace",
+    "copied": "Copiado. Quien reciba este enlace podrá editar.",
+    "remove": "Dejar de editar",
+    "you": "{{name}}, aquí puedes cambiar las líneas. Solo quienes organizan aceptan propuestas, publican y cierran.",
+    "paused": "La petición ya está publicada, así que solo la cambian quienes organizan. Desde aquí puedes proponer cambios."
+  },
+  "pay": {
+    "title": "Pagamos entre varias personas",
+    "openLead": "¿Lo compras con más gente? Cada persona que paga firma qué se compra y lo máximo que pagaría. Solo se contacta con proveedores cuando todas han firmado.",
+    "open": "Abrir el pago compartido",
+    "onlyYou": "Por ahora solo pagas tú. Envía el enlace de esta página a quien pague contigo; se une aquí.",
+    "one": "Por ahora paga una persona.",
+    "many": "{{count}} personas pagan esto juntas.",
+    "signedOf": "Han firmado lo que pone aquí ahora: {{signed}} de {{count}}.",
+    "ready": "Todas las personas han firmado y los importes alcanzan. Ya se puede contactar con proveedores.",
+    "readyNoPrice": "Todas las personas han firmado y ya se puede contactar con proveedores. Aún no hay estimación, así que los importes se comprobarán con el precio antes de cerrar.",
+    "short": "Faltan {{amount}} para llegar a la estimación alta. Alguien puede subir su importe, puede unirse otra persona o se puede quitar una fila.",
+    "yourMax": "Tu máximo: {{amount}}.",
+    "partYou": "Tu parte de la estimación alta: {{amount}}.",
+    "partJoin": "Una parte igual de la estimación alta, si te unes: {{amount}}.",
+    "join": "Unirme al pago",
+    "account": "Para firmar hace falta una cuenta.",
+    "what": "Qué firmas",
+    "whatRows": "Todas las filas de esta página, con sus horas y cantidades.",
+    "when": "Cuándo",
+    "where": "Dónde",
+    "online": "En línea",
+    "max": "Lo máximo que pagaré",
+    "maxHint": "Las demás personas no ven este importe.",
+    "maxHintOwner": "Las demás personas no ven este importe. Si solo lo organizas, escribe 0.",
+    "note": "Firmar no es pagar, y puedes salir hasta que se cierre el trato con los proveedores.",
+    "sign": "Firmar",
+    "signOpen": "Firmar y abrir",
+    "changed": "Lo que se compra ha cambiado desde tu firma. Revísalo y firma de nuevo.",
+    "edit": "Cambiar mi importe",
+    "leave": "Salir del pago compartido",
+    "leaveSure": "¿Salir del pago compartido? Puedes volver a unirte firmando.",
+    "close": "Cerrar el pago compartido",
+    "closeSure": "¿Cerrar el pago compartido? La petición seguirá con una sola persona que paga.",
+    "has": "Firmado",
+    "waits": "Falta la firma",
+    "without": "Seguir sin esta persona",
+    "withoutSure": "¿Seguir sin {{name}}? Recibirá un aviso y podrá volver a unirse firmando.",
+    "err": {
+      "ceiling": "Escribe un importe mayor que cero.",
+      "changed": "Lo que se compra ha cambiado mientras leías. Revísalo e inténtalo de nuevo.",
+      "full": "Ya pagan muchas personas y no se puede añadir a más.",
+      "notAlone": "Todavía pagan otras personas, así que no se puede cerrar.",
+      "signed": "Ya ha firmado, así que no se puede seguir sin esta persona."
+    }
   },
   "agent": {
     "title": "Responder con un agente de IA",
@@ -184,5 +269,31 @@
     "lead": "Esta es la lista del propio deseo. Quien tenga el enlace puede responder y ofrecer, y tú decides qué entra.",
     "rest": "Las líneas del plan",
     "closeSure": "Cuando lo cierres, nadie podrá abrir el enlace. La lista se queda en el deseo. ¿Cerrarlo?"
+  },
+  "suppliers": {
+    "title": "Proveedores que esperan vuestra respuesta",
+    "offer": "Propuesta de un proveedor",
+    "hours": "{{count}} horas",
+    "quantity": "Cantidad: {{count}}",
+    "inside": "Está dentro de lo que firmasteis, así que la respuesta de cualquiera sale al momento.",
+    "until": "Sin respuesta antes de: {{when}}, queda aprobado.",
+    "short": "Faltan {{amount}} por encima de los importes que fijasteis.",
+    "unsigned": "No todas las personas que pagan han firmado lo que se compra ahora.",
+    "outside": "La respuesta solo llega al proveedor cuando las firmas la cubren, y el silencio no es un sí.",
+    "part": "Con esto, tu parte de toda la compra es de hasta {{amount}}.",
+    "heldApprove": "Vuestra parte lo ha aprobado.",
+    "heldCounter": "Vuestra parte ha propuesto: {{terms}}.",
+    "heldWaits": "El proveedor aún no lo sabe. Sale por sí solo cuando las firmas lo cubran.",
+    "approve": "Aprobar",
+    "counter": "Proponer otra versión",
+    "raise": "Subir mi importe",
+    "hoursLabel": "Horas",
+    "quantityLabel": "Cantidad",
+    "priceLabel": "Precio",
+    "why": "¿Por qué? El proveedor lo leerá",
+    "send": "Enviar",
+    "sent": "La respuesta ha salido hacia el proveedor.",
+    "same": "Son las mismas condiciones. Para mantenerlas, aprueba.",
+    "moved": "Ya se ha respondido al proveedor o la propuesta ha cambiado. Así está ahora."
   }
 }

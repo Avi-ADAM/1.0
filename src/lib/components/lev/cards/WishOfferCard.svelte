@@ -89,6 +89,8 @@
       });
       const result = await response.json();
       if (!result.success) throw new Error(result.error?.message || 'Failed');
+      // Several pay, and it is outside what they signed: it was not accepted yet.
+      if (result.data?.held) return void toast.info($t('lev.cards.wishOffer.held'));
 
       toast.success(action === 'accept' ? $t('lev.cards.wishOffer.accepted') : $t('lev.cards.wishOffer.hidden'));
       dropOffer();

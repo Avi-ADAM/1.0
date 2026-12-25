@@ -17,6 +17,7 @@
  * the first counter (`$lib/wish/restime` `silenceApplies`).
  */
 
+import { offeredToBuyers } from './buyersSide.js';
 import { signDigestOf } from './proposal.js';
 
 type Strapi = { execute: (qid: string, vars: any, jwt: string, fetch: any) => Promise<any> };
@@ -215,6 +216,8 @@ export async function createVolunteerProposal(
       )
       .catch((e: unknown) => console.warn('[volunteerProposal] owner notification failed (non-fatal):', e));
   }
+  // Whoever pays for it with them answers too.
+  void offeredToBuyers(strapi, context, ratAttrs, ratsonId, proposalId);
 
   return {
     data: { proposalId, ratsonId, openMissionId: String(openMissionId), coveredIdx: matchedIdx, concierge: true, countered },

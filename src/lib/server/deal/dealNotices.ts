@@ -47,7 +47,7 @@ export async function loadDealNotices(
           deal: { sheirutId: ref.sheirutId, name: ref.name, createdAt: ref.createdAt },
           offers: p.offers,
           edits: p.edits,
-          due: p.due ? { remaining: p.due.remaining, customerIds: p.due.customerIds } : null,
+          due: p.due ? { remaining: p.due.remaining, customerIds: p.due.customerIds, customerParts: p.due.customerParts } : null,
           parts: p.parts
         });
       })

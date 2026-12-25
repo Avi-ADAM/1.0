@@ -3,6 +3,7 @@ import type { SaleData } from '$lib/stores/levStores';
 import { mapSaleData } from '$lib/utils/levDataExtractors';
 import { stripHtml } from '$lib/utils/stripHtml';
 import { sendViaProxy } from '$lib/server/sendViaProxy.js';
+import { payerCounts } from '$lib/server/wish/payerShares.js';
 import { negotiationView, type NegotiationView } from '$lib/server/wish/negotiationView.js';
 import { normalizeRestime } from '$lib/wish/restime.js';
 import { readWishPricing, type WishPricing } from '$lib/server/wish/pricingTrack';
@@ -78,6 +79,8 @@ export interface IncomingWishInvitation {
    * gift then, and only the provider's own yes gives it. Null otherwise.
    */
   helpAmount?: number | null;
+  /** How many people pay for it together; each owes only their own part. Absent when one does. */
+  payers?: number;
   values: string[];
   categories: string[];
 }
@@ -271,6 +274,7 @@ export async function fetchWishInvitationsForUser(
     // And how the money works on each — only while the switch is on (pricingTracksFlag).
     const pricings = new Map<string, WishPricing | null>();
     const tracks = pricingTracksEnabled();
+    const counted = payerCounts(wishIds, fetchFn);
     await Promise.all(
       wishIds.map(async (id) => {
         try {
@@ -285,10 +289,12 @@ export async function fetchWishInvitationsForUser(
       })
     );
 
+    const payers = await counted;
     return nodes
       .map((n: any) => {
         const rid = String(n?.attributes?.ratson?.data?.id);
-        return mapWishInvitation(n, userId, paces.get(rid), pricings.get(rid));
+        const wish = mapWishInvitation(n, userId, paces.get(rid), pricings.get(rid));
+        return wish && payers.has(rid) ? { ...wish, payers: payers.get(rid) } : wish;
       })
       .filter((x: IncomingWishInvitation | null): x is IncomingWishInvitation => x !== null);
   } catch (e) {

@@ -8,7 +8,7 @@
 </script>
 
 <Panel title={$t('deals.partiesTitle')}>
-  {#each parties as p (p.name)}
+  {#each parties as p, i (p.name + i)}
     <div class="item">
       <div class="av" style={p.avatarStyle}>{p.initials}</div>
       <div class="info">

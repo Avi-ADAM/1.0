@@ -8,6 +8,7 @@
  * Validates: Requirements 2.1, 2.2, 2.3, 2.4
  */
 
+import { isSheirutCustomer } from '$lib/server/sheirut/isCustomer.js';
 import type {
   AuthRule,
   AuthorizationResult,
@@ -299,8 +300,7 @@ export class AuthorizationEngine {
         context.fetch
       );
 
-      const pends = result?.data?.sheirutpends?.data || [];
-      if (pends.length === 0) {
+      if (!isSheirutCustomer(result, userId)) {
         return {
           authorized: false,
           reason: rule.errorMessage || 'User is not the customer of this sheirut'

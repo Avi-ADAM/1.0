@@ -29,6 +29,8 @@
 
 import { pricedResourceRows } from '$lib/pooling/bomPrice';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { requirePayers } from '$lib/server/wish/payers.js';
+import { planTeller } from '$lib/server/wishPlan/tell.js';
 import { actionTranslator, moderationReasons } from '../actionErrors.js';
 import { createSheirutFromPendingConfig } from './createSheirutFromPending.js';
 import { STRAPI_URL } from '$lib/server/strapiUrl.js';
@@ -106,18 +108,51 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     throw new Error(t('server.error.wishUnassignedParts', { count: unassigned.length }));
   }
 
-  // ── 3. Collect providers, total, and bind each part to its provider ────────
+  // ── 3. The price, and whether everyone who pays stands behind it ──────────
+  const missionCost = (a: any) => (Number(a.hoursPerUnit) || 0) * (Number(a.ratePerHour) || 0) * (Number(a.unitsPerProduct) || 1);
+  const resourceCost = (a: any) => (Number(a.pricePerUnit) || 0) * (Number(a.quantityPerUnit) || 1);
+  const total =
+    recipeMissions.reduce((s, l) => s + missionCost(l.attributes ?? {}), 0) +
+    recipeResources.reduce((s, l) => s + resourceCost(l.attributes ?? {}), 0);
+
+  // The pricing track the deal is signed under (PLAN_DEAL_PRICING_TRACKS P1). Best-effort: a
+  // failed read leaves it null, which is `atCost` — how the deal behaves anyway.
+  const pricing = await readWishPricing(strapi, context, String(ratsonId));
+  const pricingTrack: PricingTrack | null = pricing
+    ? dealPricingTrack(
+        pricing.wish,
+        Object.values(pricing.proposals)
+          .filter((p) => p.status === 'accepted')
+          .map((p) => p.track)
+      )
+    : null;
+  // On a fixed price she pays what she said she can, never more than the plan (P7): a
+  // price below it is the providers' gift (`dealSupport`), and each of them said yes to
+  // it themselves — their silence never matured it (`matureWishProposal`). A price of 0
+  // bills nothing, so the deal is paid as it opens (P4).
+  // Her amount is a price only when she chose a fixed price herself; on a wish she left
+  // at cost (or "not sure") it is a ceiling, and a provider who countered with a fixed
+  // price agreed to their own figure, never to hers.
+  const price = pricingTrack
+    ? fixedDealPrice({
+        track: pricingTrack,
+        given: ratAttrs.bounti === true && pricing?.wish === 'fixed',
+        amount: ratAttrs.totalbounti,
+        planValue: total
+      })
+    : total;
+  // Before anything is created: a deal that not everyone agreed to pay for is not opened.
+  const payers = await requirePayers(strapi, context, String(ratsonId), ratAttrs, price);
+  /** Its customers: the wisher first, and whoever else pays. */
+  const clientIds = [wisherId, ...payers.map((p) => p.userId).filter((id) => id !== wisherId)];
+
+  // ── 3b. Collect providers and bind each part to its provider ───────────────
   const providerIds = new Set<string>();
-  let total = 0;
 
   for (const rm of recipeMissions) {
     const a = rm.attributes ?? {};
     const uid = a.assignedMember?.data?.id ? String(a.assignedMember.data.id) : null;
     if (uid) providerIds.add(uid);
-    total +=
-      (Number(a.hoursPerUnit) || 0) *
-      (Number(a.ratePerHour) || 0) *
-      (Number(a.unitsPerProduct) || 1);
 
     // Bind the mission to the provider so BOM activation assigns the
     // mesimabetahalich to them (createSheirutFromPending reads pendm.rishon).
@@ -135,7 +170,6 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     const a = rr.attributes ?? {};
     const uid = a.assignedMember?.data?.id ? String(a.assignedMember.data.id) : null;
     if (uid) providerIds.add(uid);
-    total += (Number(a.pricePerUnit) || 0) * (Number(a.quantityPerUnit) || 1);
 
     const pmashId = a.pmash?.data?.id ? String(a.pmash.data.id) : null;
     if (pmashId && uid) {
@@ -216,23 +250,11 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     : null;
   if (!sheirutpendId) throw new Error(t('server.error.wishSheirutpendCreateFailed'));
 
-  // ── 6b. The pricing track the deal is signed under (PLAN_DEAL_PRICING_TRACKS P1) ──
-  // Best-effort: a failed read leaves it null, which is `atCost` — how the deal behaves anyway.
-  const pricing = await readWishPricing(strapi, context, String(ratsonId));
-  const pricingTrack: PricingTrack | null = pricing
-    ? dealPricingTrack(
-        pricing.wish,
-        Object.values(pricing.proposals)
-          .filter((p) => p.status === 'accepted')
-          .map((p) => p.track)
-      )
-    : null;
-
   // ── 7. Produce the Sheirut + activate the BOM (reuse the tested flow) ───────
   let serviceId: string | null = null;
   try {
     const out = await (createSheirutFromPendingConfig.graphqlOperation as ActionExecutionHandler)(
-      { sheirutpendId, projectId: weaveId, clientId: wisherId, recipientIds: providers, oneTime: true },
+      { sheirutpendId, projectId: weaveId, clientId: wisherId, clientIds, recipientIds: providers, oneTime: true },
       context,
       util
     );
@@ -245,19 +267,6 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   // Written only when someone chose a track: null is legacy = atCost, so a deal nobody
   // chose for stays exactly as it was, and a backend without the field never sees it.
   if (serviceId && pricingTrack) {
-    // On a fixed price she pays what she said she can, never more than the plan (P7): a
-    // price below it is the providers' gift (`dealSupport`), and each of them said yes to
-    // it themselves — their silence never matured it (`matureWishProposal`). A price of 0
-    // bills nothing, so the deal is paid as it opens (P4).
-    // Her amount is a price only when she chose a fixed price herself; on a wish she left
-    // at cost (or "not sure") it is a ceiling, and a provider who countered with a fixed
-    // price agreed to their own figure, never to hers.
-    const price = fixedDealPrice({
-      track: pricingTrack,
-      given: ratAttrs.bounti === true && pricing?.wish === 'fixed',
-      amount: ratAttrs.totalbounti,
-      planValue: total
-    });
     const data: Record<string, unknown> = { pricingTrack };
     if (Math.abs(price - total) >= 0.005) Object.assign(data, { total: price, price });
     if (pricingTrack === 'fixed' && price <= 0) Object.assign(data, { moneyTransfered: true, iTransferMoney: true });
@@ -291,6 +300,12 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     await strapi.execute('100updateRatson', { id: ratsonId, status_ratson: 'fulfilled' }, context.jwt, context.fetch);
   } catch (e) {
     console.warn('[materializeWish] ratson status update failed (non-fatal):', e);
+  }
+
+  // The others who pay hear that it is on, and where their part is.
+  const others = clientIds.filter((id) => id !== String(context.userId));
+  if (serviceId && others.length) {
+    planTeller(context.fetch ?? fetch, context.userId, context.lang)({ kind: 'pay', what: 'closed', uids: others, path: `/deals/${serviceId}`, title: wishName });
   }
 
   // ── 9. Seed the wish chat ──────────────────────────────────────────────────

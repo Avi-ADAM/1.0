@@ -27,6 +27,7 @@ import { silenceApplies } from '$lib/wish/restime.js';
 import { armProposalClock } from '$lib/server/wish/clock.js';
 import { negotiationView } from '$lib/server/wish/negotiationView.js';
 import { signDigestOf } from '$lib/server/wish/proposal.js';
+import { signaturesFollow } from '$lib/server/wish/payers.js';
 import { termsDigest } from '$lib/server/wish/termsDigest.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
@@ -84,6 +85,9 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (after === before) {
     return { success: true, data: { ratsonId, changed: false, termsDigest: after, reopened: 0 }, updateStrategy: { type: 'none' as const } };
   }
+
+  // The others who pay for it signed what it was.
+  await signaturesFollow(strapi, context, ratsonId, attrs, { ...attrs, ...patch });
 
   // Every open proposal whose last signature stands behind the old terms is the
   // provider's move again; where they were already talking, the clock restarts.

@@ -45,8 +45,8 @@
     "taken": "{{name}} s’en charge",
     "found": "Quelqu’un a été trouvé par la conciergerie",
     "answered": "Il y a déjà une offre pour cette ligne : on la renomme ou on la retire uniquement sur la page de la demande.",
-    "waiting1": "Une réponse attend les organisateurs",
-    "waitingMany": "{{count}} réponses attendent les organisateurs"
+    "waiting1": "Une proposition attend les organisateurs",
+    "waitingMany": "{{count}} propositions attendent les organisateurs"
   },
   "who": {
     "skilled": "Demande de l’expérience",
@@ -62,7 +62,9 @@
     "answer": "J’ai la réponse",
     "me": "Je m’en charge",
     "someone": "Je connais quelqu’un",
-    "ask": "Demander à quelqu’un"
+    "ask": "Demander à quelqu’un",
+    "change": "Proposer un changement",
+    "drop": "Proposer de le retirer"
   },
   "form": {
     "answerLabel": "La réponse",
@@ -75,7 +77,9 @@
     "send": "Envoyer aux organisateurs",
     "cancel": "Annuler",
     "sent": "Merci. Les organisateurs vont le voir.",
-    "own": "Ouvrir mon propre plan"
+    "own": "Ouvrir mon propre plan",
+    "changeLabel": "Pourquoi ? (facultatif)",
+    "dropLabel": "Pourquoi peut-on s’en passer ?"
   },
   "err": {
     "text": "Il manque le texte.",
@@ -85,7 +89,10 @@
     "gone": "Cette ligne n’est plus dans le plan. Actualisez la page.",
     "limited": "Trop d’essais. Patientez un peu et réessayez.",
     "failed": "Ce n’est pas enregistré. Réessayez.",
-    "copy": "La copie n’a pas marché. Sélectionnez le texte et copiez-le."
+    "copy": "La copie n’a pas marché. Sélectionnez le texte et copiez-le.",
+    "label": "Il manque un nom.",
+    "same": "Rien n’a encore changé.",
+    "talkFull": "Cette conversation est pleine."
   },
   "ask": {
     "title": "Le message, à modifier librement",
@@ -97,6 +104,29 @@
     "copy": "Copier",
     "copied": "Copié",
     "close": "Fermer"
+  },
+  "offer": {
+    "me": "Je m’en charge",
+    "someone": "Je connais quelqu’un",
+    "change": "Propose un changement",
+    "drop": "Propose de le retirer",
+    "add": "Propose d’ajouter",
+    "doChange": "Changer ainsi",
+    "additions": "Ce qu’on propose d’ajouter",
+    "addTitle": "Il manque quelque chose ?",
+    "addLead": "Vous pouvez proposer une question, un travail ou une chose à apporter. Les organisateurs décident ce qui entre.",
+    "waiting1": "Un ajout attend les organisateurs",
+    "waitingMany": "{{count}} ajouts attendent les organisateurs"
+  },
+  "talk": {
+    "open": "En parler",
+    "count": "Conversation ({{count}})",
+    "label": "Que voulez-vous dire ?",
+    "public": "Toute personne qui a le lien du plan peut le lire.",
+    "send": "Envoyer",
+    "remove": "Retirer",
+    "owner": "organise",
+    "editor": "modifie le plan"
   },
   "owner": {
     "share": "Envoyer tout le plan",
@@ -138,6 +168,61 @@
     "nothingLeft": "Le plan ne contient encore rien à faire ni à apporter.",
     "close": "Fermer le lien",
     "closeSure": "Une fois le lien fermé, plus personne ne pourra ouvrir ce plan, vous non plus. Le fermer ?"
+  },
+  "editors": {
+    "title": "Qui modifie le plan avec vous",
+    "lead": "Chaque personne ajoutée reçoit son propre lien et change les lignes sans attendre un accord. Accepter les propositions, choisir une façon de faire, publier et fermer restent réservés à vous.",
+    "add": "Ajouter une personne",
+    "copy": "Copier son lien",
+    "copied": "Copié. La personne qui reçoit ce lien peut modifier le plan.",
+    "remove": "Arrêter l’accès",
+    "you": "{{name}}, vous pouvez changer les lignes ici. Seuls les organisateurs acceptent les propositions, publient et ferment.",
+    "paused": "La demande est déjà publiée : seuls les organisateurs la modifient. Vous pouvez proposer des changements d’ici."
+  },
+  "pay": {
+    "title": "Payer ensemble",
+    "openLead": "Vous achetez cela à plusieurs ? Chaque personne qui paie signe ce qui est acheté et le maximum qu’elle paierait. Les fournisseurs ne sont contactés qu’une fois que tout le monde a signé.",
+    "open": "Ouvrir le paiement à plusieurs",
+    "onlyYou": "Pour l’instant, personne d’autre ne paie. Envoyez le lien de cette page à qui paie avec vous ; on rejoint ici.",
+    "one": "Une personne paie pour l’instant.",
+    "many": "{{count}} personnes paient cela ensemble.",
+    "signedOf": "Ont signé ce qui est écrit ici maintenant : {{signed}} sur {{count}}.",
+    "ready": "Tout le monde a signé et les montants suffisent. Les fournisseurs peuvent être contactés.",
+    "readyNoPrice": "Tout le monde a signé et les fournisseurs peuvent être contactés. Il n’y a pas encore d’estimation : les montants seront comparés au prix avant de conclure.",
+    "short": "Il manque {{amount}} pour atteindre l’estimation haute. Quelqu’un peut augmenter son montant, une autre personne peut rejoindre, ou une ligne peut être retirée.",
+    "yourMax": "Votre maximum : {{amount}}.",
+    "partYou": "Votre part de l’estimation haute : {{amount}}.",
+    "partJoin": "Une part égale de l’estimation haute, si vous rejoignez : {{amount}}.",
+    "join": "Participer au paiement",
+    "account": "Il faut un compte pour signer.",
+    "what": "Ce que vous signez",
+    "whatRows": "Toutes les lignes de cette page, avec les heures et les quantités.",
+    "when": "Quand",
+    "where": "Où",
+    "online": "En ligne",
+    "max": "Le maximum que je paierai",
+    "maxHint": "Les autres ne voient pas ce montant.",
+    "maxHintOwner": "Les autres ne voient pas ce montant. Si vous organisez seulement, écrivez 0.",
+    "note": "Signer n’est pas payer, et vous pouvez partir tant que l’accord avec les fournisseurs n’est pas conclu.",
+    "sign": "Signer",
+    "signOpen": "Signer et ouvrir",
+    "changed": "Ce qui est acheté a changé depuis votre signature. Relisez et signez de nouveau.",
+    "edit": "Changer mon montant",
+    "leave": "Quitter le paiement à plusieurs",
+    "leaveSure": "Quitter le paiement à plusieurs ? Vous pouvez revenir en signant.",
+    "close": "Fermer le paiement à plusieurs",
+    "closeSure": "Fermer le paiement à plusieurs ? La demande continue avec une seule personne qui paie.",
+    "has": "Signé",
+    "waits": "Signature attendue",
+    "without": "Continuer sans cette personne",
+    "withoutSure": "Continuer sans {{name}} ? Un message lui sera envoyé, et un retour reste possible en signant.",
+    "err": {
+      "ceiling": "Écrivez un montant supérieur à zéro.",
+      "changed": "Ce qui est acheté a changé pendant votre lecture. Relisez et réessayez.",
+      "full": "Il y a déjà beaucoup de personnes qui paient, on ne peut plus en ajouter.",
+      "notAlone": "D’autres personnes paient encore, on ne peut donc pas fermer.",
+      "signed": "La signature est déjà là, on ne peut donc pas continuer sans cette personne."
+    }
   },
   "agent": {
     "title": "Répondre avec un agent IA",
@@ -184,5 +269,31 @@
     "lead": "C’est la liste du souhait lui-même. Toute personne qui a le lien peut répondre et proposer, et vous décidez ce qui y entre.",
     "rest": "Les lignes du plan",
     "closeSure": "Une fois le lien fermé, personne ne pourra plus l’ouvrir. La liste reste dans le souhait. Fermer ?"
+  },
+  "suppliers": {
+    "title": "Fournisseurs en attente de votre réponse",
+    "offer": "Proposition d’un fournisseur",
+    "hours": "{{count}} heures",
+    "quantity": "Quantité : {{count}}",
+    "inside": "C’est dans la limite de ce que vous avez signé : la réponse de n’importe qui parmi vous part aussitôt.",
+    "until": "Sans réponse d’ici le {{when}}, c’est approuvé.",
+    "short": "Il manque {{amount}} au-delà des montants que vous avez fixés.",
+    "unsigned": "Toutes les personnes qui paient n’ont pas signé ce qui est acheté maintenant.",
+    "outside": "Une réponse ne part au fournisseur que lorsque les signatures la couvrent, et le silence ne vaut pas accord.",
+    "part": "Avec cela, votre part de tout l’achat va jusqu’à {{amount}}.",
+    "heldApprove": "Votre côté a approuvé.",
+    "heldCounter": "Votre côté a proposé : {{terms}}.",
+    "heldWaits": "Le fournisseur ne le sait pas encore. Cela part tout seul dès que les signatures le couvrent.",
+    "approve": "Approuver",
+    "counter": "Proposer une autre version",
+    "raise": "Augmenter mon montant",
+    "hoursLabel": "Heures",
+    "quantityLabel": "Quantité",
+    "priceLabel": "Prix",
+    "why": "Pourquoi ? Le fournisseur le lira",
+    "send": "Envoyer",
+    "sent": "La réponse est partie au fournisseur.",
+    "same": "Ce sont les mêmes conditions. Pour les garder, approuvez.",
+    "moved": "Quelqu’un a déjà répondu au fournisseur, ou la proposition a changé. Voici où l’on en est."
   }
 }

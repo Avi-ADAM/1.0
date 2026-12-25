@@ -1,5 +1,6 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { confirmPartReceived, loadParts } from '$lib/server/deal/partsReceived.js';
+import { isSheirutCustomer } from '$lib/server/sheirut/isCustomer.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 /**
@@ -30,7 +31,7 @@ const updateSheirutHandler: ActionExecutionHandler = async (params, context, { s
       context.jwt,
       context.fetch
     );
-    if ((res?.data?.sheirutpends?.data ?? []).length === 0) {
+    if (!isSheirutCustomer(res, userId)) {
       throw new Error('Only the customer of this deal can confirm receipt');
     }
     data.iGotIt = true;

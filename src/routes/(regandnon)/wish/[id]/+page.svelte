@@ -372,6 +372,7 @@
                 </div>
               </div>
             {/each}
+            {#if data?.wish?.payers > 1}<p class="hero-payers">{$t('concierge.pub.payers_many', { count: data.wish.payers })}</p>{/if}
           </div>
           <div class="hero-cta-wrap">
             {#if isLoggedIn}
@@ -1127,6 +1128,10 @@
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+  }
+  .hero-payers {
+    flex-basis: 100%;
+    margin: 0;
   }
   .hero-metas {
     display: flex;

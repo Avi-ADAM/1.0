@@ -257,6 +257,8 @@ export interface SaleData {
   projectSrc?: string;
 
   // Customer info
+  /** Everyone who pays for this deal; `customerId` is the one this view is about. */
+  customers?: { id: string; username: string }[];
   customerId: string;
   customerName: string;
   customerSrc?: string;

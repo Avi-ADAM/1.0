@@ -342,6 +342,7 @@
       "reject": "Refuser",
       "processing": "Traitement…",
       "accepted": "Volontaire accepté 💗",
+      "held": "La réponse est gardée et attend les signatures des personnes qui paient avec vous. Le fournisseur ne la voit pas encore.",
       "rejected": "Offre refusée",
       "hide": "Masquer",
       "hidden": "Proposition masquée",

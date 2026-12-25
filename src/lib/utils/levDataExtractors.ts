@@ -2101,7 +2101,19 @@ export function extractProductRequests(userData: any): ProductRequestData[] {
  */
 export function mapSaleData(sheirut: any, projectId: string, userData: any, mode: 'sale' | 'buy'): SaleData {
   const attrs = sheirut.attributes;
-  const customer = attrs.users_permissions_users?.data[0];
+  // Several people may pay for one deal (PLAN_GROUP_BUYERS): each of them follows their own
+  // transfer, and the seller the one that still waits, with whoever sent it.
+  const customers = attrs.users_permissions_users?.data ?? [];
+  const transfers = attrs.halukas?.data ?? [];
+  const senderOf = (h: any) => String(h?.attributes?.usersend?.data?.id ?? '');
+  const halukaData =
+    customers.length < 2
+      ? transfers[0]
+      : mode === 'buy'
+        ? transfers.find((h: any) => senderOf(h) === String(userData.id))
+        : (transfers.find((h: any) => h.attributes?.confirmed !== true) ?? transfers[0]);
+  const shown = mode === 'buy' ? String(userData.id) : senderOf(halukaData);
+  const customer = customers.find((u: any) => String(u.id) === shown) || customers[0];
   const firstMatana = attrs.matanots?.data?.[0]?.attributes;
   const forumData = attrs.forums?.data?.[0];
 
@@ -2126,7 +2138,6 @@ export function mapSaleData(sheirut: any, projectId: string, userData: any, mode
   } : undefined;
 
   // Extract haluka (sheirut money transfer tracking)
-  const halukaData = attrs.halukas?.data?.[0];
   const halukaId = halukaData?.id ? String(halukaData.id) : null;
   const halukaAttrs = halukaData?.attributes;
   const halukaForumId = halukaAttrs?.forum?.data?.id ? String(halukaAttrs.forum.data.id) : null;
@@ -2216,6 +2227,7 @@ export function mapSaleData(sheirut: any, projectId: string, userData: any, mode
     // Fallback to the viewer only on a purchase (they are its customer). A sale with no
     // customer account is a deal for someone off the site (PLAN_OFFSITE_CLIENT) — the
     // member selling it is not its customer.
+    customers: customers.map((u: any) => ({ id: String(u.id), username: u.attributes?.username ?? '' })),
     customerId: customer?.id || (mode === 'buy' ? userData.id : ''),
     customerName: customer?.attributes?.username || (mode === 'buy' ? userData.attributes?.username : ''),
     customerSrc: customer?.attributes?.profilePic?.data?.attributes?.url,

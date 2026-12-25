@@ -3,6 +3,8 @@ import { activateBom } from '$lib/server/deal/activateBom';
 
 const createSheirutFromPendingHandler: ActionExecutionHandler = async (params, context, util) => {
     const { sheirutpendId, projectId, clientId } = params;
+    // Several people may pay for one deal (a wish bought together); each is its customer.
+    const clientIds: string[] = params.clientIds?.length ? params.clientIds : clientId ? [clientId] : [];
     const { strapi } = util;
 
     // 1. Fetch SheirutParam
@@ -19,7 +21,7 @@ const createSheirutFromPendingHandler: ActionExecutionHandler = async (params, c
     const serviceData = {
         project: projectId,
         // User structure says: users_permissions_users (Relation with User).
-        users_permissions_users: clientId ? [clientId] : [],
+        users_permissions_users: clientIds,
 
         price: spData.price,
         quant: spData.quant,
@@ -100,6 +102,7 @@ export const createSheirutFromPendingConfig: ActionConfig = {
         sheirutpendId: { type: 'string', required: true },
         projectId: { type: 'string', required: true },
         clientId: { type: 'string', required: false },
+        clientIds: { type: 'array', required: false, description: 'All the customers, when several pay for it' },
         recipientIds: { type: 'array', required: true },
         oneTime: { type: 'boolean', required: false }
     },

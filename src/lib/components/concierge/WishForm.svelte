@@ -20,7 +20,7 @@
   } from '$lib/concierge/wishDraft.js';
   import { parseWishLink } from '$lib/concierge/wishLink';
   import { track } from '$lib/analytics/track.js';
-  import { planCall, rememberManage } from '$lib/wishPlan/client';
+  import { planCall, rememberKey } from '$lib/wishPlan/client';
   import { goToPath } from '$lib/func/goToPath';
   import { CONCIERGE_INTENT } from '$lib/concierge/regIntent.js';
   import { budgetFields, parsePricingTrack, refuseBudget } from '$lib/sheirut/pricingTrack';
@@ -1385,7 +1385,7 @@
       toast.error($t(r.reason === 'limited' ? 'concierge.new.together.limited' : 'concierge.new.together.failed'));
       return;
     }
-    if (r.manage) rememberManage(r.path.split('/').pop() ?? '', r.manage);
+    if (r.manage) rememberKey('m', r.path.split('/').pop() ?? '', r.manage);
     // The wish is in the plan now; kept here too, it would come back as a second one.
     if (anon && restoredGuestDraft) clearGuestDraft();
     track('plan_start', { via: 'concierge', guest: anon });
@@ -2961,7 +2961,7 @@
                 />
               </label>
               <p class="modal-hint">
-                {$t('concierge.new.groupHint', { count: minJoiners || 1 })}
+                {$t('concierge.new.groupHint')}
               </p>
             {:else}
               <p class="modal-hint">

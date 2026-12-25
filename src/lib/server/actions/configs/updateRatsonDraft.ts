@@ -23,6 +23,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { writeWishRestime } from '$lib/server/wish/clock.js';
+import { requirePayers, signaturesFollow } from '$lib/server/wish/payers.js';
 import { writeWishTrack } from '$lib/server/wish/pricingTrack';
 import { writeGuestView } from '$lib/server/wish/guestView.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
@@ -101,9 +102,21 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
       if (group in p) vars[group] = cleanComponents(p[group], saved[group], group);
     }
   }
-  if (publish) vars.status_ratson = 'open';
+  // Several people may pay for a wish that has a plan. What was written is saved either way,
+  // so that they have something to sign; it is published once they all did.
+  const together = !!planMark(saved.ai_meta);
+  if (publish && !together) vars.status_ratson = 'open';
 
   await strapi.execute('100updateRatson', vars, context.jwt, context.fetch);
+
+  if (together) {
+    const after = { ...saved, ...vars };
+    await signaturesFollow(strapi, context, ratsonId, saved, after);
+    if (publish) {
+      await requirePayers(strapi, context, ratsonId, after);
+      await strapi.execute('100updateRatson', { id: ratsonId, status_ratson: 'open' }, context.jwt, context.fetch);
+    }
+  }
 
   // The advanced setting — how long the other side has to answer proposals. Best-effort: the
   // wish runs at 48 h without it, and the owner can set it again from the wish page.

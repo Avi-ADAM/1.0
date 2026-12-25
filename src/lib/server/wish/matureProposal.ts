@@ -22,6 +22,9 @@
  * worth (PLAN_DEAL_PRICING_TRACKS §5.2). That gap is a gift of their work, and only they
  * give it — so the clock closes, and the proposal waits for their own yes.
  *
+ * Nor is the silence of several people who pay together, on a version outside what they
+ * signed (PLAN_GROUP_BUYERS §3): the action answers `held`, and the clock closes.
+ *
  * Everything that is not a live, negotiated proposal closes its clock without acting
  * (the rule of the whole dispatcher: a clock we will not act on must be closed). A
  * maturation that *fails* leaves the clock open, so the next run tries again instead
@@ -47,7 +50,7 @@ export interface MatureDeps {
   jwt: string;
   fetch: any;
   /** Run an action as a user (the service identity acting for them). */
-  runAction(key: string, params: Record<string, unknown>, userId: string): Promise<{ success: boolean; error?: any }>;
+  runAction(key: string, params: Record<string, unknown>, userId: string): Promise<{ success: boolean; error?: any; /** Several pay, and it is outside what they signed. */ held?: boolean }>;
   closeClock(taid: string): Promise<void>;
   /** Arm a fresh clock at an exact moment (ISO). */
   armClock(proposalId: string, atISO: string): Promise<void>;
@@ -148,6 +151,7 @@ export async function matureWishProposal(proposalId: string, taid: string, deps:
       console.error(`[wish clock] ${key} for proposal ${proposalId} failed — leaving the clock open to retry:`, out.error);
       return 'retry';
     }
+    if (out.held) return close('outside what those who pay signed');
   }
   await deps.closeClock(taid);
   return 'matured';

@@ -3,19 +3,22 @@
  *
  *   GET  ?k=<share key>                        the plan, as this visitor may see it
  *   GET  ?mine=1                               the plans in the signed-in account
- *   POST { op, k, m?, … }
+ *   POST { op, k, m?, e?, … }                m = the manage key, e = an editor's own key
  *     start   { text } | { plan }              open one (no account needed)
  *     open    { k, m }                         the same as GET, for whoever holds the manage key
- *     answer  { k, gap, kind, text, name, contact }
- *     edit    { k, m?, ops, expectedVersion }  its owner
+ *     answer  { k, gap, kind, text, name, contact, propose? }
+ *     say     { k, gap, text, name }           a message beside a row, read by everyone
+ *     edit    { k, m?, e?, ops, expectedVersion }  its owner, or someone they chose
+ *     pay     { k, step, … }                  sign { ceiling, version } | leave | without { id }
+ *             | approve { id, round } | counter { id, round, amount, price, note }  to a supplier
  *     keep    { k, m }                         into the signed-in account
  *     wish    { k }                            the whole list → a draft wish
  *     together { wish, questions? }            from the concierge: a plan over the wish's own list
  *     release { wish, row }                    from the wish's page: look for someone for a row again
  *     close   { k, m? }                        end the link
  *
- * Public on purpose: the link goes to people with no account. The manage key is
- * only ever read from a body, never from an address. An unknown, closed or
+ * Public on purpose: the link goes to people with no account. The manage and edit keys
+ * are only ever read from a body, never from an address. An unknown, closed or
  * expired key all answer the same 404. No model runs here except for `start` with
  * `text`, and `together` on a wish with no list yet, under the composer's own
  * allowance (`takeExtract`).
@@ -38,18 +41,24 @@ import {
   keepPlan,
   myPlans,
   openPlan,
+  payOnPlan,
   planForWish,
   planPath,
   planToWish,
   releaseRow,
+  sayOnPlan,
   startPlan,
   type PlanDeps
 } from '$lib/server/wishPlan/store.js';
 import { wishSaver } from '$lib/server/wishPlan/saveWish.js';
+import { planTeller } from '$lib/server/wishPlan/tell.js';
+import { answerSupplier, sendWaiting, type RunAsOwner, type SupplierStep } from '$lib/server/wish/buyersSide.js';
+import type { PayStep } from '$lib/server/wish/payers.js';
 
 const reads = new RateLimiter();
 const writes = new RateLimiter();
 const answers = new RateLimiter();
+const messages = new RateLimiter();
 const HEADERS = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' };
 
 const reply = (body: unknown, status = 200) => json(body, { status, headers: HEADERS });
@@ -58,7 +67,18 @@ const limited = (seconds = 60) =>
   json({ ok: false, reason: 'limited' }, { status: 429, headers: { ...HEADERS, 'Retry-After': String(seconds) } });
 
 const uidOf = (e: RequestEvent): string | null => (e.locals.uid ? String(e.locals.uid) : null);
-const depsOf = (e: RequestEvent): PlanDeps => ({ strapi: strapiClient, fetch: e.fetch, saveWish: wishSaver(e.fetch, e.locals.lang) });
+const depsOf = (e: RequestEvent): PlanDeps => ({
+  strapi: strapiClient,
+  fetch: e.fetch,
+  saveWish: wishSaver(e.fetch, e.locals.lang),
+  tell: planTeller(e.fetch, uidOf(e), e.locals.lang)
+});
+
+/** The people who pay are one side towards a supplier: an answer any of them gives is given as the wish's owner. */
+const asOwner =
+  (e: RequestEvent, lang: string): RunAsOwner =>
+  (key, params, ownerId, payer) =>
+    actionService.executeAction(key, params, { userId: ownerId, jwt: adminToken(), lang, fetch: e.fetch, payer });
 
 /** Lev's reading of a text. Over the allowance the plan still opens, with nothing broken down yet. */
 function reader(uid: string | null, ip: string) {
@@ -94,7 +114,7 @@ export const POST: RequestHandler = async (event) => {
   if (!body || typeof body !== 'object') return reply({ ok: false, reason: 'badRequest' }, 400);
   const deps = depsOf(event);
   const key = String(body.k ?? '');
-  const viewer = { uid, manage: typeof body.m === 'string' ? body.m : null };
+  const viewer = { uid, manage: typeof body.m === 'string' ? body.m : null, edit: typeof body.e === 'string' ? body.e : null };
   const lang = isLocale(body.lang) ? body.lang : 'he';
 
   switch (body.op) {
@@ -122,7 +142,7 @@ export const POST: RequestHandler = async (event) => {
       if (typeof body.website === 'string' && body.website.trim()) return reply({ ok: true });
       const a = answers.take(callerKey(uid ?? undefined, ip), 30, 60 * 60_000);
       if (!a.ok) return limited(Math.ceil(a.retryAfterMs / 1000));
-      const r = await answerPlan(key, { gap: String(body.gap ?? ''), kind: body.kind, text: body.text, name: body.name, contact: body.contact }, viewer, deps);
+      const r = await answerPlan(key, { gap: String(body.gap ?? ''), kind: body.kind, text: body.text, name: body.name, contact: body.contact, propose: body.propose }, viewer, deps);
       if (!('view' in r)) return r.reason === 'notFound' ? notFound() : reply({ ok: false, reason: r.reason }, r.reason === 'busy' ? 409 : 400);
       if (r.ownerId && r.ownerId !== uid) {
         // The answer is saved either way; a notice that did not go out must not fail it.
@@ -137,11 +157,57 @@ export const POST: RequestHandler = async (event) => {
       return reply({ ok: true, view: r.view });
     }
 
+    case 'say': {
+      if (typeof body.website === 'string' && body.website.trim()) return reply({ ok: true });
+      const m = messages.take(callerKey(uid ?? undefined, ip), 40, 60 * 60_000);
+      if (!m.ok) return limited(Math.ceil(m.retryAfterMs / 1000));
+      const r = await sayOnPlan(key, { gap: String(body.gap ?? ''), name: body.name, text: body.text }, viewer, deps);
+      if ('plan' in r) return reply({ ok: true, plan: r.plan });
+      return r.reason === 'notFound' ? notFound() : reply({ ok: false, reason: r.reason }, r.reason === 'busy' ? 409 : 400);
+    }
+
     case 'edit': {
       const r = await editPlan(key, viewer, { ops: Array.isArray(body.ops) ? body.ops : [], expectedVersion: Number(body.expectedVersion) }, deps);
       if (!('view' in r)) return r.reason === 'notFound' ? notFound() : reply({ ok: false, reason: r.reason }, r.reason === 'notOwner' ? 403 : 502);
       const { ok, conflict, applied, rejected, ...plan } = r;
+      // A row off the list, or a lower price: an answer that waited may be inside what was signed now.
+      const wish = plan.wishPath?.match(/\d+$/)?.[0];
+      if (uid && wish && applied && plan.pay?.asks?.some((a) => a.held && a.inside)) {
+        await sendWaiting(wish, uid, deps, asOwner(event, lang));
+        return reply({ ok, conflict, applied, rejected, plan: (await openPlan(key, viewer, deps)) ?? plan });
+      }
       return reply({ ok, conflict, applied, rejected, plan });
+    }
+
+    case 'pay': {
+      if (!uid) return reply({ ok: false, reason: 'signIn' }, 401);
+      if (body.step === 'approve' || body.step === 'counter') {
+        const to = { id: String(body.id ?? ''), round: Number(body.round) };
+        const answer: SupplierStep = body.step === 'approve' ? { do: 'approve', ...to } : { do: 'counter', ...to, amount: body.amount, price: body.price, note: body.note };
+        const r = await answerSupplier(key, answer, viewer, deps, asOwner(event, lang));
+        if ('plan' in r) return reply({ ok: true, plan: r.plan });
+        return r.reason === 'notFound' ? notFound() : reply({ ok: false, reason: r.reason }, r.reason === 'failed' ? 502 : 409);
+      }
+      const step: PayStep | null =
+        body.step === 'sign'
+          ? { do: 'sign', ceiling: body.ceiling, version: body.version }
+          : body.step === 'leave'
+            ? { do: 'leave' }
+            : body.step === 'without'
+              ? { do: 'without', id: body.id }
+              : null;
+      if (!step) return reply({ ok: false, reason: 'badRequest' }, 400);
+      const r = await payOnPlan(key, step, viewer, deps);
+      if (!('plan' in r)) return r.reason === 'notFound' ? notFound() : reply({ ok: false, reason: r.reason }, r.reason === 'failed' ? 502 : 409);
+      // While signatures were missing nobody was looked for. Not waited for, as after an edit.
+      if (r.ready && r.live) {
+        void actionService
+          .executeAction('refreshWishMatches', { ratsonId: r.wish.id, rematch: true }, { userId: r.wish.ownerId, jwt: adminToken(), lang, fetch: event.fetch })
+          .catch((e: unknown) => console.warn('[plan] matching after the signatures failed:', e));
+      }
+      if (!r.waiting) return reply({ ok: true, plan: r.plan });
+      await sendWaiting(r.wish.id, uid, deps, asOwner(event, lang));
+      return reply({ ok: true, plan: (await openPlan(key, viewer, deps)) ?? r.plan });
     }
 
     case 'keep': {
