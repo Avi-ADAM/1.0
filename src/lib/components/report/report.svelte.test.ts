@@ -12,6 +12,8 @@ vi.mock('$lib/translations', () => ({
   locale: readable('he'),
   isRtl: readable(true)
 }));
+// The bot's panel slides; cut short by the end of a test, the slide is an unhandled rejection.
+vi.mock('svelte/transition', async (original) => ({ ...(await original<object>()), fly: () => ({ duration: 0 }) }));
 const { toast } = vi.hoisted(() => ({ toast: { error: vi.fn() } }));
 vi.mock('svelte-sonner', () => ({ toast }));
 
