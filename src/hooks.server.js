@@ -7,7 +7,10 @@ import { getInternalSecret, INTERNAL_HEADER } from '$lib/server/internalSecret.j
 import { ssrApiBase, rewriteToApiBase } from '$lib/server/ssrApiBase.js';
 import { clientAddressOf } from '$lib/server/clientAddress';
 import { STRAPI_GRAPHQL, STRAPI_URL } from '$lib/server/strapiUrl.js';
+import { acting } from '$lib/server/dataLayer/actor';
+import { doorMode, withDoor } from '$lib/server/dataLayer/door';
 import { shadowOn, withShadow } from '$lib/server/dataLayer/shadow';
+import { readsAreOurs, withReads } from '$lib/server/dataLayer/reads';
 import { withReadRetry } from '$lib/server/strapiRetry';
 import { isExpiredJwt, clearStaleAuthCookies } from '$lib/server/session.js';
 import { resolveEventIdentity } from '$lib/server/identity.js';
@@ -110,6 +113,25 @@ if (shadowOn() && fetchIsBare) {
   ]);
 }
 
+// With DATA_ENGINE=own that engine is the one that answers.
+if (readsAreOurs() && fetchIsBare) {
+  globalThis.fetch = withReads(globalThis.fetch.bind(globalThis), [
+    STRAPI_GRAPHQL,
+    ...(env.VITE_URL ? [`${env.VITE_URL.replace(/\/+$/, '')}/graphql`] : [])
+  ]);
+}
+
+// ── Our own write door ──────────────────────────────────────────────────────
+// With DATA_WRITES=own the site's mutations are done here, in one transaction with
+// a line of who did what; with `shadow` they are tried here and taken back, and
+// Strapi still does them (PLAN_OWN_DATA_LAYER §9). Unset: this is not here at all.
+if (doorMode() !== 'strapi' && fetchIsBare) {
+  globalThis.fetch = withDoor(globalThis.fetch.bind(globalThis), [
+    STRAPI_GRAPHQL,
+    ...(env.VITE_URL ? [`${env.VITE_URL.replace(/\/+$/, '')}/graphql`] : [])
+  ]);
+}
+
 /** @type {any} */ (globalThis.fetch)[WRAPPED] = true;
 
 // The frontend origins allowed to call /api/* cross-origin live in
@@ -165,6 +187,9 @@ export async function handleFetch({ event, request, fetch }) {
 			request.headers.set(INTERNAL_HEADER, getInternalSecret());
 			const visitor = clientAddressOf(event);
 			if (visitor) request.headers.set('x-forwarded-for', visitor);
+			// A sign-in is listed to its member by the browser it was made from.
+			const agent = event.request.headers.get('user-agent');
+			if (agent) request.headers.set('user-agent', agent);
 		}
 	} catch (e) {
 		log.error('handleFetch: failed to route the internal API call', { err: e });
@@ -314,7 +339,9 @@ export async function handle({ event, resolve }) {
   const quiet = LOG_SKIP.test(event.url.pathname);
   const started = Date.now();
   try {
-    const response = await handleRequest({ event, resolve });
+    // Whom a write of this request is recorded for ($lib/dataLayer/audit).
+    const from = { via: event.route?.id ?? null, request: reqId, user: () => event.locals.uid || null };
+    const response = await acting(from, () => handleRequest({ event, resolve }));
     try {
       response.headers.set('x-request-id', reqId);
     } catch {

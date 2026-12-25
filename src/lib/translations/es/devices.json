@@ -21,5 +21,33 @@
   "reset": "Pedir reinicio",
   "protest": "Cancelar reinicio (desde este dispositivo)",
   "added": "Añadido",
-  "error": "Error: {{reason}}"
+  "error": "Error: {{reason}}",
+  "sessions": {
+    "title": "Dónde está abierta tu cuenta",
+    "hint": "Cada acceso sigue abierto 90 días desde la última visita. Puedes desconectar cualquiera desde aquí.",
+    "current": "Aquí, ahora",
+    "seen": "Última visita",
+    "disconnect": "Desconectar",
+    "disconnectOthers": "Desconectar los demás",
+    "failed": "No se pudo desconectar. Inténtalo de nuevo.",
+    "how": {
+      "password": "Con contraseña",
+      "google": "Con Google",
+      "mail": "Desde un enlace del correo",
+      "passkey": "Con passkey",
+      "strapi": "Acceso anterior"
+    }
+  },
+  "passkeys": {
+    "title": "Entrar sin contraseña",
+    "hint": "Una passkey es el bloqueo de tu teléfono u ordenador: huella, cara o código. Se queda contigo y no con nosotros, y la contraseña sigue como respaldo.",
+    "add": "Añadir una passkey",
+    "remove": "Quitar",
+    "person": "También aprueba dispositivos nuevos",
+    "unused": "Aún sin usar",
+    "password": "Tu contraseña, para confirmar",
+    "added": "La passkey se añadió.",
+    "failed": "No se pudo añadir. Inténtalo de nuevo.",
+    "wrong": "La contraseña no es correcta."
+  }
 }

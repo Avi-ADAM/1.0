@@ -11,8 +11,9 @@
 import type { ConsentEvent } from './event';
 import { voteWhat } from './event';
 import { canonicalize } from '$lib/crypto/canonical';
-import { VALUE_BOOK, type LedgerEntry } from './ledger';
+import { HELD_BOOK, VALUE_BOOK, type LedgerEntry } from './ledger';
 import type { ProjectState } from './projection';
+import { heldWord } from './specs/heldConfirm';
 import { parseValueTerms, type ValueTerms } from './specs/valueTerms';
 
 export type LedgerAudit = { /** agorot */ total: bigint; /** agorot, never above total */ signed: bigint };
@@ -138,4 +139,31 @@ export function auditLedger(state: ProjectState, events: Events): LedgerAudit {
     if (backs > 0n && holds > 0n) signed += backs < holds ? backs : holds;
   }
   return { total, signed: signed < total ? signed : total };
+}
+
+export type HeldAudit = {
+  /** agorot: the rikma's money that no split has passed to its owner yet */
+  total: bigint;
+  /** the part its holders said is with them */
+  confirmed: bigint;
+  /** account → the same two, `held/user:5` */
+  holders: Map<string, { total: bigint; confirmed: bigint }>;
+};
+
+/** Whose hands the undivided money is in by this device's chain, and what of it they confirmed. */
+export function auditHeld(state: ProjectState, events: Events): HeldAudit {
+  const word = heldWord(state, events);
+  const out: HeldAudit = { total: 0n, confirmed: 0n, holders: new Map() };
+  for (const [account, sources] of state.ledger) {
+    if (!account.startsWith(HELD_BOOK)) continue;
+    const holder = { total: 0n, confirmed: 0n };
+    for (const [source, amount] of sources) {
+      holder.total += amount;
+      if (word(account, source, amount)) holder.confirmed += amount;
+    }
+    out.total += holder.total;
+    out.confirmed += holder.confirmed;
+    out.holders.set(account, holder);
+  }
+  return out;
 }

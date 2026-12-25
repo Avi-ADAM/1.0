@@ -11,6 +11,7 @@
     requiredValidator
   } from '$lib/celim/validators.js';
   import { createFieldValidator } from '$lib/celim/validation.js';
+  import { loginWithPasskey, passkeysHere } from '$lib/auth/account';
 
   let { data, form } = $props();
 
@@ -30,7 +31,23 @@
   // $effect it would yank focus away every time the email field is edited.
   onMount(() => {
     if (email) passwordEl?.focus();
+    passkeys = data?.passkeyLogin === true && passkeysHere();
   });
+
+  let passkeys = $state(false);
+  let passkeyFailed = $state(false);
+  async function enterWithPasskey() {
+    active = true;
+    passkeyFailed = false;
+    const done = await loginWithPasskey();
+    if (done === 'in') {
+      // The same full navigation the password form makes, for the same reason.
+      window.location.href = data?.from || data?.home || DEFAULT_REDIRECT;
+      return;
+    }
+    passkeyFailed = done !== 'cancelled';
+    active = false;
+  }
   // Writable derived: tracks the form action's error, but can be cleared
   // locally when a new submit starts.
   let loginError = $derived(form?.error ?? null);
@@ -89,6 +106,10 @@
       {$t('auth.login.googleFailed')}
     {/if}
   </div>
+{/if}
+
+{#if passkeyFailed && !loginError}
+  <div class="auth-alert" role="alert" in:fade>{$t('auth.login.passkeyFailed')}</div>
 {/if}
 
 {#if loginError}
@@ -263,9 +284,18 @@
     {/if}
   </button>
 
-  {#if data?.googleLogin}
+  {#if passkeys || data?.googleLogin}
     <div class="auth-divider">{$t('auth.login.or')}</div>
+  {/if}
 
+  {#if passkeys}
+    <button type="button" class="auth-secondary google-button" disabled={active} onclick={enterWithPasskey}>
+      <span aria-hidden="true">🔑</span>
+      {$t('auth.login.passkeyButton')}
+    </button>
+  {/if}
+
+  {#if data?.googleLogin}
     <!-- A server route that redirects off-site: never preloaded (a hover would
          start a flow) and never routed on the client. -->
     <a

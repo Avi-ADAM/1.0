@@ -3423,6 +3423,371 @@
       }
     },
     {
+      "name": "held-money",
+      "description": "SPEC §6.9, §6.11: the `held/` book. m03 opens it with two sales, one with each member; m04 is bob's own word that his is with him (evidence: no reducer reads it, no root moves). m05 is a split agreed: its sales leave the book and what bob still has to pass on takes their place. m06 is his transfer received: it moves to alice. m07 closes the split and the book is empty again. The two books are one ledger, so both are in the v3 root and neither is in v2.",
+      "projectId": "p-10",
+      "labels": {
+        "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74": "m01",
+        "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U": "m02",
+        "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw": "m03",
+        "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI": "m04",
+        "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg": "m05",
+        "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA": "m06",
+        "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA": "m07"
+      },
+      "events": [
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "parents": [],
+          "ts": 1760000000000,
+          "nonce": "TRFrYFvg21Z4ivk-vfSwzg",
+          "sig": "pzG0qpq10-uyMk-NWr38ogN4iABQDCIWkPgM1zY1nYO2Yv3Dood7VqQtVxNNTepJ8LbeaTn6PZtrJBYGEK0lDg",
+          "id": "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "project.join",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "parents": [
+            "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74"
+          ],
+          "ts": 1760000001000,
+          "nonce": "6POZxPnmnFrG9_UQXjpWIg",
+          "sig": "im4O4a9HNFkBFZAMv4gFYUM_TxLacbq0ELhxTY78O_hk-4Moz6LKNxRCHLO7JAyLca6y1Ji9E-ER5-FGfVfNCg",
+          "id": "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "predicate": {
+            "order": 1,
+            "entries": [
+              {
+                "account": "held/user:u-alice",
+                "source": "sale:1",
+                "from": "0",
+                "to": "20000",
+                "because": [
+                  "sale:1"
+                ]
+              },
+              {
+                "account": "held/user:u-bob",
+                "source": "sale:2",
+                "from": "0",
+                "to": "100000",
+                "because": [
+                  "sale:2"
+                ]
+              }
+            ]
+          },
+          "parents": [
+            "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U"
+          ],
+          "ts": 1760000002000,
+          "nonce": "F33qBLsL1yAHH5upXEDNhg",
+          "sig": "32je20REBVgYhW_phnnDTE_2hYOLZU2OqhF0ar1BvmRf7U_1TTNEMvBLVAlHntxRr8e5dw3HbPjFxC4I5m4_DA",
+          "id": "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "held.confirm",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "predicate": {
+            "order": 1,
+            "holds": [
+              {
+                "source": "sale:2",
+                "amount": "100000"
+              }
+            ],
+            "why": "device-match"
+          },
+          "parents": [
+            "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw"
+          ],
+          "ts": 1760000003000,
+          "nonce": "bYTp2upW66ke_Rxi3BQddA",
+          "sig": "skpN-QM3jwYCNjTBEx2EpFBdBJSdhABOhyKnlbSeQ9GuYB6bJrAF56_0JEUq-cNfNEBM5UpXdT101Aqn0faUDA",
+          "id": "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI"
+        },
+        {
+          "v": 1,
+          "actor": "u-bob",
+          "device": "MCowBQYDK2VwAyEA6RjNbe3z0BZms5MszZc34tt-y7ERI4-oB0h6aXTRHy8",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "predicate": {
+            "order": 2,
+            "entries": [
+              {
+                "account": "held/user:u-alice",
+                "source": "sale:1",
+                "from": "20000",
+                "to": "0"
+              },
+              {
+                "account": "held/user:u-alice",
+                "source": "tosplit:9",
+                "from": "0",
+                "to": "20000",
+                "because": [
+                  "tosplit:9"
+                ]
+              },
+              {
+                "account": "held/user:u-bob",
+                "source": "sale:2",
+                "from": "100000",
+                "to": "0"
+              },
+              {
+                "account": "held/user:u-bob",
+                "source": "tosplit:9",
+                "from": "0",
+                "to": "100000",
+                "because": [
+                  "tosplit:9"
+                ]
+              }
+            ]
+          },
+          "parents": [
+            "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI"
+          ],
+          "ts": 1760000004000,
+          "nonce": "fWrqyUvxSYgoNUQoS_-N7Q",
+          "sig": "8xA498Pf5rsRAiUiq99jJOmnwlIVhOTjF6kf6UCJTv6R2CzxBeD_cUQv-XdP0fwY6Rn3V9WVLpGYjRtZzdCACw",
+          "id": "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "predicate": {
+            "order": 2,
+            "entries": [
+              {
+                "account": "held/user:u-alice",
+                "source": "tosplit:9",
+                "from": "20000",
+                "to": "60000",
+                "because": [
+                  "haluka:4"
+                ]
+              },
+              {
+                "account": "held/user:u-bob",
+                "source": "tosplit:9",
+                "from": "100000",
+                "to": "60000",
+                "because": [
+                  "haluka:4"
+                ]
+              }
+            ]
+          },
+          "parents": [
+            "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg"
+          ],
+          "ts": 1760000005000,
+          "nonce": "td4RF3W75pDFG5hNQ4Ck6Q",
+          "sig": "Hc3QkS-IKC0wDNm_JOB2G-Ih8vkVsIKuMt3KPxo9aDc7vhiMB8bdjLZJSVNnG-q0wD8MtvyfyDky2ypItwzGAQ",
+          "id": "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA"
+        },
+        {
+          "v": 1,
+          "actor": "u-alice",
+          "device": "MCowBQYDK2VwAyEAw2aFyT5XfLsPDVxfoEQOCSVgl1_YS5aoiK8UGIh1RTY",
+          "action": "ledger.post",
+          "subject": {
+            "type": "project",
+            "id": "p-10"
+          },
+          "predicate": {
+            "order": 3,
+            "entries": [
+              {
+                "account": "held/user:u-alice",
+                "source": "tosplit:9",
+                "from": "60000",
+                "to": "0"
+              },
+              {
+                "account": "held/user:u-bob",
+                "source": "tosplit:9",
+                "from": "60000",
+                "to": "0"
+              }
+            ]
+          },
+          "parents": [
+            "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA"
+          ],
+          "ts": 1760000006000,
+          "nonce": "rJPMjSu0qLITwBt-BEVDFA",
+          "sig": "jcE3ijNpphsg4uy1oU2Ps5AHov0bqVPneVOI-SMMyoXcNQsRzUyWyHMCYelsOF0ZCAJr1dFHLrjBdWz-ceFmBA",
+          "id": "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA"
+        }
+      ],
+      "expect": {
+        "topoOrder": [
+          "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74",
+          "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U",
+          "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw",
+          "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI",
+          "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg",
+          "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA",
+          "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA"
+        ],
+        "dedupeKeys": {
+          "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74": "u-alice|project:p-10|project.join|0",
+          "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U": "u-bob|project:p-10|project.join|0",
+          "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw": "u-alice|project:p-10|ledger.post|1",
+          "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI": "u-bob|project:p-10|held.confirm|1",
+          "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg": "u-bob|project:p-10|ledger.post|2",
+          "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA": "u-alice|project:p-10|ledger.post|2",
+          "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA": "u-alice|project:p-10|ledger.post|3"
+        },
+        "applied": [
+          "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74",
+          "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U",
+          "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw",
+          "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI",
+          "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg",
+          "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA",
+          "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA"
+        ],
+        "heads": [
+          "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA"
+        ],
+        "steps": [
+          {
+            "id": "ogDa51lU-4qBW2sPJuaKnvE6TnvV7OZOmbzIgX6Ot74",
+            "label": "m01",
+            "rootAfter": "PiYDXyFoupx5c3NWLtjNK3s_AtqQWN1oDWTOayoZpOE",
+            "rootAfterV3": "oMnRHfvzrnx0vgo-YKEJWOfVBI1HOrOsY-EBPcEvEa0"
+          },
+          {
+            "id": "5mVN2NoYA3AL8B1r3f4Vw8kuovQL5uraUl_l_QVbW9U",
+            "label": "m02",
+            "rootAfter": "NzJKC1XEcVf8Gd2Nm6jqnTbW6v-EceyeYm3KCriIlp0",
+            "rootAfterV3": "lTkWTE9EfJz8Oe26dpRXcMRdmptbM8ZfkaLdjXyKfQw"
+          },
+          {
+            "id": "EpUZQ6kbbthMNZFtivOSXcSpFTtJO8fZSpnuzvOPjpw",
+            "label": "m03",
+            "rootAfter": "E5shJvVJ6EIEl1lzEzRmO0vSE-AZEb52nM5FVEheBGM",
+            "rootAfterV3": "l38MFJnNwtlF-F-sa7BmmUnRj49TLp6BuaMIjd1QkRI"
+          },
+          {
+            "id": "Y-peo6jrd6Tzavv9iLU9cwpybUsIAjmt8iMoeyMH5CI",
+            "label": "m04",
+            "rootAfter": "6f_QZAr1ZEDzRIdwnvbg-ZKi7Xkym08g1XkMGPyrPb0",
+            "rootAfterV3": "UG48-sa0kiSjlgfVmXoKLStu0Vsapaav72dsZNlwSk0"
+          },
+          {
+            "id": "ZePpy5lcFGLwdZw5C6v_QLQeWCjkSOaOcphd2T0f6hg",
+            "label": "m05",
+            "rootAfter": "vXT8aKQGM7BKPBVSona75csgY4JAz23bsOpnzLQjWL8",
+            "rootAfterV3": "R-MvzhsxiDreBSnWvTdall4axROHk5cEe8A_vJbHE5Q"
+          },
+          {
+            "id": "OPYCZl9gG94NDaOa0jJ7xfTlz23pdfQg2-ZISbCGqTA",
+            "label": "m06",
+            "rootAfter": "WapeXzLcdDVsSwdCS0p5fkNOT871mA6vnXqw7BI0yOo",
+            "rootAfterV3": "oOVmH_pMJ37jQIg8ZY7PNasOvehzEoGxCLx5JxFmdH0"
+          },
+          {
+            "id": "imOCqyTLLlJh6Hy6C35ZusxFEhwHerbgD33P09oy4DA",
+            "label": "m07",
+            "rootAfter": "ZwfDYJOs_0lUzKf7LEDNYKkGga6AoHfQvqed-gPdRT4",
+            "rootAfterV3": "DJI-EaaqaJ3okCqvNMyXnYepiRwksRfgKQD6CTaTpYM"
+          }
+        ],
+        "normalizedState": {
+          "v": 2,
+          "projectId": "p-10",
+          "asOf": 1760000006000,
+          "members": [
+            "u-alice",
+            "u-bob"
+          ],
+          "balances": [],
+          "tosplits": [],
+          "rounds": [],
+          "sales": [],
+          "saleClaims": [],
+          "missions": [],
+          "halukas": [],
+          "decisions": [],
+          "stageVotes": [],
+          "timers": [],
+          "forums": [],
+          "meetings": [],
+          "away": [],
+          "settings": []
+        },
+        "stateRoot": "ZwfDYJOs_0lUzKf7LEDNYKkGga6AoHfQvqed-gPdRT4",
+        "normalizedStateV3": {
+          "v": 3,
+          "projectId": "p-10",
+          "asOf": 1760000006000,
+          "members": [
+            "u-alice",
+            "u-bob"
+          ],
+          "balances": [],
+          "tosplits": [],
+          "rounds": [],
+          "sales": [],
+          "saleClaims": [],
+          "missions": [],
+          "halukas": [],
+          "decisions": [],
+          "stageVotes": [],
+          "timers": [],
+          "forums": [],
+          "meetings": [],
+          "away": [],
+          "settings": []
+        },
+        "stateRootV3": "DJI-EaaqaJ3okCqvNMyXnYepiRwksRfgKQD6CTaTpYM"
+      }
+    },
+    {
       "name": "value-approval-terms",
       "description": "SPEC §6.10: a yes on a resource or a stipend carries `terms` — which accounts move and by how much, in agorot. r03 is a giver reporting a delivery, r04 a counter by another member on the next round, r05 the clock closing that round. r06 is the payer of a stipend (credit 1.5 × paid, debit 1 × paid), r07 the receiver saying less arrived, on the next round. r08 is a yes that moves nobody (a gift), r09 an objection. No reducer reads either action: the state is the one the two joins give.",
       "projectId": "p-9",

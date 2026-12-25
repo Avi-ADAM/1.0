@@ -3,7 +3,8 @@
  * the same question and the two answers are compared. Nobody waits for it and
  * nothing it does can change or fail a request.
  *
- * On wherever DATA_DB_URL is set. Off switch: DATA_ENGINE=off.
+ * On wherever DATA_DB_URL is set. DATA_ENGINE=off switches it off, and DATA_ENGINE=own
+ * makes the engine the one that answers (reads.ts).
  *
  * What it tells us before reads move over (docs/inprogress/PLAN_OWN_DATA_LAYER.md §8):
  *  - `different` — a query the engine gets wrong on real data;
@@ -15,6 +16,7 @@ import { env } from '$env/dynamic/private';
 import { log } from '$lib/server/log.js';
 import { decodeJwtPayload } from '$lib/server/session.js';
 import type { Verdict } from '$lib/dataLayer/compare';
+import { addresses, graphqlCall } from './call';
 
 type Fetch = typeof globalThis.fetch;
 type Caller = 'service' | 'member' | 'public';
@@ -43,7 +45,7 @@ let running = 0;
 let changed = false;
 let timer: ReturnType<typeof setInterval> | undefined;
 
-export const shadowOn = () => Boolean(env.DATA_DB_URL) && env.DATA_ENGINE !== 'off';
+export const shadowOn = () => Boolean(env.DATA_DB_URL) && !['off', 'own'].includes(env.DATA_ENGINE ?? '');
 
 /** Everything shadow mode needs, loaded on first use: a server without it pays nothing. */
 const tools = () =>
@@ -209,21 +211,20 @@ async function compared({ doc, variables, name, caller, id }: Read, ask: () => P
 
 /** Wraps the server's `fetch`: every read that goes to Strapi's GraphQL is seen here. */
 export function withShadow(inner: Fetch, graphqlUrls: string[]): Fetch {
-  const watched = new Set(graphqlUrls);
+  const watched = addresses(graphqlUrls);
   timer ??= setInterval(report, REPORT_MS);
   timer.unref?.();
   return async (input, init) => {
+    const call = await graphqlCall(input, init, watched);
     const from = performance.now();
     const res = await inner(input, init);
     try {
-      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : null;
-      const ours = url && watched.has(url) && res.ok && typeof init?.body === 'string';
-      if (ours && running >= AT_ONCE) void drop(init).catch(() => {});
-      else if (ours) {
-        const { signal: _, ...again } = init; // the caller's timeout is not ours
+      if (call && res.ok && running >= AT_ONCE) void drop(call.init).catch(() => {});
+      else if (call && res.ok) {
+        const { signal: _, ...again } = call.init; // the caller's timeout is not ours
         const copy = res.clone();
         running++;
-        check(() => inner(input, { ...again, signal: AbortSignal.timeout(10_000) }), copy, again, performance.now() - from)
+        check(() => inner(call.url, { ...again, signal: AbortSignal.timeout(10_000) }), copy, again, performance.now() - from)
           .then(count, (e) => {
             count('failed');
             tell('failed', '*', 'service', { at: reasonOf(e) });

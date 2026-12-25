@@ -41,7 +41,7 @@ describe('bringLedger', () => {
   it('asked again while it signs, it answers with a round that has nothing left', async () => {
     const [first, second, third] = await Promise.all([bring(), bring(), bring()]);
     expect(first?.signed).toBe(1);
-    expect(second).toEqual({ rows: answer.sources, signed: 0 });
+    expect(second).toEqual({ rows: answer.sources, held: null, signed: 0 });
     expect(third).toBe(second);
     expect(ask).toHaveBeenCalledTimes(2);
     expect(h.sign).toHaveBeenCalledTimes(1);
@@ -70,6 +70,24 @@ describe('bringLedger', () => {
     expect((await bring())?.signed).toBe(3);
     expect(new Set([...events.values()].map((e) => e.predicate.order)).size).toBe(3);
     expect(total()).toBe(1900);
+  });
+
+  it('keeps the held book beside it, with the word of whoever holds the money', async () => {
+    const held = (who: number, id: number, amount: string) => ({ account: `held/user:${who}`, source: `sale:${id}`, amount });
+    answer.held = [held(7, 1, '900'), held(8, 2, '40')];
+    expect((await bring())?.signed).toBe(2); // the entries, and my own word on the 900
+    const confirms = () => [...events.values()].filter((e) => e.action === 'held.confirm');
+    expect(confirms().map((e) => e.predicate.holds)).toEqual([[{ source: 'sale:1', amount: '900' }]]);
+    expect(await bring()).toEqual({ rows: answer.sources, held: answer.held, signed: 0 });
+    // divided: the book empties. A server that did not list it says nothing about it.
+    const divided = answer.held;
+    delete answer.held;
+    expect((await bring())?.signed).toBe(0);
+    expect(ledgerTotals(state.ledger, 'held/').size).toBe(2);
+    answer.held = divided.slice(0, 0);
+    expect((await bring())?.signed).toBe(1);
+    expect(ledgerTotals(state.ledger, 'held/').size).toBe(0);
+    expect(total()).toBe(150);
   });
 
   it('a gap that signing did not close is reported, not signed again', async () => {

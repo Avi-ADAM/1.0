@@ -13,6 +13,11 @@
  * An attribute Strapi keeps out of its GraphQL types (private, password, a
  * relation to an admin table) is left out: the engine cannot select, filter or
  * sort by a field it has never heard of.
+ *
+ * What only a write needs (defaults, required, unique, limits, which side of a
+ * relation gives way) goes to a second file, `rules.generated.json`, so a device
+ * that only reads does not carry it. A private field is there too: the server
+ * may write it, and still nothing can read it. A password is in neither.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -20,6 +25,7 @@ import { join, resolve } from 'node:path';
 
 const REPO = resolve(process.env.STRAPI_REPO ?? '../1.0b');
 const OUT = resolve('src/lib/dataLayer/model.generated.json');
+const RULES = resolve('src/lib/dataLayer/rules.generated.json');
 if (!existsSync(join(REPO, 'src/api'))) {
   console.error(`No Strapi repo at ${REPO}. Set STRAPI_REPO.`);
   process.exit(2);
@@ -88,7 +94,10 @@ add('plugin::upload.file', {
   }).map(([k, type]) => [k, { type }]))
 }, 'UploadFile');
 
-/** Where a relation is stored: `link` table, `from` this row, `to` the other, `ord` its order. */
+/**
+ * Where a relation is stored: `link` table, `from` this row, `to` the other, `ord` its order,
+ * and `back`, its place in the list the other side keeps.
+ */
 function relation(m, k) {
   const a = m.attrs[k];
   const t = models.get(a.target);
@@ -109,18 +118,45 @@ function relation(m, k) {
   if (oa.relation === 'manyToMany' && ord1 === ord2) ord2 = `inv_${ord2}`;
   const link = snake(`${O.table}_${ok}_links`);
   return inverse
-    ? { link, from: join2, to: join1, ord: /^many/.test(oa.relation) ? ord2 : null, many }
-    : { link, from: join1, to: join2, ord: many ? ord1 : null, many };
+    ? { link, from: join2, to: join1, ord: /^many/.test(oa.relation) ? ord2 : null, back: /Many$/.test(oa.relation) ? ord1 : null, many }
+    : { link, from: join1, to: join2, ord: many ? ord1 : null, back: /^many/.test(a.relation) && a.inversedBy ? ord2 : null, many };
+}
+
+/** What a write must hold to, for one attribute; null when there is nothing to say. */
+function rule(m, k) {
+  const a = m.attrs[k];
+  const r = {};
+  if (a.default !== undefined) r.d = a.default;
+  if (a.required) r.r = 1;
+  if (a.unique || a.type === 'uid') r.u = 1;
+  if (a.enum) r.e = a.enum;
+  for (const [from, to] of [['min', 'min'], ['max', 'max'], ['minLength', 'lo'], ['maxLength', 'hi'], ['regex', 'rx']]) {
+    if (a[from] !== undefined) r[to] = a[from];
+  }
+  if (a.private && !['relation', 'component', 'media'].includes(a.type)) r.p = { t: a.type, c: snake(k) };
+  if (a.type === 'relation' && k !== 'localizations') {
+    r.k = a.relation;
+    if (a.mappedBy ?? a.inversedBy) r.b = 1; // the other side sees this link too
+    const back = relation(m, k)?.back;
+    if (back) r.inv = back; // a new link goes last in the other side's list
+  }
+  return Object.keys(r).length ? r : null;
 }
 
 const out = {};
+const rules = {};
 for (const m of [...models.values()].sort((a, b) => (a.uid < b.uid ? -1 : 1))) {
   const attrs = {};
   for (const [k, a] of Object.entries(m.attrs)) {
+    const r = a.type === 'password' ? null : rule(m, k);
+    if (r) (rules[m.uid] ??= {})[k] = r;
     if (a.private || a.type === 'password') continue;
     if (a.type === 'relation') {
-      const r = relation(m, k);
-      if (r) attrs[k] = { t: 'relation', of: a.target, ...r };
+      const where = relation(m, k);
+      if (where) {
+        const { back: _back, ...stored } = where; // only a write asks for it
+        attrs[k] = { t: 'relation', of: a.target, ...stored };
+      }
     } else if (a.type === 'component') attrs[k] = { t: 'component', of: a.component, many: !!a.repeatable };
     else if (a.type === 'media') attrs[k] = { t: 'media', of: 'plugin::upload.file', many: !!a.multiple };
     else attrs[k] = { t: a.type, c: snake(k) };
@@ -144,7 +180,12 @@ const body = Object.entries(out).map(([uid, { attrs, ...head }]) => {
 });
 const text = `{\n${body.join(',\n')}\n}\n`;
 
-const same = existsSync(OUT) && readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n') === text;
+const ruleText = `{\n${Object.entries(rules).map(([uid, r]) =>
+  `  ${JSON.stringify(uid)}: {\n${Object.entries(r).map(([k, x]) => `    ${JSON.stringify(k)}: ${JSON.stringify(x)}`).join(',\n')}\n  }`
+).join(',\n')}\n}\n`;
+
+const holds = (file, want) => existsSync(file) && readFileSync(file, 'utf8').replace(/\r\n/g, '\n') === want;
+const same = holds(OUT, text) && holds(RULES, ruleText);
 if (process.argv.includes('--check')) {
   if (!same) {
     console.error('The data model is out of date with 1.0b. Run: npm run data:model');
@@ -152,7 +193,10 @@ if (process.argv.includes('--check')) {
   }
   console.log('Data model is up to date.');
 } else {
-  if (!same) writeFileSync(OUT, text);
+  if (!same) {
+    writeFileSync(OUT, text);
+    writeFileSync(RULES, ruleText);
+  }
   const list = Object.values(out);
   console.log(`${list.filter((m) => !m.component).length} tables, ${list.filter((m) => m.component).length} components, ${list.reduce((n, m) => n + Object.keys(m.attrs).length, 0)} attributes${same ? ' (unchanged)' : ''}`);
 }

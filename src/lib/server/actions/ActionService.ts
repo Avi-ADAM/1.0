@@ -27,6 +27,7 @@ import { readToolset } from '../plugins/installs.js';
 import { pluginOfAction } from '$lib/plugins/builtin';
 import { isPluginOn } from '$lib/plugins/toolset';
 import type { RealtimeBroadcaster } from '../realtime/broadcaster.js';
+import { acting } from '../dataLayer/actor';
 
 // Import to trigger action registration
 import './configs/index.js';
@@ -192,7 +193,16 @@ export class ActionService {
    * @param context - Execution context (user, JWT, language, etc.)
    * @returns Action result with success status and data or error
    */
-  async executeAction(
+  executeAction(
+    actionKey: string,
+    params: Record<string, any>,
+    context: ActionContext
+  ): Promise<ActionResult> {
+    // What it writes is recorded as this person's, by this action ($lib/dataLayer/audit).
+    return acting({ user: context.userId, action: actionKey }, () => this.perform(actionKey, params, context));
+  }
+
+  private async perform(
     actionKey: string,
     params: Record<string, any>,
     context: ActionContext

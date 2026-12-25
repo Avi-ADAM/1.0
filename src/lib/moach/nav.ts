@@ -31,7 +31,7 @@ export const DOORS: readonly Door[] = [
   { id: 'agree', tools: ['votes', 'wishes', 'archive'] },
   { id: 'chats', tools: [] },
   { id: 'doing', tools: ['progress', 'acts', 'timers', 'kanban', 'gantt', 'processes', 'shifts', 'chains'] },
-  { id: 'value', tools: ['sales', 'split', 'stakes', 'stipend', 'demand'] },
+  { id: 'value', tools: ['sales', 'split', 'ledger', 'stakes', 'stipend', 'demand'] },
   // Reaching people: what the rikma is looking for, what it holds, its open events, possible customers, what it publishes.
   { id: 'people', tools: ['open', 'resources', 'events', 'prospects', 'promo'] }
 ];

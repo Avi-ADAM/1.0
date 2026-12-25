@@ -907,6 +907,36 @@ const SCENARIOS: Scenario[] = [
     ]
   },
   {
+    name: 'held-money',
+    projectId: 'p-10',
+    formatV2: true,
+    description:
+      'SPEC §6.9, §6.11: the `held/` book. m03 opens it with two sales, one with each member; m04 is bob\'s own word that his is with him (evidence: no reducer reads it, no root moves). m05 is a split agreed: its sales leave the book and what bob still has to pass on takes their place. m06 is his transfer received: it moves to alice. m07 closes the split and the book is empty again. The two books are one ledger, so both are in the v3 root and neither is in v2.',
+    steps: [
+      { label: 'm01', actor: 'alice', action: 'project.join', subject: ['project', 'p-10'], t: 0, parents: [] },
+      { label: 'm02', actor: 'bob', action: 'project.join', subject: ['project', 'p-10'], t: 1000 },
+      { label: 'm03', actor: 'alice', action: 'ledger.post', subject: ['project', 'p-10'], predicate: { order: 1, entries: [
+        { account: `held/user:${userId('alice')}`, source: 'sale:1', from: '0', to: '20000', because: ['sale:1'] },
+        { account: `held/user:${userId('bob')}`, source: 'sale:2', from: '0', to: '100000', because: ['sale:2'] }
+      ] }, t: 2000 },
+      { label: 'm04', actor: 'bob', action: 'held.confirm', subject: ['project', 'p-10'], predicate: { order: 1, holds: [{ source: 'sale:2', amount: '100000' }], why: 'device-match' }, t: 3000 },
+      { label: 'm05', actor: 'bob', action: 'ledger.post', subject: ['project', 'p-10'], predicate: { order: 2, entries: [
+        { account: `held/user:${userId('alice')}`, source: 'sale:1', from: '20000', to: '0' },
+        { account: `held/user:${userId('alice')}`, source: 'tosplit:9', from: '0', to: '20000', because: ['tosplit:9'] },
+        { account: `held/user:${userId('bob')}`, source: 'sale:2', from: '100000', to: '0' },
+        { account: `held/user:${userId('bob')}`, source: 'tosplit:9', from: '0', to: '100000', because: ['tosplit:9'] }
+      ] }, t: 4000 },
+      { label: 'm06', actor: 'alice', action: 'ledger.post', subject: ['project', 'p-10'], predicate: { order: 2, entries: [
+        { account: `held/user:${userId('alice')}`, source: 'tosplit:9', from: '20000', to: '60000', because: ['haluka:4'] },
+        { account: `held/user:${userId('bob')}`, source: 'tosplit:9', from: '100000', to: '60000', because: ['haluka:4'] }
+      ] }, t: 5000 },
+      { label: 'm07', actor: 'alice', action: 'ledger.post', subject: ['project', 'p-10'], predicate: { order: 3, entries: [
+        { account: `held/user:${userId('alice')}`, source: 'tosplit:9', from: '60000', to: '0' },
+        { account: `held/user:${userId('bob')}`, source: 'tosplit:9', from: '60000', to: '0' }
+      ] }, t: 6000 }
+    ]
+  },
+  {
     name: 'value-approval-terms',
     projectId: 'p-9',
     description:

@@ -7,6 +7,8 @@ import type {
 export class Unsupported extends Error {}
 
 export type Args = Record<string, unknown>;
+/** What a list may be asked with. */
+export const LIST_ARGS = ['filters', 'pagination', 'sort', 'publicationState', 'locale'];
 export type Scope = { vars: Args; fragments: Map<string, FragmentDefinitionNode> };
 
 /** `undefined` = the variable was not sent, so the field does not exist. */

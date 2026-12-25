@@ -26,6 +26,7 @@
   import ConsentBadge from '$lib/components/consent/ConsentBadge.svelte';
   import { t } from '$lib/translations';
   import RecoveryBanner from '$lib/components/recovery/RecoveryBanner.svelte';
+  import SignedIn from '$lib/components/account/SignedIn.svelte';
 
   type DeviceRow = {
     devicePubB64: string;
@@ -182,6 +183,8 @@
       </div>
     </div>
   </section>
+
+  <SignedIn />
 
   <RecoveryBanner />
 

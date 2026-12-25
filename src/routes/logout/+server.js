@@ -1,6 +1,9 @@
 import { redirect } from '@sveltejs/kit';
 import { AUTH_COOKIES, authCookieScopes } from '$lib/server/session.js';
 import { safeRedirectTarget } from '$lib/auth/redirectTarget.js';
+import { authEngine, serverAuth } from '$lib/server/auth';
+import { clearIdentityCache } from '$lib/server/identity.js';
+import { log } from '$lib/server/log.js';
 
 /**
  * Cookies dropped on an explicit sign-out.
@@ -19,6 +22,22 @@ const LOGOUT_COOKIES = [
   'invite_token',
   'guidMe'
 ];
+
+/**
+ * With our own accounts module the session is also a row, so a copy of the
+ * cookie ends with it. Signing out never waits on that: the cookies go anyway.
+ *
+ * @param {string | undefined} jwt
+ */
+async function closeSession(jwt) {
+  if (!jwt || authEngine() !== 'own') return;
+  try {
+    await serverAuth().auth.logout(jwt);
+    clearIdentityCache();
+  } catch (e) {
+    log.warn('logout: the session row was not closed', { error: /** @type {Error} */ (e).name });
+  }
+}
 
 /**
  * Clear the session server-side.
@@ -53,7 +72,8 @@ function clearSession(cookies, hostname) {
  * `location.href` navigation so no client-side store survives.
  * @type {import('./$types').RequestHandler}
  */
-export function POST({ cookies, url }) {
+export async function POST({ cookies, url }) {
+  await closeSession(cookies.get('jwt'));
   clearSession(cookies, url.hostname);
   return new Response(JSON.stringify({ success: true }), {
     status: 200,
@@ -68,7 +88,8 @@ export function POST({ cookies, url }) {
  * session cookies are this app's to clear). Filtered like /login's `from`.
  * @type {import('./$types').RequestHandler}
  */
-export function GET({ cookies, url }) {
+export async function GET({ cookies, url }) {
+  await closeSession(cookies.get('jwt'));
   clearSession(cookies, url.hostname);
   throw redirect(303, safeRedirectTarget(url.searchParams.get('to'), '/'), { external: true });
 }

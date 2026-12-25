@@ -45,11 +45,14 @@
  * that run before/outside that, and for tests.
  */
 
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac } from 'node:crypto';
 import { env } from '$env/dynamic/private';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
 import { ssrApiBase } from '$lib/server/ssrApiBase.js';
 import { decodeJwtPayload, isExpiredJwt } from '$lib/server/session.js';
+import { verifyHs256 } from '$lib/server/auth/hs256';
+
+export { verifyHs256 };
 
 /** How long a resolved identity may be reused without re-checking. */
 export const CACHE_TTL_MS = 5 * 60 * 1000;
@@ -73,7 +76,11 @@ const NEGATIVE_TTL_MS = 30 * 1000;
 /** @type {Map<string, { at: number, ttl: number, value: SessionIdentity | null }>} */
 const cache = new Map();
 
-/** Test seam — drops every cached answer. */
+/** The same, once a session is ours to close (AUTH_ENGINE=own). */
+const OWN_TTL_MS = 60 * 1000;
+const ownSessions = () => env.AUTH_ENGINE === 'own' && Boolean(env.DATA_WRITE_URL && env.JWT_SECRET);
+
+/** Drops every cached answer: a session was closed here, or a test begins. */
 export function clearIdentityCache() {
   cache.clear();
 }
@@ -102,46 +109,6 @@ function writeCache(key, value, ttl) {
     if (!oldest.done) cache.delete(oldest.value);
   }
   cache.set(key, { at: Date.now(), ttl, value });
-}
-
-function b64urlToBuffer(part) {
-  const b64 = String(part).replace(/-/g, '+').replace(/_/g, '/');
-  return Buffer.from(b64 + '='.repeat((4 - (b64.length % 4)) % 4), 'base64');
-}
-
-/**
- * Verify an HS256 JWT against a shared secret.
- *
- * Strapi signs its user tokens with HS256 and `JWT_SECRET`; nothing else is
- * accepted here on purpose — `alg: none` and an RS→HS confusion are exactly the
- * tricks this check exists to refuse.
- *
- * @param {string} token
- * @param {string} secret
- * @returns {Record<string, any> | null} the payload, or null if the signature
- *   does not hold, the header is not HS256, or the token is malformed.
- */
-export function verifyHs256(token, secret) {
-  try {
-    const parts = String(token).split('.');
-    if (parts.length !== 3) return null;
-    const [headerPart, payloadPart, signaturePart] = parts;
-
-    const header = JSON.parse(b64urlToBuffer(headerPart).toString('utf8'));
-    if (header?.alg !== 'HS256') return null;
-
-    const expected = createHmac('sha256', secret)
-      .update(`${headerPart}.${payloadPart}`)
-      .digest();
-    const actual = b64urlToBuffer(signaturePart);
-    if (actual.length !== expected.length) return null;
-    if (!timingSafeEqual(actual, expected)) return null;
-
-    const payload = JSON.parse(b64urlToBuffer(payloadPart).toString('utf8'));
-    return payload && typeof payload === 'object' ? payload : null;
-  } catch {
-    return null;
-  }
 }
 
 /**
@@ -208,6 +175,20 @@ export async function resolveSessionIdentity({ jwt, fetch: injected } = {}) {
  * @returns {Promise<SessionIdentity | null>}
  */
 async function verifyAgainstStrapi(jwt, key, injected, onUnreachable) {
+  // Our own accounts module ($lib/server/auth): the session is a row there, so a
+  // member can close it. Remembered for a minute only, for the same reason.
+  if (ownSessions()) {
+    try {
+      const { serverAuth } = await import('$lib/server/auth');
+      const identity = await serverAuth().auth.identity(jwt);
+      writeCache(key, identity, identity ? OWN_TTL_MS : NEGATIVE_TTL_MS);
+      return identity;
+    } catch {
+      onUnreachable?.();
+      return null;
+    }
+  }
+
   // Step 1 — local signature check, when this instance holds Strapi's secret.
   const secret = String(env.JWT_SECRET ?? '').trim();
   /** @type {string | null} */
@@ -310,7 +291,7 @@ export async function resolveEventIdentity(event) {
       id: String(body.id),
       username: body.username ? String(body.username) : null
     };
-    writeCache(key, identity, CACHE_TTL_MS);
+    writeCache(key, identity, env.AUTH_ENGINE === 'own' ? OWN_TTL_MS : CACHE_TTL_MS);
     return identity;
   } catch {
     // The API front is unreachable. Nothing on the page could have rendered

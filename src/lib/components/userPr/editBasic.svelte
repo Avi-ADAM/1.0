@@ -7,6 +7,7 @@
   import { t } from '$lib/translations';
   import { CODES, LOCALE_INFO } from '$lib/i18n/locales.js';
   import { clearReadCache } from '$lib/offline/readCache';
+  import { clearDeviceDb } from '$lib/device/deviceDb';
   import { clearSwReadCache } from '$lib/offline/swBridge';
   import { clearBundles } from '$lib/offline/bundle/bundleStore';
   import { idbClearSpaces } from '$lib/crypto/keystore';
@@ -288,9 +289,9 @@
       console.error('logout request failed', e);
     }
     // The device read cache ($lib/offline/readCache, and the service worker's
-    // copy of whole pages, swBridge), the bundles and the signed chains hold
+    // copy of whole pages, swBridge), the bundles, the device's own tables and the signed chains hold
     // this member's rikmas; the next member on this device must not inherit them.
-    await Promise.all([clearReadCache(), clearSwReadCache(), clearBundles(), idbClearSpaces().catch(() => {})]);
+    await Promise.all([clearReadCache(), clearSwReadCache(), clearBundles(), clearDeviceDb(), idbClearSpaces().catch(() => {})]);
     try {
       localStorage.clear();
       sessionStorage.clear();

@@ -2,7 +2,8 @@
 // split page divides by, or nothing at all.
 
 import { describe, it, expect, vi } from 'vitest';
-import { fetchValueRows, valueSources, type ValueRows } from './valueExport';
+import { fetchValueRows } from './valueExport';
+import { valueSources, type ValueRows } from '$lib/consent/ledgerRows';
 import { sourcesToTotals } from '$lib/consent/shadowCompare';
 import { memberShares } from '$lib/revenue/memberShares';
 

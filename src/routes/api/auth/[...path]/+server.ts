@@ -1,5 +1,5 @@
 import { json, error } from '@sveltejs/kit';
-import type { RequestHandler } from '@sveltejs/kit';
+import type { RequestEvent, RequestHandler } from '@sveltejs/kit';
 
 /**
  * Auth Proxy
@@ -12,10 +12,17 @@ import type { RequestHandler } from '@sveltejs/kit';
  * the request.
  *
  * POST /api/auth/<action>
+ *
+ * With AUTH_ENGINE=own the same actions are answered by our own module
+ * ($lib/server/auth), and so are the ones only it has: the open sessions and passkeys.
  */
 
 import { STRAPI_URL as BASE_URL } from '$lib/server/strapiUrl.js';
 import { isInternalRequest } from '$lib/server/internalSecret.js';
+import { answerAuth, authEngine, compareLogin, isOwnAction } from '$lib/server/auth';
+import { clearIdentityCache } from '$lib/server/identity.js';
+import { clientAddressOf } from '$lib/server/clientAddress';
+import { setSessionCookies } from '$lib/server/sessionCookies.js';
 
 type AuthAction = {
   /** Requires an authenticated user; token is taken from the httpOnly cookie. */
@@ -69,14 +76,33 @@ function buildCookieOptions(hostname: string) {
 
 type StrapiAuthResult = {
   jwt?: string;
+  error?: { message?: string };
   user?: { id?: number | string; username?: string; name?: string; email?: string };
 };
 
-export const POST: RequestHandler = async ({ params, request, cookies, fetch, url }) => {
+/** Our own engine's answer to this request, or null when it is Strapi's to give. */
+async function own(event: RequestEvent, path: string, body: unknown): Promise<Response | null> {
+  const { request, cookies, url } = event;
+  const who = { ip: clientAddressOf(event) || null, agent: request.headers.get('user-agent'), lang: cookies.get('lang') ?? null };
+  const answer = await answerAuth(path, (body && typeof body === 'object' ? body : {}) as Record<string, unknown>, who, cookies.get('jwt'));
+  if (!answer) return null;
+  // A session that was just closed must not live on in an answer remembered here.
+  if (/^(change-password|reset-password|session\/disconnect)$/.test(path)) clearIdentityCache();
+  const { jwt, ...safe } = answer.body as StrapiAuthResult;
+  if (jwt && !isInternalRequest(request)) {
+    const { user } = safe;
+    if (user?.id != null) setSessionCookies(cookies, url, { jwt, user: { ...user, id: user.id }, email: String(user.email ?? '') });
+    return json(safe, { status: answer.status });
+  }
+  return json(answer.body, { status: answer.status });
+}
+
+export const POST: RequestHandler = async (event) => {
+  const { params, request, cookies, fetch, url } = event;
   const path = (params.path ?? '').replace(/^\/+|\/+$/g, '');
   const action = ALLOWED[path];
 
-  if (!action) {
+  if (!action && !isOwnAction(path)) {
     throw error(404, 'Unknown auth action');
   }
 
@@ -86,6 +112,9 @@ export const POST: RequestHandler = async ({ params, request, cookies, fetch, ur
   } catch {
     throw error(400, 'Invalid JSON body');
   }
+
+  const answered = await own(event, path, body);
+  if (answered) return answered;
 
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
 
@@ -112,6 +141,9 @@ export const POST: RequestHandler = async ({ params, request, cookies, fetch, ur
     clearTimeout(timeoutId);
 
     const data = (await res.json().catch(() => ({}))) as StrapiAuthResult;
+    if (path === 'local' && authEngine() === 'shadow') {
+      void compareLogin(body as Record<string, unknown>, { ok: res.ok, message: data.error?.message });
+    }
 
     // Pass Strapi's error shape and status straight through.
     if (!res.ok) {
@@ -177,7 +209,8 @@ export const POST: RequestHandler = async ({ params, request, cookies, fetch, ur
  *
  * GET /api/auth/email-confirmation?confirmation=<token>
  */
-export const GET: RequestHandler = async ({ params, url, fetch }) => {
+export const GET: RequestHandler = async (event) => {
+  const { params, url, fetch } = event;
   const path = (params.path ?? '').replace(/^\/+|\/+$/g, '');
   if (!ALLOWED_GET[path]) {
     throw error(404, 'Unknown auth action');
@@ -187,6 +220,8 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
   if (!token) {
     throw error(400, 'Missing confirmation token');
   }
+  const answered = await answerAuth(path, { confirmation: token }, {}, undefined);
+  if (answered) return json({ status: answered.status });
 
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 30000);

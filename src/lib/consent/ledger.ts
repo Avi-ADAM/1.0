@@ -10,7 +10,8 @@
 //     was counted: the second one no longer continues anything;
 //   - a correction is just the next entry, with a lower `to`. Nothing is erased.
 // An account is the sum of its sources; the rikma's whole value is the sum of its
-// `value/…` accounts.
+// `value/…` accounts, and the money it has not divided yet is the sum of its
+// `held/…` accounts.
 
 export type LedgerEntry = {
   account: string;
@@ -27,8 +28,10 @@ export type LedgerEntry = {
 /** account → source → agorot. A source at 0 is absent, so equal ledgers are equal maps. */
 export type Ledger = Map<string, Map<string, bigint>>;
 
-/** The book of who brought how much. `held/` (whose hands the money is in) is V3. */
+/** The book of who brought how much. */
 export const VALUE_BOOK = 'value/';
+/** The book of whose hands the rikma's money is in (V3, ./heldSources). */
+export const HELD_BOOK = 'held/';
 /** Value whose owner Strapi no longer knows. It still counts in the rikma's total. */
 export const NOBODY = 'none';
 

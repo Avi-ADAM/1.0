@@ -9,7 +9,8 @@ import { applyLedgerEntries, ledgerTotals, parseLedgerEntries, type LedgerEntry 
 import { computeStateRoot, normalizeState } from './stateRoot';
 import { restoreState } from './stateRestore';
 import { ledgerPostConsentSpec, planLedgerEntries, stillStanding, type ValueSourceRow } from './specs/ledgerLazy';
-import { auditLedger } from './ledgerAudit';
+import { heldConfirmConsentSpec, heldWord, planHeldConfirms } from './specs/heldConfirm';
+import { auditHeld, auditLedger } from './ledgerAudit';
 
 let n = 0;
 const ev = (actor: string, action: string, subject: [string, string], predicate: any, ts: number, parents: string[] = []) =>
@@ -107,6 +108,7 @@ describe('planLedgerEntries', () => {
   it('takes a source the server does not have to zero, and leaves other books alone', () => {
     const { ledger } = applyLedgerEntries(new Map(), [step('0', '777'), step('0', '5', { account: 'held/user:1' })]);
     expect(planLedgerEntries([], ledger)).toEqual([step('777', '0')]);
+    expect(planLedgerEntries([], ledger, [], ['value/', 'held/'])).toEqual([step('5', '0', { account: 'held/user:1' }), step('777', '0')]);
   });
 
   it('drops what someone else signed while the server answered', () => {
@@ -256,5 +258,44 @@ describe('auditLedger', () => {
 
   it('an empty ledger is zero', () => {
     expect(auditLedger(emptyState('5'), [])).toEqual({ total: 0n, signed: 0n });
+  });
+});
+
+describe('auditHeld: whose word stands behind money that is in their hands', () => {
+  const money = (who: string, source: string, to: string, from = '0') => step(from, to, { account: `held/user:${who}`, source });
+  const row = (who: string, source: string, amount: string, more: Partial<ValueSourceRow> = {}): ValueSourceRow =>
+    ({ account: `held/user:${who}`, source, amount, ...more });
+  const confirm = (who: string, holds: unknown, ts: number) => ev(who, 'held.confirm', ['project', '5'], { order: ts, holds, why: 'device-match' }, ts);
+  const audit = (...all: ConsentEvent[]) => {
+    const { total, confirmed } = auditHeld(fold(join('1'), join('2'), ...all), all);
+    return [Number(total), Number(confirmed)];
+  };
+
+  it("counts the holder's own word, and only on this very amount", () => {
+    const posted = post('2', [money('1', 'sale:3', '90000')], 10);
+    const hold = (amount: string) => [{ source: 'sale:3', amount }];
+    expect(audit(posted)).toEqual([90000, 0]);
+    expect(audit(posted, confirm('2', hold('90000'), 11))).toEqual([90000, 0]); // not theirs to say
+    expect(audit(posted, confirm('1', hold('90000'), 11))).toEqual([90000, 90000]);
+    expect(audit(posted, confirm('1', hold('90000'), 11), confirm('1', hold('40000'), 12))).toEqual([90000, 0]);
+  });
+
+  it('a sale the holder reported, or agreed to, is their word already; silence is not', () => {
+    const report = (by: string, more: any) => ev(by, 'sale.record', ['sale', '3'], { total: 900, holder: '1', ...more }, 5);
+    const posted = post('2', [money('1', 'sale:3', '90000')], 10);
+    expect(audit(report('1', { holderStatus: 'self' }), posted)).toEqual([90000, 90000]);
+    const claim = report('2', { holderStatus: 'open', decisionId: '44' });
+    expect(audit(claim, posted)).toEqual([90000, 0]);
+    expect(audit(claim, ev('1', 'decision.vote', ['decision', '44'], { what: true, order: 1 }, 6), posted)).toEqual([90000, 90000]);
+  });
+
+  it('a device signs what is with its own member, once, and never for someone who only kept silent', () => {
+    const rows = [row('1', 'sale:3', '90000'), row('1', 'sale:4', '500', { silent: true }), row('2', 'sale:5', '700')];
+    const none = heldWord(emptyState('5'), []);
+    const [params, ...rest] = planHeldConfirms(rows, none, '1');
+    expect(params.holds).toEqual([{ source: 'sale:3', amount: '90000' }]);
+    expect(rest).toEqual([]);
+    const signed = ev('1', 'held.confirm', ['project', '5'], heldConfirmConsentSpec.predicateFromParams({ at: 9, ...params }), 9);
+    expect(planHeldConfirms(rows, heldWord(emptyState('5'), [signed]), '1')).toEqual([]);
   });
 });

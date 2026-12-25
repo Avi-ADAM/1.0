@@ -21,5 +21,33 @@
   "reset": "申请重置",
   "protest": "取消重置（从本设备）",
   "added": "已添加",
-  "error": "错误：{{reason}}"
+  "error": "错误：{{reason}}",
+  "sessions": {
+    "title": "账户在哪里登录",
+    "hint": "每次登录从最后一次访问起保持 90 天。您可以在这里断开其中任何一个。",
+    "current": "当前设备",
+    "seen": "最后访问",
+    "disconnect": "断开",
+    "disconnectOthers": "断开其他全部",
+    "failed": "未能断开，请重试。",
+    "how": {
+      "password": "使用密码",
+      "google": "使用 Google",
+      "mail": "通过邮件链接",
+      "passkey": "使用通行密钥",
+      "strapi": "较早的登录"
+    }
+  },
+  "passkeys": {
+    "title": "无密码登录",
+    "hint": "通行密钥就是您手机或电脑自身的锁：指纹、面容或密码。它保存在您那里而不是我们这里，密码仍作为备用。",
+    "add": "添加通行密钥",
+    "remove": "移除",
+    "person": "也可批准新设备",
+    "unused": "尚未使用",
+    "password": "请输入密码确认",
+    "added": "通行密钥已添加。",
+    "failed": "未能添加，请重试。",
+    "wrong": "密码不正确。"
+  }
 }

@@ -73,6 +73,8 @@ export const ACTIONS = {
   // ledger, read by ledgerAudit.ts. Reducer-less on purpose, so no root moves.
   valueVote:       'value.vote',
   valueTimeout:    'value.timeout',
+  // The holder's own word on money the ledger puts in their hands (SPEC §6.11). Same.
+  heldConfirm:     'held.confirm',
   projectCreate:   'project.create',
   projectJoin:     'project.join',
   projectLeave:    'project.leave',

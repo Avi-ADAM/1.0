@@ -1,10 +1,11 @@
-// Keeps the rikma's value ledger on the chain where the server's rows stand
-// ($lib/consent/specs/ledgerLazy). Whichever member's device syncs first signs what
+// Keeps the rikma's ledger on the chain where the server's rows stand, who brought how
+// much and whose hands the money is in ($lib/consent/specs/ledgerLazy). Whichever member's device syncs first signs what
 // is missing; the others find nothing left. Never throws: a gap that was not closed
 // now is closed at the next sync.
 
 import type { SpaceReplica } from '$lib/space/spaceStore.svelte';
-import { parseLedgerEntries } from '$lib/consent/ledger';
+import { HELD_BOOK, VALUE_BOOK, parseLedgerEntries } from '$lib/consent/ledger';
+import { heldConfirmConsentSpec, heldWord, planHeldConfirms } from '$lib/consent/specs/heldConfirm';
 import {
   ENTRIES_PER_EVENT,
   ledgerPostConsentSpec,
@@ -16,6 +17,8 @@ import { shadowSignFromCookie } from './shadowSign';
 
 export type LedgerRound = {
   rows: ValueSourceRow[];
+  /** the held book; null when the server did not list it */
+  held: ValueSourceRow[] | null;
   /** events signed now; 0 = the chain already stands where the server does, or signing it again would change nothing */
   signed: number;
 };
@@ -74,12 +77,17 @@ async function round(
   try {
     const res = await fetchFn(`/api/consent/value/${projectId}`, { credentials: 'include' });
     if (!res.ok) return null;
-    const rows = ((await res.json()) as { sources?: ValueSourceRow[] }).sources;
+    const body = (await res.json()) as { sources?: ValueSourceRow[]; held?: ValueSourceRow[] };
+    const rows = body.sources;
     if (!Array.isArray(rows)) return null;
+    const held = Array.isArray(body.held) ? body.held : null;
 
-    const gap = planLedgerEntries(rows, before.ledger, replica.state.eventsById.values());
-    const key = JSON.stringify(gap);
-    if (gap.length === 0 || lastGap.get(projectId) === key) return { rows, signed: 0 };
+    const events = [...replica.state.eventsById.values()];
+    const books = held ? [VALUE_BOOK, HELD_BOOK] : [VALUE_BOOK];
+    const gap = planLedgerEntries([...rows, ...(held ?? [])], before.ledger, events, books);
+    const confirms = planHeldConfirms(held ?? [], heldWord(before, events), userId);
+    const key = JSON.stringify([gap, confirms]);
+    if ((gap.length === 0 && confirms.length === 0) || lastGap.get(projectId) === key) return { rows, held, signed: 0 };
     const entries = stillStanding(gap, replica.projectFor(projectId)?.ledger ?? before.ledger);
     // What the fold would throw away is not worth a signature.
     if (entries.length > 0 && !parseLedgerEntries(entries)) return null;
@@ -95,9 +103,14 @@ async function round(
       if (!result.ok) return null;
       signed++;
     }
+    for (const params of confirms) {
+      const result = await shadowSignFromCookie(heldConfirmConsentSpec, { projectId, at: at + signed, ...params });
+      if (!result.ok) return null;
+      signed++;
+    }
     lastGap.set(projectId, key);
     // Someone else closed it while the server answered: nothing to compare against yet.
-    return signed > 0 ? { rows, signed } : null;
+    return signed > 0 ? { rows, held, signed } : null;
   } catch {
     return null;
   }

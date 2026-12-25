@@ -18,16 +18,16 @@ export const SHADOW_TELEMETRY_TAG = '[space-shadow-telemetry]';
 /** Lines past this many mismatches are truncated — one bad sync is not a flood. */
 export const MAX_MISMATCHES_PER_REPORT = 50;
 
-export type ShadowMismatchKind = 'balance' | 'timer' | 'setting' | 'value' | 'stake';
+export type ShadowMismatchKind = 'balance' | 'timer' | 'setting' | 'value' | 'stake' | 'held';
 
 export interface ShadowMismatch {
   kind: ShadowMismatchKind;
-  /** what the mismatch is about: the member (balance, value), the timer id (timer),
+  /** what the mismatch is about: the member (balance, value, held), the timer id (timer),
    *  the partner rikma (stake), or the path's index in AMEND_PATHS (setting —
    *  $lib/consent/settingsShadow). Value nobody owns any more is member 0. */
   member: string;
   /** balance: agorot (the chain holds a bigint); timer: ms; setting: a 32-bit
-   *  fingerprint of the value, never the value itself; value and stake: agorot on
+   *  fingerprint of the value, never the value itself; value, stake and held: agorot on
    *  the member's own screen, only which side is higher in a report
    *  (withoutValues). A decimal string. */
   chain: string;
@@ -47,7 +47,7 @@ export interface ShadowReport {
 
 const ID_RE = /^\d{1,12}$/;
 const AGOROT_RE = /^-?\d{1,18}$/;
-const KINDS = new Set<ShadowMismatchKind>(['balance', 'timer', 'setting', 'value', 'stake']);
+const KINDS = new Set<ShadowMismatchKind>(['balance', 'timer', 'setting', 'value', 'stake', 'held']);
 
 const clampInt = (v: unknown, max: number) => {
   const n = Math.round(Number(v));
@@ -55,12 +55,12 @@ const clampInt = (v: unknown, max: number) => {
 };
 
 /**
- * What leaves the device about the value ledger: that a member's two numbers differ
- * and which is higher, never how much a person brought to their rikma.
+ * What leaves the device about the ledger: that a member's two numbers differ and which
+ * is higher, never how much a person brought to their rikma or holds of its money.
  */
 export function withoutValues(mismatches: readonly ShadowMismatch[]): ShadowMismatch[] {
   return mismatches.map((m) => {
-    if (m.kind !== 'value' && m.kind !== 'stake') return m;
+    if (m.kind !== 'value' && m.kind !== 'stake' && m.kind !== 'held') return m;
     const chainHigher = BigInt(m.chain) > BigInt(m.strapi);
     return { ...m, chain: chainHigher ? '1' : '0', strapi: chainHigher ? '0' : '1' };
   });

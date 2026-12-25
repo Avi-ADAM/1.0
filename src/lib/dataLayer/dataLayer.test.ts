@@ -67,11 +67,11 @@ describe('reading', () => {
     expect(left).toEqual([]);
   });
 
-  it('tells a caller who they are, and a guest nothing', async () => {
+  it('tells a caller who they are, and does not answer for nobody', async () => {
     const { engine, asked } = fake(() => [{ id: '7', username: 'dana' }]);
     expect(await engine.read('{ me { id username } }', {}, 7)).toEqual({ me: { id: '7', username: 'dana' } });
     expect(asked[0].params).toEqual([7]);
-    expect(await engine.read('{ me { id } }')).toEqual({ me: null });
+    await expect(engine.read('{ me { id } }')).rejects.toThrow(Unsupported);
     expect(asked).toHaveLength(1);
     await expect(engine.read('{ me { password } }', {}, 7)).rejects.toThrow(Unsupported);
   });

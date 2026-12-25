@@ -105,6 +105,11 @@ onMessage(messaging, (payload) => {
   // pages for when the server does not answer. It cannot read cookies, so it is
   // told who is signed in — now, and before each navigation fetches its data.
   onMount(() => startSwReadCache((key) => invalidate(key)));
+
+  // Another 90 days for this session, once a day ($lib/auth/account).
+  onMount(() => {
+    if (data?.loggedIn) void import('$lib/auth/account').then((a) => a.keepSession());
+  });
   beforeNavigate(() => tellSwOwner());
 
   // WebMCP (PLAN_WEBMCP): the tools this page offers a browser agent. A no-op

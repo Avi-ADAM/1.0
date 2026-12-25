@@ -18,7 +18,7 @@ export const CORE_TOOLS: readonly string[] = [
   'processes',
   // The shop's front lives inside "sales"; whether it becomes a plugin is an
   // open question (PLAN_PLUGINS §7, question 4).
-  'sales', 'split', 'stakes',
+  'sales', 'split', 'ledger', 'stakes',
   'open', 'resources',
   // Switching this page off would not switch off the keys it made.
   'api',

@@ -1,5 +1,5 @@
-// What a member's device signs so the chain's value ledger stands where the server's
-// rows do: ledger.post (SPEC §6.9). The opening of a rikma that lived before the
+// What a member's device signs so the chain's ledger stands where the server's rows do,
+// who brought how much and whose hands the money is in: ledger.post (SPEC §6.9). The opening of a rikma that lived before the
 // ledger is the same thing from zero, so it needs no event of its own.
 
 import type { ConsentSpec } from '$lib/server/actions/types';
@@ -23,6 +23,8 @@ export type ValueSourceRow = {
   amount: string;
   basis?: { minutes: number; perhour: number };
   because?: string[];
+  /** held money whose holder never answered: their silence agreed, not they (./heldConfirm) */
+  silent?: true;
 };
 
 /** Entries per event: an old rikma opens in a few events, not in one huge one. */
@@ -51,11 +53,15 @@ export function citedApprovals(events: Iterable<Pick<ConsentEvent, 'action' | 'p
  * `ledger` must be the chain as it stood BEFORE `rows` were asked for: then every
  * step in it is something the server had already, and the difference can only be
  * what the chain is missing.
+ *
+ * `books` are the ones `rows` list in full. A source of any other book is not theirs to
+ * take to zero.
  */
 export function planLedgerEntries(
   rows: readonly ValueSourceRow[],
   ledger: Ledger,
-  events: Iterable<Pick<ConsentEvent, 'action' | 'predicate'>> = []
+  events: Iterable<Pick<ConsentEvent, 'action' | 'predicate'>> = [],
+  books: readonly string[] = [VALUE_BOOK]
 ): LedgerEntry[] {
   const cited = citedApprovals(events);
   const out: LedgerEntry[] = [];
@@ -75,7 +81,7 @@ export function planLedgerEntries(
     });
   }
   for (const [account, sources] of ledger) {
-    if (!account.startsWith(VALUE_BOOK)) continue;
+    if (!books.some((book) => account.startsWith(book))) continue;
     for (const [source, amount] of sources) {
       if (!listed.has(`${account}|${source}`)) out.push({ account, source, from: String(amount), to: '0' });
     }

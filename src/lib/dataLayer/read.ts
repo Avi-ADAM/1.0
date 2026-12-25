@@ -13,19 +13,21 @@ import { parse, type DocumentNode, type FragmentDefinitionNode, type SelectionSe
 import { decode, quote, type Dialect, type Row, type Run } from './dialect';
 import { Binds, orderBy, pageOf, scope as rowScope, where, type Page } from './filters';
 import { isScalar, modelOf, ROOTS, type Model } from './model';
-import { argsOf, fieldsOf, Unsupported, type Args, type Field, type Scope } from './values';
+import { argsOf, fieldsOf, LIST_ARGS, Unsupported, type Args, type Field, type Scope } from './values';
 import { variablesOf } from './variables';
 
 export { Unsupported };
 
 type Json = Record<string, unknown>;
-const LIST_ARGS = ['filters', 'pagination', 'sort', 'publicationState', 'locale'];
 /** What `me` tells a caller about themselves. */
 const ME = ['id', 'username', 'email', 'confirmed', 'blocked'];
 
 export type Engine = {
   /** @param caller the user id behind the request, once the server has verified it: whom `me` is about. */
   read: (query: string | DocumentNode, variables?: Args, caller?: string | number | null) => Promise<Json>;
+  /** For `mutate.ts`: one row with the columns a field asks for, and that field's `{ data }` made of it. */
+  row: (m: Model, id: number, f: Field, s: Scope) => Promise<Row | null>;
+  answer: (m: Model, row: Row | null, f: Field, s: Scope) => Promise<Json>;
 };
 
 export function createEngine(run: Run, d: Dialect): Engine {
@@ -171,13 +173,13 @@ export function createEngine(run: Run, d: Dialect): Engine {
     });
   }
 
-  /** Null for a guest, and for a blocked member, whose token Strapi does not accept either. */
+  /** Null for a blocked member, whose token Strapi does not accept either. Who asks with no member behind them gets an error there. */
   async function me(f: Field, caller: string | number | null | undefined, s: Scope): Promise<Json | null> {
     const m = modelOf('plugin::users-permissions.user');
     const fields = fieldsOf(f.sub, s);
     for (const x of fields) if (!ME.includes(x.name)) throw new Unsupported(`me.${x.name}`);
     const id = Number(caller ?? NaN);
-    if (!Number.isSafeInteger(id)) return null;
+    if (!Number.isSafeInteger(id)) throw new Unsupported('me, of nobody');
     const b = new Binds(d);
     const cols = columns(m, f.sub, s).map((c) => `t.${q(c)}`).join(', ');
     const [row] = await run(`select ${cols} from ${q(m.table)} t where t.id = ${b.add(id)} and t.blocked is not true`, b.values);
@@ -232,6 +234,21 @@ export function createEngine(run: Run, d: Dialect): Engine {
     return out;
   }
 
+  async function row(m: Model, id: number, f: Field, s: Scope): Promise<Row | null> {
+    const b = new Binds(d);
+    const cols = columns(m, inside(f.sub, ['data', 'attributes'], s), s).map((c) => `t.${q(c)}`).join(', ');
+    return (await run(`select ${cols} from ${q(m.table)} t where t.id = ${b.add(id)}`, b.values))[0] ?? null;
+  }
+
+  async function answer(m: Model, one: Row | null, f: Field, s: Scope): Promise<Json> {
+    const out: Json = {};
+    for (const p of fieldsOf(f.sub, s)) {
+      if (p.name !== 'data') throw new Unsupported(`${f.name}.${p.name}`);
+      out[p.key] = one ? (await entities(m, [one], p.sub, s))[0] : null;
+    }
+    return out;
+  }
+
   function meta(p: Field, { start, limit }: Page, total: number, s: Scope): Json {
     const size = Math.max(limit, 1);
     // For "all of them" Strapi reports page 1 of 1 and the number of rows as the size.
@@ -247,6 +264,8 @@ export function createEngine(run: Run, d: Dialect): Engine {
   }
 
   return {
+    row,
+    answer,
     async read(query, variables = {}, caller) {
       const doc = typeof query === 'string' ? parse(query, { noLocation: true }) : query;
       const ops = doc.definitions.filter((x) => x.kind === 'OperationDefinition');

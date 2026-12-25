@@ -117,6 +117,12 @@ own read engine for the same GraphQL queries, on the same tables; with `DATA_DB_
 **shadow** (`src/lib/server/dataLayer/`): Strapi answers, the engine is asked after it, and
 differences are logged by place, never by value. Off: `DATA_ENGINE=off`. A new content-type needs a
 class in `classes.ts` (who may hold a copy of it); a test fails without one.
+Every part has its own switch, read in the server's `fetch` so no caller knows which side answered:
+`DATA_ENGINE=own` (reads), `DATA_WRITES=shadow|own` (the write door, with a line in `own.audit` for every row)
+and `AUTH_ENGINE=shadow|own` (`src/lib/server/auth/`: sessions, passkeys, passwords). So **a new write goes
+through GraphQL, never Strapi's REST**, which the door does not see. A member's device keeps the rows of one
+question (`LEDGER_QUERY`, `/moach/<id>/ledger`, `src/lib/device/`; off: `DEVICE_DB=off`): what the question
+reads is what the device may hold.
 
 **Server→Strapi fetch** is globally patched in `hooks.server.js` to stamp the
 `x-strapi-gate` secret (nginx blocks ungated requests) and CORS for the

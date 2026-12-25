@@ -5,7 +5,7 @@ import { AUTH_COOKIES } from '$lib/server/session.js';
 /** A `cookies` stub that only records what was deleted. */
 function cookieSpy() {
   const del = vi.fn();
-  return { del, cookies: { delete: del } as never };
+  return { del, cookies: { delete: del, get: () => undefined } as never };
 }
 
 /** Names deleted, deduped — the same name is deleted once per domain scope. */
@@ -58,10 +58,10 @@ describe('POST /logout', () => {
 });
 
 describe('GET /logout', () => {
-  const run = (url: string) => {
+  const run = async (url: string) => {
     const { del, cookies } = cookieSpy();
     try {
-      GET({ cookies, url: new URL(url) } as never);
+      await GET({ cookies, url: new URL(url) } as never);
       return { del, redirect: null as null | { status: number; location: string } };
     } catch (e) {
       const r = e as { status: number; location: string };
@@ -69,25 +69,25 @@ describe('GET /logout', () => {
     }
   };
 
-  it('clears the cookies and sends the visitor home', () => {
-    const { del, redirect } = run('https://www.1lev1.com/logout');
+  it('clears the cookies and sends the visitor home', async () => {
+    const { del, redirect } = await run('https://www.1lev1.com/logout');
     expect(deleted(del)).toContain('jwt');
     expect(redirect).toEqual({ status: 303, location: '/' });
   });
 
-  it('honours an in-app ?to=', () => {
-    expect(run('https://www.1lev1.com/logout?to=/login').redirect?.location).toBe('/login');
+  it('honours an in-app ?to=', async () => {
+    expect((await run('https://www.1lev1.com/logout?to=/login')).redirect?.location).toBe('/login');
   });
 
-  it('hands back to a sister site', () => {
+  it('hands back to a sister site', async () => {
     const to = encodeURIComponent('https://consensus.1lev1.com/negotiation/5');
-    expect(run(`https://www.1lev1.com/logout?to=${to}`).redirect?.location).toBe(
+    expect((await run(`https://www.1lev1.com/logout?to=${to}`)).redirect?.location).toBe(
       'https://consensus.1lev1.com/negotiation/5'
     );
   });
 
-  it('refuses an off-site ?to= (open redirect)', () => {
-    expect(run('https://www.1lev1.com/logout?to=https://evil.example').redirect?.location).toBe('/');
-    expect(run('https://www.1lev1.com/logout?to=//evil.example').redirect?.location).toBe('/');
+  it('refuses an off-site ?to= (open redirect)', async () => {
+    expect((await run('https://www.1lev1.com/logout?to=https://evil.example')).redirect?.location).toBe('/');
+    expect((await run('https://www.1lev1.com/logout?to=//evil.example')).redirect?.location).toBe('/');
   });
 });

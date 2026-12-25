@@ -21,5 +21,33 @@
   "reset": "Request reset",
   "protest": "Cancel reset (from this device)",
   "added": "Added",
-  "error": "Error: {{reason}}"
+  "error": "Error: {{reason}}",
+  "sessions": {
+    "title": "Where you are signed in",
+    "hint": "Each sign-in stays open for 90 days from the last visit. You can disconnect any of them here.",
+    "current": "Here, now",
+    "seen": "Last visit",
+    "disconnect": "Disconnect",
+    "disconnectOthers": "Disconnect all others",
+    "failed": "Could not disconnect. Please try again.",
+    "how": {
+      "password": "With a password",
+      "google": "With Google",
+      "mail": "From an email link",
+      "passkey": "With a passkey",
+      "strapi": "Earlier sign-in"
+    }
+  },
+  "passkeys": {
+    "title": "Sign in without a password",
+    "hint": "A passkey is your phone’s or computer’s own lock: fingerprint, face or PIN. It stays with you and not with us, and the password remains as a backup.",
+    "add": "Add a passkey",
+    "remove": "Remove",
+    "person": "Also approves new devices",
+    "unused": "Not used yet",
+    "password": "Your password, to confirm",
+    "added": "The passkey was added.",
+    "failed": "Could not add it. Please try again.",
+    "wrong": "That password is not correct."
+  }
 }

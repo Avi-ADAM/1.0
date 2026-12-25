@@ -248,7 +248,8 @@ export class SpaceShadowSession {
         timers,
         settings,
         // Right after signing, the gap is lag: the log has grown and is read again.
-        value: ledger && ledger.signed === 0 ? sourcesToTotals(ledger.rows) : null
+        value: ledger && ledger.signed === 0 ? sourcesToTotals(ledger.rows) : null,
+        held: ledger?.held && ledger.signed === 0 ? sourcesToTotals(ledger.held) : null
       };
       this.strapiForEvents = at;
     });

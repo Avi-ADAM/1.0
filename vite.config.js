@@ -74,7 +74,11 @@ const config = {
       'bits-ui'
     ]
   },
+  // The database on the member's device ($lib/device/db.worker) is a module of its own.
+  worker: { format: 'es' },
   optimizeDeps: {
+    // It finds its .wasm beside itself, and a bundled copy would look for it in the cache folder.
+    exclude: ['@sqlite.org/sqlite-wasm'],
     include: [
       'd3-array',
       'd3-format',

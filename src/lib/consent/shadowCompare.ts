@@ -9,7 +9,7 @@ import type { ProjectState } from './projection';
 import type { ShadowMismatch } from './shadowTelemetry';
 import { freshTimerIds, compareTimers } from './timerShadow';
 import { amendedPaths, compareSettings } from './settingsShadow';
-import { VALUE_BOOK, ledgerTotals } from './ledger';
+import { HELD_BOOK, VALUE_BOOK, ledgerTotals } from './ledger';
 import type { AmendPath, AmendValue } from './specs/projectAmend';
 
 export type ShadowStatus = 'unsigned' | 'signed' | 'unverified';
@@ -30,6 +30,8 @@ export type StrapiSide = {
   /** what each account brought, in agorot, `value/user:5` → amount; null = not read,
    *  or the chain is being brought up to it right now ($lib/client/ledgerLazySign) */
   value?: Map<string, bigint> | null;
+  /** whose hands the money is in, `held/user:5` → agorot; null as above */
+  held?: Map<string, bigint> | null;
 };
 
 const EMPTY: ShadowComparison = { status: 'unsigned', compared: 0, mismatches: [] };
@@ -68,12 +70,13 @@ export function compareShadow(
   compared += st.compared;
   mismatches.push(...st.mismatches);
 
-  // The value ledger, account by account, once the chain has one.
-  if (strapi.value && projection.ledger.size > 0) {
-    const chain = ledgerTotals(projection.ledger);
-    for (const account of new Set([...chain.keys(), ...strapi.value.keys()])) {
+  // The ledger's two books, account by account, once the chain has a ledger.
+  for (const [book, server] of [[VALUE_BOOK, strapi.value], [HELD_BOOK, strapi.held]] as const) {
+    if (!server || projection.ledger.size === 0) continue;
+    const chain = ledgerTotals(projection.ledger, book);
+    for (const account of new Set([...chain.keys(), ...server.keys()])) {
       compared++;
-      const [c, s] = [chain.get(account) ?? 0n, strapi.value.get(account) ?? 0n];
+      const [c, s] = [chain.get(account) ?? 0n, server.get(account) ?? 0n];
       if (c !== s) mismatches.push({ ...accountOf(account), chain: String(c), strapi: String(s) });
     }
   }
@@ -81,10 +84,11 @@ export function compareShadow(
   return { status: mismatches.length === 0 ? 'signed' : 'unverified', compared, mismatches };
 }
 
-/** `value/user:5` → a member, `value/rikma:12` → a partner rikma, `value/none` → member 0. */
+/** `value/user:5` → a member, `value/rikma:12` → a partner rikma, `held/user:5` → a holder, `…/none` → 0. */
 function accountOf(account: string): Pick<ShadowMismatch, 'kind' | 'member'> {
-  const [holder, id] = account.slice(VALUE_BOOK.length).split(':');
-  return { kind: holder === 'rikma' ? 'stake' : 'value', member: id ?? '0' };
+  const [holder, id] = account.slice(account.indexOf('/') + 1).split(':');
+  const kind = account.startsWith(HELD_BOOK) ? 'held' : holder === 'rikma' ? 'stake' : 'value';
+  return { kind, member: id ?? '0' };
 }
 
 /** The server's rows summed per account, for the comparison above. */

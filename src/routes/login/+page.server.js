@@ -3,6 +3,7 @@ import { DEFAULT_REDIRECT, safeRedirectTarget } from '$lib/auth/redirectTarget.j
 import { signInHome } from '$lib/concierge/regIntent.js';
 import { googleLoginConfig, isEmbeddedBrowser } from '$lib/server/googleLogin.js';
 import { setSessionCookies } from '$lib/server/sessionCookies.js';
+import { authEngine } from '$lib/server/auth';
 
 /**
  * The address is remembered at signup and re-stamped by /confirm-email, so the
@@ -23,6 +24,8 @@ export async function load({ cookies, locals, url, request }) {
     }
     return {
         prefillEmail: cookies.get('email') ?? '',
+        passkeyLogin: authEngine() === 'own',
+        home: signInHome(cookies, DEFAULT_REDIRECT),
         googleLogin: googleLoginConfig() !== null && !isEmbeddedBrowser(request.headers.get('user-agent'))
     };
 }

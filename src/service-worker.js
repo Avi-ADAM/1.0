@@ -45,7 +45,9 @@ sw.addEventListener('install', (event) => {
   // Create a new cache and add all files to it
   async function addFilesToCache() {
     const cache = await caches.open(CACHE);
-    await cache.addAll(ASSETS);
+    // The database of the ledger page ($lib/device) is half a megabyte that most visitors
+    // never open: it is kept the first time a page asks for it.
+    await cache.addAll(ASSETS.filter((f) => !f.includes('/immutable/workers/')));
   }
 
   event.waitUntil(addFilesToCache());

@@ -5,12 +5,13 @@
 --
 -- SELECT on the site's tables and nothing else. Strapi's admin accounts, tokens
 -- and permissions are not granted at all, and of the users table every column
--- but the password hash and the two one-time tokens.
+-- but the password hash and the two one-time tokens. What each of the site's own
+-- roles may do (up_permissions) is readable: DATA_ENGINE=own holds members to it.
 \set QUIET on
 select 'create role data_reader login' where not exists (select 1 from pg_roles where rolname = 'data_reader') \gexec
 alter role data_reader with login nosuperuser nocreatedb nocreaterole password :pass;
 alter role data_reader set default_transaction_read_only = on;
-alter role data_reader connection limit 12;
+alter role data_reader connection limit 25;
 
 select format('grant connect on database %I to data_reader', current_database()) \gexec
 grant usage on schema public to data_reader;
@@ -24,7 +25,7 @@ select format('alter default privileges for role %I in schema public grant selec
 select format('revoke all on table public.%I from data_reader', tablename)
   from pg_tables
  where schemaname = 'public'
-   and (tablename like 'admin\_%' or tablename like 'strapi\_%' or tablename like 'up\_permissions%'
+   and (tablename like 'admin\_%' or tablename like 'strapi\_%'
         or tablename in ('ai_keys', 'api_keys')) \gexec
 
 select format('revoke all on table public.%I from data_reader', table_name),

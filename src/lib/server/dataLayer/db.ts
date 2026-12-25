@@ -5,22 +5,24 @@
  * and nothing else (scripts/deploy/data-reader.sql), and every connection is
  * opened read-only.
  */
-import pg, { type CustomTypesConfig } from 'pg';
+import pg, { type CustomTypesConfig, type Pool, type PoolClient } from 'pg';
 import { env } from '$env/dynamic/private';
-import { postgres, type Row } from '$lib/dataLayer/dialect';
+import { postgres, type Row, type Run } from '$lib/dataLayer/dialect';
 import { createEngine, type Engine } from '$lib/dataLayer/read';
 
 /** Values as Postgres writes them; the engine decodes by the model, not by this process's clock. */
 const asText = { getTypeParser: () => (v: unknown) => v } as unknown as CustomTypesConfig;
 
 let engine: Engine | undefined;
+let pool: Pool | undefined;
 
-export function serverEngine(): Engine {
-  if (engine) return engine;
-  const pool = new pg.Pool({
+function open(): Pool {
+  if (pool) return pool;
+  pool = new pg.Pool({
     connectionString: env.DATA_DB_URL,
-    // Strapi's three replicas take up to 40 of the server's 120 connections.
-    max: 3,
+    // Of the server's 120 connections Strapi's three replicas take up to 40, and a deploy
+    // runs two of us for a moment. Looking on (shadow.ts) needs no more than three.
+    max: env.DATA_ENGINE === 'own' ? 10 : 3,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 3_000,
     allowExitOnIdle: true,
@@ -29,9 +31,33 @@ export function serverEngine(): Engine {
   });
   // A dropped idle connection is an event on the pool; unhandled it ends the process.
   pool.on('error', () => {});
-  engine = createEngine(
-    async (text, values) => (await pool.query({ text, values, types: asText })).rows as Row[],
-    postgres
-  );
+  return pool;
+}
+
+const runOn = (on: Pick<PoolClient, 'query'>): Run => async (text, values) => (await on.query({ text, values, types: asText })).rows as Row[];
+
+export const canRead = () => !!env.DATA_DB_URL;
+export const dialect = postgres;
+export const runRead: Run = (sql, params) => runOn(open())(sql, params);
+
+export function serverEngine(): Engine {
+  engine ??= createEngine(runRead, dialect);
   return engine;
+}
+
+/** Several reads of one moment: a split whose transfers were written between two of them would not add up. */
+export async function oneMoment<T>(read: (run: Run) => Promise<T>): Promise<T> {
+  const on = await open().connect();
+  let broken: Error | undefined;
+  try {
+    await on.query('begin isolation level repeatable read');
+    const out = await read(runOn(on));
+    await on.query('commit');
+    return out;
+  } catch (e) {
+    broken = e as Error;
+    throw e;
+  } finally {
+    on.release(broken);
+  }
 }

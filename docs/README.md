@@ -134,7 +134,7 @@
 | מסמך | מה נשאר |
 | - | - |
 | [PLAN_SECURITY_BASELINE](./inprogress/PLAN_SECURITY_BASELINE.md) | פערים מול ISO/IEC 27001. שלב 0 ושלב 1 בוצעו חלקית |
-| **[PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md)** | יציאה מסטראפי למנוע משלנו, SQL במכשיר, והתחברות. שלב 0 (מצב צל לקריאות) רץ בפרודקשן מ-2026-12-23 |
+| **[PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md)** | יציאה מסטראפי למנוע משלנו, SQL במכשיר, והתחברות. שלב 0 (מצב צל לקריאות) רץ בפרודקשן מ-2026-12-23; הקריאות, הכתיבות, ההתחברות והעותק שבמכשיר בנויים מאחורי מתגים וממתינים ל-deploy |
 | [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | **הוחלף** על ידי PLAN_OWN_DATA_LAYER. נשאר כתוכנית חלופית. P0 (4.26.2) הושלם |
 | [IMPROVEMENT_POINTS](./inprogress/IMPROVEMENT_POINTS.md) | פתוחים: פיצול `actionClient.ts` ו-`addVote.ts` |
 | [MIGRATION_TRACKING](./inprogress/MIGRATION_TRACKING.md) · [PLAN_action_migration_vs_p2p](./inprogress/PLAN_action_migration_vs_p2p.md) | המיגרציה ל-Action System: הכתיבות הושלמו, קריאות GET נשארו |
@@ -146,7 +146,7 @@
 | מסמך | מה נשאר |
 | - | - |
 | **[PLAN_DISTRIBUTED_EXECUTION](./inprogress/PLAN_DISTRIBUTED_EXECUTION.md)** | **נקודת הכניסה:** מה פועל לכל הרקמות, מה הלאה, ומתג הכיבוי. היומן הישן: [PLAN_DISTRIBUTED_EXECUTION_FULL](./inprogress/PLAN_DISTRIBUTED_EXECUTION_FULL.md) |
-| **[PLAN_VALUE_LEDGER](./inprogress/PLAN_VALUE_LEDGER.md)** | פנקס הערך: שרשרת מספרים שממנה כל מכשיר מחשב שווי, כסף וכמה מגיע לכל חבר, וסדר שלבים אחד עם PLAN_OWN_DATA_LAYER. V1 (האישור חותם על המספרים) באוויר, V2 (שווי כל חבר על השרשרת) ו-V2ב (גם משאב ומלגה חותמים על הסכום) בנויים וממתינים ל-deploy; נשארו V3 ו-V4 |
+| **[PLAN_VALUE_LEDGER](./inprogress/PLAN_VALUE_LEDGER.md)** | פנקס הערך: שרשרת מספרים שממנה כל מכשיר מחשב שווי, כסף וכמה מגיע לכל חבר, וסדר שלבים אחד עם PLAN_OWN_DATA_LAYER. V1 (האישור חותם על המספרים) באוויר, V2 (שווי כל חבר על השרשרת), V2ב (גם משאב ומלגה חותמים על הסכום), V3 (הכסף שאצל כל חבר) ודף הפנקס בנויים וממתינים ל-deploy; נשאר V4 |
 | [PLAN_S2_SUPPORTED_SERVER](./inprogress/PLAN_S2_SUPPORTED_SERVER.md) | F1–F4 בנויים. F5 (דפים מהשרשרת) ו-F6 (היפוך הכתיבה) פתוחים |
 | [PLAN_T9_SOCIAL_RECOVERY](./inprogress/PLAN_T9_SOCIAL_RECOVERY.md) | T9a ו-T9b בנויים; `RECOVERY_ENFORCE` כבוי. T9c נדחה |
 | [PLAN_P2P_PILOT](./inprogress/PLAN_P2P_PILOT.md) | בנוי; המדידה עצמה עוד לא סוכמה |

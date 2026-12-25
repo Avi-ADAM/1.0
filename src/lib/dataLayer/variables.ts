@@ -40,7 +40,8 @@ function fit(type: TypeNode, v: unknown): unknown {
   }
   const name = type.name.value;
   // The fields and operators inside are checked where they are used (filters.ts).
-  const check = name.endsWith('FiltersInput') ? object : Object.hasOwn(TYPES, name) ? TYPES[name] : undefined;
+  // So are the fields of an input and the values of an enum (write.ts).
+  const check = Object.hasOwn(TYPES, name) ? TYPES[name] : name.endsWith('Input') ? object : name.startsWith('ENUM_') ? text : undefined;
   if (!check) throw new Unsupported(`Variable type ${name}`);
   return check(v);
 }

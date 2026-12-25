@@ -21,5 +21,33 @@
   "reset": "Demander la réinitialisation",
   "protest": "Annuler la réinitialisation (depuis cet appareil)",
   "added": "Ajouté",
-  "error": "Erreur : {{reason}}"
+  "error": "Erreur : {{reason}}",
+  "sessions": {
+    "title": "Où votre compte est connecté",
+    "hint": "Chaque connexion reste ouverte 90 jours après la dernière visite. Vous pouvez déconnecter n’importe laquelle ici.",
+    "current": "Ici, maintenant",
+    "seen": "Dernière visite",
+    "disconnect": "Déconnecter",
+    "disconnectOthers": "Déconnecter tout le reste",
+    "failed": "La déconnexion a échoué. Réessayez.",
+    "how": {
+      "password": "Avec un mot de passe",
+      "google": "Avec Google",
+      "mail": "Depuis un lien reçu par e-mail",
+      "passkey": "Avec une passkey",
+      "strapi": "Connexion antérieure"
+    }
+  },
+  "passkeys": {
+    "title": "Se connecter sans mot de passe",
+    "hint": "Une passkey, c’est le verrou de votre téléphone ou de votre ordinateur : empreinte, visage ou code. Elle reste chez vous et non chez nous, et le mot de passe reste en secours.",
+    "add": "Ajouter une passkey",
+    "remove": "Retirer",
+    "person": "Approuve aussi les nouveaux appareils",
+    "unused": "Pas encore utilisée",
+    "password": "Votre mot de passe, pour confirmer",
+    "added": "La passkey a été ajoutée.",
+    "failed": "L’ajout a échoué. Réessayez.",
+    "wrong": "Le mot de passe est incorrect."
+  }
 }

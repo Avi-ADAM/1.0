@@ -3,6 +3,8 @@ import type { RequestHandler } from '@sveltejs/kit';
 import { consentStore } from '$lib/server/consent/store';
 import { verifySignedObject } from '$lib/crypto/verify';
 import { resolveFromStore } from '$lib/server/consent/verifyServerSide';
+import { authEngine, serverAuth } from '$lib/server/auth';
+import { clearIdentityCache } from '$lib/server/identity.js';
 
 // T7 — revoke a device key (PLAN_user_sovereign_consent: "כל מכשיר מאושר
 // יכול לחתום device.revoke").
@@ -39,6 +41,10 @@ export const POST: RequestHandler = async ({ request, cookies, locals }) => {
   if (target.revokedAt) return json({ ok: true, alreadyRevoked: true });
 
   await consentStore.putKey({ ...target, revokedAt: Date.now(), revokedReason: 'manual' });
+  if (authEngine() === 'own') {
+    await serverAuth().auth.disconnectDevice(Number(userId), target.devicePubB64);
+    clearIdentityCache();
+  }
   console.info('[device-cert-telemetry]', {
     userId,
     status: 'device_revoked_manual',
