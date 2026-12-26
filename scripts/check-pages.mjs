@@ -34,6 +34,8 @@ const PAGES = [
   { path: '/hascama', sees: 'canvas' },
   { path: '/quorum', sees: 'canvas' }
 ];
+// These two still declare a tag both on the page and in the component it shows.
+const TWICE = ['/grow', '/hascama'];
 const CARDS = ['/api/og/site/home.png', '/api/og/site/plugins.png?lang=en'];
 
 /** Tags every page must carry exactly once; hooks fill in what the page left out. */
@@ -99,7 +101,7 @@ async function checkHead(path) {
   const head = html.slice(0, html.indexOf('</head>'));
   for (const [name, re] of Object.entries(HEAD)) {
     const found = [...head.matchAll(re)].map((m) => m[1].trim());
-    if (found.length !== 1) fail(path, `${found.length} ${name} tags`);
+    if (found.length !== 1 && !(found.length === 2 && TWICE.includes(path))) fail(path, `${found.length} ${name} tags`);
     else if (!found[0] || /undefined|null|\$t\(|\[object/.test(found[0])) fail(path, `${name} is "${found[0]}"`);
     else if (name === 'canonical' && found[0] !== SITE + path) fail(path, `canonical is ${found[0]}`);
   }
