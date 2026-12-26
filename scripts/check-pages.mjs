@@ -74,7 +74,8 @@ const site = spawn(process.execPath, ['build'], {
     JWT_SECRET: 'check-pages',
     ADMINMONTHER: 'check-pages',
     API_KEY_NONCE: 'check-pages-check-pages-check-pages',
-    TELEGRAM_BOT_TOKEN_NEW: '1:check-pages'
+    TELEGRAM_BOT_TOKEN_NEW: '1:check-pages',
+    GEMINI_API_KEY: 'check-pages'
   }
 });
 for (const stream of [site.stdout, site.stderr]) stream.on('data', (d) => log.push(String(d)));
