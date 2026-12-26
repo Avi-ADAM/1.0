@@ -8,6 +8,7 @@ import axios from 'axios';
 import { idr } from '../../stores/idr.js';
 import Addnewskil from './addNewSkillToRole.svelte';
 import MultiSelect from 'svelte-multiselect';
+import { isHiddenRow } from '$lib/translation/vocabHidden';
 let idro;
 idr.subscribe(newwork => {
 idro = newwork;
@@ -29,14 +30,6 @@ onMount(async () => {
         try {
             const res = await fetch(`/api/vocab/list?kind=skills&lang=${$lang}`).then((r) => r.json());
             skills2 = res?.data ?? []
-            if ($lang == "he" ){
-              for (var i = 0; i < skills2.length; i++){
-                if (skills2[i].attributes.localizations?.data?.length > 0){
-                skills2[i].attributes.skillName = skills2[i].attributes.localizations.data[0].attributes.skillName
-                }
-              }
-            }
-            skills2 = skills2
         } catch (e) {
             error1 = e
             console.log(error1)
@@ -74,14 +67,6 @@ skillslist = find_skill_id(selected);
 
             if (!res?.success || !res.item) { error1 = 'create failed'; return; }
             if (res.moderation?.flagged) { addR = false; return; }
-
-            if (res.translate) {
-              fetch('/api/translations', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(res.translate)
-              }).catch((e) => console.warn('תרגום נכשל:', e));
-            }
 
             id = res.item.id;
             dispatchrole?.({ id: res.item.id, attributes: res.item.attributes }, id);
@@ -192,7 +177,7 @@ class=" hover:bg-barbi hover:text-mturk text-gold font-bold rounded-full"
         noMatchingOptionsMsg={$t('addnew.addNewRole.nom')}
       bind:selected
       {placeholder}
-      options={skills2.map(c => c.attributes.skillName)}
+      options={skills2.filter(c => !isHiddenRow(c, 'skillName')).map(c => c.attributes.skillName)}
       />
      </div>
      <div>

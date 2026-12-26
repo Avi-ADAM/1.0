@@ -14,6 +14,7 @@
   import { Portal } from 'bits-ui';
   import { toast } from 'svelte-sonner';
   import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { intlOf } from '$lib/i18n/locales.js';
   import { answerText } from '$lib/decision/questionText';
   import QuestionFields from './QuestionFields.svelte';
@@ -80,7 +81,7 @@
   let mayPropose = $derived(shape === 'question' ? left || !!question?.fields.length : shape !== 'look');
 
   function nameOfValue(/** @type {string} */ id) {
-    return rounds?.valueNames?.[String(id)] ?? `#${id}`;
+    return vocabName(rounds?.valueNames?.[String(id)] ?? `#${id}`, $locale);
   }
 
   /** One version, in words — for the list of versions already replaced. */

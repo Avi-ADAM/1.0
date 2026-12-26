@@ -15,6 +15,7 @@
   import { page } from '$app/state';
   import { onMount } from 'svelte';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { t, isRtl } from '$lib/translations';
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { fetchTimers, listenForTimerChanges } from '$lib/stores/timers.js';
@@ -53,11 +54,9 @@
     submitted || (attrs?.finiapruvals?.data ?? []).some((f) => f.attributes?.archived !== true)
   );
 
-  /** The role's name in the viewer's language, falling back to the source one. */
+  /** The role's name in the viewer's language. */
   function roleName(taf) {
-    const a = taf?.attributes ?? {};
-    if ($lang === 'en') return a.roleDescription;
-    return a.localizations?.data?.[0]?.attributes?.roleDescription ?? a.roleDescription;
+    return vocabLabel(taf, 'roleDescription', $lang);
   }
 
   function getImageUrl(url) {

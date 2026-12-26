@@ -1,10 +1,11 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { normalizeMissionCard, heCatalogOf } from '$lib/server/discovery/normalizeCards.js';
+import { normalizeMissionCard } from '$lib/server/discovery/normalizeCards.js';
 import { normalizeOpenMission } from '$lib/server/map/normalizeMapItems.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import { groupIdentical, isPastEnd, openingKey } from '$lib/server/discovery/publicListing.js';
 import { translateSurface, missionCardGroups } from '$lib/server/translation/surfaces.js';
 import { rtKey } from '$lib/realtime/scopes.js';
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 
 // Public open-missions directory — same anonymous/service-token split as the
 // other (regandnon) discovery pages (see the note in demand/+page.server.ts).
@@ -16,14 +17,14 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
 
   let missions = [];
   let mapItems = [];
-  /** @type {Record<string, string>} */
-  let heCatalog = {};
+  /** @type {unknown[]} */
+  let nodes = [];
   try {
     const res = await sendToSer({}, '283discoverMissions', 0, 0, !isReg, fetch);
     const now = Date.now();
     // A mission whose end date passed is not an offer to a stranger anymore;
     // its rikma still sees it (PLAN_CONVERSION_FUNNEL C0).
-    const nodes = (res?.data?.openMissions?.data ?? []).filter(
+    nodes = (res?.data?.openMissions?.data ?? []).filter(
       (n) => !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
     );
     // Five copies of one opening are one card with five seats.
@@ -32,10 +33,6 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
       (m) => openingKey(m.projectId, m.name, m.excerpt)
     );
     mapItems = nodes.map(normalizeOpenMission).filter((m) => m !== null);
-    // Skill and role chips speak the reader's language (Hebrew from Strapi's
-    // own localization; the other non-English locales from the catalog, client
-    // side). Sent whatever the locale: a reader may switch language in place.
-    heCatalog = heCatalogOf(nodes);
   } catch (error) {
     console.error('Error loading missions directory:', error);
   }
@@ -59,7 +56,9 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
     isLoggedIn: isReg,
     missions,
     mapItems,
-    heCatalog,
+    // Skill and role chips speak the reader's language from the first render.
+    // A reader who switches language in place gets the rest from the browser's map.
+    vocab: await vocabFor({ source: nodes }, /** @type {any} */ (locals)?.lang, fetch),
     translations,
     pending
   };

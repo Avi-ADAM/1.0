@@ -6,6 +6,7 @@
   import { workways1 } from './workways1.js';
   import { ww } from '$lib/components/prPr/mi.js';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
 
   let { onProgres } = $props();
 
@@ -27,15 +28,7 @@
     const ids = $workways1;
     if (!ids || ids.length === 0 || !$ww || $ww.length === 0) return;
     const mapped = ids
-      .map((workwayId) => {
-        const w = $ww.find((item) => item.id == workwayId);
-        if (!w) return null;
-        let name = w.attributes?.workWayName || '';
-        if ($lang === 'he' && w.attributes?.localizations?.data?.length > 0) {
-          name = w.attributes.localizations.data[0].attributes.workWayName;
-        }
-        return name;
-      })
+      .map((workwayId) => vocabLabel($ww.find((item) => item.id == workwayId), 'workWayName', $lang))
       .filter(Boolean);
     if (mapped.length === 0) return;
     selected = [...new Set(mapped)];
@@ -43,21 +36,7 @@
   });
 
   function find_workway_id(workway_arr) {
-    var arr = [];
-    for (let j = 0; j < workway_arr.length; j++) {
-      for (let i = 0; i < $ww.length; i++) {
-        let name = $ww[i].attributes?.workWayName || '';
-        let heName = name;
-        if ($ww[i].attributes?.localizations?.data?.length > 0) {
-          heName = $ww[i].attributes.localizations.data[0].attributes.workWayName;
-        }
-        if (name === workway_arr[j] || heName === workway_arr[j]) {
-          arr.push($ww[i].id);
-          break;
-        }
-      }
-    }
-    return arr;
+    return workway_arr.map((name) => findVocabRow($ww, 'workWayName', name, $lang)?.id).filter(Boolean);
   }
 
   function saveToStore() {

@@ -13,6 +13,7 @@ import {
 import { createGeminiClient, SITE_FACTS } from '$lib/bot/context.js';
 import { actionService } from '$lib/server/actions/index.js';
 import { normalizeAdminToken } from '$lib/server/adminToken.js';
+import { localizeVocabRows } from '$lib/server/translation/vocabMap.js';
 import { checkTelegramWebhook } from '$lib/server/telegramWebhookAuth.js';
 import { trackTelegramCalls } from '$lib/server/telegramPendingCalls.js';
 import {
@@ -209,7 +210,7 @@ async function getUserProjectsForTask(uid, fetchInstance) {
 }
 
 // Fetch a project's people (members) and roles (tafkidim) for task assignment
-async function getProjectPeopleAndRoles(projectId, fetchInstance) {
+async function getProjectPeopleAndRoles(projectId, fetchInstance, lang = 'he') {
     try {
         const res = await sendToSer({ pid: projectId }, 'getProjectPeopleAndRoles', 0, 0, true, fetchInstance);
         const attrs = res?.data?.project?.data?.attributes;
@@ -217,12 +218,10 @@ async function getProjectPeopleAndRoles(projectId, fetchInstance) {
             id: u.id,
             username: u.attributes?.username ?? `#${u.id}`
         }));
-        const roles = (attrs?.tafkidims?.data ?? []).map(r => ({
+        const named = await localizeVocabRows(attrs?.tafkidims?.data, 'roleDescription', lang, fetchInstance);
+        const roles = named.map(r => ({
             id: r.id,
-            roleDescription:
-                r.attributes?.localizations?.data?.[0]?.attributes?.roleDescription ||
-                r.attributes?.roleDescription ||
-                `#${r.id}`
+            roleDescription: r.attributes?.roleDescription || `#${r.id}`
         }));
         return { projectName: attrs?.projectName ?? '', people, roles };
     } catch (error) {
@@ -1693,7 +1692,7 @@ bot.action(/^taskAsRole-(\d+)$/, async (ctx) => {
     const task = pendingTask.get(userId.toString());
     if (!task) { ctx.reply(getText('generalError', lang)); return ctx.answerCbQuery(); }
 
-    const { roles } = await getProjectPeopleAndRoles(task.projectId, fetch);
+    const { roles } = await getProjectPeopleAndRoles(task.projectId, fetch, lang);
     await ctx.editMessageReplyMarkup(undefined).catch(() => { });
     if (roles.length === 0) {
         ctx.reply(getText('noRolesInProject', lang));
@@ -1802,7 +1801,7 @@ bot.action(/^taskRole-(\d+)-(\d+)$/, async (ctx) => {
     const task = pendingTask.get(userId.toString());
     if (!task) { ctx.reply(getText('generalError', lang)); return ctx.answerCbQuery(); }
 
-    const { roles } = await getProjectPeopleAndRoles(task.projectId, fetch);
+    const { roles } = await getProjectPeopleAndRoles(task.projectId, fetch, lang);
     const role = roles.find(r => r.id == roleId);
     task.tafkidId = roleId;
     task.roleName = role?.roleDescription ?? null;

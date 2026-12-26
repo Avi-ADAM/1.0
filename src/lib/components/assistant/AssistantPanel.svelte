@@ -10,7 +10,8 @@
    * allows: the profile, and my own rows of my wish. A row a supplier already
    * answered is locked, with the way to them on the site.
    */
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { onMount, untrack } from 'svelte';
 
@@ -212,7 +213,7 @@
           {#each session.suggestions.nearby as n (n.id)}
             <li class="flex flex-wrap items-center gap-2">
               <strong>{n.name}</strong>
-              {#if n.sharedValues.length}<span class="text-xs">{$t('assistant.nearby.values', { names: n.sharedValues.join(', ') })}</span>{/if}
+              {#if n.sharedValues.length}<span class="text-xs">{$t('assistant.nearby.values', { names: n.sharedValues.map((v) => vocabName(v, $locale)).join(', ') })}</span>{/if}
               {#if n.sharedSkills.length}<span class="text-xs">{$t('assistant.nearby.skills', { names: n.sharedSkills.join(', ') })}</span>{/if}
               <a class="underline" href="/project/{n.id}/join">{$t('assistant.nearby.offerMyself')}</a>
             </li>

@@ -309,10 +309,14 @@ says which.
   is the only predicate for that distinction — `!!hit.text` is the bug.
 - The inverse regression to watch for: routing **UI** text through this to avoid
   adding a JSON key. `$t()` stays the only path for anything the platform says.
-- The shared catalog (skills, roles, work-ways, values) rides the same cache for
-  **ar / ru / es / fr / zh only** (§19): `vocabName(base, lang)` from
-  `$lib/translation/vocab.svelte.ts`, English base as the source and fallback;
-  `he` / `en` keep Strapi's own rows.
+- The shared catalog (skills, roles, work-ways, values) rides the same cache in
+  **every language, `he` and `en` included** (§19). A row is stored as it was
+  typed; that name is the source and the fallback. Show one with
+  `vocabLabel(row, field, lang)` (or `vocabName(name, lang)`) from
+  `$lib/translation/vocab.svelte.ts`, lead a chip back to its row with
+  `findVocabRow`, and never read `localizations` for it. A public page's loader
+  sends `vocab: await vocabFor(...)` and the page calls `primeVocab`. Reviewed
+  names live in `src/lib/server/translation/vocabReviewed.json`.
 - **What the site renders ≠ what Strapi can store.** `text-translation`'s
   `srcLang`/`tgtLang` and `User.lang` are GraphQL enums, and an enum rejects
   the *whole* request. `src/lib/translation/storable.ts` is the one list of

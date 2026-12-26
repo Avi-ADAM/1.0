@@ -32,6 +32,8 @@ import { timers } from './timers';
 // applyLocalization reads the reader's language, so the stores that localize
 // vocabulary names (pends, asked, suggestions) recompute when it changes.
 import { lang } from './lang.js';
+// … and when the catalog's map in that language arrives.
+import { vocabVersion } from '$lib/translation/vocab.svelte';
 import { t } from '$lib/translations';
 // Shift cards come from their own server read, gated on SHIFTS (PLAN_SHIFTS §9.4).
 import { processedShiftWork } from '$lib/utils/levShifts';
@@ -84,7 +86,7 @@ import {
  * ```
  */
 export const processedPends: Readable<DisplayItem[]> = derived(
-  [pendsStore, projectsStore, lang, t],
+  [pendsStore, projectsStore, lang, t, vocabVersion],
   ([$pends, $projects, , $t]) => processPends($pends, $projects, $t)
 );
 
@@ -144,7 +146,7 @@ export const processedFiapp: Readable<DisplayItem[]> = derived(
  * Returns an array of DisplayItem objects ready for rendering.
  */
 export const processedAsked: Readable<DisplayItem[]> = derived(
-  [askedStore, projectsStore, lang, t],
+  [askedStore, projectsStore, lang, t, vocabVersion],
   ([$asked, $projects, , $t]) => processAsked($asked, $projects, $t)
 );
 
@@ -177,7 +179,7 @@ export const processedResourceSuggestions: Readable<DisplayItem[]> = derived(
  * Returns an array of DisplayItem objects ready for rendering.
  */
 export const processedSuggestions: Readable<DisplayItem[]> = derived(
-  [suggestionsStore, projectsStore, lang, t],
+  [suggestionsStore, projectsStore, lang, t, vocabVersion],
   ([$suggestions, $projects, , $t]) => processSuggestions($suggestions, $projects, $t)
 );
 

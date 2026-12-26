@@ -847,6 +847,8 @@
     "roles": "Roles",
     "freemates": "Rikmas",
     "waysOfCreation": "Ways of creation",
+    "showHidden": "Show hidden details",
+    "hideHidden": "Hide them again",
     "values": "Values",
     "resources": "Resources",
     "missions": "Missions",

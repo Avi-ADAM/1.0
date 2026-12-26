@@ -6,6 +6,7 @@
  */
 
 import { STRAPI_URL as baseUrl } from '$lib/server/strapiUrl.js';
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
 
 export type SaveItem = { name: string; existingId?: string; descrip?: string };
 export type Lang = 'he' | 'en' | 'ar';
@@ -37,13 +38,12 @@ export async function gql(query: string, jwt?: string) {
 // (and friends) only resolves to the master entity. Creating in `he` directly
 // produces an entity that the user-relation cannot see, which is exactly the
 // bug that made selections "disappear" after save.
-// `sourceLang` is forwarded to auto-localize so the original-language label
-// is preserved as a localization and Strapi fills in the other locales.
+// The name is stored as it was typed, in whatever language that is; every
+// reader's language comes from the translation cache (PLAN_UGC_TRANSLATION §19).
 async function createVocab(
   mutationName: string,
   dataObj: Record<string, string>,
-  jwt: string,
-  _sourceLang: Lang
+  jwt: string
 ): Promise<string | null> {
   const d = new Date().toISOString();
   const dataFields = Object.entries(dataObj)
@@ -66,32 +66,30 @@ const VOCAB_MAP: Record<string, { mutation: string; nameField: string }> = {
   vallues: { mutation: 'createVallue',   nameField: 'valueName' }
 };
 
-export async function resolveIds(category: string, items: SaveItem[], jwt: string, lang: Lang): Promise<string[]> {
+/** `fetchFn` is the request's own fetch: with it, names created here are translated right away. */
+export async function resolveIds(
+  category: string,
+  items: SaveItem[],
+  jwt: string,
+  fetchFn?: typeof fetch
+): Promise<string[]> {
   if (!items?.length) return [];
   const cfg = VOCAB_MAP[category];
   if (!cfg) return [];
   const ids: string[] = [];
+  const added: string[] = [];
   for (const it of items) {
     if (it.existingId) {
       ids.push(String(it.existingId));
     } else if (it.name?.trim()) {
-      const id = await createVocab(cfg.mutation, { [cfg.nameField]: it.name.trim() }, jwt, lang);
+      const id = await createVocab(cfg.mutation, { [cfg.nameField]: it.name.trim() }, jwt);
       if (id) {
         ids.push(String(id));
-        // Fire-and-forget: auto-translate to other locales so the vocab item is
-        // discoverable by users in other languages too.
-        const ctMap: Record<string, string> = { skills: 'skills', roles: 'tafkidims', methods: 'work-ways', vallues: 'vallues' };
-        const contentType = ctMap[category];
-        if (contentType) {
-          fetch(new URL('/api/auto-localize/strapi4', baseUrl).toString(), {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contentType, entryId: id, sourceLocale: lang })
-          }).catch((err) => console.warn('[onboard/save] auto-localize failed', err));
-        }
+        added.push(it.name);
       }
     }
   }
+  if (fetchFn && added.length) void warmVocab(added, fetchFn);
   return ids;
 }
 
@@ -149,7 +147,7 @@ async function loadMashaabimCatalog(jwt: string): Promise<Map<string, string>> {
   return map;
 }
 
-export async function createSps(items: SaveItem[], userId: string, jwt: string, lang: Lang): Promise<string[]> {
+export async function createSps(items: SaveItem[], userId: string, jwt: string): Promise<string[]> {
   if (!items?.length) return [];
   const d = new Date().toISOString();
   const ids: string[] = [];
@@ -173,12 +171,6 @@ export async function createSps(items: SaveItem[], userId: string, jwt: string, 
       const id = result?.createSp?.data?.id;
       if (id) {
         ids.push(String(id));
-        // Fire-and-forget translation so the user sees the sp in their locale.
-        fetch(new URL('/api/auto-localize/strapi4', baseUrl).toString(), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contentType: 'sps', entryId: id, sourceLocale: lang })
-        }).catch((err) => console.warn('[onboard/save] auto-localize sp failed', err));
       }
     } catch (e) {
       console.warn('[onboard/save] createSp failed', e);

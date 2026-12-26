@@ -79,6 +79,13 @@ export async function upsertVectors(
     }
 }
 
+// ─── Delete — שורה שאוחדה עם אחרת (vocabMerge.ts) ────────────────────────────
+
+export async function deleteVectors(namespace: VocabNamespace, ids: string[]): Promise<void> {
+    if (ids.length === 0) return;
+    await getIndex().namespace(namespace).deleteMany({ ids });
+}
+
 // ─── Query (זמן אמת — כל העלאת CV) ──────────────────────────────────────────
 
 export async function queryNearest(

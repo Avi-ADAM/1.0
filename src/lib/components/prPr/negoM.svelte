@@ -5,6 +5,7 @@
   import { get } from 'svelte/store';
   import { lang } from '$lib/stores/lang';
   import { t, isRtl} from '$lib/translations';
+  import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
   import Text from '../conf/text.svelte';
   import SkillSelector from '../ui/SkillSelector.svelte';
   import RoleSelector from '../ui/RoleSelector.svelte';
@@ -273,49 +274,22 @@
     return JSON.stringify(a1) == JSON.stringify(a2);
   }
 
-  /** Localized display name for a catalog/relation entry (he localization first). */
-  function vname(item, nameField) {
-    let name = item?.attributes?.[nameField] || '';
-    if ($lang === 'he' && item?.attributes?.localizations?.data?.length > 0) {
-      name = item.attributes.localizations.data[0].attributes[nameField];
-    }
-    return name;
-  }
-
-  // Seed selected names from the mission's current relations, preferring the
-  // catalog entry (which always carries localizations) so the labels match the
-  // dropdown options — otherwise re-picking a Hebrew item wouldn't resolve.
+  // Seed selected names from the mission's current relations, labelled the way
+  // the catalog the picker offers labels them — otherwise a re-picked item
+  // wouldn't resolve.
   function seedNames(items, catalog, nameField) {
-    return (items ?? [])
-      .map((it) => {
-        const hit = catalog.find((c) => String(c.id) === String(it.id));
-        return vname(hit ?? it, nameField);
-      })
-      .filter(Boolean);
+    return (items ?? []).map((it) => vocabLabel(it, nameField, $lang, catalog)).filter(Boolean);
   }
 
-  // Resolve display names back to catalog ids (matches master name OR he
-  // localization) — the inverse of the seeding above. Includes the original
-  // relation objects in the source so existing items never drop while a newly
-  // created one is still propagating into the store.
+  // Resolve display names back to catalog ids — the inverse of the seeding
+  // above. Includes the original relation objects in the source so existing
+  // items never drop while a newly created one is still propagating into the store.
   function findIds(names, catalog, originals, nameField) {
     const source = [...catalog, ...(originals ?? [])];
-    const ids = [];
-    for (const searchName of names) {
-      for (const item of source) {
-        if (!item.attributes) continue;
-        const name = item.attributes[nameField];
-        let heName = name;
-        if (item.attributes.localizations?.data?.length > 0) {
-          heName = item.attributes.localizations.data[0].attributes[nameField];
-        }
-        if (name === searchName || heName === searchName) {
-          ids.push(String(item.id));
-          break;
-        }
-      }
-    }
-    return ids;
+    return names
+      .map((name) => findVocabRow(source, nameField, name, $lang)?.id)
+      .filter((id) => id != null)
+      .map(String);
   }
 
   function close() {

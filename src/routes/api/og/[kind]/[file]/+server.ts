@@ -1,3 +1,4 @@
+import { vocabNames } from '$lib/server/translation/vocabMap.js';
 import { error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { sendToSer } from '$lib/send/sendToSer.js';
@@ -93,7 +94,7 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
       const d = await loadMission(id, fetch, lang);
       if (d) tree = missionCard(d, lang);
     } else {
-      const d = await loadWish(id, fetch);
+      const d = await loadWish(id, fetch, lang);
       if (d) tree = wishCard(d, lang);
     }
   } catch (e) {
@@ -175,8 +176,7 @@ async function loadMaagad(id: string, fetch: typeof globalThis.fetch): Promise<M
 /**
  * The same read /availableMission/[id] makes for a guest (qid 51, service
  * token). An archived mission is not an offer anymore and gets the brand card.
- * Skill names follow the page: Hebrew from Strapi's own localization, every
- * other language the base name.
+ * Skill names follow the page: the catalog in the card's language.
  */
 async function loadMission(id: string, fetch: typeof globalThis.fetch, lang: string): Promise<MissionCardData | null> {
   const res: any = await sendToSer({ id }, '51GetOpenMissionById', 0, 0, true, fetch);
@@ -184,12 +184,7 @@ async function loadMission(id: string, fetch: typeof globalThis.fetch, lang: str
   if (!a || !a.name || a.archived === true) return null;
   const project = a.project?.data ?? null;
   const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
-  const skills = (a.skills?.data ?? [])
-    .map((s: any) => {
-      const sa = s?.attributes ?? {};
-      return lang === 'he' ? (sa.localizations?.data?.[0]?.attributes?.skillName ?? sa.skillName) : sa.skillName;
-    })
-    .filter(Boolean);
+  const skills = await vocabNames(a.skills?.data, 'skillName', lang, fetch);
   return {
     id,
     name: a.name,
@@ -203,7 +198,7 @@ async function loadMission(id: string, fetch: typeof globalThis.fetch, lang: str
   };
 }
 
-async function loadWish(id: string, fetch: typeof globalThis.fetch): Promise<WishCardData | null> {
+async function loadWish(id: string, fetch: typeof globalThis.fetch, lang: string): Promise<WishCardData | null> {
   // Same gate as /wish/[id] for a guest.
   if (!(await guestMayOpenWish(id, fetch))) return null;
   const res: any = await sendToSer({ id }, '105queryRatsonWithProposals', 0, 0, true, fetch);
@@ -225,7 +220,7 @@ async function loadWish(id: string, fetch: typeof globalThis.fetch): Promise<Wis
     fulfilled: !!a.fulfilled || a.status_ratson === 'fulfilled',
     missionsCount: (a.extracted_missions ?? []).length,
     resourcesCount: (a.extracted_resources ?? []).length,
-    values: (a.vallues?.data ?? []).map((v: any) => v?.attributes?.valueName).filter(Boolean),
+    values: await vocabNames(a.vallues?.data, 'valueName', lang, fetch),
     categories: (a.categories?.data ?? []).map((c: any) => c?.attributes?.name).filter(Boolean)
   };
 }
@@ -233,8 +228,8 @@ async function loadWish(id: string, fetch: typeof globalThis.fetch): Promise<Wis
 /**
  * The same reads the rikma's page makes for a guest (qid 49 with the service
  * token, and the address/look). Openings past their end date are left out, as
- * the page leaves them out for a guest; values follow the page (Hebrew from
- * Strapi's localization, every other language the base name).
+ * the page leaves them out for a guest; values follow the page: the catalog in
+ * the card's language.
  */
 async function loadProject(id: string, fetch: typeof globalThis.fetch, lang: OgLang): Promise<RikmaCardData | null> {
   const run = (qid: string, vars: Record<string, unknown>) => sendToSer(vars, qid, 0, 0, true, fetch);
@@ -251,12 +246,7 @@ async function loadProject(id: string, fetch: typeof globalThis.fetch, lang: OgL
     return !(Number.isFinite(end) && end < now);
   }).length;
 
-  const values = (a.vallues?.data ?? [])
-    .map((v: any) => {
-      const va = v?.attributes ?? {};
-      return lang === 'he' ? (va.localizations?.data?.[0]?.attributes?.valueName ?? va.valueName) : va.valueName;
-    })
-    .filter(Boolean);
+  const values = await vocabNames(a.vallues?.data, 'valueName', lang, fetch);
 
   const tagline = ident?.look?.profile?.tagline || plain(a.publicDescription, 160);
   const pic = a.profilePic?.data?.attributes;

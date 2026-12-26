@@ -15,6 +15,7 @@
   let myDate = '11:00';
   import MultiSelect from 'svelte-multiselect';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
   import heMission from '$lib/translations/he/mission.json';
   import enMission from '$lib/translations/en/mission.json';
   import arMission from '$lib/translations/ar/mission.json';
@@ -192,7 +193,7 @@
 
     // Canonical names when resolution succeeded, the model's names otherwise.
     const chipNames = (kind) => {
-      const resolved = (vocab?.[kind] ?? []).map((p) => p?.name).filter(Boolean);
+      const resolved = (vocab?.[kind] ?? []).map((p) => p?.name).filter(Boolean).map((n) => vocabName(n, $lang));
       return resolved.length ? resolved : names[kind];
     };
 
@@ -504,7 +505,8 @@
         const asNames = (v) =>
           (Array.isArray(v) ? v : [])
             .map((n) => (typeof n === 'string' ? n : (n?.name ?? '')).trim())
-            .filter(Boolean);
+            .filter(Boolean)
+            .map((n) => vocabName(n, $lang));
 
         const vocab = initialSpec.vocab ?? {};
         preresolvedVocab = {
@@ -578,12 +580,7 @@
     }
 
     // Smart update for skills
-    const templateSkills = (attributes.skills?.data || []).map((s) => {
-      if ($lang === 'he' && s.attributes.localizations?.data?.[0]) {
-        return s.attributes.localizations.data[0].attributes.skillName;
-      }
-      return s.attributes.skillName;
-    });
+    const templateSkills = (attributes.skills?.data || []).map((s) => vocabLabel(s, 'skillName', $lang, $skil));
     if (
       miData[0].selectedSkills.length === 0 ||
       JSON.stringify(miData[0].selectedSkills) ===
@@ -594,12 +591,7 @@
     }
 
     // Smart update for roles
-    const templateRoles = (attributes.tafkidims?.data || []).map((r) => {
-      if ($lang === 'he' && r.attributes.localizations?.data?.[0]) {
-        return r.attributes.localizations.data[0].attributes.roleDescription;
-      }
-      return r.attributes.roleDescription;
-    });
+    const templateRoles = (attributes.tafkidims?.data || []).map((r) => vocabLabel(r, 'roleDescription', $lang, $role));
     if (
       miData[0].selectedRoles.length === 0 ||
       JSON.stringify(miData[0].selectedRoles) ===
@@ -610,12 +602,7 @@
     }
 
     // Smart update for workways
-    const templateWorkways = (attributes.work_ways?.data || []).map((w) => {
-      if ($lang === 'he' && w.attributes.localizations?.data?.[0]) {
-        return w.attributes.localizations.data[0].attributes.workWayName;
-      }
-      return w.attributes.workWayName;
-    });
+    const templateWorkways = (attributes.work_ways?.data || []).map((w) => vocabLabel(w, 'workWayName', $lang, $ww));
     if (
       miData[0].selectedWorkways.length === 0 ||
       JSON.stringify(miData[0].selectedWorkways) ===
@@ -624,19 +611,6 @@
       miData[0].selectedWorkways = [...templateWorkways];
       lastHydratedValues.workways = [...templateWorkways];
     }
-  }
-
-  // Resolve a catalog entry's name in the current language — mirrors
-  // VocabSelector.entryName so the labels SkillSelector emits (including
-  // semantic suggestions that live in the DB store but not in the statically
-  // bundled snapshot) map back to ids reliably instead of being silently
-  // dropped. Used for skills and roles, which both go through VocabSelector.
-  function catName(c, field) {
-    let name = c.attributes?.[field] || '';
-    if ($lang === 'he' && c.attributes?.localizations?.data?.length > 0) {
-      name = c.attributes.localizations.data[0].attributes[field];
-    }
-    return name;
   }
 
   /**
@@ -655,14 +629,14 @@
     workways: /** @type {Record<string, string>} */ ({})
   });
 
-  /** `[{id,name}]` → `{ name: id }`, ignoring malformed entries. */
+  /** `[{id,name}]` → `{ chip label: id }`, ignoring malformed entries. The server answers names as typed. */
   function vocabMap(pairs) {
     /** @type {Record<string, string>} */
     const out = {};
     for (const p of Array.isArray(pairs) ? pairs : []) {
       const name = typeof p?.name === 'string' ? p.name.trim() : '';
       const id = p?.id != null ? String(p.id) : '';
-      if (name && id) out[name] = id;
+      if (name && id) out[vocabName(name, $lang)] = id;
     }
     return out;
   }
@@ -675,7 +649,7 @@
         arr.push(pre);
         continue;
       }
-      const hit = $role.find((c) => catName(c, 'roleDescription') === nm);
+      const hit = findVocabRow($role, 'roleDescription', nm, $lang);
       if (hit) arr.push(hit.id);
     }
     return arr;
@@ -689,11 +663,8 @@
         arr.push(pre);
         continue;
       }
-      for (let i = 0; i < $ww.length; i++) {
-        if ($ww[i].attributes.workWayName === workway_arr[j]) {
-          arr.push($ww[i].id);
-        }
-      }
+      const hit = findVocabRow($ww, 'workWayName', workway_arr[j], $lang);
+      if (hit) arr.push(hit.id);
     }
     return arr;
   }
@@ -719,7 +690,7 @@
         arr.push(pre);
         continue;
       }
-      const hit = $skil.find((c) => catName(c, 'skillName') === nm);
+      const hit = findVocabRow($skil, 'skillName', nm, $lang);
       if (hit) arr.push(hit.id);
     }
     return arr;
@@ -903,9 +874,7 @@
   //add new workway option
   async function newnew(selectedWorkways) {
     for (let i = 0; i < selectedWorkways.length; i++) {
-      if (
-        !$ww.map((c) => c.attributes.workWayName).includes(selectedWorkways[i])
-      ) {
+      if (!findVocabRow($ww, 'workWayName', selectedWorkways[i], $lang)) {
         try {
           const result = await executeAction('createWorkWay', {
             workWayName: selectedWorkways[i]
@@ -913,7 +882,7 @@
           if (result.success && result.data) {
             const newOb = {
               id: result.data.id,
-              attributes: { workWayName: result.data.workWayName }
+              attributes: { workWayName: result.data.workWayName, baseName: result.data.workWayName }
             };
             const newValues = $ww;
             newValues.push(newOb);
@@ -1794,7 +1763,7 @@
                 loading={newcontentW}
                 bind:selected={miData[0].selectedWorkways}
                 placeholder={mf.missionType}
-                options={$ww.map((c) => c.attributes.workWayName)}
+                options={[...new Set($ww.map((c) => vocabLabel(c, 'workWayName', $lang)))]}
                 onchange={(e) => {
                   addW(miData[0].selectedWorkways, miData[0].id, e);
                 }}

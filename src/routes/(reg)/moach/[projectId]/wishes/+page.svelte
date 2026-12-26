@@ -1,6 +1,7 @@
 <script>
   import { useFormatMoney } from '$lib/money/context.svelte';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { t, isRtl } from '$lib/translations';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
@@ -182,7 +183,7 @@
           {#if p.values?.length}
             <div class="flex flex-wrap gap-1.5 mb-3">
               {#each p.values.slice(0, 4) as v (v)}
-                <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200">{v}</span>
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200">{vocabName(v, $lang)}</span>
               {/each}
               {#if p.values.length > 4}
                 <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-50 text-slate-500 border border-slate-200">+{p.values.length - 4}</span>

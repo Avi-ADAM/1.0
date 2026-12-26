@@ -5,10 +5,11 @@
  * for the mission creation form (when id !== 0).
  *
  * Returns skill names, role names, workway names already resolved to the
- * requested language (falls back to default locale if no localization).
+ * requested language (as typed when there is no translation).
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { localizeVocabRows } from '$lib/server/translation/vocabMap.js';
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { missionId, lang = 'en' } = params;
@@ -25,44 +26,15 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const attrs = data.attributes;
 
-  /**
-   * Resolve a localized name: prefer the localization matching `lang` if
-   * available, otherwise use the default-locale value.
-   */
-  function resolveLocalized(
-    defaultName: string,
-    localizations: Array<{ attributes: { [key: string]: string } }> | undefined,
-    field: string,
-  ): string {
-    if (lang === 'he' && localizations && localizations.length > 0) {
-      return localizations[0].attributes[field] ?? defaultName;
-    }
-    return defaultName;
-  }
+  /** The names as the reader sees them everywhere else. */
+  const namesOf = async (rows: unknown[] | undefined, field: string): Promise<string[]> =>
+    (await localizeVocabRows(rows as any[], field, lang, context.fetch as typeof fetch)).map((r) => r.attributes[field]);
 
-  const skillNames: string[] = (attrs.skills?.data ?? []).map((s: any) =>
-    resolveLocalized(
-      s.attributes.skillName,
-      s.attributes.localizations?.data,
-      'skillName',
-    ),
-  );
-
-  const roleNames: string[] = (attrs.tafkidims?.data ?? []).map((r: any) =>
-    resolveLocalized(
-      r.attributes.roleDescription,
-      r.attributes.localizations?.data,
-      'roleDescription',
-    ),
-  );
-
-  const workwayNames: string[] = (attrs.work_ways?.data ?? []).map((w: any) =>
-    resolveLocalized(
-      w.attributes.workWayName,
-      w.attributes.localizations?.data,
-      'workWayName',
-    ),
-  );
+  const [skillNames, roleNames, workwayNames] = await Promise.all([
+    namesOf(attrs.skills?.data, 'skillName'),
+    namesOf(attrs.tafkidims?.data, 'roleDescription'),
+    namesOf(attrs.work_ways?.data, 'workWayName'),
+  ]);
 
   return {
     data: {
@@ -85,7 +57,7 @@ export const getMissionForEditConfig: ActionConfig = {
 
   paramSchema: {
     missionId: { type: 'string', required: true, description: 'Mission entity ID' },
-    lang:      { type: 'string', required: false, description: 'Language code for localization (he/en)' },
+    lang:      { type: 'string', required: false, description: 'Language the names are returned in' },
   },
 
   authRules: [{ type: 'jwt' }],

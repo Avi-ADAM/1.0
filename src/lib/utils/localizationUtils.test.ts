@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { applyLocalization } from './localizationUtils';
 
-// Base vocabulary is English; localizations.data[0] is the Hebrew row.
+// No catalog map is loaded here: Hebrew falls back to Strapi's row, everyone else to the name as typed.
 const roles = {
   data: [
     {
@@ -22,7 +22,7 @@ describe('applyLocalization', () => {
     expect(out.data[1].attributes.workWayName).toBe('onsite');
   });
 
-  it('keeps the base (English) name for every other reader', () => {
+  it('keeps the name as typed for every other reader', () => {
     for (const lang of ['en', 'ar', 'ru', 'es']) {
       const out = applyLocalization(roles, lang);
       expect(out.data[0].attributes.roleDescription).toBe('Carpenter');

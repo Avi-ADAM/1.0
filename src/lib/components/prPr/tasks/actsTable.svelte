@@ -27,6 +27,7 @@
   import { page } from '$app/state';
   import { t, isRtl } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import Dates from '$lib/components/grid/dates.svelte';
   import UrgencyBadge from '$lib/components/grid/urgencyBadge.svelte';
@@ -121,13 +122,7 @@
           byId.get(id).count += 1;
           continue;
         }
-        const attrs = role?.attributes ?? {};
-        // Role names are authored in the default locale; Hebrew lives in
-        // `localizations`.
-        const name =
-          ($lang === 'he' && attrs?.localizations?.data?.[0]?.attributes?.roleDescription) ||
-          attrs?.roleDescription ||
-          '';
+        const name = vocabLabel(role, 'roleDescription', $lang);
         const entry = { id, name, count: 1 };
         byId.set(id, entry);
         out.push(entry);
@@ -305,14 +300,7 @@
 
   function rowRoles(row) {
     return (row.tafkidims?.data ?? [])
-      .map((r) => {
-        const attrs = r?.attributes ?? {};
-        return (
-          ($lang === 'he' && attrs?.localizations?.data?.[0]?.attributes?.roleDescription) ||
-          attrs?.roleDescription ||
-          ''
-        );
-      })
+      .map((r) => vocabLabel(r, 'roleDescription', $lang))
       .filter(Boolean);
   }
 

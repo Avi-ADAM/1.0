@@ -4,7 +4,8 @@
   // meetings app with that meeting filled in (GoldenMeetingLink). The viewer is
   // left out of every group — nobody is offered a meeting with themself.
   import { page } from '$app/state';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
   import GoldenMeetingLink from './GoldenMeetingLink.svelte';
@@ -95,8 +96,8 @@
                 <GoldenMeetingLink
                   compact
                   withIds={role.ids}
-                  title={scoped(role.name)}
-                  label={`${role.name} (${role.ids.length})`}
+                  title={scoped(vocabName(role.name, $locale))}
+                  label={`${vocabName(role.name, $locale)} (${role.ids.length})`}
                 />
               {/each}
             </div>

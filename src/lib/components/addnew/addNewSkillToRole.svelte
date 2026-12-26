@@ -28,14 +28,6 @@ if (rn.includes(skillName_value)){
             if (!res?.success || !res.item) { console.log('create failed', res); return; }
             if (res.moderation?.flagged) return;
 
-            if (res.translate) {
-              fetch('/api/translations', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(res.translate)
-              }).catch((e) => console.warn('תרגום נכשל:', e));
-            }
-
             meData = { id: res.item.id, attributes: res.item.attributes };
             finnish(res.item.id, meData);
               }

@@ -11,7 +11,6 @@
   import Button from '$lib/celim/ui/button.svelte';
   import Mission from "./mission.svelte";
   import { idPr } from '../../stores/idPr.js'
-  import { sendToSer } from '$lib/send/sendToSer.js';
 
 /**
  * @typedef {Object} Props
@@ -47,46 +46,20 @@ onMount(() => {
 });
 
 async function findT() {
-    /*TODO: כאשר מחפשים כישורים וכן לגבי כל שאר האובייקטים להציג את היגרסה העברית והאנגלית כך שהחיפוש יוכל למצוא את כולן*/
+    // The catalog's own list, already named in the reader's language: the same
+    // read every picker (VocabSelector) makes.
     try {
-      const res = await sendToSer({}, '283getSkillsRolesWorkways', 0, 0, false, fetch);
-    let  skills2 = res.data.skills.data;
-      if ($lang == 'he') {
-        for (let i = 0; i < skills2.length; i++) {
-          if (skills2[i].attributes.localizations.data.length > 0) {
-            skills2[i].attributes.skillName =
-              skills2[i].attributes.localizations.data[0].attributes.skillName;
-          }
-        }
-      }
-      skills2 = skills2;
-     let roles = res.data.tafkidims.data;
-      if ($lang == 'he') {
-        for (let i = 0; i < roles.length; i++) {
-          if (roles[i].attributes.localizations.data.length > 0) {
-            roles[i].attributes.roleDescription =
-              roles[
-                i
-              ].attributes.localizations.data[0].attributes.roleDescription;
-          }
-        }
-      }
-      roles = roles;
-    let  workways2 = res.data.workWays.data;
-      if ($lang == 'he') {
-        for (let i = 0; i < workways2.length; i++) {
-          if (workways2[i].attributes.localizations.data.length > 0) {
-            workways2[i].attributes.workWayName =
-              workways2[
-                i
-              ].attributes.localizations.data[0].attributes.workWayName;
-          }
-        }
-      }
-      workways2 = workways2;
-      skil.set(skills2);
-      ww.set(workways2);
-      role.set(roles);
+      const [skills, roles, workways] = await Promise.all(
+        ['skills', 'roles', 'workways'].map((kind) =>
+          fetch(`/api/vocab/list?kind=${kind}&lang=${$lang}`)
+            .then((r) => r.json())
+            .then((r) => r?.data ?? [])
+        )
+      );
+      for (const rows of [skills, roles, workways]) if (rows[0]) rows[0]._fresh = $lang;
+      if (skills.length) skil.set(skills);
+      if (workways.length) ww.set(workways);
+      if (roles.length) role.set(roles);
       newcontent = false;
       newcontentR = false;
       newcontentW = false;
