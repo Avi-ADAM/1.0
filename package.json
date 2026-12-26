@@ -34,6 +34,7 @@
     "check:no-veto": "node scripts/check-no-veto.mjs",
     "check:locales": "node scripts/check-locales.mjs",
     "check:titles": "node scripts/check-page-titles.mjs",
+    "check:pages": "node scripts/check-pages.mjs",
     "pwa:shots": "node video-tutorials/pwa-shots.mjs",
     "scheduler": "node scripts/scheduler/scheduler.mjs",
     "smoke": "node scripts/smoke/smoke.mjs",

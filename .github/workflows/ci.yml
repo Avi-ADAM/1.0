@@ -48,3 +48,31 @@ jobs:
       - run: npm run check:dir
       # Only what reaches production; a dev-only advisory should not block.
       - run: npm audit --omit=dev --audit-level=high
+
+  # Builds the site and opens its public pages. The two jobs above never do, so
+  # an update that crashes the homepage passes them.
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+      # Read while building; any value will do.
+      API_KEY_NONCE: ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci
+      TELEGRAM_BOT_TOKEN_NEW: '1:ci'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check:pages -- --shots=page-shots
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: page-shots
+          path: page-shots
+          if-no-files-found: ignore
+          retention-days: 7
