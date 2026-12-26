@@ -1,7 +1,7 @@
 {
   "tab": "Partnerships",
   "title": "Partnerships with other rikmas",
-  "intro": "A rikma can hold a share in another rikma: it brings in a resource — land, a building, equipment — and its value counts for the rikma, not for a person. Every member of both rikmas signs the entry, and silence is consent.",
+  "intro": "A rikma can hold a share in another rikma: it brings in a resource — land, a building, equipment — and its value counts for the rikma, not for a person. Every member of both rikmas signs the entry. It needs a yes from at least one member of each; from there, silence is consent.",
   "legal": "The site manages the consents and the internal accounts between the rikmas. It does not replace a company, a registered partnership or an association — a land registry, a bank or the tax authority needs a legal entity.",
   "heldInUs": "Rikmas holding a share in this one",
   "weHold": "Rikmas this one holds a share in",
@@ -16,7 +16,7 @@
   "propose": {
     "open": "Propose that this rikma becomes a partner in another rikma",
     "title": "Proposal: this rikma brings a resource into another rikma",
-    "explain": "Nothing is recorded under the rikma's name until every signer agrees, or stays silent until the time runs out. Anyone can propose a different version at any point.",
+    "explain": "Nothing is recorded under the rikma's name until at least one member of each rikma says yes, and everyone else agrees or stays silent until the time runs out. Anyone can propose a different version at any point.",
     "host": "Into which rikma?",
     "pickHost": "Choose a rikma",
     "otherRikma": "Another rikma — link or number",
@@ -44,6 +44,7 @@
   "value": "Value counted for the rikma: {{amount}}",
   "round": "Version {{count}}",
   "deadline": "If nobody proposes a different version, it is approved by silence on {{date}}",
+  "needsYes": "It waits for a yes from at least one member of {{name}}. Until then, silence does not approve it.",
   "proposedBy": "Proposed by {{name}}",
   "signers": "Signers",
   "groupSummary": "{{signed}} of {{total}} approved",

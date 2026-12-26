@@ -12,6 +12,7 @@ import { gqlStr, run } from '$lib/server/archive/gql.js';
 import { NAME_FIELDS, nameFieldsOf } from '$lib/translation/displayName';
 import { stakeValue } from '$lib/stake/terms';
 import { fetchStakeDecision, stakeParties, standingOf } from '$lib/server/stake/decision';
+import { sidesAwaited } from '$lib/server/stake/mature';
 
 /** A signer, with the name fields `$nameOf` reads (never render `username` alone). */
 export type StakeSignerView = { userId: string; username: string; via: string | null; signed: boolean } & ReturnType<typeof nameFieldsOf>;
@@ -31,6 +32,8 @@ export type StakeView = {
     value: number;
     proposedById: string | null;
     deadline: string | null;
+    /** Rikmas with no yes of their own yet: until they have one, silence approves nothing. */
+    waitsFor: string[];
     signers: StakeSignerView[];
     iSigned: boolean;
     iSign: boolean;
@@ -92,6 +95,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
           value: stakeValue(round),
           proposedById: round.proposedById ?? null,
           deadline: tg && !tg.done ? tg.date ?? null : null,
+          waitsFor: sidesAwaited(parties, signed).map((s) => s.name),
           signers: parties.signers.map((s) => ({
             userId: s.userId,
             ...nameFieldsOf(names[s.userId]),

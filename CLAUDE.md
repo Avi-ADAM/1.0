@@ -416,7 +416,9 @@ them. Change them only deliberately.
 - **Silence is consent, at the rikma's pace.** Any standing claim stays open for
   the project's `restime` (via `timegrama`). No response in time ⇒ the last
   version on the table is auto-approved. A counter-proposal resets the clock.
-  This applies to every new consent flow, not just sales.
+  This applies to every new consent flow, not just sales. **Except a new partner:** a
+  person or a rikma joins only after at least one existing member said an explicit yes
+  to the standing version (`computeNegoGate`, `sidesWithoutYes`); silence completes the rest.
 
 - **Ride the `Decision` model; don't invent new voting.** New consent flows add
   a `kind` to `Decision` and reuse its `votes`/`vots` (with `order` = round),

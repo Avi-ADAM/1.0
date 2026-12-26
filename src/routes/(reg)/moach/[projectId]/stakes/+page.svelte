@@ -271,8 +271,11 @@
               </p>
               <p class={FAINT}>
                 {$t('stake.round', { count: p.ordern })}
-                {#if p.deadline}· {$t('stake.deadline', { date: fmtDate(p.deadline) })}{/if}
+                {#if p.deadline && !p.waitsFor.length}· {$t('stake.deadline', { date: fmtDate(p.deadline) })}{/if}
               </p>
+              {#each p.waitsFor as name (name)}
+                <p class="{BODY} text-sm">{$t('stake.needsYes', { name })}</p>
+              {/each}
             </div>
 
             <div class="space-y-2">

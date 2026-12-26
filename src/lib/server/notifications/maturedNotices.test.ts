@@ -26,6 +26,7 @@ const ALL: Array<[string, MaturedNotice[]]> = [
   ['stipendAwaitsFunder', [N.stipendAwaitsFunder({ projectId: 7, decisionName: 'D', funderId: 5 })]],
   ['stipendApplied', [N.stipendApplied({ projectId: 7, decisionName: 'D' })]],
   ['stakeApplied', [N.stakeApplied({ projectId: 7, decisionId: 9, decisionName: 'D', signerIds: [4, 5] })]],
+  ['stakeAwaitsYes', [N.stakeAwaitsYes({ projectId: 7, decisionId: 9, decisionName: 'D', rikmaName: 'H', memberIds: [4] })]],
   ['rikmaDecisionApplied', [N.rikmaDecisionApplied({ projectId: 7, decisionId: 9, decisionName: null })]],
   [
     'questionMatured',
@@ -115,6 +116,10 @@ describe('who is told, and what is asked of them', () => {
   it('whoever the clock could not answer for is asked — consent, not told', () => {
     expect(N.decisionAwaitsCustomer({ projectId: 7, decisionName: 'D', clientIds: [5] })).toMatchObject({ intent: 'consent', to: { userIds: [5] } });
     expect(N.stipendAwaitsFunder({ projectId: 7, decisionName: 'D', funderId: 5 })).toMatchObject({ intent: 'consent', to: { userIds: [5] } });
+    expect(N.stakeAwaitsYes({ projectId: 7, decisionId: 9, decisionName: 'D', rikmaName: 'H', memberIds: [4, 5] })).toMatchObject({
+      intent: 'consent',
+      to: { userIds: [4, 5] }
+    });
     // Only the responsible member — never the whole rikma — and to the heart, where the maap card lives.
     expect(N.maapAwaitsResponsible({ projectId: 7, name: 'R', cycleIndex: 2, responsibleId: 4 })).toMatchObject({
       intent: 'consent',
