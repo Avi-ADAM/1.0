@@ -1,0 +1,24 @@
+{
+  "title": "Signalements",
+  "one": "Signalement {{number}}",
+  "none": "Aucun signalement pour l'instant.",
+  "member": "Membre {{id}}",
+  "guest": "Visiteur",
+  "answerTo": "Répondre à",
+  "browser": "Ce qui s'est passé dans le navigateur",
+  "server": "Ce que le serveur a enregistré",
+  "serverNone": "Le serveur n'a rien enregistré sur ces requêtes.",
+  "serverNotYet": "Les relevés du serveur n'ont pas encore été ajoutés.",
+  "until": "La pièce jointe est supprimée le {{date}}.",
+  "type": {
+    "bug": "Problème",
+    "feature": "Idée d'amélioration",
+    "partnership": "Partenariat",
+    "contact": "Message à l'équipe"
+  },
+  "status": {
+    "new": "Nouveau",
+    "in_review": "En cours",
+    "resolved": "Clos"
+  }
+}

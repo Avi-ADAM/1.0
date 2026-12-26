@@ -1,7 +1,7 @@
 {
   "tab": "Partenariats",
   "title": "Partenariats avec d’autres rikmas",
-  "intro": "Une rikma peut détenir une part dans une autre rikma : elle apporte une ressource — un terrain, un bâtiment, un équipement — et sa valeur compte pour la rikma, pas pour une personne. Chaque membre des deux rikmas signe l’entrée, et le silence vaut consentement.",
+  "intro": "Une rikma peut détenir une part dans une autre rikma : elle apporte une ressource — un terrain, un bâtiment, un équipement — et sa valeur compte pour la rikma, pas pour une personne. Chaque membre des deux rikmas signe l’entrée. Il faut le oui d’au moins un membre de chacune ; à partir de là, le silence vaut consentement.",
   "legal": "Le site gère les consentements et les comptes internes entre les rikmas. Il ne remplace pas une société, une société de personnes enregistrée ou une association — un cadastre, une banque ou l’administration fiscale exigent une entité juridique.",
   "heldInUs": "Rikmas qui détiennent une part dans celle-ci",
   "weHold": "Rikmas dans lesquelles celle-ci détient une part",
@@ -16,7 +16,7 @@
   "propose": {
     "open": "Proposer que cette rikma devienne partenaire d’une autre rikma",
     "title": "Proposition : cette rikma apporte une ressource à une autre rikma",
-    "explain": "Rien n’est enregistré au nom de la rikma tant que chaque signataire n’a pas accepté, ou n’est pas resté silencieux jusqu’à l’expiration du délai. Chacun peut proposer une autre version à tout moment.",
+    "explain": "Rien n’est enregistré au nom de la rikma tant qu’au moins un membre de chaque rikma n’a pas dit oui, et que les autres n’ont pas accepté ou gardé le silence jusqu’à l’expiration du délai. Chacun peut proposer une autre version à tout moment.",
     "host": "Dans quelle rikma ?",
     "pickHost": "Choisir une rikma",
     "otherRikma": "Une autre rikma — lien ou numéro",
@@ -44,6 +44,7 @@
   "value": "Valeur comptée pour la rikma : {{amount}}",
   "round": "Version {{count}}",
   "deadline": "Si personne ne propose d’autre version, elle sera approuvée par le silence le {{date}}",
+  "needsYes": "Elle attend le oui d’au moins un membre de {{name}}. D’ici là, le silence ne l’approuve pas.",
   "proposedBy": "Proposé par {{name}}",
   "signers": "Signataires",
   "groupSummary": "{{signed}} sur {{total}} ont approuvé",

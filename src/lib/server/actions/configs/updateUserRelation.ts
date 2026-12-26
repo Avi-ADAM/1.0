@@ -1,6 +1,7 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { matchUserToOpenEntities } from '$lib/server/matching/engine';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { localizeVocabRows } from '$lib/server/translation/vocabMap.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const KISH_VALC: Record<string, string> = {
@@ -58,7 +59,11 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     });
   }
 
-  return json.data.updateUsersPermissionsUser.data;
+  // The names go back in the member's language, as the form that saved them shows them.
+  const user = json.data.updateUsersPermissionsUser.data;
+  const relation = user?.attributes?.[kish as string];
+  if (relation?.data) relation.data = await localizeVocabRows(relation.data, valc, context.lang, f);
+  return user;
 };
 
 export const updateUserRelationConfig: ActionConfig = {

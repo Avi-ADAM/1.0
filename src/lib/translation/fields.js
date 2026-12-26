@@ -139,15 +139,13 @@ export const TRANSLATABLE = {
         fields: { title: { mode: 'translate', max: 160 } }
     },
 
-    // ── The shared catalog (T2), for the three locales Strapi has no row for ──
+    // ── The shared catalog (T2) ──
     //
-    // Skills, roles, work-ways and values live in Strapi's default locale
-    // (English) with one Hebrew localization. `he` and `en` keep reading
-    // Strapi; `ar` / `ru` / `es` had nothing and fell back to English. These
-    // entries let the backfill buy those three from the English base name, and
-    // `/api/translate/vocab` serve them (see `src/lib/translation/vocab.svelte.ts`).
-    // The source is always the **English base** field, never the Hebrew
-    // localization — the curated row, and the one every reader can hash.
+    // Skills, roles, work-ways and values. The source is the row's own name, as
+    // it was typed and in whatever language that was; every reader's language,
+    // Hebrew and English included, is a row here (PLAN_UGC_TRANSLATION §19,
+    // `src/lib/translation/vocab.svelte.ts`). Strapi's Hebrew localizations are
+    // imported as `reviewed` rows and are never a source.
     skill: {
         entity: 'Skill',
         fields: { skillName: { mode: 'translate', max: 120 } }

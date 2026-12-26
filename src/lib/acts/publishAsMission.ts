@@ -17,6 +17,7 @@
  */
 
 import type { ActRowLike } from './actStatus.js';
+import { vocabLabel } from '$lib/translation/vocab.svelte';
 
 /** Which relation on `Act` holds each thing `createMission` can produce. */
 export const ACT_MISSION_RELATION = {
@@ -64,12 +65,7 @@ export function htmlToPlainText(html: string | null | undefined): string {
 export function actRoleNames(row: ActRowLike | null | undefined, locale = 'he'): string[] {
   const out: string[] = [];
   for (const role of row?.tafkidims?.data ?? []) {
-    const attrs = (role as any)?.attributes ?? {};
-    // Role names are authored in the default locale; Hebrew lives in
-    // `localizations` (same lookup the old filter chips used).
-    const localized =
-      locale === 'he' ? attrs?.localizations?.data?.[0]?.attributes?.roleDescription : null;
-    const name = localized || attrs?.roleDescription;
+    const name = vocabLabel(role as any, 'roleDescription', locale);
     if (name && !out.includes(name)) out.push(name);
   }
   return out;

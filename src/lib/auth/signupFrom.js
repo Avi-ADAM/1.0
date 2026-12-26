@@ -15,7 +15,7 @@
  *   - a public page of ours → back to that page, signed in;
  *   - anything else → null, and the ordinary onboarding.
  *
- * Only paths of this app are accepted (never a url); /hascama stores the
+ * Only paths of this app are accepted (never a url); /signup stores the
  * answer in the `reg_next` cookie, which /confirm-email re-checks anyway.
  */
 
@@ -40,7 +40,7 @@ const TRACK_LANDING = {
  * (/lev, /moach) is not here: a new account returning there would skip the
  * onboarding for a screen that is empty without it.
  */
-const RETURN_PREFIXES = ['/project/', '/r/', '/availableMission/', '/gift/', '/wish/', '/maagad/', '/plugins/'];
+const RETURN_PREFIXES = ['/project/', '/r/', '/availableMission/', '/availiableResorce/', '/gift/', '/wish/', '/maagad/', '/plugins/'];
 
 /**
  * Return pages that greet a member who has just signed up (`?joined=1`): an

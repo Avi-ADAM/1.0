@@ -13,6 +13,7 @@
    */
   import { t } from '$lib/translations';
   import { page } from '$app/state';
+  import { openReport } from '$lib/report/state.svelte';
   import Header from '../header/header.svelte';
 
   /**
@@ -120,6 +121,15 @@
         class="text-gold hover:text-barbi hover:border-barbi border border-gold rounded px-5 py-3 text-xl"
         >{tf('auth.errorScreen.home', 'לדף הבית')}</a
       >
+      {#if !isAuth && !isForbidden}
+        <!-- What was kept of the last minutes ($lib/report/trail) is why this beats an email. -->
+        <button
+          type="button"
+          onclick={() => openReport('bug')}
+          class="text-gold hover:text-barbi hover:border-barbi border border-gold rounded px-5 py-3 text-xl"
+          >{tf('report.open', 'דיווח')}</button
+        >
+      {/if}
     </div>
 
     {#if !isForbidden}<p class="text-tm mt-8 text-xs">{message}</p>{/if}

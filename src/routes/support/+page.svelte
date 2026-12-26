@@ -11,6 +11,7 @@
 -->
 <script>
   import { t } from '$lib/translations';
+  import { openReport } from '$lib/report/state.svelte';
 </script>
 
 <svelte:head>
@@ -26,6 +27,12 @@
     <h1>{$t('support.hero.title')}</h1>
     <p class="sp-lede">{$t('support.hero.lede')}</p>
   </header>
+
+  <section id="report" aria-labelledby="sp-report">
+    <h2 id="sp-report">{$t('report.bot.bug')}</h2>
+    <p>{$t('report.dialog.whatLabel')}</p>
+    <p><button type="button" class="sp-cta" onclick={() => openReport('bug')}>{$t('report.open')}</button></p>
+  </section>
 
   <section id="bot" aria-labelledby="sp-bot">
     <h2 id="sp-bot">{$t('support.bot.title')}</h2>
@@ -127,6 +134,8 @@
   }
 
   .sp-cta {
+    color: var(--gold);
+    cursor: pointer;
     display: inline-block;
     padding: 0.4rem 1.1rem;
     border: 1px solid var(--gold);

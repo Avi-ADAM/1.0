@@ -11,7 +11,8 @@
   //      whatever they picked.
   import { onMount } from 'svelte';
   import { browser } from '$app/env';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { lang } from '$lib/stores/lang.js';
   import { PUBLIC_API_ORIGIN } from '$lib/platform/index.js';
   import { sitePrompt } from '$lib/plugins/agentPrompts';
@@ -869,7 +870,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
                       <span class="hint-copy">{copiedWhat === `r${r.id}` ? '✓' : '⧉'}</span>
                     </button>
                   </td>
-                  <td>{r.name}</td>
+                  <td>{vocabName(r.name, $locale)}</td>
                 </tr>
               {/each}
             </tbody>
@@ -943,7 +944,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
           <span>{$t('rikmaApi.role')}</span>
           <select bind:value={selectedRoleId}>
             {#each roles as r (r.id)}
-              <option value={r.id}>{r.name}</option>
+              <option value={r.id}>{vocabName(r.name, $locale)}</option>
             {/each}
           </select>
         </label>

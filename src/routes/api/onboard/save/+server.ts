@@ -46,11 +46,11 @@ export const POST: RequestHandler = async ({ request, cookies, fetch, locals }) 
 
   // Resolve IDs per category in parallel.
   const [skillIds, roleIds, workWayIds, valueIds, spIds] = await Promise.all([
-    resolveIds('skills', body.skills ?? [], jwt, lang),
-    resolveIds('roles', body.roles ?? [], jwt, lang),
-    resolveIds('methods', body.methods ?? [], jwt, lang),
-    resolveIds('vallues', body.vallues ?? [], jwt, lang),
-    createSps(body.resources ?? [], userId, jwt, lang)
+    resolveIds('skills', body.skills ?? [], jwt, fetch),
+    resolveIds('roles', body.roles ?? [], jwt, fetch),
+    resolveIds('methods', body.methods ?? [], jwt, fetch),
+    resolveIds('vallues', body.vallues ?? [], jwt, fetch),
+    createSps(body.resources ?? [], userId, jwt)
   ]);
 
   // Build the data field for updateUsersPermissionsUser — only include fields

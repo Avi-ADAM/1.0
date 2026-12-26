@@ -1,0 +1,62 @@
+{
+  "open": "Informar",
+  "error": {
+    "missing": "Para continuar falta: {{fields}}",
+    "invalid": "Conviene revisar: {{fields}}",
+    "form": "Algo del formulario no se aceptó. Puedes revisarlo e intentarlo de nuevo.",
+    "server": "No funcionó, y el fallo es nuestro. Puedes intentarlo de nuevo en un momento.",
+    "offline": "Ahora no hay conexión. Lo que escribiste sigue aquí.",
+    "signedOut": "Tu sesión ha caducado. Al entrar de nuevo puedes seguir desde aquí.",
+    "changed": "No fue posible. Quizá algo cambió mientras tanto."
+  },
+  "fields": {
+    "name": "nombre",
+    "description": "descripción",
+    "price": "precio",
+    "amount": "importe",
+    "hours": "horas",
+    "rate": "tarifa",
+    "start": "fecha de inicio",
+    "end": "fecha de fin",
+    "kind": "tipo",
+    "quantity": "cantidad",
+    "place": "lugar",
+    "responseTime": "tiempo de respuesta",
+    "reason": "motivo",
+    "email": "correo",
+    "link": "enlace",
+    "text": "texto"
+  },
+  "bot": {
+    "hint": "Ayuda e informes",
+    "trouble": "¿Algo no funcionó? Puedes informar aquí",
+    "bug": "Algo no funciona",
+    "idea": "Una idea o un mensaje"
+  },
+  "dialog": {
+    "menuTitle": "¿De qué se trata?",
+    "bugTitle": "Algo no funciona",
+    "ideaTitle": "Una idea o un mensaje para el equipo",
+    "close": "Cerrar",
+    "whatLabel": "¿Qué pasó? ¿Qué debería haber pasado?",
+    "ideaLabel": "¿Qué te gustaría que supiéramos?",
+    "optional": "opcional",
+    "attach": "Adjuntar lo que pasó en la página",
+    "preview": "Ver lo que se enviará ({{count}})",
+    "empty": "No hay nada de los últimos minutos que adjuntar.",
+    "attachNote": "Se envían los nombres de las acciones y de los campos, los códigos de error y la versión de tu navegador, junto con los registros del servidor de esas mismas acciones. Lo que escribiste no se envía. Solo lo ven quienes atienden los informes, y el adjunto se borra a los 90 días.",
+    "replyMe": "Pueden responderme por correo",
+    "replyGuest": "Tu correo, si quieres respuesta",
+    "emailLabel": "Dirección de correo",
+    "emailInvalid": "Eso no parece una dirección de correo",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "sentTitle": "Hemos recibido tu informe, gracias",
+    "sentNumber": "Número de informe: {{number}}",
+    "sentBody": "Ha llegado a quienes cuidan del sitio.",
+    "done": "Listo",
+    "needWords": "Unas palabras nos ayudarían a entender",
+    "tooMany": "Se enviaron varios informes en poco tiempo. Puedes intentarlo de nuevo en una hora.",
+    "failed": "El informe no se envió. Tu texto sigue aquí y puedes intentarlo de nuevo."
+  }
+}

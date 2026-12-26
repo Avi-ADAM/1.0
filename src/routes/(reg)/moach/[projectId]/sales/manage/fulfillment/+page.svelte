@@ -18,6 +18,7 @@
   import { invalidate } from '$app/navigation';
   import { toast } from 'svelte-sonner';
   import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { executeAction, actionErrorText } from '$lib/client/actionClient';
   import { shopFulfillmentKey } from '$lib/shop/keys';
   import ShopNotice from '$lib/components/shop/ShopNotice.svelte';
@@ -227,7 +228,7 @@
 
   function targetText(s: StepRowView): string {
     if (s.target === 'mission') return $t('shop.fulfil.targetMission', { mission: s.missionName ?? '—' });
-    if (s.target === 'role') return $t('shop.fulfil.targetRole', { role: s.roleName ?? '—' });
+    if (s.target === 'role') return $t('shop.fulfil.targetRole', { role: vocabName(s.roleName ?? '—', $locale) });
     return $t('shop.fulfil.targetMember', { member: s.memberName ?? '—' });
   }
 
@@ -522,7 +523,7 @@
           {#if setup.roles.length}
             <select class="sh-input" bind:value={form.roleId} required>
               {#each setup.roles as r (r.id)}
-                <option value={r.id}>{r.name}</option>
+                <option value={r.id}>{vocabName(r.name, $locale)}</option>
               {/each}
             </select>
           {:else}

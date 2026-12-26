@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { signerIdsOf, signersOf, stakeEntrySigners, stakeEntryRestimeMs } from './signers';
+import { sidesWithoutYes, signerIdsOf, signersOf, stakeEntrySigners, stakeEntryRestimeMs } from './signers';
 import type { StakeEdge } from './stakeGraph';
 
 const e = (partner: string, host: string, status: StakeEdge['status'] = 'active'): StakeEdge => ({ host, partner, status });
@@ -83,5 +83,31 @@ describe('stakeEntryRestimeMs', () => {
     expect(stakeEntryRestimeMs(72, 168)).toBe(168);
     expect(stakeEntryRestimeMs(168, 72)).toBe(168);
     expect(stakeEntryRestimeMs(null, 72)).toBe(72);
+  });
+});
+
+describe('sidesWithoutYes', () => {
+  const host = { id: 'H', memberIds: ['1', '2'] };
+  const partner = { id: 'P', memberIds: ['3', '4'] };
+
+  it('the proposer alone does not speak for the rikma they want to enter', () => {
+    expect(sidesWithoutYes({ signed: ['3'], host, partner })).toEqual(['H']);
+    expect(sidesWithoutYes({ signed: ['3', '4'], host, partner })).toEqual(['H']);
+  });
+
+  it('one yes from each side is enough, whatever the type of the ids', () => {
+    expect(sidesWithoutYes({ signed: [2, 3], host, partner })).toEqual([]);
+  });
+
+  it('a version the host put on the table waits for a yes of the entering rikma', () => {
+    expect(sidesWithoutYes({ signed: ['1'], host, partner })).toEqual(['P']);
+  });
+
+  it('someone who signs only through a share in one of the two is not its member', () => {
+    expect(sidesWithoutYes({ signed: ['9'], host, partner })).toEqual(['H', 'P']);
+  });
+
+  it('a member of both speaks for both', () => {
+    expect(sidesWithoutYes({ signed: ['2'], host, partner: { id: 'P', memberIds: ['2'] } })).toEqual([]);
   });
 });

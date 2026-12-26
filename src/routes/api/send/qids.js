@@ -19,6 +19,8 @@ import { regaliaQids } from './qidsRegalia.js';
 import { payersQids } from './qidsPayers.js';
 import { ledgerQids } from './qidsLedger.js';
 import { productDraftQids } from './qidsProductDraft.js';
+import { vocabMergeQids } from './qidsVocabMerge.js';
+import { amanaQids } from './qidsAmana.js';
 
 // The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
 const TIMELINE_PERSON =
@@ -15764,7 +15766,7 @@ ${PROMO_DECISION_FIELDS}
             sort: "createdAt:desc"
           ) {
             data { id attributes {
-              name descrip noofhours perhour
+              name descrip noofhours perhour dates
               skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
             } }
           }
@@ -17019,6 +17021,46 @@ ${PROMO_DECISION_FIELDS}
     updateSiteReport(id: $id, data: { status: $status }) {
       data { id attributes { status } }
     }
+  }`,
+
+  // Reports themselves (PLAN_REPORTS): written by /api/report, read by /reports after its own
+  // check. A report carries its sender's address, so none of these is open to a user's token.
+  'createSiteReport': `mutation CreateSiteReport($type: ENUM_SITEREPORT_TYPE, $description: String, $page: String, $userId: String, $userName: String, $userEmail: String, $lang: String, $now: DateTime) {
+    createSiteReport(data: { type: $type, description: $description, page: $page, userId: $userId, userName: $userName, userEmail: $userEmail, lang: $lang, status: new, publishedAt: $now }) { data { id } }
+  }`,
+
+  'createSiteReportWithContext': `mutation CreateSiteReportWithContext($type: ENUM_SITEREPORT_TYPE, $description: String, $page: String, $userId: String, $userName: String, $userEmail: String, $lang: String, $now: DateTime, $context: JSON, $contextUntil: DateTime) {
+    createSiteReport(data: { type: $type, description: $description, page: $page, userId: $userId, userName: $userName, userEmail: $userEmail, lang: $lang, status: new, publishedAt: $now, context: $context, contextUntil: $contextUntil }) { data { id } }
+  }`,
+
+  'siteReportsList': `query SiteReportsList($limit: Int!) {
+    siteReports(sort: "createdAt:desc", pagination: { limit: $limit }) {
+      data { id attributes { type status description page createdAt } }
+    }
+  }`,
+
+  'siteReportFull': `query SiteReportFull($id: ID!) {
+    siteReport(id: $id) {
+      data { id attributes { type status description page lang userId userName userEmail createdAt context contextUntil } }
+    }
+  }`,
+
+  'siteReportsWithContext': `query SiteReportsWithContext($since: DateTime!) {
+    siteReports(filters: { createdAt: { gt: $since }, contextUntil: { notNull: true } }, sort: "createdAt:desc", pagination: { limit: 50 }) {
+      data { id attributes { userId createdAt context } }
+    }
+  }`,
+
+  'siteReportsPastContext': `query SiteReportsPastContext($now: DateTime!) {
+    siteReports(filters: { contextUntil: { lt: $now } }, pagination: { limit: 100 }) { data { id } }
+  }`,
+
+  'setSiteReportContext': `mutation SetSiteReportContext($id: ID!, $context: JSON!) {
+    updateSiteReport(id: $id, data: { context: $context }) { data { id } }
+  }`,
+
+  'clearSiteReportContext': `mutation ClearSiteReportContext($id: ID!) {
+    updateSiteReport(id: $id, data: { context: null, contextUntil: null }) { data { id } }
   }`,
 
   // Members of a rikma, used to pick who a mirrored site report is filed by.
@@ -18699,12 +18741,12 @@ ${PROMO_DECISION_FIELDS}
   // could write this cache could put words in another member's mouth on every
   // page of the site.
   //
-  // Existence check first, then create. There is deliberately no update qid:
-  // the cache is content-addressed, so the same key always means the same
-  // source string and the same language pair — a second answer for it is not a
-  // correction, it is a duplicate. Editing a source changes its hash, misses,
-  // and leaves the old row unreferenced (§2.2). Promotion of a machine row to
-  // `reviewed` is P5's `reviewTranslation`, and gets its own qid then.
+  // Existence check first, then create. A machine run never updates: the cache
+  // is content-addressed, so the same key always means the same source string
+  // and the same language pair — a second answer for it is not a correction, it
+  // is a duplicate. Editing a source changes its hash, misses, and leaves the
+  // old row unreferenced (§2.2). Promotion of a machine row to `reviewed` is
+  // the `reviewTranslations` action, with its own qid (501).
   '313translationsByKeys': `query TranslationsByKeys($keys: [String]!, $limit: Int = 300) {
     textTranslations(filters: { key: { in: $keys } }, pagination: { limit: $limit }) {
       data {
@@ -18712,7 +18754,24 @@ ${PROMO_DECISION_FIELDS}
         attributes {
           key
           quality
+          engine
+          text
         }
+      }
+    }
+  }`,
+
+  // The one update there is: a row becomes, or stays, a person's word
+  // (`reviewTranslations`). The key never changes, so nothing else does either.
+  '501reviewTextTranslation': `mutation ReviewTextTranslation(
+    $id: ID!
+    $text: String!
+    $engine: ENUM_TEXTTRANSLATION_ENGINE
+    $quality: ENUM_TEXTTRANSLATION_QUALITY
+  ) {
+    updateTextTranslation(id: $id, data: { text: $text, engine: $engine, quality: $quality, model: null }) {
+      data {
+        id
       }
     }
   }`,
@@ -18869,29 +18928,30 @@ ${PROMO_DECISION_FIELDS}
   }`,
 
   // The shared catalog for /api/translate/vocab and the translation backfill
-  // (PLAN_UGC_TRANSLATION §19). Default locale only — the English base name is
-  // the source string; Strapi's Hebrew localization is not read here.
+  // (PLAN_UGC_TRANSLATION §19). Default locale only: the name as it was typed is
+  // the source string. Strapi's localizations come along so the good Hebrew ones
+  // are imported as `reviewed` rows (`vocabImport.ts`).
   '482vocabSkills': `query VocabSkills($page: Int = 1, $pageSize: Int = 200) {
     skills(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
-      data { id attributes { skillName } }
+      data { id attributes { skillName localizations { data { attributes { locale skillName } } } } }
       meta { pagination { page pageSize pageCount total } }
     }
   }`,
   '483vocabRoles': `query VocabRoles($page: Int = 1, $pageSize: Int = 200) {
     tafkidims(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
-      data { id attributes { roleDescription } }
+      data { id attributes { roleDescription localizations { data { attributes { locale roleDescription } } } } }
       meta { pagination { page pageSize pageCount total } }
     }
   }`,
   '484vocabWorkWays': `query VocabWorkWays($page: Int = 1, $pageSize: Int = 200) {
     workWays(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
-      data { id attributes { workWayName } }
+      data { id attributes { workWayName localizations { data { attributes { locale workWayName } } } } }
       meta { pagination { page pageSize pageCount total } }
     }
   }`,
   '485vocabValues': `query VocabValues($page: Int = 1, $pageSize: Int = 200) {
     vallues(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
-      data { id attributes { valueName } }
+      data { id attributes { valueName localizations { data { attributes { locale valueName } } } } }
       meta { pagination { page pageSize pageCount total } }
     }
   }`,
@@ -19805,6 +19865,21 @@ ${PROMO_DECISION_FIELDS}
   'valueNoticeSeenFor': `query ValueNoticeSeenFor($uid: ID!) {
     usersPermissionsUser(id: $uid) { data { id attributes { valueNoticeSeen } } }
   }`,
+  // The personal declaration ($lib/server/declaration.ts): which wording a person
+  // confirmed, when and in which language. Read and written apart from everything
+  // else, so that until the fields are deployed only these two fail.
+  'declarationFor': `query DeclarationFor($uid: ID!) {
+    usersPermissionsUser(id: $uid) { data { id attributes { declarationVersion } } }
+  }`,
+  'declarationConfirm': `mutation DeclarationConfirm($uid: ID!, $version: String, $at: DateTime, $lang: String) {
+    updateUsersPermissionsUser(id: $uid, data: {
+      declarationVersion: $version
+      declarationAt: $at
+      declarationLang: $lang
+    }) {
+      data { id }
+    }
+  }`,
   // A member's own spelling of their name per script (PLAN_UGC_TRANSLATION §18).
   // Separate from meProfile for the same reason as findableByAgentsFor: until
   // the fields are deployed this read fails alone, and /me/settings hides the
@@ -19896,7 +19971,9 @@ ${PROMO_DECISION_FIELDS}
   ...regaliaQids,
   ...payersQids,
   ...ledgerQids,
-  ...productDraftQids
+  ...productDraftQids,
+  ...vocabMergeQids,
+  ...amanaQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for

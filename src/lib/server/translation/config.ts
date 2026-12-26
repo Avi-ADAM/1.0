@@ -40,7 +40,7 @@ export type SurfaceKey =
     | 'eventPage'
     // The discovery map's list and pin card (§17.4).
     | 'demandMap'
-    // The shared catalog for ar/ru/es (§19), read by /api/translate/vocab.
+    // The shared catalog, in every language (§19): `vocabMap.ts`.
     | 'vocabulary'
     // The heart page (§7.2, §20) — read from the browser through /api/translate/lookup.
     | 'levCards';

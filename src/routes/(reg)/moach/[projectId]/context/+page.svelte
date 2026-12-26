@@ -15,6 +15,7 @@
    * holds it), never as HTML. The preview is JSON, and JSON is LTR.
    */
   import { t, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { invalidateAll } from '$app/navigation';
   import { deserialize } from '$app/forms';
   import { page } from '$app/state';
@@ -29,7 +30,7 @@
   const CONNECT_CMD = 'npx 1lev1-mcp';
 
   let pid = $derived(String(page.params.projectId));
-  let roleName = $derived(data.roles.find((r) => r.id === data.roleId)?.name ?? '');
+  let roleName = $derived(vocabName(data.roles.find((r) => r.id === data.roleId)?.name ?? '', $locale));
   let general = $derived(data.playbook?.general ?? null);
   let rolePb = $derived(data.roleId ? (data.playbook?.role ?? null) : null);
   let proposals = $derived(data.playbook?.openProposals ?? []);
@@ -229,7 +230,7 @@
         <a class="chip" class:on={!data.roleId} href="?" data-sveltekit-noscroll>{$t('rikmaContext.roles.all')}</a>
         {#each data.roles as role (role.id)}
           <a class="chip" class:on={data.roleId === role.id} href={`?role=${role.id}`} data-sveltekit-noscroll>
-            <span dir="auto">{role.name}</span>
+            <span dir="auto">{vocabName(role.name, $locale)}</span>
           </a>
         {/each}
       </nav>
@@ -317,7 +318,7 @@
               {#each proposals as p (p.decisionId)}
                 <li>
                   <bdi dir="auto">{p.memberWritten.title}</bdi>
-                  {#if p.memberWritten.roleName}· <bdi dir="auto">{p.memberWritten.roleName}</bdi>{/if}
+                  {#if p.memberWritten.roleName}· <bdi dir="auto">{vocabName(p.memberWritten.roleName, $locale)}</bdi>{/if}
                   <span class="muted small">
                     · {$t('rikmaContext.proposals.signed', { count: p.signedBy })}
                     {#if p.silenceApprovesAt}· {$t('rikmaContext.proposals.silence', { when: when(p.silenceApprovesAt) })}{/if}

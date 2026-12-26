@@ -1,7 +1,8 @@
 <script>
   let isonly = $state(false);
   import { onMount } from 'svelte';
-  import { isRtl, t } from '$lib/translations';
+  import { isRtl, locale, t } from '$lib/translations';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import Money from '$lib/components/money/Money.svelte';
   /**
    * @typedef {Object} Props
@@ -64,7 +65,7 @@ function edit (id) {
               {#each omiData as data, i}
             <td>
               {#each data.attributes.skills.data as da, i}
-                 {` ${da.attributes.skillName} `}
+                 {` ${vocabLabel(da, 'skillName', $locale)} `}
               {/each}
               </td>
             {/each}
@@ -73,7 +74,7 @@ function edit (id) {
               {#each omiData as data, i}
             <td>
               {#each data.attributes.tafkidims.data as ta, i}
-                {` ${ta.attributes.roleDescription} `}
+                {` ${vocabLabel(ta, 'roleDescription', $locale)} `}
             {/each}
             </td>
             {/each}
@@ -83,7 +84,7 @@ function edit (id) {
               {#each omiData as data, i}
             <td>
               {#each data.attributes.work_ways.data as dm, i}
-                  {` ${dm.attributes.workWayName} `}  
+                  {` ${vocabLabel(dm, 'workWayName', $locale)} `}  
               {/each}
               </td>
             {/each}

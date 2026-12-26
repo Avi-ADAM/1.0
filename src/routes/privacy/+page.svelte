@@ -9,7 +9,8 @@
   Telegram), vector.toml and src/mastra/lib/observability.ts (Axiom), the Strapi
   repo's config/plugins.js (Cloudinary), the db-backups repo's
   targets.json (Backblaze, the 400 days in `keep.p4`), src/lib/analytics/track.js
-  (our own visit statistics), src/lib/server/mcp/audit.ts (the MCP audit line).
+  (our own visit statistics), src/lib/server/mcp/audit.ts (the MCP audit line),
+  src/lib/report/context.ts (what an error report may hold).
   Adding a new third party means adding it to `share.li3`-`li10` in every locale.
 
   The `agents` section is the part a directory reviewer reads first: what an
@@ -21,7 +22,7 @@
   /** Each section: its key, how many list items, and which paragraphs come before / after the list. */
   const SECTIONS = [
     { id: 'who', before: ['p1', 'p2'] },
-    { id: 'collect', items: 6 },
+    { id: 'collect', items: 7 },
     { id: 'agents', before: ['p1'], items: 5, after: ['p2'] },
     // The Chrome Web Store listing of extensions/chrome-timer links here (#extension).
     { id: 'extension', before: ['p1'], items: 4, after: ['p2'] },

@@ -1,3 +1,4 @@
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { backendUnavailable, hasNoAnswer } from '$lib/server/sendReply.js';
 import { error, redirect } from '@sveltejs/kit';
@@ -191,5 +192,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends, url
     backendUnavailable();
   }
 
-  return { wish, proposalsCount, myProposals, uid, isLoggedIn: !!uid, loadOk };
+  // The values it was asked for with, in the reader's language, for the first render.
+  const vocab = await vocabFor({ names: wish?.values ?? [] }, (locals as any)?.lang, fetch);
+  return { wish, vocab, proposalsCount, myProposals, uid, isLoggedIn: !!uid, loadOk };
 };

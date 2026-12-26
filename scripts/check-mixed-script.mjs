@@ -26,7 +26,7 @@ const SKIP_DIR = new Set(['node_modules', '.git', '.svelte-kit', 'build', 'dist'
  * Captured API payloads, not authored text. Real user-typed names live in
  * these (a member called `Bבר`) and must not be "corrected".
  */
-const SKIP_FILE = [/utils[\\/](new|old)obj\.js$/, /routes[\\/]jenia[\\/]/];
+const SKIP_FILE = [/utils[\\/](new|old)obj\.js$/];
 
 const files = [];
 (function walk(dir) {

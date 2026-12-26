@@ -1,5 +1,5 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { langAdjast } from '$lib/func/langAdjast.svelte';
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
 
@@ -54,12 +54,14 @@ export const load = async ({ locals, params, fetch, depends }) => {
   const uid = locals.uid;
 
   let isRegisteredUser = tok != false;
-  console.log(isRegisteredUser);
+  const userData = await awaitapi(userId, lang, tok, fetch);
   return {
     userId,
     lang,
     tok: tok == false ? false : true,
-    userData: await awaitapi(userId, lang, tok, fetch),
+    userData,
+    // Skills, roles, values and work-ways in the reader's language, for the first render.
+    vocab: await vocabFor({ source: userData }, lang, fetch),
     isRegisteredUser,
     storefront: await fetchStorefront(userId, tok, fetch),
   };

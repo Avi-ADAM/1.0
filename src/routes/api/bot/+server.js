@@ -103,7 +103,7 @@ async function understandUserIntent(userText, history = [], uid, lang, fetchInst
 - FAQ: /faq
 - Login: /login
 - products : /gift/[id]
-- Convention: /convention || in hebrew /hascama || in arabic /aitifaqia
+- Sign up (with the personal declaration): /signup
 - users Profile: /user/[id]
 - Public page of a Project: /project/[id]
 - manage my projects (registered users only): /moach

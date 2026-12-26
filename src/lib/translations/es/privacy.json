@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Política de privacidad",
     "title": "Tu información, y lo que hacemos con ella",
-    "updated": "Última actualización: 17 de diciembre de 2026",
+    "updated": "Última actualización: 25 de diciembre de 2026",
     "lede": "1lev1 se basa en el consentimiento entre socios. La misma regla vale para tu información: se usa para que funcionen tus sociedades, la ven las personas con quienes trabajas, y no se vende."
   },
   "short": {
@@ -29,7 +29,8 @@
     "li3": "Lo que creas en la plataforma: rikmas, misiones, tareas, recursos, productos, votos, mensajes en conversaciones, deseos y archivos que subes a la biblioteca de una rikma.",
     "li4": "Registros de trabajo y dinero: horas que registras con el temporizador y su aprobación, ventas, repartos de ganancias y participaciones. Son registros que compartes con tus socios.",
     "li5": "Datos técnicos: dirección IP, tipo de navegador y dispositivo, y registros del servidor. Las visitas a las páginas se cuentan con estadísticas agregadas que no construyen un perfil tuyo.",
-    "li6": "Si los activas: un token de notificaciones push y las claves públicas de los dispositivos que vinculas a tu cuenta."
+    "li6": "Si los activas: un token de notificaciones push y las claves públicas de los dispositivos que vinculas a tu cuenta.",
+    "li7": "Si informas de un problema: lo que escribiste y, si no desmarcaste la casilla, hasta los últimos 10 minutos en el sitio: nombres de páginas, acciones y campos, códigos de error, la versión de tu navegador y los registros del servidor de esas mismas acciones. Lo que escribiste en los campos no se incluye. El adjunto se borra a los 90 días. Aparte de eso, un error que ocurre en tu navegador se nos envía solo, en una línea, sin texto y sin nada que te identifique."
   },
   "agents": {
     "title": "Asistentes de IA y la API",

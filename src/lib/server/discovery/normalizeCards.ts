@@ -10,7 +10,7 @@ import { priceTag, type PriceTag } from '$lib/products/priceTag';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { normalizeCode, DEFAULT_CURRENCY, type CurrencyCode } from '$lib/money/currencies.js';
 import { resolveLocation } from '../map/normalizeMapItems.js';
-import { isJunkText } from './publicListing.js';
+import { isJunkText, unescapeMarkup } from '$lib/text/junkText';
 
 type StrapiNode = { id: string | number; attributes?: Record<string, any> | null };
 
@@ -44,7 +44,7 @@ function picUrlOf(pic: any): string | null {
  */
 export function excerptOf(html: unknown, max = 220): string | null {
   if (typeof html !== 'string' || !html) return null;
-  const text = html
+  const text = unescapeMarkup(html)
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -163,29 +163,6 @@ export type MissionCard = {
   isOnline: boolean;
   createdAt: string | null;
 };
-
-/**
- * English base name → Hebrew name for every skill and role on the QID 283
- * nodes, from Strapi's own `localizations` (the cards keep the base names, so
- * filtering stays one vocabulary; the page shows the reader's word). `he`
- * only: ar/ru/es/fr/zh read the shared catalog through `vocabName`, and `en`
- * is the base itself.
- */
-export function heCatalogOf(nodes: StrapiNode[]): Record<string, string> {
-  const out: Record<string, string> = {};
-  const add = (rel: any, field: string) => {
-    for (const n of rel?.data ?? []) {
-      const base = n?.attributes?.[field];
-      const he = n?.attributes?.localizations?.data?.[0]?.attributes?.[field];
-      if (base && he && !out[base]) out[base] = he;
-    }
-  };
-  for (const node of nodes ?? []) {
-    add(node?.attributes?.skills, 'skillName');
-    add(node?.attributes?.tafkidims, 'roleDescription');
-  }
-  return out;
-}
 
 /** Open-missions directory (QID 283). Location fallback chain matches
  *  normalizeOpenMission (own → project → source wish). */

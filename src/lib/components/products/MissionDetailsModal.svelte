@@ -4,6 +4,8 @@
   import SkillSelector from '$lib/components/ui/SkillSelector.svelte';
   import MultiSelect from 'svelte-multiselect';
   import { role, ww } from '$lib/components/prPr/mi.js';
+  import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import type { MissionExtraDetails } from './types';
 
   type Props = {
@@ -37,10 +39,10 @@
   });
 
   const roleOptions = $derived(
-    ($role ?? []).map((r: any) => r.attributes?.roleDescription).filter(Boolean)
+    [...new Set(($role ?? []).map((r: any) => vocabLabel(r, 'roleDescription', $lang)).filter(Boolean))]
   );
   const workwayOptions = $derived(
-    ($ww ?? []).map((w: any) => w.attributes?.workWayName).filter(Boolean)
+    [...new Set(($ww ?? []).map((w: any) => vocabLabel(w, 'workWayName', $lang)).filter(Boolean))]
   );
 
   function save() {

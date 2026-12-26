@@ -5,6 +5,7 @@
   import { page } from '$app/state';
   import { goto, invalidateAll } from '$app/navigation';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { t } from '$lib/translations';
   import { SvelteSet } from 'svelte/reactivity';
 
@@ -51,7 +52,7 @@
       for (const role of bmi.attributes?.tafkidims?.data ?? []) {
         if (!seen.has(role.id)) {
           seen.add(role.id);
-          roles.push({ id: role.id, name: role.attributes?.roleDescription ?? '' });
+          roles.push({ id: role.id, name: vocabLabel(role, 'roleDescription', $lang) });
         }
       }
     }

@@ -69,14 +69,11 @@ layers it needs to:
 | layer | what it is | state |
 |---|---|---|
 | **T1 — UI chrome** | every `$t('ns.key')` string | **done.** `src/lib/translations/<locale>/<ns>.json`, generated loader table, `npm run check:i18n` |
-| **T2 — shared catalog** | skills, values, roles, work-ways, missions, countries | **done.** Strapi i18n `localizations`, read through `oneLangAdj` / `langAdjast` and the `localizations { … }` sub-selections already baked into the qids |
+| **T2 — shared catalog** | skills, values, roles, work-ways | **done.** Since Dec 2026 the same cache as T3 (§19); it used to be Strapi i18n `localizations` |
 | **T3 — user content** | project names and descriptions, open-mission names/`descrip`/`hearotMeyuchadot`, user `bio`/`city`, product names and descriptions, forum messages, negotiation claims | **nothing.** Rendered raw, in whatever language the author typed |
 
-> **Do not confuse the two endpoints.** `/api/translations` already exists and
-> belongs to **T2**: it auto-localizes a *catalog* row (a skill, a role) through
-> Strapi's own `localizations`, with Groq. It is not the T3 path and must not be
-> extended into one — a `Skill` is a curated row we own, a member's project
-> description is not.
+> `/api/translations`, which auto-localized a catalog row through Strapi's own
+> `localizations` with Groq, was removed in Dec 2026 (§19.2).
 
 The consequence today: a Spanish speaker lands on `/availableMission` and sees a
 wall of Hebrew. Every marketing, SEO and onboarding investment stops at the
@@ -1447,53 +1444,85 @@ the §7.4 surface proper.
 - A Hebrew reader sees `ברוך בבאיוף` regardless.
 - Searching `Babayof` finds them.
 
-## 19. The shared catalog through the cache — ar / ru / es *(stage A built 2026-11-23)*
+## 19. The shared catalog through the cache *(stage A 2026-11-23: ar / ru / es · stage B 2026-12-25: every language)*
 
 §1's table put skills, roles, work-ways and values in T2, Strapi's own i18n,
-and §2.1 kept them there. That holds for `he` and `en` — those are curated
-rows we own. It never covered the other three: the rows exist in the default
-locale (English) plus one Hebrew localization, so an Arabic, Russian or
-Spanish reader read the English base name — or, through `oneLangAdj` /
-`langAdjast`, which applied the localization whenever `lang != 'en'`, the
-**Hebrew** one.
+and §2.1 kept them there. The rows exist in the default locale plus one Hebrew
+localization, so every other reader got the base name, or the Hebrew one.
 
 A catalog name is a short string reused on thousands of cards — exactly what a
-content-addressed cache is good at — so the three missing locales now come
-from the cache, while `he` / `en` keep their Strapi rows.
+content-addressed cache is good at — so every language comes from the cache.
 
-### 19.1 Stage A — what is built
+### 19.1 One source, one read (stage B, Dec 2026)
 
-- **Manifest** (`fields.js`): `skill.skillName`, `tafkidim.roleDescription`,
-  `workWay.workWayName`, `vallue.valueName`. Source = the English base field,
-  never the Hebrew localization.
-- **Surface** `vocabulary` (`config.ts`). Off unless `TRANSLATE_SURFACES`
-  includes it (or is `*`).
-- **Walker**: four sources `vocab:skill|tafkidim|workWay|vallue` in
-  `backfillSources.ts`, qids `482vocabSkills` … `485vocabValues`
-  (serviceAdmin). Strings come from `vocabStrings` in
-  `src/lib/server/translation/vocab.ts` — the same builder the endpoint uses.
-- **Read**: `GET /api/translate/vocab?locale=ar|ru|es` → `{ source → text }`
-  for the whole catalog, real translations only (`isRealTranslation`), memoised
-  30 min. Never buys anything.
-- **Client**: `$lib/translation/vocab.svelte.ts` — `ensureVocab(lang)` (root
-  layout, on every language change; localStorage-backed), `vocabName(base,
-  lang)` with the English base as fallback. Wired into `applyLocalization`,
-  `oneLangAdj` and `langAdjast`; the last two now apply the Hebrew
-  localization only for `he`.
+Stage A served `ar / ru / es` from the cache and left `he` / `en` on Strapi, on
+the assumption that a base name *is* English. It is not: a skill added from the
+Hebrew interface is stored in Hebrew, about a third of the catalog by now, and
+an English reader of `/user/278` read Hebrew. So:
+
+- **A row is stored the way it was typed**, and that name is the source string,
+  whatever its language. Nothing about the row says which language it is.
+- **Every reader's language comes from the cache**, `he` and `en` included.
+  What a reader gets for a name, best first (`composeVocabMap` in
+  `src/lib/server/translation/vocab.ts`):
+  1. a `reviewed` row in the cache;
+  2. the reviewed list in the repo, `vocabReviewed.json`;
+  3. for Hebrew, Strapi's own localization;
+  4. a machine row (never over a name already in the reader's language);
+  5. for a Hebrew name with nothing in the reader's language, its English;
+  6. the name as it was typed.
+- **The reviewed list** has two parts. `keep`: product and technology names that
+  read the same everywhere (Docker, Leaflet, lovable); they are not sent to the
+  machine at all. `names`: renderings gone over name by name in the eight
+  languages, written only where one was missing or wrong. To correct a name,
+  edit it there, or mark its row `reviewed` with `engine: human` in Strapi; the
+  second one wins, and no run replaces it.
+- **The import** (`vocabImport.ts`, action `reviewTranslations`) writes 2 and 3
+  into the cache as `reviewed`, so the machine never buys or replaces them. It
+  runs at the start of every backfill, writes only what is missing or was a
+  machine's, and can be run alone with
+  `GET /api/cron/translate-backfill?reviewed=1` (`&dry=1` only counts).
+- **On the server** (`vocabMap.ts`): `getVocabMap` builds a locale's map and
+  keeps it 30 minutes; `vocabFor` gives a public page's loader the few names it
+  shows, so the first render is right; `localizeVocabRows` answers a picker or an
+  action with rows already named in the reader's language (`baseName` keeps what
+  was typed).
+- **In the browser** (`$lib/translation/vocab.svelte.ts`): `ensureVocab` loads
+  the map once per language, `primeVocab` takes what the loader sent,
+  `vocabLabel` / `vocabName` show a name, `findVocabRow` leads a chip back to its
+  row by the name as shown or as typed. That is what makes translated labels safe
+  in `VocabSelector`: a picked one is never taken for a new name. When two rows
+  read the same in a language ("Svelte" and "סוולט" in English), a picker keeps
+  the second as typed (`vocabClashes`).
+- **Finding a name that already exists** (`/api/vocab/check-duplicate`,
+  `resolveMissionSpec`): first the same name in any of the eight languages
+  (`findVocabByName`), then the semantic search in Pinecone, as before, for names
+  that are only close. The vectors and their ids did not change.
+- **Duplicates** are merged by `GET /api/cron/vocab-merge` (`vocabMerge.ts`, the
+  `mergeVocab` action): a dry run by default, `?run=1` merges, always with
+  `x-cron-secret`. The duplicate's links move to the row that stays, the row is
+  read again, and only then is the duplicate emptied and unpublished (never
+  deleted), with its vector removed from Pinecone. The answer lists what moved.
+- **Hidden names** (`vocabHidden.ts`): jokes and tries stay in the catalog and on
+  whoever chose them. A profile shows them behind a button; short lists, public
+  rikma pages and pickers leave them out.
+- **A name just added** is translated right away in one request, out of the
+  on-demand budget (`warmVocab`); with no budget the next backfill buys it.
 - **No "machine translation" mark on a chip.** §9.1 is about a member's words;
-  the catalog is ours, short, and reviewable as a list.
+  the catalog is ours, short, and reviewed as a list.
 
-### 19.2 Not yet (stage B)
+### 19.2 What was removed, and what still reads `localizations`
 
-- ~110 inline `lang === 'he' ? localizations.data[0]… : base` sites in ~40
-  files. They show English to ar/ru/es readers until moved onto `vocabName`.
-- `VocabSelector` — its options *are* names and `existsInCatalog` compares
-  names, so translating labels there would make a picked translated label look
-  new and create a duplicate row. Needs an id-based option model first.
-- Server-rendered pages (`availableMission/[id]` calls `langAdjast` in its
-  loader) get English for ar/ru/es: the map lives on the client.
-- Retiring the Groq auto-localization (`/api/translations`) and the
-  `localizations { … }` sub-selections, once nothing reads them.
+- Removed: `/api/translations` (Groq, and its model no longer exists), the calls
+  to `/api/auto-localize/strapi4` from onboarding (a route that is in none of the
+  repos), `langAdjast`, and the inline `lang === 'he' ? localizations…` in every
+  screen.
+- Still reading them, on purpose: matching and search, which want every spelling
+  of a name at once (`fit.ts`, `people.ts`, `sync-vocabulary.ts`, the MCP
+  tools), and `userPr/edit.svelte`, whose rows arrive localized with the
+  `localizations` emptied.
+- The `localizations` sub-selections in the qids stay while level 3 above reads
+  them. Nothing writes them any more.
 
 ### 19.3 Also fixed the same day
 
@@ -1511,10 +1540,15 @@ was untyped and missing from `--status`; it is in both now.
 
 ### 19.4 Turning it on
 
-
 Add `vocabulary` to `TRANSLATE_SURFACES` on the VPS (the backfill) **and** on
 Vercel (the endpoint the pages call). The first run after that buys the
 catalog in a handful of requests; `?status=1` shows the `vocab:*` cursors.
+
+The import updates rows, so the service token needs `update` on
+`text-translation`, besides `find` and `create`. Without it the reviewed names
+still show (the pages read the list from the repo); only the rows a machine
+already wrote stay `machine`, and the run reports them under
+`vocabReviewed.rejected`.
 
 ## 20. Pages with no loader — the browser-side lookup, and the lev feed *(first slice 2026-11-26, off by default)*
 

@@ -103,22 +103,6 @@
     "cycle5": "Celui qui détient plus que sa part transfère aux autres, et chacun confirme son propre transfert.",
     "pvSplit": "Partage des bénéfices"
   },
-  "addNewNeed": {
-    "hekind": "Type de valeur",
-    "val": "Valeur monétaire",
-    "sho": "Courte description",
-    "blib": "Lien vers les détails, le prix ou l’achat du produit",
-    "cen": "Annuler",
-    "nena": "Nom de la ressource",
-    "adn": "Ajouter une ressource qui n’est pas dans la liste",
-    "adni": "Ajouter une nouvelle ressource",
-    "ot": "Coût unique",
-    "py": "À l’unité",
-    "pm": "Mensuel",
-    "pye": "Annuel",
-    "re": "Location pour une durée déterminée",
-    "crn": "Créer une nouvelle ressource"
-  },
   "addNewSkill": {
     "cencel": "Annuler",
     "adds": "Ajouter une nouvelle compétence",

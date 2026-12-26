@@ -46,6 +46,7 @@ export const HOWTO_TOPICS = [
   { key: 'signup', cat: 'start', icon: 'signup', steps: 3, href: '/signup' },
   { key: 'profile', cat: 'start', icon: 'profile', steps: 3, href: '/me' },
   { key: 'offerings', cat: 'start', icon: 'offerings', steps: 3, href: '/me/offerings' },
+  { key: 'report', cat: 'start', icon: 'inbox', steps: 3, href: '/support' },
   { key: 'openRikma', cat: 'rikma', icon: 'rikma', steps: 4, href: '/me?action=createproject' },
   { key: 'joinRikma', cat: 'rikma', icon: 'members', steps: 3, href: '/project' },
   { key: 'invite', cat: 'rikma', icon: 'add', steps: 3, tab: 'create' },

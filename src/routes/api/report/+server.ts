@@ -1,26 +1,26 @@
 /**
- * /api/report — Save user reports (bugs, features, contact) to Strapi and notify admin via Telegram.
+ * /api/report — a report from a person: something broke, an idea, a message to the team.
  *
- * Strapi content type required: "site-report"
- * Collection API endpoint: /api/site-reports
- * Fields:
- *   - type:        Enumeration ['bug', 'feature', 'partnership', 'contact']  (required)
- *   - description: Long text  (required)
- *   - page:        Short text (URL the user was on)
- *   - userId:      Short text (Strapi user ID, null for guests)
- *   - userName:    Short text
- *   - userEmail:   Email
- *   - lang:        Short text
- *   - status:      Enumeration ['new', 'in_review', 'resolved']  default 'new'
+ * From the report window (which may attach what happened on the page, $lib/report/trail) and
+ * from the bot's reportIssueTool. It is saved as a `site-report`, opened as a task in the
+ * central rikma, and Telegram is told that it exists (docs/inprogress/PLAN_REPORTS.md).
+ *
+ * Open to guests, so: a limit on size and on how many, everything attached is cleaned again
+ * here, and who sent it comes from the session.
  */
 import { isLocale } from '$lib/i18n/locales.js';
 import { env } from '$env/dynamic/private';
-import { STRAPI_URL } from '$lib/server/strapiUrl.js';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { mirrorSiteReport } from '$lib/server/siteReportMirror.js';
 import { resolveConfirmationTarget, type ConfirmationTarget } from '$lib/server/reportConfirmation.js';
 import { clientAddressOf } from '$lib/server/clientAddress';
+import { isInternalRequest } from '$lib/server/internalSecret.js';
+import { callerKey } from '$lib/server/translation/rateLimit';
+import { loadAccountMailbox } from '$lib/server/reportConfirmation.js';
+import { cleanContext, headline, MAX_CONTEXT_CHARS } from '$lib/report/context.js';
+import { saveReport } from '$lib/server/report/store';
+import { takeReportSlot } from '$lib/server/report/limit';
 
 const TYPE_LABELS: Record<string, { emoji: string; he: string; en: string }> = {
   bug:         { emoji: '🐛', he: 'תקלה',     en: 'Bug Report' },
@@ -29,9 +29,7 @@ const TYPE_LABELS: Record<string, { emoji: string; he: string; en: string }> = {
   contact:     { emoji: '📬', he: 'פנייה לצוות', en: 'Contact Team' },
 };
 
-// The raw env value can carry whitespace and a `ADMINMONTHER=` prefix. The
-// Strapi REST call below has always passed it through untouched, so that stays
-// as it is; the action system needs the clean token, same as /api/v1/*.
+// The raw env value can carry whitespace and a `ADMINMONTHER=` prefix.
 const ADMIN_TOKEN = (env.ADMINMONTHER ?? '').replace(/\s+/g, '').replace(/^ADMINMONTHER=/, '');
 
 /** Subject line of the confirmation, in the reporter's own language. */
@@ -95,6 +93,11 @@ async function sendConfirmation(
   }
 }
 
+/** What a person wrote, and at most MAX_CONTEXT_CHARS beside it. */
+const MAX_BODY = MAX_CONTEXT_CHARS + 20_000;
+
+const text = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
 // `fetch` is deliberately NOT destructured from the event: hooks.server.js
 // stamps the x-strapi-gate secret by patching the GLOBAL fetch, and the Strapi
 // save below has always relied on that. The event-scoped fetch is bound
@@ -106,44 +109,47 @@ export const POST: RequestHandler = async ({
   locals,
   getClientAddress,
 }) => {
-  const { type, description, page, userId, userName, userEmail, lang } = await request.json();
-
-  if (!description?.trim()) {
-    return json({ success: false, error: 'description required' }, { status: 400 });
+  const raw = await request.text();
+  if (raw.length > MAX_BODY) return json({ success: false, error: 'too large' }, { status: 413 });
+  let body: Record<string, any>;
+  try {
+    body = JSON.parse(raw) ?? {};
+  } catch {
+    return json({ success: false, error: 'not JSON' }, { status: 400 });
   }
 
-  const label = TYPE_LABELS[type] ?? { emoji: '📋', he: type, en: type };
+  // The bot reports through the server's own fetch and says for whom; from anyone else a
+  // `userId` in the body is a claim, and the session is the answer.
+  const internal = isInternalRequest(request);
+  const uid: string | null = locals.uid ? String(locals.uid) : internal && body.userId ? String(body.userId) : null;
+  const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
 
-  // ── 1. Save to Strapi REST API ────────────────────────────────────────────
+  const context = cleanContext(body.context);
+  const description = text(body.description, 5000) || headline(context);
+  if (!description) return json({ success: false, error: 'description required' }, { status: 400 });
+  if (!internal && !takeReportSlot(callerKey(uid ?? undefined, ip)).ok) {
+    return json({ success: false, error: 'too many reports' }, { status: 429 });
+  }
+
+  const type = typeof body.type === 'string' && Object.hasOwn(TYPE_LABELS, body.type) ? body.type : 'contact';
+  const label = TYPE_LABELS[type];
+  const lang = isLocale(body.lang) ? String(body.lang) : 'he';
+  const page = text(body.page, 300) || null;
+  const userName = text(body.userName, 100) || null;
+  // From the window a member only says "answer me"; the address is the account's.
+  const wantsReply = body.reply === true && !!locals.uid;
+  const userEmail = wantsReply
+    ? ((await loadAccountMailbox(String(locals.uid), ADMIN_TOKEN, fetch))?.email ?? null)
+    : text(body.userEmail, 254) || null;
+
+  // ── 1. Save ───────────────────────────────────────────────────────────────
   let strapiId: number | null = null;
   try {
-    const res = await fetch(`${STRAPI_URL}/api/site-reports`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${env.ADMINMONTHER}`,
-      },
-      body: JSON.stringify({
-        data: {
-          type,
-          description,
-          page: page || null,
-          userId: userId ?? null,
-          userName: userName ?? null,
-          userEmail: userEmail ?? null,
-          lang: lang || 'he',
-          status: 'new',
-        },
-      }),
-    });
-    if (res.ok) {
-      const body = await res.json();
-      strapiId = body?.data?.id ?? null;
-      console.log('✅ Report saved to Strapi, id:', strapiId);
-    } else {
-      const err = await res.text();
-      console.warn('⚠️ Strapi save failed:', res.status, err.slice(0, 200));
-    }
+    strapiId = await saveReport(
+      { type, description, page, userId: uid, userName, userEmail, lang },
+      context,
+      { adminToken: ADMIN_TOKEN, fetch }
+    );
   } catch (e) {
     console.error('❌ Strapi report error:', e);
   }
@@ -161,28 +167,25 @@ export const POST: RequestHandler = async ({
   if (strapiId != null) {
     sideErrands.push(
       mirrorSiteReport({
-        report: { type, description, page, userId, userName, userEmail, lang },
+        report: { type, description, page, userId: uid, userName, userEmail, lang },
         reportId: strapiId,
         adminToken: ADMIN_TOKEN,
         fetch: eventFetch,
-        origin: url.origin,
       }),
     );
   }
 
   // The body's userEmail asks for an answer; it does not pick the inbox for a
   // signed-in reporter, and a guest's answer quotes nothing they wrote
-  // (PLAN_PROXY_SECURITY §14.5). The body's userId is only a label for the row
-  // above — the session is locals.uid, from the signed JWT.
-  if (typeof userEmail === 'string' && userEmail.trim()) {
-    const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
+  // (PLAN_PROXY_SECURITY §14.5).
+  if (userEmail) {
     sideErrands.push(
       resolveConfirmationTarget(
         { uid: locals.uid, requestedEmail: userEmail, description, ip },
         { adminToken: ADMIN_TOKEN, fetch },
       ).then((target) =>
         target
-          ? sendConfirmation({ type, lang: lang || 'he', target }, eventFetch, url.origin)
+          ? sendConfirmation({ type, lang, target }, eventFetch, url.origin)
           : undefined,
       ),
     );
@@ -198,7 +201,7 @@ export const POST: RequestHandler = async ({
     const msgParts = [
       `${label.emoji} ${he ? label.he : label.en} - 1💗1 Bot`,
       '',
-      `👤 ${locals.uid ? (he ? 'חבר רשום' : 'Member') : he ? 'אורח' : 'Guest'}`,
+      `👤 ${uid ? (he ? 'חבר רשום' : 'Member') : he ? 'אורח' : 'Guest'}`,
       `📍 ${path}`,
       `🌐 ${lang}`,
       strapiId != null ? `🗄 Strapi #${strapiId}` : `⚠️ ${he ? 'לא נשמר' : 'Not saved'}:\n${description}`,

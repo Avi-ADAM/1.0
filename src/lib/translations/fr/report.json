@@ -1,0 +1,62 @@
+{
+  "open": "Signaler",
+  "error": {
+    "missing": "Pour continuer, il manque : {{fields}}",
+    "invalid": "À vérifier : {{fields}}",
+    "form": "Quelque chose dans le formulaire n'a pas été accepté. Vous pouvez le vérifier et réessayer.",
+    "server": "Cela n'a pas fonctionné, et le problème vient de nous. Vous pouvez réessayer dans un instant.",
+    "offline": "Pas de connexion pour le moment. Ce que vous avez saisi est toujours là.",
+    "signedOut": "Votre session a expiré. Reconnectez-vous pour reprendre ici.",
+    "changed": "Cela n'a pas été possible. Quelque chose a peut-être changé entre-temps."
+  },
+  "fields": {
+    "name": "nom",
+    "description": "description",
+    "price": "prix",
+    "amount": "montant",
+    "hours": "heures",
+    "rate": "tarif",
+    "start": "date de début",
+    "end": "date de fin",
+    "kind": "type",
+    "quantity": "quantité",
+    "place": "lieu",
+    "responseTime": "délai de réponse",
+    "reason": "raison",
+    "email": "e-mail",
+    "link": "lien",
+    "text": "texte"
+  },
+  "bot": {
+    "hint": "Aide et signalements",
+    "trouble": "Quelque chose n'a pas fonctionné ? Signalez-le ici",
+    "bug": "Quelque chose ne marche pas",
+    "idea": "Une idée ou un message"
+  },
+  "dialog": {
+    "menuTitle": "De quoi s'agit-il ?",
+    "bugTitle": "Quelque chose ne marche pas",
+    "ideaTitle": "Une idée ou un message pour l'équipe",
+    "close": "Fermer",
+    "whatLabel": "Que s'est-il passé ? Qu'aurait-il dû se passer ?",
+    "ideaLabel": "Que souhaitez-vous nous dire ?",
+    "optional": "facultatif",
+    "attach": "Joindre ce qui s'est passé sur la page",
+    "preview": "Voir ce qui sera envoyé ({{count}})",
+    "empty": "Rien à joindre pour les dernières minutes.",
+    "attachNote": "Sont envoyés les noms des actions et des champs, les codes d'erreur et la version de votre navigateur, avec les relevés du serveur pour ces mêmes actions. Ce que vous avez saisi n'est pas envoyé. Seules les personnes qui traitent les signalements le voient, et la pièce jointe est supprimée après 90 jours.",
+    "replyMe": "Vous pouvez me répondre par e-mail",
+    "replyGuest": "Votre e-mail, si vous souhaitez une réponse",
+    "emailLabel": "Adresse e-mail",
+    "emailInvalid": "Cela ne ressemble pas à une adresse e-mail",
+    "send": "Envoyer",
+    "sending": "Envoi…",
+    "sentTitle": "Votre signalement est arrivé, merci",
+    "sentNumber": "Numéro du signalement : {{number}}",
+    "sentBody": "Il est parvenu aux personnes qui s'occupent du site.",
+    "done": "Terminé",
+    "needWords": "Quelques mots nous aideraient à comprendre",
+    "tooMany": "Plusieurs signalements ont été envoyés en peu de temps. Vous pouvez réessayer dans une heure.",
+    "failed": "Le signalement n'a pas été envoyé. Votre texte est toujours là, vous pouvez réessayer."
+  }
+}

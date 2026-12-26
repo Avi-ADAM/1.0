@@ -7,6 +7,7 @@
 <script>
   import { t, locale } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import { nameOf } from '$lib/translation/memberName';
   import { projectTimersStore } from '$lib/stores/projectTimers.js';
   import RichText from '$lib/celim/ui/richText.svelte';
@@ -224,8 +225,7 @@
                     bg="gold"
                     sm={innerWidth > 500}
                     big={innerWidth > 500}
-                    word={vallue.attributes.localizations?.data?.find((l) => l.attributes?.locale == $lang)?.attributes
-                      ?.valueName ?? vallue.attributes.valueName}
+                    word={vocabLabel(vallue, 'valueName', $lang)}
                   />
                 {/each}
               </div>

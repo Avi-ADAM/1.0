@@ -407,6 +407,26 @@ export function stakeApplied(p: { projectId: Id; decisionId: Id; decisionName: s
   };
 }
 
+/** The time ran out and nobody in this rikma said yes: their silence does not make a partner. */
+export function stakeAwaitsYes(p: { projectId: Id; decisionId: Id; decisionName: string; rikmaName: string; memberIds: Id[] }): MaturedNotice {
+  return {
+    kind: 'decision',
+    intent: 'consent',
+    to: { userIds: p.memberIds },
+    title: L(
+      `השותפות מחכה ל"כן" מ-${p.rikmaName}`,
+      `The partnership waits for a yes from ${p.rikmaName}`,
+      `الشراكة بانتظار موافقة من ${p.rikmaName}`
+    ),
+    body: L(
+      `זמן התגובה על "${p.decisionName}" עבר, ושותפות חדשה צריכה לפחות "כן" מפורש אחד מ-${p.rikmaName}. ההצעה נשארת פתוחה: אפשר לאשר או להציע נוסח אחר.`,
+      `The response time for "${p.decisionName}" passed, and a new partnership needs an explicit yes from at least one member of ${p.rikmaName}. The proposal stays open: approve it or propose a different version.`,
+      `انتهى وقت الاستجابة على «${p.decisionName}»، والشراكة الجديدة تحتاج إلى موافقة صريحة من عضو واحد على الأقل في ${p.rikmaName}. يبقى الاقتراح مفتوحًا: يمكن الموافقة أو اقتراح صيغة أخرى.`
+    ),
+    url: voteUrl(p.projectId, 'decision', p.decisionId)
+  };
+}
+
 /** A change to the rikma itself — name, picture, links, values, response time, look… */
 export function rikmaDecisionApplied(p: { projectId: Id; decisionId: Id; decisionName?: string | null }): MaturedNotice {
   const name = p.decisionName?.trim();

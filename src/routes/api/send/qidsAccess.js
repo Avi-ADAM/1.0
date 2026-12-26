@@ -1005,6 +1005,14 @@ export const qidsAccess = {
   // carries the reporter's email, so it is never reachable with a user JWT.
   'siteReportStatus': { allow: ['serviceAdmin'] },
   'updateSiteReportStatus': { allow: ['serviceAdmin'] },
+  'createSiteReport': { allow: ['serviceAdmin'] },
+  'createSiteReportWithContext': { allow: ['serviceAdmin'] },
+  'siteReportsList': { allow: ['serviceAdmin'] },
+  'siteReportFull': { allow: ['serviceAdmin'] },
+  'siteReportsWithContext': { allow: ['serviceAdmin'] },
+  'siteReportsPastContext': { allow: ['serviceAdmin'] },
+  'setSiteReportContext': { allow: ['serviceAdmin'] },
+  'clearSiteReportContext': { allow: ['serviceAdmin'] },
   'centralRikmaMembers': { allow: ['serviceAdmin'] },
 
   // Planning boards (PLAN_PROJECT_PLANNING_BOARDS). Reads are done by project
@@ -1074,6 +1082,16 @@ export const qidsAccess = {
   // through the `cacheTranslations` action (PLAN_UGC_TRANSLATION §5.4).
   '313translationsByKeys': { allow: ['serviceAdmin'] },
   '314createTextTranslation': { allow: ['serviceAdmin'] },
+  '501reviewTextTranslation': { allow: ['serviceAdmin'] }, // the reviewTranslations action
+  // Two rows of the catalog into one (the mergeVocab action): moves names between members' profiles.
+  '502skillLinks': { allow: ['serviceAdmin'] },
+  '503roleLinks': { allow: ['serviceAdmin'] },
+  '504workWayLinks': { allow: ['serviceAdmin'] },
+  '505valueLinks': { allow: ['serviceAdmin'] },
+  '506updateSkillLinks': { allow: ['serviceAdmin'] },
+  '507updateRoleLinks': { allow: ['serviceAdmin'] },
+  '508updateWorkWayLinks': { allow: ['serviceAdmin'] },
+  '509updateValueLinks': { allow: ['serviceAdmin'] },
   // The backfill walker's corpus query (PLAN_UGC_TRANSLATION §15.3). Same
   // rows the public directory already shows, but paged over the whole corpus —
   // a batch job's query, not a page's, so it stays closed to members.
@@ -1166,6 +1184,9 @@ export const qidsAccess = {
   'mcpMyApplications': { allow: ['serviceAdmin'] }, // MCP listMyApplicationsTool; the tool passes the key owner
   'findableByAgentsFor': { allow: ['serviceAdmin'] }, // /me/settings/mcp loader, with locals.uid
   'valueNoticeSeenFor': { allow: ['serviceAdmin'] }, // /api/value-notice, with locals.uid
+  // The personal declaration. Server-only: a client must not write that someone agreed.
+  'declarationFor': { allow: ['serviceAdmin'] }, // $lib/server/declaration, with locals.uid
+  'declarationConfirm': { allow: ['serviceAdmin'] }, // same; the uid of a new account, or locals.uid
   'nameScriptsFor': { allow: ['serviceAdmin'] }, // /me/settings loader, with locals.uid
   'mcpPartnerTerms': { allow: ['serviceAdmin'] }, // MCP findPartnersTool step 1; catalogue ids only, no people
   'mcpFindPartners': { allow: ['serviceAdmin'] }, // MCP findPartnersTool; names only of the opted-in
@@ -1222,4 +1243,24 @@ export const qidsAccess = {
   'ownAiKeyCreate': { allow: ['serviceAdmin'] },
   'ownAiKeyUpdate': { allow: ['serviceAdmin'] },
   'ownAiKeyDelete': { allow: ['serviceAdmin'] },
+  // PLAN_AMANA_BASE — server-only: $lib/server/amana/store. Never `user`: a signature carries a name, an answer an opinion.
+  'amanaCurrentText': { allow: ['serviceAdmin'] },
+  'amanaIntentions': { allow: ['serviceAdmin'] },
+  'amanaIntentionCreate': { allow: ['serviceAdmin'] },
+  'amanaVersionByKey': { allow: ['serviceAdmin'] },
+  'amanaVersionCreate': { allow: ['serviceAdmin'] },
+  'amanaTextCreate': { allow: ['serviceAdmin'] },
+  'amanaSignatureByKey': { allow: ['serviceAdmin'] },
+  'amanaSignatureCreate': { allow: ['serviceAdmin'] },
+  'amanaSignatureUpdate': { allow: ['serviceAdmin'] },
+  'amanaAnswersByKeys': { allow: ['serviceAdmin'] },
+  'amanaAnswerCreate': { allow: ['serviceAdmin'] },
+  'amanaAnswerUpdate': { allow: ['serviceAdmin'] },
+  'amanaCounts': { allow: ['serviceAdmin'] },
+  'amanaPointCounts': { allow: ['serviceAdmin'] },
+  'amanaProposalsOpen': { allow: ['serviceAdmin'] },
+  'amanaProposalCreate': { allow: ['serviceAdmin'] },
+  'amanaProposalTally': { allow: ['serviceAdmin'] },
+  'amanaSayingCreate': { allow: ['serviceAdmin'] },
+  'amanaSayingsShown': { allow: ['serviceAdmin'] },
 };

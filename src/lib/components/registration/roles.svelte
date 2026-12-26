@@ -3,6 +3,7 @@
   import RoleSelector from '$lib/components/ui/RoleSelector.svelte';
   import { userName } from '../../stores/store.js';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, vocabLabel } from '$lib/translation/vocab.svelte';
   import { show } from './store-show.js';
   import { roles2 } from './roles2.js';
   import { role } from '$lib/components/prPr/mi.js';
@@ -35,15 +36,7 @@
     const ids = $roles2;
     if (!ids || ids.length === 0 || !$role || $role.length === 0) return;
     const mapped = ids
-      .map((roleId) => {
-        const r = $role.find((item) => item.id == roleId);
-        if (!r) return null;
-        let name = r.attributes?.roleDescription || '';
-        if ($lang === 'he' && r.attributes?.localizations?.data?.length > 0) {
-          name = r.attributes.localizations.data[0].attributes.roleDescription;
-        }
-        return name;
-      })
+      .map((roleId) => vocabLabel($role.find((item) => item.id == roleId), 'roleDescription', $lang))
       .filter(Boolean);
     if (mapped.length === 0) return;
     selected = mapped;
@@ -51,21 +44,7 @@
   });
 
   function find_role_id(role_name_arr) {
-    var arr = [];
-    for (let j = 0; j < role_name_arr.length; j++) {
-      for (let i = 0; i < $role.length; i++) {
-        let name = $role[i].attributes?.roleDescription || '';
-        let heName = name;
-        if ($role[i].attributes?.localizations?.data?.length > 0) {
-          heName = $role[i].attributes.localizations.data[0].attributes.roleDescription;
-        }
-        if (name === role_name_arr[j] || heName === role_name_arr[j]) {
-          arr.push($role[i].id);
-          break;
-        }
-      }
-    }
-    return arr;
+    return role_name_arr.map((name) => findVocabRow($role, 'roleDescription', name, $lang)?.id).filter(Boolean);
   }
 
   function saveToStore() {

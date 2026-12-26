@@ -1,15 +1,15 @@
 /**
  * "This person is registering to order something" — carried through signup.
  *
- * A customer who came for the concierge has one required step, the agreement,
- * and none of the onboarding after it (roles, skills, CV, resources): that is
+ * A customer who came for the concierge has one required step, the signup with
+ * its declaration, and none of the onboarding after it (roles, skills, CV, resources): that is
  * for people joining rikmas, not for someone who wants a product. So the
  * intent rides a cookie from the first registration screen to the email
  * confirmation, which then lands them on the wish composer instead of
  * /onboard.
  *
  * A cookie rather than a `?from=`: the chain crosses a server redirect
- * (/convention → /hascama), a client `goto` inside the agreement, a form post
+ * (/hascama → /signup), a form post
  * and a link opened from a mailbox, and a query parameter has to be re-threaded
  * through every one of them by hand. Not httpOnly, because it is not a secret
  * and the client-rendered signup screens word themselves by it.
@@ -68,15 +68,32 @@ export function isConciergeIntent(value) {
 /**
  * @param {import('@sveltejs/kit').Cookies} cookies
  * @param {URL} url
+ * @param {string} intent
  */
-export function setConciergeIntent(cookies, url) {
-  cookies.set(REG_INTENT_COOKIE, CONCIERGE_INTENT, {
+function setIntent(cookies, url, intent) {
+  cookies.set(REG_INTENT_COOKIE, intent, {
     path: '/',
     httpOnly: false,
     sameSite: 'lax',
     secure: url.protocol === 'https:',
     maxAge: MAX_AGE
   });
+}
+
+/**
+ * @param {import('@sveltejs/kit').Cookies} cookies
+ * @param {URL} url
+ */
+export function setConciergeIntent(cookies, url) {
+  setIntent(cookies, url, CONCIERGE_INTENT);
+}
+
+/**
+ * @param {import('@sveltejs/kit').Cookies} cookies
+ * @param {URL} url
+ */
+export function setAgentIntent(cookies, url) {
+  setIntent(cookies, url, AGENT_INTENT);
 }
 
 /** @param {import('@sveltejs/kit').Cookies} cookies */
@@ -99,8 +116,8 @@ export function hasConciergeIntentCookie(cookieString) {
 /**
  * "An agent prepared this signup" (PLAN_AI_SIGNUP_CONCIERGE §5.1): after the
  * email confirmation the person continues at /assistant/continue, which claims
- * what the conversation prepared and lands them in it. Set by the agent signup
- * screen in the browser it ran in; another device finds the prepared session
+ * what the conversation prepared and lands them in it. Set by the signup
+ * action in the browser it ran in; another device finds the prepared session
  * through /onboard instead (the claim is by the signatory row, not the cookie).
  */
 export const AGENT_INTENT = 'agent';
@@ -113,7 +130,7 @@ export function isAgentIntent(value) {
 
 /**
  * Where to return after the email confirmation when the signup started inside
- * an agent's OAuth window (/login → /hascama?next=…, PLAN_AI_SIGNUP_CONCIERGE
+ * an agent's OAuth window (/login → /signup?next=…, PLAN_AI_SIGNUP_CONCIERGE
  * §5.2). httpOnly; set only to a path of ours (safeRedirectTarget).
  */
 export const REG_NEXT_COOKIE = 'reg_next';

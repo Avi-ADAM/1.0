@@ -140,7 +140,7 @@
 
         {#if !isRegisteredUser}
           <p class="dd-help">{$t('revenue.donate.needLogin')}</p>
-          <button class="dd-primary" onclick={() => goto('/')}>{$t('revenue.donate.login')}</button>
+          <button class="dd-primary" onclick={() => goto(`/login?from=${encodeURIComponent(`/project/${projectId}/support`)}`)}>{$t('revenue.donate.login')}</button>
         {:else}
           <!-- Members can both coordinate and record; supporters just coordinate. -->
           {#if isMember}

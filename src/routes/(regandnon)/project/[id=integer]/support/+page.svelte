@@ -14,6 +14,7 @@
   import DonateDialog from '$lib/components/revenue/DonateDialog.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import { htmlExcerpt } from '$lib/text/htmlExcerpt';
+  import { isJunkText } from '$lib/text/junkText';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import DiscordIcon from '$lib/celim/icons/discord.svelte';
   import GithubIcon from '$lib/celim/icons/github.svelte';
@@ -21,8 +22,11 @@
   import RikmaSkin from '$lib/components/rikmaPublic/RikmaSkin.svelte';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
   import { EXTERNAL_LINK_REL, normalizeExternalUrl } from '$lib/links/externalUrl';
+  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { isHiddenRow } from '$lib/translation/vocabHidden';
 
   let { data } = $props();
+  primeVocab(() => data.vocab);
   const fmtMoney = useFormatMoney();
   // Amounts on this page are stored in the rikma's currency (PLAN_MULTI_CURRENCY D-C2).
   provideRikmaCurrency(() => data.projectData?.attributes?.currencyCode);
@@ -104,24 +108,13 @@
     new Map((data.stipendMissions || []).map((m) => [String(m.id), m]))
   );
 
-  // Values, translated for he like the main project page does.
-  let vallues = $derived.by(() => {
-    const base = attrs?.vallues?.data || [];
-    return base.map((v) => {
-      const loc = v?.attributes?.localizations?.data;
-      const name =
-        $lang === 'he' && loc?.length > 0
-          ? loc[0].attributes.valueName
-          : v?.attributes?.valueName;
-      return name;
-    }).filter(Boolean);
-  });
+  // Each name once: two rows can read the same in a language, and the list is keyed by it.
+  let vallues = $derived([
+    ...new Set((attrs?.vallues?.data || []).filter((v) => !isHiddenRow(v, 'valueName')).map((v) => vocabLabel(v, 'valueName', $lang)).filter(Boolean))
+  ]);
 
   function skillName(skill) {
-    const loc = skill?.attributes?.localizations?.data;
-    return $lang === 'he' && loc?.length > 0
-      ? loc[0].attributes.skillName
-      : skill?.attributes?.skillName;
+    return vocabLabel(skill, 'skillName', $lang);
   }
 
   let coveragePct = $derived(
@@ -187,7 +180,7 @@
       </p>
       <div class="flex flex-wrap justify-center gap-3">
         {#if gate === 'members' && !isRegisteredUser}
-          <a href="/" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
+          <a href="/login?from={encodeURIComponent(`/project/${projectId}/support`)}" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
         {/if}
         <a href="/project/{projectId}" class="btn-ghost">{$t('pages.projectSupport.toFullPage')}</a>
       </div>
@@ -514,7 +507,7 @@
       {/if}
 
       <!-- ═══════════ 7. ABOUT / VALUES / TEAM ═══════════ -->
-      {#if attrs.publicDescription}
+      {#if !isJunkText(attrs.publicDescription)}
         <section class="glass rounded-3xl p-6 sm:p-10 mb-10">
           <h2 class="text-2xl font-bold text-white mb-4">{$t('pages.projectSupport.aboutTitle')}</h2>
           <div class="text-white/80 leading-relaxed">
@@ -566,7 +559,7 @@
         <p class="text-white/70 max-w-lg mx-auto mb-6">{$t('pages.projectSupport.joinDesc')}</p>
         <div class="flex flex-wrap justify-center gap-3">
           {#if !isRegisteredUser}
-            <a href="/" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
+            <a href="/login?from={encodeURIComponent(`/project/${projectId}/support`)}" class="btn-primary">{$t('pages.projectSupport.joinBtn')}</a>
           {/if}
           <a href="/project/{projectId}" class="btn-ghost">{$t('pages.projectSupport.toFullPage')}</a>
         </div>

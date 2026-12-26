@@ -143,6 +143,8 @@ function applyCorsHeaders(headers, origin, request) {
   headers.set('Access-Control-Allow-Origin', origin);
   headers.set('Access-Control-Allow-Credentials', 'true');
   headers.append('Vary', 'Origin');
+  // Read by an error report, which names the server's lines of the failed call.
+  headers.append('Access-Control-Expose-Headers', 'x-request-id');
   if (request.method === 'OPTIONS') {
     headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     headers.set(
@@ -190,6 +192,8 @@ export async function handleFetch({ event, request, fetch }) {
 			// A sign-in is listed to its member by the browser it was made from.
 			const agent = event.request.headers.get('user-agent');
 			if (agent) request.headers.set('user-agent', agent);
+			// The call shares the id of the request it serves, so both are one search in the log.
+			if (event.locals?.reqId) request.headers.set('x-request-id', event.locals.reqId);
 		}
 	} catch (e) {
 		log.error('handleFetch: failed to route the internal API call', { err: e });
@@ -491,11 +495,11 @@ async function handleRequest({ event, resolve }) {
 
   // Redirect logic based on authentication
   if (event.url.pathname === '/convention' || event.url.pathname === '/aitifaqia') {
-    // Keep the query: `?intent=concierge` / `?invite=` have to reach /hascama's
-    // load, and for en/ar readers this redirect is the only way there.
+    // Old addresses of the signup. Keep the query: `?intent=concierge` /
+    // `?invite=` have to reach its load.
     return pinTheme(new Response('Redirect', {
       status: 303,
-      headers: { Location: `/hascama${event.url.search}` }
+      headers: { Location: `/signup${event.url.search}` }
     }));
   }
 
@@ -536,7 +540,7 @@ async function handleRequest({ event, resolve }) {
     }
 
     // The same values in the URL, for a browser that drops these cookies:
-    // /signup's load seats them again, as it does for the /hascama form.
+    // /signup's load seats them again.
     if (id && /^\d{1,12}$/.test(id)) {
       const handoff = new URLSearchParams({ fp: id });
       if (un) handoff.set('un', un);

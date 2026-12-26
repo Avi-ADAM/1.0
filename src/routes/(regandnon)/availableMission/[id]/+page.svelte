@@ -27,6 +27,7 @@
   import { fly } from 'svelte/transition';
   import { computeHeadcount } from '$lib/missions/headcount';
   import RoleRulesTerms from '$lib/components/mission/RoleRulesTerms.svelte';
+  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
 
   //TODO: get asked from server then show you alr .., find a way to get title
   let error1 = null;
@@ -38,6 +39,7 @@
 
   /** @type {Props} */
   let { alr = $bindable(false), data } = $props();
+  primeVocab(() => data.vocab);
   provideRikmaCurrency(() => data.alld?.attributes?.project?.data ? rikmaCurrency(data.alld.attributes.project.data) : data.alld?.attributes?.ratson?.data?.attributes?.entryCurrency);
 
   let success = $state(false);
@@ -793,7 +795,7 @@
                         sm={wid > 555 ? true : false}
                         big={wid > 555 ? true : false}
                         pink={true}
-                        word={skill.attributes.skillName}
+                        word={vocabLabel(skill, 'skillName', $lang)}
                       />
                     </p>
                   {/each}
@@ -817,7 +819,7 @@
                       <Tile
                         sm={wid > 555 ? true : false}
                         big={wid > 555 ? true : false}
-                        word={rol.attributes.roleDescription}
+                        word={vocabLabel(rol, 'roleDescription', $lang)}
                         wow={true}
                       />
                     </p>{/each}
@@ -843,7 +845,7 @@
                         bg="gold"
                         sm={wid > 555 ? true : false}
                         big={wid > 555 ? true : false}
-                        word={rol.attributes.workWayName}
+                        word={vocabLabel(rol, 'workWayName', $lang)}
                       />
                     </p>
                   {/each}

@@ -1,24 +1,11 @@
 /**
- * The extended agreement, signed on the long path of an agent-prepared signup
- * (docs/done/PLAN_AI_SIGNUP_CONCIERGE.md §5.3).
+ * A signatory row ("chezin") as the server checks it before tying it to
+ * anyone: a signature of the worldwide agreement made on agreement.1lev1.com,
+ * or the row an agent-prepared signup makes for its claim.
  *
- * The agent screen, /hascama?agent=<token>, links to agreement.1lev1.com. The
- * person reads and signs the extended agreement there — which creates a
- * signatory row with `fullAgreement: true`, exactly as it does for the
- * ordinary /hascama — and comes back to the same screen with `full=<row id>`
- * to choose a password. That id arrives in a URL, so before agent-sign uses
- * the row as this signup's signature it has to be:
- *
- *   - really the extended agreement (`fullAgreement: true`);
- *   - signed with the email this signup is being made for — the email is what
- *     the person later confirms, so it is what makes the row theirs;
- *   - signed during this link's life, not an older row of the same address;
- *   - nobody's yet: no account and no prepared session hold it.
- *
- * None of this can make an agent's signature the person's: the screen accepts
- * a returned row only in the browser tab that left for the agreement site
- * (AgentSignup.svelte), and the password and the email confirmation after it
- * are still the person's alone.
+ * The id arrives in a URL or a cookie, so whoever uses one compares the row's
+ * email with the person's own and makes sure that nobody holds it yet: see
+ * /signup's action and chezinResume.ts.
  */
 
 export interface ExtendedSignatureRow {
@@ -43,26 +30,6 @@ export function extendedRowOf(res: unknown): ExtendedSignatureRow | null {
       ? a.assistant_sessions.data.map((s: { id: string | number }) => String(s.id))
       : []
   };
-}
-
-/**
- * Whether `row` may stand as this signup's signature.
- *
- * @param email      the email being signed up with (the form's, as submitted)
- * @param notBefore  when the link was minted — a row older than that belongs
- *                   to some earlier signing, not to this one
- */
-export function extendedSignatureFits(
-  row: ExtendedSignatureRow | null,
-  { email, notBefore, now = Date.now() }: { email: string; notBefore: number; now?: number }
-): boolean {
-  if (!row || row.fullAgreement !== true) return false;
-  if (row.userId || row.sessionIds.length) return false;
-  const norm = (s: string) => s.trim().toLowerCase();
-  if (!row.email || !email || norm(row.email) !== norm(email)) return false;
-  const created = row.createdAt ? Date.parse(row.createdAt) : NaN;
-  if (!Number.isFinite(created) || created < notBefore || created > now + 60_000) return false;
-  return true;
 }
 
 /** A row id as it may arrive from the page: digits only, or null. */

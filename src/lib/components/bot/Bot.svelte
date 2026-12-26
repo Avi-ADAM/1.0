@@ -12,6 +12,8 @@
   import ChatComponents from '$lib/chat/ChatComponents.svelte';
   import ChatAiLine from '$lib/chat/ChatAiLine.svelte';
   import { ambientAnimates } from '$lib/stores/motion.js';
+  import { Bug, Lightbulb } from '@lucide/svelte';
+  import { openReport, report, troubleSeen } from '$lib/report/state.svelte';
 
   let { data } = $props();
   let user = $derived(data.uid ? true : false);
@@ -21,7 +23,14 @@
 
   function toggle() {
     visible = !visible;
+    if (visible) troubleSeen();
     if (visible && user) loadChatAi();
+  }
+
+  /** @param {'bug' | 'idea'} kind */
+  function startReport(kind) {
+    visible = false;
+    openReport(kind);
   }
 
   // פתיחה לאורח: במקום לבקש ממנו לנסח שאלה, מציעים לו את שלושת המסלולים.
@@ -181,15 +190,22 @@
          less of it, or is on the business theme, gets a still button. -->
     <button
       onclick={toggle}
-      class="p-0 rounded-full shadow-lg {!visible && $ambientAnimates
+      aria-label={`${$t('bot.title')}. ${report.trouble ? $t('report.bot.trouble') : $t('report.bot.hint')}`}
+      title={report.trouble ? $t('report.bot.trouble') : $t('report.bot.hint')}
+      class="relative p-0 rounded-full shadow-lg {!visible && $ambientAnimates
         ? 'floating-button'
         : ''}"
     >
       <img
         src="/botlogo.png"
-        alt={$t('bot.title')}
+        alt=""
         class="sm:w-14 sm:h-14 h-12 w-12 rounded-full"
       />
+      <!-- Says from outside that help and reports are in here: "?" always, "!" from
+           something failing until the bot is opened (PLAN_REPORTS §3). -->
+      <span class="mark" class:trouble={report.trouble} aria-hidden="true">
+        {report.trouble ? '!' : '?'}
+      </span>
     </button>
     {#if visible}
       <div
@@ -248,6 +264,22 @@
               </svg>
             </button>
           </div>
+        </div>
+        <div class="flex gap-2 px-3 py-2 bg-white border-b border-gray-200">
+          <button
+            type="button"
+            onclick={() => startReport('bug')}
+            class="flex-1 flex items-center justify-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-bluesun border border-gray-300 rounded-xl hover:bg-gray-100"
+          >
+            <Bug size={18} aria-hidden="true" />{$t('report.bot.bug')}
+          </button>
+          <button
+            type="button"
+            onclick={() => startReport('idea')}
+            class="flex-1 flex items-center justify-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-bluesun border border-gray-300 rounded-xl hover:bg-gray-100"
+          >
+            <Lightbulb size={18} aria-hidden="true" />{$t('report.bot.idea')}
+          </button>
         </div>
         <div
           bind:this={messagesContainer}
@@ -438,6 +470,27 @@
 
   .chat-bubble:hover {
     transform: translateY(-1px);
+  }
+  .mark {
+    position: absolute;
+    inset-block-start: -0.15rem;
+    inset-inline-end: -0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: #1b2340;
+    background: #ffffff;
+    border: 1.5px solid #1b2340;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .mark.trouble {
+    color: #ffffff;
+    background: #b3261e;
+    border-color: #ffffff;
   }
   .floating-button {
     animation: float 6s ease-in-out infinite;

@@ -70,6 +70,14 @@
       "s3": "Enregistrez. Votre offre apparaît sur les pages de découverte et dans les correspondances.",
       "go": "Vers mon offre"
     },
+    "report": {
+      "q": "Comment signaler quelque chose qui ne marche pas ?",
+      "a": "Le petit point d'interrogation sur le bot indique que l'aide et les signalements s'y trouvent.",
+      "s1": "Appuyez sur le bot dans le coin de l'écran et choisissez « Quelque chose ne marche pas ». Quand une action échoue, un message apparaît, et vous pouvez y appuyer sur « Signaler ».",
+      "s2": "Écrivez ce qui s'est passé. Ce qui s'est passé sur la page est joint automatiquement ; vous pouvez le voir avant l'envoi ou le retirer.",
+      "s3": "Envoyez et recevez un numéro de signalement. Vous pouvez demander une réponse par e-mail.",
+      "go": "Vers la page d'assistance"
+    },
     "openRikma": {
       "q": "Comment ouvrir une rikma ?",
       "a": "Une rikma s’ouvre en une minute, et l’IA peut remplir le formulaire à partir d’une description libre.",

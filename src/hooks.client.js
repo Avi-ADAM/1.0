@@ -1,3 +1,9 @@
+import { keepError, watchPage } from '$lib/report/trail';
+import { troubleHappened } from '$lib/report/state.svelte';
+
+// Before the page makes its first call: a report can then say what came before the error.
+watchPage();
+
 /**
  * Client-side counterpart of `handleError` in hooks.server.js.
  *
@@ -22,6 +28,11 @@ export function handleError({ kind, error, event }) {
     /unauthorized|invalid token|forbidden|jwt|\b401\b|\b403\b/i.test(raw);
 
   console.error(`[error] ${status} ${event.url.pathname}`, raw);
+  if (kind === 'unknown') {
+    keepError(error);
+    troubleHappened();
+    void import('$lib/report/clientError').then((m) => m.tellServer(error, event.route.id)).catch(() => {});
+  }
 
   // `status` and `message` are left out: kit fills in its own safe ones.
   return {

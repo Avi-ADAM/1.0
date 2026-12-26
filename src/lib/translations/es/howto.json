@@ -70,6 +70,14 @@
       "s3": "Guarda. Tu oferta aparece en las páginas de descubrimiento y en las coincidencias.",
       "go": "A mi oferta"
     },
+    "report": {
+      "q": "¿Cómo informo de algo que no funciona?",
+      "a": "El pequeño signo de interrogación del bot indica que ahí hay ayuda y se puede informar.",
+      "s1": "Pulsa el bot en la esquina de la pantalla y elige \"Algo no funciona\". Cuando una acción falla aparece un mensaje, y en él puedes pulsar \"Informar\".",
+      "s2": "Escribe qué pasó. Lo ocurrido en la página se adjunta solo, y puedes verlo antes de enviarlo o quitarlo.",
+      "s3": "Envíalo y recibe un número de informe. Puedes pedir una respuesta por correo.",
+      "go": "A la página de ayuda"
+    },
     "openRikma": {
       "q": "¿Cómo abro una rikma?",
       "a": "Una rikma se abre en un minuto, y la IA puede llenar el formulario a partir de una descripción libre.",

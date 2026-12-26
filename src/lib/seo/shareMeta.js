@@ -11,6 +11,7 @@
  */
 import website from '$lib/config/website';
 import { CODES } from '$lib/i18n/locales.js';
+import { isJunkText, unescapeMarkup } from '$lib/text/junkText';
 
 export const SITE = String(website.siteUrl).replace(/\/+$/, '');
 export const LANGS = /** @type {string[]} */ ([...CODES]);
@@ -57,15 +58,16 @@ export function sitePageImage(page, lang) {
   return `${SITE}/api/og/site/${page}.png${lang && lang !== 'he' ? `?lang=${lang}` : ''}`;
 }
 
-/** One line, no markup, at most `max` characters — what a description tag can hold. */
+/** One line, no markup, at most `max` characters — what a description tag can hold. "" for a leftover "null". */
 export function oneLine(text, max = 200) {
-  const s = String(text ?? '')
+  const s = unescapeMarkup(String(text ?? ''))
     .replace(/<\/?(?:p|div|br|li|ul|ol|h[1-6]|blockquote)\b[^>]*>/gi, ' ')
     .replace(/<[^>]*>/g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
+  if (isJunkText(s)) return '';
   const chars = [...s];
   return chars.length > max ? chars.slice(0, max - 1).join('') + '…' : s;
 }

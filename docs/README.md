@@ -54,6 +54,7 @@
 
 | מסמך | מה נשאר |
 | - | - |
+| [PLAN_AMANA_BASE](./inprogress/PLAN_AMANA_BASE.md) | הבסיס המשותף של האמנה והמשפט האישי. בנוי, כבוי עד `AMANA_SECRET`, ממתין ל-deploy. ה-AI לא נוסה מול מודל אמיתי |
 | [PLAN_NEGOTIATION_EVERYWHERE](./inprogress/PLAN_NEGOTIATION_EVERYWHERE.md) | N0–N3 בנויים (`counterDecision`, `check:no-veto`), N5 חלקי. נשארו N4 (כסף) ו-N6 (מוצר חדש, מועד פגישה) |
 | [PLAN_TIMEGRAMA](./inprogress/PLAN_TIMEGRAMA.md) | שלבים 0, 1, 4 הושלמו; השאר פתוח |
 | [TIMEGRAMA_REMINDERS](./inprogress/TIMEGRAMA_REMINDERS.md) | R1–R3 בנויים. נשארו R4 (תזכורת לפני שהשעון פג) ו-R5 |
@@ -136,6 +137,7 @@
 
 | מסמך | מה נשאר |
 | - | - |
+| [PLAN_REPORTS](./inprogress/PLAN_REPORTS.md) | דיווח על שגיאה בנוי: הודעה שקופצת, חלון מהבוט, רצף מהדפדפן ושורות השרת, ודף טיפול. נשאר דיווח על תוכן (שלב 3) |
 | [PLAN_SECURITY_BASELINE](./inprogress/PLAN_SECURITY_BASELINE.md) | פערים מול ISO/IEC 27001. שלב 0 ושלב 1 בוצעו חלקית |
 | **[PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md)** | יציאה מסטראפי למנוע משלנו, SQL במכשיר, והתחברות. שלב 0 (מצב צל לקריאות) רץ בפרודקשן מ-2026-12-23; הקריאות, הכתיבות, ההתחברות והעותק שבמכשיר בנויים מאחורי מתגים וממתינים ל-deploy |
 | [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | **הוחלף** על ידי PLAN_OWN_DATA_LAYER. נשאר כתוכנית חלופית. P0 (4.26.2) הושלם |
@@ -160,11 +162,16 @@
 
 | מסמך | |
 | - | - |
+| [PLAN_ONE_HOME](./tbd/PLAN_ONE_HOME.md) | איחוד הדפים האישיים: בית אחד (`/hub`), והלב הוא "הצג הכול" שלו. מפרט את P4 ו-P6 של PLAN_INNER_PAGES. ההחלטות התקבלו (§8), השלב הראשון עוד לא התחיל |
+| [PLAN_STRANGER_REVIEW](./tbd/PLAN_STRANGER_REVIEW.md) | מה עוצר אדם זר בדפים החיצוניים של 1lev1 ושל האמנה, ומה מחליטים: שתיקה ושותפים (הוכרע), אישור שעות, נוסח סעיף 1 של האמנה, איך הציבור מוצא אותו והסדר לתרגום אחד, הוכחה, משפט הפתיחה. **D-S10 (שעות) קודם למיזוג של PR 151** |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |
 | [PLAN_SHARE_BASIS_HOURS_VS_PRICE](./tbd/PLAN_SHARE_BASIS_HOURS_VS_PRICE.md) | שווי שותפות: שעות שאושרו מול המחיר שסוכם. מחכה להחלטה (`valueBasis`) |
 | [PLAN_MONEY_RAILS](./tbd/PLAN_MONEY_RAILS.md) | מסילות תשלום |
+| [PLAN_AGREEMENT_LAYER](./tbd/PLAN_AGREEMENT_LAYER.md) | **כיוון:** 1lev1 כתשתית להסכמות שכלים וסוכנים אחרים מתחברים אליה. חיבור האתרים (`question`) הוא הצעד הראשון שבנוי; חסר אותו דבר בין שני אנשים בלי רקמה. ההיסטוריה של אדם היא מה שאי אפשר להעתיק, ורואה אותה רק מי שעומד לסגור איתו |
+| [PLAN_SELLER_LEADS](./tbd/PLAN_SELLER_LEADS.md) | מוכר יחיד: מוצר אישי, השארת פרטים בלי חשבון, ורישום מכירה ידני. הרקמה של מוכר יחיד ממותגת ומוצגת על הפרופיל |
+| [PLAN_AUTO_RECEIPTS](./tbd/PLAN_AUTO_RECEIPTS.md) | קבלה יוצאת מתוכנת החשבוניות כשנרשמת מכירה, בלי סוכן פעיל. מחכה לבחירת תוכנה |
 | [PLAN_MASTRA_NEXT](./tbd/PLAN_MASTRA_NEXT.md) | אישור אדם לכלים שכותבים, streaming בצ׳אט, evals בעברית ובערבית |
 | [PLAN_VIDEO_GALLERY](./tbd/PLAN_VIDEO_GALLERY.md) | עמוד `/videos` מעל יוטיוב |
 | [PLAN_SERIES_RIKMA](./tbd/PLAN_SERIES_RIKMA.md) | סדרה כרקמה: שווי שעה במו"מ, זכויות, חלוקה לפי יצירה |

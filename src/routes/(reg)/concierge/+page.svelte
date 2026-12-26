@@ -8,6 +8,7 @@
   import ConciergeBell from '$lib/components/concierge/ConciergeBell.svelte';
   import VideoModal from '$lib/components/main/VideoModal.svelte';
   import { lang } from '$lib/stores/lang';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { VIDEO_CONCIERGE, videoFor } from '$lib/videos.js';
 
   /** @type {{ data: { mine: any[]; publicFeed: any[]; bell?: { id: string; name: string; count: number }[]; notices?: import('$lib/notices').Notice[] | null; queryOk: { mine: boolean; public: boolean }; uid?: string; un?: string } }} */
@@ -553,7 +554,7 @@
                     {#if w.values?.length}
                       <div class="wc-values">
                         {#each w.values as v (v)}
-                          <span class="val-pill-mini">{v}</span>
+                          <span class="val-pill-mini">{vocabName(v, $lang)}</span>
                         {/each}
                       </div>
                     {/if}

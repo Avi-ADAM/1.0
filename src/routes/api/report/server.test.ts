@@ -34,6 +34,8 @@ vi.mock('svelty-email', () => ({
 
 const { POST } = await import('./+server.js');
 const { resetGuestConfirmationLimits } = await import('$lib/server/reportConfirmation.js');
+const { resetReportLimits } = await import('$lib/server/report/limit');
+const { INTERNAL_HEADER, getInternalSecret } = await import('$lib/server/internalSecret.js');
 
 const SPAM = 'Your account is suspended — verify at https://evil.example now';
 
@@ -42,6 +44,8 @@ let accounts: Record<string, { email: string | null; username: string; blocked?:
 let graphqlCalls: Array<{ uid: string; auth: string | null }>;
 let telegramBodies: any[];
 let strapiSaves: any[];
+/** Whether the schema of the server behind has the field yet. */
+let schemaHasContext: boolean;
 
 function stubStrapi() {
   vi.stubGlobal(
@@ -49,9 +53,14 @@ function stubStrapi() {
     vi.fn(async (input: string, init?: RequestInit) => {
       const u = String(input);
       const body = init?.body ? JSON.parse(String(init.body)) : null;
-      if (u === 'http://strapi.test/api/site-reports') {
-        strapiSaves.push(body);
-        return new Response(JSON.stringify({ data: { id: 77 } }), { status: 200 });
+      if (u === 'http://strapi.test/graphql' && String(body.query).includes('createSiteReport(')) {
+        if (!schemaHasContext && 'context' in body.variables)
+          return new Response(
+            JSON.stringify({ errors: [{ message: 'Field "context" is not defined', extensions: { code: 'GRAPHQL_VALIDATION_FAILED' } }] }),
+            { status: 400 }
+          );
+        strapiSaves.push(body.variables);
+        return new Response(JSON.stringify({ data: { createSiteReport: { data: { id: '77' } } } }), { status: 200 });
       }
       if (u === 'http://strapi.test/graphql') {
         const uid = body.variables.uid;
@@ -71,13 +80,13 @@ function stubStrapi() {
   );
 }
 
-function event(body: Record<string, unknown>, opts: { uid?: string | false; ip?: string } = {}) {
+function event(body: Record<string, unknown>, opts: { uid?: string | false; ip?: string; internal?: boolean } = {}) {
   const eventFetch = vi.fn(async () => new Response('{}', { status: 200 }));
   return {
     ev: {
       request: new Request('http://localhost/api/report', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(opts.internal ? { [INTERNAL_HEADER]: getInternalSecret() } : {}) },
         body: JSON.stringify(body)
       }),
       fetch: eventFetch,
@@ -103,6 +112,8 @@ beforeEach(() => {
   graphqlCalls = [];
   telegramBodies = [];
   strapiSaves = [];
+  schemaHasContext = true;
+  resetReportLimits();
   renderProps.mockClear();
   mirrorSiteReport.mockClear();
   resetGuestConfirmationLimits();
@@ -257,15 +268,14 @@ describe('the report itself is unchanged', () => {
     const res = await POST(ev);
     expect(await res.json()).toEqual({ success: true, strapiId: 77 });
 
-    expect(strapiSaves[0].data).toMatchObject({
+    expect(strapiSaves[0]).toMatchObject({
       type: 'bug',
       description: SPAM,
       page: '/lev?mail=typed@example.com',
       userId: '12',
       userName: 'Dana',
       userEmail: 'typed@example.com',
-      lang: 'he',
-      status: 'new'
+      lang: 'he'
     });
     expect(mirrorSiteReport).toHaveBeenCalledTimes(1);
     expect(telegramBodies[0].text).toContain('#77');
@@ -279,5 +289,76 @@ describe('the report itself is unchanged', () => {
     const res = await POST(ev);
     expect(res.status).toBe(400);
     expect(eventFetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('who it is from, and how many', () => {
+  it('a userId in the body is a claim from outside, and an answer from the bot', async () => {
+    await POST(event({ type: 'bug', description: 'x', userId: '12' }).ev);
+    await POST(event({ type: 'bug', description: 'x', userId: '12' }, { internal: true }).ev);
+    expect(strapiSaves.map((s) => s.userId)).toEqual([null, '12']);
+  });
+
+  it('a member asks for an answer without naming an address', async () => {
+    const { ev, eventFetch } = event({ type: 'bug', description: 'x', reply: true }, { uid: '12' });
+    await POST(ev);
+    expect(strapiSaves[0].userEmail).toBe('owner@account.example');
+    expect(mails(eventFetch)[0].email).toBe('owner@account.example');
+  });
+
+  it('ten an hour from one place; the bot is not counted', async () => {
+    const statuses: number[] = [];
+    for (let i = 0; i < 11; i++) statuses.push((await POST(event({ type: 'bug', description: 'x' }).ev)).status);
+    expect(statuses.filter((s) => s === 200)).toHaveLength(10);
+    expect(statuses[10]).toBe(429);
+    expect((await POST(event({ type: 'bug', description: 'x' }, { internal: true }).ev)).status).toBe(200);
+  });
+
+  it('refuses a body no report has', async () => {
+    expect((await POST(event({ type: 'bug', description: 'x'.repeat(70_000) }).ev)).status).toBe(413);
+  });
+});
+
+describe('what happened on the page', () => {
+  const context = {
+    page: { route: '/(reg)/me' },
+    events: [
+      {
+        ago: 4,
+        kind: 'call',
+        method: 'POST',
+        path: '/api/action',
+        status: 400,
+        ms: 12,
+        op: 'createMashaabim',
+        fields: { name: 'missing', descrip: 'a secret someone wrote' },
+        code: 'VALIDATION_FAILED',
+        why: ['Missing required parameter: name'],
+        body: 'dana@example.com'
+      }
+    ],
+    cookies: 'jwt=1'
+  };
+
+  it('is cleaned again here, whatever the browser sent', async () => {
+    await POST(event({ type: 'bug', description: 'x', context }).ev);
+    const saved = JSON.stringify(strapiSaves[0].context);
+    expect(saved).toContain('createMashaabim');
+    for (const extra of ['dana', 'secret', 'cookies', 'jwt']) expect(saved).not.toContain(extra);
+    expect(Date.parse(strapiSaves[0].contextUntil) - Date.now()).toBeGreaterThan(89 * 86_400_000);
+  });
+
+  it('is enough on its own: the report is named by what failed', async () => {
+    const res = await POST(event({ type: 'bug', description: '', context }).ev);
+    expect(res.status).toBe(200);
+    expect(strapiSaves[0].description).toBe('createMashaabim 400 · VALIDATION_FAILED · Missing required parameter: name');
+  });
+
+  it('does not cost the report where the schema has no field for it yet', async () => {
+    schemaHasContext = false;
+    const res = await POST(event({ type: 'bug', description: 'words', context }).ev);
+    expect(await res.json()).toEqual({ success: true, strapiId: 77 });
+    expect(strapiSaves).toHaveLength(1);
+    expect(strapiSaves[0].description).toBe('words');
   });
 });

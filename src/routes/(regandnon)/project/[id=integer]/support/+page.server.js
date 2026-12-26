@@ -1,3 +1,4 @@
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { computeCoverage } from '$lib/revenue/computeCoverage';
 import { strapiClient } from '$lib/server/actions/index.js';
@@ -149,6 +150,8 @@ export const load = async ({ locals, params, fetch, depends }) => {
     available: true,
     members,
     projectData,
+    // Values and skills in the reader's language, for the first render.
+    vocab: await vocabFor({ source: [attrs.vallues, attrs.open_missions] }, locals.lang, fetch),
     coverage,
     stipendMissions,
     look

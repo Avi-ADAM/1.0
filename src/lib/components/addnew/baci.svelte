@@ -204,7 +204,7 @@
   });
 
   onMount(async () => {
-    // Read vallue options + existing project names through the secure proxy,
+    // Read the existing project names through the secure proxy,
     // which injects the JWT from the HttpOnly cookie (no token on the client).
     try {
       const res = await fetch('/api/send', {
@@ -214,42 +214,12 @@
       });
       const json = await res.json();
       if (!res.ok || !json?.data) throw json;
-      // Show each value in the reader's language. A value with no
-      // localization for that language would otherwise offer its raw
-      // English slug ("altroisem", "anarchy") inside a Hebrew list — and
-      // then carry that slug onto the rikma's public page — so those are
-      // dropped from the picker instead. English is the base language and
-      // always keeps the base name.
-      const rows = json.data.vallues.data ?? [];
-      vallues =
-        $lang === 'en'
-          ? rows
-          : rows
-              .map((v) => {
-                const loc = (v.attributes.localizations?.data ?? []).find(
-                  (l) => l.attributes?.locale === $lang
-                );
-                // No `locale` field yet (older API build) → fall back to
-                // the single localization row, which is what shipped before.
-                const only =
-                  v.attributes.localizations?.data?.length === 1 &&
-                  v.attributes.localizations.data[0].attributes?.locale == null
-                    ? v.attributes.localizations.data[0]
-                    : null;
-                const named = loc ?? only;
-                return named
-                  ? {
-                      ...v,
-                      attributes: {
-                        ...v.attributes,
-                        valueName: named.attributes.valueName
-                      }
-                    }
-                  : null;
-              })
-              .filter(Boolean);
       const runi = json.data.projects.data;
       run = runi.map((c) => c.attributes.projectName);
+      // The values themselves come from the catalog's own list, already named in
+      // the reader's language like in every other picker.
+      const list = await fetch(`/api/vocab/list?kind=vallues&lang=${$lang}`).then((r) => r.json());
+      vallues = list?.data ?? [];
     } catch (e) {
       console.warn('[baci] could not load the form data:', e);
     } finally {

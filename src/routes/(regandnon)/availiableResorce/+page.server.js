@@ -1,7 +1,6 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
-import { normalizeResourceCard } from '$lib/server/discovery/normalizeCards.js';
+import { resourceListing } from '$lib/server/discovery/listings.js';
 import { normalizeOpenMashaabim } from '$lib/server/map/normalizeMapItems.js';
-import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import { translateSurface, resourceCardGroups } from '$lib/server/translation/surfaces.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
@@ -16,10 +15,9 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
   let mapItems = [];
   try {
     const res = await sendToSer({}, '284discoverResources', 0, 0, !isReg, fetch);
-    const nodes = (res?.data?.openMashaabims?.data ?? []).filter(
-      (n) => !isHiddenProject(n?.attributes?.project?.data?.id)
-    );
-    resources = nodes.map(normalizeResourceCard).filter((r) => r !== null);
+    const listing = resourceListing(res?.data?.openMashaabims?.data);
+    const nodes = listing.nodes;
+    resources = listing.resources;
     mapItems = nodes.map(normalizeOpenMashaabim).filter((r) => r !== null);
   } catch (error) {
     console.error('Error loading resources directory:', error);
