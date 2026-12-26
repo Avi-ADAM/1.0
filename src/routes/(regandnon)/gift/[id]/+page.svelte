@@ -3,6 +3,8 @@
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import { jsonLdBody, productLd } from '$lib/seo/jsonLd.js';
+  import { oneLine } from '$lib/seo/shareMeta.js';
+  import { isJunkText } from '$lib/text/junkText';
   import { nameOf } from '$lib/translation/memberName';
   import { get } from 'svelte/store';
   import { isRtl, locale, t } from '$lib/translations';
@@ -186,7 +188,7 @@
   let image =
     data.alld?.pic?.data?.attributes?.url ||
     'https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png';
-  let description = data.alld?.desc || $t('pages.gift.gift');
+  let description = oneLine(data.alld?.desc) || $t('pages.gift.gift');
   let url = page.url.toString();
   /* The same facts the page shows, for an agent looking for a supplier
      (PLAN_CONCIERGE_AGENT_DISCOVERY A3). Not for what is hidden or archived. */
@@ -196,7 +198,7 @@
       ? productLd({
           name: data.alld.name,
           url: `https://www.1lev1.com/gift/${data.mId}`,
-          description: String(data.alld.desc ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500),
+          description: oneLine(data.alld.desc, 500),
           image: data.alld.pic?.data?.attributes?.url,
           price: byQuote ? null : (data.promo?.price ?? data.alld.price),
           currency: seller ? rikmaCurrency(seller) : data.personalSeller?.currency,
@@ -367,7 +369,7 @@
             <div
               class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 mb-6"
             >
-              {#if data.alld.desc}
+              {#if !isJunkText(data.alld.desc)}
                 <RichText outpot={data.alld.desc} editable={false} />
               {/if}
             </div>

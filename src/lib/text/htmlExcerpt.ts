@@ -1,3 +1,5 @@
+import { isJunkText, unescapeMarkup } from './junkText';
+
 /**
  * Plain-text excerpt of a tiptap/`descrip` HTML string, for card summaries.
  *
@@ -11,9 +13,7 @@
  */
 export function htmlExcerpt(html: unknown, max = 220): string {
   if (typeof html !== 'string') return '';
-  const raw = html.trim();
-  if (!raw || raw === 'null' || raw === 'undefined') return '';
-  const text = raw
+  const text = unescapeMarkup(html)
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
@@ -23,6 +23,6 @@ export function htmlExcerpt(html: unknown, max = 220): string {
     .replace(/&#39;/g, "'")
     .replace(/\s+/g, ' ')
     .trim();
-  if (!text) return '';
+  if (isJunkText(text)) return '';
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }

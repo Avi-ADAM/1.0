@@ -4,6 +4,7 @@
   import Money from '$lib/components/money/Money.svelte';
   import { isRtl, t as translate } from '$lib/translations';
   import RichText from '$lib/celim/ui/richText.svelte';
+  import { isJunkText } from '$lib/text/junkText';
   import { costAt, effectiveShape, hasGroupCurve, toBomLines, type CostShape } from '$lib/pooling/priceCurve';
   import { isEssenceOnly } from '$lib/pooling/bomPrice';
 
@@ -109,7 +110,7 @@
     {/if}
   </div>
 
-  {#if matanot.desc}
+  {#if !isJunkText(matanot.desc)}
     <div class="desc">
       <RichText outpot={matanot.desc} editable={false} />
     </div>

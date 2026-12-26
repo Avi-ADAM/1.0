@@ -10,7 +10,7 @@ import { priceTag, type PriceTag } from '$lib/products/priceTag';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { normalizeCode, DEFAULT_CURRENCY, type CurrencyCode } from '$lib/money/currencies.js';
 import { resolveLocation } from '../map/normalizeMapItems.js';
-import { isJunkText } from './publicListing.js';
+import { isJunkText, unescapeMarkup } from '$lib/text/junkText';
 
 type StrapiNode = { id: string | number; attributes?: Record<string, any> | null };
 
@@ -44,7 +44,7 @@ function picUrlOf(pic: any): string | null {
  */
 export function excerptOf(html: unknown, max = 220): string | null {
   if (typeof html !== 'string' || !html) return null;
-  const text = html
+  const text = unescapeMarkup(html)
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
