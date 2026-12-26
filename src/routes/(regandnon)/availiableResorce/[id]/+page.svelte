@@ -23,7 +23,7 @@
     import { askedPrice, countsUnits, cycleValue, resourcePeriods, resourceUnits, resourceValue, standingPrice } from '$lib/resources/value';
     import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
     import { fly } from 'svelte/transition';
-    import { Head } from 'svead';
+    import Head from '$lib/components/seo/Head.svelte';
     import { MultiSelect } from 'svelte-multiselect';
     import { find_skill_id } from '$lib/func/findSkillId.svelte';
     import Translated from '$lib/components/ui/Translated.svelte';

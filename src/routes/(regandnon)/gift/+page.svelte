@@ -7,7 +7,7 @@
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import { LAYER_COLORS, type MapItem, type MapLayer } from '$lib/map/discoveryTypes';
   import { t, isRtl, locale } from '$lib/translations';
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';

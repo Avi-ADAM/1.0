@@ -95,7 +95,7 @@
   //רוצה להתפרנס מהתשוקה.אהבה שלך
   //w*1.8 < h ? w : h > 639 ? w*0.8 : h
 
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { onMount } from 'svelte';
 

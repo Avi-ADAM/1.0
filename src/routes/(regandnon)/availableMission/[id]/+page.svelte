@@ -251,7 +251,7 @@
     applyBtn.focus({ preventScroll: true });
   });
   let wid = $state();
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';

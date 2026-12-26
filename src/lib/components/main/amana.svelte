@@ -24,7 +24,7 @@
   import { linkos } from '$lib/stores/linkos.js';
   import { useProgress } from '@threlte/extras';
   const { progress } = useProgress();
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import { track } from '$lib/analytics/track.js';
   import { page } from '$app/state';
 

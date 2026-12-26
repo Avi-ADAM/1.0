@@ -1,5 +1,6 @@
 <script>
   import { ShareButtons } from '@1lev1/svelte-share';
+  import qrcode from 'qrcode-generator';
   import website from '$lib/config/website';
   import { lang } from '$lib/stores/lang.js';
   import { t } from '$lib/translations';
@@ -49,6 +50,16 @@
     return `${clean}${clean.includes('?') ? '&' : '?'}lang=${$lang}`;
   });
 
+  // The library's own QR image comes from an outside service, which would be told
+  // every address somebody shares. Draw it here instead.
+  const buildQrUrl = (/** @type {string} */ url) => {
+    const qr = qrcode(0, 'M');
+    qr.addData(url, 'Byte');
+    qr.make();
+    const cell = 8;
+    return qr.createDataURL(cell, cell * 4);
+  };
+
   const shareTitle = $derived(title || $t('ui.share.defaultTitle'));
   const shareDesc = $derived(desc || $t('ui.share.defaultDesc'));
 </script>
@@ -69,6 +80,7 @@
       {related}
       {via}
       {size}
+      {buildQrUrl}
       lang={$lang === 'he' ? 'he' : 'en'}
     />
   </div>

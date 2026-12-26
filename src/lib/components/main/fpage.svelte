@@ -53,7 +53,7 @@
   import { lang } from '$lib/stores/lang';
   import { registerHref } from '$lib/nav/registerHref.js';
   import { seedShares, PALETTE } from '$lib/components/main/splitSeed.js';
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import { onMount } from 'svelte';
   import { browser } from '$app/env';
   import { track } from '$lib/analytics/track.js';

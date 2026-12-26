@@ -78,7 +78,7 @@ snap — רק בדסקטופ, ורק בכפוף ל‑`prefers-reduced-motion`.
 | "אין JSON‑LD" | היה `Organization` ב‑`app.html`. |
 | "אין hreflang" | היה ב‑`app.html` — אבל שבור (§2.2). |
 | "Sitemap מכיל 404ים" | נבדקו כל 20 הנתיבים — כולם מחזירים 200. |
-| **"אין canonical → כפילות מול `1lev1.vercel.app`"** | **`svead`'s `Head` פולט `<link rel="canonical">` מוחלט.** דף הבית וכל דפי הגילוי (`/project`, `/gift`, `/availableMission`, `/demand`, `/availiableResorce`, `/maagad`) כבר היו מכוסים, ולכן גם עותק ה‑vercel הצביע חזרה על `1lev1.com`. |
+| **"אין canonical → כפילות מול `1lev1.vercel.app`"** | **`Head` (`src/lib/components/seo/Head.svelte`) פולט `<link rel="canonical">` מוחלט.** דף הבית וכל דפי הגילוי (`/project`, `/gift`, `/availableMission`, `/demand`, `/availiableResorce`, `/maagad`) כבר היו מכוסים, ולכן גם עותק ה‑vercel הצביע חזרה על `1lev1.com`. |
 
 > אודיטים B ו‑C לא גלשו לאתר אלא קראו מטמון גוגל. הם ניתוח **מסר** טוב, לא אודיט טכני.
 
@@ -595,7 +595,7 @@ IntersectionObserver. הרווח כפול — לכן כדאי לעשות את ש
 
 ## 6. מה נשאר פתוח והחלטות שצריך לקבל
 
-1. **`/` מקבל canonical של `?lang=en` כשאין `Accept-Language`.** `svead` לוקח את
+1. **`/` מקבל canonical של `?lang=en` כשאין `Accept-Language`.** `Head` לוקח את
    `home.pageUrl`, שנגזר מהשפה שנפתרה. זו התנהגות שקדמה לשינוי והיא עקבית עם טבלת
    ה‑hreflang, אבל שווה החלטה: האם הכתובת החשופה `/` צריכה תמיד להיות canonical של
    עצמה. **לא נגעתי בזה** — זה משנה איזו גרסה נאנדקסת.

@@ -6,7 +6,7 @@
  * A page that declares no <title> inherits the homepage's (hooks.server.js
  * fills `%seoFallback%`), so in search results it reads as a second homepage —
  * in each of the site's languages. Which pages do so cannot be read off the
- * source (titles come from layouts, shared components and `svead`), so this
+ * source (titles come from layouts and shared components), so this
  * asks a running site: every static page of its sitemap, in every locale.
  *
  * Reports, per locale:
