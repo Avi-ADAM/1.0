@@ -193,6 +193,19 @@ export function resourceCardGroups(cards: unknown[]): Record<string, unknown[]> 
 }
 
 /**
+ * `/project/[id]/join` — one rikma's open board, after `joinBoard` flattened it:
+ * the same names and excerpts the two directories above render, so the same
+ * cache rows. It has no walker of its own because those two already fill it.
+ *
+ * @param board the board's attributes, `open_missions` and `open_mashaabims`
+ */
+export function joinBoardGroups(board: any): Record<string, unknown[]> {
+    const rows = (rel: any) =>
+        (rel?.data ?? []).map((n: any) => ({ id: n.id, name: n.attributes?.name, descrip: n.attributes?.descrip }));
+    return { openMission: rows(board?.open_missions), openMashaabim: rows(board?.open_mashaabims) };
+}
+
+/**
  * `/availiableResorce/[id]` — one requested resource's own page.
  *
  * Unlike a mission, a resource's `descrip` is rendered **as plain text** — the

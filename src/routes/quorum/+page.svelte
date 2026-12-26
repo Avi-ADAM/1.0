@@ -4,7 +4,7 @@
   // locale) so the whole folder can move to the thin repo when it gets its own
   // domain. See docs/tbd/PLAN_MARKETING_GLOBAL.md §10.
   import { onMount } from 'svelte';
-  import { Canvas } from '@threlte/core';
+  import Canvas from '$lib/components/three/SafeCanvas.svelte';
   import { locale } from '$lib/translations';
   import Scene from './Scene.svelte';
   import { copy, demoOffers } from './copy.js';

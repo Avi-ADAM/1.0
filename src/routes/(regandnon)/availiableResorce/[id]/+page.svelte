@@ -10,10 +10,11 @@
     import Share from '$lib/components/share/ShareLink.svelte';
     import { page } from '$app/state';
     import { lang } from '$lib/stores/lang.js';
-    import { t } from '$lib/translations';
+    import { t, locale } from '$lib/translations';
+    import { oneLine } from '$lib/seo/shareMeta.js';
+    import { registerHref } from '$lib/nav/registerHref.js';
   import Spinner from '$lib/celim/Spinner.svelte';
     import { goto } from '$app/navigation';
-    import { goToPath } from '$lib/func/goToPath';
     import { sendToSer } from '$lib/send/sendToSer.js';
     import { executeAction } from '$lib/client/actionClient';
     import { promptOpening } from '$lib/candidacy/openingPrompt';
@@ -64,15 +65,8 @@
     function hover(a) {}
 
     function reg() {
-        if ($lang == 'he') {
-            goto('/');
-        } else if ($lang == 'en') {
-            goToPath('/en');
-        } else if ($lang == 'ar') {
-            goToPath('/ar');
-        } else {
-            goto('/');
-        }
+        // To the signup, and back to this resource after it (signupFrom.js).
+        goto(registerHref($locale, `/availiableResorce/${page.params.id}`));
     }
     
     function login() {
@@ -251,7 +245,7 @@
 
     let title = 'This is Svead a Svelte Head Component';
     let image = `https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png`;
-    let description = page?.data.alld?.descrip || $t('pages.availResource.om');
+    let description = oneLine(page?.data.alld?.descrip) || $t('pages.availResource.om');
     let url = page.url.toString();
 
     const FALLBACK_LOGO = '/brand/icon-coin.svg';

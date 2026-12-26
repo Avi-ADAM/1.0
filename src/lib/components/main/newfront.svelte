@@ -6,7 +6,7 @@
   import Arrow from '$lib/celim/icons/arrow.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
   import Tile from '$lib/celim/tile.svelte';
-  import { Canvas } from '@threlte/core';
+  import Canvas from '$lib/components/three/SafeCanvas.svelte';
   import Scene from '$lib/components/Scene.svelte';
   import ResizeHandler from '$lib/components/ResizeHandler.svelte';
   import { useProgress } from '@threlte/extras';

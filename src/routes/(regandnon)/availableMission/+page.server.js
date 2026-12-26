@@ -2,7 +2,8 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { normalizeMissionCard, heCatalogOf } from '$lib/server/discovery/normalizeCards.js';
 import { normalizeOpenMission } from '$lib/server/map/normalizeMapItems.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
-import { groupIdentical, isPastEnd, openingKey } from '$lib/server/discovery/publicListing.js';
+import { isPastEnd } from '$lib/server/discovery/publicListing.js';
+import { missionListing } from '$lib/server/discovery/listings.js';
 import { translateSurface, missionCardGroups } from '$lib/server/translation/surfaces.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
@@ -27,10 +28,8 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
       (n) => !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
     );
     // Five copies of one opening are one card with five seats.
-    missions = groupIdentical(
-      nodes.map(normalizeMissionCard).filter((m) => m !== null),
-      (m) => openingKey(m.projectId, m.name, m.excerpt)
-    );
+    // The door's number on /join counts these same cards (listings.ts).
+    missions = missionListing(nodes, now).missions;
     mapItems = nodes.map(normalizeOpenMission).filter((m) => m !== null);
     // Skill and role chips speak the reader's language (Hebrew from Strapi's
     // own localization; the other non-English locales from the catalog, client

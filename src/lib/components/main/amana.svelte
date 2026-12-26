@@ -2,7 +2,7 @@
   import { SIGNUP_COUNTRIES, countryFromTyped } from '$lib/data/signupCountries.js';
   import { liUN } from '$lib/stores/liUN.js';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
-  import { Canvas } from '@threlte/core';
+  import Canvas from '$lib/components/three/SafeCanvas.svelte';
   import Scene from './globu.svelte';
   import { locale, t, isRtl} from '$lib/translations';
   import { loveMapUrl } from '$lib/i18n/loveMap.js';
