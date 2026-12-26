@@ -143,6 +143,8 @@ function applyCorsHeaders(headers, origin, request) {
   headers.set('Access-Control-Allow-Origin', origin);
   headers.set('Access-Control-Allow-Credentials', 'true');
   headers.append('Vary', 'Origin');
+  // Read by an error report, which names the server's lines of the failed call.
+  headers.append('Access-Control-Expose-Headers', 'x-request-id');
   if (request.method === 'OPTIONS') {
     headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     headers.set(
@@ -190,6 +192,8 @@ export async function handleFetch({ event, request, fetch }) {
 			// A sign-in is listed to its member by the browser it was made from.
 			const agent = event.request.headers.get('user-agent');
 			if (agent) request.headers.set('user-agent', agent);
+			// The call shares the id of the request it serves, so both are one search in the log.
+			if (event.locals?.reqId) request.headers.set('x-request-id', event.locals.reqId);
 		}
 	} catch (e) {
 		log.error('handleFetch: failed to route the internal API call', { err: e });

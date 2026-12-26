@@ -1,6 +1,8 @@
 <script lang="ts">
   import { tick, onMount } from 'svelte';
   import { goto } from '$app/navigation';
+  import { Bug } from '@lucide/svelte';
+  import { openReport } from '$lib/report/state.svelte';
   import { goToPath } from '$lib/func/goToPath';
   import { page } from '$app/state';
   import { browser, dev } from '$app/env';
@@ -301,6 +303,15 @@
     </div>
 
     <div class="header-actions">
+      <!-- The bot's floating button, which carries this elsewhere, is not on this page. -->
+      <button
+        class="action-btn"
+        onclick={() => openReport('menu')}
+        title={$t('report.bot.hint')}
+      >
+        <Bug size={16} aria-hidden="true" />
+        <span class="action-label">{$t('report.open')}</span>
+      </button>
       <button
         class="action-btn"
         onclick={clearChat}

@@ -27,7 +27,8 @@ import { readToolset } from '../plugins/installs.js';
 import { pluginOfAction } from '$lib/plugins/builtin';
 import { isPluginOn } from '$lib/plugins/toolset';
 import type { RealtimeBroadcaster } from '../realtime/broadcaster.js';
-import { acting } from '../dataLayer/actor';
+import { acting, actor } from '../dataLayer/actor';
+import { reasonText } from './reasonText.js';
 
 // Import to trigger action registration
 import './configs/index.js';
@@ -70,20 +71,26 @@ export interface ILogger {
 class ActionLogger implements ILogger {
   private log = createLogger({ action: true });
 
+  /** The id of the request this action runs in, so its line and the request's are found together. */
+  private withRequest(data: any): any {
+    const reqId = actor().request;
+    return reqId ? { reqId, ...data } : data;
+  }
+
   info(message: string, data?: any): void {
-    this.log.info(message, data);
+    this.log.info(message, this.withRequest(data));
   }
 
   warn(message: string, data?: any): void {
-    this.log.warn(message, data);
+    this.log.warn(message, this.withRequest(data));
   }
 
   error(message: string, data?: any): void {
-    this.log.error(message, data);
+    this.log.error(message, this.withRequest(data));
   }
 
   debug(message: string, data?: any): void {
-    this.log.debug(message, data);
+    this.log.debug(message, this.withRequest(data));
   }
 }
 
@@ -567,7 +574,7 @@ export class ActionService {
           userId: context.userId,
           errorCode: error.code,
           errorMessage: error.message,
-          errorDetails: error.details,
+          reason: reasonText(error.details),
           executionTime: `${executionTime}ms`,
           timestamp: new Date().toISOString()
         });

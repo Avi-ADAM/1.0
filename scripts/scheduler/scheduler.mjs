@@ -306,6 +306,21 @@ const JOBS = [
     }
   },
   {
+    name: 'reports',
+    description: 'error reports — add the server lines, delete attachments after 90 days',
+    // PLAN_REPORTS §4.3, D-R6. The lines reach the log store a little after the
+    // report does, so a run finds what the previous one was too early for.
+    path: `/api/cron/reports?key=${encodeURIComponent(CRON_SECRET)}`,
+    timeoutMs: num('SCHEDULER_REPORTS_TIMEOUT_SECONDS', 120) * 1000,
+    due(now, state) {
+      if (!CRON_SECRET) return null;
+      const every = num('SCHEDULER_REPORTS_MINUTES', 30) * 60 * 1000;
+      if (!state.lastSuccess) return 'never run on this box';
+      const since = now.getTime() - Date.parse(state.lastSuccess);
+      return since >= every ? `${Math.round(since / 60000)}m since the last run` : null;
+    }
+  },
+  {
     name: 'growth-active',
     description: 'Growth Agent — joined → activeProvider from the rikma’s own activity',
     // PLAN_GROWTH_AGENT §10.4. Reads three totals per business that created a

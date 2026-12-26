@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Politique de confidentialité",
     "title": "Vos informations, et ce que nous en faisons",
-    "updated": "Dernière mise à jour : 17 décembre 2026",
+    "updated": "Dernière mise à jour : 25 décembre 2026",
     "lede": "1lev1 repose sur le consentement entre associés. La même règle s’applique à vos informations : elles servent à faire fonctionner vos partenariats, elles sont montrées aux personnes avec qui vous travaillez, et elles ne sont pas vendues."
   },
   "short": {
@@ -29,7 +29,8 @@
     "li3": "Ce que vous créez sur la plateforme : rikmas, missions, tâches, ressources, produits, votes, messages de discussion, souhaits, et fichiers que vous importez dans la bibliothèque d’une rikma.",
     "li4": "Registres de travail et d’argent : heures enregistrées avec un minuteur, leurs approbations, ventes, partages des bénéfices et parts. Ce sont des registres que vous tenez avec vos associés.",
     "li5": "Données techniques : adresse IP, type de navigateur et d’appareil, et journaux du serveur. Les visites de pages sont comptées avec des statistiques agrégées qui ne construisent pas de profil de vous.",
-    "li6": "Si vous les activez : un jeton de notifications push, et les clés publiques des appareils que vous associez à votre compte."
+    "li6": "Si vous les activez : un jeton de notifications push, et les clés publiques des appareils que vous associez à votre compte.",
+    "li7": "Si vous signalez un problème : ce que vous avez écrit et, sauf si vous avez décoché la case, au plus les 10 dernières minutes sur le site : noms des pages, des actions et des champs, codes d’erreur, version du navigateur et relevés du serveur pour ces mêmes actions. Ce que vous avez saisi dans les champs n’est pas inclus. La pièce jointe est supprimée après 90 jours. Séparément, une erreur survenue dans votre navigateur nous est envoyée d’elle-même en une ligne, sans texte et sans rien qui vous identifie."
   },
   "agents": {
     "title": "Assistants IA et API",

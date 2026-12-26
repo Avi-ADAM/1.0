@@ -1,0 +1,62 @@
+{
+  "open": "Report",
+  "error": {
+    "missing": "Still needed: {{fields}}",
+    "invalid": "Worth another look: {{fields}}",
+    "form": "Something in the form was not accepted. You can check it and try again.",
+    "server": "That didn't work, and the fault is on our side. You can try again in a moment.",
+    "offline": "There is no connection right now. What you filled in is still here.",
+    "signedOut": "Your sign-in has expired. Sign in again to carry on from here.",
+    "changed": "That wasn't possible. Something may have changed in the meantime."
+  },
+  "fields": {
+    "name": "name",
+    "description": "description",
+    "price": "price",
+    "amount": "amount",
+    "hours": "hours",
+    "rate": "rate",
+    "start": "start date",
+    "end": "end date",
+    "kind": "type",
+    "quantity": "quantity",
+    "place": "place",
+    "responseTime": "response time",
+    "reason": "reason",
+    "email": "email",
+    "link": "link",
+    "text": "text"
+  },
+  "bot": {
+    "hint": "Help and reports",
+    "trouble": "Something didn't work? You can report it here",
+    "bug": "Something isn't working",
+    "idea": "An idea or a message"
+  },
+  "dialog": {
+    "menuTitle": "What is it about?",
+    "bugTitle": "Something isn't working",
+    "ideaTitle": "An idea or a message to the team",
+    "close": "Close",
+    "whatLabel": "What happened? What should have happened?",
+    "ideaLabel": "What would you like us to know?",
+    "optional": "optional",
+    "attach": "Attach what happened on this page",
+    "preview": "Show what will be sent ({{count}})",
+    "empty": "Nothing from the last few minutes to attach.",
+    "attachNote": "This sends the names of actions and fields, error codes and your browser's version, together with the server's records of the same actions. What you typed is not sent. Only the people who handle reports see it, and the attachment is deleted after 90 days.",
+    "replyMe": "You can reply to me by email",
+    "replyGuest": "Your email, if you'd like a reply",
+    "emailLabel": "Email address",
+    "emailInvalid": "That doesn't look like an email address",
+    "send": "Send",
+    "sending": "Sending…",
+    "sentTitle": "Your report arrived, thank you",
+    "sentNumber": "Report number: {{number}}",
+    "sentBody": "It reached the people who look after the site.",
+    "done": "Done",
+    "needWords": "A few words would help us understand",
+    "tooMany": "Several reports were sent in a short time. You can try again in an hour.",
+    "failed": "The report was not sent. Your text is still here, and you can try again."
+  }
+}

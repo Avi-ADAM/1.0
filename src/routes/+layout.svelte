@@ -24,7 +24,7 @@ onMessage(messaging, (payload) => {
   import { onMount } from 'svelte';
   import { locale, isRtl, t } from '$lib/translations';
   import { dirOf } from '$lib/translations/dir.js';
-  import { goto, beforeNavigate, invalidate } from '$app/navigation';
+  import { goto, afterNavigate, beforeNavigate, invalidate } from '$app/navigation';
   import { goToPath } from '$lib/func/goToPath';
   import { startSwReadCache, tellSwOwner } from '$lib/offline/swBridge';
   import { navigating, page } from '$app/state';
@@ -51,6 +51,8 @@ onMessage(messaging, (payload) => {
   import { MoneyState, provideMoney, ensureRates } from '$lib/money/context.svelte';
   import { ensureVocab } from '$lib/translation/vocab.svelte';
   import { syncWebMcp } from '$lib/webmcp/sync';
+  import ReportHost from '$lib/components/report/ReportHost.svelte';
+  import { keepPage } from '$lib/report/trail';
 
   /**
    * @typedef {Object} Props
@@ -111,6 +113,8 @@ onMessage(messaging, (payload) => {
     if (data?.loggedIn) void import('$lib/auth/account').then((a) => a.keepSession());
   });
   beforeNavigate(() => tellSwOwner());
+  // Which pages came before an error, for a report the person may send ($lib/report/trail).
+  afterNavigate(({ to }) => keepPage(to?.route.id, /** @type {Record<string, string>} */ (to?.params ?? {})));
 
   // WebMCP (PLAN_WEBMCP): the tools this page offers a browser agent. A no-op
   // unless the browser has document.modelContext and the server has WEBMCP on.
@@ -371,6 +375,9 @@ onMessage(messaging, (payload) => {
   {/if}
   {#if !story}
     <Bot {data} />
+  {/if}
+  {#if !kiosk}
+    <ReportHost signedIn={!!data?.loggedIn} />
   {/if}
   {#if data?.loggedIn}
     <TimeEditorDialog />

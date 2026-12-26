@@ -19,6 +19,7 @@ import { env } from '$env/dynamic/private';
 // hook: ActionService imports that hook *dynamically*, so the chain
 // dispatch → siteReportMirror → actions/index has no back-edge at module init.
 import { actionService, strapiClient } from '$lib/server/actions/index.js';
+import { SITE_ORIGIN } from '$lib/rikmaAddress/rikmaUrl.js';
 import type { ActionContext } from '$lib/server/actions/types.js';
 import {
   DEFAULT_CENTRAL_PROJECT_ID,
@@ -107,9 +108,8 @@ export async function mirrorSiteReport(args: {
   reportId: string | number;
   adminToken: string;
   fetch: typeof globalThis.fetch;
-  origin?: string;
 }): Promise<string | null> {
-  const { report, reportId, adminToken, fetch: fetchFn, origin } = args;
+  const { report, reportId, adminToken, fetch: fetchFn } = args;
   if (reportId == null || reportId === '') return null;
 
   const projectId = centralProjectId();
@@ -120,7 +120,8 @@ export async function mirrorSiteReport(args: {
     report,
     reportId,
     projectId,
-    link: report.page ? (origin ? `${origin}${report.page}` : report.page) : null,
+    // The report's own page: what was attached is there, and the page it is about is in the text.
+    link: `${SITE_ORIGIN}/reports/${reportId}`,
     ...routing()
   });
 

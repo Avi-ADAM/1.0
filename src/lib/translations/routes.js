@@ -43,6 +43,8 @@ export const ROUTED = {
     // The public "about the agreement" page (PLAN_EN_READINESS stage 5.1):
     // one long-form page, its own namespace, routed to that page alone.
     about: at('/about'),
+    // The reports' page, for whoever handles them (PLAN_REPORTS §6.3).
+    reportDesk: at('/reports'),
     onboard: at('/onboard'),
     // "Supplier in a minute" (docs/inprogress/PLAN_SUPPLIER_GROWTH.md SG1): the guest door.
     supplierJoin: at('/join'),
