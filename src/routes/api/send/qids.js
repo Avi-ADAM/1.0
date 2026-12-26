@@ -19884,7 +19884,7 @@ ${PROMO_DECISION_FIELDS}
   // ($lib/server/worldwide.ts). Each read stands alone, for the same reason.
   // `worldwideReady` matches nobody: it only tells whether the fields are there.
   'worldwideReady': `query WorldwideReady {
-    usersPermissionsUsers(filters: { id: { eq: 0 } }, pagination: { limit: 1 }) {
+    usersPermissionsUsers(sort: "id", filters: { id: { eq: 0 } }, pagination: { limit: 1 }) {
       data { id attributes { worldwideVersion worldwideAt worldwideLang } }
     }
   }`,
