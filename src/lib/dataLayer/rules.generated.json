@@ -29,6 +29,66 @@
     "provider": {"r":1},
     "cipher": {"r":1}
   },
+  "api::amana-answer.amana-answer": {
+    "key": {"r":1,"u":1},
+    "voter": {"r":1},
+    "text": {"k":"manyToOne"},
+    "intention": {"k":"manyToOne"},
+    "proposal": {"k":"manyToOne"},
+    "saying": {"k":"manyToOne"},
+    "because": {"e":["defence","other"]},
+    "place": {"k":"manyToOne"}
+  },
+  "api::amana-intention.amana-intention": {
+    "key": {"r":1,"u":1},
+    "clause": {"min":1}
+  },
+  "api::amana-proposal.amana-proposal": {
+    "kind": {"r":1,"e":["swap","drop","add","whole"]},
+    "sameMeaning": {"d":false,"r":1},
+    "base": {"k":"manyToOne"},
+    "intention": {"k":"manyToOne"},
+    "lang": {"r":1},
+    "candidateText": {"k":"manyToOne"},
+    "candidateVersion": {"k":"manyToOne"},
+    "state": {"d":"waiting","r":1,"e":["waiting","open","accepted","declined","hidden"]}
+  },
+  "api::amana-saying.amana-saying": {
+    "key": {"r":1,"u":1},
+    "kind": {"r":1,"e":["ready","personal","quote"]},
+    "lang": {"r":1},
+    "words": {"r":1},
+    "about": {"k":"manyToMany"},
+    "disagrees": {"k":"manyToMany"},
+    "original": {"k":"manyToOne"},
+    "state": {"d":"private","r":1,"e":["private","waiting","shown","hidden"]}
+  },
+  "api::amana-signature.amana-signature": {
+    "key": {"r":1,"u":1},
+    "signer": {"k":"manyToOne"},
+    "name": {"r":1,"hi":80},
+    "text": {"k":"manyToOne"},
+    "saying": {"k":"manyToOne"},
+    "signedAt": {"r":1},
+    "endedBy": {"e":["withdrawn","newer"]}
+  },
+  "api::amana-text.amana-text": {
+    "key": {"r":1,"u":1},
+    "version": {"k":"manyToOne"},
+    "lang": {"r":1},
+    "parts": {"r":1},
+    "text": {"r":1},
+    "state": {"d":"candidate","r":1,"e":["candidate","current","past"]},
+    "source": {"d":"machine","r":1,"e":["machine","person"]}
+  },
+  "api::amana-version.amana-version": {
+    "key": {"r":1,"u":1},
+    "clause": {"r":1,"min":1},
+    "number": {"min":1},
+    "intentions": {"k":"manyToMany"},
+    "previous": {"k":"manyToOne"},
+    "state": {"d":"candidate","r":1,"e":["candidate","current","past"]}
+  },
   "api::api-key.api-key": {
     "users_permissions_user": {"k":"manyToOne","b":1,"inv":"api_key_order"},
     "project": {"k":"manyToOne","b":1,"inv":"api_key_order"},
