@@ -15,8 +15,29 @@
   } from '$lib/concierge/regIntent.js';
   import { readGuestDraft } from '$lib/concierge/wishDraft.js';
 
-  /** @type {{ data: { offerAgreement?: boolean } }} */
+  /** @type {{ data: { offerAgreement?: boolean, worldwide?: import('$lib/server/worldwide.js').WorldwideOutcome } }} */
   let { data } = $props();
+
+  /** What became of the worldwide agreement (+page.server.js), or the offer of it. */
+  let amana = $derived.by(() => {
+    if (data?.worldwide === 'both')
+      return { title: 'declaration.worldwide.bothTitle', text: 'declaration.worldwide.bothText', link: '' };
+    if (data?.worldwide === 'saved')
+      return {
+        title: 'declaration.worldwide.savedTitle',
+        text: 'declaration.worldwide.savedText',
+        link: 'declaration.worldwide.fullLink'
+      };
+    if (data?.worldwide === 'failed')
+      return {
+        title: 'declaration.worldwide.failedTitle',
+        text: 'declaration.worldwide.failedText',
+        link: 'declaration.worldwide.fullLink'
+      };
+    if (data?.offerAgreement)
+      return { title: 'declaration.amanaTitle', text: 'declaration.amanaText', link: 'declaration.amanaLink' };
+    return null;
+  });
 
   let email = $state('');
   let resent = $state(false);
@@ -150,16 +171,18 @@
       >
     </div>
 
-    {#if data?.offerAgreement}
+    {#if amana}
       <aside class="amana" aria-labelledby="amana-title">
-        <h2 id="amana-title">{$t('declaration.amanaTitle')}</h2>
-        <p>{$t('declaration.amanaText')}</p>
-        <a
-          href="https://agreement.1lev1.com/hascama?lang={$locale}"
-          target="_blank"
-          rel="noopener"
-          onclick={() => track('agreement_out', { from: 'after_signup' })}>{$t('declaration.amanaLink')}</a
-        >
+        <h2 id="amana-title">{$t(amana.title)}</h2>
+        <p>{$t(amana.text)}</p>
+        {#if amana.link}
+          <a
+            href="https://agreement.1lev1.com/hascama?lang={$locale}"
+            target="_blank"
+            rel="noopener"
+            onclick={() => track('agreement_out', { from: 'after_signup' })}>{$t(amana.link)}</a
+          >
+        {/if}
       </aside>
     {/if}
   </div>

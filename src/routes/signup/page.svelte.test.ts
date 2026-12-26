@@ -7,6 +7,7 @@ import { render, fireEvent } from '@testing-library/svelte';
 import { readable } from 'svelte/store';
 import { tick } from 'svelte';
 import { DECLARATION_VERSION } from '$lib/declaration/version.js';
+import { WORLDWIDE_VERSION } from '$lib/declaration/worldwide.js';
 import he from '$lib/translations/he/declaration.json';
 
 const { pageState, submit, track } = vi.hoisted(() => ({
@@ -104,6 +105,47 @@ describe('/signup', () => {
     const at = parts.map((p) => text.indexOf(p));
     expect(at.every((i) => i >= 0)).toBe(true);
     expect([...at].sort((a, b) => a - b)).toEqual(at);
+  });
+
+  it('offers the worldwide agreement after the declaration, unticked, and says what the button agrees to', async () => {
+    const { q } = await filled({ data: { ...data, worldwideOffer: true } });
+    await press();
+    const box = q<HTMLInputElement>('.declaration-step input[type="checkbox"]');
+    expect(box.checked).toBe(false);
+    expect(box.form).toBe(q('form'));
+    const text = q('.scroll').textContent!.replace(/\s+/g, ' ');
+    expect(text.indexOf(he.worldwide.join)).toBeGreaterThan(text.indexOf(he.mutual));
+    expect(text.indexOf(he.confirm)).toBeGreaterThan(text.indexOf(he.worldwide.join));
+    expect(q('#worldwide-text').textContent!.trim()).toBe(he.worldwide.text.replace('{{name}}', '<img src=x> דנה'));
+
+    const says = () => q('[role="status"]').textContent!.replaceAll('\u2060', '').trim();
+    const sent = () => new FormData(q<HTMLFormElement>('form'));
+    expect(says()).toBe(he.worldwide.onlyHere);
+    expect([sent().get('worldwideAsked'), sent().get('worldwide')]).toEqual(['he', null]);
+    await fireEvent.click(box);
+    expect(says()).toBe(he.worldwide.both);
+    expect(sent().get('worldwide')).toBe(WORLDWIDE_VERSION);
+  });
+
+  it('shows it as signed to whoever signed it, with the whole declaration still to confirm', async () => {
+    const signed = { email: 'dana@x.co', at: '2026-12-20T10:00:00.000Z' };
+    const { q } = await filled({ data: { ...data, signed, worldwideOffer: true } });
+    expect(q('.received').textContent).toContain(he.worldwide.receivedTitle);
+    await press();
+    expect(q('.declaration-step input[type="checkbox"]')).toBeNull();
+    const text = q('.scroll').textContent!.replace(/\s+/g, ' ');
+    expect(text.indexOf(he.worldwide.yours)).toBeLessThan(text.indexOf(he.worldTitle));
+    for (const part of [he.hereIntro, he.silence.text, he.hard, he.mutual]) expect(text).toContain(part);
+    expect(q('[role="status"]').textContent!.replaceAll('\u2060', '').trim()).toBe(he.worldwide.already);
+    expect(q<HTMLButtonElement>('.declaration-confirm').value).toBe(DECLARATION_VERSION);
+
+    // Another email than the one they signed with: the signature will not be
+    // tied, so the choice is open again.
+    pageState.set({});
+    await fireEvent.input(q('#email'), { target: { value: 'other@x.co' } });
+    expect(q('#signed-email').textContent!.trim()).toBe(he.worldwide.otherEmail);
+    await press();
+    expect(q('.declaration-step input[type="checkbox"]')).not.toBeNull();
   });
 
   it('sends the form from the declaration, and returns to a detail that was refused', async () => {

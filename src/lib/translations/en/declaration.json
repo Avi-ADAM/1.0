@@ -41,5 +41,31 @@
   "amanaLink": "Read the worldwide agreement",
   "memberTitle": "A new wording for our agreement",
   "memberIntro": "The 1💗1 agreement has been reworded. Every new account opens with it, and so that the promise is mutual it is shown once to you as well.",
-  "later": "Later"
+  "later": "Later",
+  "worldwide": {
+    "title": "And in the whole world",
+    "join": "Join the worldwide agreement too",
+    "text": "I, {{name}}, do not want to harm any person. No authority, value, goal, faith, money or interest will make me harm a person or coerce them by force. My way is mutual agreement.",
+    "why": "We would be very glad to see it in your declaration too. It is a choice, and you can sign up to 1💗1 without it.",
+    "whyMember": "We would be very glad to see it in your declaration too. It is a choice, and your 1💗1 account does not depend on it.",
+    "onlyHere": "Pressing this agrees to: the 1💗1 declaration only.",
+    "both": "Pressing this agrees to: the 1💗1 declaration and the worldwide agreement.",
+    "already": "Pressing this agrees to: the 1💗1 declaration. The worldwide agreement is already signed.",
+    "yours": "The worldwide agreement is already yours",
+    "points": "No harm, no coercion, mutual agreement.",
+    "signedAt": "Signed on the agreement site, {{date}}",
+    "addedAt": "Added to your declaration, {{date}}",
+    "left": "What is left is to agree on how things work here, on 1💗1:",
+    "receivedTitle": "Your signature on the agreement has arrived.",
+    "received": "A few account details are left, and then the agreement on how things work here.",
+    "sameEmail": "The email you signed with. With another email, the account opens without the signature.",
+    "otherEmail": "This is not the email you signed the agreement with, so the account will open without the signature.",
+    "savedTitle": "Your declaration and the worldwide agreement are saved",
+    "savedText": "The worldwide agreement also has a full version. It speaks of police and armies, on the day everyone feels safe.",
+    "fullLink": "Read the full agreement",
+    "bothTitle": "Both agreements are in your account",
+    "bothText": "The worldwide agreement from the agreement site, and the 1💗1 declaration. All that is left is to confirm your email.",
+    "failedTitle": "The worldwide agreement was not saved",
+    "failedText": "Your account is open and the 1💗1 declaration is saved. You can also join the worldwide agreement on its own site."
+  }
 }

@@ -1,7 +1,9 @@
 import { redirect } from '@sveltejs/kit';
 import { DEFAULT_REDIRECT, safeRedirectTarget } from '$lib/auth/redirectTarget.js';
 import { DECLARATION_VERSION } from '$lib/declaration/version.js';
+import { joinsWorldwide } from '$lib/declaration/worldwide.js';
 import { recordDeclaration, settleDeclaration } from '$lib/server/declaration.js';
+import { recordWorldwide, worldwideOf } from '$lib/server/worldwide.js';
 
 /**
  * The declaration, shown once to a member whose account opened before this
@@ -25,9 +27,13 @@ function memberId({ locals, url }) {
   return String(locals.uid);
 }
 
-export function load({ locals, url, cookies }) {
-  memberId({ locals, url });
-  return { name: cookies.get('un') || locals.un || '', from: wayBack(url) };
+export async function load({ locals, url, cookies, fetch }) {
+  const uid = memberId({ locals, url });
+  return {
+    name: cookies.get('un') || locals.un || '',
+    from: wayBack(url),
+    worldwide: await worldwideOf(uid, fetch)
+  };
 }
 
 export const actions = {
@@ -38,6 +44,8 @@ export const actions = {
     if (data.get('version') !== DECLARATION_VERSION) return { stale: true };
     const lang = locals.lang || cookies.get('lang') || 'he';
     settleDeclaration(cookies, url, uid, await recordDeclaration({ uid, lang }, fetch));
+    const readIn = String(data.get('worldwideAsked') || '');
+    if (joinsWorldwide(data.get('worldwide'), readIn)) await recordWorldwide({ uid, lang: readIn }, fetch);
     redirect(303, wayBack(url));
   },
   later: ({ locals, url, cookies }) => {

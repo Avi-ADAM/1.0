@@ -55,6 +55,7 @@
 | מסמך | מה נשאר |
 | - | - |
 | [PLAN_AMANA_BASE](./inprogress/PLAN_AMANA_BASE.md) | הבסיס המשותף של האמנה והמשפט האישי. בנוי, כבוי עד `AMANA_SECRET`, ממתין ל-deploy. ה-AI לא נוסה מול מודל אמיתי |
+| [PLAN_AMANA_IN_SIGNUP](./inprogress/PLAN_AMANA_IN_SIGNUP.md) | ההצהרה של 1💗1 נשארת התנאי להרשמה, ובסופה תיבה ריקה שמוסיפה את ההסכמה העולמית מבחירה. מי שבאו מאתר האמנה רואים אותה חתומה. בנוי, התיבה מוסתרת עד **שלושה שדות ב-Strapi** (§7), וכרגע רק בעברית |
 | [PLAN_NEGOTIATION_EVERYWHERE](./inprogress/PLAN_NEGOTIATION_EVERYWHERE.md) | N0–N3 בנויים (`counterDecision`, `check:no-veto`), N5 חלקי. נשארו N4 (כסף) ו-N6 (מוצר חדש, מועד פגישה) |
 | [PLAN_TIMEGRAMA](./inprogress/PLAN_TIMEGRAMA.md) | שלבים 0, 1, 4 הושלמו; השאר פתוח |
 | [TIMEGRAMA_REMINDERS](./inprogress/TIMEGRAMA_REMINDERS.md) | R1–R3 בנויים. נשארו R4 (תזכורת לפני שהשעון פג) ו-R5 |
@@ -164,7 +165,6 @@
 | - | - |
 | [PLAN_ONE_HOME](./tbd/PLAN_ONE_HOME.md) | איחוד הדפים האישיים: בית אחד (`/hub`), והלב הוא "הצג הכול" שלו. מפרט את P4 ו-P6 של PLAN_INNER_PAGES. ההחלטות התקבלו (§8), השלב הראשון עוד לא התחיל |
 | [PLAN_STRANGER_REVIEW](./tbd/PLAN_STRANGER_REVIEW.md) | מה עוצר אדם זר בדפים החיצוניים של 1lev1 ושל האמנה, ומה מחליטים: שתיקה ושותפים (הוכרע), אישור שעות, נוסח סעיף 1 של האמנה, איך הציבור מוצא אותו והסדר לתרגום אחד, הוכחה, משפט הפתיחה. **D-S10 (שעות) קודם למיזוג של PR 151** |
-| [PLAN_AMANA_IN_SIGNUP](./tbd/PLAN_AMANA_IN_SIGNUP.md) | ההצהרה של 1💗1 נשארת התנאי להרשמה, מילה במילה, ובסופה תיבה ריקה שמוסיפה את ההסכמה העולמית מבחירה. מי שבאו מאתר האמנה הם המצב ההפוך: ההסכמה העולמית כבר חתומה, ונשארה ההצהרה. מעוצב, **מחכה לאישור** (§9) |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |
 | [PLAN_DEADLOCK_PREVENTION](./tbd/PLAN_DEADLOCK_PREVENTION.md) | livelock במו"מ ונקודות הסכמה |

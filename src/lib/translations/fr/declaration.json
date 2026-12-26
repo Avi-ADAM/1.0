@@ -41,5 +41,31 @@
   "amanaLink": "Lire l’accord mondial",
   "memberTitle": "Une nouvelle formulation de notre accord",
   "memberIntro": "L’accord de 1💗1 a été reformulé. Chaque nouveau compte s’ouvre avec lui et, pour que la promesse soit mutuelle, il vous est aussi présenté une fois.",
-  "later": "Plus tard"
+  "later": "Plus tard",
+  "worldwide": {
+    "title": "Et dans le monde entier",
+    "join": "Rejoindre aussi l’accord mondial",
+    "text": "Moi, {{name}}, je ne veux faire de mal à personne. Aucune autorité, aucune valeur, aucun but, aucune croyance, aucun argent, aucun intérêt ne m’amènera à faire du mal à une personne ou à la contraindre par la force. Ma voie est l’accord mutuel.",
+    "why": "Nous serions très heureux qu’il fasse aussi partie de votre déclaration. C’est un choix, et vous pouvez vous inscrire sur 1💗1 sans lui.",
+    "whyMember": "Nous serions très heureux qu’il fasse aussi partie de votre déclaration. C’est un choix, et votre compte 1💗1 n’en dépend pas.",
+    "onlyHere": "En appuyant, vous acceptez : la déclaration de 1💗1 seulement.",
+    "both": "En appuyant, vous acceptez : la déclaration de 1💗1 et l’accord mondial.",
+    "already": "En appuyant, vous acceptez : la déclaration de 1💗1. L’accord mondial est déjà signé.",
+    "yours": "L’accord mondial est déjà le vôtre",
+    "points": "Ne pas faire de mal, ne pas contraindre, accord mutuel.",
+    "signedAt": "Signé sur le site de l’accord, {{date}}",
+    "addedAt": "Ajouté à votre déclaration, {{date}}",
+    "left": "Il reste à s’accorder sur la façon de faire ici, sur 1💗1 :",
+    "receivedTitle": "Votre signature de l’accord est bien arrivée.",
+    "received": "Il reste les informations du compte, puis l’accord sur la façon de faire ici.",
+    "sameEmail": "L’e-mail avec lequel vous avez signé. Avec un autre e-mail, le compte s’ouvrira sans la signature.",
+    "otherEmail": "Ce n’est pas l’e-mail avec lequel vous avez signé l’accord : le compte s’ouvrira donc sans la signature.",
+    "savedTitle": "Votre déclaration et l’accord mondial sont enregistrés",
+    "savedText": "L’accord mondial a aussi une version complète. Elle parle de la police et des armées, le jour où tout le monde se sentira en sécurité.",
+    "fullLink": "Lire l’accord complet",
+    "bothTitle": "Les deux accords sont dans votre compte",
+    "bothText": "L’accord mondial, depuis le site de l’accord, et la déclaration de 1💗1. Il ne reste qu’à confirmer votre e-mail.",
+    "failedTitle": "L’accord mondial n’a pas été enregistré",
+    "failedText": "Votre compte est ouvert et la déclaration de 1💗1 est enregistrée. Vous pouvez aussi rejoindre l’accord mondial sur son propre site."
+  }
 }

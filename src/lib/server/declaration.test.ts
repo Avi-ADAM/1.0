@@ -5,6 +5,7 @@ import { DECLARATION_VERSION } from '$lib/declaration/version.js';
 const sendToSer = vi.fn();
 vi.mock('$lib/send/sendToSer.js', () => ({ sendToSer: (...args: unknown[]) => sendToSer(...args) }));
 
+import { WORLDWIDE_VERSION } from '$lib/declaration/worldwide.js';
 import { needsDeclaration, resetDeclarationPause } from './declaration';
 import { actions, load } from '../../routes/declaration/+page.server.js';
 import { load as regLayout } from '../../routes/(reg)/+layout.server.js';
@@ -102,10 +103,26 @@ describe('/declaration', () => {
   };
   const where = (p: Promise<unknown>) => p.then((r) => r, (x: any) => x.location);
 
-  it('is for a signed-in member', () => {
+  it('is for a signed-in member', async () => {
     const { e } = event('/lev');
-    expect(() => load({ ...e, locals: {} })).toThrow(expect.objectContaining({ status: 303 }));
-    expect(load(e)).toEqual({ name: '', from: '/lev' });
+    await expect(load({ ...e, locals: {} })).rejects.toMatchObject({ status: 303 });
+    expect(await load(e)).toEqual({ name: '', from: '/lev', worldwide: null });
+  });
+
+  it('adds the worldwide agreement only when it was ticked, in a language that has it', async () => {
+    const STORED = { data: { updateUsersPermissionsUser: { data: { id: '7' } } } };
+    const joined = async (body: Record<string, string>) => {
+      sendToSer.mockReset().mockResolvedValue(STORED);
+      const { e } = event('/lev', { version: DECLARATION_VERSION, ...body });
+      expect(await where(actions.confirm(e))).toBe('/lev');
+      return sendToSer.mock.calls.filter((c) => c[1] === 'worldwideJoin').map((c) => c[0]);
+    };
+    expect(await joined({ worldwideAsked: 'he' })).toEqual([]);
+    expect(await joined({ worldwideAsked: 'he', worldwide: '2020-01-01' })).toEqual([]);
+    expect(await joined({ worldwideAsked: 'en', worldwide: WORLDWIDE_VERSION })).toEqual([]);
+    expect(await joined({ worldwideAsked: 'he', worldwide: WORLDWIDE_VERSION })).toEqual([
+      expect.objectContaining({ uid: '7', version: WORLDWIDE_VERSION, lang: 'he' })
+    ]);
   });
 
   it('keeps the confirmation and goes on', async () => {

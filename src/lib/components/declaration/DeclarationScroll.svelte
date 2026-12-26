@@ -8,12 +8,39 @@
    * brings (the one button). The look follows the agreement site's deed:
    * parchment, a gold edge, a scribal hand for the titles and a wax seal.
    *
+   * One thing in it is a choice, the worldwide agreement, and `worldwide` says
+   * where this person stands with it: `offer` adds it after the declaration's
+   * last sentence with an empty checkbox, and `signed` shows it at the top, so
+   * what is left to agree to is how things work here. The line under the button
+   * always says what pressing it agrees to.
+   *
    * The name is someone's input, so it is placed as text, never as HTML.
    */
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { hasWorldwideText } from '$lib/declaration/worldwide.js';
+  import WorldwideClause from './WorldwideClause.svelte';
+  import WorldwideSigned from './WorldwideSigned.svelte';
 
-  /** @type {{ name: string, headingId?: string, children?: import('svelte').Snippet }} */
-  let { name, headingId = 'declaration-title', children } = $props();
+  /**
+   * `form`: the id of the form the checkbox belongs to, when the scroll is not
+   * inside it. `member`: the account is open already.
+   *
+   * @type {{
+   *   name: string,
+   *   headingId?: string,
+   *   worldwide?: import('$lib/server/worldwide.js').Worldwide,
+   *   form?: string,
+   *   member?: boolean,
+   *   children?: import('svelte').Snippet
+   * }}
+   */
+  let { name, headingId = 'declaration-title', worldwide = null, form, member = false, children } = $props();
+
+  let joining = $state(false);
+  let offered = $derived(worldwide?.state === 'offer' && hasWorldwideText($locale));
+  let agreesTo = $derived(
+    worldwide?.state === 'signed' ? 'already' : !offered ? '' : joining ? 'both' : 'onlyHere'
+  );
 
   /** Stands where the name goes, so the sentence can be split around it. */
   const HERE = '\u0001';
@@ -26,6 +53,10 @@
   <span class="rod" aria-hidden="true"></span>
   <div class="sheet">
     <h1 id={headingId} tabindex="-1">{$t('declaration.title')}</h1>
+
+    {#if worldwide?.state === 'signed'}
+      <WorldwideSigned at={worldwide.at} here={worldwide.here} />
+    {/if}
 
     <section>
       <h2>{$t('declaration.worldTitle')}</h2>
@@ -49,6 +80,10 @@
 
     <p class="mutual">{$t('declaration.mutual')}</p>
 
+    {#if offered}
+      <WorldwideClause {name} {form} {member} bind:joining />
+    {/if}
+
     <div class="close">
       <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
         <defs>
@@ -71,6 +106,12 @@
         <text x="89" y="67" text-anchor="middle" fill="#ffe3f0" font-size="22" font-family="Bellefair, serif">1</text>
       </svg>
       {@render children?.()}
+      {#if agreesTo}
+        <!-- `\u2060` keeps the site's name on one line. Without scripts it could not follow the box. -->
+        <p class="agrees needs-js" role="status">
+          {$t(`declaration.worldwide.${agreesTo}`).replaceAll('1💗1', '1\u2060💗\u20601')}
+        </p>
+      {/if}
     </div>
   </div>
   <span class="rod" aria-hidden="true"></span>
@@ -181,6 +222,15 @@
     align-items: center;
     gap: 14px;
     margin-top: 20px;
+  }
+  .agrees {
+    font-family: 'Heebo', 'Bellefair', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #4f3a1c;
+    text-align: center;
+    text-wrap: balance;
   }
   .seal {
     width: 84px;

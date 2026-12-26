@@ -627,5 +627,8 @@ export const READ_QIDS = [
   "timelineMissionByProposal",
   "typingNameFor",
   "valueNoticeSeenFor",
-  "wishGuestView"
+  "wishGuestView",
+  "worldwideFor",
+  "worldwideReady",
+  "worldwideSignature"
 ];

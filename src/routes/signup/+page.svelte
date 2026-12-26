@@ -6,6 +6,7 @@
   import { page } from '$app/state';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import DeclarationScroll from '$lib/components/declaration/DeclarationScroll.svelte';
+  import WaxCheck from '$lib/components/declaration/WaxCheck.svelte';
   import JourneyStrip from '$lib/components/onboard/JourneyStrip.svelte';
   import Plaque from '$lib/components/onboard/Plaque.svelte';
   import LangSwitch from '$lib/components/onboard/LangSwitch.svelte';
@@ -50,6 +51,19 @@
 
   /** Came to order something: three steps, not the six of the onboarding. */
   let short = $derived(data.concierge || data.meetings);
+  /**
+   * The worldwide agreement in the declaration. Signed on its own site: shown as
+   * theirs, for as long as the email is the one they signed with. Anyone else
+   * gets the empty checkbox.
+   */
+  let signed = $derived(!!data.signed && email.trim().toLowerCase() === data.signed.email);
+  let worldwide = $derived(
+    signed
+      ? /** @type {const} */ ({ state: 'signed', at: data.signed.at, here: false })
+      : data.worldwideOffer
+        ? /** @type {const} */ ({ state: 'offer' })
+        : null
+  );
   /** Which way in, for the funnel (PLAN_CONVERSION_FUNNEL M2). */
   let door = $derived(data.agent ? 'agent' : data.concierge ? 'concierge' : data.meetings ? 'meetings' : 'main');
 
@@ -193,6 +207,15 @@
 
       <div class="glass-card details" hidden={onDeclaration}>
         <div class="signup-lang-row" dir="ltr"><LangSwitch /></div>
+        {#if data.signed}
+          <div class="received" role="note">
+            <WaxCheck size={40} />
+            <p>
+              <strong>{$t('declaration.worldwide.receivedTitle')}</strong>
+              {$t('declaration.worldwide.received')}
+            </p>
+          </div>
+        {/if}
         {#if data.agent}
           <p class="note" role="note">
             {$t('home.amana.agent.banner')}
@@ -243,12 +266,18 @@
                 dir="ltr"
                 required
                 aria-invalid={FIELD[errorKey] === 'email' || undefined}
-                aria-describedby={errorText ? 'signup-error' : undefined}
+                aria-describedby={[errorText && 'signup-error', data.signed && 'signed-email'].filter(Boolean).join(' ') ||
+                  undefined}
               />
               {#if emailValid}
                 <span class="input-icon" aria-hidden="true">✓</span>
               {/if}
             </div>
+            {#if data.signed}
+              <p class="hint" id="signed-email">
+                {$t(`declaration.worldwide.${signed ? 'sameEmail' : 'otherEmail'}`)}
+              </p>
+            {/if}
           </div>
 
           <div class="field">
@@ -316,7 +345,7 @@
       </div>
 
       <div class="declaration-step" hidden={!onDeclaration}>
-        <DeclarationScroll name={displayName.trim()}>
+        <DeclarationScroll name={displayName.trim()} {worldwide}>
           {#if onDeclaration}{@render refusal()}{/if}
           <button type="submit" name="declaration" value={DECLARATION_VERSION} class="declaration-confirm" disabled={loading}>
             {loading ? $t('reg.signup.wait') : $t('declaration.confirm')}
@@ -377,6 +406,34 @@
     font-size: 14px;
     line-height: 1.5;
     text-align: center;
+  }
+  /* The signature they came with, before anything is asked of them. */
+  .received {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 360px;
+    padding: 12px 14px;
+    border: 1.5px solid #b3005a;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #4f3a1c;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: start;
+  }
+  .received p {
+    margin: 0;
+  }
+  .received strong {
+    color: #8f0047;
+  }
+  .hint {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: #6b4e00;
   }
   .input-wrap {
     position: relative;

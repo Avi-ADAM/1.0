@@ -6,7 +6,9 @@ import { extendedIdOf, extendedRowOf } from '$lib/server/assistant/extendedSigna
 import { signupCookieOptions } from '$lib/server/signupCookies.js';
 import { keepSignupParams, sendMemberOn } from '$lib/server/signupEntry.js';
 import { recordDeclaration, settleDeclaration } from '$lib/server/declaration.js';
+import { canKeepWorldwide, recordWorldwide, setWorldwideOutcome } from '$lib/server/worldwide.js';
 import { isCurrentDeclaration } from '$lib/declaration/version.js';
+import { joinsWorldwide } from '$lib/declaration/worldwide.js';
 import { EVENT_SIGNUP_COOKIE } from '$lib/server/events/signupCookie.js';
 import { REG_NEXT_COOKIE, setAgentIntent } from '$lib/concierge/regIntent.js';
 import { isMeetingsUrl } from '$lib/auth/redirectTarget.js';
@@ -17,9 +19,12 @@ import { isMeetingsUrl } from '$lib/auth/redirectTarget.js';
  * (the action refuses without it), and which wording was confirmed is kept with
  * the account ($lib/server/declaration.ts).
  *
- * The worldwide agreement on agreement.1lev1.com is not a step here. Whoever
- * signed it first arrives with `fpval`, the id of their signature, and the
- * action ties it to the account when the email matches.
+ * The worldwide agreement is a choice inside that screen, never a condition: an
+ * empty checkbox at the end of the declaration ($lib/server/worldwide.ts).
+ * Whoever signed it first, on agreement.1lev1.com, is the other way round. They
+ * arrive with `fpval`, the id of their signature: the screen shows it as signed,
+ * the declaration is still theirs to confirm, and the action ties the signature
+ * to the account when the email matches.
  */
 export async function load({ cookies, url, fetch, locals }) {
   const opts = signupCookieOptions(url);
@@ -88,14 +93,21 @@ export async function load({ cookies, url, fetch, locals }) {
     }
   }
 
+  const email = agent?.email || cookies.get('email') || '';
+  const [signature, worldwideOffer] = await Promise.all([
+    signatureOf(cookies.get('fpval') || fromUrl || '', email, fetch),
+    canKeepWorldwide(fetch)
+  ]);
+
   return {
     ...keepSignupParams({ url, cookies, agent: !!agent }),
     agent,
     agentExpired: !!agentToken && !agent,
-    prefill: {
-      name: agent?.name || cookies.get('un') || '',
-      email: agent?.email || cookies.get('email') || ''
-    },
+    prefill: { name: agent?.name || cookies.get('un') || '', email },
+    // Signed the worldwide agreement with this very email. The page shows it as
+    // signed for as long as the email stays the one it was signed with.
+    signed: signature?.full ? { email: signature.email, at: signature.at } : null,
+    worldwideOffer,
     // Came from meetings.1lev1.com and will be sent back there after the email
     // confirmation (see /confirm-email): word the screen for that. The cookie
     // is httpOnly, so it is read here and not in the page.
@@ -109,17 +121,27 @@ export async function load({ cookies, url, fetch, locals }) {
  * else's yet. Anything else opens the account without it, because the
  * agreement is a choice and not a condition.
  *
+ * `full`: the agreement itself, and not only the short line that signing up here
+ * used to ask for.
+ *
  * @param {string} id
  * @param {string} email
  * @param {typeof globalThis.fetch} fetch
+ * @returns {Promise<{ id: string, email: string, full: boolean, at: string | null } | null>}
  */
-async function signatureFor(id, email, fetch) {
+async function signatureOf(id, email, fetch) {
   const signatureId = extendedIdOf(id);
-  if (!signatureId) return null;
-  const row = extendedRowOf(
-    await sendToSer({ id: signatureId }, '386getChezinForAgentSign', 0, 0, true, fetch).catch(() => null)
-  );
-  return row?.email && row.email.trim().toLowerCase() === email && !row.userId ? signatureId : null;
+  const mine = email.trim().toLowerCase();
+  if (!signatureId || !mine) return null;
+  let res = null;
+  try {
+    res = await sendToSer({ id: signatureId }, '386getChezinForAgentSign', 0, 0, true, fetch);
+  } catch {
+    // Not reached: the account opens without it.
+  }
+  const row = extendedRowOf(res);
+  if (row?.email?.trim().toLowerCase() !== mine || row.userId) return null;
+  return { id: signatureId, email: mine, full: row.fullAgreement === true, at: row.createdAt };
 }
 
 /**
@@ -160,6 +182,11 @@ export const actions = {
       return refuse('declaration');
     }
 
+    // The agreement they signed on its own site, before an agent's row can take
+    // the cookie's place. The form posts back to this same URL, so the ?fp=/&con=
+    // fallback from load() is still available if the cookie never stuck.
+    const found = await signatureOf(cookies.get('fpval') || url.searchParams.get('fp') || '', email, fetch);
+
     // Prepared by the person's agent: what it prepared is claimed through a
     // signatory row tied to it. When that does not work out the account still
     // opens; only the prepared draft is not waiting in it.
@@ -180,18 +207,15 @@ export const actions = {
       }
     }
 
-    // The form posts back to this same URL, so the ?fp=/&con= fallback from
-    // load() is still available if the cookie never stuck.
     let countries = /** @type {string[]} */ ([]);
-    if (!signature) {
-      signature = await signatureFor(cookies.get('fpval') || url.searchParams.get('fp') || '', email, fetch);
-      if (signature) {
-        countries = (cookies.get('country') || url.searchParams.get('con') || '')
-          .split(',')
-          .map((id) => id.trim())
-          .filter(Boolean);
-      }
+    if (!signature && found) {
+      signature = found.id;
+      countries = (cookies.get('country') || url.searchParams.get('con') || '')
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean);
     }
+    const signedThere = !!found?.full && signature === found.id;
 
     try {
       const registerBody = /** @type {Record<string, unknown>} */ ({
@@ -259,6 +283,20 @@ export const actions = {
       // must not turn that into an error (see declaration.ts).
       const uid = String(user.id);
       settleDeclaration(cookies, url, uid, await recordDeclaration({ uid, lang }, fetch));
+
+      // The choice inside it, in the language it was read in. A box ticked in an
+      // older wording joins nothing, and the mail screen says it was not kept.
+      const ticked = data.has('worldwide');
+      const readIn = String(data.get('worldwideAsked') || '');
+      const kept =
+        ticked &&
+        joinsWorldwide(data.get('worldwide'), readIn) &&
+        (await recordWorldwide({ uid, lang: readIn }, fetch));
+      setWorldwideOutcome(
+        cookies,
+        url,
+        signedThere ? 'both' : kept ? 'saved' : ticked ? 'failed' : readIn ? 'skipped' : 'none'
+      );
 
       // If the user arrived from an email-bound meeting invitation
       // (?invite=<token>), import that meeting into the new account.

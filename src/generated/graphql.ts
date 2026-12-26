@@ -25101,6 +25101,9 @@ export type UsersPermissionsUser = {
   wants?: Maybe<WantRelationResponseCollection>;
   welcom_tops?: Maybe<WelcomTopRelationResponseCollection>;
   work_ways?: Maybe<WorkWayRelationResponseCollection>;
+  worldwideAt?: Maybe<Scalars['DateTime']['output']>;
+  worldwideLang?: Maybe<Scalars['String']['output']>;
+  worldwideVersion?: Maybe<Scalars['String']['output']>;
   zohars?: Maybe<ZoharRelationResponseCollection>;
 };
 
@@ -25938,6 +25941,9 @@ export type UsersPermissionsUserFiltersInput = {
   wants?: InputMaybe<WantFiltersInput>;
   welcom_tops?: InputMaybe<WelcomTopFiltersInput>;
   work_ways?: InputMaybe<WorkWayFiltersInput>;
+  worldwideAt?: InputMaybe<DateTimeFilterInput>;
+  worldwideLang?: InputMaybe<StringFilterInput>;
+  worldwideVersion?: InputMaybe<StringFilterInput>;
   zohars?: InputMaybe<ZoharFiltersInput>;
 };
 
@@ -26094,6 +26100,9 @@ export type UsersPermissionsUserInput = {
   wants?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   welcom_tops?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   work_ways?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  worldwideAt?: InputMaybe<Scalars['DateTime']['input']>;
+  worldwideLang?: InputMaybe<Scalars['String']['input']>;
+  worldwideVersion?: InputMaybe<Scalars['String']['input']>;
   zohars?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
 };
 

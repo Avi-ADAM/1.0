@@ -12,7 +12,10 @@ vi.mock('$lib/server/importInvitedMeeting.js', () => ({
   importInvitedMeeting: (...args: unknown[]) => importInvitedMeeting(...args)
 }));
 
+import { WORLDWIDE_VERSION } from '$lib/declaration/worldwide.js';
+import { resetWorldwideReady } from '$lib/server/worldwide.js';
 import { actions, load } from './+page.server.js';
+import { load as checkEmail } from './check-email/+page.server.js';
 
 const row = (over: Record<string, unknown> = {}, userId: string | null = null) => ({
   data: {
@@ -22,6 +25,7 @@ const row = (over: Record<string, unknown> = {}, userId: string | null = null) =
         attributes: {
           email: 'dana@x.co',
           fullAgreement: true,
+          createdAt: '2026-12-20T10:00:00.000Z',
           users_permissions_user: { data: userId ? { id: userId } : null },
           ...over
         }
@@ -37,6 +41,11 @@ function jarOf(jar: Record<string, string>) {
 }
 
 describe('/signup load', () => {
+  beforeEach(() => {
+    sendToSer.mockReset();
+    resetWorldwideReady();
+  });
+
   const run = (jar: Record<string, string>, query = '', locals = {}, fetchImpl = vi.fn()) =>
     load({
       url: new URL(`https://www.1lev1.com/signup${query}`),
@@ -47,9 +56,30 @@ describe('/signup load', () => {
 
   it('opens for a visitor who signed nothing, with no detour', async () => {
     const data = await run({});
-    expect(data).toMatchObject({ concierge: false, track: null, agent: null, meetings: false });
+    expect(data).toMatchObject({ concierge: false, track: null, agent: null, meetings: false, signed: null });
     expect(data.prefill).toEqual({ name: '', email: '' });
-    expect(sendToSer).not.toHaveBeenCalled();
+    expect(sendToSer.mock.calls.map((c) => c[1])).toEqual(['worldwideReady']);
+  });
+
+  it('offers the worldwide agreement only when the choice can be kept', async () => {
+    expect((await run({})).worldwideOffer).toBe(false);
+    resetWorldwideReady();
+    sendToSer.mockResolvedValue({ data: { usersPermissionsUsers: { data: [] } } });
+    expect((await run({})).worldwideOffer).toBe(true);
+  });
+
+  it('knows who signed on the agreement site, by the id and the email together', async () => {
+    const signed = async (r: unknown, jar: Record<string, string> = { email: 'Dana@x.co' }) => {
+      sendToSer.mockImplementation(async (_v: unknown, qid: string) => (qid === '386getChezinForAgentSign' ? r : null));
+      return (await run({ ...jar }, '?fp=838')).signed;
+    };
+    expect(await signed(row())).toEqual({ email: 'dana@x.co', at: '2026-12-20T10:00:00.000Z' });
+    // Someone else's id, no email to compare, already held by an account, or the
+    // short line that signing up here used to ask for.
+    expect(await signed(row({ email: 'else@x.co' }))).toBeNull();
+    expect(await signed(row(), {})).toBeNull();
+    expect(await signed(row({}, '7'))).toBeNull();
+    expect(await signed(row({ fullAgreement: false }))).toBeNull();
   });
 
   it('fills in what a signatory of the worldwide agreement arrives with', async () => {
@@ -171,6 +201,43 @@ describe('/signup action', () => {
       expect(sent).not.toHaveProperty('chezin');
       expect(sent).not.toHaveProperty('cuntries');
     }
+  });
+
+  it('keeps the worldwide agreement when it was ticked, and never without', async () => {
+    const answer = (worldwide: unknown, chezin: unknown = null) =>
+      sendToSer.mockImplementation(async (_v: unknown, qid: string) =>
+        qid === 'worldwideJoin' ? worldwide : qid === '386getChezinForAgentSign' ? chezin : STORED
+      );
+    const outcome = async (fields: Record<string, string>, jar: Record<string, string> = {}) => {
+      sendToSer.mockClear();
+      expect((await post(fields, jar)).location).toBe('/signup/check-email');
+      const joined = sendToSer.mock.calls.filter((c) => c[1] === 'worldwideJoin').map((c) => c[0]);
+      return { joined, ...checkEmail({ cookies: jarOf(jar) } as never) };
+    };
+    const ticked = { worldwideAsked: 'he', worldwide: WORLDWIDE_VERSION };
+
+    answer(STORED);
+    expect(await outcome(ticked)).toEqual({
+      joined: [expect.objectContaining({ uid: '51', version: WORLDWIDE_VERSION, lang: 'he' })],
+      worldwide: 'saved',
+      offerAgreement: false
+    });
+    // Left empty: nothing is kept, and it is not offered again on the next screen.
+    expect(await outcome({ worldwideAsked: 'he' })).toEqual({ joined: [], worldwide: 'skipped', offerAgreement: false });
+    // Not asked on the way: offered there, as before.
+    expect(await outcome({})).toEqual({ joined: [], worldwide: 'none', offerAgreement: true });
+    // An older wording, or one in a language that has no approved text.
+    for (const fields of [{ ...ticked, worldwide: '2020-01-01' }, { ...ticked, worldwideAsked: 'en' }]) {
+      expect(await outcome(fields)).toMatchObject({ joined: [], worldwide: 'failed' });
+    }
+    // The account opens when the choice could not be stored, and the screen says so.
+    answer({ errors: [{ message: 'Field "worldwideVersion" is not defined' }] });
+    expect(await outcome(ticked)).toMatchObject({ worldwide: 'failed' });
+
+    // Signed on the agreement site: the account still needs the declaration.
+    answer(STORED, row());
+    expect(await outcome({}, { fpval: '838' })).toMatchObject({ joined: [], worldwide: 'both', offerAgreement: false });
+    expect((await post({ declaration: '' }, { fpval: '838' })).refused).toBe('declaration');
   });
 
   it('says which detail is missing, and gives the name and email back but never the password', async () => {

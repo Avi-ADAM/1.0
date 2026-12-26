@@ -41,5 +41,31 @@
   "amanaLink": "Leer el acuerdo mundial",
   "memberTitle": "Una nueva redacción de nuestro acuerdo",
   "memberIntro": "Hemos vuelto a redactar el acuerdo de 1💗1. Cada cuenta nueva se abre con él y, para que la promesa sea mutua, también se te muestra a ti una vez.",
-  "later": "Más tarde"
+  "later": "Más tarde",
+  "worldwide": {
+    "title": "Y en el mundo entero",
+    "join": "Unirme también al acuerdo mundial",
+    "text": "Yo, {{name}}, no quiero hacer daño a ninguna persona. Ninguna autoridad, valor, meta, creencia, dinero o interés hará que dañe a una persona o que la obligue por la fuerza. Mi camino es el acuerdo mutuo.",
+    "why": "Nos alegraría mucho que también forme parte de tu declaración. Es una elección, y puedes registrarte en 1💗1 sin él.",
+    "whyMember": "Nos alegraría mucho que también forme parte de tu declaración. Es una elección, y tu cuenta de 1💗1 no depende de él.",
+    "onlyHere": "Al pulsar aceptas: solo la declaración de 1💗1.",
+    "both": "Al pulsar aceptas: la declaración de 1💗1 y el acuerdo mundial.",
+    "already": "Al pulsar aceptas: la declaración de 1💗1. El acuerdo mundial ya está firmado.",
+    "yours": "El acuerdo mundial ya es tuyo",
+    "points": "No dañar, no obligar, acuerdo mutuo.",
+    "signedAt": "Firmado en el sitio del acuerdo, {{date}}",
+    "addedAt": "Añadido a tu declaración, {{date}}",
+    "left": "Falta acordar cómo funcionan las cosas aquí, en 1💗1:",
+    "receivedTitle": "Tu firma del acuerdo ha llegado.",
+    "received": "Faltan los datos de la cuenta y, después, el acuerdo sobre cómo funcionan las cosas aquí.",
+    "sameEmail": "El correo con el que firmaste. Con otro correo, la cuenta se abrirá sin la firma.",
+    "otherEmail": "Este no es el correo con el que firmaste el acuerdo, así que la cuenta se abrirá sin la firma.",
+    "savedTitle": "Tu declaración y el acuerdo mundial están guardados",
+    "savedText": "El acuerdo mundial también tiene una versión completa. Habla de la policía y los ejércitos, el día en que todos se sientan seguros.",
+    "fullLink": "Leer el acuerdo completo",
+    "bothTitle": "Los dos acuerdos están en tu cuenta",
+    "bothText": "El acuerdo mundial, del sitio del acuerdo, y la declaración de 1💗1. Solo falta confirmar tu correo.",
+    "failedTitle": "El acuerdo mundial no se guardó",
+    "failedText": "Tu cuenta está abierta y la declaración de 1💗1 está guardada. También puedes unirte al acuerdo mundial en su propio sitio."
+  }
 }

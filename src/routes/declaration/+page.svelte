@@ -8,7 +8,7 @@
   import { track } from '$lib/analytics/track.js';
   import { DECLARATION_VERSION } from '$lib/declaration/version.js';
 
-  /** @type {{ data: { name: string, from: string } }} */
+  /** @type {{ data: { name: string, from: string, worldwide: import('$lib/server/worldwide.js').Worldwide } }} */
   let { data } = $props();
 
   /** Naming an action replaces the page's query, so the way back is named again. */
@@ -33,6 +33,8 @@
 <svelte:head>
   <title>{$t('declaration.pageTitle')}</title>
   <meta name="robots" content="noindex" />
+  <!-- What the button agrees to follows the checkbox; without scripts it cannot. -->
+  <noscript><style>.needs-js { display: none !important; }</style></noscript>
 </svelte:head>
 
 <div class="onboard-root">
@@ -43,8 +45,8 @@
       <p>{$t('declaration.memberIntro')}</p>
     </div>
 
-    <DeclarationScroll name={data.name}>
-      <form method="POST" action="?/confirm&from={from}" use:enhance={sending('confirm')}>
+    <DeclarationScroll name={data.name} worldwide={data.worldwide} form="declaration-form" member>
+      <form id="declaration-form" method="POST" action="?/confirm&from={from}" use:enhance={sending('confirm')}>
         <input type="hidden" name="version" value={DECLARATION_VERSION} />
         <button type="submit" class="declaration-confirm" disabled={loading}>{$t('declaration.confirm')}</button>
       </form>

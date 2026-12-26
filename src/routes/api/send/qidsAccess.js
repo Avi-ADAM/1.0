@@ -1187,6 +1187,11 @@ export const qidsAccess = {
   // The personal declaration. Server-only: a client must not write that someone agreed.
   'declarationFor': { allow: ['serviceAdmin'] }, // $lib/server/declaration, with locals.uid
   'declarationConfirm': { allow: ['serviceAdmin'] }, // same; the uid of a new account, or locals.uid
+  // The worldwide agreement beside it. Server-only for the same reason.
+  'worldwideReady': { allow: ['serviceAdmin'] }, // $lib/server/worldwide; matches no user
+  'worldwideFor': { allow: ['serviceAdmin'] }, // same, with locals.uid
+  'worldwideSignature': { allow: ['serviceAdmin'] }, // same, with locals.uid
+  'worldwideJoin': { allow: ['serviceAdmin'] }, // same; the uid of a new account, or locals.uid
   'nameScriptsFor': { allow: ['serviceAdmin'] }, // /me/settings loader, with locals.uid
   'mcpPartnerTerms': { allow: ['serviceAdmin'] }, // MCP findPartnersTool step 1; catalogue ids only, no people
   'mcpFindPartners': { allow: ['serviceAdmin'] }, // MCP findPartnersTool; names only of the opted-in

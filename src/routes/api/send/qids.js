@@ -19880,6 +19880,31 @@ ${PROMO_DECISION_FIELDS}
       data { id }
     }
   }`,
+  // The worldwide agreement, added to the declaration by choice
+  // ($lib/server/worldwide.ts). Each read stands alone, for the same reason.
+  // `worldwideReady` matches nobody: it only tells whether the fields are there.
+  'worldwideReady': `query WorldwideReady {
+    usersPermissionsUsers(filters: { id: { eq: 0 } }, pagination: { limit: 1 }) {
+      data { id attributes { worldwideVersion worldwideAt worldwideLang } }
+    }
+  }`,
+  'worldwideFor': `query WorldwideFor($uid: ID!) {
+    usersPermissionsUser(id: $uid) { data { id attributes { worldwideVersion worldwideAt } } }
+  }`,
+  'worldwideSignature': `query WorldwideSignature($uid: ID!) {
+    usersPermissionsUser(id: $uid) {
+      data { id attributes { chezin { data { id attributes { fullAgreement createdAt } } } } }
+    }
+  }`,
+  'worldwideJoin': `mutation WorldwideJoin($uid: ID!, $version: String, $at: DateTime, $lang: String) {
+    updateUsersPermissionsUser(id: $uid, data: {
+      worldwideVersion: $version
+      worldwideAt: $at
+      worldwideLang: $lang
+    }) {
+      data { id }
+    }
+  }`,
   // A member's own spelling of their name per script (PLAN_UGC_TRANSLATION §18).
   // Separate from meProfile for the same reason as findableByAgentsFor: until
   // the fields are deployed this read fails alone, and /me/settings hides the
