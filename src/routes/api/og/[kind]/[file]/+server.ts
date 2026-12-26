@@ -21,7 +21,7 @@ import { ogLang, type OgLang } from '$lib/server/og/labels.js';
 import { isSitePage, pluginCopy, siteCopy, SITE_PAGE_PATH } from '$lib/server/og/sitePages.js';
 import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
 import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
-import { renderCardPng } from '$lib/server/og/render.js';
+import { renderCard } from '$lib/server/og/render.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { guestMayOpenWish } from '$lib/server/wish/guestView.js';
 import { strapiClient } from '$lib/server/actions/index.js';
@@ -58,13 +58,13 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
     const page = /^([a-z]{1,20})\.png$/.exec(params.file)?.[1] ?? '';
     if (!isSitePage(page)) throw error(404, 'Not found');
     // Fixed words from the translation files: the same card until a deploy.
-    return pngResponse(await renderCardPng(siteCard(siteCopy(page, lang), SITE_PAGE_PATH[page], lang)), true);
+    return pngResponse(await renderCard(siteCard(siteCopy(page, lang), SITE_PAGE_PATH[page], lang)), true);
   }
 
   if (kind === 'plugin') {
     const copy = pluginCopy(/^([a-z0-9-]{1,40})\.png$/.exec(params.file)?.[1] ?? '', lang);
     if (!copy) throw error(404, 'Not found');
-    return pngResponse(await renderCardPng(pluginCard(copy, lang)), true);
+    return pngResponse(await renderCard(pluginCard(copy, lang)), true);
   }
 
   if (kind === 'plan') {
@@ -73,7 +73,7 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
     const plan = await openPlan(key, {}, { strapi: strapiClient, fetch }).catch(() => null);
     const tr = serverTranslator(lang);
     const card = siteCard({ kicker: tr('wishPlan.page.kicker'), title: plan?.view.title || tr('wishPlan.page.kicker'), sub: plan ? missingLine(plan.view, tr) : '' }, '/plan', lang);
-    return pngResponse(await renderCardPng(card), !!plan, true);
+    return pngResponse(await renderCard(card), !!plan, true);
   }
 
   const m = /^(\d{1,12})\.png$/.exec(params.file);
@@ -102,10 +102,10 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
   const found = !!tree;
   if (!tree) tree = genericCard(lang, kind);
 
-  return pngResponse(await renderCardPng(tree), found, kind === 'wish');
+  return pngResponse(await renderCard(tree), found, kind === 'wish');
 };
 
-function pngResponse(png: Buffer, found: boolean, closable = false): Response {
+function pngResponse({ png, complete }: { png: Buffer; complete: boolean }, found: boolean, closable = false): Response {
   // A fresh Uint8Array over an ArrayBuffer: Node's Buffer is typed over
   // ArrayBufferLike, which the Fetch BodyInit type does not accept.
   const body = new Uint8Array(png);
@@ -118,7 +118,8 @@ function pngResponse(png: Buffer, found: boolean, closable = false): Response {
       // the fallback stays short so a pool that appears is picked up quickly.
       // An owner can close a wish to guests, and a shared cache must not go on
       // showing it for a week after that.
-      'Cache-Control': !found
+      // A card that missed its Chinese or Hindi font is not worth keeping either.
+      'Cache-Control': !found || !complete
         ? 'public, max-age=300'
         : closable
           ? 'public, max-age=3600'

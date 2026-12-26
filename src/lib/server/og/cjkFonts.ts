@@ -4,18 +4,22 @@
  * `fonts.ts` embeds Rubik for Latin, Hebrew, Arabic and Cyrillic — a few
  * hundred KB in all. A CJK font is ~10 MB per weight, far too much to inline
  * into the server bundle for the few cards that carry Chinese (the `zh` labels,
- * or a member's own Chinese title). satori asks for a missing script through
- * `loadAdditionalAsset`; this answers with Noto Sans SC subset to exactly the
- * characters of that run: the Google Fonts CSS
- * API with `text=`, which returns a font of just those glyphs.
+ * or a member's own Chinese title). So `loadScriptFonts` reads the words of the
+ * whole card before satori runs and fetches Noto Sans SC subset to exactly those
+ * characters: the Google Fonts CSS API with `text=`, which returns a font of
+ * just those glyphs. Devanagari (the `hi` labels, or a member's Hindi title)
+ * takes the same path with Noto Sans Devanagari.
+ *
+ * One subset per family per card, never one per run of text: satori picks a
+ * font by family *name*, so of two subsets under one name only the first is
+ * ever read and every character of the second is drawn as an empty box. That is
+ * why this does not answer satori's `loadAdditionalAsset`: it asks separately
+ * for 汉字 and for `，：`, and it keeps what it was given for the next cards too.
  *
  * No user-agent is sent, so Google answers with TrueType — satori reads TTF,
- * OTF and WOFF but not WOFF2. A failed or slow fetch answers `[]`: the card
- * still renders, as it did before, with the Chinese run missing rather than
- * the whole card failing.
- *
- * Devanagari (the `hi` labels, or a member's Hindi title) takes the same path
- * with Noto Sans Devanagari: satori names such a run `devanagari`.
+ * OTF and WOFF but not WOFF2. A failed fetch is tried once more, then logged and
+ * answered with `[]`: the card still renders, with boxes for that script, and
+ * `renderCard` reports it as incomplete so it is not cached for long.
  */
 import type { OgFont } from './fonts.js';
 
@@ -31,21 +35,30 @@ const DEVANAGARI_FAMILY = 'Noto Sans Devanagari';
 const TIMEOUT_MS = 3000;
 const MAX_MEMO = 500;
 
-/** satori's language codes for a Han run: `zh-CN`, `zh-TW`, `zh-HK`, `ja-JP`, `ko-KR`. */
-export function wantsCjk(languageCode: string): boolean {
-  return /^(zh|ja|ko)\b/i.test(languageCode);
-}
+/** Han, kana, hangul, and the punctuation and full-width forms set with them. */
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFFEF]/u;
+/** By block, not `Script=`: the danda `।` is shared by the Indic scripts, so its script is Common. */
+const DEVANAGARI = /[\u0900-\u097F\uA8E0-\uA8FF]/u;
 
-/** satori's language code for a Devanagari run. */
-export function wantsDevanagari(languageCode: string): boolean {
-  return /^(devanagari|hi|mr|ne)\b/i.test(languageCode);
+const pick = (text: string, script: RegExp) => [...text].filter((c) => script.test(c)).join('');
+
+/** Does this text hold a character that only a fetched font can draw? */
+export const needsFetchedFont = (text: string): boolean => CJK.test(text) || DEVANAGARI.test(text);
+
+/** The fonts for every Chinese and Hindi character of a card, given all of its words. */
+export async function loadScriptFonts(text: string, fetchImpl: typeof fetch = fetch): Promise<OgFont[]> {
+  const sets = await Promise.all([
+    loadCjkGlyphs(pick(text, CJK), fetchImpl),
+    loadDevanagariGlyphs(pick(text, DEVANAGARI), fetchImpl)
+  ]);
+  return sets.flat();
 }
 
 const memo = new Map<string, Promise<OgFont[]>>();
 
 function withTimeout<T>(p: Promise<T>): Promise<T> {
   return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('cjk font timeout')), TIMEOUT_MS);
+    const timer = setTimeout(() => reject(new Error('font timeout')), TIMEOUT_MS);
     p.then(
       (v) => {
         clearTimeout(timer);
@@ -65,18 +78,21 @@ async function fetchSubset(
   family = FAMILY,
   name = CJK_FONT_NAME
 ): Promise<OgFont[]> {
-  const fonts: OgFont[] = [];
-  for (const weight of [400, 700] as const) {
-    const url = `${CSS_API}?family=${encodeURIComponent(family)}:wght@${weight}&text=${encodeURIComponent(text)}`;
-    const css = await withTimeout(fetchImpl(url).then((r) => (r.ok ? r.text() : '')));
-    const src = /src:\s*url\(([^)]+)\)\s*format\('(?:opentype|truetype)'\)/.exec(css)?.[1];
-    if (!src) continue;
-    const res = await withTimeout(fetchImpl(src));
-    if (!res.ok) continue;
-    fonts.push({ name, data: await res.arrayBuffer(), weight, style: 'normal' });
-  }
-  if (!fonts.length) throw new Error('no cjk font in the answer');
-  return fonts;
+  return Promise.all(
+    ([400, 700] as const).map(async (weight) => {
+      const url = `${CSS_API}?family=${encodeURIComponent(family)}:wght@${weight}&text=${encodeURIComponent(text)}`;
+      const css = await withTimeout(fetchImpl(url).then((r) => (r.ok ? r.text() : '')));
+      const src = /src:\s*url\(([^)]+)\)\s*format\('(?:opentype|truetype)'\)/.exec(css)?.[1];
+      if (!src) throw new Error('no font in the answer');
+      const data = await withTimeout(
+        fetchImpl(src).then((r) => {
+          if (!r.ok) throw new Error(`font answered ${r.status}`);
+          return r.arrayBuffer();
+        })
+      );
+      return { name, data, weight, style: 'normal' as const };
+    })
+  );
 }
 
 /**
@@ -99,7 +115,9 @@ function loadGlyphs(text: string, fetchImpl: typeof fetch, family: string, name:
   const hit = memo.get(key);
   if (hit) return hit;
   if (memo.size >= MAX_MEMO) memo.clear();
-  const p = fetchSubset(chars, fetchImpl, family, name).catch(() => {
+  const attempt = () => fetchSubset(chars, fetchImpl, family, name);
+  const p = attempt().catch(attempt).catch((e) => {
+    console.error('[og] no font for', family, e);
     memo.delete(key);
     return [] as OgFont[];
   });
