@@ -63,6 +63,8 @@ const PRIVATE = [
   'SITE_REPORT_ROLE_ID', 'SITE_REPORT_TASK_CREATOR_ID',
   // The log store that error reports are read beside
   'AXIOM_DATASET', 'AXIOM_QUERY_TOKEN', 'AXIOM_QUERY_URL',
+  // The Amana's shared base (PLAN_AMANA_BASE); without the secret it is closed, without the key there is no AI in it
+  'AMANA_AI_DAILY', 'AMANA_AI_KEY', 'AMANA_AI_MODEL', 'AMANA_SECRET',
   // Feature switches and downloads
   'ANDROID_DOWNLOAD_URL', 'COVER_FIRST', 'DESKTOP_RELEASE_MANIFEST_URL', 'GROUP_BUYERS', 'MISSION_HEADCOUNT', 'RESOURCE_BOOKINGS',
   'SHIFTS'

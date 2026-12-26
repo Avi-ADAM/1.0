@@ -54,6 +54,7 @@
 
 | מסמך | מה נשאר |
 | - | - |
+| [PLAN_AMANA_BASE](./inprogress/PLAN_AMANA_BASE.md) | הבסיס המשותף של האמנה והמשפט האישי. בנוי, כבוי עד `AMANA_SECRET`, ממתין ל-deploy. ה-AI לא נוסה מול מודל אמיתי |
 | [PLAN_NEGOTIATION_EVERYWHERE](./inprogress/PLAN_NEGOTIATION_EVERYWHERE.md) | N0–N3 בנויים (`counterDecision`, `check:no-veto`), N5 חלקי. נשארו N4 (כסף) ו-N6 (מוצר חדש, מועד פגישה) |
 | [PLAN_TIMEGRAMA](./inprogress/PLAN_TIMEGRAMA.md) | שלבים 0, 1, 4 הושלמו; השאר פתוח |
 | [TIMEGRAMA_REMINDERS](./inprogress/TIMEGRAMA_REMINDERS.md) | R1–R3 בנויים. נשארו R4 (תזכורת לפני שהשעון פג) ו-R5 |

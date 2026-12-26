@@ -18,6 +18,7 @@ import { ownAiKeyQids } from './qidsOwnAiKey.js';
 import { regaliaQids } from './qidsRegalia.js';
 import { payersQids } from './qidsPayers.js';
 import { vocabMergeQids } from './qidsVocabMerge.js';
+import { amanaQids } from './qidsAmana.js';
 
 // The stages of one mission, for its timeline (the `timelineMissionBy*` qids).
 const TIMELINE_PERSON =
@@ -19967,7 +19968,8 @@ ${PROMO_DECISION_FIELDS}
   ...ownAiKeyQids,
   ...regaliaQids,
   ...payersQids,
-  ...vocabMergeQids
+  ...vocabMergeQids,
+  ...amanaQids
 };
 
 // The daily digest's service twin of 85 — the same query text with `$uid` for

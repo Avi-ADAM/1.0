@@ -63,6 +63,117 @@
       "updatedAt": {"t":"datetime","c":"updated_at"}
     }
   },
+  "api::amana-answer.amana-answer": {
+    "table":"amana_answers","type":"AmanaAnswer","one":"amanaAnswer","many":"amanaAnswers",
+    "attrs": {
+      "key": {"t":"string","c":"key"},
+      "voter": {"t":"string","c":"voter"},
+      "text": {"t":"relation","of":"api::amana-text.amana-text","link":"amana_answers_text_links","from":"amana_answer_id","to":"amana_text_id","ord":null,"many":false},
+      "intention": {"t":"relation","of":"api::amana-intention.amana-intention","link":"amana_answers_intention_links","from":"amana_answer_id","to":"amana_intention_id","ord":null,"many":false},
+      "proposal": {"t":"relation","of":"api::amana-proposal.amana-proposal","link":"amana_answers_proposal_links","from":"amana_answer_id","to":"amana_proposal_id","ord":null,"many":false},
+      "saying": {"t":"relation","of":"api::amana-saying.amana-saying","link":"amana_answers_saying_links","from":"amana_answer_id","to":"amana_saying_id","ord":null,"many":false},
+      "say": {"t":"boolean","c":"say"},
+      "hear": {"t":"boolean","c":"hear"},
+      "stop": {"t":"text","c":"stop"},
+      "because": {"t":"enumeration","c":"because"},
+      "place": {"t":"relation","of":"api::cuntry.cuntry","link":"amana_answers_place_links","from":"amana_answer_id","to":"cuntry_id","ord":null,"many":false},
+      "lang": {"t":"string","c":"lang"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
+  "api::amana-intention.amana-intention": {
+    "table":"amana_intentions","type":"AmanaIntention","one":"amanaIntention","many":"amanaIntentions",
+    "attrs": {
+      "key": {"t":"string","c":"key"},
+      "clause": {"t":"integer","c":"clause"},
+      "note": {"t":"text","c":"note"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
+  "api::amana-proposal.amana-proposal": {
+    "table":"amana_proposals","type":"AmanaProposal","one":"amanaProposal","many":"amanaProposals",
+    "attrs": {
+      "kind": {"t":"enumeration","c":"kind"},
+      "sameMeaning": {"t":"boolean","c":"same_meaning"},
+      "base": {"t":"relation","of":"api::amana-version.amana-version","link":"amana_proposals_base_links","from":"amana_proposal_id","to":"amana_version_id","ord":null,"many":false},
+      "intention": {"t":"relation","of":"api::amana-intention.amana-intention","link":"amana_proposals_intention_links","from":"amana_proposal_id","to":"amana_intention_id","ord":null,"many":false},
+      "part": {"t":"string","c":"part"},
+      "lang": {"t":"string","c":"lang"},
+      "words": {"t":"text","c":"words"},
+      "candidateText": {"t":"relation","of":"api::amana-text.amana-text","link":"amana_proposals_candidate_text_links","from":"amana_proposal_id","to":"amana_text_id","ord":null,"many":false},
+      "candidateVersion": {"t":"relation","of":"api::amana-version.amana-version","link":"amana_proposals_candidate_version_links","from":"amana_proposal_id","to":"amana_version_id","ord":null,"many":false},
+      "state": {"t":"enumeration","c":"state"},
+      "decidedAt": {"t":"datetime","c":"decided_at"},
+      "author": {"t":"string","c":"author"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
+  "api::amana-saying.amana-saying": {
+    "table":"amana_sayings","type":"AmanaSaying","one":"amanaSaying","many":"amanaSayings",
+    "attrs": {
+      "key": {"t":"string","c":"key"},
+      "kind": {"t":"enumeration","c":"kind"},
+      "lang": {"t":"string","c":"lang"},
+      "words": {"t":"text","c":"words"},
+      "about": {"t":"relation","of":"api::amana-intention.amana-intention","link":"amana_sayings_about_links","from":"amana_saying_id","to":"amana_intention_id","ord":"amana_intention_order","many":true},
+      "disagrees": {"t":"relation","of":"api::amana-intention.amana-intention","link":"amana_sayings_disagrees_links","from":"amana_saying_id","to":"amana_intention_id","ord":"amana_intention_order","many":true},
+      "original": {"t":"relation","of":"api::amana-saying.amana-saying","link":"amana_sayings_original_links","from":"amana_saying_id","to":"inv_amana_saying_id","ord":null,"many":false},
+      "source": {"t":"string","c":"source"},
+      "sourceUrl": {"t":"string","c":"source_url"},
+      "sourceCheckedAt": {"t":"datetime","c":"source_checked_at"},
+      "state": {"t":"enumeration","c":"state"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
+  "api::amana-signature.amana-signature": {
+    "table":"amana_signatures","type":"AmanaSignature","one":"amanaSignature","many":"amanaSignatures",
+    "attrs": {
+      "key": {"t":"string","c":"key"},
+      "signer": {"t":"relation","of":"api::chezin.chezin","link":"amana_signatures_signer_links","from":"amana_signature_id","to":"chezin_id","ord":null,"many":false},
+      "name": {"t":"string","c":"name"},
+      "signedBy": {"t":"string","c":"signed_by"},
+      "text": {"t":"relation","of":"api::amana-text.amana-text","link":"amana_signatures_text_links","from":"amana_signature_id","to":"amana_text_id","ord":null,"many":false},
+      "saying": {"t":"relation","of":"api::amana-saying.amana-saying","link":"amana_signatures_saying_links","from":"amana_signature_id","to":"amana_saying_id","ord":null,"many":false},
+      "signedAt": {"t":"datetime","c":"signed_at"},
+      "endedAt": {"t":"datetime","c":"ended_at"},
+      "endedBy": {"t":"enumeration","c":"ended_by"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
+  "api::amana-text.amana-text": {
+    "table":"amana_texts","type":"AmanaText","one":"amanaText","many":"amanaTexts",
+    "attrs": {
+      "key": {"t":"string","c":"key"},
+      "version": {"t":"relation","of":"api::amana-version.amana-version","link":"amana_texts_version_links","from":"amana_text_id","to":"amana_version_id","ord":null,"many":false},
+      "lang": {"t":"string","c":"lang"},
+      "parts": {"t":"json","c":"parts"},
+      "text": {"t":"text","c":"text"},
+      "state": {"t":"enumeration","c":"state"},
+      "source": {"t":"enumeration","c":"source"},
+      "lockedAt": {"t":"datetime","c":"locked_at"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
+  "api::amana-version.amana-version": {
+    "table":"amana_versions","type":"AmanaVersion","one":"amanaVersion","many":"amanaVersions",
+    "attrs": {
+      "key": {"t":"string","c":"key"},
+      "clause": {"t":"integer","c":"clause"},
+      "number": {"t":"integer","c":"number"},
+      "intentions": {"t":"relation","of":"api::amana-intention.amana-intention","link":"amana_versions_intentions_links","from":"amana_version_id","to":"amana_intention_id","ord":"amana_intention_order","many":true},
+      "previous": {"t":"relation","of":"api::amana-version.amana-version","link":"amana_versions_previous_links","from":"amana_version_id","to":"inv_amana_version_id","ord":null,"many":false},
+      "state": {"t":"enumeration","c":"state"},
+      "lockedAt": {"t":"datetime","c":"locked_at"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
   "api::api-key.api-key": {
     "table":"api_keys","type":"ApiKey","one":"apiKey","many":"apiKeys",
     "attrs": {
