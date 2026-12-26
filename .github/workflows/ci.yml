@@ -59,6 +59,7 @@ jobs:
       # Read while building; any value will do.
       API_KEY_NONCE: ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci-ci
       TELEGRAM_BOT_TOKEN_NEW: '1:ci'
+      ADMINMONTHER: ci
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
