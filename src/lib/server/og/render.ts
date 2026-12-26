@@ -14,29 +14,52 @@
 import type { OgNode } from './cards.js';
 import { OG_HEIGHT, OG_WIDTH } from './cards.js';
 import { ogFonts } from './fonts.js';
-import { loadCjkGlyphs, loadDevanagariGlyphs, wantsCjk, wantsDevanagari } from './cjkFonts.js';
+import { loadScriptFonts, needsFetchedFont } from './cjkFonts.js';
 
-export async function renderCardSvg(tree: OgNode): Promise<string> {
+/** Every word a card draws, in one string. */
+export function cardText(node: unknown): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(cardText).join(' ');
+  return node && typeof node === 'object' ? cardText((node as OgNode).props?.children) : '';
+}
+
+/**
+ * `complete` is false when Chinese or Hindi characters were left without a font
+ * (Google Fonts did not answer): the card is drawn with boxes in their place.
+ */
+export async function renderCardSvg(
+  tree: OgNode,
+  fetchImpl: typeof fetch = fetch
+): Promise<{ svg: string; complete: boolean }> {
   const { default: satori } = await import('satori');
-  return satori(tree as any, {
+  // Chinese and Hindi are not embedded, see cjkFonts.ts. A new array each time:
+  // satori keeps one font loader per array it is given.
+  const fonts = [...ogFonts(), ...(await loadScriptFonts(cardText(tree), fetchImpl))];
+  let complete = true;
+  const svg = await satori(tree as any, {
     width: OG_WIDTH,
     height: OG_HEIGHT,
-    fonts: ogFonts() as any,
-    // Chinese (the `zh` labels, or a member's own title) is not embedded:
-    // fetched per run of text, see cjkFonts.ts. Any other script answers
-    // nothing, exactly as before. Hindi (Devanagari) takes the same path.
-    loadAdditionalAsset: async (languageCode: string, segment: string) =>
-      wantsCjk(languageCode)
-        ? ((await loadCjkGlyphs(segment)) as any)
-        : wantsDevanagari(languageCode)
-          ? ((await loadDevanagariGlyphs(segment)) as any)
-          : []
+    fonts: fonts as any,
+    // Called with the characters no font above holds. It only takes note of
+    // them: a font handed over here would be shadowed by one of the same name.
+    loadAdditionalAsset: async (_languageCode: string, segment: string) => {
+      if (needsFetchedFont(segment)) complete = false;
+      return [];
+    }
   });
+  return { svg, complete };
+}
+
+export async function renderCard(
+  tree: OgNode,
+  fetchImpl: typeof fetch = fetch
+): Promise<{ png: Buffer; complete: boolean }> {
+  const { svg, complete } = await renderCardSvg(tree, fetchImpl);
+  const { Resvg } = await import('@resvg/resvg-js');
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng();
+  return { png: Buffer.from(png), complete };
 }
 
 export async function renderCardPng(tree: OgNode): Promise<Buffer> {
-  const svg = await renderCardSvg(tree);
-  const { Resvg } = await import('@resvg/resvg-js');
-  const png = new Resvg(svg, { fitTo: { mode: 'width', value: OG_WIDTH } }).render().asPng();
-  return Buffer.from(png);
+  return (await renderCard(tree)).png;
 }

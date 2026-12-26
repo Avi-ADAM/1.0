@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CJK_FONT_NAME, DEVANAGARI_FONT_NAME, loadCjkGlyphs, loadDevanagariGlyphs, wantsCjk, wantsDevanagari } from './cjkFonts.js';
+import { CJK_FONT_NAME, DEVANAGARI_FONT_NAME, loadCjkGlyphs, loadDevanagariGlyphs, loadScriptFonts, needsFetchedFont } from './cjkFonts.js';
 
 const css = (url: string) =>
   `@font-face { font-family: 'Noto Sans SC'; src: url(${url}) format('truetype'); }`;
@@ -19,10 +19,24 @@ function fakeGoogle() {
   return { impl: impl as unknown as typeof fetch, calls };
 }
 
-describe('wantsCjk', () => {
-  it('answers for the Han languages satori names, and nothing else', () => {
-    for (const code of ['zh-CN', 'zh-TW', 'ja-JP', 'ko-KR']) expect(wantsCjk(code)).toBe(true);
-    for (const code of ['he-IL', 'ar-AR', 'en', 'ru-RU', 'unknown']) expect(wantsCjk(code)).toBe(false);
+const askedText = (url: string) => decodeURIComponent(/text=([^&]+)/.exec(url)![1]);
+
+describe('loadScriptFonts', () => {
+  it('makes one subset per script of all the words, punctuation included', async () => {
+    const { impl, calls } = fakeGoogle();
+    const fonts = await loadScriptFonts('1lev1 您的约定：伙伴，客户。 שלום कोई बॉस नहीं।', impl);
+    expect(fonts.map((f) => f.name)).toEqual([CJK_FONT_NAME, CJK_FONT_NAME, DEVANAGARI_FONT_NAME, DEVANAGARI_FONT_NAME]);
+    const asked = calls.filter((u) => u.includes('/css2') && u.includes('wght@400')).map(askedText);
+    expect(asked).toHaveLength(2);
+    const sorted = (s: string) => [...new Set(s)].sort().join('');
+    expect(asked).toEqual([sorted('您的约定：伙伴，客户。'), sorted('कोईबॉसनहीं।')]);
+  });
+
+  it('asks nothing for text the embedded fonts hold', async () => {
+    const { impl, calls } = fakeGoogle();
+    expect(await loadScriptFonts('1lev1 · שלום, мир — “ok” مرحبا', impl)).toEqual([]);
+    expect(calls).toHaveLength(0);
+    expect(needsFetchedFont('שלום, мир')).toBe(false);
   });
 });
 
@@ -57,6 +71,19 @@ describe('loadCjkGlyphs', () => {
     expect(await loadCjkGlyphs('同意', impl)).toHaveLength(2);
   });
 
+  it('tries a failed fetch once more before giving up', async () => {
+    const { impl } = fakeGoogle();
+    let failed = false;
+    const flaky = (async (u: string) => {
+      if (!failed) {
+        failed = true;
+        throw new Error('reset');
+      }
+      return impl(u);
+    }) as unknown as typeof fetch;
+    expect(await loadCjkGlyphs('重试', flaky)).toHaveLength(2);
+  });
+
   it('answers [] for an answer that holds no font, and does not keep it', async () => {
     const empty = vi.fn(async () => new Response('/* nothing */')) as unknown as typeof fetch;
     expect(await loadCjkGlyphs('沉默', empty)).toEqual([]);
@@ -72,11 +99,6 @@ describe('loadCjkGlyphs', () => {
 });
 
 describe('Devanagari', () => {
-  it('answers satori\'s devanagari runs only', () => {
-    expect(wantsDevanagari('devanagari')).toBe(true);
-    for (const code of ['zh-CN', 'he-IL', 'en', 'unknown']) expect(wantsDevanagari(code)).toBe(false);
-  });
-
   it('fetches Noto Sans Devanagari under its own name, apart from the Han memo', async () => {
     const { impl, calls } = fakeGoogle();
     const fonts = await loadDevanagariGlyphs('रिक्मा', impl);
