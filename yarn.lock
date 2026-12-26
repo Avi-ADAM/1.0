@@ -7554,10 +7554,10 @@ kleur@^4.1.4:
   resolved "https://registry.npmjs.org/kleur/-/kleur-4.1.5.tgz"
   integrity sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==
 
-layercake@^8.4.3:
-  version "8.4.4"
-  resolved "https://registry.npmjs.org/layercake/-/layercake-8.4.4.tgz"
-  integrity sha512-94FCJSOxFZVSlBxu9JkMe0Xp+LZGju5MT8bGAghIdD1SI3mQsXR6sPVj0JNt7dharutJgta8GjZ44BUY66ewOg==
+layercake@^11.0.0:
+  version "11.0.0"
+  resolved "https://registry.yarnpkg.com/layercake/-/layercake-11.0.0.tgz#911583989edf782e230c329fcbd66d64f00b0d9a"
+  integrity sha512-sm6izukvg03axScJNEUyWWcm0X0G5FVgeibclKJdoQh7ugRpCZ2rp7BRz+6s3/4jqn4Jj8dQmk14jsU1jMdCPg==
   dependencies:
     d3-array "^3.2.4"
     d3-color "^3.1.0"
@@ -10408,18 +10408,6 @@ sax@^1.2.4:
   resolved "https://registry.npmjs.org/sax/-/sax-1.6.0.tgz"
   integrity sha512-6R3J5M4AcbtLUdZmRv2SygeVaM7IhrLXu9BmnOGmmACak8fiUtOsYNWUS4uK7upbmHIBbLBeFeI//477BKLBzA==
 
-schema-dts-lib@^1.1.0:
-  version "1.1.0"
-  resolved "https://registry.yarnpkg.com/schema-dts-lib/-/schema-dts-lib-1.1.0.tgz#43be42d5d0536eacb93844459c42b4307adf0f1a"
-  integrity sha512-Nx00FDPHDimSENMznVpADeYUJDsqlMiO9wcs2S+giggNTm5+ruNkM4m9z9qCk6xUJT+ThDM3NxxpwfHfFk1G+Q==
-
-schema-dts@^2.0.0:
-  version "2.1.0"
-  resolved "https://registry.yarnpkg.com/schema-dts/-/schema-dts-2.1.0.tgz#7f52579c6dd266ad758c5d3f71aba874b6a6b1e7"
-  integrity sha512-Y/NvOvuJUZwrm+EmNqJF3M+bRufERJs1h5GJPLilUuK5D5b53ttU+XZgIjEFaAVRToh+ib+cQawFmxKC5Jt9ow==
-  dependencies:
-    schema-dts-lib "^1.1.0"
-
 secure-json-parse@^4.1.0:
   version "4.1.1"
   resolved "https://registry.npmjs.org/secure-json-parse/-/secure-json-parse-4.1.1.tgz"
@@ -10925,13 +10913,6 @@ supports-preserve-symlinks-flag@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz"
   integrity sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==
-
-svead@^0.2.0:
-  version "0.2.0"
-  resolved "https://registry.yarnpkg.com/svead/-/svead-0.2.0.tgz#0199087f36bb4857f92a5f3310cbe8b2047c54b7"
-  integrity sha512-optJ8XN04jDy2p6ZKu6IKZYjP/IqZ3b0dUWDzr4r7fjTv+s/E8wis4KaUeHYB+8cDeSYjPwSFB/+eHfaUlzuOg==
-  dependencies:
-    schema-dts "^2.0.0"
 
 svelte-accessible-dialog@^2.1.3:
   version "2.1.3"
