@@ -29,6 +29,6 @@ export function homeCtaOf(target) {
 
   const first = href.replace(/^\/+/, '').split(/[/?#]/)[0].toLowerCase();
   if (!first) return 'home';
-  if (first === 'hascama' || first === 'convention' || first === 'aitifaqia') return 'join';
+  if (['signup', 'hascama', 'convention', 'aitifaqia'].includes(first)) return 'join';
   return /^[a-z0-9-]{1,32}$/.test(first) ? first : 'internal';
 }

@@ -5,12 +5,15 @@ import { notifyBatch } from './reminders';
 
 describe('withEventRef', () => {
   it('adds the token only to our own signup link', () => {
+    expect(withEventRef('/signup', 'tok')).toBe('/signup?event=tok');
+    expect(withEventRef('/signup/check-email', 'tok')).toBe('/signup/check-email');
     expect(withEventRef('/hascama', 'T'.repeat(30))).toBe(`/hascama?event=${'T'.repeat(30)}`);
     expect(withEventRef('/hascama?intent=x#top', 'tok')).toBe('/hascama?intent=x&event=tok#top');
     expect(withEventRef('https://example.com/hascama', 'tok')).toBe('https://example.com/hascama');
     expect(withEventRef('/hascamaX', 'tok')).toBe('/hascamaX');
     expect(withEventRef(null, 'tok')).toBeNull();
     expect(isSignupLink('/hascama?x=1')).toBe(true);
+    expect(isSignupLink('/signup')).toBe(true);
     expect(isSignupLink('/onboard')).toBe(false);
   });
 });

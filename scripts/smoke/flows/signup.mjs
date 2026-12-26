@@ -1,5 +1,5 @@
 /**
- * The whole front door: /hascama → /signup → email confirmation → /login →
+ * The whole front door: /signup and its declaration → email confirmation → /login →
  * onboarding → a profile that produces match suggestions.
  *
  * This is the path every member walks exactly once, which is precisely why it
@@ -24,10 +24,11 @@
  * What each step asserts, and which finding it guards (F<n> = section in the
  * QA report):
  *
- *   1  consent checkbox   F8: reachable by Tab and toggled by Space. It was
- *                         `display:none`, which drops an input out of the tab
- *                         order entirely and locked keyboard users out of
- *                         registration altogether.
+ *   1  old address        /hascama, on every printed and mailed link, leads
+ *                         here with its parameters.
+ *   2  the declaration    F8: opened and confirmed by keyboard alone. The
+ *                         checkbox before it was `display:none`, which locked
+ *                         keyboard users out of registration altogether.
  *   4  jwt cookie         F4: Strapi returns no token while email confirmation
  *                         is on, and the literal string "undefined" used to be
  *                         written into the cookie and read back as a session.
@@ -85,7 +86,6 @@ const ACCOUNT_FILE =
  * two-person split) need a second standing account, not a fresh one each run.
  */
 const DISPLAY_NAME = process.env.SMOKE_SIGNUP_NAME || 'בדיקה אוטומטית';
-const COUNTRY = process.env.SMOKE_SIGNUP_COUNTRY || 'ישראל';
 
 /** Five lines of a plausible member, in Hebrew, for the AI to extract from. */
 const STORY = `אני מפתח תוכנה עם ניסיון של שבע שנים בבניית אתרים ואפליקציות ווב.
@@ -163,53 +163,37 @@ async function register() {
   checkPassword(account.password);
   const { page, issues, close } = await anonymous();
 
-  await visit(page, '/hascama', { wait: 6000 });
-  await page.fill('#name', DISPLAY_NAME);
-
-  const country = page.locator('input[placeholder="המקום שלי"]');
-  await country.click();
-  await country.type(COUNTRY, { delay: 100 });
-  await page.waitForTimeout(1500);
-  await page.locator('li.custom-multiselect-option', { hasText: COUNTRY }).first().click();
-  await page.waitForTimeout(500);
-  await page.fill('#email', account.email);
-
-  // F8. Tab from the name field and take the consent checkbox the way a
-  // keyboard user does. `display:none` used to keep it out of the tab order
-  // for good, so this never terminated — hence the bounded walk.
-  await page.evaluate(() => document.querySelector('#name')?.focus());
-  let reachable = false;
-  for (let i = 0; i < 30 && !reachable; i++) {
-    await page.keyboard.press('Tab');
-    reachable = await page.evaluate(() =>
-      Boolean(document.activeElement?.classList?.contains('checkbox-input'))
-    );
-  }
-  if (reachable) {
-    await page.keyboard.press('Space');
-    await page.waitForTimeout(400);
-  }
-  const ticked = await page.evaluate(
-    () => document.querySelector('input.checkbox-input')?.checked === true
-  );
-  record('1. consent checkbox reachable by keyboard (F8)', reachable && ticked,
-    reachable ? '' : 'never received focus in 30 tab stops');
-
-  // A mouse user was always fine; fall back so the rest of the flow can run
-  // and report the real state of everything after it.
-  if (!ticked) {
-    await page.locator('.checkbox-text').first().click({ timeout: 8000 }).catch(() => {});
-    await page.waitForTimeout(400);
-  }
-
-  await clickText(page, 'להרשמה');
-  await page.waitForTimeout(8000);
-  const onSignup = /\/signup/.test(page.url());
-  record('2. consent signed, landed on /signup', onSignup, onSignup ? page.url() : `still ${page.url()}`);
+  // The old address of the agreement, as every printed and mailed link has it:
+  // it must still land on the signup, with its parameters.
+  await visit(page, '/hascama?from=/join', { wait: 6000 });
+  const onSignup = /\/signup\?from=/.test(page.url());
+  record('1. /hascama leads to /signup and keeps its parameters', onSignup, page.url());
   if (!onSignup) return finish(page, close, account);
 
+  await page.fill('#displayName', DISPLAY_NAME);
+  await page.fill('#email', account.email);
   await page.fill('#password', account.password);
-  await clickText(page, 'פתיחת');
+
+  // F8. The whole consent by keyboard: Enter in the last field opens the
+  // declaration, and Tab reaches the one button on it.
+  await page.focus('#password');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1200);
+  const shown = await page.evaluate(
+    (name) => document.querySelector('.declaration-step:not([hidden]) .name')?.textContent === name,
+    DISPLAY_NAME
+  );
+  let reachable = false;
+  for (let i = 0; i < 10 && !reachable; i++) {
+    await page.keyboard.press('Tab');
+    reachable = await page.evaluate(() => document.activeElement?.getAttribute('name') === 'declaration');
+  }
+  record('2. the declaration holds the name, and its button is reachable by keyboard (F8)',
+    shown && reachable, shown ? (reachable ? '' : 'never received focus in 10 tab stops') : 'the declaration did not open');
+  await shot(page, 'signup-declaration');
+
+  if (reachable) await page.keyboard.press('Enter');
+  else await page.locator('button[name="declaration"]').click();
   await page.waitForTimeout(12000);
 
   const onCheckMail = /\/signup\/check-email/.test(page.url());

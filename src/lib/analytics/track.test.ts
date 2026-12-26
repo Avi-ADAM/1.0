@@ -12,15 +12,15 @@ describe('sanitize', () => {
   });
 
   it('refuses values that could be personal data', () => {
-    expect(sanitize('sign_invalid', { field: 'a@b.c' })).toEqual({});
-    expect(sanitize('sign_invalid', { field: 'Baruch Cohen' })).toEqual({});
-    expect(sanitize('sign_invalid', { field: 'רקמה' })).toEqual({});
-    expect(sanitize('sign_invalid', { field: 'x'.repeat(33) })).toEqual({});
-    expect(sanitize('sign_invalid', { field: { nested: 1 } })).toEqual({});
+    expect(sanitize('signup_invalid', { field: 'a@b.c' })).toEqual({});
+    expect(sanitize('signup_invalid', { field: 'Baruch Cohen' })).toEqual({});
+    expect(sanitize('signup_invalid', { field: 'רקמה' })).toEqual({});
+    expect(sanitize('signup_invalid', { field: 'x'.repeat(33) })).toEqual({});
+    expect(sanitize('signup_invalid', { field: { nested: 1 } })).toEqual({});
   });
 
   it('passes booleans, finite numbers and short identifiers', () => {
-    expect(sanitize('sign_ok', { full: true })).toEqual({ full: true });
+    expect(sanitize('plan_open', { guest: true })).toEqual({ guest: true });
     expect(sanitize('agreement_out', { from: 'infobox' })).toEqual({ from: 'infobox' });
   });
 
@@ -46,7 +46,7 @@ describe('track', () => {
   });
 
   it('is a no-op without umami, and never throws', () => {
-    expect(() => track('sign_try', { full: false })).not.toThrow();
+    expect(() => track('signup_submit', { door: 'main' })).not.toThrow();
   });
 
   it('sends only the sanitized props', () => {
@@ -68,11 +68,11 @@ describe('track', () => {
     tag.dataset.pulse = '';
     document.head.appendChild(tag);
     try {
-      track('agreement_back');
+      track('email_confirmed');
       const umamiTrack = vi.fn(() => Promise.resolve());
       (window as any).umami = { track: umamiTrack };
       flushPulse();
-      expect(umamiTrack).toHaveBeenCalledWith('agreement_back', {});
+      expect(umamiTrack).toHaveBeenCalledWith('email_confirmed', {});
       flushPulse();
       expect(umamiTrack).toHaveBeenCalledTimes(1);
     } finally {
@@ -86,7 +86,7 @@ describe('track', () => {
         throw new Error('blocked');
       }
     };
-    expect(() => track('sign_ok', { full: true })).not.toThrow();
+    expect(() => track('signup_ok', { door: 'main' })).not.toThrow();
   });
 });
 

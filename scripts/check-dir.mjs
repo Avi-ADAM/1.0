@@ -90,9 +90,7 @@ const SKIP = [
     // Mail is laid out in the *recipient's* language, not the page's; it sets
     // its own direction per message.
     'src/lib/components/mail/',
-    // Hebrew on purpose: the Hebrew source fields of the translation tool, and
-    // the Hebrew column of the AI guide's term table.
-    'src/lib/components/main/translatehe.svelte',
+    // Hebrew on purpose: the Hebrew column of the AI guide's term table.
     'src/routes/guid/ai/+page.svelte'
 ];
 

@@ -15,7 +15,7 @@
  *   - a public page of ours → back to that page, signed in;
  *   - anything else → null, and the ordinary onboarding.
  *
- * Only paths of this app are accepted (never a url); /hascama stores the
+ * Only paths of this app are accepted (never a url); /signup stores the
  * answer in the `reg_next` cookie, which /confirm-email re-checks anyway.
  */
 
