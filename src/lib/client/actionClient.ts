@@ -537,6 +537,7 @@ export type ActionKey =
   | 'voteOnDecision'
   | 'counterSaleClaim'
   | 'createResourceRequest'
+  | 'createPersonalResource'
   | 'createMashaabimRequest'
   | 'updateResourceRequest'
   | 'createMashaabim'

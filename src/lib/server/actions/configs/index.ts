@@ -208,6 +208,7 @@ import { customizeOpenMashaabimConfig } from './customizeOpenMashaabim.js';
 import { customizeOpenMissionConfig } from './customizeOpenMission.js';
 import { updateResourceRequestConfig } from './updateResourceRequest.js';
 import { createResourceRequestConfig } from './createResourceRequest.js';
+import { createPersonalResourceConfig } from './createPersonalResource.js';
 import { createMashaabimConfig } from './createMashaabim.js';
 import { updateUserRelationConfig } from './updateUserRelation.js';
 import { refreshMySuggestionsConfig } from './refreshMySuggestions.js';
@@ -625,6 +626,7 @@ export function registerAllActions(): void {
 
   // User profile: create / update personal resource (Sp)
   registerAction(createResourceRequestConfig);
+  registerAction(createPersonalResourceConfig);
   registerAction(updateResourceRequestConfig);
 
   // Mashaabim template creation (addNewNeed form)

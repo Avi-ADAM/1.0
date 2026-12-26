@@ -25,7 +25,7 @@
   const baseUrl = import.meta.env.VITE_URL;
   //import Profile from '../../lib/components/userPr/new.svelte';
   //import { addS } from '../../lib/stores/addS.js';
-  import { goto, invalidateAll } from '$app/navigation';
+  import { goto, invalidate, invalidateAll } from '$app/navigation';
   import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
   import { fly, scale } from 'svelte/transition';
   let { data } = $props();
@@ -48,7 +48,6 @@
   let val = [];
   let work = [];
   let total = $state(0);
-  let odata = [];
   let picLink = $state(data.picLink);
   let addSl = $state(false);
   let addSl1 = $state(false);
@@ -341,6 +340,7 @@
   import { isBusiness } from '$lib/stores/theme.js';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
   import CreateProductFlow from '$lib/components/offerings/CreateProductFlow.svelte';
+  import PersonalResourceForm from '$lib/components/offerings/PersonalResourceForm.svelte';
   import { layoutOrbit } from '$lib/me/orbitLayout';
   import CalendarDays from '@lucide/svelte/icons/calendar-days';
   import { readOfferings } from '$lib/offerings/counts.js';
@@ -441,16 +441,26 @@
     }
   })();
   });
+  let creatingResource = $state(false);
+  /**
+   * The new resource comes with the refreshed profile. It is never also pushed into
+   * the list here: the same id twice in a keyed list takes the whole page down (that
+   * was the 500 after saving a resource).
+   */
+  async function resourceCreated() {
+    creatingResource = false;
+    await invalidate('app:meProfile');
+    loadCounts(); // one that is for sale is a product too
+  }
   // `/me#my-resources` (the demand sheet's "add a resource") means "add to my
   // resources", not "scroll to them": the orbit never scrolls, so the anchor
-  // alone can do nothing. Open the resources editor instead.
+  // alone can do nothing. Open the form of a new resource instead.
   let handledHash = '';
   $effect(() => {
     const hash = page.url.hash;
-    const editor = editors.mashaabims;
-    if (hash === handledHash || !editor) return;
+    if (hash === handledHash) return;
     handledHash = hash;
-    if (hash === '#my-resources') editor.open();
+    if (hash === '#my-resources') creatingResource = true;
   });
 
   function guid() {
@@ -766,6 +776,15 @@
   {/if}
 {/snippet}
 {#snippet categoryActions(orb)}
+  {#if orb.key === 'resources'}
+    <button
+      type="button"
+      class="orb-btn"
+      title={$t('offerings.resources.add')}
+      aria-label={$t('offerings.resources.add')}
+      onclick={() => (creatingResource = true)}>{@render plusIcon()}</button
+    >
+  {/if}
   <button
     type="button"
     class="orb-btn"
@@ -1175,7 +1194,6 @@
             bgi={'green'}
             onAdd={add}
             addSl={addSl1}
-            meData={odata}
             Valname={$t('pages.me.sk')}
             valc={'skillName'}
             bind:data={meData.skills.data}
@@ -1200,7 +1218,6 @@
             onOpen={open}
             onAdd={add}
             addSl={addSl2}
-            meData={odata}
             Valname={$t('pages.me.rl')}
             valc={'roleDescription'}
             bgi={'pink'}
@@ -1223,13 +1240,13 @@
             {width}
             onDelm={delm}
             onMassss={massss}
+            onNewResource={() => (creatingResource = true)}
             onAddnew={addnew}
             onClose={close}
             onRemove={remove}
             onOpen={open}
             onAdd={add}
             addSl={addSl3}
-            meData={odata}
             bgi={'indigo'}
             Valname={$t('pages.me.ms')}
             valc={'name'}
@@ -1255,7 +1272,6 @@
             onOpen={open}
             onAdd={add}
             addSl={addSl4}
-            meData={odata}
             Valname={$t('pages.me.valuesLabel')}
             bgi={'gold'}
             valc={'valueName'}
@@ -1281,7 +1297,6 @@
             onOpen={open}
             onAdd={add}
             addSl={addSl5}
-            meData={odata}
             Valname={$t('pages.me.ww')}
             bgi={'yellow'}
             valc={'workWayName'}
@@ -1302,6 +1317,14 @@
             loadCounts();
           }}
           onClose={() => (creatingProduct = false)}
+        />
+      {/if}
+
+      {#if creatingResource}
+        <PersonalResourceForm
+          currency={meData.currency}
+          onCreated={resourceCreated}
+          onClose={() => (creatingResource = false)}
         />
       {/if}
 

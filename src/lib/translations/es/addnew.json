@@ -103,22 +103,6 @@
     "cycle5": "Quien tiene más que su parte transfiere a los demás, y cada uno confirma su propia transferencia.",
     "pvSplit": "División de ganancias"
   },
-  "addNewNeed": {
-    "hekind": "Tipo de valor",
-    "val": "Valor monetario",
-    "sho": "Descripción breve",
-    "blib": "Enlace a los detalles del producto, precio o compra",
-    "cen": "Cancelar",
-    "nena": "Nombre del recurso",
-    "adn": "Añadir un recurso que no está en la lista",
-    "adni": "Añadir un recurso nuevo",
-    "ot": "Coste único",
-    "py": "Por unidad",
-    "pm": "Mensual",
-    "pye": "Anual",
-    "re": "Alquiler por un periodo",
-    "crn": "Crear un recurso nuevo"
-  },
   "addNewSkill": {
     "cencel": "Cancelar",
     "adds": "Añadir una habilidad nueva",
