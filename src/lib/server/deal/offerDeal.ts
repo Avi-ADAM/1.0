@@ -332,7 +332,7 @@ export async function notifyDealClients(
             hi: 'कोई आपके सौदे का एक हिस्सा लेना चाहता है'
           },
           body: {
-            he: `${who ? who + ' הציע/ה' : 'הוצעה הצעה'} לבצע את "${deal.offerName}". מה שיסוכם יתווסף לסכום העסקה, ולכן גם החתימה שלך נדרשת — אפשר לאשר או לדבר על זה בעמוד העסקה.`,
+            he: `${who ? 'הצעה מאת ' + who + ':' : 'הוצעה הצעה'} לבצע את "${deal.offerName}". מה שיסוכם יתווסף לסכום העסקה, ולכן גם החתימה שלך נדרשת — אפשר לאשר או לדבר על זה בעמוד העסקה.`,
             en: `${who ? who + ' offered' : 'An offer was made'} to take "${deal.offerName}". Whatever is agreed is added to your deal, so your signature is needed too — approve it or talk it over on the deal page.`,
             ar: `${who ? who + ' عرض' : 'قُدّم عرض'} لتولي "${deal.offerName}". ما يُتفق عليه يُضاف إلى صفقتك، لذا توقيعك مطلوب أيضًا — وافق أو ناقش ذلك في صفحة الصفقة.`,
             ru: `${who ? who + ' предлагает' : 'Поступило предложение'} взять «${deal.offerName}». Согласованное добавится к сумме вашей сделки, поэтому нужна и ваша подпись — одобрите или обсудите на странице сделки.`,

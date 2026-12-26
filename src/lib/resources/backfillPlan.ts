@@ -12,10 +12,11 @@
  * does the talking to Strapi. Splitting it that way is what makes the rules
  * below testable without a database.
  *
- * The `Rikmash` is the anchor rather than the engine, because it is the only
- * row that carries `sp`: an engine reaches its resource *through* its archive
- * (see `bookingsFromLegacy.ts`), and an engine with no archive has no resource
- * to book.
+ * The `Rikmash` is the anchor rather than the engine, because it carries `sp`:
+ * an engine reaches its resource *through* its archive (see
+ * `bookingsFromLegacy.ts`). A recurring loan whose first cycle is not settled
+ * has no archive yet, and those engines come in beside the archives through
+ * their cycles (`engineGrants`): their resource is out just the same.
  */
 
 import type { BookingSource, BookingStatus } from './types.js';
@@ -24,7 +25,8 @@ import type { BookingSource, BookingStatus } from './types.js';
 export interface PlannedBooking {
   /** Stable identity of the source grant, for logs and dry runs. */
   key: string;
-  rikmashId: string;
+  /** Null for an engine that has no archive yet. */
+  rikmashId: string | null;
   mashabetahalichId: string | null;
   spId: string;
   ownerId: string | null;
@@ -44,6 +46,7 @@ export type SkipReason =
   | 'no-start'
   | 'exists-rikmash'
   | 'exists-mashabetahalich'
+  | 'exists-maap'
   | 'exists-signature';
 
 export interface SkippedGrant {
@@ -61,6 +64,9 @@ export interface BackfillPlan {
 
 /** Bookings that already exist, reduced to the keys the plan dedupes on. */
 export interface ExistingBooking {
+  id?: string | number | null;
+  status?: string | null;
+  maapId?: string | number | null;
   rikmashId?: string | number | null;
   mashabetahalichId?: string | number | null;
   spId?: string | number | null;
@@ -139,6 +145,62 @@ export function statusOfGrant(
   return 'confirmed';
 }
 
+/** The deliveries (`Maap`) a grant went through, by id. */
+const maapsOf = (a: any): string[] => (a?.maaps?.data ?? []).map((m: any) => str(m?.id));
+
+/**
+ * Engines with no archive yet, in the shape of the archives `planBackfill` reads.
+ * The resource and the request behind them are on their cycles.
+ */
+export function engineGrants(engines: any[]): any[] {
+  return (engines ?? []).map((node: any) => {
+    const a = node?.attributes ?? {};
+    const cycles = a.maaps?.data ?? [];
+    const first = (field: string) =>
+      cycles.map((m: any) => m?.attributes?.[field]).find((relation: any) => pick(relation)) ?? null;
+    return {
+      id: null,
+      attributes: {
+        createdAt: a.createdAt,
+        sp: first('sp'),
+        project: a.project,
+        users_permissions_user: a.users_permissions_user,
+        open_mashaabim: first('open_mashaabim'),
+        maaps: a.maaps,
+        mashabetahalich: { data: node }
+      }
+    };
+  });
+}
+
+/** Two live rows of one delivery, and which of them stays. */
+export interface Twin {
+  id: string;
+  keep: string;
+  spId: string;
+}
+
+/**
+ * Until 2026-12 a grant was written twice, once when the candidacy was accepted
+ * and again when the delivery was. The twins take two units of a pool, so all
+ * but one are retired: the row that knows the archive stays, else the newest.
+ */
+export function twinRows(existing: readonly ExistingBooking[]): Twin[] {
+  const byDelivery = new Map<string, ExistingBooking[]>();
+  for (const row of existing) {
+    if (row.id == null || row.spId == null || row.maapId == null) continue;
+    if (row.status !== 'confirmed' && row.status !== 'active') continue;
+    const key = str(row.spId) + '|' + str(row.maapId);
+    byDelivery.set(key, [...(byDelivery.get(key) ?? []), row]);
+  }
+  return [...byDelivery.values()].flatMap((rows) => {
+    const [keep, ...rest] = [...rows].sort(
+      (a, b) => Number(b.rikmashId != null) - Number(a.rikmashId != null) || Number(b.id) - Number(a.id)
+    );
+    return rest.map((row) => ({ id: str(row.id), keep: str(keep.id), spId: str(row.spId) }));
+  });
+}
+
 /**
  * Turn `Rikmash` nodes (each with its engine, resource and counterparty) into
  * the rows to create.
@@ -166,8 +228,10 @@ export function planBackfill(
 
   const byRikmash = new Set<string>();
   const byEngine = new Set<string>();
+  const byMaap = new Set<string>();
   const bySignature = new Set<string>();
   for (const e of options.existing ?? []) {
+    if (e.maapId != null && e.status !== 'cancelled') byMaap.add(str(e.maapId));
     if (e.rikmashId != null) byRikmash.add(str(e.rikmashId));
     if (e.mashabetahalichId != null) byEngine.add(str(e.mashabetahalichId));
     if (e.spId != null) bySignature.add(bookingSignature(e));
@@ -180,8 +244,11 @@ export function planBackfill(
   for (const node of nodes ?? []) {
     const a = node?.attributes;
     if (!a) continue;
-    const rikmashId = str(node.id);
-    const key = 'rikmash:' + rikmashId;
+    const rikmashId = node.id == null ? null : str(node.id);
+    const engineNode = pick(a.mashabetahalich);
+    const engine = engineNode?.attributes ?? null;
+    const engineId = engineNode ? str(engineNode.id) : null;
+    const key = rikmashId ? 'rikmash:' + rikmashId : 'mashabetahalich:' + engineId;
 
     const sp = pick(a.sp);
     if (!sp) {
@@ -190,16 +257,16 @@ export function planBackfill(
     }
     const spId = str(sp.id);
 
-    const engineNode = pick(a.mashabetahalich);
-    const engine = engineNode?.attributes ?? null;
-    const engineId = engineNode ? str(engineNode.id) : null;
-
-    if (byRikmash.has(rikmashId)) {
+    if (rikmashId && byRikmash.has(rikmashId)) {
       skipped.push({ key, spId, reason: 'exists-rikmash' });
       continue;
     }
     if (engineId && byEngine.has(engineId)) {
       skipped.push({ key, spId, reason: 'exists-mashabetahalich' });
+      continue;
+    }
+    if (maapsOf(a).some((id) => byMaap.has(id))) {
+      skipped.push({ key, spId, reason: 'exists-maap' });
       continue;
     }
 
@@ -236,7 +303,9 @@ export function planBackfill(
       // A grant with no rikma behind it is the holder's own allocation.
       source: project ? 'rikma' : 'personal',
       note:
-        'backfill · rikmash=' + rikmashId + (engineId ? ' · mashabetahalich=' + engineId : '')
+        'backfill' +
+        (rikmashId ? ' · rikmash=' + rikmashId : '') +
+        (engineId ? ' · mashabetahalich=' + engineId : '')
     };
 
     const signature = bookingSignature(planned);
@@ -247,7 +316,7 @@ export function planBackfill(
 
     // Two archives of the same grant inside one run must not both be written.
     bySignature.add(signature);
-    byRikmash.add(rikmashId);
+    if (rikmashId) byRikmash.add(rikmashId);
     if (engineId) byEngine.add(engineId);
 
     create.push(planned);

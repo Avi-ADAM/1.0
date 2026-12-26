@@ -127,7 +127,7 @@ async function announceProposal(
         he: ` אם לא תהיה תגובה עד ${fmtDeadline(deadline, 'he')} — זו הסכמה.`,
         en: ` If there is no answer by ${fmtDeadline(deadline, 'en')}, that counts as consent.`
       }
-    : { he: ' שום מטלה לא תיפתח לך לפני שתסכים/י.', en: ' Nothing opens for you until you agree.' };
+    : { he: ' שום מטלה לא תיפתח לך בלי הסכמתך.', en: ' Nothing opens for you until you agree.' };
   try {
     await notifier.notify(
       {
@@ -761,7 +761,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
       {
         title: { he: `↪ קיבלת מטלה: ${name}`, en: `↪ A task was passed to you: ${name}` },
         body: {
-          he: `${act.assigneeName ?? 'חבר/ה ברקמה'} העביר/ה אליך את המטלה. אם גם לך זה לא מסתדר — אפשר להעביר הלאה.`,
+          he: `המטלה הועברה אליך מאת ${act.assigneeName ?? 'אדם מהרקמה'}. אם גם לך זה לא מסתדר — אפשר להעביר הלאה.`,
           en: `${act.assigneeName ?? 'A rikma member'} passed you this task. If it does not work for you either, you can pass it on.`
         }
       },
@@ -784,7 +784,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
       { targetIds: holders },
       {
         title: { he: `🧩 מטלה פתוחה לתפקיד שלך: ${name}`, en: `🧩 A task is open for your role: ${name}` },
-        body: { he: 'מי שיכול/ה — אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can — take it from the heart page.' }
+        body: { he: 'מתאים לך? אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can — take it from the heart page.' }
       },
       `/lev?project=${projectId}`
     );
@@ -805,7 +805,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
         }
       : {
           title: { he: `🧩 מטלה פתוחה לכל הרקמה: ${name}`, en: `🧩 A task is open to the whole rikma: ${name}` },
-          body: { he: 'מי שיכול/ה — אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can — take it from the heart page.' }
+          body: { he: 'מתאים לך? אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can — take it from the heart page.' }
         },
     roles.length ? openMissionHref(projectId, roleName, act.id) : `/lev?project=${projectId}`,
     'review'

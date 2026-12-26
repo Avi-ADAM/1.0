@@ -1,10 +1,13 @@
 import React from 'react';
-import {Composition} from 'remotion';
+import {Composition, Folder} from 'remotion';
 import {loadFont} from '@remotion/google-fonts/Rubik';
 import {Promo, SCENES, TRANSITION} from './Promo';
 import {Promo2, SCENES2, TRANSITION2} from './Promo2';
 import {Promo3, SCENES3, TRANSITION3} from './Promo3';
 import {Promo4, SCENES4, TRANSITION4} from './Promo4';
+import {Reel1Drill, REEL1_FRAMES} from './reels/Reel1Drill';
+import {Reel2Silence, REEL2_FRAMES} from './reels/Reel2Silence';
+import {Reel3Sales, REEL3_FRAMES} from './reels/Reel3Sales';
 
 // Load only the weights we use, and include the Hebrew subset so the RTL copy renders.
 loadFont('normal', {
@@ -141,6 +144,35 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1080}
       />
+
+      {/* ─── REELS: Facebook page, vertical only ─── */}
+
+      <Folder name="Reels">
+        <Composition
+          id="Reel1-Drill"
+          component={Reel1Drill}
+          durationInFrames={REEL1_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Reel2-Silence"
+          component={Reel2Silence}
+          durationInFrames={REEL2_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="Reel3-Sales"
+          component={Reel3Sales}
+          durationInFrames={REEL3_FRAMES}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
     </>
   );
 };

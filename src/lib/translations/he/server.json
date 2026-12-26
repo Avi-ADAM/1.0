@@ -1,5 +1,6 @@
 {
   "error": {
+    "coverUnreadable": "לא הצלחנו להוריד את התמונה, ולכן לא נוצר כלום. אפשר להחליף אותה או להסיר אותה ולפרסם שוב.",
     "priceRequired": "נדרש מחיר גדול מאפס",
     "nameRejected": "השם לא עבר בדיקת תוכן ({{reasons}})",
     "rikmaMembersOnly": "רק חבר רקמה יכול ליצור בה מוצר",
@@ -46,16 +47,16 @@
     "startedTitle": "הפגישה התחילה!",
     "startedMessage": "כל המשתתפים מוכנים - הפגישה פעילה!",
     "readyTitle": "מוכן!",
-    "waitingFor": "ממתין לעוד {{count}} משתתפ/ים...",
+    "waitingFor": "משתתפים שעוד חסרים: {{count}}...",
     "waitingTitle": "ממתין למשתתפים...",
-    "waitingApproval": "ממתין ל-{{count}} משתתפ/ים לאישור",
+    "waitingApproval": "משתתפים שעוד לא אישרו: {{count}}",
     "meetingReadyTitle": "פגישה מוכנה!",
     "allOnline": "כולם אונליין לפגישה: {{name}}",
-    "notParticipant": "את/ה לא משתתף/ת בפגישה הזו",
+    "notParticipant": "אין לך השתתפות בפגישה הזו",
     "endBeforeLeaving": "הפגישה פעילה עכשיו. צריך לסיים אותה לפני שמסירים אותה מהרשימה"
   },
   "donation": {
-    "supporter": "תומך/ת",
+    "supporter": "אדם מהקהילה",
     "forMission": "עבור המשימה: {{name}}",
     "stipend": "למימון מלגת הקיום שלה ({{rate}} לשעה)",
     "stipendWithBudget": "למימון מלגת הקיום שלה ({{rate}} לשעה, עד {{budget}})",

@@ -119,7 +119,7 @@ export async function POST({ request, fetch }) {
 					recipients: { type: 'specificUsers', config: { userIdsParam: 'participants' } },
 					templates: {
 						title: {
-							he: 'אורח/ת נכנס/ה לפגישה',
+							he: 'כניסת אורח לפגישה',
 							en: 'A guest joined your meeting',
 							ar: 'انضم ضيف إلى اجتماعك',
 							ru: 'Гость присоединился к встрече',
@@ -129,7 +129,7 @@ export async function POST({ request, fetch }) {
 							hi: 'एक अतिथि आपकी मीटिंग में शामिल हुए'
 						},
 						body: {
-							he: `${guest.name} נכנס/ה כאורח/ת לפגישה "${name}"`,
+							he: `כניסה כאורח לפגישה "${name}": ${guest.name}`,
 							en: `${guest.name} joined "${name}" as a guest`,
 							ar: `${guest.name} انضم إلى "${name}" كضيف`,
 							ru: `${guest.name} присоединился к «${name}» как гость`,

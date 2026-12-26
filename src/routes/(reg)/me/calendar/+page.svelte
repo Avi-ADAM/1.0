@@ -35,6 +35,8 @@
     weeksOf
   } from '$lib/me/activity.js';
   import { monthFormat } from '$lib/components/me/month/format.js';
+  import { isBlocked } from '$lib/resources/ledgerView.js';
+  import BlockDates from '$lib/components/me/month/BlockDates.svelte';
   import MonthTrend from '$lib/components/me/month/MonthTrend.svelte';
   import MonthWeave from '$lib/components/me/month/MonthWeave.svelte';
   import ThreadRow from '$lib/components/me/month/ThreadRow.svelte';
@@ -123,7 +125,9 @@
   );
   let monthThreads = $derived(threads.filter((b) => covers(b, monthFrom, monthTo)));
   let out = $derived(
-    data.bookings.filter((b) => b.status !== 'cancelled' && !b.handedOver && covers(b, monthFrom, monthTo)).length
+    data.bookings.filter(
+      (b) => b.status !== 'cancelled' && !b.handedOver && !isBlocked(b) && covers(b, monthFrom, monthTo)
+    ).length
   );
 
   let withWork = $derived(show !== 'resources');
@@ -215,14 +219,30 @@
       for (const part of work.byRikma) lines.push(`${nameOf(part.rikmaId)}: ${fmt.hours(part.hours)}`);
     }
     const held = withThreads ? onDay(d) : [];
-    if (held.length) lines.push(`${$t('me.month.show.resources')}: ${held.map((b) => b.spName).join(', ')}`);
+    if (held.length) lines.push(`${$t('me.month.show.resources')}: ${held.map((b) => (isBlocked(b) ? `${b.spName} (${$t('resources.source.blackout')})` : b.spName)).join(', ')}`);
     return lines.join('\n');
   }
 
   let listDays = $derived([...gridDays.values()].sort((a, b) => b.day.localeCompare(a.day)));
   let focused = $derived(data.resources.find((r) => r.id === sp)?.name ?? '');
   /** No hours ever, no resources ever: the page says how it starts instead of a grid of nothing. */
-  let nothing = $derived(!data.failed.length && !data.work.sessions.length && !data.bookings.length && !data.entries.length);
+  let nothing = $derived(
+    !data.failed.length &&
+      !data.work.sessions.length &&
+      !data.bookings.length &&
+      !data.entries.length &&
+      !(data.canBlock && data.resources.length)
+  );
+
+  // ── days the member closes on their own resource ──────────────────────────
+  let blocking = $state(false);
+  /** @param {string} from - the first day closed: what the calendar turns to */
+  async function blocked(from) {
+    blocking = false;
+    turnTo(from.slice(0, 7));
+    pressed = from;
+    await invalidateAll();
+  }
 
   let allMissions = $state(false);
   const MISSIONS = 6;
@@ -357,6 +377,21 @@
           {/each}
         </div>
       {/if}
+      {#if show === 'resources' && data.canBlock && data.resources.length}
+        {#if blocking}
+          <BlockDates
+            resources={data.resources}
+            bookings={data.bookings}
+            userId={data.uid}
+            chosen={sp}
+            day={day || today}
+            onSaved={blocked}
+            onClose={() => (blocking = false)}
+          />
+        {:else}
+          <button type="button" class="action quiet mb-3" onclick={() => (blocking = true)}>{$t('me.month.block.open')}</button>
+        {/if}
+      {/if}
       {#if sp && !threads.length && !missing('resources')}
         <p class="mb-3 text-surfaceInk">{$t('me.month.free', { name: focused || $t('me.month.thisResource') })}</p>
       {/if}
@@ -385,8 +420,11 @@
                   <li><span class="key" style:background={colorOf(r.id)} aria-hidden="true"></span><bdi>{r.name}</bdi></li>
                 {/each}
               {/if}
-              {#if gridThreads.length}
+              {#if gridThreads.some((b) => !isBlocked(b))}
                 <li><span class="key stitch" aria-hidden="true"></span>{$t('me.month.threadKey')}</li>
+              {/if}
+              {#if gridThreads.some(isBlocked)}
+                <li><span class="key stitch dotted" aria-hidden="true"></span>{$t('me.month.block.key')}</li>
               {/if}
             </ul>
           </div>
@@ -404,7 +442,7 @@
                   <WorkRow {piece} work={data.work} color={colorOf(piece.session.rikmaId)} {fmt} />
                 {/each}
                 {#each dayThreads as booking (booking.id)}
-                  <ThreadRow {booking} {now} {fmt} />
+                  <ThreadRow {booking} {now} {fmt} onChanged={invalidateAll} />
                 {/each}
               </ul>
               {#each dayEntries as entry (entry.id)}
@@ -434,7 +472,7 @@
               view = 'month';
             }}
             onMonth={turnTo}
-            words={{ today: $t('me.month.today'), prev: $t('me.month.prevWeek'), next: $t('me.month.nextWeek'), resources: $t('me.month.show.resources') }}
+            words={{ today: $t('me.month.today'), prev: $t('me.month.prevWeek'), next: $t('me.month.nextWeek'), resources: $t('me.month.show.resources'), blocked: $t('resources.source.blackout') }}
           />
         {:catch}
           <p class="py-10 text-center text-surfaceInk">{$t('me.month.weekFailed')}</p>
@@ -444,7 +482,7 @@
           <h3 class="font-bold text-surfaceInk">{$t('me.month.show.resources')}</h3>
           <ul class="rows mb-4">
             {#each gridThreads as booking (booking.id)}
-              <ThreadRow {booking} {now} {fmt} />
+              <ThreadRow {booking} {now} {fmt} onChanged={invalidateAll} />
             {/each}
           </ul>
         {/if}
@@ -648,6 +686,9 @@
     height: 4px;
     vertical-align: middle;
     background: repeating-linear-gradient(90deg, var(--thread) 0 6px, transparent 6px 9px);
+  }
+  .stitch.dotted {
+    background: repeating-linear-gradient(90deg, var(--surface-muted) 0 3px, transparent 3px 7px);
   }
 
   .tiles {

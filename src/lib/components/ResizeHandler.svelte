@@ -10,9 +10,11 @@
     if (renderer && size && size.width && size.height) {
       renderer.setSize(size.width, size.height)
       
-      if (camera && camera.isPerspectiveCamera) {
-        camera.aspect = size.width / size.height
-        camera.updateProjectionMatrix()
+      // `camera` is a store: the camera itself is on `.current`.
+      const cam = camera.current
+      if ('isPerspectiveCamera' in cam && 'aspect' in cam) {
+        cam.aspect = size.width / size.height
+        cam.updateProjectionMatrix()
       }
       
       invalidate()

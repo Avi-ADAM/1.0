@@ -1,0 +1,19 @@
+/* G3 "שכח לכבות" */
+#coffee { position: absolute; font-size: 190px; bottom: -40px; inset-inline-end: -60px; }
+#sw { position: absolute; top: 1190px; left: 190px; width: 700px; height: 190px; border-radius: 100px; background: #14161f; border: 4px solid #33384a; display: flex; align-items: center; justify-content: space-between; padding: 0 50px; font-size: 62px; font-weight: 900; color: #8b90a5; }
+#sw i { position: relative; width: 190px; height: 104px; border-radius: 60px; background: #333848; flex: none; }
+#sw i::after { content: ''; position: absolute; top: 10px; inset-inline-start: 10px; width: 84px; height: 84px; border-radius: 50%; background: #fff; transform: translateX(var(--x, 0)); }
+#sw.on { background: #052e16; border-color: var(--on); color: #4ade80; box-shadow: 0 0 80px rgba(34,197,94,.45); } #sw.on i { background: var(--on); }
+.cal { position: absolute; left: 0; right: 0; text-align: center; font: 900 170px 'Inter', 'Heebo'; direction: ltr; color: #fff; text-shadow: 0 8px 0 rgba(0,0,0,.4); }
+.light { position: absolute; width: 900px; height: 900px; border-radius: 50%; filter: blur(60px); opacity: .55; mix-blend-mode: screen; }
+.dancer { position: absolute; font-size: 210px; }
+.tie { position: absolute; inset: 0; width: 640px; height: 640px; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+#ball { position: absolute; top: -20px; left: 50%; margin-left: -100px; font-size: 200px; }
+.vcall { position: absolute; top: 330px; left: 70px; right: 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.tile { height: 440px; border-radius: 44px; background: #1c2030; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.tile .mini { width: 240px; height: 240px; font-size: 150px; } .tile small { position: absolute; bottom: 20px; inset-inline-start: 26px; font-size: 36px; font-weight: 700; }
+.tile.off { border: 5px dashed #3c4258; background: none; } .tile.off .mini { background: #2a2f42; filter: grayscale(1); opacity: .45; }
+#wtitle { position: absolute; top: 190px; left: 70px; right: 70px; text-align: center; font-size: 52px; font-weight: 800; color: #aeb4cc; }
+#rphone { position: absolute; font-size: 240px; top: 760px; inset-inline-start: 110px; }
+#sFix .cap { top: 780px; }
+html[lang="en"] #sFix .cap { font-size: 84px; } html[lang="en"] #sw { font-size: 54px; white-space: nowrap; }

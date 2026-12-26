@@ -5,6 +5,7 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { summarizeRatsonNodes, withNoticeUpdates } from '$lib/concierge/summary.js';
 import { loadWishNotices } from '$lib/server/concierge/notices';
 import { rtKey } from '$lib/realtime/scopes.js';
+import { loadProductDraftPage } from '$lib/server/prefill/productDraftPage';
 
 const DEFAULT_PIC =
   'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
@@ -39,7 +40,7 @@ function buildPics(profilePic) {
   return { picLink, avatarSmall: small };
 }
 
-export async function load({ locals, fetch, depends }) {
+export async function load({ locals, fetch, depends, url }) {
   depends(rtKey('user:*'));
   // Lets socket notifications / actions refresh just this page via
   // invalidate('app:meProfile') instead of a full reload.
@@ -53,6 +54,12 @@ export async function load({ locals, fetch, depends }) {
   if (!tok || !uid) {
     throw redirect(303, '/login');
   }
+
+  // A product an agent prepared, waiting for the member's approval.
+  const productDraftPromise =
+    url.searchParams.get('action') === 'createproduct'
+      ? loadProductDraftPage(url.searchParams.get('draft') ?? '', String(uid), fetch)
+      : null;
 
   // The concierge summary (drafts / on order / updates) rides alongside the
   // profile, not after it — and never fails the page: null just hides the
@@ -76,9 +83,10 @@ export async function load({ locals, fetch, depends }) {
     .then(async (summary) => withNoticeUpdates(summary, await noticesPromise));
 
   try {
-    const [data, concierge] = await Promise.all([
+    const [data, concierge, productDraft] = await Promise.all([
       sendViaProxy(fetch, 'meProfile', { uid: String(uid) }),
-      conciergePromise
+      conciergePromise,
+      productDraftPromise
     ]);
 
     const userData = data?.usersPermissionsUser?.data;
@@ -116,6 +124,7 @@ export async function load({ locals, fetch, depends }) {
       total: meData.hervachti ?? 0,
       showGuide: meData.profilManualAlready !== true,
       concierge,
+      productDraft,
       // The GitHub connect flow runs on the API host (settings page card).
       githubConnectBase: ssrApiBase(),
       business: locals.theme === 'business',
@@ -138,6 +147,7 @@ export async function load({ locals, fetch, depends }) {
       total: 0,
       showGuide: false,
       concierge: null,
+      productDraft: null,
       business: locals.theme === 'business',
       loadError: true
     };

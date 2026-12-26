@@ -12,6 +12,8 @@
   import { env } from '$env/dynamic/private';
   import { tellMatured } from '$lib/server/notifications/matured';
   import { archiveTookEffect } from '$lib/server/notifications/maturedNotices';
+  import { bestEffort, releaseEngineBookings } from '$lib/server/resources/bookingStore.js';
+  import { execFromAdmin } from '$lib/server/archive/exec.js';
 
   // The field on each target that names its rikma (STRAPI_SCHEMA_REFERENCE).
   const PROJECT = {
@@ -48,10 +50,18 @@
         } else if (a.lifecycle === 'archived') {
           console.log(`[timegrama/archiveEffective] ${whatami} ${id} already archived`);
         } else {
+          // The engine is closed too, as on every other road that ends one: what
+          // reads `finnished` would otherwise keep a resource that is over.
+          const closed = whatami === 'mashabetahalich' ? ', status_mashab: closed, finnished: true' : '';
           await SendToAdmin(
-            `mutation { ${mutation}(id: ${id}, data: { lifecycle: archived }) { data { id } } }`,
+            `mutation { ${mutation}(id: ${id}, data: { lifecycle: archived${closed} }) { data { id } } }`,
             env.ADMINMONTHER
           );
+          if (whatami === 'mashabetahalich') {
+            await bestEffort('archiveEffective', () =>
+              releaseEngineBookings(execFromAdmin(SendToAdmin, env.ADMINMONTHER), id)
+            );
+          }
           // The date the rikma agreed to came — tell it (N5).
           const rel = a[PROJECT[whatami]]?.data;
           await tellMatured(

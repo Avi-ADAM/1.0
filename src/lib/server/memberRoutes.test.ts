@@ -8,6 +8,12 @@ describe('guestLoginPath', () => {
     );
   });
 
+  it('keeps the query, so a prepared form is still there after signing in', () => {
+    const search = '?action=createproduct&draft=d1.a-b_c';
+    const to = guestLoginPath({ routeId: '/(reg)/me', tok: false, pathname: '/me', search });
+    expect(new URL(String(to), 'https://1lev1.com').searchParams.get('from')).toBe(`/me${search}`);
+  });
+
   it('leaves a signed-in member alone, also when the identity check did not answer', () => {
     expect(guestLoginPath({ routeId: '/(reg)/me', tok: 'jwt', pathname: '/me' })).toBeNull();
   });

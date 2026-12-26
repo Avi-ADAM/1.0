@@ -40,7 +40,6 @@ For a plugin called `<key>` (short, lowercase, never changed after release):
 | `src/lib/plugins/hosted/index.ts` | one line that registers it |
 | `src/lib/plugins/hosted/<key>/*.ts` | your own logic, pure and tested |
 | `src/routes/(reg)/moach/[projectId]/<tool>/` | the screens |
-| `src/lib/moach/nav.ts` | which door of the rikma your screen stands behind |
 | `src/mastra/tools/<key>Tools.ts` and `src/lib/server/mcp/toolManifest.ts` | MCP tools (optional) |
 | `src/lib/translations/<locale>/<key>.json`, `store.json`, `moach.json` | the words, in all 8 languages |
 
@@ -55,9 +54,14 @@ For a plugin called `<key>` (short, lowercase, never changed after release):
   mcpTools: ['getPromoOverviewTool', …],  // answer only where the plugin is on
   startActions: ['refreshPromoYoutube'],  // actions of your own that start something new
   byDefault: 'off',                       // always, for a store plugin
-  store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', adds: ['board', 'publications', 'growth', 'agents'] }
+  store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', door: 'people', adds: ['board', 'publications', 'growth', 'agents'] }
 }
 ```
+
+`door` is the door of the rikma your screen stands behind: `pulse`, `agree`, `doing`,
+`value` or `people`. Choose the one where a member would look for it: once a rikma
+adds the plugin, it is part of that door like any other tool. Leave it out when none
+fits, and the plugin stands behind a "Plugins" door of its own.
 
 `startActions` lists only what **starts** something. An action that answers,
 closes or pays an existing commitment is never listed: putting a tool away must
@@ -152,7 +156,9 @@ The promo tracker does all of it in `hosted/promo/question.ts`,
 
 Copy the shape of `src/routes/(reg)/moach/[projectId]/promo/`.
 
-- Add the screen to a door in `src/lib/moach/nav.ts`.
+- Its place in the menus is made for you from the manifest's `tools` and `door`: the
+  door's row, its circle on the rikma's home, and "all tools". Until a rikma adds the
+  plugin, a search in "all tools" leads to its store page.
 - A rikma may put your plugin away while somebody is reading. Take
   `isPluginOn(data.toolset, KEY)` and hide what writes when it is off.
 - Use the theme's colors (`bg-surface`, `text-surfaceInk`, `text-goldink`, …), so

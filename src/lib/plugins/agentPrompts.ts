@@ -36,7 +36,7 @@ Before you write code
 What you write
 - The manifest: one entry in src/lib/plugins/builtin.ts, byDefault: 'off'.
 - The records: src/lib/plugins/hosted/<key>/plugin.ts says what each kind of record may hold, one function a kind that returns a clean record or null. Register it in src/lib/plugins/hosted/index.ts. Storage is already built: readHosted on the server, saveRecords and deleteRecord on the screen. Never call the database yourself.
-- The screens: src/routes/(reg)/moach/[projectId]/<tool>/, and their place in src/lib/moach/nav.ts. Hide what writes when the plugin is off.
+- The screens: src/routes/(reg)/moach/[projectId]/<tool>/. Their place in the menus comes from store.door in the manifest. Hide what writes when the plugin is off.
 - The words: src/lib/translations/<locale>/<key>.json in all 8 languages, through $t(). Layout is logical (ms-, text-start), never left or right.
 - The store page: store.json, p.<key>, in all 8 languages. It is public. The same words fill the page, the search result, the picture of a shared link and the card the members vote on.
 - Tools for agents (optional): src/mastra/tools/<key>Tools.ts and a row in src/lib/server/mcp/toolManifest.ts.

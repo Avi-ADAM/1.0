@@ -76,6 +76,7 @@
 כולם `selfWrite` + `project:member` (כל חבר רשאי לתפעל — לקבל חבילה היא עבודת הרקמה, §3.4). Idempotent היכן שרלוונטי; כל שגיאה חוזרת כטקסט ולא כ-exception צורם.
 
 #### `createRikmaProduct({ name, descrip?, price, quant?, kindOf?, pricingMode?, projectId?, newRikmaName?, picId?, location? })`
+- **מ-2026-12-25:** בלי `projectId` (או עם `newRikmaName`) הכלי לא יוצר דבר. הוא מחזיר `prepared` וקישור `/me?action=createproduct&draft=…`, והמוצר והרקמה המארחת נוצרים רק בלחיצה על פרסום במסך האישור (`ProductDraftReview.svelte`, הטיוטה ב-`src/lib/prefill/productDraft.ts`). מפתח הטיוטה נשמר ב-`externalKey`, ולכן לחיצה כפולה או רענון לא יוצרים מוצר שני. עם `projectId` אין שינוי.
 - עטיפה של `createPersonalMatanot` (M3): אותן שלוש צורות אירוח — ברירת מחדל home (personal, owner_user), `projectId` (חבר באותה רקמה — 274getProjectMembers), `newRikmaName` (crWeaveFull + `createPersonalMatanot`).
 - ל-`fixed` פשוט זה המוצר הנמכר בקופה (`checkout:true` כש-status_of_voting=active ו-price≠null — `checkoutOf` ב-shop.ts); `estimated/quote` נוצרים אבל `POST /orders` יסרב אותם ב-`NOT_CHECKOUTABLE` עד שיהפכו ל-fixed בחנות — הכלי מחזיר URL כדי לבדוק `checkout`.
 - מחזיר `productId`, `projectId`, `origin`, `url`, `manageUrl`.

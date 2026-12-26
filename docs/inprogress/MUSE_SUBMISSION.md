@@ -191,7 +191,7 @@ All the tools a regular member gets at `/api/mcp`, with no separate door: Meta s
 | `logLeadActivityTool` | Log a lead conversation | Write | shared rikma records, at once |
 | `getShippingConfigTool` | Get shipping setup | Read |  |
 | `quoteShippingTool` | Quote shipping | Read |  |
-| `createRikmaProductTool` | Create a rikma product | Write | shared rikma records, at once |
+| `createRikmaProductTool` | Create a rikma product | Write | with a rikma id: shared rikma records, at once; without one: only a link to a draft the member publishes on the site |
 | `updateRikmaProductTool` | Update rikma product | Write | shared rikma records, at once |
 | `archiveRikmaProductTool` | Archive a rikma product | Sensitive write | own records |
 | `setShopStockTool` | Set shop stock | Write | shared rikma records, at once |

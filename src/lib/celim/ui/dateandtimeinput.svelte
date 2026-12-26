@@ -72,7 +72,6 @@ const outputFormat = 'HH:mm dd/MM/yy';
       open = false;
      }}
      class="rounded-md border shadow-sm bg-slate-700 text-gold "
-     captionLayout="dropdown"
      isDateUnavailable={
        (date =>
          minDate instanceof CalendarDate && date instanceof CalendarDate

@@ -12,6 +12,7 @@
   } from '$lib/celim/validators.js';
   import { createFieldValidator } from '$lib/celim/validation.js';
   import { loginWithPasskey, passkeysHere } from '$lib/auth/account';
+  import { parkDraft, shortWayBack } from '$lib/auth/parkedDraft';
 
   let { data, form } = $props();
 
@@ -54,7 +55,7 @@
   // Already filtered by the load — see $lib/auth/redirectTarget.js.
   let redirectTo = $derived(data?.from || '');
   let googleHref = $derived(
-    `/login/google${redirectTo ? `?from=${encodeURIComponent(redirectTo)}` : ''}`
+    `/login/google${redirectTo ? `?from=${encodeURIComponent(shortWayBack(redirectTo))}` : ''}`
   );
 
   const [validity, validate] = createFieldValidator(
@@ -301,6 +302,7 @@
     <a
       class="auth-secondary google-button"
       href={googleHref}
+      onclick={() => parkDraft(redirectTo)}
       data-sveltekit-reload
       data-sveltekit-preload-data="false"
     >

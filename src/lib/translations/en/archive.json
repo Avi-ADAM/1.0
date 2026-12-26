@@ -85,6 +85,7 @@
     "matured": "Approved unanimously and applied",
     "countered": "Proposal sent - the clock reset",
     "error": "Something went wrong, please try again",
+    "alreadyOpen": "There is already an open proposal about this, and you can respond to it",
     "applied": "The object was archived",
     "appliedAndLeft": "Archived, and the rikma membership ended with it",
     "proposed": "The proposal was sent to the rikma",

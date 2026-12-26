@@ -110,7 +110,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
             ? { he: '💗 מישהו רוצה לממן משימה', en: '💗 Someone wants to fund a mission' }
             : { he: '💗 מישהו רוצה לתרום', en: '💗 Someone wants to donate' },
           body: {
-            he: `${donor} מעוניין/ת לתרום ל"${projectName}"${amountHe}${tail}. תיאמו קבלת הכסף ורשמו את התרומה כדי שתיכנס לחישוב הכיסוי.`,
+            he: `הצעה מאת ${donor}: לתרום ל"${projectName}"${amountHe}${tail}. תיאמו קבלת הכסף ורשמו את התרומה כדי שתיכנס לחישוב הכיסוי.`,
             en: `${donor} wants to donate to "${projectName}"${amountEn}${tail}. Coordinate receiving the money and record the donation so it counts toward coverage.`
           }
         },

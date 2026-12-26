@@ -545,9 +545,16 @@ Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient backgr
 | `c4-price` | ~36 ש׳ | לקוחות הקונסיירז' | הומור | `/made-for-you` | ⬜ |
 | `c5-fineprint` | ~30 ש׳ | לקוחות הקונסיירז' | הומור | `/made-for-you` | ⬜ |
 | `c6-dad` | ~30 ש׳ | לקוחות הקונסיירז' | הומור | `/made-for-you` | ⬜ |
+| `g1-wednesday` | ~38 ש׳ | צוותים קטנים וחברים | מספר + הומור | `meetings.1lev1.com` | ⬜ |
+| `g2-when` | ~37 ש׳ | שותפים וצוותים קטנים | הומור | `meetings.1lev1.com` | ⬜ |
+| `g3-forgot` | ~34 ש׳ | צוותים קטנים | כאב מוכר + הומור | `meetings.1lev1.com` | ⬜ |
+| `g4-2340` | ~36 ש׳ | זוגות וחברים בשעות הפוכות | סיפור (רגשי) | `meetings.1lev1.com` | ⬜ |
+| `g5-grandma` | ~35 ש׳ | משפחות | הומור | `meetings.1lev1.com` | ⬜ |
+| `g6-candidate` | ~34 ש׳ | חברי 1lev1 | כאב מוכר | דף הבית של 1lev1 (לעמודי הרקמה ולערוצים של החברים, לא לרשתות) | ⬜ |
 
 **לפני פרסום של C1 ו-C6:** הרכיבים שהבקשה מתפרקת אליהם מאוירים — לבדוק מול פירוק אמיתי של הקונסיירז'.
 **R1–R3:** האזנה לעברית של Gemini.
+**G1–G6 (פגישות זהב):** להאזין לעברית לפני פרסום (המילים נבדקו בתמלול אוטומטי, המבטא וההטעמות לא). הדלת היא `meetings.1lev1.com`, לא דף הבית; רק G6 נשאר בתוך 1lev1.
 
 **פרומפט קאבר לרילסים — מבנה משותף.** כל פרומפט למטה מסתיים בשורת טקסט עברית; לגרסה האנגלית מחליפים
 רק את שורות הטקסט במה שכתוב תחת "EN", ומוחקים את `right-to-left`.
@@ -919,6 +926,294 @@ EN: Line 1: "Dad has everything." · Line 2: "Except this."
 **פרומפט לתמונת נושא:**
 ```
 Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), magenta (#ff0090) and gold (#f5b301) accents. A small cozy venue: a dad playing guitar on a low stage with two old friends, three grown children in the front row laughing and tearing up; neckties hang forgotten on a coat rack. Warm, emotional, minimal. No text, no letters, no logos.
+```
+
+---
+
+### G1 · `g1-wednesday` — "מה עם רביעי?"
+
+**שם (he):** 47 הודעות כדי לקבוע פגישה של חצי שעה
+**Title (en):** 47 messages to set up a half-hour meeting
+
+**תיאור (he):**
+```
+רביעי? אני בגן. חמישי? בחו״ל. ראשון? ...רביעי הבא?
+
+בפגישת זהב אין תאריך ואין סקר זמנים. כל אחד מסמן "זמין" כשהוא פנוי, וברגע שכולם פנויים יחד כולם מקבלים התראה.
+
+בלי "מה עם רביעי" 👉 https://meetings.1lev1.com
+בחינם
+
+#פגישות #ניהול_זמן #וואטסאפ #הומור #פגישות_זהב
+```
+
+**Description (en):**
+```
+Wednesday? Preschool. Thursday? Abroad. Monday? ...How about next Wednesday?
+
+A golden meeting has no date and no scheduling poll. Everyone taps "available" when they happen to be free, and the moment you are all free together, everyone gets a notification.
+
+No more "what about Wednesday" 👉 https://meetings.1lev1.com
+Free
+
+#meetings #scheduling #productivity #comedy #goldenmeetings
+```
+
+**פרומפט לקאבר:**
+```
+Vertical 9:16 cover, 1080x1920, flat vector illustration, deep indigo-to-near-black gradient background (#1a1238 to #0f0b24), accents gold (#f5b301) and hot magenta (#ff0090), clean, playful, high contrast.
+CENTER: a phone standing upright, its group chat overflowing: dozens of small message bubbles spill out of the screen and pile up around it like popcorn, with a red counter badge on top that reads "47". Three tiny faces in colored rings (orange, violet, green) are buried up to their eyes in the pile.
+MIDDLE THIRD, above, bold Hebrew headline, right-to-left, exact text:
+Line 1 (white): "47 הודעות."
+Line 2 (gold): "חצי שעה."
+Hebrew spelled exactly as given, letters not mirrored, no other text besides "47", no logos.
+EN: Line 1: "47 messages." · Line 2: "Half an hour."
+```
+
+**פרומפט לתמונת נושא:**
+```
+Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), gold (#f5b301) and magenta (#ff0090) accents. On the left, a wall calendar with every day crossed out in red and crumpled chat bubbles on the floor; on the right, the same three small faces in colored rings (orange, violet, green), each with a glowing green dot, meeting under one golden clock with no hands. Playful, minimal. No text, no letters, no logos.
+```
+
+---
+
+### G2 · `g2-when` — "מתי נוח לכם?"
+
+**שם (he):** שאלנו ארבעה שותפים מתי נוח להם להיפגש
+**Title (en):** We asked four partners when it suits them to meet
+
+**תיאור (he):**
+```
+"בבוקר. אבל לא מוקדם. וגם לא מאוחר."
+"אני גמישה לגמרי! חוץ משני, רביעי וחמישי."
+
+סקר זמנים שואל מתי אולי. בפגישת זהב לא שואלים: כל אחד לוחץ "זמין" כשהוא פנוי, וכשזה קורה לכולם באותו רגע, הפגישה מוכנה.
+
+פגישות זהב, בחינם 👉 https://meetings.1lev1.com
+
+#פגישות #שותפות #תיאום_פגישות #הומור #פגישות_זהב
+```
+
+**Description (en):**
+```
+"Mornings. But not early. And also not late."
+"I'm totally flexible! Except Monday, Wednesday and Thursday."
+
+A poll asks when you might be free. A golden meeting doesn't ask: everyone taps "available" when they are, and when that happens to all of you at once, the meeting is ready.
+
+Golden Meetings, free 👉 https://meetings.1lev1.com
+
+#meetings #scheduling #teamwork #comedy #goldenmeetings
+```
+
+**פרומפט לקאבר:**
+```
+Vertical 9:16 cover, 1080x1920, flat vector illustration, deep indigo-to-near-black gradient background (#1a1238 to #0f0b24), accents gold (#f5b301) and hot magenta (#ff0090), clean, playful, high contrast.
+CENTER: four cartoon faces, each inside a different colored ring (orange, violet, green, blue): one jogging and sweating, one yawning with a baby on her shoulder, one in sunglasses and headphones, one smiling far too brightly. Between them a giant scheduling poll grid, completely empty except for one green cell that is crumbling to dust.
+MIDDLE THIRD, above, bold Hebrew headline, right-to-left, exact text:
+Line 1 (white): "מתי נוח לכם?"
+Line 2 (gold): "אף פעם."
+Hebrew spelled exactly as given, letters not mirrored, no other text, no logos.
+EN: Line 1: "When suits you?" · Line 2: "Never."
+```
+
+**פרומפט לתמונת נושא:**
+```
+Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), gold (#f5b301) and magenta (#ff0090) accents. A big empty scheduling grid fading into dust on the left; on the right the same four small faces in colored rings (orange, violet, green, blue) light up with green dots at the same instant, joined by one golden ring of light. Playful, minimal. No text, no letters, no logos.
+```
+
+---
+
+### G3 · `g3-forgot` — "שכח לכבות"
+
+**שם (he):** סימנתי שאני פנוי. בתשע בבוקר.
+**Title (en):** I marked myself as free. At nine in the morning.
+
+**תיאור (he):**
+```
+09:00 — "זמין עכשיו" ☕
+16:30 — על הרחבה בחתונה, עניבה על הראש. ועדיין "זמין".
+
+זה קרה לנו, אז תיקנו: בפגישות זהב הזמינות נכבית מעצמה, אחרי שעה או אחרי כמה זמן שתבחרו. עדיין פנויים? מאריכים בלחיצה.
+
+זמין עכשיו. לא לנצח 👉 https://meetings.1lev1.com
+בחינם
+
+#פגישות #ישיבת_צוות #חתונה #הומור #פגישות_זהב
+```
+
+**Description (en):**
+```
+9:00 AM: "Available now" ☕
+4:30 PM: on the dance floor at a wedding, tie around his head. Still "available".
+
+This happened to us, so we fixed it: in Golden Meetings your availability switches itself off, after an hour or however long you choose. Still free? One tap extends it.
+
+Available now. Not forever 👉 https://meetings.1lev1.com
+Free
+
+#meetings #remotework #wedding #comedy #goldenmeetings
+```
+
+**פרומפט לקאבר:**
+```
+Vertical 9:16 cover, 1080x1920, flat vector illustration, deep indigo-to-near-black gradient background (#1a1238 to #0f0b24), accents gold (#f5b301) and hot magenta (#ff0090), clean, playful, high contrast.
+CENTER: a joyful guy in an orange ring dancing at a wedding under a disco ball, necktie tied around his head, while the phone in his jacket pocket glows with a big green switch stuck on "on" and vibrates. Two dancers behind him, colored party lights.
+MIDDLE THIRD, above, bold Hebrew headline, right-to-left, exact text:
+Line 1 (white): "זמין עכשיו."
+Line 2 (gold): "משעה תשע."
+Hebrew spelled exactly as given, letters not mirrored, no other text, no logos.
+EN: Line 1: "Available now." · Line 2: "Since 9 AM."
+```
+
+**פרומפט לתמונת נושא:**
+```
+Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), gold (#f5b301) and magenta (#ff0090) accents. Split scene: on the left a video call with three bored faces and one empty tile; on the right a dance floor with a disco ball and a happy man with a necktie around his head. Between them a large green toggle switch with a golden countdown ring that is just closing. Playful, minimal. No text, no letters, no logos.
+```
+
+---
+
+### G4 · `g4-2340` — "23:40"
+
+**שם (he):** היא עובדת במשמרות לילה. הוא קם בחמש.
+**Title (en):** She works night shifts. He gets up at five.
+
+**תיאור (he):**
+```
+"נדבר מחר?" "מחר אני במשמרת." "בשבוע הבא?"
+שבועות של כמעט. ורעיון אחד משותף שמחכה על פתק.
+
+בפגישת זהב כל אחד מסמן מתי הוא פנוי, בלי לתאם. ברגע שיש חפיפה, אפילו של רבע שעה, שניכם יודעים.
+
+הרגע שלכם קיים, צריך רק לתפוס אותו 👉 https://meetings.1lev1.com
+בחינם
+
+*הסיפור הוא המחשה.
+#משמרות #זמן_ביחד #חברות #רעיון_משותף #פגישות_זהב
+```
+
+**Description (en):**
+```
+"Talk tomorrow?" "I'm on shift tomorrow." "Next week?"
+Weeks of almost. And one shared idea waiting on a sticky note.
+
+In a golden meeting each of you marks when you're free, with nothing to coordinate. The moment you overlap, even for fifteen minutes, you both know.
+
+Your moment is out there, you just have to catch it 👉 https://meetings.1lev1.com
+Free
+
+*The story is an illustration.
+#nightshift #friendship #timetogether #ideas #goldenmeetings
+```
+
+**פרומפט לקאבר:**
+```
+Vertical 9:16 cover, 1080x1920, flat vector illustration, deep indigo-to-near-black gradient background (#1a1238 to #0f0b24), accents gold (#f5b301) and hot magenta (#ff0090), clean, playful, high contrast.
+CENTER: a quiet night scene split in two: on the left a nurse in scrubs at a hospital window, on the right a bearded man in a robe on a couch, each face lit from below by a phone glowing gold at the same second. A small yellow sticky note floats on the line between the two halves. Calm, tender, not comic.
+MIDDLE THIRD, above, bold Hebrew headline, right-to-left, exact text:
+Line 1 (white): "23:40."
+Line 2 (gold): "סוף סוף."
+Hebrew spelled exactly as given, letters not mirrored, no other text, no logos.
+EN: Line 1: "23:40." · Line 2: "Finally."
+```
+
+**פרומפט לתמונת נושא:**
+```
+Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), gold (#f5b301) and magenta (#ff0090) accents. A dark blue night city: two distant windows, one in a hospital and one in an apartment building, light up in gold at the same moment, joined by a thin golden thread across the sky. Tender, quiet, minimal. No text, no letters, no logos.
+```
+
+---
+
+### G5 · `g5-grandma` — "סבתא לא נרשמת"
+
+**שם (he):** הזמנתי את סבתא לפגישה משפחתית
+**Title (en):** I invited Grandma to a family meeting
+
+**תיאור (he):**
+```
+"חשבון? יש לי חשבון בבנק."
+"איזה מייל? המייל זה הבן שלי."
+
+בפגישת זהב מזמינים אורח בקישור אישי. בלי הרשמה, בלי סיסמה, רק שם. וסבתא רחל כבר בפנים, ושואלת מה שחשוב: מי אוכל אצלי בשישי?
+
+כולם מוזמנים, גם מי שלא נרשם 👉 https://meetings.1lev1.com
+בחינם
+
+#סבתא #משפחה #ארוחת_שישי #הומור #פגישות_זהב
+```
+
+**Description (en):**
+```
+"An account? I have an account. At the bank."
+"What email? The email is my son."
+
+In a golden meeting you invite a guest with a personal link. No sign-up, no password, just a name. And Grandma Rachel is in, asking what matters: who's eating at my place on Friday?
+
+Everyone's invited, even those who never sign up 👉 https://meetings.1lev1.com
+Free
+
+#grandma #family #technology #comedy #goldenmeetings
+```
+
+**פרומפט לקאבר:**
+```
+Vertical 9:16 cover, 1080x1920, flat vector illustration, deep indigo-to-near-black gradient background (#1a1238 to #0f0b24), accents gold (#f5b301) and hot magenta (#ff0090), clean, playful, high contrast.
+CENTER: a sharp-eyed grandmother in a pink ring, gray bun, glasses pushed up on her forehead, holding a tablet at arm's length and giving it a deeply suspicious look; from the tablet rises a tower of sign-up boxes, padlocks and code fields. A ball of blue yarn with needles at her side.
+MIDDLE THIRD, above, bold Hebrew headline, right-to-left, exact text:
+Line 1 (white): "סיסמה?"
+Line 2 (gold): "לסבתא?!"
+Hebrew spelled exactly as given, letters not mirrored, no other text, no logos.
+EN: Line 1: "A password?" · Line 2: "For Grandma?!"
+```
+
+**פרומפט לתמונת נושא:**
+```
+Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), gold (#f5b301) and magenta (#ff0090) accents. On the left a pile of padlocks, password fields and verification codes; on the right a smiling grandmother with a ball of yarn waving at a tablet where three family faces in colored rings wave back, a golden link connecting them. Warm, playful, minimal. No text, no letters, no logos.
+```
+
+---
+
+### G6 · `g6-candidate` — "צריך לדבר עם המועמד"
+
+**שם (he):** מישהו מציע לרקמה אולפן. צריך לדבר איתו.
+**Title (en):** Someone's offering us a studio. We need to talk to him.
+
+**תיאור (he):**
+```
+"היי אורי! מתי נוח לך?" שלושה יומנים, שותף אחד ששואל "מי זה בכלל?", ורק רצית עשר דקות.
+
+בתוך הרקמה יש כפתור אחד: פגישת זהב. הוא מופיע ברקמה, בתפקיד, במשימה וליד מי שמציע משאב, והפגישה נפתחת כשהשם והאנשים כבר בפנים. משם היא נקבעת כשכולם פנויים. מסמנים "זמין" גם מהבוט בטלגרם.
+
+פגישות זהב, בתוך הרקמה שלכם 👉 https://1lev1.com
+
+#רקמה #שותפות #פגישות_זהב #1lev1
+```
+
+**Description (en):**
+```
+"Hi Ori! When suits you?" Three calendars, one partner asking "who is this anyway?", and all you wanted was ten minutes.
+
+Inside your rikma (a consent-based partnership on 1💗1) there is one button: golden meeting. It sits on the rikma, on a role, on a mission and next to someone offering a resource, and the meeting opens with the name and the people already in it. From there, it's set when everyone is free. You can mark yourself available from the Telegram bot too.
+
+Golden Meetings, inside your rikma 👉 https://1lev1.com
+
+#partnership #teamwork #goldenmeetings #1lev1
+```
+
+**פרומפט לקאבר:**
+```
+Vertical 9:16 cover, 1080x1920, flat vector illustration, deep indigo-to-near-black gradient background (#1a1238 to #0f0b24), accents gold (#f5b301) and hot magenta (#ff0090), clean, playful, high contrast.
+CENTER: an exhausted woman in a pink ring with her head on her desk, surrounded by three oversized calendars whose colored blocks never line up; in front of her nose, a single glowing golden button with a small video-camera icon.
+MIDDLE THIRD, above, bold Hebrew headline, right-to-left, exact text:
+Line 1 (white): "רק רציתי"
+Line 2 (gold): "עשר דקות."
+Hebrew spelled exactly as given, letters not mirrored, no other text, no logos.
+EN: Line 1: "I only wanted" · Line 2: "ten minutes."
+```
+
+**פרומפט לתמונת נושא:**
+```
+Horizontal 16:9, 1280x720, flat vector illustration, deep indigo gradient background (#1a1238 to #0f0b24), gold (#f5b301) and magenta (#ff0090) accents. Three messy overlapping calendars on the left collapse into one glowing golden button on the right, from which two small faces in colored rings (pink and blue) already greet each other. Clean, playful, minimal. No text, no letters, no logos.
 ```
 
 ---

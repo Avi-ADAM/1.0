@@ -1,5 +1,6 @@
 {
   "error": {
+    "coverUnreadable": "We couldn't download the picture, so nothing was created. Replace it or remove it, then publish again.",
     "priceRequired": "The price must be greater than zero",
     "nameRejected": "The name did not pass the content check ({{reasons}})",
     "rikmaMembersOnly": "Only a member of the rikma can create a product in it",

@@ -65,4 +65,25 @@ describe('qidsAccess manifest', () => {
       .map(([qid]) => qid);
     expect(granted.sort()).toEqual(expected.sort());
   });
+
+  it('opens no write of a recurring resource, its cycles or their clock to a member', () => {
+    // These take any id. The actions check whose row it is and write past
+    // /api/send, so a member who calls one directly must be refused.
+    const isWrite = (qid: string) => /^\s*mutation\b/.test((qids as Record<string, string>)[qid]);
+    const recurring = Object.keys(qids).filter(
+      (qid) =>
+        isWrite(qid) &&
+        (/^mrs?[A-Z]/.test(qid) ||
+          /\b(create|update|delete)(Mashabetahalich|Maap|Rikmash)\b|\bupdateTimegrama\b/.test(
+            (qids as Record<string, string>)[qid]
+          ))
+    );
+    expect(recurring).toContain('mrUpdateCycleMaap');
+    expect(recurring).toContain('153addVoteToMaap');
+    expect(recurring).toContain('35updateTimeGrama');
+    const open = recurring.filter((qid) =>
+      (qidsAccess as Record<string, { allow: string[] }>)[qid].allow.some((kind) => kind !== 'serviceAdmin')
+    );
+    expect(open, `reachable by a member with any id: ${open.join(', ')}`).toEqual([]);
+  });
 });

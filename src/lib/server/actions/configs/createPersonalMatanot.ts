@@ -9,6 +9,9 @@
  *                       (same behaviour as creating from that rikma's moach).
  *  - newRikmaName     → a fresh named rikma is created first (crWeaveFull,
  *                       caller = sole member) and hosts the product.
+ * A product published from a prepared draft (/me?action=createproduct) carries a
+ * `draftKey`: the same draft published twice — a double click, a refresh, the link
+ * opened again — answers with the product it already made ($lib/prefill/productDraft).
  * All modes ride the existing /gift → sheirutpend sale flow untouched;
  * single-member consensus matures immediately.
  */
@@ -17,12 +20,68 @@ import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { screenLabel } from '../../vocab/moderation.js';
 import { ActionError } from '../errors.js';
 import { actionTranslator, moderationReasons } from '../actionErrors.js';
-import { ensurePersonalRikmaFor } from './ensurePersonalRikma.js';
+import { ensurePersonalRikmaFor, soleRikmaNamed } from './ensurePersonalRikma.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { httpsUrl, isDraftKey, locationMode } from '$lib/prefill/productDraft';
 
 const KINDS = ['total', 'monthly', 'yearly', 'daily', 'unlimited'] as const;
 
+/** Drafts being published right now, by member and draft: the second click waits for the first. */
+const publishing = new Map<string, Promise<any>>();
+
 const handler: ActionExecutionHandler = async (params, context, util) => {
+  if (params.draftKey == null) return create(params, context, util);
+  if (!isDraftKey(params.draftKey)) throw new ActionError('VALIDATION_FAILED', 'draftKey is malformed');
+  const slot = `${context.userId}:${params.draftKey}`;
+  const already = publishing.get(slot);
+  if (already) return already;
+  const run = Promise.resolve(publishDraft(params, context, util)).finally(() => publishing.delete(slot));
+  publishing.set(slot, run);
+  return run;
+};
+
+const publishDraft: ActionExecutionHandler = async (params, context, util) => {
+  const res = await util.strapi.execute(
+    'productByDraftKey',
+    { uid: String(context.userId), key: params.draftKey },
+    undefined,
+    context.fetch
+  );
+  const made = res?.data?.matanots?.data?.[0];
+  if (!made) return create(params, context, util);
+  return {
+    data: {
+      matanotId: String(made.id),
+      projectId: String(made.attributes?.projectcreates?.data?.[0]?.id ?? ''),
+      origin: made.attributes?.origin ?? 'personal',
+      alreadyPublished: true
+    },
+    updateStrategy: { type: 'none' as const }
+  };
+};
+
+/** The cover at a public address → an upload id. Before anything is created, so a bad picture leaves nothing behind. */
+async function storeCover(raw: unknown, t: ReturnType<typeof actionTranslator>): Promise<string> {
+  const url = httpsUrl(raw);
+  if (!url) throw new ActionError('VALIDATION_FAILED', t('server.error.coverUnreadable'));
+  const { fetchPublicImage, storeCheckedImage } = await import('$lib/server/media/mediaStore');
+  const { URL_MAX_BYTES } = await import('$lib/media/imagePolicy.js');
+  try {
+    const got = await fetchPublicImage(url);
+    const stored = await storeCheckedImage({
+      bytes: got.bytes,
+      declaredMime: got.declared,
+      fileName: got.fileName,
+      maxBytes: URL_MAX_BYTES
+    });
+    return stored.uploadId;
+  } catch (e) {
+    console.warn('[createPersonalMatanot] cover refused:', (e as Error)?.message);
+    throw new ActionError('VALIDATION_FAILED', t('server.error.coverUnreadable'));
+  }
+}
+
+const create: ActionExecutionHandler = async (params, context, util) => {
   const { strapi } = util;
   // ActionError messages reach the screen verbatim — in the caller's language,
   // not in Hebrew (PLAN_EN_READINESS stage 4.1).
@@ -45,6 +104,13 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   if (verdict.flagged) {
     throw new ActionError('VALIDATION_FAILED', t('server.error.nameRejected', { reasons: moderationReasons(verdict.reasons, t) }));
   }
+
+  const draftKey: string | null = params.draftKey ?? null;
+  const picId = params.picId
+    ? String(params.picId)
+    : params.coverUrl
+      ? await storeCover(params.coverUrl, t)
+      : null;
 
   // ── Resolve the hosting rikma (see header) ────────────────────────────────
   let hostProjectId: string;
@@ -69,7 +135,11 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     if (rikmaVerdict.flagged) {
       throw new ActionError('VALIDATION_FAILED', t('server.error.nameRejected', { reasons: moderationReasons(rikmaVerdict.reasons, t) }));
     }
-    const wRes = await strapi.execute(
+    // A first try that made the rikma and then failed on the product left it empty.
+    const earlier = draftKey
+      ? await soleRikmaNamed(ctx, strapi, newRikmaName, { withoutProducts: true })
+      : null;
+    const wRes = earlier ? null : await strapi.execute(
       'crWeaveFull',
       {
         members: [String(ctx.userId)],
@@ -87,7 +157,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
       ctx.jwt,
       ctx.fetch
     );
-    const project = wRes?.data?.createProject?.data;
+    const project = earlier ? { id: earlier.projectId } : wRes?.data?.createProject?.data;
     if (!project?.id) throw new ActionError('CREATE_FAILED', t('server.error.rikmaCreateFailed'), wRes?.errors);
     hostProjectId = String(project.id);
     origin = 'project';
@@ -102,12 +172,37 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
         lng: params.location.lng ?? null,
         radius: params.location.radius ?? null,
         location_hint: params.location.location_hint ?? null,
-        location_mode: params.location.location_mode ?? null
+        location_mode: locationMode(params.location.location_mode) ?? null
       }
     : null;
 
-  const mRes =
-    origin === 'personal'
+  const mRes = draftKey
+    ? await strapi.execute(
+        'createDraftProduct',
+        {
+          data: {
+            projectcreates: [hostProjectId],
+            owner_user: origin === 'personal' ? String(ctx.userId) : null,
+            origin,
+            externalKey: draftKey,
+            name,
+            desc: params.descrip ?? '',
+            price,
+            quant: params.quant != null ? Number(params.quant) : null,
+            kindOf,
+            fixPrice: true,
+            pricingMode: 'fixed',
+            status_of_voting: 'active',
+            appruved: true,
+            pic: picId,
+            location,
+            publishedAt: new Date().toISOString()
+          }
+        },
+        ctx.jwt,
+        ctx.fetch
+      )
+    : origin === 'personal'
       ? await strapi.execute(
           '253createPersonalMatanotFromSp',
           {
@@ -118,7 +213,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
             price,
             quant: params.quant != null ? Number(params.quant) : null,
             kindOf,
-            pic: params.picId ? String(params.picId) : null,
+            pic: picId,
             location,
             publishedAt: new Date().toISOString()
           },
@@ -134,7 +229,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
             price,
             quant: params.quant != null ? Number(params.quant) : null,
             kindOf,
-            pic: params.picId ? String(params.picId) : null,
+            pic: picId,
             location,
             // fixed | estimated | quote — the MCP passes it; anything else stays fixed.
             pricingMode: ['fixed', 'estimated', 'quote'].includes(params.pricingMode) ? params.pricingMode : 'fixed',
@@ -165,6 +260,8 @@ export const createPersonalMatanotConfig: ActionConfig = {
     quant: { type: 'number', required: false, description: 'Available quantity' },
     kindOf: { type: 'string', required: false, description: "total|monthly|yearly|daily|unlimited (default 'total')" },
     picId: { type: 'string', required: false, description: 'Uploaded image id' },
+    coverUrl: { type: 'string', required: false, description: 'https address of a cover to download and store (used when there is no picId)' },
+    draftKey: { type: 'string', required: false, description: 'Key of the prepared draft this comes from; the same draft makes one product' },
     location: { type: 'object', required: false, description: 'ComponentNewLocation shape' },
     pricingMode: { type: 'string', required: false, description: 'fixed|estimated|quote, rikma-hosted products only (default fixed)' },
     projectId: { type: 'string', required: false, description: 'Host on this existing rikma (caller must be a member)' },

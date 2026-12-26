@@ -1,0 +1,20 @@
+/* G2 "מתי נוח לכם?" */
+.rec { position: absolute; top: 60px; inset-inline-end: 60px; font: 700 36px 'JetBrains Mono', monospace; color: #ff4d4d; direction: ltr; }
+.rec i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; background: #ff4d4d; margin-inline-end: 12px; vertical-align: -2px; }
+#grid { position: absolute; top: 640px; left: 140px; width: 800px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+#grid .mini { width: 340px; height: 340px; font-size: 200px; opacity: 0; }
+#mic { position: absolute; top: 1520px; width: 100%; text-align: center; font-size: 200px; }
+#phonesOn { position: absolute; font-size: 300px; top: -96px; left: 50%; margin-left: -205px; }
+#baby { position: absolute; font-size: 230px; bottom: 60px; inset-inline-end: -50px; }
+.zz { position: absolute; font-size: 90px; opacity: 0; }
+
+#poll { position: absolute; top: 300px; left: 60px; right: 60px; border-radius: 50px; background: #f7f7fb; color: #1b1d2a; padding: 50px 40px 40px; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+#poll h2 { font-size: 60px; font-weight: 900; text-align: center; margin-bottom: 36px; }
+.pr { display: grid; grid-template-columns: 150px repeat(5, 1fr); gap: 14px; align-items: center; margin-bottom: 14px; }
+.pr .mini { width: 124px; height: 124px; font-size: 78px; }
+.pr .c, .pr .hd { height: 124px; border-radius: 22px; display: flex; align-items: center; justify-content: center; font-size: 58px; font-weight: 900; }
+.pr .hd { height: 100px; flex-direction: column; font-size: 34px; line-height: 1.15; color: #565b70; } .pr .hd b { font: 700 32px 'JetBrains Mono', monospace; color: #1b1d2a; }
+.pr .c { background: #ececf3; color: #b9bccb; } .pr .c.y { background: #bbf7d0; color: #15803d; }
+#zero { margin-top: 26px; text-align: center; font-size: 56px; font-weight: 900; color: #dc2626; opacity: 0; }
+#now { position: absolute; top: 200px; left: 0; right: 0; text-align: center; font-size: 170px; font-weight: 900; color: var(--gm); text-shadow: 0 10px 0 rgba(0,0,0,.35); opacity: 0; }
+#alph { position: absolute; font-size: 260px; top: 960px; left: 50%; margin-left: -130px; }

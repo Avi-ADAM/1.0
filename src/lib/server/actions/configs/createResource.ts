@@ -455,11 +455,11 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
             recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
             templates: {
               title: {
-                he: `${creatorName} מציע/ה שאת/ה תביא/י את המשאב "${name}"`,
+                he: `הצעה אליך מאת ${creatorName}: להביא את המשאב "${name}"`,
                 en: `${creatorName} suggests you bring the resource "${name}"`,
               },
               body: {
-                he: `ברקמה "${projectName}" ${creatorName} הציע/ה את המשאב "${name}" ובחר/ה בך לספק אותו.${pastNote.he} שום דבר לא נרשם על שמך בלי הסכמתך: בכרטיס בלב בוחרים אחד מהמשאבים שלך או יוצרים חדש, ואז מאשרים - או מדייקים את התנאים בהצעה נגדית או פותחים שיחה. לחצו כדי לצפות בפרטים.`,
+                he: `ברקמה "${projectName}" יש הצעה מאת ${creatorName}: המשאב "${name}", באספקה שלך.${pastNote.he} שום דבר לא נרשם על שמך בלי הסכמתך: בכרטיס בלב בוחרים אחד מהמשאבים שלך או יוצרים חדש, ואז מאשרים - או מדייקים את התנאים בהצעה נגדית או פותחים שיחה. לחצו כדי לצפות בפרטים.`,
                 en: `In "${projectName}", ${creatorName} proposed the resource "${name}" and picked you to provide it.${pastNote.en} Nothing is registered under your name without your consent: on the card in your heart page you choose one of your resources or create a new one, then approve - or refine the terms with a counter-offer or open a discussion. Tap to see the details.`,
               },
             },
@@ -487,7 +487,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
                   en: `New resource on its way to ${assigneeName}: "${name}"`,
                 },
                 body: {
-                  he: `${creatorName} הציע/ה ברקמה "${projectName}" את המשאב "${name}" והועיד/ה אותו ל${assigneeName}.${pastNote.he} ההצבעה כפולה - גם על המשאב וגם על מי שמביא אותו - והיא ממתינה להסכמה המפורשת של ${assigneeName}. במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לדייק את התנאים או לפתוח שיחה. לחצו להצבעה.`,
+                  he: `הצעה מאת ${creatorName} ברקמה "${projectName}": המשאב "${name}", באספקה של ${assigneeName}.${pastNote.he} ההצבעה כפולה - גם על המשאב וגם על מי שמביא אותו - והיא ממתינה להסכמה המפורשת של ${assigneeName}. במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לדייק את התנאים או לפתוח שיחה. לחצו להצבעה.`,
                   en: `${creatorName} proposed the resource "${name}" in "${projectName}" and offered it to ${assigneeName}.${pastNote.en} The vote is double - on the resource and on who brings it - and it awaits ${assigneeName}'s explicit consent. During the ${restimeEn} response window you can approve, refine the terms or open a discussion. Tap to vote.`,
                 },
               },
@@ -630,6 +630,21 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
         publishedAt: now
       }
     });
+
+    // The engine says the resource is out; the ledger says it with dates.
+    if (spId) {
+      await bestEffort('createResourceEngine', () =>
+        openGrantBooking(execFromContext({ jwt, fetch: f }), {
+          spId,
+          projectId,
+          openMashaabimId: createdId,
+          mashabetahalichId,
+          ownerId: userId,
+          note: name,
+          terms: { kindOf, sqadualed: startDate, sqadualedf: endDate, hm, recurring: true },
+        })
+      );
+    }
 
     // The OpenMashaabim is vestigial once the engine exists — the engine + its
     // cycle Maaps drive the card. It was already created archived (`archived:
@@ -856,7 +871,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
 
     const title = selfProposal
       ? {
-          he: `${creatorName} מציע/ה לספק את המשאב "${name}"`,
+          he: `הצעה מאת ${creatorName}: לספק את המשאב "${name}"`,
           en: `${creatorName} offers to provide the resource "${name}"`,
         }
       : {
@@ -865,11 +880,11 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
         };
     const body = selfProposal
       ? {
-          he: `${creatorName} הציע/ה ברקמה "${projectName}" את המשאב "${name}"${isReceived ? ' - שכבר סופק על ידו/ה' : ' ומציע/ה לספק אותו בעצמו/ה'}. במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לפתוח שיחה או להציע גרסה מדויקת משלך - ההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן. לחצו להצבעה.`,
+          he: `הצעה מאת ${creatorName} ברקמה "${projectName}": המשאב "${name}"${isReceived ? ' - שכבר סופק' : ', באספקה אישית'}. במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לפתוח שיחה או להציע גרסה מדויקת משלך - ההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן. לחצו להצבעה.`,
           en: `${creatorName} proposed the resource "${name}" in the "${projectName}" rikma${isReceived ? ' - already delivered by them' : ' and offers to provide it themselves'}. During the ${restimeEn} response window you can approve, open a discussion or counter with your own refined version - the last version on the table is auto-approved when time runs out. Tap to vote.`,
         }
       : {
-          he: `${creatorName} הציע/ה ברקמה "${projectName}" את המשאב "${name}". במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לפתוח שיחה או להציע גרסה מדויקת משלך - ההצעה משתנה כרצונך וההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן.${inviteNote.he} לחצו להצבעה.`,
+          he: `הצעה מאת ${creatorName} ברקמה "${projectName}": המשאב "${name}". במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לפתוח שיחה או להציע גרסה מדויקת משלך - ההצעה משתנה כרצונך וההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן.${inviteNote.he} לחצו להצבעה.`,
           en: `${creatorName} proposed the resource "${name}" in the "${projectName}" rikma. During the ${restimeEn} response window you can approve, open a discussion or counter with your own refined version - the proposal is yours to shape, and the last version on the table is auto-approved when time runs out.${inviteNote.en} Tap to vote.`,
         };
 

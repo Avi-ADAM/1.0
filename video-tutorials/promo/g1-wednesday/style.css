@@ -1,0 +1,14 @@
+/* G1 "מה עם רביעי?" */
+#chat { position: absolute; top: 470px; left: 110px; right: 110px; height: 1230px; border-radius: 70px; background: #0b141a; border: 12px solid #23252f; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+#chat .hd { position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 150px; background: #1f2c34; display: flex; align-items: center; gap: 26px; padding: 0 40px; font-size: 52px; font-weight: 900; }
+#chat .hd i { margin-inline-start: auto; font: 900 56px 'Inter'; min-width: 110px; text-align: center; padding: 10px 24px; border-radius: 60px; background: var(--on); color: #052e16; }
+#flow { position: absolute; left: 36px; right: 36px; bottom: 30px; display: flex; flex-direction: column; gap: 18px; justify-content: flex-end; }
+#cal { position: absolute; top: 330px; left: 70px; right: 70px; border-radius: 50px; background: #f7f7fb; color: #1b1d2a; padding: 46px 40px; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+#cal h2 { text-align: center; font-size: 62px; font-weight: 900; margin-bottom: 30px; }
+#days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 14px; text-align: center; }
+#days b { font-size: 38px; color: #6b7085; padding-bottom: 8px; } #days span { position: relative; height: 122px; border-radius: 24px; background: #ececf3; display: flex; align-items: center; justify-content: center; font: 800 48px 'Inter'; }
+#days span::after { content: ''; position: absolute; left: 14%; top: 84%; width: 104%; height: 12px; margin-top: -6px; border-radius: 8px; background: #dc2626; transform: rotate(-38deg) scaleX(var(--q, 0)); transform-origin: 0 50%; }
+#after { margin-top: 34px; text-align: center; font-size: 72px; font-weight: 900; padding: 26px; border-radius: 30px; background: #fef3c7; color: #92400e; opacity: 0; }
+#lock { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 30%, #1c2350, #04050e); }
+#moon { position: absolute; top: 120px; inset-inline-start: 110px; font-size: 150px; }
+#pj { position: absolute; font-size: 210px; bottom: -50px; inset-inline-end: -40px; }

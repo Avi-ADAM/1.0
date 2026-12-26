@@ -1,0 +1,16 @@
+/* G6 "צריך לדבר עם המועמד" */
+#offer { position: absolute; top: 1190px; left: 110px; right: 110px; padding: 40px 46px; border-radius: 40px; background: #1f2937; border: 5px solid #fdba74; display: flex; align-items: center; gap: 34px; box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+#offer .mini { width: 150px; height: 150px; font-size: 96px; flex: none; } #offer b { display: block; font-size: 58px; font-weight: 900; } #offer span.s { font-size: 44px; color: #fdba74; font-weight: 700; }
+.m { position: absolute; inset: 0; opacity: 0; }
+.chip { position: absolute; left: 50%; transform: translateX(-50%); padding: 34px 60px; border-radius: 30px; background: #fff; color: #1b1d2a; font-size: 64px; font-weight: 900; white-space: nowrap; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.chat2 { position: absolute; left: 90px; right: 90px; top: 520px; display: flex; flex-direction: column; gap: 30px; } .chat2 .msg { font-size: 66px; padding: 34px 48px; }
+#tabs { position: absolute; top: 420px; left: 60px; right: 60px; height: 1040px; border-radius: 40px; background: #f7f7fb; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.6); color: #1b1d2a; } #tabs .bar { display: flex; gap: 8px; padding: 18px 18px 0; background: #cfd3e2; } #tabs .bar span { flex: 1; padding: 20px 12px; border-radius: 20px 20px 0 0; background: #e6e8f1; font-size: 32px; font-weight: 800; text-align: center; white-space: nowrap; overflow: hidden; } #tabs .bar span.on { background: #fff; }
+#wk2 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 30px; } #wk2 i { height: 138px; border-radius: 18px; background: #eceef5; } #wk2 i.x { background: var(--c); }
+#desk { position: absolute; left: 0; right: 0; top: 1040px; height: 60px; background: #7c5a3a; box-shadow: 0 20px 0 #5a3f27; } #sDesk .head { top: 420px; } #paper { position: absolute; font-size: 190px; top: 860px; left: 100px; } #lap { position: absolute; font-size: 220px; top: 840px; right: 80px; }
+#orr { font-size: 260px; }
+.tg { position: absolute; top: 90px; left: 70px; right: 70px; height: 1010px; border-radius: 60px; border: 14px solid #23252f; background: #0e1621; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+.tg .hd { height: 120px; background: #17212b; display: flex; align-items: center; gap: 24px; padding: 0 36px; font-size: 46px; font-weight: 900; } .tg .hd img { width: 80px; height: 80px; border-radius: 50%; }
+.tg .b { margin: 24px 30px 0; padding: 26px 32px; border-radius: 28px; background: #182533; font-size: 36px; line-height: 1.4; font-weight: 500; width: fit-content; max-width: 90%; } .tg .k { margin: 12px 30px 0; padding: 26px; border-radius: 20px; background: #2b5278; text-align: center; font-size: 42px; font-weight: 800; position: relative; }
+#ktap { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px; border-radius: 50%; background: rgba(255,255,255,.35); border: 5px solid #fff; opacity: 0; }
+#sOri .head { top: 1150px; width: 440px; height: 440px; margin-left: -220px; } #sOri .head .face { font-size: 270px; } #cart { position: absolute; font-size: 200px; top: 1400px; left: 80px; } #q1 { position: absolute; font-size: 170px; top: 1400px; right: 60px; }
+html[lang="en"] #sHook .hook { font-size: 56px; }

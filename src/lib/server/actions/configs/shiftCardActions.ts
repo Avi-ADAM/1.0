@@ -152,9 +152,9 @@ const releaseShiftAssignment: ActionExecutionHandler = async (params, context, {
         {
           recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
           templates: {
-            title: { he: 'התפנה מקום במשמרת — את/ה הבא/ה בתור', en: 'A shift place opened — you are next in line' },
+            title: { he: 'התפנה מקום במשמרת — המקום הבא בתור הוא שלך', en: 'A shift place opened — you are next in line' },
             body: {
-              he: 'מישהו שחרר משמרת שהיית בה בתור. אם את/ה יכול/ה להגיע — אפשר לקחת אותה מהלב בלחיצה אחת.',
+              he: 'מישהו שחרר משמרת שהיית בה בתור. אם מתאים לך להגיע — אפשר לקחת אותה מהלב בלחיצה אחת.',
               en: 'Someone released a shift you were in line for. If you can come, you can take it from the heart in one tap.'
             }
           },

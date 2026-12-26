@@ -53,7 +53,12 @@ export interface StoreListing {
   /** Who wrote it, as shown. */
   author: string;
   /** Picks the drawing in the plugin's medallion ($lib/components/plugins/PluginGem). */
-  glyph: 'broadcast' | 'puzzle';
+  glyph: 'broadcast' | 'calendar' | 'puzzle';
+  /**
+   * The door it stands behind once a rikma added it, next to the tools that were
+   * always there. Left out when none fits: then it stands behind "plugins".
+   */
+  door?: PluginDoor;
   /** Keys of `store.p.<key>.adds.*`: what a rikma gets, one line each. */
   adds: readonly string[];
 }
@@ -67,7 +72,7 @@ export interface CustomPlugin {
   description: string;
   /** https page, shown in a sandboxed frame at /moach/<id>/x/<key>. */
   page: string;
-  /** Where in the moach it stands; null = only in "all tools". */
+  /** Where in the moach it stands; null = behind the "plugins" door. */
   door: PluginDoor | null;
 }
 

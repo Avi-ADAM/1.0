@@ -78,6 +78,10 @@
   "copy": "Copiar",
   "copied": "Copiado",
   "facts": {
+    "place": {
+      "title": "Dónde queda",
+      "text": "Cuando la rikma está de acuerdo, pasa a ser parte de su menú, en «{{door}}»."
+    },
     "code": {
       "title": "El código",
       "text": "Revisado por nosotros y ejecutado en los servidores de 1lev1."
@@ -141,6 +145,41 @@
     "signIn": "Inicia sesión para registrar un complemento."
   },
   "p": {
+    "events": {
+      "title": "Eventos y webinars",
+      "tagline": "Un webinar, taller o encuentro: página, registro y recordatorios",
+      "about": "La rikma invita a un webinar, un taller o una jornada de puertas abiertas. El complemento da una página, registro, recordatorios por correo y la entrada el día del evento, y quien se registra pasa a ser un contacto.",
+      "adds": {
+        "page": {
+          "title": "Una página lista",
+          "text": "Título, programa, ponentes y preguntas frecuentes, en la dirección de la rikma."
+        },
+        "signup": {
+          "title": "Registro y lista de espera",
+          "text": "Varias fechas para un evento, plazas para cada una y tus propias preguntas en el formulario."
+        },
+        "reminders": {
+          "title": "Recordatorios que salen solos",
+          "text": "Un correo de confirmación, un aviso un día antes y una hora antes, y otro después con la grabación."
+        },
+        "room": {
+          "title": "Sala de vídeo o Zoom",
+          "text": "La sala de 1lev1, o tu enlace de Zoom, Meet o Teams. Cada persona tiene su entrada, sin cuenta."
+        },
+        "leads": {
+          "title": "Cada registro es un contacto",
+          "text": "Entra en los contactos de la rikma, y solo sus miembros ven sus datos."
+        },
+        "decisions": {
+          "title": "La rikma aprueba antes de publicar",
+          "text": "El evento sale en nombre de todos, así que los socios lo acuerdan primero."
+        }
+      },
+      "meta": {
+        "title": "Eventos y webinars: página, registro y recordatorios | 1💗1",
+        "description": "Organiza un webinar, taller o jornada de puertas abiertas: página con fechas, registro, lista de espera, recordatorios por correo y sala de vídeo. Cada registro es un contacto."
+      }
+    },
     "promo": {
       "title": "Seguimiento de publicaciones",
       "tagline": "Los vídeos y publicaciones de la rikma, y sus números a lo largo del tiempo",

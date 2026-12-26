@@ -223,7 +223,7 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
             templates: {
               title: { he: `📦 קליטת מלאי: ${resource.name} +${fmtNum(quantity)}`, en: `📦 Stock received: ${resource.name} +${fmtNum(quantity)}` },
               body: {
-                he: `${who} דיווח/ה על קליטה של ${fmtNum(quantity)} יח׳${valueLine.he}. אם אין התנגדות עד ${fmtDeadline(deadline, 'he')} והנותן/ת חתם/ה — המלאי נכנס והשווי נזקף ל${giverName}.`,
+                he: `דיווח מאת ${who} על קליטה של ${fmtNum(quantity)} יח׳${valueLine.he}. אם אין התנגדות עד ${fmtDeadline(deadline, 'he')} והצד הנותן חתם — המלאי נכנס והשווי נזקף ל${giverName}.`,
                 en: `${who} reported receiving ${fmtNum(quantity)} units${valueLine.en}. With no objection by ${fmtDeadline(deadline, 'en')} and the giver's signature, it goes on the shelf and the value is credited to ${giverName}.`
               }
             },
@@ -242,7 +242,7 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
             templates: {
               title: { he: `📦 נדרשת החתימה שלך: ${resource.name} +${fmtNum(quantity)}`, en: `📦 Your signature is needed: ${resource.name} +${fmtNum(quantity)}` },
               body: {
-                he: `${who} דיווח/ה שהתקבלו ${fmtNum(quantity)} יח׳ של "${resource.name}" שאת/ה נותן/ת${valueLine.he}. בלי החתימה שלך זה לא ייכנס — אפשר לאשר או להציע כמות אחרת.`,
+                he: `דיווח מאת ${who}: התקבלו ${fmtNum(quantity)} יח׳ של "${resource.name}" שמגיעות ממך${valueLine.he}. בלי החתימה שלך זה לא ייכנס — אפשר לאשר או להציע כמות אחרת.`,
                 en: `${who} reported receiving ${fmtNum(quantity)} units of "${resource.name}", which you give${valueLine.en}. It does not count without your signature — approve it or propose another figure.`
               }
             },

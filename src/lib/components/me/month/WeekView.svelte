@@ -10,6 +10,7 @@
   import { Calendar, DayGrid, Interaction, TimeGrid } from '@event-calendar/core';
   import '@event-calendar/core/index.css';
   import { dayKey, dayStart, monthKey, monthStart } from '$lib/me/activity.js';
+  import { isBlocked } from '$lib/resources/ledgerView.js';
 
   /**
    * @typedef {Object} Props
@@ -23,7 +24,7 @@
    * @property {number} opensOn
    * @property {(day: string) => void} onPick
    * @property {(month: string) => void} onMonth - turning the week may turn the month
-   * @property {{ today: string, prev: string, next: string, resources: string }} words
+   * @property {{ today: string, prev: string, next: string, resources: string, blocked: string }} words
    */
 
   /** @type {Props} */
@@ -56,10 +57,10 @@
       start: dayStart(dayKey(new Date(b.start))),
       // The end of a bar is the first day it is not on.
       end: b.end ? dayAfter(b.handedOver ? b.start : b.end, !b.handedOver) : new Date(new Date().getFullYear() + 2, 0, 1),
-      title: b.spName,
+      title: isBlocked(b) ? `${b.spName} · ${words.blocked}` : b.spName,
       backgroundColor: 'transparent',
       textColor: 'var(--surface-ink)',
-      classNames: ['thread-bar'],
+      classNames: isBlocked(b) ? ['thread-bar', 'blocked'] : ['thread-bar'],
       extendedProps: { day: dayKey(new Date(b.start)) }
     }))
   ]);
@@ -136,5 +137,8 @@
   .week-host :global(.thread-bar) {
     border-radius: 0;
     border-bottom: 3px dashed var(--thread);
+  }
+  .week-host :global(.thread-bar.blocked) {
+    border-bottom: 3px dotted var(--surface-muted);
   }
 </style>

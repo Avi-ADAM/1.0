@@ -1,6 +1,7 @@
 <script>
   import TimerDialogs from '../timers/TimerDialogs.svelte';
   import { nutifi } from '$lib/func/nutifi.svelte';
+  import { nearEndStage } from '$lib/timers/nearEnd';
   import { toast } from 'svelte-sonner';
   import RangeSlider from 'svelte-range-slider-pips';
   import { lang } from '$lib/stores/lang.js';
@@ -10,7 +11,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { idPr } from '../../stores/idPr.js';
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { timers, updateTimers, lockTimerForEdit, fetchTimers } from '$lib/stores/timers.js';
   import { startTimer } from '$lib/func/timers.js';
   import { stopTimer } from '$lib/func/timers.js';
@@ -172,12 +173,8 @@
     );
   }
 
-  function percentage(partialValue, totalValue) {
-    return (100 * partialValue) / totalValue;
-  }
-
   let show = true;
-  let mstotal = hourstotal * 3600000;
+  let mstotal = $derived(hourstotal * 3600000);
   let showSaveDialog = $state(false);
   let showClearDialog = $state(false);
   let showSaveFinal = $state(false);
@@ -221,7 +218,7 @@
       ) ?? [];
   });
 
-  // TODO: add hour-extension request when percentage(zman, mstotal) >= 100 && running
+  // TODO: add hour-extension request when zman >= mstotal && running
   // (uses lev.missionInProgress.timerStoppedTitle / timerQuotaReached)
 
   let error1;
@@ -596,24 +593,24 @@
   let a = $state(1);
   // storeTimer is derived from $timers, and the live clock drives `zman`/`localZman`
   // via the $effect block near the top — no manual onMount/interval needed here.
+  const nearEndText = {
+    '10pct': 'lev.missionInProgress.timerWarn10Pct',
+    '5pct': 'lev.missionInProgress.timerWarn5Pct',
+    '5min': 'lev.missionInProgress.timerWarn5Min',
+    '1min': 'lev.missionInProgress.timerWarn1Min'
+  };
+  let nearEnd = $derived(running ? nearEndStage(zman, mstotal) : null);
+  // A derived string changes only when a line is crossed, so each warns once.
   $effect(() => {
-    if (percentage(zman, mstotal) == 90) {
-      let text = $t('lev.missionInProgress.timerWarn10Pct', { name: usernames, mission: missionName });
-      nutifi($t('lev.missionInProgress.timerNearEndTitle'), text, 'lev');
-    } else if (percentage(zman, mstotal) == 95) {
-      let text = $t('lev.missionInProgress.timerWarn5Pct', { name: usernames, mission: missionName });
-      nutifi($t('lev.missionInProgress.timerNearEndTitle'), text, 'lev');
-    }
-  });
-  $effect(() => {
-    if (mstotal - zman == 300000) {
-      let text = $t('lev.missionInProgress.timerWarn5Min', { name: usernames, mission: missionName });
-      nutifi($t('lev.missionInProgress.timerNearEndTitle'), text, 'lev');
-    } else if (mstotal - zman == 60000) {
-      console.log('timer stop min');
-      let text = $t('lev.missionInProgress.timerWarn1Min', { name: usernames, mission: missionName });
-      nutifi($t('lev.missionInProgress.timerNearEndTitle'), text, 'lev');
-    }
+    if (!nearEnd) return;
+    const key = nearEndText[nearEnd];
+    untrack(() =>
+      nutifi(
+        $t('lev.missionInProgress.timerNearEndTitle'),
+        $t(key, { name: usernames, mission: missionName }),
+        `timer-${mId}`
+      )
+    );
   });
   // lapse refers to the number of milliseconds in the stopwatch
 

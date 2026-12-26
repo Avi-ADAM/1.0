@@ -211,7 +211,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
           templates: {
             title: { he: 'המלגה התקבלה', en: 'The stipend arrived' },
             body: {
-              he: `המקבל/ת הצהיר/ה שקיבל/ה ${money(amount)} עבור ${hours} שעות שאושרו. המחזור נסגר והאחוזים עודכנו לפי תנאי המלגה.`,
+              he: `הצד המקבל הצהיר על קבלת ${money(amount)} עבור ${hours} שעות שאושרו. המחזור נסגר והאחוזים עודכנו לפי תנאי המלגה.`,
               en: `The recipient declared receiving ${money(amount, 'en')} for ${hours} approved hours. The cycle is closed and the shares moved according to the pledge's terms.`
             }
           },

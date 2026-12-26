@@ -1,8 +1,9 @@
 <!--
   The moach navigation, shared by both themes: "+ create", five doors and
-  conversations, and "all tools". The active door shows its tools in a row
-  below. A door returns to the tool last visited behind it. Badges appear only
-  when something waits for the member: never a zero.
+  conversations, "plugins" once the rikma added one, and "all tools". The
+  active door shows its tools in a row below. A door returns to the tool last
+  visited behind it. Badges appear only when something waits for the member:
+  never a zero.
 
   `orbs` (the personal theme, next to the docked badge): on a wide screen the
   doors are small circles in the colours they have on the rikma's home.
@@ -111,7 +112,8 @@
     agree: { color: '#ff0092', path: 'M7 11l4 4 8-8M3 12l4 4' },
     doing: { color: '#12b886', path: 'M14 7l3-3 3 3-3 3M17 4 6 15l-2 5 5-2L20 7' },
     value: { color: '#d4af37', path: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v10' },
-    people: { color: '#e2437f', path: 'M9 4.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M2.5 20a6.5 6.5 0 0 1 13 0M17 11v6M14 14h6' }
+    people: { color: '#e2437f', path: 'M9 4.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M2.5 20a6.5 6.5 0 0 1 13 0M17 11v6M14 14h6' },
+    plugins: { color: '#b197fc', path: 'M4 8h4.4a2.8 2.8 0 1 1 4.6 0h4.4v4.4a2.8 2.8 0 1 1 0 4.6v4.4H4z' }
   };
 
   const doorClass =

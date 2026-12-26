@@ -32,6 +32,7 @@ export const GLYPHS: Record<StoreListing['glyph'], { path: string; dot?: number 
     path: 'M41.5 58.5a12 12 0 0 1 0-17M58.5 41.5a12 12 0 0 1 0 17M36.3 63.7a19.4 19.4 0 0 1 0-27.4M63.7 36.3a19.4 19.4 0 0 1 0 27.4',
     dot: 4.2
   },
+  calendar: { path: 'M36.5 40h27v24.5h-27zM36.5 48.2h27M43.5 35.5v8M56.5 35.5v8M43.5 56.5l4.5 4 8.5-7.5' },
   puzzle: { path: 'M39 42h7.2a4.6 4.6 0 1 1 7.6 0H61v7.2a4.6 4.6 0 1 1 0 7.6V64H39z' }
 };
 

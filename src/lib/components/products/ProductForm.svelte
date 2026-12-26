@@ -102,6 +102,7 @@
       descrip?: string;
       price?: number | null;
       quant?: number | null;
+      unlimited?: boolean;
       kindOf?: string;
       pricingMode?: string;
     } | null;
@@ -184,7 +185,7 @@
   let quant = $state<number>(
     draft?.quant != null && Number(draft.quant) > 0 ? Number(draft.quant) : 1
   );
-  let unlimitedM = $state(false);
+  let unlimitedM = $state(draft?.unlimited === true);
   let dates = $state<string | null>(null);
   let datef = $state<string | null>(null);
   let oneForeProject = $state(false);

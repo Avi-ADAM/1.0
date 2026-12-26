@@ -14,6 +14,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { actionTranslator } from '../actionErrors.js';
+import { homeRikmaName } from '$lib/offerings/homeRikmaName';
 
 type MinimalContext = {
   userId: string | number;
@@ -27,17 +28,76 @@ type StrapiExec = {
   execute: (
     qid: string,
     vars: Record<string, unknown>,
-    jwt: string,
+    jwt: string | undefined,
     f: typeof fetch
   ) => Promise<any>;
 };
+
+/**
+ * A rikma the member alone is in, under exactly this name. It is how a creation
+ * that stopped halfway is picked up again: the rikma was made, and what should
+ * have followed (the link to the member, its first product) was not.
+ * Read on the service token; a failed read only means "none found".
+ */
+export async function soleRikmaNamed(
+  context: MinimalContext,
+  strapi: StrapiExec,
+  name: string,
+  opts: { withoutProducts?: boolean } = {}
+): Promise<{ projectId: string; projectName: string } | null> {
+  const uid = String(context.userId);
+  try {
+    const res = await strapi.execute('rikmasOfMemberByName', { uid, name }, undefined, context.fetch);
+    const hit = (res?.data?.projects?.data ?? []).find((p: any) => {
+      const members = p?.attributes?.user_1s?.data ?? [];
+      if (members.length !== 1 || String(members[0].id) !== uid) return false;
+      return !opts.withoutProducts || !(p.attributes?.matanotofs?.data ?? []).length;
+    });
+    return hit ? { projectId: String(hit.id), projectName: hit.attributes?.projectName ?? name } : null;
+  } catch (e) {
+    console.warn('[ensurePersonalRikma] looking for an earlier rikma failed:', (e as Error)?.message);
+    return null;
+  }
+}
+
+/**
+ * Point the member at their home rikma. The rikma already exists when this runs,
+ * so a failure must not fail what the member asked for: it is tried again on the
+ * service token, and after that the next call finds the rikma by its name.
+ */
+async function linkHomeRikma(context: MinimalContext, strapi: StrapiExec, pid: string) {
+  const vars = { uid: String(context.userId), pid };
+  for (const jwt of [context.jwt, undefined]) {
+    try {
+      const res = await strapi.execute('251setUserPersonalProject', vars, jwt, context.fetch);
+      if (res?.data?.updateUsersPermissionsUser?.data?.id) return;
+    } catch (e) {
+      console.warn('[ensurePersonalRikma] linking the home rikma failed:', (e as Error)?.message);
+    }
+  }
+}
+
+/** Calls of one member at the same moment share one answer, so they make one rikma. */
+const running = new Map<string, ReturnType<typeof ensureHome>>();
 
 /**
  * Reusable helper so sibling actions (publishUserResourceAsProduct,
  * confirmMaagadQuorum…) can ensure the rikma without re-entering the registry.
  * Returns `{ projectId, projectName, created }`.
  */
-export async function ensurePersonalRikmaFor(
+export function ensurePersonalRikmaFor(
+  context: MinimalContext,
+  strapi: StrapiExec
+): Promise<{ projectId: string; projectName: string; created: boolean }> {
+  const uid = String(context.userId);
+  const already = running.get(uid);
+  if (already) return already;
+  const run = ensureHome(context, strapi).finally(() => running.delete(uid));
+  running.set(uid, run);
+  return run;
+}
+
+async function ensureHome(
   context: MinimalContext,
   strapi: StrapiExec
 ): Promise<{ projectId: string; projectName: string; created: boolean }> {
@@ -60,9 +120,14 @@ export async function ensurePersonalRikmaFor(
     };
   }
 
-  const username = uAttrs.username || '';
-  const projectName = username ? `הרקמה של ${username}` : 'הרקמה שלי';
+  const projectName = homeRikmaName(uAttrs.username);
   const now = new Date().toISOString();
+
+  const earlier = await soleRikmaNamed(context, strapi, projectName);
+  if (earlier) {
+    await linkHomeRikma(context, strapi, earlier.projectId);
+    return { ...earlier, created: false };
+  }
 
   // Same creation path as the createWeave action (crWeaveFull): the caller is
   // the sole member; restime defaults to 72h ('sth') like matanotpend rounds.
@@ -87,12 +152,7 @@ export async function ensurePersonalRikmaFor(
   const project = pRes?.data?.createProject?.data;
   if (!project?.id) throw new Error(t('server.error.homeRikmaCreateFailed'));
 
-  await strapi.execute(
-    '251setUserPersonalProject',
-    { uid, pid: String(project.id) },
-    context.jwt,
-    context.fetch
-  );
+  await linkHomeRikma(context, strapi, String(project.id));
 
   return {
     projectId: String(project.id),

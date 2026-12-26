@@ -20,6 +20,8 @@ vi.mock('$lib/translation/memberName', () => ({ nameOf: readable(() => '') }));
 
 import MoachDoors from './MoachDoors.svelte';
 import AllToolsDrawer from './AllToolsDrawer.svelte';
+import { ALL_TOOLS } from '$lib/moach/nav';
+import { STORE_PLUGINS } from '$lib/plugins/builtin';
 
 afterEach(() => {
   cleanup();
@@ -73,12 +75,13 @@ describe('MoachDoors', () => {
 describe('AllToolsDrawer', () => {
   const links = () => [...document.querySelectorAll('[role="dialog"] a')].map((a) => a.getAttribute('href'));
 
-  it('lists every tool, including the drawer-only settings', () => {
+  it('lists every tool: the drawer-only settings, and last the ones that can be added', () => {
     render(AllToolsDrawer, { projectId: '7', open: true });
     expect(links()).toContain('/moach/7/code');
     expect(links()).toContain('/moach/7/look');
     expect(links()).toContain('/moach/7/prospects');
-    expect(links()).toHaveLength(29);
+    expect(links()).toHaveLength(ALL_TOOLS.length);
+    expect(links().slice(-STORE_PLUGINS.length)).toEqual(STORE_PLUGINS.map((p) => `/plugins/${p.key}`));
   });
 
   it('filters by what the member types', async () => {
@@ -116,10 +119,20 @@ describe('a rikma that chose its tools (PLAN_PLUGINS)', () => {
 
   it('a tool with no door is found in the drawer, by its members’ words', async () => {
     render(AllToolsDrawer, { projectId: '7', open: true, toolset: { off: [], custom: [{ ...own, door: null }], catalog: [] } });
-    expect(document.body.textContent).toContain('moach.nav.section.custom');
+    expect(document.body.textContent).toContain('moach.nav.door.plugins');
     await fireEvent.input(document.querySelector('[role="dialog"] input')!, { target: { value: 'שבנינו' } });
     expect([...document.querySelectorAll('[role="dialog"] a')].map((a) => a.getAttribute('href'))).toEqual([
       '/moach/7/x/c-abcdef1234'
     ]);
+  });
+
+  it('a search for a tool the rikma does not have leads to where it is added', async () => {
+    render(AllToolsDrawer, { projectId: '7', open: true, toolset: { off: ['gantt', 'events', 'promo'], custom: [], catalog: [] } });
+    const found = async (value: string) => {
+      await fireEvent.input(document.querySelector('[role="dialog"] input')!, { target: { value } });
+      return [...document.querySelectorAll('[role="dialog"] a')].map((a) => a.getAttribute('href'));
+    };
+    expect(await found('events')).toEqual(['/plugins/events']);
+    expect(await found('gantt')).toEqual(['/moach/7/gantt']);
   });
 });

@@ -26,6 +26,47 @@ npm run render:square     # 1080x1080 feed       -> out/promo-square.mp4
 Requires Node 18+ and (for rendering) Chrome/Chromium, which Remotion installs
 automatically on first render.
 
+### Facebook reels (1080x1920)
+
+```bash
+npm run render:reels      # all three -> out/reels/*.mp4
+npm run render:reel1      # one of them
+```
+
+| Composition | Topic |
+| --- | --- |
+| `Reel1-Drill` | The drill and the room: a standing rikma, or now and then through the concierge |
+| `Reel2-Silence` | Silence is consent: the consent clock |
+| `Reel3-Sales` | AI built the app, an open mission sells it |
+
+The scenes are in `src/reels/`. `kit.tsx` holds what they share: colours, the safe
+area under the Reels buttons, the headline (`Say`), the heart transition and the
+end card. `props.tsx` holds the drawn objects. Everything that is said is also on the screen or
+drawn, so the reels work without sound too.
+
+**The narration sets the pace.** A scene lasts as long as its line (`sceneFor` in `voice.tsx`), and
+headline words and props come in on the word that names them (`line.w[i]`). The files:
+
+| File | What |
+| --- | --- |
+| `public/<reel>/lines.js` | The spoken lines. `he` is the screen's text, `he_say` how it is read aloud |
+| `public/<reel>/assets/voice/he/*.mp3` | The recordings: Adam, ElevenLabs v3, the voice of the series |
+| `public/<reel>/*.mp3` | The same, pauses capped and tempo applied; this is what plays |
+| `src/reels/voice.json` | Length of each line and start of each word, written by `fit-voice.py` |
+
+To change a line, edit `lines.js`, record it, fit it, render:
+
+```bash
+PY=../../OpenMontage/.venv/Scripts/python.exe
+(cd ../video-tutorials && $PY promo/_reel/voice.py ../../remotion/public/reel1-drill --lang he s4)
+$PY fit-voice.py           # all three reels, about 40 s; TEMPO is at its top
+npm run render:reel1
+```
+
+The mp3 files are not in git (`*.mp3` is ignored), so after a clone run `voice.py` for each reel
+first: about 820 characters of the free 10,000 a month. Every take is a little different, so
+`fit-voice.py` has to follow. A reel has to stay under 25 s.
+
 ## Structure
 
 | File | Role |

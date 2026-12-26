@@ -178,7 +178,7 @@ export const confirmSheirutHalukaConfig: ActionConfig = {
     templates: {
       title: { he: 'התשלום שלך התקבל', en: 'Your payment was received', ar: 'تم استلام دفعتك' },
       body: {
-        he: 'המקבל/ת אישר/ה שהכסף הגיע.',
+        he: 'הצד המקבל אישר שהכסף הגיע.',
         en: 'The receiver confirmed the money arrived.',
         ar: 'أكّد المستلم وصول المبلغ.'
       }

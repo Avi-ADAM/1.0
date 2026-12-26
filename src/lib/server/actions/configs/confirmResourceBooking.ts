@@ -15,29 +15,39 @@
  *
  * The released side is not left with a bare "no": it gets the resource's free
  * windows, which is what a date counter-proposal is built from.
+ *
+ * The yes is the holder's alone: it is their resource, and the holds it releases
+ * are requests made of them. The side that asked cannot confirm its own request.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { ActionError } from '../errors.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import {
   bookingsEnabled,
   confirmBookingAndRelease,
   loadSpLedger
 } from '$lib/server/resources/bookingStore.js';
-import { freeWindows } from '$lib/resources/availability.js';
+import { ownsBookedResource, readBooking } from '$lib/server/resources/bookingAccess.js';
+import { freeWindows, isHolding } from '$lib/resources/availability.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const HORIZON_DAYS = 180;
 
 const confirmResourceBookingHandler: ActionExecutionHandler = async (params, context) => {
-  const { bookingId, spId } = params;
-
   if (!bookingsEnabled()) {
     return { data: { skipped: true, reason: 'RESOURCE_BOOKINGS=off' }, updateStrategy: { type: 'none' } };
   }
 
   const exec = execFromContext(context);
-  const result = await confirmBookingAndRelease(exec, { bookingId, spId });
+  const row = await readBooking(exec, params.bookingId);
+  if (!row?.spId) throw new ActionError('NOT_FOUND', 'This booking no longer exists');
+  if (row.status !== 'hold') throw new ActionError('ALREADY_RESOLVED', 'This request has already been answered');
+  if (!isHolding({ ...row, start: row.start ?? '' })) {
+    throw new ActionError('HOLD_EXPIRED', 'This request has lapsed, and its dates may have been given to someone else');
+  }
+  const spId = row.spId;
+  const result = await confirmBookingAndRelease(exec, { bookingId: row.id, spId });
 
   // What the released claims can be offered instead.
   let windows: { start: string; end: string | null }[] = [];
@@ -53,7 +63,7 @@ const confirmResourceBookingHandler: ActionExecutionHandler = async (params, con
   }
 
   return {
-    data: { ...result, freeWindows: windows },
+    data: { ...result, spId, projectId: row.projectId, sheirutId: row.sheirutId, freeWindows: windows },
     updateStrategy: { type: 'fullRefresh' }
   };
 };
@@ -65,19 +75,22 @@ export const confirmResourceBookingConfig: ActionConfig = {
   graphqlOperation: confirmResourceBookingHandler,
 
   paramSchema: {
-    bookingId: { type: 'string', required: true, description: 'The hold being confirmed' },
-    spId: { type: 'string', required: true, description: 'The resource it sits on' },
-    projectId: { type: 'string', required: false, description: 'The rikma, when confirmed by a vote' }
+    bookingId: { type: 'string', required: true, description: 'The hold being confirmed' }
   },
 
   authRules: [
-    { type: 'jwt', errorMessage: 'Must be authenticated to confirm a resource booking' }
+    { type: 'jwt', errorMessage: 'Must be authenticated to confirm a resource booking' },
+    { type: 'custom', config: { checkFunction: ownsBookedResource } }
   ],
 
   updateStrategy: { type: 'fullRefresh' },
 
   realtime: {
-    scopes: (p) =>
-      scopeList([scope('project', p.projectId), scope('resource', p.spId)]),
+    scopes: (_p, r) =>
+      scopeList([
+        scope('project', r?.data?.projectId),
+        scope('resource', r?.data?.spId),
+        scope('deal', r?.data?.sheirutId)
+      ]),
   },
 };

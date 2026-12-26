@@ -323,7 +323,7 @@ const returnTask: ActionExecutionHandler = async (params, context, { strapi }) =
 const TEMPLATES_DONE = {
   title: { he: '{{name}}: מוכן לבדיקה שלך', en: '{{name}}: ready for you to check', ar: '{{name}}: جاهزة لتتحقق منها' },
   body: {
-    he: '{{username}} מדווח/ת שהמטלה בוצעה. מה לבדוק כתוב בשיחה של המטלה.',
+    he: 'דיווח מאת {{username}}: המטלה בוצעה. מה לבדוק כתוב בשיחה של המטלה.',
     en: '{{username}} reports the task is done. What to check is in the task thread.',
     ar: '{{username}} أبلغ/ت أن المهمة أُنجزت. ما يجب التحقق منه مكتوب في محادثة المهمة.'
   }
@@ -332,7 +332,7 @@ const TEMPLATES_DONE = {
 const TEMPLATES_BLOCKED = {
   title: { he: '{{name}}: נתקע', en: '{{name}}: stuck', ar: '{{name}}: متوقفة' },
   body: {
-    he: '{{username}} נתקע/ה במטלה וכתב/ה למה בשיחה של המטלה.',
+    he: 'המטלה תקועה אצל {{username}}. הסיבה כתובה בשיחה של המטלה.',
     en: '{{username}} is stuck on the task and wrote why in the task thread.',
     ar: '{{username}} توقف/ت في المهمة وكتب/ت السبب في محادثة المهمة.'
   }
@@ -412,7 +412,7 @@ export const agentTaskActions: ActionConfig[] = [
       templates: {
         title: { he: '{{name}}: עוד לא', en: '{{name}}: not yet', ar: '{{name}}: ليس بعد' },
         body: {
-          he: '{{username}} בדק/ה ומשהו עדיין חסר. מה בדיוק — בשיחה של המטלה.',
+          he: 'אחרי בדיקה של {{username}}, משהו עדיין חסר. מה בדיוק — בשיחה של המטלה.',
           en: '{{username}} checked and something is still missing. What exactly is in the task thread.',
           ar: '{{username}} تحقق/ت وما زال شيء ناقصًا. التفاصيل في محادثة المهمة.'
         }

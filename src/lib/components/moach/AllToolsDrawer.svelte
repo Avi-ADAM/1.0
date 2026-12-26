@@ -1,15 +1,17 @@
 <!--
   Every tool of the rikma in one place, with search (sketch B of the moach UX
   redesign). Each row is a link to the same route the tool always had; the
-  drawer only changes how a member finds it. Ctrl/⌘ K opens it from anywhere
-  in the moach.
+  drawer only changes how a member finds it. What the rikma does not have is
+  listed last, so a search for it leads to adding it instead of to nothing.
+  Ctrl/⌘ K opens it from anywhere in the moach.
 -->
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { t } from '$lib/translations';
   import { navOf, searchTools } from '$lib/moach/nav';
-  import { customTool } from '$lib/plugins/toolset';
-  import { unreadToolset } from '$lib/plugins/toolset';
+  import { BUILTIN_PLUGINS } from '$lib/plugins/builtin';
+  import { storePath } from '$lib/plugins/about';
+  import { customTool, isPluginOn, unreadToolset } from '$lib/plugins/toolset';
   import type { Toolset } from '$lib/plugins/types';
   import { tick } from 'svelte';
 
@@ -48,9 +50,18 @@
     )
   );
 
+  /** A store plugin leads to its page; one that was put away, to the card that brings it back. */
+  let addable = $derived.by(() => {
+    const off = BUILTIN_PLUGINS.filter((p) => !isPluginOn(toolset, p.key)).map((p) => ({
+      tool: p.tools[0],
+      href: p.store ? storePath(p.key) : `/moach/${projectId}/${p.tools[0]}`
+    }));
+    const found = new Set(searchTools(query, (tool) => `${label(tool)} ${desc(tool)}`, off.map((o) => o.tool)));
+    return off.filter((o) => found.has(o.tool));
+  });
+
   function sectionTitle(id: string) {
     if (id === 'settings') return $t('moach.nav.section.settings');
-    if (id === 'custom') return $t('moach.nav.section.custom');
     return $t(`moach.nav.door.${id}`);
   }
 
@@ -77,9 +88,10 @@
   function onSubmit(e: SubmitEvent) {
     e.preventDefault();
     const first = sections[0]?.tools[0];
-    if (first) {
+    const href = first ? `/moach/${projectId}/${first}` : addable[0]?.href;
+    if (href) {
       close();
-      goto(`/moach/${projectId}/${first}`);
+      goto(href);
     }
   }
 </script>
@@ -121,7 +133,7 @@
       </form>
 
       <div class="overflow-y-auto p-4">
-        {#if !sections.length}
+        {#if !sections.length && !addable.length}
           <p class="py-8 text-center text-sm text-slate-400">{$t('moach.nav.noResults')}</p>
         {:else}
           <div class="grid gap-x-6 gap-y-5 sm:grid-cols-2">
@@ -152,6 +164,24 @@
                 </ul>
               </section>
             {/each}
+            {#if addable.length}
+              <section>
+                <h3 class="mb-1.5 text-xs font-black uppercase tracking-wide text-gold/80">{$t('moach.nav.section.addable')}</h3>
+                <ul class="space-y-0.5">
+                  {#each addable as { tool, href } (tool)}
+                    <li>
+                      <a {href} onclick={close} class="flex items-start gap-2 rounded-xl px-2.5 py-2 transition-colors hover:bg-white/10">
+                        <span class="mt-0.5 text-sm font-bold leading-none text-gold" aria-hidden="true">+</span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-sm font-bold text-white">{label(tool)}</span>
+                          <span class="block text-xs text-slate-400">{desc(tool)}</span>
+                        </span>
+                      </a>
+                    </li>
+                  {/each}
+                </ul>
+              </section>
+            {/if}
           </div>
         {/if}
       </div>

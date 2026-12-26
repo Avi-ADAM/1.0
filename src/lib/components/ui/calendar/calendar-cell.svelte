@@ -2,7 +2,7 @@
 	import { Calendar as CalendarPrimitive } from "bits-ui";
 	import { cn } from "$lib/utils.js";
 
-	/** @type {Record<string, any>} */
+	/** @type {import('bits-ui').CalendarCellProps} */
 	let {
 		ref = $bindable(null),
 		class: className = undefined,

@@ -52,14 +52,14 @@ type TimeMode = (typeof TIME_MODES)[number];
 const TRACK_LABELS: Record<Track, string> = {
   idea: '💡 רעיון למיזם',
   partnership: '🤝 שותפות קיימת',
-  provider: '🛠️ נותן/ת שירות',
+  provider: '🛠️ מתן שירות',
   curious: '👀 רוצה להכיר'
 };
 
 const TIME_MODE_LABELS: Record<TimeMode, string> = {
   scheduled: '📅 רוצה לקבוע זמן',
-  flexible: '🚪 ייכנס/תיכנס בזמן שנוח',
-  callback: '📞 נחזור אליו/ה',
+  flexible: '🚪 כניסה בזמן שנוח',
+  callback: '📞 נחזור עם תשובה',
   recorded: '🎬 רוצה קודם דמו מוקלט'
 };
 

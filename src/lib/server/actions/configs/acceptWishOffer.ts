@@ -181,7 +181,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     if (!auto && silenceApplies(p.standing.round)) await armProposalClock(strapi, context, { proposalId: String(proposalId), ratsonId: String(ratsonId) });
     await tell(
       p.wisherIds.filter((id) => id !== me),
-      { he: 'המתנדב/ת אישר/ה את הגרסה שלך', en: 'The volunteer approved your version', ar: 'وافق المتطوّع على نسختك' },
+      { he: 'הגרסה שלך אושרה בצד המתנדב', en: 'The volunteer approved your version', ar: 'وافق المتطوّع على نسختك' },
       {
         he: 'אפשר לסגור את ההשמה.',
         en: 'You can close the placement.',
@@ -266,7 +266,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     await tell(
       p.proposerIds.filter((id) => id !== me),
       {
-        he: 'הלקוח/ה אישר/ה את הגרסה שהצעת',
+        he: 'הצד המזמין אישר את הגרסה שהצעת',
         en: 'The wisher approved your version',
         ar: 'وافقت صاحبة الأمنية على نسختك'
       },

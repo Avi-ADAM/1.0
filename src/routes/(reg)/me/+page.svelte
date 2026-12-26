@@ -341,6 +341,8 @@
   import { isBusiness } from '$lib/stores/theme.js';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
   import CreateProductFlow from '$lib/components/offerings/CreateProductFlow.svelte';
+  import ProductDraftReview from '$lib/components/offerings/ProductDraftReview.svelte';
+  import { unparkedPath } from '$lib/auth/parkedDraft';
   import { layoutOrbit } from '$lib/me/orbitLayout';
   import CalendarDays from '@lucide/svelte/icons/calendar-days';
   import { readOfferings } from '$lib/offerings/counts.js';
@@ -390,6 +392,12 @@
     (async () => {
     if (page.url.searchParams.has('action')) {
       await tick();
+      // Back from Google: the draft waited in this tab, not in the address.
+      const whole = unparkedPath(page.url);
+      if (whole) {
+        await goto(whole, { replace: true, reset: false });
+        return;
+      }
       if (page.url.searchParams.get('action') === 'createproject') {
         const params = page.url.searchParams;
         // An agent-prepared form arrives as one opaque `draft` (see
@@ -705,7 +713,9 @@
     );
   }
   let isConciergeCustomer = $derived(conciergeCustomerOf(data));
-  let showSaveDialog = $state(data.showGuide && !conciergeCustomerOf(data));
+  let showSaveDialog = $state(
+    data.showGuide && !data.productDraft && !conciergeCustomerOf(data)
+  );
 </script>
 
 <svelte:head>
@@ -1037,7 +1047,15 @@
       <Spinner />
     </div>
   {/if}
-  {#if addP == false}
+  {#if data.productDraft}
+    {#key data.productDraft.draftKey}
+      <ProductDraftReview
+        page={data.productDraft}
+        username={meData.username}
+        onClose={() => goto('/me', { replace: true, reset: false })}
+      />
+    {/key}
+  {:else if addP == false}
     <div class="me-page-bg transition-colors duration-500" class:stack={!orbit}>
       <!-- כדורים מרחפים ברקע לסימטריה מלאה -->
       <div class="bg-orb bg-orb-tr"></div>

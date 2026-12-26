@@ -298,7 +298,7 @@ describe('enforceOwnership', () => {
       enforceOwnership({
         ...base,
         callerId: '999',
-        targets: [{ op: 'update', entity: 'Timegrama', field: 'timegrama', idVar: 'id' }],
+        targets: [{ op: 'update', entity: 'Position', field: 'position', idVar: 'id' }],
         fetch: doFetch as any
       })
     ).resolves.toBeUndefined();

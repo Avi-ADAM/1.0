@@ -35,6 +35,7 @@ export async function POST({ request, fetch, locals }) {
       );
 
       // Build conversation messages from history
+      /** @type {({ role: 'user', content: string } | { role: 'assistant', content: string })[]} */
       const messages = [];
       if (payload.history && payload.history.length > 0) {
         // Include last 10 messages for context
@@ -84,11 +85,14 @@ export async function POST({ request, fetch, locals }) {
             );
 
             // Handle navigation for unregistered users
+            const output = toolResult.output;
+            const value = output?.type === 'json' ? output.value : null;
             if (
               toolResult.toolName === 'navigateToPageTool' &&
-              toolResult.output?.value?.success
+              value && typeof value === 'object' && !Array.isArray(value) &&
+              value.success
             ) {
-              response.navigation = toolResult.output.value.navigation;
+              response.navigation = value.navigation;
             }
           }
         }
@@ -106,7 +110,7 @@ export async function POST({ request, fetch, locals }) {
       currentPath: currentPath
     });
     // Execute the workflow
-    const run = await mastra.getWorkflow('chatWorkflow').createRunAsync();
+    const run = await mastra.getWorkflow('chatWorkflow').createRun();
 
     const result = await run.start({
       inputData: {
@@ -119,25 +123,14 @@ export async function POST({ request, fetch, locals }) {
       }
     });
 
-    if (result.status === 'suspended') {
-      await run.resume({
-        inputData: {
-          message: payload.text,
-          history: payload.history || [],
-          userId,
-          language: lang,
-          fetchInstance: fetch,
-          currentPath: currentPath
-        }
-      });
-    }
     // const result = await chatWorkflow.execute();
 
     console.log('✅ Workflow completed:', result);
 
     // Extract the actual output data from the workflow result
-    const outputData =
-      result.result || result.outputData || result.data || result;
+    /** @type {Partial<Extract<typeof result, { status: 'success' }>['result']>} */
+    const outputData = result.status === 'success' ? result.result : {};
+    if (result.status === 'failed') console.error('❌ Workflow failed:', result.error);
 
     // Ensure we return the expected format for the frontend
     const response = {

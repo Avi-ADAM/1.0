@@ -7,6 +7,7 @@
     "checkJs": true,
     "strict": false,
     "allowJs": true,
+    "maxNodeModuleJsDepth": 0,
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "typeRoots": [
@@ -20,7 +21,9 @@
     "src/service-worker.js",
     "dist",
     ".mastra",
-    "node_modules"
+    "node_modules",
+    "src/lib/utils/newobj.js",
+    "src/lib/utils/oldobj.js"
   ],
   "include": [
     "src/**/*.d.ts",

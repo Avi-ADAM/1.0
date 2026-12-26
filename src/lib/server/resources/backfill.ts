@@ -20,13 +20,16 @@
  */
 
 import { run, type Exec } from '$lib/server/archive/gql.js';
-import { createBooking, bookingMode, syncPanui } from './bookingStore.js';
+import { createBooking, bookingMode, setBookingStatus, syncPanui } from './bookingStore.js';
 import {
+  engineGrants,
   planBackfill,
   summarizePlan,
+  twinRows,
   type BackfillPlan,
   type ExistingBooking,
-  type PlannedBooking
+  type PlannedBooking,
+  type Twin
 } from '$lib/resources/backfillPlan.js';
 import {
   comparePanui,
@@ -77,11 +80,12 @@ export async function loadExistingBookings(exec: Exec): Promise<ExistingBooking[
     (start, limit) => `query {
       resourceBookings(pagination: { start: ${start}, limit: ${limit} }, sort: "id:asc") {
         data { id attributes {
-          start end
+          start end status
           sp { data { id } }
           project { data { id } }
           rikmash { data { id } }
           mashabetahalich { data { id } }
+          maap { data { id } }
         } }
       }
     }`,
@@ -91,6 +95,9 @@ export async function loadExistingBookings(exec: Exec): Promise<ExistingBooking[
   return nodes.map((node: any) => {
     const a = node?.attributes ?? {};
     return {
+      id: node.id,
+      status: a.status ?? 'confirmed',
+      maapId: a.maap?.data?.id ?? null,
       rikmashId: a.rikmash?.data?.id ?? null,
       mashabetahalichId: a.mashabetahalich?.data?.id ?? null,
       spId: a.sp?.data?.id ?? null,
@@ -126,6 +133,7 @@ export async function loadGrants(exec: Exec): Promise<any[]> {
           project { data { id } }
           users_permissions_user { data { id } }
           open_mashaabim { data { id } }
+          maaps { data { id } }
           mashabetahalich { data { id attributes {
             start end status_mashab finnished quantityAssigned
             mashaabim { data { id } }
@@ -134,6 +142,33 @@ export async function loadGrants(exec: Exec): Promise<any[]> {
       }
     }`,
     (data) => data?.rikmashes?.data
+  );
+}
+
+/** Recurring loans whose first cycle is not settled: an engine, and no archive to find it by. */
+export async function loadEnginesWithoutArchive(exec: Exec): Promise<any[]> {
+  return paginate(
+    exec,
+    'engines',
+    (start, limit) => `query {
+      mashabetahaliches(
+        filters: { rikmash: { id: { null: true } } }
+        pagination: { start: ${start}, limit: ${limit} }
+        sort: "id:asc"
+      ) {
+        data { id attributes {
+          start end status_mashab finnished quantityAssigned createdAt
+          mashaabim { data { id } }
+          project { data { id } }
+          users_permissions_user { data { id } }
+          maaps(sort: "id:asc") { data { id attributes {
+            sp { data { id attributes { mashaabim { data { id } } } } }
+            open_mashaabim { data { id } }
+          } } }
+        } }
+      }
+    }`,
+    (data) => data?.mashabetahaliches?.data
   );
 }
 
@@ -204,6 +239,8 @@ export interface BackfillResult {
   failed: Array<{ key: string; error: string }>;
   /** Resources whose `panui` cache was recomputed after their rows landed. */
   resynced: number;
+  /** Second rows of a delivery that already had one, and the row that stays. */
+  twins: Twin[];
   plan?: PlannedBooking[];
 }
 
@@ -222,8 +259,14 @@ export async function runBackfill(
   const dry = options.dry === true;
   const now = options.now ?? new Date();
 
-  const [existing, grants] = await Promise.all([loadExistingBookings(exec), loadGrants(exec)]);
+  const [existing, archives, engines] = await Promise.all([
+    loadExistingBookings(exec),
+    loadGrants(exec),
+    loadEnginesWithoutArchive(exec)
+  ]);
+  const grants = [...archives, ...engineGrants(engines)];
   const plan: BackfillPlan = planBackfill(grants, { now, existing });
+  const twins = twinRows(existing);
 
   const created: string[] = [];
   const failed: Array<{ key: string; error: string }> = [];
@@ -251,6 +294,13 @@ export async function runBackfill(
         failed.push({ key: row.key, error: e instanceof Error ? e.message : String(e) });
       }
     }
+    for (const twin of twins) {
+      try {
+        await setBookingStatus(exec, twin.id, 'cancelled', 'replaced');
+      } catch (e) {
+        failed.push({ key: `booking:${twin.id}`, error: e instanceof Error ? e.message : String(e) });
+      }
+    }
   }
 
   // `panui` stays a cache, and a cache written from an empty ledger is a lie.
@@ -258,7 +308,7 @@ export async function runBackfill(
   // to the backfill rather than to the whole platform.
   let resynced = 0;
   if (!dry) {
-    for (const spId of plan.spIds) {
+    for (const spId of new Set([...plan.spIds, ...twins.map((t) => t.spId)])) {
       try {
         await syncPanui(exec, spId);
         resynced++;
@@ -271,10 +321,11 @@ export async function runBackfill(
   return {
     mode: bookingMode(),
     dry,
-    summary: { ...summarizePlan(plan), grants: grants.length, existing: existing.length },
+    summary: { ...summarizePlan(plan), grants: grants.length, existing: existing.length, twins: twins.length },
     created,
     failed,
     resynced,
+    twins,
     plan: options.includePlan ? plan.create : undefined
   };
 }

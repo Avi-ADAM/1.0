@@ -105,7 +105,7 @@ const h2 = {
 			<Img src={projectSrc} width="25" style={top} height="25" alt="1💗1Logo" />
 			<Heading style={strong}>{hallo[lang]}{user}{shalom[lang]}</Heading>
 			<Text style={h2}>{msgk[lang]}</Text>
-			<Img src="https://1lev1.com/brand/icon-coin-192.png" style={buttom}  alt="1💗1Logo" />
+			<Img src="https://1lev1.com/brand/icon-coin-192.png" style={buttom} width="50" height="50" alt="1💗1Logo" />
             <Section style={{ padding: '16px 0 20px' }}>
 				<Button pY={19} style={a} href={link}>{msg2[lang]}</Button>
 			</Section>	

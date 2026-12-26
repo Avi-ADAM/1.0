@@ -52,7 +52,7 @@ function inc() {
   <lebel for="choos">{$t('addnew.choosRole.adds')}</lebel>
 <MultiSelect
 id="choos"
-  onChange={inc}
+  onchange={inc}
 bind:selected
 {placeholder}
           noMatchingOptionsMsg={$t('addnew.choosRole.nom')}

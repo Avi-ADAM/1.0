@@ -78,6 +78,10 @@
   "copy": "Copier",
   "copied": "Copié",
   "facts": {
+    "place": {
+      "title": "Où le trouver",
+      "text": "Une fois que la rikma est d’accord, il fait partie de son menu, sous « {{door}} »."
+    },
     "code": {
       "title": "Le code",
       "text": "Relu par nos soins, il tourne sur les serveurs de 1lev1."
@@ -141,6 +145,41 @@
     "signIn": "Connectez-vous pour enregistrer un module."
   },
   "p": {
+    "events": {
+      "title": "Événements et webinaires",
+      "tagline": "Un webinaire, un atelier ou une rencontre : page, inscription et rappels",
+      "about": "La rikma invite à un webinaire, un atelier ou des portes ouvertes. Le module fournit une page d’accueil, l’inscription, des rappels par e-mail et l’entrée le jour même, et chaque inscrit devient un prospect.",
+      "adds": {
+        "page": {
+          "title": "Une page prête",
+          "text": "Titre, programme, intervenants et questions fréquentes, à l’adresse de la rikma."
+        },
+        "signup": {
+          "title": "Inscription et liste d’attente",
+          "text": "Plusieurs dates pour un événement, un nombre de places pour chacune et vos questions dans le formulaire."
+        },
+        "reminders": {
+          "title": "Des rappels qui partent seuls",
+          "text": "Un e-mail de confirmation, un rappel la veille et une heure avant, puis un e-mail avec l’enregistrement."
+        },
+        "room": {
+          "title": "Salle vidéo ou Zoom",
+          "text": "La salle de 1lev1, ou votre lien Zoom, Meet ou Teams. Chaque inscrit a son entrée, sans compte."
+        },
+        "leads": {
+          "title": "Chaque inscrit est un prospect",
+          "text": "Il arrive dans les prospects de la rikma, et seuls ses membres voient ses coordonnées."
+        },
+        "decisions": {
+          "title": "La rikma approuve avant publication",
+          "text": "L’événement sort au nom de tous, les associés se mettent donc d’accord d’abord."
+        }
+      },
+      "meta": {
+        "title": "Événements et webinaires : page, inscription, rappels | 1💗1",
+        "description": "Organisez un webinaire, un atelier ou des portes ouvertes : page avec dates, inscription, liste d’attente, rappels par e-mail et salle vidéo. Chaque inscrit devient un prospect."
+      }
+    },
     "promo": {
       "title": "Suivi des publications",
       "tagline": "Les vidéos et publications de la rikma, et leurs chiffres dans le temps",

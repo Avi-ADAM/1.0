@@ -19,6 +19,7 @@
   import ArchiveObjectButton from '$lib/components/archive/ArchiveObjectButton.svelte';
   import ProposeEditButton from '$lib/components/archive/ProposeEditButton.svelte';
   import StipendButton from '$lib/components/stipend/StipendButton.svelte';
+  import { stipendPutAwayStore } from '$lib/stores/levStores';
   /**
    * @typedef {Object} Props
    * @property {number} [x]
@@ -535,6 +536,7 @@
             {missionName}
             marketRate={perhour ?? null}
             missionValue={perhour != null && hourstotal != null ? Number(perhour) * Number(hourstotal) : null}
+            putAway={$stipendPutAwayStore.includes(String(projectId))}
             icon="💗"
             className="flex-1 py-1.5 px-3 bg-white dark:bg-gray-800 border-2 border-teal-500 dark:border-teal-400 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 font-bold rounded-xl transition-all flex items-center justify-center gap-1.5"
           />

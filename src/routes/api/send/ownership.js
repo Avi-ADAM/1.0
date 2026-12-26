@@ -108,8 +108,6 @@ export const OWNERSHIP = {
   finiapruval: { users: ['users_permissions_user'], projects: ['project'] },
   finnishedMission: { users: ['users_permissions_user'], projects: ['project'] },
   forum: { projects: ['project'] },
-  maap: { projects: ['project'] },
-  mashabetahalich: { projects: ['project'] },
   matanot: { projects: ['projectcreates'] },
   matanotRecipeMission: { users: ['assignedMember'], projects: ['matanot.projectcreates'] },
   matanotRecipeResource: { users: ['assignedMember'], projects: ['matanot.projectcreates'] },
@@ -122,7 +120,6 @@ export const OWNERSHIP = {
   },
   pendm: { users: ['rishon', 'rishonves'], projects: ['project'] },
   pmash: { projects: ['project'] },
-  rikmash: { users: ['users_permissions_user'], projects: ['project'] },
   sp: { users: ['users_permissions_user'], projects: ['project'] },
   timer: { users: ['users_permissions_user'], projects: ['project'] },
   welcomTop: { users: ['users_permissions_user'], projects: ['project'] },
@@ -144,9 +141,6 @@ export const OWNERSHIP = {
   pgishauserpend: { users: ['users_permissions_user'], projects: ['project'] },
 
   // ── Deliberately unowned, each with its reason ───────────────────────────
-  timegrama: {
-    open: 'A countdown carries no owner relation at all. It is reached through the object it times, and that object is guarded.'
-  },
   position: {
     open: 'Consensus site. Authorship is `authorExternalId`, not a Strapi user; the vote path and the UpdateClause guard already check it.'
   },

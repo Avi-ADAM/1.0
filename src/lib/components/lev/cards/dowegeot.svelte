@@ -61,6 +61,7 @@
    * @property {boolean} [awaitingReport]
    * @property {number} [foldedCycles] how many more cycles of this resource wait behind this card (notices/fold.ts)
    * @property {string | null} [foldedCyclesHref] the page that signs them together
+   * @property {import('svelte').Snippet} [ending] how this member can end the resource itself
    */
 
   /** @type {Props} */
@@ -109,7 +110,8 @@
     isResponsible = false,
     awaitingReport = false,
     foldedCycles = 0,
-    foldedCyclesHref = null
+    foldedCyclesHref = null,
+    ending
   } = $props();
   let user_1s = $derived.by(() => {
     return getProjectData(projectId, 'us') || [];
@@ -447,6 +449,8 @@
           {spnot}
         </p>
       {/if}
+
+      {#if low == false}{@render ending?.()}{/if}
 
       <!-- User and Vote summary -->
     </div>

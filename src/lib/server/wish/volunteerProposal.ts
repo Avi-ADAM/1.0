@@ -191,7 +191,7 @@ export async function createVolunteerProposal(
                   ar: 'عرض بشروط أخرى لمهمتك'
                 }
               : {
-                  he: 'מתנדב/ת חדש/ה למשאלה שלך',
+                  he: 'הצעת התנדבות חדשה למשאלה שלך',
                   en: 'New volunteer for your wish',
                   ar: 'متطوّع جديد لأمنيتك'
                 },

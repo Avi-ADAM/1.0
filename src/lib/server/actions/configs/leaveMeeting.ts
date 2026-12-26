@@ -98,7 +98,7 @@ export const leaveMeetingConfig: ActionConfig = {
             recipients: { type: 'specificUsers', config: { userIdsParam: 'others' } },
             templates: {
               title: {
-                he: 'משתתף/ת יצא/ה מהפגישה',
+                he: 'יציאה של אחד המשתתפים מהפגישה',
                 en: 'A participant left the meeting',
                 ar: 'غادر مشارك الاجتماع',
                 ru: 'Участник покинул встречу',
@@ -108,7 +108,7 @@ export const leaveMeetingConfig: ActionConfig = {
                 hi: 'एक प्रतिभागी ने मीटिंग छोड़ दी'
               },
               body: {
-                he: `משתתף/ת הסיר/ה את הפגישה "${name}" מהרשימה. הפגישה נשארת אצלך.`,
+                he: `הפגישה "${name}" הוסרה מהרשימה של אחד המשתתפים. הפגישה נשארת אצלך.`,
                 en: `A participant removed "${name}" from their list. The meeting stays on yours.`,
                 ar: `أزال أحد المشاركين "${name}" من قائمته. يبقى الاجتماع في قائمتك.`,
                 ru: `Участник убрал «${name}» из своего списка. У вас встреча остаётся.`,

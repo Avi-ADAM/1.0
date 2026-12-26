@@ -87,7 +87,7 @@ export function pmashOpened(p: { projectId: Id; name: string; given?: boolean })
     body: after(
       SILENT,
       p.given
-        ? L('ולכן ההצעה אושרה. מי שהציע/ה אותו גם מביא/ה אותו, ולכן לא מחפשים מישהו אחר.', 'so the proposal stands. The member who proposed it also brings it, so nobody else is looked for.', 'لذلك أُقرّ الاقتراح. من اقترحه هو من يوفّره، لذا لا يُبحث عن شخص آخر.')
+        ? L('ולכן ההצעה אושרה. המשאב מגיע מהצד שהציע אותו, ולכן לא מחפשים מישהו אחר.', 'so the proposal stands. The member who proposed it also brings it, so nobody else is looked for.', 'لذلك أُقرّ الاقتراح. من اقترحه هو من يوفّره، لذا لا يُبحث عن شخص آخر.')
         : L('ולכן ההצעה אושרה. הרקמה מחפשת עכשיו מי שיביא אותו.', 'so the proposal stands. The rikma is now looking for someone to bring it.', 'لذلك أُقرّ الاقتراح. تبحث الريكما الآن عمّن يوفّره.')
     ),
     url: moach(p.projectId, p.given ? 'votes' : 'open')
@@ -183,7 +183,7 @@ export function askOfferRestored(p: {
         to: { projectId: p.projectId, except: [p.takerId] },
         title,
         body: L(
-          `${p.takerName} עדיין רוצה את המשימה ואישר/ה את ההצעה. לרקמה יש שוב זמן תגובה מלא: אפשר לאשר, לפתוח שיחה או להציע גרסה אחרת. בשתיקה המשימה תירשם על שם ${p.takerName}, עם החודשים הקודמים שהוזנו בה.`,
+          `המשימה עדיין רצויה אצל ${p.takerName}, וההצעה אושרה שם. לרקמה יש שוב זמן תגובה מלא: אפשר לאשר, לפתוח שיחה או להציע גרסה אחרת. בשתיקה המשימה תירשם על שם ${p.takerName}, עם החודשים הקודמים שהוזנו בה.`,
           `${p.takerName} still wants the mission and said yes to the offer. The rikma has a full response time again: approve, open a discussion or counter. If nobody objects, the mission is registered to ${p.takerName}, with the past months entered on it.`,
           `${p.takerName} لا يزال يريد المهمة ووافق على العرض. لدى الريكما وقت استجابة كامل من جديد: الموافقة أو فتح نقاش أو اقتراح نسخة أخرى. إن لم يعترض أحد تُسجَّل المهمة باسم ${p.takerName} مع الأشهر السابقة المسجَّلة فيها.`
         ),

@@ -128,7 +128,7 @@ export const startMeetingConfig: ActionConfig = {
                             en: '🎬 Meeting Starting - Join Request'
                         },
                         body: {
-                            he: `${starterName} מבקש/ת להתחיל את הפגישה "${meetingName}". לחץ כדי להצטרף!`,
+                            he: `בקשה מאת ${starterName}: להתחיל את הפגישה "${meetingName}". לחצו כדי להצטרף!`,
                             en: `${starterName} wants to start the meeting "${meetingName}". Click to join!`
                         }
                     },

@@ -1,7 +1,13 @@
 <script>
     let hours = $state(0);
   let minutes = $state(0);
-  let { total = timeDecimal } = $props();
+  /**
+   * @typedef {Object} Props
+   * @property {(hours: number) => void} [onSend] - The time as decimal hours.
+   */
+
+  /** @type {Props} */
+  let { onSend } = $props();
   function addMinutes(value) {
     let newMinutes = minutes + value;
     if (newMinutes >= 60) {
@@ -23,7 +29,6 @@
     return hours + minutes / 60;
   }
 
-  // Simulate sending data to the server
    let timeDecimal = $derived(convertToDecimal());
   
 </script>
@@ -54,7 +59,7 @@
   <!-- Button to send the time in decimal format -->
   <button
     class="mt-4 px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
-    onclick={sendToServer}
+    onclick={() => onSend?.(timeDecimal)}
   >
     Send Time
   </button>

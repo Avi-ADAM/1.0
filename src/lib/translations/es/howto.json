@@ -237,7 +237,7 @@
     "event": {
       "q": "¿Cómo creo un evento o un webinar?",
       "a": "Cada evento tiene página propia, inscripción y recordatorios.",
-      "s1": "En el cerebro de la rikma, abre Eventos y toca Evento nuevo.",
+      "s1": "Añade «Eventos y webinars» a la rikma desde la tienda de complementos. Después, en el cerebro de la rikma, ábrelo en «Personas» y toca Evento nuevo.",
       "s2": "Completa título, fecha y lugar o enlace, y toca Publicar. A veces la publicación pasa antes por el consentimiento de la rikma.",
       "s3": "Comparte la página del evento. Quienes se inscriben reciben recordatorios, y hay lista de espera cuando se llena.",
       "go": "A los eventos"

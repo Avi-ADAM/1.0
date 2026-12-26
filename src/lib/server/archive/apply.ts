@@ -40,6 +40,7 @@ import { applyVariantTerms, type VariantTermsResult } from './variantTerms.js';
 import type { VariantTerm } from '$lib/shop/variantEditor.js';
 import { applyBomTerms, type BomTermsResult } from './bomTerms.js';
 import type { BomTerm } from '$lib/shop/bomEditor.js';
+import { bestEffort, releaseEngineBookings } from '$lib/server/resources/bookingStore.js';
 
 export type RoundMode = 'archive' | 'keep';
 export type HoursOutcome = 'credit' | 'waive' | 'transfer' | 'endOfCycle';
@@ -433,6 +434,8 @@ async function settleResource(
     }) { data { id } } }`,
     'settleResource:close',
   ).catch((e) => console.warn('[archive] closing the resource engine failed (non-fatal):', e));
+  // …and hand the resource back, or it stays taken by a loan that is over.
+  await bestEffort('archiveResource', () => releaseEngineBookings(exec, target.id));
 }
 
 /** Stop a running timer so no hours land on an object that just left. */

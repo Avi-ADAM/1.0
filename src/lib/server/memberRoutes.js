@@ -14,10 +14,20 @@
 const MEMBERS_ONLY = '/(reg)/';
 
 /**
- * @param {{ routeId: string | null | undefined, tok: unknown, pathname: string }} visit
+ * The query goes along: a form an agent prepared (`/me?action=…&draft=…`) is all query.
+ *
+ * @param {{ routeId: string | null | undefined, tok: unknown, pathname: string, search?: string }} visit
  * @returns {string | null} the sign-in address with a way back, or null to go on
  */
-export function guestLoginPath({ routeId, tok, pathname }) {
+export function guestLoginPath({ routeId, tok, pathname, search = '' }) {
   if (tok || !routeId?.startsWith(MEMBERS_ONLY)) return null;
-  return `/login?from=${pathname}`;
+  return loginPathBackTo(pathname, search);
+}
+
+/**
+ * @param {string} pathname
+ * @param {string} [search]
+ */
+export function loginPathBackTo(pathname, search = '') {
+  return `/login?from=${search ? encodeURIComponent(pathname + search) : pathname}`;
 }

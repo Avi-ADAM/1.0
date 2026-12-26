@@ -699,6 +699,7 @@
 </DialogOverlay>
 <Card
   {openMid}
+  candidateId={userId}
   onAgree={() => agree()}
   onNego={toggleNegotiationMode}
   onHover={hoverc}

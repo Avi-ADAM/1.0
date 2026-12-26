@@ -5,12 +5,13 @@
    * The two calendars this page used to be, woven: hours stand up from the
    * bottom of each day, a colour per rikma, and every resource out in a rikma
    * is a running stitch across the days it is out. One given for good is a knot
-   * on the day it was given.
+   * on the day it was given. Days the member closed are a quieter, dotted line.
    *
    * The day is the only thing to press; what it holds is said in its label, so
    * the picture itself is decoration to a screen reader.
    */
   import { covers, dayStart, lanesOf } from '$lib/me/activity.js';
+  import { isBlocked } from '$lib/resources/ledgerView.js';
 
   /**
    * @typedef {import('$lib/resources/bookingView.js').BookingView} BookingView
@@ -138,7 +139,7 @@
       {#each threads as t (t.booking.id)}
         <span
           aria-hidden="true"
-          class={['thread', { opens: t.opens, closes: t.closes, hold: t.booking.status === 'hold', knot: t.booking.handedOver }]}
+          class={['thread', { opens: t.opens, closes: t.closes, hold: t.booking.status === 'hold', knot: t.booking.handedOver, blocked: isBlocked(t.booking) }]}
           style:grid-column="{t.from + 1} / span {t.span}"
           style:--lane={t.lane}
         >
@@ -303,6 +304,9 @@
   }
   .hold {
     opacity: 0.55;
+  }
+  .blocked::after {
+    background: repeating-linear-gradient(90deg, var(--surface-muted) 0 3px, transparent 3px 7px);
   }
   .knot::after {
     inset-inline: calc(50% - 4px) auto;

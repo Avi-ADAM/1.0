@@ -129,7 +129,7 @@ describe('a need a wish published to the community, taken on terms of their own'
     const created = w.calls.find((c) => c.qid === '101createRatsonProposal')!.vars;
     expect(created.covered_missions).toEqual([{ extracted_mission_idx: 'em-2', hours: 4, price: 600 }]);
     const [config] = w.notifier.notify.mock.calls[0] as any;
-    expect(config.templates.title.he).toContain('מתנדב/ת חדש/ה');
+    expect(config.templates.title.he).toContain('הצעת התנדבות חדשה');
   });
 
   it('a mission with no rikma and no wish behind it is refused in words', async () => {

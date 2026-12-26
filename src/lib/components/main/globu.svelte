@@ -54,7 +54,7 @@ function sub (){
 
 <T.DirectionalLight  intensity={0.81} position={[ -20,  -5, 5 ]} />
 <T.DirectionalLight  intensity={0.91} position={[0, 10, 10 ]} />
-<T dispose={false}>
+<T.Group dispose={false}>
   {#await gltf}
     {@render fallback?.()}
   {:then gltf}
@@ -125,4 +125,4 @@ onclick={sub} >
   {/await}
 
   {@render children?.({ ref })}
-</T>
+</T.Group>

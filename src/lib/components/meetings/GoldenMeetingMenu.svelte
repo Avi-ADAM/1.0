@@ -77,6 +77,7 @@
         <p class="mb-3 text-xs leading-relaxed text-white/80">{$t('common.goldenMeeting.hint')}</p>
         <div class="flex flex-wrap gap-2">
           <GoldenMeetingLink
+            tone="onDark"
             withIds={allIds}
             title={$t('common.goldenMeeting.titleAll', { rikma: projectName })}
             label={$t('common.goldenMeeting.withAll')}
@@ -93,6 +94,7 @@
             <div class="flex flex-wrap gap-2">
               {#each groups.roles as role (role.id)}
                 <GoldenMeetingLink
+                  tone="onDark"
                   compact
                   withIds={role.ids}
                   title={scoped(role.name)}
@@ -109,6 +111,7 @@
             <div class="flex flex-wrap gap-2">
               {#each groups.missions as m (m.id)}
                 <GoldenMeetingLink
+                  tone="onDark"
                   compact
                   withIds={[m.holderId]}
                   title={scoped(m.name)}

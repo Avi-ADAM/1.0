@@ -99,7 +99,7 @@
 | - | - |
 | [PLAN_RIKMA_VOICE](./inprogress/PLAN_RIKMA_VOICE.md) | המטבחון: חברים שנמצאים עכשיו בדף הרקמה מדברים בקול, ישירות בין הדפדפנים (WebRTC). בנוי, לא נפרס (2026-12-22). נשארו פריסת שרת הסוקט ואז האפליקציה, מפתח TURN, בדיקה חיה בשתי רשתות, הרשאת מיקרופון באנדרואיד |
 | [PLAN_SHIFTS](./inprogress/PLAN_SHIFTS.md) | P1–P11 בנויים, המנוע ב-`shadow`. נשאר P12: הדלקה ברקמה אחת |
-| [PLAN_RESOURCE_CALENDAR](./inprogress/PLAN_RESOURCE_CALENDAR.md) | בנוי. נשארו `RESOURCE_BOOKINGS=shadow` → backfill → `enforce` (§13), ושאלת התפוסה בטופס |
+| [PLAN_RESOURCE_CALENDAR](./inprogress/PLAN_RESOURCE_CALENDAR.md) | בנוי, והיומן בפרודקשן ב-`shadow`. נשארו deploy להרשאות → backfill → השוואה → `enforce` (§13.0), ושאלת התפוסה בטופס |
 | [PLAN_RIKMA_SHARED_INFO](./inprogress/PLAN_RIKMA_SHARED_INFO.md) | שלב 2 בנוי; שלב 3 (כספת E2E) בנוי וכבוי (`VAULT_ENABLED`) |
 | [PLAN_RIKMA_SUBDOMAINS](./inprogress/PLAN_RIKMA_SUBDOMAINS.md) | S0 (`/r/<slug>`) ו-S1 (מראה ועורך) בנויים. S2–S4 פתוחים |
 | [PLAN_RIKMA_VISIBILITY](./inprogress/PLAN_RIKMA_VISIBILITY.md) | S0 ו-S2 בנויים. נשארו S1 (סכמה), S3–S8 |

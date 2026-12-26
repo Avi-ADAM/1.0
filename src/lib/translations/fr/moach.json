@@ -378,7 +378,8 @@
       "chats": "💬 Conversations - la conversation générale de la rikma et tous les fils auxquels vous participez : missions, décisions, processus et partages",
       "doing": "🛠️ Faire\n• En cours, tâches et minuteurs\n• Kanban et Gantt\n• Processus, équipes et chaînes",
       "value": "💰 Valeur\n• Ventes et partages\n• Parts - la part de chaque associé\n• Allocations et carte de la demande",
-      "people": "👥 Personnes\n• Ouvert aux associés - ce que la rikma cherche\n• Tableau des ressources - ce qu’elle détient\n• Événements - rencontres ouvertes"
+      "people": "👥 Personnes\n• Ouvert aux associés - ce que la rikma cherche\n• Tableau des ressources - ce qu’elle détient",
+      "plugins": "🧩 Modules\n• Ce que la rikma a ajouté et qui ne va sous aucune autre porte"
     },
     "allTools": "🔎 Tous les outils - tout au même endroit, avec recherche (aussi Ctrl K). Le code, l’API, les détails et l’apparence sont ici aussi"
   },
@@ -889,11 +890,12 @@
       "chats": "Conversations",
       "doing": "Faire",
       "value": "Valeur",
-      "people": "Personnes"
+      "people": "Personnes",
+      "plugins": "Modules"
     },
     "section": {
       "settings": "Connexions et réglages",
-      "custom": "Nos propres outils"
+      "addable": "À ajouter si besoin"
     },
     "allTools": "Tous les outils",
     "allToolsTitle": "Tous les outils de la rikma",
@@ -1062,7 +1064,7 @@
       "description": "Ce qu’il fait (facultatif)",
       "page": "Adresse de la page",
       "door": "Où il apparaît",
-      "noDoor": "Seulement dans « Tous les outils »",
+      "noDoor": "Dans « Modules »",
       "safety": "L’outil s’ouvre dans un cadre fermé : il ne reçoit rien sur la rikma ni sur vous, seulement ce qu’on y écrit.",
       "keep": "Ajouter à mes changements",
       "badPage": "Il faut une adresse complète qui commence par https, sur un autre site que 1lev1.",

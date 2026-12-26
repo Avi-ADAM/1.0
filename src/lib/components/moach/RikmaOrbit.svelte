@@ -24,8 +24,10 @@
   import { memberGives, monthIncome, ringLayout, waitingCandidates } from '$lib/moach/orbit';
   import AuthorityBadge from '$lib/components/ui/AuthorityBadge.svelte';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
-  import { navOf, doorTarget, type DoorId } from '$lib/moach/nav';
+  import PluginGem from '$lib/components/plugins/PluginGem.svelte';
+  import { addedTools, doorOfTool, navOf, doorTarget, type DoorId } from '$lib/moach/nav';
   import { readLastDoors } from '$lib/moach/lastDoors';
+  import { builtinPlugin, pluginOfTool } from '$lib/plugins/builtin';
   import { customTool } from '$lib/plugins/toolset';
   import { unreadToolset } from '$lib/plugins/toolset';
   import type { Toolset } from '$lib/plugins/types';
@@ -89,10 +91,27 @@
     const tool = lastTools[id];
     return tool && doorOf(id)?.tools.includes(tool) ? tool : null;
   };
-  /** A door's quick links, without the one already shown as last visited, and only tools it kept. */
+  /** The doors drawn here as circles. */
+  const CIRCLES: readonly (DoorId | undefined)[] = ['agree', 'doing', 'value', 'people'];
+  let added = $derived(addedTools(toolset).map((tool) => ({ tool, door: doorOfTool(tool, nav.doors)?.id })));
+  /**
+   * A door's quick links: first what the rikma chose to add behind it. Without the
+   * one already shown as last visited, and only tools it kept.
+   */
   const quick = (id: DoorId, tools: string[]) =>
-    tools.filter((tool) => tool !== visited(id) && (doorOf(id)?.tools.includes(tool) ?? true));
+    [...added.filter((a) => a.door === id).map((a) => a.tool), ...tools]
+      .filter((tool) => tool !== visited(id) && (doorOf(id)?.tools.includes(tool) ?? true))
+      .slice(0, 3);
   const toolName = (tool: string) => customTool(toolset, tool)?.name ?? $t(`moach.layout.${tool}`);
+
+  /**
+   * Shortcuts to what the rikma added. A tool whose circle is here is already a link
+   * inside it, except on a phone, where a circle has no links: only there is it repeated.
+   */
+  const SHORTCUTS = 4;
+  let loose = $derived(added.filter((a) => !CIRCLES.includes(a.door)));
+  let placed = $derived(added.filter((a) => CIRCLES.includes(a.door)));
+  const listingOf = (tool: string) => builtinPlugin(pluginOfTool(tool) ?? '')?.store;
 
   const NO_FACE = 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
   /** Tailwind's `lg`: from here the circles stand around the ring, with more in each. */
@@ -227,6 +246,13 @@
   >
 {/snippet}
 
+{#snippet shortcut(tool: string, phoneOnly: boolean)}
+  <a class={['pill plugin', phoneOnly && 'phone']} href="/moach/{projectId}/{tool}">
+    <PluginGem hue={listingOf(tool)?.shelf} glyph={listingOf(tool)?.glyph ?? 'puzzle'} size={22} />
+    <bdi>{toolName(tool)}</bdi>
+  </a>
+{/snippet}
+
 <!-- The tab last visited behind a door, so the circle is recognised at a glance; phone included. -->
 {#snippet lastVisited(id: DoorId)}
   {@const tool = visited(id)}
@@ -347,6 +373,13 @@
         title="{$t('moach.nav.allTools')} (Ctrl K)"
         data-moach-tour="allTools">{$t('moach.nav.allTools')}</button
       >
+      {#each placed.slice(0, SHORTCUTS) as { tool } (tool)}{@render shortcut(tool, true)}{/each}
+      {#each loose.slice(0, SHORTCUTS) as { tool } (tool)}{@render shortcut(tool, false)}{/each}
+      {#if loose.length > SHORTCUTS}
+        <button type="button" class="pill" onclick={onOpenTools}
+          ><bdi dir="ltr">+{loose.length - SHORTCUTS}</bdi> {$t('moach.nav.door.plugins')}</button
+        >
+      {/if}
     </div>
 
     <div class="slot agree" data-moach-tour="door-agree">
@@ -465,7 +498,7 @@
             <p class="orb-empty">{$t('moach.orbit.lookingForNone')}</p>
           {/if}
         {/if}
-        {#snippet actions()}{#each quick('people', ['resources', 'events']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
+        {#snippet actions()}{#each quick('people', ['resources', 'prospects']) as tool (tool)}{@render toolLink(tool)}{/each}{/snippet}
       </MeOrb>
     </div>
   </div>
@@ -788,8 +821,26 @@
     font-size: 13px;
     font-weight: 700;
   }
+  .plugin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 4px;
+    padding-inline-start: 6px;
+  }
   .pill:hover {
     background: rgb(238 232 170 / 0.15);
+  }
+  /* A circle narrows towards its links: a third one goes to a second line. */
+  .slot :global(.orb-actions) {
+    flex-wrap: wrap;
+    max-width: 70%;
+    row-gap: 0.2em;
+  }
+  @media (min-width: 640px) {
+    .plugin.phone {
+      display: none;
+    }
   }
   /* Narrower: a honeycomb under the ring. Two circles, one between them, two. */
   @media (max-width: 1023.98px) {

@@ -9,6 +9,7 @@
   import { executeAction } from '$lib/client/actionClient';
   import { resourcePeriods, resourceValue } from '$lib/resources/value';
   import { receiptValue } from '$lib/fulfillment/stock';
+  import ArchiveObjectButton from '$lib/components/archive/ArchiveObjectButton.svelte';
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
@@ -150,6 +151,8 @@
   let amountInput = $state(0);
   // Counter-offer (negotiation) on a recurring cycle.
   let nego = $state(false);
+  // The holder ending their own resource: asked once, since it takes effect at once.
+  let endMine = $state(false);
   let negoAmount = $state(0);
   let negoReason = $state('');
   // After the proposer submits a counter-offer the lev stores aren't refetched
@@ -364,9 +367,16 @@
   // server-side (src/routes/api/timegrama/maap.svelte, PLAN_TIMEGRAMA D1), and
   // this card only shows the countdown.
 
-  // Close the recurring resource entirely (stops future monthly cycles).
+  // Ending the resource itself (no further cycles). Its holder does it at once, and the
+  // server lets nobody else; any other member's press is a proposal the holder answers
+  // (ArchiveObjectButton, in the `ending` snippet below).
+  function askEndMine() {
+    close();
+    endMine = true;
+    isOpen = true;
+  }
   async function markDone() {
-    isOpen = false;
+    close();
     try {
       const result = await executeAction('markResourceDone', {
         mashabetahalichId: String(mashabetahalichId),
@@ -406,6 +416,8 @@
     isOpen = true;
     console.log('if another uprove explain why you decline');
   }
+  const endButton =
+    'py-1.5 px-3 text-sm bg-white dark:bg-gray-800 border-2 border-rose-400 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 font-bold rounded-xl transition-all';
   let isOpen = $state(false);
   let whyy = $state(' ');
   let no = $state();
@@ -417,6 +429,7 @@
     masa = false;
     spend = false;
     nego = false;
+    endMine = false;
   }
 
   let u = '';
@@ -486,15 +499,13 @@
           {/if}
           <br />
           <button class="add" onclick={confirmRecurring}>{$t('lev.weget.confirmExpense')}</button>
-          {#if mashabetahalichId}
-            <br />
-            <button
-              class="add"
-              style="background-color:var(--barbi-pink); color:var(--gold); margin-top:8px;"
-              onclick={markDone}
-              title={$t('lev.weget.doneResourceTitle')}
-            >{$t('lev.weget.doneResource')}</button>
-          {/if}
+        {:else if endMine === true}
+          <h1 style="font-size:1.5em;">{$t('lev.weget.doneResource')}</h1>
+          <p class="text-barbi" style="font-size:0.95em; text-align:center;">{missionBName}</p>
+          <p style="font-size:0.9em; text-align:center; margin:6px 0;">
+            {$t('lev.weget.endMineHint')}
+          </p>
+          <button class="add" onclick={markDone}>{$t('lev.weget.endMineConfirm')}</button>
         {:else if no === true}
           <h1 style="font-size:2em;">{$t('lev.weget.mustExplain')}</h1>
           <input
@@ -556,7 +567,34 @@
     </DialogContent>
   </div>
 </DialogOverlay>
+{#snippet ending()}
+  {#if isRecurringCycle && mashabetahalichId}
+    <div class="flex flex-col items-start gap-1 border-t border-gray-100 dark:border-gray-700 pt-2">
+      {#if isResponsible}
+        <button type="button" class={endButton} onclick={askEndMine} title={isStockReceipt ? undefined : $t('lev.weget.doneResourceTitle')}>
+          {$t('lev.weget.doneResource')}
+        </button>
+        <p class="text-xs text-gray-500 dark:text-gray-400">{$t('lev.weget.endMineHint')}</p>
+      {:else}
+        <ArchiveObjectButton
+          targetKind="resourceInProgress"
+          targetId={mashabetahalichId}
+          targetName={missionBName ?? ''}
+          settle={isStockReceipt ? 'credit' : 'endOfCycle'}
+          label={$t('lev.weget.proposeEnd')}
+          className={endButton}
+        />
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          {$t('lev.weget.proposeEndHint')}
+          {#if !isStockReceipt}{$t('lev.weget.proposeEndCycle')}{/if}
+        </p>
+      {/if}
+    </div>
+  {/if}
+{/snippet}
+
 <Cards
+  {ending}
   onAgree={agree}
   onReport={reportFromCard}
   onDecline={open}

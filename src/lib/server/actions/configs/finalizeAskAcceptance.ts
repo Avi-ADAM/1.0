@@ -489,7 +489,7 @@ export const finalizeAskAcceptanceConfig: ActionConfig = {
     },
     templates: {
       title: { he: 'מועמדות למשימה אושרה', en: 'Mission candidacy accepted' },
-      body: { he: 'חבר/ה התקבל/ה לבצע משימה ברקמה', en: 'A partner was accepted to take on a mission' }
+      body: { he: 'אושרה מועמדות לביצוע משימה ברקמה', en: 'A partner was accepted to take on a mission' }
     },
     intent: 'outcome',
     metadata: { type: 'missionCreated', url: 'lev' }

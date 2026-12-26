@@ -19,6 +19,8 @@ export const CORE_TOOLS: readonly string[] = [
   // The shop's front lives inside "sales"; whether it becomes a plugin is an
   // open question (PLAN_PLUGINS §7, question 4).
   'sales', 'split', 'ledger', 'stakes',
+  // The rikma's side of the concierge: the wishes it could answer.
+  'demand',
   'open', 'resources',
   // Switching this page off would not switch off the keys it made.
   'api',
@@ -40,8 +42,6 @@ export const BUILTIN_PLUGINS: readonly BuiltinPlugin[] = [
     startActions: ['proposeStipendProgram', 'proposeStipendPledge'],
     byDefault: 'on'
   },
-  { kind: 'builtin', key: 'demand', tools: ['demand'], byDefault: 'on' },
-  { kind: 'builtin', key: 'events', tools: ['events'], startActions: ['proposeEvent'], byDefault: 'on' },
   {
     kind: 'builtin',
     key: 'prospects',
@@ -63,6 +63,15 @@ export const BUILTIN_PLUGINS: readonly BuiltinPlugin[] = [
   // ── The store: added by a rikma that wants it, off for everyone else ──
   {
     kind: 'builtin',
+    key: 'events',
+    tools: ['events'],
+    // Its pages, sign-ups and reminders never ask: an event that is out keeps running.
+    startActions: ['proposeEvent'],
+    byDefault: 'off',
+    store: { shelf: 'reach', author: '1lev1', glyph: 'calendar', door: 'people', adds: ['page', 'signup', 'reminders', 'room', 'leads', 'decisions'] }
+  },
+  {
+    kind: 'builtin',
     key: 'promo',
     tools: ['promo'],
     mcpTools: [
@@ -78,7 +87,7 @@ export const BUILTIN_PLUGINS: readonly BuiltinPlugin[] = [
     // Its records go through `saveHostedRecords`, which checks the plugin itself.
     startActions: ['refreshPromoYoutube'],
     byDefault: 'off',
-    store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', adds: ['board', 'decisions', 'publications', 'growth', 'agents'] }
+    store: { shelf: 'reach', author: '1lev1', glyph: 'broadcast', door: 'people', adds: ['board', 'decisions', 'publications', 'growth', 'agents'] }
   }
 ];
 

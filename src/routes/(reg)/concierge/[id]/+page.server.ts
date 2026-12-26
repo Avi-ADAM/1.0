@@ -49,8 +49,8 @@ function shortCode(id: string | number): string {
 
 /** The member as the reader should read them (§18): their own spelling for the reader's script first. */
 function nameOf(user: any, readerLang?: string | null): string {
-  if (!user) return 'משתמש/ת';
-  return memberName(user, readerLang) || 'משתמש/ת';
+  if (!user) return 'אדם מהקהילה';
+  return memberName(user, readerLang) || 'אדם מהקהילה';
 }
 
 function initials(name: string): string {
@@ -199,7 +199,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
         const firstProposer = proposerUsers[0];
         const proposerName = firstProposer
           ? nameOf(firstProposer, readerLang)
-          : (project?.attributes?.projectName || 'מציע/ה');
+          : (project?.attributes?.projectName || 'אדם מהקהילה');
         return {
           id: p.id,
           kind: pa.kind || 'existing_matanot',
@@ -392,7 +392,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
       const msgs = res?.success ? res.data?.forum?.messages ?? [] : [];
       forumMessages = msgs.map((m: any) => ({
         id: String(m.id),
-        from: m.username || 'משתמש/ת',
+        from: m.username || 'אדם מהקהילה',
         text: m.message || '',
         sentByMe: !!m.sentByMe,
         ts: m.timestamp ?? null

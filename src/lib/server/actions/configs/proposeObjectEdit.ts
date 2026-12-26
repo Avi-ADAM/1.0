@@ -208,7 +208,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier, stra
         {
           recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
           templates: {
-            title: { he: `הוצע שתיקח/י חלק ב"${target.name}"`, en: `You were proposed for part of "${target.name}"` },
+            title: { he: `הצעה אליך: לקחת חלק ב"${target.name}"`, en: `You were proposed for part of "${target.name}"` },
             body: {
               he: `${round.why || ''} - זה לא יוחל בלי אישור מפורש שלך, ושתיקה לא נחשבת הסכמה. אפשר לאשר הכול, או לאשר את העבודה בלי שתהיה עליך.`,
               en: `${round.why || ''} - This does not apply without your explicit approval; silence is not consent. Approve it all, or keep the work without it being yours.`,

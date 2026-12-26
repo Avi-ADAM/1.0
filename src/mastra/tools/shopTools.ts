@@ -26,6 +26,9 @@
  *    its action so the recipe is persisted with it. Price changes of a rikma
  *    product belong in `editObject` (§4.6) — the tool says so instead of
  *    pretending a direct write is correct.
+ *  - a product of the user's own (no `projectId`), or in a new rikma, is never
+ *    created here: the tool returns a link to a page that shows the product and
+ *    everything that will be made in the user's name, and they publish it there.
  *  - stock uses `setShopStock` (operational, §4.6): `set` counts the shelf,
  *    `add` a delivery, both reading the quantity on the server so a sale that
  *    landed while the sheet was open is not overwritten (§2.2/#1).
@@ -50,6 +53,8 @@ import { sendToSer } from '../../lib/send/sendToSer.js';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { describeStrapiFailure, strapiErrors } from '../../lib/server/mcp/strapiErrors.js';
 import { describeActionError } from '../../lib/server/mcp/actionErrors.js';
+import { MAX_DRAFT_PARAM, SITE_ORIGIN } from '../../lib/prefill/draftCodec';
+import { encodeProductDraft, sanitizeProductDraft, type ProductDraft } from '../../lib/prefill/productDraft';
 
 const SITE = 'https://www.1lev1.com';
 
@@ -799,21 +804,58 @@ export const getRikmaOrderTool = createTool({
 //  WRITE — products and stock (members only; `mcp:write` required)
 // ═══════════════════════════════════════════════════════════════════════════════
 
+/** Fields that exist only on a product created straight into a rikma. */
+const RIKMA_ONLY_FIELDS = ['galleryIds', 'categories', 'options', 'variants'] as const;
+
+/** The product as a page the user approves. Nothing is written. */
+async function prepareProductDraft(input: Record<string, any>) {
+  const draft = sanitizeProductDraft({ ...input, rikmaName: input.newRikmaName } as Record<keyof ProductDraft, unknown>);
+  if (!draft) return { success: false, message: 'A product needs a name.' };
+  const param = await encodeProductDraft(draft);
+  if (param.length > MAX_DRAFT_PARAM) {
+    return {
+      success: false,
+      status: 'tooLong' as const,
+      message:
+        `The draft is too long to fit in a link (${param.length} > ${MAX_DRAFT_PARAM} encoded characters). Nothing was created. ` +
+        'Shorten `descrip` and call createRikmaProduct again; the user can add more text on the page.'
+    };
+  }
+
+  const left: string[] = RIKMA_ONLY_FIELDS.filter((k) => input[k]?.length);
+  if (input.pricingMode && input.pricingMode !== 'fixed') left.push('pricingMode');
+  if (input.coverUrl && !draft.coverUrl) left.push('coverUrl (it must be an https address)');
+  if (input.quant != null && draft.quant == null) left.push('quant (send a whole number above 0, or -1 for unlimited)');
+
+  const path = `/me?${new URLSearchParams({ action: 'createproduct', draft: param })}`;
+  return {
+    success: true,
+    status: 'prepared' as const,
+    url: `${SITE_ORIGIN}${path}`,
+    message:
+      'Page prepared, nothing created yet: no product and no rikma. Ask the user to open the link, look at the product as a buyer ' +
+      'will see it, change what they want and publish it there. Publishing gives them the product page to share.' +
+      (left.length ? ` Not carried into the draft: ${left.join(', ')}.` : ''),
+    // Relative: the site's own bots `goto()` it inside the app.
+    navigation: { url: path, pageName: 'Publish a product' }
+  };
+}
+
 export const createRikmaProductTool = createTool({
   id: 'createRikmaProduct',
   description:
-    'Create a fixed-price product (Matanot) for the rikma. Three hosting modes (PLAN_USER_OFFERINGS §3.3): `projectId` alone ' +
-    '→ the product lives on that rikma (caller must be a member); without it → personal offer hosted on the caller’s home ' +
-    'rikma (origin=personal); `newRikmaName` → a fresh named rikma is created first and hosts it. ' +
-    'Use it for the storefront: name, description, price, stock (quant, -1 = unlimited), kindOf (total/monthly/yearly/daily/unlimited), ' +
+    'A fixed-price product (Matanot). With `projectId` it is created at once in that rikma\'s shop (the user must be a member) and the new ' +
+    'product id is returned. Without `projectId`, or with `newRikmaName`, NOTHING is created: status is "prepared" and `url` opens a page ' +
+    'where the user sees the product as a buyer will, edits it, sees what will be created in their name (also the one-member rikma that ' +
+    'hosts it) and publishes it. Give the user `url` exactly as returned - do not decode, shorten or rebuild it - and never say the product ' +
+    'exists before they published it. Use it for the storefront: name, description, price, stock (quant, -1 = unlimited), kindOf (total/monthly/yearly/daily/unlimited), ' +
     'location, an uploaded cover (picId) and — on a rikma — galleryIds, categories, options and variants in the same call. ' +
-    'For a complex recipe (BOM, margin, estimated price) use createComplexMatanot in the UI — the MCP creates the simple, shippable shelf item. ' +
-    'Members or personal owner. Returns the new Matanot id and where it lives.',
+    'For a complex recipe (BOM, margin, estimated price) use createComplexMatanot in the UI — this tool is for the simple, shippable shelf item.',
   inputSchema: z.object({
     name: z.string().min(1).max(120).describe('Product name — shown in the catalog and on the /gift page.'),
-    descrip: z.string().max(4000).optional().describe('Long description shown to the buyer.'),
+    descrip: z.string().max(4000).optional().describe('Long description shown to the buyer. Raw HTML is welcome (h2, h3, p, ul, ol, li, strong, em, a, br); do NOT HTML-escape it.'),
     price: z.number().positive().describe('Fixed price in the rikma currency (or the currency code you pass).'),
-    quant: z.number().optional().describe('Available quantity: a number, -1 for unlimited, or omit for 0.'),
+    quant: z.number().optional().describe('Available quantity: a number, or -1 for unlimited (right for a service or a digital product). Omitted with projectId = 0, shown as not available; omitted without it, the user chooses on the page.'),
     kindOf: z
       .enum(['total', 'monthly', 'yearly', 'daily', 'unlimited'])
       .optional()
@@ -822,13 +864,14 @@ export const createRikmaProductTool = createTool({
       .enum(['fixed', 'estimated', 'quote'])
       .optional()
       .describe('fixed = sold at this price (checkout:true, what the storefront reports), estimated = shown as estimate, quote = price on request. Default fixed.'),
-    projectId: z.string().optional().describe('Host it on this rikma (you must be a member). Omit for a personal offer on your home rikma.'),
+    projectId: z.string().optional().describe('Create it at once in this rikma (the user must be a member). Omit for a product of the user\'s own: they approve it on the site.'),
     newRikmaName: z
       .string()
       .max(100)
       .optional()
-      .describe('Create a fresh rikma with this name and host the product there. Not combined with projectId.'),
+      .describe('Prepare the product in a new rikma with this name, created only when the user publishes. Not combined with projectId.'),
     picId: z.string().optional().describe('Strapi upload id of the cover image.'),
+    coverUrl: z.string().max(2000).optional().describe('Without projectId: https address of a cover picture; it is copied to the site when the user publishes.'),
     location: z
       .object({
         lat: z.number().min(-90).max(90).optional(),
@@ -866,35 +909,17 @@ export const createRikmaProductTool = createTool({
       .optional()
       .describe('With projectId: variants, each { optionValues: { size: "M" }, sku?, price?, quant?, active?, position?, imageIds? } — see upsertProductVariants.')
   }),
-  execute: async ({ name, descrip, price, quant, kindOf, pricingMode, projectId, newRikmaName, picId, location, galleryIds, categories, options, variants }) => {
+  execute: async (input) => {
+    const { name, descrip, price, quant, kindOf, pricingMode, projectId, newRikmaName, picId, location, galleryIds, categories, options, variants } = input;
+    // A product of one's own, or a new rikma: the user approves it on the site.
+    if (!projectId || newRikmaName?.trim()) return prepareProductDraft(input);
+
     // A rikma-hosted product with pictures, categories, options or variants:
     // one call through the storefront path (shopCatalogTools / storefrontAgent).
-    if (projectId && !newRikmaName && (galleryIds?.length || categories?.length || options?.length || variants?.length)) {
+    if (galleryIds?.length || categories?.length || options?.length || variants?.length) {
       const { createRikmaProductWithExtras } = await import('./shopCatalogTools.js');
       return createRikmaProductWithExtras(String(projectId), { name, descrip, price, quant, kindOf, pricingMode, picId, location, galleryIds, categories, options, variants });
     }
-    // Personal vs. project vs. new-rikma creation all go through the existing actions
-    if (newRikmaName?.trim() || (!projectId && !newRikmaName)) {
-      // Personal path: the home rikma owns it, or a fresh rikma is minted
-      const params: Record<string, unknown> = { name: name.trim(), descrip: descrip ?? '', price, quant: quant ?? null, kindOf: kindOf ?? 'total', picId: picId ?? null, location: location ?? null };
-      if (projectId) (params as any).projectId = String(projectId);
-      if (newRikmaName) (params as any).newRikmaName = String(newRikmaName).trim();
-      const out = await runAction('createPersonalMatanot', params);
-      if (!out.ok) return { success: false, message: out.error };
-      const rid = (out.data as any)?.projectId ? String((out.data as any).projectId) : projectId ? String(projectId) : null;
-      return {
-        success: true,
-        productId: String((out.data as any)?.matanotId ?? (out.data as any)?.id ?? ''),
-        projectId: rid,
-        origin: (out.data as any)?.origin ?? (newRikmaName || projectId ? 'project' : 'personal'),
-        name: name.trim(),
-        price,
-        quant: quant ?? null,
-        url: (out.data as any)?.matanotId ? `${SITE}/gift/${(out.data as any).matanotId}` : null,
-        manageUrl: rid ? `${SITE}/moach/${rid}/sales/manage` : null
-      };
-    }
-
     // Project-hosted simple Matanot (fixed price) — direct create action via createMatanot path
     // We reuse createPersonalMatanot with projectId for the same reason — the action checks membership and creates the row.
     const out = await runAction('createPersonalMatanot', {

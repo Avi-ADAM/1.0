@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { bookingSignature, planBackfill, statusOfGrant, summarizePlan } from './backfillPlan.js';
+import { bookingSignature, engineGrants, planBackfill, statusOfGrant, summarizePlan, twinRows } from './backfillPlan.js';
 
 const NOW = new Date('2026-04-10T00:00:00Z');
 
@@ -168,6 +168,53 @@ describe('planBackfill', () => {
       status_active: 1,
       'skip_no-sp': 1
     });
+  });
+});
+
+describe('a recurring loan with no archive yet', () => {
+  const cycle = (id: number) => ({
+    id,
+    attributes: { sp: { data: { id: 3, attributes: {} } }, open_mashaabim: { data: { id: 21 } } }
+  });
+  const running = (maaps: any[]) =>
+    engineGrants([
+      {
+        id: 90,
+        attributes: { ...engine(90).data.attributes, end: null, project: { data: { id: 11 } }, maaps: { data: maaps } }
+      }
+    ]);
+
+  it('gets its row through the first of its cycles', () => {
+    expect(planBackfill(running([cycle(5), cycle(6)]), { now: NOW }).create).toMatchObject([
+      { key: 'mashabetahalich:90', rikmashId: null, mashabetahalichId: '90', spId: '3', openMashaabimId: '21', end: null, status: 'active' }
+    ]);
+  });
+
+  it('is skipped when a live row already stands for that cycle, and not for a cancelled one', () => {
+    const existing = (status: string) => [{ id: 1, maapId: 5, spId: 3, projectId: 11, start: '2026-01-01T00:00:00Z', status }];
+    expect(planBackfill(running([cycle(5)]), { now: NOW, existing: existing('confirmed') }).skipped).toMatchObject([
+      { reason: 'exists-maap' }
+    ]);
+    expect(planBackfill(running([cycle(5)]), { now: NOW, existing: existing('cancelled') }).create).toHaveLength(1);
+  });
+
+  it('is skipped with no cycle to say which resource it is', () => {
+    expect(planBackfill(running([]), { now: NOW }).skipped).toMatchObject([{ reason: 'no-sp' }]);
+  });
+});
+
+describe('twinRows', () => {
+  const row = (id: number, over: Record<string, any> = {}) => ({ id, spId: 107, maapId: 86, status: 'confirmed', ...over });
+
+  it('retires the row that does not know the archive', () => {
+    expect(twinRows([row(3), row(4, { rikmashId: 45 })])).toEqual([{ id: '3', keep: '4', spId: '107' }]);
+    expect(twinRows([row(3, { rikmashId: 45 }), row(4)])).toEqual([{ id: '4', keep: '3', spId: '107' }]);
+  });
+
+  it('leaves a delivery with one live row, and rows that name none', () => {
+    expect(twinRows([row(3, { status: 'cancelled' }), row(4)])).toEqual([]);
+    expect(twinRows([row(3, { maapId: null }), row(4, { maapId: null })])).toEqual([]);
+    expect(twinRows([row(3), row(4, { spId: 108 })])).toEqual([]);
   });
 });
 

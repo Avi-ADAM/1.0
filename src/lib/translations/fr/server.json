@@ -1,5 +1,6 @@
 {
   "error": {
+    "coverUnreadable": "Nous n’avons pas pu télécharger l’image, donc rien n’a été créé. Remplacez-la ou retirez-la, puis publiez à nouveau.",
     "priceRequired": "Le prix doit être supérieur à zéro",
     "nameRejected": "Le nom n’a pas passé le contrôle du contenu ({{reasons}})",
     "rikmaMembersOnly": "Seul un membre de la rikma peut y créer un produit",

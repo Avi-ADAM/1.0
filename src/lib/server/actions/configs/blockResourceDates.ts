@@ -9,10 +9,15 @@
  * counterparty — a blackout has no project, no customer, and nothing to vote on.
  *
  * It does still take capacity, so a rikma is never offered a van that is in
- * the garage.
+ * the garage. A loan already agreed on those days stands: blocking is not a way
+ * to take one back.
+ *
+ * The dates are written as they arrive. The holder's own midnight is known only
+ * to their browser, and rounding here would round to the server's.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { ActionError } from '../errors.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import {
   bookingsEnabled,
@@ -20,7 +25,8 @@ import {
   loadSpLedger,
   syncPanui
 } from '$lib/server/resources/bookingStore.js';
-import { capacityOf, roundToGranularity } from '$lib/resources/availability.js';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
+import { capacityOf } from '$lib/resources/availability.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const blockResourceDatesHandler: ActionExecutionHandler = async (params, context) => {
@@ -33,17 +39,19 @@ const blockResourceDatesHandler: ActionExecutionHandler = async (params, context
   const exec = execFromContext(context);
   const { resource, ownerId } = await loadSpLedger(exec, spId);
 
-  // The `self` rule only proves `userId` is the caller. It says nothing about
-  // whose resource `spId` is — so without this, anyone could block anyone
-  // else's van out of every rikma.
-  if (ownerId != null && String(ownerId) !== String(context.userId)) {
-    throw new Error('Forbidden: you can only block dates on your own resource');
+  // The rule already asked whose resource this is. Asked again on the row the
+  // write is computed from, and an unknown holder is a refusal, not a pass.
+  if (ownerId == null || String(ownerId) !== String(context.userId)) {
+    throw new ActionError('NOT_YOURS', 'You can only block dates on your own resource');
   }
 
-  const range = roundToGranularity(
-    { start: new Date(start), end: end ? new Date(end) : null },
-    resource?.granularity
-  );
+  const range = { start: new Date(start), end: end ? new Date(end) : null };
+  if (Number.isNaN(range.start.getTime()) || (range.end && Number.isNaN(range.end.getTime()))) {
+    throw new ActionError('INVALID_DATES', 'The dates could not be read');
+  }
+  if (range.end && range.end <= range.start) {
+    throw new ActionError('INVALID_DATES', 'The end must be after the start');
+  }
 
   // A blackout takes the whole pool: a van in the garage is not "one of five
   // vans", it is the van. An `unlimited` resource has infinite capacity and
@@ -52,7 +60,7 @@ const blockResourceDatesHandler: ActionExecutionHandler = async (params, context
   const capacity = capacityOf(resource);
   const bookingId = await createBooking(exec, {
     spId,
-    ownerId: context.userId,
+    ownerId,
     start: range.start,
     end: range.end,
     quantity: Number.isFinite(capacity) ? capacity : 1,
@@ -88,7 +96,9 @@ export const blockResourceDatesConfig: ActionConfig = {
       type: 'self',
       config: { userIdParam: 'userId' },
       errorMessage: 'You can only block dates on your own resource'
-    }
+    },
+    // `self` proves who is calling, and nothing about whose resource `spId` is.
+    { type: 'custom', config: { checkFunction: ownsResource } }
   ],
 
   updateStrategy: { type: 'fullRefresh' },

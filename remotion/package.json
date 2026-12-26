@@ -17,6 +17,10 @@
     "render4": "remotion render Promo4-Landscape out/promo4-landscape.mp4",
     "render4:vertical": "remotion render Promo4-Vertical out/promo4-vertical.mp4",
     "render4:square": "remotion render Promo4-Square out/promo4-square.mp4",
+    "render:reel1": "remotion render Reel1-Drill out/reels/reel1-drill.mp4 --codec=h264 --crf=16 --jpeg-quality=100 --color-space=bt709 --enforce-audio-track",
+    "render:reel2": "remotion render Reel2-Silence out/reels/reel2-silence.mp4 --codec=h264 --crf=16 --jpeg-quality=100 --color-space=bt709 --enforce-audio-track",
+    "render:reel3": "remotion render Reel3-Sales out/reels/reel3-sales.mp4 --codec=h264 --crf=16 --jpeg-quality=100 --color-space=bt709 --enforce-audio-track",
+    "render:reels": "npm run render:reel1 && npm run render:reel2 && npm run render:reel3",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {

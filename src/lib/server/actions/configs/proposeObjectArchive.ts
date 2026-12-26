@@ -19,6 +19,7 @@
 
 import { quorumIds } from '$lib/server/stake/quorum';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { ActionError } from '../errors.js';
 import { restimeLabel } from './actionUtils.js';
 import { noticeSubject } from '$lib/notices/links';
 import {
@@ -62,7 +63,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     throw new Error('This object is already archived');
   }
   if (target.openDecisionIds.length > 0) {
-    throw new Error('There is already an open proposal on this object - respond to it instead');
+    throw new ActionError('PROPOSAL_OPEN', 'There is already an open proposal on this object - respond to it instead');
   }
   if (target.projectId && !target.memberIds.includes(userId)) {
     throw new Error('Only a member of the rikma may propose archiving its objects');
@@ -121,6 +122,9 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   // Assessed here so the proposal states it before anyone signs; re-checked
   // at maturation, because the situation can change during the restime.
   const membership = await assessMembership(exec, target, userId);
+  // A commitment that runs to the end of its cycle ends no membership: its last
+  // cycle is still to be reported and approved, and that is a tie. So it is not said.
+  const endsMembership = membership.isLastTie && hoursOutcome !== 'endOfCycle';
 
   const round: StandingRound = {
     ordern: 1,
@@ -192,7 +196,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
         followUpDecisionId,
         // `result.membershipEnded` is the authoritative answer (re-checked at
         // apply time); this is what the user was told would happen.
-        endsMembership: membership.isLastTie,
+        endsMembership,
       },
       updateStrategy: { type: 'fullRefresh' as const },
     };
@@ -209,8 +213,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     why: why || null,
     initiatorId: userId,
     decisionName,
-    endsMembership: membership.isLastTie,
-    memberId: membership.isLastTie ? membership.userId : null,
+    endsMembership,
+    memberId: endsMembership ? membership.userId : null,
   });
 
   await setProposedLifecycle(exec, target.kind, target.id);
@@ -223,7 +227,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     restime: target.projectRestime,
     recipients: otherMembers,
     scope,
-    endsMembership: membership.isLastTie,
+    endsMembership,
   });
 
   return {
@@ -237,8 +241,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
       scope,
       dormant,
       immediate: false,
-      endsMembership: membership.isLastTie,
-      membershipUserId: membership.isLastTie ? membership.userId : null,
+      endsMembership,
+      membershipUserId: endsMembership ? membership.userId : null,
     },
     updateStrategy: { type: 'fullRefresh' as const },
   };

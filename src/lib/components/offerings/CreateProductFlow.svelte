@@ -7,6 +7,7 @@
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { t, isRtl } from '$lib/translations';
   import { useMoney } from '$lib/money/context.svelte';
+  import { UNLIMITED } from '$lib/prefill/productDraft';
 
   /**
    * Create-product flow (PLAN_USER_OFFERINGS, profile feedback 2026-07-13):
@@ -35,6 +36,7 @@
     descrip: '',
     price: null,
     quant: null,
+    unlimited: false,
     kindOf: 'total',
     rikmaName: ''
   });
@@ -85,6 +87,8 @@
   const canSubmit = $derived(
     !!draft.name?.trim() &&
       Number(draft.price) > 0 &&
+      // An empty quantity is a product no one can buy.
+      (draft.unlimited || Number(draft.quant) > 0) &&
       (mode === 'existing' ? !!projectId : true)
   );
 
@@ -96,7 +100,7 @@
         name: draft.name,
         descrip: draft.descrip || null,
         price: Number(draft.price),
-        quant: draft.quant != null && draft.quant !== '' ? Number(draft.quant) : null,
+        quant: draft.unlimited ? UNLIMITED : Number(draft.quant),
         kindOf: draft.kindOf
       };
       if (mode === 'existing') params.projectId = projectId;
@@ -281,12 +285,18 @@
             <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">{$t('offerings.products.quant')}</span>
             <input
               type="number"
-              min="0"
+              min="1"
               bind:value={draft.quant}
-              class="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-gray-100 focus:border-barbi focus:outline-none"
+              disabled={draft.unlimited}
+              class="disabled:opacity-50 mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-gray-100 focus:border-barbi focus:outline-none"
             />
           </label>
         </div>
+        <label class="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
+          <input type="checkbox" bind:checked={draft.unlimited} class="h-4 w-4 accent-[#c8155f]" />
+          {$t('offerings.compose.unlimitedQuant')}
+        </label>
+        <p class="text-xs text-gray-500 dark:text-gray-400">{$t('offerings.review.quantHelp')}</p>
         <label class="block">
           <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">{$t('offerings.products.kind')}</span>
           <select

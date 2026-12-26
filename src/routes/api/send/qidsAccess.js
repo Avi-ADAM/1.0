@@ -83,6 +83,11 @@ export const qidsAccess = {
   '233listOpenRatsonsForClustering': { allow: ['user', 'serviceAdmin'] },
   '234getProjectLocation': { allow: ['user', 'serviceAdmin'] },
   '250getUserPersonalProject': { allow: ['user', 'serviceAdmin'] },
+  // A prepared product draft — server-only: the /me loader, createPersonalMatanot, ensurePersonalRikma.
+  'homeRikmaOf': { allow: ['serviceAdmin'] },
+  'rikmasOfMemberByName': { allow: ['serviceAdmin'] },
+  'productByDraftKey': { allow: ['serviceAdmin'] },
+  'createDraftProduct': { allow: ['serviceAdmin'] },
   '251setUserPersonalProject': { allow: ['user', 'serviceAdmin'] },
   '252getSpForPublish': { allow: ['user', 'serviceAdmin'] },
   '253createPersonalMatanotFromSp': { allow: ['user', 'serviceAdmin'] },
@@ -102,6 +107,7 @@ export const qidsAccess = {
   '496myEarningsBySplit': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '308myResourcesViaUser': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '309myResourceOccupancy': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
+  '501myResourceBookings': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '310projectResourceOccupancy': { allow: ['user', 'serviceAdmin'] }, // members only — PRE guard in guards.js
   '325projectSpaceDocs': { allow: ['user', 'serviceAdmin'] }, // members only — PRE guard in guards.js
   'rikmaLinks': { allow: ['serviceAdmin'] }, // any rikma's links, members' ones too → the moach layout checks membership
@@ -124,15 +130,15 @@ export const qidsAccess = {
   'createSaleRecord': { allow: ['user', 'serviceAdmin'] },
   'updateMatanotQuant': { allow: ['user', 'serviceAdmin'] },
   'createMonterForSale': { allow: ['user', 'serviceAdmin'] },
-  // Recurring sales (PLAN_RECURRING_SALES) — monthi-only qids are serviceAdmin;
-  // report/confirm qids run inside actions with the user's JWT (entity-level
-  // holder/customer checks live in the action handlers).
+  // Recurring sales (PLAN_RECURRING_SALES) — every write is serviceAdmin: monthi
+  // sends it as the service, and the report/confirm actions check holder/customer
+  // and then write with StrapiClient, which does not pass through this list.
   'mrsListRecurringSaleEngines': { allow: ['serviceAdmin'] },
   'mrsCreateCycleSale': { allow: ['serviceAdmin'] },
-  'mrsCloseRecurringSale': { allow: ['user', 'serviceAdmin'] },
+  'mrsCloseRecurringSale': { allow: ['serviceAdmin'] },
   'mrsGetCycleForReport': { allow: ['user', 'serviceAdmin'] },
-  'mrsReportCycleSale': { allow: ['user', 'serviceAdmin'] },
-  'mrsCustomerReportCycle': { allow: ['user', 'serviceAdmin'] },
+  'mrsReportCycleSale': { allow: ['serviceAdmin'] },
+  'mrsCustomerReportCycle': { allow: ['serviceAdmin'] },
   'saleCenterPendingCycles': { allow: ['user', 'serviceAdmin'] },
   'dealsCustomerPendingCycles': { allow: ['user', 'serviceAdmin'] },
   'mrsFindCustomer': { allow: ['user', 'serviceAdmin'] },
@@ -218,7 +224,7 @@ export const qidsAccess = {
   '33CreateTimer': { allow: ['user', 'serviceAdmin'] },
   '33CreateManualTimer': { allow: ['user', 'serviceAdmin'] },
   '34UpdateTimer': { allow: ['user', 'serviceAdmin'] },
-  '35updateTimeGrama': { allow: ['user', 'serviceAdmin'] },
+  '35updateTimeGrama': { allow: ['serviceAdmin'] },
   '36getMissionTimer': { allow: ['user', 'serviceAdmin'] },
   '37getUserTimers': { allow: ['user', 'serviceAdmin'] }, // self-only on the JWT path — PRE guard in guards.js
   '38getProjectTimers': { allow: ['user', 'serviceAdmin'] },
@@ -339,7 +345,7 @@ export const qidsAccess = {
   // The cycles page (C1.2): the same reach as 151 — a member's own JWT, the moach layout checks membership.
   'cycleMaapsForSign': { allow: ['user', 'serviceAdmin'] },
   '152archiveMaapWithVotes': { allow: ['serviceAdmin'] }, // unreferenced in codebase (2026-07-18) — tightened to serviceAdmin-only
-  '153addVoteToMaap': { allow: ['user', 'serviceAdmin'] },
+  '153addVoteToMaap': { allow: ['serviceAdmin'] },
   '155getHalukaForReceive': { allow: ['user', 'serviceAdmin'] },
   '156getHalukaChatre': { allow: ['user', 'serviceAdmin'] },
   '157updateHalukaChatre': { allow: ['user', 'serviceAdmin'] },
@@ -410,7 +416,7 @@ export const qidsAccess = {
   '93updateOpenMissionPartofs': { allow: ['user', 'serviceAdmin'] },
   '94updateOpenMashaabimPartofs': { allow: ['user', 'serviceAdmin'] },
   '95updateMesimabetahalichPartofs': { allow: ['user', 'serviceAdmin'] },
-  '96updateMaapPartofs': { allow: ['user', 'serviceAdmin'] },
+  '96updateMaapPartofs': { allow: ['serviceAdmin'] },
   '97getOpenMissionPartofs': { allow: ['user', 'serviceAdmin'] },
   '327getOpenMissionHeadcount': { allow: ['user', 'serviceAdmin'] },
   '98getAskForums': { allow: ['user', 'serviceAdmin'] },
@@ -458,7 +464,7 @@ export const qidsAccess = {
   '385getRecipeOpenMashaabim': { allow: ['user', 'serviceAdmin'] },
   '139createMesimabetahalich': { allow: ['user', 'serviceAdmin'] },
   '140createAct': { allow: ['user', 'serviceAdmin'] },
-  '141createMaap': { allow: ['user', 'serviceAdmin'] },
+  '141createMaap': { allow: ['serviceAdmin'] },
   'mrFindOpenAcceptanceMaap': { allow: ['user', 'serviceAdmin'] },
   'mrFindOpenSelfAcceptanceMaap': { allow: ['user', 'serviceAdmin'] },
   '105queryRatsonWithProposals': { allow: ['user', 'serviceAdmin'] },
@@ -520,8 +526,10 @@ export const qidsAccess = {
   'getActiveTimegramaForAskm': { allow: ['user', 'serviceAdmin'] },
   'getAskProjectRestime': { allow: ['user', 'serviceAdmin'] },
   'getAskmProjectRestime': { allow: ['user', 'serviceAdmin'] },
-  'mrCreateMashabetahalich': { allow: ['user', 'serviceAdmin'] },
-  'mrUpdateMashabetahalich': { allow: ['user', 'serviceAdmin'] },
+  // Recurring resources: every write here takes any id, so none is open to a member through /api/send.
+  // The actions check whose row it is and write with StrapiClient, which does not pass through this list.
+  'mrCreateMashabetahalich': { allow: ['serviceAdmin'] },
+  'mrUpdateMashabetahalich': { allow: ['serviceAdmin'] },
   'mrGetMashabetahalich': { allow: ['serviceAdmin'] }, // unreferenced in codebase (2026-07-18) — tightened to serviceAdmin-only
   'mrGetRecurringForMonthi': { allow: ['serviceAdmin'] }, // unreferenced in codebase (2026-07-18) — tightened to serviceAdmin-only
   // Past months of a recurring mission: the writes book equity, so only the
@@ -529,22 +537,22 @@ export const qidsAccess = {
   'setOpenMissionBackfill': { allow: ['serviceAdmin'] },
   'settleMissionBackfill': { allow: ['serviceAdmin'] },
   'getOpenMissionBackfill': { allow: ['user', 'serviceAdmin'] }, // the vote card shows the table to the rikma
-  'mrCreateCycleMaap': { allow: ['user', 'serviceAdmin'] }, // past cycles of a recurring resource (settleBackfill), run under the approver's or creator's session
+  'mrCreateCycleMaap': { allow: ['serviceAdmin'] }, // past cycles of a recurring resource (settleBackfill)
   'mrGetRikmashForDelivery': { allow: ['user', 'serviceAdmin'] },
-  'mrCreateRikmash': { allow: ['user', 'serviceAdmin'] },
-  'mrUpdateRikmash': { allow: ['user', 'serviceAdmin'] },
-  'mrLinkRikmashToMashabetahalich': { allow: ['user', 'serviceAdmin'] },
+  'mrCreateRikmash': { allow: ['serviceAdmin'] },
+  'mrUpdateRikmash': { allow: ['serviceAdmin'] },
+  'mrLinkRikmashToMashabetahalich': { allow: ['serviceAdmin'] },
   'mrGetPmashRecurringTerms': { allow: ['user', 'serviceAdmin'] },
   'mrGetOpenMashaabimRecurringTerms': { allow: ['user', 'serviceAdmin'] },
-  'mrUpdateCycleMaap': { allow: ['user', 'serviceAdmin'] },
-  'mrCreateCycleTimegrama': { allow: ['user', 'serviceAdmin'] },
-  'mrLinkMaapTimegrama': { allow: ['user', 'serviceAdmin'] },
-  'mrCreateNego': { allow: ['user', 'serviceAdmin'] },
+  'mrUpdateCycleMaap': { allow: ['serviceAdmin'] },
+  'mrCreateCycleTimegrama': { allow: ['serviceAdmin'] },
+  'mrLinkMaapTimegrama': { allow: ['serviceAdmin'] },
+  'mrCreateNego': { allow: ['serviceAdmin'] },
   'mrGetMashabForum': { allow: ['serviceAdmin'] }, // unreferenced in codebase (2026-07-18) — tightened to serviceAdmin-only
-  'mrCreateForumMashab': { allow: ['user', 'serviceAdmin'] },
+  'mrCreateForumMashab': { allow: ['serviceAdmin'] },
   'mrGetProjectRestime': { allow: ['user', 'serviceAdmin'] },
-  'mrSetTimegramaDone': { allow: ['user', 'serviceAdmin'] },
-  'mrResetTimegrama': { allow: ['user', 'serviceAdmin'] },
+  'mrSetTimegramaDone': { allow: ['serviceAdmin'] },
+  'mrResetTimegrama': { allow: ['serviceAdmin'] },
   'getProjectBaseInfo': { allow: ['user', 'serviceAdmin'] },
   'getProjectBaseInfoWithAuth': { allow: ['user', 'serviceAdmin'] },
   'chainExtraData': { allow: ['user', 'serviceAdmin'] },

@@ -7,6 +7,8 @@
  *   confirmations — money sent to me that I have not confirmed arrived
  *   transfers     — cycles settled but not yet transferred, for both sides
  *   pledges       — my running stipends, either side, for context on the cards
+ *   putAwayIn     — my rikmas that put the stipend tool away: their mission
+ *                   cards offer no new one, everything above stays as it is
  *
  * The due amount is computed here, from approved hours, using the same pure
  * function the settlement uses — the card can never show a number the
@@ -26,6 +28,8 @@ import {
   toPledge
 } from '$lib/server/stipend/read.js';
 import { readOverCapBalance } from '$lib/server/stipend/overCap.js';
+import { rikmasWithout } from '$lib/server/plugins/installs';
+import { runAs } from '$lib/server/haluka/splitSchedule';
 
 /**
  * A cycle that was settled before the money moved (`transferred: false`).
@@ -44,9 +48,11 @@ const TRANSFER_FIELDS = `
   } } }
   haluka { data { id attributes { senderconf confirmed forum { data { id } } } } }`;
 
-const handler: ActionExecutionHandler = async (_params, context) => {
+const handler: ActionExecutionHandler = async (_params, context, { strapi }) => {
   const exec = execFromContext(context);
   const userId = String(context.userId);
+  // Beside the reads below, never instead of them: it does not throw.
+  const putAwayIn = rikmasWithout(runAs(strapi, context.fetch), userId, 'stipend');
 
   const data = await run(
     exec,
@@ -362,7 +368,8 @@ const handler: ActionExecutionHandler = async (_params, context) => {
       accruals,
       transfers,
       funded: fundedPledges,
-      received: receivedPledges
+      received: receivedPledges,
+      putAwayIn: await putAwayIn
     },
     updateStrategy: { type: 'none' as const }
   };

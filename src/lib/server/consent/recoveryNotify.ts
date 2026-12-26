@@ -24,7 +24,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
   nominated: {
     he: {
       subject: 'ביקשו ממך להיות אפוטרופס לשחזור חשבון',
-      body: (v) => `${v.name} ביקש/ה שתהיה/י אחד/ת מהאפוטרופסים של החשבון שלו/ה ב-1lev1. אם יאבדו כל המכשירים שלו/ה, תתבקש/י לאשר בשיחה או פנים אל פנים שהמכשיר החדש באמת שלו/ה.\nזה תקף רק אחרי שתסכים/י: ${SITE}/me/settings/recovery`
+      body: (v) => `בקשה מאת ${v.name}: להיות בין האפוטרופסים של החשבון ב-1lev1. אם יאבדו כל המכשירים של החשבון, תגיע אליך בקשה לאשר בשיחה או פנים אל פנים שהמכשיר החדש באמת שייך לאותו אדם.\nזה תקף רק אחרי הסכמתך: ${SITE}/me/settings/recovery`
     },
     en: {
       subject: "You've been asked to be an account-recovery guardian",
@@ -58,7 +58,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
   guardianWithdrew: {
     he: {
       subject: 'אפוטרופס הפסיק לשמש לחשבון שלך',
-      body: (v) => `${v.name} כבר לא משמש/ת אפוטרופס לחשבון שלך. כדאי לבדוק שעדיין יש מספיק אפוטרופסים: ${SITE}/me/settings/recovery`
+      body: (v) => `תפקיד האפוטרופס של ${v.name} בחשבון שלך הסתיים. כדאי לבדוק שעדיין יש מספיק אפוטרופסים: ${SITE}/me/settings/recovery`
     },
     en: {
       subject: 'A guardian stepped down from your account',
@@ -92,7 +92,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
   guardiansChanged: {
     he: {
       subject: 'נחתמה רשימת אפוטרופסים חדשה לחשבון שלך',
-      body: (v) => `מכשיר של החשבון שלך חתם על רשימת אפוטרופסים חדשה. היא תיכנס לתוקף ב-${v.when}.\nאם זה לא היית את/ה, בטל/י את המכשיר ההוא לפני המועד הזה: ${SITE}/me/devices`
+      body: (v) => `מכשיר של החשבון שלך חתם על רשימת אפוטרופסים חדשה. היא תיכנס לתוקף ב-${v.when}.\nאם החתימה לא הגיעה ממך, צריך לבטל את המכשיר ההוא לפני המועד הזה: ${SITE}/me/devices`
     },
     en: {
       subject: 'A new guardian list was signed for your account',
@@ -126,7 +126,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
   recoveryOpened: {
     he: {
       subject: 'התחיל שחזור של החשבון שלך במכשיר חדש',
-      body: (v) => `מישהו פתח בקשה לשחזר את החשבון שלך במכשיר חדש (טביעת אצבע ${v.fingerprint}).\nאם זה את/ה, אין צורך לעשות דבר. אם לא, היכנס/י ממכשיר שנמצא אצלך ולחץ/י "זה לא אני": ${SITE}/me/settings/recovery\nלאחר אישור האפוטרופסים יש 24 שעות למחות.`
+      body: (v) => `מישהו פתח בקשה לשחזר את החשבון שלך במכשיר חדש (טביעת אצבע ${v.fingerprint}).\nאם הבקשה הגיעה ממך, אין צורך לעשות דבר. אם לא, צריך להיכנס ממכשיר שנמצא אצלך וללחוץ "זה לא אני": ${SITE}/me/settings/recovery\nלאחר אישור האפוטרופסים יש 24 שעות למחות.`
     },
     en: {
       subject: 'A recovery of your account started on a new device',
@@ -160,7 +160,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
   recoveryCompleted: {
     he: {
       subject: 'מכשיר חדש שוחזר לחשבון שלך',
-      body: (v) => `מכשיר חדש (טביעת אצבע ${v.fingerprint}) נרשם לחשבון שלך באישור האפוטרופסים. שאר המכשירים הישנים בוטלו.\nאם זה לא היית את/ה, פנה/י לאפוטרופסים שלך מיד.`
+      body: (v) => `מכשיר חדש (טביעת אצבע ${v.fingerprint}) נרשם לחשבון שלך באישור האפוטרופסים. שאר המכשירים הישנים בוטלו.\nאם הבקשה לא הגיעה ממך, צריך לפנות לאפוטרופסים שלך מיד.`
     },
     en: {
       subject: 'A new device was recovered on your account',

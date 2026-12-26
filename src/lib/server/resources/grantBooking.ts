@@ -12,7 +12,7 @@
  * pointing back at whichever engine or archive also exists.
  */
 
-import { createBooking, syncPanui } from './bookingStore.js';
+import { createBooking, findGrantRow, syncPanui, updateGrantRow } from './bookingStore.js';
 import type { Exec } from '$lib/server/archive/gql.js';
 import type { Range } from '$lib/resources/types.js';
 
@@ -73,6 +73,9 @@ type StrapiExecutor = {
  * Record an approved grant. The booking is `confirmed`, not `hold`: by the time
  * this runs the rikma has already agreed — the consent happened in the vote,
  * and re-opening it as a claim would be a second, meaningless gate.
+ *
+ * Safe to call again for the same grant: the row it already has is completed
+ * instead of a second one being written (`findGrantRow`).
  */
 export async function openGrantBooking(
   exec: Exec,
@@ -114,6 +117,21 @@ export async function openGrantBooking(
   }
 
   const range = grantRange(terms ?? {});
+
+  const existing = await findGrantRow(exec, args);
+  if (existing) {
+    await updateGrantRow(exec, existing, {
+      mashabetahalichId: args.mashabetahalichId,
+      rikmashId: args.rikmashId,
+      maapId: args.maapId,
+      openMashaabimId: args.openMashaabimId,
+      // With no agreed start the row keeps the day the resource went out.
+      ...(terms?.sqadualed ? { range } : {}),
+      ...(terms ? { quantity: grantQuantity(terms) } : {})
+    });
+    await syncPanui(exec, args.spId);
+    return existing;
+  }
 
   const bookingId = await createBooking(exec, {
     spId: args.spId,

@@ -1,5 +1,6 @@
 {
   "error": {
+    "coverUnreadable": "无法下载图片，因此没有创建任何内容。请更换或移除图片后重新发布。",
     "priceRequired": "价格必须大于零",
     "nameRejected": "名称未通过内容检查（{{reasons}}）",
     "rikmaMembersOnly": "只有里克玛的成员才能在其中创建产品",

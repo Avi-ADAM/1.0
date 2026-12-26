@@ -15,15 +15,15 @@ bot.start((ctx) => {
   if (appIds.includes(ctx.chat.id)) {
     ctx.reply('Welcome to 1💗1', {
       parse_mode: 'HTML',
-      disable_web_page_preview: true,
+      link_preview_options: { is_disabled: true },
       reply_markup: Markup.inlineKeyboard([
         Markup.button.url('<<to 1💗1>>', 'https://1lev1.com/lev')
-      ])
+      ]).reply_markup
     });
   } else {
     ctx.reply('Welcome to 1💗1', {
       parse_mode: 'HTML',
-      disable_web_page_preview: true,
+      link_preview_options: { is_disabled: true },
       reply_markup: Markup.inlineKeyboard([
         Markup.button.url(
           '<<to registration להרשמה>>',
@@ -37,7 +37,7 @@ bot.start((ctx) => {
           '<<register for nutification הרשמה לעדכונים>>',
           'https://1lev1.com/me'
         )
-      ])
+      ]).reply_markup
     });
   }
 });

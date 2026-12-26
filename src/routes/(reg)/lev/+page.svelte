@@ -53,7 +53,8 @@
     stipendPayablesStore,
     stipendConfirmationsStore,
     stipendAccrualsStore,
-    stipendTransfersStore
+    stipendTransfersStore,
+    stipendPutAwayStore
   } from '$lib/stores/levStores';
   import { executeAction } from '$lib/client/actionClient';
   import { shiftWorkStore } from '$lib/utils/levShifts';
@@ -329,6 +330,7 @@
         stipendConfirmationsStore.set(res.data?.confirmations ?? []);
         stipendAccrualsStore.set(res.data?.accruals ?? []);
         stipendTransfersStore.set(res.data?.transfers ?? []);
+        stipendPutAwayStore.set(res.data?.putAwayIn ?? []);
       }
     } catch (e) {
       console.error('[Stipend] load work failed:', e);

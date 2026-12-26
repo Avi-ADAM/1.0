@@ -378,7 +378,8 @@
       "chats": "💬 Conversaciones - la conversación general de la rikma y todos los hilos en los que participas: misiones, decisiones, procesos y repartos",
       "doing": "🛠️ Hacer\n• En curso, tareas y temporizadores\n• Kanban y Gantt\n• Procesos, turnos y cadenas",
       "value": "💰 Valor\n• Ventas y repartos\n• Participaciones - la parte de cada socio\n• Estipendios y mapa de demanda",
-      "people": "👥 Personas\n• Abierto a socios - lo que busca la rikma\n• Tablero de recursos - lo que tiene\n• Eventos - encuentros abiertos"
+      "people": "👥 Personas\n• Abierto a socios - lo que busca la rikma\n• Tablero de recursos - lo que tiene",
+      "plugins": "🧩 Complementos\n• Lo que la rikma añadió y no encaja en otra puerta"
     },
     "allTools": "🔎 Todas las herramientas - todo en un lugar, con búsqueda (también Ctrl K). Aquí están también el código, la API, los datos y el aspecto"
   },
@@ -889,11 +890,12 @@
       "chats": "Conversaciones",
       "doing": "Hacer",
       "value": "Valor",
-      "people": "Personas"
+      "people": "Personas",
+      "plugins": "Complementos"
     },
     "section": {
       "settings": "Conexiones y ajustes",
-      "custom": "Nuestras herramientas"
+      "addable": "Se pueden añadir"
     },
     "allTools": "Todas las herramientas",
     "allToolsTitle": "Todas las herramientas de la rikma",
@@ -1062,7 +1064,7 @@
       "description": "Qué hace (opcional)",
       "page": "Dirección de la página",
       "door": "Dónde aparece",
-      "noDoor": "Solo en «Todas las herramientas»",
+      "noDoor": "En «Complementos»",
       "safety": "La herramienta se abre en un marco cerrado: no recibe nada sobre la rikma ni sobre ti, solo lo que se escribe en ella.",
       "keep": "Añadir a mis cambios",
       "badPage": "Hace falta una dirección completa que empiece por https, en un sitio que no sea 1lev1.",

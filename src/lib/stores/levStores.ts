@@ -689,6 +689,12 @@ export const stipendAccrualsStore: Writable<StipendAccrualData[]> = writable([])
 /** Settled stipend cycles whose money has not moved yet — both sides see it */
 export const stipendTransfersStore: Writable<StipendTransferData[]> = writable([]);
 
+/**
+ * My rikmas that put the stipend tool away (PLAN_PLUGINS): nothing new is
+ * offered on their cards. Empty also while unread, so the offer stays.
+ */
+export const stipendPutAwayStore: Writable<string[]> = writable([]);
+
 // ========== UI State Stores ==========
 
 /** Current view mode: true = cards, false = coins */

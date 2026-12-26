@@ -149,10 +149,10 @@ export const toggleOnlineConfig: ActionConfig = {
                                 body: {
                                     // autoExpired: they did not switch off, their time ran out.
                                     he: status
-                                        ? `${myName} פנוי/ה כעת לפגישה: ${mName}. בוא/י נתחיל!`
+                                        ? `יש עכשיו זמינות של ${myName} לפגישה: ${mName}. אפשר להתחיל!`
                                         : autoExpired
                                             ? `זמן הזמינות של ${myName} לפגישה ${mName} הסתיים`
-                                            : `${myName} כבר לא פנוי/ה לפגישה: ${mName}`,
+                                            : `אין יותר זמינות של ${myName} לפגישה: ${mName}`,
                                     en: status
                                         ? `${myName} is now available for: ${mName}`
                                         : autoExpired
@@ -237,7 +237,7 @@ export const toggleOnlineConfig: ActionConfig = {
                         templates: {
                             title: { he: '⏰ הזמינות שלך כובתה אוטומטית', en: '⏰ Your availability was switched off' },
                             body: {
-                                he: `הזמן שבחרת לזמינות הסתיים${names ? ` (${names})` : ''}. עדיין פנוי/ה? אפשר להדליק שוב.`,
+                                he: `הזמן שבחרת לזמינות הסתיים${names ? ` (${names})` : ''}. עדיין מתאים לך? אפשר להדליק שוב.`,
                                 en: `The time you chose has run out${names ? ` (${names})` : ''}. Still free? Switch it on again.`
                             }
                         },

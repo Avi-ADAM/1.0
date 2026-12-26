@@ -203,6 +203,7 @@ for (const [queId, variable] of [
   ['myMissionClocks', 'id'],
   ['37getUserTimers', 'id'],
   ['64getUserProjectList', 'uid'],
+  ['501myResourceBookings', 'uid'],
   ['saleCenterUserProducts', 'uid']
 ] as const) {
   describe(`runSendGuards — ${queId}`, () => {

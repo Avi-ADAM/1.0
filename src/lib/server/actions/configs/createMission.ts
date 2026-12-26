@@ -605,7 +605,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                 en: `New mission up for a vote: "${missionName}"`,
               },
               body: {
-                he: `${creatorName} הציע/ה ברקמה "${projectName}" את המשימה "${missionName}". במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לפתוח שיחה או להציע גרסה מדויקת משלך - ההצעה משתנה כרצונך וההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן.${inviteNote.he} לחצו להצבעה.`,
+                he: `הצעה מאת ${creatorName} ברקמה "${projectName}": המשימה "${missionName}". במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לפתוח שיחה או להציע גרסה מדויקת משלך - ההצעה משתנה כרצונך וההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן.${inviteNote.he} לחצו להצבעה.`,
                 en: `${creatorName} proposed the mission "${missionName}" in the "${projectName}" rikma. During the ${restimeEn} response window you can approve, open a discussion or counter with your own refined version - the proposal is yours to shape, and the last version on the table is auto-approved when time runs out.${inviteNote.en} Tap to vote.`,
               },
             },
@@ -650,11 +650,11 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
             recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
             templates: {
               title: {
-                he: `✨ ${creatorName} חושב/ת שרק את/ה מתאימ/ה למשימה "${missionName}"`,
+                he: `✨ לדעת ${creatorName}, המשימה "${missionName}" מתאימה בדיוק לך`,
                 en: `✨ ${creatorName} thinks you're the one for "${missionName}"`,
               },
               body: {
-                he: `ברקמה "${projectName}" נולדה משימה חדשה - "${missionName}" - ו${creatorName} בחר/ה דווקא בך.${pastNote.he} שום דבר לא קורה בלי ההסכמה שלך: המשימה תירשם על שמך רק אם תאשר/י אותה. יש לך ${restimeHe} לאשר, לדייק את התנאים בהצעה נגדית או לפתוח שיחה; אם לא תגיב/י עד אז, ההצעה תיפתח לכל החברים והרקמה תחפש מישהו אחר. לחצו כדי לצפות בכל הפרטים ולהצביע.`,
+                he: `ברקמה "${projectName}" נולדה משימה חדשה - "${missionName}" - והבחירה של ${creatorName} היא דווקא בך.${pastNote.he} שום דבר לא קורה בלי ההסכמה שלך: המשימה תירשם על שמך רק באישור שלך. יש לך ${restimeHe} לאשר, לדייק את התנאים בהצעה נגדית או לפתוח שיחה; בלי תגובה ממך עד אז, ההצעה תיפתח לכל החברים והרקמה תחפש מישהו אחר. לחצו כדי לצפות בכל הפרטים ולהצביע.`,
                 en: `A new mission was born in "${projectName}" - "${missionName}" - and ${creatorName} picked you for it.${pastNote.en} Nothing happens without your consent: the mission is registered under your name only once you approve. You have ${restimeEn} to approve, refine the terms with a counter-offer or open a discussion; if you don't respond in time the offer opens up to everyone and the rikma looks for someone else. Tap to see the full details and vote.`,
               },
             },
@@ -690,11 +690,11 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
         const memberTemplates = selfAssigned
           ? {
               title: {
-                he: `${creatorName} מציע/ה לקחת את המשימה "${missionName}"`,
+                he: `הצעה מאת ${creatorName}: לקחת את המשימה "${missionName}"`,
                 en: `${creatorName} offers to take on "${missionName}"`,
               },
               body: {
-                he: `${creatorName} הציע/ה ברקמה "${projectName}" את המשימה "${missionName}" ומציע/ה לבצע אותה בעצמו/ה.${pastNote.he} במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לדייק את התנאים או לפתוח שיחה - ההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן. לחצו להצבעה.`,
+                he: `הצעה מאת ${creatorName} ברקמה "${projectName}": המשימה "${missionName}", בביצוע אישי.${pastNote.he} במהלך ${restimeHe} של זמן התגובה אפשר לאשר, לדייק את התנאים או לפתוח שיחה - ההצעה האחרונה שעל השולחן מאושרת אוטומטית בתום הזמן. לחצו להצבעה.`,
                 en: `${creatorName} proposed the mission "${missionName}" in "${projectName}" and offers to carry it out themselves.${pastNote.en} During the ${restimeEn} response window you can approve, refine the terms or open a discussion - the last version on the table is auto-approved when time runs out. Tap to vote.`,
               },
             }
@@ -704,7 +704,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                 en: `New mission on its way to ${assigneeName}: "${missionName}"`,
               },
               body: {
-                he: `${creatorName} הציע/ה ברקמה "${projectName}" את המשימה "${missionName}" והועיד/ה אותה ל${assigneeName}.${pastNote.he} ההצעה ממתינה להסכמתו/ה, וגם אתם מוזמנים להביע עמדה, לדייק או לפתוח שיחה במהלך ${restimeHe} של זמן התגובה. לחצו להצבעה.`,
+                he: `הצעה מאת ${creatorName} ברקמה "${projectName}": המשימה "${missionName}", בביצוע של ${assigneeName}.${pastNote.he} ההצעה ממתינה להסכמה משם, וגם אתם מוזמנים להביע עמדה, לדייק או לפתוח שיחה במהלך ${restimeHe} של זמן התגובה. לחצו להצבעה.`,
                 en: `${creatorName} proposed the mission "${missionName}" in "${projectName}" and offered it to ${assigneeName}.${pastNote.en} It now awaits their consent - and you too can weigh in, refine or open a discussion during the ${restimeEn} response window. Tap to vote.`,
               },
             };

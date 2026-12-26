@@ -378,7 +378,8 @@
       "chats": "💬 Conversations - the rikma's general conversation and every thread you take part in: missions, decisions, processes and splits",
       "doing": "🛠️ Doing\n• In progress, tasks and timers\n• Kanban and Gantt\n• Processes, shifts and chains",
       "value": "💰 Value\n• Sales and splits\n• Stakes - each partner's share\n• Stipends and the demand map",
-      "people": "👥 People\n• Open to partners - what the rikma is looking for\n• Resources board - what it holds\n• Events - open meetings"
+      "people": "👥 People\n• Open to partners - what the rikma is looking for\n• Resources board - what it holds",
+      "plugins": "🧩 Plugins\n• What the rikma added that suits no other door"
     },
     "allTools": "🔎 All tools - every tool in one place, with search (also Ctrl K). Code, API, rikma details and look are here too"
   },
@@ -889,11 +890,12 @@
       "chats": "Conversations",
       "doing": "Doing",
       "value": "Value",
-      "people": "People"
+      "people": "People",
+      "plugins": "Plugins"
     },
     "section": {
       "settings": "Connections & settings",
-      "custom": "Our own tools"
+      "addable": "You can add"
     },
     "allTools": "All tools",
     "allToolsTitle": "All of the rikma's tools",
@@ -1062,7 +1064,7 @@
       "description": "What it does (optional)",
       "page": "Page address",
       "door": "Where it appears",
-      "noDoor": "Only in “All tools”",
+      "noDoor": "Under “Plugins”",
       "safety": "The tool opens in a sealed frame. It is told nothing about the rikma or about you; it only gets what is typed into it.",
       "keep": "Add to my changes",
       "badPage": "Enter a full address that starts with https, on a site other than 1lev1.",

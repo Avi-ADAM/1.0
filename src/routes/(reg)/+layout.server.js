@@ -1,4 +1,5 @@
 import { redirect } from '@sveltejs/kit';
+import { loginPathBackTo } from '$lib/server/memberRoutes.js';
 
 export function load({ locals, url }) {
     const tok = locals.tok;
@@ -6,7 +7,7 @@ export function load({ locals, url }) {
     // Server-side auth guard: redirect unauthenticated users to login
     // before the page renders, eliminating the login-wall flash/loop.
     if (!tok) {
-        throw redirect(303, `/login?from=${url.pathname}`);
+        throw redirect(303, loginPathBackTo(url.pathname, url.search));
     }
 
     const userAgent = locals.userAgent;

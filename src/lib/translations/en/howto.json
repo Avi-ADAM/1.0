@@ -237,7 +237,7 @@
     "event": {
       "q": "How do I create an event or a webinar?",
       "a": "Every event has a landing page, registration and reminders.",
-      "s1": "In the rikma brain, open Events and tap New event.",
+      "s1": "Add “Events and webinars” to the rikma from the plugin store. Then, in the rikma brain, open it under “People” and tap New event.",
       "s2": "Fill in a title, a date and a place or link, and tap Publish. Sometimes publishing goes to the rikma for consent first.",
       "s3": "Share the event page. People who register get reminders, and there is a waiting list when it is full.",
       "go": "To events"

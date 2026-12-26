@@ -17,7 +17,7 @@
 
   let { data } = $props();
   let p = $derived(`store.p.${data.key}`);
-  const FACTS = ['code', 'data', 'remove'] as const;
+  const FACTS = ['place', 'code', 'data', 'remove'] as const;
 
   let path = $derived(storePath(data.key));
   let lang = $derived(askedLang(page.url));
@@ -112,7 +112,7 @@
         {#each FACTS as fact (fact)}
           <div>
             <dt class="font-bold">{$t(`store.facts.${fact}.title`)}</dt>
-            <dd class="text-surfaceMuted">{$t(`store.facts.${fact}.text`)}</dd>
+            <dd class="text-surfaceMuted">{$t(`store.facts.${fact}.text`, { door: $t(`moach.nav.door.${data.listing.door ?? 'plugins'}`) })}</dd>
           </div>
         {/each}
       </dl>

@@ -3,20 +3,18 @@
 	import * as Calendar from "./index.js";
 	import { cn } from "$lib/utils.js";
 
+	/** @type {import("bits-ui").CalendarSingleRootProps & { ref?: HTMLElement | null }} */
 	let {
 		ref = $bindable(null),
 		value = $bindable(),
 		placeholder = $bindable(),
 		class: className = undefined,
-		weekdayFormat = /** @type {"short" | "long" | "narrow"} */ ("short"),
+		weekdayFormat = "short",
 		...restProps
 	} = $props();
 </script>
 
-<!--
-Discriminated Unions + Destructing (required for bindable) do not
-get along, so we shut typescript up by casting `value` to `never`.
--->
+<!-- One date at a time: a multiple-date calendar binds an array and needs its own wrapper. -->
 <CalendarPrimitive.Root
 	bind:value={value}
 	bind:ref

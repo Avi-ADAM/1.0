@@ -1,9 +1,17 @@
 <!-- src/routes/settings/api-keys/+page.svelte -->
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import type { PageData, ActionData } from './$types';
 
-  let { data, form }: { data: PageData; form: ActionData } = $props();
+  type ApiKeyRow = {
+    id: string;
+    attributes: { name: string; key_prefix: string; createdAt: string };
+  };
+  type Props = {
+    data: { keys: ApiKeyRow[] };
+    form?: { newKey?: string; keyName?: string; error?: string } | null;
+  };
+
+  let { data, form }: Props = $props();
 
   let isCreating = $state(false);
   let newKeyName = $state('');

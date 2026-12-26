@@ -16,7 +16,7 @@
   let { changes, toolset = null, projectId }: { changes: PluginChange[]; toolset?: Toolset | null; projectId: string | number } = $props();
 
   let steps = $derived(changes.map((change) => ({ change, about: aboutChange(change, toolset) })));
-  const FACTS = ['code', 'data', 'remove'] as const;
+  const FACTS = ['place', 'code', 'data', 'remove'] as const;
   const LINK = 'text-sm font-semibold text-barbi underline underline-offset-4 dark:text-mpink';
 </script>
 
@@ -90,7 +90,7 @@
           {#each FACTS as fact (fact)}
             <div>
               <dt class="inline font-semibold">{$t(`store.facts.${fact}.title`)}:</dt>
-              <dd class="inline text-gray-600 dark:text-gray-300">{$t(`store.facts.${fact}.text`)}</dd>
+              <dd class="inline text-gray-600 dark:text-gray-300">{$t(`store.facts.${fact}.text`, { door: $t(`moach.nav.door.${about.listing.door ?? 'plugins'}`) })}</dd>
             </div>
           {/each}
         </dl>

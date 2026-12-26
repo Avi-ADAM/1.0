@@ -160,7 +160,7 @@ function withdrawnTemplates(r: any) {
       hi: 'उम्मीदवारी वापस ली गई'
     },
     body: {
-      he: `${who || 'המועמד/ת'} משך/ה את המועמדות ${q(what)}`.trim(),
+      he: `המועמדות ${q(what)} נמשכה${who ? ` מצד ${who}` : ''}`.trim(),
       en: `${who || 'The candidate'} withdrew their candidacy ${what ? `for ${q(what)}` : ''}`.trim(),
       ar: `${who || 'المرشّح'} سحب ترشّحه ${what ? `لـ ${q(what)}` : ''}`.trim(),
       ru: `${who || 'Кандидат'} отозвал(а) кандидатуру ${what ? `на ${q(what)}` : ''}`.trim(),

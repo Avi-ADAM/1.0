@@ -1,0 +1,15 @@
+/* G5 "סבתא לא נרשמת" */
+#gl0 { position: absolute; font-size: 250px; top: 20px; left: 50%; margin-left: -125px; }
+#tab0 { position: absolute; font-size: 0; left: 50%; top: 1130px; width: 760px; height: 520px; margin-left: -380px; border-radius: 50px; border: 18px solid #23252f; background: radial-gradient(90% 80% at 50% 30%, #1c2350, #0a0d1c); box-shadow: 0 30px 90px rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; }
+#tab0 span { font-size: 150px; }
+.tablet { position: absolute; top: 130px; left: 90px; width: 900px; height: 700px; border-radius: 56px; border: 20px solid #23252f; background: #f7f7fb; color: #1b1d2a; padding: 54px 60px; box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+.tablet h2 { font-size: 66px; font-weight: 900; } .tablet p { font-size: 40px; color: #656a80; margin-top: 14px; font-weight: 600; }
+.tablet .f { margin-top: 44px; height: 130px; border-radius: 26px; border: 5px solid #d5d8e4; background: #fff; display: flex; align-items: center; padding: 0 40px; font-size: 54px; font-weight: 700; color: #a4a9bd; gap: 20px; }
+.tablet .f.bad { border-color: #dc2626; } .tablet .f b { flex: 1; height: 80px; border-radius: 16px; background: #eceef5; }
+.tablet .go { margin-top: 40px; height: 120px; border-radius: 26px; background: #3b5bdb; color: #fff; font-size: 50px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.hs { top: 890px !important; width: 480px !important; height: 480px !important; margin-left: -240px !important; } .hs .face { font-size: 290px !important; }
+.hs .gl { position: absolute; font-size: 170px; top: 6px; left: 50%; margin-left: -85px; }
+#sKnit .head { top: 420px; } #yarn { position: absolute; font-size: 260px; top: 1090px; left: 300px; } #ndl { position: absolute; font-size: 200px; top: 1090px; left: 580px; } #lean { position: absolute; left: 60px; top: 1330px; width: 330px; height: 230px; border-radius: 26px; border: 12px solid #23252f; background: #0a0d1c; transform: rotate(-14deg); }
+#wam { position: absolute; left: 80px; right: 80px; top: 560px; padding: 44px 50px; border-radius: 40px; background: #005c4b; font-size: 52px; font-weight: 600; line-height: 1.4; opacity: 0; box-shadow: 0 30px 90px rgba(0,0,0,.6); } #wam u { color: #7dd3fc; text-decoration-thickness: 3px; }
+#wah { position: absolute; left: 80px; right: 80px; top: 440px; font-size: 54px; font-weight: 900; display: flex; align-items: center; gap: 24px; } #wah .mini { width: 90px; height: 90px; font-size: 56px; }
+#wtap { position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 6px solid #fff; background: rgba(255,255,255,.35); opacity: 0; }

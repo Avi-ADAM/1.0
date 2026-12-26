@@ -97,6 +97,10 @@ const BOOKING_FIELDS = `id attributes {
   ${SP_FIELDS}
   project { data { id attributes { projectName profilePic { data { attributes { url } } } } } }
   sheirut { data { id attributes { name } } }
+  mashabetahalich { data { id } }
+  rikmash { data { id } }
+  maap { data { id } }
+  open_mashaabim { data { id } }
   consumer_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
 }`;
 
@@ -232,21 +236,88 @@ export async function createBooking(exec: Exec, input: BookingInput): Promise<st
   return id == null ? null : String(id);
 }
 
-/** Move one booking to a new status. */
+/** Move one booking to a new status. `end` is for a loan that is over before (or without) its agreed end. */
 export async function setBookingStatus(
   exec: Exec,
   id: string | number,
   status: BookingStatus,
-  cancelReason?: (typeof REASONS)[number]
+  cancelReason?: (typeof REASONS)[number],
+  end?: Date
 ): Promise<void> {
   const body = fields(
     enumField('status', status, STATUSES),
-    cancelReason ? enumField('cancelReason', cancelReason, REASONS) : null
+    cancelReason ? enumField('cancelReason', cancelReason, REASONS) : null,
+    dateField('end', end)
   );
   await run(
     exec,
     `mutation { updateResourceBooking(id: ${JSON.stringify(String(id))}, data: { ${body} }) { data { id } } }`,
     'setBookingStatus'
+  );
+}
+
+/**
+ * The live row a grant already has, if it has one.
+ *
+ * One grant passes here twice: when the candidacy is accepted, and again when
+ * the delivery's own Maap is approved. Two rows would take two units of a pool
+ * and show the same loan twice, so the second time finds the first row, by the
+ * Maap or the request they share.
+ */
+export async function findGrantRow(
+  exec: Exec,
+  args: {
+    spId: string | number;
+    projectId: string | number;
+    maapId?: string | number | null;
+    openMashaabimId?: string | number | null;
+    mashabetahalichId?: string | number | null;
+  }
+): Promise<string | null> {
+  const { nodes } = await loadSpLedger(exec, args.spId);
+  const is = (relation: any, id: string | number | null | undefined) =>
+    id != null && String(relation?.data?.id ?? '') === String(id);
+  const found = nodes.find((node) => {
+    const a = node?.attributes ?? {};
+    return (
+      ['confirmed', 'active'].includes(String(a.status ?? 'confirmed')) &&
+      is(a.project, args.projectId) &&
+      (is(a.maap, args.maapId) ||
+        is(a.open_mashaabim, args.openMashaabimId) ||
+        is(a.mashabetahalich, args.mashabetahalichId))
+    );
+  });
+  return found ? String(found.id) : null;
+}
+
+/** Fill in what a grant's row did not know yet. Whatever is not given stays as it is. */
+export async function updateGrantRow(
+  exec: Exec,
+  id: string,
+  input: {
+    mashabetahalichId?: string | number | null;
+    rikmashId?: string | number | null;
+    maapId?: string | number | null;
+    openMashaabimId?: string | number | null;
+    /** The dates as agreed in the end; left out when the terms carry none. */
+    range?: Range;
+    quantity?: number;
+  }
+): Promise<void> {
+  const body = fields(
+    strField('mashabetahalich', input.mashabetahalichId),
+    strField('rikmash', input.rikmashId),
+    strField('maap', input.maapId),
+    strField('open_mashaabim', input.openMashaabimId),
+    input.range ? dateField('start', input.range.start) : null,
+    input.range ? (dateField('end', input.range.end) ?? 'end: null') : null,
+    numField('quantity', input.quantity)
+  );
+  if (!body) return;
+  await run(
+    exec,
+    `mutation { updateResourceBooking(id: ${JSON.stringify(id)}, data: { ${body} }) { data { id } } }`,
+    'updateGrantRow'
   );
 }
 
@@ -286,33 +357,99 @@ export async function confirmBookingAndRelease(
 }
 
 /**
- * Close out every live booking tying a resource to one consumer — what
- * "the resource came back" means in the ledger.
+ * Close out the loans tying a resource to one consumer: what "the resource came
+ * back" means in the ledger.
+ *
+ * A loan that ended before its agreed date gets today as its end, or the
+ * calendar would go on drawing it. One that had not begun never happened, so it
+ * is withdrawn rather than done. Holds are not loans, and dates the holder
+ * blocked for themselves are nobody's to give back: both are left alone.
  */
 export async function releaseBookings(
   exec: Exec,
   args: {
     spId: string | number;
     projectId?: string | number | null;
-    mashabetahalichId?: string | number | null;
+    /** Only these rows. The caller has already decided whose they are. */
+    ids?: readonly string[];
+    now?: Date;
   }
 ): Promise<string[]> {
   const { nodes } = await loadSpLedger(exec, args.spId);
-  const done: string[] = [];
+  const now = args.now ?? new Date();
+  const closed: string[] = [];
   for (const node of nodes) {
     const a = node?.attributes ?? {};
-    if (!['hold', 'confirmed', 'active'].includes(String(a.status ?? 'confirmed'))) continue;
+    if (!['confirmed', 'active'].includes(String(a.status ?? 'confirmed'))) continue;
+    if (a.source === 'blackout') continue;
+    if (args.ids && !args.ids.includes(String(node.id))) continue;
     if (
       args.projectId != null &&
       String(a.project?.data?.id ?? '') !== String(args.projectId)
     ) {
       continue;
     }
-    await setBookingStatus(exec, node.id, 'done');
-    done.push(String(node.id));
+    if (a.start && new Date(a.start).getTime() > now.getTime()) {
+      await setBookingStatus(exec, node.id, 'cancelled', 'withdrawn');
+    } else {
+      const endedAlready = a.end && new Date(a.end).getTime() <= now.getTime();
+      await setBookingStatus(exec, node.id, 'done', undefined, endedAlready ? undefined : now);
+    }
+    closed.push(String(node.id));
   }
   await syncPanui(exec, args.spId);
-  return done;
+  return closed;
+}
+
+/**
+ * Close the rows of one recurring resource, once its engine is closed.
+ *
+ * Every road that ends an engine passes here (its holder marks it done, the
+ * rikma archives it, its end date arrives); one that did not would leave the
+ * resource taken forever. The engine itself does not name the resource: its
+ * cycles do, and so does its archive.
+ */
+export async function releaseEngineBookings(
+  exec: Exec,
+  mashabetahalichId: string | number,
+  now: Date = new Date()
+): Promise<string[]> {
+  const data = await run(
+    exec,
+    `query { mashabetahalich(id: ${JSON.stringify(String(mashabetahalichId))}) { data { id attributes {
+      maaps(pagination: { limit: 500 }) { data { id attributes { sp { data { id } } } } }
+      rikmash { data { id attributes { sp { data { id } } } } }
+    } } } }`,
+    'releaseEngineBookings'
+  );
+  const engine = data?.mashabetahalich?.data?.attributes;
+  if (!engine) return [];
+
+  const maaps: any[] = engine.maaps?.data ?? [];
+  const maapIds = new Set(maaps.map((m) => String(m.id)));
+  const rikmash = engine.rikmash?.data ?? null;
+  const spIds = new Set<string>();
+  for (const holder of [...maaps, rikmash]) {
+    const spId = holder?.attributes?.sp?.data?.id;
+    if (spId != null) spIds.add(String(spId));
+  }
+
+  const closed: string[] = [];
+  for (const spId of spIds) {
+    const { nodes } = await loadSpLedger(exec, spId);
+    const ids = nodes
+      .filter((node) => {
+        const a = node?.attributes ?? {};
+        return (
+          String(a.mashabetahalich?.data?.id ?? '') === String(mashabetahalichId) ||
+          maapIds.has(String(a.maap?.data?.id ?? '')) ||
+          (rikmash && String(a.rikmash?.data?.id ?? '') === String(rikmash.id))
+        );
+      })
+      .map((node) => String(node.id));
+    if (ids.length) closed.push(...(await releaseBookings(exec, { spId, ids, now })));
+  }
+  return closed;
 }
 
 /**
@@ -322,11 +459,17 @@ export async function releaseBookings(
  * existing filters (`panui: { ne: false }`) still read it. Recomputing it here
  * is what finally makes a returned resource available again — the bug that
  * `markResourceDone` has today.
+ *
+ * A waiting hold is left out: it lapses on its own, with nobody here to write
+ * the flag back, so one open-ended request would hide the resource for good.
  */
 export async function syncPanui(exec: Exec, spId: string | number): Promise<boolean | null> {
   const { resource, bookings } = await loadSpLedger(exec, spId);
   if (!resource) return null;
-  const free = hasFutureAvailability(resource, bookings);
+  const free = hasFutureAvailability(
+    resource,
+    bookings.filter((b) => b.status !== 'hold')
+  );
   await run(
     exec,
     `mutation { updateSp(id: ${JSON.stringify(String(spId))}, data: { panui: ${free} }) { data { id } } }`,

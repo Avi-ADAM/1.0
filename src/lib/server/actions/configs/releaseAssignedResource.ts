@@ -141,11 +141,11 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
             recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
             templates: {
               title: {
-                he: `${me} לא יביא/תביא את המשאב "${resourceName}"`,
+                he: `המשאב "${resourceName}" לא יגיע מ${me}`,
                 en: `${me} will not bring the resource "${resourceName}"`
               },
               body: {
-                he: `ברקמה "${projectName}" ${me} ויתר/ה על המשאב "${resourceName}" שהוצע לו/ה.${whyHe} המשאב פתוח עכשיו לכל מי שיכול להביא אותו, וכל הצעה תגיע אליכם להצבעה.`,
+                he: `ברקמה "${projectName}" יש ויתור מצד ${me} על המשאב "${resourceName}".${whyHe} המשאב פתוח עכשיו לכל מי שיכול להביא אותו, וכל הצעה תגיע אליכם להצבעה.`,
                 en: `In "${projectName}", ${me} stepped back from the resource "${resourceName}" offered to them.${whyEn} It is now open to anyone who can bring it, and every offer comes to you for a vote.`
               }
             },
@@ -192,11 +192,11 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
           recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
           templates: {
             title: {
-              he: `${me} מציע/ה שדווקא את/ה תביא/י את "${resourceName}"`,
+              he: `הצעה אליך מאת ${me}: להביא את "${resourceName}"`,
               en: `${me} suggests you bring "${resourceName}" instead`
             },
             body: {
-              he: `ברקמה "${projectName}" המשאב "${resourceName}" הוצע ל${me}, ו${me} העביר/ה אותו אלייך.${whyHe} שום דבר לא נרשם על שמך בלי הסכמתך: בכרטיס בלב בוחרים אחד מהמשאבים שלך או יוצרים חדש ומאשרים, מדייקים את התנאים, מעבירים הלאה או מוותרים.`,
+              he: `ברקמה "${projectName}" המשאב "${resourceName}" הוצע ל${me}, ומשם הועבר אליך.${whyHe} שום דבר לא נרשם על שמך בלי הסכמתך: בכרטיס בלב בוחרים אחד מהמשאבים שלך או יוצרים חדש ומאשרים, מדייקים את התנאים, מעבירים הלאה או מוותרים.`,
               en: `In "${projectName}" the resource "${resourceName}" was offered to ${me}, who passed it on to you.${whyEn} Nothing is registered under your name without your consent: on the card in your heart page you choose one of your resources or create one and approve, refine the terms, pass it on or step back.`
             }
           },
@@ -221,7 +221,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                 en: `"${resourceName}" passed from ${me} to ${targetName}`
               },
               body: {
-                he: `ברקמה "${projectName}" ${me} העביר/ה את המשאב "${resourceName}" אל ${targetName}.${whyHe} ההצבעה מתחילה מחדש - על המשאב ועל מי שמביא אותו - והיא ממתינה גם להסכמה המפורשת של ${targetName}. לחצו להצבעה.`,
+                he: `ברקמה "${projectName}" המשאב "${resourceName}" הועבר מ${me} אל ${targetName}.${whyHe} ההצבעה מתחילה מחדש - על המשאב ועל מי שמביא אותו - והיא ממתינה גם להסכמה המפורשת של ${targetName}. לחצו להצבעה.`,
                 en: `In "${projectName}", ${me} passed the resource "${resourceName}" on to ${targetName}.${whyEn} The vote starts over - on the resource and on who brings it - and it awaits ${targetName}'s explicit consent too. Tap to vote.`
               }
             },

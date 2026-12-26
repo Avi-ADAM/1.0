@@ -109,7 +109,7 @@ export const joinMeetingConfig: ActionConfig = {
                             en: '✅ Participant Ready'
                         },
                         body: {
-                            he: `${joinerName} מוכן/ה לפגישה "${meetingName}" (${readyCount}/${totalCount})`,
+                            he: `יש אישור הגעה מאת ${joinerName} לפגישה "${meetingName}" (${readyCount}/${totalCount})`,
                             en: `${joinerName} is ready for "${meetingName}" (${readyCount}/${totalCount})`
                         }
                     },

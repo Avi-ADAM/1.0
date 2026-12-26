@@ -131,7 +131,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
             templates: {
               title: { he: 'בקשה לשלם גם על השעות שמעבר לתקרה', en: 'A request to pay the hours over the ceiling' },
               body: {
-                he: `${askHours} שעות שאושרו נשארו מעבר לתקרה החודשית (${money(askAmount)}). המקבל/ת מבקש/ת שתשקול/י לשלם גם עליהן — ההחלטה של שניכם.`,
+                he: `${askHours} שעות שאושרו נשארו מעבר לתקרה החודשית (${money(askAmount)}). בקשה מהצד המקבל: לשקול לשלם גם עליהן — ההחלטה של שניכם.`,
                 en: `${askHours} approved hours are left over the monthly ceiling (${money(askAmount, 'en')}). The recipient asks whether you would pay them too — it is for both of you to decide.`
               }
             },
@@ -236,14 +236,14 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
         ? {
             title: { he: 'התקבל תשלום על השעות שמעבר לתקרה', en: 'Payment for the hours over the ceiling arrived' },
             body: {
-              he: `המקבל/ת הצהיר/ה שקיבל/ה ${money(amount)} עבור ${hours} שעות שמעבר לתקרה. האחוזים עודכנו לפי תנאי המלגה.`,
+              he: `הצד המקבל הצהיר על קבלת ${money(amount)} עבור ${hours} שעות שמעבר לתקרה. האחוזים עודכנו לפי תנאי המלגה.`,
               en: `The recipient declared receiving ${money(amount, 'en')} for ${hours} hours over the ceiling. The shares moved according to the pledge's terms.`
             }
           }
         : {
             title: { he: 'השעות שמעבר לתקרה נסגרו בלי תשלום', en: 'The hours over the ceiling were closed unpaid' },
             body: {
-              he: `המקבל/ת ויתר/ה על ${hours} השעות שמעבר לתקרה. לא עבר כסף ושום אחוז לא זז.`,
+              he: `הצד המקבל ויתר על ${hours} השעות שמעבר לתקרה. לא עבר כסף ושום אחוז לא זז.`,
               en: `The recipient let go of the ${hours} hours over the ceiling. No money moved and no share changed.`
             }
           };

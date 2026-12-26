@@ -85,6 +85,7 @@
     "matured": "已一致批准并生效",
     "countered": "提议已发送——时钟已重新开始",
     "error": "出了点问题，请重试",
+    "alreadyOpen": "此事已有一项进行中的提议，你可以对它作出回应",
     "applied": "对象已归档",
     "appliedAndLeft": "已归档，里克玛成员身份也随之结束",
     "proposed": "提议已发送给里克玛",

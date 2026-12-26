@@ -299,6 +299,18 @@
           {/if}
         {/if}
       </div>
+    {:else if !isKeep && standing.hoursOutcome === 'endOfCycle' && standing.effectiveFrom}
+      <!-- No hours to settle, but a day it ends on: that is what is being signed. -->
+      <div class="rounded-xl border border-gray-200 dark:border-gray-700 p-3">
+        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">
+          {$t('archive.hours.endOfCycle')}
+        </p>
+        <p class="text-xs text-gray-500">
+          {$t('archive.hours.effectiveFrom', {
+            date: new Date(standing.effectiveFrom).toLocaleDateString()
+          })}
+        </p>
+      </div>
     {/if}
 
     <!-- Neither must a change that re-opens the books on work already done. -->

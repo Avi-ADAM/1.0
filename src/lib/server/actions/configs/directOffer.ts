@@ -208,7 +208,7 @@ const claim: ActionExecutionHandler = async (params, context, { strapi, notifier
           templates: {
             title: { he: 'ההצעה שלך התקבלה', en: 'Your offer was taken', ar: 'تم قبول عرضك' },
             body: {
-              he: `"${view.name}" היא עכשיו משאלה של הלקוח/ה. אפשר לדבר שם על כל חלק.`,
+              he: `"${view.name}" היא עכשיו משאלה של הצד המזמין. אפשר לדבר שם על כל חלק.`,
               en: `"${view.name}" is now the customer's wish. Each part can be discussed there.`,
               ar: `"${view.name}" أصبحت الآن أمنية الزبون. يمكن مناقشة كل جزء هناك.`
             }

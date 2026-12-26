@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { T, useTask } from '@threlte/core';
-	import { OrbitControls, Environment } from '@threlte/extras';
+	import { OrbitControls } from '@threlte/extras';
     import { Vector3 } from 'three';
     import FloatingPacket from './FloatingPacket.svelte';
     import Coin from './Coin.svelte';
@@ -42,7 +42,6 @@
 </T.PerspectiveCamera>
 
 <!-- תאורה -->
-<Environment preset="city" />
 <T.DirectionalLight position={[5, 10, 5]} intensity={1.5} />
 
 <!-- 1. המשתמש במרכז -->

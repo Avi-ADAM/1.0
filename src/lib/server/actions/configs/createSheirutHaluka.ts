@@ -112,7 +112,7 @@ export const createSheirutHalukaConfig: ActionConfig = {
         ar: 'تم الإبلاغ عن دفعة لك'
       },
       body: {
-        he: 'הלקוח/ה דיווח/ה שהעביר/ה לך תשלום על העסקה. אפשר לאשר בעמוד העסקה שהכסף הגיע.',
+        he: 'דיווח מהצד המזמין: הועבר אליך תשלום על העסקה. אפשר לאשר בעמוד העסקה שהכסף הגיע.',
         en: 'The customer reported paying you for the deal. Confirm on the deal page that the money arrived.',
         ar: 'أبلغ العميل أنه دفع لك مقابل الصفقة. أكّد في صفحة الصفقة وصول المبلغ.'
       }

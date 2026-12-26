@@ -157,7 +157,7 @@ function closeMobileModal() {
       {#if before && noRiset}
       <div  class=" w-full flex-row	flex items-center justify-center space-x-2">
           <MultiSelect
-          closeDropdownOnSelect='desktop'
+          closeDropdownOnSelect='if-mobile'
           outerDivClass="!bg-gold !text-barbi"
           inputClass="!bg-gold !text-barbi"
           liSelectedClass="!bg-barbi !text-gold"

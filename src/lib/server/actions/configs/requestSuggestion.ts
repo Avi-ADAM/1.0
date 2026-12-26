@@ -284,7 +284,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
           fidn: parseInt(chatForumId, 10),
           idL: context.userId,
           da: now,
-          mes: `הזמנתי שותף/ה אפשרי/ת עבור "${label || 'אחד הצרכים'}".`
+          mes: `הזמנתי הצעה לשותפות אפשרית עבור "${label || 'אחד הצרכים'}".`
         },
         context.jwt,
         context.fetch

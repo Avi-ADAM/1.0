@@ -62,8 +62,8 @@ function excerpt(text: string | null, max = 180): string {
 
 function authorOf(usersData: any): { name: string; avatar: string } {
   const first = usersData?.[0]?.attributes;
-  if (!first) return { name: 'משתמש/ת', avatar: 'מש' };
-  const full = first.username || 'משתמש/ת';
+  if (!first) return { name: 'אדם מהקהילה', avatar: 'מש' };
+  const full = first.username || 'אדם מהקהילה';
   const parts = full.split(/\s+/);
   const avatar = (parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '');
   return { name: full, avatar: avatar.slice(0, 2) || 'מש' };

@@ -7,6 +7,15 @@ Command: npx @threlte/gltf@3.0.1 static/3d/withlev.glb
   import { T } from '@threlte/core'
   import { useGltf } from '@threlte/extras'
 
+  /**
+   * @typedef {Object} Props
+   * @property {import('svelte').Snippet} [fallback]
+   * @property {import('svelte').Snippet<[{ error: any }]>} [error]
+   * @property {import('svelte').Snippet<[{ ref: any }]>} [children]
+   * @property {import('three').Group} [ref]
+   */
+
+  /** @type {Props & Record<string, unknown>} */
   let { fallback, error, children, ref = $bindable(), ...props } = $props()
 
   const gltf = useGltf('3d/withlev.glb')

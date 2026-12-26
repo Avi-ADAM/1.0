@@ -320,6 +320,9 @@ const PRE_GUARDS = {
     }
   },
 
+  // The same calendar from the booking ledger, with the member's own notes on dates they blocked.
+  '501myResourceBookings': pinToCaller('uid', 'Forbidden: Can only read your own resource calendar'),
+
   // The places a member belongs to, for the consensus site's local map. Their
   // countries and their agreement signature are theirs alone, so `uid` is
   // pinned to the caller — and there is no service path to leave open.

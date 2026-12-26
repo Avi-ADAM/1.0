@@ -85,6 +85,7 @@
     "matured": "Approuvée à l’unanimité et appliquée",
     "countered": "Proposition envoyée - l’horloge a été remise à zéro",
     "error": "Un problème est survenu, veuillez réessayer",
+    "alreadyOpen": "Une proposition est déjà ouverte à ce sujet, et vous pouvez y répondre",
     "applied": "L’élément a été archivé",
     "appliedAndLeft": "Archivé, et l’appartenance à la rikma a pris fin avec lui",
     "proposed": "La proposition a été envoyée à la rikma",

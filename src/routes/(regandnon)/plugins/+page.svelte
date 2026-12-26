@@ -93,6 +93,16 @@
                 </div>
               {/each}
             </figure>
+          {:else}
+            <!-- No sample to draw: what it does, in the words of its own page. -->
+            <ul class="flex flex-col justify-center gap-4 border-t border-surfaceLine bg-surface p-6 sm:p-10 lg:border-s lg:border-t-0">
+              {#each plugin.store?.adds ?? [] as add (add)}
+                <li class="flex gap-3">
+                  <span class="font-extrabold text-goldink" aria-hidden="true">✓</span>
+                  <b>{$t(`store.p.${plugin.key}.adds.${add}.title`)}</b>
+                </li>
+              {/each}
+            </ul>
           {/if}
         </article>
       {/each}

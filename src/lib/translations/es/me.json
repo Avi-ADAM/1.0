@@ -192,7 +192,26 @@
       "work": "horas trabajadas",
       "resources": "recursos en rikmas",
       "mine": "mi lista de recursos",
-      "received": "dinero recibido"
+      "received": "dinero recibido",
+      "ledger": "préstamos y fechas bloqueadas"
+    },
+    "block": {
+      "open": "Bloquear fechas",
+      "resource": "Recurso",
+      "from": "Desde",
+      "until": "Hasta, ese día incluido",
+      "untilHint": "Déjalo vacío si aún no hay fecha de fin.",
+      "note": "Motivo",
+      "noteHint": "Solo lo ves tú.",
+      "save": "Bloquear estas fechas",
+      "saving": "Guardando…",
+      "close": "Cerrar",
+      "loaned": "{{name}} tiene el recurso en algunas de estas fechas. El préstamo sigue como se acordó y el bloqueo no lo termina.",
+      "backwards": "El último día es anterior al primero.",
+      "failed": "Las fechas no se bloquearon. Inténtalo de nuevo.",
+      "remove": "Quitar el bloqueo",
+      "removeFailed": "El bloqueo no se quitó. Inténtalo de nuevo.",
+      "key": "Fechas que bloqueaste"
     },
     "start": {
       "title": "Aquí aparecerá tu mes",

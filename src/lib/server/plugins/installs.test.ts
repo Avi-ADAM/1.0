@@ -112,7 +112,7 @@ describe('pluginsOffEverywhere', () => {
     });
 
   it('names a plugin that comes with a rikma only when every rikma of the member put it away', async () => {
-    const run = member(['1', '2'], [chose('prospects', '1'), chose('prospects', '2'), chose('events', '1')]);
+    const run = member(['1', '2'], [chose('prospects', '1'), chose('prospects', '2'), chose('code', '1')]);
     expect([...(await pluginsOffEverywhere(run, 'u1'))]).toEqual(['prospects', ...STORE]);
   });
   it('shows a store plugin once one of the rikmas added it, and only then', async () => {
@@ -128,8 +128,8 @@ describe('pluginsOffEverywhere', () => {
     const run = runner({
       pluginInstallsOfProject: ({ pid }) => installs(...(pid === '1' ? [row('9', 'prospects', 'removed'), row('7', 'promo', 'active')] : []))
     });
-    expect([...(await pluginsOffEverywhere(run, 'u3', ['1']))]).toEqual(['prospects']);
-    expect([...(await pluginsOffEverywhere(run, 'u3', ['1', '2']))]).toEqual([]);
+    expect([...(await pluginsOffEverywhere(run, 'u3', ['1']))]).toEqual(['prospects', ...STORE.filter((k) => k !== 'promo')]);
+    expect([...(await pluginsOffEverywhere(run, 'u3', ['1', '2']))]).toEqual(STORE.filter((k) => k !== 'promo'));
     expect([...(await pluginsOffEverywhere(run, 'u3', ['2']))]).toEqual(STORE);
   });
 });

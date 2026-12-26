@@ -40,6 +40,18 @@ function normalizeVote(v: any): Record<string, any> {
   return row;
 }
 
+/**
+ * `Nego.des` is a `blocks` field: Strapi stores anything but a list of blocks as null,
+ * with no error. The reason is a paragraph; who proposed what is a code block of JSON.
+ */
+export function negoRecord(reason: string | undefined, facts: Record<string, unknown>) {
+  const text = (t: string) => [{ type: 'text', text: t }];
+  return [
+    ...(reason?.trim() ? [{ type: 'paragraph', children: text(reason.trim()) }] : []),
+    { type: 'code', children: text(JSON.stringify(facts)) },
+  ];
+}
+
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const { askId, projectId, newAmount, reason } = params;
   const userId = String(context.userId);
@@ -100,7 +112,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
         maapId: askId,
         price: Number(oldAmount),
         proposedPrice: proposed,
-        des: { proposedBy: userId, reason: reason ?? '', cycleIndex, oldAmount: Number(oldAmount), newAmount: proposed },
+        des: negoRecord(reason, { proposedBy: userId, cycleIndex, oldAmount: Number(oldAmount), newAmount: proposed }),
         publishedAt: nowISO,
       },
       context.jwt,

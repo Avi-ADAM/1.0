@@ -131,6 +131,23 @@ export async function applyPluginDecision(run: Run, decisionId: string, projectI
   return applyChanges(run, projectId, a.pluginChange, { decisionId });
 }
 
+/**
+ * The member's rikmas that put one built-in tool away, in one read — for a
+ * screen that holds cards from several rikmas at once (the lev). Never throws:
+ * unread is "nobody put it away", and the server still guards the actions.
+ */
+export async function rikmasWithout(run: Run, userId: string, plugin: string): Promise<string[]> {
+  try {
+    const rows = (await run('pluginChoicesOfUser', { uid: String(userId) }))?.data?.pluginInstalls?.data ?? [];
+    return rows
+      .filter((r: any) => r?.attributes?.pluginKey === plugin && r.attributes.state === 'removed' && r.attributes.project?.data?.id)
+      .map((r: any) => String(r.attributes.project.data.id));
+  } catch (e) {
+    console.warn('[plugins] put-away tools unreadable — nothing is hidden:', { plugin, error: (e as Error)?.message });
+    return [];
+  }
+}
+
 // ── The MCP tool list of one member ──────────────────────────────────────────
 
 const offCache = new Map<string, { off: Set<string>; until: number }>();

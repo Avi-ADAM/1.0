@@ -1,0 +1,22 @@
+/* G4 "23:40": quiet, blue, two lives on opposite clocks */
+.half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; } .half.a { left: 0; background: linear-gradient(#0b1d3a, #04101f); } .half.b { right: 0; background: linear-gradient(#1d1235, #07040f); }
+.half .mini { position: absolute; top: 700px; left: 50%; width: 380px; height: 380px; margin-left: -190px; font-size: 230px; }
+.half .nm { position: absolute; top: 1120px; width: 100%; text-align: center; font-size: 56px; font-weight: 900; } .half .it { position: absolute; width: 100%; text-align: center; font-size: 170px; top: 1240px; } .half .sky { position: absolute; top: 470px; width: 100%; text-align: center; font-size: 130px; }
+#seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px; background: rgba(255,255,255,.18); }
+#wk { position: absolute; top: 150px; width: 100%; text-align: center; font-size: 84px; font-weight: 900; color: var(--gm2); }
+#talk { position: absolute; top: 330px; left: 90px; right: 90px; height: 640px; display: flex; flex-direction: column; gap: 26px; }
+#talk .msg { font-size: 54px; } #talk .msg small { font-size: 34px; opacity: .55; margin-inline-start: 18px; font-weight: 500; }
+.day { position: absolute; left: 90px; right: 90px; height: 118px; border-radius: 30px; background: #141a2e; overflow: hidden; direction: ltr; } .day i { position: absolute; top: 0; bottom: 0; border-radius: 26px; background: var(--c); }
+.lab { position: absolute; left: 90px; right: 90px; font-size: 44px; font-weight: 800; } .hrs { position: absolute; left: 90px; right: 90px; display: flex; justify-content: space-between; direction: ltr; font: 500 32px 'JetBrains Mono', monospace; color: #7f88a8; }
+.sticky { position: absolute; left: 50%; width: 640px; margin-left: -320px; padding: 70px 50px 80px; background: #fde68a; color: #422006; text-align: center; font-size: 66px; font-weight: 900; line-height: 1.35; box-shadow: 0 40px 80px rgba(0,0,0,.55); overflow: hidden; }
+.sticky b { display: block; font-size: 48px; font-weight: 700; opacity: .7; margin-bottom: 20px; }
+#dust { position: absolute; inset: 0; background: #8c8678; opacity: 0; } #web { position: absolute; font-size: 260px; top: 470px; left: 720px; opacity: 0; }
+.mote { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #cfc8b4; opacity: 0; }
+#sOpen .cap { top: 780px; } #sOpen .cap br + * { color: var(--gm); }
+.dark { position: absolute; width: 430px; height: 800px; border-radius: 60px; border: 12px solid #1a1d28; background: #07080d; top: 520px; overflow: hidden; }
+.dark .lit { position: absolute; inset: 0; background: radial-gradient(100% 70% at 50% 35%, #26305f, #0a0d1c); opacity: 0; } .dark .ck { position: absolute; top: 130px; width: 100%; text-align: center; font: 700 110px 'JetBrains Mono', monospace; }
+.dark .pc { position: absolute; top: 340px; left: 22px; right: 22px; padding: 24px; border-radius: 30px; background: rgba(245,246,250,.97); color: #14161f; font-size: 36px; font-weight: 900; line-height: 1.25; text-align: center; opacity: 0; } .dark .pc img { width: 84px; border-radius: 20px; display: block; margin: 0 auto 14px; }
+.dw { position: absolute; top: 1360px; font-size: 52px; font-weight: 900; width: 430px; text-align: center; color: #8f96b3; }
+.vt { position: absolute; left: 70px; right: 70px; height: 600px; border-radius: 50px; overflow: hidden; } .vt .mini { position: absolute; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; font-size: 250px; } .vt .side { position: absolute; font-size: 130px; bottom: 30px; inset-inline-end: 50px; } .vt small { position: absolute; bottom: 26px; inset-inline-start: 36px; font-size: 42px; font-weight: 800; }
+#note2 { transform-origin: 50% 0; width: 330px; margin-left: 0; left: 90px; top: 1190px; padding: 26px 20px 30px; font-size: 34px; z-index: 3; } #note2 b { font-size: 28px; margin-bottom: 8px; }
+html[lang="en"] .end .l1, html[lang="en"] .end .l2 { font-size: 70px; }

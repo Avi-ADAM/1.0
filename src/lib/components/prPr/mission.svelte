@@ -298,6 +298,7 @@
   import LocationPicker from '$lib/components/location/LocationPicker.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import MissionStipendSection from '$lib/components/stipend/MissionStipendSection.svelte';
+  import { isPluginOn } from '$lib/plugins/toolset';
   import CurrencyPicker from '$lib/components/money/CurrencyPicker.svelte';
   import CurrencySymbol from '$lib/components/money/CurrencySymbol.svelte';
   import { useMoney, useRikmaCurrency } from '$lib/money/context.svelte';
@@ -808,6 +809,8 @@
       }
     }
 
+    const withStipend = stipendOn && Number(element.stipendRate) > 0;
+
     try {
       const result = await executeAction('createMission', {
         projectId: String(projectId),
@@ -851,10 +854,9 @@
         assignedUserId,
         invite: inviting ? (inviteAddress ? { email: inviteAddress } : {}) : undefined,
         checklist: element.checklist || [],
-        stipendRate: Number(element.stipendRate) > 0 ? Number(element.stipendRate) : undefined,
-        stipendCostShare:
-          Number(element.stipendRate) > 0 ? Number(element.stipendCostShare ?? 1) : undefined,
-        stipendMode: Number(element.stipendRate) > 0 ? element.stipendMode || 'equity' : undefined,
+        stipendRate: withStipend ? Number(element.stipendRate) : undefined,
+        stipendCostShare: withStipend ? Number(element.stipendCostShare ?? 1) : undefined,
+        stipendMode: withStipend ? element.stipendMode || 'equity' : undefined,
         processId: processContext?.processId
           ? String(processContext.processId)
           : undefined
@@ -1071,6 +1073,9 @@
 
   /** The rikma-only parts (headcount, stipend, equity, assignment, shifts). */
   const inProject = $derived(!!projectId && !specMode && !publishMode);
+  // A rikma that put the stipend tool away starts no new one (PLAN_PLUGINS).
+  // No toolset on the page = not known, and stipends come with every rikma.
+  const stipendOn = $derived(!page.data?.toolset || isPluginOn(page.data.toolset, 'stipend'));
   const showHeadcount = $derived(inProject && miData[0].myM !== true);
 
   // ── Past months of a recurring mission ($lib/recurring/missionBackfill) ─────
@@ -1714,14 +1719,16 @@
           {#if inProject}
             <!-- "This mission also wants a subsistence stipend" (PLAN_STIPEND §13).
                  Right under the money row: it is the same question. -->
-            <MissionStipendSection
-              bind:rate={miData[0].stipendRate}
-              bind:costShare={miData[0].stipendCostShare}
-              bind:mode={miData[0].stipendMode}
-              marketRate={hourValue}
-              hours={Number(miData[0].nhours) || 0}
-              iskvua={miData[0].iskvua}
-            />
+            {#if stipendOn}
+              <MissionStipendSection
+                bind:rate={miData[0].stipendRate}
+                bind:costShare={miData[0].stipendCostShare}
+                bind:mode={miData[0].stipendMode}
+                marketRate={hourValue}
+                hours={Number(miData[0].nhours) || 0}
+                iskvua={miData[0].iskvua}
+              />
+            {/if}
             <!-- Expected share in the rikma. A mission not yet published ⇒
                  alreadyCountedIn="none". -->
             <details class="group rounded-2xl border border-[#efe6d3] bg-[#fffdf8]">

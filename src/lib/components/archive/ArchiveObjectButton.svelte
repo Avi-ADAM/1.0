@@ -25,6 +25,8 @@
    * @property {string} [ownerName] - who carries the commitment, for the membership warning
    *   when it isn't me (falls back to a nameless phrasing if omitted)
    * @property {boolean} [soleMember] - a rikma of one: this applies immediately
+   * @property {'waive'|'credit'|'endOfCycle'} [settle] - how it ends when no hours accrued:
+   *   a recurring resource runs to the end of its cycle, never cut in the middle of one
    * @property {string} [label]
    * @property {string} [icon] - leading glyph, kept in its own element so RTL bidi
    *   reordering can't swap it with the label (see mc-btn siblings in MissionControls)
@@ -41,6 +43,7 @@
     isMine = false,
     ownerName = '',
     soleMember = false,
+    settle = 'waive',
     label = '',
     icon = '',
     className = '',
@@ -73,12 +76,13 @@
     if (!open) return;
     scope = canRelease ? 'release' : 'archive';
     why = '';
-    hoursOutcome = accrued ? 'credit' : 'waive';
+    hoursOutcome = accrued ? 'credit' : settle;
     hoursToCredit = accruedHours ?? 0;
     alsoProposeArchive = false;
     membershipWarning = false;
 
-    if (inProgress && !accrued) {
+    // What runs to the end of its cycle ends no membership (proposeObjectArchive).
+    if (inProgress && !accrued && settle !== 'endOfCycle') {
       executeAction('previewArchiveMembership', {
         targetKind,
         targetId: String(targetId)
@@ -109,9 +113,8 @@
         hoursToCredit:
           hoursOutcome === 'credit' ? Number(hoursToCredit) : undefined,
         alsoProposeArchive: scope === 'release' ? alsoProposeArchive : undefined
-      });
-      if (res?.success === false)
-        throw new Error(String(res?.error ?? 'failed'));
+      }, { showErrorToast: false });
+      if (res?.success === false) throw res.error ?? new Error('failed');
 
       const data = res?.data ?? {};
       if (data.immediate) {
@@ -131,7 +134,11 @@
       onDone?.();
     } catch (e) {
       console.error('[ArchiveObjectButton] proposal failed:', e);
-      toast.error(e instanceof Error ? e.message : $t('archive.toast.error'));
+      toast.error(
+        /** @type {any} */ (e)?.code === 'PROPOSAL_OPEN'
+          ? $t('archive.toast.alreadyOpen')
+          : $t('archive.toast.error')
+      );
     } finally {
       sending = false;
     }
@@ -311,6 +318,9 @@
           {soleMember
             ? $t('archive.propose.immediateNote')
             : $t('archive.propose.proposalNote')}
+          {#if !accrued && hoursOutcome === 'endOfCycle'}
+            {$t('archive.hours.endOfCycle')}
+          {/if}
         </p>
 
         <div class="flex gap-3 pt-1">

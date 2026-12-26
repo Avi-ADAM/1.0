@@ -191,7 +191,26 @@
       "work": "heures travaillées",
       "resources": "ressources dans des rikmas",
       "mine": "ma liste de ressources",
-      "received": "argent reçu"
+      "received": "argent reçu",
+      "ledger": "prêts et dates bloquées"
+    },
+    "block": {
+      "open": "Bloquer des dates",
+      "resource": "Ressource",
+      "from": "Du",
+      "until": "Au, ce jour inclus",
+      "untilHint": "Laissez vide s’il n’y a pas encore de date de fin.",
+      "note": "Raison",
+      "noteHint": "Vous seul·e la voyez.",
+      "save": "Bloquer ces dates",
+      "saving": "Enregistrement…",
+      "close": "Fermer",
+      "loaned": "{{name}} a la ressource à certaines de ces dates. Le prêt reste tel que convenu et le blocage n’y met pas fin.",
+      "backwards": "Le dernier jour précède le premier.",
+      "failed": "Les dates n’ont pas été bloquées. Réessayez.",
+      "remove": "Retirer le blocage",
+      "removeFailed": "Le blocage n’a pas été retiré. Réessayez.",
+      "key": "Dates que vous avez bloquées"
     },
     "start": {
       "title": "Votre mois s’affichera ici",

@@ -90,15 +90,15 @@ export function demoHostId(): string {
 const TRACK_LABELS: Record<string, string> = {
   idea: 'רעיון למיזם',
   partnership: 'שותפות קיימת',
-  provider: 'נותן/ת שירות שמחפש/ת מיזמים',
+  provider: 'יש שירות להציע, בחיפוש אחרי מיזמים',
   curious: 'רוצה להכיר את המערכת'
 };
 
 const TIME_MODE_LABELS: Record<string, string> = {
   scheduled: 'רוצה לקבוע זמן מראש',
-  flexible: 'מעדיף/ה להיכנס בזמן שנוח (פגישת אורח)',
-  callback: 'השאיר/ה פרטים - נחזור אליו/ה',
-  recorded: 'ביקש/ה קודם דמו מוקלט'
+  flexible: 'עדיפות לכניסה בזמן שנוח (פגישת אורח)',
+  callback: 'יש פרטים - נחזור בטלפון או במייל',
+  recorded: 'בקשה לקבל קודם דמו מוקלט'
 };
 
 /**
@@ -138,7 +138,7 @@ function taskSpec(kind: DemoTaskKind, lead: DemoTaskLead) {
   if (kind === 'coordinate') {
     return {
       name: `תיאום שיחת דמו · ${lead.name}`,
-      description: `ליצור קשר עם מי שביקש/ה דמו אישי ולסגור מועד לשיחה של כ‑20 דקות.\n\n${brief}`,
+      description: `ליצור קשר בעקבות בקשה לדמו אישי ולסגור מועד לשיחה של כ‑20 דקות.\n\n${brief}`,
       hashivut: 'yellow'
     };
   }

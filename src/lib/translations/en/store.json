@@ -78,6 +78,10 @@
   "copy": "Copy",
   "copied": "Copied",
   "facts": {
+    "place": {
+      "title": "Where it goes",
+      "text": "Once the rikma agrees, it is part of the rikma’s menu, under “{{door}}”."
+    },
     "code": {
       "title": "The code",
       "text": "Reviewed by us, and runs on 1lev1’s servers."
@@ -141,6 +145,41 @@
     "signIn": "Sign in to register a plugin."
   },
   "p": {
+    "events": {
+      "title": "Events and webinars",
+      "tagline": "A webinar, workshop or meetup: landing page, sign-up and reminders",
+      "about": "The rikma invites people to a webinar, a workshop or an open house. The plugin gives it a landing page, sign-up, email reminders and the way in on the day, and everyone who registers becomes a lead.",
+      "adds": {
+        "page": {
+          "title": "A ready landing page",
+          "text": "Title, agenda, hosts and common questions, at the rikma’s own address."
+        },
+        "signup": {
+          "title": "Sign-up and a waiting list",
+          "text": "Several dates for one event, a number of seats for each, and your own questions in the form."
+        },
+        "reminders": {
+          "title": "Reminders that send themselves",
+          "text": "A confirmation email, a reminder a day before and an hour before, and an email afterwards with the recording."
+        },
+        "room": {
+          "title": "A video room or Zoom",
+          "text": "1lev1’s room, or your own Zoom, Meet or Teams link. Everyone who registers has a personal way in, with no account."
+        },
+        "leads": {
+          "title": "Everyone who registers is a lead",
+          "text": "They land in the rikma’s leads, and only its members see their details."
+        },
+        "decisions": {
+          "title": "The rikma approves before it goes out",
+          "text": "The event goes out in everyone’s name, so the partners agree on it first."
+        }
+      },
+      "meta": {
+        "title": "Events and Webinars: Landing Page and Reminders | 1💗1",
+        "description": "Run a webinar, workshop or open house: a landing page with several dates, sign-up and a waiting list, email reminders and a video room. Everyone who registers becomes a lead."
+      }
+    },
     "promo": {
       "title": "Promo tracker",
       "tagline": "The rikma’s videos and posts, and their numbers over time",

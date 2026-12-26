@@ -96,11 +96,11 @@ const proposeShiftSwap: ActionExecutionHandler = async (params, context, { notif
     { he: 'הוצעה לך החלפת משמרת', en: 'You were offered a shift swap' },
     silence
       ? {
-          he: 'חבר/ה ברקמה מבקש/ת שתיקח/י משמרת שסימנת שאת/ה יכול/ה להגיע אליה. אם לא תגיב/י עד המועד — ההחלפה תתבצע.',
+          he: 'בקשה מהרקמה: לקחת משמרת שסימנת שאפשר לך להגיע אליה. בלי תגובה ממך עד המועד — ההחלפה תתבצע.',
           en: 'A member asks you to take a shift you said you can make. If you do not answer by the deadline, the swap goes ahead.'
         }
       : {
-          he: 'חבר/ה ברקמה מבקש/ת להחליף איתך משמרת. ההחלפה תתבצע רק אם תאשר/י.',
+          he: 'בקשה מהרקמה: להחליף איתך משמרת. ההחלפה תתבצע רק באישור שלך.',
           en: 'A member asks to swap a shift with you. It happens only if you approve.'
         },
     'consent'

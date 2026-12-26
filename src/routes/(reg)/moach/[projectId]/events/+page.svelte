@@ -2,9 +2,12 @@
   /** The rikma's events: webinars, workshops, open meetings (PLAN_EVENTS_WEBINARS §7). */
   import { t, locale } from '$lib/translations';
   import { page } from '$app/state';
+  import { isPluginOn } from '$lib/plugins/toolset';
 
   let { data } = $props();
   let projectId = $derived(page.params.projectId);
+  /** Not added, or put away: what is there is still read and edited, nothing new starts. */
+  let on = $derived(isPluginOn(data.toolset, 'events'));
 
   function fmt(iso, tz) {
     try {
@@ -27,7 +30,7 @@
       <h1 class="text-2xl font-bold">{$t('events.moach.title')}</h1>
       <p class="text-sm text-slate-300 max-w-2xl">{$t('events.moach.intro')}</p>
     </div>
-    {#if data.available}
+    {#if data.available && on}
       <a href={`/moach/${projectId}/events/new`} class="rounded-full px-5 py-2 bg-gold text-black font-bold">
         {$t('events.moach.new')}
       </a>

@@ -1,5 +1,6 @@
 {
   "error": {
+    "coverUnreadable": "No pudimos descargar la imagen, así que no se creó nada. Cámbiala o quítala y publica de nuevo.",
     "priceRequired": "El precio debe ser mayor que cero",
     "nameRejected": "El nombre no pasó la revisión de contenido ({{reasons}})",
     "rikmaMembersOnly": "Solo un miembro de la rikma puede crear un producto en ella",

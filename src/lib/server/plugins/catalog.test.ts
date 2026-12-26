@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyChanges, applyPluginDecision, clearToolsetCache, readToolset } from './installs';
 import { clearCatalogCache, readCatalog } from './catalog';
 import { proposeRikmaToolsConfig } from '../actions/configs/rikmaTools';
+import { STORE_PLUGINS } from '$lib/plugins/builtin';
 import { registerCatalogPluginConfig } from '../actions/configs/pluginCatalog';
 
 /**
@@ -49,8 +50,8 @@ describe('reading', () => {
     clearCatalogCache();
     const set = await readToolset(run, '40');
     expect(set.custom).toEqual([]);
-    // 'promo' is a store plugin nobody added here.
-    expect(set.off).toEqual(['kanban', 'promo']);
+    // The rest are store plugins nobody added here.
+    expect(set.off).toEqual(['kanban', ...STORE_PLUGINS.map((p) => p.key)]);
   });
 });
 

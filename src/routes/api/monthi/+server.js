@@ -9,6 +9,8 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { env } from '$env/dynamic/private';
 import { cycleWindow } from '$lib/recurring/recurringPlan.js';
 import { monthKeyOf, normalizeRows, reconcileMonter } from '$lib/recurring/missionMonths.js';
+import { bestEffort, releaseEngineBookings } from '$lib/server/resources/bookingStore.js';
+import { execFromAdmin } from '$lib/server/archive/exec.js';
 
 function formatDate(date = new Date()) {
   const year = date.toLocaleString('default', { year: 'numeric' });
@@ -397,6 +399,7 @@ async function runRecurringResources(fetchFn, dry) {
         // Past the end date — close the engine so no further cycles open.
         const closeMut = `mutation { updateMashabetahalich(id: "${id}", data: { status_mashab: "closed", finnished: true }) { data { id } } }`;
         await writeAdmin(closeMut, `close ended resource ${id}`, dry);
+        if (!dry) await bestEffort('endedResource', () => releaseEngineBookings(execFromAdmin(SendToAdmin, env.ADMINMONTHER), id));
         continue;
       }
 

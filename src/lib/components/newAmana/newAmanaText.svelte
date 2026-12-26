@@ -1,6 +1,5 @@
 <script >
  // import { Canvas } from '@threlte/core'
-  import Amana3d from './amana3d.svelte';
   let text = 'Hello\nWorld'
   let bevelEnabled = true
   let bevelOffset = 0

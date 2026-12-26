@@ -6,7 +6,7 @@ Command: npx @threlte/gltf@1.0.1 static/3d/11.glb
 <script>
  
   import {spring } from 'svelte/motion'
-  import { CylinderGeometry, Group, SpotLight } from 'three'
+  import { CylinderGeometry } from 'three'
   import { T } from '@threlte/core'
   import { useGltf } from '@threlte/extras'
   import { TextureLoader, MirroredRepeatWrapping } from 'three'
@@ -19,7 +19,21 @@ const geometry = new CylinderGeometry( 5, 5, 0.5, 32 );
     top.set(4)
     setTimeout(top.set(0),3000)
   })*/
-  let {s,fallback, error, children, poz = {z:0, y:0, x:0}, ref = new Group() , fi = $bindable(false), hover = $bindable(false), scrolli = $bindable(false) , ...props} = $props()
+  /**
+   * @typedef {Object} Props
+   * @property {number} [s]
+   * @property {import('svelte').Snippet} [fallback]
+   * @property {import('svelte').Snippet<[{ error: any }]>} [error]
+   * @property {import('svelte').Snippet<[{ ref: any }]>} [children]
+   * @property {{ x: number, y: number, z: number }} [poz]
+   * @property {import('three').Group} [ref]
+   * @property {boolean} [fi]
+   * @property {boolean} [hover]
+   * @property {boolean} [scrolli]
+   */
+
+  /** @type {Props & Record<string, unknown>} */
+  let {s,fallback, error, children, poz = {z:0, y:0, x:0}, ref = $bindable() , fi = $bindable(false), hover = $bindable(false), scrolli = $bindable(false) , ...props} = $props()
 
   const gltf = useGltf('3d/11.glb')
 
@@ -27,14 +41,14 @@ const geometry = new CylinderGeometry( 5, 5, 0.5, 32 );
   $effect(()=>{
     console.log("GLTFFF")
    if(fi == true){
-    top.set(7,{duration:3000})
+    top.set(7)
   }else if(hover == true){
       console.log("true")
-    top.set(1.5,{duration:3000})
+    top.set(1.5)
   }else if(scrolli == true){
-    top.set(0.5,{duration:3000})
+    top.set(0.5)
   }else{
-    top.set(0,{duration:3000})
+    top.set(0)
   }
   })
    let rotationt = 0
@@ -43,7 +57,7 @@ const geometry = new CylinderGeometry( 5, 5, 0.5, 32 );
     let arr2 = new Array(50)
 </script>
 
-<T bind:ref dispose={false} {...props}>
+<T.Group bind:ref dispose={false} {...props}>
   {#await gltf}
   {@render fallback?.()}
   {:then gltf}
@@ -157,4 +171,4 @@ const geometry = new CylinderGeometry( 5, 5, 0.5, 32 );
 {/await}
 
 {@render children?.({ ref })}
-</T>
+</T.Group>

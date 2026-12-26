@@ -237,7 +237,7 @@
     "event": {
       "q": "Comment créer un événement ou un webinaire ?",
       "a": "Chaque événement a sa page, ses inscriptions et ses rappels.",
-      "s1": "Dans le cerveau de la rikma, ouvrez Événements et touchez Nouvel événement.",
+      "s1": "Ajoutez « Événements et webinaires » à la rikma depuis la boutique de modules. Puis, dans le cerveau de la rikma, ouvrez-le sous « Personnes » et touchez Nouvel événement.",
       "s2": "Indiquez un titre, une date et un lieu ou un lien, puis touchez Publier. Parfois, la publication passe d’abord par le consentement de la rikma.",
       "s3": "Partagez la page de l’événement. Les inscrits reçoivent des rappels, et une liste d’attente s’ouvre quand c’est complet.",
       "go": "Vers les événements"

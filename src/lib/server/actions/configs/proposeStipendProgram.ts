@@ -392,7 +392,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
                 en: 'A subsistence stipend was proposed for you'
               },
               body: {
-                he: `הוצע שהרקמה תממן לך ${money(terms.stipendRate, 'he')} לשעה מאושרת${missionHe}, ${budgetHe}. הקלף מראה מה את/ה מקבל/ת ומה זה עושה לחלק שלך. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים.`,
+                he: `הוצע שהרקמה תממן לך ${money(terms.stipendRate, 'he')} לשעה מאושרת${missionHe}, ${budgetHe}. הקלף מראה מה מגיע אליך ומה זה עושה לחלק שלך. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים.`,
                 en: `It was proposed that the rikma funds you at ${money(terms.stipendRate, 'en')} per approved hour${missionEn}, ${budgetEn}. The card shows what you receive and what it does to your share. Approve, open a discussion, or propose different terms.`
               }
             },
@@ -416,11 +416,11 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
             recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
             templates: {
               title: {
-                he: 'הוצעת כמממן/ת של תוכנית מלגות קיום',
+                he: 'הצעה אליך: לממן תוכנית מלגות קיום',
                 en: 'You were named as the funder of a stipend program'
               },
               body: {
-                he: `הוצע שאת/ה תממן/י ${recipientName ? `את ${recipientName}` : 'מלגת קיום'}${missionHe} ב־${money(terms.stipendRate, 'he')} לשעה מאושרת, ${budgetHe}. זו התחייבות לתשלום מכיסך: היא לא תיכנס לתוקף בלי אישור מפורש שלך, גם אם אף אחד אחר לא יגיב. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים.`,
+                he: `הצעה אליך: לממן ${recipientName ? `את ${recipientName}` : 'מלגת קיום'}${missionHe} ב־${money(terms.stipendRate, 'he')} לשעה מאושרת, ${budgetHe}. זו התחייבות לתשלום מכיסך: היא לא תיכנס לתוקף בלי אישור מפורש שלך, גם אם אף אחד אחר לא יגיב. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים.`,
                 en: `You have been proposed as the funder of ${recipientName ? recipientName + '’s' : 'a'} subsistence stipend${missionEn} at ${money(terms.stipendRate, 'en')} per approved hour, ${budgetEn}. This is a commitment to pay out of your own pocket: it cannot take effect without your explicit approval, no matter who else stays silent. Approve, open a discussion, or propose different terms.`
               }
             },

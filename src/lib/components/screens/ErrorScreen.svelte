@@ -75,7 +75,7 @@
 
     <p class="text-gold mt-3 text-lg">
       {isForbidden
-        ? message || tf('auth.errorScreen.forbiddenBody', 'למי שפתח/ה אותו יש החלטה מי רואה אותו.')
+        ? message || tf('auth.errorScreen.forbiddenBody', 'ההרשאה לראות אותו נקבעה כשהוא נפתח.')
         : isUnreachable
         ? tf('auth.errorScreen.unreachableBody', 'הדף קיים, אבל השרת שמאחוריו לא הגיב הפעם. כדאי לנסות שוב בעוד רגע.')
         : isAuth

@@ -225,7 +225,7 @@ describe('/concierge/[id] — the wish’s own facts, never a demo', () => {
   });
 
   it('one proposer, and none, are worded as such', () => {
-    expect(textOf({ proposals: [proposal('1', 'accepted')] })).toContain('התכנית · מציע/ה אחד/ת');
+    expect(textOf({ proposals: [proposal('1', 'accepted')] })).toContain('התכנית · הצעה אחת');
     const none = textOf();
     expect(none).toContain('התכנית');
     expect(none).not.toContain('מציעים');
@@ -290,7 +290,7 @@ describe('/concierge/[id] — negotiating a provider’s terms (C-9)', () => {
       proposals: [countered({ yourTurn: false, signedBy: 'wisher', counters: [{ round: 1, by: 'wisher', amount: 5, price: 640, note: 'התקציב מאפשר חמש שעות' }] })]
     });
     const text = cards(view);
-    expect(text).toContain('ממתין/ה לתשובת הספק/ית');
+    expect(text).toContain('בהמתנה לתשובת הצד המספק');
     expect(text).not.toContain('✓ אישור הגרסה');
     expect(text).not.toContain('✓ בחירה');
     expect(text).toContain('התקציב מאפשר חמש שעות');

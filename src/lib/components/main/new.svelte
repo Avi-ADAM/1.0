@@ -6,14 +6,19 @@ Command: npx @threlte/gltf@1.0.1 static/3d/new.glb
 <script>
   import {spring } from 'svelte/motion'
   import { Group, SpotLight } from 'three'
-  import { T, forwardEventHandlers } from '@threlte/core'
+  import { T } from '@threlte/core'
   import { useGltf } from '@threlte/extras'
   import { TextureLoader, RepeatWrapping, MirroredRepeatWrapping } from 'three'
   import { useLoader } from '@threlte/core'
-  const texture = useLoader(TextureLoader).load('https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png')
-  texture.wrapS = MirroredRepeatWrapping;
-texture.wrapT = 2048;
-texture.center = 0.5,0,5
+  const texture = useLoader(TextureLoader).load('https://res.cloudinary.com/love1/image/upload/v1640020897/cropped-PicsArt_01-28-07.49.25-1_wvt4qz.png', {
+    // The loader hands back a store; the texture itself is only here.
+    transform: (map) => {
+      map.wrapS = MirroredRepeatWrapping;
+      map.wrapT = MirroredRepeatWrapping;
+      map.center.set(0.5, 0.5);
+      return map;
+    }
+  })
  // import { onMount } from 'svelte';
   export let s = 0
  /* onMount(()=>{
@@ -24,25 +29,24 @@ texture.center = 0.5,0,5
 
   const gltf = useGltf('3d/new.glb')
 
-  const component = forwardEventHandlers()
    const top = spring(0)
    export let fi = false, hover = false, scrolli = false
   $: if(fi == true){
-    top.set(7,{duration:3000})
+    top.set(7)
   }else if(hover == true){
       console.log("true")
-    top.set(1.5,{duration:3000})
+    top.set(1.5)
   }else if(scrolli == true){
-    top.set(0.5,{duration:3000})
+    top.set(0.5)
   }else{
-    top.set(0,{duration:3000})
+    top.set(0)
   }
    let rotationt = 0
   export let poz = {z:0, y:0, x:0};
 
     let arr = new Array(100)
 </script>
-<T is={ref} dispose={false} {...$$restProps} bind:this={$component}>
+<T is={ref} dispose={false} {...$$restProps}>
   {#await gltf}
     <slot name="fallback" />
   {:then gltf}

@@ -191,7 +191,26 @@
       "work": "hours worked",
       "resources": "resources with rikmas",
       "mine": "my list of resources",
-      "received": "money received"
+      "received": "money received",
+      "ledger": "loans and blocked dates"
+    },
+    "block": {
+      "open": "Block dates",
+      "resource": "Resource",
+      "from": "From",
+      "until": "Until, including that day",
+      "untilHint": "Leave empty if there is no end date yet.",
+      "note": "Reason",
+      "noteHint": "Only you see it.",
+      "save": "Block these dates",
+      "saving": "Saving…",
+      "close": "Close",
+      "loaned": "{{name}} has the resource on some of these dates. The loan stays as agreed, and blocking does not end it.",
+      "backwards": "The last day is before the first.",
+      "failed": "The dates were not blocked. Try again.",
+      "remove": "Remove the block",
+      "removeFailed": "The block was not removed. Try again.",
+      "key": "Dates you blocked"
     },
     "start": {
       "title": "Your month will show here",

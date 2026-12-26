@@ -11,7 +11,6 @@
 </script>
 
 <svg
-  dir="ltr"
   style="max-width:45vw; max-height:45vw;"
   width="240"
   height="240"

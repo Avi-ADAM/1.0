@@ -5,15 +5,20 @@
  * monthly cycle until its end date passes or the responsible user marks it done.
  * This action closes the engine: status_mashab → 'closed' and finnished → true,
  * so /api/monthi stops opening new cycles and the card is archived.
+ *
+ * It is the holder's alone: stopping is a "no" on one's own commitment. Any other
+ * member proposes the end instead (`proposeObjectArchive`, which the card opens for
+ * them), and the holder answers it.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
-import { bestEffort, releaseBookings } from '$lib/server/resources/bookingStore.js';
+import { bestEffort, releaseEngineBookings } from '$lib/server/resources/bookingStore.js';
+import { holdsEngine } from '$lib/server/resources/bookingAccess.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const markResourceDoneHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
-  const { mashabetahalichId, spId, projectId } = params;
+  const { mashabetahalichId } = params;
 
   await strapi.execute(
     'mrUpdateMashabetahalich',
@@ -25,11 +30,10 @@ const markResourceDoneHandler: ActionExecutionHandler = async (params, context, 
   // Closing the engine used to be the whole story, and that is the bug: the
   // resource stayed `panui: false` forever, so a projector lent once was never
   // offered to anyone again. Releasing the bookings recomputes availability
-  // from the ledger, which is what actually hands the resource back.
+  // from the ledger, which is what actually hands the resource back. Which
+  // resource it is comes from the engine's own cycles, never from the caller.
   const released = await bestEffort('markResourceDone', () =>
-    spId
-      ? releaseBookings(execFromContext(context), { spId, projectId: projectId ?? null })
-      : Promise.resolve([])
+    releaseEngineBookings(execFromContext(context), mashabetahalichId)
   );
 
   return {
@@ -40,17 +44,12 @@ const markResourceDoneHandler: ActionExecutionHandler = async (params, context, 
 
 export const markResourceDoneConfig: ActionConfig = {
   key: 'markResourceDone',
-  description: 'Close a recurring resource engine (mashabetahalich): stops monthly cycles and archives it',
+  description: 'The holder ends their own recurring resource (mashabetahalich): stops monthly cycles and archives it',
   graphqlOperation: markResourceDoneHandler,
 
   paramSchema: {
     mashabetahalichId: { type: 'string', required: true, description: 'ID of the mashabetahalich engine to close' },
-    projectId: { type: 'string', required: true, description: 'Project ID (auth check)' },
-    spId: {
-      type: 'string',
-      required: false,
-      description: 'The held resource, so its bookings are released and it becomes available again',
-    },
+    projectId: { type: 'string', required: true, description: 'The rikma the engine belongs to (auth check)' },
   },
 
   authRules: [
@@ -60,6 +59,9 @@ export const markResourceDoneConfig: ActionConfig = {
       config: { projectIdParam: 'projectId' },
       errorMessage: 'Must be a project member to close a recurring resource',
     },
+    // Membership says nothing about this engine: it has to be this rikma's, and
+    // the one ending it has to be the one who carries it.
+    { type: 'custom', config: { checkFunction: holdsEngine } },
   ],
 
   notification: {

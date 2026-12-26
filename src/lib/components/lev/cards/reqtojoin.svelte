@@ -17,6 +17,7 @@
   import { baseAfterRound } from '$lib/missions/riskRate';
   import OpeningMessageQuote from '$lib/components/candidacy/OpeningMessageQuote.svelte';
   import RequirementCompare from '$lib/components/candidacy/RequirementCompare.svelte';
+  import GoldenMeetingLink from '$lib/components/meetings/GoldenMeetingLink.svelte';
   /**
    * @typedef {Object} Props
    * @property {boolean} [low]
@@ -64,6 +65,7 @@
    * @property {(() => void) | null} [onDismiss] - fully dismiss a self-nominated proposal
    * @property {any} [openMid] - the offer this vote is about
    * @property {string | null} [openingMessage] - what the candidate wrote with the request
+   * @property {string|number|null} [candidateId] - the candidate's user id (golden meeting with them)
    */
 
   /** @type {Props} */
@@ -114,7 +116,9 @@
     onDismiss = null,
     // The offer this vote is about — its past months are read from there.
     openMid = null,
-    openingMessage = null
+    openingMessage = null,
+    // The candidate's user id — opens a golden meeting with them.
+    candidateId = null
   } = $props();
   let user_1s = $derived.by(() => {
     return getProjectData(projectId, 'us') || [];
@@ -217,31 +221,45 @@
     class="bg-white dark:bg-slate-800 transition-all-300 p-4 flex-1 overflow-y-auto d space-y-4"
   >
     <div class="space-y-3">
-      <!-- User Info — clicking opens the candidate's profile modal -->
-      <button
-        type="button"
-        class="flex items-center gap-3 w-full text-start bg-gray-50 dark:bg-gray-700/50 p-3 rounded-xl border-0 cursor-pointer group"
-        onclick={(e) => {
-          e.stopPropagation();
-          onUser?.();
-        }}
-      >
-        <img
-          class="w-12 h-12 rounded-full object-cover border-2 border-barbi/20"
-          src={src.length > 0
-            ? src
-            : 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png'}
-          alt={useraplyname}
-        />
-        <div>
-          <div class="text-[20px] text-gray-500 uppercase">
-            {$trans('lev.reqtojoin.requester')}
+      <!-- User Info — clicking opens the candidate's profile modal. The golden
+           meeting is a link of its own, so it sits beside the button, not in it. -->
+      <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+        <button
+          type="button"
+          class="flex items-center gap-3 w-full text-start bg-transparent p-3 rounded-xl border-0 cursor-pointer group"
+          onclick={(e) => {
+            e.stopPropagation();
+            onUser?.();
+          }}
+        >
+          <img
+            class="w-12 h-12 rounded-full object-cover border-2 border-barbi/20"
+            src={src.length > 0
+              ? src
+              : 'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png'}
+            alt={useraplyname}
+          />
+          <div>
+            <div class="text-[20px] text-gray-500 uppercase">
+              {$trans('lev.reqtojoin.requester')}
+            </div>
+            <div class="font-bold text-gray-800 dark:text-gray-200 group-hover:text-barbi underline-offset-2 group-hover:underline">
+              {useraplyname}
+            </div>
           </div>
-          <div class="font-bold text-gray-800 dark:text-gray-200 group-hover:text-barbi underline-offset-2 group-hover:underline">
-            {useraplyname}
+        </button>
+        {#if candidateId}
+          <!-- Lined up under the name. Empty (and gone) for the candidate themselves. -->
+          <div class="-mt-2 ps-[4.5rem] pe-3 pb-3 empty:hidden">
+            <GoldenMeetingLink
+              compact
+              withIds={[candidateId]}
+              title={`${openmissionName ?? ''} · ${useraplyname ?? ''}`}
+              label={$trans('common.goldenMeeting.withCandidate')}
+            />
           </div>
-        </div>
-      </button>
+        {/if}
+      </div>
 
       <OpeningMessageQuote text={openingMessage} name={useraplyname} onReply={onChat ? tochat : undefined} />
 

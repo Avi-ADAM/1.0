@@ -11,9 +11,12 @@
   import { executeAction } from '$lib/client/actionClient';
   import { EVENT_KINDS, MAX_FORM_FIELDS } from '$lib/events/model';
   import { newSessionKey } from '$lib/events/validate';
+  import { isPluginOn } from '$lib/plugins/toolset';
 
   let { data } = $props();
   let projectId = $derived(page.params.projectId);
+  /** Not added, or put away: what is there is still edited, nothing new goes out. */
+  let on = $derived(isPluginOn(data.toolset, 'events'));
 
   const browserTz = () => {
     try {
@@ -430,7 +433,7 @@
 
   <div class="flex flex-wrap gap-3 sticky bottom-4">
     <button type="button" class="btn" disabled={busy || locked} onclick={save}>{$t('events.editor.save')}</button>
-    {#if status === 'draft' || status === 'closed' || data.isNew}
+    {#if on && (status === 'draft' || status === 'closed' || data.isNew)}
       <button type="button" class="btn btn-gold" disabled={busy || locked} onclick={publish}>{$t('events.editor.publish')}</button>
     {/if}
   </div>

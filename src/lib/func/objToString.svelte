@@ -15,7 +15,7 @@
         str += `${p}:"${val}"\n`;
     } else if (typeof(val) == "number" || typeof(val) =="boolean") {
         str += `${p}:${val}\n`;
-    } else if (typeof(val) == 'null'|| typeof(val) ==="object"){
+    } else if (typeof(val) ==="object"){
       str += `${p}:${val?.data ? '"'+ val?.data?.id + '"': val}\n`;
 
     }else{

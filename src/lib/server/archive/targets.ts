@@ -6,6 +6,8 @@
  * the shape the proposal validator, the card and the applier all consume.
  */
 
+import { calcDeadlineMs } from '$lib/server/actions/configs/actionUtils.js';
+import { cycleWindowIso } from '$lib/recurring/recurringPlan.js';
 import { run, type Exec } from './gql.js';
 import type { RateRow } from '$lib/timers/rate.js';
 
@@ -147,7 +149,7 @@ const QUERIES: Record<TargetKind, (id: string) => string> = {
   resourceInProgress: (id) => `{ mashabetahalich(id: ${id}) { data { id attributes {
     name lifecycle archiveEffectiveFrom dormancyDays updatedAt
     howmanyhoursalready hoursassigned perhour finnished
-    recurring cycleSize end
+    recurring cycleSize kindOf start end
     users_permissions_user { data { id } }
     mashaabim { data { id } }
     maaps(filters: { archived: { ne: true } }) { data { id attributes { quantityDelivered } } }
@@ -179,6 +181,25 @@ function firstId(node: any): string | null {
   const d = node?.data;
   if (Array.isArray(d)) return d.length ? String(d[0].id) : null;
   return d?.id ? String(d.id) : null;
+}
+
+/**
+ * The day a recurring resource can end without cutting a cycle in the middle: the
+ * end of the cycle in which a proposal opened now runs out of time to be answered.
+ * An earlier one would pass before silence completes it, with the next cycle
+ * already open. The resource's own end date comes first when it is sooner.
+ */
+function resourceCycleEnd(a: any, restime: string | null): string | null {
+  const end: string | null = a.end ?? null;
+  if (!a.recurring) return end;
+  const answered = new Date(Date.now() + calcDeadlineMs(restime ?? 'feh'));
+  const { cycleEnd } = cycleWindowIso(
+    a.kindOf === 'yearly' ? 'year' : 'month',
+    a.start ? new Date(a.start) : answered,
+    a.cycleSize,
+    answered,
+  );
+  return end && new Date(end) < new Date(cycleEnd) ? end : cycleEnd;
 }
 
 /**
@@ -232,7 +253,10 @@ export async function fetchTarget(
     openMissionId: firstId(a.open_missions),
     missionId: firstId(a.mission ?? a.mashaabim),
     recurring: !!a.recurring,
-    cycleEnd: a.end ?? a.sqadualedf ?? a.finnishDate ?? null,
+    cycleEnd:
+      kind === 'resourceInProgress'
+        ? resourceCycleEnd(a, pa.restime ?? null)
+        : a.end ?? a.sqadualedf ?? a.finnishDate ?? null,
     openOfferIds: ids(openOffers),
     // A cycle with nothing delivered is one the rikma has not received; a
     // waive settlement archives exactly those.

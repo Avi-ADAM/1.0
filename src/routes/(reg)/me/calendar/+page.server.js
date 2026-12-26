@@ -4,6 +4,8 @@ import { buildIncomeSeries } from '$lib/income/buildIncomeSeries.js';
 import { toPayout } from '$lib/income/payout.js';
 import { readResourceValue, readWork } from '$lib/me/activity.js';
 import { bookingsFromLegacy, resourcesFromSps, withOwnResources } from '$lib/resources/bookingsFromLegacy.js';
+import { ledgerNodes, withLedger } from '$lib/resources/ledgerView.js';
+import { bookingsEnabled } from '$lib/server/resources/bookingStore.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
 /**
@@ -29,7 +31,7 @@ export async function load({ locals, fetch, depends }) {
   /** @type {string[]} */
   const failed = [];
   /**
-   * @param {'work' | 'resources' | 'mine' | 'received'} part
+   * @param {'work' | 'resources' | 'mine' | 'received' | 'ledger'} part
    * @param {string} queId
    * @param {Record<string, string>} vars
    */
@@ -47,11 +49,13 @@ export async function load({ locals, fetch, depends }) {
   };
 
   const id = String(uid);
-  const [timers, occupancy, mine, income] = await Promise.all([
+  const ledgerOn = bookingsEnabled();
+  const [timers, occupancy, mine, income, ledger] = await Promise.all([
     read('work', '37getUserTimers', { id }),
     read('resources', '309myResourceOccupancy', { uid: id }),
     read('mine', '308myResourcesViaUser', { uid: id }),
-    read('received', '307myIncomeHistory', { uid: id })
+    read('received', '307myIncomeHistory', { uid: id }),
+    ledgerOn ? read('ledger', '501myResourceBookings', { uid: id }) : null
   ]);
 
   const resources = resourcesFromSps({ usersPermissionsUser: { data: { attributes: mine } } });
@@ -59,7 +63,10 @@ export async function load({ locals, fetch, depends }) {
     failed,
     work: readWork(timers),
     entries: readResourceValue(occupancy),
-    bookings: withOwnResources(bookingsFromLegacy(occupancy ?? {}), resources),
+    bookings: withLedger(withOwnResources(bookingsFromLegacy(occupancy ?? {}), resources), ledgerNodes(ledger), occupancy),
+    /** Dates can be blocked only where they would be written down. */
+    canBlock: ledgerOn,
+    uid: id,
     resources,
     /** Money that arrived, per currency and month: the income page's own figures. */
     received: buildIncomeSeries((income?.halukasres?.data ?? []).map(toPayout), []).series.map((s) => ({

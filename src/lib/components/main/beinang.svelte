@@ -2,7 +2,7 @@
   import { userName } from '../../stores/store.js';
   import { show } from '../registration/store-show.js';
   import  Hello  from '../registration/hello.svelte'
-   import { goto, prefetch } from '$app/navigation';
+   import { goto } from '$app/navigation';
   import { locale, isRtl } from '$lib/translations';
 
   import {

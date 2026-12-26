@@ -246,12 +246,12 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
             idL: context.userId,
             da: now,
             mes: auto
-              ? `הצעת המתנדב/ת למשימה "${missionName}" אושרה אוטומטית — לא נענתה בזמן שנקבע למשאלה.`
+              ? `הצעת ההתנדבות למשימה "${missionName}" אושרה אוטומטית — לא נענתה בזמן שנקבע למשאלה.`
               : joint
                 ? `הצד המזמין בחר בהצעה למשימה "${missionName}".`
               : note
-                ? `בחרתי מתנדב/ת למשימה "${missionName}". ${note}`
-                : `בחרתי מתנדב/ת למשימה "${missionName}".`
+                ? `בחרתי הצעת התנדבות למשימה "${missionName}". ${note}`
+                : `בחרתי הצעת התנדבות למשימה "${missionName}".`
           },
           context.jwt,
           context.fetch
@@ -305,7 +305,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
             templates: {
               title: { he: 'הצעה אושרה בשתיקה', en: 'An offer was approved by silence', ar: 'تمت الموافقة على عرض بالصمت' },
               body: {
-                he: `לא השבת להצעת מתנדב/ת למשימה "${missionName}" בזמן שנקבע למשאלה, ולכן היא אושרה אוטומטית.`,
+                he: `לא השבת להצעת ההתנדבות למשימה "${missionName}" בזמן שנקבע למשאלה, ולכן היא אושרה אוטומטית.`,
                 en: `You did not answer a volunteer's offer for "${missionName}" within the pace set for the wish, so it was approved automatically.`,
                 ar: `لم تردّوا على عرض متطوّع لمهمة "${missionName}" ضمن الوقت المحدد للأمنية، لذلك تمت الموافقة عليه تلقائياً.`
               }

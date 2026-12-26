@@ -592,7 +592,8 @@ async function handleRequest({ event, resolve }) {
   const signIn = guestLoginPath({
     routeId: event.route?.id,
     tok: event.locals.tok,
-    pathname: event.url.pathname
+    pathname: event.url.pathname,
+    search: event.url.search
   });
   if (signIn) redirect(303, signIn);
 
