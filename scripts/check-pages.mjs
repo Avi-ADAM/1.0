@@ -122,7 +122,7 @@ async function checkInBrowser(browser, { path, sees }) {
   page.on('pageerror', (e) => fail(path, `threw "${String(e.stack ?? e).split('\n').slice(0, 3).join(' | ')}"`));
   try {
     await page.goto(base + path, { waitUntil: 'load' });
-    await page.waitForSelector(sees, { state: 'attached', timeout: 15_000 });
+    await page.waitForSelector(sees, { state: 'attached', timeout: 30_000 });
     await page.waitForTimeout(3000);
   } catch (e) {
     fail(path, e.message.split('\n')[0]);
@@ -140,10 +140,8 @@ try {
   await Promise.all([...PAGES.map((p) => checkHead(p.path)), ...CARDS.map(checkCard)]);
   // CI machines have no GPU, so WebGL is drawn in software.
   browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const queue = [...PAGES];
-  await Promise.all([1, 2, 3].map(async () => {
-    for (let p = queue.shift(); p; p = queue.shift()) await checkInBrowser(browser, p);
-  }));
+  // One at a time: a 3D scene takes all of a machine without a GPU.
+  for (const p of PAGES) await checkInBrowser(browser, p);
 } catch (e) {
   problems.push(e.message);
 } finally {
