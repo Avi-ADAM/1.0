@@ -27,7 +27,7 @@ import { updateResourceRequestConfig } from './updateResourceRequest';
 const TABLES = [
   'plugin::users-permissions.user',
   'plugin::upload.file',
-  ...['project', 'sp', 'matanot', 'mashaabim', 'open-mashaabim'].map((name) => `api::${name}.${name}`)
+  ...['project', 'sp', 'matanot', 'mashaabim', 'open-mashaabim', 'open-mission', 'match-suggestion'].map((name) => `api::${name}.${name}`)
 ];
 
 async function world() {
@@ -57,10 +57,14 @@ async function world() {
 
   const owner = await person('owner');
   const other = await person('other');
+  const outsider = await person('outsider');
   const publishedAt = new Date().toISOString();
   // Both are members, so only the ownership of the Sp can be what refuses.
   const rikma = await make('Project', { publishedAt, projectName: 'garden', user_1s: [owner, other] });
   const van = await make('Sp', { publishedAt, name: 'van', kindOf: 'total', price: 100, users_permissions_user: owner });
+  const bike = await make('Sp', { publishedAt, name: 'bike', kindOf: 'total', users_permissions_user: outsider });
+  const need = await make('OpenMashaabim', { publishedAt, name: 'a bike', project: rikma });
+  await make('MatchSuggestion', { kind: 'resource', status: 'new', user: outsider, open_mashaabim: need });
   const orphan = await make('Sp', { publishedAt, name: 'nobody’s', kindOf: 'total' });
 
   const strapi = {
@@ -95,7 +99,7 @@ async function world() {
     const { users_permissions_user, ...rest } = r.data.sp.data.attributes;
     return { ...rest, owner: String(users_permissions_user.data?.id ?? '') };
   };
-  return { owner, other, rikma, van, orphan, writes, act, allowed, sp };
+  return { owner, other, outsider, rikma, van, bike, need, orphan, answer, writes, act, allowed, sp };
 }
 
 let w: Awaited<ReturnType<typeof world>>;
@@ -141,6 +145,26 @@ describe('publishUserResourceAsProduct', () => {
   it('already refused another member, before any write', async () => {
     await expect(w.act(publishUserResourceAsProductConfig, w.other, { spId: w.van, offerScope: 'both' })).rejects.toThrow(/owner/);
     expect(w.writes).toEqual([]);
+  });
+});
+
+describe('declineSpForMashaabim', () => {
+  const declined = async (id: string) =>
+    (await w.answer(`{ sp(id: "${id}") { data { attributes { declinedm { data { id } } } } } }`)).data.sp.data.attributes.declinedm.data?.id ?? null;
+  const suggestion = async () => (await w.answer(`{ matchSuggestions { data { attributes { status } } } }`)).data.matchSuggestions.data[0].attributes.status;
+  const pass = (spId: string) => ({ spId, openMashaabimId: w.need, projectId: w.rikma });
+
+  it('a holder who is not in the rikma passes on a need suggested for their resource', async () => {
+    expect(await w.act(declineSpForMashaabimConfig, w.outsider, pass(w.bike))).toEqual({ refused: false });
+    expect(await declined(w.bike)).toBe(w.need);
+    expect(await suggestion()).toBe('dismissed');
+  });
+
+  it('a member of the rikma cannot pass for them, and nothing is written', async () => {
+    expect(await w.act(declineSpForMashaabimConfig, w.other, pass(w.bike))).toMatchObject({ refused: true });
+    expect(w.writes).toEqual([]);
+    expect(await declined(w.bike)).toBeNull();
+    expect(await suggestion()).toBe('new');
   });
 });
 
