@@ -1,6 +1,7 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { ownsResourceIn } from '$lib/server/resources/bookingAccess.js';
 
 const handler: ActionExecutionHandler = async (params, context) => {
   const { id, name, descrip, kindOf, hm, spnot, price, myp, linkto, sdate, fdate } = params;
@@ -56,7 +57,10 @@ export const updateResourceRequestConfig: ActionConfig = {
     sdate:   { type: 'string',  required: false, description: 'Start date (ISO)' },
     fdate:   { type: 'string',  required: false, description: 'End date (ISO)' }
   },
-  authRules: [{ type: 'jwt', errorMessage: 'You must be logged in to update resources' }],
+  authRules: [
+    { type: 'jwt', errorMessage: 'You must be logged in to update resources' },
+    { type: 'custom', config: { checkFunction: ownsResourceIn('id') } }
+  ],
   updateStrategy: { type: 'none' },
 
   realtime: {

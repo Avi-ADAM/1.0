@@ -11,6 +11,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { dismissSuggestion } from '$lib/server/matching/engine';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const declineSpForMashaabimHandler: ActionExecutionHandler = async (
@@ -60,6 +61,8 @@ export const declineSpForMashaabimConfig: ActionConfig = {
       config: { projectIdParam: 'projectId' },
       errorMessage: 'Must be a project member to decline a resource suggestion',
     },
+    // The card sends the caller's own Sp; membership says nothing about whose it is.
+    { type: 'custom', config: { checkFunction: ownsResource } },
   ],
 
   updateStrategy: { type: 'none' },

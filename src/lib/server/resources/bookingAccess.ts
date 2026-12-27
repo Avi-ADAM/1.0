@@ -277,11 +277,21 @@ type Rule = (userId: string, params: Record<string, any>, context: ActionContext
 const allow: AuthorizationResult = { authorized: true };
 const deny = (reason: string): AuthorizationResult => ({ authorized: false, reason });
 
+/**
+ * The holder of the resource named by `param`. Strapi holds no line of its own here: any
+ * member's token may write any Sp, so an action that writes or offers one by id needs this.
+ * `optional` is for an action that makes a new resource when none is named.
+ */
+export const ownsResourceIn =
+  (param: string, { optional = false } = {}): Rule =>
+  async (userId, params, context) => {
+    if (optional && !params[param]) return allow;
+    const owner = await resourceOwner(execFromContext(context), params[param]);
+    return same(owner, userId) ? allow : deny('Only the holder of this resource can do this');
+  };
+
 /** The holder of the resource named by `spId`. */
-export const ownsResource: Rule = async (userId, params, context) => {
-  const owner = await resourceOwner(execFromContext(context), params.spId);
-  return same(owner, userId) ? allow : deny('Only the holder of this resource can do this');
-};
+export const ownsResource: Rule = ownsResourceIn('spId');
 
 /** The holder of the resource a booking sits on. */
 export const ownsBookedResource: Rule = async (userId, params, context) => {

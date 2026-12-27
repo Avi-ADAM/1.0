@@ -35,6 +35,7 @@ import { bestEffort } from '$lib/server/resources/bookingStore.js';
 import { openGrantBooking } from '$lib/server/resources/grantBooking.js';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { cycleValue, resourceValue, standingPrice } from '$lib/resources/value';
+import { ownsResourceIn } from '$lib/server/resources/bookingAccess.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
 
@@ -1081,7 +1082,8 @@ export const createResourceAction: ActionConfig = {
         projectIdParam: 'projectId'
       },
       errorMessage: 'You must be a member of this project to create resources'
-    }
+    },
+    { type: 'custom', config: { checkFunction: ownsResourceIn('existingSpId', { optional: true }) } }
   ],
   
   // Notifications are sent from the handler itself (case-specific: pmash vote
