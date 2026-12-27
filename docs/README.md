@@ -173,6 +173,7 @@
 | [PLAN_AGREEMENT_LAYER](./tbd/PLAN_AGREEMENT_LAYER.md) | **כיוון:** 1lev1 כתשתית להסכמות שכלים וסוכנים אחרים מתחברים אליה. חיבור האתרים (`question`) הוא הצעד הראשון שבנוי; חסר אותו דבר בין שני אנשים בלי רקמה. ההיסטוריה של אדם היא מה שאי אפשר להעתיק, ורואה אותה רק מי שעומד לסגור איתו |
 | [PLAN_SELLER_LEADS](./tbd/PLAN_SELLER_LEADS.md) | מוכר יחיד: מוצר אישי, השארת פרטים בלי חשבון, ורישום מכירה ידני. הרקמה של מוכר יחיד ממותגת ומוצגת על הפרופיל |
 | [PLAN_AUTO_RECEIPTS](./tbd/PLAN_AUTO_RECEIPTS.md) | קבלה יוצאת מתוכנת החשבוניות כשנרשמת מכירה, בלי סוכן פעיל. מחכה לבחירת תוכנה |
+| [PLAN_MCP_EVENTS](./tbd/PLAN_MCP_EVENTS.md) | הסוכן של החבר מתעורר כשמשהו מחכה לו או כשהשעון עומד להיגמר (MCP Events, בטא). פיילוט poll מאחורי `MCP_EVENTS` |
 | [PLAN_MASTRA_NEXT](./tbd/PLAN_MASTRA_NEXT.md) | אישור אדם לכלים שכותבים, streaming בצ׳אט, evals בעברית ובערבית |
 | [PLAN_VIDEO_GALLERY](./tbd/PLAN_VIDEO_GALLERY.md) | עמוד `/videos` מעל יוטיוב |
 | [PLAN_SERIES_RIKMA](./tbd/PLAN_SERIES_RIKMA.md) | סדרה כרקמה: שווי שעה במו"מ, זכויות, חלוקה לפי יצירה |
