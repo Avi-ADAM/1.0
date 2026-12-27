@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-12-24
+> Last updated: 2026-12-27
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -23,7 +23,7 @@ import type { StrapiEntity, StrapiCollection, StrapiMedia } from '$lib/types/str
 
 ---
 
-## 🏗️ Content Type Entities (155)
+## 🏗️ Content Type Entities (162)
 
 These are the main content types in the Strapi backend.
 
@@ -87,6 +87,110 @@ These are the main content types in the Strapi backend.
 | `testedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `userId` | `Scalars['String']['output']` |
+
+### AmanaAnswer
+| Field | Type |
+|-------|------|
+| `because` | `Maybe<Enum_Amanaanswer_Because>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `hear` | `Maybe<Scalars['Boolean']['output']>` |
+| `intention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `key` | `Scalars['String']['output']` |
+| `lang` | `Maybe<Scalars['String']['output']>` |
+| `place` | `Maybe<CuntryEntityResponse>` |
+| `proposal` | `Maybe<AmanaProposalEntityResponse>` |
+| `say` | `Maybe<Scalars['Boolean']['output']>` |
+| `saying` | `Maybe<AmanaSayingEntityResponse>` |
+| `stop` | `Maybe<Scalars['String']['output']>` |
+| `text` | `Maybe<AmanaTextEntityResponse>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `voter` | `Scalars['String']['output']` |
+
+### AmanaIntention
+| Field | Type |
+|-------|------|
+| `clause` | `Maybe<Scalars['Int']['output']>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `key` | `Scalars['String']['output']` |
+| `note` | `Maybe<Scalars['String']['output']>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+
+### AmanaProposal
+| Field | Type |
+|-------|------|
+| `author` | `Maybe<Scalars['String']['output']>` |
+| `base` | `Maybe<AmanaVersionEntityResponse>` |
+| `candidateText` | `Maybe<AmanaTextEntityResponse>` |
+| `candidateVersion` | `Maybe<AmanaVersionEntityResponse>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `decidedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `intention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `kind` | `Enum_Amanaproposal_Kind` |
+| `lang` | `Scalars['String']['output']` |
+| `part` | `Maybe<Scalars['String']['output']>` |
+| `sameMeaning` | `Scalars['Boolean']['output']` |
+| `state` | `Enum_Amanaproposal_State` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `words` | `Maybe<Scalars['String']['output']>` |
+
+### AmanaSaying
+| Field | Type |
+|-------|------|
+| `about` | `Maybe<AmanaIntentionRelationResponseCollection>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `disagrees` | `Maybe<AmanaIntentionRelationResponseCollection>` |
+| `key` | `Scalars['String']['output']` |
+| `kind` | `Enum_Amanasaying_Kind` |
+| `lang` | `Scalars['String']['output']` |
+| `original` | `Maybe<AmanaSayingEntityResponse>` |
+| `source` | `Maybe<Scalars['String']['output']>` |
+| `sourceCheckedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `sourceUrl` | `Maybe<Scalars['String']['output']>` |
+| `state` | `Enum_Amanasaying_State` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `words` | `Scalars['String']['output']` |
+
+### AmanaSignature
+| Field | Type |
+|-------|------|
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `endedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `endedBy` | `Maybe<Enum_Amanasignature_Endedby>` |
+| `key` | `Scalars['String']['output']` |
+| `name` | `Scalars['String']['output']` |
+| `saying` | `Maybe<AmanaSayingEntityResponse>` |
+| `signedAt` | `Scalars['DateTime']['output']` |
+| `signedBy` | `Maybe<Scalars['String']['output']>` |
+| `signer` | `Maybe<ChezinEntityResponse>` |
+| `text` | `Maybe<AmanaTextEntityResponse>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+
+### AmanaText
+| Field | Type |
+|-------|------|
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `key` | `Scalars['String']['output']` |
+| `lang` | `Scalars['String']['output']` |
+| `lockedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `parts` | `Scalars['JSON']['output']` |
+| `source` | `Enum_Amanatext_Source` |
+| `state` | `Enum_Amanatext_State` |
+| `text` | `Scalars['String']['output']` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `version` | `Maybe<AmanaVersionEntityResponse>` |
+
+### AmanaVersion
+| Field | Type |
+|-------|------|
+| `clause` | `Scalars['Int']['output']` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `intentions` | `Maybe<AmanaIntentionRelationResponseCollection>` |
+| `key` | `Scalars['String']['output']` |
+| `lockedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `number` | `Maybe<Scalars['Int']['output']>` |
+| `previous` | `Maybe<AmanaVersionEntityResponse>` |
+| `state` | `Enum_Amanaversion_State` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 
 ### ApiKey
 | Field | Type |
@@ -1406,6 +1510,13 @@ These are the main content types in the Strapi backend.
 | `createActLocalization` | `Maybe<ActEntityResponse>` |
 | `createActt` | `Maybe<ActtEntityResponse>` |
 | `createAiKey` | `Maybe<AiKeyEntityResponse>` |
+| `createAmanaAnswer` | `Maybe<AmanaAnswerEntityResponse>` |
+| `createAmanaIntention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `createAmanaProposal` | `Maybe<AmanaProposalEntityResponse>` |
+| `createAmanaSaying` | `Maybe<AmanaSayingEntityResponse>` |
+| `createAmanaSignature` | `Maybe<AmanaSignatureEntityResponse>` |
+| `createAmanaText` | `Maybe<AmanaTextEntityResponse>` |
+| `createAmanaVersion` | `Maybe<AmanaVersionEntityResponse>` |
 | `createApiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `createArgument` | `Maybe<ArgumentEntityResponse>` |
 | `createAsk` | `Maybe<AskEntityResponse>` |
@@ -1578,6 +1689,13 @@ These are the main content types in the Strapi backend.
 | `deleteAct` | `Maybe<ActEntityResponse>` |
 | `deleteActt` | `Maybe<ActtEntityResponse>` |
 | `deleteAiKey` | `Maybe<AiKeyEntityResponse>` |
+| `deleteAmanaAnswer` | `Maybe<AmanaAnswerEntityResponse>` |
+| `deleteAmanaIntention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `deleteAmanaProposal` | `Maybe<AmanaProposalEntityResponse>` |
+| `deleteAmanaSaying` | `Maybe<AmanaSayingEntityResponse>` |
+| `deleteAmanaSignature` | `Maybe<AmanaSignatureEntityResponse>` |
+| `deleteAmanaText` | `Maybe<AmanaTextEntityResponse>` |
+| `deleteAmanaVersion` | `Maybe<AmanaVersionEntityResponse>` |
 | `deleteApiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `deleteArgument` | `Maybe<ArgumentEntityResponse>` |
 | `deleteAsk` | `Maybe<AskEntityResponse>` |
@@ -1726,6 +1844,13 @@ These are the main content types in the Strapi backend.
 | `updateAct` | `Maybe<ActEntityResponse>` |
 | `updateActt` | `Maybe<ActtEntityResponse>` |
 | `updateAiKey` | `Maybe<AiKeyEntityResponse>` |
+| `updateAmanaAnswer` | `Maybe<AmanaAnswerEntityResponse>` |
+| `updateAmanaIntention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `updateAmanaProposal` | `Maybe<AmanaProposalEntityResponse>` |
+| `updateAmanaSaying` | `Maybe<AmanaSayingEntityResponse>` |
+| `updateAmanaSignature` | `Maybe<AmanaSignatureEntityResponse>` |
+| `updateAmanaText` | `Maybe<AmanaTextEntityResponse>` |
+| `updateAmanaVersion` | `Maybe<AmanaVersionEntityResponse>` |
 | `updateApiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `updateArgument` | `Maybe<ArgumentEntityResponse>` |
 | `updateAsk` | `Maybe<AskEntityResponse>` |
@@ -2824,6 +2949,20 @@ These are the main content types in the Strapi backend.
 | `actts` | `Maybe<ActtEntityResponseCollection>` |
 | `aiKey` | `Maybe<AiKeyEntityResponse>` |
 | `aiKeys` | `Maybe<AiKeyEntityResponseCollection>` |
+| `amanaAnswer` | `Maybe<AmanaAnswerEntityResponse>` |
+| `amanaAnswers` | `Maybe<AmanaAnswerEntityResponseCollection>` |
+| `amanaIntention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `amanaIntentions` | `Maybe<AmanaIntentionEntityResponseCollection>` |
+| `amanaProposal` | `Maybe<AmanaProposalEntityResponse>` |
+| `amanaProposals` | `Maybe<AmanaProposalEntityResponseCollection>` |
+| `amanaSaying` | `Maybe<AmanaSayingEntityResponse>` |
+| `amanaSayings` | `Maybe<AmanaSayingEntityResponseCollection>` |
+| `amanaSignature` | `Maybe<AmanaSignatureEntityResponse>` |
+| `amanaSignatures` | `Maybe<AmanaSignatureEntityResponseCollection>` |
+| `amanaText` | `Maybe<AmanaTextEntityResponse>` |
+| `amanaTexts` | `Maybe<AmanaTextEntityResponseCollection>` |
+| `amanaVersion` | `Maybe<AmanaVersionEntityResponse>` |
+| `amanaVersions` | `Maybe<AmanaVersionEntityResponseCollection>` |
 | `apiKey` | `Maybe<ApiKeyEntityResponse>` |
 | `apiKeys` | `Maybe<ApiKeyEntityResponseCollection>` |
 | `argument` | `Maybe<ArgumentEntityResponse>` |
@@ -3662,6 +3801,8 @@ These are the main content types in the Strapi backend.
 ### SiteReport
 | Field | Type |
 |-------|------|
+| `context` | `Maybe<Scalars['JSON']['output']>` |
+| `contextUntil` | `Maybe<Scalars['DateTime']['output']>` |
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `description` | `Maybe<Scalars['String']['output']>` |
 | `lang` | `Maybe<Scalars['String']['output']>` |
@@ -5809,7 +5950,7 @@ These are Strapi components (reusable field groups).
 
 ---
 
-## 📝 Input Types (153)
+## 📝 Input Types (160)
 
 Used for creating/updating content.
 
@@ -5865,6 +6006,96 @@ Used for creating/updating content.
 | `provider` | `InputMaybe<Scalars['String']['input']>` |
 | `testedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `userId` | `InputMaybe<Scalars['String']['input']>` |
+
+### AmanaAnswerInput
+| Field | Type |
+|-------|------|
+| `because` | `InputMaybe<Enum_Amanaanswer_Because>` |
+| `hear` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `intention` | `InputMaybe<Scalars['ID']['input']>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `lang` | `InputMaybe<Scalars['String']['input']>` |
+| `place` | `InputMaybe<Scalars['ID']['input']>` |
+| `proposal` | `InputMaybe<Scalars['ID']['input']>` |
+| `say` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `saying` | `InputMaybe<Scalars['ID']['input']>` |
+| `stop` | `InputMaybe<Scalars['String']['input']>` |
+| `text` | `InputMaybe<Scalars['ID']['input']>` |
+| `voter` | `InputMaybe<Scalars['String']['input']>` |
+
+### AmanaIntentionInput
+| Field | Type |
+|-------|------|
+| `clause` | `InputMaybe<Scalars['Int']['input']>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `note` | `InputMaybe<Scalars['String']['input']>` |
+
+### AmanaProposalInput
+| Field | Type |
+|-------|------|
+| `author` | `InputMaybe<Scalars['String']['input']>` |
+| `base` | `InputMaybe<Scalars['ID']['input']>` |
+| `candidateText` | `InputMaybe<Scalars['ID']['input']>` |
+| `candidateVersion` | `InputMaybe<Scalars['ID']['input']>` |
+| `decidedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `intention` | `InputMaybe<Scalars['ID']['input']>` |
+| `kind` | `InputMaybe<Enum_Amanaproposal_Kind>` |
+| `lang` | `InputMaybe<Scalars['String']['input']>` |
+| `part` | `InputMaybe<Scalars['String']['input']>` |
+| `sameMeaning` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `state` | `InputMaybe<Enum_Amanaproposal_State>` |
+| `words` | `InputMaybe<Scalars['String']['input']>` |
+
+### AmanaSayingInput
+| Field | Type |
+|-------|------|
+| `about` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `disagrees` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `kind` | `InputMaybe<Enum_Amanasaying_Kind>` |
+| `lang` | `InputMaybe<Scalars['String']['input']>` |
+| `original` | `InputMaybe<Scalars['ID']['input']>` |
+| `source` | `InputMaybe<Scalars['String']['input']>` |
+| `sourceCheckedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `sourceUrl` | `InputMaybe<Scalars['String']['input']>` |
+| `state` | `InputMaybe<Enum_Amanasaying_State>` |
+| `words` | `InputMaybe<Scalars['String']['input']>` |
+
+### AmanaSignatureInput
+| Field | Type |
+|-------|------|
+| `endedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `endedBy` | `InputMaybe<Enum_Amanasignature_Endedby>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `name` | `InputMaybe<Scalars['String']['input']>` |
+| `saying` | `InputMaybe<Scalars['ID']['input']>` |
+| `signedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `signedBy` | `InputMaybe<Scalars['String']['input']>` |
+| `signer` | `InputMaybe<Scalars['ID']['input']>` |
+| `text` | `InputMaybe<Scalars['ID']['input']>` |
+
+### AmanaTextInput
+| Field | Type |
+|-------|------|
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `lang` | `InputMaybe<Scalars['String']['input']>` |
+| `lockedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `parts` | `InputMaybe<Scalars['JSON']['input']>` |
+| `source` | `InputMaybe<Enum_Amanatext_Source>` |
+| `state` | `InputMaybe<Enum_Amanatext_State>` |
+| `text` | `InputMaybe<Scalars['String']['input']>` |
+| `version` | `InputMaybe<Scalars['ID']['input']>` |
+
+### AmanaVersionInput
+| Field | Type |
+|-------|------|
+| `clause` | `InputMaybe<Scalars['Int']['input']>` |
+| `intentions` | `InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
+| `lockedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `number` | `InputMaybe<Scalars['Int']['input']>` |
+| `previous` | `InputMaybe<Scalars['ID']['input']>` |
+| `state` | `InputMaybe<Enum_Amanaversion_State>` |
 
 ### ApiKeyInput
 | Field | Type |
@@ -8610,6 +8841,8 @@ Used for creating/updating content.
 ### SiteReportInput
 | Field | Type |
 |-------|------|
+| `context` | `InputMaybe<Scalars['JSON']['input']>` |
+| `contextUntil` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `description` | `InputMaybe<Scalars['String']['input']>` |
 | `lang` | `InputMaybe<Scalars['String']['input']>` |
 | `page` | `InputMaybe<Scalars['String']['input']>` |
@@ -9297,12 +9530,12 @@ Used for creating/updating content.
 
 ---
 
-## 🔍 Filter Input Types (142)
+## 🔍 Filter Input Types (149)
 
 Used for querying/filtering content. Each content type has a corresponding filter input.
 
 <details>
-<summary>Click to expand all 142 filter types</summary>
+<summary>Click to expand all 149 filter types</summary>
 
 #### ActFiltersInput
 Fields: `and`, `createdAt`, `dateF`, `dateS`, `des`, `externalId`, `forums`, `fulfillment_step`, `handoffs`, `hashivut`, `id`, `isAssigned`, `link`, `locale`, `localizations`, `mesimabetahaliches`, `my`, `myIshur`, `naasa`, `negopendmissions`, `not`, `open_mission`, `or`, `order`, `order_line`, `partofs`, `pendm`, `project`, `publishedAt`, `shem`, `source`, `status`, `tafkidims`, `taskdis`, `timegrama`, `timers`, `updatedAt`, `userAndIshur`, `vali`, `valiIshur`
@@ -9312,6 +9545,27 @@ Fields: `and`, `createdAt`, `id`, `link`, `name`, `not`, `or`, `publishedAt`, `t
 
 #### AiKeyFiltersInput
 Fields: `and`, `cipher`, `createdAt`, `id`, `last4`, `not`, `or`, `provider`, `testedAt`, `updatedAt`, `userId`
+
+#### AmanaAnswerFiltersInput
+Fields: `and`, `because`, `createdAt`, `hear`, `id`, `intention`, `key`, `lang`, `not`, `or`, `place`, `proposal`, `say`, `saying`, `stop`, `text`, `updatedAt`, `voter`
+
+#### AmanaIntentionFiltersInput
+Fields: `and`, `clause`, `createdAt`, `id`, `key`, `not`, `note`, `or`, `updatedAt`
+
+#### AmanaProposalFiltersInput
+Fields: `and`, `author`, `base`, `candidateText`, `candidateVersion`, `createdAt`, `decidedAt`, `id`, `intention`, `kind`, `lang`, `not`, `or`, `part`, `sameMeaning`, `state`, `updatedAt`, `words`
+
+#### AmanaSayingFiltersInput
+Fields: `about`, `and`, `createdAt`, `disagrees`, `id`, `key`, `kind`, `lang`, `not`, `or`, `original`, `source`, `sourceCheckedAt`, `sourceUrl`, `state`, `updatedAt`, `words`
+
+#### AmanaSignatureFiltersInput
+Fields: `and`, `createdAt`, `endedAt`, `endedBy`, `id`, `key`, `name`, `not`, `or`, `saying`, `signedAt`, `signedBy`, `signer`, `text`, `updatedAt`
+
+#### AmanaTextFiltersInput
+Fields: `and`, `createdAt`, `id`, `key`, `lang`, `lockedAt`, `not`, `or`, `parts`, `source`, `state`, `text`, `updatedAt`, `version`
+
+#### AmanaVersionFiltersInput
+Fields: `and`, `clause`, `createdAt`, `id`, `intentions`, `key`, `lockedAt`, `not`, `number`, `or`, `previous`, `state`, `updatedAt`
 
 #### ApiKeyFiltersInput
 Fields: `allowed_origins`, `and`, `callback_url`, `createdAt`, `env`, `expiresAt`, `id`, `key_hash`, `key_prefix`, `lastUsedAt`, `name`, `not`, `or`, `project`, `quotaPerDay`, `revoked`, `scopes`, `updatedAt`, `users_permissions_user`, `webhook_events`
@@ -9587,7 +9841,7 @@ Fields: `and`, `createdAt`, `error`, `finished_at`, `id`, `mode`, `not`, `or`, `
 Fields: `and`, `auto_generated`, `covered_missions`, `covered_resources`, `createdAt`, `entryCurrency`, `entryRate`, `final_breakdown`, `forum`, `hidden_by_wisher`, `id`, `kind`, `matanot`, `matbea`, `match_score`, `negos`, `not`, `open_mashaabims`, `open_mission`, `or`, `pricingTrack`, `project`, `proposer_users`, `publishedAt`, `ratson`, `ratson_willingness_entry`, `sheirutpends`, `status_proposal`, `timegrama`, `tosplits`, `total_price`, `updatedAt`, `votes`
 
 #### RatsonShareFiltersInput
-Fields: `and`, `createdAt`, `halukas`, `id`, `joinedAt`, `leftAt`, `matbea`, `maxContribution`, `not`, `notificationsOn`, `or`, `publishedAt`, `ratson`, `role`, `status_share`, `updatedAt`, `users_permissions_user`
+Fields: `and`, `createdAt`, `halukas`, `id`, `joinedAt`, `leftAt`, `matbea`, `maxContribution`, `not`, `notificationsOn`, `or`, `publishedAt`, `ratson`, `role`, `signedVersion`, `status_share`, `updatedAt`, `users_permissions_user`
 
 #### ResourceBookingFiltersInput
 Fields: `and`, `cancelReason`, `consumer_user`, `createdAt`, `end`, `holdExpiresAt`, `id`, `maap`, `mashaabim`, `mashabetahalich`, `not`, `note`, `open_mashaabim`, `or`, `owner`, `project`, `quantity`, `rikmash`, `sheirut`, `source`, `sp`, `start`, `status`, `updatedAt`
@@ -9644,7 +9898,7 @@ Fields: `and`, `archived`, `balanceCache`, `carryDecay`, `closeOffsetHours`, `cr
 Fields: `and`, `createdAt`, `id`, `lemi`, `not`, `or`, `publishedAt`, `updatedAt`
 
 #### SiteReportFiltersInput
-Fields: `and`, `createdAt`, `description`, `id`, `lang`, `not`, `or`, `page`, `publishedAt`, `status`, `type`, `updatedAt`, `userEmail`, `userId`, `userName`
+Fields: `and`, `context`, `contextUntil`, `createdAt`, `description`, `id`, `lang`, `not`, `or`, `page`, `publishedAt`, `status`, `type`, `updatedAt`, `userEmail`, `userId`, `userName`
 
 #### SiteShareContributionFiltersInput
 Fields: `amount`, `and`, `basisAmount`, `createdAt`, `des_status`, `direction`, `haluka`, `id`, `matbea`, `not`, `or`, `project`, `proposedAmount`, `publishedAt`, `reason`, `recive_project`, `sheirut`, `tosplit`, `updatedAt`, `users_permissions_user`
@@ -9734,12 +9988,12 @@ Fields: `allSubmited`, `and`, `createdAt`, `done`, `id`, `mesimabetahalich`, `no
 
 ---
 
-## 📦 Entity Response Types (542)
+## 📦 Entity Response Types (564)
 
 Wrapper types for GraphQL responses.
 
 <details>
-<summary>Click to expand all 542 response types</summary>
+<summary>Click to expand all 564 response types</summary>
 
 - **ActEntity**: `attributes: Maybe<Act>`, `id: Maybe<Scalars['ID']['output']>`
 - **ActEntityResponse**: `data: Maybe<ActEntity>`
@@ -9751,6 +10005,28 @@ Wrapper types for GraphQL responses.
 - **AiKeyEntity**: `attributes: Maybe<AiKey>`, `id: Maybe<Scalars['ID']['output']>`
 - **AiKeyEntityResponse**: `data: Maybe<AiKeyEntity>`
 - **AiKeyEntityResponseCollection**: `data: Array<AiKeyEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaAnswerEntity**: `attributes: Maybe<AmanaAnswer>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaAnswerEntityResponse**: `data: Maybe<AmanaAnswerEntity>`
+- **AmanaAnswerEntityResponseCollection**: `data: Array<AmanaAnswerEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaIntentionEntity**: `attributes: Maybe<AmanaIntention>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaIntentionEntityResponse**: `data: Maybe<AmanaIntentionEntity>`
+- **AmanaIntentionEntityResponseCollection**: `data: Array<AmanaIntentionEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaIntentionRelationResponseCollection**: `data: Array<AmanaIntentionEntity>`
+- **AmanaProposalEntity**: `attributes: Maybe<AmanaProposal>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaProposalEntityResponse**: `data: Maybe<AmanaProposalEntity>`
+- **AmanaProposalEntityResponseCollection**: `data: Array<AmanaProposalEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaSayingEntity**: `attributes: Maybe<AmanaSaying>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaSayingEntityResponse**: `data: Maybe<AmanaSayingEntity>`
+- **AmanaSayingEntityResponseCollection**: `data: Array<AmanaSayingEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaSignatureEntity**: `attributes: Maybe<AmanaSignature>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaSignatureEntityResponse**: `data: Maybe<AmanaSignatureEntity>`
+- **AmanaSignatureEntityResponseCollection**: `data: Array<AmanaSignatureEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaTextEntity**: `attributes: Maybe<AmanaText>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaTextEntityResponse**: `data: Maybe<AmanaTextEntity>`
+- **AmanaTextEntityResponseCollection**: `data: Array<AmanaTextEntity>`, `meta: ResponseCollectionMeta`
+- **AmanaVersionEntity**: `attributes: Maybe<AmanaVersion>`, `id: Maybe<Scalars['ID']['output']>`
+- **AmanaVersionEntityResponse**: `data: Maybe<AmanaVersionEntity>`
+- **AmanaVersionEntityResponseCollection**: `data: Array<AmanaVersionEntity>`, `meta: ResponseCollectionMeta`
 - **ApiKeyEntity**: `attributes: Maybe<ApiKey>`, `id: Maybe<Scalars['ID']['output']>`
 - **ApiKeyEntityResponse**: `data: Maybe<ApiKeyEntity>`
 - **ApiKeyEntityResponseCollection**: `data: Array<ApiKeyEntity>`, `meta: ResponseCollectionMeta`
@@ -10287,13 +10563,22 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (224)
+## 🔢 Enum Types (233)
 
 <details>
-<summary>Click to expand all 224 enum types</summary>
+<summary>Click to expand all 233 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
+- **Enum_Amanaanswer_Because**: 
+- **Enum_Amanaproposal_Kind**: 
+- **Enum_Amanaproposal_State**: 
+- **Enum_Amanasaying_Kind**: 
+- **Enum_Amanasaying_State**: 
+- **Enum_Amanasignature_Endedby**: 
+- **Enum_Amanatext_Source**: 
+- **Enum_Amanatext_State**: 
+- **Enum_Amanaversion_State**: 
 - **Enum_Apikey_Env**: 
 - **Enum_Argument_Authortype**: 
 - **Enum_Argument_Stance**: 
@@ -10531,7 +10816,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 26745 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 27515 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

@@ -191,7 +191,7 @@
   "api::cuntry.cuntry": {
     "users": {"k":"manyToMany","b":1,"inv":"cuntry_order"},
     "free_people": {"k":"manyToMany","b":1,"inv":"cuntry_order"},
-    "deffinitions": {"k":"manyToMany","b":1},
+    "deffinitions": {"k":"manyToMany","b":1,"inv":"cuntry_order"},
     "projects": {"k":"manyToMany","b":1,"inv":"cuntry_order"},
     "negotiations": {"k":"manyToMany","b":1,"inv":"cuntry_order"}
   },

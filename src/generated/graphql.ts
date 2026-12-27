@@ -339,6 +339,463 @@ export type AiKeyInput = {
   userId?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type AmanaAnswer = {
+  __typename?: 'AmanaAnswer';
+  because?: Maybe<Enum_Amanaanswer_Because>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  hear?: Maybe<Scalars['Boolean']['output']>;
+  intention?: Maybe<AmanaIntentionEntityResponse>;
+  key: Scalars['String']['output'];
+  lang?: Maybe<Scalars['String']['output']>;
+  place?: Maybe<CuntryEntityResponse>;
+  proposal?: Maybe<AmanaProposalEntityResponse>;
+  say?: Maybe<Scalars['Boolean']['output']>;
+  saying?: Maybe<AmanaSayingEntityResponse>;
+  stop?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<AmanaTextEntityResponse>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  voter: Scalars['String']['output'];
+};
+
+export type AmanaAnswerEntity = {
+  __typename?: 'AmanaAnswerEntity';
+  attributes?: Maybe<AmanaAnswer>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaAnswerEntityResponse = {
+  __typename?: 'AmanaAnswerEntityResponse';
+  data?: Maybe<AmanaAnswerEntity>;
+};
+
+export type AmanaAnswerEntityResponseCollection = {
+  __typename?: 'AmanaAnswerEntityResponseCollection';
+  data: Array<AmanaAnswerEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaAnswerFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AmanaAnswerFiltersInput>>>;
+  because?: InputMaybe<StringFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  hear?: InputMaybe<BooleanFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  intention?: InputMaybe<AmanaIntentionFiltersInput>;
+  key?: InputMaybe<StringFilterInput>;
+  lang?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<AmanaAnswerFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaAnswerFiltersInput>>>;
+  place?: InputMaybe<CuntryFiltersInput>;
+  proposal?: InputMaybe<AmanaProposalFiltersInput>;
+  say?: InputMaybe<BooleanFilterInput>;
+  saying?: InputMaybe<AmanaSayingFiltersInput>;
+  stop?: InputMaybe<StringFilterInput>;
+  text?: InputMaybe<AmanaTextFiltersInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  voter?: InputMaybe<StringFilterInput>;
+};
+
+export type AmanaAnswerInput = {
+  because?: InputMaybe<Enum_Amanaanswer_Because>;
+  hear?: InputMaybe<Scalars['Boolean']['input']>;
+  intention?: InputMaybe<Scalars['ID']['input']>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  lang?: InputMaybe<Scalars['String']['input']>;
+  place?: InputMaybe<Scalars['ID']['input']>;
+  proposal?: InputMaybe<Scalars['ID']['input']>;
+  say?: InputMaybe<Scalars['Boolean']['input']>;
+  saying?: InputMaybe<Scalars['ID']['input']>;
+  stop?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['ID']['input']>;
+  voter?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AmanaIntention = {
+  __typename?: 'AmanaIntention';
+  clause?: Maybe<Scalars['Int']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  key: Scalars['String']['output'];
+  note?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type AmanaIntentionEntity = {
+  __typename?: 'AmanaIntentionEntity';
+  attributes?: Maybe<AmanaIntention>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaIntentionEntityResponse = {
+  __typename?: 'AmanaIntentionEntityResponse';
+  data?: Maybe<AmanaIntentionEntity>;
+};
+
+export type AmanaIntentionEntityResponseCollection = {
+  __typename?: 'AmanaIntentionEntityResponseCollection';
+  data: Array<AmanaIntentionEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaIntentionFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AmanaIntentionFiltersInput>>>;
+  clause?: InputMaybe<IntFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  key?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<AmanaIntentionFiltersInput>;
+  note?: InputMaybe<StringFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaIntentionFiltersInput>>>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type AmanaIntentionInput = {
+  clause?: InputMaybe<Scalars['Int']['input']>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AmanaIntentionRelationResponseCollection = {
+  __typename?: 'AmanaIntentionRelationResponseCollection';
+  data: Array<AmanaIntentionEntity>;
+};
+
+export type AmanaProposal = {
+  __typename?: 'AmanaProposal';
+  author?: Maybe<Scalars['String']['output']>;
+  base?: Maybe<AmanaVersionEntityResponse>;
+  candidateText?: Maybe<AmanaTextEntityResponse>;
+  candidateVersion?: Maybe<AmanaVersionEntityResponse>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  decidedAt?: Maybe<Scalars['DateTime']['output']>;
+  intention?: Maybe<AmanaIntentionEntityResponse>;
+  kind: Enum_Amanaproposal_Kind;
+  lang: Scalars['String']['output'];
+  part?: Maybe<Scalars['String']['output']>;
+  sameMeaning: Scalars['Boolean']['output'];
+  state: Enum_Amanaproposal_State;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  words?: Maybe<Scalars['String']['output']>;
+};
+
+export type AmanaProposalEntity = {
+  __typename?: 'AmanaProposalEntity';
+  attributes?: Maybe<AmanaProposal>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaProposalEntityResponse = {
+  __typename?: 'AmanaProposalEntityResponse';
+  data?: Maybe<AmanaProposalEntity>;
+};
+
+export type AmanaProposalEntityResponseCollection = {
+  __typename?: 'AmanaProposalEntityResponseCollection';
+  data: Array<AmanaProposalEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaProposalFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AmanaProposalFiltersInput>>>;
+  author?: InputMaybe<StringFilterInput>;
+  base?: InputMaybe<AmanaVersionFiltersInput>;
+  candidateText?: InputMaybe<AmanaTextFiltersInput>;
+  candidateVersion?: InputMaybe<AmanaVersionFiltersInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  decidedAt?: InputMaybe<DateTimeFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  intention?: InputMaybe<AmanaIntentionFiltersInput>;
+  kind?: InputMaybe<StringFilterInput>;
+  lang?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<AmanaProposalFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaProposalFiltersInput>>>;
+  part?: InputMaybe<StringFilterInput>;
+  sameMeaning?: InputMaybe<BooleanFilterInput>;
+  state?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  words?: InputMaybe<StringFilterInput>;
+};
+
+export type AmanaProposalInput = {
+  author?: InputMaybe<Scalars['String']['input']>;
+  base?: InputMaybe<Scalars['ID']['input']>;
+  candidateText?: InputMaybe<Scalars['ID']['input']>;
+  candidateVersion?: InputMaybe<Scalars['ID']['input']>;
+  decidedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  intention?: InputMaybe<Scalars['ID']['input']>;
+  kind?: InputMaybe<Enum_Amanaproposal_Kind>;
+  lang?: InputMaybe<Scalars['String']['input']>;
+  part?: InputMaybe<Scalars['String']['input']>;
+  sameMeaning?: InputMaybe<Scalars['Boolean']['input']>;
+  state?: InputMaybe<Enum_Amanaproposal_State>;
+  words?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AmanaSaying = {
+  __typename?: 'AmanaSaying';
+  about?: Maybe<AmanaIntentionRelationResponseCollection>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  disagrees?: Maybe<AmanaIntentionRelationResponseCollection>;
+  key: Scalars['String']['output'];
+  kind: Enum_Amanasaying_Kind;
+  lang: Scalars['String']['output'];
+  original?: Maybe<AmanaSayingEntityResponse>;
+  source?: Maybe<Scalars['String']['output']>;
+  sourceCheckedAt?: Maybe<Scalars['DateTime']['output']>;
+  sourceUrl?: Maybe<Scalars['String']['output']>;
+  state: Enum_Amanasaying_State;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  words: Scalars['String']['output'];
+};
+
+
+export type AmanaSayingAboutArgs = {
+  filters?: InputMaybe<AmanaIntentionFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type AmanaSayingDisagreesArgs = {
+  filters?: InputMaybe<AmanaIntentionFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type AmanaSayingEntity = {
+  __typename?: 'AmanaSayingEntity';
+  attributes?: Maybe<AmanaSaying>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaSayingEntityResponse = {
+  __typename?: 'AmanaSayingEntityResponse';
+  data?: Maybe<AmanaSayingEntity>;
+};
+
+export type AmanaSayingEntityResponseCollection = {
+  __typename?: 'AmanaSayingEntityResponseCollection';
+  data: Array<AmanaSayingEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaSayingFiltersInput = {
+  about?: InputMaybe<AmanaIntentionFiltersInput>;
+  and?: InputMaybe<Array<InputMaybe<AmanaSayingFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  disagrees?: InputMaybe<AmanaIntentionFiltersInput>;
+  id?: InputMaybe<IdFilterInput>;
+  key?: InputMaybe<StringFilterInput>;
+  kind?: InputMaybe<StringFilterInput>;
+  lang?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<AmanaSayingFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaSayingFiltersInput>>>;
+  original?: InputMaybe<AmanaSayingFiltersInput>;
+  source?: InputMaybe<StringFilterInput>;
+  sourceCheckedAt?: InputMaybe<DateTimeFilterInput>;
+  sourceUrl?: InputMaybe<StringFilterInput>;
+  state?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  words?: InputMaybe<StringFilterInput>;
+};
+
+export type AmanaSayingInput = {
+  about?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  disagrees?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  kind?: InputMaybe<Enum_Amanasaying_Kind>;
+  lang?: InputMaybe<Scalars['String']['input']>;
+  original?: InputMaybe<Scalars['ID']['input']>;
+  source?: InputMaybe<Scalars['String']['input']>;
+  sourceCheckedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  sourceUrl?: InputMaybe<Scalars['String']['input']>;
+  state?: InputMaybe<Enum_Amanasaying_State>;
+  words?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AmanaSignature = {
+  __typename?: 'AmanaSignature';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  endedAt?: Maybe<Scalars['DateTime']['output']>;
+  endedBy?: Maybe<Enum_Amanasignature_Endedby>;
+  key: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  saying?: Maybe<AmanaSayingEntityResponse>;
+  signedAt: Scalars['DateTime']['output'];
+  signedBy?: Maybe<Scalars['String']['output']>;
+  signer?: Maybe<ChezinEntityResponse>;
+  text?: Maybe<AmanaTextEntityResponse>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type AmanaSignatureEntity = {
+  __typename?: 'AmanaSignatureEntity';
+  attributes?: Maybe<AmanaSignature>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaSignatureEntityResponse = {
+  __typename?: 'AmanaSignatureEntityResponse';
+  data?: Maybe<AmanaSignatureEntity>;
+};
+
+export type AmanaSignatureEntityResponseCollection = {
+  __typename?: 'AmanaSignatureEntityResponseCollection';
+  data: Array<AmanaSignatureEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaSignatureFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AmanaSignatureFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  endedAt?: InputMaybe<DateTimeFilterInput>;
+  endedBy?: InputMaybe<StringFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  key?: InputMaybe<StringFilterInput>;
+  name?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<AmanaSignatureFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaSignatureFiltersInput>>>;
+  saying?: InputMaybe<AmanaSayingFiltersInput>;
+  signedAt?: InputMaybe<DateTimeFilterInput>;
+  signedBy?: InputMaybe<StringFilterInput>;
+  signer?: InputMaybe<ChezinFiltersInput>;
+  text?: InputMaybe<AmanaTextFiltersInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type AmanaSignatureInput = {
+  endedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  endedBy?: InputMaybe<Enum_Amanasignature_Endedby>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  saying?: InputMaybe<Scalars['ID']['input']>;
+  signedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  signedBy?: InputMaybe<Scalars['String']['input']>;
+  signer?: InputMaybe<Scalars['ID']['input']>;
+  text?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type AmanaText = {
+  __typename?: 'AmanaText';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  key: Scalars['String']['output'];
+  lang: Scalars['String']['output'];
+  lockedAt?: Maybe<Scalars['DateTime']['output']>;
+  parts: Scalars['JSON']['output'];
+  source: Enum_Amanatext_Source;
+  state: Enum_Amanatext_State;
+  text: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  version?: Maybe<AmanaVersionEntityResponse>;
+};
+
+export type AmanaTextEntity = {
+  __typename?: 'AmanaTextEntity';
+  attributes?: Maybe<AmanaText>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaTextEntityResponse = {
+  __typename?: 'AmanaTextEntityResponse';
+  data?: Maybe<AmanaTextEntity>;
+};
+
+export type AmanaTextEntityResponseCollection = {
+  __typename?: 'AmanaTextEntityResponseCollection';
+  data: Array<AmanaTextEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaTextFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AmanaTextFiltersInput>>>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  key?: InputMaybe<StringFilterInput>;
+  lang?: InputMaybe<StringFilterInput>;
+  lockedAt?: InputMaybe<DateTimeFilterInput>;
+  not?: InputMaybe<AmanaTextFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaTextFiltersInput>>>;
+  parts?: InputMaybe<JsonFilterInput>;
+  source?: InputMaybe<StringFilterInput>;
+  state?: InputMaybe<StringFilterInput>;
+  text?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  version?: InputMaybe<AmanaVersionFiltersInput>;
+};
+
+export type AmanaTextInput = {
+  key?: InputMaybe<Scalars['String']['input']>;
+  lang?: InputMaybe<Scalars['String']['input']>;
+  lockedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  parts?: InputMaybe<Scalars['JSON']['input']>;
+  source?: InputMaybe<Enum_Amanatext_Source>;
+  state?: InputMaybe<Enum_Amanatext_State>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  version?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type AmanaVersion = {
+  __typename?: 'AmanaVersion';
+  clause: Scalars['Int']['output'];
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  intentions?: Maybe<AmanaIntentionRelationResponseCollection>;
+  key: Scalars['String']['output'];
+  lockedAt?: Maybe<Scalars['DateTime']['output']>;
+  number?: Maybe<Scalars['Int']['output']>;
+  previous?: Maybe<AmanaVersionEntityResponse>;
+  state: Enum_Amanaversion_State;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type AmanaVersionIntentionsArgs = {
+  filters?: InputMaybe<AmanaIntentionFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type AmanaVersionEntity = {
+  __typename?: 'AmanaVersionEntity';
+  attributes?: Maybe<AmanaVersion>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type AmanaVersionEntityResponse = {
+  __typename?: 'AmanaVersionEntityResponse';
+  data?: Maybe<AmanaVersionEntity>;
+};
+
+export type AmanaVersionEntityResponseCollection = {
+  __typename?: 'AmanaVersionEntityResponseCollection';
+  data: Array<AmanaVersionEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type AmanaVersionFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<AmanaVersionFiltersInput>>>;
+  clause?: InputMaybe<IntFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  intentions?: InputMaybe<AmanaIntentionFiltersInput>;
+  key?: InputMaybe<StringFilterInput>;
+  lockedAt?: InputMaybe<DateTimeFilterInput>;
+  not?: InputMaybe<AmanaVersionFiltersInput>;
+  number?: InputMaybe<IntFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<AmanaVersionFiltersInput>>>;
+  previous?: InputMaybe<AmanaVersionFiltersInput>;
+  state?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type AmanaVersionInput = {
+  clause?: InputMaybe<Scalars['Int']['input']>;
+  intentions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  lockedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  number?: InputMaybe<Scalars['Int']['input']>;
+  previous?: InputMaybe<Scalars['ID']['input']>;
+  state?: InputMaybe<Enum_Amanaversion_State>;
+};
+
 export type ApiKey = {
   __typename?: 'ApiKey';
   allowed_origins?: Maybe<Scalars['JSON']['output']>;
@@ -3638,6 +4095,61 @@ export enum Enum_Act_Source {
   Ui = 'ui'
 }
 
+export enum Enum_Amanaanswer_Because {
+  Defence = 'defence',
+  Other = 'other'
+}
+
+export enum Enum_Amanaproposal_Kind {
+  Add = 'add',
+  Drop = 'drop',
+  Swap = 'swap',
+  Whole = 'whole'
+}
+
+export enum Enum_Amanaproposal_State {
+  Accepted = 'accepted',
+  Declined = 'declined',
+  Hidden = 'hidden',
+  Open = 'open',
+  Waiting = 'waiting'
+}
+
+export enum Enum_Amanasaying_Kind {
+  Personal = 'personal',
+  Quote = 'quote',
+  Ready = 'ready'
+}
+
+export enum Enum_Amanasaying_State {
+  Hidden = 'hidden',
+  Private = 'private',
+  Shown = 'shown',
+  Waiting = 'waiting'
+}
+
+export enum Enum_Amanasignature_Endedby {
+  Newer = 'newer',
+  Withdrawn = 'withdrawn'
+}
+
+export enum Enum_Amanatext_Source {
+  Machine = 'machine',
+  Person = 'person'
+}
+
+export enum Enum_Amanatext_State {
+  Candidate = 'candidate',
+  Current = 'current',
+  Past = 'past'
+}
+
+export enum Enum_Amanaversion_State {
+  Candidate = 'candidate',
+  Current = 'current',
+  Past = 'past'
+}
+
 export enum Enum_Apikey_Env {
   Both = 'both',
   Live = 'live',
@@ -6117,7 +6629,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | AiKey | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Plugin | PluginInstall | PluginRecord | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | AiKey | AmanaAnswer | AmanaIntention | AmanaProposal | AmanaSaying | AmanaSignature | AmanaText | AmanaVersion | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Plugin | PluginInstall | PluginRecord | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -9929,6 +10441,13 @@ export type Mutation = {
   createActLocalization?: Maybe<ActEntityResponse>;
   createActt?: Maybe<ActtEntityResponse>;
   createAiKey?: Maybe<AiKeyEntityResponse>;
+  createAmanaAnswer?: Maybe<AmanaAnswerEntityResponse>;
+  createAmanaIntention?: Maybe<AmanaIntentionEntityResponse>;
+  createAmanaProposal?: Maybe<AmanaProposalEntityResponse>;
+  createAmanaSaying?: Maybe<AmanaSayingEntityResponse>;
+  createAmanaSignature?: Maybe<AmanaSignatureEntityResponse>;
+  createAmanaText?: Maybe<AmanaTextEntityResponse>;
+  createAmanaVersion?: Maybe<AmanaVersionEntityResponse>;
   createApiKey?: Maybe<ApiKeyEntityResponse>;
   createArgument?: Maybe<ArgumentEntityResponse>;
   createAsk?: Maybe<AskEntityResponse>;
@@ -10103,6 +10622,13 @@ export type Mutation = {
   deleteAct?: Maybe<ActEntityResponse>;
   deleteActt?: Maybe<ActtEntityResponse>;
   deleteAiKey?: Maybe<AiKeyEntityResponse>;
+  deleteAmanaAnswer?: Maybe<AmanaAnswerEntityResponse>;
+  deleteAmanaIntention?: Maybe<AmanaIntentionEntityResponse>;
+  deleteAmanaProposal?: Maybe<AmanaProposalEntityResponse>;
+  deleteAmanaSaying?: Maybe<AmanaSayingEntityResponse>;
+  deleteAmanaSignature?: Maybe<AmanaSignatureEntityResponse>;
+  deleteAmanaText?: Maybe<AmanaTextEntityResponse>;
+  deleteAmanaVersion?: Maybe<AmanaVersionEntityResponse>;
   deleteApiKey?: Maybe<ApiKeyEntityResponse>;
   deleteArgument?: Maybe<ArgumentEntityResponse>;
   deleteAsk?: Maybe<AskEntityResponse>;
@@ -10257,6 +10783,13 @@ export type Mutation = {
   updateAct?: Maybe<ActEntityResponse>;
   updateActt?: Maybe<ActtEntityResponse>;
   updateAiKey?: Maybe<AiKeyEntityResponse>;
+  updateAmanaAnswer?: Maybe<AmanaAnswerEntityResponse>;
+  updateAmanaIntention?: Maybe<AmanaIntentionEntityResponse>;
+  updateAmanaProposal?: Maybe<AmanaProposalEntityResponse>;
+  updateAmanaSaying?: Maybe<AmanaSayingEntityResponse>;
+  updateAmanaSignature?: Maybe<AmanaSignatureEntityResponse>;
+  updateAmanaText?: Maybe<AmanaTextEntityResponse>;
+  updateAmanaVersion?: Maybe<AmanaVersionEntityResponse>;
   updateApiKey?: Maybe<ApiKeyEntityResponse>;
   updateArgument?: Maybe<ArgumentEntityResponse>;
   updateAsk?: Maybe<AskEntityResponse>;
@@ -10429,6 +10962,41 @@ export type MutationCreateActtArgs = {
 
 export type MutationCreateAiKeyArgs = {
   data: AiKeyInput;
+};
+
+
+export type MutationCreateAmanaAnswerArgs = {
+  data: AmanaAnswerInput;
+};
+
+
+export type MutationCreateAmanaIntentionArgs = {
+  data: AmanaIntentionInput;
+};
+
+
+export type MutationCreateAmanaProposalArgs = {
+  data: AmanaProposalInput;
+};
+
+
+export type MutationCreateAmanaSayingArgs = {
+  data: AmanaSayingInput;
+};
+
+
+export type MutationCreateAmanaSignatureArgs = {
+  data: AmanaSignatureInput;
+};
+
+
+export type MutationCreateAmanaTextArgs = {
+  data: AmanaTextInput;
+};
+
+
+export type MutationCreateAmanaVersionArgs = {
+  data: AmanaVersionInput;
 };
 
 
@@ -11388,6 +11956,41 @@ export type MutationDeleteAiKeyArgs = {
 };
 
 
+export type MutationDeleteAmanaAnswerArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAmanaIntentionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAmanaProposalArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAmanaSayingArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAmanaSignatureArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAmanaTextArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteAmanaVersionArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteApiKeyArgs = {
   id: Scalars['ID']['input'];
 };
@@ -12164,6 +12767,48 @@ export type MutationUpdateActtArgs = {
 
 export type MutationUpdateAiKeyArgs = {
   data: AiKeyInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaAnswerArgs = {
+  data: AmanaAnswerInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaIntentionArgs = {
+  data: AmanaIntentionInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaProposalArgs = {
+  data: AmanaProposalInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaSayingArgs = {
+  data: AmanaSayingInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaSignatureArgs = {
+  data: AmanaSignatureInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaTextArgs = {
+  data: AmanaTextInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateAmanaVersionArgs = {
+  data: AmanaVersionInput;
   id: Scalars['ID']['input'];
 };
 
@@ -17903,6 +18548,20 @@ export type Query = {
   actts?: Maybe<ActtEntityResponseCollection>;
   aiKey?: Maybe<AiKeyEntityResponse>;
   aiKeys?: Maybe<AiKeyEntityResponseCollection>;
+  amanaAnswer?: Maybe<AmanaAnswerEntityResponse>;
+  amanaAnswers?: Maybe<AmanaAnswerEntityResponseCollection>;
+  amanaIntention?: Maybe<AmanaIntentionEntityResponse>;
+  amanaIntentions?: Maybe<AmanaIntentionEntityResponseCollection>;
+  amanaProposal?: Maybe<AmanaProposalEntityResponse>;
+  amanaProposals?: Maybe<AmanaProposalEntityResponseCollection>;
+  amanaSaying?: Maybe<AmanaSayingEntityResponse>;
+  amanaSayings?: Maybe<AmanaSayingEntityResponseCollection>;
+  amanaSignature?: Maybe<AmanaSignatureEntityResponse>;
+  amanaSignatures?: Maybe<AmanaSignatureEntityResponseCollection>;
+  amanaText?: Maybe<AmanaTextEntityResponse>;
+  amanaTexts?: Maybe<AmanaTextEntityResponseCollection>;
+  amanaVersion?: Maybe<AmanaVersionEntityResponse>;
+  amanaVersions?: Maybe<AmanaVersionEntityResponseCollection>;
   apiKey?: Maybe<ApiKeyEntityResponse>;
   apiKeys?: Maybe<ApiKeyEntityResponseCollection>;
   argument?: Maybe<ArgumentEntityResponse>;
@@ -18219,6 +18878,90 @@ export type QueryAiKeyArgs = {
 
 export type QueryAiKeysArgs = {
   filters?: InputMaybe<AiKeyFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaAnswerArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaAnswersArgs = {
+  filters?: InputMaybe<AmanaAnswerFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaIntentionArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaIntentionsArgs = {
+  filters?: InputMaybe<AmanaIntentionFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaProposalArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaProposalsArgs = {
+  filters?: InputMaybe<AmanaProposalFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaSayingArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaSayingsArgs = {
+  filters?: InputMaybe<AmanaSayingFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaSignatureArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaSignaturesArgs = {
+  filters?: InputMaybe<AmanaSignatureFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaTextArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaTextsArgs = {
+  filters?: InputMaybe<AmanaTextFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryAmanaVersionArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryAmanaVersionsArgs = {
+  filters?: InputMaybe<AmanaVersionFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
