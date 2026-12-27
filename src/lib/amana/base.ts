@@ -16,6 +16,9 @@ export const POINTS = ['harm', 'coerce', 'consent'] as const;
 export type Point = (typeof POINTS)[number];
 export const isPoint = (v: unknown): v is Point => (POINTS as readonly unknown[]).includes(v);
 
+/** In a whole line: where the name stands. A line without it keeps the name where it was. */
+export const NAME_SLOT = '{name}';
+
 /** Words that may be put differently, but not taken out: without them the base says something else. */
 export const KEPT_WORDS = ['harm', 'coerce', 'consent'];
 
@@ -81,6 +84,20 @@ export function readNos(v: unknown): Partial<Record<Point, No>> | null {
 export const wholeBecause = (nos: Partial<Record<Point, No>>): No['because'] =>
   Object.values(nos).every((n) => n?.because === 'defence') ? 'defence' : 'other';
 
+/**
+ * What was written in place of a whole line. In the line with the name, "I, (name),"
+ * stays before it, so the same opening at its start is taken off and not said twice.
+ */
+export function wholeLine(words: string, point: Point, parts: Part[]): string {
+  const line = parts.filter((p) => p.i === point);
+  const slot = line.findIndex((p) => p.s);
+  if (slot < 0 || words.includes(NAME_SLOT)) return words;
+  const opening = line.slice(0, slot).map((p) => p.t).join('').replace(/[\s,]+$/, '');
+  return opening && words.startsWith(opening) && /^[\s,]/.test(words.slice(opening.length))
+    ? words.slice(opening.length).replace(/^[\s,]+/, '')
+    : words;
+}
+
 export type Kind = 'swap' | 'drop' | 'add' | 'whole';
 export interface Offer {
   kind: Kind;
@@ -103,7 +120,10 @@ export function readOffer(v: any, parts: Part[]): Offer | null {
     return words && words !== at.t ? { kind: 'swap', point: at.i, part: at.w!, words } : null;
   }
   if (v?.kind === 'add') return words ? { kind: 'add', point: 'coerce', part: null, words } : null;
-  if (v?.kind === 'whole') return words && isPoint(v.point) ? { kind: 'whole', point: v.point, part: null, words } : null;
+  if (v?.kind === 'whole') {
+    const line = isPoint(v.point) ? wholeLine(words, v.point, parts) : '';
+    return line ? { kind: 'whole', point: v.point, part: null, words: line } : null;
+  }
   return null;
 }
 

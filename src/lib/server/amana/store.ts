@@ -193,7 +193,8 @@ async function put(fetch: Fetch, what: 'Answer' | 'Signature', key: string, data
       : rows((await ask(fetch, 'amanaSignatureByKey', { key })).amanaSignatures)[0];
   let row = await find();
   if (!row) {
-    if (await ask(fetch, `amana${what}Create`, { data: { ...data, key } })) return;
+    // Of two at the same moment the database refuses one, and Strapi calls that an internal error.
+    if (await ask(fetch, `amana${what}Create`, { data: { ...data, key } }).catch(() => null)) return;
     row = await find(); // someone (the same visitor, twice) was faster
     if (!row) throw new AmanaError('down');
   }
@@ -252,12 +253,15 @@ export async function answerNo(fetch: Fetch, visitor: string, text: BaseText, no
 export interface ShownOffer extends Offer {
   id: string;
   sameMeaning: boolean;
+  /** From an earlier draft of the Amana, and not from a visitor: the page says so beside it. */
+  draft: boolean;
 }
 
 export async function openOffers(fetch: Fetch, text: BaseText): Promise<ShownOffer[]> {
   const list = rows((await ask(fetch, 'amanaProposalsOpen', { version: text.version.id, lang: text.lang })).amanaProposals);
   return list.map(({ id, attributes: a }) => ({
-    id, kind: a.kind, point: a.intention?.data?.attributes?.key, part: a.part ?? null, words: a.words ?? '', sameMeaning: a.sameMeaning === true
+    id, kind: a.kind, point: a.intention?.data?.attributes?.key, part: a.part ?? null, words: a.words ?? '', sameMeaning: a.sameMeaning === true,
+    draft: a.origin === 'draft'
   }));
 }
 
@@ -266,7 +270,7 @@ export async function offer(fetch: Fetch, visitor: string, text: BaseText, o: Of
   await ask(fetch, 'amanaProposalCreate', {
     data: {
       kind: o.kind, base: text.version.id, intention: text.points[o.point], part: o.part, words: o.words || null,
-      lang: text.lang, state: 'waiting', author: idFor('answer', visitor)
+      lang: text.lang, state: 'waiting', origin: 'visitor', author: idFor('answer', visitor)
     }
   });
 }

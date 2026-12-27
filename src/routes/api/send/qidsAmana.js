@@ -71,7 +71,7 @@ export const amanaQids = {
       filters: { state: { eq: "open" }, lang: { eq: $lang }, base: { id: { eq: $version } } }
       sort: "id:asc"
       pagination: { limit: 100 }
-    ) { data { id attributes { kind part words sameMeaning intention { data { attributes { key } } } } } }
+    ) { data { id attributes { kind part words sameMeaning origin intention { data { attributes { key } } } } } }
   }`,
   'amanaProposalCreate': `mutation AmanaProposalCreate($data: AmanaProposalInput!) {
     createAmanaProposal(data: $data) { data { id } }

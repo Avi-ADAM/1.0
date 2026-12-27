@@ -8,7 +8,7 @@
  *
  * Changing PROMPT or the model: run `npx tsx src/lib/jobs/amana-ai-trial.ts` first.
  */
-import { DEFENCE_POINTS, POINTS, isPoint, type Part, type Point } from './base';
+import { DEFENCE_POINTS, POINTS, isPoint, wholeLine, type Part, type Point } from './base';
 
 /** The base as the prompt shows it, from the text people read, so the two cannot drift. */
 export function promptLines(parts: Part[]): string {
@@ -98,7 +98,7 @@ export function checkAnswer(j: any, text: string, parts: Part[]): Compared {
   const at = parts.find((p) => p.w && p.w === unit);
   let offer: Compared['offer'] = null;
   if (words && at && isPoint(at.i)) offer = { kind: 'swap', point: at.i, part: unit, words };
-  else if (words && unit.startsWith('line:') && isPoint(line)) offer = { kind: 'whole', point: line, part: null, words };
+  else if (words && unit.startsWith('line:') && isPoint(line)) offer = { kind: 'whole', point: line, part: null, words: wholeLine(words, line, parts) };
 
   return { points, question: flat(j?.question).slice(0, 220) || (ask ? 'על מה מגינים, מפני מי, ומתי?' : ''), offer, care: false };
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { FIRST_HE, POINTS, cleanName, cleanOwn, plainText, readNos, readOffer, wholeBecause } from './base';
+import { FIRST_HE, NAME_SLOT, POINTS, cleanName, cleanOwn, plainText, readNos, readOffer, wholeBecause } from './base';
 import { checkAnswer, promptLines } from './compare';
+import past from './pastWordings.json';
 import trial from './trialCases.json';
 
 describe('the base', () => {
@@ -33,6 +34,16 @@ describe('what a visitor may send', () => {
     });
     expect(readNos({ nope: {} })).toBeNull();
     expect(readNos(null)).toBeNull();
+  });
+  it('a new first line keeps the name, and does not say "I" twice', () => {
+    const whole = (words: string, point = 'harm') => readOffer({ kind: 'whole', point, words }, FIRST_HE)?.words;
+    expect(whole('לא רוצה לפתוח באלימות.')).toBe('לא רוצה לפתוח באלימות.');
+    expect(whole('אני לא רוצה לפתוח באלימות.')).toBe('לא רוצה לפתוח באלימות.');
+    expect(whole('אני, לא רוצה.')).toBe('לא רוצה.');
+    expect(whole('אנינות.')).toBe('אנינות.');
+    expect(whole('אני,')).toBeUndefined();
+    expect(whole(`אין סיבה לפחד: אני, ${NAME_SLOT}, לא רוצה.`)).toBe(`אין סיבה לפחד: אני, ${NAME_SLOT}, לא רוצה.`);
+    expect(whole('אני מחפש הסכמה.', 'consent')).toBe('אני מחפש הסכמה.');
   });
   it('counts a person as "only defence" when every no is', () => {
     const d = { because: 'defence', stop: '' } as const;
@@ -85,5 +96,17 @@ describe('the AI answer is checked, not trusted', () => {
   });
   it('keeps a trial set with something to catch', () => {
     expect(trial.cases.length).toBeGreaterThan(30);
+  });
+});
+
+describe('the earlier wordings', () => {
+  it('are four for each line, each with a key of its own, and fit the text', () => {
+    expect(new Set(past.offers.map((o) => o.slug)).size).toBe(past.offers.length);
+    for (const p of POINTS) expect(past.offers.filter((o) => o.point === p)).toHaveLength(4);
+    // Unchanged on the way in: what is written in the list is what people see.
+    for (const o of past.offers) expect(readOffer(o, FIRST_HE)).toEqual({ kind: o.kind, point: o.point, part: o.part ?? null, words: o.words });
+  });
+  it('speak of nobody as a side, and promise nothing for tomorrow', () => {
+    for (const o of past.offers) expect(o.words).not.toMatch(/הצד|צדדים|לעולם|מתחייב/);
   });
 });
