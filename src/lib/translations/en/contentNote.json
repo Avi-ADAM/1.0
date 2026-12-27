@@ -4,7 +4,8 @@
     "over": "This is settled, and the content is shown as usual.",
     "held": "The content is hidden from others until {{date}}. If nothing is decided by then, it comes back.",
     "hidden": "The content is hidden from others. You can still answer and suggest a change.",
-    "shown": "The content is shown as usual."
+    "shown": "The content is shown as usual.",
+    "checked": "An automatic check hid this content from others until a person looks at it. What it found:"
   },
   "toPage": "To the page itself",
   "reason": "The reason given:",

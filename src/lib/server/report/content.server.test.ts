@@ -5,7 +5,7 @@ vi.mock('$env/dynamic/private', () => ({ env }));
 
 import { parseTarget, reportable, reportablePage, targetOf } from '$lib/report/targets';
 import { heldItem, isHeld, refreshHeld, setHeld, withoutHeld } from '$lib/server/discovery/held';
-const { answer, canTalk, clock, contentUpkeep, decide, mayDecide, submit } = await import('./content');
+const { afterLook, alreadySeen, answer, canTalk, clock, contentUpkeep, decide, firstLook, forgetReminder, mayDecide, remindOfWaiting, seenAs, submit } = await import('./content');
 const { readItem } = await import('./items');
 const { noteFor, teller } = await import('./tell');
 
@@ -71,13 +71,13 @@ describe('a report', () => {
 
   it('keeps the words as they were, and changes nothing by itself', async () => {
     const s = store();
-    expect(await submit(report, s.run, NOW)).toEqual({ id: '41' });
+    expect(await submit(report, s.run, NOW)).toMatchObject({ id: '41', caseId: '41', copy: { text: 'words' } });
     expect(s.saved()).toMatchObject({ itemType: 'user', itemId: '7', caseId: null, status: 'new', held: false, authors: ['7'], copy: { name: 'Dana', text: 'words' } });
   });
 
   it('joins a case that is open', async () => {
     const s = store([{ id: 30, attributes: {} }]);
-    await submit(report, s.run, NOW);
+    expect(await submit(report, s.run, NOW)).toMatchObject({ id: '41', caseId: '30' });
     expect(s.saved().caseId).toBe('30');
     expect(s.saved().held).toBe(false);
   });
@@ -153,11 +153,88 @@ describe('a clock', () => {
   });
 });
 
+describe('the first look of the AI', () => {
+  const copy = { name: 'A chair', text: 'the words', image: '', at: NOW.toISOString() };
+  const seen = seenAs(copy);
+
+  it('hides with no date, until a person decides', () => {
+    const next = afterLook(base, 'threat', seen, NOW);
+    expect(next).toMatchObject({ patch: { held: true, heldUntil: null, log: [{ by: 'ai', did: 'aiHold', found: 'threat', seen }] }, news: 'checked' });
+    const hidden = { ...base, ...next?.patch };
+    expect(clock(hidden, new Date(inDays(60)))).toBeNull();
+    expect(decide(hidden, 'fine', '1', '', NOW)).toMatchObject({ patch: { held: false }, news: 'released' });
+    expect(answer(hidden, '7', 'it is a quote', NOW)).toMatchObject({ status: 'answered' });
+  });
+
+  it('changes nothing when it found nothing, or when there is nothing to hide', () => {
+    expect(afterLook(base, 'clear', seen, NOW)?.patch).toEqual({ log: [{ at: NOW.toISOString(), by: 'ai', did: 'aiClear', seen }] });
+    for (const c of [{ held: true }, { status: 'closed', outcome: 'fine' }, { itemType: 'page' }]) expect(afterLook({ ...base, ...c }, 'threat', seen, NOW)).toBeNull();
+  });
+
+  it('is not taken twice at the same words, nor at words a person found fine', () => {
+    const line = { at: '', by: 'ai', did: 'aiHold', seen };
+    expect(alreadySeen({ ...base, log: [line] }, seen)).toBe(true);
+    expect(alreadySeen({ ...base, log: [line] }, seenAs({ ...copy, text: 'other words' }))).toBe(false);
+    expect(alreadySeen({ ...base, status: 'closed', outcome: 'fine', copy: { ...copy, at: 'then' } }, seen)).toBe(true);
+    // Corrected, and put back as it was.
+    expect(alreadySeen({ ...base, status: 'closed', outcome: 'changed', log: [line] }, seen)).toBe(false);
+    expect(alreadySeen(base, seen)).toBe(false);
+  });
+
+  const store = (first: any, second = first, cases = [{ id: 4, attributes: first }]) => {
+    const written: any[] = [];
+    let reads = 0;
+    const run = async (qid: string, vars: any) => {
+      if (qid === 'contentReportById') return { data: { contentReport: { data: { id: 4, attributes: reads++ ? second : first } } } };
+      if (qid === 'contentReportItemCases') return { data: { contentReports: { data: cases } } };
+      if (qid === 'contentReportUpdate') written.push(vars);
+      return { data: {} };
+    };
+    return { run, written, tell: { authors: vi.fn(async () => {}), reporters: vi.fn(async () => {}) } };
+  };
+
+  it('writes, and tells whoever stands behind it', async () => {
+    const s = store(base);
+    expect(await firstLook('4', copy, async () => 'exposed', s.run, s.tell, () => NOW)).toBe(true);
+    expect(s.written).toMatchObject([{ id: '4', data: { held: true, heldUntil: null } }]);
+    expect(s.tell.authors).toHaveBeenCalledTimes(1);
+  });
+
+  it('gives way to a person who decided meanwhile', async () => {
+    const s = store(base, { ...base, status: 'closed', outcome: 'fine' });
+    expect(await firstLook('4', copy, async () => 'threat', s.run, s.tell, () => NOW)).toBe(false);
+    expect(s.written).toHaveLength(0);
+  });
+
+  it('leaves an ordinary report when it could not be read, and does not ask when a person already did', async () => {
+    const s = store(base);
+    expect(await firstLook('4', copy, async () => null, s.run, s.tell)).toBe(false);
+    const look = vi.fn(async () => 'threat' as const);
+    const settled = store(base, base, [{ id: 2, attributes: { ...base, status: 'closed', outcome: 'fine', copy } }] as any);
+    expect(await firstLook('4', copy, look, settled.run, settled.tell)).toBe(false);
+    expect(look).not.toHaveBeenCalled();
+    expect(s.written).toHaveLength(0);
+  });
+
+  it('is not forgotten: what waits for more than a day is said once a day', async () => {
+    forgetReminder();
+    const waiting = (days: number) => ({ ...base, held: true, heldUntil: null, log: [{ at: inDays(-days), by: 'ai', did: 'aiHold', found: 'threat' }] });
+    const run = async () => ({ data: { contentReports: { data: [{ id: 4, attributes: waiting(2) }, { id: 5, attributes: waiting(0.5) }] } } });
+    const said: string[] = [];
+    const tell = async (t: string) => void said.push(t);
+    expect(await remindOfWaiting(run, tell, NOW)).toBe(1);
+    expect(await remindOfWaiting(run, tell, new Date(NOW.getTime() + 3_600_000))).toBe(0);
+    expect(said).toHaveLength(1);
+    expect(said[0]).toContain('#4');
+    expect(said[0].includes('#5')).toBe(false);
+  });
+});
+
 describe('the messages', () => {
   const row = { id: '4', attributes: { ...base, copy: { name: 'A chair', text: 'the bad words', image: '', at: '' }, status: 'closed', outcome: 'hidden', reporterId: '12', wantsReply: true, answerUntil: inDays(7) } } as any;
 
   it('exist in every language, name the thing, and quote nothing', () => {
-    for (const [who, what] of [['author', 'talk'], ['author', 'held'], ['author', 'hidden'], ['author', 'released'], ['reporter', 'fine'], ['reporter', 'changed'], ['reporter', 'hidden']] as const) {
+    for (const [who, what] of [['author', 'talk'], ['author', 'held'], ['author', 'checked'], ['author', 'hidden'], ['author', 'released'], ['reporter', 'fine'], ['reporter', 'changed'], ['reporter', 'hidden']] as const) {
       const note = noteFor(who, what, row);
       for (const lang of ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi']) {
         const said = (note.body as any)[lang] as string;

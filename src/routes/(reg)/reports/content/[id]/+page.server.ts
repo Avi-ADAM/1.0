@@ -4,7 +4,7 @@ import type { Actions, PageServerLoad } from './$types';
 import { log } from '$lib/server/log.js';
 import { strapiClient } from '$lib/server/actions/index.js';
 import { handlerIds, mayHandleReports } from '$lib/server/report/access';
-import { act, canHide, canKeepHidden, canTalk, DECISIONS, joinedTo, mayDecide, readCase, type Decision } from '$lib/server/report/content';
+import { act, canHide, canKeepHidden, canTalk, DECISIONS, joinedTo, mayDecide, readCase, waitsForPerson, type Decision } from '$lib/server/report/content';
 import { pageOf } from '$lib/server/report/items';
 import { contentReportsOpen } from '$lib/server/report/open';
 import { senders, teller } from '$lib/server/report/tell';
@@ -37,6 +37,7 @@ export const load: PageServerLoad = async (event) => {
       outcome: c.outcome ?? null,
       held: c.held === true,
       heldUntil: c.heldUntil ?? '',
+      waits: waitsForPerson(c),
       answerUntil: c.answerUntil ?? '',
       canHide: canHide(c),
       canKeepHidden: canKeepHidden(c),

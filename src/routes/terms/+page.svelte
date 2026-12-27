@@ -73,6 +73,13 @@
         for up to 3 days while it is decided on. Reported content is hidden, not deleted. Whoever published it can
         see it and answer, and is not told who reported it.
       </p>
+      {#if data.contentReview}
+        <p>
+          Reported content is also checked automatically by an AI. If it finds sexual content, a threat to someone or
+          another person's private details, it hides the content until a person has looked at it. It cannot delete
+          anything, and only a person decides what happens next.
+        </p>
+      {/if}
     {/if}
   </section>
 

@@ -99,6 +99,12 @@
       "misleading": "Impersonation or misleading",
       "spam": "Spam",
       "other": "Something else"
+    },
+    "found": {
+      "sexual": "sexual content",
+      "threat": "a threat, or a call to hurt someone",
+      "exposed": "another person's private details",
+      "refused": "content the AI service refuses to process"
     }
   }
 }

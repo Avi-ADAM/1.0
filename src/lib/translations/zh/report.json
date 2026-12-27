@@ -99,6 +99,12 @@
       "misleading": "冒充或误导",
       "spam": "垃圾信息",
       "other": "其他"
+    },
+    "found": {
+      "sexual": "色情内容",
+      "threat": "威胁或号召伤害他人",
+      "exposed": "他人的隐私信息",
+      "refused": "AI 服务拒绝处理的内容"
     }
   }
 }

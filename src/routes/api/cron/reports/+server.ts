@@ -10,8 +10,9 @@ import type { RequestHandler } from './$types';
 import { checkCron } from '$lib/server/cronAuth.js';
 import { strapiClient } from '$lib/server/actions/index.js';
 import { reportsUpkeep } from '$lib/server/report/upkeep';
-import { contentUpkeep } from '$lib/server/report/content';
+import { contentUpkeep, remindOfWaiting } from '$lib/server/report/content';
 import { contentReportsOpen } from '$lib/server/report/open';
+import { tellTeam } from '$lib/server/report/telegram';
 import { senders, teller } from '$lib/server/report/tell';
 
 export const GET: RequestHandler = async ({ request, url, fetch }) => {
@@ -23,5 +24,6 @@ export const GET: RequestHandler = async ({ request, url, fetch }) => {
   if (!contentReportsOpen()) return json(done);
   const content = await contentUpkeep(run, teller(run, senders(fetch)));
   console.log(`[cron/reports] content: ${content.hidden} hidden, ${content.released} shown again`);
+  await remindOfWaiting(run, tellTeam).catch((e) => console.error('[cron/reports] what waits was not read', e));
   return json({ ...done, content });
 };

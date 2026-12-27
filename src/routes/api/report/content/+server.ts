@@ -4,10 +4,11 @@
  * The body names a kind and an id. What it says, and who wrote it, the server reads for itself
  * ($lib/server/report/items). Open to guests, on what a guest can open, with the same limit as
  * every other report. Telegram hears that a report exists, never about what or by whom.
+ *
+ * Once it is saved, an AI may look at what was marked and hide it until a person does (§11).
  */
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { env } from '$env/dynamic/private';
 import { isLocale } from '$lib/i18n/locales.js';
 import { isReason, targetOf } from '$lib/report/targets.js';
 import { pathPattern } from '$lib/report/scrub.js';
@@ -16,7 +17,10 @@ import { clientAddressOf } from '$lib/server/clientAddress';
 import { callerKey } from '$lib/server/translation/rateLimit';
 import { takeReportSlot } from '$lib/server/report/limit';
 import { contentReportsOpen } from '$lib/server/report/open';
-import { submit } from '$lib/server/report/content';
+import { firstLook, submit } from '$lib/server/report/content';
+import { lookWithGemini, reviewOpen } from '$lib/server/report/review';
+import { senders, teller } from '$lib/server/report/tell';
+import { tellTeam } from '$lib/server/report/telegram';
 
 const MAX_BODY = 12_000;
 
@@ -38,6 +42,7 @@ export const POST: RequestHandler = async ({ request, locals, fetch: eventFetch,
   const ip = clientAddressOf({ request, getClientAddress }) || 'unknown';
   if (!takeReportSlot(callerKey(uid ?? undefined, ip)).ok) return json({ success: false, error: 'too many reports' }, { status: 429 });
 
+  const run = (qid: string, vars: Record<string, unknown>) => strapiClient.execute(qid, vars, undefined, eventFetch);
   let done;
   try {
     done = await submit(
@@ -51,7 +56,7 @@ export const POST: RequestHandler = async ({ request, locals, fetch: eventFetch,
         reporterId: uid,
         wantsReply: body.reply === true
       },
-      (qid, vars) => strapiClient.execute(qid, vars, undefined, eventFetch)
+      run
     );
   } catch (e) {
     console.error('[content report] not saved', e);
@@ -61,11 +66,15 @@ export const POST: RequestHandler = async ({ request, locals, fetch: eventFetch,
 
   // The two reasons that cannot wait are said to be that, so it is opened first.
   const urgent = body.reason === 'danger' || body.reason === 'private';
-  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN_NEW}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: env.NEW_TELEGRAM, text: `🚩 דיווח על תוכן #${done.id}${urgent ? ' · דחוף' : ''}\nhttps://www.1lev1.com/reports` })
-  }).catch((e) => console.error('[content report] Telegram was not told', e));
+  await tellTeam(`🚩 דיווח על תוכן #${done.id}${urgent ? ' · דחוף' : ''}\nhttps://www.1lev1.com/reports`);
+
+  // Not waited for: whoever reported is answered now, and a failure here leaves an ordinary report.
+  const { caseId, copy } = done;
+  if (copy && reviewOpen()) {
+    void firstLook(caseId, copy, lookWithGemini, run, teller(run, senders(eventFetch)))
+      .then((hidden) => hidden && tellTeam(`🙈 התוכן בדיווח #${caseId} הוסתר אוטומטית, ומחכה לבדיקה של אדם\nhttps://www.1lev1.com/reports/content/${caseId}`))
+      .catch((e) => console.error('[content report] no first look', e));
+  }
 
   return json({ success: true, id: done.id });
 };

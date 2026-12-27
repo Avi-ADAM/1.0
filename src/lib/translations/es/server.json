@@ -86,6 +86,10 @@
         "title": "Un contenido tuyo está oculto por ahora",
         "body": "Nos escribieron sobre \"{{name}}\". Está oculto para los demás hasta que haya una decisión y no se ha borrado nada. Ya puedes responder."
       },
+      "checked": {
+        "title": "Tu contenido está oculto hasta que se revise",
+        "body": "Recibimos un aviso sobre \"{{name}}\", y una revisión automática lo ocultó a los demás hasta que lo vea una persona. No se borró nada. Si es un error, puedes escribirnos ya."
+      },
       "hidden": {
         "title": "Un contenido tuyo está oculto",
         "body": "\"{{name}}\" está oculto para los demás y no se ha borrado nada. Todavía puedes responder y proponer un cambio."

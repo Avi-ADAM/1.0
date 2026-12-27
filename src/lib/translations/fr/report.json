@@ -99,6 +99,12 @@
       "misleading": "Usurpation ou tromperie",
       "spam": "Spam",
       "other": "Autre chose"
+    },
+    "found": {
+      "sexual": "contenu sexuel",
+      "threat": "menace ou appel à blesser quelqu’un",
+      "exposed": "informations privées d’une autre personne",
+      "refused": "contenu que le service d’IA refuse de traiter"
     }
   }
 }

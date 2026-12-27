@@ -4,7 +4,8 @@
     "over": "Está resuelto y el contenido se muestra como siempre.",
     "held": "El contenido está oculto para los demás hasta el {{date}}. Si no se decide nada antes, volverá.",
     "hidden": "El contenido está oculto para los demás. Todavía puedes responder y proponer un cambio.",
-    "shown": "El contenido se muestra como siempre."
+    "shown": "El contenido se muestra como siempre.",
+    "checked": "Una revisión automática ocultó este contenido a los demás hasta que lo vea una persona. Lo que encontró:"
   },
   "toPage": "A la página",
   "reason": "El motivo indicado:",

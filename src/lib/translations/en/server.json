@@ -86,6 +86,10 @@
         "title": "Something you wrote is hidden for now",
         "body": "Someone wrote to us about \"{{name}}\". It is hidden from others until there is a decision, and nothing was deleted. You can answer already."
       },
+      "checked": {
+        "title": "Your content is hidden until it is checked",
+        "body": "We received a report about \"{{name}}\", and an automatic check hid it from others until a person looks at it. Nothing was deleted. If this is a mistake, you can write to us now."
+      },
       "hidden": {
         "title": "Something you wrote is hidden",
         "body": "\"{{name}}\" is hidden from others, and nothing was deleted. You can still answer and suggest a change."

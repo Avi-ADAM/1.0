@@ -99,6 +99,12 @@
       "misleading": "Suplantación o engaño",
       "spam": "Spam",
       "other": "Otra cosa"
+    },
+    "found": {
+      "sexual": "contenido sexual",
+      "threat": "una amenaza o un llamado a hacer daño a alguien",
+      "exposed": "datos privados de otra persona",
+      "refused": "contenido que el servicio de IA se niega a procesar"
     }
   }
 }

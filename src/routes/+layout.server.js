@@ -5,6 +5,7 @@ import { dev } from '$app/env';
 import { env } from '$env/dynamic/private';
 import { spaceSyncIsOff } from '$lib/space/syncFlag';
 import { contentReportsOpen } from '$lib/server/report/open';
+import { reviewOpen } from '$lib/server/report/review';
 
 export const load = async ({ url, locals }) => {
   const { pathname } = url;
@@ -46,6 +47,8 @@ export const load = async ({ url, locals }) => {
     spaceSyncOff: spaceSyncIsOff(env.SPACE_SYNC, dev),
     // Whether "this content is not right" is offered (PLAN_REPORTS stage 3).
     contentReports: contentReportsOpen(),
+    // Whether an AI looks at what was reported: /privacy and /terms say so while it does.
+    contentReview: reviewOpen(),
     // Set once, on the request where the dead cookie was found and cleared, so
     // the layout can show "your session expired — sign in again" instead of
     // letting a long-absent member think they were never logged in.

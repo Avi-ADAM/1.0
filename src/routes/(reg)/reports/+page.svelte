@@ -18,7 +18,7 @@
             <strong dir="auto">{c.name}</strong>
             <span>
               #{c.id} · {$t(`report.content.reason.${c.reason}`)} · {$t(`reportDesk.content.status.${c.outcome ?? c.status}`)} · {when(c.at)}
-              {#if c.held && c.status !== 'closed'}· {$t('reportDesk.content.heldNow')}{/if}
+              {#if c.held && c.status !== 'closed'}· {$t(c.waits ? 'reportDesk.content.aiWaits' : 'reportDesk.content.heldNow')}{/if}
             </span>
           </a>
         </li>

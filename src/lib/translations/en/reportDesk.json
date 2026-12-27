@@ -56,7 +56,9 @@
       "changed": "Decided it was corrected",
       "hide": "Decided to keep it hidden",
       "silence": "The time passed with no answer, and it was hidden",
-      "holdEnded": "The time passed with no decision, and it came back"
+      "holdEnded": "The time passed with no decision, and it came back",
+      "aiHold": "The AI check hid the content. What it found:",
+      "aiClear": "The AI check found nothing severe"
     },
     "do": {
       "talk": "Send a proposal",
@@ -70,6 +72,7 @@
       "needWords": "A proposal needs a few words",
       "changed": "Something changed in the meantime. Refresh the page",
       "failed": "This was not saved. You can try again"
-    }
+    },
+    "aiWaits": "Hidden automatically, waiting for a person to decide"
   }
 }

@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { strapiClient } from '$lib/server/actions/index.js';
 import { mayHandleReports } from '$lib/server/report/access';
-import { listCases } from '$lib/server/report/content';
+import { listCases, waitsForPerson } from '$lib/server/report/content';
 import { contentReportsOpen } from '$lib/server/report/open';
 
 export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
   const [res, cases] = await Promise.all([run('siteReportsList', { limit: 100 }), contentReportsOpen() ? listCases(run) : []]);
   // What waits for somebody first, and in it what cannot wait.
   const rank = (c: (typeof cases)[number]['attributes']) =>
-    (c.status === 'closed' ? 4 : c.status === 'talking' ? 2 : 0) + (c.reason === 'danger' || c.reason === 'private' ? 0 : 1);
+    (c.status === 'closed' ? 4 : c.status === 'talking' ? 2 : 0) + (c.reason === 'danger' || c.reason === 'private' || waitsForPerson(c) ? 0 : 1);
   return {
     cases: cases
       .map(({ id, attributes: c }) => ({
@@ -23,6 +23,7 @@ export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
         status: c.status,
         outcome: c.outcome ?? null,
         held: c.held === true,
+        waits: waitsForPerson(c),
         at: c.createdAt ?? ''
       }))
       .sort((a, b) => a.rank - b.rank),

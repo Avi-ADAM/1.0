@@ -21,6 +21,7 @@ const saved = () => execute.mock.calls.find((c) => c[0] === 'contentReportCreate
 let telegram: string[];
 beforeEach(() => {
   env.CONTENT_REPORTS = 'on';
+  env.REPORT_AI_KEY = '';
   resetReportLimits();
   telegram = [];
   execute.mockReset();
@@ -56,6 +57,30 @@ describe('/api/report/content', () => {
     expect(telegram).toHaveLength(1);
     expect(telegram[0]).toContain('#41');
     for (const secret of ['Dana', 'the words', 'see the last line', '12', 'user']) expect(telegram[0].includes(secret)).toBe(false);
+  });
+
+  it('answers first, and lets the AI look only with a key of its own', async () => {
+    env.REPORT_AI_KEY = 'paid';
+    const asked: any[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, init: RequestInit) => {
+        if (String(url).includes('api.telegram.org')) telegram.push(JSON.parse(String(init.body)).text);
+        else asked.push(JSON.parse(String(init.body)));
+        return Response.json({ candidates: [{ content: { parts: [{ text: '{"kind":"threat","certain":true}' }] } }] });
+      })
+    );
+    const row = { id: '41', attributes: { itemType: 'user', itemId: '7', status: 'new', authors: [], held: false, log: [] } };
+    const before = execute.getMockImplementation()!;
+    execute.mockImplementation(async (qid: string, ...rest: any[]) => (qid === 'contentReportById' ? { data: { contentReport: { data: row } } } : before(qid, ...rest)));
+    expect(await (await send(good)).json()).toEqual({ success: true, id: '41' });
+    await vi.waitFor(() => expect(telegram).toHaveLength(2));
+    const written = execute.mock.calls.find((c) => c[0] === 'contentReportUpdate')?.[1];
+    expect(written).toMatchObject({ id: '41', data: { held: true, heldUntil: null } });
+    // What was reported goes to the AI, and what the reporter wrote does not.
+    expect(JSON.stringify(asked[0])).toContain('the words');
+    expect(JSON.stringify(asked[0]).includes('see the last line')).toBe(false);
+    expect(telegram[1].includes('Dana') || telegram[1].includes('the words')).toBe(false);
   });
 
   it('refuses what is not a report', async () => {

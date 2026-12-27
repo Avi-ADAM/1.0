@@ -20,6 +20,8 @@
     {#if r.answerUntil}· {$t('reportDesk.content.answerUntil', { date: day(r.answerUntil) })}{/if}
   </p>
 
+  {#if r.waits}<p><strong>{$t('reportDesk.content.aiWaits')}</strong></p>{/if}
+
   {#if r.copy}
     <article>
       <h2 dir="auto">{r.copy.name}</h2>
@@ -60,8 +62,9 @@
     <ol>
       {#each r.log as line, i (i)}
         <li>
-          <span class="meta">{when(line.at)}{#if line.by !== 'clock'}&nbsp;· {$t('reportDesk.member', { id: line.by })}{/if}</span>
+          <span class="meta">{when(line.at)}{#if line.by !== 'clock' && line.by !== 'ai'}&nbsp;· {$t('reportDesk.member', { id: line.by })}{/if}</span>
           {$t(`reportDesk.content.did.${line.did}`)}
+          {#if line.found}{$t(`report.content.found.${line.found}`)}{/if}
           {#if line.words}<p class="words" dir="auto">{line.words}</p>{/if}
         </li>
       {/each}

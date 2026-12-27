@@ -4,7 +4,8 @@
     "over": "C'est réglé, et le contenu est affiché comme d'habitude.",
     "held": "Le contenu est masqué aux autres jusqu'au {{date}}. Sans décision d'ici là, il reviendra.",
     "hidden": "Le contenu est masqué aux autres. Vous pouvez encore répondre et proposer un changement.",
-    "shown": "Le contenu est affiché comme d'habitude."
+    "shown": "Le contenu est affiché comme d'habitude.",
+    "checked": "Une vérification automatique a masqué ce contenu aux autres jusqu’à ce qu’une personne le regarde. Ce qu’elle a trouvé :"
   },
   "toPage": "Vers la page",
   "reason": "La raison indiquée :",

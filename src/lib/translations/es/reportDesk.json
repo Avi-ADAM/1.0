@@ -56,7 +56,9 @@
       "changed": "Se decidió que quedó corregido",
       "hide": "Se decidió mantenerlo oculto",
       "silence": "Pasó el plazo sin respuesta y se ocultó",
-      "holdEnded": "Pasó el plazo sin decisión y volvió a mostrarse"
+      "holdEnded": "Pasó el plazo sin decisión y volvió a mostrarse",
+      "aiHold": "La revisión con IA ocultó el contenido. Lo que encontró:",
+      "aiClear": "La revisión con IA no encontró nada grave"
     },
     "do": {
       "talk": "Enviar una propuesta",
@@ -70,6 +72,7 @@
       "needWords": "Una propuesta necesita unas palabras",
       "changed": "Algo cambió mientras tanto. Actualiza la página",
       "failed": "No se guardó. Puedes intentarlo de nuevo"
-    }
+    },
+    "aiWaits": "Oculto automáticamente, a la espera de que decida una persona"
   }
 }

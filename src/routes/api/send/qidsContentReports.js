@@ -29,6 +29,14 @@ export const contentReportQids = {
       pagination: { limit: 1 }
     ) { data { ${ROW} } }
   }`,
+  // Every case there was of an item: what was already looked at is not looked at again.
+  'contentReportItemCases': `query ContentReportItemCases($itemType: String!, $itemId: String!) {
+    contentReports(
+      filters: { itemType: { eq: $itemType }, itemId: { eq: $itemId }, caseId: { null: true } }
+      sort: "id:desc"
+      pagination: { limit: 20 }
+    ) { data { ${ROW} } }
+  }`,
   'contentReportCases': `query ContentReportCases($limit: Int!) {
     contentReports(filters: { caseId: { null: true } }, sort: "createdAt:desc", pagination: { limit: $limit }) { data { ${ROW} } }
   }`,
@@ -39,6 +47,14 @@ export const contentReportQids = {
     contentReports(filters: { held: { eq: true } }, sort: "id:asc", pagination: { start: $start, limit: 100 }) {
       data { id attributes { itemType itemId authors status heldUntil } }
     }
+  }`,
+  // Hidden with no date and not settled: what the AI hid, until a person decides.
+  'contentReportsWaiting': `query ContentReportsWaiting {
+    contentReports(
+      filters: { held: { eq: true }, heldUntil: { null: true }, status: { ne: "closed" } }
+      sort: "id:asc"
+      pagination: { limit: 100 }
+    ) { data { ${ROW} } }
   }`,
   // What a clock has run out for.
   'contentReportsDue': `query ContentReportsDue($now: DateTime!) {

@@ -17,6 +17,8 @@
       {$t('contentNote.state.over')}
     {:else if n.held && n.heldUntil}
       {$t('contentNote.state.held', { date: day(n.heldUntil) })}
+    {:else if n.checked}
+      {$t('contentNote.state.checked')} {$t(`report.content.found.${n.checked}`)}
     {:else if n.held}
       {$t('contentNote.state.hidden')}
     {:else}

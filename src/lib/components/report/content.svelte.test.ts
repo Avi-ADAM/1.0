@@ -136,6 +136,9 @@ describe('the pages of a report', () => {
     const view = render(NotePage, { data: { note } as any, form: null });
     expect(view.container.querySelector('blockquote')?.textContent).toContain('please change');
     expect(view.container.querySelector('textarea[name=words]')).toBeTruthy();
+    const checked = render(NotePage, { data: { note: { ...note, status: 'new', held: true, checked: 'threat', talk: [] } } as any, form: null });
+    expect(checked.container.textContent).toContain('contentNote.state.checked');
+    expect(checked.container.textContent).toContain('report.content.found.threat');
     const over = render(NotePage, { data: { note: { ...note, status: 'closed', outcome: 'fine', mayAnswer: false } } as any, form: null });
     expect(over.container.querySelector('form')).toBeNull();
   });

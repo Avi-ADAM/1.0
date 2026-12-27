@@ -5,18 +5,18 @@
  */
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { env } from '$env/dynamic/private';
 import { strapiClient } from '$lib/server/actions/index.js';
-import { answer, readCase, save, type CaseRow } from '$lib/server/report/content';
+import { answer, foundBy, readCase, save, waitsForPerson, type CaseRow } from '$lib/server/report/content';
 import { pageOf, type Run } from '$lib/server/report/items';
 import { contentReportsOpen } from '$lib/server/report/open';
+import { tellTeam } from '$lib/server/report/telegram';
 
 async function open(id: string, uid: string, run: Run): Promise<CaseRow> {
   if (!contentReportsOpen() || !uid || !/^\d{1,9}$/.test(id)) error(404, 'Not found');
   const row = await readCase(id, run);
   const c = row?.attributes;
   // A report nobody wrote to them about is not theirs to know of.
-  const told = c && (c.held || (c.log ?? []).some((l) => l.did === 'talk' || l.did === 'hold' || l.did === 'silence' || l.did === 'hide'));
+  const told = c && (c.held || (c.log ?? []).some((l) => ['talk', 'hold', 'aiHold', 'silence', 'hide'].includes(l.did)));
   if (!row || !told || !(c.authors ?? []).includes(uid)) error(404, 'Not found');
   return row;
 }
@@ -36,6 +36,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch }) => {
       status: c.status,
       outcome: c.outcome ?? null,
       held: c.held === true,
+      /** Hidden by the automatic check, and what it found. Until a person decides. */
+      checked: waitsForPerson(c) ? foundBy(c) : null,
       heldUntil: c.status === 'closed' ? '' : (c.heldUntil ?? ''),
       answerUntil: c.answerUntil ?? '',
       mayAnswer: answer(c, uid, 'x', new Date()) !== null,
@@ -63,11 +65,7 @@ export const actions: Actions = {
       return fail(502, { problem: 'failed', words });
     }
     // Telegram hears that there is an answer, not what it says.
-    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN_NEW}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: env.NEW_TELEGRAM, text: `💬 תשובה לדיווח על תוכן #${row.id}\nhttps://www.1lev1.com/reports/content/${row.id}` })
-    }).catch((e) => console.error('[content note] Telegram was not told', e));
+    await tellTeam(`💬 תשובה לדיווח על תוכן #${row.id}\nhttps://www.1lev1.com/reports/content/${row.id}`);
     return { sent: true };
   }
 };
