@@ -51,6 +51,14 @@ const CONSENSUS_QIDS = new Set([
 	'ListIssues', 'ListClauses', 'CreateIssue', 'CreateClause', 'UpdateClause'
 ]);
 
+/**
+ * A member's own rows that members' role may not read in Strapi (Chezin holds
+ * names, emails and phones, so it is closed to both roles). The caller still
+ * needs a session, and guards.js pins the question to them; only then is it
+ * asked with the service token.
+ */
+const OWN_ROWS_BY_SERVICE = new Set(['ConsensusMyPlaces']);
+
 /** qids where arg.support === true triggers server-side idempotent vote (read-then-write) */
 const VOTE_QIDS = new Set(['42UpdatePosition', 'UpdateArgument']);
 
@@ -159,6 +167,7 @@ export async function POST({ request, cookies, locals }) {
 		jw = getServiceToken(false);
 	} else {
 		jw = cookies.get('jwt');
+		if (jw && idL && OWN_ROWS_BY_SERVICE.has(queId)) jw = getServiceToken(false);
 	}
 
 	if (!jw) {

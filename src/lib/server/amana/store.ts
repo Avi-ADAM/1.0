@@ -2,7 +2,8 @@
  * The Amana's shared base, read from and written to Strapi
  * (docs/inprogress/PLAN_AMANA_BASE.md). Strapi holds rows; every rule is here.
  *
- * - Off until `AMANA_SECRET` is set. The two one-way ids below are made with it.
+ * - Open unless `AMANA_BASE=off`. The two one-way ids below are made with a secret
+ *   of its own, or with one made from `API_KEY_NONCE`, which every server has.
  * - A signature and an answer of one browser carry two different ids, so nobody
  *   who reads the tables can put a name beside a "no".
  * - It asks /api/send itself and not through `sendToSer`, which writes every
@@ -31,9 +32,15 @@ export class AmanaError extends Error {
   }
 }
 
-const secret = (): string => (env.AMANA_SECRET ?? '').trim();
+/** Changing either one parts every browser from what it signed and answered. */
+const secret = (): string => {
+  const own = (env.AMANA_SECRET ?? '').trim();
+  const shared = (env.API_KEY_NONCE ?? '').trim();
+  if (own || shared.length < 32) return own;
+  return createHmac('sha256', shared).update('amana-base').digest('hex');
+};
 /** A short secret would let a reader of the tables try every id; then the page stays closed. */
-export const amanaIsOpen = (): boolean => secret().length >= 24;
+export const amanaIsOpen = (): boolean => env.AMANA_BASE !== 'off' && secret().length >= 24;
 
 export const newVisitor = (): string => randomUUID();
 export const isVisitor = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f-]{36}$/.test(v);

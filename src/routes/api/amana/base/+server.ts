@@ -5,8 +5,8 @@
  * GET  ?lang=he  the text, the real counts, what this browser answered, the open changes
  * POST {action}  sign · withdraw · no · offer · judge · say
  *
- * `{open: false, why}` is an answer like any other: `off` before AMANA_SECRET is
- * set, `down` when Strapi (or its tables) is not there, `lang` when there is no
+ * `{open: false, why}` is an answer like any other: `off` when AMANA_BASE=off
+ * (or there is no secret to work with), `down` when Strapi (or its tables) is not there, `lang` when there is no
  * text in that language. The page says which.
  */
 import { json } from '@sveltejs/kit';

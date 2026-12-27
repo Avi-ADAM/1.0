@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const env = vi.hoisted(() => ({ AMANA_SECRET: 'a-test-secret-of-32-characters-x', AMANA_AI_KEY: '' }) as Record<string, string>);
@@ -94,6 +95,8 @@ beforeEach(() => {
   forget();
   env.AMANA_SECRET = 'a-test-secret-of-32-characters-x';
   env.AMANA_AI_KEY = '';
+  env.API_KEY_NONCE = '';
+  env.AMANA_BASE = '';
 });
 
 describe('the base of the Amana', () => {
@@ -103,6 +106,30 @@ describe('the base of the Amana', () => {
       expect((await browser().get()).body).toEqual({ open: false, why: 'off' });
       expect((await browser().post({ action: 'sign' })).status).toBe(503);
     }
+    expect(db.fetch).not.toHaveBeenCalled();
+  });
+
+  it('is open with no secret of its own, and never keeps the one it is made from', async () => {
+    env.AMANA_SECRET = '';
+    env.API_KEY_NONCE = 'the-server-has-this-one-anyway-0123456789';
+    const a = browser();
+    const { body } = await a.get();
+    expect(body.open).toBe(true);
+    const signed = await a.post({ action: 'sign', name: 'Noa', lang: 'he', text: body.text.id });
+    expect(signed.body.counts.signed).toBe(1);
+    const visitor = [...a.jar.values()][0];
+    const plain = createHmac('sha256', env.API_KEY_NONCE).update(`sign:${visitor}`).digest('hex');
+    expect(plain.startsWith(db.t.Signature[0].key)).toBe(false);
+    // The same browser is the same person on the next visit.
+    forget();
+    expect((await a.get()).body.mine).toEqual(signed.body.mine);
+  });
+
+  it('closes with AMANA_BASE=off, whatever secrets there are', async () => {
+    env.AMANA_BASE = 'off';
+    env.API_KEY_NONCE = 'the-server-has-this-one-anyway-0123456789';
+    expect((await browser().get()).body).toEqual({ open: false, why: 'off' });
+    expect((await browser().post({ action: 'sign' })).status).toBe(503);
     expect(db.fetch).not.toHaveBeenCalled();
   });
 

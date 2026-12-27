@@ -1473,7 +1473,8 @@ const qids_base = {
   // arg: { uid } — pinned to the caller in guards.js. The consensus site's
   // local map opens on the places a member belongs to: the countries on their
   // account and the ones they picked when signing the agreement (their chezin).
-  // JWT path only: a charter signatory's countries come from the `country`
+  // For a signed-in member only, asked with the service token (OWN_ROWS_BY_SERVICE
+  // in +server.js): a charter signatory's countries come from the `country`
   // cookie that /api/chezin leaves on .1lev1.com.
   'ConsensusMyPlaces': `
     query ConsensusMyPlaces($uid: ID!) {
