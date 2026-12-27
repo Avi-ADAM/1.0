@@ -1,207 +1,124 @@
+<!--
+  /about - what 1lev1 is in two sentences, and the pages that say the rest.
+
+  Until 2026-12-27 this address held the text on the agreement on peace and
+  security, from the days when the site was mostly that agreement (it has its
+  own site now, linked last). It stays a short door on purpose: a thing that has
+  a page of its own is linked here, not told again.
+-->
 <script>
-  /**
-   * "About the agreement" — the oldest page on the site, and the last one
-   * whose prose was written straight into the markup (PLAN_EN_READINESS
-   * stage 5.1). Every word now comes from the `about` namespace in all five
-   * locales, and the direction follows the reader instead of a fixed `rtl`.
-   */
-  import { t, isRtl } from '$lib/translations';
+  import { t } from '$lib/translations';
+
+  const LINKS = [
+    { key: 'how', href: '/structure' },
+    { key: 'why', href: '/why' },
+    { key: 'split', href: '/partnership' },
+    // The site's own rikma.
+    { key: 'team', href: '/project/1' },
+    { key: 'faq', href: '/faq' },
+    { key: 'treaty', href: 'https://agreement.1lev1.com', away: true }
+  ];
 </script>
 
 <svelte:head>
-  <title>{$t('about.title')} · 1💗1</title>
+  <title>{$t('about.meta.title')}</title>
+  <meta name="description" content={$t('about.meta.description')} />
 </svelte:head>
 
-<div class="body" dir={$isRtl ? 'rtl' : 'ltr'}>
-  <div class="welcome" dir={$isRtl ? 'rtl' : 'ltr'}>
-    <picture>
-      <source
-        srcset="https://res.cloudinary.com/love1/image/upload/v1639246150/%D7%A9%D7%9C%D7%95%D7%9D_ej69q7.jpg"
-        type="image/webp"
-      />
-      <img
-        src="https://res.cloudinary.com/love1/image/upload/v1639246150/%D7%A9%D7%9C%D7%95%D7%9D_ej69q7.jpg"
-        alt={$t('about.imageAlt')}
-      />
-    </picture>
-  </div>
+<article class="ab">
+  <h1>{$t('about.title')}</h1>
+  <p class="ab-lede">{$t('about.p1')}</p>
+  <p>{$t('about.p2')}</p>
 
-  <div class="intro" dir={$isRtl ? 'rtl' : 'ltr'}>
-    <p class="pre-line">{$t('about.intro1')}</p>
-    <p>{$t('about.intro2')}</p>
-    <p>{$t('about.intro3')}</p>
-    <p>{$t('about.contact', { email: 'baruch@1lev1.com' })}</p>
-    <p>
-      {$t('about.aboutPrefix')}
-      <a
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-gold hover:text-mturk"
-        href="https://shalom.1lev1.world">1💗1</a
-      >
-    </p>
-  </div>
-
-  <div class="rabi" dir={$isRtl ? 'rtl' : 'ltr'}>
-    <strong>{$t('about.prayerTitle')}</strong>
-    <div class="prayer-text">{$t('about.prayerBody')}</div>
-  </div>
-
-  <div class="fli" dir={$isRtl ? 'rtl' : 'ltr'}>
-    <span class="sec">
-      <div class="link-row">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.facebook.com/1lev1"
-          class="text-barbi"
-        >
-          {$t('about.linkFacebook')}
-          <img
-            class="lnk-icon"
-            height="32"
-            width="32"
-            alt="Facebook"
-            src="https://res.cloudinary.com/love1/image/upload/v1639258134/NicePng_oro-png_2336309_rkhbf8.png"
-          />
+  <h2>{$t('about.linksTitle')}</h2>
+  <ul class="ab-links">
+    {#each LINKS as l (l.key)}
+      <li>
+        <a href={l.href} target={l.away ? '_blank' : undefined} rel={l.away ? 'noopener' : undefined}>
+          <strong>{$t(`about.links.${l.key}.title`)}</strong>
+          <span>{$t(`about.links.${l.key}.text`)}</span>
         </a>
-      </div>
-      <div class="link-row">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://www.facebook.com/worldnonviolent"
-          class="text-barbi"
-        >
-          {$t('about.linkTreaty')}
-          <img
-            class="lnk-icon"
-            height="32"
-            width="32"
-            alt="Facebook"
-            src="https://res.cloudinary.com/love1/image/upload/v1639258134/NicePng_oro-png_2336309_rkhbf8.png"
-          />
-        </a>
-      </div>
-    </span>
-    <span class="sec">
-      <div class="th">
-        <div class="link-row">
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://discord.gg/DNaMwrXzyS"
-            class="text-barbi"
-          >
-            {$t('about.linkDiscord')}
-            <img
-              class="lnk-icon"
-              height="32"
-              width="64"
-              alt="Discord"
-              src="https://res.cloudinary.com/love1/image/upload/v1641482980/discord-seeklogo.com_tkftet.svg"
-            />
-          </a>
-        </div>
-      </div>
-    </span>
-  </div>
-</div>
+      </li>
+    {/each}
+  </ul>
+
+  <p class="ab-contact">{$t('about.contact', { email: 'baruch@1lev1.com' })}</p>
+</article>
 
 <style>
-  .body {
-    height: 100vh;
-    width: 100vw;
-    background-color: black !important;
-    overflow-y: scroll;
+  .ab {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 5rem;
+    color: var(--text);
+    font-size: 1.07rem;
+    line-height: 1.8;
   }
-  .welcome {
-    position: relative;
-    width: 100vw;
-    align-items: center;
-    aspect-ratio: 9/1;
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 7vw, 3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--gold);
   }
-  .welcome img {
-    position: absolute;
-    width: 100%;
+
+  h2 {
+    margin: 2.5rem 0 1rem;
+    font-size: clamp(1.3rem, 4vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--gold);
+  }
+
+  p {
+    margin: 0 0 0.75rem;
+  }
+
+  .ab-lede {
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  .ab-links {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ab-links a {
+    display: grid;
+    gap: 0.2rem;
     height: 100%;
-    top: 0;
-    display: block;
-  }
-  .intro {
-    padding: 1vh 8vw 0 8vw;
-    text-align: center;
-    font-size: 100%;
-    color: var(--barbi-pink);
-    width: 100vw;
-  }
-  .intro p {
-    margin: 0 0 0.6em 0;
-  }
-  .pre-line {
-    white-space: pre-line;
-  }
-  .prayer-text {
-    white-space: pre-line;
+    align-content: start;
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+    border-radius: var(--radius-theme, 0.75rem);
+    background: var(--s1, rgba(255, 255, 255, 0.06));
+    color: var(--text);
     line-height: 1.6;
-    margin-top: 0.5em;
+    text-decoration: none;
   }
-  .fli {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+
+  .ab-links a:hover,
+  .ab-links a:focus-visible {
+    border-color: var(--gold);
   }
-  .sec {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+
+  .ab-links strong {
+    font-size: 1.1rem;
+    color: var(--gold);
   }
-  .th {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
+
+  .ab-contact {
+    margin-top: 2.5rem;
   }
-  .link-row {
-    white-space: nowrap;
-    padding: 5px;
-  }
-  .lnk-icon {
-    vertical-align: middle;
-  }
-  @media (min-width: 620px) {
-    .body {
-      min-height: 100vh;
-      max-height: 100vh;
-      width: 100vw;
-      background-color: black !important;
-      color: black !important;
+
+  @media (min-width: 640px) {
+    .ab-links {
+      grid-template-columns: 1fr 1fr;
     }
-    .welcome {
-      aspect-ratio: 7/1;
-    }
-    .sec {
-      flex-direction: row;
-    }
-  }
-  @media (min-width: 840px) {
-    .welcome {
-      position: relative;
-      width: 100vw;
-      align-items: center;
-      aspect-ratio: 5/1;
-    }
-    .fli {
-      flex-direction: row;
-    }
-  }
-  .rabi {
-    color: rgb(21, 203, 209);
-    font-family: 'StamSefarad', serif;
-    text-align: center;
-    font-size: 100%;
-    padding: 1vh 4vw 1vh 4vw;
   }
 </style>

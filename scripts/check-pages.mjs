@@ -22,8 +22,8 @@ const SITE = 'https://www.1lev1.com';
 const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8);
 
 /**
- * `sees` is a selector that must be on the page once it has settled. `phone`: with
- * --shots, also a picture of the whole page, and one more at phone width.
+ * `sees` is a selector that must be on the page once it has settled. `phone`: must
+ * also fit a phone's width; with --shots, two more pictures, of the whole page and at that width.
  */
 const PAGES = [
   { path: '/', sees: 'canvas' },
@@ -36,7 +36,7 @@ const PAGES = [
   { path: '/grow', sees: '.grow-page' },
   { path: '/signup', sees: '#email' },
   { path: '/quorum', sees: 'canvas' },
-  { path: '/about', sees: '.rabi', phone: true },
+  { path: '/about', sees: '.ab-links', phone: true },
   { path: '/what-stays-with-you', sees: '.wd-draft', phone: true }
 ];
 // Still declares a tag both on the page and in the component it shows.
@@ -140,19 +140,21 @@ async function checkInBrowser(browser, { path, sees, phone }) {
   } catch (e) {
     fail(path, e.message.split('\n')[0]);
   }
+  const shot = (name = '') =>
+    page
+      .screenshot({ path: `${shots}/${path.replace(/\W+/g, '_') || 'page'}${name}.png`, fullPage: !!name })
+      .catch(() => {});
   if (shots) {
     mkdirSync(shots, { recursive: true });
-    const shot = (name = '') =>
-      page
-        .screenshot({ path: `${shots}/${path.replace(/\W+/g, '_') || 'page'}${name}.png`, fullPage: !!name })
-        .catch(() => {});
     await shot();
-    if (phone) {
-      await shot('_whole');
-      await page.setViewportSize({ width: 390, height: 844 });
-      await page.waitForTimeout(500);
-      await shot('_phone');
-    }
+    if (phone) await shot('_whole');
+  }
+  if (phone) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(500);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (wide > 390) fail(path, `is ${wide}px wide on a 390px phone`);
+    if (shots) await shot('_phone');
   }
   await context.close();
 }

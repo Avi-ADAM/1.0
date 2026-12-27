@@ -40,8 +40,8 @@ export const ROUTED = {
     store: at('/plugins', '/site-login', '/lev', /\/moach\/[^/]+/),
     // The promo tracker (a store plugin, docs/HOWTO_ADD_PLUGIN.md).
     promo: at(/\/moach\/[^/]+\/promo/),
-    // The public "about the agreement" page (PLAN_EN_READINESS stage 5.1):
-    // one long-form page, its own namespace, routed to that page alone.
+    // The public about page (PLAN_EN_READINESS stage 5.1):
+    // its own namespace, routed to that page alone.
     about: at('/about'),
     // The reports' page, for whoever handles them (PLAN_REPORTS §6.3).
     reportDesk: at('/reports'),
