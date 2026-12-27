@@ -21,7 +21,10 @@ import { chromium } from 'playwright';
 const SITE = 'https://www.1lev1.com';
 const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8);
 
-/** `sees` is a selector that must be on the page once it has settled. */
+/**
+ * `sees` is a selector that must be on the page once it has settled. `phone`: with
+ * --shots, also a picture of the whole page, and one more at phone width.
+ */
 const PAGES = [
   { path: '/', sees: 'canvas' },
   { path: '/?lang=en', sees: 'canvas' },
@@ -32,7 +35,9 @@ const PAGES = [
   { path: '/plugins', sees: 'a[href*="/plugins/"]' },
   { path: '/grow', sees: '.grow-page' },
   { path: '/signup', sees: '#email' },
-  { path: '/quorum', sees: 'canvas' }
+  { path: '/quorum', sees: 'canvas' },
+  { path: '/about', sees: '.rabi', phone: true },
+  { path: '/what-stays-with-you', sees: '.wd-draft', phone: true }
 ];
 // Still declares a tag both on the page and in the component it shows.
 const TWICE = ['/grow'];
@@ -122,7 +127,7 @@ async function checkCard(path) {
     fail(path, `share card: ${res.status}, ${res.headers.get('content-type')}, ${size} bytes`);
 }
 
-async function checkInBrowser(browser, { path, sees }) {
+async function checkInBrowser(browser, { path, sees, phone }) {
   const context = await browser.newContext({ locale: 'he-IL', viewport: { width: 1280, height: 800 } });
   // Only our own server: a slow third party must not fail the check.
   await context.route((url) => url.hostname !== 'localhost', (route) => route.abort());
@@ -137,7 +142,17 @@ async function checkInBrowser(browser, { path, sees }) {
   }
   if (shots) {
     mkdirSync(shots, { recursive: true });
-    await page.screenshot({ path: `${shots}/${path.replace(/\W+/g, '_') || 'page'}.png` }).catch(() => {});
+    const shot = (name = '') =>
+      page
+        .screenshot({ path: `${shots}/${path.replace(/\W+/g, '_') || 'page'}${name}.png`, fullPage: !!name })
+        .catch(() => {});
+    await shot();
+    if (phone) {
+      await shot('_whole');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.waitForTimeout(500);
+      await shot('_phone');
+    }
   }
   await context.close();
 }

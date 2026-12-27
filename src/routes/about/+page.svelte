@@ -83,45 +83,8 @@
           />
         </a>
       </div>
-      <div class="th">
-        <div class="link-row">
-          <a
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://opensea.io/1love1"
-            class="text-barbi"
-          >
-            {$t('about.linkNft')}
-            <img
-              class="lnk-icon"
-              height="32"
-              width="32"
-              alt="NFT"
-              src="https://res.cloudinary.com/love1/image/upload/v1640604252/nft-sign-svgrepo-com_a5xvx7.svg"
-            />
-          </a>
-        </div>
-      </div>
     </span>
     <span class="sec">
-      <div class="link-row">
-        <a
-          target="_blank"
-          rel="noopener noreferrer"
-          href="https://payboxapp.page.link/mXnKCtYiWADBgAcB8"
-          class="text-barbi"
-        >
-          {$t('about.linkDonate')}
-          <img
-            id="pb"
-            class="lnk-icon"
-            height="32"
-            width="64"
-            alt="PayBox"
-            src="https://res.cloudinary.com/love1/image/upload/v1641485170/PBr_hdbfuv.png"
-          />
-        </a>
-      </div>
       <div class="th">
         <div class="link-row">
           <a
@@ -151,10 +114,6 @@
     width: 100vw;
     background-color: black !important;
     overflow-y: scroll;
-  }
-  #pb {
-    height: 32px;
-    width: 72px;
   }
   .welcome {
     position: relative;
