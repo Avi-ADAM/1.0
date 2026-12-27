@@ -31,11 +31,13 @@ const PAGES = [
   { path: '/availiableResorce', sees: '.directory' },
   { path: '/plugins', sees: 'a[href*="/plugins/"]' },
   { path: '/grow', sees: '.grow-page' },
-  { path: '/hascama', sees: 'canvas' },
+  { path: '/signup', sees: '#email' },
   { path: '/quorum', sees: 'canvas' }
 ];
-// These two still declare a tag both on the page and in the component it shows.
-const TWICE = ['/grow', '/hascama'];
+// Still declares a tag both on the page and in the component it shows.
+const TWICE = ['/grow'];
+/** Addresses that moved: links to them are out there, so they must keep leading on. */
+const MOVED = { '/hascama': '/signup' };
 const CARDS = ['/api/og/site/home.png', '/api/og/site/plugins.png?lang=en'];
 
 /** Tags every page must carry exactly once; hooks fill in what the page left out. */
@@ -107,6 +109,12 @@ async function checkHead(path) {
   }
 }
 
+async function checkMoved([from, to]) {
+  const res = await fetch(base + from, { redirect: 'manual' });
+  const at = new URL(res.headers.get('location') ?? '/', base).pathname;
+  if (res.status < 300 || res.status > 399 || at !== to) fail(from, `answered ${res.status} to ${at}, not ${to}`);
+}
+
 async function checkCard(path) {
   const res = await fetch(base + path);
   const size = (await res.arrayBuffer()).byteLength;
@@ -137,7 +145,7 @@ async function checkInBrowser(browser, { path, sees }) {
 let browser;
 try {
   await started();
-  await Promise.all([...PAGES.map((p) => checkHead(p.path)), ...CARDS.map(checkCard)]);
+  await Promise.all([...PAGES.map((p) => checkHead(p.path)), ...Object.entries(MOVED).map(checkMoved), ...CARDS.map(checkCard)]);
   // CI machines have no GPU, so WebGL is drawn in software.
   browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   // One at a time: a 3D scene takes all of a machine without a GPU.
