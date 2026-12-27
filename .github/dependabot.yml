@@ -8,6 +8,10 @@ updates:
       interval: weekly
       day: sunday
     open-pull-requests-limit: 5
+    ignore:
+      # @mastra/otel-exporter supports it only below 0.300 (OpenTelemetry SDK 2).
+      - dependency-name: '@opentelemetry/exporter-trace-otlp-http'
+        versions: ['>=0.300.0']
     groups:
       minor-and-patch:
         update-types: [minor, patch]

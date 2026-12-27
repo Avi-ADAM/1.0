@@ -3,24 +3,10 @@
   Generates an SVG x-axis. This component is also configured to detect if your x-scale is an ordinal scale. If so, it will place the markers in the middle of the bandwidth.
  -->
 <script>
-  import { getContext } from 'svelte';
-  const { width, height, xScale, yRange } = getContext('LayerCake');
+  import { getLayerCakeContext } from 'layercake';
+  // Not destructured: layercake reads are reactive only through the object.
+  const k = getLayerCakeContext();
 
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
   /**
    * @typedef {Object} Props
    * @property {Boolean} [gridlines]
@@ -45,14 +31,14 @@
     yTick = 16
   } = $props();
 
-  let isBandwidth = $derived(typeof $xScale.bandwidth === 'function');
+  let isBandwidth = $derived(typeof k.xScale.bandwidth === 'function');
 
   let tickVals = $derived(Array.isArray(ticks) ? ticks :
     isBandwidth ?
-      $xScale.domain() :
+      k.xScale.domain() :
       typeof ticks === 'function' ?
-        ticks($xScale.ticks()) :
-          $xScale.ticks(ticks));
+        ticks(k.xScale.ticks()) :
+          k.xScale.ticks(ticks));
 
   function textAnchor(i) {
     if (snapTicks === true) {
@@ -69,21 +55,21 @@
 
 <g class="axis x-axis" class:snapTicks>
   {#each tickVals as tick, i (tick)}
-    <g class="tick tick-{i}" transform="translate({$xScale(tick)},{Math.max(...$yRange)})">
+    <g class="tick tick-{i}" transform="translate({k.xScale(tick)},{Math.max(...k.yRange)})">
       {#if gridlines !== false}
-        <line class="gridline" y1={$height * -1} y2="0" x1="0" x2="0" />
+        <line class="gridline" y1={k.height * -1} y2="0" x1="0" x2="0" />
       {/if}
       {#if tickMarks === true}
         <line
           class="tick-mark"
           y1={0}
           y2={6}
-          x1={isBandwidth ? $xScale.bandwidth() / 2 : 0}
-          x2={isBandwidth ? $xScale.bandwidth() / 2 : 0}
+          x1={isBandwidth ? k.xScale.bandwidth() / 2 : 0}
+          x2={isBandwidth ? k.xScale.bandwidth() / 2 : 0}
         />
       {/if}
       <text
-        x={isBandwidth ? ($xScale.bandwidth() / 2 + xTick) : xTick}
+        x={isBandwidth ? (k.xScale.bandwidth() / 2 + xTick) : xTick}
         y={yTick}
         dx=""
         dy=""
@@ -92,7 +78,7 @@
     </g>
   {/each}
   {#if baseline === true}
-    <line class="baseline" y1={$height + 0.5} y2={$height + 0.5} x1="0" x2={$width} />
+    <line class="baseline" y1={k.height + 0.5} y2={k.height + 0.5} x1="0" x2={k.width} />
   {/if}
 </g>
 

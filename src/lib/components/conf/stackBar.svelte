@@ -34,6 +34,7 @@
 
   const formatTickX = (d) => {
     if (!Number.isFinite(d)) return '';
+    if (d === 0) return '0'; // d3-format has no precision for zero, and throws
     const p = precisionFixed(Math.abs(d));
     return format(`.${p}s`)(d);
   };
@@ -61,6 +62,7 @@
 		y={d => d.data[yKey]}
 		z={zKey}
 		yScale={scaleBand().paddingInner([0.05])}
+		yDomainSort={true}
 		zScale={scaleOrdinal()}
 
 		zDomain={seriesNames}

@@ -9,7 +9,7 @@
   import { get } from 'svelte/store';
   import { isRtl, locale, t } from '$lib/translations';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import { page } from '$app/state';
   import { lang } from '$lib/stores/lang.js';
   import RichText from '$lib/celim/ui/richText.svelte';

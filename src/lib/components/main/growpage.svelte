@@ -3,7 +3,7 @@
   import { fly } from 'svelte/transition';
   import { cubicIn, cubicOut } from 'svelte/easing';
   import { goto } from '$app/navigation';
-  import { Head } from 'svead';
+  import Head from '$lib/components/seo/Head.svelte';
   import { onMount } from 'svelte';
   import { lang } from '$lib/stores/lang';
   import { pickLang } from '$lib/stores/pickLang.js';

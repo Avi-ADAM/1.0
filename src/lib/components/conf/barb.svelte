@@ -34,6 +34,7 @@
     x={xKey}
     y={yKey}
     yScale={scaleBand().paddingInner(0.05)}
+    yDomainSort={true}
     xDomain={[0, null]}
     data={chartData}
   >

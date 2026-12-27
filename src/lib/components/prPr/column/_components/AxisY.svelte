@@ -3,27 +3,11 @@
   Generates an HTML y-axis.
  -->
 <script>
-  import { getContext } from 'svelte';
+  import { getLayerCakeContext } from 'layercake';
 
-  const { padding, xRange, yScale } = getContext('LayerCake');
+  // Not destructured: layercake reads are reactive only through the object.
+  const k = getLayerCakeContext();
 
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
   /**
    * @typedef {Object} Props
    * @property {Boolean} [gridlines]
@@ -50,25 +34,25 @@
     textAnchor = 'start'
   } = $props();
 
-  let isBandwidth = $derived(typeof $yScale.bandwidth === 'function');
+  let isBandwidth = $derived(typeof k.yScale.bandwidth === 'function');
 
   let tickVals = $derived(Array.isArray(ticks) ? ticks :
     isBandwidth ?
-      $yScale.domain() :
+      k.yScale.domain() :
       typeof ticks === 'function' ?
-        ticks($yScale.ticks()) :
-          $yScale.ticks(ticks));
+        ticks(k.yScale.ticks()) :
+          k.yScale.ticks(ticks));
 </script>
 
-<g class='axis y-axis' transform='translate({-$padding.left}, 0)'>
+<g class='axis y-axis' transform='translate({-k.padding.left}, 0)'>
   {#each tickVals as tick (tick)}
-    <g class='tick tick-{tick}' transform='translate({$xRange[0] + (isBandwidth ? $padding.left : 0)}, {$yScale(tick)})'>
+    <g class='tick tick-{tick}' transform='translate({k.xRange[0] + (isBandwidth ? k.padding.left : 0)}, {k.yScale(tick)})'>
       {#if gridlines !== false}
         <line
           class="gridline"
           x2='100%'
-          y1={yTick + (isBandwidth ? ($yScale.bandwidth() / 2) : 0)}
-          y2={yTick + (isBandwidth ? ($yScale.bandwidth() / 2) : 0)}
+          y1={yTick + (isBandwidth ? (k.yScale.bandwidth() / 2) : 0)}
+          y2={yTick + (isBandwidth ? (k.yScale.bandwidth() / 2) : 0)}
         ></line>
       {/if}
       {#if tickMarks === true}
@@ -76,13 +60,13 @@
           class='tick-mark'
           x1='0'
           x2='{isBandwidth ? -6 : 6}'
-          y1={yTick + (isBandwidth ? ($yScale.bandwidth() / 2) : 0)}
-          y2={yTick + (isBandwidth ? ($yScale.bandwidth() / 2) : 0)}
+          y1={yTick + (isBandwidth ? (k.yScale.bandwidth() / 2) : 0)}
+          y2={yTick + (isBandwidth ? (k.yScale.bandwidth() / 2) : 0)}
         ></line>
       {/if}
       <text
         x='{xTick}'
-        y='{yTick + (isBandwidth ? $yScale.bandwidth() / 2 : 0)}'
+        y='{yTick + (isBandwidth ? k.yScale.bandwidth() / 2 : 0)}'
         dx='{isBandwidth ? -9 : dxTick}'
         dy='{isBandwidth ? 4 : dyTick}'
         style="text-anchor:{isBandwidth ? 'end' : textAnchor};"

@@ -1,10 +1,11 @@
 <script>
   import { stratify, pack, hierarchy } from 'd3-hierarchy'
-  import { getContext } from 'svelte';
+  import { getLayerCakeContext } from 'layercake';
   import { format } from 'd3-format';
   const titleCase = d => d.replace(/^\w/, w => w.toUpperCase());
   const commas = format(',');
-  const { width, height, data } = getContext('LayerCake');
+  // Not destructured: layercake reads are reactive only through the object.
+  const k = getLayerCakeContext();
 
   /**
    * @typedef {Object} Props
@@ -41,12 +42,12 @@
   /* --------------------------------------------
    * This component will automatically group your data
    * into one group if no `parentKey` was passed in.
-   * Stash $data here so we can add our own parent
+   * Stash k.data here so we can add our own parent
    * if there's no `parentKey`
    */
 
    let parent = $derived(parentKey !== undefined ? {} : { [idKey]: 'all' });
-   let dataset = $derived(parentKey !== undefined ? $data : [...$data, parent]);
+   let dataset = $derived(parentKey !== undefined ? k.data : [...k.data, parent]);
 
    let stratifier = $derived(
     stratify()
@@ -59,7 +60,7 @@
   );
   let descendants = $derived(
     pack()
-      .size([$width, $height])
+      .size([k.width, k.height])
       .padding(spacing)(
         hierarchy(stratifier(dataset))
           .sum(d => {

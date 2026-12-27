@@ -163,8 +163,8 @@
   // one group holds points + lines so a single rotation (the globe spin) keeps
   // the links attached to their nodes.
   const rig = new Group();
-  rig.add(points);
-  rig.add(lines);
+  rig.add(/** @type {any} */ (points));
+  rig.add(/** @type {any} */ (lines));
 
   // --- helpers -------------------------------------------------------------
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -223,8 +223,8 @@
     // It unwinds back to 0 as the heart forms, so the heart faces the viewer.
     rig.rotation.y = spin * (1 - bloom);
 
-    lines.material.opacity = 0.4 * gather * (1 - bloom);
-    points.material.opacity = 0.18 + 0.6 * gather + 0.2 * bloom;
+    /** @type {any} */ (lines.material).opacity = 0.4 * gather * (1 - bloom);
+    /** @type {any} */ (points.material).opacity = 0.18 + 0.6 * gather + 0.2 * bloom;
   });
 </script>
 

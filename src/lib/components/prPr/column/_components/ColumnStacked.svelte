@@ -3,24 +3,25 @@
   Generates an SVG column chart. It uses the z-scale for color assignments and aassumes both `xScale` and `zScale` are ordinal scales.  It assumes your data is in a [D3 stack format](https://github.com/d3/d3-shape#stack
  -->
 <script>
-  import { getContext } from 'svelte';
+  import { getLayerCakeContext } from 'layercake';
 
-  const { data, xGet, yGet, zGet, xScale } = getContext('LayerCake');
+  // Not destructured: layercake reads are reactive only through the object.
+  const k = getLayerCakeContext();
 </script>
 
 <g class="column-group">
-  {#each $data as series, i}
+  {#each k.data as series, i}
     {#each series as d}
-      {@const yVals = $yGet(d)}
+      {@const yVals = k.yGet(d)}
       {@const columnHeight = yVals[0] - yVals[1]}
       <rect
         class='group-rect'
         data-id="{i}"
-        x="{$xGet(d)}"
+        x="{k.xGet(d)}"
         y="{yVals[1]}"
-        width={$xScale.bandwidth()}
+        width={k.xScale.bandwidth()}
         height="{columnHeight}"
-        fill={$zGet(series)}
+        fill={k.zGet(series)}
       ></rect>
     {/each}
   {/each}

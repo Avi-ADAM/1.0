@@ -3,9 +3,10 @@
   Generates an SVG bar chart.
  -->
 <script>
-  import { getContext } from 'svelte';
+  import { getLayerCakeContext } from 'layercake';
 
-  const { data, xGet, yGet, xScale, yScale } = getContext('LayerCake');
+  // Not destructured: layercake reads are reactive only through the object.
+  const k = getLayerCakeContext();
 
   
   /**
@@ -18,14 +19,14 @@
 </script>
 
 <g class="bar-group">
-  {#each $data as d, i}
+  {#each k.data as d, i}
     <rect
       class='group-rect'
       data-id="{i}"
-      x="{$xScale.range()[0]}"
-      y="{$yGet(d)}"
-      height={$yScale.bandwidth()}
-      width="{$xGet(d)}"
+      x="{k.xScale.range()[0]}"
+      y="{k.yGet(d)}"
+      height={k.yScale.bandwidth()}
+      width="{k.xGet(d)}"
       {fill}
     ></rect>
   {/each}
