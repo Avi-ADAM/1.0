@@ -32,7 +32,7 @@
       return {
         title: 'declaration.worldwide.failedTitle',
         text: 'declaration.worldwide.failedText',
-        link: 'declaration.worldwide.fullLink'
+        link: 'declaration.amanaLink'
       };
     if (data?.offerAgreement)
       return { title: 'declaration.amanaTitle', text: 'declaration.amanaText', link: 'declaration.amanaLink' };
