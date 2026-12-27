@@ -102,7 +102,7 @@
 
 **כדי להדליק:**
 
-1. במאגר של Strapi, על `User`, ליד `declarationVersion`: `worldwideVersion` (string), `worldwideAt` (datetime), `worldwideLang` (string), ו-deploy.
+1. Strapi: שלושת השדות (`worldwideVersion`, `worldwideAt`, `worldwideLang`) נוספו ל-`User` ב-1.0b, בענף `shabab`, ב-commit מקומי. **נשארו push ו-deploy.**
 2. כאן: `npm run types:update` ו-`npm run data:model`. השדות כבר רשומים ביד בקבצים שנוצרים, כדי שהבדיקות יעברו. עד אז `check:data-model` ידווח על הפרש.
 3. האתר מגלה את השדות לבד תוך דקה. כיבוי: `WORLDWIDE_AGREEMENT=off`.
 
