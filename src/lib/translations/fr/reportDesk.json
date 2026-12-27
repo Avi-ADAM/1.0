@@ -20,5 +20,56 @@
     "new": "Nouveau",
     "in_review": "En cours",
     "resolved": "Clos"
+  },
+  "site": "Problèmes et idées",
+  "content": {
+    "title": "Contenus signalés",
+    "heldNow": "masqué",
+    "heldUntil": "masqué jusqu'au {{date}}",
+    "answerUntil": "en attente d'une réponse jusqu'au {{date}}",
+    "copyFrom": "tel qu'il était le {{date}}",
+    "showImage": "Afficher l'image",
+    "imageAlt": "L'image de l'élément signalé",
+    "noText": "Pas de texte.",
+    "at": "La page :",
+    "reports": "Signalements ({{count}})",
+    "changedSince": "Le texte était différent dans ce signalement",
+    "history": "Ce qui a été fait",
+    "saved": "Enregistré.",
+    "wordsLabel": "Quoi écrire aux personnes concernées",
+    "wordsNote": "Ce qui a été marqué, pourquoi, et ce qui est proposé. Le message leur est envoyé tel quel.",
+    "clocks": "Le masquage provisoire est réservé à un danger ou à des données personnelles exposées ; dans les autres cas, on écrit d'abord. Le masquage provisoire dure 3 jours ; ensuite le contenu revient si rien n'a été décidé. Une proposition laisse 7 jours pour répondre ; sans réponse, le contenu est masqué.",
+    "status": {
+      "new": "nouveau",
+      "talking": "en attente d'une réponse",
+      "answered": "réponse reçue",
+      "closed": "clos",
+      "fine": "clos, rien à changer",
+      "changed": "clos, contenu modifié",
+      "hidden": "clos, contenu masqué"
+    },
+    "did": {
+      "hold": "Masqué provisoirement",
+      "talk": "Une proposition a été envoyée",
+      "answer": "Une réponse est arrivée",
+      "fine": "Décidé : rien à changer",
+      "changed": "Décidé : le contenu a été corrigé",
+      "hide": "Décidé : il reste masqué",
+      "silence": "Le délai est passé sans réponse, le contenu a été masqué",
+      "holdEnded": "Le délai est passé sans décision, le contenu est revenu"
+    },
+    "do": {
+      "talk": "Envoyer une proposition",
+      "hold": "Masquer provisoirement",
+      "fine": "Rien à changer",
+      "changed": "Corrigé, clore",
+      "hide": "Laisser masqué"
+    },
+    "problem": {
+      "own": "Ce signalement concerne votre propre contenu ; une autre personne qui traite les signalements décidera.",
+      "needWords": "Une proposition demande quelques mots",
+      "changed": "Quelque chose a changé entre-temps. Actualisez la page",
+      "failed": "Rien n'a été enregistré. Vous pouvez réessayer"
+    }
   }
 }

@@ -31,7 +31,8 @@
     "hint": "Ayuda e informes",
     "trouble": "¿Algo no funcionó? Puedes informar aquí",
     "bug": "Algo no funciona",
-    "idea": "Una idea o un mensaje"
+    "idea": "Una idea o un mensaje",
+    "content": "Contenido inapropiado"
   },
   "dialog": {
     "menuTitle": "¿De qué se trata?",
@@ -58,5 +59,46 @@
     "needWords": "Unas palabras nos ayudarían a entender",
     "tooMany": "Se enviaron varios informes en poco tiempo. Puedes intentarlo de nuevo en una hora.",
     "failed": "El informe no se envió. Tu texto sigue aquí y puedes intentarlo de nuevo."
+  },
+  "content": {
+    "title": "Informar sobre un contenido",
+    "point": "¿De qué se trata? Puedes pulsarlo en la página",
+    "missed": "Eso no se puede marcar. Puedes pulsar cualquier marco discontinuo o elegir de la lista",
+    "fromList": "Elegir de una lista",
+    "cancel": "Cancelar",
+    "other": "Elegir otra cosa de la página",
+    "which": "¿De qué se trata?",
+    "notListed": "No está en la lista",
+    "why": "¿Por qué?",
+    "inImage": "El problema está en la imagen",
+    "wordsLabel": "Puedes añadir unas palabras",
+    "whereLabel": "¿Dónde está y qué ocurre?",
+    "replyMe": "Avisarme de lo que se decida",
+    "note": "Quien lo escribió no sabrá quién informó. Solo lo ven las personas que atienden los informes.",
+    "dangerNote": "Si alguien está en peligro ahora mismo, llama primero a la policía. Aquí los informes no se leen al momento.",
+    "needItem": "Falta elegir de qué se trata",
+    "needReason": "Falta elegir un motivo",
+    "needWords": "Unas palabras nos ayudarán a encontrarlo",
+    "notThere": "Este contenido ya no se muestra",
+    "sentBody": "Ha llegado a las personas que atienden los informes.",
+    "held": "Esta página está oculta para los demás hasta que se decida sobre ella.",
+    "heldLink": "Detalles y respuesta",
+    "type": {
+      "project": "rikma",
+      "openMission": "misión abierta",
+      "openMashaabim": "recurso abierto",
+      "matanot": "producto",
+      "user": "perfil",
+      "ratson": "deseo",
+      "maagad": "grupo"
+    },
+    "reason": {
+      "danger": "Peligro para alguien o amenaza",
+      "private": "Datos personales expuestos",
+      "hurtful": "Ofensivo o humillante",
+      "misleading": "Suplantación o engaño",
+      "spam": "Spam",
+      "other": "Otra cosa"
+    }
   }
 }

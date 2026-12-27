@@ -15,6 +15,7 @@
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
+import { isHeld } from '../../lib/server/discovery/held.js';
 import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
 import { excerpt } from './conciergeTools';
 
@@ -47,7 +48,7 @@ export function shapeMatches(data: any, limit: number) {
     const m = om.attributes ?? {};
     const project = m.project?.data;
     // A rikma kept out of the public directories is kept out of here too.
-    if (project?.id && isHiddenProject(String(project.id))) continue;
+    if (isHeld('openMission', om.id) || (project?.id && isHiddenProject(String(project.id)))) continue;
 
     const skills = rows(m.skills);
     const roles = rows(m.tafkidims);

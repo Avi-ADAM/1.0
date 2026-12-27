@@ -9,6 +9,8 @@
   import { listenForForumChanges } from '$lib/stores/pendMisMes.js';
   import { showFoot } from '$lib/stores/showFoot.js';
   import { initialWebSP } from '$lib/stores/pgishot.js';
+  import { page } from '$app/state';
+  import HeldNotice from '$lib/components/report/HeldNotice.svelte';
 
   /**
    * @typedef {Object} Props
@@ -60,4 +62,5 @@
     <Foot un={data?.un} idL={data?.uid} />
   </main>
 {/if}
+{#if page.data.held}<HeldNotice caseId={page.data.held.caseId} />{/if}
 {@render children?.()}

@@ -30,7 +30,8 @@
     "li4": "Work and money records: hours you log with a timer, their approvals, sales, profit splits and shares. These are records you keep together with your partners.",
     "li5": "Technical data: IP address, browser and device type, and server logs. Page visits are counted with aggregate analytics that do not build a profile of you.",
     "li6": "If you turn them on: a push notification token, and the public keys of devices you pair with your account.",
-    "li7": "If you report a problem: what you wrote and, unless you unticked it, up to the last 10 minutes on the site: names of pages, actions and fields, error codes, your browser's version, and the server's records of those same actions. What you typed into fields is not included. The attachment is deleted after 90 days. Separately, an error that happens in your browser is sent to us by itself as one line, with no text and nothing that identifies you."
+    "li7": "If you report a problem: what you wrote and, unless you unticked it, up to the last 10 minutes on the site: names of pages, actions and fields, error codes, your browser's version, and the server's records of those same actions. What you typed into fields is not included. The attachment is deleted after 90 days. Separately, an error that happens in your browser is sent to us by itself as one line, with no text and nothing that identifies you.",
+    "li8": "If you report content: what you marked, the reason and what you wrote, a copy of the content as it was at that moment, and your account number if you were signed in. Whoever wrote the content is not given these details. If your content was reported, we also keep its copy, what was decided and what you answered."
   },
   "agents": {
     "title": "AI assistants and the API",

@@ -31,7 +31,8 @@
     "hint": "帮助与反馈",
     "trouble": "有什么没有正常工作？可以在这里反馈",
     "bug": "有什么不能用",
-    "idea": "想法或留言"
+    "idea": "想法或留言",
+    "content": "不当内容"
   },
   "dialog": {
     "menuTitle": "想说说什么？",
@@ -58,5 +59,46 @@
     "needWords": "写几句话有助于我们理解",
     "tooMany": "短时间内发送了多条反馈。可以一小时后重试。",
     "failed": "反馈未发送。文字还在这里，可以重试。"
+  },
+  "content": {
+    "title": "举报内容",
+    "point": "要举报什么？可以直接在页面上点它",
+    "missed": "这里无法标记。可以点任何虚线框，或从列表中选择",
+    "fromList": "从列表中选择",
+    "cancel": "取消",
+    "other": "选择页面上的其他内容",
+    "which": "要举报什么？",
+    "notListed": "不在列表中",
+    "why": "原因是什么？",
+    "inImage": "问题在图片中",
+    "wordsLabel": "可以补充几句话",
+    "whereLabel": "它在哪里，有什么问题？",
+    "replyMe": "告诉我处理结果",
+    "note": "内容的作者不会知道是谁举报的。只有处理举报的人能看到。",
+    "dangerNote": "如果有人正处于危险中，请先报警。这里的举报不会立刻被看到。",
+    "needItem": "还需要选择举报的对象",
+    "needReason": "还需要选择一个原因",
+    "needWords": "写几句话能帮助我们找到它",
+    "notThere": "该内容已不再显示",
+    "sentBody": "已送达处理举报的人。",
+    "held": "在作出决定之前，其他人看不到此页面。",
+    "heldLink": "查看详情并回复",
+    "type": {
+      "project": "里克玛",
+      "openMission": "开放任务",
+      "openMashaabim": "开放资源",
+      "matanot": "产品",
+      "user": "个人资料",
+      "ratson": "愿望",
+      "maagad": "拼团"
+    },
+    "reason": {
+      "danger": "危及他人或威胁",
+      "private": "泄露个人信息",
+      "hurtful": "伤害或侮辱",
+      "misleading": "冒充或误导",
+      "spam": "垃圾信息",
+      "other": "其他"
+    }
   }
 }

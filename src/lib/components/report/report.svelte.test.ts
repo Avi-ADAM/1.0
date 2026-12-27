@@ -3,7 +3,7 @@ import { fireEvent, render, waitFor } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
 import { readable } from 'svelte/store';
 
-vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
+vi.mock('$app/navigation', () => ({ goto: vi.fn(), beforeNavigate: vi.fn() }));
 vi.mock('$app/state', () => ({
   page: { params: {}, data: {}, route: { id: '/(reg)/me' }, url: new URL('https://www.1lev1.com/me?secret=1') }
 }));
@@ -147,7 +147,7 @@ describe('the page of whoever handles reports', () => {
   const row = { id: '7', type: 'bug', status: 'new', text: 'the button does nothing', page: '/me', at: '2026-12-25T15:20:00Z' };
 
   it('lists, and shows both sides of what happened', () => {
-    const list = render(ReportsList, { data: { reports: [row] } } as any);
+    const list = render(ReportsList, { data: { cases: [{ id: '4', name: 'A chair', reason: 'spam', status: 'new', outcome: null, held: true, at: '2026-12-27T10:00:00Z' }], reports: [row] } } as any);
     expect(list.container.querySelector('a[href="/reports/7"]')?.textContent).toContain('the button does nothing');
 
     const one = render(ReportPage, {

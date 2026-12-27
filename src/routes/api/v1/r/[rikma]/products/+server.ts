@@ -20,6 +20,7 @@ import {
   shopSchemaLive,
   strapiRun
 } from '$lib/server/apiPublic/catalog.js';
+import { withoutHeld } from '$lib/server/discovery/held.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import { stockFlagsLive } from '$lib/server/shop/stockFlags.js';
 
@@ -109,6 +110,8 @@ export const GET: RequestHandler = async ({ params, url, request, fetch }) => {
       }
     );
   }
+
+  if (auth.kind === 'anonymous') page.data = withoutHeld('matanot', page.data);
 
   const body = buildListBody({ rikma, page, query, search: url.searchParams });
   // The rikma's promotions — `salePrice` / `promotion` (PLAN_SHOP_PROMOTIONS §5.2),

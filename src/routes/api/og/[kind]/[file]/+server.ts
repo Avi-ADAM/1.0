@@ -24,6 +24,7 @@ import { readIdentity } from '$lib/server/rikmaIdentity/identity.js';
 import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { renderCard } from '$lib/server/og/render.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { guestMayOpenWish } from '$lib/server/wish/guestView.js';
 import { strapiClient } from '$lib/server/actions/index.js';
 import { serverTranslator } from '$lib/server/notices/translate';
@@ -83,8 +84,11 @@ export const GET: RequestHandler = async ({ params, url, fetch }) => {
   const id = m[1];
 
   let tree: OgNode | null = null;
+  const held = isHeld({ project: 'project', maagad: 'maagad', mission: 'openMission', wish: 'ratson' }[kind], id);
   try {
-    if (kind === 'project') {
+    if (held) {
+      // Held back after a report: the brand card, as for an id that does not exist.
+    } else if (kind === 'project') {
       const d = await loadProject(id, fetch, lang);
       if (d) tree = rikmaCard(d, lang);
     } else if (kind === 'maagad') {

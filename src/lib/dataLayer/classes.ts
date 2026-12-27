@@ -43,7 +43,7 @@ const TABLES: Record<DataClass, string> = {
     richtext sidur skill solution tafkidim vallue whatandwhy work-way yat`,
   server: `
     amana-intention amana-version amana-text amana-proposal amana-saying amana-signature amana-answer
-    ai-key api-key chezin consent-event demo-request growth-prospect match-suggestion ratson-match-job
+    ai-key api-key chezin consent-event content-report demo-request growth-prospect match-suggestion ratson-match-job
     sealed-envelope site-report text-translation tikunolam translate user-key
     plugin::users-permissions.user plugin::users-permissions.role plugin::upload.file`
 };

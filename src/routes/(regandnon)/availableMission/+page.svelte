@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reportable } from '$lib/report/targets';
   import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { page } from '$app/state';
@@ -229,7 +230,7 @@
 
   <ul class="cards">
     {#each filtered as m (m.id)}
-      <li class="card">
+      <li class="card" {...reportable('openMission', m.id)}>
         <a class="card-link" href={`/availableMission/${m.id}`}>
           <div class="card-top">
             {#if m.projectPicUrl}

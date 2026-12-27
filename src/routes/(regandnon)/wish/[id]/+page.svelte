@@ -1,4 +1,5 @@
 <script>
+  import { reportablePage } from '$lib/report/targets';
   import { useFormatMoney } from '$lib/money/context.svelte';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import '$lib/styles/concierge.css';
@@ -284,7 +285,7 @@
 <!-- ===================================================================
      PUBLIC WISH VIEW — /wish/[id]  (M2 · read-only · share-friendly)
      =================================================================== -->
-<div class="cp">
+<div class="cp" {...reportablePage('ratson', wish.id, wish.title)}>
   <!-- ── HEADER ─────────────────────────────────────────────────────── -->
   <header class="hdr">
     <div class="hdr-logo">

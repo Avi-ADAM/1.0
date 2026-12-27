@@ -4,10 +4,11 @@
    * it, so a page that nobody reports from does not carry it.
    */
   import type { Component } from 'svelte';
-  import { closeReport, report } from '$lib/report/state.svelte';
+  import { closeReport, report, stopPicking } from '$lib/report/state.svelte';
 
-  let { signedIn = false }: { signedIn?: boolean } = $props();
-  let Dialog = $state.raw<Component<{ signedIn?: boolean }> | null>(null);
+  let { signedIn = false, contentReports = false }: { signedIn?: boolean; contentReports?: boolean } = $props();
+  let Dialog = $state.raw<Component<{ signedIn?: boolean; contentReports?: boolean }> | null>(null);
+  let Picker = $state.raw<Component | null>(null);
 
   $effect(() => {
     if (!report.open || Dialog) return;
@@ -17,8 +18,19 @@
       () => closeReport()
     );
   });
+
+  $effect(() => {
+    if (!report.picking || Picker) return;
+    import('./ReportPicker.svelte').then(
+      (m) => (Picker = m.default),
+      () => stopPicking()
+    );
+  });
 </script>
 
 {#if report.open && Dialog}
-  <Dialog {signedIn} />
+  <Dialog {signedIn} {contentReports} />
+{/if}
+{#if report.picking && Picker}
+  <Picker />
 {/if}

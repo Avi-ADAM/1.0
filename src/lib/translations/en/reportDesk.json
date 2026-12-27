@@ -20,5 +20,56 @@
     "new": "New",
     "in_review": "In progress",
     "resolved": "Closed"
+  },
+  "site": "Problems and ideas",
+  "content": {
+    "title": "Reported content",
+    "heldNow": "hidden",
+    "heldUntil": "hidden until {{date}}",
+    "answerUntil": "waiting for an answer until {{date}}",
+    "copyFrom": "as it was on {{date}}",
+    "showImage": "Show the picture",
+    "imageAlt": "The picture of the reported item",
+    "noText": "No text.",
+    "at": "The page:",
+    "reports": "Reports ({{count}})",
+    "changedSince": "The text was different in this report",
+    "history": "What was done",
+    "saved": "Saved.",
+    "wordsLabel": "What to write to the people behind it",
+    "wordsNote": "What was marked, why, and what is proposed. It is sent to them as it is.",
+    "clocks": "Hiding for now is for danger to someone or exposed private details; in every other case, write first. Hiding for now lasts 3 days; after that the content comes back if nothing was decided. A proposal has 7 days for an answer; without one, the content is hidden.",
+    "status": {
+      "new": "new",
+      "talking": "waiting for an answer",
+      "answered": "answered",
+      "closed": "closed",
+      "fine": "closed, nothing to change",
+      "changed": "closed, the content was changed",
+      "hidden": "closed, the content is hidden"
+    },
+    "did": {
+      "hold": "Hidden for now",
+      "talk": "A proposal was sent",
+      "answer": "An answer arrived",
+      "fine": "Decided there is nothing to change",
+      "changed": "Decided it was corrected",
+      "hide": "Decided to keep it hidden",
+      "silence": "The time passed with no answer, and it was hidden",
+      "holdEnded": "The time passed with no decision, and it came back"
+    },
+    "do": {
+      "talk": "Send a proposal",
+      "hold": "Hide for now",
+      "fine": "Nothing to change",
+      "changed": "Corrected, close",
+      "hide": "Keep hidden"
+    },
+    "problem": {
+      "own": "This report is about your own content, so someone else who handles reports decides.",
+      "needWords": "A proposal needs a few words",
+      "changed": "Something changed in the meantime. Refresh the page",
+      "failed": "This was not saved. You can try again"
+    }
   }
 }

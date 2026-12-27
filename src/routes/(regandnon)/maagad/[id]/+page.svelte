@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reportablePage } from '$lib/report/targets';
   import Money from '$lib/components/money/Money.svelte';
   import { invalidateAll } from '$app/navigation';
   import { page } from '$app/state';
@@ -226,7 +227,7 @@
   </div>
 {/if}
 
-<div class="maagad-page" dir={$isRtl ? 'rtl' : 'ltr'}>
+<div class="maagad-page" dir={$isRtl ? 'rtl' : 'ltr'} {...reportablePage('maagad', maagad.id, maagad.name)}>
   <header class="head">
     <p class="eyebrow"><EntityIcon kind="maagad" size={14} /> {$t('demand.maagad_title')}</p>
     <h1>{maagad.name || $t('demand.untitled')}</h1>

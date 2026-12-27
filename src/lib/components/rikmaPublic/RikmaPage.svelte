@@ -1,4 +1,5 @@
 <script>
+  import { reportable, reportablePage } from '$lib/report/targets';
   import Money from '$lib/components/money/Money.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import { nameOf } from '$lib/translation/memberName';
@@ -307,6 +308,7 @@
       <div dir="ltr" class="flex flex-wrap justify-center gap-2">
         {#each projectUsers as user (user.id)}
           <button
+            {...reportable('user', user.id)}
             onclick={() => us(user.id)}
             class="relative transition-transform hover:-translate-y-1 group"
             title={$nameOf(user.attributes)}
@@ -346,7 +348,7 @@
         <h4 class="text-base font-semibold text-barbi mb-3">{$t('pages.projectPublic.missionsSub')}</h4>
         <div class="flex flex-wrap justify-center gap-2 w-full">
           {#each projecto as om (om.id)}
-            <button onclick={() => mesima(om.id)} class="transform hover:scale-105 transition-transform">
+            <button {...reportable('openMission', om.id)} onclick={() => mesima(om.id)} class="transform hover:scale-105 transition-transform">
               <Tile
                 bg="wow"
                 sm={true}
@@ -368,7 +370,7 @@
         </h4>
         <div class="flex flex-wrap justify-center gap-2 w-full">
           {#each openResources as r (r.id)}
-            <a href="/availiableResorce/{r.id}" class="transform hover:scale-105 transition-transform">
+            <a {...reportable('openMashaabim', r.id)} href="/availiableResorce/{r.id}" class="transform hover:scale-105 transition-transform">
               <Tile bg="gold" sm={true} big={true} word={tr.textFor(r.attributes.name)} />
             </a>
           {/each}
@@ -402,7 +404,7 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {#each products as matanot (matanot.id)}
-              <div class="bg-black/40 rounded-xl p-4 border border-white/10 hover:border-gold/50 transition-colors">
+              <div {...reportable('matanot', matanot.id)} class="bg-black/40 rounded-xl p-4 border border-white/10 hover:border-gold/50 transition-colors">
                 <Translated
                   as="p"
                   class="text-lg font-semibold text-white mb-2"
@@ -498,6 +500,7 @@
   {#if project}
     <!-- Main Container: Deep Gold/Pink Gradient Background -->
     <div
+      {...reportablePage('project', projectId, project.attributes.projectName)}
       bind:clientWidth={w}
       class="pp-backdrop relative min-h-screen text-white overflow-y-auto overflow-x-hidden font-sans"
     >

@@ -4,6 +4,7 @@ import { clientRates } from '$lib/server/fx/index.js';
 import { dev } from '$app/env';
 import { env } from '$env/dynamic/private';
 import { spaceSyncIsOff } from '$lib/space/syncFlag';
+import { contentReportsOpen } from '$lib/server/report/open';
 
 export const load = async ({ url, locals }) => {
   const { pathname } = url;
@@ -43,6 +44,8 @@ export const load = async ({ url, locals }) => {
     // The signed ledger runs for every rikma; SPACE_SYNC=off stops it here, on
     // every page at once ($lib/space/syncFlag).
     spaceSyncOff: spaceSyncIsOff(env.SPACE_SYNC, dev),
+    // Whether "this content is not right" is offered (PLAN_REPORTS stage 3).
+    contentReports: contentReportsOpen(),
     // Set once, on the request where the dead cookie was found and cleared, so
     // the layout can show "your session expired — sign in again" instead of
     // letting a long-absent member think they were never logged in.

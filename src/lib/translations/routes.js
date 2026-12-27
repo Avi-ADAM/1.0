@@ -45,6 +45,8 @@ export const ROUTED = {
     about: at('/about'),
     // The reports' page, for whoever handles them (PLAN_REPORTS §6.3).
     reportDesk: at('/reports'),
+    // A report about someone's own words, and their answer to it (PLAN_REPORTS §6.2).
+    contentNote: at('/content-notes'),
     onboard: at('/onboard'),
     // "Supplier in a minute" (docs/inprogress/PLAN_SUPPLIER_GROWTH.md SG1): the guest door.
     supplierJoin: at('/join'),

@@ -74,5 +74,40 @@
     "overloaded": "Les services d’IA sont occupés en ce moment. Veuillez réessayer dans une trentaine de secondes.",
     "failed": "Erreur lors de l’analyse du fichier",
     "unexpected": "Erreur inattendue, veuillez réessayer"
+  },
+  "contentReport": {
+    "open": "Détails et réponse",
+    "author": {
+      "talk": {
+        "title": "Une proposition sur votre contenu",
+        "body": "On nous a écrit au sujet de « {{name}} », et une modification est proposée. Vous pouvez expliquer ou proposer autre chose jusqu'au {{date}}. Sans réponse d'ici là, le contenu sera masqué."
+      },
+      "held": {
+        "title": "Votre contenu est masqué provisoirement",
+        "body": "On nous a écrit au sujet de « {{name}} ». Le contenu est masqué aux autres en attendant une décision, et rien n'a été supprimé. Vous pouvez déjà répondre."
+      },
+      "hidden": {
+        "title": "Votre contenu est masqué",
+        "body": "« {{name}} » est masqué aux autres, et rien n'a été supprimé. Vous pouvez encore répondre et proposer un changement."
+      },
+      "released": {
+        "title": "Votre contenu est affiché comme d'habitude",
+        "body": "Le signalement au sujet de « {{name}} » est réglé, et tout le monde peut voir le contenu."
+      }
+    },
+    "reporter": {
+      "fine": {
+        "title": "Ce qui a été décidé pour le signalement {{number}}",
+        "body": "Merci pour le signalement. Nous avons regardé « {{name}} » et il a été décidé de le laisser tel quel."
+      },
+      "changed": {
+        "title": "Ce qui a été décidé pour le signalement {{number}}",
+        "body": "Merci pour le signalement. « {{name}} » a été corrigé."
+      },
+      "hidden": {
+        "title": "Ce qui a été décidé pour le signalement {{number}}",
+        "body": "Merci pour le signalement. « {{name}} » n'est plus affiché."
+      }
+    }
   }
 }

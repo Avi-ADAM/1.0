@@ -3,6 +3,7 @@ import { sendToSer } from '$lib/send/sendToSer.js';
 import { error } from '@sveltejs/kit';
 import { serverTranslator } from '$lib/server/notices/translate';
 import type { PageServerLoad } from './$types';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 import {
   linesFromMatanot,
@@ -143,7 +144,7 @@ export const load: PageServerLoad = async ({ params, locals, fetch, depends }) =
       sendToSer({ q }, '203findMatanotByText', 0, 0, true, fetch)
         .then((r: any) => {
           for (const n of r?.data?.matanots?.data ?? []) {
-            if (productById.has(String(n.id))) continue;
+            if (productById.has(String(n.id)) || isHeld('matanot', n.id)) continue;
             productById.set(String(n.id), {
               id: String(n.id),
               name: n.attributes?.name ?? '',

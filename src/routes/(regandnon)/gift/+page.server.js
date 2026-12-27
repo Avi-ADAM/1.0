@@ -1,5 +1,6 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { normalizeProductCard } from '$lib/server/discovery/normalizeCards.js';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import { translateSurface, productCardGroups } from '$lib/server/translation/surfaces.js';
 import { rtKey } from '$lib/realtime/scopes.js';
@@ -14,7 +15,7 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
   try {
     const res = await sendToSer({}, '282discoverProducts', 0, 0, !isReg, fetch);
     products = (res?.data?.matanots?.data ?? [])
-      .filter((n) => !isHiddenProject(n?.attributes?.projectcreates?.data?.[0]?.id))
+      .filter((n) => !isHeld('matanot', n?.id) && !isHiddenProject(n?.attributes?.projectcreates?.data?.[0]?.id))
       .map(normalizeProductCard)
       .filter((p) => p !== null);
   } catch (error) {

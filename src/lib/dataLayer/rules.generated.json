@@ -188,6 +188,11 @@
     "action": {"r":1},
     "payload": {"r":1}
   },
+  "api::content-report.content-report": {
+    "reason": {"e":["danger","private","hurtful","misleading","spam","other"]},
+    "status": {"e":["new","talking","answered","closed"]},
+    "outcome": {"e":["fine","changed","hidden"]}
+  },
   "api::cuntry.cuntry": {
     "users": {"k":"manyToMany","b":1,"inv":"cuntry_order"},
     "free_people": {"k":"manyToMany","b":1,"inv":"cuntry_order"},

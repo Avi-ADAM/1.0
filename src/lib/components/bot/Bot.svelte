@@ -12,8 +12,9 @@
   import ChatComponents from '$lib/chat/ChatComponents.svelte';
   import ChatAiLine from '$lib/chat/ChatAiLine.svelte';
   import { ambientAnimates } from '$lib/stores/motion.js';
-  import { Bug, Lightbulb } from '@lucide/svelte';
+  import { Bug, Flag, Lightbulb } from '@lucide/svelte';
   import { openReport, report, troubleSeen } from '$lib/report/state.svelte';
+  import { startContentReport } from '$lib/report/onPage';
 
   let { data } = $props();
   let user = $derived(data.uid ? true : false);
@@ -27,10 +28,11 @@
     if (visible && user) loadChatAi();
   }
 
-  /** @param {'bug' | 'idea'} kind */
+  /** @param {'bug' | 'idea' | 'content'} kind */
   function startReport(kind) {
     visible = false;
-    openReport(kind);
+    if (kind === 'content') startContentReport();
+    else openReport(kind);
   }
 
   // פתיחה לאורח: במקום לבקש ממנו לנסח שאלה, מציעים לו את שלושת המסלולים.
@@ -265,7 +267,7 @@
             </button>
           </div>
         </div>
-        <div class="flex gap-2 px-3 py-2 bg-white border-b border-gray-200">
+        <div class="flex flex-wrap gap-2 px-3 py-2 bg-white border-b border-gray-200">
           <button
             type="button"
             onclick={() => startReport('bug')}
@@ -280,6 +282,15 @@
           >
             <Lightbulb size={18} aria-hidden="true" />{$t('report.bot.idea')}
           </button>
+          {#if data.contentReports}
+            <button
+              type="button"
+              onclick={() => startReport('content')}
+              class="flex-1 flex items-center justify-center gap-1.5 min-h-11 px-2 text-sm font-semibold text-bluesun border border-gray-300 rounded-xl hover:bg-gray-100"
+            >
+              <Flag size={18} aria-hidden="true" />{$t('report.bot.content')}
+            </button>
+          {/if}
         </div>
         <div
           bind:this={messagesContainer}

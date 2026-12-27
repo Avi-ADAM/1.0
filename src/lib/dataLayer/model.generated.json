@@ -387,6 +387,31 @@
       "updatedAt": {"t":"datetime","c":"updated_at"}
     }
   },
+  "api::content-report.content-report": {
+    "table":"content_reports","type":"ContentReport","one":"contentReport","many":"contentReports",
+    "attrs": {
+      "itemType": {"t":"string","c":"item_type"},
+      "itemId": {"t":"string","c":"item_id"},
+      "caseId": {"t":"string","c":"case_id"},
+      "reason": {"t":"enumeration","c":"reason"},
+      "words": {"t":"text","c":"words"},
+      "inImage": {"t":"boolean","c":"in_image"},
+      "page": {"t":"text","c":"page"},
+      "lang": {"t":"string","c":"lang"},
+      "copy": {"t":"json","c":"copy"},
+      "authors": {"t":"json","c":"authors"},
+      "reporterId": {"t":"string","c":"reporter_id"},
+      "wantsReply": {"t":"boolean","c":"wants_reply"},
+      "status": {"t":"enumeration","c":"status"},
+      "outcome": {"t":"enumeration","c":"outcome"},
+      "held": {"t":"boolean","c":"held"},
+      "heldUntil": {"t":"datetime","c":"held_until"},
+      "answerUntil": {"t":"datetime","c":"answer_until"},
+      "log": {"t":"json","c":"log"},
+      "createdAt": {"t":"datetime","c":"created_at"},
+      "updatedAt": {"t":"datetime","c":"updated_at"}
+    }
+  },
   "api::convention-text.convention-text": {
     "table":"convention_texts","type":"ConventionText","one":"conventionText","many":"conventionTexts","dp":true,"i18n":true,
     "attrs": {

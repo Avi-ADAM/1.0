@@ -1,5 +1,7 @@
 <script>
   import { resolve } from '$app/paths';
+
+  let { data } = $props();
 </script>
 
 <svelte:head>
@@ -62,6 +64,16 @@
       without permission, or disrupt the service. We may limit or suspend access that threatens people, the
       service or its users.
     </p>
+    {#if data.contentReports}
+      <!-- Shown once content reports are open (PLAN_REPORTS stage 3). -->
+      <p>
+        Anyone can report content that breaks these terms. The people who handle reports usually write to whoever
+        published it first and suggest a change; they may answer within 7 days, and without an answer the content is
+        hidden from others. Content that puts someone in danger or exposes private details may be hidden at once,
+        for up to 3 days while it is decided on. Reported content is hidden, not deleted. Whoever published it can
+        see it and answer, and is not told who reported it.
+      </p>
+    {/if}
   </section>
 
   <section>

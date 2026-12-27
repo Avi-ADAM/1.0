@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reportable } from '$lib/report/targets';
   import Money from '$lib/components/money/Money.svelte';
   import { page } from '$app/state';
   import DiscoveryMap from '$lib/components/location/DiscoveryMap.svelte';
@@ -188,7 +189,7 @@
 
   <ul class="cards polaroids">
     {#each filtered as p (p.id)}
-      <li class="card">
+      <li class="card" {...reportable('matanot', p.id)}>
         <a class="card-link" href={`/gift/${p.id}`}>
           {#if p.picUrl}
             <img src={p.picUrl} alt="" loading="lazy" />

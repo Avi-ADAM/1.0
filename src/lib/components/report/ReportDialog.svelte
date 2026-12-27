@@ -4,7 +4,7 @@
    * when it opens, and the same object is shown and sent.
    */
   import { onMount } from 'svelte';
-  import { Bug, Lightbulb, X } from '@lucide/svelte';
+  import { Bug, Flag, Lightbulb, X } from '@lucide/svelte';
   import { locale, t } from '$lib/translations';
   import { page } from '$app/state';
   import { closeReport, report } from '$lib/report/state.svelte';
@@ -12,8 +12,10 @@
   import { describeEvent } from '$lib/report/context';
   import { pathPattern } from '$lib/report/scrub';
   import { sendReport } from '$lib/report/send';
+  import { startContentReport } from '$lib/report/onPage';
+  import ContentForm from './ContentForm.svelte';
 
-  let { signedIn = false }: { signedIn?: boolean } = $props();
+  let { signedIn = false, contentReports = false }: { signedIn?: boolean; contentReports?: boolean } = $props();
 
   let dialog = $state<HTMLDialogElement>();
   let words = $state('');
@@ -25,7 +27,9 @@
   let sent = $state<{ number: string | null } | null>(null);
 
   const context = snapshot({ lang: $locale, app: import.meta.env.VITE_TAURI ? 'app' : 'web' });
-  const kind = $derived(report.open === 'idea' ? 'idea' : report.open === 'bug' ? 'bug' : 'menu');
+  const kind = $derived(
+    report.open === 'idea' || report.open === 'bug' || (report.open === 'content' && contentReports) ? report.open : 'menu'
+  );
   const attached = $derived(kind === 'bug' && attach && context ? context : null);
 
   onMount(() => dialog?.showModal());
@@ -72,7 +76,7 @@
     {#if sent}
       <div role="status">
         {#if sent.number}<p class="number">{$t('report.dialog.sentNumber', { number: sent.number })}</p>{/if}
-        <p>{$t('report.dialog.sentBody')}</p>
+        <p>{kind === 'content' ? $t('report.content.sentBody') : $t('report.dialog.sentBody')}</p>
       </div>
       <button type="button" class="primary" onclick={() => dialog?.close()}>{$t('report.dialog.done')}</button>
     {:else if kind === 'menu'}
@@ -83,7 +87,14 @@
         <button type="button" onclick={() => (report.open = 'idea')}>
           <Lightbulb size={22} aria-hidden="true" />{$t('report.bot.idea')}
         </button>
+        {#if contentReports}
+          <button type="button" onclick={startContentReport}>
+            <Flag size={22} aria-hidden="true" />{$t('report.bot.content')}
+          </button>
+        {/if}
       </div>
+    {:else if kind === 'content'}
+      <ContentForm {signedIn} onsent={(number) => (sent = { number })} />
     {:else}
       <form onsubmit={send} novalidate>
         <label>

@@ -31,7 +31,8 @@
     "hint": "Help and reports",
     "trouble": "Something didn't work? You can report it here",
     "bug": "Something isn't working",
-    "idea": "An idea or a message"
+    "idea": "An idea or a message",
+    "content": "Something inappropriate"
   },
   "dialog": {
     "menuTitle": "What is it about?",
@@ -58,5 +59,46 @@
     "needWords": "A few words would help us understand",
     "tooMany": "Several reports were sent in a short time. You can try again in an hour.",
     "failed": "The report was not sent. Your text is still here, and you can try again."
+  },
+  "content": {
+    "title": "Report content",
+    "point": "What is it about? You can press it on the page",
+    "missed": "That can't be marked. You can press anything with a dashed frame, or choose from the list",
+    "fromList": "Choose from a list",
+    "cancel": "Cancel",
+    "other": "Choose something else on the page",
+    "which": "What is it about?",
+    "notListed": "It isn't in the list",
+    "why": "Why?",
+    "inImage": "The problem is in the picture",
+    "wordsLabel": "You can add a few words",
+    "whereLabel": "Where is it, and what is wrong?",
+    "replyMe": "Tell me what was decided",
+    "note": "Whoever wrote it won't know who reported it. Only the people who handle reports see this.",
+    "dangerNote": "If someone is in danger right now, call the police first. Reports here are not read at once.",
+    "needItem": "Choose what the report is about",
+    "needReason": "Choose a reason",
+    "needWords": "A few words would help us find it",
+    "notThere": "This content is no longer shown",
+    "sentBody": "It reached the people who handle reports.",
+    "held": "This page is hidden from others until it is decided on.",
+    "heldLink": "Details and your answer",
+    "type": {
+      "project": "rikma",
+      "openMission": "open mission",
+      "openMashaabim": "open resource",
+      "matanot": "product",
+      "user": "profile",
+      "ratson": "wish",
+      "maagad": "pool"
+    },
+    "reason": {
+      "danger": "Danger to someone, or a threat",
+      "private": "Someone's private details",
+      "hurtful": "Hurtful or degrading",
+      "misleading": "Impersonation or misleading",
+      "spam": "Spam",
+      "other": "Something else"
+    }
   }
 }

@@ -1,4 +1,6 @@
-export function load({ locals, url }) {
+import { heldOnPage } from '$lib/server/report/heldPage';
+
+export function load({ locals, url, route, params }) {
     const userAgent = locals.userAgent;
     const tok = locals.tok
     const un = locals.un
@@ -13,6 +15,8 @@ export function load({ locals, url }) {
         tok: !!tok,
         from,
         un,
-        uid
+        uid,
+        // Held back after a report: nobody gets the page but whoever stands behind it.
+        held: heldOnPage(route.id, params, uid)
     };
 }

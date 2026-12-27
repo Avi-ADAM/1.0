@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reportableOnMap } from '$lib/report/targets';
   import { browser } from '$app/env';
   import { page } from '$app/state';
   import DiscoveryMap from '$lib/components/location/DiscoveryMap.svelte';
@@ -292,7 +293,7 @@
       />
 
       {#if selected}
-        <aside class="selected-card" aria-live="polite">
+        <aside class="selected-card" aria-live="polite" {...reportableOnMap(selected)}>
           <div class="card-head">
             <span class="kind-icon"><EntityIcon kind={kindIcon[selected.kind]} size={17} /></span>
             <strong>{@render itemTitle(selected)}</strong>
@@ -335,7 +336,7 @@
       {/if}
       <ul>
         {#each listItems as item (item.kind + item.id)}
-          <li>
+          <li {...reportableOnMap(item)}>
             <button class="row" onclick={() => pick(item)}>
               <span class="dot" style:--chip-color={LAYER_COLORS[item.kind === 'wish' ? 'wishes' : item.kind === 'maagad' ? 'maagadim' : item.kind === 'offer' ? 'offers' : item.kind === 'mission' ? 'missions' : item.kind === 'product' ? 'products' : 'resources']}></span>
               <span class="row-main">
@@ -355,7 +356,7 @@
         <TranslatedNote hit={tr.firstReal(...onlineItems.map((i) => i.title))} />
         <ul>
           {#each onlineItems as item (item.kind + item.id)}
-            <li>
+            <li {...reportableOnMap(item)}>
               {#if item.href}
                 <a class="row" href={item.href}>
                   <span class="row-main">
