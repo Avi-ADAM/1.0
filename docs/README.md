@@ -54,7 +54,7 @@
 
 | מסמך | מה נשאר |
 | - | - |
-| [PLAN_AMANA_BASE](./inprogress/PLAN_AMANA_BASE.md) | הבסיס המשותף של האמנה והמשפט האישי. בנוי, כבוי עד `AMANA_SECRET`, ממתין ל-deploy. ה-AI לא נוסה מול מודל אמיתי |
+| [PLAN_AMANA_BASE](./inprogress/PLAN_AMANA_BASE.md) | הבסיס המשותף של האמנה והמשפט האישי. בנוי, פתוח כברירת מחדל (כיבוי: `AMANA_BASE=off`), ממתין ל-deploy. ה-AI לא נוסה מול מודל אמיתי |
 | [PLAN_AMANA_IN_SIGNUP](./inprogress/PLAN_AMANA_IN_SIGNUP.md) | ההצהרה של 1💗1 נשארת התנאי להרשמה, ובסופה תיבה ריקה שמוסיפה את ההסכמה העולמית מבחירה. מי שבאו מאתר האמנה רואים אותה חתומה. בנוי, התיבה מוסתרת עד **שלושה שדות ב-Strapi** (§7), וכרגע רק בעברית |
 | [PLAN_NEGOTIATION_EVERYWHERE](./inprogress/PLAN_NEGOTIATION_EVERYWHERE.md) | N0–N3 בנויים (`counterDecision`, `check:no-veto`), N5 חלקי. נשארו N4 (כסף) ו-N6 (מוצר חדש, מועד פגישה) |
 | [PLAN_TIMEGRAMA](./inprogress/PLAN_TIMEGRAMA.md) | שלבים 0, 1, 4 הושלמו; השאר פתוח |
