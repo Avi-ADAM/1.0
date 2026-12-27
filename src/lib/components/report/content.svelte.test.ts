@@ -14,6 +14,10 @@ vi.mock('$lib/translations', () => ({
 import { closeReport, openReport, report, stopPicking } from '$lib/report/state.svelte';
 import { startContentReport, targetsOnPage } from '$lib/report/onPage';
 import ReportHost from './ReportHost.svelte';
+// ReportHost fetches these two when they are opened. The first fetch brings the icon set with it, longer
+// than `waitFor` waits, so they are here before the tests begin.
+import './ReportDialog.svelte';
+import './ReportPicker.svelte';
 import CasePage from '../../../routes/(reg)/reports/content/[id]/+page.svelte';
 import NotePage from '../../../routes/(reg)/content-notes/[id]/+page.svelte';
 
