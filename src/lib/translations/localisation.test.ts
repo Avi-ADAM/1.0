@@ -100,8 +100,8 @@ describe('five-locale parity of the stage 4–5 words', () => {
     }
 
     it('the about page and the declaration really are translated, not copied', () => {
-        expect(enAbout.intro1).not.toBe(heAbout.intro1);
-        expect(arAbout.prayerBody).not.toBe(heAbout.prayerBody);
+        expect(enAbout.p1).not.toBe(heAbout.p1);
+        expect(arAbout.p2).not.toBe(heAbout.p2);
         expect(ruTikun.decl1).not.toBe(heTikun.decl1);
         expect(esServer.error.priceRequired).not.toBe(heServer.error.priceRequired);
     });
