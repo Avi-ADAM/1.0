@@ -1061,3 +1061,22 @@ strapi-gate close
       שווה להפוך "לא מוגדר" ל-fail-closed (503, כמו `checkCron({ required: true })`).
       בדיקות: `src/routes/api/newTelegram/server.test.ts`; ה-guard ב-`webhooks.test.ts`
       כבר לא מחריג אותו (`REVIEWED_WEBHOOKS` ריק).
+
+### 14.7 אף מוטציה לא פתוחה ל-`user` — **נסגר בקוד (2026-12-27, לא נפרס)**
+
+שכבת הבעלות (§14.2) שואלת רק "השורה הזאת עניינך", ולכן שלושה דברים עברו אותה:
+**יצירה** של שורה (`103createFinnishedMission`, `69createHaluka` ברקמה זרה), שורה
+**שלא רשום עליה אף אחד** (מוצר אישי: `255setMatanotArchived`,
+`256syncPersonalMatanotFromSp`), וחבר רקמה שכותב לבדו מה שצריך הסכמה
+(`74addUserToProject`, `79approveTosplit`).
+
+- [x] 174 מוטציות היו מותרות ל-`user`. ל-165 אין קורא שמגיע ל-`/api/send` כמשתמש, לא כאן
+      ולא ב-`magik-meetings` / `consensus1lev1`: כולן `serviceAdmin` בלבד.
+- [x] 9 של אתר הקונצנזוס נשארו, וב-`guards.js`: עריכת עמדה או טיעון למחבר בלבד
+      (`authorOnlyEdit`), עמדה חדשה נפתחת בלי הצבעות, דיון נפתח בשם הקורא, ודיון על
+      אובייקט של רקמה נפתח רק בידי צד לו (`openNegotiation`).
+- [x] `memberWrites.test.ts` נכשל על כל מוטציה חדשה שנפתחת ל-`user`.
+- [ ] **דיון פרטי לפי מספר:** `CreateIssue` / `CreateClause` / `CreateArgument` וההצבעה
+      לא בודקים שהקורא משתתף בו. אי אפשר לסגור מכאן לבד: מי שנכנס מהקישור ועוד לא כתב עמדה
+      לא מזוהה כמשתתף, ואתר הקונצנזוס מוריד את `inviteToken` מכל בקשה חוץ מ-`41CreatePosition`.
+      צריך שישלח אותו, ואז לבדוק כאן כמו `privateNegotiationWrite`.

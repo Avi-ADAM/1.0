@@ -262,11 +262,90 @@ function ownRegaliaOnly({ isSer, callerId, variablesObject }) {
   }
 }
 
+/**
+ * Rewriting a position or an argument is its author's alone. A vote (`support: true`) is
+ * handled in +server.js before any guard, so whatever arrives here is an edit, and the service
+ * path has none to make: a charter signer's identity is not proof enough to change a text.
+ *
+ * One exception: the seed positions of a bridged discussion get their place on the scale from
+ * whichever party finishes the seeding (consensus1lev1 bridgeSeed.ts), so a party to the source
+ * may move a position without touching its words.
+ *
+ * A row written before `stampAuthor` names nobody and so is nobody's to edit.
+ * @param {'position' | 'argument'} field
+ * @returns {(ctx: SendGuardContext) => Promise<void>}
+ */
+function authorOnlyEdit(field) {
+  return async (ctx) => {
+    const { isSer, callerId, keyValueObject, variablesObject, bearer1, ep, fetch: injected } = ctx;
+    if (isSer && keyValueObject.support === true) return;
+    if (isSer) throw error(403, `Forbidden: Service accounts cannot edit ${field}s directly`);
+    if (!callerId) throw error(401, 'Unauthorized: No caller id');
+    if (!variablesObject.id) throw error(400, `Missing id for a ${field} edit`);
+
+    const bridge = field === 'position' ? ' negotiation { data { attributes { sourceType sourceId } } }' : '';
+    let body;
+    try {
+      const res = await (injected || fetch)(ep, {
+        method: 'POST',
+        body: JSON.stringify({
+          query: `query TextAuthor($id: ID!) { ${field}(id: $id) { data { attributes { authorExternalId${bridge} } } } }`,
+          variables: { id: String(variablesObject.id) }
+        }),
+        headers: { 'Content-Type': 'application/json', Authorization: bearer1 }
+      });
+      body = await res.json();
+    } catch (e) {
+      throw error(503, `Could not verify the author of the ${field}`);
+    }
+    const row = body?.data?.[field]?.data?.attributes;
+    if (row?.authorExternalId != null && String(row.authorExternalId) === String(callerId)) return;
+
+    const source = row?.negotiation?.data?.attributes;
+    const movesOnly = Object.keys(variablesObject).every((k) => k === 'id' || k === 'location');
+    if (movesOnly && source?.sourceType && source?.sourceId) {
+      await requireBridgeSourceParty(ctx, source.sourceType, source.sourceId);
+      return;
+    }
+    throw error(403, `Forbidden: Not the author of this ${field}`);
+  };
+}
+
+/**
+ * Opening a discussion: in the caller's own name, and one that claims to be about a main-app
+ * object only by a party to that object, since its card finds the discussion by the source.
+ * @param {SendGuardContext} ctx
+ */
+async function openNegotiation(ctx) {
+  const { isSer, callerId, variablesObject } = ctx;
+  if (isSer) return;
+  if (!callerId) throw error(401, 'Unauthorized: No caller id');
+  for (const key of ['createdBy', 'ownerExternalId']) {
+    if (variablesObject[key] != null) variablesObject[key] = String(callerId);
+  }
+  const { sourceType, sourceId } = variablesObject;
+  if (sourceType != null || sourceId != null) await requireBridgeSourceParty(ctx, sourceType, sourceId);
+}
+
+/**
+ * A new position starts with no votes: they are added one at a time, each by its voter.
+ * @param {SendGuardContext} ctx
+ */
+async function newPosition(ctx) {
+  for (const [key, none] of /** @type {[string, unknown][]} */ ([['votes', 0], ['voters', []]])) {
+    if (ctx.variablesObject?.[key] != null) ctx.variablesObject[key] = none;
+  }
+  await privateNegotiationWrite(ctx);
+}
+
 /** @type {Record<string, (ctx: SendGuardContext) => void | Promise<void>>} */
 const PRE_GUARDS = {
   '495myRegalia': ownRegaliaOnly,
   '496myEarningsBySplit': ownRegaliaOnly,
-  '41CreatePosition': privateNegotiationWrite,
+  '40CreateNegotiation': openNegotiation,
+  '41CreatePosition': newPosition,
+  '42UpdatePosition': authorOnlyEdit('position'),
+  'UpdateArgument': authorOnlyEdit('argument'),
   '213updateSheirut': noPricingTrackFromClient,
   '87createSheirut': noPricingTrackFromClient,
 
@@ -351,15 +430,6 @@ const PRE_GUARDS = {
   // The sales center: products across the member's rikmot, their co-members and
   // open sale claims. Only ever read for the signed-in seller.
   'saleCenterUserProducts': pinToCaller('uid', 'Forbidden: Can only read your own sales center'),
-
-  // Editing a position (UpdatePosition without support:true) is registered-user
-  // only. Votes (support:true) are handled earlier by the idempotent-vote path
-  // and never reach here, so any service call at this point is a direct edit.
-  '42UpdatePosition': ({ isSer, keyValueObject }) => {
-    if (isSer && keyValueObject.support !== true) {
-      throw error(403, 'Forbidden: Service accounts cannot edit positions directly');
-    }
-  },
 
   // The rikma's resource calendar names which member supplies each resource and
   // which customers the rikma has committed weeks to. That is partnership-

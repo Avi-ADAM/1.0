@@ -264,10 +264,17 @@ describe('runSendGuards — 42UpdatePosition', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('allows a registered-user edit (not isSer)', async () => {
-    await expect(
-      runSendGuards({ ...base, queId: '42UpdatePosition', isSer: false, keyValueObject: {} })
-    ).resolves.toBeUndefined();
+  it('allows a registered-user edit (not isSer) to the author alone', async () => {
+    const edit = (callerId: string) =>
+      runSendGuards({
+        ...base,
+        queId: '42UpdatePosition',
+        callerId,
+        variablesObject: { id: '3', heading: 'x' },
+        fetch: strapiRows({ position: { attributes: { authorExternalId: '7' } } }) as any
+      });
+    await expect(edit('7')).resolves.toBeUndefined();
+    expect((await statusOf(() => edit('8'))) as any).toMatchObject({ threw: true, status: 403 });
   });
 });
 
