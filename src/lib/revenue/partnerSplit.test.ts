@@ -117,6 +117,19 @@ describe('a split with a partner rikma', () => {
     expect(toRikma(rows, '77')).toBe(250);
   });
 
+  it('a member whose whole surplus is one cent hands that cent on', () => {
+    // fast-check seed -694780246: the partner was paid 2048 of its 2048.01.
+    const { rows, partners } = splitPreview({
+      users,
+      fmiData: [work('1', 0.01), work('2', 0.01)],
+      rikmashes: [partnerResource('100', 1536.01)],
+      sales: [sale('1', 2048.01), sale('2', 0.02)]
+    });
+    expect(partners[0].x).toBe(2048.01);
+    expect(rows.map((r) => r.le.map((l) => l.amount))).toEqual([[2048], [0.01]]);
+    expect(toRikma(rows, '100')).toBe(2048.01);
+  });
+
   it('property: legs to a partner are whole cents and add up to exactly its share', () => {
     const amount = fc.integer({ min: 1, max: 5_000_000 }).map((n) => n / 100);
     fc.assert(
@@ -132,10 +145,17 @@ describe('a split with a partner rikma', () => {
             sales: members.map((m, i) => sale(String(i + 1), m.holds))
           });
           for (const p of partners) {
-            if (p.x > 0.02) expect(toRikma(rows, p.pid)).toBe(roundCents(p.x));
+            expect(toRikma(rows, p.pid)).toBe(roundCents(p.x));
             for (const l of rows.flatMap((r) => r.le).filter((l) => l.toProject === p.pid)) {
               expect(l.amount).toBe(roundCents(l.amount));
             }
+          }
+          // And nobody is left a cent over or short: what they held, less what
+          // they hand on, plus what they receive, is their share.
+          for (const r of rows) {
+            const out = r.le.reduce((s, l) => s + l.amount, 0);
+            const got = rows.flatMap((o) => o.le).filter((l) => l.toProject == null && l.toId === r.uid).reduce((s, l) => s + l.amount, 0);
+            expect(Math.abs(r.ihave - out + got - r.x)).toBeLessThan(0.001);
           }
           const shares = rows.reduce((s, r) => s + r.x, 0) + partners.reduce((s, p) => s + p.x, 0);
           expect(Math.abs(shares - revach)).toBeLessThan(1e-6 * Math.max(1, revach));
@@ -161,5 +181,18 @@ describe('matchTransfers', () => {
   it('writes only what the givers could cover', () => {
     const legs = matchTransfers([{ of: 'a', id: '1', give: 10.004 }], [{ of: 'R', id: '9', need: 50, outside: true }]);
     expect(legs).toEqual([{ from: 'a', to: 'R', amount: 10 }]);
+  });
+
+  it('many one-cent givers are all heard, and less than half a cent is nobody', () => {
+    const cents = Array.from({ length: 7 }, (_, i) => ({ of: i, id: i, give: 0.03 - 0.02 }));
+    const legs = matchTransfers([...cents, { of: 9, id: 9, give: 0.004 }], [{ of: 'R', id: 'R', need: 0.07, outside: true }]);
+    expect(legs.map((l) => l.amount)).toEqual(Array(7).fill(0.01));
+  });
+
+  it('fractions of a cent never make a leg negative', () => {
+    const givers = Array.from({ length: 10 }, (_, i) => ({ of: i, id: i, give: 0.006 }));
+    const legs = matchTransfers(givers, [{ of: 'R', id: 'R', need: 0.06, outside: true }]);
+    expect(legs.every((l) => l.amount > 0)).toBe(true);
+    expect(roundCents(legs.reduce((s, l) => s + l.amount, 0))).toBe(0.06);
   });
 });
