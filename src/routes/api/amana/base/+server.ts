@@ -23,7 +23,11 @@ async function view(fetch: typeof globalThis.fetch, lang: string, visitor: strin
   const [counts, mine, offers, sayings] = await Promise.all([
     store.countsOf(fetch, text.version.id),
     store.mineOf(fetch, visitor, text),
-    store.openOffers(fetch, text),
+    // The base can be read and signed also while the offers cannot be read.
+    store.openOffers(fetch, text).catch((e) => {
+      console.warn('[amana] offers not read:', e?.message);
+      return [];
+    }),
     ai ? store.shownSayings(fetch, lang) : []
   ]);
   return { open: true, text: { id: text.id, lang, parts: text.parts, number: text.version.number }, counts, mine, offers, sayings, ai };

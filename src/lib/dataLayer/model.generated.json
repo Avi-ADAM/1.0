@@ -95,6 +95,7 @@
   "api::amana-proposal.amana-proposal": {
     "table":"amana_proposals","type":"AmanaProposal","one":"amanaProposal","many":"amanaProposals",
     "attrs": {
+      "key": {"t":"string","c":"key"},
       "kind": {"t":"enumeration","c":"kind"},
       "sameMeaning": {"t":"boolean","c":"same_meaning"},
       "base": {"t":"relation","of":"api::amana-version.amana-version","link":"amana_proposals_base_links","from":"amana_proposal_id","to":"amana_version_id","ord":null,"many":false},
@@ -107,6 +108,8 @@
       "state": {"t":"enumeration","c":"state"},
       "decidedAt": {"t":"datetime","c":"decided_at"},
       "author": {"t":"string","c":"author"},
+      "origin": {"t":"enumeration","c":"origin"},
+      "source": {"t":"string","c":"source"},
       "createdAt": {"t":"datetime","c":"created_at"},
       "updatedAt": {"t":"datetime","c":"updated_at"}
     }

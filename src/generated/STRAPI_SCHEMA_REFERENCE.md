@@ -125,10 +125,13 @@ These are the main content types in the Strapi backend.
 | `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `decidedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `intention` | `Maybe<AmanaIntentionEntityResponse>` |
+| `key` | `Maybe<Scalars['String']['output']>` |
 | `kind` | `Enum_Amanaproposal_Kind` |
 | `lang` | `Scalars['String']['output']` |
+| `origin` | `Maybe<Enum_Amanaproposal_Origin>` |
 | `part` | `Maybe<Scalars['String']['output']>` |
 | `sameMeaning` | `Scalars['Boolean']['output']` |
+| `source` | `Maybe<Scalars['String']['output']>` |
 | `state` | `Enum_Amanaproposal_State` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
 | `words` | `Maybe<Scalars['String']['output']>` |
@@ -6039,10 +6042,13 @@ Used for creating/updating content.
 | `candidateVersion` | `InputMaybe<Scalars['ID']['input']>` |
 | `decidedAt` | `InputMaybe<Scalars['DateTime']['input']>` |
 | `intention` | `InputMaybe<Scalars['ID']['input']>` |
+| `key` | `InputMaybe<Scalars['String']['input']>` |
 | `kind` | `InputMaybe<Enum_Amanaproposal_Kind>` |
 | `lang` | `InputMaybe<Scalars['String']['input']>` |
+| `origin` | `InputMaybe<Enum_Amanaproposal_Origin>` |
 | `part` | `InputMaybe<Scalars['String']['input']>` |
 | `sameMeaning` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `source` | `InputMaybe<Scalars['String']['input']>` |
 | `state` | `InputMaybe<Enum_Amanaproposal_State>` |
 | `words` | `InputMaybe<Scalars['String']['input']>` |
 
@@ -9553,7 +9559,7 @@ Fields: `and`, `because`, `createdAt`, `hear`, `id`, `intention`, `key`, `lang`,
 Fields: `and`, `clause`, `createdAt`, `id`, `key`, `not`, `note`, `or`, `updatedAt`
 
 #### AmanaProposalFiltersInput
-Fields: `and`, `author`, `base`, `candidateText`, `candidateVersion`, `createdAt`, `decidedAt`, `id`, `intention`, `kind`, `lang`, `not`, `or`, `part`, `sameMeaning`, `state`, `updatedAt`, `words`
+Fields: `and`, `author`, `base`, `candidateText`, `candidateVersion`, `createdAt`, `decidedAt`, `id`, `intention`, `key`, `kind`, `lang`, `not`, `or`, `origin`, `part`, `sameMeaning`, `source`, `state`, `updatedAt`, `words`
 
 #### AmanaSayingFiltersInput
 Fields: `about`, `and`, `createdAt`, `disagrees`, `id`, `key`, `kind`, `lang`, `not`, `or`, `original`, `source`, `sourceCheckedAt`, `sourceUrl`, `state`, `updatedAt`, `words`
@@ -10563,15 +10569,16 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (233)
+## 🔢 Enum Types (234)
 
 <details>
-<summary>Click to expand all 233 enum types</summary>
+<summary>Click to expand all 234 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
 - **Enum_Amanaanswer_Because**: 
 - **Enum_Amanaproposal_Kind**: 
+- **Enum_Amanaproposal_Origin**: 
 - **Enum_Amanaproposal_State**: 
 - **Enum_Amanasaying_Kind**: 
 - **Enum_Amanasaying_State**: 
@@ -10816,7 +10823,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 27528 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 27542 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

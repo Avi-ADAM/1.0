@@ -205,6 +205,27 @@ describe('the base of the Amana', () => {
     expect((await a.post({ action: 'judge', text, offer: '1', say: true, hear: false })).body).toEqual({ tally: { answers: 1, say: null, hear: null } });
   });
 
+  it('says which offer comes from an earlier draft, and what a visitor sends is never one', async () => {
+    const a = browser();
+    const text = (await a.get()).body.text.id;
+    await a.post({ action: 'offer', text, offer: { kind: 'whole', point: 'harm', words: 'אני רוצה שקט.', origin: 'draft', draft: true } });
+    expect(db.t.Proposal[0]).toMatchObject({ origin: 'visitor', state: 'waiting', words: 'רוצה שקט.' });
+    db.t.Proposal[0].state = 'open';
+    db.t.Proposal.push({ ...db.t.Proposal[0], id: '2', origin: 'draft', key: 'draft:x', source: 'מקור-פנימי' });
+    const { body } = await a.get();
+    expect(body.offers.map((o: any) => o.draft)).toEqual([false, true]);
+    expect(JSON.stringify(body)).not.toContain('מקור-פנימי');
+  });
+
+  it('can be read and signed while the offers cannot be read', async () => {
+    const ask = db.fetch.getMockImplementation()!;
+    db.fetch.mockImplementation(async (url: string, init: any) =>
+      init.body.includes('amanaProposalsOpen') ? new Response('{"errors":[{"message":"Cannot query field"}]}') : ask(url, init)
+    );
+    const { body } = await browser().get();
+    expect(body).toMatchObject({ open: true, offers: [] });
+  });
+
   it('takes a write only from the page', async () => {
     const a = browser();
     const text = (await a.get()).body.text.id;

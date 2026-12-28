@@ -468,10 +468,13 @@ export type AmanaProposal = {
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   decidedAt?: Maybe<Scalars['DateTime']['output']>;
   intention?: Maybe<AmanaIntentionEntityResponse>;
+  key?: Maybe<Scalars['String']['output']>;
   kind: Enum_Amanaproposal_Kind;
   lang: Scalars['String']['output'];
+  origin?: Maybe<Enum_Amanaproposal_Origin>;
   part?: Maybe<Scalars['String']['output']>;
   sameMeaning: Scalars['Boolean']['output'];
+  source?: Maybe<Scalars['String']['output']>;
   state: Enum_Amanaproposal_State;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   words?: Maybe<Scalars['String']['output']>;
@@ -504,12 +507,15 @@ export type AmanaProposalFiltersInput = {
   decidedAt?: InputMaybe<DateTimeFilterInput>;
   id?: InputMaybe<IdFilterInput>;
   intention?: InputMaybe<AmanaIntentionFiltersInput>;
+  key?: InputMaybe<StringFilterInput>;
   kind?: InputMaybe<StringFilterInput>;
   lang?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<AmanaProposalFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<AmanaProposalFiltersInput>>>;
+  origin?: InputMaybe<StringFilterInput>;
   part?: InputMaybe<StringFilterInput>;
   sameMeaning?: InputMaybe<BooleanFilterInput>;
+  source?: InputMaybe<StringFilterInput>;
   state?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   words?: InputMaybe<StringFilterInput>;
@@ -522,10 +528,13 @@ export type AmanaProposalInput = {
   candidateVersion?: InputMaybe<Scalars['ID']['input']>;
   decidedAt?: InputMaybe<Scalars['DateTime']['input']>;
   intention?: InputMaybe<Scalars['ID']['input']>;
+  key?: InputMaybe<Scalars['String']['input']>;
   kind?: InputMaybe<Enum_Amanaproposal_Kind>;
   lang?: InputMaybe<Scalars['String']['input']>;
+  origin?: InputMaybe<Enum_Amanaproposal_Origin>;
   part?: InputMaybe<Scalars['String']['input']>;
   sameMeaning?: InputMaybe<Scalars['Boolean']['input']>;
+  source?: InputMaybe<Scalars['String']['input']>;
   state?: InputMaybe<Enum_Amanaproposal_State>;
   words?: InputMaybe<Scalars['String']['input']>;
 };
@@ -4107,6 +4116,11 @@ export enum Enum_Amanaproposal_Kind {
   Whole = 'whole'
 }
 
+export enum Enum_Amanaproposal_Origin {
+  Draft = 'draft',
+  Visitor = 'visitor'
+}
+
 export enum Enum_Amanaproposal_State {
   Accepted = 'accepted',
   Declined = 'declined',
@@ -4768,7 +4782,6 @@ export enum Enum_Matanotreciperesource_Pricemode {
 }
 
 export enum Enum_Matanot_Kindof {
-  Daily = 'daily',
   Monthly = 'monthly',
   Total = 'total',
   Unlimited = 'unlimited',
@@ -4897,7 +4910,6 @@ export enum Enum_Negotiation_Visibility {
 }
 
 export enum Enum_Nego_Kindof {
-  Daily = 'daily',
   Monthly = 'monthly',
   Total = 'total',
   Unlimited = 'unlimited',

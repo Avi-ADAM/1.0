@@ -44,6 +44,7 @@
     "clause": {"min":1}
   },
   "api::amana-proposal.amana-proposal": {
+    "key": {"u":1},
     "kind": {"r":1,"e":["swap","drop","add","whole"]},
     "sameMeaning": {"d":false,"r":1},
     "base": {"k":"manyToOne"},
@@ -51,7 +52,8 @@
     "lang": {"r":1},
     "candidateText": {"k":"manyToOne"},
     "candidateVersion": {"k":"manyToOne"},
-    "state": {"d":"waiting","r":1,"e":["waiting","open","accepted","declined","hidden"]}
+    "state": {"d":"waiting","r":1,"e":["waiting","open","accepted","declined","hidden"]},
+    "origin": {"d":"visitor","e":["visitor","draft"]}
   },
   "api::amana-saying.amana-saying": {
     "key": {"r":1,"u":1},
@@ -575,7 +577,7 @@
     "atCustomer": {"d":false}
   },
   "api::matanot.matanot": {
-    "kindOf": {"e":["total","unlimited","daily","monthly","yearly"]},
+    "kindOf": {"e":["total","unlimited","monthly","yearly"]},
     "sale": {"k":"oneToMany","b":1},
     "bakashas": {"k":"oneToMany","b":1},
     "projectcreates": {"k":"manyToMany","b":1,"inv":"matanot_order"},
@@ -743,7 +745,7 @@
   "api::nego.nego": {
     "votes": {"k":"oneToMany","b":1},
     "matanot": {"k":"manyToOne","b":1,"inv":"nego_order"},
-    "kindOf": {"e":["total","unlimited","daily","monthly","yearly"]},
+    "kindOf": {"e":["total","unlimited","monthly","yearly"]},
     "missions": {"k":"manyToMany","b":1,"inv":"nego_order"},
     "mashaabims": {"k":"manyToMany","b":1,"inv":"nego_order"},
     "matanotpend": {"k":"manyToOne","b":1,"inv":"nego_order"},

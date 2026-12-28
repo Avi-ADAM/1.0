@@ -1,0 +1,19 @@
+{
+  "about": "Earlier wordings of the Amana, offered beside today's line at agreement.1lev1.com/he/base. Approved by the Amana's founder on 2026-12-27: four for each line, the strongest first. Written to Strapi by scripts/amana-past-wordings.mjs. slug is part of a row's key: never change one that was already written.",
+  "version": "1:1",
+  "lang": "he",
+  "offers": [
+    { "slug": "harm-disagree", "point": "harm", "kind": "swap", "part": "whom", "words": "באף אדם, גם כשאנחנו לא מסכימים", "source": "ממו 4 וממו 2" },
+    { "slug": "harm-life-dear", "point": "harm", "kind": "swap", "part": "whom", "words": "באף אדם, כי חיי אדם יקרים לי, שלי ושל כל אדם", "source": "ממו 5" },
+    { "slug": "harm-no-fear", "point": "harm", "kind": "whole", "words": "אין סיבה לפחד ממני: אני, {name}, לא רוצה לפגוע באף אדם.", "source": "ממו 2" },
+    { "slug": "harm-not-start", "point": "harm", "kind": "whole", "words": "לא רוצה לפתוח באלימות כלפי אף אדם.", "source": "ממו 6" },
+    { "slug": "coerce-not-justify", "point": "coerce", "kind": "swap", "part": "cause", "words": "לא מצדיקים בעיניי", "source": "האמנה מ-2023" },
+    { "slug": "coerce-revenge", "point": "coerce", "kind": "add", "words": "נקמה", "source": "ממו 4" },
+    { "slug": "coerce-money", "point": "coerce", "kind": "swap", "part": "money", "words": "כסף", "sameMeaning": true, "source": "25 בדצמבר 2026" },
+    { "slug": "coerce-my-will", "point": "coerce", "kind": "swap", "part": "coerce", "words": "לכפות עליו את רצוני", "source": "ממו 3" },
+    { "slug": "consent-both-ways", "point": "consent", "kind": "swap", "part": "consent", "words": "הסכמה הדדית: אני לא כופה, ולא רוצה שיכפו עליי", "source": "26 בדצמבר 2026" },
+    { "slug": "consent-ask", "point": "consent", "kind": "swap", "part": "consent", "words": "לבקש הסכמה, ולא לכפות", "source": "ממו 3" },
+    { "slug": "consent-discuss", "point": "consent", "kind": "swap", "part": "consent", "words": "לדון, ולחפש הסכמה", "source": "2021 וממו 4" },
+    { "slug": "consent-disputes", "point": "consent", "kind": "swap", "part": "way", "words": "הדרך שלי לפתור מחלוקות היא", "source": "25 בדצמבר 2026" }
+  ]
+}
