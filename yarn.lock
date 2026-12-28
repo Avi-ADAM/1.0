@@ -2990,10 +2990,10 @@
     tslib "^2.8.1"
     tsyringe "^4.10.0"
 
-"@pinecone-database/pinecone@^7.1.0":
-  version "7.2.0"
-  resolved "https://registry.npmjs.org/@pinecone-database/pinecone/-/pinecone-7.2.0.tgz"
-  integrity sha512-urGsnNDWSSqSaWdyEF2P6V5bTNtRA6yMQTheFYAKKwk7mkloRBBETtT2ADF5Y8gJTr88pW5D8NTcCCLe+f0e2Q==
+"@pinecone-database/pinecone@^10.1.0":
+  version "10.1.0"
+  resolved "https://registry.yarnpkg.com/@pinecone-database/pinecone/-/pinecone-10.1.0.tgz#9fff4833392a53a7846d23eb9a925f7970989091"
+  integrity sha512-4QbGooZF9C9ykKBxSuAluS9ngnIcfqZBKljG4duYZ97u2tpXK7pWrMBh74Mhk7oLidmEzj9CaPSs6dO7vWb0rA==
 
 "@pinojs/redact@^0.4.0":
   version "0.4.0"
