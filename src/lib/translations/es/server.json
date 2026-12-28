@@ -74,5 +74,44 @@
     "overloaded": "Los servicios de IA están ocupados ahora mismo. Inténtalo de nuevo en medio minuto.",
     "failed": "Error al analizar el archivo",
     "unexpected": "Error inesperado, inténtalo de nuevo"
+  },
+  "contentReport": {
+    "open": "Detalles y respuesta",
+    "author": {
+      "talk": {
+        "title": "Una propuesta sobre un contenido tuyo",
+        "body": "Nos escribieron sobre \"{{name}}\" y hay una propuesta para cambiarlo. Puedes explicarlo o proponer otra cosa hasta el {{date}}. Sin respuesta para entonces, se ocultará."
+      },
+      "held": {
+        "title": "Un contenido tuyo está oculto por ahora",
+        "body": "Nos escribieron sobre \"{{name}}\". Está oculto para los demás hasta que haya una decisión y no se ha borrado nada. Ya puedes responder."
+      },
+      "checked": {
+        "title": "Tu contenido está oculto hasta que se revise",
+        "body": "Recibimos un aviso sobre \"{{name}}\", y una revisión automática lo ocultó a los demás hasta que lo vea una persona. No se borró nada. Si es un error, puedes escribirnos ya."
+      },
+      "hidden": {
+        "title": "Un contenido tuyo está oculto",
+        "body": "\"{{name}}\" está oculto para los demás y no se ha borrado nada. Todavía puedes responder y proponer un cambio."
+      },
+      "released": {
+        "title": "Tu contenido se muestra como siempre",
+        "body": "El informe sobre \"{{name}}\" está resuelto y todos pueden verlo."
+      }
+    },
+    "reporter": {
+      "fine": {
+        "title": "Qué se decidió en el informe {{number}}",
+        "body": "Gracias por el informe. Revisamos \"{{name}}\" y se decidió dejarlo como está."
+      },
+      "changed": {
+        "title": "Qué se decidió en el informe {{number}}",
+        "body": "Gracias por el informe. \"{{name}}\" se ha corregido."
+      },
+      "hidden": {
+        "title": "Qué se decidió en el informe {{number}}",
+        "body": "Gracias por el informe. \"{{name}}\" ya no se muestra."
+      }
+    }
   }
 }

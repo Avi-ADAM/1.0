@@ -16,6 +16,7 @@ import {
   normalizeOpenMission,
   normalizeProduct
 } from './normalizeMapItems.js';
+import { isHeld, withoutHeld } from '$lib/server/discovery/held.js';
 import { guestOpenWishIds } from '$lib/server/wish/guestView.js';
 import type { MapItem } from '$lib/map/discoveryTypes';
 
@@ -71,5 +72,13 @@ export async function loadDiscoveryMapData(
     .map(normalizeProduct)
     .filter((x): x is MapItem => x !== null);
 
-  return { wishes, maagadim, offers, missions, resources, products };
+  // An offer is part of its pool; its id opens with the pool's.
+  return {
+    wishes: withoutHeld('ratson', wishes),
+    maagadim: withoutHeld('maagad', maagadim),
+    offers: offers.filter((o) => !isHeld('maagad', o.id.split('-')[0])),
+    missions: withoutHeld('openMission', missions),
+    resources: withoutHeld('openMashaabim', resources),
+    products: withoutHeld('matanot', products)
+  };
 }

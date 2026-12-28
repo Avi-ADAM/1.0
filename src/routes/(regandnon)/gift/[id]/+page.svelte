@@ -1,4 +1,5 @@
 <script>
+  import { reportablePage } from '$lib/report/targets';
   import Money from '$lib/components/money/Money.svelte';
   import { isTimed } from '$lib/resources/kinds';
   import { readPictures } from '$lib/resources/pictures';
@@ -257,6 +258,7 @@
 
 {#if data.alld}
   <div
+    {...reportablePage('matanot', data.mId, data.alld.name)}
     dir={$isRtl ? 'rtl' : 'ltr'}
     class="container mx-auto px-4 py-6 max-w-4xl pb-24"
   >

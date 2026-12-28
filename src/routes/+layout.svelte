@@ -377,7 +377,7 @@ onMessage(messaging, (payload) => {
     <Bot {data} />
   {/if}
   {#if !kiosk}
-    <ReportHost signedIn={!!data?.loggedIn} />
+    <ReportHost signedIn={!!data?.loggedIn} contentReports={!!data?.contentReports} />
   {/if}
   {#if data?.loggedIn}
     <TimeEditorDialog />

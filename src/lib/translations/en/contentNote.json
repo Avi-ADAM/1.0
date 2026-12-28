@@ -1,0 +1,25 @@
+{
+  "title": "About something you wrote",
+  "state": {
+    "over": "This is settled, and the content is shown as usual.",
+    "held": "The content is hidden from others until {{date}}. If nothing is decided by then, it comes back.",
+    "hidden": "The content is hidden from others. You can still answer and suggest a change.",
+    "shown": "The content is shown as usual.",
+    "checked": "An automatic check hid this content from others until a person looks at it. What it found:"
+  },
+  "toPage": "To the page itself",
+  "reason": "The reason given:",
+  "youSaid": "The answer you sent",
+  "weSaid": "The people who handle reports",
+  "sent": "Your answer arrived. You will hear when there is a decision.",
+  "until": "You can answer until {{date}}. Without an answer by then, the content will be hidden.",
+  "label": "What do you think?",
+  "hint": "You can explain, suggest a different change, or say that it is already corrected.",
+  "send": "Send the answer",
+  "private": "Only the people behind this content and the people who handle reports see this page.",
+  "problem": {
+    "needWords": "Write an answer first",
+    "over": "This is already settled",
+    "failed": "The answer was not saved. Your text is still here, and you can try again"
+  }
+}

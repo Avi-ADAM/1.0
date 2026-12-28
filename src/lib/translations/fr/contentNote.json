@@ -1,0 +1,25 @@
+{
+  "title": "À propos de votre contenu",
+  "state": {
+    "over": "C'est réglé, et le contenu est affiché comme d'habitude.",
+    "held": "Le contenu est masqué aux autres jusqu'au {{date}}. Sans décision d'ici là, il reviendra.",
+    "hidden": "Le contenu est masqué aux autres. Vous pouvez encore répondre et proposer un changement.",
+    "shown": "Le contenu est affiché comme d'habitude.",
+    "checked": "Une vérification automatique a masqué ce contenu aux autres jusqu’à ce qu’une personne le regarde. Ce qu’elle a trouvé :"
+  },
+  "toPage": "Vers la page",
+  "reason": "La raison indiquée :",
+  "youSaid": "La réponse envoyée",
+  "weSaid": "Les personnes qui traitent les signalements",
+  "sent": "Votre réponse est arrivée. Nous vous dirons ce qui est décidé.",
+  "until": "Vous pouvez répondre jusqu'au {{date}}. Sans réponse d'ici là, le contenu sera masqué.",
+  "label": "Qu'en pensez-vous ?",
+  "hint": "Vous pouvez expliquer, proposer un autre changement ou dire que c'est déjà corrigé.",
+  "send": "Envoyer la réponse",
+  "private": "Seules les personnes à l'origine du contenu et celles qui traitent les signalements voient cette page.",
+  "problem": {
+    "needWords": "Il reste à écrire une réponse",
+    "over": "C'est déjà réglé",
+    "failed": "La réponse n'a pas été enregistrée. Votre texte est toujours là, vous pouvez réessayer"
+  }
+}

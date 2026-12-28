@@ -1,4 +1,5 @@
 <script>
+  import { reportablePage } from '$lib/report/targets';
   import Money from '$lib/components/money/Money.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import { nameOf } from '$lib/translation/memberName';
@@ -234,7 +235,12 @@
   <Header />
 {/if}
 
-<div class="u-page" class:stack={!ring} dir={$isRtl ? 'rtl' : 'ltr'}>
+<div
+  class="u-page"
+  class:stack={!ring}
+  dir={$isRtl ? 'rtl' : 'ltr'}
+  {...user ? reportablePage('user', data.userId, $nameOf(user)) : {}}
+>
   <div class="bg-orb bg-orb-tr"></div>
   <div class="bg-orb bg-orb-bl"></div>
 

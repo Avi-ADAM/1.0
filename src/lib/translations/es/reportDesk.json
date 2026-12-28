@@ -20,5 +20,59 @@
     "new": "Nuevo",
     "in_review": "En curso",
     "resolved": "Cerrado"
+  },
+  "site": "Problemas e ideas",
+  "content": {
+    "title": "Contenido señalado",
+    "heldNow": "oculto",
+    "heldUntil": "oculto hasta el {{date}}",
+    "answerUntil": "a la espera de respuesta hasta el {{date}}",
+    "copyFrom": "tal como estaba el {{date}}",
+    "showImage": "Mostrar la imagen",
+    "imageAlt": "La imagen del elemento señalado",
+    "noText": "Sin texto.",
+    "at": "La página:",
+    "reports": "Informes ({{count}})",
+    "changedSince": "En este informe el texto era distinto",
+    "history": "Qué se hizo",
+    "saved": "Guardado.",
+    "wordsLabel": "Qué escribir a quienes están detrás",
+    "wordsNote": "Qué se señaló, por qué y qué se propone. Se les envía tal cual.",
+    "clocks": "Ocultar por ahora es para peligro o datos personales expuestos; en los demás casos, primero se escribe. Ocultar por ahora dura 3 días; después el contenido vuelve si no se decidió nada. Una propuesta tiene 7 días para recibir respuesta; sin ella, el contenido se oculta.",
+    "status": {
+      "new": "nuevo",
+      "talking": "a la espera de respuesta",
+      "answered": "con respuesta",
+      "closed": "cerrado",
+      "fine": "cerrado, nada que cambiar",
+      "changed": "cerrado, contenido modificado",
+      "hidden": "cerrado, contenido oculto"
+    },
+    "did": {
+      "hold": "Oculto por ahora",
+      "talk": "Se envió una propuesta",
+      "answer": "Llegó una respuesta",
+      "fine": "Se decidió que no hay nada que cambiar",
+      "changed": "Se decidió que quedó corregido",
+      "hide": "Se decidió mantenerlo oculto",
+      "silence": "Pasó el plazo sin respuesta y se ocultó",
+      "holdEnded": "Pasó el plazo sin decisión y volvió a mostrarse",
+      "aiHold": "La revisión con IA ocultó el contenido. Lo que encontró:",
+      "aiClear": "La revisión con IA no encontró nada grave"
+    },
+    "do": {
+      "talk": "Enviar una propuesta",
+      "hold": "Ocultar por ahora",
+      "fine": "Nada que cambiar",
+      "changed": "Corregido, cerrar",
+      "hide": "Mantener oculto"
+    },
+    "problem": {
+      "own": "Este informe trata de un contenido tuyo, así que decide otra persona que atiende los informes.",
+      "needWords": "Una propuesta necesita unas palabras",
+      "changed": "Algo cambió mientras tanto. Actualiza la página",
+      "failed": "No se guardó. Puedes intentarlo de nuevo"
+    },
+    "aiWaits": "Oculto automáticamente, a la espera de que decida una persona"
   }
 }

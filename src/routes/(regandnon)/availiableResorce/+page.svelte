@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reportable } from '$lib/report/targets';
   import Money from '$lib/components/money/Money.svelte';
   import { page } from '$app/state';
   import DiscoveryMap from '$lib/components/location/DiscoveryMap.svelte';
@@ -197,7 +198,7 @@
 
   <ul class="cards">
     {#each filtered as r (r.id)}
-      <li class="card">
+      <li class="card" {...reportable('openMashaabim', r.id)}>
         <a class="card-link" href={`/availiableResorce/${r.id}`}>
           <div class="card-top">
             {#if r.projectPicUrl}

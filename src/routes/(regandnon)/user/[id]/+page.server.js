@@ -1,5 +1,6 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { vocabFor } from '$lib/server/translation/vocabMap.js';
+import { isHeld, withoutHeld } from '$lib/server/discovery/held.js';
 import { rtKey } from '$lib/realtime/scopes.js';
 
 
@@ -32,13 +33,16 @@ async function fetchStorefront(userId, tok, fetch) {
     const d = res?.data ?? {};
     return {
       resources: (d.sps?.data ?? []).filter(
-        (s) => s.attributes?.matanot?.data && !s.attributes.matanot.data.attributes?.archived
+        (s) =>
+          s.attributes?.matanot?.data &&
+          !s.attributes.matanot.data.attributes?.archived &&
+          !isHeld('matanot', s.attributes.matanot.data.id)
       ),
       missionOffers: d.missionOffers?.data ?? [],
-      products: (d.matanots?.data ?? []).filter((m) => !m.attributes?.sp?.data),
+      products: withoutHeld('matanot', d.matanots?.data ?? []).filter((m) => !m.attributes?.sp?.data),
       // What the rikmas they are a member of sell — a member is their
       // rikmas' storefront too, not only their own.
-      rikmaProducts: d.rikmaProducts?.data ?? []
+      rikmaProducts: withoutHeld('matanot', d.rikmaProducts?.data ?? [])
     };
   } catch (e) {
     console.warn('storefront load failed (non-fatal):', e);

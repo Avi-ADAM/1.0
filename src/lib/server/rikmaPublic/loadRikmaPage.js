@@ -14,6 +14,8 @@ import { parseLook } from '$lib/rikmaLook/look.js';
 import { rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { rtKey } from '$lib/realtime/scopes';
 import { readRikmaLinks } from '$lib/server/links/rikmaLinks';
+import { heldFor } from '$lib/server/report/heldPage';
+import { applyHeld } from './heldParts';
 import { applyHiddenProducts, hiddenIdsOf, isRikmaMember } from './hiddenProducts';
 
 /** Service read — the address and the look are public, like the page itself. */
@@ -83,6 +85,8 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
   // Re-runs when an action says something changed in this rikma (PLAN_REALTIME_MIGRATION §3.4).
   depends(rtKey(`project:${projectId}`));
   const isRegisteredUser = tok != false;
+  // Also reached by its own address, /r/<slug>, which the shared layout knows no id of.
+  const held = heldFor('project', projectId, locals.uid);
 
   const [rawProject, ident, hiddenRes, links] = await Promise.all([
     awaitapi(projectId, tok, fetch),
@@ -95,7 +99,8 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
   // but a member (PLAN_RIKMA_VISIBILITY S2). Before the translation lookup, so a
   // guest's page never asks for their names. A failed read shows what the page
   // always showed — the flag is a display choice, not a secret.
-  const projectData = applyHiddenProducts(rawProject, hiddenIdsOf(hiddenRes), isRikmaMember(rawProject, locals.uid));
+  const isMember = isRikmaMember(rawProject, locals.uid);
+  const projectData = applyHeld(applyHiddenProducts(rawProject, hiddenIdsOf(hiddenRes), isMember), isMember);
 
   // UGC translation (PLAN_UGC_TRANSLATION §7.1) — the rikma's own page: its
   // description, and the names of its open missions and products. Mission
@@ -116,6 +121,7 @@ export async function loadRikmaPage({ projectId, identity, locals, fetch, cookie
 
   return {
     projectId,
+    held,
     lang,
     tok: tok == false ? false : true,
     projectData,

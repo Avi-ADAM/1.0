@@ -1,4 +1,5 @@
 <script>
+  import { reportablePage } from '$lib/report/targets';
   import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
@@ -409,6 +410,7 @@
   {#if data?.alld != null}
     {#if data?.alld?.attributes?.archived !== true}
       <div
+        {...reportablePage('openMission', data.mId, data.alld.attributes?.name)}
         bind:clientWidth={wid}
         style="overflow-y:auto"
         class=" d mb-4 sm:pt-4 w-full lg:w-1/2 mx-auto"

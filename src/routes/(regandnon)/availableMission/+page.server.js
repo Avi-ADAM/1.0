@@ -1,6 +1,7 @@
 import { sendToSer } from '$lib/send/sendToSer.js';
 import { normalizeMissionCard } from '$lib/server/discovery/normalizeCards.js';
 import { normalizeOpenMission } from '$lib/server/map/normalizeMapItems.js';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 import { isPastEnd } from '$lib/server/discovery/publicListing.js';
 import { missionListing } from '$lib/server/discovery/listings.js';
@@ -26,7 +27,7 @@ export const load = async ({ locals, fetch, cookies, depends }) => {
     // A mission whose end date passed is not an offer to a stranger anymore;
     // its rikma still sees it (PLAN_CONVERSION_FUNNEL C0).
     nodes = (res?.data?.openMissions?.data ?? []).filter(
-      (n) => !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
+      (n) => !isHeld('openMission', n?.id) && !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
     );
     // Five copies of one opening are one card with five seats.
     // The door's number on /join counts these same cards (listings.ts).

@@ -20,5 +20,59 @@
     "new": "新",
     "in_review": "处理中",
     "resolved": "已关闭"
+  },
+  "site": "故障与建议",
+  "content": {
+    "title": "被举报的内容",
+    "heldNow": "已隐藏",
+    "heldUntil": "隐藏至 {{date}}",
+    "answerUntil": "等待回复至 {{date}}",
+    "copyFrom": "{{date}} 时的内容",
+    "showImage": "显示图片",
+    "imageAlt": "被举报内容的图片",
+    "noText": "没有文字。",
+    "at": "页面：",
+    "reports": "举报（{{count}}）",
+    "changedSince": "此举报提交时文字有所不同",
+    "history": "处理记录",
+    "saved": "已保存。",
+    "wordsLabel": "写给内容作者的话",
+    "wordsNote": "标记了什么、原因、以及建议。内容会原样发送给他们。",
+    "clocks": "暂时隐藏用于危及他人或泄露个人信息的情况，其他情况请先联系作者。暂时隐藏持续 3 天，之后如果没有决定，内容会恢复。建议有 7 天的回复时间，没有回复则隐藏内容。",
+    "status": {
+      "new": "新",
+      "talking": "等待回复",
+      "answered": "已收到回复",
+      "closed": "已关闭",
+      "fine": "已关闭，无需更改",
+      "changed": "已关闭，内容已更改",
+      "hidden": "已关闭，内容已隐藏"
+    },
+    "did": {
+      "hold": "已暂时隐藏",
+      "talk": "已发送建议",
+      "answer": "收到回复",
+      "fine": "决定无需更改",
+      "changed": "决定内容已更正",
+      "hide": "决定保持隐藏",
+      "silence": "期限内没有回复，内容已隐藏",
+      "holdEnded": "期限内没有决定，内容已恢复",
+      "aiHold": "AI 检查隐藏了该内容。发现：",
+      "aiClear": "AI 检查未发现严重内容"
+    },
+    "do": {
+      "talk": "发送建议",
+      "hold": "暂时隐藏",
+      "fine": "无需更改",
+      "changed": "已更正，关闭",
+      "hide": "保持隐藏"
+    },
+    "problem": {
+      "own": "此举报涉及你自己的内容，因此由其他处理举报的人决定。",
+      "needWords": "发送建议需要写几句话",
+      "changed": "期间发生了变化，请刷新页面",
+      "failed": "没有保存，可以再试一次"
+    },
+    "aiWaits": "已自动隐藏，等待人工决定"
   }
 }

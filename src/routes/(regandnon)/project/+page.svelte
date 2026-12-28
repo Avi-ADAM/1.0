@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { reportable } from '$lib/report/targets';
   import { page } from '$app/state';
   import DiscoveryMap from '$lib/components/location/DiscoveryMap.svelte';
   import DiscoveryNav from '$lib/components/discovery/DiscoveryNav.svelte';
@@ -233,7 +234,7 @@
 
   <ul class="cards">
     {#each filtered as p, i (p.id)}
-      <li class="card">
+      <li class="card" {...reportable('project', p.id)}>
         <a class="card-link" href={`/project/${p.id}`}>
           {#if p.picUrl}
             <img class="cover" src={p.picUrl} alt="" loading="lazy" />

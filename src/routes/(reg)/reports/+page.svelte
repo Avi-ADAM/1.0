@@ -9,6 +9,23 @@
 
 <section class="desk">
   <h1>{$t('reportDesk.title')}</h1>
+  {#if data.cases.length}
+    <h2>{$t('reportDesk.content.title')}</h2>
+    <ul>
+      {#each data.cases as c (c.id)}
+        <li>
+          <a href="/reports/content/{c.id}">
+            <strong dir="auto">{c.name}</strong>
+            <span>
+              #{c.id} · {$t(`report.content.reason.${c.reason}`)} · {$t(`reportDesk.content.status.${c.outcome ?? c.status}`)} · {when(c.at)}
+              {#if c.held && c.status !== 'closed'}· {$t(c.waits ? 'reportDesk.content.aiWaits' : 'reportDesk.content.heldNow')}{/if}
+            </span>
+          </a>
+        </li>
+      {/each}
+    </ul>
+    <h2>{$t('reportDesk.site')}</h2>
+  {/if}
   {#if data.reports.length}
     <ul>
       {#each data.reports as r (r.id)}
@@ -39,6 +56,12 @@
     margin-bottom: 1.5rem;
     color: var(--gold);
     font-size: 1.6rem;
+    font-weight: 700;
+  }
+  h2 {
+    margin: 1.5rem 0 0.75rem;
+    color: var(--gold);
+    font-size: 1.2rem;
     font-weight: 700;
   }
   ul {

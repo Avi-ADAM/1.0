@@ -74,5 +74,44 @@
     "overloaded": "The AI services are busy right now. Please try again in about half a minute.",
     "failed": "Error analysing the file",
     "unexpected": "Unexpected error, please try again"
+  },
+  "contentReport": {
+    "open": "Details and your answer",
+    "author": {
+      "talk": {
+        "title": "A suggestion about something you wrote",
+        "body": "Someone wrote to us about \"{{name}}\", and there is a suggestion to change it. You can explain or suggest something else until {{date}}. Without an answer by then, it will be hidden."
+      },
+      "held": {
+        "title": "Something you wrote is hidden for now",
+        "body": "Someone wrote to us about \"{{name}}\". It is hidden from others until there is a decision, and nothing was deleted. You can answer already."
+      },
+      "checked": {
+        "title": "Your content is hidden until it is checked",
+        "body": "We received a report about \"{{name}}\", and an automatic check hid it from others until a person looks at it. Nothing was deleted. If this is a mistake, you can write to us now."
+      },
+      "hidden": {
+        "title": "Something you wrote is hidden",
+        "body": "\"{{name}}\" is hidden from others, and nothing was deleted. You can still answer and suggest a change."
+      },
+      "released": {
+        "title": "Your content is shown as usual",
+        "body": "The report about \"{{name}}\" is settled, and everyone can see it."
+      }
+    },
+    "reporter": {
+      "fine": {
+        "title": "What was decided about report {{number}}",
+        "body": "Thank you for the report. We looked at \"{{name}}\" and decided to leave it as it is."
+      },
+      "changed": {
+        "title": "What was decided about report {{number}}",
+        "body": "Thank you for the report. \"{{name}}\" was corrected."
+      },
+      "hidden": {
+        "title": "What was decided about report {{number}}",
+        "body": "Thank you for the report. \"{{name}}\" is no longer shown."
+      }
+    }
   }
 }

@@ -31,6 +31,8 @@ import { guessCurrency } from '$lib/money/guess.js';
 import { flashCookieHeader } from '$lib/analytics/flash.js';
 import { normalizeCode } from '$lib/money/currencies.js';
 import { manifestHref } from '$lib/server/pwa/manifest';
+import { contentReportsOpen } from '$lib/server/report/open';
+import { refreshHeld } from '$lib/server/discovery/held';
 import {
   SUPPORTED_LANGS,
   LOCALE_PATHS,
@@ -389,8 +391,21 @@ function clientIp(event) {
   return clientAddressOf(event) || null;
 }
 
+/**
+ * What was held back after a report is asked about in the middle of listings, so the list is
+ * brought up to date here, before the page is made (PLAN_REPORTS §6.2). Not asked for at all
+ * while content reports are switched off.
+ * @param {number} start
+ */
+async function heldRows(start) {
+  const { strapiClient } = await import('$lib/server/actions/index.js');
+  return (await strapiClient.execute('contentReportsHeld', { start }))?.data?.contentReports?.data ?? [];
+}
+
 /** @type {import('@sveltejs/kit/hooks').Handle} */
 async function handleRequest({ event, resolve }) {
+  if (contentReportsOpen() && !LOG_SKIP.test(event.url.pathname)) await refreshHeld(heldRows);
+
   // Per request, never module state: the page's own loaders make internal
   // `/api/send` requests through this same hook while it renders, and a shared
   // `lang` was overwritten by theirs before transformPageChunk read it - the

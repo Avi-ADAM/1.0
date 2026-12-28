@@ -1,3 +1,5 @@
+import { isHeld } from './held.js';
+
 /**
  * Project ids to exclude from the public discovery surfaces (rikma directory,
  * demand map, mission/resource/product listings). Used for test rikmas that
@@ -46,6 +48,7 @@ export const HIDDEN_PROJECT_IDS: string[] = [
 
 const hidden = new Set(HIDDEN_PROJECT_IDS.map(String));
 
+/** On the list above, or held back after a report (PLAN_REPORTS §6.2). */
 export function isHiddenProject(id: string | number | null | undefined): boolean {
-  return id !== null && id !== undefined && hidden.has(String(id));
+  return id !== null && id !== undefined && (hidden.has(String(id)) || isHeld('project', id));
 }

@@ -1,0 +1,25 @@
+{
+  "title": "Sobre un contenido tuyo",
+  "state": {
+    "over": "Está resuelto y el contenido se muestra como siempre.",
+    "held": "El contenido está oculto para los demás hasta el {{date}}. Si no se decide nada antes, volverá.",
+    "hidden": "El contenido está oculto para los demás. Todavía puedes responder y proponer un cambio.",
+    "shown": "El contenido se muestra como siempre.",
+    "checked": "Una revisión automática ocultó este contenido a los demás hasta que lo vea una persona. Lo que encontró:"
+  },
+  "toPage": "A la página",
+  "reason": "El motivo indicado:",
+  "youSaid": "La respuesta enviada",
+  "weSaid": "Quienes atienden los informes",
+  "sent": "Tu respuesta ha llegado. Te avisaremos cuando haya una decisión.",
+  "until": "Puedes responder hasta el {{date}}. Sin respuesta para entonces, el contenido se ocultará.",
+  "label": "¿Qué opinas?",
+  "hint": "Puedes explicarlo, proponer otro cambio o decir que ya está corregido.",
+  "send": "Enviar la respuesta",
+  "private": "Esta página solo la ven quienes están detrás del contenido y quienes atienden los informes.",
+  "problem": {
+    "needWords": "Falta escribir una respuesta",
+    "over": "Ya está resuelto",
+    "failed": "La respuesta no se guardó. Tu texto sigue aquí y puedes intentarlo de nuevo"
+  }
+}

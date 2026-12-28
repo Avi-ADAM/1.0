@@ -16,6 +16,7 @@ import {
   refOf,
   strapiRun
 } from '$lib/server/apiPublic/catalog.js';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { isHiddenProject } from '$lib/server/discovery/hiddenProjects.js';
 
 /**
@@ -96,7 +97,7 @@ export const GET: RequestHandler = async ({ params, url, request, fetch }) => {
     productId,
     rikma: refOf(rikmaRow)
   });
-  if (!product || !canSeeStatus(access, product.status)) {
+  if (!product || !canSeeStatus(access, product.status) || (auth.kind === 'anonymous' && isHeld('matanot', productId))) {
     return errorResponse(
       404,
       'PRODUCT_NOT_FOUND',

@@ -25,6 +25,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { sendToSer } from '../../lib/send/sendToSer';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
+import { isHeld } from '../../lib/server/discovery/held.js';
 import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
 import { describeStrapiFailure } from '../../lib/server/mcp/strapiErrors.js';
 import { normalizeProjectCard } from '../../lib/server/discovery/normalizeCards.js';
@@ -67,6 +68,8 @@ const CATALOG_QIDS: Record<CatalogKind, string> = {
   resources: '284discoverResources'
 };
 
+const HELD_AS: Record<CatalogKind, string> = { products: 'matanot', missions: 'openMission', resources: 'openMashaabim' };
+
 const CATALOG_ROOTS: Record<CatalogKind, string> = {
   products: 'matanots',
   missions: 'openMissions',
@@ -84,7 +87,7 @@ export function shapeCatalog(kind: CatalogKind, data: any, query: string, limit:
     const a = node?.attributes ?? {};
     const project = a.project?.data ?? a.projectcreates?.data?.[0];
     // A rikma kept out of the public directories stays out of the catalog too.
-    if (project?.id && isHiddenProject(String(project.id))) continue;
+    if (isHeld(HELD_AS[kind], node?.id) || (project?.id && isHiddenProject(String(project.id)))) continue;
     // A mission whose end date passed is no longer on offer.
     if (kind === 'missions' && isPastEnd(a.dates, now)) continue;
     if (!matchesQuery([a.name, a.descrip, project?.attributes?.projectName], query)) continue;

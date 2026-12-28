@@ -34,6 +34,9 @@ export function handlersOf(people: any, financials: any): string[] {
 const KEEP_MS = 5 * 60_000;
 let known: { projectId: string; ids: string[]; until: number } | null = null;
 
+/** Everyone who may, as the last check found them. Empty before `mayHandleReports` was asked. */
+export const handlerIds = (): string[] => known?.ids ?? [];
+
 /** Tests only. */
 export function forgetHandlers(): void {
   known = null;

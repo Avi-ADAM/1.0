@@ -31,7 +31,8 @@
     "hint": "Aide et signalements",
     "trouble": "Quelque chose n'a pas fonctionné ? Signalez-le ici",
     "bug": "Quelque chose ne marche pas",
-    "idea": "Une idée ou un message"
+    "idea": "Une idée ou un message",
+    "content": "Contenu inapproprié"
   },
   "dialog": {
     "menuTitle": "De quoi s'agit-il ?",
@@ -58,5 +59,52 @@
     "needWords": "Quelques mots nous aideraient à comprendre",
     "tooMany": "Plusieurs signalements ont été envoyés en peu de temps. Vous pouvez réessayer dans une heure.",
     "failed": "Le signalement n'a pas été envoyé. Votre texte est toujours là, vous pouvez réessayer."
+  },
+  "content": {
+    "title": "Signaler un contenu",
+    "point": "De quoi s'agit-il ? Vous pouvez appuyer dessus dans la page",
+    "missed": "Cela ne peut pas être marqué. Vous pouvez appuyer sur un cadre en pointillés ou choisir dans la liste",
+    "fromList": "Choisir dans une liste",
+    "cancel": "Annuler",
+    "other": "Choisir autre chose dans la page",
+    "which": "De quoi s'agit-il ?",
+    "notListed": "Ce n'est pas dans la liste",
+    "why": "Pourquoi ?",
+    "inImage": "Le problème est dans l'image",
+    "wordsLabel": "Vous pouvez ajouter quelques mots",
+    "whereLabel": "Où est-ce, et qu'est-ce qui ne va pas ?",
+    "replyMe": "Me dire ce qui a été décidé",
+    "note": "La personne qui l'a écrit ne saura pas qui l'a signalé. Seules les personnes qui traitent les signalements le voient.",
+    "dangerNote": "Si quelqu'un est en danger en ce moment, appelez d'abord la police. Les signalements ne sont pas lus aussitôt.",
+    "needItem": "Il reste à choisir de quoi il s'agit",
+    "needReason": "Il reste à choisir une raison",
+    "needWords": "Quelques mots nous aideraient à le trouver",
+    "notThere": "Ce contenu n'est plus affiché",
+    "sentBody": "Il est arrivé aux personnes qui traitent les signalements.",
+    "held": "Cette page est masquée aux autres jusqu'à ce qu'une décision soit prise.",
+    "heldLink": "Détails et réponse",
+    "type": {
+      "project": "rikma",
+      "openMission": "mission ouverte",
+      "openMashaabim": "ressource ouverte",
+      "matanot": "produit",
+      "user": "profil",
+      "ratson": "souhait",
+      "maagad": "groupement"
+    },
+    "reason": {
+      "danger": "Danger pour quelqu'un ou menace",
+      "private": "Données personnelles exposées",
+      "hurtful": "Blessant ou dégradant",
+      "misleading": "Usurpation ou tromperie",
+      "spam": "Spam",
+      "other": "Autre chose"
+    },
+    "found": {
+      "sexual": "contenu sexuel",
+      "threat": "menace ou appel à blesser quelqu’un",
+      "exposed": "informations privées d’une autre personne",
+      "refused": "contenu que le service d’IA refuse de traiter"
+    }
   }
 }

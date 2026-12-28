@@ -1,3 +1,4 @@
+import { isHeld } from './held.js';
 import { isHiddenProject } from './hiddenProjects.js';
 import { normalizeMissionCard, normalizeProjectCard, normalizeResourceCard } from './normalizeCards.js';
 import { byRecentActivity, groupIdentical, isPastEnd, openingKey } from './publicListing.js';
@@ -18,7 +19,7 @@ export function missionListing(raw: Nodes, now: number = Date.now()) {
   // A mission whose end date passed is not an offer to a stranger anymore;
   // its rikma still sees it (PLAN_CONVERSION_FUNNEL C0).
   const nodes = (raw ?? []).filter(
-    (n) => !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
+    (n) => !isHeld('openMission', n?.id) && !isHiddenProject(n?.attributes?.project?.data?.id) && !isPastEnd(n?.attributes?.dates, now)
   );
   // Five copies of one opening are one card with five seats.
   const missions = groupIdentical(nodes.map(normalizeMissionCard).filter(present), (m) =>
@@ -29,7 +30,7 @@ export function missionListing(raw: Nodes, now: number = Date.now()) {
 
 /** /availiableResorce. */
 export function resourceListing(raw: Nodes) {
-  const nodes = (raw ?? []).filter((n) => !isHiddenProject(n?.attributes?.project?.data?.id));
+  const nodes = (raw ?? []).filter((n) => !isHeld('openMashaabim', n?.id) && !isHiddenProject(n?.attributes?.project?.data?.id));
   return { nodes, resources: nodes.map(normalizeResourceCard).filter(present) };
 }
 
