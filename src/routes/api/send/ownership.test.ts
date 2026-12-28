@@ -23,12 +23,12 @@ import {
 
 const isMutation = (q: unknown) => /^\s*mutation\b/.test(String(q));
 
-/** Every (qid, target) a plain `user` principal can reach. */
-function userReachableTargets() {
+/** Every (qid, target), or only those a plain `user` principal can reach. */
+function writtenTargets({ byUser }: { byUser: boolean }) {
   const out: { qid: string; field: string; idVar: string }[] = [];
   for (const [qid, query] of Object.entries(qids as Record<string, string>)) {
     if (!isMutation(query)) continue;
-    if (!(qidsAccess as any)[qid]?.allow?.includes('user')) continue;
+    if (byUser && !(qidsAccess as any)[qid]?.allow?.includes('user')) continue;
     for (const t of targetsOf(query)) out.push({ qid, field: t.field, idVar: t.idVar });
   }
   return out;
@@ -37,7 +37,7 @@ function userReachableTargets() {
 describe('ownership manifest', () => {
   it('covers every entity a user-reachable mutation writes to by id', () => {
     const missing = [
-      ...new Set(userReachableTargets().filter((t) => !OWNERSHIP[t.field]).map((t) => t.field))
+      ...new Set(writtenTargets({ byUser: true }).filter((t) => !OWNERSHIP[t.field]).map((t) => t.field))
     ].sort();
     expect(
       missing,
@@ -53,7 +53,7 @@ describe('ownership manifest', () => {
   });
 
   it('does not carry rules for entities nothing targets any more', () => {
-    const targeted = new Set(userReachableTargets().map((t) => t.field));
+    const targeted = new Set(writtenTargets({ byUser: false }).map((t) => t.field));
     const stale = Object.keys(OWNERSHIP).filter((e) => !targeted.has(e));
     expect(stale, 'dead ownership rules drift out of sync with the schema').toEqual([]);
   });

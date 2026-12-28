@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto'
 import { isInternalRequest } from '$lib/server/internalSecret.js'
 import { resolvePrincipal, isConsensusRequest } from '$lib/server/authz/principal.js'
 import { applyAuthz } from '$lib/server/authz/authorize.js'
-import { runSendGuards, filterSendResponse } from './guards.js'
+import { runSendGuards, guardVote, filterSendResponse } from './guards.js'
 import { stampAuthor } from './authorIdentity.js'
 import { fetchWithConnectRetry } from '$lib/server/connectRetry.js'
 import { isPublicRead, readPublic } from '$lib/server/publicReadCache'
@@ -212,6 +212,9 @@ export async function POST({ request, cookies, locals }) {
 
 		const isPosition = queId === '42UpdatePosition';
 		const entityType = isPosition ? 'position' : 'argument';
+
+		// The number of a position proves nothing: a private discussion's votes are its people's.
+		await guardVote({ queId, isSer, keyValueObject, variablesObject, identity, callerId: idL, bearer1, ep }, entityType);
 
 		// Step 1 — Fetch current voters/votes.
 		// Two literal queries rather than one interpolated: `entityId` comes from
