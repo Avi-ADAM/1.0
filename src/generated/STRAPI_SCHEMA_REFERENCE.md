@@ -1,6 +1,6 @@
 # Strapi GraphQL Schema Reference
 > Auto-generated from `src/generated/graphql.ts`
-> Last updated: 2026-12-27
+> Last updated: 2026-12-28
 > Source: `codegen.ts` → `http://localhost:1337/graphql`
 
 This file provides a compact reference of all types available from the Strapi backend.
@@ -23,7 +23,7 @@ import type { StrapiEntity, StrapiCollection, StrapiMedia } from '$lib/types/str
 
 ---
 
-## 🏗️ Content Type Entities (162)
+## 🏗️ Content Type Entities (163)
 
 These are the main content types in the Strapi backend.
 
@@ -396,6 +396,30 @@ These are the main content types in the Strapi backend.
 | `subjectType` | `Maybe<Scalars['String']['output']>` |
 | `ts` | `Maybe<Scalars['Long']['output']>` |
 | `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+
+### ContentReport
+| Field | Type |
+|-------|------|
+| `answerUntil` | `Maybe<Scalars['DateTime']['output']>` |
+| `authors` | `Maybe<Scalars['JSON']['output']>` |
+| `caseId` | `Maybe<Scalars['String']['output']>` |
+| `copy` | `Maybe<Scalars['JSON']['output']>` |
+| `createdAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `held` | `Maybe<Scalars['Boolean']['output']>` |
+| `heldUntil` | `Maybe<Scalars['DateTime']['output']>` |
+| `inImage` | `Maybe<Scalars['Boolean']['output']>` |
+| `itemId` | `Maybe<Scalars['String']['output']>` |
+| `itemType` | `Maybe<Scalars['String']['output']>` |
+| `lang` | `Maybe<Scalars['String']['output']>` |
+| `log` | `Maybe<Scalars['JSON']['output']>` |
+| `outcome` | `Maybe<Enum_Contentreport_Outcome>` |
+| `page` | `Maybe<Scalars['String']['output']>` |
+| `reason` | `Maybe<Enum_Contentreport_Reason>` |
+| `reporterId` | `Maybe<Scalars['String']['output']>` |
+| `status` | `Maybe<Enum_Contentreport_Status>` |
+| `updatedAt` | `Maybe<Scalars['DateTime']['output']>` |
+| `wantsReply` | `Maybe<Scalars['Boolean']['output']>` |
+| `words` | `Maybe<Scalars['String']['output']>` |
 
 ### ConventionText
 | Field | Type |
@@ -1533,6 +1557,7 @@ These are the main content types in the Strapi backend.
 | `createChezinLocalization` | `Maybe<ChezinEntityResponse>` |
 | `createClause` | `Maybe<ClauseEntityResponse>` |
 | `createConsentEvent` | `Maybe<ConsentEventEntityResponse>` |
+| `createContentReport` | `Maybe<ContentReportEntityResponse>` |
 | `createConventionText` | `Maybe<ConventionTextEntityResponse>` |
 | `createConventionTextLocalization` | `Maybe<ConventionTextEntityResponse>` |
 | `createCuntry` | `Maybe<CuntryEntityResponse>` |
@@ -1710,6 +1735,7 @@ These are the main content types in the Strapi backend.
 | `deleteChezin` | `Maybe<ChezinEntityResponse>` |
 | `deleteClause` | `Maybe<ClauseEntityResponse>` |
 | `deleteConsentEvent` | `Maybe<ConsentEventEntityResponse>` |
+| `deleteContentReport` | `Maybe<ContentReportEntityResponse>` |
 | `deleteConventionText` | `Maybe<ConventionTextEntityResponse>` |
 | `deleteCuntry` | `Maybe<CuntryEntityResponse>` |
 | `deleteDea` | `Maybe<DeaEntityResponse>` |
@@ -1865,6 +1891,7 @@ These are the main content types in the Strapi backend.
 | `updateChezin` | `Maybe<ChezinEntityResponse>` |
 | `updateClause` | `Maybe<ClauseEntityResponse>` |
 | `updateConsentEvent` | `Maybe<ConsentEventEntityResponse>` |
+| `updateContentReport` | `Maybe<ContentReportEntityResponse>` |
 | `updateConventionText` | `Maybe<ConventionTextEntityResponse>` |
 | `updateCuntry` | `Maybe<CuntryEntityResponse>` |
 | `updateDea` | `Maybe<DeaEntityResponse>` |
@@ -2988,6 +3015,8 @@ These are the main content types in the Strapi backend.
 | `clauses` | `Maybe<ClauseEntityResponseCollection>` |
 | `consentEvent` | `Maybe<ConsentEventEntityResponse>` |
 | `consentEvents` | `Maybe<ConsentEventEntityResponseCollection>` |
+| `contentReport` | `Maybe<ContentReportEntityResponse>` |
+| `contentReports` | `Maybe<ContentReportEntityResponseCollection>` |
 | `conventionText` | `Maybe<ConventionTextEntityResponse>` |
 | `conventionTexts` | `Maybe<ConventionTextEntityResponseCollection>` |
 | `cuntries` | `Maybe<CuntryEntityResponseCollection>` |
@@ -5953,7 +5982,7 @@ These are Strapi components (reusable field groups).
 
 ---
 
-## 📝 Input Types (160)
+## 📝 Input Types (161)
 
 Used for creating/updating content.
 
@@ -6306,6 +6335,28 @@ Used for creating/updating content.
 | `subjectId` | `InputMaybe<Scalars['String']['input']>` |
 | `subjectType` | `InputMaybe<Scalars['String']['input']>` |
 | `ts` | `InputMaybe<Scalars['Long']['input']>` |
+
+### ContentReportInput
+| Field | Type |
+|-------|------|
+| `answerUntil` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `authors` | `InputMaybe<Scalars['JSON']['input']>` |
+| `caseId` | `InputMaybe<Scalars['String']['input']>` |
+| `copy` | `InputMaybe<Scalars['JSON']['input']>` |
+| `held` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `heldUntil` | `InputMaybe<Scalars['DateTime']['input']>` |
+| `inImage` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `itemId` | `InputMaybe<Scalars['String']['input']>` |
+| `itemType` | `InputMaybe<Scalars['String']['input']>` |
+| `lang` | `InputMaybe<Scalars['String']['input']>` |
+| `log` | `InputMaybe<Scalars['JSON']['input']>` |
+| `outcome` | `InputMaybe<Enum_Contentreport_Outcome>` |
+| `page` | `InputMaybe<Scalars['String']['input']>` |
+| `reason` | `InputMaybe<Enum_Contentreport_Reason>` |
+| `reporterId` | `InputMaybe<Scalars['String']['input']>` |
+| `status` | `InputMaybe<Enum_Contentreport_Status>` |
+| `wantsReply` | `InputMaybe<Scalars['Boolean']['input']>` |
+| `words` | `InputMaybe<Scalars['String']['input']>` |
 
 ### ConventionTextInput
 | Field | Type |
@@ -9536,12 +9587,12 @@ Used for creating/updating content.
 
 ---
 
-## 🔍 Filter Input Types (149)
+## 🔍 Filter Input Types (150)
 
 Used for querying/filtering content. Each content type has a corresponding filter input.
 
 <details>
-<summary>Click to expand all 149 filter types</summary>
+<summary>Click to expand all 150 filter types</summary>
 
 #### ActFiltersInput
 Fields: `and`, `createdAt`, `dateF`, `dateS`, `des`, `externalId`, `forums`, `fulfillment_step`, `handoffs`, `hashivut`, `id`, `isAssigned`, `link`, `locale`, `localizations`, `mesimabetahaliches`, `my`, `myIshur`, `naasa`, `negopendmissions`, `not`, `open_mission`, `or`, `order`, `order_line`, `partofs`, `pendm`, `project`, `publishedAt`, `shem`, `source`, `status`, `tafkidims`, `taskdis`, `timegrama`, `timers`, `updatedAt`, `userAndIshur`, `vali`, `valiIshur`
@@ -9605,6 +9656,9 @@ Fields: `and`, `authorExternalId`, `authorType`, `body`, `confirmedByAuthor`, `c
 
 #### ConsentEventFiltersInput
 Fields: `action`, `actor`, `and`, `createdAt`, `eventId`, `id`, `not`, `or`, `payload`, `stateRoot`, `subjectId`, `subjectType`, `ts`, `updatedAt`
+
+#### ContentReportFiltersInput
+Fields: `and`, `answerUntil`, `authors`, `caseId`, `copy`, `createdAt`, `held`, `heldUntil`, `id`, `inImage`, `itemId`, `itemType`, `lang`, `log`, `not`, `or`, `outcome`, `page`, `reason`, `reporterId`, `status`, `updatedAt`, `wantsReply`, `words`
 
 #### ConventionTextFiltersInput
 Fields: `and`, `conventionText`, `createdAt`, `id`, `locale`, `localizations`, `not`, `or`, `publishedAt`, `type`, `updatedAt`
@@ -9994,12 +10048,12 @@ Fields: `allSubmited`, `and`, `createdAt`, `done`, `id`, `mesimabetahalich`, `no
 
 ---
 
-## 📦 Entity Response Types (564)
+## 📦 Entity Response Types (567)
 
 Wrapper types for GraphQL responses.
 
 <details>
-<summary>Click to expand all 564 response types</summary>
+<summary>Click to expand all 567 response types</summary>
 
 - **ActEntity**: `attributes: Maybe<Act>`, `id: Maybe<Scalars['ID']['output']>`
 - **ActEntityResponse**: `data: Maybe<ActEntity>`
@@ -10076,6 +10130,9 @@ Wrapper types for GraphQL responses.
 - **ConsentEventEntity**: `attributes: Maybe<ConsentEvent>`, `id: Maybe<Scalars['ID']['output']>`
 - **ConsentEventEntityResponse**: `data: Maybe<ConsentEventEntity>`
 - **ConsentEventEntityResponseCollection**: `data: Array<ConsentEventEntity>`, `meta: ResponseCollectionMeta`
+- **ContentReportEntity**: `attributes: Maybe<ContentReport>`, `id: Maybe<Scalars['ID']['output']>`
+- **ContentReportEntityResponse**: `data: Maybe<ContentReportEntity>`
+- **ContentReportEntityResponseCollection**: `data: Array<ContentReportEntity>`, `meta: ResponseCollectionMeta`
 - **ConventionTextEntity**: `attributes: Maybe<ConventionText>`, `id: Maybe<Scalars['ID']['output']>`
 - **ConventionTextEntityResponse**: `data: Maybe<ConventionTextEntity>`
 - **ConventionTextEntityResponseCollection**: `data: Array<ConventionTextEntity>`, `meta: ResponseCollectionMeta`
@@ -10569,10 +10626,10 @@ Wrapper types for GraphQL responses.
 
 ---
 
-## 🔢 Enum Types (234)
+## 🔢 Enum Types (237)
 
 <details>
-<summary>Click to expand all 234 enum types</summary>
+<summary>Click to expand all 237 enum types</summary>
 
 - **Enum_Act_Hashivut**: 
 - **Enum_Act_Source**: 
@@ -10615,6 +10672,9 @@ Wrapper types for GraphQL responses.
 - **Enum_Componentprojectshandoff_Phase**: 
 - **Enum_Componentprojectshandoff_Via**: 
 - **Enum_Componentprojectsnegom_Kindof**: 
+- **Enum_Contentreport_Outcome**: 
+- **Enum_Contentreport_Reason**: 
+- **Enum_Contentreport_Status**: 
 - **Enum_Decision_Archscope**: 
 - **Enum_Decision_Archsource**: 
 - **Enum_Decision_Kind**: 
@@ -10823,7 +10883,7 @@ Wrapper types for GraphQL responses.
 ```
 src/
 ├── generated/
-│   ├── graphql.ts              # Auto-generated types (codegen) - 27542 lines
+│   ├── graphql.ts              # Auto-generated types (codegen) - 27686 lines
 │   ├── index.ts                # Re-export hub
 │   └── STRAPI_SCHEMA_REFERENCE.md  # This file (AI agent reference)
 ├── lib/

@@ -3118,6 +3118,95 @@ export type ConsentEventInput = {
   ts?: InputMaybe<Scalars['Long']['input']>;
 };
 
+export type ContentReport = {
+  __typename?: 'ContentReport';
+  answerUntil?: Maybe<Scalars['DateTime']['output']>;
+  authors?: Maybe<Scalars['JSON']['output']>;
+  caseId?: Maybe<Scalars['String']['output']>;
+  copy?: Maybe<Scalars['JSON']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  held?: Maybe<Scalars['Boolean']['output']>;
+  heldUntil?: Maybe<Scalars['DateTime']['output']>;
+  inImage?: Maybe<Scalars['Boolean']['output']>;
+  itemId?: Maybe<Scalars['String']['output']>;
+  itemType?: Maybe<Scalars['String']['output']>;
+  lang?: Maybe<Scalars['String']['output']>;
+  log?: Maybe<Scalars['JSON']['output']>;
+  outcome?: Maybe<Enum_Contentreport_Outcome>;
+  page?: Maybe<Scalars['String']['output']>;
+  reason?: Maybe<Enum_Contentreport_Reason>;
+  reporterId?: Maybe<Scalars['String']['output']>;
+  status?: Maybe<Enum_Contentreport_Status>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  wantsReply?: Maybe<Scalars['Boolean']['output']>;
+  words?: Maybe<Scalars['String']['output']>;
+};
+
+export type ContentReportEntity = {
+  __typename?: 'ContentReportEntity';
+  attributes?: Maybe<ContentReport>;
+  id?: Maybe<Scalars['ID']['output']>;
+};
+
+export type ContentReportEntityResponse = {
+  __typename?: 'ContentReportEntityResponse';
+  data?: Maybe<ContentReportEntity>;
+};
+
+export type ContentReportEntityResponseCollection = {
+  __typename?: 'ContentReportEntityResponseCollection';
+  data: Array<ContentReportEntity>;
+  meta: ResponseCollectionMeta;
+};
+
+export type ContentReportFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ContentReportFiltersInput>>>;
+  answerUntil?: InputMaybe<DateTimeFilterInput>;
+  authors?: InputMaybe<JsonFilterInput>;
+  caseId?: InputMaybe<StringFilterInput>;
+  copy?: InputMaybe<JsonFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  held?: InputMaybe<BooleanFilterInput>;
+  heldUntil?: InputMaybe<DateTimeFilterInput>;
+  id?: InputMaybe<IdFilterInput>;
+  inImage?: InputMaybe<BooleanFilterInput>;
+  itemId?: InputMaybe<StringFilterInput>;
+  itemType?: InputMaybe<StringFilterInput>;
+  lang?: InputMaybe<StringFilterInput>;
+  log?: InputMaybe<JsonFilterInput>;
+  not?: InputMaybe<ContentReportFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ContentReportFiltersInput>>>;
+  outcome?: InputMaybe<StringFilterInput>;
+  page?: InputMaybe<StringFilterInput>;
+  reason?: InputMaybe<StringFilterInput>;
+  reporterId?: InputMaybe<StringFilterInput>;
+  status?: InputMaybe<StringFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  wantsReply?: InputMaybe<BooleanFilterInput>;
+  words?: InputMaybe<StringFilterInput>;
+};
+
+export type ContentReportInput = {
+  answerUntil?: InputMaybe<Scalars['DateTime']['input']>;
+  authors?: InputMaybe<Scalars['JSON']['input']>;
+  caseId?: InputMaybe<Scalars['String']['input']>;
+  copy?: InputMaybe<Scalars['JSON']['input']>;
+  held?: InputMaybe<Scalars['Boolean']['input']>;
+  heldUntil?: InputMaybe<Scalars['DateTime']['input']>;
+  inImage?: InputMaybe<Scalars['Boolean']['input']>;
+  itemId?: InputMaybe<Scalars['String']['input']>;
+  itemType?: InputMaybe<Scalars['String']['input']>;
+  lang?: InputMaybe<Scalars['String']['input']>;
+  log?: InputMaybe<Scalars['JSON']['input']>;
+  outcome?: InputMaybe<Enum_Contentreport_Outcome>;
+  page?: InputMaybe<Scalars['String']['input']>;
+  reason?: InputMaybe<Enum_Contentreport_Reason>;
+  reporterId?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Enum_Contentreport_Status>;
+  wantsReply?: InputMaybe<Scalars['Boolean']['input']>;
+  words?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ConventionText = {
   __typename?: 'ConventionText';
   conventionText?: Maybe<Scalars['String']['output']>;
@@ -4349,6 +4438,28 @@ export enum Enum_Componentprojectsnegom_Kindof {
   Yearly = 'yearly'
 }
 
+export enum Enum_Contentreport_Outcome {
+  Changed = 'changed',
+  Fine = 'fine',
+  Hidden = 'hidden'
+}
+
+export enum Enum_Contentreport_Reason {
+  Danger = 'danger',
+  Hurtful = 'hurtful',
+  Misleading = 'misleading',
+  Other = 'other',
+  Private = 'private',
+  Spam = 'spam'
+}
+
+export enum Enum_Contentreport_Status {
+  Answered = 'answered',
+  Closed = 'closed',
+  New = 'new',
+  Talking = 'talking'
+}
+
 export enum Enum_Decision_Archscope {
   Archive = 'archive',
   Release = 'release'
@@ -4782,6 +4893,7 @@ export enum Enum_Matanotreciperesource_Pricemode {
 }
 
 export enum Enum_Matanot_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   Total = 'total',
   Unlimited = 'unlimited',
@@ -4910,6 +5022,7 @@ export enum Enum_Negotiation_Visibility {
 }
 
 export enum Enum_Nego_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   Total = 'total',
   Unlimited = 'unlimited',
@@ -6654,7 +6767,7 @@ export type FxRateInput = {
   source?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type GenericMorph = Act | Actt | AiKey | AmanaAnswer | AmanaIntention | AmanaProposal | AmanaSaying | AmanaSignature | AmanaText | AmanaVersion | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Plugin | PluginInstall | PluginRecord | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
+export type GenericMorph = Act | Actt | AiKey | AmanaAnswer | AmanaIntention | AmanaProposal | AmanaSaying | AmanaSignature | AmanaText | AmanaVersion | ApiKey | Argument | Ask | Askm | Askwant | AssistantSession | Bakasha | Category | Chezin | Clause | ComponentDesisionEditPend | ComponentDesisionNegoarch | ComponentDesisionNegodes | ComponentDesisionNegom | ComponentDesisionNegopromo | ComponentDesisionNegostipend | ComponentEventsAgendaItem | ComponentEventsFaqItem | ComponentEventsSession | ComponentNewCoveredMissions | ComponentNewCoveredResources | ComponentNewEdits | ComponentNewExtractedMissions | ComponentNewExtractedResources | ComponentNewLocation | ComponentNewMeeting | ComponentNewMonter | ComponentNewNego | ComponentNewNegom | ComponentNewSeen | ComponentNewTimes | ComponentNewUserAndIshur | ComponentNewWillingnessEntries | ComponentProjectsAtCostEntry | ComponentProjectsChatre | ComponentProjectsConsumedMashabetahalichDeliveries | ComponentProjectsConsumedMissionHours | ComponentProjectsConsumedOpenMu | ComponentProjectsDeliveries | ComponentProjectsHandoff | ComponentProjectsHervachti | ComponentProjectsIGotMoney | ComponentProjectsMeeting | ComponentProjectsMonter | ComponentProjectsNegodes | ComponentProjectsNegom | ComponentProjectsPendmnego | ComponentProjectsShift | ComponentProjectsTaskdis | ComponentProjectsUsersOf | ComponentProjectsVots | ComponentShopOptionValue | ConsentEvent | ContentReport | ConventionText | Cuntry | Dea | Deal | Decision | Deffinition | DemoRequest | DiscoveryPref | EventRegistration | Filtertag | Finiapruval | FinnishedMission | Forum | ForumLastSeen | FulfillmentStep | FxRate | GrowthProspect | Haamada | Haamadapruv | Haluka | Hatzaa | Hazbaah | I18NLocale | Issue | Lead | LeadActivity | Maagad | MaagadMember | MaagadOffer | Maap | Machshir | Mashaabim | Mashabetahalich | Matanot | MatanotRecipeMission | MatanotRecipeResource | Matanotpend | Matbea | MatchSuggestion | Mesimabetahalich | Message | Mission | MissionOffer | Mode | Monter | Nego | NegoMash | Negopendmission | Negotiation | NoticeDismissal | NoticePref | OpenMashaabim | OpenMission | Opportunity | Order | OrderLine | Outreach | Partof | Pendm | Pgisha | Pgishauser | Pgishauserpend | Pledge | Plugin | PluginInstall | PluginRecord | Pmash | Position | PricePoint | ProductOption | ProductVariant | Project | ProjectPlanBoard | ProjectPlanItem | ProjectRepo | Promotion | ProviderProfile | Ratson | RatsonMatchJob | RatsonProposal | RatsonShare | ResourceBooking | Richtext | RikmaEvent | RikmaStake | Rikmash | RosterPeriod | Sale | SealedEnvelope | Seeder | Sheirut | SheirutFulfillment | Sheirutnego | Sheirutpend | Shift | ShiftAssignment | ShiftAvailability | ShiftPlan | Sidur | SiteReport | SiteShareContribution | Skill | Solution | Sp | SpaceDoc | StipendPayment | StipendPledge | StipendProgram | Tafkidim | TextTranslation | Tikunolam | Timegrama | Timer | Tosplit | Translate | UploadFile | UploadFolder | UserKey | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Vallue | Vote | Want | WelcomTop | Whatandwhy | WorkWay | Yat | Zohar;
 
 export type GrowthProspect = {
   __typename?: 'GrowthProspect';
@@ -10486,6 +10599,7 @@ export type Mutation = {
   createChezinLocalization?: Maybe<ChezinEntityResponse>;
   createClause?: Maybe<ClauseEntityResponse>;
   createConsentEvent?: Maybe<ConsentEventEntityResponse>;
+  createContentReport?: Maybe<ContentReportEntityResponse>;
   createConventionText?: Maybe<ConventionTextEntityResponse>;
   createConventionTextLocalization?: Maybe<ConventionTextEntityResponse>;
   createCuntry?: Maybe<CuntryEntityResponse>;
@@ -10665,6 +10779,7 @@ export type Mutation = {
   deleteChezin?: Maybe<ChezinEntityResponse>;
   deleteClause?: Maybe<ClauseEntityResponse>;
   deleteConsentEvent?: Maybe<ConsentEventEntityResponse>;
+  deleteContentReport?: Maybe<ContentReportEntityResponse>;
   deleteConventionText?: Maybe<ConventionTextEntityResponse>;
   deleteCuntry?: Maybe<CuntryEntityResponse>;
   deleteDea?: Maybe<DeaEntityResponse>;
@@ -10826,6 +10941,7 @@ export type Mutation = {
   updateChezin?: Maybe<ChezinEntityResponse>;
   updateClause?: Maybe<ClauseEntityResponse>;
   updateConsentEvent?: Maybe<ConsentEventEntityResponse>;
+  updateContentReport?: Maybe<ContentReportEntityResponse>;
   updateConventionText?: Maybe<ConventionTextEntityResponse>;
   updateCuntry?: Maybe<CuntryEntityResponse>;
   updateDea?: Maybe<DeaEntityResponse>;
@@ -11093,6 +11209,11 @@ export type MutationCreateClauseArgs = {
 
 export type MutationCreateConsentEventArgs = {
   data: ConsentEventInput;
+};
+
+
+export type MutationCreateContentReportArgs = {
+  data: ContentReportInput;
 };
 
 
@@ -12073,6 +12194,11 @@ export type MutationDeleteConsentEventArgs = {
 };
 
 
+export type MutationDeleteContentReportArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
 export type MutationDeleteConventionTextArgs = {
   id: Scalars['ID']['input'];
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
@@ -12902,6 +13028,12 @@ export type MutationUpdateClauseArgs = {
 
 export type MutationUpdateConsentEventArgs = {
   data: ConsentEventInput;
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUpdateContentReportArgs = {
+  data: ContentReportInput;
   id: Scalars['ID']['input'];
 };
 
@@ -18609,6 +18741,8 @@ export type Query = {
   clauses?: Maybe<ClauseEntityResponseCollection>;
   consentEvent?: Maybe<ConsentEventEntityResponse>;
   consentEvents?: Maybe<ConsentEventEntityResponseCollection>;
+  contentReport?: Maybe<ContentReportEntityResponse>;
+  contentReports?: Maybe<ContentReportEntityResponseCollection>;
   conventionText?: Maybe<ConventionTextEntityResponse>;
   conventionTexts?: Maybe<ConventionTextEntityResponseCollection>;
   cuntries?: Maybe<CuntryEntityResponseCollection>;
@@ -19130,6 +19264,18 @@ export type QueryConsentEventArgs = {
 
 export type QueryConsentEventsArgs = {
   filters?: InputMaybe<ConsentEventFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type QueryContentReportArgs = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+};
+
+
+export type QueryContentReportsArgs = {
+  filters?: InputMaybe<ContentReportFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
