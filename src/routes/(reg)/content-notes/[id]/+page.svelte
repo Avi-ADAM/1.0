@@ -57,7 +57,7 @@
       <label>
         <span>{$t('contentNote.label')}</span>
         <small>{$t('contentNote.hint')}</small>
-        <textarea name="words" rows="5" maxlength="3000" value={form?.words ?? ''}></textarea>
+        <textarea name="words" rows="5" maxlength="3000" value={form && 'words' in form ? String(form.words) : ''}></textarea>
       </label>
       <p class="problem" role="alert">{form?.problem ? $t(`contentNote.problem.${form.problem}`) : ''}</p>
       <button disabled={busy}>{$t('contentNote.send')}</button>

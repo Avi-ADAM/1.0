@@ -44,7 +44,7 @@
       ...(signedIn ? { reply: replyMe } : {})
     });
     sending = false;
-    if (answer.ok) onsent(answer.number);
+    if (answer.ok === true) onsent(answer.number);
     else problem = answer.why;
   }
 </script>

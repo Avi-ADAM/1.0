@@ -111,8 +111,7 @@ color={0x2DFF34} intensity={180} $poz
 <T.DirectionalLight  intensity={0.91} position={{ y: 10, z: 10 }} />
 
 <GLTF
-castShadow receiveShadow
-interactive
+{.../** @type {any} */ ({ castShadow: true, receiveShadow: true, interactive: true })}
 onpointerenter={() => (isHovering = true)}
 onpointerleave={() => {
   isPointerDown = false

@@ -3,6 +3,7 @@
   import { onDestroy, tick } from 'svelte';
   import { Globe2, MapPin, MapPinned, RadioTower, ChevronDown } from '@lucide/svelte';
   import 'maplibre-gl/dist/maplibre-gl.css';
+  import { loadMap } from './loadMap';
 
   /**
    * @typedef {Object} LocationValue
@@ -71,7 +72,7 @@
     await tick();
     if (!mapEl) return;
     try {
-      const maplibregl = await import('maplibre-gl');
+      const maplibregl = await loadMap();
       /** @type {[number, number]} */
       const center = [Number(location.lng), Number(location.lat)];
       map = new maplibregl.Map({

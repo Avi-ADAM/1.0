@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type * as GeoJSON from 'geojson';
   import { onMount, tick } from 'svelte';
   import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
   import type {
@@ -8,6 +9,7 @@
     StyleSpecification
   } from 'maplibre-gl';
   import 'maplibre-gl/dist/maplibre-gl.css';
+  import { loadMap } from './loadMap';
   import type { MapItem, MapLayer } from '$lib/map/discoveryTypes';
 
   type Props = {
@@ -229,7 +231,7 @@
 
     async function init() {
       try {
-        const maplibregl = await import('maplibre-gl');
+        const maplibregl = await loadMap();
         await tick();
         if (!mapEl || disposed) return;
 

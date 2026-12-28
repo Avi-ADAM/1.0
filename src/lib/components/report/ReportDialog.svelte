@@ -51,7 +51,7 @@
       ...(signedIn ? { reply: replyMe } : reply ? { userEmail: reply } : {})
     });
     sending = false;
-    if (answer.ok) sent = { number: answer.number };
+    if (answer.ok === true) sent = { number: answer.number };
     else problem = answer.tooMany ? 'tooMany' : 'failed';
   }
 </script>

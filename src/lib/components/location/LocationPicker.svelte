@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type * as GeoJSON from 'geojson';
   import { onDestroy, onMount, tick } from 'svelte';
   import { get } from 'svelte/store';
   import {
@@ -16,6 +17,7 @@
     StyleSpecification
   } from 'maplibre-gl';
   import 'maplibre-gl/dist/maplibre-gl.css';
+  import { loadMap } from './loadMap';
   import { t, locale } from '$lib/translations';
 
   export type LocationMode = 'online' | 'onsite' | 'hybrid' | 'unspecified';
@@ -117,7 +119,7 @@
 
   onMount(async () => {
     try {
-      const maplibregl = await import('maplibre-gl');
+      const maplibregl = await loadMap();
       await tick();
 
       if (!mapEl) return;

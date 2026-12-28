@@ -582,7 +582,7 @@
     "atCustomer": {"d":false}
   },
   "api::matanot.matanot": {
-    "kindOf": {"e":["total","unlimited","monthly","yearly"]},
+    "kindOf": {"e":["total","unlimited","daily","monthly","yearly"]},
     "sale": {"k":"oneToMany","b":1},
     "bakashas": {"k":"oneToMany","b":1},
     "projectcreates": {"k":"manyToMany","b":1,"inv":"matanot_order"},
@@ -750,7 +750,7 @@
   "api::nego.nego": {
     "votes": {"k":"oneToMany","b":1},
     "matanot": {"k":"manyToOne","b":1,"inv":"nego_order"},
-    "kindOf": {"e":["total","unlimited","monthly","yearly"]},
+    "kindOf": {"e":["total","unlimited","daily","monthly","yearly"]},
     "missions": {"k":"manyToMany","b":1,"inv":"nego_order"},
     "mashaabims": {"k":"manyToMany","b":1,"inv":"nego_order"},
     "matanotpend": {"k":"manyToOne","b":1,"inv":"nego_order"},

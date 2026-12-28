@@ -32,6 +32,6 @@ describe('joinBoard', () => {
 
   it('is safe with no board, or an empty one', () => {
     expect(joinBoard(null, NOW)).toBeNull();
-    expect(joinBoard({}, NOW)!.open_missions!.data).toEqual([]);
+    expect(joinBoard<{ open_missions?: { data?: any[] } }>({}, NOW)!.open_missions!.data).toEqual([]);
   });
 });

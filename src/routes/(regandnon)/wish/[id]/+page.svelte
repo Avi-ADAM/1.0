@@ -14,7 +14,7 @@
   import { jsonLdBody } from '$lib/seo/jsonLd.js';
   import { askedLang, canonicalFor, ogImageFor, oneLine, wishJsonLd } from '$lib/seo/shareMeta.js';
 
-  /** @type {{ data: { wish: any | null; proposalsCount: number; myProposals: any[]; uid: string | null; isLoggedIn: boolean; loadOk: boolean } }} */
+  /** @type {{ data: { wish: any | null; proposalsCount: number; myProposals: any[]; uid: string | null; isLoggedIn: boolean; loadOk: boolean; vocab?: any } }} */
   let { data } = $props();
   primeVocab(() => data.vocab);
   const fmtMoney = useFormatMoney();
@@ -285,7 +285,7 @@
 <!-- ===================================================================
      PUBLIC WISH VIEW — /wish/[id]  (M2 · read-only · share-friendly)
      =================================================================== -->
-<div class="cp" {...reportablePage('ratson', wish.id, wish.title)}>
+<div class="cp" {...reportablePage('ratson', data?.wish?.id, wish.title)}>
   <!-- ── HEADER ─────────────────────────────────────────────────────── -->
   <header class="hdr">
     <div class="hdr-logo">

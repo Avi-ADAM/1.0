@@ -218,7 +218,7 @@ async function getProjectPeopleAndRoles(projectId, fetchInstance, lang = 'he') {
             id: u.id,
             username: u.attributes?.username ?? `#${u.id}`
         }));
-        const named = await localizeVocabRows(attrs?.tafkidims?.data, 'roleDescription', lang, fetchInstance);
+        const named = await localizeVocabRows(/** @type {any[]} */ (attrs?.tafkidims?.data), 'roleDescription', lang, fetchInstance);
         const roles = named.map(r => ({
             id: r.id,
             roleDescription: r.attributes?.roleDescription || `#${r.id}`

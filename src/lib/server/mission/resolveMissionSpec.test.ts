@@ -12,6 +12,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const matchCategory = vi.fn();
 vi.mock('$lib/embed/matcher.js', () => ({ matchCategory: (...a: any[]) => matchCategory(...a) }));
 
+// The name lookup reads the catalogue only where the translated vocabulary is on (`TRANSLATE_SURFACES`),
+// so without this the test depends on the machine's .env.
+vi.mock('$lib/server/translation/vocabMap.js', () => ({ findVocabByName: async () => null }));
+
 import { resolveMissionSpec } from './resolveMissionSpec';
 
 function vocabFetch(answers: Record<string, any>) {

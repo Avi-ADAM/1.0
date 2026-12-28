@@ -39,10 +39,10 @@ async function fetchStorefront(userId, tok, fetch) {
           !isHeld('matanot', s.attributes.matanot.data.id)
       ),
       missionOffers: d.missionOffers?.data ?? [],
-      products: withoutHeld('matanot', d.matanots?.data ?? []).filter((m) => !m.attributes?.sp?.data),
+      products: withoutHeld('matanot', /** @type {any[]} */ (d.matanots?.data ?? [])).filter((m) => !m.attributes?.sp?.data),
       // What the rikmas they are a member of sell — a member is their
       // rikmas' storefront too, not only their own.
-      rikmaProducts: withoutHeld('matanot', d.rikmaProducts?.data ?? [])
+      rikmaProducts: withoutHeld('matanot', /** @type {any[]} */ (d.rikmaProducts?.data ?? []))
     };
   } catch (e) {
     console.warn('storefront load failed (non-fatal):', e);
