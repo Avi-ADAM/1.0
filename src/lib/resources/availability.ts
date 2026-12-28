@@ -86,6 +86,7 @@ export function deriveAvailability(resource: ResourceLike | null | undefined): A
     case 'perUnit':
       return 'pooled';
     case 'rent':
+    case 'daily':
     case 'monthly':
     case 'yearly':
       return 'exclusive';

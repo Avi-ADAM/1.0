@@ -99,8 +99,8 @@ export const BlueprintResourceSchema = z.object({
   name,
   descrip: text(2000).optional(),
   /** monthly / yearly = a running cost (rent, a subscription) whose `price` is per period. */
-  kindOf: z.enum(RESOURCE_KINDOF).optional().describe('monthly / yearly = a running cost (rent, subscription); price is then per month / year'),
-  price: money.optional().describe('Per month / year when kindOf is monthly / yearly, otherwise the whole price'),
+  kindOf: z.enum(RESOURCE_KINDOF).optional().describe('daily = lent by the day or night (a room, a drill); monthly / yearly = a running cost (a flat, a subscription); price is then per day / month / year. Do not choose "rent": it is kept for old rows'),
+  price: money.optional().describe('Per day / month / year when kindOf is daily / monthly / yearly, otherwise the whole price'),
   quantity: z.number().min(0).max(1_000_000).optional(),
   holder,
   partnerRef: ref.optional().describe('Exact `ref` of the partner who will provide this resource when holder is "partner".'),

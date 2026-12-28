@@ -12,6 +12,7 @@
   import { lang, doesLang, langUs } from '$lib/stores/lang.js';
   import { profileLangFor } from '$lib/translation/storable';
   import { locale, t } from '$lib/translations';
+  import { primeVocab, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { browser } from '$app/env';
   import { executeAction } from '$lib/client/actionClient';
@@ -29,6 +30,7 @@
   import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
   import { fly, scale } from 'svelte/transition';
   let { data } = $props();
+  primeVocab(() => data.vocab);
 
   let iwant = $state(false);
   let isOpen = $state(false);
@@ -774,11 +776,11 @@
           {:else}
             <span class="free-dot" aria-hidden="true"></span>
           {/if}
-          <span>{item.attributes?.name}</span>
+          <span>{vocabName(item.attributes?.name, $lang)}</span>
           <span class="sr-only">· {invested ? $t('pages.editPic.onin') : $t('me.orbit.available')}</span>
         </a>
       {:else}
-        <span class="orb-chip" dir="auto">{item.attributes?.[CATEGORY_FIELD[orb.key]]}</span>
+        <span class="orb-chip" dir="auto">{vocabLabel(item, CATEGORY_FIELD[orb.key], $lang)}</span>
       {/if}
     {/each}
   {:else}

@@ -2,6 +2,7 @@
   import Money from '$lib/components/money/Money.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import { onMount } from 'svelte';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { sendToSer } from '$lib/send/sendToSer.js';
@@ -9,6 +10,7 @@
   import { CalendarDays } from '@lucide/svelte';
   import PersonalResourceForm from './PersonalResourceForm.svelte';
   import Edsp from '$lib/components/userPr/editsp.svelte';
+  import { readPictures } from '$lib/resources/pictures';
   import { bookingsFromLegacy } from '$lib/resources/bookingsFromLegacy.js';
   import {
     deriveAvailability,
@@ -156,6 +158,7 @@
    */
   function shareModeKey(kindOf) {
     if (kindOf === 'monthly' || kindOf === 'yearly') return 'offerings.resources.mode_recurring';
+    if (kindOf === 'daily') return 'offerings.resources.mode_daily';
     if (kindOf === 'rent') return 'offerings.resources.mode_period';
     return 'offerings.resources.mode_once';
   }
@@ -310,12 +313,16 @@
       {#each resources as sp (sp.id)}
         {@const a = sp.attributes}
         {@const occ = occupancy(sp)}
+        {@const main = readPictures(a.pics)[0]}
         <div
           class="rounded-xl border border-gray-200 dark:border-gray-600 p-3 flex items-start justify-between gap-3"
         >
-          <div class="min-w-0">
+          {#if main}
+            <img src={main.thumb} alt="" loading="lazy" class="h-14 w-14 flex-none rounded-lg object-cover" />
+          {/if}
+          <div class="min-w-0 flex-1">
             <p class="font-semibold text-gray-900 dark:text-gray-100 truncate">
-              {a.name}
+              {vocabName(a.name, $locale)}
             </p>
             <p class="text-xs text-gray-500 dark:text-gray-400 flex flex-wrap gap-x-2">
               <span>🔁 {$t(shareModeKey(a.kindOf))}</span>

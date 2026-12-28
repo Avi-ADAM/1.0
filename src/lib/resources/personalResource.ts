@@ -8,9 +8,10 @@
  * is what the matching engine looks for.
  */
 import { plainText } from '$lib/wish/plainText';
+import { RESOURCE_KINDS, isTimed, offeredKind, type ResourceKind } from './kinds';
+import type { ResourcePicture } from './pictures';
 
-export const RESOURCE_KINDS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'] as const;
-export type ResourceKind = (typeof RESOURCE_KINDS)[number];
+export { RESOURCE_KINDS, type ResourceKind };
 
 export const OFFER_SCOPES = ['rikma', 'both', 'customers'] as const;
 export type OfferScope = (typeof OFFER_SCOPES)[number];
@@ -18,6 +19,8 @@ export type OfferScope = (typeof OFFER_SCOPES)[number];
 export type ResourceTemplate = {
   id: string;
   name: string;
+  /** The name as it was typed, when `name` is its translation. */
+  baseName?: string;
   descrip: string;
   kindOf: ResourceKind | null;
   price: number;
@@ -38,6 +41,8 @@ export type PersonalResourceForm = {
   start: string;
   end: string;
   offerScope: OfferScope;
+  /** The main one first. */
+  pictures: ResourcePicture[];
 };
 
 export const emptyForm = (): PersonalResourceForm => ({
@@ -51,22 +56,21 @@ export const emptyForm = (): PersonalResourceForm => ({
   spnot: '',
   start: '',
   end: '',
-  offerScope: 'rikma'
+  offerScope: 'rikma',
+  pictures: []
 });
 
 export const isPublicScope = (scope: OfferScope): boolean => scope !== 'rikma';
 
-/** The kinds that run over time, so "from when to when" means something. */
+/** The kinds that run over time (or once did), so "from when to when" means something. */
 export const hasPeriod = (kindOf: string): boolean =>
-  kindOf === 'monthly' || kindOf === 'yearly' || kindOf === 'rent';
+  isTimed(kindOf) || kindOf === 'rent';
 
 export const normalizeName = (value: unknown): string =>
   String(value ?? '')
     .trim()
     .replace(/\s+/g, ' ')
     .toLocaleLowerCase();
-
-const isKind = (v: unknown): v is ResourceKind => (RESOURCE_KINDS as readonly unknown[]).includes(v);
 
 /** The catalog rows of `loadCatalog`, in the reader's language where the row has it. */
 export function readTemplates(rows: any[] | null | undefined, lang: string): ResourceTemplate[] {
@@ -78,9 +82,10 @@ export function readTemplates(rows: any[] | null | undefined, lang: string): Res
       return {
         id: String(row?.id ?? ''),
         name: String(loc.name || a.name || '').trim(),
+        ...(typeof a.baseName === 'string' ? { baseName: a.baseName.trim() } : {}),
         // A template made in a rikma's form keeps its description as rich text.
         descrip: plainText(loc.descrip || a.descrip),
-        kindOf: isKind(a.kindOf) ? a.kindOf : null,
+        kindOf: offeredKind(a.kindOf),
         price: Number(a.price) > 0 ? Number(a.price) : 0,
         linkto: String(a.linkto ?? '').trim()
       };
@@ -91,7 +96,11 @@ export function readTemplates(rows: any[] | null | undefined, lang: string): Res
 export function exactTemplate(name: string, templates: ResourceTemplate[]): ResourceTemplate | null {
   const wanted = normalizeName(name);
   if (!wanted) return null;
-  return templates.find((tpl) => normalizeName(tpl.name) === wanted) ?? null;
+  return (
+    templates.find((tpl) => normalizeName(tpl.name) === wanted) ??
+    templates.find((tpl) => normalizeName(tpl.baseName) === wanted) ??
+    null
+  );
 }
 
 /** What to show under the name while it is typed: the closest first, never the whole catalog. */
@@ -168,6 +177,7 @@ export function toActionParams(form: PersonalResourceForm, templateId: string | 
     startDate: period ? isoDay(form.start) : undefined,
     endDate: period ? isoDay(form.end) : undefined,
     offerScope: form.offerScope,
-    mashaabimId: templateId ?? undefined
+    mashaabimId: templateId ?? undefined,
+    picIds: form.pictures.length ? form.pictures.map((p) => p.id) : undefined
   };
 }

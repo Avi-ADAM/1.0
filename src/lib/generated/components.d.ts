@@ -64,7 +64,7 @@ export interface DesisionNegom extends Schema.Component {
     sqadualedf: Attribute.DateTime;
     price: Attribute.Decimal;
     kindOf: Attribute.Enumeration<
-      ['total', 'monthly', 'yearly', 'perUnit', 'rent']
+      ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent']
     >;
     name: Attribute.String;
     linkto: Attribute.String;
@@ -163,7 +163,7 @@ export interface NewNegom extends Schema.Component {
     descrip: Attribute.String;
     sqadualedf: Attribute.DateTime;
     price: Attribute.Decimal;
-    kindOf: Attribute.Enumeration<['monthly', 'yearly', 'perUnit', 'rent']>;
+    kindOf: Attribute.Enumeration<['daily', 'monthly', 'yearly', 'perUnit', 'rent']>;
     name: Attribute.String;
     linkto: Attribute.String;
     spnot: Attribute.Text;

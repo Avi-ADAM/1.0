@@ -151,7 +151,7 @@ export function termCostBefore(term: BomChangeTerm): number {
   return money(term.fromAmount * term.units * term.fromUnit);
 }
 
-const VALID_RESOURCE_KINDOF = new Set(['monthly', 'perUnit', 'rent', 'total', 'yearly']);
+const VALID_RESOURCE_KINDOF = new Set(['daily', 'monthly', 'perUnit', 'rent', 'total', 'yearly']);
 
 /** The picker's resource kind in the collection's own enum. */
 export function resourceKindOf(raw: string | null | undefined): string | null {

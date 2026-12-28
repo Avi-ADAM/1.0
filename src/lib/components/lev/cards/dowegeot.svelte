@@ -13,6 +13,7 @@
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import { getProjectData } from '$lib/stores/projectStore';
   import OfferGap from '$lib/components/resource/OfferGap.svelte';
+  import ResourcePhotos from '$lib/components/resource/ResourcePhotos.svelte';
   import { receiptValue } from '$lib/fulfillment/stock';
   import { resourceUnits } from '$lib/resources/value';
 
@@ -27,7 +28,8 @@
    * @property {any} [missionBName]
    * @property {boolean} [already]
    * @property {number} [value] what a one-off resource is worth, as the rikma will file it ($lib/resources/value)
-   * @property {number | null} [periods] how many months or years it is given for
+   * @property {number | null} [periods] how many days, months or years it is given for
+   * @property {any} [pics] the pictures of the resource (`Sp.pics`)
    * @property {any} [projectName]
    * @property {any} [src]
    * @property {any} [kindOf]
@@ -76,6 +78,7 @@
     already = $bindable(false),
     value = 0,
     periods = null,
+    pics = null,
     projectName,
     src,
     kindOf,
@@ -162,6 +165,15 @@
         }
       : periods === null
         ? null
+        : kindOf === 'daily'
+          ? {
+              count: periods,
+              price: $t('lev.cards.common.perDay'),
+              priceHint: $t('lev.cards.common.dailyValue'),
+              countHint: $t('lev.cards.common.numDays'),
+              one: $t('lev.cards.common.oneDay'),
+              many: $t('lev.cards.common.days')
+            }
         : kindOf === 'monthly'
           ? {
               count: periods,
@@ -422,6 +434,7 @@
         {/if}
       </div>
       {#if !isStockReceipt && !isRecurringCycle}
+        <ResourcePhotos {pics} name={missionBName} />
         <OfferGap {asked} offered={agprice} per={per?.price ?? ''} giverName={useraplyname} {projectId} agreed />
       {/if}
 

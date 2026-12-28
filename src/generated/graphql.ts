@@ -4204,6 +4204,7 @@ export enum Enum_Componentdesisionnegoarch_Hoursoutcome {
 }
 
 export enum Enum_Componentdesisionnegoarch_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4217,6 +4218,7 @@ export enum Enum_Componentdesisionnegoarch_Mode {
 }
 
 export enum Enum_Componentdesisionnegom_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4277,6 +4279,7 @@ export enum Enum_Componentnewextractedresources_Importance {
 }
 
 export enum Enum_Componentnewextractedresources_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   Total = 'total',
   Unlimited = 'unlimited',
@@ -4291,6 +4294,7 @@ export enum Enum_Componentnewlocation_Location_Mode {
 }
 
 export enum Enum_Componentnewnegom_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4323,6 +4327,7 @@ export enum Enum_Componentprojectshandoff_Via {
 }
 
 export enum Enum_Componentprojectsnegom_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4671,6 +4676,7 @@ export enum Enum_Maap_Unit {
 }
 
 export enum Enum_Mashaabim_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4684,6 +4690,7 @@ export enum Enum_Mashabetahalich_Accounting {
 }
 
 export enum Enum_Mashabetahalich_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4740,6 +4747,7 @@ export enum Enum_Matanotreciperesource_Costshape {
 }
 
 export enum Enum_Matanotreciperesource_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4842,6 +4850,7 @@ export enum Enum_Mission_Kindof {
 }
 
 export enum Enum_Negomash_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -4896,6 +4905,7 @@ export enum Enum_Nego_Kindof {
 }
 
 export enum Enum_Openmashaabim_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -5057,6 +5067,7 @@ export enum Enum_Plugin_State {
 }
 
 export enum Enum_Pmash_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -5359,6 +5370,7 @@ export enum Enum_Rikmaevent_Status {
 }
 
 export enum Enum_Rikmash_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',
@@ -5509,6 +5521,7 @@ export enum Enum_Sp_Granularity {
 }
 
 export enum Enum_Sp_Kindof {
+  Daily = 'daily',
   Monthly = 'monthly',
   PerUnit = 'perUnit',
   Rent = 'rent',

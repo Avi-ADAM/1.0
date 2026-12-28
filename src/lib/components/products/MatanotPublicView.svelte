@@ -46,7 +46,7 @@
       desc?: string;
       price?: number;
       quant?: number;
-      kindOf?: 'total' | 'monthly' | 'yearly' | 'unlimited';
+      kindOf?: 'total' | 'daily' | 'monthly' | 'yearly' | 'unlimited';
       currency?: string | null;
       pricingMode?: 'fixed' | 'estimated' | 'quote';
       status_of_voting?: 'draft' | 'voting' | 'active' | 'archived';

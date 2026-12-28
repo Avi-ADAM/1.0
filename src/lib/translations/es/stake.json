@@ -37,6 +37,7 @@
   "kind": {
     "total": "Valor total, único",
     "monthly": "Por mes, durante un período",
+    "daily": "Por día o noche, durante un período",
     "yearly": "Por año, durante un período",
     "perUnit": "Por unidad",
     "rent": "Alquiler, importe total"

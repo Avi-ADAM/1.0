@@ -22,8 +22,9 @@ import { ActionError } from '../errors.js';
 import { matchOpenMissionToUsers, matchOpenMashaabimToUsers } from '$lib/server/matching/engine';
 import { resolveMissionSpec } from '$lib/server/mission/resolveMissionSpec.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { RESOURCE_KINDS } from '$lib/resources/kinds';
 
-const RESOURCE_KINDOF = new Set(['monthly', 'perUnit', 'rent', 'total', 'yearly']);
+const RESOURCE_KINDOF = new Set<string>(RESOURCE_KINDS);
 function mapKindOf(raw?: string | null): string {
   if (raw && RESOURCE_KINDOF.has(raw)) return raw;
   switch (raw) {

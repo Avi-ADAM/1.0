@@ -2087,6 +2087,15 @@
 			"zh": "簿记",
 			"hi": "बहीखाता"
 		},
+		"בוט telegram": {
+			"en": "Telegram bot",
+			"ar": "بوت تيليجرام",
+			"ru": "Телеграм-бот",
+			"es": "Bot de Telegram",
+			"fr": "Bot Telegram",
+			"zh": "Telegram 机器人",
+			"hi": "टेलीग्राम बॉट"
+		},
 		"ניהול כבלים": {
 			"en": "Cable management",
 			"ru": "Укладка кабелей",

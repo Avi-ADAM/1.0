@@ -82,6 +82,18 @@ it('localizeVocab leaves the rows it was given alone, and does not localize twic
     expect(twice[0].attributes).toMatchObject({ skillName: 'Management', baseName: 'ניהול' });
 });
 
+it('a row named for one language is named again when the reader switches', () => {
+    _setVocabMap('en', { ניהול: 'Management' });
+    _setVocabMap('ar', { ניהול: 'إدارة' });
+    const [en] = localizeVocab([typedInHebrew], 'skillName', 'en');
+    expect(vocabLabel(en, 'skillName', 'en')).toBe('Management');
+    expect(vocabLabel(en, 'skillName', 'ar')).toBe('إدارة');
+    expect(vocabLabel(en, 'skillName', 'he')).toBe('ניהול');
+    expect(localizeVocab([en], 'skillName', 'ar')[0].attributes).toMatchObject({ skillName: 'إدارة', baseName: 'ניהול' });
+    // A name just typed says nothing of its language, and stays as it is.
+    expect(vocabLabel({ id: '3', attributes: { skillName: 'ניהול', baseName: 'ניהול' } }, 'skillName', 'en')).toBe('ניהול');
+});
+
 describe('applyLocalization', () => {
     it('reads the catalog, not the Hebrew localization', () => {
         _setVocabMap('ar', { 'Web development': 'تطوير المواقع' });

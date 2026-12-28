@@ -46,8 +46,8 @@ export const prepareResourceTool = createTool({
       .enum(RESOURCE_KINDS)
       .optional()
       .describe(
-        'How it is priced: "total" one-time (default), "monthly" / "yearly" per cycle (need startDate; endDate unless recurring), ' +
-          '"perUnit" price x quantity, "rent".'
+        'How it is priced: "total" one-time (default), "daily" per day or night (a room, a drill; need startDate and endDate, 5th to 7th is two), "monthly" / "yearly" per cycle (need startDate; endDate unless recurring), ' +
+          '"perUnit" price x quantity.'
       ),
     price: z.number().nonnegative().optional().describe('Price - in total, per unit, or per cycle by kindOf.'),
     maxPrice: z
@@ -55,14 +55,14 @@ export const prepareResourceTool = createTool({
       .nonnegative()
       .optional()
       .describe('The most the rikma would credit for it (its value in the rikma). Defaults to price.'),
-    quantity: z.number().positive().optional().describe('Units, for kindOf "perUnit".'),
+    quantity: z.number().positive().optional().describe('Units, for kindOf "perUnit", or how many at once for "daily" (three rooms).'),
     recurring: z
       .boolean()
       .optional()
       .describe('Monthly/yearly expense that renews every cycle until marked done (no endDate needed).'),
     cycleSize: z.number().int().min(1).optional().describe('Recurring every N months/years. Default 1.'),
     startDate: z.string().optional().describe('YYYY-MM-DD. First cycle for monthly/yearly; may be in the past.'),
-    endDate: z.string().optional().describe('YYYY-MM-DD. Required for a fixed-term (not recurring) monthly/yearly resource.'),
+    endDate: z.string().optional().describe('YYYY-MM-DD. Required for daily, and for a fixed-term (not recurring) monthly/yearly resource.'),
     currency: z
       .string()
       .optional()

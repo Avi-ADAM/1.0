@@ -23,5 +23,11 @@
   "summary_no_point": "尚未选择地点",
   "error_no_geo": "浏览器不支持定位。",
   "error_geo_failed": "无法从浏览器获取位置。",
-  "error_map_failed": "无法加载地图。您仍可以手动填写位置。"
+  "error_map_failed": "无法加载地图。您仍可以手动填写位置。",
+  "own_label": "我的区域",
+  "own_helper": "在地图上标记一个点或点击“我的位置”，并选择适合您的距离。",
+  "own_placeholder": "例如：特拉维夫地区、海法",
+  "own_unsaved": "位置已更改，尚未保存",
+  "own_save": "保存位置",
+  "own_saved": "位置已保存"
 }

@@ -8,6 +8,10 @@
 (`../../OpenMontage`, pipeline `screen-demo`), שקורא את הקליפים ואת
 `timeline.json` שהמקליט כותב.
 
+לסרטון השקה שמובל בטיפוגרפיה ובמעברים גרפיים, או לבדיקת קצב ועוצמת קול של סרטון גמור,
+מותקן ב-OpenMontage הסקיל `cinetic-studio`. קודם קוראים את `../../OpenMontage/skills/creative/cinetic-studio.md`:
+איך מריצים, ואיך נמנעים ממספרים ולועזית שמתהפכים בתוך משפט עברי.
+
 ## התקנה (פעם אחת)
 
 ```bash

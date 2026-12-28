@@ -5499,6 +5499,7 @@ ${PROMO_DECISION_FIELDS}
                           myp
                           unit
                           kindOf price sdate fdate
+                          pics { data { id attributes { url formats } } }
                           users_permissions_user {
                             data {
                               id
@@ -5823,6 +5824,7 @@ ${PROMO_DECISION_FIELDS}
                           sdate
                           fdate
                           spnot
+                          pics { data { id attributes { url formats } } }
                           users_permissions_user {
                             data {
                               id
@@ -11503,7 +11505,7 @@ export const moachQids = {
           users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
           open_mashaabim { data { id attributes { price descrip spnot kindOf sqadualedf sqadualed linkto createdAt hm name easy recurring cycleSize backfill mashaabim { data { id } } } } }
           pmash { data { id attributes { name descrip spnot price easy hm kindOf sqadualed sqadualedf recurring cycleSize backfill } } }
-          sp { data { id attributes { name descrip price myp unit kindOf sdate fdate spnot users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } } } } }
+          sp { data { id attributes { name descrip price myp unit kindOf sdate fdate spnot pics { data { id attributes { url formats } } } users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } } } } }
         }
       }
     }
@@ -14164,6 +14166,7 @@ ${PROMO_DECISION_FIELDS}
                           myp
                           unit
                           kindOf price sdate fdate
+                          pics { data { id attributes { url formats } } }
                           users_permissions_user {
                             data {
                               id
@@ -14393,6 +14396,7 @@ ${PROMO_DECISION_FIELDS}
                           sdate
                           fdate
                           spnot
+                          pics { data { id attributes { url formats } } }
                           users_permissions_user {
                             data {
                               id
@@ -15450,6 +15454,7 @@ ${PROMO_DECISION_FIELDS}
     $quant: Float,
     $kindOf: ENUM_MATANOT_KINDOF,
     $pic: ID,
+    $pics: [ID],
     $location: ComponentNewLocationInput,
     $publishedAt: DateTime
   ) {
@@ -15467,6 +15472,7 @@ ${PROMO_DECISION_FIELDS}
       status_of_voting: active,
       appruved: true,
       pic: $pic,
+      pics: $pics,
       location: $location,
       publishedAt: $publishedAt
     }) {
@@ -15659,6 +15665,7 @@ ${PROMO_DECISION_FIELDS}
             sdate fdate offerScope panui archived
             mashaabim { data { id attributes { name } } }
             matanot { data { id attributes { archived } } }
+            pics { data { id attributes { url formats } } }
           } }
         }
       } }
@@ -16109,6 +16116,7 @@ ${PROMO_DECISION_FIELDS}
         origin
         hideFromDiscovery
         projectcreates { data { id } }
+        pics { data { id attributes { url formats } } }
         owner_user { data { id attributes {
           currency username nameLatin nameArabic nameCyrillic nameHebrew
           profilePic { data { attributes { url formats } } }
@@ -16132,6 +16140,7 @@ ${PROMO_DECISION_FIELDS}
         offerScope
         users_permissions_user { data { id } }
         sdate fdate
+        pics { data { id attributes { url formats } } }
       } }
     }
     me { id }
@@ -16144,6 +16153,8 @@ ${PROMO_DECISION_FIELDS}
     $price: Float,
     $quant: Float,
     $kindOf: ENUM_MATANOT_KINDOF,
+    $pic: ID,
+    $pics: [ID],
     $location: ComponentNewLocationInput
   ) {
     updateMatanot(id: $id, data: {
@@ -16153,6 +16164,8 @@ ${PROMO_DECISION_FIELDS}
       price: $price,
       quant: $quant,
       kindOf: $kindOf,
+      pic: $pic,
+      pics: $pics,
       location: $location
     }) {
       data { id attributes { name price archived } }
@@ -17993,6 +18006,8 @@ ${PROMO_DECISION_FIELDS}
     $hm: Float
     $kindOf: ENUM_OPENMASHAABIM_KINDOF
     $recurring: Boolean
+    $sqadualed: DateTime
+    $sqadualedf: DateTime
     $source: ENUM_OPENMASHAABIM_SOURCE
     $publishedAt: DateTime!
   ) {
@@ -18005,6 +18020,8 @@ ${PROMO_DECISION_FIELDS}
       hm: $hm
       kindOf: $kindOf
       recurring: $recurring
+      sqadualed: $sqadualed
+      sqadualedf: $sqadualedf
       source: $source
       archived: false
       publishedAt: $publishedAt
@@ -18953,6 +18970,12 @@ ${PROMO_DECISION_FIELDS}
   '485vocabValues': `query VocabValues($page: Int = 1, $pageSize: Int = 200) {
     vallues(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
       data { id attributes { valueName localizations { data { attributes { locale valueName } } } } }
+      meta { pagination { page pageSize pageCount total } }
+    }
+  }`,
+  '510vocabResources': `query VocabResources($page: Int = 1, $pageSize: Int = 200) {
+    mashaabims(pagination: { page: $page, pageSize: $pageSize }, sort: "id:asc") {
+      data { id attributes { name localizations { data { attributes { locale name } } } } }
       meta { pagination { page pageSize pageCount total } }
     }
   }`,

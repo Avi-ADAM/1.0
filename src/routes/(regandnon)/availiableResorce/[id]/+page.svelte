@@ -26,6 +26,7 @@
     import { fly } from 'svelte/transition';
     import Head from '$lib/components/seo/Head.svelte';
     import { MultiSelect } from 'svelte-multiselect';
+    import { vocabName } from '$lib/translation/vocab.svelte';
     import { find_skill_id } from '$lib/func/findSkillId.svelte';
     import Translated from '$lib/components/ui/Translated.svelte';
     import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
@@ -33,6 +34,8 @@
 
     let selected = $state([])
     let mash = $state([])
+    /** The same resources, named in the reader's language: what the picker offers and is read back by. */
+    const mashShown = $derived(mash.map((m) => ({ ...m, attributes: { ...m.attributes, name: vocabName(m.attributes.name, $lang) } })))
     let easychoose = $state(false)
     let error1 = null;
     let success = $state(false);
@@ -45,7 +48,7 @@
     // One of my own resources: my value for it or the rikma's, whichever I choose.
     // Another resource is another choice, so it starts over with each.
     const picked = $derived(
-        mash.find((m) => String(m.id) === String(find_skill_id(selected, mash, "name")))?.attributes ?? null
+        mash.find((m) => String(m.id) === String(find_skill_id(selected, mashShown, "name")))?.attributes ?? null
     )
     let myNumber = $derived.by(() => {
         void picked;
@@ -111,14 +114,14 @@
     }
 
     function afterChoose (){
-        let id = find_skill_id(selected,mash,"name")
+        let id = find_skill_id(selected,mashShown,"name")
         console.log(id)
         ask(id)
     }
 
     // Same SP resolution as afterChoose, but opens the custom-terms (nego) flow.
     function afterChooseNego (){
-        let id = find_skill_id(selected,mash,"name")
+        let id = find_skill_id(selected,mashShown,"name")
         openNego(id)
     }
 
@@ -471,7 +474,9 @@
                                         {/if}
                                         {#if cycles !== null}
                                             <span> ✖️ {cycles.toLocaleString('en-US', { maximumFractionDigits: 2 })}
-                                                {#if data.alld.kindOf == "monthly"}
+                                                {#if data.alld.kindOf == "daily"}
+                                                    <span>{$t('pages.availResource.days')}</span>
+                                                {:else if data.alld.kindOf == "monthly"}
                                                     <span>{$t('pages.availResource.monts')}</span>
                                                 {:else}
                                                     <span>{$t('pages.availResource.years')}</span>
@@ -555,7 +560,7 @@
                                                 <div class="w-full max-w-md flex flex-col items-center gap-3">
                                                     {#if loading == true || mash.length >0}
                                                         <div class="w-full">
-                                                            <MultiSelect {loading} --sms-open-z-index=4 --sms-options-max-height="10vh" --sms-text-color="var(--barbi-pink)" --sms-max-width="100%" bind:selected maxSelect={1} placeholder={$t('pages.availResource.plh')} noMatchingOptionsMsg={$t('pages.availResource.nom')} options={mash.map(c => c.attributes.name)} />
+                                                            <MultiSelect {loading} --sms-open-z-index=4 --sms-options-max-height="10vh" --sms-text-color="var(--barbi-pink)" --sms-max-width="100%" bind:selected maxSelect={1} placeholder={$t('pages.availResource.plh')} noMatchingOptionsMsg={$t('pages.availResource.nom')} options={mashShown.map(c => c.attributes.name)} />
                                                         </div>
                                                     {:else}
                                                         <p class="text-barbi text-center">{$t('pages.availResource.nomash')}</p>

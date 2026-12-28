@@ -20,6 +20,7 @@
    * @property {any} [kindOf]
    * @property {number | null} [asked] - what the giver first asked for it
    * @property {number} [agprice] - what was agreed: the number that is filed (applicationTerms)
+   * @property {any} [pics] - the pictures of the resource (`Sp.pics`)
    * @property {any} [projectName]
    * @property {any} [missionBName]
    * @property {any} [useraplyname]
@@ -82,6 +83,7 @@
     kindOf,
     asked = null,
     agprice = 0,
+    pics = null,
     projectName,
     missionBName,
     useraplyname,
@@ -606,6 +608,7 @@
   {asked}
   {value}
   {periods}
+  {pics}
   {useraplyname}
   {src2}
   {projectId}

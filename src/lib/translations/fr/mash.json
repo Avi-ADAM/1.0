@@ -4,6 +4,7 @@
   "total": "ponctuel",
   "perUnit": "par unité",
   "monthly": "mensuel",
+  "daily": "par jour / nuit",
   "yearly": "annuel",
   "rent": "location",
   "linkto": "lien vers le devis",

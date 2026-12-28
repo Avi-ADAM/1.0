@@ -27,7 +27,7 @@
   import ShareLink from '$lib/components/share/ShareLink.svelte';
   import MeOrb from '$lib/components/me/MeOrb.svelte';
   import { layoutRing } from '$lib/user/ringLayout';
-  import { primeVocab, vocabLabel } from '$lib/translation/vocab.svelte';
+  import { primeVocab, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
   import { isHiddenRow } from '$lib/translation/vocabHidden';
 
   let { data } = $props();
@@ -142,7 +142,7 @@
       chips('missions', $t('lev.hevel.doneMissions'), '#7c3aed', '🛠️', doneMissions.map((name) => ({ name }))),
       catalogOrb('skills', $t('lev.hevel.skills'), '#16a34a', '🧠', user.skills?.data, 'skillName'),
       catalogOrb('roles', $t('lev.hevel.roles'), '#db2777', '🎭', user.tafkidims?.data, 'roleDescription'),
-      chips('resources', $t('lev.hevel.resources'), '#8a9a0b', '🧰', (user.sps?.data ?? []).map((s) => ({ name: s.attributes.name }))),
+      chips('resources', $t('lev.hevel.resources'), '#8a9a0b', '🧰', (user.sps?.data ?? []).map((s) => ({ name: vocabName(s.attributes.name, $lang) }))),
       catalogOrb('values', $t('lev.hevel.values'), '#c026d3', '💛', user.vallues?.data, 'valueName'),
       catalogOrb('workways', $t('lev.hevel.waysOfCreation'), '#0d9488', '🌿', user.work_ways?.data, 'workWayName')
     ].filter((o) => o.items.length > 0 || o.hidden > 0);

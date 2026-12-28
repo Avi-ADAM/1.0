@@ -36,6 +36,9 @@
     height?: string;
     disabled?: boolean;
     styleUrl?: string | StyleSpecification | null;
+    /** false: only a place and a range, no online / on-site / hybrid choice (a person, not a job). */
+    showModes?: boolean;
+    hintPlaceholder?: string;
     onChange?: (value: LocationValue) => void;
   };
 
@@ -72,6 +75,8 @@
     height = '360px',
     disabled = false,
     styleUrl = null,
+    showModes = true,
+    hintPlaceholder = '',
     onChange
   }: Props = $props();
 
@@ -102,13 +107,8 @@
       typeof value.lng === 'number' &&
       Number.isFinite(value.lng)
   );
-  const radiusKm = $derived(
-    typeof value.radius === 'number' &&
-      Number.isFinite(value.radius) &&
-      value.radius > 0
-      ? value.radius
-      : DEFAULT_RADIUS_KM
-  );
+  // Strapi's radius is a Long: a saved one arrives as a string ("40").
+  const radiusKm = $derived(Number(value.radius) > 0 ? Number(value.radius) : DEFAULT_RADIUS_KM);
   const locationSummary = $derived.by(() => {
     if (value.location_mode === 'online') return $t('location.summary_online');
     if (!hasPoint) return value.location_hint || $t('location.summary_no_point');
@@ -460,6 +460,7 @@
     </div>
   </div>
 
+  {#if showModes}
   <div class="mode-grid" role="group" aria-label={$t('location.eyebrow')}>
     {#each modes as mode (mode.id)}
       <button
@@ -477,6 +478,7 @@
       </button>
     {/each}
   </div>
+  {/if}
 
   <div class:muted-map={value.location_mode === 'online'} class="map-shell">
     <div bind:this={mapEl} class="map-canvas" style:height></div>
@@ -502,7 +504,7 @@
       >
       <input
         {disabled}
-        placeholder={$t('location.hint_placeholder')}
+        placeholder={hintPlaceholder || $t('location.hint_placeholder')}
         value={value.location_hint ?? ''}
         oninput={(event) => updateHint(event.currentTarget.value)}
       />

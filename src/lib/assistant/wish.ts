@@ -95,7 +95,7 @@ export interface WishApplyPlan {
 }
 
 /** What the wish's `kindOf` can hold. A list may say more (`rent`), and an enum refuses the whole save. */
-const WISH_KINDOF = ['total', 'monthly', 'yearly', 'unlimited'];
+const WISH_KINDOF = ['total', 'daily', 'monthly', 'yearly', 'unlimited'];
 
 function toRow(it: AssistantItem, plan: boolean): Row {
   const s = it.spec ?? {};

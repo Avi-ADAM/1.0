@@ -99,10 +99,11 @@ function checkAll (a, b){
       m-0
       focus:text-barbi focus:bg-gold focus:border-barbi focus:outline-none">
 <option value="total">{$t('nego.conf.oneTimeCost')}</option>
+<option value="daily">{$t('nego.conf.daily')}</option>
 <option value="monthly">{$t('nego.conf.monthly')}</option>
 <option value="yearly">{$t('nego.conf.yearly')}</option>
 <option value="perUnit">{$t('nego.conf.perUnit')}</option>
-<option value="rent">{$t('nego.conf.rent')}</option>
+{#if kindOf === 'rent'}<option value="rent">{$t('nego.conf.rent')}</option>{/if}
 </select>
 </div>  
 <button onclick={()=>{edit = false

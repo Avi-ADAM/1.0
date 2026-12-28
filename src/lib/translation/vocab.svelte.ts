@@ -1,5 +1,5 @@
 /**
- * The shared catalog (skills, roles, work-ways, values) in the reader's
+ * The shared catalog (skills, roles, work-ways, values, resources) in the reader's
  * language — the browser half (PLAN_UGC_TRANSLATION §19).
  *
  * A row is stored the way it was typed, in whatever language that was, and
@@ -112,13 +112,19 @@ export function vocabName(base: unknown, lang: unknown): string {
 
 type VocabRow = { id?: string | number | null; attributes?: Record<string, any> | null } | null | undefined;
 
+/** Was this row already put in this reader's language? A row that does not say which language it was is taken at its word. */
+function namedFor(a: Record<string, any>, lang: unknown): boolean {
+    return typeof a.baseName === 'string' && (typeof a.labelLang !== 'string' || a.labelLang === lang);
+}
+
 /**
  * What to show for one catalog row. `field` is the row's name field
- * (`skillName`, `roleDescription`, `workWayName`, `valueName`).
+ * (`skillName`, `roleDescription`, `workWayName`, `valueName`, a resource template's `name`).
  *
  * A row with a `baseName` was already put in the reader's language
  * (`localizeVocabRows` on the server, `localizeVocab` here) and is shown as it
- * is. Strapi's Hebrew localization, where a query still carries it, only
+ * is — unless `labelLang` says that was another language: the reader switched
+ * while the page was open, and the row is named again from what was typed. Strapi's Hebrew localization, where a query still carries it, only
  * stands in until the map is there.
  *
  * `catalog` is for a chip that a picker must lead back to its row: the list the
@@ -131,9 +137,9 @@ export function vocabLabel(row: VocabRow, field: string, lang: unknown, catalog?
         if (listed) return vocabLabel(listed, field, lang);
     }
     const a = row?.attributes;
-    const base = a?.[field];
-    if (typeof base !== 'string') return '';
-    if (typeof a?.baseName === 'string') return base;
+    if (typeof a?.[field] !== 'string') return '';
+    if (namedFor(a, lang)) return a[field];
+    const base: string = typeof a.baseName === 'string' ? a.baseName : a[field];
     if (isCacheLocale(lang)) {
         const hit = maps[lang]?.[normalizeForHash(base)];
         if (hit) return hit;
@@ -164,8 +170,11 @@ export function findVocabRow<T extends VocabRow>(rows: T[] | null | undefined, f
 export function localizeVocab<T extends VocabRow>(rows: T[] | null | undefined, field: string, lang: unknown): T[] {
     return (rows ?? []).map((row) => {
         const a = row?.attributes;
-        if (typeof a?.[field] !== 'string' || typeof a.baseName === 'string') return row;
-        return { ...row, attributes: { ...a, [field]: vocabLabel(row, field, lang), baseName: a[field] } } as T;
+        if (typeof a?.[field] !== 'string' || namedFor(a, lang)) return row;
+        return {
+            ...row,
+            attributes: { ...a, [field]: vocabLabel(row, field, lang), baseName: a.baseName ?? a[field], labelLang: lang }
+        } as T;
     });
 }
 

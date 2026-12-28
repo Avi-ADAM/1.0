@@ -24,5 +24,11 @@
   "summary_no_point": "Aún no se ha seleccionado ningún punto",
   "error_no_geo": "La geolocalización del navegador no está disponible.",
   "error_geo_failed": "No se pudo obtener la ubicación del navegador.",
-  "error_map_failed": "No se pudo cargar el mapa. Aún puedes rellenar la ubicación manualmente."
+  "error_map_failed": "No se pudo cargar el mapa. Aún puedes rellenar la ubicación manualmente.",
+  "own_label": "Mi zona",
+  "own_helper": "Marca un punto en el mapa o pulsa «Mi ubicación» y elige hasta qué distancia te conviene.",
+  "own_placeholder": "p. ej. zona de Tel Aviv, Haifa",
+  "own_unsaved": "La ubicación cambió y aún no se ha guardado",
+  "own_save": "Guardar ubicación",
+  "own_saved": "Ubicación guardada"
 }

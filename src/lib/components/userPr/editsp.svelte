@@ -3,6 +3,10 @@
   import Spinner from '$lib/celim/Spinner.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { t, isRtl } from '$lib/translations';
+  import { kindChoices } from '$lib/resources/kinds';
+  import { hasPeriod } from '$lib/resources/personalResource';
+  import { readPictures } from '$lib/resources/pictures';
+  import ResourcePictures from '$lib/components/offerings/ResourcePictures.svelte';
 
   /**
    * Edit a single personal resource (Sp) — modern card layout.
@@ -21,6 +25,13 @@
   let error1 = $state(null);
   let already = $state(false);
   let ready = $state(false);
+  let uploading = $state(false);
+  /** @type {import('$lib/resources/pictures').ResourcePicture[]} */
+  let pictures = $state([]);
+  /** The pictures were read with the row; when they were not, saving leaves them alone. */
+  let picturesRead = false;
+  /** @type {readonly string[]} */
+  let kinds = $state.raw([]);
 
   /** offerScope as loaded — detects a revert to rikma-only on save. */
   let initialScope = $state('rikma');
@@ -36,15 +47,18 @@
     // No dates means "at any time": they stay empty rather than becoming two years from today.
     meData.dates = meData.sdate ? new Date(meData.sdate).toISOString().slice(0, -1) : '';
     meData.datef = meData.fdate ? new Date(meData.fdate).toISOString().slice(0, -1) : '';
+    picturesRead = Array.isArray(meData.pics?.data);
+    pictures = readPictures(meData.pics);
+    kinds = kindChoices(meData.kindOf);
     ready = true;
   });
 
-  const isRecurring = $derived(
-    meData.kindOf === 'monthly' || meData.kindOf === 'yearly' || meData.kindOf === 'rent'
-  );
+  const isRecurring = $derived(hasPeriod(meData.kindOf));
   const isPerUnit = $derived(meData.kindOf === 'perUnit');
   const priceUnitKey = $derived(
-    meData.kindOf === 'monthly'
+    meData.kindOf === 'daily'
+      ? 'offerings.resource.per_day'
+      : meData.kindOf === 'monthly'
       ? 'offerings.resource.per_month'
       : meData.kindOf === 'yearly'
         ? 'offerings.resource.per_year'
@@ -59,6 +73,7 @@
   );
 
   async function han() {
+    if (uploading) return;
     error1 = null;
     const price = meData.price > 0 ? meData.price : 0;
     if (goingPublic && price <= 0) {
@@ -81,7 +96,8 @@
         myp: easy,
         linkto: meData.linkto,
         sdate: meData.dates ? new Date(meData.dates).toISOString() : undefined,
-        fdate: meData.datef ? new Date(meData.datef).toISOString() : undefined
+        fdate: meData.datef ? new Date(meData.datef).toISOString() : undefined,
+        picIds: picturesRead ? pictures.map((p) => p.id) : undefined
       });
 
       if (result.success && result.data) {
@@ -161,17 +177,20 @@
         ></textarea>
       </label>
 
+      <div>
+        <span class="mb-1 block text-xs font-semibold text-gray-500 dark:text-gray-400">{$t('offerings.pictures.title')}</span>
+        <ResourcePictures bind:pictures bind:uploading />
+      </div>
+
       <label class="block">
         <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">{$t('offerings.resource.kind')}</span>
         <select
           bind:value={meData.kindOf}
           class="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-gray-100 focus:border-barbi focus:outline-none"
         >
-          <option value="total">{$t('offerings.resource.kind_total')}</option>
-          <option value="monthly">{$t('offerings.resource.kind_monthly')}</option>
-          <option value="yearly">{$t('offerings.resource.kind_yearly')}</option>
-          <option value="perUnit">{$t('offerings.resource.kind_perUnit')}</option>
-          <option value="rent">{$t('offerings.resource.kind_rent')}</option>
+          {#each kinds as kind (kind)}
+            <option value={kind}>{$t(`offerings.resource.kind_${kind}`)}</option>
+          {/each}
         </select>
       </label>
 
@@ -290,6 +309,7 @@
         <button
           class="w-full py-2.5 bg-gradient-to-r from-barbi to-mpink text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
           onclick={han}
+          disabled={uploading}
         >
           {$t('offerings.resource.submit_one')}
         </button>

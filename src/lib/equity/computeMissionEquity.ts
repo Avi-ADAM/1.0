@@ -470,7 +470,7 @@ export interface RawResourceTerms {
   price?: number | null;
   /** Quantity ("how many"). */
   hm?: number | null;
-  /** 'total' | 'perUnit' | 'monthly' | 'yearly' | 'rent'. */
+  /** 'total' | 'perUnit' | 'daily' | 'monthly' | 'yearly' | 'rent'. */
   kindOf?: string | null;
   recurring?: boolean | null;
   /** Every N months (or years for `kindOf: 'yearly'`). */

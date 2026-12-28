@@ -5,12 +5,14 @@
  * (PLAN_VALUE_LEDGER V2ב), so the card and the books must never compute it apart.
  */
 
+import { isTimed } from './kinds';
+
 const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 export type ResourceTerms = {
-  /** total | rent | perUnit | monthly | yearly; anything else counts as a whole price */
+  /** total | rent | perUnit | daily | monthly | yearly; anything else counts as a whole price */
   kindOf?: string | null;
-  /** for one unit (per month / per year when it is counted so), or the whole value */
+  /** for one unit (per day / month / year when it is counted so), or the whole value */
   price: number;
   units?: number | null;
   start?: string | null;
@@ -37,22 +39,27 @@ function calendarMonths(from: Date, to: Date): number {
   return whole + (to.getTime() - reached) / (monthsLater(from, whole + 1) - reached);
 }
 
-/** How many months or years a time-bound resource is given for; null when it is not, or its dates are missing. */
+/**
+ * How many days, months or years a time-bound resource is given for; null when it is not,
+ * or its dates are missing. Days are counted as nights are, the 5th to the 7th is two, and
+ * a day that ends where it began is one.
+ */
 export function resourcePeriods(t: Pick<ResourceTerms, 'kindOf' | 'start' | 'end'>): number | null {
-  if ((t.kindOf !== 'monthly' && t.kindOf !== 'yearly') || !t.start || !t.end) return null;
+  if (!isTimed(t.kindOf) || !t.start || !t.end) return null;
   const [from, to] = [wholeDay(t.start), wholeDay(t.end)];
   if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return null;
+  if (t.kindOf === 'daily') return to < from ? 0 : Math.max(1, Math.round((to.getTime() - from.getTime()) / MS_PER_DAY));
   if (to <= from) return 0;
   return calendarMonths(from, to) / (t.kindOf === 'yearly' ? 12 : 1);
 }
 
 /** The kinds whose price is for one unit, so how many there are changes the value. */
 export const countsUnits = (kindOf: string | null | undefined): boolean =>
-  kindOf === 'perUnit' || kindOf === 'monthly' || kindOf === 'yearly';
+  kindOf === 'perUnit' || isTimed(kindOf);
 
 /**
- * How many units the price is multiplied by. By the unit, none is nothing. By the month
- * or the year a missing or zero count is one: most of those rows were never asked.
+ * How many units the price is multiplied by. By the unit, none is nothing. By the day,
+ * the month or the year a missing or zero count is one: most of those rows were never asked.
  */
 export function resourceUnits(t: Pick<ResourceTerms, 'kindOf' | 'units'>): number {
   if (!countsUnits(t.kindOf)) return 1;
@@ -60,11 +67,11 @@ export function resourceUnits(t: Pick<ResourceTerms, 'kindOf' | 'units'>): numbe
   return units > 0 ? units : t.kindOf === 'perUnit' ? 0 : 1;
 }
 
-/** One month or year of all the units; for a resource not counted by time, the whole of it. */
+/** One day, month or year of all the units; for a resource not counted by time, the whole of it. */
 export const cycleValue = (t: Pick<ResourceTerms, 'kindOf' | 'price' | 'units'>): number =>
   (Number(t.price) || 0) * resourceUnits(t);
 
-/** Price × units × months or years, each only where the kind counts it. */
+/** Price × units × days, months or years, each only where the kind counts it. */
 export const resourceValue = (t: ResourceTerms): number => cycleValue(t) * (resourcePeriods(t) ?? 1);
 
 type Fields = Record<string, any> | null | undefined;
@@ -140,12 +147,15 @@ export function applicationTerms(from: {
   const p = from.pmash ?? {};
   const last = roundTerms(from.round ?? lastRound(p.askm?.data?.attributes?.nego_mashes?.data));
   const countered = 'easy' in last || 'price' in last;
+  const kindOf = first(last.kindOf, p.kindOf, sp.kindOf, 'total');
+  // By the day, the giver's own dates say when it is free, not for how many days it was asked.
+  const free = kindOf === 'daily' ? {} : { start: sp.sdate, end: sp.fdate };
   return {
-    kindOf: first(last.kindOf, p.kindOf, sp.kindOf, 'total'),
+    kindOf,
     price: countered ? standingPrice({ ...p, ...last }) : standingPrice(p) || Number(sp.myp) || Number(sp.price) || 0,
     units: Number(first(last.hm, p.hm, sp.unit, 1)),
-    start: first(last.sqadualed, p.sqadualed, sp.sdate),
-    end: first(last.sqadualedf, p.sqadualedf, sp.fdate)
+    start: first(last.sqadualed, p.sqadualed, free.start),
+    end: first(last.sqadualedf, p.sqadualedf, free.end)
   };
 }
 

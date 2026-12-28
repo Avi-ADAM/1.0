@@ -7,11 +7,13 @@
     "kind": "Tipo de precio",
     "kind_total": "Coste único",
     "kind_monthly": "Mensual",
+    "kind_daily": "Por día / noche",
     "kind_yearly": "Anual",
     "kind_perUnit": "Por unidad",
     "kind_rent": "Alquiler por plazo fijo",
     "price": "Valor monetario",
     "per_month": "al mes",
+    "per_day": "al día / por noche",
     "per_year": "al año",
     "per_period": "por todo el periodo",
     "per_unit": "por unidad",
@@ -239,6 +241,7 @@
     "from_cv_hint": "Pulsa para indicar cómo se comparte, su precio y a quién se ofrece",
     "mode_once": "Una vez",
     "mode_recurring": "Permanente",
+    "mode_daily": "Por días",
     "mode_period": "Por un periodo",
     "unlinked": "sin tipo de recurso",
     "unlinked_hint": "Este recurso se creó sin tipo de recurso, así que una rikma que lo busque no puede encontrarlo. Quítalo y añádelo de nuevo desde la lista.",
@@ -291,5 +294,19 @@
     "doneBody": "El producto existe, y publicar de nuevo no creará otro.",
     "doneOpen": "Ir a la página del producto",
     "doneBack": "Volver a mi perfil"
+  },
+  "pictures": {
+    "title": "Fotos",
+    "hint": "Una foto principal y hasta {{count}} más. Opcional.",
+    "full": "Puedes añadir una foto principal y hasta {{count}} más.",
+    "badType": "Este archivo no es una imagen.",
+    "failed": "La foto no se subió. Inténtalo de nuevo.",
+    "alt": "Foto {{number}}",
+    "main": "Principal",
+    "makeMain": "Usar como foto principal",
+    "remove": "Quitar la foto",
+    "uploading": "Subiendo…",
+    "addMain": "Foto principal",
+    "addMore": "Otra foto"
   }
 }

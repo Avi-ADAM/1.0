@@ -196,7 +196,7 @@ async function readLines(exec: Exec, productId: string): Promise<StoredLines> {
   return { processId: a.process?.data?.id ? String(a.process.data.id) : null, isDeal: a.ratson?.data?.id != null, missions, resources };
 }
 
-const RESOURCE_KINDS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'] as const;
+const RESOURCE_KINDS = ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent'] as const;
 const LINE_MODES = ['createNew', 'consumeExisting'] as const;
 
 /** The new mission, open in the rikma, with the record a decided proposal leaves. */

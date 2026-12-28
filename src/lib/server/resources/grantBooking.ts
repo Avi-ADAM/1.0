@@ -28,11 +28,12 @@ export interface GrantTerms {
 /**
  * The range a grant occupies, and how many units of it.
  *
- * Three shapes, and the defaults matter more than the arithmetic:
+ * Four shapes, and the defaults matter more than the arithmetic:
  *
  *  - **dated** (`rent`, or anything with `sqadualed`): exactly that window.
  *  - **recurring with no end**: open-ended. A monthly resource runs until
  *    somebody closes it, and pretending it ends in a year would quietly free it.
+ *  - **daily with no later end**: one day. It comes back the day after.
  *  - **`total`**: open-ended too, because a consumable never comes back. This
  *    is the conservative reading — the same one `deriveAvailability` takes.
  *
@@ -50,12 +51,13 @@ export function grantRange(terms: GrantTerms, now: Date = new Date()): Range {
       return { start: startOk, end };
     }
   }
+  if (terms.kindOf === 'daily') return { start: startOk, end: new Date(startOk.getTime() + 24 * 60 * 60 * 1000) };
   return { start: startOk, end: null };
 }
 
-/** Units taken. `perUnit` uses `hm`; everything else takes one. */
+/** Units taken. `perUnit` and `daily` (three rooms a night) use `hm`; everything else takes one. */
 export function grantQuantity(terms: GrantTerms): number {
-  if (terms.kindOf !== 'perUnit') return 1;
+  if (terms.kindOf !== 'perUnit' && terms.kindOf !== 'daily') return 1;
   const n = Number(terms.hm);
   return Number.isFinite(n) && n > 0 ? n : 1;
 }

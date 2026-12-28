@@ -475,6 +475,7 @@
     "kinds": {
       "total": "تكلفة لمرة واحدة",
       "monthly": "شهري",
+      "daily": "يومي / لليلة",
       "yearly": "سنوي",
       "perUnit": "للوحدة",
       "rent": "إيجار"
@@ -495,13 +496,14 @@
       "fromTemplate": "مرتبط بمورد معروف — سنعرضه على من يملكه.",
       "step2Sub": "السعر التقديري، وكم يساوي المورد في حساب الريكما.",
       "step3Sub": "بدون موقع، يمكن أن يأتي المورد من أي مكان.",
-      "step3SubDates": "المورد الشهري أو السنوي يحتاج إلى تاريخ بدء.",
+      "step3SubDates": "المورد اليومي أو الشهري أو السنوي يحتاج إلى تاريخ بدء.",
       "everyMonth": "{{price}} كل شهر",
       "everyNMonths": "{{price}} كل {{count}} أشهر",
       "everyYear": "{{price}} كل سنة",
       "everyNYears": "{{price}} كل {{count}} سنوات",
       "formulaUnits": "{{price}} × {{count}} وحدات",
       "formulaMonths": "{{price}} × {{count}} أشهر",
+      "formulaDays": "{{price}} × {{count}} أيام/ليالٍ",
       "formulaYears": "{{price}} × {{count}} سنوات",
       "upTo": "حتى {{value}}",
       "rikmaValue": "القيمة في الريكما: {{value}}",

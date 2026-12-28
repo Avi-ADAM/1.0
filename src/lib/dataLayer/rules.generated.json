@@ -508,7 +508,7 @@
   },
   "api::mashaabim.mashaabim": {
     "name": {"r":1,"u":1},
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]},
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]},
     "projects": {"k":"manyToMany","b":1,"inv":"mashaabim_order"},
     "users_permissions_users": {"k":"manyToMany","b":1,"inv":"mashaabim_order"},
     "pmashes": {"k":"oneToMany","b":1},
@@ -523,7 +523,7 @@
   "api::mashabetahalich.mashabetahalich": {
     "timers": {"k":"oneToMany","b":1},
     "matanot_recipe_resources": {"k":"oneToMany","b":1},
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]},
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]},
     "unit": {"e":["hour","unit","day","week","month","year"]},
     "currency": {"k":"manyToOne","b":1,"inv":"mashabetahalich_order"},
     "status_mashab": {"e":["draft","active","paused","closed","cancelled"]},
@@ -563,7 +563,7 @@
     "matanot": {"k":"manyToOne","b":1,"inv":"matanot_recipe_resource_order"},
     "pmash": {"k":"manyToOne","b":1,"inv":"matanot_recipe_resource_order"},
     "mashabetahalich": {"k":"manyToOne","b":1,"inv":"matanot_recipe_resource_order"},
-    "kindOf": {"e":["monthly","perUnit","rent","total","yearly"]},
+    "kindOf": {"e":["daily","monthly","perUnit","rent","total","yearly"]},
     "mode": {"e":["createNew","consumeExisting","reuseSp"]},
     "assignedMember": {"k":"manyToOne","b":1,"inv":"matanot_recipe_resource_order"},
     "nego": {"k":"manyToOne","b":1,"inv":"matanot_recipe_resource_order"},
@@ -729,7 +729,7 @@
     "sale": {"k":"manyToOne","b":1,"inv":"monter_order"}
   },
   "api::nego-mash.nego-mash": {
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]},
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]},
     "isOriginal": {"d":false},
     "pmash": {"k":"manyToOne","b":1,"inv":"nego_mash_order"},
     "users_permissions_user": {"k":"manyToOne","b":1,"inv":"nego_mash_order"},
@@ -790,7 +790,7 @@
   },
   "api::open-mashaabim.open-mashaabim": {
     "project": {"k":"manyToOne","b":1,"inv":"open_mashaabim_order"},
-    "kindOf": {"e":["total","perUnit","rent","monthly","yearly"]},
+    "kindOf": {"e":["total","perUnit","rent","daily","monthly","yearly"]},
     "archived": {"d":false},
     "pmash": {"k":"oneToOne","b":1},
     "sps": {"k":"oneToMany","b":1},
@@ -1008,7 +1008,7 @@
   },
   "api::pmash.pmash": {
     "project": {"k":"manyToOne","b":1,"inv":"pmash_order"},
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]},
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]},
     "hm": {"d":1},
     "mashaabim": {"k":"manyToOne","b":1,"inv":"pmash_order"},
     "archived": {"d":false,"r":1},
@@ -1315,7 +1315,7 @@
     "decision": {"k":"oneToOne","b":1}
   },
   "api::rikmash.rikmash": {
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]},
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]},
     "project": {"k":"manyToOne","b":1,"inv":"rikmash_order"},
     "users_permissions_user": {"k":"manyToOne","b":1,"inv":"rikmash_order"},
     "sp": {"k":"oneToOne","b":1},
@@ -1530,7 +1530,7 @@
     "users_permissions_user": {"k":"manyToOne","b":1,"inv":"sp_order"},
     "project": {"k":"manyToOne","b":1,"inv":"sp_order"},
     "panui": {"d":true},
-    "kindOf": {"e":["monthly","yearly","rent","perUnit","total"]},
+    "kindOf": {"e":["daily","monthly","yearly","rent","perUnit","total"]},
     "yat": {"k":"manyToOne","b":1,"inv":"sp_order"},
     "mode": {"k":"manyToOne","b":1,"inv":"sp_order"},
     "archived": {"d":false,"r":1},
@@ -1773,7 +1773,7 @@
   "desision.negoarch": {
     "mode": {"e":["archive","keep"]},
     "proposedBy": {"k":"oneToOne"},
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]},
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]},
     "hoursOutcome": {"e":["credit","waive","transfer","endOfCycle"]},
     "transferTo": {"k":"oneToOne"},
     "shiftsMin": {"min":0},
@@ -1781,7 +1781,7 @@
     "howMany": {"min":1}
   },
   "desision.negom": {
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]}
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]}
   },
   "desision.negopromo": {
     "mode": {"e":["propose","end"]},
@@ -1817,7 +1817,7 @@
     "missions": {"k":"oneToMany"}
   },
   "new.extracted-resources": {
-    "kindOf": {"e":["monthly","yearly","total","unlimited"]},
+    "kindOf": {"e":["daily","monthly","yearly","total","unlimited"]},
     "importance": {"e":["must","nice"]},
     "mashaabims": {"k":"oneToMany"}
   },
@@ -1840,7 +1840,7 @@
     "isOriginal": {"d":false}
   },
   "new.negom": {
-    "kindOf": {"e":["monthly","yearly","perUnit","rent"]}
+    "kindOf": {"e":["daily","monthly","yearly","perUnit","rent"]}
   },
   "new.seen": {
     "users_permissions_user": {"k":"oneToOne"},
@@ -2021,7 +2021,7 @@
     "finnished_mission": {"k":"oneToOne"}
   },
   "projects.negom": {
-    "kindOf": {"e":["total","monthly","yearly","perUnit","rent"]}
+    "kindOf": {"e":["total","daily","monthly","yearly","perUnit","rent"]}
   },
   "projects.pendmnego": {
     "users_permissions_user": {"k":"oneToOne"},

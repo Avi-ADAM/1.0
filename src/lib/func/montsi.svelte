@@ -44,7 +44,7 @@
    * @param {boolean} [_fromIOs] kept for backward compatibility
    */
   export function montsi(moy, beg, end, _fromIOs) {
-    if (moy !== 'monthly' && moy !== 'yearly' && moy !== 'rent') {
+    if (moy !== 'daily' && moy !== 'monthly' && moy !== 'yearly' && moy !== 'rent') {
       return 1;
     }
 
@@ -55,7 +55,7 @@
       return 1;
     }
 
-    const unit = moy === 'yearly' ? 'years' : 'months';
+    const unit = moy === 'yearly' ? 'years' : moy === 'daily' ? 'days' : 'months';
     const diff = finish.diff(start, unit, true);
 
     if (!Number.isFinite(diff) || diff <= 0) {

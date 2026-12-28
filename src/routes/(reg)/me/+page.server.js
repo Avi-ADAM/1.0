@@ -6,7 +6,7 @@ import { summarizeRatsonNodes, withNoticeUpdates } from '$lib/concierge/summary.
 import { loadWishNotices } from '$lib/server/concierge/notices';
 import { rtKey } from '$lib/realtime/scopes.js';
 import { loadProductDraftPage } from '$lib/server/prefill/productDraftPage';
-import { localizeVocabRows } from '$lib/server/translation/vocabMap.js';
+import { localizeVocabRows, vocabFor } from '$lib/server/translation/vocabMap.js';
 
 const DEFAULT_PIC =
   'https://res.cloudinary.com/love1/image/upload/v1653053361/image_s1syn2.png';
@@ -97,6 +97,9 @@ export async function load({ locals, fetch, depends, url }) {
       })
     );
 
+    // Their resources carry the names of catalog templates; the rest is their own words.
+    const vocab = await vocabFor({ names: (meData.sps?.data ?? []).map((s) => s.attributes?.name ?? '') }, lang, fetch);
+
     // selected2 scratch arrays the Edit component expects
     for (const key of ['skills', 'tafkidims', 'sps', 'vallues', 'work_ways']) {
       if (meData[key]?.data && meData[key].data.selected2 === undefined) {
@@ -111,6 +114,7 @@ export async function load({ locals, fetch, depends, url }) {
       uid,
       lang,
       meData,
+      vocab,
       picLink,
       avatarSmall,
       total: meData.hervachti ?? 0,

@@ -21,6 +21,8 @@ import {
 import { storePendingInvite } from '$lib/server/invites/pendingInvites.js';
 import { restimeLabel, voteUrl } from './actionUtils.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
+import { findVocabByName } from '$lib/server/translation/vocabMap.js';
 import { ENTRY_CURRENCY_PARAM, entryFields, normalizeEntry } from '$lib/server/money/normalizeEntry.js';
 import { resolveRecurringPlan, cycleWindowIso } from '$lib/recurring/recurringPlan.js';
 import {
@@ -83,6 +85,9 @@ async function ensureMashaabim(
 
   const existingId = existing?.mashaabims?.data?.[0]?.id;
   if (existingId) return String(existingId);
+  // The same thing typed in another language.
+  const translated = await findVocabByName('name', input.name, fetchFn);
+  if (translated) return translated.id;
 
   const created = await gql(fetchFn, jwt, `
     mutation CreateMashaabim($data: MashaabimInput!) {
@@ -103,6 +108,7 @@ async function ensureMashaabim(
 
   const createdId = created?.createMashaabim?.data?.id;
   if (!createdId) throw new Error('Failed to create Mashaabim');
+  void warmVocab([input.name], fetchFn);
   return String(createdId);
 }
 
@@ -206,6 +212,10 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
 
   if ((kindOf === 'monthly' || kindOf === 'yearly') && !startDate) {
     throw new Error('Start date is required for monthly and yearly resources');
+  }
+  // By the day it is always for given dates; the last may be the first.
+  if (kindOf === 'daily' && (!startDate || !endDate)) {
+    throw new Error('Start and end dates are required for daily resources');
   }
   // Non-recurring monthly/yearly resources are priced over a fixed window and
   // still need an end date; recurring ones run until the user marks them done.
@@ -960,7 +970,7 @@ export const createResourceAction: ActionConfig = {
     kindOf: {
       type: 'string',
       required: false,
-      description: 'Type of value (total, monthly, yearly, perUnit, rent)'
+      description: 'Type of value (total, daily, monthly, yearly, perUnit)'
     },
     hm: {
       type: 'number',

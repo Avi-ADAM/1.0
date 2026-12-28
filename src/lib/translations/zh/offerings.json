@@ -6,11 +6,13 @@
     "kind": "计价方式",
     "kind_total": "一次性费用",
     "kind_monthly": "每月",
+    "kind_daily": "按天 / 按晚",
     "kind_yearly": "每年",
     "kind_perUnit": "按单位",
     "kind_rent": "固定期限租用",
     "price": "货币价值",
     "per_month": "每月",
+    "per_day": "每天 / 每晚",
     "per_year": "每年",
     "per_period": "整个期间",
     "per_unit": "每件",
@@ -238,6 +240,7 @@
     "from_cv_hint": "点按其中一项，填写共享方式、价格以及提供给谁",
     "mode_once": "一次性",
     "mode_recurring": "持续",
+    "mode_daily": "按天",
     "mode_period": "一段时间",
     "unlinked": "无资源类型",
     "unlinked_hint": "这项资源创建时没有资源类型，因此正在寻找它的里克玛找不到它。请移除后从列表中重新添加。",
@@ -290,5 +293,19 @@
     "doneBody": "产品已存在，再次发布不会创建另一个。",
     "doneOpen": "前往产品页面",
     "doneBack": "返回我的主页"
+  },
+  "pictures": {
+    "title": "图片",
+    "hint": "一张主图，最多再加 {{count}} 张。可不填。",
+    "full": "可以添加一张主图，最多再加 {{count}} 张。",
+    "badType": "此文件不是图片。",
+    "failed": "图片未上传成功，请重试。",
+    "alt": "图片 {{number}}",
+    "main": "主图",
+    "makeMain": "设为主图",
+    "remove": "移除图片",
+    "uploading": "正在上传…",
+    "addMain": "主图",
+    "addMore": "再加一张"
   }
 }

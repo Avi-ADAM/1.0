@@ -8,6 +8,11 @@ import coinDataUrl from '$lib/server/og/coin-128.png?inline';
  */
 
 const sendToSer = vi.fn();
+// The catalog's translations are off here, whatever the machine's own .env says.
+vi.mock('$lib/server/translation/config.js', async (original) => ({
+  ...(await original<typeof import('$lib/server/translation/config.js')>()),
+  readsCache: () => false
+}));
 vi.mock('$lib/send/sendToSer.js', () => ({ sendToSer: (...args: unknown[]) => sendToSer(...args) }));
 
 const { GET } = await import('./+server.js');

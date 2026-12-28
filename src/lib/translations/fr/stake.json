@@ -37,6 +37,7 @@
   "kind": {
     "total": "Valeur totale, ponctuelle",
     "monthly": "Par mois, pour une période",
+    "daily": "Par jour ou nuit, pour une période",
     "yearly": "Par an, pour une période",
     "perUnit": "Par unité",
     "rent": "Location, montant total"

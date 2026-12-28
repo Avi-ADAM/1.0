@@ -39,6 +39,8 @@
   const per = $derived(
     terms.kindOf === 'perUnit'
       ? $t('lev.cards.dowegeot.perUnit')
+      : terms.kindOf === 'daily'
+        ? $t('lev.cards.common.perDay')
       : terms.kindOf === 'monthly'
         ? $t('lev.cards.dowegeot.perMonth')
         : terms.kindOf === 'yearly'
@@ -47,7 +49,7 @@
   );
   const words = (count: number, one: string, many: string) =>
     count === 1 ? one : `${count.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${many}`;
-  /** What the price is multiplied by: units, months or years, or both. */
+  /** What the price is multiplied by: units, days, months or years, or both. */
   const counts = $derived.by(() => {
     const units = resourceUnits(terms);
     const list: string[] = [];
@@ -56,7 +58,9 @@
     }
     if (periods !== null) {
       list.push(
-        terms.kindOf === 'monthly'
+        terms.kindOf === 'daily'
+          ? words(periods, $t('lev.cards.common.oneDay'), $t('lev.cards.common.days'))
+        : terms.kindOf === 'monthly'
           ? words(periods, $t('lev.cards.voteCard.oneMonth'), $t('lev.cards.dowegeot.months'))
           : words(periods, $t('lev.cards.voteCard.oneYear'), $t('lev.cards.voteCard.years'))
       );

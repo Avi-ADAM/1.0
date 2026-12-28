@@ -6,11 +6,13 @@
     "kind": "Type de tarification",
     "kind_total": "Coût unique",
     "kind_monthly": "Mensuel",
+    "kind_daily": "Par jour / nuit",
     "kind_yearly": "Annuel",
     "kind_perUnit": "À l’unité",
     "kind_rent": "Location à durée déterminée",
     "price": "Valeur monétaire",
     "per_month": "par mois",
+    "per_day": "par jour / nuit",
     "per_year": "par an",
     "per_period": "pour toute la période",
     "per_unit": "par unité",
@@ -238,6 +240,7 @@
     "from_cv_hint": "Touchez-en un pour indiquer comment il est partagé, son prix et à qui il est proposé",
     "mode_once": "Ponctuel",
     "mode_recurring": "Continu",
+    "mode_daily": "À la journée",
     "mode_period": "Pour une période",
     "unlinked": "pas de type de ressource",
     "unlinked_hint": "Cette ressource a été créée sans type de ressource, donc une rikma qui la cherche ne peut pas la trouver. Retirez-la et ajoutez-la à nouveau depuis la liste.",
@@ -290,5 +293,19 @@
     "doneBody": "Le produit existe, et publier à nouveau n’en créera pas un autre.",
     "doneOpen": "Voir la page du produit",
     "doneBack": "Retour à mon profil"
+  },
+  "pictures": {
+    "title": "Photos",
+    "hint": "Une photo principale et jusqu’à {{count}} autres. Facultatif.",
+    "full": "Vous pouvez ajouter une photo principale et jusqu’à {{count}} autres.",
+    "badType": "Ce fichier n’est pas une image.",
+    "failed": "La photo n’a pas été envoyée. Réessayez.",
+    "alt": "Photo {{number}}",
+    "main": "Principale",
+    "makeMain": "En faire la photo principale",
+    "remove": "Retirer la photo",
+    "uploading": "Envoi…",
+    "addMain": "Photo principale",
+    "addMore": "Une autre photo"
   }
 }

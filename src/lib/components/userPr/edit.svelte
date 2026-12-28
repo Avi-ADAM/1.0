@@ -10,6 +10,7 @@
   });
   import Grow from '$lib/celim/icons/grow.svelte';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, localizeVocab, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
   // import AddSkil from './addSkil.svelte';
   import { skillsNew } from '../../stores/skillsNew.js';
   import SkillSelector from '../ui/SkillSelector.svelte';
@@ -52,14 +53,7 @@ console.log("skillslist",skillslist);
       try {
         const result = await executeAction('updateUserRelation', { kish, ids });
         if (!result.success) { error1 = result.error; g = false; return; }
-        let updatedList = result.data.attributes[kish].data;
-        if ($lang !== 'en') {
-          for (let i = 0; i < updatedList.length; i++) {
-            if (updatedList[i].attributes.localizations?.data?.length > 0) {
-              updatedList[i].attributes[valc] = updatedList[i].attributes.localizations.data[0].attributes[valc];
-            }
-          }
-        }
+        const updatedList = localizeVocab(result.data.attributes[kish].data, valc, $lang);
         addSl = false;
         yy = 0;
         onClose?.({ linkp, list: updatedList });
@@ -90,46 +84,14 @@ console.log("skillslist",skillslist);
               ? $ww
               : [];
     // Combine with current data to ensure we don't lose items already in sync
-    const sourceData = [...baseSource, ...data];
-    const nameField =
-      datan === 'skil'
-        ? 'skillName'
-        : datan === 'val'
-          ? 'valueName'
-          : datan === 'work'
-            ? 'workWayName'
-            : valc;
-
-    for (let j = 0; j < arra.length; j++) {
-      const searchName = arra[j];
-      let foundId = null;
-
-      for (let i = 0; i < sourceData.length; i++) {
-        if (!sourceData[i].attributes) continue;
-        let name = sourceData[i].attributes[nameField];
-        let heName = name;
-
-        // Check localizations if available (selector-backed catalogs carry he
-        // localizations, and the selectors emit the localized name in Hebrew)
-        if (
-          (datan === 'skil' || datan === 'val' || datan === 'taf' || datan === 'work') &&
-          sourceData[i].attributes.localizations?.data?.length > 0
-        ) {
-          heName =
-            sourceData[i].attributes.localizations.data[0].attributes[
-              nameField
-            ];
-        }
-
-        if (name === searchName || heName === searchName) {
-          foundId = sourceData[i].id;
-          break;
-        }
-      }
-
-      if (foundId) {
-        arr.push(foundId);
-      }
+    // Their own rows first: that is the order the chips were named in.
+    const own = new Set(data.map((d) => String(d.id)));
+    const sourceData = [...data, ...baseSource.filter((r) => !own.has(String(r.id)))];
+    // Each chip takes a row of its own: two rows can read the same in a language.
+    for (const text of arra) {
+      const free = sourceData.filter((r) => !arr.includes(r.id));
+      const row = findVocabRow(free, valc, text, $lang);
+      if (row) arr.push(row.id);
     }
     return arr;
   }
@@ -143,20 +105,18 @@ console.log("skillslist",skillslist);
     return res;
   };
 
-  // Resolved catalog objects keep the DEFAULT-locale name in their name field
-  // (Hebrew lives only in `localizations`). When displaying in Hebrew we must
-  // surface the localized name in the display field too — otherwise the tiles
-  // and the re-seeded dropdown labels show English, and the English label then
-  // makes find_id resolve a re-picked Hebrew item to the same id (collapsing
-  // the list). Shallow-copy so the shared store is never mutated.
-  function localizeObjects(objs, nameField) {
-    if ($lang !== 'he') return objs;
-    return objs.map((o) => {
-      const loc = o?.attributes?.localizations?.data?.[0]?.attributes?.[nameField];
-      return loc
-        ? { ...o, attributes: { ...o.attributes, [nameField]: loc } }
-        : o;
-    });
+  /** What to show for one row. A resource is the member's own, named like the template it came from. */
+  const shown = (row) =>
+    datan === 'mash' ? vocabName(row.attributes[valc], $lang) : vocabLabel(row, valc, $lang);
+
+  /** The chips for the rows there are, one distinct text for each. */
+  function chipsOf(rows) {
+    const out = [];
+    for (const row of rows) {
+      const label = shown(row);
+      out.push(out.includes(label) ? (row.attributes.baseName ?? row.attributes[valc]) : label);
+    }
+    return out;
   }
 
   function min(id, nj) {
@@ -339,28 +299,21 @@ console.log("skillslist",skillslist);
   let addR = $state(false);
   let addW = $state(false);
 
+  /** The language the chips are written in. */
+  let chipsLang = '';
   $effect(() => {
-    if (
-      data &&
-      (data.selected2 === undefined ||
-        (data.length > 0 && data.selected2.length === 0))
-    ) {
-      if ((datan === 'skil' || datan === 'taf' || datan === 'work') && data.length > 0) {
-        data.selected2 = data.map(
-          (d) =>
-            d.attributes[valc] ||
-            d.attributes.skillName ||
-            d.attributes.roleDescription ||
-            d.attributes.workWayName
-        );
-      } else if (datan === 'val' && data.length > 0) {
-        data.selected2 = data.map(
-          (d) => d.attributes[valc] || d.attributes.valueName
-        );
-      } else if (data.selected2 === undefined) {
-        data.selected2 = [];
-      }
+    if (!data) return;
+    // Resources have no chips to pick from.
+    if (datan === 'mash') {
+      if (data.selected2 === undefined) data.selected2 = [];
+      return;
     }
+    const unset =
+      data.selected2 === undefined || (data.length > 0 && data.selected2.length === 0);
+    // The reader switched language: the same rows, named again.
+    if (!unset && chipsLang === $lang) return;
+    chipsLang = $lang;
+    data.selected2 = chipsOf(data);
   });
 
   $effect(() => {
@@ -379,9 +332,10 @@ console.log("skillslist",skillslist);
             [...$valluesStore, ...data].map((item) => [String(item.id), item])
           ).values()
         );
-        const objects = localizeObjects(
+        const objects = localizeVocab(
           filterByReference(deduplicatedSource, ids),
-          valc
+          valc,
+          $lang
         );
         onAdd?.({
           data: objects,
@@ -416,9 +370,10 @@ console.log("skillslist",skillslist);
             [...$skil, ...data].map((item) => [String(item.id), item])
           ).values()
         );
-        const objects = localizeObjects(
+        const objects = localizeVocab(
           filterByReference(deduplicatedSource, ids),
-          valc
+          valc,
+          $lang
         );
         onAdd?.({
           data: objects,
@@ -446,9 +401,10 @@ console.log("skillslist",skillslist);
             [...$role, ...data].map((item) => [String(item.id), item])
           ).values()
         );
-        const objects = localizeObjects(
+        const objects = localizeVocab(
           filterByReference(deduplicatedSource, ids),
-          valc
+          valc,
+          $lang
         );
         onAdd?.({
           data: objects,
@@ -476,9 +432,10 @@ console.log("skillslist",skillslist);
             [...$ww, ...data].map((item) => [String(item.id), item])
           ).values()
         );
-        const objects = localizeObjects(
+        const objects = localizeVocab(
           filterByReference(deduplicatedSource, ids),
-          valc
+          valc,
+          $lang
         );
         onAdd?.({
           data: objects,
@@ -535,7 +492,7 @@ console.log("skillslist",skillslist);
               gr={datan === 'mash' && dat.attributes.panui === false
                 ? true
                 : false}
-              word={dat.attributes[valc]}
+              word={shown(dat)}
             />
           </p>{/each}
       </div>
@@ -607,13 +564,13 @@ console.log("skillslist",skillslist);
                   gr={datan === 'mash' && da.attributes.panui === false
                     ? true
                     : false}
-                  word={da.attributes[valc]}
+                  word={shown(da)}
                 >
                   {#if da.attributes.panui != false}
                     <button
                       class="text-barbi hover:text-red-700"
                       title={$t('pages.editPic.less')}
-                      onclick={() => min(da.id, da.attributes[valc])}
+                      onclick={() => min(da.id, shown(da))}
                       aria-label={$t('pages.editPic.less')}
                       ><svg style="width:17px;height:17px" viewBox="0 0 24 24">
                         <path
@@ -659,7 +616,7 @@ console.log("skillslist",skillslist);
                 <div
                   class="text-center text-sm text-lturk md:text-xl"
                   title={$t('pages.editPic.less')}
-                  onclick={() => min(da.id, da.attributes[valc])}
+                  onclick={() => min(da.id, shown(da))}
                 >
                   <Tile
                     big={width > 640}
@@ -670,7 +627,7 @@ console.log("skillslist",skillslist);
                     gr={datan === 'mash' && da.attributes.panui === false
                       ? true
                       : false}
-                    word={da.attributes[valc]}
+                    word={shown(da)}
                   />
                 </div>
               {/if}

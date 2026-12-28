@@ -23,5 +23,11 @@
   "summary_no_point": "Aucun point choisi pour l’instant",
   "error_no_geo": "La géolocalisation du navigateur n’est pas disponible.",
   "error_geo_failed": "Impossible d’obtenir la position depuis le navigateur.",
-  "error_map_failed": "Impossible de charger la carte. Vous pouvez quand même saisir le lieu à la main."
+  "error_map_failed": "Impossible de charger la carte. Vous pouvez quand même saisir le lieu à la main.",
+  "own_label": "Ma zone",
+  "own_helper": "Placez un point sur la carte ou appuyez sur « Ma position », puis choisissez la distance qui vous convient.",
+  "own_placeholder": "ex. région de Lyon, Marseille",
+  "own_unsaved": "Localisation modifiée, pas encore enregistrée",
+  "own_save": "Enregistrer la localisation",
+  "own_saved": "Localisation enregistrée"
 }

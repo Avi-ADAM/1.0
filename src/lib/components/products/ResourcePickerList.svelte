@@ -1,7 +1,8 @@
 <script lang="ts">
   import { nameOf } from '$lib/translation/memberName';
   import Money from '$lib/components/money/Money.svelte';
-  import { t } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
+  import { vocabLabel } from '$lib/translation/vocab.svelte';
   import ResourceDetailsModal from './ResourceDetailsModal.svelte';
   import CostShapePicker from './CostShapePicker.svelte';
   import type {
@@ -44,6 +45,7 @@
     good: 'good',
     subscription: 'subscription',
     perUnit: 'good',
+    daily: 'service',
     monthly: 'subscription',
     yearly: 'subscription',
     total: 'good',
@@ -54,9 +56,10 @@
   function hydrateFromTemplate(i: number, value: string) {
     const v = value.trim().toLocaleLowerCase();
     if (!v) return;
-    const template = resourceTemplates.find(
-      (m) => (m.attributes.name ?? '').trim().toLocaleLowerCase() === v
-    );
+    const same = (name: string | null | undefined) => (name ?? '').trim().toLocaleLowerCase() === v;
+    const template =
+      resourceTemplates.find((m) => same(vocabLabel(m, 'name', $locale))) ??
+      resourceTemplates.find((m) => same(m.attributes.name));
     if (!template) return;
     const attrs = template.attributes;
     const descripPlain = (attrs.descrip ?? '').replace(/<[^>]*>/g, ' ').trim();
@@ -75,7 +78,7 @@
       };
       return {
         ...r,
-        name: attrs.name ?? r.name,
+        name: vocabLabel(template, 'name', $locale) || r.name,
         pricePerUnit: r.pricePerUnit || attrs.price || 0,
         kindOf: mappedKind ?? r.kindOf,
         notes: r.notes || descripPlain,
@@ -363,7 +366,7 @@
   {#if resourceTemplates.length > 0}
     <datalist id="compose-resource-name-options">
       {#each resourceTemplates as template (template.id)}
-        <option value={template.attributes.name}></option>
+        <option value={vocabLabel(template, 'name', $locale)}></option>
       {/each}
     </datalist>
   {/if}

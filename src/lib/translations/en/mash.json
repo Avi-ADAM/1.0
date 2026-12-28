@@ -4,6 +4,7 @@
   "total": "one time",
   "perUnit": "per unit",
   "monthly": "monthly",
+  "daily": "per day / night",
   "yearly": "yearly",
   "rent": "rent",
   "linkto": "link to price qwoth",

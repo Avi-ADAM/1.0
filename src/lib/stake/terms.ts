@@ -8,20 +8,21 @@
  * Decision's existing `negoarch` component with `mode: 'keep'`.
  */
 
+import { RESOURCE_KINDS, isTimed, type ResourceKind } from '$lib/resources/kinds';
 import { resourceValue } from '$lib/resources/value';
 
-export const STAKE_KINDS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'] as const;
-export type StakeKindOf = (typeof STAKE_KINDS)[number];
+export const STAKE_KINDS = RESOURCE_KINDS;
+export type StakeKindOf = ResourceKind;
 
 export type StakeTerms = {
   name: string;
   descrip?: string | null;
   kindOf: StakeKindOf;
-  /** Price — of one unit, per month / per year when counted so; the whole value for `total` and `rent`. */
+  /** Price — of one unit, per day / month / year when counted so; the whole value for `total` and `rent`. */
   price: number;
-  /** Quantity. Required for `perUnit`; none is one for `monthly` and `yearly`. */
+  /** Quantity. Required for `perUnit`; none is one for `daily`, `monthly` and `yearly`. */
   hm?: number | null;
-  /** Period, for `monthly` and `yearly`. */
+  /** Period, for `daily`, `monthly` and `yearly`. */
   start?: string | null;
   end?: string | null;
 };
@@ -55,9 +56,11 @@ export function stakeTermsProblem(t: StakeTerms): string | null {
   if (!t.name) return 'nameRequired';
   if (!(t.price > 0)) return 'priceRequired';
   if (t.kindOf === 'perUnit' && !(Number(t.hm) > 0)) return 'quantityRequired';
-  if (t.kindOf === 'monthly' || t.kindOf === 'yearly') {
+  if (isTimed(t.kindOf)) {
     if (!t.start || !t.end) return 'periodRequired';
-    if (new Date(t.end).getTime() <= new Date(t.start).getTime()) return 'periodOrder';
+    // One day may start and end on the same date.
+    const length = new Date(t.end).getTime() - new Date(t.start).getTime();
+    if (t.kindOf === 'daily' ? length < 0 : length <= 0) return 'periodOrder';
   }
   return null;
 }

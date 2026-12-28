@@ -23,5 +23,11 @@
   "summary_no_point": "No point selected yet",
   "error_no_geo": "Browser geolocation is not available.",
   "error_geo_failed": "Could not get location from browser.",
-  "error_map_failed": "Could not load map. You can still fill in the location manually."
+  "error_map_failed": "Could not load map. You can still fill in the location manually.",
+  "own_label": "My area",
+  "own_helper": "Mark a point on the map or press “My location”, and choose how far suits you.",
+  "own_placeholder": "e.g. Tel Aviv area, Haifa",
+  "own_unsaved": "Location changed, not saved yet",
+  "own_save": "Save location",
+  "own_saved": "Location saved"
 }

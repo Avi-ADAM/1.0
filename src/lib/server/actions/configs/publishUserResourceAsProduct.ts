@@ -19,12 +19,14 @@ import { actionTranslator, moderationReasons } from '../actionErrors.js';
 import { screenLabel } from '../../vocab/moderation.js';
 import { ensurePersonalRikmaFor } from './ensurePersonalRikma.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
+import { pictureIds } from '$lib/resources/pictures';
 
 const SCOPES = ['rikma', 'customers', 'both'] as const;
 type OfferScope = (typeof SCOPES)[number];
 
 /** Sp pricing kinds → Matanot sale kinds (recurrence semantics). */
 const KINDOF_MAP: Record<string, string> = {
+  daily: 'daily',
   monthly: 'monthly',
   rent: 'monthly',
   yearly: 'yearly',
@@ -85,7 +87,10 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
 
     const kindOf = KINDOF_MAP[String(sp.kindOf ?? '')] ?? 'total';
     const quant = sp.unit != null ? Number(sp.unit) : null;
-    const picId = sp.pics?.data?.[0]?.id ? String(sp.pics.data[0].id) : null;
+    // The main picture is the product's cover. A resource with none leaves the product's
+    // own as they are: those may have been added in the shop.
+    const pics = pictureIds((sp.pics?.data ?? []).map((p: any) => p?.id));
+    const pictures = pics.length ? { pic: pics[0], pics } : {};
     const location = sp.location
       ? {
           lat: sp.location.lat ?? null,
@@ -108,7 +113,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
           price,
           quant,
           kindOf,
-          location
+          location,
+          ...pictures
         },
         ctx.jwt,
         ctx.fetch
@@ -124,7 +130,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
           price,
           quant,
           kindOf,
-          pic: picId,
+          ...pictures,
           location,
           publishedAt: new Date().toISOString()
         },

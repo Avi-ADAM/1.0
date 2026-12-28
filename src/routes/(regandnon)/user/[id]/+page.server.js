@@ -61,7 +61,10 @@ export const load = async ({ locals, params, fetch, depends }) => {
     tok: tok == false ? false : true,
     userData,
     // Skills, roles, values and work-ways in the reader's language, for the first render.
-    vocab: await vocabFor({ source: userData }, lang, fetch),
+    // Their resources carry the names of catalog templates.
+    vocab: await vocabFor(
+      { source: userData, names: (userData?.attributes?.sps?.data ?? []).map((s) => s.attributes?.name ?? '') },
+      lang, fetch),
     isRegisteredUser,
     storefront: await fetchStorefront(userId, tok, fetch),
   };

@@ -11,14 +11,15 @@
  * multiply both by the units and by the number of cycles between the two scheduled dates.
  */
 
+import { isTimed } from './kinds';
 import { resourcePeriods, resourceUnits, resourceValue } from './value';
 
 export type OpenResourceTotals = {
   kind: string | null;
-  /** Cycles between the scheduled dates — months for `monthly`, years for `yearly`. */
+  /** Cycles between the scheduled dates — days for `daily`, months for `monthly`, years for `yearly`. */
   cycles: number | null;
-  cycleUnit: 'monthly' | 'yearly' | null;
-  /** Units, for `perUnit`; for `monthly` / `yearly` when there is more than one. */
+  cycleUnit: 'daily' | 'monthly' | 'yearly' | null;
+  /** Units, for `perUnit`; for `daily` / `monthly` / `yearly` when there is more than one. */
   quantity: number | null;
   price: number | null;
   maxPrice: number | null;
@@ -51,7 +52,7 @@ export function openResourceTotals(attrs: ResourceAttrs): OpenResourceTotals {
   const terms = { kindOf: kind, units: quantity, start: attrs?.sqadualed, end: attrs?.sqadualedf };
   const worth = (each: number | null): number | null => (each === null ? null : resourceValue({ ...terms, price: each }));
 
-  if (kind === 'monthly' || kind === 'yearly') {
+  if (isTimed(kind)) {
     const cycles = resourcePeriods(terms);
     const units = resourceUnits(terms);
     return {

@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import moment from 'moment';
+  import { resourceValue } from '$lib/resources/value';
   import { isRtl, t } from '$lib/translations';
   import { lang } from '$lib/stores/lang.js';
   import Money from '$lib/components/money/Money.svelte';
@@ -10,6 +11,7 @@
   function formatKindOf(kind) {
     if (kind === 'total') return $t('mash.total');
     if (kind === 'perUnit') return $t('mash.perUnit');
+    if (kind === 'daily') return $t('mash.daily');
     if (kind === 'monthly') return $t('mash.monthly');
     if (kind === 'yearly') return $t('mash.yearly');
     if (kind === 'rent') return $t('mash.rent');
@@ -71,6 +73,17 @@
         meData[i].totaltotal = (
           meData[i].years * meData[i].attributes.easy
         ).toFixed(2);
+      } else if (meData[i].attributes.kindOf === 'daily') {
+        const a = meData[i].attributes;
+        const terms = { kindOf: 'daily', units: a.hm, start: a.sqadualed, end: a.sqadualedf };
+        ky = true;
+        meData[i].ky = true;
+        meData[i].y = false;
+        meData[i].m = false;
+        meData[i].r = false;
+        meData[i].kc = false;
+        meData[i].total = resourceValue({ ...terms, price: Number(a.price) || 0 });
+        meData[i].totaltotal = resourceValue({ ...terms, price: Number(a.easy) || 0 });
       } else if (meData[i].attributes.kindOf === 'rent') {
         meData[i].y = false;
         ky = true;

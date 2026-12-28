@@ -63,6 +63,8 @@ function resourceKindLabel(kind: unknown, t: TranslateFn): string {
       return t('mash.total');
     case 'perUnit':
       return t('mash.perUnit');
+    case 'daily':
+      return t('mash.daily');
     case 'monthly':
       return t('mash.monthly');
     case 'yearly':

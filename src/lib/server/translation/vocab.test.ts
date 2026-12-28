@@ -55,7 +55,7 @@ describe('the catalog as a translation surface', () => {
 
     it('has one source per catalog collection', () => {
         const keys = BACKFILL_SOURCES.map((s) => s.key).filter((k) => k.startsWith('vocab:'));
-        expect(keys.sort()).toEqual(['vocab:skill', 'vocab:tafkidim', 'vocab:vallue', 'vocab:workWay']);
+        expect(keys.sort()).toEqual(['vocab:mashaabim', 'vocab:skill', 'vocab:tafkidim', 'vocab:vallue', 'vocab:workWay']);
     });
 
     it('serves every language, Hebrew and English included', () => {

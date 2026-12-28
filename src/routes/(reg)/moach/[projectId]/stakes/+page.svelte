@@ -20,7 +20,8 @@
   import StakeShares from '$lib/components/stake/StakeShares.svelte';
   import { useRealtime } from '$lib/realtime/bus.svelte';
   import { batchTouchesRikma } from '$lib/realtime/routing';
-  import { STAKE_KINDS, normalizeStakeTerms, stakeTermsProblem, stakeValue } from '$lib/stake/terms';
+  import { isTimed, kindChoices } from '$lib/resources/kinds';
+  import { normalizeStakeTerms, stakeTermsProblem, stakeValue } from '$lib/stake/terms';
   import { SURFACE, WELL, TITLE, BODY, MUTED, FAINT, LABEL, INPUT, ACCENT, BTN_PRIMARY, BTN_GHOST } from '$lib/components/stipend/ui.js';
 
   let projectId = $derived(page.params.projectId);
@@ -65,21 +66,23 @@
   // ── terms form (propose + counter share it) ─────────────────────────────
   const emptyTerms = () => ({ name: '', descrip: '', kindOf: 'total', price: '', hm: '', start: '', end: '', why: '' });
 
-  /** The form asks how many only by the unit, so a number left from another kind does not count. */
+  /** By the unit, and by the day (three rooms a night). */
+  const asksHowMany = (k) => k === 'perUnit' || k === 'daily';
+  /** The form asks how many only there, so a number left from another kind does not count. */
   const formTerms = (f) =>
-    normalizeStakeTerms({ ...f, price: Number(f.price), hm: f.kindOf === 'perUnit' && f.hm !== '' ? Number(f.hm) : null });
+    normalizeStakeTerms({ ...f, price: Number(f.price), hm: asksHowMany(f.kindOf) && f.hm !== '' ? Number(f.hm) : null });
   function termsProblemKey(f) {
     const p = stakeTermsProblem(formTerms(f));
     return p ? `stake.errors.${p}` : null;
   }
   const previewValue = (f) => stakeValue(formTerms(f));
-  const needsPeriod = (k) => k === 'monthly' || k === 'yearly';
+  const needsPeriod = isTimed;
   const termsParams = (f) => ({
     name: f.name.trim(),
     descrip: f.descrip.trim() || undefined,
     kindOf: f.kindOf,
     price: Number(f.price),
-    hm: f.kindOf === 'perUnit' && f.hm !== '' ? Number(f.hm) : undefined,
+    hm: asksHowMany(f.kindOf) && f.hm !== '' ? Number(f.hm) : undefined,
     start: needsPeriod(f.kindOf) && f.start ? new Date(f.start).toISOString() : undefined,
     end: needsPeriod(f.kindOf) && f.end ? new Date(f.end).toISOString() : undefined,
     why: f.why.trim() || undefined
@@ -198,7 +201,7 @@
     <label class="block">
       <span class={LABEL}>{$t('stake.propose.kindOf')}</span>
       <select class="{INPUT} mt-1 w-full" bind:value={f.kindOf}>
-        {#each STAKE_KINDS as k (k)}
+        {#each kindChoices(f.kindOf) as k (k)}
           <option value={k}>{$t(`stake.kind.${k}`)}</option>
         {/each}
       </select>
@@ -207,7 +210,7 @@
       <span class={LABEL}>{$t('stake.propose.price')}</span>
       <input class="{INPUT} mt-1 w-full" type="number" min="0" step="any" bind:value={f.price} />
     </label>
-    {#if f.kindOf === 'perUnit'}
+    {#if asksHowMany(f.kindOf)}
       <label class="block">
         <span class={LABEL}>{$t('stake.propose.hm')}</span>
         <input class="{INPUT} mt-1 w-full" type="number" min="0" step="any" bind:value={f.hm} />

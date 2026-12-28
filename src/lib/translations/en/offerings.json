@@ -6,11 +6,13 @@
     "kind": "Pricing kind",
     "kind_total": "One-time cost",
     "kind_monthly": "Monthly",
+    "kind_daily": "Daily / nightly",
     "kind_yearly": "Yearly",
     "kind_perUnit": "Per unit",
     "kind_rent": "Fixed-term rent",
     "price": "Monetary value",
     "per_month": "per month",
+    "per_day": "per day / night",
     "per_year": "per year",
     "per_period": "for the whole period",
     "per_unit": "per unit",
@@ -238,6 +240,7 @@
     "from_cv_hint": "Tap one to fill in how it is shared, its price and who it is offered to",
     "mode_once": "One-off",
     "mode_recurring": "Ongoing",
+    "mode_daily": "By the day",
     "mode_period": "For a period",
     "unlinked": "no resource type",
     "unlinked_hint": "This resource was created without a resource type, so a rikma looking for it cannot find it. Remove it and add it again from the list.",
@@ -290,5 +293,19 @@
     "doneBody": "The product exists, and publishing again won't create another.",
     "doneOpen": "Go to the product page",
     "doneBack": "Back to my profile"
+  },
+  "pictures": {
+    "title": "Pictures",
+    "hint": "A main picture and up to {{count}} more. Optional.",
+    "full": "You can add a main picture and up to {{count}} more.",
+    "badType": "This file is not a picture.",
+    "failed": "The picture was not uploaded. Try again.",
+    "alt": "Picture {{number}}",
+    "main": "Main",
+    "makeMain": "Make this the main picture",
+    "remove": "Remove picture",
+    "uploading": "Uploading…",
+    "addMain": "Main picture",
+    "addMore": "Another picture"
   }
 }

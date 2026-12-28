@@ -37,7 +37,7 @@ beforeEach(() => {
         if (qid === '482vocabSkills') {
             return { data: { skills: { data: SKILLS, meta: { pagination: { pageCount: 1 } } } } };
         }
-        if (/^48[345]vocab/.test(qid)) return { data: {} };
+        if (/^(48[345]|510)vocab/.test(qid)) return { data: {} };
         const rows = Object.entries(cached[vars.tgt] ?? {})
             .map(([source, text]) => ({ hash: hashSource(source), text }))
             .filter((r) => vars.hashes.includes(r.hash));

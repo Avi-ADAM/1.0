@@ -184,7 +184,7 @@ export const proposeRikmaStakeConfig: ActionConfig = {
     partnerProjectId: { type: 'string', required: true, description: 'The rikma that brings it and holds the share' },
     name: { type: 'string', required: true, description: 'What the resource is' },
     descrip: { type: 'string', required: false },
-    kindOf: { type: 'string', required: true, description: 'total | monthly | yearly | perUnit | rent' },
+    kindOf: { type: 'string', required: true, description: 'total | daily | monthly | yearly | perUnit' },
     price: { type: 'number', required: true, description: "Price in the host's currency" },
     hm: { type: 'number', required: false, description: 'Quantity, for perUnit' },
     start: { type: 'string', required: false, description: 'ISO start, for monthly/yearly' },

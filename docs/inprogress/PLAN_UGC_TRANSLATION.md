@@ -1511,6 +1511,16 @@ an English reader of `/user/278` read Hebrew. So:
 - **No "machine translation" mark on a chip.** §9.1 is about a member's words;
   the catalog is ours, short, and reviewed as a list.
 
+- **Resource templates too** (`mashaabim.name`, 2026-12-27): the fifth collection. A
+  member's own resource (`Sp`) usually carries its template's name, so a screen
+  shows it with `vocabName(sp.name, lang)`; a name that is no template's stays as
+  typed. Its field is called `name`, like everything else's, so `vocabFor` does not
+  look for it inside a payload: the loader hands those names over as `names`.
+- **A named row says for which language** (`labelLang`, beside `baseName`). The
+  switcher does not reload the page, so `vocabLabel` names such a row again when
+  the reader's language is another one. A screen that prints the field itself
+  (`attributes.skillName`) keeps the old language; that is what `/me` did.
+
 ### 19.2 What was removed, and what still reads `localizations`
 
 - Removed: `/api/translations` (Groq, and its model no longer exists), the calls
@@ -1519,8 +1529,7 @@ an English reader of `/user/278` read Hebrew. So:
   screen.
 - Still reading them, on purpose: matching and search, which want every spelling
   of a name at once (`fit.ts`, `people.ts`, `sync-vocabulary.ts`, the MCP
-  tools), and `userPr/edit.svelte`, whose rows arrive localized with the
-  `localizations` emptied.
+  tools).
 - The `localizations` sub-selections in the qids stay while level 3 above reads
   them. Nothing writes them any more.
 

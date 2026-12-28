@@ -1,5 +1,8 @@
 <script>
   import Money from '$lib/components/money/Money.svelte';
+  import { isTimed } from '$lib/resources/kinds';
+  import { readPictures } from '$lib/resources/pictures';
+  import { resourcePeriods } from '$lib/resources/value';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import { jsonLdBody, productLd } from '$lib/seo/jsonLd.js';
@@ -181,6 +184,10 @@
     data.alld ? { id: data.mId, ...data.alld } : null
   );
 
+  const morePictures = $derived(
+    readPictures(data.pics).filter((p) => p.url !== data.alld?.pic?.data?.attributes?.url)
+  );
+
   // Derived Values
   let title = data.alld?.name
     ? $t('pages.gift.titleWithName', { kind: $t('pages.gift.gift'), name: data.alld.name })
@@ -219,7 +226,10 @@
     const qty = Number(quantity) || 0;
     let total = unitPrice * qty;
 
-    if ((kindOf === 'monthly' || kindOf === 'yearly') && startDate) {
+    if (kindOf === 'daily' && startDate) {
+      // Counted as a resource is: the 5th to the 7th is two, no last day is one.
+      total *= resourcePeriods({ kindOf, start: startDate, end: endDate || startDate }) ?? 1;
+    } else if ((kindOf === 'monthly' || kindOf === 'yearly') && startDate) {
       const start = new Date(startDate);
       const end = endDate ? new Date(endDate) : null;
 
@@ -349,6 +359,23 @@
         <!-- Text & Details Section -->
         <div class="p-6 md:w-3/5 flex flex-col justify-between">
           <div>
+            <!-- The other pictures: the cover is beside the text already. -->
+            {#if morePictures.length}
+              <ul class="m-0 mb-4 flex list-none gap-2 overflow-x-auto p-0">
+                {#each morePictures as pic, i (pic.id)}
+                  <li class="flex-none">
+                    <a href={pic.url} target="_blank" rel="noopener">
+                      <img
+                        src={pic.thumb}
+                        alt={$t('pages.gift.photoAlt', { name: data.alld.name, number: i + 2 })}
+                        loading="lazy"
+                        class="h-20 w-20 rounded-lg object-cover"
+                      />
+                    </a>
+                  </li>
+                {/each}
+              </ul>
+            {/if}
             <div class="flex justify-between items-start mb-4">
               <h2
                 class="text-2xl sm:text-3xl font-bold text-barbi border-b-2 border-barbi/20 pb-2 inline-block"
@@ -403,6 +430,9 @@
                     <Money amount={data.alld.price} />
                   {/if}
                   <span class="text-sm font-normal text-gray-500">
+                    {#if data.alld.kindOf === 'daily'}
+                      {$t('pages.gift.daily')}
+                    {/if}
                     {#if data.alld.kindOf === 'monthly'}
                       {$t('pages.gift.monthly')}
                     {/if}
@@ -694,7 +724,7 @@
             />
           </div>
           {/if}
-          {#if data.alld.kindOf === 'monthly' || data.alld.kindOf === 'yearly'}
+          {#if isTimed(data.alld.kindOf)}
             <div class="grid grid-cols-1 gap-4">
               <div>
                 <label

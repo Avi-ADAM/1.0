@@ -522,6 +522,7 @@
         myp={buble.myp}
         easy={buble.easy}
         standing={buble.standing ?? null}
+        pics={buble.pics ?? null}
         asked={buble.asked ?? null}
         offered={buble.offered ?? null}
         nhours={buble.hm}

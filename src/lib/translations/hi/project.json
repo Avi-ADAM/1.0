@@ -475,6 +475,7 @@
     "kinds": {
       "total": "एकमुश्त लागत",
       "monthly": "मासिक",
+      "daily": "प्रति दिन / रात",
       "yearly": "वार्षिक",
       "perUnit": "प्रति इकाई",
       "rent": "किराया"
@@ -495,13 +496,14 @@
       "fromTemplate": "एक जाने-पहचाने संसाधन से जुड़ा — हम इसे उन लोगों को पेश करेंगे जिनके पास यह है।",
       "step2Sub": "अनुमानित कीमत, और रिक्मा में संसाधन का मूल्य।",
       "step3Sub": "स्थान के बिना, संसाधन कहीं से भी आ सकता है।",
-      "step3SubDates": "मासिक या वार्षिक संसाधन के लिए शुरुआत की तारीख़ ज़रूरी है।",
+      "step3SubDates": "दैनिक, मासिक या वार्षिक संसाधन के लिए आरंभ तिथि चाहिए।",
       "everyMonth": "हर महीने {{price}}",
       "everyNMonths": "हर {{count; 1:{{count}} महीने; default:{{count}} महीने;}} में {{price}}",
       "everyYear": "हर साल {{price}}",
       "everyNYears": "हर {{count; 1:{{count}} साल; default:{{count}} साल;}} में {{price}}",
       "formulaUnits": "{{price}} × {{count; 1:{{count}} इकाई; default:{{count}} इकाइयाँ;}}",
       "formulaMonths": "{{price}} × {{count; 1:{{count}} महीना; default:{{count}} महीने;}}",
+      "formulaDays": "{{price}} × {{count}} दिन/रात",
       "formulaYears": "{{price}} × {{count; 1:{{count}} साल; default:{{count}} साल;}}",
       "upTo": "अधिकतम {{value}}",
       "rikmaValue": "रिक्मा में मूल्य: {{value}}",

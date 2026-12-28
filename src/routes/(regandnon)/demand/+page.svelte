@@ -19,9 +19,11 @@
   import Translated from '$lib/components/ui/Translated.svelte';
   import TranslatedNote from '$lib/components/ui/TranslatedNote.svelte';
   import { pageTranslations } from '$lib/translation/pageTranslations.svelte';
+  import { primeVocab, vocabName } from '$lib/translation/vocab.svelte';
   import { askedLang, canonicalFor } from '$lib/seo/shareMeta.js';
 
   let { data } = $props();
+  primeVocab(() => data.vocab);
 
   // UGC translation (PLAN_UGC_TRANSLATION §17.4) — every item's title and the
   // rikma name badge. A personal seller is a person, transliterated rather than
@@ -197,7 +199,7 @@
     } else if (item.kind === 'mission') {
       if (m.projectName) badges.push({ text: tr.textFor(String(m.projectName)) });
       if (m.hours) badges.push({ text: `${m.hours} ${$t('demand.hours')}` });
-      for (const s of (m.skills ?? []).slice(0, 2)) badges.push({ text: String(s) });
+      for (const s of (m.skills ?? []).slice(0, 2)) badges.push({ text: vocabName(String(s), $locale) });
     } else if (item.kind === 'resource') {
       if (m.projectName) badges.push({ text: tr.textFor(String(m.projectName)) });
       if (m.kindOf) badges.push({ text: String(m.kindOf) });

@@ -50,7 +50,9 @@ function normalizeLocationInput(input: unknown): Record<string, unknown> | null 
   if (hasPoint) {
     loc.lat = src.lat;
     loc.lng = src.lng;
-    if (typeof src.radius === 'number' && Number.isFinite(src.radius)) loc.radius = Math.round(src.radius);
+    // A radius read back from Strapi (Long) is a string; dropping it would lose the saved range.
+    const radius = Number(src.radius);
+    if (Number.isFinite(radius) && radius > 0) loc.radius = Math.round(radius);
   }
   if (hasHint) loc.location_hint = (src.location_hint as string).trim();
   return loc;

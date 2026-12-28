@@ -309,7 +309,7 @@ says which.
   is the only predicate for that distinction — `!!hit.text` is the bug.
 - The inverse regression to watch for: routing **UI** text through this to avoid
   adding a JSON key. `$t()` stays the only path for anything the platform says.
-- The shared catalog (skills, roles, work-ways, values) rides the same cache in
+- The shared catalog (skills, roles, work-ways, values, resource templates) rides the same cache in
   **every language, `he` and `en` included** (§19). A row is stored as it was
   typed; that name is the source and the fallback. Show one with
   `vocabLabel(row, field, lang)` (or `vocabName(name, lang)`) from

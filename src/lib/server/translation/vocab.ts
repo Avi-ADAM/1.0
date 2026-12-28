@@ -1,5 +1,5 @@
 /**
- * The shared catalog — skills, roles, work-ways, values — as a translation
+ * The shared catalog — skills, roles, work-ways, values, resources — as a translation
  * surface, in all eight languages (PLAN_UGC_TRANSLATION §19).
  *
  * **A catalog row is stored the way it was typed.** Its name is the source
@@ -38,9 +38,9 @@ import reviewed from './vocabReviewed.json';
 
 export interface VocabKind {
     /** Manifest key in `fields.js`. */
-    entityKey: 'skill' | 'tafkidim' | 'workWay' | 'vallue';
+    entityKey: 'skill' | 'tafkidim' | 'workWay' | 'vallue' | 'mashaabim';
     /** The field that names the row. */
-    field: 'skillName' | 'roleDescription' | 'workWayName' | 'valueName';
+    field: 'skillName' | 'roleDescription' | 'workWayName' | 'valueName' | 'name';
     /** Paged corpus query (default locale, with Strapi's localizations). */
     qid: string;
     /** Collection key in the qid's response. */
@@ -51,7 +51,9 @@ export const VOCAB_KINDS: VocabKind[] = [
     { entityKey: 'skill', field: 'skillName', qid: '482vocabSkills', collection: 'skills' },
     { entityKey: 'tafkidim', field: 'roleDescription', qid: '483vocabRoles', collection: 'tafkidims' },
     { entityKey: 'workWay', field: 'workWayName', qid: '484vocabWorkWays', collection: 'workWays' },
-    { entityKey: 'vallue', field: 'valueName', qid: '485vocabValues', collection: 'vallues' }
+    { entityKey: 'vallue', field: 'valueName', qid: '485vocabValues', collection: 'vallues' },
+    // The resource templates. A member's own resource (`Sp`) is tied to one and usually carries its name.
+    { entityKey: 'mashaabim', field: 'name', qid: '510vocabResources', collection: 'mashaabims' }
 ];
 
 /**

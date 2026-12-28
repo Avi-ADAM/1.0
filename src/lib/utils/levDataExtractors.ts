@@ -800,6 +800,7 @@ export function extractWegets(userData: any): ResourceRequestData[] {
           spId: maap.attributes.sp?.data?.id,
           spData: maap.attributes.sp?.data?.attributes,
           spName: maap.attributes.sp?.data?.attributes?.name || mashabAttrs?.name,
+          pics: maap.attributes.sp?.data?.attributes?.pics ?? null,
           openMashaabimId: maap.attributes.open_mashaabim?.data?.id,
           openMashaabimData: maap.attributes.open_mashaabim?.data?.attributes,
           users: maap.attributes.vots || [],
@@ -1932,6 +1933,7 @@ export function extractAskedResources(userData: any): AskedResourceData[] {
         descrip: omData.descrip,
         hm: omData.hm,
         myp: spAttrs.myp || 0,
+        pics: spAttrs.pics ?? null,
         kindOf: omData.kindOf,
         // What is recorded if this is approved as it stands — the last round over the
         // offer, from the same function the books use ($lib/resources/value) — and the

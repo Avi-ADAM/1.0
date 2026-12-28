@@ -28,7 +28,7 @@ import { matchOpenMashaabimToUsers } from '$lib/server/matching/engine.js';
 import { resolveFundingRequestTerms } from '$lib/stipend/fundingRequestTerms.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
-const KIND_OFS = ['total', 'perUnit', 'rent', 'monthly', 'yearly'] as const;
+const KIND_OFS = ['total', 'perUnit', 'rent', 'daily', 'monthly', 'yearly'] as const;
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const programId = String(params.programId ?? '');

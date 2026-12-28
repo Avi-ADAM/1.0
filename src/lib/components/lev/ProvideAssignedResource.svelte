@@ -5,7 +5,8 @@
    * your yes. Nothing is registered under your name without it; the rikma
    * registers it once every member agreed too (provideAssignedResource).
    */
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import { toast } from 'svelte-sonner';
   import { onMount } from 'svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
@@ -103,7 +104,7 @@
       {#each mine as sp (sp.id)}
         <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-700 px-3">
           <input type="radio" name="provide-choice" value={String(sp.id)} bind:group={choice} class="h-5 w-5 accent-[#c8155f]" />
-          <span class="font-semibold">{sp.attributes?.name}</span>
+          <span class="font-semibold">{vocabName(sp.attributes?.name, $locale)}</span>
         </label>
       {/each}
       <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-700 px-3">

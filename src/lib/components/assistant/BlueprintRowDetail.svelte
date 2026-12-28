@@ -134,7 +134,7 @@
       disabled={readonly}
       onchange={(e) => onSpec('kindOf', e.currentTarget.value)}
     >
-      {#each defs.kindOf?.options ?? [] as k (k)}
+      {#each (defs.kindOf?.options ?? []).filter((k) => k !== 'rent' || spec.kindOf === 'rent') as k (k)}
         <option value={k} selected={k === text('kindOf')}>{$t(`rikmaImport.kindOf.${k}`)}</option>
       {/each}
     </select>

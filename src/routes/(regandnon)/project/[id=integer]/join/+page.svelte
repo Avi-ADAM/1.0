@@ -12,6 +12,7 @@
   import { lang } from '$lib/stores/lang.js';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { executeAction } from '$lib/client/actionClient';
+  import { isTimed, kindChoices } from '$lib/resources/kinds';
   import { promptOpening } from '$lib/candidacy/openingPrompt';
   import RikmaSkin from '$lib/components/rikmaPublic/RikmaSkin.svelte';
   import { lookFrame, shownLook } from '$lib/rikmaLook/frame.svelte';
@@ -116,6 +117,8 @@
   let rPrice = $state('');
   let rKindOf = $state('total');
   let rHm = $state('1');
+  let rStart = $state('');
+  let rEnd = $state('');
   let rRecurring = $state(false);
 
   let sending = $state(false);
@@ -144,6 +147,8 @@
               price: rPrice !== '' ? Number(rPrice) : undefined,
               hm: rHm !== '' ? Number(rHm) : undefined,
               kindOf: rKindOf,
+              startDate: isTimed(rKindOf) && rStart ? new Date(rStart).toISOString() : undefined,
+              endDate: isTimed(rKindOf) && rEnd ? new Date(rEnd).toISOString() : undefined,
               recurring: rRecurring
             });
       if (result.success) {
@@ -537,7 +542,7 @@
                   <label class="field">
                     <span>{$t('pages.projectJoin.rKindOf')}</span>
                     <select bind:value={rKindOf} disabled={!isRegisteredUser}>
-                      {#each ['total', 'monthly', 'perUnit', 'rent', 'yearly'] as k (k)}
+                      {#each kindChoices() as k (k)}
                         <option value={k}
                           >{$t(`pages.projectJoin.kinds.${k}`)}</option
                         >
@@ -554,6 +559,16 @@
                       disabled={!isRegisteredUser}
                     />
                   </label>
+                  {#if isTimed(rKindOf)}
+                    <label class="field">
+                      <span>{$t('common.startDate')}</span>
+                      <input type="date" bind:value={rStart} disabled={!isRegisteredUser} />
+                    </label>
+                    <label class="field">
+                      <span>{$t('common.finishDate')}</span>
+                      <input type="date" min={rStart || undefined} bind:value={rEnd} disabled={!isRegisteredUser} />
+                    </label>
+                  {/if}
                 </div>
                 <label
                   class="flex items-center gap-2 mt-3 text-sm text-white/70"

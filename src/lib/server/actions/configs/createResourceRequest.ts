@@ -52,7 +52,7 @@ export const createResourceRequestConfig: ActionConfig = {
     mashaabimId: { type: 'string',  required: false, description: 'Mashaabim template ID (omitted when the need carries none)' },
     name:        { type: 'string',  required: true,  description: 'Resource name' },
     descrip:     { type: 'string',  required: false, description: 'Description' },
-    kindOf:      { type: 'string',  required: false, description: 'Type (total/monthly/yearly/perUnit/rent)' },
+    kindOf:      { type: 'string',  required: false, description: 'Type (total/daily/monthly/yearly/perUnit)' },
     hm:          { type: 'number',  required: false, description: 'Quantity/unit' },
     spnot:       { type: 'string',  required: false, description: 'Notes' },
     price:       { type: 'number',  required: false, description: 'Price' },

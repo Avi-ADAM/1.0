@@ -415,6 +415,7 @@
 
   function kindLabel(k) {
     if (k == 'total') return $t('project.hamatanot.perUnit');
+    if (k == 'daily') return $t('mash.daily');
     if (k == 'monthly') return $t('project.hamatanot.monthly');
     if (k == 'yearly') return $t('project.hamatanot.yearly');
     if (k == 'unlimited') return $t('project.hamatanot.unlimited');

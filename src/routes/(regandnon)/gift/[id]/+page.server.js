@@ -26,6 +26,7 @@ export async function load({ locals, params, fetch, depends }) {
   let existingRequests = [];
   let personalSeller = null;
   let hiddenFromDiscovery = false;
+  let pics = null;
 
   try {
     const res = await sendToSer({ id: mId }, '48GetServiceById', null, null, isSer, fetch);
@@ -54,6 +55,7 @@ export async function load({ locals, params, fetch, depends }) {
       const meta = metaRes?.data?.matanot?.data?.attributes;
       // A product its seller hid from the directory stays reachable by link but
       // is not indexed (PLAN_RIKMA_VISIBILITY S2).
+      pics = meta?.pics ?? null;
       hiddenFromDiscovery = meta?.hideFromDiscovery === true;
       if (meta?.origin === 'personal' && meta?.owner_user?.data) {
         const ownerNode = meta.owner_user.data;
@@ -102,6 +104,7 @@ export async function load({ locals, params, fetch, depends }) {
     isMember,
     personalSeller,
     hiddenFromDiscovery,
+    pics,
     promo
   };
 }

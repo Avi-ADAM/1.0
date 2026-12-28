@@ -27,7 +27,6 @@
   import { lbl, fieldBox, inp, ghost, segBtn } from '$lib/components/prPr/missionForm/classes.js';
   import {
     OFFER_SCOPES,
-    RESOURCE_KINDS,
     emptyForm,
     exactTemplate,
     formProblems,
@@ -38,6 +37,8 @@
     templateFill,
     toActionParams
   } from '$lib/resources/personalResource';
+  import { kindChoices } from '$lib/resources/kinds';
+  import ResourcePictures from './ResourcePictures.svelte';
 
   /**
    * @typedef {Object} Props
@@ -57,6 +58,7 @@
   let mypSaid = $state(false);
   let tried = $state(false);
   let saving = $state(false);
+  let uploading = $state(false);
   let failure = $state('');
   let detailsOpen = $state(false);
 
@@ -167,9 +169,9 @@
   const inRikma = $derived(form.offerScope !== 'customers');
   const per = $derived(
     {
+      daily: $t('offerings.resource.per_day'),
       monthly: $t('offerings.resource.per_month'),
       yearly: $t('offerings.resource.per_year'),
-      rent: $t('offerings.resource.per_period'),
       perUnit: $t('offerings.resource.per_unit')
     }[/** @type {string} */ (form.kindOf)] ?? ''
   );
@@ -198,7 +200,7 @@
   ]);
 
   async function save() {
-    if (saving) return;
+    if (saving || uploading) return;
     tried = true;
     failure = '';
     if (problems.length) {
@@ -209,7 +211,11 @@
       return;
     }
     saving = true;
-    const result = await executeAction('createPersonalResource', toActionParams(form, known?.id ?? null), {
+    const params = toActionParams(form, known?.id ?? null);
+    // A template's name left as it was is saved as the catalog has it, so every reader
+    // gets it in their own language. On sale it is a product's name: what they chose.
+    if (!forSale && known?.baseName && params.name === known.name) params.name = known.baseName;
+    const result = await executeAction('createPersonalResource', params, {
       // Said here, in the form, where what was typed is still in view.
       showErrorToast: false,
       // The page behind is refreshed by whoever opened the form, after it closes.
@@ -229,7 +235,7 @@
   }
 
   /** Escape leaves only an empty form, so a stray key never throws words away. */
-  const untouched = $derived(!form.name.trim() && !form.descrip.trim() && !Number(form.price));
+  const untouched = $derived(!form.name.trim() && !form.descrip.trim() && !Number(form.price) && !form.pictures.length && !uploading);
 </script>
 
 <svelte:window
@@ -254,7 +260,7 @@
     <Button
       text={forSale ? $t('offerings.resourceForm.submitSale') : $t('offerings.resourceForm.submit')}
       onClick={save}
-      disabled={saving}
+      disabled={saving || uploading}
       loading={saving}
     />
   </div>
@@ -435,6 +441,11 @@
               class="{inp} h-auto min-h-28 resize-y py-3"
             ></textarea>
           </div>
+
+          <div>
+            <span class={lbl}>{$t('offerings.pictures.title')}</span>
+            <ResourcePictures bind:pictures={form.pictures} bind:uploading />
+          </div>
         </FormSection>
 
         <!-- 2 · Who it is for -->
@@ -476,7 +487,7 @@
           <div>
             <span class={lbl}>{$t('offerings.resource.kind')}</span>
             <div class="inline-flex flex-wrap gap-1 rounded-xl bg-[#f6f0e4] p-1" role="group" aria-label={$t('offerings.resource.kind')}>
-              {#each RESOURCE_KINDS as kind (kind)}
+              {#each kindChoices() as kind (kind)}
                 <button
                   type="button"
                   aria-pressed={form.kindOf === kind}

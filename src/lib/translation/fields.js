@@ -141,7 +141,7 @@ export const TRANSLATABLE = {
 
     // ── The shared catalog (T2) ──
     //
-    // Skills, roles, work-ways and values. The source is the row's own name, as
+    // Skills, roles, work-ways, values and resource templates. The source is the row's own name, as
     // it was typed and in whatever language that was; every reader's language,
     // Hebrew and English included, is a row here (PLAN_UGC_TRANSLATION §19,
     // `src/lib/translation/vocab.svelte.ts`). Strapi's Hebrew localizations are
@@ -164,6 +164,13 @@ export const TRANSLATABLE = {
     vallue: {
         entity: 'Vallue',
         fields: { valueName: { mode: 'translate', max: 120 } }
+    },
+
+    // The resource templates: the name only. Their description is a member's
+    // words about one thing and is not shown as catalog text.
+    mashaabim: {
+        entity: 'Mashaabim',
+        fields: { name: { mode: 'translate', max: 120 } }
     }
 
     // Deliberately absent, with reasons:

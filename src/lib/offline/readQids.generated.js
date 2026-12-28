@@ -252,6 +252,7 @@ export const READ_QIDS = [
   "504workWayLinks",
   "505valueLinks",
   "50GetOpenMashaabimById",
+  "510vocabResources",
   "51GetOpenMissionById",
   "52GetUserById",
   "53GetPendingMeetings",

@@ -87,6 +87,7 @@
     "kinds": {
       "total": "Total",
       "monthly": "Monthly",
+      "daily": "Daily / nightly",
       "perUnit": "Per unit",
       "rent": "Rent",
       "yearly": "Yearly"
@@ -157,6 +158,7 @@
     "foreg": "some information is available only for registersd users",
     "units": "unit's",
     "monts": "month's",
+    "days": "days",
     "years": "year's",
     "total": "total",
     "recurH": "recurring resource · approved each cycle",
@@ -241,6 +243,8 @@
     "notAvailable": "Not available",
     "unlimited": "Unlimited",
     "monthly": "Monthly",
+    "photoAlt": "{{name}}, picture {{number}}",
+    "daily": "Per day",
     "yearly": "Yearly",
     "perUnit": "Per unit",
     "inviteTitle": "Register to Purchase",

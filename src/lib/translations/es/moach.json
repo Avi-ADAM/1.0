@@ -484,6 +484,7 @@
     "viewResource": "Ver la página del recurso",
     "more": "+{{count}}",
     "perMonth": "por mes",
+    "perDay": "por día",
     "perYear": "por año",
     "perUnit": "por unidad",
     "perPeriod": "por todo el período",

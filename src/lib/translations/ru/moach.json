@@ -484,6 +484,7 @@
     "viewResource": "Открыть страницу ресурса",
     "more": "+{{count}}",
     "perMonth": "в месяц",
+    "perDay": "в день",
     "perYear": "в год",
     "perUnit": "за единицу",
     "perPeriod": "за весь период",

@@ -23,7 +23,7 @@ import { noticeSubject } from '$lib/notices/links';
 
 const MODES: readonly RoundMode[] = ['archive', 'keep'];
 const OUTCOMES: readonly HoursOutcome[] = ['credit', 'waive', 'transfer', 'endOfCycle'];
-const KIND_OFS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'];
+const KIND_OFS = ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent'];
 
 const handler: ActionExecutionHandler = async (params, context, { notifier, strapi }) => {
   const decisionId = String(params.decisionId ?? '');

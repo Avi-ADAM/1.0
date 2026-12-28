@@ -34,7 +34,7 @@
   /** Standing offers to bring this resource (Askm) — a pmash carries none yet. */
   let offers = $derived(pending ? [] : (a.askms?.data ?? []).filter((k) => k?.attributes?.archived !== true));
 
-  const KNOWN_KINDS = ['monthly', 'yearly', 'rent', 'perUnit', 'total'];
+  const KNOWN_KINDS = ['daily', 'monthly', 'yearly', 'rent', 'perUnit', 'total'];
   let kindLabel = $derived(
     totals.kind && KNOWN_KINDS.includes(totals.kind) ? $t(`mash.${totals.kind}`) : (totals.kind ?? '')
   );
@@ -50,7 +50,9 @@
 
   /** "לכל חודש" / "ליחידה" — what the per-unit price is per. */
   let priceUnitLabel = $derived(
-    totals.kind === 'monthly'
+    totals.kind === 'daily'
+      ? $t('moach.open.perDay')
+    : totals.kind === 'monthly'
       ? $t('moach.open.perMonth')
       : totals.kind === 'yearly'
         ? $t('moach.open.perYear')

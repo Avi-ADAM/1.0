@@ -2,7 +2,7 @@
  import { nameOf } from '$lib/translation/memberName';
  import { lang } from '$lib/stores/lang.js'
  import { t } from '$lib/translations';
- import { vocabLabel } from '$lib/translation/vocab.svelte';
+ import { vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
  import { isHiddenRow } from '$lib/translation/vocabHidden';
   import { onMount } from 'svelte';
   import { sendToSer } from '$lib/send/sendToSer.js';
@@ -177,7 +177,7 @@ let viewBox="460 0 1000 1080"//1450
     <h6 class="mt-6 " style="font-size:28px; color:var(--barbi-pink); ">{$t('lev.hevel.resources')}</h6>
    <div class= " overflow-y-auto h-3/5 d mb-6 mx-5  max-w-9/12 px-5 grid align-middle justify-center">
     {#each mash as dat, i}
-       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{dat.attributes.name}</span>
+       <span style="font-size:25px;" class="font-bold text-gold bg-barbi rounded-lg px-1 my-1 ">{vocabName(dat.attributes.name, $lang)}</span>
        {/each}
       </div>
       </div>

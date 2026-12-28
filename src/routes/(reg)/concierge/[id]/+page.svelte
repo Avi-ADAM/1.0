@@ -2,6 +2,7 @@
   import { DEFAULT_CURRENCY, normalizeCode } from '$lib/money/currencies.js';
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { nameOf } from '$lib/translation/memberName';
+  import { vocabName } from '$lib/translation/vocab.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import '$lib/styles/concierge.css';
   import { goto, invalidateAll } from '$app/navigation';
@@ -2480,7 +2481,7 @@
                             </div>
                             <div class="sug-skills">
                               {#each (p.matchedSkills?.length ? p.matchedSkills : p.skills).slice(0, 3) as s (s)}<span
-                                  class="pbadge">{s}</span
+                                  class="pbadge">{vocabName(s, $locale)}</span
                                 >{/each}
                               {#if p.projects?.length}<span class="pproj"
                                   >· {p.projects[0]}</span
@@ -2921,7 +2922,7 @@
                         </div>
                         <div class="sug-skills">
                           {#each (p.matchedSkills?.length ? p.matchedSkills : p.skills).slice(0, 3) as s (s)}<span
-                              class="pbadge">{s}</span
+                              class="pbadge">{vocabName(s, $locale)}</span
                             >{/each}
                           {#if p.projects?.length}<span class="pproj"
                               >· {p.projects[0]}</span
@@ -3686,7 +3687,7 @@
             <ul class="pub-res-chips">
               {#each r.skills as s (s.id)}
                 <li class="pub-res-chip">
-                  {s.name}{#if s.created}<span class="pub-res-new">{$t('concierge.pub_result_new')}</span>{/if}
+                  {vocabName(s.name, $locale)}{#if s.created}<span class="pub-res-new">{$t('concierge.pub_result_new')}</span>{/if}
                 </li>
               {/each}
             </ul>

@@ -17,6 +17,7 @@
   import GoldenMeetingLink from '$lib/components/meetings/GoldenMeetingLink.svelte';
   import BackfillSummary from '$lib/components/resource/BackfillSummary.svelte';
   import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
+  import ResourcePhotos from '$lib/components/resource/ResourcePhotos.svelte';
   import { byGiver, cycleValue, isBareAsk, resourcePeriods, resourceValue } from '$lib/resources/value';
 
   /**
@@ -37,6 +38,7 @@
    * @property {number | null} [asked] - the last number the giver named
    * @property {number | null} [offered] - the last number the rikma named
    * @property {any} [price]
+   * @property {any} [pics] - the pictures of the resource offered (`Sp.pics`)
    * @property {any} [sqadualedf]
    * @property {any} [kindOf]
    * @property {boolean} [recurring] - recurring monthly/yearly expense
@@ -95,6 +97,7 @@
     standing = null,
     asked = null,
     offered = null,
+    pics = null,
     price,
     hearotMeyuchadot,
     spnot,
@@ -513,6 +516,8 @@
       </div>
       <BackfillSummary {backfill} kindOf={effKindOf} {projectId} />
     {/if}
+
+    <ResourcePhotos {pics} name={openmissionName} />
 
     <!-- פרטי משתמש -->
     <div

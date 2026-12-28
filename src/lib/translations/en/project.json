@@ -475,6 +475,7 @@
     "kinds": {
       "total": "One-time cost",
       "monthly": "Monthly",
+      "daily": "Daily / nightly",
       "yearly": "Yearly",
       "perUnit": "Per unit",
       "rent": "Rent"
@@ -495,13 +496,14 @@
       "fromTemplate": "Linked to a known resource — we will offer it to whoever holds one.",
       "step2Sub": "The estimated price, and what the resource is worth in the rikma.",
       "step3Sub": "Without a location, the resource can come from anywhere.",
-      "step3SubDates": "A monthly or yearly resource needs a start date.",
+      "step3SubDates": "A daily, monthly or yearly resource needs a start date.",
       "everyMonth": "{{price}} every month",
       "everyNMonths": "{{price}} every {{count; 1:{{count}} month; default:{{count}} months;}}",
       "everyYear": "{{price}} every year",
       "everyNYears": "{{price}} every {{count; 1:{{count}} year; default:{{count}} years;}}",
       "formulaUnits": "{{price}} × {{count; 1:{{count}} unit; default:{{count}} units;}}",
       "formulaMonths": "{{price}} × {{count; 1:{{count}} month; default:{{count}} months;}}",
+      "formulaDays": "{{price}} × {{count; 1:{{count}} day/night; default:{{count}} days/nights;}}",
       "formulaYears": "{{price}} × {{count; 1:{{count}} year; default:{{count}} years;}}",
       "upTo": "up to {{value}}",
       "rikmaValue": "Value in the rikma: {{value}}",

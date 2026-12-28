@@ -3,6 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { executeAction } = vi.hoisted(() => ({ executeAction: vi.fn() }));
 vi.mock('../index.js', () => ({ actionService: { executeAction } }));
 vi.mock('$lib/server/strapiUrl.js', () => ({ STRAPI_GRAPHQL: 'http://strapi/graphql' }));
+// The catalog's translations are read and bought elsewhere; here nothing is known by another name.
+vi.mock('$lib/server/translation/vocabMap.js', () => ({ findVocabByName: async () => null }));
+vi.mock('$lib/server/translation/vocabImport.js', () => ({ warmVocab: async () => 0 }));
 
 import { createPersonalResourceConfig } from './createPersonalResource';
 import type { ActionExecutionHandler } from '../types';
@@ -39,11 +42,12 @@ beforeEach(() => executeAction.mockReset());
 describe('createPersonalResource', () => {
   it('ties a known thing to its template without making another', async () => {
     const w = world();
-    const res: any = await create({ name: ' Projector ', price: 350, kindOf: 'rent' }, w.ctx, {} as any);
+    const res: any = await create({ name: ' Projector ', price: 350, kindOf: 'daily', picIds: ['3', '1', 'x', '3', '5', '6', '7', '8'] }, w.ctx, {} as any);
     expect(w.template()).toEqual([]);
     expect(w.resource()).toEqual([
       expect.objectContaining({
-        name: 'Projector', mashaabim: '7', price: 350, myp: 350, unit: 1, users_permissions_user: '9'
+        name: 'Projector', mashaabim: '7', price: 350, myp: 350, unit: 1, users_permissions_user: '9', kindOf: 'daily',
+        pics: ['3', '1', '5', '6', '7']
       })
     ]);
     expect(res.data).toEqual({ id: '90', name: 'Projector', mashaabimId: '7', matanotId: null, saleError: null });

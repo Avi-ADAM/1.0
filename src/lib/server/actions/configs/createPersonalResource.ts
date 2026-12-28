@@ -10,8 +10,11 @@ import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { ActionError } from '../errors.js';
 import { actionTranslator } from '../actionErrors.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
+import { findVocabByName } from '$lib/server/translation/vocabMap.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { OFFER_SCOPES, RESOURCE_KINDS } from '$lib/resources/personalResource';
+import { pictureIds } from '$lib/resources/pictures';
 
 async function gql(f: typeof fetch, jwt: string, query: string, variables: Record<string, unknown>) {
   const res = await f(STRAPI_GRAPHQL, {
@@ -49,6 +52,9 @@ async function catalogRow(
   );
   const known = found?.mashaabims?.data?.[0]?.id;
   if (known) return String(known);
+  // The same thing typed in another language.
+  const translated = await findVocabByName('name', name, f);
+  if (translated) return translated.id;
 
   const made = await gql(
     f,
@@ -60,6 +66,7 @@ async function catalogRow(
   );
   const id = made?.createMashaabim?.data?.id;
   if (!id) throw new Error('Failed to create the resource template');
+  void warmVocab([name], f);
   return String(id);
 }
 
@@ -99,6 +106,8 @@ const handler: ActionExecutionHandler = async (params, context) => {
   };
   if (params.startDate) data.sdate = params.startDate;
   if (params.endDate) data.fdate = params.endDate;
+  const pics = pictureIds(params.picIds);
+  if (pics.length) data.pics = pics;
 
   const made = await gql(
     f,
@@ -160,7 +169,8 @@ export const createPersonalResourceConfig: ActionConfig = {
       description: `One of ${OFFER_SCOPES.join(' | ')} (default: rikma)`,
       validate: (v: any) => (OFFER_SCOPES as readonly string[]).includes(v)
     },
-    mashaabimId: { type: 'string', required: false, description: 'The template picked in the form; found or made by name when absent' }
+    mashaabimId: { type: 'string', required: false, description: 'The template picked in the form; found or made by name when absent' },
+    picIds: { type: 'array', required: false, description: 'Upload ids of its pictures, the main one first (at most 5)' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'You must be logged in to create resources' }],
   updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['app:meProfile'] } },

@@ -235,6 +235,7 @@ export function resourceParams(item: AssistantItem, ctx: ParamContext): Record<s
   const price = num(s.price) ?? 0;
   const mine = s.holder === 'me' && ctx.memberCount === 1;
   const kindOf = str(s.kindOf) ?? 'total';
+  const now = ctx.now ?? new Date().toISOString();
   return {
     projectId: ctx.projectId,
     name: item.label,
@@ -243,7 +244,9 @@ export function resourceParams(item: AssistantItem, ctx: ParamContext): Record<s
     easy: price,
     kindOf,
     hm: num(s.quantity) && num(s.quantity)! > 0 ? num(s.quantity) : 1,
-    ...(PER_PERIOD.has(kindOf) ? { recurring: true, startDate: ctx.now ?? new Date().toISOString() } : {}),
+    ...(PER_PERIOD.has(kindOf) ? { recurring: true, startDate: now } : {}),
+    // A plan says no dates: one day, which is the value it was approved at.
+    ...(kindOf === 'daily' ? { startDate: now, endDate: now } : {}),
     ...(mine ? { isAssigned: true } : {})
   };
 }

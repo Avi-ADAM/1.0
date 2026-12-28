@@ -1,4 +1,5 @@
 <script>
+  import { untrack } from 'svelte';
   import { lang, langUs, doesLang } from '$lib/stores/lang.js';
   import { get } from 'svelte/store';
   import { profileLangFor } from '$lib/translation/storable';
@@ -43,13 +44,18 @@
       `lang=${code}; path=/; expires=` + new Date(2027, 0, 1).toUTCString();
   }
 
+  /** @returns {import('$lib/components/location/LocationPicker.svelte').LocationValue} */
   function toLocationValue(loc) {
+    // A person has a place and a range; online / on-site / hybrid belongs to a
+    // job, and nothing reads it from a member. The range is a Long in Strapi,
+    // so it arrives as a string.
+    const hasPoint = loc?.lat != null && loc?.lng != null;
     return {
-      location_mode: loc?.location_mode ?? 'unspecified',
-      isOnline: loc?.location_mode === 'online',
+      location_mode: hasPoint ? 'onsite' : 'unspecified',
+      isOnline: false,
       lat: loc?.lat ?? null,
       lng: loc?.lng ?? null,
-      radius: loc?.radius ?? 15,
+      radius: Number(loc?.radius) || 15,
       location_hint: loc?.location_hint ?? ''
     };
   }
@@ -104,7 +110,10 @@
     meData = data.meData;
     mail = data.meData.email;
     lango = profileLangFor(data.meData.lang, get(lang)) || 'he';
-    locationVal = toLocationValue(data.meData.location?.[0]);
+    // Any live change to the member re-reads the profile; a point picked and not
+    // yet saved is replaced only when the saved location itself changed.
+    const savedLocation = toLocationValue(data.meData.location?.[0]);
+    if (JSON.stringify(savedLocation) !== JSON.stringify(untrack(() => locationVal))) locationVal = savedLocation;
     cards = data.meData.preferCards ?? true;
     fblink = data.meData.fblink;
     twiterlink = data.meData.twiterlink;
@@ -136,10 +145,11 @@
       location: locationVal,
       ...nameParams()
     });
-    // EditB already said "saved" optimistically; a refused save must not stay silent.
+    // EditB says "saved" only on true; the refusal is said here.
     if (!res?.success) toast.error($t('pages.editBasic.error'));
     // updateUserBasic's updateStrategy reloads app:meProfile, which this
     // page depends on too, so meData refreshes automatically.
+    return !!res?.success;
   }
 
   function onMessage(event) {
@@ -155,7 +165,7 @@
     cards = event.cards;
     locationVal = event.location;
     syncDisplayLanguage(lango);
-    sendD();
+    return sendD();
   }
 
   // GitHub account link (PLAN_CODE_RIKMA §3.2). The link itself happens on the

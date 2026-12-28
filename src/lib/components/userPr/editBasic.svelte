@@ -121,13 +121,18 @@
 
   const dayValues = ['sun', 'mon', 'thu', 'wen', 'teh', 'fri', 'shabat'];
 
-  // Functions
-  onMount(async () => {
-    // Snapshot first. `serviceWorker.ready` never resolves on a device with no
-    // registered worker, and anything after that await never ran — so
-    // initialValues stayed null, `chan` stayed false and the save bar never
-    // appeared (a language change looked unsaveable).
-    initialValues = {
+  // What the server keeps of a location: no range without a point, a trimmed
+  // hint. Compared this way, a saved location reads as saved when it comes back.
+  function locationKey(loc: EditLocation) {
+    const hasPoint = typeof loc?.lat === 'number' && typeof loc?.lng === 'number';
+    return JSON.stringify([
+      hasPoint ? [loc.lat, loc.lng, Number(loc.radius) || null] : null,
+      loc?.location_hint?.trim() ?? ''
+    ]);
+  }
+
+  function snapshot() {
+    return {
       un,
       bi,
       githublink,
@@ -138,8 +143,17 @@
       lango,
       checked,
       noMail,
-      location: JSON.stringify(location)
+      location: locationKey(location)
     };
+  }
+
+  // Functions
+  onMount(async () => {
+    // Snapshot first. `serviceWorker.ready` never resolves on a device with no
+    // registered worker, and anything after that await never ran — so
+    // initialValues stayed null, `chan` stayed false and the save bar never
+    // appeared (a language change looked unsaveable).
+    initialValues = snapshot();
     fetchKeys();
     if ('Notification' in window && 'serviceWorker' in navigator) {
       nutiPermission = Notification.permission;
@@ -237,11 +251,25 @@
       lango !== initialValues.lango ||
       checked !== initialValues.checked ||
       noMail !== initialValues.noMail ||
-      JSON.stringify(location) !== initialValues.location;
+      locationChanged;
   });
 
-  function save() {
-    onMessage?.({
+  let saving = $state(false);
+  let locationSaved = $state(false);
+  let locationChanged = $derived(
+    !!initialValues && locationKey(location) !== initialValues.location
+  );
+
+  // "Saved" is said only after the server took it; on a refusal the page shows
+  // the error and the changes stay marked as unsaved.
+  async function save() {
+    if (saving) return;
+    saving = true;
+    const sent = snapshot();
+    const withLocation = locationChanged;
+    let ok = false;
+    try {
+      ok = await onMessage?.({
       fblink,
       twiterlink,
       discordlink,
@@ -254,21 +282,13 @@
       lango,
       cards: checked,
       location
-    });
-    initialValues = {
-      un,
-      bi,
-      githublink,
-      twiterlink,
-      discordlink,
-      fblink,
-      frd,
-      lango,
-      checked,
-      noMail,
-      location: JSON.stringify(location)
-    };
-    chan = false;
+      });
+    } finally {
+      saving = false;
+    }
+    if (!ok) return;
+    initialValues = sent;
+    if (withLocation) locationSaved = true;
     toast.success($t('pages.editBasic.saved'));
   }
 
@@ -468,7 +488,25 @@
     </SettingsRow>
 
     <SettingsRow title={$t('pages.editBasic.location')}>
-      <LocationPicker bind:value={location} />
+      <LocationPicker
+        bind:value={location}
+        showModes={false}
+        label={$t('location.own_label')}
+        helper={$t('location.own_helper')}
+        hintPlaceholder={$t('location.own_placeholder')}
+      />
+      <!-- The map fills the screen, so its save sits right under it, beside the page's save bar. -->
+      <div class="mt-3 flex min-h-10 flex-wrap items-center justify-end gap-3" aria-live="polite">
+        {#if locationChanged}
+          <span class="text-sm font-medium text-goldink">{$t('location.own_unsaved')}</span>
+          <button type="button" class={btnPrimary} onclick={save} disabled={saving}>
+            {#if saving}<Spinner size="xs" color="#fff" />{/if}
+            {$t('location.own_save')}
+          </button>
+        {:else if locationSaved}
+          <span class="text-sm font-medium text-surfaceMuted">✓ {$t('location.own_saved')}</span>
+        {/if}
+      </div>
     </SettingsRow>
   </SettingsSection>
 
@@ -773,7 +811,8 @@
   >
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-4 px-4 py-3 flex-wrap">
       <p class="text-sm font-medium text-goldink">{$t('pages.editBasic.unsavedChanges')}</p>
-      <button class={btnPrimary} onclick={save} disabled={!chan}>
+      <button class={btnPrimary} onclick={save} disabled={!chan || saving}>
+        {#if saving}<Spinner size="xs" color="#fff" />{/if}
         {$t('pages.editBasic.save')}
       </button>
     </div>

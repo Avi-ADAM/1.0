@@ -36,6 +36,7 @@
    * @property {any} [myp]
    * @property {any} [easy]
    * @property {any} [price]
+   * @property {any} [pics] - the pictures of the resource offered (`Sp.pics`)
    * @property {any} [useraplyname]
    * @property {string} [src]
    * @property {string} [src2]
@@ -138,6 +139,7 @@
     standing = null,
     asked = null,
     offered = null,
+    pics = null,
     valph = 0,
     missId,
     id,
@@ -668,6 +670,7 @@
   {standing}
   {asked}
   {offered}
+  {pics}
   price={price}
   {hearotMeyuchadot}
   {spnot}

@@ -8,6 +8,7 @@
   import { lockPageScroll } from '$lib/utils/lockPageScroll';
   import MultiSelect from 'svelte-multiselect';
   import { lang } from '$lib/stores/lang.js';
+  import { findVocabRow, vocabLabel, vocabName } from '$lib/translation/vocab.svelte';
   import { page } from '$app/state';
   import { sendToSer } from '$lib/send/sendToSer.js';
   import { createResource } from '$lib/client/actionClient';
@@ -35,6 +36,7 @@
     UserCheck,
     X
   } from '@lucide/svelte';
+  import { isTimed, kindChoices, offeredKind } from '$lib/resources/kinds';
   import { resourcePeriods, resourceValue } from '$lib/resources/value';
   import { pastCycleWindows, backfillTotal, MAX_BACKFILL_CYCLES } from '$lib/recurring/backfill';
 
@@ -169,17 +171,16 @@
   let selectedSpId = $derived(
     (() => {
       if (!selectedSpName.length) return null;
-      const found = existingSpOptions.find(
-        (s) => s.attributes.name === selectedSpName[0]
-      );
+      const found = findVocabRow(existingSpOptions, 'name', selectedSpName[0], $lang);
       return found?.id ?? null;
     })()
   );
 
   // derived visibility flags
-  let showDates = $derived(kindOf === 'monthly' || kindOf === 'yearly');
+  let showDates = $derived(isTimed(kindOf));
   let canBeRecurring = $derived(kindOf === 'monthly' || kindOf === 'yearly');
-  let showQuantity = $derived(kindOf === 'perUnit');
+  // By the day too: three rooms a night, two drills a day.
+  let showQuantity = $derived(kindOf === 'perUnit' || kindOf === 'daily');
   let isSingleUser = $derived(userslength <= 1);
   // For a recurring expense the end date is optional ("no end date = until done").
   let hasValidDates = $derived(
@@ -196,7 +197,7 @@
     if (!canBeRecurring && isRecurring) isRecurring = false;
   });
 
-  // הסכום שיירשם ברקמה, מאותו חישוב של הספרים. הכמות נשלחת רק כשמחשבים לפי יחידה.
+  // הסכום שיירשם ברקמה, מאותו חישוב של הספרים. הכמות נשלחת רק כשמחשבים לפי יחידה או לפי יום.
   const worth = (each) =>
     +resourceValue({ kindOf, price: each, units: showQuantity ? hm : 1, start: startDate, end: endDate }).toFixed(2);
   let totalPrice = $derived(worth(price));
@@ -257,7 +258,7 @@
       if (initialSpec.name != null) name = initialSpec.name;
       if (initialSpec.descrip != null) description = initialSpec.descrip;
       if (initialSpec.price != null) price = Number(initialSpec.price) || 0;
-      if (initialSpec.kindOf) kindOf = initialSpec.kindOf;
+      if (initialSpec.kindOf) kindOf = offeredKind(initialSpec.kindOf) ?? initialSpec.kindOf;
       if (initialSpec.quantity != null) hm = Number(initialSpec.quantity) || 1;
       if (inProject) applyDraftExtras(initialSpec);
     }
@@ -360,8 +361,13 @@
     return (
       mashaabimTemplates.find(
         (template) =>
+          normalizeResourceName(vocabLabel(template, 'name', $lang)) === normalized
+      ) ??
+      mashaabimTemplates.find(
+        (template) =>
           normalizeResourceName(template?.attributes?.name) === normalized
-      ) ?? null
+      ) ??
+      null
     );
   }
 
@@ -404,7 +410,7 @@
 
     if (hydratedTemplateId === template.id) return;
     hydratedTemplateId = template.id;
-    name = template.attributes.name || value;
+    name = vocabLabel(template, 'name', $lang) || value;
     description = template.attributes.descrip || '';
     price = template.attributes.price || 0;
     maxInvestment = template.attributes.easy || template.attributes.price || 0;
@@ -412,7 +418,7 @@
       template.attributes.easy &&
         template.attributes.easy !== template.attributes.price
     );
-    kindOf = template.attributes.kindOf || 'total';
+    kindOf = offeredKind(template.attributes.kindOf) ?? 'total';
     linkto = template.attributes.linkto || '';
     resetSelfAssignmentState();
   }
@@ -688,7 +694,7 @@
     return new Date(y, m - 1, 1).toLocaleDateString($lang || undefined, { month: 'long', year: 'numeric' });
   }
 
-  const KINDS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'];
+  const KINDS = kindChoices();
   const cycles = $derived(Math.max(1, Number(cycleSize) || 1));
   const spanCount = $derived(
     showDates && startDate && endDate
@@ -704,12 +710,16 @@
         : rc(`form2.every${unit}`, { price: p });
     }
     if (kindOf === 'perUnit') return rc('form2.formulaUnits', { price: p, count: fmtNum(hm) });
+    if (kindOf === 'daily')
+      return spanCount == null
+        ? ''
+        : rc('form2.formulaDays', { price: Number(hm) > 1 ? `${p} × ${fmtNum(hm)}` : p, count: fmtNum(spanCount) });
     if (spanCount != null)
       return rc(kindOf === 'yearly' ? 'form2.formulaYears' : 'form2.formulaMonths', {
         price: p,
         count: fmtNum(spanCount)
       });
-    // A one-time / rent price is the total itself; the kind is already in the meta line.
+    // A one-time price is the total itself; the kind is already in the meta line.
     return '';
   });
   const totalText = $derived(moneyText(totalPrice));
@@ -862,7 +872,7 @@
           {...msClasses}
           loading={isLoading}
           placeholder={rc('selectPlaceholder')}
-          options={mashaabimTemplates.map((t) => t.attributes.name)}
+          options={mashaabimTemplates.map((t) => vocabLabel(t, 'name', $lang))}
           bind:selected={selectedTemplateName}
           bind:searchText
           allowUserOptions="append"
@@ -896,7 +906,7 @@
           />
           <datalist id="resource-name-options">
             {#each mashaabimTemplates as template (template.id)}
-              <option value={template.attributes.name}></option>
+              <option value={vocabLabel(template, 'name', $lang)}></option>
             {/each}
           </datalist>
           <p class="m-0 mt-1.5 text-[13px] {hydratedTemplateId ? 'font-medium text-[#1f7a55]' : 'text-[#6b5560]'}">
@@ -1253,7 +1263,7 @@
                         {...msClasses}
                         --sms-open-z-index={10000}
                         placeholder={rc('chooseExistingSp')}
-                        options={existingSpOptions.map((s) => s.attributes.name)}
+                        options={existingSpOptions.map((s) => vocabName(s.attributes.name, $lang))}
                         bind:selected={selectedSpName}
                         noMatchingOptionsMsg={rc('noMatchingSp')}
                         maxSelect={1}

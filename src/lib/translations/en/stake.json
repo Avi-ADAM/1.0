@@ -37,6 +37,7 @@
   "kind": {
     "total": "Total value, one-time",
     "monthly": "Per month, for a period",
+    "daily": "Per day or night, for a period",
     "yearly": "Per year, for a period",
     "perUnit": "Per unit",
     "rent": "Rent, total amount"

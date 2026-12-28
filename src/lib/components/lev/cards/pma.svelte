@@ -9,6 +9,7 @@
   import { isMobileOrTablet } from '$lib/utilities/device';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { secondsLeft } from '$lib/stores/clock.svelte';
+  import { isTimed } from '$lib/resources/kinds';
   import { cycleValue, resourcePeriods, resourceUnits, resourceValue } from '$lib/resources/value';
 
   // רכיבים מודרניים
@@ -274,8 +275,7 @@
     hasStartDate ||
       hasEndDate ||
       recurring ||
-      kindOf === 'monthly' ||
-      kindOf === 'yearly'
+      isTimed(kindOf)
   );
 
   function stripHtml(html) {
@@ -454,6 +454,33 @@
           >
             <Money amount={easy > 0 ? easy : price} {projectId} />
           </span>
+        {:else if kindOf === 'daily'}
+          <span
+            onmouseenter={() => hover($t('lev.cards.common.dailyValue'))}
+            onmouseleave={() => hover('0')}
+            class="text-barbi dark:text-pink-400 font-bold"
+          >
+            <Money amount={easy > 0 ? easy : price} {projectId} /> {$t('lev.cards.common.perDay')}
+          </span>
+          {@render unitsPart()}
+          {#if periods !== null}
+            <span class="text-gray-400">×</span>
+            <span
+              onmouseenter={() => hover($t('lev.cards.common.numDays'))}
+              onmouseleave={() => hover('0')}
+              class="text-barbi dark:text-pink-400 font-bold"
+            >
+              {periods === 1 ? $t('lev.cards.common.oneDay') : `${count(periods)} ${$t('lev.cards.common.days')}`}
+            </span>
+          {/if}
+          <span class="text-gray-400">=</span>
+          <span
+            onmouseenter={() => hover($t('lev.cards.voteCard.inTotal'))}
+            onmouseleave={() => hover('0')}
+            class="font-black text-gray-900 dark:text-white"
+          >
+            <Money amount={total} {projectId} />
+          </span>
         {:else if kindOf === 'monthly'}
           <span
             onmouseenter={() => hover($t('lev.cards.common.monthlyValue'))}
@@ -515,7 +542,7 @@
         <div
           class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700 space-y-2"
         >
-          {#if recurring || kindOf === 'monthly' || kindOf === 'yearly'}
+          {#if recurring || isTimed(kindOf)}
             <div
               class="flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-gray-300 flex-wrap"
             >
@@ -524,7 +551,9 @@
               >
                 {isYearlyResource
                   ? $t('lev.cards.resourcePeriod.yearly')
-                  : $t('lev.cards.resourcePeriod.monthly')}
+                  : kindOf === 'daily'
+                    ? $t('lev.cards.common.perDay')
+                    : $t('lev.cards.resourcePeriod.monthly')}
               </span>
               {#if recurring}
                 <span class="text-gray-500 dark:text-gray-400 text-xs"
@@ -604,7 +633,9 @@
                 (<Money amount={cycleValue(terms)} {projectId} /> × {count(periods)}
                 {isYearlyResource
                   ? $t('lev.cards.voteCard.years')
-                  : $t('lev.cards.resourcePeriod.months')})
+                  : kindOf === 'daily'
+                    ? $t('lev.cards.common.days')
+                    : $t('lev.cards.resourcePeriod.months')})
               </span>
             </div>
           {/if}

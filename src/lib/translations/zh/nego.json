@@ -98,6 +98,7 @@
     "kindOfValue": "价值类型",
     "oneTimeCost": "一次性费用",
     "monthly": "每月",
+    "daily": "按天 / 按晚",
     "yearly": "每年",
     "perUnit": "按单位",
     "rent": "固定期限的租金"

@@ -1,5 +1,6 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { pictureIds } from '$lib/resources/pictures';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const handler: ActionExecutionHandler = async (params, context) => {
@@ -21,6 +22,8 @@ const handler: ActionExecutionHandler = async (params, context) => {
   };
   if (sdate) spData.sdate = sdate;
   if (fdate) spData.fdate = fdate;
+  // Sent whole by the edit form; left out by a caller that knows nothing of pictures.
+  if (Array.isArray(params.picIds)) spData.pics = pictureIds(params.picIds);
 
   const res = await f(STRAPI_GRAPHQL, {
     method: 'POST',
@@ -47,14 +50,15 @@ export const updateResourceRequestConfig: ActionConfig = {
     id:      { type: 'string',  required: true,  description: 'Sp ID to update' },
     name:    { type: 'string',  required: true,  description: 'Resource name' },
     descrip: { type: 'string',  required: false, description: 'Description' },
-    kindOf:  { type: 'string',  required: false, description: 'Type (total/monthly/yearly/perUnit/rent)' },
+    kindOf:  { type: 'string',  required: false, description: 'Type (total/daily/monthly/yearly/perUnit)' },
     hm:      { type: 'number',  required: false, description: 'Quantity/unit' },
     spnot:   { type: 'string',  required: false, description: 'Notes' },
     price:   { type: 'number',  required: false, description: 'Price' },
     myp:     { type: 'number',  required: false, description: 'Investment value' },
     linkto:  { type: 'string',  required: false, description: 'Link to product details' },
     sdate:   { type: 'string',  required: false, description: 'Start date (ISO)' },
-    fdate:   { type: 'string',  required: false, description: 'End date (ISO)' }
+    fdate:   { type: 'string',  required: false, description: 'End date (ISO)' },
+    picIds: { type: 'array', required: false, description: 'Upload ids of its pictures, the main one first (at most 5)' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'You must be logged in to update resources' }],
   updateStrategy: { type: 'none' },

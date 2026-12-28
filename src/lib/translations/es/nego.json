@@ -99,6 +99,7 @@
     "kindOfValue": "Tipo de valor",
     "oneTimeCost": "Coste único",
     "monthly": "Mensual",
+    "daily": "Por día / noche",
     "yearly": "Anual",
     "perUnit": "Por unidad",
     "rent": "Alquiler por un periodo"

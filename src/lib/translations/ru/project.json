@@ -475,6 +475,7 @@
     "kinds": {
       "total": "Разовая стоимость",
       "monthly": "Ежемесячно",
+      "daily": "За день / ночь",
       "yearly": "Ежегодно",
       "perUnit": "За единицу",
       "rent": "Аренда"
@@ -495,13 +496,14 @@
       "fromTemplate": "Связан с известным ресурсом — мы предложим его тем, у кого он есть.",
       "step2Sub": "Ориентировочная цена и сколько ресурс стоит в расчёте рикмы.",
       "step3Sub": "Без места ресурс может прийти откуда угодно.",
-      "step3SubDates": "Для ежемесячного или ежегодного ресурса нужна дата начала.",
+      "step3SubDates": "Для ресурса с оплатой за день, месяц или год нужна дата начала.",
       "everyMonth": "{{price}} каждый месяц",
       "everyNMonths": "{{price}} каждые {{count}} мес.",
       "everyYear": "{{price}} каждый год",
       "everyNYears": "{{price}} каждые {{count}} г.",
       "formulaUnits": "{{price}} × {{count}} ед.",
       "formulaMonths": "{{price}} × {{count}} мес.",
+      "formulaDays": "{{price}} × {{count}} дн./ноч.",
       "formulaYears": "{{price}} × {{count}} г.",
       "upTo": "до {{value}}",
       "rikmaValue": "Стоимость в рикме: {{value}}",

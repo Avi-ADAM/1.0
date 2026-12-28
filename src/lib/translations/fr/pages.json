@@ -87,6 +87,7 @@
     "kinds": {
       "total": "Total",
       "monthly": "Mensuel",
+      "daily": "Par jour / nuit",
       "perUnit": "Par unité",
       "rent": "Location",
       "yearly": "Annuel"
@@ -157,6 +158,7 @@
     "foreg": "certaines informations ne sont disponibles que pour les utilisateurs inscrits",
     "units": "unités",
     "monts": "mois",
+    "days": "jours",
     "years": "ans",
     "total": "total",
     "recurH": "ressource récurrente · approuvée à chaque cycle",
@@ -241,6 +243,8 @@
     "notAvailable": "Non disponible",
     "unlimited": "Illimité",
     "monthly": "Mensuel",
+    "photoAlt": "{{name}}, photo {{number}}",
+    "daily": "Par jour",
     "yearly": "Annuel",
     "perUnit": "Par unité",
     "inviteTitle": "Inscrivez-vous pour acheter",

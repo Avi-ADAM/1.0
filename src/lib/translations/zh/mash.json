@@ -4,6 +4,7 @@
   "total": "一次性",
   "perUnit": "按单位",
   "monthly": "每月",
+  "daily": "按天 / 按晚",
   "yearly": "每年",
   "rent": "租用",
   "linkto": "报价单链接",

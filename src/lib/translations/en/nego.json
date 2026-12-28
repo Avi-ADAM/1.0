@@ -98,6 +98,7 @@
     "kindOfValue": "Kind of value",
     "oneTimeCost": "One-time cost",
     "monthly": "Monthly",
+    "daily": "Daily / nightly",
     "yearly": "Yearly",
     "perUnit": "Per unit",
     "rent": "Rent for a fixed period"

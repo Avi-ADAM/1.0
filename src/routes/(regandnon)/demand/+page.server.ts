@@ -1,5 +1,6 @@
 import { loadDiscoveryMapData } from '$lib/server/map/loadMapData.js';
 import { translateSurface, demandMapGroups } from '$lib/server/translation/surfaces.js';
+import { vocabFor } from '$lib/server/translation/vocabMap.js';
 import type { PageServerLoad } from './$types';
 import { rtKey } from '$lib/realtime/scopes.js';
 
@@ -25,7 +26,15 @@ export const load: PageServerLoad = async ({ locals, fetch, cookies, depends }) 
     cookies.get('autoTranslate')
   );
 
+  // The skill badges of the missions.
+  const vocab = await vocabFor(
+    { names: mapData.missions.flatMap((m) => (m.meta?.skills as string[] | undefined) ?? []) },
+    (locals as any)?.lang,
+    fetch
+  );
+
   return {
+    vocab,
     isLoggedIn: isReg,
     mapData,
     translations,

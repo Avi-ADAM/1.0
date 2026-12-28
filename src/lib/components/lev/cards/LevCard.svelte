@@ -403,6 +403,7 @@
       users={buble.users}
       askId={buble.askId}
       agprice={buble.standing?.price}
+      pics={buble.pics ?? null}
       asked={buble.asked ?? null}
       projectName={buble.projectName}
       useraplyname={$nameOf(buble)}
@@ -603,6 +604,7 @@
       myp={buble.myp}
       easy={buble.easy}
       standing={buble.standing ?? null}
+      pics={buble.pics ?? null}
       asked={buble.asked ?? null}
       offered={buble.offered ?? null}
       nhours={buble.hm}

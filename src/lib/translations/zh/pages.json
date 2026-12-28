@@ -87,6 +87,7 @@
     "kinds": {
       "total": "总计",
       "monthly": "每月",
+      "daily": "按天 / 按晚",
       "perUnit": "按件",
       "rent": "租用",
       "yearly": "每年"
@@ -157,6 +158,7 @@
     "foreg": "部分信息仅对注册用户开放",
     "units": "件",
     "monts": "个月",
+    "days": "天",
     "years": "年",
     "total": "总计",
     "recurH": "周期性资源 · 每个周期批准一次",
@@ -241,6 +243,8 @@
     "notAvailable": "不可用",
     "unlimited": "不限",
     "monthly": "每月",
+    "photoAlt": "{{name}}，图片 {{number}}",
+    "daily": "每天",
     "yearly": "每年",
     "perUnit": "按件",
     "inviteTitle": "注册后购买",

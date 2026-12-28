@@ -43,7 +43,7 @@
   const mapMounted = $derived(!hydrated || $isBusiness || mapOpen);
 
   /** A resource's `kindOf` enum value in the reader's language (`mash.*`). */
-  const KINDS = ['total', 'perUnit', 'monthly', 'yearly', 'rent'];
+  const KINDS = ['total', 'perUnit', 'daily', 'monthly', 'yearly', 'rent'];
   const kindLabel = (k: string) => (KINDS.includes(k) ? $t(`mash.${k}`) : k);
 
   /** The kinds actually present in the data — quick-filter chips. */

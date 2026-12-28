@@ -14,7 +14,8 @@ import { decodeDraftParam, draftString, encodeDraftParam, normalizeDraftHtml } f
 import { normalizeCode } from '../money/currencies';
 import { MAX_BACKFILL_CYCLES } from '../recurring/backfill';
 
-export const RESOURCE_KINDS = ['total', 'monthly', 'yearly', 'perUnit', 'rent'] as const;
+/** What a new resource can be priced by ($lib/resources/kinds); a link that still says `rent` reads as one price. */
+export const RESOURCE_KINDS = ['total', 'daily', 'monthly', 'yearly', 'perUnit'] as const;
 export type ResourceKind = (typeof RESOURCE_KINDS)[number];
 
 export const RESOURCE_LOCATION_MODES = ['online', 'onsite', 'hybrid'] as const;
@@ -84,7 +85,8 @@ export function sanitizeResourceDraft(input: unknown): ResourceDraft | null {
   const descrip = draftString(o.descrip, MAX.descrip);
   if (descrip) draft.descrip = normalizeDraftHtml(descrip);
 
-  if (typeof o.kindOf === 'string' && (RESOURCE_KINDS as readonly string[]).includes(o.kindOf)) {
+  if (o.kindOf === 'rent') draft.kindOf = 'total';
+  else if (typeof o.kindOf === 'string' && (RESOURCE_KINDS as readonly string[]).includes(o.kindOf)) {
     draft.kindOf = o.kindOf as ResourceKind;
   }
   for (const key of ['price', 'maxPrice'] as const) {

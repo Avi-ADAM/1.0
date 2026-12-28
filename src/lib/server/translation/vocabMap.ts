@@ -83,7 +83,7 @@ async function readHits(strings: TranslatableString[], locale: Locale, fetch: Fe
 type Catalog = Array<{ kind: VocabKind; rows: unknown[] }>;
 let catalogKept: { at: number; value: Promise<Catalog> } | null = null;
 
-/** All four collections. One read serves every language built around the same time. */
+/** All the collections. One read serves every language built around the same time. */
 function wholeCatalog(fetch: Fetch): Promise<Catalog> {
     if (catalogKept && Date.now() - catalogKept.at < TTL_MS) return catalogKept.value;
     const value = Promise.all(VOCAB_KINDS.map(async (kind) => ({ kind, rows: await readCatalog(kind, fetch) })));
@@ -206,7 +206,9 @@ export async function findVocabByName(field: string, name: unknown, fetch: Fetch
     }
 }
 
-const FIELDS = VOCAB_KINDS.map((k) => k.field) as string[];
+// `name` is what almost every entity calls its title, so inside a payload it says
+// nothing: a page hands its resource names to `vocabFor` as `names`.
+const FIELDS = VOCAB_KINDS.map((k) => k.field).filter((f) => f !== 'name') as string[];
 
 /**
  * Every catalog name inside a payload, however deep, as `name → Strapi's Hebrew
@@ -270,8 +272,9 @@ export async function vocabNames(rows: unknown[] | null | undefined, field: stri
 
 /**
  * Catalog rows in the reader's language: the name field holds the label,
- * `baseName` what was typed, and the localizations are gone, so whoever reads
- * the row has one name to show and to match by. A row whose label another row
+ * `baseName` what was typed, `labelLang` the language of the label (so a page that
+ * stays open when the reader switches can name the row again), and the
+ * localizations are gone, so whoever reads the row has one name to show and to match by. A row whose label another row
  * already has keeps its typed name (`vocabClashes`).
  *
  * With no map to go by, the rows come back as they are, for the browser to name
@@ -295,6 +298,6 @@ export async function localizeVocabRows<T extends object>(
         const source = normalizeForHash(base);
         const strapi = locale === 'he' ? a.localizations?.data?.[0]?.attributes?.[field] : null;
         const label = clashes.has(source) ? base : (map[source] ?? (strapi || base));
-        return { ...row, attributes: { ...a, [field]: label, baseName: base, localizations: { data: [] } } } as T;
+        return { ...row, attributes: { ...a, [field]: label, baseName: base, labelLang: String(locale), localizations: { data: [] } } } as T;
     });
 }

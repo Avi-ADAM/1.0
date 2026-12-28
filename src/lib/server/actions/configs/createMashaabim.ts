@@ -1,5 +1,6 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { warmVocab } from '$lib/server/translation/vocabImport.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const handler: ActionExecutionHandler = async (params, context) => {
@@ -31,6 +32,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
   });
   const json = await res.json();
   if (json.errors) throw new Error(json.errors[0].message);
+  void warmVocab([String(name)], f);
   return json.data.createMashaabim.data;
 };
 
@@ -42,7 +44,7 @@ export const createMashaabimConfig: ActionConfig = {
     name:    { type: 'string', required: true,  description: 'Resource name' },
     price:   { type: 'number', required: false, description: 'Price/value' },
     descrip: { type: 'string', required: false, description: 'Short description' },
-    kindOf:  { type: 'string', required: false, description: 'Type (total/monthly/yearly/perUnit/rent)' },
+    kindOf:  { type: 'string', required: false, description: 'Type (total/daily/monthly/yearly/perUnit)' },
     linkto:  { type: 'string', required: false, description: 'Link to product details' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'You must be logged in to create resources' }],

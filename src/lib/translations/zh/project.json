@@ -475,6 +475,7 @@
     "kinds": {
       "total": "一次性成本",
       "monthly": "每月",
+      "daily": "按天 / 按晚",
       "yearly": "每年",
       "perUnit": "按件",
       "rent": "租用"
@@ -495,13 +496,14 @@
       "fromTemplate": "已关联到一项已知资源——我们会把它推荐给拥有它的人。",
       "step2Sub": "预估价格，以及这项资源在里克玛中的价值。",
       "step3Sub": "如果没有地点，资源可以来自任何地方。",
-      "step3SubDates": "按月或按年的资源需要一个开始日期。",
+      "step3SubDates": "按天、按月或按年的资源需要开始日期。",
       "everyMonth": "每月 {{price}}",
       "everyNMonths": "每 {{count}} 个月 {{price}}",
       "everyYear": "每年 {{price}}",
       "everyNYears": "每 {{count}} 年 {{price}}",
       "formulaUnits": "{{price}} × {{count}} 件",
       "formulaMonths": "{{price}} × {{count}} 个月",
+      "formulaDays": "{{price}} × {{count}} 天/晚",
       "formulaYears": "{{price}} × {{count}} 年",
       "upTo": "最多 {{value}}",
       "rikmaValue": "在里克玛中的价值：{{value}}",

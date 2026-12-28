@@ -484,6 +484,7 @@
     "viewResource": "查看资源页面",
     "more": "+{{count}}",
     "perMonth": "每月",
+    "perDay": "每天",
     "perYear": "每年",
     "perUnit": "按件",
     "perPeriod": "整个期间",

@@ -17,8 +17,9 @@
  */
 export type AvailabilityModel = 'exclusive' | 'pooled' | 'unlimited' | 'consumable';
 
-/** `Enum_Mashaabim_Kindof` — the existing billing axis, unchanged. */
-export type ResourceKind = 'total' | 'rent' | 'monthly' | 'yearly' | 'perUnit';
+/** `Enum_Mashaabim_Kindof` — the billing axis. */
+export type { ResourceKind } from './kinds.js';
+import type { ResourceKind } from './kinds.js';
 
 /**
  * `hold | confirmed | active` hold capacity; `done | cancelled` do not.

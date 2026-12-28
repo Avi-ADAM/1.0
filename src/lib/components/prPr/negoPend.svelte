@@ -9,6 +9,7 @@
   import LocationNego from '$lib/components/conf/locationNego.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
   import { lang } from '$lib/stores/lang';
+  import { hasPeriod } from '$lib/resources/personalResource';
   import { toIsoDateString } from '$lib/func/montsi.svelte';
   import { countsUnits, cycleValue, resourceUnits, resourceValue } from '$lib/resources/value';
   import { toast } from 'svelte-sonner';
@@ -541,7 +542,7 @@
     {#if onSubmit && candidateRound?.easy != null && candidateRound.easy !== easy}
       <p class="text-xs text-barbi/70 px-2 -mt-1 mb-1 inline-flex items-center gap-1"><EntityIcon kind="idea" size={12} /> {$t('nego.cand.candidateProposed')} <strong><Money amount={candidateRound.easy} {projectId} /></strong></p>
     {/if}
-    {#if kindOf == 'yearly' || kindOfb == 'yearly' || kindOfb == 'monthly' || kindOf == 'monthly' || kindOf == 'rent' || kindOfb == 'rent'}
+    {#if hasPeriod(kindOf) || hasPeriod(kindOfb)}
       <DateNego
         date={sqadualed}
         bind:dateb={sqadualed2}

@@ -21,16 +21,20 @@ describe('readTemplates', () => {
       row(1, {
         name: 'Projector',
         descrip: '<p>Full HD</p><p>with a cable</p>',
-        kindOf: 'rent',
+        kindOf: 'daily',
         price: 350,
         localizations: { data: [{ attributes: { locale: 'he', name: 'מקרן' } }] }
       })
     ];
     expect(readTemplates(rows, 'he')[0]).toEqual({
-      id: '1', name: 'מקרן', descrip: 'Full HD\n\nwith a cable', kindOf: 'rent', price: 350, linkto: ''
+      id: '1', name: 'מקרן', descrip: 'Full HD\n\nwith a cable', kindOf: 'daily', price: 350, linkto: ''
     });
     // A Hebrew row is not what a French reader should be shown.
     expect(readTemplates(rows, 'fr')[0].name).toBe('Projector');
+  });
+
+  it('reads the retired "for a fixed period" as one price', () => {
+    expect(readTemplates([row(1, { name: 'Van', kindOf: 'rent' })], 'en')[0].kindOf).toBe('total');
   });
 
   it('survives rows with nothing in them', () => {
@@ -63,10 +67,10 @@ describe('finding a template by what was typed', () => {
 });
 
 describe('templateFill', () => {
-  const full = tpl({ descrip: 'Full HD', kindOf: 'rent', price: 350, linkto: 'https://a.example' });
+  const full = tpl({ descrip: 'Full HD', kindOf: 'daily', price: 350, linkto: 'https://a.example' });
   it('completes an empty form', () => {
     expect(templateFill(full, emptyForm())).toEqual({
-      descrip: 'Full HD', kindOf: 'rent', price: 350, linkto: 'https://a.example'
+      descrip: 'Full HD', kindOf: 'daily', price: 350, linkto: 'https://a.example'
     });
   });
   it('never replaces what the person said', () => {
@@ -91,11 +95,16 @@ describe('formProblems', () => {
   it('looks at the dates only of a kind that has them', () => {
     const form = { ...emptyForm(), name: 'Van', start: '2027-02-01', end: '2027-01-01' };
     expect(formProblems(form)).toEqual([]);
-    expect(formProblems({ ...form, kindOf: 'rent' })).toEqual(['dates']);
+    expect(formProblems({ ...form, kindOf: 'daily' })).toEqual(['dates']);
   });
 });
 
 describe('toActionParams', () => {
+  it('sends the pictures in their order, the main one first', () => {
+    const pic = (id: string) => ({ id, url: id, thumb: id });
+    expect(toActionParams({ ...emptyForm(), name: 'Van', pictures: [pic('4'), pic('2')] }, null).picIds).toEqual(['4', '2']);
+    expect(toActionParams({ ...emptyForm(), name: 'Van' }, null).picIds).toBeUndefined();
+  });
   it('sends numbers and trimmed words, also from cleared fields', () => {
     const form = { ...emptyForm(), name: ' Van ', price: null, myp: null, quantity: null };
     expect(toActionParams(form, null)).toMatchObject({
@@ -106,7 +115,7 @@ describe('toActionParams', () => {
     const form = { ...emptyForm(), name: 'Van', quantity: 4, start: '2027-01-01', end: '2027-02-01' };
     expect(toActionParams(form, '7')).toMatchObject({ quantity: 1, startDate: undefined, endDate: undefined, mashaabimId: '7' });
     expect(toActionParams({ ...form, kindOf: 'perUnit' }, '7').quantity).toBe(4);
-    expect(toActionParams({ ...form, kindOf: 'rent' }, '7').startDate).toBe('2027-01-01T00:00:00.000Z');
+    expect(toActionParams({ ...form, kindOf: 'daily' }, '7').startDate).toBe('2027-01-01T00:00:00.000Z');
   });
   it('the value asked of a rikma is the price unless said otherwise, and always when it only sells', () => {
     const form = { ...emptyForm(), name: 'Van', price: 100 };

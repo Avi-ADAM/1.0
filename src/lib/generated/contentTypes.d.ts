@@ -2988,7 +2988,7 @@ export interface ApiMashaabimMashaabim extends Schema.CollectionType {
         };
       }>;
     kindOf: Attribute.Enumeration<
-      ['total', 'monthly', 'yearly', 'perUnit', 'rent']
+      ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent']
     > &
       Attribute.SetPluginOptions<{
         i18n: {
@@ -3863,7 +3863,7 @@ export interface ApiNegoMashNegoMash extends Schema.CollectionType {
     name: Attribute.String;
     descrip: Attribute.Text;
     kindOf: Attribute.Enumeration<
-      ['total', 'monthly', 'yearly', 'perUnit', 'rent']
+      ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent']
     >;
     hm: Attribute.Decimal;
     spnot: Attribute.RichText;
@@ -4071,7 +4071,7 @@ export interface ApiOpenMashaabimOpenMashaabim extends Schema.CollectionType {
       'api::project.project'
     >;
     kindOf: Attribute.Enumeration<
-      ['total', 'perUnit', 'rent', 'monthly', 'yearly']
+      ['total', 'perUnit', 'rent', 'daily', 'monthly', 'yearly']
     > &
       Attribute.SetPluginOptions<{
         i18n: {
@@ -4927,7 +4927,7 @@ export interface ApiPmashPmash extends Schema.CollectionType {
       'api::project.project'
     >;
     kindOf: Attribute.Enumeration<
-      ['total', 'monthly', 'yearly', 'perUnit', 'rent']
+      ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent']
     >;
     hm: Attribute.Decimal & Attribute.DefaultTo<1>;
     spnot: Attribute.Text;
@@ -5814,7 +5814,7 @@ export interface ApiRikmashRikmash extends Schema.CollectionType {
   attributes: {
     name: Attribute.String;
     kindOf: Attribute.Enumeration<
-      ['total', 'monthly', 'yearly', 'perUnit', 'rent']
+      ['total', 'daily', 'monthly', 'yearly', 'perUnit', 'rent']
     >;
     price: Attribute.Decimal;
     agprice: Attribute.Decimal;
@@ -6611,7 +6611,7 @@ export interface ApiSpSp extends Schema.CollectionType {
         };
       }>;
     kindOf: Attribute.Enumeration<
-      ['monthly', 'yearly', 'rent', 'perUnit', 'total']
+      ['daily', 'monthly', 'yearly', 'rent', 'perUnit', 'total']
     > &
       Attribute.SetPluginOptions<{
         i18n: {

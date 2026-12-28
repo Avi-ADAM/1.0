@@ -98,6 +98,7 @@
     "kindOfValue": "Type de valeur",
     "oneTimeCost": "Coût ponctuel",
     "monthly": "Mensuel",
+    "daily": "Par jour / nuit",
     "yearly": "Annuel",
     "perUnit": "Par unité",
     "rent": "Location pour une période fixe"

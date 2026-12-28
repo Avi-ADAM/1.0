@@ -1175,6 +1175,7 @@ export const qidsAccess = {
   '483vocabRoles': { allow: ['serviceAdmin'] },
   '484vocabWorkWays': { allow: ['serviceAdmin'] },
   '485vocabValues': { allow: ['serviceAdmin'] },
+  '510vocabResources': { allow: ['serviceAdmin'] },
   '486backfillRatsons': { allow: ['serviceAdmin'] },
   '487backfillMaagadim': { allow: ['serviceAdmin'] },
   '497wishPayers': { allow: ['serviceAdmin'] }, // $lib/server/wish/payers; others' ceilings

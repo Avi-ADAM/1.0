@@ -39,9 +39,8 @@ const handler: ActionExecutionHandler = async (params, context) => {
   const json = await res.json();
   if (json.errors) throw new Error(json.errors[0].message);
   const rows = json.data[linkp as string].data;
-  // Skills, roles, work-ways and values read in the member's language, like
-  // everywhere else; the resource templates are not part of that catalog.
-  return linkp === 'mashaabims' ? rows : localizeVocabRows(rows, field, lang, f);
+  // The names read in the member's language, like everywhere else.
+  return localizeVocabRows(rows, field, lang, f);
 };
 
 export const loadCatalogConfig: ActionConfig = {

@@ -40,6 +40,7 @@
   let KIND = $derived({
     total: $t('mash.total'),
     perUnit: $t('mash.perUnit'),
+    daily: $t('mash.daily'),
     monthly: $t('mash.monthly'),
     yearly: $t('mash.yearly'),
     rent: $t('mash.rent')
