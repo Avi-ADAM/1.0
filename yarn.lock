@@ -4013,10 +4013,10 @@
   resolved "https://registry.npmjs.org/@tiptap/extension-heading/-/extension-heading-2.27.3.tgz"
   integrity sha512-VWcj9b5VAhMJSAeG8xZyzCaVCcwmBGJL2k77lE2ZQaCS/jSvKUTN5ntd/1vwLrmaduciB7FmdVgOmWFcODyX1Q==
 
-"@tiptap/extension-highlight@^2.9.1":
-  version "2.27.2"
-  resolved "https://registry.npmjs.org/@tiptap/extension-highlight/-/extension-highlight-2.27.2.tgz"
-  integrity sha512-ZjlktDdMjruMJFAVz0TbQf0v92Jqkc7Ri1iZJqBXuLid+r+GxUzl2CVAV7qq5yagkGQgvAG+WGsMk880HgR3MA==
+"@tiptap/extension-highlight@^2.27.3":
+  version "2.27.3"
+  resolved "https://registry.yarnpkg.com/@tiptap/extension-highlight/-/extension-highlight-2.27.3.tgz#e9cbd3a0a31a9c28b61bb26b6644a7a366778f1a"
+  integrity sha512-NalKhoLGfXelD1P+2wThcpiorINDqeNz05brko28Tg+Ue9skOKO54Uh0XCoe93Mig/MvP/KQbi578LCYz8mqmw==
 
 "@tiptap/extension-history@^2.27.3":
   version "2.27.3"
