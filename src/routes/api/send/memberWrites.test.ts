@@ -5,7 +5,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$env/dynamic/private', () => ({ env: { ADMINMONTHER: 'service-token' } }));
+vi.mock('$env/dynamic/private', () => ({ env: { ADMINMONTHER: 'service-token', CONSENSUS_PUBLIC_TOKEN: 'consensus-token', CONSENSUS_PROXY_SECRET: 'consensus-secret' } }));
 vi.mock('$lib/server/strapiUrl.js', () => ({ STRAPI_GRAPHQL: 'http://strapi/graphql', STRAPI_URL: 'http://strapi' }));
 vi.mock('$lib/server/internalSecret.js', () => ({
   isInternalRequest: (r: Request) => r.headers.get('x-internal-secret') === 'inside'
@@ -24,7 +24,7 @@ import { POST } from './+server.js';
 const TABLES = [
   'plugin::users-permissions.user',
   'plugin::upload.file',
-  ...['project', 'sp', 'matanot', 'tosplit', 'haluka', 'finnished-mission', 'sale', 'open-mashaabim', 'negotiation', 'position', 'argument'].map(
+  ...['project', 'sp', 'matanot', 'tosplit', 'haluka', 'finnished-mission', 'sale', 'open-mashaabim', 'negotiation', 'position', 'argument', 'issue', 'clause'].map(
     (name) => `api::${name}.${name}`
   )
 ];
@@ -44,7 +44,7 @@ async function world() {
   };
   vi.stubGlobal('fetch', async (_url: string, init: any) => {
     const { query, variables } = JSON.parse(init.body);
-    if (/^\s*mutation/.test(query)) writes.push(query);
+    if (/^\s*mutation/.test(query)) writes.push(init.body);
     return new Response(JSON.stringify(await answer(query, variables)));
   });
 
@@ -70,12 +70,12 @@ async function world() {
   const nobodys = await make('Position', { publishedAt, heading: 'old', negotiation: talk });
   const point = await make('Argument', { publishedAt, body: 'cheap', stance: 'pro', position: mine, authorExternalId: owner });
 
-  /** The endpoint as a member's browser reaches it, or (`inside`) as the server does. */
-  const send = async (uid: string | null, queId: string, arg: Record<string, unknown>, inside = false) => {
+  /** The endpoint as a member's browser reaches it, or (`inside`) as the server or the consensus site does. */
+  const send = async (uid: string | null, queId: string, arg: Record<string, unknown>, inside: boolean | 'consensus' = false) => {
     const request = new Request('https://x.test/api/send', {
       method: 'POST',
-      headers: inside ? { 'x-internal-secret': 'inside' } : {},
-      body: JSON.stringify({ isSer: inside, data: { queId, arg } })
+      headers: inside === 'consensus' ? { 'x-consensus-secret': 'consensus-secret' } : inside ? { 'x-internal-secret': 'inside' } : {},
+      body: JSON.stringify({ isSer: Boolean(inside), data: { queId, arg } })
     });
     const cookies = { get: (k: string) => (uid && k === 'jwt' ? 'member-token' : undefined) };
     try {
@@ -200,5 +200,103 @@ describe('a discussion’s texts', () => {
     expect((await w.send(w.other, '40CreateNegotiation', about)).status).toBe(403);
     expect(w.writes).toEqual([]);
     expect((await w.send(w.owner, '40CreateNegotiation', about)).status).toBe(200);
+  });
+});
+
+describe('a private discussion, by its number', () => {
+  let talk: string, position: string, argument: string, issue: string;
+  const publishedAt = new Date().toISOString();
+
+  beforeEach(async () => {
+    talk = await w.make('Negotiation', { publishedAt, topic: 'ours', visibility: 'private', shareToken: 'invite', ownerExternalId: w.owner });
+    position = await w.make('Position', { publishedAt, heading: 'a', negotiation: talk, authorExternalId: w.owner, votes: 0, voters: [] });
+    argument = await w.make('Argument', { publishedAt, body: 'b', stance: 'pro', negotiation: talk, position, authorExternalId: w.owner, votes: 0, voters: [] });
+    issue = await w.make('Issue', { publishedAt, title: 'when', negotiation: talk });
+  });
+
+  const cases: [string, () => Record<string, unknown>][] = [
+    ['CreateIssue', () => ({ negotiationId: talk, title: 'how much', publishedAt })],
+    ['CreateClause', () => ({ negotiationId: talk, positionId: position, issueId: issue, body: 'c', publishedAt })],
+    ['CreateArgument', () => ({ negotiationId: talk, positionId: position, stance: 'con', body: 'd', publishedAt })],
+    ['42UpdatePosition', () => ({ id: position, support: true })],
+    ['UpdateArgument', () => ({ id: argument, support: true })]
+  ];
+
+  it.each(cases)('%s refuses an outsider, with a wrong token too, and nothing is written', async (qid, arg) => {
+    expect((await w.send(w.other, qid, arg())).status).toBe(403);
+    expect((await w.send(w.other, qid, { ...arg(), inviteToken: 'guess' })).status).toBe(403);
+    expect(w.writes).toEqual([]);
+  });
+
+  it.each(cases)('%s passes for someone in it', async (qid, arg) => {
+    const r = await w.send(w.owner, qid, arg());
+    expect(r).toMatchObject({ status: 200 });
+    expect(r.body.errors).toBeUndefined();
+    expect(w.writes).toHaveLength(1);
+  });
+
+  it.each(cases)('%s passes for a visitor with the invite link, and the token is not written', async (qid, arg) => {
+    const r = await w.send(w.other, qid, { ...arg(), inviteToken: 'invite' });
+    expect(r).toMatchObject({ status: 200 });
+    expect(r.body.errors).toBeUndefined();
+    expect(w.writes).toHaveLength(1);
+    expect(w.writes[0]).not.toContain('invite');
+  });
+
+  it('a position’s author is in it, and votes once', async () => {
+    await w.make('Position', { publishedAt, heading: 'mine', negotiation: talk, authorExternalId: w.other });
+    expect((await w.send(w.other, '42UpdatePosition', { id: position, support: true })).status).toBe(200);
+    expect((await w.send(w.other, '42UpdatePosition', { id: position, support: true })).body.data.alreadyVoted).toBe(true);
+    expect(await w.row('position', position, 'votes voters')).toEqual({ votes: 1, voters: [`user${w.other}`] });
+  });
+
+  it('naming another discussion does not open its positions or issues', async () => {
+    const say = { negotiationId: w.talk, body: 'x', publishedAt };
+    expect((await w.send(w.other, 'CreateArgument', { ...say, positionId: position, stance: 'pro' })).status).toBe(403);
+    expect((await w.send(w.other, 'CreateClause', { ...say, positionId: position })).status).toBe(403);
+    expect((await w.send(w.other, 'CreateClause', { ...say, positionId: w.mine, issueId: issue })).status).toBe(403);
+    expect((await w.send(w.other, '42UpdatePosition', { id: position, support: true, negotiationId: w.talk })).status).toBe(403);
+    expect(w.writes).toEqual([]);
+  });
+
+  it('an argument filed under two discussions is voted on by whoever may write in both', async () => {
+    const crossed = await w.make('Argument', { publishedAt, body: 'x', stance: 'pro', negotiation: w.talk, position });
+    expect((await w.send(w.other, 'UpdateArgument', { id: crossed, support: true })).status).toBe(403);
+    expect(w.writes).toEqual([]);
+  });
+
+  it('a discussion or a position that is not there takes nothing', async () => {
+    expect((await w.send(w.other, 'CreateIssue', { negotiationId: '999', title: 't' })).status).toBe(403);
+    expect((await w.send(w.other, '41CreatePosition', { negotiationId: '999', heading: 't' })).status).toBe(403);
+    expect((await w.send(w.other, '42UpdatePosition', { id: '999', support: true })).status).toBe(403);
+    expect(w.writes).toEqual([]);
+  });
+
+  it('a discussion open to all still takes everyone’s words and votes', async () => {
+    const say = { negotiationId: w.talk, publishedAt };
+    expect((await w.send(w.other, 'CreateIssue', { ...say, title: 't' })).status).toBe(200);
+    expect((await w.send(w.other, 'CreateArgument', { ...say, positionId: w.mine, stance: 'pro', body: 'x' })).status).toBe(200);
+    expect((await w.send(w.other, 'CreateClause', { ...say, positionId: w.mine, body: 'x' })).status).toBe(200);
+    expect((await w.send(w.other, '42UpdatePosition', { id: w.mine, support: true })).status).toBe(200);
+    // An argument from before arguments named their discussion: its position does.
+    expect((await w.send(w.other, 'UpdateArgument', { id: w.point, support: true })).status).toBe(200);
+  });
+
+  it('a private discussion about a split takes its terms from the rikma, not from the link', async () => {
+    const about = await w.make('Negotiation', { publishedAt, topic: 's', visibility: 'private', shareToken: 'bridge', sourceType: 'tosplit', sourceId: w.split });
+    const side = await w.make('Position', { publishedAt, heading: 's', negotiation: about, authorExternalId: '99' });
+    const term = { negotiationId: about, title: 't', inviteToken: 'bridge', publishedAt };
+    expect((await w.send(w.other, 'CreateIssue', term)).status).toBe(403);
+    expect((await w.send(w.other, '42UpdatePosition', { id: side, support: true })).status).toBe(403);
+    expect(w.writes).toEqual([]);
+    expect((await w.send(w.owner, 'CreateIssue', { ...term, inviteToken: undefined })).status).toBe(200);
+    expect((await w.send(w.owner, '42UpdatePosition', { id: side, support: true })).status).toBe(200);
+  });
+
+  it.each(cases)('%s still passes for an agreement signer the consensus site sent', async (qid, arg) => {
+    const r = await w.send(null, qid, { ...arg(), inviteToken: 'invite', __identity: { externalId: 'charter-1', type: 'charter' } }, 'consensus');
+    expect(r).toMatchObject({ status: 200 });
+    expect(w.writes).toHaveLength(1);
+    expect(w.writes[0]).not.toContain('invite');
   });
 });

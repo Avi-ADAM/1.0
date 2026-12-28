@@ -205,8 +205,8 @@ async function readNegotiationSource(ctx, id) {
 
 /**
  * Issues and clauses of a bridged negotiation carry the terms of a main-app
- * proposal, so only a party to its source may read or add them. A discussion
- * that was not bridged keeps its existing rules.
+ * proposal, so only a party to its source may read them (adding one:
+ * `newNegotiationTerm`). A discussion that was not bridged is not checked.
  * @param {SendGuardContext} ctx
  */
 async function bridgedNegotiationContent(ctx) {
@@ -568,8 +568,9 @@ const PRE_GUARDS = {
   // membership. UpdateClause keeps its author check below.
   'ListIssues': bridgedNegotiationContent,
   'ListClauses': bridgedNegotiationContent,
-  'CreateIssue': bridgedNegotiationContent,
-  'CreateClause': bridgedNegotiationContent,
+  'CreateIssue': newNegotiationTerm,
+  'CreateClause': newNegotiationTerm,
+  'CreateArgument': newArgument,
 
   // Signing the bridge decision. The negotiation's own source decides who may
   // sign — never the client's `resolution` blob, which must name that same
@@ -609,9 +610,8 @@ const PRE_GUARDS = {
  * Whether the caller already takes part in a negotiation: its creator or
  * owner, a listed participant, or the author of a position.
  *
- * A vote does not count: the idempotent vote handler in +server.js writes
- * before any guard runs, so anyone could vote on a position by its number and
- * then count as a member. A first position, the one way in, is guarded by
+ * A vote does not count: votes cast before `guardVote` were open to anyone who
+ * knew a position's number. A first position, the one way in, is guarded by
  * `privateNegotiationWrite` below.
  *
  * @param {any} attributes  the negotiation's attributes
@@ -663,26 +663,27 @@ async function readNegotiationAccess(ctx, id) {
 }
 
 /**
- * Posting a position is how someone joins a discussion, and joining is what
- * opens a private one by its number (see the 39GetNegotiation filter). So on
- * the JWT path a first position in a private discussion needs its invite
- * token (`inviteToken`, sent by the consensus site when the page was opened
- * from the link), or a party to its bridge source. The token is a check only
- * and is never written.
- *
- * The service path is left as it was: guests and charter signers cannot read
- * a private discussion by number at all, so posting gives them nothing.
+ * The invite token sent with a write (`inviteToken`, from the consensus site when the page was
+ * opened from the link). Taken off the variables: it is a check only and never reaches Strapi.
  * @param {SendGuardContext} ctx
  */
-async function privateNegotiationWrite(ctx) {
+function takeInviteToken(ctx) {
   const token = ctx.variablesObject?.inviteToken ?? ctx.keyValueObject?.inviteToken;
   if (ctx.variablesObject) delete ctx.variablesObject.inviteToken;
-  if (ctx.isSer) return;
+  return token;
+}
 
-  const id = ctx.variablesObject?.negotiationId;
-  if (!id) throw error(400, 'Missing negotiationId');
-  const n = await readNegotiationAccess(ctx, id);
-  if (!n || n.visibility !== 'private') return;
+/**
+ * Throw unless the caller may write in this discussion. Numbers are sequential, so knowing one
+ * proves nothing: a private discussion takes its invite token, someone already in it, or a party
+ * to its bridge source. One that cannot be read is refused, not waved through.
+ * @param {SendGuardContext} ctx
+ * @param {any} n  what `readNegotiationAccess` returned
+ * @param {unknown} token
+ */
+async function requireNegotiationWriter(ctx, n, token) {
+  if (!n) throw error(403, 'Forbidden: No such discussion');
+  if (n.visibility !== 'private') return;
   if (token && n.shareToken && String(token) === String(n.shareToken)) return;
   if (isNegotiationParticipant(n, ctx)) return;
   if (n.sourceType && n.sourceId) {
@@ -690,6 +691,120 @@ async function privateNegotiationWrite(ctx) {
     return;
   }
   throw error(403, 'Forbidden: A private discussion is joined through its invite link');
+}
+
+/**
+ * Posting a position is how someone joins a discussion, and joining is what
+ * opens a private one by its number (see the 39GetNegotiation filter).
+ *
+ * The service path is left as it was: guests and charter signers cannot read
+ * a private discussion by number at all, so posting gives them nothing.
+ * @param {SendGuardContext} ctx
+ */
+async function privateNegotiationWrite(ctx) {
+  const token = takeInviteToken(ctx);
+  if (ctx.isSer) return;
+
+  const id = ctx.variablesObject?.negotiationId;
+  if (!id) throw error(400, 'Missing negotiationId');
+  await requireNegotiationWriter(ctx, await readNegotiationAccess(ctx, id), token);
+}
+
+/** Where a row of a discussion says it belongs. An argument is shown under its position. */
+const DISCUSSION_LINKS = {
+  position: 'negotiation { data { id } }',
+  issue: 'negotiation { data { id } }',
+  argument: 'negotiation { data { id } } position { data { attributes { negotiation { data { id } } } } }'
+};
+
+/**
+ * The numbers of the discussions a row belongs to: one, unless an argument was once filed under
+ * one discussion and a position of another.
+ * @param {SendGuardContext} ctx
+ * @param {keyof typeof DISCUSSION_LINKS} field
+ * @param {unknown} id
+ * @returns {Promise<string[]>}
+ */
+async function discussionsOf(ctx, field, id) {
+  const { bearer1, ep, fetch: injected } = ctx;
+  let body;
+  try {
+    const res = await (injected || fetch)(ep, {
+      method: 'POST',
+      body: JSON.stringify({
+        query: `query DiscussionOf($id: ID!) { ${field}(id: $id) { data { attributes { ${DISCUSSION_LINKS[field]} } } } }`,
+        variables: { id: String(id) }
+      }),
+      headers: { 'Content-Type': 'application/json', Authorization: bearer1 }
+    });
+    body = await res.json();
+  } catch (e) {
+    throw error(503, `Could not read the discussion of the ${field}`);
+  }
+  const row = body?.data?.[field]?.data?.attributes;
+  const ids = [row?.negotiation?.data?.id, row?.position?.data?.attributes?.negotiation?.data?.id];
+  return [...new Set(ids.filter((v) => v != null).map(String))];
+}
+
+/**
+ * The position (and issue) a new row hangs on must be of the discussion it names, or being let
+ * into one discussion would open every other.
+ * @param {SendGuardContext} ctx
+ */
+async function requireSameDiscussion(ctx) {
+  const { negotiationId, positionId, issueId } = ctx.variablesObject;
+  /** @type {['position' | 'issue', unknown][]} */
+  const named = [['position', positionId], ['issue', issueId]];
+  for (const [field, id] of named) {
+    if (id == null) continue;
+    const of = await discussionsOf(ctx, field, id);
+    if (of.length !== 1 || of[0] !== String(negotiationId)) {
+      throw error(403, `Forbidden: The ${field} is not part of this discussion`);
+    }
+  }
+}
+
+/**
+ * A new argument, by the same rule as a new position.
+ * @param {SendGuardContext} ctx
+ */
+async function newArgument(ctx) {
+  await privateNegotiationWrite(ctx);
+  if (!ctx.isSer) await requireSameDiscussion(ctx);
+}
+
+/**
+ * A new issue or clause. In a bridged discussion these are the terms of a main-app proposal, so
+ * there the invite link is not enough: only a party to the source adds them.
+ * @param {SendGuardContext} ctx
+ */
+async function newNegotiationTerm(ctx) {
+  const token = takeInviteToken(ctx);
+  if (ctx.isSer) return;
+
+  const id = ctx.variablesObject.negotiationId;
+  if (!id) throw error(400, 'Missing negotiationId');
+  const n = await readNegotiationAccess(ctx, id);
+  if (n?.sourceType && n?.sourceId) await requireBridgeSourceParty(ctx, n.sourceType, n.sourceId);
+  else await requireNegotiationWriter(ctx, n, token);
+  await requireSameDiscussion(ctx);
+}
+
+/**
+ * A vote (`support: true`), which +server.js writes itself before any other guard. It names only
+ * the position or argument, so the discussion is read from the row, never from the request.
+ *
+ * The service path (charter signers) is not checked here.
+ * @param {SendGuardContext} ctx
+ * @param {'position' | 'argument'} field
+ */
+export async function guardVote(ctx, field) {
+  const token = takeInviteToken(ctx);
+  if (ctx.isSer) return;
+
+  const of = await discussionsOf(ctx, field, ctx.variablesObject.id);
+  if (of.length === 0) throw error(403, `Forbidden: No such ${field} in a discussion`);
+  for (const id of of) await requireNegotiationWriter(ctx, await readNegotiationAccess(ctx, id), token);
 }
 
 /**
