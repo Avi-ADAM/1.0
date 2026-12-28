@@ -22,8 +22,14 @@ export type TransferReceiver<T> = {
 };
 export type TransferLeg<G, R> = { from: G; to: R; amount: number };
 
-/** Below a cent there is nothing to hand over. */
 const CENT = 0.01;
+/**
+ * What rounds to no cent at all is nothing to hand over. One whole cent *is*
+ * something: skipping it left a receiver short by a cent for every such giver.
+ * Half a cent is also far from any whole-cent amount, so float noise in a
+ * subtraction (`0.02 - 0.01`) never decides whether a cent is paid.
+ */
+const isNothing = (n: number) => n < CENT / 2;
 export const roundCents = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
 
 export function matchTransfers<G, R>(
@@ -32,18 +38,17 @@ export function matchTransfers<G, R>(
 ): TransferLeg<G, R>[] {
   const recv = receivers
     .map((r) => ({ ...r, asked: r.need, legs: [] as TransferLeg<G, R>[] }))
-    .filter((r) => r.need > CENT)
+    .filter((r) => !isNothing(r.need))
     .sort((a, b) => b.need - a.need);
-  const give = givers.filter((g) => g.give > CENT).sort((a, b) => b.give - a.give);
+  const give = givers.filter((g) => !isNothing(g.give)).sort((a, b) => b.give - a.give);
 
   const legs: TransferLeg<G, R>[] = [];
   for (const g of give) {
     let remaining = g.give;
     for (const r of recv) {
-      if (remaining <= CENT || r.need <= CENT) continue;
+      if (isNothing(remaining) || isNothing(r.need)) continue;
       if (!r.outside && String(g.id) === String(r.id)) continue; // nobody pays themself
       const amount = Math.min(remaining, r.need);
-      if (amount <= CENT) continue;
       const leg = { from: g.of, to: r.of, amount };
       legs.push(leg);
       r.legs.push(leg);
@@ -53,11 +58,13 @@ export function matchTransfers<G, R>(
   }
 
   for (const r of recv) if (r.outside) toExactCents(r.legs, r.asked);
-  return legs;
+  // Only an amount with fractions of a cent can round to an empty leg.
+  return legs.filter((l) => l.amount > 0);
 }
 
 /**
- * Whole cents on every leg, the last one carrying what rounding left. When the
+ * Whole cents on every leg: each one is what brings the running total to its own
+ * rounding, so no leg goes below zero however many small ones there are. When the
  * givers covered the need (to the cent) the legs add up to the need itself;
  * when they could not, to what they did cover.
  */
@@ -65,10 +72,12 @@ function toExactCents(legs: { amount: number }[], asked: number) {
   if (!legs.length) return;
   const covered = legs.reduce((s, l) => s + l.amount, 0);
   const target = roundCents(asked - covered <= CENT ? asked : covered);
+  let sum = 0;
   let written = 0;
-  for (const leg of legs.slice(0, -1)) {
-    leg.amount = roundCents(leg.amount);
-    written += leg.amount;
-  }
-  legs[legs.length - 1].amount = roundCents(target - written);
+  legs.forEach((leg, i) => {
+    sum += leg.amount;
+    const upTo = i === legs.length - 1 ? target : Math.min(target, roundCents(sum));
+    leg.amount = roundCents(upTo - written);
+    written = upTo;
+  });
 }
