@@ -299,4 +299,76 @@ describe('a private discussion, by its number', () => {
     expect(w.writes).toHaveLength(1);
     expect(w.writes[0]).not.toContain('invite');
   });
+
+  const signer = { __identity: { externalId: 'charter-1', type: 'charter' } };
+  const votes = cases.filter(([qid]) => qid.startsWith('42') || qid === 'UpdateArgument');
+
+  it.each(votes)('%s refuses an agreement signer without the token, and nothing is written', async (qid, arg) => {
+    expect((await w.send(null, qid, { ...arg(), ...signer }, 'consensus')).status).toBe(403);
+    expect((await w.send(null, qid, { ...arg(), ...signer, inviteToken: 'guess' }, 'consensus')).status).toBe(403);
+    // The signer's identity is a cookie: claiming the owner's number opens nothing.
+    const posing = { ...arg(), __identity: { externalId: w.owner, type: 'charter' } };
+    expect((await w.send(null, qid, posing, 'consensus')).status).toBe(403);
+    expect(w.writes).toEqual([]);
+  });
+
+  it('a signer votes freely in a discussion open to all, and by the token in a bridged one', async () => {
+    expect((await w.send(null, '42UpdatePosition', { id: w.mine, support: true, ...signer }, 'consensus')).status).toBe(200);
+    expect((await w.send(null, 'UpdateArgument', { id: w.point, support: true, ...signer }, 'consensus')).status).toBe(200);
+    w.writes.length = 0;
+
+    const about = await w.make('Negotiation', { publishedAt, topic: 's', visibility: 'unlisted', shareToken: 'bridge', sourceType: 'tosplit', sourceId: w.split });
+    const side = await w.make('Position', { publishedAt, heading: 's', negotiation: about });
+    const vote = { id: side, support: true, ...signer };
+    expect((await w.send(null, '42UpdatePosition', vote, 'consensus')).status).toBe(403);
+    expect(w.writes).toEqual([]);
+    expect((await w.send(null, '42UpdatePosition', { ...vote, inviteToken: 'bridge' }, 'consensus')).status).toBe(200);
+  });
+
+  describe('its content', () => {
+    beforeEach(async () => {
+      await w.make('Clause', { publishedAt, body: 'by May', negotiation: talk, position, issue });
+    });
+
+    const reads: [string, string, () => Record<string, unknown>][] = [
+      ['ListIssues', 'issues', () => ({ negotiationId: talk })],
+      ['ListClauses', 'clauses', () => ({ negotiationId: talk })],
+      ['ListArguments', 'arguments', () => ({ positionId: position })]
+    ];
+
+    it.each(reads)('%s refuses an outsider, with a wrong token too', async (qid, _field, arg) => {
+      expect((await w.send(w.other, qid, arg())).status).toBe(403);
+      expect((await w.send(w.other, qid, { ...arg(), inviteToken: 'guess' })).status).toBe(403);
+    });
+
+    it.each(reads)('%s answers someone in it, a visitor with the invite link, and the consensus site', async (qid, field, arg) => {
+      const answers = [
+        await w.send(w.owner, qid, arg()),
+        await w.send(w.other, qid, { ...arg(), inviteToken: 'invite' }),
+        await w.send(null, qid, { ...arg(), inviteToken: 'invite', ...signer }, 'consensus')
+      ];
+      for (const r of answers) {
+        expect(r.status).toBe(200);
+        expect(r.body.data[field].data).toHaveLength(1);
+      }
+    });
+
+    it('naming an open discussion does not open a private position’s arguments', async () => {
+      expect((await w.send(w.other, 'ListArguments', { positionId: position, negotiationId: w.talk })).status).toBe(403);
+    });
+
+    it('a discussion open to all is read by everyone, one that is not there by nobody', async () => {
+      expect((await w.send(w.other, 'ListIssues', { negotiationId: w.talk })).status).toBe(200);
+      expect((await w.send(w.other, 'ListClauses', { negotiationId: w.talk })).status).toBe(200);
+      expect((await w.send(w.other, 'ListArguments', { positionId: w.mine })).body.data.arguments.data).toHaveLength(1);
+      expect((await w.send(w.other, 'ListIssues', { negotiationId: '999' })).status).toBe(403);
+      expect((await w.send(w.other, 'ListArguments', { positionId: '999' })).status).toBe(403);
+    });
+
+    it('the terms of a discussion about a split stay the rikma’s, whatever the link', async () => {
+      const about = await w.make('Negotiation', { publishedAt, topic: 's', visibility: 'private', shareToken: 'bridge', sourceType: 'tosplit', sourceId: w.split });
+      expect((await w.send(w.other, 'ListIssues', { negotiationId: about, inviteToken: 'bridge' })).status).toBe(403);
+      expect((await w.send(w.owner, 'ListIssues', { negotiationId: about })).status).toBe(200);
+    });
+  });
 });
