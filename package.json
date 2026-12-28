@@ -166,7 +166,7 @@
     "svelte-toolbelt": "^0.13.0",
     "svelte-touch-to-mouse": "^1.0.0",
     "svelte-tour": "^1.0.7",
-    "sveltekit-i18n": "^2.4.2",
+    "sveltekit-i18n": "^3.7.0",
     "svelty-email": "^0.1.1",
     "svelty-picker": "^5.2.9",
     "tailwind-merge": "^2.6.0",
