@@ -39,6 +39,11 @@
  * on 2026-12-20, after 30 days with no shadow line in the production logs and no
  * screen left calling these mutations through the proxy, they were promoted.
  * `SEND_GUARD_MODE=log` (see `guardMode.js`) is the rollback above that.
+ *
+ * Since 2026-12-27 no mutation below is open to `user` in `qidsAccess.js` (a member's
+ * write is an action), so this is the second lock. It cannot be the only one: it does
+ * not see a create, a row that names nobody passes, and a member of the rikma passes
+ * whatever the consent flow says.
  */
 
 import { error } from '@sveltejs/kit';
@@ -142,7 +147,7 @@ export const OWNERSHIP = {
 
   // ── Deliberately unowned, each with its reason ───────────────────────────
   position: {
-    open: 'Consensus site. Authorship is `authorExternalId`, not a Strapi user; the vote path and the UpdateClause guard already check it.'
+    open: 'Consensus site. Authorship is `authorExternalId`, not a Strapi user; `authorOnlyEdit` in guards.js checks it.'
   },
   argument: { open: 'Consensus site — see `position`.' },
   clause: { open: 'Consensus site — `UpdateClause` in guards.js checks authorExternalId directly.' },
