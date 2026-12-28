@@ -14,6 +14,7 @@
 
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
+import { ownsResourceIn } from '$lib/server/resources/bookingAccess.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -137,7 +138,7 @@ export const nominateSelfResourceConfig: ActionConfig = {
     spId: { type: 'string', required: false, description: 'Existing Sp to offer (created when absent)' },
   },
 
-  authRules: [{ type: 'jwt' }],
+  authRules: [{ type: 'jwt' }, { type: 'custom', config: { checkFunction: ownsResourceIn('spId', { optional: true }) } }],
 
   notification: {
     recipients: { type: 'projectMembers', config: { projectIdParam: 'projectId' } },

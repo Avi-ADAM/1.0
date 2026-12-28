@@ -26,6 +26,7 @@ import {
   runResourceAskmAcceptance,
 } from '../helpers/runResourceAskmAcceptance.js';
 import { ensureCandidacyTimegrama } from '../../nego/timegrama.js';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 /** Requester's own "in favor" vote on the round (round 0). */
@@ -169,7 +170,7 @@ export const proposeOnOpenMashaabimConfig: ActionConfig = {
     },
   },
 
-  authRules: [{ type: 'jwt' }],
+  authRules: [{ type: 'jwt' }, { type: 'custom', config: { checkFunction: ownsResource } }],
 
   notification: {
     recipients: {

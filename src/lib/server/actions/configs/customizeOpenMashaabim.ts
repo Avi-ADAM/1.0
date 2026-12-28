@@ -10,6 +10,7 @@
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig } from '../types.js';
 import { openMashaabimProposalHandler } from './proposeOnOpenMashaabim.js';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 export const customizeOpenMashaabimConfig: ActionConfig = {
@@ -30,7 +31,7 @@ export const customizeOpenMashaabimConfig: ActionConfig = {
     },
   },
 
-  authRules: [{ type: 'jwt' }],
+  authRules: [{ type: 'jwt' }, { type: 'custom', config: { checkFunction: ownsResource } }],
 
   notification: {
     recipients: { type: 'specificUsers', config: { userIdsParam: 'recipientIds' } },

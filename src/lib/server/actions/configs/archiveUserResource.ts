@@ -1,13 +1,13 @@
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { STRAPI_GRAPHQL } from '$lib/server/strapiUrl.js';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 /**
  * Archive (soft-delete) one of the current user's personal resources (Sp).
  *
- * Replaces the old client-side GraphQL mutation that exposed the JWT. Strapi's
- * own ownership permissions on the Sp collection enforce that the caller may
- * only archive their own resource; we additionally require a valid JWT.
+ * Replaces the old client-side GraphQL mutation that exposed the JWT. Strapi
+ * does not check whose Sp it is, so `ownsResource` does.
  *
  * PLAN_USER_OFFERINGS §8.5: a resource published as a product carries a linked
  * personal Matanot — archiving the Sp archives that product too (never
@@ -45,7 +45,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${jwt}` },
     body: JSON.stringify({
       query: `mutation {
-        updateSp(id: ${spId}, data: { archived: true }) {
+        updateSp(id: ${JSON.stringify(String(spId))}, data: { archived: true }) {
           data { id }
         }
       }`
@@ -68,7 +68,10 @@ export const archiveUserResourceConfig: ActionConfig = {
   paramSchema: {
     spId: { type: 'string', required: true, description: 'Id of the Sp resource to archive' }
   },
-  authRules: [{ type: 'jwt', errorMessage: 'You must be logged in to remove a resource' }],
+  authRules: [
+    { type: 'jwt', errorMessage: 'You must be logged in to remove a resource' },
+    { type: 'custom', config: { checkFunction: ownsResource } }
+  ],
   notification: {
     recipients: { type: 'specificUsers', config: { userIdsParam: 'notifyUserIds', excludeSender: false } },
     templates: {

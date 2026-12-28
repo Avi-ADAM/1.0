@@ -7,6 +7,7 @@ import {
 } from '../helpers/runResourceAskmAcceptance.js';
 import { writeFirstRound } from '../helpers/firstRound.js';
 import { askedOver } from '$lib/resources/value';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 /** Initial "in favor" vote when the requester is already a project member (reqtom / availiableResorce pattern). */
@@ -204,7 +205,7 @@ export const createMashaabimRequestConfig: ActionConfig = {
     },
   },
 
-  authRules: [{ type: 'jwt' }],
+  authRules: [{ type: 'jwt' }, { type: 'custom', config: { checkFunction: ownsResource } }],
 
   notification: {
     recipients: {

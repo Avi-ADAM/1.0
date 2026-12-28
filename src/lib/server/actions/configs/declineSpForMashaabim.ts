@@ -1,16 +1,17 @@
 /**
  * Action Configuration: Decline an Sp (resource-share suggestion) for a Mashaabim request
  *
- * Fired by a project member when they reject a particular Sp that was offered
- * for one of their openMashaabim slots. Adds the openMashaabim id to the Sp's
+ * Fired from the heart card by the holder of an Sp, when a rikma's open need was
+ * suggested for it and they pass. Adds the openMashaabim id to their Sp's
  * `declinedm` list (mirrors qid `126updateSpDeclined`).
  *
- * Auth: caller must be authenticated and a member of the project that owns
- * the openMashaabim.
+ * Auth: the holder of the Sp. Usually not a member of the rikma: the suggestion
+ * is what would bring them in.
  */
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { dismissSuggestion } from '$lib/server/matching/engine';
+import { ownsResource } from '$lib/server/resources/bookingAccess.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 const declineSpForMashaabimHandler: ActionExecutionHandler = async (
@@ -55,11 +56,7 @@ export const declineSpForMashaabimConfig: ActionConfig = {
 
   authRules: [
     { type: 'jwt' },
-    {
-      type: 'projectMember',
-      config: { projectIdParam: 'projectId' },
-      errorMessage: 'Must be a project member to decline a resource suggestion',
-    },
+    { type: 'custom', config: { checkFunction: ownsResource } },
   ],
 
   updateStrategy: { type: 'none' },
