@@ -85,7 +85,7 @@ const PAGES = [
   // English-only documents: no `?lang=` alternates (ugcIndex.js SINGLE_LANGUAGE_ROUTES).
   { path: '/guid/ai', lastmod: '2026-08-03T00:00:00+00:00', priority: '0.60', changefreq: 'monthly', i18n: false },
   { path: '/faq', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.80', changefreq: 'monthly' },
-  { path: '/about', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
+  { path: '/about', lastmod: '2026-12-27T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
   { path: '/grow', lastmod: '2026-08-13T00:00:00+00:00', priority: '0.75', changefreq: 'monthly' },
   // Written, live, linked from the homepage - and missing from this list until
   // now, so nothing pointed a crawler at roughly 700 lines of copy. /solution

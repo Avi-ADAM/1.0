@@ -1,16 +1,37 @@
 {
-  "title": "About the Agreement on Peace and Security",
-  "imageAlt": "Peace",
-  "intro1": "People are free when they act with reciprocity and consent.\nThese values are shared in every language, culture and country - and yet wars, coercion and violence remain.",
-  "intro2": "A universal wording unites everyone who wants a life free of violence.",
-  "intro3": "One wording that everyone agrees on lets people from different countries, nations and cultures trust one another, know that the value of life comes before everything for all of us, and reach mutual consent.",
-  "contact": "Comments, notes and anything else by email: {{email}}",
-  "aboutPrefix": "About",
-  "prayerTitle": "A Prayer for Peace / Rabbi Nachman of Breslov",
-  "prayerBody": "Master of peace, Sovereign to whom peace belongs, who makes peace and creates all.\nMay it be Your will to abolish wars and bloodshed from the world, and to spread a great and wondrous peace over the earth,\nso that nation shall not lift up sword against nation, neither shall they learn war any more.\nHelp us and save us all, that we may always hold fast to the way of peace, and that there be a truly great peace between every person and their fellow, between husband and wife, and no dispute at all, even in the heart, among all people.\nMay everyone love peace and pursue peace always, in truth and with a whole heart; may we hold no grudge ever, not even against those who disagree with us,\nand may we never shame any person in the world, from the least to the greatest, and truly fulfil the commandment \"Love your neighbour as yourself\" with all our heart, body, soul and means.\nAnd may the verse be fulfilled in us: \"I will give peace in the land, and you shall lie down and none shall make you afraid; I will remove evil beasts from the land, and the sword shall not pass through your country.\"\nThe Eternal is peace; bless us with peace.",
-  "linkFacebook": "1💗1 on",
-  "linkTreaty": "The World Agreement for Peace and Security on",
-  "linkNft": "The NFT collection",
-  "linkDonate": "Support us with",
-  "linkDiscord": "The Discord channel"
+  "meta": {
+    "title": "About 1💗1 · partnerships by consent",
+    "description": "What 1💗1 is, who builds it, and where to read more: how it all connects, why consent, and how profit is split by what each one brought."
+  },
+  "title": "About 1💗1",
+  "p1": "1💗1 is a place for partnerships. Decisions are made by consent, every contribution of time, money and equipment is measured, and the profit is split by it.",
+  "p2": "A partnership like this is called a rikma. 1💗1 itself is built in one, and it is open to read.",
+  "linksTitle": "Read more",
+  "links": {
+    "how": {
+      "title": "How it all connects",
+      "text": "An animated map: from a request or a dream, through work and resources, to income and the split."
+    },
+    "why": {
+      "title": "Why consent",
+      "text": "What changes when consent is checked again at every step, instead of being given once."
+    },
+    "split": {
+      "title": "How profit is split",
+      "text": "The calculation step by step, with a calculator to try."
+    },
+    "team": {
+      "title": "Who builds 1💗1",
+      "text": "The site’s own rikma: the people, the missions and the resources."
+    },
+    "faq": {
+      "title": "Questions and answers",
+      "text": "Short answers to what people usually ask."
+    },
+    "treaty": {
+      "title": "The worldwide agreement",
+      "text": "It used to be the heart of this site. Today it has a site of its own."
+    }
+  },
+  "contact": "Questions and comments: {{email}}"
 }
