@@ -15,7 +15,7 @@ vi.mock('./warm.js', () => ({
 
 import { pageTranslations, type SurfaceData, type PageTranslations } from './pageTranslations.svelte';
 import { autoTranslate, showOriginals } from '$lib/stores/autoTranslate.js';
-import { hashSource } from './normalize.js';
+import { hashFor, hashSource } from './normalize.js';
 
 const HE = 'פיתוח אתר הזמנות למרפאה קהילתית';
 const EN = 'Development of a booking site for a community clinic';
@@ -130,6 +130,21 @@ describe('warming', () => {
     it('asks nothing when nothing was missed', () => {
         const { stop } = mount(DATA);
         expect(warmTranslations).not.toHaveBeenCalled();
+        stop();
+    });
+});
+
+describe('a brand (§21)', () => {
+    it('is shown as written and never claims the provenance line', () => {
+        const BRAND = 'Event by Click';
+        const hit = { text: 'איוונט ביי קליק', srcLang: 'en', mode: 'transliterate', engine: 'gemini', quality: 'machine' };
+        const { tr, stop } = mount(
+            { translations: { locale: 'he', misses: [], hits: { [hashFor(BRAND, 'name')]: hit } } as never, pending: [] },
+            'he'
+        );
+        expect(tr.hitFor(BRAND)?.text).toBe(hit.text);
+        expect(tr.textFor(BRAND)).toBe(BRAND);
+        expect(tr.firstReal(BRAND)).toBeUndefined();
         stop();
     });
 });

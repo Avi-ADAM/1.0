@@ -22,14 +22,14 @@
 import { glossaryFor } from '$lib/translation/glossary.js';
 import { CODES } from '$lib/i18n/locales.js';
 import { validateBatchShape, type EngineItem } from './validate.js';
-import type { Locale, TranslationMode } from '$lib/translation/types.js';
+import type { Locale, RequestMode } from '$lib/translation/types.js';
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta';
 
 export interface TranslateItem {
     /** The source hash. Correlates the answer back to the string; never a key. */
     id: string;
-    mode: TranslationMode;
+    mode: RequestMode;
     text: string;
 }
 
@@ -67,7 +67,7 @@ export class TranslateEngineError extends Error {
  * it wraps JSON in prose or in a fenced block roughly one call in twenty, and
  * every one of those is a whole batch thrown away.
  */
-function responseSchema(targets: Locale[]) {
+function responseSchema(targets: Locale[], withNames: boolean) {
     return {
         type: 'OBJECT',
         properties: {
@@ -78,6 +78,10 @@ function responseSchema(targets: Locale[]) {
                     properties: {
                         id: { type: 'STRING' },
                         detected: { type: 'STRING' },
+                        // Before `out`, so the verdict is made before the text is.
+                        ...(withNames
+                            ? { kind: { type: 'STRING', enum: ['brand', 'descriptive', 'text'] } }
+                            : {}),
                         out: {
                             type: 'OBJECT',
                             properties: Object.fromEntries(
@@ -86,7 +90,8 @@ function responseSchema(targets: Locale[]) {
                             required: targets
                         }
                     },
-                    required: ['id', 'detected', 'out']
+                    required: ['id', 'detected', ...(withNames ? ['kind'] : []), 'out'],
+                    propertyOrdering: ['id', 'detected', ...(withNames ? ['kind'] : []), 'out']
                 }
             }
         },
@@ -138,6 +143,18 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
           `a name that means "blessed" stays the name, it does not become the word.\n`
         : '';
 
+    const groupNameBlock = items.some((i) => i.mode === 'name')
+        ? `\nItems marked mode="name" are the NAME OF A GROUP. First decide "kind":\n` +
+          `- "brand": a coined or trade name, a person's or place's name used as the name, a play on ` +
+          `words, or a phrase in a foreign language chosen for its sound. Example: "Event by Click".\n` +
+          `- "descriptive": ordinary words that say what the group is or does, so a reader gains by ` +
+          `understanding them. Example: "הרקמה של השכונה".\n` +
+          `A brand is rendered by SOUND in the target's script, never by meaning; when the target ` +
+          `uses the script it is already written in, repeat it unchanged. A descriptive name is ` +
+          `translated; a brand inside it stays as written. If in doubt, answer "descriptive".\n` +
+          `For every item with another mode, "kind" is "text".\n`
+        : '';
+
     return [
         `You are translating user-written text from a partnership platform into ${targets
             .map((l) => LANG_NAMES[l])
@@ -153,6 +170,7 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
         '- Keep the register of the original: a one-line mission title stays one line.',
         glossaryBlock,
         modeBlock,
+        groupNameBlock,
         'ITEMS:',
         JSON.stringify(
             items.map((i) => ({ id: i.id, mode: i.mode, text: i.text })),
@@ -196,7 +214,10 @@ export function geminiEngine(opts: GeminiOptions): TranslateEngine {
                         contents: [{ role: 'user', parts: [{ text: buildPrompt(items, targets) }] }],
                         generationConfig: {
                             responseMimeType: 'application/json',
-                            responseSchema: responseSchema(targets),
+                            responseSchema: responseSchema(
+                                targets,
+                                items.some((i) => i.mode === 'name')
+                            ),
                             // Translation is not a creative task. Low temperature
                             // also makes the same source hash the same output on
                             // a re-run, which is what makes a cache honest.

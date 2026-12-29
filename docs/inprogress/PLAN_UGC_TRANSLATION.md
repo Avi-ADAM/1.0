@@ -323,6 +323,8 @@ this site it is usually descriptive Hebrew prose ("רקמת פיתוח קהיל�
 brand. Make it configurable per project later if brands complain (`Project.
 nameIsBrand: boolean`), not now.
 
+> **Superseded by §21**: each name is judged on its own, brand or description.
+
 ### 4.4 The user preference
 
 `off | onDemand (default) | always` — stored in localStorage immediately, and
@@ -906,6 +908,7 @@ the last step, and it is the same endpoint on a clock.
    transliterate? §4.3 recommends translating, with a per-project override
    deferred. **Shipped as `translate`** (the recommendation), reversible by one
    line in `fields.js`. Still worth confirming before P2 spends anything on it.
+   **Answered in §21 (2026-12-29): neither, name by name.**
 2. **Chat / forum messages** — on-demand button only (recommended), or
    automatic like everything else? Volume is high and value per string is low.
 3. **Default preference** — `onDemand` for everyone, or `always` for users whose
@@ -1644,3 +1647,36 @@ row's flattened subtitle is not any directory's string, so those are left to
 Add `levCards` to `TRANSLATE_SURFACES` on **Vercel** (the page and the lookup
 endpoint) and on the **VPS** (the backfill, so the `project` / `openMission`
 walkers fill the names). Nothing on 1.0b.
+
+---
+
+## 21. A rikma's name: a brand or a description *(built 2026-12-29)*
+
+Some names are words ("הרקמה של השכונה") and a reader gains by having them
+translated. Others are brands ("Event by Click") and translating one renames it.
+One mode for the whole field is wrong for half of them, so each name is judged.
+
+| kind | example, for a Hebrew reader | what is shown |
+|---|---|---|
+| description | The neighbourhood's rikma | the translation, with the usual "translated from" line |
+| brand | Event by Click | **Event by Click**, and beside it, small, איוונט ביי קליק |
+
+- **Who decides.** `projectName` is asked about in mode `name` (`RequestMode`).
+  The engine answers `kind: brand | descriptive` in the same request that buys
+  the text, so there is no extra cost. In doubt it answers `descriptive`. An
+  answer with no `kind` stores nothing and the name shows as written.
+- **Where it is kept.** In the row's existing `mode`: `transliterate` is a
+  brand, `translate` a description. No Strapi change.
+- **A hash of its own** (`hashFor(text, 'name')`). Rows bought while every name
+  was prose are never looked up again; the daily backfill buys the names once
+  more. Until it does, a name shows as its owner wrote it.
+- **The sound is optional.** `brandGloss` is empty when the reader's script is
+  the brand's own, when the engine kept it as written, and when the reader asked
+  for originals. A place that takes only a string (`textFor`: map badges, lev
+  rows) shows the brand alone.
+- **No provenance line for a brand**: the original is already what is shown.
+
+**Not built: the rikma's own word.** The engine can be wrong, and the owner knows.
+That needs a field on `Project` in the Strapi repo (`nameKind`: `brand |
+descriptive`, null = the engine decides), a choice in the rikma's details, and
+the same consent as a change of name. It would be read before the row's `mode`.

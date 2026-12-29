@@ -20,10 +20,10 @@
  */
 
 import { CODES } from '$lib/i18n/locales.js';
-import { hashSource } from '$lib/translation/normalize.js';
+import { hashFor } from '$lib/translation/normalize.js';
 import { detectLang } from '$lib/translation/detect.js';
-import type { Locale, TranslationHit, TranslationMap, TranslationMode } from '$lib/translation/types.js';
-import type { TranslateEngine, TranslateItem } from './gemini.js';
+import type { Locale, RequestMode, TranslationHit, TranslationMap, TranslationMode } from '$lib/translation/types.js';
+import type { TranslateEngine, TranslateItem, TranslateResult } from './gemini.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 
@@ -40,10 +40,17 @@ export function isStorableSource(source: string): boolean {
     return lang === 'unknown' || isCacheLocale(lang);
 }
 
+/** The mode a row is stored with, or null when a name came back unjudged. */
+function storedMode(asked: RequestMode, kind: TranslateResult['kind']): TranslationMode | null {
+    if (asked !== 'name') return asked;
+    if (!kind) return null;
+    return kind === 'brand' ? 'transliterate' : 'translate';
+}
+
 export interface FillInput {
     /** The normalized source string, as the collector produced it. */
     source: string;
-    mode: TranslationMode;
+    mode: RequestMode;
     /** `openMission.descrip` — telemetry only, never part of a key. */
     firstSeenOn?: string;
 }
@@ -95,7 +102,7 @@ export async function fillTranslations(
     // so those thirty are one string and one row.
     const byHash = new Map<string, FillInput>();
     for (const input of inputs) {
-        const hash = hashSource(input.source);
+        const hash = hashFor(input.source, input.mode);
         if (!isStorableSource(input.source)) {
             if (!out.unfilled.includes(hash)) out.unfilled.push(hash);
             continue;
@@ -130,6 +137,15 @@ export async function fillTranslations(
             continue;
         }
 
+        // A name is stored as what the engine found it to be. No verdict, no
+        // row: guessing would either translate a brand or leave a description
+        // unread, and the source is right to show meanwhile.
+        const mode = storedMode(input.mode, result.kind);
+        if (!mode) {
+            out.unfilled.push(hash);
+            continue;
+        }
+
         let produced = 0;
         for (const target of targets) {
             if (target === declared) {
@@ -139,7 +155,7 @@ export async function fillTranslations(
                     tgtLang: target,
                     source: input.source,
                     text: input.source,
-                    mode: input.mode,
+                    mode,
                     engine: 'identity',
                     model: null,
                     hits,
@@ -158,7 +174,7 @@ export async function fillTranslations(
                 tgtLang: target,
                 source: input.source,
                 text: text.trim(),
-                mode: input.mode,
+                mode,
                 engine: 'gemini',
                 model: model ?? null,
                 hits,

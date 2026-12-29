@@ -14,7 +14,7 @@
  */
 
 import { TRANSLATABLE, fieldSpec } from './fields.js';
-import { hashSource, isWorthTranslating, normalizeForHash } from './normalize.js';
+import { hashFor, isWorthTranslating, normalizeForHash } from './normalize.js';
 import type { TranslatableString } from './types.js';
 
 /** Anything a loader might be holding an entity in. */
@@ -72,7 +72,7 @@ export function collectFromEntity(entityKey: string, entity: EntityLike): Transl
             id,
             mode: f.mode,
             source,
-            hash: hashSource(source)
+            hash: hashFor(source, f.mode)
         });
     }
 
