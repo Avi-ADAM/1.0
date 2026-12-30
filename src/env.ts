@@ -68,7 +68,8 @@ const PRIVATE = [
   // The AI's first look at reported content (PLAN_REPORTS §11): none without the key, which must be of a paid project
   'REPORT_AI_DAILY', 'REPORT_AI_KEY', 'REPORT_AI_MODEL',
   // PUBLISH_SCAN=off: what is published is not checked, only what is reported (PLAN_PUBLISH_SCAN)
-  'PUBLISH_SCAN',
+  // PUBLISH_SCAN_PAST=on: what was published before the check existed is read too, once (§7 there)
+  'PUBLISH_SCAN', 'PUBLISH_SCAN_PAST',
   // Feature switches and downloads
   'ANDROID_DOWNLOAD_URL', 'CONTENT_REPORTS', 'COVER_FIRST', 'DESKTOP_RELEASE_MANIFEST_URL', 'GROUP_BUYERS', 'MISSION_HEADCOUNT', 'RESOURCE_BOOKINGS',
   'SHIFTS', 'WORLDWIDE_AGREEMENT'

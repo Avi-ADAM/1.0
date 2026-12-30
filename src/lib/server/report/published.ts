@@ -17,7 +17,7 @@ import { acting, actor } from '$lib/server/dataLayer/actor';
 import { addresses, graphqlCall } from '$lib/server/dataLayer/call';
 import he from '$lib/translations/he/report.json';
 import { fileScan, seenAs, settledBefore, type Tell } from './content.js';
-import { pageOf, readPublished, type Run } from './items.js';
+import { pageOf, readPublished, type ItemCopy, type Run } from './items.js';
 import { publishScanOpen, scanWithGroq, type ScanLook } from './review.js';
 
 type Fetch = typeof globalThis.fetch;
@@ -109,22 +109,31 @@ export function withPublishScan(inner: Fetch, graphqlUrls: string[], soon: typeo
 // ── Reading one ────────────────────────────────────────────────────────────
 
 export type ScanDeps = { run: Run; look: ScanLook; tell: Tell; tellTeam: (text: string) => Promise<void> };
-/** `asked`: the AI was. `wait`: there is no quota for so long. `failed`: it could not be read this time. */
-export type ScanEnd = { asked?: boolean; wait?: number; failed?: boolean };
+/**
+ * `asked`: the AI was. `wait`: there is no quota for so long. `failed`: it could not be read this
+ * time, and with `unseen` only its picture could not. `filed`: something was found.
+ */
+export type ScanEnd = { asked?: boolean; wait?: number; failed?: boolean; unseen?: boolean; filed?: 'hidden' | 'shown' };
 
 /** Words that were found fine since the server started. An update that changes nothing sends them again. */
 const fine = new Set<string>();
 const FINE_MAX = 5000;
+export function markFine(copy: ItemCopy): void {
+  if (fine.size >= FINE_MAX) fine.clear();
+  // By the words alone: a mission and the template it left in the catalog are read once.
+  fine.add(seenAs(copy));
+}
+/** Nothing to ask about: found fine as it is, or already with a person. */
+export const needsNoLook = async (target: ContentTarget, copy: ItemCopy, run: Run): Promise<boolean> =>
+  fine.has(seenAs(copy)) || (await settledBefore(target, copy, run));
 
 const kindName = (kind: string) => (he.content.found as Record<string, string>)[kind] ?? kind;
-const typeName = (type: string) => (he.content.type as Record<string, string>)[type] ?? type;
+export const typeName = (type: string) => (he.content.type as Record<string, string>)[type] ?? type;
 
 export async function scanOne(target: ContentTarget, by: string | null, { run, look, tell, tellTeam }: ScanDeps, now = () => new Date()): Promise<ScanEnd> {
   const item = await readPublished(target, run, now());
   if (!item) return {};
-  // By the words alone: a mission and the template it left in the catalog are read once.
-  const mark = seenAs(item.copy);
-  if (fine.has(mark) || (await settledBefore(target, item.copy, run))) return {};
+  if (await needsNoLook(target, item.copy, run)) return {};
 
   // Where the row does not say who stands behind it, it is whoever published it.
   const authors = item.authors.length ? item.authors : by ? [by] : [];
@@ -136,9 +145,9 @@ export async function scanOne(target: ContentTarget, by: string | null, { run, l
   const found = await look(item.copy, NATIVE_NAMES[lang]);
   if (!found) return { asked: true, failed: true };
   if ('wait' in found) return { wait: found.wait };
+  if ('unseen' in found) return { asked: true, failed: true, unseen: true };
   if (found.verdict === 'clear') {
-    if (fine.size >= FINE_MAX) fine.clear();
-    fine.add(mark);
+    markFine(item.copy);
     return { asked: true };
   }
   const filed = await fileScan(target, { copy: item.copy, authors }, found, lang, run, tell, now());
@@ -152,7 +161,7 @@ export async function scanOne(target: ContentTarget, by: string | null, { run, l
           : `🚨 סריקת הפרסומים מצאה תוכן חמור ולא הצליחה להסתיר אותו: ${what}`;
     await tellTeam(`${head}\nhttps://www.1lev1.com/reports/content/${filed.id}`);
   }
-  return { asked: true };
+  return { asked: true, ...(filed ? { filed: filed.hidden ? 'hidden' : 'shown' } : {}) };
 }
 
 // ── The line ───────────────────────────────────────────────────────────────
@@ -191,7 +200,7 @@ function wake(atLeast = 0): void {
   timer.unref?.();
 }
 
-async function depsOf(site: Fetch): Promise<ScanDeps> {
+export async function depsOf(site: Fetch): Promise<ScanDeps> {
   const [{ strapiClient }, { senders, teller }, { tellTeam }] = await Promise.all([
     import('$lib/server/actions/index.js'),
     import('./tell.js'),
@@ -234,16 +243,19 @@ async function work(): Promise<void> {
   wake(end.asked ? APART_MS : 0);
 }
 
+/** `type:id` → its page, or its name where it has none. */
+export function whereIs(key: string): string {
+  const [type, id] = key.split(':');
+  const page = pageOf(type, id);
+  return page ? `https://www.1lev1.com${page}` : `${typeName(type)} #${id}`;
+}
+
 /** A check that stopped working must not look like a site with nothing to find. Once a day at most. */
 async function sayUnread(tellTeam: ScanDeps['tellTeam'], wait: number): Promise<void> {
   const spent = wait > 60 * 60_000;
   if ((!unread.size && !spent) || Date.now() - saidAt < DAY) return;
   saidAt = Date.now();
-  const names = [...unread].slice(0, 10).map((k) => {
-    const [type, id] = k.split(':');
-    const page = pageOf(type, id);
-    return page ? `https://www.1lev1.com${page}` : `${typeName(type)} #${id}`;
-  });
+  const names = [...unread].slice(0, 10).map(whereIs);
   await tellTeam(
     [
       '⚠️ סריקת הפרסומים לא קראה הכול.',

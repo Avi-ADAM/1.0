@@ -113,6 +113,56 @@ export const contentReportQids = {
     } } }
   }`,
 
+  // The next ones by number, for the one pass over what was published before the check existed.
+  'scanIdsProject': `query ScanIdsProject($after: ID!, $limit: Int!) {
+    projects(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsRatson': `query ScanIdsRatson($after: ID!, $limit: Int!) {
+    ratsons(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsMatanot': `query ScanIdsMatanot($after: ID!, $limit: Int!) {
+    matanots(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsOpenMission': `query ScanIdsOpenMission($after: ID!, $limit: Int!) {
+    openMissions(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsOpenMashaabim': `query ScanIdsOpenMashaabim($after: ID!, $limit: Int!) {
+    openMashaabims(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsMaagad': `query ScanIdsMaagad($after: ID!, $limit: Int!) {
+    maagads(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsRikmaEvent': `query ScanIdsRikmaEvent($after: ID!, $limit: Int!) {
+    rikmaEvents(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsUser': `query ScanIdsUser($after: ID!, $limit: Int!) {
+    usersPermissionsUsers(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsMission': `query ScanIdsMission($after: ID!, $limit: Int!) {
+    missions(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsMashaabim': `query ScanIdsMashaabim($after: ID!, $limit: Int!) {
+    mashaabims(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsSp': `query ScanIdsSp($after: ID!, $limit: Int!) {
+    sps(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsMissionOffer': `query ScanIdsMissionOffer($after: ID!, $limit: Int!) {
+    missionOffers(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsSkill': `query ScanIdsSkill($after: ID!, $limit: Int!) {
+    skills(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsTafkidim': `query ScanIdsTafkidim($after: ID!, $limit: Int!) {
+    tafkidims(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsVallue': `query ScanIdsVallue($after: ID!, $limit: Int!) {
+    vallues(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+  'scanIdsWorkWay': `query ScanIdsWorkWay($after: ID!, $limit: Int!) {
+    workWays(filters: { id: { gt: $after } }, sort: "id:asc", pagination: { limit: $limit }) { data { id } }
+  }`,
+
   // A row of the shared catalog is hidden by unpublishing it ($at: null), and comes back with a date.
   'contentShowMission': `mutation ContentShowMission($id: ID!, $at: DateTime) { updateMission(id: $id, data: { publishedAt: $at }) { data { id } } }`,
   'contentShowMashaabim': `mutation ContentShowMashaabim($id: ID!, $at: DateTime) { updateMashaabim(id: $id, data: { publishedAt: $at }) { data { id } } }`,
