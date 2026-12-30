@@ -33,6 +33,7 @@ import { normalizeCode } from '$lib/money/currencies.js';
 import { manifestHref } from '$lib/server/pwa/manifest';
 import { contentReportsOpen } from '$lib/server/report/open';
 import { refreshHeld } from '$lib/server/discovery/held';
+import { withPublishScan } from '$lib/server/report/published';
 import {
   SUPPORTED_LANGS,
   LOCALE_PATHS,
@@ -129,6 +130,16 @@ if (readsAreOurs() && fetchIsBare) {
 // Strapi still does them (PLAN_OWN_DATA_LAYER §9). Unset: this is not here at all.
 if (doorMode() !== 'strapi' && fetchIsBare) {
   globalThis.fetch = withDoor(globalThis.fetch.bind(globalThis), [
+    STRAPI_GRAPHQL,
+    ...(env.VITE_URL ? [`${env.VITE_URL.replace(/\/+$/, '')}/graphql`] : [])
+  ]);
+}
+
+// ── What was just published is read by an AI ────────────────────────────────
+// After the write and beside it ($lib/server/report/published). The outermost, so
+// it hears of a write whichever of the two did it.
+if (fetchIsBare) {
+  globalThis.fetch = withPublishScan(globalThis.fetch.bind(globalThis), [
     STRAPI_GRAPHQL,
     ...(env.VITE_URL ? [`${env.VITE_URL.replace(/\/+$/, '')}/graphql`] : [])
   ]);
@@ -346,7 +357,7 @@ export async function handle({ event, resolve }) {
   const started = Date.now();
   try {
     // Whom a write of this request is recorded for ($lib/dataLayer/audit).
-    const from = { via: event.route?.id ?? null, request: reqId, user: () => event.locals.uid || null };
+    const from = { via: event.route?.id ?? null, request: reqId, fetch: event.fetch, user: () => event.locals.uid || null };
     const response = await acting(from, () => handleRequest({ event, resolve }));
     try {
       response.headers.set('x-request-id', reqId);

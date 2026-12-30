@@ -97,6 +97,10 @@
       "released": {
         "title": "Votre contenu est affiché comme d'habitude",
         "body": "Le signalement au sujet de « {{name}} » est réglé, et tout le monde peut voir le contenu."
+      },
+      "scanned": {
+        "title": "Nous avons retiré votre contenu du site pour l’instant",
+        "body": "Une vérification automatique par IA a lu « {{name}} » et a estimé que ce contenu ne convient probablement pas au site ; il est donc masqué aux autres. La raison : {{why}} Une personne le regardera dans les deux prochains jours et décidera s’il convient. Rien n’a été supprimé, et si c’est une erreur, vous pouvez nous écrire dès maintenant."
       }
     },
     "reporter": {
@@ -112,6 +116,7 @@
         "title": "Ce qui a été décidé pour le signalement {{number}}",
         "body": "Merci pour le signalement. « {{name}} » n'est plus affiché."
       }
-    }
+    },
+    "noWhy": "Aucune raison détaillée n’a été écrite."
   }
 }

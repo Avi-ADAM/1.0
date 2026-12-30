@@ -5,7 +5,8 @@
     "held": "Le contenu est masqué aux autres jusqu'au {{date}}. Sans décision d'ici là, il reviendra.",
     "hidden": "Le contenu est masqué aux autres. Vous pouvez encore répondre et proposer un changement.",
     "shown": "Le contenu est affiché comme d'habitude.",
-    "checked": "Une vérification automatique a masqué ce contenu aux autres jusqu’à ce qu’une personne le regarde. Ce qu’elle a trouvé :"
+    "checked": "Une vérification automatique a masqué ce contenu aux autres jusqu’à ce qu’une personne le regarde. Ce qu’elle a trouvé :",
+    "scanned": "Une vérification automatique par IA a masqué ce contenu aux autres. Une personne le regardera dans les deux prochains jours et décidera s’il convient. Ce qu’elle a trouvé :"
   },
   "toPage": "Vers la page",
   "reason": "La raison indiquée :",
@@ -21,5 +22,6 @@
     "needWords": "Il reste à écrire une réponse",
     "over": "C'est déjà réglé",
     "failed": "La réponse n'a pas été enregistrée. Votre texte est toujours là, vous pouvez réessayer"
-  }
+  },
+  "why": "Ce que l’IA a écrit :"
 }

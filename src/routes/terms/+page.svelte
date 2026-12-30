@@ -80,6 +80,15 @@
           anything, and only a person decides what happens next.
         </p>
       {/if}
+      {#if data.publishScan}
+        <p>
+          Content that everyone can see is also checked by an AI right after it is published or changed. Severe
+          content, such as sexual content, threats, exposed private details, hatred or offers of something illegal,
+          is hidden at once. Whoever published it is told why and can answer, and a person looks at it, usually
+          within two days, and decides. Where the AI is only in doubt, the content stays shown until a person has
+          looked at it.
+        </p>
+      {/if}
     {/if}
   </section>
 

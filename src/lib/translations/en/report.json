@@ -90,7 +90,16 @@
       "matanot": "product",
       "user": "profile",
       "ratson": "wish",
-      "maagad": "pool"
+      "maagad": "pool",
+      "mission": "mission template",
+      "mashaabim": "resource template",
+      "skill": "skill",
+      "tafkidim": "role",
+      "workWay": "way of working",
+      "vallue": "value",
+      "sp": "member's resource",
+      "missionOffer": "work offer",
+      "rikmaEvent": "event"
     },
     "reason": {
       "danger": "Danger to someone, or a threat",
@@ -104,7 +113,13 @@
       "sexual": "sexual content",
       "threat": "a threat, or a call to hurt someone",
       "exposed": "another person's private details",
-      "refused": "content the AI service refuses to process"
+      "refused": "content the AI service refuses to process",
+      "illegal": "an offer of something illegal",
+      "hate": "hatred or incitement",
+      "scam": "possible fraud or impersonation",
+      "abuse": "an attack on a particular person",
+      "spam": "unrelated advertising",
+      "other": "something else that is not for everyone"
     }
   }
 }

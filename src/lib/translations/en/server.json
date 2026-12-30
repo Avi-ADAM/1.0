@@ -97,6 +97,10 @@
       "released": {
         "title": "Your content is shown as usual",
         "body": "The report about \"{{name}}\" is settled, and everyone can see it."
+      },
+      "scanned": {
+        "title": "We took your content off the site for now",
+        "body": "An automatic AI scan read \"{{name}}\" and decided that it is probably not suitable for the site, so it is hidden from others. The reason: {{why}} A person will look at it within the next two days and decide whether it is fine. Nothing was deleted, and if this is a mistake you can write to us now."
       }
     },
     "reporter": {
@@ -112,6 +116,7 @@
         "title": "What was decided about report {{number}}",
         "body": "Thank you for the report. \"{{name}}\" is no longer shown."
       }
-    }
+    },
+    "noWhy": "No detailed reason was written."
   }
 }

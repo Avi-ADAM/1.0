@@ -5,7 +5,8 @@
     "held": "The content is hidden from others until {{date}}. If nothing is decided by then, it comes back.",
     "hidden": "The content is hidden from others. You can still answer and suggest a change.",
     "shown": "The content is shown as usual.",
-    "checked": "An automatic check hid this content from others until a person looks at it. What it found:"
+    "checked": "An automatic check hid this content from others until a person looks at it. What it found:",
+    "scanned": "An automatic AI scan hid this content from others. A person will look at it within the next two days and decide whether it is fine. What it found:"
   },
   "toPage": "To the page itself",
   "reason": "The reason given:",
@@ -21,5 +22,6 @@
     "needWords": "Write an answer first",
     "over": "This is already settled",
     "failed": "The answer was not saved. Your text is still here, and you can try again"
-  }
+  },
+  "why": "What the AI wrote:"
 }

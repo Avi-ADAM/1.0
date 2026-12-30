@@ -5,7 +5,8 @@
     "held": "El contenido está oculto para los demás hasta el {{date}}. Si no se decide nada antes, volverá.",
     "hidden": "El contenido está oculto para los demás. Todavía puedes responder y proponer un cambio.",
     "shown": "El contenido se muestra como siempre.",
-    "checked": "Una revisión automática ocultó este contenido a los demás hasta que lo vea una persona. Lo que encontró:"
+    "checked": "Una revisión automática ocultó este contenido a los demás hasta que lo vea una persona. Lo que encontró:",
+    "scanned": "Una revisión automática con IA ocultó este contenido a los demás. Una persona lo mirará en los próximos dos días y decidirá si está bien. Lo que encontró:"
   },
   "toPage": "A la página",
   "reason": "El motivo indicado:",
@@ -21,5 +22,6 @@
     "needWords": "Falta escribir una respuesta",
     "over": "Ya está resuelto",
     "failed": "La respuesta no se guardó. Tu texto sigue aquí y puedes intentarlo de nuevo"
-  }
+  },
+  "why": "Lo que escribió la IA:"
 }

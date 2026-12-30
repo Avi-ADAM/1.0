@@ -134,6 +134,11 @@ through GraphQL, never Strapi's REST**, which the door does not see. A member's 
 question (`LEDGER_QUERY`, `/moach/<id>/ledger`, `src/lib/device/`; off: `DEVICE_DB=off`): what the question
 reads is what the device may hold.
 
+**What is published is read by an AI right after it is written** (`docs/inprogress/PLAN_PUBLISH_SCAN.md`,
+`src/lib/server/report/published.ts`, on the server's `fetch`): severe is hidden until a person decides, a doubt only
+tells the team. A new public content type needs a row in `WATCHED` and in `SPECS` (`report/items.ts`), and `isHeld`
+asked wherever it is listed or opened. Off: `PUBLISH_SCAN=off`; needs `CONTENT_REPORTS=on` and `REPORT_AI_KEY`.
+
 **Server→Strapi fetch** is globally patched in `hooks.server.js` to stamp the
 `x-strapi-gate` secret (nginx blocks ungated requests) and CORS for the
 `api.1lev1.com` instance. Use `STRAPI_URL` from `src/lib/server/strapiUrl.js` in

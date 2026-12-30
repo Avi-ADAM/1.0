@@ -13,6 +13,8 @@ export type Actor = {
   request?: string;
   /** The action (`$lib/server/actions`) that is running. */
   action?: string;
+  /** The request's own `fetch`, for what is sent to a person after it was answered. */
+  fetch?: typeof globalThis.fetch;
 };
 
 const current = new AsyncLocalStorage<Actor>();

@@ -24,6 +24,7 @@
  * `fetch`, so auth cookies + the qids allow-list are reused.
  */
 
+import { isHeld } from '$lib/server/discovery/held.js';
 import { rikmaCurrency } from '$lib/money/resolve.js';
 import { fuzzyMissionMatch } from '../../utils/fuzzyMatch';
 import { matchCategory, type MatchResult } from '../../embed/matcher';
@@ -419,7 +420,7 @@ export async function enrichWish(
   for (const { q, data } of resourceResults) {
     for (const node of data?.sps?.data ?? []) {
       const id = String(node.id);
-      if (resourceById.has(id)) continue;
+      if (resourceById.has(id) || isHeld('sp', id)) continue;
       const a = node?.attributes ?? {};
       const owner = a.users_permissions_user?.data;
       const reach = resourceReach(a, place);

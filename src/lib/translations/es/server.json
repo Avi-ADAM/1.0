@@ -97,6 +97,10 @@
       "released": {
         "title": "Tu contenido se muestra como siempre",
         "body": "El informe sobre \"{{name}}\" está resuelto y todos pueden verlo."
+      },
+      "scanned": {
+        "title": "Hemos retirado tu contenido del sitio por ahora",
+        "body": "Una revisión automática con IA leyó \"{{name}}\" y decidió que probablemente no es adecuado para el sitio, así que está oculto a los demás. El motivo: {{why}} Una persona lo mirará en los próximos dos días y decidirá si está bien. No se ha borrado nada, y si es un error puedes escribirnos ya."
       }
     },
     "reporter": {
@@ -112,6 +116,7 @@
         "title": "Qué se decidió en el informe {{number}}",
         "body": "Gracias por el informe. \"{{name}}\" ya no se muestra."
       }
-    }
+    },
+    "noWhy": "No se escribió un motivo detallado."
   }
 }

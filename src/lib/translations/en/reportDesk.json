@@ -58,7 +58,9 @@
       "silence": "The time passed with no answer, and it was hidden",
       "holdEnded": "The time passed with no decision, and it came back",
       "aiHold": "The AI check hid the content. What it found:",
-      "aiClear": "The AI check found nothing severe"
+      "aiClear": "The AI check found nothing severe",
+      "scanHold": "The AI scan at publishing hid the content. What it found:",
+      "scanDoubt": "The AI scan at publishing was in doubt, and the content stays shown. What it found:"
     },
     "do": {
       "talk": "Send a proposal",
@@ -73,6 +75,7 @@
       "changed": "Something changed in the meantime. Refresh the page",
       "failed": "This was not saved. You can try again"
     },
-    "aiWaits": "Hidden automatically, waiting for a person to decide"
+    "aiWaits": "Hidden automatically, waiting for a person to decide",
+    "byScan": "AI scan at publishing"
   }
 }

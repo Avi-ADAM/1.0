@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const env: Record<string, string> = {};
 vi.mock('$env/dynamic/private', () => ({ env }));
-const { forgetLooks, lookWithGroq, readFinding, reviewOpen } = await import('./review');
+const { forgetLooks, lookWithGroq, publishScanOpen, readFinding, readScan, reviewOpen, scanWithGroq } = await import('./review');
 
 const said = (o: object) => ({ choices: [{ message: { content: JSON.stringify(o) } }] });
 const copy = { name: 'A chair', text: 'the words', image: '', at: '' };
@@ -78,5 +78,56 @@ describe('the AI that looks at reported content', () => {
     groq = () => Response.json(said({ kind: 'sexual', certain: true }));
     expect(await lookWithGroq(copy)).toBe('sexual');
     expect(await lookWithGroq(copy)).toBeNull();
+  });
+});
+
+describe('the AI that looks at what was published', () => {
+  const answer = (kind: string, verdict: string, reason = 'It offers a weapon') => said({ kind, verdict, reason });
+
+  it('follows the switch of reports, and has one of its own', () => {
+    expect(publishScanOpen()).toBe(true);
+    env.PUBLISH_SCAN = 'off';
+    expect(publishScanOpen()).toBe(false);
+    expect(reviewOpen()).toBe(true);
+    env.PUBLISH_SCAN = '';
+    env.CONTENT_REPORTS = '';
+    expect(publishScanOpen()).toBe(false);
+  });
+
+  it('is severe only for what is hidden, whatever the model says', () => {
+    expect(readScan(200, answer('illegal', 'severe'))).toEqual({ verdict: 'severe', kind: 'illegal', why: 'It offers a weapon' });
+    expect(readScan(200, answer('illegal', 'doubt'))?.verdict).toBe('doubt');
+    expect(readScan(200, answer('scam', 'severe'))?.verdict).toBe('doubt');
+    expect(readScan(200, answer('none', 'severe'))?.verdict).toBe('clear');
+    expect(readScan(200, answer('threat', 'fine'))).toEqual({ verdict: 'clear', kind: null, why: '' });
+    for (const bad of [answer('rude', 'severe'), answer('threat', 'sure'), { choices: [] }, null]) expect(readScan(200, bad)).toBeUndefined();
+    expect(readScan(503, answer('threat', 'severe'))).toBeUndefined();
+  });
+
+  it('asks for the reason in the language of whoever published', async () => {
+    groq = () => Response.json(answer('spam', 'doubt'));
+    expect(await scanWithGroq(copy, 'Español')).toMatchObject({ verdict: 'doubt', kind: 'spam' });
+    expect(JSON.parse(asked[0].init.body).messages[0].content).toContain('in Español');
+  });
+
+  it('leaves a part of the day to reports, and says how long to wait', async () => {
+    env.REPORT_AI_DAILY = '5';
+    groq = () => Response.json(answer('none', 'fine', ''));
+    for (let i = 0; i < 4; i++) expect(await scanWithGroq(copy, 'English')).toMatchObject({ verdict: 'clear' });
+    expect(((await scanWithGroq(copy, 'English')) as { wait: number }).wait > 0).toBe(true);
+    groq = () => Response.json(said({ kind: 'none', certain: true }));
+    expect(await lookWithGroq(copy)).toBe('clear');
+  });
+
+  it('asks for a small copy of a big picture, and for the picture itself when there is none', async () => {
+    const got: string[] = [];
+    vi.stubGlobal('fetch', async (url: string, init: any) => {
+      if (String(url).includes('api.groq.com')) return Response.json(answer('none', 'fine', ''));
+      got.push(String(url));
+      return got.length === 1 ? new Response('no', { status: 400 }) : picture();
+    });
+    const image = 'https://res.cloudinary.com/x/image/upload/v1/y.heic';
+    expect(await scanWithGroq({ ...copy, image }, 'English')).toMatchObject({ verdict: 'clear' });
+    expect(got).toEqual(['https://res.cloudinary.com/x/image/upload/c_limit,w_1024,h_1024,f_jpg/v1/y.heic', image]);
   });
 });

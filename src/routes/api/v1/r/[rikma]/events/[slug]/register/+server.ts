@@ -3,6 +3,7 @@ import type { RequestHandler } from './$types';
 import { resolveRikmaFromPath } from '$lib/server/apiPublic/rikmaPath.js';
 import { strapiRun } from '$lib/server/apiPublic/catalog.js';
 import { checkRateLimit, clientIpOf } from '$lib/server/apiPublic/http.js';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { EVENT_SLUG_RE } from '$lib/events/validate';
 import { eventRun, eventsLive, loadEventBySlug } from '$lib/server/events/store';
 import { adminToken } from '$lib/server/adminToken.js';
@@ -59,7 +60,7 @@ export const POST: RequestHandler = async ({ params, request, fetch, url, locals
   const run = eventRun(fetch);
   if (!(await eventsLive(run))) return json({ ok: false, code: 'UNAVAILABLE', problem: 'error' }, { status: 503 });
   const event = await loadEventBySlug(run, resolved.projectId, slug);
-  if (!event || event.status !== 'published' || event.archived) {
+  if (!event || event.status !== 'published' || event.archived || isHeld('rikmaEvent', event.id)) {
     return json({ ok: false, code: 'NOT_FOUND', problem: 'notFound' }, { status: 404 });
   }
 
