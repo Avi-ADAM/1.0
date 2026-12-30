@@ -75,6 +75,7 @@ describe('a report about content', () => {
     const dialog = await dialogOf(view);
     expect(document.documentElement.classList.contains('report-picking')).toBe(false);
     expect(dialog.textContent).toContain('A chair');
+    expect(dialog.querySelector('#report-title')?.textContent?.trim()).toBe('report.content.title');
     await fireEvent.submit(dialog.querySelector('form')!);
     await waitFor(() => expect(dialog.querySelector('[role=alert]')?.textContent).toContain('report.content.needReason'));
     await fireEvent.click(dialog.querySelector('input[value=spam]')!);

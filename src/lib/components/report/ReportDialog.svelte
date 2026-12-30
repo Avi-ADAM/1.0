@@ -66,7 +66,7 @@
   <div class="panel">
     <header>
       <h2 id="report-title">
-        {sent ? $t('report.dialog.sentTitle') : $t(`report.dialog.${kind}Title`)}
+        {sent ? $t('report.dialog.sentTitle') : kind === 'content' ? $t('report.content.title') : $t(`report.dialog.${kind}Title`)}
       </h2>
       <button type="button" class="icon" aria-label={$t('report.dialog.close')} onclick={() => dialog?.close()}>
         <X size={20} aria-hidden="true" />
