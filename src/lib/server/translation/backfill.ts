@@ -37,6 +37,7 @@ import type { Governor } from './governor.js';
 import { TranslateEngineError, type TranslateEngine } from './gemini.js';
 import { fillTranslations, type FillInput } from './fill.js';
 import type { DemandEntry } from './demand.js';
+import { applyNameKinds, type NameKinds } from './nameKinds.js';
 import type { SurfaceKey } from './config.js';
 import type { Locale, RequestMode, TranslatableString } from '$lib/translation/types.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
@@ -102,6 +103,8 @@ export interface BackfillOptions {
     state: BackfillState;
     /** Outstanding guest misses, most-wanted first. */
     demand?: DemandEntry[];
+    /** What rikmas said about their own names, so the rows bought are the ones a page looks up (§21). */
+    nameKinds?: NameKinds;
     /** Max engine requests this run may make, on top of whatever the governor allows. */
     budget?: number;
     /** Source strings per engine request. */
@@ -174,6 +177,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
         enabled,
         state,
         demand = [],
+        nameKinds = new Map(),
         budget = Infinity,
         batch = 25,
         pageSize = 200,
@@ -251,7 +255,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
 
         for (const node of rows) {
             report.walked++;
-            for (const s of stringsForNode(source, node, enabled)) {
+            for (const s of applyNameKinds(stringsForNode(source, node, enabled), nameKinds)) {
                 if (queue.has(s.hash)) continue;
                 queue.set(s.hash, {
                     hash: s.hash,

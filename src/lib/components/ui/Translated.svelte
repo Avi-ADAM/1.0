@@ -32,9 +32,8 @@
     <Translated text={m.descrip} hit={translations.hits[hash]} />
 -->
 <script>
-  import { hashFor, hashSource } from '$lib/translation/normalize.js';
   import { autoTranslate, showOriginals } from '$lib/stores/autoTranslate.js';
-  import { brandGloss, isBrand, isRealTranslation } from '$lib/translation/hits.js';
+  import { brandGloss, hitIn, isBrand, isRealTranslation } from '$lib/translation/hits.js';
   import TranslatedNote from './TranslatedNote.svelte';
 
   /**
@@ -62,10 +61,7 @@
   // Resolving the row costs one sync hash of a string already in memory — no
   // query, no await. `hit` wins when given so a caller can override the lookup.
   const row = $derived(
-    hit ??
-      (source && translations
-        ? (translations.hits?.[hashFor(source, 'name')] ?? translations.hits?.[hashSource(source)])
-        : undefined)
+    hit ?? hitIn(translations?.hits, source)
   );
 
   // `off` means the reader asked for the author's words. Honour it here too,

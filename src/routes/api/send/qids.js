@@ -3916,6 +3916,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           newpic { data { id attributes { url } } }
           timegrama { data { id attributes { date done } } }
           newname
+          newNameKind
           newpubdes
           newprides
           newFlink
@@ -3955,6 +3956,7 @@ ${PROMO_DECISION_FIELDS}
         attributes {
           kind
           newname
+          newNameKind
           newpubdes
           newprides
           newFlink
@@ -3971,6 +3973,7 @@ ${PROMO_DECISION_FIELDS}
       data {
         attributes {
           projectName
+          nameKind
           publicDescription
           descripFor
           fblink
@@ -10701,7 +10704,7 @@ export const moachQids = {
           user_1s { data { id attributes { email username nameLatin nameArabic nameCyrillic nameHebrew lang profilePic { data { attributes { url formats } } } } } }
           supportPage
           restime githublink fblink discordlink drivelink twiterlink watsapplink linkToWebsite
-          codeLicense codeLicenseOpenYears codeLicenseSince
+          codeLicense codeLicenseOpenYears codeLicenseSince nameKind
           vallues { data { id attributes { valueName localizations { data { attributes { valueName } } } } } }
           acts{data{id attributes{shem hashivut isAssigned open_mission{data{id attributes {name}}} pendm{data{id attributes{name}}}
                  dateS naasa my{data{ id attributes{ username nameLatin nameArabic nameCyrillic nameHebrew profilePic {data{attributes{ url }}}}}}
@@ -10710,11 +10713,11 @@ export const moachQids = {
                   attributes{name forums{data{id}}}}}}}}
           sheiruts{data{ id attributes{name descrip equaliSplited oneTime isApruved}}}
           openDetailDecisions: decisions(
-            filters: { archived: { eq: false }, kind: { in: ["name", "pubdes", "prides", "newFlink", "newWlink", "timtoM", "pic", "codeLicense", "vallueadd", "vallueles"] } }
+            filters: { archived: { eq: false }, kind: { in: ["name", "pubdes", "prides", "newFlink", "newWlink", "timtoM", "pic", "codeLicense", "nameKind", "vallueadd", "vallueles"] } }
             pagination: { limit: 100 }
           ) {
             data { id attributes {
-              kind newname newpubdes newprides newFlink newWlink timtoM newCodeLicense newCodeLicenseYears
+              kind newname newNameKind newpubdes newprides newFlink newWlink timtoM newCodeLicense newCodeLicenseYears
               newpic { data { id } } valluesadd { data { id } } valluesles { data { id } }
             } }
           }
@@ -10734,13 +10737,13 @@ export const moachQids = {
           user_1s { data { id attributes { email username nameLatin nameArabic nameCyrillic nameHebrew lang profilePic { data { attributes { url formats } } } } } }
           supportPage currencyCode
           restime githublink fblink discordlink drivelink twiterlink watsapplink linkToWebsite
-          codeLicense codeLicenseOpenYears codeLicenseSince
+          codeLicense codeLicenseOpenYears codeLicenseSince nameKind
           openDetailDecisions: decisions(
-            filters: { archived: { eq: false }, kind: { in: ["name", "pubdes", "prides", "newFlink", "newWlink", "timtoM", "pic", "codeLicense", "vallueadd", "vallueles"] } }
+            filters: { archived: { eq: false }, kind: { in: ["name", "pubdes", "prides", "newFlink", "newWlink", "timtoM", "pic", "codeLicense", "nameKind", "vallueadd", "vallueles"] } }
             pagination: { limit: 100 }
           ) {
             data { id attributes {
-              kind newname newpubdes newprides newFlink newWlink timtoM
+              kind newname newNameKind newpubdes newprides newFlink newWlink timtoM
               timegrama { data { attributes { date } } }
             } }
           }
@@ -11820,6 +11823,7 @@ export const moachQids = {
     $codeLicense: ENUM_PROJECT_CODELICENSE
     $codeLicenseOpenYears: Int
     $codeLicenseSince: DateTime
+    $nameKind: ENUM_PROJECT_NAMEKIND
   ) {
     updateProject(id: $id, data: {
       projectName: $projectName
@@ -11837,12 +11841,13 @@ export const moachQids = {
       codeLicense: $codeLicense
       codeLicenseOpenYears: $codeLicenseOpenYears
       codeLicenseSince: $codeLicenseSince
+      nameKind: $nameKind
     }) {
       data {
         attributes {
           projectName publicDescription descripFor linkToWebsite
           githublink fblink discordlink drivelink twiterlink watsapplink restime
-          codeLicense codeLicenseOpenYears codeLicenseSince
+          codeLicense codeLicenseOpenYears codeLicenseSince nameKind
           vallues { data { id attributes { valueName localizations { data { attributes { valueName } } } } } }
         }
       }
@@ -11855,6 +11860,7 @@ export const moachQids = {
     $decisionName: String
     $kind: ENUM_DECISION_KIND
     $newname: String
+    $newNameKind: String
     $newpubdes: String
     $newprides: String
     $newFlink: String
@@ -11873,6 +11879,7 @@ export const moachQids = {
       decisionName: $decisionName
       kind: $kind
       newname: $newname
+      newNameKind: $newNameKind
       newpubdes: $newpubdes
       newprides: $newprides
       newFlink: $newFlink
@@ -18929,6 +18936,18 @@ ${PROMO_DECISION_FIELDS}
         matanotofs(pagination: { limit: 100 }) { data { id attributes { name } } }
       } }
       meta { pagination { page pageSize pageCount total } }
+    }
+  }`,
+
+  // Rikmas that said whether their name is a brand or a description (§21).
+  // Everyone else's name is judged by the engine.
+  '590rikmaNameKinds': `query RikmaNameKinds($page: Int = 1, $pageSize: Int = 200) {
+    projects(
+      filters: { nameKind: { notNull: true } }
+      pagination: { page: $page, pageSize: $pageSize }
+      sort: "id:asc"
+    ) {
+      data { id attributes { projectName nameKind } }
     }
   }`,
 

@@ -115,6 +115,7 @@ export const FIELD_OF_KIND = {
   newFlink: 'fblink',
   timtoM: 'restime',
   codeLicense: 'codeLicense',
+  nameKind: 'nameKind',
   pic: 'pic',
   vallueadd: 'vallues',
   vallueles: 'vallues'
@@ -126,7 +127,7 @@ export type DetailField = (typeof FIELD_OF_KIND)[DetailKind];
 export interface FieldVote {
   decisionId: string;
   kind: DetailKind;
-  /** What the vote proposes now (text kinds and restime); null for the rest. */
+  /** What the vote proposes now (text kinds, restime, nameKind); null for the rest. */
   proposed: string | null;
 }
 
@@ -146,6 +147,7 @@ export function openVotesByField(open: OpenDecision[] | null | undefined): Parti
       : kind === 'newWlink' ? a.newWlink
       : kind === 'newFlink' ? a.newFlink
       : kind === 'timtoM' ? a.timtoM
+      : kind === 'nameKind' ? a.newNameKind
       : null;
     out[field] = { decisionId: String(vote.id), kind, proposed: text == null ? null : String(text) };
   }

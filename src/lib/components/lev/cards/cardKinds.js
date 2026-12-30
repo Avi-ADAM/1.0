@@ -419,6 +419,7 @@ const FIELD_DECISIONS = new Set([
   'vallueles',
   'pic',
   'codeLicense',
+  'nameKind',
   // PLAN_RIKMA_SUBDOMAINS
   'address',
   'look',

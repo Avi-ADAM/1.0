@@ -1002,6 +1002,7 @@
       "newWlink": "Cambio de sitio web",
       "timtoM": "Cambio de duración del voto",
       "codeLicense": "Cambio de licencia de código",
+      "nameKind": "Cómo se traduce el nombre de la rikma",
       "vallueadd": "Añadir valores",
       "vallueles": "Quitar valores",
       "pic": "Cambio de logo de la rikma",
@@ -1494,6 +1495,11 @@
       "rikmaDelayed": "Licencia de rikma que se abre después",
       "rikmaShared": "Rikma compartida, crea con nosotros",
       "rikmaSharedDelayed": "Rikma compartida que se abre después"
+    },
+    "nameKind": {
+      "auto": "Lo decide el sitio",
+      "brand": "Una marca: el nombre queda como está escrito",
+      "descriptive": "Una descripción: el nombre se traduce al idioma de quien lee"
     }
   },
   "empty": {

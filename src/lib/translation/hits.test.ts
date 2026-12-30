@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { isRealTranslation } from './hits.js';
+import { hitIn, isRealTranslation } from './hits.js';
+import { hashFor, hashSource } from './normalize.js';
 import type { TranslationHit } from './types.js';
 
 const hit = (over: Partial<TranslationHit> = {}): TranslationHit => ({
@@ -9,6 +10,18 @@ const hit = (over: Partial<TranslationHit> = {}): TranslationHit => ({
     engine: 'gemini',
     quality: 'machine',
     ...over
+});
+
+describe('hitIn', () => {
+    it("takes the rikma's own word before the engine's, and both before prose", () => {
+        const [brand, name, prose] = [hit({ text: 'b' }), hit({ text: 'n' }), hit({ text: 'p' })];
+        const all = { [hashFor('Weave', 'brand')]: brand, [hashFor('Weave', 'name')]: name, [hashSource('Weave')]: prose };
+        expect(hitIn(all, 'Weave')).toBe(brand);
+        expect(hitIn({ [hashFor('Weave', 'name')]: name, [hashSource('Weave')]: prose }, 'Weave')).toBe(name);
+        expect(hitIn({ [hashSource('Weave')]: prose }, ' Weave ')).toBe(prose);
+        expect(hitIn(null, 'Weave')).toBeUndefined();
+        expect(hitIn(all, null)).toBeUndefined();
+    });
 });
 
 describe('isRealTranslation', () => {

@@ -42,6 +42,7 @@ export function isStorableSource(source: string): boolean {
 
 /** The mode a row is stored with, or null when a name came back unjudged. */
 function storedMode(asked: RequestMode, kind: TranslateResult['kind']): TranslationMode | null {
+    if (asked === 'brand') return 'transliterate';
     if (asked !== 'name') return asked;
     if (!kind) return null;
     return kind === 'brand' ? 'transliterate' : 'translate';

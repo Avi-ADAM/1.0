@@ -97,12 +97,15 @@ describe('terms', () => {
     expect(normalizeTerms('vallueadd', { ids: ['x'] })).toBeNull();
     expect(normalizeTerms('pic', {})).toBeNull();
     expect(normalizeTerms('codeLicense', { license: 'mit' })).toEqual({ license: 'mit', openYears: null });
+    expect(normalizeTerms('nameKind', { nameKind: 'auto' })).toEqual({ nameKind: 'auto' });
+    expect(normalizeTerms('nameKind', { nameKind: 'x' })).toBeNull();
   });
 
   it('writes a version back to the same fields it is read from', () => {
     for (const [kind, terms] of [
       ['name', { text: 'x' }],
       ['timtoM', { restime: 'nsh' }],
+      ['nameKind', { nameKind: 'brand' }],
       ['vallueles', { ids: ['1'] }]
     ] as const) {
       const vars = termsToDecisionVars(kind, terms as any);

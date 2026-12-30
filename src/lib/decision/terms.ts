@@ -13,6 +13,7 @@
  */
 
 import { normalizeLicenseChange, effectiveLicense } from '$lib/codeLicense/codeLicense';
+import { isNameKindChoice, nameKindChoice, type NameKindChoice } from '$lib/projectDetails/nameKind';
 import { validateSlug } from '$lib/rikmaAddress/slug.js';
 import { normalizeChanges } from '$lib/plugins/toolset';
 import type { PluginChange } from '$lib/plugins/types';
@@ -27,6 +28,7 @@ export const COUNTERABLE_KINDS = [
   'newWlink',
   'timtoM',
   'codeLicense',
+  'nameKind',
   'vallueadd',
   'vallueles',
   'pic',
@@ -50,6 +52,7 @@ export type Terms =
   | { text: string }
   | { restime: string }
   | { license: string; openYears: number | null }
+  | { nameKind: NameKindChoice }
   | { ids: string[] }
   | { picId: string | null }
   | { look: unknown }
@@ -59,7 +62,7 @@ export type Terms =
 /** How a kind's value is edited, which is what the counter form needs. */
 export function shapeOf(
   kind: CounterableKind
-): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'ids' | 'pic' | 'look' | 'plugins' | 'question' {
+): 'text' | 'longText' | 'plainLong' | 'url' | 'slug' | 'restime' | 'license' | 'nameKind' | 'ids' | 'pic' | 'look' | 'plugins' | 'question' {
   switch (kind) {
     case 'question':
       return 'question';
@@ -84,6 +87,8 @@ export function shapeOf(
       return 'restime';
     case 'codeLicense':
       return 'license';
+    case 'nameKind':
+      return 'nameKind';
     case 'vallueadd':
     case 'vallueles':
       return 'ids';
@@ -141,6 +146,8 @@ export function termsFromDecision(kind: CounterableKind, a: Record<string, any>)
       const n = normalizeLicenseChange(a?.newCodeLicense, a?.newCodeLicenseYears);
       return { license: n?.license ?? String(a?.newCodeLicense ?? ''), openYears: n?.openYears ?? null };
     }
+    case 'nameKind':
+      return { nameKind: nameKindChoice(a?.newNameKind) };
     case 'vallueadd':
       return { ids: sortedIds(relIds(a?.valluesadd)) };
     case 'vallueles':
@@ -175,6 +182,8 @@ export function keepTerms(kind: CounterableKind, project: Record<string, any>, d
       const n = normalizeLicenseChange(effectiveLicense(project?.codeLicense), project?.codeLicenseOpenYears);
       return { license: n?.license ?? 'none', openYears: n?.openYears ?? null };
     }
+    case 'nameKind':
+      return { nameKind: nameKindChoice(project?.nameKind) };
     case 'vallueadd':
     case 'vallueles':
       // Nothing added, nothing removed.
@@ -228,6 +237,7 @@ export function normalizeTerms(kind: CounterableKind, raw: unknown, decision?: R
     const n = normalizeLicenseChange(r.license, r.openYears);
     return n ? { license: n.license, openYears: n.openYears } : null;
   }
+  if (shape === 'nameKind') return isNameKindChoice(r.nameKind) ? { nameKind: r.nameKind } : null;
   if (shape === 'ids') {
     if (!Array.isArray(r.ids) || r.ids.length > 50) return null;
     if (!r.ids.every((x: unknown) => /^\d+$/.test(String(x)))) return null;
@@ -256,6 +266,8 @@ export function termsToDecisionVars(
       return { timtoM: t.restime };
     case 'codeLicense':
       return { newCodeLicense: t.license, newCodeLicenseYears: t.openYears };
+    case 'nameKind':
+      return { newNameKind: t.nameKind };
     case 'vallueadd':
       return { valluesadd: t.ids };
     case 'vallueles':

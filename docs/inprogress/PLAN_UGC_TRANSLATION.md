@@ -1676,7 +1676,25 @@ One mode for the whole field is wrong for half of them, so each name is judged.
   rows) shows the brand alone.
 - **No provenance line for a brand**: the original is already what is shown.
 
-**Not built: the rikma's own word.** The engine can be wrong, and the owner knows.
-That needs a field on `Project` in the Strapi repo (`nameKind`: `brand |
-descriptive`, null = the engine decides), a choice in the rikma's details, and
-the same consent as a change of name. It would be read before the row's `mode`.
+### 21.1 The rikma's own word *(built 2026-12-30)*
+
+The engine can be wrong, and the owner knows. `Project.nameKind` in Strapi is
+`brand | descriptive`; null means nobody said, and the engine decides.
+
+- **Where it is said.** Under the name in the rikma's details: the site decides,
+  a brand, a description. A rikma of one changes it at once; in a larger one it
+  is a `Decision` of kind `nameKind` (`newNameKind`: `auto | brand |
+  descriptive`), with the same consent, counter-proposals and clock as a change
+  of name. The words are in `src/lib/projectDetails/nameKind.ts`.
+- **Read before the row's `mode`.** `withNameKinds`
+  (`src/lib/server/translation/nameKinds.ts`) changes how a name is *asked
+  about*, in the one door every surface passes (`translateSurface`) and in the
+  backfill. So no loader and no query has to carry the field.
+- **A brand** is asked in mode `brand`: a hash of its own, only the sound is
+  bought, and the row is `transliterate` whatever the engine thinks.
+- **A description** is asked as prose, under the plain hash, so a name that was
+  bought before §21 is found at once.
+- **When it shows.** The list is kept for five minutes; the text itself arrives
+  with the next backfill or the first reader with an account.
+- **Order of release.** Strapi first: the app selects `nameKind` and
+  `newNameKind`, and an older schema refuses the whole query.

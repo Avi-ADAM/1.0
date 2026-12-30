@@ -46,22 +46,23 @@ export function hashSource(s: string): string {
  * A `name` has a hash of its own. The same words can be a rikma's name and a
  * product's title, and only the first may come back as a brand; and the rows
  * bought when every name was translated as prose are simply never looked up
- * again, so nothing has to be deleted.
+ * again, so nothing has to be deleted. A `brand` has one too: the engine may have
+ * called the same name a description before its rikma spoke.
  */
 export function hashFor(s: string, mode: RequestMode): string {
-    return mode === 'name' ? hashSource(`name|${normalizeForHash(s)}`) : hashSource(s);
+    return mode === 'name' || mode === 'brand' ? hashSource(`${mode}|${normalizeForHash(s)}`) : hashSource(s);
 }
 
 /** Read a mode that came from a client or a file. Anything unknown is prose. */
 export function asRequestMode(v: unknown): RequestMode {
-    return v === 'transliterate' || v === 'name' ? v : 'translate';
+    return v === 'transliterate' || v === 'name' || v === 'brand' ? v : 'translate';
 }
 
 /**
  * The cache row's `key`: `${srcLang}.${tgtLang}.${hash}`.
  *
- * `mode` is not a part of the key: the one mode that needs a row of its own,
- * `name`, is already in the hash (`hashFor`).
+ * `mode` is not a part of the key: the modes that need a row of their own,
+ * `name` and `brand`, are already in the hash (`hashFor`).
  */
 export function cacheKey(srcLang: Locale, tgtLang: Locale, hash: string): string {
     return `${srcLang}.${tgtLang}.${hash}`;

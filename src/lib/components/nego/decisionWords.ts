@@ -22,6 +22,7 @@ export const decisionWords = (
         ? `${base} · ${t('lev.decisionCounter.years', { count: terms.openYears })}`
         : base;
     }
+    if (terms?.nameKind) return t(`lev.decisionCounter.nameKind.${terms.nameKind}`);
     if (terms?.answer) return question ? answerText(t, question, terms.answer, intlOf(lang)) : '';
     // A picture and a look have no words: they are the one of today, or another.
     if (terms && JSON.stringify(terms) === JSON.stringify(keep)) return t('nego.v.asToday');

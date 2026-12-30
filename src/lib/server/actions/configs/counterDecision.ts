@@ -158,12 +158,12 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const counterDecisionConfig: ActionConfig = {
   key: 'counterDecision',
   description:
-    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, values, logo, address, look, playbook, tools) or a member's, a tool's or a site's question with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
+    "Answer an open rikma-settings proposal (name, descriptions, links, restime, code license, how the name is translated, values, logo, address, look, playbook, tools) or a member's, a tool's or a site's question with another version, or with keep:true for 'keep it as it is today'. Opens the next round signed by the caller and restarts the rikma clock. Never a veto.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },
     decisionId: { type: 'string', required: true },
-    terms: { type: 'object', required: false, description: '{ text } | { restime } | { license, openYears } | { ids } | { picId } | { changes } | { answer: { go, values } }' },
+    terms: { type: 'object', required: false, description: '{ text } | { restime } | { license, openYears } | { nameKind: auto | brand | descriptive } | { ids } | { picId } | { changes } | { answer: { go, values } }' },
     keep: { type: 'boolean', required: false, description: 'Counter with what the rikma has today' },
     why: { type: 'string', required: false, description: 'Why this version (shown to the rikma)' }
   },

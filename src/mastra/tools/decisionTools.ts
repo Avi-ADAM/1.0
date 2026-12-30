@@ -30,6 +30,7 @@ const PROPOSED_FIELD: Record<string, string> = {
   newWlink: 'newWlink',
   timtoM: 'timtoM',
   codeLicense: 'newCodeLicense',
+  nameKind: 'newNameKind',
   playbook: 'newPlaybook'
 };
 
@@ -44,6 +45,7 @@ const KIND_WORDS: Record<string, string> = {
   vallueles: 'Remove values',
   pic: 'Change the logo',
   codeLicense: 'Change the code license',
+  nameKind: "Say whether the rikma's name is a brand (kept as written), a description (translated), or for the site to judge (auto)",
   address: 'A new address for the rikma',
   look: 'A new look for the public page',
   event: 'Publish a rikma event',

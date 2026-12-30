@@ -25,8 +25,12 @@ export type TranslationMode = 'translate' | 'transliterate';
  * says which, and the row stores the answer as one of the two modes above — a
  * brand is `transliterate`, a description is `translate`. `name` itself is
  * never stored (the Strapi enum has only the two).
+ *
+ * `brand` is a name whose own rikma said it is one (`Project.nameKind`), so there
+ * is nothing to judge: only its sound is asked for. A name its rikma called a
+ * description is asked about as prose, `translate`.
  */
-export type RequestMode = TranslationMode | 'name';
+export type RequestMode = TranslationMode | 'name' | 'brand';
 
 /** Who produced the row. `identity` = source language already equals target. */
 export type TranslationEngine = 'gemini' | 'human' | 'identity' | 'glossary';

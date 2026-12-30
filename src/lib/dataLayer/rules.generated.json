@@ -213,7 +213,7 @@
   "api::decision.decision": {
     "projects": {"k":"manyToMany","b":1,"inv":"decision_order"},
     "archived": {"d":false,"r":1},
-    "kind": {"e":["pic","pubdes","prides","name","vallueadd","vallueles","newFlink","newWlink","timtoM","pendMatana","github","discord","drive","twitter","whatsapp","saleClaim","archiveObject","editObject","dormtoM","stipendProgram","stipendPledge","codeLicense","shiftSwap","address","look","fulfillmentRule","promotion","promoPolicy","dealReceipt","event","playbook","rikmaStake","splitRule","plugin","question"]},
+    "kind": {"e":["pic","pubdes","prides","name","vallueadd","vallueles","newFlink","newWlink","timtoM","pendMatana","github","discord","drive","twitter","whatsapp","saleClaim","archiveObject","editObject","dormtoM","stipendProgram","stipendPledge","codeLicense","nameKind","shiftSwap","address","look","fulfillmentRule","promotion","promoPolicy","dealReceipt","event","playbook","rikmaStake","splitRule","plugin","question"]},
     "newCodeLicenseYears": {"min":1,"max":10},
     "valluesadd": {"k":"manyToMany","b":1,"inv":"decision_order"},
     "valluesles": {"k":"manyToMany","b":1,"inv":"decision_order"},
@@ -1103,6 +1103,7 @@
   },
   "api::project.project": {
     "projectName": {"r":1,"u":1},
+    "nameKind": {"e":["brand","descriptive"]},
     "user_1s": {"k":"manyToMany","b":1,"inv":"project_order"},
     "decisions": {"k":"manyToMany","b":1,"inv":"project_order"},
     "deffinitions": {"k":"manyToMany","b":1,"inv":"project_order"},

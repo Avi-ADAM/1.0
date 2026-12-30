@@ -42,6 +42,21 @@ describe('asking', () => {
     });
 });
 
+describe('the rikma said so itself', () => {
+    it('a brand is asked for by sound and kept as a brand, whatever the model thinks', async () => {
+        const prompt = buildPrompt([{ id: 'x', mode: 'brand', text: BRAND }], ['he']);
+        expect(prompt).toContain('BRAND NAME OF A GROUP');
+        expect(prompt).not.toContain('First decide "kind"');
+        const out = await fillTranslations([{ source: BRAND, mode: 'brand' }], {
+            engine: answer(undefined, 'en', { he: 'איוונט ביי קליק' }),
+            targets: ['he'],
+            forLocale: 'he'
+        });
+        expect(out.rows[0]).toMatchObject({ mode: 'transliterate', hash: hashFor(BRAND, 'brand') });
+        expect(hashFor(BRAND, 'brand')).not.toBe(hashFor(BRAND, 'name'));
+    });
+});
+
 describe('storing', () => {
     it('keeps a brand as transliterate and a description as translate', async () => {
         const brand = await fillTranslations([{ source: BRAND, mode: 'name' }], {

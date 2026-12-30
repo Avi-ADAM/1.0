@@ -200,6 +200,8 @@
   "editDetails": {
     "title": "Editar los datos del proyecto",
     "name": "Nombre del proyecto",
+    "nameKind": "El nombre en otros idiomas",
+    "nameKindNote": "Junto a una marca se muestra, en letra pequeña, cómo suena en el idioma de quien lee.",
     "nameTaken": "Este nombre ya existe",
     "pubDesc": "Descripción breve (visible para todos)",
     "privDesc": "Descripción detallada (visibilidad selectiva)",

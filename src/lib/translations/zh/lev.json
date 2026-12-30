@@ -1001,6 +1001,7 @@
       "newWlink": "网站变更",
       "timtoM": "投票时长变更",
       "codeLicense": "代码许可证变更",
+      "nameKind": "里克玛名称的翻译方式",
       "vallueadd": "添加价值观",
       "vallueles": "移除价值观",
       "pic": "里克玛标志变更",
@@ -1493,6 +1494,11 @@
       "rikmaDelayed": "稍后开放的里克玛许可证",
       "rikmaShared": "共享里克玛，与我们一起创造",
       "rikmaSharedDelayed": "稍后开放的共享里克玛"
+    },
+    "nameKind": {
+      "auto": "由网站决定",
+      "brand": "品牌：名称保持原样",
+      "descriptive": "描述：名称翻译成读者的语言"
     }
   },
   "empty": {

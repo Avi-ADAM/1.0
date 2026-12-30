@@ -4,7 +4,7 @@
    * (docs/inprogress/PLAN_NEGOTIATION_EVERYWHERE.md N2).
    *
    * The member puts another version of the name / description / link / restime /
-   * code license / values / logo / address / playbook on the table, or "keep it as
+   * code license / how its name is translated / values / logo / address / playbook on the table, or "keep it as
    * it is today", which is a version too. Either way the rikma's clock starts over
    * and the member's own yes is on the new version. A look is answered with "keep"
    * only: another look is designed in the look editor (N3).
@@ -23,6 +23,7 @@
   import { decisionFields, decisionVersions, type DecisionRounds } from '$lib/nego/claims';
   import { changesBetween, type Terms } from '$lib/nego/versions';
   import { DEFAULT_OPEN_YEARS, MAX_OPEN_YEARS, MIN_OPEN_YEARS, isDelayedLicense } from '$lib/codeLicense/codeLicense.js';
+  import { NAME_KIND_CHOICES } from '$lib/projectDetails/nameKind';
   import NegoField from '$lib/components/nego/NegoField.svelte';
   import NegoSection from '$lib/components/nego/NegoSection.svelte';
   import NegoStudio from '$lib/components/nego/NegoStudio.svelte';
@@ -223,6 +224,13 @@
                   lebel={$t('lev.decisionCounter.openAfter')}
                 />
               {/if}
+            {:else if shape === 'nameKind'}
+              <PickNego
+                lebel={$t('lev.hachlata.proposed')}
+                options={NAME_KIND_CHOICES.map((value) => ({ value, label: $t(`lev.decisionCounter.nameKind.${value}`) }))}
+                table={[table.nameKind ?? 'auto']}
+                bind:picked={() => [draft.nameKind ?? 'auto'], (v) => (draft.nameKind = v[0] ?? 'auto')}
+              />
             {:else if shape === 'ids'}
               <PickNego
                 many

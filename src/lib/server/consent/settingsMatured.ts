@@ -31,7 +31,8 @@ export const SETTINGS_KINDS = [
   'vallueadd',
   'vallueles',
   'address',
-  'look'
+  'look',
+  'nameKind'
 ] as const;
 
 /** How many recent matured Decisions one read covers. */
@@ -71,6 +72,7 @@ export function settingsDecisionsQuery(projectId: string): string {
     'fields[10]=newLook',
     'fields[11]=createdAt',
     'fields[12]=updatedAt',
+    'fields[13]=newNameKind',
     'populate[newpic][fields][0]=name',
     'populate[valluesadd][fields][0]=valueName',
     'populate[valluesles][fields][0]=valueName',
@@ -85,7 +87,7 @@ export function settingsDecisionsQuery(projectId: string): string {
 export function settingsProjectQuery(projectId: string): string {
   const fields = [
     'slug', 'projectName', 'publicDescription', 'descripFor', 'linkToWebsite', 'fblink', 'githublink',
-    'discordlink', 'drivelink', 'twiterlink', 'watsapplink', 'restime', 'codeLicense', 'codeLicenseOpenYears', 'look'
+    'discordlink', 'drivelink', 'twiterlink', 'watsapplink', 'restime', 'codeLicense', 'codeLicenseOpenYears', 'look', 'nameKind'
   ];
   const q = [
     ...fields.map((f, i) => `fields[${i}]=${f}`),

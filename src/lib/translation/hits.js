@@ -23,9 +23,25 @@
  * rule that will be right in two of them.
  */
 
+import { hashFor, hashSource } from './normalize';
+
 /**
  * @typedef {import('./types.js').TranslationHit} TranslationHit
  */
+
+/**
+ * The row for a string a page shows. A name's own row comes first: only a
+ * string that was looked up as a rikma's name has one, and there it is the
+ * better answer than the same words as prose.
+ *
+ * @param {import('./types.js').TranslationMap | null | undefined} hits
+ * @param {string | null | undefined} text
+ * @returns {TranslationHit | undefined}
+ */
+export function hitIn(hits, text) {
+    if (!hits || !text) return undefined;
+    return hits[hashFor(text, 'brand')] ?? hits[hashFor(text, 'name')] ?? hits[hashSource(text)];
+}
 
 /**
  * Is this row a brand — a name the reader should see as its owner wrote it,

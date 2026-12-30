@@ -8,7 +8,7 @@ export const decisionRoundQids = {
   decisionRoundRead: `query DecisionRoundRead($id: ID!) {
     decision(id: $id) { data { id attributes {
       kind archived decisionName
-      newname newpubdes newprides newFlink newWlink timtoM
+      newname newNameKind newpubdes newprides newFlink newWlink timtoM
       newCodeLicense newCodeLicenseYears
       newSlug newLook newPlaybook
       playbookDoc { data { id attributes { body } } }
@@ -19,7 +19,7 @@ export const decisionRoundQids = {
       negodes { name des rechdes newHours pic { data { id } } }
       timegrama { data { id attributes { done } } }
       projects { data { id attributes {
-        restime projectName publicDescription descripFor fblink linkToWebsite
+        restime projectName nameKind publicDescription descripFor fblink linkToWebsite
         codeLicense codeLicenseOpenYears slug look
         profilePic { data { id } }
         user_1s(pagination: { limit: -1 }) { data { id } }
@@ -30,6 +30,7 @@ export const decisionRoundQids = {
   decisionRoundCounter: `mutation DecisionRoundCounter(
     $id: ID!
     $newname: String
+    $newNameKind: String
     $newpubdes: String
     $newprides: String
     $newFlink: String
@@ -48,6 +49,7 @@ export const decisionRoundQids = {
   ) {
     updateDecision(id: $id, data: {
       newname: $newname
+      newNameKind: $newNameKind
       newpubdes: $newpubdes
       newprides: $newprides
       newFlink: $newFlink

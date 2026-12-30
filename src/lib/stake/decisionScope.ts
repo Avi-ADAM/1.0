@@ -39,6 +39,7 @@ export const DECISION_KIND_SCOPE = {
   pubdes: 'internal',
   prides: 'internal',
   name: 'internal',
+  nameKind: 'internal',
   vallueadd: 'internal',
   vallueles: 'internal',
   newFlink: 'internal',

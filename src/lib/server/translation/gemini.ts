@@ -143,6 +143,13 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
           `a name that means "blessed" stays the name, it does not become the word.\n`
         : '';
 
+    // The rikma itself said so (Project.nameKind): nothing to judge.
+    const brandBlock = items.some((i) => i.mode === 'brand')
+        ? `\nItems marked mode="brand" are the BRAND NAME OF A GROUP. Render them by SOUND in the ` +
+          `target's script, never by meaning; when the target uses the script the name is already ` +
+          `written in, repeat it unchanged.\n`
+        : '';
+
     const groupNameBlock = items.some((i) => i.mode === 'name')
         ? `\nItems marked mode="name" are the NAME OF A GROUP. First decide "kind":\n` +
           `- "brand": a coined or trade name, a person's or place's name used as the name, a play on ` +
@@ -170,6 +177,7 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
         '- Keep the register of the original: a one-line mission title stays one line.',
         glossaryBlock,
         modeBlock,
+        brandBlock,
         groupNameBlock,
         'ITEMS:',
         JSON.stringify(

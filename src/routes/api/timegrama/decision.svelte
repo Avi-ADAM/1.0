@@ -169,6 +169,7 @@
           vots { what ide order users_permissions_user { data { id } } }
           newpic { data { id } }
           newname
+          newNameKind
           newpubdes
           newprides
           newFlink

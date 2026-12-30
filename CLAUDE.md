@@ -310,7 +310,8 @@ says which.
 - A rikma's **name** is a brand or a description, judged name by name (§21): the
   manifest asks in mode `name`, the engine answers, and the row's `mode` keeps it
   (`transliterate` = brand: shown as written, its sound small beside it). A name has its
-  own hash, `hashFor(text, 'name')`; read it through `hitFor` / `<Translated>`.
+  own hash, `hashFor(text, 'name')`; read it through `hitFor` / `<Translated>`. What the rikma itself said
+  (`Project.nameKind`, a `Decision` like a rename) comes before the engine, in `withNameKinds` alone — never in a loader.
 - The inverse regression to watch for: routing **UI** text through this to avoid
   adding a JSON key. `$t()` stays the only path for anything the platform says.
 - The shared catalog (skills, roles, work-ways, values, resource templates) rides the same cache in

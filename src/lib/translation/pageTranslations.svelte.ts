@@ -30,8 +30,7 @@
  */
 
 import { fromStore } from 'svelte/store';
-import { hashFor, hashSource } from './normalize.js';
-import { isBrand, isRealTranslation } from './hits.js';
+import { hitIn, isBrand, isRealTranslation } from './hits.js';
 import { warmTranslations } from './warm.js';
 import { autoTranslate, showOriginals } from '$lib/stores/autoTranslate.js';
 import type {
@@ -84,10 +83,7 @@ export function pageTranslations(
         });
     });
 
-    // A name's own row first: only a string that was sent as a rikma's name has
-    // one, and there it is the better answer than the same words as prose.
-    const hitFor = (text: Text) =>
-        text ? (hits[hashFor(text, 'name')] ?? hits[hashSource(text)]) : undefined;
+    const hitFor = (text: Text) => hitIn(hits, text);
 
     // `off` and "show originals" are honoured here as well as in the read path,
     // so a payload fetched before the reader changed their mind does not keep

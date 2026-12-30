@@ -7,12 +7,14 @@
  * { kind, fieldLabel, currentValue, newValue } object for the UI.
  *
  * Supported kinds (from updateProjectDetails multi-user flow):
- *   name, pubdes, prides, newFlink, newWlink, timtoM, vallueadd, vallueles, pic
+ *   name, nameKind, pubdes, prides, newFlink, newWlink, timtoM, vallueadd, vallueles, pic
  */
 
 import { vocabNames } from '$lib/server/translation/vocabMap.js';
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { effectiveLicense, isDelayedLicense } from '$lib/codeLicense/codeLicense.js';
+import { nameKindChoice } from '$lib/projectDetails/nameKind';
+import { translatorFor } from '$lib/translations';
 import { readIdentity, type Run } from '$lib/server/rikmaIdentity/identity.js';
 import { displayAddress, rikmaPath } from '$lib/rikmaAddress/rikmaUrl.js';
 import { eventPath } from '$lib/events/model';
@@ -41,6 +43,7 @@ const KIND_LABELS: Record<string, { he: string; en: string }> = {
   vallueles: { he: 'הסרת ערכים', en: 'Removing values' },
   pic:       { he: 'שינוי לוגו הפרויקט', en: 'Project logo change' },
   codeLicense: { he: 'שינוי רישיון הקוד', en: 'Code license change' },
+  nameKind:  { he: 'איך לתרגם את שם הרקמה', en: "How the rikma's name is translated" },
   address:   { he: 'כתובת חדשה לרקמה', en: 'A new address for the rikma' },
   look:      { he: 'מראה חדש לדף הציבורי', en: 'A new look for the public page' },
   event:     { he: 'פרסום אירוע של הרקמה', en: 'Publishing a rikma event' },
@@ -277,6 +280,13 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
       currentValue = licenseLabel(projAttrs?.codeLicense, projAttrs?.codeLicenseOpenYears);
       newValue = licenseLabel(decAttrs.newCodeLicense, decAttrs.newCodeLicenseYears);
       break;
+
+    case 'nameKind': {
+      const say = await translatorFor(context.lang);
+      currentValue = say(`lev.decisionCounter.nameKind.${nameKindChoice(projAttrs?.nameKind)}`);
+      newValue = say(`lev.decisionCounter.nameKind.${nameKindChoice(decAttrs.newNameKind)}`);
+      break;
+    }
 
     case 'pic':
       // pic handled separately in decisionMaking via src/src2 props

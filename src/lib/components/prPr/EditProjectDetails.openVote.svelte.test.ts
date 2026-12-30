@@ -95,6 +95,22 @@ describe('EditProjectDetails — a field with an open vote', () => {
     expect(onSuccess).toHaveBeenCalled();
   });
 
+  it("whether the name is a brand: shown as the rikma has it, sent with the form, 'auto' until it was said", async () => {
+    // happy-dom does not match an <option> with :checked, so the choice comes from the rikma and not from a click.
+    for (const [stored, shown] of [[null, 'auto'], ['brand', 'brand']] as const) {
+      exec.mockClear();
+      const view = render(EditProjectDetails as any, {
+        props: { projectBase: { ...base, nameKind: stored }, projectId: '7', memberCount: 2, onSuccess: vi.fn() }
+      });
+      await tick();
+      expect((view.container.querySelector('#epd-namekind') as HTMLSelectElement).value).toBe(shown);
+      await fireEvent.click(view.getByText('project.editDetails.save'));
+      await tick();
+      expect(calls('updateProjectDetails')[0][1].nameKind).toBe(shown);
+      view.unmount();
+    }
+  });
+
   it('countering with the version already on the table sends nothing', async () => {
     const { view } = await open();
     await fireEvent.click(view.getByText('project.editDetails.openVoteCounter'));

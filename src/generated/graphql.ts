@@ -3617,6 +3617,7 @@ export type Decision = {
   newFlink?: Maybe<Scalars['String']['output']>;
   newHours?: Maybe<Scalars['Int']['output']>;
   newLook?: Maybe<Scalars['JSON']['output']>;
+  newNameKind?: Maybe<Scalars['String']['output']>;
   newPlaybook?: Maybe<Scalars['String']['output']>;
   newPromoPolicy?: Maybe<Scalars['JSON']['output']>;
   newSlug?: Maybe<Scalars['String']['output']>;
@@ -3804,6 +3805,7 @@ export type DecisionFiltersInput = {
   newFlink?: InputMaybe<StringFilterInput>;
   newHours?: InputMaybe<IntFilterInput>;
   newLook?: InputMaybe<JsonFilterInput>;
+  newNameKind?: InputMaybe<StringFilterInput>;
   newPlaybook?: InputMaybe<StringFilterInput>;
   newPromoPolicy?: InputMaybe<JsonFilterInput>;
   newSlug?: InputMaybe<StringFilterInput>;
@@ -3883,6 +3885,7 @@ export type DecisionInput = {
   newFlink?: InputMaybe<Scalars['String']['input']>;
   newHours?: InputMaybe<Scalars['Int']['input']>;
   newLook?: InputMaybe<Scalars['JSON']['input']>;
+  newNameKind?: InputMaybe<Scalars['String']['input']>;
   newPlaybook?: InputMaybe<Scalars['String']['input']>;
   newPromoPolicy?: InputMaybe<Scalars['JSON']['input']>;
   newSlug?: InputMaybe<Scalars['String']['input']>;
@@ -4484,6 +4487,7 @@ export enum Enum_Decision_Kind {
   Github = 'github',
   Look = 'look',
   Name = 'name',
+  NameKind = 'nameKind',
   NewFlink = 'newFlink',
   NewWlink = 'newWlink',
   PendMatana = 'pendMatana',
@@ -5280,6 +5284,11 @@ export enum Enum_Project_Joinpolicy {
   Light = 'light',
   Nego = 'nego',
   Open = 'open'
+}
+
+export enum Enum_Project_Namekind {
+  Brand = 'brand',
+  Descriptive = 'descriptive'
 }
 
 export enum Enum_Project_Restime {
@@ -17358,6 +17367,7 @@ export type Project = {
   matanotofs?: Maybe<MatanotRelationResponseCollection>;
   mesimabetahaliches?: Maybe<MesimabetahalichRelationResponseCollection>;
   missions?: Maybe<MissionRelationResponseCollection>;
+  nameKind?: Maybe<Enum_Project_Namekind>;
   newMeMissionOuto72ho?: Maybe<Scalars['Boolean']['output']>;
   newOpenMissionAllApruve?: Maybe<Scalars['Boolean']['output']>;
   newOpenMotoAfter72hoursWithnono?: Maybe<Scalars['Boolean']['output']>;
@@ -18041,6 +18051,7 @@ export type ProjectFiltersInput = {
   matanotofs?: InputMaybe<MatanotFiltersInput>;
   mesimabetahaliches?: InputMaybe<MesimabetahalichFiltersInput>;
   missions?: InputMaybe<MissionFiltersInput>;
+  nameKind?: InputMaybe<StringFilterInput>;
   newMeMissionOuto72ho?: InputMaybe<BooleanFilterInput>;
   newOpenMissionAllApruve?: InputMaybe<BooleanFilterInput>;
   newOpenMotoAfter72hoursWithnono?: InputMaybe<BooleanFilterInput>;
@@ -18169,6 +18180,7 @@ export type ProjectInput = {
   matanotofs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   mesimabetahaliches?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   missions?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
+  nameKind?: InputMaybe<Enum_Project_Namekind>;
   newMeMissionOuto72ho?: InputMaybe<Scalars['Boolean']['input']>;
   newOpenMissionAllApruve?: InputMaybe<Scalars['Boolean']['input']>;
   newOpenMotoAfter72hoursWithnono?: InputMaybe<Scalars['Boolean']['input']>;
