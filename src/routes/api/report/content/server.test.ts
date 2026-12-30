@@ -60,14 +60,14 @@ describe('/api/report/content', () => {
   });
 
   it('answers first, and lets the AI look only with a key of its own', async () => {
-    env.REPORT_AI_KEY = 'paid';
+    env.REPORT_AI_KEY = 'groq-key';
     const asked: any[] = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string, init: RequestInit) => {
         if (String(url).includes('api.telegram.org')) telegram.push(JSON.parse(String(init.body)).text);
         else asked.push(JSON.parse(String(init.body)));
-        return Response.json({ candidates: [{ content: { parts: [{ text: '{"kind":"threat","certain":true}' }] } }] });
+        return Response.json({ choices: [{ message: { content: '{"kind":"threat","certain":true}' } }] });
       })
     );
     const row = { id: '41', attributes: { itemType: 'user', itemId: '7', status: 'new', authors: [], held: false, log: [] } };

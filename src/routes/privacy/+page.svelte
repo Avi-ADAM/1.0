@@ -12,7 +12,7 @@
   (our own visit statistics), src/lib/server/mcp/audit.ts (the MCP audit line),
   src/lib/report/context.ts (what an error report may hold),
   src/lib/server/report/content.ts (what a content report holds),
-  src/lib/server/report/review.ts (what of it goes to Gemini).
+  src/lib/server/report/review.ts (what of it goes to Groq).
   Adding a new third party means adding it to `share.li3`-`li10` in every locale.
 
   The `agents` section is the part a directory reviewer reads first: what an

@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Política de privacidad",
     "title": "Tu información, y lo que hacemos con ella",
-    "updated": "Última actualización: 25 de diciembre de 2026",
+    "updated": "Última actualización: 30 de diciembre de 2026",
     "lede": "1lev1 se basa en el consentimiento entre socios. La misma regla vale para tu información: se usa para que funcionen tus sociedades, la ven las personas con quienes trabajas, y no se vende."
   },
   "short": {
@@ -32,7 +32,7 @@
     "li6": "Si los activas: un token de notificaciones push y las claves públicas de los dispositivos que vinculas a tu cuenta.",
     "li7": "Si informas de un problema: lo que escribiste y, si no desmarcaste la casilla, hasta los últimos 10 minutos en el sitio: nombres de páginas, acciones y campos, códigos de error, la versión de tu navegador y los registros del servidor de esas mismas acciones. Lo que escribiste en los campos no se incluye. El adjunto se borra a los 90 días. Aparte de eso, un error que ocurre en tu navegador se nos envía solo, en una línea, sin texto y sin nada que te identifique.",
     "li8": "Si informas sobre un contenido: lo que marcaste, el motivo y lo que escribiste, una copia del contenido tal como estaba en ese momento y tu número de cuenta si habías iniciado sesión. Quien escribió el contenido no recibe estos datos. Si alguien informó sobre un contenido tuyo, también guardamos su copia, lo que se decidió y lo que respondiste.",
-    "li9": "Cuando se avisa sobre un contenido, su nombre, texto e imagen se envían a Google Gemini para una revisión automática. No se envía lo escrito en el aviso ni quién lo mandó. La revisión solo puede ocultar contenido grave hasta que lo vea una persona. Usa un servicio de pago: según sus condiciones, Google no usa lo enviado para mejorar sus productos y lo guarda por un tiempo limitado para detectar usos prohibidos."
+    "li9": "Cuando se avisa sobre un contenido, su nombre, texto e imagen se envían a Groq para una revisión automática. No se envía lo escrito en el aviso ni quién lo mandó. La revisión solo puede ocultar contenido grave hasta que lo vea una persona. Usa el plan gratuito de Groq: según Groq, lo enviado no se guarda por defecto y solo puede registrarse hasta 30 días para investigar un fallo o un posible uso indebido."
   },
   "agents": {
     "title": "Asistentes de IA y la API",

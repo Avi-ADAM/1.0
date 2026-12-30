@@ -6,5 +6,8 @@ export async function tellTeam(text: string): Promise<void> {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ chat_id: env.NEW_TELEGRAM, text })
-  }).catch((e) => console.error('[content report] Telegram was not told', e));
+  })
+    // Telegram answers a wrong group or token with an error, not by failing.
+    .then((res) => res.ok || console.error(`[content report] Telegram refused the line (HTTP ${res.status})`))
+    .catch((e) => console.error('[content report] Telegram was not told', e));
 }

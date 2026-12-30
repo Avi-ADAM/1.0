@@ -18,7 +18,7 @@ import { callerKey } from '$lib/server/translation/rateLimit';
 import { takeReportSlot } from '$lib/server/report/limit';
 import { contentReportsOpen } from '$lib/server/report/open';
 import { firstLook, submit } from '$lib/server/report/content';
-import { lookWithGemini, reviewOpen } from '$lib/server/report/review';
+import { lookWithGroq, reviewOpen } from '$lib/server/report/review';
 import { senders, teller } from '$lib/server/report/tell';
 import { tellTeam } from '$lib/server/report/telegram';
 
@@ -71,7 +71,7 @@ export const POST: RequestHandler = async ({ request, locals, fetch: eventFetch,
   // Not waited for: whoever reported is answered now, and a failure here leaves an ordinary report.
   const { caseId, copy } = done;
   if (copy && reviewOpen()) {
-    void firstLook(caseId, copy, lookWithGemini, run, teller(run, senders(eventFetch)))
+    void firstLook(caseId, copy, lookWithGroq, run, teller(run, senders(eventFetch)))
       .then((hidden) => hidden && tellTeam(`🙈 התוכן בדיווח #${caseId} הוסתר אוטומטית, ומחכה לבדיקה של אדם\nhttps://www.1lev1.com/reports/content/${caseId}`))
       .catch((e) => console.error('[content report] no first look', e));
   }
