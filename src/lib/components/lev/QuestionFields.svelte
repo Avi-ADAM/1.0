@@ -1,79 +1,66 @@
 <!-- The parameters of a tool's or a site's question, as a form ($lib/decision/question). -->
 <script lang="ts">
   import { t } from '$lib/translations';
-  import type { QuestionField, Values } from '$lib/decision/question';
+  import NegoField from '$lib/components/nego/NegoField.svelte';
+  import PickNego from '$lib/components/conf/pickNego.svelte';
+  import type { QuestionField, Value, Values } from '$lib/decision/question';
 
-  let { fields, values = $bindable() }: { fields: QuestionField[]; values: Values } = $props();
+  type Props = {
+    fields: QuestionField[];
+    values: Values;
+    /** What the version on the table says. */
+    table?: Values;
+  };
+  let { fields, values = $bindable(), table = {} }: Props = $props();
 
-  function toggle(key: string, option: string) {
-    const now = (values[key] as string[] | null) ?? [];
-    values[key] = now.includes(option) ? now.filter((x) => x !== option) : [...now, option];
+  const uid = $props.id();
+  const empty = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
+  const same = (a: unknown, b: unknown) => (empty(a) && empty(b)) || String(a) === String(b);
+  const undo = (f: QuestionField) => (values[f.key] = (table[f.key] ?? null) as Value);
+
+  const YES_NO = $derived([
+    { value: 'true', label: $t('lev.question.yes') },
+    { value: 'false', label: $t('lev.question.no') }
+  ]);
+  /** Whatever is chosen from a list, as the list of what was chosen. */
+  const chosen = (f: QuestionField, from: Values): string[] => {
+    const v = from[f.key];
+    return Array.isArray(v) ? v : v == null ? [] : [String(v)];
+  };
+  function choose(f: QuestionField, picked: string[]) {
+    if (f.type === 'choices') values[f.key] = picked;
+    else if (f.type === 'yesNo') values[f.key] = picked.length ? picked[0] === 'true' : null;
+    else values[f.key] = picked[0] ?? null;
   }
 </script>
 
-{#each fields as f (f.key)}
-  {#if f.type === 'choices'}
-    <fieldset class="field">
-      <legend dir="auto">{f.label}</legend>
-      {#each f.options ?? [] as o (o.value)}
-        <label class="check">
-          <input type="checkbox" checked={((values[f.key] as string[] | null) ?? []).includes(o.value)} onchange={() => toggle(f.key, o.value)} />
-          <span dir="auto">{o.label}</span>
-        </label>
-      {/each}
-    </fieldset>
+{#each fields as f, i (f.key)}
+  {#if f.type === 'choices' || f.type === 'choice' || f.type === 'yesNo'}
+    <PickNego
+      lebel={f.label}
+      many={f.type === 'choices'}
+      options={f.type === 'yesNo' ? YES_NO : (f.options ?? [])}
+      table={chosen(f, table)}
+      bind:picked={() => chosen(f, values), (v) => choose(f, v)}
+    />
   {:else}
-    <label class="field">
-      <span dir="auto">{f.label}{f.unit ? ` (${f.unit})` : ''}</span>
+    <NegoField
+      label={f.unit ? `${f.label} (${f.unit})` : f.label}
+      inputId={`${uid}-${i}`}
+      changed={!same(values[f.key], table[f.key])}
+      onundo={() => undo(f)}
+    >
       {#if f.type === 'longText'}
-        <textarea dir="auto" rows="5" maxlength="5000" bind:value={values[f.key]}></textarea>
+        <textarea id={`${uid}-${i}`} class="nego-input" dir="auto" rows="5" maxlength="5000" bind:value={values[f.key]}></textarea>
       {:else if f.type === 'number'}
-        <input type="number" step="any" min={f.min} max={f.max} bind:value={values[f.key]} />
+        <input id={`${uid}-${i}`} class="nego-input" type="number" step="any" min={f.min} max={f.max} bind:value={values[f.key]} />
       {:else if f.type === 'date'}
-        <input type="date" bind:value={values[f.key]} />
+        <input id={`${uid}-${i}`} class="nego-input" type="date" bind:value={values[f.key]} />
       {:else if f.type === 'url'}
-        <input type="url" dir="ltr" maxlength="1000" placeholder="https://" bind:value={values[f.key]} />
-      {:else if f.type === 'choice'}
-        <select bind:value={values[f.key]}>
-          <option value={null}>{$t('lev.question.unset')}</option>
-          {#each f.options ?? [] as o (o.value)}<option value={o.value}>{o.label}</option>{/each}
-        </select>
-      {:else if f.type === 'yesNo'}
-        <select bind:value={values[f.key]}>
-          <option value={null}>{$t('lev.question.unset')}</option>
-          <option value={true}>{$t('lev.question.yes')}</option>
-          <option value={false}>{$t('lev.question.no')}</option>
-        </select>
+        <input id={`${uid}-${i}`} class="nego-input" type="url" dir="ltr" maxlength="1000" placeholder="https://" bind:value={values[f.key]} />
       {:else}
-        <input dir="auto" maxlength="300" bind:value={values[f.key]} />
+        <input id={`${uid}-${i}`} class="nego-input" dir="auto" maxlength="300" bind:value={values[f.key]} />
       {/if}
-    </label>
+    </NegoField>
   {/if}
 {/each}
-
-<style>
-  .field {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 13px;
-    margin-bottom: 12px;
-    border: 0;
-    padding: 0;
-  }
-  .check {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .field input:not([type='checkbox']),
-  .field select,
-  .field textarea {
-    background: #333;
-    border: 1px solid var(--barbi-pink, #ff0092);
-    border-radius: 8px;
-    padding: 8px;
-    color: var(--gold-l, #f5eec2);
-    width: 100%;
-  }
-</style>

@@ -9,6 +9,11 @@
   import { executeAction } from '$lib/client/actionClient';
   import { resourcePeriods, resourceValue } from '$lib/resources/value';
   import { receiptValue } from '$lib/fulfillment/stock';
+  import { toast } from 'svelte-sonner';
+  import { lang } from '$lib/stores/lang.js';
+  import { loadLevSlice } from '$lib/utils/levSliceLoader';
+  import { getProjectData } from '$lib/stores/projectStore';
+  import DeliveryPanel from './delivery/DeliveryPanel.svelte';
   import ArchiveObjectButton from '$lib/components/archive/ArchiveObjectButton.svelte';
   /**
    * @typedef {Object} Props
@@ -50,6 +55,9 @@
    * @property {any} [sqadualed]
    * @property {any} [sqadualedf]
    * @property {boolean} [cards]
+   * @property {import('$lib/resources/delivery').Delivery | null} [delivery] - a one-off resource: where it stands on its way
+   * @property {any} [giverId] - who brings it
+   * @property {(payload: any) => void} [onChat]
    * @property {(payload: any) => void} [onUser]
    * @property {(payload: any) => void} [onProj]
    * @property {(payload: any) => void} [onAcsept]
@@ -134,6 +142,9 @@
     // Cycles of the same resource folded into this card (notices/fold.ts).
     foldedCycles = 0,
     foldedCyclesHref = null,
+    delivery = null,
+    giverId = null,
+    onChat,
     onUser,
     onProj,
     onAcsept,
@@ -244,43 +255,14 @@
     }
   }
 
-  async function agree() {
+  function agree() {
     // Members can't approve a recurring cycle before the responsible user
     // reports the actual amount.
     if (awaitingReport) return;
-    // Recurring monthly cycle → confirm/edit this month's amount first.
-    if (isRecurringCycle) {
-      amountInput = Number(quantityDelivered || pricePerUnit || 0);
-      spend = true;
-      no = false;
-      masa = false;
-      isOpen = true;
-      return;
-    }
-    // Optimistic UI update
-    already = true;
-    noofusersOk += 1;
-    noofusersWaiting -= 1;
-    ser = xyz();
-    try {
-      const result = await executeAction(
-        'voteOnMaap',
-        { askId: String(askId), projectId: String(projectId), what: true },
-        {
-          shown: {
-            holder: userId,
-            value,
-            ...(terms.kindOf === 'perUnit' ? { units: terms.units, price: terms.price } : {})
-          }
-        }
-      );
-      if (result.success && result.data?.consensus) {
-        onAcsept?.({ ani: 'finim', coinlapach });
-      }
-    } catch (e) {
-      error1 = e;
-      console.log(error1);
-    }
+    // Confirm/edit this month's amount first.
+    amountInput = Number(quantityDelivered || pricePerUnit || 0);
+    spend = true;
+    isOpen = true;
   }
 
   // Confirm the monthly spend (counts as a YES vote). The responsible user can
@@ -325,8 +307,6 @@
     negoAmount = Number(quantityDelivered || pricePerUnit || 0);
     negoReason = '';
     spend = false;
-    no = false;
-    masa = false;
     nego = true;
     isOpen = true;
   }
@@ -393,42 +373,48 @@
     }
   }
 
-  async function decline() {
-    // Optimistic UI update
-    already = true;
-    noofusersNo += 1;
-    noofusersWaiting -= 1;
-    ser = xyz();
-    isOpen = false;
+  /**
+   * This tab skips the echo of its own action, so it re-reads the card itself: after an
+   * answer it stays on the heart, with the talk, until it is settled.
+   * @param {boolean} closed
+   */
+  async function answered(closed) {
+    if (closed) onAcsept?.({ ani: 'finim', coinlapach });
+    await loadLevSlice('wegets', String(myid), [String(projectId)], $lang).catch((e) =>
+      console.warn('[weget] the card was not re-read:', e)
+    );
+  }
+
+  let chatOpening = false;
+  /** The talk of a recurring resource, where a proposed amount and its reason are posted too. */
+  async function cycleChat() {
+    if (chatOpening) return;
+    chatOpening = true;
     try {
-      await executeAction('voteOnMaap', {
-        askId: String(askId),
-        projectId: String(projectId),
-        what: false,
-        ...(whyy.trim() ? { why: whyy } : {}),
+      const res = await executeAction('ensureVoteForum', {
+        entityType: 'maap',
+        entityId: String(askId),
+        projectId: String(projectId)
       });
+      const forumId = res?.success ? res.data?.forumId : null;
+      if (forumId) onChat?.({ forumId: String(forumId), projectId: String(projectId), title: missionBName ?? '' });
+      else toast.error($t('lev.delivery.toast.failed'));
     } catch (e) {
-      error1 = e;
-      console.log(error1);
+      console.error('[weget] opening the chat failed:', e);
+      toast.error($t('lev.delivery.toast.failed'));
+    } finally {
+      chatOpening = false;
     }
   }
-  function open() {
-    masa = false;
-    no = true;
-    isOpen = true;
-    console.log('if another uprove explain why you decline');
-  }
+  const memberName = (/** @type {string} */ uid) =>
+    (getProjectData(projectId, 'us') || []).find((/** @type {any} */ u) => String(u.id) === String(uid))?.attributes
+      ?.username ?? '';
   const endButton =
     'py-1.5 px-3 text-sm bg-white dark:bg-gray-800 border-2 border-rose-400 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 font-bold rounded-xl transition-all';
   let isOpen = $state(false);
-  let whyy = $state(' ');
-  let no = $state();
-  let masa = $state();
   let spend = $state(false);
   function close() {
     isOpen = false;
-    no = false;
-    masa = false;
     spend = false;
     nego = false;
     endMine = false;
@@ -508,18 +494,6 @@
             {$t('lev.weget.endMineHint')}
           </p>
           <button class="add" onclick={markDone}>{$t('lev.weget.endMineConfirm')}</button>
-        {:else if no === true}
-          <h1 style="font-size:2em;">{$t('lev.weget.mustExplain')}</h1>
-          <input
-            minlength="26"
-            type="text"
-            bind:value={whyy}
-            placeholder={$t('lev.weget.missingForApproval')}
-          />
-          <br />
-          <button class="add" disabled={whyy.length < 26} onclick={decline}
-            >{$t('lev.cards.confirmApprove')}</button
-          >
         {:else if nego === true}
           <h1 style="font-size:1.5em;">{$t('lev.weget.proposeOtherAmount')}</h1>
           <p class="text-barbi" style="font-size:0.95em; text-align:center;">
@@ -556,14 +530,6 @@
           <button class="add" disabled={!negoReason.trim()} onclick={submitCounter}
             >{$t('lev.weget.submitProposal')}</button
           >
-        {:else if masa === true}
-          <input
-            minlength="26"
-            type="text"
-            bind:value={whyy}
-            placeholder={$t('lev.weget.explainProposal')}
-          />
-          <input type="number" placeholder={$t('lev.weget.addHours')} />
         {/if}
       </div>
     </DialogContent>
@@ -595,11 +561,34 @@
   {/if}
 {/snippet}
 
+{#snippet onItsWay()}
+  {#if delivery}
+    <DeliveryPanel
+      {delivery}
+      {terms}
+      askId={String(askId)}
+      projectId={String(projectId)}
+      giverId={giverId != null ? String(giverId) : null}
+      giverName={useraplyname ?? ''}
+      myid={String(myid ?? '')}
+      {already}
+      deadline={timegramaDone ? null : (timegramaDate ?? null)}
+      nameOf={memberName}
+      title={missionBName ?? ''}
+      {onChat}
+      onDone={answered}
+    />
+  {/if}
+{/snippet}
+
 <Cards
   {ending}
+  {onItsWay}
+  {delivery}
+  activeOrder={orderon}
+  onTochat={cycleChat}
   onAgree={agree}
   onReport={reportFromCard}
-  onDecline={open}
   onNego={counter}
   onHover={hoverc}
   {isVisible}

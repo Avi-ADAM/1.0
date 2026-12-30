@@ -1,7 +1,6 @@
 <script>
   import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Money from '$lib/components/money/Money.svelte';
-  import { lang } from '$lib/stores/lang.js';
   import { t, isRtl } from '$lib/translations';
   import Lowbtn from '$lib/celim/lowbtn.svelte';
   import Lev from '../../../celim/lev.svelte';
@@ -13,10 +12,12 @@
   import CardHeader from './CardHeader.svelte';
   import CandidacyStatus from './CandidacyStatus.svelte';
   import EquityPreview from '$lib/components/equity/EquityPreview.svelte';
+  import ProposalVersions from '$lib/components/nego/ProposalVersions.svelte';
+  import { page } from '$app/state';
   import DateOverlap from '$lib/components/resource/DateOverlap.svelte';
   import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
   import AskChoice from '$lib/components/resource/AskChoice.svelte';
-  import { applicationTerms, askedOver, askedPrice, byGiver, cycleValue, isBareAsk, resourcePeriods, resourceValue, sidesOf } from '$lib/resources/value';
+  import { applicationTerms, askedOver, askedPrice, cycleValue, isBareAsk, resourcePeriods, resourceValue, sidesOf } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -53,6 +54,8 @@
    * @property {() => void} [onAccept]
    * @property {string|null} [myRoundProposedBy]
    * @property {any} [myRound]
+   * @property {any[]} [myRounds] - every round of it
+   * @property {any[]} [myAskUsers] - the votes on it
    * @property {() => void} [onTochat]
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {(() => void) | null} [onWithdraw] - withdraw my application (self-nomination or candidacy)
@@ -95,6 +98,8 @@
     onAccept,
     myRoundProposedBy = null, // 'project' → rikma countered my application (B2)
     myRound = null, // latest round terms on my application (my own / rikma counter)
+    myRounds = [], // every round of it
+    myAskUsers = [], // the votes on it
     onTochat,
     // Wish/maagad-sourced need (PLAN_HUB_LEV_DEMAND_SYNC r2): the Askm flow
     // needs a rikma — the offer is made on the source page instead.
@@ -242,90 +247,27 @@
       <CandidacyStatus {candidacy} />
     {/if}
     <!-- ההצעה שלי — מוצגת כשהגשתי התאמה אישית (סבב מו"מ על המועמדות שלי) -->
-    {#if myRound && !isBareAsk(myRound)}
-      {@const byCandidate = byGiver(myRound)}
-      {@const roundDate = myRound.createdAt
-        ? new Date(myRound.createdAt)
-        : null}
-      {@const descChanged = myRound.descrip && myRound.descrip !== descrip}
-      {@const notesChanged = myRound.spnot && myRound.spnot !== spnot}
-      {@const priceChanged = myRound.price != null && myRound.price !== price}
-      <div
-        class="rounded-xl border-2 p-3 space-y-2 {byCandidate
-          ? 'border-barbi bg-barbi/5'
-          : 'border-gold bg-gold/5'}"
-      >
-        <div
-          class="font-bold text-sm flex items-center gap-2 {byCandidate
-            ? 'text-barbi'
-            : 'text-yellow-700 dark:text-yellow-400'}"
-        >
-          <span
-            class="px-2 py-0.5 rounded-full text-xs {byCandidate
-              ? 'bg-barbi/20'
-              : 'bg-gold/30'}"
-          >
-            {byCandidate
-              ? $t('nego.candidateRound')
-              : $t('nego.projectRound')}
-          </span>
-          {#if roundDate && !isNaN(roundDate.getTime())}
-            <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
-              {roundDate.toLocaleDateString($lang)}
-            </span>
-          {/if}
-        </div>
-        {#if priceChanged}
-          <div class="text-xs text-gray-600 dark:text-gray-300">
-            <span class="font-medium">{$t('lev.cards.sugestma.acceptedVal')}</span>
-            <span class="text-gray-400 line-through mx-1"><Money amount={price} {projectId} /></span>
-            → <span class="font-semibold"><Money amount={myRound.price} {projectId} /></span>
-          </div>
-        {/if}
-        {#if myRound.name && myRound.name !== mashName}
-          <div class="text-xs text-gray-600 dark:text-gray-300">
-            <span class="font-medium">{$t('common.nameLabel')}:</span>
-            <span class="text-gray-400 line-through mx-1">{mashName}</span>
-            → <span class="font-semibold">{myRound.name}</span>
-          </div>
-        {/if}
-        {#if descChanged}
-          <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-            <div
-              class="font-semibold text-xs mb-1 {byCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}"
-            >
-              {$t('nego.updatedDescription')}
-            </div>
-            <div
-              class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed"
-            >
-              <RichText
-                outpot={myRound.descrip}
-                editable={false}
-                trans={true}
-              />
-            </div>
-          </div>
-        {/if}
-        {#if notesChanged}
-          <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-            <div
-              class="font-semibold text-xs mb-1 {byCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}"
-            >
-              {$t('nego.updatedNotes')}
-            </div>
-            <div
-              class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed"
-            >
-              <RichText outpot={myRound.spnot} editable={false} trans={true} />
-            </div>
-          </div>
-        {/if}
-      </div>
+    {#if myRounds.some((r) => !isBareAsk(r.attributes))}
+      <ProposalVersions
+        kind="resource"
+        terms={{
+          name: mashName,
+          descrip,
+          notes: spnot,
+          kindOf,
+          units: hm,
+          price,
+          easy,
+          recurring: recurring === true,
+          cycleSize,
+          start: deadLine,
+          end: sqadualedf
+        }}
+        rounds={myRounds}
+        candidate={{ id: page.data.id }}
+        votes={myAskUsers}
+        {projectId}
+      />
     {/if}
 
     <!-- שווי והצעות -->

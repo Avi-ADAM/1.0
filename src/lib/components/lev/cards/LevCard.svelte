@@ -386,6 +386,9 @@
 {:else if buble.ani === 'wegets' && milon.pmaap == true}
   <Weget
       onAcsept={delo}
+      onChat={chat}
+      delivery={buble.delivery ?? null}
+      giverId={buble.giverId ?? null}
       cards={true}
       onHover={hover}
       onProj={proj}
@@ -557,6 +560,7 @@
       id={buble.id}
       acts={buble.acts}
       openMid={buble.omid}
+      location={buble.openMissionData?.location ?? null}
       stylef={buble.stylef}
       st={buble.st}
       isRishon={buble?.openMissionData?.isRishon || buble.isRishon}
@@ -620,6 +624,7 @@
       missId={buble.missId}
       id={buble.id}
       openMid={buble.omid}
+      location={buble.openMashaabimData?.location ?? null}
       stylef={buble.stylef}
       st={buble.st}
       declined={buble.decid}
@@ -656,6 +661,7 @@
       myOrdern={buble.myOrdern ?? 0}
       myAskUsers={buble.myAskUsers ?? []}
       myRound={buble.myRound ?? null}
+      myRounds={buble.myRounds ?? []}
       alreadyi={buble.alreadyi}
       candidacy={candidacyFor($myApplicationsByKey, buble)}
       {askedarr}
@@ -716,6 +722,7 @@
       myOrdern={buble.myOrdern ?? 0}
       myAskUsers={buble.myAskUsers ?? []}
       myRound={buble.myRound ?? null}
+      myRounds={buble.myRounds ?? []}
       price={buble.price}
       hm={buble.hm}
       mySp={buble.mySp ?? null}

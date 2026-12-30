@@ -53,6 +53,10 @@ export function waitsOnOthers(item: Item): boolean {
     // approve it (`cycleSign.ts`, `voteOnMaap`).
     return !!responsible && responsible !== me && item.cycleReported !== true;
   }
+  // A one-off resource on its way: nothing to approve until it is said to be brought.
+  if (item.ani === 'wegets' && item.delivery?.stage === 'waiting') {
+    return String(item.giverId ?? '') !== String(item.myid ?? '');
+  }
   return false;
 }
 

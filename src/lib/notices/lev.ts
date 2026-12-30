@@ -76,7 +76,7 @@ const BUILDERS: Record<string, (b: any) => Built> = {
   }),
 
   wegets: (b) => ({
-    sentence: k(who(b) ? 'notices.lev.wegets' : 'notices.lev.wegetsAnon', {
+    sentence: k(`notices.lev.wegets${b.delivery?.stage === 'waiting' ? 'Waiting' : ''}${who(b) ? '' : 'Anon'}`, {
       who: who(b),
       item: item(b),
       rikma: b.projectName

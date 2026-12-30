@@ -141,6 +141,8 @@ export function clockStalled(
  * test the handler runs, on the fields qid 85 reads.
  */
 export function maapSilenceCounts(maapAttrs: any): boolean {
+  // One-off: the clock runs only over a version somebody put on the table.
+  if (!maapAttrs?.mashabetahalich?.data) return maapReported(maapAttrs);
   const responsibleId = maapAttrs?.mashabetahalich?.data?.attributes?.users_permissions_user?.data?.id;
   if (responsibleId == null) return false;
   const vots: any[] = Array.isArray(maapAttrs?.vots) ? maapAttrs.vots : [];
@@ -151,6 +153,20 @@ export function maapSilenceCounts(maapAttrs: any): boolean {
       v?.what === true &&
       String(v?.users_permissions_user?.data?.id) === String(responsibleId)
   );
+}
+
+/** Somebody already said what arrived (`$lib/resources/delivery`); zero is an answer too. */
+const maapReported = (a: any): boolean => a?.quantityDelivered !== null && a?.quantityDelivered !== undefined;
+
+/**
+ * Does this resource wait for me? A one-off one waits for whoever brings it until they
+ * say so, and then for everyone who did not sign the version on the table.
+ */
+export function maapNeedsMe(a: any, uid: string): boolean {
+  if (!a?.mashabetahalich?.data && !maapReported(a)) {
+    return String(a?.sp?.data?.attributes?.users_permissions_user?.data?.id ?? '') === String(uid);
+  }
+  return needsOrderedVote(a?.vots ?? [], 0, uid);
 }
 
 /**
@@ -267,11 +283,11 @@ export function processHubSummary(raw: any, uid: string, now: number = Date.now(
       }
     }
 
-    // maaps – simple (no order). A monthly cycle carries its recurring resource,
+    // maaps – by round (`maapNeedsMe`). A monthly cycle carries its recurring resource,
     // so its cycles lead to the one page that signs them together.
     for (const maap of pa.maaps?.data ?? []) {
       const a = maap.attributes;
-      if (needsSimpleVote(a.vots ?? [], uid)) {
+      if (maapNeedsMe(a, uid)) {
         const engine = a.mashabetahalich?.data;
         noteVote(
           'wegets',

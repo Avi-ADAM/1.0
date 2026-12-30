@@ -134,7 +134,6 @@
   // Realtime chat forum for this mission vote (replaces the old `diun` store).
   let forumId = $state(null);
   let chatm = $state(false);
-  $inspect(acts);
   onMount(() => {
     // Unwrap Strapi collection objects ({ data: [...] }) to plain arrays before localizing
     const skillsArr = Array.isArray(skills) ? skills : (skills?.data ?? []);
@@ -522,60 +521,39 @@
 <DialogOverlay {isOpen} onDismiss={close} class="overlay">
   <div transition:fly|local={{ y: 450, opacity: 0.5, duration: 2000 }}>
     {#if masa === true}
-      <DialogContent aria-label="form" class="nego d surface-dialog">
-        <div class="grid items-center justify-center text-center">
-          <button
-            style="margin: 0 auto;"
-            onclick={close}
-            class="hover:bg-barbi text-barbi hover:text-gold font-bold rounded-full"
-            title={$t('common.cancel')}
-            ><svg style="width:24px;height:24px" viewBox="0 0 24 24">
-              <path
-                fill="currentColor"
-                d="M8.27,3L3,8.27V15.73L8.27,21H15.73L21,15.73V8.27L15.73,3M8.41,7L12,10.59L15.59,7L17,8.41L13.41,12L17,15.59L15.59,17L12,13.41L8.41,17L7,15.59L10.59,12L7,8.41"
-              />
-            </svg></button
-          >
-          {#if loading === true}
-            <Spinner size="lg" />
-          {:else}
-            <Nego
-              {masaalr}
-              {mypos}
-              {acts}
-              onLoad={() => (loading = true)}
-              onClose={afternego}
-              {timegramaId}
-              {negopendmissions}
-              {descrip}
-              {projectName}
-              name1={name}
-              {hearotMeyuchadot}
-              {noofhours}
-              perhour={perhour}
-              {baseRate}
-              {projectId}
-              total={total}
-              {ordern}
-              {noofusers}
-              {missionId}
-              {skills}
-              {tafkidims}
-              {workways}
-              {mdate}
-              {mdates}
-              {isKavua}
-              {howMeny}
-              {isshift}
-              {publicklinks}
-              {privatlinks}
-              {location}
-              {restime}
-              {pendId}
-              {users}
-            />
-          {/if}
-        </div>
+      <DialogContent aria-label={name} class="nego-studio surface-dialog">
+        <Nego
+          {masaalr}
+          {mypos}
+          {acts}
+          onClose={afternego}
+          onDismiss={close}
+          {timegramaId}
+          deadline={timegramaDate}
+          {negopendmissions}
+          {createdAt}
+          {descrip}
+          {projectName}
+          name1={name}
+          {hearotMeyuchadot}
+          {noofhours}
+          {perhour}
+          {baseRate}
+          {projectId}
+          {ordern}
+          {skills}
+          {tafkidims}
+          {workways}
+          mdate={sqadualed || mdate}
+          mdates={dates || mdates}
+          {isKavua}
+          {howMeny}
+          {isshift}
+          {location}
+          {restime}
+          {pendId}
+          {users}
+        />
       </DialogContent>
     {:else if chatm === true}
       <DialogContent aria-label="form" class="chat d surface-dialog">
@@ -701,20 +679,6 @@
     overflow-y: auto;
   }
 
-  :global([data-svelte-dialog-content].nego) {
-    z-index: 1000;
-    padding: 15px;
-    margin: 0px;
-    margin-inline-start: 25px;
-
-    height: 70vh;
-    width: fit-content;
-    margin-top: 30vh;
-    border-radius: 5%;
-    overflow-y: auto;
-    border-start-start-radius: 2%;
-    border-end-start-radius: 2%;
-  }
 
   :global([data-svelte-dialog-overlay].overlay) {
     z-index: 1000;
@@ -738,20 +702,6 @@
       width: auto !important;
     }
 
-    :global([data-svelte-dialog-content].nego) {
-      overflow: auto;
-
-      z-index: 1000;
-      padding: 15px;
-      margin-inline-start: 25px;
-      margin: 0px;
-      margin-top: 20vh;
-      height: 80vh;
-      max-width: 100vw;
-      border-radius: 5%;
-      border-start-start-radius: 2%;
-      border-end-start-radius: 2%;
-    }
 
     :global([data-svelte-dialog-overlay].overlay) {
       z-index: 1000;

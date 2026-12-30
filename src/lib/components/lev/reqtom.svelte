@@ -96,6 +96,7 @@
    * @property {any} [pendingMainVote]
    * @property {any} [negopendmissions]
    * @property {any} [orderon]
+   * @property {any} [location]
    */
 
   /** @type {Props} */
@@ -168,6 +169,7 @@
     pmashId = undefined,      // pmash relation id — present on isSelfProposal Askms
     pendingMainVote = false,  // = הצבעה כפולה: גם על הצורך וגם שהחבר נותן אותו
     negopendmissions = [],
+    location = null,
     orderon = 0,
     selfNomination = false,
     // A resource offered TO a member (docs/done/PLAN_RESOURCE_ASSIGNMENT.md).
@@ -206,7 +208,6 @@
 
   // Negotiation state management
   let negotiationMode = $state(false);
-  let negotiationLoading = $state(false);
 
   // The assignee's other answers: refine the terms, pass it on, step back.
   let optionsOpen = $state(false);
@@ -228,7 +229,6 @@
 
   function afternego() {
     isOpen = false;
-    negotiationLoading = false;
     masa = false;
     negotiationMode = false;
     // A counter round keeps the request alive — the other side has to answer.
@@ -273,6 +273,7 @@
   import { executeAction } from '$lib/client/actionClient';
   import { byGiver } from '$lib/resources/value';
   import Nego from '../prPr/negoPend.svelte';
+  import { asUser } from '$lib/nego/people';
   import { getProjectData } from '$lib/stores/projectStore.js';
 
 
@@ -508,7 +509,7 @@
     isOpen = false;
     diunm = false;
     // Reset negotiation state when closing without saving
-    if (negotiationMode && !negotiationLoading) {
+    if (negotiationMode) {
       already = false;
     }
     masa = false;
@@ -571,41 +572,36 @@
         />
       </DialogContent>
     {:else if masa === true}
-      <DialogContent aria-label="form" class="{negotiationLoading ? 'nego' : 'nego-shell'} surface-dialog">
-          {#if negotiationLoading}
-            <div class="grid justify-center p-4"><Spinner size="lg" /></div>
-          {:else}
-            <Nego
-              framed
-              onDismiss={close}
-              masaalr={false}
-              onLoad={() => (negotiationLoading = true)}
-              onClose={afternego}
-              onSubmit={awaitingMyResource ? handleCandidateCounter : isRishon ? null : handleCounter}
-              candidateRound={!isRishon && !awaitingMyResource ? (negopendmissions?.find(r => byGiver(r.attributes))?.attributes ?? null) : null}
-              descrip={missionDetails}
-              {projectName}
-              name1={openmissionName}
-              spnot={hearotMeyuchadot || spnot}
-              price={isRishon ? myp || price : price}
-              easy={easy || 0}
-              hm={nhours || 0}
-              {timegramaId}
-              {projectId}
-              total={isRishon ? myp || price : price}
-              noofusers={noofpu}
-              pendId={isRishon ? (pmashId ?? id) : id}
-              linkto={''}
-              sqadualed={deadline}
-              {sqadualedf}
-              {kindOf}
-              {recurring}
-              {cycleSize}
-              {users}
-              ordern={orderon}
-              restime={getProjectData(projectId, 'restime')}
-            />
-          {/if}
+      <DialogContent aria-label={openmissionName} class="nego-studio surface-dialog">
+        <!-- A member's own proposal is negotiated on its pmash, whose rounds this row does
+             not carry; every other request is a candidacy with rounds of its own. -->
+        <Nego
+          onDismiss={close}
+          onClose={afternego}
+          onSubmit={awaitingMyResource ? handleCandidateCounter : isRishon ? null : handleCounter}
+          nego_mashes={isRishon ? [] : negopendmissions}
+          candidate={{ id: userId, user: asUser(useraplyname, src) }}
+          descrip={missionDetails}
+          {projectName}
+          name1={openmissionName}
+          spnot={hearotMeyuchadot || spnot}
+          price={isRishon ? myp || price : price}
+          easy={easy || 0}
+          hm={nhours || 0}
+          {timegramaId}
+          deadline={isRishon && !timegramaDone ? timegramaDate : null}
+          {projectId}
+          pendId={isRishon ? (pmashId ?? id) : id}
+          sqadualed={deadline}
+          {sqadualedf}
+          {location}
+          {kindOf}
+          {recurring}
+          {cycleSize}
+          {users}
+          ordern={orderon}
+          restime={getProjectData(projectId, 'restime')}
+        />
       </DialogContent>
     {:else if diunm === true}
       <DialogContent class="chat surface-dialog" aria-label="form">
@@ -684,6 +680,8 @@
   {isRishon}
   {negotiationMode}
   {negopendmissions}
+  unitsAsked={nhours || 0}
+  {location}
   {orderon}
   {selfNomination}
   {assignedOffer}
@@ -698,11 +696,6 @@
   :global([data-svelte-dialog-overlay].overlay) {
     z-index: 1000;
   }
-  :global([data-svelte-dialog-content].nego) {
-    z-index: 1000;
-    padding: 10px;
-    width: 80vw;
-  }
   :global([data-svelte-dialog-content].chat) {
     z-index: 1000;
     padding: 0px;
@@ -713,9 +706,6 @@
     border-radius: 10%;
   }
   @media (min-width: 600px) {
-    :global([data-svelte-dialog-content].nego) {
-      width: 50vw;
-    }
     :global([data-svelte-dialog-content].chat) {
       height: 80vh;
       aspect-ratio: 1/2;

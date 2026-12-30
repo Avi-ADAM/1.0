@@ -200,9 +200,8 @@
     // open the Nego dialog and submit via proposeOnOpenMashaabim — the server
     // checks membership and routes (member → Path D; non-member → Path B).
     let negoOpen = $state(false);
-    let negoLoading = $state(false);
     let negoSpId = $state(null);
-    const closeNego = () => { negoOpen = false; negoLoading = false; };
+    const closeNego = () => { negoOpen = false; };
 
     async function openNego(spId) {
         alrr = true;
@@ -223,8 +222,7 @@
             });
             if (!result.success) {
                 toast.error(result.error?.message ?? $t('pages.availResource.sendOfferError'));
-                negoLoading = false;
-                return;
+                return false;
             }
             closeNego();
             promptOpening(result, {
@@ -233,11 +231,10 @@
             });
             success = true;
             setTimeout(() => { success = false; }, 15000);
-            toast.success(`${$t('pages.availResource.fnnn')}`);
         } catch (e) {
             console.error(e);
             toast.error($t('pages.availResource.genericError'));
-            negoLoading = false;
+            return false;
         }
     }
 
@@ -322,16 +319,13 @@
 
         <DialogOverlay isOpen={negoOpen} onDismiss={closeNego} class="overlay">
             <div transition:fly={{ y: 40, opacity: 0, duration: 250 }}>
-                <DialogContent class="nego surface-dialog" aria-label="form">
-                    <button onclick={closeNego} style="margin: 0 auto;" class="hover:bg-barbi text-barbi hover:text-gold font-bold rounded-full" aria-label={$t('common.close')}>✕</button>
-                    {#if negoLoading}
-                        <Spinner size="lg" />
-                    {:else if negoOpen && data.alld}
+                <DialogContent class="nego-studio surface-dialog" aria-label={data.alld?.name}>
+                    {#if negoOpen && data.alld}
                         <Nego
-                            onLoad={() => (negoLoading = true)}
                             onClose={closeNego}
+                            onDismiss={closeNego}
                             onSubmit={negoSubmit}
-                            masaalr={false}
+                            createdAt={data.alld.createdAt}
                             descrip={data.alld.descrip}
                             projectName={data.alld.project.data.attributes.projectName}
                             name1={data.alld.name}
@@ -339,17 +333,16 @@
                             kindOf={data.alld.kindOf}
                             hm={data.alld.hm || 0}
                             projectId={String(data.alld.project.data.id)}
-                            total={data.alld.price || 0}
-                            noofusers={data.alld.project.data.attributes.user_1s?.data?.length || 1}
                             price={data.alld.price || 0}
                             easy={data.alld.easy || 0}
-                            linkto={''}
+                            linkto={data.alld.linkto}
+                            recurring={data.alld.recurring}
+                            cycleSize={data.alld.cycleSize ?? 1}
+                            location={data.alld.location}
                             pendId={null}
                             bridgeSourceId={data.mId}
                             sqadualedf={data.alld.sqadualedf}
                             sqadualed={data.alld.sqadualed}
-                            users={[]}
-                            ordern={0}
                             restime={data.alld.project.data.attributes.restime}
                         />
                     {/if}

@@ -195,6 +195,8 @@ import { createMissionConfig } from './createMission.js';
 import { submitNegoMissionConfig } from './submitNegoMission.js';
 import { submitNegoMashConfig } from './submitNegoMash.js';
 import { submitNegoMaapConfig } from './submitNegoMaap.js';
+import { proposeDeliveryConfig } from './proposeDelivery.js';
+import { withdrawDeliveryConfig } from './withdrawDelivery.js';
 import { proposeOnOpenMashaabimConfig } from './proposeOnOpenMashaabim.js';
 import { counterOnAskmConfig } from './counterOnAskm.js';
 import { proposeOnOpenMissionConfig } from './proposeOnOpenMission.js';
@@ -614,6 +616,8 @@ export function registerAllActions(): void {
   // Negotiation submission (pmash / resource nego flow)
   registerAction(submitNegoMashConfig);
   registerAction(submitNegoMaapConfig);
+  registerAction(proposeDeliveryConfig);
+  registerAction(withdrawDeliveryConfig);
   registerAction(proposeOnOpenMashaabimConfig);
   registerAction(counterOnAskmConfig);
   registerAction(proposeOnOpenMissionConfig);

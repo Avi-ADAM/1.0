@@ -124,9 +124,6 @@
   let masa = $state(false);
   let diunm = $state(false);
 
-  $effect(() => {
-    console.log('pmas component acts:', acts);
-  });
   let why = '';
   let isOpen = $state(false);
   let loading = $state(false);
@@ -464,13 +461,14 @@ diunim = ` ${diu},`
 
 <DialogOverlay {isOpen} onDismiss={close} class="overlay">
   <div transition:fly|local={{ y: 450, opacity: 0.5, duration: 2000 }}>
-    <DialogContent class="{masa == true ? 'nego-shell' : 'chat'} surface-dialog" aria-label="form">
-      {#if masa === true && loading !== true}
+    <DialogContent class="{masa == true ? 'nego-studio' : 'chat'} surface-dialog" aria-label={name}>
+      {#if masa === true}
         <Nego
-          framed
           onDismiss={close}
-          onLoad={() => (loading = true)}
           onClose={afternego}
+          {nego_mashes}
+          createdAt={created_at}
+          deadline={timeGramaDate}
           {ordern}
           {descrip}
           {projectName}
@@ -480,13 +478,9 @@ diunim = ` ${diu},`
           {hm}
           {timegramaId}
           {projectId}
-          total={total}
-          {noofusers}
-          price={price}
-          easy={easy}
+          {price}
+          {easy}
           {recurring}
-          {recurringNoEnd}
-          pricePerUnit={pricePerUnit}
           {cycleSize}
           {linkto}
           {pendId}
@@ -586,6 +580,8 @@ diunim = ` ${diu},`
   {noofusersNo}
   onNego={claf}
   {nego_mashes}
+  createdAt={created_at}
+  {linkto}
   {timeGramaDate}
   {location}
   {recurring}

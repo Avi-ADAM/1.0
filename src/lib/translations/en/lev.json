@@ -651,16 +651,12 @@
     "proposeEnd": "Propose ending the resource",
     "proposeEndHint": "This resource is not your commitment, so this is a proposal: whoever holds it and the rest of the rikma can approve, discuss or propose differently. With no response it is approved on its own.",
     "proposeEndCycle": "The resource ends at the end of its cycle, not in the middle of it.",
-    "mustExplain": "Please explain",
-    "missingForApproval": "What is missing to confirm that the resource was received?",
     "proposeOtherAmount": "Propose a different amount",
     "reportedAmount": "Reported amount:",
     "proposedAmount": "Proposed amount:",
     "amountYouPropose": "Amount you propose",
     "whyMoveAmount": "Why change the amount? (will be posted in chat)",
     "submitProposal": "Submit proposal",
-    "explainProposal": "Please explain the proposal",
-    "addHours": "Add hours",
     "approveAria": "Approve receipt of the resource",
     "reportApproveAria": "Report and approve the expense",
     "objectAria": "Object",
@@ -1025,6 +1021,7 @@
       "stipendSeeking": "Looking for a funder",
       "suggestedForMe": "A match suggested for you",
       "reportedBy": "Reported by {{name}}",
+      "awaitedFrom": "Waiting for {{name}} to bring it",
       "deliveredBy": "Delivered by {{name}}",
       "welcome": "You joined the rikma",
       "offeredOn": "Offered on {{name}}",
@@ -1532,5 +1529,90 @@
     "counterIntro": "There is no \"no\" here. Propose another version, or propose leaving it as it is. That is a version too, and the rikma signs it like any other.",
     "needsFirst": "Nobody has approved it yet. Silence counts as consent only after the first approval.",
     "seeItem": "See it in full"
+  },
+  "delivery": {
+    "agreed": "What was agreed to be brought:",
+    "headWaiting": "A resource on its way to the rikma",
+    "headOpen": "Reported as brought. Did it arrive?",
+    "aria": "The resource on its way: coordination and answers",
+    "leftToBring": "Left to bring:",
+    "waitingMine": "Once you have handed it over, say so here",
+    "waitingFor": "Waiting for {{name}} to bring it",
+    "coordinate": "The whole rikma coordinates in this chat: where, when, and what to bring.",
+    "said": "On the table, from {{name}}:",
+    "nothingArrived": "Nothing has arrived yet",
+    "allArrived": "All of it arrived",
+    "arrived": "Arrived:",
+    "outOf": "out of",
+    "willBeFiled": "Will be recorded in the rikma:",
+    "silence": "With no other answer by {{when}}, this version stands.",
+    "history": "What was said so far",
+    "chatCoordinate": "Coordinate in the chat",
+    "clarify": "Let's clarify",
+    "gave": "I brought it",
+    "gavePart": "I brought part of it",
+    "cannot": "I can't bring it",
+    "findOther": "Propose finding someone else",
+    "received": "It arrived",
+    "receivedOther": "It arrived differently",
+    "agreeNothing": "Right, it did not arrive",
+    "signed": "Your answer is recorded. Waiting for the others.",
+    "back": "Back",
+    "send": "Send",
+    "why": "What happened? (everyone will see it)",
+    "whatOfRest": "And the rest?",
+    "partTitle": "What did you bring?",
+    "counterTitle": "What arrived?",
+    "howManyUnits": "How many units?",
+    "howLong": "For how long?",
+    "worth": "Worth",
+    "count": {
+      "units": "{{count}} units",
+      "days": "{{count}} days",
+      "months": "{{count}} months",
+      "years": "{{count}} years",
+      "all": "All of it",
+      "nothing": "Nothing"
+    },
+    "period": {
+      "daily": "days",
+      "monthly": "months",
+      "yearly": "years"
+    },
+    "option": {
+      "all": "All of it arrived",
+      "part": "Part of it arrived",
+      "none": "Nothing arrived"
+    },
+    "rest": {
+      "more": "{{name}} will still bring the rest",
+      "other": "Look for someone else to bring the rest",
+      "none": "The rest is no longer needed"
+    },
+    "withdraw": {
+      "title": "Step back from bringing this resource?",
+      "what": "It comes off you right away and opens again to anyone who can bring it. The rikma will be told.",
+      "endsMembership": "This is your only commitment in this rikma, so your membership in it will end too.",
+      "why": "A few words to the rikma (optional)",
+      "confirm": "I can't bring it"
+    },
+    "other": {
+      "title": "Look for someone else to bring it?",
+      "what": "This is a proposal: {{name}} and the rest of the rikma can approve it or answer differently. With no answer within the rikma's response time, the resource opens to others."
+    },
+    "problem": {
+      "tooMuch": "That is more than was agreed.",
+      "howMuch": "How much arrived? More than nothing and less than all of it.",
+      "note": "A few words about what happened, so everyone understands.",
+      "same": "This version is already on the table. You can approve it."
+    },
+    "toast": {
+      "moved": "Something changed in the meantime. Refresh to see the new version.",
+      "failed": "It was not sent. You can try again.",
+      "sent": "Sent. Waiting for the others to answer.",
+      "signed": "Your answer is recorded",
+      "settled": "Everyone agreed, and it is recorded",
+      "withdrawn": "The resource came off you and is open to others"
+    }
   }
 }

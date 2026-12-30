@@ -36,6 +36,7 @@ import { counterHistory, standingOrder, standingVotes, voterId } from '$lib/fini
 import { claimSessions } from '$lib/finiapruval/sessions';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 import { waitsOnOthers } from '$lib/notices/fold';
+import { wordsOf } from '$lib/resources/delivery';
 import { cycleValue, resourceValue } from '$lib/resources/value';
 
 /** Translator callback (`$t` from `$lib/translations`), passed in by reactive stores so processors stay pure. */
@@ -1780,7 +1781,10 @@ export function processWegets(
     const rt = letters(rawName);
 
     // Voting logic from crMaap
-    const users = weget.vots || [];
+    const delivery = (weget as any).delivery ?? null;
+    const users = delivery
+      ? (weget.vots || []).map((v: any) => ({ ...v, why: wordsOf(v.why) }))
+      : weget.vots || [];
     let uids: string[] = [];
     let already = false;
     let mypos = null;
@@ -1790,11 +1794,12 @@ export function processWegets(
     let whyes: string[] = [];
     let what: boolean[] = [];
 
-    // Vote rounds: a counter-offer (submitNegoMaap) casts the proposer's vote at
-    // order+1, so the highest order is the current round. Regular maaps have no
-    // negotiation, so every vote stays at order 0 and this collapses to "all
-    // votes" — identical to the old behaviour.
-    const orderon = users.reduce((max: number, u: any) => Math.max(max, u.order || 0), 0);
+    // Vote rounds: a counter-offer (submitNegoMaap, proposeDelivery) casts the
+    // proposer's vote at order+1, so the highest order is the current round. A one-off
+    // resource nobody said was brought has no round yet: the next one will be the first.
+    const orderon =
+      users.reduce((max: number, u: any) => Math.max(max, u.order || 0), 0) +
+      (delivery?.stage === 'waiting' ? 1 : 0);
     const votesThisRound = users.filter((u: any) => (u.order || 0) === orderon);
 
     // Process votes - first pass to collect uids and what array (current round)
@@ -1836,7 +1841,9 @@ export function processWegets(
       isRecurringCycle: weget.isRecurringCycle === true,
       responsibleUserId: weget.responsibleUserId,
       myid,
-      cycleReported: (weget as any).cycleReported
+      cycleReported: (weget as any).cycleReported,
+      delivery,
+      giverId: (weget as any).giverId
     });
     const basePriority = votePriority(already || cycleBlocked, users.length);
 

@@ -1,7 +1,17 @@
 import type { ActionConfig } from '../types.js';
+import { ActionError } from '../errors.js';
+
+/** Per card kind: the read of its forum, and the write that links a new one. */
+const FORUM_QIDS = {
+  pendm: ['getPendmChatForum', 'linkForumToPendm'],
+  pmash: ['getPmashChatForum', 'linkForumToPmash'],
+  maap: ['getMaapChatForum', 'linkForumToMaap'],
+  decision: ['getDecisionChatForum', 'linkForumToDecision']
+} as const;
 
 /**
- * Ensure a chat forum exists for a pendm (mission vote) or pmash (resource vote)
+ * Ensure a chat forum exists for a pendm (mission vote), a pmash (resource vote) or a
+ * maap (a resource on its way: where and when it is brought)
  * and return its forumId. Mirrors ensureSheirutpendForum: the forum is created
  * with a direct project link so forumAccess resolves participants = project
  * members (the voters), and linked back to the pendm/pmash via its `forums`
@@ -14,13 +24,13 @@ import type { ActionConfig } from '../types.js';
 export const ensureVoteForumConfig: ActionConfig = {
   key: 'ensureVoteForum',
   description:
-    'Ensure a chat forum exists for a pendm/pmash vote card and return its forumId',
+    'Ensure a chat forum exists for a pendm/pmash/maap/decision card and return its forumId',
   graphqlOperation: async (params, context, { strapi }) => {
     const { entityType, entityId, forumId } = params;
     const publishedAt = new Date().toISOString();
 
-    if (entityType !== 'pendm' && entityType !== 'pmash' && entityType !== 'decision') {
-      throw new Error('entityType must be "pendm", "pmash" or "decision"');
+    if (!Object.hasOwn(FORUM_QIDS, entityType)) {
+      throw new Error('entityType must be "pendm", "pmash", "maap" or "decision"');
     }
     if (!entityId) throw new Error('entityId is required');
 
@@ -35,18 +45,7 @@ export const ensureVoteForumConfig: ActionConfig = {
       };
     }
 
-    const getQid =
-      entityType === 'pendm'
-        ? 'getPendmChatForum'
-        : entityType === 'pmash'
-          ? 'getPmashChatForum'
-          : 'getDecisionChatForum';
-    const linkQid =
-      entityType === 'pendm'
-        ? 'linkForumToPendm'
-        : entityType === 'pmash'
-          ? 'linkForumToPmash'
-          : 'linkForumToDecision';
+    const [getQid, linkQid] = FORUM_QIDS[entityType as keyof typeof FORUM_QIDS];
 
     const getRes = await strapi.execute(
       getQid,
@@ -57,13 +56,31 @@ export const ensureVoteForumConfig: ActionConfig = {
     const entity = getRes?.data?.[entityType]?.data;
     if (!entity) throw new Error(`${entityType} not found`);
 
-    const existingForumId = entity.attributes?.forums?.data?.[0]?.id;
+    // The cycles of a recurring resource share the talk of the resource itself.
+    const engine = entity.attributes?.mashabetahalich?.data;
+    const existingForumId =
+      entity.attributes?.forums?.data?.[0]?.id ??
+      engine?.attributes?.forums?.data?.[0]?.id ??
+      entity.attributes?.forum?.data?.id;
+    // The rule below checked membership in the rikma the client named. The card must be of
+    // that rikma, or a member of one could open the talk of another.
+    const ofRikmas: string[] = [
+      entity.attributes?.project?.data,
+      engine?.attributes?.project?.data,
+      ...(entity.attributes?.projects?.data ?? [])
+    ]
+      .filter((p) => p?.id != null)
+      .map((p) => String(p.id));
+    if (params.projectId && ofRikmas.length > 0 && !ofRikmas.includes(String(params.projectId))) {
+      throw new ActionError('FORBIDDEN', `${entityType} ${entityId} does not belong to project ${params.projectId}`);
+    }
     // A Decision links to `projects` (m2m) + names itself `decisionName`;
     // pendm/pmash use a singular `project` + `name`.
     const projectId =
       params.projectId ||
       entity.attributes?.project?.data?.id ||
       entity.attributes?.projects?.data?.[0]?.id ||
+      engine?.attributes?.project?.data?.id ||
       null;
 
     if (existingForumId) {
@@ -84,13 +101,14 @@ export const ensureVoteForumConfig: ActionConfig = {
         ? `${entity.attributes.name ?? entity.attributes.decisionName}`
         : entityType === 'pendm'
           ? 'Mission vote chat'
-          : entityType === 'pmash'
+          : entityType === 'pmash' || entityType === 'maap'
             ? 'Resource vote chat'
             : 'Sale consent chat';
 
     const createRes = await strapi.execute(
-      '66CreateForumForAsk',
-      { publishedAt, subject, pid: String(projectId) },
+      ...(engine
+        ? (['mrCreateForumMashab', { pid: String(projectId), mashabId: String(engine.id), da: publishedAt }] as const)
+        : (['66CreateForumForAsk', { publishedAt, subject, pid: String(projectId) }] as const)),
       context.jwt,
       context.fetch
     );
@@ -102,7 +120,7 @@ export const ensureVoteForumConfig: ActionConfig = {
     const newForumId = createRes?.data?.createForum?.data?.id;
     if (!newForumId) throw new Error('Failed to create forum');
 
-    const linkRes = await strapi.execute(
+    const linkRes = engine ? null : await strapi.execute(
       linkQid,
       { id: String(entityId), forumId: newForumId },
       context.jwt,

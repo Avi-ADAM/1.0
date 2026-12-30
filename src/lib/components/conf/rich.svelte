@@ -1,268 +1,108 @@
-<script>
-import { generateJSON } from '@tiptap/html'; // הוספת ייבוא של generateJSON
-  import TextAlign from '@tiptap/extension-text-align';
-  import Highlight from '@tiptap/extension-highlight';
-
-  import Link from '@tiptap/extension-link';
-  import StarterKit from '@tiptap/starter-kit';
-  import Underline from '@tiptap/extension-underline';
-  import { Editor } from '@tiptap/core';
-  function diffText(oldText, newText) {
-  const oldWords = oldText.split(' ');
-  const newWords = newText.split(' ');
-
-  const diff = [];
-  let i = 0, j = 0;
-
-  while (i < oldWords.length || j < newWords.length) {
-    if (oldWords[i] !== newWords[j]) {
-      if (oldWords[i] && (!newWords[j] || oldWords[i] !== newWords[j])) {
-        // מילה הוסרה
-        diff.push({ text: oldWords[i], color: 'pink' });
-        i++;
-      } else if (newWords[j] && (!oldWords[i] || oldWords[i] !== newWords[j])) {
-        // מילה נוספה
-        diff.push({ text: newWords[j], color: 'green' });
-        j++;
-      } else {
-        // מילה שונה
-        diff.push({ text: oldWords[i], color: 'pink' });
-        diff.push({ text: newWords[j], color: 'green' });
-        i++;
-        j++;
-      }
-    } else {
-      // מילה זהה
-      diff.push({ text: oldWords[i], color: null });
-      i++;
-      j++;
-    }
-  }
-
-  return diff.map(({ text, color }) =>
-    color
-      ? { type: 'text', text: text + ' ', marks: [{ type: 'highlight', attrs: { color } }] }
-      : { type: 'text', text: text + ' ' }
-  );
-}
-
-  function diffTiptapAndHighlight(oldtext, newtext) {
-    console.log(oldtext,newtext)
-    const oldJSON = generateJSON(oldtext, [
-        StarterKit,
-        Link,
-        Highlight.configure({
-          multicolor: true
-        }),
-        TextAlign.configure({
-          types: ['heading', 'paragraph'],
-          alignments: ['left', 'right', 'center', 'justify'],
-          defaultAlignment: $lang == 'he' ? 'right' : 'left'
-        }),
-        Underline
-      ]);
-    console.log(oldJSON)
-    const newJSON = generateJSON(newtext, [
-        StarterKit,
-        Link,
-        Highlight.configure({
-          multicolor: true
-        }),
-        TextAlign.configure({
-          types: ['heading', 'paragraph'],
-          alignments: ['left', 'right', 'center', 'justify'],
-          defaultAlignment: $lang == 'he' ? 'right' : 'left'
-        }),
-        Underline
-      ]);
-      function wrapInMark(text, color) {
-    return {
-      type: 'text',
-      text: text,
-      marks: [{ type: 'highlight', attrs: { color } }],
-    };
-  }
-  
-  function compareNodes(oldNodes = [], newNodes = []) {
-  const maxLength = Math.max(oldNodes.length, newNodes.length);
-  const result = [];
-
-  for (let i = 0; i < maxLength; i++) {
-    const oldNode = oldNodes[i];
-    const newNode = newNodes[i];
-
-    if (!oldNode && newNode) {
-      // צומת חדש
-      result.push({
-        ...newNode,
-        marks: [...(newNode.marks || []), { type: 'highlight', attrs: { color: '#a7f2a4' } }],
-      });
-    } else if (!newNode && oldNode) {
-      // צומת שהוסר
-      result.push({
-        ...oldNode,
-        marks: [...(oldNode.marks || []), { type: 'highlight', attrs: { color: 'pink' } }],
-      });
-    } else if (oldNode.type !== newNode.type) {
-      // שינוי סוג תגית - נציג את הטקסט הישן והחדש
-      result.push({
-        ...oldNode,
-        marks: [...(oldNode.marks || []), { type: 'highlight', attrs: { color: 'pink' } }],
-      });
-      result.push({
-        ...newNode,
-        marks: [...(newNode.marks || []), { type: 'highlight', attrs: { color: '#a7f2a4' } }],
-      });
-    } else if (oldNode.text !== newNode.text) {
-      // שינוי טקסט חלקי
-      result.push(...diffText(oldNode.text || '', newNode.text || ''));
-    } else if (oldNode.content || newNode.content) {
-      // השוואת תוכן פנימי
-      result.push({
-        ...newNode,
-        content: compareNodes(oldNode.content || [], newNode.content || []),
-      });
-    } else {
-      // אין שינוי
-      result.push(newNode);
-    }
-  }
-
-  return result;
-}
-
-
-const result = {
-  ...newJSON,
-  content: compareNodes(oldJSON.content || [], newJSON.content || []),
-};
-  console.log(result)
-
-    return result;
-  }
- 
-  let outjsonb = []
+<script lang="ts">
+  /** The description: read with its changes marked, opened to edit with its formatting. */
+  import { tick } from 'svelte';
   import { t } from '$lib/translations';
-  import Close from '$lib/celim/close.svelte';
-  import { lang } from '$lib/stores/lang.js';
-  import { onMount, onDestroy } from 'svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
-  let edit = $state(false);
-  let show2 = $state(false);
-  /**
-   * @typedef {Object} Props
-   * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} [text]
-   * @property {any} [old]
-   * @property {any} [lebel]
-   * @property {any} [textb]
-   */
+  import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
+  import NegoField from '$lib/components/nego/NegoField.svelte';
+  import WordDiff from '$lib/components/nego/WordDiff.svelte';
+  import { readableText } from '$lib/nego/textDiff';
 
-  /** @type {Props} */
-  let {
-    stepState = 2,
-    text,
-    old = [],
-    lebel = '',
-    textb = $bindable(text)
-  } = $props();
-  onDestroy(() => {
-    if (editor) {
-      editor.destroy();
-    }
+  type Props = {
+    /** The version on the table. */
+    text?: any;
+    textb?: any;
+    lebel?: string;
+  };
+  let { text, textb = $bindable(), lebel = '' }: Props = $props();
+
+  let editing = $state(false);
+  let whole = $state(false);
+  let draft = $state('');
+  const changed = $derived((text ?? '') !== (textb ?? ''));
+  const words = $derived(readableText(textb));
+
+  function edit() {
+    draft = textb ?? '';
+    editing = true;
+  }
+  async function done() {
+    await tick();
+    // Opening the editor may rewrite the markup without touching a word.
+    const same = readableText(draft) === readableText(text) && !formatted(draft, text);
+    textb = same ? text : draft;
+    editing = false;
+  }
+  /** The same words, but bold, a list or a heading came or went. */
+  function formatted(a: unknown, b: unknown) {
+    const tags = (v: unknown) =>
+      (String(v ?? '').match(/<(?:strong|em|u|s|mark|a|h\d|ul|ol|li|blockquote)\b/gi) ?? []).join().toLowerCase();
+    return tags(a) !== tags(b);
+  }
+  // What is typed counts at once: sending does not wait for "done".
+  $effect(() => {
+    if (editing && readableText(draft) !== readableText(textb)) textb = draft;
   });
-  let editor
-  let showJson = $state(false);
-  
-  let htmlon = $state(``);
-  
-  let outjson = $state(/** @type {any} */ ([]))
-  onMount(() => {
-    editor = new Editor({     
-      parseOptions: {
-        preserveWhitespace: 'full'
-      },
-      extensions: [
-        StarterKit,
-        Link,
-        Highlight.configure({
-          multicolor: true
-        }),
-        TextAlign.configure({
-          types: ['heading', 'paragraph'],
-          alignments: ['left', 'right', 'center', 'justify'],
-          defaultAlignment: $lang == 'he' ? 'right' : 'left'
-        }),
-        Underline,
-      ],
-    });
-
-    if (text == textb) {
-      htmlon = text;
-      htmlon = htmlon
-      showJson = false;
-      console.log("==",text, textb,outjson,showJson);
-
-    } else {
-        showJson = true;
-        console.log("!==",text, textb,outjson,showJson);
-      // diffTiptapAndHighlight takes the two HTML strings and parses them itself.
-      // This used to call generateJSON(text) with no extensions, which throws,
-      // so a changed text never showed its diff here.
-      outjson = diffTiptapAndHighlight(text, textb);
-      console.log("!==",text, textb,outjson);
-    }
-  });
-
- 
 </script>
 
-<div
-  class="border border-gold border-opacity-20 rounded m-2 flex flex-col align-middle justify-center gap-x-2"
+<NegoField
+  label={lebel}
+  {changed}
+  onundo={() => {
+    textb = text;
+    editing = false;
+  }}
 >
-  {#if edit == false}
-    <div class="flex flex-row align-middle justify-center gap-x-2">
-      <h2 class="underline decoration-mturk">{lebel}:</h2>
-      {#key htmlon}
-        <RichText outpot={htmlon} {outjson} {showJson} editable={false} sml={true} />
-      {/key}
-        <button onclick={() => (edit = true)}>
-        {#if text == textb}🖍️{:else}✏️{/if}</button
-      >
-      {#if text != textb && show2 != true}
-        <button onclick={() => (show2 = true)}>📑</button>
-      {:else if show2 == true}
-        <div class="flex flex-col align-middle justify-center">
-          <button onclick={() => (show2 = false)}><Close /></button>
-          <small class:text-right={$lang == 'he'}
-            >{$t('nego.original')}:</small
-          >
-          <RichText outpot={text} editable={false} sml={true} />
-          <small class:text-right={$lang == 'he'} class="text-gold"
-            >{$t('nego.sugestion')}:</small
-          >
-          <RichText outpot={textb} editable={false} sml={true} />
-          {#each old  as o, i}
-          <small class:text-right={$lang == 'he'} class="text-gold"
-          >{$t('nego.oldno')}:{i+1}</small
-        >
-        <RichText outpot={o ?? text} editable={false} sml={true} />
-        {/each}
-        </div>
+  {#if editing}
+    <div class="editor"><RichText bind:outpot={draft} editable={true} sml={true} /></div>
+    <button type="button" class="nego-soft" onclick={done}><EntityIcon kind="done" size={16} />{$t('nego.acts.done')}</button>
+  {:else}
+    {#if words || changed}
+      <div class={{ clamped: !whole && !changed && words.length > 320 }}>
+        {#if changed}<WordDiff from={text} to={textb} />{:else}<p dir="auto">{words}</p>{/if}
+      </div>
+    {:else}
+      <p class="none">{$t('nego.conf.undefinedVal')}</p>
+    {/if}
+    <div class="acts">
+      <button type="button" class="nego-soft" onclick={edit}><EntityIcon kind="edit" size={15} />{$t('nego.v.edit')}</button>
+      {#if !changed && words.length > 320}
+        <button type="button" class="nego-soft" onclick={() => (whole = !whole)}>{$t(whole ? 'nego.v.fold' : 'nego.v.readAll')}</button>
       {/if}
     </div>
-  {:else}
-  
-        <label for="des" class="label">{lebel}</label>
-
-        <RichText bind:outpot={textb}  editable={true} sml={true} />
-    <button
-      onclick={() => {
-        edit = false;
-        showJson = true;
-        outjson = diffTiptapAndHighlight(text, textb);
-      }}>✅</button
-    >
   {/if}
-</div>
+</NegoField>
 
+<style>
+  .editor {
+    padding: 8px 12px;
+    border-radius: 11px;
+    background: var(--surface, #fff);
+    border: 1px solid var(--surface-line, rgba(0, 0, 0, 0.1));
+  }
+  p {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+    color: var(--surface-ink, #2b2620);
+  }
+  .editor :global(.ProseMirror :is(p, li, h1, h2, h3, h4)) {
+    unicode-bidi: plaintext;
+    text-align: start;
+  }
+  .none {
+    color: var(--surface-muted, #6b6156);
+  }
+  .clamped {
+    max-height: 8.2em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 65%, transparent);
+    mask-image: linear-gradient(#000 65%, transparent);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

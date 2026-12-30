@@ -1,10 +1,8 @@
 /**
- * The resources and stipend payments of a rikma that its clock closed: a month or a
- * stock receipt whose restime ran out (timegrama/maap), money sent that nobody
+ * The resources and stipend payments of a rikma that its clock closed: a month, a
+ * stock receipt or a one-off delivery whose restime ran out (timegrama/maap), money sent that nobody
  * answered about (timegrama/stipendPayment). The site holds no member's key, so the
  * first member's device that syncs signs the silence (planSilentValueSigns).
- *
- * A one-off resource is not here: it has no clock, only everyone's yes closes it.
  */
 
 import type { SilentValueRow } from '$lib/consent/specs/valueTerms';
@@ -26,7 +24,6 @@ export const silentResourcesQuery = (projectId: string): string =>
   `/api/maaps?${[
     `filters[project][id][$eq]=${projectId}`,
     'filters[archived][$eq]=true',
-    'filters[mashabetahalich][id][$notNull]=true',
     'filters[rikmash][id][$notNull]=true', // settled: a withdrawn one is archived too
     'fields[0]=updatedAt',
     'populate[timegrama][fields][0]=date',

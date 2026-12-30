@@ -84,6 +84,7 @@
    * @property {any} [userWorkway]
    * @property {any} [negopendmissions]
    * @property {any} [acts]
+   * @property {any} [location]
    */
 
   /** @type {Props} */
@@ -154,6 +155,7 @@
     userWorkway,
     negopendmissions = [],
     acts = [],
+    location = null,
     selfNomination = false,
     // What the candidate wrote with the request ($lib/candidacy/openingMessage).
     openingMessage = null
@@ -181,7 +183,6 @@
 
   // Negotiation state management using Svelte 5 $state runes
   let negotiationMode = $state(false);
-  let negotiationLoading = $state(false);
   function percentage(partialValue, totalValue) {
     return (100 * partialValue) / totalValue;
   }
@@ -583,6 +584,7 @@
   import { shadowSignFromCookie } from '$lib/client/shadowSign';
   import { addVoteConsentSpec } from '$lib/consent/specs/addVote';
   import NegoM from '../prPr/negoM.svelte';
+  import { asUser } from '$lib/nego/people';
   import { getProjectData } from '$lib/stores/projectStore.js';
   import { page } from '$app/state';
 
@@ -602,7 +604,7 @@
     isOpen = false;
     diunm = false;
     // Reset already to false when closing negotiation panel without saving
-    if (negotiationMode && !negotiationLoading) {
+    if (negotiationMode) {
       already = false;
     }
     masa = false;
@@ -610,7 +612,6 @@
   };
   function afternego(event) {
     isOpen = false;
-    negotiationLoading = false;
     masa = false;
     negotiationMode = false;
     // Only call onAcsept if negotiation was successful (saved).
@@ -627,49 +628,38 @@
 <DialogOverlay {isOpen} onDismiss={close} class="overlay">
   <div transition:fly|local={{ y: 450, opacity: 0.5, duration: 2000 }}>
     {#if masa === true}
-      <DialogContent aria-label="form" class="nego d surface-dialog">
-        <div class="grid items-center justify-center text-center">
-          {#if loading === true}
-            <Spinner size="lg" />
-          {:else}
-            <NegoM
-              masaalr={false}
-              onLoad={() => (negotiationLoading = true)}
-              onClose={afternego}
-              onSubmit={iAmTaker ? handleCandidateCounter : handleCounter}
-              candidateRound={negopendmissions?.find(
-                (r) => r.attributes?.proposedBy === 'candidate'
-              )?.attributes ?? null}
-              {timegramaId}
-              {negopendmissions}
-              descrip={missionDetails}
-              {projectName}
-              name1={openmissionName}
-              {hearotMeyuchadot}
-              noofhours={nhours}
-              perhour={valph}
-              {baseRate}
-              {projectId}
-              total={nhours * valph}
-              ordern={orderon}
-              noofusers={noofpu}
-              missionId={missId}
-              {skills}
-              isAsk={askId ?? 1}
-              tafkidims={role}
-              {workways}
-              mdate={sqedualed}
-              mdates={deadline}
-              {publicklinks}
-              {privatlinks}
-              restime={getProjectData(projectId, 'restime')}
-              pendId={null}
-              bridgeSourceId={openMid}
-              {users}
-              acts={negotiatedActs}
-            />
-          {/if}
-        </div>
+      <DialogContent aria-label={openmissionName} class="nego-studio surface-dialog">
+        <NegoM
+          onClose={afternego}
+          onDismiss={close}
+          onSubmit={iAmTaker ? handleCandidateCounter : handleCounter}
+          {timegramaId}
+          {negopendmissions}
+          candidate={{ id: userId, user: asUser(useraplyname, src) }}
+          descrip={missionDetails}
+          {projectName}
+          name1={openmissionName}
+          {hearotMeyuchadot}
+          noofhours={nhours}
+          perhour={valph}
+          {baseRate}
+          {projectId}
+          ordern={orderon}
+          {skills}
+          isAsk={askId ?? 1}
+          tafkidims={role}
+          {workways}
+          isKavua={iskvua}
+          mdate={sqedualed}
+          mdates={deadline}
+          restime={getProjectData(projectId, 'restime')}
+          pendId={null}
+          bridgeSourceId={openMid}
+          {users}
+          acts={negotiatedActs}
+          listingActs={acts}
+          {location}
+        />
       </DialogContent>
     {:else if diunm === true}
       <DialogContent class="chat d surface-dialog" aria-label="form">
@@ -738,6 +728,8 @@
   {negopendmissions}
   {orderon}
   acts={negotiatedActs}
+  listingActs={acts}
+  {location}
   {selfNomination}
   {openingMessage}
   onDismiss={dismissSelfNom}

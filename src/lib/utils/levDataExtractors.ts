@@ -35,6 +35,7 @@ import { buildPromoDecisionView } from '$lib/shop/promoDecisionView';
 import { calculateScore } from './suggestionMatchers';
 import { isStockReceiptMaap, receiptPriceOf } from '$lib/fulfillment/stock';
 import { applicationTerms, byGiver, lastRound, sidesOf } from '$lib/resources/value';
+import { readDelivery } from '$lib/resources/delivery';
 import { nameFieldsOf } from '$lib/translation/displayName.js';
 import { askOpening, askmOpening } from '$lib/candidacy/openingMessage';
 
@@ -475,6 +476,7 @@ export function extractSuggestions(userData: any): SuggestionData[] {
       // suggestion card can show the candidate their own counter-offer rather than
       // only the rikma's baseline mission terms.
       myRound: askData?.attributes?.negopendmissions?.data?.[0]?.attributes ?? null,
+      myRounds: askData?.attributes?.negopendmissions?.data ?? [],
       chat: askData?.attributes?.chat,
       forumId: (askData?.attributes?.forums?.data && askData.attributes.forums.data.length > 0) ? askData.attributes.forums.data[0].id : null,
 
@@ -582,6 +584,7 @@ export function buildSuggestionsFromMatchRecords(
       myRoundProposedBy: askData?.attributes?.negopendmissions?.data?.[0]?.attributes?.proposedBy ?? null,
       myOrdern: askData?.attributes?.negopendmissions?.data?.[0]?.attributes?.ordern ?? 0,
       myRound: askData?.attributes?.negopendmissions?.data?.[0]?.attributes ?? null,
+      myRounds: askData?.attributes?.negopendmissions?.data ?? [],
       chat: askData?.attributes?.chat,
       forumId: (askData?.attributes?.forums?.data && askData.attributes.forums.data.length > 0) ? askData.attributes.forums.data[0].id : null,
 
@@ -818,6 +821,9 @@ export function extractWegets(userData: any): ResourceRequestData[] {
             maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.id ||
             mashabAttrs?.users_permissions_user?.data?.id,
           ...nameFieldsOf(maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.attributes), username: maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.attributes?.username,
+          // Where a one-off resource stands on its way ($lib/resources/delivery), and who brings it.
+          delivery: agreed ? readDelivery(agreed, maap.attributes) : null,
+          giverId: agreed ? (maap.attributes.sp?.data?.attributes?.users_permissions_user?.data?.id ?? null) : null,
           // What both sides agreed on, and what the giver first asked for it (counted
           // the same way, or it says nothing beside it).
           standing: agreed,
@@ -1555,6 +1561,7 @@ function appendMyPendingAskmEntries(
       myRoundProposedBy: byGiver(latest) ? 'candidate' : (latest?.proposedBy ?? null),
       myOrdern: latest?.ordern ?? 0,
       myRound: latest,
+      myRounds: attrs.nego_mashes?.data ?? [],
 
       // Self-nomination badge / withdraw (PLAN_SELF_NOMINATION §4.2)
       source: omAttrs.source,
@@ -1700,6 +1707,7 @@ export function extractResourceSuggestions(userData: any): ResourceSuggestionDat
           // rather than only the rikma's baseline resource terms.
           myRound:
             myAskmByOm.get(String(om.id))?.attributes?.nego_mashes?.data?.[0]?.attributes ?? null,
+          myRounds: myAskmByOm.get(String(om.id))?.attributes?.nego_mashes?.data ?? [],
 
           // Pass raw attrs if needed
           openMashaabimId: om.id,
@@ -1827,6 +1835,7 @@ export function buildResourceSuggestionsFromMatchRecords(
         : (myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes?.proposedBy ?? null),
       myOrdern: myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes?.ordern ?? 0,
       myRound: myAskm?.attributes?.nego_mashes?.data?.[0]?.attributes ?? null,
+      myRounds: myAskm?.attributes?.nego_mashes?.data ?? [],
 
       // (`source` is already set above — it drives both the wish/maagad
       // identity and the self-nomination badge, PLAN_SELF_NOMINATION §4.2.)

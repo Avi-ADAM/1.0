@@ -1,585 +1,208 @@
-<script>
-  import { t } from '$lib/translations';
-  import Close from '$lib/celim/close.svelte';
-  import { lang } from '$lib/stores/lang.js';
-  import { onMount } from 'svelte';
-
+<script lang="ts">
   /**
-   * @typedef {Object} Act
-   * @property {string} id
-   * @property {Object} attributes
-   * @property {string} attributes.shem - Act name
-   * @property {string} [attributes.link] - Act link
-   * @property {string} [attributes.des] - Act description
-   * @property {string} [attributes.dateF] - End date
-   * @property {string} [attributes.dateS] - Start date
+   * The checklist of a mission. A task that is new here carries a `temp_` id, which is
+   * how the form tells it from one that already exists; one that was rewritten becomes
+   * new too, since the existing row is kept only by its id.
    */
+  import { t, locale } from '$lib/translations';
+  import { intlOf } from '$lib/i18n/locales.js';
+  import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
+  import NegoField from '$lib/components/nego/NegoField.svelte';
+  import { sameTerm, termTime } from '$lib/nego/versions';
 
-  /**
-   * @typedef {Object} Props
-   * @property {Object} acts - Original acts object with data property containing Act array
-   * @property {Act[]} [actsb] - Negotiated acts array (bindable)
-   * @property {any} [old] - Previous negotiations
-   * @property {any} [lebel] - Label for the component
-   * @property {number} [stepState] - Step state (2 = original and edit, 3 = original second and edit)
-   */
+  type Act = { id: string; attributes: Record<string, any> };
+  type Props = {
+    /** The version on the table: rows, or `{ data: rows }`. */
+    acts?: any;
+    actsb?: any[];
+    lebel?: string;
+  };
+  let { acts = null, actsb = $bindable([]), lebel = '' }: Props = $props();
 
-  /** @type {Props} */
-  let {
-    acts = { data: [] },
-    actsb = $bindable([]),
-    old = [],
-    lebel = '',
-    stepState = 2
-  } = $props();
+  const table = $derived<Act[]>(Array.isArray(acts) ? acts : (acts?.data ?? []));
+  const gone = $derived(table.filter((a) => !actsb.some((b) => b.id === a.id || b.from === a.id)));
+  const changed = $derived(!sameTerm('acts', table, actsb));
 
-  let edit = $state(false);
-  let show2 = $state(false);
-  let editingIndex = $state(-1);
-  let newAct = $state({
-    shem: '',
-    link: '',
-    des: '',
-    dateF: '',
-    dateS: ''
-  });
+  /** The row being written: an index, 'new', or nothing. */
+  let editing = $state<number | 'new' | null>(null);
+  let form = $state({ shem: '', des: '', link: '', dateS: '', dateF: '' });
 
-  onMount(() => {
-    const actsArray = acts?.data && Array.isArray(acts.data) ? acts.data : [];
-    if (actsb.length === 0 && actsArray.length > 0) {
-      actsb = [...actsArray];
-    }
-  });
+  /** What a `datetime-local` input shows for a stored moment. */
+  const local = (v: unknown) => {
+    const at = termTime(v);
+    if (at == null) return '';
+    const d = new Date(at);
+    return new Date(at - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
+  };
+  const say = (v: unknown) =>
+    new Date(termTime(v) ?? 0).toLocaleString(intlOf($locale), { dateStyle: 'medium', timeStyle: 'short' });
 
-  function addAct() {
-    if (newAct.shem.trim()) {
-      const act = {
-        id: `temp_${Date.now()}`,
-        attributes: {
-          shem: newAct.shem,
-          link: newAct.link || null,
-          des: newAct.des || null,
-          dateF: newAct.dateF || null,
-          dateS: newAct.dateS || null
-        }
-      };
-      actsb = [...actsb, act];
-      resetNewAct();
-    }
+  function start(at: number | 'new') {
+    const a = at === 'new' ? {} : actsb[at].attributes;
+    form = { shem: a.shem ?? '', des: a.des ?? '', link: a.link ?? '', dateS: local(a.dateS), dateF: local(a.dateF) };
+    editing = at;
   }
-
-  function removeAct(index) {
-    actsb = actsb.filter((_, i) => i !== index);
-  }
-
-  function editAct(index) {
-    editingIndex = index;
-    const act = actsb[index];
-    newAct = {
-      shem: act.attributes.shem || '',
-      link: act.attributes.link || '',
-      des: act.attributes.des || '',
-      dateF: act.attributes.dateF || '',
-      dateS: act.attributes.dateS || ''
+  function save() {
+    if (!form.shem.trim() || editing === null) return;
+    const old = editing === 'new' ? null : actsb[editing];
+    const attributes = {
+      ...(old?.attributes ?? {}),
+      shem: form.shem.trim(),
+      des: form.des.trim() || null,
+      link: form.link.trim() || null,
+      dateS: form.dateS || null,
+      dateF: form.dateF || null
     };
-  }
-
-  function saveEdit() {
-    if (editingIndex >= 0 && newAct.shem.trim()) {
-      actsb[editingIndex] = {
-        ...actsb[editingIndex],
-        attributes: {
-          ...actsb[editingIndex].attributes,
-          shem: newAct.shem,
-          link: newAct.link || null,
-          des: newAct.des || null,
-          dateF: newAct.dateF || null,
-          dateS: newAct.dateS || null
-        }
-      };
-      actsb = [...actsb]; // Trigger reactivity
-      cancelEdit();
+    if (old && sameTerm('acts', [old], [{ attributes }])) {
+      editing = null;
+      return;
     }
-  }
-
-  function cancelEdit() {
-    editingIndex = -1;
-    resetNewAct();
-  }
-
-  function resetNewAct() {
-    newAct = {
-      shem: '',
-      link: '',
-      des: '',
-      dateF: '',
-      dateS: ''
-    };
-  }
-
-  function hasChanges() {
-    const actsArray = acts?.data && Array.isArray(acts.data) ? acts.data : [];
-    const actsbArray = Array.isArray(actsb) ? actsb : [];
-
-    if (actsArray.length !== actsbArray.length) return true;
-
-    return actsArray.some((originalAct, index) => {
-      const negotiatedAct = actsbArray[index];
-      if (!negotiatedAct) return true;
-
-      const orig = originalAct.attributes;
-      const nego = negotiatedAct.attributes;
-
-      return (
-        orig.shem !== nego.shem ||
-        orig.link !== nego.link ||
-        orig.des !== nego.des ||
-        orig.dateF !== nego.dateF ||
-        orig.dateS !== nego.dateS
-      );
-    });
-  }
-
-  function formatDate(dateStr) {
-    if (!dateStr) return '';
-    try {
-      return new Date(dateStr).toLocaleString();
-    } catch {
-      return dateStr;
-    }
-  }
-
-  function getTaskStatus(task) {
-    const actsArray = acts?.data && Array.isArray(acts.data) ? acts.data : [];
-
-    // Check if it's a new task (temp ID)
-    if (task.id && task.id.startsWith('temp_')) {
-      return 'new';
-    }
-
-    // Check if it's an existing task that was modified
-    const originalTask = actsArray.find((act) => act.id === task.id);
-    if (originalTask) {
-      const orig = originalTask.attributes;
-      const curr = task.attributes;
-
-      if (
-        orig.shem !== curr.shem ||
-        orig.link !== curr.link ||
-        orig.des !== curr.des ||
-        orig.dateF !== curr.dateF ||
-        orig.dateS !== curr.dateS
-      ) {
-        return 'modified';
-      }
-      return 'unchanged';
-    }
-
-    return 'unchanged';
-  }
-
-  function getTaskStatusClasses(status) {
-    switch (status) {
-      case 'new':
-        return 'border-green-500 bg-green-50 border-2';
-      case 'modified':
-        return 'border-yellow-500 bg-yellow-50 border-2';
-      case 'unchanged':
-      default:
-        return 'border-mturk border-opacity-50';
-    }
-  }
-
-  function getRemovedTasks() {
-    const actsArray = acts?.data && Array.isArray(acts.data) ? acts.data : [];
-    const actsbArray = Array.isArray(actsb) ? actsb : [];
-
-    return actsArray.filter(
-      (originalTask) =>
-        !actsbArray.some((currentTask) => currentTask.id === originalTask.id)
-    );
+    const row = { id: `temp_${Date.now()}`, from: old?.from ?? old?.id, attributes };
+    actsb = old ? actsb.map((a, i) => (i === editing ? row : a)) : [...actsb, row];
+    editing = null;
   }
 </script>
 
-<div
-  class="border border-gold border-opacity-20 rounded m-2 flex flex-col align-middle justify-center gap-x-2"
+{#snippet writer()}
+  <div class="writer">
+    <input class="nego-input" dir="auto" bind:value={form.shem} placeholder={$t('nego.acts.taskNamePh')} aria-label={$t('nego.acts.taskName')} />
+    <textarea class="nego-input" rows="2" dir="auto" bind:value={form.des} placeholder={$t('nego.acts.taskDescPh')} aria-label={$t('nego.acts.description')}></textarea>
+    <input class="nego-input" type="url" dir="ltr" bind:value={form.link} placeholder="https://" aria-label={$t('nego.acts.link')} />
+    <label>{$t('nego.acts.startDateTime')}<input class="nego-input" type="datetime-local" bind:value={form.dateS} /></label>
+    <label>{$t('nego.acts.endDateTime')}<input class="nego-input" type="datetime-local" bind:value={form.dateF} /></label>
+    <div class="acts">
+      <button type="button" class="nego-soft" disabled={!form.shem.trim()} onclick={save}><EntityIcon kind="done" size={15} />{$t('nego.acts.save')}</button>
+      <button type="button" class="nego-soft" onclick={() => (editing = null)}>{$t('nego.acts.cancel')}</button>
+    </div>
+  </div>
+{/snippet}
+
+<NegoField
+  label={lebel}
+  {changed}
+  onundo={() => {
+    actsb = [...table];
+    editing = null;
+  }}
 >
-  {#if !edit}
-    <div class="flex flex-col gap-2">
-      <div class="flex flex-row align-middle justify-center gap-x-2">
-        <h2 class="underline decoration-mturk">{lebel}:</h2>
-      </div>
-
-      {#if hasChanges()}
-        <div class="text-xs opacity-70 text-center">
-          <span class="inline-flex items-center gap-1 mx-1">
-            <span class="w-3 h-3 bg-green-500 rounded"></span>
-            {$t('nego.acts.new')}
-          </span>
-          <span class="inline-flex items-center gap-1 mx-1">
-            <span class="w-3 h-3 bg-yellow-500 rounded"></span>
-            {$t('nego.acts.modified')}
-          </span>
-          <span class="inline-flex items-center gap-1 mx-1">
-            <span class="w-3 h-3 bg-red-500 rounded"></span>
-            {$t('nego.acts.removed')}
-          </span>
-        </div>
-      {/if}
-
-      <div class="flex-1">
-        {#if actsb.length === 0}
-          <p class="text-gold italic">
-            {$t('nego.acts.noTasks')}
-          </p>
-        {:else}
-          <div class="space-y-2">
-            {#each actsb as act, index}
-              {@const status = getTaskStatus(act)}
-              <div class="rounded p-2 text-sm {getTaskStatusClasses(status)}">
-                <div class="font-semibold text-gold flex items-center gap-2">
-                  {act.attributes.shem}
-                  {#if status === 'new'}
-                    <span
-                      class="text-xs bg-green-600 text-white px-2 py-1 rounded flex items-center gap-1"
-                    >
-                      ✨ {$t('nego.acts.new')}
-                    </span>
-                  {:else if status === 'modified'}
-                    <span
-                      class="text-xs bg-yellow-600 text-white px-2 py-1 rounded flex items-center gap-1"
-                    >
-                      ✏️ {$t('nego.acts.modified')}
-                    </span>
-                  {/if}
-                </div>
-                {#if act.attributes.des}
-                  <div class="text-xs opacity-80">{act.attributes.des}</div>
-                {/if}
-                {#if act.attributes.link}
-                  <div class="text-xs text-blue-400">
-                    🔗 {act.attributes.link}
-                  </div>
-                {/if}
-                {#if act.attributes.dateS || act.attributes.dateF}
-                  <div class="text-xs opacity-70">
-                    📅 {formatDate(act.attributes.dateS)} - {formatDate(
-                      act.attributes.dateF
-                    )}
-                  </div>
-                {/if}
-              </div>
-            {/each}
-
-            <!-- Show removed tasks -->
-            {#each getRemovedTasks() as removedTask}
-              <div
-                class="rounded p-2 text-sm border-2 border-red-500 bg-red-50 opacity-60"
-              >
-                <div
-                  class="font-semibold text-red-600 flex items-center gap-2 line-through"
-                >
-                  {removedTask.attributes.shem}
-                  <span
-                    class="text-xs bg-red-600 text-white px-2 py-1 rounded flex items-center gap-1"
-                  >
-                    🗑️ {$t('nego.acts.removed')}
-                  </span>
-                </div>
-                {#if removedTask.attributes.des}
-                  <div class="text-xs opacity-60 line-through">
-                    {removedTask.attributes.des}
-                  </div>
-                {/if}
-              </div>
-            {/each}
-          </div>
-        {/if}
-      </div>
-
-      <button onclick={() => (edit = true)}>
-        {#if hasChanges()}✏️{:else}🖍️{/if}
-      </button>
-
-      {#if hasChanges() && !show2}
-        <button onclick={() => (show2 = true)}>📑</button>
-      {:else if show2}
-        <div class="flex flex-col align-middle justify-center">
-          <button onclick={() => (show2 = false)}><Close /></button>
-
-          <div class="space-y-2 text-sm">
-            <div>
-              <small class:text-right={$lang === 'he'}
-                >{$t('nego.original')}:</small
-              >
-              <div class="space-y-1">
-                {#each acts?.data && Array.isArray(acts.data) ? acts.data : [] as act}
-                  <div
-                    class="border border-opacity-30 border-gray-400 rounded p-1"
-                  >
-                    <div class="font-medium">{act.attributes.shem}</div>
-                    {#if act.attributes.des}<div class="text-xs opacity-70">
-                        {act.attributes.des}
-                      </div>{/if}
-                  </div>
-                {/each}
-              </div>
-            </div>
-
-            <div>
-              <small class:text-right={$lang === 'he'} class="text-gold"
-                >{$t('nego.sugestion')}:</small
-              >
-              <div class="space-y-1">
-                {#each actsb as act}
-                  <div class="border border-opacity-30 border-gold rounded p-1">
-                    <div class="font-medium text-gold">
-                      {act.attributes.shem}
-                    </div>
-                    {#if act.attributes.des}<div
-                        class="text-xs opacity-70 text-gold"
-                      >
-                        {act.attributes.des}
-                      </div>{/if}
-                  </div>
-                {/each}
-              </div>
-            </div>
-
-            {#each old as o, i}
-              <div>
-                <small class:text-right={$lang === 'he'} class="text-gold"
-                  >{$t('nego.oldno')}:{i + 1}</small
-                >
-                <div class="text-gold text-xs">{JSON.stringify(o)}</div>
-              </div>
-            {/each}
-          </div>
-        </div>
-      {/if}
-    </div>
-  {:else}
-    <div class="space-y-4 p-4">
-      <h3 class="text-lg font-semibold">
-        {$t('nego.acts.editTasks')}
-      </h3>
-
-      <!-- Existing acts list -->
-      <div class="space-y-2">
-        {#each actsb as act, index}
-          {@const status = getTaskStatus(act)}
-          <div
-            class="rounded p-3 flex justify-between items-start {getTaskStatusClasses(
-              status
-            )}"
-          >
-            <div class="flex-1">
-              <div class="font-medium flex items-center gap-2">
-                {act.attributes.shem}
-                {#if status === 'new'}
-                  <span
-                    class="text-xs bg-green-600 text-white px-2 py-1 rounded flex items-center gap-1"
-                  >
-                    ✨ {$t('nego.acts.new')}
-                  </span>
-                {:else if status === 'modified'}
-                  <span
-                    class="text-xs bg-yellow-600 text-white px-2 py-1 rounded flex items-center gap-1"
-                  >
-                    ✏️ {$t('nego.acts.modified')}
-                  </span>
-                {/if}
-              </div>
-              {#if act.attributes.des}<div class="text-sm opacity-70">
-                  {act.attributes.des}
-                </div>{/if}
-              {#if act.attributes.link}<div class="text-sm text-blue-400">
-                  🔗 {act.attributes.link}
-                </div>{/if}
-            </div>
-            <div class="flex gap-2">
-              <button
-                onclick={() => editAct(index)}
-                class="text-blue-400 hover:text-blue-600">✏️</button
-              >
-              <button
-                onclick={() => removeAct(index)}
-                class="text-red-400 hover:text-red-600">🗑️</button
-              >
-            </div>
-          </div>
-        {/each}
-      </div>
-
-      <!-- Add/Edit form -->
-      <div class="border border-gold border-opacity-50 rounded p-4 space-y-3">
-        <h4 class="font-medium">
-          {editingIndex >= 0 ? $t('nego.acts.editTask') : $t('nego.acts.addNewTask')}
-        </h4>
-
-        <div class="textinput">
-          <input
-            id="act-shem"
-            type="text"
-            bind:value={newAct.shem}
-            class="input"
-            required
-            placeholder={$t('nego.acts.taskNamePh')}
-          />
-          <label for="act-shem" class="label"
-            >{$t('nego.acts.taskName')}</label
-          >
-          <span class="line"></span>
-        </div>
-
-        <div class="textinput">
-          <input
-            id="act-des"
-            type="text"
-            bind:value={newAct.des}
-            class="input"
-            placeholder={$t('nego.acts.taskDescPh')}
-          />
-          <label for="act-des" class="label"
-            >{$t('nego.acts.description')}</label
-          >
-          <span class="line"></span>
-        </div>
-
-        <div class="textinput">
-          <input
-            id="act-link"
-            type="url"
-            bind:value={newAct.link}
-            class="input"
-            placeholder={$t('nego.acts.taskLinkPh')}
-          />
-          <label for="act-link" class="label"
-            >{$t('nego.acts.link')}</label
-          >
-          <span class="line"></span>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div class="textinput">
-            <input
-              id="act-dateS"
-              type="datetime-local"
-              bind:value={newAct.dateS}
-              class="input"
-            />
-            <label for="act-dateS" class="label"
-              >{$t('nego.acts.startDateTime')}</label
-            >
-            <span class="line"></span>
-          </div>
-
-          <div class="textinput">
-            <input
-              id="act-dateF"
-              type="datetime-local"
-              bind:value={newAct.dateF}
-              class="input"
-            />
-            <label for="act-dateF" class="label"
-              >{$t('nego.acts.endDateTime')}</label
-            >
-            <span class="line"></span>
-          </div>
-        </div>
-
-        <div class="flex gap-2">
-          {#if editingIndex >= 0}
-            <button
-              onclick={saveEdit}
-              class="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700"
-            >
-              {$t('nego.acts.save')}
-            </button>
-            <button
-              onclick={cancelEdit}
-              class="px-3 py-1 bg-gray-600 text-white rounded hover:bg-gray-700"
-            >
-              {$t('nego.acts.cancel')}
-            </button>
+  {#if actsb.length || gone.length}
+    <ul>
+      {#each actsb as act, i (act.id)}
+        <li class={{ fresh: String(act.id).startsWith('temp_') }}>
+          {#if editing === i}
+            {@render writer()}
           {:else}
-            <button
-              onclick={addAct}
-              class="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700"
-            >
-              {$t('nego.acts.addTask')}
-            </button>
+            <div class="what">
+              <strong dir="auto">{act.attributes.shem}</strong>
+              {#if act.attributes.des}<p dir="auto">{act.attributes.des}</p>{/if}
+              {#if act.attributes.link}<p dir="ltr">{act.attributes.link}</p>{/if}
+              {#if act.attributes.dateS || act.attributes.dateF}
+                <p>{[act.attributes.dateS, act.attributes.dateF].filter(Boolean).map(say).join(' – ')}</p>
+              {/if}
+            </div>
+            <button type="button" class="icon" onclick={() => start(i)} aria-label={$t('nego.acts.editTask')}><EntityIcon kind="edit" size={16} /></button>
+            <button type="button" class="icon" onclick={() => (actsb = actsb.filter((_, at) => at !== i))} aria-label={$t('nego.v.takeOff')}>✕</button>
           {/if}
-        </div>
-      </div>
-
-      <div class="flex justify-end">
-        <button
-          onclick={() => {
-            edit = false;
-            cancelEdit();
-          }}
-          class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700"
-        >
-          ✅ {$t('nego.acts.done')}
-        </button>
-      </div>
-    </div>
+        </li>
+      {/each}
+      {#each gone as act (act.id)}
+        <li class="gone">
+          <del class="what" dir="auto">{act.attributes.shem}</del>
+          <button type="button" class="nego-soft" onclick={() => (actsb = [...actsb, act])}>{$t('nego.v.putBack')}</button>
+        </li>
+      {/each}
+    </ul>
+  {:else if editing !== 'new'}
+    <p class="none">{$t('nego.acts.noTasks')}</p>
   {/if}
-</div>
+  {#if editing === 'new'}
+    {@render writer()}
+  {:else if editing === null}
+    <button type="button" class="nego-soft add" onclick={() => start('new')}><EntityIcon kind="add" size={16} />{$t('nego.acts.addTask')}</button>
+  {/if}
+</NegoField>
 
 <style>
-  .textinput {
-    position: relative;
-    width: 100%;
-    display: block;
-  }
-
-  .input {
-    border: none;
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin: 0;
-    padding: 10px 0;
-    outline: none;
-    border-bottom: solid 1px var(--mturk);
-    font-size: 15px;
-    margin-top: 12px;
-    width: 100%;
-    color: var(--barbi-pink);
-    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 11px;
+    background: var(--surface, #fff);
+  }
+  .fresh {
+    background: var(--nego-add);
+    color: var(--nego-add-ink);
+  }
+  .fresh :is(strong, p, .icon) {
+    color: inherit;
+  }
+  .gone {
+    align-items: center;
     background: transparent;
+    border: 1px dashed var(--nego-stitch);
+    color: var(--surface-muted, #6b6156);
   }
-
-  .label {
-    font-size: 15px;
-    position: absolute;
-    inset-inline-start: 0;
-    top: 22px;
-    transition: 0.2s cubic-bezier(0, 0, 0.3, 1);
-    pointer-events: none;
-    color: var(--mturk);
-    user-select: none;
+  .what {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
   }
-
-  .line {
-    height: 2px;
-    background-color: #2196f3;
-    position: absolute;
-    transform: translateX(-50%);
-    left: 50%;
-    bottom: 0;
-    width: 0;
-    transition: 0.2s cubic-bezier(0, 0, 0.3, 1);
+  .what strong {
+    font-weight: 500;
   }
-
-  .input:focus ~ .line,
-  .input:valid ~ .line {
-    width: 100%;
+  .what p {
+    margin: 2px 0 0;
+    font-size: 0.88rem;
+    color: var(--surface-muted, #6b6156);
   }
-
-  .input:focus ~ .label,
-  .input:valid ~ .label {
-    font-size: 11px;
-    color: var(--barbi-pink);
-    top: 0;
+  .icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--surface-muted, #6b6156);
+  }
+  .icon:hover {
+    color: var(--surface-accent, #b80069);
+  }
+  .icon:focus-visible {
+    outline: 2px solid var(--surface-accent, #b80069);
+  }
+  .writer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .writer label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.87rem;
+    color: var(--surface-muted, #6b6156);
+  }
+  .acts {
+    display: flex;
+    gap: 8px;
+  }
+  .add {
+    align-self: flex-start;
+  }
+  .none {
+    margin: 0;
+    color: var(--surface-muted, #6b6156);
   }
 </style>

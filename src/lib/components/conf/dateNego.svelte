@@ -1,99 +1,72 @@
-<script>
-import SveltyPicker from 'svelty-picker'
-
-  import { t } from '$lib/translations';
-  import Close from '$lib/celim/close.svelte';
-import { lang } from '$lib/stores/lang.js'
-  import { onMount } from 'svelte';
-  let htmlon = $state(``)
-  onMount(()=>{
-    if (date == dateb){
-        if(date == undefined ||date == "undefined"){
-            htmlon = $t('nego.conf.undefinedVal')
-        }else{
-            const fdate = new Date(date)
-                htmlon = fdate.toLocaleDateString($lang)
-
-        }
-    } else{
-    checkAll(date,dateb)
-    }
-})
-let edit = $state(false)
-let show2 = $state(false)
+<script lang="ts">
   /**
-   * @typedef {Object} Props
-   * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} [date]
-   * @property {any} [lebel]
-   * @property {boolean} [long]
-   * @property {any} [dateb]
+   * A date with its hour. `dateb` stays exactly `date` until it is changed, and is then
+   * written `HH:mm DD/MM/YYYY`, which is what the forms read back.
    */
+  import { t } from '$lib/translations';
+  import NegoField from '$lib/components/nego/NegoField.svelte';
+  import TermValue from '$lib/components/nego/TermValue.svelte';
+  import { termTime } from '$lib/nego/versions';
 
-  /** @type {Props} */
-  let {
-    stepState = 2,
-    date,
-    lebel = '',
-    long = false,
-    dateb = $bindable()
-  } = $props();
-let fdate = $derived(new Date(date));
-let fdateb = $derived(new Date(dateb))
-function check (lettera, letterb){
-    if(lettera == letterb){
-        return true
-    }else {
-        return false
+  type Props = {
+    /** The version on the table. */
+    date?: any;
+    dateb?: any;
+    lebel?: string;
+  };
+  let { date, dateb = $bindable(), lebel = '' }: Props = $props();
+
+  const id = $props.id();
+  const two = (n: number) => String(n).padStart(2, '0');
+  const at = $derived(termTime(dateb));
+  const day = $derived.by(() => {
+    if (at == null) return '';
+    const d = new Date(at);
+    return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+  });
+  const hour = $derived(at == null ? '' : `${two(new Date(at).getHours())}:${two(new Date(at).getMinutes())}`);
+  const changed = $derived(termTime(date) !== at);
+
+  function write(nextDay: string, nextHour: string) {
+    if (!nextDay) {
+      dateb = termTime(date) == null ? date : null;
+      return;
     }
-}
-function checkAll (a, b){
-    let al = a
-    let bl = b
-    htmlon = ``
+    const [y, m, d] = nextDay.split('-');
+    const next = `${nextHour || '00:00'} ${d}/${m}/${y}`;
+    dateb = termTime(next) === termTime(date) ? date : next;
+  }
+</script>
 
-    if (check(al, bl) == true){
-        htmlon += `${al} `
-    } else{
-             if(al != undefined){
-        htmlon+= `<span class="line-through text-barbi">${al}</span> `
-        }
-        htmlon += `<span class="text-wow">${bl} </span>`
-    }
-    }
- 
-    </script>
-    <div class="border border-gold border-opacity-20 rounded m-2 flex flex-col align-middle justify-center gap-x-2">
+<NegoField label={lebel} inputId={id} {changed} onundo={() => (dateb = date)}>
+  <div class="when">
+    <input {id} class="nego-input" type="date" value={day} onchange={(e) => write(e.currentTarget.value, hour)} />
+    {#if day}
+      <input class="nego-input hour" type="time" value={hour} aria-label={$t('nego.v.hour')} onchange={(e) => write(day, e.currentTarget.value)} />
+      <button type="button" class="nego-soft" onclick={() => write('', '')}>{$t('nego.v.clear')}</button>
+    {/if}
+  </div>
+  {#if changed}
+    <p class="was">{$t('nego.v.wasOnTable')} <TermValue field={{ key: 'date', label: '', kind: 'date' }} value={date} /></p>
+  {/if}
+</NegoField>
 
-    {#if edit == false}
-    <div class="flex flex-row align-middle justify-center gap-x-2">
-        <h2 class="underline decoration-mturk">{lebel}: </h2>
-        <p class="text-gold">{@html htmlon}</p><button onclick={()=>edit = true}>
-            {#if date == dateb}🖍️{:else}✏️{/if}</button>
-        {#if date != dateb && show2 != true}
-        <button onclick={()=>show2 = true}>📑</button>
-        {:else if show2 == true}
-        <div class="flex flex-col align-middle justify-center ">
-        <button onclick={()=>show2 = false}><Close/></button>
-        <small class:text-right={$lang == "he"}>{$t('nego.original')}:</small>
-        <p>{fdate.toLocaleDateString($lang)}</p>
-        <small class:text-right={$lang == "he"} class="text-gold">{$t('nego.sugestion')}:</small>
-        <p class="text-gold">{fdateb.toLocaleDateString($lang)}</p>
-        </div>
-        {/if}
-        </div>
-{:else}
-
-<div class=' max-w-sm mx-auto'>
-  <small>{lebel}</small>
-
-    <SveltyPicker
-      inputClasses="form-control"
-      format="hh:ii dd/mm/yyyy"
-      bind:value={dateb}
-    ></SveltyPicker>
-</div><button onclick={()=>{edit = false
-checkAll(date,dateb)
-}}>✅</button>
-{/if}
-</div>
+<style>
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .when .nego-input {
+    flex: 1 1 150px;
+    width: auto;
+  }
+  .when .hour {
+    flex: 0 1 112px;
+  }
+  .was {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--surface-muted, #6b6156);
+  }
+</style>

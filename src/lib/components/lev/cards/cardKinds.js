@@ -570,7 +570,7 @@ const ROW_CONTENT = {
 
   wegets: (b) => ({
     subtitle: b.username
-      ? K('lev.list.sub.deliveredBy', { name: b.username })
+      ? K(b.delivery?.stage === 'waiting' ? 'lev.list.sub.awaitedFrom' : 'lev.list.sub.deliveredBy', { name: b.username })
       : T(rowSubtitle(b)),
     facts: chips(f('qty', n(b.hm)), f('price', n(b.price)), f('amount', n(recordedValue(b))))
   }),

@@ -57,6 +57,8 @@
     "fiappAnon": "Informe: «{{item}}» terminado, en la rikma «{{rikma}}»",
     "fiappHours": "Informe de horas de {{who}} sobre «{{item}}», en la rikma «{{rikma}}»",
     "fiappHoursAnon": "Informe de horas sobre «{{item}}», en la rikma «{{rikma}}»",
+    "wegetsWaiting": "A la espera de «{{item}}» de {{who}} en la rikma «{{rikma}}»",
+    "wegetsWaitingAnon": "A la espera de «{{item}}» en la rikma «{{rikma}}»",
     "wegets": "Informe de {{who}}: entrega de «{{item}}» a la rikma «{{rikma}}»",
     "wegetsAnon": "Informe: entrega de «{{item}}» a la rikma «{{rikma}}»",
     "wishoffer": "Oferta de {{who}} para «{{item}}» en el deseo «{{wish}}»",

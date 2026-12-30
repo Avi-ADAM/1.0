@@ -1,15 +1,15 @@
 {
-  "tota": "total vallue for the resorce",
-  "kindof": "resorce kind",
+  "tota": "total value of the resource",
+  "kindof": "kind of resource",
   "total": "one time",
   "perUnit": "per unit",
   "monthly": "monthly",
   "daily": "per day / night",
   "yearly": "yearly",
   "rent": "rent",
-  "linkto": "link to price qwoth",
+  "linkto": "link to a price quote",
   "noof": "quantity",
-  "shovi": "vallue",
-  "shovile": "up to vallue",
-  "shovilem": "total maximum vallue"
+  "shovi": "value",
+  "shovile": "maximum value",
+  "shovilem": "total maximum value"
 }

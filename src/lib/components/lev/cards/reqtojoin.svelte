@@ -9,12 +9,11 @@
   import CardHeader from './CardHeader.svelte';
 
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
-  import ComparisonDisplay from '../../ui/ComparisonDisplay.svelte';
-  import NegotiationHistory from '../../ui/NegotiationHistory.svelte';
+  import ProposalVersions from '$lib/components/nego/ProposalVersions.svelte';
+  import { asUser } from '$lib/nego/people';
   import MissionBackfillSummary from '../../mission/MissionBackfillSummary.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import RiskPart from '$lib/components/money/RiskPart.svelte';
-  import { baseAfterRound } from '$lib/missions/riskRate';
   import OpeningMessageQuote from '$lib/components/candidacy/OpeningMessageQuote.svelte';
   import RequirementCompare from '$lib/components/candidacy/RequirementCompare.svelte';
   import GoldenMeetingLink from '$lib/components/meetings/GoldenMeetingLink.svelte';
@@ -66,6 +65,8 @@
    * @property {any} [openMid] - the offer this vote is about
    * @property {string | null} [openingMessage] - what the candidate wrote with the request
    * @property {string|number|null} [candidateId] - the candidate's user id (golden meeting with them)
+   * @property {any} [listingActs] - the checklist of the open mission itself
+   * @property {any} [location]
    */
 
   /** @type {Props} */
@@ -84,6 +85,9 @@
     userRole,
     userWorkway,
     acts = [],
+    /** The checklist of the open mission itself, before any round changed it. */
+    listingActs = null,
+    location = null,
     src,
     openmissionName,
     missionDetails,
@@ -263,79 +267,31 @@
 
       <OpeningMessageQuote text={openingMessage} name={useraplyname} onReply={onChat ? tochat : undefined} />
 
-      <!-- Candidate proposal banner — shown high up when there are negotiation rounds -->
-      {#if !isRishon && negopendmissions.length > 0}
-        {@const latestRound = negopendmissions[0]?.attributes}
-        {@const byCandidate = latestRound?.proposedBy === 'candidate'}
-        {@const roundDate = latestRound?.createdAt
-          ? new Date(latestRound.createdAt)
-          : null}
-        {@const descChanged =
-          latestRound?.descrip && latestRound.descrip !== missionDetails}
-        {@const notesChanged =
-          latestRound?.hearotMeyuchadot &&
-          latestRound.hearotMeyuchadot !== hearotMeyuchadot}
-        <div class="rounded-xl border-2 p-3 space-y-2 {byCandidate ? 'border-barbi bg-barbi/5' : 'border-gold bg-gold/5'}">
-          <div class="font-bold text-sm flex items-center gap-2 {byCandidate ? 'text-barbi' : 'text-yellow-700 dark:text-yellow-400'}">
-            <span class="px-2 py-0.5 rounded-full text-xs {byCandidate ? 'bg-barbi/20' : 'bg-gold/30'}">
-              {byCandidate ? $trans('nego.candidateRound') : $trans('nego.projectRound')}
-            </span>
-            {#if roundDate && !isNaN(roundDate.getTime())}
-              <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
-                {roundDate.toLocaleDateString($lang)}
-              </span>
-            {/if}
-          </div>
-          {#if latestRound?.noofhours || latestRound?.perhour || latestRound?.baseRate != null}
-            <div class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-100">
-              <img style="width:1.5rem;" src="https://res.cloudinary.com/love1/image/upload/v1653148344/Crashing-Money_n6qaqj.svg" alt="" />
-              <span class="{byCandidate ? 'text-barbi' : 'text-yellow-700 dark:text-yellow-400'}">
-                {(latestRound.noofhours ?? noofhours).toLocaleString()} {$trans('common.hours')}
-                × <Money amount={latestRound.perhour ?? perhour} {projectId} />
-                = <Money amount={(latestRound.noofhours ?? noofhours) * (latestRound.perhour ?? perhour)} {projectId} />
-              </span>
-              <RiskPart
-                perhour={latestRound.perhour ?? perhour}
-                baseRate={baseAfterRound({ perhour, baseRate }, latestRound)}
-                {projectId}
-                class="text-xs"
-              />
-              {#if latestRound?.noofhours !== noofhours || latestRound?.perhour !== perhour}
-                <span class="text-xs text-gray-500 dark:text-gray-400">
-                  ({$trans('nego.rikmaReq')}: {noofhours} × <Money amount={perhour} {projectId} /> = <Money amount={noofhours * perhour} {projectId} />)
-                </span>
-              {/if}
-            </div>
-          {/if}
-          {#if latestRound?.name && latestRound.name !== openmissionName}
-            <div class="text-xs text-gray-600 dark:text-gray-300">
-              <span class="font-medium">{$trans('common.nameLabel')}:</span>
-              <span class="text-gray-400 line-through me-1">{openmissionName}</span>
-              → <span class="font-semibold">{latestRound.name}</span>
-            </div>
-          {/if}
-          {#if descChanged}
-            <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-              <div class="font-semibold text-xs mb-1 {byCandidate ? 'text-barbi' : 'text-yellow-700 dark:text-yellow-400'}">
-                {$trans('nego.updatedDescription')}
-              </div>
-              <div class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed">
-                <RichText outpot={latestRound.descrip} editable={false} trans={true} />
-              </div>
-            </div>
-          {/if}
-          {#if notesChanged}
-            <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-              <div class="font-semibold text-xs mb-1 {byCandidate ? 'text-barbi' : 'text-yellow-700 dark:text-yellow-400'}">
-                {$trans('nego.updatedNotes')}
-              </div>
-              <div class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed">
-                <RichText outpot={latestRound.hearotMeyuchadot} editable={false} trans={true} />
-              </div>
-            </div>
-          {/if}
-        </div>
-      {/if}
+      <!-- The terms on the table, and every version before them. -->
+      <ProposalVersions
+        kind="mission"
+        terms={{
+          name: openmissionName,
+          descrip: missionDetails,
+          notes: hearotMeyuchadot,
+          hours: noofhours,
+          perhour,
+          baseRate,
+          seats: 1,
+          monthly: iskvua === true,
+          start: sqedualed,
+          end: dates,
+          place: location,
+          skills: skills?.data ?? [],
+          roles: role?.data ?? [],
+          ways: workways?.data ?? [],
+          acts: (listingActs ?? acts)?.data ?? []
+        }}
+        rounds={negopendmissions}
+        candidate={{ id: candidateId, user: asUser(useraplyname, src) }}
+        votes={users}
+        {projectId}
+      />
     </div>
     <!-- Financial Info -->
     <div
@@ -448,20 +404,6 @@
       title={$trans('lev.cards.common.wwneed')}
       required={names(workways, 'workWayName')}
       held={names(userWorkway, 'workWayName')}
-    />
-
-    <!-- Negotiation History Section -->
-    <NegotiationHistory
-      {negopendmissions}
-      {openmissionName}
-      {noofhours}
-      perhour={perhour}
-      {baseRate}
-      {missionDetails}
-      {hearotMeyuchadot}
-      {acts}
-      {projectId}
-      isCandidateFlow={!isRishon && negopendmissions.length > 0}
     />
 
     <!-- Acts Display Section -->

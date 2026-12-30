@@ -12,6 +12,7 @@ import { opportunityQids } from './qidsOpportunities.js';
 import { discoveryQids } from './qidsDiscovery.js';
 import { splitScheduleQids } from './qidsSplitSchedule.js';
 import { decisionRoundQids } from './qidsDecisionRounds.js';
+import { deliveryQids } from './qidsDelivery.js';
 import { pluginQids } from './qidsPlugins.js';
 import { questionQids } from './qidsQuestions.js';
 import { ownAiKeyQids } from './qidsOwnAiKey.js';
@@ -4693,6 +4694,11 @@ ${PROMO_DECISION_FIELDS}
                     date
                     dates
                     createdAt
+                    location { location_mode lat lng radius location_hint }
+                    users_permissions_user { data { id } }
+                    skills { data { id attributes { skillName } } }
+                    tafkidims { data { id attributes { roleDescription } } }
+                    work_ways { data { id attributes { workWayName } } }
                     acts { data { id attributes { shem link des dateF dateS } } }
                   }
                 }
@@ -4778,6 +4784,7 @@ ${PROMO_DECISION_FIELDS}
                     sqadualedf
                     linkto
                     createdAt
+                    location { location_mode lat lng radius location_hint }
                   }
                 }
               }
@@ -5737,6 +5744,7 @@ ${PROMO_DECISION_FIELDS}
                           sqadualedf
                           linkto
                           createdAt
+                          location { location_mode lat lng radius location_hint }
                           users_permissions_user { data { id } }
                         }
                       }
@@ -5889,6 +5897,11 @@ ${PROMO_DECISION_FIELDS}
                           date
                           dates
                           createdAt
+                          location { location_mode lat lng radius location_hint }
+                          users_permissions_user { data { id } }
+                          skills { data { id attributes { skillName } } }
+                          tafkidims { data { id attributes { roleDescription } } }
+                          work_ways { data { id attributes { workWayName } } }
                           acts { data { id attributes { shem link des dateF dateS } } }
                         }
                       }
@@ -11443,6 +11456,8 @@ export const moachQids = {
           timegrama { data { id attributes { date done } } }
           negopendmissions(sort: "ordern:desc") {
             data { id attributes { ordern proposedBy status name descrip hearotMeyuchadot noofhours perhour baseRate date dates createdAt
+              location { location_mode lat lng radius location_hint } users_permissions_user { data { id } }
+              skills { data { id attributes { skillName } } } tafkidims { data { id attributes { roleDescription } } } work_ways { data { id attributes { workWayName } } }
               acts { data { id attributes { shem link des dateF dateS } } } } }
           }
           createdAt
@@ -11499,7 +11514,7 @@ export const moachQids = {
           vots { what zman why id users_permissions_user { data { id } } }
           timegrama { data { id attributes { date done } } }
           nego_mashes(sort: "ordern:desc") {
-            data { id attributes { ordern proposedBy status name descrip spnot easy hm price kindOf sqadualed sqadualedf linkto createdAt users_permissions_user { data { id } } } }
+            data { id attributes { ordern proposedBy status name descrip spnot easy hm price kindOf sqadualed sqadualedf linkto createdAt location { location_mode lat lng radius location_hint } users_permissions_user { data { id } } } }
           }
           createdAt
           chat { why ide what zman id users_permissions_user { data { id } } }
@@ -13107,6 +13122,8 @@ export const qids = {
                   id
                   attributes {
                     name
+                    quantityDelivered
+                    sp { data { attributes { users_permissions_user { data { id } } } } }
                     createdAt
                     timegrama {
                       data {
@@ -14309,6 +14326,7 @@ ${PROMO_DECISION_FIELDS}
                           sqadualedf
                           linkto
                           createdAt
+                          location { location_mode lat lng radius location_hint }
                           users_permissions_user { data { id } }
                         }
                       }
@@ -20014,6 +20032,7 @@ ${PROMO_DECISION_FIELDS}
   ...opportunityQids,
   ...discoveryQids,
   ...splitScheduleQids,
+  ...deliveryQids,
   ...decisionRoundQids,
   ...pluginQids,
   ...questionQids,

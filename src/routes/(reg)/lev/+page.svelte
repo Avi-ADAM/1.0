@@ -34,6 +34,7 @@
   import { get } from 'svelte/store';
   import {
     nowChatId,
+    openChatDock,
     isChatOpen
   } from '$lib/stores/pendMisMes.js';
   import {
@@ -261,7 +262,9 @@
   function chat(payload) {
     console.log('[saleClaim][chat] page.chat received', payload);
     if (payload && payload.forumId) {
-      nowChatId.set(payload.forumId);
+      // A named talk (a resource on its way) carries its name to the window.
+      if (payload.title) openChatDock(payload.forumId, payload.title);
+      else nowChatId.set(payload.forumId);
       isChatOpen.set(true);
       console.log('[saleClaim][chat] page.chat set stores', {
         nowChatId: get(nowChatId),

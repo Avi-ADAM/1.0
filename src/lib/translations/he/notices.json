@@ -57,6 +57,8 @@
     "fiappAnon": "דיווח על סיום \"{{item}}\" ברקמה \"{{rikma}}\"",
     "fiappHours": "דיווח שעות מאת {{who}} על \"{{item}}\" ברקמה \"{{rikma}}\"",
     "fiappHoursAnon": "דיווח שעות על \"{{item}}\" ברקמה \"{{rikma}}\"",
+    "wegetsWaiting": "מחכים ל\"{{item}}\" מ{{who}} ברקמה \"{{rikma}}\"",
+    "wegetsWaitingAnon": "מחכים ל\"{{item}}\" ברקמה \"{{rikma}}\"",
     "wegets": "דיווח מאת {{who}} על מסירת \"{{item}}\" ברקמה \"{{rikma}}\"",
     "wegetsAnon": "דיווח על מסירת \"{{item}}\" ברקמה \"{{rikma}}\"",
     "wishoffer": "הצעה מאת {{who}} ל\"{{item}}\" במשאלה \"{{wish}}\"",

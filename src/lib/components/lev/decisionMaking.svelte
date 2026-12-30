@@ -1,9 +1,7 @@
 <script>
-  import Money from '$lib/components/money/Money.svelte';
-  import { t, isRtl, locale } from '$lib/translations';
+  import { t, locale } from '$lib/translations';
   import { splitRuleText } from '$lib/haluka/splitRuleText';
   import { get } from 'svelte/store';
-  import { Portal } from 'bits-ui';
   import { executeAction } from '$lib/client/actionClient';
   import { shadowSignFromCookie } from '$lib/client/shadowSign';
   import { addVoteConsentSpec } from '$lib/consent/specs/addVote';
@@ -143,9 +141,6 @@
     } else if (kind === 'saleClaim') {
       const pn = saleClaim?.productName ? ` (${saleClaim.productName})` : '';
       openmissionName = $t('lev.decision.saleConsent', { suffix: pn });
-      // Prefill the negotiation form with the version currently on the table.
-      nqty = saleClaim?.standing?.hm ?? saleClaim?.current?.unit ?? 1;
-      nprice = saleClaim?.standing?.price ?? 0;
     } else if (kind === 'sheirutpends') {
       openmissionName = $t('lev.decision.newServiceVote');
     } else if (kind === 'askwants') {
@@ -318,22 +313,7 @@
 
   // ── saleClaim negotiation (counter / precision round) ─────────────────────
   let negoModal = $state(false);
-  let nqty = $state(1);
-  let nprice = $state(0);
-  let nstart = $state('');
-  let nfinish = $state('');
-  let nnote = $state('');
   let negoBusy = $state(false);
-
-  // ISO datetime → yyyy-mm-dd for <input type="date"> (empty when absent).
-  function toDateInput(d) {
-    if (!d) return '';
-    try {
-      return new Date(d).toISOString().slice(0, 10);
-    } catch {
-      return '';
-    }
-  }
 
   function openNego() {
     // A settings proposal is answered with another version (or "keep it"),
@@ -348,27 +328,12 @@
       goto(`/moach/${projectId}/split`);
       return;
     }
-    nqty = saleClaim?.standing?.hm ?? saleClaim?.current?.unit ?? 1;
-    nprice = saleClaim?.standing?.price ?? 0;
-    nstart = toDateInput(saleClaim?.standing?.sqadualed ?? saleClaim?.current?.startDate);
-    nfinish = toDateInput(saleClaim?.standing?.sqadualedf ?? saleClaim?.current?.finishDate);
-    nnote = saleClaim?.standing?.notes ?? saleClaim?.current?.note ?? '';
     negoModal = true;
   }
 
-  async function sendNego() {
+  async function sendNego(newValues) {
     if (negoBusy) return;
     negoBusy = true;
-    // A counter refines the version on the table: quantity, unit price, the
-    // start/finish dates and a free-text note. Empty date inputs clear the date.
-    const newValues = {
-      hm: Number(nqty),
-      price: Number(nprice),
-      kindOf: saleClaim?.standing?.kindOf ?? null,
-      sqadualed: nstart ? new Date(nstart).toISOString() : null,
-      sqadualedf: nfinish ? new Date(nfinish).toISOString() : null,
-      notes: nnote?.trim() ? nnote.trim() : null
-    };
     try {
       const result = await executeAction('counterSaleClaim', {
         decisionId: String(askId),
@@ -477,6 +442,7 @@
   }
   import Card from './cards/hachlata.svelte';
   import DecisionCounter from './DecisionCounter.svelte';
+  import SaleClaimCounter from './SaleClaimCounter.svelte';
   import { idPr } from '$lib/stores/idPr';
     
   let dialogOpen = $state(false);
@@ -547,6 +513,7 @@
   {toolChanges}
   toolset={decisionToolset}
   question={decisionQuestion}
+  rounds={decisionRounds}
 />
 
 {#if counterOpen && decisionRounds}
@@ -557,174 +524,26 @@
     question={decisionQuestion}
     decisionId={askId}
     {projectId}
+    {projectName}
+    votes={users}
+    deadline={timegramaDate}
     title={openmissionName}
     onClose={() => (counterOpen = false)}
     onDone={onCounterDone}
   />
 {/if}
 
-{#if negoModal}
-  <!-- Portal to <body>: the card lives inside Swiper's transformed subtree,
-       which would otherwise trap this position:fixed overlay. -->
-  <Portal>
-  <div
-    class="nego-overlay"
-    role="button"
-    tabindex="0"
-    onclick={(e) => {
-      if (e.target === e.currentTarget) negoModal = false;
+{#if negoModal && saleClaim}
+  <SaleClaimCounter
+    claim={saleClaim}
+    {projectId}
+    {projectName}
+    deadline={timegramaDate}
+    onsend={sendNego}
+    ontalk={() => {
+      negoModal = false;
+      openSaleClaimChat();
     }}
-    onkeydown={(e) => {
-      if (e.key === 'Escape') negoModal = false;
-    }}
-  >
-    <div class="nego-card" dir={$isRtl ? 'rtl' : 'ltr'}>
-      <h3 class="nego-title">
-        {$t('lev.decisionMaking.refineSaleClaim')}
-      </h3>
-      <p class="nego-sub">
-        {$t('lev.decisionMaking.proposeVersion')}
-      </p>
-
-      <label class="nego-label">
-        {$t('lev.decisionMaking.quantity')}
-        <span class="nego-ref"
-          >{$t('lev.decisionMaking.onTable')} {saleClaim?.standing?.hm ?? '—'}</span
-        >
-        <input class="nego-input" type="number" min="0" step="any" bind:value={nqty} />
-      </label>
-
-      <label class="nego-label">
-        {$t('lev.decisionMaking.pricePerUnit')}
-        <span class="nego-ref"
-          >{$t('lev.decisionMaking.onTable')} {saleClaim?.standing?.price ?? '—'}</span
-        >
-        <input class="nego-input" type="number" min="0" step="any" bind:value={nprice} />
-      </label>
-
-      <div class="nego-dates">
-        <label class="nego-label">
-          {$t('lev.decisionMaking.start')}
-          <input class="nego-input" type="date" bind:value={nstart} />
-        </label>
-        <label class="nego-label">
-          {$t('lev.decisionMaking.finish')}
-          <input class="nego-input" type="date" bind:value={nfinish} />
-        </label>
-      </div>
-
-      <label class="nego-label">
-        {$t('lev.decisionMaking.note')}
-        <textarea class="nego-input" rows="2" bind:value={nnote}
-          placeholder={$t('lev.decisionMaking.optionalClarification')}
-        ></textarea>
-      </label>
-
-      <p class="nego-total">
-        {$t('lev.decisionMaking.total')}: <Money amount={(Number(nqty) || 0) * (Number(nprice) || 0)} {projectId} />
-      </p>
-
-      <div class="nego-actions">
-        <button class="nego-btn nego-cancel" onclick={() => (negoModal = false)}>
-          {$t('lev.decisionMaking.cancel')}
-        </button>
-        <button class="nego-btn nego-send" onclick={sendNego} disabled={negoBusy}>
-          {negoBusy ? $t('lev.decisionMaking.sending') : $t('lev.decisionMaking.sendRefinement')}
-        </button>
-      </div>
-    </div>
-  </div>
-  </Portal>
+    onClose={() => (negoModal = false)}
+  />
 {/if}
-
-<style>
-  .nego-dates {
-    display: flex;
-    gap: 10px;
-  }
-  .nego-dates .nego-label {
-    flex: 1;
-  }
-  .nego-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 100000;
-    background: rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
-  }
-  .nego-card {
-    background: #1f1f1f;
-    border: 1px solid var(--barbi-pink, #ff0092);
-    border-radius: 16px;
-    padding: 20px;
-    width: 100%;
-    max-width: 360px;
-    color: var(--gold, #eee8aa);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-  }
-  .nego-title {
-    margin: 0 0 6px;
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--barbi-pink, #ff0092);
-    text-align: center;
-  }
-  .nego-sub {
-    margin: 0 0 14px;
-    font-size: 12px;
-    opacity: 0.8;
-    text-align: center;
-  }
-  .nego-label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 13px;
-    margin-bottom: 12px;
-  }
-  .nego-ref {
-    font-size: 11px;
-    opacity: 0.6;
-  }
-  .nego-input {
-    background: #333;
-    border: 1px solid var(--barbi-pink, #ff0092);
-    border-radius: 8px;
-    padding: 8px;
-    color: var(--gold, #eee8aa);
-    width: 100%;
-  }
-  .nego-total {
-    text-align: center;
-    font-weight: bold;
-    margin: 8px 0 14px;
-  }
-  .nego-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-  }
-  .nego-btn {
-    border-radius: 999px;
-    padding: 8px 16px;
-    font-weight: bold;
-    cursor: pointer;
-    border: 1px solid var(--barbi-pink, #ff0092);
-  }
-  .nego-cancel {
-    background: transparent;
-    color: var(--gold, #eee8aa);
-  }
-  .nego-send {
-    background: var(--barbi-pink, #ff0092);
-    color: var(--gold, #eee8aa);
-  }
-  .nego-send:disabled {
-    opacity: 0.6;
-    cursor: default;
-  }
-
-</style>

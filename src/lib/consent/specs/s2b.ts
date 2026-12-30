@@ -609,6 +609,17 @@ export const s2bShadowJobs: Record<string, ShadowJobDeriver> = {
           result.terms
         ),
 
+  // Saying what arrived is signing it, on the next round.
+  proposeDelivery: (params, result, shown) =>
+    typeof result.order !== 'number'
+      ? []
+      : valueVote(
+          'maap',
+          { id: params.askId, projectId: params.projectId, why: params.note, order: result.order },
+          shown,
+          result.terms
+        ),
+
   receiveStock: (params, result, shown) =>
     valueVote('maap', { id: result.maapId, projectId: params.projectId }, shown, result.terms),
 

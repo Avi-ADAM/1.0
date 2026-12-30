@@ -4,7 +4,6 @@
   import { t, isRtl} from '$lib/translations';
   import Lowbtn from '$lib/celim/lowbtn.svelte';
   import Lev from '../../../celim/lev.svelte';
-  import No from '../../../celim/no.svelte';
   import { isMobileOrTablet } from '$lib/utilities/device';
 
   // Modernization Imports
@@ -41,7 +40,6 @@
    * @property {boolean} [allr]
    * @property {(payload: { x: any }) => void} [onHover]
    * @property {(payload: { alr: any, y: string }) => void} [onAgree]
-   * @property {(payload: { alr: any, y: string }) => void} [onDecline]
    * @property {(payload: { alr: any, y: string }) => void} [onNego]
    * @property {(payload: { amount: number }) => void} [onReport]
    * @property {() => void} [onTochat]
@@ -63,6 +61,8 @@
    * @property {boolean} [awaitingReport]
    * @property {number} [foldedCycles] how many more cycles of this resource wait behind this card (notices/fold.ts)
    * @property {string | null} [foldedCyclesHref] the page that signs them together
+   * @property {import('$lib/resources/delivery').Delivery | null} [delivery] a one-off resource: where it stands on its way
+   * @property {import('svelte').Snippet} [onItsWay] the talk and the answers of a one-off resource
    * @property {import('svelte').Snippet} [ending] how this member can end the resource itself
    */
 
@@ -90,7 +90,6 @@
     allr = false,
     onHover,
     onAgree,
-    onDecline,
     onNego,
     onReport,
     onTochat,
@@ -114,6 +113,8 @@
     awaitingReport = false,
     foldedCycles = 0,
     foldedCyclesHref = null,
+    delivery = null,
+    onItsWay,
     ending
   } = $props();
   let user_1s = $derived.by(() => {
@@ -132,9 +133,6 @@
         ? $t('lev.cards.dowegeot.approveMonthlyExpense')
         : $t('common.approve')
   );
-  let declineLabel = $derived(
-    isRecurringCycle ? $t('lev.cards.dowegeot.counterOffer') : $t('lev.cards.confirmDecline')
-  );
   /** Inline bilingual helper for the recurring-cycle strings. */
   // The responsible owner types this month's actual spend right on the card.
   // `reportInput` is null until the owner edits it; until then we show the
@@ -149,7 +147,7 @@
       ? receiptValue(Number(quantityDelivered) || 0, receiptUnitPrice, null)
       : isRecurringCycle
         ? Number(effectiveAmount) || 0
-        : value
+        : (delivery?.value ?? value)
   );
   const unitCount = $derived(resourceUnits({ kindOf, units: hm }));
   /** The words of "price × how many", when the value is made of that. */
@@ -197,12 +195,7 @@
     onReport?.({ amount: Number(effectiveAmount) || 0 });
   }
   function agree(alr) {
-    already = true;
     onAgree?.({ alr: alr, y: 'a' });
-  }
-  function decline(alr) {
-    already = true;
-    onDecline?.({ alr: alr, y: 'd' });
   }
   function nego(alr) {
     onNego?.({ alr: alr, y: 'n' });
@@ -250,7 +243,9 @@
   <CardHeader
     logoSrc={src2}
     {projectName}
-    cardType={$t('lev.cards.dowegeot.head')}
+    cardType={delivery
+      ? $t(delivery.stage === 'waiting' ? 'lev.delivery.headWaiting' : 'lev.delivery.headOpen')
+      : $t('lev.cards.dowegeot.head')}
     cardTitle={missionBName}
     memberCount={noOfusers}
     {glowColor}
@@ -385,9 +380,9 @@
             {/if}
           </div>
         {:else}
-          <!-- One-off: `value` is the very number the rikma files, and what a yes signs. -->
+          <!-- One-off: what was agreed. What a yes signs is the version on the table, below. -->
           <p>
-            <span class="block text-sm font-semibold">{$t('lev.agreed.title')}</span>
+            <span class="block text-sm font-semibold">{$t(delivery ? 'lev.delivery.agreed' : 'lev.agreed.title')}</span>
             {#if per}
               <span
                 onmouseenter={() => hover(per.priceHint)}
@@ -478,9 +473,20 @@
 
   <!-- Footer Actions -->
   <div
-    class="p-4 bg-gray-50 dark:bg-gray-900/50 flex gap-3 border-t border-gray-100 dark:border-gray-700"
+    class="p-4 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-100 dark:border-gray-700 {delivery
+      ? 'max-h-[60%] shrink-0 overflow-y-auto d'
+      : 'flex gap-3'}"
   >
-    {#if low == false}
+    {#if low == false && delivery}
+      {@render onItsWay?.()}
+    {:else if low == false}
+      <button
+        type="button"
+        class="py-2 px-4 border-2 border-sky-600 dark:border-sky-400 text-sky-800 dark:text-sky-200 hover:bg-sky-50 dark:hover:bg-sky-900/30 font-bold rounded-xl transition-all"
+        onclick={tochat}
+      >
+        💬 {$t('lev.delivery.clarify')}
+      </button>
       {#if awaitingReport}
         <p class="flex-1 text-center text-sm text-gray-500 dark:text-gray-400 py-2">
           ⏳ {$t('lev.cards.dowegeot.approveOnlyAfterReport')}
@@ -500,21 +506,15 @@
             <Lev />
           </button>
         {:else}
-          <!-- Objection: a hard decline for one-off maaps, a counter-offer
-               (propose a different amount + reason) for recurring cycles. -->
+          <!-- Not this amount: a counter, with another amount and a reason. -->
           <button
             class="flex-1 py-2 flex justify-center items-center gap-2 bg-white dark:bg-gray-800 border-2 border-red-500 text-red-500 hover:bg-red-50 font-bold rounded-xl transition-all"
-            onclick={isRecurringCycle ? () => nego('f') : () => decline('f')}
-            aria-label={declineLabel}
-            title={declineLabel}
-            onmouseenter={() => hover(declineLabel)}
+            onclick={() => nego('f')}
+            onmouseenter={() => hover($t('lev.cards.dowegeot.counterOffer'))}
             onmouseleave={() => hover('0')}
           >
-            {#if isRecurringCycle}{$t('lev.cards.dowegeot.counterOffer')}{:else}<No />{/if}
+            {$t('lev.cards.dowegeot.counterOffer')}
           </button>
-          <!-- Icon-only, and the only control that closes a resource receipt:
-               without a name it is invisible to a screen reader and unexplained
-               to everyone else until they hover. -->
           <button
             class="flex-2 py-2 px-4 flex justify-center items-center gap-2 bg-gradient-to-r from-barbi to-mpink text-white font-extrabold rounded-xl shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all"
             onclick={() => agree('f')}

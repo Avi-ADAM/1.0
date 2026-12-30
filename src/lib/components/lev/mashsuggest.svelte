@@ -115,7 +115,6 @@
   function afternego() {
     masa = false;
     isOpen = false;
-    loading = false;
     already = true;
     less();
   }
@@ -218,6 +217,7 @@
    * @property {number} [myOrdern]
    * @property {any[]} [myAskUsers]
    * @property {any} [myRound]
+   * @property {any[]} [myRounds] - every round of it
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {import('$lib/resources/dateMatchView.js').DateMatch | null} [dateMatch] - date-overlap line (PLAN_RESOURCE_CALENDAR §6.4)
    * @property {any} [onLess]
@@ -274,6 +274,7 @@
     myOrdern = 0,
     myAskUsers = [],
     myRound = null, // latest round terms on my application (my own counter-offer)
+    myRounds = [], // every round of it
     onLess,
     onProj,
     onHover,
@@ -335,13 +336,11 @@
   }
   let isOpen = $state(false),
     diunm = $state(false),
-    masa = $state(false),
-    loading = $state(false);
+    masa = $state(false);
   const close = () => {
     isOpen = false;
     diunm = false;
     masa = false;
-    loading = false;
   };
   let miDatan = [];
   async function afreact(event) {
@@ -364,22 +363,19 @@
 
 <DialogOverlay {isOpen} onDismiss={close} class="overlay">
   <div transition:fly={{ y: 40, opacity: 0, duration: 250 }}>
-    <DialogContent class="{masa === true && loading !== true ? 'nego-shell' : 'nego-modal'} surface-dialog" aria-label="form">
-      {#if !(masa === true && loading !== true)}
+    <DialogContent class="{masa === true ? 'nego-studio' : 'nego-modal'} surface-dialog" aria-label={mashName}>
+      {#if masa !== true}
         <button class="nego-modal-close" onclick={close} aria-label={$t('common.close')}
           >✕</button
         >
       {/if}
-      {#if loading === true}
-        <Spinner size="lg" />
-      {:else if masa === true}
+      {#if masa === true}
         <Nego
-          framed
           onDismiss={close}
-          onLoad={() => (loading = true)}
           onClose={afternego}
           onSubmit={handleNegoSubmit}
-          masaalr={false}
+          nego_mashes={myRounds}
+          candidate={{ id: page.data.id }}
           {descrip}
           {projectName}
           name1={mashName}
@@ -387,17 +383,16 @@
           {kindOf}
           hm={hm || 0}
           {projectId}
-          total={total}
-          noofusers={1}
-          price={price}
-          easy={easy}
-          linkto={''}
+          {price}
+          {easy}
+          {recurring}
+          {cycleSize}
           pendId={null}
           bridgeSourceId={id}
-          sqadualedf={sqedualedf}
-          sqadualed={null}
-          users={[]}
-          ordern={0}
+          sqadualed={deadLine}
+          sqadualedf={sqedualedf ?? sqadualedf}
+          users={myAskUsers ?? []}
+          ordern={myOrdern ?? 0}
           {restime}
         />
       {:else if diunm === true}
@@ -425,6 +420,8 @@
   onAccept={() => acceptCounter()}
   {myRoundProposedBy}
   {myRound}
+  {myRounds}
+  {myAskUsers}
   onHover={hoverc}
   onTochat={tochat}
   {isVisible}

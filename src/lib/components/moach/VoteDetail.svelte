@@ -474,6 +474,7 @@
         id={buble.id}
         acts={buble.acts}
         openMid={buble.omid}
+        location={buble.openMissionData?.location ?? null}
         stylef={buble.stylef}
         st={buble.st}
         isRishon={buble?.openMissionData?.isRishon || buble.isRishon}
@@ -538,6 +539,7 @@
         missId={buble.missId}
         id={buble.id}
         openMid={buble.omid}
+        location={buble.openMashaabimData?.location ?? null}
         stylef={buble.stylef}
         st={buble.st}
         declined={buble.decid}
