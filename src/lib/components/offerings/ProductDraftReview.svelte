@@ -1,14 +1,18 @@
 <script>
   import { untrack } from 'svelte';
   import { goto } from '$app/navigation';
+  import { MapPin } from '@lucide/svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import Spinner from '$lib/celim/Spinner.svelte';
+  import LocationPicker from '$lib/components/location/LocationPicker.svelte';
   import Money from '$lib/components/money/Money.svelte';
+  import OptionRow from '$lib/components/prPr/missionForm/OptionRow.svelte';
   import { executeAction } from '$lib/client/actionClient';
   import { DEFAULT_CURRENCY } from '$lib/money/currencies';
   import { currencySymbol } from '$lib/money/format';
   import { homeRikmaName } from '$lib/offerings/homeRikmaName';
   import { UNLIMITED } from '$lib/prefill/productDraft';
+  import { locationOf } from '$lib/shop/productEditor';
   import { locale, t } from '$lib/translations';
 
   /**
@@ -33,8 +37,20 @@
   let unlimited = $state(start?.quant === UNLIMITED);
   let quant = $state(/** @type {number | null} */ (start?.quant && start.quant > 0 ? start.quant : null));
   let kindOf = $state(/** @type {string} */ (start?.kindOf ?? 'total'));
-  let mode = $state(/** @type {string} */ (start?.location?.location_mode ?? ''));
-  let hint = $state(start?.location?.location_hint ?? '');
+  let place = $state(
+    /** @type {import('$lib/components/location/LocationPicker.svelte').LocationValue} */ ({
+      location_mode: start?.location?.location_mode ?? 'unspecified',
+      isOnline: start?.location?.location_mode === 'online',
+      lat: start?.location?.lat ?? null,
+      lng: start?.location?.lng ?? null,
+      radius: start?.location?.radius ?? 15,
+      location_hint: start?.location?.location_hint ?? ''
+    })
+  );
+  // The map opens by itself when the draft names a physical place and no point on it.
+  let placeOpen = $state(
+    untrack(() => ['onsite', 'hybrid'].includes(place.location_mode) && place.lat == null)
+  );
   let host = $state(/** @type {'home' | 'new'} */ (start?.rikmaName ? 'new' : 'home'));
   let rikmaName = $state(start?.rikmaName ?? '');
 
@@ -94,18 +110,21 @@
     coverBroken = picError = false;
   }
 
-  function location() {
-    const area = mode === 'online' ? '' : hint.trim();
-    if (!mode && !area) return null;
-    // The point on the map belongs to the place the draft named, not to another one.
-    const { lat, lng, radius, location_hint } = start?.location ?? {};
-    const samePlace = mode !== 'online' && area === (location_hint ?? '');
-    return {
-      ...(samePlace && lat != null ? { lat, lng, radius } : {}),
-      location_hint: area || null,
-      location_mode: mode || null
-    };
-  }
+  // Online has no place: a point or an address chosen before switching to it stays behind.
+  const location = $derived(
+    locationOf(place.location_mode === 'online' ? { location_mode: 'online' } : place)
+  );
+  const placeStatus = $derived.by(() => {
+    if (!location) return $t('offerings.review.placeNone');
+    const mode = {
+      online: $t('offerings.review.placeOnline'),
+      onsite: $t('offerings.review.placeOnsite'),
+      hybrid: $t('offerings.review.placeHybrid'),
+      unspecified: ''
+    }[location.location_mode];
+    const where = location.location_hint || (location.lat != null && $t('offerings.compose.locationSelected'));
+    return [mode, where].filter(Boolean).join(' · ');
+  });
 
   async function publish() {
     if (publishing || uploading || missing.length) return;
@@ -119,7 +138,7 @@
       quant: unlimited ? UNLIMITED : Number(quant),
       kindOf,
       ...(picId ? { picId } : coverUrl ? { coverUrl } : {}),
-      ...(location() ? { location: location() } : {}),
+      ...(location ? { location } : {}),
       ...(host === 'new' ? { newRikmaName: rikmaName.trim() } : {})
     }).catch((e) => ({ success: false, data: null, error: { message: e?.message } }));
 
@@ -163,7 +182,7 @@
       {/if}
     </header>
 
-    <div class="grid items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
+    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
       <!-- What the buyer sees: the same parts, in the same order, as /gift/<id> -->
       <section class="lg:col-start-2 lg:row-start-1" aria-labelledby="pdr-preview">
         <div class="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800">
@@ -258,23 +277,14 @@
           <p class="mt-1 text-xs text-gray-600 dark:text-gray-300">{$t('offerings.review.quantHelp')}</p>
         </div>
 
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="block">
-            <span class={label}>{$t('offerings.review.place')}</span>
-            <select bind:value={mode} class={input}>
-              <option value="">{$t('offerings.review.placeNone')}</option>
-              <option value="online">{$t('offerings.review.placeOnline')}</option>
-              <option value="onsite">{$t('offerings.review.placeOnsite')}</option>
-              <option value="hybrid">{$t('offerings.review.placeHybrid')}</option>
-            </select>
-          </label>
-          {#if mode !== 'online'}
-            <label class="block">
-              <span class={label}>{$t('offerings.review.placeHint')}</span>
-              <input type="text" dir="auto" maxlength="160" bind:value={hint} class={input} />
-            </label>
-          {/if}
-        </div>
+        <OptionRow icon={MapPin} title={$t('offerings.review.place')} status={placeStatus} bind:open={placeOpen}>
+          <LocationPicker
+            bind:value={place}
+            label={$t('offerings.compose.locationTitle')}
+            helper={$t('offerings.compose.locationHelper')}
+            height="280px"
+          />
+        </OptionRow>
 
         <fieldset>
           <legend class={label}>{$t('offerings.review.where')}</legend>
