@@ -319,7 +319,7 @@ function aiSource(ownProvider: string | null, modelId?: unknown): ChatAiSource {
   if (ownProvider) return { source: 'own', provider: ownProvider };
   // The platform's chain can end on another provider than it started on.
   const id = String(modelId ?? '').toLowerCase();
-  return { source: 'platform', provider: id.includes('gemini') ? 'Google Gemini' : id.includes('llama-3.3') ? 'Groq' : null };
+  return { source: 'platform', provider: id.includes('gemini') ? 'Google Gemini' : id.includes('gpt-oss') ? 'Groq' : null };
 }
 
 const lastTextOf = (messages: any[]): string =>
