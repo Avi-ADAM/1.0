@@ -223,9 +223,16 @@ export function createImportModelChain(apiKey?: string): ModelChain {
   return [...head, ...createModelChain(apiKey)];
 }
 
+/**
+ * The Groq model behind every platform fallback. Groq retires models: the one
+ * here before (llama-3.3-70b-versatile) stopped answering on 2026-08-16, so
+ * check https://console.groq.com/docs/deprecations when this tail goes quiet.
+ */
+export const GROQ_MODEL = 'openai/gpt-oss-120b';
+
 export function createGroqModel(
   apiKey?: string,
-  modelId: string = 'llama-3.3-70b-versatile'
+  modelId: string = GROQ_MODEL
 ) {
   const resolvedApiKey = resolveGroqApiKey(apiKey);
 
