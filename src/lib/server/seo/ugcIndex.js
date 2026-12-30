@@ -38,13 +38,12 @@ export const UGC_ROUTES = [
 
 /**
  * Documents written in one language on purpose, with no translation at all:
- * the agent guide (its audience is integrators, see its header), the terms of
- * service, and the Hebrew draft on what stays with the partners. A `?lang=fr`
- * variant of these is the same text in French chrome, so they get the same
- * treatment as untranslated member text: no alternates, and a language variant
- * is `noindex`.
+ * the agent guide (its audience is integrators, see its header) and the Hebrew
+ * draft on what stays with the partners. A `?lang=fr` variant of these is the
+ * same text in French chrome, so they get the same treatment as untranslated
+ * member text: no alternates, and a language variant is `noindex`.
  */
-export const SINGLE_LANGUAGE_ROUTES = ['/guid/ai', '/terms', '/what-stays-with-you'];
+export const SINGLE_LANGUAGE_ROUTES = ['/guid/ai', '/what-stays-with-you'];
 
 /** @param {string | null | undefined} routeId */
 export const isSingleLanguageRoute = (routeId) => !!routeId && SINGLE_LANGUAGE_ROUTES.includes(routeId);

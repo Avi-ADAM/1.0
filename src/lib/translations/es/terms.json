@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "Términos del servicio | 1lev1",
+    "description": "Términos del servicio de la plataforma 1lev1 y de su conector para asistentes de IA."
+  },
+  "hero": {
+    "eyebrow": "Términos del servicio de 1lev1",
+    "title": "Usa 1lev1 con cuidado y consentimiento mutuo",
+    "updated": "Última actualización: 30 de diciembre de 2026"
+  },
+  "service": {
+    "title": "El servicio",
+    "p1": "1lev1 es una plataforma para personas que crean, trabajan y comparten valor juntas mediante sociedades basadas en el consentimiento, llamadas rikmas. Estos términos se aplican al sitio web de 1lev1, sus aplicaciones, la API pública y el conector para asistentes de IA (MCP)."
+  },
+  "account": {
+    "title": "Tu cuenta y tu información",
+    "p1": "Mantén en privado los datos de acceso a tu cuenta y tus claves de API. Eres responsable de la actividad realizada a través de tu cuenta y de que la información que añades sea exacta y tengas derecho a compartirla. Puedes revocar una clave de API o desconectar un asistente de IA en cualquier momento en Ajustes."
+  },
+  "partners": {
+    "title": "Socios y consentimiento",
+    "p1": "Las horas de trabajo, las participaciones, las propuestas, los votos y los registros de reparto de ganancias pueden afectar a otros miembros de una rikma. Usa 1lev1 con honestidad y respeta el proceso de consentimiento en las decisiones compartidas. No uses el servicio para hacerte pasar por otra persona, falsear el trabajo, eludir el consentimiento de otro miembro o interferir en el acceso de otra persona."
+  },
+  "agents": {
+    "title": "Asistentes de IA y MCP",
+    "p1": "Cuando conectas un asistente de IA, puede actuar con los permisos de la cuenta y de la clave de API que le das. Revisa su trabajo antes de aprobar un cambio compartido. El conector está diseñado para preparar propuestas y llevar las decisiones compartidas importantes a las personas afectadas; no sustituye tu criterio ni ningún acuerdo entre socios."
+  },
+  "use": {
+    "title": "Uso aceptable",
+    "p1": "No uses 1lev1 para infringir la ley, hacer daño a personas, transmitir código malicioso, comprometer la seguridad, extraer datos de forma automatizada sin permiso o interrumpir el servicio. Podemos limitar o suspender el acceso que ponga en peligro a personas, al servicio o a sus usuarios.",
+    "p2": "Cualquiera puede informar sobre un contenido que incumpla estos términos. Quienes gestionan los avisos suelen escribir primero a quien lo publicó y proponer un cambio; puede responder en un plazo de 7 días y, si no hay respuesta, el contenido se oculta a los demás. El contenido que pone a alguien en peligro o expone datos privados puede ocultarse de inmediato, hasta 3 días, mientras se decide sobre él. El contenido denunciado se oculta, no se elimina. Quien lo publicó puede verlo y responder, y no se le dice quién informó.",
+    "p3": "Una IA también revisa automáticamente el contenido denunciado. Si encuentra contenido sexual, una amenaza contra alguien o datos privados de otra persona, oculta el contenido hasta que lo haya visto una persona. No puede eliminar nada, y solo una persona decide qué ocurre después."
+  },
+  "changes": {
+    "title": "Disponibilidad y cambios",
+    "p1": "Trabajamos para que 1lev1 esté disponible y sea preciso, pero el servicio se ofrece según disponibilidad y puede cambiar con el tiempo. Podemos actualizar estos términos; cuando lo hagamos, cambiará la fecha de arriba. Seguir usando el servicio después de una actualización significa que aceptas los términos actualizados en la medida en que la ley lo permita."
+  },
+  "contact": {
+    "title": "Contacto",
+    "emailBefore": "Puedes enviar preguntas, inquietudes o avisos a ",
+    "emailAfter": ".",
+    "privacyBefore": "El tratamiento que damos a la información personal se describe en la ",
+    "privacy": "Política de privacidad",
+    "privacyAfter": "."
+  }
+}

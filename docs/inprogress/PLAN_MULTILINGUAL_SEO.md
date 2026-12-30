@@ -249,7 +249,8 @@ hreflang; ב־sitemap alternates רק ל־35 הדפים הסטטיים.
 קיבלו כותרת ותיאור משלהם ב־7 השפות. `/guid/ai` ו־`/terms` הם מסמכים באנגלית בלבד
 בכוונה, ולכן לא תורגמו אלא סומנו חד־לשוניים (`SINGLE_LANGUAGE_ROUTES` ב־`ugcIndex.js`):
 בלי hreflang, וריאנט `?lang=` מקבל `noindex`, וב־sitemap בלי alternates. מול שרת
-הפיתוח כל הדפים עוברים כשהם נבקשים אחד־אחד.
+הפיתוח כל הדפים עוברים כשהם נבקשים אחד־אחד. **עדכון 2026-12-30:** `/terms` תורגם לכל
+השפות (`terms.json`) ויצא מ־`SINGLE_LANGUAGE_ROUTES`; יש לו hreflang ו־alternates ככל דף.
 
 **באג שנמצא ותוקן (2026-12-12) — תרגום שדלף בין בקשות מקבילות:** `$lib/translations`
 הוא מופע `sveltekit-i18n` אחד לכל הבקשות של התהליך. `locale.set()` לא מחליף אותו מיד:

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "Conditions d’utilisation | 1lev1",
+    "description": "Conditions d’utilisation de la plateforme 1lev1 et de son connecteur pour assistants IA."
+  },
+  "hero": {
+    "eyebrow": "Conditions d’utilisation de 1lev1",
+    "title": "Utiliser 1lev1 avec soin et consentement mutuel",
+    "updated": "Dernière mise à jour : 30 décembre 2026"
+  },
+  "service": {
+    "title": "Le service",
+    "p1": "1lev1 est une plateforme pour les personnes qui créent, travaillent et partagent de la valeur ensemble, au moyen de partenariats fondés sur le consentement, appelés rikmas. Ces conditions s’appliquent au site web de 1lev1, à ses applications, à l’API publique et au connecteur pour assistants IA (MCP)."
+  },
+  "account": {
+    "title": "Votre compte et vos informations",
+    "p1": "Gardez secrets vos identifiants de connexion et vos clés d’API. Vous êtes responsable de l’activité effectuée depuis votre compte ; vous devez aussi vous assurer que les informations que vous ajoutez sont exactes et que vous avez le droit de les partager. Vous pouvez révoquer une clé d’API ou déconnecter un assistant IA à tout moment dans les Paramètres."
+  },
+  "partners": {
+    "title": "Partenaires et consentement",
+    "p1": "Les heures de travail, les parts, les propositions, les votes et les registres de partage des bénéfices peuvent concerner d’autres membres d’une rikma. Utilisez 1lev1 honnêtement et respectez le processus de consentement pour les décisions communes. N’utilisez pas le service pour usurper l’identité de quelqu’un, présenter un travail de façon inexacte, contourner le consentement d’un autre membre ou entraver l’accès d’une autre personne."
+  },
+  "agents": {
+    "title": "Assistants IA et MCP",
+    "p1": "Quand vous connectez un assistant IA, il peut agir avec les autorisations du compte et de la clé d’API que vous lui donnez. Vérifiez son travail avant d’approuver un changement commun. Le connecteur est conçu pour préparer des propositions et transmettre les décisions communes importantes aux personnes concernées ; il ne remplace ni votre jugement ni aucun accord entre partenaires."
+  },
+  "use": {
+    "title": "Utilisation acceptable",
+    "p1": "N’utilisez pas 1lev1 pour enfreindre la loi, nuire à des personnes, transmettre du code malveillant, compromettre la sécurité, extraire des données automatiquement sans autorisation ou perturber le service. Nous pouvons limiter ou suspendre un accès qui menace des personnes, le service ou ses utilisateurs.",
+    "p2": "Tout le monde peut signaler un contenu qui enfreint ces conditions. Les personnes qui traitent les signalements écrivent en général d’abord à la personne qui l’a publié et lui proposent une modification ; elle peut répondre sous 7 jours et, sans réponse, le contenu est masqué pour les autres. Un contenu qui met quelqu’un en danger ou expose des informations privées peut être masqué immédiatement, jusqu’à 3 jours, le temps de prendre une décision. Un contenu signalé est masqué, pas supprimé. La personne qui l’a publié peut le voir et répondre, et on ne lui dit pas qui l’a signalé.",
+    "p3": "Un contenu signalé est aussi vérifié automatiquement par une IA. Si elle trouve un contenu sexuel, une menace envers quelqu’un ou les informations privées d’une autre personne, elle masque le contenu jusqu’à ce qu’une personne l’ait regardé. Elle ne peut rien supprimer, et seule une personne décide de la suite."
+  },
+  "changes": {
+    "title": "Disponibilité et modifications",
+    "p1": "Nous faisons en sorte que 1lev1 reste disponible et exact, mais le service est fourni selon sa disponibilité et peut évoluer avec le temps. Nous pouvons mettre à jour ces conditions ; la date ci-dessus changera alors. Continuer à utiliser le service après une mise à jour signifie que vous acceptez les conditions mises à jour, dans la mesure permise par la loi."
+  },
+  "contact": {
+    "title": "Contact",
+    "emailBefore": "Vous pouvez envoyer vos questions, préoccupations ou signalements à ",
+    "emailAfter": ".",
+    "privacyBefore": "Notre traitement des informations personnelles est décrit dans la ",
+    "privacy": "Politique de confidentialité",
+    "privacyAfter": "."
+  }
+}
