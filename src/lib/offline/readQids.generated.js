@@ -257,6 +257,7 @@ export const READ_QIDS = [
   "52GetUserById",
   "53GetPendingMeetings",
   "55CheckMeetingStatus",
+  "590rikmaNameKinds",
   "59GetMeetingDetails",
   "63CheckMeetingReadyStatus",
   "64getUserProjectList",
