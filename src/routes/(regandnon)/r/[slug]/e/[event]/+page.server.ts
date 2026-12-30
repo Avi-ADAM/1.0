@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { strapiClient } from '$lib/server/actions';
 import { resolveRikmaFromPath } from '$lib/server/apiPublic/rikmaPath.js';
 import { readRikmaIdentity } from '$lib/server/rikmaPublic/loadRikmaPage.js';
+import { isHeld } from '$lib/server/discovery/held.js';
 import { EVENT_SLUG_RE } from '$lib/events/validate';
 import { eventPath } from '$lib/events/model';
 import { canRegister, seatsLeft, takenBySession } from '$lib/events/sessions';
@@ -48,6 +49,8 @@ export const load: PageServerLoad = async ({ params, locals, fetch, url, cookies
 
   const isPublic = event.status === 'published' || event.status === 'closed';
   if (!isPublic && !isMember) error(404, 'Not found');
+  // Hidden by the check at publishing: its rikma still opens it (PLAN_PUBLISH_SCAN).
+  if (isHeld('rikmaEvent', event.id) && !isMember) error(404, 'Not found');
 
   const identity = await readRikmaIdentity(projectId);
   const taken = takenBySession(await loadSeats(run, event.id).catch(() => []));

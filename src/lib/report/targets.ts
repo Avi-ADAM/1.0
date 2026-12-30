@@ -8,6 +8,15 @@
 export const REPORTABLE = ['project', 'openMission', 'openMashaabim', 'matanot', 'user', 'ratson', 'maagad'] as const;
 export type ReportableType = (typeof REPORTABLE)[number];
 
+/** The shared catalog: templates and names that anyone picks from. Hidden by unpublishing the row. */
+export const CATALOG = ['mission', 'mashaabim', 'skill', 'tafkidim', 'workWay', 'vallue'] as const;
+export type CatalogType = (typeof CATALOG)[number];
+export const isCatalog = (v: unknown): v is CatalogType => CATALOG.includes(v as CatalogType);
+
+/** Everything that is checked when it is published (PLAN_PUBLISH_SCAN). Not all of it can be marked on a page. */
+export type ContentType = ReportableType | CatalogType | 'sp' | 'missionOffer' | 'rikmaEvent';
+export type ContentTarget = { type: ContentType; id: string };
+
 /** In the order they are offered: the two that cannot wait come first. */
 export const REASONS = ['danger', 'private', 'hurtful', 'misleading', 'spam', 'other'] as const;
 export type ReportReason = (typeof REASONS)[number];

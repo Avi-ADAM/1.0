@@ -10,8 +10,11 @@
 
   let { data } = $props();
 
-  // Shown once content reports are open (PLAN_REPORTS stage 3), and the AI's look at them while it is on.
-  const reports = $derived(data.contentReports ? (data.contentReview ? ['p2', 'p3'] : ['p2']) : []);
+  // Shown once content reports are open (PLAN_REPORTS stage 3), the AI's look at them while it is on, and its look at
+  // what was just published (PLAN_PUBLISH_SCAN) while that is on.
+  const reports = $derived(
+    data.contentReports ? ['p2', ...(data.contentReview ? ['p3'] : []), ...(data.publishScan ? ['p4'] : [])] : []
+  );
 
   const SECTIONS = $derived([
     { id: 'service', body: ['p1'] },

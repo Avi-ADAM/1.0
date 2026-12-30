@@ -90,7 +90,16 @@
       "matanot": "产品",
       "user": "个人资料",
       "ratson": "愿望",
-      "maagad": "拼团"
+      "maagad": "拼团",
+      "mission": "任务模板",
+      "mashaabim": "资源模板",
+      "skill": "技能",
+      "tafkidim": "角色",
+      "workWay": "工作方式",
+      "vallue": "价值观",
+      "sp": "成员的资源",
+      "missionOffer": "工作提议",
+      "rikmaEvent": "活动"
     },
     "reason": {
       "danger": "危及他人或威胁",
@@ -104,7 +113,13 @@
       "sexual": "色情内容",
       "threat": "威胁或号召伤害他人",
       "exposed": "他人的隐私信息",
-      "refused": "AI 服务拒绝处理的内容"
+      "refused": "AI 服务拒绝处理的内容",
+      "illegal": "提供违法事物",
+      "hate": "仇恨或煽动",
+      "scam": "疑似欺诈或冒充",
+      "abuse": "攻击特定的人",
+      "spam": "无关的广告",
+      "other": "其他不适合所有人看到的内容"
     }
   }
 }

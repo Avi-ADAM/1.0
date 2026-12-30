@@ -25,20 +25,22 @@ async function awaitapi(userId, lang, tok, fetch) {
 // Public storefront (PLAN_USER_OFFERINGS §4.5 / M7): the user's
 // customer-facing offerings — products, resources offered for sale, and
 // priced mission offers. Non-fatal: the page renders without it.
-async function fetchStorefront(userId, tok, fetch) {
+async function fetchStorefront(userId, viewer, fetch) {
   // Always read via the service token: this is public storefront data, and
   // logged-in viewers' JWTs may lack find permission on newer collections.
   try {
     const res = await sendToSer({ uid: String(userId) }, '268getUserStorefront', null, null, true, fetch);
     const d = res?.data ?? {};
+    // Whoever owns it still sees what is hidden from the others.
+    const shown = (/** @type {string} */ type, /** @type {any[]} */ list) => (String(viewer) === String(userId) ? list : withoutHeld(type, list));
     return {
-      resources: (d.sps?.data ?? []).filter(
+      resources: shown('sp', d.sps?.data ?? []).filter(
         (s) =>
           s.attributes?.matanot?.data &&
           !s.attributes.matanot.data.attributes?.archived &&
           !isHeld('matanot', s.attributes.matanot.data.id)
       ),
-      missionOffers: d.missionOffers?.data ?? [],
+      missionOffers: shown('missionOffer', d.missionOffers?.data ?? []),
       products: withoutHeld('matanot', /** @type {any[]} */ (d.matanots?.data ?? [])).filter((m) => !m.attributes?.sp?.data),
       // What the rikmas they are a member of sell — a member is their
       // rikmas' storefront too, not only their own.
@@ -59,6 +61,8 @@ export const load = async ({ locals, params, fetch, depends }) => {
 
   let isRegisteredUser = tok != false;
   const userData = await awaitapi(userId, lang, tok, fetch);
+  const sps = userData?.attributes?.sps;
+  if (sps?.data && String(uid) !== String(userId)) sps.data = withoutHeld('sp', sps.data);
   return {
     userId,
     lang,
@@ -70,6 +74,6 @@ export const load = async ({ locals, params, fetch, depends }) => {
       { source: userData, names: (userData?.attributes?.sps?.data ?? []).map((s) => s.attributes?.name ?? '') },
       lang, fetch),
     isRegisteredUser,
-    storefront: await fetchStorefront(userId, tok, fetch),
+    storefront: await fetchStorefront(userId, uid, fetch),
   };
 };

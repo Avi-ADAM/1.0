@@ -139,6 +139,7 @@
 | מסמך | מה נשאר |
 | - | - |
 | [PLAN_REPORTS](./inprogress/PLAN_REPORTS.md) | דיווח על שגיאה בנוי: הודעה שקופצת, חלון מהבוט, רצף מהדפדפן ושורות השרת, ודף טיפול. דיווח על תוכן ציבורי כתוב וסגור מאחורי `CONTENT_REPORTS`, עם סקירת AI שמסתירה תוכן חמור עד שאדם בודק. נשאר תוכן פנימי (שלב 4) |
+| [PLAN_PUBLISH_SCAN](./inprogress/PLAN_PUBLISH_SCAN.md) | סריקת AI של כל תוכן ציבורי מיד אחרי שהתפרסם: חמור מוסתר ומי שפרסם מקבל הסבר, ספק נשאר והצוות מקבל הודעה. בנוי, ממתין ל-deploy ולניסיון מול Groq אמיתי. דורש `CONTENT_REPORTS` ו-`REPORT_AI_KEY` |
 | [PLAN_SECURITY_BASELINE](./inprogress/PLAN_SECURITY_BASELINE.md) | פערים מול ISO/IEC 27001. שלב 0 ושלב 1 בוצעו חלקית |
 | **[PLAN_OWN_DATA_LAYER](./inprogress/PLAN_OWN_DATA_LAYER.md)** | יציאה מסטראפי למנוע משלנו, SQL במכשיר, והתחברות. שלב 0 (מצב צל לקריאות) רץ בפרודקשן מ-2026-12-23; הקריאות, הכתיבות, ההתחברות והעותק שבמכשיר בנויים מאחורי מתגים וממתינים ל-deploy |
 | [PLAN_STRAPI5_UPGRADE](./inprogress/PLAN_STRAPI5_UPGRADE.md) | **הוחלף** על ידי PLAN_OWN_DATA_LAYER. נשאר כתוכנית חלופית. P0 (4.26.2) הושלם |

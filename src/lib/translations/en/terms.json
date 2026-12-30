@@ -28,7 +28,8 @@
     "title": "Acceptable use",
     "p1": "Do not use 1lev1 to break the law, harm people, transmit malicious code, compromise security, scrape data without permission, or disrupt the service. We may limit or suspend access that threatens people, the service or its users.",
     "p2": "Anyone can report content that breaks these terms. The people who handle reports usually write to whoever published it first and suggest a change; they may answer within 7 days, and without an answer the content is hidden from others. Content that puts someone in danger or exposes private details may be hidden at once, for up to 3 days while it is decided on. Reported content is hidden, not deleted. Whoever published it can see it and answer, and is not told who reported it.",
-    "p3": "Reported content is also checked automatically by an AI. If it finds sexual content, a threat to someone or another person's private details, it hides the content until a person has looked at it. It cannot delete anything, and only a person decides what happens next."
+    "p3": "Reported content is also checked automatically by an AI. If it finds sexual content, a threat to someone or another person's private details, it hides the content until a person has looked at it. It cannot delete anything, and only a person decides what happens next.",
+    "p4": "Content that everyone can see is also checked by an AI right after it is published or changed. Severe content, such as sexual content, threats, exposed private details, hatred or offers of something illegal, is hidden at once. Whoever published it is told why and can answer, and a person looks at it, usually within two days, and decides. Where the AI is only in doubt, the content stays shown until a person has looked at it."
   },
   "changes": {
     "title": "Availability and changes",

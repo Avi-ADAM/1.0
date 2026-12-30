@@ -58,7 +58,9 @@
       "silence": "Pasó el plazo sin respuesta y se ocultó",
       "holdEnded": "Pasó el plazo sin decisión y volvió a mostrarse",
       "aiHold": "La revisión con IA ocultó el contenido. Lo que encontró:",
-      "aiClear": "La revisión con IA no encontró nada grave"
+      "aiClear": "La revisión con IA no encontró nada grave",
+      "scanHold": "La revisión con IA al publicar ocultó el contenido. Lo que encontró:",
+      "scanDoubt": "La revisión con IA al publicar tuvo dudas, y el contenido sigue visible. Lo que encontró:"
     },
     "do": {
       "talk": "Enviar una propuesta",
@@ -73,6 +75,7 @@
       "changed": "Algo cambió mientras tanto. Actualiza la página",
       "failed": "No se guardó. Puedes intentarlo de nuevo"
     },
-    "aiWaits": "Oculto automáticamente, a la espera de que decida una persona"
+    "aiWaits": "Oculto automáticamente, a la espera de que decida una persona",
+    "byScan": "Revisión con IA al publicar"
   }
 }

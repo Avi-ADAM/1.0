@@ -9,18 +9,21 @@
  * content, and nothing in this file touches them.
  */
 import { createHash } from 'node:crypto';
-import type { ReportReason, ReportTarget } from '$lib/report/targets.js';
+import { isCatalog, type CatalogType, type ContentTarget, type ReportReason, type ReportTarget } from '$lib/report/targets.js';
 import { forgetHeldAge } from '$lib/server/discovery/held.js';
-import { readItem, type ItemCopy, type Run } from './items.js';
-import type { Finding, Look, Severe } from './review.js';
+import { pageOf, readItem, type ItemCopy, type Run } from './items.js';
+import type { Finding, Kind, Look, Scan, Severe } from './review.js';
 
 /** D-R3. */
 export const ANSWER_DAYS = 7;
 export const HOLD_DAYS = 3;
 const DAY = 86_400_000;
 
-/** `by`: a member's id, `clock`, or `ai`. A line of the AI says what it found, and in which words (`seen`). */
-export type LogLine = { at: string; by: string; did: string; words?: string; found?: Severe; seen?: string };
+/**
+ * `by`: a member's id, `clock`, or `ai`. A line of the AI says what it found, and in which words
+ * (`seen`); one of the check at publishing says also why, as it is told to the authors.
+ */
+export type LogLine = { at: string; by: string; did: string; words?: string; found?: Severe | Kind; seen?: string; why?: string };
 export type CaseFields = {
   itemType: string;
   itemId: string;
@@ -48,7 +51,7 @@ type Patch = Partial<CaseFields>;
 export const DECISIONS = ['hold', 'talk', 'fine', 'changed', 'hide'] as const;
 export type Decision = (typeof DECISIONS)[number];
 /** What the people behind the content are told. */
-export type AuthorNews = 'talk' | 'held' | 'checked' | 'hidden' | 'released';
+export type AuthorNews = 'talk' | 'held' | 'checked' | 'scanned' | 'hidden' | 'released';
 
 const plus = (now: Date, days: number) => new Date(now.getTime() + days * DAY).toISOString();
 const later = (a: string, b?: string | null) => (b && Date.parse(b) > Date.parse(a) ? b : a);
@@ -118,7 +121,11 @@ export function afterLook(c: CaseFields, found: Finding, seen: string, now: Date
 
 /** Hidden by the AI, and nobody has decided yet. */
 export const waitsForPerson = (c: CaseFields): boolean => c.held === true && !c.heldUntil && c.status !== 'closed';
-export const foundBy = (c: CaseFields): Severe | null => (c.log ?? []).findLast((l) => l.did === 'aiHold')?.found ?? null;
+/** The line of the AI that hid it: after a report (`aiHold`), or when it was published (`scanHold`). */
+export const hiddenByAi = (c: CaseFields): LogLine | null => (c.log ?? []).findLast((l) => l.did === 'aiHold' || l.did === 'scanHold') ?? null;
+export const foundBy = (c: CaseFields) => hiddenByAi(c)?.found ?? null;
+/** Nobody reported it: the check at publishing opened the case. */
+export const openedByScan = (c: CaseFields): boolean => /^scan/.test(c.log?.[0]?.did ?? '');
 
 /** The authors' answer. Also after it was hidden: hiding is not the end of the conversation. */
 export function answer(c: CaseFields, by: string, words: string, now: Date): Patch | null {
@@ -158,9 +165,27 @@ export async function readCase(id: string, run: Run): Promise<CaseRow | null> {
 export const listCases = async (run: Run, limit = 100): Promise<CaseRow[]> => rowsOf(await run('contentReportCases', { limit }));
 export const joinedTo = async (id: string, run: Run): Promise<CaseRow[]> => rowsOf(await run('contentReportJoined', { caseId: id }));
 
-export async function save(id: string, patch: Patch, run: Run): Promise<void> {
+const SHOW: Record<CatalogType, string> = {
+  mission: 'contentShowMission',
+  mashaabim: 'contentShowMashaabim',
+  skill: 'contentShowSkill',
+  tafkidim: 'contentShowTafkidim',
+  workWay: 'contentShowWorkWay',
+  vallue: 'contentShowVallue'
+};
+/**
+ * The catalog is read in many places, some of them straight from a browser, so its rows are
+ * unpublished rather than left out of each list as everything else is.
+ */
+async function showInCatalog(type: string, id: string, shown: boolean, run: Run): Promise<void> {
+  if (isCatalog(type)) await run(SHOW[type], { id, at: shown ? new Date().toISOString() : null });
+}
+
+export async function save({ id, attributes: c }: CaseRow, patch: Patch, run: Run): Promise<void> {
   await run('contentReportUpdate', { id, data: patch });
-  if ('held' in patch) forgetHeldAge();
+  if (!('held' in patch)) return;
+  forgetHeldAge();
+  if (patch.held !== (c.held === true)) await showInCatalog(c.itemType, c.itemId, !patch.held, run);
 }
 
 export type NewContentReport = {
@@ -212,7 +237,7 @@ export type Tell = {
 export async function act(row: CaseRow, did: Decision, by: string, words: string, run: Run, tell: Tell, now = new Date()): Promise<boolean> {
   const next = decide(row.attributes, did, by, words, now);
   if (!next) return false;
-  await save(row.id, next.patch, run);
+  await save(row, next.patch, run);
   const after: CaseRow = { id: row.id, attributes: { ...row.attributes, ...next.patch } };
   if (next.news) await tell.authors(after, next.news);
   if (after.attributes.status === 'closed') await tell.reporters(after);
@@ -233,10 +258,94 @@ export async function firstLook(caseId: string, copy: ItemCopy, look: Look, run:
   const fresh = found && (await readCase(caseId, run));
   const next = fresh && afterLook(fresh.attributes, found, seen, now());
   if (!next) return false;
-  await save(caseId, next.patch, run);
+  await save(fresh, next.patch, run);
   if (!next.news) return false;
   await tell.authors({ id: caseId, attributes: { ...fresh.attributes, ...next.patch } }, next.news);
   return true;
+}
+
+/** How a person would have put it, so that the desk sorts the two kinds of case together. */
+const REASON_OF: Record<Kind, ReportReason> = {
+  sexual: 'other',
+  threat: 'danger',
+  exposed: 'private',
+  illegal: 'other',
+  hate: 'hurtful',
+  abuse: 'hurtful',
+  scam: 'misleading',
+  spam: 'spam',
+  other: 'other'
+};
+
+const casesOf = async ({ type, id }: ContentTarget, run: Run) => rowsOf(await run('contentReportItemCases', { itemType: type, itemId: id }));
+
+/** Already looked at, or hidden already: there a person decides, and not another look. */
+export const settledBefore = async (target: ContentTarget, copy: ItemCopy, run: Run): Promise<boolean> =>
+  (await casesOf(target, run)).some(({ attributes: c }) => c.held === true || alreadySeen(c, seenAs(copy)));
+
+/**
+ * What the check at publishing found → a case, or a line in the one that is open. Severe is hidden
+ * until a person decides, and the authors are told why; a doubt stays shown, and only the team
+ * hears of it. `hidden: false` beside something severe: it could not be hidden.
+ */
+export async function fileScan(
+  target: ContentTarget,
+  item: { copy: ItemCopy; authors: string[] },
+  said: Scan,
+  lang: string,
+  run: Run,
+  tell: Tell,
+  now = new Date()
+): Promise<{ id: string; hidden: boolean } | null> {
+  if (said.verdict === 'clear' || !said.kind) return null;
+  // Read again: a person may have reported it, or decided, while it was being read.
+  const open = (await casesOf(target, run)).find(({ attributes: c }) => c.status !== 'closed' || c.held);
+  if (open?.attributes.held) return null;
+  const severe = said.verdict === 'severe';
+  const line: LogLine = { at: now.toISOString(), by: 'ai', did: severe ? 'scanHold' : 'scanDoubt', found: said.kind, seen: seenAs(item.copy), ...(said.why ? { why: said.why } : {}) };
+
+  let row: CaseRow;
+  let hidden = severe;
+  const hide = async (job: () => Promise<void>) => {
+    try {
+      await job();
+    } catch (e) {
+      console.error('[publish scan] found, and not hidden', e);
+      hidden = false;
+    }
+  };
+  if (open) {
+    const patch: Patch = { ...(severe ? { held: true, heldUntil: null } : {}), log: logged(open.attributes, line) };
+    row = { id: open.id, attributes: { ...open.attributes, ...patch } };
+    await hide(() => save(open, patch, run));
+  } else {
+    const data: CaseFields = {
+      itemType: target.type,
+      itemId: target.id,
+      caseId: null,
+      reason: REASON_OF[said.kind],
+      words: null,
+      inImage: false,
+      page: pageOf(target.type, target.id),
+      lang,
+      copy: item.copy,
+      authors: item.authors,
+      reporterId: null,
+      wantsReply: false,
+      status: 'new',
+      held: severe,
+      log: [line]
+    };
+    const id = (await run('contentReportCreate', { data }))?.data?.createContentReport?.data?.id;
+    if (id == null) throw new Error('what was found was not saved');
+    row = { id: String(id), attributes: data };
+    if (severe) {
+      forgetHeldAge();
+      await hide(() => showInCatalog(target.type, target.id, false, run));
+    }
+  }
+  if (hidden) await tell.authors(row, 'scanned');
+  return { id: row.id, hidden };
 }
 
 /** What the AI hid and nobody has looked at for a day. Said once a day, so it is not forgotten there. */
@@ -244,7 +353,7 @@ let remindedAt = 0;
 export async function remindOfWaiting(run: Run, tellTeam: (text: string) => Promise<void>, now = new Date()): Promise<number> {
   if (now.getTime() - remindedAt < DAY) return 0;
   const waiting = rowsOf(await run('contentReportsWaiting', {})).filter(({ attributes: c }) => {
-    const hidden = (c.log ?? []).findLast((l) => l.did === 'aiHold');
+    const hidden = hiddenByAi(c);
     return waitsForPerson(c) && !!hidden && now.getTime() - Date.parse(hidden.at) >= DAY;
   });
   if (!waiting.length) return 0;
@@ -262,7 +371,7 @@ export async function contentUpkeep(run: Run, tell: Tell, now = new Date()): Pro
   for (const row of rowsOf(await run('contentReportsDue', { now: now.toISOString() }))) {
     const next = clock(row.attributes, now);
     if (!next) continue;
-    await save(row.id, next.patch, run);
+    await save(row, next.patch, run);
     const after: CaseRow = { id: row.id, attributes: { ...row.attributes, ...next.patch } };
     await tell.authors(after, next.news);
     if (after.attributes.status === 'closed') await tell.reporters(after);

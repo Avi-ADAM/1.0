@@ -90,7 +90,16 @@
       "matanot": "producto",
       "user": "perfil",
       "ratson": "deseo",
-      "maagad": "grupo"
+      "maagad": "grupo",
+      "mission": "plantilla de misión",
+      "mashaabim": "plantilla de recurso",
+      "skill": "habilidad",
+      "tafkidim": "rol",
+      "workWay": "forma de trabajo",
+      "vallue": "valor",
+      "sp": "recurso de un miembro",
+      "missionOffer": "oferta de trabajo",
+      "rikmaEvent": "evento"
     },
     "reason": {
       "danger": "Peligro para alguien o amenaza",
@@ -104,7 +113,13 @@
       "sexual": "contenido sexual",
       "threat": "una amenaza o un llamado a hacer daño a alguien",
       "exposed": "datos privados de otra persona",
-      "refused": "contenido que el servicio de IA se niega a procesar"
+      "refused": "contenido que el servicio de IA se niega a procesar",
+      "illegal": "una oferta de algo ilegal",
+      "hate": "odio o incitación",
+      "scam": "posible fraude o suplantación",
+      "abuse": "un ataque a una persona concreta",
+      "spam": "publicidad ajena al sitio",
+      "other": "otra cosa que no es para todos"
     }
   }
 }

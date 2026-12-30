@@ -1,12 +1,14 @@
 /** One content report, and what can be decided about it (docs/inprogress/PLAN_REPORTS.md §6.2). */
 import { error, fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import type { ContentType } from '$lib/report/targets.js';
 import { log } from '$lib/server/log.js';
 import { strapiClient } from '$lib/server/actions/index.js';
 import { handlerIds, mayHandleReports } from '$lib/server/report/access';
-import { act, canHide, canKeepHidden, canTalk, DECISIONS, joinedTo, mayDecide, readCase, waitsForPerson, type Decision } from '$lib/server/report/content';
+import { act, canHide, canKeepHidden, canTalk, DECISIONS, joinedTo, mayDecide, openedByScan, readCase, waitsForPerson, type Decision } from '$lib/server/report/content';
 import { pageOf } from '$lib/server/report/items';
 import { contentReportsOpen } from '$lib/server/report/open';
+import { scanSoon } from '$lib/server/report/published';
 import { senders, teller } from '$lib/server/report/tell';
 
 type Event = { params: { id: string }; locals: App.Locals; cookies: import('@sveltejs/kit').Cookies; fetch: typeof fetch };
@@ -51,6 +53,7 @@ export const load: PageServerLoad = async (event) => {
       words: r.words ?? '',
       inImage: r.inImage === true,
       by: r.reporterId ?? '',
+      scan: openedByScan(r),
       at: r.createdAt ?? '',
       // The words as they were when each report was sent, where they changed since the first.
       changed: r.copy && c.copy && r.copy.text !== c.copy.text ? r.copy.text : ''
@@ -73,6 +76,9 @@ export const actions: Actions = {
       console.error('[content report] decision not written', e);
       return fail(502, { problem: 'failed' });
     }
+    // Shown again, maybe not with the words that were decided about: only what changed since is read.
+    const { itemType, itemId } = row.attributes;
+    if ((did === 'fine' || did === 'changed') && canHide(row.attributes)) scanSoon({ type: itemType as ContentType, id: itemId }, null, event.fetch);
     log.info('content report decided', { reportId: row.id, userId: uid, did });
     return { done: did };
   }

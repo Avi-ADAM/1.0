@@ -67,32 +67,60 @@ export const contentReportQids = {
 
   // ── The reported thing itself, one light read per kind ────────────────────
   'reportItemProject': `query ReportItemProject($id: ID!) {
-    project(id: $id) { data { id attributes { projectName publicDescription profilePic { data { attributes { url } } } ${OWNERS} } } }
+    project(id: $id) { data { id attributes { projectName publicDescription linkToWebsite fblink twiterlink discordlink githublink profilePic { data { attributes { url } } } ${OWNERS} } } }
   }`,
   'reportItemOpenMission': `query ReportItemOpenMission($id: ID!) {
     openMission(id: $id) { data { id attributes {
-      name descrip hearotMeyuchadot project { data { id attributes { ${OWNERS} } } } ratson { data { id attributes { ${ASKED_BY} } } }
+      name descrip hearotMeyuchadot publicklinks archived lifecycle source project { data { id attributes { ${OWNERS} } } } ratson { data { id attributes { ${ASKED_BY} } } }
     } } }
   }`,
   'reportItemOpenMashaabim': `query ReportItemOpenMashaabim($id: ID!) {
     openMashaabim(id: $id) { data { id attributes {
-      name descrip spnot project { data { id attributes { ${OWNERS} } } } ratson { data { id attributes { ${ASKED_BY} } } }
+      name descrip spnot linkto archived lifecycle source project { data { id attributes { ${OWNERS} } } } ratson { data { id attributes { ${ASKED_BY} } } }
     } } }
   }`,
   'reportItemMatanot': `query ReportItemMatanot($id: ID!) {
     matanot(id: $id) { data { id attributes {
-      name desc pic { data { attributes { url } } } owner_user { data { id } } projectcreates { data { id attributes { ${OWNERS} } } }
+      name desc archived lifecycle hideFromDiscovery pic { data { attributes { url } } } owner_user { data { id } } projectcreates { data { id attributes { ${OWNERS} } } }
     } } }
   }`,
   'reportItemUser': `query ReportItemUser($id: ID!) {
     usersPermissionsUser(id: $id) { data { id attributes { username bio profilePic { data { attributes { url } } } } } }
   }`,
   'reportItemRatson': `query ReportItemRatson($id: ID!) {
-    ratson(id: $id) { data { id attributes { name desc longDes access_mode status_ratson ${ASKED_BY} } } }
+    ratson(id: $id) { data { id attributes { name desc longDes link access_mode status_ratson ${ASKED_BY} } } }
   }`,
   'reportItemMaagad': `query ReportItemMaagad($id: ID!) {
     maagad(id: $id) { data { id attributes { name canonical_desc } } }
   }`,
+  // Published with no page to report it from; read when it is published (PLAN_PUBLISH_SCAN).
+  'reportItemMission': `query ReportItemMission($id: ID!) { mission(id: $id) { data { id attributes { missionName descrip } } } }`,
+  'reportItemMashaabim': `query ReportItemMashaabim($id: ID!) { mashaabim(id: $id) { data { id attributes { name descrip linkto } } } }`,
+  'reportItemSkill': `query ReportItemSkill($id: ID!) { skill(id: $id) { data { id attributes { skillName descrip } } } }`,
+  'reportItemTafkidim': `query ReportItemTafkidim($id: ID!) { tafkidim(id: $id) { data { id attributes { roleDescription descrip } } } }`,
+  'reportItemWorkWay': `query ReportItemWorkWay($id: ID!) { workWay(id: $id) { data { id attributes { workWayName } } } }`,
+  'reportItemVallue': `query ReportItemVallue($id: ID!) { vallue(id: $id) { data { id attributes { valueName descrip } } } }`,
+  'reportItemSp': `query ReportItemSp($id: ID!) {
+    sp(id: $id) { data { id attributes { name descrip linkto archived users_permissions_user { data { id } } } } }
+  }`,
+  'reportItemMissionOffer': `query ReportItemMissionOffer($id: ID!) {
+    missionOffer(id: $id) { data { id attributes { name descrip archived active users_permissions_user { data { id } } } } }
+  }`,
+  'reportItemRikmaEvent': `query ReportItemRikmaEvent($id: ID!) {
+    rikmaEvent(id: $id) { data { id attributes {
+      title tagline description outcomes audience status lifecycle agenda { title desc } faq { q a }
+      cover { data { attributes { url } } } project { data { id attributes { ${OWNERS} } } }
+    } } }
+  }`,
+
+  // A row of the shared catalog is hidden by unpublishing it ($at: null), and comes back with a date.
+  'contentShowMission': `mutation ContentShowMission($id: ID!, $at: DateTime) { updateMission(id: $id, data: { publishedAt: $at }) { data { id } } }`,
+  'contentShowMashaabim': `mutation ContentShowMashaabim($id: ID!, $at: DateTime) { updateMashaabim(id: $id, data: { publishedAt: $at }) { data { id } } }`,
+  'contentShowSkill': `mutation ContentShowSkill($id: ID!, $at: DateTime) { updateSkill(id: $id, data: { publishedAt: $at }) { data { id } } }`,
+  'contentShowTafkidim': `mutation ContentShowTafkidim($id: ID!, $at: DateTime) { updateTafkidim(id: $id, data: { publishedAt: $at }) { data { id } } }`,
+  'contentShowWorkWay': `mutation ContentShowWorkWay($id: ID!, $at: DateTime) { updateWorkWay(id: $id, data: { publishedAt: $at }) { data { id } } }`,
+  'contentShowVallue': `mutation ContentShowVallue($id: ID!, $at: DateTime) { updateVallue(id: $id, data: { publishedAt: $at }) { data { id } } }`,
+
   // Who a note about their content goes to. The address is used and never shown.
   'reportMailbox': `query ReportMailbox($ids: [ID]!) {
     usersPermissionsUsers(filters: { id: { in: $ids } }, pagination: { limit: 100 }) {

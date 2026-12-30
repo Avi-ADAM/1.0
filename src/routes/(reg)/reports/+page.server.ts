@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { strapiClient } from '$lib/server/actions/index.js';
 import { mayHandleReports } from '$lib/server/report/access';
-import { listCases, waitsForPerson } from '$lib/server/report/content';
+import { listCases, openedByScan, waitsForPerson } from '$lib/server/report/content';
 import { contentReportsOpen } from '$lib/server/report/open';
 
 export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
@@ -24,6 +24,7 @@ export const load: PageServerLoad = async ({ locals, cookies, fetch }) => {
         outcome: c.outcome ?? null,
         held: c.held === true,
         waits: waitsForPerson(c),
+        scan: openedByScan(c),
         at: c.createdAt ?? ''
       }))
       .sort((a, b) => a.rank - b.rank),

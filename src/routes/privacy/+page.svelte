@@ -26,8 +26,8 @@
   /** Each section: its key, how many list items, and which paragraphs come before / after the list. */
   const SECTIONS = $derived([
     { id: 'who', before: ['p1', 'p2'] },
-    // The eighth is about content reports and the ninth about the AI's look at them, so each is here once it is open.
-    { id: 'collect', items: data.contentReview ? 9 : data.contentReports ? 8 : 7 },
+    // The eighth is about content reports, the ninth about the AI's look at them and the tenth about its look at what is published, so each is here once it is open.
+    { id: 'collect', items: data.publishScan ? 10 : data.contentReview ? 9 : data.contentReports ? 8 : 7 },
     { id: 'agents', before: ['p1'], items: 5, after: ['p2'] },
     // The Chrome Web Store listing of extensions/chrome-timer links here (#extension).
     { id: 'extension', before: ['p1'], items: 4, after: ['p2'] },

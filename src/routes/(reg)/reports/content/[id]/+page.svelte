@@ -43,7 +43,7 @@
       <li>
         <strong>{$t(`report.content.reason.${one.reason}`)}</strong>
         <span class="meta">
-          #{one.id} · {when(one.at)} · {one.by ? $t('reportDesk.member', { id: one.by }) : $t('reportDesk.guest')}
+          #{one.id} · {when(one.at)} · {one.scan ? $t('reportDesk.content.byScan') : one.by ? $t('reportDesk.member', { id: one.by }) : $t('reportDesk.guest')}
           {#if one.inImage}· {$t('report.content.inImage')}{/if}
         </span>
         {#if one.words}<p class="words" dir="auto">{one.words}</p>{/if}
@@ -65,6 +65,7 @@
           <span class="meta">{when(line.at)}{#if line.by !== 'clock' && line.by !== 'ai'}&nbsp;· {$t('reportDesk.member', { id: line.by })}{/if}</span>
           {$t(`reportDesk.content.did.${line.did}`)}
           {#if line.found}{$t(`report.content.found.${line.found}`)}{/if}
+          {#if line.why}<p class="words" dir="auto">{line.why}</p>{/if}
           {#if line.words}<p class="words" dir="auto">{line.words}</p>{/if}
         </li>
       {/each}

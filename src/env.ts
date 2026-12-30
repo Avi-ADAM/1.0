@@ -67,6 +67,8 @@ const PRIVATE = [
   'AMANA_AI_DAILY', 'AMANA_AI_KEY', 'AMANA_AI_MODEL', 'AMANA_BASE', 'AMANA_SECRET',
   // The AI's first look at reported content (PLAN_REPORTS §11): none without the key, which must be of a paid project
   'REPORT_AI_DAILY', 'REPORT_AI_KEY', 'REPORT_AI_MODEL',
+  // PUBLISH_SCAN=off: what is published is not checked, only what is reported (PLAN_PUBLISH_SCAN)
+  'PUBLISH_SCAN',
   // Feature switches and downloads
   'ANDROID_DOWNLOAD_URL', 'CONTENT_REPORTS', 'COVER_FIRST', 'DESKTOP_RELEASE_MANIFEST_URL', 'GROUP_BUYERS', 'MISSION_HEADCOUNT', 'RESOURCE_BOOKINGS',
   'SHIFTS', 'WORLDWIDE_AGREEMENT'

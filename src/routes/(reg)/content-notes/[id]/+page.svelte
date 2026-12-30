@@ -17,6 +17,8 @@
       {$t('contentNote.state.over')}
     {:else if n.held && n.heldUntil}
       {$t('contentNote.state.held', { date: day(n.heldUntil) })}
+    {:else if n.checked && n.scanned}
+      {$t('contentNote.state.scanned')} <strong>{$t(`report.content.found.${n.checked}`)}</strong>
     {:else if n.checked}
       {$t('contentNote.state.checked')} {$t(`report.content.found.${n.checked}`)}
     {:else if n.held}
@@ -31,7 +33,8 @@
     {#if n.text}<p class="words" dir="auto">{n.text}</p>{/if}
     {#if n.page}<p><a href={n.page}>{$t('contentNote.toPage')}</a></p>{/if}
   </article>
-  <p>{$t('contentNote.reason')} <strong>{$t(`report.content.reason.${n.reason}`)}</strong></p>
+  {#if n.why}<p>{$t('contentNote.why')} <strong dir="auto">{n.why}</strong></p>{/if}
+  {#if !n.scanned}<p>{$t('contentNote.reason')} <strong>{$t(`report.content.reason.${n.reason}`)}</strong></p>{/if}
 
   {#each n.talk as said, i (i)}
     <blockquote class:mine={said.mine}>

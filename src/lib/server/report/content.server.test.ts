@@ -234,7 +234,7 @@ describe('the messages', () => {
   const row = { id: '4', attributes: { ...base, copy: { name: 'A chair', text: 'the bad words', image: '', at: '' }, status: 'closed', outcome: 'hidden', reporterId: '12', wantsReply: true, answerUntil: inDays(7) } } as any;
 
   it('exist in every language, name the thing, and quote nothing', () => {
-    for (const [who, what] of [['author', 'talk'], ['author', 'held'], ['author', 'checked'], ['author', 'hidden'], ['author', 'released'], ['reporter', 'fine'], ['reporter', 'changed'], ['reporter', 'hidden']] as const) {
+    for (const [who, what] of [['author', 'talk'], ['author', 'held'], ['author', 'checked'], ['author', 'scanned'], ['author', 'hidden'], ['author', 'released'], ['reporter', 'fine'], ['reporter', 'changed'], ['reporter', 'hidden']] as const) {
       const note = noteFor(who, what, row);
       for (const lang of ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi']) {
         const said = (note.body as any)[lang] as string;

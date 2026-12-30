@@ -58,7 +58,9 @@
       "silence": "Le délai est passé sans réponse, le contenu a été masqué",
       "holdEnded": "Le délai est passé sans décision, le contenu est revenu",
       "aiHold": "La vérification par IA a masqué le contenu. Ce qu’elle a trouvé :",
-      "aiClear": "La vérification par IA n’a rien trouvé de grave"
+      "aiClear": "La vérification par IA n’a rien trouvé de grave",
+      "scanHold": "La vérification par IA à la publication a masqué le contenu. Ce qu’elle a trouvé :",
+      "scanDoubt": "La vérification par IA à la publication a un doute, et le contenu reste affiché. Ce qu’elle a trouvé :"
     },
     "do": {
       "talk": "Envoyer une proposition",
@@ -73,6 +75,7 @@
       "changed": "Quelque chose a changé entre-temps. Actualisez la page",
       "failed": "Rien n'a été enregistré. Vous pouvez réessayer"
     },
-    "aiWaits": "Masqué automatiquement, en attente de la décision d’une personne"
+    "aiWaits": "Masqué automatiquement, en attente de la décision d’une personne",
+    "byScan": "Vérification par IA à la publication"
   }
 }
