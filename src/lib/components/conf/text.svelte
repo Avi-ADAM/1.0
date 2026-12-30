@@ -10,8 +10,9 @@
     lebel?: string;
     kind?: 'text' | 'long' | 'link';
     rows?: number;
+    placeholder?: string;
   };
-  let { text, textb = $bindable(), lebel = '', kind = 'text', rows = 3 }: Props = $props();
+  let { text, textb = $bindable(), lebel = '', kind = 'text', rows = 3, placeholder = '' }: Props = $props();
 
   const id = $props.id();
   const plain = (v: unknown) => (v == null || v === 'undefined' ? '' : String(v));
@@ -22,11 +23,12 @@
 
 <NegoField label={lebel} inputId={id} {changed} onundo={() => (textb = text)}>
   {#if kind === 'long'}
-    <textarea {id} class="nego-input" {rows} dir="auto" value={plain(textb)} oninput={(e) => write(e.currentTarget.value)}></textarea>
+    <textarea {id} class="nego-input" {rows} {placeholder} dir="auto" value={plain(textb)} oninput={(e) => write(e.currentTarget.value)}></textarea>
   {:else}
     <input
       {id}
       class="nego-input"
+      {placeholder}
       type={kind === 'link' ? 'url' : 'text'}
       dir={kind === 'link' ? 'ltr' : 'auto'}
       value={plain(textb)}

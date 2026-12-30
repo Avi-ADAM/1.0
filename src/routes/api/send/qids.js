@@ -4792,6 +4792,7 @@ ${PROMO_DECISION_FIELDS}
                 data {
                   id
                   attributes {
+                    location { location_mode lat lng radius location_hint }
                     source
                     price
                     descrip
@@ -5782,6 +5783,7 @@ ${PROMO_DECISION_FIELDS}
                       data {
                         id
                         attributes {
+                          location { location_mode lat lng radius location_hint }
                           source
                           price
                           descrip
@@ -5934,6 +5936,7 @@ ${PROMO_DECISION_FIELDS}
                       data {
                         id
                         attributes {
+                          location { location_mode lat lng radius location_hint }
                           source
                           acts {
                             data {
@@ -11465,6 +11468,7 @@ export const moachQids = {
           forums { data { id attributes { messages(pagination: { limit: 100 }) { data { id attributes { content createdAt users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } } } } } } } }
           open_mission {
             data { id attributes {
+              location { location_mode lat lng radius location_hint }
               acts { data { id attributes { shem link des dateF dateS } } }
               mission { data { id } }
               negopendmissions(sort: "ordern:desc") {
@@ -11519,7 +11523,7 @@ export const moachQids = {
           createdAt
           chat { why ide what zman id users_permissions_user { data { id } } }
           users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } }
-          open_mashaabim { data { id attributes { price descrip spnot kindOf sqadualedf sqadualed linkto createdAt hm name easy recurring cycleSize backfill mashaabim { data { id } } } } }
+          open_mashaabim { data { id attributes { price descrip location { location_mode lat lng radius location_hint } spnot kindOf sqadualedf sqadualed linkto createdAt hm name easy recurring cycleSize backfill mashaabim { data { id } } } } }
           pmash { data { id attributes { name descrip spnot price easy hm kindOf sqadualed sqadualedf recurring cycleSize backfill } } }
           sp { data { id attributes { name descrip price myp unit kindOf sdate fdate spnot pics { data { id attributes { url formats } } } users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url formats } } } } } } } } }
         }
@@ -14364,6 +14368,7 @@ ${PROMO_DECISION_FIELDS}
                       data {
                         id
                         attributes {
+                          location { location_mode lat lng radius location_hint }
                           source
                           price
                           descrip
@@ -17852,6 +17857,7 @@ ${PROMO_DECISION_FIELDS}
             data {
               id
               attributes {
+                location { location_mode lat lng radius location_hint }
                 name
                 descrip
                 hearotMeyuchadot
@@ -17948,6 +17954,7 @@ ${PROMO_DECISION_FIELDS}
             data {
               id
               attributes {
+                location { location_mode lat lng radius location_hint }
                 name
                 descrip
                 spnot

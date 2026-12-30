@@ -2241,6 +2241,10 @@ html.business.dark {
 }
 /* The counter-proposal and its versions ($lib/components/nego): room for two
    columns on a desk, the whole screen on a phone. */
+/* Above whatever the page raised a little (a card's header, a thread of versions). */
+[data-svelte-dialog-overlay]:has(> * > .nego-studio) {
+  z-index: 1000;
+}
 [data-svelte-dialog-content].nego-studio {
   position: relative;
   z-index: 1001;

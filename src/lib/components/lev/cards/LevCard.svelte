@@ -667,6 +667,7 @@
       {askedarr}
       {declineddarr}
       deadLine={buble.sqadualed}
+      location={buble.location ?? null}
       forumId={buble.forumId}
       oid={buble.id}
       projectName={buble.projectName}
@@ -709,6 +710,7 @@
       {askedarr}
       declineddarra={buble.declineddarra}
       deadLine={buble.sqadualed}
+      location={buble.location ?? null}
       sqadualedf={buble.sqadualedf}
       kindOf={buble.kindOf}
       recurring={buble.recurring}

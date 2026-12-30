@@ -13,8 +13,12 @@
     date?: any;
     dateb?: any;
     lebel?: string;
+    /** The day alone matters, not the hour. */
+    dayOnly?: boolean;
+    /** False where the server reads "no date" as "the date that stands". */
+    clearable?: boolean;
   };
-  let { date, dateb = $bindable(), lebel = '' }: Props = $props();
+  let { date, dateb = $bindable(), lebel = '', dayOnly = false, clearable = true }: Props = $props();
 
   const id = $props.id();
   const two = (n: number) => String(n).padStart(2, '0');
@@ -29,7 +33,7 @@
 
   function write(nextDay: string, nextHour: string) {
     if (!nextDay) {
-      dateb = termTime(date) == null ? date : null;
+      dateb = termTime(date) == null || !clearable ? date : null;
       return;
     }
     const [y, m, d] = nextDay.split('-');
@@ -42,8 +46,12 @@
   <div class="when">
     <input {id} class="nego-input" type="date" value={day} onchange={(e) => write(e.currentTarget.value, hour)} />
     {#if day}
-      <input class="nego-input hour" type="time" value={hour} aria-label={$t('nego.v.hour')} onchange={(e) => write(day, e.currentTarget.value)} />
-      <button type="button" class="nego-soft" onclick={() => write('', '')}>{$t('nego.v.clear')}</button>
+      {#if !dayOnly}
+        <input class="nego-input hour" type="time" value={hour} aria-label={$t('nego.v.hour')} onchange={(e) => write(day, e.currentTarget.value)} />
+      {/if}
+      {#if clearable || termTime(date) == null}
+        <button type="button" class="nego-soft" onclick={() => write('', '')}>{$t('nego.v.clear')}</button>
+      {/if}
     {/if}
   </div>
   {#if changed}

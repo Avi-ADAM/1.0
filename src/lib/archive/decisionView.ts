@@ -97,6 +97,8 @@ export interface ArchRoundView extends ArchVersion {
   proposedById: string | null;
   proposedByName: string | null;
   zman: string | null;
+  /** Who said yes to this round. */
+  signedIds: string[];
 }
 
 export interface ArchiveDecisionView {
@@ -143,7 +145,18 @@ function num(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function roundOf(raw: any): ArchRoundView {
+/** Signatures are per round: standing behind round 1 says nothing about round 2,
+ *  which is exactly what makes a counter a real question. */
+const signersOf = (vots: any[], order: number): string[] =>
+  Array.from(
+    new Set(
+      vots
+        .filter((v: any) => v.what !== false && Number(v.order ?? 1) === order)
+        .map((v: any) => String(v.users_permissions_user?.data?.id ?? '')),
+    ),
+  ).filter(Boolean);
+
+function roundOf(raw: any, vots: any[] = []): ArchRoundView {
   return {
     ordern: Number(raw?.ordern ?? 1),
     mode: (raw?.mode ?? 'archive') as ArchMode,
@@ -166,6 +179,7 @@ function roundOf(raw: any): ArchRoundView {
     proposedById: raw?.proposedBy?.data?.id ? String(raw.proposedBy.data.id) : null,
     proposedByName: raw?.proposedBy?.data?.attributes?.username ?? null,
     zman: raw?.zman ?? null,
+    signedIds: signersOf(vots, Number(raw?.ordern ?? 1)),
   };
 }
 
@@ -190,22 +204,14 @@ export function buildArchiveDecisionView(
   if (!targetNode?.id) return null;
   const ta = targetNode.attributes ?? {};
 
-  const rounds = (a.negoarch ?? []).map(roundOf).sort((x: ArchRoundView, y: ArchRoundView) => x.ordern - y.ordern);
+  const rounds = (a.negoarch ?? []).map((r: any) => roundOf(r, a.vots ?? [])).sort((x: ArchRoundView, y: ArchRoundView) => x.ordern - y.ordern);
   const standingOrder = rounds.length ? rounds[rounds.length - 1].ordern : 1;
   const standing =
     rounds.find((r: ArchRoundView) => r.ordern === standingOrder) ??
     roundOf({ ordern: 1, mode: kind === 'editObject' ? 'keep' : 'archive' });
   const original = rounds.find((r: ArchRoundView) => r.ordern === 1) ?? null;
 
-  // Signatures are per round: standing behind round 1 says nothing about
-  // round 2, which is exactly what makes a counter a real question.
-  const signedIds = Array.from(
-    new Set(
-      (a.vots ?? [])
-        .filter((v: any) => v.what !== false && Number(v.order ?? 1) === standingOrder)
-        .map((v: any) => String(v.users_permissions_user?.data?.id ?? '')),
-    ),
-  ).filter(Boolean) as string[];
+  const signedIds = signersOf(a.vots ?? [], standingOrder);
 
   const owner = ta.users_permissions_user?.data;
 

@@ -12,7 +12,12 @@
   let { field, value, projectId = null }: Props = $props();
 
   const rows = $derived<any[]>(Array.isArray(value) ? value : ((value as any)?.data ?? []));
-  const blank = $derived(field.kind !== 'count' && field.kind !== 'money' && field.kind !== 'flag' && isBlank(field.kind, value));
+  // A zero is a number somebody said; a number nobody said is not a zero.
+  const blank = $derived(
+    field.kind === 'count' || field.kind === 'money'
+      ? value == null || value === ''
+      : field.kind !== 'flag' && isBlank(field.kind, value)
+  );
   const when = (v: unknown) =>
     new Date(termTime(v) ?? 0).toLocaleDateString(intlOf($locale), { day: 'numeric', month: 'short', year: 'numeric' });
   const count = (v: unknown) => (Number(v) || 0).toLocaleString(intlOf($locale), { maximumFractionDigits: 2 });

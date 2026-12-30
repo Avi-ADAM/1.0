@@ -145,9 +145,7 @@
   },
   "counter": {
     "title": "Propose different terms",
-    "intro": "There is no \"no\" here. Propose a different rate, a different budget or a different cost split — and that becomes the version on the table.",
-    "why": "Why these terms",
-    "clockNote": "A counter-proposal restarts the response clock."
+    "why": "Why these terms"
   },
   "pay": {
     "cardType": "Stipend cycle to pay",
@@ -188,7 +186,6 @@
     "cancel": "Cancel",
     "sending": "Sending…",
     "propose": "Send the proposal",
-    "sendCounter": "Send counter-terms",
     "approve": "Approve",
     "approving": "Approving…",
     "negotiate": "Propose differently",
@@ -359,5 +356,8 @@
     "bodyWindow": "{{hours}} approved hours go past the ceiling ({{count}}). If they are not paid now they are not erased — they stay open for both of you to decide.",
     "receivedWindow": "I was paid for them too",
     "confirmReceivedWindow": "Confirm you received {{count}} from {{name}} — the whole cycle, including the hours over the ceiling?"
+  },
+  "nego": {
+    "share": "How much of the cost the recipient carries"
   }
 }

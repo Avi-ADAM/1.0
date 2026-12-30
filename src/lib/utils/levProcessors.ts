@@ -38,6 +38,7 @@ import { nameFieldsOf } from '$lib/translation/displayName.js';
 import { waitsOnOthers } from '$lib/notices/fold';
 import { wordsOf } from '$lib/resources/delivery';
 import { cycleValue, resourceValue } from '$lib/resources/value';
+import { readableText } from '$lib/nego/textDiff';
 
 /** Translator callback (`$t` from `$lib/translations`), passed in by reactive stores so processors stay pure. */
 export type TranslateFn = (key: string, payload?: Record<string, any>) => string;
@@ -207,7 +208,9 @@ export function processPends(
 
     const users = pend.users || []; // Votes
     const diun = pend.diun || []; // Chat
-    const negos = pend.negopendmissions?.data || []; // Negotiations
+    // The extractor hands over the list itself; a raw row still wraps it in `data`.
+    const rounds: any = pend.negopendmissions;
+    const negos: any[] = Array.isArray(rounds) ? rounds : rounds?.data || [];
 
     // 2. Logic: Already voted? Vote Counts?
     // orderon is the current negotiation round. Only a negotiation advances it
@@ -360,45 +363,54 @@ export function processPends(
       }
     }
 
-    // 3.3 Negotiations
-    for (const n of negos) {
-      const attr = n.attributes;
+    // 3.3 Negotiations. A round holds what its author replaced, so walking back from
+    // today, each one is compared with the version it led to and not with the last one.
+    let after: any = {
+      name: pend.name,
+      descrip: pend.descrip,
+      hearotMeyuchadot: pend.hearotMeyuchadot,
+      noofhours: pend.noofhours,
+      perhour: pend.perhour,
+      isMonth: pend.iskvua
+    };
+    const newestFirst = [...negos].sort(
+      (a, b) => new Date(b.attributes?.createdAt || 0).getTime() - new Date(a.attributes?.createdAt || 0).getTime()
+    );
+    for (const n of newestFirst) {
+      const attr = n.attributes ?? {};
       const uid = attr.users_permissions_user?.data?.id;
       const negoInfo = createUserInfo(pend.projectId, uid);
       const negoName = negoInfo.username || t('lev.feed.someone');
       const negoPic = negoInfo.src || projectInfo.src2;
 
-      let msgText = `<span class="underline">${escHtml(t('lev.feed.didNego', { name: negoName }))}</span>`;
+      const before: any = { ...after };
+      for (const key of Object.keys(after)) if (attr[key] != null) before[key] = attr[key];
+      const moved = (key: string) => before[key] !== after[key];
+      const lines: string[] = [];
+      const say = (key: string, current: unknown, previous: unknown) =>
+        lines.push(`<br>⚙️ ${escHtml(t(`lev.feed.${key}`, { current, previous }))}`);
 
-      // Detailed Diff Logic (comparing current state of the mission against the historical round)
-      if (attr.noofhours && attr.noofhours !== pend.noofhours) {
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffHours', { current: pend.noofhours, previous: attr.noofhours }))}`;
+      if (moved('noofhours')) say('diffHours', after.noofhours, before.noofhours);
+      if (moved('perhour')) say('diffPerHour', after.perhour, before.perhour);
+      if (moved('noofhours') || moved('perhour')) {
+        const total = (v: any) => (v.perhour || 0) * (v.noofhours || 0);
+        say('diffTotal', total(after), total(before));
       }
-      if (attr.perhour && attr.perhour !== pend.perhour) {
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffPerHour', { current: pend.perhour, previous: attr.perhour }))}`;
+      if (moved('name')) say('diffName', after.name, before.name);
+      if (readableText(after.descrip) !== readableText(before.descrip)) {
+        say('diffDescription', readableText(after.descrip), readableText(before.descrip));
       }
-      if ((attr.perhour && attr.perhour !== pend.perhour) || (attr.noofhours && attr.noofhours !== pend.noofhours)) {
-        const currentTotal = (pend.perhour || 0) * (pend.noofhours || 0);
-        const negoTotal = (attr.perhour || 0) * (attr.noofhours || 0);
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffTotal', { current: currentTotal, previous: negoTotal }))}`;
+      if (readableText(after.hearotMeyuchadot) !== readableText(before.hearotMeyuchadot)) {
+        say('diffNotes', readableText(after.hearotMeyuchadot), readableText(before.hearotMeyuchadot));
       }
-      if (attr.name && attr.name !== pend.name) {
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffName', { current: pend.name, previous: attr.name }))}`;
+      if (!!after.isMonth !== !!before.isMonth) {
+        const pace = (v: any) => (v.isMonth ? t('lev.feed.monthly') : t('lev.feed.oneTime'));
+        say('diffValue', pace(after), pace(before));
       }
-      if (attr.descrip && attr.descrip !== pend.descrip) {
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffDescription', { current: pend.descrip, previous: attr.descrip }))}`;
-      }
-      if (attr.hearotMeyuchadot && attr.hearotMeyuchadot !== pend.hearotMeyuchadot) {
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffNotes', { current: pend.hearotMeyuchadot, previous: attr.hearotMeyuchadot }))}`;
-      }
-      if (attr.isMonth !== undefined && attr.isMonth !== pend.iskvua) {
-        const currentVal = pend.iskvua ? t('lev.feed.monthly') : t('lev.feed.oneTime');
-        const negoVal = attr.isMonth ? t('lev.feed.monthly') : t('lev.feed.oneTime');
-        msgText += `<br>⚙️ ${escHtml(t('lev.feed.diffValue', { current: currentVal, previous: negoVal }))}`;
-      }
+      after = before;
 
       messege.push({
-        message: msgText,
+        message: `<span class="underline">${escHtml(t('lev.feed.didNego', { name: negoName }))}</span>${lines.join('')}`,
         what: true,
         pic: negoPic,
         timestamp: new Date(attr.createdAt || new Date()),
@@ -971,7 +983,7 @@ export function processAsked(
           (negoAttrs.noofhours && negoAttrs.noofhours !== currentHours)
         ) {
           const originalTotal = currentPerhour * currentHours;
-          const negoTotal = (negoAttrs.perhour || 0) * (negoAttrs.noofhours || 0);
+          const negoTotal = (negoAttrs.perhour || currentPerhour) * (negoAttrs.noofhours || currentHours);
           negoMsg += `<br>⚙️ ${escHtml(t('lev.feed.diffTotal', { current: originalTotal, previous: negoTotal }))}`;
         }
 

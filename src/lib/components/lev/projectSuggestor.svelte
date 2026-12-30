@@ -45,6 +45,7 @@
    * @property {any} [workways] - Workways data
    * @property {number} [noOfHours] - Number of hours
    * @property {number} [perhour] - Per hour rate
+   * @property {any} [location] - where the listing says it is done
    * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {number} [stipendRate] - subsistence stipend the mission carries, ₪/hour
    * @property {number} [stipendCostShare] - α on that stipend
@@ -100,6 +101,7 @@
     noOfHours = 0,
     perhour = 0,
     baseRate = null,
+    location = null,
     // The stipend the mission was published with (PLAN_STIPEND §13) — passed
     // straight through to the card, which shows it next to (never instead of)
     // the mission's own value.
@@ -494,6 +496,7 @@
           noofhours={noOfHours}
           {perhour}
           {baseRate}
+          {location}
           {projectId}
           pendId={String(oid)}
           {skills}

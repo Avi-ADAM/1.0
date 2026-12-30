@@ -498,6 +498,7 @@ export function extractSuggestions(userData: any): SuggestionData[] {
       perhour: mission.attributes.perhour || 0,
       baseRate: mission.attributes.baseRate ?? null,
       sqadualed: mission.attributes.sqadualed || '',
+      location: mission.attributes.location ?? null,
       dates: mission.attributes.dates || '',
 
       acts: mission.attributes.acts || { data: [] },
@@ -614,6 +615,7 @@ export function buildSuggestionsFromMatchRecords(
       stipendFunderName:
         mission.attributes?.stipendFunder?.data?.attributes?.username || '',
       sqadualed: mission.attributes?.sqadualed || '',
+      location: mission.attributes?.location ?? null,
       dates: mission.attributes?.dates || '',
       // Recurring (monthly) or one-off; undefined when the query did not ask.
       iskvua: mission.attributes?.iskvua ?? null,
@@ -1543,6 +1545,7 @@ function appendMyPendingAskmEntries(
 
       recurring: omAttrs.recurring === true,
       cycleSize: omAttrs.cycleSize ?? 1,
+      location: omAttrs.location ?? null,
 
       hm: omAttrs.hm,
       myp: spId ? mySpById.get(spId)?.myp : undefined,
@@ -1681,6 +1684,7 @@ export function extractResourceSuggestions(userData: any): ResourceSuggestionDat
           // each cycle). Copied onto the OpenMashaabim at pmash approval.
           recurring: omAttrs.recurring === true,
           cycleSize: omAttrs.cycleSize ?? 1,
+          location: omAttrs.location ?? null,
 
           hm: omAttrs.hm,
           myp: myp,
@@ -1816,6 +1820,7 @@ export function buildResourceSuggestionsFromMatchRecords(
 
       recurring: omAttrs.recurring === true,
       cycleSize: omAttrs.cycleSize ?? 1,
+      location: omAttrs.location ?? null,
 
       hm: omAttrs.hm,
       myp: mySp?.attributes?.myp,

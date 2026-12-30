@@ -1,123 +1,107 @@
-<script>
+<script lang="ts">
   /**
-   * The negotiation drawer for an archive/edit proposal
-   * (PLAN_OBJECT_ARCHIVAL — phase 2).
-   *
-   * This is what exists instead of a "reject" button. The mode switch is the
-   * whole point: "keep it, with changes" turns a removal proposal into an edit
-   * proposal without leaving the Decision, so disagreement stays a
-   * conversation rather than ending one.
-   *
-   * Every field opens on the standing version and shows what it was, so a
-   * member who only cares about the hours cannot silently wipe the dates.
+   * Another version of a proposal to remove or change an object of the rikma
+   * (PLAN_OBJECT_ARCHIVAL, phase 2). This is what exists instead of a "no": keeping
+   * the object, as it is or with other terms, is a version like any other.
    */
-  import { Drawer } from 'vaul-svelte';
-  import { t } from '$lib/translations';
-  import { executeAction } from '$lib/client/actionClient';
+  import { untrack } from 'svelte';
+  import { fly } from 'svelte/transition';
+  import { DialogOverlay, DialogContent } from 'svelte-accessible-dialog';
   import { toast } from 'svelte-sonner';
-  import { counterDefaults } from '$lib/archive/decisionView.js';
-  import {
-    useFormatMoney,
-    useProjectCurrency
-  } from '$lib/money/context.svelte';
+  import { locale, t } from '$lib/translations';
+  import { intlOf } from '$lib/i18n/locales.js';
+  import { executeAction } from '$lib/client/actionClient';
+  import NegoSection from '$lib/components/nego/NegoSection.svelte';
+  import NegoStudio from '$lib/components/nego/NegoStudio.svelte';
+  import NegoTotal from '$lib/components/nego/NegoTotal.svelte';
+  import DateNego from '$lib/components/conf/dateNego.svelte';
+  import NumberField from '$lib/components/conf/number.svelte';
+  import PickNego from '$lib/components/conf/pickNego.svelte';
+  import Rich from '$lib/components/conf/rich.svelte';
+  import Text from '$lib/components/conf/text.svelte';
+  import type { ArchiveDecisionView } from '$lib/archive/decisionView';
+  import { archiveFields, archiveVersions, outcomeText } from '$lib/nego/agreements';
+  import { bidsOf, changesBetween, termTime, type Terms } from '$lib/nego/versions';
 
-  /**
-   * @typedef {Object} Props
-   * @property {boolean} open
-   * @property {any} [archive] - the ArchiveDecisionView from the card
-   * @property {string} projectId
-   * @property {() => void} [onClose]
-   * @property {() => void} [onSent]
-   */
+  type Props = {
+    archive: ArchiveDecisionView;
+    projectId: string;
+    projectName?: string;
+    deadline?: string | null;
+    ontalk?: (() => void) | null;
+    onClose: () => void;
+    onSent?: () => void;
+  };
+  let { archive, projectId, projectName = '', deadline = null, ontalk = null, onClose, onSent }: Props = $props();
 
-  /** @type {Props} */
-  let {
-    open = $bindable(false),
-    archive,
-    projectId,
-    onClose,
-    onSent
-  } = $props();
+  const day = (iso: string) => new Date(iso).toLocaleDateString(intlOf($locale));
+  const fields = $derived(archiveFields(archive, $t, day));
+  const versions = $derived(archiveVersions(archive, fields));
+  const table = $derived(versions[versions.length - 1].terms);
 
-  const hasHours = $derived(Number(archive?.accruedHours ?? 0) > 0);
-  const isInProgress = $derived(
-    archive?.targetKind === 'missionInProgress' ||
-      archive?.targetKind === 'resourceInProgress'
-  );
-
-  let mode = $state('keep');
-  let values = $state(/** @type {any} */ ({}));
+  const isMission = $derived(archive.targetKind === 'openMission' || archive.targetKind === 'missionInProgress');
+  const isInProgress = $derived(archive.targetKind === 'missionInProgress' || archive.targetKind === 'resourceInProgress');
+  const hasHours = $derived(archive.accruedHours > 0);
+  // Anyone who opens this wants something else than what is on the table, and against a
+  // removal that is first of all "it stays".
+  let draft = $state<Terms>(untrack(() => begin(table, 'keep')));
   let why = $state('');
-  let hoursOutcome = $state('waive');
-  let hoursToCredit = $state(0);
   let sending = $state(false);
 
-  // Reset to the standing version each time the drawer opens, so a cancelled
-  // draft never leaks into the next attempt.
-  $effect(() => {
-    if (!open || !archive) return;
-    mode = 'keep';
-    values = { ...counterDefaults(archive) };
-    why = '';
-    hoursOutcome =
-      archive.standing?.hoursOutcome ?? (hasHours ? 'credit' : 'waive');
-    hoursToCredit =
-      archive.standing?.hoursToCredit ?? archive.accruedHours ?? 0;
-  });
-
-  // The baseline each field opens on: the standing round where it has an
-  // opinion, the object's own values where it does not. Reading it off the
-  // standing round alone left every hint empty on an archive proposal — those
-  // rounds carry settlement terms, not object values.
-  const previous = $derived(archive ? counterDefaults(archive) : {});
-  const fmt = useFormatMoney();
-  const projectCur = useProjectCurrency();
-  const cur = $derived(projectCur(projectId));
-
-  /** "was: X" hint — only when the standing version actually had a value. */
-  function was(field) {
-    const v = previous?.[field];
-    if (v == null || v === '') return '';
-    const formatted = field === 'price' ? fmt(v, cur) : String(v);
-    return $t('archive.nego.was', { value: formatted });
+  /** A version as the form starts from it: with hours to settle, a removal says what of them. */
+  function begin(terms: Terms, mode = terms.mode): Terms {
+    return {
+      ...terms,
+      mode,
+      hoursOutcome: isInProgress ? (terms.hoursOutcome ?? (hasHours ? 'credit' : 'waive')) : terms.hoursOutcome,
+      hoursToCredit: terms.hoursToCredit ?? archive.accruedHours
+    };
   }
 
-  function dateValue(v) {
-    if (!v) return '';
-    const d = new Date(v);
-    return Number.isNaN(d.getTime()) ? '' : d.toISOString().slice(0, 10);
-  }
+  const changes = $derived(changesBetween(fields, table, draft).filter((k) => k !== 'total').length);
+  const field = (key: string) => fields.find((f) => f.key === key);
+  const bids = (key: string) => bidsOf(field(key), versions);
+  const worth = (v: Terms) => (Number(v.hm) || 0) * (Number(v.price) || 0);
+  // The sentence of each answer without its hours, which have a question of their own.
+  const outcomes = $derived(
+    ['keep', 'archive'].map((value) => ({ value, label: outcomeText({ mode: value }, archive.scope, $t, day) }))
+  );
+  const hourAnswers = $derived(
+    ['credit', 'waive', 'endOfCycle'].map((value) => ({ value, label: $t(`archive.hours.${value}`) }))
+  );
+  const isRich = (v: unknown) => /<\w/.test(String(v ?? ''));
 
-  async function submit() {
+  const iso = (v: unknown) => {
+    const at = termTime(v);
+    return at == null ? undefined : new Date(at).toISOString();
+  };
+
+  async function send() {
     if (sending) return;
     sending = true;
+    const leaving = draft.mode === 'archive' && isInProgress;
     try {
       const res = await executeAction('counterObjectChange', {
         decisionId: archive.decisionId,
         projectId,
-        mode,
+        mode: draft.mode,
         why: why.trim() || undefined,
         newValues: {
-          name: values.name ?? undefined,
-          descrip: values.descrip ?? undefined,
-          hm: values.hm ?? undefined,
-          price: values.price ?? undefined,
-          kindOf: values.kindOf ?? undefined,
-          sqadualed: values.sqadualed || undefined,
-          sqadualedf: values.sqadualedf || undefined
+          name: draft.name ?? undefined,
+          descrip: draft.descrip ?? undefined,
+          hm: draft.hm ?? undefined,
+          price: draft.price ?? undefined,
+          kindOf: draft.kindOf ?? undefined,
+          sqadualed: iso(draft.sqadualed),
+          sqadualedf: iso(draft.sqadualedf)
         },
         // Only meaningful when the object is actually leaving.
-        hoursOutcome:
-          mode === 'archive' && isInProgress ? hoursOutcome : undefined,
-        hoursToCredit:
-          mode === 'archive' && hoursOutcome === 'credit'
-            ? Number(hoursToCredit)
-            : undefined
+        hoursOutcome: leaving ? draft.hoursOutcome : undefined,
+        hoursToCredit: leaving && draft.hoursOutcome === 'credit' ? Number(draft.hoursToCredit) : undefined
       });
-      if (res?.success === false)
-        throw new Error(String(res?.error ?? 'failed'));
+      if (res?.success === false) throw new Error(String(res?.error ?? 'failed'));
       toast.success($t('archive.toast.countered'));
-      open = false;
+      onClose();
       onSent?.();
     } catch (e) {
       console.error('[negoArchive] counter failed:', e);
@@ -128,213 +112,80 @@
   }
 </script>
 
-<Drawer.Root bind:open>
-  <Drawer.Portal>
-    <Drawer.Overlay class="fixed inset-0 bg-black/50 z-[60]" />
-    <Drawer.Content
-      class="bg-white dark:bg-gray-800 flex flex-col rounded-t-2xl fixed bottom-0 end-0 start-0 max-h-[92vh] z-[61]"
-    >
-      <div
-        class="mx-auto w-12 h-1.5 flex-shrink-0 rounded-full bg-gray-300 dark:bg-gray-600 my-3"
-      ></div>
+<DialogOverlay isOpen onDismiss={onClose} class="overlay">
+  <div transition:fly={{ y: 40, opacity: 0, duration: 250 }}>
+    <DialogContent class="nego-studio surface-dialog" aria-label={$t('archive.nego.title')}>
+      <NegoStudio
+        kicker={[projectName, $t('archive.nego.title')].filter(Boolean).join(' · ')}
+        title={archive.targetName}
+        {deadline}
+        {versions}
+        {fields}
+        {draft}
+        {projectId}
+        {changes}
+        note={$t('nego.v.noteRikma')}
+        sendLabel={$t('nego.v.putOnTable')}
+        needsChange
+        {sending}
+        onsend={send}
+        onadopt={(terms) => (draft = begin(terms))}
+        {ontalk}
+        onDismiss={onClose}
+      >
+        <NegoSection title={$t('archive.nego.modeQuestion')}>
+          <PickNego
+            options={outcomes}
+            table={[table.mode]}
+            bind:picked={() => [draft.mode], ([v]) => (draft.mode = v)}
+            lebel={$t('archive.nego.outcome')}
+          />
+        </NegoSection>
 
-      <div class="overflow-y-auto px-5 pb-6 space-y-5">
-        <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">
-          {$t('archive.nego.title')}
-        </h2>
-
-        <!-- The mode switch: this is the move that replaces "no". -->
-        <fieldset class="space-y-2">
-          <legend
-            class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-          >
-            {$t('archive.nego.modeQuestion')}
-          </legend>
-          <div class="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onclick={() => (mode = 'keep')}
-              aria-pressed={mode === 'keep'}
-              class="rounded-xl border-2 p-3 text-sm text-start transition {mode ===
-              'keep'
-                ? 'border-wow bg-wow/10 font-semibold'
-                : 'border-gray-200 dark:border-gray-700'}"
-            >
-              {$t('archive.nego.modeKeep')}
-            </button>
-            <button
-              type="button"
-              onclick={() => (mode = 'archive')}
-              aria-pressed={mode === 'archive'}
-              class="rounded-xl border-2 p-3 text-sm text-start transition {mode ===
-              'archive'
-                ? 'border-barbi bg-barbi/10 font-semibold'
-                : 'border-gray-200 dark:border-gray-700'}"
-            >
-              {$t('archive.nego.modeArchive')}
-            </button>
-          </div>
-        </fieldset>
-
-        {#if mode === 'keep'}
-          <div class="space-y-3">
-            <label class="block">
-              <span class="text-sm text-gray-600 dark:text-gray-400"
-                >{$t('archive.nego.name')}</span
-              >
-              <input
-                type="text"
-                bind:value={values.name}
-                class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-              />
-              {#if was('name')}<span class="text-xs text-gray-400"
-                  >{was('name')}</span
-                >{/if}
-            </label>
-
-            <label class="block">
-              <span class="text-sm text-gray-600 dark:text-gray-400"
-                >{$t('archive.nego.descrip')}</span
-              >
-              <textarea
-                rows="2"
-                bind:value={values.descrip}
-                class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-              ></textarea>
-            </label>
-
-            <div class="grid grid-cols-2 gap-3">
-              <label class="block">
-                <span class="text-sm text-gray-600 dark:text-gray-400"
-                  >{$t('archive.nego.hm')}</span
-                >
-                <input
-                  type="number"
-                  min="0"
-                  step="0.5"
-                  bind:value={values.hm}
-                  class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-                />
-                {#if was('hm')}<span class="text-xs text-gray-400"
-                    >{was('hm')}</span
-                  >{/if}
-              </label>
-              <label class="block">
-                <span class="text-sm text-gray-600 dark:text-gray-400"
-                  >{$t('archive.nego.price')}</span
-                >
-                <input
-                  type="number"
-                  min="0"
-                  bind:value={values.price}
-                  class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-                />
-                {#if was('price')}<span class="text-xs text-gray-400"
-                    >{was('price')}</span
-                  ><!-- fmt(price) -->{/if}
-              </label>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <label class="block">
-                <span class="text-sm text-gray-600 dark:text-gray-400"
-                  >{$t('archive.nego.startDate')}</span
-                >
-                <input
-                  type="date"
-                  value={dateValue(values.sqadualed)}
-                  onchange={(e) =>
-                    (values.sqadualed = e.currentTarget.value || null)}
-                  class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-                />
-              </label>
-              <label class="block">
-                <span class="text-sm text-gray-600 dark:text-gray-400"
-                  >{$t('archive.nego.endDate')}</span
-                >
-                <input
-                  type="date"
-                  value={dateValue(values.sqadualedf)}
-                  onchange={(e) =>
-                    (values.sqadualedf = e.currentTarget.value || null)}
-                  class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-                />
-              </label>
-            </div>
-          </div>
-        {:else if isInProgress && hasHours}
-          <!-- Removing an object that carries someone's work is a settlement,
-               so the terms of that settlement are the negotiable part. -->
-          <fieldset class="space-y-2">
-            <legend
-              class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-            >
-              {$t('archive.nego.hoursQuestion')}
-            </legend>
-            <p class="text-xs text-gray-500">
-              {$t('archive.hours.accrued', { count: archive.accruedHours })}
-            </p>
-            {#each ['credit', 'waive', 'endOfCycle'] as option}
-              <label class="flex items-center gap-2 text-sm">
-                <input type="radio" value={option} bind:group={hoursOutcome} />
-                {$t(`archive.hours.${option}`)}
-              </label>
-            {/each}
-            {#if hoursOutcome === 'credit'}
-              <label class="block">
-                <span class="text-sm text-gray-600 dark:text-gray-400">
-                  {$t('archive.hours.creditAmount', {
-                    count: archive.accruedHours
-                  })}
-                </span>
-                <input
-                  type="number"
-                  min="0"
-                  max={archive.accruedHours}
-                  step="0.5"
-                  bind:value={hoursToCredit}
-                  class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-                />
-              </label>
+        {#if draft.mode === 'keep'}
+          <NegoSection title={$t('nego.s.details')}>
+            <Text text={table.name} bind:textb={draft.name} lebel={$t('archive.nego.name')} />
+            {#if isRich(table.descrip)}
+              <Rich text={table.descrip} bind:textb={draft.descrip} lebel={$t('archive.nego.descrip')} />
+            {:else}
+              <Text kind="long" text={table.descrip} bind:textb={draft.descrip} lebel={$t('archive.nego.descrip')} />
             {/if}
-          </fieldset>
+          </NegoSection>
+          <NegoSection title={$t('nego.s.worth')}>
+            <NumberField number={table.hm} bind:numberb={draft.hm} lebel={$t(field('hm')?.label ?? '')} bids={bids('hm')} {projectId} />
+            <NumberField number={table.price} bind:numberb={draft.price} lebel={$t(field('price')?.label ?? '')} money bids={bids('price')} {projectId} />
+            {#if isMission}
+              <NegoTotal label={$t('nego.f.total')} was={worth(table)} now={worth(draft)} {projectId} />
+            {/if}
+          </NegoSection>
+          <NegoSection title={$t('nego.s.days')}>
+            <DateNego date={table.sqadualed} bind:dateb={draft.sqadualed} lebel={$t('archive.nego.startDate')} clearable={false} />
+            <DateNego date={table.sqadualedf} bind:dateb={draft.sqadualedf} lebel={$t('archive.nego.endDate')} clearable={false} />
+          </NegoSection>
+        {:else if isInProgress && hasHours}
+          <NegoSection title={$t('archive.nego.hoursQuestion')}>
+            <PickNego
+              options={hourAnswers}
+              table={table.mode === 'archive' && table.hoursOutcome ? [table.hoursOutcome] : []}
+              bind:picked={() => [draft.hoursOutcome], ([v]) => (draft.hoursOutcome = v ?? 'credit')}
+              lebel={$t('archive.hours.accrued', { count: archive.accruedHours })}
+            />
+            {#if draft.hoursOutcome === 'credit'}
+              <NumberField
+                number={table.hoursToCredit ?? archive.accruedHours}
+                bind:numberb={draft.hoursToCredit}
+                max={archive.accruedHours}
+                lebel={$t('archive.hours.credit')}
+                unit={$t('nego.f.hoursUnit')}
+              />
+            {/if}
+          </NegoSection>
         {/if}
 
-        <label class="block">
-          <span class="text-sm text-gray-600 dark:text-gray-400"
-            >{$t('archive.nego.why')}</span
-          >
-          <textarea
-            rows="2"
-            bind:value={why}
-            placeholder={$t('archive.nego.whyPlaceholder')}
-            class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
-          ></textarea>
-        </label>
-
-        <p class="text-xs text-gray-500">{$t('archive.nego.clockReset')}</p>
-
-        <div class="flex gap-3 pt-1">
-          <button
-            type="button"
-            onclick={() => {
-              open = false;
-              onClose?.();
-            }}
-            class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 py-3"
-          >
-            {$t('archive.nego.cancel')}
-          </button>
-          <button
-            type="button"
-            onclick={submit}
-            disabled={sending}
-            class="flex-[2] rounded-xl bg-gradient-to-r from-barbi to-mpink text-white font-semibold py-3 disabled:opacity-60"
-          >
-            {sending ? $t('archive.nego.sending') : $t('archive.nego.submit')}
-          </button>
-        </div>
-      </div>
-    </Drawer.Content>
-  </Drawer.Portal>
-</Drawer.Root>
+        <NegoSection title={$t('archive.nego.why')}>
+          <Text kind="long" text="" bind:textb={why} rows={2} lebel={$t('archive.nego.whyPlaceholder')} />
+        </NegoSection>
+      </NegoStudio>
+    </DialogContent>
+  </div>
+</DialogOverlay>

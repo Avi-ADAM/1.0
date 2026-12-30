@@ -18,46 +18,53 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import Money from '$lib/components/money/Money.svelte';
-  import { t, isRtl } from '$lib/translations';
+  import { locale, t } from '$lib/translations';
+  import { intlOf } from '$lib/i18n/locales.js';
   import { toast } from 'svelte-sonner';
   import { invalidateAll } from '$app/navigation';
-  import { customerCanAccept, totalOf, type QuoteState, type QuoteSide } from '$lib/sheirut/quoteState';
+  import { QUOTE_FIELDS, quoteVersions } from '$lib/nego/agreements';
+  import VersionCompare from '$lib/components/nego/VersionCompare.svelte';
+  import QuoteCounter from './QuoteCounter.svelte';
+  import { customerCanAccept, type QuoteState, type QuoteSide } from '$lib/sheirut/quoteState';
 
   let {
     sheirutpendId,
     side,
     quote,
-    silenceAt = null
+    silenceAt = null,
+    productName = '',
+    projectName = ''
   }: {
     sheirutpendId: string;
     side: QuoteSide;
     quote: QuoteState;
     /** When the rikma's clock runs out, if one is running. */
     silenceAt?: string | null;
+    productName?: string;
+    projectName?: string;
   } = $props();
 
   let formOpen = $state(false);
-  let price = $state<number | null>(null);
-  let quant = $state<number>(1);
-  let note = $state('');
-  let startDay = $state('');
-  let endDay = $state('');
   let busy = $state(false);
 
-  // ISO → yyyy-mm-dd for <input type="date">, and back (start of that day, UTC).
-  const toDay = (iso: string | null) => (iso ? String(iso).slice(0, 10) : '');
-  const fromDay = (day: string) => (day ? new Date(`${day}T00:00:00.000Z`).toISOString() : null);
+  // A request's dates are days, kept as midnight UTC.
   const showDay = (iso: string | null) => {
     if (!iso) return '';
     const d = new Date(iso);
-    return Number.isNaN(d.getTime()) ? '' : `${d.getUTCDate()}.${d.getUTCMonth() + 1}.${d.getUTCFullYear()}`;
+    return Number.isNaN(d.getTime())
+      ? ''
+      : d.toLocaleDateString(intlOf($locale), { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' });
   };
   const datesLine = (s: string | null, f: string | null) =>
-    s || f ? `📅 ${showDay(s) || '…'} – ${showDay(f) || '…'}` : '';
+    s || f ? `${showDay(s) || '…'} – ${showDay(f) || '…'}` : '';
 
   const myTurn = $derived(quote.turn === side && !(side === 'customer' && quote.acceptedByCustomer));
   const canAccept = $derived(side === 'customer' && customerCanAccept(quote));
-  const draftTotal = $derived(totalOf(price, quant));
+  const versions = $derived(quoteVersions(quote, who));
+  const counterLabel = $derived(
+    quote.openPrice && side === 'provider' ? $t('deals.quote.propose') : $t('deals.quote.counter')
+  );
+  const silent = $derived(silenceAt && quote.rounds.length > 0 && !quote.openPrice ? silenceAt : null);
 
   const status = $derived.by(() => {
     if (quote.acceptedByCustomer) {
@@ -76,20 +83,11 @@
     if (!iso) return '';
     const d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return `${d.getDate()}.${d.getMonth() + 1} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-  }
-
-  function openForm() {
-    price = quote.price;
-    quant = quote.quant || 1;
-    note = '';
-    startDay = toDay(quote.startDate);
-    endDay = toDay(quote.finnishDate);
-    formOpen = true;
+    return d.toLocaleString(intlOf($locale), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   }
 
   onMount(() => {
-    if (page.url.searchParams.get('counter') === '1') openForm();
+    if (page.url.searchParams.get('counter') === '1') formOpen = true;
   });
 
   async function run(actionKey: string, params: Record<string, unknown>, okMsg: string) {
@@ -117,25 +115,12 @@
     }
   }
 
-  const send = () => {
-    if (price === null || !Number.isFinite(Number(price)) || Number(price) < 0) return;
-    run(
-      'quoteSheirutpend',
-      {
-        sheirutpendId,
-        price: Number(price),
-        quant: Number(quant) || 1,
-        startDate: fromDay(startDay),
-        finnishDate: fromDay(endDay),
-        note: note.trim()
-      },
-      $t('deals.quote.sent')
-    );
-  };
+  const send = (q: { price: number; quant: number; startDate: string | null; finnishDate: string | null; note: string }) =>
+    run('quoteSheirutpend', { sheirutpendId, ...q }, $t('deals.quote.sent'));
   const accept = () => run('acceptSheirutQuote', { sheirutpendId }, $t('deals.quote.acceptedToast'));
 </script>
 
-<section class="quote" dir={$isRtl ? 'rtl' : 'ltr'}>
+<section class="nego-ui quote">
   <div class="head">
     <span class="title">{$t('deals.quote.title')}</span>
     <span class="status" class:mine={myTurn}>{status}</span>
@@ -161,88 +146,44 @@
     </p>
   {/if}
 
-  {#if silenceAt && quote.rounds.length > 0 && !quote.openPrice}
-    <p class="hint">{$t('deals.quote.silence', { date: fmtDate(silenceAt) })}</p>
+  {#if silent}
+    <p class="hint">{$t('deals.quote.silence', { date: fmtDate(silent) })}</p>
   {/if}
 
-  {#if quote.rounds.length > 0}
-    <details class="rounds">
-      <summary>{$t('deals.quote.history')} · {quote.rounds.length}</summary>
-      <ol>
-        {#each quote.rounds as r (r.order)}
-          <li>
-            <span>{$t('deals.quote.roundBy', { order: r.order, who: who(r.side) })}</span>
-            <span class="r-amount">
-              {#if r.price === null}{$t('deals.quote.byQuote')}{:else}<Money
-                  amount={totalOf(r.price, r.quant) ?? 0}
-                />{/if}
-              {#if datesLine(r.startDate, r.finnishDate)}<small> · {datesLine(r.startDate, r.finnishDate)}</small>{/if}
-            </span>
-          </li>
-        {/each}
-      </ol>
-    </details>
-  {/if}
+  <div class="btns">
+    {#if canAccept}
+      <button class="primary" type="button" onclick={accept} disabled={busy}>{$t('deals.quote.accept')}</button>
+    {/if}
+    <button class="ghost" type="button" onclick={() => (formOpen = true)} disabled={busy}>{counterLabel}</button>
+  </div>
 
-  {#if formOpen}
-    <div class="form">
-      <label>
-        <span>{$t('deals.quote.unitPrice')}</span>
-        <input type="number" min="0" step="0.5" bind:value={price} />
-      </label>
-      <label>
-        <span>{$t('deals.quote.quantity')}</span>
-        <input type="number" min="1" step="1" bind:value={quant} />
-      </label>
-      <label>
-        <span>{$t('deals.quote.startDate')}</span>
-        <input type="date" bind:value={startDay} />
-      </label>
-      <label>
-        <span>{$t('deals.quote.finnishDate')}</span>
-        <input type="date" bind:value={endDay} min={startDay || undefined} />
-      </label>
-      <p class="hint wide">{$t('deals.quote.datesHint')}</p>
-      <label class="wide">
-        <span>{$t('deals.quote.note')}</span>
-        <input type="text" maxlength="300" placeholder={$t('deals.quote.notePlaceholder')} bind:value={note} />
-      </label>
-      {#if draftTotal !== null}
-        <div class="draft-total">{$t('deals.quote.total')}: <Money amount={draftTotal} /></div>
-      {/if}
-      <div class="btns">
-        <button class="ghost" type="button" onclick={() => (formOpen = false)} disabled={busy}
-          >{$t('deals.quote.cancel')}</button
-        >
-        <button class="primary" type="button" onclick={send} disabled={busy || price === null}
-          >{busy ? '⏳' : $t('deals.quote.send')}</button
-        >
-      </div>
-    </div>
-  {:else}
-    <div class="btns">
-      {#if canAccept}
-        <button class="primary" type="button" onclick={accept} disabled={busy}
-          >{busy ? '⏳' : $t('deals.quote.accept')}</button
-        >
-      {/if}
-      <button class="ghost" type="button" onclick={openForm} disabled={busy}>
-        {quote.openPrice && side === 'provider' ? $t('deals.quote.propose') : $t('deals.quote.counter')}
-      </button>
-    </div>
+  {#if versions.length > 1}
+    <VersionCompare {versions} fields={QUOTE_FIELDS} title={$t('nego.v.versions', { count: versions.length })} />
   {/if}
 </section>
+
+{#if formOpen}
+  <QuoteCounter
+    {versions}
+    title={productName || $t('deals.quote.title')}
+    kicker={[projectName, counterLabel].filter(Boolean).join(' · ')}
+    deadline={silent}
+    sending={busy}
+    onsend={send}
+    onClose={() => (formOpen = false)}
+  />
+{/if}
 
 <style>
   .quote {
     margin: 0 0 20px;
-    padding: 16px 18px;
-    border-radius: 16px;
-    border: 1px solid var(--border, rgba(127, 127, 127, 0.25));
-    background: var(--surface, transparent);
+    padding: 20px;
+    border-radius: 18px;
+    border: 1px solid var(--surface-line, rgba(0, 0, 0, 0.1));
+    background: var(--surface, #fff);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 14px;
   }
   .head {
     display: flex;
@@ -253,111 +194,72 @@
   }
   .title {
     font-weight: 700;
-    font-size: 15px;
+    font-size: 1.05rem;
   }
   .status {
-    font-size: 12px;
-    padding: 3px 10px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(127, 127, 127, 0.12);
+    background: var(--surface-2, #f7f5ef);
+    color: var(--surface-muted, #6b6156);
   }
   .status.mine {
-    background: rgba(255, 0, 146, 0.12);
-    color: #ff0092;
-    font-weight: 600;
+    background: var(--nego-table);
+    color: var(--nego-table-ink);
   }
   .now {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 4px 14px;
   }
   .amount {
-    font-size: 24px;
-    font-weight: 800;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
   }
   .amount.open {
-    font-size: 18px;
-    opacity: 0.8;
+    font-size: 1.3rem;
   }
   .calc {
-    font-size: 13px;
-    opacity: 0.7;
+    font-size: 0.95rem;
+    color: var(--surface-muted, #6b6156);
   }
   .hint {
     margin: 0;
-    font-size: 13px;
-    opacity: 0.8;
+    font-size: 0.95rem;
     line-height: 1.5;
-  }
-  .rounds summary {
-    cursor: pointer;
-    font-size: 13px;
-    opacity: 0.8;
-  }
-  .rounds ol {
-    margin: 8px 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 13px;
-  }
-  .rounds li {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .form label {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 12px;
-  }
-  .form label.wide,
-  .form .wide,
-  .form .draft-total,
-  .form .btns {
-    grid-column: 1 / -1;
-  }
-  .form input {
-    padding: 8px 10px;
-    border-radius: 10px;
-    border: 1px solid rgba(127, 127, 127, 0.35);
-    background: transparent;
-    color: inherit;
-    font-size: 14px;
-  }
-  .draft-total {
-    font-size: 14px;
-    font-weight: 600;
+    color: var(--surface-muted, #6b6156);
   }
   .btns {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
   }
   .btns button {
-    padding: 9px 16px;
-    border-radius: 12px;
-    font-size: 14px;
-    cursor: pointer;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 13px;
+    font-size: 1rem;
+    font-weight: 500;
     border: 1px solid transparent;
   }
+  .btns button:focus-visible {
+    outline: 2px solid var(--surface-accent, #b80069);
+    outline-offset: 2px;
+  }
   .primary {
-    background: #ff0092;
-    color: #fff;
+    background: var(--surface-accent, #b80069);
+    color: var(--surface, #fff);
   }
   .ghost {
     background: transparent;
-    border-color: rgba(127, 127, 127, 0.4) !important;
+    border-color: var(--surface-line, rgba(0, 0, 0, 0.1)) !important;
     color: inherit;
+  }
+  .ghost:hover {
+    border-color: var(--surface-accent, #b80069) !important;
   }
   .btns button:disabled {
     opacity: 0.5;

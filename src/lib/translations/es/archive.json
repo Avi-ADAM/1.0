@@ -59,8 +59,6 @@
   "nego": {
     "title": "Proponer otra versión",
     "modeQuestion": "¿Qué propones?",
-    "modeKeep": "Mantenerlo, con cambios",
-    "modeArchive": "Retirarlo, en otros términos",
     "name": "Nombre",
     "descrip": "Descripción",
     "hm": "Horas / cantidad",
@@ -71,14 +69,16 @@
     "whyPlaceholder": "Qué te lleva a esta propuesta",
     "was": "antes: {{value}}",
     "hoursQuestion": "¿Qué pasa con las horas acumuladas?",
-    "submit": "Enviar propuesta",
     "cancel": "Cancelar",
     "sending": "Enviando…",
-    "clockReset": "Enviar reinicia el reloj de la decisión",
     "kindOf": "Tipo",
     "howMany": "Personas necesarias",
     "shiftsMin": "Mínimo de turnos por ciclo",
-    "shiftsMax": "Máximo de turnos por ciclo"
+    "shiftsMax": "Máximo de turnos por ciclo",
+    "outcome": "Qué pasa con esto",
+    "stays": "Se queda en la rikma",
+    "leaves": "Sale de la rikma",
+    "frees": "El compromiso termina y la necesidad se abre de nuevo"
   },
   "toast": {
     "approved": "Firmaste la versión sobre la mesa",

@@ -387,7 +387,13 @@ export function bidsOf(field: TermField | undefined, versions: NegoVersion[]): B
   const seen = new Map<number, Bid>();
   let before: number | null = null;
   for (const v of versions) {
-    const value = num(termOf(field, v.terms));
+    const said = termOf(field, v.terms);
+    // Nobody named a number (an open price, no ceiling): that is not a bid of 0.
+    if (said == null || said === '') {
+      before = null;
+      continue;
+    }
+    const value = num(said);
     // A version that left the number alone did not say it.
     if (value !== before) seen.set(value, { value, by: v.by, byUser: v.byUser, side: v.side, n: v.n, onTable: false });
     if (v.onTable) seen.set(value, { ...seen.get(value)!, onTable: true });

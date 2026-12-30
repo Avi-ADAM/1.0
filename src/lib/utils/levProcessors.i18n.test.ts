@@ -245,6 +245,29 @@ describe('levProcessors i18n (Phase 2.1)', () => {
     expect(allPmash).toContain(enMash.perUnit);
   });
 
+  it('reads the rounds as the extractor hands them over, each against the version it led to', () => {
+    const round = (perhour: number, createdAt: string) => ({
+      attributes: { users_permissions_user: { data: { id: '3' } }, perhour, createdAt }
+    });
+    const [pend] = P.processPends(
+      [
+        {
+          ...pendSample,
+          users: [],
+          negopendmissions: [round(80, '2026-10-01T10:00:00Z'), round(90, '2026-10-02T10:00:00Z')]
+        }
+      ] as any,
+      [],
+      makeT('en')
+    );
+    const said = pend.messege.map((m: any) => m.message);
+    expect(said).toHaveLength(2);
+    expect(said[0]).toContain('Hourly rate: 90 instead of 80');
+    expect(said[0]).toContain('Total: 1080 instead of 960');
+    expect(said[1]).toContain('Hourly rate: 100 instead of 90');
+    expect(said[1]).not.toContain(enLev.feed.oneTime);
+  });
+
   it('produces localized Hebrew output via he translation keys', () => {
     const he = makeT('he');
     const [pend] = P.processPends([pendSample] as any, [], he);

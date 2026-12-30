@@ -19,6 +19,8 @@
   import { isMobileOrTablet } from '$lib/utilities/device';
   import CardHeader from './CardHeader.svelte';
   import StipendCounterDrawer from '../StipendCounterDrawer.svelte';
+  import VersionCompare from '$lib/components/nego/VersionCompare.svelte';
+  import { stipendFields, stipendVersions } from '$lib/nego/agreements';
   import { dilutionForVoter } from '$lib/stipend/decisionView.js';
   import { getProjectValueSummary } from '$lib/equity/projectValueStore.svelte.js';
   import { getMemberValueTotal } from '$lib/equity/memberValueStore.svelte.js';
@@ -102,6 +104,8 @@
 
   const mine = $derived(stipend?.myTurn !== false);
   const standing = $derived(stipend?.standing ?? {});
+  const versionFields = $derived(stipendFields($t));
+  const versions = $derived(stipendVersions(stipend, versionFields));
   const isProgram = $derived(stipend?.kind === 'stipendProgram');
 
   const cardType = $derived(
@@ -462,6 +466,10 @@
       </div>
     {/if}
 
+    {#if versions.length > 1}
+      <VersionCompare {versions} fields={versionFields} {projectId} title={$t('nego.v.versions', { count: versions.length })} />
+    {/if}
+
     <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-300">
       <span>{$t('stipend.card.signed', { count: stipend?.signedIds?.length ?? 0 })}</span>
       <span>{$t('stipend.card.awaiting', { count: stipend?.awaitingIds?.length ?? 0 })}</span>
@@ -497,7 +505,7 @@
       type="button"
       onclick={() => (confirmingFunder ? (confirmingFunder = false) : openChat())}
       disabled={openingChat}
-      class="flex-1 rounded-xl border border-gray-300 dark:border-slate-600 py-3 text-sm disabled:opacity-60"
+      class="flex-1 rounded-xl border border-gray-300 dark:border-slate-600 py-3 text-sm text-gray-800 dark:text-gray-100 disabled:opacity-60"
     >
       {confirmingFunder ? $t('stipend.actions.cancel') : $t('stipend.actions.chat')}
     </button>
@@ -505,7 +513,7 @@
       <button
         type="button"
         onclick={() => (counterOpen = true)}
-        class="flex-1 rounded-xl border border-gray-300 dark:border-slate-600 py-3 text-sm"
+        class="flex-1 rounded-xl border border-gray-300 dark:border-slate-600 py-3 text-sm text-gray-800 dark:text-gray-100"
       >
         ⚖️ {$t('stipend.actions.negotiate')}
       </button>
@@ -534,7 +542,20 @@
   </div>
 </div>
 
-<StipendCounterDrawer bind:open={counterOpen} {stipend} {projectId} onSent={onDone} />
+{#if counterOpen}
+  <StipendCounterDrawer
+    {stipend}
+    {projectId}
+    {projectName}
+    deadline={stipend?.maturesOnSilence === false ? null : timegramaDate || null}
+    ontalk={() => {
+      counterOpen = false;
+      openChat();
+    }}
+    onClose={() => (counterOpen = false)}
+    onSent={onDone}
+  />
+{/if}
 
 <style>
   .shadow-glow {

@@ -20,7 +20,10 @@
     /** Every number that was on the table for this term. */
     bids?: Bid[];
     min?: number;
+    max?: number;
     step?: number;
+    /** Nothing was said yet, so a 0 is an answer too. */
+    unsaid?: boolean;
   };
   let {
     number,
@@ -31,7 +34,9 @@
     projectId = null,
     bids = [],
     min = 0,
-    step
+    max = Infinity,
+    step,
+    unsaid = false
   }: Props = $props();
 
   const id = $props.id();
@@ -39,12 +44,12 @@
   let emptied = $state(false);
   const now = $derived(Number(numberb) || 0);
   const was = $derived(Number(number) || 0);
-  const changed = $derived(Math.abs(now - was) >= 0.005);
+  const changed = $derived(Math.abs(now - was) >= 0.005 || (unsaid && numberb != null));
 
   function set(v: number) {
-    const next = Math.max(min, Math.round(v * 100) / 100);
+    const next = Math.min(max, Math.max(min, Math.round(v * 100) / 100));
     // Back to the old number is the old value itself, so nothing is sent for it.
-    numberb = next === was ? number : next;
+    numberb = next === was && !unsaid ? number : next;
     emptied = false;
   }
   function typed(v: number) {
@@ -61,7 +66,7 @@
   }
 </script>
 
-<NegoField label={lebel} inputId={id} {changed} onundo={() => set(was)}>
+<NegoField label={lebel} inputId={id} {changed} onundo={() => (numberb = number)}>
   <div class="stepper">
     <button type="button" class="nego-soft" disabled={now <= min} onclick={() => move(-1)} aria-label={$t('nego.v.less')}>−</button>
     <span class="box">
@@ -79,7 +84,7 @@
       />
       {#if unit}<span class="unit">{unit}</span>{/if}
     </span>
-    <button type="button" class="nego-soft" onclick={() => move(1)} aria-label={$t('nego.v.more')}>+</button>
+    <button type="button" class="nego-soft" disabled={now >= max} onclick={() => move(1)} aria-label={$t('nego.v.more')}>+</button>
   </div>
   {#if bids.length > 1 || (changed && bids.length)}
     <BidLine {bids} mine={now} {money} {projectId} onpick={set} />

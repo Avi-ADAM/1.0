@@ -207,6 +207,8 @@
       side={quote.side}
       quote={quote.state}
       silenceAt={quote.silenceAt ?? null}
+      productName={data.productName}
+      projectName={data.projectName}
     />
   {/if}
 

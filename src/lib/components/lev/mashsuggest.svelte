@@ -187,6 +187,7 @@
    * @property {any} [sqedualedf]
    * @property {any} [sqadualedf] - end date (recurring expense window end)
    * @property {boolean} [recurring] - recurring monthly/yearly expense
+   * @property {any} [location] - where the listing says it is needed
    * @property {number} [cycleSize] - every N months/years
    * @property {any} [projectName]
    * @property {any} [mashName]
@@ -242,6 +243,7 @@
     sqadualedf,
     recurring = false,
     cycleSize = 1,
+    location = null,
     projectName,
     mashName,
     descrip,
@@ -387,6 +389,7 @@
           {easy}
           {recurring}
           {cycleSize}
+          {location}
           pendId={null}
           bridgeSourceId={id}
           sqadualed={deadLine}
