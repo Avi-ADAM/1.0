@@ -29,7 +29,7 @@
  *    get come first; the walk is what fills everything else (§15.3.3).
  */
 
-import { hashSource } from '$lib/translation/normalize.js';
+import { asRequestMode, hashFor } from '$lib/translation/normalize.js';
 import { detectLang } from '$lib/translation/detect.js';
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { activeSources, stringsForNode, type BackfillSource } from './backfillSources.js';
@@ -38,7 +38,7 @@ import { TranslateEngineError, type TranslateEngine } from './gemini.js';
 import { fillTranslations, type FillInput } from './fill.js';
 import type { DemandEntry } from './demand.js';
 import type { SurfaceKey } from './config.js';
-import type { Locale, TranslatableString, TranslationMode } from '$lib/translation/types.js';
+import type { Locale, RequestMode, TranslatableString } from '$lib/translation/types.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
 
 /** Retryable engine failures in a row before a run gives up for the day. */
@@ -55,7 +55,7 @@ export const HASHES_PER_CHECK = 200;
 export interface Candidate {
     hash: string;
     source: string;
-    mode: TranslationMode;
+    mode: RequestMode;
     /** `openMission.descrip` — stored as `firstSeenOn`, never part of a key. */
     path?: string;
     /** Sum of guest asks from the demand log. 0 for a string only the walk found. */
@@ -213,7 +213,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     const queue = new Map<string, Candidate>();
 
     for (const entry of demand) {
-        const hash = entry?.hash || (entry?.source ? hashSource(entry.source) : '');
+        const hash = entry?.hash || (entry?.source ? hashFor(entry.source, asRequestMode(entry.mode)) : '');
         if (!hash || !entry?.source) continue;
         const existing = queue.get(hash);
         if (existing) {
@@ -223,7 +223,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
         queue.set(hash, {
             hash,
             source: entry.source,
-            mode: entry.mode === 'transliterate' ? 'transliterate' : 'translate',
+            mode: asRequestMode(entry.mode),
             path: entry.path,
             demand: entry.count ?? 1
         });

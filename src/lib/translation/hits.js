@@ -28,6 +28,32 @@
  */
 
 /**
+ * Is this row a brand — a name the reader should see as its owner wrote it,
+ * with the row's text only as a small help to pronounce it?
+ *
+ * @param {TranslationHit | null | undefined} hit
+ * @returns {boolean}
+ */
+export function isBrand(hit) {
+    return !!hit && hit.mode === 'transliterate';
+}
+
+/**
+ * The small line beside a brand: how it sounds in the reader's script. Empty
+ * when there is nothing to add — the reader's script is the brand's own, or the
+ * engine kept it as written.
+ *
+ * @param {string} source
+ * @param {TranslationHit | null | undefined} hit
+ * @returns {string}
+ */
+export function brandGloss(source, hit) {
+    if (!hit || !isBrand(hit) || !isRealTranslation(hit)) return '';
+    const text = hit.text.trim();
+    return text.toLowerCase() === source.trim().toLowerCase() ? '' : text;
+}
+
+/**
  * Does this cache row carry text the reader could not otherwise read?
  *
  * @param {TranslationHit | null | undefined} hit

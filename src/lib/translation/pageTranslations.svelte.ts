@@ -30,8 +30,8 @@
  */
 
 import { fromStore } from 'svelte/store';
-import { hashSource } from './normalize.js';
-import { isRealTranslation } from './hits.js';
+import { hashFor, hashSource } from './normalize.js';
+import { isBrand, isRealTranslation } from './hits.js';
 import { warmTranslations } from './warm.js';
 import { autoTranslate, showOriginals } from '$lib/stores/autoTranslate.js';
 import type {
@@ -56,9 +56,10 @@ export interface PageTranslations {
      * The first *real* translation among these strings — the row a group's one
      * provenance line is about. An identity row never qualifies: its text is
      * the source, and a note under it would claim a translation nobody made.
+     * Nor does a brand: it is shown as written, so there is no original to offer.
      */
     firstReal(...texts: Text[]): TranslationHit | undefined;
-    /** Should this string be shown translated right now? */
+    /** Should this string be shown translated right now? Never for a brand. */
     showsTranslation(text: Text): boolean;
     /** The text to render for this string: the translation when it should show, else the source. */
     textFor(text: Text): string;
@@ -83,17 +84,20 @@ export function pageTranslations(
         });
     });
 
-    const hitFor = (text: Text) => (text ? hits[hashSource(text)] : undefined);
+    // A name's own row first: only a string that was sent as a rikma's name has
+    // one, and there it is the better answer than the same words as prose.
+    const hitFor = (text: Text) =>
+        text ? (hits[hashFor(text, 'name')] ?? hits[hashSource(text)]) : undefined;
 
     // `off` and "show originals" are honoured here as well as in the read path,
     // so a payload fetched before the reader changed their mind does not keep
     // rendering translations. Same rule `<Translated>` applies.
     const showsTranslation = (text: Text) =>
-        isRealTranslation(hitFor(text)) && pref.current !== 'off' && !originals.current;
+        isRealTranslation(hitFor(text)) && !isBrand(hitFor(text)) && pref.current !== 'off' && !originals.current;
 
     return {
         hitFor,
-        firstReal: (...texts: Text[]) => texts.map(hitFor).find((h) => isRealTranslation(h)),
+        firstReal: (...texts: Text[]) => texts.map(hitFor).find((h) => isRealTranslation(h) && !isBrand(h)),
         showsTranslation,
         textFor: (text: Text) => (showsTranslation(text) ? (hitFor(text)?.text ?? '') : (text ?? ''))
     };

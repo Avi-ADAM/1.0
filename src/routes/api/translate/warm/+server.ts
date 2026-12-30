@@ -29,7 +29,7 @@
 import { CODES } from '$lib/i18n/locales.js';
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { isWorthTranslating, normalizeForHash, hashSource } from '$lib/translation/normalize.js';
+import { asRequestMode, hashFor, isWorthTranslating, normalizeForHash } from '$lib/translation/normalize.js';
 import { flatFields } from '$lib/translation/fields.js';
 import { limits, warmLimits, writeEnabled, apiKey, stateDir } from '$lib/server/translation/config.js';
 import { serverGovernor } from '$lib/server/translation/governor.js';
@@ -38,7 +38,7 @@ import { geminiChain, TranslateEngineError } from '$lib/server/translation/gemin
 import { fillTranslations, isStorableSource, type FillInput } from '$lib/server/translation/fill.js';
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { warmLimiter, callerKey } from '$lib/server/translation/rateLimit.js';
-import type { Locale, TranslationMode } from '$lib/translation/types.js';
+import type { Locale } from '$lib/translation/types.js';
 import { clientAddressOf } from '$lib/server/clientAddress';
 
 const LOCALES: Locale[] = [...CODES];
@@ -171,12 +171,10 @@ function collectInputs(raw: unknown, max: number): FillInput[] {
         if (!source || source.length > MAX_LEN) continue;
         if (!isWorthTranslating(source)) continue;
 
-        const hash = hashSource(source);
+        const mode = asRequestMode((item as { mode?: unknown })?.mode);
+        const hash = hashFor(source, mode);
         if (seen.has(hash)) continue;
         seen.add(hash);
-
-        const rawMode = (item as { mode?: unknown })?.mode;
-        const mode: TranslationMode = rawMode === 'transliterate' ? 'transliterate' : 'translate';
 
         out.push({ source, mode, firstSeenOn: firstSeenOf(item) });
     }

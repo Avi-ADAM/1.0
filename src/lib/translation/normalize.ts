@@ -17,7 +17,7 @@
  */
 
 import { sha256Hex } from './sha256.js';
-import type { Locale, TranslationMode } from './types.js';
+import type { Locale, RequestMode, TranslationMode } from './types.js';
 
 /** Characters that count as whitespace, including the ones RTL text drags in. */
 const WS = /[\s\u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+/g;
@@ -41,12 +41,27 @@ export function hashSource(s: string): string {
 }
 
 /**
+ * The hash of a string asked about in `mode`.
+ *
+ * A `name` has a hash of its own. The same words can be a rikma's name and a
+ * product's title, and only the first may come back as a brand; and the rows
+ * bought when every name was translated as prose are simply never looked up
+ * again, so nothing has to be deleted.
+ */
+export function hashFor(s: string, mode: RequestMode): string {
+    return mode === 'name' ? hashSource(`name|${normalizeForHash(s)}`) : hashSource(s);
+}
+
+/** Read a mode that came from a client or a file. Anything unknown is prose. */
+export function asRequestMode(v: unknown): RequestMode {
+    return v === 'transliterate' || v === 'name' ? v : 'translate';
+}
+
+/**
  * The cache row's `key`: `${srcLang}.${tgtLang}.${hash}`.
  *
- * `mode` is deliberately **not** in the key. A given source string is either
- * prose or a name — the manifest decides which, once, per field — so the same
- * string never needs two rows for the same language pair. Should that ever
- * stop being true, the mode has to enter the key, not the row.
+ * `mode` is not a part of the key: the one mode that needs a row of its own,
+ * `name`, is already in the hash (`hashFor`).
  */
 export function cacheKey(srcLang: Locale, tgtLang: Locale, hash: string): string {
     return `${srcLang}.${tgtLang}.${hash}`;

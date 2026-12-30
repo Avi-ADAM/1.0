@@ -11,7 +11,7 @@ describe('the translatable-field manifest', () => {
 
     it('gives every field a mode and a positive max length', () => {
         for (const f of flatFields()) {
-            expect(['translate', 'transliterate']).toContain(f.mode);
+            expect(['translate', 'transliterate', 'name']).toContain(f.mode);
             expect(f.max).toBeGreaterThan(0);
         }
     });
