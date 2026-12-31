@@ -44,6 +44,14 @@ describe('displayName (PLAN_UGC_TRANSLATION §18)', () => {
         expect(displayName(u, 'en', { hit: hit({ engine: 'identity' }), allowEngine: true }).source).toBe('raw');
     });
 
+    it('a name in Han alone is native to a Chinese and to a Japanese reader, kana only to the second', () => {
+        expect(displayName({ username: '田中太郎' }, 'ja').source).toBe('native');
+        expect(displayName({ username: '田中太郎' }, 'zh').source).toBe('native');
+        expect(displayName({ username: '田中さくら' }, 'ja').source).toBe('native');
+        expect(displayName({ username: '田中さくら' }, 'zh').source).toBe('raw');
+        expect(displayName({ username: 'ברוך' }, 'ja').source).toBe('raw');
+    });
+
     it('never renders empty while a username exists, and tolerates no user', () => {
         expect(displayName({ username: 'ברוך', nameLatin: '   ' }, 'en')).toEqual({ text: 'ברוך', source: 'raw' });
         expect(displayName(null, 'en')).toEqual({ text: '', source: 'raw' });

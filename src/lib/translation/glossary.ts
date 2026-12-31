@@ -54,7 +54,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'rikma (asociación)',
             fr: 'rikma (partenariat)',
             zh: '里克玛（合伙）',
-            hi: 'रिक्मा (साझेदारी)'
+            hi: 'रिक्मा (साझेदारी)',
+            ja: 'リクマ（パートナーシップ）'
         },
         note: 'Never "tissue". A rikma is the partnership itself, not the project it runs.'
     },
@@ -69,7 +70,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'moach (centro del proyecto)',
             fr: 'moach (centre du projet)',
             zh: '莫阿赫（项目中心）',
-            hi: 'मोआख़ (परियोजना केंद्र)'
+            hi: 'मोआख़ (परियोजना केंद्र)',
+            ja: 'モアハ（プロジェクトの拠点）'
         },
         note: 'Never "brain". The moach is a rikma’s working page.'
     },
@@ -84,7 +86,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'lev (corazón / muro)',
             fr: 'lev (cœur / fil)',
             zh: '莱夫（心 / 动态）',
-            hi: 'लेव (दिल / फ़ीड)'
+            hi: 'लेव (दिल / फ़ीड)',
+            ja: 'Lev（ハート／フィード）'
         },
         note: 'Never "heart" alone — it is the personal feed, a named surface.'
     },
@@ -99,7 +102,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'haluka (reparto de beneficios)',
             fr: 'haluka (partage des bénéfices)',
             zh: '哈卢卡（利润分配）',
-            hi: 'हलूका (लाभ का बँटवारा)'
+            hi: 'हलूका (लाभ का बँटवारा)',
+            ja: 'ハルカ（利益の分配）'
         },
         note: 'Never "division" or "distribution" — it is a specific payout record.'
     },
@@ -114,7 +118,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'recurso',
             fr: 'ressource',
             zh: '资源',
-            hi: 'संसाधन'
+            hi: 'संसाधन',
+            ja: 'リソース'
         },
         note: 'This one *is* an ordinary word; it is here so it stays consistent.'
     },
@@ -129,7 +134,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'misión',
             fr: 'mission',
             zh: '任务',
-            hi: 'मिशन'
+            hi: 'मिशन',
+            ja: 'ミッション'
         }
     },
     {
@@ -143,7 +149,8 @@ export const GLOSSARY: GlossaryTerm[] = [
             es: 'sheirut (servicio)',
             fr: 'sheirut (service)',
             zh: '谢鲁特（服务）',
-            hi: 'शेरूत (सेवा)'
+            hi: 'शेरूत (सेवा)',
+            ja: 'シェイルート（サービス）'
         },
         note: 'A sheirut is a booked service delivery, not the generic word.'
     },
@@ -151,7 +158,7 @@ export const GLOSSARY: GlossaryTerm[] = [
         he: '1lev1',
         aliases: ['1💗1', '1lev1.com'],
         invariant: true,
-        render: { he: '1lev1', en: '1lev1', ar: '1lev1', ru: '1lev1', es: '1lev1', fr: '1lev1', zh: '1lev1', hi: '1lev1' },
+        render: { he: '1lev1', en: '1lev1', ar: '1lev1', ru: '1lev1', es: '1lev1', fr: '1lev1', zh: '1lev1', hi: '1lev1', ja: '1lev1' },
         note: 'The platform name. Never translated, never transliterated.'
     }
 ];
@@ -195,7 +202,7 @@ export function glossaryViolations(
 ): GlossaryTerm[] {
     const out = (typeof output === 'string' ? output : '').toLowerCase();
     return termsIn(source).filter((term) => {
-        const head = term.render[target].split('(')[0].trim().toLowerCase();
+        const head = term.render[target].split(/[(（]/)[0].trim().toLowerCase();
         return head.length > 0 && !out.includes(head);
     });
 }

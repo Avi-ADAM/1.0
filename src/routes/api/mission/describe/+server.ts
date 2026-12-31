@@ -19,9 +19,9 @@ const VALID_LANGS = new Set<Lang>(['he', 'en', 'ar']);
 function pickLang(raw: unknown, cookieLang: string | undefined): Lang {
   const candidate = String(raw ?? cookieLang ?? 'he').toLowerCase() as Lang;
   if (VALID_LANGS.has(candidate)) return candidate;
-  // Written for he/en/ar only. A Russian, Spanish, French, Chinese or Hindi reader is better
-  // served by English than by Hebrew.
-  return ['ru', 'es', 'fr', 'zh', 'hi'].includes(candidate) ? 'en' : 'he';
+  // Written for he/en/ar only. A Russian, Spanish, French, Chinese, Hindi or Japanese
+  // reader is better served by English than by Hebrew.
+  return ['ru', 'es', 'fr', 'zh', 'hi', 'ja'].includes(candidate) ? 'en' : 'he';
 }
 
 const LANG_NAMES: Record<Lang, string> = {

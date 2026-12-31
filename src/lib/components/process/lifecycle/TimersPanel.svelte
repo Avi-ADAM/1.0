@@ -50,6 +50,8 @@
                 ? 'zh-CN'
                 : $langStore === 'hi'
                   ? 'hi-IN'
+                  : $langStore === 'ja'
+                    ? 'ja-JP'
                   : 'en-GB'
   );
 

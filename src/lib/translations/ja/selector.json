@@ -1,0 +1,15 @@
+{
+  "searchValues": "価値観を検索・選択",
+  "searchSkills": "スキルを検索・選択",
+  "searchRoles": "役割を検索・選択",
+  "searchWorkways": "創作のしかたを検索・選択",
+  "identicalValue": "同じ価値観がすでにあります：",
+  "identicalSkill": "同じスキルがすでにあります：",
+  "identicalRole": "同じ役割がすでにあります：",
+  "identicalWorkway": "同じ創作のしかたがすでにあります：",
+  "similarValue": "既存の価値観とよく似ています：",
+  "similarSkill": "既存のスキルとよく似ています：",
+  "similarRole": "既存の役割とよく似ています：",
+  "similarWorkway": "既存の創作のしかたとよく似ています：",
+  "addPrefix": "作成する"
+}

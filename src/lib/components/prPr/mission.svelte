@@ -24,6 +24,7 @@
   import frMission from '$lib/translations/fr/mission.json';
   import zhMission from '$lib/translations/zh/mission.json';
   import hiMission from '$lib/translations/hi/mission.json';
+  import jaMission from '$lib/translations/ja/mission.json';
   import SkillSelector from '../ui/SkillSelector.svelte';
   import RoleSelector from '../ui/RoleSelector.svelte';
   import { t as trans } from '$lib/translations';
@@ -372,7 +373,7 @@
   const inRikma = (/** @type {number} */ n) =>
     entryCurrency === rikmaCur ? n : (convert(n, entryCurrency, rikmaCur, money.fx) ?? n);
 
-  const missionByLang = { he: heMission, en: enMission, ar: arMission, ru: ruMission, es: esMission, fr: frMission, zh: zhMission, hi: hiMission };
+  const missionByLang = { he: heMission, en: enMission, ar: arMission, ru: ruMission, es: esMission, fr: frMission, zh: zhMission, hi: hiMission, ja: jaMission };
   const mf = $derived((missionByLang[$lang] ?? missionByLang.he).form);
   const ml = $derived((missionByLang[$lang] ?? missionByLang.he).location);
 

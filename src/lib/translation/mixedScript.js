@@ -36,9 +36,10 @@ const SCRIPTS = [
     ['Arabic', /[\u0600-\u06ff\u0750-\u077f\ufb50-\ufdff\ufe70-\ufeff]/],
     ['Cyrillic', /[\u0400-\u04ff]/],
     ['Greek', /[\u0370-\u03ff]/],
-    // Chinese (zh). Han has no letter case and no spaces between words, so a
-    // `\p{L}+` run is a whole clause — see the Han + Latin rule below.
-    ['Han', /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/],
+    // Chinese (zh) and Japanese (ja). Han has no letter case and no spaces
+    // between words, so a `\p{L}+` run is a whole clause — see the Han + Latin
+    // rule below. Kana counts as Han: Japanese writes the two in one word.
+    ['Han', /[\u3005-\u3007\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/],
     ['Latin', /[A-Za-z\u00c0-\u00ff\u0100-\u017f]/]
 ];
 
@@ -117,8 +118,8 @@ export function corruptedWords(text, opts = {}) {
             if (s) counts.set(s, (counts.get(s) ?? 0) + 1);
         }
         if (counts.size < 2) continue;
-        // Chinese writes Latin straight against Han with no space between
-        // (`通过WhatsApp联系`, `维生素C`, `T恤`): ordinary, never a stray letter.
+        // Chinese and Japanese write Latin straight against Han with no space
+        // between (`通过WhatsApp联系`, `维生素C`, `Tシャツ`): ordinary, never a stray letter.
         // Han beside any *other* non-Latin alphabet is still a clash below.
         if (counts.size === 2 && counts.has('Han') && counts.has('Latin')) continue;
 

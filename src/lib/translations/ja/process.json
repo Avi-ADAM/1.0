@@ -1,0 +1,55 @@
+{
+  "creator": {
+    "title": "プロセスを作成",
+    "subtitle": "まず必要なことを作成し、それからミッションやリソースを追加します。",
+    "name": "プロセスの名前",
+    "description": "必要なことの説明",
+    "create": "プロセスを作成",
+    "pickExisting": "または既存のプロセスを続ける",
+    "useThis": "使う"
+  },
+  "board": {
+    "empty": "このプロジェクトにはまだプロセスがありません。",
+    "stages": {
+      "need": "必要なこと",
+      "pending": "保留中",
+      "open": "募集中",
+      "candidates": "候補者",
+      "execution": "実行",
+      "approval": "最終承認",
+      "completion": "完了"
+    },
+    "next": "次の段階",
+    "forum": "メインフォーラム",
+    "select": "追加の流れに使う"
+  },
+  "months": {
+    "title": "月別の時間",
+    "total": "合計",
+    "hours": "時間",
+    "stateLive": "今月",
+    "stateApproved": "承認済み",
+    "stateFiled": "終了",
+    "stateMismatch": "タイマーから",
+    "stateUnverified": "タイマーなし",
+    "noteFiled": "月次の台帳には{{hours}}とあります。ここの数字はタイマーから計算しています。",
+    "noteMissing": "この月は月次の台帳に記録されていません。数字はタイマーから計算しています。",
+    "noteUnverified": "この月に該当するタイマーがないため、台帳の内容を表示しています。",
+    "noteRunning": "タイマーが動いています。この数字はリアルタイムで更新されます。",
+    "noteOpen": "この月はまだ終わっていません。来月の初めに記録されます。",
+    "openProcess": "プロセスのページ"
+  },
+  "timers": {
+    "title": "タイマー",
+    "none": "タイマーはまだありません",
+    "monthTotal": "合計",
+    "hours": "時間",
+    "running": "計測中",
+    "saved": "保存済み",
+    "approved": "承認済み",
+    "awaiting": "承認待ち"
+  },
+  "node": {
+    "chatLabel": "チャットを開く"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "hub": {
+    "vote": "{{kind}}：リクマ「{{rikma}}」の「{{what}}」",
+    "voteUntitled": "リクマ「{{rikma}}」の{{kind}}",
+    "cycle": "リクマ「{{rikma}}」の「{{what}}」の毎月のサイクル"
+  },
+  "bell": {
+    "title": "お知らせ",
+    "empty": "いまはお知らせがありません",
+    "pendingOffers": "新着{{count}}件",
+    "untitled": "無題の願い"
+  },
+  "ui": {
+    "more": "ほか{{count}}件",
+    "expand": "開く",
+    "clock": "返事がなければ自動で承認されます：{{when}}",
+    "needsSignature": "これは沈黙では承認されません。署名を待っています。",
+    "approve": "承認する",
+    "approving": "送信中…",
+    "signed": "署名しました ✓ ほかの人を待っています",
+    "moved": "その後、条件が変わりました。開いて新しい案を見てください",
+    "failed": "承認できませんでした。開いて、そこから試してください。",
+    "hide": "非表示",
+    "hideClock": "非表示にしても同意期間は止まりません。返事がなければ自動で承認されます：{{when}}。",
+    "hideConfirm": "それでも非表示にする",
+    "hideCancel": "キャンセル",
+    "showHidden": "非表示のものを表示（{{count}}）",
+    "unhide": "元に戻す"
+  },
+  "wish": {
+    "someNeed": "願いに必要なもの",
+    "product": "{{who}}さんからの提供：願い「{{wish}}」に「{{product}}」",
+    "offer": "{{who}}さんからの提供：願い「{{wish}}」の「{{item}}」",
+    "counter": "{{who}}さんからの対案：願い「{{wish}}」の「{{item}}」",
+    "counterAnon": "対案：願い「{{wish}}」の「{{item}}」",
+    "invite": "{{who}}さんからの招待：願い「{{wish}}」の「{{item}}」",
+    "inviteAnon": "招待：願い「{{wish}}」の「{{item}}」"
+  },
+  "deal": {
+    "somePart": "取引の一部",
+    "offer": "{{who}}さんが取引「{{deal}}」の「{{item}}」を引き受けたいと申し出ています。あなたの署名を待っています",
+    "edit": "{{who}}さんからの依頼：取引「{{deal}}」の「{{item}}」の変更",
+    "editAnon": "依頼：取引「{{deal}}」の「{{item}}」の変更",
+    "due": "取引「{{deal}}」の支払い",
+    "part": "取引「{{deal}}」のあなたの分の支払いを受け取ったことを確認してください"
+  },
+  "lev": {
+    "someItem": "リクマの項目",
+    "someWish": "願い",
+    "pends": "リクマ「{{rikma}}」の新しいミッション「{{item}}」の提案",
+    "pmashes": "リクマ「{{rikma}}」の新しいリソース「{{item}}」の提案",
+    "askedcoin": "{{who}}さんがリクマ「{{rikma}}」のミッション「{{item}}」への参加を希望しています",
+    "askedcoinAnon": "リクマ「{{rikma}}」のミッション「{{item}}」への参加希望",
+    "askedm": "{{who}}さんがリクマ「{{rikma}}」に「{{item}}」を提供したいと申し出ています",
+    "askedmAnon": "リクマ「{{rikma}}」への「{{item}}」の提供の申し出",
+    "fiapp": "{{who}}さんからの報告：リクマ「{{rikma}}」の「{{item}}」が完了しました",
+    "fiappAnon": "報告：リクマ「{{rikma}}」の「{{item}}」が完了しました",
+    "fiappHours": "{{who}}さんからの時間の報告：リクマ「{{rikma}}」の「{{item}}」",
+    "fiappHoursAnon": "時間の報告：リクマ「{{rikma}}」の「{{item}}」",
+    "wegetsWaiting": "リクマ「{{rikma}}」で{{who}}さんからの「{{item}}」を待っています",
+    "wegetsWaitingAnon": "リクマ「{{rikma}}」で「{{item}}」を待っています",
+    "wegets": "{{who}}さんからの報告：リクマ「{{rikma}}」に「{{item}}」を引き渡しました",
+    "wegetsAnon": "報告：リクマ「{{rikma}}」に「{{item}}」が引き渡されました",
+    "wishoffer": "{{who}}さんからの提供：願い「{{wish}}」の「{{item}}」",
+    "wishofferAnon": "提供：願い「{{wish}}」の「{{item}}」",
+    "saleClaim": "リクマ「{{rikma}}」で「{{item}}」の売上が報告されました。報告では、お金はあなたが持っているとされています",
+    "decision": "リクマ「{{rikma}}」の決定：{{what}}",
+    "archive": "{{who}}さんからの提案：リクマ「{{rikma}}」から「{{item}}」を外す",
+    "archiveAnon": "提案：リクマ「{{rikma}}」から「{{item}}」を外す",
+    "release": "{{who}}さんからの提案：リクマ「{{rikma}}」の「{{item}}」を解除する",
+    "releaseAnon": "提案：リクマ「{{rikma}}」の「{{item}}」を解除する",
+    "addHours": "{{who}}さんからの依頼：リクマ「{{rikma}}」の「{{item}}」に{{count}}時間を追加",
+    "addHoursAnon": "依頼：リクマ「{{rikma}}」の「{{item}}」に{{count}}時間を追加",
+    "addHoursOne": "{{who}}さんからの依頼：リクマ「{{rikma}}」の「{{item}}」に1時間を追加",
+    "addHoursOneAnon": "依頼：リクマ「{{rikma}}」の「{{item}}」に1時間を追加",
+    "removeHours": "{{who}}さんからの依頼：リクマ「{{rikma}}」の「{{item}}」から{{count}}時間を減らす",
+    "removeHoursAnon": "依頼：リクマ「{{rikma}}」の「{{item}}」から{{count}}時間を減らす",
+    "removeHoursOne": "{{who}}さんからの依頼：リクマ「{{rikma}}」の「{{item}}」から1時間を減らす",
+    "removeHoursOneAnon": "依頼：リクマ「{{rikma}}」の「{{item}}」から1時間を減らす",
+    "edit": "{{who}}さんからの依頼：リクマ「{{rikma}}」の「{{item}}」の変更",
+    "editAnon": "依頼：リクマ「{{rikma}}」の「{{item}}」の変更",
+    "haluk": "リクマ「{{rikma}}」の利益の分配の提案「{{item}}」",
+    "fallback": "{{kind}}：{{what}}"
+  },
+  "term": {
+    "raise": "+{{value}}"
+  },
+  "notify": {
+    "openRikma": "リクマで開く",
+    "openLev": "ハートで開く"
+  },
+  "task": {
+    "approve": "タスク「{{item}}」があなたに渡されました。引き受けの返事を待っています",
+    "validate": "タスク「{{item}}」が完了と報告されました。あなたの確認を待っています"
+  }
+}

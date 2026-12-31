@@ -1,6 +1,6 @@
 /**
  * The shared catalog — skills, roles, work-ways, values, resources — as a translation
- * surface, in all eight languages (PLAN_UGC_TRANSLATION §19).
+ * surface, in every language of the site (PLAN_UGC_TRANSLATION §19).
  *
  * **A catalog row is stored the way it was typed.** Its name is the source
  * string, whatever language that is, and every reader's language — Hebrew and
@@ -99,6 +99,8 @@ export function vocabSourceLang(name: string): Locale {
             return 'ru';
         case 'han':
             return 'zh';
+        case 'kana':
+            return 'ja';
         case 'devanagari':
             return 'hi';
         default:

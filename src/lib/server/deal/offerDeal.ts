@@ -277,7 +277,8 @@ export async function notifyDealClientsOfCounter(
             es: 'Se propusieron nuevas condiciones para una parte de tu trato',
             fr: 'De nouvelles conditions ont été proposées pour une partie de votre accord',
             zh: '您交易中的一部分有了新的条件提议',
-            hi: 'आपके सौदे के एक हिस्से के लिए नई शर्तें प्रस्तावित की गई हैं'
+            hi: 'आपके सौदे के एक हिस्से के लिए नई शर्तें प्रस्तावित की गई हैं',
+            ja: '取引の一部に新しい条件が提案されました'
           },
           body: {
             he: `על "${deal.offerName}" הוצעה גרסה חדשה. מה שיסוכם יתווסף לסכום העסקה, ולכן גם החתימה שלך על הגרסה הזו נדרשת — אפשר לאשר או לדבר על זה בעמוד העסקה.`,
@@ -287,7 +288,8 @@ export async function notifyDealClientsOfCounter(
             es: `Se propuso una nueva versión para «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que esta versión también necesita tu firma: apruébala o conversa en la página del trato.`,
             fr: `Une nouvelle version a été proposée pour « ${deal.offerName} ». Ce qui sera convenu s’ajoute à votre accord, donc cette version a aussi besoin de votre signature — approuvez-la ou discutez-en sur la page de l’accord.`,
             zh: `"${deal.offerName}" 有了一个新版本提议。商定的内容会计入您的交易金额，所以这个版本也需要您的签署——请批准，或在交易页面上商量。`,
-            hi: `"${deal.offerName}" के लिए एक नया संस्करण प्रस्तावित किया गया है। जो तय होगा वह आपके सौदे में जुड़ जाएगा, इसलिए इस संस्करण पर भी आपके हस्ताक्षर ज़रूरी हैं — इसे स्वीकृत कीजिए या सौदे के पेज पर इस पर बात कीजिए।`
+            hi: `"${deal.offerName}" के लिए एक नया संस्करण प्रस्तावित किया गया है। जो तय होगा वह आपके सौदे में जुड़ जाएगा, इसलिए इस संस्करण पर भी आपके हस्ताक्षर ज़रूरी हैं — इसे स्वीकृत कीजिए या सौदे के पेज पर इस पर बात कीजिए।`,
+            ja: `「${deal.offerName}」に新しい版が提案されました。合意した内容は取引に加わるため、この版にもあなたの署名が必要です。取引のページで、承認するか話し合ってください。`
           }
         },
         intent: 'consent',
@@ -329,7 +331,8 @@ export async function notifyDealClients(
             es: 'Alguien quiere tomar una parte de tu trato',
             fr: 'Quelqu’un souhaite prendre en charge une partie de votre accord',
             zh: '有人想承接您交易中的一部分',
-            hi: 'कोई आपके सौदे का एक हिस्सा लेना चाहता है'
+            hi: 'कोई आपके सौदे का एक हिस्सा लेना चाहता है',
+            ja: '取引の一部を引き受けたい人がいます'
           },
           body: {
             he: `${who ? 'הצעה מאת ' + who + ':' : 'הוצעה הצעה'} לבצע את "${deal.offerName}". מה שיסוכם יתווסף לסכום העסקה, ולכן גם החתימה שלך נדרשת — אפשר לאשר או לדבר על זה בעמוד העסקה.`,
@@ -339,7 +342,8 @@ export async function notifyDealClients(
             es: `${who ? who + ' se ofreció' : 'Hay una oferta'} para tomar «${deal.offerName}». Lo que se acuerde se suma a tu trato, así que también hace falta tu firma: apruébalo o conversa en la página del trato.`,
             fr: `${who ? who + ' a proposé' : 'Une proposition a été faite'} de prendre en charge « ${deal.offerName} ». Ce qui sera convenu s’ajoute à votre accord, donc votre signature est aussi nécessaire — approuvez-la ou discutez-en sur la page de l’accord.`,
             zh: `${who ? who + ' 提出' : '有人提出'}承接 "${deal.offerName}"。商定的内容会计入您的交易金额，所以也需要您的签署——请批准，或在交易页面上商量。`,
-            hi: `${who ? who + ' ने' : 'किसी ने'} "${deal.offerName}" लेने की पेशकश की है। जो तय होगा वह आपके सौदे में जुड़ जाएगा, इसलिए आपके हस्ताक्षर भी ज़रूरी हैं — इसे स्वीकृत कीजिए या सौदे के पेज पर इस पर बात कीजिए।`
+            hi: `${who ? who + ' ने' : 'किसी ने'} "${deal.offerName}" लेने की पेशकश की है। जो तय होगा वह आपके सौदे में जुड़ जाएगा, इसलिए आपके हस्ताक्षर भी ज़रूरी हैं — इसे स्वीकृत कीजिए या सौदे के पेज पर इस पर बात कीजिए।`,
+            ja: `${who ? `${who}さんから` : ''}「${deal.offerName}」を引き受ける申し出がありました。合意した内容は取引に加わるため、あなたの署名も必要です。取引のページで、承認するか話し合ってください。`
           }
         },
         intent: 'consent',

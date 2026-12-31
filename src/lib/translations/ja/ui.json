@@ -1,0 +1,176 @@
+{
+  "searching": "検索中...",
+  "selectAndAdd": "選択",
+  "dismiss": "閉じる",
+  "addAnyway": "それでも追加",
+  "tryAgain": "もう一度試す",
+  "errorMsg": "問題が発生しました。もう一度お試しください",
+  "repo": {
+    "label": "リクマのコード",
+    "title": "リクマのコードリポジトリを新しいタブで開く"
+  },
+  "license": {
+    "mit": "MITライセンス",
+    "apache": "Apache 2.0ライセンス",
+    "rikma": "リクマライセンス",
+    "rikmaDelayed": "リクマライセンス · {{years}}年後に公開",
+    "rikmaShared": "共有リクマ",
+    "rikmaSharedDelayed": "共有リクマ · {{years}}年後に公開",
+    "sharedHint": "コードは誰でも読めます。一緒に作りませんか。ミッションを引き受けるか、リソースを持ち寄ってください",
+    "sharedJoin": "参加のしかた",
+    "openHint": "オープンソース：どんな用途でも無料です。",
+    "rikmaHint": "コードは公開されていて、貢献した人はパートナーになります。商用利用にはリクマの同意が必要です。",
+    "since": "{{date}}から"
+  },
+  "share": {
+    "label": "共有",
+    "defaultTitle": "1💗1で見てみてください",
+    "defaultDesc": "1💗1：一緒に働くリクマのネットワーク",
+    "project": "1💗1のリクマです。何をしているか見て、参加してください",
+    "support": "1💗1でこのリクマを支援できます",
+    "user": "1💗1のパートナー",
+    "mission": "1💗1で募集中のミッションです。引き受けてパートナーになりましょう",
+    "resource": "1💗1で探しているリソースです。提供してパートナーになりましょう",
+    "product": "1💗1の商品",
+    "wish": "1💗1の願いです。助けを求めている人がいます",
+    "maagad": "1💗1の需要グループです。参加してください",
+    "map": "1💗1の需要と供給のマップ",
+    "projects": "1💗1でリクマを見つける",
+    "products": "1💗1の商品",
+    "missions": "1💗1で募集中のミッション",
+    "resources": "1💗1で探しているリソース",
+    "whatsapp": "WhatsApp",
+    "whatsappGroup": "WhatsAppグループに送る",
+    "rikmaInvite": "1💗1のリクマ「{{name}}」をご覧ください。そこでの決定はすべて同意によって決まり、あなたも参加できます：",
+    "telegram": "Telegram",
+    "copy": "メッセージをコピー",
+    "copied": "コピーしました ✓",
+    "more": "もっと…",
+    "dismiss": "閉じる"
+  },
+  "richText": {
+    "paragraph": "<p>段落</p>",
+    "linkPrompt": "URLを入力",
+    "boldLetter": "B",
+    "h1": "<h1>見出し</h1>",
+    "h3": "<h3>小見出し</h3>",
+    "list": "リスト",
+    "numberedList": "1. リスト",
+    "quote": "引用",
+    "line": "区切り線"
+  },
+  "dateInput": {
+    "select": "日付を選択"
+  },
+  "numberInput": {
+    "maxQuantityReached": "利用できる数量の上限に達しました",
+    "minQuantityReached": "最小数量に達しました",
+    "cannotExceedAvailable": "利用できる数量を超えることはできません：{{max}}",
+    "cannotGoBelowZero": "ゼロより小さくできません"
+  },
+  "locationView": {
+    "online": "オンライン",
+    "onsite": "現地",
+    "hybrid": "ハイブリッド",
+    "empty": "場所の指定なし",
+    "range": "範囲",
+    "km": "km",
+    "showMap": "地図を表示",
+    "hideMap": "地図を隠す",
+    "loadingMap": "地図を読み込み中…"
+  },
+  "input": {
+    "addImage": "画像を追加",
+    "uploadingImage": "画像をアップロード中"
+  },
+  "consent": {
+    "badge": {
+      "signed": "検証済み",
+      "pending": "保留中",
+      "unsigned": "未署名",
+      "unverified": "検証に失敗しました"
+    },
+    "status": {
+      "idle": {
+        "label": "初期化中",
+        "help": "暗号によるIDはまだ作成されていません"
+      },
+      "creating": {
+        "label": "鍵を作成中…",
+        "help": "取り出し不可のEd25519鍵を生成しています"
+      },
+      "registering": {
+        "label": "登録中…",
+        "help": "公開鍵をミラーサーバーに公開しています"
+      },
+      "ready": {
+        "label": "署名の準備完了",
+        "help": "意味のある操作はすべて、暗号で署名されます"
+      },
+      "local-only": {
+        "label": "ローカルのみ",
+        "help": "鍵はこのデバイスにあります。サーバーはまだ確認していません"
+      },
+      "unsupported": {
+        "label": "非対応",
+        "help": "このブラウザは WebCrypto / IndexedDB に対応していません"
+      },
+      "error": {
+        "label": "エラー",
+        "help": "IDの設定に失敗しました。詳しくはIDのページをご覧ください"
+      }
+    }
+  },
+  "appearance": {
+    "title": "外観",
+    "settings": "設定",
+    "language": "言語",
+    "look": "見た目",
+    "brightness": "明るさ",
+    "themePersonal": "パーソナル",
+    "themePersonalDesc": "金とピンク、やわらかい角",
+    "themeBusiness": "ビジネス",
+    "themeBusinessDesc": "高いコントラスト、色は控えめ",
+    "mode_light": "昼",
+    "mode_dark": "夜",
+    "mode_system": "デバイス",
+    "followingSystem": "デバイスの設定に合わせています。現在は{{mode}}"
+  },
+  "a11y": {
+    "title": "アクセシビリティ",
+    "skip": "メインコンテンツへ移動",
+    "textSize": "文字の大きさ",
+    "contrast": "高コントラスト",
+    "links": "リンクを強調",
+    "font": "読みやすいフォント",
+    "motionOn": "動き：オン",
+    "motionPaused": "動き：一時停止",
+    "motionHidden": "動き：非表示",
+    "reset": "設定をリセット"
+  },
+  "offline": {
+    "title": "インターネットに接続されていません",
+    "body": "表示されている内容は古い可能性があります。オンラインに戻ると自動で更新します。",
+    "back": "オンラインに戻りました。その間に変わった内容を更新しています",
+    "stillLoading": "まだ読み込み中です。",
+    "trouble": "ネットワーク接続に問題があります。",
+    "shownToday": "いまは{{when}}のデータを表示しています。",
+    "shownSince": "いまは{{when}}のデータを表示しています。",
+    "snapshot": {
+      "title": "サーバーが応答しません。これは最後に保存されたリクマの状態です",
+      "when": "{{when}}に1lev1が署名しました。それ以降の変更は表示されていません。",
+      "fromPeer": "たったいま別のメンバーのデバイスから受け取りました。署名は確認済みです。",
+      "asking": "より新しい状態を持っていないか、リクマのほかのメンバーに尋ねています…",
+      "readOnly": "閲覧のみ。操作はサーバーが戻ると使えるようになります。",
+      "retry": "もう一度試す",
+      "members": "メンバー",
+      "openMissions": "募集中のミッション",
+      "running": "進行中のミッション",
+      "openResources": "募集中のリソース",
+      "pending": "投票待ち",
+      "products": "商品",
+      "splits": "進行中の分配",
+      "hours": "{{count}}時間"
+    }
+  }
+}

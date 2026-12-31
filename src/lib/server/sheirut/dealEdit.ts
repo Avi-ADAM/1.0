@@ -222,7 +222,8 @@ export async function notifyDealClientsOfRecipe(notifier: any, context: any, sig
             es: 'Hacer lo que pediste requiere más trabajo',
             fr: 'Réaliser ce que vous avez demandé demande plus de travail',
             zh: '要做出您要的东西，需要更多工作',
-            hi: 'आपने जो माँगा है, उसे बनाने में और काम लगेगा'
+            hi: 'आपने जो माँगा है, उसे बनाने में और काम लगेगा',
+            ja: 'ご依頼のものを作るには、もう少し作業が必要です'
           },
           body: {
             he: `ב"${name}" מבקשים עד ${more} יותר ממה שסוכם. בלי החתימה שלך זה לא נכנס לחשבון. אפשר לאשר, לבחור מה מזה נחוץ, או לדבר על זה בעמוד העסקה.`,
@@ -232,7 +233,8 @@ export async function notifyDealClientsOfRecipe(notifier: any, context: any, sig
             es: `En «${name}» se piden hasta ${more} más de lo acordado. Sin tu firma no se suma a tu cuenta. Apruébalo, elige qué necesitas o conversa en la página del trato.`,
             fr: `« ${name} » demande jusqu’à ${more} de plus que convenu. Sans votre signature, cela ne s’ajoute pas à votre facture. Approuvez, choisissez ce dont vous avez vraiment besoin, ou discutez-en sur la page de l’accord.`,
             zh: `"${name}" 请求比约定多出最多 ${more}。没有您的签署，这部分不会计入您的账单。您可以批准、选择其中真正需要的部分，或在交易页面上商量。`,
-            hi: `"${name}" में तय से ${more} तक अधिक माँगा गया है। आपके हस्ताक्षर के बिना यह आपके बिल में नहीं जुड़ता। स्वीकृत कीजिए, चुनिए कि इसमें से आपको क्या चाहिए, या सौदे के पेज पर इस पर बात कीजिए।`
+            hi: `"${name}" में तय से ${more} तक अधिक माँगा गया है। आपके हस्ताक्षर के बिना यह आपके बिल में नहीं जुड़ता। स्वीकृत कीजिए, चुनिए कि इसमें से आपको क्या चाहिए, या सौदे के पेज पर इस पर बात कीजिए।`,
+            ja: `「${name}」について、合意した額より最大${more}の追加をお願いしています。あなたの署名がなければ、請求には加わりません。取引のページで、承認する、必要な分だけを選ぶ、または話し合うことができます。`
           }
         },
         intent: 'consent',
@@ -308,7 +310,8 @@ export async function notifyDealClientsOfEdit(
             es: 'Una solicitud de más horas en tu trato',
             fr: 'Une demande d’heures supplémentaires sur votre accord',
             zh: '您的交易收到一项增加工时的请求',
-            hi: 'आपके सौदे पर और घंटों का अनुरोध'
+            hi: 'आपके सौदे पर और घंटों का अनुरोध',
+            ja: '取引の時間を増やす依頼'
           },
           body: {
             he: `ב"${name}" מבקשים עד ${more} יותר ממה שסוכם. בלי החתימה שלך זה לא נכנס לחשבון. אפשר לאשר, להציע שעות או תעריף אחרים, או לדבר על זה בעמוד העסקה.`,
@@ -318,7 +321,8 @@ export async function notifyDealClientsOfEdit(
             es: `En «${name}» se piden hasta ${more} más de lo acordado. Sin tu firma no se suma a tu cuenta. Apruébalo, propón otras horas u otra tarifa, o conversa en la página del trato.`,
             fr: `« ${name} » demande jusqu’à ${more} de plus que convenu. Sans votre signature, cela ne s’ajoute pas à votre facture. Approuvez, proposez d’autres heures ou un autre tarif, ou discutez-en sur la page de l’accord.`,
             zh: `"${name}" 请求比约定多出最多 ${more}。没有您的签署，这部分不会计入您的账单。您可以批准、提出其他工时或费率，或在交易页面上商量。`,
-            hi: `"${name}" में तय से ${more} तक अधिक माँगा गया है। आपके हस्ताक्षर के बिना यह आपके बिल में नहीं जुड़ता। स्वीकृत कीजिए, दूसरे घंटे या दूसरी दर प्रस्तावित कीजिए, या सौदे के पेज पर इस पर बात कीजिए।`
+            hi: `"${name}" में तय से ${more} तक अधिक माँगा गया है। आपके हस्ताक्षर के बिना यह आपके बिल में नहीं जुड़ता। स्वीकृत कीजिए, दूसरे घंटे या दूसरी दर प्रस्तावित कीजिए, या सौदे के पेज पर इस पर बात कीजिए।`,
+            ja: `「${name}」について、合意した額より最大${more}の追加をお願いしています。あなたの署名がなければ、請求には加わりません。取引のページで、承認する、別の時間や単価を提案する、または話し合うことができます。`
           }
         },
         // Her signature is awaited — her silence is not her yes.

@@ -33,7 +33,8 @@ describe('source and language', () => {
     expect(normalizeSource('main')).toBe('main');
     expect(normalizeSource('admin')).toBeNull();
     expect(normalizeLang('ru')).toBe('ru');
-    expect(normalizeLang('ja')).toBeNull();
+    expect(normalizeLang('ja')).toBe('ja');
+    expect(normalizeLang('ko')).toBeNull();
   });
 });
 

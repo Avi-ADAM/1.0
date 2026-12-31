@@ -44,7 +44,8 @@ const TASK_PREFIX: Record<string, string> = {
   es: 'Contacto',
   fr: 'Prospect',
   zh: '潜在客户',
-  hi: 'लीड'
+  hi: 'लीड',
+  ja: '見込み客'
 };
 const TASK_DESCRIPTION: Record<string, string> = {
   he: 'פנייה חדשה לרקמה. הפרטים, היומן והצעד הבא בעמוד הליד.',
@@ -54,7 +55,8 @@ const TASK_DESCRIPTION: Record<string, string> = {
   es: 'Una nueva consulta a la rikma. Los datos, el registro y el siguiente paso están en la página del contacto.',
   fr: 'Une nouvelle demande adressée à la rikma. Les détails, l’historique et la prochaine étape sont sur la page du prospect.',
   zh: '里克玛收到一条新的咨询。详情、记录和下一步都在潜在客户页面上。',
-  hi: 'रिक्मा के पास एक नई पूछताछ। विवरण, लॉग और अगला कदम लीड के पेज पर हैं।'
+  hi: 'रिक्मा के पास एक नई पूछताछ। विवरण, लॉग और अगला कदम लीड के पेज पर हैं।',
+  ja: 'リクマへの新しい問い合わせです。詳細、記録、次の一歩は、見込み客のページにあります。'
 };
 
 const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
@@ -367,7 +369,8 @@ export const createLeadConfig: ActionConfig = {
         es: 'Una consulta a la rikma: {{name}}',
         fr: 'Une demande adressée à la rikma : {{name}}',
         zh: '里克玛收到一条咨询：{{name}}',
-        hi: 'रिक्मा के पास एक पूछताछ: {{name}}'
+        hi: 'रिक्मा के पास एक पूछताछ: {{name}}',
+        ja: 'リクマへの問い合わせ：{{name}}'
       },
       body: {
         he: '{{name}} מחכה שיחזרו אליו',
@@ -377,7 +380,8 @@ export const createLeadConfig: ActionConfig = {
         es: '{{name}} espera una respuesta',
         fr: '{{name}} attend une réponse',
         zh: '{{name}} 正在等待回复',
-        hi: '{{name}} जवाब की प्रतीक्षा कर रहे हैं'
+        hi: '{{name}} जवाब की प्रतीक्षा कर रहे हैं',
+        ja: '{{name}}さんが返事を待っています'
       }
     },
     intent: 'review',

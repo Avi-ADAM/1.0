@@ -1,0 +1,624 @@
+{
+  "title": "Lev グロースエージェント",
+  "subtitle": "独立した事業者を見つけ、調べ、招待します。準備するのはエージェント、決めるのはあなたです。",
+  "nav": {
+    "overview": "概要",
+    "discover": "事業者を見つける",
+    "research": "調査の待ち行列",
+    "profiles": "プロフィールの準備",
+    "outreach": "働きかけ",
+    "pipeline": "獲得の流れ",
+    "intelligence": "ネットワークの分析",
+    "settings": "設定"
+  },
+  "access": {
+    "not_configured": {
+      "title": "グロースエージェントはオンになっていません",
+      "body": "記録を置く場所が必要です（サーバーの GROWTH_STORE=strapi、または GROWTH_STATE_DIR のフォルダー）。それまでは何も保存されず、何も表示されません。"
+    },
+    "not_signed_in": {
+      "title": "先にログインしてください",
+      "body": "グロースエージェントはプラットフォームのチームのためのものです。アカウントでログインしてください。"
+    },
+    "not_operator": {
+      "title": "この場所はプラットフォームのチーム専用です",
+      "body": "グロースエージェントを使えるのは、プラットフォーム自身のリクマのメンバーだけです。"
+    },
+    "check_failed": {
+      "title": "権限を確認できませんでした",
+      "body": "確認の答えが返ってきませんでした。1分後にもう一度お試しください。"
+    }
+  },
+  "common": {
+    "cancel": "キャンセル",
+    "noteOptional": "メモ（任意）",
+    "working": "処理中…"
+  },
+  "stage": {
+    "discovered": "発見",
+    "researching": "調査中",
+    "researched": "調査完了",
+    "profilePrepared": "プロフィール準備済み",
+    "awaitingApproval": "承認待ち",
+    "invitationReady": "招待の準備完了",
+    "invitationSent": "招待を送信済み",
+    "interested": "関心あり",
+    "onboardingStarted": "登録を開始",
+    "joined": "参加済み",
+    "activeProvider": "活動中の提供者",
+    "declined": "辞退",
+    "doNotContact": "連絡しない"
+  },
+  "tiles": {
+    "discovered": "見つけた事業者",
+    "researched": "調査済み",
+    "awaitingProfileApproval": "承認待ちのプロフィール",
+    "invitationsReady": "送る準備のできた招待",
+    "invitationsSent": "送った招待",
+    "interested": "関心あり",
+    "registered": "登録した提供者",
+    "active": "活動中の提供者",
+    "followUpsDue": "期限の来た再連絡"
+  },
+  "overview": {
+    "next": "おすすめの次の行動",
+    "allClear": "いまはあなたを待っているものはありません。",
+    "empty": "まだ事業者がいません。",
+    "start": "最初の事業者を追加",
+    "open": "開く",
+    "funnel": "段階ごとの進み具合",
+    "funnelRule": "どの事業者も、あとで辞退した場合も含めて、到達したすべての段階で数えられます。割合は、前の段階に対するものです。",
+    "recent": "最近の動き",
+    "noActivity": "まだ動きはありません。"
+  },
+  "next": {
+    "research": "未調査：{{count}}。",
+    "approveProfiles": "プロフィールの承認待ち：{{count}}。",
+    "draftOutreach": "プロフィールは承認済みで、招待が未承認：{{count}}。",
+    "sendInvitations": "承認済みで、あなたが送れる招待：{{count}}。",
+    "followUps": "期限の来た再連絡：{{count}}。",
+    "interestedNotJoined": "関心を示したが、登録が未完了：{{count}}。",
+    "newInCategory": "今週見つかった新しい「{{category}}」の事業者：{{count}}。",
+    "newInCategoryRegion": "今週{{region}}で見つかった新しい「{{category}}」の事業者：{{count}}。",
+    "activate": "参加済み。活動中の提供者かどうかを確認：{{count}}。"
+  },
+  "discover": {
+    "addTitle": "事業者を追加",
+    "addBody": "見つけた事業者を記録します。自分で見たことだけを書き、どこで見たかも書いてください。",
+    "autoTitle": "自動での発見",
+    "autoBody": "情報源の自動検索は次の段階です。始まると、どの結果にも出典が付き、同じ重複の確認を通ります：",
+    "sources": {
+      "places": "Google マップ／Places（APIキーが設定されている場合）",
+      "websites": "事業者の公開ウェブサイト",
+      "directories": "公開の事業者名簿（それぞれの規約に従って）",
+      "social": "公開のSNSページ（規約で認められている場合だけ）",
+      "network": "すでに1💗1のネットワークにいる事業者"
+    },
+    "rules": "事業者や連絡先を作り上げないでください。個人的な情報を集めないでください。情報源ごとの規約と、適用される営業に関する法律を守ってください。"
+  },
+  "form": {
+    "name": "事業者名",
+    "website": "ウェブサイト",
+    "email": "公開のメールアドレス",
+    "phone": "公開の電話番号",
+    "country": "国",
+    "city": "市区町村",
+    "region": "地域",
+    "category": "カテゴリー",
+    "services": "サービス",
+    "keywords": "キーワード",
+    "size": "規模",
+    "notes": "メモ",
+    "lang": "言語",
+    "sourceKind": "見つけた場所",
+    "sourceLabel": "情報源の名前",
+    "sourceUrl": "情報源のリンク",
+    "listHint": "コンマで区切ってください",
+    "sourceRule": "入力したすべての詳細の横に、情報源が記録されます。",
+    "add": "事業者を追加",
+    "save": "保存",
+    "openExisting": "既存の記録を開く"
+  },
+  "source": {
+    "from": "情報源：",
+    "none": "情報源の記録なし",
+    "manual": "手入力",
+    "csv": "CSVの取り込み",
+    "website": "事業者のウェブサイト",
+    "network": "1💗1のネットワーク",
+    "places": "マップ／Places",
+    "directory": "名簿",
+    "social": "SNSのページ"
+  },
+  "csv": {
+    "title": "CSVから取り込む",
+    "body": "{{max}}行まで。見出しの行が必要で、列は名前で照合します（ヘブライ語、英語、アラビア語）。重複は飛ばし、一覧に表示します。",
+    "pick": "CSVファイルを選ぶ",
+    "found": "名前のある行：{{count}}",
+    "columns": "認識した列",
+    "missingName": "名前のない行（飛ばします）：{{lines}}",
+    "tooMany": "読み取るのは最初の{{max}}行だけです。",
+    "import": "{{count}}行を取り込む",
+    "imported": "取り込み済み：{{count}}",
+    "duplicates": "重複として飛ばした数：{{count}}",
+    "invalid": "問題のある行：{{count}}",
+    "line": "{{line}}行目",
+    "dupInFile": "前の行と同じ",
+    "dupInStore": "すでに登録済み",
+    "goResearch": "調査の待ち行列へ"
+  },
+  "pipeline": {
+    "views": "表示",
+    "search": "名前、場所、カテゴリーで検索…",
+    "stage": "段階",
+    "anyStage": "すべての段階",
+    "anyCategory": "すべてのカテゴリー",
+    "sort": "並べ替え",
+    "byPriority": "優先度順",
+    "byUpdated": "更新の新しい順",
+    "byName": "名前順",
+    "noneHere": "この表示に事業者はいません。",
+    "place": "場所",
+    "research": "調査",
+    "priority": "優先度",
+    "followUp": "再連絡",
+    "verifiedOf": "{{total}}件の内容のうち{{verified}}件を確認済み"
+  },
+  "view": {
+    "all": "すべて",
+    "research": "調査するもの",
+    "profiles": "承認するプロフィール",
+    "outreach": "招待",
+    "followups": "期限の来た再連絡",
+    "interested": "関心あり",
+    "joined": "参加済み",
+    "closed": "終了"
+  },
+  "viewHint": {
+    "all": "登録されているすべての事業者。",
+    "research": "未調査、または前回の調査が失敗したもの。",
+    "profiles": "調査済みで、準備または承認するプロフィールがあるもの。",
+    "outreach": "プロフィールは承認済みで、招待がまだ送られていないもの。",
+    "followups": "再連絡の日が来たもの。",
+    "interested": "「はい」と答えたが、登録が終わっていないもの。",
+    "joined": "参加済み、または活動中の提供者。",
+    "closed": "辞退した、または連絡しないよう求めた事業者。働きかけはできません。"
+  },
+  "confidence": {
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "reason": {
+    "gap": "不足を埋めます（活動中{{value}}）",
+    "complements": "{{value}}の提供者を補います",
+    "quality": "出典が十分（{{value}}%を確認済み）",
+    "contact": "公開の連絡先あり",
+    "lowConfidence": "確かさが低い（{{value}}%を確認済み）",
+    "noResearch": "未調査",
+    "demand": "お客様が探しています（公開中の願い{{value}}件）"
+  },
+  "detail": {
+    "changeStage": "段階を変える…",
+    "reasonRequired": "理由は？（必須）",
+    "apply": "反映",
+    "record": "事業者の記録",
+    "sources": "登録された経緯"
+  },
+  "research": {
+    "title": "事業者の情報",
+    "run": "この事業者を調べる",
+    "rerun": "もう一度調べる",
+    "running": "調査中…",
+    "empty": "まだ調査がありません。エージェントが事業者自身の公開ウェブサイトを読み、見つけたことを、すべての内容の根拠とともに報告します。",
+    "confidence": "確かさ",
+    "status": {
+      "done": "完了",
+      "partial": "一部",
+      "failed": "失敗"
+    },
+    "read": "読み取ったページ：",
+    "summary": "していること",
+    "services": "サービス",
+    "products": "商品",
+    "coverage": "対象の地域",
+    "contacts": "サイトで見つかった連絡先",
+    "useContact": "使う",
+    "inUse": "使用中",
+    "contactsRule": "AIではなく、ページ上の形から見つけたものです。事業者の公開の連絡先である場合だけ使ってください。",
+    "aiAnswers": "エージェントの提案（解釈で、事実ではありません）",
+    "whyJoin": "この事業者が1💗1に加わる理由は？",
+    "requests": "どんなお客様の依頼に応えられますか？",
+    "collaboration": "ほかの提供者と協力できますか？",
+    "complementary": "補い合う事業者",
+    "customers": "見込みのあるお客様",
+    "keywords": "カテゴリーと検索キーワード",
+    "missing": "足りない情報",
+    "verified": "確認済み",
+    "unverified": "未確認"
+  },
+  "problem": {
+    "site": "ウェブサイトを読み取れませんでした",
+    "model": "AIの処理は行われませんでした"
+  },
+  "missing": {
+    "website": "ウェブサイトなし",
+    "email": "公開のメールアドレスなし",
+    "phone": "公開の電話番号なし",
+    "services": "サービスがはっきりしません",
+    "coverage": "対象の地域が書かれていません"
+  },
+  "origin": {
+    "verified": "確認済み",
+    "suggested": "AIの提案",
+    "edited": "あなたが編集",
+    "ai": "AIの下書き",
+    "verifiedHint": "担当者の記録、または事業者のページで見つけた根拠から",
+    "suggestedHint": "エージェントの提案。承認する前に確認してください",
+    "editedHint": "人がこの項目を変えました",
+    "aiHint": "エージェントが書いたもの。承認する前に読んでください"
+  },
+  "profile": {
+    "title": "1💗1のプロフィール案",
+    "approved": "あなたが承認",
+    "emptyResearched": "調査をもとにプロフィールの下書きを作ります。",
+    "emptyNoResearch": "記録だけからでもプロフィールの下書きを作れますが、先に調査をすると、事業主にとってより良い出発点になります。",
+    "generate": "プロフィールの下書きを作る",
+    "regenerate": "下書きを作り直す",
+    "regenerateConfirm": "作り直すと、編集した内容も含めて、いまのプロフィールが置き換わります。続けますか？",
+    "edit": "編集",
+    "approve": "このプロフィールを承認する",
+    "approveRule": "承認は、この下書きを事業主に見せるものとして責任を持つという意味です。何も公開されません。公開できるのは事業主だけです。",
+    "editRule": "変更すると、前の承認は取り消されます。",
+    "onePerLine": "1行に1つ",
+    "preview": "プレビュー：事業主が最初に目にする形",
+    "previewRule": "事業主が確認し、直し、決めます。本人の許可なしに1💗1に表示されるものはありません。",
+    "f": {
+      "title": "事業のタイトル",
+      "description": "説明",
+      "coverage": "対象の地域",
+      "website": "ウェブサイト",
+      "services": "サービス",
+      "products": "商品",
+      "categories": "カテゴリー",
+      "keywords": "検索キーワード",
+      "social": "SNSのリンク",
+      "capabilities": "関係のある能力"
+    }
+  },
+  "outreach": {
+    "title": "働きかけと登録",
+    "generate": "招待の下書きを作る",
+    "regenerate": "下書きを作り直す",
+    "needsProfile": "招待を承認する前に、プロフィールを承認してください。",
+    "variants": "メッセージの種類",
+    "kind": {
+      "friendly": "親しみやすい",
+      "professional": "丁寧で専門的",
+      "whatsapp": "短いWhatsApp",
+      "email": "メール"
+    },
+    "origin": {
+      "ai": "AIの下書き",
+      "template": "標準のテンプレート",
+      "edited": "編集済み"
+    },
+    "subject": "件名",
+    "body": "メッセージ",
+    "linkHint": "{{token}} は、事業主の確認用リンクに置き換わります。",
+    "approve": "このメッセージを承認する",
+    "approved": "承認済み",
+    "closed": {
+      "declined": "この事業者は辞退しました",
+      "doNotContact": "この事業者は、連絡しないよう求めました"
+    },
+    "closedBody": "メッセージ、リンク、再連絡はありません。もう一度始めるには、段階を変えて理由を書いてください。"
+  },
+  "onboarding": {
+    "title": "事業主の確認用リンク",
+    "body": "プロフィールを、事業主が確認し、直し、そのうえで作成するかどうかを決められる下書きとして準備します。承認済みのプロフィールと、事業者の公開のメールアドレスが必要です。",
+    "prepare": "リンクを準備する",
+    "renew": "新しいリンクを準備する",
+    "preview": "公開のプレビュー",
+    "manage": "事業主の確認用リンク",
+    "expires": "{{date}}まで有効",
+    "hasAccount": "このメールアドレスにはすでに1💗1のアカウントがあります。リンクは、下書きをそのアカウントに渡します。",
+    "claimed": "事業主は{{date}}に下書きを自分のアカウントに取り込みました。",
+    "rikmaCreated": "事業主は{{date}}にリクマを作成しました。",
+    "openRikma": "リクマを開く"
+  },
+  "send": {
+    "title": "送信：自分のアプリから",
+    "copy": "メッセージをコピー",
+    "copied": "コピーしました",
+    "whatsapp": "WhatsAppを開く",
+    "email": "メールの下書きを開く",
+    "rule": "WhatsAppやメールの下書きを開いても、何も送られません。届いたか、読まれたかもこちらではわかりません。",
+    "noLink": "確認用リンクがまだありません。メッセージはリンクなしで送られます。",
+    "didYouSend": "送りましたか？",
+    "yesSent": "はい、連絡済みにする",
+    "notYet": "まだです",
+    "markManually": "別の方法で連絡しました",
+    "channel": "手段",
+    "markContacted": "連絡済みにする"
+  },
+  "channel": {
+    "whatsapp": "WhatsApp",
+    "email": "メール",
+    "phone": "電話",
+    "inPerson": "対面",
+    "other": "そのほか"
+  },
+  "response": {
+    "title": "相手の返事を記録する",
+    "record": "記録する",
+    "interested": "関心あり",
+    "notNow": "いまはしない",
+    "declined": "辞退",
+    "doNotContact": "連絡しないよう求められた",
+    "noAnswer": "返事なし",
+    "question": "質問があった",
+    "dncConfirm": "この事業者への働きかけが終わり、メールアドレスと電話番号が消去されます。もう一度取り込まれないように、識別情報だけが残ります。続けますか？"
+  },
+  "followUp": {
+    "title": "再連絡",
+    "date": "再連絡の日",
+    "next": "次の一歩",
+    "save": "保存",
+    "rule": "自分のための覚え書きです。自動で送られるものはありません。"
+  },
+  "log": {
+    "title": "動きの履歴",
+    "notePlaceholder": "メモを追加…",
+    "add": "追加",
+    "you": "あなた",
+    "system": "システム"
+  },
+  "activity": {
+    "created": "追加しました",
+    "imported": "取り込みました",
+    "edited": "編集しました",
+    "stage": "段階",
+    "note": "メモ",
+    "research": "調査しました",
+    "profile": "プロフィールの下書きを作りました",
+    "profileApproved": "プロフィールを承認しました",
+    "outreachDrafted": "招待の下書きを作りました",
+    "outreachApproved": "招待を承認しました",
+    "contacted": "連絡しました",
+    "response": "返事",
+    "followUp": "再連絡を設定しました",
+    "onboarding": "確認用リンクを準備しました",
+    "claimed": "事業主が下書きを取り込みました",
+    "rikmaCreated": "事業主がリクマを作成しました",
+    "activeDetected": "活動中と判断されました",
+    "inactiveDetected": "動きがなくなりました（印を付け、段階はそのまま）"
+  },
+  "intel": {
+    "gaps": "提供者のネットワークの不足",
+    "noGaps": "データからは、まだ目立つ不足はありません。",
+    "wanted": "「{{category}}」：参加済みの提供者{{count}}人が必要なパートナーとして挙げていますが、活動中の提供者はいません。",
+    "thin": "「{{category}}」：活動中の提供者{{count}}。",
+    "thinRegion": "{{region}}の「{{category}}」：活動中の提供者{{count}}。",
+    "rule": "登録の記録と、コンシェルジュの公開中の願いから。",
+    "recruitNext": "次に取り組む相手",
+    "coverage": "カテゴリーと地域ごとの広がり",
+    "inPipeline": "登録中",
+    "joined": "参加済み",
+    "active": "活動中",
+    "metricRule": "成功とは、活動中の提供者による役に立つ広がりと、お客様との本当の出会いのことです。登録の数ではありません。"
+  },
+  "settings": {
+    "config": "設定",
+    "operators": "担当者：リクマ #{{project}} のメンバー（GROWTH_OPERATOR_IDS で絞り込むこともできます）。",
+    "storage": "記録：サーバーに保存。Strapiの growth-prospect コレクション（または GROWTH_STATE_DIR の1つのファイル）で、ブラウザには保存しません。",
+    "model": "AI：プラットフォームのモデルを順に使い、サーバーからだけ呼び出します。モデルがなければ、標準のテンプレートを使います。",
+    "env": "これらの設定は、このページではなく、サーバーの環境にあります。",
+    "rules": "エージェントが守るルール",
+    "rule": {
+      "noInvent": "事業者、事実、連絡先を作り上げません。",
+      "sources": "すべての事実の出典を記録し、確認済みのものと提案をいつも区別して示します。",
+      "noAutoSend": "何も送りません。すべてのメッセージは、人が承認し、人が送ります。",
+      "consent": "事業主の代わりに受け入れる、署名する、公開することはありません。",
+      "dnc": "辞退した、または連絡しないよう求めた事業者には連絡しません。",
+      "privacy": "公開された事業のページだけを読み、個人的な情報は読みません。",
+      "terms": "規約で自動の読み取りが禁じられている情報源（SNS）は飛ばします。"
+    },
+    "dncTitle": "連絡しない一覧（{{count}}）",
+    "dncBody": "これらの事業者については、ハッシュ化した識別情報だけを残します。次に取り込んだときに見分けて飛ばすためです。",
+    "declinedCount": "辞退：{{count}}"
+  },
+  "lang": {
+    "he": "ヘブライ語",
+    "en": "英語",
+    "ar": "アラビア語"
+  },
+  "errors": {
+    "NAME_REQUIRED": "名前が必要です。",
+    "BAD_EMAIL": "メールアドレスが正しくないようです。",
+    "BAD_PHONE": "電話番号が正しくないようです。",
+    "BAD_WEBSITE": "ウェブサイトはhttp(s)のアドレスにしてください。",
+    "BAD_SOURCE_URL": "情報源のリンクはhttp(s)のアドレスにしてください。",
+    "DUPLICATE": "この事業者はすでに登録されています。",
+    "CLOSED_DOOR": "この事業者は、辞退したか、連絡しないよう求めました。",
+    "REASON_REQUIRED": "連絡しないよう求めた事業者をもう一度始める理由を書いてください。",
+    "SAME_STAGE": "すでにその段階です。",
+    "PROFILE_NOT_APPROVED": "先にプロフィールを承認してください。",
+    "EMAIL_REQUIRED": "先に事業者の公開のメールアドレスを追加してください。",
+    "NO_PROFILE": "先にプロフィールの下書きを作ってください。",
+    "TEXT_REQUIRED": "先に何か書いてください。",
+    "BAD_DATE": "1年以内の日付を選んでください。",
+    "BAD_FIELD": "正しくない項目があります。",
+    "EMPTY_FILE": "ファイルが空です。",
+    "FILE_TOO_LARGE": "ファイルが大きすぎます（1 MBまで）。",
+    "NO_NAME_COLUMN": "見出しの行に、名前の列が見つかりませんでした。",
+    "RATE_LIMITED": "準備したリンクが多すぎます。あとでもう一度お試しください。",
+    "NOT_CONFIGURED": "グロースエージェントがサーバーで設定されていません。",
+    "NOT_FOUND": "この事業者はもう登録されていません。",
+    "self": "これは自分のメールアドレスです。リンクは事業主のためのものです。",
+    "unverified": "いまはこのメールアドレスを確認できませんでした。もう一度お試しください。",
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "LIST_FULL": "一覧がいっぱいです。"
+  },
+  "demand": {
+    "title": "お客様が探しているもの",
+    "unavailable": "いまはお客様の需要を読み込めませんでした。",
+    "none": "過去{{count}}日間に、カテゴリーのある公開中の願いはありません。",
+    "summary": "過去{{days}}日間の公開中の願い{{wishes}}件。うち{{unansweredCount}}件には、まだ提案がありません。",
+    "place": "場所",
+    "open": "公開中の願い",
+    "noProposal": "提案なし",
+    "anywhere": "どこでも／オンライン",
+    "privacy": "件数だけです。願いの文章、書いた人、正確な場所がここに表示されることはありません。集計に含めないことを選んだ願いは数えられません。",
+    "gap": "「{{category}}」：お客様{{wishes}}人が探しています。活動中の提供者{{active}}。",
+    "gapRegion": "{{region}}の「{{category}}」：お客様{{wishes}}人が探しています。活動中の提供者{{active}}。",
+    "unanswered": "提案がまったくないもの{{count}}件"
+  },
+  "active": {
+    "yes": "活動中の提供者：過去{{days}}日間に、商品{{products}}、売上{{sales}}、提案{{proposals}}。",
+    "no": "まだ活動していません：過去{{days}}日間に、商品{{products}}、売上{{sales}}、提案{{proposals}}。",
+    "checkedAt": "{{date}}に確認",
+    "never": "リクマの活動はまだ確認されていません。",
+    "check": "いま確認する"
+  },
+  "customers": {
+    "ask": {
+      "again": "Claudeでもう一度探す",
+      "title": "2. 誰を探しますか？",
+      "who": "お客様の種類",
+      "whoHint": "例：ワークショップを開く小さなホテル",
+      "where": "場所",
+      "whereHint": "市区町村、地域、または国",
+      "anywhere": "どこでも",
+      "anyone": "リクマが売るものが合う相手",
+      "count": "事業者の数",
+      "body": "依頼をコピーして、Claudeに貼り付けてください。見つかったものがここに表示されます。",
+      "copy": "Claudeへの依頼をコピー",
+      "copied": "コピーしました。Claudeに貼り付けてください",
+      "open": "Claudeを開く",
+      "show": "依頼の内容"
+    },
+    "title": "新しいお客様",
+    "subtitle": "あなた自身のClaudeが、{{name}}の提供するものを必要としていそうな事業者をウェブで探し、それぞれに合わせてメッセージを書きます。ここでは、読んで、承認して、そのあとを見守ります。",
+    "access": {
+      "unavailable": {
+        "title": "この一覧はいま利用できません",
+        "body": "お客様の一覧を開けませんでした。1分後にもう一度お試しください。"
+      },
+      "not_configured": {
+        "title": "このツールはまだオンになっていません",
+        "body": "お客様を見つける機能は、このサイトではまだ使えません。"
+      }
+    },
+    "connect": {
+      "title": "1. 一度だけ、自分のClaudeをつなぐ",
+      "body": "検索と文章の作成は、あなた自身のClaudeのアカウントで動きます。見つかったものはこの一覧に直接保存され、見られるのはリクマのメンバーだけです。",
+      "app": "ウェブまたはアプリのClaude",
+      "code": "Claude Code"
+    },
+    "prompt": {
+      "search": "1lev1のリクマ「{{name}}」（projectId: {{projectId}}）の見込みのあるお客様をウェブで探してください。探す相手：{{who}}。場所：{{where}}。約{{count}}件。1lev1のツールを使ってください。先に、リクマが何を売っているかと、すでに一覧にいる相手を読み、次に検索して、見つけたものを一覧に追加し、事業者ごとに調べて、それぞれに合わせたメールを書いてください。何も送らないでください。すべてのメッセージは私が読んで承認します。",
+      "research": "1lev1のリクマ「{{name}}」（projectId: {{projectId}}）のお客様の一覧にある事業者「{{business}}」（prospectId: {{prospectId}}）を調べてください。ウェブサイトを読み、1lev1のツールで調査結果を提出してください。リクマの売るものがなぜ合いそうかも含めてください。",
+      "write": "1lev1のリクマ「{{name}}」（projectId: {{projectId}}）から、事業者「{{business}}」（prospectId: {{prospectId}}）に宛てたメッセージを、調査とリクマの売るものをもとに書いてください。メールと短いWhatsApp版を、1lev1のツールで提出してください。送らないでください。",
+      "send": "1lev1のリクマ「{{name}}」（projectId: {{projectId}}）で、事業者「{{business}}」（prospectId: {{prospectId}}）宛てに私が承認したメッセージを、承認したとおりに、私のメールから送ってください。送ったら、1lev1のツールで記録してください。"
+    },
+    "rules": "連絡するのは事業者と組織だけにし、相手が自分で公開している連絡先を使ってください。どのメッセージも1つの事業者に宛てたもので、メンバーの誰かが承認したあとにだけ送られます。連絡しないよう求めた相手には、二度と連絡しません。送る人には、自国のメール広告に関する法律が適用されます。",
+    "view": {
+      "all": "すべて",
+      "prepare": "準備するもの",
+      "approve": "承認するもの",
+      "send": "送るもの",
+      "sent": "送信済み",
+      "followups": "再連絡",
+      "interested": "関心あり",
+      "customers": "お客様",
+      "closed": "終了"
+    },
+    "stage": {
+      "discovered": "発見",
+      "researched": "調査済み",
+      "awaitingApproval": "承認待ちのメッセージ",
+      "invitationReady": "送る準備ができました",
+      "invitationSent": "送信済み",
+      "interested": "関心あり",
+      "joined": "お客様",
+      "declined": "関心なし",
+      "doNotContact": "連絡しない"
+    },
+    "activity": {
+      "outreachDrafted": "メッセージの下書きあり",
+      "outreachApproved": "メッセージを承認済み"
+    },
+    "empty": "まだ事業者がいません。Claudeをつなぎ、探す相手を書くと、一覧が埋まります。",
+    "noneHere": "いまこの段階の事業者はいません。",
+    "search": "一覧を検索",
+    "step": "段階",
+    "contact": "連絡先",
+    "noContact": "まだありません",
+    "add": {
+      "title": "手入力またはファイルから追加"
+    },
+    "back": "すべてのお客様",
+    "record": "事業者の詳細",
+    "steps": "この事業者のいまの状況",
+    "next": {
+      "label": "次の一歩：",
+      "go": "そこへ進む",
+      "research": "ウェブサイトを読んで、なぜ合いそうかを答えるようClaudeに頼んでください。",
+      "write": "メッセージを書くようClaudeに頼むか、自分で書いてください。",
+      "approve": "メッセージを読み、必要なら直して、承認してください。",
+      "send": "承認したメッセージを自分のメールまたはWhatsAppから送り、送信済みにしてください。",
+      "answer": "相手の返事を記録し、次に連絡する日を決めてください。",
+      "lead": "関心があるようです。見込み客に移して、提案へ進みましょう。",
+      "customer": "リクマのお客様になりました。この先は売上で進みます。"
+    },
+    "facts": {
+      "place": "場所",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "copyOf": "{{field}}をコピー",
+      "empty": "まだ詳細がありません。Claudeが調査のときに入力するか、「編集」を押して追加してください。"
+    },
+    "send": {
+      "title": "送り方",
+      "afterApproval": "メッセージが承認されると、送信のボタンがここに表示されます。",
+      "approve": {
+        "title": "文面を承認する",
+        "body": "リクマのメンバー1人で十分です。それまでは何も送られません。"
+      },
+      "send": {
+        "title": "自分のメールまたはWhatsAppから送る",
+        "body": "メッセージが入った状態で開くので、送信を押すだけです。"
+      },
+      "mark": {
+        "title": "送信済みにして、相手の返事を記録する",
+        "body": "次に連絡する日も決めましょう。"
+      }
+    },
+    "research": {
+      "title": "Claudeがこの事業者について知ったこと",
+      "empty": "まだ調査していません。依頼をコピーすると、Claudeがサイトを読み、なぜ合いそうかを答えます。",
+      "fit": "合いそうな理由",
+      "offers": "提案できるもの",
+      "all": "調査のすべて：サービス、地域、連絡先、足りないもの"
+    },
+    "message": {
+      "title": "この事業者へのメッセージ",
+      "empty": "Claudeに書いてもらうか、ここで自分で書いてください。",
+      "byClaude": "Claudeから送る場合：メールボックスがClaudeにつながっていれば、この依頼をコピーしてください。",
+      "closedBody": "メッセージも再連絡もありません。もう一度始めるには、段階を変えて理由を書いてください。",
+      "draft": "下書き。まだ承認されていません",
+      "to": "宛先：",
+      "edit": "編集",
+      "preview": "プレビュー",
+      "another": "Claudeに別の案を頼む"
+    },
+    "lead": {
+      "title": "関心があるそうです",
+      "body": "リクマの見込み客に移して、そこから提案、売上へと進みましょう。再連絡のタスクが開きます。",
+      "button": "見込み客に移す",
+      "needContact": "見込み客に移すには、メールアドレスか電話番号が必要です。",
+      "source": "お客様を探す"
+    }
+  }
+}

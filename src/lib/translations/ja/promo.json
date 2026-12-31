@@ -1,0 +1,191 @@
+{
+  "title": "プロモーション管理",
+  "newItem": "新しい項目",
+  "tab": {
+    "overview": "概要",
+    "items": "すべての項目",
+    "prep": "制作中",
+    "import": "取り込み"
+  },
+  "readOnly": "このプラグインは、いまリクマで有効になっていません。記録された内容は読めますが、変更はできません。",
+  "unreadable": "プラグインのデータを読み込めませんでした。ページを再読み込みすると直ることがあります。",
+  "save": "保存",
+  "saved": "保存しました",
+  "saveFailed": "保存できませんでした。もう一度お試しください。",
+  "cancel": "キャンセル",
+  "delete": "項目を削除",
+  "search": "検索",
+  "allSteps": "すべての段階",
+  "noMatch": "合う項目はありません。",
+  "top": "いちばん見られたもの",
+  "byPlatform": "ネットワーク別の再生・表示回数",
+  "noNumbers": "数字はまだありません。項目のページで計測を記録するか、エージェントに頼んでください。",
+  "next": "これからの予定",
+  "noneHere": "いまは何もありません。",
+  "growthOf": "{{name}}：{{date}}時点で{{views}}回表示",
+  "total": {
+    "views": "表示回数",
+    "publications": "ネットワークへの投稿",
+    "published": "公開した項目",
+    "inPrep": "制作中の項目"
+  },
+  "due": {
+    "title": "計測の時期のもの",
+    "day": "{{count}}日目の計測",
+    "measure": "記録する",
+    "more": "ほか{{count}}件",
+    "none": "すべて計測済みです。投稿は2日目、7日目、30日目に計測します。"
+  },
+  "youtube": {
+    "pull": "YouTubeから取得",
+    "pulling": "取得中…",
+    "done": "動画{{count}}本の数字を記録しました",
+    "failed": "いまはYouTubeから読み取れませんでした。"
+  },
+  "agent": {
+    "title": "エージェントが更新できます",
+    "text": "1lev1につないだエージェントが、代わりにここで読み取りと記録を行います。数字は、あなた自身のネットワーク接続を通じて取得します。",
+    "ask": "リクマ「{{name}}」のどの投稿が計測の時期か1lev1で確認し、私のアカウントから数字を読み取って記録してください。",
+    "connect": "エージェントをつなぐ"
+  },
+  "empty": {
+    "title": "項目はまだありません",
+    "text": "項目とは、動画、投稿、画像のことです。アイデアから始まり、ネットワークに公開され、数字がここに集まります。",
+    "add": "最初の項目を追加",
+    "import": "ファイルから取り込む"
+  },
+  "platform": {
+    "youtube": "YouTube",
+    "youtube_shorts": "YouTubeショート",
+    "tiktok": "TikTok",
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "whatsapp": "WhatsApp",
+    "site": "ウェブサイト"
+  },
+  "type": {
+    "video": "長い動画",
+    "short": "短い動画",
+    "image": "画像",
+    "carousel": "カルーセル",
+    "text": "テキスト"
+  },
+  "status": {
+    "idea": "アイデア",
+    "prep": "制作中",
+    "ready": "投稿の準備完了",
+    "published": "公開済み",
+    "archived": "アーカイブ済み"
+  },
+  "moveTo": {
+    "prep": "制作を始める",
+    "ready": "投稿の準備完了",
+    "published": "公開しました",
+    "back": "1段階戻す"
+  },
+  "field": {
+    "title": "名前",
+    "type": "種類",
+    "status": "段階",
+    "plannedOn": "予定日",
+    "owner": "担当者",
+    "hook": "最初のひと言",
+    "script": "台本または文章",
+    "campaign": "キャンペーン",
+    "audience": "誰に向けて",
+    "lang": "言語コード",
+    "notes": "メモ",
+    "url": "投稿へのリンク",
+    "platform": "ネットワーク",
+    "publishedOn": "公開日",
+    "account": "アカウント",
+    "paid": "有料の宣伝",
+    "measuredOn": "計測日",
+    "source": "出典"
+  },
+  "source": {
+    "manual": "手入力",
+    "api": "YouTube",
+    "csv": "ファイル",
+    "agent": "エージェント",
+    "import": "ファイル"
+  },
+  "metric": {
+    "views": "表示回数",
+    "reach": "リーチ",
+    "likes": "いいね",
+    "comments": "コメント",
+    "shares": "共有",
+    "saves": "保存",
+    "watchMinutes": "視聴された分数",
+    "avgViewPct": "平均視聴率",
+    "linkClicks": "リンクのクリック",
+    "followers": "新しいフォロワー",
+    "engagement": "エンゲージメント"
+  },
+  "item": {
+    "details": "項目",
+    "more": "詳しい内容",
+    "create": "追加",
+    "posts": "公開した場所",
+    "noPosts": "まだどのネットワークにも投稿されていません。",
+    "missing": "この項目はもうここにありません。",
+    "confirmDelete": "この項目を、投稿と計測もすべて含めて削除しますか？元に戻せません。"
+  },
+  "post": {
+    "add": "投稿を追加",
+    "open": "{{name}}で開く",
+    "upOn": "{{date}}に公開",
+    "noDate": "公開日なし",
+    "measuredOn": "{{date}}に計測",
+    "all": "すべての計測（{{count}}）",
+    "noNumbers": "計測はまだありません。",
+    "measure": "計測を記録",
+    "totalsHint": "増えた分ではなく、いまネットワークに表示されている合計を入力してください。",
+    "moreNumbers": "ほかの数字",
+    "needNumber": "数字を1つ以上入力してください。",
+    "badLink": "そのリンクは正しくありません。https で始まるものにしてください。",
+    "delete": "投稿を削除",
+    "confirmDelete": "この投稿と計測をここから削除しますか？ネットワーク上の投稿はそのまま残ります。"
+  },
+  "tagged": {
+    "title": "どこから来たかがわかるリンク",
+    "text": "投稿にこのリンクを入れると、訪問者がどのネットワークから来たかがサイトの統計に表示されます。",
+    "target": "あなたのサイトのアドレス"
+  },
+  "import": {
+    "title": "ファイルから数字を取り込む",
+    "text": "YouTube Studio、TikTok Studio、MetaのCSVファイル。何が入るかを確認するまで、何も保存されません。",
+    "platform": "ネットワーク（ファイルに書かれていない場合）",
+    "measuredOn": "計測日（ファイルに書かれていない場合）",
+    "file": "ファイル",
+    "paste": "または行を貼り付ける",
+    "preview": "何が入るか確認する",
+    "plan": "新しい項目：{{items}} · 新しい投稿：{{posts}} · 計測：{{numbers}}",
+    "skipped": "読み取れず除いた行：{{count}}",
+    "unknown": "除いた列：",
+    "save": "リクマに保存",
+    "saving": "保存中 {{done}}／{{total}}",
+    "done": "{{count}}件を保存しました",
+    "nothing": "新しい行は見つかりませんでした。見出しの行と、各行にリンクまたは動画のIDが必要です。",
+    "badJson": "JSONのようですが、読み取れませんでした。"
+  },
+  "decide": {
+    "title": "リクマの承認",
+    "question": "「{{title}}」を公開",
+    "explain": "メンバーは承認するか、別の日付、最初のひと言、文章を提案します。合意した内容はここに保存され、項目は「投稿の準備完了」に進みます。",
+    "ask": "リクマに持ちかける",
+    "again": "もう一度リクマに持ちかける",
+    "sent": "リクマに届きました。あなたの承認も付いています",
+    "approved": "承認されました。項目は投稿の準備ができています",
+    "failed": "リクマに持ちかけられませんでした。もう一度お試しください。",
+    "open": "投票中です。これまでの承認：{{members}}人中{{yes}}人。",
+    "silence": "{{date}}までに返事がない人は、同意したものとみなされます。",
+    "toVote": "投票へ",
+    "approvedOn": "{{date}}にリクマが承認しました。",
+    "leftOn": "{{date}}に、リクマはいまのままにすると決めました。",
+    "see": "決定を見る"
+  }
+}

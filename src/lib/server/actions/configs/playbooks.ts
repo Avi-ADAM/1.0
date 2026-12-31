@@ -110,7 +110,8 @@ export const proposePlaybookUpdateConfig: ActionConfig = {
         es: 'Una propuesta para actualizar el manual de trabajo de la rikma',
         fr: 'Une proposition de mettre à jour le guide de la rikma',
         zh: '一项更新里克玛工作手册的提议',
-        hi: 'रिक्मा की प्लेबुक अपडेट करने का प्रस्ताव'
+        hi: 'रिक्मा की प्लेबुक अपडेट करने का प्रस्ताव',
+        ja: 'リクマの手引きを更新する提案'
       },
       body: {
         he: 'הסוכנים של כל החברים קוראים את ספר העבודה. אפשר לקרוא את הנוסח החדש ולאשר בלב, או להציע נוסח אחר',
@@ -120,7 +121,8 @@ export const proposePlaybookUpdateConfig: ActionConfig = {
         es: 'Los agentes de todos los miembros leen el manual. Lee el nuevo texto y apruébalo en tu corazón, o propón otro',
         fr: 'Les agents de chaque membre lisent le guide. Lisez le nouveau texte et approuvez-le dans votre cœur, ou proposez-en une autre version',
         zh: '每位成员的智能代理都会读取工作手册。请阅读新文本，并在您的心页中批准，或提出另一个版本',
-        hi: 'हर सदस्य के एजेंट प्लेबुक पढ़ते हैं। नया पाठ पढ़िए और अपने दिल में उसे स्वीकृत कीजिए, या दूसरा संस्करण प्रस्तावित कीजिए'
+        hi: 'हर सदस्य के एजेंट प्लेबुक पढ़ते हैं। नया पाठ पढ़िए और अपने दिल में उसे स्वीकृत कीजिए, या दूसरा संस्करण प्रस्तावित कीजिए',
+        ja: '手引きは、メンバー全員のエージェントが読みます。新しい文章を読み、ハートのページで承認するか、別の案を出してください'
       }
     },
     intent: 'consent',

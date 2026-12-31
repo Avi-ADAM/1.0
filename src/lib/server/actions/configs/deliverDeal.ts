@@ -34,7 +34,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
               es: 'La rikma entregó lo que pediste',
               fr: 'La rikma a livré ce que vous avez commandé',
               zh: '里克玛已交付您订购的东西',
-              hi: 'आपने जो ऑर्डर किया था, रिक्मा ने वह डिलीवर कर दिया है'
+              hi: 'आपने जो ऑर्डर किया था, रिक्मा ने वह डिलीवर कर दिया है',
+              ja: 'リクマが、ご注文のものをお渡ししました'
             },
             body: {
               he: 'אפשר לאשר שקיבלת, או לכתוב מה עוד חסר. אם לא תעני עד המועד שמופיע בעמוד העסקה, הקבלה תאושר.',
@@ -44,7 +45,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
               es: 'Aprueba que lo recibiste o escribe qué falta todavía. Si no hay respuesta antes de la fecha que muestra la página del trato, la recepción queda aprobada.',
               fr: 'Confirmez que vous l’avez reçu, ou écrivez ce qui manque encore. Sans réponse avant l’heure indiquée sur la page de l’accord, la réception est approuvée.',
               zh: '请确认您已收到，或写下还缺什么。如果在交易页面显示的时间之前没有回复，收货即视为已确认。',
-              hi: 'पुष्टि कीजिए कि आपको यह मिल गया, या लिखिए कि अभी क्या कमी है। अगर सौदे के पेज पर दिखाए गए समय तक कोई जवाब नहीं आता, तो प्राप्ति स्वीकृत मानी जाएगी।'
+              hi: 'पुष्टि कीजिए कि आपको यह मिल गया, या लिखिए कि अभी क्या कमी है। अगर सौदे के पेज पर दिखाए गए समय तक कोई जवाब नहीं आता, तो प्राप्ति स्वीकृत मानी जाएगी।',
+              ja: '受け取ったことを確認するか、まだ足りないものを書いてください。取引のページに表示された時刻までに返事がなければ、受け取りは承認されます。'
             }
           },
           // Her silence matures it, so this is a consent she is asked for.

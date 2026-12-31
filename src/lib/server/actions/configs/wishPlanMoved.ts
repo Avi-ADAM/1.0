@@ -32,7 +32,8 @@ export const wishPlanMovedConfig: ActionConfig = {
         es: 'Un plan en el que ayudaste ha avanzado',
         fr: 'Un plan que vous avez aidé a avancé',
         zh: '你帮助过的计划有了进展',
-        hi: 'जिस योजना में आपने मदद की, वह आगे बढ़ी'
+        hi: 'जिस योजना में आपने मदद की, वह आगे बढ़ी',
+        ja: '協力した計画が前に進みました'
       },
       body: {
         he: '״{{title}}״: האומדן עכשיו {{now}}, במקום {{from}}.',
@@ -42,7 +43,8 @@ export const wishPlanMovedConfig: ActionConfig = {
         es: '«{{title}}»: la estimación es ahora {{now}}, en lugar de {{from}}.',
         fr: '« {{title}} » : l’estimation est maintenant de {{now}}, au lieu de {{from}}.',
         zh: '“{{title}}”：目前估价为 {{now}}，之前是 {{from}}。',
-        hi: '"{{title}}": अनुमान अब {{now}} है, पहले {{from}} था।'
+        hi: '"{{title}}": अनुमान अब {{now}} है, पहले {{from}} था।',
+        ja: '「{{title}}」：見積もりは{{from}}から{{now}}になりました。'
       }
     },
     intent: 'personal',

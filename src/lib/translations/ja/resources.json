@@ -1,0 +1,86 @@
+{
+  "page": {
+    "title": "自分のリソースカレンダー",
+    "block_dates": "日付をふさぐ",
+    "project_title": "リクマのリソースカレンダー",
+    "project_sub": "リクマが持っているもの、その期限、外部に提供しているもの"
+  },
+  "calendar": {
+    "view_label": "表示",
+    "view_list": "リスト",
+    "view_month": "月",
+    "view_week": "週",
+    "filter_resource": "リソース",
+    "filter_clear": "クリア",
+    "filter_party": "使っている人",
+    "party_project": "リクマ",
+    "party_sheirut": "お客様",
+    "party_user": "個人",
+    "party_none": "自分でふさいだ日",
+    "live_only": "有効なもののみ",
+    "empty": "この期間の予約はありません",
+    "today": "今日",
+    "open_ended": "終了日なし",
+    "loading": "カレンダーを読み込み中…",
+    "grid_failed": "カレンダーを読み込めませんでした。リストは使えます。"
+  },
+  "status": {
+    "hold": "承認待ち",
+    "confirmed": "承認済み",
+    "active": "使用中",
+    "done": "終了",
+    "cancelled": "キャンセル済み",
+    "handed_over": "引き渡し済み"
+  },
+  "source": {
+    "rikma": "リクマ",
+    "concierge": "お客様",
+    "personal": "個人",
+    "blackout": "ふさがっている",
+    "external": "外部"
+  },
+  "model": {
+    "label": "使い方の種類",
+    "exclusive": "1点もの：期間を決めて使う",
+    "pooled": "在庫あり：同時に複数使える",
+    "unlimited": "無制限：デジタルで、なくならない",
+    "consumable": "消耗品：渡したら戻らない",
+    "capacity": "数量",
+    "lead_time": "貸し出しの間隔（時間）"
+  },
+  "overlap": {
+    "requested": "希望",
+    "free": "あなたの空き",
+    "days": "{{count}}日間の重なり",
+    "none": "日付の重なりなし",
+    "full": "すべて重なる",
+    "next_free": "空き開始日",
+    "propose_other": "別の日付を提案",
+    "out_of_window": "あなたが提示した期間の外です"
+  },
+  "conflict": {
+    "released_title": "提案は解除されました",
+    "released_body": "このリソースは、これらの日付と重なる別の提案で承認されました。別の日付を提案できます。",
+    "two_claims": "同じ日付に2件の依頼があります"
+  },
+  "cycles": {
+    "title": "毎月のサイクル：{{name}}",
+    "intro": "サイクルごとに投票と金額があります。ここではワンクリックですべてに署名できます。",
+    "introResponsible": "このリソースの担当はあなたです。各月に記録される金額は、その行の金額です。署名の前に修正できます。",
+    "cycle": "サイクル{{count}}",
+    "planned": "予定",
+    "reported": "報告済み",
+    "awaitingReport": "{{name}}さんの金額の報告を待っています",
+    "signedAlready": "署名しました",
+    "total": "合計",
+    "signAll": "{{count}}サイクルに署名する",
+    "signOne": "サイクルに署名する",
+    "signing": "署名中…",
+    "signedCount": "{{count}}サイクルに署名しました。",
+    "failedCount": "{{count}}サイクルは署名できませんでした。もう一度お試しください。",
+    "nothingToSign": "このリソースに、あなたの署名を待つサイクルはありません。",
+    "otherWays": "別の金額を提案したい、または特定の月について話したいときは、ハートのその月のカードから行えます。",
+    "toLev": "ハートのカードへ",
+    "notFound": "このリソースは、このリクマには見つかりませんでした。"
+  }
+}

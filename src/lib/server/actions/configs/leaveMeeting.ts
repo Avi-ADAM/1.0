@@ -105,7 +105,8 @@ export const leaveMeetingConfig: ActionConfig = {
                 es: 'Un participante salió de la reunión',
                 fr: 'Un participant a quitté la réunion',
                 zh: '有参与者离开了会议',
-                hi: 'एक प्रतिभागी ने मीटिंग छोड़ दी'
+                hi: 'एक प्रतिभागी ने मीटिंग छोड़ दी',
+                ja: '参加者がミーティングから抜けました'
               },
               body: {
                 he: `הפגישה "${name}" הוסרה מהרשימה של אחד המשתתפים. הפגישה נשארת אצלך.`,
@@ -115,7 +116,8 @@ export const leaveMeetingConfig: ActionConfig = {
                 es: `Un participante quitó "${name}" de su lista. La reunión sigue en la tuya.`,
                 fr: `Un participant a retiré « ${name} » de sa liste. La réunion reste dans la vôtre.`,
                 zh: `一位参与者已将“${name}”从其列表中移除。会议仍保留在你的列表中。`,
-                hi: `एक प्रतिभागी ने "${name}" को अपनी सूची से हटा दिया। मीटिंग आपकी सूची में बनी रहेगी।`
+                hi: `एक प्रतिभागी ने "${name}" को अपनी सूची से हटा दिया। मीटिंग आपकी सूची में बनी रहेगी।`,
+                ja: `参加者の1人が「${name}」を自分の一覧から外しました。あなたの一覧には残っています。`
               }
             },
             // Something changed in a meeting they are part of; nothing waits on them.

@@ -1,0 +1,15 @@
+{
+  "tota": "リソースの合計価値",
+  "kindof": "リソースの種類",
+  "total": "1回限り",
+  "perUnit": "単位ごと",
+  "monthly": "毎月",
+  "daily": "1日／1泊ごと",
+  "yearly": "毎年",
+  "rent": "レンタル",
+  "linkto": "見積もりへのリンク",
+  "noof": "数量",
+  "shovi": "価値",
+  "shovile": "最大価値",
+  "shovilem": "最大価値の合計"
+}

@@ -56,6 +56,8 @@ The report is saved and the admin is notified immediately.`,
             ? '您的反馈已成功发送给网站团队！我们会尽快回复您。'
             : lang === 'hi'
             ? 'आपकी रिपोर्ट साइट टीम को भेज दी गई है! हम जल्द ही आपसे संपर्क करेंगे।'
+            : lang === 'ja'
+            ? 'お知らせをサイトのチームに送りました。まもなくご連絡します。'
             : 'Your report was sent to the site team! We\'ll get back to you soon.';
         return { success: true, message: successMsg, strapiId: data.strapiId ?? null };
       }

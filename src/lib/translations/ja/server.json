@@ -1,0 +1,122 @@
+{
+  "error": {
+    "coverUnreadable": "画像をダウンロードできなかったため、何も作成されていません。画像を差し替えるか外して、もう一度公開してください。",
+    "priceRequired": "価格はゼロより大きくしてください",
+    "nameRejected": "名前が内容のチェックを通りませんでした（{{reasons}}）",
+    "rikmaMembersOnly": "リクマで商品を作れるのは、そのメンバーだけです",
+    "rikmaNameRequired": "リクマには名前が必要です",
+    "rikmaCreateFailed": "リクマを作成できませんでした",
+    "homeRikmaCreateFailed": "ホームのリクマを作成できませんでした",
+    "productCreateFailed": "商品を作成できませんでした",
+    "offerCreateFailed": "ミッションの提供を作成できませんでした",
+    "offerUpdateFailed": "ミッションの提供を更新できませんでした",
+    "resourcePriceRequired": "リソースを商品として公開するには価格が必要です",
+    "resourceProductCreateFailed": "リソースから商品を作成できませんでした",
+    "wishConsentClosed": "この同意はすでに完了しています。リクマと取引が作成されました。「取引」で確認できます。",
+    "payersWaiting": "提供者への依頼は、次の方の署名を待っています：{{names}}。状況は計画の「一緒に支払う」で確認できます。",
+    "payersShort": "支払う人たちが同意した金額では足りません。不足額は{{amount}}です。",
+    "payersProduct": "既製の商品は、いまのところ1人の名義で購入するため、数人で支払う場合は依頼できません。その項目に直接、提供者を招待することはできます。",
+    "wishNoProduct": "組み立てられた商品はまだありません。先に提供者を招待し、計画を作ってください",
+    "wishNoParts": "計画に組み立てる部品がありません。先にミッションかリソースを追加してください",
+    "wishUnassignedParts": "承認された提供者のいない部品がまだ{{count}}件あります。同意はまだ完了できません",
+    "wishNoProviders": "この計画に承認された提供者が見つかりませんでした",
+    "wishWeaveCreateFailed": "パートナーのリクマを作成できませんでした",
+    "wishProductLinkFailed": "商品をリクマに結びつけられませんでした",
+    "wishSheirutpendCreateFailed": "同意を開けませんでした（Sheirutpend）",
+    "wishDealCreateFailed": "リクマは作成されましたが、取引を開けませんでした。「取引」からもう一度試せます",
+    "nameRequired": "名前が必要です"
+  },
+  "moderation": {
+    "empty": "空欄",
+    "too_long": "長すぎます",
+    "link": "リンク",
+    "contact": "連絡先",
+    "spam": "同じ文字の繰り返し",
+    "blocked_word": "使えない言葉",
+    "other": "その他"
+  },
+  "wish": {
+    "untitled": "願い",
+    "partnersRikma": "{{name}} - パートナーのリクマ",
+    "rikmaDescription": "願い「{{name}}」から作られたパートナーのリクマ。",
+    "chatSeed": "輪がつながりました。パートナーのリクマが作られ、取引が動き出します。💗"
+  },
+  "meeting": {
+    "alreadyLiveTitle": "ミーティングが始まっています",
+    "alreadyLiveMessage": "ミーティングはすでに始まっています。いますぐ参加してください！",
+    "startedTitle": "ミーティングが始まりました！",
+    "startedMessage": "参加者全員の準備ができました。ミーティングを開始しました！",
+    "readyTitle": "準備完了！",
+    "waitingFor": "あと{{count}}人の参加者を待っています...",
+    "waitingTitle": "参加者を待っています...",
+    "waitingApproval": "{{count}}人の参加者の承認を待っています",
+    "meetingReadyTitle": "ミーティングの準備ができました！",
+    "allOnline": "次のミーティングの全員がオンラインです：{{name}}",
+    "notParticipant": "あなたはこのミーティングの参加者ではありません",
+    "endBeforeLeaving": "このミーティングは進行中です。一覧から外す前に終了してください"
+  },
+  "donation": {
+    "supporter": "支援者",
+    "forMission": "ミッション：{{name}}",
+    "stipend": "その生活支援金の財源として（1時間{{rate}}）",
+    "stipendWithBudget": "その生活支援金の財源として（1時間{{rate}}、上限{{budget}}）",
+    "contact": "連絡先：{{contact}}"
+  },
+  "assistant": {
+    "leftoverTitle": "取り込んだ内容の続き"
+  },
+  "cv": {
+    "badRequest": "リクエストが正しくありません",
+    "minChars": "自己紹介を{{count}}文字以上書いてください",
+    "noFile": "ファイルを受け取れませんでした",
+    "tooLarge": "ファイルが大きすぎます。5MBまでです",
+    "badFormat": "対応していない形式です。PDF、Word（.docx）、テキストのいずれかのファイルをアップロードしてください",
+    "overloaded": "いまAIサービスが混み合っています。30秒ほど待ってからもう一度お試しください。",
+    "failed": "ファイルの解析中にエラーが発生しました",
+    "unexpected": "予期しないエラーが発生しました。もう一度お試しください"
+  },
+  "contentReport": {
+    "open": "詳細とあなたの返事",
+    "author": {
+      "talk": {
+        "title": "あなたが書いたものについての提案",
+        "body": "「{{name}}」について連絡があり、変更の提案があります。{{date}}までに説明するか、別の案を出すことができます。それまでに返事がなければ、非表示になります。"
+      },
+      "held": {
+        "title": "あなたが書いたものがいまは非表示になっています",
+        "body": "「{{name}}」について連絡がありました。判断が決まるまでほかの人には表示されませんが、何も削除されていません。いまから返事ができます。"
+      },
+      "checked": {
+        "title": "確認が済むまで、あなたの内容は非表示です",
+        "body": "「{{name}}」についての報告を受け、自動チェックにより、人が確認するまでほかの人には表示されなくなりました。何も削除されていません。間違いだと思われる場合は、いま私たちにご連絡いただけます。"
+      },
+      "hidden": {
+        "title": "あなたが書いたものが非表示になりました",
+        "body": "「{{name}}」はほかの人に表示されません。何も削除されていません。いまからでも返事をして、変更を提案できます。"
+      },
+      "released": {
+        "title": "あなたの内容は通常どおり表示されています",
+        "body": "「{{name}}」についての報告は解決し、誰でも見られます。"
+      },
+      "scanned": {
+        "title": "あなたの内容をいったんサイトから外しました",
+        "body": "AIの自動スキャンが「{{name}}」を読み、サイトにはおそらく向かないと判断したため、ほかの人には表示されません。理由：{{why}} 2日以内に人が確認し、問題ないかどうかを決めます。何も削除されていません。間違いだと思われる場合は、いま私たちにご連絡いただけます。"
+      }
+    },
+    "reporter": {
+      "fine": {
+        "title": "報告{{number}}の結果",
+        "body": "ご報告ありがとうございます。「{{name}}」を確認し、そのままにすることにしました。"
+      },
+      "changed": {
+        "title": "報告{{number}}の結果",
+        "body": "ご報告ありがとうございます。「{{name}}」は修正されました。"
+      },
+      "hidden": {
+        "title": "報告{{number}}の結果",
+        "body": "ご報告ありがとうございます。「{{name}}」はもう表示されていません。"
+      }
+    },
+    "noWhy": "詳しい理由は書かれていません。"
+  }
+}

@@ -8,11 +8,13 @@ import type { Mail } from './auth';
 const SUBJECT: Record<Mail['kind'], Record<string, string>> = {
   confirm: {
     he: 'אישור המייל שלך ב-1💗1', en: 'Confirm your email at 1💗1', ar: 'تأكيد بريدك في 1💗1', ru: 'Подтвердите почту на 1💗1',
-    es: 'Confirma tu correo en 1💗1', fr: 'Confirmez votre adresse sur 1💗1', zh: '确认您在 1💗1 的邮箱', hi: '1💗1 पर अपने ईमेल की पुष्टि करें'
+    es: 'Confirma tu correo en 1💗1', fr: 'Confirmez votre adresse sur 1💗1', zh: '确认您在 1💗1 的邮箱', hi: '1💗1 पर अपने ईमेल की पुष्टि करें',
+    ja: '1💗1：メールアドレスの確認'
   },
   reset: {
     he: 'סיסמה חדשה ל-1💗1', en: 'A new password for 1💗1', ar: 'كلمة مرور جديدة لـ 1💗1', ru: 'Новый пароль для 1💗1',
-    es: 'Una contraseña nueva para 1💗1', fr: 'Un nouveau mot de passe pour 1💗1', zh: '1💗1 新密码', hi: '1💗1 के लिए नया पासवर्ड'
+    es: 'Una contraseña nueva para 1💗1', fr: 'Un nouveau mot de passe pour 1💗1', zh: '1💗1 新密码', hi: '1💗1 के लिए नया पासवर्ड',
+    ja: '1💗1の新しいパスワード'
   }
 };
 

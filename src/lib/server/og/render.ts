@@ -24,7 +24,7 @@ export function cardText(node: unknown): string {
 }
 
 /**
- * `complete` is false when Chinese or Hindi characters were left without a font
+ * `complete` is false when Chinese, Japanese or Hindi characters were left without a font
  * (Google Fonts did not answer): the card is drawn with boxes in their place.
  */
 export async function renderCardSvg(
@@ -32,7 +32,7 @@ export async function renderCardSvg(
   fetchImpl: typeof fetch = fetch
 ): Promise<{ svg: string; complete: boolean }> {
   const { default: satori } = await import('satori');
-  // Chinese and Hindi are not embedded, see cjkFonts.ts. A new array each time:
+  // Chinese, Japanese and Hindi are not embedded, see cjkFonts.ts. A new array each time:
   // satori keeps one font loader per array it is given.
   const fonts = [...ogFonts(), ...(await loadScriptFonts(cardText(tree), fetchImpl))];
   let complete = true;

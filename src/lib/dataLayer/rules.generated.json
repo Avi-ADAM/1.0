@@ -374,7 +374,7 @@
   "api::growth-prospect.growth-prospect": {
     "uid": {"r":1,"u":1},
     "name": {"r":1},
-    "lang": {"d":"he","e":["he","en","ar","ru","es","fr","zh","hi"]},
+    "lang": {"d":"he","e":["he","en","ar","ru","es","fr","zh","hi","ja"]},
     "stage": {"d":"discovered","r":1,"e":["discovered","researching","researched","profilePrepared","awaitingApproval","invitationReady","invitationSent","interested","onboardingStarted","joined","activeProvider","declined","doNotContact"]},
     "furthest": {"d":"discovered","e":["discovered","researching","researched","profilePrepared","awaitingApproval","invitationReady","invitationSent","interested","onboardingStarted","joined","activeProvider","declined","doNotContact"]}
   },
@@ -1642,8 +1642,8 @@
   "api::text-translation.text-translation": {
     "key": {"r":1,"u":1},
     "hash": {"r":1},
-    "srcLang": {"r":1,"e":["he","en","ar","ru","es","fr","zh","hi"]},
-    "tgtLang": {"r":1,"e":["he","en","ar","ru","es","fr","zh","hi"]},
+    "srcLang": {"r":1,"e":["he","en","ar","ru","es","fr","zh","hi","ja"]},
+    "tgtLang": {"r":1,"e":["he","en","ar","ru","es","fr","zh","hi","ja"]},
     "mode": {"d":"translate","e":["translate","transliterate"]},
     "engine": {"e":["gemini","human","identity","glossary"]},
     "quality": {"d":"machine","e":["machine","reviewed"]},
@@ -1899,7 +1899,7 @@
     "rikmashes": {"k":"oneToMany","b":1},
     "sales": {"k":"oneToMany","b":1},
     "haamadas": {"k":"oneToMany","b":1},
-    "lang": {"e":["he","en","ar","ru","es","fr","zh","hi"]},
+    "lang": {"e":["he","en","ar","ru","es","fr","zh","hi","ja"]},
     "levManualAlready": {"d":false},
     "profilManualAlready": {"d":false},
     "moachManualAlready": {"d":false},

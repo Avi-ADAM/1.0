@@ -383,6 +383,7 @@ export interface LanguageStrings {
   fr?: string;
   zh?: string;
   hi?: string;
+  ja?: string;
 }
 
 /**

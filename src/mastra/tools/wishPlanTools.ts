@@ -76,7 +76,7 @@ export const startWishPlanTool = createTool({
     'and get their yes before calling. Leave out street addresses, phone numbers and full names of private people - ' +
     'anyone with the link can read the page. Saves a page that binds nobody and tells nobody; sharing it is the user\'s own act.',
   inputSchema: PlanInputSchema.extend({
-    lang: z.string().max(5).optional().describe('Language of the plan: he, en, ar, ru, es, fr, zh or hi.')
+    lang: z.string().max(5).optional().describe('Language of the plan: he, en, ar, ru, es, fr, zh, hi or ja.')
   }),
   execute: async (input) => {
     const me = await caller();

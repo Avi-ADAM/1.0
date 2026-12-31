@@ -53,6 +53,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     hi: {
       subject: 'आपसे खाता-पुनर्प्राप्ति संरक्षक बनने का अनुरोध किया गया है',
       body: (v) => `${v.name} ने आपसे अपने 1lev1 खाते के संरक्षकों में से एक बनने का अनुरोध किया है। अगर उनके सभी डिवाइस कभी खो जाएँ, तो आपसे पुष्टि करने को कहा जाएगा — आवाज़ से या आमने-सामने — कि उनका नया डिवाइस सचमुच उन्हीं का है।\nयह आपकी सहमति के बाद ही मान्य होगा: ${SITE}/me/settings/recovery`
+    },
+    ja: {
+      subject: 'アカウント復元の守り手になる依頼が届きました',
+      body: (v) => `${v.name}さんから、1lev1のアカウントの守り手の1人になってほしいという依頼が届きました。すべての端末を失ったとき、新しい端末が本当にその人のものであることを、声で、または直接会って確認していただきます。\n有効になるのは、あなたが同意したあとだけです：${SITE}/me/settings/recovery`
     }
   },
   guardianWithdrew: {
@@ -87,6 +91,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     hi: {
       subject: 'एक संरक्षक ने आपके खाते से अपनी भूमिका छोड़ दी',
       body: (v) => `${v.name} अब आपके खाते के संरक्षक नहीं हैं। जाँच लीजिए कि आपके पास अब भी पर्याप्त संरक्षक हैं: ${SITE}/me/settings/recovery`
+    },
+    ja: {
+      subject: '守り手の1人があなたのアカウントから降りました',
+      body: (v) => `${v.name}さんは、あなたのアカウントの守り手ではなくなりました。守り手がまだ十分にいるか確認してください：${SITE}/me/settings/recovery`
     }
   },
   guardiansChanged: {
@@ -121,6 +129,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     hi: {
       subject: 'आपके खाते के लिए संरक्षकों की नई सूची पर हस्ताक्षर हुए',
       body: (v) => `आपके खाते के एक डिवाइस ने पुनर्प्राप्ति संरक्षकों की नई सूची पर हस्ताक्षर किए हैं। यह ${v.when} से लागू होगी।\nअगर यह आपने नहीं किया, तो उससे पहले उस डिवाइस को रद्द कीजिए: ${SITE}/me/devices`
+    },
+    ja: {
+      subject: 'あなたのアカウントの新しい守り手の一覧に署名がありました',
+      body: (v) => `あなたのアカウントの端末が、復元の守り手の新しい一覧に署名しました。有効になるのは${v.when}です。\n心当たりがない場合は、それまでにその端末を取り消してください：${SITE}/me/devices`
     }
   },
   recoveryOpened: {
@@ -155,6 +167,10 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     hi: {
       subject: 'एक नए डिवाइस पर आपके खाते की पुनर्प्राप्ति शुरू हुई',
       body: (v) => `किसी ने एक नए डिवाइस पर आपके खाते की पुनर्प्राप्ति का अनुरोध खोला है (फ़िंगरप्रिंट ${v.fingerprint})।\nअगर यह आप हैं, तो कुछ करने की ज़रूरत नहीं। अगर नहीं, तो जो डिवाइस अब भी आपके पास है उस पर यह पेज खोलिए और "यह मैं नहीं हूँ" दबाइए: ${SITE}/me/settings/recovery\nआपके संरक्षकों की स्वीकृति के बाद आपके पास आपत्ति करने के लिए 24 घंटे हैं।`
+    },
+    ja: {
+      subject: '新しい端末で、あなたのアカウントの復元が始まりました',
+      body: (v) => `新しい端末で、あなたのアカウントを復元する依頼が開かれました（フィンガープリント ${v.fingerprint}）。\nご本人の場合は、何もする必要はありません。心当たりがない場合は、手元にある端末からこのページを開き、「これは私ではありません」を押してください：${SITE}/me/settings/recovery\n守り手が承認したあと、24時間は異議を伝えられます。`
     }
   },
   recoveryCompleted: {
@@ -189,13 +205,17 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     hi: {
       subject: 'आपके खाते पर एक नया डिवाइस पुनर्प्राप्त किया गया',
       body: (v) => `आपके संरक्षकों की स्वीकृति से एक नया डिवाइस (फ़िंगरप्रिंट ${v.fingerprint}) आपके खाते पर पंजीकृत किया गया। आपके पुराने डिवाइस हटा दिए गए।\nअगर यह आपने नहीं किया, तो तुरंत अपने संरक्षकों से संपर्क कीजिए।`
+    },
+    ja: {
+      subject: '新しい端末があなたのアカウントに復元されました',
+      body: (v) => `守り手の承認により、新しい端末（フィンガープリント ${v.fingerprint}）があなたのアカウントに登録されました。以前の端末は取り消されました。\n心当たりがない場合は、すぐに守り手に連絡してください。`
     }
   }
 };
 
 type Vars = { when?: string; fingerprint?: string; name?: string };
 
-const LOCALE: Record<Lang, string> = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', hi: 'hi-IN' };
+const LOCALE: Record<Lang, string> = { he: 'he-IL', en: 'en-GB', ar: 'ar', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', hi: 'hi-IN', ja: 'ja-JP' };
 
 export async function notifyRecovery(
   userId: string,

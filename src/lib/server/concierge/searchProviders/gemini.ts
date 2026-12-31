@@ -33,7 +33,8 @@ const LANGUAGE_NAMES: Record<string, string> = {
   es: 'Spanish',
   fr: 'French',
   zh: 'Simplified Chinese',
-  hi: 'Hindi'
+  hi: 'Hindi',
+  ja: 'Japanese'
 };
 
 export function buildPrompt(q: ExternalQuery): string {

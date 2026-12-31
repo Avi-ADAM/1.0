@@ -1,0 +1,82 @@
+{
+  "someone": "リクマのメンバー",
+  "waiting": "あなたの返事を待っています",
+  "more": "ほか{{count}}件",
+  "less": "閉じる",
+  "openVote": "投票へ",
+  "clock": "リクマの同意期間：{{date}}まで",
+  "signed": "署名した人：{{names}}",
+  "objected": "異議を出した人：{{names}}",
+  "voteClosed": "投票は終了しました",
+  "endsMembership": "これを外すと、{{name}}さんのリクマのメンバー資格も終わります",
+  "hours": "時間：{{amount}}",
+  "total": "合計：",
+  "sessions": "セッション：{{count}}",
+  "doers": "担当：{{names}}",
+  "onlyMessages": "メッセージのみ",
+  "earlier": "これまでの経緯を表示",
+  "earlierError": "これまでの経緯を読み込めませんでした",
+  "fold": "更新：{{count}}",
+  "reply": "そこで返信する",
+  "goesTo": "メッセージの送り先：{{place}}",
+  "backHere": "この会話に戻る",
+  "candidateReads": "{{name}}さんもこの会話を読んでいます",
+  "send": "メッセージを送る",
+  "card": {
+    "proposal": "ミッションの提案",
+    "round": "別の案",
+    "signatures": "提案への返事",
+    "candidacy": "応募",
+    "published": "ミッションの募集が始まりました",
+    "started": "作業が始まりました",
+    "act": "タスク",
+    "timerSession": "作業時間",
+    "hours": "承認待ちの時間",
+    "finished": "時間が承認され、記録されました",
+    "remove": "ミッションを外す提案",
+    "edit": "ミッションを変更する提案"
+  },
+  "field": {
+    "mode": "提案の内容：",
+    "name": "名前：",
+    "noofhours": "時間：",
+    "perhour": "1時間あたり：",
+    "howMany": "数量：",
+    "sqadualed": "開始：",
+    "dates": "終了：",
+    "descrip": "説明：",
+    "hearotMeyuchadot": "特記事項："
+  },
+  "mode": {
+    "archive": "外す",
+    "keep": "残す"
+  },
+  "candidacy": {
+    "open": "リクマの同意を待っています",
+    "accepted": "成立",
+    "lapsed": "期限切れ",
+    "closed": "終了"
+  },
+  "claim": {
+    "open": "リクマの同意を待っています",
+    "approved": "承認済み",
+    "closed": "終了"
+  },
+  "approved": {
+    "votes": "全員の署名で承認されました",
+    "clock": "リクマの同意期間が終わり、承認されました"
+  },
+  "act": {
+    "open": "まだ終わっていません",
+    "done": "完了と報告されました",
+    "confirmed": "完了し、確認されました"
+  },
+  "place": {
+    "proposal": "提案の会話",
+    "candidacy": "{{name}}さんの応募",
+    "mission": "ミッションの会話",
+    "act": "タスク：{{name}}",
+    "hours": "時間についての会話",
+    "change": "変更についての会話"
+  }
+}

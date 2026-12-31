@@ -3,7 +3,7 @@
  *
  * Kept out of `src/lib/translations` on purpose. It speaks about Israeli law and
  * tax, no lawyer or accountant has read it yet, and every correction would have
- * to be made in eight languages. Once the text is approved it moves to a
+ * to be made in every language of the site. Once the text is approved it moves to a
  * `partnerDuties` namespace, and the page leaves SINGLE_LANGUAGE_ROUTES
  * (`$lib/server/seo/ugcIndex.js`).
  *

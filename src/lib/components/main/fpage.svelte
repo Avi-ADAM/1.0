@@ -1286,6 +1286,11 @@
   :global(html[lang='hi']) .hm-h1 {
     line-height: 1.24;
   }
+  /* Kana and kanji fill their whole square, so lines need air between them */
+  :global(html[lang='ja']) .hm-h1 {
+    font-size: clamp(32px, 4vw, 58px);
+    line-height: 1.24;
+  }
   .hm-h2 {
     margin: 0;
     font-family: var(--hm-display);

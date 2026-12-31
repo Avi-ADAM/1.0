@@ -72,6 +72,13 @@
       locale.set('hi');
       document.cookie =
         `lang=${$lang}; expires=` + new Date(2027, 0, 1).toUTCString();
+    } else if (lan == 'ja') {
+      doesLang.set(true);
+      langUs.set('ja');
+      lang.set('ja');
+      locale.set('ja');
+      document.cookie =
+        `lang=${$lang}; expires=` + new Date(2027, 0, 1).toUTCString();
     }
     trans = false;
   }
@@ -273,6 +280,14 @@
               title="Hindi"
               class="text-barbi border border-lturk hover:text-gold bg-white text-center hover:bg-gray-50 px-2 py-0.5 rounded text-sm"
               >{$t('home.languages.hi')}</button
+            >
+          {/if}
+          {#if $lang != 'ja'}
+            <button
+              onclick={() => change('ja')}
+              title="Japanese"
+              class="text-barbi border border-lturk hover:text-gold bg-white text-center hover:bg-gray-50 px-2 py-0.5 rounded text-sm"
+              >{$t('home.languages.ja')}</button
             >
           {/if}
         </div>

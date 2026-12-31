@@ -32,7 +32,8 @@ export const wishPlanAnsweredConfig: ActionConfig = {
         es: 'Una respuesta nueva en tu plan',
         fr: 'Une nouvelle réponse sur votre plan',
         zh: '你的计划收到了新回答',
-        hi: 'आपकी योजना पर एक नया जवाब'
+        hi: 'आपकी योजना पर एक नया जवाब',
+        ja: '計画に新しい返事がありました'
       },
       body: {
         he: '{{who}}: ״{{what}}״. התשובה מחכה לך, ותיכנס לתוכנית רק כשתכניסו אותה.',
@@ -42,7 +43,8 @@ export const wishPlanAnsweredConfig: ActionConfig = {
         es: '{{who}}: «{{what}}». Te espera, y entra en el plan solo cuando la añadas.',
         fr: '{{who}} : « {{what}} ». Elle vous attend et n’entre dans le plan que si vous l’ajoutez.',
         zh: '{{who}}：“{{what}}”。回答在等你查看，只有你加入后才会进入计划。',
-        hi: '{{who}}: "{{what}}"। जवाब आपकी प्रतीक्षा में है और आपके जोड़ने पर ही योजना में आएगा।'
+        hi: '{{who}}: "{{what}}"। जवाब आपकी प्रतीक्षा में है और आपके जोड़ने पर ही योजना में आएगा।',
+        ja: '{{who}}：「{{what}}」。あなたの確認を待っています。計画に入るのは、あなたが加えたときだけです。'
       }
     },
     intent: 'personal',

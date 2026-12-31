@@ -1707,6 +1707,15 @@ html:lang(hi) body {
     'Mangal', sans-serif;
 }
 
+/* Japanese (ja): Han characters are shared with Chinese but drawn differently,
+   so the Japanese faces are named outright; without them a system may pick a
+   Chinese face for the kanji and another one for the kana. Apple, Windows and
+   Android each ship one of these, so nothing is downloaded. */
+html:lang(ja) body {
+  font-family: 'Heebo', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', 'Meiryo',
+    'Noto Sans JP', 'Noto Sans CJK JP', sans-serif;
+}
+
 body::before {
   content: '';
   position: fixed;

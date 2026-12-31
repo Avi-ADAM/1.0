@@ -130,6 +130,16 @@
       cta: 'बिक्री केंद्र में रिपोर्ट करें',
       link: 'https://www.1lev1.com/deals/sales-center',
       footer: '1💗1 - साथ मिलकर हम कर सकते हैं'
+    },
+    ja: {
+      title: '継続する売上 - 毎月の報告 🔁',
+      greeting: `${username}さん、こんにちは。`,
+      intro: `今月（${monthLabel}）、「${productName}」${projectName ? `（リクマ「${projectName}」）` : ''}でいくら入ったかを報告する時期になりました。`,
+      amountLabel: '見込みの金額',
+      ask: '販売センターを開き、今月実際に入った金額を確認するか、更新してください。0も正しい報告です（取りやめになった継続払いも、そこで閉じられます）。',
+      cta: '販売センターで報告する',
+      link: 'https://www.1lev1.com/deals/sales-center',
+      footer: '1💗1 - 一緒なら、できる'
     }
   });
 
@@ -203,6 +213,16 @@
       cta: 'सौदों के पेज पर अपडेट करें',
       link: 'https://www.1lev1.com/deals',
       footer: '1💗1 - साथ मिलकर हम कर सकते हैं'
+    },
+    ja: {
+      title: '継続払い - 毎月の更新 💳',
+      greeting: `${username}さん、こんにちは。`,
+      intro: `「${productName}」${projectName ? `（「${projectName}」）` : ''}の毎月の報告（${monthLabel}）の受付が始まりました。`,
+      amountLabel: '見込みの金額',
+      ask: '取引のページで、今月いくら送金したかを入力してください。販売者が受け取りを確認できるようになります。0も正しい報告です。',
+      cta: '取引のページで更新する',
+      link: 'https://www.1lev1.com/deals',
+      footer: '1💗1 - 一緒なら、できる'
     }
   });
 

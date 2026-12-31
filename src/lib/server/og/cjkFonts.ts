@@ -10,6 +10,11 @@
  * just those glyphs. Devanagari (the `hi` labels, or a member's Hindi title)
  * takes the same path with Noto Sans Devanagari.
  *
+ * A card with kana in it is a Japanese one (the `ja` labels always hold some), so
+ * its Han is asked for in Noto Sans JP, which draws `直` and `海` the Japanese way.
+ * Noto Sans SC is fetched beside it for what JP does not hold — a member's title in
+ * simplified Chinese — and stands after it in `OG_FONT_FAMILY`.
+ *
  * One subset per family per card, never one per run of text: satori picks a
  * font by family *name*, so of two subsets under one name only the first is
  * ever read and every character of the second is drawn as an empty box. That is
@@ -26,17 +31,26 @@ import type { OgFont } from './fonts.js';
 /** The family name the fetched subsets register under; listed in `OG_FONT_FAMILY`. */
 export const CJK_FONT_NAME = 'NotoSansSC';
 
+/** The family name Japanese subsets register under; listed in `OG_FONT_FAMILY`, before the Chinese one. */
+export const JAPANESE_FONT_NAME = 'NotoSansJP';
+
 /** The family name Devanagari subsets register under; listed in `OG_FONT_FAMILY`. */
 export const DEVANAGARI_FONT_NAME = 'NotoSansDeva';
 
 const CSS_API = 'https://fonts.googleapis.com/css2';
 const FAMILY = 'Noto Sans SC';
+const JAPANESE_FAMILY = 'Noto Sans JP';
 const DEVANAGARI_FAMILY = 'Noto Sans Devanagari';
 const TIMEOUT_MS = 3000;
 const MAX_MEMO = 500;
 
-/** Han, kana, hangul, and the punctuation and full-width forms set with them. */
-const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303F\uFF00-\uFFEF]/u;
+/**
+ * Han, kana, hangul, and the punctuation and full-width forms set with them. Kana by
+ * block and not only by `Script=`: `ー` and `・` are shared, so their script is Common.
+ */
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u30FF\uFF00-\uFFEF]/u;
+/** The syllables only Japanese is written with. */
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}ー]/u;
 /** By block, not `Script=`: the danda `।` is shared by the Indic scripts, so its script is Common. */
 const DEVANAGARI = /[\u0900-\u097F\uA8E0-\uA8FF]/u;
 
@@ -45,10 +59,12 @@ const pick = (text: string, script: RegExp) => [...text].filter((c) => script.te
 /** Does this text hold a character that only a fetched font can draw? */
 export const needsFetchedFont = (text: string): boolean => CJK.test(text) || DEVANAGARI.test(text);
 
-/** The fonts for every Chinese and Hindi character of a card, given all of its words. */
+/** The fonts for every Chinese, Japanese and Hindi character of a card, given all of its words. */
 export async function loadScriptFonts(text: string, fetchImpl: typeof fetch = fetch): Promise<OgFont[]> {
+  const cjk = pick(text, CJK);
   const sets = await Promise.all([
-    loadCjkGlyphs(pick(text, CJK), fetchImpl),
+    loadJapaneseGlyphs(KANA.test(cjk) ? cjk : '', fetchImpl),
+    loadCjkGlyphs(cjk, fetchImpl),
     loadDevanagariGlyphs(pick(text, DEVANAGARI), fetchImpl)
   ]);
   return sets.flat();
@@ -101,6 +117,11 @@ async function fetchSubset(
  */
 export function loadCjkGlyphs(text: string, fetchImpl: typeof fetch = fetch): Promise<OgFont[]> {
   return loadGlyphs(text, fetchImpl, FAMILY, CJK_FONT_NAME);
+}
+
+/** Noto Sans JP (regular and bold) holding the characters of `text`. */
+export function loadJapaneseGlyphs(text: string, fetchImpl: typeof fetch = fetch): Promise<OgFont[]> {
+  return loadGlyphs(text, fetchImpl, JAPANESE_FAMILY, JAPANESE_FONT_NAME);
 }
 
 /** Noto Sans Devanagari (regular and bold) holding the characters of `text`. */

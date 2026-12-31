@@ -41,7 +41,7 @@ For a plugin called `<key>` (short, lowercase, never changed after release):
 | `src/lib/plugins/hosted/<key>/*.ts` | your own logic, pure and tested |
 | `src/routes/(reg)/moach/[projectId]/<tool>/` | the screens |
 | `src/mastra/tools/<key>Tools.ts` and `src/lib/server/mcp/toolManifest.ts` | MCP tools (optional) |
-| `src/lib/translations/<locale>/<key>.json`, `store.json`, `moach.json` | the words, in all 8 languages |
+| `src/lib/translations/<locale>/<key>.json`, `store.json`, `moach.json` | the words, in all 9 languages |
 
 ## 1. The manifest
 
@@ -185,8 +185,8 @@ getPromoOverviewTool: { tool: getPromoOverviewTool, title: 'Promo tracker: overv
 
 ## 6. The words
 
-Every word goes through `$t()`, in all eight languages
-(he, en, ar, ru, es, fr, zh, hi). Not a speaker? Write English, copy it to the
+Every word goes through `$t()`, in all nine languages
+(he, en, ar, ru, es, fr, zh, hi, ja). Not a speaker? Write English, copy it to the
 rest, and say so in the pull request.
 
 - `<key>.json`: your screens. Register the namespace in

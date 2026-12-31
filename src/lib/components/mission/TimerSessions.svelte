@@ -84,6 +84,8 @@
                 ? 'zh-CN'
                 : $lang === 'hi'
                   ? 'hi-IN'
+                  : $lang === 'ja'
+                    ? 'ja-JP'
                   : 'en-GB'
   );
 

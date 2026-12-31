@@ -33,8 +33,9 @@ export type OgFont = {
 
 /** The family list every text node in a card uses, in fallback order. */
 // `NotoSansSC` is not embedded here: cjkFonts.ts fetches it once per card, only
-// when a card carries Chinese; `NotoSansDeva` likewise for Hindi.
-export const OG_FONT_FAMILY = 'Rubik, RubikExt, RubikHe, RubikAr, RubikCy, NotoSansSC, NotoSansDeva';
+// when a card carries Chinese; `NotoSansDeva` likewise for Hindi, and `NotoSansJP`
+// for Japanese. It stands before `NotoSansSC`: the two draw some Han differently.
+export const OG_FONT_FAMILY = 'Rubik, RubikExt, RubikHe, RubikAr, RubikCy, NotoSansJP, NotoSansSC, NotoSansDeva';
 
 function fromDataUrl(dataUrl: string): ArrayBuffer {
   const comma = dataUrl.indexOf(',');

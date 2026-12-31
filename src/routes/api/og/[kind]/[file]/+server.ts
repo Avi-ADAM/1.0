@@ -123,7 +123,7 @@ function pngResponse({ png, complete }: { png: Buffer; complete: boolean }, foun
       // the fallback stays short so a pool that appears is picked up quickly.
       // An owner can close a wish to guests, and a shared cache must not go on
       // showing it for a week after that.
-      // A card that missed its Chinese or Hindi font is not worth keeping either.
+      // A card that missed its Chinese, Japanese or Hindi font is not worth keeping either.
       'Cache-Control': !found || !complete
         ? 'public, max-age=300'
         : closable

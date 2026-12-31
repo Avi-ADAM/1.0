@@ -59,7 +59,7 @@ describe('the catalog as a translation surface', () => {
     });
 
     it('serves every language, Hebrew and English included', () => {
-        expect(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi'].every(isVocabCacheLocale)).toBe(true);
+        expect(['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi', 'ja'].every(isVocabCacheLocale)).toBe(true);
         expect(isVocabCacheLocale('de')).toBe(false);
     });
 
@@ -159,12 +159,13 @@ describe('two rows that read the same', () => {
 });
 
 it('tells the language a name was typed in', () => {
-    expect(['ניהול', 'Management', 'إدارة', 'Управление', '管理', 'प्रबंधन'].map(vocabSourceLang)).toEqual([
+    expect(['ניהול', 'Management', 'إدارة', 'Управление', '管理', 'प्रबंधन', 'チーム管理'].map(vocabSourceLang)).toEqual([
         'he',
         'en',
         'ar',
         'ru',
         'zh',
-        'hi'
+        'hi',
+        'ja'
     ]);
 });

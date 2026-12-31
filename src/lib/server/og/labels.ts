@@ -404,6 +404,46 @@ const LABELS: Record<OgLang, Labels> = {
     partnersWord: () => 'साझेदार',
     joinRikmaLead: 'जुड़िए · रिक्मा के हस्ताक्षर तक कुछ भी बाध्यकारी नहीं',
     rikmaLeadQuiet: 'रिक्मा का हर निर्णय सहमति से होता है'
+  },
+  ja: {
+    brand: '1lev1',
+    kindMaagad: '需要グループ',
+    kindWish: '願い · コンシェルジュ',
+    households: '世帯',
+    ofSigned: (min) => `/ ${min}人が署名`,
+    daysLeft: (n) => `あと${n}日`,
+    lastDay: '最終日',
+    until: (date) => `${date}まで`,
+    moreToGo: (n) => `あと${n}件の署名`,
+    thresholdReached: '必要な人数に届きました',
+    activated: '始まりました',
+    lookingForSupplier: '提供者を探しています。提供できますか？',
+    signIndividually: '署名は一人ずつ · 十分な人が署名したときだけ実現します',
+    joinSoft: '参加は気軽で、取り消せます。約束になるのは、提案に署名したときだけです',
+    online: 'オンライン / 世界中',
+    frequency: { weekly: '毎週', biweekly: '2週間ごと', monthly: '毎月' },
+    per: { weekly: '/ 週', biweekly: '/ 2週間', monthly: '/ 月' },
+    offersN: (n) => `提案${n}件`,
+    by: (name) => `${name}さんから`,
+    proposalsWord: () => '件の協力の提案',
+    noProposals: '提案はまだありません。最初の1人になりましょう',
+    tasksN: (n) => `ミッション${n}件`,
+    resourcesN: (n) => `リソース${n}件`,
+    budget: '予算',
+    flexibleDate: '日付は相談可',
+    canYouHelp: '出せるものがありますか？申し出てみましょう。義務はありません',
+    fulfilled: '実現しました',
+    kindMission: '募集中のミッション',
+    hoursWord: () => '時間',
+    worth: (amount) => `リクマの持ち分として${amount}の価値`,
+    inRikma: (name) => `リクマ「${name}」`,
+    applyLead: '応募する · リクマが署名するまで約束にはなりません',
+    kindRikma: 'リクマ',
+    openMissionsWord: () => '件の募集中のミッション',
+    partnersN: (n) => `パートナー${n}人`,
+    partnersWord: () => '人のパートナー',
+    joinRikmaLead: '参加する · リクマが署名するまで約束にはなりません',
+    rikmaLeadQuiet: 'リクマの決定は、すべて同意で決まります'
   }
 };
 
@@ -417,7 +457,8 @@ const INTL_LOCALE: Record<OgLang, string> = {
   es: 'es-ES',
   fr: 'fr-FR',
   zh: 'zh-CN',
-  hi: 'hi-IN'
+  hi: 'hi-IN',
+  ja: 'ja-JP'
 };
 
 /** `19 Jun` / `19 ביוני` — the day a deadline falls on, in the reader's language. */

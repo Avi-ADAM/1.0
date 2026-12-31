@@ -28,7 +28,7 @@ import { CODES } from '$lib/i18n/locales.js';
 import { corruptedWords } from '$lib/translation/mixedScript.js';
 import { glossaryViolations } from '$lib/translation/glossary.js';
 import { normalizeForHash } from '$lib/translation/normalize.js';
-import { detectScript, SCRIPT_OF } from '$lib/translation/detect.js';
+import { detectScript, readsScript, SCRIPT_OF } from '$lib/translation/detect.js';
 import type { Locale, TranslationMode } from '$lib/translation/types.js';
 
 export type RejectReason =
@@ -65,6 +65,9 @@ const SHORT_SOURCE_ALLOWANCE = 80;
 
 /** A translation that lost most of its source is a truncation, not a rendering. */
 const MIN_SHRINK = 0.2;
+
+/** Past this many letters, Japanese with no kana in it is not Japanese. */
+const MAX_HAN_ONLY_JAPANESE = 20;
 
 /** Tags, entities and the fenced blocks a model wraps JSON in. */
 const MARKUP = /<\/?[a-z][^>]*>|&(?:[a-z]+|#\d+);|```/i;
@@ -132,7 +135,12 @@ export function validateTranslation({
     if (mode === 'translate') {
         const want = SCRIPT_OF[target];
         const got = detectScript(out);
-        if (got.letters >= 8 && got.script !== 'unknown' && got.script !== want && got.share > 0.8) {
+        // A short Japanese name may be Han alone (`人工知能技術者養成講座`); a whole
+        // sentence without one kana is Chinese.
+        const readable =
+            got.script === want ||
+            (readsScript(target, got.script) && got.letters <= MAX_HAN_ONLY_JAPANESE);
+        if (got.letters >= 8 && got.script !== 'unknown' && !readable && got.share > 0.8) {
             reasons.push('wrong-script');
             details.push(`expected ${want} for ${target}, got ${got.script}`);
         }

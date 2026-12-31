@@ -52,7 +52,7 @@
 	const src1 =
 		'https://1lev1.com/brand/icon-coin-192.png';
 
-	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias', fr: 'Merci', zh: '谢谢', hi: 'धन्यवाद' };
+	const THANKS = { he: 'תודה', en: 'Thank you', ar: 'شكراً', ru: 'Спасибо', es: 'Gracias', fr: 'Merci', zh: '谢谢', hi: 'धन्यवाद', ja: 'ありがとうございます' };
 
 	/** What they sent, named in a way the body sentence can absorb. */
 	const KINDS = {
@@ -64,7 +64,8 @@
 			es: 'el error que reportaste',
 			fr: 'le bug que vous avez signalé',
 			zh: '您报告的错误',
-			hi: 'गड़बड़ी के बारे में आपका संदेश'
+			hi: 'गड़बड़ी के बारे में आपका संदेश',
+			ja: 'お知らせいただいた不具合'
 		},
 		feature: {
 			he: 'הרעיון ששלחת',
@@ -74,7 +75,8 @@
 			es: 'la idea que enviaste',
 			fr: 'l’idée que vous avez envoyée',
 			zh: '您发来的想法',
-			hi: 'आपका भेजा हुआ सुझाव'
+			hi: 'आपका भेजा हुआ सुझाव',
+			ja: 'お送りいただいたアイデア'
 		},
 		partnership: {
 			he: 'פניית השותפות שלך',
@@ -84,7 +86,8 @@
 			es: 'tu consulta de colaboración',
 			fr: 'votre demande de partenariat',
 			zh: '您的合作咨询',
-			hi: 'साझेदारी के बारे में आपका संदेश'
+			hi: 'साझेदारी के बारे में आपका संदेश',
+			ja: 'パートナーシップについてのお問い合わせ'
 		},
 		contact: {
 			he: 'הפנייה ששלחת',
@@ -94,7 +97,8 @@
 			es: 'el mensaje que enviaste',
 			fr: 'le message que vous avez envoyé',
 			zh: '您发来的消息',
-			hi: 'आपका भेजा हुआ संदेश'
+			hi: 'आपका भेजा हुआ संदेश',
+			ja: 'お送りいただいたメッセージ'
 		}
 	};
 
@@ -116,7 +120,9 @@
 		zh: (/** @type {string} */ k) =>
 			`我们已收到${k}。在这里，它不会消失在收件箱里：它已作为一项待办事项在建设本网站的里克玛中开启，由那里的一位成员接手。有人接手时、事项关闭时，您反馈的状态都会随之更新。`,
 		hi: (/** @type {string} */ k) =>
-			`हमें ${k} मिल गया है। यहाँ यह किसी इनबॉक्स में खो नहीं जाता: इसे इस साइट को बनाने वाली रिक्मा में एक काम के रूप में खोला गया है, और वहाँ का कोई सदस्य इसे अपने ज़िम्मे लेता है। जब कोई इसे उठाता है, और जब यह पूरा होकर बंद होता है, तो आपके संदेश की स्थिति भी उसी के साथ बदलती है।`
+			`हमें ${k} मिल गया है। यहाँ यह किसी इनबॉक्स में खो नहीं जाता: इसे इस साइट को बनाने वाली रिक्मा में एक काम के रूप में खोला गया है, और वहाँ का कोई सदस्य इसे अपने ज़िम्मे लेता है। जब कोई इसे उठाता है, और जब यह पूरा होकर बंद होता है, तो आपके संदेश की स्थिति भी उसी के साथ बदलती है।`,
+		ja: (/** @type {string} */ k) =>
+			`${k}を受け取りました。ここでは、受信箱の中に消えてしまうことはありません。このサイトをつくるリクマのタスクとして開かれ、そこのメンバーの1人が引き受けます。誰かが引き受けたとき、そして完了したときに、状態も合わせて更新されます。`
 	};
 
 	const GUEST_NOTE = {
@@ -127,7 +133,8 @@
 		es: 'Si te registras, podrás seguir lo que ocurre aquí — e incluso participar en el trabajo.',
 		fr: 'Si vous vous inscrivez, vous pourrez suivre ce qui se passe ici — et même prendre part au travail lui-même.',
 		zh: '注册之后，您可以关注这里的进展——甚至亲自参与这项工作。',
-		hi: 'अगर आप पंजीकरण करते हैं, तो आप यहाँ जो हो रहा है उस पर नज़र रख सकते हैं — और ख़ुद काम में हिस्सा भी ले सकते हैं।'
+		hi: 'अगर आप पंजीकरण करते हैं, तो आप यहाँ जो हो रहा है उस पर नज़र रख सकते हैं — और ख़ुद काम में हिस्सा भी ले सकते हैं।',
+		ja: '登録すると、ここで起きていることを追いかけられます。活動そのものに加わることもできます。'
 	};
 
 	const CTA_GUEST = {
@@ -138,7 +145,8 @@
 		es: 'Registrarse',
 		fr: 'S’inscrire',
 		zh: '注册',
-		hi: 'पंजीकरण करें'
+		hi: 'पंजीकरण करें',
+		ja: '登録する'
 	};
 	const CTA_USER = {
 		he: 'לאתר',
@@ -148,7 +156,8 @@
 		es: 'Ir al sitio',
 		fr: 'Aller sur le site',
 		zh: '前往网站',
-		hi: 'साइट पर जाएँ'
+		hi: 'साइट पर जाएँ',
+		ja: 'サイトへ'
 	};
 
 	const YOUR_WORDS = {
@@ -159,7 +168,8 @@
 		es: 'Lo que escribiste:',
 		fr: 'Ce que vous avez écrit :',
 		zh: '您写的内容：',
-		hi: 'आपने जो लिखा:'
+		hi: 'आपने जो लिखा:',
+		ja: '書いていただいた内容：'
 	};
 
 	const SLOGAN = {
@@ -170,14 +180,22 @@
 		es: '1💗1 — juntos podemos',
 		fr: '1💗1 — ensemble, on peut',
 		zh: '1💗1 — 一起，我们做得到',
-		hi: '1💗1 — साथ मिलकर हम कर सकते हैं'
+		hi: '1💗1 — साथ मिलकर हम कर सकते हैं',
+		ja: '1💗1 - 一緒なら、できる'
 	};
 
 	// ── Everything that depends on a prop, resolved once ──────────────────────
 	const L = $derived(isLocale(lang) ? lang : 'he');
 	const isRtl = $derived(L === 'he' || L === 'ar');
 	const kind = $derived((KINDS[type] ?? KINDS.contact)[L]);
-	const hello = $derived(username ? `${THANKS[L]}, ${username}!` : `${THANKS[L]}!`);
+	// Japanese names the person first and has no ASCII comma or mark of its own.
+	const hello = $derived(
+		L === 'ja'
+			? `${username ? `${username}さん、` : ''}${THANKS.ja}。`
+			: username
+				? `${THANKS[L]}, ${username}!`
+				: `${THANKS[L]}!`
+	);
 	const bodyText = $derived(BODY[L](kind));
 	const cta = $derived(isGuest ? CTA_GUEST[L] : CTA_USER[L]);
 

@@ -548,6 +548,57 @@ const COPY: Record<MailLocale, Copy> = {
     canReply: 'आप इस ईमेल का जवाब दे सकते हैं।',
     automatic: 'यह एक स्वचालित ईमेल है।',
     sentVia: '1lev1 के ज़रिए भेजा गया'
+  },
+  ja: {
+    rtl: false,
+    hello: (n) => (n ? `${n}さん、こんにちは。` : 'こんにちは。'),
+    subject: {
+      received: '{shop}：ご注文 {number} を受け付けました',
+      paid: '{shop}：ご注文 {number} のお支払いを確認しました',
+      shipped: '{shop}：ご注文 {number} を発送しました',
+      tracking: '{shop}：ご注文 {number} の追跡番号',
+      cancelled: '{shop}：ご注文 {number} は取り消されました',
+      cancelledUnpaid: '{shop}：ご注文 {number} は取り消されました',
+      expired: '{shop}：ご注文 {number} の期限が切れました'
+    },
+    intro: {
+      received: 'ご注文を受け付けました。まだ代金はいただいていません。お支払いについて、まもなくご連絡します。',
+      paid: 'ありがとうございます。お支払いを確認し、ご注文の準備を進めています。',
+      shipped: 'ご注文の品を発送しました。お届けまでお待ちください。',
+      tracking: '配送に追跡番号を加えました。',
+      cancelled: 'ご注文は取り消されました。すでにお支払い済みの場合は、返金についてご連絡します。',
+      cancelledUnpaid: 'ご注文は取り消されました。代金はいただいていません。',
+      expired: '期限までにお支払いの手配ができなかったため、ご注文の期限が切れました。代金はいただいていません。いつでももう一度ご注文いただけます。'
+    },
+    delay: '現在、在庫のない商品があります。入荷の時期について、ご連絡します。',
+    orderNumber: '注文番号',
+    items: 'ご注文の内容',
+    total: '合計',
+    delivery: '配送',
+    pickup: '受け取り',
+    pickupAt: '{name}で受け取り',
+    pickupWhen: '受け取りの日時',
+    byAppointment: '予約制',
+    shipTo: 'お届け先',
+    fee: '送料',
+    free: '無料',
+    eta: 'お届けの目安',
+    days: (n) => `${n}日`,
+    daysUnit: '日',
+    digital: 'デジタル商品のため、発送はありません。',
+    arrange: 'お渡しの方法を、ご相談のうえ決めます。',
+    arrangeWhatsapp: 'WhatsAppで相談する',
+    arrangeWhatsappText: 'こんにちは。注文 {number} の件でご連絡しました',
+    tracking: '配送の追跡',
+    carrier: '配送会社',
+    trackingNumber: '追跡番号',
+    trackingLink: '配送状況を確認する',
+    contact: 'ご質問はこちらへ：',
+    website: 'ウェブサイト',
+    whatsapp: 'WhatsApp',
+    canReply: 'このメールにそのまま返信できます。',
+    automatic: 'これは自動送信のメールです。',
+    sentVia: '1lev1から送信しました'
   }
 };
 

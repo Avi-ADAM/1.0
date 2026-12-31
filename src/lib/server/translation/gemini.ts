@@ -107,7 +107,8 @@ const LANG_NAMES: Record<Locale, string> = {
     es: 'Spanish',
     fr: 'French',
     zh: 'Simplified Chinese',
-    hi: 'Hindi (Devanagari script)'
+    hi: 'Hindi (Devanagari script)',
+    ja: 'Japanese (です・ます style; kanji and kana)'
 };
 
 /**

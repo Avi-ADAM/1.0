@@ -12,7 +12,8 @@
         "es": "Spanish",
         "fr": "French",
         "zh": "Chinese",
-        "hi": "Hindi"
+        "hi": "Hindi",
+        "ja": "Japanese"
     },
     "pref": {
         "title": "Translating what members write",

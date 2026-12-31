@@ -80,6 +80,9 @@ describe('glossaryViolations — the check that actually decides', () => {
         // gloss once and then just "rikma" is not making the mistake we guard
         // against.
         expect(glossaryViolations('ברקמה', 'in the rikma', 'en')).toEqual([]);
+        // The full-width parenthesis of Chinese and Japanese opens a gloss too.
+        expect(glossaryViolations('ברקמה', '在里克玛中', 'zh')).toEqual([]);
+        expect(glossaryViolations('ברקמה', 'リクマの中で', 'ja')).toEqual([]);
     });
 
     it('holds the platform name invariant in every locale', () => {

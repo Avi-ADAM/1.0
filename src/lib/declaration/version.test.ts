@@ -26,6 +26,7 @@ const FINGERPRINTS: Record<string, Record<string, string>> = {
     es: '879c47cabef4',
     fr: '6df9281c4b68',
     hi: '3037d2d6166c',
+    ja: '3070e725df09',
     ru: '177a03634afb',
     zh: '236aea1da6d8'
   }

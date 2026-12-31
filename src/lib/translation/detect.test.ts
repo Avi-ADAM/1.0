@@ -35,12 +35,31 @@ describe('detectScript', () => {
 });
 
 describe('detectLang', () => {
-    it('maps the five decisive scripts to their locale', () => {
+    it('maps the six decisive scripts to their locale', () => {
         expect(detectLang('פיתוח אתר הזמנות למרפאה').lang).toBe('he');
         expect(detectLang('تطوير موقع حجز لعيادة').lang).toBe('ar');
         expect(detectLang('Разработка сайта бронирования').lang).toBe('ru');
         expect(detectLang('为社区诊所开发预约网站').lang).toBe('zh');
         expect(detectLang('सामुदायिक क्लिनिक के लिए बुकिंग साइट बनाना').lang).toBe('hi');
+        expect(detectLang('地域の診療所の予約サイトを作る').lang).toBe('ja');
+    });
+
+    it('tells Japanese from Chinese by its kana, though both are written in Han', () => {
+        // Mostly Han, and still Japanese.
+        expect(detectLang('地域診療所の予約サイト開発').lang).toBe('ja');
+        expect(detectLang('買い物').lang).toBe('ja');
+        // Half-width kana, and a word of kana alone.
+        expect(detectLang('ﾃﾞｻﾞｲﾝ').lang).toBe('ja');
+        expect(detectLang('ミーティング').lang).toBe('ja');
+        expect(isAlreadyIn('地域の診療所の予約サイト', 'ja')).toBe(true);
+        expect(isAlreadyIn('地域の診療所の予約サイト', 'zh')).toBe(false);
+        // Han alone says Chinese, and one quoted Japanese brand does not change that.
+        expect(detectLang('为社区诊所开发预约网站').lang).toBe('zh');
+        expect(detectLang('我们为东京的ソニー商店设计一个新的在线预约网站和支付系统').lang).toBe('zh');
+    });
+
+    it('keeps Japanese with a Latin brand in it on the Japanese side', () => {
+        expect(detectLang('Acme のためのオンライン予約サイトの開発').lang).toBe('ja');
     });
 
     it('keeps Hindi with a Latin brand in it on the Hindi side', () => {
@@ -110,7 +129,7 @@ describe('isAlreadyIn — the identity-row test', () => {
 });
 
 describe('SCRIPT_OF', () => {
-    it('covers all eight locales', () => {
-        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'fr', 'he', 'hi', 'ru', 'zh']);
+    it('covers every locale of the site', () => {
+        expect(Object.keys(SCRIPT_OF).sort()).toEqual(['ar', 'en', 'es', 'fr', 'he', 'hi', 'ja', 'ru', 'zh']);
     });
 });

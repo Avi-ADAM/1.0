@@ -1,8 +1,8 @@
 # איך מוסיפים שפה לאתר — מדריך לסשן
 
-> מדריך קבוע. נבנה מהמסלול של `zh` (2026-12-07), `fr` (2026-12-09) ו־`hi` (2026-12-18) —
+> מדריך קבוע. נבנה מהמסלול של `zh` (2026-12-07), `fr` (2026-12-09) `hi` (2026-12-18) ו־`ja` (2026-12-31) —
 > [PLAN_ZH_LOCALE](./done/PLAN_ZH_LOCALE.md) הוא המפה המלאה, [PLAN_FR_LOCALE](./done/PLAN_FR_LOCALE.md)
-> הוא הגרסה הקצרה. **למה ובאיזה סדר** — [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md).
+> הוא הגרסה הקצרה, ו־[PLAN_JA_LOCALE](./inprogress/PLAN_JA_LOCALE.md) הוא העדכני. **למה ובאיזה סדר** — [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md).
 >
 > **הרישום האחד:** `src/lib/i18n/locales.js`. כמעט כל רשימת שפות באתר נגזרת ממנו,
 > ו־`npm run check:locales` נכשל על רשימה שנכתבה ביד.
@@ -58,7 +58,7 @@ namespace לכל קוד, ו־`hooks.server.js` קורא `xx/home.json` בעלי�
 | --- | --- |
 | טיימרים/תאריכים | `MonthlyHours`, `TimerSessions`, `TimersPanel`, `fini`, `fiappru`, `mission.svelte`, `taskModal` — מפת locale ל־`Intl.DateTimeFormat` (עדיף: להחליף ב־`LOCALE_INFO[l].intl`). |
 | בוחרי שפה עם עיצוב משלהם | `userPr/editBasic.svelte`, `main/growpage.svelte`, `main/newfront.svelte`, `main/beinang.svelte`, `hub/HubHeader.svelte`, `concierge/WishForm.svelte`. |
-| `src/app.postcss` | רק לכתב שהגופן הלטיני לא מכסה: `html:lang(xx) body { font-family: … }` (ראה `lang(zh)`, `lang(hi)`), ואם צריך גם משפחה ב־Google Fonts ב־`app.html`. |
+| `src/app.postcss` | רק לכתב שהגופן הלטיני לא מכסה: `html:lang(xx) body { font-family: … }` (ראה `lang(zh)`, `lang(hi)`, `lang(ja)`), ואם צריך גם משפחה ב־Google Fonts ב־`app.html`. |
 
 אחרי השורה ברישום, `npm run check` מצביע על כל מפה מוקלדת `Record<Locale, …>`
 שחסר בה `xx` — זו רשימת העבודה של סעיף 2.
@@ -109,9 +109,11 @@ namespace לכל קוד, ו־`hooks.server.js` קורא `xx/home.json` בעלי�
 | `src/lib/translation/detect.ts` | כתב מכריע (כמו Han/עברית/ערבית) — הוסף. כתב לטיני/קירילי משותף — מילות עצירה + מפת `DISTINCT`; תיקו מחזיר `null`. **`uk` מול `ru`:** `і ї є ґ` מכריעות. |
 | `src/lib/translation/glossary.ts` | מונחי הפלטפורמה ב־`xx`. |
 | `src/lib/translation/displayName.ts` | רק לכתב לא לטיני — איך מוצג שם משתמש. |
+| `src/lib/translation/mixedScript.js` | רק לכתב חדש, או לשפה שכותבת שני כתבים במילה אחת (ביפנית קאנה וקאנג'י). |
+| `src/lib/server/translation/vocabReviewed.json` | שמות הקטלוג שנבדקו ביד. `xx` לכל שם שכבר יש לו `hi`/`ja`, אחרת המכונה קונה אותם. |
 | `src/lib/translation/vocab.svelte.ts` | הקטלוג המשותף (כישורים/תפקידים) — `xx` הולך דרך המטמון כמו `ar/ru/es/fr/zh`. |
 | `src/lib/server/translation/{fill,gemini,validate}.ts`, `routes/api/translate/warm` | רשימות שפה ושם השפה ל־prompt. |
-| `src/lib/server/og/cjkFonts.ts` | רק לכתב שהגופן של הכרטיס לא מכסה (CJK, תאית, געז). דוונאגרי כבר שם (`loadDevanagariGlyphs`) — כתב חדש הולך באותה תבנית. |
+| `src/lib/server/og/cjkFonts.ts` | רק לכתב שהגופן של הכרטיס לא מכסה (CJK, תאית, געז). דוונאגרי ויפנית כבר שם — כתב חדש הולך באותה תבנית. סימנים משותפים (`ー`, `।`) שייכים ל־`Script=Common`: לזהות לפי בלוק, ולהוסיף את השפה ל־`glyphs.test.ts`. |
 
 ### `storable.ts` — מה ש־Strapi יכול לשמור (סדר הפריסה!)
 
@@ -139,7 +141,8 @@ enum ב־GraphQL דוחה ערך לא מוכר **לבקשה כולה**.
 - בדיקות שהשתמשו ב־`xx` כדוגמה ל"שפה לא נתמכת" (ב־`fr` אלה עברו ל־`de`/`it`) —
   החלף לשפה שעדיין לא נתמכת. הוסף בלוקי `xx` ל־`detect.test.ts`, `storable.test.ts`,
   `fill.test.ts`, `surfaces.test.ts`, `cacheTranslations.test.ts`, `backfill.test.ts`
-  (מספר השפות), `agentLanguage.test.ts`.
+  (מספר השפות), `agentLanguage.test.ts`, ואת טביעת האצבע ב־`declaration/version.test.ts`.
+- `extensions/chrome-timer/_locales/xx/messages.json`: התוסף לכרום מדבר בכל שפות האתר.
 
 ## 6. בדיקות — כולן חייבות לעבור
 

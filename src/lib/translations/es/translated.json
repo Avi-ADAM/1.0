@@ -12,7 +12,8 @@
         "es": "español",
         "fr": "francés",
         "zh": "chino",
-        "hi": "hindi"
+        "hi": "hindi",
+        "ja": "japonés"
     },
     "pref": {
         "title": "Traducir lo que escriben los miembros",

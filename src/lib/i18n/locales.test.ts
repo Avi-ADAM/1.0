@@ -19,6 +19,7 @@ describe('the locale registry', () => {
     expect([...RTL_CODES].sort()).toEqual(['ar', 'he']);
     expect(ogLocaleOf('fr')).toBe('fr_FR');
     expect(ogLocaleOf('hi')).toBe('hi_IN');
+    expect(ogLocaleOf('ja')).toBe('ja_JP');
     expect(isLocale('zh')).toBe(true);
     expect(isLocale('de')).toBe(false);
   });

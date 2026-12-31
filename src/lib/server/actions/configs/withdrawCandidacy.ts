@@ -157,7 +157,8 @@ function withdrawnTemplates(r: any) {
       es: 'Candidatura retirada',
       fr: 'Candidature retirée',
       zh: '已撤回申请',
-      hi: 'उम्मीदवारी वापस ली गई'
+      hi: 'उम्मीदवारी वापस ली गई',
+      ja: '応募が取り下げられました'
     },
     body: {
       he: `המועמדות ${q(what)} נמשכה${who ? ` מצד ${who}` : ''}`.trim(),
@@ -167,7 +168,8 @@ function withdrawnTemplates(r: any) {
       es: `${who || 'La persona candidata'} retiró su candidatura ${what ? `a ${q(what)}` : ''}`.trim(),
       fr: `${who || 'Le candidat'} a retiré sa candidature ${what ? `pour ${q(what)}` : ''}`.trim(),
       zh: `${who || '申请人'}撤回了${what ? `对${q(what)}的` : ''}申请`.trim(),
-      hi: `${who || 'उम्मीदवार'} ने ${what ? `${q(what)} के लिए ` : ''}अपनी उम्मीदवारी वापस ले ली`.trim()
+      hi: `${who || 'उम्मीदवार'} ने ${what ? `${q(what)} के लिए ` : ''}अपनी उम्मीदवारी वापस ले ली`.trim(),
+      ja: `${who ? `${who}さん` : '応募者'}が${what ? `「${what}」への` : ''}応募を取り下げました`
     }
   };
 }

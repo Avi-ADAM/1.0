@@ -15,7 +15,7 @@
  * resolve it here rather than read `username` itself.
  */
 import { CODES } from '$lib/i18n/locales.js';
-import { detectScript, SCRIPT_OF, type Script } from './detect.js';
+import { detectScript, readsScript, SCRIPT_OF, type Script } from './detect.js';
 import { hasMixedScript } from './mixedScript.js';
 import { isRealTranslation } from './hits.js';
 import type { Locale, TranslationHit } from './types.js';
@@ -28,9 +28,9 @@ export type WrittenScript = Exclude<Script, 'unknown'>;
  * the 1.0b user schema has these four fields only. A Chinese reader sees a
  * `username` already in Han as typed, else the engine's transliteration, else
  * `username` — the same path as a member who wrote no own spelling.
- * Devanagari (hi) takes the same path, for the same reason.
+ * Devanagari (hi) and Japanese (ja) take the same path, for the same reason.
  */
-export type NameScript = Exclude<WrittenScript, 'han' | 'devanagari'>;
+export type NameScript = Exclude<WrittenScript, 'han' | 'kana' | 'devanagari'>;
 
 /** Profile field per script. Mirrors the 1.0b user schema. */
 export const NAME_FIELD: Record<NameScript, 'nameLatin' | 'nameArabic' | 'nameCyrillic' | 'nameHebrew'> = {
@@ -122,7 +122,8 @@ export function displayName(
     const own = field ? (user?.[field] ?? '').trim() : '';
     if (own) return { text: own, source: 'own' };
 
-    if (username && nameScriptOf(username) === script) return { text: username, source: 'native' };
+    const written = nameScriptOf(username);
+    if (written && readsScript(locale, written)) return { text: username, source: 'native' };
 
     if (opts.allowEngine && isRealTranslation(opts.hit)) {
         return { text: (opts.hit as TranslationHit).text.trim(), source: 'engine' };

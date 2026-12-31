@@ -38,7 +38,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     es: 'La clienta escribió lo que aún falta',
                     fr: 'Le client a écrit ce qui manque encore',
                     zh: '客户写下了还缺少的东西',
-                    hi: 'ग्राहक ने लिखा है कि अभी क्या कमी है'
+                    hi: 'ग्राहक ने लिखा है कि अभी क्या कमी है',
+                    ja: 'お客様が、まだ足りないものを書きました'
                   },
                   body: {
                     he: 'אפשר לראות את הרשימה בעמוד העסקה. כשזה מתוקן, מסמנים שוב שהעבודה נמסרה.',
@@ -48,7 +49,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     es: 'La lista está en la página del trato. Cuando esté arreglado, marquen el trato como entregado otra vez.',
                     fr: 'La liste est sur la page de l’accord. Une fois corrigé, marquez de nouveau l’accord comme livré.',
                     zh: '清单在交易页面上。处理好之后，请再次将交易标记为已交付。',
-                    hi: 'सूची सौदे के पेज पर है। ठीक हो जाने पर सौदे को फिर से डिलीवर किया गया चिह्नित करें।'
+                    hi: 'सूची सौदे के पेज पर है। ठीक हो जाने पर सौदे को फिर से डिलीवर किया गया चिह्नित करें।',
+                    ja: '一覧は取引のページにあります。対応が終わったら、もう一度お渡し済みにしてください。'
                   }
                 }
               : {
@@ -60,7 +62,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     es: 'La clienta confirmó que lo recibió',
                     fr: 'Le client a confirmé la réception',
                     zh: '客户已确认收货',
-                    hi: 'ग्राहक ने प्राप्ति की पुष्टि की'
+                    hi: 'ग्राहक ने प्राप्ति की पुष्टि की',
+                    ja: 'お客様が受け取りを確認しました'
                   },
                   body: {
                     he: 'העסקה נמסרה והתקבלה.',
@@ -70,7 +73,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     es: 'El trato se entregó y se recibió.',
                     fr: 'L’accord a été livré et reçu.',
                     zh: '交易已交付并已收货。',
-                    hi: 'सौदा डिलीवर हो गया और प्राप्त हो गया।'
+                    hi: 'सौदा डिलीवर हो गया और प्राप्त हो गया।',
+                    ja: '取引のお渡しと受け取りが終わりました。'
                   }
                 },
           intent: answer === 'defects' ? 'consent' : 'outcome',

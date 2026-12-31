@@ -132,6 +132,7 @@
 | [PLAN_GROWTH_AGENT](./inprogress/PLAN_GROWTH_AGENT.md) | `/growth` ורשימת לקוחות לכל רקמה בנויים. נשאר §10.5: איתור אוטומטי |
 | [PLAN_SUPPLIER_GROWTH](./inprogress/PLAN_SUPPLIER_GROWTH.md) | SG0–SG1 בנויים (`/join/supplier`). SG2–SG6 פתוחים |
 | [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md) | L0 + S0 בנויים. S1 (נתיבי `/xx/`)–S4 פתוחים |
+| [PLAN_JA_LOCALE](./inprogress/PLAN_JA_LOCALE.md) | יפנית, השפה התשיעית. בנויה, ממתינה ל-deploy (**1.0b לפני האתר**) ולקריאה של דובר יפנית |
 | [PLAN_UGC_TRANSLATION](./inprogress/PLAN_UGC_TRANSLATION.md) | P0–P3 בנויים והמילוי היומי רץ. P4 ואילך |
 
 ### תשתית ואבטחה

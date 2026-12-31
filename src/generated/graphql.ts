@@ -4641,6 +4641,7 @@ export enum Enum_Growthprospect_Lang {
   Fr = 'fr',
   He = 'he',
   Hi = 'hi',
+  Ja = 'ja',
   Ru = 'ru',
   Zh = 'zh'
 }
@@ -5761,6 +5762,7 @@ export enum Enum_Texttranslation_Srclang {
   Fr = 'fr',
   He = 'he',
   Hi = 'hi',
+  Ja = 'ja',
   Ru = 'ru',
   Zh = 'zh'
 }
@@ -5772,6 +5774,7 @@ export enum Enum_Texttranslation_Tgtlang {
   Fr = 'fr',
   He = 'he',
   Hi = 'hi',
+  Ja = 'ja',
   Ru = 'ru',
   Zh = 'zh'
 }
@@ -5828,6 +5831,7 @@ export enum Enum_Userspermissionsuser_Lang {
   Fr = 'fr',
   He = 'he',
   Hi = 'hi',
+  Ja = 'ja',
   Ru = 'ru',
   Zh = 'zh'
 }

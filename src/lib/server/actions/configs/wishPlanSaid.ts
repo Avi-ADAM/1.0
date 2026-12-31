@@ -32,7 +32,8 @@ export const wishPlanSaidConfig: ActionConfig = {
         es: 'Un mensaje nuevo en un plan compartido',
         fr: 'Un nouveau message sur un plan partagé',
         zh: '共享计划中有新消息',
-        hi: 'साझा योजना पर एक नया संदेश'
+        hi: 'साझा योजना पर एक नया संदेश',
+        ja: '共有の計画に新しいメッセージがあります'
       },
       body: {
         he: 'הודעה מ-{{who}} על ״{{what}}״.',
@@ -42,7 +43,8 @@ export const wishPlanSaidConfig: ActionConfig = {
         es: 'De {{who}}, sobre «{{what}}».',
         fr: 'De {{who}}, au sujet de « {{what}} ».',
         zh: '来自{{who}}，关于“{{what}}”。',
-        hi: '{{who}} की ओर से, "{{what}}" के बारे में।'
+        hi: '{{who}} की ओर से, "{{what}}" के बारे में।',
+        ja: '{{who}}から、「{{what}}」について。'
       }
     },
     intent: 'personal',

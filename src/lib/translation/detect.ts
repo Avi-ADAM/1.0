@@ -12,16 +12,19 @@
  * gets stored as `srcLang` and what the "תורגם מעברית" line is built from.
  * Nothing here is ever written to the cache as fact.
  *
- * Five scripts are decisive on this site — Hebrew, Arabic, Cyrillic, Han and
- * Devanagari map to `he`, `ar`, `ru`, `zh`, `hi`. (Marathi and Nepali share
- * Devanagari, as Japanese shares Han; neither is a site locale, so the engine's
- * own `detected` field is what settles such text.) Latin is not: `en` and `es` share it, so Latin text is
+ * Six scripts are decisive on this site — Hebrew, Arabic, Cyrillic, Han,
+ * Devanagari and kana map to `he`, `ar`, `ru`, `zh`, `hi`, `ja`. (Marathi and
+ * Nepali share Devanagari; neither is a site locale, so the engine's own
+ * `detected` field is what settles such text.) Japanese is written in Han and
+ * kana together, so the two are counted as one body of letters and a real share
+ * of kana makes it Japanese — see `KANA_SHARE`. A short Japanese name with no
+ * kana at all (`共同購入`) reads as `zh` here: the letters cannot tell. Latin is not: `en` and `es` share it, so Latin text is
  * separated by a small stop-word vote and falls back to `unknown`.
  */
 
 import type { DetectedLang, Locale } from './types.js';
 
-export type Script = 'hebrew' | 'arabic' | 'cyrillic' | 'han' | 'devanagari' | 'latin' | 'unknown';
+export type Script = 'hebrew' | 'arabic' | 'cyrillic' | 'han' | 'kana' | 'devanagari' | 'latin' | 'unknown';
 
 export interface Detection {
     lang: DetectedLang;
@@ -34,10 +37,18 @@ const RANGES: Array<[Script, RegExp]> = [
     ['hebrew', /[\u0590-\u05ff\ufb1d-\ufb4f]/u],
     ['arabic', /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/u],
     ['cyrillic', /[\u0400-\u052f\u2de0-\u2dff\ua640-\ua69f]/u],
-    ['han', /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u],
+    ['han', /[\u3005-\u3007\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/u],
+    ['kana', /[\u3040-\u30ff\u31f0-\u31ff\uff66-\uff9f]/u],
     ['devanagari', /[\u0900-\u097f\ua8e0-\ua8ff]/u],
     ['latin', /[A-Za-z\u00c0-\u024f]/u]
 ];
+
+/**
+ * How much of a Han-and-kana string has to be kana for it to be Japanese.
+ * Japanese prose is about half kana and a short name still has some (`買い物`);
+ * a Chinese text that quotes one Japanese brand stays below this.
+ */
+const KANA_SHARE = 0.15;
 
 /** The script each locale is written in. Used by the transliteration path. */
 export const SCRIPT_OF: Record<Locale, Script> = {
@@ -48,8 +59,17 @@ export const SCRIPT_OF: Record<Locale, Script> = {
     zh: 'han',
     en: 'latin',
     es: 'latin',
-    hi: 'devanagari'
+    hi: 'devanagari',
+    ja: 'kana'
 };
+
+/**
+ * Can a reader of `locale` read a string in `script`? The locale's own script,
+ * and for Japanese also Han alone: `田中太郎` holds no kana and is no less Japanese.
+ */
+export function readsScript(locale: Locale, script: Script): boolean {
+    return script === SCRIPT_OF[locale] || (locale === 'ja' && script === 'han');
+}
 
 /**
  * Stop words that are common and short. Deliberately tiny: this only has to
@@ -78,13 +98,18 @@ const DISTINCT: Record<LatinLocale, string[]> = Object.fromEntries(
 /** Per-script letter counts. Everything that is not a letter is ignored. */
 function countByScript(s: string): Record<Script, number> {
     const counts: Record<Script, number> = {
-        hebrew: 0, arabic: 0, cyrillic: 0, han: 0, devanagari: 0, latin: 0, unknown: 0
+        hebrew: 0, arabic: 0, cyrillic: 0, han: 0, kana: 0, devanagari: 0, latin: 0, unknown: 0
     };
     for (const ch of s) {
         if (!/\p{L}/u.test(ch)) continue;
         const hit = RANGES.find(([, re]) => re.test(ch));
         counts[hit ? hit[0] : 'unknown']++;
     }
+    // One language is written in both, so they never compete with each other.
+    const together = counts.han + counts.kana;
+    const japanese = together > 0 && counts.kana / together >= KANA_SHARE;
+    counts.han = japanese ? 0 : together;
+    counts.kana = japanese ? together : 0;
     return counts;
 }
 
@@ -146,6 +171,7 @@ export function detectLang(s: string): Detection {
     if (script === 'arabic') return { lang: 'ar', script, confidence: share };
     if (script === 'cyrillic') return { lang: 'ru', script, confidence: share };
     if (script === 'han') return { lang: 'zh', script, confidence: share };
+    if (script === 'kana') return { lang: 'ja', script, confidence: share };
     if (script === 'devanagari') return { lang: 'hi', script, confidence: share };
 
     if (script === 'latin') {

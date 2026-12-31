@@ -144,3 +144,17 @@ describe('corruptedWords — Chinese', () => {
         ]);
     });
 });
+
+describe('corruptedWords — Japanese', () => {
+    it('lets kana, Han and Latin share one word, as Japanese writes them', () => {
+        expect(corruptedWords('予約サイトを作る')).toEqual([]);
+        expect(corruptedWords('Tシャツ')).toEqual([]);
+        expect(corruptedWords('WhatsAppで連絡する')).toEqual([]);
+    });
+
+    it('still flags another alphabet inside kana', () => {
+        expect(corruptedWords('\u30ea\u30af' + CYRILLIC_GE)).toEqual([
+            expect.objectContaining({ kind: 'script clash' })
+        ]);
+    });
+});

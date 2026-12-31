@@ -1,5 +1,5 @@
 /**
- * Every character of a Chinese or Hindi card has a glyph.
+ * Every character of a Chinese, Japanese or Hindi card has a glyph.
  *
  * Runs the real satori over a fake Google Fonts that behaves like the real one:
  * the font it answers with holds the characters it was asked for and no others.
@@ -65,7 +65,7 @@ const offline = (async () => {
   throw new Error('offline');
 }) as unknown as typeof fetch;
 
-describe.each(['zh', 'hi'] as const)('%s share cards', (lang) => {
+describe.each(['zh', 'ja', 'hi'] as const)('%s share cards', (lang) => {
   const card = (page: (typeof SITE_PAGES)[number]) => siteCard(siteCopy(page, lang), SITE_PAGE_PATH[page], lang);
 
   // One after the other in one process, as on the server: a card must not be
@@ -88,7 +88,7 @@ describe.each(['zh', 'hi'] as const)('%s share cards', (lang) => {
   });
 
   it('are reported incomplete when the font cannot be fetched', async () => {
-    const tree = siteCard({ kicker: '', title: lang === 'zh' ? '断网了' : 'ऑफ़लाइन', sub: '' }, '', lang);
+    const tree = siteCard({ kicker: '', title: { zh: '断网了', ja: 'オフライン', hi: 'ऑफ़लाइन' }[lang], sub: '' }, '', lang);
     expect((await renderCardSvg(tree, offline)).complete).toBe(false);
   });
 });

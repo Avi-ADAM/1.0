@@ -139,7 +139,7 @@ describe('finding a name that is already in the catalog', () => {
     const fetch = globalThis.fetch;
 
     it('finds it in every language, whatever it was typed in', async () => {
-        const words = { en: 'Zzz knitting', ar: 'حياكة', ru: 'Вязание', es: 'Tejido zzz', fr: 'Tricot zzz', zh: '编织', hi: 'बुनाई' };
+        const words = { en: 'Zzz knitting', ar: 'حياكة', ru: 'Вязание', es: 'Tejido zzz', fr: 'Tricot zzz', zh: '编织', hi: 'बुनाई', ja: '編み物' };
         cached = Object.fromEntries(Object.entries(words).map(([l, text]) => [l, { 'סריגת זזז': text }]));
         for (const text of [...Object.values(words), 'סריגת זזז', '  zzz   KNITTING ']) {
             expect(await findVocabByName('skillName', text, fetch), text).toEqual({ id: '2', label: 'סריגת זזז' });

@@ -77,7 +77,8 @@
     "es": "Español",
     "fr": "Français",
     "zh": "中文",
-    "hi": "हिन्दी"
+    "hi": "हिन्दी",
+    "ja": "日本語"
   },
   "loading": {
     "title": "Chargement d’un élément de design en trois dimensions"

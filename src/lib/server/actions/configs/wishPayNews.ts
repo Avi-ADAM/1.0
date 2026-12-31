@@ -22,7 +22,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'La compra compartida ha cambiado',
     fr: 'L’achat commun a changé',
     zh: '共同购买的内容有变化',
-    hi: 'साझा खरीद बदल गई'
+    hi: 'साझा खरीद बदल गई',
+    ja: '共同購入の内容が変わりました'
   },
   signed: {
     he: 'חתימה חדשה על הרכישה המשותפת',
@@ -32,7 +33,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Una firma nueva en la compra compartida',
     fr: 'Une nouvelle signature pour l’achat commun',
     zh: '共同购买有了新的签字',
-    hi: 'साझा खरीद पर एक नया हस्ताक्षर'
+    hi: 'साझा खरीद पर एक नया हस्ताक्षर',
+    ja: '共同購入に新しい署名がありました'
   },
   ready: {
     he: 'כל המשלמים חתמו',
@@ -42,7 +44,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Han firmado todas las personas que pagan',
     fr: 'Toutes les personnes qui paient ont signé',
     zh: '所有付款人都已签字',
-    hi: 'भुगतान करने वाले सभी लोगों ने हस्ताक्षर कर दिए'
+    hi: 'भुगतान करने वाले सभी लोगों ने हस्ताक्षर कर दिए',
+    ja: '支払う人の全員が署名しました'
   },
   left: {
     he: 'יש פחות משלמים ברכישה המשותפת',
@@ -52,7 +55,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Alguien ha dejado la compra compartida',
     fr: 'Quelqu’un a quitté l’achat commun',
     zh: '有人退出了共同购买',
-    hi: 'कोई साझा खरीद से हट गया'
+    hi: 'कोई साझा खरीद से हट गया',
+    ja: '共同購入から抜けた人がいます'
   },
   without: {
     he: 'הרכישה המשותפת ממשיכה בלעדיך',
@@ -62,7 +66,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'La compra compartida sigue sin ti',
     fr: 'L’achat commun continue sans vous',
     zh: '共同购买将在没有你的情况下继续',
-    hi: 'साझा खरीद आपके बिना आगे बढ़ रही है'
+    hi: 'साझा खरीद आपके बिना आगे बढ़ रही है',
+    ja: '共同購入は、あなたを除いて進みます'
   },
   closed: {
     he: 'הרכישה המשותפת יצאה לדרך',
@@ -72,7 +77,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'La compra compartida está en marcha',
     fr: 'L’achat commun est lancé',
     zh: '共同购买已启动',
-    hi: 'साझा खरीद शुरू हो गई'
+    hi: 'साझा खरीद शुरू हो गई',
+    ja: '共同購入が動き出しました'
   },
   offer: {
     he: 'ספק ממתין לתשובה שלכם',
@@ -82,7 +88,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Un proveedor espera vuestra respuesta',
     fr: 'Un fournisseur attend votre réponse',
     zh: '有供应商在等你们答复',
-    hi: 'एक आपूर्तिकर्ता आपके जवाब की प्रतीक्षा में है'
+    hi: 'एक आपूर्तिकर्ता आपके जवाब की प्रतीक्षा में है',
+    ja: '提供者があなたの返事を待っています'
   },
   offerIn: {
     he: 'ספק ממתין לתשובה שלכם',
@@ -92,7 +99,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Un proveedor espera vuestra respuesta',
     fr: 'Un fournisseur attend votre réponse',
     zh: '有供应商在等你们答复',
-    hi: 'एक आपूर्तिकर्ता आपके जवाब की प्रतीक्षा में है'
+    hi: 'एक आपूर्तिकर्ता आपके जवाब की प्रतीक्षा में है',
+    ja: '提供者があなたの返事を待っています'
   },
   offerOut: {
     he: 'ספק ממתין לתשובה שלכם',
@@ -102,7 +110,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Un proveedor espera vuestra respuesta',
     fr: 'Un fournisseur attend votre réponse',
     zh: '有供应商在等你们答复',
-    hi: 'एक आपूर्तिकर्ता आपके जवाब की प्रतीक्षा में है'
+    hi: 'एक आपूर्तिकर्ता आपके जवाब की प्रतीक्षा में है',
+    ja: '提供者があなたの返事を待っています'
   },
   held: {
     he: 'תשובה לספק ממתינה לחתימה שלך',
@@ -112,7 +121,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Una respuesta a un proveedor espera tu firma',
     fr: 'Une réponse à un fournisseur attend votre signature',
     zh: '给供应商的答复在等你签字',
-    hi: 'आपूर्तिकर्ता को दिया जवाब आपके हस्ताक्षर की प्रतीक्षा में है'
+    hi: 'आपूर्तिकर्ता को दिया जवाब आपके हस्ताक्षर की प्रतीक्षा में है',
+    ja: '提供者への返事が、あなたの署名を待っています'
   },
   agreed: {
     he: 'נסגר עם ספק ברכישה המשותפת',
@@ -122,7 +132,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Hay acuerdo con un proveedor en la compra compartida',
     fr: 'Un accord est conclu avec un fournisseur pour l’achat commun',
     zh: '共同购买已与一家供应商谈妥',
-    hi: 'साझा खरीद में एक आपूर्तिकर्ता से बात पक्की हुई'
+    hi: 'साझा खरीद में एक आपूर्तिकर्ता से बात पक्की हुई',
+    ja: '共同購入の提供者が決まりました'
   },
   countered: {
     he: 'יצאה הצעה שלכם לספק',
@@ -132,7 +143,8 @@ const title: Record<PayNews, LanguageStrings> = {
     es: 'Vuestra parte ha enviado una propuesta a un proveedor',
     fr: 'Votre côté a envoyé une proposition à un fournisseur',
     zh: '你们一方向供应商发出了提议',
-    hi: 'आपके पक्ष ने आपूर्तिकर्ता को प्रस्ताव भेजा'
+    hi: 'आपके पक्ष ने आपूर्तिकर्ता को प्रस्ताव भेजा',
+    ja: 'あなたの側から提供者に提案を送りました'
   }
 };
 
@@ -145,7 +157,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'Lo que se compra en «{{title}}» ha cambiado desde tu firma. Solo se contacta con proveedores cuando todas las personas que pagan firman la nueva versión.',
     fr: 'Ce qui est acheté dans « {{title}} » a changé depuis votre signature. Les fournisseurs ne sont contactés que lorsque toutes les personnes qui paient ont signé la nouvelle version.',
     zh: '你签字之后，“{{title}}”要买的内容有了变化。所有付款人签署新版本后，才会联系供应商。',
-    hi: 'आपके हस्ताक्षर के बाद "{{title}}" में जो खरीदा जा रहा है वह बदल गया। भुगतान करने वाले सभी लोग नए संस्करण पर हस्ताक्षर करें, तभी आपूर्तिकर्ताओं से संपर्क होगा।'
+    hi: 'आपके हस्ताक्षर के बाद "{{title}}" में जो खरीदा जा रहा है वह बदल गया। भुगतान करने वाले सभी लोग नए संस्करण पर हस्ताक्षर करें, तभी आपूर्तिकर्ताओं से संपर्क होगा।',
+    ja: 'あなたの署名のあと、「{{title}}」で購入する内容が変わりました。提供者に声をかけるのは、支払う人の全員が新しい版に署名したあとです。'
   },
   signed: {
     he: 'חתימה מ-{{who}} על ״{{title}}״.',
@@ -155,7 +168,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: '{{who}} ha firmado «{{title}}».',
     fr: '{{who}} a signé « {{title}} ».',
     zh: '{{who}}已签署“{{title}}”。',
-    hi: '"{{title}}" पर {{who}} के हस्ताक्षर मिल गए।'
+    hi: '"{{title}}" पर {{who}} के हस्ताक्षर मिल गए।',
+    ja: '{{who}}さんが「{{title}}」に署名しました。'
   },
   ready: {
     he: 'החתימות והסכומים ב״{{title}}״ מספיקים. אפשר לפנות לספקים.',
@@ -165,7 +179,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'Las firmas y los importes de «{{title}}» son suficientes. Ya se puede contactar con proveedores.',
     fr: 'Les signatures et les montants pour « {{title}} » suffisent. Les fournisseurs peuvent être contactés.',
     zh: '“{{title}}”的签字和金额都已足够，可以联系供应商了。',
-    hi: '"{{title}}" के हस्ताक्षर और राशियाँ पर्याप्त हैं। अब आपूर्तिकर्ताओं से संपर्क किया जा सकता है।'
+    hi: '"{{title}}" के हस्ताक्षर और राशियाँ पर्याप्त हैं। अब आपूर्तिकर्ताओं से संपर्क किया जा सकता है।',
+    ja: '「{{title}}」の署名と金額がそろいました。提供者に声をかけられます。'
   },
   left: {
     he: 'מעכשיו {{who}} לא בין המשלמים על ״{{title}}״.',
@@ -175,7 +190,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: '{{who}} ya no participa en el pago de «{{title}}».',
     fr: '{{who}} ne participe plus au paiement de « {{title}} ».',
     zh: '{{who}}不再为“{{title}}”付款。',
-    hi: '"{{title}}" के लिए भुगतान करने वालों में अब {{who}} नहीं हैं।'
+    hi: '"{{title}}" के लिए भुगतान करने वालों में अब {{who}} नहीं हैं।',
+    ja: '{{who}}さんは「{{title}}」の支払いから抜けました。'
   },
   without: {
     he: 'הגרסה האחרונה של ״{{title}}״ לא נחתמה על ידך, והשאר ממשיכים. אפשר להצטרף שוב בחתימה.',
@@ -185,7 +201,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'No has firmado la última versión de «{{title}}» y las demás personas siguen adelante. Puedes volver a unirte firmando.',
     fr: 'Vous n’avez pas signé la dernière version de « {{title}} », et les autres continuent. Vous pouvez revenir en signant.',
     zh: '你没有签署“{{title}}”的最新版本，其他人将继续。签字后可以重新加入。',
-    hi: '"{{title}}" के नए संस्करण पर आपके हस्ताक्षर नहीं हुए और बाकी लोग आगे बढ़ रहे हैं। हस्ताक्षर करके फिर से जुड़ सकते हैं।'
+    hi: '"{{title}}" के नए संस्करण पर आपके हस्ताक्षर नहीं हुए और बाकी लोग आगे बढ़ रहे हैं। हस्ताक्षर करके फिर से जुड़ सकते हैं।',
+    ja: '「{{title}}」の最新の版にあなたの署名がなく、ほかの人たちは先に進みます。署名すれば、もう一度参加できます。'
   },
   closed: {
     he: 'העסקה של ״{{title}}״ נפתחה. החלק שלכם בתשלום מופיע בה.',
@@ -195,7 +212,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'El trato de «{{title}}» está abierto. Ahí aparece tu parte del pago.',
     fr: 'L’accord pour « {{title}} » est ouvert. Votre part du paiement y figure.',
     zh: '“{{title}}”的交易已开启，其中列出了你需要支付的部分。',
-    hi: '"{{title}}" का सौदा खुल गया है। भुगतान में आपका हिस्सा उसमें दिखता है।'
+    hi: '"{{title}}" का सौदा खुल गया है। भुगतान में आपका हिस्सा उसमें दिखता है।',
+    ja: '「{{title}}」の取引が開きました。あなたの支払い分も入っています。'
   },
   offer: {
     he: 'הוצע ל״{{title}}״: {{terms}}. אפשר לאשר או להציע גרסה אחרת. בלי תשובה שום דבר לא נסגר.',
@@ -205,7 +223,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'Propuesta para «{{title}}»: {{terms}}. Puedes aprobarla o proponer otra versión. Sin respuesta no se acuerda nada.',
     fr: 'Proposé pour « {{title}} » : {{terms}}. Vous pouvez approuver ou proposer une autre version. Sans réponse, rien n’est conclu.',
     zh: '有人为“{{title}}”提出：{{terms}}。可以同意，也可以提出另一个版本。没有答复就什么都不会定下来。',
-    hi: '"{{title}}" के लिए प्रस्ताव: {{terms}}। इसे मंज़ूर कर सकते हैं या दूसरा संस्करण सुझा सकते हैं। जवाब के बिना कुछ तय नहीं होता।'
+    hi: '"{{title}}" के लिए प्रस्ताव: {{terms}}। इसे मंज़ूर कर सकते हैं या दूसरा संस्करण सुझा सकते हैं। जवाब के बिना कुछ तय नहीं होता।',
+    ja: '「{{title}}」への提案：{{terms}}。承認するか、別の案を出すことができます。返事がなければ、何も決まりません。'
   },
   offerIn: {
     he: 'הוצע ל״{{title}}״: {{terms}}. זה בתוך מה שחתמתם, ולכן בלי תשובה בזמן שנקבע למשאלה זה מאושר. אפשר גם לאשר עכשיו או להציע גרסה אחרת.',
@@ -215,7 +234,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'Propuesta para «{{title}}»: {{terms}}. Está dentro de lo que firmaste, así que sin respuesta en el plazo del deseo queda aprobada. También puedes aprobarla ahora o proponer otra versión.',
     fr: 'Proposé pour « {{title}} » : {{terms}}. C’est dans la limite de ce que vous avez signé : sans réponse dans le délai du souhait, c’est approuvé. Vous pouvez aussi approuver maintenant ou proposer une autre version.',
     zh: '有人为“{{title}}”提出：{{terms}}。这在你签字的范围内，在心愿设定的时间内没有答复就视为同意。也可以现在同意，或提出另一个版本。',
-    hi: '"{{title}}" के लिए प्रस्ताव: {{terms}}। यह उसी दायरे में है जिस पर आपने हस्ताक्षर किए, इसलिए इच्छा के तय समय में जवाब न मिले तो यह मंज़ूर माना जाएगा। अभी मंज़ूर भी कर सकते हैं या दूसरा संस्करण सुझा सकते हैं।'
+    hi: '"{{title}}" के लिए प्रस्ताव: {{terms}}। यह उसी दायरे में है जिस पर आपने हस्ताक्षर किए, इसलिए इच्छा के तय समय में जवाब न मिले तो यह मंज़ूर माना जाएगा। अभी मंज़ूर भी कर सकते हैं या दूसरा संस्करण सुझा सकते हैं।',
+    ja: '「{{title}}」への提案：{{terms}}。あなたが署名した範囲内なので、願いに決められた時間内に返事がなければ承認されます。いま承認することも、別の案を出すこともできます。'
   },
   offerOut: {
     he: 'הוצע ל״{{title}}״: {{terms}}. זה מחוץ למה שחתמתם, ולכן שום דבר לא נסגר בשתיקה. אפשר לאשר ולחתום על זה, או להציע גרסה אחרת.',
@@ -225,7 +245,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'Propuesta para «{{title}}»: {{terms}}. Queda fuera de lo que firmaste, así que el silencio no acuerda nada. Puedes aprobarla y firmarla, o proponer otra versión.',
     fr: 'Proposé pour « {{title}} » : {{terms}}. Cela dépasse ce que vous avez signé : le silence ne conclut rien. Vous pouvez approuver et signer, ou proposer une autre version.',
     zh: '有人为“{{title}}”提出：{{terms}}。这超出了你签字的范围，所以沉默不会敲定任何事。可以同意并签字，也可以提出另一个版本。',
-    hi: '"{{title}}" के लिए प्रस्ताव: {{terms}}। यह आपके हस्ताक्षर के दायरे से बाहर है, इसलिए चुप्पी से कुछ तय नहीं होता। इसे मंज़ूर करके हस्ताक्षर कर सकते हैं या दूसरा संस्करण सुझा सकते हैं।'
+    hi: '"{{title}}" के लिए प्रस्ताव: {{terms}}। यह आपके हस्ताक्षर के दायरे से बाहर है, इसलिए चुप्पी से कुछ तय नहीं होता। इसे मंज़ूर करके हस्ताक्षर कर सकते हैं या दूसरा संस्करण सुझा सकते हैं।',
+    ja: '「{{title}}」への提案：{{terms}}。あなたが署名した範囲を超えているため、沈黙では何も決まりません。承認して署名するか、別の案を出すことができます。'
   },
   held: {
     he: 'ב״{{title}}״ רוצים לענות לספק: {{terms}}. זה מחוץ למה שנחתם, ולכן הספק עוד לא יודע. התשובה תצא רק אחרי חתימה שלך, ושתיקה אינה הסכמה.',
@@ -235,7 +256,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'En «{{title}}» hay una respuesta para un proveedor: {{terms}}. Queda fuera de lo firmado, así que el proveedor aún no la conoce. Solo se envía cuando firmes, y el silencio no es un sí.',
     fr: 'Dans « {{title}} », il y a une réponse pour un fournisseur : {{terms}}. Elle dépasse ce qui a été signé, le fournisseur ne la connaît donc pas encore. Elle ne part qu’après votre signature, et le silence ne vaut pas accord.',
     zh: '“{{title}}”有一个给供应商的答复：{{terms}}。它超出了已签字的范围，所以供应商还不知道。你签字之后才会发出，沉默不算同意。',
-    hi: '"{{title}}" में आपूर्तिकर्ता के लिए एक जवाब है: {{terms}}। यह हस्ताक्षर किए गए दायरे से बाहर है, इसलिए आपूर्तिकर्ता को अभी इसका पता नहीं। यह आपके हस्ताक्षर के बाद ही भेजा जाएगा, और चुप्पी सहमति नहीं है।'
+    hi: '"{{title}}" में आपूर्तिकर्ता के लिए एक जवाब है: {{terms}}। यह हस्ताक्षर किए गए दायरे से बाहर है, इसलिए आपूर्तिकर्ता को अभी इसका पता नहीं। यह आपके हस्ताक्षर के बाद ही भेजा जाएगा, और चुप्पी सहमति नहीं है।',
+    ja: '「{{title}}」に、提供者への返事があります：{{terms}}。署名された範囲を超えているため、提供者はまだ知りません。送られるのはあなたが署名したあとだけで、沈黙は「はい」になりません。'
   },
   agreed: {
     he: 'ב״{{title}}״ הצד שלכם אישר: {{terms}}. זה בתוך מה שנחתם.',
@@ -245,7 +267,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'En «{{title}}» vuestra parte ha aprobado: {{terms}}. Está dentro de lo firmado.',
     fr: 'Dans « {{title}} », votre côté a approuvé : {{terms}}. C’est dans la limite de ce qui a été signé.',
     zh: '在“{{title}}”中，你们一方已同意：{{terms}}。这在已签字的范围内。',
-    hi: '"{{title}}" में आपके पक्ष ने मंज़ूर किया: {{terms}}। यह हस्ताक्षर किए गए दायरे में है।'
+    hi: '"{{title}}" में आपके पक्ष ने मंज़ूर किया: {{terms}}। यह हस्ताक्षर किए गए दायरे में है।',
+    ja: '「{{title}}」で、あなたの側が承認しました：{{terms}}。署名された範囲内です。'
   },
   countered: {
     he: 'ב״{{title}}״ הצד שלכם הציע לספק: {{terms}}. עכשיו התור של הספק לענות.',
@@ -255,7 +278,8 @@ const body: Record<PayNews, LanguageStrings> = {
     es: 'En «{{title}}» vuestra parte ha propuesto al proveedor: {{terms}}. Ahora le toca responder al proveedor.',
     fr: 'Dans « {{title}} », votre côté a proposé au fournisseur : {{terms}}. C’est maintenant au fournisseur de répondre.',
     zh: '在“{{title}}”中，你们一方向供应商提出：{{terms}}。现在轮到供应商答复。',
-    hi: '"{{title}}" में आपके पक्ष ने आपूर्तिकर्ता को सुझाया: {{terms}}। अब जवाब देने की बारी आपूर्तिकर्ता की है।'
+    hi: '"{{title}}" में आपके पक्ष ने आपूर्तिकर्ता को सुझाया: {{terms}}। अब जवाब देने की बारी आपूर्तिकर्ता की है।',
+    ja: '「{{title}}」で、あなたの側から提供者に提案しました：{{terms}}。次は提供者が返事をする番です。'
   }
 };
 

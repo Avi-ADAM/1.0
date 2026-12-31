@@ -187,6 +187,17 @@ describe('script of the target', () => {
         expect(r.reasons).toContain('wrong-script');
     });
 
+    it('tells a Chinese answer from a Japanese one', () => {
+        const source = 'Development of a booking site for a community clinic';
+        const answer = (output: string, target: 'ja' | 'zh') =>
+            validateTranslation({ source, output, target, srcLang: 'en' }).reasons;
+        expect(answer('地域の診療所のための予約サイトの開発', 'ja')).toEqual([]);
+        // A short name may hold no kana at all; a sentence without any is Chinese.
+        expect(answer('地域診療所予約管理開発', 'ja')).toEqual([]);
+        expect(answer('为社区诊所开发一个可以在线预约和付款的全新网站平台', 'ja')).toContain('wrong-script');
+        expect(answer('地域の診療所のための予約サイトの開発', 'zh')).toContain('wrong-script');
+    });
+
     it('accepts real Cyrillic for ru', () => {
         expect(
             ok(

@@ -26,6 +26,7 @@ describe('agent language instructions', () => {
         expect(agentLanguageName('zh')).toContain('Chinese');
         expect(agentLanguageName('fr')).toContain('French');
         expect(agentLanguageName('hi')).toContain('Hindi');
+        expect(agentLanguageName('ja')).toContain('Japanese');
         expect(new Set(AGENT_LANGS.map(agentLanguageName)).size).toBe(AGENT_LANGS.length);
     });
 

@@ -209,7 +209,7 @@ export const prepareWishTool = createTool({
           'its currency if they gave one. Do not add details they did not say. A blank line splits paragraphs.'
       ),
     title: z.string().trim().max(120).optional().describe('A short title. Optional.'),
-    lang: z.string().max(5).optional().describe('Language of the page: he, en, ar, ru, es, fr, zh or hi.')
+    lang: z.string().max(5).optional().describe('Language of the page: he, en, ar, ru, es, fr, zh, hi or ja.')
   }),
   execute: async ({ text: wish, title, lang }) => {
     const pageLang = [lang, getMcpContext()?.lang].find((l) => isLocale(l));

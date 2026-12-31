@@ -82,7 +82,8 @@ const LANG_NAMES: Record<Lang, string> = {
   es: 'Spanish (español)',
   fr: 'French (français)',
   zh: 'Simplified Chinese (简体中文)',
-  hi: 'Hindi (हिन्दी)'
+  hi: 'Hindi (हिन्दी)',
+  ja: 'Japanese (日本語)'
 };
 
 /**

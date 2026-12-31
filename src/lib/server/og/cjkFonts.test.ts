@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CJK_FONT_NAME, DEVANAGARI_FONT_NAME, loadCjkGlyphs, loadDevanagariGlyphs, loadScriptFonts, needsFetchedFont } from './cjkFonts.js';
+import { CJK_FONT_NAME, DEVANAGARI_FONT_NAME, JAPANESE_FONT_NAME, loadCjkGlyphs, loadDevanagariGlyphs, loadScriptFonts, needsFetchedFont } from './cjkFonts.js';
+import { OG_FONT_FAMILY } from './fonts.js';
 
 const css = (url: string) =>
   `@font-face { font-family: 'Noto Sans SC'; src: url(${url}) format('truetype'); }`;
@@ -30,6 +31,23 @@ describe('loadScriptFonts', () => {
     expect(asked).toHaveLength(2);
     const sorted = (s: string) => [...new Set(s)].sort().join('');
     expect(asked).toEqual([sorted('您的约定：伙伴，客户。'), sorted('कोईबॉसनहीं।')]);
+  });
+
+  it('asks for a Japanese card in Noto Sans JP, with the Chinese font behind it', async () => {
+    const { impl, calls } = fakeGoogle();
+    const fonts = await loadScriptFonts('需要グループ · 为邻居们', impl);
+    expect(fonts.map((f) => f.name)).toEqual([JAPANESE_FONT_NAME, JAPANESE_FONT_NAME, CJK_FONT_NAME, CJK_FONT_NAME]);
+    expect(calls.some((u) => u.includes(encodeURIComponent('Noto Sans JP')))).toBe(true);
+    // The long-vowel mark and the middle dot belong to no script of their own.
+    const asked = calls.filter((u) => u.includes('/css2')).map(askedText);
+    for (const text of asked) expect(text).toContain('ー');
+    // A card with no kana is not a Japanese one.
+    const chinese = await loadScriptFonts('需求池 · 为邻居们', impl);
+    expect(new Set(chinese.map((f) => f.name))).toEqual(new Set([CJK_FONT_NAME]));
+    // The Japanese family is looked in first: the two draw some Han differently.
+    const order = OG_FONT_FAMILY.split(', ');
+    expect(order.indexOf(JAPANESE_FONT_NAME)).toBeLessThan(order.indexOf(CJK_FONT_NAME));
+    expect(order).toContain(JAPANESE_FONT_NAME);
   });
 
   it('asks nothing for text the embedded fonts hold', async () => {

@@ -236,7 +236,7 @@ describe('the messages', () => {
   it('exist in every language, name the thing, and quote nothing', () => {
     for (const [who, what] of [['author', 'talk'], ['author', 'held'], ['author', 'checked'], ['author', 'scanned'], ['author', 'hidden'], ['author', 'released'], ['reporter', 'fine'], ['reporter', 'changed'], ['reporter', 'hidden']] as const) {
       const note = noteFor(who, what, row);
-      for (const lang of ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi']) {
+      for (const lang of ['he', 'en', 'ar', 'ru', 'es', 'fr', 'zh', 'hi', 'ja']) {
         const said = (note.body as any)[lang] as string;
         expect(said).toContain('A chair');
         expect(said.includes('{{') || said.includes('the bad words')).toBe(false);
