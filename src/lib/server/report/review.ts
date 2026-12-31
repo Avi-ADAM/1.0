@@ -14,8 +14,10 @@
  * The second half of the file is the check of what was just published (PLAN_PUBLISH_SCAN): the same
  * key, the same models and the same day's quota, and a wider question.
  */
+import { join } from 'node:path';
 import { env } from '$env/dynamic/private';
 import { Governor } from '$lib/server/translation/governor';
+import { fileGovernorStore } from '$lib/server/translation/governorStore';
 import { contentReportsOpen } from './open.js';
 import type { ItemCopy } from './items.js';
 
@@ -41,13 +43,21 @@ const IMAGE_MODEL = 'qwen/qwen3.8-27b';
 const key = () => (env.REPORT_AI_KEY ?? '').trim();
 export const reviewOpen = (): boolean => contentReportsOpen() && key() !== '';
 
-/** The day's ceiling, so a flood of reports does not become a bill. In memory: a restart begins the day again. */
+/** The day's ceiling, so a flood of reports does not become a bill. Kept on the API server's disk, so a deploy does not begin the day again. */
 let governor: Governor | null = null;
 /** A fifth of the day is kept for reports: a day of much publishing does not leave them unread. */
-const spend = (lane: 'onDemand' | 'backfill') => {
-  governor ??= new Governor({ rpm: 20, rpd: Math.max(0, Number(env.REPORT_AI_DAILY || 100) || 0), onDemandShare: 0.2 });
-  return governor.spend(lane);
+const quota = () => {
+  const dir = stateDir();
+  return (governor ??= new Governor(
+    { rpm: 20, rpd: Math.max(0, Number(env.REPORT_AI_DAILY || 100) || 0), onDemandShare: 0.2 },
+    { store: fileGovernorStore(dir && join(dir, 'content-review')) }
+  ));
 };
+const spend = (lane: 'onDemand' | 'backfill') => quota().spend(lane);
+/** The one directory of this server that outlives a deploy; '' where there is none (the page replicas). */
+export const stateDir = (): string => (env.TRANSLATE_STATE_DIR ?? '').trim();
+/** How many more things that were published may be read today. */
+export const scansLeft = (): number => quota().left('backfill');
 /** Tests only. */
 export function forgetLooks(): void {
   governor = null;
@@ -140,23 +150,24 @@ async function ask<T>(q: Question<T>, model: string, copy: ItemCopy, image: stri
   }
 }
 
-/** null: it was not read, or not all of it. */
-async function readWhole<T>(q: Question<T>, copy: ItemCopy): Promise<T | null> {
+/** `unseen`: the words are clean, and there is a picture beside them that nobody saw. */
+async function readWhole<T>(q: Question<T>, copy: ItemCopy): Promise<{ said: T | null; unseen?: boolean }> {
   const image = copy.image ? await imagePart(copy.image, AbortSignal.timeout(TIMEOUT_MS)).catch(() => null) : null;
   const whole = image ? await ask(q, env.REPORT_AI_MODEL || IMAGE_MODEL, copy, image) : undefined;
-  if (whole) return whole;
+  if (whole) return { said: whole };
   // No picture, or it was not seen: the words alone can still be severe.
-  if (!(copy.name || copy.text)) return null;
+  if (!(copy.name || copy.text)) return { said: null, unseen: true };
   const found = await ask(q, TEXT_MODEL, copy, null);
   // Clean words beside a picture nobody saw are not a clean item.
-  return !found || (q.clean(found) && copy.image) ? null : found;
+  return { said: found ?? null, unseen: !!found && q.clean(found) && !!copy.image };
 }
 
 const isEmpty = (copy: ItemCopy) => !(copy.name || copy.text || copy.image);
 
 export const lookWithGroq: Look = async (copy) => {
   if (!reviewOpen() || isEmpty(copy) || !spend('onDemand').ok) return null;
-  return readWhole({ prompt: PROMPT, answer: ANSWER, read: readFinding, clean: (f) => f === 'clear' }, copy);
+  const { said, unseen } = await readWhole({ prompt: PROMPT, answer: ANSWER, read: readFinding, clean: (f) => f === 'clear' }, copy);
+  return unseen ? null : said;
 };
 
 // ── What was just published (PLAN_PUBLISH_SCAN) ────────────────────────────
@@ -166,8 +177,8 @@ export const publishScanOpen = (): boolean => reviewOpen() && String(env.PUBLISH
 
 /** `why` is written for whoever published it, in their language. Empty when nothing was found. */
 export type Scan = { verdict: 'clear' | 'doubt' | 'severe'; kind: Kind | null; why: string };
-/** null: it was not read, or not all of it. `wait`: the quota is spent, and how long until there is more. */
-export type ScanLook = (copy: ItemCopy, language: string) => Promise<Scan | { wait: number } | null>;
+/** null: there was no answer. `unseen`: its picture could not be read. `wait`: the quota is spent, and how long until there is more. */
+export type ScanLook = (copy: ItemCopy, language: string) => Promise<Scan | { wait: number } | { unseen: true } | null>;
 
 export const scanPrompt = (language: string): string => `You check one item that was just published on 1lev1, a site where people form partnerships, offer work, products and services, and ask for help. Everyone who visits the site can see it. Nobody complained about it, and almost everything published here is fine. A person will read whatever you mark.
 
@@ -231,5 +242,6 @@ export const scanWithGroq: ScanLook = async (copy, language) => {
   if (isEmpty(copy)) return { verdict: 'clear', kind: null, why: '' };
   const spent = spend('backfill');
   if (!spent.ok) return { wait: spent.retryAfterMs };
-  return readWhole({ prompt: scanPrompt(language), answer: SCAN_ANSWER, read: readScan, clean: (s) => s.verdict === 'clear' }, copy);
+  const { said, unseen } = await readWhole({ prompt: scanPrompt(language), answer: SCAN_ANSWER, read: readScan, clean: (s) => s.verdict === 'clear' }, copy);
+  return unseen ? { unseen: true } : said;
 };

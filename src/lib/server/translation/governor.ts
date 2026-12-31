@@ -133,6 +133,12 @@ export class Governor {
         return this.state.onDemand + this.state.backfill;
     }
 
+    /** What is left of the day for a lane. The minute is not asked about. */
+    left(lane: Lane): number {
+        this.state = this.roll(this.state);
+        return Math.max(0, Math.min(this.ceiling(lane) - this.spentIn(lane), this.limits.rpd - this.total()));
+    }
+
     /**
      * May this lane spend `n` requests right now? Does not record anything —
      * `spend()` is check-and-record in one step, and is what callers want.
