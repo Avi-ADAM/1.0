@@ -1,4 +1,4 @@
-# Our own mail server (docs/tbd/PLAN_OWN_MAIL.md). On the VPS: /home/ubuntu/mail.
+# Our own mail server (docs/inprogress/PLAN_OWN_MAIL.md). On the VPS: /home/ubuntu/mail.
 # Admin screen: only on the server's loopback, through ssh -L 8090:127.0.0.1:8090.
 name: mail
 services:

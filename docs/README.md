@@ -41,6 +41,7 @@
 | [PLAN_ONE_HOME](./inprogress/PLAN_ONE_HOME.md) | איחוד הדפים האישיים: בית אחד (`/hub`), והלב הוא "הצג הכול" שלו. מפרט את P4 ו-P6 של PLAN_INNER_PAGES. בשלב 1 נבנו הזירוז וההפניה של `/` לבית, ומחכים לפריסה ולמדידה. השמות, "הצג הכול" ושלבים 2–5 פתוחים |
 | [PLAN_INSIDE_EXPERIENCE](./inprogress/PLAN_INSIDE_EXPERIENCE.md) | הסקירה שמאחורי INNER_PAGES. I0 ו-I2 בנויים, I1, I3 ו-I8 חלקית |
 | [PLAN_DAILY_DIGEST](./inprogress/PLAN_DAILY_DIGEST.md) | החישוב והתצוגה ב-hub בנויים. **עוד לא נשלח לאף אחד** |
+| [PLAN_OWN_MAIL](./inprogress/PLAN_OWN_MAIL.md) | שרת מייל משלנו (Stalwart) במקום Zoho. מותקן, מגובה ומגיע לתיבה ב-Gmail. נשארו ניסיון ב-Outlook, החזרות שמגיעות להתראות וחיבור האתר |
 | [PLAN_SMART_NOTICES](./inprogress/PLAN_SMART_NOTICES.md) | שלבים 0–5 בנויים. שלב 6 (ערוצים) ו-7 פתוחים |
 | [PLAN_CONVERSION_FUNNEL](./inprogress/PLAN_CONVERSION_FUNNEL.md) | C0, C1, רוב C2, חלק מ-C4 ו-C5, C7.4 והמדידה בנויים. נשארו C3, C4.1/C4.3, C6, C7.1 |
 | [PLAN_HOMEPAGE_AS_MANAGER](./inprogress/PLAN_HOMEPAGE_AS_MANAGER.md) | הדף באוויר. נשארו `/`→`/hub` למחוברים וכותרת הספירות ב-`/demand` |
@@ -165,7 +166,6 @@
 
 | מסמך | |
 | - | - |
-| [PLAN_OWN_MAIL](./tbd/PLAN_OWN_MAIL.md) | שרת מייל משלנו (Stalwart) לשליחה של האתר, במקום Zoho. כולל רשומות DNS. התיבות של אנשים נשארות בינתיים ב-Zoho |
 | [PLAN_STRANGER_REVIEW](./tbd/PLAN_STRANGER_REVIEW.md) | מה עוצר אדם זר בדפים החיצוניים של 1lev1 ושל האמנה, ומה מחליטים: שתיקה ושותפים (הוכרע), אישור שעות, נוסח סעיף 1 של האמנה, איך הציבור מוצא אותו והסדר לתרגום אחד, הוכחה, משפט הפתיחה. **D-S10 (שעות) קודם למיזוג של PR 151** |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |
