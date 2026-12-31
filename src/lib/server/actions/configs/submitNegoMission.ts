@@ -64,7 +64,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const shiftChange = await shiftChangeOf(params, context);
 
   // 1. Create new acts server-side
-  const newActIds: string[] = [];
+  // One entry for each new act, in the order they were sent; null when it was not created.
+  const newActIds: (string | null)[] = [];
   for (const act of ((params.newActs ?? []) as NewAct[])) {
     let dateS: string | null = null;
     let dateF: string | null = null;
@@ -96,10 +97,13 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     }, context.jwt, context.fetch).catch(() => null);
 
     const newId = res?.data?.createAct?.data?.id;
-    if (newId) newActIds.push(newId);
+    newActIds.push(newId ? String(newId) : null);
   }
 
-  const finalActIds: string[] = [...(params.existingActsIds ?? []), ...newActIds];
+  const finalActIds: string[] = [
+    ...(params.existingActsIds ?? []),
+    ...newActIds.filter((id): id is string => id !== null)
+  ];
   const snapshotActIds: string[] = params.snapshotActIds ?? [];
 
   // 2. Extend timegrama deadline
@@ -253,7 +257,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     };
 
     return {
-      data: { id: String(params.pendId), patch, newVote: strapiVote, shiftsChanged: !!shiftChange },
+      data: { id: String(params.pendId), patch, newVote: strapiVote, newActIds, shiftsChanged: !!shiftChange },
       updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['pends'] } },
     };
   }

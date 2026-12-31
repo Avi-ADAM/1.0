@@ -1,7 +1,7 @@
 /**
  * A deal's resource line opens a maap only for somebody who agreed to bring it, and
- * that maap can be approved to the end: from the line, through every member's vote
- * (voteOnMaap), to the Rikmash, at the number `applicationTerms` gives.
+ * that maap can be approved to the end: from the line, through the provider saying it
+ * was brought (proposeDelivery) and every member's vote (voteOnMaap), to the Rikmash, at the number `applicationTerms` gives.
  *
  * It used to open one with no `Sp`, which voteOnMaap refuses, so nobody could approve it.
  */
@@ -13,6 +13,8 @@ vi.mock('$lib/server/resources/grantBooking.js', () => ({ openGrantBooking: asyn
 
 import { applicationTerms, resourceValue } from '$lib/resources/value';
 import { voteOnMaapConfig } from '$lib/server/actions/configs/voteOnMaap';
+import { proposeDeliveryConfig } from '$lib/server/actions/configs/proposeDelivery';
+import { measureOf } from '$lib/resources/delivery';
 import { qids } from '../../../routes/api/send/qids.js';
 import { activateBom } from './activateBom';
 
@@ -21,7 +23,7 @@ const PARTNER = '8';
 const rel = (id: string | null, attributes: any = {}) => ({ data: id ? { id, attributes } : null });
 
 /** The rows the deal and the votes write and read back. */
-let db: { pmash: Record<string, any>; sps: any[]; maaps: any[]; rikmash: string[] };
+let db: { pmash: Record<string, any>; sps: any[]; maaps: any[]; rikmash: any[] };
 
 const execute = async (qid: string, vars: any): Promise<any> => {
   switch (qid) {
@@ -38,23 +40,30 @@ const execute = async (qid: string, vars: any): Promise<any> => {
     case '141createMaap':
       db.maaps.push({ ...vars.data, vots: [] });
       return { data: { createMaap: { data: { id: String(db.maaps.length) } } } };
-    case '151getMaapForVote': {
+    case '151getMaapForVote':
+    case 'deliveryRead': {
       const m = db.maaps[Number(vars.id) - 1];
       return {
         data: {
           maap: {
             data: {
               id: vars.id,
-              attributes: { ...m, sp: rel(m.sp ?? null, db.sps[Number(m.sp) - 1]), pmash: rel(m.pmash ?? null, db.pmash[m.pmash]), open_mashaabim: rel(null) }
+              attributes: { ...m, vots: m.vots.map((v: any) => ({ ...v, users_permissions_user: rel(v.users_permissions_user) })), project: rel('51', { user_1s: { data: [{ id: PROVIDER }, { id: PARTNER }] } }), sp: rel(m.sp ?? null, db.sps[Number(m.sp) - 1]), pmash: rel(m.pmash ?? null, db.pmash[m.pmash]), open_mashaabim: rel(null) }
             }
           }
         }
       };
     }
-    case '3projectJSONQue':
-      return { data: { project: rel('51', { user_1s: { data: [{ id: PROVIDER }, { id: PARTNER }] } }) } };
-    case '153addVoteToMaap':
-      db.maaps[Number(vars.id) - 1].vots = vars.vots;
+    case 'mrUpdateCycleMaap':
+      Object.assign(db.maaps[Number(vars.id) - 1], vars.data);
+      return {};
+    case 'mrCreateRikmash':
+      db.rikmash.push(vars.data);
+      return { data: { createRikmash: { data: { id: 'rk1' } } } };
+    case 'mrCreateCycleTimegrama':
+      return { data: { createTimegrama: { data: { id: 'tg1' } } } };
+    case 'mrLinkMaapTimegrama':
+    case 'mrSetTimegramaDone':
       return {};
     default:
       throw new Error(`unexpected qid ${qid}`);
@@ -62,20 +71,13 @@ const execute = async (qid: string, vars: any): Promise<any> => {
 };
 const exec = vi.fn(execute);
 
-const vote = async (userId: string) =>
+const act = async (config: any, userId: string, params: any) =>
   (
-    (await (voteOnMaapConfig.graphqlOperation as any)(
-      { askId: '1', projectId: '51', what: true },
-      {
-        userId,
-        jwt: 'j',
-        fetch: async (_url: string, init: any) => {
-          db.rikmash.push(JSON.parse(init.body).query);
-          return { json: async () => ({ data: { createRikmash: { data: { id: 'rk1' } } } }) };
-        }
-      },
+    await config.graphqlOperation(
+      { askId: '1', projectId: '51', ...params },
+      { userId, jwt: 'j', fetch: async () => ({ ok: true, json: async () => ({ data: {} }) }) },
       { strapi: { execute } }
-    )) as any
+    )
   ).data;
 
 /** A line of the product, its pmash as the deal reads it. */
@@ -123,14 +125,12 @@ describe('a part of a wish, brought by the provider who agreed to it', () => {
     expect(agreed.kindOf).toBe(kindOf);
     expect(resourceValue(agreed)).toBe(worth);
 
-    expect(await vote(PROVIDER)).toMatchObject({ consensus: false, terms: { holder: PROVIDER, value: worth } });
+    // The provider says it was brought, and that is their yes.
+    const all = measureOf(agreed).full;
+    expect(await act(proposeDeliveryConfig, PROVIDER, { amount: all })).toMatchObject({ consensus: false, terms: { holder: PROVIDER, value: worth } });
     expect(db.rikmash).toEqual([]);
-    expect(await vote(PARTNER)).toMatchObject({ consensus: true, rikmashId: 'rk1', terms: { holder: PROVIDER, value: worth } });
-    expect(db.rikmash).toHaveLength(1);
-    expect(db.rikmash[0]).toContain('createRikmash');
-    expect(db.rikmash[0]).toContain(`total: ${worth},`);
-    expect(db.rikmash[0]).toContain(`users_permissions_user: "${PROVIDER}"`);
-    expect(db.rikmash[0]).toContain('sp: "1"');
+    expect(await act(voteOnMaapConfig, PARTNER, { what: true })).toMatchObject({ consensus: true, rikmashId: 'rk1', terms: { holder: PROVIDER, value: worth } });
+    expect(db.rikmash).toEqual([expect.objectContaining({ total: worth, users_permissions_user: PROVIDER, sp: '1' })]);
   });
 
   it('opens nothing when the units could not be set right', async () => {

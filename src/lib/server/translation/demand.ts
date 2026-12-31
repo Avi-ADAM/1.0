@@ -38,8 +38,9 @@
 
 import { appendFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { asRequestMode } from '$lib/translation/normalize.js';
 import { isCacheLocale } from '$lib/translation/storable.js';
-import type { Locale, TranslatableString, TranslationMode } from '$lib/translation/types.js';
+import type { Locale, RequestMode, TranslatableString } from '$lib/translation/types.js';
 
 const FILE = 'demand.jsonl';
 
@@ -53,7 +54,7 @@ export interface DemandEntry {
      * can turn a hash back into the string it was made from.
      */
     source: string;
-    mode: TranslationMode;
+    mode: RequestMode;
     /** `openMission.descrip` — telemetry, and the `firstSeenOn` of the row. */
     path?: string;
     /** How many times it was asked for since the last compaction. */
@@ -129,7 +130,7 @@ export class DemandLog {
                 locale,
                 hash: s.hash,
                 source: s.source,
-                mode: s.mode === 'transliterate' ? 'transliterate' : 'translate',
+                mode: asRequestMode(s.mode),
                 path: s.path,
                 count: 1,
                 seen
@@ -255,7 +256,7 @@ export function readDemand(dir: string): DemandEntry[] {
             locale: e.locale,
             hash: e.hash,
             source: e.source,
-            mode: e.mode === 'transliterate' ? 'transliterate' : 'translate',
+            mode: asRequestMode(e.mode),
             path: typeof e.path === 'string' ? e.path : undefined,
             count,
             seen

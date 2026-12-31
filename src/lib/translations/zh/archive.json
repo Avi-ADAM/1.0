@@ -59,8 +59,6 @@
   "nego": {
     "title": "提出不同的版本",
     "modeQuestion": "您提议什么？",
-    "modeKeep": "保留它，并做修改",
-    "modeArchive": "按其他条件移除它",
     "name": "名称",
     "descrip": "描述",
     "hm": "小时 / 数量",
@@ -71,14 +69,16 @@
     "whyPlaceholder": "是什么让您提出这个提议",
     "was": "原为：{{value}}",
     "hoursQuestion": "已积累的小时如何处理？",
-    "submit": "发送提议",
     "cancel": "取消",
     "sending": "发送中…",
-    "clockReset": "发送后决策时钟将重新开始",
     "kindOf": "类型",
     "howMany": "所需人数",
     "shiftsMin": "每个周期最少班次",
-    "shiftsMax": "每个周期最多班次"
+    "shiftsMax": "每个周期最多班次",
+    "outcome": "它会怎样",
+    "stays": "留在里克玛",
+    "leaves": "离开里克玛",
+    "frees": "承诺结束，需求重新开放"
   },
   "toast": {
     "approved": "您已签署桌上的版本",

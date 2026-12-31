@@ -34,6 +34,14 @@ describe('decisionToAmend', () => {
     });
   });
 
+  it("the rikma's word on its name: null is a value, and an unknown word is not one", () => {
+    expect(decisionToAmend('nameKind', { newNameKind: 'brand' })).toEqual({ path: 'nameKind', value: 'brand' });
+    expect(decisionToAmend('nameKind', { newNameKind: 'auto' })).toEqual({ path: 'nameKind', value: null });
+    expect(decisionToAmend('nameKind', { newNameKind: 'x' })).toBeNull();
+    expect(decisionToAmend('nameKind', {})).toBeNull();
+    expect(amendToStrapiWrite('45', { path: 'nameKind', value: null }, '')).toEqual({ qid: 'updateProjectDetails', vars: { id: '45', nameKind: null } });
+  });
+
   it('values is the whole set after the change, sorted by code units', () => {
     const current = ['9', '7'];
     expect(decisionToAmend('vallueadd', { valluesadd: { data: [{ id: 12 }, { id: 7 }] } }, { currentValueIds: current }))

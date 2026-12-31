@@ -199,6 +199,8 @@
   "editDetails": {
     "title": "Modifier les détails du projet",
     "name": "Nom du projet",
+    "nameKind": "Le nom dans les autres langues",
+    "nameKindNote": "À côté d’une marque, en petit, le lecteur voit comment elle se prononce dans sa langue.",
     "nameTaken": "Ce nom existe déjà",
     "pubDesc": "Courte description publique",
     "privDesc": "Description privée détaillée",

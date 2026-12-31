@@ -21,6 +21,7 @@
     isDelayedLicense
   } from '$lib/codeLicense/codeLicense.js';
   import { openVotesByField, sameRichText } from '$lib/projectDetails/detailProposals';
+  import { NAME_KIND_CHOICES, nameKindChoice } from '$lib/projectDetails/nameKind';
   import { voteHref } from '$lib/notices/links';
   import RikmaLinksEditor from '$lib/components/rikmaLinks/RikmaLinksEditor.svelte';
 
@@ -41,6 +42,7 @@
   let twiterlink = $state(projectBase?.twiterlink ?? '');
   let watsapplink = $state(projectBase?.watsapplink ?? '');
   let restime = $state(projectBase?.restime ?? 'feh');
+  let nameKind = $state(nameKindChoice(projectBase?.nameKind));
   let codeLicense = $state(effectiveLicense(projectBase?.codeLicense));
   let codeLicenseOpenYears = $state(projectBase?.codeLicenseOpenYears ?? DEFAULT_OPEN_YEARS);
   let srcP = $state(projectBase?.profilePic?.data?.attributes?.url ?? '');
@@ -97,7 +99,7 @@
   let votes = $derived(openVotesByField(projectBase?.openDetailDecisions?.data));
   /** field → true while the member is writing a counter-proposal for it @type {Record<string, boolean>} */
   let countering = $state({});
-  const COUNTERABLE_FIELDS = ['projectName', 'publicDescription', 'descripFor', 'linkToWebsite', 'fblink', 'restime'];
+  const COUNTERABLE_FIELDS = ['projectName', 'publicDescription', 'descripFor', 'linkToWebsite', 'fblink', 'restime', 'nameKind'];
   const RICH_FIELDS = ['publicDescription', 'descripFor'];
   /** The field has an open vote and the member is not countering it. @param {string} field */
   const locked = (field) => !!votes[field] && !countering[field];
@@ -140,7 +142,7 @@
 
   /** Fields the server found an open vote on (opened meanwhile by someone else). */
   let onOpenVote = $state([]);
-  const KIND_FIELD = { name: 'projectName', pubdes: 'publicDescription', prides: 'descripFor', newWlink: 'linkToWebsite', newFlink: 'fblink', timtoM: 'restime', codeLicense: 'codeLicense', pic: 'pic', vallueadd: 'vallues', vallueles: 'vallues' };
+  const KIND_FIELD = { name: 'projectName', pubdes: 'publicDescription', prides: 'descripFor', newWlink: 'linkToWebsite', newFlink: 'fblink', timtoM: 'restime', codeLicense: 'codeLicense', nameKind: 'nameKind', pic: 'pic', vallueadd: 'vallues', vallueles: 'vallues' };
 
   // ── Changed while you were editing (PLAN_REALTIME_MIGRATION, $lib/realtime/editMerge)
   // The rikma's details can change under the open form — another member's
@@ -150,6 +152,7 @@
   // put to the member to choose.
   const MERGE_FIELDS = [
     { key: 'projectName' },
+    { key: 'nameKind' },
     { key: 'publicDescription', eq: sameText },
     { key: 'descripFor', eq: sameText },
     { key: 'linkToWebsite' },
@@ -167,6 +170,7 @@
   ];
   const FIELD_LABEL = {
     projectName: 'project.editDetails.name',
+    nameKind: 'project.editDetails.nameKind',
     publicDescription: 'project.editDetails.pubDesc',
     descripFor: 'project.editDetails.privDesc',
     linkToWebsite: 'project.editDetails.website',
@@ -194,6 +198,7 @@
   function fromBase(pb) {
     return {
       projectName: pb?.projectName ?? '',
+      nameKind: nameKindChoice(pb?.nameKind),
       publicDescription: pb?.publicDescription ?? '',
       descripFor: pb?.descripFor ?? '',
       linkToWebsite: pb?.linkToWebsite ?? '',
@@ -214,7 +219,7 @@
   /** What the form holds now. */
   function current() {
     return {
-      projectName, publicDescription, descripFor, linkToWebsite, githublink, fblink,
+      projectName, nameKind, publicDescription, descripFor, linkToWebsite, githublink, fblink,
       discordlink, drivelink, twiterlink, watsapplink, restime, codeLicense,
       codeLicenseOpenYears, vallues: selectedVallueNames, pic: srcP
     };
@@ -223,6 +228,7 @@
   function setField(key, value) {
     switch (key) {
       case 'projectName': projectName = value ?? ''; break;
+      case 'nameKind': nameKind = nameKindChoice(value); break;
       case 'publicDescription': publicDescription = value ?? ''; break;
       case 'descripFor': descripFor = value ?? ''; break;
       case 'linkToWebsite': linkToWebsite = value ?? ''; break;
@@ -337,6 +343,7 @@
     const result = await executeAction('updateProjectDetails', {
       projectId,
       projectName: off('projectName', projectName.trim()),
+      nameKind: off('nameKind', nameKind),
       publicDescription: off('publicDescription', publicDescription),
       descripFor: off('descripFor', descripFor),
       linkToWebsite: off('linkToWebsite', linkToWebsite),
@@ -361,7 +368,7 @@
 
     let countered = 0;
     for (const c of counters) {
-      const terms = c.field === 'restime' ? { restime: c.value } : { text: String(c.value ?? '') };
+      const terms = c.field === 'restime' ? { restime: c.value } : c.field === 'nameKind' ? { nameKind: c.value } : { text: String(c.value ?? '') };
       const res = await executeAction('counterDecision', { projectId: String(projectId), decisionId: c.vote.decisionId, terms });
       if (res?.success) countered++;
       else errorMsg = res?.error?.message || $t('project.editDetails.errorMsg');
@@ -414,6 +421,8 @@
               {/key}
             {:else if field === 'restime'}
               <span class="font-semibold">{$t(RESTIME_LABEL[votes[field].proposed] ?? 'project.editDetails.restime')}</span>
+            {:else if field === 'nameKind'}
+              <span class="font-semibold">{$t(`lev.decisionCounter.nameKind.${nameKindChoice(votes[field].proposed)}`)}</span>
             {:else}
               <span class="font-semibold" dir="auto">{votes[field].proposed || '—'}</span>
             {/if}
@@ -494,6 +503,18 @@
     {#if !locked('projectName')}
       <input id="epd-name" class="field-input" type="text" bind:value={projectName} required />
     {/if}
+  </div>
+
+  <!-- Is the name a brand or a description (PLAN_UGC_TRANSLATION §21) -->
+  <div class="field-group">
+    <label class="field-label" for="epd-namekind">{$t('project.editDetails.nameKind')}</label>
+    {@render openVote('nameKind')}
+    <select id="epd-namekind" class="field-select" bind:value={nameKind} disabled={locked('nameKind')}>
+      {#each NAME_KIND_CHOICES as choice (choice)}
+        <option value={choice}>{$t(`lev.decisionCounter.nameKind.${choice}`)}</option>
+      {/each}
+    </select>
+    <small class="text-surfaceMuted">{$t('project.editDetails.nameKindNote')}</small>
   </div>
 
   <!-- Public description -->

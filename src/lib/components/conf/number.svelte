@@ -1,188 +1,157 @@
-<script>
-
-    import RangeSlider from "svelte-range-slider-pips";
-    import Barb from './barb.svelte'
+<script lang="ts">
+  /** A number under negotiation: type it, step it, or take one somebody already put on the table. */
   import { t } from '$lib/translations';
+  import CurrencySymbol from '$lib/components/money/CurrencySymbol.svelte';
+  import { useProjectCurrency } from '$lib/money/context.svelte';
+  import NegoField from '$lib/components/nego/NegoField.svelte';
+  import BidLine from '$lib/components/nego/BidLine.svelte';
+  import { stepFor } from '$lib/nego/bidLine';
+  import type { Bid } from '$lib/nego/versions';
 
-
-  import Close from '$lib/celim/close.svelte';
-import { lang } from '$lib/stores/lang.js'
-  /**
-   * @typedef {Object} Props
-   * @property {any} [old]
-   * @property {any} [status]
-   * @property {any} [splebel]
-   * @property {number} [stepState] - original and edit, 3 is original second and edit
-   * @property {any} [number]
-   * @property {any} [numberb]
-   * @property {any} [lebel]
-   */
-
-  /** @type {Props} */
+  type Props = {
+    /** The version on the table. */
+    number?: any;
+    numberb?: any;
+    lebel?: string;
+    /** Said after the number: hours, months. */
+    unit?: string;
+    money?: boolean;
+    projectId?: string | number | null;
+    /** Every number that was on the table for this term. */
+    bids?: Bid[];
+    min?: number;
+    max?: number;
+    step?: number;
+    /** Nothing was said yet, so a 0 is an answer too. */
+    unsaid?: boolean;
+  };
   let {
-    old = [],
-    status = [10,20],
-    splebel = null,
-    stepState = 2,
     number,
     numberb = $bindable(),
-    lebel
-  } = $props();
-    let edit = $state(false)
-let show2 = $state(false)
-let datai = $state([])
-const fieldId = `number-${Math.random().toString(36).slice(2, 9)}`
+    lebel = '',
+    unit = '',
+    money = false,
+    projectId = null,
+    bids = [],
+    min = 0,
+    max = Infinity,
+    step,
+    unsaid = false
+  }: Props = $props();
 
-function commitEdit() {
-  const n = Number(numberb)
-  if (n >= 0) {
-    numberb = n
-    edit = false
-    checkAll(number, numberb)
-    updateDatai()
-  } else {
-    alert($t('common.noLesFromZero'))
+  const id = $props.id();
+  const currencyOf = useProjectCurrency();
+  let emptied = $state(false);
+  const now = $derived(Number(numberb) || 0);
+  const was = $derived(Number(number) || 0);
+  const changed = $derived(Math.abs(now - was) >= 0.005 || (unsaid && numberb != null));
+
+  function set(v: number) {
+    const next = Math.min(max, Math.max(min, Math.round(v * 100) / 100));
+    // Back to the old number is the old value itself, so nothing is sent for it.
+    numberb = next === was && !unsaid ? number : next;
+    emptied = false;
   }
-}
-function checkAll(a,b){
-  datai[0].value = b
-  datai[1].value = a
-}
-
-function updateDatai() {
-  const oldValues = old ?? [];
-  const items = [
-    { leb: `${$t('nego.new')},${numberb}`, value: Number(numberb) },
-    { leb: `${$t('nego.original')},${number}`, value: Number(number) }
-  ];
-  if (oldValues.length > 0) {
-    for (let i = 0; i < oldValues.length; i++) {
-      console.log(oldValues[i]);
-      if (oldValues[i] != null) {
-        items.push({ value: Number(oldValues[i]), leb: `${$t('nego.oldno')}-${i + 1},${oldValues[i]}` });
-      }
+  function typed(v: number) {
+    if (Number.isFinite(v)) set(v);
+    else {
+      set(min);
+      emptied = true;
     }
   }
-  datai = items;
-}
-
-$effect.pre(() => {
-  updateDatai();
-});
+  /** To the next round figure, not merely further by one step. */
+  function move(dir: 1 | -1) {
+    const by = step ?? stepFor(now);
+    set(dir > 0 ? Math.floor(now / by + 1e-9) * by + by : Math.ceil(now / by - 1e-9) * by - by);
+  }
 </script>
-    <div class="border border-gold border-opacity-20 rounded m-2 flex flex-col align-middle justify-center gap-x-2">
- {#if edit == false}
-    <div class="flex hi flex-row align-middle justify-center gap-x-2">
-        <h2 class="underline decoration-mturk">{lebel}: <span class:line-through={splebel == false}
-           class:text-barbi={splebel == false}
-           class:text-wow={splebel == true}
-           class:hidden={splebel == null}>{$t('mission.perMonth')}</span></h2>
-       {#if Number(number) === Number(numberb)} 
-       <p class="text-gold">{number}</p>
-       {:else}
-       <div class='w-1/2 mx-auto'>
-        {#key datai}
-       <Barb {datai} />
-       {/key}
-       </div>
-        {/if}
-       <button onclick={()=>edit = true}>
-            {#if Number(number) === Number(numberb)}🖍️{:else}✏️{/if}</button>
-        {#if Number(number) !== Number(numberb) && show2 != true}
-        <button onclick={()=>show2 = true}>📑</button>
-        {:else if show2 == true}
-        <div class="flex flex-col items-center flex-wrap justify-center m-4">
-        <button onclick={()=>show2 = false}><Close width={10} height={10}/></button>
-        <div class="flex flex-row">
-        <small class:text-right={$lang == "he"}>{$t('nego.original')}:</small>
-        <p>{number}</p>
-      </div>
-      <div class="flex flex-row">
-        <small class:text-right={$lang == "he"} class="text-gold">{$t('nego.sugestion')}:</small>
-        <p class="text-gold">{numberb}</p>
-        </div>
-        {#each old ?? [] as o, i}
-        <div class="flex flex-row justify-center items-center">
-        <small class:text-right={$lang == "he"} class="text-gold p-4">{$t('nego.oldno')}:{i+1}</small>
-        <p class="text-gold">{o ?? number}</p></div>
-        {/each}
-        </div>
-        {/if}
-        </div>
-  {:else} 
-  <!--    
-<RangeSlider bind:values={status} pipstep="20" float pips all="label" hoverable />
---> 
-<div class='textinput max-w-sm mx-auto'>
-  <input
-    type="number"
-    id={fieldId}
-    name={fieldId}
-    value={numberb}
-    oninput={(e) => {
-      numberb = e.currentTarget.valueAsNumber;
-    }}
-    class="input"
-    required
-  />
-  <label for={fieldId} class='label' >{lebel}</label>
-  <span class='line '></span>
-</div><button onclick={commitEdit}>✅</button>
-{/if}
-</div>
+
+<NegoField label={lebel} inputId={id} {changed} onundo={() => (numberb = number)}>
+  <div class="stepper">
+    <button type="button" class="nego-soft" disabled={now <= min} onclick={() => move(-1)} aria-label={$t('nego.v.less')}>−</button>
+    <span class="box">
+      {#if money}<CurrencySymbol currency={currencyOf(projectId)} class="sign" />{/if}
+      <input
+        {id}
+        type="number"
+        inputmode="decimal"
+        {min}
+        step="any"
+        dir="ltr"
+        value={emptied ? '' : now}
+        oninput={(e) => typed(e.currentTarget.valueAsNumber)}
+        onblur={() => (emptied = false)}
+      />
+      {#if unit}<span class="unit">{unit}</span>{/if}
+    </span>
+    <button type="button" class="nego-soft" disabled={now >= max} onclick={() => move(1)} aria-label={$t('nego.v.more')}>+</button>
+  </div>
+  {#if bids.length > 1 || (changed && bids.length)}
+    <BidLine {bids} mine={now} {money} {projectId} onpick={set} />
+  {/if}
+</NegoField>
+
 <style>
-     .textinput {
-  position: relative;
-  width: 100%;
-  display: block;
-}
-
-.input {
-
-  border: none;
-  margin: 0;
-  padding: 10px 0;
-  outline: none;
-  border-bottom: solid 1px var(--mturk);
-  font-size: 15px;
-  margin-top: 12px;
-  width: 100%;
- color:  var(--barbi-pink);
-  -webkit-tap-highlight-color: transparent;
-  background: transparent;
-}
-
-
-.label {
-
-  font-size: 15px;
-  position: absolute;
-  inset-inline-start: 0;
-  top: 22px;
-  transition: 0.2s cubic-bezier(0, 0, 0.3, 1);
-  pointer-events: none;
-  color:var(--mturk);
-  user-select: none;
-}
-
-.line {
-  height: 2px;
-  background-color: #2196F3;
-  position: absolute;
-  transform: translateX(-50%);
-  left: 50%;
-  bottom: 0;
-  width: 0;
-  transition: 0.2s cubic-bezier(0, 0, 0.3, 1);
-}
-
-.input:focus ~ .line, .input:valid ~ .line {
-  width: 100%;
-}
-
-.input:focus ~ .label, .input:valid ~ .label {
-  font-size: 11px;
-  color: var(--barbi-pink);
-  top: 0;
-} 
+  .stepper {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+    max-width: 340px;
+  }
+  .stepper .nego-soft {
+    flex: none;
+    width: 48px;
+    min-height: 48px;
+    padding: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .stepper .nego-soft:disabled {
+    opacity: 0.4;
+  }
+  .box {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-radius: 11px;
+    background: var(--surface, #fff);
+    border: 1px solid var(--surface-line, rgba(0, 0, 0, 0.1));
+    color: var(--surface-muted, #6b6156);
+  }
+  .box:focus-within {
+    outline: 2px solid var(--surface-accent, #b80069);
+    border-color: transparent;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--surface-ink, #2b2620);
+    appearance: textfield;
+    -moz-appearance: textfield;
+  }
+  input::-webkit-inner-spin-button,
+  input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .box :global(.sign) {
+    font-size: 1.05rem;
+  }
+  .unit {
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
 </style>

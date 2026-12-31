@@ -27,7 +27,7 @@ export interface SubjectNotice {
 /** Decision kinds that change a field of the rikma — each has a label in `lev.list.decision`. */
 const FIELD_DECISIONS = new Set([
   'name', 'pubdes', 'prides', 'newFlink', 'newWlink', 'timtoM',
-  'vallueadd', 'vallueles', 'pic', 'codeLicense', 'address', 'look', 'playbook', 'plugin'
+  'vallueadd', 'vallueles', 'pic', 'codeLicense', 'nameKind', 'address', 'look', 'playbook', 'plugin'
 ]);
 
 type Rel = { data?: any } | null | undefined;
@@ -165,7 +165,7 @@ export function subjectNoticeFrom(
       const mash = one(e.mashabetahalich);
       return {
         ani: ANI_OF.maap,
-        sentence: said('notices.lev.wegets', username(mash?.users_permissions_user), {
+        sentence: said(!mash && e.quantityDelivered == null ? 'notices.lev.wegetsWaiting' : 'notices.lev.wegets', username(mash?.users_permissions_user), {
           item: txt(e.name) ?? txt(one(e.pmash)?.name) ?? txt(mash?.name) ?? someItem,
           rikma
         }),

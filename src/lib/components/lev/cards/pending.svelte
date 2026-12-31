@@ -13,7 +13,7 @@
   import { formatTime } from '../utils';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { isMobileOrTablet } from '$lib/utilities/device';
-  import NegotiationHistory from '../../ui/NegotiationHistory.svelte';
+  import ProposalVersions from '$lib/components/nego/ProposalVersions.svelte';
 
   // רכיבים מודרניים חדשים
   import CardHeader from './CardHeader.svelte';
@@ -435,19 +435,30 @@
         </div>
       {/if}
 
-      <!-- היסטוריית משא ומתן -->
-      <NegotiationHistory
+      <!-- כל הגרסאות: מי הציע מה, ומה השתנה -->
+      <ProposalVersions
+        kind="mission"
+        terms={{
+          name,
+          descrip,
+          notes: hearotMeyuchadot,
+          hours: noofhours,
+          perhour,
+          baseRate,
+          seats,
+          monthly: isKavua === true,
+          start: sqadualed,
+          end: dates,
+          place: location,
+          skills: skills?.data ?? skills,
+          roles: tafkidims?.data ?? tafkidims,
+          ways: workways?.data ?? workways,
+          acts: acts?.data ?? []
+        }}
+        rounds={negopendmissions}
+        votes={users}
+        {createdAt}
         {projectId}
-        {negopendmissions}
-        openmissionName={name}
-        {noofhours}
-        {perhour}
-        {baseRate}
-        howMeny={seats}
-        missionDetails={descrip}
-        {hearotMeyuchadot}
-        {acts}
-        {location}
       />
     </div>
   </div>

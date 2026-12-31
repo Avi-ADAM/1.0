@@ -186,6 +186,13 @@ export const qidsAccess = {
   'getPmashChatForum': { allow: ['user', 'serviceAdmin'] },
   'linkForumToPendm': { allow: ['serviceAdmin'] },
   'linkForumToPmash': { allow: ['serviceAdmin'] },
+  'getMaapChatForum': { allow: ['serviceAdmin'] },
+  'linkForumToMaap': { allow: ['serviceAdmin'] },
+  'deliveryRead': { allow: ['serviceAdmin'] },
+  'deliveryOthers': { allow: ['serviceAdmin'] },
+  'deliveryOpenNeed': { allow: ['serviceAdmin'] },
+  'deliveryUpdateNeed': { allow: ['serviceAdmin'] },
+  'deliveryCreateSpec': { allow: ['serviceAdmin'] },
   'getDecisionChatForum': { allow: ['user', 'serviceAdmin'] },
   'linkForumToDecision': { allow: ['serviceAdmin'] },
   '2cGetMoneyReceivers': { allow: ['user', 'serviceAdmin'] },
@@ -1104,6 +1111,8 @@ export const qidsAccess = {
   '317backfillResources': { allow: ['serviceAdmin'] },
   '318backfillProjects': { allow: ['serviceAdmin'] },
   '319backfillProducts': { allow: ['serviceAdmin'] },
+  // Read by the server before a cache lookup and by the backfill (§21).
+  '590rikmaNameKinds': { allow: ['serviceAdmin'] },
   // PLAN_MCP_TOOLS_V2 — read only by the MCP project tools, behind the MCP guard.
   '320mcpProjectDetails': { allow: ['serviceAdmin'] },
   '321mcpProjectStats': { allow: ['serviceAdmin'] },

@@ -145,9 +145,7 @@
   },
   "counter": {
     "title": "Proponer otras condiciones",
-    "intro": "Aquí no hay un «no». Propón otra tarifa, otro presupuesto u otro reparto del coste — y esa pasa a ser la versión sobre la mesa.",
-    "why": "Por qué así",
-    "clockNote": "Una contrapropuesta reinicia el reloj de respuesta."
+    "why": "Por qué así"
   },
   "pay": {
     "cardType": "Ciclo de beca por pagar",
@@ -188,7 +186,6 @@
     "cancel": "Cancelar",
     "sending": "Enviando…",
     "propose": "Enviar la propuesta",
-    "sendCounter": "Enviar contracondiciones",
     "approve": "Aprobar",
     "approving": "Aprobando…",
     "negotiate": "Proponer distinto",
@@ -359,5 +356,8 @@
     "bodyWindow": "{{hours}} horas aprobadas superan el tope ({{count}}). Si no se pagan ahora no se borran: quedan abiertas para que lo decidáis entre los dos.",
     "receivedWindow": "También me las pagaron",
     "confirmReceivedWindow": "¿Confirmar que recibiste {{count}} de {{name}}: todo el ciclo, incluidas las horas por encima del tope?"
+  },
+  "nego": {
+    "share": "Qué parte del coste asume quien recibe"
   }
 }

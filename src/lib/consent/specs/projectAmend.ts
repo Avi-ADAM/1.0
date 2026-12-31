@@ -16,6 +16,7 @@
 import type { ConsentSpec } from '$lib/server/actions/types';
 import { compareIds } from '$lib/consent/ids';
 import { normalizeLicenseChange, effectiveLicense } from '$lib/codeLicense/codeLicense';
+import { isNameKindChoice, nameKindChoice, storedNameKind, type NameKind } from '$lib/projectDetails/nameKind';
 
 // APPEND ONLY: a setting mismatch in the shadow telemetry carries a path's
 // index here (settingsShadow.ts, scripts/space-shadow-report.mjs).
@@ -35,7 +36,8 @@ export const AMEND_PATHS = [
   'codeLicense', // { license, openYears }
   'values', // the WHOLE set after the change, ids sorted by code units
   'address', // the slug that was applied
-  'look' // the look that was applied (null = the classic page)
+  'look', // the look that was applied (null = the classic page)
+  'nameKind' // 'brand' | 'descriptive' (null = the translation engine decides)
 ] as const;
 
 export type AmendPath = (typeof AMEND_PATHS)[number];
@@ -124,6 +126,8 @@ export function decisionToAmend(kind: unknown, a: DecisionAttrs, ctx: AmendConte
       const next = normalizeLicenseChange(a.newCodeLicense, a.newCodeLicenseYears);
       return next ? { path: 'codeLicense', value: { license: next.license, openYears: next.openYears } } : null;
     }
+    case 'nameKind':
+      return isNameKindChoice(a.newNameKind) ? { path: 'nameKind', value: storedNameKind(a.newNameKind) } : null;
     case 'vallueadd':
     case 'vallueles': {
       if (!ctx.currentValueIds) return null;
@@ -180,6 +184,8 @@ export function amendToStrapiWrite(
         vars: { id: projectId, codeLicense: v.license, codeLicenseOpenYears: v.openYears, codeLicenseSince: nowIso }
       };
     }
+    case 'nameKind':
+      return { qid: 'updateProjectDetails', vars: { id: projectId, nameKind: amend.value } };
     case 'pic':
       return { qid: '43updateProfilePic', vars: { projectId, imageId: amend.value } };
     default:
@@ -200,6 +206,8 @@ export function directEditAmends(
     valueIds?: unknown[];
     picId?: unknown;
     license?: { license: string; openYears: number | null } | null;
+    /** Only when it changed; null is a value ("the site decides"). */
+    nameKind?: NameKind;
   }
 ): Amend[] {
   const out: Amend[] = [];
@@ -219,6 +227,7 @@ export function directEditAmends(
   }
   if (after.picId != null && after.picId !== '') out.push({ path: 'pic', value: String(after.picId) });
   if (after.license) out.push({ path: 'codeLicense', value: { ...after.license } });
+  if (after.nameKind !== undefined) out.push({ path: 'nameKind', value: after.nameKind });
   return out;
 }
 
@@ -394,5 +403,6 @@ export function settingsFromProjectAttrs(attrs: DecisionAttrs): Map<AmendPath, A
   out.set('values', sortedIds(relIds(attrs.vallues)));
   if (amendText(attrs.slug)) out.set('address', amendText(attrs.slug));
   out.set('look', (attrs.look ?? null) as AmendValue);
+  out.set('nameKind', storedNameKind(nameKindChoice(attrs.nameKind)));
   return out;
 }

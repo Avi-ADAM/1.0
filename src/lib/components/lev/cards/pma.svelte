@@ -17,6 +17,7 @@
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
   import LocationView from '$lib/components/location/LocationView.svelte';
   import { getProjectData } from '$lib/stores/projectStore';
+  import ProposalVersions from '$lib/components/nego/ProposalVersions.svelte';
 
   /**
    * @typedef {Object} Props
@@ -59,6 +60,8 @@
    * @property {any} [cycleSize]
    * @property {any} [location]
    * @property {any} [projectId]
+   * @property {string|null} [createdAt]
+   * @property {any} [linkto]
    */
 
   /** @type {Props} */
@@ -87,6 +90,8 @@
     already = $bindable(),
     allr = false,
     nego_mashes = [],
+    createdAt = null,
+    linkto = null,
     timeGramaDate,
     location = null,
     onHover,
@@ -101,24 +106,14 @@
     projectId,
     onProj
   } = $props();
-  console.log(recurring, recurringNoEnd, pricePerUnit, '1');
   let user_1s = $derived.by(() => {
     return getProjectData(projectId, 'us') || [];
-  });
-  $effect(() => {
-    console.log('Nego Mashes:', timeGramaDate);
   });
 
   // Was a per-card setInterval(1000) restarted from an $effect; now it reads the
   // one shared clock. `secondsLeft` clamps at zero exactly as the old
   // `calculateTimeLeft` loop did once the timegrama passed.
   let timeLeft = $derived(secondsLeft(timeGramaDate));
-
-  const previousOffer =
-    nego_mashes && nego_mashes.length > 0
-      ? nego_mashes[nego_mashes.length - 1]?.attributes
-      : null;
-  const hasUpdatedOffer = previousOffer !== null;
 
   function formatTimeLeft(seconds) {
     if (seconds <= 0) return '00:00:00';
@@ -127,122 +122,6 @@
     const secs = seconds % 60;
     return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   }
-
-  function getChanges() {
-    if (!previousOffer) return [];
-    const changes = [];
-    if (name && previousOffer.name && previousOffer.name !== name) {
-      changes.push({
-        type: 'name',
-        old: previousOffer.name,
-        new: name,
-        label: $t('common.name')
-      });
-    }
-    if (descrip && previousOffer.descrip && previousOffer.descrip !== descrip) {
-      changes.push({
-        type: 'descrip',
-        old: previousOffer.descrip,
-        new: descrip,
-        label: $t('common.description')
-      });
-    }
-    if (price && previousOffer.price && previousOffer.price !== price) {
-      changes.push({
-        type: 'price',
-        old: previousOffer.price,
-        new: price,
-        label: $t('lev.cards.pma.price')
-      });
-    }
-    if (easy && previousOffer.easy && previousOffer.easy !== easy) {
-      changes.push({
-        type: 'easy',
-        old: previousOffer.easy,
-        new: easy,
-        label: $t('lev.cards.pma.offeredValue')
-      });
-    }
-    if (hm && previousOffer.hm && previousOffer.hm !== hm) {
-      changes.push({
-        type: 'hm',
-        old: previousOffer.hm,
-        new: hm,
-        label: $t('mash.noof')
-      });
-    }
-    const prevLoc = Array.isArray(previousOffer.location)
-      ? previousOffer.location[0]
-      : previousOffer.location;
-    const prevLocSummary = locationSummary(prevLoc);
-    const currLocSummary = locationSummary(location);
-    if ((prevLoc || location) && prevLocSummary !== currLocSummary) {
-      changes.push({
-        type: 'location',
-        old: prevLocSummary,
-        new: currLocSummary,
-        label: $t('common.labels.location')
-      });
-    }
-    // Recurring expense toggled (one-time ↔ recurring). recurring is a boolean,
-    // so it can't go through the truthy guards above — compare explicitly, and
-    // only when the snapshot actually carried a recurring value.
-    if (
-      previousOffer.recurring != null &&
-      Boolean(previousOffer.recurring) !== Boolean(recurring)
-    ) {
-      const recurLabel = $t('lev.cards.resourcePeriod.recurring');
-      const oneTimeLabel = $t('lev.cards.hachlata.oneTime');
-      changes.push({
-        type: 'recurring',
-        old: previousOffer.recurring ? recurLabel : oneTimeLabel,
-        new: recurring ? recurLabel : oneTimeLabel,
-        label: $t('lev.cards.pma.billingType')
-      });
-    }
-    // Billing frequency (every N months/years) changed — only meaningful while
-    // the resource is recurring.
-    if (
-      recurring &&
-      previousOffer.cycleSize &&
-      Number(previousOffer.cycleSize) !== Number(cycleSize)
-    ) {
-      changes.push({
-        type: 'cycleSize',
-        old: cycleLabel(previousOffer.cycleSize),
-        new: cycleLabel(cycleSize),
-        label: $t('lev.cards.pma.frequency')
-      });
-    }
-    return changes;
-  }
-
-  // Human label for a billing frequency ("Every month" / "Every 3 months", or years).
-  function cycleLabel(n) {
-    const num = Number(n) || 1;
-    if (kindOf === 'yearly') {
-      return num === 1
-        ? $t('lev.cards.pma.everyYear')
-        : $t('lev.cards.pma.everyYears', { count: num });
-    }
-    return num === 1
-      ? $t('lev.cards.pma.everyMonth')
-      : $t('lev.cards.pma.everyMonths', { count: num });
-  }
-
-  function locationSummary(loc) {
-    if (!loc) return '—';
-    if (loc.location_mode === 'online') return $t('nego.conf.online');
-    const hasPoint = Number.isFinite(loc.lat) && Number.isFinite(loc.lng);
-    if (hasPoint) {
-      const hint = loc.location_hint?.trim();
-      const r = loc.radius || 15;
-      return `${hint ? hint + ' · ' : ''}${r} ${$t('nego.conf.km')}`;
-    }
-    return loc.location_hint?.trim() || '—';
-  }
-
-  let changes = $derived(getChanges());
 
   function isValidDate(d) {
     if (d == null || d === 'undefined' || d === 'null' || d === '') return false;
@@ -277,11 +156,6 @@
       recurring ||
       isTimed(kindOf)
   );
-
-  function stripHtml(html) {
-    if (!html) return '';
-    return String(html).replace(/(<([^>]+)>)/gi, '');
-  }
 
   function hover(x) {
     onHover?.({ x: x });
@@ -341,7 +215,7 @@
   <CardHeader
     logoSrc={src}
     {projectName}
-    cardType={hasUpdatedOffer
+    cardType={nego_mashes?.length
       ? $t('lev.cards.pma.updatedOffer')
       : recurring
         ? $t('lev.cards.pma.recurringHead')
@@ -666,73 +540,29 @@
       </div>
     </div>
 
-    <!-- תיבת שינויים - הצעות מתוקנות -->
-    {#if hasUpdatedOffer}
-      <div
-        class="p-4 bg-blue-50 dark:bg-blue-900/20 border-s-4 border-blue-400 dark:border-blue-500 rounded-xl"
-      >
-        <h3
-          class="text-base font-bold text-blue-800 dark:text-blue-300 mb-3 flex items-center gap-2"
-        >
-          <svg
-            class="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-            ><path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-            ></path></svg
-          >
-          {$t('lev.cards.pma.activeUpdatedOffer')}
-        </h3>
-        {#if changes.length > 0}
-          <div class="text-sm text-blue-800 dark:text-blue-200">
-            <strong class="block mb-2 text-blue-900 dark:text-blue-100"
-              >{$t('lev.cards.pma.changesMade')}</strong
-            >
-            <ul class="space-y-2 ms-1">
-              {#each changes as change}
-                {@const oldText =
-                  change.type === 'descrip'
-                    ? stripHtml(change.old)
-                    : change.old?.toString()}
-                {@const newText =
-                  change.type === 'descrip'
-                    ? stripHtml(change.new)
-                    : (change.new?.toString() ?? '')}
-                <li
-                  class="flex items-center gap-3 bg-white/60 dark:bg-gray-800/60 p-2 rounded-lg"
-                >
-                  <span class="font-bold min-w-[60px]">{change.label}:</span>
-                  <span
-                    class="text-gray-500 dark:text-gray-400 line-through text-xs max-w-[120px] truncate"
-                    title={oldText}
-                  >
-                    {oldText}
-                  </span>
-                  <span class="text-blue-500 dark:text-blue-400 font-bold"
-                    >{$isRtl ? '←' : '→'}</span
-                  >
-                  <span
-                    class="text-green-600 dark:text-green-400 font-bold max-w-[120px] truncate"
-                    title={newText}
-                  >
-                    {newText}
-                  </span>
-                </li>
-              {/each}
-            </ul>
-          </div>
-        {:else}
-          <div class="text-sm text-blue-700 dark:text-blue-300">
-            {$t('lev.cards.pma.pleaseReview')}
-          </div>
-        {/if}
-      </div>
-    {/if}
+    <!-- כל הגרסאות: מי הציע מה, ומה השתנה -->
+    <ProposalVersions
+      kind="resource"
+      terms={{
+        name,
+        descrip,
+        notes: hearotMeyuchadot,
+        link: linkto,
+        kindOf,
+        units: hm,
+        price,
+        easy,
+        recurring: recurring === true,
+        cycleSize,
+        start: sqadualed,
+        end: sqadualedf,
+        place: location
+      }}
+      rounds={nego_mashes}
+      votes={users}
+      {createdAt}
+      {projectId}
+    />
   </div>
 
   <!-- סטטוס הצבעות -->

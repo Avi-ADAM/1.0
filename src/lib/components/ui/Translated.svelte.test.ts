@@ -20,7 +20,7 @@ vi.mock('$lib/translations', () => ({
 
 import Translated from './Translated.svelte';
 import { autoTranslate, showOriginals } from '$lib/stores/autoTranslate.js';
-import { hashSource } from '$lib/translation/normalize.js';
+import { hashFor, hashSource } from '$lib/translation/normalize.js';
 
 const SOURCE = 'פיתוח אתר הזמנות למרפאה קהילתית';
 const ENGLISH = 'Development of a booking site for a community clinic';
@@ -139,5 +139,41 @@ describe('Translated — with a translation', () => {
             props: { text: SOURCE, translations: payload(), showNote: false }
         });
         expect(container.textContent?.trim()).toBe(ENGLISH);
+    });
+});
+
+describe('Translated — a brand (§21)', () => {
+    const BRAND = 'Event by Click';
+    const SOUND = 'איוונט ביי קליק';
+    const brand = (text = SOUND) => ({
+        locale: 'he' as const,
+        misses: [],
+        hits: {
+            [hashFor(BRAND, 'name')]: {
+                text,
+                srcLang: 'en' as const,
+                mode: 'transliterate' as const,
+                engine: 'gemini' as const,
+                quality: 'machine' as const
+            }
+        }
+    });
+
+    it('shows the original as the text and the sound small beside it, with no note', () => {
+        const { container } = render(Translated, { props: { text: BRAND, translations: brand() } });
+        expect(container.textContent?.trim()).toBe(`${BRAND} ${SOUND}`);
+        expect(container.querySelector('small')?.textContent).toBe(SOUND);
+        expect(container.querySelector('button')).toBeNull();
+    });
+
+    it('adds nothing when the engine kept the name as written', () => {
+        const { container } = render(Translated, { props: { text: BRAND, translations: brand(BRAND) } });
+        expect(container.querySelector('small')).toBeNull();
+    });
+
+    it('drops the sound for a reader who asked for originals', () => {
+        showOriginals.set(true);
+        const { container } = render(Translated, { props: { text: BRAND, translations: brand() } });
+        expect(container.textContent?.trim()).toBe(BRAND);
     });
 });

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { collect, collectFromEntity, collectFromList, hashesOf } from './collect.js';
-import { hashSource } from './normalize.js';
+import { hashFor, hashSource } from './normalize.js';
 
 describe('collectFromEntity', () => {
     it('reads a raw Strapi entity — { id, attributes }', () => {
@@ -87,8 +87,9 @@ describe('collect', () => {
             ],
             openMission: [{ id: '9', attributes: { name: 'רקמת פיתוח' } }]
         });
-        expect(got).toHaveLength(1);
-        expect(got[0].hash).toBe(hashSource('רקמת פיתוח'));
+        // One for the name, however many cards show it, and one for the same
+        // words as a mission's title: a name may turn out to be a brand (§21).
+        expect(got.map((s) => s.hash)).toEqual([hashFor('רקמת פיתוח', 'name'), hashSource('רקמת פיתוח')]);
     });
 
     it('collects across kinds', () => {

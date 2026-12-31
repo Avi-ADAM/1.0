@@ -769,7 +769,7 @@
           {$t('offerings.compose.cancel')}
         </button>
       {/if}
-      <Button text={saveText} onClick={handleSubmit} {loading} {success} {error} disabled={!!product && !dirty} />
+      <Button class="pf-save" text={saveText} onClick={handleSubmit} {loading} {success} {error} disabled={!!product && !dirty} />
     </div>
   </div>
 {/snippet}
@@ -828,7 +828,7 @@
       <a
         href="#{s.id}"
         class="flex min-h-10 flex-none items-center gap-1.5 rounded-xl px-3 text-sm font-bold {s.done
-          ? 'bg-[#1f9d6b] text-white'
+          ? 'bg-[#157350] text-white'
           : 'bg-white/10 text-[#f4ecd6]'}"
       >
         {s.done ? '✓' : s.n}
@@ -905,7 +905,7 @@
       <div id="pf-s2" class="scroll-mt-16">
         <FormSection step={2} title={$t('shopEditor.form.step2Title')} subtitle={$t('shopEditor.form.step2Sub')}>
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={$t('shopEditor.form.step2Title')}>
-            <button type="button" role="radio" aria-checked={isCost} disabled={!!product} class="{choice(isCost)} disabled:cursor-default" onclick={() => (pricing = 'cost')}>
+            <button type="button" role="radio" aria-checked={isCost} disabled={!!product} class="{choice(isCost)} disabled:cursor-default disabled:opacity-100" onclick={() => (pricing = 'cost')}>
               <span class="flex items-center gap-2 text-base font-extrabold text-[#2a1420]">
                 <Calculator size={18} class="text-[#c8155f]" aria-hidden="true" />
                 {$t('shopEditor.form.byCost')}
@@ -913,7 +913,7 @@
               </span>
               <span class="text-sm text-[#6b5560]">{$t('shopEditor.form.byCostSub')}</span>
             </button>
-            <button type="button" role="radio" aria-checked={!isCost} disabled={!!product} class="{choice(!isCost)} disabled:cursor-default" onclick={() => (pricing = 'fixed')}>
+            <button type="button" role="radio" aria-checked={!isCost} disabled={!!product} class="{choice(!isCost)} disabled:cursor-default disabled:opacity-100" onclick={() => (pricing = 'fixed')}>
               <span class="flex items-center gap-2 text-base font-extrabold text-[#2a1420]">
                 <Tag size={18} class="text-[#c8155f]" aria-hidden="true" />
                 {$t('shopEditor.form.fixed')}
@@ -966,7 +966,7 @@
               <p class="m-0 rounded-xl bg-[#fdf9ea] px-3 py-2 text-sm text-[#6b5560]">{$t('shopEditor.form.marginNote', { pct: product.marginPct })}</p>
             {/if}
             {#if !isCost}
-              <label class="flex items-start gap-2.5 text-[#2a1420] {quoteLocked ? 'opacity-70' : 'cursor-pointer'}">
+              <label class="flex items-start gap-2.5 text-[#2a1420] {quoteLocked ? 'opacity-90' : 'cursor-pointer'}">
                 <input type="checkbox" class="mt-1 h-4 w-4 accent-[#c8155f]" bind:checked={byQuote} disabled={quoteLocked} />
                 <span class="flex flex-col gap-0.5">
                   <strong class="text-sm">{$t('offerings.compose.byQuote')}</strong>
@@ -1088,7 +1088,7 @@
               </div>
             </div>
           {/if}
-          <label class="flex items-center gap-2.5 text-sm text-[#2a1420] {product ? 'opacity-70' : 'cursor-pointer'}">
+          <label class="flex items-center gap-2.5 text-sm text-[#2a1420] {product ? 'opacity-90' : 'cursor-pointer'}">
             <input type="checkbox" class="h-4 w-4 accent-[#c8155f]" bind:checked={oneForeProject} disabled={!!product} />
             {$t('offerings.compose.oneForeProject')}
             {#if product}<small class="text-xs text-[#6b5560]">· {$t('shopEditor.form.fixedAtCreate')}</small>{/if}
@@ -1288,7 +1288,7 @@
       <strong class="block truncate text-xl font-extrabold text-[#c8155f]" dir="auto">{totalText}</strong>
       <span class="block truncate text-xs text-[#6b5560]" dir="auto">{formulaText}</span>
     </div>
-    <Button text={saveText} onClick={handleSubmit} {loading} {success} {error} disabled={!!product && !dirty} />
+    <Button class="pf-save" text={saveText} onClick={handleSubmit} {loading} {success} {error} disabled={!!product && !dirty} />
   </div>
 </div>
 
@@ -1305,6 +1305,24 @@
     --sh-gold-line: rgba(122, 90, 12, 0.3);
     --sh-accent: #c8155f;
     --sh-accent-ink: #c8155f;
+  }
+  /* The recipe panel is dark by day too, so the business theme's daytime ink reads
+     dark on dark in it: there it takes that theme's night values (app.postcss). */
+  :global(html.business:not(.dark) .pf-bom) {
+    --bg: #0b1220;
+    --text: #e8eef7;
+    --tm: #a3b3c9;
+    --border: rgb(255 255 255 / 0.12);
+    --gold-l: #93c5fd;
+    --pink-l: #60a5fa;
+  }
+  /* Nothing to save yet: the gradient label washes out once dimmed, so it turns to plain ink. */
+  :global(.pf-save.pf-save:disabled) {
+    opacity: 0.75;
+  }
+  :global(.pf-save.pf-save:disabled h2) {
+    color: #2a1420;
+    background-image: none;
   }
   :global(.pf-remove) {
     align-self: flex-start;

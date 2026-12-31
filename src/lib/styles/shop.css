@@ -58,27 +58,32 @@ html.dark .shop-ui {
 .shop-ui *::after {
   box-sizing: border-box;
 }
-.shop-ui :where(h1, h2, h3, p) {
+/* Defaults for bare elements, and only that: a class on the element always wins.
+   Two element names (0,0,2) — above app.postcss's own `h1, h2, p`, below any
+   class. Written as `.shop-ui :where(h1)` it tied with a utility and, loading
+   later, beat it: the product form's `text-white` name came out dark on its
+   dark ground, and its cream cards' headings light on white at night. */
+html :where(.shop-ui) :is(h1, h2, h3, p) {
   margin: 0;
 }
-.shop-ui :where(h1, h2, h3) {
+html :where(.shop-ui) :is(h1, h2, h3) {
   color: var(--sh-ink);
 }
-.shop-ui :where(p) {
+html :where(.shop-ui) p {
   color: var(--sh-muted);
 }
-.shop-ui :where(a) {
+html :where(.shop-ui) a {
   color: var(--sh-gold);
   text-decoration: none;
 }
-.shop-ui :where(a:hover) {
+html :where(.shop-ui) a:where(:hover) {
   color: var(--sh-accent-ink);
 }
-.shop-ui :where(button) {
+html :where(.shop-ui) button {
   font: inherit;
   cursor: pointer;
 }
-.shop-ui :where(button:disabled) {
+html :where(.shop-ui) button:where(:disabled) {
   cursor: default;
   opacity: 0.55;
 }

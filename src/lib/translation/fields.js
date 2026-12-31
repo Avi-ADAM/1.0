@@ -15,8 +15,8 @@
  * rather than re-parsing it, which is the only way a manifest and its checker
  * cannot drift. App code gets the same types through JSDoc.
  *
- * @typedef {import('./types.js').TranslationMode} TranslationMode
- * @typedef {{ mode: TranslationMode, max: number, note?: string }} FieldSpec
+ * @typedef {import('./types.js').RequestMode} RequestMode
+ * @typedef {{ mode: RequestMode, max: number, note?: string }} FieldSpec
  * @typedef {{ entity: string, fields: Record<string, FieldSpec> }} EntitySpec
  */
 
@@ -33,11 +33,10 @@ export const TRANSLATABLE = {
     project: {
         entity: 'Project',
         fields: {
-            // §4.3 open question 1: translated as prose, not treated as a brand.
-            // On this site a projectName is usually descriptive Hebrew
-            // ("רקמת פיתוח קהילתי"), not a trademark. A per-project
-            // `nameIsBrand` override is deferred, deliberately.
-            projectName: { mode: 'translate', max: 120 },
+            // Brand or description, name by name (§21): "Event by Click" stays
+            // as written with its sound beside it, "רקמת פיתוח קהילתי" is
+            // translated. The engine says which when it fills the row.
+            projectName: { mode: 'name', max: 120 },
             publicDescription: { mode: 'translate', max: 1200 }
             // githublink / twiterlink / linkToWebsite / city: never. A URL has
             // no language, and Project.city is an address, not prose.
@@ -215,7 +214,7 @@ export function fieldSpec(entityKey, field) {
  * Flat `[{ entityKey, entity, field, ...spec }]` — what the checker asserts
  * against the generated schema and what the backfill walker enumerates.
  *
- * @returns {Array<{ entityKey: string, entity: string, field: string, mode: TranslationMode, max: number }>}
+ * @returns {Array<{ entityKey: string, entity: string, field: string, mode: RequestMode, max: number }>}
  */
 export function flatFields() {
     const out = [];

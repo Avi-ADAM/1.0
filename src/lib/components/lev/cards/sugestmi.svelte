@@ -2,7 +2,6 @@
   import ValueNotice from '$lib/components/valueNotice/ValueNotice.svelte';
   import Tile from '$lib/celim/tile.svelte';
   import Chaticon from '$lib/celim/chaticon.svelte';
-  import { lang } from '$lib/stores/lang.js';
   import { t, isRtl } from '$lib/translations';
   import Lowbtn from '$lib/celim/lowbtn.svelte';
   import Lev from '$lib/celim/lev.svelte';
@@ -18,7 +17,8 @@
   import MissionStipendOffer from '$lib/components/stipend/MissionStipendOffer.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import RiskPart from '$lib/components/money/RiskPart.svelte';
-  import { baseAfterRound } from '$lib/missions/riskRate';
+  import ProposalVersions from '$lib/components/nego/ProposalVersions.svelte';
+  import { page } from '$app/state';
 
   /**
    * @typedef {Object} Props
@@ -72,6 +72,9 @@
     onAccept,
     myRoundProposedBy = null, // 'project' → rikma countered my application (B2)
     myRound = null, // latest round terms on my application (my own / rikma counter)
+    myRounds = [], // every round of it
+    myAskUsers = [], // the votes on it
+    location = null,
     onProject,
     onTochat,
     noOfusers,
@@ -160,124 +163,31 @@
       <CandidacyStatus {candidacy} />
     {/if}
     <!-- ההצעה שלי — מוצגת כשהגשתי התאמה אישית (סבב מו"מ על המועמדות שלי) -->
-    {#if myRound}
-      {@const byCandidate = myRound.proposedBy !== 'project'}
-      {@const roundDate = myRound.createdAt
-        ? new Date(myRound.createdAt)
-        : null}
-      {@const descChanged =
-        myRound.descrip && myRound.descrip !== missionDetails}
-      {@const notesChanged =
-        myRound.hearotMeyuchadot &&
-        myRound.hearotMeyuchadot !== hearotMeyuchadot}
-      {@const hoursChanged =
-        (myRound.noofhours != null && myRound.noofhours !== noOfHours) ||
-        (myRound.perhour != null && myRound.perhour !== perhour)}
-      <div
-        class="rounded-xl border-2 p-3 space-y-2 {byCandidate
-          ? 'border-barbi bg-barbi/5'
-          : 'border-gold bg-gold/5'}"
-      >
-        <div
-          class="font-bold text-sm flex items-center gap-2 {byCandidate
-            ? 'text-barbi'
-            : 'text-yellow-700 dark:text-yellow-400'}"
-        >
-          <span
-            class="px-2 py-0.5 rounded-full text-xs {byCandidate
-              ? 'bg-barbi/20'
-              : 'bg-gold/30'}"
-          >
-            {byCandidate
-              ? $t('nego.candidateRound')
-              : $t('nego.projectRound')}
-          </span>
-          {#if roundDate && !isNaN(roundDate.getTime())}
-            <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
-              {roundDate.toLocaleDateString($lang)}
-            </span>
-          {/if}
-        </div>
-        {#if myRound.noofhours != null || myRound.perhour != null || myRound.baseRate != null}
-          <div
-            class="flex flex-wrap items-center gap-2 text-sm font-bold text-gray-800 dark:text-gray-100"
-          >
-            <img
-              style="width:1.5rem;"
-              src="https://res.cloudinary.com/love1/image/upload/v1653148344/Crashing-Money_n6qaqj.svg"
-              alt=""
-            />
-            <span
-              class={byCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}
-            >
-              {(myRound.noofhours ?? noOfHours).toLocaleString()}
-              {$t('lev.cards.common.hours')}
-              × <Money amount={myRound.perhour ?? perhour} {projectId} />
-              = <Money amount={(myRound.noofhours ?? noOfHours) * (myRound.perhour ?? perhour)} {projectId} />
-            </span>
-            <RiskPart
-              perhour={myRound.perhour ?? perhour}
-              baseRate={baseAfterRound({ perhour, baseRate }, myRound)}
-              {projectId}
-              class="text-xs"
-            />
-            {#if hoursChanged}
-              <span class="text-xs text-gray-500 dark:text-gray-400">
-                ({$t('nego.rikmaReq')}: {noOfHours} × <Money amount={perhour} {projectId} /> = <Money amount={noOfHours * perhour} {projectId} />)
-              </span>
-            {/if}
-          </div>
-        {/if}
-        {#if myRound.name && myRound.name !== missionName}
-          <div class="text-xs text-gray-600 dark:text-gray-300">
-            <span class="font-medium">{$t('common.nameLabel')}:</span>
-            <span class="text-gray-400 line-through mx-1">{missionName}</span>
-            → <span class="font-semibold">{myRound.name}</span>
-          </div>
-        {/if}
-        {#if descChanged}
-          <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-            <div
-              class="font-semibold text-xs mb-1 {byCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}"
-            >
-              {$t('nego.updatedDescription')}
-            </div>
-            <div
-              class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed"
-            >
-              <RichText
-                outpot={myRound.descrip}
-                editable={false}
-                trans={true}
-              />
-            </div>
-          </div>
-        {/if}
-        {#if notesChanged}
-          <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-            <div
-              class="font-semibold text-xs mb-1 {byCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}"
-            >
-              {$t('nego.updatedNotes')}
-            </div>
-            <div
-              class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed"
-            >
-              <RichText
-                outpot={myRound.hearotMeyuchadot}
-                editable={false}
-                trans={true}
-              />
-            </div>
-          </div>
-        {/if}
-      </div>
+    {#if myRounds.length}
+      <ProposalVersions
+        kind="mission"
+        terms={{
+          name: missionName,
+          descrip: missionDetails,
+          notes: hearotMeyuchadot,
+          hours: noOfHours,
+          perhour,
+          baseRate,
+          seats: 1,
+          monthly: isMonthly === true,
+          start: sqadualed,
+          end: sqadualedf,
+          place: location,
+          skills: skills?.data ?? skills,
+          roles: role?.data ?? role,
+          ways: workways?.data ?? workways,
+          acts: acts?.data ?? []
+        }}
+        rounds={myRounds}
+        candidate={{ id: page.data.id }}
+        votes={myAskUsers}
+        {projectId}
+      />
     {/if}
 
     <!-- תאריכים -->

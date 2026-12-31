@@ -57,6 +57,8 @@
     "fiappAnon": "रिपोर्ट: रिक्मा “{{rikma}}” में “{{item}}” पूरा हुआ",
     "fiappHours": "रिक्मा “{{rikma}}” में “{{item}}” पर {{who}} की घंटों की रिपोर्ट",
     "fiappHoursAnon": "रिक्मा “{{rikma}}” में “{{item}}” पर घंटों की रिपोर्ट",
+    "wegetsWaiting": "रिक्मा “{{rikma}}” में {{who}} से “{{item}}” की प्रतीक्षा है",
+    "wegetsWaitingAnon": "रिक्मा “{{rikma}}” में “{{item}}” की प्रतीक्षा है",
     "wegets": "{{who}} की रिपोर्ट: “{{item}}” रिक्मा “{{rikma}}” को सौंपा गया",
     "wegetsAnon": "रिपोर्ट: “{{item}}” रिक्मा “{{rikma}}” को सौंपा गया",
     "wishoffer": "इच्छा “{{wish}}” में “{{item}}” के लिए {{who}} का प्रस्ताव",

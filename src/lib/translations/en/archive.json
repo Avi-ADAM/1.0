@@ -59,8 +59,6 @@
   "nego": {
     "title": "Propose a different version",
     "modeQuestion": "What are you proposing?",
-    "modeKeep": "Keep it, with changes",
-    "modeArchive": "Remove it, on other terms",
     "name": "Name",
     "descrip": "Description",
     "hm": "Hours / quantity",
@@ -71,14 +69,16 @@
     "whyPlaceholder": "What leads you to this proposal",
     "was": "was: {{value}}",
     "hoursQuestion": "What happens to the accrued hours?",
-    "submit": "Send proposal",
     "cancel": "Cancel",
     "sending": "Sending…",
-    "clockReset": "Sending resets the decision clock",
     "kindOf": "Kind",
     "howMany": "People needed",
     "shiftsMin": "Minimum shifts per cycle",
-    "shiftsMax": "Maximum shifts per cycle"
+    "shiftsMax": "Maximum shifts per cycle",
+    "outcome": "What happens to it",
+    "stays": "It stays in the rikma",
+    "leaves": "It leaves the rikma",
+    "frees": "The commitment ends and the need opens again"
   },
   "toast": {
     "approved": "You signed the version on the table",

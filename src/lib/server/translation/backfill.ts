@@ -29,7 +29,7 @@
  *    get come first; the walk is what fills everything else (§15.3.3).
  */
 
-import { hashSource } from '$lib/translation/normalize.js';
+import { asRequestMode, hashFor } from '$lib/translation/normalize.js';
 import { detectLang } from '$lib/translation/detect.js';
 import { CACHE_LOCALES, isCacheLocale } from '$lib/translation/storable.js';
 import { activeSources, stringsForNode, type BackfillSource } from './backfillSources.js';
@@ -37,8 +37,9 @@ import type { Governor } from './governor.js';
 import { TranslateEngineError, type TranslateEngine } from './gemini.js';
 import { fillTranslations, type FillInput } from './fill.js';
 import type { DemandEntry } from './demand.js';
+import { applyNameKinds, type NameKinds } from './nameKinds.js';
 import type { SurfaceKey } from './config.js';
-import type { Locale, TranslatableString, TranslationMode } from '$lib/translation/types.js';
+import type { Locale, RequestMode, TranslatableString } from '$lib/translation/types.js';
 import type { CacheRowInput } from '$lib/server/actions/configs/cacheTranslations.js';
 
 /** Retryable engine failures in a row before a run gives up for the day. */
@@ -55,7 +56,7 @@ export const HASHES_PER_CHECK = 200;
 export interface Candidate {
     hash: string;
     source: string;
-    mode: TranslationMode;
+    mode: RequestMode;
     /** `openMission.descrip` — stored as `firstSeenOn`, never part of a key. */
     path?: string;
     /** Sum of guest asks from the demand log. 0 for a string only the walk found. */
@@ -102,6 +103,8 @@ export interface BackfillOptions {
     state: BackfillState;
     /** Outstanding guest misses, most-wanted first. */
     demand?: DemandEntry[];
+    /** What rikmas said about their own names, so the rows bought are the ones a page looks up (§21). */
+    nameKinds?: NameKinds;
     /** Max engine requests this run may make, on top of whatever the governor allows. */
     budget?: number;
     /** Source strings per engine request. */
@@ -174,6 +177,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
         enabled,
         state,
         demand = [],
+        nameKinds = new Map(),
         budget = Infinity,
         batch = 25,
         pageSize = 200,
@@ -213,7 +217,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     const queue = new Map<string, Candidate>();
 
     for (const entry of demand) {
-        const hash = entry?.hash || (entry?.source ? hashSource(entry.source) : '');
+        const hash = entry?.hash || (entry?.source ? hashFor(entry.source, asRequestMode(entry.mode)) : '');
         if (!hash || !entry?.source) continue;
         const existing = queue.get(hash);
         if (existing) {
@@ -223,7 +227,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
         queue.set(hash, {
             hash,
             source: entry.source,
-            mode: entry.mode === 'transliterate' ? 'transliterate' : 'translate',
+            mode: asRequestMode(entry.mode),
             path: entry.path,
             demand: entry.count ?? 1
         });
@@ -251,7 +255,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
 
         for (const node of rows) {
             report.walked++;
-            for (const s of stringsForNode(source, node, enabled)) {
+            for (const s of applyNameKinds(stringsForNode(source, node, enabled), nameKinds)) {
                 if (queue.has(s.hash)) continue;
                 queue.set(s.hash, {
                     hash: s.hash,

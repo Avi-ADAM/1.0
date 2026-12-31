@@ -95,7 +95,7 @@ export function summarize(rows) {
 const AMEND_PATHS = [
   'name', 'publicDescription', 'descripFor', 'links/website', 'links/facebook', 'links/github',
   'links/discord', 'links/drive', 'links/twitter', 'links/whatsapp', 'restime', 'pic', 'codeLicense',
-  'values', 'address', 'look'
+  'values', 'address', 'look', 'nameKind'
 ];
 
 function verdict(s) {

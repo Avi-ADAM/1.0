@@ -35,7 +35,10 @@
    * permission ever goes away this aborts before mutating anything and the
    * clock stays open rather than losing the month.
    */
-  import { strapiClient as strapi } from '$lib/server/actions';
+  import { strapiClient as strapi, serverNotifier } from '$lib/server/actions';
+  import { execFromAdmin } from '$lib/server/archive/exec.js';
+  import { matureDelivery } from '$lib/server/resources/delivery';
+  import { asMatured, deliveryDeps, settledNotice } from '$lib/server/resources/deliveryNotices';
   import { settleCycleMaap } from '$lib/server/recurring/settleCycleMaap';
   import { SendToAdmin } from '$lib/server/sendToAdmin.js';
   // Server-only secret — this module is imported only by timegrama/+server.js.
@@ -62,6 +65,21 @@
     return v == null ? null : String(v);
   };
 
+  /**
+   * A one-off resource (`$lib/resources/delivery`): its clock starts only when somebody
+   * says what arrived, so what stands on the table was said out loud, and silence about
+   * it is consent. Settled by the same code as everyone's yes.
+   */
+  async function settleOneOff(id, taid, fetch) {
+    const context = { userId: '', jwt: '', lang: 'he', fetch };
+    const exec = execFromAdmin(SendToAdmin, env.ADMINMONTHER);
+    const done = await matureDelivery(deliveryDeps({ strapi, exec, notifier: serverNotifier, context }), String(id));
+    if (!done) return markDone(taid, `maap ${id}: nothing was reported as brought`);
+    console.log('[timegrama/maap] a one-off resource settled on silence', { maapId: id, then: done.outcome.then });
+    await tellMatured(asMatured(settledNotice(done.loaded, done.outcome, true)), fetch);
+    await markDone(taid, `maap ${id} settled on silence`);
+  }
+
   export async function Maap(id, taid, fetch) {
     try {
       const res = await strapi.execute('151getMaapForVote', { id: String(id) });
@@ -73,10 +91,8 @@
       // Already settled — by full consensus, or by an earlier run of this.
       if (attrs.archived === true) return markDone(taid, `maap ${id} already archived`);
 
-      // Only recurring cycle Maaps get a clock. Anything else here is a data
-      // shape this finalizer does not model, and never will settle on its own.
       const mash = attrs.mashabetahalich?.data;
-      if (!mash) return markDone(taid, `maap ${id} is not a recurring cycle`);
+      if (!mash) return await settleOneOff(id, taid, fetch);
 
       const mashAttrs = mash.attributes || {};
       const projectId = normId(mashAttrs.project);

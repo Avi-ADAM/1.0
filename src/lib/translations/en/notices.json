@@ -57,6 +57,8 @@
     "fiappAnon": "Report: \"{{item}}\" is done, in the rikma \"{{rikma}}\"",
     "fiappHours": "Hours report from {{who}} on \"{{item}}\", in the rikma \"{{rikma}}\"",
     "fiappHoursAnon": "Hours report on \"{{item}}\", in the rikma \"{{rikma}}\"",
+    "wegetsWaiting": "\"{{item}}\" is awaited from {{who}} in the rikma \"{{rikma}}\"",
+    "wegetsWaitingAnon": "\"{{item}}\" is awaited in the rikma \"{{rikma}}\"",
     "wegets": "Report from {{who}}: \"{{item}}\" delivered to the rikma \"{{rikma}}\"",
     "wegetsAnon": "Report: \"{{item}}\" delivered to the rikma \"{{rikma}}\"",
     "wishoffer": "Offer from {{who}} for \"{{item}}\" on the wish \"{{wish}}\"",

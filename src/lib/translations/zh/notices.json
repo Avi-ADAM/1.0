@@ -57,6 +57,8 @@
     "fiappAnon": "报告：里克玛“{{rikma}}”中的“{{item}}”已完成",
     "fiappHours": "{{who}} 就里克玛“{{rikma}}”中的“{{item}}”提交的小时报告",
     "fiappHoursAnon": "关于里克玛“{{rikma}}”中“{{item}}”的小时报告",
+    "wegetsWaiting": "里克玛“{{rikma}}”正在等待 {{who}} 交付“{{item}}”",
+    "wegetsWaitingAnon": "里克玛“{{rikma}}”正在等待“{{item}}”",
     "wegets": "{{who}} 报告：“{{item}}”已交付给里克玛“{{rikma}}”",
     "wegetsAnon": "报告：“{{item}}”已交付给里克玛“{{rikma}}”",
     "wishoffer": "{{who}} 就心愿“{{wish}}”中的“{{item}}”提供的报价",

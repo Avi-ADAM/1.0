@@ -1,33 +1,25 @@
 /**
- * Action Configuration: Vote on Resource Application (Maap)
+ * Action Configuration: Vote on a resource of a rikma (Maap/weget)
  *
- * Handles agree (YES) and decline (NO) votes on a resource application (Maap/weget).
+ * Two kinds of maap, one yes:
+ *  - a one-off resource on its way: a yes to the version of what arrived that is on the
+ *    table (`$lib/server/resources/delivery`). There is no "no": whoever saw something
+ *    else says what did arrive (`proposeDelivery`), and before the giver said they brought
+ *    it there is nothing to approve.
+ *  - a month of a recurring resource (`handleCycleMaapVote`).
  *
- * Server-authoritative logic:
- *  1. Fetches the Maap from DB — gets current vots array + all data needed for Rikmash creation
- *     (sp, open_mashaabim relations)
- *  2. Fetches project members to determine quorum
- *  3. Strips any existing vote by this user (handles vote changes cleanly)
- *  4. Appends the new vote
- *  5. On full YES (all members voted YES):
- *       → creates Rikmash + archives Maap + marks Sp.panui = false  (inline combined mutation)
- *     On NO vote:
- *       → saves updated vots (no archive — a single NO just logs disagreement)
- *
- * Client only needs to send: { askId, projectId, what, why? }
+ * Client only needs to send: { askId, projectId, what, why?, order? }
  */
 
 import { quorumIds } from '$lib/server/stake/quorum';
 import { noticeSubject } from '$lib/notices/links';
 import type { ActionConfig, ActionContext, ActionExecutionHandler } from '../types.js';
 import { voteIntent } from '../../notifications/intent.js';
-import { STRAPI_URL } from '$lib/server/strapiUrl.js';
-import { gqlString } from './actionUtils.js';
+import { ActionError } from '../errors.js';
 import { settleCycleMaap } from '$lib/server/recurring/settleCycleMaap';
 import { receiptValueOf } from '$lib/server/fulfillment/stock';
-import { applicationTerms, resourceValue } from '$lib/resources/value';
-import { bestEffort } from '$lib/server/resources/bookingStore.js';
-import { openGrantBooking } from '$lib/server/resources/grantBooking.js';
+import { signVersion } from '$lib/server/resources/delivery';
+import { deliveryDeps, settledNotice, tellDelivery } from '$lib/server/resources/deliveryNotices';
 import { execFromContext } from '$lib/server/archive/exec.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
@@ -225,7 +217,7 @@ async function handleCycleMaapVote(
   return { data: { askId, rikmashId, consensus: true, order: orderon, terms }, updateStrategy: { type: 'fullRefresh' } };
 }
 
-const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { strapi }) => {
+const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
   const { askId, projectId, what, why, amount } = params;
 
   const now = new Date();
@@ -252,218 +244,53 @@ const voteOnMaapHandler: ActionExecutionHandler = async (params, context, { stra
     });
   }
 
-  const sp = attrs.sp?.data;
-  const om = attrs.open_mashaabim?.data;
-
-  if (!sp) throw new Error(`Maap ${askId} has no associated Sp - cannot proceed`);
-  // om (open_mashaabim) is optional: some Maaps come from Pmash/Sherut flows and have no om.
-  // If present → full Rikmash with om data.
-  // If absent but sp present → Rikmash with Sp+Maap data only (no open_mashaabim link).
-
-  const spId: string = sp.id;
-
-  // Fields from Sp
-  const applicantId: string = String(sp.attributes?.users_permissions_user?.data?.id ?? '');
-
-  // What the resource is worth, on every vote and not only the last one: each yes is
-  // a yes on this number. om (open_mashaabim) is absent on a member's own proposal;
-  // its terms are then on the pmash the rikma voted on.
-  const pmashAttrs = attrs.pmash?.data?.attributes;
-  const omAttrs = om?.attributes ?? pmashAttrs ?? {};
-  const agreed = applicationTerms({ sp: sp.attributes, open: om?.attributes, pmash: pmashAttrs });
-  const kindOf: string = agreed.kindOf ?? 'total';
-  const hm: number = agreed.units;
-  const sqadualed: string | undefined = agreed.start ?? undefined;
-  const sqadualedf: string | undefined = agreed.end ?? undefined;
-  const agprice = agreed.price;
-  const total = resourceValue(agreed);
-  const terms = {
-    holder: applicantId,
-    value: total,
-    ...(kindOf === 'perUnit' ? { units: hm, price: agprice } : {})
-  };
-
-  // 2. Fetch project members for quorum
-  const projectRes = await strapi.execute('3projectJSONQue', { pid: projectId }, context.jwt, context.fetch);
-  const members = projectRes?.data?.project?.data?.attributes?.user_1s?.data ?? [];
-  // Partner rikmas' members sign this too (PLAN_RIKMA_AS_PARTNER §2.1).
-  const memberIds: string[] = await quorumIds(
-    execFromContext(context),
-    projectId,
-    members.map((m: any) => String(m.id)),
-    'maap',
-  );
-  if (!memberIds.includes(String(context.userId))) {
-    throw new Error('Only a signer of this rikma may vote on this resource application');
+  if (what !== true) {
+    throw new ActionError('VALIDATION_FAILED', 'What did not arrive as reported is answered with another version (proposeDelivery)');
   }
-  const totalMembers = memberIds.length;
-
-  // 3. Build updated vots array (deduplicated — strip any prior vote by this user)
-  const existingVots: any[] = attrs.vots ?? [];
-  const strUserId = String(context.userId);
-
-  const previousVotes = existingVots
-    .filter((v: any) => {
-      const uid =
-        v.users_permissions_user?.data?.id ??
-        v.users_permissions_user?.id ??
-        v.users_permissions_user;
-      return String(uid) !== strUserId;
-    })
-    .map(normalizeVote);
-
-  const newVote: Record<string, any> = {
-    what: Boolean(what),
-    users_permissions_user: strUserId,
-  };
-  if (why) newVote.why = why;
-
-  const allVots = [...previousVotes, newVote];
-
+  const deps = deliveryDeps({ strapi, exec: execFromContext(context), notifier, context });
+  const r = await signVersion(deps, {
+    maapId: String(askId),
+    projectId: String(projectId),
+    me: String(context.userId),
+    order: params.order,
+    why
+  });
+  if (r.outcome) {
+    // The books, the need and the card all moved — refresh everywhere.
+    void tellDelivery(notifier, context, r.loaded, settledNotice(r.loaded, r.outcome, false));
+    return {
+      data: {
+        askId,
+        rikmashId: r.outcome.rikmashId,
+        openMashaabimId: r.outcome.openMashaabimId,
+        consensus: true,
+        settledNotice: true,
+        order: r.order,
+        terms: r.terms
+      },
+      updateStrategy: { type: 'fullRefresh' }
+    };
+  }
   // Vote in Strapi-nested shape for the wegets store (processWeget recomputes counts).
-  const strapiVote: Record<string, any> = {
-    what: Boolean(what),
-    users_permissions_user: { data: { id: strUserId } },
-    ide: parseInt(strUserId, 10),
-    zman: now.toISOString(),
-  };
-  if (why) strapiVote.why = why;
-
-  // 4. Check YES consensus: all project members voted YES
-  if (what === true) {
-    const yesCount = allVots.filter(
-      (v) => v.what === true && memberIds.includes(String(v.users_permissions_user)),
-    ).length;
-
-    if (yesCount >= totalMembers && totalMembers > 0) {
-      // ── Full YES consensus: create Rikmash + archive Maap + mark Sp.panui=false ──────
-      // om (open_mashaabim) may be absent on Maaps created from Pmash/Sherut flows;
-      // in that case we fall back to Sp data + Maap name. No om = no open_mashaabim link.
-
-      const price: number = omAttrs.price ?? 0;
-      const spnot: string = omAttrs.spnot ?? '';
-      // Prefer om.name; fall back to the Maap's own name field
-      const missionBName: string = (omAttrs.name ?? attrs.name ?? '') as string;
-
-      const strapiUrl = STRAPI_URL;
-      const graphqlUrl = `${strapiUrl}/graphql`;
-      const headers = {
-        Authorization: `bearer ${context.jwt}`,
-        'Content-Type': 'application/json',
-      };
-
-      // Serialise vots for inline GraphQL
-      const votsStr = allVots
-        .map((v) => {
-          const parts = [`what:${v.what}`, `users_permissions_user:${parseInt(String(v.users_permissions_user), 10)}`];
-          if (v.why) parts.push(`why:${gqlString(v.why)}`);
-          return `{${parts.join(' ')}}`;
-        })
-        .join(',');
-
-      // Optional fragments — omit fields that have no data
-      const openMidFrag = om ? `open_mashaabim: "${om.id}",` : '';
-      const sqadualedFrag = sqadualed
-        ? `sqadualed: "${new Date(sqadualed).toISOString()}",`
-        : '';
-      // Rikmash uses "sqadualef" (end date field name, without trailing 'd')
-      const sqadualefFrag = sqadualedf
-        ? `sqadualef: "${new Date(sqadualedf).toISOString()}",`
-        : '';
-
-      const combinedMutation = `mutation {
-        createRikmash(data: {
-          publishedAt: "${now.toISOString()}",
-          total: ${total},
-          name: ${gqlString(missionBName)},
-          kindOf: ${kindOf},
-          price: ${price},
-          agprice: ${agprice},
-          project: "${projectId}",
-          hm: ${hm},
-          ${openMidFrag}
-          spnot: ${gqlString(spnot)},
-          maaps: ["${askId}"],
-          users_permissions_user: "${applicantId}",
-          sp: "${spId}",
-          ${sqadualedFrag}
-          ${sqadualefFrag}
-        }) { data { id } }
-
-        updateMaap(id: "${askId}", data: {
-          archived: true,
-          vots: [${votsStr}]
-        }) { data { id } }
-
-        updateSp(id: "${spId}", data: { panui: false }) { data { id } }
-      }`;
-
-      const res = await context.fetch(graphqlUrl, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ query: combinedMutation }),
-      });
-      const responseData = await res.json();
-
-      if (responseData.errors) {
-        throw new Error(`voteOnMaap consensus mutation failed: ${JSON.stringify(responseData.errors)}`);
-      }
-
-      const rikmashId = responseData.data?.createRikmash?.data?.id;
-
-      // Record the grant on the booking ledger, and let `syncPanui` rewrite the
-      // flag the mutation above just forced to false. The blunt `panui: false`
-      // is what makes a lent resource vanish forever today: nothing sets it
-      // back, and it is wrong from the start for a pool that still has units
-      // and for anything `unlimited`. Best-effort — a consensus that people
-      // reached must never fail over a calendar row.
-      await bestEffort('voteOnMaapConsensus', () =>
-        openGrantBooking(execFromContext(context), {
-          spId,
-          projectId,
-          openMashaabimId: om?.id ?? null,
-          maapId: askId,
-          rikmashId: rikmashId ?? null,
-          ownerId: applicantId || null,
-          note: missionBName,
-          terms: { kindOf, sqadualed, sqadualedf, hm },
-        })
-      );
-
-      // Consensus archives the Maap and creates a Rikmash — refresh everywhere.
-      return {
-        data: {
-          askId,
-          rikmashId,
-          consensus: true,
-          terms,
-        },
-        updateStrategy: { type: 'fullRefresh' },
-      };
-    }
-  }
-
-  // ── No full YES consensus (or this is a NO vote) — save updated vots ──────
-  await strapi.execute('153addVoteToMaap', { id: askId, vots: allVots }, context.jwt, context.fetch);
-
-  // Regular vote: broadcast the single new vote for live count updates everywhere.
+  const newVote = { ...r.vote, users_permissions_user: { data: { id: String(context.userId) } } };
   return {
-    data: { id: askId, newVote: strapiVote, consensus: false, terms },
-    updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['wegets'] } },
+    data: { id: askId, newVote, consensus: false, order: r.order, terms: r.terms },
+    updateStrategy: { type: 'partialUpdate', config: { dataKeys: ['wegets'] } }
   };
 };
 
 export const voteOnMaapConfig: ActionConfig = {
   key: 'voteOnMaap',
   description:
-    'Vote on a resource application (Maap/weget). YES with full project-member quorum creates Rikmash + archives Maap + marks Sp.panui=false. NO votes are recorded. Server fetches all data from DB - client only sends askId + projectId + what (+ optional why).',
+    'Sign what is on the table of a resource: the version of what arrived of a one-off one, or a month of a recurring one. Everyone\'s yes files it. To say otherwise use proposeDelivery (one-off) or submitNegoMaap (recurring).',
   graphqlOperation: voteOnMaapHandler,
 
   paramSchema: {
     askId: { type: 'string', required: true, description: 'ID of the Maap record' },
     projectId: { type: 'string', required: true, description: 'Project ID' },
-    what: { type: 'boolean', required: true, description: 'true = agree, false = decline' },
-    why: { type: 'string', required: false, description: 'Optional decline reason' },
+    what: { type: 'boolean', required: true, description: 'true = agree. A one-off resource takes only true' },
+    why: { type: 'string', required: false, description: 'A word with the vote' },
+    order: { type: 'number', required: false, description: 'One-off: the round that was shown; refused when another one stands' },
     amount: { type: 'number', required: false, description: 'For recurring cycle Maaps: the confirmed amount spent this month' },
   },
 
@@ -487,7 +314,8 @@ export const voteOnMaapConfig: ActionConfig = {
     },
     // A plain vote stays on the site; a month's first report asks the rikma to
     // approve it; consensus is an outcome.
-    intent: voteIntent,
+    // The one-off resource tells its own outcome, in its own words.
+    intent: (p, r) => (r?.data?.settledNotice ? 'ambient' : voteIntent(p, r)),
     subject: (p) => noticeSubject('maap', p.askId, p.projectId),
     metadata: { type: 'maapVote', url: '/moach/{{projectId}}/votes' },
   },

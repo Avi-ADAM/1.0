@@ -651,16 +651,12 @@
     "proposeEnd": "Proposer de mettre fin à la ressource",
     "proposeEndHint": "Cette ressource n’est pas votre engagement, c’est donc une proposition : la personne qui la fournit et le reste de la rikma peuvent l’approuver, en discuter ou proposer autre chose. Sans réponse, elle est approuvée d’elle-même.",
     "proposeEndCycle": "La ressource prend fin à la fin de son cycle, pas au milieu.",
-    "mustExplain": "Veuillez expliquer",
-    "missingForApproval": "Que manque-t-il pour confirmer que la ressource a été reçue ?",
     "proposeOtherAmount": "Proposer un autre montant",
     "reportedAmount": "Montant déclaré :",
     "proposedAmount": "Montant proposé :",
     "amountYouPropose": "Montant que vous proposez",
     "whyMoveAmount": "Pourquoi changer le montant ? (sera publié dans la discussion)",
     "submitProposal": "Soumettre la proposition",
-    "explainProposal": "Veuillez expliquer la proposition",
-    "addHours": "Ajouter des heures",
     "approveAria": "Approuver la réception de la ressource",
     "reportApproveAria": "Déclarer et approuver la dépense",
     "objectAria": "Objecter",
@@ -1005,6 +1001,7 @@
       "newWlink": "Changement du site web",
       "timtoM": "Changement de la durée du vote",
       "codeLicense": "Changement de la licence du code",
+      "nameKind": "Comment traduire le nom de la rikma",
       "vallueadd": "Ajout de valeurs",
       "vallueles": "Retrait de valeurs",
       "pic": "Changement du logo de la rikma",
@@ -1025,6 +1022,7 @@
       "stipendSeeking": "Recherche un financeur",
       "suggestedForMe": "Une correspondance suggérée pour vous",
       "reportedBy": "Déclaré par {{name}}",
+      "awaitedFrom": "En attente de la remise par {{name}}",
       "deliveredBy": "Livré par {{name}}",
       "welcome": "Vous avez rejoint la rikma",
       "offeredOn": "Proposé sur {{name}}",
@@ -1496,6 +1494,11 @@
       "rikmaDelayed": "Licence rikma qui s’ouvre plus tard",
       "rikmaShared": "Rikma partagée, créez avec nous",
       "rikmaSharedDelayed": "Rikma partagée qui s’ouvre plus tard"
+    },
+    "nameKind": {
+      "auto": "Le site décide",
+      "brand": "Une marque : le nom reste tel qu’il est écrit",
+      "descriptive": "Une description : le nom est traduit dans la langue du lecteur"
     }
   },
   "empty": {
@@ -1532,5 +1535,90 @@
     "counterIntro": "Il n’y a pas de « non » ici. Proposez une autre version, ou proposez de laisser tel quel. C’est aussi une version, et la rikma la signe comme les autres.",
     "needsFirst": "Personne n’a encore approuvé. Le silence vaut accord seulement après la première approbation.",
     "seeItem": "Voir en entier"
+  },
+  "delivery": {
+    "agreed": "Ce qui a été convenu d’apporter :",
+    "headWaiting": "Une ressource en route vers la rikma",
+    "headOpen": "Remise annoncée. Est-elle arrivée ?",
+    "aria": "La ressource en route : coordination et réponses",
+    "leftToBring": "Reste à apporter :",
+    "waitingMine": "Une fois la ressource remise, dites-le ici",
+    "waitingFor": "En attente de la remise par {{name}}",
+    "coordinate": "Toute la rikma se coordonne dans cette discussion : où, quand et quoi apporter.",
+    "said": "Sur la table, de {{name}} :",
+    "nothingArrived": "Rien n’est encore arrivé",
+    "allArrived": "Tout est arrivé",
+    "arrived": "Arrivé :",
+    "outOf": "sur",
+    "willBeFiled": "Sera enregistré dans la rikma :",
+    "silence": "Sans autre réponse d’ici {{when}}, cette version est acceptée.",
+    "history": "Ce qui a été dit jusqu’ici",
+    "chatCoordinate": "Se coordonner dans la discussion",
+    "clarify": "Clarifions",
+    "gave": "C’est remis",
+    "gavePart": "J’en ai remis une partie",
+    "cannot": "Je ne peux pas l’apporter",
+    "findOther": "Proposer de chercher quelqu’un d’autre",
+    "received": "C’est arrivé",
+    "receivedOther": "C’est arrivé autrement",
+    "agreeNothing": "En effet, ce n’est pas arrivé",
+    "signed": "Votre réponse est enregistrée. On attend les autres.",
+    "back": "Retour",
+    "send": "Envoyer",
+    "why": "Que s’est-il passé ? (visible par tous)",
+    "whatOfRest": "Et le reste ?",
+    "partTitle": "Qu’avez-vous remis ?",
+    "counterTitle": "Qu’est-ce qui est arrivé ?",
+    "howManyUnits": "Combien d’unités ?",
+    "howLong": "Pour combien de temps ?",
+    "worth": "Pour une valeur de",
+    "count": {
+      "units": "{{count}} unités",
+      "days": "{{count}} jours",
+      "months": "{{count}} mois",
+      "years": "{{count}} ans",
+      "all": "Tout",
+      "nothing": "Rien"
+    },
+    "period": {
+      "daily": "jours",
+      "monthly": "mois",
+      "yearly": "ans"
+    },
+    "option": {
+      "all": "Tout est arrivé",
+      "part": "Une partie est arrivée",
+      "none": "Rien n’est arrivé"
+    },
+    "rest": {
+      "more": "{{name}} apportera encore le reste",
+      "other": "Chercher quelqu’un d’autre pour le reste",
+      "none": "Le reste n’est plus nécessaire"
+    },
+    "withdraw": {
+      "title": "Renoncer à apporter cette ressource ?",
+      "what": "Elle vous est retirée tout de suite et s’ouvre à nouveau à toute personne qui peut l’apporter. La rikma en sera informée.",
+      "endsMembership": "C’est votre seul engagement dans cette rikma, votre adhésion prendra donc fin aussi.",
+      "why": "Quelques mots pour la rikma (facultatif)",
+      "confirm": "Je ne peux pas l’apporter"
+    },
+    "other": {
+      "title": "Chercher quelqu’un d’autre pour l’apporter ?",
+      "what": "C’est une proposition : {{name}} et le reste de la rikma peuvent l’approuver ou répondre autrement. Sans réponse dans le délai de la rikma, la ressource s’ouvre à d’autres."
+    },
+    "problem": {
+      "tooMuch": "C’est plus que ce qui a été convenu.",
+      "howMuch": "Combien est arrivé ? Plus que rien et moins que tout.",
+      "note": "Quelques mots sur ce qui s’est passé, pour que tout le monde comprenne.",
+      "same": "Cette version est déjà sur la table. Vous pouvez l’approuver."
+    },
+    "toast": {
+      "moved": "Quelque chose a changé entre-temps. Actualisez la page pour voir la nouvelle version.",
+      "failed": "Ce n’est pas parti. Vous pouvez réessayer.",
+      "sent": "Envoyé. On attend la réponse des autres.",
+      "signed": "Votre réponse est enregistrée",
+      "settled": "Tout le monde est d’accord, c’est enregistré",
+      "withdrawn": "La ressource vous est retirée et ouverte à d’autres"
+    }
   }
 }

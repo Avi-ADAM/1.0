@@ -199,6 +199,8 @@
   "editDetails": {
     "title": "编辑项目详情",
     "name": "项目名称",
+    "nameKind": "名称在其他语言中的显示",
+    "nameKindNote": "品牌名称旁会用小字显示它在读者语言中的读音。",
     "nameTaken": "这个名称已存在",
     "pubDesc": "简短的公开描述",
     "privDesc": "详细的私密描述",

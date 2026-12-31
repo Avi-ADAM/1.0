@@ -19,7 +19,7 @@ describe('ugcSeo', () => {
   });
 
   it('a single-language document has no alternates and its variants are noindex', () => {
-    expect(ugcSeo({ routeId: '/terms', askedLang: null, translated: false })).toEqual({ hreflang: false, noindex: false });
+    expect(ugcSeo({ routeId: '/guid/ai', askedLang: null, translated: false })).toEqual({ hreflang: false, noindex: false });
     expect(ugcSeo({ routeId: '/guid/ai', askedLang: 'fr', translated: true })).toEqual({ hreflang: false, noindex: true });
     expect(ugcSeo({ routeId: '/what-stays-with-you', askedLang: null, translated: false }).hreflang).toBe(false);
   });

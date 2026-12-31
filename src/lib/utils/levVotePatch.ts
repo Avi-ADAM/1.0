@@ -46,9 +46,25 @@ export function mergeVote(existing: any[] | undefined, newVote: any): any[] | nu
   return [...kept, newVote];
 }
 
-type Patch = { id: string; newVote?: any; patch?: Record<string, any>; _deleted?: boolean } & Record<string, any>;
+type Patch = {
+  id: string;
+  newVote?: any;
+  patch?: Record<string, any>;
+  /** A counter's own row: the terms it replaced, as the server just stored them. */
+  newRound?: any;
+  _deleted?: boolean;
+} & Record<string, any>;
 
-function patchItem<T extends { id: string }>(store: Writable<T[]>, data: Patch): void {
+/** The rounds with one more, in the shape the store holds them (a list, or Strapi's `{ data }`). */
+function withRound(rounds: any, row: any): any {
+  return Array.isArray(rounds) ? [...rounds, row] : { data: [...(rounds?.data ?? []), row] };
+}
+
+function patchItem<T extends { id: string }>(
+  store: Writable<T[]>,
+  data: Patch,
+  roundsKey: 'negopendmissions' | 'nego_mashes'
+): void {
   if (!data?.id) return;
 
   store.update((current) => {
@@ -57,9 +73,9 @@ function patchItem<T extends { id: string }>(store: Writable<T[]>, data: Patch):
     const index = current.findIndex((p) => p.id === data.id);
     if (index === -1) return [...current, data as unknown as T];
 
-    const { newVote, patch } = data;
+    const { newVote, patch, newRound } = data;
     let updated: any = current[index];
-    if (newVote || patch) {
+    if (newVote || patch || newRound) {
       // Targeted: the changed fields (a counter's terms) and/or one vote, so the
       // card re-derives — never the transient fields of an action response.
       if (patch && typeof patch === 'object') updated = { ...updated, ...patch };
@@ -67,6 +83,7 @@ function patchItem<T extends { id: string }>(store: Writable<T[]>, data: Patch):
         const merged = mergeVote(updated.users, newVote);
         if (merged) updated = { ...updated, users: merged };
       }
+      if (newRound) updated = { ...updated, [roundsKey]: withRound(updated[roundsKey], newRound) };
     } else {
       updated = { ...updated, ...data };
     }
@@ -78,10 +95,10 @@ function patchItem<T extends { id: string }>(store: Writable<T[]>, data: Patch):
 
 /** Patch one pending-mission vote card (`pendm`). */
 export function updatePendsStore(data: Partial<PendMissionData> & Patch): void {
-  patchItem(pendsStore, data);
+  patchItem(pendsStore, data, 'negopendmissions');
 }
 
 /** Patch one pending-resource vote card (`pmash`). */
 export function updatePmashesStore(data: Partial<PendResourceData> & Patch): void {
-  patchItem(pmashesStore, data);
+  patchItem(pmashesStore, data, 'nego_mashes');
 }

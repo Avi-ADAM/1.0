@@ -32,6 +32,8 @@ const ROOTS = [
     // "My month" (/me/calendar): clean from its first commit.
     'src/routes/(reg)/me/calendar',
     'src/lib/components/me/month',
+    // The terms of service: translated 2026-12-30.
+    'src/routes/terms',
     // "How it all connects" (/structure): clean from its first commit.
     'src/routes/structure',
     'src/lib/components/structure',

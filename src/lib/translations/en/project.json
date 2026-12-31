@@ -199,6 +199,8 @@
   "editDetails": {
     "title": "Edit Project Details",
     "name": "Project Name",
+    "nameKind": "The name in other languages",
+    "nameKindNote": "Beside a brand, in small letters, readers see how it sounds in their own language.",
     "nameTaken": "This name already exists",
     "pubDesc": "Short public description",
     "privDesc": "Detailed private description",

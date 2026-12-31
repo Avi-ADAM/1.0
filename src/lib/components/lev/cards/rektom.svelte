@@ -14,11 +14,13 @@
   import CardHeader from './CardHeader.svelte';
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
   import { getProjectData } from '$lib/stores/projectStore';
+  import ProposalVersions from '$lib/components/nego/ProposalVersions.svelte';
+  import { asUser } from '$lib/nego/people';
   import GoldenMeetingLink from '$lib/components/meetings/GoldenMeetingLink.svelte';
   import BackfillSummary from '$lib/components/resource/BackfillSummary.svelte';
   import AgreedValue from '$lib/components/resource/AgreedValue.svelte';
   import ResourcePhotos from '$lib/components/resource/ResourcePhotos.svelte';
-  import { byGiver, cycleValue, isBareAsk, resourcePeriods, resourceValue } from '$lib/resources/value';
+  import { cycleValue, isBareAsk, resourcePeriods, resourceValue } from '$lib/resources/value';
 
   /**
    * @typedef {Object} Props
@@ -73,6 +75,8 @@
    * @property {boolean} [assignedOffer] - offered TO a member, who has not chosen what they bring yet
    * @property {boolean} [awaitingMyResource] - …and that member is me
    * @property {any} [projectId]
+   * @property {number} [unitsAsked] - how many units the rikma's own offer is for
+   * @property {any} [location]
    */
 
   /** @type {Props} */
@@ -120,6 +124,9 @@
     negotiationMode = false,
     isRishon = false,
     negopendmissions = [],
+    /** How many units the rikma's own offer is for. */
+    unitsAsked = 0,
+    location = null,
     orderon = 0,
     joinsRikma = false,
     // Self-nomination (PLAN_SELF_NOMINATION §4.2): candidate-authored offer —
@@ -179,10 +186,6 @@
     !isRishon && negopendmissions?.length > 0 && negopendmissions[0]?.attributes?.proposedBy
       ? negopendmissions[0].attributes
       : null
-  );
-  const roundByCandidate = $derived(byGiver(latestRound));
-  const roundDate = $derived(
-    latestRound?.createdAt ? new Date(latestRound.createdAt) : null
   );
 
   // Terms that would actually materialize on approval: runResourceAskmAcceptance
@@ -342,127 +345,28 @@
   >
     <!-- ההצעה החיה: סבב המו"מ האחרון על המועמדות הזו.
          בלעדיו חברי הרקמה רואים רק את תנאי הבסיס שלהם ולא את מה שהוצע בפועל. -->
-    {#if latestRound && !isBareAsk(latestRound)}
-      {@const nameChanged =
-        latestRound.name && latestRound.name !== openmissionName}
-      {@const descChanged =
-        latestRound.descrip && latestRound.descrip !== missionDetails}
-      {@const notesChanged =
-        latestRound.spnot && latestRound.spnot !== (hearotMeyuchadot || spnot)}
-      {@const priceChanged =
-        latestRound.price != null && latestRound.price !== price}
-      {@const startChanged =
-        latestRound.sqadualed &&
-        (!deadline ||
-          new Date(latestRound.sqadualed).getTime() !==
-            new Date(deadline).getTime())}
-      {@const endChanged =
-        latestRound.sqadualedf &&
-        (!sqadualedf ||
-          new Date(latestRound.sqadualedf).getTime() !==
-            new Date(sqadualedf).getTime())}
-      <div
-        class="rounded-xl border-2 p-3 space-y-2 {roundByCandidate
-          ? 'border-barbi bg-barbi/5'
-          : 'border-gold bg-gold/5'}"
-      >
-        <div
-          class="font-bold text-sm flex items-center gap-2 flex-wrap {roundByCandidate
-            ? 'text-barbi'
-            : 'text-yellow-700 dark:text-yellow-400'}"
-        >
-          <span
-            class="px-2 py-0.5 rounded-full text-xs {roundByCandidate
-              ? 'bg-barbi/20'
-              : 'bg-gold/30'}"
-          >
-            {roundByCandidate
-              ? $t('nego.candidateRound')
-              : $t('nego.projectRound')}
-          </span>
-          {#if orderon > 0}
-            <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
-              {$t('nego.roundNo', { count: orderon })}
-            </span>
-          {/if}
-          {#if roundDate && !isNaN(roundDate.getTime())}
-            <span class="text-xs font-normal text-gray-500 dark:text-gray-400">
-              {roundDate.toLocaleDateString($lang)}
-            </span>
-          {/if}
-        </div>
-
-        {#if priceChanged}
-          <div class="text-xs text-gray-600 dark:text-gray-300">
-            <span class="font-medium">{$t('lev.rektom.cost')}</span>
-            <span class="text-gray-400 line-through mx-1"><Money amount={price} {projectId} /></span>
-            → <span class="font-semibold"><Money amount={latestRound.price} {projectId} /></span>
-          </div>
-        {/if}
-
-        {#if nameChanged}
-          <div class="text-xs text-gray-600 dark:text-gray-300">
-            <span class="font-medium">{$t('common.nameLabel')}</span>
-            <span class="text-gray-400 line-through mx-1">{openmissionName}</span
-            >
-            → <span class="font-semibold">{latestRound.name}</span>
-          </div>
-        {/if}
-
-        {#if startChanged || endChanged}
-          <div class="text-xs text-gray-600 dark:text-gray-300">
-            <span class="font-medium">{$t('lev.rektom.roundDates')}</span>
-            <span class="mx-1">
-              {effStart ? new Date(effStart).toLocaleDateString($lang) : '—'}
-              {#if effEnd}
-                - {new Date(effEnd).toLocaleDateString($lang)}
-              {/if}
-            </span>
-          </div>
-        {/if}
-
-        {#if descChanged}
-          <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-            <div
-              class="font-semibold text-xs mb-1 {roundByCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}"
-            >
-              {$t('nego.updatedDescription')}
-            </div>
-            <div
-              class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed"
-            >
-              <RichText
-                outpot={latestRound.descrip}
-                editable={false}
-                trans={true}
-              />
-            </div>
-          </div>
-        {/if}
-
-        {#if notesChanged}
-          <div class="rounded-lg bg-white/70 dark:bg-gray-900/40 p-2">
-            <div
-              class="font-semibold text-xs mb-1 {roundByCandidate
-                ? 'text-barbi'
-                : 'text-yellow-700 dark:text-yellow-400'}"
-            >
-              {$t('nego.updatedNotes')}
-            </div>
-            <div
-              class="text-sm text-gray-800 dark:text-gray-100 leading-relaxed"
-            >
-              <RichText
-                outpot={latestRound.spnot}
-                editable={false}
-                trans={true}
-              />
-            </div>
-          </div>
-        {/if}
-      </div>
+    {#if !isRishon && negopendmissions?.some((r) => !isBareAsk(r.attributes))}
+      <ProposalVersions
+        kind="resource"
+        terms={{
+          name: openmissionName,
+          descrip: missionDetails,
+          notes: hearotMeyuchadot || spnot,
+          kindOf,
+          units: unitsAsked,
+          price,
+          easy,
+          recurring: recurring === true,
+          cycleSize,
+          start: deadline,
+          end: sqadualedf,
+          place: location
+        }}
+        rounds={negopendmissions}
+        candidate={{ id: candidateId, user: asUser(useraplyname, src) }}
+        votes={users}
+        {projectId}
+      />
     {/if}
 
     <!-- באנר משאב חוזר: עלות למחזור + תדירות + סך השקעה משוער / ללא סיום -->

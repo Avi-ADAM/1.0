@@ -45,6 +45,7 @@
    * @property {any} [workways] - Workways data
    * @property {number} [noOfHours] - Number of hours
    * @property {number} [perhour] - Per hour rate
+   * @property {any} [location] - where the listing says it is done
    * @property {number | null} [baseRate] - perhour without its risk premium
    * @property {number} [stipendRate] - subsistence stipend the mission carries, ₪/hour
    * @property {number} [stipendCostShare] - α on that stipend
@@ -63,6 +64,7 @@
    * @property {number} [myOrdern] - latest round order on my application
    * @property {any[]} [myAskUsers] - my application's vots (for accept/counter)
    * @property {any} [myRound] - latest round terms on my application (my own counter-offer)
+   * @property {any[]} [myRounds] - every round of it
    * @property {any} [order] - Order data
    * @property {boolean} [selfNomination] - candidate-authored proposal (PLAN_SELF_NOMINATION)
    * @property {string|null} [wishName] - the customer's wish this is part of (concierge), or null
@@ -99,6 +101,7 @@
     noOfHours = 0,
     perhour = 0,
     baseRate = null,
+    location = null,
     // The stipend the mission was published with (PLAN_STIPEND §13) — passed
     // straight through to the card, which shows it next to (never instead of)
     // the mission's own value.
@@ -122,6 +125,7 @@
     myOrdern = 0,
     myAskUsers = [],
     myRound = null, // latest round terms on my application (my own counter-offer)
+    myRounds = [], // every round of it
     order = {},
     onModal,
     selfNomination = false,
@@ -217,7 +221,6 @@
   }
 
   let negoOpen = $state(false);
-  let negoLoading = $state(false);
 
   function nego(openMissionId) {
     negoOpen = true;
@@ -229,7 +232,7 @@
   //    candidate round on my existing Ask, cancels the clock),
   //  - otherwise → proposeOnOpenMission (the action checks membership server-side
   //    and routes: member → Path D / project round; non-member → Path B / candidate).
-  async function handleNegoSubmit({ newValues, originalValues }) {
+  async function handleNegoSubmit({ newValues, originalValues, newActs, existingActsIds, actsChanged }) {
     /** @type {import('$lib/client/actionClient').ActionKey} */
     let action;
     /** @type {any} */
@@ -242,6 +245,9 @@
         projectId: String(projectId),
         ordern: myOrdern ?? 0,
         newValues,
+        newActs,
+        existingActsIds,
+        actsChanged,
         users: myAskUsers ?? []
       };
     } else {
@@ -284,7 +290,6 @@
 
   function afterNego() {
     negoOpen = false;
-    negoLoading = false;
     isOpen = false;
   }
 
@@ -363,7 +368,6 @@
     isOpen = false;
     diunm = false;
     negoOpen = false;
-    negoLoading = false;
   };
 
   let clicked = $state(false);
@@ -470,35 +474,40 @@
 
 <DialogOverlay {isOpen} onDismiss={close} class="overlay">
   <div transition:fly={{ y: 40, opacity: 0, duration: 250 }}>
-    <DialogContent class="nego-modal surface-dialog" aria-label="form">
-      <button class="nego-modal-close" onclick={close} aria-label={$t('common.close')}
-        >✕</button
-      >
+    <DialogContent class="{negoOpen ? 'nego-studio' : 'nego-modal'} surface-dialog" aria-label={missionName}>
+      {#if !negoOpen}
+        <button class="nego-modal-close" onclick={close} aria-label={$t('common.close')}
+          >✕</button
+        >
+      {/if}
       {#if loading === true}
         <Spinner size="lg" />
       {:else if negoOpen === true}
         <NegoM
-          onLoad={() => (negoLoading = true)}
           onClose={afterNego}
+          onDismiss={close}
           onSubmit={handleNegoSubmit}
+          negopendmissions={myRounds}
+          candidate={{ id: page.data.id }}
           descrip={missionDetails}
           {projectName}
           name1={missionName}
           {hearotMeyuchadot}
           noofhours={noOfHours}
-          perhour={perhour}
+          {perhour}
           {baseRate}
+          {location}
           {projectId}
-          total={noOfHours * perhour}
-          noofusers={noOfusers}
           pendId={String(oid)}
           {skills}
           tafkidims={role}
           {workways}
+          {acts}
+          withActs={myRoundProposedBy === 'project'}
           mdate={deadLine}
           mdates={deadLinefi}
-          isKavua={false}
-          users={[]}
+          isKavua={isMonthly}
+          users={myAskUsers ?? []}
           isAsk={1}
         />
       {:else if diunm === true}
@@ -531,6 +540,8 @@
   onAccept={() => acceptCounter()}
   {myRoundProposedBy}
   {myRound}
+  {myRounds}
+  {myAskUsers}
   onHover={hoverc}
   onTochat={tochat}
   {isVisible}

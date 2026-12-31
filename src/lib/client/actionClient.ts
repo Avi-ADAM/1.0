@@ -424,6 +424,8 @@ export type ActionKey =
   | 'submitNegoMission'
   | 'submitNegoMash'
   | 'submitNegoMaap'
+  | 'proposeDelivery'
+  | 'withdrawDelivery'
   | 'proposeOnOpenMashaabim'
   | 'counterOnAskm'
   | 'proposeOnOpenMission'
@@ -901,6 +903,20 @@ export interface ActionParamsMap {
   };
   submitNegoMission: SubmitNegoMissionParams;
   submitNegoMash: SubmitNegoMashParams;
+  proposeDelivery: {
+    askId: string;
+    projectId: string;
+    amount: number;
+    rest?: 'more' | 'other' | 'none';
+    note?: string;
+    order?: number;
+  };
+  withdrawDelivery: {
+    askId: string;
+    projectId: string;
+    note?: string;
+    preview?: boolean;
+  };
   submitNegoMaap: {
     askId: string;
     projectId: string;
@@ -940,7 +956,7 @@ export interface ActionParamsMap {
     username?: string;
   };
   ensureVoteForum: {
-    entityType: 'pendm' | 'pmash' | 'decision';
+    entityType: 'pendm' | 'pmash' | 'decision' | 'maap';
     entityId: string;
     projectId?: string;
     forumId?: string;

@@ -57,6 +57,8 @@
     "fiappAnon": "تقرير عن إنجاز «{{item}}» في الريكما «{{rikma}}»",
     "fiappHours": "تقرير ساعات من {{who}} عن «{{item}}» في الريكما «{{rikma}}»",
     "fiappHoursAnon": "تقرير ساعات عن «{{item}}» في الريكما «{{rikma}}»",
+    "wegetsWaiting": "بانتظار «{{item}}» من {{who}} في الريكما «{{rikma}}»",
+    "wegetsWaitingAnon": "بانتظار «{{item}}» في الريكما «{{rikma}}»",
     "wegets": "تقرير من {{who}} عن تسليم «{{item}}» للريكما «{{rikma}}»",
     "wegetsAnon": "تقرير عن تسليم «{{item}}» للريكما «{{rikma}}»",
     "wishoffer": "عرض من {{who}} لـ«{{item}}» في الأمنية «{{wish}}»",

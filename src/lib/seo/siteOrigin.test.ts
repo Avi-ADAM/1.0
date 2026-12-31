@@ -37,8 +37,6 @@ describe('the public address of the site', () => {
   });
 
   it('is never a literal canonical in a page', () => {
-    // /terms is one English document with no language variants (ugcIndex.js).
-    const literal = pages.filter((f) => /rel="canonical"\s+href="/.test(read(f)));
-    expect(literal.map((f) => f.replaceAll('\\', '/'))).toEqual(['src/routes/terms/+page.svelte']);
+    expect(pages.filter((f) => /rel="canonical"\s+href="/.test(read(f)))).toEqual([]);
   });
 });

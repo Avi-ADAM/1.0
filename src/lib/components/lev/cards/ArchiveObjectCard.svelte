@@ -10,13 +10,18 @@
    * happens to accrued hours, and whether approving also ends someone's
    * membership of the rikma.
    */
-  import { t, isRtl } from '$lib/translations';
+  import { t, isRtl, locale } from '$lib/translations';
+  import { intlOf } from '$lib/i18n/locales.js';
   import { executeAction } from '$lib/client/actionClient';
   import { toast } from 'svelte-sonner';
   import { isMobileOrTablet } from '$lib/utilities/device';
   import CardHeader from './CardHeader.svelte';
   import NegoArchive from '../negoArchive.svelte';
   import BomApproval from '$lib/components/products/BomApproval.svelte';
+  import VersionCompare from '$lib/components/nego/VersionCompare.svelte';
+  import { archiveFields, archiveVersions } from '$lib/nego/agreements';
+  import { useFormatMoney, useProjectCurrency } from '$lib/money/context.svelte';
+  import { readableText } from '$lib/nego/textDiff';
   import { buildTermRows } from '$lib/archive/decisionView.js';
 
   /**
@@ -94,6 +99,10 @@
   // *difference* — a card that shows only the new rate asks people to sign a
   // number they have nothing to place it against.
   const termRows = $derived(buildTermRows(archive));
+  const versionFields = $derived(
+    archive ? archiveFields(archive, $t, (iso) => new Date(iso).toLocaleDateString(intlOf($locale))) : []
+  );
+  const versions = $derived(archiveVersions(archive, versionFields));
   const changedRows = $derived(termRows.filter((r) => r.changed));
 
   // Approving a new hourly value on a running mission does one thing before
@@ -119,8 +128,13 @@
     descrip: 'archive.nego.descrip'
   };
 
+  const fmtMoney = useFormatMoney();
+  const currencyOf = useProjectCurrency();
+
   function fmt(row, v) {
     if (v == null || v === '') return '—';
+    if (row.field === 'descrip') return readableText(v);
+    if (row.field === 'price') return fmtMoney(v, currencyOf(projectId));
     if (row.isDate) {
       const d = new Date(v);
       return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleDateString();
@@ -391,6 +405,10 @@
       </div>
     {/if}
 
+    {#if versions.length > 1}
+      <VersionCompare {versions} fields={versionFields} {projectId} title={$t('nego.v.versions', { count: versions.length })} />
+    {/if}
+
     <div class="flex items-center justify-between text-xs text-gray-500">
       <span>{$t('archive.card.signed', { count: archive?.signedIds?.length ?? 0 })}</span>
       <span>{$t('archive.card.awaiting', { count: archive?.awaitingIds?.length ?? 0 })}</span>
@@ -407,7 +425,7 @@
       type="button"
       onclick={openChat}
       disabled={openingChat}
-      class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 py-3 text-sm disabled:opacity-60"
+      class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 py-3 text-sm text-gray-800 dark:text-gray-100 disabled:opacity-60"
     >
       {$t('archive.actions.chat')}
     </button>
@@ -415,7 +433,7 @@
       <button
         type="button"
         onclick={() => (negoOpen = true)}
-        class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 py-3 text-sm"
+        class="flex-1 rounded-xl border border-gray-300 dark:border-gray-600 py-3 text-sm text-gray-800 dark:text-gray-100"
         title={$t('archive.actions.negotiate')}
       >
         ⚖️ {$t('archive.actions.negotiate')}
@@ -447,7 +465,20 @@
   />
 {/if}
 
-<NegoArchive bind:open={negoOpen} {archive} {projectId} onSent={onDone} />
+{#if negoOpen}
+  <NegoArchive
+    {archive}
+    {projectId}
+    {projectName}
+    deadline={timegramaDate || null}
+    ontalk={() => {
+      negoOpen = false;
+      openChat();
+    }}
+    onClose={() => (negoOpen = false)}
+    onSent={onDone}
+  />
+{/if}
 
 <style>
   .shadow-glow {

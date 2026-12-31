@@ -105,7 +105,9 @@ export function validateTranslation({
     // would put an honest "translated from Hebrew" label on Hebrew text.
     // Unless the languages genuinely match — but that is an `identity` row,
     // written by the caller, not something the engine gets to claim here.
-    if (out === src && srcLang !== target) {
+    // A brand is the exception: "Event by Click" is the right answer in every
+    // Latin-script language, and refusing it would re-buy the name every day.
+    if (out === src && srcLang !== target && mode === 'translate') {
         reasons.push('unchanged');
         details.push('output is identical to the source');
     }
@@ -167,6 +169,8 @@ export function validateTranslation({
 export interface EngineItem {
     id: string;
     detected?: string;
+    /** Only for an item asked about as a `name`: what kind of name it is. */
+    kind?: 'brand' | 'descriptive';
     out: Partial<Record<Locale, string>>;
 }
 
@@ -222,9 +226,11 @@ export function validateBatchShape(raw: unknown, expectedIds: string[]): ShapeRe
         }
 
         const detected = (item as { detected?: unknown }).detected;
+        const kind = (item as { kind?: unknown }).kind;
         out.push({
             id,
             detected: typeof detected === 'string' ? detected : undefined,
+            ...(kind === 'brand' || kind === 'descriptive' ? { kind } : {}),
             out: cleaned
         });
     }

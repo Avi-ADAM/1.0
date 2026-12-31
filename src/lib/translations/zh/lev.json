@@ -651,16 +651,12 @@
     "proposeEnd": "提议结束该资源",
     "proposeEndHint": "这项资源不是你的承诺，因此这是一项提议：提供者和里克玛的其他成员可以批准、讨论或提出其他方案。若无人回应，提议将自动通过。",
     "proposeEndCycle": "资源会在本周期结束时终止，不会中途停止。",
-    "mustExplain": "请说明",
-    "missingForApproval": "要确认资源已收到，还缺少什么？",
     "proposeOtherAmount": "提出不同的金额",
     "reportedAmount": "报告的金额：",
     "proposedAmount": "提议的金额：",
     "amountYouPropose": "您提议的金额",
     "whyMoveAmount": "为什么要修改金额？（将发布在聊天中）",
     "submitProposal": "提交提议",
-    "explainProposal": "请说明这个提议",
-    "addHours": "增加小时",
     "approveAria": "批准收到资源",
     "reportApproveAria": "报告并批准支出",
     "objectAria": "异议",
@@ -1005,6 +1001,7 @@
       "newWlink": "网站变更",
       "timtoM": "投票时长变更",
       "codeLicense": "代码许可证变更",
+      "nameKind": "里克玛名称的翻译方式",
       "vallueadd": "添加价值观",
       "vallueles": "移除价值观",
       "pic": "里克玛标志变更",
@@ -1025,6 +1022,7 @@
       "stipendSeeking": "正在寻找资助者",
       "suggestedForMe": "为您推荐的匹配",
       "reportedBy": "由{{name}}报告",
+      "awaitedFrom": "等待 {{name}} 交付",
       "deliveredBy": "由{{name}}交付",
       "welcome": "您已加入里克玛",
       "offeredOn": "在{{name}}上提出",
@@ -1496,6 +1494,11 @@
       "rikmaDelayed": "稍后开放的里克玛许可证",
       "rikmaShared": "共享里克玛，与我们一起创造",
       "rikmaSharedDelayed": "稍后开放的共享里克玛"
+    },
+    "nameKind": {
+      "auto": "由网站决定",
+      "brand": "品牌：名称保持原样",
+      "descriptive": "描述：名称翻译成读者的语言"
     }
   },
   "empty": {
@@ -1532,5 +1535,90 @@
     "counterIntro": "这里没有“不”。你可以提出另一个版本，也可以提议保持现状。那同样是一个版本，里克玛会像对待其他版本一样签署。",
     "needsFirst": "还没有人同意。只有在第一位成员同意之后，沉默才算作同意。",
     "seeItem": "查看完整内容"
+  },
+  "delivery": {
+    "agreed": "约定提供的内容：",
+    "headWaiting": "正在送往里克玛的资源",
+    "headOpen": "已报告送达。收到了吗？",
+    "aria": "途中的资源：协调与回应",
+    "leftToBring": "还需带来：",
+    "waitingMine": "交付后，请在这里说明",
+    "waitingFor": "等待 {{name}} 交付",
+    "coordinate": "整个里克玛都在这个聊天里协调：地点、时间以及需要带什么。",
+    "said": "{{name}} 提出的版本：",
+    "nothingArrived": "还没有收到任何东西",
+    "allArrived": "全部收到",
+    "arrived": "已收到：",
+    "outOf": "，共",
+    "willBeFiled": "将记入里克玛：",
+    "silence": "如果在 {{when}} 之前没有其他回应，此版本即被接受。",
+    "history": "到目前为止的说法",
+    "chatCoordinate": "在聊天中协调",
+    "clarify": "我们来弄清楚",
+    "gave": "我已交付",
+    "gavePart": "我交付了一部分",
+    "cannot": "我无法提供",
+    "findOther": "提议另找他人",
+    "received": "收到了",
+    "receivedOther": "收到的情况不同",
+    "agreeNothing": "是的，没有收到",
+    "signed": "您的回应已记录。正在等待其他人。",
+    "back": "返回",
+    "send": "发送",
+    "why": "发生了什么？（所有人可见）",
+    "whatOfRest": "剩下的怎么办？",
+    "partTitle": "交付了什么？",
+    "counterTitle": "收到了什么？",
+    "howManyUnits": "多少件？",
+    "howLong": "多长时间？",
+    "worth": "价值",
+    "count": {
+      "units": "{{count}} 件",
+      "days": "{{count}} 天",
+      "months": "{{count}} 个月",
+      "years": "{{count}} 年",
+      "all": "全部",
+      "nothing": "没有"
+    },
+    "period": {
+      "daily": "天",
+      "monthly": "个月",
+      "yearly": "年"
+    },
+    "option": {
+      "all": "全部收到",
+      "part": "收到一部分",
+      "none": "什么都没收到"
+    },
+    "rest": {
+      "more": "{{name}} 还会带来剩下的",
+      "other": "另找他人带来剩下的",
+      "none": "剩下的不再需要"
+    },
+    "withdraw": {
+      "title": "不再提供此资源？",
+      "what": "它会立即从您名下移除，并重新向任何能提供的人开放。里克玛会收到通知。",
+      "endsMembership": "这是您在这个里克玛中唯一的承诺，因此您的成员身份也会随之结束。",
+      "why": "给里克玛留几句话（可选）",
+      "confirm": "我无法提供"
+    },
+    "other": {
+      "title": "另找他人提供？",
+      "what": "这是一项提议：{{name}} 和里克玛的其他成员可以同意，也可以给出不同的回应。如果在里克玛的回应时间内无人回应，资源将向其他人开放。"
+    },
+    "problem": {
+      "tooMuch": "这超过了约定的数量。",
+      "howMuch": "收到了多少？应多于零且少于全部。",
+      "note": "请简单说明发生了什么，让大家都明白。",
+      "same": "这个版本已经提出，您可以直接同意。"
+    },
+    "toast": {
+      "moved": "期间有了变化。请刷新查看新版本。",
+      "failed": "未能发送。可以再试一次。",
+      "sent": "已发送。正在等待其他人回应。",
+      "signed": "您的回应已记录",
+      "settled": "所有人都同意，已记录",
+      "withdrawn": "资源已从您名下移除，并向其他人开放"
+    }
   }
 }

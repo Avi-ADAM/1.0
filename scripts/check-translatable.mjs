@@ -65,7 +65,7 @@ if (!fs.existsSync(REF)) {
 const schema = loadSchema(REF);
 const { TRANSLATABLE, flatFields } = await import(pathToFileURL(MANIFEST).href);
 
-const MODES = new Set(['translate', 'transliterate']);
+const MODES = new Set(['translate', 'transliterate', 'name']);
 const errors = [];
 const warnings = [];
 
@@ -103,7 +103,7 @@ for (const { entityKey, entity, field, mode, max } of flatFields()) {
         );
     }
     if (!MODES.has(mode)) {
-        errors.push(`${entityKey}.${field}: mode \`${mode}\` is not translate|transliterate.`);
+        errors.push(`${entityKey}.${field}: mode \`${mode}\` is not translate|transliterate|name.`);
     }
     if (!Number.isInteger(max) || max <= 0) {
         errors.push(`${entityKey}.${field}: \`max\` must be a positive integer, got ${max}.`);

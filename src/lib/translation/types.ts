@@ -19,6 +19,19 @@ export type DetectedLang = Locale | 'unknown';
  */
 export type TranslationMode = 'translate' | 'transliterate';
 
+/**
+ * What a *request* may ask for. `name` is a group's name, which may be a brand
+ * ("Event by Click") or a description ("the neighbourhood's rikma"): the engine
+ * says which, and the row stores the answer as one of the two modes above — a
+ * brand is `transliterate`, a description is `translate`. `name` itself is
+ * never stored (the Strapi enum has only the two).
+ *
+ * `brand` is a name whose own rikma said it is one (`Project.nameKind`), so there
+ * is nothing to judge: only its sound is asked for. A name its rikma called a
+ * description is asked about as prose, `translate`.
+ */
+export type RequestMode = TranslationMode | 'name' | 'brand';
+
 /** Who produced the row. `identity` = source language already equals target. */
 export type TranslationEngine = 'gemini' | 'human' | 'identity' | 'glossary';
 
@@ -56,10 +69,10 @@ export interface TranslatableString {
     entityKey: string;
     /** The entity's Strapi id, so a caller can attach the result back. */
     id: string;
-    mode: TranslationMode;
+    mode: RequestMode;
     /** The raw text as the author wrote it. */
     source: string;
-    /** `hashSource(source)` — 32 hex chars. */
+    /** `hashFor(source, mode)` — 32 hex chars. */
     hash: string;
 }
 

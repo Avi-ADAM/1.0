@@ -2239,6 +2239,88 @@ html.business.dark {
   border-radius: 1.25rem;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
 }
+/* The counter-proposal and its versions ($lib/components/nego): room for two
+   columns on a desk, the whole screen on a phone. */
+/* Above whatever the page raised a little (a card's header, a thread of versions). */
+[data-svelte-dialog-overlay]:has(> * > .nego-studio) {
+  z-index: 1000;
+}
+[data-svelte-dialog-content].nego-studio {
+  position: relative;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: 1rem auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+@media (max-width: 640px) {
+  [data-svelte-dialog-content].nego-studio {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}
+/* One voice for every negotiation screen. The element rules above give `h2`,
+   `p`, `label` and `button` four different faces; inside `.nego-ui` numbers and
+   words that are being compared have to look alike. */
+.nego-ui {
+  --nego-add: #d3f5ea;
+  --nego-add-ink: #03372f;
+  --nego-table: #eee8aa;
+  --nego-table-ink: #2b2620;
+  --nego-stitch: #c9b365;
+  /* The browser's own parts (a calendar, a tick) in the same light as the page. */
+  color-scheme: light;
+  font-family: 'Rubik', 'Heebo', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans Devanagari', sans-serif;
+  color: var(--surface-ink, #2b2620);
+  text-align: start;
+}
+.dark .nego-ui {
+  --nego-add: #0f4a3f;
+  --nego-add-ink: #cdf7ea;
+  --nego-stitch: #8a7a3d;
+  color-scheme: dark;
+}
+/* A box of words grows with them; the gold corner of `textarea` above stays outside. */
+.nego-ui textarea {
+  resize: none;
+  field-sizing: content;
+}
+.nego-ui .nego-picker {
+  --sms-border: 1px solid var(--surface-line, rgba(0, 0, 0, 0.1));
+  --sms-focus-border: 1px solid var(--surface-accent, #b80069);
+  --sms-border-radius: 11px;
+  --sms-bg: var(--surface, #fff);
+  --sms-text-color: var(--surface-ink, #2b2620);
+  --sms-min-height: 44px;
+  --sms-padding: 3px 6px;
+}
+.nego-ui .nego-picker .nego-picker-text {
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--surface-ink, #2b2620);
+  box-shadow: none;
+}
+.nego-ui .nego-picker .nego-chip {
+  min-height: 32px;
+  margin: 3px;
+  padding-inline: 12px 6px;
+  border-radius: 999px;
+  background: var(--surface-2, #f7f5ef);
+  color: var(--surface-ink, #2b2620);
+  font-size: 0.92rem;
+}
 @layer components {
   .surface-dialog :where(h1, h2, h3, h4, h5, h6, label, legend, figcaption, blockquote) {
     color: var(--surface-ink, #2b2620);
@@ -2261,6 +2343,16 @@ html.business.dark {
   }
   .surface-dialog :where(input[type='checkbox'], input[type='radio']) {
     accent-color: var(--barbi-pink);
+  }
+}
+/* In `components`, so a utility written on an element still wins. */
+@layer components {
+  .nego-ui :where(h1, h2, h3, h4, p, div, span, label, legend, small, strong, li, input, select, textarea, button) {
+    font-family: inherit;
+  }
+  .nego-ui :where(h1, h2, h3, h4, p, label, legend, small, strong, li) {
+    color: inherit;
+    text-align: inherit;
   }
 }
 /* Forms that were drawn for a dark box write `text-gold` as plain ink, which

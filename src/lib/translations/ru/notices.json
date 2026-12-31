@@ -57,6 +57,8 @@
     "fiappAnon": "Отчёт о завершении «{{item}}» в рикме «{{rikma}}»",
     "fiappHours": "{{who}}: отчёт — о часах по «{{item}}» в рикме «{{rikma}}»",
     "fiappHoursAnon": "Отчёт о часах по «{{item}}» в рикме «{{rikma}}»",
+    "wegetsWaiting": "Ждём «{{item}}» от {{who}} в рикме «{{rikma}}»",
+    "wegetsWaitingAnon": "Ждём «{{item}}» в рикме «{{rikma}}»",
     "wegets": "{{who}}: отчёт — о передаче «{{item}}» рикме «{{rikma}}»",
     "wegetsAnon": "Отчёт о передаче «{{item}}» рикме «{{rikma}}»",
     "wishoffer": "{{who}}: предложение — по «{{item}}» в желании «{{wish}}»",

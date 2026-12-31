@@ -22,6 +22,8 @@ export interface StipendRoundView extends StipendTerms {
   proposedById: string | null;
   proposedByName: string | null;
   zman: string | null;
+  /** Who said yes to this round. */
+  signedIds: string[];
 }
 
 /**
@@ -105,7 +107,17 @@ function num(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function roundOf(raw: any): StipendRoundView {
+/** Signatures are per round: standing behind round 1 says nothing about round 2. */
+const signersOf = (vots: any[], order: number): string[] =>
+  Array.from(
+    new Set(
+      vots
+        .filter((v: any) => v.what !== false && Number(v.order ?? 1) === order)
+        .map((v: any) => String(v.users_permissions_user?.data?.id ?? ''))
+    )
+  ).filter(Boolean);
+
+function roundOf(raw: any, vots: any[]): StipendRoundView {
   const terms = normalizeTerms({
     mode: raw?.mode,
     costShare: num(raw?.costShare) ?? undefined,
@@ -127,7 +139,8 @@ function roundOf(raw: any): StipendRoundView {
     why: raw?.why ?? null,
     proposedById: raw?.proposedBy?.data?.id ? String(raw.proposedBy.data.id) : null,
     proposedByName: raw?.proposedBy?.data?.attributes?.username ?? null,
-    zman: raw?.zman ?? null
+    zman: raw?.zman ?? null,
+    signedIds: signersOf(vots, Number(raw?.ordern ?? 1))
   };
 }
 
@@ -196,7 +209,7 @@ export function buildStipendDecisionView(
   if (kind !== 'stipendProgram' && kind !== 'stipendPledge') return null;
 
   const rounds: StipendRoundView[] = (a.negostip ?? [])
-    .map(roundOf)
+    .map((r: any) => roundOf(r, a.vots ?? []))
     .sort((x: StipendRoundView, y: StipendRoundView) => x.ordern - y.ordern);
   if (rounds.length === 0) return null; // no terms on the table — nothing to decide
 
@@ -221,17 +234,7 @@ export function buildStipendDecisionView(
     new Set(funderId ? [...baseSigners, funderId] : baseSigners)
   );
 
-  // Signatures are per round: standing behind round 1 says nothing about
-  // round 2, which is what makes a counter a real question.
-  const signedIds = (
-    Array.from(
-      new Set(
-        (a.vots ?? [])
-          .filter((v: any) => v.what !== false && Number(v.order ?? 1) === standingOrder)
-          .map((v: any) => String(v.users_permissions_user?.data?.id ?? ''))
-      )
-    ) as string[]
-  ).filter(Boolean);
+  const signedIds = standing.signedIds;
 
   // Paying is a commitment, not an omission: while the funder has not signed
   // the standing round, silence must not approve it (PLAN_STIPEND §5).

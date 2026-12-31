@@ -32,6 +32,8 @@ import { counterOnAskmConfig } from './counterOnAskm.js';
 import { acceptCounterOnAskmConfig } from './acceptCounterOnAskm.js';
 import { finalizeAskmAcceptanceConfig } from './finalizeAskmAcceptance.js';
 import { voteOnMaapConfig } from './voteOnMaap.js';
+import { proposeDeliveryConfig } from './proposeDelivery.js';
+import { measureOf } from '$lib/resources/delivery';
 import { extractAskedResources, extractWegets } from '$lib/utils/levDataExtractors';
 import { resourceValue } from '$lib/resources/value';
 import { Askm } from '../../../../routes/api/timegrama/askm.svelte';
@@ -45,7 +47,7 @@ function rikma({ offer = {} as any, mine = {} as any, members = ['1', '2'] } = {
   const sp: any = { kindOf: 'total', unit: 1, ...mine, users_permissions_user: rel('7', { username: 'Noa' }) };
   const askm: any = { vots: [], rounds: [] as any[], archived: false, exists: false };
   const maap: any = { vots: [], exists: false };
-  const filed: string[] = [];
+  const filed: number[] = [];
   let failRound = false;
 
   const askmRow = () => ({
@@ -64,6 +66,8 @@ function rikma({ offer = {} as any, mine = {} as any, members = ['1', '2'] } = {
     id: '12',
     attributes: {
       name: open.name,
+      quantityDelivered: maap.quantityDelivered,
+      project: rel('3', { restime: 'feh', user_1s: list(members.map((id) => ({ id }))) }),
       vots: maap.vots.map((v: any) => ({ ...v, users_permissions_user: rel(String(v.users_permissions_user)) })),
       sp: rel('5', sp),
       open_mashaabim: rel('9', open)
@@ -90,7 +94,11 @@ function rikma({ offer = {} as any, mine = {} as any, members = ['1', '2'] } = {
     '74addUserToProject': (vars) => ((members = vars.userIds.map(String)), {}),
     '151getMaapForVote': () => ({ maap: { data: maapRow() } }),
     '3projectJSONQue': () => ({ project: rel('3', { user_1s: list(members.map((id) => ({ id }))) }) }),
-    '152updateMaapVotes': (vars) => ((maap.vots = vars.vots ?? maap.vots), {})
+    deliveryRead: () => ({ maap: { data: maapRow() } }),
+    mrUpdateCycleMaap: (vars) => (Object.assign(maap, vars.data), {}),
+    mrCreateCycleTimegrama: () => ({ createTimegrama: rel('tg2') }),
+    mrLinkMaapTimegrama: () => ({}),
+    mrCreateRikmash: (vars) => (filed.push(vars.data.total), { createRikmash: rel('rk1') })
   };
   const strapi = {
     execute: async (qid: string, vars: any) => {
@@ -104,11 +112,7 @@ function rikma({ offer = {} as any, mine = {} as any, members = ['1', '2'] } = {
     }
   };
   db.strapi = strapi;
-  const fetch = async (_url: string, init: any) => {
-    const { query } = JSON.parse(init.body);
-    if (query.includes('createRikmash')) filed.push(query);
-    return { ok: true, json: async () => ({ data: { createRikmash: { data: { id: 'rk1' } } } }) };
-  };
+  const fetch = async () => ({ ok: true, json: async () => ({ data: {} }) });
   const run = async (config: any, userId: string, params: any) =>
     (await config.graphqlOperation({ projectId: '3', ...params }, { userId, jwt: 'j', fetch }, { strapi, notifier: {} }) as any).data;
   const heart = (attributes: any) => ({ id: '1', attributes: { projects_1s: list([{ id: '3', attributes: { user_1s: list(members.map((id) => ({ id }))), ...attributes } }]) } });
@@ -127,9 +131,10 @@ function rikma({ offer = {} as any, mine = {} as any, members = ['1', '2'] } = {
     /** The receipt: its card's number, everyone's yes to it, and what the books got. */
     receive: async () => {
       const shown = (extractWegets(heart({ maaps: list([maapRow()]) }) as any)[0] as any).standing;
-      let last: any;
-      for (const by of [...members]) last = await run(voteOnMaapConfig, by, { askId: '12', what: true });
-      return { shown: resourceValue(shown), signed: last.terms.value, filed: filed.map((q) => Number(q.match(/total: ([\d.]+)/)?.[1])) };
+      // Noa says it was brought, which is her yes; then the others.
+      let last = await run(proposeDeliveryConfig, '7', { askId: '12', amount: measureOf(shown).full });
+      for (const by of members.filter((id) => id !== '7')) last = await run(voteOnMaapConfig, by, { askId: '12', what: true });
+      return { shown: resourceValue(shown), signed: last.terms.value, filed };
     },
     breakRounds: () => (failRound = true)
   };

@@ -59,8 +59,6 @@
   "nego": {
     "title": "Proposer une autre version",
     "modeQuestion": "Que proposez-vous ?",
-    "modeKeep": "Le garder, avec des modifications",
-    "modeArchive": "Le retirer, à d’autres conditions",
     "name": "Nom",
     "descrip": "Description",
     "hm": "Heures / quantité",
@@ -71,14 +69,16 @@
     "whyPlaceholder": "Ce qui vous amène à cette proposition",
     "was": "avant : {{value}}",
     "hoursQuestion": "Que deviennent les heures accumulées ?",
-    "submit": "Envoyer la proposition",
     "cancel": "Annuler",
     "sending": "Envoi…",
-    "clockReset": "L’envoi remet à zéro l’horloge de décision",
     "kindOf": "Type",
     "howMany": "Personnes nécessaires",
     "shiftsMin": "Nombre minimum de créneaux par cycle",
-    "shiftsMax": "Nombre maximum de créneaux par cycle"
+    "shiftsMax": "Nombre maximum de créneaux par cycle",
+    "outcome": "Ce que ça devient",
+    "stays": "Ça reste dans la rikma",
+    "leaves": "Ça quitte la rikma",
+    "frees": "L’engagement prend fin et le besoin s’ouvre à nouveau"
   },
   "toast": {
     "approved": "Vous avez signé la version sur la table",

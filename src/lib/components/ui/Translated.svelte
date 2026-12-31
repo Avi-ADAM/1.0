@@ -18,6 +18,9 @@
      page (or the reverse) reorders the entire surrounding run without it, and
      that is not a cosmetic bug: it makes the sentence say something else.
 
+  A **brand** (a rikma named "Event by Click", §21) is the one string shown the
+  other way round: the original stays the text, and the row is a small gloss.
+
   With no translation available — which is *every* string until the write path
   ships in P2 — it renders exactly what the site renders today: the source, with
   no extra markup, no note, and no layout shift.
@@ -29,9 +32,8 @@
     <Translated text={m.descrip} hit={translations.hits[hash]} />
 -->
 <script>
-  import { hashSource } from '$lib/translation/normalize.js';
   import { autoTranslate, showOriginals } from '$lib/stores/autoTranslate.js';
-  import { isRealTranslation } from '$lib/translation/hits.js';
+  import { brandGloss, hitIn, isBrand, isRealTranslation } from '$lib/translation/hits.js';
   import TranslatedNote from './TranslatedNote.svelte';
 
   /**
@@ -59,7 +61,7 @@
   // Resolving the row costs one sync hash of a string already in memory — no
   // query, no await. `hit` wins when given so a caller can override the lookup.
   const row = $derived(
-    hit ?? (source && translations ? translations.hits?.[hashSource(source)] : undefined)
+    hit ?? hitIn(translations?.hits, source)
   );
 
   // `off` means the reader asked for the author's words. Honour it here too,
@@ -69,13 +71,22 @@
   // An **identity row** is not a translation — its `text` is the source (§2.2)
   // — so it renders as a plain source string with no note and no toggle. See
   // the header of hits.js.
-  const available = $derived(isRealTranslation(row) && $autoTranslate !== 'off');
+  const available = $derived(isRealTranslation(row) && !isBrand(row) && $autoTranslate !== 'off');
   const showing = $derived(available && !$showOriginals ? 'translation' : 'source');
+
+  // A brand keeps the name its owner chose, at full size. How it sounds in the
+  // reader's script is a small addition, and is left out when it adds nothing.
+  const gloss = $derived($autoTranslate !== 'off' && !$showOriginals ? brandGloss(source, row) : '');
+  // Inline, not a <style> block: a scoped rule would stamp its class on the
+  // caller's own element too.
+  const GLOSS = 'display:inline-block;font-size:0.65em;font-weight:400;opacity:0.7';
   const body = $derived(showing === 'translation' && row ? row.text : source);
 </script>
 
 {#if source}
-  <svelte:element this={as} class={className} dir="auto">{body}</svelte:element>
+  <svelte:element this={as} class={className} dir="auto"
+    >{body}{#if gloss}{' '}<small style={GLOSS} dir="auto">{gloss}</small>{/if}</svelte:element
+  >
 
   <!-- The provenance line lives in its own component because a card whose body
        is one <a href> cannot nest a <button>; it renders one note per card

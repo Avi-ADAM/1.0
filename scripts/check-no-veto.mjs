@@ -41,7 +41,6 @@ const WHAT_FALSE = {
     // Objection to the standing round only; the counter (nego) button sits beside it.
     'src/lib/components/lev/pandingMesima.svelte': [1, 'round objection (voteOnPendm), negoM beside it'],
     'src/lib/components/lev/pmas.svelte': [1, 'round objection (voteOnPmash), negoM beside it'],
-    'src/lib/components/lev/weget.svelte': [1, 'round objection (voteOnMaap), counter beside it'],
     'src/lib/components/lev/reqtom.svelte': [2, 'round objection (voteOnAskm), request stays open'],
     'src/lib/server/fulfillment/consent.ts': [1, 'asked party pauses a fulfillment round'],
     // Not a vote at all.

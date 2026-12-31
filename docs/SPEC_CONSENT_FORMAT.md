@@ -279,6 +279,7 @@ escType(s) = esc(s), then every : becomes \:
 | `codeLicense` | `{ license, openYears }` אחרי `normalizeLicenseChange` |
 | `values` | **כל** הקבוצה אחרי השינוי, ids כמחרוזות, ממוינים ביחידות קוד |
 | `address` / `look` | מה שהוחל בפועל, אחרי הוולידציה מחדש |
+| `nameKind` | `'brand'` / `'descriptive'`, או `null` = המנוע מחליט אם השם הוא מותג |
 
 - **הערך המלא, לא דלתא.** שני amends של אותו path מתקפלים לפי הסדר הטופולוגי בלבד.
 - **`order` = `"<path>#<decisionId | direct>"`.** מפתח ה-dedupe (§6.2) לא כולל את ה-path,

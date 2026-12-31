@@ -1,112 +1,63 @@
+<!--
+  /terms - the terms of service, in every language of the site.
+
+  Each section is a title and its paragraphs in the `terms` namespace. A change
+  of what the terms say changes every locale, `terms.hero.updated` in all of
+  them, and the page's `lastmod` in sitemap.xml/+server.js.
+-->
 <script>
-  import { resolve } from '$app/paths';
+  import { t } from '$lib/translations';
 
   let { data } = $props();
+
+  // Shown once content reports are open (PLAN_REPORTS stage 3), the AI's look at them while it is on, and its look at
+  // what was just published (PLAN_PUBLISH_SCAN) while that is on.
+  const reports = $derived(
+    data.contentReports ? ['p2', ...(data.contentReview ? ['p3'] : []), ...(data.publishScan ? ['p4'] : [])] : []
+  );
+
+  const SECTIONS = $derived([
+    { id: 'service', body: ['p1'] },
+    { id: 'account', body: ['p1'] },
+    { id: 'partners', body: ['p1'] },
+    { id: 'agents', body: ['p1'] },
+    { id: 'use', body: ['p1', ...reports] },
+    { id: 'changes', body: ['p1'] }
+  ]);
 </script>
 
 <svelte:head>
-  <title>Terms of service | 1lev1</title>
-  <meta
-    name="description"
-    content="Terms of service for the 1lev1 platform and its AI assistant connector."
-  />
-  <link rel="canonical" href="https://www.1lev1.com/terms" />
+  <title>{$t('terms.meta.title')}</title>
+  <meta name="description" content={$t('terms.meta.description')} />
+  <meta property="og:title" content={$t('terms.meta.title')} />
+  <meta property="og:description" content={$t('terms.meta.description')} />
 </svelte:head>
 
 <article class="terms-wrap">
   <header>
-    <p class="eyebrow">1lev1 terms of service</p>
-    <h1>Use 1lev1 with care and mutual consent</h1>
-    <p class="updated">Last updated: November 19, 2026</p>
+    <p class="eyebrow">{$t('terms.hero.eyebrow')}</p>
+    <h1>{$t('terms.hero.title')}</h1>
+    <p class="updated">{$t('terms.hero.updated')}</p>
   </header>
 
-  <section>
-    <h2>1. The service</h2>
-    <p>
-      1lev1 is a platform for people who create, work and share value together through consent-based
-      partnerships called rikmas. These terms apply to the 1lev1 website, apps, public API and AI assistant
-      connector (MCP).
-    </p>
-  </section>
+  {#each SECTIONS as s, i (s.id)}
+    <section id={s.id} aria-labelledby={`terms-${s.id}`}>
+      <h2 id={`terms-${s.id}`}>{i + 1}. {$t(`terms.${s.id}.title`)}</h2>
+      {#each s.body as p (p)}
+        <p>{$t(`terms.${s.id}.${p}`)}</p>
+      {/each}
+    </section>
+  {/each}
 
-  <section>
-    <h2>2. Your account and your information</h2>
+  <section id="contact" aria-labelledby="terms-contact">
+    <h2 id="terms-contact">{SECTIONS.length + 1}. {$t('terms.contact.title')}</h2>
     <p>
-      Keep your account credentials and API keys private. You are responsible for activity performed through
-      your account and for ensuring that information you add is accurate and that you have the right to share it.
-      You may revoke an API key or disconnect an AI assistant at any time in Settings.
+      {$t('terms.contact.emailBefore')}<a href="mailto:notifications@1lev1.com" dir="ltr">notifications@1lev1.com</a
+      >{$t('terms.contact.emailAfter')}
     </p>
-  </section>
-
-  <section>
-    <h2>3. Partners and consent</h2>
     <p>
-      Work hours, shares, proposals, votes and profit-split records can affect other members of a rikma. Use
-      1lev1 honestly and respect the consent process for shared decisions. Do not use the service to impersonate
-      someone, misrepresent work, evade another member's consent, or interfere with another person's access.
-    </p>
-  </section>
-
-  <section>
-    <h2>4. AI assistants and MCP</h2>
-    <p>
-      When you connect an AI assistant, it can act with the permissions of the account and API key you give it.
-      Review its work before approving a shared change. The connector is designed to prepare proposals and route
-      consequential shared decisions to the people affected; it does not replace your judgment or any agreement
-      between partners.
-    </p>
-  </section>
-
-  <section>
-    <h2>5. Acceptable use</h2>
-    <p>
-      Do not use 1lev1 to break the law, harm people, transmit malicious code, compromise security, scrape data
-      without permission, or disrupt the service. We may limit or suspend access that threatens people, the
-      service or its users.
-    </p>
-    {#if data.contentReports}
-      <!-- Shown once content reports are open (PLAN_REPORTS stage 3). -->
-      <p>
-        Anyone can report content that breaks these terms. The people who handle reports usually write to whoever
-        published it first and suggest a change; they may answer within 7 days, and without an answer the content is
-        hidden from others. Content that puts someone in danger or exposes private details may be hidden at once,
-        for up to 3 days while it is decided on. Reported content is hidden, not deleted. Whoever published it can
-        see it and answer, and is not told who reported it.
-      </p>
-      {#if data.contentReview}
-        <p>
-          Reported content is also checked automatically by an AI. If it finds sexual content, a threat to someone or
-          another person's private details, it hides the content until a person has looked at it. It cannot delete
-          anything, and only a person decides what happens next.
-        </p>
-      {/if}
-      {#if data.publishScan}
-        <p>
-          Content that everyone can see is also checked by an AI right after it is published or changed. Severe
-          content, such as sexual content, threats, exposed private details, hatred or offers of something illegal,
-          is hidden at once. Whoever published it is told why and can answer, and a person looks at it, usually
-          within two days, and decides. Where the AI is only in doubt, the content stays shown until a person has
-          looked at it.
-        </p>
-      {/if}
-    {/if}
-  </section>
-
-  <section>
-    <h2>6. Availability and changes</h2>
-    <p>
-      We work to keep 1lev1 available and accurate, but the service is provided as available and may change over
-      time. We may update these terms; the date above will change when we do. Continued use after an update means
-      you accept the updated terms to the extent allowed by law.
-    </p>
-  </section>
-
-  <section>
-    <h2>7. Contact</h2>
-    <p>
-      Questions, concerns or reports can be sent to
-      <a href="mailto:notifications@1lev1.com">notifications@1lev1.com</a>. Our handling of personal information
-      is described in the <a href={resolve('privacy')}>Privacy Policy</a>.
+      {$t('terms.contact.privacyBefore')}<a href="/privacy">{$t('terms.contact.privacy')}</a
+      >{$t('terms.contact.privacyAfter')}
     </p>
   </section>
 </article>
@@ -163,6 +114,10 @@
 
   p {
     margin: 0;
+  }
+
+  section p + p {
+    margin-top: 0.9rem;
   }
 
   a {

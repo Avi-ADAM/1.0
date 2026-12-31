@@ -44,6 +44,7 @@ import { runBackfill } from '$lib/server/translation/backfill.js';
 import { loadBackfillState, saveBackfillState } from '$lib/server/translation/backfillStore.js';
 import { BACKFILL_SOURCES, activeSources } from '$lib/server/translation/backfillSources.js';
 import { compactDemand, demandByLocale, readDemand, serverDemandLog } from '$lib/server/translation/demand.js';
+import { getNameKinds } from '$lib/server/translation/nameKinds.js';
 import { CACHE_LOCALES } from '$lib/translation/storable.js';
 import { importReviewedVocab } from '$lib/server/translation/vocabImport.js';
 import { clearVocabMaps } from '$lib/server/translation/vocabMap.js';
@@ -192,6 +193,7 @@ export async function GET({ url, fetch }) {
       enabled: readsCache,
       state,
       demand,
+      nameKinds: await getNameKinds(fetch),
       budget,
       batch: cfg.batch,
       pageSize: Number(url.searchParams.get('pageSize')) || 200,

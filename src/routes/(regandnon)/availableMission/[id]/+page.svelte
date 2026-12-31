@@ -170,18 +170,15 @@
   // Propose custom terms (Path B/D). The server checks membership and routes:
   // a rikma member → Path D (project round); a non-member → Path B (candidate round).
   let negoOpen = $state(false);
-  let negoLoading = $state(false);
   const closeNego = () => {
     negoOpen = false;
-    negoLoading = false;
   };
   async function negoSubmit({ newValues, originalValues }) {
     const inD = data.alld;
     if (!inD?.attributes?.project?.data) {
       // Concierge missions don't support nego yet
       toast.error($t('pages.availMission.negoUnavailable'));
-      negoLoading = false;
-      return;
+      return false;
     }
     try {
       const result = await executeAction('proposeOnOpenMission', {
@@ -193,8 +190,7 @@
       });
       if (!result.success) {
         toast.error(result.error?.message ?? $t('pages.availMission.sendOfferError'));
-        negoLoading = false;
-        return;
+        return false;
       }
       closeNego();
       alr = true;
@@ -206,11 +202,10 @@
       withdrawnNote = false;
       success = true;
       setTimeout(() => { success = false; }, 15000);
-      toast.success(`${$t('pages.availMission.fnnn')}`);
     } catch (error) {
       console.error(error);
       toast.error($t('pages.availMission.genericError'));
-      negoLoading = false;
+      return false;
     }
   }
 
@@ -955,43 +950,35 @@
 
                 <DialogOverlay isOpen={negoOpen} onDismiss={closeNego} class="overlay">
                   <div transition:fly={{ y: 40, opacity: 0, duration: 250 }}>
-                    <DialogContent class="nego surface-dialog" aria-label="form">
-                      <button
-                        onclick={closeNego}
-                        style="margin: 0 auto;"
-                        class="hover:bg-barbi text-barbi hover:text-gold font-bold rounded-full"
-                        aria-label={$t('common.close')}>✕</button
-                      >
-                      {#if negoLoading}
-                        <Spinner size="lg" />
-                      {:else if negoOpen && data.alld.attributes.project?.data}
+                    <DialogContent class="nego-studio surface-dialog" aria-label={data.alld.attributes.name}>
+                      {@const rikma = data.alld.attributes.project?.data}
+                      {#if rikma}
                         <NegoM
-                          onLoad={() => (negoLoading = true)}
                           onClose={closeNego}
+                          onDismiss={closeNego}
                           onSubmit={negoSubmit}
+                          createdAt={data.alld.attributes.createdAt}
                           descrip={data.alld.attributes.descrip}
-                          projectName={data.alld.attributes.project.data.attributes.projectName}
+                          projectName={rikma.attributes.projectName}
                           name1={data.alld.attributes.name}
                           hearotMeyuchadot={data.alld.attributes.hearotMeyuchadot}
                           noofhours={data.alld.attributes.noofhours}
                           perhour={data.alld.attributes.perhour}
                           baseRate={data.alld.attributes.baseRate}
-                          projectId={String(data.alld.attributes.project.data.id)}
-                          total={(data.alld.attributes.noofhours || 0) *
-                            (data.alld.attributes.perhour || 0)}
-                          noofusers={data.alld.attributes.project.data.attributes.user_1s?.data
-                            ?.length || 0}
+                          projectId={String(rikma.id)}
                           pendId={String(data.mId)}
-                          skills={data.alld.attributes.skills?.data || []}
-                          tafkidims={data.alld.attributes.tafkidims?.data || []}
-                          workways={data.alld.attributes.work_ways?.data || []}
+                          skills={data.alld.attributes.skills}
+                          tafkidims={data.alld.attributes.tafkidims}
+                          workways={data.alld.attributes.work_ways}
+                          withActs={false}
+                          location={data.alld.attributes.location}
                           mdate={data.alld.attributes.sqadualed}
                           mdates={data.alld.attributes.dates}
                           isKavua={data.alld.attributes.iskvua === true}
-                          users={[]}
                           isAsk={1}
                         />
-                      {:else if negoOpen}
+                      {:else}
+                        <button class="ms-auto block p-2" onclick={closeNego} aria-label={$t('common.close')}>✕</button>
                         <p class="text-barbi text-center p-4">{$t('pages.availMission.negoUnavailable')}</p>
                       {/if}
                     </DialogContent>

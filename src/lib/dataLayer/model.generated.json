@@ -479,6 +479,7 @@
       "newCodeLicense": {"t":"string","c":"new_code_license"},
       "newCodeLicenseYears": {"t":"integer","c":"new_code_license_years"},
       "newname": {"t":"string","c":"newname"},
+      "newNameKind": {"t":"string","c":"new_name_kind"},
       "newprides": {"t":"text","c":"newprides"},
       "newpubdes": {"t":"richtext","c":"newpubdes"},
       "valluesadd": {"t":"relation","of":"api::vallue.vallue","link":"decisions_valluesadd_links","from":"decision_id","to":"vallue_id","ord":"vallue_order","many":true},
@@ -2345,6 +2346,7 @@
     "table":"projects","type":"Project","one":"project","many":"projects","dp":true,"i18n":true,
     "attrs": {
       "projectName": {"t":"string","c":"project_name"},
+      "nameKind": {"t":"enumeration","c":"name_kind"},
       "user_1s": {"t":"relation","of":"plugin::users-permissions.user","link":"projects_user_1_s_links","from":"project_id","to":"user_id","ord":"user_order","many":true},
       "publicDescription": {"t":"richtext","c":"public_description"},
       "profilePic": {"t":"media","of":"plugin::upload.file","many":false},

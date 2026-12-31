@@ -1,9 +1,7 @@
 <script>
-  import { useFormatMoney } from '$lib/money/context.svelte';
   import Money from '$lib/components/money/Money.svelte';
   import { isRtl } from '$lib/translations';
   import { t } from '$lib/translations';
-  import { get } from 'svelte/store';
   import { msLeft } from '$lib/stores/clock.svelte';
   import Lev from '../../../celim/lev.svelte';
   import { lang } from '$lib/stores/lang.js';
@@ -13,7 +11,9 @@
   import { isMobileOrTablet } from '$lib/utilities/device';
   import CardHeader from './CardHeader.svelte';
   import VoteStatusDisplay from './VoteStatusDisplay.svelte';
-  import VersionHistory from '$lib/components/conf/VersionHistory.svelte';
+  import VersionCompare from '$lib/components/nego/VersionCompare.svelte';
+  import DecisionVersions from '$lib/components/nego/DecisionVersions.svelte';
+  import { SALE_FIELDS, saleVersions } from '$lib/nego/claims';
   import { getProjectData } from '$lib/stores/projectStore.js';
   import RichText from '$lib/celim/ui/richText.svelte';
   import QuestionVersion from '../QuestionVersion.svelte';
@@ -59,6 +59,7 @@
    * @property {any} [saleClaim]
    * @property {any} [currentValue]
    * @property {any} [newValue]
+   * @property {import('$lib/nego/claims').DecisionRounds | null} [rounds] - every version of a settings proposal
    */
 
   /** @type {Props} */
@@ -107,8 +108,9 @@
     question = null,
     /** @type {boolean} a settings proposal answered with another version, never a no (PLAN_NEGOTIATION_EVERYWHERE N2) */
     counterable = false,
+    /** @type {import('$lib/nego/claims').DecisionRounds | null} every version of a settings proposal, once its details are read */
+    rounds = null,
   } = $props();
-  const fmtMoney = useFormatMoney();
   // A field like the rikma's description is stored as rich-text HTML: render
   // it, don't print its tags.
   const looksLikeHtml = (/** @type {unknown} */ v) => typeof v === 'string' && /<[a-z][^>]*>/i.test(v);
@@ -171,108 +173,8 @@
     }
   };
 
-  // ── Version history (side-by-side negom rounds) ───────────────────────────
-  // The ping-pong of a saleClaim is round 1 (the original report) followed by
-  // one negom entry per precision round. We rebuild each round's full value set
-  // and hand it to <VersionHistory> so both parties can read the whole
-  // negotiation trail at a glance and see exactly what each round changed.
-  // Proposer per round is read off the decision's `vots` (order = round), with a
-  // sensible fallback (round 1 = reporter, then the sides alternate).
-  const proposerNameForOrder = (order) => {
-    const reporter = saleClaim?.reporterName || (saleClaim?.reporterId ?? '');
-    const holder = saleClaim?.holderName || (saleClaim?.holderId ?? '');
-    if (order <= 1) return reporter;
-    const vot = (saleClaim?.vots ?? []).find(
-      (v) => Number(v?.order) === Number(order) && v?.what
-    );
-    const vid = String(
-      vot?.users_permissions_user?.data?.id ?? vot?.ide ?? ''
-    );
-    if (vid && vid === String(saleClaim?.reporterId)) return reporter;
-    if (vid && vid === String(saleClaim?.holderId)) return holder;
-    // Fallback: rounds alternate; the holder usually counters first (round 2).
-    return order % 2 === 0 ? holder : reporter;
-  };
-
-  const saleClaimVersions = $derived.by(() => {
-    if (!saleClaim) return [];
-    const negom = saleClaim.negom ?? [];
-    if (negom.length === 0) return []; // nothing to compare yet — single block shown
-    const cur = saleClaim.current ?? {};
-    const round1Price =
-      cur.unit && Number(cur.unit) !== 0
-        ? Number(cur.in) / Number(cur.unit)
-        : Number(cur.in ?? 0);
-    // Raw, comparable value tuples for every round.
-    const raw = [
-      {
-        order: 1,
-        hm: Number(cur.unit ?? 0),
-        price: round1Price,
-        start: cur.startDate ?? null,
-        finish: cur.finishDate ?? null,
-        notes: cur.note ?? ''
-      },
-      ...negom.map((n, i) => ({
-        order: i + 2,
-        hm: n?.hm != null ? Number(n.hm) : null,
-        price: n?.price != null ? Number(n.price) : null,
-        start: n?.sqadualed ?? null,
-        finish: n?.sqadualedf ?? null,
-        notes: n?.notes ?? ''
-      }))
-    ];
-    const money = (n) =>
-      n == null || Number.isNaN(Number(n)) ? '—' : fmtMoney(n);
-    return raw.map((r, i) => {
-      const prev = i > 0 ? raw[i - 1] : null;
-      const total = r.hm != null && r.price != null ? r.hm * r.price : null;
-      const prevTotal =
-        prev && prev.hm != null && prev.price != null ? prev.hm * prev.price : null;
-      const isCurrent = r.order === (saleClaim.standingOrder ?? raw.length);
-      return {
-        title:
-          r.order === 1
-            ? get(t)('lev.hachlata.theClaim')
-            : `${get(t)('lev.hachlata.roundWord')} ${r.order}`,
-        by: proposerNameForOrder(r.order),
-        current: isCurrent,
-        fields: [
-          {
-            label: get(t)('lev.hachlata.qty'),
-            value: r.hm ?? '—',
-            changed: prev != null && Number(prev.hm) !== Number(r.hm)
-          },
-          {
-            label: get(t)('lev.hachlata.unitShort'),
-            value: money(r.price),
-            changed: prev != null && Number(prev.price) !== Number(r.price)
-          },
-          {
-            label: get(t)('lev.hachlata.total'),
-            value: money(total),
-            emphasize: true,
-            changed: prev != null && Number(prevTotal) !== Number(total)
-          },
-          {
-            label: get(t)('lev.hachlata.start'),
-            value: fmtDate(r.start) || '—',
-            changed: prev != null && (prev.start ?? '') !== (r.start ?? '')
-          },
-          {
-            label: get(t)('lev.hachlata.finish'),
-            value: fmtDate(r.finish) || '—',
-            changed: prev != null && (prev.finish ?? '') !== (r.finish ?? '')
-          },
-          {
-            label: get(t)('lev.hachlata.note'),
-            value: r.notes || '—',
-            changed: prev != null && (prev.notes ?? '') !== (r.notes ?? '')
-          }
-        ]
-      };
-    });
-  });
+  // The report, then every counter to it.
+  const saleClaimVersions = $derived(saleVersions(saleClaim));
 
   // Was `setInterval(…, 1)` with no clearInterval — one leaking 1ms timer per
   // mounted card. Now a single shared 100ms clock drives every countdown on the
@@ -445,13 +347,15 @@
           </div>
         {/if}
 
-        {#if saleClaimVersions.length > 0}
+        {#if saleClaimVersions.length > 1}
           <!-- A negotiation trail exists: show every round side-by-side so both
                parties can read what each precision changed. -->
           <div class="pt-2 border-t border-gray-200 dark:border-gray-700">
-            <VersionHistory
+            <VersionCompare
               versions={saleClaimVersions}
-              label={$t('lev.hachlata.precisionHistory')}
+              fields={SALE_FIELDS}
+              {projectId}
+              title={$t('nego.v.versions', { count: saleClaimVersions.length })}
             />
           </div>
         {:else}
@@ -1092,6 +996,9 @@
         {missionDetails}
       </p>
     {/if}
+
+    <!-- כל הגרסאות של ההצעה: מי הציע מה, ומה השתנה -->
+    <DecisionVersions {rounds} votes={users} {toolset} {question} {projectId} />
 
     <!-- Vote Summary -->
     <div class="mt-auto pt-4 border-t border-gray-200 dark:border-gray-700/50">

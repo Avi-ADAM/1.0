@@ -145,9 +145,7 @@
   },
   "counter": {
     "title": "Proposer d’autres conditions",
-    "intro": "Il n’y a pas de « non » ici. Proposez un autre taux, un autre budget ou une autre répartition du coût — et cela devient la version sur la table.",
-    "why": "Pourquoi ces conditions",
-    "clockNote": "Une contre-proposition relance le délai de réponse."
+    "why": "Pourquoi ces conditions"
   },
   "pay": {
     "cardType": "Cycle d’allocation à payer",
@@ -188,7 +186,6 @@
     "cancel": "Annuler",
     "sending": "Envoi…",
     "propose": "Envoyer la proposition",
-    "sendCounter": "Envoyer des contre-conditions",
     "approve": "Approuver",
     "approving": "Approbation…",
     "negotiate": "Proposer autrement",
@@ -359,5 +356,8 @@
     "bodyWindow": "{{hours}} heures approuvées dépassent le plafond ({{count}}). Si elles ne sont pas payées maintenant, elles ne sont pas effacées — elles restent ouvertes pour que vous en décidiez tous les deux.",
     "receivedWindow": "J’ai aussi été payé pour elles",
     "confirmReceivedWindow": "Confirmer que vous avez reçu {{count}} de {{name}} — tout le cycle, y compris les heures au-delà du plafond ?"
+  },
+  "nego": {
+    "share": "Part du coût portée par la personne qui reçoit"
   }
 }

@@ -4,6 +4,7 @@ import { calcDeadlineMs } from './actionUtils.js';
 import { licenseChanged, normalizeLicenseChange } from '$lib/codeLicense/codeLicense.js';
 import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 import { decisionToAmend, directEditAmends, type Amend } from '$lib/consent/specs/projectAmend';
+import { isNameKindChoice, nameKindChoice, storedNameKind } from '$lib/projectDetails/nameKind';
 import { alreadyProposed, sameName, sameRichText, splitByOpenVote, type OpenDecision } from '$lib/projectDetails/detailProposals';
 
 const toVal = (v: string | undefined | null): string | null =>
@@ -46,7 +47,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     vallueIds = [],
     newPicId,
     codeLicense,
-    codeLicenseOpenYears
+    codeLicenseOpenYears,
+    nameKind
   } = params;
 
   // PLAN_CODE_RIKMA §2.2 — an unknown license is refused, not guessed.
@@ -55,6 +57,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
   if (codeLicense !== undefined && !nextLicense) {
     throw new Error(`Unknown code license: ${codeLicense}`);
   }
+  if (nameKind !== undefined && !isNameKindChoice(nameKind)) throw new Error(`Unknown kind of name: ${nameKind}`);
 
   const projectRes = await strapi.execute(
     'getProjectBaseInfo',
@@ -75,6 +78,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     licenseChanged({ license: attrs.codeLicense, openYears: attrs.codeLicenseOpenYears }, nextLicense)
       ? nextLicense
       : null;
+  // Undefined = not asked, or as it is today.
+  const nextNameKind = nameKind !== undefined && nameKind !== nameKindChoice(attrs.nameKind) ? nameKind : undefined;
 
   if (memberCount <= 1) {
     const text = {
@@ -103,7 +108,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
               codeLicenseOpenYears: licenseDiff.openYears,
               codeLicenseSince: new Date().toISOString()
             }
-          : {})
+          : {}),
+        ...(nextNameKind ? { nameKind: storedNameKind(nextNameKind) } : {})
       },
       context.jwt,
       context.fetch
@@ -125,7 +131,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
       restime: restime || currentRestime,
       valueIds: vallueIds.map(String),
       picId: newPicId,
-      license: licenseDiff ? { license: licenseDiff.license, openYears: licenseDiff.openYears } : null
+      license: licenseDiff ? { license: licenseDiff.license, openYears: licenseDiff.openYears } : null,
+      nameKind: nextNameKind ? storedNameKind(nextNameKind) : undefined
     });
     return {
       data: { ...(result.data?.updateProject?.data?.attributes ?? {}), amends },
@@ -170,6 +177,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
       extra: { newCodeLicense: licenseDiff.license, newCodeLicenseYears: licenseDiff.openYears }
     });
   }
+
+  if (nextNameKind) decisionsToCreate.push({ kind: 'nameKind', extra: { newNameKind: nextNameKind } });
 
   const newVallueIds = vallueIds.map(String);
   const addedIds = newVallueIds.filter((id: string) => !currentVallueIds.includes(id));
@@ -298,7 +307,8 @@ export const updateProjectDetailsConfig: ActionConfig = {
     vallueIds: { type: 'array', required: false },
     newPicId: { type: 'string', required: false },
     codeLicense: { type: 'string', required: false },
-    codeLicenseOpenYears: { type: 'number', required: false }
+    codeLicenseOpenYears: { type: 'number', required: false },
+    nameKind: { type: 'string', required: false, description: 'Is the name a brand (kept as written) or a description (translated): auto | brand | descriptive' }
   },
 
   authRules: [

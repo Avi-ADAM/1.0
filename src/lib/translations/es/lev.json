@@ -652,16 +652,12 @@
     "proposeEnd": "Proponer terminar el recurso",
     "proposeEndHint": "Este recurso no es un compromiso tuyo, así que esto es una propuesta: quien lo aporta y el resto de la rikma pueden aprobarla, conversarla o proponer otra cosa. Sin respuesta, se aprueba sola.",
     "proposeEndCycle": "El recurso termina al final de su ciclo, no a la mitad.",
-    "mustExplain": "Explica, por favor",
-    "missingForApproval": "¿Qué falta para confirmar que se recibió el recurso?",
     "proposeOtherAmount": "Proponer una cantidad diferente",
     "reportedAmount": "Cantidad reportada:",
     "proposedAmount": "Cantidad propuesta:",
     "amountYouPropose": "Cantidad que propones",
     "whyMoveAmount": "¿Por qué cambiar la cantidad? (se publicará en el chat)",
     "submitProposal": "Enviar propuesta",
-    "explainProposal": "Explica la propuesta, por favor",
-    "addHours": "Añadir horas",
     "approveAria": "Aprobar la recepción del recurso",
     "reportApproveAria": "Informar y aprobar el gasto",
     "objectAria": "Objetar",
@@ -1006,6 +1002,7 @@
       "newWlink": "Cambio de sitio web",
       "timtoM": "Cambio de duración del voto",
       "codeLicense": "Cambio de licencia de código",
+      "nameKind": "Cómo se traduce el nombre de la rikma",
       "vallueadd": "Añadir valores",
       "vallueles": "Quitar valores",
       "pic": "Cambio de logo de la rikma",
@@ -1026,6 +1023,7 @@
       "stipendSeeking": "Busca financiador",
       "suggestedForMe": "Una sugerencia para ti",
       "reportedBy": "Reportado por {{name}}",
+      "awaitedFrom": "A la espera de la entrega de {{name}}",
       "deliveredBy": "Entregado por {{name}}",
       "welcome": "Te uniste a la rikma",
       "offeredOn": "Ofrecido en {{name}}",
@@ -1497,6 +1495,11 @@
       "rikmaDelayed": "Licencia de rikma que se abre después",
       "rikmaShared": "Rikma compartida, crea con nosotros",
       "rikmaSharedDelayed": "Rikma compartida que se abre después"
+    },
+    "nameKind": {
+      "auto": "Lo decide el sitio",
+      "brand": "Una marca: el nombre queda como está escrito",
+      "descriptive": "Una descripción: el nombre se traduce al idioma de quien lee"
     }
   },
   "empty": {
@@ -1533,5 +1536,90 @@
     "counterIntro": "Aquí no hay un \"no\". Propón otra versión, o propón dejarlo como está. Eso también es una versión, y la rikma la firma como cualquier otra.",
     "needsFirst": "Nadie lo ha aprobado todavía. El silencio cuenta como consentimiento solo después de la primera aprobación.",
     "seeItem": "Verlo completo"
+  },
+  "delivery": {
+    "agreed": "Lo que se acordó traer:",
+    "headWaiting": "Un recurso en camino a la rikma",
+    "headOpen": "Se avisó de la entrega. ¿Llegó?",
+    "aria": "El recurso en camino: coordinación y respuestas",
+    "leftToBring": "Falta traer:",
+    "waitingMine": "Cuando lo entregues, dilo aquí",
+    "waitingFor": "A la espera de la entrega de {{name}}",
+    "coordinate": "En este chat se coordina toda la rikma: dónde, cuándo y qué hay que traer.",
+    "said": "Sobre la mesa, de {{name}}:",
+    "nothingArrived": "Todavía no llegó nada",
+    "allArrived": "Llegó todo",
+    "arrived": "Llegó:",
+    "outOf": "de",
+    "willBeFiled": "Se registrará en la rikma:",
+    "silence": "Si no hay otra respuesta hasta el {{when}}, esta versión queda aceptada.",
+    "history": "Lo dicho hasta ahora",
+    "chatCoordinate": "Coordinar en el chat",
+    "clarify": "Aclarémoslo",
+    "gave": "Ya lo entregué",
+    "gavePart": "Entregué una parte",
+    "cannot": "No puedo traerlo",
+    "findOther": "Proponer buscar a otra persona",
+    "received": "Llegó",
+    "receivedOther": "Llegó de otra manera",
+    "agreeNothing": "Así es, no llegó",
+    "signed": "Tu respuesta quedó registrada. Faltan las demás.",
+    "back": "Volver",
+    "send": "Enviar",
+    "why": "¿Qué pasó? (lo verá todo el mundo)",
+    "whatOfRest": "¿Y el resto?",
+    "partTitle": "¿Qué entregaste?",
+    "counterTitle": "¿Qué llegó?",
+    "howManyUnits": "¿Cuántas unidades?",
+    "howLong": "¿Por cuánto tiempo?",
+    "worth": "Por un valor de",
+    "count": {
+      "units": "{{count}} unidades",
+      "days": "{{count}} días",
+      "months": "{{count}} meses",
+      "years": "{{count}} años",
+      "all": "Todo",
+      "nothing": "Nada"
+    },
+    "period": {
+      "daily": "días",
+      "monthly": "meses",
+      "yearly": "años"
+    },
+    "option": {
+      "all": "Llegó todo",
+      "part": "Llegó una parte",
+      "none": "No llegó nada"
+    },
+    "rest": {
+      "more": "{{name}} todavía traerá el resto",
+      "other": "Buscar a otra persona que traiga el resto",
+      "none": "El resto ya no hace falta"
+    },
+    "withdraw": {
+      "title": "¿Dejar de traer este recurso?",
+      "what": "Deja de estar a tu cargo enseguida y se abre de nuevo a quien pueda traerlo. Se avisará a la rikma.",
+      "endsMembership": "Es tu único compromiso en esta rikma, así que también terminará tu membresía en ella.",
+      "why": "Unas palabras para la rikma (opcional)",
+      "confirm": "No puedo traerlo"
+    },
+    "other": {
+      "title": "¿Buscar a otra persona que lo traiga?",
+      "what": "Es una propuesta: {{name}} y el resto de la rikma pueden aprobarla o responder otra cosa. Si nadie responde en el tiempo de respuesta de la rikma, el recurso se abre a otras personas."
+    },
+    "problem": {
+      "tooMuch": "Es más de lo acordado.",
+      "howMuch": "¿Cuánto llegó? Más que nada y menos que todo.",
+      "note": "Unas palabras sobre lo que pasó, para que se entienda.",
+      "same": "Esta versión ya está sobre la mesa. Puedes aprobarla."
+    },
+    "toast": {
+      "moved": "Algo cambió entretanto. Actualiza la página para ver la nueva versión.",
+      "failed": "No se envió. Puedes intentarlo de nuevo.",
+      "sent": "Enviado. A la espera de las demás respuestas.",
+      "signed": "Tu respuesta quedó registrada",
+      "settled": "Hubo acuerdo de todos y quedó registrado",
+      "withdrawn": "El recurso ya no está a tu cargo y quedó abierto a otras personas"
+    }
   }
 }

@@ -22,6 +22,7 @@
 import { readsCache, stateDir, type SurfaceKey } from './config.js';
 import { readTranslationCache } from './store.js';
 import { serverDemandLog } from './demand.js';
+import { withNameKinds } from './nameKinds.js';
 import { collect } from '$lib/translation/collect.js';
 import { paragraphs } from '$lib/events/model';
 import { plainForTranslation } from '$lib/translation/richText.js';
@@ -83,8 +84,9 @@ export async function translateSurface(
     const reader: AutoTranslatePref = pref === 'off' || pref === 'always' ? pref : 'onDemand';
     if (reader === 'off') return OFF;
 
-    const strings = collect(groups as never);
-    if (strings.length === 0) return OFF;
+    const collected = collect(groups as never);
+    if (collected.length === 0) return OFF;
+    const strings = await withNameKinds(collected, fetch);
 
     const payload = await readTranslationCache(strings, locale, { fetch, pref: reader });
 

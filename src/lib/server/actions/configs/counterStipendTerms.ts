@@ -46,6 +46,10 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   const numOr = (key: string, fallback: number | null | undefined) =>
     values[key] != null && values[key] !== '' ? Number(values[key]) : fallback;
 
+  /** A ceiling can also be taken off: `null` is "none", and leaving it out is "as it stands". */
+  const capOr = (key: string, standingCap: number | null | undefined) =>
+    values[key] === null ? null : numOr(key, standingCap);
+
   // A counter carries the *whole* set of terms — the fields the counterer did
   // not touch stay as they stand, so nothing silently reverts to a default.
   const terms = normalizeTerms({
@@ -53,10 +57,10 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     costShare: numOr('costShare', standing.costShare),
     equityMultiplier: numOr('equityMultiplier', standing.equityMultiplier),
     stipendRate: numOr('stipendRate', standing.stipendRate),
-    monthlyCap: numOr('monthlyCap', standing.monthlyCap),
-    totalCap: numOr('totalCap', standing.totalCap),
+    monthlyCap: capOr('monthlyCap', standing.monthlyCap),
+    totalCap: capOr('totalCap', standing.totalCap),
     noticeCycles: numOr('noticeCycles', standing.noticeCycles),
-    revenueTrigger: numOr('revenueTrigger', standing.revenueTrigger),
+    revenueTrigger: capOr('revenueTrigger', standing.revenueTrigger),
     recourse: values.recourse ?? standing.recourse,
     scope: values.scope ?? standing.scope,
     start: values.start ?? standing.start,
