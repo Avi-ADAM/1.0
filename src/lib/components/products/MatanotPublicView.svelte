@@ -140,7 +140,7 @@
                 {@const name =
                   a.mesimabetahalich?.data?.attributes?.name ??
                   a.pendm?.data?.attributes?.name ??
-                  '—'}
+                  '-'}
                 <tr>
                   <td>{name}{#if groupCurve}<span class="shape-tag">{shapeTag(a)}</span>{/if}</td>
                   <td>{a.hoursPerUnit ?? 0}</td>
@@ -172,7 +172,7 @@
                 {@const name =
                   a.mashabetahalich?.data?.attributes?.name ??
                   a.pmash?.data?.attributes?.name ??
-                  '—'}
+                  '-'}
                 <tr>
                   <td>{name}{#if groupCurve}<span class="shape-tag">{shapeTag(a)}</span>{/if}</td>
                   <td>{a.quantityPerUnit ?? 0}</td>

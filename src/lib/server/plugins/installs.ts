@@ -63,7 +63,7 @@ export async function readToolset(run: Run, projectId: string, opts: { fresh?: b
     const [installs, catalog] = await Promise.all([readInstalls(run, key), readCatalog(run)]);
     return remember(key, resolveToolset(installs, catalog ?? []), TTL_MS);
   } catch (e) {
-    console.warn('[plugins] toolset unreadable — the rikma as it came:', { projectId: key, error: (e as Error)?.message });
+    console.warn('[plugins] toolset unreadable - the rikma as it came:', { projectId: key, error: (e as Error)?.message });
     return remember(key, unreadToolset(), FAILED_TTL_MS);
   }
 }
@@ -143,7 +143,7 @@ export async function rikmasWithout(run: Run, userId: string, plugin: string): P
       .filter((r: any) => r?.attributes?.pluginKey === plugin && r.attributes.state === 'removed' && r.attributes.project?.data?.id)
       .map((r: any) => String(r.attributes.project.data.id));
   } catch (e) {
-    console.warn('[plugins] put-away tools unreadable — nothing is hidden:', { plugin, error: (e as Error)?.message });
+    console.warn('[plugins] put-away tools unreadable - nothing is hidden:', { plugin, error: (e as Error)?.message });
     return [];
   }
 }
@@ -189,7 +189,7 @@ export async function pluginsOffEverywhere(run: Run, userId: string, keyProjects
     const away = mine.length ? [...where].filter(([, pids]) => mine.every((p: string) => pids.has(p))).map(([k]) => k) : [];
     off = new Set([...away.filter((k) => !STORE_KEYS.includes(k)), ...STORE_KEYS.filter((k) => !added.has(k))]);
   } catch (e) {
-    console.warn('[plugins] chosen tools unreadable — the store stays hidden:', (e as Error)?.message);
+    console.warn('[plugins] chosen tools unreadable - the store stays hidden:', (e as Error)?.message);
     ttl = FAILED_TTL_MS;
   }
   if (offCache.size >= MAX_ENTRIES) offCache.clear();

@@ -7,9 +7,9 @@
   "votedOn": "a voté uniquement sur d’autres versions",
   "voteDetail": {
     "back": "→ Tous les votes de la rikma",
-    "closed": "Ce vote est clos — merci d’y avoir pris part !",
+    "closed": "Ce vote est clos - merci d’y avoir pris part !",
     "recorded": "Votre vote est enregistré. La proposition attend les autres membres.",
-    "recordedNo": "Votre objection est enregistrée. La proposition ne passera pas à ces conditions — vous pouvez proposer d’autres conditions dans un tour de négociation.",
+    "recordedNo": "Votre objection est enregistrée. La proposition ne passera pas à ces conditions - vous pouvez proposer d’autres conditions dans un tour de négociation.",
     "missing": "Cet élément est introuvable ou a déjà été archivé."
   },
   "withdraw": {

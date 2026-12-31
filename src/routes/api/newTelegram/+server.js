@@ -373,7 +373,7 @@ function formatTimerSaveCard(state, lang) {
     const hours = (state.hours ?? 0).toFixed(2);
     lines.push(getText('tsHours', lang, { hours }));
     lines.push('');
-    lines.push(getText('tsNote', lang, { note: state.note || '—' }));
+    lines.push(getText('tsNote', lang, { note: state.note || '-' }));
     if (state.links.length) {
         lines.push(getText('tsLinks', lang));
         for (const link of state.links) lines.push(`• ${saveLinkLabel(link)}`);
@@ -2346,7 +2346,7 @@ export async function POST({ request, fetch: svelteFetch }) {
         // console.log("Incoming Telegram Update:", JSON.stringify(data, null, 2));
 
         if (alreadyHandled(data?.update_id)) {
-            console.warn('[telegram] update', data.update_id, 'was already handled — ignoring the redelivery');
+            console.warn('[telegram] update', data.update_id, 'was already handled - ignoring the redelivery');
             return new Response('', { status: 200 });
         }
 

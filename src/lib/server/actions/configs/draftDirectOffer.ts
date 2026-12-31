@@ -201,7 +201,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
   const terms = offerTerms(p);
   const recipientHint = String(p.recipientHint ?? '').trim();
-  if (!recipientHint) throw new Error('Say who the offer is for — only you will see it');
+  if (!recipientHint) throw new Error('Say who the offer is for - only you will see it');
   const email = String(p.recipientEmail ?? '').trim();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('That email address does not look right');
 
@@ -291,7 +291,7 @@ export const draftDirectOfferConfig: ActionConfig = {
     finnishDate: { type: 'string', required: false },
     isOnline: { type: 'boolean', required: false },
     location_hint: { type: 'string', required: false },
-    recipientHint: { type: 'string', required: true, description: 'Who the offer is for — shown to the provider only' },
+    recipientHint: { type: 'string', required: true, description: 'Who the offer is for - shown to the provider only' },
     recipientEmail: { type: 'string', required: false, description: 'When set, only the account with this email may take the offer (stored as an HMAC)' },
     missions: { type: 'array', required: false, description: '[{ name, hours, ratePerHour, notes? }]' },
     resources: { type: 'array', required: false, description: '[{ name, quantity, unitPrice, notes? }]' }

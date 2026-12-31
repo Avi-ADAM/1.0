@@ -29,7 +29,7 @@
     "scope_both_hint": "À la fois partenariat et vente directe",
     "scope_customers": "Aux clients seulement",
     "scope_customers_hint": "Vente directe comme produit",
-    "scope_note": "La proposer aux clients crée une page produit avec le prix ci-dessus. Si vous n’avez pas encore de rikma pour gérer les ventes, une sera créée pour vous — et vous pourrez toujours y inviter des associés.",
+    "scope_note": "La proposer aux clients crée une page produit avec le prix ci-dessus. Si vous n’avez pas encore de rikma pour gérer les ventes, une sera créée pour vous - et vous pourrez toujours y inviter des associés.",
     "submit_one": "Enregistrer et publier",
     "saving": "Un instant…",
     "price_required": "Un prix supérieur à zéro est nécessaire pour proposer aux clients",
@@ -71,7 +71,7 @@
   },
   "products": {
     "title": "Mes produits",
-    "subtitle": "Les produits que vous vendez directement aux clients — sans configuration de rikma",
+    "subtitle": "Les produits que vous vendez directement aux clients - sans configuration de rikma",
     "empty": "Pas encore de produits. Créez votre premier !",
     "add": "Nouveau produit",
     "name": "Nom du produit",
@@ -99,12 +99,12 @@
       "shown": "Dans la découverte",
       "hidden": "Masqué",
       "showTitle": "Afficher ce produit sur la page publique de découverte",
-      "hideTitle": "Masquer ce produit de la page publique de découverte — il reste actif dans la rikma et par lien direct"
+      "hideTitle": "Masquer ce produit de la page publique de découverte - il reste actif dans la rikma et par lien direct"
     }
   },
   "missions": {
     "title": "Missions que j’accomplis",
-    "subtitle": "Des offres de services chiffrées — ce que vous savez faire, pour combien et où",
+    "subtitle": "Des offres de services chiffrées - ce que vous savez faire, pour combien et où",
     "empty": "Vous n’avez encore ajouté aucune mission que vous proposez. Ajoutez la première !",
     "add": "Nouvelle offre",
     "per_hour": "de l’heure",
@@ -119,7 +119,7 @@
     "save_failed": "L’enregistrement a échoué",
     "online": "En ligne",
     "form_title": "Ce que je propose de faire",
-    "form_note": "L’offre est montrée aux clients et à la conciergerie — mission, portée, tarif et lieu"
+    "form_note": "L’offre est montrée aux clients et à la conciergerie - mission, portée, tarif et lieu"
   },
   "storefront": {
     "title": "Vitrine",
@@ -136,12 +136,12 @@
   },
   "onboard": {
     "title": "Que souhaitez-vous proposer ?",
-    "sub": "Missions et produits chiffrés — c’est ce que verront la conciergerie et les clients. Vous pouvez aussi passer et ajouter plus tard depuis votre profil.",
+    "sub": "Missions et produits chiffrés - c’est ce que verront la conciergerie et les clients. Vous pouvez aussi passer et ajouter plus tard depuis votre profil.",
     "journey": "Mes offres",
     "continue": "Terminer",
     "skip": "Passer à la fin",
     "done_supply_title": "Voir ce qui est demandé en ce moment",
-    "done_supply_sub": "La carte de la demande : missions et ressources que cherchent les rikmas et les clients autour de vous — plus le bouton pour ajouter votre offre.",
+    "done_supply_sub": "La carte de la demande : missions et ressources que cherchent les rikmas et les clients autour de vous - plus le bouton pour ajouter votre offre.",
     "done_supply_meta": "Pour les fournisseurs qui veulent commencer maintenant",
     "done_supply_chip_map": "Carte de la demande",
     "done_supply_chip_add": "Ajouter une offre"
@@ -159,17 +159,17 @@
     "title": "Nouveau produit",
     "where": "Où le produit doit-il vivre ?",
     "new_rikma": "Dans une nouvelle rikma",
-    "new_rikma_hint": "Nous créerons une rikma pour accueillir le produit — des associés pourront la rejoindre",
+    "new_rikma_hint": "Nous créerons une rikma pour accueillir le produit - des associés pourront la rejoindre",
     "existing_rikma": "Dans une rikma existante",
     "existing_rikma_hint": "Le produit est créé dans la rikma que vous choisissez",
     "pick_rikma": "Choisir une rikma",
     "rikma_name": "Nom de la nouvelle rikma",
     "rikma_name_ph": "ex. Le studio de Dana",
     "back": "Retour",
-    "draft_note": "Le brouillon est enregistré automatiquement — vous pouvez revenir à tout moment",
+    "draft_note": "Le brouillon est enregistré automatiquement - vous pouvez revenir à tout moment",
     "created": "Produit créé !",
     "expand": "Passer au formulaire complet",
-    "expand_hint": "Image, produit composé (missions et ressources), dates et plus — le brouillon vous suit"
+    "expand_hint": "Image, produit composé (missions et ressources), dates et plus - le brouillon vous suit"
   },
   "page": {
     "title": "Mes missions",
@@ -180,12 +180,12 @@
     "hours_done": "heures effectuées",
     "empty_doing": "Aucune mission en cours pour le moment",
     "empty_done": "Pas encore de missions accomplies",
-    "pendingRequest": "Vous avez déjà envoyé une demande d’achat — la voir",
+    "pendingRequest": "Vous avez déjà envoyé une demande d’achat - la voir",
     "editBom": "Modifier la nomenclature / le produit"
   },
   "compose": {
     "title": "Créer un produit",
-    "previewBadge": "Aperçu — action serveur pas encore branchée",
+    "previewBadge": "Aperçu - action serveur pas encore branchée",
     "name": "Nom du produit",
     "desc": "Description",
     "image": "Image",
@@ -228,9 +228,9 @@
   },
   "resources": {
     "title": "Mes ressources",
-    "subtitle": "Les choses et les lieux que vous avez et pouvez partager — avec des rikmas, avec des clients, ou les deux",
+    "subtitle": "Les choses et les lieux que vous avez et pouvez partager - avec des rikmas, avec des clients, ou les deux",
     "add": "Ajouter une ressource",
-    "empty": "Vous n’avez encore ajouté aucune ressource. Une imprimante 3D, une voiture, une pièce libre — tout ce que vous pouvez partager.",
+    "empty": "Vous n’avez encore ajouté aucune ressource. Une imprimante 3D, une voiture, une pièce libre - tout ce que vous pouvez partager.",
     "archive": "Retirer",
     "archive_confirm": "Retirer cette ressource de votre profil ?",
     "edit": "Modifier",
@@ -246,7 +246,7 @@
     "unlinked_hint": "Cette ressource a été créée sans type de ressource, donc une rikma qui la cherche ne peut pas la trouver. Retirez-la et ajoutez-la à nouveau depuis la liste.",
     "free_now": "libre maintenant",
     "taken_until": "prise jusqu’au {{date}}",
-    "taken_open": "prise — sans date de fin"
+    "taken_open": "prise - sans date de fin"
   },
   "review": {
     "eyebrow": "Un brouillon préparé pour vous",

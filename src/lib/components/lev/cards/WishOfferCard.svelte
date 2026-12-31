@@ -117,7 +117,7 @@
     logoSrc={CONCIERGE_LOGO}
     projectName={$t('lev.cards.wishOffer.concierge')}
     cardType={$t('lev.cards.wishOffer.cardType')}
-    cardTitle={buble.ratsonName || '—'}
+    cardTitle={buble.ratsonName || '-'}
     glowColor="gold"
     onProjectClick={goToWish}
   />
@@ -139,7 +139,7 @@
       <div class="min-w-0">
         <div class="text-xs text-gray-500 dark:text-gray-400">{$t('lev.cards.wishOffer.offeredBy')}</div>
         <div class="text-base font-bold text-gray-800 dark:text-gray-100 group-hover:text-barbi">
-          {buble.volunteerName || '—'}
+          {buble.volunteerName || '-'}
         </div>
       </div>
     </button>
@@ -153,7 +153,7 @@
     <!-- The offered need -->
     <div class="rounded-xl bg-gray-100 dark:bg-slate-800 border border-gray-200 dark:border-slate-600 p-3">
       <div class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1">{$t('lev.cards.wishOffer.forNeed')}</div>
-      <div class="text-base font-bold text-yellow-700 dark:text-yellow-400">{buble.missionName || '—'}</div>
+      <div class="text-base font-bold text-yellow-700 dark:text-yellow-400">{buble.missionName || '-'}</div>
     </div>
 
     <!-- Terms -->

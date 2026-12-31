@@ -439,7 +439,7 @@
             [$t('rikmaContext.shift.throughAgent'), (m) => m.doneThroughAgent],
             [$t('rikmaContext.shift.validated'), (m) => m.validated],
             [$t('rikmaContext.shift.returned'), (m) => m.returned],
-            [$t('rikmaContext.shift.median'), (m) => (m.medianHoursToValidation == null ? '—' : $t('rikmaContext.shift.hours', { count: m.medianHoursToValidation }))]
+            [$t('rikmaContext.shift.median'), (m) => (m.medianHoursToValidation == null ? '-' : $t('rikmaContext.shift.hours', { count: m.medianHoursToValidation }))]
           ] as [label, value]}
             <div class="shift-row" role="row">
               <span role="rowheader">{label}</span>

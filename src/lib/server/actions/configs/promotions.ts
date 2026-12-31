@@ -258,7 +258,7 @@ const proposeHandler: ActionExecutionHandler = async (params, context, { notifie
       templates: {
         title: { he: `🏷️ הצעה למבצע`, en: `🏷️ A promotion is proposed` },
         body: {
-          he: `${termsLine(terms, 'he')}. ${breachText(breaches, 'he')}.${late ? ' אם יאושר אחרי תאריך ההתחלה — יתחיל באישור, והסיום לא זז.' : ''} אפשר לאשר, להציע גרסה אחרת או לדבר על זה. בלי תגובה תוך ${restimeLabel(project.restime, 'he')} — זו הסכמה.`,
+          he: `${termsLine(terms, 'he')}. ${breachText(breaches, 'he')}.${late ? ' אם יאושר אחרי תאריך ההתחלה - יתחיל באישור, והסיום לא זז.' : ''} אפשר לאשר, להציע גרסה אחרת או לדבר על זה. בלי תגובה תוך ${restimeLabel(project.restime, 'he')} - זו הסכמה.`,
           en: `${termsLine(terms, 'en')}. ${breachText(breaches, 'en')}.${late ? ' If it is approved after its start date, it starts at approval and its end does not move.' : ''} Approve, propose another version or talk it over. No response within ${restimeLabel(project.restime, 'en')} approves it.`
         }
       },
@@ -312,7 +312,7 @@ const counterHandler: ActionExecutionHandler = async (params, context, { notifie
 
   // The envelope.
   if (d?.kind === 'promoPolicy') {
-    if (d.archived) throw new ActionError('CLOSED', 'This proposal is already closed — propose a new envelope');
+    if (d.archived) throw new ActionError('CLOSED', 'This proposal is already closed - propose a new envelope');
     const policy = normalizePromoPolicy(params.policy);
     if (!policy) throw new ActionError('VALIDATION_FAILED', 'policy is required');
     const out = await addPromoRound(exec, d, { proposedById: actor, why, policy });
@@ -322,7 +322,7 @@ const counterHandler: ActionExecutionHandler = async (params, context, { notifie
 
   promotion ??= d?.promotionId ? await fetchPromotion(exec, d.promotionId) : null;
   if (!promotion) throw new ActionError('NOT_FOUND', 'No such promotion');
-  if (promotion.status === 'ended') throw new ActionError('ENDED', 'This promotion has ended — propose a new one');
+  if (promotion.status === 'ended') throw new ActionError('ENDED', 'This promotion has ended - propose a new one');
 
   // The counter carries the whole version: what the counterer did not touch stays as it stands.
   const standing = d ? standingRound(d) : null;
@@ -387,8 +387,8 @@ async function notifyCounter(notifier: any, context: ActionContext, projectId: s
       templates: {
         title,
         body: {
-          he: `השעון התאפס — אפשר לאשר, לדייק שוב או לדבר על זה. בלי תגובה תוך ${restimeLabel(project.restime, 'he')} — הגרסה הזו מאושרת.`,
-          en: `The clock restarted — approve, refine again or talk it over. No response within ${restimeLabel(project.restime, 'en')} approves this version.`
+          he: `השעון התאפס - אפשר לאשר, לדייק שוב או לדבר על זה. בלי תגובה תוך ${restimeLabel(project.restime, 'he')} - הגרסה הזו מאושרת.`,
+          en: `The clock restarted - approve, refine again or talk it over. No response within ${restimeLabel(project.restime, 'en')} approves this version.`
         }
       },
       intent: 'consent',
@@ -439,7 +439,7 @@ const pauseHandler: ActionExecutionHandler = async (params, context, { notifier 
       templates: {
         title: { he: '⏸️ מבצע הושהה', en: '⏸️ A promotion was paused' },
         body: {
-          he: `${promotion.name ? `"${promotion.name}" ` : ''}הושהה ל-24 שעות${reason ? `: ${reason}` : ''}. אם לא תוצע בינתיים גרסה אחרת — הוא חוזר לפעול.`,
+          he: `${promotion.name ? `"${promotion.name}" ` : ''}הושהה ל-24 שעות${reason ? `: ${reason}` : ''}. אם לא תוצע בינתיים גרסה אחרת - הוא חוזר לפעול.`,
           en: `${promotion.name ? `"${promotion.name}" ` : 'It '}is paused for 24 hours${reason ? `: ${reason}` : ''}. Unless another version is proposed meanwhile, it runs again.`
         }
       },
@@ -463,7 +463,7 @@ const endHandler: ActionExecutionHandler = async (params, context, { notifier })
 
   // An open proposal is withdrawn by its proposer; a running promotion is ended by any member.
   if (promotion.status === 'proposed' && promotion.proposedById !== actor) {
-    throw new ActionError('NOT_PROPOSER', 'A proposal still on the table is withdrawn by whoever proposed it — counter it with 0% instead');
+    throw new ActionError('NOT_PROPOSER', 'A proposal still on the table is withdrawn by whoever proposed it - counter it with 0% instead');
   }
   await updatePromotion(exec, promotion.id, { status: 'ended', endedReason: 'early', pausedAt: null, pausedById: null });
   // A proposal that never ran priced nothing — no storefront needs to hear it was withdrawn.
@@ -532,7 +532,7 @@ const policyHandler: ActionExecutionHandler = async (params, context, { notifier
       templates: {
         title: { he: '🏷️ הצעה: מסגרת למבצעים', en: '🏷️ Proposed: an envelope for promotions' },
         body: {
-          he: `מבצע של עד ${policy.maxPct}% ועד ${policy.maxDays} ימים (${kinds.map((k) => k.he).join(', ')}) ייצא בלי הצבעה, וכל הרקמה תקבל הודעה. ${policy.floor === 'cost' ? 'אף פעם לא מתחת לעלות.' : ''} בלי תגובה תוך ${restimeLabel(project.restime, 'he')} — זו הסכמה.`,
+          he: `מבצע של עד ${policy.maxPct}% ועד ${policy.maxDays} ימים (${kinds.map((k) => k.he).join(', ')}) ייצא בלי הצבעה, וכל הרקמה תקבל הודעה. ${policy.floor === 'cost' ? 'אף פעם לא מתחת לעלות.' : ''} בלי תגובה תוך ${restimeLabel(project.restime, 'he')} - זו הסכמה.`,
           en: `A promotion of up to ${policy.maxPct}% and up to ${policy.maxDays} days (${kinds.map((k) => k.en).join(', ')}) would go out without a vote, and the whole rikma is told. ${policy.floor === 'cost' ? 'Never below cost.' : ''} No response within ${restimeLabel(project.restime, 'en')} approves it.`
         }
       },
@@ -555,7 +555,7 @@ const memberOf = (what: string) => [
 ];
 
 const TERMS_PARAMS = {
-  terms: { type: 'object' as const, required: false, description: '{ kind, name, scope, rule, startsAt, endsAt, capUnits, capOrders, perOrderMax } — or the same keys at the top level. endsAt may be null when capUnits is set: it ends on its cap instead of a date' },
+  terms: { type: 'object' as const, required: false, description: '{ kind, name, scope, rule, startsAt, endsAt, capUnits, capOrders, perOrderMax } - or the same keys at the top level. endsAt may be null when capUnits is set: it ends on its cap instead of a date' },
   kind: { type: 'string' as const, required: false, description: 'item | bundle | bxgy | store | threshold' },
   name: { type: 'string' as const, required: false },
   scope: { type: 'object' as const, required: false, description: '{ products, variants, categories, all, exclude }' },
@@ -564,7 +564,7 @@ const TERMS_PARAMS = {
   endsAt: {
     type: 'string' as const,
     required: false,
-    description: 'ISO date. Required on a new promotion unless capUnits is given — then null = it runs until the cap is used up'
+    description: 'ISO date. Required on a new promotion unless capUnits is given - then null = it runs until the cap is used up'
   },
   capUnits: { type: 'number' as const, required: false, description: 'Units on promotion; the promotion ends when they are used up' },
   capOrders: { type: 'number' as const, required: false },
@@ -589,7 +589,7 @@ export const proposePromotionConfig: ActionConfig = {
 export const counterPromotionConfig: ActionConfig = {
   key: 'counterPromotion',
   description:
-    'Put another version of a promotion on the table (a smaller cut, other dates, a narrower scope, 0%) — on an open proposal or on a running promotion — or another envelope on a proposed promoPolicy. Restarts the silence clock; there is no reject.',
+    'Put another version of a promotion on the table (a smaller cut, other dates, a narrower scope, 0%) - on an open proposal or on a running promotion - or another envelope on a proposed promoPolicy. Restarts the silence clock; there is no reject.',
   graphqlOperation: counterHandler,
   paramSchema: {
     projectId: { type: 'string', required: true, description: 'Auth + notifications' },
@@ -621,7 +621,7 @@ export const pausePromotionConfig: ActionConfig = {
 
 export const endPromotionConfig: ActionConfig = {
   key: 'endPromotion',
-  description: "End a promotion early — back to the approved prices, immediate, with a notice. A proposal still on the table is withdrawn by its proposer.",
+  description: "End a promotion early - back to the approved prices, immediate, with a notice. A proposal still on the table is withdrawn by its proposer.",
   graphqlOperation: endHandler,
   paramSchema: {
     projectId: { type: 'string', required: true },

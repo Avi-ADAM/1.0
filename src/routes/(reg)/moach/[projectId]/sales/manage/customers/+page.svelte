@@ -46,7 +46,7 @@
     const ref = customerRefOf(c);
     return ref ? `${base}/customers/${ref}` : base;
   };
-  const spent = (c: Customer) => c.totals.map((x) => fmtMoney(x.amount, x.currency)).join(' · ') || '—';
+  const spent = (c: Customer) => c.totals.map((x) => fmtMoney(x.amount, x.currency)).join(' · ') || '-';
 </script>
 
 {#if data.customerLeads === null && customers.length === 0}

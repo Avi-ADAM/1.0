@@ -105,7 +105,7 @@ export async function openRuleRound(
     }
     return { decisionId, deadline, round: roundOf(votes) };
   } catch (e) {
-    console.warn('[fulfillment] rule Decision unavailable — explicit consent only (1.0b not deployed?):', (e as Error)?.message ?? e);
+    console.warn('[fulfillment] rule Decision unavailable - explicit consent only (1.0b not deployed?):', (e as Error)?.message ?? e);
     return null;
   }
 }

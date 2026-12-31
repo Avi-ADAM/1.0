@@ -59,7 +59,7 @@
     "changeLanguage": "Changer de langue",
     "why": "Pourquoi c’est important",
     "shop": "Boutique en ligne",
-    "homeAria": "1💗1 — accueil",
+    "homeAria": "1💗1 - accueil",
     "pageNav": "Sur cette page",
     "footer": "Liens",
     "itsYours": "C’est à vous",
@@ -101,7 +101,7 @@
     "doorsSub": "Chacune mène à sa propre page. Choisissez celle qui vous ressemble le plus.",
     "structureCta": "Pas sûr ? Voir toute la carte",
     "a7": "Un emploi classique ne me convient pas",
-    "d5": "L’âge, une pause de carrière ou un rythme à soi — et à vos conditions",
+    "d5": "L’âge, une pause de carrière ou un rythme à soi - et à vos conditions",
     "a9": "Je suis freelance et je cours après le prochain client",
     "d7": "Au lieu de courir après le prochain euro : un revenu qui s’accumule avec des associés",
     "a10": "Je dirige une entreprise et je veux des clients",
@@ -672,11 +672,11 @@
     "thirdWayLabel": "Vidéo : la troisième voie",
     "close": "Fermer",
     "conciergeCta": "Regarder : la conciergerie de bout en bout (2:42)",
-    "conciergeLabel": "Vidéo : la conciergerie — d’un souhait à un accord conclu",
+    "conciergeLabel": "Vidéo : la conciergerie - d’un souhait à un accord conclu",
     "shopCta": "Voir comment se crée une boutique",
     "shopLabel": "Vidéo : créer une boutique en ligne sur une rikma",
     "ideaToRikmaCta": "Regarder la vidéo : d’une idée à une rikma",
-    "ideaToRikmaLabel": "Vidéo : d’une idée à une rikma — un guide complet du partenariat par consentement"
+    "ideaToRikmaLabel": "Vidéo : d’une idée à une rikma - un guide complet du partenariat par consentement"
   },
   "pageUrl": "https://www.1lev1.com/?lang=fr",
   "motion": {
@@ -722,7 +722,7 @@
     "structureCta": "Voir comment le cercle fonctionne à l’intérieur"
   },
   "curves": {
-    "title": "Trois façons de gagner sa vie — et ce qui se passe le jour où vous arrêtez",
+    "title": "Trois façons de gagner sa vie - et ce qui se passe le jour où vous arrêtez",
     "lead": "Les mêmes {{years}} années, trois trajectoires. Déplacez l’année où vous arrêtez de travailler et voyez ce qui reste.",
     "baseline": "salaire de départ",
     "axisYears": "ans",
@@ -731,18 +731,18 @@
     "afterLabel": "{{years; 1:{{years}} an; default:{{years}} ans;}} plus tard",
     "beforeLabel": "avant l’arrêt",
     "partnershipDot": "un autre partenariat s’est ouvert ici",
-    "note": "Les chiffres sont relatifs à un salaire de départ (100 %), pas des montants. Un salarié touche des allocations chômage pendant trois mois puis plus rien ; un freelance s’arrête le jour même ; un associé n’ouvre plus de nouvelles rikmas après l’arrêt, et sa part dans les existantes s’amincit aussi — ceux qui continuent à contribuer font grossir le dénominateur. Son revenu baisse donc, mais il se stabilise sur un plancher plutôt qu’à zéro : ce que vous avez apporté est couvert en premier, même si vous êtes parti, et votre part des bénéfices reste. Le graphique suppose que la moitié du revenu d’un associé couvre le travail en cours et que l’autre moitié est une part des bénéfices.",
+    "note": "Les chiffres sont relatifs à un salaire de départ (100 %), pas des montants. Un salarié touche des allocations chômage pendant trois mois puis plus rien ; un freelance s’arrête le jour même ; un associé n’ouvre plus de nouvelles rikmas après l’arrêt, et sa part dans les existantes s’amincit aussi - ceux qui continuent à contribuer font grossir le dénominateur. Son revenu baisse donc, mais il se stabilise sur un plancher plutôt qu’à zéro : ce que vous avez apporté est couvert en premier, même si vous êtes parti, et votre part des bénéfices reste. Le graphique suppose que la moitié du revenu d’un associé couvre le travail en cours et que l’autre moitié est une part des bénéfices.",
     "employee": {
       "name": "Salarié",
-      "d": "Le salaire bouge lentement au fil des années — un peu d’ancienneté, un peu de rattrapage. Ce qui lui arrive vraiment, c’est le jour où l’emploi s’arrête : trois mois d’allocations chômage, puis zéro."
+      "d": "Le salaire bouge lentement au fil des années - un peu d’ancienneté, un peu de rattrapage. Ce qui lui arrive vraiment, c’est le jour où l’emploi s’arrête : trois mois d’allocations chômage, puis zéro."
     },
     "freelancer": {
       "name": "Freelance",
-      "d": "Une montée progressive : réputation, clientèle, clients fidèles. Et aucun filet de sécurité — le jour où vous arrêtez de travailler, le revenu s’arrête avec vous."
+      "d": "Une montée progressive : réputation, clientèle, clients fidèles. Et aucun filet de sécurité - le jour où vous arrêtez de travailler, le revenu s’arrête avec vous."
     },
     "partner": {
       "name": "Associé dans une rikma",
-      "d": "Le départ le plus lent des trois — une première rikma ne rapporte presque jamais dès le premier mois. Mais vous pouvez être associé dans plusieurs à la fois, et elles s’additionnent. Et quand vous arrêtez, ce que vous avez déjà construit continue de rapporter."
+      "d": "Le départ le plus lent des trois - une première rikma ne rapporte presque jamais dès le premier mois. Mais vous pouvez être associé dans plusieurs à la fois, et elles s’additionnent. Et quand vous arrêtez, ce que vous avez déjà construit continue de rapporter."
     },
     "total": "Sur l’ensemble des {{years}} ans : un freelance gagne {{freelancer}}× ce qu’a gagné le salarié, et un associé {{partner}}×."
   },
@@ -755,9 +755,9 @@
   },
   "shop": {
     "eyebrow": "Une boutique en ligne propulsée par une rikma",
-    "title": "Lancez une vitrine en un clic à partir d’un modèle prêt à l’emploi — avec un backend par consensus des associés, des automatisations de tâches et de stock, et MCP",
+    "title": "Lancez une vitrine en un clic à partir d’un modèle prêt à l’emploi - avec un backend par consensus des associés, des automatisations de tâches et de stock, et MCP",
     "desc": "Variantes, galerie, paiement en ligne ou paiement convenu, tâches automatisées de préparation et d’expédition, consommation du stock des ressources, et partage automatique des bénéfices.",
-    "stripTitle": "Ouvrez votre propre boutique en ligne propulsée par une rikma — modèle de départ en 1 clic ou connexion d’un site existant",
+    "stripTitle": "Ouvrez votre propre boutique en ligne propulsée par une rikma - modèle de départ en 1 clic ou connexion d’un site existant",
     "stripDesc": "Un backend géré par le consensus des associés : variantes et stock, paiement en ligne ou convenu, automatisations de tâches et de ressources, outils MCP pour agents, et partage automatique des bénéfices.",
     "cta": "Comment créer une boutique avec 1💗1"
   },
@@ -777,7 +777,7 @@
   "flexible": {
     "eyebrow": "◈ Et si le cadre classique ne vous convient pas ◈",
     "title": "Licencié, de retour après une pause, ou votre corps impose-t-il le rythme ?",
-    "lead": "Vous pouvez publier ce que vous êtes en mesure de donner et à quelles conditions, et vous associer à d’autres — au lieu de vous faire entrer dans la case de quelqu’un d’autre.",
+    "lead": "Vous pouvez publier ce que vous êtes en mesure de donner et à quelles conditions, et vous associer à d’autres - au lieu de vous faire entrer dans la case de quelqu’un d’autre.",
     "cta": "Un travail flexible à vos conditions"
   },
   "summary": {

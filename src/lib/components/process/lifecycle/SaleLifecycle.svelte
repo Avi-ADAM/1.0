@@ -189,7 +189,7 @@
           {@const badge = saleBadge(attrs)}
           <div class="pl-card" class:pl-card--pending={!saleEffective(attrs)}>
             <div class="pl-card-head">
-              <span class="pl-card-name">{#if attrs.in != null}<Money amount={attrs.in} />{:else}—{/if}</span>
+              <span class="pl-card-name">{#if attrs.in != null}<Money amount={attrs.in} />{:else}-{/if}</span>
               {#if attrs.date}<span class="pl-fact">{formatDate(attrs.date)}</span>{/if}
               {#if holder}
                 <span class="pl-fact pl-fact--user">
@@ -211,7 +211,7 @@
             </div>
             {#if siteShare}
               <p class="pl-note">
-                {$t('moach.saleLife.siteShare')} · {$t('moach.saleLife.siteSharePaid')}: {siteShare.paid ?? '—'}
+                {$t('moach.saleLife.siteShare')} · {$t('moach.saleLife.siteSharePaid')}: {siteShare.paid ?? '-'}
                 {#if siteShare.fromProjectId}
                   · {$t('moach.saleLife.siteShareFrom')} #{siteShare.fromProjectId}
                 {/if}

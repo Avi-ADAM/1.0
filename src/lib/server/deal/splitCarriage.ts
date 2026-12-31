@@ -60,7 +60,7 @@ export async function carveConfirmedParts(
     const reduced = await run('438reduceDealPaymentSale', { id: step.fromSaleId, in: step.fromIn });
     if (reduced?.errors?.length) {
       console.error(
-        `[splitCarriage] ${step.providerId}'s part is recorded but Sale ${step.fromSaleId} still holds it — set its "in" to ${step.fromIn} by hand:`,
+        `[splitCarriage] ${step.providerId}'s part is recorded but Sale ${step.fromSaleId} still holds it - set its "in" to ${step.fromIn} by hand:`,
         JSON.stringify(reduced.errors).slice(0, 300)
       );
       continue;

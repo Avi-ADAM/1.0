@@ -89,7 +89,7 @@ const voteOnAskmHandler: ActionExecutionHandler = async (params, context, { stra
 export const voteOnAskmConfig: ActionConfig = {
   key: 'voteOnAskm',
   description:
-    'Record a rikma member vote (yes/no) on a resource-share request (Askm) without resolving it. A no blocks the current terms only — a new negotiation round clears it.',
+    'Record a rikma member vote (yes/no) on a resource-share request (Askm) without resolving it. A no blocks the current terms only - a new negotiation round clears it.',
   graphqlOperation: voteOnAskmHandler,
 
   paramSchema: {

@@ -41,6 +41,6 @@ export function describeStrapiFailure(res: any, tag: string): string | null {
 
   console.error(`[${tag}] Strapi returned errors:`, summary.messages.join(' | '));
   return summary.forbidden
-    ? 'Part of this data is not readable with the platform’s service credentials, so the answer would be incomplete. Reported to the maintainers — do not treat it as "nothing found".'
+    ? 'Part of this data is not readable with the platform’s service credentials, so the answer would be incomplete. Reported to the maintainers - do not treat it as "nothing found".'
     : 'The backend returned an error, so the answer would be incomplete. Try again shortly.';
 }

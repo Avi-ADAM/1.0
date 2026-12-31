@@ -207,7 +207,7 @@ const addVoteHandler: ActionExecutionHandler = async (params, context, util) => 
     ) {
       throw new Error(
         quote.state.openPrice
-          ? 'Set a price first — this request is priced by quote'
+          ? 'Set a price first - this request is priced by quote'
           : 'Waiting for the customer to answer the current price'
       );
     }

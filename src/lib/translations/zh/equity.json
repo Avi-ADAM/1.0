@@ -16,7 +16,7 @@
   "ofTotalResource": "资源价值 {{value}} / 总计 {{total}}",
   "ofTotalMonthly": "每月价值 {{value}} / 总计 {{total}}",
   "ofTotalCumulative": "累计 {{value}} / 总计 {{total}}",
-  "horizonsTitle": "如果它一直持续、没有结束日期——一个月接一个月",
+  "horizonsTitle": "如果它一直持续、没有结束日期 - 一个月接一个月",
   "horizon1y": "1 年后",
   "horizon2y": "2 年后",
   "horizon5y": "5 年后",

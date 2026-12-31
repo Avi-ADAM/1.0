@@ -148,7 +148,7 @@ export async function matureWishProposal(proposalId: string, taid: string, deps:
   for (const [key, userId] of steps) {
     const out = await deps.runAction(key, base, userId);
     if (!out.success) {
-      console.error(`[wish clock] ${key} for proposal ${proposalId} failed — leaving the clock open to retry:`, out.error);
+      console.error(`[wish clock] ${key} for proposal ${proposalId} failed - leaving the clock open to retry:`, out.error);
       return 'retry';
     }
     if (out.held) return close('outside what those who pay signed');

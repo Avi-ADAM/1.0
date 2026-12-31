@@ -71,15 +71,15 @@ Field rules:
     ("Haifa", "רחוב הרצל 5, תל אביב"). "" when not stated.
   - online: true when it is explicitly remote/online/by zoom, false when a
     physical place is required, null when not stated.
-  - groupKind: only when the writer describes something OTHERS join —
+  - groupKind: only when the writer describes something OTHERS join -
     buying together, a shared trip, a community event, fixing a public space,
     a recurring shared subscription. The text itself must name the others
     ("we", "my neighbours", "together", "a group of us"). One person asking
-    for a service for herself is "" — even a weekly basket or a shuttle that
+    for a service for herself is "" - even a weekly basket or a shuttle that
     only runs for several customers; that judgement is "volume", below.
 - volume     = YOUR judgement, not a stated fact: can this wish only come true
                 when several customers want the same thing at once? Some things
-                a supplier opens only at volume — a weekly local produce basket,
+                a supplier opens only at volume - a weekly local produce basket,
                 a shuttle or minibus route, a class or workshop with a minimum,
                 buying in bulk, a group tour, a delivery route, a shared licence.
   - needsOthers: true only for such a wish, even when the writer did not

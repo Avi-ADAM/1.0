@@ -76,7 +76,7 @@ export async function localities(fetchFn: typeof fetch = fetch): Promise<Localit
       cache = { at: Date.now(), ttl: list.length ? DAY_MS : RETRY_MS, list };
       return list;
     } catch (e) {
-      console.warn('[places] localities could not be read — city search and districts are off for now:', String(e));
+      console.warn('[places] localities could not be read - city search and districts are off for now:', String(e));
       cache = { at: Date.now(), ttl: RETRY_MS, list: cache?.list ?? [] };
       return cache.list;
     } finally {

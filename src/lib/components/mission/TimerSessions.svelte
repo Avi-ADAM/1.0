@@ -86,7 +86,7 @@
                   ? 'hi-IN'
                   : $lang === 'ja'
                     ? 'ja-JP'
-                  : 'en-GB'
+                    : 'en-GB'
   );
 
   /** @type {Intl.DateTimeFormatOptions} */

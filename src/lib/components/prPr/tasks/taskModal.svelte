@@ -120,7 +120,7 @@
           <h2
             class="font-bold text-lg text-zinc-900 dark:text-zinc-50 truncate leading-tight"
           >
-            {act.shem ?? '—'}
+            {act.shem ?? '-'}
           </h2>
         </div>
 

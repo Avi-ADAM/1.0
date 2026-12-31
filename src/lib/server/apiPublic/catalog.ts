@@ -266,7 +266,7 @@ export async function fetchShopRows(
     );
   } catch (e) {
     console.warn(
-      '[apiPublic] shop attrs could not be read — falling back to the product row:',
+      '[apiPublic] shop attrs could not be read - falling back to the product row:',
       errorText(e)
     );
     return new Map();
@@ -306,7 +306,7 @@ export async function fetchVariantRows(
     return byProduct;
   } catch (e) {
     console.warn(
-      '[apiPublic] variants could not be read — products answer without them:',
+      '[apiPublic] variants could not be read - products answer without them:',
       errorText(e)
     );
     return new Map();

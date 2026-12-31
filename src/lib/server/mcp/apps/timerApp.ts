@@ -51,7 +51,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'אין טיימר פעיל כרגע.',
     stop: 'עצירה',
     stopping: 'עוצר…',
-    stopped: 'נעצר — נרשמו {{minutes}} דקות',
+    stopped: 'נעצר - נרשמו {{minutes}} דקות',
     refresh: 'רענון',
     open: 'פתיחה ב-1lev1',
     error: 'לא הצלחנו להגיע ל-1lev1. נסו שוב.',
@@ -63,7 +63,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'No timer is running right now.',
     stop: 'Stop',
     stopping: 'Stopping…',
-    stopped: 'Stopped — {{minutes}} min logged',
+    stopped: 'Stopped - {{minutes}} min logged',
     refresh: 'Refresh',
     open: 'Open on 1lev1',
     error: 'Could not reach 1lev1. Try again.',
@@ -75,7 +75,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'لا يوجد مؤقت يعمل الآن.',
     stop: 'إيقاف',
     stopping: 'جارٍ الإيقاف…',
-    stopped: 'توقّف — سُجّلت {{minutes}} دقيقة',
+    stopped: 'توقّف - سُجّلت {{minutes}} دقيقة',
     refresh: 'تحديث',
     open: 'فتح في 1lev1',
     error: 'تعذّر الوصول إلى 1lev1. حاول مرة أخرى.',
@@ -87,7 +87,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'Сейчас ни один таймер не запущен.',
     stop: 'Остановить',
     stopping: 'Останавливаю…',
-    stopped: 'Остановлено — записано {{minutes}} мин',
+    stopped: 'Остановлено - записано {{minutes}} мин',
     refresh: 'Обновить',
     open: 'Открыть в 1lev1',
     error: 'Не удалось связаться с 1lev1. Попробуйте ещё раз.',
@@ -99,7 +99,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'Ahora no hay ningún temporizador en marcha.',
     stop: 'Detener',
     stopping: 'Deteniendo…',
-    stopped: 'Detenido — {{minutes}} min registrados',
+    stopped: 'Detenido - {{minutes}} min registrados',
     refresh: 'Actualizar',
     open: 'Abrir en 1lev1',
     error: 'No se pudo conectar con 1lev1. Inténtalo de nuevo.',
@@ -111,7 +111,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'Aucun minuteur ne tourne en ce moment.',
     stop: 'Arrêter',
     stopping: 'Arrêt en cours…',
-    stopped: 'Arrêté — {{minutes}} min enregistrées',
+    stopped: 'Arrêté - {{minutes}} min enregistrées',
     refresh: 'Actualiser',
     open: 'Ouvrir sur 1lev1',
     error: 'Impossible de joindre 1lev1. Réessayez.',
@@ -123,7 +123,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: '目前没有正在运行的计时器。',
     stop: '停止',
     stopping: '正在停止…',
-    stopped: '已停止——记录了 {{minutes}} 分钟',
+    stopped: '已停止 - 记录了 {{minutes}} 分钟',
     refresh: '刷新',
     open: '在 1lev1 中打开',
     error: '无法连接到 1lev1，请重试。',
@@ -135,7 +135,7 @@ export const TIMER_APP_STRINGS: Record<McpLang, TimerAppStrings> = {
     none: 'अभी कोई टाइमर नहीं चल रहा है।',
     stop: 'रोकें',
     stopping: 'रोका जा रहा है…',
-    stopped: 'रुक गया — {{minutes}} मिनट दर्ज हुए',
+    stopped: 'रुक गया - {{minutes}} मिनट दर्ज हुए',
     refresh: 'रीफ़्रेश करें',
     open: '1lev1 पर खोलें',
     error: '1lev1 तक नहीं पहुँच सके। फिर कोशिश कीजिए।',
@@ -282,7 +282,7 @@ p:empty { display: none; }
     if (m.method === "ui/notifications/tool-result") { onToolResult(m.params); return; }
     if (m.method === "ui/notifications/host-context-changed") { applyContext(m.params); return; }
     if (m.id !== undefined && m.method) {
-      // ping, ui/resource-teardown — nothing to clean up, answer empty.
+      // ping, ui/resource-teardown - nothing to clean up, answer empty.
       if (m.method === "ping" || m.method === "ui/resource-teardown") send({ jsonrpc: "2.0", id: m.id, result: {} });
       else send({ jsonrpc: "2.0", id: m.id, error: { code: -32601, message: "Method not found" } });
     }
@@ -403,7 +403,7 @@ p:empty { display: none; }
 
   function onToolResult(r) {
     // getActiveTimersTool answers with the list itself; timerActionTool (start or
-    // stop from the chat) answers with what it did — read the live state then.
+    // stop from the chat) answers with what it did - read the live state then.
     if (!show(payload(r))) refresh();
   }
 

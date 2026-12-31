@@ -41,7 +41,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (OPEN.has(status)) {
     if (p.standing.round > 0) {
       throw new Error(
-        'This proposal is being negotiated — approve the terms on the table or put your own; it cannot be hidden'
+        'This proposal is being negotiated - approve the terms on the table or put your own; it cannot be hidden'
       );
     }
   } else if (!CLOSED.has(status)) {

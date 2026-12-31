@@ -511,7 +511,7 @@
               <span class="pb-owner">
                 <img src={avatarOf(m)} alt="" loading="lazy" />
                 <span class="pb-owner-name"
-                  >{$nameOf(m.attributes?.users_permissions_user?.data?.attributes) || '—'}</span
+                  >{$nameOf(m.attributes?.users_permissions_user?.data?.attributes) || '-'}</span
                 >
               </span>
             </div>

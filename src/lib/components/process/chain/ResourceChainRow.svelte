@@ -46,7 +46,7 @@
   let chainName = $derived(
     chain?.pmash?.attributes?.name ??
     chain?.openMashaabim?.attributes?.name ??
-    `#${chain?.id ?? '—'}`
+    `#${chain?.id ?? '-'}`
   );
 
   // ---------------------------------------------------------------------------

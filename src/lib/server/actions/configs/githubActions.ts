@@ -106,7 +106,7 @@ const unlinkGithubAccountHandler: ActionExecutionHandler = async (_params, conte
 
 export const unlinkGithubAccountConfig: ActionConfig = {
   key: 'unlinkGithubAccount',
-  description: "Remove the caller's own GitHub link. Takes no target — it can only ever be your own.",
+  description: "Remove the caller's own GitHub link. Takes no target - it can only ever be your own.",
   graphqlOperation: unlinkGithubAccountHandler,
   paramSchema: {},
   access: ['user', 'serviceAdmin'],

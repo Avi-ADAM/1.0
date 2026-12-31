@@ -252,7 +252,7 @@
               {#each availableResources as res (existingKey(res))}
                 <option value={existingKey(res)}>
                   {res.attributes.name}
-                  {' '}— {res.source === 'pmash' ? $t('products.resource.fromPmash') : $t('products.resource.fromOpen')}
+                  {' '}- {res.source === 'pmash' ? $t('products.resource.fromPmash') : $t('products.resource.fromOpen')}
                 </option>
               {/each}
             </select>

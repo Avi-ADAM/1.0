@@ -215,7 +215,7 @@ export async function stopTimer(timer, fetch, isSer = false, projectId = '', use
   // intervals sum to 49h came to store 68.
   if (!intervals.length) return timer;
   if (closed > 1) {
-    console.warn(`[Timers] timer ${timer.id} had ${closed} open intervals — closing all of them`);
+    console.warn(`[Timers] timer ${timer.id} had ${closed} open intervals - closing all of them`);
   }
   if (!closed && timer.attributes?.isActive !== true) return timer;
 
@@ -294,7 +294,7 @@ export async function saveTimer(timer, missionID, fetch, isSer = false, tasks = 
     const totalHoursFromServer = timer.attributes?.activeTimer?.data?.attributes?.totalHours || 0;
     const sessionHours = calculateTotalHours(timerSegments);
     if (Math.abs(totalHoursFromServer - sessionHours) > 0.01) {
-      console.warn('[saveTimer] stored totalHours disagrees with the intervals — filing the intervals:', {
+      console.warn('[saveTimer] stored totalHours disagrees with the intervals - filing the intervals:', {
         totalHoursFromServer,
         fromSegments: sessionHours
       });

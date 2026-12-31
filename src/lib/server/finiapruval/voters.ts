@@ -20,7 +20,7 @@ export async function approvalVoterIds(
   try {
     return [...new Set(await quorumIds(exec, projectId, members, 'finiapruval'))];
   } catch (e) {
-    console.warn('[finiapruval] partner signers not read — telling the rikma members only:', e);
+    console.warn('[finiapruval] partner signers not read - telling the rikma members only:', e);
     return members;
   }
 }

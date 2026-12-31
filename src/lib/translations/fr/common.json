@@ -318,7 +318,7 @@
     "title": "Ajouter un message de présentation ?",
     "for": "À propos de {{name}}",
     "forWithRikma": "À propos de {{name}} dans la rikma {{projectName}}",
-    "explain": "Quelques mots personnels — qui vous êtes, pourquoi cela vous correspond, ce qui vous attire — font de la demande la démarche d’une personne. Les membres de la rikma verront le message sur la carte de votre demande, et ce sera le premier message de la conversation à son sujet.",
+    "explain": "Quelques mots personnels - qui vous êtes, pourquoi cela vous correspond, ce qui vous attire - font de la demande la démarche d’une personne. Les membres de la rikma verront le message sur la carte de votre demande, et ce sera le premier message de la conversation à son sujet.",
     "placeholder": "Bonjour, je m’appelle… J’aimerais m’en charger parce que…",
     "optional": "Facultatif : votre demande a déjà été envoyée sans lui.",
     "skip": "Pas maintenant",

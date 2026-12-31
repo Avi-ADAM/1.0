@@ -41,7 +41,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (!program) throw new Error(`Stipend program ${programId} not found`);
   if (!program.projectId) throw new Error('This program is not attached to a rikma');
   if (program.status === 'closed' || program.status === 'exhausted') {
-    throw new Error('This program is already finished — nothing left to fund');
+    throw new Error('This program is already finished - nothing left to fund');
   }
 
   const project = await fetchProjectContext(exec, program.projectId);
@@ -51,7 +51,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   }
   if (program.status === 'proposed') {
     throw new Error(
-      'The rikma has not approved this program yet — a funder should not be recruited to something still under discussion'
+      'The rikma has not approved this program yet - a funder should not be recruited to something still under discussion'
     );
   }
 
@@ -82,10 +82,10 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     : [
         `הרקמה מחפשת שותף שיממן מלגות קיום לחברים שעובדים בה.`,
         `תעריף המלגה: ${nis(Number(program.stipendRate) || 0)} לשעה שאושרה.`,
-        `הבקשה: ${nis(monthly)} לחודש למשך ${months} חודשים — סה"כ ${nis(total)}.`,
+        `הבקשה: ${nis(monthly)} לחודש למשך ${months} חודשים - סה"כ ${nis(total)}.`,
         program.mode === 'equity'
           ? `הכסף נספר כתרומה לרקמה ומזכה בחלק בה (מקדם ${program.equityMultiplier}).`
-          : `הכסף נרשם כתרומה — בלי חלק ברקמה.`,
+          : `הכסף נרשם כתרומה - בלי חלק ברקמה.`,
         `מי שייקח את המשאב הזה מצטרף לרקמה כשותף.`
       ].join(' ');
 
@@ -160,14 +160,14 @@ export const publishStipendFundingRequestConfig: ActionConfig = {
   paramSchema: {
     programId: { type: 'string', required: true, description: 'The approved stipend program to fund' },
     months: { type: 'number', required: false, description: "How many months of funding are being asked for. Defaults to the program's budget ÷ monthly ceiling, then 12. An explicit endDate overrides it." },
-    monthlyAmount: { type: 'number', required: false, description: "Amount per month, in the rikma's currency — one cycle. Defaults to the program's monthlyCap, then budget ÷ months." },
-    mashaabimId: { type: 'string', required: false, description: 'Resource template to file it under — enables match suggestions' },
+    monthlyAmount: { type: 'number', required: false, description: "Amount per month, in the rikma's currency - one cycle. Defaults to the program's monthlyCap, then budget ÷ months." },
+    mashaabimId: { type: 'string', required: false, description: 'Resource template to file it under - enables match suggestions' },
     name: { type: 'string', required: false, description: 'Title of the request' },
     descrip: { type: 'string', required: false, description: 'Body of the request' },
     spnot: { type: 'string', required: false, description: 'Extra notes' },
     kindOf: { type: 'string', required: false, description: 'monthly (default) | total | yearly | perUnit | rent' },
     startDate: { type: 'string', required: false, description: 'ISO start date' },
-    endDate: { type: 'string', required: false, description: 'ISO end date. Defines the run length; derived from months when omitted — it is never left open.' }
+    endDate: { type: 'string', required: false, description: 'ISO end date. Defines the run length; derived from months when omitted - it is never left open.' }
   },
 
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to publish a funding request' }],

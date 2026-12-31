@@ -97,14 +97,14 @@ const trackingHandler: ActionExecutionHandler = async (params, context, { strapi
   const clear = params.clear === true;
   const next = clear ? null : cleanTracking({ carrier: params.carrier, number: params.number, url: params.url });
   if (!clear && !next) {
-    throw new ActionError('VALIDATION_FAILED', 'number is required — or send clear: true to remove the tracking number');
+    throw new ActionError('VALIDATION_FAILED', 'number is required - or send clear: true to remove the tracking number');
   }
 
   const node = await loadOrder(strapi, context, projectId, orderRef);
   const a = node.attributes ?? {};
   if (a.status === 'cancelled') throw new ActionError('ORDER_CANCELLED', 'A cancelled order has no shipment to track');
   if (a.status === 'pendingPayment') {
-    throw new ActionError('PAYMENT_PENDING', 'This order has not been paid yet — there is no shipment to track');
+    throw new ActionError('PAYMENT_PENDING', 'This order has not been paid yet - there is no shipment to track');
   }
 
   if (sameTracking(readTracking(a.note), next)) {
@@ -162,7 +162,7 @@ const cancelHandler: ActionExecutionHandler = async (params, context, { strapi, 
   if (!holderId || holderId !== actorId) {
     throw new ActionError(
       'NOT_HOLDER',
-      "Only the order's holder — the member whose till took the money — can refund it; ask them in the rikma"
+      "Only the order's holder - the member whose till took the money - can refund it; ask them in the rikma"
     );
   }
 
@@ -274,12 +274,12 @@ const cancelHandler: ActionExecutionHandler = async (params, context, { strapi, 
           recipients: { type: 'projectMembers', config: { projectIdParam: 'projectId' } },
           templates: {
             title: unsettled
-              ? { he: '↩️ הזמנה בוטלה — חלק מההחזר דורש החלטה', en: '↩️ Order cancelled — part of the refund needs a decision' }
+              ? { he: '↩️ הזמנה בוטלה - חלק מההחזר דורש החלטה', en: '↩️ Order cancelled - part of the refund needs a decision' }
               : { he: '↩️ הזמנה בוטלה והכסף הוחזר', en: '↩️ Order cancelled and refunded' },
             body: unsettled
               ? {
-                  he: `הזמנה ${number} בוטלה. ${decisions.reset.length} מכירות אופסו; ${unsettled} מכירות כבר נכנסו לחלוקה או מוחזקות אצל חבר אחר, ולכן לא שונו — כדאי לסכם ביחד איך מיישבים את ההחזר.`,
-                  en: `Order ${number} was cancelled. ${decisions.reset.length} sales were reset; ${unsettled} were already in a split or held by another member, so they were left as they are — agree together how to settle the refund.`
+                  he: `הזמנה ${number} בוטלה. ${decisions.reset.length} מכירות אופסו; ${unsettled} מכירות כבר נכנסו לחלוקה או מוחזקות אצל חבר אחר, ולכן לא שונו - כדאי לסכם ביחד איך מיישבים את ההחזר.`,
+                  en: `Order ${number} was cancelled. ${decisions.reset.length} sales were reset; ${unsettled} were already in a split or held by another member, so they were left as they are - agree together how to settle the refund.`
                 }
               : {
                   he: `הזמנה ${number} בוטלה, והמכירות שלה אופסו (${decisions.reset.length}).${restock ? ' המלאי הוחזר.' : ''}`,

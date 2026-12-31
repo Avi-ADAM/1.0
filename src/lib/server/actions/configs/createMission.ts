@@ -137,7 +137,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const wantsInvite = invite != null && typeof invite === 'object';
   const inviteEmail = wantsInvite ? normalizeInviteEmail((invite as any).email) : undefined;
   if (wantsInvite && assignedUserId) {
-    throw new Error('A mission with an invite is open — it cannot also be assigned');
+    throw new Error('A mission with an invite is open - it cannot also be assigned');
   }
   const now = new Date();
   const nowISO = now.toISOString();
@@ -166,7 +166,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   // on the pendm and is emailed when it matures (pendingInvites.ts). Nobody is
   // there to hand a link to at that moment, so here the email is required.
   if (wantsInvite && userCount > 1 && !inviteEmail) {
-    throw new Error('An invite in a rikma that votes needs an email — it is sent when the vote matures');
+    throw new Error('An invite in a rikma that votes needs an email - it is sent when the vote matures');
   }
 
   // Past months of a recurring mission ($lib/recurring/missionBackfill) — only at
@@ -242,7 +242,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const rate = Number(stipendRate) > 0 ? Number(stipendRate) : null;
   if (rate != null && Number(valph) > 0 && rate > Number(valph)) {
     throw new Error(
-      'The stipend rate cannot exceed the mission’s own hourly value — that would push the recipient’s equity below zero',
+      'The stipend rate cannot exceed the mission’s own hourly value - that would push the recipient’s equity below zero',
     );
   }
   const stipendFields: Record<string, unknown> = rate == null
@@ -788,9 +788,9 @@ export const createMissionConfig: ActionConfig = {
     baseRate:           { type: 'number',  required: false, description: 'What of `valph` the hour is worth without the risk premium agreed for this mission (< valph). Omit when there is no premium' },
     entryCurrency:      ENTRY_CURRENCY_PARAM,
     iskvua:             { type: 'boolean', required: false, description: 'Is recurring mission' },
-    backfill:           { type: 'array',   required: false, description: 'Recurring mission only, at creation only, assigned to a member only (the creator, or another member who must agree explicitly): the hours of each past month, [{ key: "YYYY-MM", amount }]. Signed with the mission and booked on activation — src/lib/recurring/missionBackfill.ts' },
-    howMeny:            { type: 'number',  required: false, description: 'How many people the mission needs (default 1). The OpenMission stays open, and other candidacies stay valid, until that many have joined — docs/inprogress/PLAN_SHIFTS.md §2' },
-    shiftPlan:          { type: 'object',  required: false, description: 'Staffing plan { pattern, name?, timezone?, cycleDays?, closeOffsetHours?, draftWindowHours?, minRestHours? } — created with the mission; waits for the vote on a proposal. Ignored while SHIFTS=off — docs/inprogress/PLAN_SHIFTS.md §13.6' },
+    backfill:           { type: 'array',   required: false, description: 'Recurring mission only, at creation only, assigned to a member only (the creator, or another member who must agree explicitly): the hours of each past month, [{ key: "YYYY-MM", amount }]. Signed with the mission and booked on activation - src/lib/recurring/missionBackfill.ts' },
+    howMeny:            { type: 'number',  required: false, description: 'How many people the mission needs (default 1). The OpenMission stays open, and other candidacies stay valid, until that many have joined - docs/inprogress/PLAN_SHIFTS.md §2' },
+    shiftPlan:          { type: 'object',  required: false, description: 'Staffing plan { pattern, name?, timezone?, cycleDays?, closeOffsetHours?, draftWindowHours?, minRestHours? } - created with the mission; waits for the vote on a proposal. Ignored while SHIFTS=off - docs/inprogress/PLAN_SHIFTS.md §13.6' },
     dateStart:          { type: 'string',  required: false, description: 'Start date ISO string' },
     dateEnd:            { type: 'string',  required: false, description: 'End date ISO string' },
     isOnline:           { type: 'boolean', required: false, description: 'Whether the mission can happen online' },
@@ -805,10 +805,10 @@ export const createMissionConfig: ActionConfig = {
     checklist:          { type: 'array',   required: false, description: 'Checklist tasks [{shem, des?, link?, dateS?, dateF?}]' },
     processId:          { type: 'string',  required: false, description: 'Process ID to attach created entity to' },
     stipendRate:        { type: 'number',  required: false, description: "Subsistence stipend this mission comes with, in the rikma's currency per approved hour (≤ valph)" },
-    stipendCostShare:   { type: 'number',  required: false, description: 'α — 1 (default) the recipient carries it and nobody is diluted, 0 the whole rikma does' },
+    stipendCostShare:   { type: 'number',  required: false, description: 'α - 1 (default) the recipient carries it and nobody is diluted, 0 the whole rikma does' },
     stipendMode:        { type: 'string',  required: false, description: 'equity (default) | gift' },
     stipendFunderId:    { type: 'string',  required: false, description: 'Member offering to fund it, when there already is one' },
-    invite:             { type: 'object',  required: false, description: 'Invite someone new to this open mission: { email? }. Solo rikma → sent now, data.invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } — it is sent when the pendm matures. Cannot be combined with assignedUserId — docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md' },
+    invite:             { type: 'object',  required: false, description: 'Invite someone new to this open mission: { email? }. Solo rikma → sent now, data.invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } - it is sent when the pendm matures. Cannot be combined with assignedUserId - docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md' },
   },
 
   authRules: [

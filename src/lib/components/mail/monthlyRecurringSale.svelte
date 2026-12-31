@@ -116,7 +116,7 @@
       greeting: `${username}，您好：`,
       intro: `该申报本月（${monthLabel}）"${productName}"${projectName ? `（里克玛"${projectName}"）` : ''}的实际收入了。`,
       amountLabel: '预计金额',
-      ask: '请前往销售中心，确认或更新本月实际收到的金额——0 也是有效的申报（已取消的长期付款也可以在那里关闭）。',
+      ask: '请前往销售中心，确认或更新本月实际收到的金额 - 0 也是有效的申报（已取消的长期付款也可以在那里关闭）。',
       cta: '前往销售中心申报',
       link: 'https://www.1lev1.com/deals/sales-center',
       footer: '1💗1 - 一起，我们做得到'

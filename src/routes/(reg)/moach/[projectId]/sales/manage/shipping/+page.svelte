@@ -236,7 +236,7 @@
   // ── save ──
   function problemText(p: ConfigProblem): string {
     const zone = 'zoneId' in p ? draft.zones.find((z) => z.id === p.zoneId) : null;
-    return $t(`shop.ship.p_${p.kind}`, { name: zone?.name || '—' });
+    return $t(`shop.ship.p_${p.kind}`, { name: zone?.name || '-' });
   }
   async function save() {
     if (busy) return;
@@ -283,7 +283,7 @@
   <section class="sp-intro sh-card-2">
     <p>{$t('shop.ship.intro')}</p>
     {#if updatedWhen}
-      <p class="sp-muted">{$t('shop.ship.updated', { when: updatedWhen, name: setup.updatedByName ?? '—' })}</p>
+      <p class="sp-muted">{$t('shop.ship.updated', { when: updatedWhen, name: setup.updatedByName ?? '-' })}</p>
     {/if}
   </section>
 
@@ -342,7 +342,7 @@
                 {#each zone.methods as m (m.id)}
                   {@const mr = rulesForMethod(zone.id, m.id)}
                   <li>
-                    <bdi>{m.name || '—'}</bdi> <span class="sp-muted">{methodText(m)}</span>
+                    <bdi>{m.name || '-'}</bdi> <span class="sp-muted">{methodText(m)}</span>
                     {#if mr.length}<span class="sp-muted"> · {$t('shop.ship.methodRules', { names: ruleNames(mr) })}</span>{/if}
                   </li>
                 {/each}

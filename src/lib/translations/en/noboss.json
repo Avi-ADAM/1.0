@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "◈ The third way ◈",
     "h1": "You do not have to choose between a boss and going it alone",
-    "sub": "There is a path in between: join a venture with partners, contribute what you are good at, and take a share of the profit in proportion to what you actually contributed — without building the whole thing yourself, and without someone else deciding for you.",
+    "sub": "There is a path in between: join a venture with partners, contribute what you are good at, and take a share of the profit in proportion to what you actually contributed - without building the whole thing yourself, and without someone else deciding for you.",
     "risk": "You do not have to quit. You can start with a few hours a week, alongside the job.",
     "ctaPrimary": "Tell us what you are good at",
     "ctaSecondary": "See rikmas looking for partners",
@@ -16,13 +16,13 @@
   "next": {
     "title": "What happens after you click",
     "s1": "A 20-minute conversation, no commitment. You tell us what you are good at and how much time you have.",
-    "s2": "We look for a rikma that fits your skills and your schedule — or help you open one.",
+    "s2": "We look for a rikma that fits your skills and your schedule - or help you open one.",
     "s3": "From the first hour you log, your share of the profit starts accruing. Transparent, and agreed in advance."
   },
   "doubts": {
     "title": "What actually stops people",
     "q1_q": "How do I know I will not get taken advantage of?",
-    "q1_a": "The split is not settled by argument but by a formula: the time and resources you contributed, logged and approved. And every decision that touches you goes through consent — there is no button in the system that rejects you outright.",
+    "q1_a": "The split is not settled by argument but by a formula: the time and resources you contributed, logged and approved. And every decision that touches you goes through consent - there is no button in the system that rejects you outright.",
     "q2_q": "What if I work more than the others?",
     "q2_a": "Then your share is larger. That is exactly the difference from fifty-fifty: the split moves with actual contribution instead of staying stuck on whatever was agreed on day one.",
     "q3_q": "And if there is a dispute?",

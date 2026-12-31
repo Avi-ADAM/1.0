@@ -96,7 +96,7 @@ const quoteHandler: ActionExecutionHandler = async (params, context, util) => {
     `: ${fmtAmount(total)}` +
     (quant !== 1 ? ` (${fmtAmount(price)} × ${fmtAmount(quant)})` : '') +
     (datesMoved ? ` · 📅 ${fmtDay(dates.startDate)}–${fmtDay(dates.finnishDate)}` : '') +
-    (String(note).trim() ? ` — ${String(note).trim()}` : '');
+    (String(note).trim() ? ` - ${String(note).trim()}` : '');
   await postToRequestChat(strapi, q, String(context.userId), line);
 
   // The other side answers.
@@ -132,7 +132,7 @@ export const quoteSheirutpendConfig: ActionConfig = {
     templates: {
       title: { he: 'הצעת מחיר חדשה', en: 'A new price proposal', ar: 'عرض سعر جديد' },
       body: {
-        he: 'יש הצעת מחיר חדשה בבקשה. אפשר לאשר, לכתוב בצ׳אט או להציע אחרת. בלי תגובה בזמן — היא מאושרת.',
+        he: 'יש הצעת מחיר חדשה בבקשה. אפשר לאשר, לכתוב בצ׳אט או להציע אחרת. בלי תגובה בזמן - היא מאושרת.',
         en: 'There is a new price on the request. Approve it, chat, or propose another. With no answer in time, it is approved.',
         ar: 'يوجد سعر جديد في الطلب. وافق أو تحدّث أو اقترح غيره. دون رد في الوقت المحدد، تتم الموافقة عليه.'
       }
@@ -204,7 +204,7 @@ export const acceptSheirutQuoteConfig: ActionConfig = {
     templates: {
       title: { he: 'המחיר אושר על־ידי הצד המזמין', en: 'The customer accepted your price', ar: 'وافقت العميلة على السعر' },
       body: {
-        he: 'המחיר שהצעת אושר. אם יש ברקמה חברים נוספים — הם מאשרים עכשיו ב־Deals.',
+        he: 'המחיר שהצעת אושר. אם יש ברקמה חברים נוספים - הם מאשרים עכשיו ב־Deals.',
         en: 'Your price was accepted. If the rikma has other members, they sign it now in Deals.',
         ar: 'تمت الموافقة على سعرك. إن كان في الريكما أعضاء آخرون فهم يوقّعون الآن في Deals.'
       }
@@ -247,7 +247,7 @@ const getHandler: ActionExecutionHandler = async (params, context, { strapi }) =
 
 export const getSheirutpendQuoteConfig: ActionConfig = {
   key: 'getSheirutpendQuote',
-  description: 'The price rounds of a product request and whose turn it is — for its customer or the selling rikma.',
+  description: 'The price rounds of a product request and whose turn it is - for its customer or the selling rikma.',
   graphqlOperation: getHandler,
   paramSchema: { sheirutpendId: { type: 'string', required: true } },
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in' }],

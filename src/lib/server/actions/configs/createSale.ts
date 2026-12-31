@@ -140,7 +140,7 @@ export const createSaleHandler: ActionExecutionHandler = async (params, context,
   } else if (await productHasVariants(strapi, String(productId), context)) {
     throw new ActionError(
       'VARIANT_REQUIRED',
-      `Product ${productId} is sold by variant — the sale has to name the variant`
+      `Product ${productId} is sold by variant - the sale has to name the variant`
     );
   }
 
@@ -483,7 +483,7 @@ export const createSaleConfig: ActionConfig = {
       type: 'string',
       required: false,
       description:
-        'The lead this sale closes (PLAN_LEADS §4.0 "report a sale" from the lead page). After the sale is written, the lead is linked to it and becomes a customer (`won`) — nowhere else.'
+        'The lead this sale closes (PLAN_LEADS §4.0 "report a sale" from the lead page). After the sale is written, the lead is linked to it and becomes a customer (`won`) - nowhere else.'
     },
     customerIdentifier: {
       type: 'string',

@@ -102,7 +102,7 @@ const variantSchema = z.object({
   name: z.string().max(120).optional().describe('Display name; default: the option labels ("M / Red").'),
   price: z.number().min(0).nullable().optional().describe('Variant price; null = the product\'s price. A price that differs from the current one is a term (proposal on a rikma product).'),
   compareAtPrice: z.number().min(0).nullable().optional().describe('The "was" price shown struck through. Operational.'),
-  quant: z.number().int().min(-1).optional().describe('Stock: a count, or -1 for unlimited. Operational — applied at once.'),
+  quant: z.number().int().min(-1).optional().describe('Stock: a count, or -1 for unlimited. Operational - applied at once.'),
   active: z.boolean().optional().describe('false hides the variant from the shop (kept for old orders). Operational.'),
   position: z.number().int().min(0).optional().describe('Order in the picker. Operational.'),
   imageIds: z.array(z.string()).max(12).optional().describe('Upload ids of this variant\'s own pictures. Operational.')
@@ -152,8 +152,8 @@ const editFields = {
     .enum(['fixed', 'estimated', 'quote'])
     .optional()
     .describe('Personal products only: a rikma product\'s pricing mode changes its recipe and is changed in the moach.'),
-  categories: z.array(z.string()).max(20).optional().describe('Replace the categories (ids from listRikmaCategories). Operational — applied at once.'),
-  reason: z.string().max(500).optional().describe('Why — shown to the partners on the proposal.')
+  categories: z.array(z.string()).max(20).optional().describe('Replace the categories (ids from listRikmaCategories). Operational - applied at once.'),
+  reason: z.string().max(500).optional().describe('Why - shown to the partners on the proposal.')
 };
 
 export const proposeProductEditTool = createTool({
@@ -161,7 +161,7 @@ export const proposeProductEditTool = createTool({
   description:
     'Change a product\'s name, description, price, pricing mode or categories. On a rikma product the terms (name, ' +
     'description, price) become an edit proposal to the partners (editObject): the result has proposalId, ' +
-    'silenceApprovesAt (when silence approves it at the rikma\'s restime) and voteUrl — you never approve it. On a personal ' +
+    'silenceApprovesAt (when silence approves it at the rikma\'s restime) and voteUrl - you never approve it. On a personal ' +
     'product, or in a rikma of one, everything applies at once. Categories always apply at once. One open proposal per product: ' +
     'if one is already open, answer it first. Members only.',
   inputSchema: z.object({ projectId: projectIdField, productId: productIdField, ...editFields }),
@@ -177,7 +177,7 @@ export const proposeProductEditsBatchTool = createTool({
   id: 'proposeProductEditsBatch',
   description:
     'proposeProductEdit for up to 50 products of one rikma in one call. A proposal belongs to one product (that is how ' +
-    'editObject works: one decision per object, with its own clock and vote), so each product gets its own proposal — or ' +
+    'editObject works: one decision per object, with its own clock and vote), so each product gets its own proposal - or ' +
     'applies at once when it is personal. Every item is answered on its own (results[i]); one failing item never stops ' +
     'the others. Members only.',
   inputSchema: z.object({
@@ -219,11 +219,11 @@ export const proposeProductEditsBatchTool = createTool({
 export const createUploadSessionTool = createTool({
   id: 'createUploadSession',
   description:
-    'Get a short-lived link where the user uploads product pictures from their phone or computer — use it when the user ' +
+    'Get a short-lived link where the user uploads product pictures from their phone or computer - use it when the user ' +
     'has pictures you cannot read (you do not get the bytes of attachments). Give the user the url; when they say they are ' +
     'done, call getUploadSession with the token to get the upload ids, then setProductImages. JPG/PNG/WebP only, ' +
     'up to maxFiles pictures (default 10, max 20), valid for 60 minutes. The link only adds pictures to the media ' +
-    'library — it attaches nothing and shows no rikma data. Members only.',
+    'library - it attaches nothing and shows no rikma data. Members only.',
   inputSchema: z.object({
     projectId: projectIdField,
     productId: z.string().optional().describe('The product the pictures are for (shown on the page; attaching is still setProductImages).'),
@@ -280,7 +280,7 @@ export const getUploadSessionTool = createTool({
           ? `${files.length} picture${files.length === 1 ? '' : 's'} uploaded.${expired ? ' The link has expired; create a new one for more.' : ''}`
           : expired
             ? 'Nothing was uploaded and the link has expired. Create a new one with createUploadSession.'
-            : 'Nothing uploaded yet — ask the user to open the link and add pictures.',
+            : 'Nothing uploaded yet - ask the user to open the link and add pictures.',
         projectId: s.projectId,
         productId: s.productId,
         maxFiles: s.maxFiles,
@@ -335,7 +335,7 @@ export const setProductImagesTool = createTool({
   id: 'setProductImages',
   description:
     'Set a product\'s pictures: the cover (coverId), the gallery after it (galleryIds, in order; max 12 pictures with the ' +
-    'cover) and, optionally, each variant\'s own pictures. Pictures are operational — like stock, they apply at once on ' +
+    'cover) and, optionally, each variant\'s own pictures. Pictures are operational - like stock, they apply at once on ' +
     'every product, rikma or personal, with no proposal: they show the same product, they do not change what anyone ' +
     'agreed to. Ids come from getUploadSession, uploadMediaFromUrl or getRikmaProduct. Omit galleryIds to keep the gallery ' +
     'and only change the cover. Members only.',
@@ -365,7 +365,7 @@ export const setProductImagesTool = createTool({
 export const upsertProductOptionsTool = createTool({
   id: 'upsertProductOptions',
   description:
-    'Create or extend the rikma\'s option axes — e.g. Size (S, M, L) and Colour (Red #d22, Blue #22d). Axes belong to ' +
+    'Create or extend the rikma\'s option axes - e.g. Size (S, M, L) and Colour (Red #d22, Blue #22d). Axes belong to ' +
     'the rikma and are shared by its products; an axis with the same key gains the new values and keeps the old ones ' +
     '(another product may sell them), labels and swatch colours are updated. Operational: applied at once. ' +
     'Up to 3 axes per call and 30 values per axis. Members only.',
@@ -381,17 +381,17 @@ export const upsertProductOptionsTool = createTool({
 export const upsertProductVariantsTool = createTool({
   id: 'upsertProductVariants',
   description:
-    'Create or update variants of a product. Each item names its options ({ "size": "M", "color": "Red" } — the axes must ' +
+    'Create or update variants of a product. Each item names its options ({ "size": "M", "color": "Red" } - the axes must ' +
     'exist: upsertProductOptions), and the axisKey is built from them. An item with variantId, or with options that match ' +
     'an existing variant, updates it; otherwise a new variant is created. Only the fields you pass move. Stock (quant, -1 ' +
     'unlimited), active, SKU, position and pictures apply at once. On a rikma product a new variant, or a price that moves, ' +
     'goes to the partners as one edit proposal (proposalId, silenceApprovesAt, voteUrl); on a personal product everything ' +
-    'applies at once. Variants are never deleted — set active:false. Members only.',
+    'applies at once. Variants are never deleted - set active:false. Members only.',
   inputSchema: z.object({
     projectId: projectIdField,
     productId: productIdField,
     variants: z.array(variantSchema).min(1).max(100),
-    reason: z.string().max(500).optional().describe('Why — shown to the partners when something is proposed.')
+    reason: z.string().max(500).optional().describe('Why - shown to the partners when something is proposed.')
   }),
   execute: async ({ projectId, productId, variants, reason }) => {
     const d = deps();
@@ -432,7 +432,7 @@ export const setProductCategoriesTool = createTool({
   id: 'setProductCategories',
   description:
     'Replace the categories of a product with these ids (from listRikmaCategories; [] removes them all). Where a product ' +
-    'is filed is operational — applied at once, no proposal. Members only.',
+    'is filed is operational - applied at once, no proposal. Members only.',
   inputSchema: z.object({
     projectId: projectIdField,
     productId: productIdField,
@@ -453,7 +453,7 @@ export const setProductCategoriesTool = createTool({
 export const createRikmaProductsBatchTool = createTool({
   id: 'createRikmaProductsBatch',
   description:
-    'Create up to 30 products in one rikma in one call — each with the same fields as createRikmaProduct: name, ' +
+    'Create up to 30 products in one rikma in one call - each with the same fields as createRikmaProduct: name, ' +
     'description, price, stock, pictures (picId + galleryIds), categories, options and variants. Every item is created and ' +
     'answered on its own (results[i] with productId, or why it failed); one failure never stops the rest. A product whose ' +
     'extras failed is still created and marked partial. Members only.',

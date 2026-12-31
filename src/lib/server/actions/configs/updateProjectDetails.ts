@@ -341,7 +341,7 @@ export const updateProjectDetailsConfig: ActionConfig = {
               ar: 'تم اقتراح تغيير في تفاصيل الريكما'
             },
             body: {
-              he: 'אפשר לאשר, לשוחח או להציע נגדית. בלי תגובה עד שהשעון נגמר — השינוי מאושר.',
+              he: 'אפשר לאשר, לשוחח או להציע נגדית. בלי תגובה עד שהשעון נגמר - השינוי מאושר.',
               en: 'You can approve, discuss or counter-propose. With no response before the clock runs out, the change is approved.',
               ar: 'يمكنك الموافقة أو النقاش أو تقديم اقتراح مضاد. إذا لم يكن هناك رد قبل انتهاء الوقت، يُعتمد التغيير.'
             }

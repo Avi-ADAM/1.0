@@ -4,9 +4,9 @@
   "loadFailed": "Nous n’avons pas pu charger l’étagère pour l’instant. Vous pouvez quand même ajouter un élément, et la liste se mettra à jour.",
   "filterLegend": "Filtrer par type",
   "unfiled": "Sans dossier",
-  "empty": "L’étagère est encore vide. Le premier élément — un contrat, une photo, un lien vers votre Drive — la lance.",
+  "empty": "L’étagère est encore vide. Le premier élément - un contrat, une photo, un lien vers votre Drive - la lance.",
   "emptyFilter": "Rien de ce type pour le moment.",
-  "vaultNote": "Les mots de passe et secrets ne sont pas conservés ici. Un secret dans un champ texte est un secret que le serveur peut lire — le coffre chiffré arrive dans une étape séparée.",
+  "vaultNote": "Les mots de passe et secrets ne sont pas conservés ici. Un secret dans un champ texte est un secret que le serveur peut lire - le coffre chiffré arrive dans une étape séparée.",
   "filters": {
     "all": "Tout",
     "file": "Documents",
@@ -27,7 +27,7 @@
     "close": "Fermer",
     "kindLegend": "Quel type d’élément",
     "url": "Adresse",
-    "urlHint": "Un lien vers un Drive, un document ou n’importe quel site. Le fichier reste où il est — seul le lien est conservé ici.",
+    "urlHint": "Un lien vers un Drive, un document ou n’importe quel site. Le fichier reste où il est - seul le lien est conservé ici.",
     "file": "Fichier",
     "name": "Nom",
     "nameHint": "Comment l’élément apparaît dans la liste. Laissé vide, il prend le nom du fichier.",
@@ -38,9 +38,9 @@
     "notePlaceholder": "Ce que c’est et pourquoi c’est important pour la rikma (facultatif)",
     "save": "Enregistrer",
     "saving": "Enregistrement…",
-    "choose": "Choisissez un fichier — ou déposez-le ici",
+    "choose": "Choisissez un fichier - ou déposez-le ici",
     "fileHintMax": "Jusqu’à {{max}}. Documents, tableurs, présentations, images, PDF, texte et zip.",
-    "privateHint": "Conservé dans un stockage privé — seuls les membres de la rikma peuvent l’ouvrir"
+    "privateHint": "Conservé dans un stockage privé - seuls les membres de la rikma peuvent l’ouvrir"
   },
   "row": {
     "edit": "Modifier",
@@ -61,13 +61,13 @@
   "p2p": {
     "badge": "Pilote",
     "title": "Partage entre associés",
-    "lead": "Quand cet appareil participe, les fichiers de l’étagère peuvent venir directement de l’appareil d’un autre associé de la rikma — sans passer par le serveur. C’est un pilote qui mesure si cela fonctionne pour nous.",
-    "statusPeers": "Connecté — {{count; 1:{{count}} associé disponible; default:{{count}} associés disponibles;}} en ce moment",
-    "statusAlone": "Connecté — aucun associé disponible en ce moment",
+    "lead": "Quand cet appareil participe, les fichiers de l’étagère peuvent venir directement de l’appareil d’un autre associé de la rikma - sans passer par le serveur. C’est un pilote qui mesure si cela fonctionne pour nous.",
+    "statusPeers": "Connecté - {{count; 1:{{count}} associé disponible; default:{{count}} associés disponibles;}} en ce moment",
+    "statusAlone": "Connecté - aucun associé disponible en ce moment",
     "status": {
       "off": "Désactivé",
       "connecting": "Connexion…",
-      "offline": "Pas connecté pour l’instant — les fichiers s’ouvrent depuis le serveur"
+      "offline": "Pas connecté pour l’instant - les fichiers s’ouvrent depuis le serveur"
     },
     "cache": "Sur cet appareil : {{count; 1:{{count}} fichier; default:{{count}} fichiers;}} ({{size}})",
     "served": "Vous avez transmis {{count; 1:{{count}} fichier; default:{{count}} fichiers;}} à des associés",
@@ -76,9 +76,9 @@
     "moreInfo": "Qu’est-ce que cela veut dire exactement ?",
     "lessInfo": "Moins de détails",
     "termIp": "Les associés de la rikma qui reçoivent un fichier de vous peuvent voir l’adresse IP publique de cet appareil.",
-    "termBandwidth": "L’appareil utilise une partie de votre bande passante pour transmettre des fichiers aux associés, seulement tant que cet onglet est ouvert — au plus deux transferts à la fois.",
+    "termBandwidth": "L’appareil utilise une partie de votre bande passante pour transmettre des fichiers aux associés, seulement tant que cet onglet est ouvert - au plus deux transferts à la fois.",
     "termVerify": "Chaque fichier venant d’un associé est vérifié par rapport à l’empreinte enregistrée lors de l’importation. Un fichier qui ne correspond pas est écarté et ouvert depuis le serveur à la place.",
-    "termMeasure": "Seules des statistiques sont conservées — d’où vient un fichier et combien de temps cela a pris. Pas le nom du fichier, ni qui l’a ouvert.",
+    "termMeasure": "Seules des statistiques sont conservées - d’où vient un fichier et combien de temps cela a pris. Pas le nom du fichier, ni qui l’a ouvert.",
     "fetching": "Récupération…",
     "source": {
       "cache": "Depuis cet appareil",

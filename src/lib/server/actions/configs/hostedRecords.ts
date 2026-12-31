@@ -30,7 +30,7 @@ type RunFn = ReturnType<typeof runAs>;
 function fail(e: unknown): ActionError {
   if (e instanceof ActionError) return e;
   if (e instanceof NotARecordError || e instanceof RecordLimitError) return new ActionError('VALIDATION_FAILED', e.message);
-  console.warn('[hostedRecords] backend refused — plugin-record not deployed?', (e as Error)?.message ?? '');
+  console.warn('[hostedRecords] backend refused - plugin-record not deployed?', (e as Error)?.message ?? '');
   return new ActionError('UNAVAILABLE', 'This tool cannot be saved to right now');
 }
 

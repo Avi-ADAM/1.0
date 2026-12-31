@@ -41,10 +41,10 @@
   },
   "model": {
     "label": "Occupancy type",
-    "exclusive": "One unit — taken for a date range",
-    "pooled": "Stock — several units at once",
-    "unlimited": "Unlimited — digital, never taken",
-    "consumable": "Consumable — handed over, does not come back",
+    "exclusive": "One unit - taken for a date range",
+    "pooled": "Stock - several units at once",
+    "unlimited": "Unlimited - digital, never taken",
+    "consumable": "Consumable - handed over, does not come back",
     "capacity": "How many units",
     "lead_time": "Gap between loans (hours)"
   },

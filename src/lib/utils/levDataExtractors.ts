@@ -1174,7 +1174,7 @@ export function extractDecisions(
         console.log(
           `[saleClaim][extract] project ${project.id} has ${_decs.length} decision(s); kinds:`,
           _decs.map((d: any) => d?.attributes?.kind),
-          `— ${_saleClaims.length} saleClaim(s)`
+          `- ${_saleClaims.length} saleClaim(s)`
         );
       }
       for (const decision of project.attributes.decisions.data) {

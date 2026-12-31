@@ -386,7 +386,7 @@ export class NotificationOrchestrator {
         // No list at all is nobody too. It used to fall back to the rikma's
         // members — "the requester" became "everyone" (N4/N13). A notification
         // for the whole rikma says so: `projectMembers`.
-        console.warn(`[notifications] specificUsers: no "${userIdsParam}" on params or result — sent to nobody`);
+        console.warn(`[notifications] specificUsers: no "${userIdsParam}" on params or result - sent to nobody`);
         return [];
 
       case 'skillBased':

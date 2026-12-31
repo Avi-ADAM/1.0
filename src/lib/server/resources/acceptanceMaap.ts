@@ -99,7 +99,7 @@ export async function ensureAcceptanceMaap(run: Run, input: AcceptanceMaapInput)
     if (existing) {
       console.warn(
         `[acceptanceMaap] open maap ${existing} already answers sp ${input.spId}` +
-          `${input.openMashaabimId ? ` / open resource ${input.openMashaabimId}` : ''} in rikma ${input.projectId} — not creating another`
+          `${input.openMashaabimId ? ` / open resource ${input.openMashaabimId}` : ''} in rikma ${input.projectId} - not creating another`
       );
       return { maapId: existing, reused: true };
     }

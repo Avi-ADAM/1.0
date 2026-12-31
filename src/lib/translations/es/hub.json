@@ -41,8 +41,8 @@
     "whatsNew": "novedades en tus rikmot desde ayer",
     "suggestions": "sugerencias para ti",
     "fresh": "nuevas",
-    "dormantSoon": "Sin actividad — en {{count}} días se abrirá una propuesta para liberarla",
-    "dormantTomorrow": "Sin actividad — mañana se abrirá una propuesta para liberarla",
+    "dormantSoon": "Sin actividad - en {{count}} días se abrirá una propuesta para liberarla",
+    "dormantTomorrow": "Sin actividad - mañana se abrirá una propuesta para liberarla",
     "partial": "Parte del resumen no se pudo cargar ahora",
     "kinds": {
       "missions": "misiones",
@@ -218,7 +218,7 @@
       "cancel": "Cancelar",
       "sent": "Invitación enviada a {{name}}.",
       "failed": "No se envió. Inténtalo de nuevo.",
-      "noRikma": "Aún no estás en una rikma con algo a lo que invitar — pueden abrir una juntos, aquí mismo.",
+      "noRikma": "Aún no estás en una rikma con algo a lo que invitar - pueden abrir una juntos, aquí mismo.",
       "no": {
         "senderDaily": "Ya enviaste las invitaciones de hoy. Inténtalo mañana.",
         "samePerson": "Ya invitaste a este miembro este mes.",

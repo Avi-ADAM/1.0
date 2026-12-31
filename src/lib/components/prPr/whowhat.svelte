@@ -1230,7 +1230,7 @@
   /** Whose hours wait for approval, and what they are worth. */
   let waitingLine = $derived(
     waitingHours
-      .map((w) => `${$nameOf(ulist.find((u) => String(u.uid) === w.uid)) || '—'} · ${fmtMoney(w.amount)}`)
+      .map((w) => `${$nameOf(ulist.find((u) => String(u.uid) === w.uid)) || '-'} · ${fmtMoney(w.amount)}`)
       .join(', ')
   );
   /** How much of a share covers what they brought, and how much is surplus. */
@@ -1461,25 +1461,25 @@
                   <tr>
                     <th scope="row">{row.name}</th>
                     {#each people as w (w.who)}<td class="sh-num"><bdi>{fmtMoney(row.of(w))}</bdi></td>{/each}
-                    {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
+                    {#if showPlatformCol}<td class="ww-plat-cell">-</td>{/if}
                   </tr>
                 {/each}
               {/if}
               <tr>
                 <th scope="row">{$t('mission.whowhat.myAmount')}</th>
                 {#each ulist as data (data.uid)}<td class="sh-num"><bdi>{fmtMoney(data.ihave || 0)}</bdi></td>{/each}
-                {#each partners as r (r.pid)}<td>—</td>{/each}
-                {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
+                {#each partners as r (r.pid)}<td>-</td>{/each}
+                {#if showPlatformCol}<td class="ww-plat-cell">-</td>{/if}
               </tr>
               <tr>
                 <th scope="row">{$t('mission.whowhat.amountToGive')}</th>
                 {#each ulist as data (data.uid)}
                   <td class="sh-num" class:ww-give={revach > 0 && data.noten > 0.01}>
-                    {#if revach > 0 && data.noten > 0.01}<bdi>{fmtMoney(data.noten)}</bdi>{:else}—{/if}
+                    {#if revach > 0 && data.noten > 0.01}<bdi>{fmtMoney(data.noten)}</bdi>{:else}-{/if}
                   </td>
                 {/each}
-                {#each partners as r (r.pid)}<td>—</td>{/each}
-                {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
+                {#each partners as r (r.pid)}<td>-</td>{/each}
+                {#if showPlatformCol}<td class="ww-plat-cell">-</td>{/if}
               </tr>
               <tr>
                 <th scope="row">{$t('mission.whowhat.giveTo')}</th>
@@ -1487,21 +1487,21 @@
                   <td class="ww-to">
                     {#if data.le && data.le.length > 0}
                       {#each data.le as ee}<span class="ww-to-line">{ee.le} <bdi>{fmtMoney(ee.cama)}</bdi></span>{/each}
-                    {:else}—{/if}
+                    {:else}-{/if}
                   </td>
                 {/each}
-                {#each partners as r (r.pid)}<td>—</td>{/each}
-                {#if showPlatformCol}<td class="ww-plat-cell">—</td>{/if}
+                {#each partners as r (r.pid)}<td>-</td>{/each}
+                {#if showPlatformCol}<td class="ww-plat-cell">-</td>{/if}
               </tr>
               <tr>
                 <th scope="row">{$t('mission.whowhat.amountToReceive')}</th>
                 {#each ulist as data (data.uid)}
                   <td class="sh-num" class:ww-get={revach > 0 && data.meca > 0.01}>
-                    {#if revach > 0 && data.meca > 0.01}<bdi>{fmtMoney(data.meca)}</bdi>{:else}—{/if}
+                    {#if revach > 0 && data.meca > 0.01}<bdi>{fmtMoney(data.meca)}</bdi>{:else}-{/if}
                   </td>
                 {/each}
                 {#each partners as r (r.pid)}
-                  <td class="sh-num" class:ww-get={r.x > 0.01}>{#if r.x > 0.01}<bdi>{fmtMoney(r.x)}</bdi>{:else}—{/if}</td>
+                  <td class="sh-num" class:ww-get={r.x > 0.01}>{#if r.x > 0.01}<bdi>{fmtMoney(r.x)}</bdi>{:else}-{/if}</td>
                 {/each}
                 {#if showPlatformCol}<td class="sh-num ww-plat-cell"><bdi>{fmtMoney(siteShareFinal)}</bdi></td>{/if}
               </tr>

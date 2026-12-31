@@ -70,7 +70,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   if (!owners.includes(String(context.userId))) throw new Error('Only the wish owner may change its terms');
   const status = attrs.status_ratson ?? 'open';
   if (status === 'draft') throw new Error('A draft is edited in the composer');
-  if (CLOSED.has(status) || attrs.fulfilled === true) throw new Error('This wish is closed — there is nothing left to change');
+  if (CLOSED.has(status) || attrs.fulfilled === true) throw new Error('This wish is closed - there is nothing left to change');
 
   const patch = termsPatch(p);
   if (Object.keys(patch).length === 0) throw new Error('Nothing to change');

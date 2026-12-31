@@ -50,7 +50,7 @@ export function buildPrompt(q: ExternalQuery): string {
         : 'businesses or independent professionals that provide';
   return [
     `Search the web for ${what}: "${q.need}", ${where}.`,
-    `Find up to ${MAX_LINES} real, specific providers (a business, a studio, a professional) — not directories, listicles, marketplaces or news articles.`,
+    `Find up to ${MAX_LINES} real, specific providers (a business, a studio, a professional) - not directories, listicles, marketplaces or news articles.`,
     'Skip anything adult, illegal or unsafe.',
     `Answer ONLY with one line per provider, no intro and no other text, in exactly this format:`,
     'name | domain | one short factual sentence of what they offer | price as published, or - | town, or -',

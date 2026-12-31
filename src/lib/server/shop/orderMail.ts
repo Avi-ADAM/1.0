@@ -171,7 +171,7 @@ export function mailOrderFromNode(node: any, shippingRaw: unknown): MailOrder | 
     .map((row: any) => row?.attributes ?? {})
     .sort((x: any, y: any) => (num(x.position) ?? 0) - (num(y.position) ?? 0))
     .map((l: any) => ({
-      name: str(l.nameSnapshot) ?? '—',
+      name: str(l.nameSnapshot) ?? '-',
       optionLabel: str(l.optionLabelSnapshot),
       quantity: num(l.quantity) ?? 1,
       unitPrice: num(l.unitPrice),

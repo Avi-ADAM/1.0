@@ -113,7 +113,7 @@ export function prepareRow(raw: CacheRowInput): { row: CleanRow } | { reason: st
     } else {
         const verdict = validateTranslation({ source, output: text, target: tgtLang, srcLang, mode });
         if (!verdict.ok) {
-            return { key, reason: `${verdict.reasons.join(',')} — ${verdict.detail ?? ''}`.trim() };
+            return { key, reason: `${verdict.reasons.join(',')} - ${verdict.detail ?? ''}`.trim() };
         }
     }
 
@@ -179,7 +179,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
         // Cannot establish what is already there ⇒ do not write. Duplicating
         // every row of a batch is worse than filling the cache a run later.
         throw new Error(
-            `cacheTranslations: existence check failed — ${err instanceof Error ? err.message : String(err)}`
+            `cacheTranslations: existence check failed - ${err instanceof Error ? err.message : String(err)}`
         );
     }
 

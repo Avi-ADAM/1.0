@@ -25,7 +25,7 @@ import { applyChanges } from '$lib/server/plugins/installs';
 import { clearCatalogCache, isCatalogRikma } from '$lib/server/plugins/catalog';
 
 const unavailable = (e: unknown) => {
-  console.warn('[registerCatalogPlugin] backend refused — plugin catalog not deployed?', (e as Error)?.message ?? '');
+  console.warn('[registerCatalogPlugin] backend refused - plugin catalog not deployed?', (e as Error)?.message ?? '');
   return new ActionError('UNAVAILABLE', 'The plugin catalog is not available on this server yet');
 };
 

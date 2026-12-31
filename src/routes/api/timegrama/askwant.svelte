@@ -40,7 +40,7 @@
         `mutation { updateTimegrama(id: ${taid}, data: { done: true }) { data { id } } }`,
         env.ADMINMONTHER
       );
-      console.log(`[timegrama/askwant] closed #${taid} — ${why}`);
+      console.log(`[timegrama/askwant] closed #${taid} - ${why}`);
     } catch (e) {
       console.error('[timegrama/askwant] markDone failed:', e);
     }
@@ -97,7 +97,7 @@
           }),
           fetch
         );
-        return markDone(taid, `askwant ${id}: no rikma member approved — not matured (D2)`);
+        return markDone(taid, `askwant ${id}: no rikma member approved - not matured (D2)`);
       }
 
       const { wantId, created } = await approveAskwant(

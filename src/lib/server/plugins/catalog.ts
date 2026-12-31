@@ -46,7 +46,7 @@ export async function readCatalog(run: Run, opts: { fresh?: boolean } = {}): Pro
     const rows = await readCatalogRows(run);
     cache = { rows, until: Date.now() + TTL_MS };
   } catch (e) {
-    console.warn('[plugins] catalog unreadable — catalog plugins stay off:', (e as Error)?.message);
+    console.warn('[plugins] catalog unreadable - catalog plugins stay off:', (e as Error)?.message);
     cache = { rows: null, until: Date.now() + FAILED_TTL_MS };
   }
   return cache.rows;
@@ -86,7 +86,7 @@ export async function applyCatalogChanges(
       }
       const from = c.op === 'suspend' ? 'active' : 'suspended';
       if (!row || row.state !== from) {
-        console.warn('[plugins] catalog step skipped — nothing to change:', { key: c.key, op: c.op, state: row?.state ?? null });
+        console.warn('[plugins] catalog step skipped - nothing to change:', { key: c.key, op: c.op, state: row?.state ?? null });
         continue;
       }
       await run('pluginCatalogUpdate', { id: row.id, data: { state: c.op === 'suspend' ? 'suspended' : 'active', ...stamp } });

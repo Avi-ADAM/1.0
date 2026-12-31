@@ -79,7 +79,7 @@ const ADMIN_TOKEN = (privateEnv.ADMINMONTHER || process.env.ADMINMONTHER || '')
 
 if (!ADMIN_TOKEN) {
   console.warn(
-    '[actions] ADMINMONTHER is empty — every StrapiClient call will be unauthenticated.'
+    '[actions] ADMINMONTHER is empty - every StrapiClient call will be unauthenticated.'
   );
 }
 

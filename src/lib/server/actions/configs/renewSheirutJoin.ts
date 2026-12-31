@@ -94,9 +94,9 @@ export const renewSheirutJoinConfig: ActionConfig = {
     },
     templates: {
       title: {
-        he: 'בקשה לקבל שירות — שוב',
+        he: 'בקשה לקבל שירות - שוב',
         en: 'A service request, asked again',
-        ar: 'طلب للحصول على خدمة — مرة أخرى'
+        ar: 'طلب للحصول على خدمة - مرة أخرى'
       },
       body: {
         he: 'מי שביקש לקבל אחד מהשירותים שלכם לא קיבל תשובה בזמן, וביקש שוב. בלי אישור של חבר ברקמה הבקשה לא תאושר מאליה.',

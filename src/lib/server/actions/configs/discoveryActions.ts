@@ -57,7 +57,7 @@ export const getPeopleForMeConfig: ActionConfig = {
 
 export const passSuggestedPersonConfig: ActionConfig = {
   key: 'passSuggestedPerson',
-  description: '"Not for me" on a suggested person — they never see it',
+  description: '"Not for me" on a suggested person - they never see it',
   graphqlOperation: async (params, context) => {
     const r = await passPerson(String(context.userId), String(params.personId), strapiExec(context.fetch));
     if (r.ok === false) {
@@ -74,7 +74,7 @@ export const passSuggestedPersonConfig: ActionConfig = {
 
 export const getMyInviteTargetsConfig: ActionConfig = {
   key: 'getMyInviteTargets',
-  description: 'My rikmas and what is open in each — what I can invite someone to',
+  description: 'My rikmas and what is open in each - what I can invite someone to',
   graphqlOperation: async (_p, context) => {
     const exec = strapiExec(context.fetch);
     if (!(await outreachReady(exec))) return notReady;

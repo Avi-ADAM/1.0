@@ -347,7 +347,7 @@ export async function closeFulfillmentActs(input: {
   for (const a of res?.data?.acts?.data ?? []) {
     const at = a?.attributes ?? {};
     if (at.naasa === true || !at.publishedAt) continue;
-    const des = [at.des, '— ההזמנה בוטלה · order cancelled'].filter(Boolean).join('\n');
+    const des = [at.des, '- ההזמנה בוטלה · order cancelled'].filter(Boolean).join('\n');
     try {
       await strapi.execute('fulfillmentActClose', { id: a.id, des }, context.jwt, context.fetch);
       closed.push(String(a.id));

@@ -66,7 +66,7 @@
     // compare before trusting it.
     const label = $trans(`headers.${kind}`);
     if (label && label !== `headers.${kind}`) return label;
-    return kind || '—';
+    return kind || '-';
   }
 
   // Join requests live nested inside the open missions (field is `open_missions`
@@ -90,7 +90,7 @@
       askm?.attributes?.pmash?.data?.attributes?.name ||
       askm?.attributes?.open_mashaabim?.data?.attributes?.name ||
       $nameOf(askm?.attributes?.users_permissions_user?.data?.attributes) ||
-      '—'
+      '-'
     );
   }
 
@@ -103,7 +103,7 @@
     const who = $nameOf(a.users_permissions_user?.data?.attributes);
     // A timer save / a month's hours ride the same model — say which it is.
     const what = isHoursApproval(a) ? $trans('moach.votes.hoursApproval') : null;
-    return [a.missname || '—', who, what].filter(Boolean).join(' · ');
+    return [a.missname || '-', who, what].filter(Boolean).join(' · ');
   }
 
   // Overview: count of open items awaiting a vote, per category. Each tile

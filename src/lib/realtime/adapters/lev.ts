@@ -58,7 +58,7 @@ export async function applyLevBatch(
     const scoped = def.source === 'project' && pids ? [...pids] : null;
     jobs.push(
       deps.loadSlice(key, userId, scoped, lang).catch((err) => {
-        console.warn(`[realtime:lev] slice ${key} failed — full load`, err);
+        console.warn(`[realtime:lev] slice ${key} failed - full load`, err);
         full = true;
       })
     );

@@ -15,7 +15,7 @@ import { checkManualTransition } from '$lib/leads/status';
 import { leadStore, loadLeadInProject, recordActivity, updateLead } from '$lib/server/leads/store';
 
 const REFUSAL_MESSAGE: Record<string, string> = {
-  NOT_MANUAL: "This status follows an order or a sale — it isn't set by hand",
+  NOT_MANUAL: "This status follows an order or a sale - it isn't set by hand",
   DERIVED_LOCKED: 'This lead follows its order or sale; cancelling the order reopens it',
   PAUSED_REASON_REQUIRED: '"Not now" needs a reason',
   UNCHANGED: 'The lead already has this status'
@@ -57,7 +57,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     kind: 'statusChange',
     fromStatus: lead.status,
     toStatus: to,
-    body: to === 'paused' ? [params.pausedReason, note].filter(Boolean).join(' — ') : null,
+    body: to === 'paused' ? [params.pausedReason, note].filter(Boolean).join(' - ') : null,
     actorId: context.userId,
     at: now
   });

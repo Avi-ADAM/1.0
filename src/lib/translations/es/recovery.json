@@ -79,7 +79,7 @@
   "error": "Algo salió mal: {{reason}}",
   "guarding": {
     "title": "Te pidieron ser aval",
-    "desc": "A un aval se le pide confirmar —por voz o en persona— que un dispositivo nuevo pertenece realmente a quien lo eligió. Solo cuenta cuando aceptas, y puedes dejarlo en cualquier momento.",
+    "desc": "A un aval se le pide confirmar - por voz o en persona - que un dispositivo nuevo pertenece realmente a quien lo eligió. Solo cuenta cuando aceptas, y puedes dejarlo en cualquier momento.",
     "asked": "{{name}} te pidió ser uno de sus avales ({{threshold}} de {{total}} aprueban un dispositivo nuevo)",
     "youGuard": "Eres aval de {{name}}",
     "accept": "Acepto",

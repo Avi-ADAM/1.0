@@ -55,7 +55,7 @@
         {#each byDay.get(day) ?? [] as s (s.id)}
           <li>{@render cell(s)}</li>
         {:else}
-          <li class="text-center text-xs text-surfaceMuted">—</li>
+          <li class="text-center text-xs text-surfaceMuted">-</li>
         {/each}
       </ul>
     </section>

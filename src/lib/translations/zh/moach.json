@@ -32,7 +32,7 @@
     "hoursAwaitingApprovalHint": "已保存的小时正在等待里克玛成员批准",
     "awaitingSection": "等待完成审批",
     "awaitingSectionHint": "这些任务已作为完成提交，正在等待里克玛成员的完成投票。在投票结束前，它们没有计时器、状态更新或修改提议。",
-    "awaitingStrip": "已作为完成提交——等待里克玛成员投票",
+    "awaitingStrip": "已作为完成提交 - 等待里克玛成员投票",
     "goVote": "前往投票",
     "seeVotes": "谁已投票"
   },
@@ -46,10 +46,10 @@
     "noShareYet": "尚无份额",
     "chartLabel": "里克玛价值在伙伴之间如何分享的图表",
     "emptyTitle": "还没有可分享的价值",
-    "emptyBody": "伙伴的份额由其为里克玛带来的价值构成。一旦任务的小时获批或资源被收到，其价值就会出现在这里——图表、分配计算器和明细也会随之出现。",
+    "emptyBody": "伙伴的份额由其为里克玛带来的价值构成。一旦任务的小时获批或资源被收到，其价值就会出现在这里 - 图表、分配计算器和明细也会随之出现。",
     "emptyCta": "开放的任务和资源",
     "calcAmount": "待分配金额",
-    "calcNote": "这只是一次计算——不会发送任何内容。",
+    "calcNote": "这只是一次计算 - 不会发送任何内容。",
     "toSales": "实际的分配从销售页面开启",
     "breakdown": "价值明细",
     "items": "{{count}} 项",
@@ -189,7 +189,7 @@
     "resourceChain": "资源链条",
     "processPage": "流程页面",
     "id": "ID",
-    "chatSoon": "流程讨论——即将上线",
+    "chatSoon": "流程讨论 - 即将上线",
     "chatDesc": "讨论串和聊天集成将出现在这里。",
     "loadMissionError": "加载已完成的任务失败"
   },
@@ -249,7 +249,7 @@
     "aiBanner": {
       "eyebrow": "🤖 AI 驱动",
       "title": "来和 AI 一起建设",
-      "desc": "我们的 AI 会扫描里克玛，并提出可供您批准的方向和任务——在下方试试吧",
+      "desc": "我们的 AI 会扫描里克玛，并提出可供您批准的方向和任务 - 在下方试试吧",
       "cta": "用 AI 规划"
     },
     "preparingMission": "正在把建议的技能与平台的词汇表进行匹配…",
@@ -257,9 +257,9 @@
     "agentConnect": {
       "title": "从 Claude 中处理这个里克玛",
       "desc": "连接 Claude 一次，它就可以在这里为您添加规划板、待办和任务",
-      "step1": "1. 连接——只需一次",
-      "connector": "网页版或应用中的 Claude——作为连接器",
-      "claudeCode": "Claude Code——在终端中运行一条命令",
+      "step1": "1. 连接 - 只需一次",
+      "connector": "网页版或应用中的 Claude - 作为连接器",
+      "claudeCode": "Claude Code - 在终端中运行一条命令",
       "step2": "2. 告诉 Claude 要在哪个里克玛中工作",
       "step2Body": "Claude 可以访问您所有的里克玛，有些可能同名。请用这一行开始对话，让它在这个里克玛上工作：",
       "prompt": "在这次对话中，我们要处理的是 1lev1 上的里克玛“{{name}}”（projectId: {{projectId}}）。请在每一个 1lev1 工具中使用这个 projectId。",
@@ -282,7 +282,7 @@
     "backProcess": "完整的流程页面",
     "backList": "这种类型的所有对象",
     "active": "进行中",
-    "archived": "已归档——只读",
+    "archived": "已归档 - 只读",
     "readOnly": "这个对象已归档：页面只读，无法操作。",
     "actions": "行动",
     "votePage": "投票与协商页面",
@@ -359,10 +359,10 @@
     "sale": "销售"
   },
   "tour": {
-    "badge": "里克玛是一个协作团体——每个人贡献自己的技能，并按贡献获得收益",
-    "tools": "里克玛的工具：\n• 公开资料——所有人都能看到的页面\n• 地址与外观——公开页面的地址和设计\n• 编辑详情（铅笔图标）——名称、描述、链接和里克玛设置\n如果里克玛有社交链接（Discord、WhatsApp、网站……），也会显示在这里",
-    "members": "里克玛成员——照片周围跳动的绿色光环表示这位伙伴此刻正在为里克玛工作。点击照片打开其个人资料",
-    "create": "➕ 创建：添加任务和申请资源（资金、设备、信息）——给现有的伙伴，或者用来寻找新伙伴。每一项已发布的任务或资源都会有自己精美的分享页面，专为社交网络打造\n🤖 您也可以让 AI 自动创建任务：写下您希望里克玛往哪里发展，它会把这拆分成任务；或者让它扫描里克玛，自行发现所需。在您批准之前，不会创建任何内容",
+    "badge": "里克玛是一个协作团体 - 每个人贡献自己的技能，并按贡献获得收益",
+    "tools": "里克玛的工具：\n• 公开资料 - 所有人都能看到的页面\n• 地址与外观 - 公开页面的地址和设计\n• 编辑详情（铅笔图标） - 名称、描述、链接和里克玛设置\n如果里克玛有社交链接（Discord、WhatsApp、网站……），也会显示在这里",
+    "members": "里克玛成员 - 照片周围跳动的绿色光环表示这位伙伴此刻正在为里克玛工作。点击照片打开其个人资料",
+    "create": "➕ 创建：添加任务和申请资源（资金、设备、信息） - 给现有的伙伴，或者用来寻找新伙伴。每一项已发布的任务或资源都会有自己精美的分享页面，专为社交网络打造\n🤖 您也可以让 AI 自动创建任务：写下您希望里克玛往哪里发展，它会把这拆分成任务；或者让它扫描里克玛，自行发现所需。在您批准之前，不会创建任何内容",
     "nav": "菜单由五扇门和对话组成。每扇门在下方打开它的工具，页面会记住你在每扇门后停留的位置",
     "help": "就是这样！您随时可以通过 ? 按钮回到这份指南",
     "helpBtn": "再次显示指南",
@@ -403,7 +403,7 @@
     "status": {
       "suggested": {
         "label": "由心匹配",
-        "desc": "自动匹配——许愿者尚未查看。"
+        "desc": "自动匹配 - 许愿者尚未查看。"
       },
       "viewed": {
         "label": "许愿者已查看",
@@ -411,11 +411,11 @@
       },
       "accepted": {
         "label": "许愿者选择了您",
-        "desc": "已开启一项服务请求——请前往交易页面批准。"
+        "desc": "已开启一项服务请求 - 请前往交易页面批准。"
       },
       "rejected": {
         "label": "已放下",
-        "desc": "许愿者已放下——无需操作。"
+        "desc": "许愿者已放下 - 无需操作。"
       },
       "expired": {
         "label": "已过期",
@@ -436,7 +436,7 @@
     "page_title": "收到的心愿",
     "eyebrow": "礼宾服务",
     "title": "这个里克玛有机会供应的心愿",
-    "intro": "心把您的产品与开放的客户心愿进行了匹配。无需操作——如果被选中，您会在交易界面收到通知。",
+    "intro": "心把您的产品与开放的客户心愿进行了匹配。无需操作 - 如果被选中，您会在交易界面收到通知。",
     "active_n": "{{count}} 个进行中",
     "won_n": "{{count}} 个已关闭",
     "load_failed": "我们无法加载心愿。您可能还没有被列为任何心愿的提供者，或者出现了网络问题。",
@@ -449,7 +449,7 @@
   },
   "open": {
     "title": "向伙伴开放",
-    "subtitle": "这个里克玛仍在寻找人选的每一项任务和资源——集中在一处",
+    "subtitle": "这个里克玛仍在寻找人选的每一项任务和资源 - 集中在一处",
     "searchPh": "按名称、描述、技能或角色搜索…",
     "tabAll": "全部",
     "tabMissions": "任务",
@@ -461,7 +461,7 @@
     "pendingBadge": "等待里克玛批准",
     "pendingToggle": "同时显示等待批准的项目",
     "pendingHeading": "等待里克玛批准",
-    "pendingNote": "尚未通过投票的提议——它们不向里克玛之外的任何人开放。",
+    "pendingNote": "尚未通过投票的提议 - 它们不向里克玛之外的任何人开放。",
     "empty": "这个里克玛目前没有开放的任务或需要的资源。",
     "emptyCta": "创建任务或申请资源",
     "emptyFiltered": "没有符合这个搜索的内容。",
@@ -494,7 +494,7 @@
     "staffingNeed": "需要 {{need}} 人",
     "seatsLeft": "还剩 {{count}} 个名额",
     "seatsLeftOne": "还剩一个名额",
-    "overfilled": "已有 {{filled}} 人加入——超过计划的 {{need}} 人",
+    "overfilled": "已有 {{filled}} 人加入 - 超过计划的 {{need}} 人",
     "lapsedHeading": "回到里克玛的邀约",
     "lapsedNote": "提供给某位成员、但对方在回应时间内没有回答的任务。只要还没有其他人接手，这份邀约就可以重新摆上桌面：里克玛会重新获得完整的回应时间，其中录入的过去月份也会保留。",
     "lapsedMine": "提供给您的，您还没来得及回答",
@@ -604,8 +604,8 @@
     "operation": "运营"
   },
   "lifecycle": {
-    "pendm": "初步决策——任务",
-    "pmash": "初步决策——资源",
+    "pendm": "初步决策 - 任务",
+    "pmash": "初步决策 - 资源",
     "openMission": "开放的邀约",
     "openMashaabim": "开放的资源",
     "asks": "加入申请",
@@ -615,7 +615,7 @@
     "approvals": "完成审批",
     "maap": "交付进行中",
     "archive": "正式档案",
-    "rikmash": "已收到——档案",
+    "rikmash": "已收到 - 档案",
     "votes": "投票与协商",
     "chat": "聊天",
     "objectPage": "对象页面",
@@ -642,13 +642,13 @@
     "by": "由",
     "start": "开始",
     "finish": "完成",
-    "noEntity": "—",
-    "rateEras": "这些小时按不止一个每小时价值计算——它在任务期间被修改过：",
+    "noEntity": "-",
+    "rateEras": "这些小时按不止一个每小时价值计算 - 它在任务期间被修改过：",
     "rateEraTotal": "合计"
   },
   "saleLife": {
     "product": "产品",
-    "recipe": "产品配方——任务与资源",
+    "recipe": "产品配方 - 任务与资源",
     "recipeMissions": "配方任务",
     "recipeResources": "配方资源",
     "sales": "销售",
@@ -709,8 +709,8 @@
     "approved": "已批准",
     "offersOne": "{{count}} 份报价",
     "offersMany": "{{count}} 份报价",
-    "offersLabelOne": "{{count}} 份报价——展开",
-    "offersLabelMany": "{{count}} 份报价——展开",
+    "offersLabelOne": "{{count}} 份报价 - 展开",
+    "offersLabelMany": "{{count}} 份报价 - 展开",
     "collapseOffers": "收起",
     "noOffers": "没有报价",
     "collapse": "收起",
@@ -723,7 +723,7 @@
   "chainView": {
     "missionSection": "任务链条",
     "resourceSection": "资源链条",
-    "archiveSection": "档案——已完成的流程",
+    "archiveSection": "档案 - 已完成的流程",
     "empty": "这个项目没有找到流程链条",
     "loadingExtra": "正在加载更多数据…"
   },
@@ -737,7 +737,7 @@
     "noActs": "没有待办"
   },
   "asksNode": {
-    "countLabel": "{{count}} 项申请——点击展开",
+    "countLabel": "{{count}} 项申请 - 点击展开",
     "collapseLabel": "收起申请",
     "asks": "申请",
     "noAsks": "没有申请",
@@ -839,7 +839,7 @@
     "onWeekday": "在",
     "onMonthDay": "在每月的第",
     "onMonth": "在",
-    "shortMonth": "在没有这个日期的月份——在该月的最后一天。",
+    "shortMonth": "在没有这个日期的月份 - 在该月的最后一天。",
     "onProposeHint": "任何成员都可以申请分配，金额截止的日期可以协商。",
     "preview": "分配将是：{{rule}}",
     "consentHint": "当每位成员都同意，或者里克玛的回应时间在沉默中过去时，规则生效。任何人都可以提出另一个版本。",
@@ -855,7 +855,7 @@
     "past": "过去的分配",
     "nonePast": "还没有进行过分配。",
     "emptyRun": "没有可以分配的内容",
-    "noTransfers": "没有转账——每个人都持有自己的份额",
+    "noTransfers": "没有转账 - 每个人都持有自己的份额",
     "transfers": "{{total}} 笔转账中已确认 {{confirmed}} 笔",
     "trigger": {
       "scheduled": "自动，按规则",
@@ -868,7 +868,7 @@
     "signed": "您的同意已记录",
     "voteTitle": "何时分配利润",
     "settingsTitle": "何时分配利润",
-    "settingsBody": "设定一条分配规则——每天、每周、每月或每年——并付诸投票",
+    "settingsBody": "设定一条分配规则 - 每天、每周、每月或每年 - 并付诸投票",
     "text": {
       "onPropose": "当有成员提出且里克玛同意时",
       "daily": "每天",

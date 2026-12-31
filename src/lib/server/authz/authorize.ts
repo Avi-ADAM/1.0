@@ -57,7 +57,7 @@ function assertUsableMode(mode: AuthzMode, isDev: boolean): AuthzMode {
   if (!shadowWarned) {
     shadowWarned = true;
     console.warn(
-      '[authz] AUTHZ_MODE=log — running in SHADOW mode: denials are logged, not ' +
+      '[authz] AUTHZ_MODE=log - running in SHADOW mode: denials are logged, not ' +
         'blocked. This is the documented rollback lever, not a steady state.'
     );
   }

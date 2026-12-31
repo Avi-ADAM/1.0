@@ -40,8 +40,8 @@ import { scope, decisionScope, scopeList } from '$lib/realtime/scopes.js';
 
 const REFUSALS = {
   hours: `Hours must be a number between 0 and ${MAX_COUNTER_HOURS}`,
-  same: 'A counter has to change the hours — to keep them, approve; to talk it over, use the chat',
-  note: `Say why in at least ${MIN_COUNTER_NOTE} characters — a bare number is not a conversation`
+  same: 'A counter has to change the hours - to keep them, approve; to talk it over, use the chat',
+  note: `Say why in at least ${MIN_COUNTER_NOTE} characters - a bare number is not a conversation`
 } as const;
 
 const handler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
@@ -75,7 +75,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const vots: any[] = fa.vots ?? [];
   // Your move only if you do not already stand behind the version on the table.
   if (hasSigned(vots, me)) {
-    throw new Error("You already stand behind the current version — it is the others' turn. To talk it over, use the chat");
+    throw new Error("You already stand behind the current version - it is the others' turn. To talk it over, use the chat");
   }
 
   const current = Number(fa.noofhours ?? 0);
@@ -138,7 +138,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
       context.fetch
     );
   } catch (err) {
-    console.error('[counterFiniapruval] new timegrama failed — the version will not mature by silence:', err);
+    console.error('[counterFiniapruval] new timegrama failed - the version will not mature by silence:', err);
   }
 
   // The rest of the rikma: the ball is theirs.
@@ -155,9 +155,9 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
               ar: 'اقتُرحت نسخة أخرى لطلب الموافقة على الإنهاء'
             },
             body: {
-              he: `הוצעו ${newHours} שעות במקום ${current}: ${String(note).trim()} — אפשר לאשר, להציע גרסה אחרת או לדבר על זה. שעון התגובה אופס.`,
-              en: `${newHours} hours were proposed instead of ${current}: ${String(note).trim()} — you can approve, propose another version or talk it over. The response clock was reset.`,
-              ar: `اقتُرحت ${newHours} ساعات بدلاً من ${current}: ${String(note).trim()} — يمكنكم الموافقة أو اقتراح نسخة أخرى أو النقاش. أُعيد ضبط ساعة الرد.`
+              he: `הוצעו ${newHours} שעות במקום ${current}: ${String(note).trim()} - אפשר לאשר, להציע גרסה אחרת או לדבר על זה. שעון התגובה אופס.`,
+              en: `${newHours} hours were proposed instead of ${current}: ${String(note).trim()} - you can approve, propose another version or talk it over. The response clock was reset.`,
+              ar: `اقتُرحت ${newHours} ساعات بدلاً من ${current}: ${String(note).trim()} - يمكنكم الموافقة أو اقتراح نسخة أخرى أو النقاش. أُعيد ضبط ساعة الرد.`
             }
           },
           // A counter resets the clock and waits for an answer.
@@ -211,7 +211,7 @@ export const counterFiniapruvalConfig: ActionConfig = {
     finiapruvalId: { type: 'string', required: true, description: 'Finiapruval ID' },
     projectId: { type: 'string', required: true, description: 'Project ID (auth)' },
     hours: { type: 'number', required: true, description: 'The hours the proposer would sign (0 = "I do not credit these")' },
-    note: { type: 'string', required: true, description: 'Why — shown to the rest of the rikma' }
+    note: { type: 'string', required: true, description: 'Why - shown to the rest of the rikma' }
   },
   authRules: [
     { type: 'jwt', errorMessage: 'You must be logged in to negotiate an approval' },

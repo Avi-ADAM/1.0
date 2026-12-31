@@ -153,11 +153,11 @@ export const startOffsiteDealConfig: ActionConfig = {
 
   paramSchema: {
     projectId: { type: 'string', required: true, description: 'The rikma' },
-    leadId: { type: 'string', required: false, description: 'The lead the work is for — or leave it out and give `customer`' },
+    leadId: { type: 'string', required: false, description: 'The lead the work is for - or leave it out and give `customer`' },
     customer: {
       type: 'object',
       required: false,
-      description: '{ name?, phone?, email?, organization? } — a customer not yet a lead; every field may be empty'
+      description: '{ name?, phone?, email?, organization? } - a customer not yet a lead; every field may be empty'
     },
     defaultName: { type: 'string', required: false, description: "The name for a customer who gave none, in the member's language" },
     productId: { type: 'string', required: true, description: 'A product of this rikma' },

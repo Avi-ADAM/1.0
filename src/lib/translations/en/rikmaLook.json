@@ -26,8 +26,8 @@
     "subscribe": "Get updates"
   },
   "door": {
-    "donate": "Every donation goes straight to the work — and you can see where",
-    "volunteer": "A few hours or a single mission — on your own terms",
+    "donate": "Every donation goes straight to the work - and you can see where",
+    "volunteer": "A few hours or a single mission - on your own terms",
     "contact": "Tell us what you need and we will get back to you",
     "products": "What we make and sell",
     "link": "More about us, on our site"
@@ -39,14 +39,14 @@
     "backToClassic": "A proposal to return to the standard public page"
   },
   "page": {
-    "previewBanner": "Preview of a proposed look that has not been approved yet — only members of the rikma can see it.",
+    "previewBanner": "Preview of a proposed look that has not been approved yet - only members of the rikma can see it.",
     "previewBack": "The page as it is today",
     "reports": "Reports & transparency",
     "accessibility": "Accessibility statement",
     "founded": "Since {{year}}",
-    "missionsEmpty": "No open missions or resources right now — you can still offer yourself.",
+    "missionsEmpty": "No open missions or resources right now - you can still offer yourself.",
     "productDetails": "Details & purchase",
-    "productHidden": "Hidden from discovery — only the rikma's members see it here",
+    "productHidden": "Hidden from discovery - only the rikma's members see it here",
     "contact": {
       "email": "Email",
       "phone": "Phone",
@@ -74,7 +74,7 @@
   },
   "editor": {
     "title": "Address & look",
-    "intro": "How {{name}} looks to the world: a short address, and on top of the real public pages — a line, colours, doors and order. Every change goes to the members for approval.",
+    "intro": "How {{name}} looks to the world: a short address, and on top of the real public pages - a line, colours, doors and order. Every change goes to the members for approval.",
     "notReady": "Addresses and looks are not active on the server yet. You can design and preview, but saving is not possible yet.",
     "openProposals": "Waiting for the members:",
     "openAddress": "New address: {{address}}",
@@ -93,9 +93,9 @@
         "available": "Available ✓",
         "mine": "Already yours",
         "current": "This is the current address",
-        "taken": "Taken — try another name",
+        "taken": "Taken - try another name",
         "pending": "Another rikma has already proposed it and is waiting for approval",
-        "unknown": "Could not check — try again in a moment",
+        "unknown": "Could not check - try again in a moment",
         "empty": "Type an address",
         "tooShort": "At least 3 characters",
         "tooLong": "Up to 40 characters",
@@ -104,23 +104,23 @@
         "doubleHyphen": "No two hyphens in a row",
         "digitsOnly": "Needs letters too, not only digits",
         "reserved": "This name is reserved for the platform",
-        "review": "A name like this (bank, payment, a known brand…) needs approval from the 1lev1 team — write to us"
+        "review": "A name like this (bank, payment, a known brand…) needs approval from the 1lev1 team - write to us"
       }
     },
     "focus": {
       "title": "What do you do together?",
-      "desc": "Every rikma is a rikma — here you say what you do together. It decides which doors appear under the seal and the order of the sections. Colours, texts and images you already chose are kept.",
+      "desc": "Every rikma is a rikma - here you say what you do together. It decides which doors appear under the seal and the order of the sections. Colours, texts and images you already chose are kept.",
       "hint": {
         "product": "What we build, who builds it, how to join the build",
         "business": "What we sell and how to reach us",
         "publicService": "Who we help, what we have done, how to donate or volunteer",
         "community": "The page as it is today: support and join",
-        "creative": "Art, content or knowledge — what we made and who makes it"
+        "creative": "Art, content or knowledge - what we made and who makes it"
       }
     },
     "profile": {
       "title": "Under the seal",
-      "desc": "The round seal with the rikma’s picture and name always stays — it is what shows this is a rikma on 1lev1. Under it you can add a line and registration details.",
+      "desc": "The round seal with the rikma’s picture and name always stays - it is what shows this is a rikma on 1lev1. Under it you can add a line and registration details.",
       "tagline": "Tagline",
       "taglineHint": "One sentence that says what you do.",
       "regKind": "Registration",
@@ -158,7 +158,7 @@
     },
     "style": {
       "title": "Colours, type and corners",
-      "desc": "Unchanged, the pages keep the platform’s gold and pink. A colour of your own replaces them on every page — the main one, join and support — and lightly tints the dark background.",
+      "desc": "Unchanged, the pages keep the platform’s gold and pink. A colour of your own replaces them on every page - the main one, join and support - and lightly tints the dark background.",
       "gold": "Main colour (instead of gold)",
       "pink": "Second colour (instead of pink)",
       "goldOwn": "Pick your own colour instead of gold",
@@ -204,7 +204,7 @@
       "add": "Add a number"
     },
     "partners": {
-      "desc": "Supporters, partners or clients — up to 12, with a link if there is one.",
+      "desc": "Supporters, partners or clients - up to 12, with a link if there is one.",
       "name": "Name",
       "url": "Link",
       "add": "Add"
@@ -216,7 +216,7 @@
       "booking": "Booking link",
       "bookingHint": "Calendly, Google Calendar, etc.",
       "donate": "Your donation page",
-      "donateHint": "If you have a donation page of your own, a “donate” door leads there. Without it — to the rikma’s support page.",
+      "donateHint": "If you have a donation page of your own, a “donate” door leads there. Without it - to the rikma’s support page.",
       "reports": "Reports & transparency",
       "reportsHint": "Financial reports, GuideStar, etc.",
       "accessibility": "Accessibility statement",

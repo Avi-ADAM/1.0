@@ -1,20 +1,20 @@
 {
   "meta": {
-    "title": "1💗1 · Grandir ensemble — vivre de la terre, sans être seul",
-    "description": "Vous cultivez déjà ? Vendez votre production directement aux clients via la conciergerie, les groupes de demande et votre propre boutique. Pas encore ? Terre, plants, bras et temps — chacun apporte sa part, et ensemble vous construisez un revenu de la terre sur une demande réelle. Et les clients reçoivent un panier frais directement de ceux qui l’ont cultivé."
+    "title": "1💗1 · Grandir ensemble - vivre de la terre, sans être seul",
+    "description": "Vous cultivez déjà ? Vendez votre production directement aux clients via la conciergerie, les groupes de demande et votre propre boutique. Pas encore ? Terre, plants, bras et temps - chacun apporte sa part, et ensemble vous construisez un revenu de la terre sur une demande réelle. Et les clients reçoivent un panier frais directement de ceux qui l’ont cultivé."
   },
   "hero": {
     "eyebrow": "◈ Action écologique · Lien à la terre · Communauté créative ◈",
-    "h1": "Vivre de la terre — sans le faire seul",
+    "h1": "Vivre de la terre - sans le faire seul",
     "h2": "Un métier écologique commence par la communauté, pas par le risque",
-    "h3": "Chacun apporte ce qu’il a et ce qu’il aime — ensemble, un revenu pousse",
-    "h4": "De celui qui mange jusqu’au sol — un cercle entier et harmonieux",
+    "h3": "Chacun apporte ce qu’il a et ce qu’il aime - ensemble, un revenu pousse",
+    "h4": "De celui qui mange jusqu’au sol - un cercle entier et harmonieux",
     "h5": "Partez des clients. L’activité se construit autour du besoin",
-    "sub": "Vous avez une ferme et une production ? Rencontrez les clients directement, sans chaîne d’intermédiaires. Pas encore ? Pas de capital de départ, pas d’achat de terre, pas besoin de le faire seul : chacun apporte sa part — terre, plants, bras, temps ou envie d’acheter — et le modèle coopératif de 1💗1 coordonne le tout en transparence et partage équitablement les fruits.",
+    "sub": "Vous avez une ferme et une production ? Rencontrez les clients directement, sans chaîne d’intermédiaires. Pas encore ? Pas de capital de départ, pas d’achat de terre, pas besoin de le faire seul : chacun apporte sa part - terre, plants, bras, temps ou envie d’acheter - et le modèle coopératif de 1💗1 coordonne le tout en transparence et partage équitablement les fruits.",
     "ctaPrimary": "Cultivons ensemble",
     "ctaSecondary": "Je veux un panier frais",
     "h6": "Vous cultivez déjà ? Vendez directement à ceux qui mangent",
-    "ctaDirect": "J’ai déjà une production — comment vendre en direct ?"
+    "ctaDirect": "J’ai déjà une production - comment vendre en direct ?"
   },
   "nav": {
     "direct": "Vente directe",
@@ -28,7 +28,7 @@
   },
   "direct": {
     "eyebrow": "◈ Vous cultivez déjà · Vous cherchez de la bonne nourriture ◈",
-    "title": "Du champ directement à la maison — sans rien construire de zéro",
+    "title": "Du champ directement à la maison - sans rien construire de zéro",
     "p1": "Toutes les histoires agricoles ne commencent pas par une parcelle vide et un groupe en formation. Beaucoup d’agriculteurs cultivent déjà une bonne production et la vendent par une chaîne où une grande partie du prix reste chez des gens qui ne l’ont ni cultivée ni récoltée. Pendant ce temps, non loin du champ, des familles qui cherchent des fruits et légumes vraiment frais achètent ce qui reste sur l’étal après des jours de transport et de chambre froide, sans savoir qui l’a cultivé.",
     "p2": "1💗1 relie directement les deux côtés. Vous n’avez pas besoin d’ouvrir une rikma, de renoncer à l’indépendance de votre ferme ni de changer ce que vous cultivez : listez votre production, indiquez jusqu’où vous livrez et fixez votre propre prix. La conciergerie vous amène des gens qui écrivent qu’ils cherchent exactement cela, et un groupe de demande rassemble pour vous les voisins d’une même zone, si bien qu’au lieu de courir après des commandes isolées, vous avez une tournée de livraison qui vaut la peine d’être récoltée et conduite.",
     "p3": "Le risque diminue aussi : une offre sur un groupe ne se réalise que si le nombre de signataires que vous avez fixé est atteint à la date que vous avez fixée. Vous savez combien récolter avant de récolter, et les clients savent exactement qui a cultivé ce qui leur parvient.",
@@ -56,16 +56,16 @@
   "problem": {
     "title": "La difficulté de fonder seul une activité agricole",
     "lead": "Le rêve semble simple et pur : travailler la terre, cultiver une nourriture saine et gagner dignement sa vie. Mais dans la réalité, les obstacles sur le terrain sont presque infranchissables pour des individus.",
-    "b1": "Le manque de terres disponibles — et la crainte naturelle des propriétaires de les louer à long terme.",
+    "b1": "Le manque de terres disponibles - et la crainte naturelle des propriétaires de les louer à long terme.",
     "b2": "Des coûts d’installation élevés en équipement, plants et infrastructures avant que le premier produit ne soit vendu.",
-    "b3": "L’instabilité de la commercialisation — sans clients garantis d’avance, une part importante de la récolte risque d’être perdue.",
-    "b4": "L’épuisement et la solitude — un travail physique dur jour et nuit, sans possibilité de prendre des jours de repos ni d’avoir du renfort.",
+    "b3": "L’instabilité de la commercialisation - sans clients garantis d’avance, une part importante de la récolte risque d’être perdue.",
+    "b4": "L’épuisement et la solitude - un travail physique dur jour et nuit, sans possibilité de prendre des jours de repos ni d’avoir du renfort.",
     "cost": "C’est ainsi que le rêve s’éteint, et que la terre fertile reste à l’abandon.",
     "turn": "Chez 1💗1, nous transformons chaque obstacle en occasion pour un autre associé du cercle"
   },
   "weave": {
-    "title": "La rikma — un partenariat vivant inspiré de la nature",
-    "sub": "Chez 1💗1, un partenariat s’appelle une « rikma » — inspirée du tissu vivant d’un corps. Chaque cellule de la rikma a une pleine indépendance, un rôle unique et une liberté d’action, et ensemble elles créent un organisme entier, vibrant et fonctionnel qui permet un épanouissement commun sans renoncer à la liberté personnelle.",
+    "title": "La rikma - un partenariat vivant inspiré de la nature",
+    "sub": "Chez 1💗1, un partenariat s’appelle une « rikma » - inspirée du tissu vivant d’un corps. Chaque cellule de la rikma a une pleine indépendance, un rôle unique et une liberté d’action, et ensemble elles créent un organisme entier, vibrant et fonctionnel qui permet un épanouissement commun sans renoncer à la liberté personnelle.",
     "r1_t": "La cellule du sol, ancrage de l’activité",
     "r1_d": "Met à disposition de la terre pour l’activité, participe aux décisions et reçoit un juste retour. La terre reprend vie au lieu de rester en friche.",
     "r2_t": "La cellule de la germination et du savoir",
@@ -76,18 +76,18 @@
     "r4_d": "Assure continuité et stabilité. Quand du repos ou des vacances sont nécessaires, les autres associés soutiennent et remplacent, pour que la terre et la rikma continuent de prospérer.",
     "r5_t": "Le système nerveux : synchronisation et équité",
     "r5_d": "L’interface technologique de 1💗1 fonctionne comme un système nerveux discret : elle coordonne, documente la contribution de chaque cellule et répartit les bénéfices par plein consensus.",
-    "note": "Il n’y a pas ici de structure pyramidale d’« employeurs » et d’« employés ». Il y a une rikma égalitaire — chaque cellule a liberté et indépendance, et toutes se complètent en harmonie."
+    "note": "Il n’y a pas ici de structure pyramidale d’« employeurs » et d’« employés ». Il y a une rikma égalitaire - chaque cellule a liberté et indépendance, et toutes se complètent en harmonie."
   },
   "demand": {
-    "title": "Partir de la communauté — réduire le risque",
+    "title": "Partir de la communauté - réduire le risque",
     "sub": "Au lieu de cultiver en espérant que quelqu’un achète, nous inversons l’équation et fondons tout sur une demande définie à l’avance.",
     "p1": "Les habitants du coin expriment leur intérêt et pré-commandent un panier de légumes de saison régulier.",
     "p2": "Autour de cette demande, propriétaires de terres, cultivateurs et soigneurs d’une même zone s’organisent ensemble.",
-    "p3": "Nous cultivons exactement ce qui a été commandé et dans la quantité nécessaire — sans surplus, sans gaspillage et avec un maximum de fraîcheur.",
-    "basket": "Un panier de légumes hebdomadaire, local et généreux — composé spécialement pour ceux qui l’attendent."
+    "p3": "Nous cultivons exactement ce qui a été commandé et dans la quantité nécessaire - sans surplus, sans gaspillage et avec un maximum de fraîcheur.",
+    "basket": "Un panier de légumes hebdomadaire, local et généreux - composé spécialement pour ceux qui l’attendent."
   },
   "paths": {
-    "title": "Deux chemins de croissance — à vous de choisir",
+    "title": "Deux chemins de croissance - à vous de choisir",
     "simple_t": "Partage direct des revenus",
     "simple_d": "Cultivez, vendez, et le revenu couvre d’abord ce que chacun a mis, en argent et en heures. Ce qui reste est réparti entre tous les associés dans la même proportion, automatiquement et simplement.",
     "economy_t": "Une économie locale complète",
@@ -151,7 +151,7 @@
   },
   "cta": {
     "title": "La terre est prête, la communauté attend",
-    "sub": "Que vous ayez une production à vendre, une terre à proposer, des bras, un savoir-faire ou simplement l’envie de manger une nourriture locale et saine — il y a une place pour vous dans notre cercle.",
+    "sub": "Que vous ayez une production à vendre, une terre à proposer, des bras, un savoir-faire ou simplement l’envie de manger une nourriture locale et saine - il y a une place pour vous dans notre cercle.",
     "register": "Cultivons ensemble",
     "wish": "Je veux un panier frais",
     "login": "Se connecter à un compte existant"

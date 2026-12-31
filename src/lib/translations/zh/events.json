@@ -19,8 +19,8 @@
     "noShow": "未到场"
   },
   "page": {
-    "previewDraft": "草稿——只有里克玛的成员能看到此页面",
-    "previewProposed": "等待里克玛批准——只有其成员能看到此页面",
+    "previewDraft": "草稿 - 只有里克玛的成员能看到此页面",
+    "previewProposed": "等待里克玛批准 - 只有其成员能看到此页面",
     "previewNoRegister": "页面发布后开放报名",
     "minutes": "{{count}} 分钟",
     "minutesShort": "{{count}} 分钟",
@@ -37,7 +37,7 @@
     "noDateBody": "留下您的联系方式，下一场开放时我们会写信通知您。",
     "yourTime": "您的时间：{{time}}",
     "seatsLeft": "剩余 {{count}} 个席位",
-    "fullWaitlist": "已满——您可以加入候补名单",
+    "fullWaitlist": "已满 - 您可以加入候补名单",
     "faq": "常见问题"
   },
   "form": {
@@ -56,7 +56,7 @@
     "consent": "请同意保存您的信息，以便我们向您发送链接",
     "answer": "还有一个问题需要回答",
     "session": "请选择一个日期",
-    "sessionClosed": "这个场次的报名已截止——请选择另一个",
+    "sessionClosed": "这个场次的报名已截止 - 请选择另一个",
     "notFound": "找不到活动",
     "rateLimited": "尝试次数过多。请几分钟后再试",
     "error": "出了点问题。请重试"
@@ -65,11 +65,11 @@
     "title": "我的报名",
     "doneTitle": "您已报名！",
     "waitlistTitle": "您在候补名单上",
-    "doneBody": "我们已通过电子邮件向您发送确认。请保存此页面——活动当天要从这里进入。",
+    "doneBody": "我们已通过电子邮件向您发送确认。请保存此页面 - 活动当天要从这里进入。",
     "hello": "您好，{{name}}",
     "when": "时间",
     "opensAt": "入口将在开始前 15 分钟在这里开放（{{when}}）",
-    "notYet": "还没到时间——入口开放时按钮会出现在这里",
+    "notYet": "还没到时间 - 入口开放时按钮会出现在这里",
     "join": "加入活动",
     "roomNotReady": "房间还没准备好。请稍后再试",
     "ended": "活动已结束。感谢您的参与！",
@@ -88,7 +88,7 @@
     "cancelSure": "要取消您的报名吗？",
     "cancelYes": "是的，取消",
     "cancelNo": "否",
-    "signedUp": "您已经加入 1lev1——太好了！",
+    "signedUp": "您已经加入 1lev1 - 太好了！",
     "continueOnboard": "继续设置"
   },
   "moach": {
@@ -138,7 +138,7 @@
     "cancelSession": "取消这个场次",
     "addSession": "场次",
     "form": "报名表",
-    "formHint": "报名表上始终包括姓名、电子邮箱和电话。您最多可以添加 5 个问题——每个问题都会减少报名人数，所以只问您真正需要的。",
+    "formHint": "报名表上始终包括姓名、电子邮箱和电话。您最多可以添加 5 个问题 - 每个问题都会减少报名人数，所以只问您真正需要的。",
     "question": "问题",
     "options": "选项，每行一个",
     "typeText": "文本",
@@ -153,7 +153,7 @@
     "faqA": "回答",
     "addFaq": "问题",
     "afterUrl": "活动后的下一步",
-    "afterUrlHint": "活动期间及之后向参与者显示的链接——例如 /hascama，用于加入 1lev1",
+    "afterUrlHint": "活动期间及之后向参与者显示的链接 - 例如 /hascama，用于加入 1lev1",
     "beforePublish": "发布之前：",
     "publishProblem": {
       "noFutureSession": "至少需要一个未来的场次",
@@ -176,7 +176,7 @@
     "saved": "已保存",
     "saveFailed": "保存失败",
     "slugTaken": "里克玛的另一个活动已在使用这个地址",
-    "underProposal": "活动正在等待里克玛批准——在决定结束之前无法编辑",
+    "underProposal": "活动正在等待里克玛批准 - 在决定结束之前无法编辑",
     "notReady": "活动尚未准备好发布",
     "roomNotOpened": "已保存，但会议室未能开启。请再次尝试保存",
     "publish": "发布",
@@ -192,12 +192,12 @@
     "regStatus": "状态",
     "answers": "回答",
     "changeNotifies": "已有人报名这个场次：更改时间或取消会通过电子邮件向他们发送更新后的日历条目。",
-    "sessionHasRegistrations": "有报名的场次不能删除——请改为取消，报名者会收到通知。"
+    "sessionHasRegistrations": "有报名的场次不能删除 - 请改为取消，报名者会收到通知。"
   },
   "live": {
     "open": "实时屏幕",
     "title": "实时屏幕",
-    "intro": "谁在房间里、谁开设了账户、谁已完成——这样您就可以点名帮助卡住的人。",
+    "intro": "谁在房间里、谁开设了账户、谁已完成 - 这样您就可以点名帮助卡住的人。",
     "noSession": "这个活动没有场次。",
     "updated": "更新于 {{time}}",
     "registered": "已报名",

@@ -206,7 +206,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     const sources = activeSources(enabled, only);
     if (sources.length === 0) {
         report.stopped = 'no-sources';
-        log('no source feeds an enabled surface — nothing to fill (check TRANSLATE_SURFACES)');
+        log('no source feeds an enabled surface - nothing to fill (check TRANSLATE_SURFACES)');
         return report;
     }
 
@@ -271,7 +271,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
         advance(cursor, rows.length, pageSize);
         log(
             `[${source.key}] page ${readPage}${cursor.pageCount ? ` of ${cursor.pageCount}` : ''}` +
-                ` — ${rows.length} row(s); next run resumes at page ${cursor.page}` +
+                ` - ${rows.length} row(s); next run resumes at page ${cursor.page}` +
                 (cursor.passes ? ` (pass ${cursor.passes + 1})` : '')
         );
     }
@@ -330,7 +330,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     }
 
     if (identityRows.length > 0) {
-        log(`${identityRows.length} identity row(s) — no engine request, no quota`);
+        log(`${identityRows.length} identity row(s) - no engine request, no quota`);
         if (!dry) {
             const stored = await storeAll(io, identityRows, log);
             report.identityRows = stored.created;
@@ -346,7 +346,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     // ── the engine pass ─────────────────────────────────────────────────────
     if (!engine) {
         report.stopped = 'no-engine';
-        log('no engine configured — identity rows only (set TRANSLATE_WRITE=1 and a Gemini key to buy translations)');
+        log('no engine configured - identity rows only (set TRANSLATE_WRITE=1 and a Gemini key to buy translations)');
         return report;
     }
 
@@ -368,7 +368,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
     for (let i = 0; i < needEngine.length; i += batch) {
         if (report.requests >= budget) {
             report.stopped = 'budget';
-            log(`budget of ${budget} request(s) spent — stopping clean`);
+            log(`budget of ${budget} request(s) spent - stopping clean`);
             break;
         }
 
@@ -378,7 +378,7 @@ export async function runBackfill(opts: BackfillOptions): Promise<BackfillReport
         if (!decision.ok) {
             report.stopped = 'governor';
             report.reason = decision.reason;
-            log(`governor says no (${decision.reason}) — stopping clean, the cursor is saved`);
+            log(`governor says no (${decision.reason}) - stopping clean, the cursor is saved`);
             break;
         }
 

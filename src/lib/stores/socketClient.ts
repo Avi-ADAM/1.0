@@ -330,7 +330,7 @@ function createSocketClient() {
     socket.io.on('reconnect_failed', () => {
       console.error(
         '[SocketClient] Reconnection failed after max attempts',
-        navigator.onLine === false ? '(offline — will retry when back online)' : ''
+        navigator.onLine === false ? '(offline - will retry when back online)' : ''
       );
       update(state => ({
         ...state,
@@ -358,7 +358,7 @@ function createSocketClient() {
     // A visible tab whose socket is still retrying on its own needs no push;
     // after an `online` event the pending backoff is just a wasted wait.
     if (reason === 'visible' && socket.active) return;
-    console.log(`[SocketClient] Network back (${reason}) — reconnecting`);
+    console.log(`[SocketClient] Network back (${reason}) - reconnecting`);
     if (reconnectTimer) {
       clearTimeout(reconnectTimer);
       reconnectTimer = null;

@@ -20,7 +20,7 @@ import { leadStore, recordActivity, updateLead, type LeadStore } from '$lib/serv
 const REFUSAL_MESSAGE: Record<string, string> = {
   SAME_LEAD: 'A lead cannot be merged into itself',
   ANONYMIZED: 'An anonymized lead cannot be merged',
-  ALREADY_MERGED: 'That lead was itself put away as a duplicate — merge into the one it went to'
+  ALREADY_MERGED: 'That lead was itself put away as a duplicate - merge into the one it went to'
 };
 
 const str = (v: unknown): string | null => (typeof v === 'string' && v.trim() ? v : null);

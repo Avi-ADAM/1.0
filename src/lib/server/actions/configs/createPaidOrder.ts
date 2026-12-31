@@ -93,7 +93,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
   if (existing && !arranged && existing.attributes?.status === 'pendingPayment') {
     throw new ActionError(
       'EXTERNAL_ID_CONFLICT',
-      `externalId "${payload.externalId}" is an order waiting for an arranged payment — report a charge under its own id`
+      `externalId "${payload.externalId}" is an order waiting for an arranged payment - report a charge under its own id`
     );
   }
   // An arranged order is whole once its lines are stored (it has no sales
@@ -349,10 +349,10 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
           {
             recipients: { type: 'projectMembers', config: { projectIdParam: 'projectId', notifyActorOffSite: true } },
             templates: {
-              title: { he: '📞 הזמנה מהאתר — לתאם תשלום', en: '📞 Order from your site — arrange the payment' },
+              title: { he: '📞 הזמנה מהאתר - לתאם תשלום', en: '📞 Order from your site - arrange the payment' },
               body: {
-                he: `הזמנה ${number} ב-${formatMoney(plan.total, currency, 'he')} מ${payload.buyer.name ?? 'קונה'} באתר של "${projectName}". הקונה ביקש לשלם בתיאום — מי שמתקשר וגובה, מאשר במסך ההזמנות כשהכסף אצלו.${factsHe}`,
-                en: `Order ${number} for ${formatMoney(plan.total, currency, 'en')} from ${payload.buyer.name ?? 'a buyer'} on "${projectName}"'s site. The buyer asked to arrange the payment — whoever calls and collects confirms it in the orders screen once the money is with them.${factsEn}`
+                he: `הזמנה ${number} ב-${formatMoney(plan.total, currency, 'he')} מ${payload.buyer.name ?? 'קונה'} באתר של "${projectName}". הקונה ביקש לשלם בתיאום - מי שמתקשר וגובה, מאשר במסך ההזמנות כשהכסף אצלו.${factsHe}`,
+                en: `Order ${number} for ${formatMoney(plan.total, currency, 'en')} from ${payload.buyer.name ?? 'a buyer'} on "${projectName}"'s site. The buyer asked to arrange the payment - whoever calls and collects confirms it in the orders screen once the money is with them.${factsEn}`
               }
             },
             intent: 'review',
@@ -481,17 +481,17 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
       const shortEn = short === 1 ? '1 unit is missing' : `${short} units are missing`;
       // Sold under the catalog with no promotion that covers it (§5.3, D7).
       const gapHe = promo?.gap
-        ? ` נגבו ${formatMoney(promo.gap, currency, 'he')} פחות ממחיר הקטלוג והמבצעים${promo.overArranged ? ' — יותר ממה שהרקמה מאפשרת לסכם לבד, כדאי לברר עם מי שמפעיל את האתר' : ''}.`
+        ? ` נגבו ${formatMoney(promo.gap, currency, 'he')} פחות ממחיר הקטלוג והמבצעים${promo.overArranged ? ' - יותר ממה שהרקמה מאפשרת לסכם לבד, כדאי לברר עם מי שמפעיל את האתר' : ''}.`
         : '';
       const gapEn = promo?.gap
-        ? ` ${formatMoney(promo.gap, currency, 'en')} less than the catalog and promotion prices was charged${promo.overArranged ? " — more than the rikma lets a member arrange alone; worth asking whoever runs the site" : ''}.`
+        ? ` ${formatMoney(promo.gap, currency, 'en')} less than the catalog and promotion prices was charged${promo.overArranged ? " - more than the rikma lets a member arrange alone; worth asking whoever runs the site" : ''}.`
         : '';
       await notifier.notify(
         {
           recipients: { type: 'projectMembers', config: { projectIdParam: 'projectId', notifyActorOffSite: true } },
           templates: {
             title: oversold
-              ? { he: '🛒 הזמנה מהאתר — חסר במלאי', en: '🛒 Order from your site — short on stock' }
+              ? { he: '🛒 הזמנה מהאתר - חסר במלאי', en: '🛒 Order from your site - short on stock' }
               : { he: '🛒 הזמנה חדשה מהאתר', en: '🛒 New order from your site' },
             body: {
               he: `הזמנה ${number} ב-${amount}, ${itemsHe}, שולמה באתר של "${projectName}".${factsHe}${claimed ? ' הכסף רשום אצל חבר אחר ברקמה, ונספר כשהוא מאשר.' : ''}${oversold ? ` ${shortHe}. אפשר להכין אותן או לתאם עם הקונה מועד אחר.` : ''}${gapHe}`,
@@ -576,7 +576,7 @@ function resultOf(view: ReturnType<typeof toOrderView> & {}, id: string | number
 export const createPaidOrderConfig: ActionConfig = {
   key: 'createPaidOrder',
   description:
-    "Record an order a storefront already charged: an order + lines, and a self-held sale per line through createSale (variant stock, currency). Idempotent and resumable by <rikma>:<externalId>; never refused for stock (oversold is recorded). With payment:'arranged' only the order and its lines are written, in pendingPayment with an expiresAt — no sale and no stock until confirmOrderPayment.",
+    "Record an order a storefront already charged: an order + lines, and a self-held sale per line through createSale (variant stock, currency). Idempotent and resumable by <rikma>:<externalId>; never refused for stock (oversold is recorded). With payment:'arranged' only the order and its lines are written, in pendingPayment with an expiresAt - no sale and no stock until confirmOrderPayment.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },

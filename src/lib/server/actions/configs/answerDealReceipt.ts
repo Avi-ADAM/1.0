@@ -45,7 +45,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
                     he: 'אפשר לראות את הרשימה בעמוד העסקה. כשזה מתוקן, מסמנים שוב שהעבודה נמסרה.',
                     en: 'The list is on the deal page. Once it is fixed, mark the deal delivered again.',
                     ar: 'القائمة في صفحة الصفقة. حين يُصلَح ذلك، علّموا الصفقة كمسلّمة من جديد.',
-                    ru: 'Список — на странице сделки. Когда всё исправлено, снова отметьте сделку переданной.',
+                    ru: 'Список - на странице сделки. Когда всё исправлено, снова отметьте сделку переданной.',
                     es: 'La lista está en la página del trato. Cuando esté arreglado, marquen el trato como entregado otra vez.',
                     fr: 'La liste est sur la page de l’accord. Une fois corrigé, marquez de nouveau l’accord comme livré.',
                     zh: '清单在交易页面上。处理好之后，请再次将交易标记为已交付。',
@@ -96,7 +96,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 export const answerDealReceiptConfig: ActionConfig = {
   key: 'answerDealReceipt',
   description:
-    "The customer of a fixed-price deal answers its delivery: 'accept' (received once every customer did) or 'defects' with what is missing — a counter, never a no (PLAN_DEAL_PRICING_TRACKS P6).",
+    "The customer of a fixed-price deal answers its delivery: 'accept' (received once every customer did) or 'defects' with what is missing - a counter, never a no (PLAN_DEAL_PRICING_TRACKS P6).",
   graphqlOperation: handler,
   paramSchema: {
     sheirutId: { type: 'string', required: true, description: 'The deal (Sheirut) id' },

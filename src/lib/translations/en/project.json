@@ -191,7 +191,7 @@
     "optional": "optional",
     "description": "Description",
     "singleProduct": "one product for one project",
-    "variantsHint": "Sizes, colours, a gallery and stock per variant — in the full editor, once the product exists."
+    "variantsHint": "Sizes, colours, a gallery and stock per variant - in the full editor, once the product exists."
   },
   "nego": {
     "remove": "remove"
@@ -208,11 +208,11 @@
     "github": "GitHub link",
     "codeLicense": "Code license",
     "codeLicenseNone": "Not set",
-    "codeLicenseMit": "MIT — open source",
-    "codeLicenseApache": "Apache 2.0 — open source",
-    "codeLicenseRikma": "Rikma license — commercial use needs the rikma's consent",
+    "codeLicenseMit": "MIT - open source",
+    "codeLicenseApache": "Apache 2.0 - open source",
+    "codeLicenseRikma": "Rikma license - commercial use needs the rikma's consent",
     "codeLicenseRikmaDelayed": "Rikma license that becomes open source after a few years",
-    "codeLicenseRikmaShared": "Shared rikma — the code is the tool, and anyone who wants to build one is invited to join",
+    "codeLicenseRikmaShared": "Shared rikma - the code is the tool, and anyone who wants to build one is invited to join",
     "codeLicenseRikmaSharedDelayed": "Shared rikma whose code becomes open source after a few years",
     "codeLicenseYears": "Years until the code opens",
     "codeLicenseNote": "A license change applies only to versions published from now on. The rikma license text is still under legal review.",
@@ -235,7 +235,7 @@
     "successMulti": "Changes submitted for voting!",
     "successNoChange": "No changes detected",
     "errorMsg": "Error saving, please try again",
-    "multiUserNote": "A rikma with several members — changes go to a vote",
+    "multiUserNote": "A rikma with several members - changes go to a vote",
     "addValue": "Add value",
     "uploadPic": "Profile Picture",
     "changedTitle": "Changed while you were editing",
@@ -400,7 +400,7 @@
       "failed": "We could not send it again. You can try once more.",
       "waiting": "The request is waiting for the rikma's members. One member's yes is enough, and if nobody objects by the end of the response time, it takes effect.",
       "until": "The response time ends {{time}}",
-      "approved": "The request was approved — you are signed up for the service.",
+      "approved": "The request was approved - you are signed up for the service.",
       "toDeals": "To my deals",
       "unavailable": "The rikma does not offer this service right now, so it cannot be requested at the moment."
     }
@@ -493,9 +493,9 @@
       "titlePublish": "Publish to community",
       "intro": "Three short steps. Anything marked \"optional\" can stay empty and be filled in later.",
       "step1Title": "What resource is needed?",
-      "step1Sub": "A short name and a description — this is what possible providers see first.",
-      "nameHint": "Start typing — known resources appear in the list and fill in the details.",
-      "fromTemplate": "Linked to a known resource — we will offer it to whoever holds one.",
+      "step1Sub": "A short name and a description - this is what possible providers see first.",
+      "nameHint": "Start typing - known resources appear in the list and fill in the details.",
+      "fromTemplate": "Linked to a known resource - we will offer it to whoever holds one.",
       "step2Sub": "The estimated price, and what the resource is worth in the rikma.",
       "step3Sub": "Without a location, the resource can come from anywhere.",
       "step3SubDates": "A daily, monthly or yearly resource needs a start date.",
@@ -515,7 +515,7 @@
       "checkDates": "Dates",
       "checkWhere": "Location (optional)",
       "noteSolo": "You are the rikma's only member, so the request is published right away.",
-      "assignNone": "Not assigned — the request is published as open",
+      "assignNone": "Not assigned - the request is published as open",
       "assignSelf": "I am bringing this resource",
       "assignReceived": "I am bringing this resource · already received",
       "details": "Link and notes",
@@ -531,7 +531,7 @@
       "total": "Total paid so far",
       "noteVote": "These months are part of the proposal: the rikma approves them together with the resource, in one vote. Once approved, each month is recorded as your share in the rikma, and the current month opens as usual.",
       "noteSolo": "Each month is recorded right away as your share in the rikma, and the current month opens as usual.",
-      "tooLong": "Up to {{count}} past cycles can be entered — choose a later start date.",
+      "tooLong": "Up to {{count}} past cycles can be entered - choose a later start date.",
       "noteMember": "The amounts are credited to {{name}} only after their explicit approval, and silence is not consent. The rest of the rikma approves them in the same vote."
     },
     "selfAssignVoteHint": "I bring this resource. The vote is double - the rikma approves both the resource and me bringing it",

@@ -32,7 +32,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     throw new Error('Only the funder can say the transfer went out');
   }
   if (payment.status === 'confirmed') {
-    throw new Error('This payment is already confirmed — the recipient got there first');
+    throw new Error('This payment is already confirmed - the recipient got there first');
   }
   if (payment.status === 'cancelled') {
     throw new Error('This payment was already closed at zero');
@@ -89,8 +89,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
           templates: {
             title: { he: 'מלגת הקיום נשלחה', en: 'Your stipend was sent' },
             body: {
-              he: `${money(payment.amount)} יצאו אליך. אישור הקבלה הוא מה שמעדכן את האחוזים — בלעדיו כלום לא זז.`,
-              en: `${money(payment.amount, 'en')} is on its way. Confirming it arrived is what updates the shares — until then nothing moves.`
+              he: `${money(payment.amount)} יצאו אליך. אישור הקבלה הוא מה שמעדכן את האחוזים - בלעדיו כלום לא זז.`,
+              en: `${money(payment.amount, 'en')} is on its way. Confirming it arrived is what updates the shares - until then nothing moves.`
             }
           },
           // The recipient's receipt is awaited — it alone moves the shares — with a clock.

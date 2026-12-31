@@ -1,6 +1,6 @@
 {
   "title": "Lev Growth Agent",
-  "subtitle": "Find, research and invite independent businesses — the agent prepares, you decide.",
+  "subtitle": "Find, research and invite independent businesses - the agent prepares, you decide.",
   "nav": {
     "overview": "Overview",
     "discover": "Discover businesses",
@@ -80,7 +80,7 @@
     "interestedNotJoined": "Expressed interest but haven't completed onboarding: {{count}}.",
     "newInCategory": "New {{category}} businesses discovered this week: {{count}}.",
     "newInCategoryRegion": "New {{category}} businesses discovered in {{region}} this week: {{count}}.",
-    "activate": "Joined — check whether they are active providers: {{count}}."
+    "activate": "Joined - check whether they are active providers: {{count}}."
   },
   "discover": {
     "addTitle": "Add a business",
@@ -88,7 +88,7 @@
     "autoTitle": "Automated discovery",
     "autoBody": "Searching sources automatically is the next phase. When it arrives, every result will carry its source and pass the same duplicate check:",
     "sources": {
-      "places": "Google Maps / Places — when an API key is configured",
+      "places": "Google Maps / Places - when an API key is configured",
       "websites": "Public business websites",
       "directories": "Public business directories, under their terms",
       "social": "Public social pages, only where their terms permit",
@@ -180,7 +180,7 @@
     "profiles": "Researched, with a profile to prepare or approve.",
     "outreach": "Approved profiles whose invitation has not been sent.",
     "followups": "A follow-up date has arrived.",
-    "interested": "Said yes — onboarding not finished.",
+    "interested": "Said yes - onboarding not finished.",
     "joined": "Joined or active providers.",
     "closed": "Declined or asked not to be contacted. No outreach is possible."
   },
@@ -226,7 +226,7 @@
     "useContact": "Use",
     "inUse": "In use",
     "contactsRule": "Found on the page by pattern, not by the AI. Use one only if it is the business's public contact.",
-    "aiAnswers": "The agent's suggestions — interpretation, not facts",
+    "aiAnswers": "The agent's suggestions - interpretation, not facts",
     "whyJoin": "Why should this business join 1💗1?",
     "requests": "Which customer requests could it fulfil?",
     "collaboration": "Could it collaborate with other providers?",
@@ -254,9 +254,9 @@
     "edited": "Edited by you",
     "ai": "AI draft",
     "verifiedHint": "From the operator's record or evidence found on the business's page",
-    "suggestedHint": "Proposed by the agent — check before approving",
+    "suggestedHint": "Proposed by the agent - check before approving",
     "editedHint": "A person changed this field",
-    "aiHint": "Written by the agent — read before approving"
+    "aiHint": "Written by the agent - read before approving"
   },
   "profile": {
     "title": "Proposed 1💗1 profile",
@@ -271,7 +271,7 @@
     "approveRule": "Approving means you stand behind this draft as the one to show the owner. Nothing is published: only the owner can publish it.",
     "editRule": "Any change withdraws an earlier approval.",
     "onePerLine": "One per line",
-    "preview": "Preview — how the owner will first see it",
+    "preview": "Preview - how the owner will first see it",
     "previewRule": "The owner reviews, corrects and decides. Without their authorisation nothing appears on 1💗1.",
     "f": {
       "title": "Business title",
@@ -316,7 +316,7 @@
   },
   "onboarding": {
     "title": "The owner's review link",
-    "body": "Prepares the profile as a draft the owner can review, correct, and then create — or not. Requires an approved profile and the business's public email.",
+    "body": "Prepares the profile as a draft the owner can review, correct, and then create - or not. Requires an approved profile and the business's public email.",
     "prepare": "Prepare the link",
     "renew": "Prepare a new link",
     "preview": "Public preview",
@@ -328,13 +328,13 @@
     "openRikma": "Open the rikma"
   },
   "send": {
-    "title": "Send — from your own app",
+    "title": "Send - from your own app",
     "copy": "Copy message",
     "copied": "Copied",
     "whatsapp": "Open WhatsApp",
     "email": "Open email draft",
     "rule": "Opening WhatsApp or an email draft does not send anything, and does not tell us it was delivered or read.",
-    "noLink": "No review link yet — the message will go without one.",
+    "noLink": "No review link yet - the message will go without one.",
     "didYouSend": "Did you send it?",
     "yesSent": "Yes, mark as contacted",
     "notYet": "Not yet",
@@ -406,12 +406,12 @@
     "inPipeline": "In pipeline",
     "joined": "Joined",
     "active": "Active",
-    "metricRule": "Success is useful coverage by active providers and real customer matches — not the number of registrations."
+    "metricRule": "Success is useful coverage by active providers and real customer matches - not the number of registrations."
   },
   "settings": {
     "config": "Configuration",
     "operators": "Operators: members of rikma #{{project}} (optionally narrowed by GROWTH_OPERATOR_IDS).",
-    "storage": "Records: on the server — the growth-prospect collection in Strapi (or one file in GROWTH_STATE_DIR), never in the browser.",
+    "storage": "Records: on the server - the growth-prospect collection in Strapi (or one file in GROWTH_STATE_DIR), never in the browser.",
     "model": "AI: the platform's model chain, called from the server only. Without a model, standard templates are used.",
     "env": "These settings live in the server's environment, not on this page.",
     "rules": "Rules the agent keeps",
@@ -452,10 +452,10 @@
     "EMPTY_FILE": "The file is empty.",
     "FILE_TOO_LARGE": "The file is too large (1 MB at most).",
     "NO_NAME_COLUMN": "No name column was found in the header row.",
-    "RATE_LIMITED": "Too many links prepared — try again later.",
+    "RATE_LIMITED": "Too many links prepared - try again later.",
     "NOT_CONFIGURED": "The Growth Agent is not configured on the server.",
     "NOT_FOUND": "This business is no longer in the pipeline.",
-    "self": "That is your own email — the link is for the business owner.",
+    "self": "That is your own email - the link is for the business owner.",
     "unverified": "We could not confirm this email right now. Try again.",
     "generic": "Something went wrong. Try again.",
     "LIST_FULL": "The list is full."

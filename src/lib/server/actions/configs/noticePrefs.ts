@@ -67,7 +67,7 @@ export const dismissNoticeConfig: ActionConfig = {
     "Hide one notice from the caller's own notices. Not a rejection: the thing it is about is untouched, and any silence clock on it keeps running. A new round of the same thing is a new notice.",
   graphqlOperation: dismiss,
   paramSchema: {
-    noticeKey: { type: 'string', required: true, description: 'Notice.key — source:kind:id:vRound' },
+    noticeKey: { type: 'string', required: true, description: 'Notice.key - source:kind:id:vRound' },
     until: { type: 'string', required: false, description: 'ISO date to hide until; omit to hide until the terms move' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to hide a notice' }],

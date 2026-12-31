@@ -21,7 +21,7 @@
         mesima.attributes?.stname ||
         mesima.name ||
         mesima.stname ||
-        '—';
+        '-';
       const pId = mesima.attributes?.project?.data?.id || mesima.projectId;
       const pName =
         mesima.attributes?.project?.data?.attributes?.projectName ||
@@ -190,7 +190,7 @@
   }
 
   function formatDate(d) {
-    if (!d) return '—';
+    if (!d) return '-';
     return new Date(d).toLocaleDateString($lang || 'he', {
       day: '2-digit',
       month: 'short',
@@ -467,7 +467,7 @@
               ? 'line-through opacity-60'
               : ''}"
           >
-            {act.shem || '—'}
+            {act.shem || '-'}
           </h3>
           <!-- Mission & Project breadcrumb -->
           {#if !groupByMission}

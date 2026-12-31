@@ -94,7 +94,7 @@
     "applyAll": "Apply to all",
     "done": "Done",
     "removeAll": "Remove all variants",
-    "removeAllConfirm": "Remove every option and variant? The product goes back to being sold as one item with its own stock. Saved variants are not deleted — they are switched off and hidden, and past orders stay intact.",
+    "removeAllConfirm": "Remove every option and variant? The product goes back to being sold as one item with its own stock. Saved variants are not deleted - they are switched off and hidden, and past orders stay intact.",
     "retiredHidden": "No variants. {{count}} old variants are kept switched off for past orders.",
     "showRetired": "Show"
   },
@@ -106,7 +106,7 @@
     "priceInvalid": "A price is 0 or more",
     "stockInvalid": "Stock is 0 or more",
     "tooManyVariants": "Up to 100 variants",
-    "optionGone": "This value was removed from the options — regenerate the table or switch the row off",
+    "optionGone": "This value was removed from the options - regenerate the table or switch the row off",
     "fix": "Some fields need fixing before saving",
     "openProposal": "A change to this product is already waiting for the rikma. Answer it first.",
     "notReady": "Proposing variant prices isn't available yet. Everything else was saved.",
@@ -172,7 +172,7 @@
       "total": "One price for every unit sold.",
       "monthly": "The price is charged every month.",
       "yearly": "The price is charged every year.",
-      "unlimited": "No stock — sell as many as you like."
+      "unlimited": "No stock - sell as many as you like."
     },
     "start": "Start",
     "end": "End",
@@ -180,18 +180,18 @@
   },
   "create": {
     "title": "New product",
-    "subtitle": "Simple — or complex, a recipe of missions and resources. Saving opens the full editor: pictures, variants and stock.",
+    "subtitle": "Simple - or complex, a recipe of missions and resources. Saving opens the full editor: pictures, variants and stock.",
     "back": "Back"
   },
   "remove": {
     "title": "Remove from the shop",
-    "hint": "The product leaves the shop, the catalog and the products list. Sales, orders and profit splits already made on it stay in the history — nothing is deleted.",
+    "hint": "The product leaves the shop, the catalog and the products list. Sales, orders and profit splits already made on it stay in the history - nothing is deleted.",
     "button": "Remove product",
     "confirm": "Remove \"{{name}}\" from the shop? Its sales stay in the history.",
     "done": "Product removed from the shop",
     "failed": "We couldn't remove the product. Please try again.",
     "rikma": "This product belongs to the rikma, so removing it is a proposal to the partners: they can approve, discuss or counter, and silence until the rikma's response time approves it.",
-    "alone": "You're the only member of the rikma — the removal applies at once.",
+    "alone": "You're the only member of the rikma - the removal applies at once.",
     "open": "There is already an open proposal on this product (removal or change). You can respond to it in the vote.",
     "archived": "This product was removed from the shop. It is kept in the rikma's archive with all its sales."
   },

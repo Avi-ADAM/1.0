@@ -198,7 +198,7 @@ export class DemandLog {
             return entries.length;
         } catch (err) {
             console.warn(
-                '[translation] demand log could not be written — backfill will fall back to walk order:',
+                '[translation] demand log could not be written - backfill will fall back to walk order:',
                 err instanceof Error ? err.message : err
             );
             return 0;

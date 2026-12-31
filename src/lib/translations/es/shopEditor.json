@@ -180,7 +180,7 @@
   },
   "create": {
     "title": "Producto nuevo",
-    "subtitle": "Simple — o compuesto, una receta de misiones y recursos. Al guardar se abre el editor completo: fotos, variantes y stock.",
+    "subtitle": "Simple - o compuesto, una receta de misiones y recursos. Al guardar se abre el editor completo: fotos, variantes y stock.",
     "back": "Volver"
   },
   "remove": {

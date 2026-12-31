@@ -314,8 +314,8 @@ async function handleStipendVote(
                   en: 'Everyone signed and the pledge is live. Each cycle is paid from the hours the rikma approved.',
                 }
               : {
-                  he: 'צד נוסף חתם על הגרסה שעל השולחן — נותרה תגובתך.',
-                  en: 'Another party signed the version on the table — yours is still open.',
+                  he: 'צד נוסף חתם על הגרסה שעל השולחן - נותרה תגובתך.',
+                  en: 'Another party signed the version on the table - yours is still open.',
                 },
           },
           intent: outcome.consensus ? 'outcome' : 'ambient',
@@ -363,9 +363,9 @@ async function handlePromoVote(params: Record<string, any>, context: any, notifi
             body: outcome.kind === 'promoPolicy'
               ? { he: 'מבצע בתוך המסגרת ייצא מעכשיו בלי הצבעה, עם הודעה לכולם.', en: 'From now on a promotion inside the envelope goes out without a vote, with a notice to everyone.' }
               : status === 'active'
-                ? { he: 'כולם חתמו — המבצע פעיל עכשיו.', en: 'Everyone signed — the promotion is live now.' }
+                ? { he: 'כולם חתמו - המבצע פעיל עכשיו.', en: 'Everyone signed - the promotion is live now.' }
                 : status === 'scheduled'
-                  ? { he: 'כולם חתמו — המבצע יתחיל בתאריך שנקבע.', en: 'Everyone signed — the promotion starts on its date.' }
+                  ? { he: 'כולם חתמו - המבצע יתחיל בתאריך שנקבע.', en: 'Everyone signed - the promotion starts on its date.' }
                   : { he: 'כולם חתמו על הגרסה שעל השולחן.', en: 'Everyone signed the version on the table.' },
           },
           intent: 'outcome',

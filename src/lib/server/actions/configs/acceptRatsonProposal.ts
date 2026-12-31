@@ -133,8 +133,8 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
     if (!isTurnOf('wisher', st)) {
       throw new Error(
         st.termsChanged
-          ? 'You changed the wish since the volunteer signed — it is their turn to answer the new terms'
-          : "You countered the volunteer's terms — it is their turn to answer"
+          ? 'You changed the wish since the volunteer signed - it is their turn to answer the new terms'
+          : "You countered the volunteer's terms - it is their turn to answer"
       );
     }
     // Several may pay: it is approved once it is inside what all of them signed.
@@ -246,7 +246,7 @@ const handler: ActionExecutionHandler = async (params, context, util) => {
             idL: context.userId,
             da: now,
             mes: auto
-              ? `הצעת ההתנדבות למשימה "${missionName}" אושרה אוטומטית — לא נענתה בזמן שנקבע למשאלה.`
+              ? `הצעת ההתנדבות למשימה "${missionName}" אושרה אוטומטית - לא נענתה בזמן שנקבע למשאלה.`
               : joint
                 ? `הצד המזמין בחר בהצעה למשימה "${missionName}".`
               : note

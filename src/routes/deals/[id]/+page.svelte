@@ -372,10 +372,10 @@
             >{kind === 'purchase' ? $t('deals.dealPage.youBuyer') : $t('deals.dealPage.youSeller')}</span
           >
           {#if offsite}<span class="chip">{$t('deals.offsite.chip')}</span>{/if}
-          {#if deal.startDate !== '—'}
+          {#if deal.startDate !== '-'}
             <span class="chip">{$t('deals.dealPage.started', { date: deal.startDate })}</span>
           {/if}
-          {#if deal.endDate !== '—'}
+          {#if deal.endDate !== '-'}
             <span class="chip">{$t('deals.dealPage.ends', { date: deal.endDate })}</span>
           {/if}
         </div>

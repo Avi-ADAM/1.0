@@ -96,7 +96,7 @@
     {/each}
   </div>
 
-  <div class="wish-name">{wish.ratsonName || '—'}</div>
+  <div class="wish-name">{wish.ratsonName || '-'}</div>
   {#if wish.ratsonDesc}
     <div class="wish-desc">{wish.ratsonDesc}</div>
   {/if}

@@ -279,7 +279,7 @@ export async function kemWrapFor(payload: Uint8Array, recipient: KemRecipient): 
     if ((await pqCapabilities()).mlkem768) {
       return kemWrapV2(payload, recipient.kemPubSpkiB64, recipient.mlkemPubSpkiB64);
     }
-    console.warn(KEM_DOWNGRADE_TAG, 'recipient knows v2, this runtime has no ML-KEM — wrapping v1');
+    console.warn(KEM_DOWNGRADE_TAG, 'recipient knows v2, this runtime has no ML-KEM - wrapping v1');
   }
   return kemWrap(payload, recipient.kemPubSpkiB64);
 }

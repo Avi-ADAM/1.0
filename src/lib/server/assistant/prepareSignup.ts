@@ -81,7 +81,7 @@ export async function prepareSignup(
   const parsed = PrepareSignupSchema.safeParse(raw);
   if (!parsed.success) {
     const where = parsed.error.issues.slice(0, 5).map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ');
-    throw new Error(`Invalid signup details — ${where}`);
+    throw new Error(`Invalid signup details - ${where}`);
   }
   const input = parsed.data;
   const now = deps.now ?? new Date();
@@ -95,7 +95,7 @@ export async function prepareSignup(
     if (input.blueprint !== undefined) {
       const bp = parseBlueprint(input.blueprint);
       if ('issues' in bp) {
-        throw new Error(`The blueprint is not valid — ${bp.issues.map((i) => `${i.path || '(root)'}: ${i.message}`).join('; ')}`);
+        throw new Error(`The blueprint is not valid - ${bp.issues.map((i) => `${i.path || '(root)'}: ${i.message}`).join('; ')}`);
       }
       const rows = bp.value.products.length + bp.value.missions.length + bp.value.resources.length + bp.value.partners.length;
       if (rows > MAX_PUBLIC_ROWS) throw new Error(`At most ${MAX_PUBLIC_ROWS} rows before signing up`);

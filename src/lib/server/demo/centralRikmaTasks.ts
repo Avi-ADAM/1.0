@@ -106,12 +106,12 @@ const TIME_MODE_LABELS: Record<string, string> = {
  * order to make the call useful, without opening another tab.
  */
 function leadBrief(lead: DemoTaskLead): string {
-  const contact = [lead.email, lead.phone].filter(Boolean).join(' · ') || '—';
+  const contact = [lead.email, lead.phone].filter(Boolean).join(' · ') || '-';
   return [
     `שם: ${lead.name}`,
     `יצירת קשר: ${contact}`,
-    `מה הכי קרוב אליהם: ${TRACK_LABELS[String(lead.track)] ?? lead.track ?? '—'}`,
-    `העדפת מועד: ${TIME_MODE_LABELS[String(lead.timeMode)] ?? lead.timeMode ?? '—'}` +
+    `מה הכי קרוב אליהם: ${TRACK_LABELS[String(lead.track)] ?? lead.track ?? '-'}`,
+    `העדפת מועד: ${TIME_MODE_LABELS[String(lead.timeMode)] ?? lead.timeMode ?? '-'}` +
       (lead.preferredTime ? ` (${lead.preferredTime})` : ''),
     lead.goal ? `מה הם רוצים ליצור: ${lead.goal}` : null,
     lead.lang ? `שפה: ${lead.lang}` : null,

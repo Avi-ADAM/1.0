@@ -200,7 +200,7 @@
             <label class="dd-field">
               <span>{$t('revenue.donate.holder')}</span>
               <select bind:value={holderId}>
-                <option value="" disabled>—</option>
+                <option value="" disabled>-</option>
                 {#each members as m (m.id)}
                   <option value={m.id}>{m.id === uid ? `${m.username} (${$t('revenue.donate.me')})` : m.username}</option>
                 {/each}

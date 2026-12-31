@@ -19,8 +19,8 @@
     "direct": "Ou télécharger directement l’installateur"
   },
   "detected": {
-    "none": "Il n’existe pas encore d’application pour {{os}}. Vous pouvez utiliser 1lev1 dans votre navigateur — tout y est.",
-    "other": "Il n’existe pas encore d’application pour cet appareil. Vous pouvez utiliser 1lev1 dans votre navigateur — tout y est."
+    "none": "Il n’existe pas encore d’application pour {{os}}. Vous pouvez utiliser 1lev1 dans votre navigateur - tout y est.",
+    "other": "Il n’existe pas encore d’application pour cet appareil. Vous pouvez utiliser 1lev1 dans votre navigateur - tout y est."
   },
   "platforms": {
     "title": "Toutes les plateformes",
@@ -64,10 +64,10 @@
   "install": {
     "title": "Installation sous Windows",
     "s1": "Cliquez sur le bouton Microsoft Store ci-dessus. La page de 1lev1 s’ouvre dans le Store.",
-    "s2": "Cliquez sur le bouton d’installation du Store. Le Store télécharge et installe l’application lui-même — aucun fichier à lancer et aucun avertissement de sécurité.",
+    "s2": "Cliquez sur le bouton d’installation du Store. Le Store télécharge et installe l’application lui-même - aucun fichier à lancer et aucun avertissement de sécurité.",
     "s3": "Une fois terminé, ouvrez 1lev1 depuis le Store ou depuis le menu Démarrer. Le Store installe les mises à jour tout seul.",
-    "s4": "Connectez-vous avec votre compte existant — inutile de vous réinscrire.",
-    "smartscreen": "Vous avez téléchargé l’installateur directement ? Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis sur « Exécuter quand même ». Cela arrive aux nouveaux programmes qui n’ont pas encore de réputation auprès de Microsoft — l’installation depuis le Microsoft Store l’évite."
+    "s4": "Connectez-vous avec votre compte existant - inutile de vous réinscrire.",
+    "smartscreen": "Vous avez téléchargé l’installateur directement ? Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires » puis sur « Exécuter quand même ». Cela arrive aux nouveaux programmes qui n’ont pas encore de réputation auprès de Microsoft - l’installation depuis le Microsoft Store l’évite."
   },
   "what": {
     "title": "Ce que fait l’application, et ce qu’elle ne fait pas",

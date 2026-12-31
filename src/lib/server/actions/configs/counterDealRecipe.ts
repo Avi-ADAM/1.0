@@ -34,7 +34,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const keep = new Set((Array.isArray(params.keep) ? params.keep : []).map(Number));
   const kept = terms.filter((_, i) => keep.has(i));
   if (kept.length === terms.length) {
-    throw new Error('A counter has to change something — to accept the version, approve it');
+    throw new Error('A counter has to change something - to accept the version, approve it');
   }
 
   // The price the round carries followed the recipe; what she left out comes off it.
@@ -67,8 +67,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
           templates: {
             title: { he: 'הלקוח הציע הרכב אחר', en: 'The customer proposed another recipe' },
             body: {
-              he: `ל"${recipe.productName}": ${why}. השעון התאפס — אפשר לאשר, להציע שוב או לדבר על זה.`,
-              en: `For "${recipe.productName}": ${why}. The clock reset — approve, propose again, or talk it over.`
+              he: `ל"${recipe.productName}": ${why}. השעון התאפס - אפשר לאשר, להציע שוב או לדבר על זה.`,
+              en: `For "${recipe.productName}": ${why}. The clock reset - approve, propose again, or talk it over.`
             }
           },
           intent: 'consent',

@@ -335,7 +335,7 @@
             {$t('lev.hachlata.moneyHeldBy')}
           </span>
           <span class="text-sm font-bold text-gray-800 dark:text-gray-100">
-            {saleClaim?.holderName || '—'}
+            {saleClaim?.holderName || '-'}
           </span>
         </div>
         {#if saleClaim?.productName}
@@ -385,11 +385,11 @@
             <div class="grid grid-cols-2 gap-2 text-center pt-1">
               <div class="bg-white dark:bg-gray-800 rounded-lg py-2 border border-gray-200 dark:border-gray-600">
                 <div class="text-[10px] text-gray-500 dark:text-gray-400">{$t('lev.hachlata.start')}</div>
-                <div class="text-sm text-gray-800 dark:text-gray-100">{fmtDate(saleClaimStart) || '—'}</div>
+                <div class="text-sm text-gray-800 dark:text-gray-100">{fmtDate(saleClaimStart) || '-'}</div>
               </div>
               <div class="bg-white dark:bg-gray-800 rounded-lg py-2 border border-gray-200 dark:border-gray-600">
                 <div class="text-[10px] text-gray-500 dark:text-gray-400">{$t('lev.hachlata.finish')}</div>
-                <div class="text-sm text-gray-800 dark:text-gray-100">{fmtDate(saleClaimFinish) || '—'}</div>
+                <div class="text-sm text-gray-800 dark:text-gray-100">{fmtDate(saleClaimFinish) || '-'}</div>
               </div>
             </div>
           {/if}

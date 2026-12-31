@@ -78,7 +78,7 @@ describe('claimGithubWork', () => {
 
     const create: any[] = s.execute.mock.calls.find((c: any[]) => c[0] === 'githubCreateClaimTimer')!;
     expect(create[1]).toMatchObject({ missionId: '42', userId: '7', projectId: '3', rate: 100, totalHours: 5, saveLinks: url });
-    expect(create[1].saveText).toBe('PR widget#21 — Add badge\nlate night');
+    expect(create[1].saveText).toBe('PR widget#21 - Add badge\nlate night');
     expect(create[1].timers.at(-1).stop).toBe('2026-09-10T12:00:00.000Z');
     expect(create[1]).not.toHaveProperty('activeMesimabetahalich');
 
@@ -142,7 +142,7 @@ describe('claimGithubWork', () => {
       githubProjectLinkedTimers: {
         data: {
           timers: {
-            data: [{ attributes: { saveText: 'PR widget#21 — Add badge', saveLinks: url, users_permissions_user: { data: { id: '7' } } } }]
+            data: [{ attributes: { saveText: 'PR widget#21 - Add badge', saveLinks: url, users_permissions_user: { data: { id: '7' } } } }]
           }
         }
       }

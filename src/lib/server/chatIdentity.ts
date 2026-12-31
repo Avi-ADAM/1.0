@@ -38,7 +38,7 @@ export function resolveChatIdentity(
   const mismatch = claimedUserId !== null && claimedUserId !== userId;
   if (mismatch) {
     console.warn(
-      `[chat-identity] body named user ${claimedUserId}, session is ${userId ?? 'guest'} — using the session`
+      `[chat-identity] body named user ${claimedUserId}, session is ${userId ?? 'guest'} - using the session`
     );
   }
   return { userId, claimedUserId, mismatch };

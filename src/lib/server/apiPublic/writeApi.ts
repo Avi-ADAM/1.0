@@ -349,7 +349,7 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
         success: false,
         error: {
           code: 'CUSTOMER_REF_NOT_READY',
-          message: 'This deployment cannot store customerRef on a sale yet — try again later'
+          message: 'This deployment cannot store customerRef on a sale yet - try again later'
         }
       },
       { status: 503, headers: CORS_POST }
@@ -376,7 +376,7 @@ export async function handleSalesPost(args: WriteArgs): Promise<Response> {
         saleId,
         error: {
           code: 'CUSTOMER_REF_NOT_SAVED',
-          message: 'The sale was recorded but its customerRef was not — send the same request again (same externalId) to tag it'
+          message: 'The sale was recorded but its customerRef was not - send the same request again (same externalId) to tag it'
         }
       },
       { status: 502, headers: CORS_POST }
@@ -505,14 +505,14 @@ async function saleTagGate(
     return orderError(
       403,
       'ORIGIN_NOT_ALLOWED',
-      "Sales are read and tagged from your server, never from a browser — this key in a web page is readable by anyone"
+      "Sales are read and tagged from your server, never from a browser - this key in a web page is readable by anyone"
     );
   }
   if (!(await saleCustomerRefSchemaLive(strapiRun(args.fetch)))) {
     return orderError(
       503,
       'CUSTOMER_REF_NOT_READY',
-      'This deployment cannot store or search customerRef on a sale yet — try again later'
+      'This deployment cannot store or search customerRef on a sale yet - try again later'
     );
   }
   return null;
@@ -960,7 +960,7 @@ async function orderGate(
     return orderError(
       403,
       'ORIGIN_NOT_ALLOWED',
-      'Orders are reported from your server, never from a browser — an orders key in a web page is readable by anyone'
+      'Orders are reported from your server, never from a browser - an orders key in a web page is readable by anyone'
     );
   }
 
@@ -972,7 +972,7 @@ async function orderGate(
     return orderError(
       503,
       'SHOP_NOT_READY',
-      "This deployment's shop schema is not live yet — try again later"
+      "This deployment's shop schema is not live yet - try again later"
     );
   }
   return null;
@@ -1041,7 +1041,7 @@ export async function handleOrderPost(args: WriteArgs): Promise<Response> {
       status,
       status === 502 ? 'UPSTREAM_ERROR' : (code ?? 'UPSTREAM_ERROR'),
       status === 502
-        ? 'The order could not be recorded — retry with the same externalId; nothing is charged twice'
+        ? 'The order could not be recorded - retry with the same externalId; nothing is charged twice'
         : (result.error?.message ?? 'Refused'),
       result.error?.details && typeof result.error.details === 'object' && !Array.isArray(result.error.details)
         ? { line: (result.error.details as any).line }
@@ -1140,7 +1140,7 @@ function customerRefNotReady(): Response {
   return orderError(
     503,
     'CUSTOMER_REF_NOT_READY',
-    "This deployment cannot store or search customerRef yet — try again later"
+    "This deployment cannot store or search customerRef yet - try again later"
   );
 }
 
@@ -1258,7 +1258,7 @@ export async function handleOrderCancel(args: {
     return orderError(
       status,
       status === 502 ? 'UPSTREAM_ERROR' : (code ?? 'UPSTREAM_ERROR'),
-      status === 502 ? 'The cancel could not be completed — send it again; it is safe to retry' : (result.error?.message ?? 'Refused')
+      status === 502 ? 'The cancel could not be completed - send it again; it is safe to retry' : (result.error?.message ?? 'Refused')
     );
   }
 
@@ -1357,11 +1357,11 @@ async function leadGate(
     return orderError(
       403,
       'ORIGIN_NOT_ALLOWED',
-      'Leads are sent from your server, never from a browser — a leads key in a web page lets anyone file contact details in the rikma'
+      'Leads are sent from your server, never from a browser - a leads key in a web page lets anyone file contact details in the rikma'
     );
   }
   if (!(await leadsSchemaLive(strapiRun(args.fetch)))) {
-    return orderError(503, 'LEADS_NOT_READY', "This deployment's leads schema is not live yet — try again later");
+    return orderError(503, 'LEADS_NOT_READY', "This deployment's leads schema is not live yet - try again later");
   }
   return null;
 }
@@ -1399,7 +1399,7 @@ export async function handleLeadPost(args: WriteArgs): Promise<Response> {
     !checkRateLimit(`leads:public:${key.keyId}:${clientIpOf(request)}`, PUBLIC_LEADS_PER_IP_HOUR, 60 * 60 * 1000)
       .allowed
   ) {
-    return answer(orderError(429, 'RATE_LIMITED', 'Too many enquiries from this address — try again later'));
+    return answer(orderError(429, 'RATE_LIMITED', 'Too many enquiries from this address - try again later'));
   }
 
   let body: any;
@@ -1473,7 +1473,7 @@ export async function handleLeadPost(args: WriteArgs): Promise<Response> {
         status,
         status === 502 ? 'UPSTREAM_ERROR' : (code ?? 'UPSTREAM_ERROR'),
         status === 502
-          ? 'The lead could not be recorded — retry with the same externalId; it will not be filed twice'
+          ? 'The lead could not be recorded - retry with the same externalId; it will not be filed twice'
           : (result.error?.message ?? 'Refused')
       )
     );

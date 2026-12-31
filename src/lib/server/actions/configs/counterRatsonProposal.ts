@@ -41,8 +41,8 @@ const NEGOTIABLE_FROM = new Set(['suggested', 'viewed']);
 const REFUSALS: Record<CounterRefusal, string> = {
   amount: `Hours must be a number between 0 and ${MAX_AMOUNT}`,
   price: `The price must be a number between 0 and ${MAX_AMOUNT}`,
-  same: 'A counter has to change the hours or the price — to keep them, approve; to talk it over, use the chat',
-  note: `Say why in at least ${MIN_NOTE} characters — a bare number is not a conversation`
+  same: 'A counter has to change the hours or the price - to keep them, approve; to talk it over, use the chat',
+  note: `Say why in at least ${MIN_NOTE} characters - a bare number is not a conversation`
 };
 
 const handler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
@@ -62,7 +62,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 
   const status = p.attrs.status_proposal ?? 'suggested';
   if (!NEGOTIABLE_FROM.has(status)) {
-    throw new Error(`This proposal is already '${status}' — it can no longer be negotiated`);
+    throw new Error(`This proposal is already '${status}' - it can no longer be negotiated`);
   }
   if (!p.slot || !p.path) {
     throw new Error('Only an invitation to a slot, or a volunteer offer on a published need, can be negotiated here');
@@ -70,7 +70,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 
   // Your move only if the other side signed last.
   if (!isTurnOf(party, p.standing)) {
-    throw new Error("You already stand behind the current terms — it is the other side's turn. To talk it over, use the chat");
+    throw new Error("You already stand behind the current terms - it is the other side's turn. To talk it over, use the chat");
   }
 
   // The pricing track is a term like the others (PLAN_DEAL_PRICING_TRACKS P2): a counter may
@@ -81,7 +81,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
     nextTrack = parsePricingTrack(params.pricingTrack);
     if (!nextTrack) throw new Error('The pricing track is atCost or fixed');
     const pricing = await readWishPricing(strapi, context, String(ratsonId));
-    if (!pricing) throw new Error('The pricing track could not be read — try again in a moment');
+    if (!pricing) throw new Error('The pricing track could not be read - try again in a moment');
     const standingTrack = pricing.proposals[String(proposalId)]?.track ?? pricing.wish;
     trackChanged = nextTrack !== standingTrack;
   }
@@ -161,7 +161,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const toParty = otherParty(party);
   const recipients = (toParty === 'wisher' ? p.wisherIds : p.proposerIds).filter((id) => id !== me);
   if (notifier && recipients.length > 0) {
-    const what = `${next.amount ?? '—'} / ${next.price ?? '—'}`;
+    const what = `${next.amount ?? '-'} / ${next.price ?? '-'}`;
     const text = String(note).trim();
     try {
       await notifier.notify(
@@ -174,9 +174,9 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
               ar: 'اقتُرحت شروط أخرى'
             },
             body: {
-              he: `הוצע: ${what} (שעות / מחיר). ${text} — אפשר לאשר, להציע גרסה אחרת או לדבר על זה.`,
-              en: `Proposed: ${what} (hours / price). ${text} — you can approve, propose other terms or talk it over.`,
-              ar: `المقترح: ${what} (ساعات / سعر). ${text} — يمكنكم الموافقة أو اقتراح شروط أخرى أو النقاش.`
+              he: `הוצע: ${what} (שעות / מחיר). ${text} - אפשר לאשר, להציע גרסה אחרת או לדבר על זה.`,
+              en: `Proposed: ${what} (hours / price). ${text} - you can approve, propose other terms or talk it over.`,
+              ar: `المقترح: ${what} (ساعات / سعر). ${text} - يمكنكم الموافقة أو اقتراح شروط أخرى أو النقاش.`
             }
           },
           // The other side's clock starts now — on both sides alike.
@@ -217,10 +217,10 @@ export const counterRatsonProposalConfig: ActionConfig = {
   paramSchema: {
     proposalId: { type: 'string', required: true },
     ratsonId: { type: 'string', required: true },
-    hours: { type: 'number', required: false, description: 'Hours (a task) or quantity (a resource) — omit to keep' },
-    price: { type: 'number', required: false, description: 'Price for the slot — omit to keep' },
-    pricingTrack: { type: 'string', required: false, description: 'atCost | fixed — offer the other track; omit to keep' },
-    note: { type: 'string', required: true, description: 'Why — shown to the other side' }
+    hours: { type: 'number', required: false, description: 'Hours (a task) or quantity (a resource) - omit to keep' },
+    price: { type: 'number', required: false, description: 'Price for the slot - omit to keep' },
+    pricingTrack: { type: 'string', required: false, description: 'atCost | fixed - offer the other track; omit to keep' },
+    note: { type: 'string', required: true, description: 'Why - shown to the other side' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to negotiate a proposal' }],
   updateStrategy: { type: 'none' },

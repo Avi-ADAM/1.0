@@ -227,9 +227,9 @@
   const names = (ids: string[] | undefined, map: Map<string, string>) => (ids ?? []).map((id) => map.get(id) ?? id).join(', ');
 
   function targetText(s: StepRowView): string {
-    if (s.target === 'mission') return $t('shop.fulfil.targetMission', { mission: s.missionName ?? '—' });
-    if (s.target === 'role') return $t('shop.fulfil.targetRole', { role: vocabName(s.roleName ?? '—', $locale) });
-    return $t('shop.fulfil.targetMember', { member: s.memberName ?? '—' });
+    if (s.target === 'mission') return $t('shop.fulfil.targetMission', { mission: s.missionName ?? '-' });
+    if (s.target === 'role') return $t('shop.fulfil.targetRole', { role: vocabName(s.roleName ?? '-', $locale) });
+    return $t('shop.fulfil.targetMember', { member: s.memberName ?? '-' });
   }
 
   function whenText(s: StepRowView): string {
@@ -510,7 +510,7 @@
           {#if setup.missions.length}
             <select class="sh-input" bind:value={form.missionId} required>
               {#each setup.missions as m (m.id)}
-                <option value={m.id}>{m.name}{m.holderName ? ` — ${m.holderName}` : ''}</option>
+                <option value={m.id}>{m.name}{m.holderName ? ` - ${m.holderName}` : ''}</option>
               {/each}
             </select>
           {:else}

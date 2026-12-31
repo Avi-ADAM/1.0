@@ -26,7 +26,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const run = (qid: string, vars: Record<string, unknown>) => strapi.execute(qid, vars, context.jwt, context.fetch);
 
   if ((await loadDealTrack(run, sheirutId)) !== 'fixed') {
-    throw new Error('Only a fixed-price deal needs this — on an at-cost deal you already approve whoever takes a part');
+    throw new Error('Only a fixed-price deal needs this - on an at-cost deal you already approve whoever takes a part');
   }
   const res = await run('417dealOpenOffers', { id: sheirutId });
   if (res?.errors?.length) throw new Error(`Could not read the deal: ${JSON.stringify(res.errors).slice(0, 300)}`);
@@ -50,7 +50,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const markDealLineAtCustomerConfig: ActionConfig = {
   key: 'markDealLineAtCustomer',
   description:
-    "The customer of a fixed-price deal marks an open part as work at her place (or unmarks it): whoever takes it then needs her yes — trust, not money (PLAN_DEAL_PRICING_TRACKS §3.4).",
+    "The customer of a fixed-price deal marks an open part as work at her place (or unmarks it): whoever takes it then needs her yes - trust, not money (PLAN_DEAL_PRICING_TRACKS §3.4).",
   graphqlOperation: handler,
   paramSchema: {
     sheirutId: { type: 'string', required: true, description: 'The deal (Sheirut) id' },

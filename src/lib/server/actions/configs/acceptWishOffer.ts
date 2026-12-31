@@ -38,7 +38,7 @@ import { assertStandingRound } from '$lib/server/nego/candidacyVote.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 
 /** What the wish chat says when silence, not a person, approved the terms. */
-const AUTO_CHAT = 'התנאים שהוצעו אושרו אוטומטית — הצד השני לא השיב בזמן שנקבע למשאלה.';
+const AUTO_CHAT = 'התנאים שהוצעו אושרו אוטומטית - הצד השני לא השיב בזמן שנקבע למשאלה.';
 
 const handler: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {
   const { proposalId, ratsonId, viaSilence } = params as {
@@ -73,7 +73,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 
   // Your move only if the other side signed last.
   if (!isTurnOf(party, p.standing)) {
-    throw new Error("You already stand behind the current terms — it is the other side's turn");
+    throw new Error("You already stand behind the current terms - it is the other side's turn");
   }
   // On the wisher's side everyone who pays stands behind it, also when silence approves.
   let joint = false;
@@ -260,7 +260,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
       `/concierge/${ratsonId}`
     );
   } else {
-    await say(auto ? AUTO_CHAT : joint ? 'הצד המזמין אישר את הגרסה שהוצעה — ההשמה נסגרה.' : 'אישרתי את הגרסה שהוצעה — ההשמה נסגרה.');
+    await say(auto ? AUTO_CHAT : joint ? 'הצד המזמין אישר את הגרסה שהוצעה - ההשמה נסגרה.' : 'אישרתי את הגרסה שהוצעה - ההשמה נסגרה.');
     await made();
     await tellSilent('wisher');
     await tell(

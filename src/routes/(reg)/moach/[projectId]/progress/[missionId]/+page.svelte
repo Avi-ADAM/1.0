@@ -207,7 +207,7 @@
         />
         <span>
           <small>{$t('mission.bethas.by')}</small>
-          {$nameOf(attrs.users_permissions_user?.data?.attributes) || '—'}
+          {$nameOf(attrs.users_permissions_user?.data?.attributes) || '-'}
         </span>
       </div>
     </header>

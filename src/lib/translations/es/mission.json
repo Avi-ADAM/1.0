@@ -50,7 +50,7 @@
     "requestedWorkways": "formas de trabajo para la misión",
     "searchUser": "buscar usuario",
     "headcountLabel": "¿Cuántas personas se necesitan?",
-    "headcountOne": "Una persona — la misión se cierra con la primera asignación.",
+    "headcountOne": "Una persona - la misión se cierra con la primera asignación.",
     "headcountMany": "La misión sigue abierta, y las solicitudes siguen vigentes, hasta que se unan {{count}} personas.",
     "perPerson": "por persona",
     "rikmaTotal": "Total para la rikma: {{count}} personas × {{value}} = {{total}}"
@@ -332,7 +332,7 @@
     "voteHelp": "Tu rikma vota primero: la invitación se envía por email solo cuando se aprueba la misión, y la propuesta misma indica que incluye una invitación.",
     "resourceVoteHelp": "Tu rikma vota primero: la invitación se envía por email solo cuando se aprueba el recurso, y la propuesta misma indica que incluye una invitación.",
     "emailPlaceholderRequired": "Email de la persona invitada (obligatorio)",
-    "emailRequired": "Una rikma que vota necesita un email — la invitación se envía cuando se aprueba la propuesta.",
+    "emailRequired": "Una rikma que vota necesita un email - la invitación se envía cuando se aprueba la propuesta.",
     "pendingVote": "La invitación quedó guardada. Se enviará por email en cuanto la rikma apruebe la misión.",
     "pendingVoteResource": "La invitación quedó guardada. Se enviará por email en cuanto la rikma apruebe el recurso.",
     "notStored": "La propuesta se creó, pero no pudimos guardar la invitación. Puedes invitar de nuevo cuando la rikma la apruebe."

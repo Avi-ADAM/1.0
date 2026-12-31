@@ -52,11 +52,11 @@
                   ? 'hi-IN'
                   : $langStore === 'ja'
                     ? 'ja-JP'
-                  : 'en-GB'
+                    : 'en-GB'
   );
 
   function monthLabel(value) {
-    if (!value) return '—';
+    if (!value) return '-';
     try {
       // value is `YYYY-MM` (timer group), or '' for timers with no start date
       const date = new Date(`${value}-01`);

@@ -134,7 +134,7 @@
       <label>
         <span>{$t('pooling.departure.pickProduct')} *</span>
         <select bind:value={productId}>
-          <option value="">—</option>
+          <option value="">-</option>
           {#each products as p (p.id)}
             <option value={p.id}>{p.name} · {p.projectName}</option>
           {/each}

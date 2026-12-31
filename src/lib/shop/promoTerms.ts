@@ -159,7 +159,7 @@ export function normalizePromoTerms(raw: unknown, now: Date): PromoTermsResult {
 
   // A promotion ends by its date or by its cap — it needs one of them, never neither.
   if (!endsAt && capUnits == null) {
-    return refuse('a promotion needs an end date — or a unit cap to end on (a promotion with neither is a price change)');
+    return refuse('a promotion needs an end date - or a unit cap to end on (a promotion with neither is a price change)');
   }
   if (endsAt && Date.parse(endsAt) <= now.getTime()) return refuse('endsAt has already passed');
   if (endsAt && startsAt && Date.parse(endsAt) <= Date.parse(startsAt)) return refuse('endsAt must be after startsAt');

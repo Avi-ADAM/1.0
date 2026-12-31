@@ -210,7 +210,7 @@
           }
         } catch (e) {
           // Left open: the next run retries rather than losing the consent.
-          console.error(`[timegrama/decision] fulfillmentRule ${id} failed — clock left open:`, e);
+          console.error(`[timegrama/decision] fulfillmentRule ${id} failed - clock left open:`, e);
           return;
         }
         return markDone();
@@ -225,7 +225,7 @@
             await tellMatured(dealReceiptMatured(out), fetch);
           }
         } catch (e) {
-          console.error(`[timegrama/decision] dealReceipt ${id} failed — clock left open:`, e);
+          console.error(`[timegrama/decision] dealReceipt ${id} failed - clock left open:`, e);
           return;
         }
         return markDone();
@@ -247,7 +247,7 @@
           );
         } catch (e) {
           // Left open: a standing version the machine could not write is still standing.
-          console.error(`[timegrama/decision] ${a.kind} ${id} failed — clock left OPEN for retry:`, e);
+          console.error(`[timegrama/decision] ${a.kind} ${id} failed - clock left OPEN for retry:`, e);
           return;
         }
         return markDone();
@@ -274,7 +274,7 @@
         try {
           extra = await dealSignersFor((qid, vars) => strapiClient.execute(qid, vars))(decision);
         } catch (e) {
-          console.error('[timegrama/decision] could not read the deal behind this proposal — clock left OPEN for retry:', {
+          console.error('[timegrama/decision] could not read the deal behind this proposal - clock left OPEN for retry:', {
             decisionId: id,
             error: e
           });
@@ -344,7 +344,7 @@
           // apply is still standing, so the clock stays open and the next run
           // retries rather than discarding it (docs/inprogress/FIXES.md §1).
           console.error(
-            '[timegrama/decision] archive maturation failed — clock left OPEN for retry:',
+            '[timegrama/decision] archive maturation failed - clock left OPEN for retry:',
             { decisionId: id, kind: a.kind, error: e }
           );
           return;
@@ -373,7 +373,7 @@
         }
         if (!funderHasSigned(decision)) {
           console.log(
-            '[timegrama/decision] stipend restime ran out but the funder never signed — left open',
+            '[timegrama/decision] stipend restime ran out but the funder never signed - left open',
             { decisionId: id, kind: a.kind, funderId: decision.funderId }
           );
           // Everyone else's silence counted; the funder's would be paying by saying nothing (N5).
@@ -407,7 +407,7 @@
           // the next hourly run retries, and a permanently failing one stays
           // visible in the queue instead of vanishing (docs/inprogress/FIXES.md §1).
           console.error(
-            '[timegrama/decision] stipend maturation failed — clock left OPEN for retry:',
+            '[timegrama/decision] stipend maturation failed - clock left OPEN for retry:',
             { decisionId: id, kind: a.kind, error: e }
           );
           return;
@@ -440,7 +440,7 @@
         } catch (e) {
           if (e instanceof StakeCycleError) {
             // The reverse stake matured first; this one can never apply. Close it.
-            console.warn('[timegrama/decision] rikma stake would close a cycle — closed without applying', { decisionId: id });
+            console.warn('[timegrama/decision] rikma stake would close a cycle - closed without applying', { decisionId: id });
             await SendToAdmin(
               `mutation { updateDecision(id: ${id}, data: { archived: true }) { data { id } } }`,
               env.ADMINMONTHER
@@ -448,7 +448,7 @@
             return markDone();
           }
           // Left open for the next hourly run, like a failed stipend maturation.
-          console.error('[timegrama/decision] rikma stake maturation failed — clock left OPEN for retry:', { decisionId: id, error: e });
+          console.error('[timegrama/decision] rikma stake maturation failed - clock left OPEN for retry:', { decisionId: id, error: e });
           return;
         }
         return markDone();

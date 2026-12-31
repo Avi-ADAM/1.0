@@ -15,7 +15,7 @@ export const stakeIncomeLabel = (note: StakeIncomeNote, t: Translate): string =>
 
 /** What arrived, in the host's own currency — the sale's amount is the same money in this rikma's. */
 export const stakePaid = (note: StakeIncomeNote, locale: string): string =>
-  note.paid == null ? '—' : formatMoney(note.paid, (note.currency || 'ILS') as never, locale);
+  note.paid == null ? '-' : formatMoney(note.paid, (note.currency || 'ILS') as never, locale);
 
 export const stakeIncomeReceived = (note: StakeIncomeNote, t: Translate, locale: string): string =>
   t('project.hamatanot.stakeIncome.received', { amount: stakePaid(note, locale) });

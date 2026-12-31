@@ -194,7 +194,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   const assignsOther = assigneeId != null && assigneeId !== String(context.userId);
   const isAssigned = !assignsOther && (Boolean(isAssignedParam) || String(assignedUserId) === 'self' || assigneeId != null);
   if (assignsOther && isAssignedParam) {
-    throw new Error('A resource is either yours to provide or offered to another member — not both');
+    throw new Error('A resource is either yours to provide or offered to another member - not both');
   }
   if (assignsOther && isReceived) {
     throw new Error('A resource offered to another member cannot be marked as already received');
@@ -204,11 +204,11 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   // resource behind whose invite was silently lost.
   const wantsInvite = invite != null && typeof invite === 'object';
   if (wantsInvite && assignsOther) {
-    throw new Error('A resource offered to a member is not open — it cannot also carry an invite');
+    throw new Error('A resource offered to a member is not open - it cannot also carry an invite');
   }
   const inviteEmail = wantsInvite ? normalizeInviteEmail((invite as any).email) : undefined;
   if (wantsInvite && isAssigned) {
-    throw new Error('A resource with an invite is open — it cannot also be self-assigned');
+    throw new Error('A resource with an invite is open - it cannot also be self-assigned');
   }
 
   if ((kindOf === 'monthly' || kindOf === 'yearly') && !startDate) {
@@ -250,7 +250,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
       throw new Error('Past cycles need a start date before the current cycle');
     }
     if (windows.length > MAX_BACKFILL_CYCLES) {
-      throw new Error(`At most ${MAX_BACKFILL_CYCLES} past cycles can be entered — choose a later start date`);
+      throw new Error(`At most ${MAX_BACKFILL_CYCLES} past cycles can be entered - choose a later start date`);
     }
   }
 
@@ -312,7 +312,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   const effectiveRestime: string = (restime as string) || projAttrs.restime || 'feh';
 
   if (assignsOther && !members.some((m) => String(m.id) === assigneeId)) {
-    throw new Error('A resource can be offered only to a member of this rikma — invite someone new instead');
+    throw new Error('A resource can be offered only to a member of this rikma - invite someone new instead');
   }
   const assigneeName: string = assignsOther
     ? (members.find((m) => String(m.id) === assigneeId)?.attributes?.username ?? '')
@@ -329,7 +329,7 @@ const createResourceHandler: ActionExecutionHandler = async (params, context, { 
   // on the pmash and is emailed when it matures (pendingInvites.ts). Nobody is
   // there to hand a link to at that moment, so here the email is required.
   if (wantsInvite && isPmash && !inviteEmail) {
-    throw new Error('An invite in a rikma that votes needs an email — it is sent when the vote matures');
+    throw new Error('An invite in a rikma that votes needs an email - it is sent when the vote matures');
   }
 
   const operationName = isPmash ? 'createPmash' : 'createOpenMashaabim';
@@ -1041,7 +1041,7 @@ export const createResourceAction: ActionConfig = {
     assignedUserId: {
       type: 'string',
       required: false,
-      description: 'Offer the resource to this member. Self → same as isAssigned; another member → an archived OpenMashaabim + an Askm with no Sp that they answer by choosing or creating their resource (provideAssignedResource). Their silence is not consent. Not with invite — docs/done/PLAN_RESOURCE_ASSIGNMENT.md'
+      description: 'Offer the resource to this member. Self → same as isAssigned; another member → an archived OpenMashaabim + an Askm with no Sp that they answer by choosing or creating their resource (provideAssignedResource). Their silence is not consent. Not with invite - docs/done/PLAN_RESOURCE_ASSIGNMENT.md'
     },
     isReceived: {
       type: 'boolean',
@@ -1062,7 +1062,7 @@ export const createResourceAction: ActionConfig = {
       type: 'array',
       required: false,
       description:
-        'Recurring resource only, at creation only, self-assigned only: what each past cycle cost, [{ key: "YYYY-MM", amount }]. Signed with the resource and settled on activation — src/lib/recurring/backfill.ts'
+        'Recurring resource only, at creation only, self-assigned only: what each past cycle cost, [{ key: "YYYY-MM", amount }]. Signed with the resource and settled on activation - src/lib/recurring/backfill.ts'
     },
     existingSpId: {
       type: 'string',
@@ -1077,7 +1077,7 @@ export const createResourceAction: ActionConfig = {
     invite: {
       type: 'object',
       required: false,
-      description: 'Invite someone new to this open resource: { email? }. Solo rikma → sent now, returns invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } — it is sent when the pmash matures. Cannot be combined with isAssigned — docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md'
+      description: 'Invite someone new to this open resource: { email? }. Solo rikma → sent now, returns invite { result, link }; a rikma that votes needs the email and gets { result: pendingVote } - it is sent when the pmash matures. Cannot be combined with isAssigned - docs/done/PLAN_INVITE_PARTNER_TO_MISSION.md'
     }
   },
   

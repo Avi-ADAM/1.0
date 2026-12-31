@@ -470,26 +470,26 @@ export const saveProductVariantsConfig: ActionConfig = {
   paramSchema: {
     projectId: { type: 'string', required: true },
     productId: { type: 'string', required: true },
-    axes: { type: 'array', required: false, description: '[{ optionId?, key?, name, values: [{ value?, label, hex? }] }] — default: the product’s own' },
+    axes: { type: 'array', required: false, description: '[{ optionId?, key?, name, values: [{ value?, label, hex? }] }] - default: the product’s own' },
     variants: { type: 'array', required: false, description: '[{ id?, optionValues: [{key,value}], name?, sku, price, compareAtPrice, quant, active, position, picIds }]' },
     gallery: { type: 'array', required: false, description: 'Upload ids in order; the first is the cover. Omit to leave the pictures as they are' },
     basePrice: { type: 'number', required: false, description: 'The product’s own price' },
     lowStockAt: { type: 'number', required: false, description: '“Low stock” below this, per variant; null = no mark' },
-    stock: { type: 'object', required: false, description: '{ quant, unlimited } on the product itself — operational, and only on a product with no variants' },
-    location: { type: 'object', required: false, description: '{ location_mode, lat, lng, radius, location_hint } — operational. Omit to leave it' },
+    stock: { type: 'object', required: false, description: '{ quant, unlimited } on the product itself - operational, and only on a product with no variants' },
+    location: { type: 'object', required: false, description: '{ location_mode, lat, lng, radius, location_hint } - operational. Omit to leave it' },
     details: {
       type: 'object',
       required: false,
-      description: '{ name?, descrip?, kindOf?: total|monthly|yearly|unlimited, startDate?, endDate? } — terms like the price: proposed unless the product is sovereign'
+      description: '{ name?, descrip?, kindOf?: total|monthly|yearly|unlimited, startDate?, endDate? } - terms like the price: proposed unless the product is sovereign'
     },
     bom: {
       type: 'object',
       required: false,
-      description: '{ lines: [{ id, amount, unit, removed }], add: [{ line, name, amount, units, unit, notes?, resourceKind?, mesimabetahalichId?, pmashId?, openMashaabimId? }] } — a term like the price: proposed unless the product is sovereign. On a wish product its customer signs a version that asks for more'
+      description: '{ lines: [{ id, amount, unit, removed }], add: [{ line, name, amount, units, unit, notes?, resourceKind?, mesimabetahalichId?, pmashId?, openMashaabimId? }] } - a term like the price: proposed unless the product is sovereign. On a wish product its customer signs a version that asks for more'
     },
     why: { type: 'string', required: false, description: 'The reason, when something goes to the rikma' },
-    categories: { type: 'array', required: false, description: 'Category ids (the rikma’s own or platform-wide) — operational, applied at once. Omit to leave them' },
-    pricingMode: { type: 'string', required: false, description: 'fixed|estimated|quote — applied on a sovereign product; refused (PRICING_MODE_IS_TERM) on a rikma’s' }
+    categories: { type: 'array', required: false, description: 'Category ids (the rikma’s own or platform-wide) - operational, applied at once. Omit to leave them' },
+    pricingMode: { type: 'string', required: false, description: 'fixed|estimated|quote - applied on a sovereign product; refused (PRICING_MODE_IS_TERM) on a rikma’s' }
   },
   authRules: [
     { type: 'jwt', errorMessage: 'Must be authenticated to edit a product' },
@@ -515,7 +515,7 @@ const saveOptionsHandler: ActionExecutionHandler = async (params, context, { str
 export const saveProductOptionsConfig: ActionConfig = {
   key: 'saveProductOptions',
   description:
-    "Add or rename the rikma's product options (size, colour…) and their values (any rikma member). Values are only ever added — another product may be selling one.",
+    "Add or rename the rikma's product options (size, colour…) and their values (any rikma member). Values are only ever added - another product may be selling one.",
   graphqlOperation: saveOptionsHandler,
   paramSchema: {
     projectId: { type: 'string', required: true },

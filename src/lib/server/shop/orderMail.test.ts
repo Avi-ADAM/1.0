@@ -22,14 +22,14 @@ describe('orderMailKindFor', () => {
     expect(orderMailKindFor('confirmOrderPayment', { changed: false, status: 'paid' })).toBeNull();
   });
 
-  it('a shipment — only when the status really moved', () => {
+  it('a shipment - only when the status really moved', () => {
     expect(orderMailKindFor('markOrderShipped', { changed: true, status: 'shipped' })).toBe('shipped');
     expect(orderMailKindFor('markOrderShipped', { changed: false, status: 'shipped' })).toBeNull();
     // Handed over / picked up is not a "shipped" mail.
     expect(orderMailKindFor('markOrderFulfilled', { changed: true, status: 'fulfilled' })).toBeNull();
   });
 
-  it('a tracking number — only for a parcel that already left', () => {
+  it('a tracking number - only for a parcel that already left', () => {
     const t = { carrier: null, number: '1', url: null };
     expect(orderMailKindFor('setOrderTracking', { changed: true, status: 'shipped', tracking: t })).toBe('tracking');
     expect(orderMailKindFor('setOrderTracking', { changed: true, status: 'paid', tracking: t })).toBeNull();
@@ -37,7 +37,7 @@ describe('orderMailKindFor', () => {
     expect(orderMailKindFor('setOrderTracking', { changed: false, status: 'shipped', tracking: t })).toBeNull();
   });
 
-  it('a cancel — never-paid and paid orders read differently, a retry says nothing', () => {
+  it('a cancel - never-paid and paid orders read differently, a retry says nothing', () => {
     expect(orderMailKindFor('cancelOrder', { status: 'cancelled', beforePayment: true })).toBe('cancelledUnpaid');
     expect(orderMailKindFor('cancelOrder', { status: 'cancelled', alreadyCancelled: false })).toBe('cancelled');
     expect(orderMailKindFor('cancelOrder', { status: 'cancelled', alreadyCancelled: true })).toBeNull();
@@ -198,7 +198,7 @@ describe('runOrderMail', () => {
     expect(out).toEqual({ sent: true, kind: 'paid', to: 'dana@example.com' });
     expect(h.sent).toHaveLength(1);
     expect(h.sent[0]).toMatchObject({ fromName: 'Book shop', replyTo: 'owner@shop.example', to: 'dana@example.com' });
-    expect(h.sent[0].subject).toBe('Book shop — payment received for order 1042');
+    expect(h.sent[0].subject).toBe('Book shop - payment received for order 1042');
     // Served by the service token, not a member's JWT.
     expect(h.execute.mock.calls[0]).toEqual(['orderMailByRef', { pid: '3', ref: '3:pi_1' }, undefined, globalThis.fetch]);
   });

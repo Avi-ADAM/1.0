@@ -70,7 +70,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
 export const declareShiftAvailabilityConfig: ActionConfig = {
   key: 'declareShiftAvailability',
   description:
-    'A member states want / can / ifNeeded / cannot for one shift of a mission they are on. The statement is their consent to be rostered there — always for the caller themselves.',
+    'A member states want / can / ifNeeded / cannot for one shift of a mission they are on. The statement is their consent to be rostered there - always for the caller themselves.',
   graphqlOperation: handler,
 
   paramSchema: {

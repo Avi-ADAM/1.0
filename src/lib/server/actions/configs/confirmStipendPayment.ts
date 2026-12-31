@@ -54,7 +54,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     params.receivedAmount != null ? Math.max(0, Number(params.receivedAmount)) : payment.amount;
   if (!Number.isFinite(received)) throw new Error('receivedAmount must be a number');
   if (received > payment.amount) {
-    throw new Error('More cannot have arrived than was sent — settle the difference as its own cycle');
+    throw new Error('More cannot have arrived than was sent - settle the difference as its own cycle');
   }
 
   const pledge = payment.pledgeId ? await fetchPledge(exec, payment.pledgeId) : null;
@@ -161,8 +161,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
               : { he: 'המלגה התקבלה', en: 'The stipend arrived' },
             body: nothingArrived
               ? {
-                  he: 'המקבל דיווח שלא הגיע כסף. ההתחייבות ממשיכה — אפשר לשלוח שוב ולסגור את המחזור מחדש.',
-                  en: 'The recipient reported nothing arrived. The pledge is still running — send again and settle the cycle afresh.'
+                  he: 'המקבל דיווח שלא הגיע כסף. ההתחייבות ממשיכה - אפשר לשלוח שוב ולסגור את המחזור מחדש.',
+                  en: 'The recipient reported nothing arrived. The pledge is still running - send again and settle the cycle afresh.'
                 }
               : {
                   he: `אושר קבלת ${money(received)}. האחוזים עודכנו בהתאם לתנאי המלגה.`,
@@ -215,7 +215,7 @@ export const confirmStipendPaymentConfig: ActionConfig = {
     receivedAmount: {
       type: 'number',
       required: false,
-      description: 'What actually arrived — omit for "all of it", 0 for "nothing arrived"'
+      description: 'What actually arrived - omit for "all of it", 0 for "nothing arrived"'
     }
   },
 

@@ -1,8 +1,8 @@
 {
   "tab": "Partnerships",
   "title": "Partnerships with other rikmas",
-  "intro": "A rikma can hold a share in another rikma: it brings in a resource — land, a building, equipment — and its value counts for the rikma, not for a person. Every member of both rikmas signs the entry. It needs a yes from at least one member of each; from there, silence is consent.",
-  "legal": "The site manages the consents and the internal accounts between the rikmas. It does not replace a company, a registered partnership or an association — a land registry, a bank or the tax authority needs a legal entity.",
+  "intro": "A rikma can hold a share in another rikma: it brings in a resource - land, a building, equipment - and its value counts for the rikma, not for a person. Every member of both rikmas signs the entry. It needs a yes from at least one member of each; from there, silence is consent.",
+  "legal": "The site manages the consents and the internal accounts between the rikmas. It does not replace a company, a registered partnership or an association - a land registry, a bank or the tax authority needs a legal entity.",
   "heldInUs": "Rikmas holding a share in this one",
   "weHold": "Rikmas this one holds a share in",
   "proposals": "Open proposals",
@@ -19,7 +19,7 @@
     "explain": "Nothing is recorded under the rikma's name until at least one member of each rikma says yes, and everyone else agrees or stays silent until the time runs out. Anyone can propose a different version at any point.",
     "host": "Into which rikma?",
     "pickHost": "Choose a rikma",
-    "otherRikma": "Another rikma — link or number",
+    "otherRikma": "Another rikma - link or number",
     "otherHint": "e.g. 1lev1.com/project/123",
     "name": "What the rikma brings",
     "namePlaceholder": "e.g. the plot on Olive Street",
@@ -61,7 +61,7 @@
     "sendCounter": "Send a different version"
   },
   "signedToast": "Your signature was recorded",
-  "appliedToast": "Everyone agreed — the partnership is in effect",
+  "appliedToast": "Everyone agreed - the partnership is in effect",
   "counteredToast": "The new version went to every signer, and the clock restarted",
   "alreadySigned": "You signed this version. Waiting for the others.",
   "notSigner": "You are not among the signers of this proposal.",

@@ -85,7 +85,7 @@
     "estCostPerCycle": "每个周期的预估费用",
     "openEndedNoEnd": "∞ 无期限（无结束日期）",
     "removeEndDate": "移除结束日期",
-    "recurringResourceNote": "周期性资源——下方的价值是每个周期（每月）的费用。每个周期单独批准。对于无期限的支出，您可以将结束日期留空。",
+    "recurringResourceNote": "周期性资源 - 下方的价值是每个周期（每月）的费用。每个周期单独批准。对于无期限的支出，您可以将结束日期留空。",
     "approvedEachCycle": "每个周期单独批准；清除结束日期即为无期限支出。",
     "everyN": "每 N 个",
     "years": "年",

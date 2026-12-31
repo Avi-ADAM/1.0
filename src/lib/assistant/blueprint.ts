@@ -222,7 +222,7 @@ export function blueprintToState(
     if (h !== 'partner') return { holder: h ?? 'open' };
     const k = partnerRef ? refs.partners.get(partnerRef) : undefined;
     if (!k) {
-      warnings.push({ where, message: `holder "partner" without a known partnerRef — left open` });
+      warnings.push({ where, message: `holder "partner" without a known partnerRef - left open` });
       return { holder: 'open' };
     }
     return { holder: 'partner', partnerKey: k };
@@ -290,7 +290,7 @@ export function blueprintToState(
   });
 
   if (items.length > LIMITS.items) {
-    warnings.push({ where: 'blueprint', message: `more than ${LIMITS.items} rows — the rest were left out` });
+    warnings.push({ where: 'blueprint', message: `more than ${LIMITS.items} rows - the rest were left out` });
     items.length = LIMITS.items;
   }
 

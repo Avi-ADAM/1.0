@@ -32,10 +32,10 @@
     "stateFiled": "已结算",
     "stateMismatch": "来自计时器",
     "stateUnverified": "无计时器",
-    "noteFiled": "月度账簿记录为 {{hours}}——这里的数字是根据计时器计算的。",
+    "noteFiled": "月度账簿记录为 {{hours}} - 这里的数字是根据计时器计算的。",
     "noteMissing": "这个月从未写入月度账簿；数字是根据计时器计算的。",
-    "noteUnverified": "没有计时器覆盖这个月——显示的是账簿中的记录。",
-    "noteRunning": "有计时器正在运行——这个数字会实时更新。",
+    "noteUnverified": "没有计时器覆盖这个月 - 显示的是账簿中的记录。",
+    "noteRunning": "有计时器正在运行 - 这个数字会实时更新。",
     "noteOpen": "这个月仍未结束；它会在下个月初结算。",
     "openProcess": "流程页面"
   },

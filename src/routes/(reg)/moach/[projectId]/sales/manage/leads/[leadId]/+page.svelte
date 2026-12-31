@@ -295,7 +295,7 @@
     }
     if (a.kind === 'statusChange' && a.toStatus) {
       return $t('shop.leads.timeline.statusChange', {
-        from: a.fromStatus ? $t(`shop.leads.stage.${a.fromStatus}`) : '—',
+        from: a.fromStatus ? $t(`shop.leads.stage.${a.fromStatus}`) : '-',
         to: $t(`shop.leads.stage.${a.toStatus}`)
       });
     }
@@ -322,7 +322,7 @@
   {/if}
   <header class="ld-head sh-card">
     <div class="ld-who">
-      <h2 class="sh-title ld-name">{lead.name ?? '—'}</h2>
+      <h2 class="sh-title ld-name">{lead.name ?? '-'}</h2>
       {#if lead.organization}<p class="ld-org">{lead.organization}</p>{/if}
       <div class="ld-tags">
         <span class="sh-chip {STAGE_CHIP[stage]}">{$t(`shop.leads.stage.${stage}`)}</span>
@@ -563,7 +563,7 @@
           <select class="sh-input" bind:value={mergeTarget} aria-label={$t('shop.leads.merge.pick')}>
             <option value="">{$t('shop.leads.merge.pick')}</option>
             {#each others as o (o.id)}
-              <option value={o.id}>{o.name ?? '—'}{o.organization ? ` · ${o.organization}` : ''}</option>
+              <option value={o.id}>{o.name ?? '-'}{o.organization ? ` · ${o.organization}` : ''}</option>
             {/each}
           </select>
           <button type="button" class="sh-btn sh-btn-outline" disabled={!mergeTarget || busy} onclick={mergeInto}>

@@ -61,8 +61,8 @@
     "owed": "Recibió menos de su parte en ciclos anteriores",
     "declaredFirst": "Se declaró antes",
     "tieBreak": "Un sorteo fijo entre candidatos exactamente iguales",
-    "overQuota": "Más allá de su parte — nadie más estaba disponible; se equilibra en el próximo ciclo",
-    "backup": "En espera — se le llama si alguien libera el turno",
+    "overQuota": "Más allá de su parte - nadie más estaba disponible; se equilibra en el próximo ciclo",
+    "backup": "En espera - se le llama si alguien libera el turno",
     "volunteered": "Se ofreció para un turno al que le faltaba gente",
     "swapped": "Un intercambio acordado por ambas partes",
     "cover": "Entró en lugar de quien liberó el turno"
@@ -70,7 +70,7 @@
   "fairness": {
     "intro": "Todas las personas reciben el mismo número de turnos, salvo cuando su propio compromiso las limita por abajo o por arriba.",
     "noSnapshot": "Las partes se calculan cuando se publica el borrador de este ciclo.",
-    "shortage": "{{count}} turnos no los cubre ningún compromiso de la rikma — se abrirá un llamado para cubrir los huecos.",
+    "shortage": "{{count}} turnos no los cubre ningún compromiso de la rikma - se abrirá un llamado para cubrir los huecos.",
     "member": "Miembro",
     "commitment": "Compromiso por ciclo",
     "quota": "Parte",
@@ -85,7 +85,7 @@
       "cappedByMax": "Limitado por el compromiso acordado",
       "cappedByAvailability": "Limitado por la disponibilidad declarada",
       "raisedToMin": "Elevado al mínimo acordado",
-      "belowMin": "Por debajo del mínimo — no hay suficientes turnos este ciclo"
+      "belowMin": "Por debajo del mínimo - no hay suficientes turnos este ciclo"
     }
   },
   "form": {
@@ -99,7 +99,7 @@
     "removeWindow": "Quitar",
     "addWindow": "Otra franja horaria",
     "noWindows": "Marca al menos un día con una franja horaria.",
-    "invalid": "Hay {{count}} campos no válidos en el horario — revisa el inicio, el fin y el número de personas.",
+    "invalid": "Hay {{count}} campos no válidos en el horario - revisa el inicio, el fin y el número de personas.",
     "weeklyHours": "Horas de cobertura por semana: {{hours}}",
     "hoursPerPerson": "¿Cuántas horas por semana dará una persona?",
     "suggested": "{{hours}} horas ÷ {{per}} por persona = se necesitan {{count}} personas",
@@ -110,12 +110,12 @@
     "draftWindowHours": "Ventana de objeciones (horas)",
     "minRestHours": "Descanso mínimo entre turnos (horas)",
     "advancedHint": "Un campo vacío usa el valor predeterminado de la rikma.",
-    "fixBeforeSend": "El plan de cobertura está incompleto — complétalo o desmárcalo antes de publicar.",
+    "fixBeforeSend": "El plan de cobertura está incompleto - complétalo o desmárcalo antes de publicar.",
     "planNotSaved": "La misión se creó, pero su plan de cobertura no se guardó. Puedes añadirlo de nuevo."
   },
   "join": {
     "legend": "Compromiso de turnos",
-    "hint": "¿Cuántos turnos por ciclo (normalmente una semana) puedes asumir? Es parte de tus condiciones de ingreso, como las horas y la tarifa — y después solo cambia por votación de la rikma.",
+    "hint": "¿Cuántos turnos por ciclo (normalmente una semana) puedes asumir? Es parte de tus condiciones de ingreso, como las horas y la tarifa - y después solo cambia por votación de la rikma.",
     "min": "Como mínimo",
     "max": "Como máximo"
   },
@@ -211,7 +211,7 @@
   },
   "rules": {
     "title": "Reglas fijas",
-    "hint": "Por ejemplo, \"nunca los viernes\" o \"las mañanas de domingo — quiero\". Una regla responde a cada turno que no respondiste a mano; tocar un turno en la tabla siempre gana a una regla. Decide la primera regla que coincide, así que pon una regla estrecha encima de una amplia.",
+    "hint": "Por ejemplo, \"nunca los viernes\" o \"las mañanas de domingo - quiero\". Una regla responde a cada turno que no respondiste a mano; tocar un turno en la tabla siempre gana a una regla. Decide la primera regla que coincide, así que pon una regla estrecha encima de una amplia.",
     "days": "Días",
     "day": {
       "0": "Dom",
@@ -250,7 +250,7 @@
     "link": "Todos mis turnos, de todas las rikmas"
   },
   "error": {
-    "notFound": "No encontrado — puede que haya cambiado mientras tanto",
+    "notFound": "No encontrado - puede que haya cambiado mientras tanto",
     "notYours": "Eso no es tuyo",
     "notOnShift": "No estás en este turno",
     "started": "El turno ya empezó",
@@ -264,7 +264,7 @@
     "notParty": "Solo las dos personas del cambio lo responden",
     "onlyProposer": "Solo quien lo ofreció puede retirarlo",
     "notYourTurn": "El cambio espera la respuesta de la otra persona",
-    "counterSame": "Una nueva propuesta debe cambiar algo — o apruébala tal cual",
+    "counterSame": "Una nueva propuesta debe cambiar algo - o apruébala tal cual",
     "badAnswer": "Respuesta desconocida",
     "saveFailed": "No se pudo guardar. Inténtalo de nuevo."
   },

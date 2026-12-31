@@ -41,9 +41,9 @@
   const category = $derived(KIND_LABEL[req.productKindOf ?? ''] ?? $t('deals.kindDefault'));
 
   function formatDate(iso?: string) {
-    if (!iso) return '—';
+    if (!iso) return '-';
     const d = new Date(iso);
-    if (isNaN(d.getTime())) return '—';
+    if (isNaN(d.getTime())) return '-';
     return `${d.getDate()}.${d.getMonth() + 1}.${String(d.getFullYear()).slice(2)}`;
   }
 
@@ -86,8 +86,8 @@
     {/if}
   </div>
 
-  <div class="product">{req.productName || '—'}</div>
-  <div class="project">{req.projectName || '—'}</div>
+  <div class="product">{req.productName || '-'}</div>
+  <div class="project">{req.projectName || '-'}</div>
 
   <div class="meta">
     <div class="meta-item">

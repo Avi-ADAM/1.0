@@ -223,7 +223,7 @@ export class StrapiClient {
             // nobody is going to find out by guessing. The caller sees the
             // failure and the operator sees which write is in doubt.
             console.error(
-              '[StrapiClient] a mutation failed and was NOT retried — its effect is unknown:',
+              '[StrapiClient] a mutation failed and was NOT retried - its effect is unknown:',
               { queryId, error: lastError.message }
             );
           }

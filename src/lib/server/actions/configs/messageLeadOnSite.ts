@@ -32,7 +32,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   const a = side?.data?.lead?.data?.attributes ?? {};
   const customerId = a.customer_user?.data?.id != null ? String(a.customer_user.data.id) : null;
   if (!customerId) {
-    throw new ActionError('NO_ACCOUNT', 'This person did not write from a 1lev1 account — reach them by phone or email');
+    throw new ActionError('NO_ACCOUNT', 'This person did not write from a 1lev1 account - reach them by phone or email');
   }
   const productId = (a.products?.data ?? [])[0]?.id;
 
@@ -81,7 +81,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
 export const messageLeadOnSiteConfig: ActionConfig = {
   key: 'messageLeadOnSite',
-  description: 'Answer a lead on 1lev1 — a notification to the account they asked from',
+  description: 'Answer a lead on 1lev1 - a notification to the account they asked from',
   graphqlOperation: handler,
 
   paramSchema: {

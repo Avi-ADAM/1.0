@@ -549,7 +549,7 @@
                     {#each roles as role (role)}<span class="acts__role">{role}</span>{/each}
                   </span>
                 {:else}
-                  <span class="acts__muted">—</span>
+                  <span class="acts__muted">-</span>
                 {/if}
               </td>
 
@@ -564,7 +564,7 @@
                     <span>{by.name}</span>
                   </span>
                 {:else}
-                  <span class="acts__muted">—</span>
+                  <span class="acts__muted">-</span>
                 {/if}
               </td>
 

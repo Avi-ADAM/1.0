@@ -80,6 +80,6 @@ export function offerText(
   words: { greeting: string; total: string; closing: string },
   fmt: (n: number) => string
 ): string {
-  const lines = o.lines.map((l) => `• ${l.name} — ${l.quantity} × ${fmt(l.unitPrice)}`);
+  const lines = o.lines.map((l) => `• ${l.name} - ${l.quantity} × ${fmt(l.unitPrice)}`);
   return [words.greeting, '', ...lines, '', `${words.total}: ${fmt(o.total)}`, ...(o.note ? ['', o.note] : []), '', words.closing].join('\n');
 }

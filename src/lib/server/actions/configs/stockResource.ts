@@ -110,7 +110,7 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
   const { node, resource } = await loadResource(run, projectId, resourceId);
   const attrs = node.attributes ?? {};
   if (attrs.recurring === true) {
-    throw new ActionError('VALIDATION_FAILED', 'A recurring resource settles month by month — it has no shelf to receive into');
+    throw new ActionError('VALIDATION_FAILED', 'A recurring resource settles month by month - it has no shelf to receive into');
   }
   const giverId = resource.responsibleId;
   if (!giverId) {
@@ -170,7 +170,7 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
     timegramaId = id != null ? String(id) : null;
     if (timegramaId) await run('mrLinkMaapTimegrama', { id: maapId, timegrama: timegramaId });
   } catch (e) {
-    console.error('[stock] the receipt has no clock — it settles only by everyone signing:', maapId, e);
+    console.error('[stock] the receipt has no clock - it settles only by everyone signing:', maapId, e);
   }
 
   // A solo rikma whose only member gives the resource: everyone has signed.
@@ -223,7 +223,7 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
             templates: {
               title: { he: `📦 קליטת מלאי: ${resource.name} +${fmtNum(quantity)}`, en: `📦 Stock received: ${resource.name} +${fmtNum(quantity)}` },
               body: {
-                he: `דיווח מאת ${who} על קליטה של ${fmtNum(quantity)} יח׳${valueLine.he}. אם אין התנגדות עד ${fmtDeadline(deadline, 'he')} והצד הנותן חתם — המלאי נכנס והשווי נזקף ל${giverName}.`,
+                he: `דיווח מאת ${who} על קליטה של ${fmtNum(quantity)} יח׳${valueLine.he}. אם אין התנגדות עד ${fmtDeadline(deadline, 'he')} והצד הנותן חתם - המלאי נכנס והשווי נזקף ל${giverName}.`,
                 en: `${who} reported receiving ${fmtNum(quantity)} units${valueLine.en}. With no objection by ${fmtDeadline(deadline, 'en')} and the giver's signature, it goes on the shelf and the value is credited to ${giverName}.`
               }
             },
@@ -242,8 +242,8 @@ const receiveStock: ActionExecutionHandler = async (params, context, { strapi, n
             templates: {
               title: { he: `📦 נדרשת החתימה שלך: ${resource.name} +${fmtNum(quantity)}`, en: `📦 Your signature is needed: ${resource.name} +${fmtNum(quantity)}` },
               body: {
-                he: `דיווח מאת ${who}: התקבלו ${fmtNum(quantity)} יח׳ של "${resource.name}" שמגיעות ממך${valueLine.he}. בלי החתימה שלך זה לא ייכנס — אפשר לאשר או להציע כמות אחרת.`,
-                en: `${who} reported receiving ${fmtNum(quantity)} units of "${resource.name}", which you give${valueLine.en}. It does not count without your signature — approve it or propose another figure.`
+                he: `דיווח מאת ${who}: התקבלו ${fmtNum(quantity)} יח׳ של "${resource.name}" שמגיעות ממך${valueLine.he}. בלי החתימה שלך זה לא ייכנס - אפשר לאשר או להציע כמות אחרת.`,
+                en: `${who} reported receiving ${fmtNum(quantity)} units of "${resource.name}", which you give${valueLine.en}. It does not count without your signature - approve it or propose another figure.`
               }
             },
             intent: 'consent',
@@ -432,14 +432,14 @@ const memberRules = (what: string) => [
 export const receiveStockConfig: ActionConfig = {
   key: 'receiveStock',
   description:
-    "Receive stock into a resource the rikma has (\"bought another 50 jars at 4\"): a supply portion — a cycle Maap with the units and their value — that settles by everyone's yes, or by silence within restime once the resource's giver signed. The shelf grows by the units and the giver's contribution by their value. Price 0 = an opening count of what was already credited.",
+    "Receive stock into a resource the rikma has (\"bought another 50 jars at 4\"): a supply portion - a cycle Maap with the units and their value - that settles by everyone's yes, or by silence within restime once the resource's giver signed. The shelf grows by the units and the giver's contribution by their value. Price 0 = an opening count of what was already credited.",
   graphqlOperation: receiveStock,
   paramSchema: {
     projectId: { type: 'string', required: true },
     resourceId: { type: 'string', required: true },
     quantity: { type: 'number', required: true, description: 'Units received (above 0)' },
     unitPrice: { type: 'number', required: false, description: "Price per unit; absent = the resource's price; 0 = an opening count" },
-    actId: { type: 'string', required: false, description: 'The purchase act this receipt answers — completed with it' }
+    actId: { type: 'string', required: false, description: 'The purchase act this receipt answers - completed with it' }
   },
   authRules: memberRules('receive stock'),
   realtime: {
@@ -450,13 +450,13 @@ export const receiveStockConfig: ActionConfig = {
 export const setResourceStockConfig: ActionConfig = {
   key: 'setResourceStock',
   description:
-    "Set a resource's low-stock threshold (any member; empty clears it) and how it is accounted — owned or perUse (its giver only).",
+    "Set a resource's low-stock threshold (any member; empty clears it) and how it is accounted - owned or perUse (its giver only).",
   graphqlOperation: setStock,
   paramSchema: {
     projectId: { type: 'string', required: true },
     resourceId: { type: 'string', required: true },
     lowStockAt: { type: 'number', required: false, description: 'At or below this, the resource is low (null clears it)' },
-    accounting: { type: 'string', required: false, description: 'owned | perUse — the giver only' }
+    accounting: { type: 'string', required: false, description: 'owned | perUse - the giver only' }
   },
   authRules: memberRules('change a resource’s stock settings'),
   realtime: { scopes: (p) => scopeList([scope('project', p.projectId), scope('resource', p.resourceId)]) }
@@ -465,7 +465,7 @@ export const setResourceStockConfig: ActionConfig = {
 export const linkProductResourceConfig: ActionConfig = {
   key: 'linkProductResource',
   description:
-    'Say what a product (or one variant of it) takes off a resource’s shelf per unit sold — an essence-only BOM row that never prices anything. Linking again changes the quantity.',
+    'Say what a product (or one variant of it) takes off a resource’s shelf per unit sold - an essence-only BOM row that never prices anything. Linking again changes the quantity.',
   graphqlOperation: linkProduct,
   paramSchema: {
     projectId: { type: 'string', required: true },

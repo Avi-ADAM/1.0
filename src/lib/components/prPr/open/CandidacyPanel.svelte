@@ -133,7 +133,7 @@
           {/if}
           <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-semibold text-slate-100" dir="auto">
-              {$nameOf(person) || '—'}
+              {$nameOf(person) || '-'}
             </p>
             <p class="text-[0.7rem] text-slate-400">
               {#if fmtDate(item.attributes?.createdAt)}
@@ -186,7 +186,7 @@
         >
           <div class="min-w-0 flex-1">
             <h2 id="candidacy-dialog-title" class="truncate text-base font-bold text-gold">
-              🙋 {$t('moach.open.candidacyOf', { name: $nameOf(who(focusItem)) || '—' })}
+              🙋 {$t('moach.open.candidacyOf', { name: $nameOf(who(focusItem)) || '-' })}
             </h2>
             {#if objectName}
               <p class="truncate text-xs text-slate-400" dir="auto">{objectName}</p>

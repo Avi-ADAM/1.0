@@ -46,7 +46,7 @@
         `mutation { updateTimegrama(id: ${taid}, data: { done: true }) { data { id } } }`,
         env.ADMINMONTHER
       );
-      console.log(`[timegrama/tosplit] closed #${taid} — ${why}`);
+      console.log(`[timegrama/tosplit] closed #${taid} - ${why}`);
     } catch (e) {
       console.error('[timegrama/tosplit] markDone failed:', e);
     }

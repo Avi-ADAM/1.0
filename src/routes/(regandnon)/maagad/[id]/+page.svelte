@@ -214,7 +214,7 @@
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={`${name} — ${statusLine}`} />
+  <meta property="og:image:alt" content={`${name} - ${statusLine}`} />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={pageDesc} />
   <meta name="twitter:image" content={ogImage} />

@@ -94,7 +94,7 @@
     "applyAll": "Appliquer à toutes",
     "done": "Terminé",
     "removeAll": "Retirer toutes les variantes",
-    "removeAllConfirm": "Retirer toutes les options et variantes ? Le produit redevient vendu comme un seul article avec son propre stock. Les variantes enregistrées ne sont pas supprimées — elles sont désactivées et masquées, et les commandes passées restent intactes.",
+    "removeAllConfirm": "Retirer toutes les options et variantes ? Le produit redevient vendu comme un seul article avec son propre stock. Les variantes enregistrées ne sont pas supprimées - elles sont désactivées et masquées, et les commandes passées restent intactes.",
     "retiredHidden": "Pas de variantes. {{count}} anciennes variantes sont gardées désactivées pour les commandes passées.",
     "showRetired": "Afficher"
   },
@@ -106,7 +106,7 @@
     "priceInvalid": "Un prix est de 0 ou plus",
     "stockInvalid": "Le stock est de 0 ou plus",
     "tooManyVariants": "Jusqu’à 100 variantes",
-    "optionGone": "Cette valeur a été retirée des options — régénérez le tableau ou désactivez la ligne",
+    "optionGone": "Cette valeur a été retirée des options - régénérez le tableau ou désactivez la ligne",
     "fix": "Certains champs doivent être corrigés avant l’enregistrement",
     "openProposal": "Une modification de ce produit attend déjà la rikma. Répondez-y d’abord.",
     "notReady": "Proposer des prix de variantes n’est pas encore disponible. Tout le reste a été enregistré.",
@@ -172,7 +172,7 @@
       "total": "Un seul prix pour chaque unité vendue.",
       "monthly": "Le prix est facturé chaque mois.",
       "yearly": "Le prix est facturé chaque année.",
-      "unlimited": "Pas de stock — vendez-en autant que vous voulez."
+      "unlimited": "Pas de stock - vendez-en autant que vous voulez."
     },
     "start": "Début",
     "end": "Fin",
@@ -180,18 +180,18 @@
   },
   "create": {
     "title": "Nouveau produit",
-    "subtitle": "Simple — ou composé, une recette de missions et de ressources. L’enregistrement ouvre l’éditeur complet : photos, variantes et stock.",
+    "subtitle": "Simple - ou composé, une recette de missions et de ressources. L’enregistrement ouvre l’éditeur complet : photos, variantes et stock.",
     "back": "Retour"
   },
   "remove": {
     "title": "Retirer de la boutique",
-    "hint": "Le produit quitte la boutique, le catalogue et la liste des produits. Les ventes, commandes et partages des bénéfices déjà réalisés restent dans l’historique — rien n’est supprimé.",
+    "hint": "Le produit quitte la boutique, le catalogue et la liste des produits. Les ventes, commandes et partages des bénéfices déjà réalisés restent dans l’historique - rien n’est supprimé.",
     "button": "Retirer le produit",
     "confirm": "Retirer « {{name}} » de la boutique ? Ses ventes restent dans l’historique.",
     "done": "Produit retiré de la boutique",
     "failed": "Nous n’avons pas pu retirer le produit. Veuillez réessayer.",
     "rikma": "Ce produit appartient à la rikma, donc le retirer est une proposition aux associés : ils peuvent approuver, en discuter ou faire une contre-proposition, et le silence jusqu’au délai de réponse de la rikma l’approuve.",
-    "alone": "Vous êtes le seul membre de la rikma — le retrait s’applique immédiatement.",
+    "alone": "Vous êtes le seul membre de la rikma - le retrait s’applique immédiatement.",
     "open": "Il y a déjà une proposition ouverte sur ce produit (retrait ou modification). Vous pouvez y répondre dans le vote.",
     "archived": "Ce produit a été retiré de la boutique. Il est conservé dans les archives de la rikma avec toutes ses ventes."
   },

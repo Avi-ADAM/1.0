@@ -62,7 +62,7 @@
       {/if}
       <div>
         <dt>{$t('directOffer.page.where')}</dt>
-        <dd>{offer.isOnline ? $t('directOffer.page.online') : offer.locationHint || '—'}</dd>
+        <dd>{offer.isOnline ? $t('directOffer.page.online') : offer.locationHint || '-'}</dd>
       </div>
     </dl>
 

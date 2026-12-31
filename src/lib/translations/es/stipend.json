@@ -9,7 +9,7 @@
     "advance": "Anticipo",
     "gift": "Donación",
     "equityExplain": "El dinero entra en los libros de la rikma y mueve los porcentajes",
-    "advanceExplain": "Se registra como anticipo, devuelto solo con los repartos de beneficio — nunca del bolsillo de quien recibe",
+    "advanceExplain": "Se registra como anticipo, devuelto solo con los repartos de beneficio - nunca del bolsillo de quien recibe",
     "giftExplain": "El dinero pasa sin afectar la parte de nadie"
   },
   "policy": {
@@ -49,13 +49,13 @@
     "budgetShape_monthly": "Mensual, hasta detenerlo",
     "openEndedExplain": "Sin fecha de fin ni total: el programa se renueva cada mes hasta que alguien lo detenga. La rikma aprueba el techo mensual.",
     "budgetFromMission": "Calculado a partir de la misión: la tarifa del estipendio × sus horas = {{amount}}. Puedes cambiarlo.",
-    "budgetFromMonthly": "Calculado a partir de la misión: {{amount}} al mes — la tarifa del estipendio × sus horas mensuales. La misión no tiene fecha de fin, así que no hay total: sigue hasta que alguien la detenga.",
+    "budgetFromMonthly": "Calculado a partir de la misión: {{amount}} al mes - la tarifa del estipendio × sus horas mensuales. La misión no tiene fecha de fin, así que no hay total: sigue hasta que alguien la detenga.",
     "budgetFromMonths": "Calculado a partir de la misión: {{amount}} al mes × {{count}} meses = {{total}}.",
     "budgetRecompute": "Recalcular desde la misión"
   },
   "error": {
     "rateRequired": "Una beca necesita una tarifa por hora",
-    "rateAboveMarket": "La tarifa de la beca supera la tarifa de mercado de la misión — la participación de quien recibe quedaría negativa",
+    "rateAboveMarket": "La tarifa de la beca supera la tarifa de mercado de la misión - la participación de quien recibe quedaría negativa",
     "noMarketRate": "Esta misión no tiene tarifa de mercado, así que no hay parte que ceder. Propónla como donación",
     "policyOff": "Esta rikma ha desactivado las becas de subsistencia",
     "policyBilateralOnly": "Estas condiciones diluyen al resto de los miembros, y la rikmá aún no ha aceptado la dilución. Puedes subir la parte del coste que asume quien recibe, o abrir un programa de becas, que es justamente la votación que lo autoriza",
@@ -64,15 +64,15 @@
     "outsideEnvelopeCostShare": "El programa no permite cargar tanto coste sobre la rikma",
     "outsideEnvelopeMultiplier": "La prima de riesgo supera lo que permite el programa",
     "programExhausted": "El presupuesto del programa ya está agotado",
-    "budgetRequired": "Un programa necesita un total o un techo mensual — se vota una cantidad",
-    "missionRequired": "Una beca de subsistencia debe ir ligada a una misión — sin ella no hay de dónde calcular el pago mensual"
+    "budgetRequired": "Un programa necesita un total o un techo mensual - se vota una cantidad",
+    "missionRequired": "Una beca de subsistencia debe ir ligada a una misión - sin ella no hay de dónde calcular el pago mensual"
   },
   "propose": {
     "titleOffer": "Ofrecer una beca de subsistencia",
     "titleRequest": "Pedir una beca de subsistencia",
     "titleProgram": "Un programa de becas para la rikma",
     "introPledge": "Una beca de subsistencia es un pago mensual por horas aprobadas, a una tarifa muy inferior al valor del trabajo. La única pregunta que queda es qué hace ese dinero con los porcentajes.",
-    "introProgram": "El programa fija la política una sola vez — tarifa, presupuesto cerrado y quién asume el coste. Una vez aprobado, cada pareja financiador↔receptor firma sus condiciones dentro de él, sin otra votación.",
+    "introProgram": "El programa fija la política una sola vez - tarifa, presupuesto cerrado y quién asume el coste. Una vez aprobado, cada pareja financiador↔receptor firma sus condiciones dentro de él, sin otra votación.",
     "forMission": "Para la misión: {{name}}",
     "funder": "Quién financia",
     "recipient": "Quién recibe",
@@ -93,15 +93,15 @@
     "mission": "Para qué misión",
     "missionExplain": "La misión es el contador de la beca: cada mes se pagan las horas aprobadas en ella × la tarifa horaria de la beca. Su propia tarifa es también el techo con el que se compara.",
     "missionPick": "Elige una misión",
-    "recipientDerived": "Quien hace la misión es quien cobra la beca — por eso no se elige aparte.",
-    "openMissionNoTaker": "La misión sigue abierta — no hay nadie en ella",
+    "recipientDerived": "Quien hace la misión es quien cobra la beca - por eso no se elige aparte.",
+    "openMissionNoTaker": "La misión sigue abierta - no hay nadie en ella",
     "openMissionExplain": "La beca se asocia a la misión misma, y quien la tome la firmará. Hasta entonces nadie se compromete."
   },
   "tradeoff": {
     "title": "Qué cedes y qué recibes",
     "without": "Sin beca: {{count}}% de la rikma",
     "with": "Con la beca: {{count}}% de la rikma + {{cash}} ahora",
-    "noneGivenUp": "Con estas condiciones no cedes ninguna parte — el coste se reparte por toda la rikma"
+    "noneGivenUp": "Con estas condiciones no cedes ninguna parte - el coste se reparte por toda la rikma"
   },
   "card": {
     "typePledge": "Beca de subsistencia",
@@ -112,20 +112,20 @@
     "proposedBy": "Propuesto por {{name}}",
     "signed": "Firmaron: {{count}}",
     "awaiting": "Pendientes: {{count}}",
-    "autoApprove": "Sin respuesta — se aprueba sola",
+    "autoApprove": "Sin respuesta - se aprueba sola",
     "signedByMe": "Firmaste la versión sobre la mesa. Esperando a la otra parte.",
     "dilutionTitle": "Qué hace esto con tu parte",
     "dilutionNow": "Tu parte hoy: {{count}}%",
     "dilutionAfter": "Si se gasta el presupuesto: {{count}}% (−{{points}} puntos)",
-    "dilutionNone": "Tu parte no se mueve — estas condiciones no diluyen a nadie salvo a las dos partes",
+    "dilutionNone": "Tu parte no se mueve - estas condiciones no diluyen a nadie salvo a las dos partes",
     "funder": "Quién paga",
     "recipient": "Quién recibe",
     "noFunderYet": "Aún sin financiador",
     "youPayTitle": "Tú eres quien financia esta propuesta",
-    "youPayBody": "Si apruebas, pagas {{count}} por cada hora aprobada — de tu propio bolsillo.",
+    "youPayBody": "Si apruebas, pagas {{count}} por cada hora aprobada - de tu propio bolsillo.",
     "youPayMonthly": "Techo mensual: hasta {{count}} al mes.",
     "youPayTotal": "Total de todo el programa: hasta {{count}}.",
-    "youPayOpenEnded": "No hay presupuesto final — se renueva cada mes hasta que alguien lo detenga.",
+    "youPayOpenEnded": "No hay presupuesto final - se renueva cada mes hasta que alguien lo detenga.",
     "youReceiveTitle": "Esta beca es para ti",
     "youReceiveBody": "{{name}} te financiaría con {{count}} por hora aprobada.",
     "missionsTitle": "De qué trabajo hablamos",
@@ -134,13 +134,13 @@
     "missionHoursDone": "{{count}} horas ya realizadas",
     "coversAllRikma": "Cubre todas las horas aprobadas de la rikma, no una misión",
     "coversAllMine": "Cubre todas las horas aprobadas de quien recibe en esta rikma",
-    "openEnded": "Sin presupuesto final — se renueva cada mes hasta detenerlo",
+    "openEnded": "Sin presupuesto final - se renueva cada mes hasta detenerlo",
     "dilutionPerYear": "Calculado sobre los próximos {{count}} meses; la dilución sigue mientras el programa esté activo",
     "needsFunderSignature": "Esto no se aprobará solo: pagar exige la firma explícita de {{name}}, por mucho que los demás callen",
     "confirmFunderTitle": "Un momento antes de aprobar",
     "confirmFunderBody": "Aprobar aquí te compromete a pagar a {{name}} {{count}} por cada hora aprobada, hasta que se detenga o se agote el presupuesto.",
-    "noRecipientYet": "Aún sin nombrar — presupuesto general",
-    "missionOpen": "La misión sigue abierta — quien la tome firmará la beca",
+    "noRecipientYet": "Aún sin nombrar - presupuesto general",
+    "missionOpen": "La misión sigue abierta - quien la tome firmará la beca",
     "noTakerYet": "Esperando a quien tome la misión"
   },
   "counter": {
@@ -157,10 +157,10 @@
       "monthlyCap": "Limitado por el tope mensual (por horas serían {{count}})",
       "totalCap": "Limitado por lo que queda del presupuesto del compromiso (por horas serían {{count}})",
       "programCap": "Limitado por lo que queda del presupuesto del programa (por horas serían {{count}})",
-      "monthlyCapMonths": "Limitado por el tope mensual — {{months}} meses × {{cap}} (por horas serían {{count}})",
+      "monthlyCapMonths": "Limitado por el tope mensual - {{months}} meses × {{cap}} (por horas serían {{count}})",
       "overCapOpen": "Las horas por encima del tope no se borran: quedan abiertas para que lo decidáis entre los dos."
     },
-    "lastCycle": "Este es el último ciclo — el presupuesto termina aquí",
+    "lastCycle": "Este es el último ciclo - el presupuesto termina aquí",
     "modeNote": {
       "equity": "El pago moverá los porcentajes solo cuando quien recibe confirme que llegó",
       "advance": "Anticipo: se devuelve solo con los repartos, sin efecto sobre los porcentajes",
@@ -173,10 +173,10 @@
   "confirm": {
     "cardType": "¿Llegó la beca?",
     "body": "{{name}} marcó como enviado {{count}}.",
-    "equityNote": "Confirmar es lo que actualiza los porcentajes. Hasta entonces nada se mueve — y sin respuesta dentro del tiempo de la rikma se confirma solo.",
+    "equityNote": "Confirmar es lo que actualiza los porcentajes. Hasta entonces nada se mueve - y sin respuesta dentro del tiempo de la rikma se confirma solo.",
     "notExactly": "No exactamente",
     "howMuchArrived": "Cuánto llegó en realidad",
-    "zeroNote": "0 = no llegó nada. El compromiso sigue y puede enviarse otra vez — no es una parada ni un rechazo.",
+    "zeroNote": "0 = no llegó nada. El compromiso sigue y puede enviarse otra vez - no es una parada ni un rechazo.",
     "sendCorrection": "Informar lo que llegó",
     "action": "Sí, llegó",
     "done": "Confirmado. Los porcentajes se actualizaron.",
@@ -199,7 +199,7 @@
     "programLive": "El programa está en vigor",
     "countered": "Tus contracondiciones están sobre la mesa",
     "signed": "Firmado. Esperando al resto.",
-    "matured": "Todos firmaron — el compromiso está en vigor",
+    "matured": "Todos firmaron - el compromiso está en vigor",
     "error": "Algo salió mal"
   },
   "tab": {
@@ -253,9 +253,9 @@
     "title": "Una beca de subsistencia para esta misión",
     "hint": "Una misión puede venir con una beca: un pago por hora modesto que permite a quien la tome comer mientras trabaja en ella.",
     "whoPays": "Quién asume el coste",
-    "noDilution": "Quien la hace — sin diluir a nadie",
+    "noDilution": "Quien la hace - sin diluir a nadie",
     "noDilutionExplain": "Dinero ahora en lugar de parte de la participación: su parte baja lo que vale la beca, y el porcentaje de los demás no se mueve en absoluto.",
-    "dilutes": "Toda la rikma — todos se diluyen juntos",
+    "dilutes": "Toda la rikma - todos se diluyen juntos",
     "dilutesExplain": "El trabajo vale su valor completo sin importar quién necesitaba dinero, y la beca cuenta como aportación adicional de quien financia. Todos los miembros se diluyen a prorrata.",
     "budget": "Tope de la beca para esta misión: {{count}}",
     "budgetCycle": "Tope de la beca por ciclo: {{count}}",
@@ -272,21 +272,21 @@
   "offer": {
     "title": "Esta misión viene con una beca de subsistencia",
     "investment": "Inversión en el proyecto",
-    "investmentSub": "a {{count}} por hora — esto es lo que compra la parte de la rikma",
+    "investmentSub": "a {{count}} por hora - esto es lo que compra la parte de la rikma",
     "stipend": "Beca de subsistencia",
-    "stipendSub": "a {{count}} por hora aprobada — dinero para vivir mientras se hace",
+    "stipendSub": "a {{count}} por hora aprobada - dinero para vivir mientras se hace",
     "perCycle": "(por ciclo)",
     "funder": "Financia: {{name}}",
-    "noteRecipient": "La beca se descuenta de la parte de quien la recibe — el porcentaje de los demás no se mueve.",
-    "noteRikma": "El coste se reparte por toda la rikma — todos se diluyen juntos, y eso se aprobó en la votación de la misión.",
-    "noteGift": "La beca es una donación — no afecta al porcentaje de nadie.",
+    "noteRecipient": "La beca se descuenta de la parte de quien la recibe - el porcentaje de los demás no se mueve.",
+    "noteRikma": "El coste se reparte por toda la rikma - todos se diluyen juntos, y eso se aprobó en la votación de la misión.",
+    "noteGift": "La beca es una donación - no afecta al porcentaje de nadie.",
     "legal": "Una beca de subsistencia entre socios de una rikma: no es un salario ni crea una relación laboral. Quien la recibe es un socio que recibe una ayuda de subsistencia, no un empleado. Esto no es asesoramiento legal ni fiscal."
   },
   "cycle": {
     "forWork": "Por qué trabajo",
     "period": "Periodo",
     "equityTitle": "Qué hace esto con los porcentajes",
-    "equityRecipient": "Confirmar la recepción cede {{count}} de tu valor aportado — eso es lo que compra la beca.",
+    "equityRecipient": "Confirmar la recepción cede {{count}} de tu valor aportado - eso es lo que compra la beca.",
     "equityRecipientNone": "Tu porcentaje no se mueve: no estás asumiendo el coste de esta beca.",
     "equityFunder": "Una vez confirmada la recepción, tu valor aportado crece en {{count}}.",
     "equityFunderOther": "El valor aportado de {{name}} crece en {{count}}.",
@@ -312,7 +312,7 @@
     "otherAmountLabel": "¿Cuánto llegó realmente?",
     "otherAmountInvalid": "Una cantidad positiva, hasta {{count}}",
     "otherAmountRest": "Las horas que esta cantidad no cubrió te siguen debiendo en el próximo ciclo.",
-    "received": "Recepción confirmada — el ciclo está cerrado"
+    "received": "Recepción confirmada - el ciclo está cerrado"
   },
   "transfer": {
     "cardType": "Transferencia de la beca por coordinar",
@@ -321,13 +321,13 @@
     "alreadySent": "Sí, ya lo transferí",
     "notYet": "Todavía no",
     "opened": "Se abrió una tarjeta de transferencia con chat",
-    "funderBody": "El ciclo está cerrado y el importe fijado. Queda enviárselo a {{name}} — coordínenlo en el chat de aquí y márcalo cuando el dinero salga.",
+    "funderBody": "El ciclo está cerrado y el importe fijado. Queda enviárselo a {{name}} - coordínenlo en el chat de aquí y márcalo cuando el dinero salga.",
     "recipientBody": "{{name}} cerró el ciclo, pero el dinero aún no ha salido. Escribe aquí a dónde enviarlo.",
     "iSentIt": "Ya lo envié",
     "note": "Los porcentajes solo se mueven tras confirmar la recepción. Hasta entonces nada se mueve."
   },
   "overCap": {
-    "title": "Por encima del tope — abierto a decidir",
+    "title": "Por encima del tope - abierto a decidir",
     "body": "Quedaron {{hours}} horas aprobadas por encima del tope mensual ({{count}}). No se borraron.",
     "funderNote": "Pagarlas también es tu elección, y {{name}} confirma lo que llega, o indica que llegó otra cantidad. Si no, simplemente quedan abiertas.",
     "recipientNote": "Si {{name}} ya las pagó, confírmalo aquí. Puedes pedirle que las pague, o renunciar a ellas: renunciar solo te corresponde a ti.",
@@ -347,7 +347,7 @@
     "includeNowOff": "Sin esto no se borran: quedan abiertas para que lo decidáis entre los dos.",
     "receivedPastCeiling": "Es más que el tope: o sea, {{name}} pagó también las horas por encima.",
     "done": {
-      "pay": "Registrado — {{name}} confirmará lo que llegue",
+      "pay": "Registrado - {{name}} confirmará lo que llegue",
       "received": "Recepción confirmada",
       "release": "Las horas se cerraron sin pago",
       "ask": "La petición se envió a {{name}}"

@@ -335,7 +335,7 @@ async function runAction(actionKey: string, params: Record<string, unknown>): Pr
     const msg = e?.message ?? String(e);
     // Translate known action errors to agent-readable text
     if (/PRODUCT_NOT_FOUND|VARIANT_NOT_FOUND/i.test(msg)) return { ok: false, error: msg };
-    if (/NOT_HOLDER/i.test(msg)) return { ok: false, error: 'Only the order holder can cancel — they hold the money.' };
+    if (/NOT_HOLDER/i.test(msg)) return { ok: false, error: 'Only the order holder can cancel - they hold the money.' };
     if (/VARIANT_REQUIRED/i.test(msg)) return { ok: false, error: 'This product is sold by variant: pass variantId.' };
     if (/INVALID_STOCK|INVALID_TRANSITION/i.test(msg)) return { ok: false, error: msg };
     console.error(`[shopTools:${actionKey}] failed:`, e);
@@ -366,7 +366,7 @@ export const listRikmaProductsTool = createTool({
   description:
     'List the products (Matanot) of one rikma for the merchant: name, price, pricing mode, status, archived, kind, ' +
     'quantity (-1 = unlimited), lowStockAt, stockTotal, hasVariants, and each variant (sku, price, quant, active, axisKey). ' +
-    'This is the seller view used by the sales/manage tabs (moachShopProducts) — not the public catalog. Members only. ' +
+    'This is the seller view used by the sales/manage tabs (moachShopProducts) - not the public catalog. Members only. ' +
     'Call it first to see what you have on the shelf before creating, editing stock or checking orders.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma (project) id, from findUserProjectsTool.'),
@@ -634,7 +634,7 @@ export const listRikmaProductOptionsTool = createTool({
 export const listRikmaProductVariantsTool = createTool({
   id: 'listRikmaProductVariants',
   description:
-    'List the variant rows (product-variant, the SKU) of products of one rikma — price, compareAtPrice, quant (-1 unlimited), ' +
+    'List the variant rows (product-variant, the SKU) of products of one rikma - price, compareAtPrice, quant (-1 unlimited), ' +
     'active, position, sku, name, optionValues and axisKey, with productId and pics. ' +
     'This is the truth the checkout consults. Members only.',
   inputSchema: z.object({
@@ -682,10 +682,10 @@ export const listRikmaOrdersTool = createTool({
   id: 'listRikmaOrders',
   description:
     'List the paid orders the storefront reported (POST /orders, §3.3) for one rikma: ref, displayNumber, status ' +
-    '(paid/shipped/fulfilled/cancelled), oversold, total, currency, buyer (name/email/phone — sensitive), delivery ' +
+    '(paid/shipped/fulfilled/cancelled), oversold, total, currency, buyer (name/email/phone - sensitive), delivery ' +
     'preference and address, payment ref/method, holder, paidAt/shippedAt/fulfilledAt, lines (productId/variantId, ' +
     'nameSnapshot, optionLabelSnapshot, skuSnapshot, quantity, unitPrice, lineTotal) and sales. ' +
-    'Members only — buyer contact leaves the server only inside a members-only response (§5.6) and is never copied to a webhook.',
+    'Members only - buyer contact leaves the server only inside a members-only response (§5.6) and is never copied to a webhook.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma id.'),
     status: z
@@ -769,10 +769,10 @@ export const getRikmaOrderTool = createTool({
   id: 'getRikmaOrder',
   description:
     'Get one order of the rikma by its ref (`<rikmaId>:<externalId>`, as POST /orders answered). Returns the same enriched ' +
-    'order as the list, plus the holder and the note the rikma sees. Members only — buyer contact is members-only.',
+    'order as the list, plus the holder and the note the rikma sees. Members only - buyer contact is members-only.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma id.'),
-    orderRef: z.string().describe('The order ref, e.g. \"57:pi_3Q8x…\" — or an orderId (the tool tries both).')
+    orderRef: z.string().describe('The order ref, e.g. \"57:pi_3Q8x…\" - or an orderId (the tool tries both).')
   }),
   execute: async ({ projectId, orderRef }) => {
     const pid = String(projectId);
@@ -849,10 +849,10 @@ export const createRikmaProductTool = createTool({
     'where the user sees the product as a buyer will, edits it, sees what will be created in their name (also the one-member rikma that ' +
     'hosts it) and publishes it. Give the user `url` exactly as returned - do not decode, shorten or rebuild it - and never say the product ' +
     'exists before they published it. Use it for the storefront: name, description, price, stock (quant, -1 = unlimited), kindOf (total/monthly/yearly/daily/unlimited), ' +
-    'location, an uploaded cover (picId) and — on a rikma — galleryIds, categories, options and variants in the same call. ' +
-    'For a complex recipe (BOM, margin, estimated price) use createComplexMatanot in the UI — this tool is for the simple, shippable shelf item.',
+    'location, an uploaded cover (picId) and - on a rikma - galleryIds, categories, options and variants in the same call. ' +
+    'For a complex recipe (BOM, margin, estimated price) use createComplexMatanot in the UI - this tool is for the simple, shippable shelf item.',
   inputSchema: z.object({
-    name: z.string().min(1).max(120).describe('Product name — shown in the catalog and on the /gift page.'),
+    name: z.string().min(1).max(120).describe('Product name - shown in the catalog and on the /gift page.'),
     descrip: z.string().max(4000).optional().describe('Long description shown to the buyer. Raw HTML is welcome (h2, h3, p, ul, ol, li, strong, em, a, br); do NOT HTML-escape it.'),
     price: z.number().positive().describe('Fixed price in the rikma currency (or the currency code you pass).'),
     quant: z.number().optional().describe('Available quantity: a number, or -1 for unlimited (right for a service or a digital product). Omitted with projectId = 0, shown as not available; omitted without it, the user chooses on the page.'),
@@ -907,7 +907,7 @@ export const createRikmaProductTool = createTool({
       .array(z.record(z.string(), z.any()))
       .max(100)
       .optional()
-      .describe('With projectId: variants, each { optionValues: { size: "M" }, sku?, price?, quant?, active?, position?, imageIds? } — see upsertProductVariants.')
+      .describe('With projectId: variants, each { optionValues: { size: "M" }, sku?, price?, quant?, active?, position?, imageIds? } - see upsertProductVariants.')
   }),
   execute: async (input) => {
     const { name, descrip, price, quant, kindOf, pricingMode, projectId, newRikmaName, picId, location, galleryIds, categories, options, variants } = input;
@@ -953,7 +953,7 @@ export const updateRikmaProductTool = createTool({
   id: 'updateRikmaProduct',
   description:
     'Update shop-facing fields of a product: hideFromDiscovery (show/hide in the public /gift directory), and `kindOf` ' +
-    'for operational edits. More broadly this is the merchant-facing \"show/hide\" for discovery — what the sales/manage ' +
+    'for operational edits. More broadly this is the merchant-facing \"show/hide\" for discovery - what the sales/manage ' +
     'products tab does. Pricing of a rikma product is a term and belongs in editObject with rikma consent (§4.6); this tool ' +
     'says so and returns the edit URL when asked to change price on such a product. For discovery, the change applies at once.',
   inputSchema: z.object({
@@ -997,13 +997,13 @@ export const archiveRikmaProductTool = createTool({
   id: 'archiveRikmaProduct',
   description:
     'Archive (soft-delete) a personal product (origin=personal) you own. Removing a product that belongs to the rikma is ' +
-    'a consent flow (proposeObjectArchive — members approve, silence approves at restime), so for those this tool returns ' +
+    'a consent flow (proposeObjectArchive - members approve, silence approves at restime), so for those this tool returns ' +
     'the moach link instead of archiving. An archived product stays reachable at /gift/[id] for old orders and sales but ' +
-    'vanishes from /gift and the storefront catalog. Never a hard delete — history matters. Unarchiving is done in the moach.',
+    'vanishes from /gift and the storefront catalog. Never a hard delete - history matters. Unarchiving is done in the moach.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma id the product is listed in.'),
     productId: z.string().describe('Matanot id.'),
-    archived: z.boolean().describe('true = archive. false (unarchive) is not done here — the tool returns the moach link.')
+    archived: z.boolean().describe('true = archive. false (unarchive) is not done here - the tool returns the moach link.')
   }),
   execute: async ({ projectId, productId, archived }) => {
     const pid = String(projectId);
@@ -1035,7 +1035,7 @@ export const archiveRikmaProductTool = createTool({
       success: true,
       productId: mid,
       archived: true,
-      message: 'Product archived — kept for history, gone from the catalog.',
+      message: 'Product archived - kept for history, gone from the catalog.',
       manageUrl,
       url: `${SITE}/gift/${mid}`
     };
@@ -1087,8 +1087,8 @@ export const setShopStockTool = createTool({
           : unlimited
             ? 'Marked as unlimited.'
             : mode === 'add'
-              ? `Added ${value} units — now ${d?.quant}.`
-              : `Counted — now ${d?.quant}.`,
+              ? `Added ${value} units - now ${d?.quant}.`
+              : `Counted - now ${d?.quant}.`,
       manageUrl: `${SITE}/moach/${projectId}/sales/manage`
     };
   }
@@ -1098,8 +1098,8 @@ export const updateRikmaOrderStatusTool = createTool({
   id: 'updateRikmaOrderStatus',
   description:
     'Advance a paid store order to shipped, fulfilled, or cancel it as its holder. ' +
-    'Any member may mark shipped/fulfilled (getting the parcel out is the rikma’s work); cancel is holder-only — the member ' +
-    'whose till took the money — because it resets their own self-reported sales not yet in a split; sales already in a split ' +
+    'Any member may mark shipped/fulfilled (getting the parcel out is the rikma’s work); cancel is holder-only - the member ' +
+    'whose till took the money - because it resets their own self-reported sales not yet in a split; sales already in a split ' +
     'are left and the rikma is told to settle the refund. ' +
     'Idempotent (same status twice succeeds quietly); backwards transitions refuse (§3.4). On cancel, pass restock:true to put ' +
     'the items back on the shelf (default: only when the order was not yet shipped). Members only.',
@@ -1147,7 +1147,7 @@ export const updateRikmaOrderStatusTool = createTool({
         action === 'cancel'
           ? d?.alreadyCancelled
             ? 'Order already cancelled.'
-            : `Order cancelled — ${d?.refunds?.reset?.length ?? 0} self-reported sales reset; ${((d?.refunds?.afterSplit?.length ?? 0) + (d?.refunds?.notMine?.length ?? 0)) > 0 ? 'some sales were already in a split and left for the rikma to settle.' : 'all sales were outside any split and reset.'} ${d?.restocked ? 'Stock restored.' : ''}`
+            : `Order cancelled - ${d?.refunds?.reset?.length ?? 0} self-reported sales reset; ${((d?.refunds?.afterSplit?.length ?? 0) + (d?.refunds?.notMine?.length ?? 0)) > 0 ? 'some sales were already in a split and left for the rikma to settle.' : 'all sales were outside any split and reset.'} ${d?.restocked ? 'Stock restored.' : ''}`
           : d?.changed === false
             ? `Order already ${status}.`
             : `Order marked ${status}.`,
@@ -1187,7 +1187,7 @@ export const getShippingConfigTool = createTool({
     'Describe how a rikma delivers what it sells: whether shipping is set up, the currency, handling days, the lowest ' +
     'free-delivery threshold, each zone (countries, districts, cities, postal prefixes) with its methods (fee, freeOver, ' +
     'minSubtotal, ETA days, dispatch days), the pickup points, and per-product rules (which products are pickup/digital only). ' +
-    'Members only. For "how much is delivery of X to <city>?" use quoteShipping — it prices a real cart.',
+    'Members only. For "how much is delivery of X to <city>?" use quoteShipping - it prices a real cart.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma (project) id, from findUserProjectsTool.')
   }),
@@ -1229,12 +1229,12 @@ export const getShippingConfigTool = createTool({
 export const quoteShippingTool = createTool({
   id: 'quoteShipping',
   description:
-    'Price delivery of a cart from one rikma to an address — "how much is delivery to Haifa?". Give the products ' +
+    'Price delivery of a cart from one rikma to an address - "how much is delivery to Haifa?". Give the products ' +
     '(and variant when the product has variants) with quantities, and the address (city is enough inside Israel; the ' +
     'district is resolved from it). Unit prices are read from the rikma\'s own catalog, so free-delivery thresholds ' +
     'apply as at checkout. Returns every option (delivery methods, pickup points, digital, "contact the seller") with ' +
     'fee, whether it is free, how much more makes it free, ETA and next dispatch day, plus why delivery is unavailable ' +
-    '(outsideZones, noDeliveryProducts, needsAddress, weightUnknown). Members only; read-only — nothing is ordered.',
+    '(outsideZones, noDeliveryProducts, needsAddress, weightUnknown). Members only; read-only - nothing is ordered.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma (project) id, from findUserProjectsTool.'),
     items: z

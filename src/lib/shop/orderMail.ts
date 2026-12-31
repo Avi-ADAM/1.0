@@ -145,16 +145,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: true,
     hello: (n) => (n ? `שלום ${n},` : 'שלום,'),
     subject: {
-      received: '{shop} — קיבלנו את הזמנה {number}',
-      paid: '{shop} — התשלום על הזמנה {number} התקבל',
-      shipped: '{shop} — הזמנה {number} יצאה אליך',
-      tracking: '{shop} — מספר מעקב להזמנה {number}',
-      cancelled: '{shop} — הזמנה {number} בוטלה',
-      cancelledUnpaid: '{shop} — הזמנה {number} בוטלה',
-      expired: '{shop} — הזמנה {number} פגה'
+      received: '{shop} - קיבלנו את הזמנה {number}',
+      paid: '{shop} - התשלום על הזמנה {number} התקבל',
+      shipped: '{shop} - הזמנה {number} יצאה אליך',
+      tracking: '{shop} - מספר מעקב להזמנה {number}',
+      cancelled: '{shop} - הזמנה {number} בוטלה',
+      cancelledUnpaid: '{shop} - הזמנה {number} בוטלה',
+      expired: '{shop} - הזמנה {number} פגה'
     },
     intro: {
-      received: 'קיבלנו את ההזמנה שלך. התשלום עדיין לא נגבה — נחזור אליך בקרוב כדי לתאם אותו.',
+      received: 'קיבלנו את ההזמנה שלך. התשלום עדיין לא נגבה - נחזור אליך בקרוב כדי לתאם אותו.',
       paid: 'תודה! התשלום התקבל וההזמנה שלך נכנסה לטיפול.',
       shipped: 'ההזמנה שלך נשלחה והיא בדרך אליך.',
       tracking: 'הוספנו מספר מעקב למשלוח שלך.',
@@ -177,7 +177,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: 'זמן אספקה משוער',
     days: (n) => (n === 1 ? 'יום אחד' : `${n} ימים`),
     daysUnit: 'ימים',
-    digital: 'מוצר דיגיטלי — אין משלוח.',
+    digital: 'מוצר דיגיטלי - אין משלוח.',
     arrange: 'נתאם איתך את המסירה.',
     arrangeWhatsapp: 'לתיאום בוואטסאפ',
     arrangeWhatsappText: 'שלום, לגבי הזמנה {number}',
@@ -196,16 +196,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: false,
     hello: (n) => (n ? `Hi ${n},` : 'Hello,'),
     subject: {
-      received: '{shop} — we got your order {number}',
-      paid: '{shop} — payment received for order {number}',
-      shipped: '{shop} — your order {number} is on its way',
-      tracking: '{shop} — tracking number for order {number}',
-      cancelled: '{shop} — order {number} was cancelled',
-      cancelledUnpaid: '{shop} — order {number} was cancelled',
-      expired: '{shop} — order {number} expired'
+      received: '{shop} - we got your order {number}',
+      paid: '{shop} - payment received for order {number}',
+      shipped: '{shop} - your order {number} is on its way',
+      tracking: '{shop} - tracking number for order {number}',
+      cancelled: '{shop} - order {number} was cancelled',
+      cancelledUnpaid: '{shop} - order {number} was cancelled',
+      expired: '{shop} - order {number} expired'
     },
     intro: {
-      received: "We've received your order. You haven't been charged yet — we'll be in touch soon to arrange payment.",
+      received: "We've received your order. You haven't been charged yet - we'll be in touch soon to arrange payment.",
       paid: 'Thank you! Your payment was received and your order is being handled.',
       shipped: 'Your order has shipped and is on its way to you.',
       tracking: "We've added a tracking number to your shipment.",
@@ -228,7 +228,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: 'Estimated delivery',
     days: (n) => (n === 1 ? '1 day' : `${n} days`),
     daysUnit: 'days',
-    digital: 'Digital product — nothing is shipped.',
+    digital: 'Digital product - nothing is shipped.',
     arrange: "We'll arrange the handover with you.",
     arrangeWhatsapp: 'Arrange on WhatsApp',
     arrangeWhatsappText: 'Hi, about order {number}',
@@ -247,16 +247,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: true,
     hello: (n) => (n ? `مرحبًا ${n}،` : 'مرحبًا،'),
     subject: {
-      received: '{shop} — استلمنا طلبك {number}',
-      paid: '{shop} — تم استلام الدفع للطلب {number}',
-      shipped: '{shop} — طلبك {number} في الطريق إليك',
-      tracking: '{shop} — رقم تتبّع الطلب {number}',
-      cancelled: '{shop} — تم إلغاء الطلب {number}',
-      cancelledUnpaid: '{shop} — تم إلغاء الطلب {number}',
-      expired: '{shop} — انتهت صلاحية الطلب {number}'
+      received: '{shop} - استلمنا طلبك {number}',
+      paid: '{shop} - تم استلام الدفع للطلب {number}',
+      shipped: '{shop} - طلبك {number} في الطريق إليك',
+      tracking: '{shop} - رقم تتبّع الطلب {number}',
+      cancelled: '{shop} - تم إلغاء الطلب {number}',
+      cancelledUnpaid: '{shop} - تم إلغاء الطلب {number}',
+      expired: '{shop} - انتهت صلاحية الطلب {number}'
     },
     intro: {
-      received: 'استلمنا طلبك. لم يتم سحب أي مبلغ بعد — سنتواصل معك قريبًا لترتيب الدفع.',
+      received: 'استلمنا طلبك. لم يتم سحب أي مبلغ بعد - سنتواصل معك قريبًا لترتيب الدفع.',
       paid: 'شكرًا لك! تم استلام الدفع وطلبك قيد المعالجة.',
       shipped: 'تم شحن طلبك وهو في الطريق إليك.',
       tracking: 'أضفنا رقم تتبّع لشحنتك.',
@@ -279,7 +279,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: 'مدة التوصيل المتوقعة',
     days: (n) => (n === 1 ? 'يوم واحد' : n === 2 ? 'يومان' : n <= 10 ? `${n} أيام` : `${n} يومًا`),
     daysUnit: 'أيام',
-    digital: 'منتج رقمي — لا يوجد شحن.',
+    digital: 'منتج رقمي - لا يوجد شحن.',
     arrange: 'سننسّق معك التسليم.',
     arrangeWhatsapp: 'التنسيق عبر واتساب',
     arrangeWhatsappText: 'مرحبًا، بخصوص الطلب {number}',
@@ -298,16 +298,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: false,
     hello: (n) => (n ? `Здравствуйте, ${n}!` : 'Здравствуйте!'),
     subject: {
-      received: '{shop} — мы получили ваш заказ {number}',
-      paid: '{shop} — оплата заказа {number} получена',
-      shipped: '{shop} — заказ {number} отправлен',
-      tracking: '{shop} — трек-номер заказа {number}',
-      cancelled: '{shop} — заказ {number} отменён',
-      cancelledUnpaid: '{shop} — заказ {number} отменён',
-      expired: '{shop} — срок заказа {number} истёк'
+      received: '{shop} - мы получили ваш заказ {number}',
+      paid: '{shop} - оплата заказа {number} получена',
+      shipped: '{shop} - заказ {number} отправлен',
+      tracking: '{shop} - трек-номер заказа {number}',
+      cancelled: '{shop} - заказ {number} отменён',
+      cancelledUnpaid: '{shop} - заказ {number} отменён',
+      expired: '{shop} - срок заказа {number} истёк'
     },
     intro: {
-      received: 'Мы получили ваш заказ. Оплата пока не списана — скоро свяжемся с вами, чтобы её согласовать.',
+      received: 'Мы получили ваш заказ. Оплата пока не списана - скоро свяжемся с вами, чтобы её согласовать.',
       paid: 'Спасибо! Оплата получена, заказ принят в работу.',
       shipped: 'Ваш заказ отправлен и уже в пути.',
       tracking: 'Мы добавили трек-номер к вашей посылке.',
@@ -330,7 +330,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: 'Ориентировочный срок доставки',
     days: (n) => `${n} дн.`,
     daysUnit: 'дн.',
-    digital: 'Цифровой товар — доставка не требуется.',
+    digital: 'Цифровой товар - доставка не требуется.',
     arrange: 'Мы согласуем с вами передачу заказа.',
     arrangeWhatsapp: 'Договориться в WhatsApp',
     arrangeWhatsappText: 'Здравствуйте, по поводу заказа {number}',
@@ -349,13 +349,13 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: false,
     hello: (n) => (n ? `Hola, ${n}:` : 'Hola:'),
     subject: {
-      received: '{shop} — hemos recibido tu pedido {number}',
-      paid: '{shop} — pago recibido del pedido {number}',
-      shipped: '{shop} — tu pedido {number} va en camino',
-      tracking: '{shop} — número de seguimiento del pedido {number}',
-      cancelled: '{shop} — pedido {number} cancelado',
-      cancelledUnpaid: '{shop} — pedido {number} cancelado',
-      expired: '{shop} — el pedido {number} venció'
+      received: '{shop} - hemos recibido tu pedido {number}',
+      paid: '{shop} - pago recibido del pedido {number}',
+      shipped: '{shop} - tu pedido {number} va en camino',
+      tracking: '{shop} - número de seguimiento del pedido {number}',
+      cancelled: '{shop} - pedido {number} cancelado',
+      cancelledUnpaid: '{shop} - pedido {number} cancelado',
+      expired: '{shop} - el pedido {number} venció'
     },
     intro: {
       received: 'Hemos recibido tu pedido. Todavía no se ha cobrado nada: te contactaremos pronto para acordar el pago.',
@@ -400,16 +400,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: false,
     hello: (n) => (n ? `Bonjour ${n},` : 'Bonjour,'),
     subject: {
-      received: '{shop} — nous avons reçu votre commande {number}',
-      paid: '{shop} — paiement reçu pour la commande {number}',
-      shipped: '{shop} — votre commande {number} est en route',
-      tracking: '{shop} — numéro de suivi de la commande {number}',
-      cancelled: '{shop} — la commande {number} a été annulée',
-      cancelledUnpaid: '{shop} — la commande {number} a été annulée',
-      expired: '{shop} — la commande {number} a expiré'
+      received: '{shop} - nous avons reçu votre commande {number}',
+      paid: '{shop} - paiement reçu pour la commande {number}',
+      shipped: '{shop} - votre commande {number} est en route',
+      tracking: '{shop} - numéro de suivi de la commande {number}',
+      cancelled: '{shop} - la commande {number} a été annulée',
+      cancelledUnpaid: '{shop} - la commande {number} a été annulée',
+      expired: '{shop} - la commande {number} a expiré'
     },
     intro: {
-      received: 'Nous avons reçu votre commande. Vous n’avez pas encore été débité — nous vous contacterons bientôt pour organiser le paiement.',
+      received: 'Nous avons reçu votre commande. Vous n’avez pas encore été débité - nous vous contacterons bientôt pour organiser le paiement.',
       paid: 'Merci ! Votre paiement a été reçu et votre commande est en cours de traitement.',
       shipped: 'Votre commande a été expédiée et est en route vers vous.',
       tracking: 'Nous avons ajouté un numéro de suivi à votre envoi.',
@@ -432,7 +432,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: 'Livraison estimée',
     days: (n) => (n === 1 ? '1 jour' : `${n} jours`),
     daysUnit: 'jours',
-    digital: 'Produit numérique — rien n’est expédié.',
+    digital: 'Produit numérique - rien n’est expédié.',
     arrange: 'Nous organiserons la remise avec vous.',
     arrangeWhatsapp: 'Organiser sur WhatsApp',
     arrangeWhatsappText: 'Bonjour, au sujet de la commande {number}',
@@ -451,16 +451,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: false,
     hello: (n) => (n ? `${n}，您好！` : '您好！'),
     subject: {
-      received: '{shop} — 我们已收到您的订单 {number}',
-      paid: '{shop} — 订单 {number} 已收到付款',
-      shipped: '{shop} — 订单 {number} 已发货',
-      tracking: '{shop} — 订单 {number} 的物流单号',
-      cancelled: '{shop} — 订单 {number} 已取消',
-      cancelledUnpaid: '{shop} — 订单 {number} 已取消',
-      expired: '{shop} — 订单 {number} 已过期'
+      received: '{shop} - 我们已收到您的订单 {number}',
+      paid: '{shop} - 订单 {number} 已收到付款',
+      shipped: '{shop} - 订单 {number} 已发货',
+      tracking: '{shop} - 订单 {number} 的物流单号',
+      cancelled: '{shop} - 订单 {number} 已取消',
+      cancelledUnpaid: '{shop} - 订单 {number} 已取消',
+      expired: '{shop} - 订单 {number} 已过期'
     },
     intro: {
-      received: '我们已收到您的订单。目前尚未扣款——我们会尽快联系您商定付款方式。',
+      received: '我们已收到您的订单。目前尚未扣款 - 我们会尽快联系您商定付款方式。',
       paid: '谢谢！我们已收到付款，您的订单正在准备中。',
       shipped: '您的订单已发货，正在路上。',
       tracking: '我们已为您的包裹添加物流单号。',
@@ -483,7 +483,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: '预计送达时间',
     days: (n) => `${n} 天`,
     daysUnit: '天',
-    digital: '数字商品——无需配送。',
+    digital: '数字商品 - 无需配送。',
     arrange: '我们会与您商定交付方式。',
     arrangeWhatsapp: '通过 WhatsApp 联系',
     arrangeWhatsappText: '您好，关于订单 {number}',
@@ -502,16 +502,16 @@ const COPY: Record<MailLocale, Copy> = {
     rtl: false,
     hello: (n) => (n ? `नमस्ते ${n},` : 'नमस्ते,'),
     subject: {
-      received: '{shop} — हमें आपका ऑर्डर {number} मिल गया है',
-      paid: '{shop} — ऑर्डर {number} का भुगतान मिल गया',
-      shipped: '{shop} — आपका ऑर्डर {number} रास्ते में है',
-      tracking: '{shop} — ऑर्डर {number} का ट्रैकिंग नंबर',
-      cancelled: '{shop} — ऑर्डर {number} रद्द कर दिया गया',
-      cancelledUnpaid: '{shop} — ऑर्डर {number} रद्द कर दिया गया',
-      expired: '{shop} — ऑर्डर {number} की अवधि समाप्त हो गई'
+      received: '{shop} - हमें आपका ऑर्डर {number} मिल गया है',
+      paid: '{shop} - ऑर्डर {number} का भुगतान मिल गया',
+      shipped: '{shop} - आपका ऑर्डर {number} रास्ते में है',
+      tracking: '{shop} - ऑर्डर {number} का ट्रैकिंग नंबर',
+      cancelled: '{shop} - ऑर्डर {number} रद्द कर दिया गया',
+      cancelledUnpaid: '{shop} - ऑर्डर {number} रद्द कर दिया गया',
+      expired: '{shop} - ऑर्डर {number} की अवधि समाप्त हो गई'
     },
     intro: {
-      received: 'हमें आपका ऑर्डर मिल गया है। अभी तक आपसे कोई शुल्क नहीं लिया गया है — भुगतान तय करने के लिए हम जल्द ही आपसे संपर्क करेंगे।',
+      received: 'हमें आपका ऑर्डर मिल गया है। अभी तक आपसे कोई शुल्क नहीं लिया गया है - भुगतान तय करने के लिए हम जल्द ही आपसे संपर्क करेंगे।',
       paid: 'धन्यवाद! आपका भुगतान मिल गया है और आपका ऑर्डर तैयार किया जा रहा है।',
       shipped: 'आपका ऑर्डर भेज दिया गया है और आपकी ओर आ रहा है।',
       tracking: 'हमने आपके शिपमेंट में एक ट्रैकिंग नंबर जोड़ दिया है।',
@@ -534,7 +534,7 @@ const COPY: Record<MailLocale, Copy> = {
     eta: 'अनुमानित डिलीवरी',
     days: (n) => (n === 1 ? '1 दिन' : `${n} दिन`),
     daysUnit: 'दिन',
-    digital: 'डिजिटल उत्पाद — कुछ भेजा नहीं जाएगा।',
+    digital: 'डिजिटल उत्पाद - कुछ भेजा नहीं जाएगा।',
     arrange: 'हम आपके साथ सौंपने का तरीका तय करेंगे।',
     arrangeWhatsapp: 'WhatsApp पर तय करें',
     arrangeWhatsappText: 'नमस्ते, ऑर्डर {number} के बारे में',
@@ -744,7 +744,7 @@ export function buildOrderMail(input: OrderMailInput): BuiltOrderMail {
   const out: string[] = [hello, '', c.intro[input.kind]];
   if (showDelay) out.push(c.delay);
   out.push('', `${c.orderNumber}: ${number}`, '', `${c.items}:`);
-  for (const it of items) out.push(`- ${it.name} × ${it.qty}${it.sum ? ` — ${it.sum}` : ''}`);
+  for (const it of items) out.push(`- ${it.name} × ${it.qty}${it.sum ? ` - ${it.sum}` : ''}`);
   if (total) out.push(`${c.total}: ${total}`);
   if (delivery.length) {
     out.push('', `${c.delivery}:`);

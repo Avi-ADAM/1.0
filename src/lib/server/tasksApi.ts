@@ -69,7 +69,7 @@ export function validateTasksPayload(body: any): ValidationResult {
     return {
       ok: false,
       status: 400,
-      message: `externalId may not start with "${GITHUB_EXTERNAL_PREFIX}" — that prefix is reserved for tasks opened from GitHub issues`
+      message: `externalId may not start with "${GITHUB_EXTERNAL_PREFIX}" - that prefix is reserved for tasks opened from GitHub issues`
     };
   }
 
@@ -97,7 +97,7 @@ export function validateTasksPayload(body: any): ValidationResult {
     return {
       ok: false,
       status: 400,
-      message: 'Send either assignedUserId or roleIds, not both — a task goes to a person or to a role'
+      message: 'Send either assignedUserId or roleIds, not both - a task goes to a person or to a role'
     };
   }
 

@@ -50,7 +50,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
 export const exportLeadContactsConfig: ActionConfig = {
   key: 'exportLeadContacts',
-  description: "The rikma's lead contact details for a CSV — every export is written in each lead's log",
+  description: "The rikma's lead contact details for a CSV - every export is written in each lead's log",
   graphqlOperation: handler,
 
   paramSchema: {

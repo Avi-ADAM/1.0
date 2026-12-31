@@ -222,7 +222,7 @@ const signHandler: ActionExecutionHandler = async (params, context, { notifier }
 
   const { round, signed } = standingOf(decision);
   if (params.expectRound != null && Number(params.expectRound) !== round.ordern) {
-    throw new ActionError('ROUND_MOVED', 'A new version was put on the table — read it before signing');
+    throw new ActionError('ROUND_MOVED', 'A new version was put on the table - read it before signing');
   }
   if (signed.includes(userId)) throw new ActionError('VALIDATION_FAILED', 'You already signed the version on the table');
 
@@ -339,8 +339,8 @@ const counterHandler: ActionExecutionHandler = async (params, context, { notifie
     decision.decisionId,
     { he: 'הוצע נוסח אחר לשותפות בין הרקמות', en: 'A different version of the rikma partnership was proposed' },
     {
-      he: `${viaName ? `מ-${viaName}: ` : ''}"${terms.name}" — סבב חדש לכולם, והשעון התחיל מחדש.`,
-      en: `${viaName ? `From ${viaName}: ` : ''}"${terms.name}" — a new round for everyone, and the clock restarted.`
+      he: `${viaName ? `מ-${viaName}: ` : ''}"${terms.name}" - סבב חדש לכולם, והשעון התחיל מחדש.`,
+      en: `${viaName ? `From ${viaName}: ` : ''}"${terms.name}" - a new round for everyone, and the clock restarted.`
     },
     'consent'
   );

@@ -219,7 +219,7 @@ export const updateTosplitProposalConfig: ActionConfig = {
       type: 'array',
       required: true,
       validate: (v: unknown) => Array.isArray(v) && v.length > 0,
-      description: 'Who earned what — the hervachti component list'
+      description: 'Who earned what - the hervachti component list'
     },
     newSaleIds: { type: 'array', required: false, description: 'Sales not yet in any split, to add to this one' },
     siteShare: {

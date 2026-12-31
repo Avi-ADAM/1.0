@@ -98,7 +98,7 @@ export function classifyIssueEvent(payload: any): IssueIntent {
     return { type: 'issueTask', issue };
   }
 
-  return { type: 'ignored', reason: `issues.${action} — only issues labelled ${ISSUE_TASK_LABEL} become tasks` };
+  return { type: 'ignored', reason: `issues.${action} - only issues labelled ${ISSUE_TASK_LABEL} become tasks` };
 }
 
 /** The member the task is recorded as coming from, or `null` when there is none. */

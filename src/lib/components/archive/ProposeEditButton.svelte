@@ -219,7 +219,7 @@
                 class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
               />
               <span class="text-xs text-gray-400">
-                {$t('archive.nego.was', { value: shiftCommitment?.min == null ? '—' : String(shiftCommitment.min) })}
+                {$t('archive.nego.was', { value: shiftCommitment?.min == null ? '-' : String(shiftCommitment.min) })}
               </span>
             </label>
             <label class="block">
@@ -232,7 +232,7 @@
                 class="mt-1 w-full rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 p-2"
               />
               <span class="text-xs text-gray-400">
-                {$t('archive.nego.was', { value: shiftCommitment?.max == null ? '—' : String(shiftCommitment.max) })}
+                {$t('archive.nego.was', { value: shiftCommitment?.max == null ? '-' : String(shiftCommitment.max) })}
               </span>
             </label>
           </div>

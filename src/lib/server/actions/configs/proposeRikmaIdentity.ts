@@ -151,9 +151,9 @@ export const proposeRikmaIdentityConfig: ActionConfig = {
         ar: 'اقتراح لعنوان الريكما أو مظهرها'
       },
       body: {
-        he: 'אחד החברים הציע לשנות את הכתובת או את מראה הדף הציבורי — אפשר לראות ולאשר בלב',
-        en: 'A member proposed a new address or look for the public page — see it and approve in your heart',
-        ar: 'اقترح أحد الأعضاء عنوانًا أو مظهرًا جديدًا للصفحة العامة — شاهده ووافق عليه في القلب'
+        he: 'אחד החברים הציע לשנות את הכתובת או את מראה הדף הציבורי - אפשר לראות ולאשר בלב',
+        en: 'A member proposed a new address or look for the public page - see it and approve in your heart',
+        ar: 'اقترح أحد الأعضاء عنوانًا أو مظهرًا جديدًا للصفحة العامة - شاهده ووافق عليه في القلب'
       }
     },
     // Opening a proposal asks every other member; applied directly (a rikma of

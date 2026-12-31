@@ -197,7 +197,7 @@ export function assertStandingRound(expectRound: unknown, L: number): void {
   if (!Number.isFinite(expected) || expected === L) return;
   throw new ActionError(
     'ROUND_MOVED',
-    'The terms changed while you were looking at them — reload to see the version now on the table',
+    'The terms changed while you were looking at them - reload to see the version now on the table',
     { expected, standing: L }
   );
 }

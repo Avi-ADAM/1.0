@@ -113,7 +113,7 @@
     const seen = new Map();
     for (const p of payments) {
       if (p.recipientId && !seen.has(String(p.recipientId))) {
-        seen.set(String(p.recipientId), { id: String(p.recipientId), name: p.recipientName || '—' });
+        seen.set(String(p.recipientId), { id: String(p.recipientId), name: p.recipientName || '-' });
       }
     }
     return Array.from(seen.values());

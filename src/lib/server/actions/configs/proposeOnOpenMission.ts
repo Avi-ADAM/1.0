@@ -157,7 +157,7 @@ export const proposeOnOpenMissionConfig: ActionConfig = {
 
   paramSchema: {
     openMissionId: { type: 'string', required: true, description: 'ID of the open mission' },
-    projectId: { type: 'string', required: false, description: 'Project (rikma) ID — omitted for a mission a wish published to the community (no rikma)' },
+    projectId: { type: 'string', required: false, description: 'Project (rikma) ID - omitted for a mission a wish published to the community (no rikma)' },
     newValues: {
       type: 'object',
       required: false,
@@ -172,7 +172,7 @@ export const proposeOnOpenMissionConfig: ActionConfig = {
     acceptedRuleIds: {
       type: 'array',
       required: false,
-      description: 'The role automation rules the page showed with the terms — applying agrees to them'
+      description: 'The role automation rules the page showed with the terms - applying agrees to them'
     },
   },
 

@@ -29,7 +29,7 @@ export async function WishProposal(id: string | number, taid: string | number, f
         await armProposalClock(strapiClient as any, { jwt: adminToken(), fetch }, { proposalId, ratsonId: '', at });
       }
     });
-    console.log(`[timegrama/wishProposal] proposal ${id} (clock #${taid}) — ${outcome}`);
+    console.log(`[timegrama/wishProposal] proposal ${id} (clock #${taid}) - ${outcome}`);
   } catch (e) {
     // The clock stays open: the next run tries again rather than losing the proposal.
     console.error(`[timegrama/wishProposal] proposal ${id} failed:`, e);

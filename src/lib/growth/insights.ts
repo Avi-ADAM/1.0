@@ -144,7 +144,7 @@ export interface CoverageCell {
   active: number;
 }
 
-const UNKNOWN = '—';
+const UNKNOWN = '-';
 
 export function coverage(rows: ProspectSummary[]): CoverageCell[] {
   const m = new Map<string, CoverageCell>();

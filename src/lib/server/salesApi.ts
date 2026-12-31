@@ -107,7 +107,7 @@ export function validateSalesPayload(body: any): ValidationResult {
 }
 
 /** What a bad customerRef is told — the body, the PATCH and the query share it. */
-export const CUSTOMER_REF_RULE = `customerRef must be at most ${MAX_CUSTOMER_REF} characters of letters, digits and . _ : @ - — your own id for the customer, not their email or phone`;
+export const CUSTOMER_REF_RULE = `customerRef must be at most ${MAX_CUSTOMER_REF} characters of letters, digits and . _ : @ - - your own id for the customer, not their email or phone`;
 
 /**
  * Map a validated payload onto the exact params the shared `createSale` action

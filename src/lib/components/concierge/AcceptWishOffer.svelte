@@ -228,9 +228,9 @@
         <div class="ofr-neg-log">
           {#each negotiation.counters as c (c.round)}
             <p>
-              ⇄ {c.amount ?? '—'}{item.kind === 'mission' ? ` ${$tr('deals.acceptOffer.hours')}` : ' ×'}
-              · {#if c.price != null}<Money amount={c.price} {currency} />{:else}—{/if}
-              {#if c.note}— {c.note}{/if}
+              ⇄ {c.amount ?? '-'}{item.kind === 'mission' ? ` ${$tr('deals.acceptOffer.hours')}` : ' ×'}
+              · {#if c.price != null}<Money amount={c.price} {currency} />{:else}-{/if}
+              {#if c.note}- {c.note}{/if}
             </p>
           {/each}
         </div>

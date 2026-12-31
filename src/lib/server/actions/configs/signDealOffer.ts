@@ -135,7 +135,7 @@ export const signDealOfferConfig: ActionConfig = {
         ar: 'وقّعت الزبونة على جزء من الصفقة'
       },
       body: {
-        he: 'הלקוחה אישרה מועמדות לחלק פתוח בעסקה שלה. כשכולם חתמו — המשימה נרשמת והעסקה גדלה בהתאם.',
+        he: 'הלקוחה אישרה מועמדות לחלק פתוח בעסקה שלה. כשכולם חתמו - המשימה נרשמת והעסקה גדלה בהתאם.',
         en: 'The customer approved a candidacy for an open part of her deal. Once everyone has signed, it is registered and the deal grows accordingly.',
         ar: 'وافقت الزبونة على ترشيح لجزء مفتوح من صفقتها. حين يوقّع الجميع يُسجَّل وتكبر الصفقة وفق ذلك.'
       }

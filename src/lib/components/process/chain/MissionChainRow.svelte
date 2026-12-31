@@ -133,7 +133,7 @@
     chain?.pendm?.attributes?.name ??
       chain?.openMission?.attributes?.name ??
       chain?.mesimabetahalich?.attributes?.name ??
-      `#${chain?.id ?? '—'}`
+      `#${chain?.id ?? '-'}`
   );
 
   // ---------------------------------------------------------------------------

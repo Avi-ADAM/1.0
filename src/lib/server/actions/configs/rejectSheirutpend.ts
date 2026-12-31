@@ -42,7 +42,7 @@ const rejectHandler: ActionExecutionHandler = async (params, context, { strapi }
 export const rejectSheirutpendConfig: ActionConfig = {
     key: 'rejectSheirutpend',
     description:
-        'Decline a product request — only while no member of the rikma has backed it (a yes or a quote). After that it is answered with another version (quoteSheirutpend).',
+        'Decline a product request - only while no member of the rikma has backed it (a yes or a quote). After that it is answered with another version (quoteSheirutpend).',
     graphqlOperation: rejectHandler,
 
     paramSchema: {

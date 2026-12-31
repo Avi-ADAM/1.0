@@ -54,7 +54,7 @@
         `mutation { updateTimegrama(id: ${taid}, data: { done: true }) { data { id } } }`,
         env.ADMINMONTHER
       );
-      console.log(`[timegrama/maap] closed #${taid} — ${why}`);
+      console.log(`[timegrama/maap] closed #${taid} - ${why}`);
     } catch (e) {
       console.error('[timegrama/maap] markDone failed:', e);
     }
@@ -128,7 +128,7 @@
         );
         return markDone(
           taid,
-          `maap ${id}: the responsible member has not signed — cycle left open`
+          `maap ${id}: the responsible member has not signed - cycle left open`
         );
       }
 

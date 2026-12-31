@@ -50,7 +50,7 @@ export async function signStipend(
   const order = standingOrder(decision);
   const already = signedIdsOn(decision, order);
   if (already.includes(String(userId))) {
-    throw new Error('You already signed the version on the table — waiting for the other side');
+    throw new Error('You already signed the version on the table - waiting for the other side');
   }
 
   const vots: Vot[] = [

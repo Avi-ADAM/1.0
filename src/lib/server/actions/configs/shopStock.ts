@@ -102,7 +102,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 export const setShopStockConfig: ActionConfig = {
   key: 'setShopStock',
   description:
-    "Update a product's or variant's stock (any rikma member): `set` the counted number, or `add` a delivery; `unlimited` switches counting off. Operational — applies at once; prices are not touched.",
+    "Update a product's or variant's stock (any rikma member): `set` the counted number, or `add` a delivery; `unlimited` switches counting off. Operational - applies at once; prices are not touched.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },

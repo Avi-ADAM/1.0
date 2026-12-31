@@ -34,7 +34,7 @@
     "riseWarn": "Le participant n° {{count}} fait monter le prix pour tout le monde. Pensez à fixer le maximum à la limite d’un palier.",
     "ceilingShown": "Le plafond que verront ceux qui rejoignent",
     "consentTitle": "Le prix a dépassé le plafond que vous avez vu en rejoignant",
-    "consentBody": "Pour rester, confirmez avant le {{date}}. Sans oui de votre part, vous partez — sans être débité, avec un remboursement complet.",
+    "consentBody": "Pour rester, confirmez avant le {{date}}. Sans oui de votre part, vous partez - sans être débité, avec un remboursement complet.",
     "consentNewCeiling": "Le plafond à partir de maintenant",
     "stay": "Oui, je reste",
     "notForMe": "Le prix ne me convient pas"

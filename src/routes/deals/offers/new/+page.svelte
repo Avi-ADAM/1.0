@@ -190,7 +190,7 @@
 
       <p class="oc-total">
         <span>{$t('directOffer.compose.total')}</span>
-        <b>{#if total != null}<Money amount={total} />{:else}—{/if}</b>
+        <b>{#if total != null}<Money amount={total} />{:else}-{/if}</b>
       </p>
     </fieldset>
 

@@ -34,7 +34,7 @@
     "riseWarn": "Participant {{count}} raises the price for everyone. Consider setting the maximum at a step boundary.",
     "ceilingShown": "The ceiling joiners will see",
     "consentTitle": "The price passed the ceiling you saw when you joined",
-    "consentBody": "To stay, confirm by {{date}}. Without a yes you leave — not charged, with a full refund.",
+    "consentBody": "To stay, confirm by {{date}}. Without a yes you leave - not charged, with a full refund.",
     "consentNewCeiling": "The ceiling from now on",
     "stay": "Yes, I stay",
     "notForMe": "The price doesn't suit me"

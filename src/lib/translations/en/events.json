@@ -19,8 +19,8 @@
     "noShow": "Didn't come"
   },
   "page": {
-    "previewDraft": "Draft — only the rikma's members see this page",
-    "previewProposed": "Awaiting the rikma's approval — only its members see this page",
+    "previewDraft": "Draft - only the rikma's members see this page",
+    "previewProposed": "Awaiting the rikma's approval - only its members see this page",
     "previewNoRegister": "Registration opens once the page is published",
     "minutes": "{{count; 1:{{count}} minute; default:{{count}} minutes;}}",
     "minutesShort": "{{count}} min",
@@ -37,7 +37,7 @@
     "noDateBody": "Leave your details and we'll write when the next date opens.",
     "yourTime": "Your time: {{time}}",
     "seatsLeft": "{{count; 1:{{count}} seat; default:{{count}} seats;}} left",
-    "fullWaitlist": "Full — you can join the waiting list",
+    "fullWaitlist": "Full - you can join the waiting list",
     "faq": "Questions"
   },
   "form": {
@@ -56,7 +56,7 @@
     "consent": "Please agree to keeping your details, so we can send you the link",
     "answer": "One of the questions still needs an answer",
     "session": "Please pick a date",
-    "sessionClosed": "Registration for this date has closed — pick another one",
+    "sessionClosed": "Registration for this date has closed - pick another one",
     "notFound": "Event not found",
     "rateLimited": "Too many attempts. Try again in a few minutes",
     "error": "Something went wrong. Try again"
@@ -65,11 +65,11 @@
     "title": "My registration",
     "doneTitle": "You're registered!",
     "waitlistTitle": "You're on the waiting list",
-    "doneBody": "We emailed you a confirmation. Keep this page — it's how you get in on the day.",
+    "doneBody": "We emailed you a confirmation. Keep this page - it's how you get in on the day.",
     "hello": "Hi {{name}}",
     "when": "When",
     "opensAt": "The way in opens here 15 minutes before the start ({{when}})",
-    "notYet": "Not yet — the button appears here when the way in opens",
+    "notYet": "Not yet - the button appears here when the way in opens",
     "join": "Join the event",
     "roomNotReady": "The room isn't ready yet. Try again in a moment",
     "ended": "The event has ended. Thanks for being with us!",
@@ -88,7 +88,7 @@
     "cancelSure": "Cancel your registration?",
     "cancelYes": "Yes, cancel",
     "cancelNo": "No",
-    "signedUp": "You've already joined 1lev1 — great!",
+    "signedUp": "You've already joined 1lev1 - great!",
     "continueOnboard": "Continue setting up"
   },
   "moach": {
@@ -138,7 +138,7 @@
     "cancelSession": "Cancel this date",
     "addSession": "Date",
     "form": "Registration form",
-    "formHint": "Name, email and phone are always on the form. You can add up to 5 questions — every question costs sign-ups, so only what you really need.",
+    "formHint": "Name, email and phone are always on the form. You can add up to 5 questions - every question costs sign-ups, so only what you really need.",
     "question": "Question",
     "options": "Options, one per line",
     "typeText": "Text",
@@ -153,7 +153,7 @@
     "faqA": "Answer",
     "addFaq": "Question",
     "afterUrl": "The next step after the event",
-    "afterUrlHint": "A link shown to participants during and after the event — e.g. /hascama to join 1lev1",
+    "afterUrlHint": "A link shown to participants during and after the event - e.g. /hascama to join 1lev1",
     "beforePublish": "Before publishing:",
     "publishProblem": {
       "noFutureSession": "At least one future date is needed",
@@ -176,7 +176,7 @@
     "saved": "Saved",
     "saveFailed": "Saving failed",
     "slugTaken": "Another event of the rikma already uses this address",
-    "underProposal": "The event is awaiting the rikma's approval — it can't be edited until the decision closes",
+    "underProposal": "The event is awaiting the rikma's approval - it can't be edited until the decision closes",
     "notReady": "The event isn't ready to publish yet",
     "roomNotOpened": "Saved, but the meeting room didn't open. Try saving again",
     "publish": "Publish",
@@ -192,12 +192,12 @@
     "regStatus": "Status",
     "answers": "Answers",
     "changeNotifies": "People registered for this date: changing the time or cancelling emails them an updated calendar entry.",
-    "sessionHasRegistrations": "A date with registrations can't be deleted — cancel it instead, and they'll be told."
+    "sessionHasRegistrations": "A date with registrations can't be deleted - cancel it instead, and they'll be told."
   },
   "live": {
     "open": "Live screen",
     "title": "Live screen",
-    "intro": "Who is in the room, who opened an account and who finished — so you can call on whoever is stuck by name.",
+    "intro": "Who is in the room, who opened an account and who finished - so you can call on whoever is stuck by name.",
     "noSession": "This event has no date.",
     "updated": "Updated {{time}}",
     "registered": "Registered",

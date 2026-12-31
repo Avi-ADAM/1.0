@@ -43,7 +43,7 @@
   function priceText(p: ShopProductRow): string {
     if (p.pricingMode && p.pricingMode !== 'fixed' && p.price === null) return $t('shop.products.priceQuote');
     const r = priceRangeOfRow(p);
-    if (!r) return '—';
+    if (!r) return '-';
     return r.min === r.max ? fmtMoney(r.min) : $t('shop.products.priceFrom', { price: fmtMoney(r.min) });
   }
 

@@ -148,7 +148,7 @@ export async function GET({ fetch, url, request }) {
   // `?dry=1` walks the whole run and logs every write it would make, touching
   // nothing and mailing nobody.
   const dry = ['1', 'true', 'yes'].includes((url?.searchParams?.get('dry') ?? '').toLowerCase());
-  console.log(dry ? 'monthi api called (DRY RUN — nothing will be written)' : 'monthi api called');
+  console.log(dry ? 'monthi api called (DRY RUN - nothing will be written)' : 'monthi api called');
   suc = [];
   /** Missions deliberately left alone this run, with the reason. */
   const skipped = [];
@@ -215,7 +215,7 @@ export async function GET({ fetch, url, request }) {
         );
         if (staleOpen.length) {
           console.error(
-            '[monthi] mission ' + id + ' "' + at.name + '" SKIPPED — ' + staleOpen.length +
+            '[monthi] mission ' + id + ' "' + at.name + '" SKIPPED - ' + staleOpen.length +
               ' interval(s) left open in a month that has already ended (' +
               staleOpen.map((s) => s.start).join(', ') + '). Close them, then re-run.'
           );
@@ -232,7 +232,7 @@ export async function GET({ fetch, url, request }) {
         if (orphaned.length) {
           console.warn(
             '[monthi] mission ' + id + ' "' + at.name + '" has an interval open on a stopped timer (' +
-              orphaned.map((t) => t.id).join(', ') + ') — it will corrupt this month once the month turns.'
+              orphaned.map((t) => t.id).join(', ') + ') - it will corrupt this month once the month turns.'
           );
         }
 
@@ -296,7 +296,7 @@ export async function GET({ fetch, url, request }) {
         const gapNote =
           hasTimers && Math.abs(counterGap) > 0.01
             ? ' (the counter was ' + (counterGap > 0 ? 'ahead of' : 'behind') + ' the timers by ' +
-              Math.abs(counterGap).toFixed(3) + 'h — the timers decide)'
+              Math.abs(counterGap).toFixed(3) + 'h - the timers decide)'
             : '';
         const changeNote = changes.length
           ? changes
@@ -307,7 +307,7 @@ export async function GET({ fetch, url, request }) {
               .join(', ')
           : 'no month changed';
         console.log(
-          '[monthi] mission ' + id + ' "' + at.name + '" — counter ' + (at.howmanyhoursalready ?? 0) +
+          '[monthi] mission ' + id + ' "' + at.name + '" - counter ' + (at.howmanyhoursalready ?? 0) +
             ' → ' + currentHours.toFixed(3) + gapNote + '\n         ' + changeNote
         );
 

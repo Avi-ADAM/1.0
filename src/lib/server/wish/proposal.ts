@@ -162,7 +162,7 @@ export function assertTermsSeen(params: { expectRound?: unknown; expectTerms?: u
   if (params.expectTerms && String(params.expectTerms) === wishDigestOf(p.ratsonAttrs)) return;
   throw new ActionError(
     'ROUND_MOVED',
-    'The wish changed since you signed — open it to see the new terms',
+    'The wish changed since you signed - open it to see the new terms',
     { termsChanged: true }
   );
 }

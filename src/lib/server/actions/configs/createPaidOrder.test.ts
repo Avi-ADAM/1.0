@@ -329,7 +329,7 @@ describe('createPaidOrder', () => {
     expect(db.orders[0].data.oversold).toBe(true);
     expect(db.variants.get('77')!.quant).toBe(-2);
     expect(notices[0].intent).toBe('review');
-    expect(notices[0].templates.title.he).toBe('🛒 הזמנה מהאתר — חסר במלאי');
+    expect(notices[0].templates.title.he).toBe('🛒 הזמנה מהאתר - חסר במלאי');
     expect(notices[0].templates.body.he).toContain('חסרות 2 יחידות');
   });
 
@@ -489,7 +489,7 @@ describe('cancelOrder', () => {
     expect(notices[0].intent).toBe('outcome');
   });
 
-  it('only the holder may refund — it is their money', async () => {
+  it('only the holder may refund - it is their money', async () => {
     await run(order());
     await expect(act(cancelOrderConfig, {}, '12')).rejects.toMatchObject({ code: 'NOT_HOLDER' });
     expect(db.sales.every((s) => s.in > 0)).toBe(true);
@@ -551,7 +551,7 @@ describe('the unlimited flag', () => {
     db.flagsLive = true;
   });
 
-  it('0 − 1 is one unit waiting, written as a count — and the next sale keeps counting', async () => {
+  it('0 − 1 is one unit waiting, written as a count - and the next sale keeps counting', async () => {
     db.variants.get('77')!.quant = 0;
     const r = await run(one(1));
     expect(r.oversold).toBe(true);
@@ -614,7 +614,7 @@ describe('arranged orders', () => {
   const confirm = (params: Record<string, any>, userId = '9') =>
     act(confirmOrderPaymentConfig, { orderRef: '57:arr_1', method: 'bit', ...params }, userId);
 
-  it('writes the order and its lines — no holder, no sale, no stock', async () => {
+  it('writes the order and its lines - no holder, no sale, no stock', async () => {
     const r = await run(arranged());
     expect(r).toMatchObject({ status: 'pendingPayment', total: 760, oversold: false });
     expect(r.expiresAt).toBeTruthy();
@@ -660,7 +660,7 @@ describe('arranged orders', () => {
     expect(notices[0].metadata.type).toBe('paidOrder');
   });
 
-  it('what arrived is what is recorded — a discount is spread and noted', async () => {
+  it('what arrived is what is recorded - a discount is spread and noted', async () => {
     await run(arranged());
     const r = await confirm({ amount: 380, method: 'cash', note: 'הנחת חבר' });
     expect(r.underCatalog).toBe(true);
@@ -670,7 +670,7 @@ describe('arranged orders', () => {
     expect(db.orders[0].data.note).toContain('הנחת חבר');
   });
 
-  it('twice is once; a second member is refused — it is not their money', async () => {
+  it('twice is once; a second member is refused - it is not their money', async () => {
     await run(arranged());
     await confirm({}, '12');
     expect(await confirm({}, '12')).toMatchObject({ changed: false });
@@ -696,7 +696,7 @@ describe('arranged orders', () => {
     expect(db.orders[0].data.status).toBe('paid');
   });
 
-  it('any member calls off a waiting order — nothing to refund', async () => {
+  it('any member calls off a waiting order - nothing to refund', async () => {
     await run(arranged());
     const r = await act(cancelOrderConfig, { orderRef: '57:arr_1', reason: 'לא ענה' }, '12');
     expect(r).toMatchObject({ status: 'cancelled', beforePayment: true, restocked: false });
@@ -971,7 +971,7 @@ describe('external subscriptions (PLAN_EXTERNAL_SUBSCRIPTIONS S3–S5)', () => {
       ...over
     });
 
-  it('S5: a digital order the storefront handed over is born fulfilled — sale and notice as usual', async () => {
+  it('S5: a digital order the storefront handed over is born fulfilled - sale and notice as usual', async () => {
     const r = await run(digital({ delivered: true }));
     expect(r.status).toBe('fulfilled');
     expect(db.orders[0].data).toMatchObject({ status: 'fulfilled', holder: '9' });
@@ -981,7 +981,7 @@ describe('external subscriptions (PLAN_EXTERNAL_SUBSCRIPTIONS S3–S5)', () => {
     expect((await run(digital({ delivered: true }))).duplicated).toBe(true);
   });
 
-  it('S4: a grant records the order and its lines — no sale, no stock, no notice', async () => {
+  it('S4: a grant records the order and its lines - no sale, no stock, no notice', async () => {
     const r = await run(digital({ grant: true, lines: [{ productId: '1901', quantity: 1, unitPrice: 0 }] }));
     expect(r).toMatchObject({ status: 'paid', grant: true, total: 0, belowCatalog: null });
     expect(db.orders[0].data).toMatchObject({ status: 'paid', holder: '9', total: 0 });
@@ -995,7 +995,7 @@ describe('external subscriptions (PLAN_EXTERNAL_SUBSCRIPTIONS S3–S5)', () => {
     expect(db.orders).toHaveLength(1);
   });
 
-  it('S3: another member as holder — each sale is a claim on their money, open until they confirm', async () => {
+  it('S3: another member as holder - each sale is a claim on their money, open until they confirm', async () => {
     const r = await run(digital({ holderUserId: '12' }));
     expect(r.holderStatus).toBe('open');
     expect(db.orders[0].data.holder).toBe('12');

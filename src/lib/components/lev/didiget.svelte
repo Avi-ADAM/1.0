@@ -163,7 +163,7 @@
       // Someone may have taken it on since the heart was read.
       if (res?.success && typeof res.data?.awaitsHolder === 'boolean') waiting = res.data.awaitsHolder;
     } catch (e) {
-      console.warn('[didiget] transfer state unavailable — keeping the old buttons', e);
+      console.warn('[didiget] transfer state unavailable - keeping the old buttons', e);
     }
   });
 

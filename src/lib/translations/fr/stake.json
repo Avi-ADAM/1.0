@@ -1,8 +1,8 @@
 {
   "tab": "Partenariats",
   "title": "Partenariats avec d’autres rikmas",
-  "intro": "Une rikma peut détenir une part dans une autre rikma : elle apporte une ressource — un terrain, un bâtiment, un équipement — et sa valeur compte pour la rikma, pas pour une personne. Chaque membre des deux rikmas signe l’entrée. Il faut le oui d’au moins un membre de chacune ; à partir de là, le silence vaut consentement.",
-  "legal": "Le site gère les consentements et les comptes internes entre les rikmas. Il ne remplace pas une société, une société de personnes enregistrée ou une association — un cadastre, une banque ou l’administration fiscale exigent une entité juridique.",
+  "intro": "Une rikma peut détenir une part dans une autre rikma : elle apporte une ressource - un terrain, un bâtiment, un équipement - et sa valeur compte pour la rikma, pas pour une personne. Chaque membre des deux rikmas signe l’entrée. Il faut le oui d’au moins un membre de chacune ; à partir de là, le silence vaut consentement.",
+  "legal": "Le site gère les consentements et les comptes internes entre les rikmas. Il ne remplace pas une société, une société de personnes enregistrée ou une association - un cadastre, une banque ou l’administration fiscale exigent une entité juridique.",
   "heldInUs": "Rikmas qui détiennent une part dans celle-ci",
   "weHold": "Rikmas dans lesquelles celle-ci détient une part",
   "proposals": "Propositions ouvertes",
@@ -19,7 +19,7 @@
     "explain": "Rien n’est enregistré au nom de la rikma tant qu’au moins un membre de chaque rikma n’a pas dit oui, et que les autres n’ont pas accepté ou gardé le silence jusqu’à l’expiration du délai. Chacun peut proposer une autre version à tout moment.",
     "host": "Dans quelle rikma ?",
     "pickHost": "Choisir une rikma",
-    "otherRikma": "Une autre rikma — lien ou numéro",
+    "otherRikma": "Une autre rikma - lien ou numéro",
     "otherHint": "ex. 1lev1.com/project/123",
     "name": "Ce que la rikma apporte",
     "namePlaceholder": "ex. le terrain de la rue des Oliviers",
@@ -61,7 +61,7 @@
     "sendCounter": "Envoyer une autre version"
   },
   "signedToast": "Votre signature a été enregistrée",
-  "appliedToast": "Tout le monde a accepté — le partenariat est en vigueur",
+  "appliedToast": "Tout le monde a accepté - le partenariat est en vigueur",
   "counteredToast": "La nouvelle version a été envoyée à chaque signataire, et l’horloge a redémarré",
   "alreadySigned": "Vous avez signé cette version. En attente des autres.",
   "notSigner": "Vous ne faites pas partie des signataires de cette proposition.",

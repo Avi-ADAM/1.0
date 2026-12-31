@@ -51,7 +51,7 @@ const TASK_DESCRIPTION: Record<string, string> = {
   he: 'פנייה חדשה לרקמה. הפרטים, היומן והצעד הבא בעמוד הליד.',
   en: 'A new enquiry to the rikma. Details, log and next step are on the lead page.',
   ar: 'استفسار جديد للريكما. التفاصيل والسجل والخطوة التالية في صفحة العميل.',
-  ru: 'Новое обращение в рикму. Детали, журнал и следующий шаг — на странице лида.',
+  ru: 'Новое обращение в рикму. Детали, журнал и следующий шаг - на странице лида.',
   es: 'Una nueva consulta a la rikma. Los datos, el registro y el siguiente paso están en la página del contacto.',
   fr: 'Une nouvelle demande adressée à la rikma. Les détails, l’historique et la prochaine étape sont sur la page du prospect.',
   zh: '里克玛收到一条新的咨询。详情、记录和下一步都在潜在客户页面上。',
@@ -253,7 +253,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
       'createTask',
       {
         projectId,
-        name: `${TASK_PREFIX[lang]}: ${lead.name}${lead.organization ? ` — ${lead.organization}` : ''}`,
+        name: `${TASK_PREFIX[lang]}: ${lead.name}${lead.organization ? ` - ${lead.organization}` : ''}`,
         description: TASK_DESCRIPTION[lang],
         link: `/moach/${projectId}/sales/manage/leads/${leadId}`,
         hashivut: 'yellow',
@@ -293,7 +293,7 @@ const optionalString = (description: string) => ({ type: 'string' as const, requ
 
 export const createLeadConfig: ActionConfig = {
   key: 'createLead',
-  description: 'Record a lead — someone who reached the rikma — and open its follow-up task',
+  description: 'Record a lead - someone who reached the rikma - and open its follow-up task',
   graphqlOperation: handler,
 
   paramSchema: {
@@ -307,21 +307,21 @@ export const createLeadConfig: ActionConfig = {
     message: optionalString('What they wrote (≤4000 chars)'),
     details: { type: 'object', required: false, description: 'Flat source fields, primitives only (≤30 keys, ≤4KB)' },
     productId: optionalString('A product of this rikma they asked about'),
-    externalId: optionalString('Id in the system that sent it — idempotency key per rikma'),
+    externalId: optionalString('Id in the system that sent it - idempotency key per rikma'),
     source: optionalString("api · form · shop · quote · manual · bot · demo · import (default 'api')"),
     sourceKeyId: optionalString('The API key that brought it (set by the API endpoint, L2)'),
     sourceLabel: optionalString('Which form or page, in words'),
     sourceUrl: optionalString('The page it was sent from'),
     utm: { type: 'object', required: false, description: 'utm source/medium/campaign/term/content' },
-    consent: { type: 'object', required: false, description: '{ text, at } — required unless source is manual' },
+    consent: { type: 'object', required: false, description: '{ text, at } - required unless source is manual' },
     lang: optionalString("The person's language"),
     customerUserId: optionalString(
-      "The visitor's own account — honoured only from the product page's server, for the signed-in visitor themself"
+      "The visitor's own account - honoured only from the product page's server, for the signed-in visitor themself"
     ),
     openTask: {
       type: 'boolean',
       required: false,
-      description: 'false: record the lead only — the caller already opened the work and told the team (the demo form)'
+      description: 'false: record the lead only - the caller already opened the work and told the team (the demo form)'
     }
   },
 
@@ -336,7 +336,7 @@ export const createLeadConfig: ActionConfig = {
           {
             type: 'projectMember',
             config: { projectIdParam: 'projectId' },
-            errorMessage: 'Leads belong to the rikma — only its members record them'
+            errorMessage: 'Leads belong to the rikma - only its members record them'
           },
           // "Ask about this product" on a public page (L4): the server endpoint
           // marks the context; it is always a shop lead about a named product.
@@ -351,7 +351,7 @@ export const createLeadConfig: ActionConfig = {
           }
         ]
       },
-      errorMessage: 'Leads belong to the rikma — only its members record them'
+      errorMessage: 'Leads belong to the rikma - only its members record them'
     }
   ],
 

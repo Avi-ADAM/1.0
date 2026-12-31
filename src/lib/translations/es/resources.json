@@ -41,10 +41,10 @@
   },
   "model": {
     "label": "Tipo de ocupación",
-    "exclusive": "Una unidad — ocupada durante un periodo",
-    "pooled": "Existencias — varias unidades a la vez",
-    "unlimited": "Sin límite — digital, nunca se ocupa",
-    "consumable": "Consumible — se entrega y no vuelve",
+    "exclusive": "Una unidad - ocupada durante un periodo",
+    "pooled": "Existencias - varias unidades a la vez",
+    "unlimited": "Sin límite - digital, nunca se ocupa",
+    "consumable": "Consumible - se entrega y no vuelve",
     "capacity": "Cuántas unidades",
     "lead_time": "Intervalo entre préstamos (horas)"
   },

@@ -45,7 +45,7 @@ export async function stakeSigners(
     edges = await loadStakeEdges(exec, [host], 'partnersOf', { activeOnly: true });
   } catch (e) {
     if (isPermissionError(e)) {
-      console.warn('[stake/quorum] rikma-stake is not readable here — counting the host members only:', String((e as any)?.message ?? e).slice(0, 200));
+      console.warn('[stake/quorum] rikma-stake is not readable here - counting the host members only:', String((e as any)?.message ?? e).slice(0, 200));
       return hostMembers.map((userId) => ({ userId, via: null, chain: [] }));
     }
     throw new Error(`Could not read which rikmas hold a share in rikma ${host}; nothing was approved. ${String((e as any)?.message ?? e)}`);

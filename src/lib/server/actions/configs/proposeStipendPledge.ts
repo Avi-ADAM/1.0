@@ -39,12 +39,12 @@ const INITIATORS = ['funder', 'recipient', 'member'] as const;
 const ERROR_TEXT: Record<string, string> = {
   rateRequired: 'A stipend needs an hourly rate',
   rateAboveMarket:
-    'The stipend rate is higher than the mission’s market rate — that would push the recipient’s own equity below zero',
+    'The stipend rate is higher than the mission’s market rate - that would push the recipient’s own equity below zero',
   noMarketRate:
-    'This mission has no market rate, so there is no share to give up — propose it as a gift instead',
+    'This mission has no market rate, so there is no share to give up - propose it as a gift instead',
   policyOff: 'This rikma has turned subsistence stipends off',
   policyBilateralOnly:
-    'These terms dilute every other member, and the rikma has not agreed to dilution. Raise costShare to 1, or open a stipend program — that vote is what authorises it',
+    'These terms dilute every other member, and the rikma has not agreed to dilution. Raise costShare to 1, or open a stipend program - that vote is what authorises it',
   outsideEnvelopeMode: 'These terms use a different mode than the program allows',
   outsideEnvelopeRate: 'The rate is above what the program allows',
   outsideEnvelopeCostShare: 'The program does not let the rikma carry this much of the cost',
@@ -103,7 +103,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     : [];
   if (missionIds.length === 0) {
     throw new Error(
-      'A stipend has to name the mission it pays for — each month is that mission’s approved hours times the stipend rate, and without it there is nothing to compute'
+      'A stipend has to name the mission it pays for - each month is that mission’s approved hours times the stipend rate, and without it there is nothing to compute'
     );
   }
   if (terms.scope === 'allMissions') {
@@ -124,7 +124,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   const wrongHands = missions.filter((m) => m.userId && m.userId !== recipientId);
   if (wrongHands.length > 0) {
     throw new Error(
-      'A stipend pays the member doing the mission — this mission is being done by someone else'
+      'A stipend pays the member doing the mission - this mission is being done by someone else'
     );
   }
 
@@ -145,7 +145,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   if (clash) {
     throw new Error(
       clash.status === 'active'
-        ? 'A stipend for this member’s work is already running. Change its terms on the running agreement instead of opening a second one — two would pay for the same approved hours twice'
+        ? 'A stipend for this member’s work is already running. Change its terms on the running agreement instead of opening a second one - two would pay for the same approved hours twice'
         : 'A stipend for this member’s work is already on the table, waiting for an answer. Counter that proposal instead of opening a second one'
     );
   }
@@ -260,7 +260,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
               title: { he: 'הצעה למלגת קיום', en: 'A subsistence stipend was proposed' },
               body: {
                 he: `הצעה מאת ${funderName}: לממן לך ${money(terms.stipendRate)} לשעה${missionHe}. הקלף מראה מה מגיע אליך ומה זה עושה לחלק שלך. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים. ללא תגובה תוך ${restimeLabel(project.restime, 'he')} ההצעה תאושר מעצמה.`,
-                en: `${funderName} offers to fund you at ${money(terms.stipendRate, 'en')} per hour${missionEn}. The card shows what you receive and what it does to your share. Approve, open a discussion, or propose different terms — with no response within ${restimeLabel(project.restime, lang)} it is approved on its own.`
+                en: `${funderName} offers to fund you at ${money(terms.stipendRate, 'en')} per hour${missionEn}. The card shows what you receive and what it does to your share. Approve, open a discussion, or propose different terms - with no response within ${restimeLabel(project.restime, lang)} it is approved on its own.`
               }
             },
             // The recipient is asked to accept the pledge.
@@ -287,8 +287,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
                 en: 'You were named as the funder of a stipend'
               },
               body: {
-                he: `הצעה אליך: לממן את ${recipientName} ב־${money(terms.stipendRate)} לשעה${missionHe}. זו התחייבות לתשלום מכיסך: היא לא תיכנס לתוקף בלי אישור מפורש שלך — שתיקה לא מאשרת אותה. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים.`,
-                en: `It was proposed that you fund ${recipientName} at ${terms.stipendRate} per hour${missionEn}. This is a commitment to pay out of your own pocket: it cannot take effect without your explicit approval — silence will not approve it. Approve, open a discussion, or propose different terms.`
+                he: `הצעה אליך: לממן את ${recipientName} ב־${money(terms.stipendRate)} לשעה${missionHe}. זו התחייבות לתשלום מכיסך: היא לא תיכנס לתוקף בלי אישור מפורש שלך - שתיקה לא מאשרת אותה. אפשר לאשר, לפתוח שיחה או להציע תנאים אחרים.`,
+                en: `It was proposed that you fund ${recipientName} at ${terms.stipendRate} per hour${missionEn}. This is a commitment to pay out of your own pocket: it cannot take effect without your explicit approval - silence will not approve it. Approve, open a discussion, or propose different terms.`
               }
             },
             // The funder is asked to commit money of their own.
@@ -330,13 +330,13 @@ export const proposeStipendPledgeConfig: ActionConfig = {
     recipientId: { type: 'string', required: true, description: 'Member receiving it' },
     stipendRate: { type: 'number', required: false, description: "Amount per approved hour, in the rikma's currency (≤ the mission’s market rate)" },
     mode: { type: 'string', required: false, description: 'equity (default) | advance | gift' },
-    costShare: { type: 'number', required: false, description: 'α — 1 = the recipient carries the cost, 0 = the whole rikma' },
-    equityMultiplier: { type: 'number', required: false, description: 'k — the funder’s risk premium, ≥ 1' },
+    costShare: { type: 'number', required: false, description: 'α - 1 = the recipient carries the cost, 0 = the whole rikma' },
+    equityMultiplier: { type: 'number', required: false, description: 'k - the funder’s risk premium, ≥ 1' },
     monthlyCap: { type: 'number', required: false, description: "Ceiling per cycle, in the rikma's currency" },
-    totalCap: { type: 'number', required: false, description: "Ceiling overall, in the rikma's currency — the automatic ending" },
+    totalCap: { type: 'number', required: false, description: "Ceiling overall, in the rikma's currency - the automatic ending" },
     noticeCycles: { type: 'number', required: false, description: 'Cycles of notice required to stop' },
     revenueTrigger: { type: 'number', required: false, description: 'Monthly income at which the stipend ends by itself' },
-    recourse: { type: 'string', required: false, description: 'nonRecourse (default) | personal — advances only' },
+    recourse: { type: 'string', required: false, description: 'nonRecourse (default) | personal - advances only' },
     scope: { type: 'string', required: false, description: 'allMissions (default) | selectedMissions | singleMission' },
     missionIds: { type: 'array', required: false, description: 'Missions covered when the scope is not allMissions' },
     programId: { type: 'string', required: false, description: 'Stipend program this pledge sits inside' },

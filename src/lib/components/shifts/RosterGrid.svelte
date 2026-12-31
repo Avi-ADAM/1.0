@@ -59,7 +59,7 @@
           {#each cov.coming as a (a.userId)}
             <li class="rg-name" class:rg-you={a.userId === uid} title={$t(reasonKey(a.reason))}>
               {nameOf(a.userId)}
-              <span class="sr-only">— {$t(reasonKey(a.reason))}</span>
+              <span class="sr-only">- {$t(reasonKey(a.reason))}</span>
             </li>
           {/each}
         </ul>

@@ -40,7 +40,7 @@ export function execFromContext(context: {
     if (!res.ok) {
       const body = await res.text().catch(() => '');
       throw new Error(
-        `Strapi ${res.status} ${res.statusText} — ${body.slice(0, 300) || '(empty body)'}`,
+        `Strapi ${res.status} ${res.statusText} - ${body.slice(0, 300) || '(empty body)'}`,
       );
     }
     return res.json();

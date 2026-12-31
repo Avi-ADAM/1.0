@@ -175,9 +175,9 @@ export async function saveProduct(
     createdVariantIds: created,
     updatedVariantIds: updated,
     message: product.sovereign
-      ? 'Applied at once — this product is personal (or the rikma has one member), so nothing waits for anyone.'
+      ? 'Applied at once - this product is personal (or the rikma has one member), so nothing waits for anyone.'
       : proposal?.immediate
-        ? 'Applied at once — the rikma has no other member to ask.'
+        ? 'Applied at once - the rikma has no other member to ask.'
         : 'Applied at once (operational change).'
   };
 }
@@ -189,7 +189,7 @@ function failureText(out: ActOutcome, pid: string, productId: string): string {
     case 'PRODUCT_ARCHIVED':
       return 'This product is archived; bring it back in the moach products tab before editing it.';
     case 'DUPLICATE_SKU':
-      return `${out.message ?? 'A SKU is already used in this rikma.'} SKUs are unique per rikma — pick another, or omit sku to get a suggested one.`;
+      return `${out.message ?? 'A SKU is already used in this rikma.'} SKUs are unique per rikma - pick another, or omit sku to get a suggested one.`;
     case 'DUPLICATE_VARIANT':
       return `${out.message ?? 'Two variants have the same options.'} Each combination of options is one variant.`;
     case 'PRICING_MODE_IS_TERM':
@@ -300,7 +300,7 @@ export async function upsertProductOptions(deps: StorefrontDeps, pid: string, op
     success: true,
     optionIds: out.data?.optionIds ?? [],
     options: axes.map((a) => ({ optionId: a.optionId, key: a.key, name: a.name, values: a.values })),
-    message: 'Options saved at once (operational): values are only ever added, never removed — another product may sell them.'
+    message: 'Options saved at once (operational): values are only ever added, never removed - another product may sell them.'
   };
 }
 

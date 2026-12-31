@@ -235,7 +235,7 @@
               bind:value={projectId}
               class="mt-1 w-full rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-900 px-3 py-2 text-gray-900 dark:text-gray-100 focus:border-barbi focus:outline-none"
             >
-              <option value="" disabled>—</option>
+              <option value="" disabled>-</option>
               {#each projects as p (p.id)}
                 <option value={p.id}>{p.name}</option>
               {/each}

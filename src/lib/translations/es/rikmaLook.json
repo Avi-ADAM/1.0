@@ -39,12 +39,12 @@
     "backToClassic": "Una propuesta para volver a la página pública habitual"
   },
   "page": {
-    "previewBanner": "Vista previa de un aspecto propuesto que aún no se aprobó — solo la ven los miembros de la rikma.",
+    "previewBanner": "Vista previa de un aspecto propuesto que aún no se aprobó - solo la ven los miembros de la rikma.",
     "previewBack": "La página tal como está hoy",
     "reports": "Informes y transparencia",
     "accessibility": "Declaración de accesibilidad",
     "founded": "Desde {{year}}",
-    "missionsEmpty": "No hay misiones ni recursos abiertos ahora — igual puedes ofrecerte.",
+    "missionsEmpty": "No hay misiones ni recursos abiertos ahora - igual puedes ofrecerte.",
     "productDetails": "Detalles y compra",
     "productHidden": "Oculto del descubrimiento: aquí solo lo ven los miembros de la rikma",
     "contact": {
@@ -93,7 +93,7 @@
         "available": "Disponible ✓",
         "mine": "Ya es tuya",
         "current": "Es la dirección actual",
-        "taken": "Ocupada — prueba otro nombre",
+        "taken": "Ocupada - prueba otro nombre",
         "pending": "Otra rikma ya la propuso y espera aprobación",
         "unknown": "No se pudo comprobar, inténtalo en un momento",
         "empty": "Escribe una dirección",
@@ -104,7 +104,7 @@
         "doubleHyphen": "Sin dos guiones seguidos",
         "digitsOnly": "Necesita letras, no solo dígitos",
         "reserved": "Este nombre está reservado para la plataforma",
-        "review": "Un nombre así (banco, pago, una marca conocida…) necesita la aprobación del equipo de 1lev1 — escríbenos"
+        "review": "Un nombre así (banco, pago, una marca conocida…) necesita la aprobación del equipo de 1lev1 - escríbenos"
       }
     },
     "focus": {
@@ -158,7 +158,7 @@
     },
     "style": {
       "title": "Colores, tipografía y esquinas",
-      "desc": "Sin cambios, las páginas conservan el dorado y el rosa de la plataforma. Un color propio los sustituye en todas las páginas —la principal, unirse y apoyo— y tiñe un poco el fondo oscuro.",
+      "desc": "Sin cambios, las páginas conservan el dorado y el rosa de la plataforma. Un color propio los sustituye en todas las páginas - la principal, unirse y apoyo - y tiñe un poco el fondo oscuro.",
       "gold": "Color principal (en lugar del dorado)",
       "pink": "Segundo color (en lugar del rosa)",
       "goldOwn": "Elegir un color propio en lugar del dorado",
@@ -204,7 +204,7 @@
       "add": "Añadir una cifra"
     },
     "partners": {
-      "desc": "Aliados, socios o clientes — hasta 12, con enlace si lo hay.",
+      "desc": "Aliados, socios o clientes - hasta 12, con enlace si lo hay.",
       "name": "Nombre",
       "url": "Enlace",
       "add": "Añadir"

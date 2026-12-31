@@ -160,7 +160,7 @@ export const logShiftHoursConfig: ActionConfig = {
   paramSchema: {
     assignmentId: { type: 'string', required: true, description: 'My finished shift place' },
     worked: { type: 'boolean', required: false, description: 'false = I did not work it (releases the place); default true' },
-    note: { type: 'string', required: false, description: 'What was done — carried to the approval like a timer note' }
+    note: { type: 'string', required: false, description: 'What was done - carried to the approval like a timer note' }
   },
   authRules: [{ type: 'jwt' }],
   updateStrategy: { type: 'fullRefresh' },

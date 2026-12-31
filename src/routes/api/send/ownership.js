@@ -81,7 +81,7 @@ export const OWNERSHIP = {
   sheirut: {
     users: ['users_permissions_users', 'iCanGetMonay', 'iTransferedTo'],
     projects: ['project'],
-    note: '2aSetMoneyReceivers decides who gets paid — the audit\'s example.'
+    note: '2aSetMoneyReceivers decides who gets paid - the audit\'s example.'
   },
   sheirutpend: {
     users: ['users_permissions_user'],
@@ -98,7 +98,7 @@ export const OWNERSHIP = {
   },
   usersPermissionsUser: {
     users: ['id'],
-    note: 'A user row is only ever your own — `id` resolves to the row itself.'
+    note: 'A user row is only ever your own - `id` resolves to the row itself.'
   },
 
   // ── Rikma objects. ─────────────────────
@@ -149,10 +149,10 @@ export const OWNERSHIP = {
   position: {
     open: 'Consensus site. Authorship is `authorExternalId`, not a Strapi user; `authorOnlyEdit` in guards.js checks it.'
   },
-  argument: { open: 'Consensus site — see `position`.' },
-  clause: { open: 'Consensus site — `UpdateClause` in guards.js checks authorExternalId directly.' },
+  argument: { open: 'Consensus site - see `position`.' },
+  clause: { open: 'Consensus site - `UpdateClause` in guards.js checks authorExternalId directly.' },
   negotiation: {
-    open: 'Consensus bridge — the row has no owner relation (the consensus site creates it without `creator`); `43SetNegotiationResolution` in guards.js checks membership against the negotiation\'s source object instead.'
+    open: 'Consensus bridge - the row has no owner relation (the consensus site creates it without `creator`); `43SetNegotiationResolution` in guards.js checks membership against the negotiation\'s source object instead.'
   }
 };
 
@@ -271,7 +271,7 @@ export async function enforceOwnership(ctx) {
       // Unclassified: loud, but never a 500 for a user — the CI test is where
       // this is supposed to hurt.
       console.error(
-        `[ownership] no rule for ${target.field} (qid ${queId}) — add one to ownership.js`
+        `[ownership] no rule for ${target.field} (qid ${queId}) - add one to ownership.js`
       );
       continue;
     }
@@ -327,7 +327,7 @@ export async function enforceOwnership(ctx) {
       // would not close anything: the rows this guard exists for all have
       // owners. Loud, so the gap gets fixed.
       console.warn(
-        `[ownership] ${queId}: ${target.field} ${id} has no owner relations set — allowing`
+        `[ownership] ${queId}: ${target.field} ${id} has no owner relations set - allowing`
       );
       continue;
     }

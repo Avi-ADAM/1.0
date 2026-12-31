@@ -43,7 +43,7 @@ export function classifyWebhook(event: string | null | undefined, payload: any):
     const status = INSTALLATION_STATUS[action];
     if (!installationId) return { type: 'ignored', reason: 'installation event without an id' };
     if (status) return { type: 'installationStatus', installationId, status };
-    return { type: 'ignored', reason: `installation.${action} — rikmas connect through the install callback` };
+    return { type: 'ignored', reason: `installation.${action} - rikmas connect through the install callback` };
   }
 
   if (event === 'installation_repositories') {

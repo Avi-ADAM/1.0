@@ -114,7 +114,7 @@ export function normalizeSpaceDocs(
         name:
           String(a.name ?? '').trim() ||
           String(a.fileName ?? media?.name ?? '').trim() ||
-          '—',
+          '-',
         note: String(a.note ?? '').trim(),
         kind,
         href,

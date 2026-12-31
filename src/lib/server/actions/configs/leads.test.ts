@@ -168,7 +168,7 @@ describe('createLead', () => {
 
     const [key, params, ctx] = nested.executeAction.mock.calls[0];
     expect(key).toBe('createTask');
-    expect(params).toMatchObject({ projectId: '57', externalId: 'lead:70', source: 'api', isAssigned: false, name: 'ליד: דנה — הרצל 12' });
+    expect(params).toMatchObject({ projectId: '57', externalId: 'lead:70', source: 'api', isAssigned: false, name: 'ליד: דנה - הרצל 12' });
     // The task never carries contact details — it shows in heart cards and notifications.
     expect(JSON.stringify(params)).not.toMatch(/050-?0{7}/);
     expect(ctx).toBe(context);
@@ -381,7 +381,7 @@ describe('mergeLeads / exportLeadContacts (L5)', () => {
     await expect(call(mergeLeadsConfig, { keepId: '70', mergeId: '71' })).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
-  it('exports contacts only on the record — one log line per lead it gave away', async () => {
+  it('exports contacts only on the record - one log line per lead it gave away', async () => {
     db.leads.get('71')!.status = 'spam';
     const r = await call(exportLeadContactsConfig, {});
     expect(r.contacts).toEqual([{ leadId: '70', phone: '0500000000', email: null }]);
@@ -391,7 +391,7 @@ describe('mergeLeads / exportLeadContacts (L5)', () => {
 });
 
 describe('createLead with openTask: false (the demo form, L6)', () => {
-  it('records the lead only — no second task, no second notice', async () => {
+  it('records the lead only - no second task, no second notice', async () => {
     const r = await createLead({ name: 'דנה', email: 'dana@example.com', source: 'demo', consent, openTask: false });
     expect(r).toMatchObject({ duplicated: false, taskId: null, notifyUserIds: [] });
     expect(nested.executeAction).not.toHaveBeenCalled();
@@ -431,7 +431,7 @@ describe('sendLeadOffer (L4)', () => {
     );
   });
 
-  it('an offer goes by email too — a phone is not required', async () => {
+  it('an offer goes by email too - a phone is not required', async () => {
     const { sendLeadOfferConfig } = await import('./sendLeadOffer.js');
     nested.executeAction.mockResolvedValueOnce({ success: true, data: { orderId: '91' } });
     const r = await call(sendLeadOfferConfig, { leadId: '71', lines: [{ productId: '123', quantity: 1, unitPrice: 10 }] });
@@ -463,7 +463,7 @@ describe('createLead: who may file a lead', () => {
     return or.config.rules.find((r: any) => r.type === 'custom').config.checkFunction;
   };
 
-  it('a product page may file a shop lead about a product for a visitor — nothing else may', async () => {
+  it('a product page may file a shop lead about a product for a visitor - nothing else may', async () => {
     const check = intakeRule();
     expect((await check('', { source: 'shop', productId: '5' }, { intake: 'publicProduct' })).authorized).toBe(true);
     expect((await check('', { source: 'api', productId: '5' }, { intake: 'publicProduct' })).authorized).toBe(false);
@@ -492,7 +492,7 @@ describe('reached on the site (L4)', () => {
     expect(again).toMatchObject({ leadId: first.leadId, duplicated: true, reason: 'sameContact' });
   });
 
-  it('nobody can point a lead at another account — not a member, not a visitor naming someone else', async () => {
+  it('nobody can point a lead at another account - not a member, not a visitor naming someone else', async () => {
     const byMember = await createLead({ name: 'X', phone: '0501111111', consent, customerUserId: '42' });
     expect(db.leads.get(byMember.leadId)!.customer_user).toBeUndefined();
     const other = await asVisitor({ name: 'Y', phone: '0502222222', customerUserId: '99' }, '42');

@@ -42,13 +42,13 @@ const update: ActionExecutionHandler = async (params, context, { strapi }) => {
   const p = params as Record<string, any>;
   const id = String(p.ratsonId ?? '');
   const { view, raw } = await loadOwn(strapi as any, context, id);
-  if (view.state !== 'draft') throw new ActionError('TAKEN', 'The offer was already taken — it is the customer’s wish now; propose on its parts instead');
+  if (view.state !== 'draft') throw new ActionError('TAKEN', 'The offer was already taken - it is the customer’s wish now; propose on its parts instead');
 
   const data: Record<string, unknown> = {};
   const terms = termsPatch(p);
   if (typeof p.recipientHint === 'string') {
     const hint = p.recipientHint.trim();
-    if (!hint) throw new Error('Say who the offer is for — only you will see it');
+    if (!hint) throw new Error('Say who the offer is for - only you will see it');
     data.offer_recipient_hint = hint;
   }
   if (typeof p.recipientEmail === 'string') {
@@ -153,8 +153,8 @@ export const revokeDirectOfferLinkConfig: ActionConfig = {
 const CLAIM_MESSAGES = {
   claimed: 'This offer was already taken',
   closed: 'This offer is closed',
-  self: 'This is your own offer — send the link to the person it is for',
-  email: 'This offer was written for another email address — sign in with the account it was sent to'
+  self: 'This is your own offer - send the link to the person it is for',
+  email: 'This offer was written for another email address - sign in with the account it was sent to'
 } as const;
 
 const claim: ActionExecutionHandler = async (params, context, { strapi, notifier }) => {

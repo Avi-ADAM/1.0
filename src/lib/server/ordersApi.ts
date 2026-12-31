@@ -199,7 +199,7 @@ export function validateOrderPayload(
   if (!externalId) {
     problems.push({
       field: 'externalId',
-      message: "is required — the payment provider's id for this charge"
+      message: "is required - the payment provider's id for this charge"
     });
   } else if (externalId.length > MAX_EXTERNAL_ID) {
     problems.push({
@@ -231,7 +231,7 @@ export function validateOrderPayload(
     if (!customerRef) {
       problems.push({
         field: 'customerRef',
-        message: `must be at most ${MAX_CUSTOMER_REF} characters of letters, digits and . _ : @ - — your own id for the customer, not their email or phone`
+        message: `must be at most ${MAX_CUSTOMER_REF} characters of letters, digits and . _ : @ - - your own id for the customer, not their email or phone`
       });
     }
   }
@@ -295,7 +295,7 @@ export function validateOrderPayload(
         problems.push({
           field: 'unitPrice',
           line,
-          message: 'is required — what was charged per unit, ≥ 0'
+          message: 'is required - what was charged per unit, ≥ 0'
         });
       lines.push({
         productId,
@@ -384,7 +384,7 @@ export function validateOrderPayload(
     if (body.amount != null) {
       problems.push({
         field: 'amount',
-        message: 'must be absent when payment is "arranged" — nothing was charged; the member who gets the money records what arrived'
+        message: 'must be absent when payment is "arranged" - nothing was charged; the member who gets the money records what arrived'
       });
     }
   } else if (expiresInHours !== null) {
@@ -396,16 +396,16 @@ export function validateOrderPayload(
   if (delivered) {
     if (payment !== 'paid') problems.push({ field: 'delivered', message: 'applies only to a paid order' });
     if (preference !== 'digital') {
-      problems.push({ field: 'delivered', message: 'applies only when delivery.preference is "digital" — a parcel or a pickup is marked by the rikma' });
+      problems.push({ field: 'delivered', message: 'applies only when delivery.preference is "digital" - a parcel or a pickup is marked by the rikma' });
     }
   }
 
   // S4 — given, not sold.
   const grant = flagOf(body.grant, 'grant', problems);
   if (grant) {
-    if (payment !== 'paid') problems.push({ field: 'grant', message: 'applies only to a paid order — nothing is waiting for money' });
+    if (payment !== 'paid') problems.push({ field: 'grant', message: 'applies only to a paid order - nothing is waiting for money' });
     if (preference !== 'digital') {
-      problems.push({ field: 'grant', message: 'applies only when delivery.preference is "digital" — a grant moves no stock' });
+      problems.push({ field: 'grant', message: 'applies only when delivery.preference is "digital" - a grant moves no stock' });
     }
     lines.forEach((l, line) => {
       if (l.unitPrice !== 0) problems.push({ field: 'unitPrice', line, message: 'must be 0 in a grant' });
@@ -418,14 +418,14 @@ export function validateOrderPayload(
   if (body.holderUserId != null && body.holderUserId !== '') {
     const id = idOf(body.holderUserId);
     if (!/^\d{1,12}$/.test(id)) {
-      problems.push({ field: 'holderUserId', message: "must be a member's user id — never an email" });
+      problems.push({ field: 'holderUserId', message: "must be a member's user id - never an email" });
     } else {
       holderUserId = id;
     }
     if (payment === 'arranged') {
-      problems.push({ field: 'holderUserId', message: 'must be absent when payment is "arranged" — the member who gets the money records it' });
+      problems.push({ field: 'holderUserId', message: 'must be absent when payment is "arranged" - the member who gets the money records it' });
     }
-    if (grant) problems.push({ field: 'holderUserId', message: 'must be absent in a grant — no money moved' });
+    if (grant) problems.push({ field: 'holderUserId', message: 'must be absent in a grant - no money moved' });
   }
 
   if (problems.length) {
@@ -707,7 +707,7 @@ export function planOrder(args: {
       return refuse(
         409,
         'NOT_CHECKOUTABLE',
-        `Product ${input.productId} has no fixed price — it cannot be sold in a till (send the buyer to its buyUrl)`,
+        `Product ${input.productId} has no fixed price - it cannot be sold in a till (send the buyer to its buyUrl)`,
         i
       );
     }
@@ -728,7 +728,7 @@ export function planOrder(args: {
       return refuse(
         409,
         'VARIANT_REQUIRED',
-        `Product ${input.productId} is sold by variant — the line needs a variantId`,
+        `Product ${input.productId} is sold by variant - the line needs a variantId`,
         i
       );
     }
@@ -1164,14 +1164,14 @@ export function transitionOf(current: string | null | undefined, target: OrderSt
     return {
       kind: 'refused',
       code: 'ORDER_CANCELLED',
-      message: 'This order was cancelled — it cannot change any more'
+      message: 'This order was cancelled - it cannot change any more'
     };
   }
   if (from === 'pendingPayment' && (target === 'shipped' || target === 'fulfilled')) {
     return {
       kind: 'refused',
       code: 'PAYMENT_PENDING',
-      message: 'This order is still waiting for its payment — record the payment first'
+      message: 'This order is still waiting for its payment - record the payment first'
     };
   }
   if (!(FORWARD[from] ?? []).includes(target)) {
@@ -1243,7 +1243,7 @@ export function refundDecisionOf(sale: OrderSaleRow, actorId: string): RefundDec
 /** The note a reset sale carries — the amount it had, and why it is 0 now. */
 export function refundNoteOf(sale: OrderSaleRow, orderNumber: string, reason: string | null): string {
   const was = `היה ${sale.in ?? 0} עבור ${sale.unit ?? 0}`;
-  const why = reason ? ` — ${reason}` : '';
+  const why = reason ? ` - ${reason}` : '';
   const prior = sale.note ? `${sale.note}\n` : '';
   return `${prior}בוטל והוחזר לקונה (הזמנה ${orderNumber}; ${was})${why}`.slice(0, 2000);
 }

@@ -127,7 +127,7 @@ export async function deliverDeal(
 ): Promise<{ decisionId: string; deadline: string; receipt: LoadedReceipt }> {
   const now = input.now ?? new Date();
   const r = await loadReceipt(run, input.sheirutId);
-  if (!r) throw new Error('Only a fixed-price deal is received as a whole — an at-cost deal closes part by part');
+  if (!r) throw new Error('Only a fixed-price deal is received as a whole - an at-cost deal closes part by part');
   if (!r.memberIds.includes(String(input.userId))) throw new Error('Only a member of the rikma can say the deal was delivered');
   if (!canDeliver(r.state)) {
     throw new Error(r.state.status === 'accepted' ? 'The customer already has it' : 'The delivery already waits for the customer');
@@ -153,14 +153,14 @@ export async function answerDealReceipt(
   const now = input.now ?? new Date();
   const me = String(input.userId);
   const r = await loadReceipt(run, input.sheirutId);
-  if (!r) throw new Error('Only a fixed-price deal is received as a whole — an at-cost deal closes part by part');
+  if (!r) throw new Error('Only a fixed-price deal is received as a whole - an at-cost deal closes part by part');
   if (!r.customerIds.includes(me)) throw new Error('Only the customer of this deal can answer its delivery');
   if (r.state.status === 'accepted') throw new Error('You already have it');
 
   if (input.answer === 'defects') {
     const why = String(input.why ?? '').trim();
     if (!why) throw new Error('Write what is still missing, so the rikma can fix it');
-    if (r.state.status !== 'delivered') throw new Error('Nothing was delivered yet — write in the deal chat what you need');
+    if (r.state.status !== 'delivered') throw new Error('Nothing was delivered yet - write in the deal chat what you need');
     const votes = defectsRound(r.votes, me, r.state.openerId, now.toISOString(), why);
     await writeVotes(run, r, votes, now);
     // "Not yet" never matures by silence: her clock stops until the rikma delivers again.

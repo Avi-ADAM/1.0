@@ -219,7 +219,7 @@
                 <li>
                   <span>
                     <bdi>{l.productName}</bdi>{#if l.variantName} · <bdi>{l.variantName}</bdi>{/if}
-                    — {$t('shop.stock.res.perUnit', { count: fmt(l.quantityPerUnit) })}
+                    - {$t('shop.stock.res.perUnit', { count: fmt(l.quantityPerUnit) })}
                   </span>
                   <span class="rs-muted">
                     {$t('shop.stock.res.covers', { count: unitsCovered(r.onHand, l.quantityPerUnit) })}{#if own !== undefined} · {own === null

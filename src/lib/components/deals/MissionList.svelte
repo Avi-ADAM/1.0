@@ -27,7 +27,7 @@
       case 'done':           return m.paid ? $t('deals.missionPaid') : $t('deals.missionDone');
       case 'needs-approval': return $t('deals.missionNeedsApproval');
       case 'in-progress':    return Math.round((m.hoursDone / m.hours) * 100) + '%';
-      default:               return '—';
+      default:               return '-';
     }
   }
 

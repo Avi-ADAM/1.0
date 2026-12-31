@@ -83,7 +83,7 @@
               {$t('deals.edit.round', { order: String(r.order) })}
               {#if r.proposedByName}· {r.proposedByName}{/if}:
               {fmtH(r.hm ?? e.missionHours)} × <Money amount={r.price ?? e.missionRate} />
-              {#if r.why}— {r.why}{/if}
+              {#if r.why}- {r.why}{/if}
             </li>
           {/each}
         </ol>

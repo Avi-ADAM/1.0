@@ -34,7 +34,7 @@ export async function hidesPresence(fetch: FetchLike, uid: string): Promise<bool
     const data = await sendViaProxy(fetch, 'presenceHiddenFor', { uid }, { isSer: true });
     return data?.usersPermissionsUser?.data?.attributes?.hidePresence === true;
   } catch (e) {
-    console.warn('[presence] hidePresence read failed — treating as visible', e);
+    console.warn('[presence] hidePresence read failed - treating as visible', e);
     return false;
   }
 }

@@ -179,7 +179,7 @@ const holdHandler: ActionExecutionHandler = async (params, context, { notifier }
 export const holdStakeTransferConfig: ActionConfig = {
   key: 'holdStakeTransfer',
   description:
-    "A member of a partner rikma takes it on themselves to hold the rikma's share of another rikma's split — or steps back (release) while nothing was sent yet.",
+    "A member of a partner rikma takes it on themselves to hold the rikma's share of another rikma's split - or steps back (release) while nothing was sent yet.",
   graphqlOperation: holdHandler,
   paramSchema: {
     projectId: { type: 'string', required: true, description: 'The partner rikma, the one the money is for' },
@@ -227,7 +227,7 @@ export const confirmStakeIncomeConfig: ActionConfig = {
     act: { type: 'string', required: false, description: 'receivedFull unless said otherwise' },
     amount: { type: 'number', required: false, description: 'For receivedPartial' },
     why: { type: 'string', required: false, description: 'Free text shown to the giver' },
-    dueAt: { type: 'string', required: false, description: 'ISO date — for proposeDelay' }
+    dueAt: { type: 'string', required: false, description: 'ISO date - for proposeDelay' }
   },
   // The holder is checked against the transfer itself: the money is with them, whatever they are a member of.
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in' }],

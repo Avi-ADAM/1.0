@@ -128,13 +128,13 @@
   <section class="sh-kpis" aria-label={$t('shop.kpi.label')}>
     <a class="sh-kpi sh-card sh-kpi-link" class:sh-kpi-warn={(counts?.attention ?? 0) > 0} href="{base}/pipeline?attention=1">
       <span class="sh-section-label">{$t('shop.kpi.attention')}</span>
-      <span class="sh-kpi-value">{counts ? counts.attention : '—'}</span>
+      <span class="sh-kpi-value">{counts ? counts.attention : '-'}</span>
       <span class="sh-kpi-sub">{counts ? $t('shop.kpi.attentionSub', { count: counts.open }) : ''}</span>
     </a>
     {#if data.memberCount !== 1}
     <div class="sh-kpi sh-card">
       <span class="sh-section-label">{$t('shop.kpi.awaitingSplit')}</span>
-      <span class="sh-kpi-value sh-gold"><bdi>{summary ? fmtMoney(summary.awaiting) : '—'}</bdi></span>
+      <span class="sh-kpi-value sh-gold"><bdi>{summary ? fmtMoney(summary.awaiting) : '-'}</bdi></span>
       <a class="sh-kpi-sub" href="/moach/{projectId}/sales">{$t('shop.kpi.toSplit')}</a>
     </div>
     {/if}
@@ -154,7 +154,7 @@
     {/if}
     <div class="sh-kpi sh-card">
       <span class="sh-section-label">{$t('shop.kpi.month')}</span>
-      <span class="sh-kpi-value"><bdi>{summary ? fmtMoney(summary.recent) : '—'}</bdi></span>
+      <span class="sh-kpi-value"><bdi>{summary ? fmtMoney(summary.recent) : '-'}</bdi></span>
       <span class="sh-kpi-sub">{summary ? $t('shop.kpi.monthSub', { count: summary.recentCount, share: summary.siteShare }) : ''}</span>
     </div>
   </section>

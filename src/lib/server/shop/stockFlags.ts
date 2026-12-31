@@ -83,7 +83,7 @@ export async function readStockFlags(
     for (const v of vRes?.data?.productVariants?.data ?? []) out.variants.set(String(v.id), rowFlags(v.attributes));
     for (const p of pRes?.data?.matanots?.data ?? []) out.products.set(String(p.id), rowFlags(p.attributes));
   } catch (err) {
-    console.warn('[stockFlags] flags could not be read — reading -1 the legacy way:', err);
+    console.warn('[stockFlags] flags could not be read - reading -1 the legacy way:', err);
   }
   return out;
 }
@@ -111,7 +111,7 @@ export async function writeStock(
   const id = isVariant ? target.variantId : target.productId;
   if (!live && !write.unlimited && write.quant === -1) {
     console.warn(
-      `[stockFlags] ${isVariant ? 'variant' : 'product'} ${id}: a count of -1 written before the unlimited column is deployed — it reads as unlimited until then`
+      `[stockFlags] ${isVariant ? 'variant' : 'product'} ${id}: a count of -1 written before the unlimited column is deployed - it reads as unlimited until then`
     );
   }
   const qid = live

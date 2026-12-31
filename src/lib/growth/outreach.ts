@@ -41,17 +41,17 @@ const T: Record<GrowthLang, Record<OutreachKind, (f: Facts) => { subject?: strin
         `היי! אנחנו בונים ב-1💗1 רשת של נותני שירות עצמאיים.\n\n` +
         `נתקלנו ב-${f.name}${f.what ? ` (${f.what})` : ''} וחשבנו שהשירותים שלכם יכולים להתאים מאוד${f.collab}.\n\n` +
         `ב-1💗1 לקוחות מתארים במילים שלהם מה הם צריכים, ואנחנו מחברים אותם לנותני שירות מתאימים שמגישים הצעות.\n\n` +
-        `הכנו בשבילכם טיוטה של פרופיל עסקי. אפשר לעבור עליה, לתקן כל פרט ולהחליט אם להצטרף — או לא:\n${LINK_TOKEN}\n\n` +
+        `הכנו בשבילכם טיוטה של פרופיל עסקי. אפשר לעבור עליה, לתקן כל פרט ולהחליט אם להצטרף - או לא:\n${LINK_TOKEN}\n\n` +
         `מעניין אתכם להציץ?`
     }),
     professional: (f) => ({
       body:
         `שלום,\n\nפנינו אליכם כי ${f.name} עוסק ב${f.why || 'תחום'} שלקוחות מבקשים אצלנו${f.collab}.\n\n` +
         `1💗1 היא פלטפורמה שבה לקוחות מתארים צורך בשפה חופשית, ונותני שירות רלוונטיים מגישים הצעות. ההצטרפות היא בחירה שלכם, ושום דבר לא מתפרסם בלי אישורכם.\n\n` +
-        `הכנו טיוטת פרופיל מתוך המידע הציבורי עליכם — לעיון, תיקון ואישור:\n${LINK_TOKEN}\n\nבברכה,\nצוות 1💗1`
+        `הכנו טיוטת פרופיל מתוך המידע הציבורי עליכם - לעיון, תיקון ואישור:\n${LINK_TOKEN}\n\nבברכה,\nצוות 1💗1`
     }),
     whatsapp: (f) => ({
-      body: `היי! ראינו את ${f.name} וחשבנו שתתאימו לרשת נותני השירות של 1💗1 🙂 הכנו לכם טיוטת פרופיל — אפשר לתקן ולהחליט אם להצטרף: ${LINK_TOKEN}`
+      body: `היי! ראינו את ${f.name} וחשבנו שתתאימו לרשת נותני השירות של 1💗1 🙂 הכנו לכם טיוטת פרופיל - אפשר לתקן ולהחליט אם להצטרף: ${LINK_TOKEN}`
     }),
     email: (f) => ({
       subject: `הכנו טיוטת פרופיל ל-${f.name} ב-1💗1`,
@@ -78,7 +78,7 @@ const T: Record<GrowthLang, Record<OutreachKind, (f: Facts) => { subject?: strin
         `We prepared a draft profile from your public information, for you to review, correct and approve:\n${LINK_TOKEN}\n\nBest regards,\nThe 1💗1 team`
     }),
     whatsapp: (f) => ({
-      body: `Hi! We saw ${f.name} and think you'd fit the 1💗1 provider network 🙂 We prepared a draft profile — you can fix it and decide whether to join: ${LINK_TOKEN}`
+      body: `Hi! We saw ${f.name} and think you'd fit the 1💗1 provider network 🙂 We prepared a draft profile - you can fix it and decide whether to join: ${LINK_TOKEN}`
     }),
     email: (f) => ({
       subject: `A draft 1💗1 profile for ${f.name}`,
@@ -105,7 +105,7 @@ const T: Record<GrowthLang, Record<OutreachKind, (f: Facts) => { subject?: strin
         `أعددنا مسودة ملف من المعلومات العامة عنكم، للمراجعة والتصحيح والموافقة:\n${LINK_TOKEN}\n\nمع التحية،\nفريق 1💗1`
     }),
     whatsapp: (f) => ({
-      body: `مرحباً! رأينا ${f.name} ونعتقد أنكم مناسبون لشبكة مقدّمي الخدمات في 1💗1 🙂 أعددنا لكم مسودة ملف — يمكنكم تعديلها وتقرير الانضمام: ${LINK_TOKEN}`
+      body: `مرحباً! رأينا ${f.name} ونعتقد أنكم مناسبون لشبكة مقدّمي الخدمات في 1💗1 🙂 أعددنا لكم مسودة ملف - يمكنكم تعديلها وتقرير الانضمام: ${LINK_TOKEN}`
     }),
     email: (f) => ({
       subject: `مسودة ملف على 1💗1 لـ ${f.name}`,

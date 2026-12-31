@@ -259,7 +259,7 @@ export const createTaskAction: ActionConfig = {
     externalId: {
       type: 'string',
       required: false,
-      description: "Id of this task in the system that opened it (External Tasks API — idempotency + webhook key)"
+      description: "Id of this task in the system that opened it (External Tasks API - idempotency + webhook key)"
     },
     source: {
       type: 'string',

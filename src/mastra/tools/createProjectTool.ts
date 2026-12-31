@@ -14,7 +14,7 @@ export const createProjectTool = createTool({
   description:
     'Prepare the "create a Partnership" form (a Partnership is also called a rikma, or "רקמה") and return a link that opens it pre-filled. ' +
     'Nothing is created yet: status is "prepared" until the user opens the link and approves the form. ' +
-    'Give the user `url` exactly as returned — do not decode, shorten or rebuild it. ' +
+    'Give the user `url` exactly as returned - do not decode, shorten or rebuild it. ' +
     'A public-benefit or nonprofit initiative is a normal Partnership, not a failed business: every Partnership has a public support page ' +
     '(/project/<id>/support) where anyone can donate to it or fund a specific mission, so the public can cover the members\' work hours even when nothing is ever sold.',
   inputSchema: z.object({

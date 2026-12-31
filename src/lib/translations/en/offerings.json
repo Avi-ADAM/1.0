@@ -228,9 +228,9 @@
   },
   "resources": {
     "title": "My resources",
-    "subtitle": "Things and places you have and can share — with rikmas, with customers, or both",
+    "subtitle": "Things and places you have and can share - with rikmas, with customers, or both",
     "add": "Add a resource",
-    "empty": "You haven't added any resources yet. A 3D printer, a car, a spare room — anything you can share.",
+    "empty": "You haven't added any resources yet. A 3D printer, a car, a spare room - anything you can share.",
     "archive": "Remove",
     "archive_confirm": "Remove this resource from your profile?",
     "edit": "Edit",
@@ -246,7 +246,7 @@
     "unlinked_hint": "This resource was created without a resource type, so a rikma looking for it cannot find it. Remove it and add it again from the list.",
     "free_now": "free now",
     "taken_until": "taken until {{date}}",
-    "taken_open": "taken — no end date"
+    "taken_open": "taken - no end date"
   },
   "review": {
     "eyebrow": "A draft prepared for you",

@@ -78,7 +78,7 @@ export function resolveChannels(
     const intent = resolveIntent(config, params, result) as NotificationIntent;
     const channels = CHANNELS_BY_INTENT[intent];
     if (channels) return [...channels];
-    console.warn(`[notifications] unknown intent "${String(intent)}" — sending on socket only`);
+    console.warn(`[notifications] unknown intent "${String(intent)}" - sending on socket only`);
     return ['socket'];
   }
   return config.channels ? [...config.channels] : ['socket'];

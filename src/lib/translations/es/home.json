@@ -60,7 +60,7 @@
     "changeLanguage": "Cambiar idioma",
     "why": "Por qué importa",
     "shop": "Tienda online",
-    "homeAria": "1💗1 — inicio",
+    "homeAria": "1💗1 - inicio",
     "pageNav": "En esta página",
     "footer": "Enlaces",
     "itsYours": "Es tuyo",
@@ -102,7 +102,7 @@
     "doorsSub": "Cada uno lleva a una página propia. Elige el que más se te acerque.",
     "structureCta": "¿No estás seguro? Mira el mapa completo",
     "a7": "Un empleo estándar no me encaja",
-    "d5": "Edad, una pausa profesional o un ritmo propio — y en tus términos",
+    "d5": "Edad, una pausa profesional o un ritmo propio - y en tus términos",
     "a9": "Soy freelance y persigo al próximo cliente",
     "d7": "En lugar de perseguir el próximo euro: ingresos que se acumulan con socios",
     "a10": "Tengo un negocio y quiero clientes",
@@ -673,11 +673,11 @@
     "thirdWayLabel": "Vídeo: la tercera vía",
     "close": "Cerrar",
     "conciergeCta": "Mira: la conserjería de principio a fin (2:42)",
-    "conciergeLabel": "Video: la conserjería — del deseo a un trato completado",
+    "conciergeLabel": "Video: la conserjería - del deseo a un trato completado",
     "shopCta": "Mira cómo se crea una tienda",
     "shopLabel": "Vídeo: crear una tienda online sobre una rikma",
     "ideaToRikmaCta": "Mira el video: de una idea a una rikma",
-    "ideaToRikmaLabel": "Video: de una idea a una rikma — guía completa de una sociedad por consenso"
+    "ideaToRikmaLabel": "Video: de una idea a una rikma - guía completa de una sociedad por consenso"
   },
   "pageUrl": "https://www.1lev1.com/?lang=es",
   "motion": {
@@ -723,7 +723,7 @@
     "structureCta": "Ver cómo funciona el círculo por dentro"
   },
   "curves": {
-    "title": "Tres formas de ganarse la vida — y qué pasa el día en que paras",
+    "title": "Tres formas de ganarse la vida - y qué pasa el día en que paras",
     "lead": "Los mismos {{years}} años, tres trayectorias. Mueve el año en que dejas de trabajar y mira qué queda.",
     "baseline": "salario inicial",
     "axisYears": "años",
@@ -739,7 +739,7 @@
     },
     "freelancer": {
       "name": "Autónomo/a",
-      "d": "Una subida escalonada: reputación, cartera de clientes, clientes que vuelven. Y sin red — el día que dejas de trabajar, el ingreso se para contigo."
+      "d": "Una subida escalonada: reputación, cartera de clientes, clientes que vuelven. Y sin red - el día que dejas de trabajar, el ingreso se para contigo."
     },
     "partner": {
       "name": "Socio/a en una rikma",
@@ -756,9 +756,9 @@
   },
   "shop": {
     "eyebrow": "Tienda online impulsada por una rikma",
-    "title": "Lanza una tienda en un clic desde una plantilla lista — con backend por consenso, automatización de tareas y stock, y MCP",
+    "title": "Lanza una tienda en un clic desde una plantilla lista - con backend por consenso, automatización de tareas y stock, y MCP",
     "desc": "Variantes, galería, cobro online o coordinado, tareas automáticas de preparación y envío, consumo de recursos y reparto automático de beneficios.",
-    "stripTitle": "Abre tu propia tienda online sobre la rikma — plantilla lista en un clic o conectando tu web existente",
+    "stripTitle": "Abre tu propia tienda online sobre la rikma - plantilla lista en un clic o conectando tu web existente",
     "stripDesc": "Un backend gestionado por el consenso de los socios: variantes y stock, cobro o pago coordinado, automatización de tareas y recursos, herramientas MCP y reparto automático de beneficios.",
     "cta": "Cómo crear una tienda con 1💗1"
   },

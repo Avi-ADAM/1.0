@@ -81,7 +81,7 @@ const finalizeAskmAcceptanceHandler: ActionExecutionHandler = async (params, con
   if (!spOnAskm && vote.takerId && String(context.userId) === vote.takerId) {
     throw new ActionError(
       'VALIDATION_FAILED',
-      'Choose one of your resources or create one before agreeing — provideAssignedResource'
+      'Choose one of your resources or create one before agreeing - provideAssignedResource'
     );
   }
 

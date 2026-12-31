@@ -28,7 +28,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     },
     en: {
       subject: "You've been asked to be an account-recovery guardian",
-      body: (v) => `${v.name} asked you to be one of the guardians of their 1lev1 account. If they ever lose every device, you'll be asked to confirm — by voice or in person — that their new device really is theirs.\nIt only counts once you agree: ${SITE}/me/settings/recovery`
+      body: (v) => `${v.name} asked you to be one of the guardians of their 1lev1 account. If they ever lose every device, you'll be asked to confirm - by voice or in person - that their new device really is theirs.\nIt only counts once you agree: ${SITE}/me/settings/recovery`
     },
     ar: {
       subject: 'طُلب منك أن تكون وصيًّا لاستعادة حساب',
@@ -36,15 +36,15 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     },
     ru: {
       subject: 'Вас просят стать поручителем для восстановления аккаунта',
-      body: (v) => `${v.name} просит вас стать одним из поручителей своего аккаунта в 1lev1. Если он потеряет все устройства, вас попросят подтвердить — голосом или лично, — что новое устройство действительно его.\nЭто вступит в силу только после вашего согласия: ${SITE}/me/settings/recovery`
+      body: (v) => `${v.name} просит вас стать одним из поручителей своего аккаунта в 1lev1. Если он потеряет все устройства, вас попросят подтвердить - голосом или лично, - что новое устройство действительно его.\nЭто вступит в силу только после вашего согласия: ${SITE}/me/settings/recovery`
     },
     es: {
       subject: 'Te pidieron ser aval para recuperar una cuenta',
-      body: (v) => `${v.name} te pidió ser uno de los avales de su cuenta en 1lev1. Si alguna vez pierde todos sus dispositivos, se te pedirá confirmar —por voz o en persona— que su nuevo dispositivo es realmente suyo.\nSolo cuenta cuando aceptes: ${SITE}/me/settings/recovery`
+      body: (v) => `${v.name} te pidió ser uno de los avales de su cuenta en 1lev1. Si alguna vez pierde todos sus dispositivos, se te pedirá confirmar - por voz o en persona - que su nuevo dispositivo es realmente suyo.\nSolo cuenta cuando aceptes: ${SITE}/me/settings/recovery`
     },
     fr: {
       subject: 'On vous demande d’être garant pour la récupération d’un compte',
-      body: (v) => `${v.name} vous a demandé d’être l’un des garants de son compte 1lev1. Si cette personne perd un jour tous ses appareils, on vous demandera de confirmer — de vive voix ou en personne — que son nouvel appareil est bien le sien.\nCela ne compte qu’une fois que vous avez accepté : ${SITE}/me/settings/recovery`
+      body: (v) => `${v.name} vous a demandé d’être l’un des garants de son compte 1lev1. Si cette personne perd un jour tous ses appareils, on vous demandera de confirmer - de vive voix ou en personne - que son nouvel appareil est bien le sien.\nCela ne compte qu’une fois que vous avez accepté : ${SITE}/me/settings/recovery`
     },
     zh: {
       subject: '有人请您担任账户恢复守护人',
@@ -52,7 +52,7 @@ const TEXT: Record<Kind, Record<Lang, { subject: string; body: (v: Vars) => stri
     },
     hi: {
       subject: 'आपसे खाता-पुनर्प्राप्ति संरक्षक बनने का अनुरोध किया गया है',
-      body: (v) => `${v.name} ने आपसे अपने 1lev1 खाते के संरक्षकों में से एक बनने का अनुरोध किया है। अगर उनके सभी डिवाइस कभी खो जाएँ, तो आपसे पुष्टि करने को कहा जाएगा — आवाज़ से या आमने-सामने — कि उनका नया डिवाइस सचमुच उन्हीं का है।\nयह आपकी सहमति के बाद ही मान्य होगा: ${SITE}/me/settings/recovery`
+      body: (v) => `${v.name} ने आपसे अपने 1lev1 खाते के संरक्षकों में से एक बनने का अनुरोध किया है। अगर उनके सभी डिवाइस कभी खो जाएँ, तो आपसे पुष्टि करने को कहा जाएगा - आवाज़ से या आमने-सामने - कि उनका नया डिवाइस सचमुच उन्हीं का है।\nयह आपकी सहमति के बाद ही मान्य होगा: ${SITE}/me/settings/recovery`
     },
     ja: {
       subject: 'アカウント復元の守り手になる依頼が届きました',

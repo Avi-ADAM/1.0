@@ -106,7 +106,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
       consent: { text: 'I agree that my details go to the rikma on 1lev1', at: new Date().toISOString() }
     })
   });
-  e.target.innerHTML = res.ok ? 'Thank you — we will get back to you.' : 'Something went wrong, please try again.';
+  e.target.innerHTML = res.ok ? 'Thank you - we will get back to you.' : 'Something went wrong, please try again.';
 });
 <\/script>`);
 
@@ -131,7 +131,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
         name: 'Dana Cohen',
         phone: '050-0000000',
         email: 'dana@example.com',
-        message: 'Interested — please call me back',
+        message: 'Interested - please call me back',
         externalId: 'enquiry_1234',
         sourceLabel: 'Home page form',
         sourceUrl: 'https://my-site.example/',
@@ -139,14 +139,14 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
       })}'`,
       '',
       '# 201 → { success, duplicated:false, leadId, externalId, status:"new", taskId, warnings }',
-      '# 200 → duplicated:true — the same externalId, or the same person (phone/email) writing again'
+      '# 200 → duplicated:true - the same externalId, or the same person (phone/email) writing again'
     ].join('\n')
   );
 
   const leadsNodeSnippet = $derived(
     [
       "// Run this on YOUR server, right after someone submits the site's form.",
-      '// Keep the key in an env var — never ship it to the browser.',
+      '// Keep the key in an env var - never ship it to the browser.',
       `const res = await fetch('${leadsUrl}', {`,
       "  method: 'POST',",
       '  headers: {',
@@ -185,7 +185,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
       '  if (sent !== mine) return new Response(null, { status: 401 });',
       '',
       '  const { event, data } = JSON.parse(raw);',
-      '  // data = { leadId, externalId, status } — never the person, never who owns it.',
+      '  // data = { leadId, externalId, status } - never the person, never who owns it.',
       '  // status: new | contacted | talking | offered | won | paused | spam',
       '  await markMyEnquiry(data.externalId, event, data.status);',
       '  return new Response(null, { status: 204 });',
@@ -195,7 +195,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
 
   const leadsStatusSnippet = $derived(
     [
-      '# Needs a key with leads:read. Status only — no contact details, no log.',
+      '# Needs a key with leads:read. Status only - no contact details, no log.',
       `curl "${leadsUrl}/enquiry_1234" \\`,
       `  -H "Authorization: Bearer ${leadKeyForSnippet}"`,
       '',
@@ -206,16 +206,16 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
   const leadsAgentPrompt = $derived(
     `You are connecting my website's contact form to 1lev1, so that every enquiry ` +
       `also lands as a lead in our rikma (project ${projectId}), where a member picks it up. ` +
-      `Two ways — choose the one that fits the site:\n` +
-      `(A) The site has a server: after the form is submitted, POST from MY SERVER (never the browser — ` +
+      `Two ways - choose the one that fits the site:\n` +
+      `(A) The site has a server: after the form is submitted, POST from MY SERVER (never the browser - ` +
       `a call carrying an Origin header is refused) to ${leadsUrl} with header ` +
       `Authorization: Bearer <ONELEVONE_LEADS_KEY from env> (a key with leads:create). ` +
       `JSON body: name (required), phone and/or email (at least one), message, ` +
-      `externalId (my own enquiry id — retries with it never file twice), optional productId ` +
+      `externalId (my own enquiry id - retries with it never file twice), optional productId ` +
       `(a product id from ${rikmaAddress}/products), optional details (flat object, ≤30 keys, ` +
-      `primitive values, ≤4KB), sourceLabel, sourceUrl, utm, and consent {text, at} — the exact ` +
+      `primitive values, ≤4KB), sourceLabel, sourceUrl, utm, and consent {text, at} - the exact ` +
       `consent text the person ticked and an ISO timestamp; without it the answer is 400 CONSENT_REQUIRED. ` +
-      `201 = filed; 200 with duplicated:true = already known (same externalId or same person) — treat as success. ` +
+      `201 = filed; 200 with duplicated:true = already known (same externalId or same person) - treat as success. ` +
       `Never block or fail my user's flow if this call fails: log it and retry with the same externalId.\n` +
       `(B) A static site with no server: use a key with leads:create:public only, made for the site's ` +
       `exact origin(s). POST the same body from the page with fetch; the answer is only {success:true}. ` +
@@ -302,7 +302,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
   const nodeSnippet = $derived(
     [
       '// Run this on YOUR server, after the item is created.',
-      '// Keep the key in an env var — never ship it to the browser.',
+      '// Keep the key in an env var - never ship it to the browser.',
       `await fetch('${tasksUrl}', {`,
       "  method: 'POST',",
       '  headers: {',
@@ -343,7 +343,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
       '',
       '  const e = JSON.parse(raw);',
       '  // e.event: task.created | task.accepted | task.assigned | task.progress | task.done',
-      '  // e.externalId is YOUR id — use it to find the item and update it.',
+      '  // e.externalId is YOUR id - use it to find the item and update it.',
       '  await updateMyItem(e.externalId, e.status, e.assignee);',
       '  return new Response(null, { status: 204 });',
       '}'
@@ -382,7 +382,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
       `After an item is created, send an HTTPS POST from MY SERVER (never the browser) to ` +
       `${tasksUrl} with header Authorization: Bearer <ONELEVONE_API_KEY from env> ` +
       `and a JSON body: name (the title), description, link (back to the item), ` +
-      `externalId (my own item id — required, it makes retries safe), ` +
+      `externalId (my own item id - required, it makes retries safe), ` +
       (selectedMissionId ? `missionId (fixed: "${selectedMissionId}"), ` : '') +
       (target === 'user' && selectedUserId
         ? `assignedUserId (fixed: "${selectedUserId}"), `
@@ -391,13 +391,13 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
           : '') +
       `and urgency ("${urgency}"). Send assignedUserId OR roleIds, never both. ` +
       `A 201 with {success:true} means the task was opened; a response with ` +
-      `duplicated:true means I already reported that externalId — treat it as success. ` +
+      `duplicated:true means I already reported that externalId - treat it as success. ` +
       `Never block or fail my user's flow if this call fails: log it and retry up to ` +
       `3 times with backoff. ` +
       `For the sync back, expose a POST endpoint and register it as the callback URL. ` +
       `It receives {event, externalId, taskId, status, progress, naasa, assignee}. ` +
       `Verify the X-1lev1-Signature header: it is 'sha256=' + HMAC-SHA256 of the RAW ` +
-      `request body using my webhook secret — compare against the raw text, not against ` +
+      `request body using my webhook secret - compare against the raw text, not against ` +
       `re-serialised JSON. Map status (open | awaitingConsent | accepted | done) onto my ` +
       `item's own state.`
   );
@@ -846,7 +846,7 @@ document.getElementById('lead-form').addEventListener('submit', async (e) => {
                     </button>
                   </td>
                   <td>{m.name}</td>
-                  <td class="muted">{m.holder ?? '—'}</td>
+                  <td class="muted">{m.holder ?? '-'}</td>
                 </tr>
               {/each}
             </tbody>

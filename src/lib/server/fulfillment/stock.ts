@@ -138,7 +138,7 @@ export async function consumeStock(
     // Put the shelves back: without the ledger a retry would take them again.
     for (const t of touched) {
       await run('stockResourceSet', { id: t.before.id, data: { quantityConsumed: t.before.quantityConsumed } }).catch((e) =>
-        console.error('[stock] could not put back a shelf after a failed ledger write — check resource', t.before.id, e)
+        console.error('[stock] could not put back a shelf after a failed ledger write - check resource', t.before.id, e)
       );
     }
     throw err;

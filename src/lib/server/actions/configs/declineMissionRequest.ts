@@ -51,7 +51,7 @@ const declineMissionRequestHandler: ActionExecutionHandler = async (params, cont
 export const declineMissionRequestConfig: ActionConfig = {
   key: 'declineMissionRequest',
   description:
-    'Decline a mission join request (adds the applicant to OpenMission.declined) — only while no member has backed the candidacy (a yes or a counter).',
+    'Decline a mission join request (adds the applicant to OpenMission.declined) - only while no member has backed the candidacy (a yes or a counter).',
   graphqlOperation: declineMissionRequestHandler,
 
   paramSchema: {

@@ -581,7 +581,7 @@ export const growthConfigs: ActionConfig[] = [
       projectId,
       id: { type: 'string', required: true, description: 'The prospect' },
       stage: { type: 'string', required: true, description: 'The new stage' },
-      reason: { type: 'string', required: false, description: 'Why — required to leave "do not contact"' }
+      reason: { type: 'string', required: false, description: 'Why - required to leave "do not contact"' }
     }
   },
   {

@@ -42,7 +42,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   const pledge = await fetchPledge(exec, pledgeId);
   if (!pledge) throw new Error(`Stipend pledge ${pledgeId} not found`);
   if (pledge.status !== 'active') {
-    throw new Error('Only an active stipend pays out — this one is ' + pledge.status);
+    throw new Error('Only an active stipend pays out - this one is ' + pledge.status);
   }
   /**
    * The recipient may close the cycle too — by saying the money arrived. Money
@@ -118,7 +118,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     const received = Number(params.receivedAmount);
     if (!Number.isFinite(received) || received <= 0) throw new Error('receivedAmount must be a positive number');
     if (received > all.amount) {
-      throw new Error('More cannot have arrived than these hours come to — the rest belongs to its own cycle');
+      throw new Error('More cannot have arrived than these hours come to - the rest belongs to its own cycle');
     }
     amount = Math.round(received * 100) / 100;
     // Meter only the share of the hours this money paid for.
@@ -231,15 +231,15 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
           templates: {
             title: transferred
               ? { he: 'מלגת הקיום נשלחה', en: 'Your stipend was sent' }
-              : { he: 'מחזור המלגה נסגר — ההעברה בתיאום', en: 'Your stipend cycle closed — the transfer is being arranged' },
+              : { he: 'מחזור המלגה נסגר - ההעברה בתיאום', en: 'Your stipend cycle closed - the transfer is being arranged' },
             body: transferred
               ? {
-                  he: `${hours} שעות שאושרו × ${money(pledge.terms.stipendRate)} = ${money(amount)}. אישור הקבלה הוא מה שמעדכן את האחוזים — בלעדיו כלום לא זז.`,
-                  en: `${hours} approved hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}. Confirming it arrived is what updates the shares — until then nothing moves.`
+                  he: `${hours} שעות שאושרו × ${money(pledge.terms.stipendRate)} = ${money(amount)}. אישור הקבלה הוא מה שמעדכן את האחוזים - בלעדיו כלום לא זז.`,
+                  en: `${hours} approved hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}. Confirming it arrived is what updates the shares - until then nothing moves.`
                 }
               : {
-                  he: `${hours} שעות שאושרו × ${money(pledge.terms.stipendRate)} = ${money(amount)}. הכסף עוד לא יצא — נפתח כרטיס העברה עם צ׳אט לתיאום, ואפשר לכתוב שם לאן להעביר.`,
-                  en: `${hours} approved hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}. The money has not gone out yet — a transfer card with a chat is open, so you can say where to send it.`
+                  he: `${hours} שעות שאושרו × ${money(pledge.terms.stipendRate)} = ${money(amount)}. הכסף עוד לא יצא - נפתח כרטיס העברה עם צ׳אט לתיאום, ואפשר לכתוב שם לאן להעביר.`,
+                  en: `${hours} approved hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}. The money has not gone out yet - a transfer card with a chat is open, so you can say where to send it.`
                 }
           },
           // Sent: the recipient's receipt is awaited. Not yet: only news of the arrangement.
@@ -306,13 +306,13 @@ export const settleStipendCycleConfig: ActionConfig = {
       type: 'boolean',
       required: false,
       description:
-        'Funder only: pay past the monthly ceiling too. Off by default — what the ceiling holds back is not lost, it stays open for both sides to decide on, and the recipient still confirms what arrives.'
+        'Funder only: pay past the monthly ceiling too. Off by default - what the ceiling holds back is not lost, it stays open for both sides to decide on, and the recipient still confirms what arrives.'
     },
     receivedAmount: {
       type: 'number',
       required: false,
       description:
-        'Recipient only: what actually arrived, when it differs from what is due — less leaves the rest of the hours owed, more (up to what the hours come to) means the funder paid past the monthly ceiling. Omit for "what is due".'
+        'Recipient only: what actually arrived, when it differs from what is due - less leaves the rest of the hours owed, more (up to what the hours come to) means the funder paid past the monthly ceiling. Omit for "what is due".'
     },
     reference: { type: 'string', required: false, description: 'Any date inside the cycle (defaults to now)' },
     cycleStart: { type: 'string', required: false, description: 'Explicit window start' },

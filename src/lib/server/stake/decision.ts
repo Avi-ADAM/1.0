@@ -196,7 +196,7 @@ export async function resetClock(
     );
     return { timegramaId: tg?.createTimegrama?.data?.id ? String(tg.createTimegrama.data.id) : null, deadline: deadline.toISOString() };
   } catch (e) {
-    console.warn('[stake] timegrama creation failed — the proposal will not mature on silence:', e);
+    console.warn('[stake] timegrama creation failed - the proposal will not mature on silence:', e);
     return { timegramaId: null, deadline: deadline.toISOString() };
   }
 }

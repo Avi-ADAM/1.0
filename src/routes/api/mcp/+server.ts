@@ -144,7 +144,7 @@ function makeFixRejectedApiKeyTool(reason: 'malformed' | 'unknown' | 'revoked') 
     return createTool({
         id: 'fixRejectedApiKey',
         description:
-            `STOP — the 1lev1 API key this client sent was REJECTED (${reason}). You are ` +
+            `STOP - the 1lev1 API key this client sent was REJECTED (${reason}). You are ` +
             'NOT connected to the user\'s account and no mission, timer or project tool is ' +
             'available. This is NOT the same as an unregistered user, so do not simply tell ' +
             'them to sign up. Call this tool for the repair steps and relay them.' + CONNECT_DOCS,
@@ -356,7 +356,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             // the agent off to mint a key that the same stale config will shadow on
             // the next restart. Name the failure instead.
             console.warn(
-                `[MCP] Rejected key (${verdict}) at ${url.pathname} — exposing the repair tools only.`
+                `[MCP] Rejected key (${verdict}) at ${url.pathname} - exposing the repair tools only.`
             );
             toolsToExpose = {
                 fixRejectedApiKey: makeFixRejectedApiKeyTool(verdict),
@@ -391,7 +391,7 @@ async function handleMcpRequest(request: Request, url: URL, svelteFetch: typeof 
             description: user
                 ? '1lev1 Platform APIs with direct AI Agents and Context access over standard MCP'
                 : isRejected(verdict)
-                    ? `NOT CONNECTED — the API key this client sent was rejected (${verdict}). ` +
+                    ? `NOT CONNECTED - the API key this client sent was rejected (${verdict}). ` +
                       'Call fixRejectedApiKey. Delete the stale config entry before minting a ' +
                       'new key, or the replacement will be shadowed again.'
                     : 'Limited access to 1lev1 Platform. Please authenticate for full AI Agent and Tool access.',

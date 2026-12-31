@@ -38,7 +38,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   if (hours == null && rate == null) throw new Error('Propose hours, a rate, or both');
   if (hours != null && hours > MAX_HOURS) throw new Error(`Hours must be at most ${MAX_HOURS}`);
   const why = String(params.why ?? '').trim();
-  if (why.length < MIN_NOTE) throw new Error(`Say why in at least ${MIN_NOTE} characters — a bare number is not a conversation`);
+  if (why.length < MIN_NOTE) throw new Error(`Say why in at least ${MIN_NOTE} characters - a bare number is not a conversation`);
 
   const exec = execFromContext(context);
   const current = await fetchObjectChangeDecision(exec, decisionId);
@@ -46,7 +46,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   const standing = standingRound(current);
   const same = (a: number | null, b: number | null | undefined) => a == null || (b != null && Math.abs(a - Number(b)) < 1e-6);
   if (same(hours, standing.hm) && same(rate, standing.price)) {
-    throw new Error('A counter has to change the terms — to accept them, approve; to talk it over, use the chat');
+    throw new Error('A counter has to change the terms - to accept them, approve; to talk it over, use the chat');
   }
 
   const run = (qid: string, vars: Record<string, unknown>) => strapi.execute(qid, vars, context.jwt, context.fetch);
@@ -77,8 +77,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
           templates: {
             title: { he: 'הלקוחה הציעה תנאים אחרים', en: 'The customer proposed other terms' },
             body: {
-              he: `ל"${deal.missionName}": ${h} שעות × ${r}. השעון התאפס — אפשר לאשר, להציע שוב או לדבר על זה.`,
-              en: `For "${deal.missionName}": ${h} hours × ${r}. The clock reset — approve, propose again, or talk it over.`
+              he: `ל"${deal.missionName}": ${h} שעות × ${r}. השעון התאפס - אפשר לאשר, להציע שוב או לדבר על זה.`,
+              en: `For "${deal.missionName}": ${h} hours × ${r}. The clock reset - approve, propose again, or talk it over.`
             }
           },
           // A counter opens a new round and resets the clock for every member.

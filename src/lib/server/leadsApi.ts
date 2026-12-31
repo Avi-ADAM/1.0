@@ -28,7 +28,7 @@ export const PUBLIC_LEADS_PER_IP_HOUR = 10;
  */
 export function publicLeadKeyRefusal(scopes: string[], allowedOrigins: string[]): string | null {
   if (!scopes.includes(LEADS_CREATE_PUBLIC_SCOPE)) return null;
-  if (scopes.length > 1) return `${LEADS_CREATE_PUBLIC_SCOPE} goes on a key of its own — the key is visible in the page`;
+  if (scopes.length > 1) return `${LEADS_CREATE_PUBLIC_SCOPE} goes on a key of its own - the key is visible in the page`;
   if (!allowedOrigins.length) return `${LEADS_CREATE_PUBLIC_SCOPE} needs the site's address (allowedOrigins)`;
   return null;
 }

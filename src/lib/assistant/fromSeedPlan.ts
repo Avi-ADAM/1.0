@@ -268,7 +268,7 @@ export function boardItemsToBlueprint(
   if (!c.products.length && !c.missions.length && !c.resources.length) return null;
 
   const parsed = BlueprintInputSchema.safeParse({
-    fields: { track: rikma.track ?? 'business', name: clip(rikma.name, 120) || '—' },
+    fields: { track: rikma.track ?? 'business', name: clip(rikma.name, 120) || '-' },
     products: c.products,
     missions: c.missions,
     resources: c.resources,

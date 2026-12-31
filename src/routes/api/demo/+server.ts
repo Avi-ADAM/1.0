@@ -307,7 +307,7 @@ export const POST: RequestHandler = async ({ request, fetch, getClientAddress })
         phone ? `📱 ${esc(phone)}` : null,
         `🎯 ${TRACK_LABELS[track]}`,
         `🕒 ${TIME_MODE_LABELS[timeMode]}${preferredTime ? ` · ${esc(preferredTime)}` : ''}`,
-        `🌐 ${esc(lang)} · 📍 ${esc(page || '—')} · ${esc(source)}`,
+        `🌐 ${esc(lang)} · 📍 ${esc(page || '-')} · ${esc(source)}`,
         strapiId ? `🗄 demo-request #${strapiId}` : null,
         meetingLink ? `🚪 פגישת אורח: ${esc(meetingLink)}` : null,
         tasks.coordActId && projectId

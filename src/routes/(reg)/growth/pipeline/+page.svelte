@@ -108,7 +108,7 @@
                 {#if r.researchConfidence}
                   {$t(`growth.confidence.${r.researchConfidence}`)}
                   <div class="gr-muted gr-small">{$t('growth.pipeline.verifiedOf', { verified: r.verifiedClaims, total: r.totalClaims })}</div>
-                {:else}<span class="gr-muted">—</span>{/if}
+                {:else}<span class="gr-muted">-</span>{/if}
               </td>
               <td title={p.reasons.map((x) => $t(`growth.reason.${x.key}`, { value: x.value ?? '' })).join(' · ')}>
                 <span class="sh-num">{p.score}</span>

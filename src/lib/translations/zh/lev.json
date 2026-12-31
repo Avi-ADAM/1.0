@@ -21,10 +21,10 @@
     "timerStoppedTitle": "1💗1 计时器已停止",
     "timerQuotaReached": "{{name}}您好，{{mission}}的计时器已停止，因为商定的小时已经用完。请创建一项新任务。",
     "timerNearEndTitle": "1💗1 计时器即将结束",
-    "timerWarn10Pct": "{{name}}您好，{{mission}}的分配时间只剩 10%——请考虑创建一项新任务。",
-    "timerWarn5Pct": "{{name}}您好，{{mission}}的分配时间只剩 5%——请考虑创建一项新任务。",
-    "timerWarn5Min": "{{name}}您好，{{mission}}只剩 5 分钟——请考虑创建一项新任务。",
-    "timerWarn1Min": "{{name}}您好，{{mission}}只剩 1 分钟——请考虑创建一项新任务。"
+    "timerWarn10Pct": "{{name}}您好，{{mission}}的分配时间只剩 10% - 请考虑创建一项新任务。",
+    "timerWarn5Pct": "{{name}}您好，{{mission}}的分配时间只剩 5% - 请考虑创建一项新任务。",
+    "timerWarn5Min": "{{name}}您好，{{mission}}只剩 5 分钟 - 请考虑创建一项新任务。",
+    "timerWarn1Min": "{{name}}您好，{{mission}}只剩 1 分钟 - 请考虑创建一项新任务。"
   },
   "cards": {
     "approve": "我想要",
@@ -198,7 +198,7 @@
         "partial": "只到账了一部分",
         "none": "什么都没到账",
         "reaffirm": "我已全部转出",
-        "refused": "现在无法这样做。可能已经有人回复了——请尝试刷新。",
+        "refused": "现在无法这样做。可能已经有人回复了 - 请尝试刷新。",
         "proposeDelay": "申请另一个日期",
         "approveDelay": "批准新的日期",
         "counterDelay": "提出另一个日期",
@@ -252,7 +252,7 @@
       "cycle": "周期",
       "howMuchThisMonth": "您这个月花了多少？",
       "planned": "计划",
-      "toApproveReported": "待批准——每月支出，报告人",
+      "toApproveReported": "待批准 - 每月支出，报告人",
       "forLabel": "用于",
       "notYetReported": "（负责成员尚未报告）",
       "moreCycles": "此项支出的其他未结周期：{{count}}。一起签署 →",
@@ -265,8 +265,8 @@
       "stockReceipt": "已收货入库",
       "receiptUnits": "{{count}} 件",
       "receiptWorth": "价值：",
-      "receiptOpening": "期初数量——没有新的价值",
-      "receiptYouGive": "您提供这项资源——您的签名会让它上架",
+      "receiptOpening": "期初数量 - 没有新的价值",
+      "receiptYouGive": "您提供这项资源 - 您的签名会让它上架",
       "receiptGiverSigns": "提供者签署后即上架，其他所有人的沉默即为同意",
       "approveReceipt": "批准收货"
     },
@@ -275,14 +275,14 @@
       "recurHead": "🔁 定期资源 · 提议与里克玛共享一项资源",
       "askedVal": "要求的价值",
       "offerAtSource": "在来源页面上报价",
-      "withdrawSelfNomination": "撤回您的自荐——您发起的资源提议将完全关闭",
+      "withdrawSelfNomination": "撤回您的自荐 - 您发起的资源提议将完全关闭",
       "acceptedVal": "接受的价值",
       "perCycleHint": "每个周期的预估成本",
       "everyNMonths": "· 每 {{count}} 个月",
       "everyNYears": "· 每 {{count}} 年",
       "totalInvest": "预估总投入",
       "totalInvestHint": "整个期间的预估总投入",
-      "noEndDate": "没有结束日期——直到被标记为完成",
+      "noEndDate": "没有结束日期 - 直到被标记为完成",
       "cycleApprovalNote": "每个周期都会开启一笔费用，由里克玛批准实际支出"
     },
     "welcome": {
@@ -317,8 +317,8 @@
       "senderLabel": "转出方",
       "receiverLabel": "收款方",
       "chat": "私聊",
-      "confirmSent": "确认——我已转出",
-      "confirmReceived": "确认——我已收到",
+      "confirmSent": "确认 - 我已转出",
+      "confirmReceived": "确认 - 我已收到",
       "senderConfirmed": "转出方已确认",
       "receiverConfirmed": "收款方已确认",
       "pendingConfirm": "等待中",
@@ -347,7 +347,7 @@
       "hide": "隐藏",
       "hidden": "提议已隐藏",
       "hideHint": "这份提议将不再显示在这里；不会通知提供者",
-      "hideError": "已经在协商中的提议无法隐藏——请批准它，或者在桌面上提出其他条款",
+      "hideError": "已经在协商中的提议无法隐藏 - 请批准它，或者在桌面上提出其他条款",
       "error": "操作失败"
     },
     "common": {
@@ -431,7 +431,7 @@
     "sugestmi": {
       "head": "推荐的任务",
       "offerAtSource": "在需求池页面上报价",
-      "withdrawSelfNomination": "撤回您的自荐——您发起的任务将完全关闭",
+      "withdrawSelfNomination": "撤回您的自荐 - 您发起的任务将完全关闭",
       "rikmaValue": "里克玛价值"
     },
     "wishApplied": "您的提议已成功发送",
@@ -454,7 +454,7 @@
       "monthlyChargeHint": "每个月都会开启一笔费用，以确认实际支出",
       "activeUpdatedOffer": "有效的修订提议",
       "changesMade": "所做的更改：",
-      "pleaseReview": "这项资源提交了一份修订后的提议——请查看。"
+      "pleaseReview": "这项资源提交了一份修订后的提议 - 请查看。"
     }
   },
   "taskApproval": {
@@ -492,7 +492,7 @@
       "resolved": "共识讨论已达成决定",
       "resolvedShare": "商定的份额",
       "toDiscussion": "打开完整讨论 ←",
-      "voteStillNeeded": "该决定为投票提供指引——最终批准仍在这张卡片上进行。"
+      "voteStillNeeded": "该决定为投票提供指引 - 最终批准仍在这张卡片上进行。"
     },
     "successMessage": "分配已成功批准！🎉",
     "errorMessage": "批准分配时出错。请重试。",
@@ -532,7 +532,7 @@
   "diun": {
     "labelMoney": "有助于完成转账的信息（账号、转账详情等）",
     "labelRejection": "拒绝的理由（至少 27 个字符）",
-    "labelDiscussion": "消息——请参考之前的消息",
+    "labelDiscussion": "消息 - 请参考之前的消息",
     "labelForum": "写一条消息...",
     "typing": "{{names}}正在输入…",
     "typingSomeone": "有人正在输入…",
@@ -567,7 +567,7 @@
   "revenue": {
     "siteShareDecision": {
       "title": "您对 1💗1 的贡献",
-      "sub": "从您的收入（{{basis}} {{currency}}）中——1💗1 的管理与合伙服务。建议：{{proposed}} {{currency}}。按建议给、多给或少给——这是您个人的贡献，不会改变其他伙伴的份额。",
+      "sub": "从您的收入（{{basis}} {{currency}}）中 - 1💗1 的管理与合伙服务。建议：{{proposed}} {{currency}}。按建议给、多给或少给 - 这是您个人的贡献，不会改变其他伙伴的份额。",
       "skipped": "您这次选择不给。您可以更改。",
       "gave": "您给了 {{amount}} {{currency}}。您可以更新。",
       "asIs": "按建议（{{proposed}}）",
@@ -602,12 +602,12 @@
       "saved": "已保存 💗",
       "errSave": "保存失败",
       "errNet": "保存出错",
-      "autoNotice": "这次分配已经自动批准并关闭。您并没有阻止它——剩下的只是确认您个人给 1💗1 的付出。",
+      "autoNotice": "这次分配已经自动批准并关闭。您并没有阻止它 - 剩下的只是确认您个人给 1💗1 的付出。",
       "body": "选择从您在这次分配中的个人份额里给 1💗1 多少，或者这次跳过。这不会影响伙伴们的分配。"
     },
     "siteShareIncomeCard": {
       "cardType": "网站份额收入",
-      "body": "这是来自一个里克玛成员的网站份额收入。没有产品或交付步骤——只需确保有人自愿收款，并且付出者和收款人都确认资金已经转移。",
+      "body": "这是来自一个里克玛成员的网站份额收入。没有产品或交付步骤 - 只需确保有人自愿收款，并且付出者和收款人都确认资金已经转移。",
       "totalIncome": "总收入",
       "you": "您",
       "transfers": "成员转账",
@@ -634,7 +634,7 @@
     "sessionsTotal": "共 {{total}} 小时",
     "savedNote": "这段时间里做了什么",
     "counterQuote": "随计时器保存的备注",
-    "counterSessions": "标记您有异议的计时记录——它们的小时会从您的版本中扣除，并列在理由中。您也可以手动设定小时数，更低或更高。",
+    "counterSessions": "标记您有异议的计时记录 - 它们的小时会从您的版本中扣除，并列在理由中。您也可以手动设定小时数，更低或更高。",
     "counterDisputed": "有异议"
   },
   "weget": {
@@ -644,7 +644,7 @@
     "reportedExpenseOf": "报告了一笔支出：",
     "actualAmountPlaceholder": "本月实际支出金额",
     "confirmExpense": "确认支出",
-    "doneResourceTitle": "结束每月资源——不会再开启每月费用",
+    "doneResourceTitle": "结束每月资源 - 不会再开启每月费用",
     "doneResource": "完成（结束资源）",
     "endMineHint": "这项资源是你自己的承诺，因此会立即结束，无需等待批准。",
     "endMineConfirm": "立即结束",
@@ -666,7 +666,7 @@
     "approveStockReceipt": "批准一次收货入库",
     "receiptUnits": "{{count}} 件",
     "receiptWorth": "价值：",
-    "receiptOpening": "期初数量——没有新的价值"
+    "receiptOpening": "期初数量 - 没有新的价值"
   },
   "levchat": {
     "messagePlaceholder": "写下您的消息..."
@@ -691,7 +691,7 @@
     "accepted": "已接受",
     "awaitingAccept": "等待接受",
     "openForRoles": "向以下角色开放：",
-    "openUnassigned": "开放——未分配",
+    "openUnassigned": "开放 - 未分配",
     "start": "开始：",
     "due": "截止：",
     "description": "描述",
@@ -731,7 +731,7 @@
     "exit": "退出",
     "chat": "聊天",
     "notAFit": "目前不合适",
-    "closeSelfNomination": "关闭整个自荐——候选人会收到一条礼貌的说明",
+    "closeSelfNomination": "关闭整个自荐 - 候选人会收到一条礼貌的说明",
     "notNow": "暂不",
     "willJoinRikma": "批准也会把他们带进里克玛",
     "roundDates": "这份报价中的日期：",
@@ -746,7 +746,7 @@
     "everyNYears": "· 每 {{count}} 年",
     "totalInvest": "预估总投入：",
     "totalInvestHint": "整个期间的预估总投入",
-    "noEndDate": "没有结束日期——直到被标记为完成",
+    "noEndDate": "没有结束日期 - 直到被标记为完成",
     "recurringApprovalNote": "批准会启动定期资源引擎；之后每个周期都会开启一笔自己的费用，由里克玛批准实际支出",
     "recurringJoinNote": "批准会把提供者带进里克玛并启动定期资源引擎；之后每个周期才会为实际支出开启一笔自己的费用",
     "missionBackfillTitle": "包含承接任务的人过去工作的 {{count}} 个月",
@@ -758,8 +758,8 @@
     "backfillShow": "逐月查看",
     "backfillNote": "批准这项资源也就批准了这些付款，每一笔都会计入提供者的份额。您可以提出不同的版本或开启讨论。",
     "resourceOfferedTo": "提供给：",
-    "assignedChooseNote": "未经您的同意，不会有任何东西登记在您的名下：选择您的一项资源或创建一项新资源——这就是您的批准。",
-    "assignedWaitingNote": "等待{{name}}选择他们提供的资源并明确批准——他们的沉默不等于同意。",
+    "assignedChooseNote": "未经您的同意，不会有任何东西登记在您的名下：选择您的一项资源或创建一项新资源 - 这就是您的批准。",
+    "assignedWaitingNote": "等待{{name}}选择他们提供的资源并明确批准 - 他们的沉默不等于同意。",
     "chooseAndApprove": "选择资源并批准"
   },
   "hachlata": {
@@ -794,7 +794,7 @@
     "pendingApproval": "等待批准"
   },
   "decisionMaking": {
-    "refinementSent": "精确化版本已发送——现在轮到对方了。",
+    "refinementSent": "精确化版本已发送 - 现在轮到对方了。",
     "couldNotSend": "无法发送精确化版本",
     "refineSaleClaim": "精确化销售主张",
     "proposeVersion": "提出您能签署的版本。在回应时间窗口内保持沉默，意味着桌面上的版本会自动获批。",
@@ -817,8 +817,8 @@
     "showAll": "显示全部",
     "stillLoading": "正在加载其余内容…",
     "loadIncomplete": "部分卡片未能加载。",
-    "diamondsHint": "1💗1 之心——点击钻石来筛选行动",
-    "studsHint": "1💗1 之心——点击计数器来筛选行动",
+    "diamondsHint": "1💗1 之心 - 点击钻石来筛选行动",
+    "studsHint": "1💗1 之心 - 点击计数器来筛选行动",
     "heartTitle": "1💗1 之心",
     "toggleCoinsCards": "将视图从硬币切换为卡片",
     "negotiationLocation": "地点",
@@ -902,7 +902,7 @@
     "joinSuggestion": "推荐加入并执行任务的里克玛",
     "chatOnJoining": "关于加入的聊天",
     "openPublicPage": "双击查看{{projectName}}的公开页面",
-    "missionNameHint": "任务名称——双击展开",
+    "missionNameHint": "任务名称 - 双击展开",
     "suggestedMission": "推荐的任务",
     "neededSkills": "所需技能",
     "lastDate": "执行任务的最后日期",
@@ -1034,11 +1034,11 @@
       "transferSend": "一笔您要转出的转账",
       "transferRecive": "一笔转给您的转账",
       "siteSharePay": "您承诺的平台份额",
-      "siteShareDecide": "分配已获批——请确认您的份额",
-      "stipendCycle": "一个津贴周期已结束——需要付款",
-      "stipendSent": "已标记为已转出——等待您确认",
-      "stipendAccrued": "已获批的小时——等待付款",
-      "stipendTransfer": "金额已确定——正在安排转账",
+      "siteShareDecide": "分配已获批 - 请确认您的份额",
+      "stipendCycle": "一个津贴周期已结束 - 需要付款",
+      "stipendSent": "已标记为已转出 - 等待您确认",
+      "stipendAccrued": "已获批的小时 - 等待付款",
+      "stipendTransfer": "金额已确定 - 正在安排转账",
       "shiftDeclare": "{{count}} 个班次等待您的回复",
       "shiftDraft": "您在草案中有 {{count}} 个位置",
       "shiftHole": "这个班次还没有人值守",
@@ -1051,9 +1051,9 @@
       "fulfillOpen": "订单 {{order}} · 向{{role}}角色开放",
       "fulfillWave": "一批 {{count}} 个订单",
       "fulfillStock": "库存偏低：{{name}}",
-      "fulfillRule": "由{{name}}提出——等待您的回复",
-      "fulfillRuleAnon": "一条落到您身上的规则——等待您的回复",
-      "fulfillRuleCounter": "{{name}}提出了修改——等待您的回复"
+      "fulfillRule": "由{{name}}提出 - 等待您的回复",
+      "fulfillRuleAnon": "一条落到您身上的规则 - 等待您的回复",
+      "fulfillRuleCounter": "{{name}}提出了修改 - 等待您的回复"
     },
     "title": {
       "transfer": "{{from}} → {{to}}",
@@ -1122,7 +1122,7 @@
     "type": "来自您网站订单的待办",
     "order": "订单 {{order}}",
     "due": "截止 {{when}}",
-    "late": "已逾期——原定 {{when}} 截止",
+    "late": "已逾期 - 原定 {{when}} 截止",
     "pref": {
       "pickup": "自取",
       "delivery": "配送",
@@ -1132,48 +1132,48 @@
     "call": "致电买家",
     "whatsapp": "WhatsApp",
     "waText": "您好，关于订单 {{order}}",
-    "openToRole": "向{{role}}角色中的任何人开放——谁承接就归谁。",
+    "openToRole": "向{{role}}角色中的任何人开放 - 谁承接就归谁。",
     "yourRole": "您的",
-    "inMission": "在任务“{{mission}}”之内——小时计入它的计时器",
+    "inMission": "在任务“{{mission}}”之内 - 小时计入它的计时器",
     "take": "我来接手",
     "taken": "归您了",
     "done": "完成 ✓",
     "doneShipped": "已发货 ✓",
     "doneFulfilled": "已送达 ✓",
-    "doneToast": "好的——已标记，买家会收到更新",
-    "effectFailed": "待办已标记，但订单状态没有改变——值得去看一下订单",
+    "doneToast": "好的 - 已标记，买家会收到更新",
+    "effectFailed": "待办已标记，但订单状态没有改变 - 值得去看一下订单",
     "openOrder": "订单详情",
     "error": "出了点问题，请重试",
-    "typeStock": "采购待办——库存偏低",
+    "typeStock": "采购待办 - 库存偏低",
     "wave": "一批 {{count}} 个订单",
     "waveItems": "{{count}} 件商品",
     "waveShipped": "全部 {{count}} 个已发货 ✓",
     "waveFulfilled": "全部 {{count}} 个已送达 ✓",
     "waveDone": "全部 {{count}} 个已完成 ✓",
-    "wavePartial": "已标记 {{done}} 个，{{failed}} 个未标记——值得去看一下订单",
-    "waveToast": "好的——已标记 {{count}} 个订单，买家们会收到更新",
+    "wavePartial": "已标记 {{done}} 个，{{failed}} 个未标记 - 值得去看一下订单",
+    "waveToast": "好的 - 已标记 {{count}} 个订单，买家们会收到更新",
     "onHand": "货架上：{{count}}",
     "lowAt": "库存偏低阈值：{{count}}",
     "dispatchOn": "发出日：{{day}}",
-    "openToAll": "向整个里克玛开放——谁承接就归谁。",
+    "openToAll": "向整个里克玛开放 - 谁承接就归谁。",
     "receive": "我收到了库存",
     "receiveQty": "到了多少件？",
     "receivePrice": "单价",
-    "receiveHint": "里克玛批准后——或者提供者签署后以沉默方式通过——价值会计入资源提供者名下。对于已经计入过的期初数量：价格为 0。",
+    "receiveHint": "里克玛批准后 - 或者提供者签署后以沉默方式通过 - 价值会计入资源提供者名下。对于已经计入过的期初数量：价格为 0。",
     "receiveSubmit": "收货",
     "cancel": "取消",
-    "doneNoReceipt": "完成——暂不收货",
+    "doneNoReceipt": "完成 - 暂不收货",
     "handOff": "转交给别人",
     "openOrders": "所有订单",
     "openStock": "库存界面",
     "receivedSettled": "已收货并上架",
-    "receivedGiver": "已收货——等待资源提供者签名",
-    "receivedWaiting": "已收货——如果到 {{when}} 无人反对，就会上架",
-    "receivedActOpen": "收货已记录，但待办没有关闭——您可以手动标记",
+    "receivedGiver": "已收货 - 等待资源提供者签名",
+    "receivedWaiting": "已收货 - 如果到 {{when}} 无人反对，就会上架",
+    "receivedActOpen": "收货已记录，但待办没有关闭 - 您可以手动标记",
     "handedTo": "待办已转交",
     "handedRole": "待办已回到该角色，其持有人已收到通知",
     "handedAll": "待办现在向整个里克玛开放",
-    "handedNobody": "目前没有其他人持有该角色——已建议里克玛发布一项开放的任务",
+    "handedNobody": "目前没有其他人持有该角色 - 已建议里克玛发布一项开放的任务",
     "openMission": "发布任务"
   },
   "fulfillRule": {
@@ -1213,9 +1213,9 @@
     "noClock": "在您同意之前，不会为您开设任何内容。",
     "agree": "我同意",
     "counter": "提出修改",
-    "noReject": "这里没有“不”：您可以修改规则——这是一次开启新一轮的反提议。",
-    "agreed": "您已同意——规则已生效",
-    "agreedWaiting": "您的同意已记录——规则仍在等待其他人",
+    "noReject": "这里没有“不”：您可以修改规则 - 这是一次开启新一轮的反提议。",
+    "agreed": "您已同意 - 规则已生效",
+    "agreedWaiting": "您的同意已记录 - 规则仍在等待其他人",
     "error": "出了点问题，请重试",
     "counteredBy": "{{name}}对您的规则提出了修改：",
     "countered": "有人对您的规则提出了修改：",
@@ -1266,14 +1266,14 @@
     "why": "原因",
     "beyond": "超出范围",
     "breach": {
-      "noPolicy": "里克玛还没有促销范围——每一项促销都是一份提议",
+      "noPolicy": "里克玛还没有促销范围 - 每一项促销都是一份提议",
       "kind": "这种促销类型不在范围之内",
-      "pct": "{{value}}%——超出范围（{{limit}}%）",
+      "pct": "{{value}}% - 超出范围（{{limit}}%）",
       "pctUnknown": "力度取决于价格（范围：最多 {{limit}}%）",
-      "days": "{{value}} 天——比范围更长（{{limit}}）",
+      "days": "{{value}} 天 - 比范围更长（{{limit}}）",
       "who": "范围只允许特定角色发起促销"
     },
-    "startsLate": "如果在开始日期之后才获批，则从获批时开始——结束时间不变。",
+    "startsLate": "如果在开始日期之后才获批，则从获批时开始 - 结束时间不变。",
     "silence": "到 {{date}} 仍无回应即视为同意。",
     "signed": "已签署 {{ok}}/{{total}}",
     "policy": {
@@ -1282,7 +1282,7 @@
       "floorNone": "允许低于成本",
       "whoMembers": "里克玛的任何成员都可以发起",
       "whoRoles": "只有特定角色可以发起",
-      "arranged": "在对话中约定的折扣最多 {{pct}}%——无需询问"
+      "arranged": "在对话中约定的折扣最多 {{pct}}% - 无需询问"
     },
     "btn": {
       "approve": "批准",
@@ -1305,14 +1305,14 @@
       "maxDays": "最多多少天",
       "why": "为什么是这个版本？",
       "zeroHint": "0 = 不做促销。这是一次反提议，而不是否决。",
-      "endsOnCap": "没有结束日期——直到件数售完",
+      "endsOnCap": "没有结束日期 - 直到件数售完",
       "capUnits": "件数上限"
     },
     "toast": {
       "signed": "您已签署桌面上的版本",
-      "applied": "所有人都已签署——已获批",
+      "applied": "所有人都已签署 - 已获批",
       "countered": "您的版本已摆上桌面，计时重新开始",
-      "error": "出了点问题——请重试"
+      "error": "出了点问题 - 请重试"
     },
     "datesUntilStock": "{{from}} 起，售完即止"
   },
@@ -1343,28 +1343,28 @@
     "cancel": "取消",
     "failed": "无法保存您的回答",
     "registered": "资源已在里克玛中登记在您的名下",
-    "recorded": "您的批准已保存——等待其他成员"
+    "recorded": "您的批准已保存 - 等待其他成员"
   },
   "assignedOptions": {
     "button": "更多选项",
     "title": "如何处理提供给您的资源？",
     "terms": "精确化条款",
-    "termsHint": "一份反报价——价格、数量、日期、细节。成员们会回应它，而选择您的资源仍然就是您的批准。",
+    "termsHint": "一份反报价 - 价格、数量、日期、细节。成员们会回应它，而选择您的资源仍然就是您的批准。",
     "reassign": "转给另一位成员",
     "reassignHint": "建议由里克玛中的其他人提供这项资源。",
     "withdraw": "退出",
     "withdrawHint": "不适合我。资源会保留，并向任何能够提供它的人开放。",
     "toWhom": "转给谁？",
     "pickMember": "选择一位成员",
-    "reassignNote": "投票会重新开始——针对资源以及由谁提供——对方必须明确批准。",
+    "reassignNote": "投票会重新开始 - 针对资源以及由谁提供 - 对方必须明确批准。",
     "withdrawNote": "不会有任何东西登记在您的名下。资源会向整个社区开放，每一份报价都会交给里克玛投票。",
     "why": "给里克玛的一句话（可选）",
     "reassignSubmit": "转交",
     "withdrawSubmit": "退出",
     "back": "返回",
     "failed": "操作没有保存",
-    "passed": "已转交——等待对方回复",
-    "withdrawn": "您已退出——资源现在向所有人开放"
+    "passed": "已转交 - 等待对方回复",
+    "withdrawn": "您已退出 - 资源现在向所有人开放"
   },
   "hoverHint": {
     "splitVote": "就分配里克玛累积利润的申请投票",
@@ -1423,7 +1423,7 @@
     "resourceSuggest": "提议共享一项资源并加入里克玛",
     "joinMission": "就承接一项任务并加入里克玛的申请投票",
     "resourceReceived": "确认收到资源的申请",
-    "negoSoonHint": "这里的协商功能即将推出——目前，请说明您的理由，并以期望的条款创建一项新资源。"
+    "negoSoonHint": "这里的协商功能即将推出 - 目前，请说明您的理由，并以期望的条款创建一项新资源。"
   },
   "splitDate": {
     "closesOn": "金额于 {{date}} 截止",
@@ -1441,9 +1441,9 @@
   "autoSplit": {
     "scheduled": "按里克玛规则自动分配",
     "agreedDate": "在商定的日期分配",
-    "onlyTransfer": "分配本身已经没有需要批准的内容了——里克玛已经同意。只剩下确认转账。",
+    "onlyTransfer": "分配本身已经没有需要批准的内容了 - 里克玛已经同意。只剩下确认转账。",
     "details": "分配详情",
-    "giveLine": "您在这次分配中的利润：{{share}}。我们建议将其中的 {{percent}}% 给 1💗1——{{amount}}。",
+    "giveLine": "您在这次分配中的利润：{{share}}。我们建议将其中的 {{percent}}% 给 1💗1 -{{amount}}。",
     "giveCta": "给 1💗1"
   },
   "outsiderNo": {

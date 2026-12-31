@@ -424,7 +424,7 @@
             {:else if field === 'nameKind'}
               <span class="font-semibold">{$t(`lev.decisionCounter.nameKind.${nameKindChoice(votes[field].proposed)}`)}</span>
             {:else}
-              <span class="font-semibold" dir="auto">{votes[field].proposed || '—'}</span>
+              <span class="font-semibold" dir="auto">{votes[field].proposed || '-'}</span>
             {/if}
           </div>
         {/if}

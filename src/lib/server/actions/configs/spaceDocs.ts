@@ -191,7 +191,7 @@ const createSpaceDocHandler: ActionExecutionHandler = async (params, context, { 
     if (!ALLOWED_MIME.has(mime)) throw new Error(`Unsupported file type: ${mime || 'unknown'}`);
     const fileName = clean(params.fileName) ?? storageKey.split('/').pop() ?? 'file';
     const head = await confirmStored(storageKey, { fileName, mime }, (context.fetch ?? fetch) as typeof fetch);
-    if (!head) throw new Error('The upload did not arrive — try again');
+    if (!head) throw new Error('The upload did not arrive - try again');
     stored = { fileName, mime, size: head.size };
   }
 
@@ -234,7 +234,7 @@ const createSpaceDocHandler: ActionExecutionHandler = async (params, context, { 
 export const createSpaceDocConfig: ActionConfig = {
   key: 'createSpaceDoc',
   description:
-    "Add a document, image or link to a rikma's shared library. The file is uploaded first — to the private bucket via /api/v1/space-docs/upload-url (storageKey), or to Strapi via /api/upload (fileId) where the bucket is not configured; this writes the record.",
+    "Add a document, image or link to a rikma's shared library. The file is uploaded first - to the private bucket via /api/v1/space-docs/upload-url (storageKey), or to Strapi via /api/upload (fileId) where the bucket is not configured; this writes the record.",
   graphqlOperation: createSpaceDocHandler,
 
   paramSchema: {
@@ -246,8 +246,8 @@ export const createSpaceDocConfig: ActionConfig = {
     fileName: { type: 'string', required: false, description: 'Original file name, for the download' },
     mime: { type: 'string', required: false, description: 'Content type the object was uploaded with' },
     sha256: { type: 'string', required: false, description: 'Hex sha256 of the file, computed in the browser (P2P pilot)' },
-    url: { type: 'string', required: false, description: 'http(s) address — required for link' },
-    showTo: { type: 'string', required: false, description: "Links: 'library' (default) | 'members' — also in the rikma's header | 'public' — also on its public page" },
+    url: { type: 'string', required: false, description: 'http(s) address - required for link' },
+    showTo: { type: 'string', required: false, description: "Links: 'library' (default) | 'members' - also in the rikma's header | 'public' - also on its public page" },
     pictureFrom: { type: 'string', required: false, description: 'Links: a picture address from previewLink, copied to our library' },
     pictureId: { type: 'string', required: false, description: 'Links: an uploaded picture (Strapi upload id)' },
     note: { type: 'string', required: false, description: 'Free description' },
@@ -322,12 +322,12 @@ const updateSpaceDocHandler: ActionExecutionHandler = async (params, context, { 
 export const updateSpaceDocConfig: ActionConfig = {
   key: 'updateSpaceDoc',
   description:
-    "Rename, re-file or re-describe an entry in a rikma's shared library. The uploaded file itself is never replaced — a new version is a new entry.",
+    "Rename, re-file or re-describe an entry in a rikma's shared library. The uploaded file itself is never replaced - a new version is a new entry.",
   graphqlOperation: updateSpaceDocHandler,
 
   paramSchema: {
     docId: { type: 'string', required: true, description: 'The space-doc to edit' },
-    projectId: { type: 'string', required: true, description: 'The rikma that owns it — re-checked server-side' },
+    projectId: { type: 'string', required: true, description: 'The rikma that owns it - re-checked server-side' },
     name: { type: 'string', required: false, description: 'New display name' },
     note: { type: 'string', required: false, description: 'New description ("" clears it)' },
     folder: { type: 'string', required: false, description: 'New logical path ("" clears it)' },
@@ -386,7 +386,7 @@ export const archiveSpaceDocConfig: ActionConfig = {
 
   paramSchema: {
     docId: { type: 'string', required: true, description: 'The space-doc to archive' },
-    projectId: { type: 'string', required: true, description: 'The rikma that owns it — re-checked server-side' },
+    projectId: { type: 'string', required: true, description: 'The rikma that owns it - re-checked server-side' },
     restore: { type: 'boolean', required: false, description: 'true puts it back on the shelf' }
   },
 

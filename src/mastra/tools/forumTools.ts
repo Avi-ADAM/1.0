@@ -35,7 +35,7 @@ function summarizeActionError(error: any): string {
   const details = Array.isArray(error?.details) ? error.details : [];
   const messages = [...new Set(details.map((d: any) => String(d?.message ?? '')))].filter(Boolean);
   const qid = details[0]?.extensions?.queryId;
-  return [error?.message, qid && `query ${qid}`, messages.join(' | ')].filter(Boolean).join(' — ');
+  return [error?.message, qid && `query ${qid}`, messages.join(' | ')].filter(Boolean).join(' - ');
 }
 
 const SITE = 'https://www.1lev1.com';

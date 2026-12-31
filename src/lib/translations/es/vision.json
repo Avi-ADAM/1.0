@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "¿Tienes una idea? Haz socios a quienes la construyen — en vez de perseguir inversores | 1lev1",
+    "title": "¿Tienes una idea? Haz socios a quienes la construyen - en vez de perseguir inversores | 1lev1",
     "description": "Otra forma de emprender: en lugar de presentaciones, inversores y sueldos que hay que financiar, quien trabaja en la idea se convierte en socio según lo que aportó. Pruébalo ahora y mira tu idea como una rikma."
   },
   "hero": {
     "eyebrow": "◈ ¿Tienes una idea? ◈",
-    "h1": "En vez de perseguir inversores — haz socios a quienes construyen el negocio",
+    "h1": "En vez de perseguir inversores - haz socios a quienes construyen el negocio",
     "sub": "El camino habitual: una presentación, inversores y luego sueldos para los empleados. El camino de la rikma: las personas que habrían sido tus primeras contrataciones se suman como socios, y cada una recibe una participación según lo que realmente aportó. Menos dinero que reunir, menos contratos y más gente a la que le importa que funcione.",
     "ctaTry": "Ver mi idea como una rikma",
     "ctaStart": "Crear una rikma",
@@ -23,15 +23,15 @@
     "usual_r5": "Si se acaba el dinero, el negocio se detiene.",
     "rikma": "El camino de la rikma",
     "rikma_r1": "Empiezas a trabajar desde la primera semana: publicas misiones y quien encaja se suma.",
-    "rikma_r2": "Todos los que construyen el negocio — con trabajo, dinero o equipo — reciben una parte según su aportación.",
+    "rikma_r2": "Todos los que construyen el negocio - con trabajo, dinero o equipo - reciben una parte según su aportación.",
     "rikma_r3": "Un socio no cuesta un sueldo. Solo hay que reunir dinero para lo que no puede llegar mediante la sociedad.",
     "rikma_r4": "Quien ve una necesidad abre una misión, y los socios la aprueban. Tú no eres el cuello de botella.",
     "rikma_r5": "El negocio sigue avanzando sin un gran presupuesto, porque cada uno invierte en su propia parte.",
-    "fit": "Encaja especialmente cuando el negocio se construye sobre todo con el trabajo y las habilidades de las personas, y cuando prefieres socios comprometidos a empleados asalariados. Un inversor puede sumarse igualmente — como socio, según el dinero que aporte."
+    "fit": "Encaja especialmente cuando el negocio se construye sobre todo con el trabajo y las habilidades de las personas, y cuando prefieres socios comprometidos a empleados asalariados. Un inversor puede sumarse igualmente - como socio, según el dinero que aporte."
   },
   "demo": {
     "title": "Mira cómo tu idea se convierte en una rikma",
-    "sub": "Describe la idea en unas pocas frases. Nuestra IA la divide en misiones, los recursos que te faltan y lo que venderá el negocio — y muestra la participación de cada socio.",
+    "sub": "Describe la idea en unas pocas frases. Nuestra IA la divide en misiones, los recursos que te faltan y lo que venderá el negocio - y muestra la participación de cada socio.",
     "label": "¿Cuál es la idea?",
     "placeholder": "Por ejemplo: quiero abrir una cafetería de barrio que sea también espacio de coworking y talleres. Tengo experiencia en gestión; me faltan un barista, un interiorista y alguien que sepa comercializar...",
     "tryExample": "O prueba un ejemplo:",
@@ -46,12 +46,12 @@
     "working": "Preparando la rikma…",
     "runNote": "Un boceto rápido de nuestra IA",
     "claude": "Preguntar a Claude",
-    "claudeNote": "Una respuesta más inteligente y profesional — se abre en Claude con tu idea",
+    "claudeNote": "Una respuesta más inteligente y profesional - se abre en Claude con tu idea",
     "claudeCopied": "Tu solicitud también se copió. Si el cuadro en Claude está vacío, pégala (Ctrl+V).",
-    "claudePrompt": "Quiero construir esta idea como una rikma en 1lev1 — una sociedad consensuada en la que el trabajo, los recursos y el dinero que aporta cada socio se convierten en su parte de la sociedad.\n\nLa idea:\n{{idea}}\n\nDesglósala como un consultor de negocios profesional:\n1. Misiones abiertas a socios — para cada una: qué hay que hacer exactamente, cuántas horas aproximadamente y una tarifa por hora razonable de mercado.\n2. Recursos que faltan (equipo, espacio, dinero, servicios) y su valor estimado.\n3. Qué venderá el negocio, a quién y a qué precio.\n4. La parte inicial de cada socio en la sociedad, según el valor de lo que aporta.\n5. Los riesgos principales y el primer paso que conviene dar esta semana.\n\nSi tienes conectado el conector de 1lev1 (https://1lev1.com/mcp), prepara con esto un borrador de rikma que yo pueda aprobar.",
+    "claudePrompt": "Quiero construir esta idea como una rikma en 1lev1 - una sociedad consensuada en la que el trabajo, los recursos y el dinero que aporta cada socio se convierten en su parte de la sociedad.\n\nLa idea:\n{{idea}}\n\nDesglósala como un consultor de negocios profesional:\n1. Misiones abiertas a socios - para cada una: qué hay que hacer exactamente, cuántas horas aproximadamente y una tarifa por hora razonable de mercado.\n2. Recursos que faltan (equipo, espacio, dinero, servicios) y su valor estimado.\n3. Qué venderá el negocio, a quién y a qué precio.\n4. La parte inicial de cada socio en la sociedad, según el valor de lo que aporta.\n5. Los riesgos principales y el primer paso que conviene dar esta semana.\n\nSi tienes conectado el conector de 1lev1 (https://1lev1.com/mcp), prepara con esto un borrador de rikma que yo pueda aprobar.",
     "connector": "O: conecta Claude al conector de 1lev1 y crea una rikma de demostración profesional",
     "connectorNote": "Un poco más de esfuerzo (unos minutos, una sola vez), pero Claude no solo responde: construye una rikma de demostración real con una página de edición, con productos, misiones, recursos y socios. No necesitas cuenta, basta un correo; al final de la página de edición te registras y la rikma se crea justo después.",
-    "connectorStep1": "Conecta el conector siguiendo la guía —",
+    "connectorStep1": "Conecta el conector siguiendo la guía -",
     "connectorGuide": "guía de conexión",
     "connectorStep2": "Pega a Claude el mensaje que le pide usar las herramientas:",
     "connectorCopy": "Copiar el mensaje",
@@ -65,12 +65,12 @@
     "shareNote": "El porcentaje es la participación inicial de quien toma la misión, si cada misión la toma un socio distinto. En una rikma real la participación se actualiza según las horas realmente aprobadas, e incluye también dinero y equipo.",
     "resources": "Recursos que faltan",
     "products": "Lo que venderá el negocio",
-    "moreRows": "El borrador completo tiene {{count}} filas más — y todas se pueden editar.",
+    "moreRows": "El borrador completo tiene {{count}} filas más - y todas se pueden editar.",
     "fuller": "En el borrador completo cada fila se puede editar, y puedes invitar a socios desde ya.",
     "continue": "Continuar al borrador completo",
     "withAgent": "O hazlo con Claude u otro agente de IA",
     "err": {
-      "too-short": "Cuéntanos un poco más sobre la idea — al menos unas cuantas frases.",
+      "too-short": "Cuéntanos un poco más sobre la idea - al menos unas cuantas frases.",
       "too-long": "Es demasiado largo para la vista rápida. Resúmelo en un párrafo, o continúa al borrador completo en el sitio.",
       "rate-limited": "Ya lo has intentado varias veces. Puedes continuar al borrador completo en el sitio, o hacerlo con tu propio agente de IA.",
       "busy": "La herramienta está saturada hoy. Puedes continuar al borrador completo en el sitio, o volver a intentarlo mañana.",
@@ -82,8 +82,8 @@
     "title": "Dónde suelen atascarse ideas como esta",
     "sub": "No por falta de gente ni de ganas. La mayoría de las iniciativas se detienen en los mismos cuatro puntos:",
     "g1": "Un grupo de WhatsApp lleno de entusiasmo, y nadie sabe cuál es exactamente su tarea esta semana.",
-    "g2": "Uno aporta dinero, otro equipo, otro un año de trabajo — y no hay una forma justa de compararlos.",
-    "g3": "Un acuerdo de socios cuesta mucho, tarda meses y congela lo acordado el primer día — justo cuando todo sigue cambiando.",
+    "g2": "Uno aporta dinero, otro equipo, otro un año de trabajo - y no hay una forma justa de compararlos.",
+    "g3": "Un acuerdo de socios cuesta mucho, tarda meses y congela lo acordado el primer día - justo cuando todo sigue cambiando.",
     "g4": "La persona fundadora se convierte en un cuello de botella: cada decisión, cada idea y cada paso pasan por ella, hasta que se agota."
   },
   "steps": {
@@ -91,9 +91,9 @@
     "s1_t": "Describe la idea",
     "s1_b": "Con tus palabras. La IA la divide en un borrador: misiones, recursos que faltan y lo que venderá el negocio. Todo se puede editar.",
     "s2_t": "Publica misiones y recursos abiertos",
-    "s2_b": "Cada misión con un alcance en horas y una tarifa, cada recurso con un valor. Quien encaja se suma a través de una misión — sin entrevista de trabajo y sin contrato laboral.",
+    "s2_b": "Cada misión con un alcance en horas y una tarifa, cada recurso con un valor. Quien encaja se suma a través de una misión - sin entrevista de trabajo y sin contrato laboral.",
     "s3_t": "Cada aportación se registra y se convierte en participación",
-    "s3_b": "Horas de trabajo, dinero, equipo y espacio — todo se mide en las mismas unidades y lo aprueban los socios. Todos ven las mismas cuentas.",
+    "s3_b": "Horas de trabajo, dinero, equipo y espacio - todo se mide en las mismas unidades y lo aprueban los socios. Todos ven las mismas cuentas.",
     "s4_t": "Cualquier socio puede impulsar",
     "s4_b": "Un socio que ve una necesidad propone una nueva misión, un recurso o un contacto con un actor externo, y la rikma lo aprueba. El negocio avanza aunque no estés presente.",
     "s5_t": "Se decide por consenso, al ritmo que fijaste",
@@ -108,7 +108,7 @@
     "bring": "Qué se aporta",
     "sell": "Qué vende",
     "retreat_t": "Un centro de retiros",
-    "retreat_idea": "Alojamiento, cocina con huerta, talleres y spa — que también se alquila a facilitadores.",
+    "retreat_idea": "Alojamiento, cocina con huerta, talleres y spa - que también se alquila a facilitadores.",
     "retreat_who": "buscar terreno, construcción por fases, chef, facilitadores de talleres, marketing a productores",
     "retreat_bring": "terreno, materiales de construcción, equipo de alojamiento, capital para la diferencia",
     "retreat_sell": "estancias y retiros, terapias, alquiler para eventos",
@@ -154,20 +154,20 @@
     "agent_b": "Conecta Claude u otro agente a 1lev1 en pocos clics y gestiona la rikma desde el chat: un borrador a partir de tu idea, abrir misiones, un temporizador de horas de trabajo y lo que espera aprobación.",
     "example": "\"Tengo una idea para una cafetería de barrio que sea también espacio de trabajo. Prepárame una rikma con las primeras misiones.\"",
     "agent_cta": "Cómo conectar un agente de IA",
-    "humans": "En ambos casos, toda decisión que afecta a otros socios queda en manos de personas — la IA prepara, tú apruebas."
+    "humans": "En ambos casos, toda decisión que afecta a otros socios queda en manos de personas - la IA prepara, tú apruebas."
   },
   "doubts": {
     "title": "Preguntas que hacen los fundadores",
     "q1_q": "¿Sin ningún acuerdo? ¿No es arriesgado?",
-    "q1_a": "Los acuerdos no desaparecen — quedan registrados en el sistema: quién se comprometió a qué, con qué tarifa y quién lo aprobó. Es una base más clara que la mayoría de los acuerdos, y se actualiza por el camino. Si en algún momento quieres también un acuerdo formal, se redacta a partir de los datos y no desde cero.",
+    "q1_a": "Los acuerdos no desaparecen - quedan registrados en el sistema: quién se comprometió a qué, con qué tarifa y quién lo aprobó. Es una base más clara que la mayoría de los acuerdos, y se actualiza por el camino. Si en algún momento quieres también un acuerdo formal, se redacta a partir de los datos y no desde cero.",
     "q2_q": "¿Cómo se compara a quien aporta dinero con quien aporta trabajo?",
     "q2_a": "Cada aportación recibe un valor: una hora según la tarifa acordada, el dinero por su importe, el equipo y el espacio por lo que valen. Todo entra en la misma cuenta, así que en cualquier momento se ve la participación de cada uno.",
     "q3_q": "¿Y si un socio desaparece a mitad de camino?",
     "q3_a": "Una misión que no avanza no se queda atascada: la rikma puede proponer liberarla, y quien la tiene recibe tiempo para responder. Lo que ya aportó sigue siendo suyo, y la misión vuelve a quedar abierta para otra persona.",
     "q4_q": "¿Pierdo el control sobre mi idea?",
-    "q4_a": "El rumbo y los valores están escritos en la rikma desde el principio, y quien se suma, se suma a ellos. Las decisiones son compartidas, pero nadie puede imponer un veto — tampoco contra ti. Y tu trabajo como fundador cuenta como cualquier otra aportación.",
+    "q4_a": "El rumbo y los valores están escritos en la rikma desde el principio, y quien se suma, se suma a ellos. Las decisiones son compartidas, pero nadie puede imponer un veto - tampoco contra ti. Y tu trabajo como fundador cuenta como cualquier otra aportación.",
     "q5_q": "¿Y si aun así necesito un inversor?",
-    "q5_a": "Ningún problema. Un inversor se suma a la rikma como cualquier socio: el dinero que aporta se registra como aportación, y recibe una participación según su valor. La diferencia es que no es el único que recibe una parte — quienes construyeron el negocio también."
+    "q5_a": "Ningún problema. Un inversor se suma a la rikma como cualquier socio: el dinero que aporta se registra como aportación, y recibe una participación según su valor. La diferencia es que no es el único que recibe una parte - quienes construyeron el negocio también."
   },
   "close": {
     "title": "Tu idea espera socios",

@@ -82,7 +82,7 @@ export const blockResourceDatesConfig: ActionConfig = {
 
   paramSchema: {
     spId: { type: 'string', required: true, description: 'The resource to block' },
-    userId: { type: 'string', required: true, description: 'The holder — must be the caller' },
+    userId: { type: 'string', required: true, description: 'The holder - must be the caller' },
     start: { type: 'string', required: true, description: 'Block start (ISO)' },
     end: { type: 'string', required: false, description: 'Block end (ISO). Omit for open-ended' },
     note: { type: 'string', required: false, description: 'Why, for the holder’s own reference' }

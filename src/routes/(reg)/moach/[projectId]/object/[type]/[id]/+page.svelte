@@ -114,7 +114,7 @@
     add($t('moach.objectDetail.created'), formatDate(attrs.createdAt));
     if (attrs.noofhours != null) add($t('moach.objectDetail.hours'), `${attrs.noofhours}${attrs.perhour ? ` · ${attrs.perhour} ${$t('moach.objectDetail.perhour')}` : ''}`);
     if (type === 'betahalich') {
-      add($t('moach.objectDetail.progress'), `${Math.round((attrs.howmanyhoursalready ?? 0) * 100) / 100} ${$t('moach.objectDetail.of')} ${attrs.hoursassinged ?? '—'} ${$t('moach.objectDetail.hours')}`);
+      add($t('moach.objectDetail.progress'), `${Math.round((attrs.howmanyhoursalready ?? 0) * 100) / 100} ${$t('moach.objectDetail.of')} ${attrs.hoursassinged ?? '-'} ${$t('moach.objectDetail.hours')}`);
       add($t('moach.objectDetail.start'), formatDate(attrs.start));
     }
     add($t('moach.objectDetail.kind'), attrs.kindOf);

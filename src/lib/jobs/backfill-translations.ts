@@ -72,7 +72,7 @@ export function buildUrl(base: string, args: Args, key: string): string {
 }
 
 const USAGE = `
-backfill-translations — fill the UGC translation cache before a guest arrives
+backfill-translations - fill the UGC translation cache before a guest arrives
 
   --status              what is left and what it would cost. Changes nothing.
   --dry                 decide out loud. No request is bought, no row is written,
@@ -87,8 +87,8 @@ SCHEDULER_BASE_URL) if it is not http://127.0.0.1:3000.
 `.trim();
 
 function printStatus(body: any): void {
-    console.log(`state dir  : ${body.stateDir ?? '(none — TRANSLATE_STATE_DIR is unset, the cursor is not persisted)'}`);
-    console.log(`engine     : ${body.engine ?? 'none — identity rows only (free)'}`);
+    console.log(`state dir  : ${body.stateDir ?? '(none - TRANSLATE_STATE_DIR is unset, the cursor is not persisted)'}`);
+    console.log(`engine     : ${body.engine ?? 'none - identity rows only (free)'}`);
     console.log('');
     console.log('surfaces reading the cache:');
     for (const [key, on] of Object.entries(body.surfaces ?? {})) {
@@ -98,20 +98,20 @@ function printStatus(body: any): void {
     console.log('sources:');
     for (const s of body.sources ?? []) {
         const c = s.cursor;
-        console.log(`   ${s.active ? 'active ' : 'skipped'}  tier ${s.tier}  ${s.key} — ${s.label}`);
+        console.log(`   ${s.active ? 'active ' : 'skipped'}  tier ${s.tier}  ${s.key} - ${s.label}`);
         console.log(
             `            cursor: ${c ? `page ${c.page}${c.pageCount ? ` of ${c.pageCount}` : ''}, ${c.passes} full pass(es), last ${c.lastRun ?? 'never'}` : 'never run'}`
         );
     }
     console.log('');
     const g = body.governor ?? {};
-    console.log(`governor   : day ${g.day} — ${g.total}/${g.rpd} spent (backfill ${g.backfill}/${g.backfillCeiling}, on-demand ${g.onDemand})`);
+    console.log(`governor   : day ${g.day} - ${g.total}/${g.rpd} spent (backfill ${g.backfill}/${g.backfillCeiling}, on-demand ${g.onDemand})`);
     console.log('');
     const d = body.demand ?? {};
     console.log(`guest demand: ${d.outstanding ?? 0} outstanding string(s)`);
     for (const row of d.byLocale ?? []) console.log(`   ${row.locale}  ${row.count} ask(s)`);
     if (!d.outstanding) {
-        console.log('   (empty. Either nobody has missed yet, or TRANSLATE_STATE_DIR is unset —');
+        console.log('   (empty. Either nobody has missed yet, or TRANSLATE_STATE_DIR is unset -');
         console.log('    without it the log has nowhere to live and the walk order is all there is.)');
     }
 }
@@ -122,13 +122,13 @@ function printRun(body: any): void {
     console.log(`walked        : ${body.walked} node(s)`);
     console.log(`considered    : ${body.considered} distinct string(s)`);
     console.log(`already cached: ${body.alreadyCached}`);
-    console.log(`identity rows : ${body.identityRows}  (free — no engine request)`);
+    console.log(`identity rows : ${body.identityRows}  (free - no engine request)`);
     console.log(`requests      : ${body.requests}`);
     console.log(`rows          : ${body.rowsCreated} created, ${body.rowsSkipped} skipped, ${body.rowsRejected} rejected`);
     console.log(`cache pairs   : ${body.covered} (locale x string) now filled`);
     if (body.unfilled) console.log(`unfilled      : ${body.unfilled} (the engine returned nothing usable)`);
     console.log(`stopped       : ${body.stopped}${body.reason ? ` (${body.reason})` : ''}`);
-    if (body.dry) console.log('\n(dry run — nothing was bought, nothing was written, the cursor was not moved)');
+    if (body.dry) console.log('\n(dry run - nothing was bought, nothing was written, the cursor was not moved)');
 }
 
 export async function main(argv: string[] = process.argv.slice(2)): Promise<number> {
@@ -145,7 +145,7 @@ export async function main(argv: string[] = process.argv.slice(2)): Promise<numb
     try {
         res = await fetch(url);
     } catch (err) {
-        console.error(`could not reach the app at ${BASE} — is it running?`);
+        console.error(`could not reach the app at ${BASE} - is it running?`);
         console.error(err instanceof Error ? err.message : err);
         return 1;
     }

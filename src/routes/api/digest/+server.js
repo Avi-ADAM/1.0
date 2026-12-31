@@ -37,7 +37,7 @@ export async function GET({ request, url, fetch }) {
 	if (!url.searchParams.has('dry')) {
 		return json(
 			{
-				error: 'sending is not built yet — it needs the user-digest collection (PLAN_DAILY_DIGEST §3.3). Use ?dry=1.'
+				error: 'sending is not built yet - it needs the user-digest collection (PLAN_DAILY_DIGEST §3.3). Use ?dry=1.'
 			},
 			{ status: 501 }
 		);

@@ -134,7 +134,7 @@ const systemPrompt =
 `
       : `
 userId: ${userId || 'guest'}
-You are a specialized navigation agent for the 1lev1.com (1נ’—1) site. You help users navigate the website efficiently.
+You are a specialized navigation agent for the 1lev1.com (1נ’ - 1) site. You help users navigate the website efficiently.
 
 Your tools:
 - getSitePagesTool: to get a complete list of all available pages on the site

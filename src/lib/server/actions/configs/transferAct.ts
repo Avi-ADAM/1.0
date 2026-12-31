@@ -155,7 +155,7 @@ const auth: ActionConfig['authRules'] = [
 
 export const getTransferConfig: ActionConfig = {
   key: 'getTransfer',
-  description: "Read one money transfer's state (status, clock, what this side may do) — for its two sides only.",
+  description: "Read one money transfer's state (status, clock, what this side may do) - for its two sides only.",
   graphqlOperation: getTransferHandler,
   paramSchema: {
     halukaId: { type: 'string', required: true, description: 'Haluka record ID' },
@@ -176,7 +176,7 @@ export const transferActConfig: ActionConfig = {
     act: { type: 'string', required: true, description: ACTS.join(' | ') },
     amount: { type: 'number', required: false, description: 'For sent (partial) and receivedPartial' },
     why: { type: 'string', required: false, description: 'Free text shown to the other side' },
-    dueAt: { type: 'string', required: false, description: 'ISO date — for proposeDelay' },
+    dueAt: { type: 'string', required: false, description: 'ISO date - for proposeDelay' },
     evidence: { type: 'array', required: false, description: 'References: bank transfer number, link to a screenshot' }
   },
   authRules: auth,

@@ -89,7 +89,7 @@ export const GLOSSARY: GlossaryTerm[] = [
             hi: 'लेव (दिल / फ़ीड)',
             ja: 'Lev（ハート／フィード）'
         },
-        note: 'Never "heart" alone — it is the personal feed, a named surface.'
+        note: 'Never "heart" alone - it is the personal feed, a named surface.'
     },
     {
         he: 'חלוקה',
@@ -105,7 +105,7 @@ export const GLOSSARY: GlossaryTerm[] = [
             hi: 'हलूका (लाभ का बँटवारा)',
             ja: 'ハルカ（利益の分配）'
         },
-        note: 'Never "division" or "distribution" — it is a specific payout record.'
+        note: 'Never "division" or "distribution" - it is a specific payout record.'
     },
     {
         he: 'משאב',

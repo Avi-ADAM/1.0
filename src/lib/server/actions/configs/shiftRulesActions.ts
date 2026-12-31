@@ -50,11 +50,11 @@ const setShiftRules: ActionExecutionHandler = async (params, context) => {
 
 export const setShiftRulesConfig: ActionConfig = {
   key: 'setShiftRules',
-  description: "Set my standing availability rules on one of my missions (e.g. never on Fridays). Mine alone — no vote.",
+  description: "Set my standing availability rules on one of my missions (e.g. never on Fridays). Mine alone - no vote.",
   graphqlOperation: setShiftRules,
   paramSchema: {
     mesimabetahalichId: { type: 'string', required: true, description: 'My own seat on the mission' },
-    rules: { type: 'array', required: true, description: 'Ordered rules: { days: 0-6[], from?: "HH:MM", to?: "HH:MM", stance } — first match wins; [] clears' }
+    rules: { type: 'array', required: true, description: 'Ordered rules: { days: 0-6[], from?: "HH:MM", to?: "HH:MM", stance } - first match wins; [] clears' }
   },
   authRules: [{ type: 'jwt' }],
   updateStrategy: { type: 'none' },

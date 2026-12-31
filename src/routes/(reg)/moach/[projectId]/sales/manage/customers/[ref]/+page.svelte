@@ -49,7 +49,7 @@
 
   const when = (iso: string | null) => formatWhen(iso, clock.minutes, $locale || 'he');
   const spent = (totals: Array<{ currency: string | null; amount: number }>) =>
-    totals.map((x) => fmtMoney(x.amount, x.currency)).join(' · ') || '—';
+    totals.map((x) => fmtMoney(x.amount, x.currency)).join(' · ') || '-';
 </script>
 
 <svelte:head>

@@ -70,7 +70,7 @@ export function convertEntry<K extends string>(
   }
   const r = rateBetween(entryCurrency, rikma, table);
   if (r === null) {
-    throw new Error(`No exchange rate from ${entryCurrency} to ${rikma} right now — try again later or enter the amount in ${rikma}`);
+    throw new Error(`No exchange rate from ${entryCurrency} to ${rikma} right now - try again later or enter the amount in ${rikma}`);
   }
   const rate = Number(r.toPrecision(10));
   for (const k of Object.keys(amounts) as K[]) {

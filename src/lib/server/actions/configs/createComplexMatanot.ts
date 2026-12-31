@@ -715,7 +715,7 @@ export const createComplexMatanotConfig: ActionConfig = {
     recipeMissions: { type: 'array', required: false },
     recipeResources: { type: 'array', required: false },
     discoveryKeywords: { type: 'string', required: false, description: 'Comma-separated synonyms / need-terms for concierge discovery (rikma import)' },
-    categoryIds: { type: 'array', required: false, description: "Category ids (default locale) — the product's broad domains (rikma import)" }
+    categoryIds: { type: 'array', required: false, description: "Category ids (default locale) - the product's broad domains (rikma import)" }
   },
   authRules: [
     { type: 'jwt', errorMessage: 'Must be logged in to create a product' },

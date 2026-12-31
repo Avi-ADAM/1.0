@@ -188,7 +188,7 @@ async function openClock(exec: Exec, decisionId: string, restime: string | null,
     return { id: tg?.createTimegrama?.data?.id != null ? String(tg.createTimegrama.data.id) : null, deadline };
   } catch (e) {
     // Losing the clock costs the silent maturation, never the proposal — an explicit vote still resolves it.
-    console.warn('[promotions] timegrama creation failed — this proposal will not mature on silence:', e);
+    console.warn('[promotions] timegrama creation failed - this proposal will not mature on silence:', e);
     return { id: null, deadline };
   }
 }

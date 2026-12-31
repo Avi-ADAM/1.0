@@ -132,7 +132,7 @@
   const currencyOf = useProjectCurrency();
 
   function fmt(row, v) {
-    if (v == null || v === '') return '—';
+    if (v == null || v === '') return '-';
     if (row.field === 'descrip') return readableText(v);
     if (row.field === 'price') return fmtMoney(v, currencyOf(projectId));
     if (row.isDate) {

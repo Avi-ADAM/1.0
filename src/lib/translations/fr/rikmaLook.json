@@ -26,8 +26,8 @@
     "subscribe": "Recevoir les nouvelles"
   },
   "door": {
-    "donate": "Chaque don va directement au travail — et vous pouvez voir où",
-    "volunteer": "Quelques heures ou une seule mission — à vos conditions",
+    "donate": "Chaque don va directement au travail - et vous pouvez voir où",
+    "volunteer": "Quelques heures ou une seule mission - à vos conditions",
     "contact": "Dites-nous ce dont vous avez besoin et nous vous recontacterons",
     "products": "Ce que nous fabriquons et vendons",
     "link": "Plus d’informations sur nous, sur notre site"
@@ -39,14 +39,14 @@
     "backToClassic": "Une proposition de revenir à la page publique standard"
   },
   "page": {
-    "previewBanner": "Aperçu d’une apparence proposée qui n’a pas encore été approuvée — seuls les membres de la rikma peuvent la voir.",
+    "previewBanner": "Aperçu d’une apparence proposée qui n’a pas encore été approuvée - seuls les membres de la rikma peuvent la voir.",
     "previewBack": "La page telle qu’elle est aujourd’hui",
     "reports": "Rapports et transparence",
     "accessibility": "Déclaration d’accessibilité",
     "founded": "Depuis {{year}}",
-    "missionsEmpty": "Aucune mission ni ressource ouverte pour le moment — vous pouvez quand même proposer votre aide.",
+    "missionsEmpty": "Aucune mission ni ressource ouverte pour le moment - vous pouvez quand même proposer votre aide.",
     "productDetails": "Détails et achat",
-    "productHidden": "Masqué de la découverte — seuls les membres de la rikma le voient ici",
+    "productHidden": "Masqué de la découverte - seuls les membres de la rikma le voient ici",
     "contact": {
       "email": "E-mail",
       "phone": "Téléphone",
@@ -74,7 +74,7 @@
   },
   "editor": {
     "title": "Adresse et apparence",
-    "intro": "Comment {{name}} apparaît au monde : une adresse courte, et par-dessus les vraies pages publiques — une phrase, des couleurs, des portes et un ordre. Chaque modification est soumise à l’approbation des membres.",
+    "intro": "Comment {{name}} apparaît au monde : une adresse courte, et par-dessus les vraies pages publiques - une phrase, des couleurs, des portes et un ordre. Chaque modification est soumise à l’approbation des membres.",
     "notReady": "Les adresses et apparences ne sont pas encore actives sur le serveur. Vous pouvez concevoir et prévisualiser, mais l’enregistrement n’est pas encore possible.",
     "openProposals": "En attente des membres :",
     "openAddress": "Nouvelle adresse : {{address}}",
@@ -93,9 +93,9 @@
         "available": "Disponible ✓",
         "mine": "Déjà la vôtre",
         "current": "C’est l’adresse actuelle",
-        "taken": "Prise — essayez un autre nom",
+        "taken": "Prise - essayez un autre nom",
         "pending": "Une autre rikma l’a déjà proposée et attend l’approbation",
-        "unknown": "Vérification impossible — réessayez dans un moment",
+        "unknown": "Vérification impossible - réessayez dans un moment",
         "empty": "Tapez une adresse",
         "tooShort": "Au moins 3 caractères",
         "tooLong": "Jusqu’à 40 caractères",
@@ -104,23 +104,23 @@
         "doubleHyphen": "Pas deux tirets de suite",
         "digitsOnly": "Il faut aussi des lettres, pas seulement des chiffres",
         "reserved": "Ce nom est réservé à la plateforme",
-        "review": "Un nom de ce type (banque, paiement, marque connue…) nécessite l’approbation de l’équipe 1lev1 — écrivez-nous"
+        "review": "Un nom de ce type (banque, paiement, marque connue…) nécessite l’approbation de l’équipe 1lev1 - écrivez-nous"
       }
     },
     "focus": {
       "title": "Que faites-vous ensemble ?",
-      "desc": "Chaque rikma est une rikma — ici, vous dites ce que vous faites ensemble. Cela décide quelles portes apparaissent sous le sceau et l’ordre des sections. Les couleurs, textes et images déjà choisis sont conservés.",
+      "desc": "Chaque rikma est une rikma - ici, vous dites ce que vous faites ensemble. Cela décide quelles portes apparaissent sous le sceau et l’ordre des sections. Les couleurs, textes et images déjà choisis sont conservés.",
       "hint": {
         "product": "Ce que nous construisons, qui le construit, comment rejoindre la construction",
         "business": "Ce que nous vendons et comment nous joindre",
         "publicService": "Qui nous aidons, ce que nous avons fait, comment donner ou être bénévole",
         "community": "La page telle qu’elle est aujourd’hui : soutenir et rejoindre",
-        "creative": "Art, contenu ou savoir — ce que nous avons fait et qui le fait"
+        "creative": "Art, contenu ou savoir - ce que nous avons fait et qui le fait"
       }
     },
     "profile": {
       "title": "Sous le sceau",
-      "desc": "Le sceau rond avec l’image et le nom de la rikma reste toujours — c’est ce qui montre qu’il s’agit d’une rikma sur 1lev1. En dessous, vous pouvez ajouter une phrase et des informations d’enregistrement.",
+      "desc": "Le sceau rond avec l’image et le nom de la rikma reste toujours - c’est ce qui montre qu’il s’agit d’une rikma sur 1lev1. En dessous, vous pouvez ajouter une phrase et des informations d’enregistrement.",
       "tagline": "Accroche",
       "taglineHint": "Une phrase qui dit ce que vous faites.",
       "regKind": "Enregistrement",
@@ -158,7 +158,7 @@
     },
     "style": {
       "title": "Couleurs, typographie et coins",
-      "desc": "Par défaut, les pages gardent l’or et le rose de la plateforme. Une couleur à vous les remplace sur chaque page — la principale, rejoindre et soutenir — et teinte légèrement le fond sombre.",
+      "desc": "Par défaut, les pages gardent l’or et le rose de la plateforme. Une couleur à vous les remplace sur chaque page - la principale, rejoindre et soutenir - et teinte légèrement le fond sombre.",
       "gold": "Couleur principale (au lieu de l’or)",
       "pink": "Seconde couleur (au lieu du rose)",
       "goldOwn": "Choisir votre propre couleur au lieu de l’or",
@@ -204,7 +204,7 @@
       "add": "Ajouter un chiffre"
     },
     "partners": {
-      "desc": "Soutiens, partenaires ou clients — jusqu’à 12, avec un lien s’il y en a un.",
+      "desc": "Soutiens, partenaires ou clients - jusqu’à 12, avec un lien s’il y en a un.",
       "name": "Nom",
       "url": "Lien",
       "add": "Ajouter"
@@ -216,7 +216,7 @@
       "booking": "Lien de réservation",
       "bookingHint": "Calendly, Google Agenda, etc.",
       "donate": "Votre page de dons",
-      "donateHint": "Si vous avez votre propre page de dons, une porte « don » y mène. Sinon — vers la page de soutien de la rikma.",
+      "donateHint": "Si vous avez votre propre page de dons, une porte « don » y mène. Sinon - vers la page de soutien de la rikma.",
       "reports": "Rapports et transparence",
       "reportsHint": "Rapports financiers, GuideStar, etc.",
       "accessibility": "Déclaration d’accessibilité",

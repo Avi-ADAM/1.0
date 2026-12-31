@@ -246,7 +246,7 @@ export async function authenticateRead(
       response: errorResponse(
         403,
         'KEY_NOT_SCOPED',
-        'API key is not scoped to a rikma — mint one from the rikma’s API page'
+        'API key is not scoped to a rikma - mint one from the rikma’s API page'
       )
     };
   }

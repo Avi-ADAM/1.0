@@ -78,7 +78,7 @@ const proposeHandler: ActionExecutionHandler = async (params, context, { strapi 
   // `in`, not `!parsed.ok`: without strictNullChecks the literal doesn't narrow.
   if ('issues' in parsed) {
     const where = parsed.issues.map((i) => `${i.path || '(root)'}: ${i.message}`).join('; ');
-    throw new Error(`The blueprint is not valid — ${where}`);
+    throw new Error(`The blueprint is not valid - ${where}`);
   }
 
   const projectId = params.projectId ? String(params.projectId) : null;
@@ -181,7 +181,7 @@ export const getAssistantSessionConfig: ActionConfig = {
   graphqlOperation: getHandler,
   paramSchema: {
     sessionId: { type: 'string', required: false },
-    kind: { type: 'string', required: false, description: 'profile | rikma | wish — latest session of this kind' },
+    kind: { type: 'string', required: false, description: 'profile | rikma | wish - latest session of this kind' },
     withSuggestions: { type: 'boolean', required: false, description: 'profile: also the matched offers and nearby rikmas (default true)' }
   },
   authRules: [{ type: 'jwt' }],
@@ -269,7 +269,7 @@ const undoHandler: ActionExecutionHandler = async (params, context, { strapi }) 
 
   // Rows created since (materialize) are real now; undo must not un-create them.
   if (last.changes.some((c) => c.kind === 'item' && (c.after as AssistantItem | null)?.createdRef)) {
-    throw new Error('That step created things on the platform — change them on the site');
+    throw new Error('That step created things on the platform - change them on the site');
   }
 
   const state = revertChanges(row.state, last.changes);
@@ -493,7 +493,7 @@ const materializeHandler: ActionExecutionHandler = async (params, context, { str
 export const materializeRikmaBlueprintConfig: ActionConfig = {
   key: 'materializeRikmaBlueprint',
   description:
-    "Create the ticked rows of the caller's rikma blueprint — the rikma (if new), missions, resources, products, partner invites — through the same actions the forms run. Triggered only from the review screen.",
+    "Create the ticked rows of the caller's rikma blueprint - the rikma (if new), missions, resources, products, partner invites - through the same actions the forms run. Triggered only from the review screen.",
   graphqlOperation: materializeHandler,
   paramSchema: {
     sessionId: { type: 'string', required: true },

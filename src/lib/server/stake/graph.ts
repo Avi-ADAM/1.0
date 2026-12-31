@@ -61,7 +61,7 @@ export async function loadStakeEdges(
     }
     frontier = next;
   }
-  if (frontier.length) console.warn('[stake/graph] stopped after', MAX_HOPS, 'hops — check rikma-stake rows for a cycle');
+  if (frontier.length) console.warn('[stake/graph] stopped after', MAX_HOPS, 'hops - check rikma-stake rows for a cycle');
   return Array.from(byId.values());
 }
 

@@ -134,7 +134,7 @@ export function buildCustomers(leads: CustomerLeadInput[], orders: CustomerOrder
         .map((it) => `${it.kind}:${it.id}`)
         .sort()
         .join('|'),
-      name: first('name') ?? '—',
+      name: first('name') ?? '-',
       organization: first('organization'),
       email: first('email'),
       phone: first('phone'),

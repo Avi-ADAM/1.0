@@ -250,9 +250,9 @@ function templatesFor(
 	return {
 		title: { he: 'נדרש אישור: המחיר עבר את התקרה', en: 'Your yes is needed: the price passed the ceiling', ar: 'مطلوب موافقتك: السعر تجاوز السقف' },
 		body: {
-			he: `${v.title}: המחיר עכשיו ${v.price}, מעל התקרה שראית כשהצטרפת. כדי להישאר צריך לאשר עד ${v.until}. בלי אישור יוצאים — בלי חיוב ועם החזר מלא.`,
-			en: `${v.title}: the price is now ${v.price}, above the ceiling you saw when you joined. To stay, confirm by ${v.until}. Without a yes you leave — not charged, with a full refund.`,
-			ar: `${v.title}: السعر الآن ${v.price}، أعلى من السقف الذي رأيتِه عند الانضمام. للبقاء يجب التأكيد حتى ${v.until}. بدون موافقة تخرجين — بلا خصم ومع استرداد كامل.`
+			he: `${v.title}: המחיר עכשיו ${v.price}, מעל התקרה שראית כשהצטרפת. כדי להישאר צריך לאשר עד ${v.until}. בלי אישור יוצאים - בלי חיוב ועם החזר מלא.`,
+			en: `${v.title}: the price is now ${v.price}, above the ceiling you saw when you joined. To stay, confirm by ${v.until}. Without a yes you leave - not charged, with a full refund.`,
+			ar: `${v.title}: السعر الآن ${v.price}، أعلى من السقف الذي رأيتِه عند الانضمام. للبقاء يجب التأكيد حتى ${v.until}. بدون موافقة تخرجين - بلا خصم ومع استرداد كامل.`
 		}
 	};
 }

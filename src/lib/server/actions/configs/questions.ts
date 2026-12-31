@@ -33,7 +33,7 @@ import { customTool, isPluginOn } from '$lib/plugins/toolset';
 import { hostedPlugin } from '$lib/plugins/hosted';
 
 const unavailable = (e: unknown) => {
-  console.warn('[questions] backend refused — Decision.question not deployed?', (e as Error)?.message ?? '');
+  console.warn('[questions] backend refused - Decision.question not deployed?', (e as Error)?.message ?? '');
   return new ActionError('UNAVAILABLE', 'Bringing a decision to the rikma is not available on this server yet');
 };
 

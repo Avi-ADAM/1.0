@@ -25,7 +25,7 @@
         `mutation { updateTimegrama(id: ${taid}, data: { done: true }) { data { id } } }`,
         env.ADMINMONTHER
       );
-      console.log(`[timegrama/finiapp] closed #${taid} — ${why}`);
+      console.log(`[timegrama/finiapp] closed #${taid} - ${why}`);
     } catch (e) {
       console.error('[timegrama/finiapp] markDone failed:', e);
     }
@@ -95,7 +95,7 @@
         // Without the rikma or the member the hours cannot be credited to anyone.
         // Silence cannot mature it, so the clock closes; the approval itself is
         // left exactly as it was, still open to an explicit vote.
-        console.error('[timegrama/finiapp] approval has no rikma or no member — not matured:', {
+        console.error('[timegrama/finiapp] approval has no rikma or no member - not matured:', {
           finiapruvalId: id,
           projectId,
           userId
@@ -118,7 +118,7 @@
       try {
         capped = await capApproval(run, mba.id, noofhours, perhour);
       } catch (e) {
-        console.error('[timegrama/finiapp] could not read the deal behind this approval — clock left OPEN for retry:', {
+        console.error('[timegrama/finiapp] could not read the deal behind this approval - clock left OPEN for retry:', {
           finiapruvalId: id,
           error: e
         });
@@ -149,7 +149,7 @@
       } catch (e) {
         // Left open, so the next run tries again. Strapi has no transaction across
         // these writes; a failure after the first one is logged loud enough to check.
-        console.error('[timegrama/finiapp] filing the approved hours failed — clock left OPEN for retry:', {
+        console.error('[timegrama/finiapp] filing the approved hours failed - clock left OPEN for retry:', {
           finiapruvalId: id,
           error: e
         });

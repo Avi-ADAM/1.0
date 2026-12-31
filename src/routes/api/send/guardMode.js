@@ -33,7 +33,7 @@ export function getGuardMode() {
   if (!shadowWarned) {
     shadowWarned = true;
     console.warn(
-      '[send-guards] SEND_GUARD_MODE=log — ownership and vote-integrity denials ' +
+      '[send-guards] SEND_GUARD_MODE=log - ownership and vote-integrity denials ' +
         'are logged, not blocked.'
     );
   }

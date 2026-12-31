@@ -54,9 +54,9 @@ export const listRikmaLeadsTool = createTool({
   description:
     'List the enquiries (leads) a rikma is working on before money: people who wrote in, and concierge wish ' +
     'proposals the rikma is a candidate on. Each row: kind, id, name, organization, source, stage ' +
-    '(new / contacted / talking / offered / paused), who owns it (ownerId — null means nobody took it yet), ' +
-    'lastAt, followUpAt, nextAction and attention (unanswered / followUpDue / stale — why it needs someone). ' +
-    'Sorted: needs attention first, then whatever waited longest. No phone or email here — open one lead for that. ' +
+    '(new / contacted / talking / offered / paused), who owns it (ownerId - null means nobody took it yet), ' +
+    'lastAt, followUpAt, nextAction and attention (unanswered / followUpDue / stale - why it needs someone). ' +
+    'Sorted: needs attention first, then whatever waited longest. No phone or email here - open one lead for that. ' +
     'Members only.',
   inputSchema: z.object({
     projectId: z.string().describe('Rikma id, from findUserProjectsTool.'),
@@ -118,7 +118,7 @@ export const listRikmaLeadsTool = createTool({
 export const getLeadTool = createTool({
   id: 'getLead',
   description:
-    'Open one lead of a rikma: who they are and how to reach them (phone and email — sensitive, for the member ' +
+    'Open one lead of a rikma: who they are and how to reach them (phone and email - sensitive, for the member ' +
     'to act on, never to be copied anywhere else), what they asked, its stage, owner, next step, day to get back, ' +
     'linked orders, and its log (most recent first: calls, messages, meetings, notes, status changes). Members only.',
   inputSchema: z.object({
@@ -135,7 +135,7 @@ export const getLeadTool = createTool({
       lead = await loadLeadPage(pid, String(leadId), ctx.fetchInstance);
     } catch (e: any) {
       console.error('[leadTools:getLead] failed:', e);
-      return { success: false, message: 'Could not load the lead — leads may not be live on this deployment yet.' };
+      return { success: false, message: 'Could not load the lead - leads may not be live on this deployment yet.' };
     }
     if (!lead) return { success: false, message: `No lead ${leadId} in this rikma.` };
     return {
@@ -156,7 +156,7 @@ export const getLeadTool = createTool({
 export const logLeadActivityTool = createTool({
   id: 'logLeadActivity',
   description:
-    'Record a conversation the member had with a lead — a call, a WhatsApp, an email, a meeting, or a note — ' +
+    'Record a conversation the member had with a lead - a call, a WhatsApp, an email, a meeting, or a note - ' +
     'in the lead\'s log, as the member. The first outgoing contact with a new lead marks it "contacted". ' +
     'Only log what the member told you happened; never invent a conversation. Members only.',
   inputSchema: z.object({

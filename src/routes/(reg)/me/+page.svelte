@@ -917,7 +917,7 @@
         href={product.projectId
           ? `/moach/${product.projectId}/sales/manage/products`
           : '/deals/sales-center'}
-        dir="auto">{product.name || '—'}</a
+        dir="auto">{product.name || '-'}</a
       >
     {/each}
   {:else}

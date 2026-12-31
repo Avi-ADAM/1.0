@@ -19,7 +19,7 @@ import { CATALOG_KEY } from '$lib/plugins/catalog';
 import { isCatalogRikma, readCatalogRows } from '$lib/server/plugins/catalog';
 
 const unavailable = (e: unknown) => {
-  console.warn('[rikmaTools] backend refused — 1.0b not deployed?', (e as Error)?.message ?? '');
+  console.warn('[rikmaTools] backend refused - 1.0b not deployed?', (e as Error)?.message ?? '');
   return new ActionError('UNAVAILABLE', 'Choosing tools is not available on this server yet');
 };
 
@@ -65,7 +65,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     (normalizeChanges(d?.attributes?.pluginChange) ?? []).some((c) => keys.has(c.key))
   );
   if (standing) {
-    throw new ActionError('CONFLICT', 'A proposal about this tool is already open — answer it instead', {
+    throw new ActionError('CONFLICT', 'A proposal about this tool is already open - answer it instead', {
       decisionId: String(standing.id)
     });
   }

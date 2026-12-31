@@ -191,7 +191,7 @@
     "optional": "facultatif",
     "description": "Description",
     "singleProduct": "un produit pour un projet",
-    "variantsHint": "Tailles, couleurs, galerie et stock par variante — dans l’éditeur complet, une fois le produit créé."
+    "variantsHint": "Tailles, couleurs, galerie et stock par variante - dans l’éditeur complet, une fois le produit créé."
   },
   "nego": {
     "remove": "retirer"
@@ -208,11 +208,11 @@
     "github": "Lien GitHub",
     "codeLicense": "Licence du code",
     "codeLicenseNone": "Non définie",
-    "codeLicenseMit": "MIT — open source",
-    "codeLicenseApache": "Apache 2.0 — open source",
-    "codeLicenseRikma": "Licence rikma — l’usage commercial nécessite le consentement de la rikma",
+    "codeLicenseMit": "MIT - open source",
+    "codeLicenseApache": "Apache 2.0 - open source",
+    "codeLicenseRikma": "Licence rikma - l’usage commercial nécessite le consentement de la rikma",
     "codeLicenseRikmaDelayed": "Licence rikma qui devient open source après quelques années",
-    "codeLicenseRikmaShared": "Rikma partagée — le code est l’outil, et quiconque veut en construire une est invité à rejoindre",
+    "codeLicenseRikmaShared": "Rikma partagée - le code est l’outil, et quiconque veut en construire une est invité à rejoindre",
     "codeLicenseRikmaSharedDelayed": "Rikma partagée dont le code devient open source après quelques années",
     "codeLicenseYears": "Années avant l’ouverture du code",
     "codeLicenseNote": "Un changement de licence ne s’applique qu’aux versions publiées à partir de maintenant. Le texte de la licence rikma est encore en cours d’examen juridique.",
@@ -235,7 +235,7 @@
     "successMulti": "Modifications soumises au vote !",
     "successNoChange": "Aucune modification détectée",
     "errorMsg": "Erreur d’enregistrement, veuillez réessayer",
-    "multiUserNote": "Une rikma à plusieurs membres — les modifications passent au vote",
+    "multiUserNote": "Une rikma à plusieurs membres - les modifications passent au vote",
     "addValue": "Ajouter une valeur",
     "uploadPic": "Photo de profil",
     "changedTitle": "Modifié pendant votre édition",
@@ -400,7 +400,7 @@
       "failed": "Nous n’avons pas pu la renvoyer. Vous pouvez réessayer.",
       "waiting": "La demande attend les membres de la rikma. Le oui d’un seul membre suffit, et si personne ne s’y oppose avant la fin du délai de réponse, elle prend effet.",
       "until": "Le délai de réponse se termine {{time}}",
-      "approved": "La demande a été approuvée — vous êtes inscrit au service.",
+      "approved": "La demande a été approuvée - vous êtes inscrit au service.",
       "toDeals": "Vers mes accords",
       "unavailable": "La rikma ne propose pas ce service en ce moment, il ne peut donc pas être demandé pour l’instant."
     }
@@ -493,9 +493,9 @@
       "titlePublish": "Publier à la communauté",
       "intro": "Trois courtes étapes. Tout ce qui est marqué « facultatif » peut rester vide et être rempli plus tard.",
       "step1Title": "De quelle ressource a-t-on besoin ?",
-      "step1Sub": "Un nom court et une description — c’est ce que les fournisseurs possibles voient en premier.",
-      "nameHint": "Commencez à taper — les ressources connues apparaissent dans la liste et remplissent les détails.",
-      "fromTemplate": "Liée à une ressource connue — nous la proposerons à quiconque en possède une.",
+      "step1Sub": "Un nom court et une description - c’est ce que les fournisseurs possibles voient en premier.",
+      "nameHint": "Commencez à taper - les ressources connues apparaissent dans la liste et remplissent les détails.",
+      "fromTemplate": "Liée à une ressource connue - nous la proposerons à quiconque en possède une.",
       "step2Sub": "Le prix estimé, et ce que vaut la ressource dans la rikma.",
       "step3Sub": "Sans lieu, la ressource peut venir de n’importe où.",
       "step3SubDates": "Une ressource à la journée, au mois ou à l’année a besoin d’une date de début.",
@@ -515,7 +515,7 @@
       "checkDates": "Dates",
       "checkWhere": "Lieu (facultatif)",
       "noteSolo": "Vous êtes le seul membre de la rikma, la demande est donc publiée immédiatement.",
-      "assignNone": "Non attribuée — la demande est publiée comme ouverte",
+      "assignNone": "Non attribuée - la demande est publiée comme ouverte",
       "assignSelf": "J’apporte cette ressource",
       "assignReceived": "J’apporte cette ressource · déjà reçue",
       "details": "Lien et remarques",
@@ -531,7 +531,7 @@
       "total": "Total payé jusqu’ici",
       "noteVote": "Ces mois font partie de la proposition : la rikma les approuve avec la ressource, en un seul vote. Une fois approuvé, chaque mois est enregistré comme votre part dans la rikma, et le mois en cours s’ouvre comme d’habitude.",
       "noteSolo": "Chaque mois est enregistré immédiatement comme votre part dans la rikma, et le mois en cours s’ouvre comme d’habitude.",
-      "tooLong": "On peut saisir jusqu’à {{count}} cycles passés — choisissez une date de début plus tardive.",
+      "tooLong": "On peut saisir jusqu’à {{count}} cycles passés - choisissez une date de début plus tardive.",
       "noteMember": "Les montants ne sont crédités à {{name}} qu’après son approbation explicite, et le silence ne vaut pas consentement. Le reste de la rikma les approuve dans le même vote."
     },
     "selfAssignVoteHint": "J’apporte cette ressource. Le vote est double - la rikma approuve à la fois la ressource et le fait que je l’apporte",

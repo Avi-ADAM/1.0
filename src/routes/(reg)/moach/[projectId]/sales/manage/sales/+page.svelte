@@ -206,7 +206,7 @@
             <tr>
               <td class="sh-num sa-muted"><bdi>{day(s.date)}</bdi></td>
               <td>
-                <span class="sa-product">{s.productName ?? '—'}</span>
+                <span class="sa-product">{s.productName ?? '-'}</span>
                 {#if s.variantLabel}<span class="sa-variant"> · {s.variantLabel}</span>{/if}
                 {#if s.orderId && orderNumber.has(s.orderId)}
                   <a class="sa-order" href="{base}/orders/{s.orderId}">{$t('shop.order.number', { number: '' })}<bdi>{orderNumber.get(s.orderId)}</bdi></a>
@@ -225,7 +225,7 @@
                   {:else if s.orderId}
                     <!-- An order's line: its customer is the order's, and the order counts it. -->
                     {@const ref = orderCustomer.get(s.orderId)}
-                    <span class="sa-muted" title={$t('shop.sales.tag.fromOrder')}>{#if ref}<bdi dir="ltr">{ref}</bdi>{:else}—{/if}</span>
+                    <span class="sa-muted" title={$t('shop.sales.tag.fromOrder')}>{#if ref}<bdi dir="ltr">{ref}</bdi>{:else}-{/if}</span>
                   {:else}
                     <button type="button" class="sh-btn sh-btn-quiet sa-tag" onclick={() => openTag(s)}>{$t('shop.sales.tag.action')}</button>
                   {/if}

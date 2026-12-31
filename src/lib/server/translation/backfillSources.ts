@@ -160,7 +160,7 @@ function mapGroup(layer: string, item: unknown): SourceGroup {
  */
 const openMissionSource: BackfillSource = {
     key: 'openMission',
-    label: 'open missions — the public directory and each mission page',
+    label: 'open missions - the public directory and each mission page',
     qid: '315backfillMissions',
     surfaces: ['availableMission', 'missionDetail', 'demandMap', 'levCards'],
     tier: 1,
@@ -188,7 +188,7 @@ const openMissionSource: BackfillSource = {
  */
 const openMashaabimSource: BackfillSource = {
     key: 'openMashaabim',
-    label: 'requested resources — the public directory and each resource page',
+    label: 'requested resources - the public directory and each resource page',
     qid: '317backfillResources',
     surfaces: ['availableResource', 'resourceDetail', 'demandMap'],
     tier: 1,
@@ -214,7 +214,7 @@ const openMashaabimSource: BackfillSource = {
  */
 const projectSource: BackfillSource = {
     key: 'project',
-    label: 'rikmot — the public directory and each rikma page',
+    label: 'rikmot - the public directory and each rikma page',
     qid: '318backfillProjects',
     surfaces: ['projectDirectory', 'projectDetail', 'levCards'],
     tier: 1,
@@ -241,7 +241,7 @@ const projectSource: BackfillSource = {
  */
 const matanotSource: BackfillSource = {
     key: 'matanot',
-    label: 'products — the public directory and the map',
+    label: 'products - the public directory and the map',
     qid: '319backfillProducts',
     surfaces: ['productDirectory', 'demandMap'],
     tier: 1,
@@ -267,7 +267,7 @@ const matanotSource: BackfillSource = {
  */
 const rikmaEventSource: BackfillSource = {
     key: 'rikmaEvent',
-    label: 'rikma events — each published event page',
+    label: 'rikma events - each published event page',
     qid: '481backfillEvents',
     surfaces: ['eventPage'],
     tier: 1,
@@ -290,7 +290,7 @@ const rikmaEventSource: BackfillSource = {
  */
 const ratsonSource: BackfillSource = {
     key: 'ratson',
-    label: 'joinable wishes — the discovery map',
+    label: 'joinable wishes - the discovery map',
     qid: '486backfillRatsons',
     surfaces: ['demandMap'],
     tier: 1,
@@ -308,7 +308,7 @@ const ratsonSource: BackfillSource = {
  */
 const maagadSource: BackfillSource = {
     key: 'maagad',
-    label: 'demand pools and their open offers — the discovery map',
+    label: 'demand pools and their open offers - the discovery map',
     qid: '487backfillMaagadim',
     surfaces: ['demandMap'],
     tier: 1,
@@ -331,7 +331,7 @@ const maagadSource: BackfillSource = {
  */
 const VOCAB_SOURCES: BackfillSource[] = VOCAB_KINDS.map((kind) => ({
     key: `vocab:${kind.entityKey}`,
-    label: `catalog — ${kind.collection} (${kind.field})`,
+    label: `catalog - ${kind.collection} (${kind.field})`,
     qid: kind.qid,
     surfaces: ['vocabulary'],
     tier: 1,

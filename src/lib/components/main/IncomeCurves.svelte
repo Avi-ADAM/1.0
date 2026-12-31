@@ -115,7 +115,7 @@
     const base = rows.find((r) => r.key === 'employee')?.total ?? 0;
     const of = (/** @type {string} */ key) => {
       const total = rows.find((r) => r.key === key)?.total ?? 0;
-      return base > 0 ? (total / base).toFixed(1) : '—';
+      return base > 0 ? (total / base).toFixed(1) : '-';
     };
     return { freelancer: of('freelancer'), partner: of('partner') };
   });

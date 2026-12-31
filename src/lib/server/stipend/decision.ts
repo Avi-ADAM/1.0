@@ -163,7 +163,7 @@ export async function openStipendDecision(
     );
     timegramaId = tg?.createTimegrama?.data?.id ? String(tg.createTimegrama.data.id) : null;
   } catch (e) {
-    console.warn('[stipend] timegrama creation failed — proposal will not mature on silence:', e);
+    console.warn('[stipend] timegrama creation failed - proposal will not mature on silence:', e);
   }
 
   return { decisionId: String(decisionId), timegramaId, deadline: deadline.toISOString() };

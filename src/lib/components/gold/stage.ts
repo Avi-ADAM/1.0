@@ -96,7 +96,7 @@ void main() {
   vec3 r = reflect(-v, n);
   float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
   if (vColor.a > 1.5) {
-    // Glass: only what it adds — a lamp's reflection — over the photo below.
+    // Glass: only what it adds - a lamp's reflection - over the photo below.
     float shine = lamp(r, vec3(uLight.xy * 1.15, uLight.z), 0.90, 0.99) * 0.38 * vColor.r;
     float shade = smoothstep(0.80, 1.0, length(n.xy) * 1.6) * 0.45 * vColor.g;
     frag = vec4(vec3(shine), max(shine, shade));

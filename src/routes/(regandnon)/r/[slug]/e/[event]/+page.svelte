@@ -315,7 +315,7 @@
                 <label class="field sm:col-span-2">
                   <span>{f.label}{f.required ? ' *' : ''}</span>
                   <select bind:value={answers[f.key]}>
-                    <option value="">—</option>
+                    <option value="">-</option>
                     {#each f.options ?? [] as o (o)}<option value={o}>{o}</option>{/each}
                   </select>
                 </label>

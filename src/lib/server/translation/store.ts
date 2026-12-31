@@ -44,7 +44,7 @@ function warnOnce(err: unknown) {
     if (warned) return;
     warned = true;
     console.warn(
-        '[translation] cache read failed — rendering source text. ' +
+        '[translation] cache read failed - rendering source text. ' +
             'This is expected until the Strapi `text-translation` collection and its ' +
             'two permission grants exist (docs/done/STRAPI_TEXT_TRANSLATION_SETUP.md).',
         err instanceof Error ? err.message : err

@@ -17,7 +17,7 @@
     "needsSignature": "El silencio no lo aprobará: espera una firma.",
     "approve": "Aprobar",
     "approving": "Enviando…",
-    "signed": "Firmado ✓ — esperando al resto",
+    "signed": "Firmado ✓ - esperando al resto",
     "moved": "Los términos cambiaron desde entonces: abre para ver la nueva versión",
     "failed": "La aprobación no se completó. Ábrelo e inténtalo desde allí.",
     "hide": "Ocultar",
@@ -38,7 +38,7 @@
   },
   "deal": {
     "somePart": "una parte del acuerdo",
-    "offer": "Oferta de {{who}} para encargarse de «{{item}}» en el acuerdo «{{deal}}» — espera tu firma",
+    "offer": "Oferta de {{who}} para encargarse de «{{item}}» en el acuerdo «{{deal}}» - espera tu firma",
     "edit": "Solicitud de {{who}} para cambiar «{{item}}» en el acuerdo «{{deal}}»",
     "editAnon": "Solicitud para cambiar «{{item}}» en el acuerdo «{{deal}}»",
     "due": "Pendiente de pago en el acuerdo «{{deal}}»",

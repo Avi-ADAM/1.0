@@ -39,13 +39,13 @@
     "untitled": "أمنية",
     "partnersRikma": "{{name}} - ريكمة شركاء",
     "rikmaDescription": "ريكمة شركاء أُنشئت من الأمنية \"{{name}}\".",
-    "chatSeed": "اكتملت الدائرة — أُنشئت ريكمة شركاء وبدأت الصفقة. 💗"
+    "chatSeed": "اكتملت الدائرة - أُنشئت ريكمة شركاء وبدأت الصفقة. 💗"
   },
   "meeting": {
     "alreadyLiveTitle": "الاجتماع جارٍ",
-    "alreadyLiveMessage": "الاجتماع جارٍ بالفعل — انضم الآن!",
+    "alreadyLiveMessage": "الاجتماع جارٍ بالفعل - انضم الآن!",
     "startedTitle": "بدأ الاجتماع!",
-    "startedMessage": "جميع المشاركين جاهزون — الاجتماع جارٍ!",
+    "startedMessage": "جميع المشاركين جاهزون - الاجتماع جارٍ!",
     "readyTitle": "جاهز!",
     "waitingFor": "بانتظار {{count}} مشارك إضافي...",
     "waitingTitle": "بانتظار المشاركين...",

@@ -63,7 +63,7 @@ export async function acceptanceEffectAsAdmin(
     if (!attributes) throw new Error('open mission not found');
     return { ...effectOfAcceptance(attributes), degraded: false };
   } catch (e) {
-    console.error(`[headcount] could not read occupancy of open mission ${openMissionId} (admin) — archiving:`, e);
+    console.error(`[headcount] could not read occupancy of open mission ${openMissionId} (admin) - archiving:`, e);
     return { ...effectOfAcceptance(null, { enabled: false }), degraded: true };
   }
 }
@@ -98,7 +98,7 @@ export async function acceptanceEffect(
     return { ...effectOfAcceptance(attributes), degraded: false };
   } catch (e) {
     console.error(
-      `[headcount] could not read occupancy of open mission ${openMissionId} — ` +
+      `[headcount] could not read occupancy of open mission ${openMissionId} - ` +
         'falling back to archive-on-acceptance:',
       e
     );

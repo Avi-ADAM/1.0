@@ -124,7 +124,7 @@ async function announceProposal(
   if (!notifier || ids.length === 0) return;
   const silence = deadline
     ? {
-        he: ` אם לא תהיה תגובה עד ${fmtDeadline(deadline, 'he')} — זו הסכמה.`,
+        he: ` אם לא תהיה תגובה עד ${fmtDeadline(deadline, 'he')} - זו הסכמה.`,
         en: ` If there is no answer by ${fmtDeadline(deadline, 'en')}, that counts as consent.`
       }
     : { he: ' שום מטלה לא תיפתח לך בלי הסכמתך.', en: ' Nothing opens for you until you agree.' };
@@ -197,7 +197,7 @@ const saveStep: ActionExecutionHandler = async (params, context, { strapi, notif
     const found = new Set((res?.data?.matanots?.data ?? []).map((m: any) => String(m.id)));
     if (productIds.some((p) => !found.has(p))) throw new ActionError('NOT_FOUND', 'A product of the rule is not of this rikma');
   }
-  if (scopeKind === 'variant') throw new ActionError('VALIDATION_FAILED', 'Variant rules are not offered yet — use the product');
+  if (scopeKind === 'variant') throw new ActionError('VALIDATION_FAILED', 'Variant rules are not offered yet - use the product');
 
   const prefs: string[] = stock ? [] : Array.isArray(params.deliveryPreference) ? params.deliveryPreference : [];
   if (prefs.some((p) => !(PREFERENCES as readonly string[]).includes(p))) {
@@ -632,7 +632,7 @@ const takeAct: ActionExecutionHandler = async (params, context, { strapi }) => {
 /** Done + effect; the chain is the caller's (one engine run per order). */
 async function completeOne(strapi: Strapi, context: ActionContext, projectId: string, act: LoadedAct) {
   if (!act.done) {
-    if (act.orderStatus === 'cancelled') throw new ActionError('ORDER_CANCELLED', 'The order was cancelled — this task is closed');
+    if (act.orderStatus === 'cancelled') throw new ActionError('ORDER_CANCELLED', 'The order was cancelled - this task is closed');
     // An act still open to the role is taken by whoever finishes it.
     await take(strapi, context, projectId, act);
     const r = await runAction('updateTask', { id: act.id, projectId, naasa: true }, context);
@@ -715,7 +715,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
   const run = runner(strapi, context);
   const act = await loadAct(strapi, context, projectId, String(params.actId));
   if (act.done) throw new ActionError('DONE', 'This task is already done');
-  if (act.orderStatus === 'cancelled') throw new ActionError('ORDER_CANCELLED', 'The order was cancelled — this task is closed');
+  if (act.orderStatus === 'cancelled') throw new ActionError('ORDER_CANCELLED', 'The order was cancelled - this task is closed');
   if (!act.assignees.includes(actor)) throw new ActionError('NOT_YOURS', 'Only whoever holds the task can pass it on');
 
   const missions = await loadMissions(strapi, context, projectId);
@@ -726,7 +726,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
   const to = str(params.toUserId ? String(params.toUserId) : null);
   if (to) {
     pick = candidates.find((c) => c.userId === to) ?? null;
-    if (!pick) throw new ActionError('NOT_CONSENTED', 'They have not agreed to this rule — open the task to the role instead');
+    if (!pick) throw new ActionError('NOT_CONSENTED', 'They have not agreed to this rule - open the task to the role instead');
   } else if (candidates.length) {
     const mode = act.step.routing === 'leastOpen' ? 'leastOpen' : 'roundRobin';
     let routing = { load: new Map<string, number>(), lastAssignee: new Map<string, string>() };
@@ -761,7 +761,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
       {
         title: { he: `↪ קיבלת מטלה: ${name}`, en: `↪ A task was passed to you: ${name}` },
         body: {
-          he: `המטלה הועברה אליך מאת ${act.assigneeName ?? 'אדם מהרקמה'}. אם גם לך זה לא מסתדר — אפשר להעביר הלאה.`,
+          he: `המטלה הועברה אליך מאת ${act.assigneeName ?? 'אדם מהרקמה'}. אם גם לך זה לא מסתדר - אפשר להעביר הלאה.`,
           en: `${act.assigneeName ?? 'A rikma member'} passed you this task. If it does not work for you either, you can pass it on.`
         }
       },
@@ -784,7 +784,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
       { targetIds: holders },
       {
         title: { he: `🧩 מטלה פתוחה לתפקיד שלך: ${name}`, en: `🧩 A task is open for your role: ${name}` },
-        body: { he: 'מתאים לך? אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can — take it from the heart page.' }
+        body: { he: 'מתאים לך? אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can - take it from the heart page.' }
       },
       `/lev?project=${projectId}`
     );
@@ -805,7 +805,7 @@ const handOffAct: ActionExecutionHandler = async (params, context, { strapi, not
         }
       : {
           title: { he: `🧩 מטלה פתוחה לכל הרקמה: ${name}`, en: `🧩 A task is open to the whole rikma: ${name}` },
-          body: { he: 'מתאים לך? אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can — take it from the heart page.' }
+          body: { he: 'מתאים לך? אפשר לקחת אותה מעמוד הלב.', en: 'Whoever can - take it from the heart page.' }
         },
     roles.length ? openMissionHref(projectId, roleName, act.id) : `/lev?project=${projectId}`,
     'review'
@@ -863,7 +863,7 @@ const ACT_PARAMS = {
 export const saveFulfillmentStepConfig: ActionConfig = {
   key: 'saveFulfillmentStep',
   description:
-    "Create or edit a rule of the rikma's order automation: an order event (or a resource running low) opens an act for a running mission, a role or a member. Live at once when it lands only on its author; otherwise proposed — silence within the rikma's restime is consent, and an edit by someone it lands on is a counter-proposal that restarts the clock.",
+    "Create or edit a rule of the rikma's order automation: an order event (or a resource running low) opens an act for a running mission, a role or a member. Live at once when it lands only on its author; otherwise proposed - silence within the rikma's restime is consent, and an edit by someone it lands on is a counter-proposal that restarts the clock.",
   graphqlOperation: saveStep,
   paramSchema: {
     projectId: { type: 'string', required: true },
@@ -954,7 +954,7 @@ export const completeFulfillmentActConfig: ActionConfig = {
 
 export const completeFulfillmentWaveConfig: ActionConfig = {
   key: 'completeFulfillmentWave',
-  description: 'Mark every act of a wave done at once — each order still gets its effect and its chain.',
+  description: 'Mark every act of a wave done at once - each order still gets its effect and its chain.',
   graphqlOperation: completeWave,
   paramSchema: {
     projectId: { type: 'string', required: true },
@@ -976,7 +976,7 @@ export const handOffFulfillmentActConfig: ActionConfig = {
 
 export const retryOrderFulfillmentConfig: ActionConfig = {
   key: 'retryOrderFulfillment',
-  description: "Run the order automation again for one paid order — opens only the acts still missing.",
+  description: "Run the order automation again for one paid order - opens only the acts still missing.",
   graphqlOperation: retryOrder,
   paramSchema: {
     projectId: { type: 'string', required: true },

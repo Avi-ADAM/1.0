@@ -121,7 +121,7 @@ export async function peopleForMe(userId: string, exec: Exec, now = Date.now()):
     ].filter((x: unknown): x is string => typeof x === 'string');
     scored.push({
       id: String(u.id),
-      username: str(u.attributes?.username) || '—',
+      username: str(u.attributes?.username) || '-',
       skills: firstNames.slice(0, 8),
       seeking: them.seeking.slice(0, 300),
       offering: them.offering.slice(0, 300),
@@ -352,7 +352,7 @@ export async function incomingInvites(userId: string, exec: Exec, now = Date.now
     const len = (v: unknown) => (Array.isArray(v) ? v.length : 0);
     return {
       id: String(o.id),
-      from: { id: String(a.from?.data?.id ?? ''), username: str(a.from?.data?.attributes?.username) || '—' },
+      from: { id: String(a.from?.data?.id ?? ''), username: str(a.from?.data?.attributes?.username) || '-' },
       project: { id: String(a.project?.data?.id ?? ''), name: str(a.project?.data?.attributes?.projectName) },
       note: str(a.note),
       noteByAi: a.noteByAi === true,
@@ -421,7 +421,7 @@ export async function draftContext(
   const fit = scorePersonFit(side, them);
   return {
     me: { seeking: side.seeking, offering: side.offering, skills: side.skills },
-    them: { username: str(u.attributes?.username) || '—', seeking: them.seeking, offering: them.offering, skills: them.skills },
+    them: { username: str(u.attributes?.username) || '-', seeking: them.seeking, offering: them.offering, skills: them.skills },
     project: project.name,
     items,
     matched: { theyBring: fit?.theyBring ?? [], youBring: fit?.youBring ?? [] }
@@ -452,7 +452,7 @@ export async function invitablePerson(userId: string, personId: string, exec: Ex
   if (!u?.id) return { ok: false as const, code: 'NOT_FOUND' as const, message: 'No such person, or not open to invitations.' };
   const person: InvitablePerson = {
     id: String(u.id),
-    username: str(u.attributes?.username) || '—',
+    username: str(u.attributes?.username) || '-',
     skills: [
       ...(u.attributes?.skills?.data ?? []).map((d: any) => d?.attributes?.skillName),
       ...(u.attributes?.tafkidims?.data ?? []).map((d: any) => d?.attributes?.roleDescription)

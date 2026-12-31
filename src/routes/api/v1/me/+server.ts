@@ -35,7 +35,7 @@ export const GET: RequestHandler = async ({ request, fetch }) => {
     return errorResponse(
       401,
       'KEY_REQUIRED',
-      'This endpoint describes an API key — send one in the Authorization header'
+      'This endpoint describes an API key - send one in the Authorization header'
     );
   }
 

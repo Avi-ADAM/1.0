@@ -67,8 +67,8 @@ async function readTimer(
         // save whose first attempt had landed booked the same hours twice. The
         // guard needs the read; nothing has been written at this point, so
         // refusing loses nothing and the member's retry is safe.
-        console.warn('[timerSave] could not read the timer — refusing to save blind:', e);
-        throw new Error('Could not read the timer to save it — nothing was saved, please try again');
+        console.warn('[timerSave] could not read the timer - refusing to save blind:', e);
+        throw new Error('Could not read the timer to save it - nothing was saved, please try again');
     }
 }
 
@@ -121,7 +121,7 @@ async function saveTimerOnce(params: any, context: any, strapi: any) {
     const timerBefore = hasTimer ? await readTimer(context, String(params.timerId)) : null;
 
     if (timerBefore?.saved) {
-        console.log('[timerSave] timer already saved — refusing to book the same hours twice', {
+        console.log('[timerSave] timer already saved - refusing to book the same hours twice', {
             timerId: params.timerId,
             missionId: mId
         });
@@ -178,7 +178,7 @@ async function saveTimerOnce(params: any, context: any, strapi: any) {
     const claimedHours: number = roundHours(params.sessionHoursTotal ?? params.totalHours ?? 0);
     const derivedHours = intervals.length ? hoursOfIntervals(intervals) : null;
     if (derivedHours !== null && Math.abs(derivedHours - claimedHours) > 0.01) {
-        console.warn('[timerSave] the claim disagrees with the intervals — filing the intervals', {
+        console.warn('[timerSave] the claim disagrees with the intervals - filing the intervals', {
             timerId: params.timerId,
             claimed: claimedHours,
             derived: derivedHours,
@@ -267,8 +267,8 @@ export function timerSaveReviewTemplates(r: any) {
         },
         body: {
             he: `במשימה "${mission}". בעמוד ההצבעה אפשר לראות את כל השעות והתיאור, ולאשר, לשוחח או להציע נגדית. ללא תגובה תוך ${restimeLabel(r?.restime, 'he')} השעות יאושרו מעצמן.`,
-            en: `On the mission "${mission}". The vote page shows every session and the description — approve, discuss or counter-propose. With no response within ${restimeLabel(r?.restime, 'en')} the hours are approved on their own.`,
-            ar: `في المهمة "${mission}". تعرض صفحة التصويت كل الجلسات والوصف — يمكنك الموافقة أو النقاش أو تقديم اقتراح مضاد. إذا لم يكن هناك رد خلال ${restimeLabel(r?.restime, 'ar')} تتم الموافقة على الساعات تلقائيًا.`,
+            en: `On the mission "${mission}". The vote page shows every session and the description - approve, discuss or counter-propose. With no response within ${restimeLabel(r?.restime, 'en')} the hours are approved on their own.`,
+            ar: `في المهمة "${mission}". تعرض صفحة التصويت كل الجلسات والوصف - يمكنك الموافقة أو النقاش أو تقديم اقتراح مضاد. إذا لم يكن هناك رد خلال ${restimeLabel(r?.restime, 'ar')} تتم الموافقة على الساعات تلقائيًا.`,
         },
     };
 }

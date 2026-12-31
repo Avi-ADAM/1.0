@@ -229,9 +229,9 @@
   },
   "resources": {
     "title": "Mis recursos",
-    "subtitle": "Cosas y lugares que tienes y puedes compartir — con rikmas, con clientes o con ambos",
+    "subtitle": "Cosas y lugares que tienes y puedes compartir - con rikmas, con clientes o con ambos",
     "add": "Añadir recurso",
-    "empty": "Aún no has añadido recursos. Una impresora 3D, un coche, una habitación libre — cualquier cosa que puedas compartir.",
+    "empty": "Aún no has añadido recursos. Una impresora 3D, un coche, una habitación libre - cualquier cosa que puedas compartir.",
     "archive": "Quitar",
     "archive_confirm": "¿Quitar este recurso de tu perfil?",
     "edit": "Editar",
@@ -247,7 +247,7 @@
     "unlinked_hint": "Este recurso se creó sin tipo de recurso, así que una rikma que lo busque no puede encontrarlo. Quítalo y añádelo de nuevo desde la lista.",
     "free_now": "libre ahora",
     "taken_until": "ocupado hasta {{date}}",
-    "taken_open": "ocupado — sin fecha de fin"
+    "taken_open": "ocupado - sin fecha de fin"
   },
   "review": {
     "eyebrow": "Un borrador preparado para ti",

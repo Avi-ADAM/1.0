@@ -162,7 +162,7 @@ export const timerStartConfig: ActionConfig = {
         rate: {
             type: 'number',
             required: false,
-            description: 'Hourly value stamped on the timer — resolved server-side, ignored from the client'
+            description: 'Hourly value stamped on the timer - resolved server-side, ignored from the client'
         },
         manual: {
             type: 'boolean',

@@ -1,7 +1,7 @@
 {
   "title": "Récupération du compte et garants",
   "back": "Retour aux réglages",
-  "intro": "Si vous perdez tous vos appareils, des personnes choisies à l’avance peuvent confirmer que votre nouvel appareil est bien le vôtre. Pas de clé secrète à conserver, pas de mot de passe à retenir — seulement des personnes qui vous font confiance.",
+  "intro": "Si vous perdez tous vos appareils, des personnes choisies à l’avance peuvent confirmer que votre nouvel appareil est bien le vôtre. Pas de clé secrète à conserver, pas de mot de passe à retenir - seulement des personnes qui vous font confiance.",
   "banner": {
     "title": "Des garants pour votre compte",
     "desc": "Pour profiter des fonctions de chiffrement avancées, mieux vaut choisir dès maintenant qui pourra approuver votre nouvel appareil si vous perdez un jour tous les vôtres.",
@@ -79,7 +79,7 @@
   "error": "Un problème est survenu : {{reason}}",
   "guarding": {
     "title": "On vous a demandé d’être garant",
-    "desc": "Un garant est invité à confirmer — de vive voix ou en personne — qu’un nouvel appareil appartient bien à la personne qui l’a choisi. Cela ne compte qu’une fois que vous avez accepté, et vous pouvez vous retirer à tout moment.",
+    "desc": "Un garant est invité à confirmer - de vive voix ou en personne - qu’un nouvel appareil appartient bien à la personne qui l’a choisi. Cela ne compte qu’une fois que vous avez accepté, et vous pouvez vous retirer à tout moment.",
     "asked": "{{name}} vous a demandé d’être l’un de ses garants ({{threshold}} sur {{total}} approuvent un nouvel appareil)",
     "youGuard": "Vous êtes garant de {{name}}",
     "accept": "J’accepte",

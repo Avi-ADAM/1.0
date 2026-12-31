@@ -34,14 +34,14 @@ const ADMIN_TOKEN = (env.ADMINMONTHER ?? '').replace(/\s+/g, '').replace(/^ADMIN
 
 /** Subject line of the confirmation, in the reporter's own language. */
 const CONFIRM_SUBJECT: Record<string, string> = {
-  he: 'קיבלנו את הפנייה שלך — 1💗1',
-  en: 'We got your report — 1💗1',
-  ar: 'لقد استلمنا بلاغك — 1💗1',
-  ru: 'Мы получили ваше обращение — 1💗1',
-  es: 'Hemos recibido tu reporte — 1💗1',
-  fr: 'Nous avons reçu votre signalement — 1💗1',
-  zh: '我们已收到您的反馈 — 1💗1',
-  hi: 'हमें आपकी रिपोर्ट मिल गई — 1💗1',
+  he: 'קיבלנו את הפנייה שלך - 1💗1',
+  en: 'We got your report - 1💗1',
+  ar: 'لقد استلمنا بلاغك - 1💗1',
+  ru: 'Мы получили ваше обращение - 1💗1',
+  es: 'Hemos recibido tu reporte - 1💗1',
+  fr: 'Nous avons reçu votre signalement - 1💗1',
+  zh: '我们已收到您的反馈 - 1💗1',
+  hi: 'हमें आपकी रिपोर्ट मिल गई - 1💗1',
   ja: 'お知らせを受け取りました：1💗1',
 };
 
@@ -198,7 +198,7 @@ export const POST: RequestHandler = async ({
     // address or text - only that a report exists and where to read it. When
     // the save failed the text goes along: this message is then the only copy.
     const he = lang === 'he';
-    const path = String(page || '—').split(/[?#]/)[0];
+    const path = String(page || '-').split(/[?#]/)[0];
     const msgParts = [
       `${label.emoji} ${he ? label.he : label.en} - 1💗1 Bot`,
       '',

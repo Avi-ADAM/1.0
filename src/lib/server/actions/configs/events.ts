@@ -145,7 +145,7 @@ const saveEvent: ActionExecutionHandler = async (params, context, { strapi }) =>
 
 export const saveEventConfig: ActionConfig = {
   key: 'saveEvent',
-  description: "Create or edit a rikma event (webinar, workshop, open meeting) — its page, dates and registration form",
+  description: "Create or edit a rikma event (webinar, workshop, open meeting) - its page, dates and registration form",
   graphqlOperation: saveEvent,
   paramSchema: {
     projectId: { type: 'string', required: true, description: 'The rikma' },
@@ -246,14 +246,14 @@ export const proposeEventConfig: ActionConfig = {
         ja: 'リクマのイベントを公開する提案'
       },
       body: {
-        he: 'אחד החברים הציע לפרסם דף אירוע בשם הרקמה — אפשר לראות ולאשר בלב',
-        en: "A member proposed publishing an event page on the rikma's behalf — see it and approve in your heart",
-        ar: 'اقترح أحد الأعضاء نشر صفحة فعالية باسم الريكما — شاهدها ووافق عليها في القلب',
-        ru: 'Участник предложил опубликовать страницу события от имени рикмы — посмотрите и одобрите в сердце',
+        he: 'אחד החברים הציע לפרסם דף אירוע בשם הרקמה - אפשר לראות ולאשר בלב',
+        en: "A member proposed publishing an event page on the rikma's behalf - see it and approve in your heart",
+        ar: 'اقترح أحد الأعضاء نشر صفحة فعالية باسم الريكما - شاهدها ووافق عليها في القلب',
+        ru: 'Участник предложил опубликовать страницу события от имени рикмы - посмотрите и одобрите в сердце',
         es: 'Un miembro propuso publicar una página de evento en nombre de la rikma: mírala y apruébala en tu corazón',
-        fr: 'Un membre propose de publier une page d’événement au nom de la rikma — consultez-la et approuvez-la dans votre cœur',
-        zh: '一位成员提议以里克玛的名义发布一个活动页面——请在您的心页中查看并批准',
-        hi: 'एक सदस्य ने रिक्मा की ओर से एक कार्यक्रम पेज प्रकाशित करने का प्रस्ताव रखा है — उसे देखिए और अपने दिल में स्वीकृत कीजिए',
+        fr: 'Un membre propose de publier une page d’événement au nom de la rikma - consultez-la et approuvez-la dans votre cœur',
+        zh: '一位成员提议以里克玛的名义发布一个活动页面 - 请在您的心页中查看并批准',
+        hi: 'एक सदस्य ने रिक्मा की ओर से एक कार्यक्रम पेज प्रकाशित करने का प्रस्ताव रखा है - उसे देखिए और अपने दिल में स्वीकृत कीजिए',
         ja: 'メンバーが、リクマの名前でイベントのページを公開することを提案しました。ハートのページで見て、承認してください'
       }
     },
@@ -425,7 +425,7 @@ const registerForEvent: ActionExecutionHandler = async (params, context, { strap
 
 export const registerForEventConfig: ActionConfig = {
   key: 'registerForEvent',
-  description: 'Register a visitor for a date of a published rikma event (server only — the public registration endpoint)',
+  description: 'Register a visitor for a date of a published rikma event (server only - the public registration endpoint)',
   graphqlOperation: registerForEvent,
   paramSchema: {
     projectId: { type: 'string', required: true, description: 'The rikma' },
@@ -546,7 +546,7 @@ const linkEventSignup: ActionExecutionHandler = async (params, context, { strapi
 
 export const linkEventSignupConfig: ActionConfig = {
   key: 'linkEventSignup',
-  description: 'Link a new 1lev1 account to the event registration it was opened from (server only — the signup action)',
+  description: 'Link a new 1lev1 account to the event registration it was opened from (server only - the signup action)',
   graphqlOperation: linkEventSignup,
   paramSchema: {
     token: { type: 'string', required: true, description: "The registrant's token, carried from /signup?event=" },
@@ -572,7 +572,7 @@ const notifyEventRegistrations: ActionExecutionHandler = async (params) => ({
 
 export const notifyEventRegistrationsConfig: ActionConfig = {
   key: 'notifyEventRegistrations',
-  description: "Tell a rikma's members how many people registered for one of its events since the last notice (server only — the events cron)",
+  description: "Tell a rikma's members how many people registered for one of its events since the last notice (server only - the events cron)",
   graphqlOperation: notifyEventRegistrations,
   paramSchema: {
     projectId: { type: 'string', required: true, description: 'The rikma' },

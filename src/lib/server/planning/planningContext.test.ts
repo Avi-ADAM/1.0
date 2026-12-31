@@ -21,7 +21,7 @@ describe('summarizePlanningExtras', () => {
     const out = summarizePlanningExtras(extras, 'he');
     expect(out).toContain('<<<מצלמה · equipment · 900>>>');
     expect(out).toContain('<<<סטודיו · space>>>');
-    expect(out).toContain('<<<תוכן לרשתות — דנה>>>');
+    expect(out).toContain('<<<תוכן לרשתות - דנה>>>');
     expect(out).toContain('<<<מעצבת>>>');
   });
 

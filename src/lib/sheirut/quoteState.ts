@@ -201,7 +201,7 @@ export function silenceOutcome(
   if (state.rounds.length === 0) {
     const members = new Set(memberIds.map(String));
     const backed = votes.some((v) => v.what && v.order === 0 && v.userId != null && members.has(v.userId));
-    if (!backed) return { action: 'close', why: 'no quote round and no member yes — nothing to mature' };
+    if (!backed) return { action: 'close', why: 'no quote round and no member yes - nothing to mature' };
   }
   const objected = votes.some((v) => v.order === state.order && v.what === false);
   if (objected) return { action: 'close', why: `round ${state.order} has an objection` };

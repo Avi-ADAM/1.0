@@ -267,7 +267,7 @@ export function summarizePlanningExtras(
             // text that gets wrapped in untrusted delimiters below, and Hebrew
             // names legitimately contain hyphens ("achar-kach"), so a hyphen
             // here would be ambiguous to the model reading it.
-            .map((m) => (m.holder ? `${m.name} — ${m.holder}` : m.name))
+            .map((m) => (m.holder ? `${m.name} - ${m.holder}` : m.name))
             .join(' | ') +
           '>>>'
         : L.none

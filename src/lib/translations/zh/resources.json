@@ -41,10 +41,10 @@
   },
   "model": {
     "label": "占用类型",
-    "exclusive": "单件——按日期范围占用",
-    "pooled": "库存——可同时提供多件",
-    "unlimited": "无限——数字资源，永不被占用",
-    "consumable": "消耗品——交出后不再归还",
+    "exclusive": "单件 - 按日期范围占用",
+    "pooled": "库存 - 可同时提供多件",
+    "unlimited": "无限 - 数字资源，永不被占用",
+    "consumable": "消耗品 - 交出后不再归还",
     "capacity": "件数",
     "lead_time": "两次出借之间的间隔（小时）"
   },

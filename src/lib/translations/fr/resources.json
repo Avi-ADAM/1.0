@@ -41,10 +41,10 @@
   },
   "model": {
     "label": "Type d’occupation",
-    "exclusive": "Une unité — prise pour une période",
-    "pooled": "Stock — plusieurs unités à la fois",
-    "unlimited": "Illimitée — numérique, jamais prise",
-    "consumable": "Consommable — remise, ne revient pas",
+    "exclusive": "Une unité - prise pour une période",
+    "pooled": "Stock - plusieurs unités à la fois",
+    "unlimited": "Illimitée - numérique, jamais prise",
+    "consumable": "Consommable - remise, ne revient pas",
     "capacity": "Combien d’unités",
     "lead_time": "Intervalle entre deux prêts (heures)"
   },

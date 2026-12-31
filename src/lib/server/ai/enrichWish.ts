@@ -244,7 +244,7 @@ export async function enrichWish(
   if (skillTerms.length > 0 && !skillVec?.some((r) => r.existingLabel)) {
     // Nothing snapped to a skill members actually hold — the people search below
     // runs on the raw words, which is how C-7 found nobody. Say so in the log.
-    console.warn('[enrichWish] no skill normalised for', skillTerms, '— searching people by the raw terms');
+    console.warn('[enrichWish] no skill normalised for', skillTerms, '- searching people by the raw terms');
   }
   const normalisedSkills: NormalisedSkill[] = (skillVec ?? []).map((r) => ({
     term: r.input,

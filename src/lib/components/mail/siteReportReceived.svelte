@@ -106,7 +106,7 @@
 	// somebody's actual work, and here is how that works here".
 	const BODY = {
 		he: (/** @type {string} */ k) =>
-			`קיבלנו ${k}. אצלנו זה לא נעלם בתיבת דואר: הפנייה נפתחה כמטלה ברקמה שמפתחת את האתר, ואדם מהרקמה לוקח אותה על עצמו. כשמישהו לוקח את המטלה, וכשהיא נסגרת — הסטטוס של הפנייה שלך מתעדכן בהתאם.`,
+			`קיבלנו ${k}. אצלנו זה לא נעלם בתיבת דואר: הפנייה נפתחה כמטלה ברקמה שמפתחת את האתר, ואדם מהרקמה לוקח אותה על עצמו. כשמישהו לוקח את המטלה, וכשהיא נסגרת - הסטטוס של הפנייה שלך מתעדכן בהתאם.`,
 		en: (/** @type {string} */ k) =>
 			`We received ${k}. It does not vanish into an inbox here: it was opened as a task in the rikma that builds this site, and a member there takes it on. When somebody picks it up, and when it is closed, your report's status follows.`,
 		ar: (/** @type {string} */ k) =>
@@ -127,13 +127,13 @@
 
 	const GUEST_NOTE = {
 		he: 'אם תירשמו, תוכלו לעקוב אחרי מה שקורה כאן ואפילו לקחת חלק בעשייה עצמה.',
-		en: 'If you sign up, you can follow what happens here — and even take part in the work itself.',
+		en: 'If you sign up, you can follow what happens here - and even take part in the work itself.',
 		ar: 'إذا سجّلت، يمكنك متابعة ما يجري هنا، بل والمشاركة في العمل نفسه.',
-		ru: 'Если вы зарегистрируетесь, то сможете следить за происходящим — и даже участвовать в самой работе.',
-		es: 'Si te registras, podrás seguir lo que ocurre aquí — e incluso participar en el trabajo.',
-		fr: 'Si vous vous inscrivez, vous pourrez suivre ce qui se passe ici — et même prendre part au travail lui-même.',
-		zh: '注册之后，您可以关注这里的进展——甚至亲自参与这项工作。',
-		hi: 'अगर आप पंजीकरण करते हैं, तो आप यहाँ जो हो रहा है उस पर नज़र रख सकते हैं — और ख़ुद काम में हिस्सा भी ले सकते हैं।',
+		ru: 'Если вы зарегистрируетесь, то сможете следить за происходящим - и даже участвовать в самой работе.',
+		es: 'Si te registras, podrás seguir lo que ocurre aquí - e incluso participar en el trabajo.',
+		fr: 'Si vous vous inscrivez, vous pourrez suivre ce qui se passe ici - et même prendre part au travail lui-même.',
+		zh: '注册之后，您可以关注这里的进展 - 甚至亲自参与这项工作。',
+		hi: 'अगर आप पंजीकरण करते हैं, तो आप यहाँ जो हो रहा है उस पर नज़र रख सकते हैं - और ख़ुद काम में हिस्सा भी ले सकते हैं।',
 		ja: '登録すると、ここで起きていることを追いかけられます。活動そのものに加わることもできます。'
 	};
 
@@ -173,14 +173,14 @@
 	};
 
 	const SLOGAN = {
-		he: '1💗1 — קשה לבד? קל ביחד!',
-		en: '1💗1 — we can, together',
-		ar: '1💗1 — معاً نستطيع',
-		ru: '1💗1 — вместе мы можем',
-		es: '1💗1 — juntos podemos',
-		fr: '1💗1 — ensemble, on peut',
-		zh: '1💗1 — 一起，我们做得到',
-		hi: '1💗1 — साथ मिलकर हम कर सकते हैं',
+		he: '1💗1 - קשה לבד? קל ביחד!',
+		en: '1💗1 - we can, together',
+		ar: '1💗1 - معاً نستطيع',
+		ru: '1💗1 - вместе мы можем',
+		es: '1💗1 - juntos podemos',
+		fr: '1💗1 - ensemble, on peut',
+		zh: '1💗1 - 一起，我们做得到',
+		hi: '1💗1 - साथ मिलकर हम कर सकते हैं',
 		ja: '1💗1 - 一緒なら、できる'
 	};
 

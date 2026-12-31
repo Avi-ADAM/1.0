@@ -60,12 +60,12 @@ describe('buildOrderMail', () => {
     // Intl puts invisible direction marks around a Hebrew price; the reader sees "160 ₪".
     const text = m.text.replace(/\p{Cf}/gu, '').replace(/[^\S\n]+/g, ' ');
     expect(m.locale).toBe('he');
-    expect(m.subject).toBe('חנות הספרים — התשלום על הזמנה 1042 התקבל');
+    expect(m.subject).toBe('חנות הספרים - התשלום על הזמנה 1042 התקבל');
     expect(text).toContain('שלום דנה,');
     expect(text).toContain('מספר הזמנה: 1042');
-    expect(text).toContain('- ספר בישול · כריכה קשה × 2 — 160 ₪');
+    expect(text).toContain('- ספר בישול · כריכה קשה × 2 - 160 ₪');
     // A line with no total is priced from unit × quantity.
-    expect(text).toContain('- סימניה × 1 — 10 ₪');
+    expect(text).toContain('- סימניה × 1 - 10 ₪');
     expect(text).toContain('סה״כ: 190 ₪');
     expect(text).toContain('כתובת למשלוח: הרצל 1, נתניה 4250000');
     expect(text).toContain('דמי משלוח: 20 ₪');
@@ -116,7 +116,7 @@ describe('buildOrderMail', () => {
 
   it('says the money was not taken yet on an arranged order', () => {
     const en = buildOrderMail({ ...base, locale: 'en', kind: 'received' });
-    expect(en.subject).toBe('חנות הספרים — we got your order 1042');
+    expect(en.subject).toBe('חנות הספרים - we got your order 1042');
     expect(en.text).toContain("You haven't been charged yet");
   });
 

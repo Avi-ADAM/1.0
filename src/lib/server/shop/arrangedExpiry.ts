@@ -51,7 +51,7 @@ export async function expireArrangedOrders(run: ProbeRun, nowMs = Date.now()): P
     try {
       await run('rikmaApiOrderUpdate', {
         id: n.id,
-        data: { status: 'cancelled', note: orderNoteOf(a.note ?? null, ['פג — התשלום לא תואם בזמן']) }
+        data: { status: 'cancelled', note: orderNoteOf(a.note ?? null, ['פג - התשלום לא תואם בזמן']) }
       });
       report.lapsed.push({ id: String(n.id), ref: String(a.ref), projectId: String(a.project?.data?.id ?? '') });
     } catch (e) {

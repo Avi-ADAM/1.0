@@ -319,7 +319,7 @@
     "title": "¿Quieres añadir un mensaje de presentación?",
     "for": "Sobre {{name}}",
     "forWithRikma": "Sobre {{name}} en la rikma {{projectName}}",
-    "explain": "Unas pocas palabras personales — quién eres, por qué esto encaja contigo, qué te atrae — convierten la solicitud en una persona que se acerca. Los miembros de la rikma verán el mensaje en la tarjeta de tu solicitud, y será el primer mensaje de la conversación sobre ella.",
+    "explain": "Unas pocas palabras personales - quién eres, por qué esto encaja contigo, qué te atrae - convierten la solicitud en una persona que se acerca. Los miembros de la rikma verán el mensaje en la tarjeta de tu solicitud, y será el primer mensaje de la conversación sobre ella.",
     "placeholder": "Hola, me llamo… Me encantaría encargarme de esto porque…",
     "optional": "Opcional: tu solicitud ya se envió sin él.",
     "skip": "Ahora no",

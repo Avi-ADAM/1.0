@@ -440,7 +440,7 @@
         ? $t('shopEditor.form.saveVote')
         : $t('shopEditor.form.save')
   );
-  const moneyText = (n: number | null) => (n === null ? '—' : fmtMoney(n, currency));
+  const moneyText = (n: number | null) => (n === null ? '-' : fmtMoney(n, currency));
 
   // ── save ─────────────────────────────────────────────────────────────────
   let loading = $state(false);
@@ -1016,7 +1016,7 @@
             </div>
             {#if openItems > 0}
               <p class="m-0 rounded-xl bg-[#fff4e5] px-3 py-2 text-sm text-[#8a4b00]">
-                {$t('shopEditor.form.openItems', { count: openItems })} — {$t('offerings.compose.openWarn')}
+                {$t('shopEditor.form.openItems', { count: openItems })} - {$t('offerings.compose.openWarn')}
               </p>
             {/if}
           {:else}

@@ -46,4 +46,4 @@ export function outsiderNoAllowed(input: OutsiderNoInput): boolean {
 
 /** The refusal a server returns once the "no" is gone. */
 export const MEMBER_BACKED_MESSAGE =
-  'A member of the rikma already backed this — answer it with another version or talk it over';
+  'A member of the rikma already backed this - answer it with another version or talk it over';

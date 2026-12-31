@@ -92,7 +92,7 @@ const handler: ActionExecutionHandler = async (params, context) => {
   }
   if (hasMoney) {
     throw new Error(
-      `This rikma already records money in ${current}, so its currency can no longer be changed — every stored amount is in ${current}`
+      `This rikma already records money in ${current}, so its currency can no longer be changed - every stored amount is in ${current}`
     );
   }
 

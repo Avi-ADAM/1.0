@@ -1,6 +1,6 @@
 {
   "title": "心·增长智能代理",
-  "subtitle": "寻找、研究并邀请独立企业——智能代理负责准备，由您来决定。",
+  "subtitle": "寻找、研究并邀请独立企业 - 智能代理负责准备，由您来决定。",
   "nav": {
     "overview": "概览",
     "discover": "发现企业",
@@ -80,7 +80,7 @@
     "interestedNotJoined": "表示有兴趣但尚未完成入驻：{{count}}。",
     "newInCategory": "本周新发现的{{category}}企业：{{count}}。",
     "newInCategoryRegion": "本周在{{region}}新发现的{{category}}企业：{{count}}。",
-    "activate": "已加入——请检查是否为活跃提供者：{{count}}。"
+    "activate": "已加入 - 请检查是否为活跃提供者：{{count}}。"
   },
   "discover": {
     "addTitle": "添加企业",
@@ -88,7 +88,7 @@
     "autoTitle": "自动发现",
     "autoBody": "自动搜索来源是下一阶段的工作。届时，每条结果都会附带其来源，并通过同样的重复检查：",
     "sources": {
-      "places": "Google 地图 / Places——在配置了 API 密钥时",
+      "places": "Google 地图 / Places - 在配置了 API 密钥时",
       "websites": "公开的企业网站",
       "directories": "公开的企业名录，遵守其条款",
       "social": "公开的社交页面，仅限其条款允许的情况",
@@ -180,7 +180,7 @@
     "profiles": "已研究，有资料需要准备或批准。",
     "outreach": "资料已批准、但邀请尚未发送。",
     "followups": "跟进日期已到。",
-    "interested": "已经答应——入驻尚未完成。",
+    "interested": "已经答应 - 入驻尚未完成。",
     "joined": "已加入或活跃的提供者。",
     "closed": "已婉拒或要求不要联系。无法进行外联。"
   },
@@ -226,7 +226,7 @@
     "useContact": "使用",
     "inUse": "使用中",
     "contactsRule": "这是按模式在页面上找到的，而不是 AI 找到的。只有当它是企业的公开联系方式时才使用。",
-    "aiAnswers": "智能代理的建议——是解读，不是事实",
+    "aiAnswers": "智能代理的建议 - 是解读，不是事实",
     "whyJoin": "这家企业为什么应该加入 1💗1？",
     "requests": "它能满足哪些客户请求？",
     "collaboration": "它能与其他提供者合作吗？",
@@ -254,9 +254,9 @@
     "edited": "由您编辑",
     "ai": "AI 草稿",
     "verifiedHint": "来自操作员的记录，或在企业页面上找到的证据",
-    "suggestedHint": "由智能代理提出——批准前请检查",
+    "suggestedHint": "由智能代理提出 - 批准前请检查",
     "editedHint": "有人修改了这个字段",
-    "aiHint": "由智能代理撰写——批准前请阅读"
+    "aiHint": "由智能代理撰写 - 批准前请阅读"
   },
   "profile": {
     "title": "拟议的 1💗1 资料",
@@ -271,7 +271,7 @@
     "approveRule": "批准意味着您认可这份草稿可以展示给企业主。不会发布任何内容：只有企业主可以发布它。",
     "editRule": "任何修改都会撤回之前的批准。",
     "onePerLine": "每行一项",
-    "preview": "预览——企业主初次看到时的样子",
+    "preview": "预览 - 企业主初次看到时的样子",
     "previewRule": "企业主会审阅、更正并作出决定。没有企业主的授权，任何内容都不会出现在 1💗1 上。",
     "f": {
       "title": "企业标题",
@@ -316,7 +316,7 @@
   },
   "onboarding": {
     "title": "企业主的审阅链接",
-    "body": "把资料准备成一份草稿，企业主可以审阅、更正，然后创建——或者不创建。需要已批准的资料和企业的公开电子邮箱。",
+    "body": "把资料准备成一份草稿，企业主可以审阅、更正，然后创建 - 或者不创建。需要已批准的资料和企业的公开电子邮箱。",
     "prepare": "准备链接",
     "renew": "准备新链接",
     "preview": "公开预览",
@@ -328,13 +328,13 @@
     "openRikma": "打开里克玛"
   },
   "send": {
-    "title": "发送——通过您自己的应用",
+    "title": "发送 - 通过您自己的应用",
     "copy": "复制消息",
     "copied": "已复制",
     "whatsapp": "打开 WhatsApp",
     "email": "打开邮件草稿",
     "rule": "打开 WhatsApp 或邮件草稿不会发送任何内容，也不会告诉我们消息是否已送达或已读。",
-    "noLink": "还没有审阅链接——消息将不带链接发送。",
+    "noLink": "还没有审阅链接 - 消息将不带链接发送。",
     "didYouSend": "您发送了吗？",
     "yesSent": "是的，标记为已联系",
     "notYet": "还没有",
@@ -406,12 +406,12 @@
     "inPipeline": "在管道中",
     "joined": "已加入",
     "active": "活跃",
-    "metricRule": "成功的标准是活跃提供者的有效覆盖和真实的客户匹配——而不是注册数量。"
+    "metricRule": "成功的标准是活跃提供者的有效覆盖和真实的客户匹配 - 而不是注册数量。"
   },
   "settings": {
     "config": "配置",
     "operators": "操作员：里克玛 #{{project}} 的成员（可通过 GROWTH_OPERATOR_IDS 进一步限定）。",
-    "storage": "记录：在服务器上——Strapi 中的 growth-prospect 集合（或 GROWTH_STATE_DIR 中的一个文件），绝不在浏览器中。",
+    "storage": "记录：在服务器上 - Strapi 中的 growth-prospect 集合（或 GROWTH_STATE_DIR 中的一个文件），绝不在浏览器中。",
     "model": "AI：平台的模型链，仅从服务器调用。没有模型时，使用标准模板。",
     "env": "这些设置位于服务器的环境中，而不在这个页面上。",
     "rules": "智能代理遵守的规则",
@@ -452,10 +452,10 @@
     "EMPTY_FILE": "文件为空。",
     "FILE_TOO_LARGE": "文件太大（最多 1 MB）。",
     "NO_NAME_COLUMN": "在表头行中没有找到名称列。",
-    "RATE_LIMITED": "准备的链接太多了——请稍后再试。",
+    "RATE_LIMITED": "准备的链接太多了 - 请稍后再试。",
     "NOT_CONFIGURED": "服务器上没有配置增长智能代理。",
     "NOT_FOUND": "这家企业已不在管道中。",
-    "self": "这是您自己的电子邮箱——链接是给企业主的。",
+    "self": "这是您自己的电子邮箱 - 链接是给企业主的。",
     "unverified": "我们暂时无法确认这个电子邮箱。请重试。",
     "generic": "出了点问题。请重试。",
     "LIST_FULL": "列表已满。"

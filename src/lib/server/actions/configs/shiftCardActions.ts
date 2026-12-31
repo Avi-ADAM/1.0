@@ -152,9 +152,9 @@ const releaseShiftAssignment: ActionExecutionHandler = async (params, context, {
         {
           recipients: { type: 'specificUsers', config: { userIdsParam: 'recipients' } },
           templates: {
-            title: { he: 'התפנה מקום במשמרת — המקום הבא בתור הוא שלך', en: 'A shift place opened — you are next in line' },
+            title: { he: 'התפנה מקום במשמרת - המקום הבא בתור הוא שלך', en: 'A shift place opened - you are next in line' },
             body: {
-              he: 'מישהו שחרר משמרת שהיית בה בתור. אם מתאים לך להגיע — אפשר לקחת אותה מהלב בלחיצה אחת.',
+              he: 'מישהו שחרר משמרת שהיית בה בתור. אם מתאים לך להגיע - אפשר לקחת אותה מהלב בלחיצה אחת.',
               en: 'Someone released a shift you were in line for. If you can come, you can take it from the heart in one tap.'
             }
           },
@@ -177,7 +177,7 @@ export const releaseShiftAssignmentConfig: ActionConfig = {
   description: 'Release my own shift place. Never blocked; the next person in the backup chain is told at once.',
   graphqlOperation: releaseShiftAssignment,
   paramSchema: {
-    assignmentId: { type: 'string', required: true, description: 'The shift-assignment to release — must be the caller’s own' },
+    assignmentId: { type: 'string', required: true, description: 'The shift-assignment to release - must be the caller’s own' },
     reason: { type: 'string', required: false, description: 'Optional note for the rikma' }
   },
   authRules: [{ type: 'jwt' }],
@@ -255,7 +255,7 @@ const claimShiftHole: ActionExecutionHandler = async (params, context) => {
 
 export const claimShiftHoleConfig: ActionConfig = {
   key: 'claimShiftHole',
-  description: '"I\'ll take it": a member on the mission takes a short shift. Allowed beyond their agreed maximum — by their own choice.',
+  description: '"I\'ll take it": a member on the mission takes a short shift. Allowed beyond their agreed maximum - by their own choice.',
   graphqlOperation: claimShiftHole,
   paramSchema: { shiftId: { type: 'string', required: true, description: 'The short shift' } },
   authRules: [{ type: 'jwt' }],

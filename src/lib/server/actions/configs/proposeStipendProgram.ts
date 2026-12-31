@@ -100,7 +100,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   const openMissionId = params.openMissionId ? String(params.openMissionId) : null;
   if (missionIds.length === 0 && !openMissionId) {
     throw new Error(
-      'A stipend has to name the mission it pays for — each month is that mission’s approved hours times the stipend rate, and without it there is nothing to compute'
+      'A stipend has to name the mission it pays for - each month is that mission’s approved hours times the stipend rate, and without it there is nothing to compute'
     );
   }
 
@@ -129,7 +129,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     new Set(missions.map((m) => m.userId).filter((id): id is string => !!id))
   );
   if (performerIds.length > 1) {
-    throw new Error('Those missions are done by different members — a stipend pays one person');
+    throw new Error('Those missions are done by different members - a stipend pays one person');
   }
   const recipientId =
     performerIds[0] ?? (params.recipientId ? String(params.recipientId) : null);
@@ -154,7 +154,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
     });
     if (clash) {
       throw new Error(
-        'A stipend for this member’s work is already on the books. Change its terms on the running agreement rather than opening a second one — two would pay for the same approved hours twice'
+        'A stipend for this member’s work is already on the books. Change its terms on the running agreement rather than opening a second one - two would pay for the same approved hours twice'
       );
     }
   }
@@ -203,7 +203,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   const openEnded = !(Number(terms.totalCap) > 0);
   if (openEnded && !(Number(terms.monthlyCap) > 0)) {
     throw new Error(
-      'A program needs either a total budget or a monthly ceiling — members are voting on an amount, and there has to be one'
+      'A program needs either a total budget or a monthly ceiling - members are voting on an amount, and there has to be one'
     );
   }
 
@@ -334,10 +334,10 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   if (notifier) {
     const lang = (context.lang === 'he' ? 'he' : 'en') as 'he' | 'en';
     const budgetHe = openEnded
-      ? `עד ${money(terms.monthlyCap, 'he')} לחודש, ללא תאריך סיום — ממשיך עד שעוצרים אותו`
+      ? `עד ${money(terms.monthlyCap, 'he')} לחודש, ללא תאריך סיום - ממשיך עד שעוצרים אותו`
       : `תקציב כולל ${money(terms.totalCap, 'he')}`;
     const budgetEn = openEnded
-      ? `up to ${money(terms.monthlyCap, 'en')} a month, with no end date — it runs until someone stops it`
+      ? `up to ${money(terms.monthlyCap, 'en')} a month, with no end date - it runs until someone stops it`
       : `a total budget of ${money(terms.totalCap, 'en')}`;
 
     // Who and what for — the two things a voter needs before any number.
@@ -364,8 +364,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
             templates: {
               title: { he: 'הצעה לתוכנית מלגות קיום', en: 'A subsistence stipend program was proposed' },
               body: {
-                he: `${forWhomHe}: ${money(terms.stipendRate, 'he')} לשעה, ${budgetHe}. הקלף מראה מה יקרה לחלק שלך. אפשר לאשר, לפתוח שיחה או להציע תקציב או חלוקת-עלות אחרת. ללא תגובה תוך ${restimeLabel(project.restime, 'he')} ההצעה תאושר מעצמה — אלא אם המממן עדיין לא חתם.`,
-                en: `${forWhomEn}: ${money(terms.stipendRate, 'en')} per hour, ${budgetEn}. The card shows what happens to your share. Approve, discuss, or propose a different budget or cost split — with no response within ${restimeLabel(project.restime, lang)} it is approved on its own, unless the funder has yet to sign.`
+                he: `${forWhomHe}: ${money(terms.stipendRate, 'he')} לשעה, ${budgetHe}. הקלף מראה מה יקרה לחלק שלך. אפשר לאשר, לפתוח שיחה או להציע תקציב או חלוקת-עלות אחרת. ללא תגובה תוך ${restimeLabel(project.restime, 'he')} ההצעה תאושר מעצמה - אלא אם המממן עדיין לא חתם.`,
+                en: `${forWhomEn}: ${money(terms.stipendRate, 'en')} per hour, ${budgetEn}. The card shows what happens to your share. Approve, discuss, or propose a different budget or cost split - with no response within ${restimeLabel(project.restime, lang)} it is approved on its own, unless the funder has yet to sign.`
               }
             },
             // Every member votes on a program that dilutes them.
@@ -462,15 +462,15 @@ export const proposeStipendProgramConfig: ActionConfig = {
     projectId: { type: 'string', required: true, description: 'Rikma the program belongs to' },
     name: { type: 'string', required: false, description: 'Program name' },
     stipendRate: { type: 'number', required: false, description: "Maximum amount per approved hour, in the rikma's currency" },
-    totalCap: { type: 'number', required: false, description: 'Total budget — the closed bound on the dilution. Optional only when monthlyCap is given (an open-ended program that runs until stopped)' },
-    monthlyCap: { type: 'number', required: false, description: "Ceiling per cycle per recipient, in the rikma's currency — and the bound of an open-ended program" },
+    totalCap: { type: 'number', required: false, description: 'Total budget - the closed bound on the dilution. Optional only when monthlyCap is given (an open-ended program that runs until stopped)' },
+    monthlyCap: { type: 'number', required: false, description: "Ceiling per cycle per recipient, in the rikma's currency - and the bound of an open-ended program" },
     mode: { type: 'string', required: false, description: 'equity (default) | advance | gift' },
-    costShare: { type: 'number', required: false, description: 'α — 0 (default for a program) puts the cost on the whole rikma' },
-    equityMultiplier: { type: 'number', required: false, description: 'k — risk premium for the funder, ≥ 1' },
+    costShare: { type: 'number', required: false, description: 'α - 0 (default for a program) puts the cost on the whole rikma' },
+    equityMultiplier: { type: 'number', required: false, description: 'k - risk premium for the funder, ≥ 1' },
     revenueTrigger: { type: 'number', required: false, description: 'Monthly income at which the program ends by itself' },
     scope: { type: 'string', required: false, description: 'allMissions (default) | selectedMissions | singleMission' },
     funderId: { type: 'string', required: false, description: 'The funding member, when there already is one' },
-    recipientId: { type: 'string', required: false, description: 'Who the stipend is for — writes the concrete pledge under the program' },
+    recipientId: { type: 'string', required: false, description: 'Who the stipend is for - writes the concrete pledge under the program' },
     missionIds: { type: 'array', required: false, description: 'The in-progress missions the stipend pays for' },
     matbeaId: { type: 'string', required: false, description: 'Currency' },
     marketRate: { type: 'number', required: false, description: 'Market rate to validate the ceiling against' },

@@ -138,7 +138,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 export const requestDonationConfig: ActionConfig = {
   key: 'requestDonation',
   description:
-    "Notify a rikma's members that an identified supporter wants to donate — optionally earmarked to one open mission ('I'll fund this one') — so a member can arrange receipt and record it. Creates no Sale.",
+    "Notify a rikma's members that an identified supporter wants to donate - optionally earmarked to one open mission ('I'll fund this one') - so a member can arrange receipt and record it. Creates no Sale.",
   graphqlOperation: handler,
   paramSchema: {
     projectId: { type: 'string', required: true },

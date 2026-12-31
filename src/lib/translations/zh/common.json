@@ -57,13 +57,13 @@
     "tasks": "待办",
     "specialNotes": "特别备注",
     "name": "名称",
-    "unlimitedPerUnit": "按单位——不限量",
+    "unlimitedPerUnit": "按单位 - 不限量",
     "oneProductPerProject": "每个项目一个产品",
     "whatDoYouNeed": "您需要什么"
   },
   "chat": {
     "sent": "您的消息已成功发送",
-    "error": "出错了——请重试。如果问题持续，请联系 baruch@1lev1.com",
+    "error": "出错了 - 请重试。如果问题持续，请联系 baruch@1lev1.com",
     "missionChat": "进行中任务的聊天",
     "backToList": "返回聊天列表",
     "cancel": "取消",
@@ -258,7 +258,7 @@
   },
   "misc": {
     "loadingData": "正在加载数据...",
-    "genericError": "出错了——请重试。如果问题持续，请联系 baruch@1lev1.com",
+    "genericError": "出错了 - 请重试。如果问题持续，请联系 baruch@1lev1.com",
     "profile": "个人资料",
     "urgencyNormal": "普通",
     "urgencyLow": "低",
@@ -301,14 +301,14 @@
   "pageLoadError": "加载页面时出错：{{message}}",
   "sendFailed": "发送失败",
   "errorStatus": "错误 {{status}}",
-  "errorTryAgain": "出错了——请重试",
+  "errorTryAgain": "出错了 - 请重试",
   "unexpectedError": "意外错误",
   "errorDetail": "错误：{{message}}（{{code}}）",
   "altCards": "卡片",
   "altCoins": "硬币",
   "joinPage": {
     "title": "{{name}} - 加入",
-    "description": "自荐加入里克玛 {{name}}——按您自己的条件"
+    "description": "自荐加入里克玛 {{name}} - 按您自己的条件"
   },
   "store": {
     "badgeTop": "获取自",
@@ -318,9 +318,9 @@
     "title": "要附上一条开场留言吗？",
     "for": "关于 {{name}}",
     "forWithRikma": "关于里克玛 {{projectName}} 中的 {{name}}",
-    "explain": "几句个人的话——你是谁、为什么适合、什么吸引你——会让申请变成一个人的主动联系。里克玛的成员会在你的申请卡片上看到这条留言，它也会成为相关对话中的第一条消息。",
+    "explain": "几句个人的话 - 你是谁、为什么适合、什么吸引你 - 会让申请变成一个人的主动联系。里克玛的成员会在你的申请卡片上看到这条留言，它也会成为相关对话中的第一条消息。",
     "placeholder": "你好，我叫……我很乐意承担这项工作，因为……",
-    "optional": "可选——即使没有留言，你的申请也已发送。",
+    "optional": "可选 - 即使没有留言，你的申请也已发送。",
     "skip": "暂不",
     "send": "发送留言",
     "sending": "发送中…",

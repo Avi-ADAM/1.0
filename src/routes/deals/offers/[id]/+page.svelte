@@ -169,7 +169,7 @@
     {#if o.longDes}<p class="om-desc">{plainText(o.longDes)}</p>{/if}
     <p class="om-meta">
       {#if o.startDate || o.finnishDate}{[day(o.startDate), day(o.finnishDate)].filter(Boolean).join(' – ')} · {/if}
-      {o.isOnline ? $t('directOffer.page.online') : o.locationHint || '—'}
+      {o.isOnline ? $t('directOffer.page.online') : o.locationHint || '-'}
     </p>
     {#if o.state === 'draft'}
       <WishTermsEditor

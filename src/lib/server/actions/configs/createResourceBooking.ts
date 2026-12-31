@@ -108,7 +108,7 @@ const createResourceBookingHandler: ActionExecutionHandler = async (params, cont
 export const createResourceBookingConfig: ActionConfig = {
   key: 'createResourceBooking',
   description:
-    'Open a hold on a resource (Sp) for a date range. Returns the availability answer, including the free windows when the range only partly fits — a partial fit is a counter-proposal, not a rejection.',
+    'Open a hold on a resource (Sp) for a date range. Returns the availability answer, including the free windows when the range only partly fits - a partial fit is a counter-proposal, not a rejection.',
   graphqlOperation: createResourceBookingHandler,
 
   paramSchema: {

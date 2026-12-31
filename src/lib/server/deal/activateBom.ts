@@ -120,7 +120,7 @@ export async function activateBom(exec: Exec, input: ActivateBomInput): Promise<
     // for the same mission came to stand side by side. It opens when the vote
     // matures. `archived` null is legacy (decided) and proceeds as before.
     if (!mesimaId && !provider && pendm?.id && pendm?.attributes?.archived === false) {
-      console.warn(`[activateBom] line ${rm.id ?? '?'}: its pendm ${pendm.id} is still open — no mission opened`);
+      console.warn(`[activateBom] line ${rm.id ?? '?'}: its pendm ${pendm.id} is still open - no mission opened`);
       continue;
     }
 

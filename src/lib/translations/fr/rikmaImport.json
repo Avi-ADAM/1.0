@@ -1,7 +1,7 @@
 {
   "title": "Importer une rikma",
-  "subtitleNew": "Ceci est un brouillon — rien n’a encore été créé. Corrigez ce qui doit l’être, décochez ce qui n’est pas pour maintenant, et créez le tout en un clic.",
-  "subtitleExisting": "Ajout à la rikma « {{name}} ». Rien n’a encore été créé — cochez ce qu’il faut créer et cliquez une fois.",
+  "subtitleNew": "Ceci est un brouillon - rien n’a encore été créé. Corrigez ce qui doit l’être, décochez ce qui n’est pas pour maintenant, et créez le tout en un clic.",
+  "subtitleExisting": "Ajout à la rikma « {{name}} ». Rien n’a encore été créé - cochez ce qu’il faut créer et cliquez une fois.",
   "track": {
     "business": "Entreprise",
     "partnership": "Partenariat existant",
@@ -17,7 +17,7 @@
     "vals": "Valeurs",
     "valsHint": "Jusqu’à 8, séparées par des virgules.",
     "place": "Lieu",
-    "pinned": "Il y a aussi un point sur la carte — il est conservé tel quel.",
+    "pinned": "Il y a aussi un point sur la carte - il est conservé tel quel.",
     "online": "Fonctionne en ligne",
     "currency": "Devise",
     "currencyHint": "Un code de 3 lettres (ILS, USD, EUR)",
@@ -27,7 +27,7 @@
     "tooLong": "Trop long"
   },
   "groups": {
-    "products": "Produits — ce que vend la rikma",
+    "products": "Produits - ce que vend la rikma",
     "rikmaMissions": "Missions",
     "rikmaResources": "Ressources",
     "partners": "Associés"
@@ -55,7 +55,7 @@
     },
     "recurring": "Chaque mois",
     "keywords": "Les mots que les gens chercheront",
-    "keywordsHint": "Séparés par des virgules — comment un client décrirait son besoin, pas le nom du produit. C’est ainsi que la conciergerie vous trouve.",
+    "keywordsHint": "Séparés par des virgules - comment un client décrirait son besoin, pas le nom du produit. C’est ainsi que la conciergerie vous trouve.",
     "categories": "Domaines",
     "categoriesHint": "Jusqu’à 3, séparés par des virgules (ex. événements, alimentation). Reliés aux domaines qui existent déjà sur le site ; la conciergerie les compare à chaque souhait.",
     "details": "Tous les détails",
@@ -84,8 +84,8 @@
     "brings": "Apporte : {{names}}",
     "invalid": "Cette valeur n’est pas valide",
     "tooLong": "Trop long",
-    "noRateMine": "Pas de taux horaire — vos heures ne compteront pas dans le partage",
-    "noRateOpen": "Pas de taux horaire — la personne qui la prendra ne saura pas ce qu’elle vaut"
+    "noRateMine": "Pas de taux horaire - vos heures ne compteront pas dans le partage",
+    "noRateOpen": "Pas de taux horaire - la personne qui la prendra ne saura pas ce qu’elle vaut"
   },
   "partner": {
     "noEmail": "Pas d’e-mail"
@@ -93,7 +93,7 @@
   "selectedCount": "{{count}} sélectionnés",
   "submit": "Créer ({{count}})",
   "creating": "Création…",
-  "conflict": "Le brouillon a changé entre-temps (peut-être dans la discussion avec votre assistant) — voici la dernière version. Vérifiez-la et cliquez à nouveau.",
+  "conflict": "Le brouillon a changé entre-temps (peut-être dans la discussion avec votre assistant) - voici la dernière version. Vérifiez-la et cliquez à nouveau.",
   "error": "La création n’a pas fonctionné. Réessayez dans un moment.",
   "result": {
     "title": "Créé",
@@ -122,14 +122,14 @@
   },
   "preview": {
     "title": "Aperçu",
-    "banner": "Aperçu — rien n’a encore été créé. Voici à quoi ressemblera la rikma sur 1lev1.",
+    "banner": "Aperçu - rien n’a encore été créé. Voici à quoi ressemblera la rikma sur 1lev1.",
     "until": "Le lien fonctionne jusqu’au {{date}}",
     "about": "À propos de la rikma",
     "values": "Valeurs",
     "founder": "Le fondateur",
     "lookingFor": "Recherche quelqu’un",
-    "split": "Comment se forment les parts — un exemple",
-    "splitNote": "Selon la valeur qu’apporte chaque partie : heures × taux, et ressources à leur prix. Une illustration seulement — le vrai partage se décide ensemble.",
+    "split": "Comment se forment les parts - un exemple",
+    "splitNote": "Selon la valeur qu’apporte chaque partie : heures × taux, et ressources à leur prix. Une illustration seulement - le vrai partage se décide ensemble.",
     "openReal": "Aller à la rikma",
     "ownerHint": "La rikma n’a pas encore été créée. La personne qui l’a préparée la crée en un clic sur l’écran de vérification.",
     "joinCta": "Rejoindre 1lev1",
@@ -166,7 +166,7 @@
     "ratePlus": "Augmenter le taux"
   },
   "tabs": {
-    "edit": "Coulisses — modifier et contrôler",
+    "edit": "Coulisses - modifier et contrôler",
     "public": "Vue publique de la rikma"
   },
   "liveSplit": {
@@ -174,7 +174,7 @@
   },
   "studio": {
     "badge": "Coulisses",
-    "greeting": "Préparé pour {{name}} — modifiez tout ce que vous voulez avant de vous inscrire",
+    "greeting": "Préparé pour {{name}} - modifiez tout ce que vous voulez avant de vous inscrire",
     "subtitle": "Ajoutez ou retirez des missions, ajustez heures et taux, modifiez les produits et voyez la page publique et les parts se mettre à jour en direct. Quand vous êtes prêt, inscrivez-vous et créez tout en un clic.",
     "publicLinkLabel": "Lien de la page publique de la rikma (à partager)",
     "studioLinkLabel": "Lien des coulisses (modifier et contrôler)",
@@ -182,13 +182,13 @@
     "signupAndCreate": "S’inscrire et créer cette rikma",
     "receiveAndCreate": "La récupérer et la créer dans votre compte",
     "proceeding": "Enregistrement et suite…",
-    "waitingEmail": "Vous avez déjà signé et défini un mot de passe — confirmez l’e-mail qui vous a été envoyé pour vous connecter et créer la rikma en un clic. Les modifications enregistrées ici vous attendront à l’intérieur.",
-    "savedPublic": "Enregistré — la page publique de la rikma a aussi été mise à jour immédiatement."
+    "waitingEmail": "Vous avez déjà signé et défini un mot de passe - confirmez l’e-mail qui vous a été envoyé pour vous connecter et créer la rikma en un clic. Les modifications enregistrées ici vous attendront à l’intérieur.",
+    "savedPublic": "Enregistré - la page publique de la rikma a aussi été mise à jour immédiatement."
   },
   "share": {
     "button": "Lien d’aperçu pour les associés",
     "making": "Création d’un lien…",
-    "ready": "Voici le lien — la personne qui le reçoit peut voir, pas modifier. Il fonctionne pendant {{days; 1:{{days}} jour; default:{{days}} jours;}} ; un nouveau lien annule le précédent.",
+    "ready": "Voici le lien - la personne qui le reçoit peut voir, pas modifier. Il fonctionne pendant {{days; 1:{{days}} jour; default:{{days}} jours;}} ; un nouveau lien annule le précédent.",
     "copy": "Copier",
     "copied": "Copié",
     "error": "Nous n’avons pas pu créer de lien. Réessayez."
@@ -217,10 +217,10 @@
     "sevend": "Une semaine"
   },
   "save": {
-    "pending": "{{count}} modifications non enregistrées — elles sont aussi enregistrées quand vous cliquez sur « Créer ».",
+    "pending": "{{count}} modifications non enregistrées - elles sont aussi enregistrées quand vous cliquez sur « Créer ».",
     "button": "Enregistrer les modifications",
     "saving": "Enregistrement…",
-    "saved": "Enregistré — votre assistant voit aussi les modifications.",
+    "saved": "Enregistré - votre assistant voit aussi les modifications.",
     "partial": "Certaines modifications n’ont pas été acceptées. Vérifiez les lignes et réessayez.",
     "error": "L’enregistrement a échoué. Réessayez dans un moment."
   }

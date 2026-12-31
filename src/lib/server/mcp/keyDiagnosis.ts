@@ -62,21 +62,21 @@ export const KEYS_PAGE_URL = `${SITE_ORIGIN}/me/settings/mcp`;
 export const SHADOWING_WARNING =
   'Minting a new key does NOT remove an old one. MCP clients read several config ' +
   'files in precedence order, and a stale entry in a higher-precedence file keeps ' +
-  'winning over the fresh key — so re-running the installer and restarting looks ' +
+  'winning over the fresh key - so re-running the installer and restarting looks ' +
   'identical every time. Delete the other entries first, then mint.';
 
 /** Where a `1lev1-mcp` entry hides, highest precedence first. */
 export const CONFIG_LOCATIONS = [
-  '<project>/.mcp.json  — checked into the repo; OUTRANKS the user-level file in Claude Code',
-  '~/.claude.json  → projects["<abs project path>"].mcpServers  — per-project override',
-  '~/.claude.json  → mcpServers  — user level; this is the only one `npx 1lev1-mcp` writes',
-  '~/.claude/settings.json and <project>/.claude/settings.local.json  — some setups keep it here',
+  '<project>/.mcp.json  - checked into the repo; OUTRANKS the user-level file in Claude Code',
+  '~/.claude.json  → projects["<abs project path>"].mcpServers  - per-project override',
+  '~/.claude.json  → mcpServers  - user level; this is the only one `npx 1lev1-mcp` writes',
+  '~/.claude/settings.json and <project>/.claude/settings.local.json  - some setups keep it here',
   'Other clients: ~/.cursor/mcp.json, ~/.codeium/windsurf/mcp_config.json, VS Code settings.json'
 ];
 
 const WHY: Record<'malformed' | 'unknown' | 'revoked', string> = {
   malformed:
-    'The value in the Authorization header is not a 1lev1 API key — it carries no ' +
+    'The value in the Authorization header is not a 1lev1 API key - it carries no ' +
     'user id. Usually a placeholder that was never replaced (“Bearer YOUR_KEY”), a ' +
     'truncated paste, or a key belonging to a different service.',
   unknown:
@@ -86,7 +86,7 @@ const WHY: Record<'malformed' | 'unknown' | 'revoked', string> = {
     'The key exists and is switched off. Two ways that happens, and the first is ' +
     'self-inflicted by the repair itself: approving again at /mcp-connect mints a new ' +
     'key AND revokes the previous one, so every re-run of the installer kills the key ' +
-    'the stale config entry is still sending — each attempt leaves the setup worse, ' +
+    'the stale config entry is still sending - each attempt leaves the setup worse, ' +
     'not merely unchanged. The other way is a deliberate revocation after a leak, ' +
     'usually a key committed to a repository; check whether the file holding it is ' +
     'tracked by git before writing a replacement into it.'
@@ -145,14 +145,14 @@ export function repairPlan(reason: 'malformed' | 'unknown' | 'revoked'): RepairP
     manageKeysUrl: KEYS_PAGE_URL,
     endpoint: MCP_ENDPOINT,
     agentGuidance: [
-      'Tell the user plainly that their key was rejected — not that they are unregistered.',
+      'Tell the user plainly that their key was rejected - not that they are unregistered.',
       'Walk step 1 (delete the stale entries) before suggesting the installer, and say ' +
         'why: a higher-precedence config file is overriding the new key.',
       'A quick way to prove which key is live: POST {"jsonrpc":"2.0","id":1,' +
         `"method":"tools/list","params":{}} to ${MCP_ENDPOINT} with the key in the ` +
         'header. A working key lists the full mission/timer tool set; a rejected one ' +
         'lists only the connection tools you are reading now.',
-      'Do not retry other tools on this connection — none of them are exposed.'
+      'Do not retry other tools on this connection - none of them are exposed.'
     ]
   };
 }

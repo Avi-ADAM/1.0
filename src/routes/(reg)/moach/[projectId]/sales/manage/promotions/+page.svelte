@@ -44,7 +44,7 @@
   let active = $derived(setup.promotions.filter((p) => p.status === 'active'));
 
   const fmtDate = (iso: string | null) => {
-    if (!iso) return '—';
+    if (!iso) return '-';
     try {
       return new Intl.DateTimeFormat($locale || 'he', { day: 'numeric', month: 'numeric', timeZone: 'Asia/Jerusalem' }).format(new Date(iso));
     } catch {

@@ -28,7 +28,7 @@ import {
 } from '$lib/server/plugins/records';
 
 const unavailable = (e: unknown) => {
-  console.warn('[pluginRecords] backend refused — plugin-record not deployed?', (e as Error)?.message ?? '');
+  console.warn('[pluginRecords] backend refused - plugin-record not deployed?', (e as Error)?.message ?? '');
   return new ActionError('UNAVAILABLE', 'Plugin records are not available on this server yet');
 };
 

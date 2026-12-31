@@ -91,7 +91,7 @@ export async function confirmPartReceived(
   // Her part travels through the rikma's split: it is received on its transfers — "I received
   // ₪X from Y", each with its own chat with Y — never on a second, generic button.
   if (partViaSplit(before.carriage, String(userId)) && !receivedViaSplit(before.carriage, String(userId))) {
-    throw new ActionError('PART_VIA_SPLIT', "Your part comes through the rikma's split — confirm each transfer you received", {
+    throw new ActionError('PART_VIA_SPLIT', "Your part comes through the rikma's split - confirm each transfer you received", {
       transfers: transfersTo(before.carriage, String(userId))
         .filter((t) => !t.confirmed)
         .map((t) => ({ id: t.id, amount: t.amount, senderId: t.senderId, senderName: t.senderName }))
@@ -100,7 +100,7 @@ export async function confirmPartReceived(
   if (expectAmount != null && expectAmount !== '') {
     const expected = Number(expectAmount);
     if (Number.isFinite(expected) && Math.abs(expected - mine.due) > 0.005) {
-      throw new ActionError('AMOUNT_MOVED', 'The amount of your part changed since it was shown — reload to see it', {
+      throw new ActionError('AMOUNT_MOVED', 'The amount of your part changed since it was shown - reload to see it', {
         expected,
         standing: mine.due
       });

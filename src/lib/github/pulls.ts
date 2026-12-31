@@ -228,7 +228,7 @@ export function claimIntervals(endIso: string, hours: number): { start: string; 
 
 /** The note a claim is filed with, so the approval says what the hours are for. */
 export function claimNote(kind: ContributionKind, pull: { repo: string; number: number; title: string }, note: string): string {
-  const head = `${kind === 'review' ? 'Review' : 'PR'} ${pull.repo}#${pull.number}${pull.title ? ` — ${pull.title}` : ''}`;
+  const head = `${kind === 'review' ? 'Review' : 'PR'} ${pull.repo}#${pull.number}${pull.title ? ` - ${pull.title}` : ''}`;
   const extra = note.trim();
   return extra ? `${head}\n${extra}` : head;
 }
@@ -267,7 +267,7 @@ export function loggedHoursFor(refs: GithubRef[], userId: string, timers: Logged
  */
 export function claimOfTimer(saveText: unknown, links: string[]): { kind: ContributionKind; url: string } | null {
   if (typeof saveText !== 'string') return null;
-  const m = /^(PR|Review) ([A-Za-z0-9._-]{1,100})#(\d{1,9})(?: — |\n|$)/.exec(saveText);
+  const m = /^(PR|Review) ([A-Za-z0-9._-]{1,100})#(\d{1,9})(?: [—-] |\n|$)/.exec(saveText);
   if (!m) return null;
   const kind: ContributionKind = m[1] === 'Review' ? 'review' : 'pull';
   const number = Number(m[3]);

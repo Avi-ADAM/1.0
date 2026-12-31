@@ -59,7 +59,7 @@ export function variantsField(terms: VariantTerm[] | null | undefined): string |
 
 // ─── the words on the vote ──────────────────────────────────────────────────
 
-const amount = (n: number | null) => (n === null ? '—' : String(Math.round(n * 100) / 100));
+const amount = (n: number | null) => (n === null ? '-' : String(Math.round(n * 100) / 100));
 
 /**
  * One line per term, for the proposal's reason and its notification — the lev

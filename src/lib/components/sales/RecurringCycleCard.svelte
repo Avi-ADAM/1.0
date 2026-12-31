@@ -90,7 +90,7 @@
 <div class="cycle-card">
   <div class="cycle-head">
     <span class="cycle-name">
-      {cycle.productName || '—'}
+      {cycle.productName || '-'}
       {#if cycle.projectName}<span class="cycle-project">· {cycle.projectName}</span>{/if}
     </span>
     <span class="cycle-month">{$t('project.recurringCycle.month')} {monthLabel}</span>

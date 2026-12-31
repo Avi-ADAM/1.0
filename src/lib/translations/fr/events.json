@@ -19,8 +19,8 @@
     "noShow": "Absent"
   },
   "page": {
-    "previewDraft": "Brouillon — seuls les membres de la rikma voient cette page",
-    "previewProposed": "En attente de l’approbation de la rikma — seuls ses membres voient cette page",
+    "previewDraft": "Brouillon - seuls les membres de la rikma voient cette page",
+    "previewProposed": "En attente de l’approbation de la rikma - seuls ses membres voient cette page",
     "previewNoRegister": "Les inscriptions ouvrent une fois la page publiée",
     "minutes": "{{count; 1:{{count}} minute; default:{{count}} minutes;}}",
     "minutesShort": "{{count}} min",
@@ -37,7 +37,7 @@
     "noDateBody": "Laissez vos coordonnées et nous vous écrirons quand la prochaine date ouvrira.",
     "yourTime": "Votre heure : {{time}}",
     "seatsLeft": "{{count; 1:{{count}} place restante; default:{{count}} places restantes;}}",
-    "fullWaitlist": "Complet — vous pouvez rejoindre la liste d’attente",
+    "fullWaitlist": "Complet - vous pouvez rejoindre la liste d’attente",
     "faq": "Questions"
   },
   "form": {
@@ -56,7 +56,7 @@
     "consent": "Veuillez accepter la conservation de vos coordonnées, pour que nous puissions vous envoyer le lien",
     "answer": "Une des questions attend encore une réponse",
     "session": "Veuillez choisir une date",
-    "sessionClosed": "Les inscriptions à cette date sont closes — choisissez-en une autre",
+    "sessionClosed": "Les inscriptions à cette date sont closes - choisissez-en une autre",
     "notFound": "Événement introuvable",
     "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes",
     "error": "Un problème est survenu. Réessayez"
@@ -65,11 +65,11 @@
     "title": "Mon inscription",
     "doneTitle": "Vous êtes inscrit !",
     "waitlistTitle": "Vous êtes sur la liste d’attente",
-    "doneBody": "Nous vous avons envoyé une confirmation par e-mail. Gardez cette page — c’est par elle que vous entrerez le jour J.",
+    "doneBody": "Nous vous avons envoyé une confirmation par e-mail. Gardez cette page - c’est par elle que vous entrerez le jour J.",
     "hello": "Bonjour {{name}}",
     "when": "Quand",
     "opensAt": "L’accès s’ouvre ici 15 minutes avant le début ({{when}})",
-    "notYet": "Pas encore — le bouton apparaît ici quand l’accès s’ouvre",
+    "notYet": "Pas encore - le bouton apparaît ici quand l’accès s’ouvre",
     "join": "Rejoindre l’événement",
     "roomNotReady": "La salle n’est pas encore prête. Réessayez dans un moment",
     "ended": "L’événement est terminé. Merci d’avoir été avec nous !",
@@ -88,7 +88,7 @@
     "cancelSure": "Annuler votre inscription ?",
     "cancelYes": "Oui, annuler",
     "cancelNo": "Non",
-    "signedUp": "Vous avez déjà rejoint 1lev1 — bravo !",
+    "signedUp": "Vous avez déjà rejoint 1lev1 - bravo !",
     "continueOnboard": "Continuer la configuration"
   },
   "moach": {
@@ -138,7 +138,7 @@
     "cancelSession": "Annuler cette date",
     "addSession": "Date",
     "form": "Formulaire d’inscription",
-    "formHint": "Nom, e-mail et téléphone figurent toujours sur le formulaire. Vous pouvez ajouter jusqu’à 5 questions — chaque question coûte des inscriptions, donc seulement ce dont vous avez vraiment besoin.",
+    "formHint": "Nom, e-mail et téléphone figurent toujours sur le formulaire. Vous pouvez ajouter jusqu’à 5 questions - chaque question coûte des inscriptions, donc seulement ce dont vous avez vraiment besoin.",
     "question": "Question",
     "options": "Options, une par ligne",
     "typeText": "Texte",
@@ -153,7 +153,7 @@
     "faqA": "Réponse",
     "addFaq": "Question",
     "afterUrl": "L’étape suivante après l’événement",
-    "afterUrlHint": "Un lien montré aux participants pendant et après l’événement — ex. /hascama pour rejoindre 1lev1",
+    "afterUrlHint": "Un lien montré aux participants pendant et après l’événement - ex. /hascama pour rejoindre 1lev1",
     "beforePublish": "Avant de publier :",
     "publishProblem": {
       "noFutureSession": "Il faut au moins une date à venir",
@@ -176,7 +176,7 @@
     "saved": "Enregistré",
     "saveFailed": "L’enregistrement a échoué",
     "slugTaken": "Un autre événement de la rikma utilise déjà cette adresse",
-    "underProposal": "L’événement attend l’approbation de la rikma — il ne peut pas être modifié avant la clôture de la décision",
+    "underProposal": "L’événement attend l’approbation de la rikma - il ne peut pas être modifié avant la clôture de la décision",
     "notReady": "L’événement n’est pas encore prêt à être publié",
     "roomNotOpened": "Enregistré, mais la salle de réunion ne s’est pas ouverte. Réessayez d’enregistrer",
     "publish": "Publier",
@@ -192,12 +192,12 @@
     "regStatus": "Statut",
     "answers": "Réponses",
     "changeNotifies": "Des personnes sont inscrites à cette date : changer l’heure ou annuler leur envoie par e-mail une entrée de calendrier mise à jour.",
-    "sessionHasRegistrations": "Une date avec des inscriptions ne peut pas être supprimée — annulez-la plutôt, et les inscrits seront prévenus."
+    "sessionHasRegistrations": "Une date avec des inscriptions ne peut pas être supprimée - annulez-la plutôt, et les inscrits seront prévenus."
   },
   "live": {
     "open": "Écran en direct",
     "title": "Écran en direct",
-    "intro": "Qui est dans la salle, qui a ouvert un compte et qui a terminé — pour pouvoir appeler par son nom quelqu’un qui est bloqué.",
+    "intro": "Qui est dans la salle, qui a ouvert un compte et qui a terminé - pour pouvoir appeler par son nom quelqu’un qui est bloqué.",
     "noSession": "Cet événement n’a pas de date.",
     "updated": "Mis à jour {{time}}",
     "registered": "Inscrits",

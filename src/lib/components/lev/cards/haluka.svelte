@@ -155,7 +155,7 @@
       if (giver) {
         giver.noten += amount;
         giver.le.push({
-          le: rikma?.attributes?.projectName || $nameOf(receiver) || getProjectData(projectId, 'un', toId) || '—',
+          le: rikma?.attributes?.projectName || $nameOf(receiver) || getProjectData(projectId, 'un', toId) || '-',
           leid: toId,
           cama: amount
         });

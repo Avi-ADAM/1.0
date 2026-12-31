@@ -59,7 +59,7 @@
     "changeLanguage": "Change Language",
     "why": "Why this matters",
     "shop": "Online Shop",
-    "homeAria": "1💗1 — home",
+    "homeAria": "1💗1 - home",
     "pageNav": "On this page",
     "footer": "Links",
     "itsYours": "It's yours",
@@ -101,7 +101,7 @@
     "doorsSub": "Each one leads to a page of its own. Pick whichever is closest to you.",
     "structureCta": "Not sure? See the whole map",
     "a7": "A standard job does not fit me",
-    "d5": "Age, a career break or a pace of your own — and on your terms",
+    "d5": "Age, a career break or a pace of your own - and on your terms",
     "a9": "I'm a freelancer chasing the next client",
     "d7": "Instead of chasing the next dollar: income that accumulates with partners",
     "a10": "I run a business and want customers",
@@ -672,11 +672,11 @@
     "thirdWayLabel": "Video: the third way",
     "close": "Close",
     "conciergeCta": "Watch: the concierge end to end (2:42)",
-    "conciergeLabel": "Video: the concierge — from a wish to a completed deal",
+    "conciergeLabel": "Video: the concierge - from a wish to a completed deal",
     "shopCta": "Watch how a shop is made",
     "shopLabel": "Video: building an online shop on a rikma",
     "ideaToRikmaCta": "Watch the video: from an idea to a rikma",
-    "ideaToRikmaLabel": "Video: from an idea to a rikma — a full guide to a consensual partnership"
+    "ideaToRikmaLabel": "Video: from an idea to a rikma - a full guide to a consensual partnership"
   },
   "pageUrl": "https://www.1lev1.com/?lang=en",
   "motion": {
@@ -722,7 +722,7 @@
     "structureCta": "See how the circle works inside"
   },
   "curves": {
-    "title": "Three ways to make a living — and what happens the day you stop",
+    "title": "Three ways to make a living - and what happens the day you stop",
     "lead": "The same {{years}} years, three tracks. Move the year you stop working and see what is left.",
     "baseline": "starting salary",
     "axisYears": "years",
@@ -731,18 +731,18 @@
     "afterLabel": "{{years; 1:{{years}} year; default:{{years}} years;}} later",
     "beforeLabel": "before stopping",
     "partnershipDot": "another partnership opened here",
-    "note": "The numbers are relative to a starting salary (100%), not amounts. An employee draws unemployment pay for three months and then nothing; a freelancer stops the same day; a partner opens no new rikmas after stopping, and their share of the existing ones thins too — whoever keeps contributing grows the denominator. So their income falls, but it settles on a floor rather than on zero: what you brought is covered first, even if you left, and your share of the profit stays. The graph assumes that half of a partner's income covers current work and half is a share of the profit.",
+    "note": "The numbers are relative to a starting salary (100%), not amounts. An employee draws unemployment pay for three months and then nothing; a freelancer stops the same day; a partner opens no new rikmas after stopping, and their share of the existing ones thins too - whoever keeps contributing grows the denominator. So their income falls, but it settles on a floor rather than on zero: what you brought is covered first, even if you left, and your share of the profit stays. The graph assumes that half of a partner's income covers current work and half is a share of the profit.",
     "employee": {
       "name": "Employee",
-      "d": "The salary moves slowly over the years — a little seniority, a little adjustment. What actually happens to it is the day the job ends: three months of unemployment pay, then zero."
+      "d": "The salary moves slowly over the years - a little seniority, a little adjustment. What actually happens to it is the day the job ends: three months of unemployment pay, then zero."
     },
     "freelancer": {
       "name": "Freelancer",
-      "d": "A graded climb: reputation, a client base, returning customers. And no safety net — the day you stop working, the income stops with you."
+      "d": "A graded climb: reputation, a client base, returning customers. And no safety net - the day you stop working, the income stops with you."
     },
     "partner": {
       "name": "Partner in a rikma",
-      "d": "The slowest start of the three — a first rikma almost never pays in month one. But you can be a partner in several at once, and they add up. And when you stop, what you already built keeps paying."
+      "d": "The slowest start of the three - a first rikma almost never pays in month one. But you can be a partner in several at once, and they add up. And when you stop, what you already built keeps paying."
     },
     "total": "Across all {{years}} years: a freelancer takes home {{freelancer}}× what the employee did, and a partner {{partner}}×."
   },
@@ -755,9 +755,9 @@
   },
   "shop": {
     "eyebrow": "Online shop powered by a rikma",
-    "title": "Launch a storefront in one click from a ready-made template — with a partner-consensus backend, task & inventory automations, and MCP",
+    "title": "Launch a storefront in one click from a ready-made template - with a partner-consensus backend, task & inventory automations, and MCP",
     "desc": "Variants, gallery, checkout or arranged payment, automated picking and shipping tasks, resource stock consumption, and automatic profit splitting.",
-    "stripTitle": "Open your own online shop powered by a rikma — 1-click starter template or connect an existing site",
+    "stripTitle": "Open your own online shop powered by a rikma - 1-click starter template or connect an existing site",
     "stripDesc": "A backend run by partner consensus: variants & stock, checkout or arranged payment, task & resource automations, MCP agent tools, and automatic profit splits.",
     "cta": "How to build a shop with 1💗1"
   },
@@ -777,7 +777,7 @@
   "flexible": {
     "eyebrow": "◈ And if the standard frame does not fit ◈",
     "title": "Let go, coming back after a break, or does your body set the pace?",
-    "lead": "You can publish what you are able to give and on what terms, and team up with partners — instead of fitting yourself into someone else's slot.",
+    "lead": "You can publish what you are able to give and on what terms, and team up with partners - instead of fitting yourself into someone else's slot.",
     "cta": "Flexible work on your terms"
   },
   "summary": {

@@ -1,6 +1,6 @@
 {
   "title": "Agent de croissance Lev",
-  "subtitle": "Trouver, étudier et inviter des entreprises indépendantes — l’agent prépare, vous décidez.",
+  "subtitle": "Trouver, étudier et inviter des entreprises indépendantes - l’agent prépare, vous décidez.",
   "nav": {
     "overview": "Vue d’ensemble",
     "discover": "Découvrir des entreprises",
@@ -80,7 +80,7 @@
     "interestedNotJoined": "Ont exprimé leur intérêt mais n’ont pas terminé l’intégration : {{count}}.",
     "newInCategory": "Nouvelles entreprises {{category}} découvertes cette semaine : {{count}}.",
     "newInCategoryRegion": "Nouvelles entreprises {{category}} découvertes à {{region}} cette semaine : {{count}}.",
-    "activate": "Ont rejoint — vérifier si ce sont des prestataires actifs : {{count}}."
+    "activate": "Ont rejoint - vérifier si ce sont des prestataires actifs : {{count}}."
   },
   "discover": {
     "addTitle": "Ajouter une entreprise",
@@ -88,7 +88,7 @@
     "autoTitle": "Découverte automatisée",
     "autoBody": "La recherche automatique dans des sources est la prochaine phase. Quand elle arrivera, chaque résultat portera sa source et passera la même vérification des doublons :",
     "sources": {
-      "places": "Google Maps / Places — quand une clé API est configurée",
+      "places": "Google Maps / Places - quand une clé API est configurée",
       "websites": "Sites web publics d’entreprises",
       "directories": "Annuaires publics d’entreprises, selon leurs conditions",
       "social": "Pages publiques de réseaux sociaux, uniquement là où leurs conditions le permettent",
@@ -180,7 +180,7 @@
     "profiles": "Étudiées, avec un profil à préparer ou à approuver.",
     "outreach": "Profils approuvés dont l’invitation n’a pas été envoyée.",
     "followups": "Une date de relance est arrivée.",
-    "interested": "Ont dit oui — intégration non terminée.",
+    "interested": "Ont dit oui - intégration non terminée.",
     "joined": "Ont rejoint ou prestataires actifs.",
     "closed": "Ont décliné ou demandé à ne pas être contactées. Aucune prise de contact n’est possible."
   },
@@ -226,7 +226,7 @@
     "useContact": "Utiliser",
     "inUse": "Utilisée",
     "contactsRule": "Trouvées sur la page par motif, pas par l’IA. N’en utilisez une que si c’est le contact public de l’entreprise.",
-    "aiAnswers": "Les suggestions de l’agent — une interprétation, pas des faits",
+    "aiAnswers": "Les suggestions de l’agent - une interprétation, pas des faits",
     "whyJoin": "Pourquoi cette entreprise devrait-elle rejoindre 1💗1 ?",
     "requests": "Quelles demandes de clients pourrait-elle satisfaire ?",
     "collaboration": "Pourrait-elle collaborer avec d’autres prestataires ?",
@@ -254,9 +254,9 @@
     "edited": "Modifié par vous",
     "ai": "Brouillon de l’IA",
     "verifiedHint": "Issu de la fiche de l’opérateur ou d’une preuve trouvée sur la page de l’entreprise",
-    "suggestedHint": "Proposé par l’agent — vérifiez avant d’approuver",
+    "suggestedHint": "Proposé par l’agent - vérifiez avant d’approuver",
     "editedHint": "Une personne a modifié ce champ",
-    "aiHint": "Rédigé par l’agent — lisez avant d’approuver"
+    "aiHint": "Rédigé par l’agent - lisez avant d’approuver"
   },
   "profile": {
     "title": "Profil 1💗1 proposé",
@@ -271,7 +271,7 @@
     "approveRule": "Approuver signifie que vous assumez ce brouillon comme celui à montrer au propriétaire. Rien n’est publié : seul le propriétaire peut le publier.",
     "editRule": "Toute modification retire une approbation antérieure.",
     "onePerLine": "Un par ligne",
-    "preview": "Aperçu — ce que le propriétaire verra en premier",
+    "preview": "Aperçu - ce que le propriétaire verra en premier",
     "previewRule": "Le propriétaire relit, corrige et décide. Sans son autorisation, rien n’apparaît sur 1💗1.",
     "f": {
       "title": "Titre de l’entreprise",
@@ -316,7 +316,7 @@
   },
   "onboarding": {
     "title": "Le lien de relecture du propriétaire",
-    "body": "Prépare le profil comme un brouillon que le propriétaire peut relire, corriger, puis créer — ou non. Nécessite un profil approuvé et l’e-mail public de l’entreprise.",
+    "body": "Prépare le profil comme un brouillon que le propriétaire peut relire, corriger, puis créer - ou non. Nécessite un profil approuvé et l’e-mail public de l’entreprise.",
     "prepare": "Préparer le lien",
     "renew": "Préparer un nouveau lien",
     "preview": "Aperçu public",
@@ -328,13 +328,13 @@
     "openRikma": "Ouvrir la rikma"
   },
   "send": {
-    "title": "Envoyer — depuis votre propre application",
+    "title": "Envoyer - depuis votre propre application",
     "copy": "Copier le message",
     "copied": "Copié",
     "whatsapp": "Ouvrir WhatsApp",
     "email": "Ouvrir un brouillon d’e-mail",
     "rule": "Ouvrir WhatsApp ou un brouillon d’e-mail n’envoie rien, et ne nous dit pas si le message a été remis ou lu.",
-    "noLink": "Pas encore de lien de relecture — le message partira sans.",
+    "noLink": "Pas encore de lien de relecture - le message partira sans.",
     "didYouSend": "L’avez-vous envoyé ?",
     "yesSent": "Oui, marquer comme contactée",
     "notYet": "Pas encore",
@@ -406,12 +406,12 @@
     "inPipeline": "Dans le pipeline",
     "joined": "Ont rejoint",
     "active": "Actives",
-    "metricRule": "Le succès, c’est une couverture utile par des prestataires actifs et de vraies correspondances avec des clients — pas le nombre d’inscriptions."
+    "metricRule": "Le succès, c’est une couverture utile par des prestataires actifs et de vraies correspondances avec des clients - pas le nombre d’inscriptions."
   },
   "settings": {
     "config": "Configuration",
     "operators": "Opérateurs : membres de la rikma n° {{project}} (éventuellement restreints par GROWTH_OPERATOR_IDS).",
-    "storage": "Fiches : sur le serveur — la collection growth-prospect dans Strapi (ou un fichier dans GROWTH_STATE_DIR), jamais dans le navigateur.",
+    "storage": "Fiches : sur le serveur - la collection growth-prospect dans Strapi (ou un fichier dans GROWTH_STATE_DIR), jamais dans le navigateur.",
     "model": "IA : la chaîne de modèles de la plateforme, appelée uniquement depuis le serveur. Sans modèle, des modèles de texte standard sont utilisés.",
     "env": "Ces paramètres résident dans l’environnement du serveur, pas sur cette page.",
     "rules": "Règles que l’agent respecte",
@@ -452,10 +452,10 @@
     "EMPTY_FILE": "Le fichier est vide.",
     "FILE_TOO_LARGE": "Le fichier est trop volumineux (1 Mo au maximum).",
     "NO_NAME_COLUMN": "Aucune colonne de nom n’a été trouvée dans la ligne d’en-tête.",
-    "RATE_LIMITED": "Trop de liens préparés — réessayez plus tard.",
+    "RATE_LIMITED": "Trop de liens préparés - réessayez plus tard.",
     "NOT_CONFIGURED": "L’agent de croissance n’est pas configuré sur le serveur.",
     "NOT_FOUND": "Cette entreprise n’est plus dans le pipeline.",
-    "self": "C’est votre propre e-mail — le lien est destiné au propriétaire de l’entreprise.",
+    "self": "C’est votre propre e-mail - le lien est destiné au propriétaire de l’entreprise.",
     "unverified": "Nous n’avons pas pu confirmer cet e-mail pour l’instant. Réessayez.",
     "generic": "Une erreur s’est produite. Réessayez.",
     "LIST_FULL": "La liste est pleine."

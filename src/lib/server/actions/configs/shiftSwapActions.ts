@@ -96,7 +96,7 @@ const proposeShiftSwap: ActionExecutionHandler = async (params, context, { notif
     { he: 'הוצעה לך החלפת משמרת', en: 'You were offered a shift swap' },
     silence
       ? {
-          he: 'בקשה מהרקמה: לקחת משמרת שסימנת שאפשר לך להגיע אליה. בלי תגובה ממך עד המועד — ההחלפה תתבצע.',
+          he: 'בקשה מהרקמה: לקחת משמרת שסימנת שאפשר לך להגיע אליה. בלי תגובה ממך עד המועד - ההחלפה תתבצע.',
           en: 'A member asks you to take a shift you said you can make. If you do not answer by the deadline, the swap goes ahead.'
         }
       : {
@@ -114,7 +114,7 @@ export const proposeShiftSwapConfig: ActionConfig = {
   graphqlOperation: proposeShiftSwap,
   paramSchema: {
     giveAssignmentId: { type: 'string', required: true, description: 'My own coming place (rank 1)' },
-    toUserId: { type: 'string', required: true, description: 'The member asked — must be on the same mission' },
+    toUserId: { type: 'string', required: true, description: 'The member asked - must be on the same mission' },
     takeAssignmentId: { type: 'string', required: false, description: 'Their place I would take in exchange; omit for "just take mine"' }
   },
   authRules: [{ type: 'jwt' }],

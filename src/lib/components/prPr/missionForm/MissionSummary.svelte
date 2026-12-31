@@ -26,7 +26,7 @@
   <div class="grid gap-5 {wide ? 'sm:grid-cols-2 sm:items-start sm:gap-8' : ''}">
     <div class="flex flex-col gap-4">
       <div>
-        <strong class="block break-words text-xl font-extrabold">{name || '—'}</strong>
+        <strong class="block break-words text-xl font-extrabold">{name || '-'}</strong>
         <span class="text-sm text-[#6b5560]">{meta}</span>
       </div>
       <div class="flex flex-col gap-1">

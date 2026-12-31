@@ -39,7 +39,7 @@ export const setWishGuestViewConfig: ActionConfig = {
   graphqlOperation: handler,
   paramSchema: {
     ratsonId: { type: 'string', required: true },
-    open: { type: 'boolean', required: true, description: 'true — anyone may open the page; false — registered members only' }
+    open: { type: 'boolean', required: true, description: 'true - anyone may open the page; false - registered members only' }
   },
   authRules: [{ type: 'jwt', errorMessage: 'Must be logged in to change who can open a wish' }],
   updateStrategy: { type: 'none' },

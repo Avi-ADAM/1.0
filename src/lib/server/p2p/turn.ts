@@ -55,7 +55,7 @@ export async function voiceIceServers(fetchFn: typeof fetch = fetch): Promise<Ic
     if (!list.length) throw new Error('no servers in the answer');
     return list;
   } catch (e) {
-    console.error('[voice] TURN credentials unavailable — direct connections only', e);
+    console.error('[voice] TURN credentials unavailable - direct connections only', e);
     return iceServers();
   }
 }

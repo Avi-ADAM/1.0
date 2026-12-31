@@ -34,7 +34,7 @@
     "riseWarn": "La participante n.º {{count}} sube el precio para todas. Conviene fijar el máximo en el límite de un escalón.",
     "ceilingShown": "El tope que verán quienes se sumen",
     "consentTitle": "El precio pasó el tope que viste al sumarte",
-    "consentBody": "Para seguir, confirma antes del {{date}}. Sin tu sí sales — sin cargo y con reembolso completo.",
+    "consentBody": "Para seguir, confirma antes del {{date}}. Sin tu sí sales - sin cargo y con reembolso completo.",
     "consentNewCeiling": "El tope desde ahora",
     "stay": "Sí, sigo",
     "notForMe": "El precio no me conviene"

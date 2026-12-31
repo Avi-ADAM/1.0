@@ -58,7 +58,7 @@
   // date, which dayjs renders as "Invalid Date". Fall back to a dash.
   function formatSaleDate(date) {
     const d = dayjs(date);
-    return date && d.isValid() ? d.format('D.M.YY') : '—';
+    return date && d.isValid() ? d.format('D.M.YY') : '-';
   }
 
   // One-line, human-readable summary of a site-share note — never the raw note.

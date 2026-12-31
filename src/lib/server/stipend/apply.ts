@@ -272,7 +272,7 @@ export async function applyStandingStipend(
   // them); the restime clock has to check, and stop.
   if (!funderHasSigned(decision)) {
     throw new Error(
-      'This stipend cannot be approved until the funder signs it — paying is not something silence agrees to'
+      'This stipend cannot be approved until the funder signs it - paying is not something silence agrees to'
     );
   }
   const round = standingRound(decision);

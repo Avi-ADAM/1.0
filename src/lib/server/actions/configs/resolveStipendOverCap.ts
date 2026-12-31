@@ -60,7 +60,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
   const pledge = await fetchPledge(exec, pledgeId);
   if (!pledge) throw new Error(`Stipend pledge ${pledgeId} not found`);
   if (pledge.status !== 'active') {
-    throw new Error('Only an active stipend pays out — this one is ' + pledge.status);
+    throw new Error('Only an active stipend pays out - this one is ' + pledge.status);
   }
   if (!pledge.projectId || !pledge.recipientId || !pledge.funderId) {
     throw new Error('This pledge is missing its rikma, its funder or its recipient');
@@ -131,8 +131,8 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
             templates: {
               title: { he: 'בקשה לשלם גם על השעות שמעבר לתקרה', en: 'A request to pay the hours over the ceiling' },
               body: {
-                he: `${askHours} שעות שאושרו נשארו מעבר לתקרה החודשית (${money(askAmount)}). בקשה מהצד המקבל: לשקול לשלם גם עליהן — ההחלטה של שניכם.`,
-                en: `${askHours} approved hours are left over the monthly ceiling (${money(askAmount, 'en')}). The recipient asks whether you would pay them too — it is for both of you to decide.`
+                he: `${askHours} שעות שאושרו נשארו מעבר לתקרה החודשית (${money(askAmount)}). בקשה מהצד המקבל: לשקול לשלם גם עליהן - ההחלטה של שניכם.`,
+                en: `${askHours} approved hours are left over the monthly ceiling (${money(askAmount, 'en')}). The recipient asks whether you would pay them too - it is for both of you to decide.`
               }
             },
             intent: 'personal',
@@ -167,7 +167,7 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
       const asked = Number(params.amount);
       if (!Number.isFinite(asked) || asked <= 0) throw new Error('amount must be a positive number');
       if (asked > target.amount) {
-        throw new Error('More than the hours over the ceiling come to — the rest belongs to its own cycle');
+        throw new Error('More than the hours over the ceiling come to - the rest belongs to its own cycle');
       }
       amount = round2(asked);
     }
@@ -224,12 +224,12 @@ const handler: ActionExecutionHandler = async (params, context, { notifier }) =>
           title: { he: 'שולם גם על השעות שמעבר לתקרה', en: 'The hours over the ceiling were paid too' },
           body: transferred
             ? {
-                he: `${hours} שעות × ${money(pledge.terms.stipendRate)} = ${money(amount)}, מעבר לתקרה החודשית. אישור הקבלה הוא ההסכמה שלך — ואפשר גם לרשום שהגיע סכום אחר.`,
-                en: `${hours} hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}, over the monthly ceiling. Confirming it arrived is your agreement — or say a different amount arrived.`
+                he: `${hours} שעות × ${money(pledge.terms.stipendRate)} = ${money(amount)}, מעבר לתקרה החודשית. אישור הקבלה הוא ההסכמה שלך - ואפשר גם לרשום שהגיע סכום אחר.`,
+                en: `${hours} hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}, over the monthly ceiling. Confirming it arrived is your agreement - or say a different amount arrived.`
               }
             : {
-                he: `${hours} שעות × ${money(pledge.terms.stipendRate)} = ${money(amount)}, מעבר לתקרה החודשית. הכסף עוד לא יצא — נפתח כרטיס העברה עם צ׳אט לתיאום.`,
-                en: `${hours} hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}, over the monthly ceiling. The money has not gone out yet — a transfer card with a chat is open.`
+                he: `${hours} שעות × ${money(pledge.terms.stipendRate)} = ${money(amount)}, מעבר לתקרה החודשית. הכסף עוד לא יצא - נפתח כרטיס העברה עם צ׳אט לתיאום.`,
+                en: `${hours} hours × ${money(pledge.terms.stipendRate, 'en')} = ${money(amount, 'en')}, over the monthly ceiling. The money has not gone out yet - a transfer card with a chat is open.`
               }
         }
       : how === 'received'
@@ -312,7 +312,7 @@ export const resolveStipendOverCapConfig: ActionConfig = {
     amount: {
       type: 'number',
       required: false,
-      description: 'pay / received: part of the balance — omit for all of it'
+      description: 'pay / received: part of the balance - omit for all of it'
     },
     scope: {
       type: 'string',

@@ -60,7 +60,7 @@ export function mergedKeepPatch(keep: MergeSide, dup: MergeSide): Record<string,
     if (!keep[f] && dup[f]) patch[f] = dup[f];
   }
   if (dup.message && dup.message !== keep.message) {
-    patch.message = keep.message ? `${keep.message}\n\n— — —\n\n${dup.message}`.slice(0, 4000) : dup.message;
+    patch.message = keep.message ? `${keep.message}\n\n- - -\n\n${dup.message}`.slice(0, 4000) : dup.message;
   }
   const keys = union((keep.dedupeKey ?? '').split('|').filter(Boolean), (dup.dedupeKey ?? '').split('|').filter(Boolean));
   const key = keys.length ? keys.join('|') : null;

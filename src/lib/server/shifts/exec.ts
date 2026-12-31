@@ -33,7 +33,7 @@ async function post(f: typeof fetch, token: string | undefined, query: string, v
   // body; say so instead of failing on JSON.parse (see 1.0b CLAUDE.md).
   if (!res.ok) {
     const body = await res.text().catch(() => '');
-    throw new Error(`Strapi ${res.status} ${res.statusText} — ${body.slice(0, 300) || '(empty body)'}`);
+    throw new Error(`Strapi ${res.status} ${res.statusText} - ${body.slice(0, 300) || '(empty body)'}`);
   }
   return res.json();
 }
@@ -46,7 +46,7 @@ export function asUser(context: { jwt?: unknown; fetch?: typeof fetch }): ShiftE
 
 export function asService(f: typeof fetch = fetch): ShiftExec {
   const token = env.ADMINMONTHER;
-  if (!token) throw new Error('[shifts] ADMINMONTHER is not configured — the service transport cannot run');
+  if (!token) throw new Error('[shifts] ADMINMONTHER is not configured - the service transport cannot run');
   return (query, variables) => post(f, token, query, variables);
 }
 

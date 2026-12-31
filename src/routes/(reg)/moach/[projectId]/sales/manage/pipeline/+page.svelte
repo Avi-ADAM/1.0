@@ -397,7 +397,7 @@
                 {#if r.kind === 'order'}<div class="pl-muted">{$t('shop.order.number', { number: '' })}<bdi>{r.number}</bdi></div>{/if}
               </td>
               <td class="pl-muted">{sourceText(r)}</td>
-              <td class="pl-muted">{r.products.join(', ') || '—'}</td>
+              <td class="pl-muted">{r.products.join(', ') || '-'}</td>
               <td>
                 <span class="pl-tag-col">
                   <span class="sh-chip {STAGE_CHIP[r.stage]}">{stageText(r)}</span>
@@ -405,7 +405,7 @@
                 </span>
               </td>
               <td class="pl-muted">
-                {#if r.kind !== 'lead'}—{:else if r.ownerId && r.ownerId === uid}{$t('shop.leads.owner.you')}{:else}{r.ownerName ?? $t('shop.leads.owner.nobody')}{/if}
+                {#if r.kind !== 'lead'}-{:else if r.ownerId && r.ownerId === uid}{$t('shop.leads.owner.you')}{:else}{r.ownerName ?? $t('shop.leads.owner.nobody')}{/if}
               </td>
               <td class="pl-muted"><time datetime={when(r.lastAt)?.iso} title={when(r.lastAt)?.full}>{when(r.lastAt)?.short}</time></td>
               <td class="pl-next-cell">

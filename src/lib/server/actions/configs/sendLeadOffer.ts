@@ -41,7 +41,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
   // The offer reaches them the way they asked — email, phone, WhatsApp or the
   // site. Some way there must be.
   if (!phone && !email && !customerUserId) {
-    throw new ActionError('NEEDS_CONTACT', 'Add a phone or an email to the lead first — there is no way to send them the offer');
+    throw new ActionError('NEEDS_CONTACT', 'Add a phone or an email to the lead first - there is no way to send them the offer');
   }
   const linked: string[] = ((a.orders?.data ?? []) as any[]).map((o) => String(o.id));
   const linkedStatuses: string[] = ((a.orders?.data ?? []) as any[]).map((o) => String(o?.attributes?.status ?? ''));
@@ -122,7 +122,7 @@ export const sendLeadOfferConfig: ActionConfig = {
     lines: {
       type: 'array',
       required: true,
-      description: '[{ productId, variantId?, quantity, unitPrice }] — products of this rikma'
+      description: '[{ productId, variantId?, quantity, unitPrice }] - products of this rikma'
     },
     note: { type: 'string', required: false, description: 'A note on the offer' },
     expiresInHours: { type: 'number', required: false, description: 'How long the offer stands (default: the arranged-order default)' }

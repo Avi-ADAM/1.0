@@ -51,9 +51,9 @@ export function ruleTermLines(rule: RuleTermsInput, whose: 'me' | 'other' = 'me'
   const ns = whose === 'me' ? 'lev.fulfillRule.target' : 'lev.fulfillRule.targetOther';
   out.push(
     rule.target === 'role'
-      ? { key: `${ns}.role`, params: { role: rule.roleName || '—' } }
+      ? { key: `${ns}.role`, params: { role: rule.roleName || '-' } }
       : rule.target === 'mission'
-        ? { key: `${ns}.mission`, params: { mission: rule.missionName || '—' } }
+        ? { key: `${ns}.mission`, params: { mission: rule.missionName || '-' } }
         : { key: `${ns}.member` }
   );
   if (rule.per === 'line') out.push({ key: 'lev.fulfillRule.per.line' });

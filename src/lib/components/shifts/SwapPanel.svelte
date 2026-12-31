@@ -138,7 +138,7 @@
               <label class="flex flex-col gap-1">
                 <span>{$t('shifts.swap.toWhom')}</span>
                 <select class="rounded-lg border border-surfaceLine bg-surface px-2 py-1" bind:value={toUser} onchange={() => (takeId = '')}>
-                  <option value="" disabled>—</option>
+                  <option value="" disabled>-</option>
                   {#each others as m (m)}
                     <option value={m}>{nameOf(m)}</option>
                   {/each}

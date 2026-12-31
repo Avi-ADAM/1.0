@@ -107,7 +107,7 @@ describe('countedReviews', () => {
 });
 
 describe('suggestClaimHours', () => {
-  it('is only a suggestion — null without a size, capped, and smaller for a review', () => {
+  it('is only a suggestion - null without a size, capped, and smaller for a review', () => {
     expect(suggestClaimHours('pull', { additions: null, deletions: null, changedFiles: null })).toBeNull();
     const pull = suggestClaimHours('pull', { additions: 200, deletions: 50, changedFiles: 6 })!;
     const review = suggestClaimHours('review', { additions: 200, deletions: 50, changedFiles: 6 })!;
@@ -140,7 +140,7 @@ describe('claimIntervals', () => {
 describe('claimNote', () => {
   it('says what the hours are for, then the member’s own words', () => {
     expect(claimNote('review', { repo: 'widget', number: 3, title: 'Fix' }, ' careful pass ')).toBe(
-      'Review widget#3 — Fix\ncareful pass'
+      'Review widget#3 - Fix\ncareful pass'
     );
   });
 });
@@ -162,7 +162,9 @@ describe('loggedHoursFor', () => {
 describe('claimOfTimer', () => {
   const url = 'https://github.com/acme/widget/pull/21';
   it('recognises a claim by its first line and its link', () => {
-    expect(claimOfTimer('PR widget#21 — Add badge\nlong night', [url])).toEqual({ kind: 'pull', url });
+    expect(claimOfTimer('PR widget#21 - Add badge\nlong night', [url])).toEqual({ kind: 'pull', url });
+    // hours filed before the dash was shortened are stored with the long one
+    expect(claimOfTimer('PR widget#21 — Add badge', [url])).toEqual({ kind: 'pull', url });
     expect(claimOfTimer('Review widget#21', [url])).toEqual({ kind: 'review', url });
   });
   it('is not fooled by a note that only mentions the PR, or a link to another one', () => {

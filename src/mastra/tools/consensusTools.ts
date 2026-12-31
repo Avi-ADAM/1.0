@@ -202,7 +202,7 @@ export const createConsensusDiscussionTool = createTool({
       .min(0)
       .max(100)
       .optional()
-      .describe('Where the user places themselves on the axis, 0..100 — a hint only; the site derives the shown place.'),
+      .describe('Where the user places themselves on the axis, 0..100 - a hint only; the site derives the shown place.'),
     issues: z
       .array(z.string().min(2).max(200))
       .max(30)
@@ -242,7 +242,7 @@ export const createConsensusDiscussionTool = createTool({
 export const addConsensusOpinionTool = createTool({
   id: 'addConsensusOpinion',
   description:
-    'Add the user\'s own opinion — or a proposed solution that could bridge the opinions — to a discussion on the ' +
+    'Add the user\'s own opinion - or a proposed solution that could bridge the opinions - to a discussion on the ' +
     'consensus site, optionally with clauses: the user\'s answer to each of its issues (issueIds from ' +
     'getConsensusDiscussionTool). Written under the user\'s name; it supports nobody else\'s opinion and decides nothing. ' +
     'Read the discussion first, read the opinion back to the user, and add it only on their yes.',
@@ -287,7 +287,7 @@ export const addConsensusIssueTool = createTool({
   description:
     'Add an issue to decide to a discussion on the consensus site: one part of the question that the opinions need ' +
     'to answer (e.g. "budget", "who decides", "by when"). An issue that is already there under the same title is ' +
-    'returned instead of repeated. It takes no side — every opinion can then answer it.',
+    'returned instead of repeated. It takes no side - every opinion can then answer it.',
   inputSchema: z.object({
     discussion: DISCUSSION_REF,
     title: z.string().min(2).max(200).describe('The issue, as a short noun or question.')

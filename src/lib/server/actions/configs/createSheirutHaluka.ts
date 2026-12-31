@@ -25,7 +25,7 @@ const createSheirutHalukaHandler: ActionExecutionHandler = async (params, contex
   if (owed) {
     if (!owed.final) {
       throw new Error(
-        'This deal is paid by the hours its rikma approves — the amount is known once every part of it is finished'
+        'This deal is paid by the hours its rikma approves - the amount is known once every part of it is finished'
       );
     }
     if (!(owed.remaining > 0)) {
@@ -88,7 +88,7 @@ export const createSheirutHalukaConfig: ActionConfig = {
     amount: {
       type: 'number',
       required: false,
-      description: 'Amount transferred — ignored for a wish deal, whose amount is the approved hours (C-14)'
+      description: 'Amount transferred - ignored for a wish deal, whose amount is the approved hours (C-14)'
     }
   },
 

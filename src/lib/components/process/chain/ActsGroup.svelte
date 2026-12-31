@@ -41,7 +41,7 @@
         onclick={() => onActClick(act)}
       >
         <span class="act-label">{$t('moach.actsGroup.actLabel')}</span>
-        <span class="act-name">{attrs.shem ?? '—'}</span>
+        <span class="act-name">{attrs.shem ?? '-'}</span>
 
         {#if attrs.status != null}
           <span role="status" class="act-badge {statusClass(attrs.status)}">

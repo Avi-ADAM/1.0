@@ -75,7 +75,7 @@
   >
     <h2 class="sh-title sc-title">{$t('shop.sales.tag.title')}</h2>
     {#if sale}
-      <p class="sc-sale">{sale.productName ?? '—'}</p>
+      <p class="sc-sale">{sale.productName ?? '-'}</p>
     {/if}
     <p>{$t('shop.sales.tag.body')}</p>
     <label class="sh-field">

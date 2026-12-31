@@ -57,7 +57,7 @@ const LICENSE_LABELS: Record<string, { he: string; en: string }> = {
   apache:       { he: 'Apache 2.0 (קוד פתוח)', en: 'Apache 2.0 (open source)' },
   rikma:        { he: 'רישיון רקמה', en: 'Rikma license' },
   rikmaDelayed: { he: 'רישיון רקמה שנפתח אחרי', en: 'Rikma license, opens after' },
-  rikmaShared: { he: 'רקמה שיתופית — יוצרים יחד', en: 'Shared rikma — create with us' },
+  rikmaShared: { he: 'רקמה שיתופית - יוצרים יחד', en: 'Shared rikma - create with us' },
   rikmaSharedDelayed: { he: 'רקמה שיתופית שנפתחת אחרי', en: 'Shared rikma, opens after' },
 };
 

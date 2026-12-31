@@ -94,20 +94,20 @@ export function candidacyFirstYes(p: FirstYesInput): MaturedNotice {
       he:
         (rikma ? `ברקמה "${rikma}" אמרו כן. ` : 'ברקמה אמרו כן. ') +
         (he
-          ? `אם אף אחד לא יתנגד עד ${he}, היא תאושר אוטומטית — אין צורך לעשות דבר.`
-          : 'אם אף אחד לא יתנגד בזמן התגובה של הרקמה, היא תאושר אוטומטית — אין צורך לעשות דבר.') +
+          ? `אם אף אחד לא יתנגד עד ${he}, היא תאושר אוטומטית - אין צורך לעשות דבר.`
+          : 'אם אף אחד לא יתנגד בזמן התגובה של הרקמה, היא תאושר אוטומטית - אין צורך לעשות דבר.') +
         ' בינתיים אפשר לכתוב לרקמה בצ׳אט של הבקשה.',
       en:
         (rikma ? `The rikma "${rikma}" said yes. ` : 'The rikma said yes. ') +
         (en
-          ? `If nobody objects by ${en}, it is approved automatically — nothing more for you to do.`
-          : "If nobody objects within the rikma's response time, it is approved automatically — nothing more for you to do.") +
+          ? `If nobody objects by ${en}, it is approved automatically - nothing more for you to do.`
+          : "If nobody objects within the rikma's response time, it is approved automatically - nothing more for you to do.") +
         " Meanwhile you can write to the rikma in the request's chat.",
       ar:
         (rikma ? `قالت الريكما «${rikma}» نعم. ` : 'قالت الريكما نعم. ') +
         (ar
-          ? `إن لم يعترض أحد حتى ${ar}، تتم الموافقة تلقائيًا — لا حاجة لفعل أي شيء.`
-          : 'إن لم يعترض أحد خلال وقت الاستجابة في الريكما، تتم الموافقة تلقائيًا — لا حاجة لفعل أي شيء.') +
+          ? `إن لم يعترض أحد حتى ${ar}، تتم الموافقة تلقائيًا - لا حاجة لفعل أي شيء.`
+          : 'إن لم يعترض أحد خلال وقت الاستجابة في الريكما، تتم الموافقة تلقائيًا - لا حاجة لفعل أي شيء.') +
         ' في هذه الأثناء يمكنك الكتابة للريكما في محادثة الطلب.'
     },
     url: p.url

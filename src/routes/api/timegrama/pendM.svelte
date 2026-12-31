@@ -16,7 +16,7 @@ async function markDone(taid, why) {
       `mutation { updateTimegrama(id: ${taid}, data: { done: true }) { data { id } } }`,
       env.ADMINMONTHER
     );
-    console.log(`[timegrama/pendM] closed #${taid} — ${why}`);
+    console.log(`[timegrama/pendM] closed #${taid} - ${why}`);
   } catch (e) {
     console.error('[timegrama/pendM] markDone failed:', e);
   }

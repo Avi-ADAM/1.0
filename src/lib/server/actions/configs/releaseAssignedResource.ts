@@ -95,7 +95,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
   if (askmSpId(attrs)) {
     throw new ActionError(
       'ALREADY_RESOLVED',
-      'You already chose what you bring — stepping back from it is a removal proposal (proposeObjectArchive)'
+      'You already chose what you bring - stepping back from it is a removal proposal (proposeObjectArchive)'
     );
   }
 
@@ -246,7 +246,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi, notifi
 export const releaseAssignedResourceConfig: ActionConfig = {
   key: 'releaseAssignedResource',
   description:
-    'A resource offered to you that you have not answered yet: step back from it (mode withdraw — it opens to everyone) or pass it to another member (mode reassign, toUserId — the vote starts over and they answer it).',
+    'A resource offered to you that you have not answered yet: step back from it (mode withdraw - it opens to everyone) or pass it to another member (mode reassign, toUserId - the vote starts over and they answer it).',
   graphqlOperation: handler,
   paramSchema: {
     askmId: { type: 'string', required: true, description: 'The Askm offered to you' },

@@ -27,9 +27,9 @@
   };
 
   function fmt(iso?: string | null) {
-    if (!iso) return '—';
+    if (!iso) return '-';
     const d = new Date(iso);
-    if (isNaN(d.getTime())) return '—';
+    if (isNaN(d.getTime())) return '-';
     return d.toLocaleDateString($lang);
   }
 
@@ -221,7 +221,7 @@
           <span class="rl">{$t('deals.request.type')}</span>
           <span class="rv">
               <EntityIcon kind={KIND_ICON[data.productKindOf] ?? 'product'} size={14} />
-              {KIND_LABEL[data.productKindOf] ? $t(KIND_LABEL[data.productKindOf]) : '—'}
+              {KIND_LABEL[data.productKindOf] ? $t(KIND_LABEL[data.productKindOf]) : '-'}
             </span>
         </div>
         <div class="row">
@@ -274,7 +274,7 @@
         {/if}
         <div class="row">
           <span class="rl">{$t('common.name')}</span>
-          <a href="/user/{data.requesterId}" class="rv user-link">{data.requesterName || '—'}</a>
+          <a href="/user/{data.requesterId}" class="rv user-link">{data.requesterName || '-'}</a>
         </div>
       </div>
 

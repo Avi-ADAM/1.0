@@ -215,7 +215,7 @@
 
   function sessionLabel(key) {
     const s = data.event?.sessions.find((x) => x.key === key);
-    if (!s) return '—';
+    if (!s) return '-';
     try {
       return new Intl.DateTimeFormat($locale || 'he', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: s.timezone }).format(new Date(s.startsAt));
     } catch {

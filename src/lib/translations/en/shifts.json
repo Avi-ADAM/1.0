@@ -61,8 +61,8 @@
     "owed": "Got less than their share in earlier cycles",
     "declaredFirst": "Declared earlier",
     "tieBreak": "A fixed draw between exactly equal candidates",
-    "overQuota": "Beyond their share — nobody else was available; it evens out next cycle",
-    "backup": "In line — called if someone releases",
+    "overQuota": "Beyond their share - nobody else was available; it evens out next cycle",
+    "backup": "In line - called if someone releases",
     "volunteered": "Volunteered for a shift that was short",
     "swapped": "A swap both sides agreed to",
     "cover": "Stepped in for someone who released"
@@ -70,7 +70,7 @@
   "fairness": {
     "intro": "Everyone gets the same number of shifts, except where their own commitment caps them lower or lifts them higher.",
     "noSnapshot": "Shares are computed when this cycle's draft is published.",
-    "shortage": "{{count; 1:{{count}} shift is; default:{{count}} shifts are;}} not covered by any commitment in the rikma — a call to fill the holes will open.",
+    "shortage": "{{count; 1:{{count}} shift is; default:{{count}} shifts are;}} not covered by any commitment in the rikma - a call to fill the holes will open.",
     "member": "Member",
     "commitment": "Commitment per cycle",
     "quota": "Share",
@@ -85,7 +85,7 @@
       "cappedByMax": "Capped by the agreed commitment",
       "cappedByAvailability": "Capped by the availability declared",
       "raisedToMin": "Lifted to the agreed minimum",
-      "belowMin": "Below the minimum — not enough shifts this cycle"
+      "belowMin": "Below the minimum - not enough shifts this cycle"
     }
   },
   "form": {
@@ -99,7 +99,7 @@
     "removeWindow": "Remove",
     "addWindow": "Another time window",
     "noWindows": "Mark at least one day with a time window.",
-    "invalid": "{{count; 1:{{count}} field in the hours is; default:{{count}} fields in the hours are;}} not valid — check the start, the end and the number of people.",
+    "invalid": "{{count; 1:{{count}} field in the hours is; default:{{count}} fields in the hours are;}} not valid - check the start, the end and the number of people.",
     "weeklyHours": "Staffed hours per week: {{hours}}",
     "hoursPerPerson": "How many hours a week will one person give?",
     "suggested": "{{hours; 1:{{hours}} hour; default:{{hours}} hours;}} ÷ {{per}} per person = {{count}} people needed",
@@ -110,19 +110,19 @@
     "draftWindowHours": "Objection window (hours)",
     "minRestHours": "Minimum rest between shifts (hours)",
     "advancedHint": "An empty field means the rikma's default.",
-    "fixBeforeSend": "The staffing plan is incomplete — finish it or untick it before publishing.",
+    "fixBeforeSend": "The staffing plan is incomplete - finish it or untick it before publishing.",
     "planNotSaved": "The mission was created, but its staffing plan was not saved. You can add it again."
   },
   "join": {
     "legend": "Shift commitment",
-    "hint": "How many shifts per cycle (usually a week) can you take? It is part of your joining terms, like hours and rate — and later it changes only by the rikma's vote.",
+    "hint": "How many shifts per cycle (usually a week) can you take? It is part of your joining terms, like hours and rate - and later it changes only by the rikma's vote.",
     "min": "At least",
     "max": "At most"
   },
   "cards": {
     "declare": {
       "type": "Shift availability",
-      "body": "The cycle {{range}} is open for declarations. You haven't answered {{count; 1:{{count}} shift; default:{{count}} shifts;}} yet — when can you come?",
+      "body": "The cycle {{range}} is open for declarations. You haven't answered {{count; 1:{{count}} shift; default:{{count}} shifts;}} yet - when can you come?",
       "deadline": "You can declare until {{date}}. \"I can't\" is a full answer too.",
       "cta": "Mark my availability"
     },
@@ -170,7 +170,7 @@
     "done": "The swap is done and the roster updated",
     "lapsed": "The roster changed in the meantime, so the swap was not made",
     "panelTitle": "My shifts this cycle",
-    "panelHint": "Doesn't suit you? You can offer the shift to another member on the mission — and ask for one of theirs in return.",
+    "panelHint": "Doesn't suit you? You can offer the shift to another member on the mission - and ask for one of theirs in return.",
     "waitingOn": "Waiting for {{name}}",
     "offer": "Offer a swap",
     "toWhom": "Offer to",
@@ -211,7 +211,7 @@
   },
   "rules": {
     "title": "Standing rules",
-    "hint": "For example \"never on Fridays\" or \"Sunday mornings — want\". A rule answers every shift you haven't answered by hand; tapping a shift in the grid always wins over a rule. The first rule that matches decides, so put a narrow rule above a broad one.",
+    "hint": "For example \"never on Fridays\" or \"Sunday mornings - want\". A rule answers every shift you haven't answered by hand; tapping a shift in the grid always wins over a rule. The first rule that matches decides, so put a narrow rule above a broad one.",
     "days": "Days",
     "day": {
       "0": "Sun",
@@ -250,7 +250,7 @@
     "link": "All my shifts, from every rikma"
   },
   "error": {
-    "notFound": "Not found — it may have changed in the meantime",
+    "notFound": "Not found - it may have changed in the meantime",
     "notYours": "That is not yours",
     "notOnShift": "You are not on this shift",
     "started": "The shift has already started",
@@ -264,7 +264,7 @@
     "notParty": "Only the two members of a swap answer it",
     "onlyProposer": "Only the member who offered it can withdraw it",
     "notYourTurn": "The swap is waiting on the other member",
-    "counterSame": "A new proposal must change something — or approve it as it is",
+    "counterSame": "A new proposal must change something - or approve it as it is",
     "badAnswer": "Unknown answer",
     "saveFailed": "Saving failed. Please try again."
   },

@@ -69,7 +69,7 @@ async function resolveCreatorId(
     const members: any[] = res?.data?.project?.data?.attributes?.user_1s?.data ?? [];
     id = members[0]?.id != null ? String(members[0].id) : null;
     if (!id) {
-      console.warn(`[SiteReport] rikma ${projectId} has no members — nothing to mirror onto`);
+      console.warn(`[SiteReport] rikma ${projectId} has no members - nothing to mirror onto`);
     }
   } catch (e) {
     console.warn('[SiteReport] could not resolve a creator for the mirrored task:', e);

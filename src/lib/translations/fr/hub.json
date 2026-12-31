@@ -40,8 +40,8 @@
     "whatsNew": "nouveau dans vos rikmas depuis hier",
     "suggestions": "suggestions qui vous correspondent",
     "fresh": "nouveau",
-    "dormantSoon": "Aucune activité pour l’instant — dans {{count; 1:{{count}} jour; default:{{count}} jours;}}, une proposition de la libérer s’ouvrira",
-    "dormantTomorrow": "Aucune activité pour l’instant — demain, une proposition de la libérer s’ouvrira",
+    "dormantSoon": "Aucune activité pour l’instant - dans {{count; 1:{{count}} jour; default:{{count}} jours;}}, une proposition de la libérer s’ouvrira",
+    "dormantTomorrow": "Aucune activité pour l’instant - demain, une proposition de la libérer s’ouvrira",
     "partial": "Une partie du point du jour n’a pas pu se charger pour le moment",
     "kinds": {
       "missions": "missions",
@@ -188,7 +188,7 @@
     },
     "people": {
       "title": "Des partenaires pour vous",
-      "sub": "Des membres qui ont choisi d’être trouvés et qui correspondent à ce que vous cherchez — et, lorsque c’est indiqué, vous correspondez à ce qu’ils cherchent.",
+      "sub": "Des membres qui ont choisi d’être trouvés et qui correspondent à ce que vous cherchez - et, lorsque c’est indiqué, vous correspondez à ce qu’ils cherchent.",
       "off": "Pour voir des partenaires ici, choisissez « Chercher aussi des partenaires pour moi » ci-dessous.",
       "needBrief": "Écrivez ci-dessous ce que vous cherchez, et les partenaires qui correspondent apparaîtront ici.",
       "none": "Personne ne correspond encore. À mesure que des membres s’ouvrent, ils apparaîtront ici.",
@@ -210,14 +210,14 @@
       "draft": "Rédiger avec l’IA",
       "drafting": "Rédaction…",
       "draftFailed": "Pas de brouillon pour l’instant. Écrivez-le vous-même, ou réessayez.",
-      "aiNote": "Rédigé avec l’IA. Relisez-le et faites-le vôtre — il est envoyé en votre nom.",
+      "aiNote": "Rédigé avec l’IA. Relisez-le et faites-le vôtre - il est envoyé en votre nom.",
       "binds": "Cette invitation ne décide rien. Ils voient le travail ouvert, se proposent s’ils le souhaitent, et la rikma signe comme d’habitude.",
       "send": "Envoyer l’invitation",
       "sending": "Envoi…",
       "cancel": "Annuler",
       "sent": "Invitation envoyée à {{name}}.",
       "failed": "Ce n’a pas été envoyé. Réessayez.",
-      "noRikma": "Vous n’êtes pas encore dans une rikma avec quelque chose à quoi inviter — vous pouvez en lancer une ensemble, ici même.",
+      "noRikma": "Vous n’êtes pas encore dans une rikma avec quelque chose à quoi inviter - vous pouvez en lancer une ensemble, ici même.",
       "no": {
         "senderDaily": "Vous avez envoyé les invitations du jour. Réessayez demain.",
         "samePerson": "Vous avez déjà invité ce membre ce mois-ci.",
@@ -233,7 +233,7 @@
         "MISSION_FAILED": "La rikma a été ouverte, mais la mission n’a pas été créée, donc l’invitation n’a pas été envoyée. Vous pouvez ajouter une mission dans la rikma et inviter à nouveau."
       },
       "queued": "La semaine de {{name}} est déjà pleine d’invitations, la vôtre attend donc et partira dès qu’il y aura de la place. Si quelque chose change entre-temps (la mission est prise, ils ferment les invitations), elle ne sera pas envoyée.",
-      "prepared": "Préparée pour vous à partir d’un lien. Relisez-la et modifiez-la avant l’envoi — elle part en votre nom.",
+      "prepared": "Préparée pour vous à partir d’un lien. Relisez-la et modifiez-la avant l’envoi - elle part en votre nom.",
       "found": {
         "option": "Une nouvelle rikma ensemble",
         "explain": "Nous ouvrirons une nouvelle rikma à vous avec une mission ouverte, et y inviterons {{name}}. Pour l’instant vous en êtes le seul membre ; dès qu’ils la rejoignent, chaque décision y est partagée.",

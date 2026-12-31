@@ -37,7 +37,7 @@ export function checkTelegramWebhook(given, { secret = env.TELEGRAM_WEBHOOK_SECR
 		if (!warnedUnset) {
 			warnedUnset = true;
 			console.warn(
-				'[telegram] TELEGRAM_WEBHOOK_SECRET is not set — accepting updates without checking',
+				'[telegram] TELEGRAM_WEBHOOK_SECRET is not set - accepting updates without checking',
 				'the secret header (transitional, §14.6). Header present on this update:',
 				!!given
 			);

@@ -24,7 +24,7 @@ import { applySplitRule, readPlan, runAs, type Run } from '$lib/server/haluka/sp
 import { nextOrder, standingOrder } from '$lib/decision/rounds';
 
 const unavailable = (what: string, e?: unknown) => {
-  console.warn(`[splitSchedule] ${what} — 1.0b not deployed?`, (e as Error)?.message ?? '');
+  console.warn(`[splitSchedule] ${what} - 1.0b not deployed?`, (e as Error)?.message ?? '');
   return new ActionError('UNAVAILABLE', 'Split scheduling is not available on this server yet');
 };
 
@@ -91,7 +91,7 @@ const proposeHandler: ActionExecutionHandler = async (params, context, { strapi 
   }
   if (rikma.openDecisions.length > 0) {
     // One rule on the table at a time; answering it is a counter.
-    throw new ActionError('CONFLICT', 'A split rule proposal is already open — counter it instead', {
+    throw new ActionError('CONFLICT', 'A split rule proposal is already open - counter it instead', {
       decisionId: String(rikma.openDecisions[0].id)
     });
   }
@@ -130,9 +130,9 @@ const proposeHandler: ActionExecutionHandler = async (params, context, { strapi 
 };
 
 const ruleNotice = {
-  he: 'הצעה לקבוע מתי הרקמה מחלקת רווחים — אפשר לאשר, להציע מועד אחר או לדבר על זה בלב',
-  en: 'A proposal for when the rikma splits its profits — approve it, propose another time, or discuss it in your heart',
-  ar: 'اقتراح لتحديد موعد تقسيم أرباح الريكما — يمكنك الموافقة أو اقتراح موعد آخر أو مناقشته في القلب'
+  he: 'הצעה לקבוע מתי הרקמה מחלקת רווחים - אפשר לאשר, להציע מועד אחר או לדבר על זה בלב',
+  en: 'A proposal for when the rikma splits its profits - approve it, propose another time, or discuss it in your heart',
+  ar: 'اقتراح لتحديد موعد تقسيم أرباح الريكما - يمكنك الموافقة أو اقتراح موعد آخر أو مناقشته في القلب'
 };
 
 export const proposeSplitRuleConfig: ActionConfig = {

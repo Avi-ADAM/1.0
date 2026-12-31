@@ -4,9 +4,9 @@
   "loadFailed": "No pudimos cargar el estante ahora mismo. Puedes añadir un elemento igualmente y la lista se pondrá al día.",
   "filterLegend": "Filtrar por tipo",
   "unfiled": "Sin carpeta",
-  "empty": "El estante todavía está vacío. El primer elemento — un contrato, una foto, un enlace a vuestro Drive — lo empieza.",
+  "empty": "El estante todavía está vacío. El primer elemento - un contrato, una foto, un enlace a vuestro Drive - lo empieza.",
   "emptyFilter": "Todavía no hay nada de ese tipo.",
-  "vaultNote": "Las contraseñas y los secretos no se guardan aquí. Un secreto en un campo de texto es un secreto que el servidor puede leer — la caja fuerte cifrada llega en una etapa aparte.",
+  "vaultNote": "Las contraseñas y los secretos no se guardan aquí. Un secreto en un campo de texto es un secreto que el servidor puede leer - la caja fuerte cifrada llega en una etapa aparte.",
   "filters": {
     "all": "Todo",
     "file": "Documentos",
@@ -27,7 +27,7 @@
     "close": "Cerrar",
     "kindLegend": "Qué tipo de elemento",
     "url": "Dirección",
-    "urlHint": "Un enlace a un Drive, a un documento o a cualquier sitio. El archivo se queda donde está — aquí solo se guarda el enlace.",
+    "urlHint": "Un enlace a un Drive, a un documento o a cualquier sitio. El archivo se queda donde está - aquí solo se guarda el enlace.",
     "file": "Archivo",
     "name": "Nombre",
     "nameHint": "Cómo aparece el elemento en la lista. Si lo dejas vacío, se usa el nombre del archivo.",
@@ -38,9 +38,9 @@
     "notePlaceholder": "Qué es y por qué le importa a la rikma (opcional)",
     "save": "Guardar",
     "saving": "Guardando…",
-    "choose": "Elige un archivo — o suéltalo aquí",
+    "choose": "Elige un archivo - o suéltalo aquí",
     "fileHintMax": "Hasta {{max}}. Documentos, hojas de cálculo, presentaciones, imágenes, PDF, texto y zip.",
-    "privateHint": "Se guarda en almacenamiento privado — solo los miembros de la rikma pueden abrirlo"
+    "privateHint": "Se guarda en almacenamiento privado - solo los miembros de la rikma pueden abrirlo"
   },
   "row": {
     "edit": "Editar",
@@ -62,12 +62,12 @@
     "badge": "Piloto",
     "title": "Compartir entre socios",
     "lead": "Cuando este dispositivo se une, los archivos del estante pueden llegar directamente desde el dispositivo de otro socio de la rikma, sin pasar por el servidor. Es un piloto que mide si esto nos funciona.",
-    "statusPeers": "Conectado — {{count}} socios disponibles ahora",
-    "statusAlone": "Conectado — ahora no hay socios disponibles",
+    "statusPeers": "Conectado - {{count}} socios disponibles ahora",
+    "statusAlone": "Conectado - ahora no hay socios disponibles",
     "status": {
       "off": "Apagado",
       "connecting": "Conectando…",
-      "offline": "Sin conexión por ahora — los archivos se abren desde el servidor"
+      "offline": "Sin conexión por ahora - los archivos se abren desde el servidor"
     },
     "cache": "En este dispositivo: {{count}} archivos ({{size}})",
     "served": "Pasaste {{count}} archivos a socios",

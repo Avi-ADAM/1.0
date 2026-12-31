@@ -373,7 +373,7 @@
       <figcaption>
         <span class="bd-dot"></span>
         <strong>{$t('brokenDeal.small.weekRikma')}</strong>
-        <span>— {$t('brokenDeal.small.weekNote')}</span>
+        <span>- {$t('brokenDeal.small.weekNote')}</span>
       </figcaption>
     </figure>
 

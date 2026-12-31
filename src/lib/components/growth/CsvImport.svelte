@@ -63,7 +63,7 @@
       <p>{$t('growth.csv.found', { count: preview.rows.length })}</p>
       <p class="gr-muted gr-small">
         {$t('growth.csv.columns')}:
-        {preview.columns.map((c) => c ?? '—').join(' · ')}
+        {preview.columns.map((c) => c ?? '-').join(' · ')}
       </p>
       {#if preview.missingName.length}
         <p class="gr-muted gr-small">{$t('growth.csv.missingName', { lines: preview.missingName.slice(0, 20).join(', ') })}</p>
@@ -103,7 +103,7 @@
         <p>{$t('growth.csv.duplicates', { count: result.duplicates.length })}</p>
         <ul class="gr-list gr-small">
           {#each result.duplicates.slice(0, 30) as d (d.line)}
-            <li>{$t('growth.csv.line', { line: d.line })} — {d.name} ({d.inFile ? $t('growth.csv.dupInFile') : $t('growth.csv.dupInStore')})</li>
+            <li>{$t('growth.csv.line', { line: d.line })} - {d.name} ({d.inFile ? $t('growth.csv.dupInFile') : $t('growth.csv.dupInStore')})</li>
           {/each}
         </ul>
       {/if}
@@ -111,7 +111,7 @@
         <p>{$t('growth.csv.invalid', { count: result.invalid.length })}</p>
         <ul class="gr-list gr-small">
           {#each result.invalid.slice(0, 30) as v (v.line)}
-            <li>{$t('growth.csv.line', { line: v.line })} — {$t(errorKey(v.code))}</li>
+            <li>{$t('growth.csv.line', { line: v.line })} - {$t(errorKey(v.code))}</li>
           {/each}
         </ul>
       {/if}

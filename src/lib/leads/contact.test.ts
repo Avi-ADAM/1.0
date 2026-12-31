@@ -29,7 +29,7 @@ describe('contact channels', () => {
       { greeting: 'Hello Dana', total: 'Total', closing: 'Thanks' },
       (n) => `₪${n}`
     );
-    expect(text).toBe('Hello Dana\n\n• Mug · blue — 2 × ₪40\n\nTotal: ₪80\n\nby Thursday\n\nThanks');
+    expect(text).toBe('Hello Dana\n\n• Mug · blue - 2 × ₪40\n\nTotal: ₪80\n\nby Thursday\n\nThanks');
     expect(whatsappWithText('https://wa.me/972501', 'a b')).toBe('https://wa.me/972501?text=a%20b');
     expect(siteMessageOf('site:hi')).toBe('hi');
     expect(siteMessageOf('hi')).toBeNull();
@@ -48,7 +48,7 @@ describe('arranged orders: how the buyer is reached', () => {
     expect(validateOrderPayload(body({ email: 'd@x.co' })).ok).toBe(false);
   });
 
-  it('an offer to a lead needs any way — a phone, an email, or an account', () => {
+  it('an offer to a lead needs any way - a phone, an email, or an account', () => {
     expect(validateOrderPayload(body({ email: 'd@x.co' }), { arrangedReach: 'any' }).ok).toBe(true);
     expect(validateOrderPayload(body({}), { arrangedReach: 'any', hasAccount: true }).ok).toBe(true);
     expect(validateOrderPayload(body({}), { arrangedReach: 'any' }).ok).toBe(false);

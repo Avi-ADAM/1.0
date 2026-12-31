@@ -412,7 +412,7 @@ export const agentTaskActions: ActionConfig[] = [
       templates: {
         title: { he: '{{name}}: עוד לא', en: '{{name}}: not yet', ar: '{{name}}: ليس بعد' },
         body: {
-          he: 'אחרי בדיקה של {{username}}, משהו עדיין חסר. מה בדיוק — בשיחה של המטלה.',
+          he: 'אחרי בדיקה של {{username}}, משהו עדיין חסר. מה בדיוק - בשיחה של המטלה.',
           en: '{{username}} checked and something is still missing. What exactly is in the task thread.',
           ar: '{{username}} تحقق/ت وما زال شيء ناقصًا. التفاصيل في محادثة المهمة.'
         }

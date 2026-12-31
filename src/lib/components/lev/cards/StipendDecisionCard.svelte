@@ -122,7 +122,7 @@
   // A member asked to approve "₪20 an hour" without being told that *they* are
   // the one paying it has not been asked anything.
   const funderLabel = $derived(
-    stipend?.funderName || (stipend?.seekingFunder ? $t('stipend.card.noFunderYet') : '—')
+    stipend?.funderName || (stipend?.seekingFunder ? $t('stipend.card.noFunderYet') : '-')
   );
   // A stipend *should* name the person it is for; when it does not, say why.
   // There are two different reasons, and they mean different things: the work
@@ -135,7 +135,7 @@
         ? $t('stipend.card.noTakerYet')
         : isProgram
           ? $t('stipend.card.noRecipientYet')
-          : '—')
+          : '-')
   );
 
   /** No closed budget: it renews every month until somebody stops it. */

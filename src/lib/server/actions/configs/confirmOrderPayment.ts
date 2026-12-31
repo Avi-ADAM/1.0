@@ -67,7 +67,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
   if (holderId && holderId !== actorId) {
     throw new ActionError(
       'NOT_HOLDER',
-      'Another member already recorded the payment of this order as theirs — ask them in the rikma'
+      'Another member already recorded the payment of this order as theirs - ask them in the rikma'
     );
   }
   const t = transitionOf(a.status, 'paid');
@@ -89,7 +89,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
   const fee = Math.max(0, Math.round((askedTotal - subtotal) * 100) / 100);
   const received = params.amount == null || params.amount === '' ? askedTotal : Number(params.amount);
   if (!Number.isFinite(received) || received < 0) {
-    throw new ActionError('VALIDATION_FAILED', 'amount must be a number ≥ 0 — what actually arrived');
+    throw new ActionError('VALIDATION_FAILED', 'amount must be a number ≥ 0 - what actually arrived');
   }
   const split = splitReceived(received, lineTotals, fee);
 
@@ -134,7 +134,7 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
   if (plan.ok === false) {
     // A product taken off the shop since the order came in. The money is real,
     // so it is never lost — but it is recorded by hand, on the sales screen.
-    throw new ActionError(plan.code, `${plan.message} — record this payment as a sale on the sales screen`);
+    throw new ActionError(plan.code, `${plan.message} - record this payment as a sale on the sales screen`);
   }
 
   const projectAttrs = projectRes?.data?.project?.data?.attributes ?? {};
@@ -223,8 +223,8 @@ const handler: ActionExecutionHandler = async (params, context, deps) => {
           templates: {
             title: { he: '💰 התשלום על הזמנה התקבל', en: '💰 An order was paid' },
             body: {
-              he: `התשלום על הזמנה ${number} התקבל (${amountHe}) — אפשר להכין ולשלוח.${split.under ? ' התקבל פחות ממחיר הקטלוג.' : ''}`,
-              en: `Order ${number} was paid (${amountEn}) — it can be packed and sent.${split.under ? ' Less than the catalog price arrived.' : ''}`
+              he: `התשלום על הזמנה ${number} התקבל (${amountHe}) - אפשר להכין ולשלוח.${split.under ? ' התקבל פחות ממחיר הקטלוג.' : ''}`,
+              en: `Order ${number} was paid (${amountEn}) - it can be packed and sent.${split.under ? ' Less than the catalog price arrived.' : ''}`
             }
           },
           intent: 'outcome',

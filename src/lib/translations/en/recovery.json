@@ -1,7 +1,7 @@
 {
   "title": "Account recovery & guardians",
   "back": "Back to settings",
-  "intro": "If you lose every device, people you chose in advance can confirm that your new device really is yours. No secret key to store, no password to remember — just people who trust you.",
+  "intro": "If you lose every device, people you chose in advance can confirm that your new device really is yours. No secret key to store, no password to remember - just people who trust you.",
   "banner": {
     "title": "Guardians for your account",
     "desc": "To enjoy the advanced encryption features, it's worth choosing now who can approve your new device if you ever lose all of them.",
@@ -79,7 +79,7 @@
   "error": "Something went wrong: {{reason}}",
   "guarding": {
     "title": "You've been asked to be a guardian",
-    "desc": "A guardian is asked to confirm — by voice or in person — that a new device really belongs to the person who chose them. It only counts once you agree, and you can step down at any time.",
+    "desc": "A guardian is asked to confirm - by voice or in person - that a new device really belongs to the person who chose them. It only counts once you agree, and you can step down at any time.",
     "asked": "{{name}} asked you to be one of their guardians ({{threshold}} of {{total}} approve a new device)",
     "youGuard": "You're a guardian of {{name}}",
     "accept": "I agree",

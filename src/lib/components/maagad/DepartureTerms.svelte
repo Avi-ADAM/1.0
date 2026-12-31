@@ -71,7 +71,7 @@
       <ul>
         {#each lines as line, i (i)}
           <li>
-            <span>{line.name || '—'}</span>
+            <span>{line.name || '-'}</span>
             <span class="dep-tag">{tagOf(line)}</span>
           </li>
         {/each}

@@ -130,7 +130,7 @@ export function buildPrompt(items: TranslateItem[], targets: Locale[]): string {
     }
 
     const glossaryBlock = glossary.size
-        ? `\nGLOSSARY — these renderings are mandatory. An output that drops one is discarded:\n${[
+        ? `\nGLOSSARY - these renderings are mandatory. An output that drops one is discarded:\n${[
               ...glossary.values()
           ]
               .flat()
@@ -275,7 +275,7 @@ export function geminiEngine(opts: GeminiOptions): TranslateEngine {
             parsed,
             items.map((i) => i.id)
         );
-        if (!shape.ok) throw new TranslateEngineError(`bad batch shape — ${shape.error}`);
+        if (!shape.ok) throw new TranslateEngineError(`bad batch shape - ${shape.error}`);
 
         return shape.items;
     };

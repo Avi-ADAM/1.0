@@ -59,7 +59,7 @@ export const setSaleCustomerRefHandler: ActionExecutionHandler = async (params, 
   if (customerRef && node.attributes?.order?.data?.id != null) {
     throw new ActionError(
       'SALE_IN_ORDER',
-      `Sale ${saleId} is a line of order ${orderRef ?? node.attributes.order.data.id} — its customer is the order's customerRef (GET /orders/{ref}), and the order already counts this payment`,
+      `Sale ${saleId} is a line of order ${orderRef ?? node.attributes.order.data.id} - its customer is the order's customerRef (GET /orders/{ref}), and the order already counts this payment`,
       { orderRef }
     );
   }
@@ -74,7 +74,7 @@ export const setSaleCustomerRefHandler: ActionExecutionHandler = async (params, 
 export const setSaleCustomerRefConfig: ActionConfig = {
   key: 'setSaleCustomerRef',
   description:
-    "Tag a sale with the storefront's own customer id (customerRef), change the tag, or clear it (any rikma member). Bookkeeping only — the amount, holder and split are untouched. Idempotent.",
+    "Tag a sale with the storefront's own customer id (customerRef), change the tag, or clear it (any rikma member). Bookkeeping only - the amount, holder and split are untouched. Idempotent.",
   graphqlOperation: setSaleCustomerRefHandler,
   paramSchema: {
     projectId: { type: 'string', required: true },
@@ -82,7 +82,7 @@ export const setSaleCustomerRefConfig: ActionConfig = {
     customerRef: {
       type: 'string',
       required: false,
-      description: 'Up to 64 letters, digits and . _ : @ - — the storefront id, never an email or phone. Empty/absent clears the tag.'
+      description: 'Up to 64 letters, digits and . _ : @ - - the storefront id, never an email or phone. Empty/absent clears the tag.'
     }
   },
   authRules: [

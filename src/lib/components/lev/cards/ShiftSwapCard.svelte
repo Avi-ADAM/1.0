@@ -96,8 +96,8 @@
   <div class="flex flex-1 flex-col gap-3 overflow-y-auto bg-white p-4 dark:bg-slate-800">
     <p class="text-sm text-gray-700 dark:text-gray-300">
       {buble.mine
-        ? $t('shifts.swap.counteredBy', { name: buble.otherName || '—' })
-        : $t('shifts.swap.offeredBy', { name: buble.otherName || '—' })}
+        ? $t('shifts.swap.counteredBy', { name: buble.otherName || '-' })
+        : $t('shifts.swap.offeredBy', { name: buble.otherName || '-' })}
     </p>
 
     <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">

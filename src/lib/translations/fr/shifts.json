@@ -61,8 +61,8 @@
     "owed": "A reçu moins que sa part lors des cycles précédents",
     "declaredFirst": "S’est déclaré plus tôt",
     "tieBreak": "Un tirage fixe entre candidats exactement à égalité",
-    "overQuota": "Au-delà de sa part — personne d’autre n’était disponible ; cela s’équilibre au cycle suivant",
-    "backup": "Dans la file — appelé si quelqu’un se libère",
+    "overQuota": "Au-delà de sa part - personne d’autre n’était disponible ; cela s’équilibre au cycle suivant",
+    "backup": "Dans la file - appelé si quelqu’un se libère",
     "volunteered": "S’est porté volontaire pour un créneau qui manquait de monde",
     "swapped": "Un échange accepté par les deux parties",
     "cover": "A remplacé quelqu’un qui s’est libéré"
@@ -70,7 +70,7 @@
   "fairness": {
     "intro": "Chacun reçoit le même nombre de créneaux, sauf là où son propre engagement le plafonne plus bas ou le relève plus haut.",
     "noSnapshot": "Les parts sont calculées quand le brouillon de ce cycle est publié.",
-    "shortage": "{{count; 1:{{count}} créneau n’est couvert; default:{{count}} créneaux ne sont couverts;}} par aucun engagement dans la rikma — un appel pour combler les trous va s’ouvrir.",
+    "shortage": "{{count; 1:{{count}} créneau n’est couvert; default:{{count}} créneaux ne sont couverts;}} par aucun engagement dans la rikma - un appel pour combler les trous va s’ouvrir.",
     "member": "Membre",
     "commitment": "Engagement par cycle",
     "quota": "Part",
@@ -85,7 +85,7 @@
       "cappedByMax": "Plafonné par l’engagement convenu",
       "cappedByAvailability": "Plafonné par la disponibilité déclarée",
       "raisedToMin": "Relevé au minimum convenu",
-      "belowMin": "Sous le minimum — pas assez de créneaux ce cycle"
+      "belowMin": "Sous le minimum - pas assez de créneaux ce cycle"
     }
   },
   "form": {
@@ -99,7 +99,7 @@
     "removeWindow": "Retirer",
     "addWindow": "Une autre plage horaire",
     "noWindows": "Indiquez au moins un jour avec une plage horaire.",
-    "invalid": "{{count; 1:{{count}} champ des horaires n’est pas valide; default:{{count}} champs des horaires ne sont pas valides;}} — vérifiez le début, la fin et le nombre de personnes.",
+    "invalid": "{{count; 1:{{count}} champ des horaires n’est pas valide; default:{{count}} champs des horaires ne sont pas valides;}} - vérifiez le début, la fin et le nombre de personnes.",
     "weeklyHours": "Heures de présence par semaine : {{hours}}",
     "hoursPerPerson": "Combien d’heures par semaine une personne donnera-t-elle ?",
     "suggested": "{{hours; 1:{{hours}} heure; default:{{hours}} heures;}} ÷ {{per}} par personne = {{count}} personnes nécessaires",
@@ -110,19 +110,19 @@
     "draftWindowHours": "Fenêtre d’objection (heures)",
     "minRestHours": "Repos minimum entre deux créneaux (heures)",
     "advancedHint": "Un champ vide signifie la valeur par défaut de la rikma.",
-    "fixBeforeSend": "Le plan de présence est incomplet — terminez-le ou décochez-le avant de publier.",
+    "fixBeforeSend": "Le plan de présence est incomplet - terminez-le ou décochez-le avant de publier.",
     "planNotSaved": "La mission a été créée, mais son plan de présence n’a pas été enregistré. Vous pouvez l’ajouter à nouveau."
   },
   "join": {
     "legend": "Engagement en créneaux",
-    "hint": "Combien de créneaux par cycle (généralement une semaine) pouvez-vous prendre ? Cela fait partie de vos conditions d’adhésion, comme les heures et le taux — et ensuite cela ne change que par un vote de la rikma.",
+    "hint": "Combien de créneaux par cycle (généralement une semaine) pouvez-vous prendre ? Cela fait partie de vos conditions d’adhésion, comme les heures et le taux - et ensuite cela ne change que par un vote de la rikma.",
     "min": "Au moins",
     "max": "Au plus"
   },
   "cards": {
     "declare": {
       "type": "Disponibilités pour les créneaux",
-      "body": "Le cycle {{range}} est ouvert aux déclarations. Vous n’avez pas encore répondu pour {{count; 1:{{count}} créneau; default:{{count}} créneaux;}} — quand pouvez-vous venir ?",
+      "body": "Le cycle {{range}} est ouvert aux déclarations. Vous n’avez pas encore répondu pour {{count; 1:{{count}} créneau; default:{{count}} créneaux;}} - quand pouvez-vous venir ?",
       "deadline": "Vous pouvez déclarer jusqu’au {{date}}. « Je ne peux pas » est aussi une réponse complète.",
       "cta": "Indiquer mes disponibilités"
     },
@@ -170,7 +170,7 @@
     "done": "L’échange est fait et le planning mis à jour",
     "lapsed": "Le planning a changé entre-temps, l’échange n’a donc pas été fait",
     "panelTitle": "Mes créneaux ce cycle",
-    "panelHint": "Ça ne vous convient pas ? Vous pouvez proposer le créneau à un autre membre de la mission — et lui demander un des siens en retour.",
+    "panelHint": "Ça ne vous convient pas ? Vous pouvez proposer le créneau à un autre membre de la mission - et lui demander un des siens en retour.",
     "waitingOn": "En attente de {{name}}",
     "offer": "Proposer un échange",
     "toWhom": "Proposer à",
@@ -211,7 +211,7 @@
   },
   "rules": {
     "title": "Règles permanentes",
-    "hint": "Par exemple « jamais le vendredi » ou « dimanche matin — j’ai envie ». Une règle répond à chaque créneau auquel vous n’avez pas répondu à la main ; toucher un créneau dans la grille l’emporte toujours sur une règle. La première règle qui correspond décide, alors placez une règle étroite au-dessus d’une règle large.",
+    "hint": "Par exemple « jamais le vendredi » ou « dimanche matin - j’ai envie ». Une règle répond à chaque créneau auquel vous n’avez pas répondu à la main ; toucher un créneau dans la grille l’emporte toujours sur une règle. La première règle qui correspond décide, alors placez une règle étroite au-dessus d’une règle large.",
     "days": "Jours",
     "day": {
       "0": "Dim",
@@ -250,7 +250,7 @@
     "link": "Tous mes créneaux, de toutes les rikmas"
   },
   "error": {
-    "notFound": "Introuvable — cela a peut-être changé entre-temps",
+    "notFound": "Introuvable - cela a peut-être changé entre-temps",
     "notYours": "Ce n’est pas à vous",
     "notOnShift": "Vous n’êtes pas sur ce créneau",
     "started": "Le créneau a déjà commencé",
@@ -264,7 +264,7 @@
     "notParty": "Seuls les deux membres d’un échange y répondent",
     "onlyProposer": "Seul le membre qui l’a proposé peut le retirer",
     "notYourTurn": "L’échange attend l’autre membre",
-    "counterSame": "Une nouvelle proposition doit changer quelque chose — ou approuvez-la telle quelle",
+    "counterSame": "Une nouvelle proposition doit changer quelque chose - ou approuvez-la telle quelle",
     "badAnswer": "Réponse inconnue",
     "saveFailed": "L’enregistrement a échoué. Veuillez réessayer."
   },

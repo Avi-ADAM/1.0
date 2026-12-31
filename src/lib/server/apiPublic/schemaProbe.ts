@@ -63,7 +63,7 @@ export function schemaProbe(opts: {
         const qidMissing = /QUERY_NOT_FOUND|not found in QIDS/i.test(message);
         retryMs = schemaMissing ? SHOP_SCHEMA_TTL_MS : SHOP_SCHEMA_RETRY_MS;
         if (!schemaMissing && !qidMissing) {
-          console.warn(`[apiPublic] ${opts.qid} could not be checked — ${opts.meanwhile}:`, message);
+          console.warn(`[apiPublic] ${opts.qid} could not be checked - ${opts.meanwhile}:`, message);
         }
       }
       verdict = { live, until: now + retryMs };

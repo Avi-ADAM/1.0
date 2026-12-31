@@ -47,7 +47,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
     throw new ActionError('NOT_FOUND', 'No such lead in this rikma');
   }
   if (!customerId) {
-    throw new ActionError('NO_ACCOUNT', 'This person did not write from a 1lev1 account — reach them by email, phone or WhatsApp');
+    throw new ActionError('NO_ACCOUNT', 'This person did not write from a 1lev1 account - reach them by email, phone or WhatsApp');
   }
 
   const existing = a.forum?.data?.id;
@@ -66,7 +66,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
 
 export const ensureLeadForumConfig: ActionConfig = {
   key: 'ensureLeadForum',
-  description: "Open (or find) a lead's conversation on the site — the rikma's members and the person who asked",
+  description: "Open (or find) a lead's conversation on the site - the rikma's members and the person who asked",
   graphqlOperation: handler,
   paramSchema: {
     leadId: { type: 'string', required: true, description: 'The lead' },

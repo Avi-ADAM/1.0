@@ -45,9 +45,9 @@ const KIND_CATEGORY: Record<string, string> = {
 };
 
 function formatDate(iso?: string): string {
-  if (!iso) return '—';
+  if (!iso) return '-';
   const d = new Date(iso);
-  if (isNaN(d.getTime())) return '—';
+  if (isNaN(d.getTime())) return '-';
   const yy = String(d.getFullYear()).slice(2);
   return `${d.getDate()}.${d.getMonth() + 1}.${yy}`;
 }

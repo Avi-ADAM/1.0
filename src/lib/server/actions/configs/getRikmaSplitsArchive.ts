@@ -151,8 +151,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
         giver.transfers.push({
           toId: rikma ? rikmaKey(rikma.id) : toId,
           toName: rikma
-            ? rikma.attributes?.projectName || '—'
-            : receiver?.username || toNode?.attributes?.username || '—',
+            ? rikma.attributes?.projectName || '-'
+            : receiver?.username || toNode?.attributes?.username || '-',
           amount: round2(amount),
         });
       }

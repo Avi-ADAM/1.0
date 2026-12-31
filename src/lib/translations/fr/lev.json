@@ -21,10 +21,10 @@
     "timerStoppedTitle": "1💗1 Minuteur arrêté",
     "timerQuotaReached": "Bonjour {{name}}, le minuteur de {{mission}} s’est arrêté car les heures convenues sont épuisées. Veuillez créer une nouvelle mission.",
     "timerNearEndTitle": "1💗1 Minuteur presque terminé",
-    "timerWarn10Pct": "Bonjour {{name}}, il ne reste que 10 % du temps prévu pour {{mission}} — pensez à créer une nouvelle mission.",
-    "timerWarn5Pct": "Bonjour {{name}}, il ne reste que 5 % du temps prévu pour {{mission}} — pensez à créer une nouvelle mission.",
-    "timerWarn5Min": "Bonjour {{name}}, il ne reste que 5 minutes sur {{mission}} — pensez à créer une nouvelle mission.",
-    "timerWarn1Min": "Bonjour {{name}}, il ne reste qu’une minute sur {{mission}} — pensez à créer une nouvelle mission."
+    "timerWarn10Pct": "Bonjour {{name}}, il ne reste que 10 % du temps prévu pour {{mission}} - pensez à créer une nouvelle mission.",
+    "timerWarn5Pct": "Bonjour {{name}}, il ne reste que 5 % du temps prévu pour {{mission}} - pensez à créer une nouvelle mission.",
+    "timerWarn5Min": "Bonjour {{name}}, il ne reste que 5 minutes sur {{mission}} - pensez à créer une nouvelle mission.",
+    "timerWarn1Min": "Bonjour {{name}}, il ne reste qu’une minute sur {{mission}} - pensez à créer une nouvelle mission."
   },
   "cards": {
     "approve": "Je veux",
@@ -198,7 +198,7 @@
         "partial": "Une partie seulement est arrivée",
         "none": "Rien n’est arrivé",
         "reaffirm": "J’ai tout envoyé",
-        "refused": "Ce n’est pas possible pour l’instant. Quelqu’un a peut-être déjà répondu — essayez d’actualiser.",
+        "refused": "Ce n’est pas possible pour l’instant. Quelqu’un a peut-être déjà répondu - essayez d’actualiser.",
         "proposeDelay": "Demander une autre date",
         "approveDelay": "Approuver la nouvelle date",
         "counterDelay": "Proposer une autre date",
@@ -265,8 +265,8 @@
       "stockReceipt": "Stock reçu",
       "receiptUnits": "{{count; 1:{{count}} unité; default:{{count}} unités;}}",
       "receiptWorth": "Valeur :",
-      "receiptOpening": "Un inventaire d’ouverture — pas de nouvelle valeur",
-      "receiptYouGive": "C’est vous qui donnez cette ressource — votre signature la met en rayon",
+      "receiptOpening": "Un inventaire d’ouverture - pas de nouvelle valeur",
+      "receiptYouGive": "C’est vous qui donnez cette ressource - votre signature la met en rayon",
       "receiptGiverSigns": "Elle va en rayon après la signature du donneur, et le silence de tous les autres vaut consentement",
       "approveReceipt": "Approuver la réception"
     },
@@ -347,7 +347,7 @@
       "hide": "Masquer",
       "hidden": "Proposition masquée",
       "hideHint": "Cette proposition ne s’affichera plus ici ; le prestataire n’en est pas informé",
-      "hideError": "Une proposition déjà en négociation ne peut pas être masquée — approuvez-la ou mettez d’autres conditions sur la table",
+      "hideError": "Une proposition déjà en négociation ne peut pas être masquée - approuvez-la ou mettez d’autres conditions sur la table",
       "error": "L’action a échoué"
     },
     "common": {
@@ -454,7 +454,7 @@
       "monthlyChargeHint": "Chaque mois, une charge s’ouvre pour confirmer la dépense réelle",
       "activeUpdatedOffer": "Proposition révisée active",
       "changesMade": "Modifications apportées :",
-      "pleaseReview": "Une proposition révisée a été soumise pour cette ressource — veuillez l’examiner."
+      "pleaseReview": "Une proposition révisée a été soumise pour cette ressource - veuillez l’examiner."
     }
   },
   "taskApproval": {
@@ -634,7 +634,7 @@
     "sessionsTotal": "{{total; 1:{{total}} heure; default:{{total}} heures;}} au total",
     "savedNote": "Ce qui a été fait pendant ce temps",
     "counterQuote": "La note enregistrée avec le minuteur",
-    "counterSessions": "Cochez les sessions que vous contestez — leurs heures sont retirées de votre version et listées dans le motif. Vous pouvez aussi fixer les heures à la main, plus bas ou plus haut.",
+    "counterSessions": "Cochez les sessions que vous contestez - leurs heures sont retirées de votre version et listées dans le motif. Vous pouvez aussi fixer les heures à la main, plus bas ou plus haut.",
     "counterDisputed": "Contestée"
   },
   "weget": {
@@ -666,7 +666,7 @@
     "approveStockReceipt": "Approuver une réception de stock",
     "receiptUnits": "{{count; 1:{{count}} unité; default:{{count}} unités;}}",
     "receiptWorth": "Valeur :",
-    "receiptOpening": "Un inventaire d’ouverture — pas de nouvelle valeur"
+    "receiptOpening": "Un inventaire d’ouverture - pas de nouvelle valeur"
   },
   "levchat": {
     "messagePlaceholder": "Écrivez votre message…"
@@ -1034,11 +1034,11 @@
       "transferSend": "Un virement que vous envoyez",
       "transferRecive": "Un virement qui vous arrive",
       "siteSharePay": "La part de la plateforme à laquelle vous vous êtes engagé",
-      "siteShareDecide": "Le partage est approuvé — confirmez votre part",
-      "stipendCycle": "Un cycle d’allocation s’est clos — à payer",
-      "stipendSent": "Marquée comme envoyée — en attente de votre confirmation",
-      "stipendAccrued": "Heures approuvées — en attente de paiement",
-      "stipendTransfer": "Montant fixé — organisation du virement",
+      "siteShareDecide": "Le partage est approuvé - confirmez votre part",
+      "stipendCycle": "Un cycle d’allocation s’est clos - à payer",
+      "stipendSent": "Marquée comme envoyée - en attente de votre confirmation",
+      "stipendAccrued": "Heures approuvées - en attente de paiement",
+      "stipendTransfer": "Montant fixé - organisation du virement",
       "shiftDeclare": "{{count; 1:{{count}} créneau attend; default:{{count}} créneaux attendent;}} votre réponse",
       "shiftDraft": "Vous avez {{count; 1:{{count}} place; default:{{count}} places;}} dans le planning provisoire",
       "shiftHole": "Personne ne couvre encore ce créneau",
@@ -1051,9 +1051,9 @@
       "fulfillOpen": "Commande {{order}} · ouverte au rôle {{role}}",
       "fulfillWave": "Une vague de {{count; 1:{{count}} commande; default:{{count}} commandes;}}",
       "fulfillStock": "Stock bas : {{name}}",
-      "fulfillRule": "Proposée par {{name}} — en attente de votre réponse",
-      "fulfillRuleAnon": "Une règle qui vous vise — en attente de votre réponse",
-      "fulfillRuleCounter": "{{name}} a proposé une modification — en attente de votre réponse"
+      "fulfillRule": "Proposée par {{name}} - en attente de votre réponse",
+      "fulfillRuleAnon": "Une règle qui vous vise - en attente de votre réponse",
+      "fulfillRuleCounter": "{{name}} a proposé une modification - en attente de votre réponse"
     },
     "title": {
       "transfer": "{{from}} → {{to}}",
@@ -1122,7 +1122,7 @@
     "type": "Tâche pour une commande de votre site",
     "order": "Commande {{order}}",
     "due": "D’ici {{when}}",
-    "late": "En retard — échéance {{when}}",
+    "late": "En retard - échéance {{when}}",
     "pref": {
       "pickup": "Retrait",
       "delivery": "Livraison",
@@ -1132,48 +1132,48 @@
     "call": "Appeler l’acheteur",
     "whatsapp": "WhatsApp",
     "waText": "Bonjour, au sujet de la commande {{order}}",
-    "openToRole": "Ouverte à toute personne du rôle {{role}} — celui qui la prend en est responsable.",
+    "openToRole": "Ouverte à toute personne du rôle {{role}} - celui qui la prend en est responsable.",
     "yourRole": "le vôtre",
-    "inMission": "Dans la mission « {{mission}} » — les heures vont sur son minuteur",
+    "inMission": "Dans la mission « {{mission}} » - les heures vont sur son minuteur",
     "take": "Je m’en charge",
     "taken": "C’est à vous",
     "done": "Fait ✓",
     "doneShipped": "Expédiée ✓",
     "doneFulfilled": "Livrée ✓",
-    "doneToast": "Parfait — c’est marqué, et l’acheteur sera informé",
-    "effectFailed": "La tâche est marquée, mais l’état de la commande n’a pas changé — mieux vaut jeter un œil à la commande",
+    "doneToast": "Parfait - c’est marqué, et l’acheteur sera informé",
+    "effectFailed": "La tâche est marquée, mais l’état de la commande n’a pas changé - mieux vaut jeter un œil à la commande",
     "openOrder": "Détails de la commande",
     "error": "Une erreur s’est produite, veuillez réessayer",
-    "typeStock": "Tâche d’achat — stock bas",
+    "typeStock": "Tâche d’achat - stock bas",
     "wave": "Une vague de {{count; 1:{{count}} commande; default:{{count}} commandes;}}",
     "waveItems": "{{count; 1:{{count}} article; default:{{count}} articles;}}",
     "waveShipped": "Les {{count}} expédiées ✓",
     "waveFulfilled": "Les {{count}} livrées ✓",
     "waveDone": "Les {{count}} faites ✓",
-    "wavePartial": "{{done}} marquées, {{failed}} non — mieux vaut jeter un œil aux commandes",
-    "waveToast": "Parfait — {{count; 1:{{count}} commande marquée; default:{{count}} commandes marquées;}}, et les acheteurs seront informés",
+    "wavePartial": "{{done}} marquées, {{failed}} non - mieux vaut jeter un œil aux commandes",
+    "waveToast": "Parfait - {{count; 1:{{count}} commande marquée; default:{{count}} commandes marquées;}}, et les acheteurs seront informés",
     "onHand": "En rayon : {{count}}",
     "lowAt": "Seuil de stock bas : {{count}}",
     "dispatchOn": "Part le : {{day}}",
-    "openToAll": "Ouverte à toute la rikma — celui qui la prend en est responsable.",
+    "openToAll": "Ouverte à toute la rikma - celui qui la prend en est responsable.",
     "receive": "J’ai reçu du stock",
     "receiveQty": "Combien d’unités sont arrivées ?",
     "receivePrice": "Prix unitaire",
-    "receiveHint": "La valeur est créditée au donneur de la ressource une fois que la rikma approuve — ou par le silence, après la signature du donneur. Pour un inventaire d’ouverture de ce qui a déjà été crédité : prix 0.",
+    "receiveHint": "La valeur est créditée au donneur de la ressource une fois que la rikma approuve - ou par le silence, après la signature du donneur. Pour un inventaire d’ouverture de ce qui a déjà été crédité : prix 0.",
     "receiveSubmit": "Réceptionner",
     "cancel": "Annuler",
-    "doneNoReceipt": "Fait — pas de réception pour l’instant",
+    "doneNoReceipt": "Fait - pas de réception pour l’instant",
     "handOff": "Passer à quelqu’un d’autre",
     "openOrders": "Toutes les commandes",
     "openStock": "Écran du stock",
     "receivedSettled": "Reçu et en rayon",
-    "receivedGiver": "Reçu — en attente de la signature du donneur de la ressource",
-    "receivedWaiting": "Reçu — il passe en rayon si personne n’objecte d’ici {{when}}",
-    "receivedActOpen": "La réception est enregistrée, mais la tâche ne s’est pas close — vous pouvez la marquer à la main",
+    "receivedGiver": "Reçu - en attente de la signature du donneur de la ressource",
+    "receivedWaiting": "Reçu - il passe en rayon si personne n’objecte d’ici {{when}}",
+    "receivedActOpen": "La réception est enregistrée, mais la tâche ne s’est pas close - vous pouvez la marquer à la main",
     "handedTo": "La tâche a été transmise",
     "handedRole": "La tâche est revenue au rôle, et ses titulaires ont été prévenus",
     "handedAll": "La tâche est maintenant ouverte à toute la rikma",
-    "handedNobody": "Personne d’autre ne détient le rôle pour l’instant — il a été proposé à la rikma de publier une mission ouverte",
+    "handedNobody": "Personne d’autre ne détient le rôle pour l’instant - il a été proposé à la rikma de publier une mission ouverte",
     "openMission": "Publier une mission"
   },
   "fulfillRule": {
@@ -1213,9 +1213,9 @@
     "noClock": "Rien ne s’ouvre pour vous tant que vous n’avez pas accepté.",
     "agree": "J’accepte",
     "counter": "Proposer une modification",
-    "noReject": "Il n’y a pas de « non » ici : vous pouvez modifier la règle — une contre-proposition qui ouvre un nouveau tour.",
-    "agreed": "Vous avez accepté — la règle est active",
-    "agreedWaiting": "Votre consentement est enregistré — la règle attend encore d’autres personnes",
+    "noReject": "Il n’y a pas de « non » ici : vous pouvez modifier la règle - une contre-proposition qui ouvre un nouveau tour.",
+    "agreed": "Vous avez accepté - la règle est active",
+    "agreedWaiting": "Votre consentement est enregistré - la règle attend encore d’autres personnes",
     "error": "Une erreur s’est produite, veuillez réessayer",
     "counteredBy": "{{name}} a proposé une modification de votre règle :",
     "countered": "Une modification de votre règle a été proposée :",
@@ -1266,14 +1266,14 @@
     "why": "Pourquoi",
     "beyond": "Au-delà de l’enveloppe",
     "breach": {
-      "noPolicy": "La rikma n’a pas encore d’enveloppe de promotions — chaque promotion est une proposition",
+      "noPolicy": "La rikma n’a pas encore d’enveloppe de promotions - chaque promotion est une proposition",
       "kind": "Ce type de promotion n’est pas dans l’enveloppe",
-      "pct": "{{value}} % — au-dessus de l’enveloppe ({{limit}} %)",
+      "pct": "{{value}} % - au-dessus de l’enveloppe ({{limit}} %)",
       "pctUnknown": "La profondeur dépend des prix (enveloppe : jusqu’à {{limit}} %)",
-      "days": "{{value; 1:{{value}} jour; default:{{value}} jours;}} — plus long que l’enveloppe ({{limit}})",
+      "days": "{{value; 1:{{value}} jour; default:{{value}} jours;}} - plus long que l’enveloppe ({{limit}})",
       "who": "L’enveloppe ne permet qu’à certains rôles de lancer des promotions"
     },
-    "startsLate": "Si elle est approuvée après sa date de début, elle commence à l’approbation — et sa fin ne bouge pas.",
+    "startsLate": "Si elle est approuvée après sa date de début, elle commence à l’approbation - et sa fin ne bouge pas.",
     "silence": "Sans réponse d’ici le {{date}}, cela vaut consentement.",
     "signed": "{{ok}} sur {{total}} ont signé",
     "policy": {
@@ -1282,7 +1282,7 @@
       "floorNone": "en dessous du coût autorisé",
       "whoMembers": "tout membre de la rikma peut en lancer une",
       "whoRoles": "seuls certains rôles peuvent en lancer une",
-      "arranged": "une remise convenue lors d’une conversation jusqu’à {{pct}} % — sans demander"
+      "arranged": "une remise convenue lors d’une conversation jusqu’à {{pct}} % - sans demander"
     },
     "btn": {
       "approve": "Approuver",
@@ -1305,14 +1305,14 @@
       "maxDays": "Jusqu’à combien de jours",
       "why": "Pourquoi cette version ?",
       "zeroHint": "0 = pas de promotion. C’est une contre-proposition, pas un veto.",
-      "endsOnCap": "Sans date de fin — jusqu’à épuisement des unités",
+      "endsOnCap": "Sans date de fin - jusqu’à épuisement des unités",
       "capUnits": "Plafond d’unités"
     },
     "toast": {
       "signed": "Vous avez signé la version sur la table",
-      "applied": "Tout le monde a signé — c’est approuvé",
+      "applied": "Tout le monde a signé - c’est approuvé",
       "countered": "Votre version est sur la table et le compte à rebours a repris",
-      "error": "Une erreur s’est produite — réessayez"
+      "error": "Une erreur s’est produite - réessayez"
     },
     "datesUntilStock": "{{from}} jusqu’à épuisement du stock"
   },
@@ -1423,7 +1423,7 @@
     "resourceSuggest": "Offre de partager une ressource et de rejoindre la rikma",
     "joinMission": "Vote sur une demande de prendre une mission et de rejoindre la rikma",
     "resourceReceived": "Demande de confirmation de réception d’une ressource",
-    "negoSoonHint": "La négociation arrive bientôt ici — en attendant, partagez votre motif et créez une nouvelle ressource avec les conditions souhaitées."
+    "negoSoonHint": "La négociation arrive bientôt ici - en attendant, partagez votre motif et créez une nouvelle ressource avec les conditions souhaitées."
   },
   "splitDate": {
     "closesOn": "Les montants sont arrêtés le {{date}}",
@@ -1441,9 +1441,9 @@
   "autoSplit": {
     "scheduled": "Partage automatique selon la règle de la rikma",
     "agreedDate": "Partage à la date convenue",
-    "onlyTransfer": "Le partage lui-même n’a plus rien à approuver — la rikma s’est déjà mise d’accord. Il ne reste qu’à confirmer le virement.",
+    "onlyTransfer": "Le partage lui-même n’a plus rien à approuver - la rikma s’est déjà mise d’accord. Il ne reste qu’à confirmer le virement.",
     "details": "Détails du partage",
-    "giveLine": "Votre bénéfice dans ce partage : {{share}}. Nous recommandons d’en donner {{percent}} % à 1💗1 — {{amount}}.",
+    "giveLine": "Votre bénéfice dans ce partage : {{share}}. Nous recommandons d’en donner {{percent}} % à 1💗1 - {{amount}}.",
     "giveCta": "Donner à 1💗1"
   },
   "outsiderNo": {

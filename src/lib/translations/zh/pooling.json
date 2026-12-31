@@ -34,7 +34,7 @@
     "riseWarn": "第 {{count}} 位参与者会让所有人的价格上涨。可以考虑把上限设在阶梯边界上。",
     "ceilingShown": "加入者将看到的上限",
     "consentTitle": "价格超过了您加入时看到的上限",
-    "consentBody": "要留下，请在 {{date}} 前确认。没有您的确认，您将退出——不收费，全额退款。",
+    "consentBody": "要留下，请在 {{date}} 前确认。没有您的确认，您将退出 - 不收费，全额退款。",
     "consentNewCeiling": "今后的上限",
     "stay": "是的，我留下",
     "notForMe": "这个价格不适合我"

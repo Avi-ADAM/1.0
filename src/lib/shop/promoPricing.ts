@@ -155,7 +155,7 @@ export function resolveCartLines(
     const p = byId.get(String(l.productId));
     if (!p || p.archived || p.published === false) return refuse(404, 'PRODUCT_NOT_FOUND', `Product ${l.productId} is not sold by this rikma`);
     if ((p.pricingMode ?? 'fixed') !== 'fixed' || p.price == null) {
-      return refuse(409, 'NOT_CHECKOUTABLE', `Product ${l.productId} has no fixed price — send the buyer to its buyUrl`);
+      return refuse(409, 'NOT_CHECKOUTABLE', `Product ${l.productId} has no fixed price - send the buyer to its buyUrl`);
     }
     let unitPrice = p.price;
     if (l.variantId) {
@@ -163,7 +163,7 @@ export function resolveCartLines(
       if (!v) return refuse(404, 'VARIANT_NOT_FOUND', `Variant ${l.variantId} is not a variant of product ${l.productId}`);
       unitPrice = v.price ?? p.price;
     } else if (p.variants.length) {
-      return refuse(409, 'VARIANT_REQUIRED', `Product ${l.productId} is sold by variant — the line needs a variantId`);
+      return refuse(409, 'VARIANT_REQUIRED', `Product ${l.productId} is sold by variant - the line needs a variantId`);
     }
     lines.push({
       lineId: l.lineId ?? String(i),
