@@ -165,6 +165,7 @@
 
 | מסמך | |
 | - | - |
+| [PLAN_OWN_MAIL](./tbd/PLAN_OWN_MAIL.md) | שרת מייל משלנו (Stalwart) לשליחה של האתר, במקום Zoho. כולל רשומות DNS. התיבות של אנשים נשארות בינתיים ב-Zoho |
 | [PLAN_STRANGER_REVIEW](./tbd/PLAN_STRANGER_REVIEW.md) | מה עוצר אדם זר בדפים החיצוניים של 1lev1 ושל האמנה, ומה מחליטים: שתיקה ושותפים (הוכרע), אישור שעות, נוסח סעיף 1 של האמנה, איך הציבור מוצא אותו והסדר לתרגום אחד, הוכחה, משפט הפתיחה. **D-S10 (שעות) קודם למיזוג של PR 151** |
 | [PLAN_TIPTAP_GLOBAL_CSS](./tbd/PLAN_TIPTAP_GLOBAL_CSS.md) | כלל `.tiptap …` ב-`app.postcss` שחל על כל האתר; תיקון של שורה אחת עם `:where(.tiptap)` |
 | [PLAN_NEGOTIATION_POLARITY](./tbd/PLAN_NEGOTIATION_POLARITY.md) | זיהוי הצד הנמוך והגבוה במו"מ, וסגירה כשההצעות מצטלבות |

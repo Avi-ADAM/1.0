@@ -1,0 +1,2 @@
+# /etc/cron.d/stalwart-backup-prune on the VPS. Stalwart backs up nightly at 03:00 and never deletes.
+30 5 * * * root find /home/ubuntu/mail/backups -mindepth 1 -maxdepth 1 -type d -name 'backup-*' -mtime +14 -exec rm -r {} +
