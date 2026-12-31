@@ -30,6 +30,7 @@ export const ALLOWED_MIME: ReadonlySet<string> = new Set([
   'application/vnd.oasis.opendocument.presentation',
   'text/plain',
   'text/csv',
+  'text/markdown',
   'application/zip',
   'application/x-zip-compressed'
 ]);
@@ -46,6 +47,15 @@ export const PROXY_MAX_BYTES = 15 * 1024 * 1024;
 export const DIRECT_MAX_BYTES_DEFAULT = 100 * 1024 * 1024;
 
 export type UploadRefusal = { code: 'type' | 'size' | 'empty'; message: string };
+
+/**
+ * The same file, with its type filled in when the browser left it empty: many
+ * systems have no type registered for `.md`, so `file.type` comes back ''.
+ */
+export function withKnownType(file: File): File {
+  if (file.type || !/\.(md|markdown)$/i.test(file.name)) return file;
+  return new File([file], file.name, { type: 'text/markdown', lastModified: file.lastModified });
+}
 
 /** Null when the file may go up; otherwise why not. */
 export function checkUpload(

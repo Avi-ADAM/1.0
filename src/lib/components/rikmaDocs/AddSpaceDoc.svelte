@@ -22,7 +22,7 @@
   import { t } from '$lib/translations';
   import { executeAction } from '$lib/client/actionClient';
   import { isSafeHref, formatSize } from '$lib/spaceDocs/spaceDocs.js';
-  import { checkUpload } from '$lib/uploads/policy.js';
+  import { checkUpload, withKnownType } from '$lib/uploads/policy.js';
   import { sha256Hex } from '$lib/p2p/hash.js';
 
   let {
@@ -49,7 +49,7 @@
   let progress = $state(0);
   let errorMsg = $state('');
 
-  let picked = $derived(files?.[0] ?? null);
+  let picked = $derived(files?.[0] ? withKnownType(files[0]) : null);
   let accept = $derived(kind === 'image' ? 'image/*' : undefined);
   let maxLabel = $derived(formatSize(upload.maxBytes));
 
