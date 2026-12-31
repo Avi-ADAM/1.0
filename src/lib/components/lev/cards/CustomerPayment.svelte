@@ -14,6 +14,7 @@
   import { idd } from '$lib/stores/idd.js';
   import { username } from '$lib/stores/pendMisMes.js';
   import { uPic } from '$lib/stores/uPic.js';
+  import { loadMyPic } from '$lib/stores/myPic.js';
   import type { DealDue } from '$lib/sheirut/dealDue';
   import { paymentState } from '$lib/sheirut/paymentState';
 
@@ -40,6 +41,10 @@
   } = $props();
 
   const meId = $derived(myId ?? String($idd));
+  // The transfer's card shows both sides' pictures.
+  $effect(() => {
+    if (buble.halukaId && !myPic && Number(meId) > 0) void loadMyPic(meId);
+  });
   const pay = $derived(paymentState(buble, due));
 
   let isProcessing = $state(false);

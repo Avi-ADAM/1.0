@@ -31,15 +31,14 @@ export interface HubBrief {
 
 /**
  * What waits for the member outside the heart (docs/inprogress/PLAN_SMART_NOTICES.md
- * §6.3): the concierge's proposals and the deals' signatures, already as
- * notices, plus her notice preferences. The heart's own notices are built in
- * the browser from the heart's data, which the hub warms anyway. `null` for a
- * list means it could not be read — the page then says nothing about it rather
- * than claiming it is empty.
+ * §6.3): the concierge's proposals, already as notices, plus her notice
+ * preferences. The deals' notices stream on their own (`streamed.deals`), and the
+ * heart's are built in the browser from the heart's data, which the hub warms
+ * anyway. `null` for a list means it could not be read — the page then says
+ * nothing about it rather than claiming it is empty.
  */
 export interface HubNotices {
   wish: Notice[] | null;
-  deal: Notice[] | null;
   prefs: NoticePrefs;
 }
 
@@ -111,7 +110,8 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
         summary: Promise.resolve(toPageSummary(emptyHubSummary())),
         demand,
         brief: Promise.resolve(null as HubBrief | null),
-        notices: Promise.resolve(null as HubNotices | null)
+        notices: Promise.resolve(null as HubNotices | null),
+        deals: Promise.resolve(null as Notice[] | null)
       }
     };
   }
@@ -130,20 +130,21 @@ export const load: PageServerLoad = async ({ locals, fetch, depends }) => {
     .then(() => composeFromReads(uid, startDigestReads(uid, { fetch, door: 'session' }, hubRaw)))
     .then((c) => ({ payload: c.payload, failed: Object.keys(c.failed) }));
 
-  // Behind the summary too, for the same reason as the brief: these are several
-  // reads (wishes, a few deals each), and the hub's own numbers come first.
+  // Behind the summary too, for the same reason as the brief: the hub's own
+  // numbers come first.
+  const prefs: Promise<NoticePrefs> = hubRaw.catch(() => null).then(() => loadNoticePrefs(uid, fetch));
   const notices: Promise<HubNotices | null> = hubRaw
     .catch(() => null)
-    .then(() => {
-      const prefsPending = loadNoticePrefs(uid, fetch);
-      return Promise.all([
-        loadWishNotices(uid, fetch, prefsPending),
-        loadDealNotices(uid, fetch, prefsPending),
-        prefsPending
-      ]);
-    })
-    .then(([wish, deal, prefs]) => ({ wish, deal, prefs: prefs ?? EMPTY_PREFS }))
+    .then(() => Promise.all([loadWishNotices(uid, fetch, prefs), prefs]))
+    .then(([wish, p]) => ({ wish, prefs: p ?? EMPTY_PREFS }))
     .catch(() => null);
 
-  return { streamed: { summary, demand, brief, notices } };
+  // The deals come last and on their own (PLAN_ONE_HOME stage 1): several reads
+  // for each deal, the slowest on the page. Together with the wishes they held
+  // back a list that was ready long before them.
+  const deals: Promise<Notice[] | null> = Promise.allSettled([hubRaw, demand, brief, notices])
+    .then(() => loadDealNotices(uid, fetch, prefs))
+    .catch(() => null);
+
+  return { streamed: { summary, demand, brief, notices, deals } };
 };

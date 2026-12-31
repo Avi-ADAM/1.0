@@ -15,6 +15,8 @@ import he from '$lib/translations/he/concierge.json';
  */
 
 // ── stubs for everything the page imports that is not under test ────────────
+// The header's own picture: a read of its own, not one of the calls counted here.
+vi.mock('$lib/stores/myPic.js', () => ({ loadMyPic: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn(), invalidateAll: vi.fn() }));
 vi.mock('svelte-sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), message: vi.fn() } }));
 vi.mock('$lib/stores/uPic.js', () => ({ uPic: readable('') }));

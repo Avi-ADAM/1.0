@@ -8,7 +8,7 @@ import { goToPath } from '$lib/func/goToPath';
 
 import { lang } from '$lib/stores/lang.js'
  // import { getAnalytics } from "firebase/analytics";
-  import { initialForum, forum } from '$lib/stores/pendMisMes.js';
+  import { username } from '$lib/stores/pendMisMes.js';
   import Foot from '$lib/components/footer/foot.svelte';
  import { listenForForumChanges } from '$lib/stores/pendMisMes.js';
 import { showFoot } from '$lib/stores/showFoot.js';
@@ -60,8 +60,8 @@ onMount(async () => {
 
     if (data.tok) {
       console.log('authed');
-      initialForum(true, [], data.uid);
-      console.log(data.uid, $forum);
+      // The conversations are read when the chat panel opens (footer/foot.svelte).
+      if (data.un) username.set(data.un);
       // data.tok is now just a boolean login flag; the socket authenticates from
       // the HttpOnly cookie, so no token is passed (initialWebSP ignores arg 1).
       listenForForumChanges(data.uid);

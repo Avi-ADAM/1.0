@@ -103,8 +103,8 @@
       }
     };
 
-    const { summary, demand, brief, notices } = data.streamed;
-    void Promise.allSettled([summary, demand, brief, notices]).then(() => {
+    const { summary, demand, brief, notices, deals } = data.streamed;
+    void Promise.allSettled([summary, demand, brief, notices, deals]).then(() => {
       if (!gone) schedule(warmHeart);
     });
 
@@ -216,7 +216,7 @@
            in until the heart's items have loaded. -->
       {#snippet feed(i: number)}
         <section class="stagger" style="--i:{i}">
-          <HubNotices pending={data.streamed.notices}>
+          <HubNotices pending={data.streamed.notices} deals={data.streamed.deals}>
             {#snippet header()}
               <h2 class="section-title">{$t('hub.nav.feed')}</h2>
             {/snippet}

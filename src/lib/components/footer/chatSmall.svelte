@@ -5,7 +5,7 @@
     forum,
     nowChatId,
     newChat,
-    initialForum
+    markForumRead
   } from '$lib/stores/pendMisMes.js';
   import Diun from '../lev/diun.svelte';
   import { lang } from '$lib/stores/lang';
@@ -98,6 +98,7 @@
           id: forumId,
           md: { mbId: 0, pid: 0 }
         };
+        markForumRead(forumId);
         $nowChatId = forumId;
         let c = await createMessage(forumId, m, $forum[forumId].md, un).then(
           (c) => (c = c)

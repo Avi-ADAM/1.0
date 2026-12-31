@@ -2,7 +2,9 @@
   import { useFormatMoney } from '$lib/money/context.svelte';
   import '$lib/styles/concierge.css';
   import { goto } from '$app/navigation';
+  import { onMount } from 'svelte';
   import { uPic } from '$lib/stores/uPic.js';
+  import { loadMyPic } from '$lib/stores/myPic.js';
   import { t } from '$lib/translations';
   import { page } from '$app/state';
   import ConciergeBell from '$lib/components/concierge/ConciergeBell.svelte';
@@ -13,6 +15,7 @@
 
   /** @type {{ data: { mine: any[]; publicFeed: any[]; bell?: { id: string; name: string; count: number }[]; notices?: import('$lib/notices').Notice[] | null; queryOk: { mine: boolean; public: boolean }; uid?: string; un?: string } }} */
   let { data } = $props();
+  onMount(() => void loadMyPic(data.uid));
 
   /* Help where the work is: the whole concierge in two and a half minutes, for readers
      of the language it is recorded in ($lib/videos.js). */

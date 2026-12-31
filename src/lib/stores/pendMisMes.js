@@ -21,6 +21,68 @@ export const nowId = writable(0)
 export const nowChatId = writable(0)
 export const isChatOpen = writable(false)
 export const isChatLoading = writable(false);
+/** The list of conversations could not be read; asking again is one tap. */
+export const isChatListFailed = writable(false);
+/** Conversations whose messages the server already gave in this visit. */
+const readForums = new Set();
+let listRead = false;
+/** @type {Promise<any> | null} */
+let listPending = null;
+/** Whose conversations are in the store. */
+let forumsOf = '';
+
+/** Another member signed in, in the same tab: nothing of the previous one's stays. @param {any} myId */
+function forMember(myId) {
+  const me = String(myId);
+  if (me === forumsOf) return;
+  if (forumsOf) {
+    readForums.clear();
+    listRead = false;
+    listPending = null;
+    forum.set({});
+  }
+  forumsOf = me;
+}
+
+/**
+ * Every conversation of the member, for the chat panel's list. Read the first
+ * time the list is looked at and not when a page opens (PLAN_ONE_HOME stage 1):
+ * it is every message of every conversation, and it held back the reads of
+ * whatever page the member came for.
+ * @param {any} myId
+ */
+export function loadForumList(myId) {
+  if (!myId) return Promise.resolve('ok');
+  forMember(myId);
+  if (listRead) return Promise.resolve('ok');
+  listPending ??= initialForum(true, [], myId).finally(() => {
+    listPending = null;
+  });
+  return listPending;
+}
+
+/**
+ * One conversation, when it is opened. Whoever opens it often writes its title
+ * and rikma into the store first, so having those says nothing about having its
+ * messages.
+ * @param {string | number} id
+ * @param {any} myId
+ */
+export function loadForum(id, myId) {
+  if (!myId || !(Number(id) > 0)) return Promise.resolve('ok');
+  forMember(myId);
+  if (readForums.has(String(id))) return Promise.resolve('ok');
+  return initialForum(false, [Number(id)], myId);
+}
+
+/**
+ * A conversation this tab has just opened with its first message still on the
+ * way: reading it now would answer without that message and wipe it off the screen.
+ * @param {string | number} id
+ */
+export function markForumRead(id) {
+  readForums.add(String(id));
+}
 /** What the opener already calls a conversation that has no mission or transfer to be named by. */
 const dockTitles = new Map();
 /**
@@ -45,14 +107,16 @@ let forumUnsubscribe = null;
 /**
  * Re-read the forums a chat message landed in. `createChatMessage` declares
  * `forum:<id>` to the forum's participants (PLAN_REALTIME_MIGRATION R6); after
- * the socket was down every forum is read again. Idempotent — both route-group
+ * the socket was down, what was already read is read again. A forum nobody
+ * looked at yet is left alone: opening it reads it. Idempotent — both route-group
  * layouts call it, and a second call replaces the first subscription.
  */
 export function listenForForumChanges(id) {
   forumUnsubscribe?.();
   forumUnsubscribe = realtimeBus.subscribe(['forum:*'], async (batch) => {
     if (batch.resync) {
-      await initialForum(true, [], id);
+      if (listRead || listPending) await initialForum(true, [], id);
+      else if (readForums.size) await initialForum(false, [...readForums], id);
       return;
     }
     const ids = new Set();
@@ -62,7 +126,9 @@ export function listenForForumChanges(id) {
         if (entity === 'forum' && fid) ids.add(fid);
       }
     }
-    if (ids.size) await initialForum(false, [...ids], id);
+    const open = String(get(nowChatId));
+    const shown = [...ids].filter((fid) => listRead || listPending || readForums.has(fid) || fid === open);
+    if (shown.length) await initialForum(false, shown, id);
   });
   return forumUnsubscribe;
 }
@@ -100,6 +166,7 @@ export async function initialForum (all = false,ids = [],myId = 0){
       return;
     }
     isChatLoading.set(true)
+    isChatListFailed.set(false)
     // idL is replaced server-side with the authenticated user's cookie id.
     queId = '292initialForumAll';
     arg = { idL: myId };
@@ -311,15 +378,18 @@ export async function initialForum (all = false,ids = [],myId = 0){
              
                let arry = { forums:{data: arr}};
               forums(arry, myId, all);
+              listRead = true;
 
             }else{
                 forums(res4.data, myId, all);
             }
            } else {
              console.error(res4);
+             if (all) listFailed();
            }
          } catch (e) {
            console.error(e);
+           if (all) listFailed();
 
            if (all === false && idsToFetch.length > 0) {
              const currentForums = get(forum);
@@ -338,6 +408,11 @@ export async function initialForum (all = false,ids = [],myId = 0){
       }
     }
     return "ok"
+}
+
+function listFailed() {
+  isChatLoading.set(false);
+  isChatListFailed.set(true);
 }
 
 export function forums(dat, myId, all = false) {
@@ -414,6 +489,7 @@ export function forums(dat, myId, all = false) {
 
       // 4. Force loading to false for this forum
       currentForums[fid].loading = false;
+      readForums.add(fid);
 
     } catch (e) {
       console.error(`Error processing forum ${fid}:`, e);

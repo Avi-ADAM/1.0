@@ -11,6 +11,12 @@ describe('homeRedirectFor', () => {
     expect(homeRedirectFor({ loggedIn: false, search: '' }, '/hub')).toBeNull();
   });
 
+  it('is home in every language, and from a link with tracking tags', () => {
+    expect(homeRedirectFor({ loggedIn: true, search: '?lang=en' }, '/hub')).toBe('/hub');
+    expect(homeRedirectFor({ loggedIn: true, search: '?theme=business&utm_source=mail' }, '/hub')).toBe('/hub');
+    expect(homeRedirectFor({ loggedIn: true, search: '?lang=en&home=1' }, '/hub')).toBeNull();
+  });
+
   it('keeps the page whenever a query string asks for it', () => {
     expect(homeRedirectFor({ loggedIn: true, search: '?home=1' }, '/hub')).toBeNull();
     expect(homeRedirectFor({ loggedIn: true, search: '?from=%2Fproject%2F5' }, '/hub')).toBeNull();

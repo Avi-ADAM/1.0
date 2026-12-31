@@ -4,7 +4,8 @@
    * (docs/inprogress/PLAN_SMART_NOTICES.md §6.3), in place of the hub's five-item feed.
    *
    * Three sources, one list:
-   *   - the concierge and the deals, built on the server (`streamed.notices`);
+   *   - the concierge (`streamed.notices`) and, later, the deals (`streamed.deals`),
+   *     both built on the server;
    *   - the heart, built here from the heart's own items (`finalSwiperArray`) —
    *     the hub already warms that data in idle time for /lev, so no extra query.
    * `mergeNotices(wish, deal, lev)` keeps one row per thing (a wish offer is both
@@ -13,7 +14,7 @@
    * Until the heart's items arrive, the old feed (`fallback`) stands in for them
    * — it is computed from the hub's summary, which is already here.
    *
-   * The server promise is read into state, not with {#await}: an approval reloads
+   * The server promises are read into state, not with {#await}: an approval reloads
    * the page data, which hands a new promise to the same place, and an {#await}
    * whose input changes late renders into a dead subtree.
    */
@@ -30,6 +31,8 @@
 
   interface Props {
     pending: Promise<HubNotices | null>;
+    /** The deals' notices: many reads, so they join the list when they arrive. */
+    deals?: Promise<Notice[] | null>;
     /** The old feed, shown until the heart's items are here. */
     fallback?: Snippet;
     /** The section's heading — rendered only when there is something under it. */
@@ -38,7 +41,7 @@
     limit?: number;
   }
 
-  let { pending, fallback, header, limit = 6 }: Props = $props();
+  let { pending, deals, fallback, header, limit = 6 }: Props = $props();
 
   let server: HubNotices | null | undefined = $state(undefined);
   $effect(() => {
@@ -47,6 +50,19 @@
     p.then(
       (v) => live && (server = v),
       () => live && (server = null)
+    );
+    return () => {
+      live = false;
+    };
+  });
+
+  let dealRows: Notice[] = $state.raw([]);
+  $effect(() => {
+    const p = deals;
+    let live = true;
+    p?.then(
+      (v) => live && (dealRows = v ?? []),
+      () => live && (dealRows = [])
     );
     return () => {
       live = false;
@@ -67,7 +83,7 @@
     // "Only you can" before "closes without you" — the heart's list reads in the
     // same order (`compareByBand`, docs/inprogress/PLAN_INNER_PAGES.md P2). Then
     // identical rows (three cycles of one recurring expense) fold into one with a count.
-    const all = mergeNotices(server?.wish ?? [], server?.deal ?? [], levReady ? lev : []);
+    const all = mergeNotices(server?.wish ?? [], dealRows, levReady ? lev : []);
     return groupNotices(all.sort(compareByBand));
   });
 

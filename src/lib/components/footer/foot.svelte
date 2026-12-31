@@ -1,7 +1,6 @@
 <script>
-  import { forum, isChatOpen, nowChatId } from '$lib/stores/pendMisMes.js';
-  import { initialForum } from '$lib/stores/pendMisMes.js';
-  import { onMount } from 'svelte';
+  import { isChatOpen, loadForum, loadForumList, nowChatId } from '$lib/stores/pendMisMes.js';
+  import { onMount, untrack } from 'svelte';
   import ChatDock from './ChatDock.svelte';
   import { initiatePgishot } from '$lib/stores/pgishot';
   import { goldenMeetingHref } from '$lib/meetings/goldenMeeting.js';
@@ -37,15 +36,12 @@
   let { un = '', idL = 0, chatId = $bindable(0), online = true } = $props();
   let isAuthed = $derived(idL != 0);
 
+  // The chat panel reads what it shows when it shows it: the list, or the one
+  // conversation opened. Untracked, so a read that fails is not asked again in a loop.
   $effect(() => {
-    if ($isChatOpen && $nowChatId && $nowChatId != 0 && idL && idL != 0) {
-      const fid = String($nowChatId);
-      const existing = $forum?.[fid];
-      // Load forum data only when missing md and not already loading (prevents loops)
-      if (!existing?.md && !existing?.loading) {
-        initialForum(false, [Number($nowChatId)], idL);
-      }
-    }
+    if (!$isChatOpen || !idL || idL == 0) return;
+    const id = $nowChatId;
+    untrack(() => void (Number(id) === 0 ? loadForumList(idL) : loadForum(id, idL)));
   });
 
   onMount(async () => {

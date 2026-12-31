@@ -8,6 +8,7 @@
   import { goto, invalidateAll } from '$app/navigation';
   import WishAssistantLauncher from '$lib/components/assistant/WishAssistantLauncher.svelte';
   import { uPic } from '$lib/stores/uPic.js';
+  import { loadMyPic } from '$lib/stores/myPic.js';
   import RichText from '$lib/celim/ui/richText.svelte';
   import Mission from '$lib/components/prPr/mission.svelte';
   import ResourceCreator from '$lib/components/resource/ResourceCreator.svelte';
@@ -26,11 +27,12 @@
   import WishTermsEditor from '$lib/components/concierge/WishTermsEditor.svelte';
   import WishPoolCard from '$lib/components/concierge/WishPoolCard.svelte';
   import ShareLink from '$lib/components/share/ShareLink.svelte';
-  import { tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { page } from '$app/state';
 
   /** @type {{ data: { wish: any | null; proposals: any[]; loadOk: boolean; uid?: string; isOwner: boolean; guestOpen?: boolean | null; enrichment?: any; forumMessages?: any[]; missionTemplates?: any[]; external?: any; bell?: { id: string; name: string; count: number }[]; notices?: import('$lib/notices').Notice[] | null; published?: { missions: { name: string; extractedKey: string | null }[]; resources: { name: string; extractedKey: string | null }[] }; gaps?: { label: string; imp: 'must' | 'nice' }[] | null; stages?: import('$lib/sheirut/dealChain').DealStageView[]; partLines?: Record<string, string[]> | null; pool?: import('$lib/server/maagad/wishPool').WishPoolPanel | null; pricing?: import('$lib/server/wish/pricingTrack').WishPricing | null } }} */
   let { data } = $props();
+  onMount(() => void loadMyPic(data.uid));
   provideRikmaCurrency(() => data.wish?.currency);
 
   // The bell's "expand" (docs/inprogress/PLAN_SMART_NOTICES.md) links to #proposal-<id>.
@@ -852,7 +854,7 @@
       const list = row.need.isResource ? resources : missions;
       const item = list[row.need.idx];
       if (!item) throw new Error('row not found');
-      const line = `🔗 ${offer.title} — ${offer.url}`;
+      const line = `🔗 ${offer.title} - ${offer.url}`;
       item.notes = item.notes ? `${item.notes}\n${line}` : line;
       await persistExtraction(missions, resources, $t('concierge.ext_saved_note'));
     } catch (err) {
@@ -2734,7 +2736,7 @@
                               ·
                             {/if}
                             {#if c.price != null}<Money amount={c.price} currency={p.currency} />{/if}
-                            {#if c.note}— {c.note}{/if}
+                            {#if c.note}- {c.note}{/if}
                           </p>
                         {/each}
                       </div>
@@ -3257,7 +3259,7 @@
                       ? 'var(--cg-dim)'
                       : 'var(--cg-goldhi)'};white-space:nowrap"
                   >
-                    {#if line.status === 'open' || line.status === 'taken'}—{:else}<Money amount={line.price} currency={line.currency} />{/if}
+                    {#if line.status === 'open' || line.status === 'taken'}-{:else}<Money amount={line.price} currency={line.currency} />{/if}
                   </div>
                 </div>
               {/each}
@@ -3271,7 +3273,7 @@
               >
               <span
                 style="font-family:'Sababa','Heebo',sans-serif;font-size:28px;color:var(--cg-goldhi)"
-                >{#if planCurrency}<Money amount={grandTotal} currency={planCurrency} />{:else}—{/if}</span
+                >{#if planCurrency}<Money amount={grandTotal} currency={planCurrency} />{:else}-{/if}</span
               >
             </div>
             <!-- The plan against the budget she gave — nothing compared them before (P0). -->

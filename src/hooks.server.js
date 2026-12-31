@@ -581,12 +581,9 @@ async function handleRequest({ event, resolve }) {
 
     return pinTheme(new Response('Redirect', { status: 303, headers }));
   }
-  if (event.url.pathname === '/' && event.locals.tok) {
-    return pinTheme(new Response('Redirect', {
-      status: 303,
-      headers: { Location: '/lev' }
-    }));
-  } else if (event.url.pathname.startsWith('/lev') && !event.locals.tok) {
+  // A signed-in member on `/` is sent to their home by its own load
+  // (routes/+page.server.js, PLAN_ONE_HOME stage 1).
+  if (event.url.pathname.startsWith('/lev') && !event.locals.tok) {
     // A member whose session just expired is not an anonymous visitor: send
     // them to /login with a way back, instead of dumping them on the homepage.
     const back = event.url.pathname.replace(/^\//, '') + event.url.search;

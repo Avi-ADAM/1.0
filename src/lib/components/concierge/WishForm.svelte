@@ -28,6 +28,7 @@
   import LocationPicker from '$lib/components/location/LocationPicker.svelte';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { uPic } from '$lib/stores/uPic.js';
+  import { loadMyPic } from '$lib/stores/myPic.js';
   import { t, locale, isRtl } from '$lib/translations';
 
   /**
@@ -139,6 +140,7 @@
   }
 
   onMount(() => {
+    if (!anon) void loadMyPic(data.uid);
     welcome = !anon && !!data.welcome;
     agentWish = parseWishLink(window.location);
     if (agentWish) {

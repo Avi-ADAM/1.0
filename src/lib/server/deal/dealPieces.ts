@@ -47,7 +47,22 @@ function openLinesOf(res: any): Array<{ kind: LineKind; id: string }> {
   return [...open(product.matanot_recipe_missions?.data, 'mission'), ...open(product.matanot_recipe_resources?.data, 'resource')];
 }
 
-export async function readDealPieces(run: QidRunner, sheirutId: string, viewerId: string, tag = 'deal'): Promise<DealPieces> {
+/**
+ * `run`, asking each question once: what the deal owes and who was paid are both
+ * worked out from qid 397, the slowest read here, and each used to ask for it.
+ */
+function askOnce(run: QidRunner): QidRunner {
+  const asked = new Map<string, ReturnType<QidRunner>>();
+  return (qid, vars) => {
+    const key = `${qid} ${JSON.stringify(vars)}`;
+    let answer = asked.get(key);
+    if (!answer) asked.set(key, (answer = run(qid, vars)));
+    return answer;
+  };
+}
+
+export async function readDealPieces(ask: QidRunner, sheirutId: string, viewerId: string, tag = 'deal'): Promise<DealPieces> {
+  const run = askOnce(ask);
   const warn = (what: string) => (e: unknown) => {
     console.warn(`[${tag}] could not read ${what}:`, e);
     return null;

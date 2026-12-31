@@ -3,7 +3,8 @@
   import { t, isRtl } from '$lib/translations';
   import { isToday } from '$lib/func/uti/isToday.svelte';
   import { lang } from '$lib/stores/lang';
-  import { isChatLoading, nowChatId } from '$lib/stores/pendMisMes';
+  import { page } from '$app/state';
+  import { isChatListFailed, isChatLoading, loadForumList, nowChatId } from '$lib/stores/pendMisMes';
   import Spinner from '$lib/celim/Spinner.svelte';
   import { goto } from '$app/navigation';
   /**
@@ -43,9 +44,14 @@
     <div class="flex justify-center py-6"><Spinner /></div>
   {/if}
 
-  {#if chats.length === 0 && !$isChatLoading}
+  {#if $isChatListFailed}
+    <p class="ls-empty" role="status">
+      <button type="button" class="ls-retry" onclick={() => loadForumList(page.data.uid)}>{$t('common.errorTryAgain')}</button>
+    </p>
+  {:else if chats.length === 0 && !$isChatLoading}
     <p class="ls-empty">{$t('common.chat.empty')}</p>
-  {:else}
+  {/if}
+  {#if chats.length > 0}
     <ul class="ls-list">
       {#each chats as chat (chat.id)}
         {@const last = lastOf(chat)}
@@ -108,6 +114,12 @@
     font-size: 0.875rem;
     line-height: 1.5;
     color: rgb(209 213 219);
+  }
+  .ls-retry {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    text-decoration: underline;
+    cursor: pointer;
   }
   .ls-list {
     display: flex;
