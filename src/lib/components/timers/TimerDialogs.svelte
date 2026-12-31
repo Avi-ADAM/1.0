@@ -29,6 +29,7 @@
   import { page } from '$app/state';
   // The interval list itself — shared with the global editor and the chat card.
   import TimeEditor from './TimeEditor.svelte';
+  import ForgottenTimerNote from './ForgottenTimerNote.svelte';
 
   /**
    * @typedef {Object} Props
@@ -676,6 +677,8 @@
         <p class="dialog-message">
           {dialogEdit == true ? $t('timers.updateHint') : innerText}
         </p>
+        <!-- An end time nobody chose has to be seen before these hours are sent. -->
+        <ForgottenTimerNote {timer} onFix={handleClearTimer} />
         <div class="dialog-buttons">
           <!-- Saving is the everyday action, so it sits on the first screen of
                the menu instead of one level in. On a phone the row only has

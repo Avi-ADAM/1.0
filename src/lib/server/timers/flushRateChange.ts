@@ -156,7 +156,7 @@ export async function flushHoursBeforeRateChange(
     const ownerId = at.users_permissions_user?.data?.id
       ? String(at.users_permissions_user.data.id)
       : null;
-    const reason = (why ?? '').trim() || 'שינוי שווי שעה — סגירת שעות בתעריף הקודם';
+    const reason = (why ?? '').trim() || 'שינוי שווי שעה - סגירת שעות בתעריף הקודם';
 
     // 1. The timer is closed and saved. Its stamp keeps the price of the hours
     //    on it whatever the mission becomes next.

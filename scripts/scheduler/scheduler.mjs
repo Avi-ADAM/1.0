@@ -241,6 +241,22 @@ const JOBS = [
     }
   },
   {
+    name: 'timers',
+    description: 'forgotten timers — ask "still working?" after 8 hours in a row',
+    // $lib/server/timers/forgotten.ts. Only asks and sets the clock; the
+    // timegrama stops the timer when nobody answers. Idempotent: a timer that
+    // was asked about has a clock and is skipped.
+    path: `/api/cron/timers?key=${encodeURIComponent(CRON_SECRET)}`,
+    timeoutMs: num('SCHEDULER_TIMERS_TIMEOUT_SECONDS', 120) * 1000,
+    due(now, state) {
+      if (!CRON_SECRET) return null;
+      const every = num('SCHEDULER_TIMERS_MINUTES', 5) * 60 * 1000;
+      if (!state.lastSuccess) return 'never run on this box';
+      const since = now.getTime() - Date.parse(state.lastSuccess);
+      return since >= every ? `${Math.round(since / 60000)}m since the last run` : null;
+    }
+  },
+  {
     name: 'events',
     description: 'rikma events — reminders, "we started", after mails, moved/cancelled dates, waiting list',
     // PLAN_EVENTS_WEBINARS §5.2 (W3). "We've started" has a 20-minute window

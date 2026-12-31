@@ -34,6 +34,9 @@
     validateInterval,
     type Interval
   } from '$lib/timers/intervals';
+  import { stopMissionTimer } from '$lib/timers/timerControls.js';
+  import { clockOf, wasAutoStopped } from '$lib/timers/forgotten';
+  import ForgottenTimerNote from './ForgottenTimerNote.svelte';
 
   let {
     missionId,
@@ -56,9 +59,10 @@
   } = $props();
 
   // ── The list being edited ────────────────────────────────────────────────
-  // Seeded from the caller and re-seeded only when the editor is pointed at a
-  // different timer. Re-seeding on every prop change would yank a row out from
-  // under someone mid-edit every time the socket refreshed the store.
+  // Seeded from the caller. While a row is being edited only a different timer
+  // re-seeds it — a socket refresh would yank the row out from under the member.
+  // Otherwise the list follows the store: a timer that stopped by itself while
+  // the editor was open must not be written back as still running.
   let rows = $state<Interval[]>([]);
   let seededFor = $state<string | null>(null);
 
@@ -70,6 +74,11 @@
         rows = sortIntervals(incoming);
         seededFor = id;
         editingIdx = -1;
+      } else if (editingIdx === -1 && !saving) {
+        const next = sortIntervals(incoming);
+        if (JSON.stringify(toPersistable(next)) === JSON.stringify(toPersistable(rows))) return;
+        rows = next;
+        confirmDeleteIdx = -1;
       }
     });
   });
@@ -83,6 +92,9 @@
   let confirmDeleteIdx = $state(-1);
 
   const total = $derived(totalHours(rows));
+  /** The live store row — absent when the editor was opened from a chat card alone. */
+  const entry = $derived($timersStore.find((x: any) => String(x.mId) === String(missionId)) ?? null);
+  const clock = $derived(clockOf(entry?.attributes?.activeTimer?.data?.attributes));
   const dateLocale = $derived($locale === 'he' ? 'he-IL' : $locale || 'en');
 
   function toInput(iso: string) {
@@ -94,7 +106,7 @@
 
   function display(iso: string) {
     const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return '—';
+    if (Number.isNaN(d.getTime())) return '-';
     return d.toLocaleString(dateLocale, {
       day: '2-digit',
       month: '2-digit',
@@ -114,6 +126,31 @@
     lockTimerForEdit(missionId);
   }
 
+  /**
+   * "I finished a while ago": stop the timer and go straight to its end time.
+   * After a timer stopped by itself there is nothing to stop, only to correct.
+   */
+  async function fixEnd() {
+    errorKey = '';
+    if (rows.some(isRunning)) {
+      if (!entry || saving) return;
+      saving = true;
+      try {
+        if (!(await stopMissionTimer(entry, page.data?.uid ?? ''))) {
+          errorKey = 'editorError';
+          return;
+        }
+        rows = sortIntervals(entry?.attributes?.activeTimer?.data?.attributes?.timers ?? []);
+      } finally {
+        saving = false;
+      }
+      startEdit(rows.length - 1);
+      return;
+    }
+    const i = rows.findIndex((r) => wasAutoStopped(r, clock));
+    if (i > -1) startEdit(i);
+  }
+
   function cancelEdit() {
     // A row added but never saved leaves nothing behind.
     if (editingIdx > -1 && rows[editingIdx]?.isNew) {
@@ -124,8 +161,21 @@
     unlockTimerForEdit(missionId, { refresh: true });
   }
 
+  /**
+   * A row still open here may have been closed since, while another row was being
+   * edited: an editor left open all night outlives the timer it was opened on.
+   */
+  function withStoredEnds(list: Interval[]): Interval[] {
+    const stored: Interval[] = entry?.attributes?.activeTimer?.data?.attributes?.timers ?? [];
+    const at = (iso: string) => new Date(iso).getTime();
+    return list.map((r) =>
+      isRunning(r) ? { ...r, stop: stored.find((s) => s.stop && at(s.start) === at(r.start))?.stop ?? r.stop } : r
+    );
+  }
+
   /** Writes the whole list; returns true when the server took it. */
-  async function persist(next: Interval[]): Promise<boolean> {
+  async function persist(list: Interval[]): Promise<boolean> {
+    const next = withStoredEnds(list);
     saving = true;
     try {
       const result = await updateTimer(
@@ -240,6 +290,10 @@
 
   <p class="te-hint">{$t('timers.editorHint')}</p>
 
+  {#if editingIdx === -1}
+    <ForgottenTimerNote timer={entry} onFix={fixEnd} />
+  {/if}
+
   {#if rows.length === 0}
     <p class="te-empty">{$t('timers.editorEmpty')}</p>
   {:else}
@@ -281,7 +335,13 @@
 
             <div class="te-row-actions">
               {#if running}
-                <span class="te-running-note">{$t('timers.editorRunningNote')}</span>
+                {#if entry}
+                  <button type="button" class="te-btn te-ghost" onclick={fixEnd} disabled={saving}>
+                    {$t('timers.editorStopToFix')}
+                  </button>
+                {:else}
+                  <span class="te-running-note">{$t('timers.editorRunningNote')}</span>
+                {/if}
               {:else if confirmDeleteIdx === i}
                 <span class="te-confirm">{$t('timers.editorDeleteConfirm')}</span>
                 <button type="button" class="te-btn te-danger" onclick={() => deleteRow(i)} disabled={saving}>
@@ -295,7 +355,7 @@
                   type="button"
                   class="te-icon"
                   onclick={() => startEdit(i)}
-                  aria-label="{$t('timers.editorEdit')} — {display(row.start)}"
+                  aria-label="{$t('timers.editorEdit')} - {display(row.start)}"
                   title={$t('timers.editorEdit')}
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -306,7 +366,7 @@
                   type="button"
                   class="te-icon te-icon-danger"
                   onclick={() => (confirmDeleteIdx = i)}
-                  aria-label="{$t('timers.editorDelete')} — {display(row.start)}"
+                  aria-label="{$t('timers.editorDelete')} - {display(row.start)}"
                   title={$t('timers.editorDelete')}
                 >
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">

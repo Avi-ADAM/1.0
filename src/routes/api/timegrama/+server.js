@@ -42,6 +42,9 @@ import { projectIdsOf } from '$lib/realtime/scopes';
 import { tellMatured } from '$lib/server/notifications/matured';
 import { rosterClosed } from '$lib/server/notifications/maturedNotices';
 import { remindAct } from '$lib/server/fulfillment/reminder';
+import { matureTimerClock } from '$lib/server/timers/forgotten';
+import { forgottenTimerReach } from '$lib/server/timers/forgottenReach';
+import { execFromAdmin } from '$lib/server/archive/exec.js';
 // Server-only secret — never exposed to the client bundle (no VITE_ prefix).
 import { env } from '$env/dynamic/private';
 
@@ -76,7 +79,10 @@ const HANDLED_KINDS = new Set([
   'haluka',
   // A reminder before an automatic act is due (PLAN_SHOP_OPERATIONS A2,
   // $lib/server/fulfillment/reminder.ts). A reminder, not a consent clock.
-  'act'
+  'act',
+  // A timer that ran for hours and nobody answered "still working?"
+  // ($lib/server/timers/forgotten.ts). The member's own clock, not a consent one.
+  'timer'
 ]);
 
 /**
@@ -140,7 +146,7 @@ async function markDone(taid, why) {
       `mutation { updateTimegrama(id: ${taid}, data: { done: true }) { data { id } } }`,
       env.ADMINMONTHER
     );
-    console.log(`[timegrama] closed #${taid} — ${why}`);
+    console.log(`[timegrama] closed #${taid} - ${why}`);
   } catch (e) {
     console.error(`[timegrama] failed to close #${taid} (${why}):`, e);
   }
@@ -258,6 +264,17 @@ async function x(id, kind, taid, fetch, scopes = []) {
     // The terms of a wish proposal nobody answered within the wish's pace: the version on
     // the table is approved for the side that stayed silent (C-9).
     await WishProposal(id, taid, fetch);
+  } else if (kind == 'timer') {
+    try {
+      const outcome = await matureTimerClock(
+        { exec: execFromAdmin(SendToAdmin, env.ADMINMONTHER), ...forgottenTimerReach(fetch) },
+        String(id)
+      );
+      // `moved`: the date was pushed since this run read it. A later run picks it up.
+      if (outcome !== 'moved') await markDone(taid, `forgotten timer: ${outcome}`);
+    } catch (e) {
+      console.error(`[timegrama] forgotten timer #${id} failed - left for the next run:`, e);
+    }
   } else if (kind == 'act') {
     // Two clocks ride on the act relation. A done report its validator left
     // unanswered is validated by silence (PLAN_AGENT_WORK AW1); an automatic act
@@ -274,7 +291,7 @@ async function x(id, kind, taid, fetch, scopes = []) {
         tell: (notices) => tellMatured(notices, fetch)
       });
       if (validation === 'failed') {
-        console.error(`[timegrama] act validation #${id} failed — left for the next run`);
+        console.error(`[timegrama] act validation #${id} failed - left for the next run`);
         return;
       }
       if (validation !== 'reminder') {
@@ -326,7 +343,7 @@ export async function GET({ fetch }) {
     // queue the old way and mature without publishing.
     let res = await SendToAdmin(queryWith(relationSelection), env.ADMINMONTHER);
     if (res?.errors?.length || !res?.data?.timegramas) {
-      console.warn('[timegrama] queue read with rikmas refused — falling back:', res?.errors?.[0]?.message);
+      console.warn('[timegrama] queue read with rikmas refused - falling back:', res?.errors?.[0]?.message);
       res = await SendToAdmin(queryWith((f) => `${f}{data{id}}`), env.ADMINMONTHER);
     }
     const all = res?.data?.timegramas?.data ?? [];
@@ -407,7 +424,7 @@ export async function GET({ fetch }) {
   }
 
   console.log(
-    `[timegrama] run ${d.toISOString()} — seen ${stats.seen}, ran ${stats.ran}, ` +
+    `[timegrama] run ${d.toISOString()} - seen ${stats.seen}, ran ${stats.ran}, ` +
       `scheduled ${stats.scheduled}, already held ${stats.held}, closed ${stats.closed}, ` +
       `awaiting handler ${stats.waiting}`
   );

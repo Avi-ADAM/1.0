@@ -60,7 +60,7 @@
     /** @type {Map<string, { name: string, rows: any[] }>} */
     const byProject = new Map();
     for (const row of visible) {
-      const key = String(row.projectId ?? row.projectName ?? '—');
+      const key = String(row.projectId ?? row.projectName ?? '-');
       if (!byProject.has(key)) {
         byProject.set(key, { name: row.projectName || '', rows: [] });
       }

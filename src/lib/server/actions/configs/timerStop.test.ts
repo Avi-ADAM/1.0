@@ -57,6 +57,23 @@ describe('timerStop', () => {
     expect(res.data.updateTimer.data).toBe(stored);
   });
 
+  it('keeps the end the server gave a forgotten timer, against a tab that slept through it', async () => {
+    const stored = {
+      id: '700',
+      attributes: { saved: null, isActive: false, timers: [{ start: '2026-08-20T10:00:00.000Z', stop: '2026-08-20T12:00:00.000Z' }] },
+    };
+    runMock.mockResolvedValue({ timer: { data: stored } });
+    const res = await handler(params, context, { strapi: { execute } });
+    expect(execute).not.toHaveBeenCalled();
+    expect(res.data.updateTimer.data).toBe(stored);
+  });
+
+  it('stops a stretch the server does not have closed, even right after its start', async () => {
+    runMock.mockResolvedValue({ timer: { data: { id: '700', attributes: { saved: null, isActive: false, timers: [] } } } });
+    await handler(params, context, { strapi: { execute } });
+    expect(execute).toHaveBeenCalledTimes(1);
+  });
+
   it('stops an unsaved timer as before', async () => {
     runMock.mockResolvedValue({ timer: { data: { id: '700', attributes: { saved: false, isActive: true } } } });
     await handler(params, context, { strapi: { execute } });

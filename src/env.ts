@@ -69,6 +69,8 @@ const PRIVATE = [
   'REPORT_AI_DAILY', 'REPORT_AI_KEY', 'REPORT_AI_MODEL',
   // PUBLISH_SCAN=off: what is published is not checked, only what is reported (PLAN_PUBLISH_SCAN)
   'PUBLISH_SCAN',
+  // FORGOTTEN_TIMERS=off: a timer left running is neither asked about nor stopped ($lib/timers/forgotten)
+  'FORGOTTEN_TIMERS',
   // Feature switches and downloads
   'ANDROID_DOWNLOAD_URL', 'CONTENT_REPORTS', 'COVER_FIRST', 'DESKTOP_RELEASE_MANIFEST_URL', 'GROUP_BUYERS', 'MISSION_HEADCOUNT', 'RESOURCE_BOOKINGS',
   'SHIFTS', 'WORLDWIDE_AGREEMENT'

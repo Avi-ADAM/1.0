@@ -416,7 +416,7 @@ const STIPEND_DECISION_FIELDS = `
                         attributes {
                           status paidTotal scope
                           # Which work is being funded, and what that work is
-                          # worth — a voter cannot judge a stipend without it
+                          # worth - a voter cannot judge a stipend without it
                           # (hoursassigned × perhour is the mission's market
                           # value, the same M×H the equity math uses).
                           mesimabetahaliches(pagination: { limit: 20 }) {
@@ -792,6 +792,7 @@ const qids_base = {
               acts{data{id attributes{shem myIshur link hashivut valiIshur des dateF dateS status naasa}}}
                activeTimer{data{id
                 attributes{start totalHours rate timers{start stop} acts{data{id}} isActive saved saveText saveLinks
+                timegrama{data{id attributes{date done}}}
                 saveFiles{data{id attributes{url name mime size}}}}}}
                 project{data{id attributes{projectName profilePic{data{attributes{formats url}}}}}} }}}
             }
@@ -1283,7 +1284,7 @@ const qids_base = {
       attributes {
         name
         # saveTimer files this month's share onto the counter, so it has to read
-        # the counter it is adding to — without it the bot's save reset the
+        # the counter it is adding to - without it the bot's save reset the
         # mission's monthly hours to just the session that was being saved.
         howmanyhoursalready
          users_permissions_user{data{id}}
@@ -2295,7 +2296,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           profilePic { data { attributes { url formats } } }
           # dates = the mission's end date; a guest on the public page does not see an opening past it (PLAN_CONVERSION_FUNNEL C4.4).
           open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }) { data { id attributes { name dates } } }
-          # ne:true, not eq:false — OpenMashaabim.archived is nullable (same filter as the moach open board).
+          # ne:true, not eq:false - OpenMashaabim.archived is nullable (same filter as the moach open board).
           open_mashaabims(filters: { and: [{ archived: { ne: true } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 60 }) { data { id attributes { name } } }
         }
       }
@@ -2373,7 +2374,7 @@ mutation UpdateProjectProfilePic($projectId: ID!, $imageId: ID!) {
           stipendMode
           stipendFunder { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
           # "2 of 4 joined" for the candidate deciding whether to apply
-          # (PLAN_SHIFTS §2.6). Seat state only — no user relation, because
+          # (PLAN_SHIFTS §2.6). Seat state only - no user relation, because
           # a guest reads this page with the service token.
           howMeny
           isshift
@@ -5928,7 +5929,7 @@ ${PROMO_DECISION_FIELDS}
                       data {
                         id
                         attributes {
-                          # The opening message only — the earliest (askOpening).
+                          # The opening message only - the earliest (askOpening).
                           messages(sort: "createdAt:asc", pagination: { limit: 1 }) {
                             data { id attributes { content createdAt users_permissions_user { data { id } } } }
                           }
@@ -6192,7 +6193,7 @@ ${PROMO_DECISION_FIELDS}
                     }
                     missname
                     noofhours
-                    # the value these hours are filed at — stamped when they were
+                    # the value these hours are filed at - stamped when they were
                     # worked, so it can differ from the mission's value today
                     perhour
                     why
@@ -6210,7 +6211,7 @@ ${PROMO_DECISION_FIELDS}
                     # A timer save carries its evidence on the timer itself:
                     # \`saveFiles\` is copied onto \`what\` above so the card can
                     # show it without a second hop, but \`saveLinks\` has no
-                    # column on Finiapruval — the approval reads it through the
+                    # column on Finiapruval - the approval reads it through the
                     # timer it was opened from.
                     timer {
                       data {
@@ -8522,7 +8523,7 @@ ${PROMO_DECISION_FIELDS}
           open_mission { data { id } }
           covered_missions { id extracted_mission_idx hours price }
           covered_resources { id extracted_resource_idx quantity price }
-          # The signatures on the versions of this proposal — the negotiation
+          # The signatures on the versions of this proposal - the negotiation
           # (src/lib/wish/proposalRounds.ts).
           ratson_willingness_entry {
             id
@@ -8893,7 +8894,7 @@ ${PROMO_DECISION_FIELDS}
           project { data { id attributes { currencyCode } } }
           covered_missions { id extracted_mission_idx hours price }
           covered_resources { id extracted_resource_idx quantity price }
-          # The signatures on the versions of this proposal — whose move it is
+          # The signatures on the versions of this proposal - whose move it is
           # (src/lib/wish/proposalRounds.ts).
           ratson_willingness_entry {
             id
@@ -11112,7 +11113,7 @@ export const moachQids = {
               attributes {
                 lifecycle
                 name descrip kindOf price easy hm spnot linkto sqadualed sqadualedf
-                # Standing offers to bring it — the board lists them on the card.
+                # Standing offers to bring it - the board lists them on the card.
                 askms(filters: { archived: { eq: false } }) { data { id attributes { createdAt isSelfProposal users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew profilePic { data { attributes { url } } } } } } } } }
               }
             }
@@ -11328,7 +11329,7 @@ export const moachQids = {
             data { id attributes { missname noofhours isTimerSave iskvua month timer { data { id } } vots { what order users_permissions_user { data { id } } } users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } } } }
           }
           # A mission offered to one named member (isRishon) is created archived so
-          # nobody else can take it — but its ask is still a vote of the rikma.
+          # nobody else can take it - but its ask is still a vote of the rikma.
           open_missions(filters: { and: [ { or: [ { archived: { eq: false } }, { isRishon: { eq: true } } ] }, ${NOT_ARCHIVED} ] }) {
             data {
               id
@@ -12185,7 +12186,7 @@ export const moachQids = {
     id
     attributes {
       subject
-      # A task's thread (PLAN_AGENT_WORK AW1): who a message there is for —
+      # A task's thread (PLAN_AGENT_WORK AW1): who a message there is for -
       # its doer and its validator, not the whole rikma (chat.ts).
       acts(pagination: { limit: 1 }) { data { id attributes { my { data { id } } vali { data { id } } } } }
       spec
@@ -13681,7 +13682,7 @@ export const qids = {
                     }
                     missname
                     noofhours
-                    # the value these hours are filed at — stamped when they were
+                    # the value these hours are filed at - stamped when they were
                     # worked, so it can differ from the mission's value today
                     perhour
                     why
@@ -13699,7 +13700,7 @@ export const qids = {
                     # A timer save carries its evidence on the timer itself:
                     # \`saveFiles\` is copied onto \`what\` above so the card can
                     # show it without a second hop, but \`saveLinks\` has no
-                    # column on Finiapruval — the approval reads it through the
+                    # column on Finiapruval - the approval reads it through the
                     # timer it was opened from.
                     timer {
                       data {
@@ -15811,7 +15812,7 @@ ${PROMO_DECISION_FIELDS}
           }
           open_mashaabims(
             filters: { and: [
-              # ne:true, not eq:false — OpenMashaabim.archived is nullable, and a
+              # ne:true, not eq:false - OpenMashaabim.archived is nullable, and a
               # bare eq would drop every legacy NULL row exactly the way a bare
               # lifecycle ne does. Same filter the moach open board uses.
               { archived: { ne: true } },
@@ -16006,7 +16007,7 @@ ${PROMO_DECISION_FIELDS}
         profilePic { data { attributes { url formats } } }
         location { lat lng radius location_hint location_mode }
         user_1s(pagination: { limit: 100 }) { data { id } }
-        # The first few partners' pictures — the cells of the rikma's drawing on
+        # The first few partners' pictures - the cells of the rikma's drawing on
         # the personal theme's directory. Pictures only, no names.
         members: user_1s(pagination: { limit: 6 }) { data { id attributes { profilePic { data { attributes { url formats } } } } } }
         # updatedAt on the openings and products: the directory sorts by the
@@ -17753,7 +17754,7 @@ ${PROMO_DECISION_FIELDS}
           project { data { id attributes { projectName } } }
           mashaabim { data { id } }
           declinedsps { data { id } }
-          # The requested window — the date gate in matching/engine.ts
+          # The requested window - the date gate in matching/engine.ts
           # (PLAN_RESOURCE_CALENDAR §7) compares it against each holder's
           # own sdate..fdate. Without it, matching had no time dimension.
           sqadualed

@@ -26,6 +26,7 @@ import { timerStartConfig } from './timerStart.js';
 import { timerStopConfig } from './timerStop.js';
 import { timerSaveConfig } from './timerSave.js';
 import { timerLogUpdateConfig } from './timerLogUpdate.js';
+import { timerKeepRunningConfig } from './timerKeepRunning.js';
 import { approveSheirutpendConfig } from './approveSheirutpend.js';
 import { rejectSheirutpendConfig } from './rejectSheirutpend.js';
 import { addVoteConfig } from './addVote.js';
@@ -351,6 +352,7 @@ export function registerAllActions(): void {
   registerAction(timerStopConfig);
   registerAction(timerSaveConfig);
   registerAction(timerLogUpdateConfig);
+  registerAction(timerKeepRunningConfig);
 
   // Sheirutpend actions
   registerAction(approveSheirutpendConfig);
@@ -817,6 +819,7 @@ export {
   timerStopConfig,
   timerSaveConfig,
   timerLogUpdateConfig,
+  timerKeepRunningConfig,
   approveSheirutpendConfig,
   rejectSheirutpendConfig,
   addVoteConfig,

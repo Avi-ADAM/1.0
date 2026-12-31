@@ -12,6 +12,7 @@ until this existed both ran only when somebody remembered to call them:
 | `shifts` | `GET /api/cron/shifts` | every hour | materializes shifts, opens declaration cycles, publishes drafts, closes rosters — answers `skipped` while `SHIFTS=off` |
 | `promotions` | `GET /api/cron/promotions` | every 15 minutes | starts scheduled promotions, ends them on time or cap, lifts a 24h pause |
 | `availability` | `GET /api/cron/availability` | every 5 minutes | switches off meeting availability past its `availableUntil` (1h by default, up to 20h) and tells the member |
+| `timers` | `GET /api/cron/timers` | every 5 minutes | a timer running 8 hours in a row: asks its member "still working?"; with no answer the `timegrama` stops it 2 hours later. Off: `FORGOTTEN_TIMERS=off`. Needs `CRON_SECRET` (fails closed) |
 | `events` | `GET /api/cron/events` | every 5 minutes | rikma events: reminders (tomorrow, in an hour, we've started), thanks / you-missed-it after (marks no-shows), moved and cancelled dates, waiting list → seat, new date → who asked. Needs `CRON_SECRET` (fails closed) |
 | `orders` | `GET /api/cron/orders` | every hour | cancels arranged-payment orders still `pendingPayment` past their `expiresAt` |
 | `signup-nudge` | `GET /api/cron/signup-nudge` | every hour | one thank-you mail, with a signed link to continue, to whoever signed on the way into the site and stopped before an account. Reports only until `SIGNUP_NUDGE_SEND=true`. Needs `CRON_SECRET` (fails closed) |
@@ -101,7 +102,7 @@ node scheduler.mjs --run monthi --dry
 ```
 
 `--dry` is dry for every job. `monthi` and `translate-backfill` run against
-`?dry=1`; `timegrama`, `maagad`, `shifts`, `assistant-cleanup`, `reports` and `growth-active` have no preview mode, so they are logged and
+`?dry=1`; `timegrama`, `maagad`, `shifts`, `assistant-cleanup`, `timers`, `reports` and `growth-active` have no preview mode, so they are logged and
 **not called** rather than quietly matured for real. And a dry run never marks a month closed, so previewing
 the close cannot make the real one skip itself.
 
@@ -125,6 +126,7 @@ Environment variables win over the `.env` file; the `.env` file is found at
 | `SCHEDULER_SHIFTS_MINUTES` | `60` | shift-engine interval |
 | `SCHEDULER_PROMOTIONS_MINUTES` | `15` | promotion-clock interval |
 | `SCHEDULER_AVAILABILITY_MINUTES` | `5` | availability auto-off interval |
+| `SCHEDULER_TIMERS_MINUTES` | `5` | forgotten-timer check interval |
 | `SCHEDULER_EVENTS_MINUTES` | `5` | events reminder clock interval |
 | `SCHEDULER_ORDERS_MINUTES` | `60` | order-expiry interval |
 | `SCHEDULER_ASSISTANT_CLEANUP_HOUR` | `6` | earliest the signup cleanup may run |

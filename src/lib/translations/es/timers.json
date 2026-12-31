@@ -30,7 +30,7 @@
   "editorHint": "Cada fila es un intervalo de trabajo. Corrige las horas, borra un intervalo o añade uno que no se registró.",
   "editorTotal": "Total en el temporizador",
   "editorRunning": "En marcha ahora",
-  "editorRunningNote": "Este intervalo sigue en marcha — detén el temporizador para editarlo.",
+  "editorRunningNote": "Este intervalo sigue en marcha - detén el temporizador para editarlo.",
   "editorEmpty": "Aún no hay intervalos. Puedes añadir uno manualmente.",
   "editorAdd": "Añadir intervalo",
   "editorDelete": "Borrar intervalo",
@@ -45,7 +45,7 @@
   "editorEndBeforeStart": "La hora de fin debe ser posterior a la de inicio",
   "editorFuture": "No puedes registrar tiempo que aún no ha ocurrido",
   "editorOverlap": "Este intervalo se solapa con otro de la misma misión",
-  "editorTooLong": "Un intervalo de más de 24 horas — revisa las fechas",
+  "editorTooLong": "Un intervalo de más de 24 horas - revisa las fechas",
   "editorError": "No se pudo actualizar",
   "editorUnsavedHint": "Este tiempo todavía no se ha enviado a la rikma para su aprobación.",
   "editorOpenFull": "Abrir el editor de tiempos",
@@ -117,5 +117,14 @@
   "saving": "Guardando…",
   "sessionsByRate": "Por valor por hora",
   "sessionsRateChanged": "El valor por hora de esta misión cambió a mitad de camino: cada fila indica el valor al que cuentan sus horas.",
-  "sessionsAtRate": "horas a"
+  "sessionsAtRate": "horas a",
+  "editorStopToFix": "Detener y corregir la hora de fin",
+  "forgottenAsk": "Este temporizador lleva {{hours}} horas seguidas en marcha. ¿Sigues trabajando? Si no respondes, se detendrá solo: {{time}}.",
+  "forgottenKeep": "Sigo trabajando",
+  "forgottenFinished": "Terminé antes",
+  "forgottenKept": "El temporizador sigue en marcha. Volveremos a preguntar en {{count}} horas.",
+  "forgottenGone": "Este temporizador ya se detuvo.",
+  "forgottenError": "No pudimos actualizar el temporizador. Inténtalo de nuevo.",
+  "forgottenStopped": "El temporizador se detuvo automáticamente tras {{hours}} horas seguidas. Si terminaste antes, corrige la hora de fin antes de guardar.",
+  "forgottenFixEnd": "Corregir la hora de fin"
 }

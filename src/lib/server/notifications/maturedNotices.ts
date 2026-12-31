@@ -21,6 +21,7 @@ import { questionDecidedWords, type DecidedQuestion } from './questionDecided';
 import { moneyTextFor } from '$lib/server/money/notifyMoney';
 import { restimeLabel } from '$lib/server/actions/configs/actionUtils.js';
 import type { CurrencyCode } from '$lib/money/currencies.js';
+import { GRACE_H } from '$lib/timers/forgotten.js';
 
 type Id = string | number | null | undefined;
 const L = (he: string, en: string, ar: string): LanguageStrings => ({ he, en, ar });
@@ -68,9 +69,9 @@ export function pendmOfferedToAssignee(p: { projectId: Id; name: string; assigne
       to: { userIds: [p.assigneeId] },
       title: L(`הרקמה מציעה לך את המשימה "${p.name}"`, `The rikma offers you the mission "${p.name}"`, `الريكما تعرض عليك المهمة «${p.name}»`),
       body: L(
-        'ההצעה אושרה ברקמה, ועכשיו התשובה שלך: לאשר, לדון או להציע תנאים אחרים. המשימה לא תירשם על שמך בלי הסכמה שלך — בלי תגובה בזמן התגובה של הרקמה, היא חוזרת לרקמה.',
-        "The rikma approved it, and now it is your answer: approve, discuss, or propose other terms. It will not be registered in your name without your yes — with no answer within the rikma's response time, it goes back to the rikma.",
-        'وافقت الريكما على الاقتراح، والآن دورك: الموافقة أو النقاش أو اقتراح شروط أخرى. لن تُسجَّل المهمة باسمك دون موافقتك — وإن لم تردّ خلال وقت الاستجابة تعود إلى الريكما.'
+        'ההצעה אושרה ברקמה, ועכשיו התשובה שלך: לאשר, לדון או להציע תנאים אחרים. המשימה לא תירשם על שמך בלי הסכמה שלך - בלי תגובה בזמן התגובה של הרקמה, היא חוזרת לרקמה.',
+        "The rikma approved it, and now it is your answer: approve, discuss, or propose other terms. It will not be registered in your name without your yes - with no answer within the rikma's response time, it goes back to the rikma.",
+        'وافقت الريكما على الاقتراح، والآن دورك: الموافقة أو النقاش أو اقتراح شروط أخرى. لن تُسجَّل المهمة باسمك دون موافقتك - وإن لم تردّ خلال وقت الاستجابة تعود إلى الريكما.'
       ),
       url: levOf(p.projectId)
     }
@@ -322,9 +323,9 @@ export function objectChangeApplied(p: {
       to: { userIds: [p.endedMemberId] },
       title: L('החברות שלך ברקמה הסתיימה', 'Your membership in the rikma ended', 'انتهت عضويتك في الريكما'),
       body: L(
-        `"${p.decisionName}" אושרה בשתיקה, וזו הייתה ההתחייבות האחרונה שלך ברקמה — ולכן החברות בה הסתיימה, כפי שנאמר בהצעה.`,
-        `"${p.decisionName}" was approved by silence, and it was your last commitment in the rikma — so your membership ended, as the proposal said it would.`,
-        `تمت الموافقة على «${p.decisionName}» بالصمت، وكان آخر التزام لك في الريكما — لذلك انتهت عضويتك كما ذُكر في الاقتراح.`
+        `"${p.decisionName}" אושרה בשתיקה, וזו הייתה ההתחייבות האחרונה שלך ברקמה - ולכן החברות בה הסתיימה, כפי שנאמר בהצעה.`,
+        `"${p.decisionName}" was approved by silence, and it was your last commitment in the rikma - so your membership ended, as the proposal said it would.`,
+        `تمت الموافقة على «${p.decisionName}» بالصمت، وكان آخر التزام لك في الريكما - لذلك انتهت عضويتك كما ذُكر في الاقتراح.`
       ),
       url: '/lev'
     });
@@ -340,9 +341,9 @@ export function decisionAwaitsCustomer(p: { projectId: Id; decisionName: string;
     to: { userIds: p.clientIds },
     title: L('גרסה חדשה מחכה לחתימה שלך', 'A new version waits for your signature', 'نسخة جديدة بانتظار توقيعك'),
     body: L(
-      `הרקמה לא התנגדה ל"${p.decisionName}" בזמן התגובה, אבל זה משנה חלק בעסקה שלך — ולכן זה ייכנס לתוקף רק אחרי החתימה שלך. אפשר גם לדון או להציע גרסה אחרת.`,
-      `The rikma raised no objection to "${p.decisionName}" in time, but it changes a part of your deal — so it takes effect only once you sign. You can also discuss it or propose another version.`,
-      `لم تعترض الريكما على «${p.decisionName}» في الوقت المحدد، لكنه يغيّر جزءًا من صفقتك — لذلك لن يسري إلا بعد توقيعك. يمكنك أيضًا النقاش أو اقتراح نسخة أخرى.`
+      `הרקמה לא התנגדה ל"${p.decisionName}" בזמן התגובה, אבל זה משנה חלק בעסקה שלך - ולכן זה ייכנס לתוקף רק אחרי החתימה שלך. אפשר גם לדון או להציע גרסה אחרת.`,
+      `The rikma raised no objection to "${p.decisionName}" in time, but it changes a part of your deal - so it takes effect only once you sign. You can also discuss it or propose another version.`,
+      `لم تعترض الريكما على «${p.decisionName}» في الوقت المحدد، لكنه يغيّر جزءًا من صفقتك - لذلك لن يسري إلا بعد توقيعك. يمكنك أيضًا النقاش أو اقتراح نسخة أخرى.`
     ),
     url: '/deals'
   };
@@ -372,9 +373,9 @@ export function stipendAwaitsFunder(p: { projectId: Id; decisionName: string; fu
     to: { userIds: [p.funderId] },
     title: L('המלגה מחכה לחתימה שלך', 'The stipend waits for your signature', 'المنحة بانتظار توقيعك'),
     body: L(
-      `הרקמה לא התנגדה ל"${p.decisionName}" בזמן התגובה, אבל המימון יוצא ממך — ולכן הוא ייכנס לתוקף רק אחרי החתימה שלך. אפשר גם להציע תנאים אחרים.`,
-      `The rikma raised no objection to "${p.decisionName}" in time, but the funding comes from you — so it takes effect only once you sign. You can also propose other terms.`,
-      `لم تعترض الريكما على «${p.decisionName}» في الوقت المحدد، لكن التمويل منك — لذلك لن يسري إلا بعد توقيعك. يمكنك أيضًا اقتراح شروط أخرى.`
+      `הרקמה לא התנגדה ל"${p.decisionName}" בזמן התגובה, אבל המימון יוצא ממך - ולכן הוא ייכנס לתוקף רק אחרי החתימה שלך. אפשר גם להציע תנאים אחרים.`,
+      `The rikma raised no objection to "${p.decisionName}" in time, but the funding comes from you - so it takes effect only once you sign. You can also propose other terms.`,
+      `لم تعترض الريكما على «${p.decisionName}» في الوقت المحدد، لكن التمويل منك - لذلك لن يسري إلا بعد توقيعك. يمكنك أيضًا اقتراح شروط أخرى.`
     ),
     url: moach(p.projectId, 'stipend')
   };
@@ -496,14 +497,14 @@ export function scheduledSplitRan(p: { projectId: Id; transfers: number }): Matu
     body:
       p.transfers > 0
         ? L(
-            'הרקמה הסכימה מראש מתי מחלקים, ולכן החלוקה נכנסה לתוקף. אם יש העברה שעליך לעשות או לקבל — היא מחכה לאישורך בלב.',
+            'הרקמה הסכימה מראש מתי מחלקים, ולכן החלוקה נכנסה לתוקף. אם יש העברה שעליך לעשות או לקבל - היא מחכה לאישורך בלב.',
             'The rikma agreed in advance when to split, so the split took effect. If you have a transfer to make or receive, it is waiting for you in your heart.',
             'اتفقت الريكما مسبقًا على موعد التقسيم، لذلك أصبح التقسيم ساريًا. إن كان لديك تحويل لتقوم به أو تستلمه، فهو بانتظارك في القلب.'
           )
         : L(
-            'הרקמה הסכימה מראש מתי מחלקים, ולכן החלוקה נכנסה לתוקף. כל אחד כבר מחזיק את חלקו — אין העברות.',
-            'The rikma agreed in advance when to split, so the split took effect. Everyone already holds their share — no transfers.',
-            'اتفقت الريكما مسبقًا على موعد التقسيم، لذلك أصبح التقسيم ساريًا. كلٌّ يحتفظ بحصته — لا تحويلات.'
+            'הרקמה הסכימה מראש מתי מחלקים, ולכן החלוקה נכנסה לתוקף. כל אחד כבר מחזיק את חלקו - אין העברות.',
+            'The rikma agreed in advance when to split, so the split took effect. Everyone already holds their share - no transfers.',
+            'اتفقت الريكما مسبقًا على موعد التقسيم، لذلك أصبح التقسيم ساريًا. كلٌّ يحتفظ بحصته - لا تحويلات.'
           ),
     url: moach(p.projectId, 'split')
   };
@@ -615,14 +616,14 @@ export function askwantApproved(p: { requesterId: Id; name?: string | null; unan
       : L('הבקשה שלך לקבל את השירות התקבלה', 'Your request to receive the service was accepted', 'قُبل طلبك للحصول على الخدمة'),
     body: p.unanimous
       ? L(
-          'כל החברים ברקמה אישרו, והבקשה נכנסה לתוקף — נרשמת לשירות.',
-          'Every member of the rikma approved, and the request took effect — you are signed up for the service.',
-          'وافق جميع أعضاء الريكما، وأصبح الطلب ساريًا — أنت مسجّل في الخدمة.'
+          'כל החברים ברקמה אישרו, והבקשה נכנסה לתוקף - נרשמת לשירות.',
+          'Every member of the rikma approved, and the request took effect - you are signed up for the service.',
+          'وافق جميع أعضاء الريكما، وأصبح الطلب ساريًا - أنت مسجّل في الخدمة.'
         )
       : L(
-          'הרקמה אישרה, ובלי התנגדות בזמן התגובה הבקשה נכנסה לתוקף — נרשמת לשירות.',
-          'The rikma approved, and with no objection in time the request took effect — you are signed up for the service.',
-          'وافقت الريكما، ودون اعتراض في الوقت المحدد أصبح الطلب ساريًا — أنت مسجّل في الخدمة.'
+          'הרקמה אישרה, ובלי התנגדות בזמן התגובה הבקשה נכנסה לתוקף - נרשמת לשירות.',
+          'The rikma approved, and with no objection in time the request took effect - you are signed up for the service.',
+          'وافقت الريكما، ودون اعتراض في الوقت المحدد أصبح الطلب ساريًا - أنت مسجّل في الخدمة.'
         ),
     url: '/deals'
   };
@@ -676,7 +677,7 @@ export function stipendPaymentConfirmed(p: {
       to: { userIds: [p.recipientId] },
       title: L('המלגה אושרה מעצמה', 'Your stipend was confirmed automatically', 'تم تأكيد منحتك تلقائيًا'),
       body: L(
-        `לא הגיבו בזמן התגובה של ${p.projectName}, ולכן ${amt.he} נרשמו כהתקבלו.${tail.he} אם לא הגיע כסף — אפשר לומר את זה בקלף המלגה ולפתוח את המחזור מחדש.`,
+        `לא הגיבו בזמן התגובה של ${p.projectName}, ולכן ${amt.he} נרשמו כהתקבלו.${tail.he} אם לא הגיע כסף - אפשר לומר את זה בקלף המלגה ולפתוח את המחזור מחדש.`,
         `Nobody answered within ${p.projectName}'s response time, so ${amt.en} is recorded as received.${tail.en} If no money actually arrived, say so on the stipend card and the cycle reopens.`,
         `لم يردّ أحد خلال وقت الاستجابة في ${p.projectName}، لذلك سُجّل المبلغ ${amt.ar} كمستلَم.${tail.ar} إن لم يصل المال فعلًا، قل ذلك في بطاقة المنحة لتُفتح الدورة من جديد.`
       ),
@@ -782,9 +783,9 @@ export function fulfillmentRuleMatured(p: { projectId: Id; name: string; agreedI
       to: { userIds: p.agreedIds },
       title: L(`הכלל "${p.name}" נכנס לתוקף`, `The rule "${p.name}" is in effect`, `القاعدة «${p.name}» سارية`),
       body: L(
-        'לא הייתה תגובה בזמן התגובה של הרקמה, ולכן ההסכמה נרשמה. מעכשיו הזמנות מתאימות יפתחו מטלות — אפשר לעצור או לשנות את הכלל בכל רגע.',
-        "There was no answer within the rikma's response time, so it counts as consent. Matching orders now open tasks — you can pause or change the rule at any time.",
-        'لم يصل رد خلال وقت الاستجابة في الريكما، لذلك اعتُبر ذلك موافقة. الطلبات المطابقة ستفتح مهام من الآن — يمكن إيقاف القاعدة أو تغييرها في أي وقت.'
+        'לא הייתה תגובה בזמן התגובה של הרקמה, ולכן ההסכמה נרשמה. מעכשיו הזמנות מתאימות יפתחו מטלות - אפשר לעצור או לשנות את הכלל בכל רגע.',
+        "There was no answer within the rikma's response time, so it counts as consent. Matching orders now open tasks - you can pause or change the rule at any time.",
+        'لم يصل رد خلال وقت الاستجابة في الريكما، لذلك اعتُبر ذلك موافقة. الطلبات المطابقة ستفتح مهام من الآن - يمكن إيقاف القاعدة أو تغييرها في أي وقت.'
       ),
       url: fulfilTab(p.projectId)
     });
@@ -798,11 +799,11 @@ export function fulfillmentRuleMatured(p: { projectId: Id; name: string; agreedI
         ? L(`הכלל "${p.name}" פעיל`, `The rule "${p.name}" is live`, `القاعدة «${p.name}» فعّالة`)
         : L(`הכלל "${p.name}" עדיין מחכה`, `The rule "${p.name}" is still waiting`, `القاعدة «${p.name}» ما زالت تنتظر`),
       body: p.live
-        ? L('כל מי שהכלל נוחת עליו הסכים, בתשובה או בשתיקה.', 'Everyone it lands on agreed — by answering or by silence.', 'وافق كل من تقع عليه القاعدة — بالرد أو بالصمت.')
+        ? L('כל מי שהכלל נוחת עליו הסכים, בתשובה או בשתיקה.', 'Everyone it lands on agreed - by answering or by silence.', 'وافق كل من تقع عليه القاعدة - بالرد أو بالصمت.')
         : L(
-            'מי שנכנס לתפקיד אחרי שההצעה נפתחה צריך להסכים בעצמו — שתיקה שלו אינה הסכמה.',
-            'Whoever took the role after the proposal opened has to agree themself — their silence is not consent.',
-            'من تولّى الدور بعد فتح الاقتراح عليه أن يوافق بنفسه — صمته ليس موافقة.'
+            'מי שנכנס לתפקיד אחרי שההצעה נפתחה צריך להסכים בעצמו - שתיקה שלו אינה הסכמה.',
+            'Whoever took the role after the proposal opened has to agree themself - their silence is not consent.',
+            'من تولّى الدور بعد فتح الاقتراح عليه أن يوافق بنفسه - صمته ليس موافقة.'
           ),
       url: fulfilTab(p.projectId)
     });
@@ -820,7 +821,7 @@ export function fulfillmentActDue(p: { projectId: Id; name: string; userIds: Id[
       ? L(`⏰ "${p.name}" באיחור`, `⏰ "${p.name}" is overdue`, `⏰ «${p.name}» متأخرة`)
       : L(`⏰ "${p.name}" מתקרבת למועד`, `⏰ "${p.name}" is due soon`, `⏰ «${p.name}» يقترب موعدها`),
     body: L(
-      'המטלה עדיין פתוחה. אם זה לא מסתדר — אפשר להעביר אותה למישהו אחר מכרטיס המטלה.',
+      'המטלה עדיין פתוחה. אם זה לא מסתדר - אפשר להעביר אותה למישהו אחר מכרטיס המטלה.',
       'The task is still open. If it does not work out, you can pass it to someone else from its card.',
       'المهمة ما زالت مفتوحة. إن لم يناسبك ذلك يمكنك تمريرها لشخص آخر من بطاقتها.'
     ),
@@ -961,4 +962,46 @@ export function actValidatedBySilence(p: {
       url
     }
   ];
+}
+
+// ── a forgotten timer ($lib/timers/forgotten) ────────────────────────────────
+
+/** The time editor of one mission, over the member's timers. */
+const editTimeUrl = (missionId: Id) => `/timers?editTime=${missionId}`;
+
+/** Hours for a sentence: a late check can find 8.07 of them. */
+const wholeHours = (h: number) => Math.round(h);
+
+/** A timer has been running for hours: "still working?", before it stops by itself. */
+export function timerStillRunning(p: { ownerId: Id; missionId: Id; name: string; hours: number }): MaturedNotice {
+  const h = wholeHours(p.hours);
+  return {
+    kind: 'timer',
+    intent: 'personal',
+    to: { userIds: [p.ownerId] },
+    title: L(`⏰ הטיימר על "${p.name}" רץ כבר ${h} שעות`, `⏰ The timer on "${p.name}" has been running for ${h} hours`, `⏰ المؤقت على «${p.name}» يعمل منذ ${h} ساعات`),
+    body: L(
+      `עדיין בעבודה? אפשר לענות כאן, והוא ימשיך. בלי תשובה הוא ייעצר מעצמו בעוד ${GRACE_H} שעות. אם העבודה כבר הסתיימה, אפשר לתקן כאן את שעת הסיום.`,
+      `Still working? Answer here and it keeps going. With no answer it stops by itself in ${GRACE_H} hours. If you already finished, you can correct the end time here.`,
+      `هل ما زلت تعمل؟ أجب هنا وسيستمر المؤقت. بدون رد سيتوقف المؤقت تلقائيًا بعد ${GRACE_H} ساعات. إن انتهى العمل، يمكن تصحيح وقت الانتهاء هنا.`
+    ),
+    url: editTimeUrl(p.missionId)
+  };
+}
+
+/** Nobody answered, so the timer was stopped. Its hours are still the member's to correct. */
+export function timerAutoStopped(p: { ownerId: Id; missionId: Id; name: string; hours: number }): MaturedNotice {
+  const h = wholeHours(p.hours);
+  return {
+    kind: 'timer',
+    intent: 'personal',
+    to: { userIds: [p.ownerId] },
+    title: L(`הטיימר על "${p.name}" נעצר אוטומטית`, `The timer on "${p.name}" was stopped automatically`, `توقف المؤقت على «${p.name}» تلقائيًا`),
+    body: L(
+      `נרשמו ${h} שעות ברצף. השעות עוד לא נשלחו לרקמה: אם העבודה הסתיימה קודם, כדאי לתקן את שעת הסיום לפני ששומרים.`,
+      `It recorded ${h} hours in a row. They have not been sent to the rikma yet: if you finished earlier, correct the end time before you save.`,
+      `سُجّلت ${h} ساعات متواصلة. لم تُرسل الساعات إلى الريكما بعد: إن انتهى العمل قبل ذلك، صحّح وقت الانتهاء قبل الحفظ.`
+    ),
+    url: editTimeUrl(p.missionId)
+  };
 }

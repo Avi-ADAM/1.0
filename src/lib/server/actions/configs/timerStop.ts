@@ -16,6 +16,21 @@ const TIMER_FIELDS = `start totalHours rate timers{start stop} acts{data{id}} is
   saveFiles{data{id attributes{url name mime size}}}`;
 
 /**
+ * Did the server already close the stretch this Stop is closing, and earlier? A
+ * forgotten timer stops by itself during the night ($lib/server/timers/forgotten.ts);
+ * the laptop that wakes in the morning still shows it running, and its Stop would
+ * stretch those hours to the whole night.
+ */
+function alreadyClosed(stored: any, sent: unknown): boolean {
+    if (!stored || stored.isActive === true || !Array.isArray(sent)) return false;
+    const at = (v: unknown) => new Date(String(v)).getTime();
+    const ends = new Map<number, number>(
+        (stored.timers ?? []).filter((i: any) => i?.start && i?.stop).map((i: any) => [at(i.start), at(i.stop)]),
+    );
+    return sent.some((i: any) => i?.start && i?.stop && at(i.stop) > (ends.get(at(i.start)) ?? Infinity));
+}
+
+/**
  * A saved timer is closed for good — its hours are already on their way to the
  * rikma at the rate stamped on it. The one way a Stop still reaches one is a tab
  * that missed the moment the server closed it: an approved hourly-value change
@@ -45,8 +60,12 @@ const timerStopHandler: ActionExecutionHandler = async (params, context, { strap
     }
 
     if (current?.attributes?.saved === true) {
-        console.log('[timerStop] timer already saved — leaving its intervals as they are', { timerId });
+        console.log('[timerStop] timer already saved - leaving its intervals as they are', { timerId });
         return { data: { updateTimer: { data: current } }, alreadySaved: true };
+    }
+    if (alreadyClosed(current?.attributes, params.timers)) {
+        console.log('[timerStop] this stretch was already closed - keeping its own end', { timerId });
+        return { data: { updateTimer: { data: current } }, alreadyStopped: true };
     }
 
     return strapi.execute('34UpdateTimer', params, context.jwt, context.fetch);

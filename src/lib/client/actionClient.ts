@@ -771,6 +771,7 @@ export type ActionKey =
   | 'signMaagadOffer'
   | 'startMeeting'
   | 'syncProjectRepos'
+  | 'timerKeepRunning'
   | 'timerLogUpdate'
   | 'toggleMoneyReceiver'
   | 'toggleOnline'
