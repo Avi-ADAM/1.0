@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "مؤقّت 1lev1"
+    "message": "مؤقّت 1lev1 والتوفّر"
   },
   "extDescription": {
-    "message": "شغّل مؤقّت مهمّتك في 1lev1 وأوقفه بنقرة واحدة، وانظر من شريط الأدوات إن كان يعمل."
+    "message": "شغّل مؤقّت مهمّتك في 1lev1 وأظهر توفّرك لاجتماع، بنقرة واحدة من شريط الأدوات."
   },
   "cmdToggle": {
     "message": "أوقف المؤقّت الجاري، أو شغّله على آخر مهمّة"
@@ -92,5 +92,99 @@
   },
   "saved": {
     "message": "تم الحفظ."
+  },
+  "avail": {
+    "message": "متاح لاجتماع"
+  },
+  "availTime": {
+    "message": "المدّة"
+  },
+  "availHint": {
+    "message": "عند التشغيل يصل إشعار إلى بقية المشاركين في اجتماعاتك."
+  },
+  "availUntil": {
+    "message": "حتى $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "availChange": {
+    "message": "تغيير المدّة…"
+  },
+  "availPartial": {
+    "message": "في $COUNT$ من اجتماعاتك الـ $TOTAL$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "availAll": {
+    "message": "تشغيل للجميع"
+  },
+  "availFailed": {
+    "message": "لم يتغيّر توفّرك. حاول مرة أخرى."
+  },
+  "noMeetings": {
+    "message": "ليست لديك اجتماعات بعد."
+  },
+  "openMeeting": {
+    "message": "فتح اجتماع"
+  },
+  "meetWaiting": {
+    "message": "ينتظرونك في اجتماع"
+  },
+  "join": {
+    "message": "انضمام"
+  },
+  "meetLive": {
+    "message": "جارٍ الآن"
+  },
+  "meetStarting": {
+    "message": "في انتظار انضمام الآخرين"
+  },
+  "meetReady": {
+    "message": "الجميع متاحون"
+  },
+  "meetSome": {
+    "message": "متاحون الآن: $NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "meetNone": {
+    "message": "لا أحد غيرك متاح الآن"
+  },
+  "meetSolo": {
+    "message": "لا أعضاء آخرين فيه"
+  },
+  "titleAvailable": {
+    "message": "متاح لاجتماع حتى $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleWaiting": {
+    "message": "ينتظرونك في اجتماع: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMissions": {
+    "message": "ابحث بالمهمّة أو الريكما"
+  },
+  "noMatch": {
+    "message": "لا توجد مهمّة مطابقة."
   }
 }

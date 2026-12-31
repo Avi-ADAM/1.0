@@ -63,6 +63,60 @@ li button.start { color: var(--green); border-color: var(--green); }
 .confirm .row { display: flex; gap: 8px; }
 .error { color: var(--red); }
 .muted { color: var(--muted); font-size: 12px; }
+.meet { border-top: 1px solid var(--line); }
+.meet .error { padding: 4px 0 0; margin: 0; font-size: 12px; }
+.switchRow, .timeRow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.timeRow { margin-top: 6px; }
+/* [hidden] loses to a class that sets display. */
+[hidden] { display: none !important; }
+.switchLabel { font-weight: 600; }
+.switch {
+  flex: none;
+  width: 42px;
+  height: 24px;
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--line);
+  border-color: var(--muted);
+  display: flex;
+  align-items: center;
+}
+.switch span { width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); transition: margin 0.15s; }
+.switch[aria-checked='true'] { background: var(--green); border-color: var(--green); }
+.switch[aria-checked='true'] span { margin-inline-start: 18px; }
+select { font: inherit; font-size: 12px; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; max-width: 170px; }
+select option { color: #1f2328; background: #fff; }
+button.small { font-size: 12px; padding: 3px 8px; }
+#meetList { max-height: 108px; margin-top: 4px; }
+.withMeetings section { padding-block: 8px; }
+.withMeetings #list { max-height: 124px; }
+/* A fixed height, so the rest of the popup does not jump while typing. */
+.longList #list { height: 232px; }
+.longList.withMeetings #list { height: 124px; }
+.longList #meetList { max-height: 82px; }
+#search {
+  font: inherit;
+  width: 100%;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+#search:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+/* Laid over the empty list. */
+#noMatch { margin: 0; padding: 8px 0; }
+.longList #listWrap { position: relative; }
+.longList #noMatch { position: absolute; inset-inline: 12px; top: 46px; }
+.withMeetings .clock { margin: 2px 0 6px; }
+#meetList li { padding: 0; }
+#meetList li:last-child { border-bottom: none; }
+#meetList button { display: block; width: 100%; border: none; border-radius: 0; padding: 6px 0; text-align: start; }
+#meetList button:hover .name { color: var(--gold); }
+#meetList .sub.good { color: var(--green); }
+.waiting { background: color-mix(in srgb, var(--red) 10%, transparent); border-bottom: 1px solid var(--line); }
+.waiting .label { color: var(--red); font-weight: 600; }
+button.join { width: 100%; margin-top: 8px; background: var(--green); border-color: var(--green); color: #fff; padding: 8px; font-weight: 600; }
 footer {
   display: flex;
   justify-content: space-between;

@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "Politique de confidentialité | 1lev1",
-    "description": "Quelles informations personnelles 1lev1 collecte, à quoi elles servent, qui les voit, et comment consulter, corriger ou supprimer les vôtres — y compris quand vous connectez un assistant IA."
+    "description": "Quelles informations personnelles 1lev1 collecte, à quoi elles servent, qui les voit, et comment consulter, corriger ou supprimer les vôtres - y compris quand vous connectez un assistant IA."
   },
   "hero": {
     "eyebrow": "Politique de confidentialité",
     "title": "Vos informations, et ce que nous en faisons",
-    "updated": "Dernière mise à jour : 30 décembre 2026",
+    "updated": "Dernière mise à jour : 31 décembre 2026",
     "lede": "1lev1 repose sur le consentement entre associés. La même règle s’applique à vos informations : elles servent à faire fonctionner vos partenariats, elles sont montrées aux personnes avec qui vous travaillez, et elles ne sont pas vendues."
   },
   "short": {
@@ -38,7 +38,7 @@
   "agents": {
     "title": "Assistants IA et API",
     "p1": "Vous pouvez connecter un assistant IA, comme Claude, à votre compte via le connecteur 1lev1 ou une clé d’API. Voici ce qui se passe alors :",
-    "li1": "L’assistant agit en votre nom, avec les autorisations de votre compte, réduites par la portée de la clé si vous l’avez limitée. Il voit ce que vous pourriez voir sur le site — pas plus.",
+    "li1": "L’assistant agit en votre nom, avec les autorisations de votre compte, réduites par la portée de la clé si vous l’avez limitée. Il voit ce que vous pourriez voir sur le site - pas plus.",
     "li2": "Nous recevons les appels d’outils que fait l’assistant et ce qu’il y envoie. Nous ne recevons pas le reste de votre conversation avec lui.",
     "li3": "Pour chaque modification, exécution d’IA et appel refusé, nous conservons une ligne d’audit : quelle clé, quel utilisateur, quel outil, quelle rikma ou mission, le résultat et la durée. Jamais le contenu de l’appel.",
     "li4": "L’assistant ne peut pas approuver à votre place des votes, des partages des bénéfices, des ventes ou des propositions. Tout ce qui fait peser du travail, de l’argent ou une obligation sur un autre membre attend toujours ce membre.",
@@ -47,10 +47,10 @@
   },
   "extension": {
     "title": "L’extension de navigateur Minuteur 1lev1",
-    "p1": "L’extension Minuteur 1lev1 pour Chrome lance et arrête le minuteur de votre mission depuis la barre d’outils du navigateur. Elle fonctionne uniquement grâce à la connexion à 1lev1 que vous avez déjà dans ce navigateur :",
+    "p1": "L’extension Minuteur 1lev1 pour Chrome lance et arrête le minuteur de votre mission, et active ou désactive votre disponibilité pour une réunion, depuis la barre d’outils du navigateur. Elle fonctionne uniquement grâce à la connexion à 1lev1 que vous avez déjà dans ce navigateur :",
     "li1": "Elle ne communique qu’avec 1lev1 (1lev1.com), avec la session déjà ouverte. Elle ne lit, ne copie et ne conserve jamais votre cookie de connexion ni votre mot de passe.",
-    "li2": "Elle n’envoie à 1lev1 que vos clics - lancer, arrêter, changer de mission - et reçoit vos missions en cours et l’état du minuteur : les mêmes données que le bouton minuteur du site lui-même.",
-    "li3": "Dans le stockage de Chrome, elle ne garde que le dernier état du minuteur lu, l’identifiant de la dernière mission lancée et, si vous l’avez modifiée, l’adresse du site.",
+    "li2": "Elle n’envoie à 1lev1 que vos clics - lancer, arrêter et changer de mission, activer ou désactiver votre disponibilité pour une réunion et sa durée - et reçoit vos missions en cours, l’état du minuteur, vos réunions et les participants disponibles en ce moment : les mêmes données que le site vous montre. Quand votre disponibilité change, 1lev1 prévient les autres participants de vos réunions, exactement comme pour un clic sur le site.",
+    "li3": "Dans le stockage de Chrome, elle ne garde que le dernier état du minuteur et des réunions lu, l’identifiant de la dernière mission lancée, la dernière durée de disponibilité choisie et, si vous l’avez modifiée, l’adresse du site.",
     "li4": "Elle ne lit pas les pages que vous visitez, ne suit pas votre navigation, n’affiche pas de publicité et ne partage rien avec personne d’autre.",
     "p2": "Supprimer l’extension efface ce qu’elle gardait dans le navigateur. Les heures que vous avez enregistrées restent dans votre rikma, comme toute heure enregistrée sur le site."
   },
@@ -66,7 +66,7 @@
   "share": {
     "title": "Qui les voit",
     "li1": "Vos associés dans chaque rikma voient ce dont cette rikma a besoin : votre nom et votre profil, vos contributions, heures, parts, votes et messages qui s’y trouvent.",
-    "li2": "Les pages publiques — pages de rikma, missions et ressources ouvertes, profils publics — peuvent être vues par n’importe qui, y compris les moteurs de recherche. Ce qui y apparaît est ce que vous ou votre rikma avez choisi de publier.",
+    "li2": "Les pages publiques - pages de rikma, missions et ressources ouvertes, profils publics - peuvent être vues par n’importe qui, y compris les moteurs de recherche. Ce qui y apparaît est ce que vous ou votre rikma avez choisi de publier.",
     "li3": "Hébergement (Contabo) : le site, la base de données, les fichiers de la bibliothèque d’une rikma et les statistiques de visite agrégées se trouvent sur un serveur en Allemagne que nous exploitons et louons à Contabo.",
     "li4": "Sauvegardes (Backblaze) : des copies quotidiennes de la base de données sont conservées chez Backblaze B2, dans l’Union européenne, et sur un ordinateur à nous en Israël.",
     "li5": "Journaux et erreurs (Axiom) : les journaux du serveur sont envoyés à Axiom, aux États-Unis. Ils contiennent l’adresse IP, le type de navigateur, les pages et actions demandées, des identifiants de compte, parfois une adresse e-mail ou une partie de ce qui a été envoyé dans une requête, et des relevés techniques des exécutions d’IA.",
@@ -74,7 +74,7 @@
     "li7": "E-mails et notifications : Zoho envoie nos e-mails. Les notifications push passent par Google Firebase Cloud Messaging ou par le service push de votre navigateur. Si vous associez un compte Telegram, vous y recevez aussi les notifications, et ce que vous écrivez à notre bot passe par Telegram. Les signalements et demandes de démonstration que vous nous envoyez, ainsi que les alertes d’activité nouvelle, comme une nouvelle rikma, parviennent aussi à notre équipe sur Telegram, avec le nom et l’e-mail indiqués.",
     "li8": "IA (Google Gemini, et pour certaines fonctions Groq) : le texte, le document ou l’enregistrement vocal que vous confiez à une fonction d’IA, et le contexte dont elle a besoin. Nous utilisons actuellement le service gratuit de Gemini : selon ses conditions, Google peut utiliser ce qui est envoyé et les réponses pour améliorer ses produits, et des relecteurs humains peuvent les lire. Merci de ne pas saisir d’informations sensibles dans les fonctions d’IA. Pinecone, un index de recherche, reçoit des termes de compétences et de missions, y compris ceux tirés d’un CV ou d’un souhait, afin de trouver des correspondances.",
     "li9": "Uniquement si vous les utilisez : la connexion avec Google, la liaison d’un dépôt GitHub (les tâches et leur état circulent entre la rikma et le dépôt), ainsi que la recherche de lieux et les cartes (OpenStreetMap reçoit le lieu ou le point sur la carte).",
-    "li10": "Une partie du contenu est chargée dans votre navigateur directement depuis d’autres services — polices de Google, images de Cloudinary, cartes d’OpenStreetMap, vidéos de YouTube — et ils reçoivent votre adresse IP.",
+    "li10": "Une partie du contenu est chargée dans votre navigateur directement depuis d’autres services - polices de Google, images de Cloudinary, cartes d’OpenStreetMap, vidéos de YouTube - et ils reçoivent votre adresse IP.",
     "p1": "Les informations sont donc traitées en Allemagne, ailleurs dans l’Union européenne, en Israël et aux États-Unis, et les autres prestataires peuvent les traiter dans d’autres pays."
   },
   "cookies": {
@@ -85,7 +85,7 @@
   "keep": {
     "title": "Combien de temps nous les conservons",
     "p1": "Nous conservons vos informations tant que votre compte est actif.",
-    "p2": "Les registres qui appartiennent à un partenariat — heures, ventes, partages des bénéfices, votes — sont aussi ceux de vos associés, et leurs parts en sont calculées. Après votre départ ou la suppression de votre compte, ils peuvent rester dans l’historique de la rikma. Sur demande, nous y remplaçons votre nom par une mention anonyme.",
+    "p2": "Les registres qui appartiennent à un partenariat - heures, ventes, partages des bénéfices, votes - sont aussi ceux de vos associés, et leurs parts en sont calculées. Après votre départ ou la suppression de votre compte, ils peuvent rester dans l’historique de la rikma. Sur demande, nous y remplaçons votre nom par une mention anonyme.",
     "p3": "Les journaux du serveur sont conservés pour une durée limitée puis supprimés.",
     "p4": "Les sauvegardes de la base de données sont conservées jusqu’à 400 jours. Les informations que vous supprimez ou demandez de supprimer peuvent y rester jusqu’à leur suppression."
   },

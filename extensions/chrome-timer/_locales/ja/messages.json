@@ -1,96 +1,51 @@
 {
-  "extName": {
-    "message": "1lev1 タイマーと都合"
-  },
-  "extDescription": {
-    "message": "ツールバーからワンクリックで、1lev1のミッションのタイマーを動かし、ミーティングに参加できることを知らせます。"
-  },
-  "cmdToggle": {
-    "message": "動いているタイマーを止める、または最後のミッションを始める"
-  },
-  "refresh": {
-    "message": "更新"
-  },
-  "signedOut": {
-    "message": "1lev1にログインしていません"
-  },
-  "signedOutLong": {
-    "message": "このブラウザで1lev1にログインしてから、もう一度開いてください。"
-  },
-  "signIn": {
-    "message": "ログイン"
-  },
-  "runningNow": {
-    "message": "いま動いています"
-  },
-  "stop": {
-    "message": "停止"
-  },
-  "start": {
-    "message": "開始"
-  },
-  "noTimer": {
-    "message": "動いているタイマーはありません"
-  },
-  "yourMissions": {
-    "message": "あなたのミッション"
-  },
-  "noMissions": {
-    "message": "進行中のミッションはありません。"
-  },
-  "unsavedHours": {
-    "message": "$HOURS$時間が未保存です",
-    "placeholders": {
-      "hours": {
-        "content": "$1"
-      }
-    }
-  },
-  "switchQuestion": {
-    "message": "「$FROM$」のタイマーが動いています。止めて「$TO$」を始めますか？",
-    "placeholders": {
-      "from": {
-        "content": "$1"
-      },
-      "to": {
-        "content": "$2"
-      }
-    }
-  },
-  "switchYes": {
-    "message": "切り替える"
-  },
-  "cancel": {
-    "message": "キャンセル"
-  },
-  "loading": {
-    "message": "読み込み中…"
-  },
-  "offline": {
-    "message": "1lev1に接続できませんでした。接続を確認してください。"
-  },
-  "unavailable": {
-    "message": "1lev1から応答がありませんでした。もう一度お試しください。"
-  },
-  "saveOnSite": {
-    "message": "時間は、サイトで保存すると数えられます。"
-  },
-  "openSite": {
-    "message": "1lev1を開く"
-  },
-  "originLabel": {
-    "message": "1lev1のアドレス（開発サーバーのときだけ変更）"
-  },
-  "originInvalid": {
-    "message": "正しいアドレスではありません。"
-  },
-  "originDenied": {
-    "message": "このアドレスへの許可がないと、拡張機能は接続できません。"
-  },
-  "save": {
-    "message": "保存"
-  },
-  "saved": {
-    "message": "保存しました。"
-  }
+  "extName": { "message": "1lev1 タイマーと都合" },
+  "extDescription": { "message": "ツールバーからワンクリックで、1lev1のミッションのタイマーを動かし、ミーティングに参加できることを知らせます。" },
+  "cmdToggle": { "message": "動いているタイマーを止める、または最後のミッションを始める" },
+  "refresh": { "message": "更新" },
+  "signedOut": { "message": "1lev1にログインしていません" },
+  "signedOutLong": { "message": "このブラウザで1lev1にログインしてから、もう一度開いてください。" },
+  "signIn": { "message": "ログイン" },
+  "runningNow": { "message": "いま動いています" },
+  "stop": { "message": "停止" },
+  "start": { "message": "開始" },
+  "noTimer": { "message": "動いているタイマーはありません" },
+  "yourMissions": { "message": "あなたのミッション" },
+  "noMissions": { "message": "進行中のミッションはありません。" },
+  "unsavedHours": { "message": "$HOURS$時間が未保存です", "placeholders": { "hours": { "content": "$1" } } },
+  "switchQuestion": { "message": "「$FROM$」のタイマーが動いています。止めて「$TO$」を始めますか？", "placeholders": { "from": { "content": "$1" }, "to": { "content": "$2" } } },
+  "switchYes": { "message": "切り替える" },
+  "cancel": { "message": "キャンセル" },
+  "loading": { "message": "読み込み中…" },
+  "offline": { "message": "1lev1に接続できませんでした。接続を確認してください。" },
+  "unavailable": { "message": "1lev1から応答がありませんでした。もう一度お試しください。" },
+  "saveOnSite": { "message": "時間は、サイトで保存すると数えられます。" },
+  "openSite": { "message": "1lev1を開く" },
+  "originLabel": { "message": "1lev1のアドレス（開発サーバーのときだけ変更）" },
+  "originInvalid": { "message": "正しいアドレスではありません。" },
+  "originDenied": { "message": "このアドレスへの許可がないと、拡張機能は接続できません。" },
+  "save": { "message": "保存" },
+  "saved": { "message": "保存しました。" },
+  "avail": { "message": "ミーティングに参加できます" },
+  "availTime": { "message": "時間の長さ" },
+  "availHint": { "message": "オンにすると、同じミーティングの人たちにお知らせします。" },
+  "availUntil": { "message": "$TIME$まで", "placeholders": { "time": { "content": "$1" } } },
+  "availChange": { "message": "時間を変える…" },
+  "availPartial": { "message": "$TOTAL$件のミーティングのうち$COUNT$件", "placeholders": { "count": { "content": "$1" }, "total": { "content": "$2" } } },
+  "availAll": { "message": "すべてでオンにする" },
+  "availFailed": { "message": "都合を変更できませんでした。もう一度お試しください。" },
+  "noMeetings": { "message": "まだ参加しているミーティングはありません。" },
+  "openMeeting": { "message": "ミーティングを開く" },
+  "meetWaiting": { "message": "ミーティングであなたを待っています" },
+  "join": { "message": "参加する" },
+  "meetLive": { "message": "いま進行中" },
+  "meetStarting": { "message": "ほかの人の参加を待っています" },
+  "meetReady": { "message": "全員が参加できます" },
+  "meetSome": { "message": "いま参加できる人：$NAMES$", "placeholders": { "names": { "content": "$1" } } },
+  "meetNone": { "message": "いま参加できる人はほかにいません" },
+  "meetSolo": { "message": "ほかのメンバーはいません" },
+  "titleAvailable": { "message": "$TIME$までミーティングに参加できます", "placeholders": { "time": { "content": "$1" } } },
+  "titleWaiting": { "message": "ミーティングであなたを待っています：$NAME$", "placeholders": { "name": { "content": "$1" } } },
+  "searchMissions": { "message": "ミッションまたはリクマで検索" },
+  "noMatch": { "message": "合うミッションはありません。" }
 }

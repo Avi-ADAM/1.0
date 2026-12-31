@@ -1,0 +1,190 @@
+{
+  "extName": {
+    "message": "1lev1 टाइमर और उपलब्धता"
+  },
+  "extDescription": {
+    "message": "टूलबार से एक क्लिक में 1lev1 का मिशन टाइमर चलाएँ और दिखाएँ कि आप मीटिंग के लिए उपलब्ध हैं।"
+  },
+  "cmdToggle": {
+    "message": "चलता टाइमर रोकें, या पिछला मिशन शुरू करें"
+  },
+  "refresh": {
+    "message": "ताज़ा करें"
+  },
+  "signedOut": {
+    "message": "1lev1 में लॉग इन नहीं है"
+  },
+  "signedOutLong": {
+    "message": "इस ब्राउज़र में 1lev1 में लॉग इन करें, फिर इसे दोबारा खोलें।"
+  },
+  "signIn": {
+    "message": "लॉग इन करें"
+  },
+  "runningNow": {
+    "message": "अभी चल रहा है"
+  },
+  "stop": {
+    "message": "रोकें"
+  },
+  "start": {
+    "message": "शुरू करें"
+  },
+  "noTimer": {
+    "message": "कोई टाइमर नहीं चल रहा"
+  },
+  "yourMissions": {
+    "message": "आपके मिशन"
+  },
+  "noMissions": {
+    "message": "आपके पास कोई जारी मिशन नहीं है।"
+  },
+  "unsavedHours": {
+    "message": "$HOURS$ घंटे अभी सहेजे नहीं गए",
+    "placeholders": {
+      "hours": {
+        "content": "$1"
+      }
+    }
+  },
+  "switchQuestion": {
+    "message": "\"$FROM$\" पर टाइमर चल रहा है। उसे रोककर \"$TO$\" शुरू करें?",
+    "placeholders": {
+      "from": {
+        "content": "$1"
+      },
+      "to": {
+        "content": "$2"
+      }
+    }
+  },
+  "switchYes": {
+    "message": "बदलें"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "loading": {
+    "message": "लोड हो रहा है…"
+  },
+  "offline": {
+    "message": "1lev1 से संपर्क नहीं हो सका। कनेक्शन जाँचें।"
+  },
+  "unavailable": {
+    "message": "1lev1 ने जवाब नहीं दिया। फिर कोशिश करें।"
+  },
+  "saveOnSite": {
+    "message": "साइट पर सहेजने के बाद घंटे गिने जाते हैं।"
+  },
+  "openSite": {
+    "message": "1lev1 खोलें"
+  },
+  "originLabel": {
+    "message": "1lev1 का पता (केवल डेवलपमेंट सर्वर के लिए बदलें)"
+  },
+  "originInvalid": {
+    "message": "यह सही पता नहीं है।"
+  },
+  "originDenied": {
+    "message": "इस पते की अनुमति के बिना एक्सटेंशन वहाँ नहीं पहुँच सकता।"
+  },
+  "save": {
+    "message": "सहेजें"
+  },
+  "saved": {
+    "message": "सहेजा गया।"
+  },
+  "avail": {
+    "message": "मीटिंग के लिए उपलब्ध"
+  },
+  "availTime": {
+    "message": "कितनी देर"
+  },
+  "availHint": {
+    "message": "चालू करने पर आपकी मीटिंगों के बाकी प्रतिभागियों को सूचना मिलती है।"
+  },
+  "availUntil": {
+    "message": "$TIME$ तक",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "availChange": {
+    "message": "समय बदलें…"
+  },
+  "availPartial": {
+    "message": "आपकी $TOTAL$ में से $COUNT$ मीटिंगों में",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "availAll": {
+    "message": "सभी के लिए चालू करें"
+  },
+  "availFailed": {
+    "message": "आपकी उपलब्धता नहीं बदली। फिर कोशिश करें।"
+  },
+  "noMeetings": {
+    "message": "अभी आपकी कोई मीटिंग नहीं है।"
+  },
+  "openMeeting": {
+    "message": "मीटिंग खोलें"
+  },
+  "meetWaiting": {
+    "message": "मीटिंग में आपका इंतज़ार हो रहा है"
+  },
+  "join": {
+    "message": "शामिल हों"
+  },
+  "meetLive": {
+    "message": "अभी चल रही है"
+  },
+  "meetStarting": {
+    "message": "बाकी लोगों के शामिल होने का इंतज़ार"
+  },
+  "meetReady": {
+    "message": "सभी उपलब्ध हैं"
+  },
+  "meetSome": {
+    "message": "अभी उपलब्ध: $NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "meetNone": {
+    "message": "अभी कोई और उपलब्ध नहीं है"
+  },
+  "meetSolo": {
+    "message": "इसमें कोई और सदस्य नहीं है"
+  },
+  "titleAvailable": {
+    "message": "$TIME$ तक मीटिंग के लिए उपलब्ध",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleWaiting": {
+    "message": "मीटिंग में आपका इंतज़ार हो रहा है: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMissions": {
+    "message": "मिशन या रिक्मा से खोजें"
+  },
+  "noMatch": {
+    "message": "कोई मिशन मेल नहीं खाता।"
+  }
+}

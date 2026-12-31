@@ -16,6 +16,13 @@
       <button id="signIn" class="primary" data-i18n="signIn"></button>
     </section>
 
+    <section id="waiting" class="waiting" hidden>
+      <div class="label" data-i18n="meetWaiting"></div>
+      <div class="mission"><bdi id="waitName"></bdi></div>
+      <div class="rikma" id="waitWho"></div>
+      <button id="waitJoin" class="join" data-i18n="join"></button>
+    </section>
+
     <section id="running" hidden>
       <div class="label" data-i18n="runningNow"></div>
       <div class="mission" id="runName"></div>
@@ -37,9 +44,32 @@
     </div>
 
     <section id="listWrap" hidden>
-      <div class="label" data-i18n="yourMissions"></div>
+      <div class="label" id="listLabel" data-i18n="yourMissions"></div>
+      <input id="search" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="searchMissions" hidden />
       <ul id="list"></ul>
+      <p id="noMatch" class="muted" data-i18n="noMatch" role="status" hidden></p>
       <p id="empty" class="muted" data-i18n="noMissions" hidden></p>
+    </section>
+
+    <section id="meet" class="meet" hidden>
+      <div class="switchRow">
+        <span class="switchLabel" id="availLabel" data-i18n="avail"></span>
+        <button id="avail" class="switch" role="switch" aria-checked="false" aria-labelledby="availLabel"><span></span></button>
+      </div>
+      <div class="timeRow" id="timeRow">
+        <span class="muted" id="availInfo"></span>
+        <select id="availTime" data-i18n-label="availTime"></select>
+      </div>
+      <div class="timeRow" id="partial" hidden>
+        <span class="muted" id="partialInfo"></span>
+        <button id="availAll" class="small" data-i18n="availAll"></button>
+      </div>
+      <p id="meetError" class="error" data-i18n="availFailed" hidden></p>
+      <ul id="meetList"></ul>
+      <div class="timeRow" id="noMeetings" hidden>
+        <span class="muted" data-i18n="noMeetings"></span>
+        <button id="openMeeting" class="small" data-i18n="openMeeting"></button>
+      </div>
     </section>
 
     <p id="error" class="error" hidden></p>

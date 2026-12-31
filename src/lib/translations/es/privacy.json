@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Política de privacidad",
     "title": "Tu información, y lo que hacemos con ella",
-    "updated": "Última actualización: 30 de diciembre de 2026",
+    "updated": "Última actualización: 31 de diciembre de 2026",
     "lede": "1lev1 se basa en el consentimiento entre socios. La misma regla vale para tu información: se usa para que funcionen tus sociedades, la ven las personas con quienes trabajas, y no se vende."
   },
   "short": {
@@ -47,10 +47,10 @@
   },
   "extension": {
     "title": "La extensión de navegador Temporizador 1lev1",
-    "p1": "La extensión Temporizador 1lev1 para Chrome inicia y detiene el temporizador de tu misión desde la barra del navegador. Funciona solo a través de la sesión de 1lev1 que ya tienes iniciada en ese navegador:",
+    "p1": "La extensión Temporizador 1lev1 para Chrome inicia y detiene el temporizador de tu misión, y activa y desactiva tu disponibilidad para una reunión, desde la barra del navegador. Funciona solo a través de la sesión de 1lev1 que ya tienes iniciada en ese navegador:",
     "li1": "Solo se comunica con 1lev1 (1lev1.com), con la sesión que ya tienes abierta. Nunca lee, copia ni guarda tu cookie de sesión ni tu contraseña.",
-    "li2": "Solo envía a 1lev1 tus clics - iniciar, detener, cambiar de misión - y recibe las misiones que tienes en curso y si hay un temporizador en marcha: los mismos datos que usa el botón de temporizador del propio sitio.",
-    "li3": "En el almacenamiento de Chrome guarda solo el último estado del temporizador que leyó, el id de la última misión que iniciaste y, si la cambiaste, la dirección del sitio.",
+    "li2": "Solo envía a 1lev1 tus clics - iniciar, detener y cambiar de misión, y activar o desactivar tu disponibilidad para una reunión y por cuánto tiempo - y recibe las misiones que tienes en curso, si hay un temporizador en marcha, tus reuniones y qué participantes están disponibles ahora: los mismos datos que te muestra el propio sitio. Cuando tu disponibilidad cambia, 1lev1 avisa a los demás participantes de tus reuniones, igual que con un clic en el sitio.",
+    "li3": "En el almacenamiento de Chrome guarda solo el último estado del temporizador y de las reuniones que leyó, el id de la última misión que iniciaste, el último tiempo de disponibilidad que elegiste y, si la cambiaste, la dirección del sitio.",
     "li4": "No lee las páginas que visitas, no rastrea tu navegación, no muestra anuncios ni comparte nada con nadie más.",
     "p2": "Al quitar la extensión se borra lo que guardó en el navegador. Las horas que registraste siguen en tu rikma, como cualquier hora registrada en el sitio."
   },

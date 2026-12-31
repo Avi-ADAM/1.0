@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Temporizador 1lev1"
+    "message": "Temporizador y disponibilidad 1lev1"
   },
   "extDescription": {
-    "message": "Inicia y detén el temporizador de tu misión en 1lev1 con un clic, y ve desde la barra si está en marcha."
+    "message": "Usa el temporizador de tu misión en 1lev1 y muestra tu disponibilidad para una reunión con un clic."
   },
   "cmdToggle": {
     "message": "Detener el temporizador en marcha o iniciar la última misión"
@@ -92,5 +92,99 @@
   },
   "saved": {
     "message": "Guardado."
+  },
+  "avail": {
+    "message": "Disponible para una reunión"
+  },
+  "availTime": {
+    "message": "Cuánto tiempo"
+  },
+  "availHint": {
+    "message": "Al activarla, se avisa a los demás participantes de tus reuniones."
+  },
+  "availUntil": {
+    "message": "Hasta las $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "availChange": {
+    "message": "Cambiar el tiempo…"
+  },
+  "availPartial": {
+    "message": "En $COUNT$ de tus $TOTAL$ reuniones",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "availAll": {
+    "message": "Activar en todas"
+  },
+  "availFailed": {
+    "message": "Tu disponibilidad no cambió. Inténtalo de nuevo."
+  },
+  "noMeetings": {
+    "message": "Aún no tienes reuniones."
+  },
+  "openMeeting": {
+    "message": "Abrir una reunión"
+  },
+  "meetWaiting": {
+    "message": "Te esperan en una reunión"
+  },
+  "join": {
+    "message": "Unirse"
+  },
+  "meetLive": {
+    "message": "En curso ahora"
+  },
+  "meetStarting": {
+    "message": "Esperando a que se unan los demás"
+  },
+  "meetReady": {
+    "message": "Todos están disponibles"
+  },
+  "meetSome": {
+    "message": "Disponibles ahora: $NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "meetNone": {
+    "message": "Nadie más está disponible ahora"
+  },
+  "meetSolo": {
+    "message": "Sin otros miembros"
+  },
+  "titleAvailable": {
+    "message": "Disponible para una reunión hasta las $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleWaiting": {
+    "message": "Te esperan en una reunión: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMissions": {
+    "message": "Buscar por misión o rikma"
+  },
+  "noMatch": {
+    "message": "Ninguna misión coincide."
   }
 }

@@ -1,15 +1,24 @@
-# 1lev1 Timer — Chrome extension
+# 1lev1 Timer & Availability — Chrome extension
 
-A toolbar button for the mission timer: one click shows whether a timer runs,
-starts one on any mission you hold, stops it, or switches missions.
+A member's status on the toolbar: the mission timer (one click shows whether a
+timer runs, starts one on any mission you hold, stops it, or switches missions)
+and whether they are free for a meeting.
 
 - **Icon:** a gold heart with the session length on a green badge while a
   clock runs; a grey outline when none does; `!` when the browser is not
-  signed in to 1lev1.
+  signed in to 1lev1. A green dot in its corner while you are available for a
+  meeting; a bigger red one, with a red badge, when a meeting was started and
+  waits for you to join.
 - **Shortcut:** `Alt+Shift+T` stops what runs, or starts the mission you
   started last (change it at `chrome://extensions/shortcuts`).
+- **Search:** from six missions the list has a search field, by mission or
+  rikma name. Enter starts the mission when only one is left.
 - **Hours** count once you save the timer on the site, exactly as with the
   site's own timer button. The extension only starts and stops the clock.
+- **Availability:** one switch for all your meetings, for the time you choose;
+  the other participants are told, and it ends by itself. Changing the time
+  while it is on moves the end only for the meetings already on. The list shows
+  who is available now, and a click opens the meeting on meetings.1lev1.com.
 
 ## How it talks to 1lev1
 
@@ -19,6 +28,16 @@ holds host permission for `1lev1.com`; the extension never reads or stores it.
 Start and stop run through the site's own `startTimer` / `stopTimer`, so the
 open site tabs update over realtime as they do for any other click.
 Starting while another mission's clock runs needs an explicit switch.
+
+The meeting half (`meetings.js` in the popup) is `GET` / `POST
+/api/meeting-widget` (`src/routes/api/meeting-widget/+server.ts`, logic in
+`src/lib/meetings/widget.ts`), signed in the same way. The switch is the site's
+own `toggleOnline`. A site without the endpoint answers 404 and the section is
+not shown.
+
+`background.js` reads both every five minutes, and every minute while a clock
+runs or the member is available. It shows no notifications of its own: the site
+already sends them.
 
 ## Install
 
@@ -53,9 +72,10 @@ justifications, the data-usage answers and the privacy URL
   the extension runs and refuses when a locale lacks a key `en` has.
 - **Images:** `node extensions/chrome-timer/store/build-assets.mjs` renders the
   1280×800 screenshots and the promo tiles from the real popup with invented
-  sample missions, into `store/assets/`.
+  sample missions, into `store/assets/`. With another Chromium than Playwright's
+  own: `CHROMIUM_PATH=<chrome.exe>`.
 - **Icons:** `icons/icon{16,32,48,128}.png`, cut from `static/coin-logo.png`.
   The toolbar heart is still drawn at runtime.
-- **Languages:** all seven of the site's — `he`, `en`, `ar`, `ru`, `es`, `fr`,
-  and Chinese as `zh_CN` (Chrome's code for it).
+- **Languages:** all nine of the site's — `he`, `en`, `ar`, `ru`, `es`, `fr`,
+  `hi`, `ja`, and Chinese as `zh_CN` (Chrome's code for it).
 - **A new version:** bump `version` in `manifest.json`, pack, upload.

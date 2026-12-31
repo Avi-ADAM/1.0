@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "Таймер 1lev1"
+    "message": "Таймер и доступность 1lev1"
   },
   "extDescription": {
-    "message": "Запускайте и останавливайте таймер задачи в 1lev1 одним щелчком и видите на панели, идёт ли он."
+    "message": "Таймер задачи в 1lev1 и доступность для встречи одним щелчком на панели инструментов."
   },
   "cmdToggle": {
     "message": "Остановить идущий таймер или запустить последнюю задачу"
@@ -92,5 +92,99 @@
   },
   "saved": {
     "message": "Сохранено."
+  },
+  "avail": {
+    "message": "Доступность для встречи"
+  },
+  "availTime": {
+    "message": "На сколько"
+  },
+  "availHint": {
+    "message": "При включении остальные участники ваших встреч получают уведомление."
+  },
+  "availUntil": {
+    "message": "До $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "availChange": {
+    "message": "Изменить время…"
+  },
+  "availPartial": {
+    "message": "Встречи: $COUNT$ из $TOTAL$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "availAll": {
+    "message": "Включить для всех"
+  },
+  "availFailed": {
+    "message": "Доступность не изменилась. Попробуйте ещё раз."
+  },
+  "noMeetings": {
+    "message": "У вас пока нет встреч."
+  },
+  "openMeeting": {
+    "message": "Открыть встречу"
+  },
+  "meetWaiting": {
+    "message": "Вас ждут на встрече"
+  },
+  "join": {
+    "message": "Присоединиться"
+  },
+  "meetLive": {
+    "message": "Идёт сейчас"
+  },
+  "meetStarting": {
+    "message": "Ждём остальных участников"
+  },
+  "meetReady": {
+    "message": "Все доступны"
+  },
+  "meetSome": {
+    "message": "Сейчас доступны: $NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "meetNone": {
+    "message": "Сейчас больше никто не доступен"
+  },
+  "meetSolo": {
+    "message": "Других участников нет"
+  },
+  "titleAvailable": {
+    "message": "Доступность для встречи до $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleWaiting": {
+    "message": "Вас ждут на встрече: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMissions": {
+    "message": "Поиск по задаче или рикме"
+  },
+  "noMatch": {
+    "message": "Подходящих задач нет."
   }
 }

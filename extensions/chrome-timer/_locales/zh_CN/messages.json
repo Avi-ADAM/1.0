@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "1lev1 计时器"
+    "message": "1lev1 计时器与空闲状态"
   },
   "extDescription": {
-    "message": "一键开始或停止你在 1lev1 的任务计时，并在工具栏上看到计时器是否正在运行。"
+    "message": "在工具栏上一键运行你在 1lev1 的任务计时，并表明你现在有空开会。"
   },
   "cmdToggle": {
     "message": "停止正在运行的计时器，或在上一个任务上开始计时"
@@ -92,5 +92,99 @@
   },
   "saved": {
     "message": "已保存。"
+  },
+  "avail": {
+    "message": "有空开会"
+  },
+  "availTime": {
+    "message": "时长"
+  },
+  "availHint": {
+    "message": "开启后，你各个会议的其他参与者会收到通知。"
+  },
+  "availUntil": {
+    "message": "到 $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "availChange": {
+    "message": "更改时间…"
+  },
+  "availPartial": {
+    "message": "你的 $TOTAL$ 个会议中的 $COUNT$ 个",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "availAll": {
+    "message": "全部开启"
+  },
+  "availFailed": {
+    "message": "你的空闲状态没有改变，请重试。"
+  },
+  "noMeetings": {
+    "message": "你还没有会议。"
+  },
+  "openMeeting": {
+    "message": "新建会议"
+  },
+  "meetWaiting": {
+    "message": "有人在会议中等你"
+  },
+  "join": {
+    "message": "加入"
+  },
+  "meetLive": {
+    "message": "正在进行"
+  },
+  "meetStarting": {
+    "message": "正在等待其他人加入"
+  },
+  "meetReady": {
+    "message": "所有人都有空"
+  },
+  "meetSome": {
+    "message": "现在有空：$NAMES$",
+    "placeholders": {
+      "names": {
+        "content": "$1"
+      }
+    }
+  },
+  "meetNone": {
+    "message": "目前没有其他人有空"
+  },
+  "meetSolo": {
+    "message": "没有其他成员"
+  },
+  "titleAvailable": {
+    "message": "有空开会，到 $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "titleWaiting": {
+    "message": "有人在会议中等你：$NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "searchMissions": {
+    "message": "按任务或里克玛搜索"
+  },
+  "noMatch": {
+    "message": "没有匹配的任务。"
   }
 }

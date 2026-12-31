@@ -6,7 +6,7 @@
   "hero": {
     "eyebrow": "Privacy policy",
     "title": "Your information, and what we do with it",
-    "updated": "Last updated: December 30, 2026",
+    "updated": "Last updated: December 31, 2026",
     "lede": "1lev1 is built on consent between partners. The same rule applies to your information: it is used to run your partnerships, it is shown to the people you work with, and it is not sold."
   },
   "short": {
@@ -47,10 +47,10 @@
   },
   "extension": {
     "title": "The 1lev1 Timer browser extension",
-    "p1": "The 1lev1 Timer extension for Chrome starts and stops your mission timer from the browser toolbar. It works only through the 1lev1 sign-in you already have in that browser:",
+    "p1": "The 1lev1 Timer extension for Chrome starts and stops your mission timer, and switches your availability for a meeting on and off, from the browser toolbar. It works only through the 1lev1 sign-in you already have in that browser:",
     "li1": "It talks only to 1lev1 (1lev1.com), with the session you are already signed in with. It never reads, copies or stores your sign-in cookie or your password.",
-    "li2": "It sends 1lev1 only your clicks - start, stop, switch mission - and receives the missions you hold in progress and whether a timer is running: the same data the site's own timer button uses.",
-    "li3": "In Chrome's storage it keeps only the last timer state it read, the id of the mission you started last and, if you changed it, the site address.",
+    "li2": "It sends 1lev1 only your clicks - start, stop and switch mission, and switching your availability for a meeting on or off and for how long - and receives the missions you hold in progress, whether a timer is running, your meetings, and which of their participants are available now: the same data the site itself shows you. When your availability changes, 1lev1 tells the other participants in your meetings, exactly as it does for a click on the site.",
+    "li3": "In Chrome's storage it keeps only the last timer and meetings state it read, the id of the mission you started last, how long you last chose to be available and, if you changed it, the site address.",
     "li4": "It does not read the pages you visit, track your browsing, show ads, or share anything with anyone else.",
     "p2": "Removing the extension deletes what it kept in the browser. The hours you logged stay in your rikma, like any hours logged on the site."
   },
