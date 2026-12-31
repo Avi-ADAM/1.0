@@ -66,6 +66,8 @@ export const SPEC_DEFS: Record<string, Record<string, SpecDef>> = {
     descrip: { kind: 'html' },
     kindOf: { kind: 'enum', options: RESOURCE_KINDOF, absent: 'total' },
     price: { kind: 'money', max: MONEY_MAX },
+    /** On top of `price`, counted as it is ($lib/missions/riskRate). */
+    riskPrice: { kind: 'money', max: MONEY_MAX },
     quantity: { kind: 'number', max: 1_000_000 },
     holder: { kind: 'enum', options: ['me', 'open', 'partner'], absent: 'open' }
   },
@@ -279,7 +281,7 @@ export function fieldOps(fields: Record<string, any> | undefined, edits: FieldEd
 
 const num = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : undefined);
 
-/** hours × rate (risk premium included) = value for a mission; price × quantity for a resource. Null when a side is missing. */
+/** hours × rate (risk premium included) = value for a mission; price (premium included) × quantity for a resource. Null when a side is missing, or when it would only repeat the price. */
 export function rowValue(group: string, spec: Record<string, unknown> | undefined): { left: number; right: number; value: number } | null {
   const s = spec ?? {};
   if (group === 'rikmaMissions') {
@@ -288,9 +290,10 @@ export function rowValue(group: string, spec: Record<string, unknown> | undefine
     return h !== undefined && r !== undefined ? { left: h, right: r, value: h * r } : null;
   }
   if (group === 'rikmaResources') {
-    const p = num(s.price);
-    const q = num(s.quantity);
-    return p !== undefined && q !== undefined && q !== 1 ? { left: p, right: q, value: p * q } : null;
+    const risky = (num(s.riskPrice) ?? 0) > 0;
+    const p = withRisk(num(s.price), num(s.riskPrice))?.perhour;
+    const q = num(s.quantity) ?? (risky ? 1 : undefined);
+    return p !== undefined && q !== undefined && (q !== 1 || risky) ? { left: p, right: q, value: p * q } : null;
   }
   return null;
 }

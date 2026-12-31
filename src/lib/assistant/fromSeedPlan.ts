@@ -34,7 +34,7 @@ export interface SeedRowLike {
   workways?: string[];
   nhours?: number | null;
   valph?: number | null;
-  /** Risk premium per hour, on top of `valph`. */
+  /** Risk premium, on top of `valph` (mission, per hour) or `price` (resource). */
   risk?: number | null;
   kindOf?: string | null;
   price?: number | null;
@@ -155,6 +155,7 @@ function collectRows<T>(rows: readonly { row: SeedRowLike; tag: T }[], holder: H
         descrip: clip(row.descrip, 2000),
         kindOf: oneOf(RESOURCE_KINDOF, row.kindOf),
         price: positive(row.price),
+        riskPrice: positive(row.risk),
         quantity: positive(row.quantity),
         holder: holderOf(row, holder),
         why

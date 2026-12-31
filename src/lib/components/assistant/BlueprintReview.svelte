@@ -288,6 +288,8 @@
     if (!v) return '';
     const source = String(specOf(row).currency ?? currency);
     const mission = row.group === 'rikmaMissions';
+    // One of it, with a risk premium: the sum alone, nothing to multiply.
+    if (!mission && v.right === 1) return fmtMoney(v.value, source);
     return $t('rikmaImport.row.calc', {
       left: mission ? fmt(v.left) : fmtMoney(v.left, source),
       right: mission ? fmtMoney(v.right, source) : fmt(v.right),

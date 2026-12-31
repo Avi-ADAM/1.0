@@ -409,6 +409,7 @@
         descrip: a.descrip ?? '',
         ...(spec.kindOf ? { kindOf: spec.kindOf } : {}),
         ...(spec.price != null ? { price: Number(spec.price) } : {}),
+        ...(Number(spec.risk) > 0 ? { risk: Number(spec.risk) } : {}),
         ...(spec.quantity != null ? { quantity: Number(spec.quantity) } : {})
       };
       addN = true;

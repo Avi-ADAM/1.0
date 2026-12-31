@@ -343,7 +343,12 @@
     "base": "Valeur d’une heure sans le risque",
     "part": "dont {{amount}} pour le risque",
     "sum": "{{total}} par heure au total",
-    "hint": "Quand les revenus ne sont pas encore certains, on peut convenir qu’une heure vaut plus. Chaque personne qui vote voit quelle part de la valeur correspond au risque. La prime ne compte que pour les heures de cette mission."
+    "hint": "Quand les revenus ne sont pas encore certains, on peut convenir qu’une heure vaut plus. Chaque personne qui vote voit quelle part de la valeur correspond au risque. La prime ne compte que pour les heures de cette mission.",
+    "resource": {
+      "base": "Valeur sans le risque",
+      "label": "Prime de risque",
+      "hint": "Quand les revenus ne sont pas encore certains, on peut convenir que la ressource vaut plus. La prime se compte comme le prix : une fois, par unité ou par période. Chaque personne qui vote voit quelle part de la valeur correspond au risque."
+    }
   },
   "form2": {
     "backfill": {

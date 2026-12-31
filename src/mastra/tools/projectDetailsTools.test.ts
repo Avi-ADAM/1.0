@@ -38,9 +38,9 @@ function project(id = '89') {
       tafkidims: { data: [{ id: '3', attributes: { roleDescription: 'dev' } }] },
       open_missions: { data: [{ id: '5', attributes: { name: 'design' } }] },
       mesimabetahaliches: {
-        data: [{ id: '6', attributes: { name: 'build', users_permissions_user: { data: { id: '42', attributes: { username: 'noa' } } } } }]
+        data: [{ id: '6', attributes: { name: 'build', hoursassinged: 40, perhour: 150, baseRate: 100, users_permissions_user: { data: { id: '42', attributes: { username: 'noa' } } } } }]
       },
-      open_mashaabims: { data: [{ id: '8', attributes: { name: 'laptop', kindOf: 'total' } }] },
+      open_mashaabims: { data: [{ id: '8', attributes: { name: 'laptop', kindOf: 'total', price: 3000, easy: 3600 } }] },
       mashabetahaliches: { data: [] },
       matanotofs: { data: [{ id: '9', attributes: { name: 'kit', price: 120 } }] }
     }
@@ -63,8 +63,8 @@ describe('shapeProjectDetails', () => {
     const d = shapeProjectDetails(project(), '42')!;
     expect(d.isMember).toBe(true);
     expect(d.members).toEqual(['noa']);
-    expect(d.missionsInProgress).toEqual([{ id: '6', name: 'build', holder: 'noa' }]);
-    expect(d.openResources).toEqual([{ id: '8', name: 'laptop', kind: 'total' }]);
+    expect(d.missionsInProgress).toEqual([{ id: '6', name: 'build', holder: 'noa', hours: 40, hourlyRate: 150, riskPerHour: 50 }]);
+    expect(d.openResources).toEqual([{ id: '8', name: 'laptop', kind: 'total', value: 3600, riskPrice: 600 }]);
     expect(d.links).toEqual({ website: 'https://rikma.example.org/', drive: 'https://drive.google.com/x' });
     expect(d.memberWritten.descripFor).toBe('inner text');
   });

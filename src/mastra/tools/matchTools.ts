@@ -15,6 +15,7 @@
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
+import { HOUR_RISK_NOTE, hourTerms } from '../lib/riskTerms';
 import { isHeld } from '../../lib/server/discovery/held.js';
 import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
 import { excerpt } from './conciergeTools';
@@ -55,7 +56,6 @@ export function shapeMatches(data: any, limit: number) {
     const workWays = rows(m.work_ways);
     const on = a.matchedOn ?? {};
     const hours = Number(m.noofhours);
-    const rate = Number(m.perhour);
 
     out.push({
       openMissionId: String(om.id),
@@ -69,7 +69,7 @@ export function shapeMatches(data: any, limit: number) {
         workWays: pick(ids(on.workWays), namesById(workWays, 'workWayName'))
       },
       hours: Number.isFinite(hours) && hours > 0 ? hours : null,
-      hourlyRate: Number.isFinite(rate) && rate > 0 ? rate : null,
+      ...hourTerms(m),
       recurring: m.iskvua === true,
       rikmaId: project?.id ? String(project.id) : null,
       rikmaName: text(project?.attributes?.projectName),
@@ -86,7 +86,8 @@ export const listMyMatchesTool = createTool({
   description:
     'Open missions the platform has already matched to THIS user (from their skills, roles and ways of working), ' +
     'best first, with what they matched on, the hours and hourly rate offered, and the rikma. Each row carries the ' +
-    'public page where the person can read the mission and offer to take it - applying is their own step there.',
+    'public page where the person can read the mission and offer to take it - applying is their own step there. ' +
+    HOUR_RISK_NOTE,
   inputSchema: z.object({
     limit: z.number().int().min(1).max(50).optional().describe('Maximum rows, default 10.')
   }),

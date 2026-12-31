@@ -35,7 +35,9 @@
   let spec = $derived(effectiveSpec(/** @type {any} */ (row), edit));
   let calc = $derived(rowValue(row.group, spec));
 
-  let risk = $derived(Number(spec.riskPerHour) || 0);
+  /** The risk premium is one field on both: an hour of a mission, a price of a resource. */
+  let riskField = $derived(row.group === 'rikmaResources' ? 'riskPrice' : 'riskPerHour');
+  let risk = $derived(Number(spec[riskField]) || 0);
   /** The risk premium's field: open when one is set, then only its button moves it - emptying the number to retype it does not. */
   let riskOpen = $state(untrack(() => risk > 0));
 
@@ -45,6 +47,10 @@
   const checked = (/** @type {string} */ field) => val(field) === true;
   const err = (/** @type {string} */ field) => fieldError(row.group, field, edit?.spec?.[field]);
   const border = (/** @type {string} */ field) => (err(field) ? 'border-red-500' : 'border-barbi/30');
+  /** What a resource's price is counted in: "ILS per month". */
+  let moneyUnit = $derived(
+    ['monthly', 'yearly', 'daily'].includes(String(spec.kindOf)) ? `${currency} ${$t(`rikmaImport.row.period.${spec.kindOf}`)}` : currency
+  );
   const fmt = (/** @type {number} */ n) => n.toLocaleString(undefined, { maximumFractionDigits: 2 });
 
   function bump(/** @type {string} */ field, /** @type {number} */ delta, /** @type {number} */ max) {
@@ -168,6 +174,25 @@
   </div>
 {/snippet}
 
+<!-- The risk premium, a number of its own as in the site's forms (PLAN_COVER_THEN_SURPLUS §11). -->
+{#snippet riskSwitch(/** @type {string} */ hint)}
+  {#if riskOpen}
+    <p class="text-xs text-surfaceMuted">{hint}</p>
+  {/if}
+  {#if !readonly}
+    <button
+      type="button"
+      class="min-h-6 self-start text-sm font-semibold text-surfaceMuted underline"
+      onclick={() => {
+        if (riskOpen) onSpec(riskField, '');
+        riskOpen = !riskOpen;
+      }}
+    >
+      {riskOpen ? $t('mission.risk.remove') : $t('mission.risk.add')}
+    </button>
+  {/if}
+{/snippet}
+
 <div class="flex flex-col gap-3 rounded-lg border border-surfaceLine bg-surface p-3" data-testid="row-detail">
   {#if row.group === 'rikmaMissions'}
     {@render description('descrip')}
@@ -203,22 +228,7 @@
       {/if}
       {@render check('recurring', $t('rikmaImport.row.recurringToggle'))}
     </div>
-    <!-- The risk premium, a number of its own as in the mission form (PLAN_COVER_THEN_SURPLUS §11). -->
-    {#if riskOpen}
-      <p class="text-xs text-surfaceMuted">{$t('mission.risk.hint')}</p>
-    {/if}
-    {#if !readonly}
-      <button
-        type="button"
-        class="min-h-6 self-start text-sm font-semibold text-surfaceMuted underline"
-        onclick={() => {
-          if (riskOpen) onSpec('riskPerHour', '');
-          riskOpen = !riskOpen;
-        }}
-      >
-        {riskOpen ? $t('mission.risk.remove') : $t('mission.risk.add')}
-      </button>
-    {/if}
+    {@render riskSwitch($t('mission.risk.hint'))}
     <p class="text-sm font-semibold text-surfaceInk" data-testid="row-value">
       {#if calc}
         {$t('rikmaImport.row.value')}:
@@ -241,12 +251,19 @@
     <div class="flex flex-wrap items-end gap-4">
       {@render kindOf()}
       {@render number('quantity', $t('rikmaImport.row.quantity'), '', 1, $t('rikmaImport.hoursControl.minus'), $t('rikmaImport.hoursControl.plus'), 1_000_000)}
+      <!-- The price itself is in the row above; here it is again only beside the premium, so the two are read together. -->
+      {#if riskOpen}
+        {@render number('price', $t('mission.risk.resource.base'), moneyUnit)}
+        {@render number('riskPrice', $t('mission.risk.resource.label'), moneyUnit)}
+      {/if}
     </div>
+    {@render riskSwitch($t('mission.risk.resource.hint'))}
     {#if calc}
       <p class="text-sm font-semibold text-surfaceInk" data-testid="row-value">
         {$t('rikmaImport.row.value')}:
-        <span dir="ltr">{$t('rikmaImport.row.calc', { left: fmt(calc.left), right: fmt(calc.right), value: fmt(calc.value) })}</span>
-        {currency}
+        <span dir="ltr">{calc.right === 1 ? fmt(calc.value) : $t('rikmaImport.row.calc', { left: fmt(calc.left), right: fmt(calc.right), value: fmt(calc.value) })}</span>
+        {moneyUnit}
+        {#if risk > 0}<span class="block text-xs font-normal">{$t('mission.risk.part', { amount: `${fmt(risk * calc.right)} ${currency}` })}</span>{/if}
       </p>
     {/if}
   {:else if row.group === 'products'}

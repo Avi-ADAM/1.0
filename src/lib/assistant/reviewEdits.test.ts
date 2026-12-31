@@ -143,3 +143,11 @@ describe('stepNumber, addRowSpec & selectionOps', () => {
     ]);
   });
 });
+
+describe('a resource risk premium', () => {
+  it('is counted on top of the price, a single one included', () => {
+    expect(rowValue('rikmaResources', { price: 100, riskPrice: 50 })).toEqual({ left: 150, right: 1, value: 150 });
+    expect(rowValue('rikmaResources', { price: 100, riskPrice: 50, quantity: 3 })).toEqual({ left: 150, right: 3, value: 450 });
+    expect(rowValue('rikmaResources', { price: 100 })).toBeNull();
+  });
+});

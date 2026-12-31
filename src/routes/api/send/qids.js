@@ -787,7 +787,7 @@ const qids_base = {
               telegramId
               lang 
               mesimabetahaliches(filters:{ and: [ { finnished:{ne: true },forappruval: { ne: true } }, ${NOT_ARCHIVED} ] }) {data{id
-               attributes{name stname timer howmanyhoursalready hoursassinged perhour
+               attributes{name stname timer howmanyhoursalready hoursassinged perhour baseRate
               users_permissions_user{data{id}}
               acts{data{id attributes{shem myIshur link hashivut valiIshur des dateF dateS status naasa}}}
                activeTimer{data{id
@@ -16060,7 +16060,7 @@ ${PROMO_DECISION_FIELDS}
       sort: "createdAt:desc"
     ) {
       data { id attributes {
-        name descrip noofhours perhour iskvua isglobal dates sqadualed source createdAt
+        name descrip noofhours perhour baseRate iskvua isglobal dates sqadualed source createdAt
         location { lat lng radius location_hint location_mode }
         project { data { id attributes { projectName currencyCode profilePic { data { attributes { url formats } } } location { lat lng radius location_hint location_mode } } } }
         skills { data { id attributes { skillName localizations { data { attributes { skillName } } } } } }
@@ -16079,7 +16079,7 @@ ${PROMO_DECISION_FIELDS}
       sort: "createdAt:desc"
     ) {
       data { id attributes {
-        name descrip kindOf price howMeny recurring source createdAt
+        name descrip kindOf price easy howMeny recurring source createdAt
         location { lat lng radius location_hint location_mode }
         project { data { id attributes { projectName currencyCode profilePic { data { attributes { url formats } } } location { lat lng radius location_hint location_mode } } } }
         ratson { data { id attributes { lat lng radius isOnline entryCurrency } } }
@@ -19071,15 +19071,15 @@ ${PROMO_DECISION_FIELDS}
       data {
         id
         attributes {
-          projectName publicDescription descripFor city spirit joinPolicy restime createdAt
+          projectName currencyCode publicDescription descripFor city spirit joinPolicy restime createdAt
           codeLicense codeLicenseOpenYears
           linkToWebsite githublink drivelink discordlink fblink twiterlink watsapplink
           vallues { data { id attributes { valueName localizations { data { attributes { valueName } } } } } }
           user_1s { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
           tafkidims { data { id attributes { roleDescription } } }
-          open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name } } }
-          mesimabetahaliches(filters: { and: [ { finnished: { ne: true } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } } } } }
-          open_mashaabims(filters: { and: [ { archived: { ne: true } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name kindOf } } }
+          open_missions(filters: { and: [{ archived: { eq: false } }, { or: [{ source: { null: true } }, { source: { ne: "selfNomination" } }] }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name noofhours perhour baseRate } } }
+          mesimabetahaliches(filters: { and: [ { finnished: { ne: true } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name hoursassinged perhour baseRate users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } } } } }
+          open_mashaabims(filters: { and: [ { archived: { ne: true } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name kindOf price easy } } }
           mashabetahaliches(filters: { and: [ { finnished: { ne: true } }, ${NOT_ARCHIVED} ] }, pagination: { limit: 100 }) { data { id attributes { name kindOf users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } } } } }
           matanotofs(pagination: { limit: 100 }) { data { id attributes { name price } } }
         }

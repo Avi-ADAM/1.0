@@ -26,7 +26,9 @@ export type ResourceDraft = {
   kindOf?: ResourceKind;
   /** Price per unit / per cycle / in total, in `currency` (or the rikma's). */
   price?: number;
-  /** The most the rikma would put on it — the form's "value in the rikma". */
+  /** Risk premium, on top of `price` and counted as it is. */
+  risk?: number;
+  /** The value in the rikma, premium included — how links made before `risk` carry it. */
   maxPrice?: number;
   /** Units, for `perUnit`. */
   quantity?: number;
@@ -93,6 +95,8 @@ export function sanitizeResourceDraft(input: unknown): ResourceDraft | null {
     const n = nonNegative(o[key]);
     if (n != null) draft[key] = n;
   }
+  const risk = nonNegative(o.risk);
+  if (risk) draft.risk = risk;
   const quantity = nonNegative(o.quantity);
   if (quantity != null && quantity > 0) draft.quantity = quantity;
 

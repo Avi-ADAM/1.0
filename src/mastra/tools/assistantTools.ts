@@ -76,7 +76,7 @@ export const proposeRikmaBlueprintTool = createTool({
     'kindOf "monthly" (or "yearly") and its price per month; ongoing work every month is a mission with ' +
     '`recurring: true` and `hours` per month.\n' +
     '- a risk premium on a mission (תוספת סיכון - an hour worth more while income is not certain) goes in `riskPerHour`, on top of ' +
-    '`ratePerHour`, never folded into it. Do not add one the person did not ask for.\n' +
+    '`ratePerHour`; on a resource it goes in `riskPrice`, on top of `price`. Never fold it into them, and do not add one the person did not ask for.\n' +
     '- `why` on each row: one sentence of where it came from ("the site lists it at 180").\n' +
     'Pass projectId to add to a rikma the person is already a member of. ' +
     'The draft is the user\'s own; a rikma prepared for another person is prepareForSomeoneElse. ' +
@@ -123,7 +123,7 @@ const OpSchema = z.object({
     .describe('add: which list.'),
   label: z.string().optional().describe('add / rename.'),
   why: z.string().optional(),
-  spec: z.record(z.string(), z.any()).optional().describe('add / setSpec: e.g. { price, kindOf, keywords, categories, hours, ratePerHour, riskPerHour, holder }. null removes a key.'),
+  spec: z.record(z.string(), z.any()).optional().describe('add / setSpec: e.g. { price, kindOf, keywords, categories, hours, ratePerHour, riskPerHour, riskPrice (resources), holder }. null removes a key.'),
   productKey: z.string().optional().describe('link: the product.'),
   missionKeys: z.array(z.string()).optional().describe('link: missions that make one unit.'),
   resourceKeys: z.array(z.string()).optional().describe('link: resources that make one unit.'),

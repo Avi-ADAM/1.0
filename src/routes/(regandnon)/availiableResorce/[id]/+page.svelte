@@ -4,6 +4,7 @@
   import { provideRikmaCurrency } from '$lib/money/context.svelte';
   import { rikmaCurrency } from '$lib/money/resolve.js';
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
     import { toast } from 'svelte-sonner';
     import EntityIcon from '$lib/celim/icons/EntityIcon.svelte';
     import SucssesConf from '$lib/celim/sucssesConf.svelte';
@@ -458,6 +459,8 @@
                                             <span><Money amount={data.alld.price} /></span>
                                             {#if data.alld.price != data.alld.easy}
                                                 <span> ↔️ <Money amount={data.alld.easy} /></span>
+                                                <!-- On a wish the two are the customer's range, not a premium. -->
+                                                {#if hasProject && !ratsonId}<RiskPart perhour={data.alld.easy} baseRate={data.alld.price} class="text-sm opacity-80" />{/if}
                                             {/if}
                                             {#if data.alld.recurring}
                                                 <span class="text-gold"> {data.alld.kindOf == "yearly" ? $t('pages.availResource.perY') : $t('pages.availResource.perM')}</span>

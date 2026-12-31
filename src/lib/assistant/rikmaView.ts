@@ -23,7 +23,10 @@ export interface RikmaViewRow {
   ratePerHour?: number;
   /** What of `ratePerHour` is for the risk. */
   riskPerHour?: number;
+  /** For a resource: per unit / period, risk premium included. */
   price?: number;
+  /** What of `price` is for the risk. */
+  riskPrice?: number;
   quantity?: number;
   kindOf?: string;
   recurring?: boolean;
@@ -82,6 +85,7 @@ const strList = (v: unknown): string[] | undefined => {
 };
 
 const rateOf = (it: AssistantItem) => withRisk(num(it.spec?.ratePerHour), num(it.spec?.riskPerHour));
+const priceOf = (it: AssistantItem) => withRisk(num(it.spec?.price), num(it.spec?.riskPrice));
 
 export function blueprintToRikmaView(state: AssistantState): RikmaView {
   const f = state.fields ?? {};
@@ -103,13 +107,16 @@ export function blueprintToRikmaView(state: AssistantState): RikmaView {
     const out: RikmaViewRow = { label: it.label, holder: holderOf(it) };
     const text = plain(s.descrip);
     if (text) out.text = text;
-    for (const k of ['hours', 'price', 'quantity'] as const) {
+    for (const k of ['hours', 'quantity'] as const) {
       const v = num(s[k]);
       if (v !== undefined) out[k] = v;
     }
     const rate = rateOf(it);
     if (rate) out.ratePerHour = rate.perhour;
     if (rate?.baseRate != null) out.riskPerHour = num(s.riskPerHour);
+    const price = priceOf(it);
+    if (price) out.price = price.perhour;
+    if (price?.baseRate != null) out.riskPrice = num(s.riskPrice);
     if (str(s.kindOf)) out.kindOf = str(s.kindOf);
     if (s.recurring === true) out.recurring = true;
     for (const k of ['roles', 'skills', 'workways'] as const) {
@@ -162,7 +169,7 @@ export function blueprintToRikmaView(state: AssistantState): RikmaView {
     values.set(id, cur);
   };
   for (const it of missionItems) add(holderOf(it), (num(it.spec?.hours) ?? 0) * (rateOf(it)?.perhour ?? 0));
-  for (const it of resourceItems) add(holderOf(it), (num(it.spec?.price) ?? 0) * (num(it.spec?.quantity) ?? 1));
+  for (const it of resourceItems) add(holderOf(it), (priceOf(it)?.perhour ?? 0) * (num(it.spec?.quantity) ?? 1));
   const total = [...values.values()].reduce((s, v) => s + v.value, 0);
   const split = total > 0
     ? [...values.values()]

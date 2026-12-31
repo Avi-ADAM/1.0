@@ -14,6 +14,7 @@
 
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
+import { HOUR_RISK_NOTE, PRICE_RISK_NOTE, hourTerms, priceTerms } from '../lib/riskTerms';
 import { sendToSer } from '../../lib/send/sendToSer';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { isHiddenProject } from '../../lib/server/discovery/hiddenProjects.js';
@@ -59,9 +60,10 @@ export interface ProjectDetails {
   members?: string[];
   roles?: string[];
   roleIds?: Array<{ id: string; name: string }>;
-  openMissions?: { id: string; name: string }[];
-  missionsInProgress?: { id: string; name: string; holder: string | null }[];
-  openResources?: { id: string; name: string; kind: string | null }[];
+  currency?: string | null;
+  openMissions?: { id: string; name: string; hours: number | null; hourlyRate: number | null; riskPerHour?: number }[];
+  missionsInProgress?: { id: string; name: string; holder: string | null; hours: number | null; hourlyRate: number | null; riskPerHour?: number }[];
+  openResources?: { id: string; name: string; kind: string | null; value: number | null; riskPrice?: number }[];
   resourcesInProgress?: { id: string; name: string; kind: string | null; holder: string | null }[];
   products?: { id: string; name: string; price: number | null }[];
 }
@@ -124,16 +126,25 @@ export function shapeProjectDetails(project: any, userId: string): ProjectDetail
     roleIds: rows(a.tafkidims)
       .filter((r) => r.attributes?.roleDescription)
       .map((r) => ({ id: String(r.id), name: r.attributes.roleDescription })),
-    openMissions: rows(a.open_missions).map((m) => ({ id: String(m.id), name: m.attributes?.name ?? '' })),
+    currency: a.currencyCode ?? null,
+    openMissions: rows(a.open_missions).map((m) => ({
+      id: String(m.id),
+      name: m.attributes?.name ?? '',
+      hours: m.attributes?.noofhours ?? null,
+      ...hourTerms(m.attributes)
+    })),
     missionsInProgress: rows(a.mesimabetahaliches).map((m) => ({
       id: String(m.id),
       name: m.attributes?.name ?? '',
-      holder: holder(m)
+      holder: holder(m),
+      hours: m.attributes?.hoursassinged ?? null,
+      ...hourTerms(m.attributes)
     })),
     openResources: rows(a.open_mashaabims).map((r) => ({
       id: String(r.id),
       name: r.attributes?.name ?? '',
-      kind: r.attributes?.kindOf ?? null
+      kind: r.attributes?.kindOf ?? null,
+      ...priceTerms(r.attributes)
     })),
     resourcesInProgress: rows(a.mashabetahaliches).map((r) => ({
       id: String(r.id),
@@ -180,7 +191,8 @@ export const getProjectDetailsTool = createTool({
   id: 'getProjectDetails',
   description:
     'Get the facts about one rikma (project): name, public description, values, links (website, GitHub, Drive, social), ' +
-    'members, roles, open missions, missions in progress (and who holds them), open and in-progress resources, and products. ' +
+    'members, roles, open missions, missions in progress (and who holds them) with their hours and hourly rate, open and in-progress resources, and products. ' +
+    HOUR_RISK_NOTE + ' ' + PRICE_RISK_NOTE + ' ' +
     'Call this before planning or writing anything in a rikma - it is cheap and returns facts, unlike scanProjectDirectionsTool. ' +
     'For a rikma the user is not a member of, only the public face is returned (isMember:false).',
   inputSchema: z.object({
@@ -203,7 +215,7 @@ export const listProjectResourcesTool = createTool({
   description:
     'List what a rikma already has and needs: its links (live website, repo, Drive, social), resources in progress ' +
     '(equipment, money, services someone provides) and open resources it is looking for, plus its products. ' +
-    'Use it to check whether a rikma already has a website/repo before suggesting one. Members only.',
+    'Use it to check whether a rikma already has a website/repo before suggesting one. Members only. ' + PRICE_RISK_NOTE,
   inputSchema: z.object({
     projectId: z.string().describe('Rikma (project) id, from findUserProjectsTool.')
   }),

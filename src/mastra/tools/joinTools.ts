@@ -25,6 +25,7 @@ import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { env } from '$env/dynamic/private';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
+import { HOUR_RISK_NOTE, hourTerms } from '../lib/riskTerms';
 import { adminToken } from '../../lib/server/adminToken.js';
 import { voteHref } from '../../lib/notices/links';
 import { shapeApplications as shapeMyApplications } from '../../lib/candidacy/myApplications';
@@ -119,7 +120,7 @@ export const applyToMissionTool = createTool({
     'confirmedWithUser: true. When the mission is part of a customer\'s deal, every customer of that deal must sign ' +
     'too: the first call returns needsCustomerSignature and applies nothing; tell the user, and call again with ' +
     'customerSignatureUnderstood: true only if they still want to. To propose different terms, give the user the ' +
-    'mission page instead. Ids come from listMyMatchesTool or searchCatalogTool.',
+    'mission page instead. Ids come from listMyMatchesTool or searchCatalogTool. ' + HOUR_RISK_NOTE,
   inputSchema: z.object({
     openMissionId: z.string().min(1).describe('The open mission id.'),
     confirmedWithUser: z
@@ -145,10 +146,12 @@ export const applyToMissionTool = createTool({
 
       const a = om.attributes;
       const projectId = idOf(a.project);
+      const { riskPerHour } = hourTerms(a);
       const terms = {
         name: text(a.name),
         hours: num(a.noofhours),
         hourlyRate: num(a.perhour),
+        ...(riskPerHour ? { riskPerHour } : {}),
         rikmaName: text(a.project?.data?.attributes?.projectName)
       };
       const missionUrl = `${SITE}/availableMission/${openMissionId}`;

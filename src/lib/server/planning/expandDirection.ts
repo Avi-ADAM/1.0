@@ -255,7 +255,7 @@ export function toExpandedItem(row: PlannedRow, order: number): ExpandedItem {
         : row.kind === 'product'
           ? { ...base, kindOf: row.kindOf, price: row.price, quantity: row.quantity, keywords: row.keywords, categories: row.categories }
           : row.kind === 'resource'
-            ? { ...base, kindOf: row.kindOf, price: row.price, quantity: row.quantity }
+            ? { ...base, kindOf: row.kindOf, price: row.price, quantity: row.quantity, ...(row.risk ? { risk: row.risk } : {}) }
             : base;
 
   return {

@@ -243,3 +243,21 @@ describe('a mission with a risk premium', () => {
     expect(plan.boards[0].items[0]).toMatchObject({ valph: 100, risk: 50 });
   });
 });
+
+describe('a resource with a risk premium', () => {
+  const risky = it_({ key: 'q1', group: 'rikmaResources', label: 'מצלמה', spec: { price: 100, riskPrice: 50, quantity: 2, kindOf: 'perUnit' } });
+  const ctx = { projectId: '1', userId: '2', memberCount: 1 };
+
+  it('keeps the price plain and holds the premium in its value in the rikma', () => {
+    expect(resourceParams(risky, ctx)).toMatchObject({ price: 100, easy: 150, hm: 2 });
+    expect(resourceParams({ ...risky, spec: { price: 100 } }, ctx)).toMatchObject({ price: 100, easy: 100 });
+  });
+
+  it('says both on a recipe line and on a leftover board', () => {
+    const product = it_({ key: 'p9', group: 'products', label: 'x', spec: {} });
+    const params = productParams(product, { missions: [], resources: [risky] }, { items: [] }, ctx) as any;
+    expect(params.recipeResources[0]).toMatchObject({ pricePerUnit: 150, basePrice: 100 });
+    const { plan } = leftoverBoards({ items: [risky] }, ['q1'], 'x') as any;
+    expect(plan.boards[0].items[0]).toMatchObject({ price: 100, risk: 50 });
+  });
+});

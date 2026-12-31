@@ -130,8 +130,8 @@ export const agentTaskQids = {
   agentMissionDetails: `query AgentMissionDetails($missionId: ID!) {
     mesimabetahalich(id: $missionId) {
       data { id attributes {
-        name descrip
-        project { data { id attributes { projectName user_1s(pagination: { limit: 200 }) { data { id } } } } }
+        name descrip hoursassinged howmanyhoursalready perhour baseRate
+        project { data { id attributes { projectName currencyCode user_1s(pagination: { limit: 200 }) { data { id } } } } }
         users_permissions_user { data { id attributes { username nameLatin nameArabic nameCyrillic nameHebrew } } }
         activeTimer { data { id attributes { isActive } } }
         acts(pagination: { limit: 50 }) { data { id attributes { shem naasa valiIshur } } }

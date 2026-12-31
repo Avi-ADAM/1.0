@@ -343,7 +343,12 @@
     "base": "Value per hour without the risk",
     "part": "of which {{amount}} is for the risk",
     "sum": "{{total}} per hour in all",
-    "hint": "When it is not certain there will be income, you can agree that an hour is worth more. Everyone who votes sees how much of the value is for the risk. It counts only for this mission's hours."
+    "hint": "When it is not certain there will be income, you can agree that an hour is worth more. Everyone who votes sees how much of the value is for the risk. It counts only for this mission's hours.",
+    "resource": {
+      "base": "Value without the risk",
+      "label": "Risk premium",
+      "hint": "When it is not certain there will be income, you can agree that the resource is worth more. The premium is counted like the price itself: once, per unit or per period. Everyone who votes sees how much of the value is for the risk."
+    }
   },
   "form2": {
     "backfill": {

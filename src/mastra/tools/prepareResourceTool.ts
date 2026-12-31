@@ -49,12 +49,12 @@ export const prepareResourceTool = createTool({
         'How it is priced: "total" one-time (default), "daily" per day or night (a room, a drill; need startDate and endDate, 5th to 7th is two), "monthly" / "yearly" per cycle (need startDate; endDate unless recurring), ' +
           '"perUnit" price x quantity.'
       ),
-    price: z.number().nonnegative().optional().describe('Price - in total, per unit, or per cycle by kindOf.'),
-    maxPrice: z
+    price: z.number().nonnegative().optional().describe('Price - in total, per unit, or per cycle by kindOf. Without any risk premium.'),
+    risk: z
       .number()
       .nonnegative()
       .optional()
-      .describe('The most the rikma would credit for it (its value in the rikma). Defaults to price.'),
+      .describe('Risk premium (תוספת סיכון), added ON TOP of `price` and counted as it is (once, per unit or per cycle), while income is not certain; send the two apart, never one sum. Its value in the rikma is the two together. Only when the user asked for it.'),
     quantity: z.number().positive().optional().describe('Units, for kindOf "perUnit", or how many at once for "daily" (three rooms).'),
     recurring: z
       .boolean()

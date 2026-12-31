@@ -19,7 +19,7 @@
 
   /**
    * @typedef {{ kind: 'me' | 'open' } | { kind: 'partner', name: string }} Holder
-   * @typedef {{ label: string, text?: string, holder?: Holder, hours?: number, ratePerHour?: number, riskPerHour?: number,
+   * @typedef {{ label: string, text?: string, holder?: Holder, hours?: number, ratePerHour?: number, riskPerHour?: number, riskPrice?: number,
    *   price?: number, quantity?: number, kindOf?: string, recurring?: boolean,
    *   roles?: string[], skills?: string[], workways?: string[] }} Row
    * @typedef {Object} Props
@@ -369,6 +369,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/40 text-gold font-semibold">
                       {money(r.price)}{#if period}{' '}{period}{/if}
                     </span>
+                    {#if r.riskPrice}<span class="text-gray-300">{$t('mission.risk.part', { amount: money(r.riskPrice) })}</span>{/if}
                   {/if}
                   {#if r.quantity !== undefined && r.quantity !== 1}
                     <span class="px-2 py-0.5 rounded-full bg-white/10 text-gray-200">

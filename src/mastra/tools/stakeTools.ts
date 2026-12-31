@@ -19,6 +19,7 @@
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
+import { HOUR_RISK_NOTE, hourTerms } from '../lib/riskTerms';
 import { memberShares, partnersIn } from '../../lib/revenue/memberShares';
 import { coverKeyOf, coverLine } from '../../lib/revenue/coverView';
 import { coveredNow, SPLIT_RULE, type Covered } from '../lib/coveredNow';
@@ -63,6 +64,11 @@ export function shapeStake(peopleData: any, financialsData: any, callerId: strin
     return { covered: round2(line.before), uncovered: round2(line.missing) };
   };
 
+  const riskOf = (f: any) => {
+    const { riskPerHour } = hourTerms(f.attributes?.mesimabetahalich?.data?.attributes);
+    return riskPerHour ? { riskPerHour } : {};
+  };
+
   const members = shares.map((s) => {
     const uid = String(s.uid);
     const missions = fmiData
@@ -71,6 +77,8 @@ export function shapeStake(peopleData: any, financialsData: any, callerId: strin
         name: text(f.attributes?.missionName),
         hours: Number(f.attributes?.noofhours) || 0,
         hourlyRate: Number(f.attributes?.perhour) || 0,
+        // The finished row keeps the whole rate; what of it was for the risk is on the mission it came from.
+        ...riskOf(f),
         value: Number(f.attributes?.total) || 0
       }));
     const resources = rikmashes
@@ -119,6 +127,7 @@ export function shapeStake(peopleData: any, financialsData: any, callerId: strin
 export const getMyStakeTool = createTool({
   id: 'getMyStake',
   description:
+    HOUR_RISK_NOTE + ' ' +
     "The user's share in one of their rikmas, and every member's share, exactly as the rikma's split page computes " +
     'them: value from finished missions (approved hours x rate), resources the rikma received, and confirmed ' +
     'stipend payments - with the missions and resources behind each share. `covered` is how much of that value ' +

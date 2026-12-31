@@ -207,6 +207,9 @@ export function rikmaParams(
 /** The whole value of a mission's hour, and what of it is not for the risk. */
 const rateOf = (item: AssistantItem) => withRisk(num(item.spec?.ratePerHour), num(item.spec?.riskPerHour));
 
+/** The same two numbers for a resource, per unit / period: its value in the rikma, and what of it is not for the risk. */
+const priceOf = (item: AssistantItem) => withRisk(num(item.spec?.price), num(item.spec?.riskPrice));
+
 /** createMission. `me` is assigned to the importer; `open` and partner rows stay open. */
 export function missionParams(item: AssistantItem, ctx: ParamContext): Record<string, unknown> {
   const s = item.spec ?? {};
@@ -247,7 +250,8 @@ export function resourceParams(item: AssistantItem, ctx: ParamContext): Record<s
     name: item.label,
     ...(str(s.descrip) ? { description: str(s.descrip) } : {}),
     price,
-    easy: price,
+    // The value in the rikma holds the risk premium; `price` stays without it.
+    easy: priceOf(item)?.perhour ?? 0,
     kindOf,
     hm: num(s.quantity) && num(s.quantity)! > 0 ? num(s.quantity) : 1,
     ...(PER_PERIOD.has(kindOf) ? { recurring: true, startDate: now } : {}),
@@ -341,7 +345,8 @@ export function productParams(
     recipeResources: recipe.resources.map((r) => ({
       name: r.label,
       quantityPerUnit: num(r.spec?.quantity) ?? 1,
-      pricePerUnit: num(r.spec?.price) ?? 0,
+      pricePerUnit: priceOf(r)?.perhour ?? 0,
+      ...(priceOf(r)?.baseRate != null ? { basePrice: priceOf(r)!.baseRate } : {}),
       kindOf: str(r.spec?.kindOf) ?? 'total',
       notes: str(r.spec?.descrip) ?? '',
       assignedMemberId: assignee(r),
@@ -393,6 +398,7 @@ export function leftoverBoards(
           ...(num(s.riskPerHour) ? { risk: num(s.riskPerHour) } : {}),
           kindOf: str(s.kindOf) ?? null,
           price: num(s.price) ?? null,
+          ...(it.group === 'rikmaResources' && num(s.riskPrice) ? { risk: num(s.riskPrice) } : {}),
           quantity: num(s.quantity) ?? num(s.quant) ?? null,
           ...(it.group === 'products' ? { keywords: list(s.keywords), categories: list(s.categories) } : {})
         }

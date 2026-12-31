@@ -23,6 +23,7 @@
 
 import { createTool } from '@mastra/core/tools';
 import { z } from 'zod';
+import { HOUR_RISK_NOTE, PRICE_RISK_NOTE, hourTerms, priceTerms } from '../lib/riskTerms';
 import { sendToSer } from '../../lib/send/sendToSer';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { isHeld } from '../../lib/server/discovery/held.js';
@@ -113,6 +114,9 @@ export function shapeCatalog(kind: CatalogKind, data: any, query: string, limit:
       name: text(a.name),
       description,
       price: a.price ?? null,
+      ...(kind === 'missions' ? { hours: a.noofhours ?? null, ...hourTerms(a) } : {}),
+      // On a wish's resource the two prices are a range the customer would pay, not a premium.
+      ...(kind === 'resources' && project && !a.ratson?.data ? priceTerms(a) : {}),
       projectId: project?.id ? String(project.id) : null,
       projectName: text(project?.attributes?.projectName),
       // The public pages, spelling included: /availiableResorce is the route.
@@ -137,7 +141,8 @@ export const searchCatalogTool = createTool({
   description:
     'Search what the platform already offers publicly: products for sale, open missions (work looking for someone) ' +
     'and open resources (equipment, money, services a rikma needs). Use it before opening a new wish or mission - ' +
-    'somebody may already do this. Public data only.',
+    'somebody may already do this. Public data only. ' +
+    HOUR_RISK_NOTE + ' ' + PRICE_RISK_NOTE,
   inputSchema: z.object({
     query: z.string().min(2).max(100).describe('Free text; matched against names, descriptions and rikma names.'),
     kinds: z

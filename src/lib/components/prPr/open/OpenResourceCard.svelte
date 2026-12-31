@@ -1,5 +1,6 @@
 <script>
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
   /**
    * One needed resource (`open_mashaabim`, or a `pmash` still awaiting a vote)
    * as a card on the "open for partners" board.
@@ -129,6 +130,7 @@
       <div>
         <dt class="text-gold-l">{$t('mash.shovile')}</dt>
         <dd class="font-bold text-slate-100"><Money amount={totals.maxPrice} {currency} {projectId} /></dd>
+        <RiskPart perhour={totals.maxPrice} baseRate={totals.price} {projectId} class="text-[0.7rem] text-slate-300" />
       </div>
     {/if}
     {#if totals.quantity !== null}

@@ -344,7 +344,12 @@
     "base": "Valor por hora sin el riesgo",
     "part": "de los cuales {{amount}} son por el riesgo",
     "sum": "{{total}} por hora en total",
-    "hint": "Cuando aún no es seguro que haya ingresos, se puede acordar que la hora valga más. Quien vota ve qué parte del valor es por el riesgo. Solo cuenta para las horas de esta misión."
+    "hint": "Cuando aún no es seguro que haya ingresos, se puede acordar que la hora valga más. Quien vota ve qué parte del valor es por el riesgo. Solo cuenta para las horas de esta misión.",
+    "resource": {
+      "base": "Valor sin el riesgo",
+      "label": "Prima de riesgo",
+      "hint": "Cuando aún no es seguro que haya ingresos, se puede acordar que el recurso valga más. La prima se cuenta como el precio: una vez, por unidad o por periodo. Quien vota ve qué parte del valor es por el riesgo."
+    }
   },
   "form2": {
     "backfill": {

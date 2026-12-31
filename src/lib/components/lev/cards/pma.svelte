@@ -1,6 +1,7 @@
 <script>
   import CurrencySymbol from '$lib/components/money/CurrencySymbol.svelte';
   import Money from '$lib/components/money/Money.svelte';
+  import RiskPart from '$lib/components/money/RiskPart.svelte';
   import Chaticon from '../../../celim/chaticon.svelte';
   import { lang } from '$lib/stores/lang.js';
   import { t, isRtl} from '$lib/translations';
@@ -409,6 +410,14 @@
           >
             <Money amount={total} {projectId} />
           </span>
+        {/if}
+        {#if Number(easy) > 0 && !(pricePerUnit > 0)}
+          <RiskPart
+            perhour={recurring ? cycleValue(terms) : total}
+            baseRate={recurring ? cycleValue({ ...terms, price: Number(price) || 0 }) : resourceValue({ ...terms, price: Number(price) || 0 })}
+            {projectId}
+            class="w-full text-sm opacity-80"
+          />
         {/if}
       </div>
 

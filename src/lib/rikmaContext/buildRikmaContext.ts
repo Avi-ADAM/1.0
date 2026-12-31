@@ -426,6 +426,11 @@ export async function buildRikmaContext(
               isActiveTimer: !!mm.isActiveTimer,
               dueDate: mm.dueDate ?? null,
               assignedUsers: arr(mm.assignedUsers),
+              hoursAssigned: mm.hoursAssigned ?? null,
+              hoursDone: mm.hoursDone ?? null,
+              // The whole hour; `riskPerHour` is what of it is for the risk.
+              hourlyRate: mm.hourlyRate ?? null,
+              ...(mm.riskPerHour ? { riskPerHour: mm.riskPerHour } : {}),
               memberWritten: {
                 name: mm.name ?? '',
                 description: text(mm.description),

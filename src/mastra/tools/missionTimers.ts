@@ -5,6 +5,7 @@ import { sendToSer } from '../../lib/send/sendToSer.js';
 import { startTimer, stopTimer } from '../../lib/func/timers.js';
 import { fuzzyMissionMatch, sortMissionsByRelevance } from '../../lib/utils/fuzzyMatch.js';
 import { getMcpContext, setMcpContext } from '../../lib/server/mcpContext.js';
+import { HOUR_RISK_NOTE, hourTerms } from '../lib/riskTerms';
 import { memberName } from '../../lib/translation/displayName.js';
 
 // Enhanced schema definitions
@@ -17,6 +18,10 @@ const MissionDetailSchema = z.object({
   isActiveTimer: z.boolean(),
   timerId: z.string().nullable(),
   totalTimeSpent: z.number().optional(),
+  hoursAssigned: z.number().nullable().optional(),
+  hoursDone: z.number().nullable().optional(),
+  hourlyRate: z.number().nullable().optional(),
+  riskPerHour: z.number().optional(),
   status: z.string().optional(),
   priority: z.string().optional(),
   dueDate: z.string().nullable().optional(),
@@ -30,6 +35,13 @@ const MissionDetailSchema = z.object({
     completed: z.boolean().optional()
   })).optional(),
   tags: z.array(z.string()).optional()
+});
+
+/** Hours and the value of an hour, as a running mission holds them. */
+const workTerms = (a: any) => ({
+  hoursAssigned: a?.hoursassinged ?? null,
+  hoursDone: a?.howmanyhoursalready ?? null,
+  ...hourTerms(a)
 });
 
 /** Start of the timer segment that has no stop yet — the running session. */
@@ -63,7 +75,7 @@ const TimerDetailSchema = z.object({
 // Tool: Get Mission Details
 export const getMissionDetailsTool = createTool({
   id: 'getMissionDetails',
-  description: 'Get detailed information about a specific mission including tasks, timeline, and current status',
+  description: 'Get detailed information about a specific mission including tasks, timeline, hours, hourly rate and current status. ' + HOUR_RISK_NOTE,
   inputSchema: z.object({
     missionId: z.string().describe('Mission ID to get details for')
   }),
@@ -101,6 +113,7 @@ export const getMissionDetailsTool = createTool({
         description: missionData.attributes.descrip || '',
         projectId: missionData.attributes.project?.data?.id || null,
         projectName: missionData.attributes.project?.data?.attributes?.projectName || 'N/A',
+        ...workTerms(missionData.attributes),
         isActiveTimer: missionData.attributes.activeTimer?.data?.attributes?.isActive || false,
         timerId: missionData.attributes.activeTimer?.data?.id || null,
         status: missionData.attributes.status || 'active',
@@ -133,7 +146,7 @@ export const getMissionDetailsTool = createTool({
 // Tool: List User Missions with Filters
 export const listUserMissionsTool = createTool({
   id: 'listUserMissions',
-  description: 'List user missions with various filtering options',
+  description: 'List user missions with various filtering options, with their hours and hourly rate. ' + HOUR_RISK_NOTE,
   inputSchema: z.object({
     filter: z.enum(['all', 'active', 'completed', 'startable', 'stoppable', 'overdue']).optional().default('all').describe('Filter missions by status'),
     projectId: z.string().optional().describe('Filter by specific project ID (numeric)'),
@@ -227,6 +240,7 @@ export const listUserMissionsTool = createTool({
         description: item.attributes.description || '',
         projectId: item.attributes.project?.data?.id || null,
         projectName: item.attributes.project?.data?.attributes?.projectName || 'N/A',
+        ...workTerms(item.attributes),
         isActiveTimer: item.attributes.activeTimer?.data?.attributes?.isActive || false,
         timerId: item.attributes.activeTimer?.data?.id || null,
         status: item.attributes.status || 'active',

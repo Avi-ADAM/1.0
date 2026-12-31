@@ -71,7 +71,9 @@ type RecipeResourceInput = {
   openMashaabimId?: string | null;
   name?: string;
   quantityPerUnit?: number;
+  /** The whole value of a unit; with a risk premium, `basePrice` is what it is without it. */
   pricePerUnit?: number;
+  basePrice?: number | null;
   kindOf?: string;
   mode?: 'createNew' | 'consumeExisting' | 'reuseSp';
   assignedMemberId?: string | null;
@@ -570,7 +572,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
             projectId,
             name: resourceName,
             description: r.notes || '',
-            price: Number(r.pricePerUnit) || 0,
+            price: Number(r.basePrice ?? r.pricePerUnit) || 0,
             easy: Number(r.pricePerUnit) || 0,
             hm: Number(r.quantityPerUnit) || 1,
             kindOf: enumKindOf || 'total',
@@ -587,7 +589,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
               {
                 name: resourceName,
                 project: projectId,
-                price: toRikma(r.pricePerUnit),
+                price: toRikma(r.basePrice ?? r.pricePerUnit),
                 easy: toRikma(r.pricePerUnit),
                 hm: Number(r.quantityPerUnit) || 1,
                 kindOf: enumKindOf || 'total',
@@ -615,7 +617,7 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
           const pmashVars: Record<string, unknown> = {
               name: r.name || `${String(name).trim()} - resource`,
               project: projectId,
-              price: toRikma(r.pricePerUnit),
+              price: toRikma(r.basePrice ?? r.pricePerUnit),
               easy: toRikma(r.pricePerUnit),
               hm: Number(r.quantityPerUnit) || 1,
               kindOf: enumKindOf || 'total',

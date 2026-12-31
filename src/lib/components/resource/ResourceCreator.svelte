@@ -38,6 +38,7 @@
   } from '@lucide/svelte';
   import { isTimed, kindChoices, offeredKind } from '$lib/resources/kinds';
   import { resourcePeriods, resourceValue } from '$lib/resources/value';
+  import { riskPart, withRisk } from '$lib/missions/riskRate';
   import { pastCycleWindows, backfillTotal, MAX_BACKFILL_CYCLES } from '$lib/recurring/backfill';
 
   /**
@@ -108,6 +109,18 @@
   let entryCurrency = $state(enclosingRikma() ?? DEFAULT_CURRENCY);
   let maxInvestment = $state(0);
   let maxInvestmentTouched = $state(false);
+  // The risk premium, a number of its own as on a mission ($lib/missions/riskRate):
+  // `price` is the value without it, and the rikma counts the two together (`easy`).
+  // Only a rikma has someone to agree on it; publishMode keeps its min / max range.
+  let risk = $state(0);
+  let riskOpen = $state(false);
+  const riskSum = $derived(
+    riskOpen && projectId && !specMode && !publishMode ? Math.max(0, Number(risk) || 0) : 0
+  );
+  /** What one of it is worth in the rikma, premium included. */
+  const rikmaValue = $derived(
+    publishMode ? Number(maxInvestment) || Number(price) || 0 : (withRisk(price, riskSum)?.perhour ?? 0)
+  );
   let kindOf = $state('total');
   let hm = $state(1);
   let linkto = $state('');
@@ -201,14 +214,15 @@
   const worth = (each) =>
     +resourceValue({ kindOf, price: each, units: showQuantity ? hm : 1, start: startDate, end: endDate }).toFixed(2);
   let totalPrice = $derived(worth(price));
-  let totalMax = $derived(worth(maxInvestment > 0 ? maxInvestment : price));
+  let totalMax = $derived(worth(rikmaValue));
+  let riskTotal = $derived(riskSum > 0 ? riskPart(totalMax, totalPrice) : 0);
 
   // ₪ לחודש עבור הצגת השווי ברקמה — רק להוצאה מתחדשת בלי תאריך סיום, שממשיכה
   // לחייב ללא הגבלה ולכן נמדדת בזרימה חודשית ולא בסכום חד-פעמי.
   let equityMonthlyValue = $derived(
     (() => {
       if (!isRecurring || endDate) return null;
-      const per = maxInvestment > 0 ? maxInvestment : price;
+      const per = rikmaValue;
       if (!(per > 0)) return null;
       const months =
         Math.max(1, Number(cycleSize) || 1) * (kindOf === 'yearly' ? 12 : 1);
@@ -288,12 +302,8 @@
    * @param {any} spec
    */
   function applyDraftExtras(spec) {
-    if (spec.maxPrice != null) {
-      maxInvestment = Number(spec.maxPrice) || 0;
-      maxInvestmentTouched = true;
-    } else if (spec.price != null) {
-      maxInvestment = Number(spec.price) || 0;
-    }
+    // `maxPrice` is how a link made before the premium had its own field says it.
+    setRisk(Number(spec.risk) || riskPart(spec.maxPrice, spec.price ?? 0));
     if (spec.startDate) startDate = String(spec.startDate);
     if (spec.endDate) endDate = String(spec.endDate);
     if (spec.recurring && (kindOf === 'monthly' || kindOf === 'yearly')) {
@@ -388,6 +398,12 @@
     }
   }
 
+  /** A template or a draft brings its premium with it; it stays in sight and can be taken off. */
+  function setRisk(value) {
+    risk = value;
+    riskOpen = value > 0;
+  }
+
   function handleMaxInvestmentInput(value) {
     maxInvestmentTouched = true;
     maxInvestment = value;
@@ -418,6 +434,7 @@
       template.attributes.easy &&
         template.attributes.easy !== template.attributes.price
     );
+    setRisk(riskPart(template.attributes.easy, template.attributes.price ?? 0));
     kindOf = offeredKind(template.attributes.kindOf) ?? 'total';
     linkto = template.attributes.linkto || '';
     resetSelfAssignmentState();
@@ -562,7 +579,7 @@
         name,
         description,
         price: Number(price) || 0,
-        easy: Number(maxInvestment) || Number(price) || 0,
+        easy: rikmaValue,
         entryCurrency: entryCurrency !== rikmaCur ? entryCurrency : undefined,
         kindOf,
         recurring: isRecurring && (kindOf === 'monthly' || kindOf === 'yearly'),
@@ -702,7 +719,7 @@
       : null
   );
   const formulaText = $derived.by(() => {
-    const p = moneyText(price);
+    const p = moneyText(publishMode ? price : rikmaValue);
     if (isRecurring) {
       const unit = kindOf === 'yearly' ? 'Year' : 'Month';
       return cycles > 1
@@ -722,10 +739,12 @@
     // A one-time price is the total itself; the kind is already in the meta line.
     return '';
   });
-  const totalText = $derived(moneyText(totalPrice));
+  const totalText = $derived(moneyText(publishMode ? totalPrice : totalMax));
   const maxDiffers = $derived((+totalMax || 0) !== (+totalPrice || 0));
   const maxText = $derived(
-    rc(publishMode ? 'form2.upTo' : 'form2.rikmaValue', { value: moneyText(totalMax) })
+    publishMode
+      ? rc('form2.upTo', { value: moneyText(totalMax) })
+      : $t('mission.risk.part', { amount: moneyText(riskTotal) })
   );
   const summaryMeta = $derived(
     [
@@ -941,7 +960,7 @@
           <div>
             <div class="mb-2 flex min-h-6 items-center justify-between gap-2">
               <label for="resource-price" class="whitespace-nowrap text-sm font-bold text-[#2a1420]"
-                >{publishMode ? rc('minValue') : rc('price')}</label
+                >{publishMode ? rc('minValue') : riskOpen && inProject ? $t('mission.risk.resource.base') : rc('price')}</label
               >
               {#if inProject}
                 <CurrencyPicker id="resource-currency" bind:value={entryCurrency} compact class="!border-[#e4d9c4] !bg-[#fffdf8] !text-[#2a1420]" />
@@ -962,10 +981,11 @@
               </span>
             </div>
           </div>
+          {#if publishMode}
           <div>
             <div class="mb-2 flex min-h-6 items-center">
               <label for="resource-max" class="text-sm font-bold text-[#2a1420]"
-                >{publishMode ? rc('maxValue') : rc('maxInvestment')}</label
+                >{rc('maxValue')}</label
               >
             </div>
             <div class="{fieldBox} flex h-[52px] items-center overflow-hidden">
@@ -983,9 +1003,10 @@
               </span>
             </div>
             <p class="m-0 mt-1.5 text-[13px] text-[#6b5560]">
-              {publishMode ? rc('maxValueHint') : rc('maxInvestmentHint')}
+              {rc('maxValueHint')}
             </p>
           </div>
+          {/if}
           {#if showQuantity}
             <div>
               <label for="resource-quantity" class={lbl}>{rc('quantity')}</label>
@@ -1001,6 +1022,45 @@
             </div>
           {/if}
         </div>
+
+        {#if inProject}
+          <!-- The risk premium (PLAN_COVER_THEN_SURPLUS §11): as in the mission form, a number
+               of its own, so everyone who votes sees how much of the value is for the risk. -->
+          {#if riskOpen}
+            <div class="rounded-2xl border border-[#efe6d3] bg-[#fffdf8] p-4">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <label for="resource-risk" class="text-sm font-bold text-[#2a1420]">{$t('mission.risk.resource.label')}</label>
+                <button
+                  type="button"
+                  onclick={() => (riskOpen = false)}
+                  class="min-h-6 text-sm font-semibold text-[#6b5560] underline">{$t('mission.risk.remove')}</button
+                >
+              </div>
+              <div class="{fieldBox} flex h-[52px] items-center overflow-hidden">
+                <input
+                  id="resource-risk"
+                  type="number"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  bind:value={risk}
+                  aria-describedby="resource-risk-hint"
+                  class="h-full w-full min-w-0 flex-1 border-0 bg-transparent px-3.5 text-xl font-bold outline-none"
+                />
+                <span class="flex-none pe-3.5 text-lg font-bold text-[#6b5560]">
+                  <CurrencySymbol currency={entryCurrency} />
+                </span>
+              </div>
+              <p id="resource-risk-hint" class="mb-0 mt-2 text-[13px] text-[#6b5560]">{$t('mission.risk.resource.hint')}</p>
+            </div>
+          {:else}
+            <button
+              type="button"
+              onclick={() => (riskOpen = true)}
+              class="min-h-6 self-start text-sm font-semibold text-[#6b5560] underline">{$t('mission.risk.add')}</button
+            >
+          {/if}
+        {/if}
 
         {#if canBeRecurring}
           <div class="flex flex-col gap-3">
@@ -1401,7 +1461,7 @@
         meta={summaryMeta}
         valueLabel={publishMode ? rc('minValue') : rc('totalPrice')}
         total={totalText}
-        formula={maxDiffers ? `${formulaText} · ${maxText}` : formulaText}
+        formula={maxDiffers ? [formulaText, maxText].filter(Boolean).join(' · ') : formulaText}
         {checks}
         note={consentNote}
       >
@@ -1421,7 +1481,7 @@
       meta={summaryMeta}
       valueLabel={publishMode ? rc('minValue') : rc('totalPrice')}
       total={totalText}
-      formula={maxDiffers ? `${formulaText} · ${maxText}` : formulaText}
+      formula={maxDiffers ? [formulaText, maxText].filter(Boolean).join(' · ') : formulaText}
       {checks}
       note={consentNote}
     >

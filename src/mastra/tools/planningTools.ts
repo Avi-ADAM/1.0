@@ -342,7 +342,7 @@ export const createPlanBoardTool = createTool({
           rationale: z.string().optional().describe('One sentence on why this row, shown to the members.'),
           nhours: z.number().optional().describe('mission only: estimated hours.'),
           valph: z.number().optional().describe('mission only: value per hour, without any risk premium.'),
-          risk: z.number().min(0).optional().describe('mission only. Risk premium per hour (תוספת סיכון), added ON TOP of `valph` while income is not certain; send the two apart, never one sum. Only when the user asked for it.'),
+          risk: z.number().min(0).optional().describe('mission / resource only. Risk premium (תוספת סיכון), added ON TOP of `valph` (per hour) or of a resource `price` while income is not certain; send the two apart, never one sum. Only when the user asked for it.'),
           skills: z
             .array(z.string())
             .optional()
