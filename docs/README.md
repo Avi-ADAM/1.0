@@ -133,7 +133,6 @@
 | [PLAN_GROWTH_AGENT](./inprogress/PLAN_GROWTH_AGENT.md) | `/growth` ורשימת לקוחות לכל רקמה בנויים. נשאר §10.5: איתור אוטומטי |
 | [PLAN_SUPPLIER_GROWTH](./inprogress/PLAN_SUPPLIER_GROWTH.md) | SG0–SG1 בנויים (`/join/supplier`). SG2–SG6 פתוחים |
 | [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md) | L0 + S0 בנויים. S1 (נתיבי `/xx/`)–S4 פתוחים |
-| [PLAN_JA_LOCALE](./inprogress/PLAN_JA_LOCALE.md) | יפנית, השפה התשיעית. בנויה, ממתינה ל-deploy (**1.0b לפני האתר**) ולקריאה של דובר יפנית |
 | [PLAN_UGC_TRANSLATION](./inprogress/PLAN_UGC_TRANSLATION.md) | P0–P3 בנויים והמילוי היומי רץ. P4 ואילך |
 
 ### תשתית ואבטחה
@@ -206,7 +205,7 @@
 | [PLAN_EXTERNAL_SALES_API](./done/PLAN_EXTERNAL_SALES_API.md) · [PLAN_EXTERNAL_TASKS_API](./done/PLAN_EXTERNAL_TASKS_API.md) | הכתובות עברו ל-`/api/v1/r/{rikma}/…` |
 | [PLAN_EVENTS_WEBINARS](./done/PLAN_EVENTS_WEBINARS.md) | דף נחיתה, הרשמה, תזכורות ומסך מגיש. W5 רק אם יידרש |
 | [PLAN_DISCOVERY_MAP](./done/PLAN_DISCOVERY_MAP.md) · [PLAN_HUB_LEV_DEMAND_SYNC](./done/PLAN_HUB_LEV_DEMAND_SYNC.md) · [PLAN_LOCATION_MAPS](./done/PLAN_LOCATION_MAPS.md) · [PLAN_central_page](./done/PLAN_central_page.md) | `/demand`, `/hub`, מפות |
-| [PLAN_EN_READINESS](./done/PLAN_EN_READINESS.md) · [PLAN_ZH_LOCALE](./done/PLAN_ZH_LOCALE.md) · [PLAN_FR_LOCALE](./done/PLAN_FR_LOCALE.md) · [PLAN_HI_LOCALE](./done/PLAN_HI_LOCALE.md) · [PLAN_LTR_LAYOUT](./done/PLAN_LTR_LAYOUT.md) | שפות וכיוון |
+| [PLAN_EN_READINESS](./done/PLAN_EN_READINESS.md) · [PLAN_ZH_LOCALE](./done/PLAN_ZH_LOCALE.md) · [PLAN_FR_LOCALE](./done/PLAN_FR_LOCALE.md) · [PLAN_HI_LOCALE](./done/PLAN_HI_LOCALE.md) · [PLAN_JA_LOCALE](./done/PLAN_JA_LOCALE.md) · [PLAN_LTR_LAYOUT](./done/PLAN_LTR_LAYOUT.md) | שפות וכיוון |
 | [STRAPI_TEXT_TRANSLATION_SETUP](./done/STRAPI_TEXT_TRANSLATION_SETUP.md) · [VOCAB_UNIFIED](./done/VOCAB_UNIFIED.md) | תרגום תוכן ומילון משותף |
 | [PLAN_TAURI_WINDOWS](./done/PLAN_TAURI_WINDOWS.md) | תוכנה ל-Windows, `/download` |
 | [PLAN_T10_COMPACTION](./done/PLAN_T10_COMPACTION.md) · [RUNBOOK_SPACE_PILOT](./done/RUNBOOK_SPACE_PILOT.md) | השכבה המבוזרת. הפיילוט היסטורי; הדוח וטבלת אי-ההתאמות עדיין שימושיים |

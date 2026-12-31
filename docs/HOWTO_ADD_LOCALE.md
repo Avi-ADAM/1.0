@@ -2,7 +2,7 @@
 
 > מדריך קבוע. נבנה מהמסלול של `zh` (2026-12-07), `fr` (2026-12-09) `hi` (2026-12-18) ו־`ja` (2026-12-31) —
 > [PLAN_ZH_LOCALE](./done/PLAN_ZH_LOCALE.md) הוא המפה המלאה, [PLAN_FR_LOCALE](./done/PLAN_FR_LOCALE.md)
-> הוא הגרסה הקצרה, ו־[PLAN_JA_LOCALE](./inprogress/PLAN_JA_LOCALE.md) הוא העדכני. **למה ובאיזה סדר** — [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md).
+> הוא הגרסה הקצרה, ו־[PLAN_JA_LOCALE](./done/PLAN_JA_LOCALE.md) הוא העדכני. **למה ובאיזה סדר** — [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md).
 >
 > **הרישום האחד:** `src/lib/i18n/locales.js`. כמעט כל רשימת שפות באתר נגזרת ממנו,
 > ו־`npm run check:locales` נכשל על רשימה שנכתבה ביד.

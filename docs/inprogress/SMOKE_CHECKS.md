@@ -9,7 +9,7 @@
 ## לבד, בדפדפן אחד (כשעה)
 
 - [ ] **יצירה מהירה** ([PLAN_QUICK_CREATE](../done/PLAN_QUICK_CREATE.md) §7): `+` מתוך מסך שאינו של רקמה ← מטלה ← בחירת רקמה ← נפתח הטופס הנכון. פעם אחת בטלפון.
-- [ ] **יפנית** ([PLAN_JA_LOCALE](./PLAN_JA_LOCALE.md), אחרי deploy): אותה בדיקה כמו בשורה הבאה, ובנוסף כרטיס שיתוף עם כותרת ביפנית.
+- [ ] **יפנית** ([PLAN_JA_LOCALE](../done/PLAN_JA_LOCALE.md), באוויר): אותה בדיקה כמו בשורה הבאה, ובנוסף כרטיס שיתוף עם כותרת ביפנית.
 - [ ] **צרפתית, סינית, הינדי** ([HOWTO_ADD_LOCALE](../HOWTO_ADD_LOCALE.md) §7): הדפים מוגשים. נשאר לשמור את השפה ב-`/me/settings`, לרענן, לעבור על `/lev`, `/hub` ו-`/moach/<id>`, ולקבל מייל אחד בשפה.
 - [ ] **הזמנת שותף מטופס משימה** ([PLAN_INVITE_PARTNER_TO_MISSION](../done/PLAN_INVITE_PARTNER_TO_MISSION.md)): קישור ומייל, ברקמה של אדם אחד.
 - [ ] **מפתח AI אישי** ([PLAN_OWN_AI_KEY](../done/PLAN_OWN_AI_KEY.md)): להגדיר `AI_KEY_SECRET`, לחבר מפתח אחד ב-`/me/settings/ai`, לשלוח הודעה, למחוק.

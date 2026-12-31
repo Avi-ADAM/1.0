@@ -76,7 +76,7 @@
 | [PLAN_RIKMA_AS_PARTNER](./inprogress/PLAN_RIKMA_AS_PARTNER.md) K4+ | הכניסה והחותמים בנויים | שתי רקמות אמיתיות שרוצות בכך |
 | [PLAN_POOL_PRODUCT](./inprogress/PLAN_POOL_PRODUCT.md) P3.5+, [PLAN_SHARED_PURCHASE](./inprogress/PLAN_SHARED_PURCHASE.md) | הבסיס בנוי | מאגד ראשון עם אנשים |
 | [PLAN_MONEY_RAILS](./tbd/PLAN_MONEY_RAILS.md) | תכנון | כמה עסקאות שנסגרו ונתקעו בהעברת הכסף |
-| [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md) S1+ ושפות נוספות | שמונה שפות באוויר, התשיעית (יפנית) בנויה וטרם נפרסה | שיפור במשפך (2.3). תנועה לדף שלא ממיר לא עוזרת |
+| [PLAN_MULTILINGUAL_SEO](./inprogress/PLAN_MULTILINGUAL_SEO.md) S1+ ושפות נוספות | תשע שפות באוויר | שיפור במשפך (2.3). תנועה לדף שלא ממיר לא עוזרת |
 | [PLAN_WEBMCP](./inprogress/PLAN_WEBMCP.md) W2b+, [PLAN_N8N_INTEGRATION](./inprogress/PLAN_N8N_INTEGRATION.md) N1+, [PLAN_TAURI_MOBILE](./inprogress/PLAN_TAURI_MOBILE.md) SPA | שלב ראשון בנוי | בקשה של משתמש או של שותף |
 | [PLAN_VOLUNTEER_RIKMA](./inprogress/PLAN_VOLUNTEER_RIKMA.md) P4+ | דף תמיכה ותרומה ידנית בנויים | עמותה אחת שמתחילה להשתמש |
 | [PLAN_LEV_COINS](./inprogress/PLAN_LEV_COINS.md) 6–7, [PLAN_VIDEO_GALLERY](./tbd/PLAN_VIDEO_GALLERY.md), [PLAN_SERIES_RIKMA](./tbd/PLAN_SERIES_RIKMA.md) | — | אין תלות. רק אחרי שלבים 1–3 |
