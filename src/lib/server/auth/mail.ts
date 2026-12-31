@@ -33,7 +33,7 @@ export async function sendAuthMail(m: Mail): Promise<void> {
     const [{ render }, { default: AuthMail }] = await Promise.all([import('svelty-email'), import('$lib/components/mail/authMail.svelte')]);
     const props = { kind: m.kind, link, lang };
     const { html, text } = await render(AuthMail, props);
-    const sent = await sendMailSafe({ to: m.to, subject: SUBJECT[m.kind][lang], html, text });
+    const sent = await sendMailSafe({ to: m.to, subject: SUBJECT[m.kind][lang], html, text, urgent: true, ...(m.kind === 'reset' ? { goodForMs: 55 * 60_000 } : {}) });
     if (!sent.ok) log.warn('auth mail not sent', { kind: m.kind });
   } catch (e) {
     log.error('auth mail failed', { kind: m.kind, error: (e as Error).name });

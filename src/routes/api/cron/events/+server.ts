@@ -40,6 +40,8 @@ export const GET: RequestHandler = async ({ request, url, fetch }) => {
           subject: m.subject,
           html: m.html,
           text: m.text,
+          // Its reader is waiting for it: "we start in an hour" is of no use tomorrow.
+          ...(m.goodForMs ? { urgent: true, goodForMs: m.goodForMs } : {}),
           ...(m.ics
             ? { attachments: [{ filename: 'event.ics', content: m.ics, contentType: `text/calendar; charset=utf-8; method=${m.icsMethod ?? 'PUBLISH'}` }] }
             : {})

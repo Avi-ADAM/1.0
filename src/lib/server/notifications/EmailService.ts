@@ -148,7 +148,7 @@ export class EmailService {
         throw new Error(`Email API returned status ${response.status}`);
       }
 
-      console.log(`EmailService: Email sent successfully to ${user.email}`);
+      console.log(`EmailService: Email taken for sending to ${user.email}`);
     } catch (error) {
       console.error(`EmailService: Failed to send email to ${user.email}:`, error);
       throw error; // Re-throw so Promise.allSettled can catch it

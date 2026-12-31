@@ -152,6 +152,8 @@ export interface BuiltMail {
   text: string;
   ics: string | null;
   icsMethod: 'PUBLISH' | 'CANCEL' | null;
+  /** How long it still says something true; without it, always. */
+  goodForMs?: number;
 }
 
 const abs = (origin: string, href: string | null) =>

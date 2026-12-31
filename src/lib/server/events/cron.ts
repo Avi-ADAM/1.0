@@ -87,6 +87,8 @@ interface CronEvent {
 }
 
 const DAY = 24 * 3600_000;
+/** A reminder that waited in the mail line past its moment is not sent at all. */
+const GOOD_FOR: Partial<Record<MailKind, number>> = { d1: 20 * 3600_000, h1: 60 * 60_000, live: 30 * 60_000 };
 
 function toCronEvent(node: any): CronEvent | null {
   const a = node?.attributes;
@@ -238,7 +240,8 @@ export async function runEventsCron(deps: CronDeps): Promise<CronReport> {
       seq: sent.seq ?? 0,
       waitlist: sent.confirmedAs === 'waitlist' && reg.status === 'waitlist'
     });
-    const out = await deps.send(reg.email, mail);
+    const goodForMs = GOOD_FOR[plan.kind];
+    const out = await deps.send(reg.email, goodForMs ? { ...mail, goodForMs } : mail);
     if (out.ok) report.sent[plan.kind] = (report.sent[plan.kind] ?? 0) + 1;
     else report.failed++;
 

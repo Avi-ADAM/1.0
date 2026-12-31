@@ -24,6 +24,12 @@ export claude_us_2_ps=…
 work too.) Playwright is expected to be installed globally in the agent image;
 if `node` cannot find it, run with `NODE_PATH=/opt/node22/lib/node_modules`.
 
+**Every action here sends real mail.** A loop is enough to stop the mail of the
+whole site: on 2026-12-16 an automated run sent 48 mails to the two test accounts
+in 26 minutes, and Zoho blocked the account that everyone's mail goes out from.
+Run a loop against a backend of its own, or keep it to a few rounds; on
+`550 5.4.6`, stop at once.
+
 **Two accounts.** Slot 1 is enough for the read-only sweep and for
 `solo-money`. Anything that needs two people needs slot 2 — consensus, a
 negotiation, a split between members, one member applying to another's mission.

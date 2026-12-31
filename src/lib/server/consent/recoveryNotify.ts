@@ -237,7 +237,7 @@ export async function notifyRecovery(
       .split('\n')
       .map((l) => `<p>${escapeHtml(l)}</p>`)
       .join('')}</div>`;
-    await sendMailSafe({ to: who.email, subject: t.subject, text, html });
+    await sendMailSafe({ to: who.email, subject: t.subject, text, html, urgent: true });
   } catch (e) {
     console.warn('[recovery-telemetry] notify failed', { userId, kind, error: (e as Error).message });
   }

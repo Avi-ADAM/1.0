@@ -17,6 +17,7 @@ import { resolveEventIdentity } from '$lib/server/identity.js';
 import { restoreIdCookie } from '$lib/server/sessionCookies.js';
 import { guestLoginPath } from '$lib/server/memberRoutes.js';
 import { log, requestId } from '$lib/server/log.js';
+import { startMailQueue } from '$lib/server/mailer.js';
 import { csrfRejection } from '$lib/server/csrf.js';
 import { CSP_REPORT_ONLY } from '$lib/server/csp.js';
 import { buildSeoFallbacks } from '$lib/server/seoFallback.js';
@@ -782,6 +783,11 @@ export function handleError({ kind, error, event }) {
     // A session that expired mid-request is the likeliest cause of an auth error.
     sessionExpired: event.locals?.sessionExpired === true
   };
+}
+
+/** Once, when the server starts. */
+export function init() {
+  startMailQueue();
 }
 
 // Uncomment if using Sentry

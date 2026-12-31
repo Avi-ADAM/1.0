@@ -18,7 +18,7 @@ const throttle = new MailThrottle();
 /** On unless `ORDER_MAILS_ENABLED=false` — read per call, so a deploy-time switch needs no restart of a cached value. */
 const enabled = () => (env.ORDER_MAILS_ENABLED ?? process.env.ORDER_MAILS_ENABLED) !== 'false';
 
-const deps: MailDeps = { enabled, send: (mail) => sendMailSafe(mail), throttle };
+const deps: MailDeps = { enabled, send: (mail) => sendMailSafe({ ...mail, urgent: true }), throttle };
 
 /** Entry point called by ActionService after a successful order action. */
 export async function onOrderMail(opts: {
