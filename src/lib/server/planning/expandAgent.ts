@@ -50,6 +50,8 @@ export interface PlannedRow {
   workways: string[];
   nhours: number | null;
   valph: number | null;
+  /** Risk premium per hour, on top of `valph` - only when a person asked for one. */
+  risk?: number;
   /** `act` rows only — who the chore is for. */
   assigneeKind: 'person' | 'role' | null;
   assigneeName: string | null;
@@ -259,6 +261,7 @@ export function normalizePlannedRow(raw: unknown): PlannedRow | null {
     workways: isMission ? asStrings(o.workways, 3) : [],
     nhours: isMission ? asPositive(o.nhours) : null,
     valph: isMission ? asPositive(o.valph) : null,
+    ...(isMission && asPositive(o.risk) != null ? { risk: asPositive(o.risk)! } : {}),
     assigneeKind,
     assigneeName: isAct ? asText(o.assigneeName, 80) || null : null,
     missionName: isAct ? asText(o.missionName, 120) || null : null,

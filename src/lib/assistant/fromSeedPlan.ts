@@ -34,6 +34,8 @@ export interface SeedRowLike {
   workways?: string[];
   nhours?: number | null;
   valph?: number | null;
+  /** Risk premium per hour, on top of `valph`. */
+  risk?: number | null;
   kindOf?: string | null;
   price?: number | null;
   quantity?: number | null;
@@ -142,6 +144,7 @@ function collectRows<T>(rows: readonly { row: SeedRowLike; tag: T }[], holder: H
         workways: words(row.workways, 6),
         hours: positive(row.nhours),
         ratePerHour: positive(row.valph),
+        riskPerHour: positive(row.risk),
         holder: holderOf(row, holder),
         why
       });
@@ -254,6 +257,7 @@ export function boardItemsToBlueprint(
         workways: s.workways,
         nhours: s.nhours,
         valph: s.valph,
+        risk: s.risk,
         kindOf: s.kindOf,
         price: s.price,
         quantity: s.quantity,

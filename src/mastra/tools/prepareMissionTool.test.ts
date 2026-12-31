@@ -14,7 +14,8 @@ describe('prepareMissionTool', () => {
       roles: ['מפתח/ת'],
       workways: ['מרחוק'],
       nhours: 40,
-      valph: 120
+      valph: 120,
+      risk: 40
     };
     const out = await execute(input);
 
@@ -25,12 +26,13 @@ describe('prepareMissionTool', () => {
     const draft = await decodeMissionDraft(new URL(decodeURIComponent(out.url)).searchParams.get('draft'));
     expect(draft?.descrip?.startsWith("<p>מפה עם נקודות ל'מזון' & חפצים</p>")).toBe(true);
     expect(draft?.skills).toEqual(input.skills);
-    expect([draft?.name, draft?.roles, draft?.workways, draft?.nhours, draft?.valph]).toEqual([
+    expect([draft?.name, draft?.roles, draft?.workways, draft?.nhours, draft?.valph, draft?.risk]).toEqual([
       input.name,
       input.roles,
       input.workways,
       40,
-      120
+      120,
+      40
     ]);
     // The project id is the path, not part of the draft.
     expect(draft).not.toHaveProperty('projectId');

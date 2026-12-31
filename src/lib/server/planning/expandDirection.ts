@@ -249,7 +249,7 @@ export function toExpandedItem(row: PlannedRow, order: number): ExpandedItem {
 
   const spec =
     row.kind === 'mission'
-      ? { ...base, skills: row.skills, roles: row.roles, workways: row.workways, nhours: row.nhours, valph: row.valph }
+      ? { ...base, skills: row.skills, roles: row.roles, workways: row.workways, nhours: row.nhours, valph: row.valph, ...(row.risk ? { risk: row.risk } : {}) }
       : row.kind === 'act'
         ? { ...base, assigneeKind: row.assigneeKind, assigneeName: row.assigneeName, missionName: row.missionName }
         : row.kind === 'product'

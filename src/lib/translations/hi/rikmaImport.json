@@ -163,7 +163,9 @@
     "plusFive": "+5 घं.",
     "hoursBadge": "{{hours; 1:{{hours}} घंटा; default:{{hours}} घंटे;}}",
     "rateMinus": "दर घटाएँ",
-    "ratePlus": "दर बढ़ाएँ"
+    "ratePlus": "दर बढ़ाएँ",
+    "riskMinus": "जोखिम राशि घटाएँ",
+    "riskPlus": "जोखिम राशि बढ़ाएँ"
   },
   "tabs": {
     "edit": "पर्दे के पीछे - संपादन और नियंत्रण",

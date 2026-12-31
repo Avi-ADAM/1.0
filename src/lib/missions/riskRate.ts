@@ -30,6 +30,19 @@ export function storedBase(perhour: unknown, baseRate: unknown): number | null {
 }
 
 /**
+ * A draft keeps the two numbers apart, as they are typed: the hour without the
+ * risk, and what is added for it. Together they are the `perhour` / `baseRate`
+ * a mission stores. Null when neither was said.
+ */
+export function withRisk(base: unknown, risk: unknown): { perhour: number; baseRate: number | null } | null {
+  const b = num(base);
+  const r = num(risk);
+  if (r == null || r <= 0) return b == null ? null : { perhour: b, baseRate: null };
+  const perhour = cents((b ?? 0) + r);
+  return { perhour, baseRate: storedBase(perhour, b ?? 0) };
+}
+
+/**
  * A new hourly value agreed without a word about the risk: the premium stays the
  * same sum, and the rest of the value moves. A value too small to hold the
  * premium has none.

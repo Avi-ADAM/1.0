@@ -254,6 +254,32 @@ describe('BlueprintReview — full detail before creation', () => {
     ]);
   });
 
+  it('a risk premium is added to a mission in the draft, counted and sent', async () => {
+    executeAction.mockResolvedValue({ success: true, data: { created: [], failed: [], invites: [] } });
+    const { getByRole, getByLabelText, getByTestId } = render(BlueprintReview, { props: { session: series } });
+    await fireEvent.click(detailsToggle(getByRole, 'כתיבת תסריט'));
+    await fireEvent.click(getByRole('button', { name: 'mission.risk.add' }));
+    await fireEvent.input(getByLabelText('mission.risk.label'), { target: { value: '50' } });
+    expect(getByTestId('row-value').textContent).toContain('rikmaImport.row.calc:40,200,8,000');
+    expect(getByTestId('row-value').textContent).toContain('mission.risk.part:50');
+    await fireEvent.click(getByRole('button', { name: /rikmaImport\.submit/ }));
+    expect(executeAction.mock.calls[0][1].ops).toEqual([{ op: 'setSpec', key: 'm1', spec: { riskPerHour: 50 } }]);
+  });
+
+  it('a risk premium already in the draft can be retyped, and taken off', async () => {
+    executeAction.mockResolvedValue({ success: true, data: { created: [], failed: [], invites: [] } });
+    const [first, ...rest] = series.items;
+    const risky = { ...series, items: [{ ...first, spec: { ...first.spec, riskPerHour: 50 } }, ...rest] };
+    const { getByRole, getByLabelText, queryByLabelText } = render(BlueprintReview, { props: { session: risky } });
+    await fireEvent.click(detailsToggle(getByRole, 'כתיבת תסריט'));
+    await fireEvent.input(getByLabelText('mission.risk.label'), { target: { value: '' } });
+    await fireEvent.input(getByLabelText('mission.risk.label'), { target: { value: '70' } });
+    await fireEvent.click(getByRole('button', { name: 'mission.risk.remove' }));
+    expect(queryByLabelText('mission.risk.label')).toBeNull();
+    await fireEvent.click(getByRole('button', { name: /rikmaImport\.submit/ }));
+    expect(executeAction.mock.calls[0][1].ops).toEqual([{ op: 'setSpec', key: 'm1', spec: { riskPerHour: null } }]);
+  });
+
   it('a partner opens to the email and the rows they bring', async () => {
     const { getByRole, getByDisplayValue, getByText } = render(BlueprintReview, { props: { session: series } });
     await fireEvent.click(detailsToggle(getByRole, 'דנה'));

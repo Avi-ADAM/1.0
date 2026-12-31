@@ -163,7 +163,9 @@
     "plusFive": "+5h",
     "hoursBadge": "{{hours; 1:{{hours}} hr; default:{{hours}} hrs;}}",
     "rateMinus": "Decrease rate",
-    "ratePlus": "Increase rate"
+    "ratePlus": "Increase rate",
+    "riskMinus": "Decrease risk premium",
+    "riskPlus": "Increase risk premium"
   },
   "tabs": {
     "edit": "Behind the scenes - edit & control",

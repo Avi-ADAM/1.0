@@ -7,9 +7,10 @@
    * the click, with quick − / + steppers on hours and rate. A row that already
    * exists shows the same panel locked: it is changed on the site from now on.
    *
-   * The panel holds no state of its own. Every keystroke goes up as a raw form
+   * The panel holds no value of its own. Every keystroke goes up as a raw form
    * value (`onSpec`), and the review screen turns those into the session's ops.
    */
+  import { untrack } from 'svelte';
   import { t } from '$lib/translations';
   import RichText from '$lib/celim/ui/richText.svelte';
   import { SPEC_DEFS, effectiveSpec, fieldError, rawOf, rowValue, stepNumber } from '$lib/assistant/reviewEdits';
@@ -33,6 +34,10 @@
   let defs = $derived(SPEC_DEFS[row.group] ?? {});
   let spec = $derived(effectiveSpec(/** @type {any} */ (row), edit));
   let calc = $derived(rowValue(row.group, spec));
+
+  let risk = $derived(Number(spec.riskPerHour) || 0);
+  /** The risk premium's field: open when one is set, then only its button moves it - emptying the number to retype it does not. */
+  let riskOpen = $state(untrack(() => risk > 0));
 
   /** What a control shows: the owner's typing, else the stored value. */
   const val = (/** @type {string} */ field) => edit?.spec?.[field] ?? rawOf(defs[field], row.spec?.[field]);
@@ -178,21 +183,49 @@
       )}
       {@render number(
         'ratePerHour',
-        $t('rikmaImport.row.ratePerHour'),
+        riskOpen ? $t('mission.risk.base') : $t('rikmaImport.row.ratePerHour'),
         currency,
         10,
         $t('rikmaImport.hoursControl.rateMinus'),
         $t('rikmaImport.hoursControl.ratePlus'),
         100_000_000
       )}
+      {#if riskOpen}
+        {@render number(
+          'riskPerHour',
+          $t('mission.risk.label'),
+          currency,
+          10,
+          $t('rikmaImport.hoursControl.riskMinus'),
+          $t('rikmaImport.hoursControl.riskPlus'),
+          100_000_000
+        )}
+      {/if}
       {@render check('recurring', $t('rikmaImport.row.recurringToggle'))}
     </div>
+    <!-- The risk premium, a number of its own as in the mission form (PLAN_COVER_THEN_SURPLUS §11). -->
+    {#if riskOpen}
+      <p class="text-xs text-surfaceMuted">{$t('mission.risk.hint')}</p>
+    {/if}
+    {#if !readonly}
+      <button
+        type="button"
+        class="min-h-6 self-start text-sm font-semibold text-surfaceMuted underline"
+        onclick={() => {
+          if (riskOpen) onSpec('riskPerHour', '');
+          riskOpen = !riskOpen;
+        }}
+      >
+        {riskOpen ? $t('mission.risk.remove') : $t('mission.risk.add')}
+      </button>
+    {/if}
     <p class="text-sm font-semibold text-surfaceInk" data-testid="row-value">
       {#if calc}
         {$t('rikmaImport.row.value')}:
         <span dir="ltr">{$t('rikmaImport.row.calc', { left: fmt(calc.left), right: fmt(calc.right), value: fmt(calc.value) })}</span>
         {currency}
         {#if spec.recurring === true}{$t('rikmaImport.row.period.monthly')}{/if}
+        {#if risk > 0}<span class="block text-xs font-normal">{$t('mission.risk.part', { amount: `${fmt(risk)} ${currency}` })}</span>{/if}
       {:else}
         <span class="font-normal text-surfaceMuted">{$t('rikmaImport.row.noValue')}</span>
       {/if}

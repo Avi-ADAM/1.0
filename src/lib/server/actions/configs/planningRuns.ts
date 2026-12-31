@@ -489,7 +489,7 @@ export const createPlanBoardFromItemsAction: ActionConfig = {
       type: 'array',
       required: true,
       description:
-        '[{ type|kind, name, descrip, imp, rationale, skills, roles, workways, nhours, valph, assigneeKind, assigneeName, missionName, kindOf, price, quantity }]'
+        '[{ type|kind, name, descrip, imp, rationale, skills, roles, workways, nhours, valph, risk, assigneeKind, assigneeName, missionName, kindOf, price, quantity }]'
     },
     lang: { type: 'string', required: false, description: 'he | en | ar - the language new vocabulary entries are created in' }
   },
@@ -606,6 +606,7 @@ function seedSpec(row: any): Record<string, unknown> {
     if (row.workways?.length) spec.workways = row.workways;
     if (row.nhours != null) spec.nhours = row.nhours;
     if (row.valph != null) spec.valph = row.valph;
+    if (row.risk != null) spec.risk = row.risk;
   } else if (row.kind === 'resource' || row.kind === 'product') {
     if (row.kindOf) spec.kindOf = row.kindOf;
     if (row.price != null) spec.price = row.price;

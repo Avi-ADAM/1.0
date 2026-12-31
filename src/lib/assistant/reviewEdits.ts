@@ -13,6 +13,7 @@
  * good edits next to it too.
  */
 
+import { withRisk } from '$lib/missions/riskRate';
 import { stripHtml } from '$lib/utils/stripHtml';
 import {
   DEFAULT_RESTIME,
@@ -53,6 +54,8 @@ export const SPEC_DEFS: Record<string, Record<string, SpecDef>> = {
     descrip: { kind: 'html' },
     hours: { kind: 'number', max: 10_000 },
     ratePerHour: { kind: 'money', max: MONEY_MAX },
+    /** On top of `ratePerHour` ($lib/missions/riskRate). */
+    riskPerHour: { kind: 'money', max: MONEY_MAX },
     recurring: { kind: 'bool', absent: false },
     roles: { kind: 'list', max: 6 },
     skills: { kind: 'list', max: 10 },
@@ -276,12 +279,12 @@ export function fieldOps(fields: Record<string, any> | undefined, edits: FieldEd
 
 const num = (v: unknown): number | undefined => (typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : undefined);
 
-/** hours × rate = value for a mission; price × quantity for a resource. Null when a side is missing. */
+/** hours × rate (risk premium included) = value for a mission; price × quantity for a resource. Null when a side is missing. */
 export function rowValue(group: string, spec: Record<string, unknown> | undefined): { left: number; right: number; value: number } | null {
   const s = spec ?? {};
   if (group === 'rikmaMissions') {
     const h = num(s.hours);
-    const r = num(s.ratePerHour);
+    const r = withRisk(num(s.ratePerHour), num(s.riskPerHour))?.perhour;
     return h !== undefined && r !== undefined ? { left: h, right: r, value: h * r } : null;
   }
   if (group === 'rikmaResources') {

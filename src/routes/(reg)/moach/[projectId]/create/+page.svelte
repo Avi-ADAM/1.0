@@ -40,7 +40,7 @@
   // Prefill state for action=createmission URL param
   let prefillMissionName = $state('');
   let prefillMissionDescrip = $state('');
-  /** @type {{name?:string, descrip?:string, nhours?:number, valph?:number, skills?:string[], roles?:string[], workways?:string[], vocab?:{skills?:{id:string,name:string}[], roles?:{id:string,name:string}[], workways?:{id:string,name:string}[]}}|null} */
+  /** @type {{name?:string, descrip?:string, nhours?:number, valph?:number, risk?:number, skills?:string[], roles?:string[], workways?:string[], vocab?:{skills?:{id:string,name:string}[], roles?:{id:string,name:string}[], workways?:{id:string,name:string}[]}}|null} */
   let prefillMissionSpec = $state(null);
   /** Resolving the URL's vocabulary against the catalogue, before the form opens. */
   let preparingMission = $state(false);
@@ -146,7 +146,8 @@
           ...(vocab?.workways.length ? { workways: vocab.workways.map((t) => t.name) } : {}),
           ...(vocab ? { vocab } : {}),
           ...(Number.isFinite(nhours) && hasNhours ? { nhours } : {}),
-          ...(Number.isFinite(valph)  && hasValph  ? { valph }  : {})
+          ...(Number.isFinite(valph)  && hasValph  ? { valph }  : {}),
+          ...(draft?.risk ? { risk: draft.risk } : {})
         };
         addM = true;
       }
@@ -434,7 +435,8 @@
       // drops whatever it cannot find, losing suggestions the member approved.
       ...(spec.vocab ? { vocab: spec.vocab } : {}),
       ...(spec.nhours != null ? { nhours: Number(spec.nhours) } : {}),
-      ...(spec.valph != null ? { valph: Number(spec.valph) } : {})
+      ...(spec.valph != null ? { valph: Number(spec.valph) } : {}),
+      ...(spec.risk != null ? { risk: Number(spec.risk) } : {})
     };
     addM = true;
   }

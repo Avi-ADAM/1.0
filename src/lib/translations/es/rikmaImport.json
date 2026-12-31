@@ -163,7 +163,9 @@
     "plusFive": "+5 h",
     "hoursBadge": "{{hours}} h",
     "rateMinus": "Bajar tarifa",
-    "ratePlus": "Subir tarifa"
+    "ratePlus": "Subir tarifa",
+    "riskMinus": "Bajar la prima de riesgo",
+    "riskPlus": "Subir la prima de riesgo"
   },
   "tabs": {
     "edit": "Entre bastidores - edición y control",

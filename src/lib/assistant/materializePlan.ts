@@ -28,6 +28,7 @@
  *    unless they came from a planning board (`spec.planItem`) and are still on it.
  */
 
+import { withRisk } from '$lib/missions/riskRate';
 import { DEFAULT_RESTIME } from './blueprint.js';
 import type { AssistantItem, AssistantState } from './types.js';
 
@@ -203,10 +204,14 @@ export function rikmaParams(
   };
 }
 
+/** The whole value of a mission's hour, and what of it is not for the risk. */
+const rateOf = (item: AssistantItem) => withRisk(num(item.spec?.ratePerHour), num(item.spec?.riskPerHour));
+
 /** createMission. `me` is assigned to the importer; `open` and partner rows stay open. */
 export function missionParams(item: AssistantItem, ctx: ParamContext): Record<string, unknown> {
   const s = item.spec ?? {};
   const v = ctx.vocab?.[item.key] ?? {};
+  const rate = rateOf(item);
   return {
     projectId: ctx.projectId,
     missionName: item.label,
@@ -215,7 +220,8 @@ export function missionParams(item: AssistantItem, ctx: ParamContext): Record<st
     roleIds: v.roleIds ?? [],
     workwayIds: v.workwayIds ?? [],
     ...(num(s.hours) !== undefined ? { nhours: num(s.hours) } : {}),
-    ...(num(s.ratePerHour) !== undefined ? { valph: num(s.ratePerHour) } : {}),
+    ...(rate ? { valph: rate.perhour } : {}),
+    ...(rate?.baseRate != null ? { baseRate: rate.baseRate } : {}),
     ...(s.recurring === true ? { iskvua: true } : {}),
     ...(s.holder === 'me' ? { assignedUserId: ctx.userId } : {})
   };
@@ -326,7 +332,8 @@ export function productParams(
       name: m.label,
       hoursPerUnit: num(m.spec?.hours) ?? 0,
       unitsPerProduct: 1,
-      ratePerHour: num(m.spec?.ratePerHour) ?? 0,
+      ratePerHour: rateOf(m)?.perhour ?? 0,
+      ...(rateOf(m)?.baseRate != null ? { baseRate: rateOf(m)!.baseRate } : {}),
       notes: str(m.spec?.descrip) ?? '',
       assignedMemberId: assignee(m),
       ...recipeMissionLink(m)
@@ -383,6 +390,7 @@ export function leftoverBoards(
           workways: list(s.workways),
           nhours: num(s.hours) ?? null,
           valph: num(s.ratePerHour) ?? null,
+          ...(num(s.riskPerHour) ? { risk: num(s.riskPerHour) } : {}),
           kindOf: str(s.kindOf) ?? null,
           price: num(s.price) ?? null,
           quantity: num(s.quantity) ?? num(s.quant) ?? null,

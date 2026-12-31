@@ -711,7 +711,7 @@
                     </span>
                   {/if}
 
-                  {#if group === 'rikmaMissions' && !done && !result && !(Number(spec.ratePerHour) > 0)}
+                  {#if group === 'rikmaMissions' && !done && !result && !(Number(spec.ratePerHour) > 0) && !(Number(spec.riskPerHour) > 0)}
                     <!-- Without a rate the hours are worth nothing in the split (rikma 107 was
                          born with five such missions); the chip opens the row where it is set. -->
                     <button

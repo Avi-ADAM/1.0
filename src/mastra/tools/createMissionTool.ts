@@ -14,6 +14,7 @@ import { z } from 'zod';
 import { actionService } from '../../lib/server/actions/index.js';
 import { getMcpContext } from '../../lib/server/mcpContext.js';
 import { adminToken as readAdminToken } from '../../lib/server/adminToken.js';
+import { withRisk } from '../../lib/missions/riskRate.js';
 import { resolveMissionSpec } from '../../lib/server/mission/resolveMissionSpec.js';
 
 export const createMissionTool = createTool({
@@ -31,7 +32,8 @@ export const createMissionTool = createTool({
     roles:       z.array(z.string()).optional().describe('Role/position names for the mission.'),
     workways:    z.array(z.string()).optional().describe('Work mode names (remote, onsite, hybrid…).'),
     nhours:      z.number().optional().describe('Estimated hours.'),
-    valph:       z.number().optional().describe("Value per hour, in the rikma's currency."),
+    valph:       z.number().optional().describe("Value per hour, in the rikma's currency, without any risk premium."),
+    risk:        z.number().min(0).optional().describe('Risk premium per hour (תוספת סיכון), added ON TOP of `valph` while income is not certain; send the two apart, never one sum. Only when the user asked for it.'),
     iskvua:      z.boolean().optional().describe('True if this is a recurring monthly mission.'),
     dateStart:   z.string().optional().describe('Start date (ISO 8601).'),
     dateEnd:     z.string().optional().describe('End date (ISO 8601).'),
@@ -94,6 +96,8 @@ export const createMissionTool = createTool({
 
     console.log(`[createMissionTool] Resolved: skills=${resolved.skills.ids.length}, roles=${resolved.roles.ids.length}, workways=${resolved.workways.ids.length}`);
 
+    const rate = withRisk(inputData.valph, inputData.risk);
+
     // ── 2. Execute createMission action ──────────────────────────────────────
     try {
       const result = await actionService.executeAction(
@@ -108,7 +112,8 @@ export const createMissionTool = createTool({
           workwayIds:        resolved.workways.ids,
           vallueIds:         [],                          // project vallues not available here
           nhours:            inputData.nhours ?? 0,
-          valph:             inputData.valph  ?? 0,
+          valph:             rate?.perhour ?? 0,
+          ...(rate?.baseRate != null ? { baseRate: rate.baseRate } : {}),
           iskvua:            inputData.iskvua ?? false,
           dateStart:         inputData.dateStart,
           dateEnd:           inputData.dateEnd,

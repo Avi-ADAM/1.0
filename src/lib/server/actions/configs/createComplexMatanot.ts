@@ -29,6 +29,7 @@
 
 import type { ActionConfig, ActionExecutionHandler } from '../types.js';
 import { ENTRY_CURRENCY_PARAM, entryFields, normalizeEntry } from '$lib/server/money/normalizeEntry.js';
+import { storedBase } from '$lib/missions/riskRate';
 import { roundTo } from '$lib/money/currencies.js';
 import { scope, scopeList } from '$lib/realtime/scopes.js';
 import { storedCostShape } from '$lib/pooling/priceCurve';
@@ -50,6 +51,8 @@ type RecipeMissionInput = {
   hoursPerUnit?: number;
   unitsPerProduct?: number;
   ratePerHour?: number;
+  /** What of `ratePerHour` is not for the risk ($lib/missions/riskRate). */
+  baseRate?: number | null;
   mode?: 'createNew' | 'consumeExisting';
   assignedMemberId?: string | null;
   onlyPartOf?: boolean;
@@ -463,6 +466,8 @@ const handler: ActionExecutionHandler = async (params, context, { strapi }) => {
             };
             if (m.assignedMemberId) pendmVars.rishon = m.assignedMemberId;
             if (m.iskvua === true) pendmVars.iskvua = true;
+            const base = storedBase(m.ratePerHour, m.baseRate);
+            if (base != null) pendmVars.baseRate = toRikma(base);
           const pendmRes = await strapi.execute(
             '137createPendmForRecipe',
             pendmVars,

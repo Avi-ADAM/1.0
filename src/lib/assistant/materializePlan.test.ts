@@ -225,3 +225,21 @@ describe('leftoverBoards', () => {
     ]);
   });
 });
+
+describe('a mission with a risk premium', () => {
+  const risky = it_({ key: 'r1', group: 'rikmaMissions', label: 'פיתוח', spec: { hours: 10, ratePerHour: 100, riskPerHour: 50 } });
+  const ctx = { projectId: '1', userId: '5', memberCount: 2 };
+
+  it('is created at the whole hour, saying what of it is not for the risk', () => {
+    expect(missionParams(risky, ctx)).toMatchObject({ valph: 150, baseRate: 100 });
+    expect(missionParams({ ...risky, spec: { ratePerHour: 100 } }, ctx)).not.toHaveProperty('baseRate');
+  });
+
+  it('keeps both numbers inside a product recipe, and on a leftover board', () => {
+    const product = it_({ key: 'p', group: 'products', label: 'אתר' });
+    const params = productParams(product, { missions: [risky], resources: [] }, { items: [] }, ctx) as any;
+    expect(params.recipeMissions[0]).toMatchObject({ ratePerHour: 150, baseRate: 100 });
+    const { plan } = leftoverBoards({ items: [risky] }, ['r1'], 'x') as any;
+    expect(plan.boards[0].items[0]).toMatchObject({ valph: 100, risk: 50 });
+  });
+});

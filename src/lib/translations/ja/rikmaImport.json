@@ -163,7 +163,9 @@
     "plusFive": "+5時間",
     "hoursBadge": "{{hours}}時間",
     "rateMinus": "単価を下げる",
-    "ratePlus": "単価を上げる"
+    "ratePlus": "単価を上げる",
+    "riskMinus": "リスクの上乗せを下げる",
+    "riskPlus": "リスクの上乗せを上げる"
   },
   "tabs": {
     "edit": "舞台裏：編集と管理",

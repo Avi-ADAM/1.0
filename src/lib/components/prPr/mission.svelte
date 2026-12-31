@@ -496,6 +496,10 @@
           miData[0].valph = Number(rate) || 0;
           moneyBaseline.valph = miData[0].valph;
         }
+        if (Number(initialSpec.risk) > 0) {
+          miData[0].risk = Number(initialSpec.risk);
+          riskOpen = true;
+        }
 
         // AI-suggested vocabulary: pre-select it (the user can remove any chip).
         //

@@ -53,7 +53,8 @@ export const prepareMissionTool = createTool({
       .optional()
       .describe('Work-mode names (how the work is done, e.g. "remote", "on-site"), free text. Matched to the catalogue; created when missing. Up to 8.'),
     nhours: z.number().optional().describe('Estimated hours.'),
-    valph: z.number().optional().describe('Value per hour.'),
+    valph: z.number().optional().describe('Value per hour, without any risk premium.'),
+    risk: z.number().min(0).optional().describe('Risk premium per hour (תוספת סיכון), added ON TOP of `valph` while income is not certain; send the two apart, never one sum. Only when the user asked for it.'),
   }),
   outputSchema: z.object({
     success: z.boolean().describe('The link was prepared. It does NOT mean the mission exists.'),

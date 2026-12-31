@@ -19,7 +19,7 @@
 
   /**
    * @typedef {{ kind: 'me' | 'open' } | { kind: 'partner', name: string }} Holder
-   * @typedef {{ label: string, text?: string, holder?: Holder, hours?: number, ratePerHour?: number,
+   * @typedef {{ label: string, text?: string, holder?: Holder, hours?: number, ratePerHour?: number, riskPerHour?: number,
    *   price?: number, quantity?: number, kindOf?: string, recurring?: boolean,
    *   roles?: string[], skills?: string[], workways?: string[] }} Row
    * @typedef {Object} Props
@@ -316,6 +316,7 @@
                   {#if m.ratePerHour !== undefined}
                     <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-gray-100">
                       {money(m.ratePerHour)} {$t('rikmaImport.preview.perHour')}
+                      {#if m.riskPerHour} · {$t('mission.risk.part', { amount: money(m.riskPerHour) })}{/if}
                     </span>
                   {/if}
                   {#if total !== null}

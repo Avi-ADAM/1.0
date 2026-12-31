@@ -163,7 +163,9 @@
     "plusFive": "+5 小时",
     "hoursBadge": "{{hours}} 小时",
     "rateMinus": "降低费率",
-    "ratePlus": "提高费率"
+    "ratePlus": "提高费率",
+    "riskMinus": "降低风险补偿",
+    "riskPlus": "提高风险补偿"
   },
   "tabs": {
     "edit": "幕后 - 编辑与控制",

@@ -86,7 +86,10 @@ export const BlueprintMissionSchema = z.object({
   workways: z.array(text(60)).max(6).optional(),
   /** Hours in total — or per month when `recurring`. */
   hours: z.number().min(0).max(10_000).optional().describe('Hours in total, or per month when recurring'),
-  ratePerHour: money.optional(),
+  ratePerHour: money.optional().describe('What an hour is worth, without any risk premium'),
+  riskPerHour: money
+    .optional()
+    .describe('Risk premium per hour, added ON TOP of ratePerHour while income is not certain. Only when the person asked for one or agreed to it'),
   recurring: z.boolean().optional().describe('Ongoing work, every month'),
   /** me = the person importing does it · open = looking for someone · partner = see partnerRef */
   holder,
@@ -260,6 +263,7 @@ export function blueprintToState(
       workways: m.workways?.filter(Boolean),
       hours: m.hours,
       ratePerHour: m.ratePerHour,
+      riskPerHour: m.riskPerHour || undefined,
       recurring: m.recurring,
       ...partnerOf(m.holder, m.partnerRef, where)
     });

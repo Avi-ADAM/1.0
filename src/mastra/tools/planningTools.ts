@@ -341,7 +341,8 @@ export const createPlanBoardTool = createTool({
           imp: z.enum(['must', 'nice']).optional().describe('must = the direction fails without it. Default nice.'),
           rationale: z.string().optional().describe('One sentence on why this row, shown to the members.'),
           nhours: z.number().optional().describe('mission only: estimated hours.'),
-          valph: z.number().optional().describe('mission only: value per hour.'),
+          valph: z.number().optional().describe('mission only: value per hour, without any risk premium.'),
+          risk: z.number().min(0).optional().describe('mission only. Risk premium per hour (תוספת סיכון), added ON TOP of `valph` while income is not certain; send the two apart, never one sum. Only when the user asked for it.'),
           skills: z
             .array(z.string())
             .optional()

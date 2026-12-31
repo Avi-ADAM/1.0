@@ -23,6 +23,8 @@ export type MissionDraft = {
   workways?: string[];
   nhours?: number;
   valph?: number;
+  /** Risk premium per hour, on top of `valph` ($lib/missions/riskRate). */
+  risk?: number;
 };
 
 /** Term caps match `/api/vocab/resolve`, which is where these names go next. */
@@ -50,6 +52,8 @@ export function sanitizeMissionDraft(input: unknown): MissionDraft | null {
   if (nhours != null) draft.nhours = nhours;
   const valph = positive(o.valph);
   if (valph != null) draft.valph = valph;
+  const risk = positive(o.risk);
+  if (risk) draft.risk = risk;
   return draft;
 }
 

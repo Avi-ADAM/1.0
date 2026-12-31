@@ -72,6 +72,13 @@ describe('rowValue', () => {
     expect(rowValue('rikmaMissions', { hours: 10 })).toBeNull();
   });
 
+  it('counts the risk premium on top of the rate, and emptying it removes it', () => {
+    expect(rowValue('rikmaMissions', effectiveSpec(mission, { spec: { riskPerHour: '50' } }))).toEqual({ left: 40, right: 200, value: 8000 });
+    expect(rowOps(mission, { spec: { riskPerHour: '50' } })).toEqual([{ op: 'setSpec', key: 'm1', spec: { riskPerHour: 50 } }]);
+    const risky = { ...mission, spec: { ...mission.spec, riskPerHour: 50 } };
+    expect(rowOps(risky, { spec: { riskPerHour: '' } })).toEqual([{ op: 'setSpec', key: 'm1', spec: { riskPerHour: null } }]);
+  });
+
   it('price × quantity for a resource, only when there is more than one', () => {
     expect(rowValue('rikmaResources', { price: 100, quantity: 3 })).toEqual({ left: 100, right: 3, value: 300 });
     expect(rowValue('rikmaResources', { price: 100, quantity: 1 })).toBeNull();
